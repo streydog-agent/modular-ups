@@ -2,7 +2,7 @@
 
 [Current design](README.md) · [Live milestones](https://github.com/streydog-agent/modular-ups/milestones) · [Evidence index](TRACEABILITY.md)
 
-The current design stops at schematics, mechanical envelopes, clock RTL and offline models. This plan starts with the decisions needed for L3.3. GitHub holds the current status. The phase numbers below describe work packages and are independent of the test phases in the original verification matrix.
+The current design stops at schematics, mechanical envelopes, clock RTL and offline models. The [input feasibility decision](studies/L33_Feasibility/Decision.md) retains 10 A total average per battery. The 15 A proposal is deferred. Preserve the 6 A RMS, 8 A peak and 240 W mean branch constraints. GitHub holds the current status. The phase numbers below describe work packages and are independent of the test phases in the original verification matrix.
 
 ## Start here
 
@@ -31,14 +31,14 @@ Dependencies identify evidence needed to close an issue. Parallel design and ana
 
 For each decision, attach the design revision, method, data and reviewer. A failed gate returns the affected design to its owner. Explicitly record excluded configurations when a variant is deferred. Leave unverified ratings disabled.
 
-## [01 · L3.3 requirements and safety](https://github.com/streydog-agent/modular-ups/milestone/1)
+## [01 · 10 A requirements and safety](https://github.com/streydog-agent/modular-ups/milestone/1)
 
 Agree on operating limits, service policy and qualifying sources. Exit with reviewed requirements, a hazard register and staged test permissions.
 
 | Deliverable | Lead discipline | Depends on |
 | --- | --- | --- |
 | [#1 · Reconcile Rev D with the L3.2 operating and service limits](https://github.com/streydog-agent/modular-ups/issues/1) | Systems engineering | Start here |
-| [#2 · Define the L3.3 power budget and eligible batteries](https://github.com/streydog-agent/modular-ups/issues/2) | Power systems | [#1](https://github.com/streydog-agent/modular-ups/issues/1) |
+| [#2 · Define the 10 A power budget and eligible batteries](https://github.com/streydog-agent/modular-ups/issues/2) | Power systems | [#1](https://github.com/streydog-agent/modular-ups/issues/1) |
 | [#3 · Define independent safety reviews and staged test permissions](https://github.com/streydog-agent/modular-ups/issues/3) | Functional safety | [#1](https://github.com/streydog-agent/modular-ups/issues/1) |
 | [#4 · Make the design checks reproducible from a clean checkout](https://github.com/streydog-agent/modular-ups/issues/4) | Verification engineering | [#1](https://github.com/streydog-agent/modular-ups/issues/1) |
 
@@ -48,7 +48,7 @@ Resolve the power, sensing, protection, cooling, dock and packaging designs. Exi
 
 | Deliverable | Lead discipline | Depends on |
 | --- | --- | --- |
-| [#5 · Redesign the input disconnect and validate the 15 A option](https://github.com/streydog-agent/modular-ups/issues/5) | Power electronics | [#2](https://github.com/streydog-agent/modular-ups/issues/2) [#3](https://github.com/streydog-agent/modular-ups/issues/3) |
+| [#5 · Validate the 10 A input disconnect and fault coordination](https://github.com/streydog-agent/modular-ups/issues/5) | Power electronics | [#2](https://github.com/streydog-agent/modular-ups/issues/2) [#3](https://github.com/streydog-agent/modular-ups/issues/3) |
 | [#6 · Qualify the boost stage and magnetic design against switching faults](https://github.com/streydog-agent/modular-ups/issues/6) | Power electronics | [#2](https://github.com/streydog-agent/modular-ups/issues/2) [#3](https://github.com/streydog-agent/modular-ups/issues/3) |
 | [#7 · Reduce current and power measurement uncertainty without weakening trips](https://github.com/streydog-agent/modular-ups/issues/7) | Analog engineering | [#2](https://github.com/streydog-agent/modular-ups/issues/2) [#3](https://github.com/streydog-agent/modular-ups/issues/3) |
 | [#8 · Coordinate branch fuses, reverse blocking and welded-contact detection](https://github.com/streydog-agent/modular-ups/issues/8) | Protection engineering | [#2](https://github.com/streydog-agent/modular-ups/issues/2) [#3](https://github.com/streydog-agent/modular-ups/issues/3) |
@@ -68,8 +68,8 @@ Implement the clock, protective state machines and dispatch software. Demonstrat
 | [#15 · Implement the acquisition, calibration and diagnostic firmware](https://github.com/streydog-agent/modular-ups/issues/15) | Embedded engineering | [#3](https://github.com/streydog-agent/modular-ups/issues/3) [#5](https://github.com/streydog-agent/modular-ups/issues/5) [#7](https://github.com/streydog-agent/modular-ups/issues/7) |
 | [#16 · Implement and validate isolated phase generation and lock supervision](https://github.com/streydog-agent/modular-ups/issues/16) | Digital design | [#3](https://github.com/streydog-agent/modular-ups/issues/3) [#6](https://github.com/streydog-agent/modular-ups/issues/6) [#10](https://github.com/streydog-agent/modular-ups/issues/10) |
 | [#17 · Implement cold enrollment, CAN supervision and source-aware dispatch](https://github.com/streydog-agent/modular-ups/issues/17) | Controls engineering | [#1](https://github.com/streydog-agent/modular-ups/issues/1) [#2](https://github.com/streydog-agent/modular-ups/issues/2) [#14](https://github.com/streydog-agent/modular-ups/issues/14) [#15](https://github.com/streydog-agent/modular-ups/issues/15) [#16](https://github.com/streydog-agent/modular-ups/issues/16) |
-| [#18 · Recheck coupled-loop stability and battery-loss transients for L3.3](https://github.com/streydog-agent/modular-ups/issues/18) | Controls and power electronics | [#6](https://github.com/streydog-agent/modular-ups/issues/6) [#7](https://github.com/streydog-agent/modular-ups/issues/7) [#9](https://github.com/streydog-agent/modular-ups/issues/9) [#16](https://github.com/streydog-agent/modular-ups/issues/16) [#17](https://github.com/streydog-agent/modular-ups/issues/17) |
-| [#19 · Hold the independent L3.3 schematic and architecture review](https://github.com/streydog-agent/modular-ups/issues/19) | Design review chair | [#4](https://github.com/streydog-agent/modular-ups/issues/4) [#5](https://github.com/streydog-agent/modular-ups/issues/5) [#6](https://github.com/streydog-agent/modular-ups/issues/6) [#7](https://github.com/streydog-agent/modular-ups/issues/7) [#8](https://github.com/streydog-agent/modular-ups/issues/8) [#9](https://github.com/streydog-agent/modular-ups/issues/9) [#10](https://github.com/streydog-agent/modular-ups/issues/10) [#11](https://github.com/streydog-agent/modular-ups/issues/11) [#12](https://github.com/streydog-agent/modular-ups/issues/12) [#13](https://github.com/streydog-agent/modular-ups/issues/13) [#14](https://github.com/streydog-agent/modular-ups/issues/14) [#15](https://github.com/streydog-agent/modular-ups/issues/15) [#16](https://github.com/streydog-agent/modular-ups/issues/16) [#17](https://github.com/streydog-agent/modular-ups/issues/17) [#18](https://github.com/streydog-agent/modular-ups/issues/18) |
+| [#18 · Recheck coupled-loop stability and battery-loss transients at 10 A](https://github.com/streydog-agent/modular-ups/issues/18) | Controls and power electronics | [#6](https://github.com/streydog-agent/modular-ups/issues/6) [#7](https://github.com/streydog-agent/modular-ups/issues/7) [#9](https://github.com/streydog-agent/modular-ups/issues/9) [#16](https://github.com/streydog-agent/modular-ups/issues/16) [#17](https://github.com/streydog-agent/modular-ups/issues/17) |
+| [#19 · Hold the independent 10 A schematic and architecture review](https://github.com/streydog-agent/modular-ups/issues/19) | Design review chair | [#4](https://github.com/streydog-agent/modular-ups/issues/4) [#5](https://github.com/streydog-agent/modular-ups/issues/5) [#6](https://github.com/streydog-agent/modular-ups/issues/6) [#7](https://github.com/streydog-agent/modular-ups/issues/7) [#8](https://github.com/streydog-agent/modular-ups/issues/8) [#9](https://github.com/streydog-agent/modular-ups/issues/9) [#10](https://github.com/streydog-agent/modular-ups/issues/10) [#11](https://github.com/streydog-agent/modular-ups/issues/11) [#12](https://github.com/streydog-agent/modular-ups/issues/12) [#13](https://github.com/streydog-agent/modular-ups/issues/13) [#14](https://github.com/streydog-agent/modular-ups/issues/14) [#15](https://github.com/streydog-agent/modular-ups/issues/15) [#16](https://github.com/streydog-agent/modular-ups/issues/16) [#17](https://github.com/streydog-agent/modular-ups/issues/17) [#18](https://github.com/streydog-agent/modular-ups/issues/18) |
 
 ## [04 · PCB layout and prototype release](https://github.com/streydog-agent/modular-ups/milestone/4)
 

@@ -50,7 +50,7 @@ Start with M05 for power conversion, M11 for the LM5170-Q1, M12–M14 for protec
 | Clock | The head distributes an isolated 100 kHz reference. Fixed phase slots give 120° spacing with three sources. A missing battery leaves a vacant slot during shutdown. |
 | System output | Inverter nameplate and usable AC power differ. The 24 / 18 / 12 V example projects 200 W at an assumed 88% net source efficiency. Actual authorization is zero. |
 
-**Proposed L3.3 work** includes evaluating a 15 A battery input, precision current and power measurement and a target of at least 235 W from qualifying sources under a 240 W ceiling. These proposals require review. They have no effect on the L3.2 limits.
+**Input decision** — Keep the 10 A total average per battery. The [L3.3 feasibility study](studies/L33_Feasibility/Decision.md) found that the 15 A alternative needs new current scaling, protection coordination, capacitor and thermal qualification. Neither a higher input rating nor a 235 W operating setting is part of this baseline. The 240 W ceiling remains in force.
 
 ## Next work
 
