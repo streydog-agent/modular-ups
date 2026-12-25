@@ -1,0 +1,77 @@
+# Modular UPS
+
+A portable 48 V power system designed to combine batteries of different voltages. Each battery has its own current-controlled boost converter. The sources connect in a chain to a controller and a removable AC inverter. A coded end cap closes the chain.
+
+**L3.2 is the current engineering study. Power remains inhibited.** Battery loss calls for a latched shutdown and a verified cold restart. Uninterrupted output, hot swapping and continuous power ratings have yet to be demonstrated. The repository contains no routed PCB or production firmware. Keep batteries and appliances disconnected.
+
+[Illustrated design review](l32/L32_Review.pdf) · [Design guide](l32/README.md) · [Engineering milestones](https://github.com/streydog-agent/modular-ups/milestones) · [Open issues](https://github.com/streydog-agent/modular-ups/issues)
+
+![Deployed compact system with the inverter on the left, controller, three source stations and tail cap](l32/mechanical/review/Row.png)
+
+## What fits in the kit
+
+The compact kit measures **314 × 282 × 224 mm** in FreeCAD, or **19.835 L**. That includes the 450 W class inverter, controller, three source housings, six clamps and leads, covers, tail and case. Batteries travel separately. The 1,500 W class inverter and its additional capacitor bank are a separate option.
+
+| Configuration | FreeCAD assembly | STEP export |
+| --- | --- | --- |
+| Packed travel case | [Packed](l32/mechanical/models/L32_Packed.FCStd) | [Packed STEP](l32/mechanical/models/L32_Packed.step) |
+| Three sources and compact inverter | [Deployed](l32/mechanical/models/L32_Deployed.FCStd) | [Deployed STEP](l32/mechanical/models/L32_Deployed.step) |
+| Large inverter fit check | [Upgrade](l32/mechanical/models/L32_Upgrade.FCStd) | [Upgrade STEP](l32/mechanical/models/L32_Upgrade.step) |
+| Fourteen-source example | [Expansion](l32/mechanical/models/L32_Expansion.FCStd) | [Expansion STEP](l32/mechanical/models/L32_Expansion.step) |
+
+Download the [standalone viewer](l32/mechanical/review/L32_viewer.html) and open it locally in a WebGL 2 browser. Choose **Configure** to vary the chain from 1 to 16 stations, **Layers** to see packing order, or **Source** to inspect the power stage. The models reserve space for components. Physical fit, tolerance, sealing and cooling still need tests.
+
+<details>
+<summary>See the packing order and source module</summary>
+
+| Travel case | Source module |
+| --- | --- |
+| ![Exploded case showing the three clamp pairs and removable inverter](l32/mechanical/review/Layers.png) | ![Source enclosure showing the fan inlet, docking face and isolated clock contacts](l32/mechanical/review/Source.png) |
+
+</details>
+
+## Electrical design
+
+Open the project in KiCad 9 with its sibling library folder intact. Each hierarchy includes a representative source station. The 821 references include functional blocks and omitted parts. The [population table](l32/electrical/population.csv) records which parts each variant omits.
+
+| Variant | Project | Schematic |
+| --- | --- | --- |
+| Compact | [Battery_L32](l32/electrical/kicad/Battery_L32.kicad_pro) | [PDF](l32/electrical/Battery_L32.pdf) |
+| Expanded bank | [Upgrade_L32](l32/electrical/upgrade/Upgrade_L32.kicad_pro) | [PDF](l32/electrical/Upgrade_L32.pdf) |
+| Instrument only | [Instrument_L32](l32/electrical/instrument/Instrument_L32.kicad_pro) | [PDF](l32/electrical/Instrument_L32.pdf) |
+
+Start with M05 for power conversion, M11 for the LM5170-Q1, M12–M14 for protection and cooling, and S18/M18 for clock distribution. The [net audit](l32/electrical/verification/net_audit.md) covers schematic connections. The earlier [L3.1 space study](l31/floorplan/README.md) contains only drawing-layer graphics. All current symbols remain excluded from board transfer.
+
+| Quantity | L3.2 interpretation |
+| --- | --- |
+| Battery input | 10 A total average ceiling per source. The offline scheduler caps the boost command at 9 A and reserves auxiliary current. |
+| Output branch | 6 A continuous RMS including ripple, 8 A repetitive crest and 240 W mean are simultaneous design limits. At 48 V that limits mean export to 5 A before margin. |
+| Dispatch | Provisional boost input budgets of 216 W through 24.4 V loaded upper bound and 208 W above that. No unqualified source receives permission. |
+| Clock | The head distributes an isolated 100 kHz reference. Fixed phase slots give 120° spacing with three sources. A missing battery leaves a vacant slot during shutdown. |
+| System output | Inverter nameplate and usable AC power differ. The 24 / 18 / 12 V example projects 200 W at an assumed 88% net source efficiency. Actual authorization is zero. |
+
+**Proposed L3.3 work** includes evaluating a 15 A battery input, precision current and power measurement and a target of at least 235 W from qualifying sources under a 240 W ceiling. These proposals require review. They have no effect on the L3.2 limits.
+
+## Review and reproduce
+
+The [integrated analysis](l32/checks/README.md) explains the assumptions behind the [thermal study](l32/thermal/README.md), [protection study](l32/protection/README.md), [clock RTL and simulation](l32/clock/README.md) and [dispatch results](l32/dispatch/Dispatch.csv). Check the [qualification register](l32/checks/Qualification.csv) before interpreting any pass. Thermal margins assume installed airflow. Capacitor fault interruption, contact isolation, trip timing and the real inverter response remain open.
+
+Run these read-only checks from the root with Python 3.11 or later. Node.js adds viewer syntax validation.
+
+```sh
+python3 -B l32/checks/audit.py
+python3 -B l32/clock/check_mapping.py
+```
+
+To regenerate the offline studies in a writable copy, use `bash l32/reproduce.sh` with NumPy, SciPy and Icarus Verilog 12. This replaces generated tables. The [reproduction instructions](l32/README.md#reproduction) cover optional KiCad, FreeCAD, Blender and report builds.
+
+## Design history
+
+| Stage | Evidence |
+| --- | --- |
+| Current L3.2 | [Synchronized module package](l32/README.md) and [qualification work](l32/checks/Qualification.csv) |
+| L3.1 | [Engineering package](l31/README.md), [loop stability](l31/stability/README.md), [mixed-source study](l31/multisource/README.md), [actions](l31/review/Actions.csv) and [verification](l31/review/Verification.csv) |
+| L3 | [Expandable mechanical concept](chain/README.md), [design review](tdr/README.md) and [36 findings](tdr/decisions/Findings.csv) |
+| C3 and Rev D | [Fixed-slot concept](compact/README.md), [original requirements](references/Battery_Module_Design_RevD.md), [initial package](REV_D.md) and [open decisions](verification/issues.csv) |
+
+Earlier models are retained for comparison. L3.2 supersedes their dimensions and calculations where they differ. Trace open decisions explicitly before changing the operating envelope. Supplier links and part candidates are recorded with each study.
