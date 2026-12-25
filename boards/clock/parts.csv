@@ -1,0 +1,32 @@
+Board,Reference,Candidate,Footprint,X_mm,Y_mm,Angle_deg,Function,Release
+ClockHead,J3804,Logic + POR,Connector_Wire:SolderWire-0.15sqmm_1x03_P4mm_D0.5mm_OD1.5mm,5,12,-90,External regulator and active-high reset,HOLD
+ClockHead,X3801,ASE 10MHz 3V3,Oscillator:Oscillator_SMD_Abracon_ASE-4Pin_3.2x2.5mm,20,16.38,0,CMOS reference,HOLD
+ClockHead,C3805,100n X7R,Capacitor_SMD:C_0805_2012Metric,16.5,16.38,-90,XO bypass,HOLD
+ClockHead,C3807,4u7 X7R,Capacitor_SMD:C_1206_3216Metric,9.5,14,-90,Logic bulk,HOLD
+ClockHead,U3805,74HC390D,Package_SO:SOIC-16_3.9x9.9mm_P1.27mm,30,20,0,Two ripple counters with falling-edge clocks,HOLD
+ClockHead,R3803,10k 1%,Resistor_SMD:R_0805_2012Metric,12.5,20,-90,Pull reset high if external drive is open,HOLD
+ClockHead,C3804,100n X7R,Capacitor_SMD:C_0805_2012Metric,32.475,12.5,0,HC390 bypass,HOLD
+ClockHead,J3805,Isolated 5 V in,Connector_Wire:SolderWire-0.15sqmm_1x02_P4mm_D0.5mm_OD1.5mm,65,10,90,External isolated current-limited 5 V,HOLD
+ClockHead,U3801,ISO1450DW,Package_SO:SOIC-16W_7.5x10.3mm_P1.27mm,49,20,0,Fixed TX,HOLD
+ClockHead,C3801,100n X7R,Capacitor_SMD:C_0805_2012Metric,41,16.19,-90,VCC1 bypass,HOLD
+ClockHead,C3802,100n X7R,Capacitor_SMD:C_0805_2012Metric,57,16.19,-90,VCC2 bypass,HOLD
+ClockHead,C3803,1u X7R,Capacitor_SMD:C_0805_2012Metric,59.6,13.25,-90,Link decoupling,HOLD
+ClockHead,C3806,10u X7R,Capacitor_SMD:C_1206_3216Metric,62.5,13.25,-90,TX bulk per SLLSF22I section 9.3,HOLD
+ClockHead,R3801,120R 1% 0.5W,Resistor_SMD:R_2010_5025Metric,61,20,90,A/B end termination,HOLD
+ClockHead,J3801,To first sidecar,Connector_Wire:SolderWire-0.15sqmm_1x04_P4mm_D0.5mm_OD1.5mm,72,26,90,"Harness to sidecar, 1 to 1",HOLD
+ClockTap,J1801,From head,Connector_Wire:SolderWire-0.15sqmm_1x04_P4mm_D0.5mm_OD1.5mm,56,14,90,Incoming sidecar harness,HOLD
+ClockTap,U1801,ISO1450DW,Package_SO:SOIC-16W_7.5x10.3mm_P1.27mm,43,8,0,Fixed RX,HOLD
+ClockTap,C1801,100n X7R,Capacitor_SMD:C_0805_2012Metric,35,4.1899999999999995,-90,VCC1 bypass,HOLD
+ClockTap,C1802,100n X7R,Capacitor_SMD:C_0805_2012Metric,51,4.1899999999999995,-90,VCC2 bypass,HOLD
+ClockTap,C1803,1u X7R,Capacitor_SMD:C_0805_2012Metric,52,12,-90,Link decoupling,HOLD
+ClockTap,J1802,To next,Connector_Wire:SolderWire-0.15sqmm_1x04_P4mm_D0.5mm_OD1.5mm,63,14,90,Outgoing sidecar harness,HOLD
+ClockTap,J1805,Local RX logic,Connector_Wire:SolderWire-0.15sqmm_1x03_P4mm_D0.5mm_OD1.5mm,27,4,-90,"Local 3.3 V, clock output and local return",HOLD
+ClockTail,J1806,Cap harness,Connector_Wire:SolderWire-0.15sqmm_1x02_P4mm_D0.5mm_OD1.5mm,3.2,11.5,90,Pad 1 to J1803.2 and pad 2 to J1803.3,HOLD
+ClockTail,R1803,120R 1% 0.5W,Resistor_SMD:R_2010_5025Metric,10.4,9.5,90,A/B end termination,HOLD
+Service,J1301,J107  S1 / S2,Connector_Wire:SolderWire-0.15sqmm_1x02_P4mm_D0.5mm_OD1.5mm,11,30,90,S1 CANH and S2 CANL,HOLD
+Service,TP1301,CAN access,TestPoint:TestPoint_2Pads_Pitch2.54mm_Drill0.8mm,19,29.27,90,Unpowered continuity only,HOLD
+Service,R1301,120R 1% 0.5W,Resistor_SMD:R_2010_5025Metric,25,28,90,Far end CAN termination,HOLD
+Service,J1302,J107  S7 / S8,Connector_Wire:SolderWire-0.15sqmm_1x02_P4mm_D0.5mm_OD1.5mm,11,19,90,S7 HEALTH forward and S8 return,HOLD
+Service,R1302,2k20 1%,Resistor_SMD:R_0805_2012Metric,25,17,90,HEALTH code at nominal 2 mA,HOLD
+Service,J1303,J107  S9 / S10,Connector_Wire:SolderWire-0.15sqmm_1x02_P4mm_D0.5mm_OD1.5mm,11,8,90,S9 DOCK forward and S10 return,HOLD
+Service,R1303,3k32 1%,Resistor_SMD:R_0805_2012Metric,25,6,90,DOCK code at nominal 1 mA,HOLD

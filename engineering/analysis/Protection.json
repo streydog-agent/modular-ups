@@ -1,0 +1,147 @@
+{
+  "timer": {
+    "timed_pickup_nominal_A": 13.953488,
+    "timer_nominal_82p3uA_ms": 1.071675,
+    "timer_nominal_85uA_ms": 1.034904,
+    "fast_estimate_ms": 0.736169,
+    "slow_estimate_ms": 1.922395,
+    "retry_equilibrium_high_V": 0.3535,
+    "HV_short_trip_A_screen": [
+      17.176703,
+      22.289767
+    ],
+    "LV_short_trip_A_screen": [
+      16.288253,
+      24.316109
+    ]
+  },
+  "rms_pickup_A": {
+    "baseline": [
+      4.649457,
+      5.965741
+    ],
+    "tighter_trial": [
+      4.800288,
+      5.769799
+    ]
+  },
+  "guard_by_forced_W": {
+    "208": {
+      "rows": 10,
+      "max_sense_rms_A": 4.598215,
+      "trial_rms_margin_A": 0.202073,
+      "peak_margin_A": 1.272678,
+      "reverse_margin_A": 3.478299,
+      "RMS_margin_A": 0.051242,
+      "early_margin_W": 12.046074
+    },
+    "216": {
+      "rows": 10,
+      "max_sense_rms_A": 4.762971,
+      "trial_rms_margin_A": 0.037317,
+      "peak_margin_A": 1.147902,
+      "reverse_margin_A": 3.589365,
+      "RMS_margin_A": -0.113515,
+      "early_margin_W": 4.046848
+    },
+    "235": {
+      "rows": 10,
+      "max_sense_rms_A": 5.19125,
+      "trial_rms_margin_A": -0.390961,
+      "peak_margin_A": 0.544604,
+      "reverse_margin_A": 3.838124,
+      "RMS_margin_A": -0.541793,
+      "early_margin_W": -15.015274
+    },
+    "240": {
+      "rows": 10,
+      "max_sense_rms_A": 5.294055,
+      "trial_rms_margin_A": -0.493767,
+      "peak_margin_A": 0.46693,
+      "reverse_margin_A": 3.907255,
+      "RMS_margin_A": -0.644598,
+      "early_margin_W": -20.015044
+    }
+  },
+  "LV_FAST": [
+    {
+      "downstream_uF": 0,
+      "latency_limit_us": 11.9,
+      "at_10us_A": 25.882353
+    },
+    {
+      "downstream_uF": 1,
+      "latency_limit_us": 11.303532,
+      "at_10us_A": 26.24347
+    },
+    {
+      "downstream_uF": 3.2,
+      "latency_limit_us": 9.962825,
+      "at_10us_A": 27.020945
+    },
+    {
+      "downstream_uF": 10,
+      "latency_limit_us": 5.532392,
+      "at_10us_A": 29.293881
+    }
+  ],
+  "Q_cooling_sensitivity": [
+    {
+      "fet_factor": 1,
+      "resistance_mohm": 14.174796,
+      "extra_W": -0.58252,
+      "Q_plus_W": 41.275022,
+      "rise_K": 26.814492,
+      "thermal_ceiling_K_W": 0.726832
+    },
+    {
+      "fet_factor": 1.5,
+      "resistance_mohm": 16.704796,
+      "extra_W": -0.32952,
+      "Q_plus_W": 41.528022,
+      "rise_K": 26.978854,
+      "thermal_ceiling_K_W": 0.722404
+    },
+    {
+      "fet_factor": 2,
+      "resistance_mohm": 19.234796,
+      "extra_W": -0.07652,
+      "Q_plus_W": 41.781022,
+      "rise_K": 27.143217,
+      "thermal_ceiling_K_W": 0.718029
+    }
+  ],
+  "joint": [
+    {
+      "added_mohm": 0.05,
+      "loss_at_64A_W": 0.2048,
+      "drop_at_64A_mV": 3.2
+    },
+    {
+      "added_mohm": 0.1,
+      "loss_at_64A_W": 0.4096,
+      "drop_at_64A_mV": 6.4
+    },
+    {
+      "added_mohm": 0.25,
+      "loss_at_64A_W": 1.024,
+      "drop_at_64A_mV": 16.0
+    },
+    {
+      "added_mohm": 0.4,
+      "loss_at_64A_W": 1.6384,
+      "drop_at_64A_mV": 25.6
+    },
+    {
+      "added_mohm": 0.5,
+      "loss_at_64A_W": 2.048,
+      "drop_at_64A_mV": 32.0
+    },
+    {
+      "added_mohm": 1.0,
+      "loss_at_64A_W": 4.096,
+      "drop_at_64A_mV": 64.0
+    }
+  ],
+  "powered_release": false
+}

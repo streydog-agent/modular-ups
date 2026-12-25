@@ -2,11 +2,19 @@
 
 A portable 48 V power system designed to combine batteries of different voltages. Each battery has its own current-controlled boost converter. The sources connect in a chain to a controller and a removable AC inverter. A coded end cap closes the chain.
 
-**L3.2 is the current engineering study. Power remains inhibited.** Battery loss calls for a latched shutdown and a verified cold restart. Uninterrupted output, hot swapping and continuous power ratings have yet to be demonstrated. The repository contains no routed PCB or production firmware. Keep batteries and appliances disconnected.
+**L3.2 is the current engineering study. Power remains inhibited.** Battery loss calls for a latched shutdown and a verified cold restart. Uninterrupted output, hot swapping and continuous power ratings have yet to be demonstrated. Nine standalone KiCad cards now have routed copper. The full power system and production firmware remain incomplete. Keep batteries and appliances disconnected.
 
 [Illustrated design review](l32/L32_Review.pdf) · [Design guide](l32/README.md) · [Roadmap](ROADMAP.md) · [Engineering milestones](https://github.com/streydog-agent/modular-ups/milestones) · [Open issues](https://github.com/streydog-agent/modular-ups/issues)
 
 ![Deployed compact system with the inverter on the left, controller, three source stations and tail cap](l32/mechanical/review/Row.png)
+
+## Routed boards
+
+[Open the board guide](boards/README.md) · [View the illustrated layer atlas](boards/review/Copper.pdf) · [Download the interactive HTML](https://raw.githubusercontent.com/streydog-agent/modular-ups/main/boards/review/Explore.html) · [FreeCAD placement](boards/review/Installation.FCStd) · [Phase 1–4 results](engineering/README.md)
+
+![BoostLeg copper and component locations](boards/review/BoostLeg.png)
+
+All nine engineering cards passed local ERC, DRC, connectivity and schematic parity. They cover parts of the power stage, protection, interlock, clock chain and coded tail. The [independent automated review](engineering/Review.md) found assembly and protection problems outside those checks. **Fabrication and power remain on hold.**
 
 ## What fits in the kit
 
@@ -40,7 +48,7 @@ Open the project in KiCad 9 with its sibling library folder intact. Each hierarc
 | Expanded bank | [Upgrade_L32](l32/electrical/upgrade/Upgrade_L32.kicad_pro) | [PDF](l32/electrical/Upgrade_L32.pdf) |
 | Instrument only | [Instrument_L32](l32/electrical/instrument/Instrument_L32.kicad_pro) | [PDF](l32/electrical/Instrument_L32.pdf) |
 
-Start with M05 for power conversion, M11 for the LM5170-Q1, M12–M14 for protection and cooling, and S18/M18 for clock distribution. The [net audit](l32/electrical/verification/net_audit.md) covers schematic connections. The earlier [L3.1 space study](l31/floorplan/README.md) contains only drawing-layer graphics. All current symbols remain excluded from board transfer.
+Start with M05 for power conversion, M11 for the LM5170-Q1, M12–M14 for protection and cooling, and S18/M18 for clock distribution. The [net audit](l32/electrical/verification/net_audit.md) covers schematic connections. The earlier [L3.1 space study](l31/floorplan/README.md) contains only drawing-layer graphics. All system-level symbols remain excluded from direct board transfer. The routed cards have their own physical schematics.
 
 | Quantity | L3.2 interpretation |
 | --- | --- |
@@ -54,7 +62,7 @@ Start with M05 for power conversion, M11 for the LM5170-Q1, M12–M14 for protec
 
 ## Next work
 
-Start with [#1 · the operating envelope](https://github.com/streydog-agent/modular-ups/issues/1) and the [phased roadmap](ROADMAP.md). The [verification index](TRACEABILITY.md) maps the earlier decisions, review findings and qualification checks to GitHub issues. For the planned board views, follow [#21 · power routing](https://github.com/streydog-agent/modular-ups/issues/21), [#22 · sensing and controls](https://github.com/streydog-agent/modular-ups/issues/22), [#23 · controller and dock interfaces](https://github.com/streydog-agent/modular-ups/issues/23) and [#24 · the component atlas](https://github.com/streydog-agent/modular-ups/issues/24).
+Start with [#1 · the operating envelope](https://github.com/streydog-agent/modular-ups/issues/1) and the [phased roadmap](ROADMAP.md). The [verification index](TRACEABILITY.md) maps the earlier decisions, review findings and qualification checks to GitHub issues. For work remaining on the boards, follow [#21 · power routing](https://github.com/streydog-agent/modular-ups/issues/21), [#22 · sensing and controls](https://github.com/streydog-agent/modular-ups/issues/22), [#23 · controller and dock interfaces](https://github.com/streydog-agent/modular-ups/issues/23) and [#24 · the component atlas](https://github.com/streydog-agent/modular-ups/issues/24).
 
 ## Review and reproduce
 

@@ -4,7 +4,8 @@ os.environ['OPENBLAS_NUM_THREADS']='1'
 import numpy as np
 from limits import save,limits
 
-def sample(case, n=1024, *, aux_W=103, skew_ns=0., modes=None, slot_only=False, point=None):
+def sample(case, n=1024, *, aux_W=103, skew_ns=0., modes=None, slot_only=False, point=None,
+           bus_override=None, forced_watts=None, stride=None, include_can=False):
     tag,u,ac=case
     allids=np.arange(1,len(u)+1)
     original=np.array(u,float)
@@ -14,11 +15,13 @@ def sample(case, n=1024, *, aux_W=103, skew_ns=0., modes=None, slot_only=False, 
         for mode,f,bus,bulk,branch in [('rated',100000.,48.,.033,.070),('stress',90000.,46.,.033,.070),
              ('cold',90000.,46.,.095,.100),('pll',75000.,46.,.033,.070),('pll_low_R',75000.,46.,.020,.020),('min_clock',67500.,46.,.033,.180),('cold_slow',67500.,46.,.095,.180)]:
             if modes and mode not in modes: continue
+            if bus_override is not None: bus=bus_override
             mean=np.full(len(volt),stress) if mode=='rated' else np.minimum(9.1,216/(volt*61/60))
             vpost=volt if mode=='rated' else volt*61/60
             # Effective converter 88% for rated, 94% as adverse branch sensitivity.
             eff=.88 if mode=='rated' else .94
-            if tag in ('T208','T216','T240'):
+            if tag in ('T208','T216','T240') or forced_watts is not None:
+                if forced_watts is not None: ac=forced_watts
                 vpost[:]=31.5
                 mean[:]=8 if ac<=216 else 9.1
                 z=.00075+.9*branch
@@ -53,7 +56,7 @@ def sample(case, n=1024, *, aux_W=103, skew_ns=0., modes=None, slot_only=False, 
             for clocks in ['slots','free']:
                 if slot_only and clocks!='slots':continue
                 if clocks=='slots':
-                    slot=np.round(1000*((ids-1)*(5 if tag=='C' else 1)%len(u))/len(u))/1000
+                    slot=np.round(1000*((ids-1)*(stride if stride is not None else (5 if tag=='C' else 1))%len(u))/len(u))/1000
                     # Opposite sides of a station-to-station skew budget, odd versus even.
                     slot=slot+f*skew_ns*1e-9*((ids%2)-.5)
                     r=np.exp(-a*(slot-q))
@@ -74,7 +77,7 @@ def sample(case, n=1024, *, aux_W=103, skew_ns=0., modes=None, slot_only=False, 
                     sensed=br*h[:,:,None]
                     sh,sl,sr=env(sensed)
                     power_pk=env((sensed+vs/(.2*48))/(1+s*1e-3*48/49)[:,:,None])[0]
-                    yield dict(case=tag,lost=lost,condition=mode,kHz=f/1000,volts=bus,bulk_mohm=bulk*1000,branch_mohm=branch*1000,
+                    row=dict(case=tag,lost=lost,condition=mode,kHz=f/1000,volts=bus,bulk_mohm=bulk*1000,branch_mohm=branch*1000,
                         phases=clocks,correction=corr,OR_positive=bool(valid),peak_A=max(dc+hi),min_A=min(dc+lo),
                         RMS_bound_A=max(np.hypot(dc,rip)),inductor_peak_A=max(pk),output_Vmax_bound=max(vout+env(vs)[0]),
                         covariance_bound_W=max(vr*rip),LP_ripple_bound_W=max(power_pk*vout),sense_peak_A=max(dc+sh),
@@ -82,6 +85,13 @@ def sample(case, n=1024, *, aux_W=103, skew_ns=0., modes=None, slot_only=False, 
                         peak_margin_A=6.86722578-max(dc+sh),reverse_margin_A=.68057286+min(dc+sl),
                         RMS_margin_A=4.64945696-max(np.hypot(dc,sr)),P_avg_bound_W=max(vout*dc+vr*rip),
                         PWM_margin_to_8A=8-max(dc+hi),RMS_margin_to_6A=6-max(np.hypot(dc,rip)))
+                    if include_can:
+                        # Net into each local bank, then split across the two electrolytics and bypass.
+                        injection=ip[:,:,None]*eye
+                        bank=injection-b
+                        if clocks=='slots': bank=(bank*r[:,None,:]).sum(axis=-1,keepdims=True)
+                        row['can_52_A']=max(env(bank*(1.04*zc/zbulk)[:,:,None])[2])
+                    yield row
 if __name__=='__main__':
     rows=[]
     for c in [('A',[24,18,12],200),('B',[24,24,24,18,12],450),('C',[24]*12+[12,12],1500)]:

@@ -2,15 +2,21 @@
 
 [Current design](README.md) · [Live milestones](https://github.com/streydog-agent/modular-ups/milestones) · [Evidence index](TRACEABILITY.md)
 
-The current design stops at schematics, mechanical envelopes, clock RTL and offline models. The [input feasibility decision](studies/L33_Feasibility/Decision.md) retains 10 A total average per battery. The 15 A proposal is deferred. Preserve the 6 A RMS, 8 A peak and 240 W mean branch constraints. GitHub holds the current status. The phase numbers below describe work packages and are independent of the test phases in the original verification matrix.
+The [phase 1–4 evidence index](engineering/README.md) now includes [nine routed KiCad cards](boards/README.md), a FreeCAD fit check, host-only controls and an [automated review](engineering/Review.md). Product layout approval, manufacture and all energized work remain on hold. The [input feasibility decision](studies/L33_Feasibility/Decision.md) retains 10 A total average per battery. The 15 A proposal is deferred. Preserve the 6 A RMS, 8 A peak and 240 W mean branch constraints. GitHub holds the current status. The phase numbers below describe work packages and are independent of the test phases in the original verification matrix.
 
-## Start here
+## Current priorities
+
+1. Resolve the two failed wire exits, the independent trip latch and shared sensor failures. Complete the cutoff, bank discharge and contact proof circuits.
+2. Keep the compact three-station chain as the first validation target. The [installed clock study](engineering/analysis/README.md) missed the 15 ns allocation in every modeled fourteen- and sixteen-station case.
+3. Repeat schematic, PCB and mechanical review on complete assemblies. Require a separate [recorded release](engineering/Signoff.csv) before each physical stage.
+
+## Work sequence
 
 1. [#1 · Set the operating and service limits](https://github.com/streydog-agent/modular-ups/issues/1). Reconcile the Rev D brief and L3.2 configuration before promising an output rating.
 2. Run [#2 · input current and power budget](https://github.com/streydog-agent/modular-ups/issues/2), [#3 · safety and fixture gates](https://github.com/streydog-agent/modular-ups/issues/3) and [#4 · reproducible checks](https://github.com/streydog-agent/modular-ups/issues/4) in parallel.
 3. Split component, interface, thermal and enclosure work once the relevant limits are known. Begin the digital work as its inputs become available. Bring the evidence together at [#19 · the independent design review](https://github.com/streydog-agent/modular-ups/issues/19).
 
-For a board walkthrough, follow [#20 · the verified library](https://github.com/streydog-agent/modular-ups/issues/20), [#21 · power routing](https://github.com/streydog-agent/modular-ups/issues/21), [#22 · mixed-signal routing](https://github.com/streydog-agent/modular-ups/issues/22), [#23 · controller and bank routing](https://github.com/streydog-agent/modular-ups/issues/23) and [#24 · the component atlas](https://github.com/streydog-agent/modular-ups/issues/24). This sequence produces the first routed boards and reference-level placement views.
+For a board walkthrough, follow [#20 · the verified library](https://github.com/streydog-agent/modular-ups/issues/20), [#21 · power routing](https://github.com/streydog-agent/modular-ups/issues/21), [#22 · mixed-signal routing](https://github.com/streydog-agent/modular-ups/issues/22), [#23 · controller and bank routing](https://github.com/streydog-agent/modular-ups/issues/23) and [#24 · the component atlas](https://github.com/streydog-agent/modular-ups/issues/24). The exploratory cards are available now. The complete product requires the remaining circuit, harness and review work.
 
 ## Release path
 

@@ -1,0 +1,312 @@
+(kicad_sch (version 20250114) (generator "eeschema")
+(uuid "f64c824e-1c68-569d-aaa0-0b2eabbef145") (paper "A4")
+(title_block (title "M05   /   Local DC link reservoir") (rev "L3.2 / review")
+(comment 1 "10 A average input limit    |    UNPOWERED    |    NO FAB"))
+(lib_symbols
+(symbol "Device:C_Polarized"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0.254)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "C"
+			(at 0.635 2.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "C_Polarized"
+			(at 0.635 -2.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 0.9652 -3.81 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Polarized capacitor"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_keywords" "cap capacitor"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_fp_filters" "CP_*"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(symbol "C_Polarized_0_1"
+			(rectangle
+				(start -2.286 0.508)
+				(end 2.286 1.016)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -1.778 2.286) (xy -0.762 2.286)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -1.27 2.794) (xy -1.27 1.778)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(rectangle
+				(start 2.286 -0.508)
+				(end -2.286 -1.016)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+		)
+		(symbol "C_Polarized_1_1"
+			(pin passive line
+				(at 0 3.81 270)
+				(length 2.794)
+				(name "~"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -3.81 90)
+				(length 2.794)
+				(name "~"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no))
+(symbol "Connector_Generic:Conn_01x01"
+		(pin_names
+			(offset 1.016)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "J"
+			(at 0 2.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Conn_01x01"
+			(at 0 -2.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_keywords" "connector"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_fp_filters" "Connector*:*_1x??_*"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(symbol "Conn_01x01_1_1"
+			(rectangle
+				(start -1.27 1.27)
+				(end 1.27 -1.27)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+			(rectangle
+				(start -1.27 0.127)
+				(end 0 -0.127)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(pin passive line
+				(at -5.08 0 0)
+				(length 3.81)
+				(name "Pin_1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)))
+(text "02   /   SOURCE MODULE      •      DC LINK RESERVOIR" (exclude_from_sim no)(at 15.2400 17.7800 0) (effects (font (size 2.4 2.4) (bold yes)) (justify left)) (uuid "f3651c5d-58fc-56e4-b1c5-cdb57017aa65"))
+(text "M05     /     two radial cans     /     paired connection to BoostLeg J555" (exclude_from_sim no)(at 15.2400 24.1300 0) (effects (font (size 1.35 1.35) (bold no)) (justify left)) (uuid "7a47397d-df1c-54d9-ba2f-5444b36dd053"))
+(text "UNPOWERED     •     NO FAB" (exclude_from_sim no)(at 210.8200 17.7800 0) (effects (font (size 1.9 1.9) (bold yes)) (justify left)) (uuid "131053fb-a44e-57d4-93c3-9e04b37a1f65"))
+(text "Nominal 940 µF   /   100 V nameplate" (exclude_from_sim no)(at 210.8200 24.1300 0) (effects (font (size 1.35 1.35) (bold no)) (justify left)) (uuid "dbbdca88-2e61-5d6b-8e1b-d275e6ae1d4d"))
+(text "BULK STORAGE     /     HV_LOCAL is upstream of D504" (exclude_from_sim no)(at 16.5100 43.1800 0) (effects (font (size 1.6 1.6) (bold yes)) (justify left)) (uuid "e53dfbbf-cc77-5847-b8d1-eb1b2e7c2ea4"))
+(symbol (lib_id "Connector_Generic:Conn_01x01") (at 41.9100 62.2300 180)(unit 1)(exclude_from_sim no)(in_bom no)(on_board yes)(dnp no)(uuid "bf6190d7-61f8-5a58-b0e6-bfe254e556e1")(property "Reference" "J558" (at 38.1000 60.9600 0) (effects (font (size 1.14 1.14)) (justify left) ))(property "Value" "HV_LOCAL" (at 38.1000 63.5000 0) (effects (font (size 1.14 1.14)) (justify left) ))(property "Footprint" "Connector_Wire:SolderWirePad_1x01_SMD_5x10mm" (at 38.1000 66.0400 0) (effects (font (size 1.14 1.14)) (justify left) (hide yes)))(property "Datasheet" "" (at 38.1000 68.5800 0) (effects (font (size 1.14 1.14)) (justify left) (hide yes)))(pin "1" (uuid "25612cef-1fc6-5061-9605-449d01f23ce9"))(instances (project "BulkBank" (path "/f64c824e-1c68-569d-aaa0-0b2eabbef145" (reference "J558")(unit 1)))))
+(symbol (lib_id "Connector_Generic:Conn_01x01") (at 41.9100 107.9500 180)(unit 1)(exclude_from_sim no)(in_bom no)(on_board yes)(dnp no)(uuid "4eadcbfa-9e4b-5463-ac6f-94044ce06a8a")(property "Reference" "J559" (at 38.1000 106.6800 0) (effects (font (size 1.14 1.14)) (justify left) ))(property "Value" "PGND" (at 38.1000 109.2200 0) (effects (font (size 1.14 1.14)) (justify left) ))(property "Footprint" "Connector_Wire:SolderWirePad_1x01_SMD_5x10mm" (at 38.1000 111.7600 0) (effects (font (size 1.14 1.14)) (justify left) (hide yes)))(property "Datasheet" "" (at 38.1000 114.3000 0) (effects (font (size 1.14 1.14)) (justify left) (hide yes)))(pin "1" (uuid "baf3545b-18f6-5f09-aa49-76f0cd57a6d0"))(instances (project "BulkBank" (path "/f64c824e-1c68-569d-aaa0-0b2eabbef145" (reference "J559")(unit 1)))))
+(label "HV_LOCAL" (at 63.5000 62.2300 0) (effects (font (size 1.14 1.14)) (justify left bottom)) (uuid "df4790a9-f172-562d-9637-651b1f95dacf"))
+(label "PGND" (at 63.5000 107.9500 0) (effects (font (size 1.14 1.14)) (justify left bottom)) (uuid "507e56e4-14e9-518b-93b2-2ee88441b741"))
+(wire (pts (xy 46.9900 62.2300) (xy 83.8200 62.2300))(stroke (width 0)(type default)) (uuid "44d38f6b-0e45-50af-ad26-1b576a1b42b8"))
+(wire (pts (xy 83.8200 62.2300) (xy 125.7300 62.2300))(stroke (width 0)(type default)) (uuid "f43a0489-f41d-5112-968d-6d7bd1ba0aaa"))
+(junction (at 83.8200 62.2300)(diameter 0)(color 0 0 0 0) (uuid "715a7f78-bbf1-5297-b69e-f4085a3279b5"))
+(wire (pts (xy 46.9900 107.9500) (xy 83.8200 107.9500))(stroke (width 0)(type default)) (uuid "490f1339-0a79-55c7-94e7-2daf6d0a96cc"))
+(wire (pts (xy 83.8200 107.9500) (xy 125.7300 107.9500))(stroke (width 0)(type default)) (uuid "ec9918ac-5317-516c-91ca-d6340412c7ff"))
+(junction (at 83.8200 107.9500)(diameter 0)(color 0 0 0 0) (uuid "1ae8e72c-922e-5966-b04b-e8140d37c5af"))
+(symbol (lib_id "Device:C_Polarized") (at 83.8200 85.0900 0)(unit 1)(exclude_from_sim no)(in_bom yes)(on_board yes)(dnp no)(uuid "3b9feeb2-961e-5af9-a5d4-e20ae413ec6a")(property "Reference" "C502" (at 87.6300 83.8200 0) (effects (font (size 1.14 1.14)) (justify left) ))(property "Value" "UHW2A471MHD" (at 87.6300 86.3600 0) (effects (font (size 1.14 1.14)) (justify left) ))(property "Footprint" "Capacitor_THT:CP_Radial_D12.5mm_P5.00mm" (at 87.6300 88.9000 0) (effects (font (size 1.14 1.14)) (justify left) (hide yes)))(property "Datasheet" "" (at 87.6300 91.4400 0) (effects (font (size 1.14 1.14)) (justify left) (hide yes)))(pin "1" (uuid "a2899f5a-a5fe-599b-8fb7-cad029fde1c6"))(pin "2" (uuid "dec340ca-820c-5ba0-b62f-91e03e7ca8ab"))(instances (project "BulkBank" (path "/f64c824e-1c68-569d-aaa0-0b2eabbef145" (reference "C502")(unit 1)))))
+(wire (pts (xy 83.8200 62.2300) (xy 83.8200 81.2800))(stroke (width 0)(type default)) (uuid "08a0a48f-9018-5c63-9bbc-5d4effd42fa8"))
+(wire (pts (xy 83.8200 88.9000) (xy 83.8200 107.9500))(stroke (width 0)(type default)) (uuid "c5a90793-6c0f-54dd-a365-f8e81ad55fa0"))
+(symbol (lib_id "Device:C_Polarized") (at 125.7300 85.0900 0)(unit 1)(exclude_from_sim no)(in_bom yes)(on_board yes)(dnp no)(uuid "31a4589d-cb61-5d16-a047-86201f4749af")(property "Reference" "C503" (at 129.5400 83.8200 0) (effects (font (size 1.14 1.14)) (justify left) ))(property "Value" "UHW2A471MHD" (at 129.5400 86.3600 0) (effects (font (size 1.14 1.14)) (justify left) ))(property "Footprint" "Capacitor_THT:CP_Radial_D12.5mm_P5.00mm" (at 129.5400 88.9000 0) (effects (font (size 1.14 1.14)) (justify left) (hide yes)))(property "Datasheet" "" (at 129.5400 91.4400 0) (effects (font (size 1.14 1.14)) (justify left) (hide yes)))(pin "1" (uuid "57dbe759-5439-56af-b859-cd0e0bdcf477"))(pin "2" (uuid "347b2197-4b41-5f00-8eaa-6f003a32667d"))(instances (project "BulkBank" (path "/f64c824e-1c68-569d-aaa0-0b2eabbef145" (reference "C503")(unit 1)))))
+(wire (pts (xy 125.7300 62.2300) (xy 125.7300 81.2800))(stroke (width 0)(type default)) (uuid "3849c767-c482-5fdd-b027-e84298c66c93"))
+(wire (pts (xy 125.7300 88.9000) (xy 125.7300 107.9500))(stroke (width 0)(type default)) (uuid "1ef1eb5a-6caf-5d6f-83b5-1eefb1417c63"))
+(text "CONNECTION TO BOOSTLEG" (exclude_from_sim no)(at 166.3700 52.0700 0) (effects (font (size 1.55 1.55) (bold yes)) (justify left)) (uuid "393241f7-325c-5af9-850a-edebb9d968b2"))
+(text "J558   positive   →   J555 pin 1" (exclude_from_sim no)(at 166.3700 62.2300 0) (effects (font (size 1.35 1.35) (bold no)) (justify left)) (uuid "2d18df3d-ba8d-56e7-9d36-094a98b06ef5"))
+(text "J559   return     →   J555 pin 2" (exclude_from_sim no)(at 166.3700 68.5800 0) (effects (font (size 1.35 1.35) (bold no)) (justify left)) (uuid "99667d25-c282-53a4-8af2-61b2ed24df4f"))
+(text "Keep both wires together. Provide strain relief." (exclude_from_sim no)(at 166.3700 78.7400 0) (effects (font (size 1.35 1.35) (bold no)) (justify left)) (uuid "66261583-7b2c-5ef9-aa6e-6d84c7e37d10"))
+(text "Validate ripple sharing and effective impedance." (exclude_from_sim no)(at 166.3700 85.0900 0) (effects (font (size 1.35 1.35) (bold no)) (justify left)) (uuid "b54c02b8-4db8-516d-922f-7c0ecb5b4e05"))
+(text "The six ceramics are local to the switches." (exclude_from_sim no)(at 166.3700 91.4400 0) (effects (font (size 1.35 1.35) (bold no)) (justify left)) (uuid "99fc997c-7f45-56f3-84ac-319825a159da"))
+(text "STORED ENERGY" (exclude_from_sim no)(at 166.3700 105.4100 0) (effects (font (size 1.55 1.55) (bold yes)) (justify left)) (uuid "62af2fa1-d1cd-5dde-9ac1-281b91187b8a"))
+(text "1.30 J nominal at 52.5 V. No discharge circuit here." (exclude_from_sim no)(at 166.3700 115.5700 0) (effects (font (size 1.35 1.35) (bold no)) (justify left)) (uuid "c0a784e2-5d04-5840-b6ad-98847832b8e8"))
+(text "No hot plug. Discharge and verification are external." (exclude_from_sim no)(at 166.3700 121.9200 0) (effects (font (size 1.35 1.35) (bold no)) (justify left)) (uuid "f419d9ca-3f2c-51fb-807e-f4b08ff28d01"))
+(text "PACKAGE CHECKS     /     both capacitors are 470 µF each" (exclude_from_sim no)(at 16.5100 142.2400 0) (effects (font (size 1.55 1.55) (bold yes)) (justify left)) (uuid "e30e4bb5-50f3-580c-80db-f86f033bd4c5"))
+(text "5 mm pitch, 12.5 mm nominal cans. Reserve Ø13 × 42 mm plus vent space per sleeve." (exclude_from_sim no)(at 16.5100 153.6700 0) (effects (font (size 1.35 1.35) (bold no)) (justify left)) (uuid "284fa4cc-9bf7-598e-8164-4f1b1ec630bf"))
+(text "The library body height is illustrative. Provide independent mechanical retention." (exclude_from_sim no)(at 16.5100 160.0200 0) (effects (font (size 1.35 1.35) (bold no)) (justify left)) (uuid "93de7763-106f-5860-9970-a4f353d2eda9"))
+(sheet_instances (path "/" (page "1")))
+(embedded_fonts no))

@@ -1,0 +1,52 @@
+{
+  "guard": {
+    "KiCad": "9.0.2+dfsg-1",
+    "ERC": 0,
+    "DRC": 0,
+    "unconnected": 0,
+    "schematic_parity": 0,
+    "source_pins": 163,
+    "total_native_pins": 186,
+    "logic_cases": 128,
+    "layout": {
+      "segments": 294,
+      "vias": 86,
+      "routed_nets": 35,
+      "kelvin_positive_segments_mm": 6.2485,
+      "kelvin_negative_segments_mm": 6.3314
+    },
+    "ideal_nominal": {
+      "assumed_shunt_ohm": 0.002,
+      "assumed_gain_V_per_V": 100,
+      "assumed_reference_V": 2.5,
+      "bias_V": 0.25,
+      "peak_A": 7.08333,
+      "reverse_A": -0.75,
+      "rms_A": 5.26316,
+      "kelvin_RC_us": 1.0,
+      "power_RC_ms": 0.97959,
+      "power_W_by_OUT_K_V": {
+        "46": 229.8508,
+        "47.9": 229.8644,
+        "48": 229.8443,
+        "50.5": 228.6643
+      }
+    }
+  },
+  "Interlock": {
+    "KiCad": "9.0.2+dfsg-1",
+    "ERC": 0,
+    "DRC": 0,
+    "unconnected": 0,
+    "schematic_parity": 0,
+    "source_pins": 61,
+    "total_native_pins": 78,
+    "logic_cases": 1024,
+    "layout": {
+      "segments": 147,
+      "vias": 45,
+      "routed_nets": 19
+    }
+  },
+  "paired_logic_steps": 40
+}
