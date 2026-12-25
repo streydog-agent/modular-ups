@@ -1,0 +1,24 @@
+{
+  "id": "SYS2",
+  "decision": "HOLD",
+  "reason": "Battery exchange requirements determine the access locks and power paths, so resolve them before freezing the architecture.",
+  "counterargument": "I would support bounded detail work if the owner accepts cold battery service and separate upgrade transport with revised verification criteria.",
+  "findings": [
+    {
+      "title": "Cold service conflicts with exchange acceptance",
+      "priority": "P0",
+      "claim": "R12 excludes live exchange for both inverter options. The inherited rating tests still require a planned battery exchange under load. Passing an omission calculation cannot establish safe release.",
+      "evidence": "tdr/brief/Verification.csv V25 invokes §45 at worst load. V26 invokes references/Battery_Module_Design_RevD.md §44 item 4. Section 37 keeps the chain energized during battery removal.",
+      "recommendation": "Approve cold service explicitly. Revise V25, V26, V31 and V38 to require denial of every energized release and independent §54 proof before unlocking. Retain unplanned loss coverage and defer uninterrupted exchange claims.",
+      "trace": "R12 V25"
+    },
+    {
+      "title": "Upgrade exceeds the storage diagonal in every orientation",
+      "priority": "P1",
+      "claim": "Separate transport under D10 changes the comparison scope. Even the bare modeled upgrade cannot meet the original three-axis comparison.",
+      "evidence": "chain/review/Upgrade_extents.csv gives 520 mm X span. The 335 × 292 × 264 mm reference in documentation/Portability_target.md has a 516.90 mm space diagonal. Its split carry rule retains the complete-kit comparison.",
+      "recommendation": "Before upgrade packaging freeze, approve D10 and record dimensions for each protected bundle. Restrict L01 to the 450 W kit or redesign the upgrade to pass the complete comparison.",
+      "trace": "R01 L01"
+    }
+  ]
+}

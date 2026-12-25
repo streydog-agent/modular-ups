@@ -1,0 +1,21 @@
+Finding,Scenario,Result,Unit,Limits
+ME1.1,Extra pitch per module at 20 L,0.872003,mm,Margins fixed. 3 identical additions.
+ME1.1,Case with +1 mm each source,20.024256,L,Case widened in X
+ME1.2,Separator overlap each edge,0.2,mm,Centered
+SYS2.2,Jackery 2000 v2 diagonal,516.89941,mm,Below 520 mm occupied span
+PWR1.1,Recovery at 200 W,59.809709,ms,"Ideal 180 mF from 46 to 47.52 V, 3 H sources"
+PWR1.1,Recovery at 300 W,143.902817,ms,"Ideal 180 mF from 46 to 47.52 V, 3 H sources"
+EE1.2,Ripple crest at 120 mF,48.907461,V,"No ESR or inverter buffering, linearized"
+EE1.2,Ripple crest at 180 mF,48.764974,V,"No ESR or inverter buffering, linearized"
+SAF2.1,Head voltage after 60 s,18.573292,V,"51 V, 180 mF, 330 ohms only"
+SAF2.1,Energy after 60 s,31.047045,J,"Illustrative remaining head energy, no inference of safe access"
+TH2.1,One worn pole,1.341891,W,Additional 0.40 milliohm at first seam
+TH2.1,Total rise with worn pole,198.388,mV,Before uncertainty
+EE1.1,Indicated at 31.9 s,94.878704,mV,"Two hypothetical parallel 22 kΩ bleeds, ideal diodes"
+EE1.1,Completion including 100 ms hold,33.64313,s,"Illustrative 200 mF, compare 32 s. Bleed selection open."
+PWR2.1,Unequal HHL omit 0,194.8864,W,"No omission at 0. Pack current limits assumed 10, 8 and 6 A."
+PWR2.1,Unequal HHL omit 1,44.512,W,"No omission at 0. Pack current limits assumed 10, 8 and 6 A."
+PWR2.1,Unequal HHL omit 2,76.6144,W,"No omission at 0. Pack current limits assumed 10, 8 and 6 A."
+PWR2.1,Unequal HHL omit 3,152.6464,W,"No omission at 0. Pack current limits assumed 10, 8 and 6 A."
+PWR1.2,Wider H bounds at 9 A,3061.24,W,Upper H 26 V. Exceeds 2944 W aggregate.
+PWR1.2,After one H omission,1469.273651,W,26 V high command cap 8.553 A for H only. Before dynamic proof.

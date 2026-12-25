@@ -1,0 +1,24 @@
+{
+  "id": "EE1",
+  "decision": "HOLD",
+  "reason": "The proposed bank range can exhaust startup time for either inverter and trigger repetitive braking with the upgrade.",
+  "counterargument": "A narrower bank range, verified switched bleeds and measured inverter buffering could preserve both margins.",
+  "findings": [
+    {
+      "title": "Two local bleeds can exhaust precharge time",
+      "priority": "P0",
+      "claim": "Either kit could time out before K_MAIN closure even with the normal dump isolated.",
+      "evidence": "Rev D §§11, 21, 45. Assume ideal diodes, 31.5 V, 200 mF reachable, 22 Ω feed and two permanent 22 kΩ bleeds in parallel. The loaded RC model gives 84.9 mV residual at 31.9 s. With +10 mV error the reading is 94.9 mV, above the 88.0 mV limit. Completion including hold takes 33.64 s.",
+      "recommendation": "Bound actual drains and diode curves. Limit reachable capacitance or switch local bleeds with fail-safe discharge. Require the entire 100 ms proof within 32 s across signed corners.",
+      "trace": "R06 V06"
+    },
+    {
+      "title": "Normal upgrade ripple can cycle the brake",
+      "priority": "P0",
+      "claim": "The proposed brake thresholds overlap permitted continuous operation, risking repeated pulse heating.",
+      "evidence": "Rev D §§17, 41. At 48.48 V mean and 120 mF, the unbuffered 1,500 W example predicts ±0.427 V from 1,875 W at 120 Hz before ESR. Both 48.9 V pickup and 48.4 V release are crossed.",
+      "recommendation": "Coordinate effective capacitance and thresholds against both inverter waveforms. Require zero repetitive braking at steady extremes and 46–50 V at every active tee through worst-phase load rejection.",
+      "trace": "R07 V12 V20"
+    }
+  ]
+}

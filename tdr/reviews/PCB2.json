@@ -1,0 +1,24 @@
+{
+  "id": "PCB2",
+  "decision": "HOLD",
+  "reason": "Both inverter options depend on source continuity checks that can accept a broken sense lead.",
+  "counterargument": "I would support bounded board design if validated insulation limits exclude the overlap or an independent monitor detects the open.",
+  "findings": [
+    {
+      "title": "Leakage can mimic a healthy sense loop",
+      "priority": "P0",
+      "claim": "An open K or J lead plus leakage across the ADC inputs can renew permission indefinitely at zero current.",
+      "evidence": "Rev D §§06 and 22 give 2 MΩ differential bias and 10 µA excitation. Assuming a 20 kΩ bridge in parallel yields 198.02 mV. analysis/model.py proof(0, 0.19802, 0) passes. The ideal overlap spans 14.61–25.32 kΩ.",
+      "recommendation": "Model both polarities including protection leakage and switching noise. Require disjoint fault bands and inhibition within 100 ms for every persistent open across the qualified range. Add independent continuity sensing if bands overlap.",
+      "trace": "R05 V13"
+    },
+    {
+      "title": "Fixture lockout has no mapped release path",
+      "priority": "P1",
+      "claim": "Removing FX01 leaves the PWM and command inhibit asserted under the depicted defaults. The normal operating request remains hypothetical.",
+      "evidence": "electrical/intended_nets.csv FX_BLOCK and electrical/population.csv show R612 pulling U617 and U618 pin 5 to 3.3 V through 10 kΩ in both variants. Only the fixture adds R8924 to that same rail. verification/inhibit.py assumes FX_CLEAR independently.",
+      "recommendation": "Map a mutually exclusive hardware release before layout. Verify the pin truth table permits a qualified normal request and keeps both enables low with fixture present or proof missing.",
+      "trace": "R16 L06"
+    }
+  ]
+}

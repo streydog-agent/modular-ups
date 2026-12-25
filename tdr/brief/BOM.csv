@@ -1,0 +1,33 @@
+ID,Element or reference,Candidate or allocation,Qty in small kit,Size mm or dimension hold,Evidence basis,Outstanding closure
+B01,Carry shell and tray,L3 hard case set,1,314 × 282 × 224,Packed_audit,"Restraint, cushions, tolerance and wear"
+B02,H03 S01–06,Controller body,1,80 × 284 × 112 installed,"head.py, extents",87.5 mm loose width incl. projections
+B03,M01 H02,Repeated converter enclosure,3,86 × 174 × 112 pitch,dock.py,95 mm loose width. 70 × 144 × 1.6 board proxy
+B04,J107,Coded tail,1,26 × 174 × 103 installed allowance,dock.py,"End codes, carrier and independent proof"
+B05,CoverA B,Plain guard,2,12 added per face,Packed_extents,Retention and cycle counting
+B06,X101 X121,Mueller BU-111-2 / -0,3 pairs,107 × 53 × 22 each,"H01, Mueller DS BU-111","Jaw additions, isolation, boots and temperature"
+B07,H01 cables,6 wires per pole,6,Ø6.5 × ~495 incl. fuse or boot length,harness.py allocation,"Vendor OD, bend and reach"
+B08,J101–103,Combined battery plug,3,34 × 34 × 22 allocation,harness.py,"Keying, contact count, proof, seal"
+B09,F_SRC,Positive fuse assembly,3,24 × 10 × 11 cover only,harness.py,Holder and DC fault capability unknown
+B10,J105A J107,Amphenol C10-781650-1000,4,90 × 64 insert proxy,§47 and Dock.md,Unverified geometry. J107 no power terminals
+B11,J105B J106,C10-781651-1000,4,90 × 64 insert proxy,§47 and Dock.md,"Signed travel, panel retention, gasket"
+B12,H02 tee,P1–P4 straight termination reserve,12,12 × 12 × 16 tee proxy,dock.py,"30 mm total through bay, 9 mm straight ends"
+B13,U201 U901,ISOW7741 DFM20,6,12.83 × 7.5 body,TI SLLSFK1C p1,"Lead span, bypass, isolation and height"
+B14,U203 U903,ADS1220 PW16,6,5 × 6.4 nominal,TI SBAS501D p1,Footprint and analog keepouts
+B15,U307,INA241A4D SOIC8,3,4.9 × 6 nominal,TI SBOSA30D p1,"Signed stress, Kelvin layout"
+B16,U401,LM74930-Q1 RGE24,3,4 × 4 body,TI SNOSDF6 p1,Isolated RTN pad and land map
+B17,U701,STM32G474RET6,3,10 × 10 body,ST DS12288 p1,LQFP64 pins and reset options
+B18,U501,LM5170-Q1 PHP48,3,Unallocated,"TI SNVSAQ6D, functional only",Pin and support audit before placement
+B19,M05,L501 68 µH and switching set,3 sets,68 × 27 × 81.4 shared M05 proxy,dock.py,"Magnetic size, saturation, SOA and cooling"
+B20,M04 M08,Port and breaker components,3 sets,34 × 22 × 74 shared proxy,dock.py,DC ratings and independent feedback
+B21,S01 C2101,120–180 mF and metering,1 set,64 × 83 × 55 shared proxy,head.py,"ESR, thermal, ripple, fault and volume"
+B22,S01,"Fuse, limiter, distribution",1 set,25 × 90 × 51 shared proxy,head.py,"Brake, bleed and switch allocation incomplete"
+B23,S03 U2301,Orion-Tr 48/12-30,0 fitted,131 × 187 × 86 vs 64 × 83 × 31,Power_and_fit.md,"Conflict, lock both outlets out"
+B24,S05,Isolated 75 W safety supply target,1 system,No dedicated envelope,§35,Required independently of S03
+B25,S04,NTS-450-148,1,"210 × 130 × 55 body, 300 × 133 × 91 assembly",AC.md 282A,"Spacing, remote state and independent AC protection"
+B26,S04 alternate,NTS-1700-148,"0, replaces B25","400 × 184 × 70 body, 520 × 200 × 109 assembly",AC.md 286B,"No power headroom at 1,500 W. Own transport"
+B27,S04 dock,Controlled 48 V plus proof signals,1 pair,"48 × 48 shutter, Z48",AC_mating.csv,No physical connector or creepage selection
+B28,S04 output,"Dual disconnects, monitor, breaker and outlet",1 set,47 × 123 × 78 small protective block,inverter.py,"Real dimensions, distances and fault ratings open"
+B29,S06,Controller logic and stop,1 set,50 × 37 × 75 internal proxy,head.py,Independent paths and reset review
+B30,RT101 RT102,NTCLE413E2103F106A,6,No selected assembly envelope,H01,Bonded coupon and flex test
+B31,S01 brake,0.75 Ω ≥100 J seed,1 set,Unallocated,§41,"Pulse, fault and independent dump proof"
+B32,S03 outlets,Capped 12 V sockets,2 blocked,Ø28 collar proxy,head.py,Internal connector depth and lockout proof

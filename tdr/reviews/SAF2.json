@@ -1,0 +1,24 @@
+{
+  "id": "SAF2",
+  "decision": "HOLD",
+  "reason": "The layout lacks protected access for proving discharge and a physical means to prevent premature clamp removal.",
+  "counterargument": "I would support conditional detail work if dimensioned guards and an inert key sequence demonstrated safe recovery with all control power lost.",
+  "findings": [
+    {
+      "title": "Local shutdown can leave the head charged",
+      "priority": "P0",
+      "claim": "Mistaking the local 60 s bleed deadline for a cold exchange clearance could expose stored energy at either inverter change. The head model shows lock witnesses without protected service points.",
+      "evidence": "references/Battery_Module_Design_RevD.md §§16,45,54 and chain/source/head.py head(). Assuming only the nominal 330 Ω dump, 180 mF initially at 51 V retains 18.57 V and 31.0 J after 60 s.",
+      "recommendation": "Reserve protected points across every possible split. Require independent voltage, current and rebound checks against signed node limits. Demonstrate that missing proof or an isolated charged segment blocks all dock release.",
+      "trace": "R03 R12 V32 V38"
+    },
+    {
+      "title": "Battery clamps bypass the module access lock",
+      "priority": "P0",
+      "claim": "All six clamps appear accessible during operation despite the cold service rule. Breaking current at the battery risks arcing.",
+      "evidence": "chain/source/dock.py lines 159–162 place locks at the module. chain/source/harness.py _clip and build leave both grips per harness accessible. Rev D §45 requires guarded access.",
+      "recommendation": "Allocate interlocked battery guards and independent cold isolation. In an inert mockup, verify no grip opens during operation, loss of bias or wrong key selection. Require verified isolation before access and inhibit restart with any guard open.",
+      "trace": "R04 R12 V25 V38"
+    }
+  ]
+}

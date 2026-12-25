@@ -1,0 +1,24 @@
+{
+  "id": "TH1",
+  "decision": "HOLD",
+  "reason": "Neither the 86 mm source pitch nor the inverter bays have a demonstrated cooling margin.",
+  "counterargument": "I would support freeze if lower measured losses and heat spreading through the sealed walls and inverter cases meet the temperature limits within these envelopes.",
+  "findings": [
+    {
+      "title": "The source roof needs substantial convection",
+      "priority": "P0",
+      "claim": "Removing the §53 example loss of 27.27 W through the roof alone at 30 K rise requires 30.85 W/m²K combined. Even ideal blackbody radiation to 30 °C surroundings supplies at most 7.32 W/m²K.",
+      "evidence": "chain/source/dock.py lines 130 and 146–152 give a 78 × 160 mm roof plus nine 92 × 2.4 × 10 mm ribs. Ideal isothermal area ignoring rounding and label effects is 0.02947 m².",
+      "recommendation": "Model insulated M05 conduction and parallel shell paths before fixing pitch. For this screen demonstrate ≤1.10 K/W on a middle unit or lower the loss allocation. Verify actual hot spots including bias and uncertainty.",
+      "trace": "R14 L05"
+    },
+    {
+      "title": "Inverter clearance leaves exhaust capacity unresolved",
+      "priority": "P0",
+      "claim": "At assumed 91% efficiency, carrying all losses in air with 15 K rise needs 2.47 and 8.24 L/s at 450 and 1,500 W respectively, assuming 1.2 kJ/m³K.",
+      "evidence": "chain/source/inverter.py lines 73–86 imply 2.89 and 3.88 m/s across gross fan discs before guards. chain/review/AC.md reports 15.2 and 29.2 mm exhaust gaps toward the head.",
+      "recommendation": "Check installed fan curves against plenum pressure losses. Resize or derate unless delivered flow covers measured air heat load and both assemblies and head stay within limits through §44 equilibrium.",
+      "trace": "R13 R14 V26"
+    }
+  ]
+}

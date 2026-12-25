@@ -1,0 +1,24 @@
+{
+  "id": "MFG2",
+  "decision": "HOLD",
+  "reason": "Both inverter options depend on source docks whose termination tooling and wear allowances remain unverified.",
+  "counterargument": "I would support conditional detail work if approved tooling produced a conforming 86 mm seam and controlled cover drawings resolved cycle accounting.",
+  "findings": [
+    {
+      "title": "One plug housing needs two assembly identities",
+      "priority": "P0",
+      "claim": "B10 groups J105A and J107 under C10-781650-1000. A common picking list could populate four power and four RUN cavities that must stay empty on J107.",
+      "evidence": "Reference_BOM.csv leaves J1051 and J1052 unmapped. Expanding electrical/fixtures/connector_schedule.csv H02 three times plus H03 and H04 gives 12 power pins, 16 power sockets, 36 signal pins, 40 signal sockets and 24 omissions.",
+      "recommendation": "Assign separate assembly numbers. Before pitch freeze reconcile all 128 cavities and verify the terminated seam with supplier-approved wire, dies and crimp limits. Record lot and tool IDs.",
+      "trace": "R02 V27"
+    },
+    {
+      "title": "Contacting covers could halve trips before inspection",
+      "priority": "P1",
+      "claim": "Counting deployments alone could miss retirement of J106 and the first J105A.",
+      "evidence": "chain/review/Dock.md places covers on both separated faces. Under Rev D §54, assuming one contacting cover cycle and one operational cycle per trip from zero, inspection falls at 40 trips and retirement at 50.",
+      "recommendation": "Before service release verify cover clearance or count each cover cycle. Replay serialized factory, repair and trip records. Flag 80 cycles and retire at 100 or unknown history.",
+      "trace": "R15 V38"
+    }
+  ]
+}
