@@ -1,0 +1,37 @@
+condition,RUN_OK,PROOF_OK,PERMIT,FRONT_DRV,HARD_OK,PWM_DRV,EN_FRONT,EN_PWM,basis
+Reset or unpowered,False,False,False,False,False,False,False,False,No affirmative proof
+SAFE_OFF / no local arm,False,False,False,False,False,False,False,False,Containment HEALTH may remain valid separately
+Fixture with optimistic simulated proofs,True,True,True,False,False,False,False,False,R608 low and R8924 asserted. Hardware kill also required
+Hypothetical full stage / entering precharge,True,True,True,True,False,False,False,False,Initial front request independent of own status
+Hypothetical all guards valid,True,True,True,True,True,True,False,False,Internal requests only. Both DNP links stay open
+Withdraw RUN_A_OK,False,True,False,False,False,False,False,False,Immediate Boolean dependency only. Check subsequent latch separately
+Withdraw RUN_B_OK,False,True,False,False,False,False,False,False,Immediate Boolean dependency only. Check subsequent latch separately
+Withdraw CMD_OK,False,True,False,False,False,False,False,False,Immediate Boolean dependency only. Check subsequent latch separately
+Withdraw ARMED,False,True,False,False,False,False,False,False,Immediate Boolean dependency only. Check subsequent latch separately
+Withdraw POWER_OK,True,True,False,False,False,False,False,False,Immediate Boolean dependency only. Check subsequent latch separately
+Withdraw STREAM_OK,True,False,False,False,False,False,False,False,Immediate Boolean dependency only. Check subsequent latch separately
+Withdraw FRESH_P,True,False,False,False,False,False,False,False,Immediate Boolean dependency only. Check subsequent latch separately
+Withdraw FRESH_N,True,False,False,False,False,False,False,False,Immediate Boolean dependency only. Check subsequent latch separately
+Withdraw TEMP_OK_P,True,False,False,False,False,False,False,False,Immediate Boolean dependency only. Check subsequent latch separately
+Withdraw TEMP_OK_N,True,False,False,False,False,False,False,False,Immediate Boolean dependency only. Check subsequent latch separately
+Withdraw PORT_LOCKED,True,True,False,False,False,False,False,False,Immediate Boolean dependency only. Check subsequent latch separately
+Withdraw PROFILE_OK,True,True,False,False,False,False,False,False,Immediate Boolean dependency only. Check subsequent latch separately
+Withdraw WD_OK,True,True,False,False,False,False,False,False,Immediate Boolean dependency only. Check subsequent latch separately
+Withdraw PATH_VALID,True,True,False,False,False,False,False,False,Immediate Boolean dependency only. Check subsequent latch separately
+Withdraw DOCK_LOCAL_OK,True,True,False,False,False,False,False,False,Immediate Boolean dependency only. Check subsequent latch separately
+Withdraw TAP_OK,True,True,False,False,False,False,False,False,Immediate Boolean dependency only. Check subsequent latch separately
+Withdraw TAP_WINDOW,True,True,False,False,False,False,False,False,Immediate Boolean dependency only. Check subsequent latch separately
+Withdraw FAULT_N,True,True,False,False,False,False,False,False,Immediate Boolean dependency only. Check subsequent latch separately
+Withdraw Q_ISO_OK,True,True,True,False,False,False,False,False,Immediate Boolean dependency only. Check subsequent latch separately
+Withdraw FRONT_REQ,True,True,True,False,False,False,False,False,Immediate Boolean dependency only. Check subsequent latch separately
+Withdraw OUT_VALID,True,True,True,False,False,False,False,False,Immediate Boolean dependency only. Check subsequent latch separately
+Withdraw STATE_OK,True,True,True,False,False,False,False,False,Immediate Boolean dependency only. Check subsequent latch separately
+Withdraw FRONT_OK,True,True,True,True,False,False,False,False,Immediate Boolean dependency only. Check subsequent latch separately
+Withdraw PRE_OK,True,True,True,True,False,False,False,False,Immediate Boolean dependency only. Check subsequent latch separately
+Withdraw MAIN_FB,True,True,True,True,False,False,False,False,Immediate Boolean dependency only. Check subsequent latch separately
+Withdraw RUN_WIN,True,True,True,True,False,False,False,False,Immediate Boolean dependency only. Check subsequent latch separately
+Withdraw BIAS_OK,True,True,True,True,True,False,False,False,Immediate Boolean dependency only. Check subsequent latch separately
+Withdraw PWM_REQ,True,True,True,True,True,False,False,False,Immediate Boolean dependency only. Check subsequent latch separately
+Withdraw FX_CLEAR,True,True,True,True,True,False,False,False,Immediate Boolean dependency only. Check subsequent latch separately
+Withdraw FAST_CLEAR,True,True,True,True,True,False,False,False,Immediate Boolean dependency only. Check subsequent latch separately
+False-high Q_ISO_OK in fixture,True,True,True,True,True,False,False,False,JP601 open and R8926 fitted keep output low despite internal request

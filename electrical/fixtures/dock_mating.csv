@@ -1,0 +1,49 @@
+Seam,Socket_assembly,Logical_socket,Pin_assembly,Logical_pin,Function,Population,Socket_molded_face,Socket_molded_rear,Pin_molded_face,Pin_molded_rear,Continuity
+head to first module,J106,P1,J105A,P1,SRC_SUM,functional mate,HOLD,HOLD,HOLD,HOLD,OPEN / V27
+head to first module,J106,P2,J105A,P2,BUS_RET,functional mate,HOLD,HOLD,HOLD,HOLD,OPEN / V27
+head to first module,J106,P3,J105A,P3,AUX12,functional mate,HOLD,HOLD,HOLD,HOLD,OPEN / V27
+head to first module,J106,P4,J105A,P4,AUX_R,functional mate,HOLD,HOLD,HOLD,HOLD,OPEN / V27
+head to first module,J106,S1,J105A,S1,CANH,functional mate,HOLD,HOLD,HOLD,HOLD,OPEN / V27
+head to first module,J106,S2,J105A,S2,CANL,functional mate,HOLD,HOLD,HOLD,HOLD,OPEN / V27
+head to first module,J106,S3,J105A,S3,RUN_A_P,functional mate,HOLD,HOLD,HOLD,HOLD,OPEN / V27
+head to first module,J106,S4,J105A,S4,RUN_A_N,functional mate,HOLD,HOLD,HOLD,HOLD,OPEN / V27
+head to first module,J106,S5,J105A,S5,RUN_B_P,functional mate,HOLD,HOLD,HOLD,HOLD,OPEN / V27
+head to first module,J106,S6,J105A,S6,RUN_B_N,functional mate,HOLD,HOLD,HOLD,HOLD,OPEN / V27
+head to first module,J106,S7,J105A,S7,HEALTH_F,functional mate,HOLD,HOLD,HOLD,HOLD,OPEN / V27
+head to first module,J106,S8,J105A,S8,HEALTH_R,functional mate,HOLD,HOLD,HOLD,HOLD,OPEN / V27
+head to first module,J106,S9,J105A,S9,DOCK_F,functional mate,HOLD,HOLD,HOLD,HOLD,OPEN / V27
+head to first module,J106,S10,J105A,S10,DOCK_R,functional mate,HOLD,HOLD,HOLD,HOLD,OPEN / V27
+head to first module,J106,S11,J105A,S11,NC,unpopulated,HOLD,HOLD,HOLD,HOLD,OPEN / V27
+head to first module,J106,S12,J105A,S12,NC,unpopulated,HOLD,HOLD,HOLD,HOLD,OPEN / V27
+module i to i+1,J105B,P1,J105A,P1,SRC_SUM,functional mate,HOLD,HOLD,HOLD,HOLD,OPEN / V27
+module i to i+1,J105B,P2,J105A,P2,BUS_RET,functional mate,HOLD,HOLD,HOLD,HOLD,OPEN / V27
+module i to i+1,J105B,P3,J105A,P3,AUX12,functional mate,HOLD,HOLD,HOLD,HOLD,OPEN / V27
+module i to i+1,J105B,P4,J105A,P4,AUX_R,functional mate,HOLD,HOLD,HOLD,HOLD,OPEN / V27
+module i to i+1,J105B,S1,J105A,S1,CANH,functional mate,HOLD,HOLD,HOLD,HOLD,OPEN / V27
+module i to i+1,J105B,S2,J105A,S2,CANL,functional mate,HOLD,HOLD,HOLD,HOLD,OPEN / V27
+module i to i+1,J105B,S3,J105A,S3,RUN_A_P,functional mate,HOLD,HOLD,HOLD,HOLD,OPEN / V27
+module i to i+1,J105B,S4,J105A,S4,RUN_A_N,functional mate,HOLD,HOLD,HOLD,HOLD,OPEN / V27
+module i to i+1,J105B,S5,J105A,S5,RUN_B_P,functional mate,HOLD,HOLD,HOLD,HOLD,OPEN / V27
+module i to i+1,J105B,S6,J105A,S6,RUN_B_N,functional mate,HOLD,HOLD,HOLD,HOLD,OPEN / V27
+module i to i+1,J105B,S7,J105A,S7,HEALTH_F,functional mate,HOLD,HOLD,HOLD,HOLD,OPEN / V27
+module i to i+1,J105B,S8,J105A,S8,HEALTH_R,functional mate,HOLD,HOLD,HOLD,HOLD,OPEN / V27
+module i to i+1,J105B,S9,J105A,S9,DOCK_F,functional mate,HOLD,HOLD,HOLD,HOLD,OPEN / V27
+module i to i+1,J105B,S10,J105A,S10,DOCK_R,functional mate,HOLD,HOLD,HOLD,HOLD,OPEN / V27
+module i to i+1,J105B,S11,J105A,S11,NC,unpopulated,HOLD,HOLD,HOLD,HOLD,OPEN / V27
+module i to i+1,J105B,S12,J105A,S12,NC,unpopulated,HOLD,HOLD,HOLD,HOLD,OPEN / V27
+last module to cap,J105B,P1,J107,P1,SRC_SUM,insulated end,HOLD,HOLD,HOLD,HOLD,OPEN / V27
+last module to cap,J105B,P2,J107,P2,BUS_RET,insulated end,HOLD,HOLD,HOLD,HOLD,OPEN / V27
+last module to cap,J105B,P3,J107,P3,AUX12,insulated end,HOLD,HOLD,HOLD,HOLD,OPEN / V27
+last module to cap,J105B,P4,J107,P4,AUX_R,insulated end,HOLD,HOLD,HOLD,HOLD,OPEN / V27
+last module to cap,J105B,S1,J107,S1,CANH,functional mate,HOLD,HOLD,HOLD,HOLD,OPEN / V27
+last module to cap,J105B,S2,J107,S2,CANL,functional mate,HOLD,HOLD,HOLD,HOLD,OPEN / V27
+last module to cap,J105B,S3,J107,S3,RUN_A_P,insulated end,HOLD,HOLD,HOLD,HOLD,OPEN / V27
+last module to cap,J105B,S4,J107,S4,RUN_A_N,insulated end,HOLD,HOLD,HOLD,HOLD,OPEN / V27
+last module to cap,J105B,S5,J107,S5,RUN_B_P,insulated end,HOLD,HOLD,HOLD,HOLD,OPEN / V27
+last module to cap,J105B,S6,J107,S6,RUN_B_N,insulated end,HOLD,HOLD,HOLD,HOLD,OPEN / V27
+last module to cap,J105B,S7,J107,S7,HEALTH_F,functional mate,HOLD,HOLD,HOLD,HOLD,OPEN / V27
+last module to cap,J105B,S8,J107,S8,HEALTH_R,functional mate,HOLD,HOLD,HOLD,HOLD,OPEN / V27
+last module to cap,J105B,S9,J107,S9,DOCK_F,functional mate,HOLD,HOLD,HOLD,HOLD,OPEN / V27
+last module to cap,J105B,S10,J107,S10,DOCK_R,functional mate,HOLD,HOLD,HOLD,HOLD,OPEN / V27
+last module to cap,J105B,S11,J107,S11,NC,unpopulated,HOLD,HOLD,HOLD,HOLD,OPEN / V27
+last module to cap,J105B,S12,J107,S12,NC,unpopulated,HOLD,HOLD,HOLD,HOLD,OPEN / V27

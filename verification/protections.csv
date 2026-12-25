@@ -1,0 +1,9 @@
+Finding,Sections,Sheets,Pins or functional points,Required containment,Tests,Issue ID
+F1,19 20,M05 M06,"Q503 D-S short, D503 A at LEG_H and K at HV_LOCAL, U503 PATH_OK","D503 blocks HV bank discharge. Reject proof failure, latch off, discharge isolated nodes.",V08 V11,06
+F1,20 39,M05 M06,"Q502 D-S short, R501 S_IN and S_OUT, U502 FAST_TRIP","Drop both drives, Q501 and front path. D501 supports decay. Prove independent isolation and signed pin limits.",V11 V18,06
+F2,17 23 40 49,M07 S01 S02,"U2101 I_SRC, U2105 I_LOAD, U2203 V_BUS and CAPACITY","Deny or derate for missing bounds, excessive rise or reserve shortfall. Recompute after every loss.",V09 V12 V17 V21 V31,11
+F2,16 41 51,H02 M06 S01 S06,"U1101 TAP_TRIP, U2104 BUS_TRIP, U2102 BRAKE_TRIP","Local fast inhibit and isolate, trip loads, absorb and bleed energy on each side of a break.",V10 V12 V20 V32,09
+F3,06 07 08 22,H01 M02P/N M03 M06 M07,"J102 and J103 pins 1–5, ADS1220 pins 11/10, 7 and 14, TEMP_OK","Withhold stale proof on either side. Raw trip bypasses MCU. Drop EN_FRONT and EN_PWM, latch and require inspection.",V01 V02 V03 V04 V13 V22,02
+F4,10 21,M03 M04 M06,"U401 pins 4 UVLO, 5 OV, 3 SW open and RTN isolated. Independent post, raw and LV windows.",Block unsupported starts. Inhibit violations. Require fresh arm after safe recovery.,V05 V06 V14,04
+F5,24 25,S01 S02 S03,"ACC_A_TRIP, ACC_B_TRIP and K2101 LOAD_PERMIT","Stop faulty branch and trip common load on stuck switch. Shed AC, then B, then A when reserve falls.",V15 V17 V20,12
+F5,26 27 42,S02 S04 S06,"J404 1–4 dual permits, 5–8 feedback, 9–12 proof and limit. INV_TRIP",Drop both permits and DC feeds. Verify off. Reject bad variant and prevent automatic restart.,V16 V17 V19,12

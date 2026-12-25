@@ -1,0 +1,10 @@
+model,initial_V,initial_A,cap_uF,inductance_uH,series_mohm,peak_A,peak_us,shunt_peak_abs_V
+upper unguarded linear,39,-10,235,68,25,70.5987706,213,0.352993853
+upper unguarded linear,39,0,235,68,25,69.9394223,195.7,0.349697111
+upper unguarded linear,39,10,235,68,25,70.6043815,178.35,0.353021908
+upper unguarded knee,39,-10,235,68,25,142.633889,141.45,0.713169444
+upper unguarded knee,39,0,235,68,25,141.138562,124.55,0.70569281
+upper unguarded knee,39,10,235,68,25,142.643972,106.8,0.71321986
+lower no isolation,31.5,-10,470,54.4,25,88.0177639,262.6,0.44008882
+lower no isolation,31.5,0,470,54.4,25,87.5114988,245.5,0.437557494
+lower no isolation,31.5,10,470,54.4,25,88.0231214,228.2,0.440115607

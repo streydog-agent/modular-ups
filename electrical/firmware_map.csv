@@ -1,0 +1,65 @@
+U701 pin,Pad,Signal,Function,Required idle or fault behavior,Review requirement
+1,VBAT,V3V3,power/reference,passive,"Verify supply sequencing, decoupling, VDDA and star point"
+2,PC13,MON_FAULT_N,buffered readback,invalid,One-way U711/U712. No permission from GPIO. SWD only. Disable UCPD dead battery and RTC remap
+3,PC14,MON_PORT_LOCKED,buffered readback,invalid,One-way U711/U712. No permission from GPIO. SWD only. Disable UCPD dead battery and RTC remap
+4,PC15,MON_SAFE_OFF,buffered readback,invalid,One-way U711/U712. No permission from GPIO. SWD only. Disable UCPD dead battery and RTC remap
+5,PF0,OSC_IN,HSE,off,Verify startup and tolerance before timing proof
+6,PF1,OSC_OUT,HSE,off,Verify startup and tolerance before timing proof
+7,NRST,NRST,reset,supervised,"Keep NRST function. Verify BOR, reset polarity and partial power"
+8,PC0,VPOST_A_IN,analog input,invalid,"Validate range, calibration, injection, conversion timing and ADC channel schedule"
+9,PC1,VRAW_A_IN,analog input,invalid,"Validate range, calibration, injection, conversion timing and ADC channel schedule"
+10,PC2,IBAT_A,analog input,invalid,"Validate range, calibration, injection, conversion timing and ADC channel schedule"
+11,PC3,VPROT_A,analog input,invalid,"Validate range, calibration, injection, conversion timing and ADC channel schedule"
+12,PA0,VLV_A,analog input,invalid,"Validate range, calibration, injection, conversion timing and ADC channel schedule"
+13,PA1,VHV_A,analog input,invalid,"Validate range, calibration, injection, conversion timing and ADC channel schedule"
+14,PA2,VBUS_A,analog input,invalid,"Validate range, calibration, injection, conversion timing and ADC channel schedule"
+15,VSS,PGND,power/reference,passive,"Verify supply sequencing, decoupling, VDDA and star point"
+16,VDD,V3V3,power/reference,passive,"Verify supply sequencing, decoupling, VDDA and star point"
+17,PA3,VTEE_A,analog input,invalid,"Validate range, calibration, injection, conversion timing and ADC channel schedule"
+18,PA4,DAC_A,DAC1_OUT1,0 / killed,Clear before arm. U618 clamped low unless enabled
+19,PA5,SCLK_P,SPI1 SCK,idle low,Mode 1 / 500 kHz / read 24 bits on fresh DRDY only
+20,PA6,DOUT_P,SPI1 MISO,invalid,Mode 1 / 500 kHz / read 24 bits on fresh DRDY only
+21,PA7,DIN_P,SPI1 MOSI,idle low,Mode 1 / 500 kHz / read 24 bits on fresh DRDY only
+22,PC4,IOUT_MON,analog input,invalid,"Validate range, calibration, injection, conversion timing and ADC channel schedule"
+23,PC5,T_AMB,analog input,invalid,"Validate range, calibration, injection, conversion timing and ADC channel schedule"
+24,PB0,CS_N_P,GPIO chip select,pulled high,Assert only for selected ADC. Clear stale edges after WREG
+25,PB1,MON_MAIN_FB,buffered readback,invalid,One-way U711/U712. No permission from GPIO. SWD only. Disable UCPD dead battery and RTC remap
+26,PB2,MON_PRE_FB,buffered readback,invalid,One-way U711/U712. No permission from GPIO. SWD only. Disable UCPD dead battery and RTC remap
+27,VSSA,AGND,power/reference,passive,"Verify supply sequencing, decoupling, VDDA and star point"
+28,VREF+,VDDA,power/reference,passive,"Verify supply sequencing, decoupling, VDDA and star point"
+29,VDDA,VDDA,power/reference,passive,"Verify supply sequencing, decoupling, VDDA and star point"
+30,PB10,DIAG_P,open-wire challenge,low,Off-state only. Prove disconnected before conversion
+31,VSS,PGND,power/reference,passive,"Verify supply sequencing, decoupling, VDDA and star point"
+32,VDD,V3V3,power/reference,passive,"Verify supply sequencing, decoupling, VDDA and star point"
+33,PB11,DIAG_N,open-wire challenge,low,Off-state only. Prove disconnected before conversion
+34,PB12,CS_N_N,GPIO chip select,pulled high,Assert only for selected ADC. Clear stale edges after WREG
+35,PB13,SCLK_N,SPI2 SCK,idle low,Mode 1 / 500 kHz / read 24 bits on fresh DRDY only
+36,PB14,DOUT_N,SPI2 MISO,invalid,Mode 1 / 500 kHz / read 24 bits on fresh DRDY only
+37,PB15,DIN_N,SPI2 MOSI,idle low,Mode 1 / 500 kHz / read 24 bits on fresh DRDY only
+38,PC6,DRDY_P,both-edge capture,expect high,Track independently. Require timed fall then return high
+39,PC7,DRDY_N,both-edge capture,expect high,Track independently. Require timed fall then return high
+40,PC8,PULSE_P,frame proof,no pulses,One pulse per qualified frame. Two valid frames before initial arm
+41,PC9,PULSE_N,frame proof,no pulses,One pulse per qualified frame. Two valid frames before initial arm
+42,PA8,WD_KICK,watchdog service,no pulses,Independent watchdog expires within 5 ms
+43,PA9,ENROLLED,session / command proof,low,PWR_CR3 UCPD1_DBDIS first. Remove on invalid enrollment or 3 ms expiry
+44,PA10,CMD_FRESH,session / command proof,low,PWR_CR3 UCPD1_DBDIS first. Remove on invalid enrollment or 3 ms expiry
+45,PA11,FDCAN_RX,FDCAN1 RX,invalid,Isolated transport / no direct stop authority
+46,PA12,FDCAN_TX,FDCAN1 TX,recessive required,Verify transceiver startup and TX recessive on rail loss
+47,VSS,PGND,power/reference,passive,"Verify supply sequencing, decoupling, VDDA and star point"
+48,VDD,V3V3,power/reference,passive,"Verify supply sequencing, decoupling, VDDA and star point"
+49,PA13,SWDIO,SWD,isolated,"No JTAG, SWO or programmer backfeed"
+50,PA14,SWCLK,SWD,isolated,"No JTAG, SWO or programmer backfeed"
+51,PA15,MON_K_OUT_FB,buffered readback,invalid,One-way U711/U712. No permission from GPIO. SWD only. Disable UCPD dead battery and RTC remap
+52,PC10,STREAM_OK,request,low,External pull-down. No bypass of independently qualified hardware
+53,PC11,FRONT_REQ,request,low,External pull-down. No bypass of independently qualified hardware
+54,PC12,PWM_REQ,request,low,External pull-down. No bypass of independently qualified hardware
+55,PD2,ARMED,request,low,External pull-down. No bypass of independently qualified hardware
+56,PB3,MON_FRONT_OK,buffered readback,invalid,One-way U711/U712. No permission from GPIO. SWD only. Disable UCPD dead battery and RTC remap
+57,PB4,MON_PROOF_OK,buffered readback,invalid,One-way U711/U712. No permission from GPIO. SWD only. Disable UCPD dead battery and RTC remap
+58,PB5,MON_RUN_OK,buffered readback,invalid,One-way U711/U712. No permission from GPIO. SWD only. Disable UCPD dead battery and RTC remap
+59,PB6,MON_PERMIT,buffered readback,invalid,One-way U711/U712. No permission from GPIO. SWD only. Disable UCPD dead battery and RTC remap
+60,PB7,MON_HARD_OK,buffered readback,invalid,One-way U711/U712. No permission from GPIO. SWD only. Disable UCPD dead battery and RTC remap
+61,PB8_BOOT0,BOOT0,boot,pull low,Verify option bytes against reset and service access
+62,PB9,RESET_INTENT,manual reset intent,low,"U713 also checks key, rail and isolation states. Never auto-rearm"
+63,VSS,PGND,power/reference,passive,"Verify supply sequencing, decoupling, VDDA and star point"
+64,VDD,V3V3,power/reference,passive,"Verify supply sequencing, decoupling, VDDA and star point"
