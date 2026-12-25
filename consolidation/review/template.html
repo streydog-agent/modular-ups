@@ -1,0 +1,74 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modular UPS · Consolidated boards</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#091a26;color:#e6f1f7;font:15px/1.5 system-ui,sans-serif;--sea:#68e4c9;--muted:#a6bfcc}header,nav,.tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 24px}header{border-bottom:1px solid #244553}header b{color:var(--sea);letter-spacing:2px;font-size:13px}header span{margin-left:auto;color:#f4b975}button,select,input{border:1px solid #2d4d5d;border-radius:6px;background:#102836;color:inherit;font:inherit;padding:6px 11px}button{cursor:pointer}button:hover,.on{border-color:var(--sea);color:var(--sea)}nav{padding-bottom:6px}main{display:grid;grid-template-columns:minmax(0,1fr) 330px;margin:8px 20px;gap:16px}article,aside{border:1px solid #244553;border-radius:10px;min-width:0}aside{padding:14px;max-height:calc(100vh - 165px);overflow:auto}aside input{width:100%}h1{margin:15px 21px 1px;font-size:23px}p{margin:4px 0;color:var(--muted)}article p{margin:3px 21px 12px}#frame{padding:8px;background-color:#071722;overflow:auto;height:calc(100vh - 356px);min-height:380px}svg{display:block;width:100%;height:100%}svg [data-net],svg [data-component]{cursor:pointer}[data-component]:hover text,.hot text{fill:#8cfff4}.hot rect{stroke:#99fff4;stroke-width:.14}.track:hover,.track.hit{stroke:#fff48c}.hit:not(.track){fill:#fff48c;opacity:.95}.dim{opacity:.105}.tools{padding:10px 20px}.tools button{font-size:14px}.tools label{font-size:14px;display:flex;align-items:center;gap:5px}input[type=checkbox]{accent-color:var(--sea)}#index button,#details button{display:block;text-align:left;width:100%;border-radius:0;border:0;border-bottom:1px solid #23404c;background:none;font-size:14px;overflow-wrap:anywhere}#index b{display:inline-block;min-width:65px;color:var(--sea)}#details{overflow-wrap:anywhere}#details h2{font-size:19px;color:var(--sea);margin:10px 0 2px}#details button{color:#edc371}#index button.on{background:#264657}#details p{font-size:14px}#index{margin-top:14px}#layer button{margin:2px}#net{max-width:220px}small{color:#97b7c6}footer{padding:2px 24px 16px;color:var(--muted)}@media(max-width:900px){main{grid-template-columns:1fr;margin:8px}aside{max-height:600px}header span{margin:0}nav,header{padding:8px}nav button{font-size:13px}}
+</style>
+<header><b>MODULAR UPS</b> / Consolidated boards <span>Review only · Fabrication and power inhibited</span></header>
+<nav id="nav"></nav>
+<main><article><h1 id="title"></h1><p id="desc"></p>
+<div class="tools"><div id="layer"></div><label><input type="checkbox" id="labels" checked>References</label><label><input type="checkbox" id="planes" checked>Fills</label></div>
+<div id="frame"></div>
+<div class="tools"><select id="net" aria-label="Highlight a net"></select><button id="clear">Clear</button><button id="minus">−</button><button id="fit">Fit</button><button id="plus">+</button><small>Top projection on every layer</small></div></article>
+<aside><input type="search" id="search" placeholder="Search by part, old card or net" aria-label="Filter components"><div id="details"></div><div id="index"></div></aside></main>
+<footer>Choose a label for its pins or a trace for its net. References and net names are local to each board. Select B.Cu for the rear capacitors. Gold indicates pads. Footprint bounds and hole depictions are approximate. Use KiCad for exact shapes.</footer>
+<script>
+const cards=/*BOARDS*/;
+const $=id=>document.getElementById(id), all=q=>document.querySelectorAll(q);
+let b,layer,part,net,scale;
+function add(parent,tag,s,click){let node=document.createElement(tag);node.textContent=s;if(click)node.onclick=click;parent.append(node);return node}
+function choose(card){
+ b=card;part=null;net='';layer='All';scale=1;
+ $('nav').replaceChildren(); for(let c of cards)add($('nav'),'button',c.id,()=>choose(c)).classList.toggle('on',b===c);
+ $('title').textContent=b.sheet+'   /   '+b.title;
+ $('desc').textContent=b.w+' × '+b.h+' mm   ·   '+b.counts[0]+' footprints   ·   '+b.counts[1]+' trace segments   ·   '+b.counts[2]+' vias';
+ $('frame').innerHTML='<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 '+(b.w+2)+' '+(b.h+2)+'">'+b.svg+'</svg>';
+ $('net').replaceChildren(new Option('All nets',''));
+ for(let n of [...new Set([...all('[data-net]')].map(el=>el.dataset.net))].filter(Boolean).sort())$('net').append(new Option(n,n));
+ $('layer').replaceChildren();
+ for(let l of ['All',...b.layers])add($('layer'),'button',l,()=>{layer=l;draw()});
+ $('search').value=''; draw();
+}
+function select(r,n=''){part=b.parts.find(p=>p.ref===r);net=n;
+ if(part && (part.face==='B.Cu'||layer==='B.Cu') && part.face!==layer)layer=part.face;
+ draw()}
+function draw(){
+ $('net').value=net;
+ for(let el of all('#layer button'))el.classList.toggle('on',el.textContent===layer);
+ for(let el of all('[data-layer]'))el.style.display=layer==='All'||el.dataset.layer===layer?'':'none';
+ for(let el of all('[data-pad]'))el.style.display=layer==='All'||el.dataset.pad.split(' ').includes(layer)?'':'none';
+ for(let el of all('.pour')){el.style.display=$('planes').checked?'':'none';el.setAttribute('opacity',layer==='All'?.19:.65)}
+ document.querySelector('.labels').style.display=$('labels').checked?'':'none';
+ for(let el of all('[data-component]')){
+   el.style.display=(el.dataset.face===(layer==='B.Cu'?'B.Cu':'F.Cu'))?'':'none';
+   el.classList.toggle('hot',el.dataset.component===part?.ref);
+ }
+ for(let el of all('[data-net]')){
+  el.classList.toggle('hit',net?net===el.dataset.net:!!part&&part.ref===el.dataset.ref);
+  el.classList.toggle('dim',!!net&&net!==el.dataset.net)
+ }
+ const d=$('details');d.replaceChildren();
+ if(part){
+  add(d,'h2',part.ref+'   '+part.value);add(d,'p',part.function+' · '+part.package);
+  add(d,'p','Original design · '+part.prior);add(d,'p','Anchor '+part.origin.join(', ')+' mm · '+part.angle+'° · '+part.face);
+  add(d,'p',part.crossref==='local'?'Local board reference':'L3.2 lookup · '+part.crossref+' · '+part.baseline);
+  for(let [pin,n] of part.pins)add(d,'button',(pin||'–')+'   '+(n||'No net'),()=>select(part.ref,n))
+ }
+ if(net){
+   add(d,'h2',net); add(d,'p','Connected pads');
+   for(let c of b.parts)for(let [pin,n] of c.pins)if(n===net)add(d,'button',c.ref+'.'+pin+'   '+c.value,()=>select(c.ref,net))
+ }
+ list();
+}
+function list(){
+ $('index').replaceChildren();let s=$('search').value.trim().toLowerCase();
+ for(let c of [...b.parts].sort((a,b)=>Number(b.ref.toLowerCase()===s)-Number(a.ref.toLowerCase()===s)))if([c.ref,c.function,c.prior,c.value,c.package,...c.pins.flat()].join(' ').toLowerCase().includes(s)){
+  let el=add($('index'),'button','',()=>{select(c.ref);$('details').parentNode.scrollTop=0});
+  add(el,'b',c.ref);el.append(c.value);el.classList.toggle('on',c===part)
+ }
+}
+$('frame').onclick=e=>{let el=e.target.closest('[data-component],[data-net]');if(el)select(el.dataset.component||el.dataset.ref,el.dataset.net||'');$('details').parentNode.scrollTop=0};
+$('labels').onchange=$('planes').onchange=draw;$('search').oninput=list;
+$('net').onchange=e=>select(null,e.target.value);$('clear').onclick=()=>select(null);
+function zoom(x){scale=Math.min(8,Math.max(1,x));let el=document.querySelector('svg');el.style.width=el.style.height=scale*100+'%'}
+$('plus').onclick=()=>zoom(scale*1.4);$('minus').onclick=()=>zoom(scale/1.4);$('fit').onclick=()=>zoom(1); choose(cards[0]);
+</script></html>

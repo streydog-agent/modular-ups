@@ -1,0 +1,78 @@
+"""Inspect KiCad's saved copper, including filled pours. No refilling or DRC changes."""
+import csv, json, os
+from pathlib import Path
+import pcbnew as p
+D=Path(__file__).resolve().parent
+os.chdir(D)
+pop={r['Ref']:r for r in csv.DictReader(open('../../l32/electrical/population.csv'))}
+old=json.loads(Path('../../boards/review/geometry.json').read_text())
+source={r['ref']:b['id'] for b in old if b['id']!='ClockHead' for r in b['parts']}
+roles={(b['id'],r['ref']):r['function'] for b in old for r in b['parts']}
+labels={'Power':('M05','Switching and bulk storage'),
+        'Control':('M05 • M12 • M13 • M18','Input, protection and timing'),
+        'Tail':('H04 • M18','Combined end cap')}
+def mm(x): return round(p.ToMM(x),5)
+def inspect(path):
+    name=path.stem
+    sheet,title=labels[name]
+    b=p.LoadBoard(str(path.resolve()))
+    bb=b.GetBoardEdgesBoundingBox()
+    x0,y0=round(mm(bb.GetLeft())),round(mm(bb.GetTop()))
+    def point(q):return [round(mm(q.x)-x0,5),round(mm(q.y)-y0,5)]
+    layers=[p.F_Cu]+[getattr(p,'In%d_Cu'%j) for j in range(1,b.GetCopperLayerCount()-1)]+[p.B_Cu]
+    assert b.GetCopperLayerCount()==len(layers)
+    pts=[];tr=[];zones=[];vias=[];pads=[]
+    for t in b.GetTracks():
+        if t.GetClass()=='PCB_VIA':
+            vias.append([t.GetNetname(),*point(t.GetPosition()),mm(t.GetWidth()),mm(t.GetDrill())])
+        else:
+            assert t.GetClass()=='PCB_TRACK'
+            tr.append([b.GetLayerName(t.GetLayer()),t.GetNetname(),*point(t.GetStart()),*point(t.GetEnd()),mm(t.GetWidth())])
+    for z in b.Zones():
+        if z.GetIsRuleArea(): continue
+        for layer in layers:
+            if not z.IsOnLayer(layer): continue
+            shape=z.GetFilledPolysList(layer)
+            for k in range(shape.OutlineCount()):
+                lines=[shape.COutline(k)]+[shape.CHole(k,h) for h in range(shape.HoleCount(k))]
+                zones.append([b.GetLayerName(layer),z.GetNetname(),[[point(line.CPoint(i)) for i in range(line.PointCount())] for line in lines]])
+    for f in sorted(b.GetFootprints(),key=lambda f:f.GetReference()):
+        ref=f.GetReference()
+        bounds=f.GetBoundingBox(False,False)
+        nets=[]
+        for pad in f.Pads():
+            nets.append([pad.GetNumber(),pad.GetNetname()])
+            size=pad.GetSize()
+            radius=(min(mm(size.x),mm(size.y))/2 if pad.GetShape() in (p.PAD_SHAPE_CIRCLE,p.PAD_SHAPE_OVAL)
+                else mm(pad.GetRoundRectCornerRadius()) if pad.GetShape()==p.PAD_SHAPE_ROUNDRECT else 0)
+            pads.append([ref,pad.GetNumber(),pad.GetNetname(),*point(pad.GetPosition()),mm(size.x),mm(size.y),radius,
+                pad.GetOrientationDegrees(),mm(pad.GetDrillSize().x),[b.GetLayerName(i) for i in layers if pad.IsOnLayer(i)]])
+        oldcard=source.get(ref,'new')
+        if ref=='TP1351':oldcard='Interlock'
+        if ref=='TP1805':oldcard='ClockTap'
+        role={'TP1351':'PWM request','TP1805':'Local clock RX'}.get(ref) or roles.get((oldcard,ref)) or {'Q502':'Low-side MOSFET','Q503':'High-side MOSFET','D503':'Guard diode','D504':'OR diode','D502':'Switch clamp','C502':'Bulk can A','C503':'Bulk can B','R501':'Current sense'}.get(ref)
+        role=role or dict(U631='Clock proof latch',U632='Qualification gates',U633='Clear inverter',U634='Trip OR',U505='Branch current amplifier',U530='Peak trip',U531='Mean power trip',U532='2.5 V reference',U533='Bias buffer',U534='Trip latch',U535='RMS converter',U536='RMS trip',U537='Trip OR',U538='Trip NOR',U539='Reverse trip',Q561='Isolation FET',Q562='Isolation FET',D501='Freewheel diode').get(ref)
+        if not role:
+            role={'TP':'Probe point','J':'External interface','H':'Mount','C':'Local capacitor','U':'Active device','R':'Resistor','D':'Diode','Q':'Transistor'}.get(ref.rstrip('0123456789'),'Component')
+        info=pop.get(ref,{})
+        if info and info['Sheet'] not in sheet:info={}
+        pts.append(dict(ref=ref,prior=oldcard,value=f.GetValue(),function=role,package=str(f.GetFPID().GetLibItemName()),
+            origin=point(f.GetPosition()),angle=f.GetOrientationDegrees(),face=b.GetLayerName(f.GetLayer()),
+            box=[*point(bounds.GetCenter()),mm(bounds.GetWidth()),mm(bounds.GetHeight())],
+            crossref=info.get('Sheet','local'),baseline=info.get('Value',''),pins=sorted(nets)))
+    poly=p.SHAPE_POLY_SET()
+    assert b.GetBoardPolygonOutlines(poly) and poly.OutlineCount()==1 and poly.HoleCount(0)==0
+    line=poly.COutline(0)
+    outline=[point(line.CPoint(i)) for i in range(line.PointCount())]
+    return dict(outline=outline,id=name,sheet=sheet,title=title,path=str(path),w=max(pt[0] for pt in outline),h=max(pt[1] for pt in outline),
+                layers=[b.GetLayerName(i) for i in layers],parts=pts,pads=sorted(pads),tracks=sorted(tr),zones=sorted(zones),vias=sorted(vias))
+boards=[inspect(q) for q in sorted((q for q in Path('..').glob('*/*.kicad_pcb') if q.stem in labels),key=lambda q:list(labels).index(q.stem))]
+Path('geometry.json').write_text(json.dumps(boards,separators=(',',':')))
+with open('Index.csv','w') as f:
+    wr=csv.writer(f,lineterminator='\n')
+    wr.writerow('board,reference,prior_card,value,role,package,side,anchor_x_mm,anchor_y_mm,angle_deg,reference_in_L32,L32_value,pins,release'.split(','))
+    for b in boards:
+        for r in b['parts']:
+            wr.writerow([b['id'],r['ref'],r['prior'],r['value'],r['function'],r['package'],r['face'],*r['origin'],r['angle'],r['crossref'],r['baseline'],
+                         ' '.join(pin+'='+net for pin,net in r['pins']),'HOLD'])
+        print(b['id'],b['w'],b['h'],len(b['parts']),len(b['tracks']),len(b['vias']))

@@ -1,0 +1,20 @@
+first,second,nominal_mm,after_0.5mm_total_motion,after_1mm_total_motion,action,release
+Power/C502   /   sleeve,Power/Laminate,0.4,-0.1,-0.6,Allow can placement and sleeve OD variation,HOLD
+Power/C503   /   sleeve,Power/Laminate,0.4,-0.1,-0.6,Allow can placement and sleeve OD variation,HOLD
+Power/C502   /   sleeve,Power/C503   /   sleeve,2.0,1.5,1.0,Verify strain relief and venting at temperature,HOLD
+Power/C502   /   sleeve,Interfaces/L501,1.5,1.0,0.5,"Include clamp, magnetic winding and restraint",HOLD
+Power/C503   /   sleeve,Housing/Rear shield,3.0,2.5,2.0,Maintain room for retention,HOLD
+Power/C502   /   sleeve,Dock/J105A | Termination,1.5,1.0,0.5,Include docking motion,HOLD
+Power/Q502   /   TO,Power/Laminate,0.5,-0.0,-0.5,PCB flatness and standoff,HOLD
+Power/D504   /   TO,Power/Laminate,0.5,-0.0,-0.5,PCB flatness and standoff,HOLD
+Power/Q502   /   TO,Cooling/M14 | sealed,1.0,0.5,0.0,"Allocated to thermal insulator, no tolerance credit",HOLD
+Power/Laminate,Interfaces/K501 | contacts,2.0,1.5,1.0,Complete local wire transition,HOLD
+Power/Q502.1,Dock/J105A | Termination,2.6641,2.1641,1.6641,Clip and control rear lead length,HOLD
+Power/D504.1,Dock/J105B | Float,2.6641,2.1641,1.6641,Clip and control rear lead length,HOLD
+Control/U1801,Housing/Isolated floor,2.22,1.72,1.22,"Allow floor insulation, fasteners and cable bend",HOLD
+Control/D501,Housing/Isolated floor,2.22,1.72,1.22,Allow floor insulation and thermal spread,HOLD
+Control/Laminate,Interfaces/L501,2.0615,1.5615,1.0615,Horizontal service gap only,HOLD
+Control/J1801.1,Reserved/M02P,1.25,0.75,0.25,"Wire tail only, pad and solder are wider",HOLD
+Control/J1802.1,Reserved/M04,3.2547,2.7547,2.2547,"Wire tail only, pad and solder are wider",HOLD
+Control/Laminate,Reserved/M02P,0.0,-0.5,-1.0,Boundary contact. Assign insulating carrier and support.,HOLD
+Control/Laminate,Reserved/M04,0.0,-0.5,-1.0,Boundary contact. Displace reserved housing before mounting.,HOLD

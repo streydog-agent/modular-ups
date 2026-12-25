@@ -2,12 +2,12 @@
 
 [Current design](README.md) · [Live milestones](https://github.com/streydog-agent/modular-ups/milestones) · [Evidence index](TRACEABILITY.md)
 
-The [phase 1–4 evidence index](engineering/README.md) now includes [nine routed KiCad cards](boards/README.md), a FreeCAD fit check, host-only controls and an [automated review](engineering/Review.md). Product layout approval, manufacture and all energized work remain on hold. The [input feasibility decision](studies/L33_Feasibility/Decision.md) retains 10 A total average per battery. The 15 A proposal is deferred. Preserve the 6 A RMS, 8 A peak and 240 W mean branch constraints. GitHub holds the current status. The phase numbers below describe work packages and are independent of the test phases in the original verification matrix.
+The [current PCB revision](consolidation/README.md) combines the routed source circuits on two boards per battery and the cap circuits on one. The [phase 1–4 evidence index](engineering/README.md) now includes [nine routed KiCad cards](boards/README.md), a FreeCAD fit check, host-only controls and an [automated review](engineering/Review.md). Product layout approval, manufacture and all energized work remain on hold. The [input feasibility decision](studies/L33_Feasibility/Decision.md) retains 10 A total average per battery. The 15 A proposal is deferred. Preserve the 6 A RMS, 8 A peak and 240 W mean branch constraints. GitHub holds the current status. The phase numbers below describe work packages and are independent of the test phases in the original verification matrix.
 
 ## Current priorities
 
-1. Resolve the two failed wire exits, the independent trip latch and shared sensor failures. Complete the cutoff, bank discharge and contact proof circuits.
-2. Keep the compact three-station chain as the first validation target. The [installed clock study](engineering/analysis/README.md) missed the 15 ns allocation in every modeled fourteen- and sixteen-station case.
+1. Qualify the four flat Power transitions, the clock head lead exits, capacitor retention and current sharing. Resolve the independent trip latch and shared sensor failures. Complete the cutoff, bank discharge and contact proof circuits.
+2. Keep the compact three-station chain as the first validation target. The [revised timing sweep](consolidation/review/ClockSweep.csv) met the 15 ns allocation for three stations and exceeded it in some fourteen- and sixteen-station cases.
 3. Repeat schematic, PCB and mechanical review on complete assemblies. Require a separate [recorded release](engineering/Signoff.csv) before each physical stage.
 
 ## Work sequence

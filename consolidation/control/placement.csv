@@ -1,0 +1,116 @@
+Ref,Value,Footprint,u_mm,v_mm,rotation_deg,width_mm,depth_mm,allowance_mm,origin,old_ref
+C530,1u adjust L/R,Capacitor_SMD:C_0805_2012Metric,7.8,31.77,180.0,3.45,2.01,2.0,guard,C530
+C531,100n U505,Capacitor_SMD:C_0603_1608Metric,11.65,35.13,0.0,3.01,1.51,2.0,guard,C531
+C532,1u U532,Capacitor_SMD:C_0805_2012Metric,14.5,30.7,180.0,3.45,2.01,2.0,guard,C532
+C533,4u7 effective,Capacitor_SMD:C_1206_3216Metric,25.65,35.4,180.0,4.65,2.35,2.0,guard,C533
+C534,100n U533,Capacitor_SMD:C_0603_1608Metric,11.65,39.85,0.0,3.01,1.51,2.0,guard,C534
+C535,100n U530,Capacitor_SMD:C_0603_1608Metric,11.65,61.05,0.0,3.01,1.51,2.0,guard,C535
+C536,100n U539,Capacitor_SMD:C_0603_1608Metric,23.85,61.05,0.0,3.01,1.51,2.0,guard,C536
+C537,100n stable,Capacitor_SMD:C_0805_2012Metric,3.95,52.75,180.0,3.45,2.01,2.0,guard,C537
+C538,100n U531,Capacitor_SMD:C_0603_1608Metric,11.65,50.85,0.0,3.01,1.51,2.0,guard,C538
+C539,1u effective,Capacitor_SMD:C_0805_2012Metric,25.25,43.65,0.0,3.45,2.01,2.0,guard,C539
+C540,100n U535,Capacitor_SMD:C_0603_1608Metric,24.85,41.3,0.0,3.01,1.51,2.0,guard,C540
+C541,100n U536,Capacitor_SMD:C_0603_1608Metric,23.85,50.85,0.0,3.01,1.51,2.0,guard,C541
+C542,100n U537,Capacitor_SMD:C_0603_1608Metric,13.5,70.05,0.0,3.01,1.51,2.0,guard,C542
+C543,100n U538,Capacitor_SMD:C_0603_1608Metric,25.65,74.05,0.0,3.01,1.51,2.0,guard,C543
+C544,100n U534,Capacitor_SMD:C_0603_1608Metric,13.5,81.05,0.0,3.01,1.51,2.0,guard,C544
+R530,0R50 matched,Resistor_SMD:R_0603_1608Metric,9.0,29.15,-90.0,1.51,3.01,2.0,guard,R530
+R531,0R50 matched,Resistor_SMD:R_0603_1608Metric,6.6,29.15,-90.0,1.51,3.01,2.0,guard,R531
+R532,1R1 series ESR,Resistor_SMD:R_0603_1608Metric,25.65,32.0,0.0,3.01,1.51,2.0,guard,R532
+R533,9k00 ratio,Resistor_SMD:R_0603_1608Metric,3.95,41.75,0.0,3.01,1.51,2.0,guard,R533
+R534,1k00 ratio,Resistor_SMD:R_0603_1608Metric,3.95,43.8,180.0,3.01,1.51,2.0,guard,R534
+R535,5k00 ratio,Resistor_SMD:R_0603_1608Metric,11.65,63.3,180.0,3.01,1.51,2.0,guard,R535
+R536,10k0 ratio,Resistor_SMD:R_0603_1608Metric,11.65,65.35,0.0,3.01,1.51,2.0,guard,R536
+R537,24k0 ratio,Resistor_SMD:R_0603_1608Metric,16.15,63.3,0.0,3.01,1.51,2.0,guard,R537
+R538,1k00 ratio,Resistor_SMD:R_0603_1608Metric,16.15,65.35,180.0,3.01,1.51,2.0,guard,R538
+R539,240k HV ratio,Resistor_SMD:R_0805_2012Metric,2.4,29.5,-90.0,1.95,3.41,2.0,guard,R539
+R540,240k HV ratio,Resistor_SMD:R_0805_2012Metric,2.4,33.8,-90.0,1.95,3.41,2.0,guard,R540
+R541,10k0 ratio,Resistor_SMD:R_0603_1608Metric,3.95,49.35,0.0,3.01,1.51,2.0,guard,R541
+R542,1k56 ratio,Resistor_SMD:R_0603_1608Metric,11.65,53.1,180.0,3.01,1.51,2.0,guard,R542
+R543,10k0 ratio,Resistor_SMD:R_0603_1608Metric,11.65,55.15,0.0,3.01,1.51,2.0,guard,R543
+R544,12k0 ratio,Resistor_SMD:R_0603_1608Metric,15.0,40.75,0.0,3.01,1.51,2.0,guard,R544
+R545,4k00 ratio,Resistor_SMD:R_0603_1608Metric,15.0,42.8,180.0,3.01,1.51,2.0,guard,R545
+R546,85k0 ratio,Resistor_SMD:R_0603_1608Metric,23.85,53.1,180.0,3.01,1.51,2.0,guard,R546
+R547,10k0 ratio,Resistor_SMD:R_0603_1608Metric,23.85,55.15,0.0,3.01,1.51,2.0,guard,R547
+R548,47k fail low,Resistor_SMD:R_0603_1608Metric,13.25,74.65,180.0,3.01,1.51,2.0,guard,R548
+R549,47k fail high,Resistor_SMD:R_0603_1608Metric,13.5,72.3,0.0,3.01,1.51,2.0,guard,R549
+R550,1k00 clamp feed,Resistor_SMD:R_0603_1608Metric,3.95,63.3,0.0,3.01,1.51,2.0,guard,R550
+TP1201,OUT_K,TestPoint:TestPoint_Pad_D1.5mm,4.0,26.15,0.0,2.55,2.55,0,guard,TP1201
+TP1202,OUT_KN,TestPoint:TestPoint_Pad_D1.5mm,6.54,26.15,0.0,2.55,2.55,0,guard,TP1202
+TP1203,OUT_KP,TestPoint:TestPoint_Pad_D1.5mm,9.08,26.15,0.0,2.55,2.55,0,guard,TP1203
+TP1204,BRANCH_TRIP,TestPoint:TestPoint_Pad_D1.5mm,11.96,91.0,0.0,2.55,2.55,0,guard,TP1204
+TP1205,BR_CLEAR,TestPoint:TestPoint_Pad_D1.5mm,14.5,91.0,0.0,2.55,2.55,0,guard,TP1205
+TP1206,PGND,TestPoint:TestPoint_Pad_D1.5mm,17.04,91.0,0.0,2.55,2.55,0,guard,TP1206
+TP1207,POWER_OK,TestPoint:TestPoint_Pad_D1.5mm,19.58,91.0,0.0,2.55,2.55,0,guard,TP1207
+TP1208,V3V3,TestPoint:TestPoint_Pad_D1.5mm,22.12,91.0,0.0,2.55,2.55,0,guard,TP1208
+TP1209,PGND,TestPoint:TestPoint_Pad_D1.5mm,24.66,91.0,0.0,2.55,2.55,0,guard,TP1209
+TP1210,V5,TestPoint:TestPoint_Pad_D1.5mm,27.2,91.0,0.0,2.55,2.55,0,guard,TP1210
+TP1211,BR_I,TestPoint:TestPoint_Pad_D1.0mm,12.7,37.05,0.0,2.05,2.05,0,guard,TP1211
+TP1212,BR_REF,TestPoint:TestPoint_Pad_D1.0mm,17.25,36.25,0.0,2.05,2.05,0,guard,TP1212
+TP1213,BR_BIAS,TestPoint:TestPoint_Pad_D1.0mm,8.0,44.55,0.0,2.05,2.05,0,guard,TP1213
+TP1214,PGND,TestPoint:TestPoint_Pad_D1.0mm,11.8,44.55,0.0,2.05,2.05,0,guard,TP1214
+TP1215,BR_RMS,TestPoint:TestPoint_Pad_D1.0mm,20.0,46.1,0.0,2.05,2.05,0,guard,TP1215
+TP1216,BR_POWER,TestPoint:TestPoint_Pad_D1.0mm,4.0,55.75,0.0,2.05,2.05,0,guard,TP1216
+TP1217,BR_HOT,TestPoint:TestPoint_Pad_D1.0mm,16.2,55.75,0.0,2.05,2.05,0,guard,TP1217
+TP1218,BR_PEAK,TestPoint:TestPoint_Pad_D1.0mm,4.0,66.35,0.0,2.05,2.05,0,guard,TP1218
+TP1219,BR_REVERSE,TestPoint:TestPoint_Pad_D1.0mm,20.0,66.35,0.0,2.05,2.05,0,guard,TP1219
+TP1220,BR_SET,TestPoint:TestPoint_Pad_D1.0mm,12.35,77.95,0.0,2.05,2.05,0,guard,TP1220
+TP1221,BR_PRE_N,TestPoint:TestPoint_Pad_D1.0mm,16.25,81.8,0.0,2.05,2.05,0,guard,TP1221
+TP1222,BR_LATCH,TestPoint:TestPoint_Pad_D1.0mm,4.7,87.8,0.0,2.05,2.05,0,guard,TP1222
+TP1223,PGND,TestPoint:TestPoint_Pad_D1.0mm,20.0,81.8,0.0,2.05,2.05,0,guard,TP1223
+U505,INA241A4DDFR,Package_TO_SOT_SMD:Texas_DDF0008A_SOT-8_1.6x2.9mm_P0.65mm,7.8,34.83,0.0,4.21,3.575,2.0,guard,U505
+U530,TLV3201DBVR,Package_TO_SOT_SMD:SOT-23-5,7.8,62.0,0.0,4.15,3.625,2.0,guard,U530
+U531,TLV3201DBVR,Package_TO_SOT_SMD:SOT-23-5,7.8,51.8,0.0,4.15,3.625,2.0,guard,U531
+U532,REF5025EID,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,20.0,31.35,0.0,7.45,5.58,2.0,guard,U532
+U533,OPA333AIDBVR,Package_TO_SOT_SMD:SOT-23-5,7.8,40.8,0.0,4.15,3.625,2.0,guard,U533
+U534,SN74HCS74PW,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,7.8,83.0,0.0,7.75,5.575,2.0,guard,U534
+U535,LTC1968IMS8,Package_SO:MSOP-8_3x3mm_P0.65mm,20.0,41.6,0.0,6.41,3.6,2.0,guard,U535
+U536,TLV3201DBVR,Package_TO_SOT_SMD:SOT-23-5,20.0,51.8,0.0,4.15,3.625,2.0,guard,U536
+U537,SN74HCS32PW,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,7.8,72.0,0.0,7.75,5.575,2.0,guard,U537
+U538,SN74HCS02PW,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,20.0,76.0,0.0,7.75,5.575,2.0,guard,U538
+U539,TLV3201DBVR,Package_TO_SOT_SMD:SOT-23-5,20.0,62.0,0.0,4.15,3.625,2.0,guard,U539
+C631,100n,Capacitor_SMD:C_0603_1608Metric,41.5,61.05,0.0,3.01,1.51,2.0,Interlock,C631
+C632,100n,Capacitor_SMD:C_0603_1608Metric,41.5,69.55,0.0,3.01,1.51,2.0,Interlock,C632
+C633,100n,Capacitor_SMD:C_0603_1608Metric,39.6,77.85,0.0,3.01,1.51,2.0,Interlock,C633
+C634,100n,Capacitor_SMD:C_0603_1608Metric,41.5,84.55,0.0,3.01,1.51,2.0,Interlock,C634
+R631,47k,Resistor_SMD:R_0603_1608Metric,41.5,63.45,0.0,3.01,1.51,2.0,Interlock,R631
+R633,47k,Resistor_SMD:R_0603_1608Metric,39.6,80.0,0.0,3.01,1.51,2.0,Interlock,R633
+R634,47k,Resistor_SMD:R_0603_1608Metric,41.5,86.95,0.0,3.01,1.51,2.0,Interlock,R634
+TP1351,PWM_REQ,TestPoint:TestPoint_Pad_D1.5mm,32.15,56.15,0.0,2.55,2.55,0,Interlock,TP1301
+TP1304,HARD_OK,TestPoint:TestPoint_Pad_D1.5mm,39.77,56.15,0.0,2.55,2.55,0,Interlock,TP1304
+TP1305,CLK_OK,TestPoint:TestPoint_Pad_D1.5mm,42.31,56.15,0.0,2.55,2.55,0,Interlock,TP1305
+TP1308,CLK_BAD,TestPoint:TestPoint_Pad_D1.5mm,34.69,91.85,0.0,2.55,2.55,0,Interlock,TP1308
+TP1309,FAST_TRIP,TestPoint:TestPoint_Pad_D1.5mm,37.23,91.85,0.0,2.55,2.55,0,Interlock,TP1309
+TP1311,INPUT_LOSS,TestPoint:TestPoint_Pad_D1.5mm,42.31,91.85,0.0,2.55,2.55,0,Interlock,TP1311
+TP1312,FAST_PLUS,TestPoint:TestPoint_Pad_D1.5mm,44.85,91.85,0.0,2.55,2.55,0,Interlock,TP1312
+TP1313,CLK_HELD,TestPoint:TestPoint_Pad_D1.0mm,45.15,63.5,0.0,2.05,2.05,0,Interlock,TP1313
+TP1314,CK_LOST,TestPoint:TestPoint_Pad_D1.0mm,45.15,72.5,0.0,2.05,2.05,0,Interlock,TP1314
+TP1315,CK_READY,TestPoint:TestPoint_Pad_D1.0mm,45.15,68.3,0.0,2.05,2.05,0,Interlock,TP1315
+TP1316,HELD_CLR_N,TestPoint:TestPoint_Pad_D1.0mm,45.15,59.3,0.0,2.05,2.05,0,Interlock,TP1316
+TP1317,PGND,TestPoint:TestPoint_Pad_D1.0mm,45.15,81.0,0.0,2.05,2.05,0,Interlock,TP1317
+U631,SN74HCS74PW,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,35.75,63.0,0.0,7.75,5.575,2.0,Interlock,U631
+U632,SN74HCS08PW,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,35.75,71.5,0.0,7.75,5.575,2.0,Interlock,U632
+U633,SN74LVC1G04,Package_TO_SOT_SMD:SOT-23-5,35.75,78.8,0.0,4.15,3.625,2.0,Interlock,U633
+U634,SN74HCS32PW,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,35.75,86.5,0.0,7.75,5.575,2.0,Interlock,U634
+C1801,100n X7R,Capacitor_SMD:C_0805_2012Metric,13.5,4.19,-90.0,2.01,3.45,2.0,ClockTap,C1801
+C1802,100n X7R,Capacitor_SMD:C_0805_2012Metric,29.5,4.19,-90.0,2.01,3.45,2.0,ClockTap,C1802
+C1803,1u X7R,Capacitor_SMD:C_0805_2012Metric,30.5,12.0,-90.0,2.01,3.45,2.0,ClockTap,C1803
+J1801,From head,Connector_Wire:SolderWire-0.15sqmm_1x04_P4mm_D0.5mm_OD1.5mm,34.5,14.0,90.0,2.75,15.05,0,ClockTap,J1801
+J1802,To next,Connector_Wire:SolderWire-0.15sqmm_1x04_P4mm_D0.5mm_OD1.5mm,41.5,14.0,90.0,2.75,15.05,0,ClockTap,J1802
+TP1805,CLK_RX,TestPoint:TestPoint_Pad_D1.5mm,5.5,8.0,0,2.55,2.55,0,ClockTap,J1805
+U1801,ISO1450DW,Package_SO:SOIC-16W_7.5x10.3mm_P1.27mm,21.5,8.0,0.0,11.91,10.96,2.7,ClockTap,U1801
+C551,2u2 100V,Capacitor_SMD:C_1210_3225Metric,59.0,39.5,0.0,4.65,3.25,2.0,InputCutoff,C551
+D501,100 V SMC / HOLD,Diode_SMD:D_SMC,59.0,67.0,0.0,9.895,6.75,2.7,InputCutoff,D501
+J560,BOOST_IN,WireHands:SolderWirePad_1x01_SMD_5x10mm,54.0,30.5,0.0,5.55,10.55,0,InputCutoff,J560
+J561,PGND,WireHands:SolderWirePad_1x01_SMD_5x10mm,64.0,30.5,0.0,5.55,10.55,0,InputCutoff,J561
+J562,L_IN,WireHands:SolderWirePad_1x01_SMD_5x10mm,54.0,97.5,0.0,5.55,10.55,0,InputCutoff,J562
+J563,PGND,WireHands:SolderWirePad_1x01_SMD_5x10mm,64.0,97.5,0.0,5.55,10.55,0,InputCutoff,J563
+J564,ISO_GATE,WireHands:SolderWirePad_1x01_SMD_1x2mm,66.8,54.28,90.0,2.64,1.36,0,InputCutoff,J564
+J565,ISO_SRC,WireHands:SolderWirePad_1x01_SMD_1x2mm,66.8,50.6,90.0,2.64,1.36,0,InputCutoff,J565
+J566,CSB1,WireHands:SolderWirePad_1x01_SMD_1x2mm,66.8,78.2,90.0,2.64,1.36,0,InputCutoff,J566
+J567,CSA1,WireHands:SolderWirePad_1x01_SMD_1x2mm,66.8,80.4,90.0,2.64,1.36,0,InputCutoff,J567
+J568,LV_FAST,WireHands:SolderWirePad_1x01_SMD_1x2mm,66.8,60.5,90.0,2.64,1.36,0,InputCutoff,J568
+Q561,SQJQ112E,Package_TO_SOT_SMD:LFPAK88,54.6,45.9,90.0,9.15,9.35,2.0,InputCutoff,Q561
+Q562,SQJQ112E,Package_TO_SOT_SMD:LFPAK88,54.6,58.1,-90.0,9.15,9.35,2.0,InputCutoff,Q562
+R501,5m WSK2512,Resistor_SMD:R_Shunt_Vishay_WSK2512_6332Metric_T1.19mm,55.0,79.0,-90.0,3.85,8.81,2.0,InputCutoff,R501
+R561,10k,Resistor_SMD:R_0805_2012Metric,60.7,53.3675,90.0,1.95,3.41,2.0,InputCutoff,R561

@@ -1,0 +1,10 @@
+Board,Reference,Candidate,Footprint,X_mm,Y_mm,Angle_deg,Function,Release
+Tail,J1301,J107  S1 / S2,Connector_Wire:SolderWire-0.15sqmm_1x02_P4mm_D0.5mm_OD1.5mm,51.5,31.5,90,S1 CANH and S2 CANL,HOLD
+Tail,TP1301,CAN access,TestPoint:TestPoint_2Pads_Pitch2.54mm_Drill0.8mm,43.5,30.77,90,Unpowered continuity only,HOLD
+Tail,R1301,120R 1% 0.5W,Resistor_SMD:R_2010_5025Metric,37.5,29.5,90,Far end CAN termination,HOLD
+Tail,J1302,J107  S7 / S8,Connector_Wire:SolderWire-0.15sqmm_1x02_P4mm_D0.5mm_OD1.5mm,51.5,20.5,90,S7 HEALTH forward and S8 return,HOLD
+Tail,R1302,2k20 1%,Resistor_SMD:R_0805_2012Metric,37.5,18.5,90,HEALTH code at nominal 2 mA,HOLD
+Tail,J1303,J107  S9 / S10,Connector_Wire:SolderWire-0.15sqmm_1x02_P4mm_D0.5mm_OD1.5mm,51.5,9.5,90,S9 DOCK forward and S10 return,HOLD
+Tail,R1303,3k32 1%,Resistor_SMD:R_0805_2012Metric,37.5,7.5,90,DOCK code at nominal 1 mA,HOLD
+Tail,J1806,Cap harness,Connector_Wire:SolderWire-0.15sqmm_1x02_P4mm_D0.5mm_OD1.5mm,6.5,33.5,90,Pad 1 to J1803.2 and pad 2 to J1803.3,HOLD
+Tail,R1803,120R 1% 0.5W,Resistor_SMD:R_2010_5025Metric,13.7,31.5,90,A/B end termination,HOLD

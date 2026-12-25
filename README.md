@@ -2,25 +2,27 @@
 
 A portable 48 V power system designed to combine batteries of different voltages. Each battery has its own current-controlled boost converter. The sources connect in a chain to a controller and a removable AC inverter. A coded end cap closes the chain.
 
-**L3.2 is the current engineering study. Power remains inhibited.** Battery loss calls for a latched shutdown and a verified cold restart. Uninterrupted output, hot swapping and continuous power ratings have yet to be demonstrated. Nine standalone KiCad cards now have routed copper. The full power system and production firmware remain incomplete. Keep batteries and appliances disconnected.
+**L3.2 is the current engineering study. Power remains inhibited.** Battery loss calls for a latched shutdown and a verified cold restart. Uninterrupted output, hot swapping and continuous power ratings have yet to be demonstrated. The routed circuits now share two KiCad boards per battery module. The controller retains its clock board and the end cap uses one passive PCB. The full power system and production firmware remain incomplete. Keep batteries and appliances disconnected.
 
 [Illustrated design review](l32/L32_Review.pdf) · [Design guide](l32/README.md) · [Roadmap](ROADMAP.md) · [Engineering milestones](https://github.com/streydog-agent/modular-ups/milestones) · [Open issues](https://github.com/streydog-agent/modular-ups/issues)
 
 ![Deployed compact system with the inverter on the left, controller, three source stations and tail cap](l32/mechanical/review/Row.png)
 
-## Routed boards
+## Two boards per battery module
 
-[Open the board guide](boards/README.md) · [View the illustrated layer atlas](boards/review/Copper.pdf) · [Download the interactive HTML](https://raw.githubusercontent.com/streydog-agent/modular-ups/main/boards/review/Explore.html) · [FreeCAD placement](boards/review/Installation.FCStd) · [Phase 1–4 results](engineering/README.md)
+[Design and test results](consolidation/README.md) · [Copper and component locations](consolidation/review/Boards.pdf) · [Schematics](consolidation/review/Schematics.pdf) · [Offline interactive viewer](consolidation/review/Explore.html) · [FreeCAD source module](consolidation/mechanical/Source.FCStd)
 
-![BoostLeg copper and component locations](boards/review/BoostLeg.png)
+![Installed two-board positions, bulk capacitors and control PCB](consolidation/review/Overview.png)
 
-All nine engineering cards passed local ERC, DRC, connectivity and schematic parity. They cover parts of the power stage, protection, interlock, clock chain and coded tail. The [independent automated review](engineering/Review.md) found assembly and protection problems outside those checks. **Fabrication and power remain on hold.**
+[Power](consolidation/power/) places the switching stage and bulk capacitors at the cooled roof. [Control](consolidation/control/) combines the input cutoff, branch protection, interlock and isolated clock receiver near the floor. Three modules, the [existing clock master](boards/clock/ClockHead.kicad_pro) and [combined cap](consolidation/tail/) use eight PCBs in the routed subset. All three changed designs passed [local KiCad checks](consolidation/review/Native.csv). Internal wiring, safety circuits, capacitor sharing and thermal margins remain open.
+
+The [nine earlier layouts](boards/README.md) and [phase 1–4 evidence](engineering/README.md) remain available for comparison. **Fabrication and power remain on hold.**
 
 ## What fits in the kit
 
-The compact kit measures **314 × 282 × 224 mm** in FreeCAD, or **19.835 L**. That includes the 450 W class inverter, controller, three source housings, six clamps and leads, covers, tail and case. Batteries travel separately. The 1,500 W class inverter and its additional capacitor bank are a separate option.
+The current [packed](consolidation/mechanical/Packed.FCStd) and [deployed](consolidation/mechanical/Deployed.FCStd) FreeCAD files include the consolidated boards. The compact kit measures **314 × 282 × 224 mm** in FreeCAD, or **19.835 L**. That includes the 450 W class inverter, controller, three source housings, six clamps and leads, covers, tail and case. Batteries travel separately. The 1,500 W class inverter and its additional capacitor bank are a separate option.
 
-| Configuration | FreeCAD assembly | STEP export |
+| Original L3.2 configuration | Baseline FreeCAD assembly | Baseline STEP export |
 | --- | --- | --- |
 | Packed travel case | [Packed](l32/mechanical/models/L32_Packed.FCStd) | [Packed STEP](l32/mechanical/models/L32_Packed.step) |
 | Three sources and compact inverter | [Deployed](l32/mechanical/models/L32_Deployed.FCStd) | [Deployed STEP](l32/mechanical/models/L32_Deployed.step) |
