@@ -4,7 +4,7 @@ A portable 48 V power system designed to combine batteries of different voltages
 
 **L3.2 is the current engineering study. Power remains inhibited.** Battery loss calls for a latched shutdown and a verified cold restart. Uninterrupted output, hot swapping and continuous power ratings have yet to be demonstrated. The repository contains no routed PCB or production firmware. Keep batteries and appliances disconnected.
 
-[Illustrated design review](l32/L32_Review.pdf) · [Design guide](l32/README.md) · [Engineering milestones](https://github.com/streydog-agent/modular-ups/milestones) · [Open issues](https://github.com/streydog-agent/modular-ups/issues)
+[Illustrated design review](l32/L32_Review.pdf) · [Design guide](l32/README.md) · [Roadmap](ROADMAP.md) · [Engineering milestones](https://github.com/streydog-agent/modular-ups/milestones) · [Open issues](https://github.com/streydog-agent/modular-ups/issues)
 
 ![Deployed compact system with the inverter on the left, controller, three source stations and tail cap](l32/mechanical/review/Row.png)
 
@@ -51,6 +51,10 @@ Start with M05 for power conversion, M11 for the LM5170-Q1, M12–M14 for protec
 | System output | Inverter nameplate and usable AC power differ. The 24 / 18 / 12 V example projects 200 W at an assumed 88% net source efficiency. Actual authorization is zero. |
 
 **Proposed L3.3 work** includes evaluating a 15 A battery input, precision current and power measurement and a target of at least 235 W from qualifying sources under a 240 W ceiling. These proposals require review. They have no effect on the L3.2 limits.
+
+## Next work
+
+Start with [#1 · the operating envelope](https://github.com/streydog-agent/modular-ups/issues/1) and the [phased roadmap](ROADMAP.md). The [verification index](TRACEABILITY.md) maps the earlier decisions, review findings and qualification checks to GitHub issues. For the planned board views, follow [#21 · power routing](https://github.com/streydog-agent/modular-ups/issues/21), [#22 · sensing and controls](https://github.com/streydog-agent/modular-ups/issues/22), [#23 · controller and dock interfaces](https://github.com/streydog-agent/modular-ups/issues/23) and [#24 · the component atlas](https://github.com/streydog-agent/modular-ups/issues/24).
 
 ## Review and reproduce
 
