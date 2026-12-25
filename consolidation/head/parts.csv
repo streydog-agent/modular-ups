@@ -1,0 +1,16 @@
+Board,Reference,Candidate,Footprint,X_mm,Y_mm,Angle_deg,Function,Release
+ClockHead,J3804,Logic + POR,HeadWire:FrontLead_1x03_P4mm_NoPaste,5,12,-90,External regulator and active-high reset / front lead,HOLD
+ClockHead,X3801,ASE 10MHz 3V3,Oscillator:Oscillator_SMD_Abracon_ASE-4Pin_3.2x2.5mm,20,16.38,0,CMOS reference,HOLD
+ClockHead,C3805,100n X7R,Capacitor_SMD:C_0805_2012Metric,16.5,16.38,-90,XO bypass,HOLD
+ClockHead,C3807,4u7 X7R,Capacitor_SMD:C_1206_3216Metric,9.5,14,-90,Logic bulk,HOLD
+ClockHead,U3805,74HC390D,Package_SO:SOIC-16_3.9x9.9mm_P1.27mm,30,20,0,Two ripple counters with falling-edge clocks,HOLD
+ClockHead,R3803,10k 1%,Resistor_SMD:R_0805_2012Metric,12.5,20,-90,Pull reset high if external drive is open,HOLD
+ClockHead,C3804,100n X7R,Capacitor_SMD:C_0805_2012Metric,32.475,12.5,0,HC390 bypass,HOLD
+ClockHead,J3805,Isolated 5 V in,HeadWire:FrontLead_1x02_P4mm_NoPaste,66.3,10,90,External isolated current-limited 5 V / front lead,HOLD
+ClockHead,U3801,ISO1450DW,Package_SO:SOIC-16W_7.5x10.3mm_P1.27mm,49,20,0,Fixed TX,HOLD
+ClockHead,C3801,100n X7R,Capacitor_SMD:C_0805_2012Metric,41,16.19,-90,VCC1 bypass,HOLD
+ClockHead,C3802,100n X7R,Capacitor_SMD:C_0805_2012Metric,57,16.19,-90,VCC2 bypass,HOLD
+ClockHead,C3803,1u X7R,Capacitor_SMD:C_0805_2012Metric,59.6,13.25,-90,Link decoupling,HOLD
+ClockHead,C3806,10u X7R,Capacitor_SMD:C_1206_3216Metric,62.5,13.25,-90,TX bulk per SLLSF22I section 9.3,HOLD
+ClockHead,R3801,120R 1% 0.5W,Resistor_SMD:R_2010_5025Metric,61,20,90,A/B end termination,HOLD
+ClockHead,J3801,To first sidecar,HeadWire:FrontLead_1x04_P4mm_NoPaste,72,26,90,"Harness to sidecar, 1 to 1 / front lead",HOLD

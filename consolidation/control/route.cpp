@@ -1,4 +1,4 @@
-// Restricted router for the M12 and M13 review layouts. Grid 0.1 mm, tracks 0.20 mm,
+// Bilateral signal routing on Control with correct rail regions. Grid 0.10 mm, 0.2 mm traces.
 // vias 0.60/0.30 mm. Through vias only. Planes are on In1 and In2.
 // Input: geometries / route jobs from build.py, output: segments or vias.
 // Footprint pads are conservatively treated as rectangles. KiCad is the
@@ -29,94 +29,182 @@ bool denied(int cell,int net){return cell && cell!=net;}
 // A pad, trace sample, or via landing. Dimensions in grid pitches.
 // Track samples are <=0.1415 mm apart, include margin at diagonals.
 void obstacle(double x,double y,double sx,double sy,double r,int layers,int net,bool hole){
-    for(int i=max(0,int(x-sx-10));i<=min(W-1,int(x+sx+10));i++)
-    for(int j=max(0,int(y-sy-10));j<=min(H-1,int(y+sy+10));j++){
+    for(int i=max(0,int(x-sx-r-12));i<=min(W-1,int(x+sx+r+12));i++)
+    for(int j=max(0,int(y-sy-r-12));j<=min(H-1,int(y+sy+r+12));j++){
         int a=i+j*W;
         double d=hypot(max(0.,abs(i-x)-sx),max(0.,abs(j-y)-sy))-r;
-        if(d<3.05){
+        if(d<3.01){
             if(layers&1)mark(block[a],net);
             if(layers&2)mark(block[a+N],net);
         }
-        if(d<5.05)mark(via_block[a],hole?-1:net);
+        if(d<5.01)mark(via_block[a],hole?-1:net);
     }
 }
-void emit(int a,int b,string net){
-    cout<<net<<" "<<a/N<<" "<<xof(a)<<" "<<yof(a)<<" "<<b/N<<" "<<xof(b)<<" "<<yof(b)<<"\n";
-}
-bool route(string mode,string net,string pin,string to){
-    int id=netid(net),start=pins.at(pin);
-    vector<int> &tree=trees[id];
-    // P jobs end at plane vias. T grows a minimum-distance trace tree.
-    // D joins an IC directly to its decoupler.
-    bool power=mode=="P";
-    if(mode=="T" && tree.empty()){tree.push_back(start);return true;}
-    if(mode=="T")for(int a:tree)target[a]=true;
-    if(mode=="D")target[pins.at(to)]=true;
-    using Entry=pair<int,int>;
-    priority_queue<Entry,vector<Entry>,greater<Entry>> q;
-    fill(distances,distances+2*N,1000000000);
-    distances[start]=0;parents[start]=start;q.emplace(0,start);
-    int end=-1;
-    while(!q.empty()){
-        auto [d,a]=q.top();q.pop();
-        if(distances[a]!=d)continue;
-        bool via_ok=!denied(via_block[a%N],id);
-        if(power ? via_ok && (!plane[a%N] || plane[a%N]==id || net=="PGND") : target[a]){
-            end=a;break;
+// Negotiate conflicts between signal paths with a cost for congested grid
+// cells. Never remove the fixed copper and keepouts. Reject any final clash.
+struct Net{
+    string name;int id;bool supply;bool bypass=false;
+    vector<int> pads,occupied,centers;
+    vector<pair<int,int>> sections;
+};
+constexpr int V=2*N;
+int use[3*N],hist[3*N],seen[3*N],tick=0;
+bool forbid[N];
+vector<int> offsets[3]; // .4 mm, .6 mm and .8 mm separation
+void register_net(Net &net) {
+    ++tick;
+    auto book=[&](int b){if(seen[b]!=tick){seen[b]=tick;net.occupied.push_back(b);use[b]++;}};
+    for(int a:net.centers){
+        if(a<V){
+            for(int k:offsets[0])book(a+k);
+            for(int k:offsets[1])book(V+(a%N)+k);
+        }else{
+            for(int k:offsets[1]){book(a-V+k);book(a-N+k);}
+            for(int k:offsets[2])book(a+k);
         }
-        auto step=[&](int b,int cost){
-            if(denied(block[b],id))return;
-            // Keep U538 rail feedback under the package and leave outer exits open.
-            if(net=="BR_RAIL_BAD" && xof(b)<170)return;
-            if(d+cost<distances[b]){
-                distances[b]=d+cost;parents[b]=a;q.emplace(d+cost,b);
-            }
+    }
+}
+bool route(Net &net,int factor){
+    auto id=net.id;
+    for(int a:net.occupied)use[a]--;
+    net.occupied.clear();net.centers.clear();net.sections.clear();
+    vector<int> tree,drills;
+    int left=W,right=0,up=H,down=0;
+    auto add=[&](int a){
+        if(target[a])return;
+        tree.push_back(a);target[a]=true;
+        left=min(left,xof(a));right=max(right,xof(a));up=min(up,yof(a));down=max(down,yof(a));
+    };
+    auto cost=[&](int a){return hist[a]+use[a]*factor;};
+    bool ok=true;
+    int index=0;
+    for(int start:net.pads){
+        // Direct IC to bypass route and plane feed share a single reservation.
+        bool supply=net.supply && (!net.bypass || index++>=2);
+        if(net.bypass && supply){
+            for(int a:tree)target[a]=false;
+            tree.clear();left=W;right=0;up=H;down=0;
+        }
+        if(denied(block[start],id)){
+            cerr<<"blocked pad "<<net.name<<" "<<xof(start)*.1<<","<<yof(start)*.1<<"\n";
+            return false;
+        }
+        if(!supply&&tree.empty()){add(start);continue;}
+        static vector<int> dirty;
+        for(int a:dirty)distances[a]=1000000000;
+        dirty.clear();
+        using E=pair<int,int>;
+        priority_queue<E,vector<E>,greater<E>> q;
+        auto push=[&](int a,int prev,int d){
+            if(d>=distances[a])return;
+            if(distances[a]==1000000000)dirty.push_back(a);
+            distances[a]=d;parents[a]=prev;
+            int dx=max(0,max(left-xof(a),xof(a)-right));
+            int dy=max(0,max(up-yof(a),yof(a)-down));
+            int h=supply?0:12*max(dx,dy)+5*min(dx,dy);
+            q.emplace(d+h,a);
         };
-        for(int k:{1,-1,W,-W,W+1,W-1,-W+1,-W-1}){
-            int turn=(a!=start && k!=a-parents[a])?37:0;
-            int len=abs(k)==1 || abs(k)==W ?10:14;
-            step(a+k,len+turn+(a>=N));
+        push(start,-1,0);
+        int best=1000000000,finish=-1;
+        bool drill=false;
+        while(!q.empty()){
+            auto [estimate,a]=q.top();q.pop();
+            if(estimate>=best)break;
+            int d=distances[a];
+            if(target[a]){finish=a;best=d;drill=false;break;}
+            int i=a%N;
+            bool via_ok=!denied(via_block[i],id)&&!forbid[i];
+            if(supply&&via_ok&&(plane[i]==id||net.name=="PGND")){
+                int score=d+110+cost(V+i)*12;
+                if(score<best){finish=a;drill=true;best=score;}
+            }
+            for(int k:{1,-1,W,-W,W+1,W-1,-W+1,-W-1}){
+                int b=a+k;if(denied(block[b],id))continue;
+                int dl=abs(k)==1||abs(k)==W?10:14;
+                int turn=a!=start&&a-parents[a]!=k?22:0;
+                push(b,a,d+dl+turn+(b>=N)+cost(b));
+            }
+            if(!supply&&via_ok){
+                int b=(a+N)%(2*N);
+                if(!denied(block[b],id))push(b,a,d+340+cost(V+i)*12+cost(b));
+            }
         }
-        if(!power && via_ok)step((a+N)%(2*N),425);
+        if(finish<0){cerr<<"physical blockage "<<net.name<<" at "<<xof(start)*.10<<","<<yof(start)*.10<<"\n";ok=false;continue;}
+        auto via=[&](int a){
+            int i=a%N;net.centers.push_back(V+i);drills.push_back(i);
+            for(int k:offsets[2])forbid[i+k]=true;
+            net.sections.emplace_back(i,i+N);
+        };
+        if(drill)via(finish);
+        int head=finish;
+        for(int a=finish;;a=parents[a]){
+            add(a);net.centers.push_back(a);
+            if(a==start)break;
+            int b=parents[a];
+            if(b/N!=a/N){via(a);head=b;continue;}
+            if(b==start||a-b!=b-parents[b]){net.sections.emplace_back(head,b);head=b;}
+        }
     }
-    if(mode=="T")for(int a:tree)target[a]=false;
-    if(mode=="D")target[pins.at(to)]=false;
-    if(end<0){cerr<<"unrouted "<<net<<" "<<pin<<" "<<to<<"\n";return false;}
-    if(power){
-        emit(end,end+N,net);
-        obstacle(xof(end),yof(end),0,0,3,3,id,true);
-    }
-    int head=end;
-    for(int a=end;;a=parents[a]){
-        if(mode=="T")tree.push_back(a);
-        obstacle(xof(a),yof(a),0,0,1.,1<<(a/N),id,false);
-        if(a==start)break;
-        int b=parents[a],c=parents[b];
-        if(a/N!=b/N)obstacle(xof(a),yof(a),0,0,3,3,id,true);
-        if(b==start || a-b!=b-c){emit(head,b,net);head=b;}
-    }
-    return true;
+    for(int a:tree)target[a]=false;
+    for(int i:drills)for(int k:offsets[2])forbid[i+k]=false;
+    register_net(net);
+    return ok;
 }
 int main(){
     for(int a=0;a<N;a++){
         int x=xof(a), y=yof(a);
-        if(x<8||x>476||y<244||y>1048)block[a]=block[a+N]=-1;
+        if(x<8||x>476||y<240||y>1048)block[a]=block[a+N]=-1;
         if(x<10||x>474||y<246||y>1046)via_block[a]=-1;
-        plane[a]=(y<450&&x<289)||(x>271&&x<289&&y<936)?netid("V5"):
-                 (x<256&&y>465)||(x>306&&x<475)?netid("V3V3"):-1;
+        plane[a]=(y>=256&&y<450&&x<285)||(x>271&&x<285&&y>=450&&y<934)?netid("V5"):
+                 (x<255&&y>466)||(x>302&&x<475)||(y>952&&x<474)?netid("V3V3"):-1;
     }
     string cmd,net,pin,to;
-    int errors=0;
+    vector<Net> nets;
     while(cin>>cmd>>net>>pin){
         if(cmd=="pad"){
-            double x,y,w,h;int mask;
-            cin>>x>>y>>w>>h>>mask;
-            pins[pin]=int(round(x*10))+W*int(round(y*10));
-            obstacle(x*10,y*10,w*5,h*5,0,mask,netid(net),true);
+            double x,y,sx,sy,r;int mask,solid;
+            cin>>x>>y>>sx>>sy>>r>>mask>>solid;
+            obstacle(x*10,y*10,sx*10,sy*10,r*10,mask,net=="-"?-1:netid(net),solid);
+            if(pin!="-")pins[pin]=int(round(x*10))+W*int(round(y*10))+(mask==2?N:0);
         }else{
             cin>>to;
-            errors+=!route(cmd,net,pin,to);
+            if(cmd=="D"){
+                nets.push_back({net,netid(net),true,true});
+                nets.back().pads={pins.at(pin),pins.at(to),pins.at(to)}; continue;
+            }
+            if(nets.empty()||net!=nets.back().name||nets.back().bypass)nets.push_back({net,netid(net),cmd=="P"});
+            nets.back().pads.push_back(pins.at(pin));
         }
     }
-    return errors?1:0;
+    for(int t=0;t<3;t++)for(int i=-16;i<=16;i++)for(int j=-16;j<=16;j++){
+        int r=4+t*2;if(i*i+j*j<r*r)offsets[t].push_back(i*W+j);
+    }
+    fill(distances,distances+V,1000000000);
+    for(int round=0;round<88;round++){
+        int failures=0;
+        for(auto &s:nets){
+            bool needs=round==0||round%15==14;
+            for(int a:s.centers)if(use[a]>1)needs=true;
+            if(needs&&!route(s,33+round*6))failures++;
+        }
+        int clashes=0;
+        cerr<<"pass "<<round;
+        for(auto &s:nets){
+            int count=0;
+            for(int a:s.centers)if(use[a]>1){
+                count++;
+                for(int k:offsets[0])hist[a+k]+=5;
+                hist[a]+=22;
+            }
+            if(count)cerr<<" "<<s.name<<"="<<count;
+            clashes+=count;
+        }
+        cerr<<" total "<<clashes<<"\n";
+        if(failures)return 2;
+        if(!clashes||round==87){
+            for(auto &s:nets)for(auto [a,b]:s.sections)
+               cout<<s.name<<" "<<a/N<<" "<<xof(a)<<" "<<yof(a)<<" "<<b/N<<" "<<xof(b)<<" "<<yof(b)<<"\n";
+            return clashes?1:0;
+        }
+    }
 }

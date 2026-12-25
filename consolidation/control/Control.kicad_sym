@@ -908,14 +908,14 @@
 (property "Reference" "TP" (at 0.0000 3.8100 0) (effects (font (size 1.27 1.27))))(property "Value" "Unit_TP1305" (at 0.0000 -3.8100 0) (effects (font (size 1.27 1.27))))(property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (symbol "Unit_TP1305_0_1" (circle (center 0 0)(radius 1.27)(stroke (width .254)(type default))(fill (type none))))
 (symbol "Unit_TP1305_1_1"
-(pin output line (at -5.08 0 0) (length 3.81) (name "1" (effects (font (size 1.14 1.14)))) (number "1" (effects (font (size 1.02 1.02)))))
+(pin passive line (at -5.08 0 0) (length 3.81) (name "1" (effects (font (size 1.14 1.14)))) (number "1" (effects (font (size 1.02 1.02)))))
 ))
 (symbol "Unit_TP1308"
 (pin_names (offset 0)(hide yes)) (pin_numbers (hide yes)) (exclude_from_sim no)(in_bom no)(on_board yes)
 (property "Reference" "TP" (at 0.0000 3.8100 0) (effects (font (size 1.27 1.27))))(property "Value" "Unit_TP1308" (at 0.0000 -3.8100 0) (effects (font (size 1.27 1.27))))(property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (symbol "Unit_TP1308_0_1" (circle (center 0 0)(radius 1.27)(stroke (width .254)(type default))(fill (type none))))
 (symbol "Unit_TP1308_1_1"
-(pin output line (at -5.08 0 0) (length 3.81) (name "1" (effects (font (size 1.14 1.14)))) (number "1" (effects (font (size 1.02 1.02)))))
+(pin passive line (at -5.08 0 0) (length 3.81) (name "1" (effects (font (size 1.14 1.14)))) (number "1" (effects (font (size 1.02 1.02)))))
 ))
 (symbol "Unit_TP1314"
 (pin_names (offset 0)(hide yes)) (pin_numbers (hide yes)) (exclude_from_sim no)(in_bom no)(on_board yes)
@@ -992,7 +992,7 @@
 (property "Reference" "TP" (at 0.0000 3.8100 0) (effects (font (size 1.27 1.27))))(property "Value" "Unit_TP1309" (at 0.0000 -3.8100 0) (effects (font (size 1.27 1.27))))(property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (symbol "Unit_TP1309_0_1" (circle (center 0 0)(radius 1.27)(stroke (width .254)(type default))(fill (type none))))
 (symbol "Unit_TP1309_1_1"
-(pin output line (at -5.08 0 0) (length 3.81) (name "1" (effects (font (size 1.14 1.14)))) (number "1" (effects (font (size 1.02 1.02)))))
+(pin passive line (at -5.08 0 0) (length 3.81) (name "1" (effects (font (size 1.14 1.14)))) (number "1" (effects (font (size 1.02 1.02)))))
 ))
 (symbol "Unit_TP1311"
 (pin_names (offset 0)(hide yes)) (pin_numbers (hide yes)) (exclude_from_sim no)(in_bom no)(on_board yes)
@@ -1007,4 +1007,991 @@
 (symbol "Unit_TP1312_0_1" (circle (center 0 0)(radius 1.27)(stroke (width .254)(type default))(fill (type none))))
 (symbol "Unit_TP1312_1_1"
 (pin input line (at -5.08 0 0) (length 3.81) (name "1" (effects (font (size 1.14 1.14)))) (number "1" (effects (font (size 1.02 1.02)))))
+))
+(symbol "Unit_U8103"
+(pin_names (offset 1.016)) (exclude_from_sim no)(in_bom yes)(on_board yes)
+(property "Reference" "U" (at 0.0000 10.1600 0) (effects (font (size 1.27 1.27))))(property "Value" "Unit_U8103" (at 0.0000 -10.1600 0) (effects (font (size 1.27 1.27))))(property "Footprint" "Package_TO_SOT_SMD:SOT-23-5" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(symbol "Unit_U8103_0_1" (rectangle (start -12.7 7.62) (end 12.7 -7.62) (stroke (width .254)(type default)) (fill (type background))))
+(symbol "Unit_U8103_1_1"
+(pin passive line (at -16.51 5.08 0) (length 3.81) (name "SW" (effects (font (size 1.14 1.14)))) (number "1" (effects (font (size 1.02 1.02)))))
+(pin power_in line (at 16.51 5.08 180) (length 3.81) (name "VIN" (effects (font (size 1.14 1.14)))) (number "5" (effects (font (size 1.02 1.02)))))
+(pin power_in line (at -16.51 0.0 0) (length 3.81) (name "GND" (effects (font (size 1.14 1.14)))) (number "2" (effects (font (size 1.02 1.02)))))
+(pin input line (at 16.51 0.0 180) (length 3.81) (name "SHDN" (effects (font (size 1.14 1.14)))) (number "4" (effects (font (size 1.02 1.02)))))
+(pin input line (at -16.51 -5.08 0) (length 3.81) (name "FB" (effects (font (size 1.14 1.14)))) (number "3" (effects (font (size 1.02 1.02)))))
+))
+(symbol "Unit_L8200"
+(pin_names (offset 0)(hide yes)) (pin_numbers (hide yes)) (exclude_from_sim no)(in_bom yes)(on_board yes)
+(property "Reference" "L" (at 0.0000 3.8100 0) (effects (font (size 1.27 1.27))))(property "Value" "Unit_L8200" (at 0.0000 -3.8100 0) (effects (font (size 1.27 1.27))))(property "Footprint" "Inductor_SMD:L_Bourns-SRN4018" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(symbol "Unit_L8200_0_1" (arc (start -2.54 0)(mid -1.905 .635)(end -1.27 0)(stroke(width .254)(type default))(fill(type none)))(arc (start -1.27 0)(mid -0.635 .635)(end 0.0 0)(stroke(width .254)(type default))(fill(type none)))(arc (start 0 0)(mid 0.635 .635)(end 1.27 0)(stroke(width .254)(type default))(fill(type none)))(arc (start 1.27 0)(mid 1.905 .635)(end 2.54 0)(stroke(width .254)(type default))(fill(type none))))
+(symbol "Unit_L8200_1_1"
+(pin passive line (at -5.08 0 0) (length 2.54) (name "1" (effects (font (size 1.14 1.14)))) (number "1" (effects (font (size 1.02 1.02)))))
+(pin passive line (at 5.08 0 180) (length 2.54) (name "2" (effects (font (size 1.14 1.14)))) (number "2" (effects (font (size 1.02 1.02)))))
+))
+(symbol "Unit_D8200"
+(pin_names (offset 0)(hide yes)) (pin_numbers (hide yes)) (exclude_from_sim no)(in_bom yes)(on_board yes)
+(property "Reference" "D" (at 0.0000 3.8100 0) (effects (font (size 1.27 1.27))))(property "Value" "Unit_D8200" (at 0.0000 -3.8100 0) (effects (font (size 1.27 1.27))))(property "Footprint" "Diode_SMD:D_PowerDI-123" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(symbol "Unit_D8200_0_1" (polyline (pts (xy -1.27 1.6)(xy -1.27 -1.6))(stroke(width .32)(type default))(fill(type none)))(polyline (pts (xy -1.27 0)(xy 1.27 1.6)(xy 1.27 -1.6)(xy -1.27 0))(stroke(width .24)(type default))(fill(type outline))))
+(symbol "Unit_D8200_1_1"
+(pin passive line (at -5.08 0 0) (length 3.81) (name "K" (effects (font (size 1.14 1.14)))) (number "1" (effects (font (size 1.02 1.02)))))
+(pin passive line (at 5.08 0 180) (length 3.81) (name "A" (effects (font (size 1.14 1.14)))) (number "2" (effects (font (size 1.02 1.02)))))
+))
+(symbol "Unit_C8200"
+(pin_names (offset 0)(hide yes)) (pin_numbers (hide yes)) (exclude_from_sim no)(in_bom yes)(on_board yes)
+(property "Reference" "C" (at 0.0000 3.8100 0) (effects (font (size 1.27 1.27))))(property "Value" "Unit_C8200" (at 0.0000 -3.8100 0) (effects (font (size 1.27 1.27))))(property "Footprint" "Capacitor_SMD:C_0805_2012Metric" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(symbol "Unit_C8200_0_1" (polyline (pts (xy -0.76 1.78)(xy -0.76 -1.78)) (stroke (width .38)(type default))(fill (type none)))(polyline (pts (xy 0.76 1.78)(xy 0.76 -1.78)) (stroke (width .38)(type default))(fill (type none))))
+(symbol "Unit_C8200_1_1"
+(pin passive line (at -5.08 0 0) (length 4.32) (name "1" (effects (font (size 1.14 1.14)))) (number "1" (effects (font (size 1.02 1.02)))))
+(pin passive line (at 5.08 0 180) (length 4.32) (name "2" (effects (font (size 1.14 1.14)))) (number "2" (effects (font (size 1.02 1.02)))))
+))
+(symbol "Unit_C8201"
+(pin_names (offset 0)(hide yes)) (pin_numbers (hide yes)) (exclude_from_sim no)(in_bom yes)(on_board yes)
+(property "Reference" "C" (at 0.0000 3.8100 0) (effects (font (size 1.27 1.27))))(property "Value" "Unit_C8201" (at 0.0000 -3.8100 0) (effects (font (size 1.27 1.27))))(property "Footprint" "Capacitor_SMD:C_1206_3216Metric" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(symbol "Unit_C8201_0_1" (polyline (pts (xy -0.76 1.78)(xy -0.76 -1.78)) (stroke (width .38)(type default))(fill (type none)))(polyline (pts (xy 0.76 1.78)(xy 0.76 -1.78)) (stroke (width .38)(type default))(fill (type none))))
+(symbol "Unit_C8201_1_1"
+(pin passive line (at -5.08 0 0) (length 4.32) (name "1" (effects (font (size 1.14 1.14)))) (number "1" (effects (font (size 1.02 1.02)))))
+(pin passive line (at 5.08 0 180) (length 4.32) (name "2" (effects (font (size 1.14 1.14)))) (number "2" (effects (font (size 1.02 1.02)))))
+))
+(symbol "Unit_R8200"
+(pin_names (offset 0)(hide yes)) (pin_numbers (hide yes)) (exclude_from_sim no)(in_bom yes)(on_board yes)
+(property "Reference" "R" (at 0.0000 3.8100 0) (effects (font (size 1.27 1.27))))(property "Value" "Unit_R8200" (at 0.0000 -3.8100 0) (effects (font (size 1.27 1.27))))(property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(symbol "Unit_R8200_0_1" (rectangle (start -2.54 1.016)(end 2.54 -1.016)(stroke (width .254)(type default))(fill (type none))))
+(symbol "Unit_R8200_1_1"
+(pin passive line (at -5.08 0 0) (length 2.54) (name "1" (effects (font (size 1.14 1.14)))) (number "1" (effects (font (size 1.02 1.02)))))
+(pin passive line (at 5.08 0 180) (length 2.54) (name "2" (effects (font (size 1.14 1.14)))) (number "2" (effects (font (size 1.02 1.02)))))
+))
+(symbol "Unit_R8201"
+(pin_names (offset 0)(hide yes)) (pin_numbers (hide yes)) (exclude_from_sim no)(in_bom yes)(on_board yes)
+(property "Reference" "R" (at 0.0000 3.8100 0) (effects (font (size 1.27 1.27))))(property "Value" "Unit_R8201" (at 0.0000 -3.8100 0) (effects (font (size 1.27 1.27))))(property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(symbol "Unit_R8201_0_1" (rectangle (start -2.54 1.016)(end 2.54 -1.016)(stroke (width .254)(type default))(fill (type none))))
+(symbol "Unit_R8201_1_1"
+(pin passive line (at -5.08 0 0) (length 2.54) (name "1" (effects (font (size 1.14 1.14)))) (number "1" (effects (font (size 1.02 1.02)))))
+(pin passive line (at 5.08 0 180) (length 2.54) (name "2" (effects (font (size 1.14 1.14)))) (number "2" (effects (font (size 1.02 1.02)))))
+))
+(symbol "Unit_R8202"
+(pin_names (offset 0)(hide yes)) (pin_numbers (hide yes)) (exclude_from_sim no)(in_bom yes)(on_board yes)
+(property "Reference" "R" (at 0.0000 3.8100 0) (effects (font (size 1.27 1.27))))(property "Value" "Unit_R8202" (at 0.0000 -3.8100 0) (effects (font (size 1.27 1.27))))(property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(symbol "Unit_R8202_0_1" (rectangle (start -2.54 1.016)(end 2.54 -1.016)(stroke (width .254)(type default))(fill (type none))))
+(symbol "Unit_R8202_1_1"
+(pin passive line (at -5.08 0 0) (length 2.54) (name "1" (effects (font (size 1.14 1.14)))) (number "1" (effects (font (size 1.02 1.02)))))
+(pin passive line (at 5.08 0 180) (length 2.54) (name "2" (effects (font (size 1.14 1.14)))) (number "2" (effects (font (size 1.02 1.02)))))
+))
+(symbol "Unit_C8202"
+(pin_names (offset 0)(hide yes)) (pin_numbers (hide yes)) (exclude_from_sim no)(in_bom yes)(on_board yes)
+(property "Reference" "C" (at 0.0000 3.8100 0) (effects (font (size 1.27 1.27))))(property "Value" "Unit_C8202" (at 0.0000 -3.8100 0) (effects (font (size 1.27 1.27))))(property "Footprint" "Capacitor_SMD:C_0603_1608Metric" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(symbol "Unit_C8202_0_1" (polyline (pts (xy -0.76 1.78)(xy -0.76 -1.78)) (stroke (width .38)(type default))(fill (type none)))(polyline (pts (xy 0.76 1.78)(xy 0.76 -1.78)) (stroke (width .38)(type default))(fill (type none))))
+(symbol "Unit_C8202_1_1"
+(pin passive line (at -5.08 0 0) (length 4.32) (name "1" (effects (font (size 1.14 1.14)))) (number "1" (effects (font (size 1.02 1.02)))))
+(pin passive line (at 5.08 0 180) (length 4.32) (name "2" (effects (font (size 1.14 1.14)))) (number "2" (effects (font (size 1.02 1.02)))))
+))
+(symbol "Unit_U8200"
+(pin_names (offset 1.016)) (exclude_from_sim no)(in_bom yes)(on_board yes)
+(property "Reference" "U" (at 0.0000 10.1600 0) (effects (font (size 1.27 1.27))))(property "Value" "Unit_U8200" (at 0.0000 -10.1600 0) (effects (font (size 1.27 1.27))))(property "Footprint" "Package_TO_SOT_SMD:SOT-23-6" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(symbol "Unit_U8200_0_1" (rectangle (start -12.7 7.62) (end 12.7 -7.62) (stroke (width .254)(type default)) (fill (type background))))
+(symbol "Unit_U8200_1_1"
+(pin open_collector line (at -16.51 5.08 0) (length 3.81) (name "OUTA" (effects (font (size 1.14 1.14)))) (number "1" (effects (font (size 1.02 1.02)))))
+(pin open_collector line (at 16.51 5.08 180) (length 3.81) (name "OUTB" (effects (font (size 1.14 1.14)))) (number "6" (effects (font (size 1.02 1.02)))))
+(pin power_in line (at -16.51 0.0 0) (length 3.81) (name "GND" (effects (font (size 1.14 1.14)))) (number "2" (effects (font (size 1.02 1.02)))))
+(pin power_in line (at 16.51 0.0 180) (length 3.81) (name "VDD" (effects (font (size 1.14 1.14)))) (number "5" (effects (font (size 1.02 1.02)))))
+(pin input line (at -16.51 -5.08 0) (length 3.81) (name "INA+" (effects (font (size 1.14 1.14)))) (number "3" (effects (font (size 1.02 1.02)))))
+(pin input line (at 16.51 -5.08 180) (length 3.81) (name "INB-" (effects (font (size 1.14 1.14)))) (number "4" (effects (font (size 1.02 1.02)))))
+))
+(symbol "Unit_C8203"
+(pin_names (offset 0)(hide yes)) (pin_numbers (hide yes)) (exclude_from_sim no)(in_bom yes)(on_board yes)
+(property "Reference" "C" (at 0.0000 3.8100 0) (effects (font (size 1.27 1.27))))(property "Value" "Unit_C8203" (at 0.0000 -3.8100 0) (effects (font (size 1.27 1.27))))(property "Footprint" "Capacitor_SMD:C_0603_1608Metric" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(symbol "Unit_C8203_0_1" (polyline (pts (xy -0.76 1.78)(xy -0.76 -1.78)) (stroke (width .38)(type default))(fill (type none)))(polyline (pts (xy 0.76 1.78)(xy 0.76 -1.78)) (stroke (width .38)(type default))(fill (type none))))
+(symbol "Unit_C8203_1_1"
+(pin passive line (at -5.08 0 0) (length 4.32) (name "1" (effects (font (size 1.14 1.14)))) (number "1" (effects (font (size 1.02 1.02)))))
+(pin passive line (at 5.08 0 180) (length 4.32) (name "2" (effects (font (size 1.14 1.14)))) (number "2" (effects (font (size 1.02 1.02)))))
+))
+(symbol "Unit_R8206"
+(pin_names (offset 0)(hide yes)) (pin_numbers (hide yes)) (exclude_from_sim no)(in_bom yes)(on_board yes)
+(property "Reference" "R" (at 0.0000 3.8100 0) (effects (font (size 1.27 1.27))))(property "Value" "Unit_R8206" (at 0.0000 -3.8100 0) (effects (font (size 1.27 1.27))))(property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(symbol "Unit_R8206_0_1" (rectangle (start -2.54 1.016)(end 2.54 -1.016)(stroke (width .254)(type default))(fill (type none))))
+(symbol "Unit_R8206_1_1"
+(pin passive line (at -5.08 0 0) (length 2.54) (name "1" (effects (font (size 1.14 1.14)))) (number "1" (effects (font (size 1.02 1.02)))))
+(pin passive line (at 5.08 0 180) (length 2.54) (name "2" (effects (font (size 1.14 1.14)))) (number "2" (effects (font (size 1.02 1.02)))))
+))
+(symbol "Unit_R8203"
+(pin_names (offset 0)(hide yes)) (pin_numbers (hide yes)) (exclude_from_sim no)(in_bom yes)(on_board yes)
+(property "Reference" "R" (at 0.0000 3.8100 0) (effects (font (size 1.27 1.27))))(property "Value" "Unit_R8203" (at 0.0000 -3.8100 0) (effects (font (size 1.27 1.27))))(property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(symbol "Unit_R8203_0_1" (rectangle (start -2.54 1.016)(end 2.54 -1.016)(stroke (width .254)(type default))(fill (type none))))
+(symbol "Unit_R8203_1_1"
+(pin passive line (at -5.08 0 0) (length 2.54) (name "1" (effects (font (size 1.14 1.14)))) (number "1" (effects (font (size 1.02 1.02)))))
+(pin passive line (at 5.08 0 180) (length 2.54) (name "2" (effects (font (size 1.14 1.14)))) (number "2" (effects (font (size 1.02 1.02)))))
+))
+(symbol "Unit_R8204"
+(pin_names (offset 0)(hide yes)) (pin_numbers (hide yes)) (exclude_from_sim no)(in_bom yes)(on_board yes)
+(property "Reference" "R" (at 0.0000 3.8100 0) (effects (font (size 1.27 1.27))))(property "Value" "Unit_R8204" (at 0.0000 -3.8100 0) (effects (font (size 1.27 1.27))))(property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(symbol "Unit_R8204_0_1" (rectangle (start -2.54 1.016)(end 2.54 -1.016)(stroke (width .254)(type default))(fill (type none))))
+(symbol "Unit_R8204_1_1"
+(pin passive line (at -5.08 0 0) (length 2.54) (name "1" (effects (font (size 1.14 1.14)))) (number "1" (effects (font (size 1.02 1.02)))))
+(pin passive line (at 5.08 0 180) (length 2.54) (name "2" (effects (font (size 1.14 1.14)))) (number "2" (effects (font (size 1.02 1.02)))))
+))
+(symbol "Unit_R8205"
+(pin_names (offset 0)(hide yes)) (pin_numbers (hide yes)) (exclude_from_sim no)(in_bom yes)(on_board yes)
+(property "Reference" "R" (at 0.0000 3.8100 0) (effects (font (size 1.27 1.27))))(property "Value" "Unit_R8205" (at 0.0000 -3.8100 0) (effects (font (size 1.27 1.27))))(property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(symbol "Unit_R8205_0_1" (rectangle (start -2.54 1.016)(end 2.54 -1.016)(stroke (width .254)(type default))(fill (type none))))
+(symbol "Unit_R8205_1_1"
+(pin passive line (at -5.08 0 0) (length 2.54) (name "1" (effects (font (size 1.14 1.14)))) (number "1" (effects (font (size 1.02 1.02)))))
+(pin passive line (at 5.08 0 180) (length 2.54) (name "2" (effects (font (size 1.14 1.14)))) (number "2" (effects (font (size 1.02 1.02)))))
+))
+(symbol "Unit_U8210"
+(pin_names (offset 1.016)) (exclude_from_sim no)(in_bom yes)(on_board yes)
+(property "Reference" "U" (at 0.0000 12.7000 0) (effects (font (size 1.27 1.27))))(property "Value" "Unit_U8210" (at 0.0000 -12.7000 0) (effects (font (size 1.27 1.27))))(property "Footprint" "Package_TO_SOT_SMD:Texas_DDF0008A_SOT-8_1.6x2.9mm_P0.65mm" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(symbol "Unit_U8210_0_1" (rectangle (start -12.7 10.16) (end 12.7 -10.16) (stroke (width .254)(type default)) (fill (type background))))
+(symbol "Unit_U8210_1_1"
+(pin input line (at -16.51 7.62 0) (length 3.81) (name "IN-" (effects (font (size 1.14 1.14)))) (number "1" (effects (font (size 1.02 1.02)))))
+(pin input line (at 16.51 7.62 180) (length 3.81) (name "IN+" (effects (font (size 1.14 1.14)))) (number "8" (effects (font (size 1.02 1.02)))))
+(pin power_in line (at -16.51 2.54 0) (length 3.81) (name "GND" (effects (font (size 1.14 1.14)))) (number "2" (effects (font (size 1.02 1.02)))))
+(pin input line (at 16.51 2.54 180) (length 3.81) (name "REF1" (effects (font (size 1.14 1.14)))) (number "7" (effects (font (size 1.02 1.02)))))
+(pin input line (at -16.51 -2.54 0) (length 3.81) (name "REF2" (effects (font (size 1.14 1.14)))) (number "3" (effects (font (size 1.02 1.02)))))
+(pin power_in line (at 16.51 -2.54 180) (length 3.81) (name "VS" (effects (font (size 1.14 1.14)))) (number "6" (effects (font (size 1.02 1.02)))))
+(pin passive line (at -16.51 -7.62 0) (length 3.81) (name "NC_GND" (effects (font (size 1.14 1.14)))) (number "4" (effects (font (size 1.02 1.02)))))
+(pin output line (at 16.51 -7.62 180) (length 3.81) (name "OUT" (effects (font (size 1.14 1.14)))) (number "5" (effects (font (size 1.02 1.02)))))
+))
+(symbol "Unit_C8210"
+(pin_names (offset 0)(hide yes)) (pin_numbers (hide yes)) (exclude_from_sim no)(in_bom yes)(on_board yes)
+(property "Reference" "C" (at 0.0000 3.8100 0) (effects (font (size 1.27 1.27))))(property "Value" "Unit_C8210" (at 0.0000 -3.8100 0) (effects (font (size 1.27 1.27))))(property "Footprint" "Capacitor_SMD:C_0603_1608Metric" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(symbol "Unit_C8210_0_1" (polyline (pts (xy -0.76 1.78)(xy -0.76 -1.78)) (stroke (width .38)(type default))(fill (type none)))(polyline (pts (xy 0.76 1.78)(xy 0.76 -1.78)) (stroke (width .38)(type default))(fill (type none))))
+(symbol "Unit_C8210_1_1"
+(pin passive line (at -5.08 0 0) (length 4.32) (name "1" (effects (font (size 1.14 1.14)))) (number "1" (effects (font (size 1.02 1.02)))))
+(pin passive line (at 5.08 0 180) (length 4.32) (name "2" (effects (font (size 1.14 1.14)))) (number "2" (effects (font (size 1.02 1.02)))))
+))
+(symbol "Unit_R8210"
+(pin_names (offset 0)(hide yes)) (pin_numbers (hide yes)) (exclude_from_sim no)(in_bom yes)(on_board yes)
+(property "Reference" "R" (at 0.0000 3.8100 0) (effects (font (size 1.27 1.27))))(property "Value" "Unit_R8210" (at 0.0000 -3.8100 0) (effects (font (size 1.27 1.27))))(property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(symbol "Unit_R8210_0_1" (rectangle (start -2.54 1.016)(end 2.54 -1.016)(stroke (width .254)(type default))(fill (type none))))
+(symbol "Unit_R8210_1_1"
+(pin passive line (at -5.08 0 0) (length 2.54) (name "1" (effects (font (size 1.14 1.14)))) (number "1" (effects (font (size 1.02 1.02)))))
+(pin passive line (at 5.08 0 180) (length 2.54) (name "2" (effects (font (size 1.14 1.14)))) (number "2" (effects (font (size 1.02 1.02)))))
+))
+(symbol "Unit_R8211"
+(pin_names (offset 0)(hide yes)) (pin_numbers (hide yes)) (exclude_from_sim no)(in_bom yes)(on_board yes)
+(property "Reference" "R" (at 0.0000 3.8100 0) (effects (font (size 1.27 1.27))))(property "Value" "Unit_R8211" (at 0.0000 -3.8100 0) (effects (font (size 1.27 1.27))))(property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(symbol "Unit_R8211_0_1" (rectangle (start -2.54 1.016)(end 2.54 -1.016)(stroke (width .254)(type default))(fill (type none))))
+(symbol "Unit_R8211_1_1"
+(pin passive line (at -5.08 0 0) (length 2.54) (name "1" (effects (font (size 1.14 1.14)))) (number "1" (effects (font (size 1.02 1.02)))))
+(pin passive line (at 5.08 0 180) (length 2.54) (name "2" (effects (font (size 1.14 1.14)))) (number "2" (effects (font (size 1.02 1.02)))))
+))
+(symbol "Unit_C8211"
+(pin_names (offset 0)(hide yes)) (pin_numbers (hide yes)) (exclude_from_sim no)(in_bom yes)(on_board yes)
+(property "Reference" "C" (at 0.0000 3.8100 0) (effects (font (size 1.27 1.27))))(property "Value" "Unit_C8211" (at 0.0000 -3.8100 0) (effects (font (size 1.27 1.27))))(property "Footprint" "Capacitor_SMD:C_0603_1608Metric" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(symbol "Unit_C8211_0_1" (polyline (pts (xy -0.76 1.78)(xy -0.76 -1.78)) (stroke (width .38)(type default))(fill (type none)))(polyline (pts (xy 0.76 1.78)(xy 0.76 -1.78)) (stroke (width .38)(type default))(fill (type none))))
+(symbol "Unit_C8211_1_1"
+(pin passive line (at -5.08 0 0) (length 4.32) (name "1" (effects (font (size 1.14 1.14)))) (number "1" (effects (font (size 1.02 1.02)))))
+(pin passive line (at 5.08 0 180) (length 4.32) (name "2" (effects (font (size 1.14 1.14)))) (number "2" (effects (font (size 1.02 1.02)))))
+))
+(symbol "Unit_U8211"
+(pin_names (offset 1.016)) (exclude_from_sim no)(in_bom yes)(on_board yes)
+(property "Reference" "U" (at 0.0000 12.7000 0) (effects (font (size 1.27 1.27))))(property "Value" "Unit_U8211" (at 0.0000 -12.7000 0) (effects (font (size 1.27 1.27))))(property "Footprint" "WireHands:DGK0008" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(symbol "Unit_U8211_0_1" (rectangle (start -12.7 10.16) (end 12.7 -10.16) (stroke (width .254)(type default)) (fill (type background))))
+(symbol "Unit_U8211_1_1"
+(pin output line (at -16.51 7.62 0) (length 3.81) (name "1OUT" (effects (font (size 1.14 1.14)))) (number "1" (effects (font (size 1.02 1.02)))))
+(pin power_in line (at 16.51 7.62 180) (length 3.81) (name "VCC" (effects (font (size 1.14 1.14)))) (number "8" (effects (font (size 1.02 1.02)))))
+(pin input line (at -16.51 2.54 0) (length 3.81) (name "1IN-" (effects (font (size 1.14 1.14)))) (number "2" (effects (font (size 1.02 1.02)))))
+(pin output line (at 16.51 2.54 180) (length 3.81) (name "2OUT" (effects (font (size 1.14 1.14)))) (number "7" (effects (font (size 1.02 1.02)))))
+(pin input line (at -16.51 -2.54 0) (length 3.81) (name "1IN+" (effects (font (size 1.14 1.14)))) (number "3" (effects (font (size 1.02 1.02)))))
+(pin input line (at 16.51 -2.54 180) (length 3.81) (name "2IN-" (effects (font (size 1.14 1.14)))) (number "6" (effects (font (size 1.02 1.02)))))
+(pin power_in line (at -16.51 -7.62 0) (length 3.81) (name "GND" (effects (font (size 1.14 1.14)))) (number "4" (effects (font (size 1.02 1.02)))))
+(pin input line (at 16.51 -7.62 180) (length 3.81) (name "2IN+" (effects (font (size 1.14 1.14)))) (number "5" (effects (font (size 1.02 1.02)))))
+))
+(symbol "Unit_C8212"
+(pin_names (offset 0)(hide yes)) (pin_numbers (hide yes)) (exclude_from_sim no)(in_bom yes)(on_board yes)
+(property "Reference" "C" (at 0.0000 3.8100 0) (effects (font (size 1.27 1.27))))(property "Value" "Unit_C8212" (at 0.0000 -3.8100 0) (effects (font (size 1.27 1.27))))(property "Footprint" "Capacitor_SMD:C_0603_1608Metric" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(symbol "Unit_C8212_0_1" (polyline (pts (xy -0.76 1.78)(xy -0.76 -1.78)) (stroke (width .38)(type default))(fill (type none)))(polyline (pts (xy 0.76 1.78)(xy 0.76 -1.78)) (stroke (width .38)(type default))(fill (type none))))
+(symbol "Unit_C8212_1_1"
+(pin passive line (at -5.08 0 0) (length 4.32) (name "1" (effects (font (size 1.14 1.14)))) (number "1" (effects (font (size 1.02 1.02)))))
+(pin passive line (at 5.08 0 180) (length 4.32) (name "2" (effects (font (size 1.14 1.14)))) (number "2" (effects (font (size 1.02 1.02)))))
+))
+(symbol "Unit_C8213"
+(pin_names (offset 0)(hide yes)) (pin_numbers (hide yes)) (exclude_from_sim no)(in_bom yes)(on_board yes)
+(property "Reference" "C" (at 0.0000 3.8100 0) (effects (font (size 1.27 1.27))))(property "Value" "Unit_C8213" (at 0.0000 -3.8100 0) (effects (font (size 1.27 1.27))))(property "Footprint" "Capacitor_SMD:C_0603_1608Metric" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(symbol "Unit_C8213_0_1" (polyline (pts (xy -0.76 1.78)(xy -0.76 -1.78)) (stroke (width .38)(type default))(fill (type none)))(polyline (pts (xy 0.76 1.78)(xy 0.76 -1.78)) (stroke (width .38)(type default))(fill (type none))))
+(symbol "Unit_C8213_1_1"
+(pin passive line (at -5.08 0 0) (length 4.32) (name "1" (effects (font (size 1.14 1.14)))) (number "1" (effects (font (size 1.02 1.02)))))
+(pin passive line (at 5.08 0 180) (length 4.32) (name "2" (effects (font (size 1.14 1.14)))) (number "2" (effects (font (size 1.02 1.02)))))
+))
+(symbol "Unit_R8212"
+(pin_names (offset 0)(hide yes)) (pin_numbers (hide yes)) (exclude_from_sim no)(in_bom yes)(on_board yes)
+(property "Reference" "R" (at 0.0000 3.8100 0) (effects (font (size 1.27 1.27))))(property "Value" "Unit_R8212" (at 0.0000 -3.8100 0) (effects (font (size 1.27 1.27))))(property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(symbol "Unit_R8212_0_1" (rectangle (start -2.54 1.016)(end 2.54 -1.016)(stroke (width .254)(type default))(fill (type none))))
+(symbol "Unit_R8212_1_1"
+(pin passive line (at -5.08 0 0) (length 2.54) (name "1" (effects (font (size 1.14 1.14)))) (number "1" (effects (font (size 1.02 1.02)))))
+(pin passive line (at 5.08 0 180) (length 2.54) (name "2" (effects (font (size 1.14 1.14)))) (number "2" (effects (font (size 1.02 1.02)))))
+))
+(symbol "Unit_R8213"
+(pin_names (offset 0)(hide yes)) (pin_numbers (hide yes)) (exclude_from_sim no)(in_bom yes)(on_board yes)
+(property "Reference" "R" (at 0.0000 3.8100 0) (effects (font (size 1.27 1.27))))(property "Value" "Unit_R8213" (at 0.0000 -3.8100 0) (effects (font (size 1.27 1.27))))(property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(symbol "Unit_R8213_0_1" (rectangle (start -2.54 1.016)(end 2.54 -1.016)(stroke (width .254)(type default))(fill (type none))))
+(symbol "Unit_R8213_1_1"
+(pin passive line (at -5.08 0 0) (length 2.54) (name "1" (effects (font (size 1.14 1.14)))) (number "1" (effects (font (size 1.02 1.02)))))
+(pin passive line (at 5.08 0 180) (length 2.54) (name "2" (effects (font (size 1.14 1.14)))) (number "2" (effects (font (size 1.02 1.02)))))
+))
+(symbol "Unit_R8215"
+(pin_names (offset 0)(hide yes)) (pin_numbers (hide yes)) (exclude_from_sim no)(in_bom yes)(on_board yes)
+(property "Reference" "R" (at 0.0000 3.8100 0) (effects (font (size 1.27 1.27))))(property "Value" "Unit_R8215" (at 0.0000 -3.8100 0) (effects (font (size 1.27 1.27))))(property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(symbol "Unit_R8215_0_1" (rectangle (start -2.54 1.016)(end 2.54 -1.016)(stroke (width .254)(type default))(fill (type none))))
+(symbol "Unit_R8215_1_1"
+(pin passive line (at -5.08 0 0) (length 2.54) (name "1" (effects (font (size 1.14 1.14)))) (number "1" (effects (font (size 1.02 1.02)))))
+(pin passive line (at 5.08 0 180) (length 2.54) (name "2" (effects (font (size 1.14 1.14)))) (number "2" (effects (font (size 1.02 1.02)))))
+))
+(symbol "Unit_R8216"
+(pin_names (offset 0)(hide yes)) (pin_numbers (hide yes)) (exclude_from_sim no)(in_bom yes)(on_board yes)
+(property "Reference" "R" (at 0.0000 3.8100 0) (effects (font (size 1.27 1.27))))(property "Value" "Unit_R8216" (at 0.0000 -3.8100 0) (effects (font (size 1.27 1.27))))(property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(symbol "Unit_R8216_0_1" (rectangle (start -2.54 1.016)(end 2.54 -1.016)(stroke (width .254)(type default))(fill (type none))))
+(symbol "Unit_R8216_1_1"
+(pin passive line (at -5.08 0 0) (length 2.54) (name "1" (effects (font (size 1.14 1.14)))) (number "1" (effects (font (size 1.02 1.02)))))
+(pin passive line (at 5.08 0 180) (length 2.54) (name "2" (effects (font (size 1.14 1.14)))) (number "2" (effects (font (size 1.02 1.02)))))
+))
+(symbol "Unit_R8217"
+(pin_names (offset 0)(hide yes)) (pin_numbers (hide yes)) (exclude_from_sim no)(in_bom yes)(on_board yes)
+(property "Reference" "R" (at 0.0000 3.8100 0) (effects (font (size 1.27 1.27))))(property "Value" "Unit_R8217" (at 0.0000 -3.8100 0) (effects (font (size 1.27 1.27))))(property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(symbol "Unit_R8217_0_1" (rectangle (start -2.54 1.016)(end 2.54 -1.016)(stroke (width .254)(type default))(fill (type none))))
+(symbol "Unit_R8217_1_1"
+(pin passive line (at -5.08 0 0) (length 2.54) (name "1" (effects (font (size 1.14 1.14)))) (number "1" (effects (font (size 1.02 1.02)))))
+(pin passive line (at 5.08 0 180) (length 2.54) (name "2" (effects (font (size 1.14 1.14)))) (number "2" (effects (font (size 1.02 1.02)))))
+))
+(symbol "Unit_U8220"
+(pin_names (offset 1.016)) (exclude_from_sim no)(in_bom yes)(on_board yes)
+(property "Reference" "U" (at 0.0000 10.1600 0) (effects (font (size 1.27 1.27))))(property "Value" "Unit_U8220" (at 0.0000 -10.1600 0) (effects (font (size 1.27 1.27))))(property "Footprint" "Package_TO_SOT_SMD:SOT-23-6" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(symbol "Unit_U8220_0_1" (rectangle (start -12.7 7.62) (end 12.7 -7.62) (stroke (width .254)(type default)) (fill (type background))))
+(symbol "Unit_U8220_1_1"
+(pin power_in line (at -16.51 5.08 0) (length 3.81) (name "GND" (effects (font (size 1.14 1.14)))) (number "1" (effects (font (size 1.02 1.02)))))
+(pin output line (at 16.51 5.08 180) (length 3.81) (name "VREF" (effects (font (size 1.14 1.14)))) (number "6" (effects (font (size 1.02 1.02)))))
+(pin power_in line (at -16.51 0.0 0) (length 3.81) (name "GND" (effects (font (size 1.14 1.14)))) (number "2" (effects (font (size 1.02 1.02)))))
+(pin output line (at 16.51 0.0 180) (length 3.81) (name "NR" (effects (font (size 1.14 1.14)))) (number "5" (effects (font (size 1.02 1.02)))))
+(pin input line (at -16.51 -5.08 0) (length 3.81) (name "EN" (effects (font (size 1.14 1.14)))) (number "3" (effects (font (size 1.02 1.02)))))
+(pin power_in line (at 16.51 -5.08 180) (length 3.81) (name "VIN" (effects (font (size 1.14 1.14)))) (number "4" (effects (font (size 1.02 1.02)))))
+))
+(symbol "Unit_C8220"
+(pin_names (offset 0)(hide yes)) (pin_numbers (hide yes)) (exclude_from_sim no)(in_bom yes)(on_board yes)
+(property "Reference" "C" (at 0.0000 3.8100 0) (effects (font (size 1.27 1.27))))(property "Value" "Unit_C8220" (at 0.0000 -3.8100 0) (effects (font (size 1.27 1.27))))(property "Footprint" "Capacitor_SMD:C_0603_1608Metric" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(symbol "Unit_C8220_0_1" (polyline (pts (xy -0.76 1.78)(xy -0.76 -1.78)) (stroke (width .38)(type default))(fill (type none)))(polyline (pts (xy 0.76 1.78)(xy 0.76 -1.78)) (stroke (width .38)(type default))(fill (type none))))
+(symbol "Unit_C8220_1_1"
+(pin passive line (at -5.08 0 0) (length 4.32) (name "1" (effects (font (size 1.14 1.14)))) (number "1" (effects (font (size 1.02 1.02)))))
+(pin passive line (at 5.08 0 180) (length 4.32) (name "2" (effects (font (size 1.14 1.14)))) (number "2" (effects (font (size 1.02 1.02)))))
+))
+(symbol "Unit_C8221"
+(pin_names (offset 0)(hide yes)) (pin_numbers (hide yes)) (exclude_from_sim no)(in_bom yes)(on_board yes)
+(property "Reference" "C" (at 0.0000 3.8100 0) (effects (font (size 1.27 1.27))))(property "Value" "Unit_C8221" (at 0.0000 -3.8100 0) (effects (font (size 1.27 1.27))))(property "Footprint" "Capacitor_SMD:C_0603_1608Metric" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(symbol "Unit_C8221_0_1" (polyline (pts (xy -0.76 1.78)(xy -0.76 -1.78)) (stroke (width .38)(type default))(fill (type none)))(polyline (pts (xy 0.76 1.78)(xy 0.76 -1.78)) (stroke (width .38)(type default))(fill (type none))))
+(symbol "Unit_C8221_1_1"
+(pin passive line (at -5.08 0 0) (length 4.32) (name "1" (effects (font (size 1.14 1.14)))) (number "1" (effects (font (size 1.02 1.02)))))
+(pin passive line (at 5.08 0 180) (length 4.32) (name "2" (effects (font (size 1.14 1.14)))) (number "2" (effects (font (size 1.02 1.02)))))
+))
+(symbol "Unit_TP8200"
+(pin_names (offset 0)(hide yes)) (pin_numbers (hide yes)) (exclude_from_sim no)(in_bom no)(on_board yes)
+(property "Reference" "TP" (at 0.0000 3.8100 0) (effects (font (size 1.27 1.27))))(property "Value" "Unit_TP8200" (at 0.0000 -3.8100 0) (effects (font (size 1.27 1.27))))(property "Footprint" "WireHands:SolderWirePad_1x01_SMD_1x2mm" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(symbol "Unit_TP8200_0_1" (circle (center 0 0)(radius 1.27)(stroke (width .254)(type default))(fill (type none))))
+(symbol "Unit_TP8200_1_1"
+(pin passive line (at -5.08 0 0) (length 3.81) (name "1" (effects (font (size 1.14 1.14)))) (number "1" (effects (font (size 1.02 1.02)))))
+))
+(symbol "Unit_R8220"
+(pin_names (offset 0)(hide yes)) (pin_numbers (hide yes)) (exclude_from_sim no)(in_bom yes)(on_board yes)
+(property "Reference" "R" (at 0.0000 3.8100 0) (effects (font (size 1.27 1.27))))(property "Value" "Unit_R8220" (at 0.0000 -3.8100 0) (effects (font (size 1.27 1.27))))(property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(symbol "Unit_R8220_0_1" (rectangle (start -2.54 1.016)(end 2.54 -1.016)(stroke (width .254)(type default))(fill (type none))))
+(symbol "Unit_R8220_1_1"
+(pin passive line (at -5.08 0 0) (length 2.54) (name "1" (effects (font (size 1.14 1.14)))) (number "1" (effects (font (size 1.02 1.02)))))
+(pin passive line (at 5.08 0 180) (length 2.54) (name "2" (effects (font (size 1.14 1.14)))) (number "2" (effects (font (size 1.02 1.02)))))
+))
+(symbol "Unit_U8221"
+(pin_names (offset 1.016)) (exclude_from_sim no)(in_bom yes)(on_board yes)
+(property "Reference" "U" (at 0.0000 10.1600 0) (effects (font (size 1.27 1.27))))(property "Value" "Unit_U8221" (at 0.0000 -10.1600 0) (effects (font (size 1.27 1.27))))(property "Footprint" "Package_TO_SOT_SMD:SOT-363_SC-70-6" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(symbol "Unit_U8221_0_1" (rectangle (start -12.7 7.62) (end 12.7 -7.62) (stroke (width .254)(type default)) (fill (type background))))
+(symbol "Unit_U8221_1_1"
+(pin bidirectional line (at -16.51 5.08 0) (length 3.81) (name "B2" (effects (font (size 1.14 1.14)))) (number "1" (effects (font (size 1.02 1.02)))))
+(pin input line (at 16.51 5.08 180) (length 3.81) (name "S" (effects (font (size 1.14 1.14)))) (number "6" (effects (font (size 1.02 1.02)))))
+(pin power_in line (at -16.51 0.0 0) (length 3.81) (name "GND" (effects (font (size 1.14 1.14)))) (number "2" (effects (font (size 1.02 1.02)))))
+(pin power_in line (at 16.51 0.0 180) (length 3.81) (name "VCC" (effects (font (size 1.14 1.14)))) (number "5" (effects (font (size 1.02 1.02)))))
+(pin passive line (at -16.51 -5.08 0) (length 3.81) (name "B1" (effects (font (size 1.14 1.14)))) (number "3" (effects (font (size 1.02 1.02)))))
+(pin bidirectional line (at 16.51 -5.08 180) (length 3.81) (name "A" (effects (font (size 1.14 1.14)))) (number "4" (effects (font (size 1.02 1.02)))))
+))
+(symbol "Unit_C8222"
+(pin_names (offset 0)(hide yes)) (pin_numbers (hide yes)) (exclude_from_sim no)(in_bom yes)(on_board yes)
+(property "Reference" "C" (at 0.0000 3.8100 0) (effects (font (size 1.27 1.27))))(property "Value" "Unit_C8222" (at 0.0000 -3.8100 0) (effects (font (size 1.27 1.27))))(property "Footprint" "Capacitor_SMD:C_0603_1608Metric" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(symbol "Unit_C8222_0_1" (polyline (pts (xy -0.76 1.78)(xy -0.76 -1.78)) (stroke (width .38)(type default))(fill (type none)))(polyline (pts (xy 0.76 1.78)(xy 0.76 -1.78)) (stroke (width .38)(type default))(fill (type none))))
+(symbol "Unit_C8222_1_1"
+(pin passive line (at -5.08 0 0) (length 4.32) (name "1" (effects (font (size 1.14 1.14)))) (number "1" (effects (font (size 1.02 1.02)))))
+(pin passive line (at 5.08 0 180) (length 4.32) (name "2" (effects (font (size 1.14 1.14)))) (number "2" (effects (font (size 1.02 1.02)))))
+))
+(symbol "Unit_Q8220"
+(pin_names (offset 1.016)) (exclude_from_sim no)(in_bom yes)(on_board yes)
+(property "Reference" "Q" (at 0.0000 7.6200 0) (effects (font (size 1.27 1.27))))(property "Value" "Unit_Q8220" (at 0.0000 -7.6200 0) (effects (font (size 1.27 1.27))))(property "Footprint" "Package_TO_SOT_SMD:SOT-323_SC-70" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(symbol "Unit_Q8220_0_1" (rectangle (start -12.7 5.08) (end 12.7 -5.08) (stroke (width .254)(type default)) (fill (type background))))
+(symbol "Unit_Q8220_1_1"
+(pin input line (at -16.51 2.54 0) (length 3.81) (name "G" (effects (font (size 1.14 1.14)))) (number "1" (effects (font (size 1.02 1.02)))))
+(pin passive line (at 16.51 2.54 180) (length 3.81) (name "D" (effects (font (size 1.14 1.14)))) (number "3" (effects (font (size 1.02 1.02)))))
+(pin passive line (at -16.51 -2.54 0) (length 3.81) (name "S" (effects (font (size 1.14 1.14)))) (number "2" (effects (font (size 1.02 1.02)))))
+))
+(symbol "Unit_R8221"
+(pin_names (offset 0)(hide yes)) (pin_numbers (hide yes)) (exclude_from_sim no)(in_bom yes)(on_board yes)
+(property "Reference" "R" (at 0.0000 3.8100 0) (effects (font (size 1.27 1.27))))(property "Value" "Unit_R8221" (at 0.0000 -3.8100 0) (effects (font (size 1.27 1.27))))(property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(symbol "Unit_R8221_0_1" (rectangle (start -2.54 1.016)(end 2.54 -1.016)(stroke (width .254)(type default))(fill (type none))))
+(symbol "Unit_R8221_1_1"
+(pin passive line (at -5.08 0 0) (length 2.54) (name "1" (effects (font (size 1.14 1.14)))) (number "1" (effects (font (size 1.02 1.02)))))
+(pin passive line (at 5.08 0 180) (length 2.54) (name "2" (effects (font (size 1.14 1.14)))) (number "2" (effects (font (size 1.02 1.02)))))
+))
+(symbol "Unit_R8222"
+(pin_names (offset 0)(hide yes)) (pin_numbers (hide yes)) (exclude_from_sim no)(in_bom yes)(on_board yes)
+(property "Reference" "R" (at 0.0000 3.8100 0) (effects (font (size 1.27 1.27))))(property "Value" "Unit_R8222" (at 0.0000 -3.8100 0) (effects (font (size 1.27 1.27))))(property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(symbol "Unit_R8222_0_1" (rectangle (start -2.54 1.016)(end 2.54 -1.016)(stroke (width .254)(type default))(fill (type none))))
+(symbol "Unit_R8222_1_1"
+(pin passive line (at -5.08 0 0) (length 2.54) (name "1" (effects (font (size 1.14 1.14)))) (number "1" (effects (font (size 1.02 1.02)))))
+(pin passive line (at 5.08 0 180) (length 2.54) (name "2" (effects (font (size 1.14 1.14)))) (number "2" (effects (font (size 1.02 1.02)))))
+))
+(symbol "Unit_C8223"
+(pin_names (offset 0)(hide yes)) (pin_numbers (hide yes)) (exclude_from_sim no)(in_bom yes)(on_board yes)
+(property "Reference" "C" (at 0.0000 3.8100 0) (effects (font (size 1.27 1.27))))(property "Value" "Unit_C8223" (at 0.0000 -3.8100 0) (effects (font (size 1.27 1.27))))(property "Footprint" "Capacitor_SMD:C_0603_1608Metric" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(symbol "Unit_C8223_0_1" (polyline (pts (xy -0.76 1.78)(xy -0.76 -1.78)) (stroke (width .38)(type default))(fill (type none)))(polyline (pts (xy 0.76 1.78)(xy 0.76 -1.78)) (stroke (width .38)(type default))(fill (type none))))
+(symbol "Unit_C8223_1_1"
+(pin passive line (at -5.08 0 0) (length 4.32) (name "1" (effects (font (size 1.14 1.14)))) (number "1" (effects (font (size 1.02 1.02)))))
+(pin passive line (at 5.08 0 180) (length 4.32) (name "2" (effects (font (size 1.14 1.14)))) (number "2" (effects (font (size 1.02 1.02)))))
+))
+(symbol "Unit_R8223"
+(pin_names (offset 0)(hide yes)) (pin_numbers (hide yes)) (exclude_from_sim no)(in_bom yes)(on_board yes)
+(property "Reference" "R" (at 0.0000 3.8100 0) (effects (font (size 1.27 1.27))))(property "Value" "Unit_R8223" (at 0.0000 -3.8100 0) (effects (font (size 1.27 1.27))))(property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(symbol "Unit_R8223_0_1" (rectangle (start -2.54 1.016)(end 2.54 -1.016)(stroke (width .254)(type default))(fill (type none))))
+(symbol "Unit_R8223_1_1"
+(pin passive line (at -5.08 0 0) (length 2.54) (name "1" (effects (font (size 1.14 1.14)))) (number "1" (effects (font (size 1.02 1.02)))))
+(pin passive line (at 5.08 0 180) (length 2.54) (name "2" (effects (font (size 1.14 1.14)))) (number "2" (effects (font (size 1.02 1.02)))))
+))
+(symbol "Unit_U618"
+(pin_names (offset 1.016)) (exclude_from_sim no)(in_bom yes)(on_board yes)
+(property "Reference" "U" (at 0.0000 10.1600 0) (effects (font (size 1.27 1.27))))(property "Value" "Unit_U618" (at 0.0000 -10.1600 0) (effects (font (size 1.27 1.27))))(property "Footprint" "Package_TO_SOT_SMD:SOT-23-5" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(symbol "Unit_U618_0_1" (rectangle (start -12.7 7.62) (end 12.7 -7.62) (stroke (width .254)(type default)) (fill (type background))))
+(symbol "Unit_U618_1_1"
+(pin output line (at -16.51 5.08 0) (length 3.81) (name "OUT" (effects (font (size 1.14 1.14)))) (number "1" (effects (font (size 1.02 1.02)))))
+(pin power_in line (at 16.51 5.08 180) (length 3.81) (name "V+" (effects (font (size 1.14 1.14)))) (number "5" (effects (font (size 1.02 1.02)))))
+(pin power_in line (at -16.51 0.0 0) (length 3.81) (name "V-" (effects (font (size 1.14 1.14)))) (number "2" (effects (font (size 1.02 1.02)))))
+(pin input line (at 16.51 0.0 180) (length 3.81) (name "IN-" (effects (font (size 1.14 1.14)))) (number "4" (effects (font (size 1.02 1.02)))))
+(pin input line (at -16.51 -5.08 0) (length 3.81) (name "IN+" (effects (font (size 1.14 1.14)))) (number "3" (effects (font (size 1.02 1.02)))))
+))
+(symbol "Unit_C8224"
+(pin_names (offset 0)(hide yes)) (pin_numbers (hide yes)) (exclude_from_sim no)(in_bom yes)(on_board yes)
+(property "Reference" "C" (at 0.0000 3.8100 0) (effects (font (size 1.27 1.27))))(property "Value" "Unit_C8224" (at 0.0000 -3.8100 0) (effects (font (size 1.27 1.27))))(property "Footprint" "Capacitor_SMD:C_0603_1608Metric" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(symbol "Unit_C8224_0_1" (polyline (pts (xy -0.76 1.78)(xy -0.76 -1.78)) (stroke (width .38)(type default))(fill (type none)))(polyline (pts (xy 0.76 1.78)(xy 0.76 -1.78)) (stroke (width .38)(type default))(fill (type none))))
+(symbol "Unit_C8224_1_1"
+(pin passive line (at -5.08 0 0) (length 4.32) (name "1" (effects (font (size 1.14 1.14)))) (number "1" (effects (font (size 1.02 1.02)))))
+(pin passive line (at 5.08 0 180) (length 4.32) (name "2" (effects (font (size 1.14 1.14)))) (number "2" (effects (font (size 1.02 1.02)))))
+))
+(symbol "Unit_U619"
+(pin_names (offset 1.016)) (exclude_from_sim no)(in_bom yes)(on_board yes)
+(property "Reference" "U" (at 0.0000 10.1600 0) (effects (font (size 1.27 1.27))))(property "Value" "Unit_U619" (at 0.0000 -10.1600 0) (effects (font (size 1.27 1.27))))(property "Footprint" "Package_TO_SOT_SMD:SOT-363_SC-70-6" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(symbol "Unit_U619_0_1" (rectangle (start -12.7 7.62) (end 12.7 -7.62) (stroke (width .254)(type default)) (fill (type background))))
+(symbol "Unit_U619_1_1"
+(pin bidirectional line (at -16.51 5.08 0) (length 3.81) (name "B2" (effects (font (size 1.14 1.14)))) (number "1" (effects (font (size 1.02 1.02)))))
+(pin input line (at 16.51 5.08 180) (length 3.81) (name "S" (effects (font (size 1.14 1.14)))) (number "6" (effects (font (size 1.02 1.02)))))
+(pin power_in line (at -16.51 0.0 0) (length 3.81) (name "GND" (effects (font (size 1.14 1.14)))) (number "2" (effects (font (size 1.02 1.02)))))
+(pin power_in line (at 16.51 0.0 180) (length 3.81) (name "VCC" (effects (font (size 1.14 1.14)))) (number "5" (effects (font (size 1.02 1.02)))))
+(pin passive line (at -16.51 -5.08 0) (length 3.81) (name "B1" (effects (font (size 1.14 1.14)))) (number "3" (effects (font (size 1.02 1.02)))))
+(pin bidirectional line (at 16.51 -5.08 180) (length 3.81) (name "A" (effects (font (size 1.14 1.14)))) (number "4" (effects (font (size 1.02 1.02)))))
+))
+(symbol "Unit_C8225"
+(pin_names (offset 0)(hide yes)) (pin_numbers (hide yes)) (exclude_from_sim no)(in_bom yes)(on_board yes)
+(property "Reference" "C" (at 0.0000 3.8100 0) (effects (font (size 1.27 1.27))))(property "Value" "Unit_C8225" (at 0.0000 -3.8100 0) (effects (font (size 1.27 1.27))))(property "Footprint" "Capacitor_SMD:C_0603_1608Metric" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(symbol "Unit_C8225_0_1" (polyline (pts (xy -0.76 1.78)(xy -0.76 -1.78)) (stroke (width .38)(type default))(fill (type none)))(polyline (pts (xy 0.76 1.78)(xy 0.76 -1.78)) (stroke (width .38)(type default))(fill (type none))))
+(symbol "Unit_C8225_1_1"
+(pin passive line (at -5.08 0 0) (length 4.32) (name "1" (effects (font (size 1.14 1.14)))) (number "1" (effects (font (size 1.02 1.02)))))
+(pin passive line (at 5.08 0 180) (length 4.32) (name "2" (effects (font (size 1.14 1.14)))) (number "2" (effects (font (size 1.02 1.02)))))
+))
+(symbol "Unit_R609"
+(pin_names (offset 0)(hide yes)) (pin_numbers (hide yes)) (exclude_from_sim no)(in_bom yes)(on_board yes)
+(property "Reference" "R" (at 0.0000 3.8100 0) (effects (font (size 1.27 1.27))))(property "Value" "Unit_R609" (at 0.0000 -3.8100 0) (effects (font (size 1.27 1.27))))(property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(symbol "Unit_R609_0_1" (rectangle (start -2.54 1.016)(end 2.54 -1.016)(stroke (width .254)(type default))(fill (type none))))
+(symbol "Unit_R609_1_1"
+(pin passive line (at -5.08 0 0) (length 2.54) (name "1" (effects (font (size 1.14 1.14)))) (number "1" (effects (font (size 1.02 1.02)))))
+(pin passive line (at 5.08 0 180) (length 2.54) (name "2" (effects (font (size 1.14 1.14)))) (number "2" (effects (font (size 1.02 1.02)))))
+))
+(symbol "Unit_J676"
+(pin_names (offset 0)(hide yes)) (pin_numbers (hide yes)) (exclude_from_sim no)(in_bom no)(on_board yes)
+(property "Reference" "J" (at 0.0000 3.8100 0) (effects (font (size 1.27 1.27))))(property "Value" "Unit_J676" (at 0.0000 -3.8100 0) (effects (font (size 1.27 1.27))))(property "Footprint" "WireHands:SolderWirePad_1x01_SMD_1x2mm" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(symbol "Unit_J676_0_1" (circle (center 0 0)(radius 1.27)(stroke (width .254)(type default))(fill (type none))))
+(symbol "Unit_J676_1_1"
+(pin passive line (at -5.08 0 0) (length 3.81) (name "1" (effects (font (size 1.14 1.14)))) (number "1" (effects (font (size 1.02 1.02)))))
+))
+(symbol "Unit_J677"
+(pin_names (offset 0)(hide yes)) (pin_numbers (hide yes)) (exclude_from_sim no)(in_bom no)(on_board yes)
+(property "Reference" "J" (at 0.0000 3.8100 0) (effects (font (size 1.27 1.27))))(property "Value" "Unit_J677" (at 0.0000 -3.8100 0) (effects (font (size 1.27 1.27))))(property "Footprint" "WireHands:SolderWirePad_1x01_SMD_1x2mm" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(symbol "Unit_J677_0_1" (circle (center 0 0)(radius 1.27)(stroke (width .254)(type default))(fill (type none))))
+(symbol "Unit_J677_1_1"
+(pin power_out line (at -5.08 0 0) (length 3.81) (name "1" (effects (font (size 1.14 1.14)))) (number "1" (effects (font (size 1.02 1.02)))))
+))
+(symbol "Unit_J678"
+(pin_names (offset 0)(hide yes)) (pin_numbers (hide yes)) (exclude_from_sim no)(in_bom no)(on_board yes)
+(property "Reference" "J" (at 0.0000 3.8100 0) (effects (font (size 1.27 1.27))))(property "Value" "Unit_J678" (at 0.0000 -3.8100 0) (effects (font (size 1.27 1.27))))(property "Footprint" "WireHands:SolderWirePad_1x01_SMD_1x2mm" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(symbol "Unit_J678_0_1" (circle (center 0 0)(radius 1.27)(stroke (width .254)(type default))(fill (type none))))
+(symbol "Unit_J678_1_1"
+(pin passive line (at -5.08 0 0) (length 3.81) (name "1" (effects (font (size 1.14 1.14)))) (number "1" (effects (font (size 1.02 1.02)))))
+))
+(symbol "Unit_R8224"
+(pin_names (offset 0)(hide yes)) (pin_numbers (hide yes)) (exclude_from_sim no)(in_bom yes)(on_board yes)
+(property "Reference" "R" (at 0.0000 3.8100 0) (effects (font (size 1.27 1.27))))(property "Value" "Unit_R8224" (at 0.0000 -3.8100 0) (effects (font (size 1.27 1.27))))(property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(symbol "Unit_R8224_0_1" (rectangle (start -2.54 1.016)(end 2.54 -1.016)(stroke (width .254)(type default))(fill (type none))))
+(symbol "Unit_R8224_1_1"
+(pin passive line (at -5.08 0 0) (length 2.54) (name "1" (effects (font (size 1.14 1.14)))) (number "1" (effects (font (size 1.02 1.02)))))
+(pin passive line (at 5.08 0 180) (length 2.54) (name "2" (effects (font (size 1.14 1.14)))) (number "2" (effects (font (size 1.02 1.02)))))
+))
+(symbol "Unit_TP8201"
+(pin_names (offset 0)(hide yes)) (pin_numbers (hide yes)) (exclude_from_sim no)(in_bom no)(on_board yes)
+(property "Reference" "TP" (at 0.0000 3.8100 0) (effects (font (size 1.27 1.27))))(property "Value" "Unit_TP8201" (at 0.0000 -3.8100 0) (effects (font (size 1.27 1.27))))(property "Footprint" "WireHands:SolderWirePad_1x01_SMD_1x2mm" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(symbol "Unit_TP8201_0_1" (circle (center 0 0)(radius 1.27)(stroke (width .254)(type default))(fill (type none))))
+(symbol "Unit_TP8201_1_1"
+(pin passive line (at -5.08 0 0) (length 3.81) (name "1" (effects (font (size 1.14 1.14)))) (number "1" (effects (font (size 1.02 1.02)))))
+))
+(symbol "Unit_U1802"
+(pin_names (offset 1.016)) (exclude_from_sim no)(in_bom yes)(on_board yes)
+(property "Reference" "U" (at 0.0000 45.7200 0) (effects (font (size 1.27 1.27))))(property "Value" "Unit_U1802" (at 0.0000 -45.7200 0) (effects (font (size 1.27 1.27))))(property "Footprint" "Package_DFN_QFN:QFN-32-1EP_5x5mm_P0.5mm_EP3.45x3.45mm" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(symbol "Unit_U1802_0_1" (rectangle (start -12.7 43.18) (end 12.7 -43.18) (stroke (width .254)(type default)) (fill (type background))))
+(symbol "Unit_U1802_1_1"
+(pin output line (at -16.51 40.64 0) (length 3.81) (name "PT10C/TDO" (effects (font (size 1.14 1.14)))) (number "1" (effects (font (size 1.02 1.02)))))
+(pin power_in line (at 16.51 40.64 180) (length 3.81) (name "EP" (effects (font (size 1.14 1.14)))) (number "33" (effects (font (size 1.02 1.02)))))
+(pin power_in line (at -16.51 35.56 0) (length 3.81) (name "VCC" (effects (font (size 1.14 1.14)))) (number "2" (effects (font (size 1.02 1.02)))))
+(pin input line (at 16.51 35.56 180) (length 3.81) (name "PT10D/TDI" (effects (font (size 1.14 1.14)))) (number "32" (effects (font (size 1.02 1.02)))))
+(pin power_in line (at -16.51 30.48 0) (length 3.81) (name "GND" (effects (font (size 1.14 1.14)))) (number "3" (effects (font (size 1.02 1.02)))))
+(pin power_in line (at 16.51 30.48 180) (length 3.81) (name "VCCIO0" (effects (font (size 1.14 1.14)))) (number "31" (effects (font (size 1.02 1.02)))))
+(pin input line (at -16.51 25.4 0) (length 3.81) (name "PL9A/PCLK" (effects (font (size 1.14 1.14)))) (number "4" (effects (font (size 1.02 1.02)))))
+(pin input line (at 16.51 25.4 180) (length 3.81) (name "PT11C/TCK" (effects (font (size 1.14 1.14)))) (number "30" (effects (font (size 1.02 1.02)))))
+(pin input line (at -16.51 20.32 0) (length 3.81) (name "PL9B" (effects (font (size 1.14 1.14)))) (number "5" (effects (font (size 1.02 1.02)))))
+(pin input line (at 16.51 20.32 180) (length 3.81) (name "PT11D/TMS" (effects (font (size 1.14 1.14)))) (number "29" (effects (font (size 1.02 1.02)))))
+(pin power_in line (at -16.51 15.24 0) (length 3.81) (name "VCCIO3" (effects (font (size 1.14 1.14)))) (number "6" (effects (font (size 1.02 1.02)))))
+(pin bidirectional line (at 16.51 15.24 180) (length 3.81) (name "PT12C" (effects (font (size 1.14 1.14)))) (number "28" (effects (font (size 1.02 1.02)))))
+(pin power_in line (at -16.51 10.16 0) (length 3.81) (name "VCCIO2" (effects (font (size 1.14 1.14)))) (number "7" (effects (font (size 1.02 1.02)))))
+(pin bidirectional line (at 16.51 10.16 180) (length 3.81) (name "PT12D" (effects (font (size 1.14 1.14)))) (number "27" (effects (font (size 1.02 1.02)))))
+(pin bidirectional line (at -16.51 5.08 0) (length 3.81) (name "PB4C" (effects (font (size 1.14 1.14)))) (number "8" (effects (font (size 1.02 1.02)))))
+(pin input line (at 16.51 5.08 180) (length 3.81) (name "PT15C/JTAGENB" (effects (font (size 1.14 1.14)))) (number "26" (effects (font (size 1.02 1.02)))))
+(pin bidirectional line (at -16.51 0.0 0) (length 3.81) (name "PB6C" (effects (font (size 1.14 1.14)))) (number "9" (effects (font (size 1.02 1.02)))))
+(pin input line (at 16.51 0.0 180) (length 3.81) (name "PT15D/PROGRAMN" (effects (font (size 1.14 1.14)))) (number "25" (effects (font (size 1.02 1.02)))))
+(pin bidirectional line (at -16.51 -5.08 0) (length 3.81) (name "PB6D" (effects (font (size 1.14 1.14)))) (number "10" (effects (font (size 1.02 1.02)))))
+(pin power_in line (at 16.51 -5.08 180) (length 3.81) (name "VCCIO0" (effects (font (size 1.14 1.14)))) (number "24" (effects (font (size 1.02 1.02)))))
+(pin input line (at -16.51 -10.16 0) (length 3.81) (name "PB9A" (effects (font (size 1.14 1.14)))) (number "11" (effects (font (size 1.02 1.02)))))
+(pin bidirectional line (at 16.51 -10.16 180) (length 3.81) (name "PT17D/DONE" (effects (font (size 1.14 1.14)))) (number "23" (effects (font (size 1.02 1.02)))))
+(pin output line (at -16.51 -15.24 0) (length 3.81) (name "PB9B" (effects (font (size 1.14 1.14)))) (number "12" (effects (font (size 1.02 1.02)))))
+(pin power_in line (at 16.51 -15.24 180) (length 3.81) (name "GND" (effects (font (size 1.14 1.14)))) (number "22" (effects (font (size 1.02 1.02)))))
+(pin output line (at -16.51 -20.32 0) (length 3.81) (name "PB11A" (effects (font (size 1.14 1.14)))) (number "13" (effects (font (size 1.02 1.02)))))
+(pin bidirectional line (at 16.51 -20.32 180) (length 3.81) (name "PR5C" (effects (font (size 1.14 1.14)))) (number "21" (effects (font (size 1.02 1.02)))))
+(pin input line (at -16.51 -25.4 0) (length 3.81) (name "PB11B" (effects (font (size 1.14 1.14)))) (number "14" (effects (font (size 1.02 1.02)))))
+(pin input line (at 16.51 -25.4 180) (length 3.81) (name "PR5D" (effects (font (size 1.14 1.14)))) (number "20" (effects (font (size 1.02 1.02)))))
+(pin power_in line (at -16.51 -30.48 0) (length 3.81) (name "VCCIO2" (effects (font (size 1.14 1.14)))) (number "15" (effects (font (size 1.02 1.02)))))
+(pin power_in line (at 16.51 -30.48 180) (length 3.81) (name "VCCIO1" (effects (font (size 1.14 1.14)))) (number "19" (effects (font (size 1.02 1.02)))))
+(pin input line (at -16.51 -35.56 0) (length 3.81) (name "PB20C/SN" (effects (font (size 1.14 1.14)))) (number "16" (effects (font (size 1.02 1.02)))))
+(pin power_in line (at 16.51 -35.56 180) (length 3.81) (name "VCC" (effects (font (size 1.14 1.14)))) (number "18" (effects (font (size 1.02 1.02)))))
+(pin bidirectional line (at -16.51 -40.64 0) (length 3.81) (name "PB20D" (effects (font (size 1.14 1.14)))) (number "17" (effects (font (size 1.02 1.02)))))
+))
+(symbol "Unit_X1801"
+(pin_names (offset 1.016)) (exclude_from_sim no)(in_bom yes)(on_board yes)
+(property "Reference" "X" (at 0.0000 7.6200 0) (effects (font (size 1.27 1.27))))(property "Value" "Unit_X1801" (at 0.0000 -7.6200 0) (effects (font (size 1.27 1.27))))(property "Footprint" "Oscillator:Oscillator_SMD_Abracon_ASE-4Pin_3.2x2.5mm" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(symbol "Unit_X1801_0_1" (rectangle (start -12.7 5.08) (end 12.7 -5.08) (stroke (width .254)(type default)) (fill (type background))))
+(symbol "Unit_X1801_1_1"
+(pin input line (at -16.51 2.54 0) (length 3.81) (name "OE" (effects (font (size 1.14 1.14)))) (number "1" (effects (font (size 1.02 1.02)))))
+(pin power_in line (at 16.51 2.54 180) (length 3.81) (name "VDD" (effects (font (size 1.14 1.14)))) (number "4" (effects (font (size 1.02 1.02)))))
+(pin power_in line (at -16.51 -2.54 0) (length 3.81) (name "GND" (effects (font (size 1.14 1.14)))) (number "2" (effects (font (size 1.02 1.02)))))
+(pin output line (at 16.51 -2.54 180) (length 3.81) (name "CLK" (effects (font (size 1.14 1.14)))) (number "3" (effects (font (size 1.02 1.02)))))
+))
+(symbol "Unit_C8308"
+(pin_names (offset 0)(hide yes)) (pin_numbers (hide yes)) (exclude_from_sim no)(in_bom yes)(on_board yes)
+(property "Reference" "C" (at 0.0000 3.8100 0) (effects (font (size 1.27 1.27))))(property "Value" "Unit_C8308" (at 0.0000 -3.8100 0) (effects (font (size 1.27 1.27))))(property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(symbol "Unit_C8308_0_1" (polyline (pts (xy -0.76 1.78)(xy -0.76 -1.78)) (stroke (width .38)(type default))(fill (type none)))(polyline (pts (xy 0.76 1.78)(xy 0.76 -1.78)) (stroke (width .38)(type default))(fill (type none))))
+(symbol "Unit_C8308_1_1"
+(pin passive line (at -5.08 0 0) (length 4.32) (name "1" (effects (font (size 1.14 1.14)))) (number "1" (effects (font (size 1.02 1.02)))))
+(pin passive line (at 5.08 0 180) (length 4.32) (name "2" (effects (font (size 1.14 1.14)))) (number "2" (effects (font (size 1.02 1.02)))))
+))
+(symbol "Unit_C1804"
+(pin_names (offset 0)(hide yes)) (pin_numbers (hide yes)) (exclude_from_sim no)(in_bom yes)(on_board yes)
+(property "Reference" "C" (at 0.0000 3.8100 0) (effects (font (size 1.27 1.27))))(property "Value" "Unit_C1804" (at 0.0000 -3.8100 0) (effects (font (size 1.27 1.27))))(property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(symbol "Unit_C1804_0_1" (polyline (pts (xy -0.76 1.78)(xy -0.76 -1.78)) (stroke (width .38)(type default))(fill (type none)))(polyline (pts (xy 0.76 1.78)(xy 0.76 -1.78)) (stroke (width .38)(type default))(fill (type none))))
+(symbol "Unit_C1804_1_1"
+(pin passive line (at -5.08 0 0) (length 4.32) (name "1" (effects (font (size 1.14 1.14)))) (number "1" (effects (font (size 1.02 1.02)))))
+(pin passive line (at 5.08 0 180) (length 4.32) (name "2" (effects (font (size 1.14 1.14)))) (number "2" (effects (font (size 1.02 1.02)))))
+))
+(symbol "Unit_C8301"
+(pin_names (offset 0)(hide yes)) (pin_numbers (hide yes)) (exclude_from_sim no)(in_bom yes)(on_board yes)
+(property "Reference" "C" (at 0.0000 3.8100 0) (effects (font (size 1.27 1.27))))(property "Value" "Unit_C8301" (at 0.0000 -3.8100 0) (effects (font (size 1.27 1.27))))(property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(symbol "Unit_C8301_0_1" (polyline (pts (xy -0.76 1.78)(xy -0.76 -1.78)) (stroke (width .38)(type default))(fill (type none)))(polyline (pts (xy 0.76 1.78)(xy 0.76 -1.78)) (stroke (width .38)(type default))(fill (type none))))
+(symbol "Unit_C8301_1_1"
+(pin passive line (at -5.08 0 0) (length 4.32) (name "1" (effects (font (size 1.14 1.14)))) (number "1" (effects (font (size 1.02 1.02)))))
+(pin passive line (at 5.08 0 180) (length 4.32) (name "2" (effects (font (size 1.14 1.14)))) (number "2" (effects (font (size 1.02 1.02)))))
+))
+(symbol "Unit_C8302"
+(pin_names (offset 0)(hide yes)) (pin_numbers (hide yes)) (exclude_from_sim no)(in_bom yes)(on_board yes)
+(property "Reference" "C" (at 0.0000 3.8100 0) (effects (font (size 1.27 1.27))))(property "Value" "Unit_C8302" (at 0.0000 -3.8100 0) (effects (font (size 1.27 1.27))))(property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(symbol "Unit_C8302_0_1" (polyline (pts (xy -0.76 1.78)(xy -0.76 -1.78)) (stroke (width .38)(type default))(fill (type none)))(polyline (pts (xy 0.76 1.78)(xy 0.76 -1.78)) (stroke (width .38)(type default))(fill (type none))))
+(symbol "Unit_C8302_1_1"
+(pin passive line (at -5.08 0 0) (length 4.32) (name "1" (effects (font (size 1.14 1.14)))) (number "1" (effects (font (size 1.02 1.02)))))
+(pin passive line (at 5.08 0 180) (length 4.32) (name "2" (effects (font (size 1.14 1.14)))) (number "2" (effects (font (size 1.02 1.02)))))
+))
+(symbol "Unit_C8303"
+(pin_names (offset 0)(hide yes)) (pin_numbers (hide yes)) (exclude_from_sim no)(in_bom yes)(on_board yes)
+(property "Reference" "C" (at 0.0000 3.8100 0) (effects (font (size 1.27 1.27))))(property "Value" "Unit_C8303" (at 0.0000 -3.8100 0) (effects (font (size 1.27 1.27))))(property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(symbol "Unit_C8303_0_1" (polyline (pts (xy -0.76 1.78)(xy -0.76 -1.78)) (stroke (width .38)(type default))(fill (type none)))(polyline (pts (xy 0.76 1.78)(xy 0.76 -1.78)) (stroke (width .38)(type default))(fill (type none))))
+(symbol "Unit_C8303_1_1"
+(pin passive line (at -5.08 0 0) (length 4.32) (name "1" (effects (font (size 1.14 1.14)))) (number "1" (effects (font (size 1.02 1.02)))))
+(pin passive line (at 5.08 0 180) (length 4.32) (name "2" (effects (font (size 1.14 1.14)))) (number "2" (effects (font (size 1.02 1.02)))))
+))
+(symbol "Unit_C8304"
+(pin_names (offset 0)(hide yes)) (pin_numbers (hide yes)) (exclude_from_sim no)(in_bom yes)(on_board yes)
+(property "Reference" "C" (at 0.0000 3.8100 0) (effects (font (size 1.27 1.27))))(property "Value" "Unit_C8304" (at 0.0000 -3.8100 0) (effects (font (size 1.27 1.27))))(property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(symbol "Unit_C8304_0_1" (polyline (pts (xy -0.76 1.78)(xy -0.76 -1.78)) (stroke (width .38)(type default))(fill (type none)))(polyline (pts (xy 0.76 1.78)(xy 0.76 -1.78)) (stroke (width .38)(type default))(fill (type none))))
+(symbol "Unit_C8304_1_1"
+(pin passive line (at -5.08 0 0) (length 4.32) (name "1" (effects (font (size 1.14 1.14)))) (number "1" (effects (font (size 1.02 1.02)))))
+(pin passive line (at 5.08 0 180) (length 4.32) (name "2" (effects (font (size 1.14 1.14)))) (number "2" (effects (font (size 1.02 1.02)))))
+))
+(symbol "Unit_C8305"
+(pin_names (offset 0)(hide yes)) (pin_numbers (hide yes)) (exclude_from_sim no)(in_bom yes)(on_board yes)
+(property "Reference" "C" (at 0.0000 3.8100 0) (effects (font (size 1.27 1.27))))(property "Value" "Unit_C8305" (at 0.0000 -3.8100 0) (effects (font (size 1.27 1.27))))(property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(symbol "Unit_C8305_0_1" (polyline (pts (xy -0.76 1.78)(xy -0.76 -1.78)) (stroke (width .38)(type default))(fill (type none)))(polyline (pts (xy 0.76 1.78)(xy 0.76 -1.78)) (stroke (width .38)(type default))(fill (type none))))
+(symbol "Unit_C8305_1_1"
+(pin passive line (at -5.08 0 0) (length 4.32) (name "1" (effects (font (size 1.14 1.14)))) (number "1" (effects (font (size 1.02 1.02)))))
+(pin passive line (at 5.08 0 180) (length 4.32) (name "2" (effects (font (size 1.14 1.14)))) (number "2" (effects (font (size 1.02 1.02)))))
+))
+(symbol "Unit_C8306"
+(pin_names (offset 0)(hide yes)) (pin_numbers (hide yes)) (exclude_from_sim no)(in_bom yes)(on_board yes)
+(property "Reference" "C" (at 0.0000 3.8100 0) (effects (font (size 1.27 1.27))))(property "Value" "Unit_C8306" (at 0.0000 -3.8100 0) (effects (font (size 1.27 1.27))))(property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(symbol "Unit_C8306_0_1" (polyline (pts (xy -0.76 1.78)(xy -0.76 -1.78)) (stroke (width .38)(type default))(fill (type none)))(polyline (pts (xy 0.76 1.78)(xy 0.76 -1.78)) (stroke (width .38)(type default))(fill (type none))))
+(symbol "Unit_C8306_1_1"
+(pin passive line (at -5.08 0 0) (length 4.32) (name "1" (effects (font (size 1.14 1.14)))) (number "1" (effects (font (size 1.02 1.02)))))
+(pin passive line (at 5.08 0 180) (length 4.32) (name "2" (effects (font (size 1.14 1.14)))) (number "2" (effects (font (size 1.02 1.02)))))
+))
+(symbol "Unit_C8307"
+(pin_names (offset 0)(hide yes)) (pin_numbers (hide yes)) (exclude_from_sim no)(in_bom yes)(on_board yes)
+(property "Reference" "C" (at 0.0000 3.8100 0) (effects (font (size 1.27 1.27))))(property "Value" "Unit_C8307" (at 0.0000 -3.8100 0) (effects (font (size 1.27 1.27))))(property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(symbol "Unit_C8307_0_1" (polyline (pts (xy -0.76 1.78)(xy -0.76 -1.78)) (stroke (width .38)(type default))(fill (type none)))(polyline (pts (xy 0.76 1.78)(xy 0.76 -1.78)) (stroke (width .38)(type default))(fill (type none))))
+(symbol "Unit_C8307_1_1"
+(pin passive line (at -5.08 0 0) (length 4.32) (name "1" (effects (font (size 1.14 1.14)))) (number "1" (effects (font (size 1.02 1.02)))))
+(pin passive line (at 5.08 0 180) (length 4.32) (name "2" (effects (font (size 1.14 1.14)))) (number "2" (effects (font (size 1.02 1.02)))))
+))
+(symbol "Unit_C1805"
+(pin_names (offset 0)(hide yes)) (pin_numbers (hide yes)) (exclude_from_sim no)(in_bom yes)(on_board yes)
+(property "Reference" "C" (at 0.0000 3.8100 0) (effects (font (size 1.27 1.27))))(property "Value" "Unit_C1805" (at 0.0000 -3.8100 0) (effects (font (size 1.27 1.27))))(property "Footprint" "Capacitor_SMD:C_0603_1608Metric" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(symbol "Unit_C1805_0_1" (polyline (pts (xy -0.76 1.78)(xy -0.76 -1.78)) (stroke (width .38)(type default))(fill (type none)))(polyline (pts (xy 0.76 1.78)(xy 0.76 -1.78)) (stroke (width .38)(type default))(fill (type none))))
+(symbol "Unit_C1805_1_1"
+(pin passive line (at -5.08 0 0) (length 4.32) (name "1" (effects (font (size 1.14 1.14)))) (number "1" (effects (font (size 1.02 1.02)))))
+(pin passive line (at 5.08 0 180) (length 4.32) (name "2" (effects (font (size 1.14 1.14)))) (number "2" (effects (font (size 1.02 1.02)))))
+))
+(symbol "Unit_R1801"
+(pin_names (offset 0)(hide yes)) (pin_numbers (hide yes)) (exclude_from_sim no)(in_bom yes)(on_board yes)
+(property "Reference" "R" (at 0.0000 3.8100 0) (effects (font (size 1.27 1.27))))(property "Value" "Unit_R1801" (at 0.0000 -3.8100 0) (effects (font (size 1.27 1.27))))(property "Footprint" "Resistor_SMD:R_0402_1005Metric" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(symbol "Unit_R1801_0_1" (rectangle (start -2.54 1.016)(end 2.54 -1.016)(stroke (width .254)(type default))(fill (type none))))
+(symbol "Unit_R1801_1_1"
+(pin passive line (at -5.08 0 0) (length 2.54) (name "1" (effects (font (size 1.14 1.14)))) (number "1" (effects (font (size 1.02 1.02)))))
+(pin passive line (at 5.08 0 180) (length 2.54) (name "2" (effects (font (size 1.14 1.14)))) (number "2" (effects (font (size 1.02 1.02)))))
+))
+(symbol "Unit_R1805"
+(pin_names (offset 0)(hide yes)) (pin_numbers (hide yes)) (exclude_from_sim no)(in_bom yes)(on_board yes)
+(property "Reference" "R" (at 0.0000 3.8100 0) (effects (font (size 1.27 1.27))))(property "Value" "Unit_R1805" (at 0.0000 -3.8100 0) (effects (font (size 1.27 1.27))))(property "Footprint" "Resistor_SMD:R_0402_1005Metric" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(symbol "Unit_R1805_0_1" (rectangle (start -2.54 1.016)(end 2.54 -1.016)(stroke (width .254)(type default))(fill (type none))))
+(symbol "Unit_R1805_1_1"
+(pin passive line (at -5.08 0 0) (length 2.54) (name "1" (effects (font (size 1.14 1.14)))) (number "1" (effects (font (size 1.02 1.02)))))
+(pin passive line (at 5.08 0 180) (length 2.54) (name "2" (effects (font (size 1.14 1.14)))) (number "2" (effects (font (size 1.02 1.02)))))
+))
+(symbol "Unit_TP8310"
+(pin_names (offset 0)(hide yes)) (pin_numbers (hide yes)) (exclude_from_sim no)(in_bom no)(on_board yes)
+(property "Reference" "TP" (at 0.0000 3.8100 0) (effects (font (size 1.27 1.27))))(property "Value" "Unit_TP8310" (at 0.0000 -3.8100 0) (effects (font (size 1.27 1.27))))(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(symbol "Unit_TP8310_0_1" (circle (center 0 0)(radius 1.27)(stroke (width .254)(type default))(fill (type none))))
+(symbol "Unit_TP8310_1_1"
+(pin passive line (at -5.08 0 0) (length 3.81) (name "1" (effects (font (size 1.14 1.14)))) (number "1" (effects (font (size 1.02 1.02)))))
+))
+(symbol "Unit_TP8311"
+(pin_names (offset 0)(hide yes)) (pin_numbers (hide yes)) (exclude_from_sim no)(in_bom no)(on_board yes)
+(property "Reference" "TP" (at 0.0000 3.8100 0) (effects (font (size 1.27 1.27))))(property "Value" "Unit_TP8311" (at 0.0000 -3.8100 0) (effects (font (size 1.27 1.27))))(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(symbol "Unit_TP8311_0_1" (circle (center 0 0)(radius 1.27)(stroke (width .254)(type default))(fill (type none))))
+(symbol "Unit_TP8311_1_1"
+(pin passive line (at -5.08 0 0) (length 3.81) (name "1" (effects (font (size 1.14 1.14)))) (number "1" (effects (font (size 1.02 1.02)))))
+))
+(symbol "Unit_TP8312"
+(pin_names (offset 0)(hide yes)) (pin_numbers (hide yes)) (exclude_from_sim no)(in_bom no)(on_board yes)
+(property "Reference" "TP" (at 0.0000 3.8100 0) (effects (font (size 1.27 1.27))))(property "Value" "Unit_TP8312" (at 0.0000 -3.8100 0) (effects (font (size 1.27 1.27))))(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(symbol "Unit_TP8312_0_1" (circle (center 0 0)(radius 1.27)(stroke (width .254)(type default))(fill (type none))))
+(symbol "Unit_TP8312_1_1"
+(pin passive line (at -5.08 0 0) (length 3.81) (name "1" (effects (font (size 1.14 1.14)))) (number "1" (effects (font (size 1.02 1.02)))))
+))
+(symbol "Unit_TP8313"
+(pin_names (offset 0)(hide yes)) (pin_numbers (hide yes)) (exclude_from_sim no)(in_bom no)(on_board yes)
+(property "Reference" "TP" (at 0.0000 3.8100 0) (effects (font (size 1.27 1.27))))(property "Value" "Unit_TP8313" (at 0.0000 -3.8100 0) (effects (font (size 1.27 1.27))))(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(symbol "Unit_TP8313_0_1" (circle (center 0 0)(radius 1.27)(stroke (width .254)(type default))(fill (type none))))
+(symbol "Unit_TP8313_1_1"
+(pin passive line (at -5.08 0 0) (length 3.81) (name "1" (effects (font (size 1.14 1.14)))) (number "1" (effects (font (size 1.02 1.02)))))
+))
+(symbol "Unit_R8300"
+(pin_names (offset 0)(hide yes)) (pin_numbers (hide yes)) (exclude_from_sim no)(in_bom yes)(on_board yes)
+(property "Reference" "R" (at 0.0000 3.8100 0) (effects (font (size 1.27 1.27))))(property "Value" "Unit_R8300" (at 0.0000 -3.8100 0) (effects (font (size 1.27 1.27))))(property "Footprint" "Resistor_SMD:R_0402_1005Metric" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(symbol "Unit_R8300_0_1" (rectangle (start -2.54 1.016)(end 2.54 -1.016)(stroke (width .254)(type default))(fill (type none))))
+(symbol "Unit_R8300_1_1"
+(pin passive line (at -5.08 0 0) (length 2.54) (name "1" (effects (font (size 1.14 1.14)))) (number "1" (effects (font (size 1.02 1.02)))))
+(pin passive line (at 5.08 0 180) (length 2.54) (name "2" (effects (font (size 1.14 1.14)))) (number "2" (effects (font (size 1.02 1.02)))))
+))
+(symbol "Unit_R8301"
+(pin_names (offset 0)(hide yes)) (pin_numbers (hide yes)) (exclude_from_sim no)(in_bom yes)(on_board yes)
+(property "Reference" "R" (at 0.0000 3.8100 0) (effects (font (size 1.27 1.27))))(property "Value" "Unit_R8301" (at 0.0000 -3.8100 0) (effects (font (size 1.27 1.27))))(property "Footprint" "Resistor_SMD:R_0402_1005Metric" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(symbol "Unit_R8301_0_1" (rectangle (start -2.54 1.016)(end 2.54 -1.016)(stroke (width .254)(type default))(fill (type none))))
+(symbol "Unit_R8301_1_1"
+(pin passive line (at -5.08 0 0) (length 2.54) (name "1" (effects (font (size 1.14 1.14)))) (number "1" (effects (font (size 1.02 1.02)))))
+(pin passive line (at 5.08 0 180) (length 2.54) (name "2" (effects (font (size 1.14 1.14)))) (number "2" (effects (font (size 1.02 1.02)))))
+))
+(symbol "Unit_R8302"
+(pin_names (offset 0)(hide yes)) (pin_numbers (hide yes)) (exclude_from_sim no)(in_bom yes)(on_board yes)
+(property "Reference" "R" (at 0.0000 3.8100 0) (effects (font (size 1.27 1.27))))(property "Value" "Unit_R8302" (at 0.0000 -3.8100 0) (effects (font (size 1.27 1.27))))(property "Footprint" "Resistor_SMD:R_0402_1005Metric" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(symbol "Unit_R8302_0_1" (rectangle (start -2.54 1.016)(end 2.54 -1.016)(stroke (width .254)(type default))(fill (type none))))
+(symbol "Unit_R8302_1_1"
+(pin passive line (at -5.08 0 0) (length 2.54) (name "1" (effects (font (size 1.14 1.14)))) (number "1" (effects (font (size 1.02 1.02)))))
+(pin passive line (at 5.08 0 180) (length 2.54) (name "2" (effects (font (size 1.14 1.14)))) (number "2" (effects (font (size 1.02 1.02)))))
+))
+(symbol "Unit_R8303"
+(pin_names (offset 0)(hide yes)) (pin_numbers (hide yes)) (exclude_from_sim no)(in_bom yes)(on_board yes)
+(property "Reference" "R" (at 0.0000 3.8100 0) (effects (font (size 1.27 1.27))))(property "Value" "Unit_R8303" (at 0.0000 -3.8100 0) (effects (font (size 1.27 1.27))))(property "Footprint" "Resistor_SMD:R_0402_1005Metric" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(symbol "Unit_R8303_0_1" (rectangle (start -2.54 1.016)(end 2.54 -1.016)(stroke (width .254)(type default))(fill (type none))))
+(symbol "Unit_R8303_1_1"
+(pin passive line (at -5.08 0 0) (length 2.54) (name "1" (effects (font (size 1.14 1.14)))) (number "1" (effects (font (size 1.02 1.02)))))
+(pin passive line (at 5.08 0 180) (length 2.54) (name "2" (effects (font (size 1.14 1.14)))) (number "2" (effects (font (size 1.02 1.02)))))
+))
+(symbol "Unit_R8304"
+(pin_names (offset 0)(hide yes)) (pin_numbers (hide yes)) (exclude_from_sim no)(in_bom yes)(on_board yes)
+(property "Reference" "R" (at 0.0000 3.8100 0) (effects (font (size 1.27 1.27))))(property "Value" "Unit_R8304" (at 0.0000 -3.8100 0) (effects (font (size 1.27 1.27))))(property "Footprint" "Resistor_SMD:R_0402_1005Metric" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(symbol "Unit_R8304_0_1" (rectangle (start -2.54 1.016)(end 2.54 -1.016)(stroke (width .254)(type default))(fill (type none))))
+(symbol "Unit_R8304_1_1"
+(pin passive line (at -5.08 0 0) (length 2.54) (name "1" (effects (font (size 1.14 1.14)))) (number "1" (effects (font (size 1.02 1.02)))))
+(pin passive line (at 5.08 0 180) (length 2.54) (name "2" (effects (font (size 1.14 1.14)))) (number "2" (effects (font (size 1.02 1.02)))))
+))
+(symbol "Unit_U1806"
+(pin_names (offset 1.016)) (exclude_from_sim no)(in_bom yes)(on_board yes)
+(property "Reference" "U" (at 0.0000 7.6200 0) (effects (font (size 1.27 1.27))))(property "Value" "Unit_U1806" (at 0.0000 -7.6200 0) (effects (font (size 1.27 1.27))))(property "Footprint" "Package_TO_SOT_SMD:SOT-323_SC-70" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(symbol "Unit_U1806_0_1" (rectangle (start -12.7 5.08) (end 12.7 -5.08) (stroke (width .254)(type default)) (fill (type background))))
+(symbol "Unit_U1806_1_1"
+(pin power_in line (at -16.51 2.54 0) (length 3.81) (name "GND" (effects (font (size 1.14 1.14)))) (number "1" (effects (font (size 1.02 1.02)))))
+(pin power_in line (at 16.51 2.54 180) (length 3.81) (name "VDD" (effects (font (size 1.14 1.14)))) (number "3" (effects (font (size 1.02 1.02)))))
+(pin output line (at -16.51 -2.54 0) (length 3.81) (name "RESET_N" (effects (font (size 1.14 1.14)))) (number "2" (effects (font (size 1.02 1.02)))))
+))
+(symbol "Unit_C8309"
+(pin_names (offset 0)(hide yes)) (pin_numbers (hide yes)) (exclude_from_sim no)(in_bom yes)(on_board yes)
+(property "Reference" "C" (at 0.0000 3.8100 0) (effects (font (size 1.27 1.27))))(property "Value" "Unit_C8309" (at 0.0000 -3.8100 0) (effects (font (size 1.27 1.27))))(property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(symbol "Unit_C8309_0_1" (polyline (pts (xy -0.76 1.78)(xy -0.76 -1.78)) (stroke (width .38)(type default))(fill (type none)))(polyline (pts (xy 0.76 1.78)(xy 0.76 -1.78)) (stroke (width .38)(type default))(fill (type none))))
+(symbol "Unit_C8309_1_1"
+(pin passive line (at -5.08 0 0) (length 4.32) (name "1" (effects (font (size 1.14 1.14)))) (number "1" (effects (font (size 1.02 1.02)))))
+(pin passive line (at 5.08 0 180) (length 4.32) (name "2" (effects (font (size 1.14 1.14)))) (number "2" (effects (font (size 1.02 1.02)))))
+))
+(symbol "Unit_U1803"
+(pin_names (offset 1.016)) (exclude_from_sim no)(in_bom yes)(on_board yes)
+(property "Reference" "U" (at 0.0000 12.7000 0) (effects (font (size 1.27 1.27))))(property "Value" "Unit_U1803" (at 0.0000 -12.7000 0) (effects (font (size 1.27 1.27))))(property "Footprint" "WireHands:DCU0008" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(symbol "Unit_U1803_0_1" (rectangle (start -12.7 10.16) (end 12.7 -10.16) (stroke (width .254)(type default)) (fill (type background))))
+(symbol "Unit_U1803_1_1"
+(pin input line (at -16.51 7.62 0) (length 3.81) (name "A" (effects (font (size 1.14 1.14)))) (number "1" (effects (font (size 1.02 1.02)))))
+(pin power_in line (at 16.51 7.62 180) (length 3.81) (name "VCC" (effects (font (size 1.14 1.14)))) (number "8" (effects (font (size 1.02 1.02)))))
+(pin input line (at -16.51 2.54 0) (length 3.81) (name "B" (effects (font (size 1.14 1.14)))) (number "2" (effects (font (size 1.02 1.02)))))
+(pin passive line (at 16.51 2.54 180) (length 3.81) (name "REXT_CEXT" (effects (font (size 1.14 1.14)))) (number "7" (effects (font (size 1.02 1.02)))))
+(pin input line (at -16.51 -2.54 0) (length 3.81) (name "CLR_N" (effects (font (size 1.14 1.14)))) (number "3" (effects (font (size 1.02 1.02)))))
+(pin passive line (at 16.51 -2.54 180) (length 3.81) (name "CEXT" (effects (font (size 1.14 1.14)))) (number "6" (effects (font (size 1.02 1.02)))))
+(pin power_in line (at -16.51 -7.62 0) (length 3.81) (name "GND" (effects (font (size 1.14 1.14)))) (number "4" (effects (font (size 1.02 1.02)))))
+(pin output line (at 16.51 -7.62 180) (length 3.81) (name "Q" (effects (font (size 1.14 1.14)))) (number "5" (effects (font (size 1.02 1.02)))))
+))
+(symbol "Unit_C1808"
+(pin_names (offset 0)(hide yes)) (pin_numbers (hide yes)) (exclude_from_sim no)(in_bom yes)(on_board yes)
+(property "Reference" "C" (at 0.0000 3.8100 0) (effects (font (size 1.27 1.27))))(property "Value" "Unit_C1808" (at 0.0000 -3.8100 0) (effects (font (size 1.27 1.27))))(property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(symbol "Unit_C1808_0_1" (polyline (pts (xy -0.76 1.78)(xy -0.76 -1.78)) (stroke (width .38)(type default))(fill (type none)))(polyline (pts (xy 0.76 1.78)(xy 0.76 -1.78)) (stroke (width .38)(type default))(fill (type none))))
+(symbol "Unit_C1808_1_1"
+(pin passive line (at -5.08 0 0) (length 4.32) (name "1" (effects (font (size 1.14 1.14)))) (number "1" (effects (font (size 1.02 1.02)))))
+(pin passive line (at 5.08 0 180) (length 4.32) (name "2" (effects (font (size 1.14 1.14)))) (number "2" (effects (font (size 1.02 1.02)))))
+))
+(symbol "Unit_R1804"
+(pin_names (offset 0)(hide yes)) (pin_numbers (hide yes)) (exclude_from_sim no)(in_bom yes)(on_board yes)
+(property "Reference" "R" (at 0.0000 3.8100 0) (effects (font (size 1.27 1.27))))(property "Value" "Unit_R1804" (at 0.0000 -3.8100 0) (effects (font (size 1.27 1.27))))(property "Footprint" "Resistor_SMD:R_0402_1005Metric" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(symbol "Unit_R1804_0_1" (rectangle (start -2.54 1.016)(end 2.54 -1.016)(stroke (width .254)(type default))(fill (type none))))
+(symbol "Unit_R1804_1_1"
+(pin passive line (at -5.08 0 0) (length 2.54) (name "1" (effects (font (size 1.14 1.14)))) (number "1" (effects (font (size 1.02 1.02)))))
+(pin passive line (at 5.08 0 180) (length 2.54) (name "2" (effects (font (size 1.14 1.14)))) (number "2" (effects (font (size 1.02 1.02)))))
+))
+(symbol "Unit_C1807"
+(pin_names (offset 0)(hide yes)) (pin_numbers (hide yes)) (exclude_from_sim no)(in_bom yes)(on_board yes)
+(property "Reference" "C" (at 0.0000 3.8100 0) (effects (font (size 1.27 1.27))))(property "Value" "Unit_C1807" (at 0.0000 -3.8100 0) (effects (font (size 1.27 1.27))))(property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(symbol "Unit_C1807_0_1" (polyline (pts (xy -0.76 1.78)(xy -0.76 -1.78)) (stroke (width .38)(type default))(fill (type none)))(polyline (pts (xy 0.76 1.78)(xy 0.76 -1.78)) (stroke (width .38)(type default))(fill (type none))))
+(symbol "Unit_C1807_1_1"
+(pin passive line (at -5.08 0 0) (length 4.32) (name "1" (effects (font (size 1.14 1.14)))) (number "1" (effects (font (size 1.02 1.02)))))
+(pin passive line (at 5.08 0 180) (length 4.32) (name "2" (effects (font (size 1.14 1.14)))) (number "2" (effects (font (size 1.02 1.02)))))
+))
+(symbol "Unit_U1807"
+(pin_names (offset 1.016)) (exclude_from_sim no)(in_bom yes)(on_board yes)
+(property "Reference" "U" (at 0.0000 10.1600 0) (effects (font (size 1.27 1.27))))(property "Value" "Unit_U1807" (at 0.0000 -10.1600 0) (effects (font (size 1.27 1.27))))(property "Footprint" "Package_TO_SOT_SMD:SOT-363_SC-70-6" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(symbol "Unit_U1807_0_1" (rectangle (start -12.7 7.62) (end 12.7 -7.62) (stroke (width .254)(type default)) (fill (type background))))
+(symbol "Unit_U1807_1_1"
+(pin input line (at -16.51 5.08 0) (length 3.81) (name "1A" (effects (font (size 1.14 1.14)))) (number "1" (effects (font (size 1.02 1.02)))))
+(pin output line (at 16.51 5.08 180) (length 3.81) (name "1Y" (effects (font (size 1.14 1.14)))) (number "6" (effects (font (size 1.02 1.02)))))
+(pin power_in line (at -16.51 0.0 0) (length 3.81) (name "GND" (effects (font (size 1.14 1.14)))) (number "2" (effects (font (size 1.02 1.02)))))
+(pin power_in line (at 16.51 0.0 180) (length 3.81) (name "VCC" (effects (font (size 1.14 1.14)))) (number "5" (effects (font (size 1.02 1.02)))))
+(pin input line (at -16.51 -5.08 0) (length 3.81) (name "2A" (effects (font (size 1.14 1.14)))) (number "3" (effects (font (size 1.02 1.02)))))
+(pin output line (at 16.51 -5.08 180) (length 3.81) (name "2Y" (effects (font (size 1.14 1.14)))) (number "4" (effects (font (size 1.02 1.02)))))
+))
+(symbol "Unit_C1806"
+(pin_names (offset 0)(hide yes)) (pin_numbers (hide yes)) (exclude_from_sim no)(in_bom yes)(on_board yes)
+(property "Reference" "C" (at 0.0000 3.8100 0) (effects (font (size 1.27 1.27))))(property "Value" "Unit_C1806" (at 0.0000 -3.8100 0) (effects (font (size 1.27 1.27))))(property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(symbol "Unit_C1806_0_1" (polyline (pts (xy -0.76 1.78)(xy -0.76 -1.78)) (stroke (width .38)(type default))(fill (type none)))(polyline (pts (xy 0.76 1.78)(xy 0.76 -1.78)) (stroke (width .38)(type default))(fill (type none))))
+(symbol "Unit_C1806_1_1"
+(pin passive line (at -5.08 0 0) (length 4.32) (name "1" (effects (font (size 1.14 1.14)))) (number "1" (effects (font (size 1.02 1.02)))))
+(pin passive line (at 5.08 0 180) (length 4.32) (name "2" (effects (font (size 1.14 1.14)))) (number "2" (effects (font (size 1.02 1.02)))))
+))
+(symbol "Unit_R8305"
+(pin_names (offset 0)(hide yes)) (pin_numbers (hide yes)) (exclude_from_sim no)(in_bom yes)(on_board yes)
+(property "Reference" "R" (at 0.0000 3.8100 0) (effects (font (size 1.27 1.27))))(property "Value" "Unit_R8305" (at 0.0000 -3.8100 0) (effects (font (size 1.27 1.27))))(property "Footprint" "Resistor_SMD:R_0402_1005Metric" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(symbol "Unit_R8305_0_1" (rectangle (start -2.54 1.016)(end 2.54 -1.016)(stroke (width .254)(type default))(fill (type none))))
+(symbol "Unit_R8305_1_1"
+(pin passive line (at -5.08 0 0) (length 2.54) (name "1" (effects (font (size 1.14 1.14)))) (number "1" (effects (font (size 1.02 1.02)))))
+(pin passive line (at 5.08 0 180) (length 2.54) (name "2" (effects (font (size 1.14 1.14)))) (number "2" (effects (font (size 1.02 1.02)))))
+))
+(symbol "Unit_U1805"
+(pin_names (offset 1.016)) (exclude_from_sim no)(in_bom yes)(on_board yes)
+(property "Reference" "U" (at 0.0000 10.1600 0) (effects (font (size 1.27 1.27))))(property "Value" "Unit_U1805" (at 0.0000 -10.1600 0) (effects (font (size 1.27 1.27))))(property "Footprint" "Package_TO_SOT_SMD:SOT-363_SC-70-6" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(symbol "Unit_U1805_0_1" (rectangle (start -12.7 7.62) (end 12.7 -7.62) (stroke (width .254)(type default)) (fill (type background))))
+(symbol "Unit_U1805_1_1"
+(pin input line (at -16.51 5.08 0) (length 3.81) (name "1A" (effects (font (size 1.14 1.14)))) (number "1" (effects (font (size 1.02 1.02)))))
+(pin output line (at 16.51 5.08 180) (length 3.81) (name "1Y" (effects (font (size 1.14 1.14)))) (number "6" (effects (font (size 1.02 1.02)))))
+(pin power_in line (at -16.51 0.0 0) (length 3.81) (name "GND" (effects (font (size 1.14 1.14)))) (number "2" (effects (font (size 1.02 1.02)))))
+(pin power_in line (at 16.51 0.0 180) (length 3.81) (name "VCC" (effects (font (size 1.14 1.14)))) (number "5" (effects (font (size 1.02 1.02)))))
+(pin input line (at -16.51 -5.08 0) (length 3.81) (name "2A" (effects (font (size 1.14 1.14)))) (number "3" (effects (font (size 1.02 1.02)))))
+(pin output line (at 16.51 -5.08 180) (length 3.81) (name "2Y" (effects (font (size 1.14 1.14)))) (number "4" (effects (font (size 1.02 1.02)))))
+))
+(symbol "Unit_C1809"
+(pin_names (offset 0)(hide yes)) (pin_numbers (hide yes)) (exclude_from_sim no)(in_bom yes)(on_board yes)
+(property "Reference" "C" (at 0.0000 3.8100 0) (effects (font (size 1.27 1.27))))(property "Value" "Unit_C1809" (at 0.0000 -3.8100 0) (effects (font (size 1.27 1.27))))(property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(symbol "Unit_C1809_0_1" (polyline (pts (xy -0.76 1.78)(xy -0.76 -1.78)) (stroke (width .38)(type default))(fill (type none)))(polyline (pts (xy 0.76 1.78)(xy 0.76 -1.78)) (stroke (width .38)(type default))(fill (type none))))
+(symbol "Unit_C1809_1_1"
+(pin passive line (at -5.08 0 0) (length 4.32) (name "1" (effects (font (size 1.14 1.14)))) (number "1" (effects (font (size 1.02 1.02)))))
+(pin passive line (at 5.08 0 180) (length 4.32) (name "2" (effects (font (size 1.14 1.14)))) (number "2" (effects (font (size 1.02 1.02)))))
+))
+(symbol "Unit_R1806"
+(pin_names (offset 0)(hide yes)) (pin_numbers (hide yes)) (exclude_from_sim no)(in_bom yes)(on_board yes)
+(property "Reference" "R" (at 0.0000 3.8100 0) (effects (font (size 1.27 1.27))))(property "Value" "Unit_R1806" (at 0.0000 -3.8100 0) (effects (font (size 1.27 1.27))))(property "Footprint" "Resistor_SMD:R_0402_1005Metric" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(symbol "Unit_R1806_0_1" (rectangle (start -2.54 1.016)(end 2.54 -1.016)(stroke (width .254)(type default))(fill (type none))))
+(symbol "Unit_R1806_1_1"
+(pin passive line (at -5.08 0 0) (length 2.54) (name "1" (effects (font (size 1.14 1.14)))) (number "1" (effects (font (size 1.02 1.02)))))
+(pin passive line (at 5.08 0 180) (length 2.54) (name "2" (effects (font (size 1.14 1.14)))) (number "2" (effects (font (size 1.02 1.02)))))
+))
+(symbol "Unit_R8311"
+(pin_names (offset 0)(hide yes)) (pin_numbers (hide yes)) (exclude_from_sim no)(in_bom yes)(on_board yes)
+(property "Reference" "R" (at 0.0000 3.8100 0) (effects (font (size 1.27 1.27))))(property "Value" "Unit_R8311" (at 0.0000 -3.8100 0) (effects (font (size 1.27 1.27))))(property "Footprint" "Resistor_SMD:R_0402_1005Metric" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(symbol "Unit_R8311_0_1" (rectangle (start -2.54 1.016)(end 2.54 -1.016)(stroke (width .254)(type default))(fill (type none))))
+(symbol "Unit_R8311_1_1"
+(pin passive line (at -5.08 0 0) (length 2.54) (name "1" (effects (font (size 1.14 1.14)))) (number "1" (effects (font (size 1.02 1.02)))))
+(pin passive line (at 5.08 0 180) (length 2.54) (name "2" (effects (font (size 1.14 1.14)))) (number "2" (effects (font (size 1.02 1.02)))))
+))
+(symbol "Unit_U507"
+(pin_names (offset 1.016)) (exclude_from_sim no)(in_bom yes)(on_board yes)
+(property "Reference" "U" (at 0.0000 20.3200 0) (effects (font (size 1.27 1.27))))(property "Value" "Unit_U507" (at 0.0000 -20.3200 0) (effects (font (size 1.27 1.27))))(property "Footprint" "Package_SO:TSSOP-14_4.4x5mm_P0.65mm" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(symbol "Unit_U507_0_1" (rectangle (start -12.7 17.78) (end 12.7 -17.78) (stroke (width .254)(type default)) (fill (type background))))
+(symbol "Unit_U507_1_1"
+(pin input line (at -16.51 15.24 0) (length 3.81) (name "1A" (effects (font (size 1.14 1.14)))) (number "1" (effects (font (size 1.02 1.02)))))
+(pin power_in line (at 16.51 15.24 180) (length 3.81) (name "VCC" (effects (font (size 1.14 1.14)))) (number "14" (effects (font (size 1.02 1.02)))))
+(pin input line (at -16.51 10.16 0) (length 3.81) (name "1B" (effects (font (size 1.14 1.14)))) (number "2" (effects (font (size 1.02 1.02)))))
+(pin input line (at 16.51 10.16 180) (length 3.81) (name "2D" (effects (font (size 1.14 1.14)))) (number "13" (effects (font (size 1.02 1.02)))))
+(pin no_connect line (at -16.51 5.08 0) (length 3.81) (name "NC" (effects (font (size 1.14 1.14)))) (number "3" (effects (font (size 1.02 1.02)))))
+(pin input line (at 16.51 5.08 180) (length 3.81) (name "2C" (effects (font (size 1.14 1.14)))) (number "12" (effects (font (size 1.02 1.02)))))
+(pin input line (at -16.51 0.0 0) (length 3.81) (name "1C" (effects (font (size 1.14 1.14)))) (number "4" (effects (font (size 1.02 1.02)))))
+(pin no_connect line (at 16.51 0.0 180) (length 3.81) (name "NC" (effects (font (size 1.14 1.14)))) (number "11" (effects (font (size 1.02 1.02)))))
+(pin input line (at -16.51 -5.08 0) (length 3.81) (name "1D" (effects (font (size 1.14 1.14)))) (number "5" (effects (font (size 1.02 1.02)))))
+(pin input line (at 16.51 -5.08 180) (length 3.81) (name "2B" (effects (font (size 1.14 1.14)))) (number "10" (effects (font (size 1.02 1.02)))))
+(pin output line (at -16.51 -10.16 0) (length 3.81) (name "1Y" (effects (font (size 1.14 1.14)))) (number "6" (effects (font (size 1.02 1.02)))))
+(pin input line (at 16.51 -10.16 180) (length 3.81) (name "2A" (effects (font (size 1.14 1.14)))) (number "9" (effects (font (size 1.02 1.02)))))
+(pin power_in line (at -16.51 -15.24 0) (length 3.81) (name "GND" (effects (font (size 1.14 1.14)))) (number "7" (effects (font (size 1.02 1.02)))))
+(pin output line (at 16.51 -15.24 180) (length 3.81) (name "2Y" (effects (font (size 1.14 1.14)))) (number "8" (effects (font (size 1.02 1.02)))))
+))
+(symbol "Unit_C8310"
+(pin_names (offset 0)(hide yes)) (pin_numbers (hide yes)) (exclude_from_sim no)(in_bom yes)(on_board yes)
+(property "Reference" "C" (at 0.0000 3.8100 0) (effects (font (size 1.27 1.27))))(property "Value" "Unit_C8310" (at 0.0000 -3.8100 0) (effects (font (size 1.27 1.27))))(property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(symbol "Unit_C8310_0_1" (polyline (pts (xy -0.76 1.78)(xy -0.76 -1.78)) (stroke (width .38)(type default))(fill (type none)))(polyline (pts (xy 0.76 1.78)(xy 0.76 -1.78)) (stroke (width .38)(type default))(fill (type none))))
+(symbol "Unit_C8310_1_1"
+(pin passive line (at -5.08 0 0) (length 4.32) (name "1" (effects (font (size 1.14 1.14)))) (number "1" (effects (font (size 1.02 1.02)))))
+(pin passive line (at 5.08 0 180) (length 4.32) (name "2" (effects (font (size 1.14 1.14)))) (number "2" (effects (font (size 1.02 1.02)))))
+))
+(symbol "Unit_R8306"
+(pin_names (offset 0)(hide yes)) (pin_numbers (hide yes)) (exclude_from_sim no)(in_bom yes)(on_board yes)
+(property "Reference" "R" (at 0.0000 3.8100 0) (effects (font (size 1.27 1.27))))(property "Value" "Unit_R8306" (at 0.0000 -3.8100 0) (effects (font (size 1.27 1.27))))(property "Footprint" "Resistor_SMD:R_0402_1005Metric" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(symbol "Unit_R8306_0_1" (rectangle (start -2.54 1.016)(end 2.54 -1.016)(stroke (width .254)(type default))(fill (type none))))
+(symbol "Unit_R8306_1_1"
+(pin passive line (at -5.08 0 0) (length 2.54) (name "1" (effects (font (size 1.14 1.14)))) (number "1" (effects (font (size 1.02 1.02)))))
+(pin passive line (at 5.08 0 180) (length 2.54) (name "2" (effects (font (size 1.14 1.14)))) (number "2" (effects (font (size 1.02 1.02)))))
+))
+(symbol "Unit_R8310"
+(pin_names (offset 0)(hide yes)) (pin_numbers (hide yes)) (exclude_from_sim no)(in_bom yes)(on_board yes)
+(property "Reference" "R" (at 0.0000 3.8100 0) (effects (font (size 1.27 1.27))))(property "Value" "Unit_R8310" (at 0.0000 -3.8100 0) (effects (font (size 1.27 1.27))))(property "Footprint" "Resistor_SMD:R_0402_1005Metric" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(symbol "Unit_R8310_0_1" (rectangle (start -2.54 1.016)(end 2.54 -1.016)(stroke (width .254)(type default))(fill (type none))))
+(symbol "Unit_R8310_1_1"
+(pin passive line (at -5.08 0 0) (length 2.54) (name "1" (effects (font (size 1.14 1.14)))) (number "1" (effects (font (size 1.02 1.02)))))
+(pin passive line (at 5.08 0 180) (length 2.54) (name "2" (effects (font (size 1.14 1.14)))) (number "2" (effects (font (size 1.02 1.02)))))
+))
+(symbol "Unit_TP8314"
+(pin_names (offset 0)(hide yes)) (pin_numbers (hide yes)) (exclude_from_sim no)(in_bom no)(on_board yes)
+(property "Reference" "TP" (at 0.0000 3.8100 0) (effects (font (size 1.27 1.27))))(property "Value" "Unit_TP8314" (at 0.0000 -3.8100 0) (effects (font (size 1.27 1.27))))(property "Footprint" "WireHands:SolderWirePad_1x01_SMD_1x2mm" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(symbol "Unit_TP8314_0_1" (circle (center 0 0)(radius 1.27)(stroke (width .254)(type default))(fill (type none))))
+(symbol "Unit_TP8314_1_1"
+(pin passive line (at -5.08 0 0) (length 3.81) (name "1" (effects (font (size 1.14 1.14)))) (number "1" (effects (font (size 1.02 1.02)))))
+))
+(symbol "Unit_R706"
+(pin_names (offset 0)(hide yes)) (pin_numbers (hide yes)) (exclude_from_sim no)(in_bom yes)(on_board yes)
+(property "Reference" "R" (at 0.0000 3.8100 0) (effects (font (size 1.27 1.27))))(property "Value" "Unit_R706" (at 0.0000 -3.8100 0) (effects (font (size 1.27 1.27))))(property "Footprint" "Resistor_SMD:R_0402_1005Metric" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(symbol "Unit_R706_0_1" (rectangle (start -2.54 1.016)(end 2.54 -1.016)(stroke (width .254)(type default))(fill (type none))))
+(symbol "Unit_R706_1_1"
+(pin passive line (at -5.08 0 0) (length 2.54) (name "1" (effects (font (size 1.14 1.14)))) (number "1" (effects (font (size 1.02 1.02)))))
+(pin passive line (at 5.08 0 180) (length 2.54) (name "2" (effects (font (size 1.14 1.14)))) (number "2" (effects (font (size 1.02 1.02)))))
+))
+(symbol "Unit_U612"
+(pin_names (offset 1.016)) (exclude_from_sim no)(in_bom yes)(on_board yes)
+(property "Reference" "U" (at 0.0000 20.3200 0) (effects (font (size 1.27 1.27))))(property "Value" "Unit_U612" (at 0.0000 -20.3200 0) (effects (font (size 1.27 1.27))))(property "Footprint" "Package_SO:TSSOP-14_4.4x5mm_P0.65mm" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(symbol "Unit_U612_0_1" (rectangle (start -12.7 17.78) (end 12.7 -17.78) (stroke (width .254)(type default)) (fill (type background))))
+(symbol "Unit_U612_1_1"
+(pin input line (at -16.51 15.24 0) (length 3.81) (name "1CLR_N" (effects (font (size 1.14 1.14)))) (number "1" (effects (font (size 1.02 1.02)))))
+(pin power_in line (at 16.51 15.24 180) (length 3.81) (name "VCC" (effects (font (size 1.14 1.14)))) (number "14" (effects (font (size 1.02 1.02)))))
+(pin input line (at -16.51 10.16 0) (length 3.81) (name "1D" (effects (font (size 1.14 1.14)))) (number "2" (effects (font (size 1.02 1.02)))))
+(pin input line (at 16.51 10.16 180) (length 3.81) (name "2CLR_N" (effects (font (size 1.14 1.14)))) (number "13" (effects (font (size 1.02 1.02)))))
+(pin input line (at -16.51 5.08 0) (length 3.81) (name "1CLK" (effects (font (size 1.14 1.14)))) (number "3" (effects (font (size 1.02 1.02)))))
+(pin input line (at 16.51 5.08 180) (length 3.81) (name "2D" (effects (font (size 1.14 1.14)))) (number "12" (effects (font (size 1.02 1.02)))))
+(pin input line (at -16.51 0.0 0) (length 3.81) (name "1PRE_N" (effects (font (size 1.14 1.14)))) (number "4" (effects (font (size 1.02 1.02)))))
+(pin input line (at 16.51 0.0 180) (length 3.81) (name "2CLK" (effects (font (size 1.14 1.14)))) (number "11" (effects (font (size 1.02 1.02)))))
+(pin output line (at -16.51 -5.08 0) (length 3.81) (name "1Q" (effects (font (size 1.14 1.14)))) (number "5" (effects (font (size 1.02 1.02)))))
+(pin input line (at 16.51 -5.08 180) (length 3.81) (name "2PRE_N" (effects (font (size 1.14 1.14)))) (number "10" (effects (font (size 1.02 1.02)))))
+(pin output line (at -16.51 -10.16 0) (length 3.81) (name "1Q_N" (effects (font (size 1.14 1.14)))) (number "6" (effects (font (size 1.02 1.02)))))
+(pin output line (at 16.51 -10.16 180) (length 3.81) (name "2Q" (effects (font (size 1.14 1.14)))) (number "9" (effects (font (size 1.02 1.02)))))
+(pin power_in line (at -16.51 -15.24 0) (length 3.81) (name "GND" (effects (font (size 1.14 1.14)))) (number "7" (effects (font (size 1.02 1.02)))))
+(pin output line (at 16.51 -15.24 180) (length 3.81) (name "2Q_N" (effects (font (size 1.14 1.14)))) (number "8" (effects (font (size 1.02 1.02)))))
+))
+(symbol "Unit_C8311"
+(pin_names (offset 0)(hide yes)) (pin_numbers (hide yes)) (exclude_from_sim no)(in_bom yes)(on_board yes)
+(property "Reference" "C" (at 0.0000 3.8100 0) (effects (font (size 1.27 1.27))))(property "Value" "Unit_C8311" (at 0.0000 -3.8100 0) (effects (font (size 1.27 1.27))))(property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(symbol "Unit_C8311_0_1" (polyline (pts (xy -0.76 1.78)(xy -0.76 -1.78)) (stroke (width .38)(type default))(fill (type none)))(polyline (pts (xy 0.76 1.78)(xy 0.76 -1.78)) (stroke (width .38)(type default))(fill (type none))))
+(symbol "Unit_C8311_1_1"
+(pin passive line (at -5.08 0 0) (length 4.32) (name "1" (effects (font (size 1.14 1.14)))) (number "1" (effects (font (size 1.02 1.02)))))
+(pin passive line (at 5.08 0 180) (length 4.32) (name "2" (effects (font (size 1.14 1.14)))) (number "2" (effects (font (size 1.02 1.02)))))
+))
+(symbol "Unit_TP8315"
+(pin_names (offset 0)(hide yes)) (pin_numbers (hide yes)) (exclude_from_sim no)(in_bom no)(on_board yes)
+(property "Reference" "TP" (at 0.0000 3.8100 0) (effects (font (size 1.27 1.27))))(property "Value" "Unit_TP8315" (at 0.0000 -3.8100 0) (effects (font (size 1.27 1.27))))(property "Footprint" "WireHands:SolderWirePad_1x01_SMD_1x2mm" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(symbol "Unit_TP8315_0_1" (circle (center 0 0)(radius 1.27)(stroke (width .254)(type default))(fill (type none))))
+(symbol "Unit_TP8315_1_1"
+(pin passive line (at -5.08 0 0) (length 3.81) (name "1" (effects (font (size 1.14 1.14)))) (number "1" (effects (font (size 1.02 1.02)))))
+))
+(symbol "Unit_R8307"
+(pin_names (offset 0)(hide yes)) (pin_numbers (hide yes)) (exclude_from_sim no)(in_bom yes)(on_board yes)
+(property "Reference" "R" (at 0.0000 3.8100 0) (effects (font (size 1.27 1.27))))(property "Value" "Unit_R8307" (at 0.0000 -3.8100 0) (effects (font (size 1.27 1.27))))(property "Footprint" "Resistor_SMD:R_0402_1005Metric" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(symbol "Unit_R8307_0_1" (rectangle (start -2.54 1.016)(end 2.54 -1.016)(stroke (width .254)(type default))(fill (type none))))
+(symbol "Unit_R8307_1_1"
+(pin passive line (at -5.08 0 0) (length 2.54) (name "1" (effects (font (size 1.14 1.14)))) (number "1" (effects (font (size 1.02 1.02)))))
+(pin passive line (at 5.08 0 180) (length 2.54) (name "2" (effects (font (size 1.14 1.14)))) (number "2" (effects (font (size 1.02 1.02)))))
+))
+(symbol "Unit_TP8316"
+(pin_names (offset 0)(hide yes)) (pin_numbers (hide yes)) (exclude_from_sim no)(in_bom no)(on_board yes)
+(property "Reference" "TP" (at 0.0000 3.8100 0) (effects (font (size 1.27 1.27))))(property "Value" "Unit_TP8316" (at 0.0000 -3.8100 0) (effects (font (size 1.27 1.27))))(property "Footprint" "WireHands:SolderWirePad_1x01_SMD_1x2mm" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(symbol "Unit_TP8316_0_1" (circle (center 0 0)(radius 1.27)(stroke (width .254)(type default))(fill (type none))))
+(symbol "Unit_TP8316_1_1"
+(pin passive line (at -5.08 0 0) (length 3.81) (name "1" (effects (font (size 1.14 1.14)))) (number "1" (effects (font (size 1.02 1.02)))))
+))
+(symbol "Unit_U617"
+(pin_names (offset 1.016)) (exclude_from_sim no)(in_bom yes)(on_board yes)
+(property "Reference" "U" (at 0.0000 20.3200 0) (effects (font (size 1.27 1.27))))(property "Value" "Unit_U617" (at 0.0000 -20.3200 0) (effects (font (size 1.27 1.27))))(property "Footprint" "Package_SO:TSSOP-14_4.4x5mm_P0.65mm" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(symbol "Unit_U617_0_1" (rectangle (start -12.7 17.78) (end 12.7 -17.78) (stroke (width .254)(type default)) (fill (type background))))
+(symbol "Unit_U617_1_1"
+(pin input line (at -16.51 15.24 0) (length 3.81) (name "1A" (effects (font (size 1.14 1.14)))) (number "1" (effects (font (size 1.02 1.02)))))
+(pin power_in line (at 16.51 15.24 180) (length 3.81) (name "VCC" (effects (font (size 1.14 1.14)))) (number "14" (effects (font (size 1.02 1.02)))))
+(pin input line (at -16.51 10.16 0) (length 3.81) (name "1B" (effects (font (size 1.14 1.14)))) (number "2" (effects (font (size 1.02 1.02)))))
+(pin input line (at 16.51 10.16 180) (length 3.81) (name "1C" (effects (font (size 1.14 1.14)))) (number "13" (effects (font (size 1.02 1.02)))))
+(pin input line (at -16.51 5.08 0) (length 3.81) (name "2A" (effects (font (size 1.14 1.14)))) (number "3" (effects (font (size 1.02 1.02)))))
+(pin output line (at 16.51 5.08 180) (length 3.81) (name "1Y" (effects (font (size 1.14 1.14)))) (number "12" (effects (font (size 1.02 1.02)))))
+(pin input line (at -16.51 0.0 0) (length 3.81) (name "2B" (effects (font (size 1.14 1.14)))) (number "4" (effects (font (size 1.02 1.02)))))
+(pin input line (at 16.51 0.0 180) (length 3.81) (name "3C" (effects (font (size 1.14 1.14)))) (number "11" (effects (font (size 1.02 1.02)))))
+(pin input line (at -16.51 -5.08 0) (length 3.81) (name "2C" (effects (font (size 1.14 1.14)))) (number "5" (effects (font (size 1.02 1.02)))))
+(pin input line (at 16.51 -5.08 180) (length 3.81) (name "3B" (effects (font (size 1.14 1.14)))) (number "10" (effects (font (size 1.02 1.02)))))
+(pin output line (at -16.51 -10.16 0) (length 3.81) (name "2Y" (effects (font (size 1.14 1.14)))) (number "6" (effects (font (size 1.02 1.02)))))
+(pin input line (at 16.51 -10.16 180) (length 3.81) (name "3A" (effects (font (size 1.14 1.14)))) (number "9" (effects (font (size 1.02 1.02)))))
+(pin power_in line (at -16.51 -15.24 0) (length 3.81) (name "GND" (effects (font (size 1.14 1.14)))) (number "7" (effects (font (size 1.02 1.02)))))
+(pin output line (at 16.51 -15.24 180) (length 3.81) (name "3Y" (effects (font (size 1.14 1.14)))) (number "8" (effects (font (size 1.02 1.02)))))
+))
+(symbol "Unit_C8312"
+(pin_names (offset 0)(hide yes)) (pin_numbers (hide yes)) (exclude_from_sim no)(in_bom yes)(on_board yes)
+(property "Reference" "C" (at 0.0000 3.8100 0) (effects (font (size 1.27 1.27))))(property "Value" "Unit_C8312" (at 0.0000 -3.8100 0) (effects (font (size 1.27 1.27))))(property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(symbol "Unit_C8312_0_1" (polyline (pts (xy -0.76 1.78)(xy -0.76 -1.78)) (stroke (width .38)(type default))(fill (type none)))(polyline (pts (xy 0.76 1.78)(xy 0.76 -1.78)) (stroke (width .38)(type default))(fill (type none))))
+(symbol "Unit_C8312_1_1"
+(pin passive line (at -5.08 0 0) (length 4.32) (name "1" (effects (font (size 1.14 1.14)))) (number "1" (effects (font (size 1.02 1.02)))))
+(pin passive line (at 5.08 0 180) (length 4.32) (name "2" (effects (font (size 1.14 1.14)))) (number "2" (effects (font (size 1.02 1.02)))))
+))
+(symbol "Unit_R704"
+(pin_names (offset 0)(hide yes)) (pin_numbers (hide yes)) (exclude_from_sim no)(in_bom yes)(on_board yes)
+(property "Reference" "R" (at 0.0000 3.8100 0) (effects (font (size 1.27 1.27))))(property "Value" "Unit_R704" (at 0.0000 -3.8100 0) (effects (font (size 1.27 1.27))))(property "Footprint" "Resistor_SMD:R_0402_1005Metric" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(symbol "Unit_R704_0_1" (rectangle (start -2.54 1.016)(end 2.54 -1.016)(stroke (width .254)(type default))(fill (type none))))
+(symbol "Unit_R704_1_1"
+(pin passive line (at -5.08 0 0) (length 2.54) (name "1" (effects (font (size 1.14 1.14)))) (number "1" (effects (font (size 1.02 1.02)))))
+(pin passive line (at 5.08 0 180) (length 2.54) (name "2" (effects (font (size 1.14 1.14)))) (number "2" (effects (font (size 1.02 1.02)))))
+))
+(symbol "Unit_R8308"
+(pin_names (offset 0)(hide yes)) (pin_numbers (hide yes)) (exclude_from_sim no)(in_bom yes)(on_board yes)
+(property "Reference" "R" (at 0.0000 3.8100 0) (effects (font (size 1.27 1.27))))(property "Value" "Unit_R8308" (at 0.0000 -3.8100 0) (effects (font (size 1.27 1.27))))(property "Footprint" "Resistor_SMD:R_0402_1005Metric" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(symbol "Unit_R8308_0_1" (rectangle (start -2.54 1.016)(end 2.54 -1.016)(stroke (width .254)(type default))(fill (type none))))
+(symbol "Unit_R8308_1_1"
+(pin passive line (at -5.08 0 0) (length 2.54) (name "1" (effects (font (size 1.14 1.14)))) (number "1" (effects (font (size 1.02 1.02)))))
+(pin passive line (at 5.08 0 180) (length 2.54) (name "2" (effects (font (size 1.14 1.14)))) (number "2" (effects (font (size 1.02 1.02)))))
+))
+(symbol "Unit_JP602"
+(pin_names (offset 0)(hide yes)) (pin_numbers (hide yes)) (exclude_from_sim no)(in_bom yes)(on_board yes)
+(property "Reference" "R" (at 0.0000 3.8100 0) (effects (font (size 1.27 1.27))))(property "Value" "Unit_JP602" (at 0.0000 -3.8100 0) (effects (font (size 1.27 1.27))))(property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(symbol "Unit_JP602_0_1" (rectangle (start -2.54 1.016)(end 2.54 -1.016)(stroke (width .254)(type default))(fill (type none))))
+(symbol "Unit_JP602_1_1"
+(pin passive line (at -5.08 0 0) (length 2.54) (name "1" (effects (font (size 1.14 1.14)))) (number "1" (effects (font (size 1.02 1.02)))))
+(pin passive line (at 5.08 0 180) (length 2.54) (name "2" (effects (font (size 1.14 1.14)))) (number "2" (effects (font (size 1.02 1.02)))))
+))
+(symbol "Unit_R8309"
+(pin_names (offset 0)(hide yes)) (pin_numbers (hide yes)) (exclude_from_sim no)(in_bom yes)(on_board yes)
+(property "Reference" "R" (at 0.0000 3.8100 0) (effects (font (size 1.27 1.27))))(property "Value" "Unit_R8309" (at 0.0000 -3.8100 0) (effects (font (size 1.27 1.27))))(property "Footprint" "Resistor_SMD:R_0402_1005Metric" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(symbol "Unit_R8309_0_1" (rectangle (start -2.54 1.016)(end 2.54 -1.016)(stroke (width .254)(type default))(fill (type none))))
+(symbol "Unit_R8309_1_1"
+(pin passive line (at -5.08 0 0) (length 2.54) (name "1" (effects (font (size 1.14 1.14)))) (number "1" (effects (font (size 1.02 1.02)))))
+(pin passive line (at 5.08 0 180) (length 2.54) (name "2" (effects (font (size 1.14 1.14)))) (number "2" (effects (font (size 1.02 1.02)))))
+))
+(symbol "Unit_J670"
+(pin_names (offset 0)(hide yes)) (pin_numbers (hide yes)) (exclude_from_sim no)(in_bom no)(on_board yes)
+(property "Reference" "J" (at 0.0000 3.8100 0) (effects (font (size 1.27 1.27))))(property "Value" "Unit_J670" (at 0.0000 -3.8100 0) (effects (font (size 1.27 1.27))))(property "Footprint" "WireHands:SolderWirePad_1x01_SMD_1x2mm" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(symbol "Unit_J670_0_1" (circle (center 0 0)(radius 1.27)(stroke (width .254)(type default))(fill (type none))))
+(symbol "Unit_J670_1_1"
+(pin passive line (at -5.08 0 0) (length 3.81) (name "1" (effects (font (size 1.14 1.14)))) (number "1" (effects (font (size 1.02 1.02)))))
+))
+(symbol "Unit_J671"
+(pin_names (offset 0)(hide yes)) (pin_numbers (hide yes)) (exclude_from_sim no)(in_bom no)(on_board yes)
+(property "Reference" "J" (at 0.0000 3.8100 0) (effects (font (size 1.27 1.27))))(property "Value" "Unit_J671" (at 0.0000 -3.8100 0) (effects (font (size 1.27 1.27))))(property "Footprint" "WireHands:SolderWirePad_1x01_SMD_1x2mm" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(symbol "Unit_J671_0_1" (circle (center 0 0)(radius 1.27)(stroke (width .254)(type default))(fill (type none))))
+(symbol "Unit_J671_1_1"
+(pin passive line (at -5.08 0 0) (length 3.81) (name "1" (effects (font (size 1.14 1.14)))) (number "1" (effects (font (size 1.02 1.02)))))
+))
+(symbol "Unit_J672"
+(pin_names (offset 0)(hide yes)) (pin_numbers (hide yes)) (exclude_from_sim no)(in_bom no)(on_board yes)
+(property "Reference" "J" (at 0.0000 3.8100 0) (effects (font (size 1.27 1.27))))(property "Value" "Unit_J672" (at 0.0000 -3.8100 0) (effects (font (size 1.27 1.27))))(property "Footprint" "WireHands:SolderWirePad_1x01_SMD_1x2mm" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(symbol "Unit_J672_0_1" (circle (center 0 0)(radius 1.27)(stroke (width .254)(type default))(fill (type none))))
+(symbol "Unit_J672_1_1"
+(pin passive line (at -5.08 0 0) (length 3.81) (name "1" (effects (font (size 1.14 1.14)))) (number "1" (effects (font (size 1.02 1.02)))))
+))
+(symbol "Unit_J673"
+(pin_names (offset 0)(hide yes)) (pin_numbers (hide yes)) (exclude_from_sim no)(in_bom no)(on_board yes)
+(property "Reference" "J" (at 0.0000 3.8100 0) (effects (font (size 1.27 1.27))))(property "Value" "Unit_J673" (at 0.0000 -3.8100 0) (effects (font (size 1.27 1.27))))(property "Footprint" "WireHands:SolderWirePad_1x01_SMD_1x2mm" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(symbol "Unit_J673_0_1" (circle (center 0 0)(radius 1.27)(stroke (width .254)(type default))(fill (type none))))
+(symbol "Unit_J673_1_1"
+(pin passive line (at -5.08 0 0) (length 3.81) (name "1" (effects (font (size 1.14 1.14)))) (number "1" (effects (font (size 1.02 1.02)))))
+))
+(symbol "Unit_J675"
+(pin_names (offset 0)(hide yes)) (pin_numbers (hide yes)) (exclude_from_sim no)(in_bom no)(on_board yes)
+(property "Reference" "J" (at 0.0000 3.8100 0) (effects (font (size 1.27 1.27))))(property "Value" "Unit_J675" (at 0.0000 -3.8100 0) (effects (font (size 1.27 1.27))))(property "Footprint" "WireHands:SolderWirePad_1x01_SMD_1x2mm" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(symbol "Unit_J675_0_1" (circle (center 0 0)(radius 1.27)(stroke (width .254)(type default))(fill (type none))))
+(symbol "Unit_J675_1_1"
+(pin passive line (at -5.08 0 0) (length 3.81) (name "1" (effects (font (size 1.14 1.14)))) (number "1" (effects (font (size 1.02 1.02)))))
+))
+(symbol "Unit_J681"
+(pin_names (offset 0)(hide yes)) (pin_numbers (hide yes)) (exclude_from_sim no)(in_bom no)(on_board yes)
+(property "Reference" "J" (at 0.0000 3.8100 0) (effects (font (size 1.27 1.27))))(property "Value" "Unit_J681" (at 0.0000 -3.8100 0) (effects (font (size 1.27 1.27))))(property "Footprint" "WireHands:SolderWirePad_1x01_SMD_1x2mm" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(symbol "Unit_J681_0_1" (circle (center 0 0)(radius 1.27)(stroke (width .254)(type default))(fill (type none))))
+(symbol "Unit_J681_1_1"
+(pin passive line (at -5.08 0 0) (length 3.81) (name "1" (effects (font (size 1.14 1.14)))) (number "1" (effects (font (size 1.02 1.02)))))
+))
+(symbol "Unit_J674"
+(pin_names (offset 0)(hide yes)) (pin_numbers (hide yes)) (exclude_from_sim no)(in_bom no)(on_board yes)
+(property "Reference" "J" (at 0.0000 3.8100 0) (effects (font (size 1.27 1.27))))(property "Value" "Unit_J674" (at 0.0000 -3.8100 0) (effects (font (size 1.27 1.27))))(property "Footprint" "WireHands:SolderWirePad_1x01_SMD_1x2mm" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(symbol "Unit_J674_0_1" (circle (center 0 0)(radius 1.27)(stroke (width .254)(type default))(fill (type none))))
+(symbol "Unit_J674_1_1"
+(pin passive line (at -5.08 0 0) (length 3.81) (name "1" (effects (font (size 1.14 1.14)))) (number "1" (effects (font (size 1.02 1.02)))))
+))
+(symbol "Unit_J682"
+(pin_names (offset 0)(hide yes)) (pin_numbers (hide yes)) (exclude_from_sim no)(in_bom no)(on_board yes)
+(property "Reference" "J" (at 0.0000 3.8100 0) (effects (font (size 1.27 1.27))))(property "Value" "Unit_J682" (at 0.0000 -3.8100 0) (effects (font (size 1.27 1.27))))(property "Footprint" "WireHands:SolderWirePad_1x01_SMD_1x2mm" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 0.0000 0.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(symbol "Unit_J682_0_1" (circle (center 0 0)(radius 1.27)(stroke (width .254)(type default))(fill (type none))))
+(symbol "Unit_J682_1_1"
+(pin passive line (at -5.08 0 0) (length 3.81) (name "1" (effects (font (size 1.14 1.14)))) (number "1" (effects (font (size 1.02 1.02)))))
 )))

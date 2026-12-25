@@ -1,0 +1,1293 @@
+[
+  {
+    "ref": "U1802",
+    "value": "LCMXO2-1200HC-6SG32I",
+    "fp": "Package_DFN_QFN:QFN-32-1EP_5x5mm_P0.5mm_EP3.45x3.45mm",
+    "pins": [
+      "CK_TDO",
+      "V3V3",
+      "PGND",
+      "XO_100M",
+      "CLK_RX",
+      "V3V3",
+      "V3V3",
+      null,
+      null,
+      null,
+      "CLK_FB",
+      "CLK_TX_S",
+      "CK_PHASE_OK",
+      "UVLO_D",
+      "V3V3",
+      "CK_SN_N",
+      null,
+      "V3V3",
+      "V3V3",
+      "CLK_RST_N",
+      null,
+      "PGND",
+      "CK_DONE",
+      "V3V3",
+      "CK_PROGRAM_N",
+      "CK_JTAGEN",
+      null,
+      null,
+      "CK_TMS",
+      "CK_TCK",
+      "V3V3",
+      "CK_TDI",
+      "PGND"
+    ],
+    "names": [
+      "PT10C/TDO",
+      "VCC",
+      "GND",
+      "PL9A/PCLK",
+      "PL9B",
+      "VCCIO3",
+      "VCCIO2",
+      "PB4C",
+      "PB6C",
+      "PB6D",
+      "PB9A",
+      "PB9B",
+      "PB11A",
+      "PB11B",
+      "VCCIO2",
+      "PB20C/SN",
+      "PB20D",
+      "VCC",
+      "VCCIO1",
+      "PR5D",
+      "PR5C",
+      "GND",
+      "PT17D/DONE",
+      "VCCIO0",
+      "PT15D/PROGRAMN",
+      "PT15C/JTAGENB",
+      "PT12D",
+      "PT12C",
+      "PT11D/TMS",
+      "PT11C/TCK",
+      "VCCIO0",
+      "PT10D/TDI",
+      "EP"
+    ],
+    "function": "100 MHz phase engine",
+    "group": "phase",
+    "height": 0.8,
+    "types": [
+      "output",
+      "power_in",
+      "power_in",
+      "input",
+      "input",
+      "power_in",
+      "power_in",
+      "bidirectional",
+      "bidirectional",
+      "bidirectional",
+      "input",
+      "output",
+      "output",
+      "input",
+      "power_in",
+      "input",
+      "bidirectional",
+      "power_in",
+      "power_in",
+      "input",
+      "bidirectional",
+      "power_in",
+      "bidirectional",
+      "power_in",
+      "input",
+      "input",
+      "bidirectional",
+      "bidirectional",
+      "input",
+      "input",
+      "power_in",
+      "input",
+      "power_in"
+    ]
+  },
+  {
+    "ref": "C1804",
+    "value": "100n X7R 10V",
+    "fp": "Capacitor_SMD:C_0402_1005Metric",
+    "pins": [
+      "V3V3",
+      "PGND"
+    ],
+    "names": [
+      "1",
+      "2"
+    ],
+    "function": "U1802 pin 2",
+    "group": "phase",
+    "height": 0.7,
+    "types": [
+      "passive",
+      "passive"
+    ]
+  },
+  {
+    "ref": "C8301",
+    "value": "100n X7R 10V",
+    "fp": "Capacitor_SMD:C_0402_1005Metric",
+    "pins": [
+      "V3V3",
+      "PGND"
+    ],
+    "names": [
+      "1",
+      "2"
+    ],
+    "function": "U1802 pin 6",
+    "group": "phase",
+    "height": 0.7,
+    "types": [
+      "passive",
+      "passive"
+    ]
+  },
+  {
+    "ref": "C8302",
+    "value": "100n X7R 10V",
+    "fp": "Capacitor_SMD:C_0402_1005Metric",
+    "pins": [
+      "V3V3",
+      "PGND"
+    ],
+    "names": [
+      "1",
+      "2"
+    ],
+    "function": "U1802 pin 7",
+    "group": "phase",
+    "height": 0.7,
+    "types": [
+      "passive",
+      "passive"
+    ]
+  },
+  {
+    "ref": "C8303",
+    "value": "100n X7R 10V",
+    "fp": "Capacitor_SMD:C_0402_1005Metric",
+    "pins": [
+      "V3V3",
+      "PGND"
+    ],
+    "names": [
+      "1",
+      "2"
+    ],
+    "function": "U1802 pin 15",
+    "group": "phase",
+    "height": 0.7,
+    "types": [
+      "passive",
+      "passive"
+    ]
+  },
+  {
+    "ref": "C8304",
+    "value": "100n X7R 10V",
+    "fp": "Capacitor_SMD:C_0402_1005Metric",
+    "pins": [
+      "V3V3",
+      "PGND"
+    ],
+    "names": [
+      "1",
+      "2"
+    ],
+    "function": "U1802 pin 18",
+    "group": "phase",
+    "height": 0.7,
+    "types": [
+      "passive",
+      "passive"
+    ]
+  },
+  {
+    "ref": "C8305",
+    "value": "100n X7R 10V",
+    "fp": "Capacitor_SMD:C_0402_1005Metric",
+    "pins": [
+      "V3V3",
+      "PGND"
+    ],
+    "names": [
+      "1",
+      "2"
+    ],
+    "function": "U1802 pin 19",
+    "group": "phase",
+    "height": 0.7,
+    "types": [
+      "passive",
+      "passive"
+    ]
+  },
+  {
+    "ref": "C8306",
+    "value": "100n X7R 10V",
+    "fp": "Capacitor_SMD:C_0402_1005Metric",
+    "pins": [
+      "V3V3",
+      "PGND"
+    ],
+    "names": [
+      "1",
+      "2"
+    ],
+    "function": "U1802 pin 24",
+    "group": "phase",
+    "height": 0.7,
+    "types": [
+      "passive",
+      "passive"
+    ]
+  },
+  {
+    "ref": "C8307",
+    "value": "100n X7R 10V",
+    "fp": "Capacitor_SMD:C_0402_1005Metric",
+    "pins": [
+      "V3V3",
+      "PGND"
+    ],
+    "names": [
+      "1",
+      "2"
+    ],
+    "function": "U1802 pin 31",
+    "group": "phase",
+    "height": 0.7,
+    "types": [
+      "passive",
+      "passive"
+    ]
+  },
+  {
+    "ref": "C1805",
+    "value": "4u7 X7R 10V",
+    "fp": "Capacitor_SMD:C_0603_1608Metric",
+    "pins": [
+      "V3V3",
+      "PGND"
+    ],
+    "names": [
+      "1",
+      "2"
+    ],
+    "function": "FPGA reservoir",
+    "group": "phase",
+    "height": 1.05,
+    "types": [
+      "passive",
+      "passive"
+    ]
+  },
+  {
+    "ref": "R1801",
+    "value": "33R",
+    "fp": "Resistor_SMD:R_0402_1005Metric",
+    "pins": [
+      "CLK_TX_S",
+      "SYNCIN"
+    ],
+    "names": [
+      "1",
+      "2"
+    ],
+    "function": "Series termination",
+    "group": "phase",
+    "height": 0.65,
+    "types": [
+      "passive",
+      "passive"
+    ]
+  },
+  {
+    "ref": "R1805",
+    "value": "2k2",
+    "fp": "Resistor_SMD:R_0402_1005Metric",
+    "pins": [
+      "CK_PHASE_OK",
+      "PGND"
+    ],
+    "names": [
+      "1",
+      "2"
+    ],
+    "function": "Invalid during configuration",
+    "group": "phase",
+    "height": 0.65,
+    "types": [
+      "passive",
+      "passive"
+    ]
+  },
+  {
+    "ref": "X1801",
+    "value": "ASE-100.000MHZ-LC-T",
+    "fp": "Oscillator:Oscillator_SMD_Abracon_ASE-4Pin_3.2x2.5mm",
+    "pins": [
+      "V3V3",
+      "PGND",
+      "XO_100M",
+      "V3V3"
+    ],
+    "names": [
+      "OE",
+      "GND",
+      "CLK",
+      "VDD"
+    ],
+    "function": "100 MHz oscillator",
+    "group": "oscillator",
+    "height": 1.3,
+    "types": [
+      "input",
+      "power_in",
+      "output",
+      "power_in"
+    ]
+  },
+  {
+    "ref": "C8308",
+    "value": "100n X7R 10V",
+    "fp": "Capacitor_SMD:C_0402_1005Metric",
+    "pins": [
+      "V3V3",
+      "PGND"
+    ],
+    "names": [
+      "1",
+      "2"
+    ],
+    "function": "X1801 pin 4",
+    "group": "oscillator",
+    "height": 0.7,
+    "types": [
+      "passive",
+      "passive"
+    ]
+  },
+  {
+    "ref": "TP8310",
+    "value": "CK_TMS",
+    "fp": "TestPoint:TestPoint_Pad_D1.0mm",
+    "pins": [
+      "CK_TMS"
+    ],
+    "names": [
+      "1"
+    ],
+    "function": "Cold JTAG",
+    "group": "service",
+    "height": 0.0,
+    "types": [
+      "passive"
+    ]
+  },
+  {
+    "ref": "TP8311",
+    "value": "CK_TCK",
+    "fp": "TestPoint:TestPoint_Pad_D1.0mm",
+    "pins": [
+      "CK_TCK"
+    ],
+    "names": [
+      "1"
+    ],
+    "function": "Cold JTAG",
+    "group": "service",
+    "height": 0.0,
+    "types": [
+      "passive"
+    ]
+  },
+  {
+    "ref": "TP8312",
+    "value": "CK_TDI",
+    "fp": "TestPoint:TestPoint_Pad_D1.0mm",
+    "pins": [
+      "CK_TDI"
+    ],
+    "names": [
+      "1"
+    ],
+    "function": "Cold JTAG",
+    "group": "service",
+    "height": 0.0,
+    "types": [
+      "passive"
+    ]
+  },
+  {
+    "ref": "TP8313",
+    "value": "CK_TDO",
+    "fp": "TestPoint:TestPoint_Pad_D1.0mm",
+    "pins": [
+      "CK_TDO"
+    ],
+    "names": [
+      "1"
+    ],
+    "function": "Cold JTAG",
+    "group": "service",
+    "height": 0.0,
+    "types": [
+      "passive"
+    ]
+  },
+  {
+    "ref": "R8300",
+    "value": "4k7",
+    "fp": "Resistor_SMD:R_0402_1005Metric",
+    "pins": [
+      "CK_TCK",
+      "PGND"
+    ],
+    "names": [
+      "1",
+      "2"
+    ],
+    "function": "Keep TCK low",
+    "group": "service",
+    "height": 0.65,
+    "types": [
+      "passive",
+      "passive"
+    ]
+  },
+  {
+    "ref": "R8301",
+    "value": "1k",
+    "fp": "Resistor_SMD:R_0402_1005Metric",
+    "pins": [
+      "CK_JTAGEN",
+      "V3V3"
+    ],
+    "names": [
+      "1",
+      "2"
+    ],
+    "function": "JTAG mode",
+    "group": "service",
+    "height": 0.65,
+    "types": [
+      "passive",
+      "passive"
+    ]
+  },
+  {
+    "ref": "R8302",
+    "value": "4k7",
+    "fp": "Resistor_SMD:R_0402_1005Metric",
+    "pins": [
+      "CK_PROGRAM_N",
+      "V3V3"
+    ],
+    "names": [
+      "1",
+      "2"
+    ],
+    "function": "Configuration pullup",
+    "group": "service",
+    "height": 0.65,
+    "types": [
+      "passive",
+      "passive"
+    ]
+  },
+  {
+    "ref": "R8303",
+    "value": "4k7",
+    "fp": "Resistor_SMD:R_0402_1005Metric",
+    "pins": [
+      "CK_DONE",
+      "V3V3"
+    ],
+    "names": [
+      "1",
+      "2"
+    ],
+    "function": "Configuration pullup",
+    "group": "service",
+    "height": 0.65,
+    "types": [
+      "passive",
+      "passive"
+    ]
+  },
+  {
+    "ref": "R8304",
+    "value": "4k7",
+    "fp": "Resistor_SMD:R_0402_1005Metric",
+    "pins": [
+      "CK_SN_N",
+      "V3V3"
+    ],
+    "names": [
+      "1",
+      "2"
+    ],
+    "function": "Configuration pullup",
+    "group": "service",
+    "height": 0.65,
+    "types": [
+      "passive",
+      "passive"
+    ]
+  },
+  {
+    "ref": "U1806",
+    "value": "TLV809EA29DCKR",
+    "fp": "Package_TO_SOT_SMD:SOT-323_SC-70",
+    "pins": [
+      "PGND",
+      "CLK_RST_N",
+      "V3V3"
+    ],
+    "names": [
+      "GND",
+      "RESET_N",
+      "VDD"
+    ],
+    "function": "Local 3.3 V supervisor",
+    "group": "reset",
+    "height": 1.25,
+    "types": [
+      "power_in",
+      "output",
+      "power_in"
+    ]
+  },
+  {
+    "ref": "C8309",
+    "value": "100n X7R 10V",
+    "fp": "Capacitor_SMD:C_0402_1005Metric",
+    "pins": [
+      "V3V3",
+      "PGND"
+    ],
+    "names": [
+      "1",
+      "2"
+    ],
+    "function": "U1806 pin 3",
+    "group": "reset",
+    "height": 0.7,
+    "types": [
+      "passive",
+      "passive"
+    ]
+  },
+  {
+    "ref": "U1803",
+    "value": "SN74LVC1G123DCUR",
+    "fp": "WireHands:DCU0008",
+    "pins": [
+      "PGND",
+      "SYNCIN",
+      "CLK_RST_N",
+      "PGND",
+      "CK_WD_OK",
+      "WD_C",
+      "WD_RC",
+      "V3V3"
+    ],
+    "names": [
+      "A",
+      "B",
+      "CLR_N",
+      "GND",
+      "Q",
+      "CEXT",
+      "REXT_CEXT",
+      "VCC"
+    ],
+    "function": "Independent pulse watchdog",
+    "group": "watchdog",
+    "height": 1.1,
+    "types": [
+      "input",
+      "input",
+      "input",
+      "power_in",
+      "output",
+      "passive",
+      "passive",
+      "power_in"
+    ]
+  },
+  {
+    "ref": "R1804",
+    "value": "18k2 1%",
+    "fp": "Resistor_SMD:R_0402_1005Metric",
+    "pins": [
+      "V3V3",
+      "WD_RC"
+    ],
+    "names": [
+      "1",
+      "2"
+    ],
+    "function": "Timeout resistor",
+    "group": "watchdog",
+    "height": 0.65,
+    "types": [
+      "passive",
+      "passive"
+    ]
+  },
+  {
+    "ref": "C1807",
+    "value": "1n C0G 5%",
+    "fp": "Capacitor_SMD:C_0402_1005Metric",
+    "pins": [
+      "WD_RC",
+      "WD_C"
+    ],
+    "names": [
+      "1",
+      "2"
+    ],
+    "function": "Timeout capacitor",
+    "group": "watchdog",
+    "height": 0.7,
+    "types": [
+      "passive",
+      "passive"
+    ]
+  },
+  {
+    "ref": "C1808",
+    "value": "100n X7R 10V",
+    "fp": "Capacitor_SMD:C_0402_1005Metric",
+    "pins": [
+      "V3V3",
+      "PGND"
+    ],
+    "names": [
+      "1",
+      "2"
+    ],
+    "function": "U1803 pin 8",
+    "group": "watchdog",
+    "height": 0.7,
+    "types": [
+      "passive",
+      "passive"
+    ]
+  },
+  {
+    "ref": "U1807",
+    "value": "SN74LVC2G17DCKR",
+    "fp": "Package_TO_SOT_SMD:SOT-363_SC-70-6",
+    "pins": [
+      "SYNCOUT",
+      "PGND",
+      "NFAULT_D",
+      "DRIVE_OK",
+      "V3V3",
+      "CLK_FB"
+    ],
+    "names": [
+      "1A",
+      "GND",
+      "2A",
+      "2Y",
+      "VCC",
+      "1Y"
+    ],
+    "function": "5 V tolerant feedback and fault",
+    "group": "monitor",
+    "height": 1.25,
+    "types": [
+      "input",
+      "power_in",
+      "input",
+      "output",
+      "power_in",
+      "output"
+    ]
+  },
+  {
+    "ref": "C1806",
+    "value": "100n X7R 10V",
+    "fp": "Capacitor_SMD:C_0402_1005Metric",
+    "pins": [
+      "V3V3",
+      "PGND"
+    ],
+    "names": [
+      "1",
+      "2"
+    ],
+    "function": "U1807 pin 5",
+    "group": "monitor",
+    "height": 0.7,
+    "types": [
+      "passive",
+      "passive"
+    ]
+  },
+  {
+    "ref": "R8305",
+    "value": "100k",
+    "fp": "Resistor_SMD:R_0402_1005Metric",
+    "pins": [
+      "NFAULT_D",
+      "PGND"
+    ],
+    "names": [
+      "1",
+      "2"
+    ],
+    "function": "Open fault wire veto",
+    "group": "monitor",
+    "height": 0.65,
+    "types": [
+      "passive",
+      "passive"
+    ]
+  },
+  {
+    "ref": "U1805",
+    "value": "SN74LVC2G04DCKR",
+    "fp": "Package_TO_SOT_SMD:SOT-363_SC-70-6",
+    "pins": [
+      "CLK_OK",
+      "PGND",
+      "FAST_PLUS",
+      "FAST_SAFE",
+      "V3V3",
+      "CLK_BAD"
+    ],
+    "names": [
+      "1A",
+      "GND",
+      "2A",
+      "2Y",
+      "VCC",
+      "1Y"
+    ],
+    "function": "Clock bad and fast veto",
+    "group": "veto",
+    "height": 1.25,
+    "types": [
+      "input",
+      "power_in",
+      "input",
+      "output",
+      "power_in",
+      "output"
+    ]
+  },
+  {
+    "ref": "C1809",
+    "value": "100n X7R 10V",
+    "fp": "Capacitor_SMD:C_0402_1005Metric",
+    "pins": [
+      "V3V3",
+      "PGND"
+    ],
+    "names": [
+      "1",
+      "2"
+    ],
+    "function": "U1805 pin 5",
+    "group": "veto",
+    "height": 0.7,
+    "types": [
+      "passive",
+      "passive"
+    ]
+  },
+  {
+    "ref": "U507",
+    "value": "SN74HCS21PWR",
+    "fp": "Package_SO:TSSOP-14_4.4x5mm_P0.65mm",
+    "pins": [
+      "BIAS_OK",
+      "HARD_OK",
+      null,
+      "POWER_OK",
+      "FAST_SAFE",
+      "SAFE_COMB",
+      "PGND",
+      "PRE_OK",
+      "SAFE_COMB",
+      "CLK_RST_N",
+      null,
+      "ENROLLED",
+      "CLOCK_CLEAR_N",
+      "V3V3"
+    ],
+    "names": [
+      "1A",
+      "1B",
+      "NC",
+      "1C",
+      "1D",
+      "1Y",
+      "GND",
+      "2Y",
+      "2A",
+      "2B",
+      "NC",
+      "2C",
+      "2D",
+      "VCC"
+    ],
+    "function": "Independent UVLO permissives",
+    "group": "veto",
+    "height": 1.4,
+    "types": [
+      "input",
+      "input",
+      "no_connect",
+      "input",
+      "input",
+      "output",
+      "power_in",
+      "output",
+      "input",
+      "input",
+      "no_connect",
+      "input",
+      "input",
+      "power_in"
+    ]
+  },
+  {
+    "ref": "C8310",
+    "value": "100n X7R 10V",
+    "fp": "Capacitor_SMD:C_0402_1005Metric",
+    "pins": [
+      "V3V3",
+      "PGND"
+    ],
+    "names": [
+      "1",
+      "2"
+    ],
+    "function": "U507 pin 14",
+    "group": "veto",
+    "height": 0.7,
+    "types": [
+      "passive",
+      "passive"
+    ]
+  },
+  {
+    "ref": "R8306",
+    "value": "10k",
+    "fp": "Resistor_SMD:R_0402_1005Metric",
+    "pins": [
+      "HARD_OK",
+      "PGND"
+    ],
+    "names": [
+      "1",
+      "2"
+    ],
+    "function": "Open inhibit",
+    "group": "veto",
+    "height": 0.65,
+    "types": [
+      "passive",
+      "passive"
+    ]
+  },
+  {
+    "ref": "U612",
+    "value": "SN74HCS74PWR",
+    "fp": "Package_SO:TSSOP-14_4.4x5mm_P0.65mm",
+    "pins": [
+      "PRE_OK",
+      "V3V3",
+      "AUX_ARM",
+      "V3V3",
+      "UVLO_D",
+      null,
+      "PGND",
+      null,
+      "PWM_PERMIT",
+      "V3V3",
+      "RUN_ARM",
+      "V3V3",
+      "RUN_OK",
+      "V3V3"
+    ],
+    "names": [
+      "1CLR_N",
+      "1D",
+      "1CLK",
+      "1PRE_N",
+      "1Q",
+      "1Q_N",
+      "GND",
+      "2Q_N",
+      "2Q",
+      "2PRE_N",
+      "2CLK",
+      "2D",
+      "2CLR_N",
+      "VCC"
+    ],
+    "function": "Separate edge armed UVLO and run",
+    "group": "memory",
+    "height": 1.4,
+    "types": [
+      "input",
+      "input",
+      "input",
+      "input",
+      "output",
+      "output",
+      "power_in",
+      "output",
+      "output",
+      "input",
+      "input",
+      "input",
+      "input",
+      "power_in"
+    ]
+  },
+  {
+    "ref": "C8311",
+    "value": "100n X7R 10V",
+    "fp": "Capacitor_SMD:C_0402_1005Metric",
+    "pins": [
+      "V3V3",
+      "PGND"
+    ],
+    "names": [
+      "1",
+      "2"
+    ],
+    "function": "U612 pin 14",
+    "group": "memory",
+    "height": 0.7,
+    "types": [
+      "passive",
+      "passive"
+    ]
+  },
+  {
+    "ref": "TP8314",
+    "value": "ENROLLED",
+    "fp": "WireHands:SolderWirePad_1x01_SMD_1x2mm",
+    "pins": [
+      "ENROLLED"
+    ],
+    "names": [
+      "1"
+    ],
+    "function": "External cold proof",
+    "group": "memory",
+    "height": 0.1,
+    "types": [
+      "passive"
+    ]
+  },
+  {
+    "ref": "R706",
+    "value": "47k",
+    "fp": "Resistor_SMD:R_0402_1005Metric",
+    "pins": [
+      "ENROLLED",
+      "PGND"
+    ],
+    "names": [
+      "1",
+      "2"
+    ],
+    "function": "Inactive if open",
+    "group": "memory",
+    "height": 0.65,
+    "types": [
+      "passive",
+      "passive"
+    ]
+  },
+  {
+    "ref": "TP8315",
+    "value": "AUX_ARM",
+    "fp": "WireHands:SolderWirePad_1x01_SMD_1x2mm",
+    "pins": [
+      "AUX_ARM"
+    ],
+    "names": [
+      "1"
+    ],
+    "function": "External cold proof",
+    "group": "memory",
+    "height": 0.1,
+    "types": [
+      "passive"
+    ]
+  },
+  {
+    "ref": "R8307",
+    "value": "10k",
+    "fp": "Resistor_SMD:R_0402_1005Metric",
+    "pins": [
+      "AUX_ARM",
+      "PGND"
+    ],
+    "names": [
+      "1",
+      "2"
+    ],
+    "function": "Inactive if open",
+    "group": "memory",
+    "height": 0.65,
+    "types": [
+      "passive",
+      "passive"
+    ]
+  },
+  {
+    "ref": "TP8316",
+    "value": "RUN_ARM",
+    "fp": "WireHands:SolderWirePad_1x01_SMD_1x2mm",
+    "pins": [
+      "RUN_ARM"
+    ],
+    "names": [
+      "1"
+    ],
+    "function": "External cold proof",
+    "group": "memory",
+    "height": 0.1,
+    "types": [
+      "passive"
+    ]
+  },
+  {
+    "ref": "R8308",
+    "value": "10k",
+    "fp": "Resistor_SMD:R_0402_1005Metric",
+    "pins": [
+      "RUN_ARM",
+      "PGND"
+    ],
+    "names": [
+      "1",
+      "2"
+    ],
+    "function": "Inactive if open",
+    "group": "memory",
+    "height": 0.65,
+    "types": [
+      "passive",
+      "passive"
+    ]
+  },
+  {
+    "ref": "U617",
+    "value": "SN74HCS11PWR",
+    "fp": "Package_SO:TSSOP-14_4.4x5mm_P0.65mm",
+    "pins": [
+      "CK_PHASE_OK",
+      "CK_WD_OK",
+      "UVLO_D",
+      "CLK_OK",
+      "DRIVE_OK",
+      "RUN_OK",
+      "PGND",
+      "PWM_DRV",
+      "PWM_PERMIT",
+      "CLK_HELD",
+      "PWM_REQ",
+      "CLK_OK",
+      "CLK_RST_N",
+      "V3V3"
+    ],
+    "names": [
+      "1A",
+      "1B",
+      "2A",
+      "2B",
+      "2C",
+      "2Y",
+      "GND",
+      "3Y",
+      "3A",
+      "3B",
+      "3C",
+      "1Y",
+      "1C",
+      "VCC"
+    ],
+    "function": "Clock proof and PWM veto",
+    "group": "permission",
+    "height": 1.4,
+    "types": [
+      "input",
+      "input",
+      "input",
+      "input",
+      "input",
+      "output",
+      "power_in",
+      "output",
+      "input",
+      "input",
+      "input",
+      "output",
+      "input",
+      "power_in"
+    ]
+  },
+  {
+    "ref": "C8312",
+    "value": "100n X7R 10V",
+    "fp": "Capacitor_SMD:C_0402_1005Metric",
+    "pins": [
+      "V3V3",
+      "PGND"
+    ],
+    "names": [
+      "1",
+      "2"
+    ],
+    "function": "U617 pin 14",
+    "group": "permission",
+    "height": 0.7,
+    "types": [
+      "passive",
+      "passive"
+    ]
+  },
+  {
+    "ref": "R1806",
+    "value": "10k",
+    "fp": "Resistor_SMD:R_0402_1005Metric",
+    "pins": [
+      "CLK_OK",
+      "PGND"
+    ],
+    "names": [
+      "1",
+      "2"
+    ],
+    "function": "Unpowered clock veto",
+    "group": "permission",
+    "height": 0.65,
+    "types": [
+      "passive",
+      "passive"
+    ]
+  },
+  {
+    "ref": "R704",
+    "value": "47k",
+    "fp": "Resistor_SMD:R_0402_1005Metric",
+    "pins": [
+      "PWM_REQ",
+      "PGND"
+    ],
+    "names": [
+      "1",
+      "2"
+    ],
+    "function": "Open request veto",
+    "group": "permission",
+    "height": 0.65,
+    "types": [
+      "passive",
+      "passive"
+    ]
+  },
+  {
+    "ref": "JP602",
+    "value": "DNP OPEN PWM lock",
+    "fp": "Resistor_SMD:R_0603_1608Metric",
+    "pins": [
+      "PWM_DRV",
+      "EN_PWM"
+    ],
+    "names": [
+      "1",
+      "2"
+    ],
+    "function": "Unfitted isolation link",
+    "group": "permission",
+    "height": 0.8,
+    "types": [
+      "passive",
+      "passive"
+    ]
+  },
+  {
+    "ref": "R8309",
+    "value": "47k",
+    "fp": "Resistor_SMD:R_0402_1005Metric",
+    "pins": [
+      "EN_PWM",
+      "PGND"
+    ],
+    "names": [
+      "1",
+      "2"
+    ],
+    "function": "Harness open veto",
+    "group": "permission",
+    "height": 0.65,
+    "types": [
+      "passive",
+      "passive"
+    ]
+  },
+  {
+    "ref": "R8310",
+    "value": "10k",
+    "fp": "Resistor_SMD:R_0402_1005Metric",
+    "pins": [
+      "POWER_OK",
+      "PGND"
+    ],
+    "names": [
+      "1",
+      "2"
+    ],
+    "function": "Unqualified if open",
+    "group": "veto",
+    "height": 0.65,
+    "types": [
+      "passive",
+      "passive"
+    ]
+  },
+  {
+    "ref": "R8311",
+    "value": "10k",
+    "fp": "Resistor_SMD:R_0402_1005Metric",
+    "pins": [
+      "V3V3",
+      "INPUT_LOSS"
+    ],
+    "names": [
+      "1",
+      "2"
+    ],
+    "function": "Declare input lost if open",
+    "group": "veto",
+    "height": 0.65,
+    "types": [
+      "passive",
+      "passive"
+    ]
+  }
+]

@@ -6,8 +6,7 @@ from xml.etree import ElementTree as ET
 import subprocess
 import json
 import csv
-from math import pi, sqrt
-from itertools import product
+from balance import sharing
 
 import pcbnew as pcb
 
@@ -115,32 +114,6 @@ def review():
                 prior_numbered_pads=len(before),eliminated_lands=sorted(OMITTED),via_count=via_ct,
                 track_segments=len(tracks)-via_ct,filled_zones=len(zones),layers=b.GetCopperLayerCount(),
                 ERC=0,DRC=0,unconnected=0,schematic_parity=0,source_map='PASS',release='HOLD')
-
-def sharing():
-    """Series ESR/ESL model. Extra 15 mm of supply and return to the more remote can."""
-    rows=[]
-    for width,f,esr,skew in product((3.,5.,7.5),(120,90000,100000,1000000),(.02,.033,.095),
-                                   ('matched','lower_near','lower_far')):
-        m=width*1e-3
-        rho=1.724e-8*(1+.00393*80) # 100 °C copper
-        r=rho*.030/(70e-6*m)
-        inductance=4e-7*pi*.27e-3*.015/m
-        j=2j*pi*f
-        mismatch={'matched':0,'lower_near':.10,'lower_far':-.10}[skew]
-        near=esr*(1-mismatch)+1/(j*470e-6)+j*1e-8
-        far=esr*(1+mismatch)+1/(j*470e-6)+j*1e-8+r+j*inductance
-        a,b=abs(far/(near+far)),abs(near/(near+far))
-        rows.append(dict(width_mm=width,hz=f,can_esr_mohm=round(esr*1000,1),esr_corner=skew,
-                         extra_loop_mohm=round(1000*r,6),extra_loop_nH=round(1e9*inductance,6),
-                         C502_ratio=round(a,6),C503_ratio=round(b,6),meets_52=max(a,b)<=.52,
-                         qualified=False))
-    with (HERE/'sharing.csv').open('w') as stream:
-        w=csv.DictWriter(stream,fieldnames=rows[0],lineterminator='\n')
-        w.writeheader()
-        w.writerows(rows)
-    return {c:{'max_ratio':max(max(r['C502_ratio'],r['C503_ratio']) for r in rows if r['esr_corner']==c),
-               'above_52_percent':sum(not r['meets_52'] for r in rows if r['esr_corner']==c)}
-            for c in ['matched','lower_near','lower_far']}
 
 if __name__=='__main__':
     data=review()

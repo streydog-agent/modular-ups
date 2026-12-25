@@ -4,7 +4,7 @@
 
 Open **Power.kicad_pro** in KiCad 9. Keep the sibling boost and control directories for the local PHP and wire-pad footprints. The drawing uses one A2 sheet so its named connections resolve locally. The center of the upper row is U501. The upper left contains the switching devices and reservoir. The upper right lists the 13 signal and bias terminals. The lower panels show the electrically connected support networks.
 
-**Engineering hold.** This is a schematic of the converter board. Protection, bias, phase generation and magnetic hardware outside the board still require integration. Keep fabrication, assembly and operation on hold.
+**Engineering hold.** This is a schematic of the converter board. The [Control networks](../control/) now provide bias, command, phase generation and trip detection through the [harness](../mechanical/SignalPaths.csv). Power delivery, interruption, magnetic hardware and the complete assembly still require verification. Keep fabrication, assembly and operation on hold.
 
 ## Follow the switching path
 
@@ -14,7 +14,7 @@ Open **Power.kicad_pro** in KiCad 9. Keep the sibling boost and control director
 | High-side drive | U501.22 → R513 → Q503 gate. R515 returns to SW1. U501.23 and C512 form the floating supply with the rectifier at D511. | Gate drive is local. J556 and J557 have been removed. |
 | Current sense | R571/R572 feed U501.36/.35. C521 and the antiparallel D512/D513 span the filtered pair. | J579 → Control J567 → R501.3 on the inductor side. J580 → Control J566 → R501.2 on the supply side. Verify common-mode transients independently. |
 | Compensation | U501.26 sees C517 in parallel with the series R528 and C516 branch. R525 and C513 create the ramp for U501.28. | Verify the loop using actual inductance, shunt and harness parasitics, hot characteristics, capacitance at bias and source impedances. |
-| Synchronization | J575 drives SYNCIN at U501.40. J581 exposes SYNCOUT at U501.41. R1802 supplies the local input pulldown. | A qualified phase engine must drive J575. Clock loss requires a separate hardware inhibit because the internal oscillator can run independently. |
+| Synchronization | J575 drives SYNCIN at U501.40. J581 exposes SYNCOUT at U501.41. R1802 supplies the local input pulldown. | Verify pulses from the [phase engine](../phase/) at J575. Clock loss requires a separate hardware inhibit because the internal oscillator can run independently. |
 | Startup and trip | J572 controls UVLO, J573 controls EN1 and J576 drives ISETA. J582 drives Q570 to pull nFAULT low. J574 exposes nFAULT. | Verify input thresholds, reset sequencing and independent interruption. Q570 alone cannot detect an open FAST_TRIP lead. |
 
 ## Differences from the original study

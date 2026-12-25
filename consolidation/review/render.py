@@ -39,6 +39,7 @@ for g,center,vec,scale,cards in [
     ('Power',(43,133,86),(.35,-.78,-1.35),99,['Power']),
     ('Driver',(34,119,88),(-.28,-.6,-1.45),32,['Power']),
     ('Control',(43,78,13),(.8,-.4,-1.25),139,['Control']),
+    ('ControlRear',(43,78,16),(.18,-.54,1.38),139,['Control']),
     ('Tail',(8,46,52),(1,-.35,.48),83,['Tail','Supports'])]:
     for o in scene.objects:
         if o.type=='MESH':o.hide_render=o['group']!=('Source1' if g!='Tail' else g) or o['card'] not in cards

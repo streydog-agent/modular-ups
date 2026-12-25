@@ -85,6 +85,12 @@ Power,U501,M11 integration,LM5170QPHPRQ1,Boost current controller,PHP0048C,B.Cu,
 Control,C1801,ClockTap,100n X7R,VCC1 bypass,C_0805_2012Metric,F.Cu,13.5,4.19,-90.0,M18,100n,1=V3V3 2=PGND,HOLD
 Control,C1802,ClockTap,100n X7R,VCC2 bypass,C_0805_2012Metric,F.Cu,29.5,4.19,-90.0,M18,100n,1=CLK5_ISO 2=CLK_R_ISO,HOLD
 Control,C1803,ClockTap,1u X7R,Link decoupling,C_0805_2012Metric,F.Cu,30.5,12.0,-90.0,M18,1u,1=CLK5_ISO 2=CLK_R_ISO,HOLD
+Control,C1804,phase,100n X7R 10V,U1802 pin 2,C_0402_1005Metric,B.Cu,41.25,32.65,0.0,M18,100n,1=V3V3 2=PGND,HOLD
+Control,C1805,phase,4u7 X7R 10V,FPGA reservoir,C_0603_1608Metric,B.Cu,41.7,29.75,0.0,M18,4u7,1=V3V3 2=PGND,HOLD
+Control,C1806,monitor,100n X7R 10V,U1807 pin 5,C_0402_1005Metric,B.Cu,37.2,42.65,180.0,M18,100n,1=V3V3 2=PGND,HOLD
+Control,C1807,watchdog,1n C0G 5%,Timeout capacitor,C_0402_1005Metric,B.Cu,32.35,50.6,180.0,M18,1n C0G 5%,1=WD_RC 2=WD_C,HOLD
+Control,C1808,watchdog,100n X7R 10V,U1803 pin 8,C_0402_1005Metric,B.Cu,30.3,47.9,-90.0,M18,100n,1=V3V3 2=PGND,HOLD
+Control,C1809,veto,100n X7R 10V,U1805 pin 5,C_0402_1005Metric,B.Cu,38.0,50.85,180.0,M18,100n,1=V3V3 2=PGND,HOLD
 Control,C530,guard,1u adjust L/R,Local capacitor,C_0805_2012Metric,F.Cu,7.8,31.77,180.0,M12,1u adjust L/R,1=BR_IN_P 2=BR_IN_N,HOLD
 Control,C531,guard,100n U505,Local capacitor,C_0603_1608Metric,F.Cu,11.65,35.13,0.0,M12,100n U505,1=V5 2=PGND,HOLD
 Control,C532,guard,1u U532,Local capacitor,C_0805_2012Metric,F.Cu,14.5,30.7,180.0,M12,1u U532,1=V5 2=PGND,HOLD
@@ -105,7 +111,34 @@ Control,C631,Interlock,100n,Local capacitor,C_0603_1608Metric,F.Cu,41.5,61.05,0.
 Control,C632,Interlock,100n,Local capacitor,C_0603_1608Metric,F.Cu,41.5,69.55,0.0,M13,100n,1=V3V3 2=PGND,HOLD
 Control,C633,Interlock,100n,Local capacitor,C_0603_1608Metric,F.Cu,39.6,77.85,0.0,M13,100n,1=V3V3 2=PGND,HOLD
 Control,C634,Interlock,100n,Local capacitor,C_0603_1608Metric,F.Cu,41.5,84.55,0.0,M13,100n,1=V3V3 2=PGND,HOLD
+Control,C8200,Bias,4u7 16V X7R,Local input reservoir,C_0805_2012Metric,B.Cu,15.1,33.2,-90.0,local,,1=V5 2=PGND,HOLD
+Control,C8201,Bias,22u 25V X7R,Bias reservoir,C_1206_3216Metric,B.Cu,24.4,35.7,-90.0,local,,1=V10_AUX 2=PGND,HOLD
+Control,C8202,Bias,220p 50V C0G,Feedforward zero,C_0603_1608Metric,B.Cu,20.65,39.5,180.0,local,,1=V10_AUX 2=AUX_FB,HOLD
+Control,C8203,BiasProof,100n 16V X7R,Monitor bypass,C_0603_1608Metric,B.Cu,18.65,44.3,90.0,local,,1=V3V3 2=PGND,HOLD
+Control,C8210,InputTrip,100n 16V X7R,Current sense bypass,C_0603_1608Metric,B.Cu,40.55,57.0,0.0,local,,1=V3V3 2=PGND,HOLD
+Control,C8211,InputTrip,1n 100V C0G,Differential HF filter,C_0603_1608Metric,B.Cu,43.6,60.25,-90.0,local,,1=TRIP_P 2=TRIP_N,HOLD
+Control,C8212,InputTrip,100n 16V X7R,Comparator bypass,C_0603_1608Metric,B.Cu,27.9,59.1,-90.0,local,,1=V3V3 2=PGND,HOLD
+Control,C8213,InputTrip,1n 50V C0G,Threshold bypass,C_0603_1608Metric,B.Cu,37.4,59.65,90.0,local,,1=TRIP_REF 2=PGND,HOLD
+Control,C8220,Command,220n 16V X7R,Reference bypass,C_0603_1608Metric,B.Cu,7.8,52.6,180.0,local,,1=V3V3 2=AGND,HOLD
+Control,C8221,Command,1u 16V X7R,Reference reservoir,C_0603_1608Metric,B.Cu,2.35,49.3,-90.0,local,,1=CMD_REF 2=AGND,HOLD
+Control,C8222,Command,100n 16V X7R,Modulator bypass,C_0603_1608Metric,B.Cu,5.0,57.15,-90.0,local,,1=V3V3 2=AGND,HOLD
+Control,C8223,Command,470n 16V X7R,Duty integration,C_0603_1608Metric,B.Cu,10.65,61.55,0.0,local,,1=CMD_F 2=AGND,HOLD
+Control,C8224,Command,100n 16V X7R,Buffer bypass,C_0603_1608Metric,B.Cu,4.65,64.55,-90.0,local,,1=V3V3 2=AGND,HOLD
+Control,C8225,Command,100n 16V X7R,Discharge bypass,C_0603_1608Metric,B.Cu,5.15,69.55,-90.0,local,,1=V3V3 2=AGND,HOLD
+Control,C8301,phase,100n X7R 10V,U1802 pin 6,C_0402_1005Metric,B.Cu,41.2,35.6,0.0,local,,1=V3V3 2=PGND,HOLD
+Control,C8302,phase,100n X7R 10V,U1802 pin 7,C_0402_1005Metric,B.Cu,41.2,36.95,0.0,local,,1=V3V3 2=PGND,HOLD
+Control,C8303,phase,100n X7R 10V,U1802 pin 15,C_0402_1005Metric,B.Cu,35.25,38.85,-90.0,local,,1=V3V3 2=PGND,HOLD
+Control,C8304,phase,100n X7R 10V,U1802 pin 18,C_0402_1005Metric,B.Cu,32.15,36.0,180.0,local,,1=V3V3 2=PGND,HOLD
+Control,C8305,phase,100n X7R 10V,U1802 pin 19,C_0402_1005Metric,B.Cu,32.15,34.65,180.0,local,,1=V3V3 2=PGND,HOLD
+Control,C8306,phase,100n X7R 10V,U1802 pin 24,C_0402_1005Metric,B.Cu,32.15,32.15,180.0,local,,1=V3V3 2=PGND,HOLD
+Control,C8307,phase,100n X7R 10V,U1802 pin 31,C_0402_1005Metric,B.Cu,38.35,29.7,90.0,local,,1=V3V3 2=PGND,HOLD
+Control,C8308,oscillator,100n X7R 10V,X1801 pin 4,C_0402_1005Metric,B.Cu,45.5,31.35,180.0,local,,1=V3V3 2=PGND,HOLD
+Control,C8309,reset,100n X7R 10V,U1806 pin 3,C_0402_1005Metric,B.Cu,30.0,44.45,0.0,local,,1=V3V3 2=PGND,HOLD
+Control,C8310,veto,100n X7R 10V,U507 pin 14,C_0402_1005Metric,B.Cu,16.05,51.2,180.0,local,,1=V3V3 2=PGND,HOLD
+Control,C8311,memory,100n X7R 10V,U612 pin 14,C_0402_1005Metric,B.Cu,16.85,58.0,180.0,local,,1=V3V3 2=PGND,HOLD
+Control,C8312,permission,100n X7R 10V,U617 pin 14,C_0402_1005Metric,B.Cu,27.75,51.7,180.0,local,,1=V3V3 2=PGND,HOLD
 Control,D501,InputCutoff,100 V SMC / HOLD,Freewheel diode,D_SMC,F.Cu,59.0,67.0,0.0,M05,D_FREE,1=LV_FAST 2=PGND,HOLD
+Control,D8200,Bias,DFLS1100Q-7,Bias rectifier,D_PowerDI-123,B.Cu,23.65,32.0,180.0,local,,1=V10_AUX 2=AUX_SW,HOLD
 Control,J1801,ClockTap,From head,Incoming sidecar harness,SolderWire-0.15sqmm_1x04_P4mm_D0.5mm_OD1.5mm,F.Cu,34.5,14.0,90.0,M18,Blind clock A / to head,1=CLK5_ISO 2=CLK_A 3=CLK_B 4=CLK_R_ISO,HOLD
 Control,J1802,ClockTap,To next,Outgoing sidecar harness,SolderWire-0.15sqmm_1x04_P4mm_D0.5mm_OD1.5mm,F.Cu,41.5,14.0,90.0,M18,Blind clock B / to cap,1=CLK5_ISO 2=CLK_A 3=CLK_B 4=CLK_R_ISO,HOLD
 Control,J560,InputCutoff,BOOST_IN,External interface,SolderWirePad_1x01_SMD_5x10mm,F.Cu,54.0,30.5,0.0,local,,1=BOOST_IN,HOLD
@@ -117,8 +150,26 @@ Control,J565,InputCutoff,ISO_SRC,External interface,SolderWirePad_1x01_SMD_1x2mm
 Control,J566,InputCutoff,CSB1,External interface,SolderWirePad_1x01_SMD_1x2mm,F.Cu,66.8,78.2,90.0,local,,1=CSB1,HOLD
 Control,J567,InputCutoff,CSA1,External interface,SolderWirePad_1x01_SMD_1x2mm,F.Cu,66.8,80.4,90.0,local,,1=CSA1,HOLD
 Control,J568,InputCutoff,LV_FAST,External interface,SolderWirePad_1x01_SMD_1x2mm,F.Cu,66.8,60.5,90.0,local,,1=LV_FAST,HOLD
+Control,J670,Harness,V10_AUX,To Power J570,SolderWirePad_1x01_SMD_1x2mm,B.Cu,5.0,74.0,180.0,local,,1=V10_AUX,HOLD
+Control,J671,Harness,PGND,To Power J571,SolderWirePad_1x01_SMD_1x2mm,B.Cu,3.0,74.0,180.0,local,,1=PGND,HOLD
+Control,J672,Harness,UVLO_D,To Power J572,SolderWirePad_1x01_SMD_1x2mm,B.Cu,7.0,74.0,180.0,local,,1=UVLO_D,HOLD
+Control,J673,Harness,EN_PWM,To Power J573,SolderWirePad_1x01_SMD_1x2mm,B.Cu,17.0,74.0,180.0,local,,1=EN_PWM,HOLD
+Control,J674,Harness,NFAULT_D,To Power J574,SolderWirePad_1x01_SMD_1x2mm,B.Cu,21.0,74.0,180.0,local,,1=NFAULT_D,HOLD
+Control,J675,Harness,SYNCIN,To Power J575,SolderWirePad_1x01_SMD_1x2mm,B.Cu,15.0,74.0,180.0,local,,1=SYNCIN,HOLD
+Control,J676,Harness,CMD_A,To Power J576,SolderWirePad_1x01_SMD_1x2mm,B.Cu,9.0,74.0,180.0,local,,1=CMD_A,HOLD
+Control,J677,Harness,AGND,To Power J577,SolderWirePad_1x01_SMD_1x2mm,B.Cu,11.0,74.0,180.0,local,,1=AGND,HOLD
+Control,J678,Harness,IOUT1,To Power J578,SolderWirePad_1x01_SMD_1x2mm,B.Cu,19.0,74.0,180.0,local,,1=IOUT1,HOLD
+Control,J681,Harness,SYNCOUT,To Power J581,SolderWirePad_1x01_SMD_1x2mm,B.Cu,13.0,74.0,180.0,local,,1=SYNCOUT,HOLD
+Control,J682,Harness,FAST_TRIP,To Power J582,SolderWirePad_1x01_SMD_1x2mm,B.Cu,23.0,74.0,180.0,local,,1=FAST_TRIP,HOLD
+Control,JP602,permission,DNP OPEN PWM lock,Unfitted isolation link,R_0603_1608Metric,B.Cu,29.1,65.9,0.0,M06,OPEN / PWM lock,1=PWM_DRV 2=EN_PWM,HOLD
+Control,L8200,Bias,SRN4018-4R7M,4.7 uH bias inductor,L_Bourns-SRN4018,B.Cu,18.1,28.8,0.0,local,,1=V5 2=AUX_SW,HOLD
 Control,Q561,InputCutoff,SQJQ112E,Isolation FET,LFPAK88,F.Cu,54.6,45.9,90.0,local,,1=ISO_GATE 2=ISO_SRC 3=ISO_SRC 4=ISO_SRC 5=BOOST_IN 5=BOOST_IN 5=BOOST_IN 5=BOOST_IN 5=BOOST_IN 5=BOOST_IN 5=BOOST_IN 5=BOOST_IN 5=BOOST_IN 5=BOOST_IN 5=BOOST_IN 5=BOOST_IN 5=BOOST_IN 5=BOOST_IN 5=BOOST_IN,HOLD
 Control,Q562,InputCutoff,SQJQ112E,Isolation FET,LFPAK88,F.Cu,54.6,58.1,-90.0,local,,1=ISO_GATE 2=ISO_SRC 3=ISO_SRC 4=ISO_SRC 5=LV_FAST 5=LV_FAST 5=LV_FAST 5=LV_FAST 5=LV_FAST 5=LV_FAST 5=LV_FAST 5=LV_FAST 5=LV_FAST 5=LV_FAST 5=LV_FAST 5=LV_FAST 5=LV_FAST 5=LV_FAST 5=LV_FAST,HOLD
+Control,Q8220,Command,DMG1012UW-7,High input reduction,SOT-323_SC-70,B.Cu,15.3,56.0,180.0,local,,1=FOLD_HIGH 2=AGND 3=FOLD_D,HOLD
+Control,R1801,phase,33R,Series termination,R_0402_1005Metric,B.Cu,38.6,38.85,-90.0,M18,33R series,1=CLK_TX_S 2=SYNCIN,HOLD
+Control,R1804,watchdog,18k2 1%,Timeout resistor,R_0402_1005Metric,B.Cu,32.4,45.9,0.0,M18,18k2 1%,1=V3V3 2=WD_RC,HOLD
+Control,R1805,phase,2k2,Invalid during configuration,R_0402_1005Metric,B.Cu,36.9,38.85,-90.0,M18,10k,1=CK_PHASE_OK 2=PGND,HOLD
+Control,R1806,permission,10k,Unpowered clock veto,R_0402_1005Metric,B.Cu,39.2,53.0,180.0,M18,10k,1=CLK_OK 2=PGND,HOLD
 Control,R501,InputCutoff,5m WSK2512,Current sense,R_Shunt_Vishay_WSK2512_6332Metric_T1.19mm,F.Cu,55.0,79.0,-90.0,M05,R_CS / 5m Kelvin,1=LV_FAST 2=CSB1 3=CSA1 4=L_IN,HOLD
 Control,R530,guard,0R50 matched,Resistor,R_0603_1608Metric,F.Cu,9.0,29.15,-90.0,M12,0R50 matched,1=OUT_KP 2=BR_IN_P,HOLD
 Control,R531,guard,0R50 matched,Resistor,R_0603_1608Metric,F.Cu,6.6,29.15,-90.0,M12,0R50 matched,1=OUT_KN 2=BR_IN_N,HOLD
@@ -142,9 +193,43 @@ Control,R548,guard,47k fail low,Resistor,R_0603_1608Metric,F.Cu,13.25,74.65,180.
 Control,R549,guard,47k fail high,Resistor,R_0603_1608Metric,F.Cu,13.5,72.3,0.0,M12,47k fail high,1=BRANCH_TRIP 2=V3V3,HOLD
 Control,R550,guard,1k00 clamp feed,Resistor,R_0603_1608Metric,F.Cu,3.95,63.3,0.0,M12,1k00 clamp feed,1=BR_I 2=BR_FAST_IN,HOLD
 Control,R561,InputCutoff,10k,Resistor,R_0805_2012Metric,F.Cu,60.7,53.3675,90.0,local,,1=ISO_GATE 2=ISO_SRC,HOLD
+Control,R609,Command,100R 0.1%,Output isolation,R_0603_1608Metric,B.Cu,11.8,70.0,-90.0,M06,100R,1=CMD_BUF 2=CMD_A,HOLD
 Control,R631,Interlock,47k,Resistor,R_0603_1608Metric,F.Cu,41.5,63.45,0.0,M13,47k,1=CLK_HELD 2=PGND,HOLD
 Control,R633,Interlock,47k,Resistor,R_0603_1608Metric,F.Cu,39.6,80.0,0.0,M13,47k,1=BR_CLEAR 2=PGND,HOLD
 Control,R634,Interlock,47k,Resistor,R_0603_1608Metric,F.Cu,41.5,86.95,0.0,M13,47k,1=FAST_PLUS 2=V3V3,HOLD
+Control,R704,permission,47k,Open request veto,R_0402_1005Metric,B.Cu,39.3,54.7,180.0,local,,1=PWM_REQ 2=PGND,HOLD
+Control,R706,memory,47k,Inactive if open,R_0402_1005Metric,B.Cu,17.0,49.65,180.0,local,,1=ENROLLED 2=PGND,HOLD
+Control,R8200,Bias,47k,Run from V5,R_0603_1608Metric,B.Cu,14.6,36.2,0.0,local,,1=V5 2=AUX_RUN,HOLD
+Control,R8201,Bias,90k9 0.1%,Feedback upper leg,R_0603_1608Metric,B.Cu,20.65,37.55,180.0,local,,1=V10_AUX 2=AUX_FB,HOLD
+Control,R8202,Bias,12k 0.1%,Feedback lower leg,R_0603_1608Metric,B.Cu,17.1,38.3,180.0,local,,1=AUX_FB 2=PGND,HOLD
+Control,R8203,BiasProof,249k 0.1%,Window upper,R_0603_1608Metric,B.Cu,26.5,44.0,0.0,local,,1=V10_AUX 2=AUX_UV,HOLD
+Control,R8204,BiasProof,442R 0.1%,Window span,R_0603_1608Metric,B.Cu,26.5,46.0,0.0,local,,1=AUX_UV 2=AUX_OV,HOLD
+Control,R8205,BiasProof,9k53 0.1%,Window lower,R_0603_1608Metric,B.Cu,23.2,48.4,180.0,local,,1=AUX_OV 2=PGND,HOLD
+Control,R8206,BiasProof,4k7,Wired window pullup,R_0603_1608Metric,B.Cu,19.3,48.0,0.0,local,,1=V3V3 2=BIAS_OK,HOLD
+Control,R8210,InputTrip,1R 0.1%,Independent R501.1 tap,R_0603_1608Metric,B.Cu,46.2,58.95,180.0,local,,1=LV_FAST 2=TRIP_P,HOLD
+Control,R8211,InputTrip,1R 0.1%,Independent R501.4 tap,R_0603_1608Metric,B.Cu,46.2,61.55,180.0,local,,1=L_IN 2=TRIP_N,HOLD
+Control,R8212,InputTrip,11k 0.1%,Threshold upper,R_0603_1608Metric,B.Cu,32.2,63.35,0.0,local,,1=V3V3 2=TRIP_REF,HOLD
+Control,R8213,InputTrip,10k 0.1%,Threshold lower,R_0603_1608Metric,B.Cu,35.75,63.35,0.0,local,,1=TRIP_REF 2=PGND,HOLD
+Control,R8215,InputTrip,130k 0.1%,Loaded source sample,R_0603_1608Metric,B.Cu,27.3,37.65,90.0,local,,1=BOOST_IN 2=BAT_SCALE,HOLD
+Control,R8216,InputTrip,10k 0.1%,Sample divider,R_0603_1608Metric,B.Cu,27.25,41.3,90.0,local,,1=BAT_SCALE 2=PGND,HOLD
+Control,R8217,InputTrip,1M 1%,Fold hysteresis,R_0603_1608Metric,B.Cu,27.95,54.0,-90.0,local,,1=FOLD_HIGH 2=BAT_SCALE,HOLD
+Control,R8220,Command,10k,Open input demands zero,R_0603_1608Metric,B.Cu,4.15,54.2,180.0,local,,1=CMD_PWM 2=AGND,HOLD
+Control,R8221,Command,3k92 0.1%,Fixed command ceiling,R_0603_1608Metric,B.Cu,7.6,59.4,0.0,local,,1=CMD_CHOP 2=CMD_F,HOLD
+Control,R8222,Command,24k 0.1%,Fixed attenuation,R_0603_1608Metric,B.Cu,11.25,59.4,0.0,local,,1=CMD_F 2=AGND,HOLD
+Control,R8223,Command,8k20 0.1%,High input attenuation,R_0603_1608Metric,B.Cu,14.45,59.45,0.0,local,,1=CMD_F 2=FOLD_D,HOLD
+Control,R8224,Command,100k,High impedance readout,R_0603_1608Metric,B.Cu,19.1,69.8,-90.0,local,,1=IOUT1 2=IOUT_PROBE,HOLD
+Control,R8300,service,4k7,Keep TCK low,R_0402_1005Metric,B.Cu,36.5,29.6,-90.0,local,,1=CK_TCK 2=PGND,HOLD
+Control,R8301,service,1k,JTAG mode,R_0402_1005Metric,B.Cu,34.65,29.6,-90.0,local,,1=CK_JTAGEN 2=V3V3,HOLD
+Control,R8302,service,4k7,Configuration pullup,R_0402_1005Metric,B.Cu,31.7,29.65,180.0,local,,1=CK_PROGRAM_N 2=V3V3,HOLD
+Control,R8303,service,4k7,Configuration pullup,R_0402_1005Metric,B.Cu,31.7,30.9,0.0,local,,1=CK_DONE 2=V3V3,HOLD
+Control,R8304,service,4k7,Configuration pullup,R_0402_1005Metric,B.Cu,33.55,38.95,-90.0,local,,1=CK_SN_N 2=V3V3,HOLD
+Control,R8305,monitor,100k,Open fault wire veto,R_0402_1005Metric,B.Cu,42.95,43.4,0.0,local,,1=NFAULT_D 2=PGND,HOLD
+Control,R8306,veto,10k,Open inhibit,R_0402_1005Metric,B.Cu,23.9,56.6,180.0,local,,1=HARD_OK 2=PGND,HOLD
+Control,R8307,memory,10k,Inactive if open,R_0402_1005Metric,B.Cu,16.8,63.5,180.0,local,,1=AUX_ARM 2=PGND,HOLD
+Control,R8308,memory,10k,Inactive if open,R_0402_1005Metric,B.Cu,20.4,66.2,180.0,local,,1=RUN_ARM 2=PGND,HOLD
+Control,R8309,permission,47k,Harness open veto,R_0402_1005Metric,B.Cu,29.0,68.0,0.0,local,,1=EN_PWM 2=PGND,HOLD
+Control,R8310,veto,10k,Unqualified if open,R_0402_1005Metric,B.Cu,25.7,49.1,180.0,local,,1=POWER_OK 2=PGND,HOLD
+Control,R8311,veto,10k,Declare input lost if open,R_0402_1005Metric,B.Cu,41.6,51.3,180.0,local,,1=V3V3 2=INPUT_LOSS,HOLD
 Control,TP1201,guard,OUT_K,Probe point,TestPoint_Pad_D1.5mm,F.Cu,4.0,26.15,0.0,local,,1=OUT_K,HOLD
 Control,TP1202,guard,OUT_KN,Probe point,TestPoint_Pad_D1.5mm,F.Cu,6.54,26.15,0.0,local,,1=OUT_KN,HOLD
 Control,TP1203,guard,OUT_KP,Probe point,TestPoint_Pad_D1.5mm,F.Cu,9.08,26.15,0.0,local,,1=OUT_KP,HOLD
@@ -181,8 +266,23 @@ Control,TP1316,Interlock,HELD_CLR_N,Probe point,TestPoint_Pad_D1.0mm,F.Cu,45.15,
 Control,TP1317,Interlock,PGND,Probe point,TestPoint_Pad_D1.0mm,F.Cu,45.15,81.0,0.0,local,,1=PGND,HOLD
 Control,TP1351,Interlock,PWM_REQ,PWM request,TestPoint_Pad_D1.5mm,F.Cu,32.15,56.15,0.0,local,,1=PWM_REQ,HOLD
 Control,TP1805,ClockTap,CLK_RX,Local clock RX,TestPoint_Pad_D1.5mm,F.Cu,5.5,8.0,0.0,local,,1=CLK_RX,HOLD
+Control,TP8200,Command,CMD_PWM,Duty input 3.3 V,SolderWirePad_1x01_SMD_1x2mm,B.Cu,2.25,56.5,180.0,local,,1=CMD_PWM,HOLD
+Control,TP8201,Command,IOUT_PROBE,Isolated-tip meter only,SolderWirePad_1x01_SMD_1x2mm,B.Cu,22.0,68.3,180.0,local,,1=IOUT_PROBE,HOLD
+Control,TP8310,service,CK_TMS,Cold JTAG,TestPoint_Pad_D1.0mm,B.Cu,33.5,26.4,180.0,local,,1=CK_TMS,HOLD
+Control,TP8311,service,CK_TCK,Cold JTAG,TestPoint_Pad_D1.0mm,B.Cu,36.0,26.4,180.0,local,,1=CK_TCK,HOLD
+Control,TP8312,service,CK_TDI,Cold JTAG,TestPoint_Pad_D1.0mm,B.Cu,38.5,26.4,180.0,local,,1=CK_TDI,HOLD
+Control,TP8313,service,CK_TDO,Cold JTAG,TestPoint_Pad_D1.0mm,B.Cu,41.0,26.4,180.0,local,,1=CK_TDO,HOLD
+Control,TP8314,memory,ENROLLED,External cold proof,SolderWirePad_1x01_SMD_1x2mm,B.Cu,14.0,49.8,180.0,local,,1=ENROLLED,HOLD
+Control,TP8315,memory,AUX_ARM,External cold proof,SolderWirePad_1x01_SMD_1x2mm,B.Cu,13.7,63.0,180.0,local,,1=AUX_ARM,HOLD
+Control,TP8316,memory,RUN_ARM,External cold proof,SolderWirePad_1x01_SMD_1x2mm,B.Cu,16.1,65.6,180.0,local,,1=RUN_ARM,HOLD
 Control,U1801,ClockTap,ISO1450DW,Fixed RX,SOIC-16W_7.5x10.3mm_P1.27mm,F.Cu,21.5,8.0,0.0,M18,ISO1450DW,1=V3V3 2=PGND 3=CLK_RX 4=PGND 5=PGND 6=PGND 7=unconnected-(U1801-NC-Pad7) 8=PGND 9=CLK_R_ISO 10=unconnected-(U1801-NC-Pad10) 11=unconnected-(U1801-NC-Pad11) 12=CLK_A 13=CLK_B 14=unconnected-(U1801-NC-Pad14) 15=CLK_R_ISO 16=CLK5_ISO,HOLD
+Control,U1802,phase,LCMXO2-1200HC-6SG32I,100 MHz phase engine,QFN-32-1EP_5x5mm_P0.5mm_EP3.45x3.45mm,B.Cu,36.75,34.25,180.0,M18,MachXO2-1200HC / logic,1=CK_TDO 2=V3V3 3=PGND 4=XO_100M 5=CLK_RX 6=V3V3 7=V3V3 8=unconnected-(U1802-PB4C-Pad8) 9=unconnected-(U1802-PB6C-Pad9) 10=unconnected-(U1802-PB6D-Pad10) 11=CLK_FB 12=CLK_TX_S 13=CK_PHASE_OK 14=UVLO_D 15=V3V3 16=CK_SN_N 17=unconnected-(U1802-PB20D-Pad17) 18=V3V3 19=V3V3 20=CLK_RST_N 21=unconnected-(U1802-PR5C-Pad21) 22=PGND 23=CK_DONE 24=V3V3 25=CK_PROGRAM_N 26=CK_JTAGEN 27=unconnected-(U1802-PT12D-Pad27) 28=unconnected-(U1802-PT12C-Pad28) 29=CK_TMS 30=CK_TCK 31=V3V3 32=CK_TDI 33=PGND,HOLD
+Control,U1803,watchdog,SN74LVC1G123DCUR,Independent pulse watchdog,DCU0008,B.Cu,33.7,48.25,180.0,M18,SN74LVC1G123,1=PGND 2=SYNCIN 3=CLK_RST_N 4=PGND 5=CK_WD_OK 6=WD_C 7=WD_RC 8=V3V3,HOLD
+Control,U1805,veto,SN74LVC2G04DCKR,Clock bad and fast veto,SOT-363_SC-70-6,B.Cu,39.0,48.5,180.0,M18,SN74LVC1G04,1=CLK_OK 2=PGND 3=FAST_PLUS 4=FAST_SAFE 5=V3V3 6=CLK_BAD,HOLD
+Control,U1806,reset,TLV809EA29DCKR,Local 3.3 V supervisor,SOT-323_SC-70,B.Cu,30.85,42.05,180.0,M18,Supervisor / reset,1=PGND 2=CLK_RST_N 3=V3V3,HOLD
+Control,U1807,monitor,SN74LVC2G17DCKR,5 V tolerant feedback and fault,SOT-363_SC-70-6,B.Cu,40.0,42.7,180.0,M18,SN74LVC1G34 / input,1=SYNCOUT 2=PGND 3=NFAULT_D 4=DRIVE_OK 5=V3V3 6=CLK_FB,HOLD
 Control,U505,guard,INA241A4DDFR,Branch current amplifier,Texas_DDF0008A_SOT-8_1.6x2.9mm_P0.65mm,F.Cu,7.8,34.83,0.0,M12,INA241A4DDFR,1=BR_IN_N 2=PGND 3=BR_BIAS 4=PGND 5=BR_I 6=V5 7=BR_BIAS 8=BR_IN_P,HOLD
+Control,U507,veto,SN74HCS21PWR,Independent UVLO permissives,TSSOP-14_4.4x5mm_P0.65mm,B.Cu,21.3,52.8,180.0,local,,1=BIAS_OK 2=HARD_OK 3=unconnected-(U507-NC-Pad3) 4=POWER_OK 5=FAST_SAFE 6=SAFE_COMB 7=PGND 8=PRE_OK 9=SAFE_COMB 10=CLK_RST_N 11=unconnected-(U507-NC-Pad11) 12=ENROLLED 13=CLOCK_CLEAR_N 14=V3V3,HOLD
 Control,U530,guard,TLV3201DBVR,Peak trip,SOT-23-5,F.Cu,7.8,62.0,0.0,M12,TLV3201DBVR,1=BR_PEAK 2=PGND 3=BR_FAST_IN 4=BR_PK_REF 5=V3V3,HOLD
 Control,U531,guard,TLV3201DBVR,Mean power trip,SOT-23-5,F.Cu,7.8,51.8,0.0,M12,TLV3201DBVR,1=BR_POWER 2=PGND 3=BR_VI_LP 4=BR_PWR_REF 5=V3V3,HOLD
 Control,U532,guard,REF5025EID,2.5 V reference,SOIC-8_3.9x4.9mm_P1.27mm,F.Cu,20.0,31.35,0.0,M12,REF5025EID,1=V5 2=V5 3=unconnected-(U532-TEMP-Pad3) 4=PGND 5=unconnected-(U532-NR-Pad5) 6=BR_REF 7=unconnected-(U532-NC-Pad7) 8=unconnected-(U532-DNC-Pad8),HOLD
@@ -193,10 +293,21 @@ Control,U536,guard,TLV3201DBVR,RMS trip,SOT-23-5,F.Cu,20.0,51.8,0.0,M12,TLV3201D
 Control,U537,guard,SN74HCS32PW,Trip OR,TSSOP-14_4.4x5mm_P0.65mm,F.Cu,7.8,72.0,0.0,M12,SN74HCS32PW,1=BR_PEAK 2=BR_REVERSE 3=BR_IMM 4=BR_POWER 5=BR_HOT 6=BR_AVG 7=PGND 8=BR_SET 9=BR_IMM 10=BR_AVG 11=BRANCH_TRIP 12=BR_SET 13=BR_LATCH 14=V3V3,HOLD
 Control,U538,guard,SN74HCS02PW,Trip NOR,TSSOP-14_4.4x5mm_P0.65mm,F.Cu,20.0,76.0,0.0,M12,SN74HCS02PW,1=BR_RAIL_BAD 2=POWER_OK 3=POWER_OK 4=BR_PRE_N 5=BR_RAIL_BAD 6=BR_SET 7=PGND 8=PGND 9=PGND 10=unconnected-(U538-Y3-Pad10) 11=PGND 12=PGND 13=unconnected-(U538-Y4-Pad13) 14=V3V3,HOLD
 Control,U539,guard,TLV3201DBVR,Reverse trip,SOT-23-5,F.Cu,20.0,62.0,0.0,M12,TLV3201DBVR,1=BR_REVERSE 2=PGND 3=BR_REV_REF 4=BR_FAST_IN 5=V3V3,HOLD
+Control,U612,memory,SN74HCS74PWR,Separate edge armed UVLO and run,TSSOP-14_4.4x5mm_P0.65mm,B.Cu,21.9,60.5,180.0,M06,Set dominant / reset off,1=PRE_OK 2=V3V3 3=AUX_ARM 4=V3V3 5=UVLO_D 6=unconnected-(U612-1Q_N-Pad6) 7=PGND 8=unconnected-(U612-2Q_N-Pad8) 9=PWM_PERMIT 10=V3V3 11=RUN_ARM 12=V3V3 13=RUN_OK 14=V3V3,HOLD
+Control,U617,permission,SN74HCS11PWR,Clock proof and PWM veto,TSSOP-14_4.4x5mm_P0.65mm,B.Cu,33.2,54.9,180.0,M06,Enable AND / active sink,1=CK_PHASE_OK 2=CK_WD_OK 3=UVLO_D 4=CLK_OK 5=DRIVE_OK 6=RUN_OK 7=PGND 8=PWM_DRV 9=PWM_PERMIT 10=CLK_HELD 11=PWM_REQ 12=CLK_OK 13=CLK_RST_N 14=V3V3,HOLD
+Control,U618,Command,TLV9001IDBVR,Current buffer,SOT-23-5,B.Cu,8.0,64.5,180.0,M06,Buffer / ceiling / kill,1=CMD_DRV 2=AGND 3=CMD_F 4=CMD_DRV 5=V3V3,HOLD
+Control,U619,Command,SN74LVC1G3157DCKR,Disable discharge,SOT-363_SC-70-6,B.Cu,8.0,69.45,180.0,M06,Active discharge,1=CMD_DRV 2=AGND 3=AGND 4=CMD_BUF 5=V3V3 6=EN_PWM,HOLD
 Control,U631,Interlock,SN74HCS74PW,Clock proof latch,TSSOP-14_4.4x5mm_P0.65mm,F.Cu,35.75,63.0,0.0,M13,SN74HCS74PW,1=HELD_CLR_N 2=CK_READY 3=PWM_REQ 4=V3V3 5=CLK_HELD 6=unconnected-(U631-Q1_N-Pad6) 7=PGND 8=unconnected-(U631-Q2_N-Pad8) 9=unconnected-(U631-Q2-Pad9) 10=V3V3 11=PGND 12=PGND 13=V3V3 14=V3V3,HOLD
 Control,U632,Interlock,SN74HCS08PW,Qualification gates,TSSOP-14_4.4x5mm_P0.65mm,F.Cu,35.75,71.5,0.0,M13,SN74HCS08PW,1=CLOCK_CLEAR_N 2=POWER_OK 3=HELD_CLR_N 4=CLK_OK 5=HARD_OK 6=CK_READY 7=PGND 8=CK_LOST 9=CLK_BAD 10=CLK_HELD 11=unconnected-(U632-Y4-Pad11) 12=PGND 13=PGND 14=V3V3,HOLD
 Control,U633,Interlock,SN74LVC1G04,Clear inverter,SOT-23-5,F.Cu,35.75,78.8,0.0,M13,SN74LVC1G04,1=unconnected-(U633-NC-Pad1) 2=BR_CLEAR 3=PGND 4=CLOCK_CLEAR_N 5=V3V3,HOLD
 Control,U634,Interlock,SN74HCS32PW,Trip OR,TSSOP-14_4.4x5mm_P0.65mm,F.Cu,35.75,86.5,0.0,M13,SN74HCS32PW,1=FAST_TRIP 2=BRANCH_TRIP 3=TRIP_BASE 4=TRIP_BASE 5=CK_LOST 6=TRIP_PRE 7=PGND 8=FAST_PLUS 9=TRIP_PRE 10=INPUT_LOSS 11=unconnected-(U634-Y4-Pad11) 12=PGND 13=PGND 14=V3V3,HOLD
+Control,U8103,Bias,LM2733XMF/NOPB,Local bias converter,SOT-23-5,B.Cu,18.5,34.0,180.0,M08,Local bias cutoff,1=AUX_SW 2=PGND 3=AUX_FB 4=AUX_RUN 5=V5,HOLD
+Control,U8200,BiasProof,TPS3700DDCR,Bias window,SOT-23-6,B.Cu,21.9,44.85,180.0,local,,1=BIAS_OK 2=PGND 3=AUX_UV 4=AUX_OV 5=V3V3 6=BIAS_OK,HOLD
+Control,U8210,InputTrip,INA241A2IDDFR,Secondary 20 V/V,Texas_DDF0008A_SOT-8_1.6x2.9mm_P0.65mm,B.Cu,40.8,60.25,90.0,local,,1=TRIP_N 2=PGND 3=PGND 4=PGND 5=TRIP_I 6=V3V3 7=PGND 8=TRIP_P,HOLD
+Control,U8211,InputTrip,TLV9032DGKR,Overcurrent and fold,DGK0008,B.Cu,32.6,60.0,180.0,local,,1=FAST_TRIP 2=TRIP_REF 3=TRIP_I 4=PGND 5=BAT_SCALE 6=TRIP_REF 7=FOLD_HIGH 8=V3V3,HOLD
+Control,U8220,Command,REF35250QDBVR,2.5 V command reference,SOT-23-6,B.Cu,5.5,49.5,180.0,local,,1=AGND 2=AGND 3=V3V3 4=V3V3 5=unconnected-(U8220-NR-Pad5) 6=CMD_REF,HOLD
+Control,U8221,Command,SN74LVC1G3157DCKR,Duty modulator,SOT-363_SC-70-6,B.Cu,7.6,56.5,180.0,local,,1=CMD_REF 2=AGND 3=AGND 4=CMD_CHOP 5=V3V3 6=CMD_PWM,HOLD
+Control,X1801,oscillator,ASE-100.000MHZ-LC-T,100 MHz oscillator,Oscillator_SMD_Abracon_ASE-4Pin_3.2x2.5mm,B.Cu,44.9,34.0,180.0,M18,ASE / 100 MHz,1=V3V3 2=PGND 3=XO_100M 4=V3V3,HOLD
 Tail,J1301,Service,J107  S1 / S2,S1 CANH and S2 CANL,SolderWire-0.15sqmm_1x02_P4mm_D0.5mm_OD1.5mm,F.Cu,51.5,31.5,90.0,local,,1=/CANH 2=/CANL,HOLD
 Tail,J1302,Service,J107  S7 / S8,S7 HEALTH forward and S8 return,SolderWire-0.15sqmm_1x02_P4mm_D0.5mm_OD1.5mm,F.Cu,51.5,20.5,90.0,local,,1=/HEALTH_F_B 2=/HEALTH_R,HOLD
 Tail,J1303,Service,J107  S9 / S10,S9 DOCK forward and S10 return,SolderWire-0.15sqmm_1x02_P4mm_D0.5mm_OD1.5mm,F.Cu,51.5,9.5,90.0,local,,1=/DOCK_F_B 2=/DOCK_R,HOLD

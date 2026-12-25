@@ -30,14 +30,15 @@
     ]
   },
   "source_pins": 326,
-  "matched_schematic_pins": 319,
-  "footprints": 115,
-  "physical_pads": 347,
+  "rear_pins": 321,
+  "matched_schematic_pins": 640,
+  "footprints": 226,
+  "physical_pads": 668,
   "through_pads": {
     "J1801": 4,
     "J1802": 4
   },
-  "active_nets": 61,
+  "active_nets": 116,
   "rule_areas": 4,
   "cutoff_unmodified_zone_outlines_except_In1": 11,
   "outline_mm": [
@@ -47,8 +48,12 @@
   "layers": 4,
   "power/InputCutoff_matched_tracks_and_vias": 68,
   "clock/ClockTap_matched_tracks_and_vias": 57,
-  "segments": 501,
-  "vias": 198,
+  "segments": 1714,
+  "vias": 342,
+  "U1802_thermal_vias": 4,
+  "DNP": [
+    "JP602"
+  ],
   "R502_Kelvin_P_mm": 6.249,
   "R502_Kelvin_N_mm": 6.331,
   "clock_pair_ohm_estimate_by_height_mm": {

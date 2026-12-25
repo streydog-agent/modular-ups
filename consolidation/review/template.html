@@ -8,13 +8,14 @@
 <main><article><h1 id="title"></h1><p id="desc"></p>
 <div class="tools"><div id="layer"></div><label><input type="checkbox" id="labels" checked>References</label><label><input type="checkbox" id="planes" checked>Fills</label></div>
 <div id="frame"></div>
-<div class="tools"><select id="net" aria-label="Highlight a net"></select><button onclick="inspectController()">Find U501</button><button id="clear">Clear</button><button id="minus">−</button><button id="fit">Fit</button><button id="plus">+</button><small>Top projection on every layer</small></div></article>
+<div class="tools"><select id="net" aria-label="Highlight a net"></select><button onclick="inspectController()">Find U501</button><button onclick="choose(cards[1]);select('U1802')">Find phase engine</button><button id="clear">Clear</button><button id="minus">−</button><button id="fit">Fit</button><button id="plus">+</button><small>Top projection on every layer</small></div></article>
 <aside><input type="search" id="search" placeholder="Search by part, old card or net" aria-label="Filter components"><div id="details"></div><div id="index"></div></aside></main>
 <footer>Choose a label for its pins or a trace for its net. References and net names are local to each board. U501 and the bulk capacitors are on B.Cu. Gold indicates pads. Footprint bounds and hole depictions are approximate. Use KiCad for exact shapes.</footer>
 <script>
 const cards=/*BOARDS*/;
 const $=id=>document.getElementById(id), all=q=>document.querySelectorAll(q);
 let b,layer,part,net,scale;
+const harness=/*WIRES*/;
 function inspectController(){choose(cards[0]);select('U501');}
 function add(parent,tag,s,click){let node=document.createElement(tag);node.textContent=s;if(click)node.onclick=click;parent.append(node);return node}
 function choose(card){
@@ -50,8 +51,10 @@ function draw(){
  const d=$('details');d.replaceChildren();
  if(part){
   add(d,'h2',part.ref+'   '+part.value);add(d,'p',part.function+' · '+part.package);
-  add(d,'p','Original design · '+part.prior);add(d,'p','Anchor '+part.origin.join(', ')+' mm · '+part.angle+'° · '+part.face);
+  add(d,'p','Circuit · '+part.prior);add(d,'p','Anchor '+part.origin.join(', ')+' mm · '+part.angle+'° · '+part.face);
   add(d,'p',part.crossref==='local'?'Local board reference':'L3.2 lookup · '+part.crossref+' · '+part.baseline);
+  if(part.ref==='JP602') add(d,'p','DNP · Leave open. PWM drive is inhibited.');
+  if(part.ref==='U1802') add(d,'p','Commissioning image required. No switching authority.');
   if(part.ref==='U501') {
     for(let [k,n] of [['LO1 · Q502','LO1'],['HO1 · Q503','HO1'],['Compensation','COMP1'],['Sync input','SYNCIN'],['Shunt A','CSA_PROT'],['Shunt B','CSB_PROT']])
         add(d,'button',k,()=>{layer='All';part=null;net='/'+n;draw()});
@@ -59,7 +62,16 @@ function draw(){
   for(let [pin,n] of part.pins)add(d,'button',(pin||'–')+'  '+(part.pnames[pin-1]||'')+'   '+(n.startsWith('unconnected-')?'Open':n||'No net'),()=>select(part.ref,n))
  }
  if(net){
-   add(d,'h2',net); add(d,'p','Connected pads');
+   add(d,'h2',net);
+   const wire=harness.find(w=>w.Signal===net.replace(/^\//,'')&&w[b.id]);
+   if(wire){
+     const other=b.id==='Power'?'Control':'Power';
+     const destination=cards.find(c=>c.id===other);
+     const land=destination.parts.find(p=>p.ref===wire[other]);
+     add(d,'p',wire[b.id]+' → '+other+' '+land.ref+' · '+Number(wire.Wire_mm).toFixed(1)+' mm modeled wire');
+     add(d,'button','Follow to '+other+' '+land.ref,()=>{choose(destination);select(land.ref,land.pins[0][1])});
+   }
+   add(d,'p','Connected pads');
    for(let c of b.parts)for(let [pin,n] of c.pins)if(n===net)add(d,'button',c.ref+'.'+pin+'   '+c.value,()=>select(c.ref,net))
  }
  list();

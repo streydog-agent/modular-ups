@@ -12,7 +12,7 @@
     "J558",
     "J559"
   ],
-  "via_count": 113,
+  "via_count": 116,
   "track_segments": 591,
   "filled_zones": 15,
   "layers": 4,
@@ -24,16 +24,23 @@
   "release": "HOLD",
   "sharing_screen": {
     "matched": {
-      "max_ratio": 0.53912,
-      "above_52_percent": 10
+      "max_ratio": 0.50035913,
+      "above_52_percent": 0
     },
     "lower_near": {
-      "max_ratio": 0.583902,
-      "above_52_percent": 27
+      "max_ratio": 0.5488731,
+      "above_52_percent": 21
     },
     "lower_far": {
-      "max_ratio": 0.546237,
+      "max_ratio": 0.54872806,
       "above_52_percent": 21
+    },
+    "pairing": {
+      "ideal_pair": 0.50073255,
+      "screened": 0.51197707,
+      "opposite_ESR": 0.54942292,
+      "unsorted": 0.5999987,
+      "allowable_m_ESR": 0.03837268
     }
   }
 }

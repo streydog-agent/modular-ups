@@ -1,0 +1,891 @@
+[
+  {
+    "ref": "U8103",
+    "value": "LM2733XMF/NOPB",
+    "fp": "Package_TO_SOT_SMD:SOT-23-5",
+    "pins": [
+      "AUX_SW",
+      "PGND",
+      "AUX_FB",
+      "AUX_RUN",
+      "V5"
+    ],
+    "names": [
+      "SW",
+      "GND",
+      "FB",
+      "SHDN",
+      "VIN"
+    ],
+    "function": "Local bias converter",
+    "group": "Bias",
+    "height": 1.45,
+    "types": [
+      "passive",
+      "power_in",
+      "input",
+      "input",
+      "power_in"
+    ]
+  },
+  {
+    "ref": "L8200",
+    "value": "SRN4018-4R7M",
+    "fp": "Inductor_SMD:L_Bourns-SRN4018",
+    "pins": [
+      "V5",
+      "AUX_SW"
+    ],
+    "names": [
+      "1",
+      "2"
+    ],
+    "function": "4.7 uH bias inductor",
+    "group": "Bias",
+    "height": 1.8
+  },
+  {
+    "ref": "D8200",
+    "value": "DFLS1100Q-7",
+    "fp": "Diode_SMD:D_PowerDI-123",
+    "pins": [
+      "V10_AUX",
+      "AUX_SW"
+    ],
+    "names": [
+      "K",
+      "A"
+    ],
+    "function": "Bias rectifier",
+    "group": "Bias",
+    "height": 1.0
+  },
+  {
+    "ref": "C8200",
+    "value": "4u7 16V X7R",
+    "fp": "Capacitor_SMD:C_0805_2012Metric",
+    "pins": [
+      "V5",
+      "PGND"
+    ],
+    "names": [
+      "1",
+      "2"
+    ],
+    "function": "Local input reservoir",
+    "group": "Bias",
+    "height": 1.45
+  },
+  {
+    "ref": "C8201",
+    "value": "22u 25V X7R",
+    "fp": "Capacitor_SMD:C_1206_3216Metric",
+    "pins": [
+      "V10_AUX",
+      "PGND"
+    ],
+    "names": [
+      "1",
+      "2"
+    ],
+    "function": "Bias reservoir",
+    "group": "Bias",
+    "height": 1.8
+  },
+  {
+    "ref": "R8200",
+    "value": "47k",
+    "fp": "Resistor_SMD:R_0603_1608Metric",
+    "pins": [
+      "V5",
+      "AUX_RUN"
+    ],
+    "names": [
+      "1",
+      "2"
+    ],
+    "function": "Run from V5",
+    "group": "Bias",
+    "height": 0.6
+  },
+  {
+    "ref": "R8201",
+    "value": "90k9 0.1%",
+    "fp": "Resistor_SMD:R_0603_1608Metric",
+    "pins": [
+      "V10_AUX",
+      "AUX_FB"
+    ],
+    "names": [
+      "1",
+      "2"
+    ],
+    "function": "Feedback upper leg",
+    "group": "Bias",
+    "height": 0.6
+  },
+  {
+    "ref": "R8202",
+    "value": "12k 0.1%",
+    "fp": "Resistor_SMD:R_0603_1608Metric",
+    "pins": [
+      "AUX_FB",
+      "PGND"
+    ],
+    "names": [
+      "1",
+      "2"
+    ],
+    "function": "Feedback lower leg",
+    "group": "Bias",
+    "height": 0.6
+  },
+  {
+    "ref": "C8202",
+    "value": "220p 50V C0G",
+    "fp": "Capacitor_SMD:C_0603_1608Metric",
+    "pins": [
+      "V10_AUX",
+      "AUX_FB"
+    ],
+    "names": [
+      "1",
+      "2"
+    ],
+    "function": "Feedforward zero",
+    "group": "Bias",
+    "height": 0.9
+  },
+  {
+    "ref": "U8200",
+    "value": "TPS3700DDCR",
+    "fp": "Package_TO_SOT_SMD:SOT-23-6",
+    "pins": [
+      "BIAS_OK",
+      "PGND",
+      "AUX_UV",
+      "AUX_OV",
+      "V3V3",
+      "BIAS_OK"
+    ],
+    "names": [
+      "OUTA",
+      "GND",
+      "INA+",
+      "INB-",
+      "VDD",
+      "OUTB"
+    ],
+    "function": "Bias window",
+    "group": "BiasProof",
+    "height": 1.1,
+    "types": [
+      "open_collector",
+      "power_in",
+      "input",
+      "input",
+      "power_in",
+      "open_collector"
+    ]
+  },
+  {
+    "ref": "C8203",
+    "value": "100n 16V X7R",
+    "fp": "Capacitor_SMD:C_0603_1608Metric",
+    "pins": [
+      "V3V3",
+      "PGND"
+    ],
+    "names": [
+      "1",
+      "2"
+    ],
+    "function": "Monitor bypass",
+    "group": "BiasProof",
+    "height": 0.9
+  },
+  {
+    "ref": "R8203",
+    "value": "249k 0.1%",
+    "fp": "Resistor_SMD:R_0603_1608Metric",
+    "pins": [
+      "V10_AUX",
+      "AUX_UV"
+    ],
+    "names": [
+      "1",
+      "2"
+    ],
+    "function": "Window upper",
+    "group": "BiasProof",
+    "height": 0.6
+  },
+  {
+    "ref": "R8204",
+    "value": "442R 0.1%",
+    "fp": "Resistor_SMD:R_0603_1608Metric",
+    "pins": [
+      "AUX_UV",
+      "AUX_OV"
+    ],
+    "names": [
+      "1",
+      "2"
+    ],
+    "function": "Window span",
+    "group": "BiasProof",
+    "height": 0.6
+  },
+  {
+    "ref": "R8205",
+    "value": "9k53 0.1%",
+    "fp": "Resistor_SMD:R_0603_1608Metric",
+    "pins": [
+      "AUX_OV",
+      "PGND"
+    ],
+    "names": [
+      "1",
+      "2"
+    ],
+    "function": "Window lower",
+    "group": "BiasProof",
+    "height": 0.6
+  },
+  {
+    "ref": "R8206",
+    "value": "4k7",
+    "fp": "Resistor_SMD:R_0603_1608Metric",
+    "pins": [
+      "V3V3",
+      "BIAS_OK"
+    ],
+    "names": [
+      "1",
+      "2"
+    ],
+    "function": "Wired window pullup",
+    "group": "BiasProof",
+    "height": 0.6
+  },
+  {
+    "ref": "U8210",
+    "value": "INA241A2IDDFR",
+    "fp": "Package_TO_SOT_SMD:Texas_DDF0008A_SOT-8_1.6x2.9mm_P0.65mm",
+    "pins": [
+      "TRIP_N",
+      "PGND",
+      "PGND",
+      "PGND",
+      "TRIP_I",
+      "V3V3",
+      "PGND",
+      "TRIP_P"
+    ],
+    "names": [
+      "IN-",
+      "GND",
+      "REF2",
+      "NC_GND",
+      "OUT",
+      "VS",
+      "REF1",
+      "IN+"
+    ],
+    "function": "Secondary 20 V/V",
+    "group": "InputTrip",
+    "height": 1.1,
+    "types": [
+      "input",
+      "power_in",
+      "input",
+      "passive",
+      "output",
+      "power_in",
+      "input",
+      "input"
+    ]
+  },
+  {
+    "ref": "C8210",
+    "value": "100n 16V X7R",
+    "fp": "Capacitor_SMD:C_0603_1608Metric",
+    "pins": [
+      "V3V3",
+      "PGND"
+    ],
+    "names": [
+      "1",
+      "2"
+    ],
+    "function": "Current sense bypass",
+    "group": "InputTrip",
+    "height": 0.9
+  },
+  {
+    "ref": "R8210",
+    "value": "1R 0.1%",
+    "fp": "Resistor_SMD:R_0603_1608Metric",
+    "pins": [
+      "LV_FAST",
+      "TRIP_P"
+    ],
+    "names": [
+      "1",
+      "2"
+    ],
+    "function": "Independent R501.1 tap",
+    "group": "InputTrip",
+    "height": 0.6
+  },
+  {
+    "ref": "R8211",
+    "value": "1R 0.1%",
+    "fp": "Resistor_SMD:R_0603_1608Metric",
+    "pins": [
+      "L_IN",
+      "TRIP_N"
+    ],
+    "names": [
+      "1",
+      "2"
+    ],
+    "function": "Independent R501.4 tap",
+    "group": "InputTrip",
+    "height": 0.6
+  },
+  {
+    "ref": "C8211",
+    "value": "1n 100V C0G",
+    "fp": "Capacitor_SMD:C_0603_1608Metric",
+    "pins": [
+      "TRIP_P",
+      "TRIP_N"
+    ],
+    "names": [
+      "1",
+      "2"
+    ],
+    "function": "Differential HF filter",
+    "group": "InputTrip",
+    "height": 0.9
+  },
+  {
+    "ref": "U8211",
+    "value": "TLV9032DGKR",
+    "fp": "WireHands:DGK0008",
+    "pins": [
+      "FAST_TRIP",
+      "TRIP_REF",
+      "TRIP_I",
+      "PGND",
+      "BAT_SCALE",
+      "TRIP_REF",
+      "FOLD_HIGH",
+      "V3V3"
+    ],
+    "names": [
+      "1OUT",
+      "1IN-",
+      "1IN+",
+      "GND",
+      "2IN+",
+      "2IN-",
+      "2OUT",
+      "VCC"
+    ],
+    "function": "Overcurrent and fold",
+    "group": "InputTrip",
+    "height": 1.1,
+    "types": [
+      "output",
+      "input",
+      "input",
+      "power_in",
+      "input",
+      "input",
+      "output",
+      "power_in"
+    ]
+  },
+  {
+    "ref": "C8212",
+    "value": "100n 16V X7R",
+    "fp": "Capacitor_SMD:C_0603_1608Metric",
+    "pins": [
+      "V3V3",
+      "PGND"
+    ],
+    "names": [
+      "1",
+      "2"
+    ],
+    "function": "Comparator bypass",
+    "group": "InputTrip",
+    "height": 0.9
+  },
+  {
+    "ref": "R8212",
+    "value": "11k 0.1%",
+    "fp": "Resistor_SMD:R_0603_1608Metric",
+    "pins": [
+      "V3V3",
+      "TRIP_REF"
+    ],
+    "names": [
+      "1",
+      "2"
+    ],
+    "function": "Threshold upper",
+    "group": "InputTrip",
+    "height": 0.6
+  },
+  {
+    "ref": "R8213",
+    "value": "10k 0.1%",
+    "fp": "Resistor_SMD:R_0603_1608Metric",
+    "pins": [
+      "TRIP_REF",
+      "PGND"
+    ],
+    "names": [
+      "1",
+      "2"
+    ],
+    "function": "Threshold lower",
+    "group": "InputTrip",
+    "height": 0.6
+  },
+  {
+    "ref": "C8213",
+    "value": "1n 50V C0G",
+    "fp": "Capacitor_SMD:C_0603_1608Metric",
+    "pins": [
+      "TRIP_REF",
+      "PGND"
+    ],
+    "names": [
+      "1",
+      "2"
+    ],
+    "function": "Threshold bypass",
+    "group": "InputTrip",
+    "height": 0.9
+  },
+  {
+    "ref": "R8215",
+    "value": "130k 0.1%",
+    "fp": "Resistor_SMD:R_0603_1608Metric",
+    "pins": [
+      "BOOST_IN",
+      "BAT_SCALE"
+    ],
+    "names": [
+      "1",
+      "2"
+    ],
+    "function": "Loaded source sample",
+    "group": "InputTrip",
+    "height": 0.6
+  },
+  {
+    "ref": "R8216",
+    "value": "10k 0.1%",
+    "fp": "Resistor_SMD:R_0603_1608Metric",
+    "pins": [
+      "BAT_SCALE",
+      "PGND"
+    ],
+    "names": [
+      "1",
+      "2"
+    ],
+    "function": "Sample divider",
+    "group": "InputTrip",
+    "height": 0.6
+  },
+  {
+    "ref": "R8217",
+    "value": "1M 1%",
+    "fp": "Resistor_SMD:R_0603_1608Metric",
+    "pins": [
+      "FOLD_HIGH",
+      "BAT_SCALE"
+    ],
+    "names": [
+      "1",
+      "2"
+    ],
+    "function": "Fold hysteresis",
+    "group": "InputTrip",
+    "height": 0.6
+  },
+  {
+    "ref": "U8220",
+    "value": "REF35250QDBVR",
+    "fp": "Package_TO_SOT_SMD:SOT-23-6",
+    "pins": [
+      "AGND",
+      "AGND",
+      "V3V3",
+      "V3V3",
+      null,
+      "CMD_REF"
+    ],
+    "names": [
+      "GND",
+      "GND",
+      "EN",
+      "VIN",
+      "NR",
+      "VREF"
+    ],
+    "function": "2.5 V command reference",
+    "group": "Command",
+    "height": 1.45,
+    "types": [
+      "power_in",
+      "power_in",
+      "input",
+      "power_in",
+      "output",
+      "output"
+    ]
+  },
+  {
+    "ref": "C8220",
+    "value": "220n 16V X7R",
+    "fp": "Capacitor_SMD:C_0603_1608Metric",
+    "pins": [
+      "V3V3",
+      "AGND"
+    ],
+    "names": [
+      "1",
+      "2"
+    ],
+    "function": "Reference bypass",
+    "group": "Command",
+    "height": 0.9
+  },
+  {
+    "ref": "C8221",
+    "value": "1u 16V X7R",
+    "fp": "Capacitor_SMD:C_0603_1608Metric",
+    "pins": [
+      "CMD_REF",
+      "AGND"
+    ],
+    "names": [
+      "1",
+      "2"
+    ],
+    "function": "Reference reservoir",
+    "group": "Command",
+    "height": 0.9
+  },
+  {
+    "ref": "TP8200",
+    "value": "CMD_PWM",
+    "fp": "WireHands:SolderWirePad_1x01_SMD_1x2mm",
+    "pins": [
+      "CMD_PWM"
+    ],
+    "names": [
+      "1"
+    ],
+    "function": "Duty input 3.3 V",
+    "group": "Command",
+    "height": 0
+  },
+  {
+    "ref": "R8220",
+    "value": "10k",
+    "fp": "Resistor_SMD:R_0603_1608Metric",
+    "pins": [
+      "CMD_PWM",
+      "AGND"
+    ],
+    "names": [
+      "1",
+      "2"
+    ],
+    "function": "Open input demands zero",
+    "group": "Command",
+    "height": 0.6
+  },
+  {
+    "ref": "U8221",
+    "value": "SN74LVC1G3157DCKR",
+    "fp": "Package_TO_SOT_SMD:SOT-363_SC-70-6",
+    "pins": [
+      "CMD_REF",
+      "AGND",
+      "AGND",
+      "CMD_CHOP",
+      "V3V3",
+      "CMD_PWM"
+    ],
+    "names": [
+      "B2",
+      "GND",
+      "B1",
+      "A",
+      "VCC",
+      "S"
+    ],
+    "function": "Duty modulator",
+    "group": "Command",
+    "height": 1.1,
+    "types": [
+      "bidirectional",
+      "power_in",
+      "bidirectional",
+      "bidirectional",
+      "power_in",
+      "input"
+    ]
+  },
+  {
+    "ref": "C8222",
+    "value": "100n 16V X7R",
+    "fp": "Capacitor_SMD:C_0603_1608Metric",
+    "pins": [
+      "V3V3",
+      "AGND"
+    ],
+    "names": [
+      "1",
+      "2"
+    ],
+    "function": "Modulator bypass",
+    "group": "Command",
+    "height": 0.9
+  },
+  {
+    "ref": "R8221",
+    "value": "3k92 0.1%",
+    "fp": "Resistor_SMD:R_0603_1608Metric",
+    "pins": [
+      "CMD_CHOP",
+      "CMD_F"
+    ],
+    "names": [
+      "1",
+      "2"
+    ],
+    "function": "Fixed command ceiling",
+    "group": "Command",
+    "height": 0.6
+  },
+  {
+    "ref": "R8222",
+    "value": "24k 0.1%",
+    "fp": "Resistor_SMD:R_0603_1608Metric",
+    "pins": [
+      "CMD_F",
+      "AGND"
+    ],
+    "names": [
+      "1",
+      "2"
+    ],
+    "function": "Fixed attenuation",
+    "group": "Command",
+    "height": 0.6
+  },
+  {
+    "ref": "C8223",
+    "value": "470n 16V X7R",
+    "fp": "Capacitor_SMD:C_0603_1608Metric",
+    "pins": [
+      "CMD_F",
+      "AGND"
+    ],
+    "names": [
+      "1",
+      "2"
+    ],
+    "function": "Duty integration",
+    "group": "Command",
+    "height": 0.9
+  },
+  {
+    "ref": "R8223",
+    "value": "8k20 0.1%",
+    "fp": "Resistor_SMD:R_0603_1608Metric",
+    "pins": [
+      "CMD_F",
+      "FOLD_D"
+    ],
+    "names": [
+      "1",
+      "2"
+    ],
+    "function": "High input attenuation",
+    "group": "Command",
+    "height": 0.6
+  },
+  {
+    "ref": "Q8220",
+    "value": "DMG1012UW-7",
+    "fp": "Package_TO_SOT_SMD:SOT-323_SC-70",
+    "pins": [
+      "FOLD_HIGH",
+      "AGND",
+      "FOLD_D"
+    ],
+    "names": [
+      "G",
+      "S",
+      "D"
+    ],
+    "function": "High input reduction",
+    "group": "Command",
+    "height": 1.1,
+    "types": [
+      "input",
+      "passive",
+      "passive"
+    ]
+  },
+  {
+    "ref": "U618",
+    "value": "TLV9001IDBVR",
+    "fp": "Package_TO_SOT_SMD:SOT-23-5",
+    "pins": [
+      "CMD_DRV",
+      "AGND",
+      "CMD_F",
+      "CMD_DRV",
+      "V3V3"
+    ],
+    "names": [
+      "OUT",
+      "V-",
+      "IN+",
+      "IN-",
+      "V+"
+    ],
+    "function": "Current buffer",
+    "group": "Command",
+    "height": 1.45,
+    "types": [
+      "output",
+      "power_in",
+      "input",
+      "input",
+      "power_in"
+    ]
+  },
+  {
+    "ref": "C8224",
+    "value": "100n 16V X7R",
+    "fp": "Capacitor_SMD:C_0603_1608Metric",
+    "pins": [
+      "V3V3",
+      "AGND"
+    ],
+    "names": [
+      "1",
+      "2"
+    ],
+    "function": "Buffer bypass",
+    "group": "Command",
+    "height": 0.9
+  },
+  {
+    "ref": "U619",
+    "value": "SN74LVC1G3157DCKR",
+    "fp": "Package_TO_SOT_SMD:SOT-363_SC-70-6",
+    "pins": [
+      "CMD_DRV",
+      "AGND",
+      "AGND",
+      "CMD_BUF",
+      "V3V3",
+      "EN_PWM"
+    ],
+    "names": [
+      "B2",
+      "GND",
+      "B1",
+      "A",
+      "VCC",
+      "S"
+    ],
+    "function": "Disable discharge",
+    "group": "Command",
+    "height": 1.1,
+    "types": [
+      "bidirectional",
+      "power_in",
+      "bidirectional",
+      "bidirectional",
+      "power_in",
+      "input"
+    ]
+  },
+  {
+    "ref": "C8225",
+    "value": "100n 16V X7R",
+    "fp": "Capacitor_SMD:C_0603_1608Metric",
+    "pins": [
+      "V3V3",
+      "AGND"
+    ],
+    "names": [
+      "1",
+      "2"
+    ],
+    "function": "Discharge bypass",
+    "group": "Command",
+    "height": 0.9
+  },
+  {
+    "ref": "R609",
+    "value": "100R 0.1%",
+    "fp": "Resistor_SMD:R_0603_1608Metric",
+    "pins": [
+      "CMD_BUF",
+      "CMD_A"
+    ],
+    "names": [
+      "1",
+      "2"
+    ],
+    "function": "Output isolation",
+    "group": "Command",
+    "height": 0.6
+  },
+  {
+    "ref": "R8224",
+    "value": "100k",
+    "fp": "Resistor_SMD:R_0603_1608Metric",
+    "pins": [
+      "IOUT1",
+      "IOUT_PROBE"
+    ],
+    "names": [
+      "1",
+      "2"
+    ],
+    "function": "High impedance readout",
+    "group": "Command",
+    "height": 0.6
+  },
+  {
+    "ref": "TP8201",
+    "value": "IOUT_PROBE",
+    "fp": "WireHands:SolderWirePad_1x01_SMD_1x2mm",
+    "pins": [
+      "IOUT_PROBE"
+    ],
+    "names": [
+      "1"
+    ],
+    "function": "Isolated-tip meter only",
+    "group": "Command",
+    "height": 0
+  }
+]

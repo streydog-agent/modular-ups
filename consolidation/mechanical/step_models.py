@@ -27,7 +27,7 @@ def local(body,p):
     return shape
 
 
-def export():
+def export(board=board, solids=solids, model_name=model_name, local=local, out=out):
     import FreeCADGui as Gui
     Gui.showMainWindow()
     import ImportGui
@@ -53,7 +53,7 @@ def export():
             # The STEP writer can omit the root transform of a single object.
             piece.Shape=Part.Compound([s]) if len(collection)==1 else s
             color='242f40' if ref[0] in 'UQRD' else '148995' if ref in ('C502','C503') else 'ca944e'
-            if 'lead' in label or 'wing' in label or 'exposed' in label:color='bebec1'
+            if 'rear terminals' in label or 'lead' in label or 'wing' in label or 'exposed' in label:color='bebec1'
             if 'pin one' in label:color='efe4ad'
             piece.ViewObject.ShapeColor=tuple(int(color[i:i+2],16)/255 for i in (0,2,4))
             items.append(piece)

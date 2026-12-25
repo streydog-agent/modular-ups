@@ -43,19 +43,19 @@ for ref,p in parts.items():
             before[1]='AGND' # UVLO thresholds refer to local AGND per Table 7.1
         assert before==p['pins'],(ref,before,p)
 ports=[
-('V10_AUX','M08 regulated bias','10.5 V ±5%, qualify current and undershoot'),
-('PGND','M08 bias return','Direct partner of J570, no shared fast switch current'),
-('UVLO_D','M11 external startup guard U507','Active high 3.3 V only with bias, cutoff and fault proof'),
-('EN_PWM','M06 U617 and JP602','Active high 3.3 V switching permit, default low'),
-('NFAULT_D','M11 U508 logic side','Raw 5 V only. High impedance 5 V tolerant input with power-off isolation'),
-('SYNCIN','M18 R1801 / U1802','Local 100 kHz 250 ns pulse, never connect the rail raw'),
-('CMD_A','M06 R609 and U619','Analog ISETA. R610 and C601 at receiver. Force low on fault'),
-('AGND','M06 measurement reference','Kelvin reference only. Remove duplicate M03 NT301 tie'),
-('IOUT1','M11 U509 ADC buffer boundary','High impedance, clamp off board, no unpowered injection'),
+('V10_AUX','Control J670, U8103 / U8200','10.5 V ±5%, qualify current and undershoot'),
+('PGND','Control J671, PGND','Direct partner of J570, no shared fast switch current'),
+('UVLO_D','Control J672, U612.5','Active high 3.3 V only with bias, cutoff and fault proof'),
+('EN_PWM','Control J673, JP602 DNP','Active high 3.3 V switching permit, default low'),
+('NFAULT_D','Control J674, U1807.3','Raw 5 V only. High impedance 5 V tolerant input with power-off isolation'),
+('SYNCIN','Control J675, R1801','Local 100 kHz 250 ns pulse, never connect the rail raw'),
+('CMD_A','Control J676, R609','Analog ISETA. R610 and C601 at receiver. Force low on fault'),
+('AGND','Control J677, analog return','Kelvin reference only. Remove duplicate M03 NT301 tie'),
+('IOUT1','Control J678, R8224 / TP8201','High impedance, clamp off board, no unpowered injection'),
 ('CSA1','Control J567, R501.3','Inductor side Kelvin pair with J580'),
 ('CSB1','Control J566, R501.2','LV_FAST side Kelvin pair with J579'),
-('SYNCOUT','M18 U1807','Proof return. 5 V tolerant, preserve R521 signature'),
-('FAST_TRIP','Control TP1309, M05 U502 and U504','Active high drives Q570 open drain to pull NFAULT_D low. U634 input only')]
+('SYNCOUT','Control J681, U1807.1','Proof return. 5 V tolerant, preserve R521 signature'),
+('FAST_TRIP','Control J682, U8211.1 / U634.1','Active high drives Q570 open drain to pull NFAULT_D low. Prove propagation and sensor faults')]
 rows=[]
 for i,(net,mate,action) in enumerate(ports,570):
     ref=f'J{i}';assert parts[ref]['pins']==[net]

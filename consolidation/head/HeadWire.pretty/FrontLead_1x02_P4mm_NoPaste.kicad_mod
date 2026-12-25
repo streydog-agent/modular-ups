@@ -1,0 +1,8 @@
+(footprint "FrontLead_1x02_P4mm_NoPaste" (version 20241229) (generator "pcbnew") (layer "F.Cu")
+(descr "Hand solder only, front wire lands. Mechanical restraint required.") (attr smd)
+(property "Reference" "REF**" (at 0 -2.5) (layer "F.SilkS") (effects(font(size 0.8 0.8)(thickness 0.13))))
+(property "Value" "FrontLead_1x02_P4mm_NoPaste" (at 0 2.5) (layer "F.Fab") (effects(font(size 1 1)(thickness 0.15))))
+(fp_rect(start -1.1 -1.8)(end 5.1 1.8)(stroke(width 0.05)(type default))(fill none)(layer "F.CrtYd"))
+(fp_rect(start -0.8 -1.5)(end 4.8 1.5)(stroke(width 0.1)(type default))(fill none)(layer "F.Fab"))
+(pad "1" smd rect(at 0 0)(size 1.6 3)(layers "F.Cu" "F.Mask"))
+(pad "2" smd roundrect(at 4 0)(size 1.6 3)(layers "F.Cu" "F.Mask")(roundrect_rratio 0.15)))

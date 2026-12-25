@@ -24,7 +24,7 @@ def write(spec,uid):
     def box(x,y,w,h):
         line(x,y,x+w,y,.48);line(x,y,x,y+h);line(x+w,y,x+w,y+h);line(x,y+h,x+w,y+h)
     def symbol(ref):
-        p=ref[0]
+        p='R' if ref=='JP602' else ref[0]
         is_chip=p in 'UQ' or len(pins[ref])>2
         is_tp=p=='T'
         name='Unit_'+ref
@@ -47,6 +47,9 @@ def write(spec,uid):
                 length=3.81
                 outline='(polyline (pts (xy -1.27 1.6)(xy -1.27 -1.6))(stroke(width .32)(type default))(fill(type none)))'
                 outline+='(polyline (pts (xy -1.27 0)(xy 1.27 1.6)(xy 1.27 -1.6)(xy -1.27 0))(stroke(width .24)(type default))(fill(type outline)))'
+            elif p=='L':
+                length=2.54
+                outline=''.join(f'(arc (start {x} 0)(mid {x+.635} .635)(end {x+1.27} 0)(stroke(width .254)(type default))(fill(type none)))' for x in (-2.54,-1.27,0,1.27))
             elif p=='R':
                 outline='(rectangle (start -2.54 1.016)(end 2.54 -1.016)(stroke (width .254)(type default))(fill (type none)))'
             else:
@@ -71,8 +74,8 @@ def write(spec,uid):
         used.add(ref)
         x=round(round(x/1.27)*1.27,3);y=round(round(y/1.27)*1.27,3)
         name,h,loc=symbol(ref)
-        tp=ref.startswith(('TP','J'))
-        body=f'(symbol (lib_id "{lib}:{name}")(at {x} {y} 0) (unit 1)(exclude_from_sim no)(in_bom '+('no' if tp else 'yes')+f')(on_board yes)(dnp no)(uuid "{uid(ref)}")\n'
+        tp=ref.startswith(('TP','J')) and ref!='JP602'
+        body=f'(symbol (lib_id "{lib}:{name}")(at {x} {y} 0) (unit 1)(exclude_from_sim no)(in_bom '+('no' if tp else 'yes')+f')(on_board yes)(dnp {"yes" if ref=="JP602" else "no"})(uuid "{uid(ref)}")\n'
         body+=prop('Reference',ref,x,y-h-1.78,size=1.40)
         body+=prop('Value',values[ref],x,y+h+1.78,hide=tp,size=1.22)
         body+=prop('Footprint',footprint(ref),x,y,True)
@@ -92,14 +95,14 @@ def write(spec,uid):
         body+=f'(instances (project "{project}" (path "/{sheet}" (reference "{ref}")(unit 1)))))'
         instances.append(body)
 
-    note(23,21,'MODULAR UPS     /     CONTROL A      •      10 A BATTERY INPUT      /      M05  +  M12  +  M13  +  M18',3.45)
-    note(637,21,'PCB REVIEW ONLY    /    NO POWER',3.1)
-    line(23,28,814,28,.6)
+    note(23,21,'MODULAR UPS     /     CONTROL B      •      10 A BATTERY INPUT      /      INPUT  +  BIAS  +  PROTECTION  +  TIMING',3.45)
+    note(980,21,'PCB REVIEW ONLY    /    NO POWER',3.1)
+    line(23,28,1162,28,.6)
     panels=[
             ('01    /    M05   •   Back-to-back disconnect','An external gate driver is required. Verify turn-off latency and loss of bias.'),
             ('02    /    M05   •   Freewheel and Kelvin shunt','R501 pads 1 and 4 carry force current. CSB1 and CSA1 use pads 2 and 3.'),
             ('03    /    M18   •   Isolated clock through line','Clock power and return remain isolated from the local power ground.'),
-            ('04    /    M18   •   Clock receiver','Route CLK_RX to the timing engine. CLK_OK and CLK_BAD require external proof.'),
+            ('04    /    M18   •   Clock receiver','CLK_RX feeds U1802. Check edge quality and delay at the last station.'),
             ('05    /    M12   •   Kelvin current measurement','R502 is external. Trim C530 to measured L/R. BR_I = 0.25 V + 0.20 V/A.'),
             ('06    /    M12   •   Reference and bias buffer','2.50 V reference. The buffer drives both shunt reference pins and the RMS input.'),
             ('07    /    M12   •   Peak and reverse paths','Nominal static pickup at +7.08 A and -0.75 A. Verify delay and overshoot.'),
@@ -111,7 +114,15 @@ def write(spec,uid):
             ('13    /    M13   •   Request sample and hold','U631 resamples on every rising PWM_REQ. Independent inhibition is required.'),
             ('14    /    M13   •   Readiness, loss and clear gates','CK_LOST uses CLK_BAD and the held request. Check rail and clock fault timing.'),
             ('15    /    M13   •   Qualified clear input','Only a proved dead-state pulse from U630 may clear. U630 is external.'),
-            ('16    /    M13   •   Direct trip merge','M06 must capture FAST_PLUS and independently inhibit PWM. Faults can be brief.'),
+            ('16    /    M13   •   Direct trip merge','FAST_PLUS inhibits U507 via U1805. Measure propagation of the shortest fault.'),
+            ('17    /    M08   •   Dedicated gate bias','V5 must be valid before arming. Rate startup inrush and load steps separately.'),
+            ('18    /    M08   •   Bias window','The two open drains share BIAS_OK. Qualify actual hysteresis and delays.'),
+            ('19    /    M05   •   Independent sense','R501 force taps serve the fast trip path. The Kelvin pair goes to Power.'),
+            ('20    /    M05   •   Fault trip and command fold','FAST_TRIP is a fault ceiling. A separate average input limit is required.'),
+            ('21    /    M06   •   Command reference','TP8200 requires a bounded external duty request. Return via AGND.'),
+            ('22    /    M06   •   Filter and foldback','FOLD_HIGH reduces command gain through Q8220. Check the source envelope.'),
+            ('23    /    M06   •   Buffer and permit','U619 selects ground without EN_PWM. Test unpowered feedthrough.'),
+            ('24    /    M11   •   Analog harness','IOUT1 is a monitor only. Use a high impedance load at TP8201.'),
     ]
     def cell(i):
         cols=4
@@ -154,16 +165,64 @@ def write(spec,uid):
     col=cell(16);col(1,39,0,'U634');col(1,68,15,'C634 R634')
     col(2,29,17,'TP1309 TP1311 TP1312')
 
-    note(23,524,'EXTERNAL CIRCUITS     /     REQUIRED BEFORE ANY ENERGIZED SYSTEM REVIEW',2.5)
-    note(23,535,'M04 input conditioning, C501, power stage, output isolation, R502, primary current trip, U612/U617, clock supervision and supply regulation remain external.',1.95)
-    note(23,547,'The shared source current limit is 10 A average. Preserve the 9 A boost command ceiling and independent voltage, power and thermal derating.',1.95)
-    note(23,559,'No battery connection, live service, fabrication or automatic restart is authorized.',1.95)
+    col=cell(17);col(1,31,0,'U8103');col(1,51,13,'L8200 D8200 C8200 C8201')
+    col(2,27,17,'R8200 R8201 R8202 C8202')
+    col=cell(18);col(1,32,0,'U8200');col(1,55,14,'C8203 R8206')
+    col(2,28,19,'R8203 R8204 R8205')
+    col=cell(19);col(1,35,0,'U8210');col(1,62,0,'C8210')
+    col(2,28,19,'R8210 R8211 C8211')
+    col=cell(20);col(1,34,0,'U8211');col(1,56,14,'C8212 C8213')
+    col(2,26,14,'R8212 R8213 R8215 R8216 R8217')
+    col=cell(21);col(1,32,0,'U8220');col(1,53,14,'C8220 C8221')
+    col(2,29,17,'TP8200 R8220')
+    col=cell(22);col(1,31,0,'U8221');col(1,54,0,'C8222');col(1,77,0,'Q8220')
+    col(2,25,17,'R8221 R8222 C8223 R8223')
+    col=cell(23);col(1,31,0,'U618');col(1,54,0,'C8224')
+    col(2,31,0,'U619');col(2,54,14,'C8225 R609')
+    col=cell(24);col(1,27,18,'J676 J677 J678');col(2,28,17,'R8224 TP8201')
+    def side(y,h,label,footer):
+        x=823
+        box(x,y,339,h)
+        note(x+5,y+6,label,2.35);line(x,y+12,x+339,y+12)
+        note(x+5,y+h-7,footer,1.45);line(x+4,y+h-14,x+335,y+h-14,.14)
+        def group(i,start,step,refs):
+            for j,r in enumerate(refs.split()):put(r,x+56+113*(i-1),y+start+j*step)
+        return group
+    col=side(36,190,'25    /    M18   •   MachXO2 phase engine, clock source and local bypass',
+             'Review image only. Lock the station identity at commissioning. Check all 16 positions against the isolated head reference.')
+    col(1,69,0,'U1802');col(1,137,0,'X1801');col(1,158,0,'C8308')
+    col(2,25,13,'C1804 C8301 C8302 C8303 C8304 C8305 C8306 C8307 C1805 R1801 R1805')
+    col(3,28,16,'TP8310 TP8311 TP8312 TP8313 R8300 R8301 R8302 R8303 R8304')
+    col=side(232,122,'26    /    M18   •   Power-on reset, pulse watchdog and returned clock',
+             'U1803 tests edges independently. U1807 buffers the Power feedback. CLK_OK requires watchdog, phase proof and UVLO_D.')
+    col(1,34,0,'U1806');col(1,62,0,'C8309')
+    col(2,34,0,'U1803');col(2,58,16,'C1808 R1804 C1807')
+    col(3,34,0,'U1807');col(3,58,16,'C1806 R8305')
+    col=side(360,120,'27    /    M06   •   Loss logic and asynchronous interlock',
+             'FAST_PLUS can clear the pre-arm latch without a firmware action. External rail, cutoff, enrollment and dead-state checks are required.')
+    col(1,32,0,'U1805');col(1,58,16,'C1809 R1806 R8311')
+    col(2,41,0,'U507');col(2,70,13,'C8310 R8306 R8310')
+    col(3,30,18,'TP8314 R706')
+    col=side(486,135,'28    /    M06   •   Cold arm, PWM latch and open commissioning link',
+             'Auxiliary arm precedes run arm. JP602 stays unpopulated. EN_PWM has a hardware pulldown on each PCB.')
+    col(1,40,0,'U612');col(1,72,14,'C8311 TP8315 R8307 TP8316')
+    col(2,40,0,'U617');col(2,72,14,'C8312 R704 R8308')
+    col(3,36,24,'JP602 R8309')
+    col=side(627,117,'29    /    M11   •   Power harness and status',
+             'Each J67x or J68x terminates at the corresponding Power land 100 numbers lower. Keep CSA1 and CSB1 separate at J567 and J566.')
+    col(1,29,17,'J670 J671 J672 J673')
+    col(2,29,17,'J675 J681')
+    col(3,29,17,'J674 J682')
+    note(23,762,'CONTROL B     /     REVIEW HOLD     •     JP602 OPEN',2.6)
+    note(23,774,'External V5 and V3V3, input conditioning, reversible isolation, branch switching and verified dead-state logic are required. V10_AUX serves U501 only.',1.95)
+    note(23,786,'Limit total battery input to 10 A average including auxiliaries. Apply voltage, power, current and temperature derating before issuing a command.',1.95)
+    note(23,798,'No fabrication, battery connection, live service or automatic restart is authorized.',1.95)
     assert used==set(pins),set(pins)-used
     def library(prefix):
         return '\n'.join(f'(symbol "{prefix}{key}"\n{body})' for key,body in symbols.items())
     Path(project+'.kicad_sym').write_text('(kicad_symbol_lib (version 20241209)(generator "kicad_symbol_editor")\n'+library('')+')\n')
-    doc=f'''(kicad_sch (version 20250114) (generator "eeschema") (uuid "{sheet}") (paper "A1")
-(title_block (title "Control   /   Input, protection and isolated clock") (rev "A") (company "Modular UPS     /     L3.2") (comment 1 "REVIEW ONLY    /    NO POWER"))
+    doc=f'''(kicad_sch (version 20250114) (generator "eeschema") (uuid "{sheet}") (paper "A0")
+(title_block (title "Control   /   Input, protection and isolated clock") (rev "B") (company "Modular UPS     /     L3.2") (comment 1 "REVIEW ONLY    /    NO POWER"))
 (lib_symbols
 {library(lib+":")})
 '''

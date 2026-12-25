@@ -1,6 +1,6 @@
 """Nominal two-laminate source study. Run via run.sh. Coordinates in mm."""
 from pathlib import Path
-import csv, json, os, sys, math
+import csv, json, os, sys, math, subprocess
 from collections import defaultdict
 from screen import check, rows
 
@@ -9,7 +9,7 @@ os.chdir(D)
 sys.path.insert(0,str(D.parents[1]/'l32/mechanical/source'))
 from base import App,Part,V,palette
 import FreeCADGui as Gui,layout,dock,MeshPart
-import driver, links, sense, tabs
+import driver, links, sense, tabs, backface, loom
 
 Gui.showMainWindow()
 App.ParamGet('User parameter:BaseApp/Preferences/Document').SetInt('CountBackupFiles',0)
@@ -42,7 +42,11 @@ def body(loc,u,v,t,w,d,h):
     a=loc(u,v,t);b=loc(u+w,v+d,t+h)
     return Part.makeBox(*(abs(i-j) for i,j in zip(a,b)),V(*[min(i,j) for i,j in zip(a,b)]))
 
+# Cache exact OCC bounds of installed shapes through clearance and trial passes.
+# Only registered pieces are cached. Temporary transforms can reuse Python ids.
+piece_bounds={}
 def bb(s):
+    if id(s) in piece_bounds:return piece_bounds[id(s)]
     a=s.optimalBoundingBox(False,False)
     return [a.XMin,a.YMin,a.ZMin,a.XMax,a.YMax,a.ZMax]
 
@@ -128,9 +132,13 @@ def laminate(name):
         if drill>0:holes.append(Part.makeCylinder(drill*.5,2,loc(u,v,-1.8),n))
     if holes:board=board.cut(Part.Compound(holes))
     add(name,'Laminate','pcb',board,'laminate')
+    placements=backface.load() if name=='Control' else {}
     for p in b['parts']:
         ref=p['ref'];x,y,w,d=p['box']
         if ref in ('C502','C503','Q502','Q503','D503','D504'):continue
+        if name=='Control' and p['face']=='B.Cu':
+            backface.populate(p,b,placements,add)
+            continue
         if ref.startswith(('J','H','TP')): continue
         if name=='Power' and ref in driver_parts:
             if ref=='U501':driver.package(b,p,loc,add,body)
@@ -173,7 +181,10 @@ def laminate(name):
 
 def collision():
     # Exact common volume after conservative box culling. Excludes old-old pairs.
+    piece_bounds.update({id(s):bb(s) for g,n,c,s,k in pieces})
     boxes=[bb(s) for g,n,c,s,k in pieces]
+    land_bounds={i:[(t,bb(t)) for t in s.Solids]
+                 for i,(_,_,_,s,k) in enumerate(pieces) if k=='lands'}
     hits=[]
     trials=0
     for i,(g,n,c,s,kind) in enumerate(pieces):
@@ -183,9 +194,8 @@ def collision():
             trials+=1
             # For compound terminal lands, evaluate only individual pads overlapping the item.
             if k2=='lands' or kind=='lands':
-                moving,other=(q,s) if k2=='lands' else (s,q)
-                others=bb(other)
-                vol=sum(t.common(other).Volume for t in moving.Solids if overlap(bb(t),others))
+                index,other,others=(j,s,boxes[i]) if k2=='lands' else (i,q,boxes[j])
+                vol=sum(t.common(other).Volume for t,b in land_bounds[index] if overlap(b,others))
             else:vol=s.common(q).Volume
             if vol>.00001:hits.append([g,n,h,m,round(vol,6)])
     rows('Interference.csv','first_group,first,second_group,second,overlap_mm3',hits)
@@ -211,7 +221,8 @@ def pose_table(cards):
         x,y,z,x2,y2,z2=bb(pieces[i][3])
         assert x>=6-1e-6 and x2<=80+1e-6 and y>=15-1e-6 and y2<=164.5+1e-6 and z>=9-1e-6 and z2<=97+1e-6, pieces[i][:2]
     # Test each installed source against the existing 3-station travel clearances.
-    x0,y0,z0,x1,y1,z1=bb(Part.Compound([s for g,r,c,s,k in pieces]))
+    limits=tuple(zip(*(bb(s) for g,r,c,s,k in pieces)))
+    x0,y0,z0,x1,y1,z1=[min(v) if j<3 else max(v) for j,v in enumerate(limits)]
     assert abs(dock.PITCH-86)<1e-8
     assert x0+21>=9 and x1+21+172<=305 and y0+6>=6 and y1+6<=180 and z0+6>=6 and z1+6<=118.0001
     print('Source bounds',x0,y0,z0,x1,y1,z1,'All new solids inside shell',flush=True)
@@ -249,30 +260,40 @@ def export():
     geom=Part.Compound([o[3] for o in pieces])
     geom.exportStep(str(D/'Source.step'))
     App.closeDocument(doc.Name)
-    doc=App.openDocument(dest);doc.recompute()
-    assert len([o for o in doc.Objects if o.TypeId=='Part::Feature'])==len(pieces)
-    assert all('Invalid' not in o.State for o in doc.Objects)
-    App.closeDocument(doc.Name)
-    final=Part.read(str(D/'Source.step'))
-    assert len(final.Solids)==len(geom.Solids)
-    assert abs(final.Volume-geom.Volume)<1e-5*geom.Volume
-    print('Reload passed',len(final.Solids),'solids,',round(geom.Volume,5),'mm3',flush=True)
-    return len(final.Solids),round(geom.Volume,5)
+    n=len(geom.Solids)
+    volume=geom.Volume
+    subprocess.run([sys.executable,'-B','reload_model.py','Source',str(len(pieces)),str(n),str(volume)],
+                   check=True)
+    print('Reload passed',n,'solids,',round(volume,5),'mm3',flush=True)
+    return n,round(volume,5)
 
-def detail():
-    """Expose the underside and sense controller without obscuring other groups."""
-    doc=App.newDocument('Power')
-    doc.Label='M05 + M11   /   Power board seen from B.Cu   /   HOLD'
+def detail(name):
+    """Open each electronics detail in a useful orientation."""
+    doc=App.newDocument(name)
+    titles={'Power':'M05 + M11   /   Power board seen from B.Cu',
+            'Control':'Auxiliary supply and phase control   /   B.Cu',
+            'Harness':'Thirteen Power to Control connections'}
+    doc.Label=titles[name]+'   /   HOLD'
+    labels={'U501':'LM5170-Q1','M11':'Local control','Links':'Candidate transitions',
+            'M05':'Power train','aux':'Bias and supervision','phase':'Local phase and clock',
+            'Harness':'Signal contacts','Board':'Board and copper','Stakes':'Strain relief',
+            'Signals':'11 signal and bias wires','Kelvin':'Two sense wires','Contacts':'26 joints'}
+    placed=backface.load()
     groups={}
     count=0
     for g,ref,c,s,k in pieces:
-        if g!='Power':continue
-        family=('U501' if ref.startswith('U501') else 'M11' if ref.split()[0] in driver_parts
-                else 'Links' if k in ('link','bond','cover') else 'M05')
+        if g!=name:continue
+        if name=='Power':
+            family=('U501' if ref.startswith('U501') else 'M11' if ref.split()[0] in driver_parts
+                    else 'Links' if k in ('link','bond','cover') else 'M05')
+        elif name=='Control':
+            r=ref.split()[0].split('.')[0]
+            family=placed[r]['origin'] if r in placed else 'Board'
+        else:
+            family={'bond':'Contacts','pair':'Kelvin','signal':'Signals','restraint':'Stakes'}[k]
         if family not in groups:
             groups[family]=doc.addObject('App::Part',family)
-            groups[family].Label=family+'   /   '+{'U501':'LM5170-Q1','M11':'Local control',
-                                  'M05':'Power train','Links':'Candidate transitions'}[family]
+            groups[family].Label=family+('   /   '+labels[family] if family in labels else '')
         piece=doc.addObject('Part::Feature','Member')
         groups[family].addObject(piece)
         piece.Shape=s
@@ -285,22 +306,22 @@ def detail():
     view=Gui.activeDocument().activeView()
     # Offscreen FreeCAD still animates the view. Save after the last frame.
     import time
-    view.viewBottom()
-    for _ in range(120):
-        Gui.updateGui()
-        if view.getViewDirection().z>.99999:break
-        time.sleep(.02)
+    if name=='Harness':
+        view.viewAxonometric()
+    else:
+        sign=1 if name=='Power' else -1
+        if name=='Power':view.viewBottom()
+        else:view.viewTop()
+        for _ in range(120):
+            Gui.updateGui()
+            if sign*view.getViewDirection().z>.99999:break
+            time.sleep(.02)
+        assert sign*view.getViewDirection().z>.9999
     view.fitAll()
-    assert view.getViewDirection().z>.9999
-    dest=str(D/'Power.FCStd')
+    dest=str(D/(name+'.FCStd'))
     doc.saveAs(dest)
     App.closeDocument(doc.Name)
-    doc=App.openDocument(dest)
-    doc.recompute()
-    assert all('Invalid' not in o.State for o in doc.Objects)
-    assert sum(o.TypeId=='Part::Feature' for o in doc.Objects)==count
-    assert Gui.activeDocument().activeView().getViewDirection().z>.9999
-    App.closeDocument(doc.Name)
+    subprocess.run([sys.executable,'-B','reload_model.py',name,str(count)],check=True)
     return count
 
 def build():
@@ -309,23 +330,27 @@ def build():
     cards={name:laminate(name) for name in ('Control','Power')}
     devices()
     links.build(pin,add)
-    sense.build(boards,pin,add)
+    paths=sense.build(boards,pin,add)
     trials,hits=collision()
     pose_table(cards)
     assert not hits,'Interference found. Inspect Interference.csv.'
+    loom.test(paths,pieces,bb)
     from clearance import measure
     measure(pieces)
     from trials import tests
     wires=tests(pieces,exits,bb,overlap)
     solids,volume=export()
-    count=detail()
+    counts={name:detail(name) for name in ('Power','Control','Harness')}
     rows('Audit.csv','quantity,result',[
         ['Card count',2],['New or changed features',len(newparts)],['Features',len(pieces)],
         ['Collision candidates',trials],['Intersections over 1e-5 mm3',len(hits)],
         ['Terminal trials',len(wires)],['Terminal trials with overlap',sum(r[8]>0 for r in wires)],
-        ['Power detail features',count],['Power detail reload','PASS'],
+        *[r for name,n in counts.items() for r in ([name+' detail features',n],[name+' detail reload','PASS'])],
         ['Controller leads',48],['Exposed pad',49],
         ['Kelvin leads',sum(k=='pair' for g,r,c,s,k in pieces)],
+        ['Additional signal and bias leads',sum(k=='signal' for g,r,c,s,k in pieces)],
+        ['Harness joints',sum(g=='Harness' and k=='bond' for g,r,c,s,k in pieces)],
+        ['Harness restraints',sum(k=='restraint' for g,r,c,s,k in pieces)],
         ['External signal stubs',sum(k=='stub' for g,r,c,s,k in pieces)],
         ['Formed copper links',sum(k=='link' for g,r,c,s,k in pieces)],
         ['Native reload','PASS'],['STEP reload','PASS'],['STEP solids',solids],

@@ -11,6 +11,8 @@ import re
 import subprocess
 import xml.etree.ElementTree as ET
 import pcbnew as k
+import extension
+rear=extension.components()
 
 os.chdir(Path(__file__).resolve().parent)
 legacy = ['guard/guard','guard/Interlock','power/InputCutoff','clock/ClockTap']
@@ -65,6 +67,10 @@ with TemporaryDirectory() as temp:
         assert expected.pop(old if '.' in old else old+'.1') == expected[new+'.1']
     expected['TP1805.1'] = expected.pop('J1805.2')
     expected['TP1351.1'] = expected.pop('TP1301.1')
+    added=extension.expected()
+    assert not expected.keys() & added.keys()
+    expected.update(added)
+    report["rear_pins"] = len(added)
     merged = xmlpins('Control.kicad_sch',tmp)
     assert expected == merged, expected.items() ^ merged.items()
     report['matched_schematic_pins'] = len(merged)
@@ -75,16 +81,18 @@ holes = Counter()
 by_net = defaultdict(list)
 for f in b.GetFootprints():
     ref = f.GetReference()
-    assert f.GetLayer() == k.F_Cu
+    assert f.GetLayer() == (k.B_Cu if ref in rear else k.F_Cu)
+    assert f.IsDNP() == (ref=="JP602")
     for p in f.Pads():
+        if not p.GetNumber():continue
         name = net(p.GetNetname())
         ident = ref+'.'+p.GetNumber()
         assert physical.setdefault(ident,name) == name
         by_net[name].append(ident)
         if p.GetDrillSize().x:
             holes[ref]+=1
-        if ref.startswith(('TP','J')):
-            assert not p.IsOnLayer(k.F_Paste)
+        if ref.startswith(('TP','J')) and ref!='JP602':
+            assert not p.IsOnLayer(k.F_Paste) and not p.IsOnLayer(k.B_Paste)
 assert physical == expected, physical.items() ^ expected.items()
 assert holes == {'J1801':4,'J1802':4}
 report['footprints'] = len(list(b.GetFootprints()))
@@ -170,6 +178,16 @@ with open('routes.csv','w') as f:
                         ' '.join(map(str,sorted(width[n])))])
 report['segments'] = sum(segments.values())
 report['vias'] = sum(vias.values())
+# Critical local circuits and filled, capped PGND via-in-pad quartet.
+assert length['XO_100M'] < 5.1 and not vias['XO_100M']
+assert length['AUX_SW'] < 7 and not vias['AUX_SW'] and min(width['AUX_SW'])>=.48
+assert abs(length['TRIP_P']-length['TRIP_N'])<.01
+assert not vias['TRIP_N'] and not vias['TRIP_P']
+thermal=[v for v in new if len(v)==4 and v[0]=='PGND'
+         and abs(v[1][0]-36.75)<1.72 and abs(v[1][1]-34.25)<1.72]
+assert {v[1] for v in thermal}=={(36.75+u,34.25+v) for u in (-.6,.6) for v in (-.6,.6)}
+report['U1802_thermal_vias']=len(thermal)
+report['DNP']=['JP602']
 for s in 'PN':
     report['R502_Kelvin_'+s+'_mm'] = round(length['OUT_K'+s]+length['BR_IN_'+s],3)
 assert width['CLK_A']==width['CLK_B']=={.25}

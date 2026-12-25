@@ -3,6 +3,7 @@
 import json,math,subprocess,tempfile
 import capture
 import models
+import reservoir
 import os
 import re
 from functools import lru_cache
@@ -284,17 +285,14 @@ def power():
     area('HV_LOCAL',F,7.9,18.6,36,22.5)
     area('LEG_H',I,23,22.8,44.75,28.6)
     area('SW1',I,45.25,22.8,60.65,28.6)
-    # Bridge both cans directly to D503 K and D504 A. No flying bulk connection.
-    plane('HV_LOCAL',I,[(7.9,18.4),(35.8,18.4),(35.8,22.35),(22.5,22.35),(22.5,47.2),
-                       (15,47.2),(15,28.8),(7.9,28.8)])
+    # Matched In2/B copper arms. Avoid an In1 shunt path beneath either can.
+    plane('HV_LOCAL',I,reservoir.supply())
     for x in (21,22.5,24,25.5,27,28.5,30,31.5):
         via('HV_LOCAL',x,21.75)
-    plane('PGND',G,[(.65,.65),(67.35,.65),(67.35,38),(22.5,38),(22.5,53),(15,53),(15,38),(.65,38)])
-    # Add a closely spaced return directly opposite the In2 can supply.
-    # Stitch this rear pour to In1 near the leg and to C502/C503 ground pads.
-    area('PGND',B,15,23,22.5,53)
-    for x in (15.9,17.2,18.5,19.8,21.1):
-        via('PGND',x,24.0)
+    plane('PGND',G,reservoir.quiet_plane())
+    plane('PGND',B,reservoir.return_path())
+    for x,y in reservoir.stitches():
+        via('PGND',x,y)
     # The controller takes the old B.Cu switch corridor. Keep force current on
     # the component face, with the In1 shield intact between it and the driver.
     plane('SW1',F,[(45,9.5),(51,9.5),(51,20.2),(47.55,23.65),(47.55,25.5),

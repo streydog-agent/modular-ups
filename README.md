@@ -16,7 +16,13 @@ A portable 48 V power system designed to combine batteries of different voltages
 
 **The LM5170-Q1 is U501 on the back of [Power](consolidation/power/)**, centered at (43, 12) mm in KiCad. Open the [annotated layout](consolidation/review/Controller.png), [FreeCAD underside view](consolidation/mechanical/Power.FCStd) or [pin and loop review](consolidation/boost/). Both gate drives stay on Power. A dedicated pair runs to R501 on Control.
 
-Power places the switching stage and bulk capacitors at the cooled roof. [Control](consolidation/control/) combines the input cutoff, branch protection, interlock and isolated clock receiver near the floor. Three modules, the [existing clock master](boards/clock/ClockHead.kicad_pro) and [combined cap](consolidation/tail/) use eight PCBs in the routed subset. All three changed designs passed [local KiCad checks](consolidation/review/Native.csv). The local current loop requires external bias, an independent shutdown path, a calibrated command and conditioned phase pulses. Internal wiring, capacitor sharing and thermal margins remain open. At 9 A nominal a modeled tolerance corner reaches 10.055 A including auxiliaries. The [offline pin calculation](consolidation/boost/Command.csv) reduces the target. A hardware clamp and measured proof are still required.
+Each battery module still has **two PCBs**. Power carries the switching stage and center-fed reservoir at the cooled roof. [Control B](consolidation/control/) uses the rear of the floor PCB for the [10.5 V bias converter, analog command and fault trip](consolidation/aux/) and [phase generator, watchdog and shutdown latch](consolidation/phase/). A [13-wire harness](consolidation/mechanical/Harness.FCStd) connects them. Each end is identified in the [wire and pin map](consolidation/review/Harness.csv).
+
+![Control board front and rear, with the phase engine and shutdown latch identified](consolidation/review/ControlFaces.png)
+
+Three sources, the [installed clock master](boards/clock/ClockHead.kicad_pro) and [combined tail](consolidation/tail/) use eight PCBs in the routed subset. [KiCad checks](consolidation/review/Native.csv) passed on all three consolidated designs. A separate [controller head proposal](consolidation/head/) improves rear clearance but needs a thermal floor recess and new side contacts. The packed model retains the installed head.
+
+**JP602 remains open.** Low-voltage rails, independent input and output isolation, cold enrollment, power wiring, hardware validation and release review remain outstanding. The [release checklist](consolidation/Release.md) links the evidence and outstanding work.
 
 The [nine earlier layouts](boards/README.md) and [phase 1–4 evidence](engineering/README.md) remain available for comparison. **Fabrication and power remain on hold.**
 
@@ -56,11 +62,11 @@ For the implemented controller, use the [Power schematic](consolidation/power/Po
 
 | Quantity | L3.2 interpretation |
 | --- | --- |
-| Battery input | 10 A total average ceiling per source. The offline scheduler caps the boost command at 9 A and reserves auxiliary current. |
+| Battery input | 10 A total average ceiling per source. The 9 A scheduling ceiling is further restricted by hardware. The nominal command limits are 8.50 A below the foldback transition and 6.02 A above it. |
 | Output branch | 6 A continuous RMS including ripple, 8 A repetitive crest and 240 W mean are simultaneous design limits. At 48 V that limits mean export to 5 A before margin. |
 | Dispatch | Provisional boost input budgets of 216 W through 24.4 V loaded upper bound and 208 W above that. No unqualified source receives permission. |
 | Clock | The head distributes an isolated 100 kHz reference. Fixed phase slots give 120° spacing with three sources. A missing battery leaves a vacant slot during shutdown. |
-| System output | Inverter nameplate and usable AC power differ. The 24 / 18 / 12 V example projects 200 W at an assumed 88% net source efficiency. Actual authorization is zero. |
+| System output | Inverter nameplate and usable AC power differ. With the installed limiter, [24 / 18 / 12 V sources](consolidation/aux/Capacity.md) project about 159 W nominal and 147 W adverse at 88% net source efficiency. Three 24 V sources project 181 W and 168 W. Actual authorization is zero. |
 
 **Input decision** — Keep the 10 A total average per battery. The [L3.3 feasibility study](studies/L33_Feasibility/Decision.md) found that the 15 A alternative needs new current scaling, protection coordination, capacitor and thermal qualification. Neither a higher input rating nor a 235 W operating setting is part of this baseline. The 240 W ceiling remains in force.
 

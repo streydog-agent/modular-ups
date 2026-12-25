@@ -6,6 +6,8 @@ D=Path(__file__).resolve().parent
 os.chdir(D)
 sys.path.insert(0,str(D/'power'))
 from audit_capture import expected
+from control import extension
+new_control=extension.components()
 subprocess.run(['/usr/bin/python3','-B','review/extract.py'],check=True)
 old=json.loads(Path('../boards/review/geometry.json').read_text())
 current=json.loads(Path('review/geometry.json').read_text())
@@ -76,9 +78,13 @@ for b in current:
     if name=='Power':
         assert physical=={k:norm(n) for k,n in expected().items()}
         assert {r for r,p in extra}==newrefs-before
+    elif name=="Control":
+        additions={tuple(k.split(".")):norm(n) for k,n in extension.expected().items()}
+        assert extra==additions.keys() and physical=={**oldpins,**additions}
+        assert {r for r,p in extra}==newrefs-before
     else:assert not extra,(name,extra)
     assert not before-newrefs-eliminated-set(probes),(name,before-newrefs)
-    for ref in newrefs-before:parts.append(['','',name,ref,'controller circuit' if name=='Power' else 'mechanical'])
+    for ref in newrefs-before:parts.append(['','',name,ref,'controller circuit' if name=='Power' else new_control[ref]['group'] if name=='Control' else 'mechanical'])
     for n in sorted(set(physical.values())-{'NC'}):
         pins=[r+'.'+p for (r,p),m in physical.items() if m==n]
         nets.append([name,n,len(pins),' '.join(sorted(pins))])
@@ -102,6 +108,33 @@ def contracts(path,key):
     with open(path) as f:return {r[key]:r for r in csv.DictReader(f)}
 harness=contracts('mechanical/SignalPaths.csv','power_land')
 ports=contracts('boost/Interfaces.csv','land')
+# Follow the placed nets beyond the solder lands to independent device pins.
+# This is a topology check. JP602 is deliberately open in the assembly.
+ends={
+    'V10_AUX':('D8200.1 C8201.1 R8203.1','U501.19 U501.14'),
+    'PGND':('U8103.2','U501.18 R529.2'),
+    'UVLO_D':('U612.5 U617.3 U1802.14','U501.10'),
+    'EN_PWM':('JP602.2 U619.6 R8309.1','U501.39 R607.1'),
+    'NFAULT_D':('U1807.3 R8305.1','U501.27 Q570.3'),
+    'SYNCIN':('R1801.2 U1803.2','U501.40 R1802.1'),
+    'CMD_A':('R609.2','U501.45 R610.1'),
+    'AGND':('U618.2 U619.2 U8220.1','U501.29 R529.1'),
+    'IOUT1':('R8224.1','U501.37'),
+    'SYNCOUT':('U1807.1','U501.41 R521.1'),
+    'FAST_TRIP':('U8211.1 TP1309.1 U634.1','R573.1'),
+    'CSA1':('R501.3','R571.1'),
+    'CSB1':('R501.2','R572.1')
+}
+assert set(ends)=={x['net'] for x in ports.values()}
+for n,(left,right) in ends.items():
+    for t,pins in [(control,left),(power,right)]:
+        assert all(t[k]==n for k in pins.split()),(n,pins)
+for n,pins in {'LV_FAST':'R501.1 R8210.1','L_IN':'R501.4 R8211.1',
+        'CLK_TX_S':'U1802.12 R1801.1','CLK_FB':'U1802.11 U1807.6','CMD_BUF':'U619.4 R609.1',
+        'POWER_OK':'R8310.1 U507.4','INPUT_LOSS':'R8311.2 U634.10','PGND':'R8310.2',
+        'V3V3':'R8311.1','PWM_DRV':'U617.8 JP602.1'}.items():
+    assert all(control[k]==n for k in pins.split()),(n,pins)
+assert power['R573.2']==power['Q570.1']=='TRIP_G'
 assert len(harness)==len(ports)==13 and harness.keys()==ports.keys()
 for j,port in ports.items():
     assert power[j+'.1']==port['net']==harness[j]['net']
@@ -117,3 +150,12 @@ for net,sensor,c,p,r,leg,ic in [('CSA1','3','J567','J579','R571','CSA_PROT','36'
     kelvin.append([net,'R501.'+sensor,c,p,harness[p]['swept_length_mm'],r,leg,'U501.'+ic,'HOLD'])
 tsv('Kelvin','Sense PhysicalPad Control Power Wire_mm FilterResistor Filtered Pin Release',kelvin)
 print('PASS both physical Kelvin paths and all 13 interface names')
+interboard=[]
+for j,p in ports.items():
+    partner={'J579':'J567','J580':'J566'}.get(j,'J'+str(int(j[1:])+100))
+    assert harness[j]['destination']==partner,(j,partner,harness[j])
+    assert control[partner+'.1']==p['net']==power[j+'.1']
+    assert float(harness[j]['swept_length_mm'])>0
+    interboard.append((p['net'],partner,j,harness[j]['swept_length_mm'],*ends[p['net']],p['condition'],'HOLD'))
+tsv('Harness','Signal Control Power Wire_mm ControlPins PowerPins Constraint Release',interboard)
+print('PASS all 13 physical Power to Control interconnects')

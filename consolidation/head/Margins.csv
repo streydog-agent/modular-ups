@@ -1,0 +1,11 @@
+comparison,from,to,nominal_mm
+insert spacing,J3801.1 insulated stamped path,J3801.2 insulated stamped path,0.3
+jacket spacing,J3801.1 CLK5_ISO,J3801.2 CLK_A,0.5
+wire to different insert,J3801.3 CLK_B,J3801.2 insulated stamped path,1.275
+insert to wall,J3801.1 insulated stamped path,Side wall with insulated feedthrough allowance,0.425
+wire to wall,J3801.4 CLK_R_ISO,Side wall with insulated feedthrough allowance,2.25
+wire to board,J3801.1 CLK5_ISO,J3801.1 land,0.17205
+jacket to clamp groove,J3805.1 CLK5_ISO,J3805 bonded strain relief envelope,0.05
+insert to retained volumes excluding cassette,J3801.4 insulated stamped path,J106 wiring relief,0.575
+wire to retained volumes,J3801.4 CLK_R_ISO,S06 redundant stop channels / reserved,0.86416
+clamp to retained volumes,J3805 bonded strain relief envelope,"Fuse, limiter, distribution / reserved",0.6

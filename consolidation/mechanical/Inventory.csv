@@ -138,6 +138,18 @@ Control,Laminate,laminate,1,8.0,25.0,14.0,78.0,131.0,15.6
 Control,C1801   /   100n X7R,component,1,20.7563,27.9135,12.87,22.2437,30.4665,13.92
 Control,C1802   /   100n X7R,component,1,36.7563,27.9135,12.87,38.2437,30.4665,13.92
 Control,C1803   /   1u X7R,component,1,37.7563,35.7235,12.87,39.2437,38.2765,13.92
+Control,C1804   /   100n X7R 10V,component,1,48.75,57.4,15.77,49.75,57.9,16.3
+Control,C1804   /   rear terminals,terminal,2,48.546,57.402,15.65,49.954,57.898,15.77
+Control,C1805   /   4u7 X7R 10V,component,1,48.9,54.35,15.77,50.5,55.15,16.65
+Control,C1805   /   rear terminals,terminal,2,48.565,54.37,15.65,50.835,55.13,15.77
+Control,C1806   /   100n X7R 10V,component,1,44.7,67.4,15.77,45.7,67.9,16.3
+Control,C1806   /   rear terminals,terminal,2,44.496,67.402,15.65,45.904,67.898,15.77
+Control,C1807   /   1n C0G 5%,component,1,39.85,75.35,15.77,40.85,75.85,16.3
+Control,C1807   /   rear terminals,terminal,2,39.646,75.352,15.65,41.054,75.848,15.77
+Control,C1808   /   100n X7R 10V,component,1,38.05,72.4,15.77,38.55,73.4,16.3
+Control,C1808   /   rear terminals,terminal,2,38.052,72.196,15.65,38.548,73.604,15.77
+Control,C1809   /   100n X7R 10V,component,1,45.5,75.6,15.77,46.5,76.1,16.3
+Control,C1809   /   rear terminals,terminal,2,45.296,75.602,15.65,46.704,76.098,15.77
 Control,C530   /   1u adjust L/R,component,1,14.5235,56.0263,12.87,17.0765,57.5137,13.92
 Control,C531   /   100n U505,component,1,18.5363,59.5713,13.02,20.7637,60.6887,13.92
 Control,C532   /   1u U532,component,1,21.2235,54.9563,12.87,23.7765,56.4437,13.92
@@ -158,9 +170,76 @@ Control,C631   /   100n,component,1,48.3863,85.4913,13.02,50.6137,86.6087,13.92
 Control,C632   /   100n,component,1,48.3863,93.9913,13.02,50.6137,95.1087,13.92
 Control,C633   /   100n,component,1,46.4863,102.2913,13.02,48.7137,103.4087,13.92
 Control,C634   /   100n,component,1,48.3863,108.9913,13.02,50.6137,110.1087,13.92
+Control,C8200   /   4u7 16V X7R,component,1,22.475,57.2,15.77,23.725,59.2,17.05
+Control,C8200   /   rear terminals,terminal,2,22.52,56.85,15.65,23.68,59.55,15.77
+Control,C8201   /   22u 25V X7R,component,1,31.6,59.1,15.77,33.2,62.3,17.4
+Control,C8201   /   rear terminals,terminal,2,31.68,58.765,15.65,33.12,62.635,15.77
+Control,C8202   /   220p 50V C0G,component,1,27.85,64.1,15.77,29.45,64.9,16.5
+Control,C8202   /   rear terminals,terminal,2,27.515,64.12,15.65,29.785,64.88,15.77
+Control,C8203   /   100n 16V X7R,component,1,26.25,68.5,15.77,27.05,70.1,16.5
+Control,C8203   /   rear terminals,terminal,2,26.27,68.165,15.65,27.03,70.435,15.77
+Control,C8210   /   100n 16V X7R,component,1,47.75,81.6,15.77,49.35,82.4,16.5
+Control,C8210   /   rear terminals,terminal,2,47.415,81.62,15.65,49.685,82.38,15.77
+Control,C8211   /   1n 100V C0G,component,1,51.2,84.45,15.77,52.0,86.05,16.5
+Control,C8211   /   rear terminals,terminal,2,51.22,84.115,15.65,51.98,86.385,15.77
+Control,C8212   /   100n 16V X7R,component,1,35.5,83.3,15.77,36.3,84.9,16.5
+Control,C8212   /   rear terminals,terminal,2,35.52,82.965,15.65,36.28,85.235,15.77
+Control,C8213   /   1n 50V C0G,component,1,45.0,83.85,15.77,45.8,85.45,16.5
+Control,C8213   /   rear terminals,terminal,2,45.02,83.515,15.65,45.78,85.785,15.77
+Control,C8220   /   220n 16V X7R,component,1,15.0,77.2,15.77,16.6,78.0,16.5
+Control,C8220   /   rear terminals,terminal,2,14.665,77.22,15.65,16.935,77.98,15.77
+Control,C8221   /   1u 16V X7R,component,1,9.95,73.5,15.77,10.75,75.1,16.5
+Control,C8221   /   rear terminals,terminal,2,9.97,73.165,15.65,10.73,75.435,15.77
+Control,C8222   /   100n 16V X7R,component,1,12.6,81.35,15.77,13.4,82.95,16.5
+Control,C8222   /   rear terminals,terminal,2,12.62,81.015,15.65,13.38,83.285,15.77
+Control,C8223   /   470n 16V X7R,component,1,17.85,86.15,15.77,19.45,86.95,16.5
+Control,C8223   /   rear terminals,terminal,2,17.515,86.17,15.65,19.785,86.93,15.77
+Control,C8224   /   100n 16V X7R,component,1,12.25,88.75,15.77,13.05,90.35,16.5
+Control,C8224   /   rear terminals,terminal,2,12.27,88.415,15.65,13.03,90.685,15.77
+Control,C8225   /   100n 16V X7R,component,1,12.75,93.75,15.77,13.55,95.35,16.5
+Control,C8225   /   rear terminals,terminal,2,12.77,93.415,15.65,13.53,95.685,15.77
+Control,C8301   /   100n X7R 10V,component,1,48.7,60.35,15.77,49.7,60.85,16.3
+Control,C8301   /   rear terminals,terminal,2,48.496,60.352,15.65,49.904,60.848,15.77
+Control,C8302   /   100n X7R 10V,component,1,48.7,61.7,15.77,49.7,62.2,16.3
+Control,C8302   /   rear terminals,terminal,2,48.496,61.702,15.65,49.904,62.198,15.77
+Control,C8303   /   100n X7R 10V,component,1,43.0,63.35,15.77,43.5,64.35,16.3
+Control,C8303   /   rear terminals,terminal,2,43.002,63.146,15.65,43.498,64.554,15.77
+Control,C8304   /   100n X7R 10V,component,1,39.65,60.75,15.77,40.65,61.25,16.3
+Control,C8304   /   rear terminals,terminal,2,39.446,60.752,15.65,40.854,61.248,15.77
+Control,C8305   /   100n X7R 10V,component,1,39.65,59.4,15.77,40.65,59.9,16.3
+Control,C8305   /   rear terminals,terminal,2,39.446,59.402,15.65,40.854,59.898,15.77
+Control,C8306   /   100n X7R 10V,component,1,39.65,56.9,15.77,40.65,57.4,16.3
+Control,C8306   /   rear terminals,terminal,2,39.446,56.902,15.65,40.854,57.398,15.77
+Control,C8307   /   100n X7R 10V,component,1,46.1,54.2,15.77,46.6,55.2,16.3
+Control,C8307   /   rear terminals,terminal,2,46.102,53.996,15.65,46.598,55.404,15.77
+Control,C8308   /   100n X7R 10V,component,1,53.0,56.1,15.77,54.0,56.6,16.3
+Control,C8308   /   rear terminals,terminal,2,52.796,56.102,15.65,54.204,56.598,15.77
+Control,C8309   /   100n X7R 10V,component,1,37.5,69.2,15.77,38.5,69.7,16.3
+Control,C8309   /   rear terminals,terminal,2,37.296,69.202,15.65,38.704,69.698,15.77
+Control,C8310   /   100n X7R 10V,component,1,23.55,75.95,15.77,24.55,76.45,16.3
+Control,C8310   /   rear terminals,terminal,2,23.346,75.952,15.65,24.754,76.448,15.77
+Control,C8311   /   100n X7R 10V,component,1,24.35,82.75,15.77,25.35,83.25,16.3
+Control,C8311   /   rear terminals,terminal,2,24.146,82.752,15.65,25.554,83.248,15.77
+Control,C8312   /   100n X7R 10V,component,1,35.25,76.45,15.77,36.25,76.95,16.3
+Control,C8312   /   rear terminals,terminal,2,35.046,76.452,15.65,36.454,76.948,15.77
 Control,D501   /   100 V SMC / HOLD,component,1,63.3163,89.5025,11.22,70.6386,94.4975,13.92
+Control,D8200   /   DFLS1100Q-7,component,1,30.275,56.1,15.77,33.025,57.9,16.6
+Control,D8200   /   rear terminals,terminal,2,29.705,56.4,15.65,33.46,57.6,15.77
+Control,L8200   /   SRN4018-4R7M,component,1,24.1,51.8,15.77,28.1,55.8,17.4
+Control,L8200   /   rear terminals,terminal,2,23.975,52.36,15.65,28.225,55.24,15.77
 Control,Q561   /   SQJQ112E,component,1,59.2145,67.5605,11.92,65.9855,74.4795,13.92
 Control,Q562   /   SQJQ112E,component,1,59.2145,79.5205,11.92,65.9855,86.4395,13.92
+Control,Q8220   /   pin one index,index,1,23.555,80.06,16.655,23.815,80.32,16.7
+Control,Q8220   /   DMG1012UW-7,component,1,22.625,79.9,15.77,23.975,82.1,16.7
+Control,Q8220   /   rear terminals,terminal,3,22.02,80.17,15.65,24.58,81.83,15.77
+Control,R1801   /   33R,component,1,46.35,63.35,15.77,46.85,64.35,16.25
+Control,R1801   /   rear terminals,terminal,2,46.344,63.124,15.65,46.856,64.576,15.77
+Control,R1804   /   18k2 1%,component,1,39.9,70.65,15.77,40.9,71.15,16.25
+Control,R1804   /   rear terminals,terminal,2,39.674,70.644,15.65,41.126,71.156,15.77
+Control,R1805   /   2k2,component,1,44.65,63.35,15.77,45.15,64.35,16.25
+Control,R1805   /   rear terminals,terminal,2,44.644,63.124,15.65,45.156,64.576,15.77
+Control,R1806   /   10k,component,1,46.7,77.75,15.77,47.7,78.25,16.25
+Control,R1806   /   rear terminals,terminal,2,46.474,77.744,15.65,47.926,78.256,15.77
 Control,R501   /   5m WSK2512,component,1,61.5755,100.7403,12.62,64.4245,107.2597,13.92
 Control,R530   /   0R50 matched,component,1,16.4413,53.0363,13.02,17.5587,55.2637,13.92
 Control,R531   /   0R50 matched,component,1,14.0413,53.0363,13.02,15.1587,55.2637,13.92
@@ -184,11 +263,97 @@ Control,R548   /   47k fail low,component,1,20.1363,99.0913,13.02,22.3637,100.20
 Control,R549   /   47k fail high,component,1,20.3863,96.7413,13.02,22.6137,97.8587,13.92
 Control,R550   /   1k00 clamp feed,component,1,10.8363,87.7413,13.02,13.0637,88.8587,13.92
 Control,R561   /   10k,component,1,67.9785,77.1058,12.87,69.4215,79.6292,13.92
+Control,R609   /   100R 0.1%,component,1,19.4,94.2,15.77,20.2,95.8,16.2
+Control,R609   /   rear terminals,terminal,2,19.42,93.855,15.65,20.18,96.145,15.77
 Control,R631   /   47k,component,1,48.3863,87.8913,13.02,50.6137,89.0087,13.92
 Control,R633   /   47k,component,1,46.4863,104.4413,13.02,48.7137,105.5587,13.92
 Control,R634   /   47k,component,1,48.3863,111.3913,13.02,50.6137,112.5087,13.92
+Control,R704   /   47k,component,1,46.8,79.45,15.77,47.8,79.95,16.25
+Control,R704   /   rear terminals,terminal,2,46.574,79.444,15.65,48.026,79.956,15.77
+Control,R706   /   47k,component,1,24.5,74.4,15.77,25.5,74.9,16.25
+Control,R706   /   rear terminals,terminal,2,24.274,74.394,15.65,25.726,74.906,15.77
+Control,R8200   /   47k,component,1,21.8,60.8,15.77,23.4,61.6,16.2
+Control,R8200   /   rear terminals,terminal,2,21.455,60.82,15.65,23.745,61.58,15.77
+Control,R8201   /   90k9 0.1%,component,1,27.85,62.15,15.77,29.45,62.95,16.2
+Control,R8201   /   rear terminals,terminal,2,27.505,62.17,15.65,29.795,62.93,15.77
+Control,R8202   /   12k 0.1%,component,1,24.3,62.9,15.77,25.9,63.7,16.2
+Control,R8202   /   rear terminals,terminal,2,23.955,62.92,15.65,26.245,63.68,15.77
+Control,R8203   /   249k 0.1%,component,1,33.7,68.6,15.77,35.3,69.4,16.2
+Control,R8203   /   rear terminals,terminal,2,33.355,68.62,15.65,35.645,69.38,15.77
+Control,R8204   /   442R 0.1%,component,1,33.7,70.6,15.77,35.3,71.4,16.2
+Control,R8204   /   rear terminals,terminal,2,33.355,70.62,15.65,35.645,71.38,15.77
+Control,R8205   /   9k53 0.1%,component,1,30.4,73.0,15.77,32.0,73.8,16.2
+Control,R8205   /   rear terminals,terminal,2,30.055,73.02,15.65,32.345,73.78,15.77
+Control,R8206   /   4k7,component,1,26.5,72.6,15.77,28.1,73.4,16.2
+Control,R8206   /   rear terminals,terminal,2,26.155,72.62,15.65,28.445,73.38,15.77
+Control,R8210   /   1R 0.1%,component,1,53.4,83.55,15.77,55.0,84.35,16.2
+Control,R8210   /   rear terminals,terminal,2,53.055,83.57,15.65,55.345,84.33,15.77
+Control,R8211   /   1R 0.1%,component,1,53.4,86.15,15.77,55.0,86.95,16.2
+Control,R8211   /   rear terminals,terminal,2,53.055,86.17,15.65,55.345,86.93,15.77
+Control,R8212   /   11k 0.1%,component,1,39.4,87.95,15.77,41.0,88.75,16.2
+Control,R8212   /   rear terminals,terminal,2,39.055,87.97,15.65,41.345,88.73,15.77
+Control,R8213   /   10k 0.1%,component,1,42.95,87.95,15.77,44.55,88.75,16.2
+Control,R8213   /   rear terminals,terminal,2,42.605,87.97,15.65,44.895,88.73,15.77
+Control,R8215   /   130k 0.1%,component,1,34.9,61.85,15.77,35.7,63.45,16.2
+Control,R8215   /   rear terminals,terminal,2,34.92,61.505,15.65,35.68,63.795,15.77
+Control,R8216   /   10k 0.1%,component,1,34.85,65.5,15.77,35.65,67.1,16.2
+Control,R8216   /   rear terminals,terminal,2,34.87,65.155,15.65,35.63,67.445,15.77
+Control,R8217   /   1M 1%,component,1,35.55,78.2,15.77,36.35,79.8,16.2
+Control,R8217   /   rear terminals,terminal,2,35.57,77.855,15.65,36.33,80.145,15.77
+Control,R8220   /   10k,component,1,11.35,78.8,15.77,12.95,79.6,16.2
+Control,R8220   /   rear terminals,terminal,2,11.005,78.82,15.65,13.295,79.58,15.77
+Control,R8221   /   3k92 0.1%,component,1,14.8,84.0,15.77,16.4,84.8,16.2
+Control,R8221   /   rear terminals,terminal,2,14.455,84.02,15.65,16.745,84.78,15.77
+Control,R8222   /   24k 0.1%,component,1,18.45,84.0,15.77,20.05,84.8,16.2
+Control,R8222   /   rear terminals,terminal,2,18.105,84.02,15.65,20.395,84.78,15.77
+Control,R8223   /   8k20 0.1%,component,1,21.65,84.05,15.77,23.25,84.85,16.2
+Control,R8223   /   rear terminals,terminal,2,21.305,84.07,15.65,23.595,84.83,15.77
+Control,R8224   /   100k,component,1,26.7,94.0,15.77,27.5,95.6,16.2
+Control,R8224   /   rear terminals,terminal,2,26.72,93.655,15.65,27.48,95.945,15.77
+Control,R8300   /   4k7,component,1,44.25,54.1,15.77,44.75,55.1,16.25
+Control,R8300   /   rear terminals,terminal,2,44.244,53.874,15.65,44.756,55.326,15.77
+Control,R8301   /   1k,component,1,42.4,54.1,15.77,42.9,55.1,16.25
+Control,R8301   /   rear terminals,terminal,2,42.394,53.874,15.65,42.906,55.326,15.77
+Control,R8302   /   4k7,component,1,39.2,54.4,15.77,40.2,54.9,16.25
+Control,R8302   /   rear terminals,terminal,2,38.974,54.394,15.65,40.426,54.906,15.77
+Control,R8303   /   4k7,component,1,39.2,55.65,15.77,40.2,56.15,16.25
+Control,R8303   /   rear terminals,terminal,2,38.974,55.644,15.65,40.426,56.156,15.77
+Control,R8304   /   4k7,component,1,41.3,63.45,15.77,41.8,64.45,16.25
+Control,R8304   /   rear terminals,terminal,2,41.294,63.224,15.65,41.806,64.676,15.77
+Control,R8305   /   100k,component,1,50.45,68.15,15.77,51.45,68.65,16.25
+Control,R8305   /   rear terminals,terminal,2,50.224,68.144,15.65,51.676,68.656,15.77
+Control,R8306   /   10k,component,1,31.4,81.35,15.77,32.4,81.85,16.25
+Control,R8306   /   rear terminals,terminal,2,31.174,81.344,15.65,32.626,81.856,15.77
+Control,R8307   /   10k,component,1,24.3,88.25,15.77,25.3,88.75,16.25
+Control,R8307   /   rear terminals,terminal,2,24.074,88.244,15.65,25.526,88.756,15.77
+Control,R8308   /   10k,component,1,27.9,90.95,15.77,28.9,91.45,16.25
+Control,R8308   /   rear terminals,terminal,2,27.674,90.944,15.65,29.126,91.456,15.77
+Control,R8309   /   47k,component,1,36.5,92.75,15.77,37.5,93.25,16.25
+Control,R8309   /   rear terminals,terminal,2,36.274,92.744,15.65,37.726,93.256,15.77
+Control,R8310   /   10k,component,1,33.2,73.85,15.77,34.2,74.35,16.25
+Control,R8310   /   rear terminals,terminal,2,32.974,73.844,15.65,34.426,74.356,15.77
+Control,R8311   /   10k,component,1,49.1,76.05,15.77,50.1,76.55,16.25
+Control,R8311   /   rear terminals,terminal,2,48.874,76.044,15.65,50.326,76.556,15.77
 Control,U1801   /   ISO1450DW,component,1,25.0933,28.8898,11.22,33.9067,37.0002,13.92
+Control,U1802   /   pin one index,index,1,46.83,56.91,16.355,47.09,57.17,16.4
+Control,U1802   /   LCMXO2-1200HC-6SG32I,component,1,42.25,56.75,15.77,47.25,61.75,16.4
+Control,U1802   /   rear terminals,terminal,33,41.9625,56.4625,15.65,47.5375,62.0375,15.77
+Control,U1803   /   pin one index,index,1,42.43,72.41,16.655,42.69,72.67,16.7
+Control,U1803   /   SN74LVC1G123DCUR,component,1,40.55,72.25,15.77,42.85,74.25,16.7
+Control,U1803   /   rear terminals,terminal,8,39.81,72.38,15.65,43.59,74.12,15.77
+Control,U1805   /   pin one index,index,1,47.255,72.56,16.805,47.515,72.82,16.85
+Control,U1805   /   SN74LVC2G04DCKR,component,1,46.325,72.4,15.77,47.675,74.6,16.85
+Control,U1805   /   rear terminals,terminal,6,45.79,72.69,15.65,48.21,74.31,15.77
+Control,U1806   /   pin one index,index,1,39.105,66.11,16.805,39.365,66.37,16.85
+Control,U1806   /   TLV809EA29DCKR,component,1,38.175,65.95,15.77,39.525,68.15,16.85
+Control,U1806   /   rear terminals,terminal,3,37.57,66.22,15.65,40.13,67.88,15.77
+Control,U1807   /   pin one index,index,1,48.255,66.76,16.805,48.515,67.02,16.85
+Control,U1807   /   SN74LVC2G17DCKR,component,1,47.325,66.6,15.77,48.675,68.8,16.85
+Control,U1807   /   rear terminals,terminal,6,46.79,66.89,15.65,49.21,68.51,15.77
 Control,U505   /   INA241A4DDFR,component,1,14.2423,58.4447,12.47,17.3577,61.0902,13.92
+Control,U507   /   pin one index,index,1,31.08,75.46,16.955,31.34,75.72,17.0
+Control,U507   /   SN74HCS21PWR,component,1,27.1,75.3,15.77,31.5,80.3,17.0
+Control,U507   /   rear terminals,terminal,14,25.8475,75.69,15.65,32.7525,79.91,15.77
 Control,U530   /   TLV3201DBVR,component,1,14.2645,85.5712,12.47,17.3355,88.2537,13.92
 Control,U531   /   TLV3201DBVR,component,1,14.2645,75.3713,12.47,17.3355,78.0537,13.92
 Control,U532   /   REF5025EID,component,1,25.2435,54.2204,11.92,30.7565,58.3496,13.92
@@ -199,10 +364,42 @@ Control,U536   /   TLV3201DBVR,component,1,26.4645,75.3713,12.47,29.5355,78.0537
 Control,U537   /   SN74HCS32PW,component,1,12.9325,94.9248,12.72,18.6675,99.0503,13.92
 Control,U538   /   SN74HCS02PW,component,1,25.1325,98.9248,12.72,30.8675,103.0503,13.92
 Control,U539   /   TLV3201DBVR,component,1,26.4645,85.5712,12.47,29.5355,88.2537,13.92
+Control,U612   /   pin one index,index,1,31.68,83.16,16.955,31.94,83.42,17.0
+Control,U612   /   SN74HCS74PWR,component,1,27.7,83.0,15.77,32.1,88.0,17.0
+Control,U612   /   rear terminals,terminal,14,26.4475,83.39,15.65,33.3525,87.61,15.77
+Control,U617   /   pin one index,index,1,42.98,77.56,16.955,43.24,77.82,17.0
+Control,U617   /   SN74HCS11PWR,component,1,39.0,77.4,15.77,43.4,82.4,17.0
+Control,U617   /   rear terminals,terminal,14,37.7475,77.79,15.65,44.6525,82.01,15.77
+Control,U618   /   pin one index,index,1,16.38,88.21,17.005,16.64,88.47,17.05
+Control,U618   /   TLV9001IDBVR,component,1,15.2,88.05,15.77,16.8,90.95,17.05
+Control,U618   /   rear terminals,terminal,5,14.3325,88.31,15.65,17.6675,90.69,15.77
+Control,U619   /   pin one index,index,1,16.255,93.51,16.655,16.515,93.77,16.7
+Control,U619   /   SN74LVC1G3157DCKR,component,1,15.325,93.35,15.77,16.675,95.55,16.7
+Control,U619   /   rear terminals,terminal,6,14.79,93.64,15.65,17.21,95.26,15.77
 Control,U631   /   SN74HCS74PW,component,1,40.8825,85.9247,12.72,46.6175,90.0502,13.92
 Control,U632   /   SN74HCS08PW,component,1,40.8825,94.4248,12.72,46.6175,98.5503,13.92
 Control,U633   /   SN74LVC1G04,component,1,42.2145,102.3713,12.47,45.2855,105.0538,13.92
 Control,U634   /   SN74HCS32PW,component,1,40.8825,109.4248,12.72,46.6175,113.5503,13.92
+Control,U8103   /   pin one index,index,1,26.88,57.71,17.005,27.14,57.97,17.05
+Control,U8103   /   LM2733XMF/NOPB,component,1,25.7,57.55,15.77,27.3,60.45,17.05
+Control,U8103   /   rear terminals,terminal,5,24.8325,57.81,15.65,28.1675,60.19,15.77
+Control,U8200   /   pin one index,index,1,30.28,68.56,16.655,30.54,68.82,16.7
+Control,U8200   /   TPS3700DDCR,component,1,29.1,68.4,15.77,30.7,71.3,16.7
+Control,U8200   /   rear terminals,terminal,6,28.2325,68.66,15.65,31.5675,71.04,15.77
+Control,U8210   /   pin one index,index,1,49.83,85.63,16.655,50.09,85.89,16.7
+Control,U8210   /   INA241A2IDDFR,component,1,47.35,84.45,15.77,50.25,86.05,16.7
+Control,U8210   /   rear terminals,terminal,8,47.645,83.53,15.65,49.955,86.97,15.77
+Control,U8211   /   pin one index,index,1,41.68,83.66,16.655,41.94,83.92,16.7
+Control,U8211   /   TLV9032DGKR,component,1,39.1,83.5,15.77,42.1,86.5,16.7
+Control,U8211   /   rear terminals,terminal,8,37.84,83.845,15.65,43.36,86.155,15.77
+Control,U8220   /   pin one index,index,1,13.88,73.21,17.005,14.14,73.47,17.05
+Control,U8220   /   REF35250QDBVR,component,1,12.7,73.05,15.77,14.3,75.95,17.05
+Control,U8220   /   rear terminals,terminal,6,11.8325,73.31,15.65,15.1675,75.69,15.77
+Control,U8221   /   pin one index,index,1,15.855,80.56,16.655,16.115,80.82,16.7
+Control,U8221   /   SN74LVC1G3157DCKR,component,1,14.925,80.4,15.77,16.275,82.6,16.7
+Control,U8221   /   rear terminals,terminal,6,14.39,80.69,15.65,16.81,82.31,15.77
+Control,X1801   /   ASE-100.000MHZ-LC-T,component,1,51.3,57.75,15.77,54.5,60.25,16.9
+Control,X1801   /   rear terminals,terminal,4,51.33,57.735,15.65,54.47,60.265,15.77
 Control,J1801.1   /   wire tail,lead,1,42.25,38.75,13.0,42.75,39.25,16.4
 Control,J1801.2   /   wire tail,lead,1,42.25,34.75,13.0,42.75,35.25,16.4
 Control,J1801.3   /   wire tail,lead,1,42.25,30.75,13.0,42.75,31.25,16.4
@@ -211,7 +408,7 @@ Control,J1802.1   /   wire tail,lead,1,49.25,38.75,13.0,49.75,39.25,16.4
 Control,J1802.2   /   wire tail,lead,1,49.25,34.75,13.0,49.75,35.25,16.4
 Control,J1802.3   /   wire tail,lead,1,49.25,30.75,13.0,49.75,31.25,16.4
 Control,J1802.4   /   wire tail,lead,1,49.25,26.75,13.0,49.75,27.25,16.4
-Control,Terminal lands,lands,355,9.7,26.15,13.95,75.8,127.5,15.65
+Control,Terminal lands,lands,676,9.7,26.15,13.95,75.8,127.5,15.65
 Power,Laminate,laminate,1,9.0,107.0,88.9,77.0,163.0,90.5
 Power,C504   /   2u2 100V,component,1,57.6975,123.2795,90.58,60.1025,126.7205,92.58
 Power,C505   /   2u2 100V,component,1,54.4375,123.2795,90.58,56.8425,126.7205,92.58
@@ -312,23 +509,32 @@ Power,J554   /   formed copper,link,1,55.9,100.0,90.75,62.1,115.8,95.65
 Power,J554   /   joint allowance,bond,1,55.9,111.0,90.55,59.1,115.8,90.75
 Power,J554   /   insulation,cover,1,55.7,100.0,90.6,62.3,115.8,95.8
 Harness,J570   /   V10_AUX   /   contact allowance,bond,1,34.7,108.35,88.25,35.3,109.65,88.85
-Harness,J570   /   V10_AUX   /   external stub,stub,1,34.7,105.95,84.0,35.3,108.35,88.85
+Harness,J670   /   V10_AUX   /   contact allowance,bond,1,12.7,98.35,15.65,13.3,99.65,16.25
+Harness,J570   /   V10_AUX   /   J670,signal,1,12.7,99.65,15.65,35.3,116.9,88.85
 Harness,J571   /   PGND   /   contact allowance,bond,1,32.95,108.35,88.25,33.55,109.65,88.85
-Harness,J571   /   PGND   /   external stub,stub,1,32.95,105.95,84.0,33.55,108.35,88.85
+Harness,J671   /   PGND   /   contact allowance,bond,1,10.7,98.35,15.65,11.3,99.65,16.25
+Harness,J571   /   PGND   /   J671,signal,1,10.7,99.65,15.65,33.55,118.05,88.85
 Harness,J572   /   UVLO_D   /   contact allowance,bond,1,36.45,108.35,88.25,37.05,109.65,88.85
-Harness,J572   /   UVLO_D   /   external stub,stub,1,36.45,105.95,84.0,37.05,108.35,88.85
+Harness,J672   /   UVLO_D   /   contact allowance,bond,1,14.7,98.35,15.65,15.3,99.65,16.25
+Harness,J572   /   UVLO_D   /   J672,signal,1,14.7,99.65,15.65,37.05,115.75,88.85
 Harness,J573   /   EN_PWM   /   contact allowance,bond,1,45.2,108.35,88.25,45.8,109.65,88.85
-Harness,J573   /   EN_PWM   /   external stub,stub,1,45.2,105.95,84.0,45.8,108.35,88.85
+Harness,J673   /   EN_PWM   /   contact allowance,bond,1,24.7,98.35,15.65,25.3,99.65,16.25
+Harness,J573   /   EN_PWM   /   J673,signal,1,24.7,99.65,15.65,45.8,110.0,88.85
 Harness,J574   /   NFAULT_D   /   contact allowance,bond,1,52.2,108.35,88.25,52.8,109.65,88.85
-Harness,J574   /   NFAULT_D   /   external stub,stub,1,52.2,105.95,84.0,52.8,108.35,88.85
+Harness,J674   /   NFAULT_D   /   contact allowance,bond,1,28.7,98.35,15.65,29.3,99.65,16.25
+Harness,J574   /   NFAULT_D   /   J674,signal,1,28.7,99.65,15.65,52.8,108.45,88.85
 Harness,J575   /   SYNCIN   /   contact allowance,bond,1,43.45,108.35,88.25,44.05,109.65,88.85
-Harness,J575   /   SYNCIN   /   external stub,stub,1,43.45,105.95,84.0,44.05,108.35,88.85
+Harness,J675   /   SYNCIN   /   contact allowance,bond,1,22.7,98.35,15.65,23.3,99.65,16.25
+Harness,J575   /   SYNCIN   /   J675,signal,1,22.7,99.65,15.65,44.05,111.15,88.85
 Harness,J576   /   CMD_A   /   contact allowance,bond,1,38.2,108.35,88.25,38.8,109.65,88.85
-Harness,J576   /   CMD_A   /   external stub,stub,1,38.2,105.95,84.0,38.8,108.35,88.85
+Harness,J676   /   CMD_A   /   contact allowance,bond,1,16.7,98.35,15.65,17.3,99.65,16.25
+Harness,J576   /   CMD_A   /   J676,signal,1,16.7,99.65,15.65,38.8,114.6,88.85
 Harness,J577   /   AGND   /   contact allowance,bond,1,39.95,108.35,88.25,40.55,109.65,88.85
-Harness,J577   /   AGND   /   external stub,stub,1,39.95,105.95,84.0,40.55,108.35,88.85
+Harness,J677   /   AGND   /   contact allowance,bond,1,18.7,98.35,15.65,19.3,99.65,16.25
+Harness,J577   /   AGND   /   J677,signal,1,18.7,99.65,15.65,40.55,113.45,88.85
 Harness,J578   /   IOUT1   /   contact allowance,bond,1,46.95,108.35,88.25,47.55,109.65,88.85
-Harness,J578   /   IOUT1   /   external stub,stub,1,46.95,105.95,84.0,47.55,108.35,88.85
+Harness,J678   /   IOUT1   /   contact allowance,bond,1,26.7,98.35,15.65,27.3,99.65,16.25
+Harness,J578   /   IOUT1   /   J678,signal,1,26.7,99.65,15.65,47.55,108.85,88.85
 Harness,J579   /   CSA1   /   contact allowance,bond,1,48.7,108.35,88.25,49.3,109.65,88.85
 Harness,J567   /   CSA1   /   contact allowance,bond,1,74.1,105.1,13.35,75.25,105.7,13.95
 Harness,J579   /   CSA1   /   J567,pair,1,48.7,105.1,12.9,79.5,109.7,88.85
@@ -336,6 +542,15 @@ Harness,J580   /   CSB1   /   contact allowance,bond,1,50.45,108.35,88.25,51.05,
 Harness,J566   /   CSB1   /   contact allowance,bond,1,74.1,102.9,13.35,75.25,103.5,13.95
 Harness,J580   /   CSB1   /   J566,pair,1,50.45,102.9,12.9,79.5,108.9,88.85
 Harness,J581   /   SYNCOUT   /   contact allowance,bond,1,41.7,108.35,88.25,42.3,109.65,88.85
-Harness,J581   /   SYNCOUT   /   external stub,stub,1,41.7,105.95,84.0,42.3,108.35,88.85
+Harness,J681   /   SYNCOUT   /   contact allowance,bond,1,20.7,98.35,15.65,21.3,99.65,16.25
+Harness,J581   /   SYNCOUT   /   J681,signal,1,20.7,99.65,15.65,42.3,112.3,88.85
 Harness,J582   /   FAST_TRIP   /   contact allowance,bond,1,53.95,108.35,88.25,54.55,109.65,88.85
-Harness,J582   /   FAST_TRIP   /   external stub,stub,1,53.95,105.95,84.0,54.55,108.35,88.85
+Harness,J682   /   FAST_TRIP   /   contact allowance,bond,1,30.7,98.35,15.65,31.3,99.65,16.25
+Harness,J582   /   FAST_TRIP   /   J682,signal,1,30.7,99.65,15.65,54.55,108.45,88.85
+Harness,SR1   /   Power edge,restraint,1,32.4,107.15,87.55,55.1,107.8,88.9
+Harness,SR2   /   Control edge,restraint,1,10.2,100.35,15.6,31.8,101.4,17.15
+Harness,SR3   /   Kelvin joints,restraint,1,76.15,102.45,12.5,77.3,106.15,14.0
+Harness,SR4   /   Kelvin return,restraint,1,61.5,104.9,15.6,63.5,110.0,18.1
+Harness,SR5   /   Bias comb,restraint,1,28.8,105.5,15.6,32.35,118.5,27.4
+Harness,SR6   /   Midspan web,restraint,1,29.6,107.6,54.0,42.8,110.9,56.5
+Harness,SR7   /   Kelvin tie,restraint,1,54.25,107.95,54.0,56.35,110.05,56.5

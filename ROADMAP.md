@@ -6,12 +6,12 @@ The [current PCB revision](consolidation/README.md) combines the routed source c
 
 ## Current priorities
 
-[U501 and its local networks](consolidation/power/) are now placed and routed on Power. The [pin review](consolidation/power/Capture.md), [loop calculations](consolidation/boost/), [conservative analog command model](consolidation/boost/Command.csv) and [installed geometry](consolidation/mechanical/) advance issues #6, #20, #21 and #24. The following work remains open.
+The latest [review and open gates](consolidation/Release.md) cover Control B, the [phase logic](consolidation/phase/), [bias and current ceiling](consolidation/aux/), [reservoir copper](consolidation/power/) and the [interboard harness](consolidation/mechanical/). Preserve two PCBs per battery and the nominal 19.835 L case. Retain the universal 8.2 kΩ foldback population, the 10 A total input limit and an open JP602.
 
-1. Integrate regulated bias, the phase engine, hard command ceiling, independent startup and switch proof and fail-latched isolation. Verify current error, open Kelvin leads, bootstrap recharge, gate timing, high-side transients and loss of synchronization.
-2. Qualify the four flat Power transitions, the clock head lead exits, capacitor retention and current sharing. Resolve the independent trip latch and shared sensor failures. Complete the cutoff, bank discharge and contact proof circuits.
-3. Keep the compact three-station chain as the first validation target. The [revised timing sweep](consolidation/review/ClockSweep.csv) met the 15 ns allocation for three stations and exceeded it in some fourteen- and sixteen-station cases.
-4. Repeat schematic, PCB and mechanical review on complete assemblies. Require a separate [recorded release](engineering/Signoff.csv) before each physical stage.
+1. **#2, #5–9, #14.** Close the upstream rail budget including the new loads. Validate switch proof, independent current limits, interruption latency, energy containment, discharge and restart under loss of bias or a broken measurement path.
+2. **#16–18, #22.** Place and time the phase logic for the actual device. Complete external arm authority and calibrated command generation. Reconcile [available AC power](consolidation/aux/Capacity.md) with dispatch before assigning settings. Check the response to battery removal without automatic restart.
+3. **#10–13, #20–24.** Review package and land tolerances, retention, capacitor pairing, installation and heat. Decide the [front-entry clock head](consolidation/head/) after thermal, insulation and contact checks. Complete the bank, controller, dock and inverter circuitry. The three-source line model is within 15 ns. Longer configurations still exceed it.
+4. **#19, #25–30.** Repeat schematic, layout, mechanical and independent safety review on the complete configuration. Require a separate [recorded release](engineering/Signoff.csv) before each physical stage.
 
 ## Work sequence
 

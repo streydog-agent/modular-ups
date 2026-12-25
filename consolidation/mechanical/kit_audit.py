@@ -7,7 +7,7 @@ import Part
 from screen import rows
 
 D=Path(__file__).resolve().parent
-def read_models(name):
+def read_models(name,section='Power'):
     with ZipFile(D/(name+'.FCStd')) as archive:
         assert archive.testzip() is None
         root=ET.fromstring(archive.read('Document.xml'))
@@ -16,7 +16,7 @@ def read_models(name):
             record=pr.find('Property[@name="Shape"]/Part')
             if record is None:continue
             label=pr.find('Property[@name="Label"]/String').get('value')
-            if name!='Power' and not label.endswith('   /   Power'):continue
+            if name in ('Packed','Deployed') and not label.endswith('   /   '+section):continue
             # These exported Part compounds carry absolute positions in their
             # shape records. Verify the feature transform has not changed.
             pl=pr.find('Property[@name="Placement"]/PropertyPlacement')
@@ -29,14 +29,14 @@ def signature(solid,shift):
     center=solid.CenterOfMass-shift
     return (solid.Volume,solid.Area,*center)
 
-def audit():
-    reference=[signature(s,App.Vector()) for _,shape in read_models('Power') for s in shape.Solids]
+def audit(section):
+    reference=[signature(s,App.Vector()) for _,shape in read_models(section) for s in shape.Solids]
     table=[]
     for model in ('Packed','Deployed'):
-        positions=dict(read_models(model))
+        positions=dict(read_models(model,section))
         assert len(positions)==3
         for i in range(3):
-            key='Source'+str(i+1)+'   /   Power'
+            key='Source'+str(i+1)+'   /   '+section
             shift=App.Vector(86*i,0,0)
             if model=='Packed':shift+=App.Vector(21,6,6)
             test=[signature(s,shift) for s in positions[key].Solids]
@@ -52,7 +52,8 @@ def audit():
                 err=[max(old,abs(a-b)) for old,a,b in zip(err,r,item)]
             assert not remaining
             table.append([model,key.strip(),*shift,len(test),*[round(x,9) for x in err],'PASS','HOLD'])
-    rows('InstalledPower.csv','configuration,board,dx,dy,dz,solids,max_dV_mm3,max_dA_mm2,max_dx_mm,max_dy_mm,max_dz_mm,comparison,release',table)
-    print('Verified',len(table),'installed Power copies against',len(reference),'individual solids per board')
+    rows('Installed'+section+'.csv','configuration,board,dx,dy,dz,solids,max_dV_mm3,max_dA_mm2,max_dx_mm,max_dy_mm,max_dz_mm,comparison,release',table)
+    print('Verified',len(table),'installed',section,'copies against',len(reference),'individual solids per board')
 
-if __name__=='__main__':audit()
+if __name__=='__main__':
+    for section in ('Power','Control','Harness'):audit(section)
