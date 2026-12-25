@@ -14,23 +14,10 @@ import pcbnew as pcb
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
 CARD = HERE / 'Power.kicad_pcb'
-OMITTED = {'J555','J558','J559'}
+OMITTED = {'J555','J558','J559','J556','J557'}
 
-def expected():
-    """Prior two card schematics and system pin intent, independently."""
-    raw={}
-    with (REPO/'l32/electrical/intended_nets.csv').open() as f:
-        for row in csv.DictReader(f):
-            if row['Sheet'] in {'M05','M11'}:
-                raw[row['Ref'],int(row['Pin'])]=row['Net']
-    remap={'D502':(2,1),'Q502':(2,1,3),'Q503':(2,1,3),'D503':(1,2,1),'D504':(1,2,1)}
-    for k in range(502,510): remap['C'+str(k)]=(1,2)
-    for k in range(512,516): remap['R'+str(k)]=(1,2)
-    result={(r,str(p)):raw[r,i] for r,order in remap.items() for p,i in enumerate(order,1)}
-    for r,names in {551:['SW1'],552:['PGND'],553:['OUT_AN'],554:['PGND'],
-                    556:['LO1','PGND'],557:['HO1','SW1']}.items():
-        result.update({('J'+str(r),str(i)):n for i,n in enumerate(names,1)})
-    return result
+from audit_capture import expected
+from models import model_name
 
 def run(*args):
     subprocess.run(['kicad-cli',*args],cwd=HERE,check=True,stdout=subprocess.DEVNULL)
@@ -65,23 +52,33 @@ def review():
             assert not was.keys() & before.keys()
             before.update(was)
         assert {r for r,p in before.keys()-now.keys()}==OMITTED
-        assert now=={k:n for k,n in before.items() if k[0] not in OMITTED}
+        assert all(now[k]==n for k,n in before.items() if k[0] not in OMITTED)
         assert now==expected()
 
     config=json.loads(CARD.with_suffix('.kicad_pro').read_text())
     ds=config['board']['design_settings']
-    assert not ds['drc_exclusions'] and ds['rules']['min_clearance']==.30
+    assert not ds['drc_exclusions'] and ds['rules']['min_clearance']==.20
+    assert ds['rules']['min_hole_clearance']==.30 and ds['rules']['min_track_width']==.20
     b=pcb.LoadBoard(str(CARD))
     assert b.GetCopperLayerCount()==4
-    assert len(b.GetFootprints())==25
+    assert len(b.GetFootprints())==83
     assert abs(pcb.ToMM(b.GetDesignSettings().GetBoardThickness())-1.6)<1e-6
     pads={}
     terminals=[]
+    models=[]
     legs={'Q502':59.5,'Q503':43.5,'D503':27.5,'D504':11.5}
     for fp in b.GetFootprints():
         ref=fp.GetReference()
+        shape=model_name(ref,str(fp.GetFPID().GetLibItemName()))
+        if shape:
+            filename=shape+'.step'
+            assert [m.m_Filename for m in fp.Models()]==['${KIPRJMOD}/Shapes/'+filename]
+            assert (HERE/'Shapes'/filename).is_file()
+            models.append(shape)
+        else:
+            assert not fp.Models()
         if ref in legs:
-            assert fp.GetFPID().GetLibItemName()=='TO-220-3_Horizontal_TabUp' and fp.GetLayer()==pcb.F_Cu
+            assert fp.GetFPID().GetLibItemName()=='TO-220-3_Horizontal_TabUp_D140' and fp.GetLayer()==pcb.F_Cu
         if ref in ('C502','C503'):
             assert fp.GetLayer()==pcb.B_Cu
         for pad in fp.Pads():
@@ -94,11 +91,17 @@ def review():
                 assert abs(u-legs[ref]-2.54*(int(pin)-2))<1e-6 and abs(v-24.35)<1e-6
             if ref in ('C502','C503'):
                 assert u==19 and v==(30.5 if ref=='C502' else 45.5)+5*(int(pin)-1)
+            if ref in legs:
+                assert abs(pcb.ToMM(pad.GetDrillSize().x)-1.40)<1e-6
+            if ref=='U501':
+                assert fp.GetLayer()==pcb.B_Cu and fp.GetFPID().GetLibItemName()=='PHP0048C'
             if ref.startswith('J'):
-                assert pad.IsOnLayer(pcb.F_Cu)
+                front=int(ref[1:])<570
+                assert pad.IsOnLayer(pcb.F_Cu if front else pcb.B_Cu)
                 assert not pad.IsOnLayer(pcb.F_Paste) and not pad.IsOnLayer(pcb.B_Paste)
-                terminals.append([ref,pin,n,u,v,round(77-u,4),round(107+v,4),90.5,'HOLD'])
+                terminals.append([ref,pin,n,u,v,round(77-u,4),round(107+v,4),90.5 if front else 88.9,'HOLD'])
     assert pads==now
+    assert len(models)==64 and len(set(models))==15
     tracks=list(b.GetTracks())
     via_ct=sum(t.GetClass()=='PCB_VIA' for t in tracks)
     zones=list(b.Zones())
@@ -108,6 +111,7 @@ def review():
         w.writerow('reference,pin,net,u_mm,v_mm,source_x_mm,source_y_mm,source_z_mm,release'.split(','))
         w.writerows(sorted(terminals))
     return dict(kicad=dr['kicad_version'],footprints=len(b.GetFootprints()),numbered_pads=len(pads),
+                models_placed=len(models),model_types=len(set(models)),
                 prior_numbered_pads=len(before),eliminated_lands=sorted(OMITTED),via_count=via_ct,
                 track_segments=len(tracks)-via_ct,filled_zones=len(zones),layers=b.GetCopperLayerCount(),
                 ERC=0,DRC=0,unconnected=0,schematic_parity=0,source_map='PASS',release='HOLD')

@@ -25,10 +25,10 @@ BoostLeg,J553,1,OUT_AN,Power,J553,1,same
 BoostLeg,J554,1,PGND,Power,J554,1,same
 BoostLeg,J555,1,HV_LOCAL,Power,,,direct copper
 BoostLeg,J555,2,PGND,Power,,,direct copper
-BoostLeg,J556,1,LO1,Power,J556,1,same
-BoostLeg,J556,2,PGND,Power,J556,2,same
-BoostLeg,J557,1,HO1,Power,J557,1,same
-BoostLeg,J557,2,SW1,Power,J557,2,same
+BoostLeg,J556,1,LO1,Power,U501,20,direct gate drive
+BoostLeg,J556,2,PGND,Power,U501,18,direct gate drive
+BoostLeg,J557,1,HO1,Power,U501,22,direct gate drive
+BoostLeg,J557,2,SW1,Power,U501,24,direct gate drive
 BoostLeg,Q502,1,GL,Power,Q502,1,same
 BoostLeg,Q502,2,SW1,Power,Q502,2,same
 BoostLeg,Q502,3,PGND,Power,Q502,3,same

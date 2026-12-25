@@ -219,28 +219,78 @@ Power,C506   /   2u2 100V,component,1,51.1775,123.2795,90.58,53.5825,126.7205,92
 Power,C507   /   2u2 100V,component,1,47.9175,123.2795,90.58,50.3225,126.7205,92.58
 Power,C508   /   2u2 100V,component,1,44.6575,123.2795,90.58,47.0625,126.7205,92.58
 Power,C509   /   2u2 100V,component,1,41.3975,123.2795,90.58,43.8025,126.7205,92.58
+Power,C510   /   4u7 X7R 25V,component,1,30.65,126.65,86.92,34.05,128.45,88.82
+Power,C511   /   2u2 X7R 25V,component,1,42.55,118.7,87.37,44.75,120.1,88.82
+Power,C512   /   470n X7R 25V,component,1,36.5,124.85,87.37,38.7,126.25,88.82
+Power,C513   /   1n C0G,component,1,44.375,124.375,87.82,46.125,125.325,88.82
+Power,C514   /   22n X7R,component,1,25.325,125.075,87.82,27.075,126.025,88.82
+Power,C515   /   10n X7R,component,1,40.425,111.075,87.82,42.175,112.025,88.82
+Power,C516   /   4u7 X7R 16V,component,1,49.75,116.05,90.58,53.15,117.85,92.48
+Power,C517   /   3n3 C0G,component,1,41.275,123.775,87.82,43.025,124.725,88.82
+Power,C518   /   100n X7R 25V,component,1,32.325,124.975,87.82,34.075,125.925,88.82
+Power,C519   /   1n C0G,component,1,20.075,120.375,87.82,21.825,121.325,88.82
+Power,C520   /   100n X7R,component,1,25.375,122.975,87.82,27.125,123.925,88.82
+Power,C521   /   100n X7R,component,1,41.175,115.625,87.82,42.125,117.375,88.82
+Power,C522   /   100p C0G 100V,component,1,43.725,113.125,87.82,45.475,114.075,88.82
+Power,C523   /   100p C0G 100V,component,1,46.075,118.925,87.82,47.825,119.875,88.82
+Power,C524   /   10n X7R 100V,component,1,24.875,118.525,87.82,26.625,119.475,88.82
+Power,C525   /   22p C0G,component,1,20.475,121.975,87.82,22.225,122.925,88.82
+Power,C526   /   22p C0G,component,1,47.575,124.675,87.82,49.325,125.625,88.82
+Power,C527   /   100n X7R 25V,component,1,20.325,123.675,87.82,22.075,124.625,88.82
+Power,C601   /   10n X7R,component,1,33.025,109.725,90.58,34.775,110.675,91.58
 Power,D502   /   100 V clamp / HOLD,component,1,23.2864,121.5165,90.58,28.7587,124.8835,93.28
+Power,D511   /   DFLS1100Q-7,component,1,35.7,126.985,87.82,39.6,128.915,88.82
+Power,D512   /   BAT54HT1G,component,1,44.875,115.15,87.82,46.225,117.85,88.82
+Power,D513   /   BAT54HT1G,component,1,42.875,115.15,87.82,44.225,117.85,88.82
+Power,Q570   /   BSS138W-7-F,component,1,50.825,116.9,87.72,53.275,119.1,88.82
+Power,R1802   /   10k,component,1,40.825,109.525,90.58,42.575,110.475,91.58
+Power,R510   /   24R9 1%,component,1,41.575,118.525,90.58,43.325,119.475,91.58
+Power,R511   /   3R3,component,1,41.05,126.95,87.37,43.25,128.35,88.82
 Power,R512   /   2R2,component,1,19.3185,126.5383,90.58,20.7615,129.0617,91.63
 Power,R513   /   2R2,component,1,35.3185,126.5383,90.58,36.7615,129.0617,91.63
 Power,R514   /   10k,component,1,16.1283,127.0785,90.58,18.6517,128.5215,91.63
 Power,R515   /   10k,component,1,32.1283,127.0785,90.58,34.6517,128.5215,91.63
-Power,Terminal lands,lands,62,14.0075,108.5,88.85,68.9925,158.75,90.55
-Power,Q502   /   TO-220 tab up,component,1,11.8,135.16,91.0,23.2,150.81,96.0
-Power,Q502.1   /   formed lead,lead,1,19.59,130.9,88.0,20.49,135.16,93.45
-Power,Q502.2   /   formed lead,lead,1,17.05,130.9,88.0,17.95,135.16,93.45
-Power,Q502.3   /   formed lead,lead,1,14.51,130.9,88.0,15.41,135.16,93.45
-Power,Q503   /   TO-220 tab up,component,1,27.8,135.16,91.0,39.2,150.81,96.0
-Power,Q503.1   /   formed lead,lead,1,35.59,130.9,88.0,36.49,135.16,93.45
-Power,Q503.2   /   formed lead,lead,1,33.05,130.9,88.0,33.95,135.16,93.45
-Power,Q503.3   /   formed lead,lead,1,30.51,130.9,88.0,31.41,135.16,93.45
-Power,D503   /   TO-220 tab up,component,1,43.8,135.16,91.0,55.2,150.81,96.0
-Power,D503.1   /   formed lead,lead,1,51.59,130.9,88.0,52.49,135.16,93.45
-Power,D503.2   /   formed lead,lead,1,49.05,130.9,88.0,49.95,135.16,93.45
-Power,D503.3   /   formed lead,lead,1,46.51,130.9,88.0,47.41,135.16,93.45
-Power,D504   /   TO-220 tab up,component,1,59.8,135.16,91.0,71.2,150.81,96.0
-Power,D504.1   /   formed lead,lead,1,67.59,130.9,88.0,68.49,135.16,93.45
-Power,D504.2   /   formed lead,lead,1,65.05,130.9,88.0,65.95,135.16,93.45
-Power,D504.3   /   formed lead,lead,1,62.51,130.9,88.0,63.41,135.16,93.45
+Power,R516   /   40k2 0.1%,component,1,28.325,110.325,87.82,30.075,111.275,88.82
+Power,R517   /   39k2 1%,component,1,28.325,111.975,87.82,30.075,112.925,88.82
+Power,R518   /   68k1 0.1%,component,1,44.425,122.425,87.82,46.175,123.375,88.82
+Power,R519   /   68k1 0.1%,component,1,20.525,118.725,87.82,22.275,119.675,88.82
+Power,R520   /   34k8 0.1%,component,1,41.275,125.425,87.82,43.025,126.375,88.82
+Power,R521   /   10k,component,1,36.625,108.025,90.58,38.375,108.975,91.58
+Power,R522   /   20k,component,1,47.125,111.175,90.58,48.875,112.125,91.58
+Power,R524   /   20k,component,1,47.125,112.825,90.58,48.875,113.775,91.58
+Power,R525   /   95k3 1%,component,1,49.025,119.125,90.58,50.775,120.075,91.58
+Power,R526   /   10k,component,1,16.575,119.775,87.82,18.325,120.725,88.82
+Power,R527   /   9k09 0.1%,component,1,43.725,111.125,87.82,45.475,112.075,88.82
+Power,R528   /   536R 1%,component,1,47.725,122.675,87.82,49.475,123.625,88.82
+Power,R529   /   0R,component,1,29.075,124.975,87.82,30.825,125.925,88.82
+Power,R570   /   95k3 1%,component,1,22.225,114.175,87.82,23.975,115.125,88.82
+Power,R571   /   1R 0.1%,component,1,47.225,114.975,87.82,48.975,115.925,88.82
+Power,R572   /   1R 0.1%,component,1,47.225,117.075,87.82,48.975,118.025,88.82
+Power,R573   /   100R,component,1,50.925,113.025,87.82,52.675,113.975,88.82
+Power,R574   /   47k,component,1,50.925,114.625,87.82,52.675,115.575,88.82
+Power,R607   /   10k,component,1,44.125,111.125,90.58,45.875,112.075,91.58
+Power,R610   /   10k,component,1,33.025,108.025,90.58,34.775,108.975,91.58
+Power,U501   /   LM5170QPHPRQ1  PHP0048C,component,1,30.4,115.4,87.62,37.6,122.6,88.66
+Power,U501   /   pin one,mark,1,31.04,116.04,87.62,31.86,116.86,87.7
+Power,U501.49   /   exposed pad,lead,1,31.7,116.7,88.66,36.3,121.3,88.82
+Power,U501.1-48   /   gull wings,lead,48,29.4,114.4,88.22,38.6,123.6,88.82
+Power,Terminal lands,lands,213,13.91,108.0,88.85,69.09,158.75,90.55
+Power,Q502   /   TO-220 tab up,component,1,12.32,137.65,91.3,22.68,153.4,96.0
+Power,Q502.1   /   formed lead,lead,1,19.36,131.115,88.0,20.72,137.65,93.31
+Power,Q502.2   /   formed lead,lead,1,16.82,131.115,88.0,18.18,137.65,93.31
+Power,Q502.3   /   formed lead,lead,1,14.28,131.115,88.0,15.64,137.65,93.31
+Power,Q503   /   TO-220 tab up,component,1,28.32,137.65,91.3,38.68,153.4,96.0
+Power,Q503.1   /   formed lead,lead,1,35.36,131.115,88.0,36.72,137.65,93.31
+Power,Q503.2   /   formed lead,lead,1,32.82,131.115,88.0,34.18,137.65,93.31
+Power,Q503.3   /   formed lead,lead,1,30.28,131.115,88.0,31.64,137.65,93.31
+Power,D503   /   TO-220 tab up,component,1,44.3,137.65,91.4,54.7,153.4,96.0
+Power,D503.1   /   formed lead,lead,1,51.265,131.0,88.0,52.815,137.65,93.44
+Power,D503.2   /   formed lead,lead,1,48.725,131.0,88.0,50.275,137.65,93.44
+Power,D503.3   /   formed lead,lead,1,46.185,131.0,88.0,47.735,137.65,93.44
+Power,D504   /   TO-220 tab up,component,1,60.3,137.65,91.4,70.7,153.4,96.0
+Power,D504.1   /   formed lead,lead,1,67.265,131.0,88.0,68.815,137.65,93.44
+Power,D504.2   /   formed lead,lead,1,64.725,131.0,88.0,66.275,137.65,93.44
+Power,D504.3   /   formed lead,lead,1,62.185,131.0,88.0,63.735,137.65,93.44
 Power,C502   /   sleeve,component,1,12.5,133.5,75.5,54.5,146.5,88.5
 Reserved,C502   /   vent reserve,reservation,1,7.5,134.2,76.2,12.5,145.8,87.8
 Power,C502.1   /   formed lead,lead,1,54.5,137.1,81.6,58.4,137.9,91.4
@@ -249,3 +299,43 @@ Power,C503   /   sleeve,component,1,12.5,148.5,75.5,54.5,161.5,88.5
 Reserved,C503   /   vent reserve,reservation,1,7.5,149.2,76.2,12.5,160.8,87.8
 Power,C503.1   /   formed lead,lead,1,54.5,152.1,81.6,58.4,152.9,91.4
 Power,C503.2   /   formed lead,lead,1,54.5,157.1,81.6,58.4,157.9,91.4
+Power,J551   /   formed copper,link,1,23.9,100.0,90.75,30.6,115.8,95.65
+Power,J551   /   joint allowance,bond,1,27.4,111.0,90.55,30.6,115.8,90.75
+Power,J551   /   insulation,cover,1,23.7,100.0,90.6,30.8,115.8,95.8
+Power,J552   /   formed copper,link,1,18.9,100.0,90.75,22.1,115.8,95.65
+Power,J552   /   joint allowance,bond,1,18.9,111.0,90.55,22.1,115.8,90.75
+Power,J552   /   insulation,cover,1,18.7,100.0,90.6,22.3,115.8,95.8
+Power,J553   /   formed copper,link,1,63.9,100.0,90.75,67.1,115.8,95.65
+Power,J553   /   joint allowance,bond,1,63.9,111.0,90.55,67.1,115.8,90.75
+Power,J553   /   insulation,cover,1,63.7,100.0,90.6,67.3,115.8,95.8
+Power,J554   /   formed copper,link,1,55.9,100.0,90.75,62.1,115.8,95.65
+Power,J554   /   joint allowance,bond,1,55.9,111.0,90.55,59.1,115.8,90.75
+Power,J554   /   insulation,cover,1,55.7,100.0,90.6,62.3,115.8,95.8
+Harness,J570   /   V10_AUX   /   contact allowance,bond,1,34.7,108.35,88.25,35.3,109.65,88.85
+Harness,J570   /   V10_AUX   /   external stub,stub,1,34.7,105.95,84.0,35.3,108.35,88.85
+Harness,J571   /   PGND   /   contact allowance,bond,1,32.95,108.35,88.25,33.55,109.65,88.85
+Harness,J571   /   PGND   /   external stub,stub,1,32.95,105.95,84.0,33.55,108.35,88.85
+Harness,J572   /   UVLO_D   /   contact allowance,bond,1,36.45,108.35,88.25,37.05,109.65,88.85
+Harness,J572   /   UVLO_D   /   external stub,stub,1,36.45,105.95,84.0,37.05,108.35,88.85
+Harness,J573   /   EN_PWM   /   contact allowance,bond,1,45.2,108.35,88.25,45.8,109.65,88.85
+Harness,J573   /   EN_PWM   /   external stub,stub,1,45.2,105.95,84.0,45.8,108.35,88.85
+Harness,J574   /   NFAULT_D   /   contact allowance,bond,1,52.2,108.35,88.25,52.8,109.65,88.85
+Harness,J574   /   NFAULT_D   /   external stub,stub,1,52.2,105.95,84.0,52.8,108.35,88.85
+Harness,J575   /   SYNCIN   /   contact allowance,bond,1,43.45,108.35,88.25,44.05,109.65,88.85
+Harness,J575   /   SYNCIN   /   external stub,stub,1,43.45,105.95,84.0,44.05,108.35,88.85
+Harness,J576   /   CMD_A   /   contact allowance,bond,1,38.2,108.35,88.25,38.8,109.65,88.85
+Harness,J576   /   CMD_A   /   external stub,stub,1,38.2,105.95,84.0,38.8,108.35,88.85
+Harness,J577   /   AGND   /   contact allowance,bond,1,39.95,108.35,88.25,40.55,109.65,88.85
+Harness,J577   /   AGND   /   external stub,stub,1,39.95,105.95,84.0,40.55,108.35,88.85
+Harness,J578   /   IOUT1   /   contact allowance,bond,1,46.95,108.35,88.25,47.55,109.65,88.85
+Harness,J578   /   IOUT1   /   external stub,stub,1,46.95,105.95,84.0,47.55,108.35,88.85
+Harness,J579   /   CSA1   /   contact allowance,bond,1,48.7,108.35,88.25,49.3,109.65,88.85
+Harness,J567   /   CSA1   /   contact allowance,bond,1,74.1,105.1,13.35,75.25,105.7,13.95
+Harness,J579   /   CSA1   /   J567,pair,1,48.7,105.1,12.9,79.5,109.7,88.85
+Harness,J580   /   CSB1   /   contact allowance,bond,1,50.45,108.35,88.25,51.05,109.65,88.85
+Harness,J566   /   CSB1   /   contact allowance,bond,1,74.1,102.9,13.35,75.25,103.5,13.95
+Harness,J580   /   CSB1   /   J566,pair,1,50.45,102.9,12.9,79.5,108.9,88.85
+Harness,J581   /   SYNCOUT   /   contact allowance,bond,1,41.7,108.35,88.25,42.3,109.65,88.85
+Harness,J581   /   SYNCOUT   /   external stub,stub,1,41.7,105.95,84.0,42.3,108.35,88.85
+Harness,J582   /   FAST_TRIP   /   contact allowance,bond,1,53.95,108.35,88.25,54.55,109.65,88.85
+Harness,J582   /   FAST_TRIP   /   external stub,stub,1,53.95,105.95,84.0,54.55,108.35,88.85

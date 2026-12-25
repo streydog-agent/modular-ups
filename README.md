@@ -12,9 +12,11 @@ A portable 48 V power system designed to combine batteries of different voltages
 
 [Design and test results](consolidation/README.md) · [Copper and component locations](consolidation/review/Boards.pdf) · [Schematics](consolidation/review/Schematics.pdf) · [Offline interactive viewer](consolidation/review/Explore.html) · [FreeCAD source module](consolidation/mechanical/Source.FCStd)
 
-![Installed two-board positions, bulk capacitors and control PCB](consolidation/review/Overview.png)
+![Battery module and rear face of Power with LM5170-Q1 and local drive](consolidation/review/Overview.png)
 
-[Power](consolidation/power/) places the switching stage and bulk capacitors at the cooled roof. [Control](consolidation/control/) combines the input cutoff, branch protection, interlock and isolated clock receiver near the floor. Three modules, the [existing clock master](boards/clock/ClockHead.kicad_pro) and [combined cap](consolidation/tail/) use eight PCBs in the routed subset. All three changed designs passed [local KiCad checks](consolidation/review/Native.csv). Internal wiring, safety circuits, capacitor sharing and thermal margins remain open.
+**The LM5170-Q1 is U501 on the back of [Power](consolidation/power/)**, centered at (43, 12) mm in KiCad. Open the [annotated layout](consolidation/review/Controller.png), [FreeCAD underside view](consolidation/mechanical/Power.FCStd) or [pin and loop review](consolidation/boost/). Both gate drives stay on Power. A dedicated pair runs to R501 on Control.
+
+Power places the switching stage and bulk capacitors at the cooled roof. [Control](consolidation/control/) combines the input cutoff, branch protection, interlock and isolated clock receiver near the floor. Three modules, the [existing clock master](boards/clock/ClockHead.kicad_pro) and [combined cap](consolidation/tail/) use eight PCBs in the routed subset. All three changed designs passed [local KiCad checks](consolidation/review/Native.csv). The local current loop requires external bias, an independent shutdown path, a calibrated command and conditioned phase pulses. Internal wiring, capacitor sharing and thermal margins remain open. At 9 A nominal a modeled tolerance corner reaches 10.055 A including auxiliaries. The [offline pin calculation](consolidation/boost/Command.csv) reduces the target. A hardware clamp and measured proof are still required.
 
 The [nine earlier layouts](boards/README.md) and [phase 1–4 evidence](engineering/README.md) remain available for comparison. **Fabrication and power remain on hold.**
 
@@ -50,7 +52,7 @@ Open the project in KiCad 9 with its sibling library folder intact. Each hierarc
 | Expanded bank | [Upgrade_L32](l32/electrical/upgrade/Upgrade_L32.kicad_pro) | [PDF](l32/electrical/Upgrade_L32.pdf) |
 | Instrument only | [Instrument_L32](l32/electrical/instrument/Instrument_L32.kicad_pro) | [PDF](l32/electrical/Instrument_L32.pdf) |
 
-Start with M05 for power conversion, M11 for the LM5170-Q1, M12–M14 for protection and cooling, and S18/M18 for clock distribution. The [net audit](l32/electrical/verification/net_audit.md) covers schematic connections. The earlier [L3.1 space study](l31/floorplan/README.md) contains only drawing-layer graphics. All system-level symbols remain excluded from direct board transfer. The routed cards have their own physical schematics.
+For the implemented controller, use the [Power schematic](consolidation/power/Power.kicad_sch) and [pin changes](consolidation/power/Capture.md). In the original system study see M05 for power conversion, M11 for the LM5170-Q1, M12–M14 for protection and cooling, and S18/M18 for clock distribution. The [net audit](l32/electrical/verification/net_audit.md) covers schematic connections. The earlier [L3.1 space study](l31/floorplan/README.md) contains only drawing-layer graphics. All system-level symbols remain excluded from direct board transfer. The routed cards have their own physical schematics.
 
 | Quantity | L3.2 interpretation |
 | --- | --- |

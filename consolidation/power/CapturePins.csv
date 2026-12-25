@@ -1,0 +1,198 @@
+ref,pin,function,electrical_type,net,prior_sheet,prior_pin,prior_function,prior_net,treatment,release
+U501,1,CSA2,input,PGND,M11,1,CSA2,CSA2_H,disabled channel,HOLD
+U501,2,CSB2,input,PGND,M11,2,CSB2,CSB2_H,disabled channel,HOLD
+U501,3,NC,no_connect,unconnected-(U501-NC-Pad3),M11,3,NC,NC,intentional NC,HOLD
+U501,4,VINX,output,VINX,M11,4,VINX,VINX,match,HOLD
+U501,5,NC,no_connect,unconnected-(U501-NC-Pad5),M11,5,NC,NC,intentional NC,HOLD
+U501,6,VIN,input,HV_LOCAL,M11,6,VIN,HV_LOCAL,match,HOLD
+U501,7,NC,no_connect,unconnected-(U501-NC-Pad7),M11,7,NC,NC,intentional NC,HOLD
+U501,8,RAMP2,input,RAMP2_H,M11,8,RAMP2,RAMP2_H,match,HOLD
+U501,9,OVPA,input,OVPA,M11,9,OVPA,OVPA,match,HOLD
+U501,10,UVLO,input,UVLO_D,M11,10,UVLO,UVLO_D,match,HOLD
+U501,11,COMP2,output,COMP2_H,M11,11,COMP2,COMP2_H,match,HOLD
+U501,12,SS,input,SS_D,M11,12,SS,SS_D,match,HOLD
+U501,13,SW2,input,PGND,M11,13,SW2,SW2_H,disabled channel,HOLD
+U501,14,HB2,power_in,V10_AUX,M11,14,HB2,HB2_H,disabled channel,HOLD
+U501,15,HO2,bidirectional+no_connect,unconnected-(U501-HO2-Pad15),M11,15,HO2,NC,intentional NC,HOLD
+U501,16,NC,no_connect,unconnected-(U501-NC-Pad16),M11,16,NC,NC,intentional NC,HOLD
+U501,17,LO2,bidirectional+no_connect,unconnected-(U501-LO2-Pad17),M11,17,LO2,NC,intentional NC,HOLD
+U501,18,PGND,power_in,PGND,M11,18,PGND,PGND,match,HOLD
+U501,19,VCC,power_in,V10_AUX,M11,19,VCC,V10_AUX,match,HOLD
+U501,20,LO1,bidirectional,LO1,M11,20,LO1,LO1,match,HOLD
+U501,21,NC,no_connect,unconnected-(U501-NC-Pad21),M11,21,NC,NC,intentional NC,HOLD
+U501,22,HO1,bidirectional,HO1,M11,22,HO1,HO1,match,HOLD
+U501,23,HB1,power_in,HB1,M11,23,HB1,HB1,match,HOLD
+U501,24,SW1,input,SW1,M11,24,SW1,SW1,match,HOLD
+U501,25,OVPB,input,OVPB,M11,25,OVPB,OVPB,match,HOLD
+U501,26,COMP1,output,COMP1,M11,26,COMP1,COMP1,match,HOLD
+U501,27,nFAULT,bidirectional,NFAULT_D,M11,27,nFAULT,NFAULT_D,match,HOLD
+U501,28,RAMP1,input,RAMP1,M11,28,RAMP1,RAMP1,match,HOLD
+U501,29,OPT,input,AGND,M11,29,OPT,AGND,match,HOLD
+U501,30,IPK,input,IPK,M11,30,IPK,IPK,match,HOLD
+U501,31,VCCA,power_in,VCCA_D,M11,31,VCCA,VCCA_D,match,HOLD
+U501,32,NC,no_connect,unconnected-(U501-NC-Pad32),M11,32,NC,NC,intentional NC,HOLD
+U501,33,BRKS,output,BRKS,M11,33,BRKS,BRKS,match,HOLD
+U501,34,BRKG,output,BRKG,M11,34,BRKG,BRKG,match,HOLD
+U501,35,CSB1,input,CSB_PROT,M11,35,CSB1,CSB_PROT,match,HOLD
+U501,36,CSA1,input,CSA_PROT,M11,36,CSA1,CSA_PROT,match,HOLD
+U501,37,IOUT1,output,IOUT1,M11,37,IOUT1,IOUT1,match,HOLD
+U501,38,IOUT2,passive,AGND,M11,38,IOUT2,IOUT2_H,disabled channel,HOLD
+U501,39,EN1,input,EN_PWM,M11,39,EN1,EN_PWM,match,HOLD
+U501,40,SYNCIN,input,SYNCIN,M11,40,SYNCIN,SYNCIN,match,HOLD
+U501,41,SYNCOUT,output,SYNCOUT,M11,41,SYNCOUT,SYNCOUT,match,HOLD
+U501,42,ISETD,input,AGND,M11,42,ISETD,AGND,match,HOLD
+U501,43,EN2,input,AGND,M11,43,EN2,AGND,match,HOLD
+U501,44,DIR,input,AGND,M11,44,DIR,AGND,match,HOLD
+U501,45,ISETA,bidirectional,CMD_A,M11,45,ISETA,CMD_A,match,HOLD
+U501,46,AGND,power_in,AGND,M11,46,AGND,AGND,match,HOLD
+U501,47,OSC,input,OSC_D,M11,47,OSC,OSC_D,match,HOLD
+U501,48,DT,input,DT_D,M11,48,DT,DT_D,match,HOLD
+U501,49,EP,passive,PGND,M11,49,EP,PGND,match,HOLD
+C502,1,,passive,HV_LOCAL,M05,1,1,HV_LOCAL,match,HOLD
+C502,2,,passive,PGND,M05,2,2,PGND,match,HOLD
+C503,1,,passive,HV_LOCAL,M05,1,1,HV_LOCAL,match,HOLD
+C503,2,,passive,PGND,M05,2,2,PGND,match,HOLD
+C504,1,,passive,HV_LOCAL,M05,1,1,HV_LOCAL,match,HOLD
+C504,2,,passive,PGND,M05,2,2,PGND,match,HOLD
+C505,1,,passive,HV_LOCAL,M05,1,1,HV_LOCAL,match,HOLD
+C505,2,,passive,PGND,M05,2,2,PGND,match,HOLD
+C506,1,,passive,HV_LOCAL,M05,1,1,HV_LOCAL,match,HOLD
+C506,2,,passive,PGND,M05,2,2,PGND,match,HOLD
+C507,1,,passive,HV_LOCAL,M05,1,1,HV_LOCAL,match,HOLD
+C507,2,,passive,PGND,M05,2,2,PGND,match,HOLD
+C508,1,,passive,HV_LOCAL,M05,1,1,HV_LOCAL,match,HOLD
+C508,2,,passive,PGND,M05,2,2,PGND,match,HOLD
+C509,1,,passive,HV_LOCAL,M05,1,1,HV_LOCAL,match,HOLD
+C509,2,,passive,PGND,M05,2,2,PGND,match,HOLD
+C510,1,,passive,V10_AUX,M11,1,1,V10_AUX,match,HOLD
+C510,2,,passive,PGND,M11,2,2,PGND,match,HOLD
+C511,1,,passive,VCCA_D,M11,1,1,VCCA_D,match,HOLD
+C511,2,,passive,AGND,M11,2,2,AGND,match,HOLD
+C512,1,,passive,HB1,M11,1,1,HB1,match,HOLD
+C512,2,,passive,SW1,M11,2,2,SW1,match,HOLD
+C513,1,,passive,RAMP1,M11,1,1,RAMP1,match,HOLD
+C513,2,,passive,AGND,M11,2,2,AGND,match,HOLD
+C514,1,,passive,SS_D,M11,1,1,SS_D,match,HOLD
+C514,2,,passive,AGND,M11,2,2,AGND,match,HOLD
+C515,1,,passive,IOUT1,M11,1,1,IOUT1,match,HOLD
+C515,2,,passive,AGND,M11,2,2,AGND,match,HOLD
+C516,1,,passive,COMP_X,M11,1,1,COMP_X,match,HOLD
+C516,2,,passive,AGND,M11,2,2,AGND,match,HOLD
+C517,1,,passive,COMP1,M11,1,1,COMP1,match,HOLD
+C517,2,,passive,AGND,M11,2,2,AGND,match,HOLD
+C518,1,,passive,V10_AUX,,,,,local component,HOLD
+C518,2,,passive,PGND,,,,,local component,HOLD
+C519,1,,passive,RAMP2_H,,,,,local component,HOLD
+C519,2,,passive,AGND,,,,,local component,HOLD
+C520,1,,passive,COMP2_H,,,,,local component,HOLD
+C520,2,,passive,AGND,,,,,local component,HOLD
+C521,1,,passive,CSA_PROT,,,,,local component,HOLD
+C521,2,,passive,CSB_PROT,,,,,local component,HOLD
+C522,1,,passive,CSA_PROT,,,,,local component,HOLD
+C522,2,,passive,AGND,,,,,local component,HOLD
+C523,1,,passive,CSB_PROT,,,,,local component,HOLD
+C523,2,,passive,AGND,,,,,local component,HOLD
+C524,1,,passive,HV_LOCAL,,,,,local component,HOLD
+C524,2,,passive,PGND,,,,,local component,HOLD
+C525,1,,passive,OVPA,,,,,local component,HOLD
+C525,2,,passive,AGND,,,,,local component,HOLD
+C526,1,,passive,OVPB,,,,,local component,HOLD
+C526,2,,passive,AGND,,,,,local component,HOLD
+C527,1,,passive,V10_AUX,,,,,local component,HOLD
+C527,2,,passive,PGND,,,,,local component,HOLD
+C601,1,,passive,CMD_A,M06,1,1,CMD_A,match,HOLD
+C601,2,,passive,AGND,M06,2,2,AGND,match,HOLD
+D502,1,K,passive,SW1,M05,2,K,SW1,physical pin order,HOLD
+D502,2,A,passive,PGND,M05,1,A,PGND,physical pin order,HOLD
+D503,1,A,passive,LEG_H,M05,1,A,LEG_H,physical pin order,HOLD
+D503,2,K,passive,HV_LOCAL,M05,2,K,HV_LOCAL,physical pin order,HOLD
+D503,3,A,passive,LEG_H,M05,1,A,LEG_H,physical pin order,HOLD
+D504,1,A,passive,HV_LOCAL,M05,1,A,HV_LOCAL,physical pin order,HOLD
+D504,2,K,passive,OUT_AN,M05,2,K,OUT_AN,physical pin order,HOLD
+D504,3,A,passive,HV_LOCAL,M05,1,A,HV_LOCAL,physical pin order,HOLD
+D511,1,K,passive,HB1,M11,2,K,HB1,physical pin order,HOLD
+D511,2,A,passive,BOOT_R,M11,1,A,BOOT_R,physical pin order,HOLD
+D512,1,K,passive,CSA_PROT,,,,,local component,HOLD
+D512,2,A,passive,CSB_PROT,,,,,local component,HOLD
+D513,1,K,passive,CSB_PROT,,,,,local component,HOLD
+D513,2,A,passive,CSA_PROT,,,,,local component,HOLD
+J551,1,Pin_1,passive,SW1,,,,,interface,HOLD
+J552,1,Pin_1,passive,PGND,,,,,interface,HOLD
+J553,1,Pin_1,passive,OUT_AN,,,,,interface,HOLD
+J554,1,Pin_1,passive,PGND,,,,,interface,HOLD
+J570,1,Pin_1,passive,V10_AUX,,,,,interface,HOLD
+J571,1,Pin_1,passive,PGND,,,,,interface,HOLD
+J572,1,Pin_1,passive,UVLO_D,,,,,interface,HOLD
+J573,1,Pin_1,passive,EN_PWM,,,,,interface,HOLD
+J574,1,Pin_1,passive,NFAULT_D,,,,,interface,HOLD
+J575,1,Pin_1,passive,SYNCIN,,,,,interface,HOLD
+J576,1,Pin_1,passive,CMD_A,,,,,interface,HOLD
+J577,1,Pin_1,passive,AGND,,,,,interface,HOLD
+J578,1,Pin_1,passive,IOUT1,,,,,interface,HOLD
+J579,1,Pin_1,passive,CSA1,,,,,interface,HOLD
+J580,1,Pin_1,passive,CSB1,,,,,interface,HOLD
+J581,1,Pin_1,passive,SYNCOUT,,,,,interface,HOLD
+J582,1,Pin_1,passive,FAST_TRIP,,,,,interface,HOLD
+Q502,1,G,input,GL,M05,2,G,GL,physical pin order,HOLD
+Q502,2,D,passive,SW1,M05,1,D,SW1,physical pin order,HOLD
+Q502,3,S,passive,PGND,M05,3,S,PGND,physical pin order,HOLD
+Q503,1,G,input,GH,M05,2,G,GH,physical pin order,HOLD
+Q503,2,D,passive,LEG_H,M05,1,D,LEG_H,physical pin order,HOLD
+Q503,3,S,passive,SW1,M05,3,S,SW1,physical pin order,HOLD
+Q570,1,G,input,TRIP_G,,,,,local component,HOLD
+Q570,2,S,passive,AGND,,,,,local component,HOLD
+Q570,3,D,passive,NFAULT_D,,,,,local component,HOLD
+R1802,1,,passive,SYNCIN,M18,1,1,SYNCIN,match,HOLD
+R1802,2,,passive,AGND,M18,2,2,AGND,match,HOLD
+R510,1,,passive,V10_AUX,M11,1,1,V10_AUX,match,HOLD
+R510,2,,passive,VCCA_D,M11,2,2,VCCA_D,match,HOLD
+R511,1,,passive,V10_AUX,M11,1,1,V10_AUX,match,HOLD
+R511,2,,passive,BOOT_R,M11,2,2,BOOT_R,match,HOLD
+R512,1,,passive,LO1,M11,1,1,LO1,match,HOLD
+R512,2,,passive,GL,M11,2,2,GL,match,HOLD
+R513,1,,passive,HO1,M11,1,1,HO1,match,HOLD
+R513,2,,passive,GH,M11,2,2,GH,match,HOLD
+R514,1,,passive,GL,M11,1,1,GL,match,HOLD
+R514,2,,passive,PGND,M11,2,2,PGND,match,HOLD
+R515,1,,passive,GH,M11,1,1,GH,match,HOLD
+R515,2,,passive,SW1,M11,2,2,SW1,match,HOLD
+R516,1,,passive,OSC_D,M11,1,1,OSC_D,match,HOLD
+R516,2,,passive,AGND,M11,2,2,AGND,match,HOLD
+R517,1,,passive,DT_D,M11,1,1,DT_D,match,HOLD
+R517,2,,passive,AGND,M11,2,2,AGND,match,HOLD
+R518,1,,passive,IPK,M11,1,1,IPK,match,HOLD
+R518,2,,passive,AGND,M11,2,2,AGND,match,HOLD
+R519,1,,passive,OVPA,M11,1,1,OVPA,match,HOLD
+R519,2,,passive,AGND,M11,2,2,AGND,match,HOLD
+R520,1,,passive,OVPB,M11,1,1,OVPB,match,HOLD
+R520,2,,passive,AGND,M11,2,2,AGND,match,HOLD
+R521,1,,passive,SYNCOUT,M11,1,1,SYNCOUT,match,HOLD
+R521,2,,passive,AGND,M11,2,2,AGND,match,HOLD
+R522,1,,passive,BRKS,M11,1,1,BRKS,match,HOLD
+R522,2,,passive,AGND,M11,2,2,AGND,match,HOLD
+R524,1,,passive,BRKG,M11,1,1,BRKG,match,HOLD
+R524,2,,passive,BRKS,M11,2,2,BRKS,match,HOLD
+R525,1,,passive,VINX,M11,1,1,VINX,match,HOLD
+R525,2,,passive,RAMP1,M11,2,2,RAMP1,match,HOLD
+R526,1,,passive,UVLO_D,M11,1,1,UVLO_D,match,HOLD
+R526,2,,passive,AGND,M11,2,2,PGND,reference changed,HOLD
+R527,1,,passive,IOUT1,M11,1,1,IOUT1,match,HOLD
+R527,2,,passive,AGND,M11,2,2,AGND,match,HOLD
+R528,1,,passive,COMP1,M11,1,1,COMP1,match,HOLD
+R528,2,,passive,COMP_X,M11,2,2,COMP_X,match,HOLD
+R529,1,,passive,AGND,,,,,local component,HOLD
+R529,2,,passive,PGND,,,,,local component,HOLD
+R570,1,,passive,VINX,,,,,local component,HOLD
+R570,2,,passive,RAMP2_H,,,,,local component,HOLD
+R571,1,,passive,CSA1,,,,,local component,HOLD
+R571,2,,passive,CSA_PROT,,,,,local component,HOLD
+R572,1,,passive,CSB1,,,,,local component,HOLD
+R572,2,,passive,CSB_PROT,,,,,local component,HOLD
+R573,1,,passive,FAST_TRIP,,,,,local component,HOLD
+R573,2,,passive,TRIP_G,,,,,local component,HOLD
+R574,1,,passive,TRIP_G,,,,,local component,HOLD
+R574,2,,passive,AGND,,,,,local component,HOLD
+R607,1,,passive,EN_PWM,M06,1,1,EN_PWM,match,HOLD
+R607,2,,passive,PGND,M06,2,2,PGND,match,HOLD
+R610,1,,passive,CMD_A,M06,1,1,CMD_A,match,HOLD
+R610,2,,passive,AGND,M06,2,2,AGND,match,HOLD

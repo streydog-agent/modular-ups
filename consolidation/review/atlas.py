@@ -91,15 +91,55 @@ def render():
                 for j,line in enumerate(lines):label(x+19,584+24*j,line,15,muted)
             label(42,715,foot,15,muted)
             if preview: pg.get_pixmap(matrix=fitz.Matrix(1.5,1.5)).save(preview)
-        mechanical('Two boards per battery module',
-          'The six routed circuits now share two rigid PCBs. Their positions preserve the 86 mm chain pitch.',
-          [('Source1','01     /     MODULE','Installed positions',['The power board sits at the roof.','The control board faces the floor.','Both fit the existing housing.']),
-           ('Power','02     /     POWER     •     68 × 56 mm','Switching and storage',['Two 470 µF capacitors mount on','the reverse side. Direct connections','replace the two bulk wires.']),
-           ('Control','03     /     CONTROL     •     70 × 106 mm','Cutoff and protection',['The input switches share a board','with the current monitor, interlock','and isolated clock receiver.'])],
-          'Nominal FreeCAD envelopes at different scales. Housing, magnetics and wiring hidden. Several circuits remain incomplete.','Overview.png')
+        mechanical('U501 now drives the boost stage',
+          'One LM5170-Q1 per battery module     /     Power PCB     /     B.Cu     /     43.0 mm from the left, 12.0 mm from the top in KiCad',
+          [('Source1','01     /     MODULE','Two boards per source',['Power sits at the cooled roof.','A dedicated pair brings the shunt','signal up from Control.']),
+           ('Power','02     /     POWER     •     68 × 56 mm','Rear component face',['The square IC above the two bulk','capacitors is U501. Thirteen pads','along the edge carry its interfaces.']),
+           ('Driver','03     /     U501     •     PHP0048C','Local gate drive',['The 48 leads surround the thermal','pad. LO1 drives Q502 through R512.','HO1 drives Q503 through R513.'])],
+          'FreeCAD geometry at different scales. Housing and magnetics hidden. The external bias, timing and protection circuits remain open.','Overview.png')
+        def package_views():
+            pg=doc.new_page(width=1200,height=750)
+            dark=(.04,.15,.21);teal=(.0,.39,.37);muted=(.27,.39,.44)
+            pg.draw_rect(pg.rect,fill=(.93,.95,.96),color=None)
+            def label(x,y,s,size,color=dark,bold=False):
+                font='DejaVuSans'+('-Bold' if bold else '')
+                pg.insert_text((x,y),s,fontsize=size,fontname='dv'+str(int(bold)),
+                  fontfile='/usr/share/fonts/truetype/dejavu/'+font+'.ttf',color=color)
+            label(42,40,'MODULAR UPS     /     KiCad 9     •     POWER     /     68 × 56 mm',14,teal,True)
+            label(967,40,'ENGINEERING HOLD',15,(.68,.28,.09),True)
+            label(42,91,'Both faces of the boost converter',34,dark,True)
+            for x,name,title,foot in [
+                   (42,'Front','F.Cu    /    Roof side','Left to right    •    D504, D503, Q503 and Q502'),
+                   (611,'Underside','B.Cu    /    Controller side','U501 sits above the two 470 µF capacitors.')]:
+                pg.draw_rect((x,124,x+547,656),fill=(1,1,1),color=None)
+                label(x+21,161,title,19,teal,True)
+                pg.insert_image((x+11,176,x+536,612),filename=name+'.png')
+                label(x+24,637,foot,15,dark)
+            # Positions below refer to the fixed native render framing in native.sh.
+            def tag(x,y,s):
+                width=fitz.get_text_length(s,fontname='hebo',fontsize=13)+16
+                pg.draw_rect((x-width/2,y-14,x+width/2,y+7),fill=(.03,.13,.19),color=(.67,.93,.90),width=.72)
+                pg.insert_text((x-width/2+8,y+1),s,fontsize=13,fontname='hebo',color=(1,1,1))
+            for i,s in enumerate(('D504','D503','Q503','Q502')):tag(162+109*i,456,s)
+            pg.draw_line((850,286),(898,286),color=(1,1,1),width=1.5)
+            pg.draw_circle((850,286),2,color=(1,1,1),fill=(1,1,1))
+            tag(915,289,'U501')
+            tag(759,426,'C502')
+            tag(759,526,'C503')
+            label(42,700,'Direct views from each side. The right image is mirrored relative to the copper maps. Labels are overlays.',15,muted)
+            label(42,724,'KiCad uses the FreeCAD package envelopes. Wiring, thermal interfaces and supports are shown in the assembly models.',15,muted)
+            pg.get_pixmap(matrix=fitz.Matrix(1.65,1.65)).save('BothFaces.png')
+        package_views()
+        b=boards[0]
+        detail=text(52,55,'POWER     /     M11     •     REAR COMPONENT FACE',20,'#6ce4cb',True)+text(52,110,'Boost controller and surrounding circuitry',40,bold=True)
+        detail+=text(52,153,'KiCad top projection    /    B.Cu traces in blue    /    pads in gold    /    U501 centered at (43, 12) mm',20,'#b3c8d6')
+        detail+='<defs><clipPath id="window"><rect x="54" y="197" width="1492" height="689" rx="12"/></clipPath></defs>'
+        detail+='<g clip-path="url(#window)"><g transform="translate(-445,197) scale(30)">'+shape(b,'B.Cu',True)+'</g></g>'
+        detail+=text(52,956,'J579 and J580 sense R501 on Control. R528, C516 and C517 set compensation. D511 and C512 supply the high-side driver.',19,'#b3c8d6')
+        page(svg(1600,1000,detail),'Controller.png')
         mechanical('Three sources and a coded end cap',
           'Eight boards in the routed subset     /     3 × (Power + Control)     +     1 existing ClockHead     +     1 combined Tail',
-          [('Source1','01     /     BATTERY','Wire exits need work',['Straight 3.6 mm leads hit reserved','space. A flatter transition clears in','the model. Its rating is unknown.']),
+          [('Source1','01     /     BATTERY','Four formed copper links',['The insulated bends clear the relay','and logic reserves. Terminations','and current rating remain open.']),
            ('Control','02     /     PHASE CLOCK','Short local clock tap',['The 3-source timing model stays','within 15 ns. Longer chains exceed','the budget in some cases.']),
            ('Tail','03     /     TAIL     •     56 × 40 mm','One passive PCB',['Clock and CAN each have 120 Ω.','HEALTH uses 2.20 kΩ. DOCK uses','3.32 kΩ. All four pairs stay separate.'])],
           'The existing head still needs rear lead clearance. Clock skew, converter stability and current sharing require hardware validation.')
@@ -109,7 +149,7 @@ def render():
             top+=text(50,145,f"{b['w']:g} × {b['h']:g} mm     /     {len(b['parts'])} footprints     /     {len(b['tracks'])} trace segments     /     {len(b['vias'])} vias",20,'#b3c8d6')
             top+=text(1260,52,f"{i+1:02d}    /    DESIGN ONLY",20,'#ffbf76',True)
             footer=text(50,958,'Top projection throughout. Pads in gold. Component boxes and pad shapes are approximate. Open the native KiCad files for exact geometry.',18,'#aac3d0')
-            keys=[['Q502','Q503','D503','D504','D502','C504','C502','C503','J551','J552','J553','J554'],
+            keys=[['U501','Q502','Q503','D503','D504','D502','D511','C512','R528','C516','C517','R571','R572','Q570','C502'],
                   ['Q561','Q562','R501','D501','U505','U530','U531','U534','U535','U536','U539','U631','U632','U634','U1801'],
                   [p['ref'] for p in b['parts']]][i]
             for face in sorted({p['face'] for p in b['parts']},reverse=True):

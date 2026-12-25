@@ -1,16 +1,33 @@
 first,second,nominal_mm,after_0.5mm_total_motion,after_1mm_total_motion,action,release
+Power/U501,Dock/J105A | Termination,2.8956,2.3956,1.8956,PHP0048C body and leads to nearest fixed dock reserve,HOLD
+Power/U501,Power/C502   /   sleeve,11.212,10.712,10.212,Maintain rear access to drive circuitry,HOLD
+Power/U501,Power/Q503.1,7.515,7.015,6.515,Keep high-side gate lead separate from driver body,HOLD
+Power/J551   /   insulation,Power/J552   /   insulation,1.4,0.9,0.4,Side-by-side switch path and local return,HOLD
+Power/J553   /   insulation,Power/J554   /   insulation,1.4,0.9,0.4,Side-by-side output and return,HOLD
+Power/J551   /   insulation,Interfaces/K501,1.7091,1.2091,0.7091,Inner link around drive and contact allocation,HOLD
+Power/J554   /   insulation,Interfaces/K501,1.7091,1.2091,0.7091,Inner link around drive and contact allocation,HOLD
+Power/J551   /   insulation,Cooling/M14 | sealed,1.2,0.7,0.2,Cover to sink roof,HOLD
+Power/J553   /   insulation,Reserved/M06,1.2,0.7,0.2,Overhead segment over logic reservation,HOLD
+Harness/J579   /   CSA1   /   J567,Harness/J580   /   CSB1   /   J566,0.2,-0.3,-0.8,Pair jacket clearance,HOLD
+Harness/J579   /   CSA1   /   J567,Control/Laminate,0.05,-0.45,-0.95,"Near solder joint, includes intended close approach",HOLD
+Harness/J580   /   CSB1   /   J566,Control/Laminate,0.05,-0.45,-0.95,"Near solder joint, includes intended close approach",HOLD
+Harness/J579   /   CSA1   /   J567,Housing/Sidewall,0.5,0.0,-0.5,Wire bend inside sidewall,HOLD
+Harness/J580   /   CSB1   /   J566,Dock/J105B | Float,2.0,1.5,1.0,Maintain space for floating termination,HOLD
+Harness/J580   /   CSB1   /   J566,Dock/P4 | H02,6.7746,6.2746,5.7746,Keep sense leads clear of fourth tee,HOLD
+Harness/J579   /   CSA1   /   J567,"Dock/CAN, RUN",1.8,1.3,0.8,Keep sense leads clear of data bundle,HOLD
+Harness/J579   /   CSA1   /   J567,Interfaces/K501,0.95,0.45,-0.05,Drop into gap beyond contact allowance,HOLD
 Power/C502   /   sleeve,Power/Laminate,0.4,-0.1,-0.6,Allow can placement and sleeve OD variation,HOLD
 Power/C503   /   sleeve,Power/Laminate,0.4,-0.1,-0.6,Allow can placement and sleeve OD variation,HOLD
 Power/C502   /   sleeve,Power/C503   /   sleeve,2.0,1.5,1.0,Verify strain relief and venting at temperature,HOLD
 Power/C502   /   sleeve,Interfaces/L501,1.5,1.0,0.5,"Include clamp, magnetic winding and restraint",HOLD
 Power/C503   /   sleeve,Housing/Rear shield,3.0,2.5,2.0,Maintain room for retention,HOLD
 Power/C502   /   sleeve,Dock/J105A | Termination,1.5,1.0,0.5,Include docking motion,HOLD
-Power/Q502   /   TO,Power/Laminate,0.5,-0.0,-0.5,PCB flatness and standoff,HOLD
-Power/D504   /   TO,Power/Laminate,0.5,-0.0,-0.5,PCB flatness and standoff,HOLD
+Power/Q502   /   TO,Power/Laminate,0.8,0.3,-0.2,PCB flatness and standoff,HOLD
+Power/D504   /   TO,Power/Laminate,0.9,0.4,-0.1,PCB flatness and standoff,HOLD
 Power/Q502   /   TO,Cooling/M14 | sealed,1.0,0.5,0.0,"Allocated to thermal insulator, no tolerance credit",HOLD
 Power/Laminate,Interfaces/K501 | contacts,2.0,1.5,1.0,Complete local wire transition,HOLD
-Power/Q502.1,Dock/J105A | Termination,2.6641,2.1641,1.6641,Clip and control rear lead length,HOLD
-Power/D504.1,Dock/J105B | Float,2.6641,2.1641,1.6641,Clip and control rear lead length,HOLD
+Power/Q502.1,Dock/J105A | Termination,2.7604,2.2604,1.7604,Clip and control rear lead length,HOLD
+Power/D504.1,Dock/J105B | Float,2.7082,2.2082,1.7082,Clip and control rear lead length,HOLD
 Control/U1801,Housing/Isolated floor,2.22,1.72,1.22,"Allow floor insulation, fasteners and cable bend",HOLD
 Control/D501,Housing/Isolated floor,2.22,1.72,1.22,Allow floor insulation and thermal spread,HOLD
 Control/Laminate,Interfaces/L501,2.0615,1.5615,1.0615,Horizontal service gap only,HOLD

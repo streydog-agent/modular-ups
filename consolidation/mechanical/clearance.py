@@ -11,6 +11,23 @@ def measure(pieces):
         d=min(x.distToShape(y)[0] for x in aa for y in bbb)
         return [a,b,round(d,4),round(d-.50,4),round(d-1,4),remark,'HOLD']
     pairs=[
+        ('Power/U501','Dock/J105A | Termination','PHP0048C body and leads to nearest fixed dock reserve'),
+        ('Power/U501','Power/C502   /   sleeve','Maintain rear access to drive circuitry'),
+        ('Power/U501','Power/Q503.1','Keep high-side gate lead separate from driver body'),
+        ('Power/J551   /   insulation','Power/J552   /   insulation','Side-by-side switch path and local return'),
+        ('Power/J553   /   insulation','Power/J554   /   insulation','Side-by-side output and return'),
+        ('Power/J551   /   insulation','Interfaces/K501','Inner link around drive and contact allocation'),
+        ('Power/J554   /   insulation','Interfaces/K501','Inner link around drive and contact allocation'),
+        ('Power/J551   /   insulation','Cooling/M14 | sealed','Cover to sink roof'),
+        ('Power/J553   /   insulation','Reserved/M06','Overhead segment over logic reservation'),
+        ('Harness/J579   /   CSA1   /   J567','Harness/J580   /   CSB1   /   J566','Pair jacket clearance'),
+        ('Harness/J579   /   CSA1   /   J567','Control/Laminate','Near solder joint, includes intended close approach'),
+        ('Harness/J580   /   CSB1   /   J566','Control/Laminate','Near solder joint, includes intended close approach'),
+        ('Harness/J579   /   CSA1   /   J567','Housing/Sidewall','Wire bend inside sidewall'),
+        ('Harness/J580   /   CSB1   /   J566','Dock/J105B | Float','Maintain space for floating termination'),
+        ('Harness/J580   /   CSB1   /   J566','Dock/P4 | H02','Keep sense leads clear of fourth tee'),
+        ('Harness/J579   /   CSA1   /   J567','Dock/CAN, RUN','Keep sense leads clear of data bundle'),
+        ('Harness/J579   /   CSA1   /   J567','Interfaces/K501','Drop into gap beyond contact allowance'),
         ('Power/C502   /   sleeve','Power/Laminate','Allow can placement and sleeve OD variation'),
         ('Power/C503   /   sleeve','Power/Laminate','Allow can placement and sleeve OD variation'),
         ('Power/C502   /   sleeve','Power/C503   /   sleeve','Verify strain relief and venting at temperature'),

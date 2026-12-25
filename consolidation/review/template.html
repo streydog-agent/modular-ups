@@ -8,13 +8,14 @@
 <main><article><h1 id="title"></h1><p id="desc"></p>
 <div class="tools"><div id="layer"></div><label><input type="checkbox" id="labels" checked>References</label><label><input type="checkbox" id="planes" checked>Fills</label></div>
 <div id="frame"></div>
-<div class="tools"><select id="net" aria-label="Highlight a net"></select><button id="clear">Clear</button><button id="minus">−</button><button id="fit">Fit</button><button id="plus">+</button><small>Top projection on every layer</small></div></article>
+<div class="tools"><select id="net" aria-label="Highlight a net"></select><button onclick="inspectController()">Find U501</button><button id="clear">Clear</button><button id="minus">−</button><button id="fit">Fit</button><button id="plus">+</button><small>Top projection on every layer</small></div></article>
 <aside><input type="search" id="search" placeholder="Search by part, old card or net" aria-label="Filter components"><div id="details"></div><div id="index"></div></aside></main>
-<footer>Choose a label for its pins or a trace for its net. References and net names are local to each board. Select B.Cu for the rear capacitors. Gold indicates pads. Footprint bounds and hole depictions are approximate. Use KiCad for exact shapes.</footer>
+<footer>Choose a label for its pins or a trace for its net. References and net names are local to each board. U501 and the bulk capacitors are on B.Cu. Gold indicates pads. Footprint bounds and hole depictions are approximate. Use KiCad for exact shapes.</footer>
 <script>
 const cards=/*BOARDS*/;
 const $=id=>document.getElementById(id), all=q=>document.querySelectorAll(q);
 let b,layer,part,net,scale;
+function inspectController(){choose(cards[0]);select('U501');}
 function add(parent,tag,s,click){let node=document.createElement(tag);node.textContent=s;if(click)node.onclick=click;parent.append(node);return node}
 function choose(card){
  b=card;part=null;net='';layer='All';scale=1;
@@ -26,7 +27,7 @@ function choose(card){
  for(let n of [...new Set([...all('[data-net]')].map(el=>el.dataset.net))].filter(Boolean).sort())$('net').append(new Option(n,n));
  $('layer').replaceChildren();
  for(let l of ['All',...b.layers])add($('layer'),'button',l,()=>{layer=l;draw()});
- $('search').value=''; draw();
+ $('search').value='';$('details').parentNode.scrollTop=0; draw();
 }
 function select(r,n=''){part=b.parts.find(p=>p.ref===r);net=n;
  if(part && (part.face==='B.Cu'||layer==='B.Cu') && part.face!==layer)layer=part.face;
@@ -51,7 +52,11 @@ function draw(){
   add(d,'h2',part.ref+'   '+part.value);add(d,'p',part.function+' · '+part.package);
   add(d,'p','Original design · '+part.prior);add(d,'p','Anchor '+part.origin.join(', ')+' mm · '+part.angle+'° · '+part.face);
   add(d,'p',part.crossref==='local'?'Local board reference':'L3.2 lookup · '+part.crossref+' · '+part.baseline);
-  for(let [pin,n] of part.pins)add(d,'button',(pin||'–')+'   '+(n||'No net'),()=>select(part.ref,n))
+  if(part.ref==='U501') {
+    for(let [k,n] of [['LO1 · Q502','LO1'],['HO1 · Q503','HO1'],['Compensation','COMP1'],['Sync input','SYNCIN'],['Shunt A','CSA_PROT'],['Shunt B','CSB_PROT']])
+        add(d,'button',k,()=>{layer='All';part=null;net='/'+n;draw()});
+  }
+  for(let [pin,n] of part.pins)add(d,'button',(pin||'–')+'  '+(part.pnames[pin-1]||'')+'   '+(n.startsWith('unconnected-')?'Open':n||'No net'),()=>select(part.ref,n))
  }
  if(net){
    add(d,'h2',net); add(d,'p','Connected pads');
@@ -70,5 +75,5 @@ $('frame').onclick=e=>{let el=e.target.closest('[data-component],[data-net]');if
 $('labels').onchange=$('planes').onchange=draw;$('search').oninput=list;
 $('net').onchange=e=>select(null,e.target.value);$('clear').onclick=()=>select(null);
 function zoom(x){scale=Math.min(8,Math.max(1,x));let el=document.querySelector('svg');el.style.width=el.style.height=scale*100+'%'}
-$('plus').onclick=()=>zoom(scale*1.4);$('minus').onclick=()=>zoom(scale/1.4);$('fit').onclick=()=>zoom(1); choose(cards[0]);
+$('plus').onclick=()=>zoom(scale*1.4);$('minus').onclick=()=>zoom(scale/1.4);$('fit').onclick=()=>zoom(1); choose(cards[0]);select('U501');
 </script></html>

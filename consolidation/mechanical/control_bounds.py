@@ -16,7 +16,10 @@ def intersects(left, right):
 def main():
     parts = {p['ref']: p for b in json.loads((D/'../review/geometry.json').read_text())
              if b['id'] == 'Control' for p in b['parts']}
-    others = [r for r in read('Inventory.csv') if r['group'] != 'Control']
+    # The two sense leads span almost the whole housing height. Test
+    # segment bounds, retaining the insulation radius around every bend.
+    others = [r for r in read('Inventory.csv') if r['group'] != 'Control' and r['kind']!='pair']
+    others += read('SignalRegions.csv')
     others += [r for r in read('TerminalTrials.csv') if 'local edge' in r['trial']]
     log = []
     for row in read('../control/placement.csv'):

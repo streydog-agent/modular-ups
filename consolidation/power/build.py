@@ -1,6 +1,8 @@
 #!/usr/bin/python3
-"""Rebuild the consolidated M05 power PCB and its local KiCad 9 schematic."""
-import json
+"""Rebuild the consolidated M05 + M11 power board from the controller capture."""
+import json,math,subprocess,tempfile
+import capture
+import models
 import os
 import re
 from functools import lru_cache
@@ -40,11 +42,11 @@ def begin(name,title,w,h,layers):
     job['meta']['filename']=project+'.kicad_pro'
     job['sheets']=[[root,'Root']]
     settings=job['board']['design_settings']
-    settings['rules']={'min_clearance':0.3,'min_copper_edge_clearance':0.45,
-                       'min_track_width':0.25,'min_through_hole_diameter':0.3,
+    settings['rules']={'min_clearance':0.2,'min_copper_edge_clearance':0.45,
+                       'min_track_width':0.2,'min_through_hole_diameter':0.3,
                        'min_via_annular_width':0.15,'min_hole_clearance':0.3}
     job['net_settings']={'meta':{'version':4},'classes':[
-        {'name':'Default','clearance':0.3,'track_width':0.45,'via_diameter':0.8,'via_drill':0.4,
+        {'name':'Default','clearance':0.2,'track_width':0.45,'via_diameter':0.8,'via_drill':0.4,
         'diff_pair_gap':0.3,'diff_pair_width':0.3,'diff_pair_via_gap':0.3,'microvia_diameter':0.3,
         'microvia_drill':0.1,'bus_width':12,'wire_width':6,'line_style':0,
         'pcb_color':'rgba(0, 0, 0, 0.000)','schematic_color':'rgba(0, 0, 0, 0.000)'}]}
@@ -121,6 +123,7 @@ def component(ref,value,lib_id,fp_id,netnames,x,y,angle=0,legend=None,rear=False
 
 def trace(net,layer,width,*coords):
     for a,b in zip(coords,coords[1:]):
+        if a==b:continue
         t=stable(p.PCB_TRACK(board),('track',net,layer,a,b))
         t.SetLayer(layer)
         t.SetNet(nets[net])
@@ -129,11 +132,11 @@ def trace(net,layer,width,*coords):
         t.SetWidth(mm(width))
         board.Add(t)
 
-def via(net,x,y):
+def via(net,x,y,width=.8,hole=.4):
     t=stable(p.PCB_VIA(board),('via',net,x,y))
     t.SetPosition(at(x,y))
-    t.SetWidth(F,mm(.8))
-    t.SetDrill(mm(.4))
+    t.SetWidth(F,mm(width))
+    t.SetDrill(mm(hole))
     t.SetLayerPair(F,B)
     t.SetNet(nets[net])
     board.Add(t)
@@ -165,56 +168,7 @@ def silk(s,x,y,size=.95,rear=False,rot=0):
     t.SetTextAngleDegrees(rot)
     board.Add(t)
 
-def entry(body):
-    global items
-    items+=1
-    sch.append(body+' (uuid "'+ident(('item',items))+'"))')
-
-def wire(*points):
-    for a,b in zip(points,points[1:]):
-        pts=' '.join('(xy %.4f %.4f)'%(x*1.27,y*1.27) for x,y in (a,b))
-        entry('(wire (pts '+pts+')(stroke (width 0)(type default))')
-
-def label(s,x,y,left=False):
-    entry(f'(label {q(s)} (at {x*1.27:.4f} {y*1.27:.4f} {180 if left else 0}) (effects (font (size 1.14 1.14)) (justify {"right" if left else "left"} bottom))')
-
-def note(s,x,y,size=1.35,bold=False):
-    entry(f'(text {q(s)} (exclude_from_sim no)(at {x*1.27:.4f} {y*1.27:.4f} 0) (effects (font (size {size} {size}) (bold {"yes" if bold else "no"})) (justify left))')
-
-def dot(x,y):
-    entry(f'(junction (at {x*1.27:.4f} {y*1.27:.4f})(diameter 0)(color 0 0 0 0)')
-
-def place(ref,x,y,angle=0,dx=3,dy=-1,align='left'):
-    value,lib_id,fp_id,pins,uid=parts.pop(ref)
-    bom="(in_bom no)" if ref[0] in "JH" else "(in_bom yes)"
-    s=f'(symbol (lib_id {q(lib_id)}) (at {x*1.27:.4f} {y*1.27:.4f} {angle})(unit 1)(exclude_from_sim no){bom}(on_board yes)(dnp no)(uuid "{uid}")'
-    for i,(k,v) in enumerate([('Reference',ref),('Value',value),('Footprint',fp_id),('Datasheet','')]):
-        hidden='(hide yes)' if i>=2 else ''
-        s+=f'(property "{k}" {q(v)} (at {(x+dx)*1.27:.4f} {(y+dy+2*i)*1.27:.4f} {angle%180}) (effects (font (size 1.14 1.14)) (justify {align}) {hidden}))'
-    for no in pins:
-        s+=f'(pin "{no}" (uuid "{ident(ref+no)}"))'
-    s+=f'(instances (project "{project}" (path "/{root}" (reference "{ref}")(unit 1)))))'
-    sch.append(s.replace("(justify center)",""))
-
-def connector(ref,x,y,*names):
-    place(ref,x,y,dx=3)
-    for i,n in enumerate(names):
-        wire((x-8,y+2*i),(x-4,y+2*i))
-        label(n,x-8,y+2*i,True)
-
 def finish():
-    assert not parts, parts
-    s=f'''(kicad_sch (version 20250114) (generator "eeschema")
-(uuid "{root}") (paper "A4")
-(title_block (title "{schematic_title}") (rev "L3.2 / review")
-(comment 1 "10 A average input limit    |    UNPOWERED    |    NO FAB"))
-(lib_symbols
-{chr(10).join(libraries.values())})
-{chr(10).join(sch)}
-(sheet_instances (path "/" (page "1")))
-(embedded_fonts no))
-'''
-    Path(project+'.kicad_sch').write_text(s)
     board.BuildListOfNets()
     p.SaveBoard(project+".kicad_pcb",board)
     out=Path(project+".kicad_pcb")
@@ -251,8 +205,7 @@ def finish():
     pro.write_text(json.dumps(result,indent=2)+"\n")
 
 single='Connector_Generic:Conn_01x01'
-pair='Connector_Generic:Conn_01x02'
-to220='Package_TO_SOT_THT:TO-220-3_Horizontal_TabUp'
+to220='PowerCard:TO-220-3_Horizontal_TabUp_D140'
 
 def local_parts():
     """Project library. A rear-mounted part flips along the local Y axis."""
@@ -282,13 +235,13 @@ def local_parts():
               (pad "1" thru_hole rect (at 0 0)(size 2.5 2.5)(drill 1.2)(layers "*.Cu" "*.Mask"))
               (pad "2" thru_hole circle (at 0 -5)(size 2.5 2.5)(drill 1.2)(layers "*.Cu" "*.Mask"))
               ''','through_hole')
-    for name,X,w,h in [('Power_5x8',[0],5,8),('GatePair_P3_5625',[0,3.5625],1.8,3.6)]:
+    for name,X,w,h in [('Power_5x8',[0],5,8)]:
         pads='\n'.join(f'(pad "{i}" smd roundrect (at {x} 0)(size {w} {h})(layers "F.Cu" "F.Mask")(roundrect_rratio .10))' for i,x in enumerate(X,1))
         footprint(name,'Direct hand solder, no paste. Provide external strain relief.',
                   (-.25-w/2,-.25-h/2,X[-1]+.25+w/2,.25+h/2),'',pads,'smd exclude_from_bom exclude_from_pos_files')
 
 def power():
-    begin('Power','Source   /   M05 commutation and storage',68,56,4)
+    begin('Power','Source   /   M05 + M11 boost control',68,56,4)
     local_parts()
     for ref,x,n in [('Q502',59.5,['GL','SW1','PGND']),('Q503',43.5,['GH','LEG_H','SW1']),
                     ('D503',27.5,['LEG_H','HV_LOCAL','LEG_H']),('D504',11.5,['HV_LOCAL','OUT_AN','HV_LOCAL'])]:
@@ -308,17 +261,12 @@ def power():
         component('R'+str(514+i),'10k','Device:R','Resistor_SMD:R_0805_2012Metric',[g,source],x+2.65,20.8,0)
         trace(g,F,.46,(x,24.35),(x,21.7125),(x+.825,21.7125),(x+1.7375,20.8))
         trace(source,F,.55,(x+5.08,24.35),(x+5.08,22.3175),(x+3.5625,20.8))
-        component('J'+str(556+i),line+' / return',pair,'PowerCard:GatePair_P3_5625',[line,source],x,15.35)
-        trace(line,F,.55,(x,15.35),(x,19.8875))
-        trace(source,F,.55,(x+3.5625,15.35),(x+3.5625,20.8))
-        silk('J'+str(556+i),x+4.4,12.4,.85)
-        silk(line+'   S',x+1.8,18.2,.8)
     for ref,net,x in [('J551','SW1',48),('J552','PGND',56.5),('J553','OUT_AN',11.5),('J554','PGND',19.5)]:
         component(ref,net,single,'PowerCard:Power_5x8',[net],x,5.5,0,(x,10.7))
         silk(net,x,12.25,.8)
     for i,(x,y) in enumerate([(4.5,4.5),(63.5,4.5)]):
         component('H'+str(551+i),'M2.5 insulated','Mechanical:MountingHole','MountingHole:MountingHole_2.7mm_M2.5',[],x,y)
-    for x,y in [(11.5,10.5),(48,10.5),(19.5,10.5),(56.5,10.5)]:
+    for x,y in [(11.5,10.5),(19.5,10.5),(56.5,10.5)]:
         name={11.5:'OUT_AN',48:'SW1'}.get(x,'PGND')
         for dx in (-2.4,-1.2,0,1.2,2.4):
             via(name,x+dx,y)
@@ -341,102 +289,250 @@ def power():
                        (15,47.2),(15,28.8),(7.9,28.8)])
     for x in (21,22.5,24,25.5,27,28.5,30,31.5):
         via('HV_LOCAL',x,21.75)
-    plane('PGND',G,[(.65,7),(67.35,7),(67.35,38),(22.5,38),(22.5,53),(15,53),(15,38),(.65,38)])
+    plane('PGND',G,[(.65,.65),(67.35,.65),(67.35,38),(22.5,38),(22.5,53),(15,53),(15,38),(.65,38)])
     # Add a closely spaced return directly opposite the In2 can supply.
     # Stitch this rear pour to In1 near the leg and to C502/C503 ground pads.
     area('PGND',B,15,23,22.5,53)
     for x in (15.9,17.2,18.5,19.8,21.1):
         via('PGND',x,24.0)
-    plane('SW1',B,[(44.9,8.8),(52,8.8),(52,22.3),(60.55,22.3),(60.55,27.7),
-                   (44.9,27.7)])
+    # The controller takes the old B.Cu switch corridor. Keep force current on
+    # the component face, with the In1 shield intact between it and the driver.
+    plane('SW1',F,[(45,9.5),(51,9.5),(51,20.2),(47.55,23.65),(47.55,25.5),
+                   (45.8,25.5),(45.8,20.8),(47.35,19.25),(47.35,11.4),(45,11.2)])
     area('PGND',F,16,14.3,36,17.5)
     for i in range(6):
         for x in (17.5+3.26*i,18.7+3.26*i):
-            via('PGND',x,14.6)
-    for net,x in [('SW1',48.85),('PGND',53.15)]:
-        for y in (14.3,18.1):
-            via(net,x,y)
-            trace(net,F,1.15,(x,16.2),(x,y))
-    silk('POWER   /   M05',33.4,4.8,1.3)
-    silk('UNPOWERED    •    NO FAB',33.4,7.2,.9)
-    silk('C504   -   C509',27,12.8,.84)
+            if x<27:via('PGND',x,14.6)
+    for x in (29.2,30.4,31.6):via('PGND',x,14.5)
+    for x,y in [(53.15,14.3),(53.15,18.1)]:
+        via('PGND',x,y)
+        trace('PGND',F,1.15,(x,16.2),(x,y))
+    silk('U501    /    M11',5.5,40,1,True,90)
+    silk('POWER',8.1,32,.95,True,90)
+
     silk('C502+',19.5,28.05,.8)
     silk('C503+',19.5,43.1,.8)
     silk('10 A AVG INPUT LIMIT     /     HOLD',40,51.5,1.1)
-    silk('M05   /   CANS   100V',33,9,1,True)
-    leg_sheet()
+    drive()
+    models.install(board)
     finish()
 
-def leg_sheet():
-    note('01   /   SOURCE MODULE      •      COMMUTATION AND RESERVOIR',12,14,2.4,True)
-    note('M05   +   local M11 gate damping     /     one branch     /     10 A average input limit',12,19)
-    note('UNPOWERED     •     NO FAB',166,14,1.9,True)
-    note('C502 / C503 on rear of Power PCB',166,19)
-    note('GATE INTERFACE',13,32,1.45,True)
-    note('POWER TRAIN',81,32,1.45,True)
-    note('STEERING   /   live cathode tabs',134,32,1.45,True)
-    for k,y in enumerate((55,87)):
-        line,g,rtn=('HO1','GH','SW1') if not k else ('LO1','GL','PGND')
-        place('Q'+str(503-k),85,y,dx=5,dy=-5)
-        place('R'+str(513-k),55,y,90,0,-5,'center')
-        place('R'+str(515-k),67,y+6)
-        connector('J'+str(557-k),25,y,line,rtn)
-        wire((42,y),(52,y))
-        label(line,42,y,True)
-        wire((58,y),(67,y),(81,y))
-        dot(67,y)
-        label(g,72,y)
-        wire((67,y),(67,y+3))
-        wire((67,y+9),(67,y+12),(87,y+12))
-        dot(87,y+12)
-        wire((87,y+4),(87,y+12))
-    wire((87,51),(87,42),(114,42),(117,42))
-    label('LEG_H',93,42)
-    for i,x in enumerate((121,175)):
-        place('D'+str(503+i),x,42,180,0,-6,'center')
-        wire((x-4,44),(x-7,44),(x-7,42))
-        dot(x-7,42)
-    wire((124,42),(129,42),(168,42),(171,42))
-    label('HV_LOCAL',148,42)
-    wire((178,42),(187,42))
-    label('OUT_AN',187,42)
-    wire((87,67),(87,83))
-    wire((87,67),(110,67),(110,84))
-    label('SW1',96,67)
-    place('D502',110,87,270,4,-1)
-    wire((110,90),(110,99))
-    dot(110,99)
-    wire((87,99),(110,99),(129,99))
-    label('PGND',93,99)
-    wire((129,42),(129,66))
-    dot(129,42)
-    xs=[129,140,151,162,173,184,194,209]
-    for i,x in enumerate(xs):
-        place('C'+str([504,505,506,507,508,509,502,503][i]),x,80,dx=1.8)
-        wire((x,66),(x,77))
-        wire((x,83),(x,99))
-        if i<7:
-            for y in [66,99]:
-                wire((x,y),(xs[i+1],y))
-                if i>0 or y==99:
-                    dot(x,y)
-    note('C504–C509    /    13.2 µF nominal, 4.7 µF effective unverified',134,59)
-    note('CARD BOUNDARIES     /     SGND and chassis are absent from this local loop',12,109,1.45,True)
-    for j,(x,ns) in enumerate([(26,['SW1']),(70,['PGND']),(110,['OUT_AN']),(153,['PGND'])]):
-        connector('J'+str(551+j),x,116,*ns)
-    note('L501.2   /   switch end',12,123)
-    note('Input return',59,123)
-    note('R502.1   /   shunt',93,123)
-    note('Load return',142,123)
-    note('C502 + C503     /     940 µF total, 100 V',163,117)
-    note('HV_LOCAL remains charged. Verify discharge.',163,123)
-    note('MOUNTING',13,135,1.3,True)
-    for k,x in enumerate((17,48)):
-        place('H'+str(551+k),x,141)
-    note('LM5170-Q1, L501, sensing, trip, disconnect and branch protection remain external.',13,149,1.15)
-    note('No live testing. Confirm formed leads, tab insulation and an independent discharge path.',13,152,1.15)
+def aux(item,x,y,angle=0,front=False):
+    ref=item['ref']
+    lib,part=item['fp'].split(':')
+    directory={'Boost':Path('../boost'),'WireHands':Path('../control')}.get(lib,base/'footprints')
+    fp=p.FootprintLoad(str((directory/(lib+'.pretty')).resolve()),part)
+    assert fp, item['fp']
+    uid=ident('sym/'+ref)
+    stable(fp,'fp/'+ref)
+    fp.SetFPID(p.LIB_ID(lib,part))
+    fp.SetReference(ref);fp.SetValue(item['value'])
+    fp.SetPath(p.KIID_PATH('/'+root+'/'+uid))
+    fp.SetSheetfile(project+'.kicad_sch');fp.SetSheetname('Root')
+    fp.SetPosition(at(x,y));board.Add(fp)
+    if not front:fp.Flip(fp.GetPosition(),p.FLIP_DIRECTION_LEFT_RIGHT)
+    fp.SetOrientationDegrees(angle if front else 180+angle)
+    fp.Reference().SetVisible(False);fp.Value().SetVisible(False)
+    pins=capture.pinmap(item)
+    for i,obj in enumerate([*fp.Pads(),*fp.GraphicalItems(),*fp.GetFields()]):
+        stable(obj,ref+'/obj/'+str(i))
+    for pad in fp.Pads():
+        n=pad.GetNumber()
+        if not n:continue
+        net=item['pins'][int(n)-1]
+        typ,name=pins[n]
+        if net is None:net=f'unconnected-({ref}-{name}-Pad{n})'
+        if net not in nets:
+            nets[net]=p.NETINFO_ITEM(board,net if net.startswith('unconnected-') else '/'+net)
+            board.Add(nets[net])
+        pad.SetNet(nets[net]);pad.SetPinType(typ)
+        if name!='~':pad.SetPinFunction(name)
 
+def drive():
+    circuit=json.loads(Path('../boost/circuit.json').read_text())['parts']
+    # B.Cu as seen through the board. Zero rotation mirrors X. Pad 1 of
+    # an unrotated rear passive is to the right. +90 puts it above pad 2.
+    pos={
+        'U501': (43, 12),
+        'C518': (43.8, 18.45, 180),
+        'C510': (44.65, 20.55, 180),
+        'R529': (47.05, 18.45),
+        'R511': (34.85, 20.65, 180),
+        'D511': (39.35, 20.95),
+        'C512': (39.4, 18.55),
+        'R510': (34.55, 12, 0, True),
+        'C511': (33.35, 12.4),
+        'C521': (35.35, 9.5, 90),
+        'R571': (28.9, 8.45, 180),
+        'R572': (28.9, 10.55, 180),
+        'C522': (32.4, 6.6),
+        'C523': (30.05, 12.4),
+        'D512': (31.45, 9.5, 90),
+        'D513': (33.45, 9.5, -90),
+        'R518': (31.7, 15.9),
+        'R520': (34.85, 18.9),
+        'C526': (28.55, 18.15),
+        'R528': (28.4, 16.15),
+        'C516': (25.55, 9.95, 180, True),
+        'C517': (34.85, 17.25),
+        'C513': (31.75, 17.85),
+        'R525': (27.1, 12.6, 0, True),
+        'R522': (29, 4.65, 0, True),
+        'R524': (29, 6.3, 0, True),
+        'R516': (47.8, 3.8),
+        'R517': (47.8, 5.45),
+        'R521': (39.5, 1.5, 0, True),
+        'C601': (43.1, 3.2, 0, True),
+        'R610': (43.1, 1.5, 0, True),
+        'R607': (32, 4.6, 0, True),
+        'R1802': (35.3, 3, 0, True),
+        'R527': (32.4, 4.6),
+        'C515': (35.7, 4.55),
+        'C524': (51.25, 12, 180),
+        'R570': (53.9, 7.65, 180),
+        'C519': (56.05, 13.85, 180),
+        'R519': (55.6, 12.2, 180),
+        'C525': (55.65, 15.45, 180),
+        'C520': (50.75, 16.45, 180),
+        'R526': (59.55, 13.25, 180),
+        'C514': (50.8, 18.55, 180),
+        'C527': (55.8, 17.15, 180),
+        'R573': (25.2, 6.5, 180),
+        'R574': (25.2, 8.1, 180),
+        'Q570': (24.95, 11.0),
+    }
+    for i,n in enumerate([582,574,580,579,578,573,575,581,577,576,572,570,571]):
+        pos['J'+str(n)]=(22.75+i*1.75,2)
+    assert set(pos)=={r['ref'] for r in circuit}, set(pos) ^ {r['ref'] for r in circuit}
+    for item in circuit:aux(item,*pos[item['ref']])
+    pin={}
+    for fp in board.GetFootprints():
+        for pad in fp.Pads():
+            if pad.GetNumber():
+                pin[fp.GetReference()+'.'+pad.GetNumber()]=tuple(round(v,6) for v in p.ToMM(pad.GetPosition()))
+    wires(pin,circuit)
 
+def wires(pin,circuit):
+    # 1.1 mm pitch filled thermal array. Tie the EP to PGND, keep the
+    # AGND polygon off the plate and connect AGND at R529 only.
+    for dx in (-1.65,-.55,.55,1.65):
+        for dy in (-1.65,-.55,.55,1.65):
+            via('PGND',43+dx,12+dy,.6,.3)
+    trace('PGND',B,.28,(43.25,16.25),(43.25,14.95))
+    trace('PGND',B,.28,(47.25,9.25),(46.05,9.25))
+    trace('PGND',B,.28,(47.25,9.75),(46.05,9.75))
+    trace('PGND',B,.28,(45.75,16.25),(45.75,14.95))
+    trace('PGND',B,.26,(43.25,16.25),(43.25,17.31),(44.39,18.45),pin['C518.2'])
+    trace('PGND',B,.55,pin['C518.2'],pin['R529.2'])
+    trace('V10_AUX',B,.26,(42.75,16.25),(42.75,17.65),(43.025,17.925))
+    trace('V10_AUX',B,.52,(43.025,17.925),(43.025,18.025),pin['C518.1'],
+            (43.025,20.4),pin['C510.1'])
+    trace('PGND',B,.6,pin['R529.2'],(46.025,20.45),pin['C510.2'])
+    trace('HO1',B,.26,(41.25,16.25),(41.25,17.95),(41.45,18.15))
+    trace('HO1',B,.42,(41.45,18.15),(41.45,18.55))
+    via('HO1',41.45,18.55,.7,.3)
+    trace('HO1',F,.5,(41.45,18.55),(40.96,19.09),pin['R513.1'])
+    trace('HB1',B,.26,(40.75,16.25),(40.75,17.6),(40.35,18))
+    trace('HB1',B,.42,(40.35,18),pin['C512.1'],(40.35,20.8),pin['D511.1'])
+    trace('SW1',B,.26,(40.25,16.25),(40.25,17.1),(39.75,17.6),(39.4,17.6),pin['C512.2'])
+    # Pass through the 0.65 mm channel between the diode pads with
+    # 0.225 mm each side. Return to the Q503 source, not its gate.
+    trace('SW1',B,.42,pin['C512.2'],(38.45,19.325),(38.675,19.55))
+    trace('SW1',B,.2,(38.675,19.55),(38.675,22.1))
+    trace('SW1',B,.42,(38.675,22.1),(39.025,22.45),(44.14,22.45),pin['Q503.3'])
+    # LO1 on In2 above the return plane. Neither gate leaves this PCB.
+    trace('LO1',B,.26,(42.25,16.25),(42.25,17.25),(42.0,17.65))
+    via('LO1',42.0,17.65,.6,.3)
+    trace('LO1',I,.5,(42.0,17.65),(43.9,19.6),(56.01,19.6),(56.96,18.65))
+    via('LO1',56.96,18.65,.7,.3)
+    trace('LO1',F,.52,(56.96,18.65),pin['R512.1'])
+    # Preserve paired sense polarity to the differential filter.
+    trace('CSA1',B,.22,pin['J579.1'],(28,8.375),pin['R571.1'])
+    trace('CSB1',B,.22,pin['J580.1'],(26.25,3.4),(27,4.15),(27,9.475),pin['R572.1'])
+    plane('AGND',I,[(22.95,.65),(56.6,.65),(56.6,18.15),(38.2,18.15),
+                    (38.2,21.95),(22.95,21.95)])
+    plane('PGND',I,[(38.7,18.75),(63.25,18.75),(63.25,28.4),(61.15,28.4),
+                    (61.15,22.3),(38.7,22.3)])
+    route_aux(pin,circuit)
 
-if __name__ == '__main__':
-    power()
+def route_aux(pin,circuit):
+    from collections import defaultdict
+    jobs=[]
+    def shape(x,y,sx,sy,r,mask,n='-',hole=1,ref='-'):
+        jobs.append(f'pad {n} {ref} {x:.6f} {y:.6f} {sx:.6f} {sy:.6f} {r:.6f} {mask} {hole}')
+    for fp in sorted(board.GetFootprints(),key=lambda f:f.GetReference()):
+        for pad in fp.Pads():
+            num=pad.GetNumber()
+            if not num:continue
+            x,y=p.ToMM(pad.GetPosition())
+            box=pad.GetBoundingBox()
+            n=pad.GetNetname().lstrip('/')
+            layers=int(pad.IsOnLayer(B))+2*int(pad.IsOnLayer(F))
+            shape(x,y,p.ToMM(box.GetWidth())/2,p.ToMM(box.GetHeight())/2,0,layers,n,1,fp.GetReference()+'.'+num)
+    for s in board.GetTracks():
+        n=s.GetNetname().lstrip('/')
+        if s.GetClass()=='PCB_VIA':
+            shape(*p.ToMM(s.GetPosition()),0,0,p.ToMM(s.GetWidth(F))/2,3,n)
+        else:
+            layer={B:1,F:2}.get(s.GetLayer(),0)
+            x,y=p.ToMM(s.GetStart());u,v=p.ToMM(s.GetEnd())
+            steps=max(1,math.ceil(math.hypot(u-x,v-y)*15))
+            for k in range(steps+1):
+                shape(x+(u-x)*k/steps,y+(v-y)*k/steps,0,0,p.ToMM(s.GetWidth())/2,layer,n,0)
+    # No auxiliary traces across the power pours.
+    for x0,y0,x1,y1,mask in [(45,.7,52,11.7,2),(46.7,11.7,51.3,21,2),
+           (15,14.1,36,18.4,2),(16.5,.65,22.5,11.7,2),
+           (52.2,.65,60,11.7,2),(15,18.4,36,22.7,2),
+           (15,22.75,63,24,3),(45.6,21,50,23,2)]:
+        shape((x0+x1)/2,(y0+y1)/2,(x1-x0)/2,(y1-y0)/2,0,mask)
+    for x,y,u,v in [(25.1,3,25.1,12.6),(25.1,12.6,26.4,12.6),(26.5,1.6,50.4,1.6),
+                    (16.75,.8,50.85,.8),(51.2,2.4,51.2,7.9),(52.55,2.5,52.55,10.25)]:
+        shape((x+u)/2,(y+v)/2,abs(u-x)/2,abs(v-y)/2,.14,2 if y==v==12.6 else 0)
+    shape(25.1,12.6,0,0,.30,3,'VINX')
+    done={'U501.'+str(i) for i in [1,2,13,18,19,20,22,23,24,49]}
+    done.update('C512.1 C512.2 D511.1 C510.1 C518.2 R529.2 J579.1 J580.1 R571.1 R572.1'.split())
+    groups=defaultdict(list)
+    for t in circuit:
+        for i,n in enumerate(t['pins'],1):
+            k=t['ref']+'.'+str(i)
+            if n and k not in done:groups[n].append(k)
+    groups['HV_LOCAL'].append('VINFEED')
+    pin['VINFEED']=(52.55,10.25)
+    shape(52.55,10.25,0,0,.35,3,'HV_LOCAL',1,'VINFEED')
+    via('HV_LOCAL',52.55,10.25,.7,.3)
+    trace('HV_LOCAL',I,.28,(21,21.75),(21,20.8),(18.75,20.8),(15.05,17.1),(15.05,2.5),(16.75,.8),(50.85,.8),(52.55,2.5),(52.55,10.25))
+    shape(51.8,8.35,0,0,.3,3,'VINX',1,'VINXFEED')
+    pin['VINXFEED']=(51.8,8.35)
+    via('VINX',51.8,8.35,.6,.3)
+    via('VINX',25.1,12.6,.6,.3)
+    trace('VINX',I,.22,(51.8,8.35),(51.2,7.9),(51.2,2.4),(50.4,1.6),(26.5,1.6),(25.1,3),(25.1,12.6))
+    trace('VINX',F,.22,(25.1,12.6),pin['R525.1'])
+    groups['VINX'].remove('R525.1')
+    groups['VINX'].append('VINXFEED')
+    order=['CSA_PROT','CSB_PROT','VCCA_D','COMP1','RAMP1','OVPB','IPK','HB1','IOUT1','OSC_D','DT_D',
+           'V10_AUX','BOOT_R','HV_LOCAL','RAMP2_H','OVPA','COMP2_H','SS_D','BRKS','BRKG','CMD_A',
+           'SYNCIN','EN_PWM','TRIP_G','NFAULT_D','VINX','SYNCOUT','UVLO_D','FAST_TRIP']
+    plan=[]
+    for name in list(dict.fromkeys(order+list(groups))):
+        if name in ('PGND','AGND'):continue
+        options=groups[name][:]
+        if not options:continue
+        if name=='V10_AUX':options.insert(0,options.pop(options.index('C518.1')))
+        used=[options.pop(0)]
+        while options:
+            pick=min(options,key=lambda k:min(math.dist(pin[k],pin[z]) for z in used))
+            used.append(pick);options.remove(pick)
+        for k in used:plan.append(f'T {name} {k} -')
+    for name in ('PGND','AGND'):
+        for k in groups[name]:plan.append(f'P {name} {k} -')
+    with tempfile.TemporaryDirectory() as tmp:
+        runner=Path(tmp)/'route'
+        subprocess.run(['g++','-O3','-std=c++17','drive_route.cpp','-o',runner],check=True)
+        result=subprocess.run([runner],input='\n'.join(jobs+plan)+'\n',text=True,
+                              stdout=subprocess.PIPE,check=True)
+    for row in result.stdout.splitlines():
+        net,*pts=row.split()
+        a,x,y,b,u,v=map(int,pts)
+        if a!=b:via(net,x/20,y/20,.60,.30)
+        else:trace(net,[B,F][a],.20,(x/20,y/20),(u/20,v/20))
+if __name__=='__main__':power()

@@ -6,9 +6,12 @@ The [current PCB revision](consolidation/README.md) combines the routed source c
 
 ## Current priorities
 
-1. Qualify the four flat Power transitions, the clock head lead exits, capacitor retention and current sharing. Resolve the independent trip latch and shared sensor failures. Complete the cutoff, bank discharge and contact proof circuits.
-2. Keep the compact three-station chain as the first validation target. The [revised timing sweep](consolidation/review/ClockSweep.csv) met the 15 ns allocation for three stations and exceeded it in some fourteen- and sixteen-station cases.
-3. Repeat schematic, PCB and mechanical review on complete assemblies. Require a separate [recorded release](engineering/Signoff.csv) before each physical stage.
+[U501 and its local networks](consolidation/power/) are now placed and routed on Power. The [pin review](consolidation/power/Capture.md), [loop calculations](consolidation/boost/), [conservative analog command model](consolidation/boost/Command.csv) and [installed geometry](consolidation/mechanical/) advance issues #6, #20, #21 and #24. The following work remains open.
+
+1. Integrate regulated bias, the phase engine, hard command ceiling, independent startup and switch proof and fail-latched isolation. Verify current error, open Kelvin leads, bootstrap recharge, gate timing, high-side transients and loss of synchronization.
+2. Qualify the four flat Power transitions, the clock head lead exits, capacitor retention and current sharing. Resolve the independent trip latch and shared sensor failures. Complete the cutoff, bank discharge and contact proof circuits.
+3. Keep the compact three-station chain as the first validation target. The [revised timing sweep](consolidation/review/ClockSweep.csv) met the 15 ns allocation for three stations and exceeded it in some fourteen- and sixteen-station cases.
+4. Repeat schematic, PCB and mechanical review on complete assemblies. Require a separate [recorded release](engineering/Signoff.csv) before each physical stage.
 
 ## Work sequence
 

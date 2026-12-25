@@ -8,7 +8,8 @@ pop={r['Ref']:r for r in csv.DictReader(open('../../l32/electrical/population.cs
 old=json.loads(Path('../../boards/review/geometry.json').read_text())
 source={r['ref']:b['id'] for b in old if b['id']!='ClockHead' for r in b['parts']}
 roles={(b['id'],r['ref']):r['function'] for b in old for r in b['parts']}
-labels={'Power':('M05','Switching and bulk storage'),
+drive={t['ref']:t for t in json.loads(Path('../boost/circuit.json').read_text())['parts']}
+labels={'Power':('M05 • M11 • M06 • M18','Boost controller and power stage'),
         'Control':('M05 • M12 • M13 • M18','Input, protection and timing'),
         'Tail':('H04 • M18','Combined end cap')}
 def mm(x): return round(p.ToMM(x),5)
@@ -41,7 +42,8 @@ def inspect(path):
         bounds=f.GetBoundingBox(False,False)
         nets=[]
         for pad in f.Pads():
-            nets.append([pad.GetNumber(),pad.GetNetname()])
+            if pad.GetNumber():nets.append([pad.GetNumber(),pad.GetNetname()])
+            if not pad.GetNumber() and not pad.GetDrillSize().x: continue
             size=pad.GetSize()
             radius=(min(mm(size.x),mm(size.y))/2 if pad.GetShape() in (p.PAD_SHAPE_CIRCLE,p.PAD_SHAPE_OVAL)
                 else mm(pad.GetRoundRectCornerRadius()) if pad.GetShape()==p.PAD_SHAPE_ROUNDRECT else 0)
@@ -54,12 +56,19 @@ def inspect(path):
         role=role or dict(U631='Clock proof latch',U632='Qualification gates',U633='Clear inverter',U634='Trip OR',U505='Branch current amplifier',U530='Peak trip',U531='Mean power trip',U532='2.5 V reference',U533='Bias buffer',U534='Trip latch',U535='RMS converter',U536='RMS trip',U537='Trip OR',U538='Trip NOR',U539='Reverse trip',Q561='Isolation FET',Q562='Isolation FET',D501='Freewheel diode').get(ref)
         if not role:
             role={'TP':'Probe point','J':'External interface','H':'Mount','C':'Local capacitor','U':'Active device','R':'Resistor','D':'Diode','Q':'Transistor'}.get(ref.rstrip('0123456789'),'Component')
+        if name=='Power':
+            role={'J551':'L501 switch end','J552':'Inductor return','J553':'To R502 force input','J554':'Output return',
+                  'R512':'Q502 gate series','R513':'Q503 gate series','R514':'Q502 gate pulldown','R515':'Q503 gate pulldown',
+                  **{'C'+str(i):'HV ceramic bypass' for i in range(504,510)}}.get(ref,role)
+        if name=='Power' and ref in drive:
+            role=drive[ref]['function'];oldcard='M11 integration'
         info=pop.get(ref,{})
         if info and info['Sheet'] not in sheet:info={}
         pts.append(dict(ref=ref,prior=oldcard,value=f.GetValue(),function=role,package=str(f.GetFPID().GetLibItemName()),
             origin=point(f.GetPosition()),angle=f.GetOrientationDegrees(),face=b.GetLayerName(f.GetLayer()),
             box=[*point(bounds.GetCenter()),mm(bounds.GetWidth()),mm(bounds.GetHeight())],
-            crossref=info.get('Sheet','local'),baseline=info.get('Value',''),pins=sorted(nets)))
+            crossref=info.get('Sheet','local'),baseline=info.get('Value',''),
+            pnames=drive[ref]['names'] if name=='Power' and ref=='U501' else [],pins=sorted(nets,key=lambda k:int(k[0]) if k[0].isdigit() else 0)))
     poly=p.SHAPE_POLY_SET()
     assert b.GetBoardPolygonOutlines(poly) and poly.OutlineCount()==1 and poly.HoleCount(0)==0
     line=poly.COutline(0)

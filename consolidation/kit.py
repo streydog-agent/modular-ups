@@ -1,10 +1,51 @@
 """Place both populated envelopes and coded tail in both compact-kit configurations."""
 from pathlib import Path
 from collections import defaultdict
-import sys,csv
+import csv,json,os,subprocess,sys,tempfile
 D=Path(__file__).resolve().parent
+def save_reviews(out):
+    with open(D/'review/Kit.csv','w') as f:
+        w=csv.writer(f,lineterminator='\n')
+        w.writerow(['state','width_mm','depth_mm','height_mm','features','candidate_pairs','overlaps','routed_boards','reload','release'])
+        w.writerows(out)
+
+# Run one FreeCAD process per pose when there is sufficient CPU and RAM.
+# Each worker has separate preferences. Both complete the same solid checks.
+states=('Deployed','Packed')
+if sys.argv[1:]==['--parallel']:
+    with tempfile.TemporaryDirectory() as tmp:
+        jobs=[]
+        for name in states:
+            folder=Path(tmp)/name
+            folder.mkdir()
+            env=dict(os.environ,HOME=str(folder),XDG_CONFIG_HOME=str(folder),
+                     XDG_DATA_HOME=str(folder),XDG_CACHE_HOME=str(folder))
+            row=folder/'result.json'
+            task=subprocess.Popen([sys.executable,'-B',__file__,'--pose',name,str(row)],env=env)
+            jobs.append((task,row))
+        results=[job.wait() for job,file in jobs]
+        if any(results):raise RuntimeError(('FreeCAD failed',results))
+        save_reviews([json.loads(file.read_text()) for job,file in jobs])
+    sys.exit()
 sys.path.insert(0,str(D.parent/'l32/mechanical/source'))
 from base import App, Part, V, palette
+# Reopen the saved file in an independent, non-graphical FreeCAD process.
+# This also avoids an offscreen display prompt on the larger Packed file.
+if sys.argv[1:2]==['--reload']:
+    name=sys.argv[2]
+    assert name in states
+    check=App.openDocument(str(D/'mechanical'/(name+'.FCStd')))
+    check.recompute()
+    shapes=[o.Shape for o in check.Objects if o.TypeId=='Part::Feature']
+    assert len(shapes)==int(sys.argv[3])
+    assert all('Invalid' not in o.State for o in check.Objects)
+    bounds=Part.Compound(shapes).optimalBoundingBox(False,False)
+    size=[round(v,4) for v in (bounds.XLength,bounds.YLength,bounds.ZLength)]
+    assert size==[float(v) for v in sys.argv[4:7]],size
+    App.closeDocument(check.Name)
+    print('Reloaded',name,len(shapes),'features',size,flush=True)
+    sys.exit()
+
 import FreeCADGui as Gui,layout
 Gui.showMainWindow()
 prefs=App.ParamGet('User parameter:BaseApp/Preferences/Document')
@@ -74,13 +115,13 @@ def make(name):
     path=str(D/'mechanical'/(name+'.FCStd'))
     doc.saveAs(path)
     App.closeDocument(doc.Name)
-    check=App.openDocument(path);check.recompute()
-    assert sum(p.TypeId=='Part::Feature' for p in check.Objects)==len(entries)
-    assert all('Invalid' not in o.State for o in check.Objects)
-    App.closeDocument(check.Name)
+    subprocess.run([sys.executable,'-B',__file__,'--reload',name,str(len(entries)),
+                    *[str(x) for x in dims]],check=True)
     return [name,*dims,len(items),count,len(hits),cards,'PASS','HOLD']
-out=[make(n) for n in ('Deployed','Packed')]
-with open(D/'review/Kit.csv','w') as f:
-    w=csv.writer(f,lineterminator='\n')
-    w.writerow(['state','width_mm','depth_mm','height_mm','features','candidate_pairs','overlaps','routed_boards','reload','release'])
-    w.writerows(out)
+if len(sys.argv)==4 and sys.argv[1]=='--pose':
+    assert sys.argv[2] in states
+    Path(sys.argv[3]).write_text(json.dumps(make(sys.argv[2])))
+elif not sys.argv[1:]:
+    save_reviews([make(n) for n in states])
+else:
+    raise ValueError("Usage: kit.py [--parallel]")

@@ -1,17 +1,7 @@
-"""Additional geometric trials. These shapes are excluded from the installed solids."""
+"""Additional geometric trials. Straight cable and single-board solids are test-only."""
 from pathlib import Path
 from base import Part, V
 from screen import rows
-
-def ramp(x,shift):
-    # Stepped-height packaging envelope, not a formed conductor specification.
-    # Includes a small stand-off from F.Cu outside the solder land.
-    def section(x,y,z):
-        w,h=2.1,1.4
-        a=[V(X,y,Z) for X,Z in [(x-w,z),(x+w,z),(x+w,z+h),(x-w,z+h)]]
-        return Part.makePolygon(a+a[:1])
-    return Part.makeLoft([section(x,115,90.55),section(x,111,90.55),
-                          section(x+shift,105.4,94.8),section(x+shift,100,94.8)],True,True)
 
 def tests(pieces,exits,bb,overlap):
     table=[];single=[]
@@ -21,7 +11,10 @@ def tests(pieces,exits,bb,overlap):
         bounds_trial=bb(geom)
         hits=[]
         for (g,n,c,s,kind),bound in zip(pieces,bounds):
-            if one and g in ('Control','Power','Supports'):continue
+            # Remove only the Power transitions that this trial replaces.
+            if g=='Power' and kind in ('link','bond','cover'):continue
+            # A single-board study must also omit the inter-board jumper pair.
+            if one and g in ('Control','Power','Supports','Harness'):continue
             if not overlap(bound,bounds_trial):continue
             if kind=='lands':
                 vol=sum(q.common(geom).Volume for q in s.Solids if overlap(bb(q),bounds_trial))
@@ -53,14 +46,17 @@ def tests(pieces,exits,bb,overlap):
         if name=='Power':
             cyl=Part.makeCylinder(1.8,y-100,V(x,100,z+1.85),V(0,1,0))
             trial(ref,'3.6 mm straight wire',cyl)
-            strap=ramp(x,{'J551':-3.5,'J554':3.5}.get(ref,0))
-            trial(ref,'4.2 x 1.4 transition envelope',strap,prior=straps)
+            shapes=[s for g,n,c,s,k in pieces if g=='Power' and n.startswith(ref+' ')
+                    and k in ('link','bond','cover')]
+            assert len(shapes)==3
+            strap=Part.Compound(shapes)
+            trial(ref,'3.20 x 0.30 formed copper with joint and jacket',strap,prior=straps)
             straps.append((ref,strap))
     keys='case,trial,x0,y0,z0,x1,y1,z1,overlaps,total_overlap_mm3,obstacles,release'
     rows('TerminalTrials.csv',keys,table)
     rows('SinglePlaneTrials.csv',keys,single)
     assert len(table)==12 and all(r[8]>0 for r in single)
     assert all((r[8]>0)==('straight wire' in r[1]) for r in table)
-    # Separate overlay. These are neither approved conductors nor part of the nominal STEP.
+    # Overlay of installed link concepts and the four Control wire trials.
     Part.Compound([s for _,s in straps+control]).exportStep(str((Path(__file__).resolve().parent/'ExitStudy.step')))
     return table

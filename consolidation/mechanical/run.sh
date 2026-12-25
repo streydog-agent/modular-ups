@@ -11,3 +11,4 @@ with tempfile.TemporaryDirectory() as d:
     subprocess.run([sys.executable, '-B', 'fit.py'], check=True, env=env)
 PY
 /usr/bin/python3 -B control_bounds.py
+/usr/bin/python3 -B power_bounds.py

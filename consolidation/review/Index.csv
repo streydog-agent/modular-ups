@@ -1,29 +1,87 @@
 board,reference,prior_card,value,role,package,side,anchor_x_mm,anchor_y_mm,angle_deg,reference_in_L32,L32_value,pins,release
 Power,C502,BulkBank,UHW2A471MHD,Bulk can A,CP_13x42_Formed_P5,B.Cu,19.0,30.5,0.0,M05,UHW2A471MHD 470u,1=/HV_LOCAL 2=/PGND,HOLD
 Power,C503,BulkBank,UHW2A471MHD,Bulk can B,CP_13x42_Formed_P5,B.Cu,19.0,45.5,0.0,M05,UHW2A471MHD 470u,1=/HV_LOCAL 2=/PGND,HOLD
-Power,C504,BoostLeg,2u2 100V,Local capacitor,C_1210_3225Metric,F.Cu,18.1,18.0,90.0,M05,2u2 100V / trial,1=/HV_LOCAL 2=/PGND,HOLD
-Power,C505,BoostLeg,2u2 100V,Local capacitor,C_1210_3225Metric,F.Cu,21.36,18.0,90.0,M05,2u2 100V / trial,1=/HV_LOCAL 2=/PGND,HOLD
-Power,C506,BoostLeg,2u2 100V,Local capacitor,C_1210_3225Metric,F.Cu,24.62,18.0,90.0,M05,2u2 100V / trial,1=/HV_LOCAL 2=/PGND,HOLD
-Power,C507,BoostLeg,2u2 100V,Local capacitor,C_1210_3225Metric,F.Cu,27.88,18.0,90.0,M05,2u2 100V / trial,1=/HV_LOCAL 2=/PGND,HOLD
-Power,C508,BoostLeg,2u2 100V,Local capacitor,C_1210_3225Metric,F.Cu,31.14,18.0,90.0,M05,2u2 100V / trial,1=/HV_LOCAL 2=/PGND,HOLD
-Power,C509,BoostLeg,2u2 100V,Local capacitor,C_1210_3225Metric,F.Cu,34.4,18.0,90.0,M05,2u2 100V / trial,1=/HV_LOCAL 2=/PGND,HOLD
+Power,C504,BoostLeg,2u2 100V,HV ceramic bypass,C_1210_3225Metric,F.Cu,18.1,18.0,90.0,M05,2u2 100V / trial,1=/HV_LOCAL 2=/PGND,HOLD
+Power,C505,BoostLeg,2u2 100V,HV ceramic bypass,C_1210_3225Metric,F.Cu,21.36,18.0,90.0,M05,2u2 100V / trial,1=/HV_LOCAL 2=/PGND,HOLD
+Power,C506,BoostLeg,2u2 100V,HV ceramic bypass,C_1210_3225Metric,F.Cu,24.62,18.0,90.0,M05,2u2 100V / trial,1=/HV_LOCAL 2=/PGND,HOLD
+Power,C507,BoostLeg,2u2 100V,HV ceramic bypass,C_1210_3225Metric,F.Cu,27.88,18.0,90.0,M05,2u2 100V / trial,1=/HV_LOCAL 2=/PGND,HOLD
+Power,C508,BoostLeg,2u2 100V,HV ceramic bypass,C_1210_3225Metric,F.Cu,31.14,18.0,90.0,M05,2u2 100V / trial,1=/HV_LOCAL 2=/PGND,HOLD
+Power,C509,BoostLeg,2u2 100V,HV ceramic bypass,C_1210_3225Metric,F.Cu,34.4,18.0,90.0,M05,2u2 100V / trial,1=/HV_LOCAL 2=/PGND,HOLD
+Power,C510,M11 integration,4u7 X7R 25V,Driver reservoir,C_1206_3216Metric,B.Cu,44.65,20.55,0.0,M11,2.2u,1=/V10_AUX 2=/PGND,HOLD
+Power,C511,M11 integration,2u2 X7R 25V,Bypass,C_0805_2012Metric,B.Cu,33.35,12.4,180.0,M11,1u,1=/VCCA_D 2=/AGND,HOLD
+Power,C512,M11 integration,470n X7R 25V,High side bootstrap,C_0805_2012Metric,B.Cu,39.4,18.55,180.0,M11,220n,1=/HB1 2=/SW1,HOLD
+Power,C513,M11 integration,1n C0G,CH1 ramp,C_0603_1608Metric,B.Cu,31.75,17.85,180.0,M11,1n C0G,1=/RAMP1 2=/AGND,HOLD
+Power,C514,M11 integration,22n X7R,Soft start,C_0603_1608Metric,B.Cu,50.8,18.55,0.0,M11,22n,1=/SS_D 2=/AGND,HOLD
+Power,C515,M11 integration,10n X7R,IOUT smoothing,C_0603_1608Metric,B.Cu,35.7,4.55,180.0,M11,10n,1=/IOUT1 2=/AGND,HOLD
+Power,C516,M11 integration,4u7 X7R 16V,Integrator,C_1206_3216Metric,F.Cu,25.55,9.95,180.0,M11,5u1 effective / trial,1=/COMP_X 2=/AGND,HOLD
+Power,C517,M11 integration,3n3 C0G,HF pole,C_0603_1608Metric,B.Cu,34.85,17.25,180.0,M11,3n3 / trial,1=/COMP1 2=/AGND,HOLD
+Power,C518,M11 integration,100n X7R 25V,Driver HF bypass,C_0603_1608Metric,B.Cu,43.8,18.45,0.0,local,,1=/V10_AUX 2=/PGND,HOLD
+Power,C519,M11 integration,1n C0G,Idle CH2 ramp,C_0603_1608Metric,B.Cu,56.05,13.85,0.0,local,,1=/RAMP2_H 2=/AGND,HOLD
+Power,C520,M11 integration,100n X7R,Idle CH2 compensation,C_0603_1608Metric,B.Cu,50.75,16.45,0.0,local,,1=/COMP2_H 2=/AGND,HOLD
+Power,C521,M11 integration,100n X7R,Shunt compensation,C_0603_1608Metric,B.Cu,35.35,9.5,-90.0,local,,1=/CSA_PROT 2=/CSB_PROT,HOLD
+Power,C522,M11 integration,100p C0G 100V,CSA CM bypass,C_0603_1608Metric,B.Cu,32.4,6.6,180.0,local,,1=/CSA_PROT 2=/AGND,HOLD
+Power,C523,M11 integration,100p C0G 100V,CSB CM bypass,C_0603_1608Metric,B.Cu,30.05,12.4,180.0,local,,1=/CSB_PROT 2=/AGND,HOLD
+Power,C524,M11 integration,10n X7R 100V,VIN bypass,C_0603_1608Metric,B.Cu,51.25,12.0,0.0,local,,1=/HV_LOCAL 2=/PGND,HOLD
+Power,C525,M11 integration,22p C0G,HV sense bypass,C_0603_1608Metric,B.Cu,55.65,15.45,0.0,local,,1=/OVPA 2=/AGND,HOLD
+Power,C526,M11 integration,22p C0G,LV sense bypass,C_0603_1608Metric,B.Cu,28.55,18.15,180.0,local,,1=/OVPB 2=/AGND,HOLD
+Power,C527,M11 integration,100n X7R 25V,HB2 local bypass,C_0603_1608Metric,B.Cu,55.8,17.15,0.0,local,,1=/V10_AUX 2=/PGND,HOLD
+Power,C601,M11 integration,10n X7R,Command filter,C_0603_1608Metric,F.Cu,43.1,3.2,0.0,M06,10n,1=/CMD_A 2=/AGND,HOLD
 Power,D502,BoostLeg,100 V clamp / HOLD,Switch clamp,D_SMB,F.Cu,51.0,16.2,0.0,M05,SW clamp,1=/SW1 2=/PGND,HOLD
-Power,D503,BoostLeg,STPS30100ST,Guard diode,TO-220-3_Horizontal_TabUp,F.Cu,24.96,24.35,0.0,M05,STPS30100ST / guard,= 1=/LEG_H 2=/HV_LOCAL 3=/LEG_H,HOLD
-Power,D504,BoostLeg,STPS30100ST,OR diode,TO-220-3_Horizontal_TabUp,F.Cu,8.96,24.35,0.0,M05,STPS30100ST / OR,= 1=/HV_LOCAL 2=/OUT_AN 3=/HV_LOCAL,HOLD
-Power,H551,BoostLeg,M2.5 insulated,Mount,MountingHole_2.7mm_M2.5,F.Cu,4.5,4.5,0.0,local,,=,HOLD
-Power,H552,BoostLeg,M2.5 insulated,Mount,MountingHole_2.7mm_M2.5,F.Cu,63.5,4.5,0.0,local,,=,HOLD
-Power,J551,BoostLeg,SW1,External interface,Power_5x8,F.Cu,48.0,5.5,0.0,local,,1=/SW1,HOLD
-Power,J552,BoostLeg,PGND,External interface,Power_5x8,F.Cu,56.5,5.5,0.0,local,,1=/PGND,HOLD
-Power,J553,BoostLeg,OUT_AN,External interface,Power_5x8,F.Cu,11.5,5.5,0.0,local,,1=/OUT_AN,HOLD
-Power,J554,BoostLeg,PGND,External interface,Power_5x8,F.Cu,19.5,5.5,0.0,local,,1=/PGND,HOLD
-Power,J556,BoostLeg,LO1 / return,External interface,GatePair_P3_5625,F.Cu,56.96,15.35,0.0,local,,1=/LO1 2=/PGND,HOLD
-Power,J557,BoostLeg,HO1 / return,External interface,GatePair_P3_5625,F.Cu,40.96,15.35,0.0,local,,1=/HO1 2=/SW1,HOLD
-Power,Q502,BoostLeg,CSD19536KCS,Low-side MOSFET,TO-220-3_Horizontal_TabUp,F.Cu,56.96,24.35,0.0,M05,CSD19536KCS / low,= 1=/GL 2=/SW1 3=/PGND,HOLD
-Power,Q503,BoostLeg,CSD19536KCS,High-side MOSFET,TO-220-3_Horizontal_TabUp,F.Cu,40.96,24.35,0.0,M05,CSD19536KCS / high,= 1=/GH 2=/LEG_H 3=/SW1,HOLD
-Power,R512,BoostLeg,2R2,Resistor,R_0805_2012Metric,F.Cu,56.96,20.8,-90.0,local,,1=/LO1 2=/GL,HOLD
-Power,R513,BoostLeg,2R2,Resistor,R_0805_2012Metric,F.Cu,40.96,20.8,-90.0,local,,1=/HO1 2=/GH,HOLD
-Power,R514,BoostLeg,10k,Resistor,R_0805_2012Metric,F.Cu,59.61,20.8,0.0,local,,1=/GL 2=/PGND,HOLD
-Power,R515,BoostLeg,10k,Resistor,R_0805_2012Metric,F.Cu,43.61,20.8,0.0,local,,1=/GH 2=/SW1,HOLD
+Power,D503,BoostLeg,STPS30100ST,Guard diode,TO-220-3_Horizontal_TabUp_D140,F.Cu,24.96,24.35,0.0,M05,STPS30100ST / guard,1=/LEG_H 2=/HV_LOCAL 3=/LEG_H,HOLD
+Power,D504,BoostLeg,STPS30100ST,OR diode,TO-220-3_Horizontal_TabUp_D140,F.Cu,8.96,24.35,0.0,M05,STPS30100ST / OR,1=/HV_LOCAL 2=/OUT_AN 3=/HV_LOCAL,HOLD
+Power,D511,M11 integration,DFLS1100Q-7,Bootstrap rectifier,D_PowerDI-123,B.Cu,39.35,20.95,180.0,M11,Fast >=100 V,1=/HB1 2=/BOOT_R,HOLD
+Power,D512,M11 integration,BAT54HT1G,Differential limiter,SOD-323_477L,B.Cu,31.45,9.5,-90.0,local,,1=/CSA_PROT 2=/CSB_PROT,HOLD
+Power,D513,M11 integration,BAT54HT1G,Differential limiter,SOD-323_477L,B.Cu,33.45,9.5,90.0,local,,1=/CSB_PROT 2=/CSA_PROT,HOLD
+Power,H551,BoostLeg,M2.5 insulated,Mount,MountingHole_2.7mm_M2.5,F.Cu,4.5,4.5,0.0,local,,,HOLD
+Power,H552,BoostLeg,M2.5 insulated,Mount,MountingHole_2.7mm_M2.5,F.Cu,63.5,4.5,0.0,local,,,HOLD
+Power,J551,BoostLeg,SW1,L501 switch end,Power_5x8,F.Cu,48.0,5.5,0.0,local,,1=/SW1,HOLD
+Power,J552,BoostLeg,PGND,Inductor return,Power_5x8,F.Cu,56.5,5.5,0.0,local,,1=/PGND,HOLD
+Power,J553,BoostLeg,OUT_AN,To R502 force input,Power_5x8,F.Cu,11.5,5.5,0.0,local,,1=/OUT_AN,HOLD
+Power,J554,BoostLeg,PGND,Output return,Power_5x8,F.Cu,19.5,5.5,0.0,local,,1=/PGND,HOLD
+Power,J570,M11 integration,V10_AUX,V10_AUX interface,SolderWirePad_1x01_SMD_1x2mm,B.Cu,42.0,2.0,180.0,local,,1=/V10_AUX,HOLD
+Power,J571,M11 integration,PGND,PGND interface,SolderWirePad_1x01_SMD_1x2mm,B.Cu,43.75,2.0,180.0,local,,1=/PGND,HOLD
+Power,J572,M11 integration,UVLO_D,UVLO_D interface,SolderWirePad_1x01_SMD_1x2mm,B.Cu,40.25,2.0,180.0,local,,1=/UVLO_D,HOLD
+Power,J573,M11 integration,EN_PWM,EN_PWM interface,SolderWirePad_1x01_SMD_1x2mm,B.Cu,31.5,2.0,180.0,local,,1=/EN_PWM,HOLD
+Power,J574,M11 integration,NFAULT_D,NFAULT_D interface,SolderWirePad_1x01_SMD_1x2mm,B.Cu,24.5,2.0,180.0,local,,1=/NFAULT_D,HOLD
+Power,J575,M11 integration,SYNCIN,SYNCIN interface,SolderWirePad_1x01_SMD_1x2mm,B.Cu,33.25,2.0,180.0,local,,1=/SYNCIN,HOLD
+Power,J576,M11 integration,CMD_A,CMD_A interface,SolderWirePad_1x01_SMD_1x2mm,B.Cu,38.5,2.0,180.0,local,,1=/CMD_A,HOLD
+Power,J577,M11 integration,AGND,AGND interface,SolderWirePad_1x01_SMD_1x2mm,B.Cu,36.75,2.0,180.0,local,,1=/AGND,HOLD
+Power,J578,M11 integration,IOUT1,IOUT1 interface,SolderWirePad_1x01_SMD_1x2mm,B.Cu,29.75,2.0,180.0,local,,1=/IOUT1,HOLD
+Power,J579,M11 integration,CSA1,CSA1 interface,SolderWirePad_1x01_SMD_1x2mm,B.Cu,28.0,2.0,180.0,local,,1=/CSA1,HOLD
+Power,J580,M11 integration,CSB1,CSB1 interface,SolderWirePad_1x01_SMD_1x2mm,B.Cu,26.25,2.0,180.0,local,,1=/CSB1,HOLD
+Power,J581,M11 integration,SYNCOUT,SYNCOUT interface,SolderWirePad_1x01_SMD_1x2mm,B.Cu,35.0,2.0,180.0,local,,1=/SYNCOUT,HOLD
+Power,J582,M11 integration,FAST_TRIP,FAST_TRIP interface,SolderWirePad_1x01_SMD_1x2mm,B.Cu,22.75,2.0,180.0,local,,1=/FAST_TRIP,HOLD
+Power,Q502,BoostLeg,CSD19536KCS,Low-side MOSFET,TO-220-3_Horizontal_TabUp_D140,F.Cu,56.96,24.35,0.0,M05,CSD19536KCS / low,1=/GL 2=/SW1 3=/PGND,HOLD
+Power,Q503,BoostLeg,CSD19536KCS,High-side MOSFET,TO-220-3_Horizontal_TabUp_D140,F.Cu,40.96,24.35,0.0,M05,CSD19536KCS / high,1=/GH 2=/LEG_H 3=/SW1,HOLD
+Power,Q570,M11 integration,BSS138W-7-F,Forced shutdown,SOT-323_DS30206,B.Cu,24.95,11.0,180.0,local,,1=/TRIP_G 2=/AGND 3=/NFAULT_D,HOLD
+Power,R1802,M11 integration,10k,Clock pulldown,R_0603_1608Metric,F.Cu,35.3,3.0,0.0,M18,10k,1=/SYNCIN 2=/AGND,HOLD
+Power,R510,M11 integration,24R9 1%,Analog supply feed,R_0603_1608Metric,F.Cu,34.55,12.0,0.0,M11,27R,1=/V10_AUX 2=/VCCA_D,HOLD
+Power,R511,M11 integration,3R3,Bootstrap charge,R_0805_2012Metric,B.Cu,34.85,20.65,0.0,M11,3.3R,1=/V10_AUX 2=/BOOT_R,HOLD
+Power,R512,BoostLeg,2R2,Q502 gate series,R_0805_2012Metric,F.Cu,56.96,20.8,-90.0,M11,2.2R,1=/LO1 2=/GL,HOLD
+Power,R513,BoostLeg,2R2,Q503 gate series,R_0805_2012Metric,F.Cu,40.96,20.8,-90.0,M11,2.2R,1=/HO1 2=/GH,HOLD
+Power,R514,BoostLeg,10k,Q502 gate pulldown,R_0805_2012Metric,F.Cu,59.61,20.8,0.0,M11,10k,1=/GL 2=/PGND,HOLD
+Power,R515,BoostLeg,10k,Q503 gate pulldown,R_0805_2012Metric,F.Cu,43.61,20.8,0.0,M11,10k,1=/GH 2=/SW1,HOLD
+Power,R516,M11 integration,40k2 0.1%,Free run,R_0603_1608Metric,B.Cu,47.8,3.8,180.0,M11,40.2k,1=/OSC_D 2=/AGND,HOLD
+Power,R517,M11 integration,39k2 1%,Dead time,R_0603_1608Metric,B.Cu,47.8,5.45,180.0,M11,7.50k,1=/DT_D 2=/AGND,HOLD
+Power,R518,M11 integration,68k1 0.1%,Peak current,R_0603_1608Metric,B.Cu,31.7,15.9,180.0,M11,68.1k,1=/IPK 2=/AGND,HOLD
+Power,R519,M11 integration,68k1 0.1%,HV protection,R_0603_1608Metric,B.Cu,55.6,12.2,0.0,M11,68.1k,1=/OVPA 2=/AGND,HOLD
+Power,R520,M11 integration,34k8 0.1%,LV divider,R_0603_1608Metric,B.Cu,34.85,18.9,180.0,M11,34.8k,1=/OVPB 2=/AGND,HOLD
+Power,R521,M11 integration,10k,Disable breaker check,R_0603_1608Metric,F.Cu,39.5,1.5,0.0,M11,10k,1=/SYNCOUT 2=/AGND,HOLD
+Power,R522,M11 integration,20k,Breaker parked,R_0603_1608Metric,F.Cu,29.0,4.65,0.0,M11,20k,1=/BRKS 2=/AGND,HOLD
+Power,R524,M11 integration,20k,Breaker termination,R_0603_1608Metric,F.Cu,29.0,6.3,0.0,M11,20k,1=/BRKG 2=/BRKS,HOLD
+Power,R525,M11 integration,95k3 1%,CH1 feedforward,R_0603_1608Metric,F.Cu,27.1,12.6,0.0,M11,95.3k,1=/VINX 2=/RAMP1,HOLD
+Power,R526,M11 integration,10k,Master off at reset,R_0603_1608Metric,B.Cu,59.55,13.25,0.0,M11,10k,1=/UVLO_D 2=/AGND,HOLD
+Power,R527,M11 integration,9k09 0.1%,IOUT transimpedance,R_0603_1608Metric,B.Cu,32.4,4.6,180.0,M11,9.09k,1=/IOUT1 2=/AGND,HOLD
+Power,R528,M11 integration,536R 1%,Compensation zero,R_0603_1608Metric,B.Cu,28.4,16.15,180.0,M11,534R / trial,1=/COMP1 2=/COMP_X,HOLD
+Power,R529,M11 integration,0R,Local reference star,R_0603_1608Metric,B.Cu,47.05,18.45,180.0,local,,1=/AGND 2=/PGND,HOLD
+Power,R570,M11 integration,95k3 1%,Idle CH2 bias,R_0603_1608Metric,B.Cu,53.9,7.65,0.0,local,,1=/VINX 2=/RAMP2_H,HOLD
+Power,R571,M11 integration,1R 0.1%,Kelvin filter,R_0603_1608Metric,B.Cu,28.9,8.45,0.0,local,,1=/CSA1 2=/CSA_PROT,HOLD
+Power,R572,M11 integration,1R 0.1%,Kelvin filter,R_0603_1608Metric,B.Cu,28.9,10.55,0.0,local,,1=/CSB1 2=/CSB_PROT,HOLD
+Power,R573,M11 integration,100R,Gate damping,R_0603_1608Metric,B.Cu,25.2,6.5,0.0,local,,1=/FAST_TRIP 2=/TRIP_G,HOLD
+Power,R574,M11 integration,47k,Gate bleed,R_0603_1608Metric,B.Cu,25.2,8.1,0.0,local,,1=/TRIP_G 2=/AGND,HOLD
+Power,R607,M11 integration,10k,EN1 off if open,R_0603_1608Metric,F.Cu,32.0,4.6,0.0,M06,10k,1=/EN_PWM 2=/PGND,HOLD
+Power,R610,M11 integration,10k,ISETA low if open,R_0603_1608Metric,F.Cu,43.1,1.5,0.0,M06,10k,1=/CMD_A 2=/AGND,HOLD
+Power,U501,M11 integration,LM5170QPHPRQ1,Boost current controller,PHP0048C,B.Cu,43.0,12.0,180.0,M11,LM5170-Q1 / hold,1=/PGND 2=/PGND 3=unconnected-(U501-NC-Pad3) 4=/VINX 5=unconnected-(U501-NC-Pad5) 6=/HV_LOCAL 7=unconnected-(U501-NC-Pad7) 8=/RAMP2_H 9=/OVPA 10=/UVLO_D 11=/COMP2_H 12=/SS_D 13=/PGND 14=/V10_AUX 15=unconnected-(U501-HO2-Pad15) 16=unconnected-(U501-NC-Pad16) 17=unconnected-(U501-LO2-Pad17) 18=/PGND 19=/V10_AUX 20=/LO1 21=unconnected-(U501-NC-Pad21) 22=/HO1 23=/HB1 24=/SW1 25=/OVPB 26=/COMP1 27=/NFAULT_D 28=/RAMP1 29=/AGND 30=/IPK 31=/VCCA_D 32=unconnected-(U501-NC-Pad32) 33=/BRKS 34=/BRKG 35=/CSB_PROT 36=/CSA_PROT 37=/IOUT1 38=/AGND 39=/EN_PWM 40=/SYNCIN 41=/SYNCOUT 42=/AGND 43=/AGND 44=/AGND 45=/CMD_A 46=/AGND 47=/OSC_D 48=/DT_D 49=/PGND,HOLD
 Control,C1801,ClockTap,100n X7R,VCC1 bypass,C_0805_2012Metric,F.Cu,13.5,4.19,-90.0,M18,100n,1=V3V3 2=PGND,HOLD
 Control,C1802,ClockTap,100n X7R,VCC2 bypass,C_0805_2012Metric,F.Cu,29.5,4.19,-90.0,M18,100n,1=CLK5_ISO 2=CLK_R_ISO,HOLD
 Control,C1803,ClockTap,1u X7R,Link decoupling,C_0805_2012Metric,F.Cu,30.5,12.0,-90.0,M18,1u,1=CLK5_ISO 2=CLK_R_ISO,HOLD
@@ -123,22 +181,22 @@ Control,TP1316,Interlock,HELD_CLR_N,Probe point,TestPoint_Pad_D1.0mm,F.Cu,45.15,
 Control,TP1317,Interlock,PGND,Probe point,TestPoint_Pad_D1.0mm,F.Cu,45.15,81.0,0.0,local,,1=PGND,HOLD
 Control,TP1351,Interlock,PWM_REQ,PWM request,TestPoint_Pad_D1.5mm,F.Cu,32.15,56.15,0.0,local,,1=PWM_REQ,HOLD
 Control,TP1805,ClockTap,CLK_RX,Local clock RX,TestPoint_Pad_D1.5mm,F.Cu,5.5,8.0,0.0,local,,1=CLK_RX,HOLD
-Control,U1801,ClockTap,ISO1450DW,Fixed RX,SOIC-16W_7.5x10.3mm_P1.27mm,F.Cu,21.5,8.0,0.0,M18,ISO1450DW,1=V3V3 10=unconnected-(U1801-NC-Pad10) 11=unconnected-(U1801-NC-Pad11) 12=CLK_A 13=CLK_B 14=unconnected-(U1801-NC-Pad14) 15=CLK_R_ISO 16=CLK5_ISO 2=PGND 3=CLK_RX 4=PGND 5=PGND 6=PGND 7=unconnected-(U1801-NC-Pad7) 8=PGND 9=CLK_R_ISO,HOLD
+Control,U1801,ClockTap,ISO1450DW,Fixed RX,SOIC-16W_7.5x10.3mm_P1.27mm,F.Cu,21.5,8.0,0.0,M18,ISO1450DW,1=V3V3 2=PGND 3=CLK_RX 4=PGND 5=PGND 6=PGND 7=unconnected-(U1801-NC-Pad7) 8=PGND 9=CLK_R_ISO 10=unconnected-(U1801-NC-Pad10) 11=unconnected-(U1801-NC-Pad11) 12=CLK_A 13=CLK_B 14=unconnected-(U1801-NC-Pad14) 15=CLK_R_ISO 16=CLK5_ISO,HOLD
 Control,U505,guard,INA241A4DDFR,Branch current amplifier,Texas_DDF0008A_SOT-8_1.6x2.9mm_P0.65mm,F.Cu,7.8,34.83,0.0,M12,INA241A4DDFR,1=BR_IN_N 2=PGND 3=BR_BIAS 4=PGND 5=BR_I 6=V5 7=BR_BIAS 8=BR_IN_P,HOLD
 Control,U530,guard,TLV3201DBVR,Peak trip,SOT-23-5,F.Cu,7.8,62.0,0.0,M12,TLV3201DBVR,1=BR_PEAK 2=PGND 3=BR_FAST_IN 4=BR_PK_REF 5=V3V3,HOLD
 Control,U531,guard,TLV3201DBVR,Mean power trip,SOT-23-5,F.Cu,7.8,51.8,0.0,M12,TLV3201DBVR,1=BR_POWER 2=PGND 3=BR_VI_LP 4=BR_PWR_REF 5=V3V3,HOLD
 Control,U532,guard,REF5025EID,2.5 V reference,SOIC-8_3.9x4.9mm_P1.27mm,F.Cu,20.0,31.35,0.0,M12,REF5025EID,1=V5 2=V5 3=unconnected-(U532-TEMP-Pad3) 4=PGND 5=unconnected-(U532-NR-Pad5) 6=BR_REF 7=unconnected-(U532-NC-Pad7) 8=unconnected-(U532-DNC-Pad8),HOLD
 Control,U533,guard,OPA333AIDBVR,Bias buffer,SOT-23-5,F.Cu,7.8,40.8,0.0,M12,OPA333AIDBVR,1=BR_BIAS 2=PGND 3=BR_B_DIV 4=BR_BIAS 5=V5,HOLD
-Control,U534,guard,SN74HCS74PW,Trip latch,TSSOP-14_4.4x5mm_P0.65mm,F.Cu,7.8,83.0,0.0,M12,SN74HCS74PW,1=V3V3 10=V3V3 11=PGND 12=PGND 13=V3V3 14=V3V3 2=PGND 3=BR_CLEAR 4=BR_PRE_N 5=BR_LATCH 6=unconnected-(U534-Q1_N-Pad6) 7=PGND 8=unconnected-(U534-Q2_N-Pad8) 9=unconnected-(U534-Q2-Pad9),HOLD
+Control,U534,guard,SN74HCS74PW,Trip latch,TSSOP-14_4.4x5mm_P0.65mm,F.Cu,7.8,83.0,0.0,M12,SN74HCS74PW,1=V3V3 2=PGND 3=BR_CLEAR 4=BR_PRE_N 5=BR_LATCH 6=unconnected-(U534-Q1_N-Pad6) 7=PGND 8=unconnected-(U534-Q2_N-Pad8) 9=unconnected-(U534-Q2-Pad9) 10=V3V3 11=PGND 12=PGND 13=V3V3 14=V3V3,HOLD
 Control,U535,guard,LTC1968IMS8,RMS converter,MSOP-8_3x3mm_P0.65mm,F.Cu,20.0,41.6,0.0,M12,LTC1968IMS8,1=PGND 2=BR_RMS_IN 3=BR_BIAS 4=unconnected-(U535-NC-Pad4) 5=BR_RMS 6=PGND 7=V5 8=PGND,HOLD
 Control,U536,guard,TLV3201DBVR,RMS trip,SOT-23-5,F.Cu,20.0,51.8,0.0,M12,TLV3201DBVR,1=BR_HOT 2=PGND 3=BR_RMS 4=BR_RMS_REF 5=V3V3,HOLD
-Control,U537,guard,SN74HCS32PW,Trip OR,TSSOP-14_4.4x5mm_P0.65mm,F.Cu,7.8,72.0,0.0,M12,SN74HCS32PW,1=BR_PEAK 10=BR_AVG 11=BRANCH_TRIP 12=BR_SET 13=BR_LATCH 14=V3V3 2=BR_REVERSE 3=BR_IMM 4=BR_POWER 5=BR_HOT 6=BR_AVG 7=PGND 8=BR_SET 9=BR_IMM,HOLD
-Control,U538,guard,SN74HCS02PW,Trip NOR,TSSOP-14_4.4x5mm_P0.65mm,F.Cu,20.0,76.0,0.0,M12,SN74HCS02PW,1=BR_RAIL_BAD 10=unconnected-(U538-Y3-Pad10) 11=PGND 12=PGND 13=unconnected-(U538-Y4-Pad13) 14=V3V3 2=POWER_OK 3=POWER_OK 4=BR_PRE_N 5=BR_RAIL_BAD 6=BR_SET 7=PGND 8=PGND 9=PGND,HOLD
+Control,U537,guard,SN74HCS32PW,Trip OR,TSSOP-14_4.4x5mm_P0.65mm,F.Cu,7.8,72.0,0.0,M12,SN74HCS32PW,1=BR_PEAK 2=BR_REVERSE 3=BR_IMM 4=BR_POWER 5=BR_HOT 6=BR_AVG 7=PGND 8=BR_SET 9=BR_IMM 10=BR_AVG 11=BRANCH_TRIP 12=BR_SET 13=BR_LATCH 14=V3V3,HOLD
+Control,U538,guard,SN74HCS02PW,Trip NOR,TSSOP-14_4.4x5mm_P0.65mm,F.Cu,20.0,76.0,0.0,M12,SN74HCS02PW,1=BR_RAIL_BAD 2=POWER_OK 3=POWER_OK 4=BR_PRE_N 5=BR_RAIL_BAD 6=BR_SET 7=PGND 8=PGND 9=PGND 10=unconnected-(U538-Y3-Pad10) 11=PGND 12=PGND 13=unconnected-(U538-Y4-Pad13) 14=V3V3,HOLD
 Control,U539,guard,TLV3201DBVR,Reverse trip,SOT-23-5,F.Cu,20.0,62.0,0.0,M12,TLV3201DBVR,1=BR_REVERSE 2=PGND 3=BR_REV_REF 4=BR_FAST_IN 5=V3V3,HOLD
-Control,U631,Interlock,SN74HCS74PW,Clock proof latch,TSSOP-14_4.4x5mm_P0.65mm,F.Cu,35.75,63.0,0.0,M13,SN74HCS74PW,1=HELD_CLR_N 10=V3V3 11=PGND 12=PGND 13=V3V3 14=V3V3 2=CK_READY 3=PWM_REQ 4=V3V3 5=CLK_HELD 6=unconnected-(U631-Q1_N-Pad6) 7=PGND 8=unconnected-(U631-Q2_N-Pad8) 9=unconnected-(U631-Q2-Pad9),HOLD
-Control,U632,Interlock,SN74HCS08PW,Qualification gates,TSSOP-14_4.4x5mm_P0.65mm,F.Cu,35.75,71.5,0.0,M13,SN74HCS08PW,1=CLOCK_CLEAR_N 10=CLK_HELD 11=unconnected-(U632-Y4-Pad11) 12=PGND 13=PGND 14=V3V3 2=POWER_OK 3=HELD_CLR_N 4=CLK_OK 5=HARD_OK 6=CK_READY 7=PGND 8=CK_LOST 9=CLK_BAD,HOLD
+Control,U631,Interlock,SN74HCS74PW,Clock proof latch,TSSOP-14_4.4x5mm_P0.65mm,F.Cu,35.75,63.0,0.0,M13,SN74HCS74PW,1=HELD_CLR_N 2=CK_READY 3=PWM_REQ 4=V3V3 5=CLK_HELD 6=unconnected-(U631-Q1_N-Pad6) 7=PGND 8=unconnected-(U631-Q2_N-Pad8) 9=unconnected-(U631-Q2-Pad9) 10=V3V3 11=PGND 12=PGND 13=V3V3 14=V3V3,HOLD
+Control,U632,Interlock,SN74HCS08PW,Qualification gates,TSSOP-14_4.4x5mm_P0.65mm,F.Cu,35.75,71.5,0.0,M13,SN74HCS08PW,1=CLOCK_CLEAR_N 2=POWER_OK 3=HELD_CLR_N 4=CLK_OK 5=HARD_OK 6=CK_READY 7=PGND 8=CK_LOST 9=CLK_BAD 10=CLK_HELD 11=unconnected-(U632-Y4-Pad11) 12=PGND 13=PGND 14=V3V3,HOLD
 Control,U633,Interlock,SN74LVC1G04,Clear inverter,SOT-23-5,F.Cu,35.75,78.8,0.0,M13,SN74LVC1G04,1=unconnected-(U633-NC-Pad1) 2=BR_CLEAR 3=PGND 4=CLOCK_CLEAR_N 5=V3V3,HOLD
-Control,U634,Interlock,SN74HCS32PW,Trip OR,TSSOP-14_4.4x5mm_P0.65mm,F.Cu,35.75,86.5,0.0,M13,SN74HCS32PW,1=FAST_TRIP 10=INPUT_LOSS 11=unconnected-(U634-Y4-Pad11) 12=PGND 13=PGND 14=V3V3 2=BRANCH_TRIP 3=TRIP_BASE 4=TRIP_BASE 5=CK_LOST 6=TRIP_PRE 7=PGND 8=FAST_PLUS 9=TRIP_PRE,HOLD
+Control,U634,Interlock,SN74HCS32PW,Trip OR,TSSOP-14_4.4x5mm_P0.65mm,F.Cu,35.75,86.5,0.0,M13,SN74HCS32PW,1=FAST_TRIP 2=BRANCH_TRIP 3=TRIP_BASE 4=TRIP_BASE 5=CK_LOST 6=TRIP_PRE 7=PGND 8=FAST_PLUS 9=TRIP_PRE 10=INPUT_LOSS 11=unconnected-(U634-Y4-Pad11) 12=PGND 13=PGND 14=V3V3,HOLD
 Tail,J1301,Service,J107  S1 / S2,S1 CANH and S2 CANL,SolderWire-0.15sqmm_1x02_P4mm_D0.5mm_OD1.5mm,F.Cu,51.5,31.5,90.0,local,,1=/CANH 2=/CANL,HOLD
 Tail,J1302,Service,J107  S7 / S8,S7 HEALTH forward and S8 return,SolderWire-0.15sqmm_1x02_P4mm_D0.5mm_OD1.5mm,F.Cu,51.5,20.5,90.0,local,,1=/HEALTH_F_B 2=/HEALTH_R,HOLD
 Tail,J1303,Service,J107  S9 / S10,S9 DOCK forward and S10 return,SolderWire-0.15sqmm_1x02_P4mm_D0.5mm_OD1.5mm,F.Cu,51.5,9.5,90.0,local,,1=/DOCK_F_B 2=/DOCK_R,HOLD

@@ -1,8 +1,16 @@
-# Battery module fit study
+# Battery module with the LM5170-Q1
 
 **Keep two rigid PCBs for the routed circuitry in each source.** One sits below the dock wiring. The other puts the switching devices at the cooled roof and the bulk capacitors above L501. The 86 mm chain pitch, dock and enclosure stay unchanged. **Engineering hold** applies to fabrication, assembly and operation. Pending circuits, terminations, insulation and retention can still change the layout and board count.
 
-Open [Source.FCStd](Source.FCStd) in FreeCAD. The initial view shows Control, Power, support seats and key interfaces. Toggle Housing, Cooling, Dock and Reserved in the tree to inspect the envelope and future spaces. [Source.step](Source.step) includes all groups in module coordinates. [ExitStudy.step](ExitStudy.step) is an optional overlay showing eight local cable exit trials at the same origin. Keep it separate from the installed parts.
+**Find U501 on the underside of [Power.FCStd](Power.FCStd).** The U501 group contains the case, pin-one index, exposed pad and 48 leads. M11 contains the local support components. M05 contains the board, terminals, power switches and reservoir. Links shows the four candidate copper exits.
+
+Open [Source.FCStd](Source.FCStd) for the installed boards and harness. Toggle Housing, Cooling, Dock and Reserved in the tree to inspect the enclosure and reserved spaces. [Source.step](Source.step) includes all groups in module coordinates. [ExitStudy.step](ExitStudy.step) isolates the four proposed Power links and four Control wire trials. Its Power geometry duplicates the installed links. Open [Deployed](Deployed.FCStd) and [Packed](Packed.FCStd) for the three-source kit.
+
+### Native KiCad 3D view
+
+Open [Power.kicad_pro](../power/Power.kicad_pro) in KiCad 9 and switch to the PCB 3D Viewer for the components and copper together. Flip the assembly to see U501, the pin-one index and the horizontal capacitors. Keep the [local model directory](../power/Shapes/) in place. It contains the same envelopes as Power.FCStd, including 48 separate controller leads, a pin-one mark, exposed pad and formed power-device leads. Most passives use rectangular tolerance envelopes.
+
+The [native export check](KiCad3D.csv) compares 64 components and 130 solids after accounting for KiCad 9.0.2's mounting-face offsets in the exported STEP file. It uses centroid, volume and surface area to detect reversed components, stale dimensions or misplaced models. The complete installed model includes additional wire ends, insulation, support and enclosure geometry. Use the installed assembly for clearance review.
 
 ## Why two
 
@@ -21,33 +29,68 @@ A denser double-sided placement, angled assembly, rigid-flex or a redesigned mag
 
 ## Installed coordinates
 
-All positions use mm. The local KiCad origin is the upper left of each outline looking at F.Cu. Positive t points out of F.Cu. The back is at t = −1.6. See [terminal centers](Lands.csv), [all solid bounds](Inventory.csv) and [station placements](Poses.csv).
+All positions use mm. The local KiCad origin is the upper left of each outline looking at F.Cu. Positive t points out of F.Cu. The back is at t = −1.6. See [terminal centers](Lands.csv), [Power footprints and package limits](PowerBounds.csv), [all solid bounds](Inventory.csv) and [station placements](Poses.csv).
 
 | Board | Module coordinates (X, Y, Z) | Laminate bounds | Functions |
 | --- | --- | --- | --- |
 | [Control](../control/) | (8 + u, 25 + v, 14 − t) | X 8–78, Y 25–131, Z 14–15.6 | Guard, interlock, clock receiver and input disconnect |
-| [Power](../power/) | (77 − u, 107 + v, 90.5 + t) | X 9–77, Y 107–163, Z 88.9–90.5 | Boost leg, bypass and bulk reservoir |
+| [Power](../power/) | (77 − u, 107 + v, 90.5 + t) | X 9–77, Y 107–163, Z 88.9–90.5 | U501 boost control, gate drives, bypass, switching devices and reservoir |
 
 The clock land rows at X = 42.5 and 49.5 mm pass between the sensing and M04/M08 volumes. The four TO-220 centerlines remain at X = 17.5, 33.5, 49.5 and 65.5 mm with lead rows at Y = 131.35 mm. Their tabs face the separate 1 mm insulating interfaces. C502 and C503 sit on the opposite face, spanning X = 12.5–54.5 mm at Y = 140 and 155 mm and Z = 82 mm on center. Each has a 5 mm vent allowance.
 
-The [change list](Delta.csv) tracks replaced or reserved bodies from [L3.2](../../l32/mechanical/source/). The previous M01, M12, M18 and local capacitor board blocks yield to the new layouts. R502 has a dedicated external volume. M02P, M02N and M03 share a sensing reservation at X = 9–41, Y = 18–40, Z = 15.6–80.6 mm. M04/M08, M06/M07 and the clock loom retain provisional volumes. None of these volumes establishes that the outstanding functions fit on the two routed PCBs. The former M18 phase card site now overlaps Power. The receiver lives on Control. Timing generation, sensing, processing, drive, supply and protection integration still need placement and design review.
+The [change list](Delta.csv) tracks replaced or reserved bodies from [L3.2](../../l32/mechanical/source/). The previous M01, M12, M18 and local capacitor board blocks yield to the new layouts. R502 has a dedicated external volume. M02P, M02N and M03 share a sensing reservation at X = 9–41, Y = 18–40, Z = 15.6–80.6 mm. M04/M08, M06/M07 and the clock loom retain provisional volumes. None of these volumes establishes that the outstanding functions fit on the two routed PCBs. The former M18 phase card site now overlaps Power. The receiver lives on Control. Phase generation, metrology, processing, supply and independent system protection still require integration and verification.
+
+## Controller and current feedback
+
+[U501 pad coordinates](U501.csv) use the actual KiCad placement. Pin 49 is at X = 34, Y = 119 and Z = 88.9 mm. The PHP0048C body faces down. The model checks the mirrored pad sequence against the [TI drawing 4226381/A](https://www.ti.com/lit/ds/symlink/lm5170-q1.pdf). It uses a 7.2 mm body, 9.2 mm span, 1.2 mm total height, 0.08 mm seating allowance and 4.6 mm exposed pad. The lead profile, index mark and molding are simplified. Verify mold flash, fillets, pad 49 solder coverage, thermal vias and the heat path on an actual assembly.
+
+The following package envelopes include external terminations. Add the 0.08 mm seating allowance to each height. Final component selection still requires thermal and electrical review.
+
+| Reference | Package or device | X × Y × height before rotation, mm | Drawing |
+| --- | --- | --- | --- |
+| D511 | DFLS1100Q-7, PowerDI123 | 3.90 × 1.93 × 1.00 | Diodes DS30497 Rev 15-2 |
+| D512 and D513 | BAT54HT1G, SOD-323 | 2.70 × 1.35 × 1.00 | onsemi case 477, 98ASB17533C issue L |
+| Q570 | BSS138W-7-F, SOT323 | 2.45 × 2.20 × 1.10 | Diodes DS30206 Rev 16-2, A1 + A2 maxima |
+
+[Signal paths](SignalPaths.csv) connect the Kelvin pair between the Power and Control boards. The two Ø0.60 mm insulated routes descend in front of K501, pass between P4 and the data loom, cross under J105B and turn around the right edge of Control. The minimum axis radius is 1.8 mm. The [bend coordinates](SignalBends.csv) are the intersections of the straight segments before rounding. Each end has a joint volume. The remaining eleven Power signals have local exit stubs only.
+
+| Sense | Power | Control | Swept length between joints |
+| --- | --- | --- | ---: |
+| CSA1 | J579 | J567 | 107.924 mm |
+| CSB1 | J580 | J566 | 106.475 mm |
+
+There is 0.20 mm between the pair jackets and 0.50 mm from the outer bend to the sidewall. The 0.05 mm laminate gap in the table is at the surface termination. Allow for insulation, pad strain relief and abrasion at the edge. A nominal 0.0507 mm² copper core at 100 °C would contribute about 49 mΩ per 110 mm. Specify an actual wire, bundle restraint and contact process. Confirm bend ratings, noise pickup, current-sense filter behavior and common-mode transient immunity on this path.
+
+## Formed power exits and device leads
+
+The [exit tests](TerminalTrials.csv) compare the straight Ø3.60 mm lead with a formed copper transition at each J551–J554 pad. All four straight paths intersect M06/M07. J551 and J554 also hit K501. The modeled [links](Links.csv) rise 4.60 mm in two 48° bends with a 1.20 mm inside radius. J551 offsets −3.50 mm in X and J554 offsets +3.00 mm to straddle the K501 allocation. Each link occupies a 3.20 × 0.30 mm annealed copper blank, a 3.20 × 4.80 × 0.20 mm bond allowance and a 3.60 × 0.60 mm outer insulating envelope. They end at Y = 100 mm. Their overhead portions leave 1.20 mm to the roof and 1.20 mm to the logic reserve. The jackets have 1.40 mm pair separation.
+
+The resistance estimate uses 1.724 × 10⁻⁸ Ω m at 20 °C and 0.00393/K. It accounts for narrower effective section across the diagonal web. At 100 °C and a test value of 10 A DC, the worst modeled segment alone dissipates about 48 mW. Confirm forming strain, plating, cover retention, joints, current crowding, switching inductance, vibration and temperatures before relying on the geometry. The wire connection or continuation beyond the modeled section remains open.
+
+[Device lead checks](Formed.csv) use [TI KCS0003B drawing 4222214/B](https://www.ti.com/lit/ds/symlink/csd19536kcs.pdf) and [ST DS5095 Rev 2, table 4](https://www.st.com/resource/en/datasheet/stps30100st.pdf). The prior 1.10 mm drill could not pass the maximum 0.88 × 0.70 mm diode lead on the diagonal. The MOSFET lead maximum is 0.90 × 0.47 mm. The 1.40 mm design diameter leaves 0.138 mm nominal radial clearance for the diodes and 0.192 mm for the MOSFETs before hole tolerances, misalignment and lead pitch variation. Confirm finished holes and insertion with the board house.
+
+Moving the cases to Y = 137.65 mm leaves at least 0.77 mm from the wide lead shoulder to the start of the bend. The 1.60 mm centerline bend preserves at least 2 mm of untrimmed lead length in this geometric estimate. The four package envelopes remain over separate insulating interfaces. Use an independent insulated clamp after qualification. The PCB access holes are at Y = 148.01 mm. The package holes are now at Y = 150.60–150.65 mm. Keep all four bores free of through-board fasteners, which could enter the capacitor space.
 
 ## Fit checks and open work
 
-- [Audit](Audit.csv) and [interference results](Interference.csv) cover 250 features, including 125 new or changed features. Of 105 bounding-box candidates, none had common volume above 0.00001 mm³. Comparisons cover new against new and new against retained parts. Unchanged pairs and internal pairs in individual compounds are excluded. Native reload passed. STEP reload preserved solid count and total volume across 695 solids, including reserve bodies.
-- Board profiles, terminal pads and component holes come from KiCad. The model uses 0.05 mm land solids, generic small-device bodies at 74% of the footprint box dimensions, assumed package heights, round formed leads and simplified TO-220 bodies. The [second Control check](ControlBounds.csv) expands all 68 small-device boxes to the full KiCad footprint bounds and placement file height allowances. No boxes intersected non-Control object bounds or the four local Control exit bounds. This check excludes mutual footprint spacing. Neither check covers actual solder, vias, trace thickness, all hardware, complete cabling or production tolerances.
-- [Selected distances](Clearance.csv) show 0.4 mm between sleeves and Power, 1.5 mm from C502 to L501, and 0.5 mm between TO-220 bodies and Power. Just 0.5 mm combined motion would consume the first and third gaps. The thermal interface consumes the full 1 mm to the roof. Validate dimensions, electrical separation, clamp load, bow, vibration, temperature and venting. Keep fasteners out of the capacitor space. The sensing and M04/M08 reservations touch the rear Control surface. Allocate insulation and retention before fitting those functions. The eight edge seats show support positions only.
-- [Terminal trials](TerminalTrials.csv) show four clear short Ø3.6 mm Control exits from J560–J563. **All four straight Power exits collide** with M06/M07. J551 and J554 also collide with K501. A 4.2 × 1.4 mm envelope rising over the reserve with each inner exit shifted 3.5 mm outward clears the modeled solids to Y = 100 mm. These are local space trials only. Design the conductors, finishes, bends, strain relief, current paths and full harness, then rerun the checks with real parts and installation motion.
+- The [source audit](Audit.csv) covers 340 features representing 983 solids. The broad phase found 246 candidate pairs for the detailed intersection check. [Interference tests](Interference.csv) found no pair with common volume above 0.00001 mm³ among changed parts or against retained objects. That check excludes unchanged pairs and pairs within a compound. The script reopens both native documents and checks the source STEP solid count and volume.
+- The model imports the board outline, contact pads and component holes from KiCad. The land solids are 0.05 mm thick. [Controller package assumptions](driver.py) use explicit component allowances. Older small devices use an approximate body occupying 74% of each footprint bound. The [second Control check](ControlBounds.csv) tests the full KiCad bounds of 68 packages against external solids, [cable segment bounds](SignalRegions.csv) and the four Control wire trials. These checks omit actual solder profiles, vias, copper tracks, some hardware, full cabling and production tolerances.
+- [Clearances](Clearance.csv) show only 0.40 mm from the sleeves to Power and 1.50 mm from C502 to L501. A 0.50 mm relative excursion would use up the sleeve clearance. Verify tolerances, electrical separation, clamp load, board bow, vibration, temperature and venting. The thermal interface uses the full 1 mm to the roof. The sensing and M04/M08 reservations touch the rear Control face. Allow insulation and restraint before installing those functions. The eight seats represent support positions only.
 
-All changed solids remain inside the module bounds. The full source including dock details spans X = −1.5–93.5, Y = 0–173.75 and Z = 0–112 mm. The script checks the existing three packed source positions and records both PCBs in packed, deployed, upgrade and 14-source expansion poses. The [existing three-source, 450 W packed case](../../l32/mechanical/packing/Envelope.csv) remains 314 × 282 × 224 mm, or **19.834752 L nominal**. This is inheritance from the unchanged exterior. The whole loaded kit and cable pack still require a physical gauge test.
+The full source including dock details spans X = −1.5–93.5, Y = 0–173.75 and Z = 0–112 mm. The script records both PCBs in packed, deployed, upgrade and 14-source expansion poses. The [packed and deployed kit checks](../review/Kit.csv) include the other modules. A separate [installed Power audit](InstalledPower.csv) compares the saved solids in all six placements to the Power detail. It checks each solid's volume, surface area and centroid after removing the module translation. An earlier assembly with the prior D511 envelope failed this check as expected. The 450 W class kit retains the **314 × 282 × 224 mm** case, **19.834752 L nominal**. The loaded kit still requires a physical gauge test.
 
 ## Rebuild
 
-From the repository root with KiCad 9 Python bindings and the Debian FreeCAD libraries installed, run
+Run from the repository root with KiCad 9 Python bindings and the Debian FreeCAD modules.
 
 ```sh
 /usr/bin/python3 consolidation/review/extract.py
 bash consolidation/mechanical/run.sh
+export PYTHONPATH=/usr/lib/freecad/lib:/usr/share/freecad/Mod/Part:/usr/lib/freecad/Mod/Part
+QT_QPA_PLATFORM=offscreen /usr/bin/python3 -B consolidation/kit.py --parallel
+/usr/bin/python3 -B consolidation/mechanical/kit_audit.py
+QT_QPA_PLATFORM=offscreen /usr/bin/python3 -B consolidation/mechanical/step_models.py
+/usr/bin/python3 -B consolidation/mechanical/check_step.py
 ```
 
-The extractor reads the saved boards. The FreeCAD build imports the original source geometry and produces the native document, STEP, mesh and CSV checks. The separate tail and head modules are outside this source study.
+Omit `--parallel` to run the two configurations sequentially. The source model uses the saved board geometry, controller circuit list and the original module shell. The kit uses this source, the separate tail and the retained clock master.

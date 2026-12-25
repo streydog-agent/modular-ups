@@ -4,6 +4,8 @@ from xml.etree import ElementTree as ET
 import csv,json,subprocess,tempfile,os,sys
 D=Path(__file__).resolve().parent
 os.chdir(D)
+sys.path.insert(0,str(D/'power'))
+from audit_capture import expected
 subprocess.run(['/usr/bin/python3','-B','review/extract.py'],check=True)
 old=json.loads(Path('../boards/review/geometry.json').read_text())
 current=json.loads(Path('review/geometry.json').read_text())
@@ -18,7 +20,7 @@ def norm(s):
     if s.startswith('unconnected-'):return 'NC'
     return s.lstrip('/')
 # No blind net deletion. Indicate the exact on-board path or surviving test point.
-eliminated={'J555','J558','J559'}
+eliminated={'J555','J558','J559','J556','J557'}
 probes={'TP1302':'TP1205','TP1303':'TP1207','TP1310':'TP1204','TP1306':'TP1208','TP1307':'TP1206'}
 maps=[]; audit=[]; nets=[]; parts=[]
 assert {b['id'] for b in current}==origins.keys()
@@ -59,6 +61,9 @@ for b in current:
                 if r=='J1805':
                     if pin=='2':pp='1'
                     else:rr,pp=('TP1208' if net=='V3V3' else 'TP1206'),'1';how='shared supply'
+                if r in ('J556','J557'):
+                    rr,pp='U501',{'PGND':'18','SW1':'24','HO1':'22','LO1':'20'}[net]
+                    how='direct gate drive'
                 if rr:
                     assert physical.get((rr,pp))==net,(src['id'],r,pin,net,rr,pp,physical.get((rr,pp)))
                     oldpins[rr,pp]=net
@@ -68,9 +73,12 @@ for b in current:
                 maps.append([src['id'],r,pin,net,name,rr,pp if rr else '',how])
     newrefs={p['ref'] for p in b['parts']}
     extra=set(physical)-set(oldpins)
-    assert not extra,(name,extra)
+    if name=='Power':
+        assert physical=={k:norm(n) for k,n in expected().items()}
+        assert {r for r,p in extra}==newrefs-before
+    else:assert not extra,(name,extra)
     assert not before-newrefs-eliminated-set(probes),(name,before-newrefs)
-    for ref in newrefs-before:parts.append(['','',name,ref,'mechanical'])
+    for ref in newrefs-before:parts.append(['','',name,ref,'controller circuit' if name=='Power' else 'mechanical'])
     for n in sorted(set(physical.values())-{'NC'}):
         pins=[r+'.'+p for (r,p),m in physical.items() if m==n]
         nets.append([name,n,len(pins),' '.join(sorted(pins))])
@@ -81,3 +89,31 @@ tsv('PinMigration','Previous Ref Pin Signal PCB NewRef NewPin Disposition',sorte
 tsv('PartMigration','Previous Ref PCB NewRef Disposition',sorted(parts))
 tsv('Nets','PCB Signal Count Pins',nets)
 print(len(maps),'old pin positions checked. Fabrication and operation held.')
+subprocess.run([sys.executable, "-B", "power/paths.py"],check=True)
+
+# The original R501 functional numbering differs from the physical WSK2512.
+# Check both boards, harness and interface notes using actual numbered pads.
+def numbered(board):
+    data=next(c for c in current if c['id']==board)
+    return {r+'.'+n:norm(net) for r,n,net,*_ in data['pads'] if n}
+control,power=numbered('Control'),numbered('Power')
+assert [control['R501.'+str(i)] for i in range(1,5)]==['LV_FAST','CSB1','CSA1','L_IN']
+def contracts(path,key):
+    with open(path) as f:return {r[key]:r for r in csv.DictReader(f)}
+harness=contracts('mechanical/SignalPaths.csv','power_land')
+ports=contracts('boost/Interfaces.csv','land')
+assert len(harness)==len(ports)==13 and harness.keys()==ports.keys()
+for j,port in ports.items():
+    assert power[j+'.1']==port['net']==harness[j]['net']
+sheet=Path('power/Power.kicad_sch').read_text()
+kelvin=[]
+for net,sensor,c,p,r,leg,ic in [('CSA1','3','J567','J579','R571','CSA_PROT','36'),
+                                 ('CSB1','2','J566','J580','R572','CSB_PROT','35')]:
+    assert control[c+'.1']==control['R501.'+sensor]==power[p+'.1']==power[r+'.1']==net
+    assert power[r+'.2']==power['U501.'+ic]==leg
+    assert ports[p]['intended_other_end']==f'Control {c}, R501.{sensor}'
+    assert f'Control {c}   /   R501.{sensor}' in sheet
+    assert harness[p]['destination']==c
+    kelvin.append([net,'R501.'+sensor,c,p,harness[p]['swept_length_mm'],r,leg,'U501.'+ic,'HOLD'])
+tsv('Kelvin','Sense PhysicalPad Control Power Wire_mm FilterResistor Filtered Pin Release',kelvin)
+print('PASS both physical Kelvin paths and all 13 interface names')

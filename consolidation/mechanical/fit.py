@@ -9,12 +9,15 @@ os.chdir(D)
 sys.path.insert(0,str(D.parents[1]/'l32/mechanical/source'))
 from base import App,Part,V,palette
 import FreeCADGui as Gui,layout,dock,MeshPart
+import driver, links, sense, tabs
 
 Gui.showMainWindow()
 App.ParamGet('User parameter:BaseApp/Preferences/Document').SetInt('CountBackupFiles',0)
 App.ParamGet('User parameter:BaseApp/Preferences/Document').SetBool('SaveThumbnail',False)
 boards={b['id']:b for b in json.loads((D/'../review/geometry.json').read_text())}
 assert all(x in boards for x in ('Power','Control'))
+driver_parts={row['ref'] for row in json.loads((D/'../boost/circuit.json').read_text())['parts']}
+assert driver_parts<={p['ref'] for p in boards['Power']['parts']}
 limits=check(list(boards.values()))
 assert all(not row[-1] for row in limits)
 # The board origin is the upper left projected on F.Cu. Positive t goes outwards.
@@ -88,7 +91,7 @@ def mount():
 def pin(name,r,p):
     pp=[q for q in boards[name]['pads'] if q[0]==r and q[1]==str(p)]
     assert len(pp)==1,(name,r,p)
-    return axes[name](pp[0][3],pp[0][4],0)
+    return axes[name](pp[0][3],pp[0][4],0 if 'F.Cu' in pp[0][-1] else -1.6)
 
 def elbow(begin,corner,end,radius,wire_r):
     """Nominal centre line with tangent radius. The wire is a circular proxy."""
@@ -104,14 +107,7 @@ def elbow(begin,corner,end,radius,wire_r):
 
 def devices():
     # 1 mm isolated thermal interfaces are retained from syncfit.stage.
-    for ref,target in [('Q502',17.5),('Q503',33.5),('D503',49.5),('D504',65.5)]:
-        at=pin('Power',ref,2)
-        assert abs(at.x-target)<.01 and abs(at.y-131.35)<.01,(ref,at)
-        add('Power',ref+'   /   TO-220 tab up','metal',box(at.x-5.7,at.y+3.81,91,11.4,15.65,5))
-        for i in [1,2,3]:
-            x,y,_=pin('Power',ref,i)
-            add('Power',ref+'.'+str(i)+'   /   formed lead','gold',
-                elbow(V(x,y,88.0),V(x,y,93.0),V(x,y+3.81,93.0),1.6,.45),'lead')
+    tabs.populate(boards['Power'],pin,add)
     for ref,yt in [('C502',140),('C503',155)]:
         pp=[pin('Power',ref,i) for i in (1,2)]
         center=(pp[0]+pp[1])*.5
@@ -136,6 +132,10 @@ def laminate(name):
         ref=p['ref'];x,y,w,d=p['box']
         if ref in ('C502','C503','Q502','Q503','D503','D504'):continue
         if ref.startswith(('J','H','TP')): continue
+        if name=='Power' and ref in driver_parts:
+            if ref=='U501':driver.package(b,p,loc,add,body)
+            else:driver.passive(p,loc,add,body)
+            continue
         upward=p['face']=='F.Cu'
         package=p['package']
         dz=next((h for key,h in [('SOIC-16W',2.7),('SOIC-',2),('D_SM',2.7),('1210',2),
@@ -161,7 +161,7 @@ def laminate(name):
                 pad=pad.cut(Part.makeCylinder(.5*drill,.2,loc(u,v,t-.05),n))
             copper.append(pad)
         if not ref.startswith(('J','TP')):continue
-        point=loc(u,v,0)
+        point=loc(u,v,0 if 'F.Cu' in layers else -1.6)
         exits.append([name,ref,num,net,*[round(t,3) for t in point],w,d,drill])
         if drill:
             # Allow 0.8 mm of tail beyond back face and a 1 mm rise on the front.
@@ -218,11 +218,11 @@ def pose_table(cards):
 
 def export():
     doc=App.newDocument('Battery')
-    doc.Label='Consolidated source   /   10 A engineering review   /   HOLD'
+    doc.Label='U501 source   /   10 A engineering review   /   HOLD'
     groups={}
     mesh=[]
     hidden=('Housing','Cooling','Dock','Reserved')
-    for j,g in enumerate(('Control','Power','Supports','Interfaces',*hidden),1):
+    for j,g in enumerate(("Control","Power","Supports","Interfaces","Harness",*hidden),1):
         group=doc.addObject('App::Part',g)
         group.Label=f'{j:02}   /   {g}'
         groups[g]=group
@@ -259,11 +259,57 @@ def export():
     print('Reload passed',len(final.Solids),'solids,',round(geom.Volume,5),'mm3',flush=True)
     return len(final.Solids),round(geom.Volume,5)
 
+def detail():
+    """Expose the underside and sense controller without obscuring other groups."""
+    doc=App.newDocument('Power')
+    doc.Label='M05 + M11   /   Power board seen from B.Cu   /   HOLD'
+    groups={}
+    count=0
+    for g,ref,c,s,k in pieces:
+        if g!='Power':continue
+        family=('U501' if ref.startswith('U501') else 'M11' if ref.split()[0] in driver_parts
+                else 'Links' if k in ('link','bond','cover') else 'M05')
+        if family not in groups:
+            groups[family]=doc.addObject('App::Part',family)
+            groups[family].Label=family+'   /   '+{'U501':'LM5170-Q1','M11':'Local control',
+                                  'M05':'Power train','Links':'Candidate transitions'}[family]
+        piece=doc.addObject('Part::Feature','Member')
+        groups[family].addObject(piece)
+        piece.Shape=s
+        piece.Label=ref
+        piece.ViewObject.ShapeColor=tuple(int(palette[c][i:i+2],16)/255 for i in (0,2,4))
+        piece.ViewObject.DisplayMode='Shaded'
+        piece.ViewObject.LineWidth=1.
+        count+=1
+    doc.recompute()
+    view=Gui.activeDocument().activeView()
+    # Offscreen FreeCAD still animates the view. Save after the last frame.
+    import time
+    view.viewBottom()
+    for _ in range(120):
+        Gui.updateGui()
+        if view.getViewDirection().z>.99999:break
+        time.sleep(.02)
+    view.fitAll()
+    assert view.getViewDirection().z>.9999
+    dest=str(D/'Power.FCStd')
+    doc.saveAs(dest)
+    App.closeDocument(doc.Name)
+    doc=App.openDocument(dest)
+    doc.recompute()
+    assert all('Invalid' not in o.State for o in doc.Objects)
+    assert sum(o.TypeId=='Part::Feature' for o in doc.Objects)==count
+    assert Gui.activeDocument().activeView().getViewDirection().z>.9999
+    App.closeDocument(doc.Name)
+    return count
+
 def build():
     fixed()
     mount()
     cards={name:laminate(name) for name in ('Control','Power')}
     devices()
+    links.build(pin,add)
+    sense.build(boards,pin,add)
     trials,hits=collision()
     pose_table(cards)
     assert not hits,'Interference found. Inspect Interference.csv.'
@@ -272,10 +318,16 @@ def build():
     from trials import tests
     wires=tests(pieces,exits,bb,overlap)
     solids,volume=export()
+    count=detail()
     rows('Audit.csv','quantity,result',[
         ['Card count',2],['New or changed features',len(newparts)],['Features',len(pieces)],
         ['Collision candidates',trials],['Intersections over 1e-5 mm3',len(hits)],
         ['Terminal trials',len(wires)],['Terminal trials with overlap',sum(r[8]>0 for r in wires)],
+        ['Power detail features',count],['Power detail reload','PASS'],
+        ['Controller leads',48],['Exposed pad',49],
+        ['Kelvin leads',sum(k=='pair' for g,r,c,s,k in pieces)],
+        ['External signal stubs',sum(k=='stub' for g,r,c,s,k in pieces)],
+        ['Formed copper links',sum(k=='link' for g,r,c,s,k in pieces)],
         ['Native reload','PASS'],['STEP reload','PASS'],['STEP solids',solids],
         ['Solid volume including reserves mm3',volume],['Power and fabrication','HOLD']])
     print('Finished',flush=True)
