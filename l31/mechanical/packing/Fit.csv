@@ -1,0 +1,25 @@
+Feature,Nominal mm,Allowance mm,Remaining mm,Assumptions
+Source1 port to tub or sill,3.0,0.85,2.15,"0.30 foot play, 0.25 registration, 0.30 residual travel"
+Source1 to foot pockets,0.3,0.2,0.1,Nominal positioning allowance consumed by combined foot and pocket error
+Source2 port to tub or sill,3.0,0.85,2.15,"0.30 foot play, 0.25 registration, 0.30 residual travel"
+Source2 to foot pockets,0.3,0.2,0.1,Nominal positioning allowance consumed by combined foot and pocket error
+Source3 port to tub or sill,3.0,0.85,2.15,"0.30 foot play, 0.25 registration, 0.30 residual travel"
+Source3 to foot pockets,0.3,0.2,0.1,Nominal positioning allowance consumed by combined foot and pocket error
+Tail outer lid,6.0,0.85,5.15,"0.30 foot play, 0.25 registration, 0.30 residual travel"
+CoverA Cold transit guard,6.0,0.85,5.15,"0.30 foot play, 0.25 registration, 0.30 residual travel"
+CoverB Cold transit guard,5.0,0.85,4.15,"0.30 foot play, 0.25 registration, 0.30 residual travel"
+Head Stop mushroom,12.0,0.85,11.15,"0.30 foot play, 0.25 registration, 0.30 residual travel"
+Inverter Seat proof target to rim,1.0,0.8,0.2,"0.25 register, 0.20 location, 0.20 transient flex, 0.15 angular effect at face"
+Inverter Interlock target to rim,1.0,0.8,0.2,"0.25 register, 0.20 location, 0.20 transient flex, 0.15 angular effect at face"
+Inverter 48 V shroud to rim,1.0,0.8,0.2,"0.25 register, 0.20 location, 0.20 transient flex, 0.15 angular effect at face"
+Inverter socket radial allowance,0.25,0.15,0.1,Sized to matched-set foot and pocket drawing
+Leaf1 shelf play per edge,0.5,0.25,0.25,"Combined size, flatness and rim errors"
+Leaf1 spacer to support edge,5.0,1.8,3.2,Two sheets each move 0.75 from center plus 0.30 column registration
+Leaf2 shelf play per edge,0.5,0.25,0.25,"Combined size, flatness and rim errors"
+Leaf2 spacer to support edge,6.5,1.8,4.7,Two sheets each move 0.75 from center plus 0.30 column registration
+Harness1 above floor,1.2499999,0.7,0.5499999,"0.075 jacket radius, 0.15 routing, 0.475 remaining vertical stack"
+Harness1 below cap,1.1999999,0.7,0.4999999,"0.075 jacket radius, 0.15 routing, 0.475 remaining vertical stack"
+Harness2 above floor,0.9999999,0.7,0.2999999,"0.075 jacket radius, 0.15 routing, 0.475 remaining vertical stack"
+Harness2 below cap,1.1999999,0.7,0.4999999,"0.075 jacket radius, 0.15 routing, 0.475 remaining vertical stack"
+Harness3 above floor,0.9999999,0.7,0.2999999,"0.075 jacket radius, 0.15 routing, 0.475 remaining vertical stack"
+Harness3 below cap,5.2499999,0.7,4.5499999,"0.075 jacket radius, 0.15 routing, 0.475 remaining vertical stack"
