@@ -1,0 +1,47 @@
+Sheet,Reference,Logical_pin,Signal,KiCad_net,Domain,Wire,Destination,Protection_or_constraint,Release
+M18,J1804,1,PGND,PGND,Local PGND,HOLD / engineering interface,M18 service pads,Cold provisioning only. Remove service adapter before arming.,HOLD
+M18,J1804,2,V3V3,V3V3,Local PGND,HOLD / engineering interface,M18 service pads,Cold provisioning only. Remove service adapter before arming.,HOLD
+M18,J1804,3,CK_TMS,CK_TMS,Local PGND,HOLD / engineering interface,M18 service pads,Cold provisioning only. Remove service adapter before arming.,HOLD
+M18,J1804,4,CK_TDI,CK_TDI,Local PGND,HOLD / engineering interface,M18 service pads,Cold provisioning only. Remove service adapter before arming.,HOLD
+M18,J1804,5,CK_TCK,CK_TCK,Local PGND,HOLD / engineering interface,M18 service pads,Cold provisioning only. Remove service adapter before arming.,HOLD
+M18,J1804,6,CK_TDO,CK_TDO,Local PGND,HOLD / engineering interface,M18 service pads,Cold provisioning only. Remove service adapter before arming.,HOLD
+M03,J390,1,Z_CLK,Z_CLK,local logic / PGND,HOLD / engineering interface,U306 isolated external reader required,Optional ADC DNP. No backfeed to local rails.,HOLD
+M03,J390,2,Z_CS,Z_CS,local logic / PGND,HOLD / engineering interface,U306 isolated external reader required,Optional ADC DNP. No backfeed to local rails.,HOLD
+M03,J390,3,Z_RDY,Z_RDY,local logic / PGND,HOLD / engineering interface,U306 isolated external reader required,Optional ADC DNP. No backfeed to local rails.,HOLD
+M03,J390,4,Z_OUT,Z_OUT,local logic / PGND,HOLD / engineering interface,U306 isolated external reader required,Optional ADC DNP. No backfeed to local rails.,HOLD
+M03,J390,5,Z_IN,Z_IN,local logic / PGND,HOLD / engineering interface,U306 isolated external reader required,Optional ADC DNP. No backfeed to local rails.,HOLD
+M03,J390,6,PGND,PGND,local logic / PGND,HOLD / engineering interface,U306 isolated external reader required,Optional ADC DNP. No backfeed to local rails.,HOLD
+M04,J490,1,LOAD+,LOAD_TEST_P,force / PGND,HOLD / engineering interface,Floating bench load only,"Shrouded, F401 on positive. Interrupt and energy review open.",HOLD
+M04,J490,2,LOAD-,PGND,force / PGND,HOLD / engineering interface,Floating bench load only,"Shrouded, F401 on positive. Interrupt and energy review open.",HOLD
+M07,J790,1,DBG_IO,DBG_IO,debug isolated,HOLD / engineering interface,U710 isolated SWD service,No auxiliary supply through debug. Prove return isolation.,HOLD
+M07,J790,2,DBG_CLK,DBG_CLK,debug isolated,HOLD / engineering interface,U710 isolated SWD service,No auxiliary supply through debug. Prove return isolation.,HOLD
+M07,J790,3,DBG_RST,DBG_RST,debug isolated,HOLD / engineering interface,U710 isolated SWD service,No auxiliary supply through debug. Prove return isolation.,HOLD
+M07,J790,4,DBG_R,DBG_R,debug isolated,HOLD / engineering interface,U710 isolated SWD service,No auxiliary supply through debug. Prove return isolation.,HOLD
+M07,J790,5,DBG_REF,DBG_REF,debug isolated,HOLD / engineering interface,U710 isolated SWD service,No auxiliary supply through debug. Prove return isolation.,HOLD
+FX01,J8901,1,K,SIM_P_K,emulator positive,HOLD / engineering interface,J102 in place of H01,No battery. Positive K/J polarity.,HOLD
+FX01,J8901,2,J,SIM_P_J,emulator positive,HOLD / engineering interface,J102 in place of H01,No battery. Positive K/J polarity.,HOLD
+FX01,J8901,3,V,SIM_P_V,emulator positive,HOLD / engineering interface,J102 in place of H01,No battery. Positive K/J polarity.,HOLD
+FX01,J8901,4,TH,SIM_P_TH,emulator positive,HOLD / engineering interface,J102 in place of H01,No battery. Positive K/J polarity.,HOLD
+FX01,J8901,5,TL,SIM_P_TL,emulator positive,HOLD / engineering interface,J102 in place of H01,No battery. Positive K/J polarity.,HOLD
+FX01,J8902,1,K,SIM_N_K,emulator negative,HOLD / engineering interface,J103 in place of H01,No battery. Physical ADC swap on negative.,HOLD
+FX01,J8902,2,J,SIM_N_J,emulator negative,HOLD / engineering interface,J103 in place of H01,No battery. Physical ADC swap on negative.,HOLD
+FX01,J8902,3,V,SIM_N_V,emulator negative,HOLD / engineering interface,J103 in place of H01,No battery. Physical ADC swap on negative.,HOLD
+FX01,J8902,4,TH,SIM_N_TH,emulator negative,HOLD / engineering interface,J103 in place of H01,No battery. Physical ADC swap on negative.,HOLD
+FX01,J8902,5,TL,SIM_N_TL,emulator negative,HOLD / engineering interface,J103 in place of H01,No battery. Physical ADC swap on negative.,HOLD
+FX01,J8903,1,SIM_P_K0,SIM_P_K0,emulator positive,HOLD / engineering interface,Positive floating simulator,"K0,J0,V0 on source side. T1/T2 for resistor surrogate.",HOLD
+FX01,J8903,2,SIM_P_J0,SIM_P_J0,emulator positive,HOLD / engineering interface,Positive floating simulator,"K0,J0,V0 on source side. T1/T2 for resistor surrogate.",HOLD
+FX01,J8903,3,SIM_P_V0,SIM_P_V0,emulator positive,HOLD / engineering interface,Positive floating simulator,"K0,J0,V0 on source side. T1/T2 for resistor surrogate.",HOLD
+FX01,J8903,4,SIM_P_T1,SIM_P_T1,emulator positive,HOLD / engineering interface,Positive floating simulator,"K0,J0,V0 on source side. T1/T2 for resistor surrogate.",HOLD
+FX01,J8903,5,SIM_P_T2,SIM_P_T2,emulator positive,HOLD / engineering interface,Positive floating simulator,"K0,J0,V0 on source side. T1/T2 for resistor surrogate.",HOLD
+FX01,J8904,1,SIM_N_K0,SIM_N_K0,emulator negative,HOLD / engineering interface,Negative floating simulator,"K0,J0,V0 on source side. T1/T2 for resistor surrogate.",HOLD
+FX01,J8904,2,SIM_N_J0,SIM_N_J0,emulator negative,HOLD / engineering interface,Negative floating simulator,"K0,J0,V0 on source side. T1/T2 for resistor surrogate.",HOLD
+FX01,J8904,3,SIM_N_V0,SIM_N_V0,emulator negative,HOLD / engineering interface,Negative floating simulator,"K0,J0,V0 on source side. T1/T2 for resistor surrogate.",HOLD
+FX01,J8904,4,SIM_N_T1,SIM_N_T1,emulator negative,HOLD / engineering interface,Negative floating simulator,"K0,J0,V0 on source side. T1/T2 for resistor surrogate.",HOLD
+FX01,J8904,5,SIM_N_T2,SIM_N_T2,emulator negative,HOLD / engineering interface,Negative floating simulator,"K0,J0,V0 on source side. T1/T2 for resistor surrogate.",HOLD
+FX01,J8905,1,FX_KEY,FX_KEY,local logic / PGND,HOLD / engineering interface,Isolated keyed proof simulator,PATH and OUT fixture only. No Q_ISO_OK substitution.,HOLD
+FX01,J8905,2,FX_PATH,FX_PATH,local logic / PGND,HOLD / engineering interface,Isolated keyed proof simulator,PATH and OUT fixture only. No Q_ISO_OK substitution.,HOLD
+FX01,J8905,3,FX_OUT,FX_OUT,local logic / PGND,HOLD / engineering interface,Isolated keyed proof simulator,PATH and OUT fixture only. No Q_ISO_OK substitution.,HOLD
+FX01,J8905,4,V3V3,V3V3,local logic / PGND,HOLD / engineering interface,Isolated keyed proof simulator,PATH and OUT fixture only. No Q_ISO_OK substitution.,HOLD
+FX01,J8905,5,PGND,PGND,local logic / PGND,HOLD / engineering interface,Isolated keyed proof simulator,PATH and OUT fixture only. No Q_ISO_OK substitution.,HOLD
+FX01,J8906,1,LAB_12V,LAB_12V,isolated service feed / PGND,HOLD / engineering interface,Fixture logic supply only,Separate isolated energy-limited supply. No battery or trunk.,HOLD
+FX01,J8906,2,PGND,PGND,isolated service feed / PGND,HOLD / engineering interface,Fixture logic supply only,Separate isolated energy-limited supply. No battery or trunk.,HOLD

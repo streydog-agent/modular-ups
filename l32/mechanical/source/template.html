@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L3.2 · 48 V modular kit</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef3f3;color:#142f40;font:15px system-ui,sans-serif;display:flex;flex-direction:column;height:100dvh}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:16px 4vw;background:white}
+h1{font-size:19px;margin:0}b{color:#06797e}nav{display:flex;gap:4px;flex-wrap:wrap}button{border:none;font:inherit;font-weight:600;border-radius:5px;padding:8px 13px;color:inherit;background:#edf3f4;cursor:pointer}button[aria-pressed=true]{background:#123348;color:white}button:hover{box-shadow:0 0 0 2px #16a6a5}
+main{min-height:0;flex:1;display:flex;flex-direction:column}h2{font-size:clamp(18px,2.3vw,30px);margin:15px 4vw 3px}p{margin:0 4vw 3px;color:#425a67}canvas{flex:1;width:100%;min-height:0;cursor:grab;touch-action:none}canvas:active{cursor:grabbing}footer{font-size:13px;color:#3e5666}small{font:600 11px system-ui;color:#944410;letter-spacing:.06em}
+@media(max-width:650px){header,footer{padding:10px 4vw;gap:6px}button{padding:7px;font-size:12px}p,footer{font-size:12px}}
+#controls{margin:12px 4vw 2px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}label{font-size:14px;font-weight:600;display:flex;align-items:center;gap:6px}input[type=range]{accent-color:#007379;width:115px}output{min-width:20px}#span{color:#006c74;font-weight:700}select{font:inherit;color:#153d4f;background:white;padding:6px;border:1px solid #9bb7bb;border-radius:4px}[hidden]{display:none!important}
+@media(max-width:650px){input[type=range]{width:76px}#controls{gap:7px;margin-top:7px}label{font-size:12px}h2{font-size:18px}p{font-size:13px}footer small{font-size:10px}}
+</style>
+<header><h1><b>L3.2</b> &nbsp; / &nbsp; Modular 48 V kit</h1><nav id="modes"></nav></header>
+<main><h2 id="title">Opening the FreeCAD geometry…</h2><p id="note"></p><div id="controls">
+<label>Inverter <select id="ac"><option value="450">450 W</option><option value="1500">1,500 W</option></select></label>
+<label id="sourceControl">Sources <input id="count" type="range" min="1" max="16" value="3"><output id="num"></output></label>
+<label id="gapControl">Separate <input id="gap" type="range" min="0" max="90" value="0"><output id="gapNum"></output></label>
+<span id="span"></span></div>
+<canvas id="view"  aria-label="Interactive packaging model"></canvas></main>
+<footer><span>Drag to rotate · Scroll to zoom</span><nav><button id="less">−</button><button id="more">+</button><button id="reset">Reset view</button></nav><small>CONCEPT ONLY &nbsp; / &nbsp; NO POWER OR FABRICATION</small></footer>
+<script>
+const meta=__META__,views=[
+['Configure','Expandable row','Select one AC module at left. The large inverter adds a rear capacitor pod. The controller stays in place and each new source adds 86 mm before the coded cap. Width excludes gaps and cables.',-.30,.73],
+['Deployed','Three sources with clamp leads','Leads shown disconnected. Source power limits the available output with either inverter. Cases and batteries are set aside.',-.42,1.04],
+['Packed','19.835 L  ·  450 W travel kit','314 × 282 × 224 mm. The case includes the compact inverter, controller, three sources, coded cap, covers and six clamps.',.58,.64],
+['Upper tray','450 W inverter and three clamp pairs','One harness per layer at the front. The compact inverter docks directly to the controller when deployed.',.16,1.23],
+['Lower tray','Capped chain with the head stowed crosswise','The three converters stay joined to the coded tail. Insulating covers close the upstream face and the supervisor’s J106.',.15,1.16],
+['Layers','Packing order','Tray and tub hidden. Two coiled leads and two clamps per harness. The protected inverter module shares the upper level.',.48,.52],
+['Inside','Energy storage and safety power','Blue and orange volumes reserve space for safety hardware. The six controller cans stay in both configurations. Select 1,500 W to inspect the fourteen extra cans.',-.66,.87],
+['Source','Clock and 6 A branch','Four gold contacts on each side carry a dedicated isolated reference. The rear bay contains the inductor, two 470 µF capacitors and four insulated thermal pads. Envelope study only.',2.88,.60]];
+const id=s=>document.getElementById(s),ac=id('ac'),cnt=id('count'),gap=id('gap');
+function update(){
+    let n=mode==1?3:+cnt.value,big=ac.value=='1500';
+    id('controls').hidden=mode>1&&mode!=6;
+    id('sourceControl').hidden=id('gapControl').hidden=mode!=0;
+    id('num').textContent=n;
+    id('gapNum').textContent=gap.value+' mm';
+    id('span').textContent=mode==7?'86 mm pitch':mode==6?(big?'136 mF nominal':'40.8 mF nominal'):(106+86*n+(big?520:300))+' mm joined';
+    if(draw)draw()
+}
+for(let obj of [ac,cnt,gap])obj.oninput=update;
+
+const topbar=document.querySelector('#modes'),canvas=document.querySelector('canvas'),title=document.querySelector('#title'),note=document.querySelector('#note');
+let mode=0,az,el,zoom,gl,draw,drag;
+function reset(){[az,el]=views[mode].slice(3);zoom=1;draw()}
+function choose(i){mode=i;[...topbar.children].forEach((e,n)=>e.setAttribute('aria-pressed',n==i));title.textContent=views[i][1];note.textContent=views[i][2];update();reset()}
+async function run(){
+gl=canvas.getContext('webgl2',{antialias:true,alpha:false});if(!gl)throw Error('WebGL 2 unavailable');
+const program=gl.createProgram();
+function shader(type,src){const sh=gl.createShader(type);gl.shaderSource(sh,src);gl.compileShader(sh);if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(sh));gl.attachShader(program,sh)}
+shader(gl.VERTEX_SHADER,`#version 300 es
+layout(location=0) in vec3 pos; layout(location=1) in vec4 rgb;
+uniform vec3 X,Y,Z; uniform vec2 k,ctr;uniform vec3 offset;out vec3 p; out vec3 color;
+void main(){vec3 v=pos/32.+offset;p=vec3(dot(X,v),dot(Y,v),dot(Z,v));gl_Position=vec4((p.xy-ctr)*k,-p.z*.00024,1.);color=rgb.rgb;}`);
+shader(gl.FRAGMENT_SHADER,`#version 300 es
+precision highp float;in vec3 p;in vec3 color;out vec4 outColor;
+void main(){vec3 n=normalize(cross(dFdx(p),dFdy(p)));float d=max(0.,dot(n,normalize(vec3(-.6,.85,.55))));float t=max(0.,dot(n,normalize(vec3(.9,.25,.6))));float s=pow(max(0.,dot(n,normalize(vec3(-.35,.55,.85)))),28.);outColor=vec4(color*(.66+.42*d+.23*t)+vec3(.13*s),1.);}`);
+gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));gl.useProgram(program);
+const un=n=>gl.getUniformLocation(program,n),raw=Uint8Array.from(atob('__DATA__'),x=>x.charCodeAt(0));
+let arr=await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('deflate'))).arrayBuffer();
+gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,arr,gl.STATIC_DRAW);
+gl.enableVertexAttribArray(0);gl.enableVertexAttribArray(1);gl.vertexAttribPointer(0,3,gl.SHORT,false,10,0);gl.vertexAttribPointer(1,4,gl.UNSIGNED_BYTE,true,10,6);
+gl.enable(gl.DEPTH_TEST);gl.clearColor(.933,.953,.953,1.);
+function objects(){
+    const out=[],big=ac.value=='1500',n=mode==1?3:+cnt.value,q=mode==1?0:+gap.value;
+    for(const m of meta){
+        let [state,g,start,len,box]=m;
+        const put=(x=0,z=0)=>out.push([start,len,box,x,z]);
+        if(mode==7){if(g=='SourceCore'&&state=='Deployed')put();continue}
+        if(mode==6){
+            if(g=='HeadCore'||(big&&g=='UpgradeCore'))put();
+            continue
+        }
+        if(mode>=2){
+            if(state!='Packed')continue;
+            const core=/^(Head|Source|Cover|Tail)/.test(g);
+            if(mode==2&&(g=='Chest'||g=='Lid'))put();
+            if(mode==3&&!core&&g!='Lid')put();
+            if(mode==4&&(core||g=='Chest'))put();
+            if(mode==5&&!['Chest','Tray'].includes(g))
+                put(0,{Lid:365,Inverter:66,Leaf1:110,Leaf2:215,Harness1:60,Harness2:165,Harness3:270}[g]||0);
+            continue
+        }
+        if(state=='Packed')continue;
+        if(g=='Head'||g=='HeadCore')put();
+        if(g=='Source1'||g=='SourceCore')for(let i=0;i<n;i++)put(86*i+q*(i+1));
+        if(g=='Tail')put(86*(n-3)+(n+1)*q);
+        if(g==(big?'Upgrade':'Inverter')||(big&&g=='UpgradeCore'))put(-q*1.65);
+        if(mode==1&&g.startsWith('Harness'))put();
+    }
+    return out
+}
+let scheduled=false;
+function paint(){
+scheduled=false;let r=Math.min(devicePixelRatio,2),w=Math.max(1,Math.floor(canvas.clientWidth*r)),h=Math.max(1,Math.floor(canvas.clientHeight*r));
+if(canvas.width!=w||canvas.height!=h){canvas.width=w;canvas.height=h}gl.viewport(0,0,w,h);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+let a=Math.sin(az),b=Math.cos(az),c=Math.sin(el),d=Math.cos(el),X=[b,a,0],Y=[-a*c,b*c,d],Z=[a*d,-b*d,c];for(let [u,v] of Object.entries({X,Y,Z}))gl.uniform3fv(un(u),v);
+let show=objects();
+let left=Infinity,right=-Infinity,low=Infinity,high=-Infinity;
+for(let [,,box,dx,dz] of show)for(let i=0;i<8;i++){let x=box[i&1?3:0]+dx,y=box[i&2?4:1],z=box[i&4?5:2]+dz,u=b*x+a*y,v=-a*c*x+b*c*y+d*z;left=Math.min(left,u);right=Math.max(right,u);low=Math.min(low,v);high=Math.max(high,v)}
+let f=1.86*zoom*Math.min(w/(right-left),h/(high-low));gl.uniform2f(un('k'),f/w,f/h);gl.uniform2f(un('ctr'),(right+left)/2,(low+high)/2);
+for(let [start,len,,dx,dz] of show){gl.uniform3f(un('offset'),dx,0,dz);gl.drawArrays(gl.TRIANGLES,start,len)}
+}
+draw=()=>{if(!scheduled){requestAnimationFrame(paint);scheduled=true}};
+views.forEach(([t],i)=>{let button=document.createElement('button');button.textContent=t;button.onclick=()=>choose(i);topbar.append(button)});
+canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY]};
+canvas.onpointerup=canvas.onpointercancel=()=>drag=null;canvas.onpointermove=e=>{if(!drag)return;az-=(e.clientX-drag[0])*.008;el=Math.max(-1.57,Math.min(1.57,el+(e.clientY-drag[1])*.008));drag=[e.clientX,e.clientY];draw()};
+function change(q){zoom=Math.min(12,Math.max(.45,zoom*q));draw()}
+canvas.onwheel=e=>{e.preventDefault();change(Math.exp(-.001*e.deltaY))};
+document.querySelector('#less').onclick=()=>change(.8);document.querySelector('#more').onclick=()=>change(1.25);document.querySelector('#reset').onclick=reset;new ResizeObserver(draw).observe(canvas);choose(0)}
+run().catch(e=>{title.textContent='Open in a current WebGL 2 browser or use the PDF review.';note.textContent=e.message})
+</script></html>
