@@ -1,0 +1,138 @@
+board,revision,reference,value,footprint,status,candidate,source,owner,single_review,compact_review,instrument_review,expansion_active,approved_alternative,release,role,side,u_mm,v_mm,rotation,pad1_u_mm,pad1_v_mm,operation
+Power,R1,C502,APL90A821LH080,PowerCard:CP_APL90_LH_Formed_P10,FIT,APL90A821LH080,consolidation/source-integration/Population.csv,PCBA,1,3,0,0,NONE,HOLD,820 µF 80 V APL90 polymer reservoir,bottom,4.0,45.5,0.0,4.0,45.5,HAND
+Power,R1,C504,2u2 100V,Capacitor_SMD:C_1210_3225Metric,FIT,,consolidation/source-integration/Population.csv,PCBA,1,3,0,0,NONE,HOLD,HV ceramic bypass,top,18.1,18.0,90.0,18.1,19.475,SMT
+Power,R1,C505,2u2 100V,Capacitor_SMD:C_1210_3225Metric,FIT,,consolidation/source-integration/Population.csv,PCBA,1,3,0,0,NONE,HOLD,HV ceramic bypass,top,21.36,18.0,90.0,21.36,19.475,SMT
+Power,R1,C506,2u2 100V,Capacitor_SMD:C_1210_3225Metric,FIT,,consolidation/source-integration/Population.csv,PCBA,1,3,0,0,NONE,HOLD,HV ceramic bypass,top,24.62,18.0,90.0,24.62,19.475,SMT
+Power,R1,C507,2u2 100V,Capacitor_SMD:C_1210_3225Metric,FIT,,consolidation/source-integration/Population.csv,PCBA,1,3,0,0,NONE,HOLD,HV ceramic bypass,top,27.88,18.0,90.0,27.88,19.475,SMT
+Power,R1,C508,2u2 100V,Capacitor_SMD:C_1210_3225Metric,FIT,,consolidation/source-integration/Population.csv,PCBA,1,3,0,0,NONE,HOLD,HV ceramic bypass,top,31.14,18.0,90.0,31.14,19.475,SMT
+Power,R1,C509,2u2 100V,Capacitor_SMD:C_1210_3225Metric,FIT,,consolidation/source-integration/Population.csv,PCBA,1,3,0,0,NONE,HOLD,HV ceramic bypass,top,34.4,18.0,90.0,34.4,19.475,SMT
+Power,R1,C510,4u7 X7R 25V,Capacitor_SMD:C_1206_3216Metric,FIT,,consolidation/source-integration/Population.csv,PCBA,1,3,0,0,NONE,HOLD,Driver reservoir,bottom,44.65,20.55,0.0,43.175,20.55,SMT
+Power,R1,C511,2u2 X7R 25V,Capacitor_SMD:C_0805_2012Metric,FIT,,consolidation/source-integration/Population.csv,PCBA,1,3,0,0,NONE,HOLD,Bypass,bottom,33.35,12.4,180.0,34.3,12.4,SMT
+Power,R1,C512,470n X7R 25V,Capacitor_SMD:C_0805_2012Metric,FIT,,consolidation/source-integration/Population.csv,PCBA,1,3,0,0,NONE,HOLD,High side bootstrap,bottom,39.4,18.55,180.0,40.35,18.55,SMT
+Power,R1,C513,1n C0G,Capacitor_SMD:C_0603_1608Metric,FIT,,consolidation/source-integration/Population.csv,PCBA,1,3,0,0,NONE,HOLD,CH1 ramp,bottom,31.75,17.85,180.0,32.525,17.85,SMT
+Power,R1,C514,22n X7R,Capacitor_SMD:C_0603_1608Metric,FIT,,consolidation/source-integration/Population.csv,PCBA,1,3,0,0,NONE,HOLD,Soft start,bottom,50.8,18.55,0.0,50.025,18.55,SMT
+Power,R1,C515,10n X7R,Capacitor_SMD:C_0603_1608Metric,FIT,,consolidation/source-integration/Population.csv,PCBA,1,3,0,0,NONE,HOLD,IOUT smoothing,bottom,35.7,4.55,180.0,36.475,4.55,SMT
+Power,R1,C516,4u7 X7R 16V,Capacitor_SMD:C_1206_3216Metric,FIT,,consolidation/source-integration/Population.csv,PCBA,1,3,0,0,NONE,HOLD,Integrator,top,25.55,9.95,180.0,27.025,9.95,SMT
+Power,R1,C517,3n3 C0G,Capacitor_SMD:C_0603_1608Metric,FIT,,consolidation/source-integration/Population.csv,PCBA,1,3,0,0,NONE,HOLD,HF pole,bottom,34.85,17.25,180.0,35.625,17.25,SMT
+Power,R1,C518,100n X7R 25V,Capacitor_SMD:C_0603_1608Metric,FIT,,consolidation/source-integration/Population.csv,PCBA,1,3,0,0,NONE,HOLD,Driver HF bypass,bottom,43.8,18.45,0.0,43.025,18.45,SMT
+Power,R1,C519,1n C0G,Capacitor_SMD:C_0603_1608Metric,FIT,,consolidation/source-integration/Population.csv,PCBA,1,3,0,0,NONE,HOLD,Idle CH2 ramp,bottom,56.05,13.85,0.0,55.275,13.85,SMT
+Power,R1,C520,100n X7R,Capacitor_SMD:C_0603_1608Metric,FIT,,consolidation/source-integration/Population.csv,PCBA,1,3,0,0,NONE,HOLD,Idle CH2 compensation,bottom,50.75,16.45,0.0,49.975,16.45,SMT
+Power,R1,C521,100n X7R,Capacitor_SMD:C_0603_1608Metric,FIT,,consolidation/source-integration/Population.csv,PCBA,1,3,0,0,NONE,HOLD,Shunt compensation,bottom,35.35,9.5,-90.0,35.35,8.725,SMT
+Power,R1,C522,100p C0G 100V,Capacitor_SMD:C_0603_1608Metric,FIT,,consolidation/source-integration/Population.csv,PCBA,1,3,0,0,NONE,HOLD,CSA CM bypass,bottom,32.4,6.6,180.0,33.175,6.6,SMT
+Power,R1,C523,100p C0G 100V,Capacitor_SMD:C_0603_1608Metric,FIT,,consolidation/source-integration/Population.csv,PCBA,1,3,0,0,NONE,HOLD,CSB CM bypass,bottom,30.05,12.4,180.0,30.825,12.4,SMT
+Power,R1,C524,10n X7R 100V,Capacitor_SMD:C_0603_1608Metric,FIT,,consolidation/source-integration/Population.csv,PCBA,1,3,0,0,NONE,HOLD,VIN bypass,bottom,51.25,12.0,0.0,50.475,12.0,SMT
+Power,R1,C525,22p C0G,Capacitor_SMD:C_0603_1608Metric,FIT,,consolidation/source-integration/Population.csv,PCBA,1,3,0,0,NONE,HOLD,HV sense bypass,bottom,55.65,15.45,0.0,54.875,15.45,SMT
+Power,R1,C526,22p C0G,Capacitor_SMD:C_0603_1608Metric,FIT,,consolidation/source-integration/Population.csv,PCBA,1,3,0,0,NONE,HOLD,LV sense bypass,bottom,28.55,18.15,180.0,29.325,18.15,SMT
+Power,R1,C527,100n X7R 25V,Capacitor_SMD:C_0603_1608Metric,FIT,,consolidation/source-integration/Population.csv,PCBA,1,3,0,0,NONE,HOLD,HB2 local bypass,bottom,55.8,17.15,0.0,55.025,17.15,SMT
+Power,R1,C601,10n X7R,Capacitor_SMD:C_0603_1608Metric,FIT,,consolidation/source-integration/Population.csv,PCBA,1,3,0,0,NONE,HOLD,Command filter,top,43.1,3.2,0.0,42.325,3.2,SMT
+Power,R1,C7801,100p 100V C0G,Capacitor_SMD:C_0603_1608Metric,FIT,,consolidation/source-integration/Population.csv,PCBA,1,3,0,0,NONE,HOLD,Local guard,top,8.1,47.55,0.0,7.325,47.55,SMT
+Power,R1,C7802,1907p eff C0G,Capacitor_SMD:C_0603_1608Metric,FIT,,consolidation/source-integration/Population.csv,PCBA,1,3,0,0,NONE,HOLD,Local guard,top,11.5,49.4,0.0,10.725,49.4,SMT
+Power,R1,C7803,100n X7R,Capacitor_SMD:C_0402_1005Metric,FIT,,consolidation/source-integration/Population.csv,PCBA,1,3,0,0,NONE,HOLD,Local guard,top,18.65,46.9,90.0,18.65,47.38,SMT
+Power,R1,C7804,1u 10V,Capacitor_SMD:C_0603_1608Metric,FIT,,consolidation/source-integration/Population.csv,PCBA,1,3,0,0,NONE,HOLD,Local guard,top,18.85,52.45,90.0,18.85,53.225,SMT
+Power,R1,C7805,1u 10V,Capacitor_SMD:C_0603_1608Metric,FIT,,consolidation/source-integration/Population.csv,PCBA,1,3,0,0,NONE,HOLD,Local guard,top,18.85,49.35,90.0,18.85,50.125,SMT
+Power,R1,C7806,100n X7R,Capacitor_SMD:C_0402_1005Metric,FIT,,consolidation/source-integration/Population.csv,PCBA,1,3,0,0,NONE,HOLD,Local guard,top,24.05,46.9,90.0,24.05,47.38,SMT
+Power,R1,C7807,100n X7R,Capacitor_SMD:C_0402_1005Metric,FIT,,consolidation/source-integration/Population.csv,PCBA,1,3,0,0,NONE,HOLD,Local guard,top,24.05,50.45,90.0,24.05,50.93,SMT
+Power,R1,C7811,100p 100V C0G,Capacitor_SMD:C_0603_1608Metric,FIT,,consolidation/source-integration/Population.csv,PCBA,1,3,0,0,NONE,HOLD,Local guard,top,37.3,47.55,0.0,36.525,47.55,SMT
+Power,R1,C7812,1907p eff C0G,Capacitor_SMD:C_0603_1608Metric,FIT,,consolidation/source-integration/Population.csv,PCBA,1,3,0,0,NONE,HOLD,Local guard,top,40.7,49.4,0.0,39.925,49.4,SMT
+Power,R1,C7813,100n X7R,Capacitor_SMD:C_0402_1005Metric,FIT,,consolidation/source-integration/Population.csv,PCBA,1,3,0,0,NONE,HOLD,Local guard,top,47.85,46.9,90.0,47.85,47.38,SMT
+Power,R1,C7814,1u 10V,Capacitor_SMD:C_0603_1608Metric,FIT,,consolidation/source-integration/Population.csv,PCBA,1,3,0,0,NONE,HOLD,Local guard,top,48.05,52.45,90.0,48.05,53.225,SMT
+Power,R1,C7815,1u 10V,Capacitor_SMD:C_0603_1608Metric,FIT,,consolidation/source-integration/Population.csv,PCBA,1,3,0,0,NONE,HOLD,Local guard,top,48.05,49.35,90.0,48.05,50.125,SMT
+Power,R1,C7816,100n X7R,Capacitor_SMD:C_0402_1005Metric,FIT,,consolidation/source-integration/Population.csv,PCBA,1,3,0,0,NONE,HOLD,Local guard,top,53.25,46.9,90.0,53.25,47.38,SMT
+Power,R1,C7817,100n X7R,Capacitor_SMD:C_0402_1005Metric,FIT,,consolidation/source-integration/Population.csv,PCBA,1,3,0,0,NONE,HOLD,Local guard,top,53.25,50.45,90.0,53.25,50.93,SMT
+Power,R1,C7821,100n X7R,Capacitor_SMD:C_0402_1005Metric,FIT,,consolidation/source-integration/Population.csv,PCBA,1,3,0,0,NONE,HOLD,Local guard,top,3.95,16.25,180.0,4.43,16.25,SMT
+Power,R1,C7822,2u2 25V,Capacitor_SMD:C_0603_1608Metric,FIT,,consolidation/source-integration/Population.csv,PCBA,1,3,0,0,NONE,HOLD,Local guard,top,6.6,16.25,0.0,5.825,16.25,SMT
+Power,R1,D502,100 V clamp / HOLD,Diode_SMD:D_SMB,FIT,,consolidation/source-integration/Population.csv,PCBA,1,3,0,0,NONE,HOLD,Switch clamp,top,51.0,16.2,0.0,48.85,16.2,SMT
+Power,R1,D503,STPS30100ST,PowerCard:TO-220-3_Horizontal_TabUp_D140,FIT,STPS30100ST,consolidation/source-integration/Population.csv,PCBA,1,3,0,0,NONE,HOLD,Guard diode,top,24.96,24.35,0.0,24.96,24.35,HAND
+Power,R1,D504,STPS30100ST,PowerCard:TO-220-3_Horizontal_TabUp_D140,FIT,STPS30100ST,consolidation/source-integration/Population.csv,PCBA,1,3,0,0,NONE,HOLD,OR diode,top,8.96,24.35,0.0,8.96,24.35,HAND
+Power,R1,D511,DFLS1100Q-7,Diode_SMD:D_PowerDI-123,FIT,DFLS1100Q-7,consolidation/source-integration/Population.csv,PCBA,1,3,0,0,NONE,HOLD,Bootstrap rectifier,bottom,39.35,20.95,180.0,40.2,20.95,SMT
+Power,R1,D512,BAT54HT1G,Boost:SOD-323_477L,FIT,BAT54HT1G,consolidation/source-integration/Population.csv,PCBA,1,3,0,0,NONE,HOLD,Differential limiter,bottom,31.45,9.5,-90.0,31.45,8.385,SMT
+Power,R1,D513,BAT54HT1G,Boost:SOD-323_477L,FIT,BAT54HT1G,consolidation/source-integration/Population.csv,PCBA,1,3,0,0,NONE,HOLD,Differential limiter,bottom,33.45,9.5,90.0,33.45,10.615,SMT
+Power,R1,H551,M2.5 insulated,MountingHole:MountingHole_2.7mm_M2.5,LAND,,consolidation/source-integration/Population.csv,PCBA,0,0,0,0,NONE,HOLD,Mount,top,4.5,4.5,0.0,,,INTEGRAL
+Power,R1,H552,M2.5 insulated,MountingHole:MountingHole_2.7mm_M2.5,LAND,,consolidation/source-integration/Population.csv,PCBA,0,0,0,0,NONE,HOLD,Mount,top,63.5,4.5,0.0,,,INTEGRAL
+Power,R1,J551,SW1,PowerCard:Power_5x8,LAND,,consolidation/source-integration/Population.csv,PCBA,0,0,0,0,NONE,HOLD,L501 switch end,top,48.0,5.5,0.0,48.0,5.5,INTEGRAL
+Power,R1,J552,PGND,PowerCard:Power_5x8,LAND,,consolidation/source-integration/Population.csv,PCBA,0,0,0,0,NONE,HOLD,Inductor return,top,56.5,5.5,0.0,56.5,5.5,INTEGRAL
+Power,R1,J553,OUT_AN,PowerCard:Power_5x8,LAND,,consolidation/source-integration/Population.csv,PCBA,0,0,0,0,NONE,HOLD,To R502 force input,top,11.5,5.5,0.0,11.5,5.5,INTEGRAL
+Power,R1,J554,PGND,PowerCard:Power_5x8,LAND,,consolidation/source-integration/Population.csv,PCBA,0,0,0,0,NONE,HOLD,Output return,top,19.5,5.5,0.0,19.5,5.5,INTEGRAL
+Power,R1,J570,V10_AUX,WireHands:SolderWirePad_1x01_SMD_1x2mm,LAND,,consolidation/source-integration/Population.csv,PCBA,0,0,0,0,NONE,HOLD,V10_AUX interface,bottom,42.0,2.0,180.0,42.0,2.0,INTEGRAL
+Power,R1,J571,PGND,WireHands:SolderWirePad_1x01_SMD_1x2mm,LAND,,consolidation/source-integration/Population.csv,PCBA,0,0,0,0,NONE,HOLD,PGND interface,bottom,43.75,2.0,180.0,43.75,2.0,INTEGRAL
+Power,R1,J572,UVLO_D,WireHands:SolderWirePad_1x01_SMD_1x2mm,LAND,,consolidation/source-integration/Population.csv,PCBA,0,0,0,0,NONE,HOLD,UVLO_D interface,bottom,40.25,2.0,180.0,40.25,2.0,INTEGRAL
+Power,R1,J573,EN_PWM,WireHands:SolderWirePad_1x01_SMD_1x2mm,LAND,,consolidation/source-integration/Population.csv,PCBA,0,0,0,0,NONE,HOLD,EN_PWM interface,bottom,31.5,2.0,180.0,31.5,2.0,INTEGRAL
+Power,R1,J574,NFAULT_D,WireHands:SolderWirePad_1x01_SMD_1x2mm,LAND,,consolidation/source-integration/Population.csv,PCBA,0,0,0,0,NONE,HOLD,NFAULT_D interface,bottom,24.5,2.0,180.0,24.5,2.0,INTEGRAL
+Power,R1,J575,SYNCIN,WireHands:SolderWirePad_1x01_SMD_1x2mm,LAND,,consolidation/source-integration/Population.csv,PCBA,0,0,0,0,NONE,HOLD,SYNCIN interface,bottom,33.25,2.0,180.0,33.25,2.0,INTEGRAL
+Power,R1,J576,CMD_A,WireHands:SolderWirePad_1x01_SMD_1x2mm,LAND,,consolidation/source-integration/Population.csv,PCBA,0,0,0,0,NONE,HOLD,CMD_A interface,bottom,38.5,2.0,180.0,38.5,2.0,INTEGRAL
+Power,R1,J577,AGND,WireHands:SolderWirePad_1x01_SMD_1x2mm,LAND,,consolidation/source-integration/Population.csv,PCBA,0,0,0,0,NONE,HOLD,AGND interface,bottom,36.75,2.0,180.0,36.75,2.0,INTEGRAL
+Power,R1,J578,IOUT1,WireHands:SolderWirePad_1x01_SMD_1x2mm,LAND,,consolidation/source-integration/Population.csv,PCBA,0,0,0,0,NONE,HOLD,IOUT1 interface,bottom,29.75,2.0,180.0,29.75,2.0,INTEGRAL
+Power,R1,J579,CSA1,WireHands:SolderWirePad_1x01_SMD_1x2mm,LAND,,consolidation/source-integration/Population.csv,PCBA,0,0,0,0,NONE,HOLD,CSA1 interface,bottom,28.0,2.0,180.0,28.0,2.0,INTEGRAL
+Power,R1,J580,CSB1,WireHands:SolderWirePad_1x01_SMD_1x2mm,LAND,,consolidation/source-integration/Population.csv,PCBA,0,0,0,0,NONE,HOLD,CSB1 interface,bottom,26.25,2.0,180.0,26.25,2.0,INTEGRAL
+Power,R1,J581,SYNCOUT,WireHands:SolderWirePad_1x01_SMD_1x2mm,LAND,,consolidation/source-integration/Population.csv,PCBA,0,0,0,0,NONE,HOLD,SYNCOUT interface,bottom,35.0,2.0,180.0,35.0,2.0,INTEGRAL
+Power,R1,J582,FAST_TRIP,WireHands:SolderWirePad_1x01_SMD_1x2mm,LAND,,consolidation/source-integration/Population.csv,PCBA,0,0,0,0,NONE,HOLD,FAST_TRIP interface,bottom,22.75,2.0,180.0,22.75,2.0,INTEGRAL
+Power,R1,J7801,OVP5_A,WireHands:SolderWirePad_1x01_SMD_1x2mm,LAND,,consolidation/source-integration/Population.csv,PCBA,0,0,0,0,NONE,HOLD,External land / hand operation,top,21.3,53.85,0.0,21.3,53.85,INTEGRAL
+Power,R1,J7802,PGND,WireHands:SolderWirePad_1x01_SMD_1x2mm,LAND,,consolidation/source-integration/Population.csv,PCBA,0,0,0,0,NONE,HOLD,External land / hand operation,top,23.4,53.85,0.0,23.4,53.85,INTEGRAL
+Power,R1,J7803,OVP_A,WireHands:SolderWirePad_1x01_SMD_1x2mm,LAND,,consolidation/source-integration/Population.csv,PCBA,0,0,0,0,NONE,HOLD,External land / hand operation,top,25.5,53.85,0.0,25.5,53.85,INTEGRAL
+Power,R1,J7804,CLR_A_N,WireHands:SolderWirePad_1x01_SMD_1x2mm,LAND,,consolidation/source-integration/Population.csv,PCBA,0,0,0,0,NONE,HOLD,External land / hand operation,top,27.6,53.85,0.0,27.6,53.85,INTEGRAL
+Power,R1,J7811,OVP5_B,WireHands:SolderWirePad_1x01_SMD_1x2mm,LAND,,consolidation/source-integration/Population.csv,PCBA,0,0,0,0,NONE,HOLD,External land / hand operation,top,50.5,53.85,0.0,50.5,53.85,INTEGRAL
+Power,R1,J7812,PGND,WireHands:SolderWirePad_1x01_SMD_1x2mm,LAND,,consolidation/source-integration/Population.csv,PCBA,0,0,0,0,NONE,HOLD,External land / hand operation,top,52.6,53.85,0.0,52.6,53.85,INTEGRAL
+Power,R1,J7813,OVP_B,WireHands:SolderWirePad_1x01_SMD_1x2mm,LAND,,consolidation/source-integration/Population.csv,PCBA,0,0,0,0,NONE,HOLD,External land / hand operation,top,54.7,53.85,0.0,54.7,53.85,INTEGRAL
+Power,R1,J7814,CLR_B_N,WireHands:SolderWirePad_1x01_SMD_1x2mm,LAND,,consolidation/source-integration/Population.csv,PCBA,0,0,0,0,NONE,HOLD,External land / hand operation,top,56.8,53.85,0.0,56.8,53.85,INTEGRAL
+Power,R1,J7821,RET10,WireHands:SolderWirePad_1x01_SMD_1x2mm,LAND,,consolidation/source-integration/Population.csv,PCBA,0,0,0,0,NONE,HOLD,External land / hand operation,top,1.8,22.4,90.0,1.8,22.4,INTEGRAL
+Power,R1,J7822,PGND,WireHands:SolderWirePad_1x01_SMD_1x2mm,LAND,,consolidation/source-integration/Population.csv,PCBA,0,0,0,0,NONE,HOLD,External land / hand operation,top,4.85,22.4,90.0,4.85,22.4,INTEGRAL
+Power,R1,J7823,HV_LOCAL,PowerCard:Brake_4x3,LAND,,consolidation/source-integration/Population.csv,PCBA,0,0,0,0,NONE,HOLD,External land / hand operation,top,11.1,20.5,0.0,11.1,20.5,INTEGRAL
+Power,R1,J7824,DUMP_D,PowerCard:Brake_4x3,LAND,,consolidation/source-integration/Population.csv,PCBA,0,0,0,0,NONE,HOLD,External land / hand operation,top,11.1,15.85,0.0,11.1,15.85,INTEGRAL
+Power,R1,J7825,CAP_P,WireHands:SolderWirePad_1x01_SMD_1x2mm,LAND,,consolidation/source-integration/Population.csv,PCBA,0,0,0,0,NONE,HOLD,External land / hand operation,top,1.85,50.15,90.0,1.85,50.15,INTEGRAL
+Power,R1,J7826,PGND,WireHands:SolderWirePad_1x01_SMD_1x2mm,LAND,,consolidation/source-integration/Population.csv,PCBA,0,0,0,0,NONE,HOLD,External land / hand operation,top,4.85,50.15,90.0,4.85,50.15,INTEGRAL
+Power,R1,J7827,CAP_P,WireHands:SolderWirePad_1x01_SMD_1x2mm,LAND,,consolidation/source-integration/Population.csv,PCBA,0,0,0,0,NONE,HOLD,External land / hand operation,top,1.85,53.8,90.0,1.85,53.8,INTEGRAL
+Power,R1,J7828,PGND,WireHands:SolderWirePad_1x01_SMD_1x2mm,LAND,,consolidation/source-integration/Population.csv,PCBA,0,0,0,0,NONE,HOLD,External land / hand operation,top,4.85,53.8,90.0,4.85,53.8,INTEGRAL
+Power,R1,Q502,CSD19536KCS,PowerCard:TO-220-3_Horizontal_TabUp_D140,FIT,CSD19536KCS,consolidation/source-integration/Population.csv,PCBA,1,3,0,0,NONE,HOLD,Low-side MOSFET,top,56.96,24.35,0.0,56.96,24.35,HAND
+Power,R1,Q503,CSD19536KCS,PowerCard:TO-220-3_Horizontal_TabUp_D140,FIT,CSD19536KCS,consolidation/source-integration/Population.csv,PCBA,1,3,0,0,NONE,HOLD,High-side MOSFET,top,40.96,24.35,0.0,40.96,24.35,HAND
+Power,R1,Q570,BSS138W-7-F,Boost:SOT-323_DS30206,FIT,BSS138W-7-F,consolidation/source-integration/Population.csv,PCBA,1,3,0,0,NONE,HOLD,Forced shutdown,bottom,24.95,11.0,180.0,25.9,10.35,SMT
+Power,R1,Q7801,BSC035N10NS5ATMA1,Package_SON:Infineon_PG-TDSON-8_6.15x5.15mm,FIT,BSC035N10NS5ATMA1,consolidation/source-integration/Population.csv,PCBA,1,3,0,0,NONE,HOLD,Brake FET,top,4.25,11.75,-90.0,6.155,8.925,SMT
+Power,R1,R1802,10k,Resistor_SMD:R_0603_1608Metric,FIT,,consolidation/source-integration/Population.csv,PCBA,1,3,0,0,NONE,HOLD,Clock pulldown,top,35.3,3.0,0.0,34.475,3.0,SMT
+Power,R1,R510,24R9 1%,Resistor_SMD:R_0603_1608Metric,FIT,,consolidation/source-integration/Population.csv,PCBA,1,3,0,0,NONE,HOLD,Analog supply feed,top,34.55,12.0,0.0,33.725,12.0,SMT
+Power,R1,R511,3R3,Resistor_SMD:R_0805_2012Metric,FIT,,consolidation/source-integration/Population.csv,PCBA,1,3,0,0,NONE,HOLD,Bootstrap charge,bottom,34.85,20.65,0.0,33.9375,20.65,SMT
+Power,R1,R512,2R2,Resistor_SMD:R_0805_2012Metric,FIT,,consolidation/source-integration/Population.csv,PCBA,1,3,0,0,NONE,HOLD,Q502 gate series,top,56.96,20.8,-90.0,56.96,19.8875,SMT
+Power,R1,R513,2R2,Resistor_SMD:R_0805_2012Metric,FIT,,consolidation/source-integration/Population.csv,PCBA,1,3,0,0,NONE,HOLD,Q503 gate series,top,40.96,20.8,-90.0,40.96,19.8875,SMT
+Power,R1,R514,10k,Resistor_SMD:R_0805_2012Metric,FIT,,consolidation/source-integration/Population.csv,PCBA,1,3,0,0,NONE,HOLD,Q502 gate pulldown,top,59.61,20.8,0.0,58.6975,20.8,SMT
+Power,R1,R515,10k,Resistor_SMD:R_0805_2012Metric,FIT,,consolidation/source-integration/Population.csv,PCBA,1,3,0,0,NONE,HOLD,Q503 gate pulldown,top,43.61,20.8,0.0,42.6975,20.8,SMT
+Power,R1,R516,40k2 0.1%,Resistor_SMD:R_0603_1608Metric,FIT,,consolidation/source-integration/Population.csv,PCBA,1,3,0,0,NONE,HOLD,Free run,bottom,47.8,3.8,180.0,48.625,3.8,SMT
+Power,R1,R517,39k2 1%,Resistor_SMD:R_0603_1608Metric,FIT,,consolidation/source-integration/Population.csv,PCBA,1,3,0,0,NONE,HOLD,Dead time,bottom,47.8,5.45,180.0,48.625,5.45,SMT
+Power,R1,R518,68k1 0.1%,Resistor_SMD:R_0603_1608Metric,FIT,,consolidation/source-integration/Population.csv,PCBA,1,3,0,0,NONE,HOLD,Peak current,bottom,31.7,15.9,180.0,32.525,15.9,SMT
+Power,R1,R519,68k1 0.1%,Resistor_SMD:R_0603_1608Metric,FIT,,consolidation/source-integration/Population.csv,PCBA,1,3,0,0,NONE,HOLD,HV protection,bottom,55.6,12.2,0.0,54.775,12.2,SMT
+Power,R1,R520,34k8 0.1%,Resistor_SMD:R_0603_1608Metric,FIT,,consolidation/source-integration/Population.csv,PCBA,1,3,0,0,NONE,HOLD,LV divider,bottom,34.85,18.9,180.0,35.675,18.9,SMT
+Power,R1,R521,10k,Resistor_SMD:R_0603_1608Metric,FIT,,consolidation/source-integration/Population.csv,PCBA,1,3,0,0,NONE,HOLD,Disable breaker check,top,39.5,1.5,0.0,38.675,1.5,SMT
+Power,R1,R522,20k,Resistor_SMD:R_0603_1608Metric,FIT,,consolidation/source-integration/Population.csv,PCBA,1,3,0,0,NONE,HOLD,Breaker parked,top,29.0,4.65,0.0,28.175,4.65,SMT
+Power,R1,R524,20k,Resistor_SMD:R_0603_1608Metric,FIT,,consolidation/source-integration/Population.csv,PCBA,1,3,0,0,NONE,HOLD,Breaker termination,top,29.0,6.3,0.0,28.175,6.3,SMT
+Power,R1,R525,95k3 1%,Resistor_SMD:R_0603_1608Metric,FIT,,consolidation/source-integration/Population.csv,PCBA,1,3,0,0,NONE,HOLD,CH1 feedforward,top,27.1,12.6,0.0,26.275,12.6,SMT
+Power,R1,R526,10k,Resistor_SMD:R_0603_1608Metric,FIT,,consolidation/source-integration/Population.csv,PCBA,1,3,0,0,NONE,HOLD,Master off at reset,bottom,59.55,13.25,0.0,58.725,13.25,SMT
+Power,R1,R527,9k09 0.1%,Resistor_SMD:R_0603_1608Metric,FIT,,consolidation/source-integration/Population.csv,PCBA,1,3,0,0,NONE,HOLD,IOUT transimpedance,bottom,32.4,4.6,180.0,33.225,4.6,SMT
+Power,R1,R528,536R 1%,Resistor_SMD:R_0603_1608Metric,FIT,,consolidation/source-integration/Population.csv,PCBA,1,3,0,0,NONE,HOLD,Compensation zero,bottom,28.4,16.149999,180.0,29.225,16.149999,SMT
+Power,R1,R529,0R,Resistor_SMD:R_0603_1608Metric,FIT,,consolidation/source-integration/Population.csv,PCBA,1,3,0,0,NONE,HOLD,Local reference star,bottom,47.05,18.45,180.0,47.875,18.45,SMT
+Power,R1,R570,95k3 1%,Resistor_SMD:R_0603_1608Metric,FIT,,consolidation/source-integration/Population.csv,PCBA,1,3,0,0,NONE,HOLD,Idle CH2 bias,bottom,53.9,7.65,0.0,53.075,7.65,SMT
+Power,R1,R571,1R 0.1%,Resistor_SMD:R_0603_1608Metric,FIT,,consolidation/source-integration/Population.csv,PCBA,1,3,0,0,NONE,HOLD,Kelvin filter,bottom,28.9,8.45,0.0,28.075,8.45,SMT
+Power,R1,R572,1R 0.1%,Resistor_SMD:R_0603_1608Metric,FIT,,consolidation/source-integration/Population.csv,PCBA,1,3,0,0,NONE,HOLD,Kelvin filter,bottom,28.9,10.55,0.0,28.075,10.55,SMT
+Power,R1,R573,100R,Resistor_SMD:R_0603_1608Metric,FIT,,consolidation/source-integration/Population.csv,PCBA,1,3,0,0,NONE,HOLD,Gate damping,bottom,25.2,6.5,0.0,24.375,6.5,SMT
+Power,R1,R574,47k,Resistor_SMD:R_0603_1608Metric,FIT,,consolidation/source-integration/Population.csv,PCBA,1,3,0,0,NONE,HOLD,Gate bleed,bottom,25.2,8.1,0.0,24.375,8.1,SMT
+Power,R1,R580,WSK2512R0100DEA,PowerCard:WSK2512_T119_R1,FIT,WSK2512R0100DEA,consolidation/source-integration/Population.csv,PCBA,1,3,0,0,NONE,HOLD,Reservoir damping / unqualified,top,3.35,28.7,-90.0,3.985,25.715,SMT
+Power,R1,R607,10k,Resistor_SMD:R_0603_1608Metric,FIT,,consolidation/source-integration/Population.csv,PCBA,1,3,0,0,NONE,HOLD,EN1 off if open,top,32.0,4.6,0.0,31.175,4.6,SMT
+Power,R1,R610,10k,Resistor_SMD:R_0603_1608Metric,FIT,,consolidation/source-integration/Population.csv,PCBA,1,3,0,0,NONE,HOLD,ISETA low if open,top,43.1,1.5,0.0,42.275,1.5,SMT
+Power,R1,R7801,4M080 matched,Resistor_SMD:R_0603_1608Metric,FIT,,consolidation/source-integration/Population.csv,PCBA,1,3,0,0,NONE,HOLD,Local guard,top,8.1,45.65,0.0,7.275,45.65,SMT
+Power,R1,R7802,3M548 matched,Resistor_SMD:R_0603_1608Metric,FIT,,consolidation/source-integration/Population.csv,PCBA,1,3,0,0,NONE,HOLD,Local guard,top,11.45,45.65,0.0,10.625,45.65,SMT
+Power,R1,R7803,400k matched,Resistor_SMD:R_0402_1005Metric,FIT,,consolidation/source-integration/Population.csv,PCBA,1,3,0,0,NONE,HOLD,Local guard,top,11.5,47.55,0.0,10.99,47.55,SMT
+Power,R1,R7804,10k,Resistor_SMD:R_0402_1005Metric,FIT,,consolidation/source-integration/Population.csv,PCBA,1,3,0,0,NONE,HOLD,Local guard,top,26.35,49.3,0.0,25.84,49.3,SMT
+Power,R1,R7811,4M080 matched,Resistor_SMD:R_0603_1608Metric,FIT,,consolidation/source-integration/Population.csv,PCBA,1,3,0,0,NONE,HOLD,Local guard,top,37.3,45.65,0.0,36.475,45.65,SMT
+Power,R1,R7812,3M548 matched,Resistor_SMD:R_0603_1608Metric,FIT,,consolidation/source-integration/Population.csv,PCBA,1,3,0,0,NONE,HOLD,Local guard,top,40.65,45.65,0.0,39.825,45.65,SMT
+Power,R1,R7813,400k matched,Resistor_SMD:R_0402_1005Metric,FIT,,consolidation/source-integration/Population.csv,PCBA,1,3,0,0,NONE,HOLD,Local guard,top,40.7,47.55,0.0,40.19,47.55,SMT
+Power,R1,R7814,10k,Resistor_SMD:R_0402_1005Metric,FIT,,consolidation/source-integration/Population.csv,PCBA,1,3,0,0,NONE,HOLD,Local guard,top,55.55,49.3,0.0,55.04,49.3,SMT
+Power,R1,R7821,2R2,Resistor_SMD:R_0402_1005Metric,FIT,,consolidation/source-integration/Population.csv,PCBA,1,3,0,0,NONE,HOLD,Local guard,top,1.55,18.85,180.0,2.06,18.85,SMT
+Power,R1,R7822,2R2,Resistor_SMD:R_0402_1005Metric,FIT,,consolidation/source-integration/Population.csv,PCBA,1,3,0,0,NONE,HOLD,Local guard,top,1.55,20.15,180.0,2.06,20.15,SMT
+Power,R1,R7823,10k,Resistor_SMD:R_0402_1005Metric,FIT,,consolidation/source-integration/Population.csv,PCBA,1,3,0,0,NONE,HOLD,Local guard,top,1.5,16.3,0.0,0.99,16.3,SMT
+Power,R1,R7824,10k,Resistor_SMD:R_0402_1005Metric,FIT,,consolidation/source-integration/Population.csv,PCBA,1,3,0,0,NONE,HOLD,Local guard,top,7.35,21.69,-90.0,7.35,21.18,SMT
+Power,R1,U501,LM5170QPHPRQ1,Boost:PHP0048C,FIT,LM5170QPHPRQ1,consolidation/source-integration/Population.csv,PCBA,1,3,0,0,NONE,HOLD,Boost current controller,bottom,43.0,12.0,180.0,47.25,9.25,SMT
+Power,R1,U7801,TLV3201DBVR,Package_TO_SOT_SMD:SOT-23-5,FIT,TLV3201DBVR,consolidation/source-integration/Population.csv,PCBA,1,3,0,0,NONE,HOLD,Local guard,top,15.75,46.9,0.0,14.6125,45.95,SMT
+Power,R1,U7802,REF35250QDBVR,Package_TO_SOT_SMD:SOT-23-6,FIT,REF35250QDBVR,consolidation/source-integration/Population.csv,PCBA,1,3,0,0,NONE,HOLD,Local guard,top,15.75,51.65,0.0,14.6125,50.7,SMT
+Power,R1,U7803,SN74LVC1G32DCKR,Package_TO_SOT_SMD:SOT-353_SC-70-5,FIT,SN74LVC1G32DCKR,consolidation/source-integration/Population.csv,PCBA,1,3,0,0,NONE,HOLD,Local guard,top,21.85,46.9,0.0,20.9,46.25,SMT
+Power,R1,U7804,SN74LVC1G08DCKR,Package_TO_SOT_SMD:SOT-353_SC-70-5,FIT,SN74LVC1G08DCKR,consolidation/source-integration/Population.csv,PCBA,1,3,0,0,NONE,HOLD,Local guard,top,21.85,50.45,0.0,20.9,49.8,SMT
+Power,R1,U7811,TLV3201DBVR,Package_TO_SOT_SMD:SOT-23-5,FIT,TLV3201DBVR,consolidation/source-integration/Population.csv,PCBA,1,3,0,0,NONE,HOLD,Local guard,top,44.95,46.9,0.0,43.8125,45.95,SMT
+Power,R1,U7812,REF35250QDBVR,Package_TO_SOT_SMD:SOT-23-6,FIT,REF35250QDBVR,consolidation/source-integration/Population.csv,PCBA,1,3,0,0,NONE,HOLD,Local guard,top,44.95,51.65,0.0,43.8125,50.7,SMT
+Power,R1,U7813,SN74LVC1G32DCKR,Package_TO_SOT_SMD:SOT-353_SC-70-5,FIT,SN74LVC1G32DCKR,consolidation/source-integration/Population.csv,PCBA,1,3,0,0,NONE,HOLD,Local guard,top,51.05,46.9,0.0,50.1,46.25,SMT
+Power,R1,U7814,SN74LVC1G08DCKR,Package_TO_SOT_SMD:SOT-353_SC-70-5,FIT,SN74LVC1G08DCKR,consolidation/source-integration/Population.csv,PCBA,1,3,0,0,NONE,HOLD,Local guard,top,51.05,50.45,0.0,50.1,49.8,SMT
+Power,R1,U7821,UCC27511ADBVR,Package_TO_SOT_SMD:SOT-23-6,FIT,UCC27511ADBVR,consolidation/source-integration/Population.csv,PCBA,1,3,0,0,NONE,HOLD,Brake gate,top,4.95,18.85,0.0,3.8125,17.9,SMT

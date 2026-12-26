@@ -1,0 +1,16 @@
+board,revision,reference,value,footprint,status,candidate,source,owner,single_review,compact_review,instrument_review,expansion_active,approved_alternative,release,role,side,u_mm,v_mm,rotation,pad1_u_mm,pad1_v_mm,operation
+ClockHead,S18-front,C3801,100n X7R,Capacitor_SMD:C_0805_2012Metric,FIT,,consolidation/head/parts.csv,PCBA,0,1,0,0,NONE,HOLD,VCC1 bypass,top,41.0,16.19,-90.0,41.0,15.24,SMT
+ClockHead,S18-front,C3802,100n X7R,Capacitor_SMD:C_0805_2012Metric,FIT,,consolidation/head/parts.csv,PCBA,0,1,0,0,NONE,HOLD,VCC2 bypass,top,57.0,16.19,-90.0,57.0,15.24,SMT
+ClockHead,S18-front,C3803,1u X7R,Capacitor_SMD:C_0805_2012Metric,FIT,,consolidation/head/parts.csv,PCBA,0,1,0,0,NONE,HOLD,Link decoupling,top,59.6,13.25,-90.0,59.6,12.3,SMT
+ClockHead,S18-front,C3804,100n X7R,Capacitor_SMD:C_0805_2012Metric,FIT,,consolidation/head/parts.csv,PCBA,0,1,0,0,NONE,HOLD,HC390 bypass,top,32.475,12.5,0.0,31.525,12.5,SMT
+ClockHead,S18-front,C3805,100n X7R,Capacitor_SMD:C_0805_2012Metric,FIT,,consolidation/head/parts.csv,PCBA,0,1,0,0,NONE,HOLD,XO bypass,top,16.5,16.38,-90.0,16.5,15.43,SMT
+ClockHead,S18-front,C3806,10u X7R,Capacitor_SMD:C_1206_3216Metric,FIT,,consolidation/head/parts.csv,PCBA,0,1,0,0,NONE,HOLD,TX bulk per SLLSF22I section 9.3,top,62.5,13.25,-90.0,62.5,11.775,SMT
+ClockHead,S18-front,C3807,4u7 X7R,Capacitor_SMD:C_1206_3216Metric,FIT,,consolidation/head/parts.csv,PCBA,0,1,0,0,NONE,HOLD,Logic bulk,top,9.5,14.0,-90.0,9.5,12.525,SMT
+ClockHead,S18-front,J3801,To first sidecar,HeadWire:FrontLead_1x04_P4mm_NoPaste,LAND,,consolidation/head/parts.csv,PCBA,0,0,0,0,NONE,HOLD,"Harness to sidecar, 1 to 1 / front lead",top,72.0,26.0,90.0,72.0,26.0,INTEGRAL
+ClockHead,S18-front,J3804,Logic + POR,HeadWire:FrontLead_1x03_P4mm_NoPaste,LAND,,consolidation/head/parts.csv,PCBA,0,0,0,0,NONE,HOLD,External regulator and active-high reset / front lead,top,5.0,12.0,-90.0,5.0,12.0,INTEGRAL
+ClockHead,S18-front,J3805,Isolated 5 V in,HeadWire:FrontLead_1x02_P4mm_NoPaste,LAND,,consolidation/head/parts.csv,PCBA,0,0,0,0,NONE,HOLD,External isolated current-limited 5 V / front lead,top,66.3,10.0,90.0,66.3,10.0,INTEGRAL
+ClockHead,S18-front,R3801,120R 1% 0.5W,Resistor_SMD:R_2010_5025Metric,FIT,,consolidation/head/parts.csv,PCBA,0,1,0,0,NONE,HOLD,A/B end termination,top,61.0,20.0,90.0,61.0,22.3125,SMT
+ClockHead,S18-front,R3803,10k 1%,Resistor_SMD:R_0805_2012Metric,FIT,,consolidation/head/parts.csv,PCBA,0,1,0,0,NONE,HOLD,Pull reset high if external drive is open,top,12.5,20.0,-90.0,12.5,19.0875,SMT
+ClockHead,S18-front,U3801,ISO1450DW,Package_SO:SOIC-16W_7.5x10.3mm_P1.27mm,FIT,ISO1450DW,consolidation/head/parts.csv,PCBA,0,1,0,0,NONE,HOLD,Fixed TX,top,49.0,20.0,0.0,44.35,15.555,SMT
+ClockHead,S18-front,U3805,74HC390D,Package_SO:SOIC-16_3.9x9.9mm_P1.27mm,FIT,74HC390D,consolidation/head/parts.csv,PCBA,0,1,0,0,NONE,HOLD,Two ripple counters with falling-edge clocks,top,30.0,20.0,0.0,27.525,15.555,SMT
+ClockHead,S18-front,X3801,ASE 10MHz 3V3,Oscillator:Oscillator_SMD_Abracon_ASE-4Pin_3.2x2.5mm,FIT,,consolidation/head/parts.csv,PCBA,0,1,0,0,NONE,HOLD,CMOS reference,top,20.0,16.38,0.0,18.95,17.205,SMT

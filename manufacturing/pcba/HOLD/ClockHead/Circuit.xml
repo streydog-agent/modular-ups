@@ -1,0 +1,580 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<export version="E">
+  <design>
+    <source>consolidation/head/ClockHead.kicad_sch</source>
+    <date>2026-12-26T07:31:32+0000</date>
+    <tool>Eeschema 9.0.2+dfsg-1</tool>
+    <sheet number="1" name="/" tstamps="/">
+      <title_block>
+        <title>S18   /   100 kHz reference transmitter   /   front ECO</title>
+        <company>Modular UPS   /   Phase 4 routing study</company>
+        <rev>L3.2 / 10 A</rev>
+        <date/>
+        <source>ClockHead.kicad_sch</source>
+        <comment number="1" value="UNPOWERED    /    NO FABRICATION OR ASSEMBLY"/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+  </design>
+  <components>
+    <comp ref="C3801">
+      <value>100n X7R</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Clock" part="Block_C3801" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="ClockHead.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>1adb052c-e619-58ea-ade8-da560535d120</tstamps>
+    </comp>
+    <comp ref="C3802">
+      <value>100n X7R</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Clock" part="Block_C3802" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="ClockHead.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>8e57d922-94a2-5fd1-aabc-86252b8639fa</tstamps>
+    </comp>
+    <comp ref="C3803">
+      <value>1u X7R</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Clock" part="Block_C3803" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="ClockHead.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>7f29aab6-9902-5b06-9f79-179e8df34a06</tstamps>
+    </comp>
+    <comp ref="C3804">
+      <value>100n X7R</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Clock" part="Block_C3804" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="ClockHead.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>638adca7-620f-5524-9f1e-1d32f4dc1365</tstamps>
+    </comp>
+    <comp ref="C3805">
+      <value>100n X7R</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Clock" part="Block_C3805" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="ClockHead.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>3b3558c2-1c85-5bed-a775-87a564bb71c4</tstamps>
+    </comp>
+    <comp ref="C3806">
+      <value>10u X7R</value>
+      <footprint>Capacitor_SMD:C_1206_3216Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Clock" part="Block_C3806" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="ClockHead.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>579be0c1-8819-5012-9398-7268ac343100</tstamps>
+    </comp>
+    <comp ref="C3807">
+      <value>4u7 X7R</value>
+      <footprint>Capacitor_SMD:C_1206_3216Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Clock" part="Block_C3807" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="ClockHead.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>f45a66b5-5b7b-5c2e-abdd-72c33ba17d67</tstamps>
+    </comp>
+    <comp ref="J3801">
+      <value>To first sidecar</value>
+      <footprint>HeadWire:FrontLead_1x04_P4mm_NoPaste</footprint>
+      <fields>
+        <field name="Footprint">HeadWire:FrontLead_1x04_P4mm_NoPaste</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Clock" part="Block_J3801" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="ClockHead.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>f0457ec0-08c4-5caa-94b6-fc14ffb019de</tstamps>
+    </comp>
+    <comp ref="J3804">
+      <value>Logic + POR</value>
+      <footprint>HeadWire:FrontLead_1x03_P4mm_NoPaste</footprint>
+      <fields>
+        <field name="Footprint">HeadWire:FrontLead_1x03_P4mm_NoPaste</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Clock" part="Block_J3804" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="ClockHead.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>ac76009c-6cba-58c1-bcca-8c438521ed3f</tstamps>
+    </comp>
+    <comp ref="J3805">
+      <value>Isolated 5 V in</value>
+      <footprint>HeadWire:FrontLead_1x02_P4mm_NoPaste</footprint>
+      <fields>
+        <field name="Footprint">HeadWire:FrontLead_1x02_P4mm_NoPaste</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Clock" part="Block_J3805" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="ClockHead.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>8776a28d-deae-502a-a672-bb1c0da2f0e1</tstamps>
+    </comp>
+    <comp ref="R3801">
+      <value>120R 1% 0.5W</value>
+      <footprint>Resistor_SMD:R_2010_5025Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_2010_5025Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Clock" part="Block_R3801" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="ClockHead.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>44e709a4-57ec-54f5-97db-0d9dc86bb4e5</tstamps>
+    </comp>
+    <comp ref="R3803">
+      <value>10k 1%</value>
+      <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Clock" part="Block_R3803" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="ClockHead.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>7cbab49e-927f-546c-a536-612586421af7</tstamps>
+    </comp>
+    <comp ref="U3801">
+      <value>ISO1450DW</value>
+      <footprint>Package_SO:SOIC-16W_7.5x10.3mm_P1.27mm</footprint>
+      <fields>
+        <field name="Footprint">Package_SO:SOIC-16W_7.5x10.3mm_P1.27mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Clock" part="Block_U3801" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="ClockHead.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>ee349f6c-9ec1-5db5-a542-8ffb5d81e2aa</tstamps>
+    </comp>
+    <comp ref="U3805">
+      <value>74HC390D</value>
+      <footprint>Package_SO:SOIC-16_3.9x9.9mm_P1.27mm</footprint>
+      <fields>
+        <field name="Footprint">Package_SO:SOIC-16_3.9x9.9mm_P1.27mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Clock" part="Block_U3805" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="ClockHead.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>b29bab8e-ebe2-50e2-a150-8a88d1064f13</tstamps>
+    </comp>
+    <comp ref="X3801">
+      <value>ASE 10MHz 3V3</value>
+      <footprint>Oscillator:Oscillator_SMD_Abracon_ASE-4Pin_3.2x2.5mm</footprint>
+      <fields>
+        <field name="Footprint">Oscillator:Oscillator_SMD_Abracon_ASE-4Pin_3.2x2.5mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Clock" part="Block_X3801" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="ClockHead.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>3aa06d29-cf45-5719-976b-bdd04e744fb8</tstamps>
+    </comp>
+  </components>
+  <libparts>
+    <libpart lib="Clock" part="Block_C3801">
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">100n X7R</field>
+        <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Clock" part="Block_C3802">
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">100n X7R</field>
+        <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Clock" part="Block_C3803">
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">1u X7R</field>
+        <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Clock" part="Block_C3804">
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">100n X7R</field>
+        <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Clock" part="Block_C3805">
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">100n X7R</field>
+        <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Clock" part="Block_C3806">
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">10u X7R</field>
+        <field name="Footprint">Capacitor_SMD:C_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Clock" part="Block_C3807">
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">4u7 X7R</field>
+        <field name="Footprint">Capacitor_SMD:C_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Clock" part="Block_J3801">
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">To first sidecar</field>
+        <field name="Footprint">HeadWire:FrontLead_1x04_P4mm_NoPaste</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="5ISO" type="passive"/>
+        <pin num="2" name="A" type="passive"/>
+        <pin num="3" name="B" type="passive"/>
+        <pin num="4" name="RISO" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Clock" part="Block_J3804">
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">Logic + POR</field>
+        <field name="Footprint">HeadWire:FrontLead_1x03_P4mm_NoPaste</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="VDD" type="power_out"/>
+        <pin num="2" name="GND" type="power_out"/>
+        <pin num="3" name="RST" type="output"/>
+      </pins>
+    </libpart>
+    <libpart lib="Clock" part="Block_J3805">
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">Isolated 5 V in</field>
+        <field name="Footprint">HeadWire:FrontLead_1x02_P4mm_NoPaste</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="5ISO" type="power_out"/>
+        <pin num="2" name="RISO" type="power_out"/>
+      </pins>
+    </libpart>
+    <libpart lib="Clock" part="Block_R3801">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">120R 1% 0.5W</field>
+        <field name="Footprint">Resistor_SMD:R_2010_5025Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Clock" part="Block_R3803">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">10k 1%</field>
+        <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Clock" part="Block_U3801">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">ISO1450DW</field>
+        <field name="Footprint">Package_SO:SOIC-16W_7.5x10.3mm_P1.27mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="VCC1" type="power_in"/>
+        <pin num="2" name="GND1" type="power_in"/>
+        <pin num="3" name="R" type="output"/>
+        <pin num="4" name="RE_N" type="input"/>
+        <pin num="5" name="DE" type="input"/>
+        <pin num="6" name="D" type="input"/>
+        <pin num="7" name="NC" type="no_connect"/>
+        <pin num="8" name="GND1" type="power_in"/>
+        <pin num="9" name="GND2" type="power_in"/>
+        <pin num="10" name="NC" type="no_connect"/>
+        <pin num="11" name="NC" type="no_connect"/>
+        <pin num="12" name="A" type="bidirectional"/>
+        <pin num="13" name="B" type="bidirectional"/>
+        <pin num="14" name="NC" type="no_connect"/>
+        <pin num="15" name="GND2" type="power_in"/>
+        <pin num="16" name="VCC2" type="power_in"/>
+      </pins>
+    </libpart>
+    <libpart lib="Clock" part="Block_U3805">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">74HC390D</field>
+        <field name="Footprint">Package_SO:SOIC-16_3.9x9.9mm_P1.27mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="CP0A" type="input"/>
+        <pin num="2" name="MRA" type="input"/>
+        <pin num="3" name="Q0A" type="output"/>
+        <pin num="4" name="CP1A" type="input"/>
+        <pin num="5" name="Q1A" type="output"/>
+        <pin num="6" name="Q2A" type="output"/>
+        <pin num="7" name="Q3A" type="output"/>
+        <pin num="8" name="GND" type="power_in"/>
+        <pin num="9" name="Q3B" type="output"/>
+        <pin num="10" name="Q2B" type="output"/>
+        <pin num="11" name="Q1B" type="output"/>
+        <pin num="12" name="CP1B" type="input"/>
+        <pin num="13" name="Q0B" type="output"/>
+        <pin num="14" name="MRB" type="input"/>
+        <pin num="15" name="CP0B" type="input"/>
+        <pin num="16" name="VCC" type="power_in"/>
+      </pins>
+    </libpart>
+    <libpart lib="Clock" part="Block_X3801">
+      <fields>
+        <field name="Reference">X</field>
+        <field name="Value">ASE 10MHz 3V3</field>
+        <field name="Footprint">Oscillator:Oscillator_SMD_Abracon_ASE-4Pin_3.2x2.5mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="OE" type="input"/>
+        <pin num="2" name="GND" type="power_in"/>
+        <pin num="3" name="OUT" type="output"/>
+        <pin num="4" name="VDD" type="power_in"/>
+      </pins>
+    </libpart>
+  </libparts>
+  <libraries>
+    <library logical="Clock">
+      <uri>consolidation/head/Clock.kicad_sym</uri>
+    </library>
+  </libraries>
+  <nets>
+    <net code="1" name="/CLK3_H" class="Default">
+      <node ref="C3801" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="C3804" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="C3805" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="C3807" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="J3804" pin="1" pinfunction="VDD" pintype="power_out"/>
+      <node ref="R3803" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="U3801" pin="1" pinfunction="VCC1" pintype="power_in"/>
+      <node ref="U3801" pin="4" pinfunction="RE_N" pintype="input"/>
+      <node ref="U3801" pin="5" pinfunction="DE" pintype="input"/>
+      <node ref="U3805" pin="16" pinfunction="VCC" pintype="power_in"/>
+      <node ref="X3801" pin="1" pinfunction="OE" pintype="input"/>
+      <node ref="X3801" pin="4" pinfunction="VDD" pintype="power_in"/>
+    </net>
+    <net code="2" name="/CLK5_ISO" class="Default">
+      <node ref="C3802" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="C3803" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="C3806" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="J3801" pin="1" pinfunction="5ISO" pintype="passive"/>
+      <node ref="J3805" pin="1" pinfunction="5ISO" pintype="power_out"/>
+      <node ref="U3801" pin="16" pinfunction="VCC2" pintype="power_in"/>
+    </net>
+    <net code="3" name="/CLK_2" class="Default">
+      <node ref="U3805" pin="3" pinfunction="Q0A" pintype="output"/>
+      <node ref="U3805" pin="4" pinfunction="CP1A" pintype="input"/>
+    </net>
+    <net code="4" name="/CLK_10" class="Default">
+      <node ref="U3805" pin="12" pinfunction="CP1B" pintype="input"/>
+      <node ref="U3805" pin="7" pinfunction="Q3A" pintype="output"/>
+    </net>
+    <net code="5" name="/CLK_50" class="Default">
+      <node ref="U3805" pin="15" pinfunction="CP0B" pintype="input"/>
+      <node ref="U3805" pin="9" pinfunction="Q3B" pintype="output"/>
+    </net>
+    <net code="6" name="/CLK_A" class="Default">
+      <node ref="J3801" pin="2" pinfunction="A" pintype="passive"/>
+      <node ref="R3801" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="U3801" pin="12" pinfunction="A" pintype="bidirectional"/>
+    </net>
+    <net code="7" name="/CLK_B" class="Default">
+      <node ref="J3801" pin="3" pinfunction="B" pintype="passive"/>
+      <node ref="R3801" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="U3801" pin="13" pinfunction="B" pintype="bidirectional"/>
+    </net>
+    <net code="8" name="/CLK_RST" class="Default">
+      <node ref="J3804" pin="3" pinfunction="RST" pintype="output"/>
+      <node ref="R3803" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="U3805" pin="14" pinfunction="MRB" pintype="input"/>
+      <node ref="U3805" pin="2" pinfunction="MRA" pintype="input"/>
+    </net>
+    <net code="9" name="/CLK_R_ISO" class="Default">
+      <node ref="C3802" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="C3803" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="C3806" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="J3801" pin="4" pinfunction="RISO" pintype="passive"/>
+      <node ref="J3805" pin="2" pinfunction="RISO" pintype="power_out"/>
+      <node ref="U3801" pin="15" pinfunction="GND2" pintype="power_in"/>
+      <node ref="U3801" pin="9" pinfunction="GND2" pintype="power_in"/>
+    </net>
+    <net code="10" name="/CLK_TX" class="Default">
+      <node ref="U3801" pin="6" pinfunction="D" pintype="input"/>
+      <node ref="U3805" pin="13" pinfunction="Q0B" pintype="output"/>
+    </net>
+    <net code="11" name="/HEAD_RET" class="Default">
+      <node ref="C3801" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="C3804" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="C3805" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="C3807" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="J3804" pin="2" pinfunction="GND" pintype="power_out"/>
+      <node ref="U3801" pin="2" pinfunction="GND1" pintype="power_in"/>
+      <node ref="U3801" pin="8" pinfunction="GND1" pintype="power_in"/>
+      <node ref="U3805" pin="8" pinfunction="GND" pintype="power_in"/>
+      <node ref="X3801" pin="2" pinfunction="GND" pintype="power_in"/>
+    </net>
+    <net code="12" name="/XO_10M" class="Default">
+      <node ref="U3805" pin="1" pinfunction="CP0A" pintype="input"/>
+      <node ref="X3801" pin="3" pinfunction="OUT" pintype="output"/>
+    </net>
+    <net code="13" name="unconnected-(U3801-NC-Pad7)" class="Default">
+      <node ref="U3801" pin="7" pinfunction="NC" pintype="no_connect"/>
+    </net>
+    <net code="14" name="unconnected-(U3801-NC-Pad10)" class="Default">
+      <node ref="U3801" pin="10" pinfunction="NC" pintype="no_connect"/>
+    </net>
+    <net code="15" name="unconnected-(U3801-NC-Pad11)" class="Default">
+      <node ref="U3801" pin="11" pinfunction="NC" pintype="no_connect"/>
+    </net>
+    <net code="16" name="unconnected-(U3801-NC-Pad14)" class="Default">
+      <node ref="U3801" pin="14" pinfunction="NC" pintype="no_connect"/>
+    </net>
+    <net code="17" name="unconnected-(U3801-R-Pad3)" class="Default">
+      <node ref="U3801" pin="3" pinfunction="R" pintype="output+no_connect"/>
+    </net>
+    <net code="18" name="unconnected-(U3805-Q1A-Pad5)" class="Default">
+      <node ref="U3805" pin="5" pinfunction="Q1A" pintype="output+no_connect"/>
+    </net>
+    <net code="19" name="unconnected-(U3805-Q1B-Pad11)" class="Default">
+      <node ref="U3805" pin="11" pinfunction="Q1B" pintype="output+no_connect"/>
+    </net>
+    <net code="20" name="unconnected-(U3805-Q2A-Pad6)" class="Default">
+      <node ref="U3805" pin="6" pinfunction="Q2A" pintype="output+no_connect"/>
+    </net>
+    <net code="21" name="unconnected-(U3805-Q2B-Pad10)" class="Default">
+      <node ref="U3805" pin="10" pinfunction="Q2B" pintype="output+no_connect"/>
+    </net>
+  </nets>
+</export>
