@@ -52,9 +52,10 @@ The full [native replay](../../studies/active-checks/README.md) is optional for 
 ~~~sh
 python3 -B manufacturing/build-test/verify.py --pdf
 python3 -B studies/active-checks/check.py --kit
+/usr/bin/python3 -B studies/library-transfer/verify.py
 ~~~
 
-Do not confuse a successful successor replay with the open reference Power rebuild mismatch. Compare the [replay matrix](../../studies/active-checks/Replay.csv) before considering a changed board. The hold applies to every configuration.
+Do not confuse a successful successor replay with the open reference Power rebuild mismatch. Compare the [replay matrix](../../studies/active-checks/Replay.csv) before considering a changed board. The [L01 library study](../../studies/library-transfer/README.md) separately finds a 0.05 mm J7822 mask incursion and changes on Supervisor In1.Cu and In4.Cu after a normal refill. The scratch corrections are outside the baseline. The hold applies to every configuration.
 
 ## Recreate the archive
 
@@ -72,4 +73,4 @@ To regenerate the six corrective pages after a reviewed change, run `python3 -B 
 
 ## What still needs independent review
 
-The [unsigned design review](../../reviews/architecture/README.md) and [first-lot inputs](../../reviews/architecture/Prototype.md) identify technical and safety blockers. An independent reviewer must recreate one scenario from [the allocation](../purchasing/Allocation.csv), trace each of the 138 visits in [BT01](../build-test/Route.csv), check access, tools, drawings and forms, and record every intervention or missing decision. An exact prototype decision under #25 must name the immutable digest, population, supplier process, quantities, serials and exclusions. Three-source replication remains outside it. #30, #77 and #39 require their own evidence and reviews. This package cannot supply those signatures.
+The [independent rehearsal](../../reviews/prototype/README.md) records the earlier 580ca4e ZIP. Its digest applies to that review copy alone. The full edition also carries [six supplemental forms](../../reviews/prototype/forms/) and both omission ledgers. The [unsigned design review](../../reviews/architecture/README.md) and [first-lot inputs](../../reviews/architecture/Prototype.md) identify technical and safety blockers. An independent reviewer must recreate one scenario from [the allocation](../purchasing/Allocation.csv), trace each of the 138 visits in [BT01](../build-test/Route.csv), check access, tools, drawings and forms, and record every intervention or missing decision. An exact prototype decision under #25 must name the immutable digest, population, supplier process, quantities, serials and exclusions. Three-source replication remains outside it. #30, #77 and #39 require their own evidence and reviews. This package cannot supply those signatures.

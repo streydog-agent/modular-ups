@@ -12,6 +12,7 @@ import hub
 from verify import ROOT,PK,Tags,require,digest,inventory,manifest,links,check_scope
 
 GROUPS=[
+ ('studies/library-transfer/','PCB manufacturing','L01 transfer study only'),
  ('studies/power-remedy/','Power conversion','R2 study only'),
  ('studies/fit-remedy/','Mechanical','FM01 study only'),
  ('studies/shunt-selection/','Analog','Q01 study only'),
