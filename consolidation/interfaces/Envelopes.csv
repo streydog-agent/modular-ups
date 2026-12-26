@@ -1,0 +1,1321 @@
+Ref,Assembly,Kind,MPN,Function,Geometry,L_mm,W_mm,H_mm,Unit_box_cm3,Compact_qty,Expansion_qty,Single_qty,Role,Status
+J106,Collector,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,"Boundary / Cold blind mate. Harness owns housing, contacts and terminations.",HOLD
+F2101,Collector,RFQ,OPEN,protected takeoff and holder,estimate,32,10,12,3.84,1,1,0,"DC fuse / Bidirectional collector / selectivity, breaking capacity, pulse test and holder unresolved",HOLD
+R2101,Collector,RFQ,OPEN,shunt and taps,estimate,20,12,6,1.44,1,1,0,0.2m 4T / Force and element taps distinct. Verify terminal orientation and thermal fit.,HOLD
+F90001,Collector,RFQ,OPEN,protected takeoff and holder,estimate,32,10,12,3.84,1,1,0,"DC fuse / Kelvin fuse at element. Verify amplifier series error / selectivity, breaking capacity, pulse test and holder unresolved",HOLD
+F90002,Collector,RFQ,OPEN,protected takeoff and holder,estimate,32,10,12,3.84,1,1,0,"DC fuse / Kelvin fuse at element. Verify amplifier series error / selectivity, breaking capacity, pulse test and holder unresolved",HOLD
+R2102,Collector,RFQ,OPEN,shunt and taps,estimate,20,12,6,1.44,1,1,0,0.2m 4T / Force and element taps distinct. Verify terminal orientation and thermal fit.,HOLD
+F90003,Collector,RFQ,OPEN,protected takeoff and holder,estimate,32,10,12,3.84,1,1,0,"DC fuse / Kelvin fuse at element. Verify amplifier series error / selectivity, breaking capacity, pulse test and holder unresolved",HOLD
+F90004,Collector,RFQ,OPEN,protected takeoff and holder,estimate,32,10,12,3.84,1,1,0,"DC fuse / Kelvin fuse at element. Verify amplifier series error / selectivity, breaking capacity, pulse test and holder unresolved",HOLD
+R2501,Collector,BUY,WSK25125L000DEA,shunt and taps,estimate,20,12,6,1.44,1,1,0,5m 4T / Force and element taps distinct. Verify terminal orientation and thermal fit.,HOLD
+F90005,Collector,RFQ,OPEN,protected takeoff and holder,estimate,32,10,12,3.84,1,1,0,"DC fuse / Kelvin fuse at element. Verify amplifier series error / selectivity, breaking capacity, pulse test and holder unresolved",HOLD
+F90006,Collector,RFQ,OPEN,protected takeoff and holder,estimate,32,10,12,3.84,1,1,0,"DC fuse / Kelvin fuse at element. Verify amplifier series error / selectivity, breaking capacity, pulse test and holder unresolved",HOLD
+F5201,Collector,RFQ,OPEN,protected takeoff and holder,estimate,32,10,12,3.84,1,1,0,"DC fuse / Independent divider takeoff / selectivity, breaking capacity, pulse test and holder unresolved",HOLD
+F5202,Collector,RFQ,OPEN,protected takeoff and holder,estimate,32,10,12,3.84,1,1,0,"DC fuse / Independent divider takeoff / selectivity, breaking capacity, pulse test and holder unresolved",HOLD
+TP90001,Collector,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,"Boundary / Separate fused, guarded test access needed, no common fixture return",HOLD
+TP90002,Collector,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,"Boundary / Separate fused, guarded test access needed, no common fixture return",HOLD
+TP90003,Collector,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,"Boundary / Separate fused, guarded test access needed, no common fixture return",HOLD
+J2120,Collector,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Supervisor solder lands,HOLD
+J2121,Collector,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Supervisor solder lands,HOLD
+J2122,Collector,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Supervisor solder lands,HOLD
+J2104,Collector,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Supervisor solder lands,HOLD
+J2105,Collector,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Supervisor solder lands,HOLD
+F2501,Collector,RFQ,OPEN,protected takeoff and holder,estimate,32,10,12,3.84,1,1,0,"DC fuse / 48 V run converter including inrush / selectivity, breaking capacity, pulse test and holder unresolved",HOLD
+K2501,Collector,RFQ,RFQ-K2501,DC contactor incl witness,estimate,35,28,30,29.4,1,1,0,NO feed / Independent switched run feed and auxiliary mirror,HOLD
+K2101,Collector,RFQ,RFQ-K2101,DC contactor incl witness,estimate,35,28,30,29.4,1,1,0,"2 NO poles / Two force poles, separate mirror proofs",HOLD
+F2401,Collector,RFQ,OPEN,protected takeoff and holder,estimate,32,10,12,3.84,1,1,0,"DC fuse / Inverter branch DC / selectivity, breaking capacity, pulse test and holder unresolved",HOLD
+K2401,Collector,RFQ,RFQ-K2401,DC contactor incl witness,estimate,35,28,30,29.4,1,1,0,Safety NO / Independent second series DC disconnect,HOLD
+Q90001,Collector,BUY,IPP023N10N5,power switch tab,estimate,11,5,21,1.155,1,1,0,"100 V N / Common-source back-to-back. Insulate drain tab. Verify SOA, TVS and static gate load.",HOLD
+Q90002,Collector,BUY,IPP023N10N5,power switch tab,estimate,11,5,21,1.155,1,1,0,"100 V N / Common-source back-to-back. Insulate drain tab. Verify SOA, TVS and static gate load.",HOLD
+R90001,Collector,DNP,DNP,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,OPEN / Fast electronic interruption study. No gate permit.,HOLD
+U90001,Collector,BUY,LTC7001IMSE#PBF,precision or power IC,estimate,13,11,3,0.429,1,1,0,"HS pump / Check dc gate load, optional external bootstrap path, TS and stored charge.",HOLD
+C90001,Collector,BUY,GRM21BR71E105KA99L,small capacitor,estimate,2.3,1.5,1.5,0.0052,1,1,0,1u / Effective capacitance and HF loop at installation required,HOLD
+C90002,Collector,BUY,GRM188R71H104KA93D,small capacitor,estimate,2.3,1.5,1.5,0.0052,1,1,0,100n / Effective capacitance and HF loop at installation required,HOLD
+C90003,Collector,BUY,GRM21BR71E105KA99L,small capacitor,estimate,2.3,1.5,1.5,0.0052,1,1,0,1u / Effective capacitance and HF loop at installation required,HOLD
+R90002,Collector,BUY,RC0603FR-072R2L,resistor,estimate,2,1,1,0.002,1,1,0,2R2 / 0603 signal unless explicit rating. Check installed error.,HOLD
+R90003,Collector,BUY,RC0603FR-0710RL,resistor,estimate,2,1,1,0.002,1,1,0,10R / 0603 signal unless explicit rating. Check installed error.,HOLD
+R90004,Collector,BUY,RC0603FR-0710KL,resistor,estimate,2,1,1,0.002,1,1,0,10k / 0603 signal unless explicit rating. Check installed error.,HOLD
+R90005,Collector,BUY,RC0603FR-071ML,resistor,estimate,2,1,1,0.002,1,1,0,1M / 0603 signal unless explicit rating. Check installed error.,HOLD
+D90001,Collector,RFQ,OPEN,power diode,estimate,11,5,21,1.155,1,1,0,Bidirectional TVS / Size to parasitic L and peak current including fault clamp. Need <100 V worst case.,HOLD
+Q90003,Collector,BUY,IPP023N10N5,power switch tab,estimate,11,5,21,1.155,1,1,0,"100 V N / Common-source back-to-back. Insulate drain tab. Verify SOA, TVS and static gate load.",HOLD
+Q90004,Collector,BUY,IPP023N10N5,power switch tab,estimate,11,5,21,1.155,1,1,0,"100 V N / Common-source back-to-back. Insulate drain tab. Verify SOA, TVS and static gate load.",HOLD
+R90006,Collector,DNP,DNP,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,OPEN / Fast electronic interruption study. No gate permit.,HOLD
+U90002,Collector,BUY,LTC7001IMSE#PBF,precision or power IC,estimate,13,11,3,0.429,1,1,0,"HS pump / Check dc gate load, optional external bootstrap path, TS and stored charge.",HOLD
+C90004,Collector,BUY,GRM21BR71E105KA99L,small capacitor,estimate,2.3,1.5,1.5,0.0052,1,1,0,1u / Effective capacitance and HF loop at installation required,HOLD
+C90005,Collector,BUY,GRM188R71H104KA93D,small capacitor,estimate,2.3,1.5,1.5,0.0052,1,1,0,100n / Effective capacitance and HF loop at installation required,HOLD
+C90006,Collector,BUY,GRM21BR71E105KA99L,small capacitor,estimate,2.3,1.5,1.5,0.0052,1,1,0,1u / Effective capacitance and HF loop at installation required,HOLD
+R90007,Collector,BUY,RC0603FR-072R2L,resistor,estimate,2,1,1,0.002,1,1,0,2R2 / 0603 signal unless explicit rating. Check installed error.,HOLD
+R90008,Collector,BUY,RC0603FR-0710RL,resistor,estimate,2,1,1,0.002,1,1,0,10R / 0603 signal unless explicit rating. Check installed error.,HOLD
+R90009,Collector,BUY,RC0603FR-0710KL,resistor,estimate,2,1,1,0.002,1,1,0,10k / 0603 signal unless explicit rating. Check installed error.,HOLD
+R90010,Collector,BUY,RC0603FR-071ML,resistor,estimate,2,1,1,0.002,1,1,0,1M / 0603 signal unless explicit rating. Check installed error.,HOLD
+D90002,Collector,RFQ,OPEN,power diode,estimate,11,5,21,1.155,1,1,0,Bidirectional TVS / Size to parasitic L and peak current including fault clamp. Need <100 V worst case.,HOLD
+K2402,Collector,RFQ,RFQ-K2402,relay and mirror,estimate,20,10,12,2.4,1,1,0,Precharge NO / Precharge remains downstream of both fast cuts,HOLD
+R2401,Collector,RFQ,OPEN,"pulse, no heatsink",estimate,50,20,16,16.0,1,1,0,100R pulse / Inverter only. Size from capacitance and continuous fault.,HOLD
+K2403,Collector,RFQ,RFQ-K2403,DC contactor incl witness,estimate,35,28,30,29.4,1,1,0,"Main NO / Positive open proof, interlock with K2402",HOLD
+W2401,Collector,BOUNDARY,Harness,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Paired return / Harness owner counts conductor and two lug ends,HOLD
+J401,Collector,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Interlocked covered DC pair,HOLD
+J2500,HeadBias,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Carrier separate wire lands J9001..J9004,HOLD
+U2501,Carrier,BUY,iQE48017A120V-001-R,1/4 plus leads,carrier,58.29,37.21,15.623,33.8858,1,1,0,iQE48017A120V-001-R / Negative logic. No remote sense leads. Both sense pins joined at power terminals.,HOLD
+R2504,Carrier,DNP,DNP,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,OPEN / Inhibit at negative logic control. Never bridge.,HOLD
+J9001,Carrier,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / S05 carrier wire land,HOLD
+J9002,Carrier,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / S05 carrier wire land,HOLD
+J9003,Carrier,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / S05 carrier wire land,HOLD
+J9004,Carrier,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / S05 carrier wire land,HOLD
+J2501,HeadBias,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,"Boundary / Only separately authorized, floating, current-limited service fixture",HOLD
+F2503,HeadBias,RFQ,OPEN,protected takeoff and holder,estimate,32,10,12,3.84,1,1,0,"DC fuse / Cold feed protection at origin / selectivity, breaking capacity, pulse test and holder unresolved",HOLD
+K2502,HeadBias,RFQ,RFQ-K2502,DC contactor incl witness,estimate,35,28,30,29.4,1,1,0,Cold service / Two-pole positively isolated start. No battery starter.,HOLD
+D90003,HeadBias,BUY,STPS20L45D,power diode,estimate,11,5,21,1.155,1,1,0,"OR diode / 45 V Schottky, check heat, current, reverse leakage and voltage budget",HOLD
+D90004,HeadBias,BUY,STPS20L45D,power diode,estimate,11,5,21,1.155,1,1,0,"OR diode / 45 V Schottky, check heat, current, reverse leakage and voltage budget",HOLD
+U2502,HeadBias,RFQ,RFQ-U2502,unresolved function,estimate,15,10,5,0.75,1,1,0,"Transfer guard / Independent monitored transfer, priority by cold-feed removal. Requires active current proof and isolated barrier.",HOLD
+F2502,HeadBias,RFQ,OPEN,protected takeoff and holder,estimate,32,10,12,3.84,1,1,0,"DC fuse / Head branch / selectivity, breaking capacity, pulse test and holder unresolved",HOLD
+U90003,HeadBias,BUY,TPS259470LRPWR,small IC,estimate,5,5,2,0.05,1,1,0,eFuse / Latch-off protected tee. Test restart after UV and both directions.,HOLD
+R90011,HeadBias,BUY,RT0603BRD07750KL,resistor,estimate,2,1,1,0.002,1,1,0,750k 0.1% / 0603 signal unless explicit rating. Check installed error.,HOLD
+R90012,HeadBias,BUY,RT0603BRD07100KL,resistor,estimate,2,1,1,0.002,1,1,0,100k 0.1% / 0603 signal unless explicit rating. Check installed error.,HOLD
+R90013,HeadBias,BUY,RT0603BRD07105KL,resistor,estimate,2,1,1,0.002,1,1,0,105k 0.1% / 0603 signal unless explicit rating. Check installed error.,HOLD
+R90014,HeadBias,BUY,RT0603BRD0710KL,resistor,estimate,2,1,1,0.002,1,1,0,10k0 0.1% / 0603 signal unless explicit rating. Check installed error.,HOLD
+R90015,HeadBias,RFQ,OPEN,resistor,estimate,2,1,1,0.002,1,1,0,750R 0.1% / 0603 signal unless explicit rating. Check installed error.,HOLD
+R90016,HeadBias,BUY,RC0603FR-07100RL,resistor,estimate,2,1,1,0.002,1,1,0,100R / 0603 signal unless explicit rating. Check installed error.,HOLD
+C90007,HeadBias,BUY,GRM188R71H104KA93D,small capacitor,estimate,2.3,1.5,1.5,0.0052,1,1,0,100n / Effective capacitance and HF loop at installation required,HOLD
+C90008,HeadBias,BUY,GRM21BR71E105KA99L,small capacitor,estimate,2.3,1.5,1.5,0.0052,1,1,0,1u / Effective capacitance and HF loop at installation required,HOLD
+R90017,HeadBias,BUY,RC0603FR-0747KL,resistor,estimate,2,1,1,0.002,1,1,0,47k / 0603 signal unless explicit rating. Check installed error.,HOLD
+TP90004,HeadBias,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,"Boundary / FLT open-drain, default low. Only a qualified floating 3V3 test pull-up may query.",HOLD
+C90009,HeadBias,BUY,ECA1EHG472,retained reservoir,candidate,16,16,31.5,8.064,1,1,0,"4700u 25V / NHG-A case and ripple study. Check lifecycle, effective ESR and alternate.",HOLD
+R90018,HeadBias,BUY,RC0603FR-0710KL,resistor,estimate,2,1,1,0.002,1,1,0,10k / Unpowered decay only. No release by timer.,HOLD
+TP90005,HeadBias,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Shrouded residual test pair,HOLD
+C90010,HeadBias,BUY,ECA1EHG472,retained reservoir,candidate,16,16,31.5,8.064,1,1,0,"4700u 25V / NHG-A case and ripple study. Check lifecycle, effective ESR and alternate.",HOLD
+R90019,HeadBias,BUY,RC0603FR-0710KL,resistor,estimate,2,1,1,0.002,1,1,0,10k / Unpowered decay only. No release by timer.,HOLD
+TP90006,HeadBias,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Shrouded residual test pair,HOLD
+C90011,HeadBias,BUY,ECA1EHG472,retained reservoir,candidate,16,16,31.5,8.064,1,1,0,"4700u 25V / NHG-A case and ripple study. Check lifecycle, effective ESR and alternate.",HOLD
+R90020,HeadBias,BUY,RC0603FR-0710KL,resistor,estimate,2,1,1,0.002,1,1,0,10k / Unpowered decay only. No release by timer.,HOLD
+TP90007,HeadBias,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Shrouded residual test pair,HOLD
+C90012,HeadBias,BUY,ECA1EHG472,retained reservoir,candidate,16,16,31.5,8.064,1,1,0,"4700u 25V / NHG-A case and ripple study. Check lifecycle, effective ESR and alternate.",HOLD
+R90021,HeadBias,BUY,RC0603FR-0710KL,resistor,estimate,2,1,1,0.002,1,1,0,10k / Unpowered decay only. No release by timer.,HOLD
+TP90008,HeadBias,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Shrouded residual test pair,HOLD
+C90013,HeadBias,BUY,ECA1EHG472,retained reservoir,candidate,16,16,31.5,8.064,1,1,0,"4700u 25V / NHG-A case and ripple study. Check lifecycle, effective ESR and alternate.",HOLD
+R90022,HeadBias,BUY,RC0603FR-0710KL,resistor,estimate,2,1,1,0.002,1,1,0,10k / Unpowered decay only. No release by timer.,HOLD
+TP90009,HeadBias,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Shrouded residual test pair,HOLD
+C90014,HeadBias,BUY,ECA1EHG472,retained reservoir,candidate,16,16,31.5,8.064,1,1,0,"4700u 25V / NHG-A case and ripple study. Check lifecycle, effective ESR and alternate.",HOLD
+R90023,HeadBias,BUY,RC0603FR-0710KL,resistor,estimate,2,1,1,0.002,1,1,0,10k / Unpowered decay only. No release by timer.,HOLD
+TP90010,HeadBias,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Shrouded residual test pair,HOLD
+U90004,HeadBias,BUY,SCW03A-05,DIP plus leads,candidate,31.8,20.3,16.01,10.3351,1,1,0,"ISO 5V / 9–18 V primary, check minimum load, creepage and transients",HOLD
+C90015,HeadBias,BUY,GRM21BR71E105KA99L,small capacitor,estimate,2.3,1.5,1.5,0.0052,1,1,0,1u / Effective capacitance and HF loop at installation required,HOLD
+C90016,HeadBias,BUY,GRM21BR71E105KA99L,small capacitor,estimate,2.3,1.5,1.5,0.0052,1,1,0,1u / Effective capacitance and HF loop at installation required,HOLD
+R90024,HeadBias,RFQ,OPEN,preload or bleed,estimate,8,4,3,0.096,1,1,0,75R 1W / Preload to cover minimum DC load at no demand,HOLD
+U90005,HeadBias,BUY,SCW03A-05,DIP plus leads,candidate,31.8,20.3,16.01,10.3351,1,1,0,"ISO 5V / 9–18 V primary, check minimum load, creepage and transients",HOLD
+C90017,HeadBias,BUY,GRM21BR71E105KA99L,small capacitor,estimate,2.3,1.5,1.5,0.0052,1,1,0,1u / Effective capacitance and HF loop at installation required,HOLD
+C90018,HeadBias,BUY,GRM21BR71E105KA99L,small capacitor,estimate,2.3,1.5,1.5,0.0052,1,1,0,1u / Effective capacitance and HF loop at installation required,HOLD
+R90025,HeadBias,RFQ,OPEN,preload or bleed,estimate,8,4,3,0.096,1,1,0,75R 1W / Preload to cover minimum DC load at no demand,HOLD
+U90006,HeadBias,BUY,SCW03A-05,DIP plus leads,candidate,31.8,20.3,16.01,10.3351,1,1,0,"ISO 5V / 9–18 V primary, check minimum load, creepage and transients",HOLD
+C90019,HeadBias,BUY,GRM21BR71E105KA99L,small capacitor,estimate,2.3,1.5,1.5,0.0052,1,1,0,1u / Effective capacitance and HF loop at installation required,HOLD
+C90020,HeadBias,BUY,GRM21BR71E105KA99L,small capacitor,estimate,2.3,1.5,1.5,0.0052,1,1,0,1u / Effective capacitance and HF loop at installation required,HOLD
+R90026,HeadBias,RFQ,OPEN,preload or bleed,estimate,8,4,3,0.096,1,1,0,75R 1W / Preload to cover minimum DC load at no demand,HOLD
+U90007,HeadBias,BUY,SCW03A-05,DIP plus leads,candidate,31.8,20.3,16.01,10.3351,1,1,0,"ISO 5V / 9–18 V primary, check minimum load, creepage and transients",HOLD
+C90021,HeadBias,BUY,GRM21BR71E105KA99L,small capacitor,estimate,2.3,1.5,1.5,0.0052,1,1,0,1u / Effective capacitance and HF loop at installation required,HOLD
+C90022,HeadBias,BUY,GRM21BR71E105KA99L,small capacitor,estimate,2.3,1.5,1.5,0.0052,1,1,0,1u / Effective capacitance and HF loop at installation required,HOLD
+R90027,HeadBias,RFQ,OPEN,preload or bleed,estimate,8,4,3,0.096,1,1,0,75R 1W / Preload to cover minimum DC load at no demand,HOLD
+U90008,HeadBias,BUY,TPS54302DDCR,small IC,estimate,5,5,2,0.05,1,1,0,5V buck / 5.00 V nominal. EN float uses internal pull-up.,HOLD
+C90023,HeadBias,BUY,GRM31CR71E106KA12L,MLCC,estimate,3.5,2.8,2.8,0.0274,1,1,0,10u / Effective capacitance and HF loop at installation required,HOLD
+C90024,HeadBias,BUY,GRM188R71H104KA93D,small capacitor,estimate,2.3,1.5,1.5,0.0052,1,1,0,100n / Effective capacitance and HF loop at installation required,HOLD
+C90025,HeadBias,BUY,GRM32ER71E226KE15L,MLCC,estimate,3.5,2.8,2.8,0.0274,1,1,0,22u / Effective capacitance and HF loop at installation required,HOLD
+C90026,HeadBias,BUY,GRM32ER71E226KE15L,MLCC,estimate,3.5,2.8,2.8,0.0274,1,1,0,22u / Effective capacitance and HF loop at installation required,HOLD
+L90001,HeadBias,BUY,SRN6045-100M,buck inductor,estimate,7,7,5,0.245,1,1,0,"10uH / Screen peak saturation, EMC and loop response",HOLD
+R90028,HeadBias,RFQ,OPEN,resistor,estimate,2,1,1,0.002,1,1,0,74k0 0.1% / 0603 signal unless explicit rating. Check installed error.,HOLD
+R90029,HeadBias,BUY,RT0603BRD0710KL,resistor,estimate,2,1,1,0.002,1,1,0,10k0 0.1% / 0603 signal unless explicit rating. Check installed error.,HOLD
+J2204,HeadBias,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Supervisor R0,HOLD
+J2101,HeadBias,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Supervisor R0,HOLD
+J2209,HeadBias,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Supervisor R0,HOLD
+J2607,HeadBias,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Supervisor R0,HOLD
+J2608,HeadBias,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Supervisor R0,HOLD
+F3801,HeadBias,RFQ,OPEN,protected takeoff and holder,estimate,32,10,12,3.84,1,1,0,"DC fuse / S18 / selectivity, breaking capacity, pulse test and holder unresolved",HOLD
+D3801,HeadBias,BUY,SS34,indicator or diode,estimate,4,3,2,0.024,1,1,0,SS34 / Clock reverse block,HOLD
+U3802,HeadBias,BUY,SCW03A-05,DIP plus leads,candidate,31.8,20.3,16.01,10.3351,1,1,0,"ISO 5V / 9–18 V primary, check minimum load, creepage and transients",HOLD
+C90027,HeadBias,BUY,GRM21BR71E105KA99L,small capacitor,estimate,2.3,1.5,1.5,0.0052,1,1,0,1u / Effective capacitance and HF loop at installation required,HOLD
+C90028,HeadBias,BUY,GRM21BR71E105KA99L,small capacitor,estimate,2.3,1.5,1.5,0.0052,1,1,0,1u / Effective capacitance and HF loop at installation required,HOLD
+R90030,HeadBias,RFQ,OPEN,preload or bleed,estimate,8,4,3,0.096,1,1,0,75R 1W / Preload to cover minimum DC load at no demand,HOLD
+U3803,HeadBias,BUY,TPS2553DBVR,small IC,estimate,5,5,2,0.05,1,1,0,"Switch / Active high, clock current limit. Externally latch fault.",HOLD
+R90031,HeadBias,BUY,RC0603FR-07100KL,resistor,estimate,2,1,1,0.002,1,1,0,100k / 0603 signal unless explicit rating. Check installed error.,HOLD
+R3802,HeadBias,BUY,RC0603FR-0710KL,resistor,estimate,2,1,1,0.002,1,1,0,10k / 0603 signal unless explicit rating. Check installed error.,HOLD
+C90029,HeadBias,BUY,GRM21BR71E105KA99L,small capacitor,estimate,2.3,1.5,1.5,0.0052,1,1,0,1u / Effective capacitance and HF loop at installation required,HOLD
+R90032,HeadBias,BUY,RC0603FR-071KL,resistor,estimate,2,1,1,0.002,1,1,0,1k / 0603 signal unless explicit rating. Check installed error.,HOLD
+U90009,HeadBias,BUY,LTV-817S,small IC,estimate,5,5,2,0.05,1,1,0,"Photo NPN / Positive telemetry. Measure CTR, turnoff and power-off paths. No fast trip credit.",HOLD
+R90033,HeadBias,BUY,RC0603FR-0710KL,resistor,estimate,2,1,1,0.002,1,1,0,10k / 0603 signal unless explicit rating. Check installed error.,HOLD
+J3805,HeadBias,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / ClockHead protected floating input,HOLD
+J3801,HeadBias,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / ClockHead sidecar toward first station,HOLD
+J2205,HeadBias,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Supervisor to ClockHead J3804,HOLD
+J3804,HeadBias,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,"Boundary / ClockHead logic input, pin 1 renamed CLK3_H",HOLD
+U90010,HeadBias,BUY,SCW03A-12,DIP plus leads,candidate,31.8,20.3,16.01,10.3351,1,1,0,"ISO 12V / 9–18 V primary, check minimum load, creepage and transients",HOLD
+C90030,HeadBias,BUY,GRM21BR71E105KA99L,small capacitor,estimate,2.3,1.5,1.5,0.0052,1,1,0,1u / Effective capacitance and HF loop at installation required,HOLD
+C90031,HeadBias,BUY,GRM21BR71E105KA99L,small capacitor,estimate,2.3,1.5,1.5,0.0052,1,1,0,1u / Effective capacitance and HF loop at installation required,HOLD
+R90034,HeadBias,RFQ,OPEN,preload or bleed,estimate,8,4,3,0.096,1,1,0,430R 1W / Preload to cover minimum DC load at no demand,HOLD
+U90011,HeadBias,BUY,TPS54302DDCR,small IC,estimate,5,5,2,0.05,1,1,0,5V buck / 5.00 V nominal. EN float uses internal pull-up.,HOLD
+C90032,HeadBias,BUY,GRM31CR71E106KA12L,MLCC,estimate,3.5,2.8,2.8,0.0274,1,1,0,10u / Effective capacitance and HF loop at installation required,HOLD
+C90033,HeadBias,BUY,GRM188R71H104KA93D,small capacitor,estimate,2.3,1.5,1.5,0.0052,1,1,0,100n / Effective capacitance and HF loop at installation required,HOLD
+C90034,HeadBias,BUY,GRM32ER71E226KE15L,MLCC,estimate,3.5,2.8,2.8,0.0274,1,1,0,22u / Effective capacitance and HF loop at installation required,HOLD
+C90035,HeadBias,BUY,GRM32ER71E226KE15L,MLCC,estimate,3.5,2.8,2.8,0.0274,1,1,0,22u / Effective capacitance and HF loop at installation required,HOLD
+L90002,HeadBias,BUY,SRN6045-100M,buck inductor,estimate,7,7,5,0.245,1,1,0,"10uH / Screen peak saturation, EMC and loop response",HOLD
+R90035,HeadBias,RFQ,OPEN,resistor,estimate,2,1,1,0.002,1,1,0,74k0 0.1% / 0603 signal unless explicit rating. Check installed error.,HOLD
+R90036,HeadBias,BUY,RT0603BRD0710KL,resistor,estimate,2,1,1,0.002,1,1,0,10k0 0.1% / 0603 signal unless explicit rating. Check installed error.,HOLD
+U90012,HeadBias,BUY,SCW03A-12,DIP plus leads,candidate,31.8,20.3,16.01,10.3351,1,1,0,"ISO 12V / 9–18 V primary, check minimum load, creepage and transients",HOLD
+C90036,HeadBias,BUY,GRM21BR71E105KA99L,small capacitor,estimate,2.3,1.5,1.5,0.0052,1,1,0,1u / Effective capacitance and HF loop at installation required,HOLD
+C90037,HeadBias,BUY,GRM21BR71E105KA99L,small capacitor,estimate,2.3,1.5,1.5,0.0052,1,1,0,1u / Effective capacitance and HF loop at installation required,HOLD
+R90037,HeadBias,RFQ,OPEN,preload or bleed,estimate,8,4,3,0.096,1,1,0,430R 1W / Preload to cover minimum DC load at no demand,HOLD
+F90007,HeadBias,RFQ,OPEN,protected takeoff and holder,estimate,32,10,12,3.84,1,1,0,"DC fuse / J405 retained monitor only / selectivity, breaking capacity, pulse test and holder unresolved",HOLD
+J405,HeadBias,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Separate from J404 pairs and coil power,HOLD
+F2111,Bank,RFQ,OPEN,protected takeoff and holder,estimate,32,10,12,3.84,1,1,0,"DC fuse / Separate local can. Verify neighboring feed and each fault direction / selectivity, breaking capacity, pulse test and holder unresolved",HOLD
+C2101,Bank,BUY,LLS1K682MELB,can and snap ends,reserved,56.5,31.5,31.5,56.0621,1,1,0,"6800u 80V / Positive pin 1. Screen dimensions, drift and ripple.",HOLD
+R2111,Bank,BUY,RC0603FR-0710ML,resistor,estimate,2,1,1,0.002,1,1,0,10M / Permanent bleed at can. Validate wet leakage and rated voltage.,HOLD
+R2131,Bank,RFQ,OPEN,power resistor,estimate,26,10,10,2.6,1,1,0,1k 5W 1% / Continuous replenishment requires thermal qualification,HOLD
+K2111,Bank,RFQ,RFQ-K2111,relay and mirror,estimate,20,10,12,2.4,1,1,0,NC dump / Independent deenergize-to-bleed path with mirrored auxiliary,HOLD
+TP90011,Bank,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Guarded individual can voltage and physical mirror test,HOLD
+F2112,Bank,RFQ,OPEN,protected takeoff and holder,estimate,32,10,12,3.84,1,1,0,"DC fuse / Separate local can. Verify neighboring feed and each fault direction / selectivity, breaking capacity, pulse test and holder unresolved",HOLD
+C2102,Bank,BUY,LLS1K682MELB,can and snap ends,reserved,56.5,31.5,31.5,56.0621,1,1,0,"6800u 80V / Positive pin 1. Screen dimensions, drift and ripple.",HOLD
+R2112,Bank,BUY,RC0603FR-0710ML,resistor,estimate,2,1,1,0.002,1,1,0,10M / Permanent bleed at can. Validate wet leakage and rated voltage.,HOLD
+R2132,Bank,RFQ,OPEN,power resistor,estimate,26,10,10,2.6,1,1,0,1k 5W 1% / Continuous replenishment requires thermal qualification,HOLD
+K2112,Bank,RFQ,RFQ-K2112,relay and mirror,estimate,20,10,12,2.4,1,1,0,NC dump / Independent deenergize-to-bleed path with mirrored auxiliary,HOLD
+TP90012,Bank,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Guarded individual can voltage and physical mirror test,HOLD
+F2113,Bank,RFQ,OPEN,protected takeoff and holder,estimate,32,10,12,3.84,1,1,0,"DC fuse / Separate local can. Verify neighboring feed and each fault direction / selectivity, breaking capacity, pulse test and holder unresolved",HOLD
+C2103,Bank,BUY,LLS1K682MELB,can and snap ends,reserved,56.5,31.5,31.5,56.0621,1,1,0,"6800u 80V / Positive pin 1. Screen dimensions, drift and ripple.",HOLD
+R2113,Bank,BUY,RC0603FR-0710ML,resistor,estimate,2,1,1,0.002,1,1,0,10M / Permanent bleed at can. Validate wet leakage and rated voltage.,HOLD
+R2133,Bank,RFQ,OPEN,power resistor,estimate,26,10,10,2.6,1,1,0,1k 5W 1% / Continuous replenishment requires thermal qualification,HOLD
+K2113,Bank,RFQ,RFQ-K2113,relay and mirror,estimate,20,10,12,2.4,1,1,0,NC dump / Independent deenergize-to-bleed path with mirrored auxiliary,HOLD
+TP90013,Bank,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Guarded individual can voltage and physical mirror test,HOLD
+F2114,Bank,RFQ,OPEN,protected takeoff and holder,estimate,32,10,12,3.84,1,1,0,"DC fuse / Separate local can. Verify neighboring feed and each fault direction / selectivity, breaking capacity, pulse test and holder unresolved",HOLD
+C2104,Bank,BUY,LLS1K682MELB,can and snap ends,reserved,56.5,31.5,31.5,56.0621,1,1,0,"6800u 80V / Positive pin 1. Screen dimensions, drift and ripple.",HOLD
+R2114,Bank,BUY,RC0603FR-0710ML,resistor,estimate,2,1,1,0.002,1,1,0,10M / Permanent bleed at can. Validate wet leakage and rated voltage.,HOLD
+R2134,Bank,RFQ,OPEN,power resistor,estimate,26,10,10,2.6,1,1,0,1k 5W 1% / Continuous replenishment requires thermal qualification,HOLD
+K2114,Bank,RFQ,RFQ-K2114,relay and mirror,estimate,20,10,12,2.4,1,1,0,NC dump / Independent deenergize-to-bleed path with mirrored auxiliary,HOLD
+TP90014,Bank,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Guarded individual can voltage and physical mirror test,HOLD
+F2115,Bank,RFQ,OPEN,protected takeoff and holder,estimate,32,10,12,3.84,1,1,0,"DC fuse / Separate local can. Verify neighboring feed and each fault direction / selectivity, breaking capacity, pulse test and holder unresolved",HOLD
+C2105,Bank,BUY,LLS1K682MELB,can and snap ends,reserved,56.5,31.5,31.5,56.0621,1,1,0,"6800u 80V / Positive pin 1. Screen dimensions, drift and ripple.",HOLD
+R2115,Bank,BUY,RC0603FR-0710ML,resistor,estimate,2,1,1,0.002,1,1,0,10M / Permanent bleed at can. Validate wet leakage and rated voltage.,HOLD
+R2135,Bank,RFQ,OPEN,power resistor,estimate,26,10,10,2.6,1,1,0,1k 5W 1% / Continuous replenishment requires thermal qualification,HOLD
+K2115,Bank,RFQ,RFQ-K2115,relay and mirror,estimate,20,10,12,2.4,1,1,0,NC dump / Independent deenergize-to-bleed path with mirrored auxiliary,HOLD
+TP90015,Bank,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Guarded individual can voltage and physical mirror test,HOLD
+F2116,Bank,RFQ,OPEN,protected takeoff and holder,estimate,32,10,12,3.84,1,1,0,"DC fuse / Separate local can. Verify neighboring feed and each fault direction / selectivity, breaking capacity, pulse test and holder unresolved",HOLD
+C2106,Bank,BUY,LLS1K682MELB,can and snap ends,reserved,56.5,31.5,31.5,56.0621,1,1,0,"6800u 80V / Positive pin 1. Screen dimensions, drift and ripple.",HOLD
+R2116,Bank,BUY,RC0603FR-0710ML,resistor,estimate,2,1,1,0.002,1,1,0,10M / Permanent bleed at can. Validate wet leakage and rated voltage.,HOLD
+R2136,Bank,RFQ,OPEN,power resistor,estimate,26,10,10,2.6,1,1,0,1k 5W 1% / Continuous replenishment requires thermal qualification,HOLD
+K2116,Bank,RFQ,RFQ-K2116,relay and mirror,estimate,20,10,12,2.4,1,1,0,NC dump / Independent deenergize-to-bleed path with mirrored auxiliary,HOLD
+TP90016,Bank,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Guarded individual can voltage and physical mirror test,HOLD
+R2103,Bank,RFQ,OPEN,"pulse, no heatsink",estimate,50,20,16,16.0,1,1,0,"220R 25W 1% / Nominal 1% installed. HSA25220RJ 5% requires screening, excluded here.",HOLD
+R2104,Bank,BUY,RC0603FR-071ML,resistor,estimate,2,1,1,0.002,1,1,0,"1M / Permanent local bleed, verify voltage rating",HOLD
+K2102,Bank,RFQ,RFQ-K2102,relay and mirror,estimate,20,10,12,2.4,1,1,0,Main NC / Main discharge independent of can branches,HOLD
+U90013,Bank,RFQ,RFQ-U,unresolved function,estimate,15,10,5,0.75,1,1,0,"BANK proof / Monitor mirrors, NC release, direct voltages, lock and thermal. Must prove no missing can.",HOLD
+TP90017,Bank,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Direct residual test before and after rebound interval,HOLD
+F5010,Brake,RFQ,OPEN,protected takeoff and holder,estimate,32,10,12,3.84,1,1,0,"DC fuse / Brake load or sense / selectivity, breaking capacity, pulse test and holder unresolved",HOLD
+F5011,Brake,RFQ,OPEN,protected takeoff and holder,estimate,32,10,12,3.84,1,1,0,"DC fuse / Brake load or sense / selectivity, breaking capacity, pulse test and holder unresolved",HOLD
+R5010,Brake,RFQ,OPEN,resistor,estimate,2,1,1,0.002,1,1,0,90k9 0.1% / I1 pickup network,HOLD
+R5011,Brake,RFQ,OPEN,resistor,estimate,2,1,1,0.002,1,1,0,94k7 0.1% / I1 pickup network,HOLD
+R5012,Brake,BUY,RT0603BRD0710KL,resistor,estimate,2,1,1,0.002,1,1,0,10k 0.1% / I1 pickup network,HOLD
+R5013,Brake,BUY,RC0603FR-072K2L,resistor,estimate,2,1,1,0.002,1,1,0,2k2 / I1 pickup network,HOLD
+U5010,Brake,BUY,LM4040A25IDBZR,small IC,estimate,5,5,2,0.05,1,1,0,2.5V 0.1% / Independent local reference,HOLD
+U5011,Brake,BUY,TLV3201AIDBVR,small IC,estimate,5,5,2,0.05,1,1,0,TLV3201 / 50.725 V nominal pickup / no hysteresis qualification,HOLD
+C5011,Brake,BUY,GRM188R71H104KA93D,small capacitor,estimate,2.3,1.5,1.5,0.0052,1,1,0,100n / Effective capacitance and HF loop at installation required,HOLD
+U5012,Brake,BUY,UCC27511DBVR,precision or power IC,estimate,13,11,3,0.429,1,1,0,UCC27511 / Split gate resistors / undervoltage and startup test required,HOLD
+C5012,Brake,BUY,GRM188R71H104KA93D,small capacitor,estimate,2.3,1.5,1.5,0.0052,1,1,0,100n / Effective capacitance and HF loop at installation required,HOLD
+C5013,Brake,BUY,GRM21BR71E105KA99L,small capacitor,estimate,2.3,1.5,1.5,0.0052,1,1,0,1u / Effective capacitance and HF loop at installation required,HOLD
+R5014,Brake,RFQ,OPEN,resistor,estimate,2,1,1,0.002,1,1,0,4R7 / I1 pickup network,HOLD
+R5015,Brake,BUY,RC0603FR-072R2L,resistor,estimate,2,1,1,0.002,1,1,0,2R2 / I1 pickup network,HOLD
+R5016,Brake,DNP,DNP,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,OPEN / Brake drive link remains absent,HOLD
+R5017,Brake,BUY,RC0603FR-0710KL,resistor,estimate,2,1,1,0.002,1,1,0,10k / I1 pickup network,HOLD
+Q5010,Brake,BUY,IPP023N10N5,power switch tab,estimate,11,5,21,1.155,1,1,0,"100 V NMOS / TO-220 drain tab / check SOA, overshoot and tab isolation",HOLD
+R5020,Brake,RFQ,OPEN,"pulse, no heatsink",estimate,50,20,16,16.0,1,1,0,"3R pulse / Check 0.75 ohm pulse group I2t, response and cooling",HOLD
+R5021,Brake,RFQ,OPEN,"pulse, no heatsink",estimate,50,20,16,16.0,1,1,0,"3R pulse / Check 0.75 ohm pulse group I2t, response and cooling",HOLD
+R5022,Brake,RFQ,OPEN,"pulse, no heatsink",estimate,50,20,16,16.0,1,1,0,"3R pulse / Check 0.75 ohm pulse group I2t, response and cooling",HOLD
+R5023,Brake,RFQ,OPEN,"pulse, no heatsink",estimate,50,20,16,16.0,1,1,0,"3R pulse / Check 0.75 ohm pulse group I2t, response and cooling",HOLD
+TP90018,Brake,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Brake trigger differential acquisition,HOLD
+U90014,Brake,RFQ,RFQ-U,unresolved function,estimate,15,10,5,0.75,1,1,0,"Brake proof / Independent gate, current, resistor continuity and rail checks with two isolated safe outputs",HOLD
+U90015,Loops,BUY,SCW03A-12,DIP plus leads,candidate,31.8,20.3,16.01,10.3351,1,1,0,"ISO 12V / 9–18 V primary, check minimum load, creepage and transients",HOLD
+C90038,Loops,BUY,GRM21BR71E105KA99L,small capacitor,estimate,2.3,1.5,1.5,0.0052,1,1,0,1u / Effective capacitance and HF loop at installation required,HOLD
+C90039,Loops,BUY,GRM21BR71E105KA99L,small capacitor,estimate,2.3,1.5,1.5,0.0052,1,1,0,1u / Effective capacitance and HF loop at installation required,HOLD
+R90038,Loops,RFQ,OPEN,preload or bleed,estimate,8,4,3,0.096,1,1,0,430R 1W / Preload to cover minimum DC load at no demand,HOLD
+U90016,Loops,BUY,TPS54302DDCR,small IC,estimate,5,5,2,0.05,1,1,0,5V buck / 5.00 V nominal. EN float uses internal pull-up.,HOLD
+C90040,Loops,BUY,GRM31CR71E106KA12L,MLCC,estimate,3.5,2.8,2.8,0.0274,1,1,0,10u / Effective capacitance and HF loop at installation required,HOLD
+C90041,Loops,BUY,GRM188R71H104KA93D,small capacitor,estimate,2.3,1.5,1.5,0.0052,1,1,0,100n / Effective capacitance and HF loop at installation required,HOLD
+C90042,Loops,BUY,GRM32ER71E226KE15L,MLCC,estimate,3.5,2.8,2.8,0.0274,1,1,0,22u / Effective capacitance and HF loop at installation required,HOLD
+C90043,Loops,BUY,GRM32ER71E226KE15L,MLCC,estimate,3.5,2.8,2.8,0.0274,1,1,0,22u / Effective capacitance and HF loop at installation required,HOLD
+L90003,Loops,BUY,SRN6045-100M,buck inductor,estimate,7,7,5,0.245,1,1,0,"10uH / Screen peak saturation, EMC and loop response",HOLD
+R90039,Loops,RFQ,OPEN,resistor,estimate,2,1,1,0.002,1,1,0,74k0 0.1% / 0603 signal unless explicit rating. Check installed error.,HOLD
+R90040,Loops,BUY,RT0603BRD0710KL,resistor,estimate,2,1,1,0.002,1,1,0,10k0 0.1% / 0603 signal unless explicit rating. Check installed error.,HOLD
+U5100,Loops,BUY,LT3092IST#PBF,precision or power IC,estimate,13,11,3,0.429,1,1,0,LT3092 / SOT223 tab on OUT. Guard high impedance SET. Verify leakage and stability.,HOLD
+R90041,Loops,BUY,RT0603BRD07200KL,resistor,estimate,2,1,1,0.002,1,1,0,200k 0.1% / 0603 signal unless explicit rating. Check installed error.,HOLD
+R90042,Loops,RFQ,OPEN,resistor,estimate,2,1,1,0.002,1,1,0,1k93 0.1% / 0603 signal unless explicit rating. Check installed error.,HOLD
+R90043,Loops,RFQ,OPEN,resistor,estimate,2,1,1,0.002,1,1,0,7k50 0.1% / 0603 signal unless explicit rating. Check installed error.,HOLD
+K5100,Loops,RFQ,RFQ-K5100,relay and mirror,estimate,20,10,12,2.4,1,1,0,"Test NO / Floating challenge relay. Verify wetting, off leakage and missing operation.",HOLD
+R90044,Loops,BUY,RT0603BRD0782K5L,resistor,estimate,2,1,1,0.002,1,1,0,82k5 0.1% / Parallel burden to keep normal current above 1 mA,HOLD
+R90045,Loops,BUY,RT0603BRD07150KL,resistor,estimate,2,1,1,0.002,1,1,0,150k 0.1% / 0603 signal unless explicit rating. Check installed error.,HOLD
+R90046,Loops,BUY,RT0603BRD07150KL,resistor,estimate,2,1,1,0.002,1,1,0,150k 0.1% / 0603 signal unless explicit rating. Check installed error.,HOLD
+R90047,Loops,BUY,RT0603BRD07100KL,resistor,estimate,2,1,1,0.002,1,1,0,100k 0.1% / 0603 signal unless explicit rating. Check installed error.,HOLD
+R90048,Loops,BUY,RC0603FR-072K2L,resistor,estimate,2,1,1,0.002,1,1,0,2k2 / 0603 signal unless explicit rating. Check installed error.,HOLD
+U90017,Loops,BUY,LM4040A25IDBZR,small IC,estimate,5,5,2,0.05,1,1,0,2V5 / Local precision reference,HOLD
+R90049,Loops,BUY,RT0603BRD07221KL,resistor,estimate,2,1,1,0.002,1,1,0,221k 0.1% / 0603 signal unless explicit rating. Check installed error.,HOLD
+R90050,Loops,BUY,RT0603BRD07100KL,resistor,estimate,2,1,1,0.002,1,1,0,100k 0.1% / 0603 signal unless explicit rating. Check installed error.,HOLD
+R90051,Loops,BUY,RT0603BRD07182KL,resistor,estimate,2,1,1,0.002,1,1,0,182k 0.1% / 0603 signal unless explicit rating. Check installed error.,HOLD
+R90052,Loops,BUY,RT0603BRD07100KL,resistor,estimate,2,1,1,0.002,1,1,0,100k 0.1% / 0603 signal unless explicit rating. Check installed error.,HOLD
+U5101,Loops,BUY,TLV3202AIDGKR,small IC,estimate,5,5,2,0.05,1,1,0,Window / DC code monitor. Test both polarities of each leg.,HOLD
+C90044,Loops,BUY,GRM188R71H104KA93D,small capacitor,estimate,2.3,1.5,1.5,0.0052,1,1,0,100n / Effective capacitance and HF loop at installation required,HOLD
+R90053,Loops,RFQ,OPEN,resistor,estimate,2,1,1,0.002,1,1,0,250k 0.1% / 0603 signal unless explicit rating. Check installed error.,HOLD
+R90054,Loops,BUY,RT0603BRD0710KL,resistor,estimate,2,1,1,0.002,1,1,0,10k 0.1% / 0603 signal unless explicit rating. Check installed error.,HOLD
+R90055,Loops,RFQ,OPEN,resistor,estimate,2,1,1,0.002,1,1,0,320k 0.1% / 0603 signal unless explicit rating. Check installed error.,HOLD
+R90056,Loops,BUY,RT0603BRD0710KL,resistor,estimate,2,1,1,0.002,1,1,0,10k 0.1% / 0603 signal unless explicit rating. Check installed error.,HOLD
+U90018,Loops,BUY,TPS3700DDCR,small IC,estimate,5,5,2,0.05,1,1,0,Window / Open drain pair. External PG evidence separately required.,HOLD
+R90057,Loops,BUY,RC0603FR-0710KL,resistor,estimate,2,1,1,0.002,1,1,0,10k / 0603 signal unless explicit rating. Check installed error.,HOLD
+C90045,Loops,BUY,GRM188R71H104KA93D,small capacitor,estimate,2.3,1.5,1.5,0.0052,1,1,0,100n / Effective capacitance and HF loop at installation required,HOLD
+U90019,Loops,BUY,SN74LVC1G11DBVR,small IC,estimate,5,5,2,0.05,1,1,0,AND3 / positive proofs,HOLD
+C90046,Loops,BUY,GRM188R71H104KA93D,small capacitor,estimate,2.3,1.5,1.5,0.0052,1,1,0,100n / Effective capacitance and HF loop at installation required,HOLD
+R90058,Loops,BUY,RC0603FR-07750RL,resistor,estimate,2,1,1,0.002,1,1,0,750R / 0603 signal unless explicit rating. Check installed error.,HOLD
+U90020,Loops,BUY,LTV-817S,small IC,estimate,5,5,2,0.05,1,1,0,"Photo NPN / Positive telemetry. Measure CTR, turnoff and power-off paths. No fast trip credit.",HOLD
+R90059,Loops,BUY,RC0603FR-0710KL,resistor,estimate,2,1,1,0.002,1,1,0,10k / 0603 signal unless explicit rating. Check installed error.,HOLD
+S90001,Loops,RFQ,RFQ-S,control or contact,estimate,15,15,20,4.5,1,1,0,DOCK pole A / Independent actuated dry pole on head latch #1,HOLD
+S90002,Loops,RFQ,RFQ-S,control or contact,estimate,15,15,20,4.5,1,1,0,DOCK pole B / Separate head latch #2. Prove opening before separation.,HOLD
+TP90019,Loops,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Guarded floating code test. No instrument ground.,HOLD
+U90021,Loops,BUY,SCW03A-12,DIP plus leads,candidate,31.8,20.3,16.01,10.3351,1,1,0,"ISO 12V / 9–18 V primary, check minimum load, creepage and transients",HOLD
+C90047,Loops,BUY,GRM21BR71E105KA99L,small capacitor,estimate,2.3,1.5,1.5,0.0052,1,1,0,1u / Effective capacitance and HF loop at installation required,HOLD
+C90048,Loops,BUY,GRM21BR71E105KA99L,small capacitor,estimate,2.3,1.5,1.5,0.0052,1,1,0,1u / Effective capacitance and HF loop at installation required,HOLD
+R90060,Loops,RFQ,OPEN,preload or bleed,estimate,8,4,3,0.096,1,1,0,430R 1W / Preload to cover minimum DC load at no demand,HOLD
+U90022,Loops,BUY,TPS54302DDCR,small IC,estimate,5,5,2,0.05,1,1,0,5V buck / 5.00 V nominal. EN float uses internal pull-up.,HOLD
+C90049,Loops,BUY,GRM31CR71E106KA12L,MLCC,estimate,3.5,2.8,2.8,0.0274,1,1,0,10u / Effective capacitance and HF loop at installation required,HOLD
+C90050,Loops,BUY,GRM188R71H104KA93D,small capacitor,estimate,2.3,1.5,1.5,0.0052,1,1,0,100n / Effective capacitance and HF loop at installation required,HOLD
+C90051,Loops,BUY,GRM32ER71E226KE15L,MLCC,estimate,3.5,2.8,2.8,0.0274,1,1,0,22u / Effective capacitance and HF loop at installation required,HOLD
+C90052,Loops,BUY,GRM32ER71E226KE15L,MLCC,estimate,3.5,2.8,2.8,0.0274,1,1,0,22u / Effective capacitance and HF loop at installation required,HOLD
+L90004,Loops,BUY,SRN6045-100M,buck inductor,estimate,7,7,5,0.245,1,1,0,"10uH / Screen peak saturation, EMC and loop response",HOLD
+R90061,Loops,RFQ,OPEN,resistor,estimate,2,1,1,0.002,1,1,0,74k0 0.1% / 0603 signal unless explicit rating. Check installed error.,HOLD
+R90062,Loops,BUY,RT0603BRD0710KL,resistor,estimate,2,1,1,0.002,1,1,0,10k0 0.1% / 0603 signal unless explicit rating. Check installed error.,HOLD
+U5120,Loops,BUY,LT3092IST#PBF,precision or power IC,estimate,13,11,3,0.429,1,1,0,LT3092 / SOT223 tab on OUT. Guard high impedance SET. Verify leakage and stability.,HOLD
+R90063,Loops,BUY,RT0603BRD07200KL,resistor,estimate,2,1,1,0.002,1,1,0,200k 0.1% / 0603 signal unless explicit rating. Check installed error.,HOLD
+R90064,Loops,BUY,RT0603BRD071KL,resistor,estimate,2,1,1,0.002,1,1,0,1k00 0.1% / 0603 signal unless explicit rating. Check installed error.,HOLD
+R90065,Loops,RFQ,OPEN,resistor,estimate,2,1,1,0.002,1,1,0,4k02 0.1% / 0603 signal unless explicit rating. Check installed error.,HOLD
+K5120,Loops,RFQ,RFQ-K5120,relay and mirror,estimate,20,10,12,2.4,1,1,0,"Test NO / Floating challenge relay. Verify wetting, off leakage and missing operation.",HOLD
+R90066,Loops,BUY,RT0603BRD07150KL,resistor,estimate,2,1,1,0.002,1,1,0,150k 0.1% / 0603 signal unless explicit rating. Check installed error.,HOLD
+R90067,Loops,BUY,RT0603BRD07150KL,resistor,estimate,2,1,1,0.002,1,1,0,150k 0.1% / 0603 signal unless explicit rating. Check installed error.,HOLD
+R90068,Loops,BUY,RT0603BRD07100KL,resistor,estimate,2,1,1,0.002,1,1,0,100k 0.1% / 0603 signal unless explicit rating. Check installed error.,HOLD
+R90069,Loops,BUY,RC0603FR-072K2L,resistor,estimate,2,1,1,0.002,1,1,0,2k2 / 0603 signal unless explicit rating. Check installed error.,HOLD
+U90023,Loops,BUY,LM4040A25IDBZR,small IC,estimate,5,5,2,0.05,1,1,0,2V5 / Local precision reference,HOLD
+R90070,Loops,BUY,RT0603BRD07143KL,resistor,estimate,2,1,1,0.002,1,1,0,143k 0.1% / 0603 signal unless explicit rating. Check installed error.,HOLD
+R90071,Loops,BUY,RT0603BRD07100KL,resistor,estimate,2,1,1,0.002,1,1,0,100k 0.1% / 0603 signal unless explicit rating. Check installed error.,HOLD
+R90072,Loops,BUY,RT0603BRD07113KL,resistor,estimate,2,1,1,0.002,1,1,0,113k 0.1% / 0603 signal unless explicit rating. Check installed error.,HOLD
+R90073,Loops,BUY,RT0603BRD07100KL,resistor,estimate,2,1,1,0.002,1,1,0,100k 0.1% / 0603 signal unless explicit rating. Check installed error.,HOLD
+U5121,Loops,BUY,TLV3202AIDGKR,small IC,estimate,5,5,2,0.05,1,1,0,Window / DC code monitor. Test both polarities of each leg.,HOLD
+C90053,Loops,BUY,GRM188R71H104KA93D,small capacitor,estimate,2.3,1.5,1.5,0.0052,1,1,0,100n / Effective capacitance and HF loop at installation required,HOLD
+R90074,Loops,RFQ,OPEN,resistor,estimate,2,1,1,0.002,1,1,0,250k 0.1% / 0603 signal unless explicit rating. Check installed error.,HOLD
+R90075,Loops,BUY,RT0603BRD0710KL,resistor,estimate,2,1,1,0.002,1,1,0,10k 0.1% / 0603 signal unless explicit rating. Check installed error.,HOLD
+R90076,Loops,RFQ,OPEN,resistor,estimate,2,1,1,0.002,1,1,0,320k 0.1% / 0603 signal unless explicit rating. Check installed error.,HOLD
+R90077,Loops,BUY,RT0603BRD0710KL,resistor,estimate,2,1,1,0.002,1,1,0,10k 0.1% / 0603 signal unless explicit rating. Check installed error.,HOLD
+U90024,Loops,BUY,TPS3700DDCR,small IC,estimate,5,5,2,0.05,1,1,0,Window / Open drain pair. External PG evidence separately required.,HOLD
+R90078,Loops,BUY,RC0603FR-0710KL,resistor,estimate,2,1,1,0.002,1,1,0,10k / 0603 signal unless explicit rating. Check installed error.,HOLD
+C90054,Loops,BUY,GRM188R71H104KA93D,small capacitor,estimate,2.3,1.5,1.5,0.0052,1,1,0,100n / Effective capacitance and HF loop at installation required,HOLD
+U90025,Loops,BUY,SN74LVC1G11DBVR,small IC,estimate,5,5,2,0.05,1,1,0,AND3 / positive proofs,HOLD
+C90055,Loops,BUY,GRM188R71H104KA93D,small capacitor,estimate,2.3,1.5,1.5,0.0052,1,1,0,100n / Effective capacitance and HF loop at installation required,HOLD
+R90079,Loops,BUY,RC0603FR-07750RL,resistor,estimate,2,1,1,0.002,1,1,0,750R / 0603 signal unless explicit rating. Check installed error.,HOLD
+U90026,Loops,BUY,LTV-817S,small IC,estimate,5,5,2,0.05,1,1,0,"Photo NPN / Positive telemetry. Measure CTR, turnoff and power-off paths. No fast trip credit.",HOLD
+R90080,Loops,BUY,RC0603FR-0710KL,resistor,estimate,2,1,1,0.002,1,1,0,10k / 0603 signal unless explicit rating. Check installed error.,HOLD
+S90003,Loops,RFQ,RFQ-S,control or contact,estimate,15,15,20,4.5,1,1,0,HEALTH pole A / Independent actuated dry pole on head latch #1,HOLD
+S90004,Loops,RFQ,RFQ-S,control or contact,estimate,15,15,20,4.5,1,1,0,HEALTH pole B / Separate head latch #2. Prove opening before separation.,HOLD
+TP90020,Loops,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Guarded floating code test. No instrument ground.,HOLD
+J2208,Panel,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Supervisor R0,HOLD
+J2601,Panel,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Supervisor R0,HOLD
+J3101,Panel,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Supervisor R0,HOLD
+J3102,Panel,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Supervisor R0,HOLD
+J3111,Panel,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Supervisor R0,HOLD
+J3112,Panel,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Supervisor R0,HOLD
+J2401,Panel,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Supervisor R0,HOLD
+DS90001,Panel,RFQ,RFQ-DS,display,estimate,38,30,10,11.4,1,1,0,"OLED / 3V3 I2C lid display, current and lens fit open",HOLD
+D90005,Panel,RFQ,OPEN,indicator or diode,estimate,4,3,2,0.024,1,1,0,"Indicator / Check fitted board resistors, luminosity and polarity",HOLD
+D90006,Panel,RFQ,OPEN,indicator or diode,estimate,4,3,2,0.024,1,1,0,"Indicator / Check fitted board resistors, luminosity and polarity",HOLD
+D90007,Panel,RFQ,OPEN,indicator or diode,estimate,4,3,2,0.024,1,1,0,"Indicator / Check fitted board resistors, luminosity and polarity",HOLD
+S90005,Panel,BUY,B3F-1000,control or contact,estimate,15,15,20,4.5,1,1,0,NO button / Dry UI function only,HOLD
+S90006,Panel,BUY,B3F-1000,control or contact,estimate,15,15,20,4.5,1,1,0,NO button / Dry UI function only,HOLD
+S2602,Panel,RFQ,RFQ-S2602,control or contact,estimate,15,15,20,4.5,1,1,0,NO manual / Two different manual controls with release and anti-tiedown supervision,HOLD
+S2603,Panel,RFQ,RFQ-S2603,control or contact,estimate,15,15,20,4.5,1,1,0,NO manual / Two different manual controls with release and anti-tiedown supervision,HOLD
+S2601,Panel,BUY,XA1E-BV3U02R,control or contact,estimate,15,15,20,4.5,1,1,0,"Stop 2 NC / Positive-opening dual stop. Verify dry circuit wetting, travel and pull-up conditions.",HOLD
+S90007,Panel,RFQ,RFQ-S,control or contact,estimate,15,15,20,4.5,1,1,0,Dry proof / Positive closure only for proved HOT_OK,HOLD
+S90008,Panel,RFQ,RFQ-S,control or contact,estimate,15,15,20,4.5,1,1,0,Dry proof / Positive closure only for proved LOCK_OK,HOLD
+S90009,Panel,RFQ,RFQ-S,control or contact,estimate,15,15,20,4.5,1,1,0,Dry proof / Positive closure only for proved KEY_OK,HOLD
+S90010,Panel,RFQ,RFQ-S,control or contact,estimate,15,15,20,4.5,1,1,0,Dry proof / Positive closure only for proved SEAT_OK,HOLD
+S90011,Panel,RFQ,RFQ-S,control or contact,estimate,15,15,20,4.5,1,0,0,Dry proof / Positive closure only for proved BLANK_A,HOLD
+S90012,Panel,RFQ,RFQ-S,control or contact,estimate,15,15,20,4.5,1,0,0,Dry proof / Positive closure only for proved BLANK_B,HOLD
+U90027,Panel,RFQ,RFQ-U,unresolved function,estimate,15,10,5,0.75,1,1,0,Profile interlock / Require 2 distinct blank proofs plus exact measured compact ID. Expansion uses different hardware population and pod evidence.,HOLD
+U90028,Panel,RFQ,RFQ-U,unresolved function,estimate,15,10,5,0.75,1,1,0,"Test sequencer / External independent clock, lane tests, return pulse-width and contact count. Fail both witnesses on stale proof.",HOLD
+U90029,Guardian,RFQ,RFQ-U,independent proof block,estimate,26,20,7,3.64,1,1,0,"Lane A / RFQ independent timed pole, transfer and line guardian. Each XFER and READY must use separate energize-to-prove measurements and loss detection.",HOLD
+U90030,Guardian,BUY,SN74LVC1G11DBVR,small IC,estimate,5,5,2,0.05,1,1,0,AND3 / positive proofs,HOLD
+C90056,Guardian,BUY,GRM188R71H104KA93D,small capacitor,estimate,2.3,1.5,1.5,0.0052,1,1,0,100n / Effective capacitance and HF loop at installation required,HOLD
+U90031,Guardian,BUY,SN74LVC1G11DBVR,small IC,estimate,5,5,2,0.05,1,1,0,AND3 / positive proofs,HOLD
+C90057,Guardian,BUY,GRM188R71H104KA93D,small capacitor,estimate,2.3,1.5,1.5,0.0052,1,1,0,100n / Effective capacitance and HF loop at installation required,HOLD
+R90081,Guardian,BUY,RC0603FR-0710KL,resistor,estimate,2,1,1,0.002,1,1,0,10k / 0603 signal unless explicit rating. Check installed error.,HOLD
+R90082,Guardian,BUY,RC0603FR-0710KL,resistor,estimate,2,1,1,0.002,1,1,0,10k / 0603 signal unless explicit rating. Check installed error.,HOLD
+R90083,Guardian,BUY,RC0603FR-0710KL,resistor,estimate,2,1,1,0.002,1,1,0,10k / 0603 signal unless explicit rating. Check installed error.,HOLD
+R90084,Guardian,BUY,RC0603FR-0710KL,resistor,estimate,2,1,1,0.002,1,1,0,10k / 0603 signal unless explicit rating. Check installed error.,HOLD
+U90032,Guardian,BUY,SN74LVC1G04DBVR,small IC,estimate,5,5,2,0.05,1,1,0,Invert / 5 V tolerant. Trip output falls on high fault.,HOLD
+C90058,Guardian,BUY,GRM188R71H104KA93D,small capacitor,estimate,2.3,1.5,1.5,0.0052,1,1,0,100n / Effective capacitance and HF loop at installation required,HOLD
+U90033,Guardian,BUY,SN74LVC1G74DCUR,small IC,estimate,5,5,2,0.05,1,1,0,"History / PRE dominates until pickup falls, valid clock captures zero. Inverted Q is new cycle.",HOLD
+C90059,Guardian,BUY,GRM188R71H104KA93D,small capacitor,estimate,2.3,1.5,1.5,0.0052,1,1,0,100n / Effective capacitance and HF loop at installation required,HOLD
+U90034,Guardian,BUY,SN74LVC1G32DBVR,small IC,estimate,5,5,2,0.05,1,1,0,OR / After first pickup readiness is mandatory. No automatic re-arm.,HOLD
+C90060,Guardian,BUY,GRM188R71H104KA93D,small capacitor,estimate,2.3,1.5,1.5,0.0052,1,1,0,100n / Effective capacitance and HF loop at installation required,HOLD
+U90035,Guardian,BUY,SN74LVC1G11DBVR,small IC,estimate,5,5,2,0.05,1,1,0,AND3 / positive proofs,HOLD
+C90061,Guardian,BUY,GRM188R71H104KA93D,small capacitor,estimate,2.3,1.5,1.5,0.0052,1,1,0,100n / Effective capacitance and HF loop at installation required,HOLD
+U90036,Guardian,RFQ,RFQ-U,unresolved function,estimate,15,10,5,0.75,1,1,0,"Release A / Separate cold service release and anti-tiedown timing. Cold pulse only after open, dead, prior releases. Refuse simultaneous edges.",HOLD
+U90037,Guardian,BUY,SN74LVC1G74DCUR,small IC,estimate,5,5,2,0.05,1,1,0,DFF / Dominant clear. No asynchronous preset. Clock rising only.,HOLD
+C90062,Guardian,BUY,GRM188R71H104KA93D,small capacitor,estimate,2.3,1.5,1.5,0.0052,1,1,0,100n / Effective capacitance and HF loop at installation required,HOLD
+U90038,Guardian,BUY,SN74LVC1G74DCUR,small IC,estimate,5,5,2,0.05,1,1,0,DFF / Dominant clear. No asynchronous preset. Clock rising only.,HOLD
+C90063,Guardian,BUY,GRM188R71H104KA93D,small capacitor,estimate,2.3,1.5,1.5,0.0052,1,1,0,100n / Effective capacitance and HF loop at installation required,HOLD
+U90039,Guardian,BUY,SN74LVC1G74DCUR,small IC,estimate,5,5,2,0.05,1,1,0,DFF / Dominant clear. No asynchronous preset. Clock rising only.,HOLD
+C90064,Guardian,BUY,GRM188R71H104KA93D,small capacitor,estimate,2.3,1.5,1.5,0.0052,1,1,0,100n / Effective capacitance and HF loop at installation required,HOLD
+U90040,Guardian,BUY,SN74LVC1G11DBVR,small IC,estimate,5,5,2,0.05,1,1,0,AND3 / positive proofs,HOLD
+C90065,Guardian,BUY,GRM188R71H104KA93D,small capacitor,estimate,2.3,1.5,1.5,0.0052,1,1,0,100n / Effective capacitance and HF loop at installation required,HOLD
+U90041,Guardian,BUY,SN74LVC1G11DBVR,small IC,estimate,5,5,2,0.05,1,1,0,AND3 / positive proofs,HOLD
+C90066,Guardian,BUY,GRM188R71H104KA93D,small capacitor,estimate,2.3,1.5,1.5,0.0052,1,1,0,100n / Effective capacitance and HF loop at installation required,HOLD
+S90013,Guardian,RFQ,RFQ-S,control or contact,estimate,15,15,20,4.5,1,1,0,Consent A / Separate post-transfer manual consent edge. No automatic restart.,HOLD
+R90085,Guardian,BUY,RC0603FR-0710KL,resistor,estimate,2,1,1,0.002,1,1,0,10k / 0603 signal unless explicit rating. Check installed error.,HOLD
+R90086,Guardian,DNP,DNP,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,OPEN / No DC actuation,HOLD
+R90087,Guardian,DNP,DNP,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,OPEN / No AC actuation,HOLD
+R90088,Guardian,BUY,RC0603FR-0710KL,resistor,estimate,2,1,1,0.002,1,1,0,10k / 0603 signal unless explicit rating. Check installed error.,HOLD
+R90089,Guardian,BUY,RC0603FR-0710KL,resistor,estimate,2,1,1,0.002,1,1,0,10k / 0603 signal unless explicit rating. Check installed error.,HOLD
+U90042,Guardian,BUY,SCW03A-12,DIP plus leads,candidate,31.8,20.3,16.01,10.3351,1,1,0,"ISO 12V / 9–18 V primary, check minimum load, creepage and transients",HOLD
+C90067,Guardian,BUY,GRM21BR71E105KA99L,small capacitor,estimate,2.3,1.5,1.5,0.0052,1,1,0,1u / Effective capacitance and HF loop at installation required,HOLD
+C90068,Guardian,BUY,GRM21BR71E105KA99L,small capacitor,estimate,2.3,1.5,1.5,0.0052,1,1,0,1u / Effective capacitance and HF loop at installation required,HOLD
+R90090,Guardian,RFQ,OPEN,preload or bleed,estimate,8,4,3,0.096,1,1,0,430R 1W / Preload to cover minimum DC load at no demand,HOLD
+U90043,Guardian,BUY,TPS54302DDCR,small IC,estimate,5,5,2,0.05,1,1,0,5V buck / 5.00 V nominal. EN float uses internal pull-up.,HOLD
+C90069,Guardian,BUY,GRM31CR71E106KA12L,MLCC,estimate,3.5,2.8,2.8,0.0274,1,1,0,10u / Effective capacitance and HF loop at installation required,HOLD
+C90070,Guardian,BUY,GRM188R71H104KA93D,small capacitor,estimate,2.3,1.5,1.5,0.0052,1,1,0,100n / Effective capacitance and HF loop at installation required,HOLD
+C90071,Guardian,BUY,GRM32ER71E226KE15L,MLCC,estimate,3.5,2.8,2.8,0.0274,1,1,0,22u / Effective capacitance and HF loop at installation required,HOLD
+C90072,Guardian,BUY,GRM32ER71E226KE15L,MLCC,estimate,3.5,2.8,2.8,0.0274,1,1,0,22u / Effective capacitance and HF loop at installation required,HOLD
+L90005,Guardian,BUY,SRN6045-100M,buck inductor,estimate,7,7,5,0.245,1,1,0,"10uH / Screen peak saturation, EMC and loop response",HOLD
+R90091,Guardian,RFQ,OPEN,resistor,estimate,2,1,1,0.002,1,1,0,74k0 0.1% / 0603 signal unless explicit rating. Check installed error.,HOLD
+R90092,Guardian,BUY,RT0603BRD0710KL,resistor,estimate,2,1,1,0.002,1,1,0,10k0 0.1% / 0603 signal unless explicit rating. Check installed error.,HOLD
+U90044,Guardian,BUY,ISO7710FDR,precision or power IC,estimate,13,11,3,0.429,1,1,0,Isolated cut / F grade fails low when primary unavailable. Independent current feedback required.,HOLD
+R90093,Guardian,BUY,RC0603FR-0710KL,resistor,estimate,2,1,1,0.002,1,1,0,10k / 0603 signal unless explicit rating. Check installed error.,HOLD
+C90073,Guardian,BUY,GRM188R71H104KA93D,small capacitor,estimate,2.3,1.5,1.5,0.0052,1,1,0,100n / Effective capacitance and HF loop at installation required,HOLD
+C90074,Guardian,BUY,GRM188R71H104KA93D,small capacitor,estimate,2.3,1.5,1.5,0.0052,1,1,0,100n / Effective capacitance and HF loop at installation required,HOLD
+R90094,Guardian,BUY,RC0603FR-07470RL,resistor,estimate,2,1,1,0.002,1,1,0,470R / 0603 signal unless explicit rating. Check installed error.,HOLD
+U90045,Guardian,BUY,LTV-817S,small IC,estimate,5,5,2,0.05,1,1,0,"AC request / Secondary monitored excitation required, no interruption time credit.",HOLD
+U90046,Guardian,RFQ,RFQ-U,independent proof block,estimate,26,20,7,3.64,1,1,0,"Monitor A / Latch independent discrepancy to FIELD. Include dual-pole open, weld, DC line and fast path current measurements.",HOLD
+U90047,Guardian,RFQ,RFQ-U,independent proof block,estimate,26,20,7,3.64,1,1,0,"Lane B / RFQ independent timed pole, transfer and line guardian. Each XFER and READY must use separate energize-to-prove measurements and loss detection.",HOLD
+U90048,Guardian,BUY,SN74LVC1G11DBVR,small IC,estimate,5,5,2,0.05,1,1,0,AND3 / positive proofs,HOLD
+C90075,Guardian,BUY,GRM188R71H104KA93D,small capacitor,estimate,2.3,1.5,1.5,0.0052,1,1,0,100n / Effective capacitance and HF loop at installation required,HOLD
+U90049,Guardian,BUY,SN74LVC1G11DBVR,small IC,estimate,5,5,2,0.05,1,1,0,AND3 / positive proofs,HOLD
+C90076,Guardian,BUY,GRM188R71H104KA93D,small capacitor,estimate,2.3,1.5,1.5,0.0052,1,1,0,100n / Effective capacitance and HF loop at installation required,HOLD
+R90095,Guardian,BUY,RC0603FR-0710KL,resistor,estimate,2,1,1,0.002,1,1,0,10k / 0603 signal unless explicit rating. Check installed error.,HOLD
+R90096,Guardian,BUY,RC0603FR-0710KL,resistor,estimate,2,1,1,0.002,1,1,0,10k / 0603 signal unless explicit rating. Check installed error.,HOLD
+R90097,Guardian,BUY,RC0603FR-0710KL,resistor,estimate,2,1,1,0.002,1,1,0,10k / 0603 signal unless explicit rating. Check installed error.,HOLD
+R90098,Guardian,BUY,RC0603FR-0710KL,resistor,estimate,2,1,1,0.002,1,1,0,10k / 0603 signal unless explicit rating. Check installed error.,HOLD
+U90050,Guardian,BUY,SN74LVC1G04DBVR,small IC,estimate,5,5,2,0.05,1,1,0,Invert / 5 V tolerant. Trip output falls on high fault.,HOLD
+C90077,Guardian,BUY,GRM188R71H104KA93D,small capacitor,estimate,2.3,1.5,1.5,0.0052,1,1,0,100n / Effective capacitance and HF loop at installation required,HOLD
+U90051,Guardian,BUY,SN74LVC1G74DCUR,small IC,estimate,5,5,2,0.05,1,1,0,"History / PRE dominates until pickup falls, valid clock captures zero. Inverted Q is new cycle.",HOLD
+C90078,Guardian,BUY,GRM188R71H104KA93D,small capacitor,estimate,2.3,1.5,1.5,0.0052,1,1,0,100n / Effective capacitance and HF loop at installation required,HOLD
+U90052,Guardian,BUY,SN74LVC1G32DBVR,small IC,estimate,5,5,2,0.05,1,1,0,OR / After first pickup readiness is mandatory. No automatic re-arm.,HOLD
+C90079,Guardian,BUY,GRM188R71H104KA93D,small capacitor,estimate,2.3,1.5,1.5,0.0052,1,1,0,100n / Effective capacitance and HF loop at installation required,HOLD
+U90053,Guardian,BUY,SN74LVC1G11DBVR,small IC,estimate,5,5,2,0.05,1,1,0,AND3 / positive proofs,HOLD
+C90080,Guardian,BUY,GRM188R71H104KA93D,small capacitor,estimate,2.3,1.5,1.5,0.0052,1,1,0,100n / Effective capacitance and HF loop at installation required,HOLD
+U90054,Guardian,RFQ,RFQ-U,unresolved function,estimate,15,10,5,0.75,1,1,0,"Release B / Separate cold service release and anti-tiedown timing. Cold pulse only after open, dead, prior releases. Refuse simultaneous edges.",HOLD
+U90055,Guardian,BUY,SN74LVC1G74DCUR,small IC,estimate,5,5,2,0.05,1,1,0,DFF / Dominant clear. No asynchronous preset. Clock rising only.,HOLD
+C90081,Guardian,BUY,GRM188R71H104KA93D,small capacitor,estimate,2.3,1.5,1.5,0.0052,1,1,0,100n / Effective capacitance and HF loop at installation required,HOLD
+U90056,Guardian,BUY,SN74LVC1G74DCUR,small IC,estimate,5,5,2,0.05,1,1,0,DFF / Dominant clear. No asynchronous preset. Clock rising only.,HOLD
+C90082,Guardian,BUY,GRM188R71H104KA93D,small capacitor,estimate,2.3,1.5,1.5,0.0052,1,1,0,100n / Effective capacitance and HF loop at installation required,HOLD
+U90057,Guardian,BUY,SN74LVC1G74DCUR,small IC,estimate,5,5,2,0.05,1,1,0,DFF / Dominant clear. No asynchronous preset. Clock rising only.,HOLD
+C90083,Guardian,BUY,GRM188R71H104KA93D,small capacitor,estimate,2.3,1.5,1.5,0.0052,1,1,0,100n / Effective capacitance and HF loop at installation required,HOLD
+U90058,Guardian,BUY,SN74LVC1G11DBVR,small IC,estimate,5,5,2,0.05,1,1,0,AND3 / positive proofs,HOLD
+C90084,Guardian,BUY,GRM188R71H104KA93D,small capacitor,estimate,2.3,1.5,1.5,0.0052,1,1,0,100n / Effective capacitance and HF loop at installation required,HOLD
+U90059,Guardian,BUY,SN74LVC1G11DBVR,small IC,estimate,5,5,2,0.05,1,1,0,AND3 / positive proofs,HOLD
+C90085,Guardian,BUY,GRM188R71H104KA93D,small capacitor,estimate,2.3,1.5,1.5,0.0052,1,1,0,100n / Effective capacitance and HF loop at installation required,HOLD
+S90014,Guardian,RFQ,RFQ-S,control or contact,estimate,15,15,20,4.5,1,1,0,Consent B / Separate post-transfer manual consent edge. No automatic restart.,HOLD
+R90099,Guardian,BUY,RC0603FR-0710KL,resistor,estimate,2,1,1,0.002,1,1,0,10k / 0603 signal unless explicit rating. Check installed error.,HOLD
+R90100,Guardian,DNP,DNP,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,OPEN / No DC actuation,HOLD
+R90101,Guardian,DNP,DNP,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,OPEN / No AC actuation,HOLD
+R90102,Guardian,BUY,RC0603FR-0710KL,resistor,estimate,2,1,1,0.002,1,1,0,10k / 0603 signal unless explicit rating. Check installed error.,HOLD
+R90103,Guardian,BUY,RC0603FR-0710KL,resistor,estimate,2,1,1,0.002,1,1,0,10k / 0603 signal unless explicit rating. Check installed error.,HOLD
+U90060,Guardian,BUY,SCW03A-12,DIP plus leads,candidate,31.8,20.3,16.01,10.3351,1,1,0,"ISO 12V / 9–18 V primary, check minimum load, creepage and transients",HOLD
+C90086,Guardian,BUY,GRM21BR71E105KA99L,small capacitor,estimate,2.3,1.5,1.5,0.0052,1,1,0,1u / Effective capacitance and HF loop at installation required,HOLD
+C90087,Guardian,BUY,GRM21BR71E105KA99L,small capacitor,estimate,2.3,1.5,1.5,0.0052,1,1,0,1u / Effective capacitance and HF loop at installation required,HOLD
+R90104,Guardian,RFQ,OPEN,preload or bleed,estimate,8,4,3,0.096,1,1,0,430R 1W / Preload to cover minimum DC load at no demand,HOLD
+U90061,Guardian,BUY,TPS54302DDCR,small IC,estimate,5,5,2,0.05,1,1,0,5V buck / 5.00 V nominal. EN float uses internal pull-up.,HOLD
+C90088,Guardian,BUY,GRM31CR71E106KA12L,MLCC,estimate,3.5,2.8,2.8,0.0274,1,1,0,10u / Effective capacitance and HF loop at installation required,HOLD
+C90089,Guardian,BUY,GRM188R71H104KA93D,small capacitor,estimate,2.3,1.5,1.5,0.0052,1,1,0,100n / Effective capacitance and HF loop at installation required,HOLD
+C90090,Guardian,BUY,GRM32ER71E226KE15L,MLCC,estimate,3.5,2.8,2.8,0.0274,1,1,0,22u / Effective capacitance and HF loop at installation required,HOLD
+C90091,Guardian,BUY,GRM32ER71E226KE15L,MLCC,estimate,3.5,2.8,2.8,0.0274,1,1,0,22u / Effective capacitance and HF loop at installation required,HOLD
+L90006,Guardian,BUY,SRN6045-100M,buck inductor,estimate,7,7,5,0.245,1,1,0,"10uH / Screen peak saturation, EMC and loop response",HOLD
+R90105,Guardian,RFQ,OPEN,resistor,estimate,2,1,1,0.002,1,1,0,74k0 0.1% / 0603 signal unless explicit rating. Check installed error.,HOLD
+R90106,Guardian,BUY,RT0603BRD0710KL,resistor,estimate,2,1,1,0.002,1,1,0,10k0 0.1% / 0603 signal unless explicit rating. Check installed error.,HOLD
+U90062,Guardian,BUY,ISO7710FDR,precision or power IC,estimate,13,11,3,0.429,1,1,0,Isolated cut / F grade fails low when primary unavailable. Independent current feedback required.,HOLD
+R90107,Guardian,BUY,RC0603FR-0710KL,resistor,estimate,2,1,1,0.002,1,1,0,10k / 0603 signal unless explicit rating. Check installed error.,HOLD
+C90092,Guardian,BUY,GRM188R71H104KA93D,small capacitor,estimate,2.3,1.5,1.5,0.0052,1,1,0,100n / Effective capacitance and HF loop at installation required,HOLD
+C90093,Guardian,BUY,GRM188R71H104KA93D,small capacitor,estimate,2.3,1.5,1.5,0.0052,1,1,0,100n / Effective capacitance and HF loop at installation required,HOLD
+R90108,Guardian,BUY,RC0603FR-07470RL,resistor,estimate,2,1,1,0.002,1,1,0,470R / 0603 signal unless explicit rating. Check installed error.,HOLD
+U90063,Guardian,BUY,LTV-817S,small IC,estimate,5,5,2,0.05,1,1,0,"AC request / Secondary monitored excitation required, no interruption time credit.",HOLD
+U90064,Guardian,RFQ,RFQ-U,independent proof block,estimate,26,20,7,3.64,1,1,0,"Monitor B / Latch independent discrepancy to FIELD. Include dual-pole open, weld, DC line and fast path current measurements.",HOLD
+U90065,Guardian,RFQ,RFQ-U,unresolved function,estimate,15,10,5,0.75,1,1,0,"S04 drive / DC precharge residual and timer, two isolated commands, NO coil drivers and mirror feedback. No shared coil bypass.",HOLD
+U90066,Guardian,RFQ,RFQ-U,unresolved function,estimate,15,10,5,0.75,1,1,0,Dump monitor / Independent bank dump supervision. Retained hold must not feed release coils.,HOLD
+INV90001,Inverter,BUY,NTS-450-148US,compact appliance,external,210,130,55,1501.5,1,0,0,NTS-450-148US / Factory US outlet captive inside dry protected bay.,HOLD
+INV90002,Inverter,BUY,NTS-1700-148US,expansion appliance,external,400,184,70,5152.0,0,1,0,NTS-1700-148US / Factory US outlet captive inside dry protected bay.,HOLD
+J402,Inverter,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Local operational inhibit at inverter,HOLD
+J403,Inverter,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Expansion only. Compact has no assumed serial interface.,HOLD
+U90067,Inverter,DNP,DNP,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,RS232 option / Unqualified isolated expansion only,HOLD
+J90001,Inverter,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Open local protective earth and case bonding connection,HOLD
+K90001,Inverter,RFQ,RFQ-K,relay and mirror,estimate,20,10,12,2.4,1,1,0,RC short NC / Remote contact at inverter. Severed leads can request run.,HOLD
+J404,Inverter,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / 12 separate isolated signal and return pairs,HOLD
+U90068,Inverter,RFQ,RFQ-U,hazardous isolation block,estimate,40,30,16,19.2,1,1,0,Head codec / 10 independently isolated pairs including dual IDs and echo. Do not common the pair returns.,HOLD
+U90069,Inverter,RFQ,RFQ-U,hazardous isolation block,estimate,40,30,16,19.2,1,1,0,"AC monitor / Independent W, VA, crest, frequency and line monitors, local reset and hardware trip. Coil energy segregated from retained monitor supply.",HOLD
+U90070,Inverter,RFQ,RFQ-U,hazardous isolation block,estimate,40,30,16,19.2,1,1,0,"Current limit / Trip line and load independently, verify no backfeed or shock exposure",HOLD
+K90002,Inverter,BUY,G7SA-3A1B DC12,relay allowance,estimate,42,14,25,14.7,1,0,0,"G7SA-3A1B DC12 / Functional pole view. Verify force-guided contact assignment, AC-1 duty, shock, continuous coil and release timing.",HOLD
+K90003,Inverter,BUY,LC1D18JD,contactor allowance,estimate,45,86,100,387.0,0,1,0,"LC1D18JD / Functional pole view. Verify force-guided contact assignment, AC-1 duty, shock, continuous coil and release timing.",HOLD
+K90004,Inverter,BUY,G7SA-3A1B DC12,relay allowance,estimate,42,14,25,14.7,1,0,0,"G7SA-3A1B DC12 / Functional pole view. Verify force-guided contact assignment, AC-1 duty, shock, continuous coil and release timing.",HOLD
+K90005,Inverter,BUY,LC1D18JD,contactor allowance,estimate,45,86,100,387.0,0,1,0,"LC1D18JD / Functional pole view. Verify force-guided contact assignment, AC-1 duty, shock, continuous coil and release timing.",HOLD
+U90071,Inverter,RFQ,RFQ-U,hazardous isolation block,estimate,40,30,16,19.2,1,1,0,Coil supply / Local isolated switched coil power and independent safety cutouts. J405 is not a coil source.,HOLD
+J90002,Inverter,RFQ,RFQ-J,outlet,estimate,40,40,30,48.0,1,1,0,Guarded outlet / Single dry 120 V outlet. No earth switching. Local shock protection and bonding open.,HOLD
+U90072,Inverter,RFQ,RFQ-U,unresolved function,estimate,15,10,5,0.75,1,1,0,"FG bond / Site-specific dedicated protective bond. No P2, P4, signal or shield tie.",HOLD
+U90073,Meter,BUY,TPS54302DDCR,small IC,estimate,5,5,2,0.05,1,1,0,5V buck / 5.00 V nominal. EN float uses internal pull-up.,HOLD
+C90094,Meter,BUY,GRM31CR71E106KA12L,MLCC,estimate,3.5,2.8,2.8,0.0274,1,1,0,10u / Effective capacitance and HF loop at installation required,HOLD
+C90095,Meter,BUY,GRM188R71H104KA93D,small capacitor,estimate,2.3,1.5,1.5,0.0052,1,1,0,100n / Effective capacitance and HF loop at installation required,HOLD
+C90096,Meter,BUY,GRM32ER71E226KE15L,MLCC,estimate,3.5,2.8,2.8,0.0274,1,1,0,22u / Effective capacitance and HF loop at installation required,HOLD
+C90097,Meter,BUY,GRM32ER71E226KE15L,MLCC,estimate,3.5,2.8,2.8,0.0274,1,1,0,22u / Effective capacitance and HF loop at installation required,HOLD
+L90007,Meter,BUY,SRN6045-100M,buck inductor,estimate,7,7,5,0.245,1,1,0,"10uH / Screen peak saturation, EMC and loop response",HOLD
+R90109,Meter,RFQ,OPEN,resistor,estimate,2,1,1,0.002,1,1,0,74k0 0.1% / 0603 signal unless explicit rating. Check installed error.,HOLD
+R90110,Meter,BUY,RT0603BRD0710KL,resistor,estimate,2,1,1,0.002,1,1,0,10k0 0.1% / 0603 signal unless explicit rating. Check installed error.,HOLD
+U90074,Meter,BUY,UCC12050DVER,precision or power IC,estimate,13,11,3,0.429,1,1,0,Measured rail / SEL grounded for 3.3 V. Safety insulation and current budget open.,HOLD
+C90098,Meter,BUY,GRM31CR71E106KA12L,MLCC,estimate,3.5,2.8,2.8,0.0274,1,1,0,10u / Effective capacitance and HF loop at installation required,HOLD
+C90099,Meter,BUY,GRM188R71H104KA93D,small capacitor,estimate,2.3,1.5,1.5,0.0052,1,1,0,100n / Effective capacitance and HF loop at installation required,HOLD
+C90100,Meter,BUY,GRM31CR71E106KA12L,MLCC,estimate,3.5,2.8,2.8,0.0274,1,1,0,10u / Effective capacitance and HF loop at installation required,HOLD
+C90101,Meter,BUY,GRM188R71H104KA93D,small capacitor,estimate,2.3,1.5,1.5,0.0052,1,1,0,100n / Effective capacitance and HF loop at installation required,HOLD
+U90075,Meter,BUY,ADS131M02IPWR,precision or power IC,estimate,13,11,3,0.429,1,1,0,"Meter ADC / Simultaneous samples of signed V and current. Verify gain, group delay, phase and saturation.",HOLD
+C90102,Meter,BUY,GRM21BR71E105KA99L,small capacitor,estimate,2.3,1.5,1.5,0.0052,1,1,0,1u / Effective capacitance and HF loop at installation required,HOLD
+C90103,Meter,BUY,GRM21BR71E105KA99L,small capacitor,estimate,2.3,1.5,1.5,0.0052,1,1,0,1u / Effective capacitance and HF loop at installation required,HOLD
+C90104,Meter,RFQ,OPEN,small capacitor,estimate,2.3,1.5,1.5,0.0052,1,1,0,220n / Effective capacitance and HF loop at installation required,HOLD
+X90001,Meter,BUY,ASE-8.192MHZ-LC-T,clock,estimate,4,3,2,0.024,1,1,0,8.192 MHz / External clock. Verify RF noise and startup.,HOLD
+C90105,Meter,BUY,GRM188R71H104KA93D,small capacitor,estimate,2.3,1.5,1.5,0.0052,1,1,0,100n / Effective capacitance and HF loop at installation required,HOLD
+R90111,Meter,RFQ,OPEN,shunt and taps,estimate,20,12,6,1.44,1,1,0,"5m 4T / Signed current shunt. >=5 W, fused, rated insulation and fault duty.",HOLD
+F90008,Meter,RFQ,OPEN,protected takeoff and holder,estimate,32,10,12,3.84,1,1,0,"AC sense fuse / Protected line sensing, verify mains fuse and holder",HOLD
+R90112,Meter,RFQ,OPEN,HV series,estimate,6,3,2,0.036,1,1,0,249k HV / Surge-rated divider stack. Check working voltage and faults at each element.,HOLD
+R90113,Meter,RFQ,OPEN,HV series,estimate,6,3,2,0.036,1,1,0,249k HV / Surge-rated divider stack. Check working voltage and faults at each element.,HOLD
+R90114,Meter,RFQ,OPEN,HV series,estimate,6,3,2,0.036,1,1,0,249k HV / Surge-rated divider stack. Check working voltage and faults at each element.,HOLD
+R90115,Meter,RFQ,OPEN,HV series,estimate,6,3,2,0.036,1,1,0,249k HV / Surge-rated divider stack. Check working voltage and faults at each element.,HOLD
+R90116,Meter,RFQ,OPEN,resistor,estimate,2,1,1,0.002,1,1,0,4k99 0.1% / 0603 signal unless explicit rating. Check installed error.,HOLD
+R90117,Meter,RFQ,OPEN,resistor,estimate,2,1,1,0.002,1,1,0,4k99 0.1% / 0603 signal unless explicit rating. Check installed error.,HOLD
+R90118,Meter,BUY,RC0603FR-07100RL,resistor,estimate,2,1,1,0.002,1,1,0,100R / 0603 signal unless explicit rating. Check installed error.,HOLD
+R90119,Meter,BUY,RC0603FR-07100RL,resistor,estimate,2,1,1,0.002,1,1,0,100R / 0603 signal unless explicit rating. Check installed error.,HOLD
+C90106,Meter,BUY,GRM188R71H102KA01D,small capacitor,estimate,2.3,1.5,1.5,0.0052,1,1,0,1n / Effective capacitance and HF loop at installation required,HOLD
+C90107,Meter,RFQ,OPEN,small capacitor,estimate,2.3,1.5,1.5,0.0052,1,1,0,49n9 / Effective capacitance and HF loop at installation required,HOLD
+U90076,Meter,BUY,ISO7741DWR,precision or power IC,estimate,13,11,3,0.429,1,1,0,SPI isolator / Return data on D. Defined supply-loss states required.,HOLD
+U90077,Meter,BUY,ISO7721DWVR,precision or power IC,estimate,13,11,3,0.429,1,1,0,RDY and reset / Signal crossing. Verify power loss and delay before accepting frames.,HOLD
+C90108,Meter,BUY,GRM188R71H104KA93D,small capacitor,estimate,2.3,1.5,1.5,0.0052,1,1,0,100n / Effective capacitance and HF loop at installation required,HOLD
+C90109,Meter,BUY,GRM188R71H104KA93D,small capacitor,estimate,2.3,1.5,1.5,0.0052,1,1,0,100n / Effective capacitance and HF loop at installation required,HOLD
+C90110,Meter,BUY,GRM188R71H104KA93D,small capacitor,estimate,2.3,1.5,1.5,0.0052,1,1,0,100n / Effective capacitance and HF loop at installation required,HOLD
+C90111,Meter,BUY,GRM188R71H104KA93D,small capacitor,estimate,2.3,1.5,1.5,0.0052,1,1,0,100n / Effective capacitance and HF loop at installation required,HOLD
+U90078,Meter,RFQ,RFQ-U,hazardous isolation block,estimate,40,30,16,19.2,1,1,0,"Limiter engine / Independent processing, CRC, reference, watchdog and line plausibility. No authority without direct fast hardware protection.",HOLD
+K90006,Meter,RFQ,RFQ-K,relay and mirror,estimate,20,10,12,2.4,1,1,0,One-hot selector / 10 independent physical measured codes. No echo from command word.,HOLD
+U90079,Meter,RFQ,RFQ-U,hazardous isolation block,estimate,40,30,16,19.2,1,1,0,"Peak cutoff / Direct independent AC crest interruption and range checks, isolated feedback to latch, no software dependency",HOLD
+F3611,Pod,RFQ,OPEN,protected takeoff and holder,estimate,32,10,12,3.84,0,1,0,"DC fuse / Separate local can. Verify neighboring feed and each fault direction / selectivity, breaking capacity, pulse test and holder unresolved",HOLD
+C3601,Pod,BUY,LLS1K682MELB,can and snap ends,reserved,56.5,31.5,31.5,56.0621,0,1,0,"6800u 80V / Positive pin 1. Screen dimensions, drift and ripple.",HOLD
+R3611,Pod,BUY,RC0603FR-0710ML,resistor,estimate,2,1,1,0.002,0,1,0,10M / Permanent bleed at can. Validate wet leakage and rated voltage.,HOLD
+R3631,Pod,RFQ,OPEN,power resistor,estimate,26,10,10,2.6,0,1,0,1k 5W 1% / Continuous replenishment requires thermal qualification,HOLD
+K3611,Pod,RFQ,RFQ-K3611,relay and mirror,estimate,20,10,12,2.4,0,1,0,NC dump / Independent deenergize-to-bleed path with mirrored auxiliary,HOLD
+TP90021,Pod,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Guarded individual can voltage and physical mirror test,HOLD
+F3612,Pod,RFQ,OPEN,protected takeoff and holder,estimate,32,10,12,3.84,0,1,0,"DC fuse / Separate local can. Verify neighboring feed and each fault direction / selectivity, breaking capacity, pulse test and holder unresolved",HOLD
+C3602,Pod,BUY,LLS1K682MELB,can and snap ends,reserved,56.5,31.5,31.5,56.0621,0,1,0,"6800u 80V / Positive pin 1. Screen dimensions, drift and ripple.",HOLD
+R3612,Pod,BUY,RC0603FR-0710ML,resistor,estimate,2,1,1,0.002,0,1,0,10M / Permanent bleed at can. Validate wet leakage and rated voltage.,HOLD
+R3632,Pod,RFQ,OPEN,power resistor,estimate,26,10,10,2.6,0,1,0,1k 5W 1% / Continuous replenishment requires thermal qualification,HOLD
+K3612,Pod,RFQ,RFQ-K3612,relay and mirror,estimate,20,10,12,2.4,0,1,0,NC dump / Independent deenergize-to-bleed path with mirrored auxiliary,HOLD
+TP90022,Pod,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Guarded individual can voltage and physical mirror test,HOLD
+F3613,Pod,RFQ,OPEN,protected takeoff and holder,estimate,32,10,12,3.84,0,1,0,"DC fuse / Separate local can. Verify neighboring feed and each fault direction / selectivity, breaking capacity, pulse test and holder unresolved",HOLD
+C3603,Pod,BUY,LLS1K682MELB,can and snap ends,reserved,56.5,31.5,31.5,56.0621,0,1,0,"6800u 80V / Positive pin 1. Screen dimensions, drift and ripple.",HOLD
+R3613,Pod,BUY,RC0603FR-0710ML,resistor,estimate,2,1,1,0.002,0,1,0,10M / Permanent bleed at can. Validate wet leakage and rated voltage.,HOLD
+R3633,Pod,RFQ,OPEN,power resistor,estimate,26,10,10,2.6,0,1,0,1k 5W 1% / Continuous replenishment requires thermal qualification,HOLD
+K3613,Pod,RFQ,RFQ-K3613,relay and mirror,estimate,20,10,12,2.4,0,1,0,NC dump / Independent deenergize-to-bleed path with mirrored auxiliary,HOLD
+TP90023,Pod,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Guarded individual can voltage and physical mirror test,HOLD
+F3614,Pod,RFQ,OPEN,protected takeoff and holder,estimate,32,10,12,3.84,0,1,0,"DC fuse / Separate local can. Verify neighboring feed and each fault direction / selectivity, breaking capacity, pulse test and holder unresolved",HOLD
+C3604,Pod,BUY,LLS1K682MELB,can and snap ends,reserved,56.5,31.5,31.5,56.0621,0,1,0,"6800u 80V / Positive pin 1. Screen dimensions, drift and ripple.",HOLD
+R3614,Pod,BUY,RC0603FR-0710ML,resistor,estimate,2,1,1,0.002,0,1,0,10M / Permanent bleed at can. Validate wet leakage and rated voltage.,HOLD
+R3634,Pod,RFQ,OPEN,power resistor,estimate,26,10,10,2.6,0,1,0,1k 5W 1% / Continuous replenishment requires thermal qualification,HOLD
+K3614,Pod,RFQ,RFQ-K3614,relay and mirror,estimate,20,10,12,2.4,0,1,0,NC dump / Independent deenergize-to-bleed path with mirrored auxiliary,HOLD
+TP90024,Pod,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Guarded individual can voltage and physical mirror test,HOLD
+F3615,Pod,RFQ,OPEN,protected takeoff and holder,estimate,32,10,12,3.84,0,1,0,"DC fuse / Separate local can. Verify neighboring feed and each fault direction / selectivity, breaking capacity, pulse test and holder unresolved",HOLD
+C3605,Pod,BUY,LLS1K682MELB,can and snap ends,reserved,56.5,31.5,31.5,56.0621,0,1,0,"6800u 80V / Positive pin 1. Screen dimensions, drift and ripple.",HOLD
+R3615,Pod,BUY,RC0603FR-0710ML,resistor,estimate,2,1,1,0.002,0,1,0,10M / Permanent bleed at can. Validate wet leakage and rated voltage.,HOLD
+R3635,Pod,RFQ,OPEN,power resistor,estimate,26,10,10,2.6,0,1,0,1k 5W 1% / Continuous replenishment requires thermal qualification,HOLD
+K3615,Pod,RFQ,RFQ-K3615,relay and mirror,estimate,20,10,12,2.4,0,1,0,NC dump / Independent deenergize-to-bleed path with mirrored auxiliary,HOLD
+TP90025,Pod,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Guarded individual can voltage and physical mirror test,HOLD
+F3616,Pod,RFQ,OPEN,protected takeoff and holder,estimate,32,10,12,3.84,0,1,0,"DC fuse / Separate local can. Verify neighboring feed and each fault direction / selectivity, breaking capacity, pulse test and holder unresolved",HOLD
+C3606,Pod,BUY,LLS1K682MELB,can and snap ends,reserved,56.5,31.5,31.5,56.0621,0,1,0,"6800u 80V / Positive pin 1. Screen dimensions, drift and ripple.",HOLD
+R3616,Pod,BUY,RC0603FR-0710ML,resistor,estimate,2,1,1,0.002,0,1,0,10M / Permanent bleed at can. Validate wet leakage and rated voltage.,HOLD
+R3636,Pod,RFQ,OPEN,power resistor,estimate,26,10,10,2.6,0,1,0,1k 5W 1% / Continuous replenishment requires thermal qualification,HOLD
+K3616,Pod,RFQ,RFQ-K3616,relay and mirror,estimate,20,10,12,2.4,0,1,0,NC dump / Independent deenergize-to-bleed path with mirrored auxiliary,HOLD
+TP90026,Pod,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Guarded individual can voltage and physical mirror test,HOLD
+F3617,Pod,RFQ,OPEN,protected takeoff and holder,estimate,32,10,12,3.84,0,1,0,"DC fuse / Separate local can. Verify neighboring feed and each fault direction / selectivity, breaking capacity, pulse test and holder unresolved",HOLD
+C3607,Pod,BUY,LLS1K682MELB,can and snap ends,reserved,56.5,31.5,31.5,56.0621,0,1,0,"6800u 80V / Positive pin 1. Screen dimensions, drift and ripple.",HOLD
+R3617,Pod,BUY,RC0603FR-0710ML,resistor,estimate,2,1,1,0.002,0,1,0,10M / Permanent bleed at can. Validate wet leakage and rated voltage.,HOLD
+R3637,Pod,RFQ,OPEN,power resistor,estimate,26,10,10,2.6,0,1,0,1k 5W 1% / Continuous replenishment requires thermal qualification,HOLD
+K3617,Pod,RFQ,RFQ-K3617,relay and mirror,estimate,20,10,12,2.4,0,1,0,NC dump / Independent deenergize-to-bleed path with mirrored auxiliary,HOLD
+TP90027,Pod,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Guarded individual can voltage and physical mirror test,HOLD
+F3618,Pod,RFQ,OPEN,protected takeoff and holder,estimate,32,10,12,3.84,0,1,0,"DC fuse / Separate local can. Verify neighboring feed and each fault direction / selectivity, breaking capacity, pulse test and holder unresolved",HOLD
+C3608,Pod,BUY,LLS1K682MELB,can and snap ends,reserved,56.5,31.5,31.5,56.0621,0,1,0,"6800u 80V / Positive pin 1. Screen dimensions, drift and ripple.",HOLD
+R3618,Pod,BUY,RC0603FR-0710ML,resistor,estimate,2,1,1,0.002,0,1,0,10M / Permanent bleed at can. Validate wet leakage and rated voltage.,HOLD
+R3638,Pod,RFQ,OPEN,power resistor,estimate,26,10,10,2.6,0,1,0,1k 5W 1% / Continuous replenishment requires thermal qualification,HOLD
+K3618,Pod,RFQ,RFQ-K3618,relay and mirror,estimate,20,10,12,2.4,0,1,0,NC dump / Independent deenergize-to-bleed path with mirrored auxiliary,HOLD
+TP90028,Pod,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Guarded individual can voltage and physical mirror test,HOLD
+F3619,Pod,RFQ,OPEN,protected takeoff and holder,estimate,32,10,12,3.84,0,1,0,"DC fuse / Separate local can. Verify neighboring feed and each fault direction / selectivity, breaking capacity, pulse test and holder unresolved",HOLD
+C3609,Pod,BUY,LLS1K682MELB,can and snap ends,reserved,56.5,31.5,31.5,56.0621,0,1,0,"6800u 80V / Positive pin 1. Screen dimensions, drift and ripple.",HOLD
+R3619,Pod,BUY,RC0603FR-0710ML,resistor,estimate,2,1,1,0.002,0,1,0,10M / Permanent bleed at can. Validate wet leakage and rated voltage.,HOLD
+R3639,Pod,RFQ,OPEN,power resistor,estimate,26,10,10,2.6,0,1,0,1k 5W 1% / Continuous replenishment requires thermal qualification,HOLD
+K3619,Pod,RFQ,RFQ-K3619,relay and mirror,estimate,20,10,12,2.4,0,1,0,NC dump / Independent deenergize-to-bleed path with mirrored auxiliary,HOLD
+TP90029,Pod,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Guarded individual can voltage and physical mirror test,HOLD
+F3620,Pod,RFQ,OPEN,protected takeoff and holder,estimate,32,10,12,3.84,0,1,0,"DC fuse / Separate local can. Verify neighboring feed and each fault direction / selectivity, breaking capacity, pulse test and holder unresolved",HOLD
+C3610,Pod,BUY,LLS1K682MELB,can and snap ends,reserved,56.5,31.5,31.5,56.0621,0,1,0,"6800u 80V / Positive pin 1. Screen dimensions, drift and ripple.",HOLD
+R3620,Pod,BUY,RC0603FR-0710ML,resistor,estimate,2,1,1,0.002,0,1,0,10M / Permanent bleed at can. Validate wet leakage and rated voltage.,HOLD
+R3640,Pod,RFQ,OPEN,power resistor,estimate,26,10,10,2.6,0,1,0,1k 5W 1% / Continuous replenishment requires thermal qualification,HOLD
+K3620,Pod,RFQ,RFQ-K3620,relay and mirror,estimate,20,10,12,2.4,0,1,0,NC dump / Independent deenergize-to-bleed path with mirrored auxiliary,HOLD
+TP90030,Pod,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Guarded individual can voltage and physical mirror test,HOLD
+F3621,Pod,RFQ,OPEN,protected takeoff and holder,estimate,32,10,12,3.84,0,1,0,"DC fuse / Separate local can. Verify neighboring feed and each fault direction / selectivity, breaking capacity, pulse test and holder unresolved",HOLD
+C3611,Pod,BUY,LLS1K682MELB,can and snap ends,reserved,56.5,31.5,31.5,56.0621,0,1,0,"6800u 80V / Positive pin 1. Screen dimensions, drift and ripple.",HOLD
+R3621,Pod,BUY,RC0603FR-0710ML,resistor,estimate,2,1,1,0.002,0,1,0,10M / Permanent bleed at can. Validate wet leakage and rated voltage.,HOLD
+R3641,Pod,RFQ,OPEN,power resistor,estimate,26,10,10,2.6,0,1,0,1k 5W 1% / Continuous replenishment requires thermal qualification,HOLD
+K3621,Pod,RFQ,RFQ-K3621,relay and mirror,estimate,20,10,12,2.4,0,1,0,NC dump / Independent deenergize-to-bleed path with mirrored auxiliary,HOLD
+TP90031,Pod,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Guarded individual can voltage and physical mirror test,HOLD
+F3622,Pod,RFQ,OPEN,protected takeoff and holder,estimate,32,10,12,3.84,0,1,0,"DC fuse / Separate local can. Verify neighboring feed and each fault direction / selectivity, breaking capacity, pulse test and holder unresolved",HOLD
+C3612,Pod,BUY,LLS1K682MELB,can and snap ends,reserved,56.5,31.5,31.5,56.0621,0,1,0,"6800u 80V / Positive pin 1. Screen dimensions, drift and ripple.",HOLD
+R3622,Pod,BUY,RC0603FR-0710ML,resistor,estimate,2,1,1,0.002,0,1,0,10M / Permanent bleed at can. Validate wet leakage and rated voltage.,HOLD
+R3642,Pod,RFQ,OPEN,power resistor,estimate,26,10,10,2.6,0,1,0,1k 5W 1% / Continuous replenishment requires thermal qualification,HOLD
+K3622,Pod,RFQ,RFQ-K3622,relay and mirror,estimate,20,10,12,2.4,0,1,0,NC dump / Independent deenergize-to-bleed path with mirrored auxiliary,HOLD
+TP90032,Pod,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Guarded individual can voltage and physical mirror test,HOLD
+F3623,Pod,RFQ,OPEN,protected takeoff and holder,estimate,32,10,12,3.84,0,1,0,"DC fuse / Separate local can. Verify neighboring feed and each fault direction / selectivity, breaking capacity, pulse test and holder unresolved",HOLD
+C3613,Pod,BUY,LLS1K682MELB,can and snap ends,reserved,56.5,31.5,31.5,56.0621,0,1,0,"6800u 80V / Positive pin 1. Screen dimensions, drift and ripple.",HOLD
+R3623,Pod,BUY,RC0603FR-0710ML,resistor,estimate,2,1,1,0.002,0,1,0,10M / Permanent bleed at can. Validate wet leakage and rated voltage.,HOLD
+R3643,Pod,RFQ,OPEN,power resistor,estimate,26,10,10,2.6,0,1,0,1k 5W 1% / Continuous replenishment requires thermal qualification,HOLD
+K3623,Pod,RFQ,RFQ-K3623,relay and mirror,estimate,20,10,12,2.4,0,1,0,NC dump / Independent deenergize-to-bleed path with mirrored auxiliary,HOLD
+TP90033,Pod,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Guarded individual can voltage and physical mirror test,HOLD
+F3624,Pod,RFQ,OPEN,protected takeoff and holder,estimate,32,10,12,3.84,0,1,0,"DC fuse / Separate local can. Verify neighboring feed and each fault direction / selectivity, breaking capacity, pulse test and holder unresolved",HOLD
+C3614,Pod,BUY,LLS1K682MELB,can and snap ends,reserved,56.5,31.5,31.5,56.0621,0,1,0,"6800u 80V / Positive pin 1. Screen dimensions, drift and ripple.",HOLD
+R3624,Pod,BUY,RC0603FR-0710ML,resistor,estimate,2,1,1,0.002,0,1,0,10M / Permanent bleed at can. Validate wet leakage and rated voltage.,HOLD
+R3644,Pod,RFQ,OPEN,power resistor,estimate,26,10,10,2.6,0,1,0,1k 5W 1% / Continuous replenishment requires thermal qualification,HOLD
+K3624,Pod,RFQ,RFQ-K3624,relay and mirror,estimate,20,10,12,2.4,0,1,0,NC dump / Independent deenergize-to-bleed path with mirrored auxiliary,HOLD
+TP90034,Pod,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Guarded individual can voltage and physical mirror test,HOLD
+R3601,Pod,RFQ,OPEN,"pulse, no heatsink",estimate,50,20,16,16.0,0,1,0,"100R 50W 1% / Nominal 1% installed. HSA25220RJ 5% requires screening, excluded here.",HOLD
+R3602,Pod,BUY,RC0603FR-071ML,resistor,estimate,2,1,1,0.002,0,1,0,"1M / Permanent local bleed, verify voltage rating",HOLD
+K3601,Pod,RFQ,RFQ-K3601,relay and mirror,estimate,20,10,12,2.4,0,1,0,Main NC / Main discharge independent of can branches,HOLD
+U90080,Pod,RFQ,RFQ-U,unresolved function,estimate,15,10,5,0.75,0,1,0,"POD proof / Monitor mirrors, NC release, direct voltages, lock and thermal. Must prove no missing can.",HOLD
+TP90035,Pod,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Direct residual test before and after rebound interval,HOLD
+F3501,Pod,RFQ,OPEN,protected takeoff and holder,estimate,32,10,12,3.84,0,1,0,"DC fuse / At head end / selectivity, breaking capacity, pulse test and holder unresolved",HOLD
+K3501,Pod,RFQ,RFQ-K3501,DC contactor incl witness,estimate,35,28,30,29.4,0,1,0,Guarded 2P / Direct proof either side. No powered removal,HOLD
+J406,Pod,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Separate expansion carrier only,HOLD
+F3601,Pod,RFQ,OPEN,protected takeoff and holder,estimate,32,10,12,3.84,0,1,0,"DC fuse / At pod end / selectivity, breaking capacity, pulse test and holder unresolved",HOLD
+U3501,Pod,RFQ,RFQ-U3501,unresolved function,estimate,15,10,5,0.75,0,1,0,"Link monitor / Isolated query and independent trip receiver. Direct proofs, fuse monitoring, latch and fail-locked key.",HOLD
+U3601,Pod,RFQ,RFQ-U3601,unresolved function,estimate,15,10,5,0.75,0,1,0,"Pod monitor / Isolated state response, trip transmitter, separate controller, temperature and custody.",HOLD
+F90009,Tee,RFQ,OPEN,protected takeoff and holder,estimate,32,10,12,3.84,3,14,1,"DC fuse / P3 protected tee at takeoff / selectivity, breaking capacity, pulse test and holder unresolved",HOLD
+U90081,Tee,BUY,TPS259470LRPWR,small IC,estimate,5,5,2,0.05,3,14,1,eFuse / Latch-off protected tee. Test restart after UV and both directions.,HOLD
+R90120,Tee,BUY,RT0603BRD07750KL,resistor,estimate,2,1,1,0.002,3,14,1,750k 0.1% / 0603 signal unless explicit rating. Check installed error.,HOLD
+R90121,Tee,BUY,RT0603BRD07100KL,resistor,estimate,2,1,1,0.002,3,14,1,100k 0.1% / 0603 signal unless explicit rating. Check installed error.,HOLD
+R90122,Tee,BUY,RT0603BRD07105KL,resistor,estimate,2,1,1,0.002,3,14,1,105k 0.1% / 0603 signal unless explicit rating. Check installed error.,HOLD
+R90123,Tee,BUY,RT0603BRD0710KL,resistor,estimate,2,1,1,0.002,3,14,1,10k0 0.1% / 0603 signal unless explicit rating. Check installed error.,HOLD
+R90124,Tee,BUY,RT0603BRD071K65L,resistor,estimate,2,1,1,0.002,3,14,1,1k65 0.1% / 0603 signal unless explicit rating. Check installed error.,HOLD
+R90125,Tee,BUY,RC0603FR-07100RL,resistor,estimate,2,1,1,0.002,3,14,1,100R / 0603 signal unless explicit rating. Check installed error.,HOLD
+C90112,Tee,BUY,GRM188R71H104KA93D,small capacitor,estimate,2.3,1.5,1.5,0.0052,3,14,1,100n / Effective capacitance and HF loop at installation required,HOLD
+C90113,Tee,BUY,GRM21BR71E105KA99L,small capacitor,estimate,2.3,1.5,1.5,0.0052,3,14,1,1u / Effective capacitance and HF loop at installation required,HOLD
+R90126,Tee,BUY,RC0603FR-0747KL,resistor,estimate,2,1,1,0.002,3,14,1,47k / 0603 signal unless explicit rating. Check installed error.,HOLD
+TP90036,Tee,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,"Boundary / FLT open-drain, default low. Only a qualified floating 3V3 test pull-up may query.",HOLD
+C90114,Tee,BUY,ECA1EHG472,retained reservoir,candidate,16,16,31.5,8.064,3,14,1,"4700u 25V / NHG-A case and ripple study. Check lifecycle, effective ESR and alternate.",HOLD
+R90127,Tee,BUY,RC0603FR-0710KL,resistor,estimate,2,1,1,0.002,3,14,1,10k / Unpowered decay only. No release by timer.,HOLD
+TP90037,Tee,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Shrouded residual test pair,HOLD
+C90115,Tee,BUY,ECA1EHG472,retained reservoir,candidate,16,16,31.5,8.064,3,14,1,"4700u 25V / NHG-A case and ripple study. Check lifecycle, effective ESR and alternate.",HOLD
+R90128,Tee,BUY,RC0603FR-0710KL,resistor,estimate,2,1,1,0.002,3,14,1,10k / Unpowered decay only. No release by timer.,HOLD
+TP90038,Tee,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Shrouded residual test pair,HOLD
+C90116,Tee,BUY,ECA1EHG472,retained reservoir,candidate,16,16,31.5,8.064,3,14,1,"4700u 25V / NHG-A case and ripple study. Check lifecycle, effective ESR and alternate.",HOLD
+R90129,Tee,BUY,RC0603FR-0710KL,resistor,estimate,2,1,1,0.002,3,14,1,10k / Unpowered decay only. No release by timer.,HOLD
+TP90039,Tee,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Shrouded residual test pair,HOLD
+F90010,Tee,RFQ,OPEN,protected takeoff and holder,estimate,32,10,12,3.84,3,14,1,"DC fuse / P3 protected tee at takeoff / selectivity, breaking capacity, pulse test and holder unresolved",HOLD
+U90082,Tee,BUY,TPS259470LRPWR,small IC,estimate,5,5,2,0.05,3,14,1,eFuse / Latch-off protected tee. Test restart after UV and both directions.,HOLD
+R90130,Tee,BUY,RT0603BRD07750KL,resistor,estimate,2,1,1,0.002,3,14,1,750k 0.1% / 0603 signal unless explicit rating. Check installed error.,HOLD
+R90131,Tee,BUY,RT0603BRD07100KL,resistor,estimate,2,1,1,0.002,3,14,1,100k 0.1% / 0603 signal unless explicit rating. Check installed error.,HOLD
+R90132,Tee,BUY,RT0603BRD07105KL,resistor,estimate,2,1,1,0.002,3,14,1,105k 0.1% / 0603 signal unless explicit rating. Check installed error.,HOLD
+R90133,Tee,BUY,RT0603BRD0710KL,resistor,estimate,2,1,1,0.002,3,14,1,10k0 0.1% / 0603 signal unless explicit rating. Check installed error.,HOLD
+R90134,Tee,BUY,RT0603BRD073K32L,resistor,estimate,2,1,1,0.002,3,14,1,3k32 0.1% / 0603 signal unless explicit rating. Check installed error.,HOLD
+R90135,Tee,BUY,RC0603FR-07100RL,resistor,estimate,2,1,1,0.002,3,14,1,100R / 0603 signal unless explicit rating. Check installed error.,HOLD
+C90117,Tee,BUY,GRM188R71H104KA93D,small capacitor,estimate,2.3,1.5,1.5,0.0052,3,14,1,100n / Effective capacitance and HF loop at installation required,HOLD
+C90118,Tee,BUY,GRM21BR71E105KA99L,small capacitor,estimate,2.3,1.5,1.5,0.0052,3,14,1,1u / Effective capacitance and HF loop at installation required,HOLD
+R90136,Tee,BUY,RC0603FR-0747KL,resistor,estimate,2,1,1,0.002,3,14,1,47k / 0603 signal unless explicit rating. Check installed error.,HOLD
+TP90040,Tee,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,"Boundary / FLT open-drain, default low. Only a qualified floating 3V3 test pull-up may query.",HOLD
+C90119,Tee,BUY,ECA1EHG222,retained reservoir,candidate,12.5,12.5,25,3.9062,3,14,1,"2200u 25V / NHG-A case and ripple study. Check lifecycle, effective ESR and alternate.",HOLD
+R90137,Tee,BUY,RC0603FR-0710KL,resistor,estimate,2,1,1,0.002,3,14,1,10k / Unpowered decay only. No release by timer.,HOLD
+TP90041,Tee,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Shrouded residual test pair,HOLD
+F90011,Tee,RFQ,OPEN,protected takeoff and holder,estimate,32,10,12,3.84,3,14,1,"DC fuse / P3 protected tee at takeoff / selectivity, breaking capacity, pulse test and holder unresolved",HOLD
+U90083,Tee,BUY,TPS259470LRPWR,small IC,estimate,5,5,2,0.05,3,14,1,eFuse / Latch-off protected tee. Test restart after UV and both directions.,HOLD
+R90138,Tee,BUY,RT0603BRD07750KL,resistor,estimate,2,1,1,0.002,3,14,1,750k 0.1% / 0603 signal unless explicit rating. Check installed error.,HOLD
+R90139,Tee,BUY,RT0603BRD07100KL,resistor,estimate,2,1,1,0.002,3,14,1,100k 0.1% / 0603 signal unless explicit rating. Check installed error.,HOLD
+R90140,Tee,BUY,RT0603BRD07105KL,resistor,estimate,2,1,1,0.002,3,14,1,105k 0.1% / 0603 signal unless explicit rating. Check installed error.,HOLD
+R90141,Tee,BUY,RT0603BRD0710KL,resistor,estimate,2,1,1,0.002,3,14,1,10k0 0.1% / 0603 signal unless explicit rating. Check installed error.,HOLD
+R90142,Tee,BUY,RT0603BRD073K32L,resistor,estimate,2,1,1,0.002,3,14,1,3k32 0.1% / 0603 signal unless explicit rating. Check installed error.,HOLD
+R90143,Tee,BUY,RC0603FR-07100RL,resistor,estimate,2,1,1,0.002,3,14,1,100R / 0603 signal unless explicit rating. Check installed error.,HOLD
+C90120,Tee,BUY,GRM188R71H104KA93D,small capacitor,estimate,2.3,1.5,1.5,0.0052,3,14,1,100n / Effective capacitance and HF loop at installation required,HOLD
+C90121,Tee,BUY,GRM21BR71E105KA99L,small capacitor,estimate,2.3,1.5,1.5,0.0052,3,14,1,1u / Effective capacitance and HF loop at installation required,HOLD
+R90144,Tee,BUY,RC0603FR-0747KL,resistor,estimate,2,1,1,0.002,3,14,1,47k / 0603 signal unless explicit rating. Check installed error.,HOLD
+TP90042,Tee,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,"Boundary / FLT open-drain, default low. Only a qualified floating 3V3 test pull-up may query.",HOLD
+C90122,Tee,BUY,ECA1EHG222,retained reservoir,candidate,12.5,12.5,25,3.9062,3,14,1,"2200u 25V / NHG-A case and ripple study. Check lifecycle, effective ESR and alternate.",HOLD
+R90145,Tee,BUY,RC0603FR-0710KL,resistor,estimate,2,1,1,0.002,3,14,1,10k / Unpowered decay only. No release by timer.,HOLD
+TP90043,Tee,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Shrouded residual test pair,HOLD
+U8107,Tee,BUY,UWS-12/4.5-Q12N-C,1/16 plus leads,candidate,33.02,22.86,13.74,10.3715,3,14,1,12V retained / Positive and negative sense bonded only at output terminals. Fuse compatibility and startup open.,HOLD
+C90123,Tee,BUY,GRM31CR71E106KA12L,MLCC,estimate,3.5,2.8,2.8,0.0274,3,14,1,10u / Effective capacitance and HF loop at installation required,HOLD
+C90124,Tee,BUY,GRM32ER71E226KE15L,MLCC,estimate,3.5,2.8,2.8,0.0274,3,14,1,22u / Effective capacitance and HF loop at installation required,HOLD
+U90084,Tee,BUY,TPS54302DDCR,small IC,estimate,5,5,2,0.05,3,14,1,5V buck / 5.00 V nominal. EN float uses internal pull-up.,HOLD
+C90125,Tee,BUY,GRM31CR71E106KA12L,MLCC,estimate,3.5,2.8,2.8,0.0274,3,14,1,10u / Effective capacitance and HF loop at installation required,HOLD
+C90126,Tee,BUY,GRM188R71H104KA93D,small capacitor,estimate,2.3,1.5,1.5,0.0052,3,14,1,100n / Effective capacitance and HF loop at installation required,HOLD
+C90127,Tee,BUY,GRM32ER71E226KE15L,MLCC,estimate,3.5,2.8,2.8,0.0274,3,14,1,22u / Effective capacitance and HF loop at installation required,HOLD
+C90128,Tee,BUY,GRM32ER71E226KE15L,MLCC,estimate,3.5,2.8,2.8,0.0274,3,14,1,22u / Effective capacitance and HF loop at installation required,HOLD
+L90008,Tee,BUY,SRN6045-100M,buck inductor,estimate,7,7,5,0.245,3,14,1,"10uH / Screen peak saturation, EMC and loop response",HOLD
+R90146,Tee,RFQ,OPEN,resistor,estimate,2,1,1,0.002,3,14,1,74k0 0.1% / 0603 signal unless explicit rating. Check installed error.,HOLD
+R90147,Tee,BUY,RT0603BRD0710KL,resistor,estimate,2,1,1,0.002,3,14,1,10k0 0.1% / 0603 signal unless explicit rating. Check installed error.,HOLD
+U90085,Tee,BUY,TPS54302DDCR,small IC,estimate,5,5,2,0.05,3,14,1,5V buck / 5.00 V nominal. EN float uses internal pull-up.,HOLD
+C90129,Tee,BUY,GRM31CR71E106KA12L,MLCC,estimate,3.5,2.8,2.8,0.0274,3,14,1,10u / Effective capacitance and HF loop at installation required,HOLD
+C90130,Tee,BUY,GRM188R71H104KA93D,small capacitor,estimate,2.3,1.5,1.5,0.0052,3,14,1,100n / Effective capacitance and HF loop at installation required,HOLD
+C90131,Tee,BUY,GRM32ER71E226KE15L,MLCC,estimate,3.5,2.8,2.8,0.0274,3,14,1,22u / Effective capacitance and HF loop at installation required,HOLD
+C90132,Tee,BUY,GRM32ER71E226KE15L,MLCC,estimate,3.5,2.8,2.8,0.0274,3,14,1,22u / Effective capacitance and HF loop at installation required,HOLD
+L90009,Tee,BUY,SRN6045-100M,buck inductor,estimate,7,7,5,0.245,3,14,1,"10uH / Screen peak saturation, EMC and loop response",HOLD
+R90148,Tee,RFQ,OPEN,resistor,estimate,2,1,1,0.002,3,14,1,74k0 0.1% / 0603 signal unless explicit rating. Check installed error.,HOLD
+R90149,Tee,BUY,RT0603BRD0710KL,resistor,estimate,2,1,1,0.002,3,14,1,10k0 0.1% / 0603 signal unless explicit rating. Check installed error.,HOLD
+U90086,Tee,BUY,TPS7A2033PDBVR,small IC,estimate,5,5,2,0.05,3,14,1,3V3 safety / Separate from local MCU logic supply. Check dissipation.,HOLD
+C90133,Tee,BUY,GRM21BR71E105KA99L,small capacitor,estimate,2.3,1.5,1.5,0.0052,3,14,1,1u / Effective capacitance and HF loop at installation required,HOLD
+C90134,Tee,BUY,GRM21BR71E105KA99L,small capacitor,estimate,2.3,1.5,1.5,0.0052,3,14,1,1u / Effective capacitance and HF loop at installation required,HOLD
+R90150,Tee,RFQ,OPEN,resistor,estimate,2,1,1,0.002,3,14,1,253k 0.1% / 0603 signal unless explicit rating. Check installed error.,HOLD
+R90151,Tee,BUY,RT0603BRD0710KL,resistor,estimate,2,1,1,0.002,3,14,1,10k 0.1% / 0603 signal unless explicit rating. Check installed error.,HOLD
+R90152,Tee,BUY,RT0603BRD07316KL,resistor,estimate,2,1,1,0.002,3,14,1,316k 0.1% / 0603 signal unless explicit rating. Check installed error.,HOLD
+R90153,Tee,BUY,RT0603BRD0710KL,resistor,estimate,2,1,1,0.002,3,14,1,10k 0.1% / 0603 signal unless explicit rating. Check installed error.,HOLD
+U90087,Tee,BUY,TPS3700DDCR,small IC,estimate,5,5,2,0.05,3,14,1,Window / Open drain pair. External PG evidence separately required.,HOLD
+R90154,Tee,BUY,RC0603FR-0710KL,resistor,estimate,2,1,1,0.002,3,14,1,10k / 0603 signal unless explicit rating. Check installed error.,HOLD
+C90135,Tee,BUY,GRM188R71H104KA93D,small capacitor,estimate,2.3,1.5,1.5,0.0052,3,14,1,100n / Effective capacitance and HF loop at installation required,HOLD
+U90088,Tee,BUY,SCW03A-05,DIP plus leads,candidate,31.8,20.3,16.01,10.3351,3,14,1,"ISO 5V / 9–18 V primary, check minimum load, creepage and transients",HOLD
+C90136,Tee,BUY,GRM21BR71E105KA99L,small capacitor,estimate,2.3,1.5,1.5,0.0052,3,14,1,1u / Effective capacitance and HF loop at installation required,HOLD
+C90137,Tee,BUY,GRM21BR71E105KA99L,small capacitor,estimate,2.3,1.5,1.5,0.0052,3,14,1,1u / Effective capacitance and HF loop at installation required,HOLD
+R90155,Tee,RFQ,OPEN,preload or bleed,estimate,8,4,3,0.096,3,14,1,75R 1W / Preload to cover minimum DC load at no demand,HOLD
+R90156,Tee,BUY,RT0603BRD07107KL,resistor,estimate,2,1,1,0.002,3,14,1,107k 0.1% / 0603 signal unless explicit rating. Check installed error.,HOLD
+R90157,Tee,BUY,RT0603BRD0710KL,resistor,estimate,2,1,1,0.002,3,14,1,10k 0.1% / 0603 signal unless explicit rating. Check installed error.,HOLD
+R90158,Tee,BUY,RT0603BRD07121KL,resistor,estimate,2,1,1,0.002,3,14,1,121k 0.1% / 0603 signal unless explicit rating. Check installed error.,HOLD
+R90159,Tee,BUY,RT0603BRD0710KL,resistor,estimate,2,1,1,0.002,3,14,1,10k 0.1% / 0603 signal unless explicit rating. Check installed error.,HOLD
+U90089,Tee,BUY,TPS3700DDCR,small IC,estimate,5,5,2,0.05,3,14,1,Window / Open drain pair. External PG evidence separately required.,HOLD
+R90160,Tee,BUY,RC0603FR-0710KL,resistor,estimate,2,1,1,0.002,3,14,1,10k / 0603 signal unless explicit rating. Check installed error.,HOLD
+C90138,Tee,BUY,GRM188R71H104KA93D,small capacitor,estimate,2.3,1.5,1.5,0.0052,3,14,1,100n / Effective capacitance and HF loop at installation required,HOLD
+R90161,Tee,BUY,RC0603FR-074K7L,resistor,estimate,2,1,1,0.002,3,14,1,4k7 / 0603 signal unless explicit rating. Check installed error.,HOLD
+U90090,Tee,BUY,SN74LVC1G04DBVR,small IC,estimate,5,5,2,0.05,3,14,1,Invert / 5 V tolerant. Trip output falls on high fault.,HOLD
+C90139,Tee,BUY,GRM188R71H104KA93D,small capacitor,estimate,2.3,1.5,1.5,0.0052,3,14,1,100n / Effective capacitance and HF loop at installation required,HOLD
+J7801,Tee,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Power R1,HOLD
+J7802,Tee,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Power R1,HOLD
+J7803,Tee,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Power R1,HOLD
+J7804,Tee,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Power R1,HOLD
+U90091,Tee,BUY,SCW03A-05,DIP plus leads,candidate,31.8,20.3,16.01,10.3351,3,14,1,"ISO 5V / 9–18 V primary, check minimum load, creepage and transients",HOLD
+C90140,Tee,BUY,GRM21BR71E105KA99L,small capacitor,estimate,2.3,1.5,1.5,0.0052,3,14,1,1u / Effective capacitance and HF loop at installation required,HOLD
+C90141,Tee,BUY,GRM21BR71E105KA99L,small capacitor,estimate,2.3,1.5,1.5,0.0052,3,14,1,1u / Effective capacitance and HF loop at installation required,HOLD
+R90162,Tee,RFQ,OPEN,preload or bleed,estimate,8,4,3,0.096,3,14,1,75R 1W / Preload to cover minimum DC load at no demand,HOLD
+R90163,Tee,BUY,RT0603BRD07107KL,resistor,estimate,2,1,1,0.002,3,14,1,107k 0.1% / 0603 signal unless explicit rating. Check installed error.,HOLD
+R90164,Tee,BUY,RT0603BRD0710KL,resistor,estimate,2,1,1,0.002,3,14,1,10k 0.1% / 0603 signal unless explicit rating. Check installed error.,HOLD
+R90165,Tee,BUY,RT0603BRD07121KL,resistor,estimate,2,1,1,0.002,3,14,1,121k 0.1% / 0603 signal unless explicit rating. Check installed error.,HOLD
+R90166,Tee,BUY,RT0603BRD0710KL,resistor,estimate,2,1,1,0.002,3,14,1,10k 0.1% / 0603 signal unless explicit rating. Check installed error.,HOLD
+U90092,Tee,BUY,TPS3700DDCR,small IC,estimate,5,5,2,0.05,3,14,1,Window / Open drain pair. External PG evidence separately required.,HOLD
+R90167,Tee,BUY,RC0603FR-0710KL,resistor,estimate,2,1,1,0.002,3,14,1,10k / 0603 signal unless explicit rating. Check installed error.,HOLD
+C90142,Tee,BUY,GRM188R71H104KA93D,small capacitor,estimate,2.3,1.5,1.5,0.0052,3,14,1,100n / Effective capacitance and HF loop at installation required,HOLD
+R90168,Tee,BUY,RC0603FR-074K7L,resistor,estimate,2,1,1,0.002,3,14,1,4k7 / 0603 signal unless explicit rating. Check installed error.,HOLD
+U90093,Tee,BUY,SN74LVC1G04DBVR,small IC,estimate,5,5,2,0.05,3,14,1,Invert / 5 V tolerant. Trip output falls on high fault.,HOLD
+C90143,Tee,BUY,GRM188R71H104KA93D,small capacitor,estimate,2.3,1.5,1.5,0.0052,3,14,1,100n / Effective capacitance and HF loop at installation required,HOLD
+J7811,Tee,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Power R1,HOLD
+J7812,Tee,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Power R1,HOLD
+J7813,Tee,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Power R1,HOLD
+J7814,Tee,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Power R1,HOLD
+U90094,Tee,BUY,SN74LVC1G11DBVR,small IC,estimate,5,5,2,0.05,3,14,1,AND3 / positive proofs,HOLD
+C90144,Tee,BUY,GRM188R71H104KA93D,small capacitor,estimate,2.3,1.5,1.5,0.0052,3,14,1,100n / Effective capacitance and HF loop at installation required,HOLD
+J7821,Tee,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Power R1,HOLD
+J7822,Tee,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Power R1,HOLD
+J7823,Tee,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Power R1,HOLD
+J7824,Tee,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Power R1,HOLD
+J7825,Tee,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Power R1,HOLD
+J7826,Tee,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Power R1,HOLD
+J7827,Tee,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Power R1,HOLD
+J7828,Tee,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Power R1,HOLD
+K90007,Tee,RFQ,RFQ-K,relay and mirror,estimate,20,10,12,2.4,3,14,1,"CAP_P NC / Independent side of R580, cannot depend on HV_LOCAL",HOLD
+R90169,Tee,RFQ,OPEN,preload or bleed,estimate,8,4,3,0.096,3,14,1,10k 1W 1% / C502 direct fail-safe branch,HOLD
+RD7801,Tee,BUY,PWR263S-35-3R00J,dump body,estimate,15,12,5,0.9,3,14,1,"3R 35W / Power R1 independent dump pulse. Verify thermal stack, precise suffix and SOA.",HOLD
+RD7802,Tee,BUY,PWR263S-35-3R00J,dump body,estimate,15,12,5,0.9,3,14,1,"3R 35W / Power R1 independent dump pulse. Verify thermal stack, precise suffix and SOA.",HOLD
+J7401,Tee,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Control R1,HOLD
+J7402,Tee,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Control R1,HOLD
+J7403,Tee,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Control R1,HOLD
+J7404,Tee,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Control R1,HOLD
+J7451,Tee,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Control R1,HOLD
+J7452,Tee,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Control R1,HOLD
+J7453,Tee,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Control R1,HOLD
+J7454,Tee,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Control R1,HOLD
+J1801,Tee,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Control R1 sidecar input,HOLD
+J1802,Tee,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Control R1 sidecar output,HOLD
+TP90044,Tee,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Check local rails across both conductors,HOLD
+J568,Front,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Control R1,HOLD
+J90003,Front,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Power copper only. Requires guarded tap ECO. No unprotected access.,HOLD
+U90095,Front,RFQ,RFQ-U,unresolved function,estimate,15,10,5,0.75,3,14,1,"Diagnostics / Negative and positive voltage-lead tests, return verification and off-state injection veto",HOLD
+Q401,Front,BUY,CSD19536KCS,power switch tab,estimate,11,5,21,1.155,3,14,1,100V N / TO220 package mapping replaces functional D/S/G,HOLD
+Q402,Front,BUY,CSD19536KCS,power switch tab,estimate,11,5,21,1.155,3,14,1,100V N / TO220 package mapping replaces functional D/S/G,HOLD
+R401,Front,RFQ,OPEN,shunt and taps,estimate,20,12,6,1.44,3,14,1,"1m 4T / At least 1W, <=50ppm/K. Verify element-only contacts.",HOLD
+R402,Front,RFQ,OPEN,resistor,estimate,2,1,1,0.002,3,14,1,50R / 50R / verify rating and drift,HOLD
+U401,Front,BUY,LM74930QRGERQ1,precision or power IC,estimate,13,11,3,0.429,3,14,1,"Breaker / RGE. Verify pad 25 RTN isolation, timer and fault behavior.",HOLD
+R403,Front,RFQ,OPEN,resistor,estimate,2,1,1,0.002,3,14,1,100R seed / 100R seed / verify rating and drift,HOLD
+C401,Front,RFQ,OPEN,small capacitor,estimate,2.3,1.5,1.5,0.0052,3,14,1,10n seed / Effective capacitance and HF loop at installation required,HOLD
+C402,Front,RFQ,OPEN,small capacitor,estimate,2.3,1.5,1.5,0.0052,3,14,1,1u seed / Effective capacitance and HF loop at installation required,HOLD
+R404,Front,BUY,RC0603FR-0710KL,resistor,estimate,2,1,1,0.002,3,14,1,10k / 10k / verify rating and drift,HOLD
+U409,Front,RFQ,RFQ-U409,unresolved function,estimate,15,10,5,0.75,3,14,1,VS + drive + FLT q / VS + drive + FLT qualify,HOLD
+R417,Front,BUY,RC0603FR-0747KL,resistor,estimate,2,1,1,0.002,3,14,1,47k / 47k / verify rating and drift,HOLD
+R405,Front,BUY,RC0603FR-0747KL,resistor,estimate,2,1,1,0.002,3,14,1,47k / 47k / verify rating and drift,HOLD
+U402,Front,RFQ,RFQ-U402,unresolved function,estimate,15,10,5,0.75,3,14,1,Reverse-safe TVS / / Reverse-safe TVS / hold,HOLD
+U403,Front,RFQ,RFQ-U403,unresolved function,estimate,15,10,5,0.75,3,14,1,VS limiter / A pro / VS limiter / A protection,HOLD
+C403,Front,BUY,GRM188R71H104KA93D,small capacitor,estimate,2.3,1.5,1.5,0.0052,3,14,1,100n / Effective capacitance and HF loop at installation required,HOLD
+C404,Front,RFQ,OPEN,small capacitor,estimate,2.3,1.5,1.5,0.0052,3,14,1,>=100n and 10x Ciss / Effective capacitance and HF loop at installation required,HOLD
+R406,Front,RFQ,OPEN,resistor,estimate,2,1,1,0.002,3,14,1,70k 0.1% / 70k 0.1% / verify rating and drift,HOLD
+R407,Front,RFQ,OPEN,resistor,estimate,2,1,1,0.002,3,14,1,70k 0.1% / 70k 0.1% / verify rating and drift,HOLD
+R408,Front,BUY,RT0603BRD0710KL,resistor,estimate,2,1,1,0.002,3,14,1,10k 0.1% / 10k 0.1% / verify rating and drift,HOLD
+R409,Front,RFQ,OPEN,resistor,estimate,2,1,1,0.002,3,14,1,302k 0.1% / 302k 0.1% / verify rating and drift,HOLD
+R410,Front,RFQ,OPEN,resistor,estimate,2,1,1,0.002,3,14,1,302k 0.1% / 302k 0.1% / verify rating and drift,HOLD
+R411,Front,BUY,RT0603BRD0710KL,resistor,estimate,2,1,1,0.002,3,14,1,10k 0.1% / 10k 0.1% / verify rating and drift,HOLD
+R412,Front,RFQ,OPEN,resistor,estimate,2,1,1,0.002,3,14,1,43k / 43k / verify rating and drift,HOLD
+C405,Front,RFQ,OPEN,small capacitor,estimate,2.3,1.5,1.5,0.0052,3,14,1,68n / Effective capacitance and HF loop at installation required,HOLD
+R413,Front,RFQ,OPEN,resistor,estimate,2,1,1,0.002,3,14,1,100k latch seed / 100k latch seed / verify rating and drift,HOLD
+K401,Front,RFQ,RFQ-K401,relay and mirror,estimate,20,10,12,2.4,3,14,1,K_PRE / NO / K_PRE / NO,HOLD
+R414,Front,RFQ,OPEN,"pulse, no heatsink",estimate,50,20,16,16.0,3,14,1,22R / pulse hold / 22R / pulse hold / verify rating and drift,HOLD
+K402,Front,RFQ,RFQ-K402,DC contactor incl witness,estimate,35,28,30,29.4,3,14,1,K_MAIN / NO / K_MAIN / NO,HOLD
+U404,Front,RFQ,RFQ-U404,unresolved function,estimate,15,10,5,0.75,3,14,1,Coil cut + suppres / Coil cut + suppression,HOLD
+R415,Front,BUY,RC0603FR-0747KL,resistor,estimate,2,1,1,0.002,3,14,1,47k / 47k / verify rating and drift,HOLD
+R416,Front,BUY,RC0603FR-0747KL,resistor,estimate,2,1,1,0.002,3,14,1,47k / 47k / verify rating and drift,HOLD
+U405,Front,RFQ,RFQ-U405,unresolved function,estimate,15,10,5,0.75,3,14,1,Kelvin residual /  / Kelvin residual / signed,HOLD
+U406,Front,RFQ,RFQ-U406,unresolved function,estimate,15,10,5,0.75,3,14,1,Resistor thermal t / Resistor thermal trip,HOLD
+U407,Front,RFQ,RFQ-U407,unresolved function,estimate,15,10,5,0.75,3,14,1,Slope and tail tim / Slope and tail timer,HOLD
+U408,Front,RFQ,RFQ-U408,unresolved function,estimate,15,10,5,0.75,3,14,1,PROT TVS / bleed / PROT TVS / bleed,HOLD
+JP401,Front,DNP,DNP,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,OPEN / Converter force barrier,HOLD
+TP401,Front,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Guarded independent test points,HOLD
+TP402,Front,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Guarded independent test points,HOLD
+TP403,Front,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Guarded independent test points,HOLD
+J101,Front,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / To harness red fused and black force poles,HOLD
+U90096,Front,RFQ,RFQ-U,unresolved function,estimate,15,10,5,0.75,3,14,1,"Zero channel / Both poles, independent bidirectional DC low range, no return over signal leads",HOLD
+U90097,Front,RFQ,RFQ-U,unresolved function,estimate,15,10,5,0.75,3,14,1,"Zero channel / Both poles, independent bidirectional DC low range, no return over signal leads",HOLD
+K8101,Front,RFQ,RFQ-K8101,DC contactor incl witness,estimate,35,28,30,29.4,3,14,1,K_PORT / Two poles with independent actual feedback,HOLD
+K90008,Front,RFQ,RFQ-K,DC contactor incl witness,estimate,35,28,30,29.4,3,14,1,Backup 2P / Secondary disconnect upstream of every battery tap,HOLD
+R8400,Front,BOUNDARY,SH-LF-02,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,2m 4T / Counted mounted WSK25122L000DEA in housings/source/Parts.csv. Do not order twice.,HOLD
+R502,Front,BOUNDARY,SH-LF-02,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,2m 4T / Counted mounted WSK25122L000DEA in housings/source/Parts.csv. Do not order twice.,HOLD
+TP1202,Front,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Control R1 Kelvin wire,HOLD
+TP1203,Front,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Control R1 Kelvin wire,HOLD
+TP8401,Front,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Control R1 Kelvin wire,HOLD
+TP8402,Front,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Control R1 Kelvin wire,HOLD
+J553,Front,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Power R1,HOLD
+J554,Front,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Power R1,HOLD
+J560,Front,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Control R1,HOLD
+J561,Front,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Control R1,HOLD
+R90170,Front,DNP,DNP,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,OPEN / Failsafe front permission,HOLD
+U90098,Front,RFQ,RFQ-U,independent proof block,estimate,26,20,7,3.64,3,14,1,"Front sequencer / Hardware timing, precharge closure, failure latch and independent coil veto",HOLD
+U201,JawP,BUY,ISOW7741DFMR,precision or power IC,estimate,13,11,3,0.429,3,14,1,isoPower / ISOW7741 DFM. Keep jaw and station grounds apart.,HOLD
+R201,JawP,BUY,RC0603FR-0710KL,resistor,estimate,2,1,1,0.002,3,14,1,10k / 10k / verify rating and drift,HOLD
+R202,JawP,BUY,RC0603FR-0710KL,resistor,estimate,2,1,1,0.002,3,14,1,10k / 10k / verify rating and drift,HOLD
+R203,JawP,BUY,RC0603FR-0747KL,resistor,estimate,2,1,1,0.002,3,14,1,47k / 47k / verify rating and drift,HOLD
+R204,JawP,BUY,RC0603FR-0710KL,resistor,estimate,2,1,1,0.002,3,14,1,10k / 10k / verify rating and drift,HOLD
+FB201,JawP,BUY,BLM18AG601SN1D,ferrite,estimate,2,1,1,0.002,3,14,1,"Ferrite / Check current, ripple and startup. No inter-island ties.",HOLD
+U202,JawP,BUY,ISO7710DR,precision or power IC,estimate,13,11,3,0.429,3,14,1,DRDY / Fail high return. Check startup and open line.,HOLD
+C90145,JawP,BUY,GRM188R71H104KA93D,small capacitor,estimate,2.3,1.5,1.5,0.0052,3,14,1,100n / Effective capacitance and HF loop at installation required,HOLD
+C90146,JawP,BUY,GRM188R71H104KA93D,small capacitor,estimate,2.3,1.5,1.5,0.0052,3,14,1,100n / Effective capacitance and HF loop at installation required,HOLD
+R205,JawP,BUY,RC0603FR-0710KL,resistor,estimate,2,1,1,0.002,3,14,1,10k / 10k / verify rating and drift,HOLD
+C201,JawP,BUY,GRM31CR71E106KA12L,MLCC,estimate,3.5,2.8,2.8,0.0274,3,14,1,10u / Effective capacitance and HF loop at installation required,HOLD
+C202,JawP,BUY,GRM21BR71E105KA99L,small capacitor,estimate,2.3,1.5,1.5,0.0052,3,14,1,1u / Effective capacitance and HF loop at installation required,HOLD
+C203,JawP,BUY,GRM188R71H103KA01D,small capacitor,estimate,2.3,1.5,1.5,0.0052,3,14,1,10n / Effective capacitance and HF loop at installation required,HOLD
+C204,JawP,BUY,GRM31CR71E106KA12L,MLCC,estimate,3.5,2.8,2.8,0.0274,3,14,1,10u / Effective capacitance and HF loop at installation required,HOLD
+C205,JawP,BUY,GRM21BR71E105KA99L,small capacitor,estimate,2.3,1.5,1.5,0.0052,3,14,1,1u / Effective capacitance and HF loop at installation required,HOLD
+C206,JawP,BUY,GRM188R71H103KA01D,small capacitor,estimate,2.3,1.5,1.5,0.0052,3,14,1,10n / Effective capacitance and HF loop at installation required,HOLD
+C207,JawP,BUY,GRM188R71H104KA93D,small capacitor,estimate,2.3,1.5,1.5,0.0052,3,14,1,100n / Effective capacitance and HF loop at installation required,HOLD
+C208,JawP,BUY,GRM188R71H104KA93D,small capacitor,estimate,2.3,1.5,1.5,0.0052,3,14,1,100n / Effective capacitance and HF loop at installation required,HOLD
+C209,JawP,BUY,GRM188R71H104KA93D,small capacitor,estimate,2.3,1.5,1.5,0.0052,3,14,1,100n / Effective capacitance and HF loop at installation required,HOLD
+C210,JawP,BUY,GRM188R71H104KA93D,small capacitor,estimate,2.3,1.5,1.5,0.0052,3,14,1,100n / Effective capacitance and HF loop at installation required,HOLD
+U203,JawP,BUY,ADS1220IPWR,precision or power IC,estimate,13,11,3,0.429,3,14,1,"ADC / PW package. Internal reference, clock tied low.",HOLD
+R206,JawP,BUY,RC0603FR-0710KL,resistor,estimate,2,1,1,0.002,3,14,1,10k / 10k / verify rating and drift,HOLD
+R207,JawP,BUY,RC0603FR-0710KL,resistor,estimate,2,1,1,0.002,3,14,1,10k / 10k / verify rating and drift,HOLD
+R208,JawP,BUY,RC0603FR-071ML,resistor,estimate,2,1,1,0.002,3,14,1,1M / 1M / verify rating and drift,HOLD
+R209,JawP,BUY,RC0603FR-071ML,resistor,estimate,2,1,1,0.002,3,14,1,1M / 1M / verify rating and drift,HOLD
+C211,JawP,BUY,GRM21BR71E105KA99L,small capacitor,estimate,2.3,1.5,1.5,0.0052,3,14,1,1u / Effective capacitance and HF loop at installation required,HOLD
+C212,JawP,RFQ,OPEN,small capacitor,estimate,2.3,1.5,1.5,0.0052,3,14,1,10n C0G / Effective capacitance and HF loop at installation required,HOLD
+C213,JawP,BUY,GRM1885C1H101JA01D,small capacitor,estimate,2.3,1.5,1.5,0.0052,3,14,1,100p C0G / Effective capacitance and HF loop at installation required,HOLD
+C214,JawP,BUY,GRM1885C1H101JA01D,small capacitor,estimate,2.3,1.5,1.5,0.0052,3,14,1,100p C0G / Effective capacitance and HF loop at installation required,HOLD
+D201,JawP,RFQ,OPEN,indicator or diode,estimate,4,3,2,0.024,3,14,1,Clamp / Require individual low-leakage diode. Verify unpowered fault current.,HOLD
+D202,JawP,RFQ,OPEN,indicator or diode,estimate,4,3,2,0.024,3,14,1,Clamp / Require individual low-leakage diode. Verify unpowered fault current.,HOLD
+U204,JawP,RFQ,RFQ-U204,unresolved function,estimate,15,10,5,0.75,3,14,1,Rail clamps + off  / Rail clamps + off sink,HOLD
+TP201,JawP,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Guarded independent test points,HOLD
+R210,JawP,BUY,RT0603BRD0720KL,resistor,estimate,2,1,1,0.002,3,14,1,20.0k 0.1% / 20.0k 0.1% / verify rating and drift,HOLD
+U205,JawP,RFQ,RFQ-U205,unresolved function,estimate,15,10,5,0.75,3,14,1,Cable clamps + lim / Cable clamps + limits,HOLD
+C215,JawP,BUY,GRM188R71H104KA93D,small capacitor,estimate,2.3,1.5,1.5,0.0052,3,14,1,100n / Effective capacitance and HF loop at installation required,HOLD
+U206,JawP,BUY,TLV9001IDBVR,small IC,estimate,5,5,2,0.05,3,14,1,NTC buffer / Gain one,HOLD
+C90147,JawP,BUY,GRM188R71H104KA93D,small capacitor,estimate,2.3,1.5,1.5,0.0052,3,14,1,100n / Effective capacitance and HF loop at installation required,HOLD
+R211,JawP,BUY,RC0603FR-07100RL,resistor,estimate,2,1,1,0.002,3,14,1,100R / 100R / verify rating and drift,HOLD
+C216,JawP,BUY,GRM188R71H102KA01D,small capacitor,estimate,2.3,1.5,1.5,0.0052,3,14,1,1n / Effective capacitance and HF loop at installation required,HOLD
+U207,JawP,RFQ,RFQ-U207,unresolved function,estimate,15,10,5,0.75,3,14,1,Independent raw wi / Independent raw window,HOLD
+U208,JawP,RFQ,RFQ-U208,unresolved function,estimate,15,10,5,0.75,3,14,1,Profile thresholds / Profile thresholds,HOLD
+R212,JawP,BUY,RC0603FR-07470RL,resistor,estimate,2,1,1,0.002,3,14,1,470R / LED limit TBD / verify rating and drift,HOLD
+U209,JawP,BUY,LTV-817S,small IC,estimate,5,5,2,0.05,3,14,1,Temp OK / Check CTR at both rail corners,HOLD
+R213,JawP,BUY,RC0603FR-0710KL,resistor,estimate,2,1,1,0.002,3,14,1,10k / 10k / verify rating and drift,HOLD
+TP202,JawP,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Guarded independent test points,HOLD
+J7501,JawP,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Control R1,HOLD
+J7502,JawP,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Control R1,HOLD
+J7503,JawP,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Control R1,HOLD
+J7504,JawP,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Control R1,HOLD
+J7505,JawP,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Control R1,HOLD
+J7506,JawP,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Control R1,HOLD
+J7507,JawP,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Control R1,HOLD
+J7508,JawP,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Control R1,HOLD
+J90004,JawP,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / H01 protected clamp pigtail. No excitation with contacts open,HOLD
+K90009,JawP,RFQ,RFQ-K,relay and mirror,estimate,20,10,12,2.4,3,14,1,"5 sense poles / Individually proved low EMF sense contacts, including thermistor return",HOLD
+U90099,JawP,RFQ,RFQ-U,unresolved function,estimate,15,10,5,0.75,3,14,1,Jaw timer / Separate hardware 50 to 60 ms frame timer and challenge response. Prove rising and falling edges.,HOLD
+U901,JawN,BUY,ISOW7741DFMR,precision or power IC,estimate,13,11,3,0.429,3,14,1,isoPower / ISOW7741 DFM. Keep jaw and station grounds apart.,HOLD
+R901,JawN,BUY,RC0603FR-0710KL,resistor,estimate,2,1,1,0.002,3,14,1,10k / 10k / verify rating and drift,HOLD
+R902,JawN,BUY,RC0603FR-0710KL,resistor,estimate,2,1,1,0.002,3,14,1,10k / 10k / verify rating and drift,HOLD
+R903,JawN,BUY,RC0603FR-0747KL,resistor,estimate,2,1,1,0.002,3,14,1,47k / 47k / verify rating and drift,HOLD
+R904,JawN,BUY,RC0603FR-0710KL,resistor,estimate,2,1,1,0.002,3,14,1,10k / 10k / verify rating and drift,HOLD
+FB901,JawN,BUY,BLM18AG601SN1D,ferrite,estimate,2,1,1,0.002,3,14,1,"Ferrite / Check current, ripple and startup. No inter-island ties.",HOLD
+U902,JawN,BUY,ISO7710DR,precision or power IC,estimate,13,11,3,0.429,3,14,1,DRDY / Fail high return. Check startup and open line.,HOLD
+C90148,JawN,BUY,GRM188R71H104KA93D,small capacitor,estimate,2.3,1.5,1.5,0.0052,3,14,1,100n / Effective capacitance and HF loop at installation required,HOLD
+C90149,JawN,BUY,GRM188R71H104KA93D,small capacitor,estimate,2.3,1.5,1.5,0.0052,3,14,1,100n / Effective capacitance and HF loop at installation required,HOLD
+R905,JawN,BUY,RC0603FR-0710KL,resistor,estimate,2,1,1,0.002,3,14,1,10k / 10k / verify rating and drift,HOLD
+C901,JawN,BUY,GRM31CR71E106KA12L,MLCC,estimate,3.5,2.8,2.8,0.0274,3,14,1,10u / Effective capacitance and HF loop at installation required,HOLD
+C902,JawN,BUY,GRM21BR71E105KA99L,small capacitor,estimate,2.3,1.5,1.5,0.0052,3,14,1,1u / Effective capacitance and HF loop at installation required,HOLD
+C903,JawN,BUY,GRM188R71H103KA01D,small capacitor,estimate,2.3,1.5,1.5,0.0052,3,14,1,10n / Effective capacitance and HF loop at installation required,HOLD
+C904,JawN,BUY,GRM31CR71E106KA12L,MLCC,estimate,3.5,2.8,2.8,0.0274,3,14,1,10u / Effective capacitance and HF loop at installation required,HOLD
+C905,JawN,BUY,GRM21BR71E105KA99L,small capacitor,estimate,2.3,1.5,1.5,0.0052,3,14,1,1u / Effective capacitance and HF loop at installation required,HOLD
+C906,JawN,BUY,GRM188R71H103KA01D,small capacitor,estimate,2.3,1.5,1.5,0.0052,3,14,1,10n / Effective capacitance and HF loop at installation required,HOLD
+C907,JawN,BUY,GRM188R71H104KA93D,small capacitor,estimate,2.3,1.5,1.5,0.0052,3,14,1,100n / Effective capacitance and HF loop at installation required,HOLD
+C908,JawN,BUY,GRM188R71H104KA93D,small capacitor,estimate,2.3,1.5,1.5,0.0052,3,14,1,100n / Effective capacitance and HF loop at installation required,HOLD
+C909,JawN,BUY,GRM188R71H104KA93D,small capacitor,estimate,2.3,1.5,1.5,0.0052,3,14,1,100n / Effective capacitance and HF loop at installation required,HOLD
+C910,JawN,BUY,GRM188R71H104KA93D,small capacitor,estimate,2.3,1.5,1.5,0.0052,3,14,1,100n / Effective capacitance and HF loop at installation required,HOLD
+U903,JawN,BUY,ADS1220IPWR,precision or power IC,estimate,13,11,3,0.429,3,14,1,"ADC / PW package. Internal reference, clock tied low.",HOLD
+R906,JawN,BUY,RC0603FR-0710KL,resistor,estimate,2,1,1,0.002,3,14,1,10k / 10k / verify rating and drift,HOLD
+R907,JawN,BUY,RC0603FR-0710KL,resistor,estimate,2,1,1,0.002,3,14,1,10k / 10k / verify rating and drift,HOLD
+R908,JawN,BUY,RC0603FR-071ML,resistor,estimate,2,1,1,0.002,3,14,1,1M / 1M / verify rating and drift,HOLD
+R909,JawN,BUY,RC0603FR-071ML,resistor,estimate,2,1,1,0.002,3,14,1,1M / 1M / verify rating and drift,HOLD
+C911,JawN,BUY,GRM21BR71E105KA99L,small capacitor,estimate,2.3,1.5,1.5,0.0052,3,14,1,1u / Effective capacitance and HF loop at installation required,HOLD
+C912,JawN,RFQ,OPEN,small capacitor,estimate,2.3,1.5,1.5,0.0052,3,14,1,10n C0G / Effective capacitance and HF loop at installation required,HOLD
+C913,JawN,BUY,GRM1885C1H101JA01D,small capacitor,estimate,2.3,1.5,1.5,0.0052,3,14,1,100p C0G / Effective capacitance and HF loop at installation required,HOLD
+C914,JawN,BUY,GRM1885C1H101JA01D,small capacitor,estimate,2.3,1.5,1.5,0.0052,3,14,1,100p C0G / Effective capacitance and HF loop at installation required,HOLD
+D901,JawN,RFQ,OPEN,indicator or diode,estimate,4,3,2,0.024,3,14,1,Clamp / Require individual low-leakage diode. Verify unpowered fault current.,HOLD
+D902,JawN,RFQ,OPEN,indicator or diode,estimate,4,3,2,0.024,3,14,1,Clamp / Require individual low-leakage diode. Verify unpowered fault current.,HOLD
+U904,JawN,RFQ,RFQ-U904,unresolved function,estimate,15,10,5,0.75,3,14,1,Rail clamps + off  / Rail clamps + off sink,HOLD
+TP901,JawN,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Guarded independent test points,HOLD
+R910,JawN,BUY,RT0603BRD0720KL,resistor,estimate,2,1,1,0.002,3,14,1,20.0k 0.1% / 20.0k 0.1% / verify rating and drift,HOLD
+U905,JawN,RFQ,RFQ-U905,unresolved function,estimate,15,10,5,0.75,3,14,1,Cable clamps + lim / Cable clamps + limits,HOLD
+C915,JawN,BUY,GRM188R71H104KA93D,small capacitor,estimate,2.3,1.5,1.5,0.0052,3,14,1,100n / Effective capacitance and HF loop at installation required,HOLD
+U906,JawN,BUY,TLV9001IDBVR,small IC,estimate,5,5,2,0.05,3,14,1,NTC buffer / Gain one,HOLD
+C90150,JawN,BUY,GRM188R71H104KA93D,small capacitor,estimate,2.3,1.5,1.5,0.0052,3,14,1,100n / Effective capacitance and HF loop at installation required,HOLD
+R911,JawN,BUY,RC0603FR-07100RL,resistor,estimate,2,1,1,0.002,3,14,1,100R / 100R / verify rating and drift,HOLD
+C916,JawN,BUY,GRM188R71H102KA01D,small capacitor,estimate,2.3,1.5,1.5,0.0052,3,14,1,1n / Effective capacitance and HF loop at installation required,HOLD
+U907,JawN,RFQ,RFQ-U907,unresolved function,estimate,15,10,5,0.75,3,14,1,Independent raw wi / Independent raw window,HOLD
+U908,JawN,RFQ,RFQ-U908,unresolved function,estimate,15,10,5,0.75,3,14,1,Profile thresholds / Profile thresholds,HOLD
+R912,JawN,BUY,RC0603FR-07470RL,resistor,estimate,2,1,1,0.002,3,14,1,470R / LED limit TBD / verify rating and drift,HOLD
+U909,JawN,BUY,LTV-817S,small IC,estimate,5,5,2,0.05,3,14,1,Temp OK / Check CTR at both rail corners,HOLD
+R913,JawN,BUY,RC0603FR-0710KL,resistor,estimate,2,1,1,0.002,3,14,1,10k / 10k / verify rating and drift,HOLD
+TP902,JawN,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Guarded independent test points,HOLD
+J7511,JawN,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Control R1,HOLD
+J7512,JawN,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Control R1,HOLD
+J7513,JawN,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Control R1,HOLD
+J7514,JawN,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Control R1,HOLD
+J7515,JawN,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Control R1,HOLD
+J7516,JawN,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Control R1,HOLD
+J7517,JawN,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Control R1,HOLD
+J7518,JawN,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Control R1,HOLD
+J90005,JawN,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / H01 protected clamp pigtail. No excitation with contacts open,HOLD
+K90010,JawN,RFQ,RFQ-K,relay and mirror,estimate,20,10,12,2.4,3,14,1,"5 sense poles / Individually proved low EMF sense contacts, including thermistor return",HOLD
+U90100,JawN,RFQ,RFQ-U,unresolved function,estimate,15,10,5,0.75,3,14,1,Jaw timer / Separate hardware 50 to 60 ms frame timer and challenge response. Prove rising and falling edges.,HOLD
+U301,Raw,RFQ,RFQ-U301,unresolved function,estimate,15,10,5,0.75,3,14,1,Buffered reference / Buffered references,HOLD
+C301,Raw,BUY,GRM188R71H104KA93D,small capacitor,estimate,2.3,1.5,1.5,0.0052,3,14,1,100n / Effective capacitance and HF loop at installation required,HOLD
+C302,Raw,BUY,GRM188R71H104KA93D,small capacitor,estimate,2.3,1.5,1.5,0.0052,3,14,1,100n / Effective capacitance and HF loop at installation required,HOLD
+R301,Raw,RFQ,OPEN,resistor,estimate,2,1,1,0.002,3,14,1,460k matched / 460k matched / verify rating and drift,HOLD
+R302,Raw,RFQ,OPEN,resistor,estimate,2,1,1,0.002,3,14,1,460k matched / 460k matched / verify rating and drift,HOLD
+R303,Raw,RFQ,OPEN,resistor,estimate,2,1,1,0.002,3,14,1,20k matched / 20k matched / verify rating and drift,HOLD
+R304,Raw,RFQ,OPEN,resistor,estimate,2,1,1,0.002,3,14,1,20k matched / 20k matched / verify rating and drift,HOLD
+C303,Raw,RFQ,OPEN,small capacitor,estimate,2.3,1.5,1.5,0.0052,3,14,1,Match / TBD / Effective capacitance and HF loop at installation required,HOLD
+C304,Raw,RFQ,OPEN,small capacitor,estimate,2.3,1.5,1.5,0.0052,3,14,1,Match / TBD / Effective capacitance and HF loop at installation required,HOLD
+U302,Raw,BUY,TLV9001IDBVR,small IC,estimate,5,5,2,0.05,3,14,1,Difference / Validate bias/offset versus calibration budget.,HOLD
+C90151,Raw,BUY,GRM188R71H104KA93D,small capacitor,estimate,2.3,1.5,1.5,0.0052,3,14,1,100n / Effective capacitance and HF loop at installation required,HOLD
+U304,Raw,RFQ,RFQ-U304,unresolved function,estimate,15,10,5,0.75,3,14,1,ADC clamp + driver / ADC clamp + driver,HOLD
+R305,Raw,RFQ,OPEN,resistor,estimate,2,1,1,0.002,3,14,1,480k matched / 480k matched / verify rating and drift,HOLD
+R306,Raw,RFQ,OPEN,resistor,estimate,2,1,1,0.002,3,14,1,480k matched / 480k matched / verify rating and drift,HOLD
+R307,Raw,RFQ,OPEN,resistor,estimate,2,1,1,0.002,3,14,1,20k matched / 20k matched / verify rating and drift,HOLD
+R308,Raw,RFQ,OPEN,resistor,estimate,2,1,1,0.002,3,14,1,20k matched / 20k matched / verify rating and drift,HOLD
+C305,Raw,RFQ,OPEN,small capacitor,estimate,2.3,1.5,1.5,0.0052,3,14,1,Match / TBD / Effective capacitance and HF loop at installation required,HOLD
+C306,Raw,RFQ,OPEN,small capacitor,estimate,2.3,1.5,1.5,0.0052,3,14,1,Match / TBD / Effective capacitance and HF loop at installation required,HOLD
+U303,Raw,BUY,TLV9001IDBVR,small IC,estimate,5,5,2,0.05,3,14,1,Difference / Validate bias/offset versus calibration budget.,HOLD
+C90152,Raw,BUY,GRM188R71H104KA93D,small capacitor,estimate,2.3,1.5,1.5,0.0052,3,14,1,100n / Effective capacitance and HF loop at installation required,HOLD
+U305,Raw,RFQ,RFQ-U305,unresolved function,estimate,15,10,5,0.75,3,14,1,ADC clamp + driver / ADC clamp + driver,HOLD
+R309,Raw,RFQ,OPEN,HV series,estimate,6,3,2,0.036,3,14,1,1M HV / 1M HV / verify rating and drift,HOLD
+K301,Raw,RFQ,RFQ-K301,relay and mirror,estimate,20,10,12,2.4,3,14,1,Off-state reed NO / Off-state reed NO,HOLD
+R310,Raw,RFQ,OPEN,HV series,estimate,6,3,2,0.036,3,14,1,1M HV / 1M HV / verify rating and drift,HOLD
+K302,Raw,RFQ,RFQ-K302,relay and mirror,estimate,20,10,12,2.4,3,14,1,Off-state reed NO / Off-state reed NO,HOLD
+U307,Raw,BUY,INA241A4IDDFR,small IC,estimate,5,5,2,0.05,3,14,1,CSA / Independent post-breaker signed current crosscheck. DDF pin map.,HOLD
+C307,Raw,BUY,GRM188R71H104KA93D,small capacitor,estimate,2.3,1.5,1.5,0.0052,3,14,1,100n / Effective capacitance and HF loop at installation required,HOLD
+R311,Raw,BUY,RC0603FR-071KL,resistor,estimate,2,1,1,0.002,3,14,1,1k / 1k / verify rating and drift,HOLD
+C308,Raw,BUY,GRM188R71H103KA01D,small capacitor,estimate,2.3,1.5,1.5,0.0052,3,14,1,10n / Effective capacitance and HF loop at installation required,HOLD
+U308,Raw,RFQ,RFQ-U308,unresolved function,estimate,15,10,5,0.75,3,14,1,Fast profile compa / Fast profile comparator,HOLD
+U309,Raw,RFQ,RFQ-U309,unresolved function,estimate,15,10,5,0.75,3,14,1,Signed start / run / Signed start / run windows,HOLD
+TP301,Raw,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Guarded independent test points,HOLD
+TP302,Raw,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Guarded independent test points,HOLD
+R312,Raw,RFQ,OPEN,resistor,estimate,2,1,1,0.002,3,14,1,950k / 950k / verify rating and drift,HOLD
+R313,Raw,RFQ,OPEN,resistor,estimate,2,1,1,0.002,3,14,1,950k / 950k / verify rating and drift,HOLD
+R314,Raw,BUY,RC0603FR-07100KL,resistor,estimate,2,1,1,0.002,3,14,1,100k / 100k / verify rating and drift,HOLD
+U310,Raw,RFQ,RFQ-U310,unresolved function,estimate,15,10,5,0.75,3,14,1,Buffer / LPF / pro / Buffer / LPF / protect,HOLD
+R315,Raw,RFQ,OPEN,resistor,estimate,2,1,1,0.002,3,14,1,950k / 950k / verify rating and drift,HOLD
+R316,Raw,RFQ,OPEN,resistor,estimate,2,1,1,0.002,3,14,1,950k / 950k / verify rating and drift,HOLD
+R317,Raw,BUY,RC0603FR-07100KL,resistor,estimate,2,1,1,0.002,3,14,1,100k / 100k / verify rating and drift,HOLD
+U311,Raw,RFQ,RFQ-U311,unresolved function,estimate,15,10,5,0.75,3,14,1,Buffer / LPF / pro / Buffer / LPF / protect,HOLD
+R318,Raw,RFQ,OPEN,resistor,estimate,2,1,1,0.002,3,14,1,950k / 950k / verify rating and drift,HOLD
+R319,Raw,RFQ,OPEN,resistor,estimate,2,1,1,0.002,3,14,1,950k / 950k / verify rating and drift,HOLD
+R320,Raw,BUY,RC0603FR-07100KL,resistor,estimate,2,1,1,0.002,3,14,1,100k / 100k / verify rating and drift,HOLD
+U312,Raw,RFQ,RFQ-U312,unresolved function,estimate,15,10,5,0.75,3,14,1,Buffer / LPF / pro / Buffer / LPF / protect,HOLD
+R321,Raw,RFQ,OPEN,resistor,estimate,2,1,1,0.002,3,14,1,950k / 950k / verify rating and drift,HOLD
+R322,Raw,RFQ,OPEN,resistor,estimate,2,1,1,0.002,3,14,1,950k / 950k / verify rating and drift,HOLD
+R323,Raw,BUY,RC0603FR-07100KL,resistor,estimate,2,1,1,0.002,3,14,1,100k / 100k / verify rating and drift,HOLD
+U313,Raw,RFQ,RFQ-U313,unresolved function,estimate,15,10,5,0.75,3,14,1,Buffer / LPF / pro / Buffer / LPF / protect,HOLD
+U315,Raw,RFQ,RFQ-U315,unresolved function,estimate,15,10,5,0.75,3,14,1,Tap / bus comparat / Tap / bus comparators,HOLD
+U90101,Raw,RFQ,RFQ-U,unresolved function,estimate,15,10,5,0.75,3,14,1,Isolated tee / Isolated tee measurement. Never return across K_R.,HOLD
+J7521,Raw,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Control R1. Buffered low voltage only,HOLD
+J7522,Raw,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Control R1. Buffered low voltage only,HOLD
+J7523,Raw,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Control R1. Buffered low voltage only,HOLD
+J7524,Raw,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Control R1. Buffered low voltage only,HOLD
+J7525,Raw,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Control R1. Buffered low voltage only,HOLD
+J7526,Raw,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Control R1. Buffered low voltage only,HOLD
+J7527,Raw,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Control R1. Buffered low voltage only,HOLD
+J7528,Raw,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Control R1. Buffered low voltage only,HOLD
+J7601,Station,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Control R1,HOLD
+J7602,Station,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Control R1,HOLD
+J7603,Station,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Control R1,HOLD
+J7604,Station,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Control R1,HOLD
+J7605,Station,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Control R1,HOLD
+J7606,Station,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Control R1,HOLD
+J7607,Station,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Control R1,HOLD
+J7608,Station,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Control R1,HOLD
+J7611,Station,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Control R1,HOLD
+J7612,Station,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Control R1,HOLD
+J7613,Station,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Control R1,HOLD
+J7614,Station,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Control R1,HOLD
+J7615,Station,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Control R1,HOLD
+J7616,Station,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Control R1,HOLD
+J7617,Station,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Control R1,HOLD
+J7618,Station,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Control R1,HOLD
+TP8403,Station,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Control R1. Probe needs dedicated wire/strain review.,HOLD
+TP8404,Station,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Control R1. Probe needs dedicated wire/strain review.,HOLD
+TP8405,Station,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Control R1. Probe needs dedicated wire/strain review.,HOLD
+TP1216,Station,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Control R1. Probe needs dedicated wire/strain review.,HOLD
+TP1304,Station,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Control R1. Probe needs dedicated wire/strain review.,HOLD
+TP1305,Station,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Control R1. Probe needs dedicated wire/strain review.,HOLD
+TP1309,Station,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Control R1. Probe needs dedicated wire/strain review.,HOLD
+TP1312,Station,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Control R1. Probe needs dedicated wire/strain review.,HOLD
+TP1351,Station,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Control R1. Probe needs dedicated wire/strain review.,HOLD
+TP1207,Station,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Control R1. Probe needs dedicated wire/strain review.,HOLD
+R90171,Station,BUY,RC0603FR-0710KL,resistor,estimate,2,1,1,0.002,3,14,1,10k / 0603 signal unless explicit rating. Check installed error.,HOLD
+U90102,Station,BUY,SN74LVC1G04DBVR,small IC,estimate,5,5,2,0.05,3,14,1,Invert / 5 V tolerant. Trip output falls on high fault.,HOLD
+C90153,Station,BUY,GRM188R71H104KA93D,small capacitor,estimate,2.3,1.5,1.5,0.0052,3,14,1,100n / Effective capacitance and HF loop at installation required,HOLD
+R90172,Station,BUY,RC0603FR-0710KL,resistor,estimate,2,1,1,0.002,3,14,1,10k / 0603 signal unless explicit rating. Check installed error.,HOLD
+U90103,Station,BUY,SN74LVC1G04DBVR,small IC,estimate,5,5,2,0.05,3,14,1,Invert / 5 V tolerant. Trip output falls on high fault.,HOLD
+C90154,Station,BUY,GRM188R71H104KA93D,small capacitor,estimate,2.3,1.5,1.5,0.0052,3,14,1,100n / Effective capacitance and HF loop at installation required,HOLD
+R90173,Station,BUY,RC0603FR-0710KL,resistor,estimate,2,1,1,0.002,3,14,1,10k / 0603 signal unless explicit rating. Check installed error.,HOLD
+U90104,Station,BUY,SN74LVC1G04DBVR,small IC,estimate,5,5,2,0.05,3,14,1,Invert / 5 V tolerant. Trip output falls on high fault.,HOLD
+C90155,Station,BUY,GRM188R71H104KA93D,small capacitor,estimate,2.3,1.5,1.5,0.0052,3,14,1,100n / Effective capacitance and HF loop at installation required,HOLD
+R90174,Station,BUY,RC0603FR-0710KL,resistor,estimate,2,1,1,0.002,3,14,1,10k / 0603 signal unless explicit rating. Check installed error.,HOLD
+U90105,Station,BUY,SN74LVC1G04DBVR,small IC,estimate,5,5,2,0.05,3,14,1,Invert / 5 V tolerant. Trip output falls on high fault.,HOLD
+C90156,Station,BUY,GRM188R71H104KA93D,small capacitor,estimate,2.3,1.5,1.5,0.0052,3,14,1,100n / Effective capacitance and HF loop at installation required,HOLD
+R90175,Station,BUY,RC0603FR-0710KL,resistor,estimate,2,1,1,0.002,3,14,1,10k / 0603 signal unless explicit rating. Check installed error.,HOLD
+U90106,Station,BUY,SN74LVC1G04DBVR,small IC,estimate,5,5,2,0.05,3,14,1,Invert / 5 V tolerant. Trip output falls on high fault.,HOLD
+C90157,Station,BUY,GRM188R71H104KA93D,small capacitor,estimate,2.3,1.5,1.5,0.0052,3,14,1,100n / Effective capacitance and HF loop at installation required,HOLD
+R90176,Station,BUY,RC0603FR-0710KL,resistor,estimate,2,1,1,0.002,3,14,1,10k / 0603 signal unless explicit rating. Check installed error.,HOLD
+U90107,Station,BUY,SN74LVC1G04DBVR,small IC,estimate,5,5,2,0.05,3,14,1,Invert / 5 V tolerant. Trip output falls on high fault.,HOLD
+C90158,Station,BUY,GRM188R71H104KA93D,small capacitor,estimate,2.3,1.5,1.5,0.0052,3,14,1,100n / Effective capacitance and HF loop at installation required,HOLD
+U90108,Station,RFQ,RFQ-U,independent proof block,estimate,26,20,7,3.64,3,14,1,"Settings proof / Independent physical profile, signed hardware setting, session, age and peak supervision. Never software-only.",HOLD
+U90109,Station,BUY,SN74LVC1G11DBVR,small IC,estimate,5,5,2,0.05,3,14,1,AND3 / positive proofs,HOLD
+C90159,Station,BUY,GRM188R71H104KA93D,small capacitor,estimate,2.3,1.5,1.5,0.0052,3,14,1,100n / Effective capacitance and HF loop at installation required,HOLD
+U90110,Station,BUY,SN74LVC1G11DBVR,small IC,estimate,5,5,2,0.05,3,14,1,AND3 / positive proofs,HOLD
+C90160,Station,BUY,GRM188R71H104KA93D,small capacitor,estimate,2.3,1.5,1.5,0.0052,3,14,1,100n / Effective capacitance and HF loop at installation required,HOLD
+U90111,Station,BUY,SN74LVC1G11DBVR,small IC,estimate,5,5,2,0.05,3,14,1,AND3 / positive proofs,HOLD
+C90161,Station,BUY,GRM188R71H104KA93D,small capacitor,estimate,2.3,1.5,1.5,0.0052,3,14,1,100n / Effective capacitance and HF loop at installation required,HOLD
+U90112,Station,RFQ,RFQ-U,unresolved function,estimate,15,10,5,0.75,3,14,1,"Decoder A / Isolated differential receiver with independent high and low duration proof, local reference and watchdog",HOLD
+U90113,Station,BUY,SN74LVC1G11DBVR,small IC,estimate,5,5,2,0.05,3,14,1,AND3 / positive proofs,HOLD
+C90162,Station,BUY,GRM188R71H104KA93D,small capacitor,estimate,2.3,1.5,1.5,0.0052,3,14,1,100n / Effective capacitance and HF loop at installation required,HOLD
+U90114,Station,BUY,SN74LVC1G11DBVR,small IC,estimate,5,5,2,0.05,3,14,1,AND3 / positive proofs,HOLD
+C90163,Station,BUY,GRM188R71H104KA93D,small capacitor,estimate,2.3,1.5,1.5,0.0052,3,14,1,100n / Effective capacitance and HF loop at installation required,HOLD
+U90115,Station,BUY,SN74LVC1G11DBVR,small IC,estimate,5,5,2,0.05,3,14,1,AND3 / positive proofs,HOLD
+C90164,Station,BUY,GRM188R71H104KA93D,small capacitor,estimate,2.3,1.5,1.5,0.0052,3,14,1,100n / Effective capacitance and HF loop at installation required,HOLD
+U90116,Station,BUY,SN74LVC1G74DCUR,small IC,estimate,5,5,2,0.05,3,14,1,DFF / Dominant clear. No asynchronous preset. Clock rising only.,HOLD
+C90165,Station,BUY,GRM188R71H104KA93D,small capacitor,estimate,2.3,1.5,1.5,0.0052,3,14,1,100n / Effective capacitance and HF loop at installation required,HOLD
+U90117,Station,RFQ,RFQ-U,independent proof block,estimate,26,20,7,3.64,3,14,1,History A / External clock loss detector independent of PWM_REQ. Reset only under dead proof and manual release. Manual arm clocks tested state.,HOLD
+U90118,Station,RFQ,RFQ-U,unresolved function,estimate,15,10,5,0.75,3,14,1,"Decoder B / Isolated differential receiver with independent high and low duration proof, local reference and watchdog",HOLD
+U90119,Station,BUY,SN74LVC1G11DBVR,small IC,estimate,5,5,2,0.05,3,14,1,AND3 / positive proofs,HOLD
+C90166,Station,BUY,GRM188R71H104KA93D,small capacitor,estimate,2.3,1.5,1.5,0.0052,3,14,1,100n / Effective capacitance and HF loop at installation required,HOLD
+U90120,Station,BUY,SN74LVC1G11DBVR,small IC,estimate,5,5,2,0.05,3,14,1,AND3 / positive proofs,HOLD
+C90167,Station,BUY,GRM188R71H104KA93D,small capacitor,estimate,2.3,1.5,1.5,0.0052,3,14,1,100n / Effective capacitance and HF loop at installation required,HOLD
+U90121,Station,BUY,SN74LVC1G11DBVR,small IC,estimate,5,5,2,0.05,3,14,1,AND3 / positive proofs,HOLD
+C90168,Station,BUY,GRM188R71H104KA93D,small capacitor,estimate,2.3,1.5,1.5,0.0052,3,14,1,100n / Effective capacitance and HF loop at installation required,HOLD
+U90122,Station,BUY,SN74LVC1G74DCUR,small IC,estimate,5,5,2,0.05,3,14,1,DFF / Dominant clear. No asynchronous preset. Clock rising only.,HOLD
+C90169,Station,BUY,GRM188R71H104KA93D,small capacitor,estimate,2.3,1.5,1.5,0.0052,3,14,1,100n / Effective capacitance and HF loop at installation required,HOLD
+U90123,Station,RFQ,RFQ-U,independent proof block,estimate,26,20,7,3.64,3,14,1,History B / External clock loss detector independent of PWM_REQ. Reset only under dead proof and manual release. Manual arm clocks tested state.,HOLD
+U90124,Station,BUY,SN74LVC1G11DBVR,small IC,estimate,5,5,2,0.05,3,14,1,AND3 / positive proofs,HOLD
+C90170,Station,BUY,GRM188R71H104KA93D,small capacitor,estimate,2.3,1.5,1.5,0.0052,3,14,1,100n / Effective capacitance and HF loop at installation required,HOLD
+U90125,Station,BUY,SN74LVC1G11DBVR,small IC,estimate,5,5,2,0.05,3,14,1,AND3 / positive proofs,HOLD
+C90171,Station,BUY,GRM188R71H104KA93D,small capacitor,estimate,2.3,1.5,1.5,0.0052,3,14,1,100n / Effective capacitance and HF loop at installation required,HOLD
+U90126,Station,BUY,SN74LVC1G11DBVR,small IC,estimate,5,5,2,0.05,3,14,1,AND3 / positive proofs,HOLD
+C90172,Station,BUY,GRM188R71H104KA93D,small capacitor,estimate,2.3,1.5,1.5,0.0052,3,14,1,100n / Effective capacitance and HF loop at installation required,HOLD
+U90127,Station,BUY,SN74LVC1G11DBVR,small IC,estimate,5,5,2,0.05,3,14,1,AND3 / positive proofs,HOLD
+C90173,Station,BUY,GRM188R71H104KA93D,small capacitor,estimate,2.3,1.5,1.5,0.0052,3,14,1,100n / Effective capacitance and HF loop at installation required,HOLD
+R90177,Station,DNP,DNP,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,OPEN / No PWM request from external consent,HOLD
+R90178,Station,BUY,RC0603FR-0710KL,resistor,estimate,2,1,1,0.002,3,14,1,10k / 0603 signal unless explicit rating. Check installed error.,HOLD
+U90128,Station,BUY,SN74LVC1G11DBVR,small IC,estimate,5,5,2,0.05,3,14,1,AND3 / positive proofs,HOLD
+C90174,Station,BUY,GRM188R71H104KA93D,small capacitor,estimate,2.3,1.5,1.5,0.0052,3,14,1,100n / Effective capacitance and HF loop at installation required,HOLD
+U90129,Station,BUY,SN74LVC1G11DBVR,small IC,estimate,5,5,2,0.05,3,14,1,AND3 / positive proofs,HOLD
+C90175,Station,BUY,GRM188R71H104KA93D,small capacitor,estimate,2.3,1.5,1.5,0.0052,3,14,1,100n / Effective capacitance and HF loop at installation required,HOLD
+R90179,Station,DNP,DNP,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,OPEN / No overcurrent latch reset request,HOLD
+R90180,Station,BUY,RC0603FR-0710KL,resistor,estimate,2,1,1,0.002,3,14,1,10k / 0603 signal unless explicit rating. Check installed error.,HOLD
+Q90005,Station,BUY,BSS138W-7-F,small switch,estimate,3,3,1.5,0.0135,3,14,1,"N-FET / Independent pull-down, positive control.",HOLD
+R90181,Station,DNP,DNP,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,OPEN / No OVP latch reset,HOLD
+Q90006,Station,BUY,BSS138W-7-F,small switch,estimate,3,3,1.5,0.0135,3,14,1,"N-FET / Independent pull-down, positive control.",HOLD
+R90182,Station,DNP,DNP,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,OPEN / No OVP latch reset,HOLD
+TP90045,Station,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Independent reset timing test,HOLD
+U90130,Disconnect,BUY,SCW03A-12,DIP plus leads,candidate,31.8,20.3,16.01,10.3351,3,14,1,"ISO 12V / 9–18 V primary, check minimum load, creepage and transients",HOLD
+C90176,Disconnect,BUY,GRM21BR71E105KA99L,small capacitor,estimate,2.3,1.5,1.5,0.0052,3,14,1,1u / Effective capacitance and HF loop at installation required,HOLD
+C90177,Disconnect,BUY,GRM21BR71E105KA99L,small capacitor,estimate,2.3,1.5,1.5,0.0052,3,14,1,1u / Effective capacitance and HF loop at installation required,HOLD
+R90183,Disconnect,RFQ,OPEN,preload or bleed,estimate,8,4,3,0.096,3,14,1,430R 1W / Preload to cover minimum DC load at no demand,HOLD
+U90131,Disconnect,BUY,UCC5350SBDR,precision or power IC,estimate,13,11,3,0.429,3,14,1,Isolated driver / Split drive. IN- level must be limited to VCC1. Gate drive changed from 10.5 V trial.,HOLD
+R90184,Disconnect,BUY,RC0603FR-0710KL,resistor,estimate,2,1,1,0.002,3,14,1,10k / 0603 signal unless explicit rating. Check installed error.,HOLD
+U90132,Disconnect,BUY,SN74LVC1G126DBVR,small IC,estimate,5,5,2,0.05,3,14,1,buffer / 5 V tolerant input to 3V3. Check Ioff and pin injection.,HOLD
+R90185,Disconnect,BUY,RC0603FR-0710KL,resistor,estimate,2,1,1,0.002,3,14,1,10k / 0603 signal unless explicit rating. Check installed error.,HOLD
+C90178,Disconnect,BUY,GRM188R71H104KA93D,small capacitor,estimate,2.3,1.5,1.5,0.0052,3,14,1,100n / Effective capacitance and HF loop at installation required,HOLD
+U90133,Disconnect,RFQ,OPEN,unresolved function,estimate,15,10,5,0.75,3,14,1,"Input monitor / Check rail loss cross-inhibit, OFF independent of PWM, no level bypass",HOLD
+R90186,Disconnect,BUY,RC0603FR-072R2L,resistor,estimate,2,1,1,0.002,3,14,1,2R2 / 0603 signal unless explicit rating. Check installed error.,HOLD
+R90187,Disconnect,BUY,RC0603FR-072R2L,resistor,estimate,2,1,1,0.002,3,14,1,2R2 / 0603 signal unless explicit rating. Check installed error.,HOLD
+R90188,Disconnect,DNP,DNP,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,OPEN / No gate command,HOLD
+R90189,Disconnect,BUY,RC0603FR-0710KL,resistor,estimate,2,1,1,0.002,3,14,1,10k / 0603 signal unless explicit rating. Check installed error.,HOLD
+C90179,Disconnect,BUY,GRM188R71H104KA93D,small capacitor,estimate,2.3,1.5,1.5,0.0052,3,14,1,100n / Effective capacitance and HF loop at installation required,HOLD
+C90180,Disconnect,BUY,GRM21BR71E105KA99L,small capacitor,estimate,2.3,1.5,1.5,0.0052,3,14,1,1u / Effective capacitance and HF loop at installation required,HOLD
+C90181,Disconnect,BUY,GRM188R71H104KA93D,small capacitor,estimate,2.3,1.5,1.5,0.0052,3,14,1,100n / Effective capacitance and HF loop at installation required,HOLD
+J564,Disconnect,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Control R1,HOLD
+J565,Disconnect,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Control R1,HOLD
+Q90007,Disconnect,BUY,IPP023N10N5,power switch tab,estimate,11,5,21,1.155,3,14,1,"100 V N / Common-source back-to-back. Insulate drain tab. Verify SOA, TVS and static gate load.",HOLD
+Q90008,Disconnect,BUY,IPP023N10N5,power switch tab,estimate,11,5,21,1.155,3,14,1,"100 V N / Common-source back-to-back. Insulate drain tab. Verify SOA, TVS and static gate load.",HOLD
+R90190,Disconnect,DNP,DNP,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,OPEN / Fast electronic interruption study. No gate permit.,HOLD
+U90134,Disconnect,BUY,LTC7001IMSE#PBF,precision or power IC,estimate,13,11,3,0.429,3,14,1,"HS pump / Check dc gate load, optional external bootstrap path, TS and stored charge.",HOLD
+C90182,Disconnect,BUY,GRM21BR71E105KA99L,small capacitor,estimate,2.3,1.5,1.5,0.0052,3,14,1,1u / Effective capacitance and HF loop at installation required,HOLD
+C90183,Disconnect,BUY,GRM188R71H104KA93D,small capacitor,estimate,2.3,1.5,1.5,0.0052,3,14,1,100n / Effective capacitance and HF loop at installation required,HOLD
+C90184,Disconnect,BUY,GRM21BR71E105KA99L,small capacitor,estimate,2.3,1.5,1.5,0.0052,3,14,1,1u / Effective capacitance and HF loop at installation required,HOLD
+R90191,Disconnect,BUY,RC0603FR-072R2L,resistor,estimate,2,1,1,0.002,3,14,1,2R2 / 0603 signal unless explicit rating. Check installed error.,HOLD
+R90192,Disconnect,BUY,RC0603FR-0710RL,resistor,estimate,2,1,1,0.002,3,14,1,10R / 0603 signal unless explicit rating. Check installed error.,HOLD
+R90193,Disconnect,BUY,RC0603FR-0710KL,resistor,estimate,2,1,1,0.002,3,14,1,10k / 0603 signal unless explicit rating. Check installed error.,HOLD
+R90194,Disconnect,BUY,RC0603FR-071ML,resistor,estimate,2,1,1,0.002,3,14,1,1M / 0603 signal unless explicit rating. Check installed error.,HOLD
+D90008,Disconnect,RFQ,OPEN,power diode,estimate,11,5,21,1.155,3,14,1,Bidirectional TVS / Size to parasitic L and peak current including fault clamp. Need <100 V worst case.,HOLD
+K501,Disconnect,RFQ,RFQ-K501,DC contactor incl witness,estimate,35,28,30,29.4,3,14,1,"Branch NO / Physical opening evidence, no software substitute",HOLD
+F501,Disconnect,RFQ,OPEN,protected takeoff and holder,estimate,32,10,12,3.84,3,14,1,"DC fuse / Source end / selectivity, breaking capacity, pulse test and holder unresolved",HOLD
+F1101,Disconnect,RFQ,OPEN,protected takeoff and holder,estimate,32,10,12,3.84,3,14,1,"DC fuse / Tee end / selectivity, breaking capacity, pulse test and holder unresolved",HOLD
+U90135,Disconnect,BUY,SCW03A-12,DIP plus leads,candidate,31.8,20.3,16.01,10.3351,3,14,1,"ISO 12V / 9–18 V primary, check minimum load, creepage and transients",HOLD
+C90185,Disconnect,BUY,GRM21BR71E105KA99L,small capacitor,estimate,2.3,1.5,1.5,0.0052,3,14,1,1u / Effective capacitance and HF loop at installation required,HOLD
+C90186,Disconnect,BUY,GRM21BR71E105KA99L,small capacitor,estimate,2.3,1.5,1.5,0.0052,3,14,1,1u / Effective capacitance and HF loop at installation required,HOLD
+R90195,Disconnect,RFQ,OPEN,preload or bleed,estimate,8,4,3,0.096,3,14,1,430R 1W / Preload to cover minimum DC load at no demand,HOLD
+U90136,Disconnect,BUY,TPS54302DDCR,small IC,estimate,5,5,2,0.05,3,14,1,5V buck / 5.00 V nominal. EN float uses internal pull-up.,HOLD
+C90187,Disconnect,BUY,GRM31CR71E106KA12L,MLCC,estimate,3.5,2.8,2.8,0.0274,3,14,1,10u / Effective capacitance and HF loop at installation required,HOLD
+C90188,Disconnect,BUY,GRM188R71H104KA93D,small capacitor,estimate,2.3,1.5,1.5,0.0052,3,14,1,100n / Effective capacitance and HF loop at installation required,HOLD
+C90189,Disconnect,BUY,GRM32ER71E226KE15L,MLCC,estimate,3.5,2.8,2.8,0.0274,3,14,1,22u / Effective capacitance and HF loop at installation required,HOLD
+C90190,Disconnect,BUY,GRM32ER71E226KE15L,MLCC,estimate,3.5,2.8,2.8,0.0274,3,14,1,22u / Effective capacitance and HF loop at installation required,HOLD
+L90010,Disconnect,BUY,SRN6045-100M,buck inductor,estimate,7,7,5,0.245,3,14,1,"10uH / Screen peak saturation, EMC and loop response",HOLD
+R90196,Disconnect,RFQ,OPEN,resistor,estimate,2,1,1,0.002,3,14,1,74k0 0.1% / 0603 signal unless explicit rating. Check installed error.,HOLD
+R90197,Disconnect,BUY,RT0603BRD0710KL,resistor,estimate,2,1,1,0.002,3,14,1,10k0 0.1% / 0603 signal unless explicit rating. Check installed error.,HOLD
+U90137,Disconnect,BUY,ISO7710FDR,precision or power IC,estimate,13,11,3,0.429,3,14,1,Tee permit / Backfeed forbidden on either pole,HOLD
+C90191,Disconnect,BUY,GRM188R71H104KA93D,small capacitor,estimate,2.3,1.5,1.5,0.0052,3,14,1,100n / Effective capacitance and HF loop at installation required,HOLD
+C90192,Disconnect,BUY,GRM188R71H104KA93D,small capacitor,estimate,2.3,1.5,1.5,0.0052,3,14,1,100n / Effective capacitance and HF loop at installation required,HOLD
+Q90009,Disconnect,BUY,IPP023N10N5,power switch tab,estimate,11,5,21,1.155,3,14,1,"100 V N / Common-source back-to-back. Insulate drain tab. Verify SOA, TVS and static gate load.",HOLD
+Q90010,Disconnect,BUY,IPP023N10N5,power switch tab,estimate,11,5,21,1.155,3,14,1,"100 V N / Common-source back-to-back. Insulate drain tab. Verify SOA, TVS and static gate load.",HOLD
+R90198,Disconnect,DNP,DNP,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,OPEN / Fast electronic interruption study. No gate permit.,HOLD
+U90138,Disconnect,BUY,LTC7001IMSE#PBF,precision or power IC,estimate,13,11,3,0.429,3,14,1,"HS pump / Check dc gate load, optional external bootstrap path, TS and stored charge.",HOLD
+C90193,Disconnect,BUY,GRM21BR71E105KA99L,small capacitor,estimate,2.3,1.5,1.5,0.0052,3,14,1,1u / Effective capacitance and HF loop at installation required,HOLD
+C90194,Disconnect,BUY,GRM188R71H104KA93D,small capacitor,estimate,2.3,1.5,1.5,0.0052,3,14,1,100n / Effective capacitance and HF loop at installation required,HOLD
+C90195,Disconnect,BUY,GRM21BR71E105KA99L,small capacitor,estimate,2.3,1.5,1.5,0.0052,3,14,1,1u / Effective capacitance and HF loop at installation required,HOLD
+R90199,Disconnect,BUY,RC0603FR-072R2L,resistor,estimate,2,1,1,0.002,3,14,1,2R2 / 0603 signal unless explicit rating. Check installed error.,HOLD
+R90200,Disconnect,BUY,RC0603FR-0710RL,resistor,estimate,2,1,1,0.002,3,14,1,10R / 0603 signal unless explicit rating. Check installed error.,HOLD
+R90201,Disconnect,BUY,RC0603FR-0710KL,resistor,estimate,2,1,1,0.002,3,14,1,10k / 0603 signal unless explicit rating. Check installed error.,HOLD
+R90202,Disconnect,BUY,RC0603FR-071ML,resistor,estimate,2,1,1,0.002,3,14,1,1M / 0603 signal unless explicit rating. Check installed error.,HOLD
+D90009,Disconnect,RFQ,OPEN,power diode,estimate,11,5,21,1.155,3,14,1,Bidirectional TVS / Size to parasitic L and peak current including fault clamp. Need <100 V worst case.,HOLD
+K90011,Disconnect,RFQ,RFQ-K,DC contactor incl witness,estimate,35,28,30,29.4,3,14,1,Return NO / Independent return break and pole witness,HOLD
+J104,Disconnect,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,"Boundary / Branch terminals, force pair, both ends independently protected",HOLD
+U90139,Disconnect,RFQ,RFQ-U,independent proof block,estimate,26,20,7,3.64,3,14,1,"Branch proof / Isolated, high impedance differentials. Signed currents, contact proof, independent stop, no alternate return.",HOLD
+K90012,Disconnect,RFQ,RFQ-K,relay and mirror,estimate,20,10,12,2.4,3,14,1,DC local NC / Fail-engaged switched discharge,HOLD
+R90203,Disconnect,RFQ,OPEN,preload or bleed,estimate,8,4,3,0.096,3,14,1,"10k 1W 1% / HV_LOCAL can discharge, qualify continuous and replenished failure",HOLD
+U90140,Disconnect,RFQ,RFQ-U,independent proof block,estimate,26,20,7,3.64,3,14,1,"Dead A / Independently isolated actual voltage and current including separated returns, open stimulus checks, no inferred dead state.",HOLD
+U90141,Disconnect,RFQ,RFQ-U,independent proof block,estimate,26,20,7,3.64,3,14,1,"Dead B / Independently isolated actual voltage and current including separated returns, open stimulus checks, no inferred dead state.",HOLD
+U90142,Disconnect,RFQ,RFQ-U,unresolved function,estimate,15,10,5,0.75,3,14,1,"Port guardian / Hardware release inhibited. Separate empty, inspection and stopped proofs. No battery starter.",HOLD
+K90013,Disconnect,RFQ,RFQ-K,relay and mirror,estimate,20,10,12,2.4,3,14,1,"Healthy A / Independent energize-to-prove path, challenge and feedback. Establish containment before RUN.",HOLD
+U90143,Disconnect,RFQ,RFQ-U,unresolved function,estimate,15,10,5,0.75,3,14,1,"Health A / Stop on local fault, require independently proved safe state, no active conversion needed for stopped health.",HOLD
+K90014,Disconnect,RFQ,RFQ-K,relay and mirror,estimate,20,10,12,2.4,3,14,1,"Healthy B / Independent energize-to-prove path, challenge and feedback. Establish containment before RUN.",HOLD
+U90144,Disconnect,RFQ,RFQ-U,unresolved function,estimate,15,10,5,0.75,3,14,1,"Health B / Stop on local fault, require independently proved safe state, no active conversion needed for stopped health.",HOLD
+S90015,Disconnect,RFQ,RFQ-S,control or contact,estimate,15,15,20,4.5,3,14,1,"Dock NO / Independent passive seat and both latch proofs at both faces, fail before power movement",HOLD
+J90006,Disconnect,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Source upstream and downstream cavity assignment in Bindings,HOLD
+F1401,Cooling,RFQ,OPEN,protected takeoff and holder,estimate,32,10,12,3.84,3,14,1,"DC fuse / Protected and metered battery-local power downstream of K8101 and R8400 / selectivity, breaking capacity, pulse test and holder unresolved",HOLD
+K90015,Cooling,RFQ,RFQ-K,relay and mirror,estimate,20,10,12,2.4,3,14,1,Bias cutoff / Independent fault cutoff of all post-fed loads,HOLD
+U90145,Cooling,BUY,UWS-12/4.5-Q12N-C,1/16 plus leads,candidate,33.02,22.86,13.74,10.3715,3,14,1,"Local 12V / Protected 10.4 to 31.5 V input. No tie of case metal across domains. Include no-load, stall and startup.",HOLD
+Q90011,Cooling,BUY,BSS138W-7-F,small switch,estimate,3,3,1.5,0.0135,3,14,1,Bias enable / NO pull-down to allow local supply.,HOLD
+R90204,Cooling,BUY,RC0603FR-0710KL,resistor,estimate,2,1,1,0.002,3,14,1,10k / 0603 signal unless explicit rating. Check installed error.,HOLD
+C90196,Cooling,BUY,GRM31CR71E106KA12L,MLCC,estimate,3.5,2.8,2.8,0.0274,3,14,1,10u / Effective capacitance and HF loop at installation required,HOLD
+C90197,Cooling,BUY,GRM31CR71E106KA12L,MLCC,estimate,3.5,2.8,2.8,0.0274,3,14,1,10u / Effective capacitance and HF loop at installation required,HOLD
+B1401,Cooling,BOUNDARY,9GA0412P6G001,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Fan / Fan counted by cooling/housing owner. Verify lead order and speed feedback.,HOLD
+RT1401,Cooling,RFQ,OPEN,insulated sensor,estimate,6,5,4,0.12,3,14,1,"10k NTC / Insulated probes, independent trip path and lead proof",HOLD
+RT1402,Cooling,RFQ,OPEN,insulated sensor,estimate,6,5,4,0.12,3,14,1,"10k NTC / Insulated probes, independent trip path and lead proof",HOLD
+RT1403,Cooling,RFQ,OPEN,insulated sensor,estimate,6,5,4,0.12,3,14,1,"10k NTC / Insulated probes, independent trip path and lead proof",HOLD
+RT1404,Cooling,RFQ,OPEN,insulated sensor,estimate,6,5,4,0.12,3,14,1,"10k NTC / Insulated probes, independent trip path and lead proof",HOLD
+RT1405,Cooling,RFQ,OPEN,insulated sensor,estimate,6,5,4,0.12,3,14,1,"10k NTC / Insulated probes, independent trip path and lead proof",HOLD
+U90146,Cooling,RFQ,RFQ-U,unresolved function,estimate,15,10,5,0.75,3,14,1,Flow proof / Two flow positions and separate blockage tests,HOLD
+U90147,Cooling,RFQ,RFQ-U,unresolved function,estimate,15,10,5,0.75,3,14,1,"M14 fail stop / Positive cooling, ambient and thermal proof. INPUT_LOSS fails high. Separate tach and flow, no CPU-only protection.",HOLD
+R90205,HeadZero,BUY,RC0603FR-072K2L,resistor,estimate,2,1,1,0.002,1,1,0,2k2 / 0603 signal unless explicit rating. Check installed error.,HOLD
+U90148,HeadZero,BUY,LM4040A25IDBZR,small IC,estimate,5,5,2,0.05,1,1,0,2V5 / Independent per lane,HOLD
+R90206,HeadZero,BUY,RT0603BRD07137KL,resistor,estimate,2,1,1,0.002,1,1,0,137k 0.1% / 0603 signal unless explicit rating. Check installed error.,HOLD
+R90207,HeadZero,BUY,RT0603BRD071KL,resistor,estimate,2,1,1,0.002,1,1,0,1k00 0.1% / 0603 signal unless explicit rating. Check installed error.,HOLD
+R90208,HeadZero,BUY,RT0603BRD07499KL,resistor,estimate,2,1,1,0.002,1,1,0,499k 0.1% / Series burden at origin. Verify working voltage and protected positive stub.,HOLD
+R90209,HeadZero,BUY,RT0603BRD07499KL,resistor,estimate,2,1,1,0.002,1,1,0,499k 0.1% / 0603 signal unless explicit rating. Check installed error.,HOLD
+R90210,HeadZero,BUY,RT0603BRD0768K1L,resistor,estimate,2,1,1,0.002,1,1,0,68k1 0.1% / 0603 signal unless explicit rating. Check installed error.,HOLD
+R90211,HeadZero,RFQ,OPEN,resistor,estimate,2,1,1,0.002,1,1,0,3M90 1% / Test only. Verify forced response above both thresholds and reverse feed.,HOLD
+R90212,HeadZero,BUY,RT0603BRD07499KL,resistor,estimate,2,1,1,0.002,1,1,0,499k 0.1% / Series burden at origin. Verify working voltage and protected positive stub.,HOLD
+R90213,HeadZero,BUY,RT0603BRD07499KL,resistor,estimate,2,1,1,0.002,1,1,0,499k 0.1% / 0603 signal unless explicit rating. Check installed error.,HOLD
+R90214,HeadZero,BUY,RT0603BRD0768K1L,resistor,estimate,2,1,1,0.002,1,1,0,68k1 0.1% / 0603 signal unless explicit rating. Check installed error.,HOLD
+R90215,HeadZero,RFQ,OPEN,resistor,estimate,2,1,1,0.002,1,1,0,3M90 1% / Test only. Verify forced response above both thresholds and reverse feed.,HOLD
+U90149,HeadZero,BUY,TLV3202AIDGKR,small IC,estimate,5,5,2,0.05,1,1,0,Residual / Positive voltage veto. Not a bipolar absence-of-voltage meter.,HOLD
+C90198,HeadZero,BUY,GRM188R71H104KA93D,small capacitor,estimate,2.3,1.5,1.5,0.0052,1,1,0,100n / Effective capacitance and HF loop at installation required,HOLD
+R90216,HeadZero,BUY,RT0603BRD07499KL,resistor,estimate,2,1,1,0.002,1,1,0,499k 0.1% / Series burden at origin. Verify working voltage and protected positive stub.,HOLD
+R90217,HeadZero,BUY,RT0603BRD07499KL,resistor,estimate,2,1,1,0.002,1,1,0,499k 0.1% / 0603 signal unless explicit rating. Check installed error.,HOLD
+R90218,HeadZero,BUY,RT0603BRD0768K1L,resistor,estimate,2,1,1,0.002,1,1,0,68k1 0.1% / 0603 signal unless explicit rating. Check installed error.,HOLD
+R90219,HeadZero,RFQ,OPEN,resistor,estimate,2,1,1,0.002,1,1,0,3M90 1% / Test only. Verify forced response above both thresholds and reverse feed.,HOLD
+R90220,HeadZero,BUY,RT0603BRD07499KL,resistor,estimate,2,1,1,0.002,1,1,0,499k 0.1% / Series burden at origin. Verify working voltage and protected positive stub.,HOLD
+R90221,HeadZero,BUY,RT0603BRD07499KL,resistor,estimate,2,1,1,0.002,1,1,0,499k 0.1% / 0603 signal unless explicit rating. Check installed error.,HOLD
+R90222,HeadZero,BUY,RT0603BRD0768K1L,resistor,estimate,2,1,1,0.002,1,1,0,68k1 0.1% / 0603 signal unless explicit rating. Check installed error.,HOLD
+R90223,HeadZero,RFQ,OPEN,resistor,estimate,2,1,1,0.002,1,1,0,3M90 1% / Test only. Verify forced response above both thresholds and reverse feed.,HOLD
+U90150,HeadZero,BUY,TLV3202AIDGKR,small IC,estimate,5,5,2,0.05,1,1,0,Residual / Positive voltage veto. Not a bipolar absence-of-voltage meter.,HOLD
+C90199,HeadZero,BUY,GRM188R71H104KA93D,small capacitor,estimate,2.3,1.5,1.5,0.0052,1,1,0,100n / Effective capacitance and HF loop at installation required,HOLD
+R90224,HeadZero,BUY,RT0603BRD07499KL,resistor,estimate,2,1,1,0.002,1,1,0,499k 0.1% / Series burden at origin. Verify working voltage and protected positive stub.,HOLD
+R90225,HeadZero,BUY,RT0603BRD07499KL,resistor,estimate,2,1,1,0.002,1,1,0,499k 0.1% / 0603 signal unless explicit rating. Check installed error.,HOLD
+R90226,HeadZero,BUY,RT0603BRD0768K1L,resistor,estimate,2,1,1,0.002,1,1,0,68k1 0.1% / 0603 signal unless explicit rating. Check installed error.,HOLD
+R90227,HeadZero,RFQ,OPEN,resistor,estimate,2,1,1,0.002,1,1,0,3M90 1% / Test only. Verify forced response above both thresholds and reverse feed.,HOLD
+R90228,HeadZero,BUY,RT0603BRD07499KL,resistor,estimate,2,1,1,0.002,1,1,0,499k 0.1% / Series burden at origin. Verify working voltage and protected positive stub.,HOLD
+R90229,HeadZero,BUY,RT0603BRD07499KL,resistor,estimate,2,1,1,0.002,1,1,0,499k 0.1% / 0603 signal unless explicit rating. Check installed error.,HOLD
+R90230,HeadZero,BUY,RT0603BRD0768K1L,resistor,estimate,2,1,1,0.002,1,1,0,68k1 0.1% / 0603 signal unless explicit rating. Check installed error.,HOLD
+R90231,HeadZero,RFQ,OPEN,resistor,estimate,2,1,1,0.002,1,1,0,3M90 1% / Test only. Verify forced response above both thresholds and reverse feed.,HOLD
+U90151,HeadZero,BUY,TLV3202AIDGKR,small IC,estimate,5,5,2,0.05,1,1,0,Residual / Positive voltage veto. Not a bipolar absence-of-voltage meter.,HOLD
+C90200,HeadZero,BUY,GRM188R71H104KA93D,small capacitor,estimate,2.3,1.5,1.5,0.0052,1,1,0,100n / Effective capacitance and HF loop at installation required,HOLD
+R90232,HeadZero,BUY,RT0603BRD07499KL,resistor,estimate,2,1,1,0.002,1,1,0,499k 0.1% / Series burden at origin. Verify working voltage and protected positive stub.,HOLD
+R90233,HeadZero,BUY,RT0603BRD07499KL,resistor,estimate,2,1,1,0.002,1,1,0,499k 0.1% / 0603 signal unless explicit rating. Check installed error.,HOLD
+R90234,HeadZero,BUY,RT0603BRD0768K1L,resistor,estimate,2,1,1,0.002,1,1,0,68k1 0.1% / 0603 signal unless explicit rating. Check installed error.,HOLD
+R90235,HeadZero,RFQ,OPEN,resistor,estimate,2,1,1,0.002,1,1,0,3M90 1% / Test only. Verify forced response above both thresholds and reverse feed.,HOLD
+R90236,HeadZero,BUY,RT0603BRD07499KL,resistor,estimate,2,1,1,0.002,1,1,0,499k 0.1% / Series burden at origin. Verify working voltage and protected positive stub.,HOLD
+R90237,HeadZero,BUY,RT0603BRD07499KL,resistor,estimate,2,1,1,0.002,1,1,0,499k 0.1% / 0603 signal unless explicit rating. Check installed error.,HOLD
+R90238,HeadZero,BUY,RT0603BRD0768K1L,resistor,estimate,2,1,1,0.002,1,1,0,68k1 0.1% / 0603 signal unless explicit rating. Check installed error.,HOLD
+R90239,HeadZero,RFQ,OPEN,resistor,estimate,2,1,1,0.002,1,1,0,3M90 1% / Test only. Verify forced response above both thresholds and reverse feed.,HOLD
+U90152,HeadZero,BUY,TLV3202AIDGKR,small IC,estimate,5,5,2,0.05,1,1,0,Residual / Positive voltage veto. Not a bipolar absence-of-voltage meter.,HOLD
+C90201,HeadZero,BUY,GRM188R71H104KA93D,small capacitor,estimate,2.3,1.5,1.5,0.0052,1,1,0,100n / Effective capacitance and HF loop at installation required,HOLD
+U90153,HeadZero,RFQ,RFQ-U,independent proof block,estimate,26,20,7,3.64,1,1,0,"Proof scan A / Independent signed check, switched open-wire challenge and rail test. Test low, high and removed. Veto on contradiction.",HOLD
+U90154,HeadZero,RFQ,RFQ-U,unresolved function,estimate,15,10,5,0.75,1,1,0,"Custody A / Isolated dual head dead-state proof. Lock independent of reset and MCU, no automatic release.",HOLD
+R90240,HeadZero,BUY,RC0603FR-072K2L,resistor,estimate,2,1,1,0.002,1,1,0,2k2 / 0603 signal unless explicit rating. Check installed error.,HOLD
+U90155,HeadZero,BUY,LM4040A25IDBZR,small IC,estimate,5,5,2,0.05,1,1,0,2V5 / Independent per lane,HOLD
+R90241,HeadZero,BUY,RT0603BRD07137KL,resistor,estimate,2,1,1,0.002,1,1,0,137k 0.1% / 0603 signal unless explicit rating. Check installed error.,HOLD
+R90242,HeadZero,BUY,RT0603BRD071KL,resistor,estimate,2,1,1,0.002,1,1,0,1k00 0.1% / 0603 signal unless explicit rating. Check installed error.,HOLD
+R90243,HeadZero,BUY,RT0603BRD07499KL,resistor,estimate,2,1,1,0.002,1,1,0,499k 0.1% / Series burden at origin. Verify working voltage and protected positive stub.,HOLD
+R90244,HeadZero,BUY,RT0603BRD07499KL,resistor,estimate,2,1,1,0.002,1,1,0,499k 0.1% / 0603 signal unless explicit rating. Check installed error.,HOLD
+R90245,HeadZero,BUY,RT0603BRD0768K1L,resistor,estimate,2,1,1,0.002,1,1,0,68k1 0.1% / 0603 signal unless explicit rating. Check installed error.,HOLD
+R90246,HeadZero,RFQ,OPEN,resistor,estimate,2,1,1,0.002,1,1,0,3M90 1% / Test only. Verify forced response above both thresholds and reverse feed.,HOLD
+R90247,HeadZero,BUY,RT0603BRD07499KL,resistor,estimate,2,1,1,0.002,1,1,0,499k 0.1% / Series burden at origin. Verify working voltage and protected positive stub.,HOLD
+R90248,HeadZero,BUY,RT0603BRD07499KL,resistor,estimate,2,1,1,0.002,1,1,0,499k 0.1% / 0603 signal unless explicit rating. Check installed error.,HOLD
+R90249,HeadZero,BUY,RT0603BRD0768K1L,resistor,estimate,2,1,1,0.002,1,1,0,68k1 0.1% / 0603 signal unless explicit rating. Check installed error.,HOLD
+R90250,HeadZero,RFQ,OPEN,resistor,estimate,2,1,1,0.002,1,1,0,3M90 1% / Test only. Verify forced response above both thresholds and reverse feed.,HOLD
+U90156,HeadZero,BUY,TLV3202AIDGKR,small IC,estimate,5,5,2,0.05,1,1,0,Residual / Positive voltage veto. Not a bipolar absence-of-voltage meter.,HOLD
+C90202,HeadZero,BUY,GRM188R71H104KA93D,small capacitor,estimate,2.3,1.5,1.5,0.0052,1,1,0,100n / Effective capacitance and HF loop at installation required,HOLD
+R90251,HeadZero,BUY,RT0603BRD07499KL,resistor,estimate,2,1,1,0.002,1,1,0,499k 0.1% / Series burden at origin. Verify working voltage and protected positive stub.,HOLD
+R90252,HeadZero,BUY,RT0603BRD07499KL,resistor,estimate,2,1,1,0.002,1,1,0,499k 0.1% / 0603 signal unless explicit rating. Check installed error.,HOLD
+R90253,HeadZero,BUY,RT0603BRD0768K1L,resistor,estimate,2,1,1,0.002,1,1,0,68k1 0.1% / 0603 signal unless explicit rating. Check installed error.,HOLD
+R90254,HeadZero,RFQ,OPEN,resistor,estimate,2,1,1,0.002,1,1,0,3M90 1% / Test only. Verify forced response above both thresholds and reverse feed.,HOLD
+R90255,HeadZero,BUY,RT0603BRD07499KL,resistor,estimate,2,1,1,0.002,1,1,0,499k 0.1% / Series burden at origin. Verify working voltage and protected positive stub.,HOLD
+R90256,HeadZero,BUY,RT0603BRD07499KL,resistor,estimate,2,1,1,0.002,1,1,0,499k 0.1% / 0603 signal unless explicit rating. Check installed error.,HOLD
+R90257,HeadZero,BUY,RT0603BRD0768K1L,resistor,estimate,2,1,1,0.002,1,1,0,68k1 0.1% / 0603 signal unless explicit rating. Check installed error.,HOLD
+R90258,HeadZero,RFQ,OPEN,resistor,estimate,2,1,1,0.002,1,1,0,3M90 1% / Test only. Verify forced response above both thresholds and reverse feed.,HOLD
+U90157,HeadZero,BUY,TLV3202AIDGKR,small IC,estimate,5,5,2,0.05,1,1,0,Residual / Positive voltage veto. Not a bipolar absence-of-voltage meter.,HOLD
+C90203,HeadZero,BUY,GRM188R71H104KA93D,small capacitor,estimate,2.3,1.5,1.5,0.0052,1,1,0,100n / Effective capacitance and HF loop at installation required,HOLD
+R90259,HeadZero,BUY,RT0603BRD07499KL,resistor,estimate,2,1,1,0.002,1,1,0,499k 0.1% / Series burden at origin. Verify working voltage and protected positive stub.,HOLD
+R90260,HeadZero,BUY,RT0603BRD07499KL,resistor,estimate,2,1,1,0.002,1,1,0,499k 0.1% / 0603 signal unless explicit rating. Check installed error.,HOLD
+R90261,HeadZero,BUY,RT0603BRD0768K1L,resistor,estimate,2,1,1,0.002,1,1,0,68k1 0.1% / 0603 signal unless explicit rating. Check installed error.,HOLD
+R90262,HeadZero,RFQ,OPEN,resistor,estimate,2,1,1,0.002,1,1,0,3M90 1% / Test only. Verify forced response above both thresholds and reverse feed.,HOLD
+R90263,HeadZero,BUY,RT0603BRD07499KL,resistor,estimate,2,1,1,0.002,1,1,0,499k 0.1% / Series burden at origin. Verify working voltage and protected positive stub.,HOLD
+R90264,HeadZero,BUY,RT0603BRD07499KL,resistor,estimate,2,1,1,0.002,1,1,0,499k 0.1% / 0603 signal unless explicit rating. Check installed error.,HOLD
+R90265,HeadZero,BUY,RT0603BRD0768K1L,resistor,estimate,2,1,1,0.002,1,1,0,68k1 0.1% / 0603 signal unless explicit rating. Check installed error.,HOLD
+R90266,HeadZero,RFQ,OPEN,resistor,estimate,2,1,1,0.002,1,1,0,3M90 1% / Test only. Verify forced response above both thresholds and reverse feed.,HOLD
+U90158,HeadZero,BUY,TLV3202AIDGKR,small IC,estimate,5,5,2,0.05,1,1,0,Residual / Positive voltage veto. Not a bipolar absence-of-voltage meter.,HOLD
+C90204,HeadZero,BUY,GRM188R71H104KA93D,small capacitor,estimate,2.3,1.5,1.5,0.0052,1,1,0,100n / Effective capacitance and HF loop at installation required,HOLD
+R90267,HeadZero,BUY,RT0603BRD07499KL,resistor,estimate,2,1,1,0.002,1,1,0,499k 0.1% / Series burden at origin. Verify working voltage and protected positive stub.,HOLD
+R90268,HeadZero,BUY,RT0603BRD07499KL,resistor,estimate,2,1,1,0.002,1,1,0,499k 0.1% / 0603 signal unless explicit rating. Check installed error.,HOLD
+R90269,HeadZero,BUY,RT0603BRD0768K1L,resistor,estimate,2,1,1,0.002,1,1,0,68k1 0.1% / 0603 signal unless explicit rating. Check installed error.,HOLD
+R90270,HeadZero,RFQ,OPEN,resistor,estimate,2,1,1,0.002,1,1,0,3M90 1% / Test only. Verify forced response above both thresholds and reverse feed.,HOLD
+R90271,HeadZero,BUY,RT0603BRD07499KL,resistor,estimate,2,1,1,0.002,1,1,0,499k 0.1% / Series burden at origin. Verify working voltage and protected positive stub.,HOLD
+R90272,HeadZero,BUY,RT0603BRD07499KL,resistor,estimate,2,1,1,0.002,1,1,0,499k 0.1% / 0603 signal unless explicit rating. Check installed error.,HOLD
+R90273,HeadZero,BUY,RT0603BRD0768K1L,resistor,estimate,2,1,1,0.002,1,1,0,68k1 0.1% / 0603 signal unless explicit rating. Check installed error.,HOLD
+R90274,HeadZero,RFQ,OPEN,resistor,estimate,2,1,1,0.002,1,1,0,3M90 1% / Test only. Verify forced response above both thresholds and reverse feed.,HOLD
+U90159,HeadZero,BUY,TLV3202AIDGKR,small IC,estimate,5,5,2,0.05,1,1,0,Residual / Positive voltage veto. Not a bipolar absence-of-voltage meter.,HOLD
+C90205,HeadZero,BUY,GRM188R71H104KA93D,small capacitor,estimate,2.3,1.5,1.5,0.0052,1,1,0,100n / Effective capacitance and HF loop at installation required,HOLD
+U90160,HeadZero,RFQ,RFQ-U,independent proof block,estimate,26,20,7,3.64,1,1,0,"Proof scan B / Independent signed check, switched open-wire challenge and rail test. Test low, high and removed. Veto on contradiction.",HOLD
+U90161,HeadZero,RFQ,RFQ-U,unresolved function,estimate,15,10,5,0.75,1,1,0,"Custody B / Isolated dual head dead-state proof. Lock independent of reset and MCU, no automatic release.",HOLD
+R90275,SourceZero,BUY,RC0603FR-072K2L,resistor,estimate,2,1,1,0.002,3,14,1,2k2 / 0603 signal unless explicit rating. Check installed error.,HOLD
+U90162,SourceZero,BUY,LM4040A25IDBZR,small IC,estimate,5,5,2,0.05,3,14,1,2V5 / Independent per lane,HOLD
+R90276,SourceZero,BUY,RT0603BRD07137KL,resistor,estimate,2,1,1,0.002,3,14,1,137k 0.1% / 0603 signal unless explicit rating. Check installed error.,HOLD
+R90277,SourceZero,BUY,RT0603BRD071KL,resistor,estimate,2,1,1,0.002,3,14,1,1k00 0.1% / 0603 signal unless explicit rating. Check installed error.,HOLD
+R90278,SourceZero,BUY,RT0603BRD07499KL,resistor,estimate,2,1,1,0.002,3,14,1,499k 0.1% / Series burden at origin. Verify working voltage and protected positive stub.,HOLD
+R90279,SourceZero,BUY,RT0603BRD07499KL,resistor,estimate,2,1,1,0.002,3,14,1,499k 0.1% / 0603 signal unless explicit rating. Check installed error.,HOLD
+R90280,SourceZero,BUY,RT0603BRD0768K1L,resistor,estimate,2,1,1,0.002,3,14,1,68k1 0.1% / 0603 signal unless explicit rating. Check installed error.,HOLD
+R90281,SourceZero,RFQ,OPEN,resistor,estimate,2,1,1,0.002,3,14,1,3M90 1% / Test only. Verify forced response above both thresholds and reverse feed.,HOLD
+R90282,SourceZero,BUY,RT0603BRD07499KL,resistor,estimate,2,1,1,0.002,3,14,1,499k 0.1% / Series burden at origin. Verify working voltage and protected positive stub.,HOLD
+R90283,SourceZero,BUY,RT0603BRD07499KL,resistor,estimate,2,1,1,0.002,3,14,1,499k 0.1% / 0603 signal unless explicit rating. Check installed error.,HOLD
+R90284,SourceZero,BUY,RT0603BRD0768K1L,resistor,estimate,2,1,1,0.002,3,14,1,68k1 0.1% / 0603 signal unless explicit rating. Check installed error.,HOLD
+R90285,SourceZero,RFQ,OPEN,resistor,estimate,2,1,1,0.002,3,14,1,3M90 1% / Test only. Verify forced response above both thresholds and reverse feed.,HOLD
+U90163,SourceZero,BUY,TLV3202AIDGKR,small IC,estimate,5,5,2,0.05,3,14,1,Residual / Positive voltage veto. Not a bipolar absence-of-voltage meter.,HOLD
+C90206,SourceZero,BUY,GRM188R71H104KA93D,small capacitor,estimate,2.3,1.5,1.5,0.0052,3,14,1,100n / Effective capacitance and HF loop at installation required,HOLD
+R90286,SourceZero,BUY,RT0603BRD07499KL,resistor,estimate,2,1,1,0.002,3,14,1,499k 0.1% / Series burden at origin. Verify working voltage and protected positive stub.,HOLD
+R90287,SourceZero,BUY,RT0603BRD07499KL,resistor,estimate,2,1,1,0.002,3,14,1,499k 0.1% / 0603 signal unless explicit rating. Check installed error.,HOLD
+R90288,SourceZero,BUY,RT0603BRD0768K1L,resistor,estimate,2,1,1,0.002,3,14,1,68k1 0.1% / 0603 signal unless explicit rating. Check installed error.,HOLD
+R90289,SourceZero,RFQ,OPEN,resistor,estimate,2,1,1,0.002,3,14,1,3M90 1% / Test only. Verify forced response above both thresholds and reverse feed.,HOLD
+R90290,SourceZero,BUY,RT0603BRD07499KL,resistor,estimate,2,1,1,0.002,3,14,1,499k 0.1% / Series burden at origin. Verify working voltage and protected positive stub.,HOLD
+R90291,SourceZero,BUY,RT0603BRD07499KL,resistor,estimate,2,1,1,0.002,3,14,1,499k 0.1% / 0603 signal unless explicit rating. Check installed error.,HOLD
+R90292,SourceZero,BUY,RT0603BRD0768K1L,resistor,estimate,2,1,1,0.002,3,14,1,68k1 0.1% / 0603 signal unless explicit rating. Check installed error.,HOLD
+R90293,SourceZero,RFQ,OPEN,resistor,estimate,2,1,1,0.002,3,14,1,3M90 1% / Test only. Verify forced response above both thresholds and reverse feed.,HOLD
+U90164,SourceZero,BUY,TLV3202AIDGKR,small IC,estimate,5,5,2,0.05,3,14,1,Residual / Positive voltage veto. Not a bipolar absence-of-voltage meter.,HOLD
+C90207,SourceZero,BUY,GRM188R71H104KA93D,small capacitor,estimate,2.3,1.5,1.5,0.0052,3,14,1,100n / Effective capacitance and HF loop at installation required,HOLD
+U90165,SourceZero,RFQ,RFQ-U,independent proof block,estimate,26,20,7,3.64,3,14,1,"Proof scan A / Independent signed check, switched open-wire challenge and rail test. Test low, high and removed. Veto on contradiction.",HOLD
+R90294,SourceZero,BUY,RC0603FR-072K2L,resistor,estimate,2,1,1,0.002,3,14,1,2k2 / 0603 signal unless explicit rating. Check installed error.,HOLD
+U90166,SourceZero,BUY,LM4040A25IDBZR,small IC,estimate,5,5,2,0.05,3,14,1,2V5 / Independent per lane,HOLD
+R90295,SourceZero,BUY,RT0603BRD07137KL,resistor,estimate,2,1,1,0.002,3,14,1,137k 0.1% / 0603 signal unless explicit rating. Check installed error.,HOLD
+R90296,SourceZero,BUY,RT0603BRD071KL,resistor,estimate,2,1,1,0.002,3,14,1,1k00 0.1% / 0603 signal unless explicit rating. Check installed error.,HOLD
+R90297,SourceZero,BUY,RT0603BRD07499KL,resistor,estimate,2,1,1,0.002,3,14,1,499k 0.1% / Series burden at origin. Verify working voltage and protected positive stub.,HOLD
+R90298,SourceZero,BUY,RT0603BRD07499KL,resistor,estimate,2,1,1,0.002,3,14,1,499k 0.1% / 0603 signal unless explicit rating. Check installed error.,HOLD
+R90299,SourceZero,BUY,RT0603BRD0768K1L,resistor,estimate,2,1,1,0.002,3,14,1,68k1 0.1% / 0603 signal unless explicit rating. Check installed error.,HOLD
+R90300,SourceZero,RFQ,OPEN,resistor,estimate,2,1,1,0.002,3,14,1,3M90 1% / Test only. Verify forced response above both thresholds and reverse feed.,HOLD
+R90301,SourceZero,BUY,RT0603BRD07499KL,resistor,estimate,2,1,1,0.002,3,14,1,499k 0.1% / Series burden at origin. Verify working voltage and protected positive stub.,HOLD
+R90302,SourceZero,BUY,RT0603BRD07499KL,resistor,estimate,2,1,1,0.002,3,14,1,499k 0.1% / 0603 signal unless explicit rating. Check installed error.,HOLD
+R90303,SourceZero,BUY,RT0603BRD0768K1L,resistor,estimate,2,1,1,0.002,3,14,1,68k1 0.1% / 0603 signal unless explicit rating. Check installed error.,HOLD
+R90304,SourceZero,RFQ,OPEN,resistor,estimate,2,1,1,0.002,3,14,1,3M90 1% / Test only. Verify forced response above both thresholds and reverse feed.,HOLD
+U90167,SourceZero,BUY,TLV3202AIDGKR,small IC,estimate,5,5,2,0.05,3,14,1,Residual / Positive voltage veto. Not a bipolar absence-of-voltage meter.,HOLD
+C90208,SourceZero,BUY,GRM188R71H104KA93D,small capacitor,estimate,2.3,1.5,1.5,0.0052,3,14,1,100n / Effective capacitance and HF loop at installation required,HOLD
+R90305,SourceZero,BUY,RT0603BRD07499KL,resistor,estimate,2,1,1,0.002,3,14,1,499k 0.1% / Series burden at origin. Verify working voltage and protected positive stub.,HOLD
+R90306,SourceZero,BUY,RT0603BRD07499KL,resistor,estimate,2,1,1,0.002,3,14,1,499k 0.1% / 0603 signal unless explicit rating. Check installed error.,HOLD
+R90307,SourceZero,BUY,RT0603BRD0768K1L,resistor,estimate,2,1,1,0.002,3,14,1,68k1 0.1% / 0603 signal unless explicit rating. Check installed error.,HOLD
+R90308,SourceZero,RFQ,OPEN,resistor,estimate,2,1,1,0.002,3,14,1,3M90 1% / Test only. Verify forced response above both thresholds and reverse feed.,HOLD
+R90309,SourceZero,BUY,RT0603BRD07499KL,resistor,estimate,2,1,1,0.002,3,14,1,499k 0.1% / Series burden at origin. Verify working voltage and protected positive stub.,HOLD
+R90310,SourceZero,BUY,RT0603BRD07499KL,resistor,estimate,2,1,1,0.002,3,14,1,499k 0.1% / 0603 signal unless explicit rating. Check installed error.,HOLD
+R90311,SourceZero,BUY,RT0603BRD0768K1L,resistor,estimate,2,1,1,0.002,3,14,1,68k1 0.1% / 0603 signal unless explicit rating. Check installed error.,HOLD
+R90312,SourceZero,RFQ,OPEN,resistor,estimate,2,1,1,0.002,3,14,1,3M90 1% / Test only. Verify forced response above both thresholds and reverse feed.,HOLD
+U90168,SourceZero,BUY,TLV3202AIDGKR,small IC,estimate,5,5,2,0.05,3,14,1,Residual / Positive voltage veto. Not a bipolar absence-of-voltage meter.,HOLD
+C90209,SourceZero,BUY,GRM188R71H104KA93D,small capacitor,estimate,2.3,1.5,1.5,0.0052,3,14,1,100n / Effective capacitance and HF loop at installation required,HOLD
+U90169,SourceZero,RFQ,RFQ-U,independent proof block,estimate,26,20,7,3.64,3,14,1,"Proof scan B / Independent signed check, switched open-wire challenge and rail test. Test low, high and removed. Veto on contradiction.",HOLD
+PCB2501,Carrier,MAKE,I1-60x42,laminate,carrier,60,42,1.6,4.032,1,1,0,Bare 2-layer quarter-brick carrier,HOLD
+M2501,Carrier,MAKE,I1-BRIDGE,support bounding box,carrier,66,5.5,16,5.808,1,1,0,PEEK crosspiece. Two bonded end walls,HOLD
+M2502,Carrier,RFQ,RFQ-FILM,insulating bridge,carrier,8,16,0.25,0.032,1,1,0,Insulating 8 x 16 x 0.25 film plus two qualified end bonds,HOLD
+M2503,Carrier,RFQ,RFQ-RESTRAINT,2 grip zones,estimate,38,5,4,0.76,1,1,0,Two separated rear lead grips plus vent guard. Placement pending,HOLD
+M3501,Panel,BOUNDARY,RFQ-BLANK,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Physical pod-key insulating cover by mechanical owner,HOLD
+INT9700,Collector,RFQ,RFQ-INTEGRATION-Collector,integration labour and carrier,separate uplift,0,0,0,0.0,1,1,0,"H03 and S01 / metered distribution / carrier, assembly, strain relief, isolation and cooling. Separate listed components excluded.",HOLD
+INT9701,HeadBias,RFQ,RFQ-INTEGRATION-HeadBias,integration labour and carrier,separate uplift,0,0,0,0.0,1,1,0,"S05 / isolated normal and protected service feeds / carrier, assembly, strain relief, isolation and cooling. Separate listed components excluded.",HOLD
+INT9703,Bank,RFQ,RFQ-INTEGRATION-Bank,integration labour and carrier,separate uplift,0,0,0,0.0,1,1,0,"S09 / six individual discharges / carrier, assembly, strain relief, isolation and cooling. Separate listed components excluded.",HOLD
+INT9704,Brake,RFQ,RFQ-INTEGRATION-Brake,integration labour and carrier,separate uplift,0,0,0,0.0,1,1,0,"S01 / independent analog brake monitor / carrier, assembly, strain relief, isolation and cooling. Separate listed components excluded.",HOLD
+INT9705,Loops,RFQ,RFQ-INTEGRATION-Loops,integration labour and carrier,separate uplift,0,0,0,0.0,1,1,0,"H03 / separate floating window channels / carrier, assembly, strain relief, isolation and cooling. Separate listed components excluded.",HOLD
+INT9706,Panel,RFQ,RFQ-INTEGRATION-Panel,integration labour and carrier,separate uplift,0,0,0,0.0,1,1,0,"H03 / controls and positive cold proofs / carrier, assembly, strain relief, isolation and cooling. Separate listed components excluded.",HOLD
+INT9707,Guardian,RFQ,RFQ-INTEGRATION-Guardian,integration labour and carrier,separate uplift,0,0,0,0.0,1,1,0,"S06 / external reset and pickup memory / carrier, assembly, strain relief, isolation and cooling. Separate listed components excluded.",HOLD
+INT9708,Inverter,RFQ,RFQ-INTEGRATION-Inverter,integration labour and carrier,separate uplift,0,0,0,0.0,1,1,0,"S04 and S08 / removable guarded appliance / carrier, assembly, strain relief, isolation and cooling. Separate listed components excluded.",HOLD
+INT9709,Meter,RFQ,RFQ-INTEGRATION-Meter,integration labour and carrier,separate uplift,0,0,0,0.0,1,1,0,"S08 / simultaneous load meter, guarded mains side / carrier, assembly, strain relief, isolation and cooling. Separate listed components excluded.",HOLD
+INT9710,Pod,RFQ,RFQ-INTEGRATION-Pod,integration labour and carrier,separate uplift,0,0,0,0.0,0,1,0,"S11 / fourteen extra cells / carrier, assembly, strain relief, isolation and cooling. Separate listed components excluded.",HOLD
+INT9711,Tee,RFQ,RFQ-INTEGRATION-Tee,integration labour and carrier,separate uplift,0,0,0,0.0,3,14,1,"M08 / three independent protected tees / carrier, assembly, strain relief, isolation and cooling. Separate listed components excluded.",HOLD
+INT9712,Front,RFQ,RFQ-INTEGRATION-Front,integration labour and carrier,separate uplift,0,0,0,0.0,3,14,1,"M04 / independent port and precharge / carrier, assembly, strain relief, isolation and cooling. Separate listed components excluded.",HOLD
+INT9713,JawP,RFQ,RFQ-INTEGRATION-JawP,integration labour and carrier,separate uplift,0,0,0,0.0,3,14,1,"M02P / isolated clamp acquisition / carrier, assembly, strain relief, isolation and cooling. Separate listed components excluded.",HOLD
+INT9714,JawN,RFQ,RFQ-INTEGRATION-JawN,integration labour and carrier,separate uplift,0,0,0,0.0,3,14,1,"M02N / isolated clamp acquisition / carrier, assembly, strain relief, isolation and cooling. Separate listed components excluded.",HOLD
+INT9715,Raw,RFQ,RFQ-INTEGRATION-Raw,integration labour and carrier,separate uplift,0,0,0,0.0,3,14,1,"M03 / profile, raw and auxiliary readback / carrier, assembly, strain relief, isolation and cooling. Separate listed components excluded.",HOLD
+INT9716,Station,RFQ,RFQ-INTEGRATION-Station,integration labour and carrier,separate uplift,0,0,0,0.0,3,14,1,"M06 and M13 / direct inhibit and sticky history / carrier, assembly, strain relief, isolation and cooling. Separate listed components excluded.",HOLD
+INT9717,Disconnect,RFQ,RFQ-INTEGRATION-Disconnect,integration labour and carrier,separate uplift,0,0,0,0.0,3,14,1,"M08 and M13 / both supplies and both poles / carrier, assembly, strain relief, isolation and cooling. Separate listed components excluded.",HOLD
+INT9718,Cooling,RFQ,RFQ-INTEGRATION-Cooling,integration labour and carrier,separate uplift,0,0,0,0.0,3,14,1,"M14 / branch protection and independent airflow / carrier, assembly, strain relief, isolation and cooling. Separate listed components excluded.",HOLD
+INT9719,HeadZero,RFQ,RFQ-INTEGRATION-HeadZero,integration labour and carrier,separate uplift,0,0,0,0.0,1,1,0,"S09 / individual stored voltage veto / carrier, assembly, strain relief, isolation and cooling. Separate listed components excluded.",HOLD
+INT9720,SourceZero,RFQ,RFQ-INTEGRATION-SourceZero,integration labour and carrier,separate uplift,0,0,0,0.0,3,14,1,"M08 / local residual veto / carrier, assembly, strain relief, isolation and cooling. Separate listed components excluded.",HOLD

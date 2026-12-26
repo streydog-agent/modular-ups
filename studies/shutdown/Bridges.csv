@@ -1,0 +1,100 @@
+P1_to,V,Source_ohm,Assumed_return_ohm,Screen_V,Prospective_A,Return_W,V_at_victim,Exceeds,Failure,Status
+AUX12,32,0.02,0.1,23,266.666667,7111.111111,26.6667,1,both eFuses may fail together,no single-fault credit
+AUX12,32,10,0.1,23,3.168317,1.003823,0.3168,0,both eFuses may fail together,no single-fault credit
+AUX12,32,1000,0.1,23,0.031997,0.000102,0.0032,0,both eFuses may fail together,no single-fault credit
+AUX12,52.5,0.02,0.1,23,437.5,19140.625,43.75,1,both eFuses may fail together,no single-fault credit
+AUX12,52.5,10,0.1,23,5.19802,2.701941,0.5198,0,both eFuses may fail together,no single-fault credit
+AUX12,52.5,1000,0.1,23,0.052495,0.000276,0.0052,0,both eFuses may fail together,no single-fault credit
+AUX12,66,0.02,0.1,23,550.0,30250.0,55.0,1,both eFuses may fail together,no single-fault credit
+AUX12,66,10,0.1,23,6.534653,4.27017,0.6535,0,both eFuses may fail together,no single-fault credit
+AUX12,66,1000,0.1,23,0.065993,0.000436,0.0066,0,both eFuses may fail together,no single-fault credit
+AUX_R,32,0.02,0.1,5,266.666667,7111.111111,26.6667,1,CAN and isolated references displaced,no single-fault credit
+AUX_R,32,10,0.1,5,3.168317,1.003823,0.3168,0,CAN and isolated references displaced,no single-fault credit
+AUX_R,32,1000,0.1,5,0.031997,0.000102,0.0032,0,CAN and isolated references displaced,no single-fault credit
+AUX_R,52.5,0.02,0.1,5,437.5,19140.625,43.75,1,CAN and isolated references displaced,no single-fault credit
+AUX_R,52.5,10,0.1,5,5.19802,2.701941,0.5198,0,CAN and isolated references displaced,no single-fault credit
+AUX_R,52.5,1000,0.1,5,0.052495,0.000276,0.0052,0,CAN and isolated references displaced,no single-fault credit
+AUX_R,66,0.02,0.1,5,550.0,30250.0,55.0,1,CAN and isolated references displaced,no single-fault credit
+AUX_R,66,10,0.1,5,6.534653,4.27017,0.6535,0,CAN and isolated references displaced,no single-fault credit
+AUX_R,66,1000,0.1,5,0.065993,0.000436,0.0066,0,CAN and isolated references displaced,no single-fault credit
+CLK5_ISO,32,0.02,1,5.5,31.372549,984.236832,31.3725,1,common-master supply collapse,no single-fault credit
+CLK5_ISO,32,10,1,5.5,2.909091,8.46281,2.9091,0,common-master supply collapse,no single-fault credit
+CLK5_ISO,32,1000,1,5.5,0.031968,0.001022,0.032,0,common-master supply collapse,no single-fault credit
+CLK5_ISO,52.5,0.02,1,5.5,51.470588,2649.221453,51.4706,1,common-master supply collapse,no single-fault credit
+CLK5_ISO,52.5,10,1,5.5,4.772727,22.778926,4.7727,0,common-master supply collapse,no single-fault credit
+CLK5_ISO,52.5,1000,1,5.5,0.052448,0.002751,0.0524,0,common-master supply collapse,no single-fault credit
+CLK5_ISO,66,0.02,1,5.5,64.705882,4186.851211,64.7059,1,common-master supply collapse,no single-fault credit
+CLK5_ISO,66,10,1,5.5,6.0,36.0,6.0,1,common-master supply collapse,no single-fault credit
+CLK5_ISO,66,1000,1,5.5,0.065934,0.004347,0.0659,0,common-master supply collapse,no single-fault credit
+CANH/L,32,0.02,60,12,0.533156,17.055295,31.9893,1,"termination heating, bus proof invalid",no single-fault credit
+CANH/L,32,10,60,12,0.457143,12.538776,27.4286,1,"termination heating, bus proof invalid",no single-fault credit
+CANH/L,32,1000,60,12,0.030189,0.054681,1.8113,0,"termination heating, bus proof invalid",no single-fault credit
+CANH/L,52.5,0.02,60,12,0.874708,45.90689,52.4825,1,"termination heating, bus proof invalid",no single-fault credit
+CANH/L,52.5,10,60,12,0.75,33.75,45.0,1,"termination heating, bus proof invalid",no single-fault credit
+CANH/L,52.5,1000,60,12,0.049528,0.147183,2.9717,0,"termination heating, bus proof invalid",no single-fault credit
+CANH/L,66,0.02,60,12,1.099633,72.551624,65.978,1,"termination heating, bus proof invalid",no single-fault credit
+CANH/L,66,10,60,12,0.942857,53.338776,56.5714,1,"termination heating, bus proof invalid",no single-fault credit
+CANH/L,66,1000,60,12,0.062264,0.232609,3.7358,0,"termination heating, bus proof invalid",no single-fault credit
+RUN_A/B,32,0.02,100,5.5,0.319936,10.235905,31.9936,1,simultaneous receivers overstressed,no single-fault credit
+RUN_A/B,32,10,100,5.5,0.290909,8.46281,29.0909,1,simultaneous receivers overstressed,no single-fault credit
+RUN_A/B,32,1000,100,5.5,0.029091,0.084628,2.9091,0,simultaneous receivers overstressed,no single-fault credit
+RUN_A/B,52.5,0.02,100,5.5,0.524895,27.551478,52.4895,1,simultaneous receivers overstressed,no single-fault credit
+RUN_A/B,52.5,10,100,5.5,0.477273,22.778926,47.7273,1,simultaneous receivers overstressed,no single-fault credit
+RUN_A/B,52.5,1000,100,5.5,0.047727,0.227789,4.7727,0,simultaneous receivers overstressed,no single-fault credit
+RUN_A/B,66,0.02,100,5.5,0.659868,43.542581,65.9868,1,simultaneous receivers overstressed,no single-fault credit
+RUN_A/B,66,10,100,5.5,0.6,36.0,60.0,1,simultaneous receivers overstressed,no single-fault credit
+RUN_A/B,66,1000,100,5.5,0.06,0.36,6.0,1,simultaneous receivers overstressed,no single-fault credit
+DOCK,32,0.02,3320,5,0.009638,0.30843,31.9998,1,coded tail overheated,no single-fault credit
+DOCK,32,10,3320,5,0.00961,0.306584,31.9039,1,coded tail overheated,no single-fault credit
+DOCK,32,1000,3320,5,0.007407,0.182167,24.5926,1,coded tail overheated,no single-fault credit
+DOCK,52.5,0.02,3320,5,0.015813,0.830186,52.4997,1,coded tail overheated,no single-fault credit
+DOCK,52.5,10,3320,5,0.015766,0.825217,52.3423,1,coded tail overheated,no single-fault credit
+DOCK,52.5,1000,3320,5,0.012153,0.490331,40.3472,1,coded tail overheated,no single-fault credit
+DOCK,66,0.02,3320,5,0.019879,1.312032,65.9996,1,coded tail overheated,no single-fault credit
+DOCK,66,10,3320,5,0.01982,1.30418,65.8018,1,coded tail overheated,no single-fault credit
+DOCK,66,1000,3320,5,0.015278,0.774923,50.7222,1,coded tail overheated,no single-fault credit
+HEALTH,32,0.02,2200,5,0.014545,0.465446,31.9997,1,coded tail overheated,no single-fault credit
+HEALTH,32,10,2200,5,0.01448,0.461252,31.8552,1,coded tail overheated,no single-fault credit
+HEALTH,32,1000,2200,5,0.01,0.22,22.0,1,coded tail overheated,no single-fault credit
+HEALTH,52.5,0.02,2200,5,0.023863,1.252818,52.4995,1,coded tail overheated,no single-fault credit
+HEALTH,52.5,10,2200,5,0.023756,1.241529,52.2624,1,coded tail overheated,no single-fault credit
+HEALTH,52.5,1000,2200,5,0.016406,0.592163,36.0938,1,coded tail overheated,no single-fault credit
+HEALTH,66,0.02,2200,5,0.03,1.979964,65.9994,1,coded tail overheated,no single-fault credit
+HEALTH,66,10,2200,5,0.029864,1.962122,65.7014,1,coded tail overheated,no single-fault credit
+HEALTH,66,1000,2200,5,0.020625,0.935859,45.375,1,coded tail overheated,no single-fault credit
+HP_DRV and LP_DRV,32,0.02,10000.0,3.6,0.0032,0.1024,31.9999,1,common ready proof invalid,no single-fault credit
+HP_DRV and LP_DRV,32,10,10000.0,3.6,0.003197,0.102196,31.968,1,common ready proof invalid,no single-fault credit
+HP_DRV and LP_DRV,32,1000,10000.0,3.6,0.002909,0.084628,29.0909,1,common ready proof invalid,no single-fault credit
+HP_DRV and LP_DRV,52.5,0.02,10000.0,3.6,0.00525,0.275624,52.4999,1,common ready proof invalid,no single-fault credit
+HP_DRV and LP_DRV,52.5,10,10000.0,3.6,0.005245,0.275075,52.4476,1,common ready proof invalid,no single-fault credit
+HP_DRV and LP_DRV,52.5,1000,10000.0,3.6,0.004773,0.227789,47.7273,1,common ready proof invalid,no single-fault credit
+HP_DRV and LP_DRV,66,0.02,10000.0,3.6,0.0066,0.435598,65.9999,1,common ready proof invalid,no single-fault credit
+HP_DRV and LP_DRV,66,10,10000.0,3.6,0.006593,0.43473,65.9341,1,common ready proof invalid,no single-fault credit
+HP_DRV and LP_DRV,66,1000,10000.0,3.6,0.006,0.36,60.0,1,common ready proof invalid,no single-fault credit
+METAL or PE,32,0.02,0.1,0,266.666667,7111.111111,26.6667,1,case rise and accessible current,no single-fault credit
+METAL or PE,32,10,0.1,0,3.168317,1.003823,0.3168,1,case rise and accessible current,no single-fault credit
+METAL or PE,32,1000,0.1,0,0.031997,0.000102,0.0032,1,case rise and accessible current,no single-fault credit
+METAL or PE,52.5,0.02,0.1,0,437.5,19140.625,43.75,1,case rise and accessible current,no single-fault credit
+METAL or PE,52.5,10,0.1,0,5.19802,2.701941,0.5198,1,case rise and accessible current,no single-fault credit
+METAL or PE,52.5,1000,0.1,0,0.052495,0.000276,0.0052,1,case rise and accessible current,no single-fault credit
+METAL or PE,66,0.02,0.1,0,550.0,30250.0,55.0,1,case rise and accessible current,no single-fault credit
+METAL or PE,66,10,0.1,0,6.534653,4.27017,0.6535,1,case rise and accessible current,no single-fault credit
+METAL or PE,66,1000,0.1,0,0.065993,0.000436,0.0066,1,case rise and accessible current,no single-fault credit
+P2,32,0.02,0.01,0,1066.666667,11377.777778,10.6667,1,collector short and arc,no single-fault credit
+P2,32,10,0.01,0,3.196803,0.102196,0.032,1,collector short and arc,no single-fault credit
+P2,32,1000,0.01,0,0.032,1e-05,0.0003,1,collector short and arc,no single-fault credit
+P2,52.5,0.02,0.01,0,1750.0,30625.0,17.5,1,collector short and arc,no single-fault credit
+P2,52.5,10,0.01,0,5.244755,0.275075,0.0524,1,collector short and arc,no single-fault credit
+P2,52.5,1000,0.01,0,0.052499,2.8e-05,0.0005,1,collector short and arc,no single-fault credit
+P2,66,0.02,0.01,0,2200.0,48400.0,22.0,1,collector short and arc,no single-fault credit
+P2,66,10,0.01,0,6.593407,0.43473,0.0659,1,collector short and arc,no single-fault credit
+P2,66,1000,0.01,0,0.065999,4.4e-05,0.0007,1,collector short and arc,no single-fault credit
+ADC divider input,32,0.02,1066100,5.5,3e-05,0.000961,32.0,1,low power only if series resistance survives,no single-fault credit
+ADC divider input,32,10,1066100,5.5,3e-05,0.00096,31.9997,1,low power only if series resistance survives,no single-fault credit
+ADC divider input,32,1000,1066100,5.5,3e-05,0.000959,31.97,1,low power only if series resistance survives,no single-fault credit
+ADC divider input,52.5,0.02,1066100,5.5,4.9e-05,0.002585,52.5,1,low power only if series resistance survives,no single-fault credit
+ADC divider input,52.5,10,1066100,5.5,4.9e-05,0.002585,52.4995,1,low power only if series resistance survives,no single-fault credit
+ADC divider input,52.5,1000,1066100,5.5,4.9e-05,0.002581,52.4508,1,low power only if series resistance survives,no single-fault credit
+ADC divider input,66,0.02,1066100,5.5,6.2e-05,0.004086,66.0,1,low power only if series resistance survives,no single-fault credit
+ADC divider input,66,10,1066100,5.5,6.2e-05,0.004086,65.9994,1,low power only if series resistance survives,no single-fault credit
+ADC divider input,66,1000,1066100,5.5,6.2e-05,0.004078,65.9382,1,low power only if series resistance survives,no single-fault credit

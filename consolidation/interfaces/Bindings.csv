@@ -1,0 +1,1315 @@
+Scope,Net,From,To,Constraint,Status,ID,Owner
+station,V10_AUX,Control.J670.1,Power.J570.1,"10.5 V ±5%, qualify current and undershoot",HOLD,B0001,harness / termination RFQ
+station,PGND,Control.J671.1,Power.J571.1,"Direct partner of J570, no shared fast switch current",HOLD,B0002,harness / termination RFQ
+station,UVLO_D,Control.J672.1,Power.J572.1,"Active high 3.3 V only with bias, cutoff and fault proof",HOLD,B0003,harness / termination RFQ
+station,EN_PWM,Control.J673.1,Power.J573.1,"Active high 3.3 V switching permit, default low",HOLD,B0004,harness / termination RFQ
+station,NFAULT_D,Control.J674.1,Power.J574.1,Raw 5 V only. High impedance 5 V tolerant input with power-off isolation,HOLD,B0005,harness / termination RFQ
+station,SYNCIN,Control.J675.1,Power.J575.1,"Local 100 kHz 250 ns pulse, never connect the rail raw",HOLD,B0006,harness / termination RFQ
+station,CMD_A,Control.J676.1,Power.J576.1,Analog ISETA. R610 and C601 at receiver. Force low on fault,HOLD,B0007,harness / termination RFQ
+station,AGND,Control.J677.1,Power.J577.1,Kelvin reference only. Remove duplicate M03 NT301 tie,HOLD,B0008,harness / termination RFQ
+station,IOUT1,Control.J678.1,Power.J578.1,"High impedance, clamp off board, no unpowered injection",HOLD,B0009,harness / termination RFQ
+station,CSA1,Control.J567.1,Power.J579.1,Inductor side Kelvin pair with J580,HOLD,B0010,harness / termination RFQ
+station,CSB1,Control.J566.1,Power.J580.1,LV_FAST side Kelvin pair with J579,HOLD,B0011,harness / termination RFQ
+station,SYNCOUT,Control.J681.1,Power.J581.1,"Proof return. 5 V tolerant, preserve R521 signature",HOLD,B0012,harness / termination RFQ
+station,FAST_TRIP,Control.J682.1,Power.J582.1,Active high drives Q570 open drain to pull NFAULT_D low. Prove propagation and sensor faults,HOLD,B0013,harness / termination RFQ
+head,HEAD_3V3,Supervisor.J2205.1,ClockHead.J3804.1,isolated per domain,HOLD,B0014,harness / termination RFQ
+head,HEAD_RET,Supervisor.J2205.2,ClockHead.J3804.2,isolated per domain,HOLD,B0015,harness / termination RFQ
+head,CLK_RST,Supervisor.J2205.3,ClockHead.J3804.3,isolated per domain,HOLD,B0016,harness / termination RFQ
+head,RUN_IN,Carrier.J9001.1,HeadBias.J2500.1,"rear 3.2 x 6 mm land, dedicated pair",HOLD,B0017,harness / termination RFQ
+head,BUS_RET,Carrier.J9002.1,HeadBias.J2500.2,"rear 3.2 x 6 mm land, dedicated pair",HOLD,B0018,harness / termination RFQ
+head,AUX_R,Carrier.J9003.1,HeadBias.J2500.3,"rear 3.2 x 6 mm land, dedicated pair",HOLD,B0019,harness / termination RFQ
+head,RUN12,Carrier.J9004.1,HeadBias.J2500.4,"rear 3.2 x 6 mm land, dedicated pair",HOLD,B0020,harness / termination RFQ
+station,OUT_AN,Power.J553.1,SH-LF-02.R502.1,force,HOLD,B0021,harness / termination RFQ
+station,PGND,Power.J554.1,K_R.in,force,HOLD,B0022,harness / termination RFQ
+station,POST_KP,SH-LF-02.R8400.2,Control TP8401,separate Kelvin finger,HOLD,B0023,harness / termination RFQ
+station,POST_KN,SH-LF-02.R8400.4,Control TP8402,separate Kelvin finger,HOLD,B0024,harness / termination RFQ
+station,OUT_KP,SH-LF-02.R502.2,Control TP1203,separate Kelvin finger,HOLD,B0025,harness / termination RFQ
+station,OUT_KN,SH-LF-02.R502.4,Control TP1202,separate Kelvin finger,HOLD,B0026,harness / termination RFQ
+expansion,POD_DOCK_P,Head.J406.1,Pod.J406.1,functional ID only. No cavity release,HOLD,B0027,harness / termination RFQ
+expansion,POD_DOCK_N,Head.J406.2,Pod.J406.2,functional ID only. No cavity release,HOLD,B0028,harness / termination RFQ
+expansion,POD_AUX,Head.J406.3,Pod.J406.3,functional ID only. No cavity release,HOLD,B0029,harness / termination RFQ
+expansion,POD_RET,Head.J406.4,Pod.J406.4,functional ID only. No cavity release,HOLD,B0030,harness / termination RFQ
+expansion,POD_A_P,Head.J406.5,Pod.J406.5,functional ID only. No cavity release,HOLD,B0031,harness / termination RFQ
+expansion,POD_A_R,Head.J406.6,Pod.J406.6,functional ID only. No cavity release,HOLD,B0032,harness / termination RFQ
+expansion,POD_B_P,Head.J406.7,Pod.J406.7,functional ID only. No cavity release,HOLD,B0033,harness / termination RFQ
+expansion,POD_B_R,Head.J406.8,Pod.J406.8,functional ID only. No cavity release,HOLD,B0034,harness / termination RFQ
+head,INV48_P,Head.J401.1,Inverter.J401.1,functional ID only. No cavity release,HOLD,B0035,harness / termination RFQ
+head,INV48_N,Head.J401.2,Inverter.J401.2,functional ID only. No cavity release,HOLD,B0036,harness / termination RFQ
+head,MON_PLUS,Head.J405.1,Inverter.J405.1,functional ID only. No cavity release,HOLD,B0037,harness / termination RFQ
+head,MON_RET,Head.J405.2,Inverter.J405.2,functional ID only. No cavity release,HOLD,B0038,harness / termination RFQ
+head,AC_PERMIT_A_P,Head.J404.1,Inverter.J404.1,functional ID only. No cavity release,HOLD,B0039,harness / termination RFQ
+head,AC_PERMIT_A_R,Head.J404.2,Inverter.J404.2,functional ID only. No cavity release,HOLD,B0040,harness / termination RFQ
+head,AC_PERMIT_B_P,Head.J404.3,Inverter.J404.3,functional ID only. No cavity release,HOLD,B0041,harness / termination RFQ
+head,AC_PERMIT_B_R,Head.J404.4,Inverter.J404.4,functional ID only. No cavity release,HOLD,B0042,harness / termination RFQ
+head,AC_K_FB1_P,Head.J404.5,Inverter.J404.5,functional ID only. No cavity release,HOLD,B0043,harness / termination RFQ
+head,AC_K_FB1_R,Head.J404.6,Inverter.J404.6,functional ID only. No cavity release,HOLD,B0044,harness / termination RFQ
+head,AC_K_FB2_P,Head.J404.7,Inverter.J404.7,functional ID only. No cavity release,HOLD,B0045,harness / termination RFQ
+head,AC_K_FB2_R,Head.J404.8,Inverter.J404.8,functional ID only. No cavity release,HOLD,B0046,harness / termination RFQ
+head,AC_PROOF_P,Head.J404.9,Inverter.J404.9,functional ID only. No cavity release,HOLD,B0047,harness / termination RFQ
+head,AC_PROOF_R,Head.J404.10,Inverter.J404.10,functional ID only. No cavity release,HOLD,B0048,harness / termination RFQ
+head,LIMIT_OK_P,Head.J404.11,Inverter.J404.11,functional ID only. No cavity release,HOLD,B0049,harness / termination RFQ
+head,LIMIT_OK_R,Head.J404.12,Inverter.J404.12,functional ID only. No cavity release,HOLD,B0050,harness / termination RFQ
+head,VARIANT_ID_P,Head.J404.13,Inverter.J404.13,functional ID only. No cavity release,HOLD,B0051,harness / termination RFQ
+head,VARIANT_ID_R,Head.J404.14,Inverter.J404.14,functional ID only. No cavity release,HOLD,B0052,harness / termination RFQ
+head,CONTACTOR_ID_P,Head.J404.15,Inverter.J404.15,functional ID only. No cavity release,HOLD,B0053,harness / termination RFQ
+head,CONTACTOR_ID_R,Head.J404.16,Inverter.J404.16,functional ID only. No cavity release,HOLD,B0054,harness / termination RFQ
+head,LIMIT_CMD_P,Head.J404.17,Inverter.J404.17,functional ID only. No cavity release,HOLD,B0055,harness / termination RFQ
+head,LIMIT_CMD_R,Head.J404.18,Inverter.J404.18,functional ID only. No cavity release,HOLD,B0056,harness / termination RFQ
+head,LIMIT_ECHO_P,Head.J404.19,Inverter.J404.19,functional ID only. No cavity release,HOLD,B0057,harness / termination RFQ
+head,LIMIT_ECHO_R,Head.J404.20,Inverter.J404.20,functional ID only. No cavity release,HOLD,B0058,harness / termination RFQ
+head,DEAD_OUTPUT_P,Head.J404.21,Inverter.J404.21,functional ID only. No cavity release,HOLD,B0059,harness / termination RFQ
+head,DEAD_OUTPUT_R,Head.J404.22,Inverter.J404.22,functional ID only. No cavity release,HOLD,B0060,harness / termination RFQ
+head,AC_RESET_P,Head.J404.23,Inverter.J404.23,functional ID only. No cavity release,HOLD,B0061,harness / termination RFQ
+head,AC_RESET_R,Head.J404.24,Inverter.J404.24,functional ID only. No cavity release,HOLD,B0062,harness / termination RFQ
+N1,SRC_SUM,Head.J106.P1,S01.J105A.P1,"contact alias, cavity proof open",HOLD,B0063,harness / termination RFQ
+N1,SRC_SUM,S01.J105A.P1,S01.J105B.P1,protected branch tee,HOLD,B0064,harness / termination RFQ
+N1,BUS_RET,Head.J106.P2,S01.J105A.P2,"contact alias, cavity proof open",HOLD,B0065,harness / termination RFQ
+N1,BUS_RET,S01.J105A.P2,S01.J105B.P2,K_R return tee,HOLD,B0066,harness / termination RFQ
+N1,AUX12,Head.J106.P3,S01.J105A.P3,"contact alias, cavity proof open",HOLD,B0067,harness / termination RFQ
+N1,AUX12,S01.J105A.P3,S01.J105B.P3,fused local tees,HOLD,B0068,harness / termination RFQ
+N1,AUX_R,Head.J106.P4,S01.J105A.P4,"contact alias, cavity proof open",HOLD,B0069,harness / termination RFQ
+N1,AUX_R,S01.J105A.P4,S01.J105B.P4,separate AUX_R,HOLD,B0070,harness / termination RFQ
+N1,CANH,Head.J106.S1,S01.J105A.S1,"contact alias, cavity proof open",HOLD,B0071,harness / termination RFQ
+N1,CANH,S01.J105A.S1,S01.J105B.S1,"continuous trunk, no shield return",HOLD,B0072,harness / termination RFQ
+N1,CANH,S01.J105A.S1,S01.Control.J7403.1,"CAN stub, 30 mm target",HOLD,B0073,harness / termination RFQ
+N1,CANL,Head.J106.S2,S01.J105A.S2,"contact alias, cavity proof open",HOLD,B0074,harness / termination RFQ
+N1,CANL,S01.J105A.S2,S01.J105B.S2,"continuous trunk, no shield return",HOLD,B0075,harness / termination RFQ
+N1,CANL,S01.J105A.S2,S01.Control.J7402.1,"CAN stub, 30 mm target",HOLD,B0076,harness / termination RFQ
+N1,RUN_A_P,Head.J106.S3,S01.J105A.S3,"contact alias, cavity proof open",HOLD,B0077,harness / termination RFQ
+N1,RUN_A_P,S01.J105A.S3,S01.J105B.S3,"continuous trunk, no shield return",HOLD,B0078,harness / termination RFQ
+N1,RUN_A_N,Head.J106.S4,S01.J105A.S4,"contact alias, cavity proof open",HOLD,B0079,harness / termination RFQ
+N1,RUN_A_N,S01.J105A.S4,S01.J105B.S4,"continuous trunk, no shield return",HOLD,B0080,harness / termination RFQ
+N1,RUN_B_P,Head.J106.S5,S01.J105A.S5,"contact alias, cavity proof open",HOLD,B0081,harness / termination RFQ
+N1,RUN_B_P,S01.J105A.S5,S01.J105B.S5,"continuous trunk, no shield return",HOLD,B0082,harness / termination RFQ
+N1,RUN_B_N,Head.J106.S6,S01.J105A.S6,"contact alias, cavity proof open",HOLD,B0083,harness / termination RFQ
+N1,RUN_B_N,S01.J105A.S6,S01.J105B.S6,"continuous trunk, no shield return",HOLD,B0084,harness / termination RFQ
+N1,HEALTH_F_A,Head.J106.S7,S01.J105A.S7,"contact alias, cavity proof open",HOLD,B0085,harness / termination RFQ
+N1,HEALTH_F_A,S01.J105A.S7,S01.J105B.S7,two independent series health contacts,HOLD,B0086,harness / termination RFQ
+N1,HEALTH_R,Head.J106.S8,S01.J105A.S8,"contact alias, cavity proof open",HOLD,B0087,harness / termination RFQ
+N1,HEALTH_R,S01.J105A.S8,S01.J105B.S8,"continuous trunk, no shield return",HOLD,B0088,harness / termination RFQ
+N1,DOCK_F_A,Head.J106.S9,S01.J105A.S9,"contact alias, cavity proof open",HOLD,B0089,harness / termination RFQ
+N1,DOCK_F_A,S01.J105A.S9,S01.J105B.S9,positive seat and latch contacts,HOLD,B0090,harness / termination RFQ
+N1,DOCK_R,Head.J106.S10,S01.J105A.S10,"contact alias, cavity proof open",HOLD,B0091,harness / termination RFQ
+N1,DOCK_R,S01.J105A.S10,S01.J105B.S10,"continuous trunk, no shield return",HOLD,B0092,harness / termination RFQ
+N1,CLK5_ISO,ClockHead.J3801.1,S01.Control.J1801.1,isolated clock sidecar,HOLD,B0093,harness / termination RFQ
+N1,CLK_A,ClockHead.J3801.2,S01.Control.J1801.2,isolated clock sidecar,HOLD,B0094,harness / termination RFQ
+N1,CLK_B,ClockHead.J3801.3,S01.Control.J1801.3,isolated clock sidecar,HOLD,B0095,harness / termination RFQ
+N1,CLK_R_ISO,ClockHead.J3801.4,S01.Control.J1801.4,isolated clock sidecar,HOLD,B0096,harness / termination RFQ
+N1,SRC_SUM,S01.J105B.P1,insulated NC,end well,HOLD,B0097,harness / termination RFQ
+N1,BUS_RET,S01.J105B.P2,insulated NC,end well,HOLD,B0098,harness / termination RFQ
+N1,AUX12,S01.J105B.P3,insulated NC,end well,HOLD,B0099,harness / termination RFQ
+N1,AUX_R,S01.J105B.P4,insulated NC,end well,HOLD,B0100,harness / termination RFQ
+N1,CANH,S01.J105B.S1,Tail.J107.S1,"contact alias, cavity proof open",HOLD,B0101,harness / termination RFQ
+N1,CANH,Tail.J107.S1,Tail.J1301.1,only terminal pair,HOLD,B0102,harness / termination RFQ
+N1,CANL,S01.J105B.S2,Tail.J107.S2,"contact alias, cavity proof open",HOLD,B0103,harness / termination RFQ
+N1,CANL,Tail.J107.S2,Tail.J1301.2,only terminal pair,HOLD,B0104,harness / termination RFQ
+N1,RUN_A_P,S01.J105B.S3,insulated NC,end well,HOLD,B0105,harness / termination RFQ
+N1,RUN_A_N,S01.J105B.S4,insulated NC,end well,HOLD,B0106,harness / termination RFQ
+N1,RUN_B_P,S01.J105B.S5,insulated NC,end well,HOLD,B0107,harness / termination RFQ
+N1,RUN_B_N,S01.J105B.S6,insulated NC,end well,HOLD,B0108,harness / termination RFQ
+N1,HEALTH_F_A,S01.J105B.S7,Tail.J107.S7,"contact alias, cavity proof open",HOLD,B0109,harness / termination RFQ
+N1,HEALTH_F_A,Tail.J107.S7,Tail.J1302.1,only terminal pair,HOLD,B0110,harness / termination RFQ
+N1,HEALTH_R,S01.J105B.S8,Tail.J107.S8,"contact alias, cavity proof open",HOLD,B0111,harness / termination RFQ
+N1,HEALTH_R,Tail.J107.S8,Tail.J1302.2,only terminal pair,HOLD,B0112,harness / termination RFQ
+N1,DOCK_F_A,S01.J105B.S9,Tail.J107.S9,"contact alias, cavity proof open",HOLD,B0113,harness / termination RFQ
+N1,DOCK_F_A,Tail.J107.S9,Tail.J1303.1,only terminal pair,HOLD,B0114,harness / termination RFQ
+N1,DOCK_R,S01.J105B.S10,Tail.J107.S10,"contact alias, cavity proof open",HOLD,B0115,harness / termination RFQ
+N1,DOCK_R,Tail.J107.S10,Tail.J1303.2,only terminal pair,HOLD,B0116,harness / termination RFQ
+N1,CLK5_ISO,S01.Control.J1802.1,insulated NC,isolated clock sidecar,HOLD,B0117,harness / termination RFQ
+N1,CLK_A,S01.Control.J1802.2,Tail.J1806.1,isolated clock sidecar,HOLD,B0118,harness / termination RFQ
+N1,CLK_B,S01.Control.J1802.3,Tail.J1806.2,isolated clock sidecar,HOLD,B0119,harness / termination RFQ
+N1,CLK_R_ISO,S01.Control.J1802.4,insulated NC,isolated clock sidecar,HOLD,B0120,harness / termination RFQ
+N3,SRC_SUM,Head.J106.P1,S01.J105A.P1,"contact alias, cavity proof open",HOLD,B0121,harness / termination RFQ
+N3,SRC_SUM,S01.J105A.P1,S01.J105B.P1,protected branch tee,HOLD,B0122,harness / termination RFQ
+N3,BUS_RET,Head.J106.P2,S01.J105A.P2,"contact alias, cavity proof open",HOLD,B0123,harness / termination RFQ
+N3,BUS_RET,S01.J105A.P2,S01.J105B.P2,K_R return tee,HOLD,B0124,harness / termination RFQ
+N3,AUX12,Head.J106.P3,S01.J105A.P3,"contact alias, cavity proof open",HOLD,B0125,harness / termination RFQ
+N3,AUX12,S01.J105A.P3,S01.J105B.P3,fused local tees,HOLD,B0126,harness / termination RFQ
+N3,AUX_R,Head.J106.P4,S01.J105A.P4,"contact alias, cavity proof open",HOLD,B0127,harness / termination RFQ
+N3,AUX_R,S01.J105A.P4,S01.J105B.P4,separate AUX_R,HOLD,B0128,harness / termination RFQ
+N3,CANH,Head.J106.S1,S01.J105A.S1,"contact alias, cavity proof open",HOLD,B0129,harness / termination RFQ
+N3,CANH,S01.J105A.S1,S01.J105B.S1,"continuous trunk, no shield return",HOLD,B0130,harness / termination RFQ
+N3,CANH,S01.J105A.S1,S01.Control.J7403.1,"CAN stub, 30 mm target",HOLD,B0131,harness / termination RFQ
+N3,CANL,Head.J106.S2,S01.J105A.S2,"contact alias, cavity proof open",HOLD,B0132,harness / termination RFQ
+N3,CANL,S01.J105A.S2,S01.J105B.S2,"continuous trunk, no shield return",HOLD,B0133,harness / termination RFQ
+N3,CANL,S01.J105A.S2,S01.Control.J7402.1,"CAN stub, 30 mm target",HOLD,B0134,harness / termination RFQ
+N3,RUN_A_P,Head.J106.S3,S01.J105A.S3,"contact alias, cavity proof open",HOLD,B0135,harness / termination RFQ
+N3,RUN_A_P,S01.J105A.S3,S01.J105B.S3,"continuous trunk, no shield return",HOLD,B0136,harness / termination RFQ
+N3,RUN_A_N,Head.J106.S4,S01.J105A.S4,"contact alias, cavity proof open",HOLD,B0137,harness / termination RFQ
+N3,RUN_A_N,S01.J105A.S4,S01.J105B.S4,"continuous trunk, no shield return",HOLD,B0138,harness / termination RFQ
+N3,RUN_B_P,Head.J106.S5,S01.J105A.S5,"contact alias, cavity proof open",HOLD,B0139,harness / termination RFQ
+N3,RUN_B_P,S01.J105A.S5,S01.J105B.S5,"continuous trunk, no shield return",HOLD,B0140,harness / termination RFQ
+N3,RUN_B_N,Head.J106.S6,S01.J105A.S6,"contact alias, cavity proof open",HOLD,B0141,harness / termination RFQ
+N3,RUN_B_N,S01.J105A.S6,S01.J105B.S6,"continuous trunk, no shield return",HOLD,B0142,harness / termination RFQ
+N3,HEALTH_F_A,Head.J106.S7,S01.J105A.S7,"contact alias, cavity proof open",HOLD,B0143,harness / termination RFQ
+N3,HEALTH_F_A,S01.J105A.S7,S01.J105B.S7,two independent series health contacts,HOLD,B0144,harness / termination RFQ
+N3,HEALTH_R,Head.J106.S8,S01.J105A.S8,"contact alias, cavity proof open",HOLD,B0145,harness / termination RFQ
+N3,HEALTH_R,S01.J105A.S8,S01.J105B.S8,"continuous trunk, no shield return",HOLD,B0146,harness / termination RFQ
+N3,DOCK_F_A,Head.J106.S9,S01.J105A.S9,"contact alias, cavity proof open",HOLD,B0147,harness / termination RFQ
+N3,DOCK_F_A,S01.J105A.S9,S01.J105B.S9,positive seat and latch contacts,HOLD,B0148,harness / termination RFQ
+N3,DOCK_R,Head.J106.S10,S01.J105A.S10,"contact alias, cavity proof open",HOLD,B0149,harness / termination RFQ
+N3,DOCK_R,S01.J105A.S10,S01.J105B.S10,"continuous trunk, no shield return",HOLD,B0150,harness / termination RFQ
+N3,CLK5_ISO,ClockHead.J3801.1,S01.Control.J1801.1,isolated clock sidecar,HOLD,B0151,harness / termination RFQ
+N3,CLK_A,ClockHead.J3801.2,S01.Control.J1801.2,isolated clock sidecar,HOLD,B0152,harness / termination RFQ
+N3,CLK_B,ClockHead.J3801.3,S01.Control.J1801.3,isolated clock sidecar,HOLD,B0153,harness / termination RFQ
+N3,CLK_R_ISO,ClockHead.J3801.4,S01.Control.J1801.4,isolated clock sidecar,HOLD,B0154,harness / termination RFQ
+N3,SRC_SUM,S01.J105B.P1,S02.J105A.P1,"contact alias, cavity proof open",HOLD,B0155,harness / termination RFQ
+N3,SRC_SUM,S02.J105A.P1,S02.J105B.P1,protected branch tee,HOLD,B0156,harness / termination RFQ
+N3,BUS_RET,S01.J105B.P2,S02.J105A.P2,"contact alias, cavity proof open",HOLD,B0157,harness / termination RFQ
+N3,BUS_RET,S02.J105A.P2,S02.J105B.P2,K_R return tee,HOLD,B0158,harness / termination RFQ
+N3,AUX12,S01.J105B.P3,S02.J105A.P3,"contact alias, cavity proof open",HOLD,B0159,harness / termination RFQ
+N3,AUX12,S02.J105A.P3,S02.J105B.P3,fused local tees,HOLD,B0160,harness / termination RFQ
+N3,AUX_R,S01.J105B.P4,S02.J105A.P4,"contact alias, cavity proof open",HOLD,B0161,harness / termination RFQ
+N3,AUX_R,S02.J105A.P4,S02.J105B.P4,separate AUX_R,HOLD,B0162,harness / termination RFQ
+N3,CANH,S01.J105B.S1,S02.J105A.S1,"contact alias, cavity proof open",HOLD,B0163,harness / termination RFQ
+N3,CANH,S02.J105A.S1,S02.J105B.S1,"continuous trunk, no shield return",HOLD,B0164,harness / termination RFQ
+N3,CANH,S02.J105A.S1,S02.Control.J7403.1,"CAN stub, 30 mm target",HOLD,B0165,harness / termination RFQ
+N3,CANL,S01.J105B.S2,S02.J105A.S2,"contact alias, cavity proof open",HOLD,B0166,harness / termination RFQ
+N3,CANL,S02.J105A.S2,S02.J105B.S2,"continuous trunk, no shield return",HOLD,B0167,harness / termination RFQ
+N3,CANL,S02.J105A.S2,S02.Control.J7402.1,"CAN stub, 30 mm target",HOLD,B0168,harness / termination RFQ
+N3,RUN_A_P,S01.J105B.S3,S02.J105A.S3,"contact alias, cavity proof open",HOLD,B0169,harness / termination RFQ
+N3,RUN_A_P,S02.J105A.S3,S02.J105B.S3,"continuous trunk, no shield return",HOLD,B0170,harness / termination RFQ
+N3,RUN_A_N,S01.J105B.S4,S02.J105A.S4,"contact alias, cavity proof open",HOLD,B0171,harness / termination RFQ
+N3,RUN_A_N,S02.J105A.S4,S02.J105B.S4,"continuous trunk, no shield return",HOLD,B0172,harness / termination RFQ
+N3,RUN_B_P,S01.J105B.S5,S02.J105A.S5,"contact alias, cavity proof open",HOLD,B0173,harness / termination RFQ
+N3,RUN_B_P,S02.J105A.S5,S02.J105B.S5,"continuous trunk, no shield return",HOLD,B0174,harness / termination RFQ
+N3,RUN_B_N,S01.J105B.S6,S02.J105A.S6,"contact alias, cavity proof open",HOLD,B0175,harness / termination RFQ
+N3,RUN_B_N,S02.J105A.S6,S02.J105B.S6,"continuous trunk, no shield return",HOLD,B0176,harness / termination RFQ
+N3,HEALTH_F_A,S01.J105B.S7,S02.J105A.S7,"contact alias, cavity proof open",HOLD,B0177,harness / termination RFQ
+N3,HEALTH_F_A,S02.J105A.S7,S02.J105B.S7,two independent series health contacts,HOLD,B0178,harness / termination RFQ
+N3,HEALTH_R,S01.J105B.S8,S02.J105A.S8,"contact alias, cavity proof open",HOLD,B0179,harness / termination RFQ
+N3,HEALTH_R,S02.J105A.S8,S02.J105B.S8,"continuous trunk, no shield return",HOLD,B0180,harness / termination RFQ
+N3,DOCK_F_A,S01.J105B.S9,S02.J105A.S9,"contact alias, cavity proof open",HOLD,B0181,harness / termination RFQ
+N3,DOCK_F_A,S02.J105A.S9,S02.J105B.S9,positive seat and latch contacts,HOLD,B0182,harness / termination RFQ
+N3,DOCK_R,S01.J105B.S10,S02.J105A.S10,"contact alias, cavity proof open",HOLD,B0183,harness / termination RFQ
+N3,DOCK_R,S02.J105A.S10,S02.J105B.S10,"continuous trunk, no shield return",HOLD,B0184,harness / termination RFQ
+N3,CLK5_ISO,S01.Control.J1802.1,S02.Control.J1801.1,isolated clock sidecar,HOLD,B0185,harness / termination RFQ
+N3,CLK_A,S01.Control.J1802.2,S02.Control.J1801.2,isolated clock sidecar,HOLD,B0186,harness / termination RFQ
+N3,CLK_B,S01.Control.J1802.3,S02.Control.J1801.3,isolated clock sidecar,HOLD,B0187,harness / termination RFQ
+N3,CLK_R_ISO,S01.Control.J1802.4,S02.Control.J1801.4,isolated clock sidecar,HOLD,B0188,harness / termination RFQ
+N3,SRC_SUM,S02.J105B.P1,S03.J105A.P1,"contact alias, cavity proof open",HOLD,B0189,harness / termination RFQ
+N3,SRC_SUM,S03.J105A.P1,S03.J105B.P1,protected branch tee,HOLD,B0190,harness / termination RFQ
+N3,BUS_RET,S02.J105B.P2,S03.J105A.P2,"contact alias, cavity proof open",HOLD,B0191,harness / termination RFQ
+N3,BUS_RET,S03.J105A.P2,S03.J105B.P2,K_R return tee,HOLD,B0192,harness / termination RFQ
+N3,AUX12,S02.J105B.P3,S03.J105A.P3,"contact alias, cavity proof open",HOLD,B0193,harness / termination RFQ
+N3,AUX12,S03.J105A.P3,S03.J105B.P3,fused local tees,HOLD,B0194,harness / termination RFQ
+N3,AUX_R,S02.J105B.P4,S03.J105A.P4,"contact alias, cavity proof open",HOLD,B0195,harness / termination RFQ
+N3,AUX_R,S03.J105A.P4,S03.J105B.P4,separate AUX_R,HOLD,B0196,harness / termination RFQ
+N3,CANH,S02.J105B.S1,S03.J105A.S1,"contact alias, cavity proof open",HOLD,B0197,harness / termination RFQ
+N3,CANH,S03.J105A.S1,S03.J105B.S1,"continuous trunk, no shield return",HOLD,B0198,harness / termination RFQ
+N3,CANH,S03.J105A.S1,S03.Control.J7403.1,"CAN stub, 30 mm target",HOLD,B0199,harness / termination RFQ
+N3,CANL,S02.J105B.S2,S03.J105A.S2,"contact alias, cavity proof open",HOLD,B0200,harness / termination RFQ
+N3,CANL,S03.J105A.S2,S03.J105B.S2,"continuous trunk, no shield return",HOLD,B0201,harness / termination RFQ
+N3,CANL,S03.J105A.S2,S03.Control.J7402.1,"CAN stub, 30 mm target",HOLD,B0202,harness / termination RFQ
+N3,RUN_A_P,S02.J105B.S3,S03.J105A.S3,"contact alias, cavity proof open",HOLD,B0203,harness / termination RFQ
+N3,RUN_A_P,S03.J105A.S3,S03.J105B.S3,"continuous trunk, no shield return",HOLD,B0204,harness / termination RFQ
+N3,RUN_A_N,S02.J105B.S4,S03.J105A.S4,"contact alias, cavity proof open",HOLD,B0205,harness / termination RFQ
+N3,RUN_A_N,S03.J105A.S4,S03.J105B.S4,"continuous trunk, no shield return",HOLD,B0206,harness / termination RFQ
+N3,RUN_B_P,S02.J105B.S5,S03.J105A.S5,"contact alias, cavity proof open",HOLD,B0207,harness / termination RFQ
+N3,RUN_B_P,S03.J105A.S5,S03.J105B.S5,"continuous trunk, no shield return",HOLD,B0208,harness / termination RFQ
+N3,RUN_B_N,S02.J105B.S6,S03.J105A.S6,"contact alias, cavity proof open",HOLD,B0209,harness / termination RFQ
+N3,RUN_B_N,S03.J105A.S6,S03.J105B.S6,"continuous trunk, no shield return",HOLD,B0210,harness / termination RFQ
+N3,HEALTH_F_A,S02.J105B.S7,S03.J105A.S7,"contact alias, cavity proof open",HOLD,B0211,harness / termination RFQ
+N3,HEALTH_F_A,S03.J105A.S7,S03.J105B.S7,two independent series health contacts,HOLD,B0212,harness / termination RFQ
+N3,HEALTH_R,S02.J105B.S8,S03.J105A.S8,"contact alias, cavity proof open",HOLD,B0213,harness / termination RFQ
+N3,HEALTH_R,S03.J105A.S8,S03.J105B.S8,"continuous trunk, no shield return",HOLD,B0214,harness / termination RFQ
+N3,DOCK_F_A,S02.J105B.S9,S03.J105A.S9,"contact alias, cavity proof open",HOLD,B0215,harness / termination RFQ
+N3,DOCK_F_A,S03.J105A.S9,S03.J105B.S9,positive seat and latch contacts,HOLD,B0216,harness / termination RFQ
+N3,DOCK_R,S02.J105B.S10,S03.J105A.S10,"contact alias, cavity proof open",HOLD,B0217,harness / termination RFQ
+N3,DOCK_R,S03.J105A.S10,S03.J105B.S10,"continuous trunk, no shield return",HOLD,B0218,harness / termination RFQ
+N3,CLK5_ISO,S02.Control.J1802.1,S03.Control.J1801.1,isolated clock sidecar,HOLD,B0219,harness / termination RFQ
+N3,CLK_A,S02.Control.J1802.2,S03.Control.J1801.2,isolated clock sidecar,HOLD,B0220,harness / termination RFQ
+N3,CLK_B,S02.Control.J1802.3,S03.Control.J1801.3,isolated clock sidecar,HOLD,B0221,harness / termination RFQ
+N3,CLK_R_ISO,S02.Control.J1802.4,S03.Control.J1801.4,isolated clock sidecar,HOLD,B0222,harness / termination RFQ
+N3,SRC_SUM,S03.J105B.P1,insulated NC,end well,HOLD,B0223,harness / termination RFQ
+N3,BUS_RET,S03.J105B.P2,insulated NC,end well,HOLD,B0224,harness / termination RFQ
+N3,AUX12,S03.J105B.P3,insulated NC,end well,HOLD,B0225,harness / termination RFQ
+N3,AUX_R,S03.J105B.P4,insulated NC,end well,HOLD,B0226,harness / termination RFQ
+N3,CANH,S03.J105B.S1,Tail.J107.S1,"contact alias, cavity proof open",HOLD,B0227,harness / termination RFQ
+N3,CANH,Tail.J107.S1,Tail.J1301.1,only terminal pair,HOLD,B0228,harness / termination RFQ
+N3,CANL,S03.J105B.S2,Tail.J107.S2,"contact alias, cavity proof open",HOLD,B0229,harness / termination RFQ
+N3,CANL,Tail.J107.S2,Tail.J1301.2,only terminal pair,HOLD,B0230,harness / termination RFQ
+N3,RUN_A_P,S03.J105B.S3,insulated NC,end well,HOLD,B0231,harness / termination RFQ
+N3,RUN_A_N,S03.J105B.S4,insulated NC,end well,HOLD,B0232,harness / termination RFQ
+N3,RUN_B_P,S03.J105B.S5,insulated NC,end well,HOLD,B0233,harness / termination RFQ
+N3,RUN_B_N,S03.J105B.S6,insulated NC,end well,HOLD,B0234,harness / termination RFQ
+N3,HEALTH_F_A,S03.J105B.S7,Tail.J107.S7,"contact alias, cavity proof open",HOLD,B0235,harness / termination RFQ
+N3,HEALTH_F_A,Tail.J107.S7,Tail.J1302.1,only terminal pair,HOLD,B0236,harness / termination RFQ
+N3,HEALTH_R,S03.J105B.S8,Tail.J107.S8,"contact alias, cavity proof open",HOLD,B0237,harness / termination RFQ
+N3,HEALTH_R,Tail.J107.S8,Tail.J1302.2,only terminal pair,HOLD,B0238,harness / termination RFQ
+N3,DOCK_F_A,S03.J105B.S9,Tail.J107.S9,"contact alias, cavity proof open",HOLD,B0239,harness / termination RFQ
+N3,DOCK_F_A,Tail.J107.S9,Tail.J1303.1,only terminal pair,HOLD,B0240,harness / termination RFQ
+N3,DOCK_R,S03.J105B.S10,Tail.J107.S10,"contact alias, cavity proof open",HOLD,B0241,harness / termination RFQ
+N3,DOCK_R,Tail.J107.S10,Tail.J1303.2,only terminal pair,HOLD,B0242,harness / termination RFQ
+N3,CLK5_ISO,S03.Control.J1802.1,insulated NC,isolated clock sidecar,HOLD,B0243,harness / termination RFQ
+N3,CLK_A,S03.Control.J1802.2,Tail.J1806.1,isolated clock sidecar,HOLD,B0244,harness / termination RFQ
+N3,CLK_B,S03.Control.J1802.3,Tail.J1806.2,isolated clock sidecar,HOLD,B0245,harness / termination RFQ
+N3,CLK_R_ISO,S03.Control.J1802.4,insulated NC,isolated clock sidecar,HOLD,B0246,harness / termination RFQ
+N14,SRC_SUM,Head.J106.P1,S01.J105A.P1,"contact alias, cavity proof open",HOLD,B0247,harness / termination RFQ
+N14,SRC_SUM,S01.J105A.P1,S01.J105B.P1,protected branch tee,HOLD,B0248,harness / termination RFQ
+N14,BUS_RET,Head.J106.P2,S01.J105A.P2,"contact alias, cavity proof open",HOLD,B0249,harness / termination RFQ
+N14,BUS_RET,S01.J105A.P2,S01.J105B.P2,K_R return tee,HOLD,B0250,harness / termination RFQ
+N14,AUX12,Head.J106.P3,S01.J105A.P3,"contact alias, cavity proof open",HOLD,B0251,harness / termination RFQ
+N14,AUX12,S01.J105A.P3,S01.J105B.P3,fused local tees,HOLD,B0252,harness / termination RFQ
+N14,AUX_R,Head.J106.P4,S01.J105A.P4,"contact alias, cavity proof open",HOLD,B0253,harness / termination RFQ
+N14,AUX_R,S01.J105A.P4,S01.J105B.P4,separate AUX_R,HOLD,B0254,harness / termination RFQ
+N14,CANH,Head.J106.S1,S01.J105A.S1,"contact alias, cavity proof open",HOLD,B0255,harness / termination RFQ
+N14,CANH,S01.J105A.S1,S01.J105B.S1,"continuous trunk, no shield return",HOLD,B0256,harness / termination RFQ
+N14,CANH,S01.J105A.S1,S01.Control.J7403.1,"CAN stub, 30 mm target",HOLD,B0257,harness / termination RFQ
+N14,CANL,Head.J106.S2,S01.J105A.S2,"contact alias, cavity proof open",HOLD,B0258,harness / termination RFQ
+N14,CANL,S01.J105A.S2,S01.J105B.S2,"continuous trunk, no shield return",HOLD,B0259,harness / termination RFQ
+N14,CANL,S01.J105A.S2,S01.Control.J7402.1,"CAN stub, 30 mm target",HOLD,B0260,harness / termination RFQ
+N14,RUN_A_P,Head.J106.S3,S01.J105A.S3,"contact alias, cavity proof open",HOLD,B0261,harness / termination RFQ
+N14,RUN_A_P,S01.J105A.S3,S01.J105B.S3,"continuous trunk, no shield return",HOLD,B0262,harness / termination RFQ
+N14,RUN_A_N,Head.J106.S4,S01.J105A.S4,"contact alias, cavity proof open",HOLD,B0263,harness / termination RFQ
+N14,RUN_A_N,S01.J105A.S4,S01.J105B.S4,"continuous trunk, no shield return",HOLD,B0264,harness / termination RFQ
+N14,RUN_B_P,Head.J106.S5,S01.J105A.S5,"contact alias, cavity proof open",HOLD,B0265,harness / termination RFQ
+N14,RUN_B_P,S01.J105A.S5,S01.J105B.S5,"continuous trunk, no shield return",HOLD,B0266,harness / termination RFQ
+N14,RUN_B_N,Head.J106.S6,S01.J105A.S6,"contact alias, cavity proof open",HOLD,B0267,harness / termination RFQ
+N14,RUN_B_N,S01.J105A.S6,S01.J105B.S6,"continuous trunk, no shield return",HOLD,B0268,harness / termination RFQ
+N14,HEALTH_F_A,Head.J106.S7,S01.J105A.S7,"contact alias, cavity proof open",HOLD,B0269,harness / termination RFQ
+N14,HEALTH_F_A,S01.J105A.S7,S01.J105B.S7,two independent series health contacts,HOLD,B0270,harness / termination RFQ
+N14,HEALTH_R,Head.J106.S8,S01.J105A.S8,"contact alias, cavity proof open",HOLD,B0271,harness / termination RFQ
+N14,HEALTH_R,S01.J105A.S8,S01.J105B.S8,"continuous trunk, no shield return",HOLD,B0272,harness / termination RFQ
+N14,DOCK_F_A,Head.J106.S9,S01.J105A.S9,"contact alias, cavity proof open",HOLD,B0273,harness / termination RFQ
+N14,DOCK_F_A,S01.J105A.S9,S01.J105B.S9,positive seat and latch contacts,HOLD,B0274,harness / termination RFQ
+N14,DOCK_R,Head.J106.S10,S01.J105A.S10,"contact alias, cavity proof open",HOLD,B0275,harness / termination RFQ
+N14,DOCK_R,S01.J105A.S10,S01.J105B.S10,"continuous trunk, no shield return",HOLD,B0276,harness / termination RFQ
+N14,CLK5_ISO,ClockHead.J3801.1,S01.Control.J1801.1,isolated clock sidecar,HOLD,B0277,harness / termination RFQ
+N14,CLK_A,ClockHead.J3801.2,S01.Control.J1801.2,isolated clock sidecar,HOLD,B0278,harness / termination RFQ
+N14,CLK_B,ClockHead.J3801.3,S01.Control.J1801.3,isolated clock sidecar,HOLD,B0279,harness / termination RFQ
+N14,CLK_R_ISO,ClockHead.J3801.4,S01.Control.J1801.4,isolated clock sidecar,HOLD,B0280,harness / termination RFQ
+N14,SRC_SUM,S01.J105B.P1,S02.J105A.P1,"contact alias, cavity proof open",HOLD,B0281,harness / termination RFQ
+N14,SRC_SUM,S02.J105A.P1,S02.J105B.P1,protected branch tee,HOLD,B0282,harness / termination RFQ
+N14,BUS_RET,S01.J105B.P2,S02.J105A.P2,"contact alias, cavity proof open",HOLD,B0283,harness / termination RFQ
+N14,BUS_RET,S02.J105A.P2,S02.J105B.P2,K_R return tee,HOLD,B0284,harness / termination RFQ
+N14,AUX12,S01.J105B.P3,S02.J105A.P3,"contact alias, cavity proof open",HOLD,B0285,harness / termination RFQ
+N14,AUX12,S02.J105A.P3,S02.J105B.P3,fused local tees,HOLD,B0286,harness / termination RFQ
+N14,AUX_R,S01.J105B.P4,S02.J105A.P4,"contact alias, cavity proof open",HOLD,B0287,harness / termination RFQ
+N14,AUX_R,S02.J105A.P4,S02.J105B.P4,separate AUX_R,HOLD,B0288,harness / termination RFQ
+N14,CANH,S01.J105B.S1,S02.J105A.S1,"contact alias, cavity proof open",HOLD,B0289,harness / termination RFQ
+N14,CANH,S02.J105A.S1,S02.J105B.S1,"continuous trunk, no shield return",HOLD,B0290,harness / termination RFQ
+N14,CANH,S02.J105A.S1,S02.Control.J7403.1,"CAN stub, 30 mm target",HOLD,B0291,harness / termination RFQ
+N14,CANL,S01.J105B.S2,S02.J105A.S2,"contact alias, cavity proof open",HOLD,B0292,harness / termination RFQ
+N14,CANL,S02.J105A.S2,S02.J105B.S2,"continuous trunk, no shield return",HOLD,B0293,harness / termination RFQ
+N14,CANL,S02.J105A.S2,S02.Control.J7402.1,"CAN stub, 30 mm target",HOLD,B0294,harness / termination RFQ
+N14,RUN_A_P,S01.J105B.S3,S02.J105A.S3,"contact alias, cavity proof open",HOLD,B0295,harness / termination RFQ
+N14,RUN_A_P,S02.J105A.S3,S02.J105B.S3,"continuous trunk, no shield return",HOLD,B0296,harness / termination RFQ
+N14,RUN_A_N,S01.J105B.S4,S02.J105A.S4,"contact alias, cavity proof open",HOLD,B0297,harness / termination RFQ
+N14,RUN_A_N,S02.J105A.S4,S02.J105B.S4,"continuous trunk, no shield return",HOLD,B0298,harness / termination RFQ
+N14,RUN_B_P,S01.J105B.S5,S02.J105A.S5,"contact alias, cavity proof open",HOLD,B0299,harness / termination RFQ
+N14,RUN_B_P,S02.J105A.S5,S02.J105B.S5,"continuous trunk, no shield return",HOLD,B0300,harness / termination RFQ
+N14,RUN_B_N,S01.J105B.S6,S02.J105A.S6,"contact alias, cavity proof open",HOLD,B0301,harness / termination RFQ
+N14,RUN_B_N,S02.J105A.S6,S02.J105B.S6,"continuous trunk, no shield return",HOLD,B0302,harness / termination RFQ
+N14,HEALTH_F_A,S01.J105B.S7,S02.J105A.S7,"contact alias, cavity proof open",HOLD,B0303,harness / termination RFQ
+N14,HEALTH_F_A,S02.J105A.S7,S02.J105B.S7,two independent series health contacts,HOLD,B0304,harness / termination RFQ
+N14,HEALTH_R,S01.J105B.S8,S02.J105A.S8,"contact alias, cavity proof open",HOLD,B0305,harness / termination RFQ
+N14,HEALTH_R,S02.J105A.S8,S02.J105B.S8,"continuous trunk, no shield return",HOLD,B0306,harness / termination RFQ
+N14,DOCK_F_A,S01.J105B.S9,S02.J105A.S9,"contact alias, cavity proof open",HOLD,B0307,harness / termination RFQ
+N14,DOCK_F_A,S02.J105A.S9,S02.J105B.S9,positive seat and latch contacts,HOLD,B0308,harness / termination RFQ
+N14,DOCK_R,S01.J105B.S10,S02.J105A.S10,"contact alias, cavity proof open",HOLD,B0309,harness / termination RFQ
+N14,DOCK_R,S02.J105A.S10,S02.J105B.S10,"continuous trunk, no shield return",HOLD,B0310,harness / termination RFQ
+N14,CLK5_ISO,S01.Control.J1802.1,S02.Control.J1801.1,isolated clock sidecar,HOLD,B0311,harness / termination RFQ
+N14,CLK_A,S01.Control.J1802.2,S02.Control.J1801.2,isolated clock sidecar,HOLD,B0312,harness / termination RFQ
+N14,CLK_B,S01.Control.J1802.3,S02.Control.J1801.3,isolated clock sidecar,HOLD,B0313,harness / termination RFQ
+N14,CLK_R_ISO,S01.Control.J1802.4,S02.Control.J1801.4,isolated clock sidecar,HOLD,B0314,harness / termination RFQ
+N14,SRC_SUM,S02.J105B.P1,S03.J105A.P1,"contact alias, cavity proof open",HOLD,B0315,harness / termination RFQ
+N14,SRC_SUM,S03.J105A.P1,S03.J105B.P1,protected branch tee,HOLD,B0316,harness / termination RFQ
+N14,BUS_RET,S02.J105B.P2,S03.J105A.P2,"contact alias, cavity proof open",HOLD,B0317,harness / termination RFQ
+N14,BUS_RET,S03.J105A.P2,S03.J105B.P2,K_R return tee,HOLD,B0318,harness / termination RFQ
+N14,AUX12,S02.J105B.P3,S03.J105A.P3,"contact alias, cavity proof open",HOLD,B0319,harness / termination RFQ
+N14,AUX12,S03.J105A.P3,S03.J105B.P3,fused local tees,HOLD,B0320,harness / termination RFQ
+N14,AUX_R,S02.J105B.P4,S03.J105A.P4,"contact alias, cavity proof open",HOLD,B0321,harness / termination RFQ
+N14,AUX_R,S03.J105A.P4,S03.J105B.P4,separate AUX_R,HOLD,B0322,harness / termination RFQ
+N14,CANH,S02.J105B.S1,S03.J105A.S1,"contact alias, cavity proof open",HOLD,B0323,harness / termination RFQ
+N14,CANH,S03.J105A.S1,S03.J105B.S1,"continuous trunk, no shield return",HOLD,B0324,harness / termination RFQ
+N14,CANH,S03.J105A.S1,S03.Control.J7403.1,"CAN stub, 30 mm target",HOLD,B0325,harness / termination RFQ
+N14,CANL,S02.J105B.S2,S03.J105A.S2,"contact alias, cavity proof open",HOLD,B0326,harness / termination RFQ
+N14,CANL,S03.J105A.S2,S03.J105B.S2,"continuous trunk, no shield return",HOLD,B0327,harness / termination RFQ
+N14,CANL,S03.J105A.S2,S03.Control.J7402.1,"CAN stub, 30 mm target",HOLD,B0328,harness / termination RFQ
+N14,RUN_A_P,S02.J105B.S3,S03.J105A.S3,"contact alias, cavity proof open",HOLD,B0329,harness / termination RFQ
+N14,RUN_A_P,S03.J105A.S3,S03.J105B.S3,"continuous trunk, no shield return",HOLD,B0330,harness / termination RFQ
+N14,RUN_A_N,S02.J105B.S4,S03.J105A.S4,"contact alias, cavity proof open",HOLD,B0331,harness / termination RFQ
+N14,RUN_A_N,S03.J105A.S4,S03.J105B.S4,"continuous trunk, no shield return",HOLD,B0332,harness / termination RFQ
+N14,RUN_B_P,S02.J105B.S5,S03.J105A.S5,"contact alias, cavity proof open",HOLD,B0333,harness / termination RFQ
+N14,RUN_B_P,S03.J105A.S5,S03.J105B.S5,"continuous trunk, no shield return",HOLD,B0334,harness / termination RFQ
+N14,RUN_B_N,S02.J105B.S6,S03.J105A.S6,"contact alias, cavity proof open",HOLD,B0335,harness / termination RFQ
+N14,RUN_B_N,S03.J105A.S6,S03.J105B.S6,"continuous trunk, no shield return",HOLD,B0336,harness / termination RFQ
+N14,HEALTH_F_A,S02.J105B.S7,S03.J105A.S7,"contact alias, cavity proof open",HOLD,B0337,harness / termination RFQ
+N14,HEALTH_F_A,S03.J105A.S7,S03.J105B.S7,two independent series health contacts,HOLD,B0338,harness / termination RFQ
+N14,HEALTH_R,S02.J105B.S8,S03.J105A.S8,"contact alias, cavity proof open",HOLD,B0339,harness / termination RFQ
+N14,HEALTH_R,S03.J105A.S8,S03.J105B.S8,"continuous trunk, no shield return",HOLD,B0340,harness / termination RFQ
+N14,DOCK_F_A,S02.J105B.S9,S03.J105A.S9,"contact alias, cavity proof open",HOLD,B0341,harness / termination RFQ
+N14,DOCK_F_A,S03.J105A.S9,S03.J105B.S9,positive seat and latch contacts,HOLD,B0342,harness / termination RFQ
+N14,DOCK_R,S02.J105B.S10,S03.J105A.S10,"contact alias, cavity proof open",HOLD,B0343,harness / termination RFQ
+N14,DOCK_R,S03.J105A.S10,S03.J105B.S10,"continuous trunk, no shield return",HOLD,B0344,harness / termination RFQ
+N14,CLK5_ISO,S02.Control.J1802.1,S03.Control.J1801.1,isolated clock sidecar,HOLD,B0345,harness / termination RFQ
+N14,CLK_A,S02.Control.J1802.2,S03.Control.J1801.2,isolated clock sidecar,HOLD,B0346,harness / termination RFQ
+N14,CLK_B,S02.Control.J1802.3,S03.Control.J1801.3,isolated clock sidecar,HOLD,B0347,harness / termination RFQ
+N14,CLK_R_ISO,S02.Control.J1802.4,S03.Control.J1801.4,isolated clock sidecar,HOLD,B0348,harness / termination RFQ
+N14,SRC_SUM,S03.J105B.P1,S04.J105A.P1,"contact alias, cavity proof open",HOLD,B0349,harness / termination RFQ
+N14,SRC_SUM,S04.J105A.P1,S04.J105B.P1,protected branch tee,HOLD,B0350,harness / termination RFQ
+N14,BUS_RET,S03.J105B.P2,S04.J105A.P2,"contact alias, cavity proof open",HOLD,B0351,harness / termination RFQ
+N14,BUS_RET,S04.J105A.P2,S04.J105B.P2,K_R return tee,HOLD,B0352,harness / termination RFQ
+N14,AUX12,S03.J105B.P3,S04.J105A.P3,"contact alias, cavity proof open",HOLD,B0353,harness / termination RFQ
+N14,AUX12,S04.J105A.P3,S04.J105B.P3,fused local tees,HOLD,B0354,harness / termination RFQ
+N14,AUX_R,S03.J105B.P4,S04.J105A.P4,"contact alias, cavity proof open",HOLD,B0355,harness / termination RFQ
+N14,AUX_R,S04.J105A.P4,S04.J105B.P4,separate AUX_R,HOLD,B0356,harness / termination RFQ
+N14,CANH,S03.J105B.S1,S04.J105A.S1,"contact alias, cavity proof open",HOLD,B0357,harness / termination RFQ
+N14,CANH,S04.J105A.S1,S04.J105B.S1,"continuous trunk, no shield return",HOLD,B0358,harness / termination RFQ
+N14,CANH,S04.J105A.S1,S04.Control.J7403.1,"CAN stub, 30 mm target",HOLD,B0359,harness / termination RFQ
+N14,CANL,S03.J105B.S2,S04.J105A.S2,"contact alias, cavity proof open",HOLD,B0360,harness / termination RFQ
+N14,CANL,S04.J105A.S2,S04.J105B.S2,"continuous trunk, no shield return",HOLD,B0361,harness / termination RFQ
+N14,CANL,S04.J105A.S2,S04.Control.J7402.1,"CAN stub, 30 mm target",HOLD,B0362,harness / termination RFQ
+N14,RUN_A_P,S03.J105B.S3,S04.J105A.S3,"contact alias, cavity proof open",HOLD,B0363,harness / termination RFQ
+N14,RUN_A_P,S04.J105A.S3,S04.J105B.S3,"continuous trunk, no shield return",HOLD,B0364,harness / termination RFQ
+N14,RUN_A_N,S03.J105B.S4,S04.J105A.S4,"contact alias, cavity proof open",HOLD,B0365,harness / termination RFQ
+N14,RUN_A_N,S04.J105A.S4,S04.J105B.S4,"continuous trunk, no shield return",HOLD,B0366,harness / termination RFQ
+N14,RUN_B_P,S03.J105B.S5,S04.J105A.S5,"contact alias, cavity proof open",HOLD,B0367,harness / termination RFQ
+N14,RUN_B_P,S04.J105A.S5,S04.J105B.S5,"continuous trunk, no shield return",HOLD,B0368,harness / termination RFQ
+N14,RUN_B_N,S03.J105B.S6,S04.J105A.S6,"contact alias, cavity proof open",HOLD,B0369,harness / termination RFQ
+N14,RUN_B_N,S04.J105A.S6,S04.J105B.S6,"continuous trunk, no shield return",HOLD,B0370,harness / termination RFQ
+N14,HEALTH_F_A,S03.J105B.S7,S04.J105A.S7,"contact alias, cavity proof open",HOLD,B0371,harness / termination RFQ
+N14,HEALTH_F_A,S04.J105A.S7,S04.J105B.S7,two independent series health contacts,HOLD,B0372,harness / termination RFQ
+N14,HEALTH_R,S03.J105B.S8,S04.J105A.S8,"contact alias, cavity proof open",HOLD,B0373,harness / termination RFQ
+N14,HEALTH_R,S04.J105A.S8,S04.J105B.S8,"continuous trunk, no shield return",HOLD,B0374,harness / termination RFQ
+N14,DOCK_F_A,S03.J105B.S9,S04.J105A.S9,"contact alias, cavity proof open",HOLD,B0375,harness / termination RFQ
+N14,DOCK_F_A,S04.J105A.S9,S04.J105B.S9,positive seat and latch contacts,HOLD,B0376,harness / termination RFQ
+N14,DOCK_R,S03.J105B.S10,S04.J105A.S10,"contact alias, cavity proof open",HOLD,B0377,harness / termination RFQ
+N14,DOCK_R,S04.J105A.S10,S04.J105B.S10,"continuous trunk, no shield return",HOLD,B0378,harness / termination RFQ
+N14,CLK5_ISO,S03.Control.J1802.1,S04.Control.J1801.1,isolated clock sidecar,HOLD,B0379,harness / termination RFQ
+N14,CLK_A,S03.Control.J1802.2,S04.Control.J1801.2,isolated clock sidecar,HOLD,B0380,harness / termination RFQ
+N14,CLK_B,S03.Control.J1802.3,S04.Control.J1801.3,isolated clock sidecar,HOLD,B0381,harness / termination RFQ
+N14,CLK_R_ISO,S03.Control.J1802.4,S04.Control.J1801.4,isolated clock sidecar,HOLD,B0382,harness / termination RFQ
+N14,SRC_SUM,S04.J105B.P1,S05.J105A.P1,"contact alias, cavity proof open",HOLD,B0383,harness / termination RFQ
+N14,SRC_SUM,S05.J105A.P1,S05.J105B.P1,protected branch tee,HOLD,B0384,harness / termination RFQ
+N14,BUS_RET,S04.J105B.P2,S05.J105A.P2,"contact alias, cavity proof open",HOLD,B0385,harness / termination RFQ
+N14,BUS_RET,S05.J105A.P2,S05.J105B.P2,K_R return tee,HOLD,B0386,harness / termination RFQ
+N14,AUX12,S04.J105B.P3,S05.J105A.P3,"contact alias, cavity proof open",HOLD,B0387,harness / termination RFQ
+N14,AUX12,S05.J105A.P3,S05.J105B.P3,fused local tees,HOLD,B0388,harness / termination RFQ
+N14,AUX_R,S04.J105B.P4,S05.J105A.P4,"contact alias, cavity proof open",HOLD,B0389,harness / termination RFQ
+N14,AUX_R,S05.J105A.P4,S05.J105B.P4,separate AUX_R,HOLD,B0390,harness / termination RFQ
+N14,CANH,S04.J105B.S1,S05.J105A.S1,"contact alias, cavity proof open",HOLD,B0391,harness / termination RFQ
+N14,CANH,S05.J105A.S1,S05.J105B.S1,"continuous trunk, no shield return",HOLD,B0392,harness / termination RFQ
+N14,CANH,S05.J105A.S1,S05.Control.J7403.1,"CAN stub, 30 mm target",HOLD,B0393,harness / termination RFQ
+N14,CANL,S04.J105B.S2,S05.J105A.S2,"contact alias, cavity proof open",HOLD,B0394,harness / termination RFQ
+N14,CANL,S05.J105A.S2,S05.J105B.S2,"continuous trunk, no shield return",HOLD,B0395,harness / termination RFQ
+N14,CANL,S05.J105A.S2,S05.Control.J7402.1,"CAN stub, 30 mm target",HOLD,B0396,harness / termination RFQ
+N14,RUN_A_P,S04.J105B.S3,S05.J105A.S3,"contact alias, cavity proof open",HOLD,B0397,harness / termination RFQ
+N14,RUN_A_P,S05.J105A.S3,S05.J105B.S3,"continuous trunk, no shield return",HOLD,B0398,harness / termination RFQ
+N14,RUN_A_N,S04.J105B.S4,S05.J105A.S4,"contact alias, cavity proof open",HOLD,B0399,harness / termination RFQ
+N14,RUN_A_N,S05.J105A.S4,S05.J105B.S4,"continuous trunk, no shield return",HOLD,B0400,harness / termination RFQ
+N14,RUN_B_P,S04.J105B.S5,S05.J105A.S5,"contact alias, cavity proof open",HOLD,B0401,harness / termination RFQ
+N14,RUN_B_P,S05.J105A.S5,S05.J105B.S5,"continuous trunk, no shield return",HOLD,B0402,harness / termination RFQ
+N14,RUN_B_N,S04.J105B.S6,S05.J105A.S6,"contact alias, cavity proof open",HOLD,B0403,harness / termination RFQ
+N14,RUN_B_N,S05.J105A.S6,S05.J105B.S6,"continuous trunk, no shield return",HOLD,B0404,harness / termination RFQ
+N14,HEALTH_F_A,S04.J105B.S7,S05.J105A.S7,"contact alias, cavity proof open",HOLD,B0405,harness / termination RFQ
+N14,HEALTH_F_A,S05.J105A.S7,S05.J105B.S7,two independent series health contacts,HOLD,B0406,harness / termination RFQ
+N14,HEALTH_R,S04.J105B.S8,S05.J105A.S8,"contact alias, cavity proof open",HOLD,B0407,harness / termination RFQ
+N14,HEALTH_R,S05.J105A.S8,S05.J105B.S8,"continuous trunk, no shield return",HOLD,B0408,harness / termination RFQ
+N14,DOCK_F_A,S04.J105B.S9,S05.J105A.S9,"contact alias, cavity proof open",HOLD,B0409,harness / termination RFQ
+N14,DOCK_F_A,S05.J105A.S9,S05.J105B.S9,positive seat and latch contacts,HOLD,B0410,harness / termination RFQ
+N14,DOCK_R,S04.J105B.S10,S05.J105A.S10,"contact alias, cavity proof open",HOLD,B0411,harness / termination RFQ
+N14,DOCK_R,S05.J105A.S10,S05.J105B.S10,"continuous trunk, no shield return",HOLD,B0412,harness / termination RFQ
+N14,CLK5_ISO,S04.Control.J1802.1,S05.Control.J1801.1,isolated clock sidecar,HOLD,B0413,harness / termination RFQ
+N14,CLK_A,S04.Control.J1802.2,S05.Control.J1801.2,isolated clock sidecar,HOLD,B0414,harness / termination RFQ
+N14,CLK_B,S04.Control.J1802.3,S05.Control.J1801.3,isolated clock sidecar,HOLD,B0415,harness / termination RFQ
+N14,CLK_R_ISO,S04.Control.J1802.4,S05.Control.J1801.4,isolated clock sidecar,HOLD,B0416,harness / termination RFQ
+N14,SRC_SUM,S05.J105B.P1,S06.J105A.P1,"contact alias, cavity proof open",HOLD,B0417,harness / termination RFQ
+N14,SRC_SUM,S06.J105A.P1,S06.J105B.P1,protected branch tee,HOLD,B0418,harness / termination RFQ
+N14,BUS_RET,S05.J105B.P2,S06.J105A.P2,"contact alias, cavity proof open",HOLD,B0419,harness / termination RFQ
+N14,BUS_RET,S06.J105A.P2,S06.J105B.P2,K_R return tee,HOLD,B0420,harness / termination RFQ
+N14,AUX12,S05.J105B.P3,S06.J105A.P3,"contact alias, cavity proof open",HOLD,B0421,harness / termination RFQ
+N14,AUX12,S06.J105A.P3,S06.J105B.P3,fused local tees,HOLD,B0422,harness / termination RFQ
+N14,AUX_R,S05.J105B.P4,S06.J105A.P4,"contact alias, cavity proof open",HOLD,B0423,harness / termination RFQ
+N14,AUX_R,S06.J105A.P4,S06.J105B.P4,separate AUX_R,HOLD,B0424,harness / termination RFQ
+N14,CANH,S05.J105B.S1,S06.J105A.S1,"contact alias, cavity proof open",HOLD,B0425,harness / termination RFQ
+N14,CANH,S06.J105A.S1,S06.J105B.S1,"continuous trunk, no shield return",HOLD,B0426,harness / termination RFQ
+N14,CANH,S06.J105A.S1,S06.Control.J7403.1,"CAN stub, 30 mm target",HOLD,B0427,harness / termination RFQ
+N14,CANL,S05.J105B.S2,S06.J105A.S2,"contact alias, cavity proof open",HOLD,B0428,harness / termination RFQ
+N14,CANL,S06.J105A.S2,S06.J105B.S2,"continuous trunk, no shield return",HOLD,B0429,harness / termination RFQ
+N14,CANL,S06.J105A.S2,S06.Control.J7402.1,"CAN stub, 30 mm target",HOLD,B0430,harness / termination RFQ
+N14,RUN_A_P,S05.J105B.S3,S06.J105A.S3,"contact alias, cavity proof open",HOLD,B0431,harness / termination RFQ
+N14,RUN_A_P,S06.J105A.S3,S06.J105B.S3,"continuous trunk, no shield return",HOLD,B0432,harness / termination RFQ
+N14,RUN_A_N,S05.J105B.S4,S06.J105A.S4,"contact alias, cavity proof open",HOLD,B0433,harness / termination RFQ
+N14,RUN_A_N,S06.J105A.S4,S06.J105B.S4,"continuous trunk, no shield return",HOLD,B0434,harness / termination RFQ
+N14,RUN_B_P,S05.J105B.S5,S06.J105A.S5,"contact alias, cavity proof open",HOLD,B0435,harness / termination RFQ
+N14,RUN_B_P,S06.J105A.S5,S06.J105B.S5,"continuous trunk, no shield return",HOLD,B0436,harness / termination RFQ
+N14,RUN_B_N,S05.J105B.S6,S06.J105A.S6,"contact alias, cavity proof open",HOLD,B0437,harness / termination RFQ
+N14,RUN_B_N,S06.J105A.S6,S06.J105B.S6,"continuous trunk, no shield return",HOLD,B0438,harness / termination RFQ
+N14,HEALTH_F_A,S05.J105B.S7,S06.J105A.S7,"contact alias, cavity proof open",HOLD,B0439,harness / termination RFQ
+N14,HEALTH_F_A,S06.J105A.S7,S06.J105B.S7,two independent series health contacts,HOLD,B0440,harness / termination RFQ
+N14,HEALTH_R,S05.J105B.S8,S06.J105A.S8,"contact alias, cavity proof open",HOLD,B0441,harness / termination RFQ
+N14,HEALTH_R,S06.J105A.S8,S06.J105B.S8,"continuous trunk, no shield return",HOLD,B0442,harness / termination RFQ
+N14,DOCK_F_A,S05.J105B.S9,S06.J105A.S9,"contact alias, cavity proof open",HOLD,B0443,harness / termination RFQ
+N14,DOCK_F_A,S06.J105A.S9,S06.J105B.S9,positive seat and latch contacts,HOLD,B0444,harness / termination RFQ
+N14,DOCK_R,S05.J105B.S10,S06.J105A.S10,"contact alias, cavity proof open",HOLD,B0445,harness / termination RFQ
+N14,DOCK_R,S06.J105A.S10,S06.J105B.S10,"continuous trunk, no shield return",HOLD,B0446,harness / termination RFQ
+N14,CLK5_ISO,S05.Control.J1802.1,S06.Control.J1801.1,isolated clock sidecar,HOLD,B0447,harness / termination RFQ
+N14,CLK_A,S05.Control.J1802.2,S06.Control.J1801.2,isolated clock sidecar,HOLD,B0448,harness / termination RFQ
+N14,CLK_B,S05.Control.J1802.3,S06.Control.J1801.3,isolated clock sidecar,HOLD,B0449,harness / termination RFQ
+N14,CLK_R_ISO,S05.Control.J1802.4,S06.Control.J1801.4,isolated clock sidecar,HOLD,B0450,harness / termination RFQ
+N14,SRC_SUM,S06.J105B.P1,S07.J105A.P1,"contact alias, cavity proof open",HOLD,B0451,harness / termination RFQ
+N14,SRC_SUM,S07.J105A.P1,S07.J105B.P1,protected branch tee,HOLD,B0452,harness / termination RFQ
+N14,BUS_RET,S06.J105B.P2,S07.J105A.P2,"contact alias, cavity proof open",HOLD,B0453,harness / termination RFQ
+N14,BUS_RET,S07.J105A.P2,S07.J105B.P2,K_R return tee,HOLD,B0454,harness / termination RFQ
+N14,AUX12,S06.J105B.P3,S07.J105A.P3,"contact alias, cavity proof open",HOLD,B0455,harness / termination RFQ
+N14,AUX12,S07.J105A.P3,S07.J105B.P3,fused local tees,HOLD,B0456,harness / termination RFQ
+N14,AUX_R,S06.J105B.P4,S07.J105A.P4,"contact alias, cavity proof open",HOLD,B0457,harness / termination RFQ
+N14,AUX_R,S07.J105A.P4,S07.J105B.P4,separate AUX_R,HOLD,B0458,harness / termination RFQ
+N14,CANH,S06.J105B.S1,S07.J105A.S1,"contact alias, cavity proof open",HOLD,B0459,harness / termination RFQ
+N14,CANH,S07.J105A.S1,S07.J105B.S1,"continuous trunk, no shield return",HOLD,B0460,harness / termination RFQ
+N14,CANH,S07.J105A.S1,S07.Control.J7403.1,"CAN stub, 30 mm target",HOLD,B0461,harness / termination RFQ
+N14,CANL,S06.J105B.S2,S07.J105A.S2,"contact alias, cavity proof open",HOLD,B0462,harness / termination RFQ
+N14,CANL,S07.J105A.S2,S07.J105B.S2,"continuous trunk, no shield return",HOLD,B0463,harness / termination RFQ
+N14,CANL,S07.J105A.S2,S07.Control.J7402.1,"CAN stub, 30 mm target",HOLD,B0464,harness / termination RFQ
+N14,RUN_A_P,S06.J105B.S3,S07.J105A.S3,"contact alias, cavity proof open",HOLD,B0465,harness / termination RFQ
+N14,RUN_A_P,S07.J105A.S3,S07.J105B.S3,"continuous trunk, no shield return",HOLD,B0466,harness / termination RFQ
+N14,RUN_A_N,S06.J105B.S4,S07.J105A.S4,"contact alias, cavity proof open",HOLD,B0467,harness / termination RFQ
+N14,RUN_A_N,S07.J105A.S4,S07.J105B.S4,"continuous trunk, no shield return",HOLD,B0468,harness / termination RFQ
+N14,RUN_B_P,S06.J105B.S5,S07.J105A.S5,"contact alias, cavity proof open",HOLD,B0469,harness / termination RFQ
+N14,RUN_B_P,S07.J105A.S5,S07.J105B.S5,"continuous trunk, no shield return",HOLD,B0470,harness / termination RFQ
+N14,RUN_B_N,S06.J105B.S6,S07.J105A.S6,"contact alias, cavity proof open",HOLD,B0471,harness / termination RFQ
+N14,RUN_B_N,S07.J105A.S6,S07.J105B.S6,"continuous trunk, no shield return",HOLD,B0472,harness / termination RFQ
+N14,HEALTH_F_A,S06.J105B.S7,S07.J105A.S7,"contact alias, cavity proof open",HOLD,B0473,harness / termination RFQ
+N14,HEALTH_F_A,S07.J105A.S7,S07.J105B.S7,two independent series health contacts,HOLD,B0474,harness / termination RFQ
+N14,HEALTH_R,S06.J105B.S8,S07.J105A.S8,"contact alias, cavity proof open",HOLD,B0475,harness / termination RFQ
+N14,HEALTH_R,S07.J105A.S8,S07.J105B.S8,"continuous trunk, no shield return",HOLD,B0476,harness / termination RFQ
+N14,DOCK_F_A,S06.J105B.S9,S07.J105A.S9,"contact alias, cavity proof open",HOLD,B0477,harness / termination RFQ
+N14,DOCK_F_A,S07.J105A.S9,S07.J105B.S9,positive seat and latch contacts,HOLD,B0478,harness / termination RFQ
+N14,DOCK_R,S06.J105B.S10,S07.J105A.S10,"contact alias, cavity proof open",HOLD,B0479,harness / termination RFQ
+N14,DOCK_R,S07.J105A.S10,S07.J105B.S10,"continuous trunk, no shield return",HOLD,B0480,harness / termination RFQ
+N14,CLK5_ISO,S06.Control.J1802.1,S07.Control.J1801.1,isolated clock sidecar,HOLD,B0481,harness / termination RFQ
+N14,CLK_A,S06.Control.J1802.2,S07.Control.J1801.2,isolated clock sidecar,HOLD,B0482,harness / termination RFQ
+N14,CLK_B,S06.Control.J1802.3,S07.Control.J1801.3,isolated clock sidecar,HOLD,B0483,harness / termination RFQ
+N14,CLK_R_ISO,S06.Control.J1802.4,S07.Control.J1801.4,isolated clock sidecar,HOLD,B0484,harness / termination RFQ
+N14,SRC_SUM,S07.J105B.P1,S08.J105A.P1,"contact alias, cavity proof open",HOLD,B0485,harness / termination RFQ
+N14,SRC_SUM,S08.J105A.P1,S08.J105B.P1,protected branch tee,HOLD,B0486,harness / termination RFQ
+N14,BUS_RET,S07.J105B.P2,S08.J105A.P2,"contact alias, cavity proof open",HOLD,B0487,harness / termination RFQ
+N14,BUS_RET,S08.J105A.P2,S08.J105B.P2,K_R return tee,HOLD,B0488,harness / termination RFQ
+N14,AUX12,S07.J105B.P3,S08.J105A.P3,"contact alias, cavity proof open",HOLD,B0489,harness / termination RFQ
+N14,AUX12,S08.J105A.P3,S08.J105B.P3,fused local tees,HOLD,B0490,harness / termination RFQ
+N14,AUX_R,S07.J105B.P4,S08.J105A.P4,"contact alias, cavity proof open",HOLD,B0491,harness / termination RFQ
+N14,AUX_R,S08.J105A.P4,S08.J105B.P4,separate AUX_R,HOLD,B0492,harness / termination RFQ
+N14,CANH,S07.J105B.S1,S08.J105A.S1,"contact alias, cavity proof open",HOLD,B0493,harness / termination RFQ
+N14,CANH,S08.J105A.S1,S08.J105B.S1,"continuous trunk, no shield return",HOLD,B0494,harness / termination RFQ
+N14,CANH,S08.J105A.S1,S08.Control.J7403.1,"CAN stub, 30 mm target",HOLD,B0495,harness / termination RFQ
+N14,CANL,S07.J105B.S2,S08.J105A.S2,"contact alias, cavity proof open",HOLD,B0496,harness / termination RFQ
+N14,CANL,S08.J105A.S2,S08.J105B.S2,"continuous trunk, no shield return",HOLD,B0497,harness / termination RFQ
+N14,CANL,S08.J105A.S2,S08.Control.J7402.1,"CAN stub, 30 mm target",HOLD,B0498,harness / termination RFQ
+N14,RUN_A_P,S07.J105B.S3,S08.J105A.S3,"contact alias, cavity proof open",HOLD,B0499,harness / termination RFQ
+N14,RUN_A_P,S08.J105A.S3,S08.J105B.S3,"continuous trunk, no shield return",HOLD,B0500,harness / termination RFQ
+N14,RUN_A_N,S07.J105B.S4,S08.J105A.S4,"contact alias, cavity proof open",HOLD,B0501,harness / termination RFQ
+N14,RUN_A_N,S08.J105A.S4,S08.J105B.S4,"continuous trunk, no shield return",HOLD,B0502,harness / termination RFQ
+N14,RUN_B_P,S07.J105B.S5,S08.J105A.S5,"contact alias, cavity proof open",HOLD,B0503,harness / termination RFQ
+N14,RUN_B_P,S08.J105A.S5,S08.J105B.S5,"continuous trunk, no shield return",HOLD,B0504,harness / termination RFQ
+N14,RUN_B_N,S07.J105B.S6,S08.J105A.S6,"contact alias, cavity proof open",HOLD,B0505,harness / termination RFQ
+N14,RUN_B_N,S08.J105A.S6,S08.J105B.S6,"continuous trunk, no shield return",HOLD,B0506,harness / termination RFQ
+N14,HEALTH_F_A,S07.J105B.S7,S08.J105A.S7,"contact alias, cavity proof open",HOLD,B0507,harness / termination RFQ
+N14,HEALTH_F_A,S08.J105A.S7,S08.J105B.S7,two independent series health contacts,HOLD,B0508,harness / termination RFQ
+N14,HEALTH_R,S07.J105B.S8,S08.J105A.S8,"contact alias, cavity proof open",HOLD,B0509,harness / termination RFQ
+N14,HEALTH_R,S08.J105A.S8,S08.J105B.S8,"continuous trunk, no shield return",HOLD,B0510,harness / termination RFQ
+N14,DOCK_F_A,S07.J105B.S9,S08.J105A.S9,"contact alias, cavity proof open",HOLD,B0511,harness / termination RFQ
+N14,DOCK_F_A,S08.J105A.S9,S08.J105B.S9,positive seat and latch contacts,HOLD,B0512,harness / termination RFQ
+N14,DOCK_R,S07.J105B.S10,S08.J105A.S10,"contact alias, cavity proof open",HOLD,B0513,harness / termination RFQ
+N14,DOCK_R,S08.J105A.S10,S08.J105B.S10,"continuous trunk, no shield return",HOLD,B0514,harness / termination RFQ
+N14,CLK5_ISO,S07.Control.J1802.1,S08.Control.J1801.1,isolated clock sidecar,HOLD,B0515,harness / termination RFQ
+N14,CLK_A,S07.Control.J1802.2,S08.Control.J1801.2,isolated clock sidecar,HOLD,B0516,harness / termination RFQ
+N14,CLK_B,S07.Control.J1802.3,S08.Control.J1801.3,isolated clock sidecar,HOLD,B0517,harness / termination RFQ
+N14,CLK_R_ISO,S07.Control.J1802.4,S08.Control.J1801.4,isolated clock sidecar,HOLD,B0518,harness / termination RFQ
+N14,SRC_SUM,S08.J105B.P1,S09.J105A.P1,"contact alias, cavity proof open",HOLD,B0519,harness / termination RFQ
+N14,SRC_SUM,S09.J105A.P1,S09.J105B.P1,protected branch tee,HOLD,B0520,harness / termination RFQ
+N14,BUS_RET,S08.J105B.P2,S09.J105A.P2,"contact alias, cavity proof open",HOLD,B0521,harness / termination RFQ
+N14,BUS_RET,S09.J105A.P2,S09.J105B.P2,K_R return tee,HOLD,B0522,harness / termination RFQ
+N14,AUX12,S08.J105B.P3,S09.J105A.P3,"contact alias, cavity proof open",HOLD,B0523,harness / termination RFQ
+N14,AUX12,S09.J105A.P3,S09.J105B.P3,fused local tees,HOLD,B0524,harness / termination RFQ
+N14,AUX_R,S08.J105B.P4,S09.J105A.P4,"contact alias, cavity proof open",HOLD,B0525,harness / termination RFQ
+N14,AUX_R,S09.J105A.P4,S09.J105B.P4,separate AUX_R,HOLD,B0526,harness / termination RFQ
+N14,CANH,S08.J105B.S1,S09.J105A.S1,"contact alias, cavity proof open",HOLD,B0527,harness / termination RFQ
+N14,CANH,S09.J105A.S1,S09.J105B.S1,"continuous trunk, no shield return",HOLD,B0528,harness / termination RFQ
+N14,CANH,S09.J105A.S1,S09.Control.J7403.1,"CAN stub, 30 mm target",HOLD,B0529,harness / termination RFQ
+N14,CANL,S08.J105B.S2,S09.J105A.S2,"contact alias, cavity proof open",HOLD,B0530,harness / termination RFQ
+N14,CANL,S09.J105A.S2,S09.J105B.S2,"continuous trunk, no shield return",HOLD,B0531,harness / termination RFQ
+N14,CANL,S09.J105A.S2,S09.Control.J7402.1,"CAN stub, 30 mm target",HOLD,B0532,harness / termination RFQ
+N14,RUN_A_P,S08.J105B.S3,S09.J105A.S3,"contact alias, cavity proof open",HOLD,B0533,harness / termination RFQ
+N14,RUN_A_P,S09.J105A.S3,S09.J105B.S3,"continuous trunk, no shield return",HOLD,B0534,harness / termination RFQ
+N14,RUN_A_N,S08.J105B.S4,S09.J105A.S4,"contact alias, cavity proof open",HOLD,B0535,harness / termination RFQ
+N14,RUN_A_N,S09.J105A.S4,S09.J105B.S4,"continuous trunk, no shield return",HOLD,B0536,harness / termination RFQ
+N14,RUN_B_P,S08.J105B.S5,S09.J105A.S5,"contact alias, cavity proof open",HOLD,B0537,harness / termination RFQ
+N14,RUN_B_P,S09.J105A.S5,S09.J105B.S5,"continuous trunk, no shield return",HOLD,B0538,harness / termination RFQ
+N14,RUN_B_N,S08.J105B.S6,S09.J105A.S6,"contact alias, cavity proof open",HOLD,B0539,harness / termination RFQ
+N14,RUN_B_N,S09.J105A.S6,S09.J105B.S6,"continuous trunk, no shield return",HOLD,B0540,harness / termination RFQ
+N14,HEALTH_F_A,S08.J105B.S7,S09.J105A.S7,"contact alias, cavity proof open",HOLD,B0541,harness / termination RFQ
+N14,HEALTH_F_A,S09.J105A.S7,S09.J105B.S7,two independent series health contacts,HOLD,B0542,harness / termination RFQ
+N14,HEALTH_R,S08.J105B.S8,S09.J105A.S8,"contact alias, cavity proof open",HOLD,B0543,harness / termination RFQ
+N14,HEALTH_R,S09.J105A.S8,S09.J105B.S8,"continuous trunk, no shield return",HOLD,B0544,harness / termination RFQ
+N14,DOCK_F_A,S08.J105B.S9,S09.J105A.S9,"contact alias, cavity proof open",HOLD,B0545,harness / termination RFQ
+N14,DOCK_F_A,S09.J105A.S9,S09.J105B.S9,positive seat and latch contacts,HOLD,B0546,harness / termination RFQ
+N14,DOCK_R,S08.J105B.S10,S09.J105A.S10,"contact alias, cavity proof open",HOLD,B0547,harness / termination RFQ
+N14,DOCK_R,S09.J105A.S10,S09.J105B.S10,"continuous trunk, no shield return",HOLD,B0548,harness / termination RFQ
+N14,CLK5_ISO,S08.Control.J1802.1,S09.Control.J1801.1,isolated clock sidecar,HOLD,B0549,harness / termination RFQ
+N14,CLK_A,S08.Control.J1802.2,S09.Control.J1801.2,isolated clock sidecar,HOLD,B0550,harness / termination RFQ
+N14,CLK_B,S08.Control.J1802.3,S09.Control.J1801.3,isolated clock sidecar,HOLD,B0551,harness / termination RFQ
+N14,CLK_R_ISO,S08.Control.J1802.4,S09.Control.J1801.4,isolated clock sidecar,HOLD,B0552,harness / termination RFQ
+N14,SRC_SUM,S09.J105B.P1,S10.J105A.P1,"contact alias, cavity proof open",HOLD,B0553,harness / termination RFQ
+N14,SRC_SUM,S10.J105A.P1,S10.J105B.P1,protected branch tee,HOLD,B0554,harness / termination RFQ
+N14,BUS_RET,S09.J105B.P2,S10.J105A.P2,"contact alias, cavity proof open",HOLD,B0555,harness / termination RFQ
+N14,BUS_RET,S10.J105A.P2,S10.J105B.P2,K_R return tee,HOLD,B0556,harness / termination RFQ
+N14,AUX12,S09.J105B.P3,S10.J105A.P3,"contact alias, cavity proof open",HOLD,B0557,harness / termination RFQ
+N14,AUX12,S10.J105A.P3,S10.J105B.P3,fused local tees,HOLD,B0558,harness / termination RFQ
+N14,AUX_R,S09.J105B.P4,S10.J105A.P4,"contact alias, cavity proof open",HOLD,B0559,harness / termination RFQ
+N14,AUX_R,S10.J105A.P4,S10.J105B.P4,separate AUX_R,HOLD,B0560,harness / termination RFQ
+N14,CANH,S09.J105B.S1,S10.J105A.S1,"contact alias, cavity proof open",HOLD,B0561,harness / termination RFQ
+N14,CANH,S10.J105A.S1,S10.J105B.S1,"continuous trunk, no shield return",HOLD,B0562,harness / termination RFQ
+N14,CANH,S10.J105A.S1,S10.Control.J7403.1,"CAN stub, 30 mm target",HOLD,B0563,harness / termination RFQ
+N14,CANL,S09.J105B.S2,S10.J105A.S2,"contact alias, cavity proof open",HOLD,B0564,harness / termination RFQ
+N14,CANL,S10.J105A.S2,S10.J105B.S2,"continuous trunk, no shield return",HOLD,B0565,harness / termination RFQ
+N14,CANL,S10.J105A.S2,S10.Control.J7402.1,"CAN stub, 30 mm target",HOLD,B0566,harness / termination RFQ
+N14,RUN_A_P,S09.J105B.S3,S10.J105A.S3,"contact alias, cavity proof open",HOLD,B0567,harness / termination RFQ
+N14,RUN_A_P,S10.J105A.S3,S10.J105B.S3,"continuous trunk, no shield return",HOLD,B0568,harness / termination RFQ
+N14,RUN_A_N,S09.J105B.S4,S10.J105A.S4,"contact alias, cavity proof open",HOLD,B0569,harness / termination RFQ
+N14,RUN_A_N,S10.J105A.S4,S10.J105B.S4,"continuous trunk, no shield return",HOLD,B0570,harness / termination RFQ
+N14,RUN_B_P,S09.J105B.S5,S10.J105A.S5,"contact alias, cavity proof open",HOLD,B0571,harness / termination RFQ
+N14,RUN_B_P,S10.J105A.S5,S10.J105B.S5,"continuous trunk, no shield return",HOLD,B0572,harness / termination RFQ
+N14,RUN_B_N,S09.J105B.S6,S10.J105A.S6,"contact alias, cavity proof open",HOLD,B0573,harness / termination RFQ
+N14,RUN_B_N,S10.J105A.S6,S10.J105B.S6,"continuous trunk, no shield return",HOLD,B0574,harness / termination RFQ
+N14,HEALTH_F_A,S09.J105B.S7,S10.J105A.S7,"contact alias, cavity proof open",HOLD,B0575,harness / termination RFQ
+N14,HEALTH_F_A,S10.J105A.S7,S10.J105B.S7,two independent series health contacts,HOLD,B0576,harness / termination RFQ
+N14,HEALTH_R,S09.J105B.S8,S10.J105A.S8,"contact alias, cavity proof open",HOLD,B0577,harness / termination RFQ
+N14,HEALTH_R,S10.J105A.S8,S10.J105B.S8,"continuous trunk, no shield return",HOLD,B0578,harness / termination RFQ
+N14,DOCK_F_A,S09.J105B.S9,S10.J105A.S9,"contact alias, cavity proof open",HOLD,B0579,harness / termination RFQ
+N14,DOCK_F_A,S10.J105A.S9,S10.J105B.S9,positive seat and latch contacts,HOLD,B0580,harness / termination RFQ
+N14,DOCK_R,S09.J105B.S10,S10.J105A.S10,"contact alias, cavity proof open",HOLD,B0581,harness / termination RFQ
+N14,DOCK_R,S10.J105A.S10,S10.J105B.S10,"continuous trunk, no shield return",HOLD,B0582,harness / termination RFQ
+N14,CLK5_ISO,S09.Control.J1802.1,S10.Control.J1801.1,isolated clock sidecar,HOLD,B0583,harness / termination RFQ
+N14,CLK_A,S09.Control.J1802.2,S10.Control.J1801.2,isolated clock sidecar,HOLD,B0584,harness / termination RFQ
+N14,CLK_B,S09.Control.J1802.3,S10.Control.J1801.3,isolated clock sidecar,HOLD,B0585,harness / termination RFQ
+N14,CLK_R_ISO,S09.Control.J1802.4,S10.Control.J1801.4,isolated clock sidecar,HOLD,B0586,harness / termination RFQ
+N14,SRC_SUM,S10.J105B.P1,S11.J105A.P1,"contact alias, cavity proof open",HOLD,B0587,harness / termination RFQ
+N14,SRC_SUM,S11.J105A.P1,S11.J105B.P1,protected branch tee,HOLD,B0588,harness / termination RFQ
+N14,BUS_RET,S10.J105B.P2,S11.J105A.P2,"contact alias, cavity proof open",HOLD,B0589,harness / termination RFQ
+N14,BUS_RET,S11.J105A.P2,S11.J105B.P2,K_R return tee,HOLD,B0590,harness / termination RFQ
+N14,AUX12,S10.J105B.P3,S11.J105A.P3,"contact alias, cavity proof open",HOLD,B0591,harness / termination RFQ
+N14,AUX12,S11.J105A.P3,S11.J105B.P3,fused local tees,HOLD,B0592,harness / termination RFQ
+N14,AUX_R,S10.J105B.P4,S11.J105A.P4,"contact alias, cavity proof open",HOLD,B0593,harness / termination RFQ
+N14,AUX_R,S11.J105A.P4,S11.J105B.P4,separate AUX_R,HOLD,B0594,harness / termination RFQ
+N14,CANH,S10.J105B.S1,S11.J105A.S1,"contact alias, cavity proof open",HOLD,B0595,harness / termination RFQ
+N14,CANH,S11.J105A.S1,S11.J105B.S1,"continuous trunk, no shield return",HOLD,B0596,harness / termination RFQ
+N14,CANH,S11.J105A.S1,S11.Control.J7403.1,"CAN stub, 30 mm target",HOLD,B0597,harness / termination RFQ
+N14,CANL,S10.J105B.S2,S11.J105A.S2,"contact alias, cavity proof open",HOLD,B0598,harness / termination RFQ
+N14,CANL,S11.J105A.S2,S11.J105B.S2,"continuous trunk, no shield return",HOLD,B0599,harness / termination RFQ
+N14,CANL,S11.J105A.S2,S11.Control.J7402.1,"CAN stub, 30 mm target",HOLD,B0600,harness / termination RFQ
+N14,RUN_A_P,S10.J105B.S3,S11.J105A.S3,"contact alias, cavity proof open",HOLD,B0601,harness / termination RFQ
+N14,RUN_A_P,S11.J105A.S3,S11.J105B.S3,"continuous trunk, no shield return",HOLD,B0602,harness / termination RFQ
+N14,RUN_A_N,S10.J105B.S4,S11.J105A.S4,"contact alias, cavity proof open",HOLD,B0603,harness / termination RFQ
+N14,RUN_A_N,S11.J105A.S4,S11.J105B.S4,"continuous trunk, no shield return",HOLD,B0604,harness / termination RFQ
+N14,RUN_B_P,S10.J105B.S5,S11.J105A.S5,"contact alias, cavity proof open",HOLD,B0605,harness / termination RFQ
+N14,RUN_B_P,S11.J105A.S5,S11.J105B.S5,"continuous trunk, no shield return",HOLD,B0606,harness / termination RFQ
+N14,RUN_B_N,S10.J105B.S6,S11.J105A.S6,"contact alias, cavity proof open",HOLD,B0607,harness / termination RFQ
+N14,RUN_B_N,S11.J105A.S6,S11.J105B.S6,"continuous trunk, no shield return",HOLD,B0608,harness / termination RFQ
+N14,HEALTH_F_A,S10.J105B.S7,S11.J105A.S7,"contact alias, cavity proof open",HOLD,B0609,harness / termination RFQ
+N14,HEALTH_F_A,S11.J105A.S7,S11.J105B.S7,two independent series health contacts,HOLD,B0610,harness / termination RFQ
+N14,HEALTH_R,S10.J105B.S8,S11.J105A.S8,"contact alias, cavity proof open",HOLD,B0611,harness / termination RFQ
+N14,HEALTH_R,S11.J105A.S8,S11.J105B.S8,"continuous trunk, no shield return",HOLD,B0612,harness / termination RFQ
+N14,DOCK_F_A,S10.J105B.S9,S11.J105A.S9,"contact alias, cavity proof open",HOLD,B0613,harness / termination RFQ
+N14,DOCK_F_A,S11.J105A.S9,S11.J105B.S9,positive seat and latch contacts,HOLD,B0614,harness / termination RFQ
+N14,DOCK_R,S10.J105B.S10,S11.J105A.S10,"contact alias, cavity proof open",HOLD,B0615,harness / termination RFQ
+N14,DOCK_R,S11.J105A.S10,S11.J105B.S10,"continuous trunk, no shield return",HOLD,B0616,harness / termination RFQ
+N14,CLK5_ISO,S10.Control.J1802.1,S11.Control.J1801.1,isolated clock sidecar,HOLD,B0617,harness / termination RFQ
+N14,CLK_A,S10.Control.J1802.2,S11.Control.J1801.2,isolated clock sidecar,HOLD,B0618,harness / termination RFQ
+N14,CLK_B,S10.Control.J1802.3,S11.Control.J1801.3,isolated clock sidecar,HOLD,B0619,harness / termination RFQ
+N14,CLK_R_ISO,S10.Control.J1802.4,S11.Control.J1801.4,isolated clock sidecar,HOLD,B0620,harness / termination RFQ
+N14,SRC_SUM,S11.J105B.P1,S12.J105A.P1,"contact alias, cavity proof open",HOLD,B0621,harness / termination RFQ
+N14,SRC_SUM,S12.J105A.P1,S12.J105B.P1,protected branch tee,HOLD,B0622,harness / termination RFQ
+N14,BUS_RET,S11.J105B.P2,S12.J105A.P2,"contact alias, cavity proof open",HOLD,B0623,harness / termination RFQ
+N14,BUS_RET,S12.J105A.P2,S12.J105B.P2,K_R return tee,HOLD,B0624,harness / termination RFQ
+N14,AUX12,S11.J105B.P3,S12.J105A.P3,"contact alias, cavity proof open",HOLD,B0625,harness / termination RFQ
+N14,AUX12,S12.J105A.P3,S12.J105B.P3,fused local tees,HOLD,B0626,harness / termination RFQ
+N14,AUX_R,S11.J105B.P4,S12.J105A.P4,"contact alias, cavity proof open",HOLD,B0627,harness / termination RFQ
+N14,AUX_R,S12.J105A.P4,S12.J105B.P4,separate AUX_R,HOLD,B0628,harness / termination RFQ
+N14,CANH,S11.J105B.S1,S12.J105A.S1,"contact alias, cavity proof open",HOLD,B0629,harness / termination RFQ
+N14,CANH,S12.J105A.S1,S12.J105B.S1,"continuous trunk, no shield return",HOLD,B0630,harness / termination RFQ
+N14,CANH,S12.J105A.S1,S12.Control.J7403.1,"CAN stub, 30 mm target",HOLD,B0631,harness / termination RFQ
+N14,CANL,S11.J105B.S2,S12.J105A.S2,"contact alias, cavity proof open",HOLD,B0632,harness / termination RFQ
+N14,CANL,S12.J105A.S2,S12.J105B.S2,"continuous trunk, no shield return",HOLD,B0633,harness / termination RFQ
+N14,CANL,S12.J105A.S2,S12.Control.J7402.1,"CAN stub, 30 mm target",HOLD,B0634,harness / termination RFQ
+N14,RUN_A_P,S11.J105B.S3,S12.J105A.S3,"contact alias, cavity proof open",HOLD,B0635,harness / termination RFQ
+N14,RUN_A_P,S12.J105A.S3,S12.J105B.S3,"continuous trunk, no shield return",HOLD,B0636,harness / termination RFQ
+N14,RUN_A_N,S11.J105B.S4,S12.J105A.S4,"contact alias, cavity proof open",HOLD,B0637,harness / termination RFQ
+N14,RUN_A_N,S12.J105A.S4,S12.J105B.S4,"continuous trunk, no shield return",HOLD,B0638,harness / termination RFQ
+N14,RUN_B_P,S11.J105B.S5,S12.J105A.S5,"contact alias, cavity proof open",HOLD,B0639,harness / termination RFQ
+N14,RUN_B_P,S12.J105A.S5,S12.J105B.S5,"continuous trunk, no shield return",HOLD,B0640,harness / termination RFQ
+N14,RUN_B_N,S11.J105B.S6,S12.J105A.S6,"contact alias, cavity proof open",HOLD,B0641,harness / termination RFQ
+N14,RUN_B_N,S12.J105A.S6,S12.J105B.S6,"continuous trunk, no shield return",HOLD,B0642,harness / termination RFQ
+N14,HEALTH_F_A,S11.J105B.S7,S12.J105A.S7,"contact alias, cavity proof open",HOLD,B0643,harness / termination RFQ
+N14,HEALTH_F_A,S12.J105A.S7,S12.J105B.S7,two independent series health contacts,HOLD,B0644,harness / termination RFQ
+N14,HEALTH_R,S11.J105B.S8,S12.J105A.S8,"contact alias, cavity proof open",HOLD,B0645,harness / termination RFQ
+N14,HEALTH_R,S12.J105A.S8,S12.J105B.S8,"continuous trunk, no shield return",HOLD,B0646,harness / termination RFQ
+N14,DOCK_F_A,S11.J105B.S9,S12.J105A.S9,"contact alias, cavity proof open",HOLD,B0647,harness / termination RFQ
+N14,DOCK_F_A,S12.J105A.S9,S12.J105B.S9,positive seat and latch contacts,HOLD,B0648,harness / termination RFQ
+N14,DOCK_R,S11.J105B.S10,S12.J105A.S10,"contact alias, cavity proof open",HOLD,B0649,harness / termination RFQ
+N14,DOCK_R,S12.J105A.S10,S12.J105B.S10,"continuous trunk, no shield return",HOLD,B0650,harness / termination RFQ
+N14,CLK5_ISO,S11.Control.J1802.1,S12.Control.J1801.1,isolated clock sidecar,HOLD,B0651,harness / termination RFQ
+N14,CLK_A,S11.Control.J1802.2,S12.Control.J1801.2,isolated clock sidecar,HOLD,B0652,harness / termination RFQ
+N14,CLK_B,S11.Control.J1802.3,S12.Control.J1801.3,isolated clock sidecar,HOLD,B0653,harness / termination RFQ
+N14,CLK_R_ISO,S11.Control.J1802.4,S12.Control.J1801.4,isolated clock sidecar,HOLD,B0654,harness / termination RFQ
+N14,SRC_SUM,S12.J105B.P1,S13.J105A.P1,"contact alias, cavity proof open",HOLD,B0655,harness / termination RFQ
+N14,SRC_SUM,S13.J105A.P1,S13.J105B.P1,protected branch tee,HOLD,B0656,harness / termination RFQ
+N14,BUS_RET,S12.J105B.P2,S13.J105A.P2,"contact alias, cavity proof open",HOLD,B0657,harness / termination RFQ
+N14,BUS_RET,S13.J105A.P2,S13.J105B.P2,K_R return tee,HOLD,B0658,harness / termination RFQ
+N14,AUX12,S12.J105B.P3,S13.J105A.P3,"contact alias, cavity proof open",HOLD,B0659,harness / termination RFQ
+N14,AUX12,S13.J105A.P3,S13.J105B.P3,fused local tees,HOLD,B0660,harness / termination RFQ
+N14,AUX_R,S12.J105B.P4,S13.J105A.P4,"contact alias, cavity proof open",HOLD,B0661,harness / termination RFQ
+N14,AUX_R,S13.J105A.P4,S13.J105B.P4,separate AUX_R,HOLD,B0662,harness / termination RFQ
+N14,CANH,S12.J105B.S1,S13.J105A.S1,"contact alias, cavity proof open",HOLD,B0663,harness / termination RFQ
+N14,CANH,S13.J105A.S1,S13.J105B.S1,"continuous trunk, no shield return",HOLD,B0664,harness / termination RFQ
+N14,CANH,S13.J105A.S1,S13.Control.J7403.1,"CAN stub, 30 mm target",HOLD,B0665,harness / termination RFQ
+N14,CANL,S12.J105B.S2,S13.J105A.S2,"contact alias, cavity proof open",HOLD,B0666,harness / termination RFQ
+N14,CANL,S13.J105A.S2,S13.J105B.S2,"continuous trunk, no shield return",HOLD,B0667,harness / termination RFQ
+N14,CANL,S13.J105A.S2,S13.Control.J7402.1,"CAN stub, 30 mm target",HOLD,B0668,harness / termination RFQ
+N14,RUN_A_P,S12.J105B.S3,S13.J105A.S3,"contact alias, cavity proof open",HOLD,B0669,harness / termination RFQ
+N14,RUN_A_P,S13.J105A.S3,S13.J105B.S3,"continuous trunk, no shield return",HOLD,B0670,harness / termination RFQ
+N14,RUN_A_N,S12.J105B.S4,S13.J105A.S4,"contact alias, cavity proof open",HOLD,B0671,harness / termination RFQ
+N14,RUN_A_N,S13.J105A.S4,S13.J105B.S4,"continuous trunk, no shield return",HOLD,B0672,harness / termination RFQ
+N14,RUN_B_P,S12.J105B.S5,S13.J105A.S5,"contact alias, cavity proof open",HOLD,B0673,harness / termination RFQ
+N14,RUN_B_P,S13.J105A.S5,S13.J105B.S5,"continuous trunk, no shield return",HOLD,B0674,harness / termination RFQ
+N14,RUN_B_N,S12.J105B.S6,S13.J105A.S6,"contact alias, cavity proof open",HOLD,B0675,harness / termination RFQ
+N14,RUN_B_N,S13.J105A.S6,S13.J105B.S6,"continuous trunk, no shield return",HOLD,B0676,harness / termination RFQ
+N14,HEALTH_F_A,S12.J105B.S7,S13.J105A.S7,"contact alias, cavity proof open",HOLD,B0677,harness / termination RFQ
+N14,HEALTH_F_A,S13.J105A.S7,S13.J105B.S7,two independent series health contacts,HOLD,B0678,harness / termination RFQ
+N14,HEALTH_R,S12.J105B.S8,S13.J105A.S8,"contact alias, cavity proof open",HOLD,B0679,harness / termination RFQ
+N14,HEALTH_R,S13.J105A.S8,S13.J105B.S8,"continuous trunk, no shield return",HOLD,B0680,harness / termination RFQ
+N14,DOCK_F_A,S12.J105B.S9,S13.J105A.S9,"contact alias, cavity proof open",HOLD,B0681,harness / termination RFQ
+N14,DOCK_F_A,S13.J105A.S9,S13.J105B.S9,positive seat and latch contacts,HOLD,B0682,harness / termination RFQ
+N14,DOCK_R,S12.J105B.S10,S13.J105A.S10,"contact alias, cavity proof open",HOLD,B0683,harness / termination RFQ
+N14,DOCK_R,S13.J105A.S10,S13.J105B.S10,"continuous trunk, no shield return",HOLD,B0684,harness / termination RFQ
+N14,CLK5_ISO,S12.Control.J1802.1,S13.Control.J1801.1,isolated clock sidecar,HOLD,B0685,harness / termination RFQ
+N14,CLK_A,S12.Control.J1802.2,S13.Control.J1801.2,isolated clock sidecar,HOLD,B0686,harness / termination RFQ
+N14,CLK_B,S12.Control.J1802.3,S13.Control.J1801.3,isolated clock sidecar,HOLD,B0687,harness / termination RFQ
+N14,CLK_R_ISO,S12.Control.J1802.4,S13.Control.J1801.4,isolated clock sidecar,HOLD,B0688,harness / termination RFQ
+N14,SRC_SUM,S13.J105B.P1,S14.J105A.P1,"contact alias, cavity proof open",HOLD,B0689,harness / termination RFQ
+N14,SRC_SUM,S14.J105A.P1,S14.J105B.P1,protected branch tee,HOLD,B0690,harness / termination RFQ
+N14,BUS_RET,S13.J105B.P2,S14.J105A.P2,"contact alias, cavity proof open",HOLD,B0691,harness / termination RFQ
+N14,BUS_RET,S14.J105A.P2,S14.J105B.P2,K_R return tee,HOLD,B0692,harness / termination RFQ
+N14,AUX12,S13.J105B.P3,S14.J105A.P3,"contact alias, cavity proof open",HOLD,B0693,harness / termination RFQ
+N14,AUX12,S14.J105A.P3,S14.J105B.P3,fused local tees,HOLD,B0694,harness / termination RFQ
+N14,AUX_R,S13.J105B.P4,S14.J105A.P4,"contact alias, cavity proof open",HOLD,B0695,harness / termination RFQ
+N14,AUX_R,S14.J105A.P4,S14.J105B.P4,separate AUX_R,HOLD,B0696,harness / termination RFQ
+N14,CANH,S13.J105B.S1,S14.J105A.S1,"contact alias, cavity proof open",HOLD,B0697,harness / termination RFQ
+N14,CANH,S14.J105A.S1,S14.J105B.S1,"continuous trunk, no shield return",HOLD,B0698,harness / termination RFQ
+N14,CANH,S14.J105A.S1,S14.Control.J7403.1,"CAN stub, 30 mm target",HOLD,B0699,harness / termination RFQ
+N14,CANL,S13.J105B.S2,S14.J105A.S2,"contact alias, cavity proof open",HOLD,B0700,harness / termination RFQ
+N14,CANL,S14.J105A.S2,S14.J105B.S2,"continuous trunk, no shield return",HOLD,B0701,harness / termination RFQ
+N14,CANL,S14.J105A.S2,S14.Control.J7402.1,"CAN stub, 30 mm target",HOLD,B0702,harness / termination RFQ
+N14,RUN_A_P,S13.J105B.S3,S14.J105A.S3,"contact alias, cavity proof open",HOLD,B0703,harness / termination RFQ
+N14,RUN_A_P,S14.J105A.S3,S14.J105B.S3,"continuous trunk, no shield return",HOLD,B0704,harness / termination RFQ
+N14,RUN_A_N,S13.J105B.S4,S14.J105A.S4,"contact alias, cavity proof open",HOLD,B0705,harness / termination RFQ
+N14,RUN_A_N,S14.J105A.S4,S14.J105B.S4,"continuous trunk, no shield return",HOLD,B0706,harness / termination RFQ
+N14,RUN_B_P,S13.J105B.S5,S14.J105A.S5,"contact alias, cavity proof open",HOLD,B0707,harness / termination RFQ
+N14,RUN_B_P,S14.J105A.S5,S14.J105B.S5,"continuous trunk, no shield return",HOLD,B0708,harness / termination RFQ
+N14,RUN_B_N,S13.J105B.S6,S14.J105A.S6,"contact alias, cavity proof open",HOLD,B0709,harness / termination RFQ
+N14,RUN_B_N,S14.J105A.S6,S14.J105B.S6,"continuous trunk, no shield return",HOLD,B0710,harness / termination RFQ
+N14,HEALTH_F_A,S13.J105B.S7,S14.J105A.S7,"contact alias, cavity proof open",HOLD,B0711,harness / termination RFQ
+N14,HEALTH_F_A,S14.J105A.S7,S14.J105B.S7,two independent series health contacts,HOLD,B0712,harness / termination RFQ
+N14,HEALTH_R,S13.J105B.S8,S14.J105A.S8,"contact alias, cavity proof open",HOLD,B0713,harness / termination RFQ
+N14,HEALTH_R,S14.J105A.S8,S14.J105B.S8,"continuous trunk, no shield return",HOLD,B0714,harness / termination RFQ
+N14,DOCK_F_A,S13.J105B.S9,S14.J105A.S9,"contact alias, cavity proof open",HOLD,B0715,harness / termination RFQ
+N14,DOCK_F_A,S14.J105A.S9,S14.J105B.S9,positive seat and latch contacts,HOLD,B0716,harness / termination RFQ
+N14,DOCK_R,S13.J105B.S10,S14.J105A.S10,"contact alias, cavity proof open",HOLD,B0717,harness / termination RFQ
+N14,DOCK_R,S14.J105A.S10,S14.J105B.S10,"continuous trunk, no shield return",HOLD,B0718,harness / termination RFQ
+N14,CLK5_ISO,S13.Control.J1802.1,S14.Control.J1801.1,isolated clock sidecar,HOLD,B0719,harness / termination RFQ
+N14,CLK_A,S13.Control.J1802.2,S14.Control.J1801.2,isolated clock sidecar,HOLD,B0720,harness / termination RFQ
+N14,CLK_B,S13.Control.J1802.3,S14.Control.J1801.3,isolated clock sidecar,HOLD,B0721,harness / termination RFQ
+N14,CLK_R_ISO,S13.Control.J1802.4,S14.Control.J1801.4,isolated clock sidecar,HOLD,B0722,harness / termination RFQ
+N14,SRC_SUM,S14.J105B.P1,insulated NC,end well,HOLD,B0723,harness / termination RFQ
+N14,BUS_RET,S14.J105B.P2,insulated NC,end well,HOLD,B0724,harness / termination RFQ
+N14,AUX12,S14.J105B.P3,insulated NC,end well,HOLD,B0725,harness / termination RFQ
+N14,AUX_R,S14.J105B.P4,insulated NC,end well,HOLD,B0726,harness / termination RFQ
+N14,CANH,S14.J105B.S1,Tail.J107.S1,"contact alias, cavity proof open",HOLD,B0727,harness / termination RFQ
+N14,CANH,Tail.J107.S1,Tail.J1301.1,only terminal pair,HOLD,B0728,harness / termination RFQ
+N14,CANL,S14.J105B.S2,Tail.J107.S2,"contact alias, cavity proof open",HOLD,B0729,harness / termination RFQ
+N14,CANL,Tail.J107.S2,Tail.J1301.2,only terminal pair,HOLD,B0730,harness / termination RFQ
+N14,RUN_A_P,S14.J105B.S3,insulated NC,end well,HOLD,B0731,harness / termination RFQ
+N14,RUN_A_N,S14.J105B.S4,insulated NC,end well,HOLD,B0732,harness / termination RFQ
+N14,RUN_B_P,S14.J105B.S5,insulated NC,end well,HOLD,B0733,harness / termination RFQ
+N14,RUN_B_N,S14.J105B.S6,insulated NC,end well,HOLD,B0734,harness / termination RFQ
+N14,HEALTH_F_A,S14.J105B.S7,Tail.J107.S7,"contact alias, cavity proof open",HOLD,B0735,harness / termination RFQ
+N14,HEALTH_F_A,Tail.J107.S7,Tail.J1302.1,only terminal pair,HOLD,B0736,harness / termination RFQ
+N14,HEALTH_R,S14.J105B.S8,Tail.J107.S8,"contact alias, cavity proof open",HOLD,B0737,harness / termination RFQ
+N14,HEALTH_R,Tail.J107.S8,Tail.J1302.2,only terminal pair,HOLD,B0738,harness / termination RFQ
+N14,DOCK_F_A,S14.J105B.S9,Tail.J107.S9,"contact alias, cavity proof open",HOLD,B0739,harness / termination RFQ
+N14,DOCK_F_A,Tail.J107.S9,Tail.J1303.1,only terminal pair,HOLD,B0740,harness / termination RFQ
+N14,DOCK_R,S14.J105B.S10,Tail.J107.S10,"contact alias, cavity proof open",HOLD,B0741,harness / termination RFQ
+N14,DOCK_R,Tail.J107.S10,Tail.J1303.2,only terminal pair,HOLD,B0742,harness / termination RFQ
+N14,CLK5_ISO,S14.Control.J1802.1,insulated NC,isolated clock sidecar,HOLD,B0743,harness / termination RFQ
+N14,CLK_A,S14.Control.J1802.2,Tail.J1806.1,isolated clock sidecar,HOLD,B0744,harness / termination RFQ
+N14,CLK_B,S14.Control.J1802.3,Tail.J1806.2,isolated clock sidecar,HOLD,B0745,harness / termination RFQ
+N14,CLK_R_ISO,S14.Control.J1802.4,insulated NC,isolated clock sidecar,HOLD,B0746,harness / termination RFQ
+N16,SRC_SUM,Head.J106.P1,S01.J105A.P1,"contact alias, cavity proof open",HOLD,B0747,harness / termination RFQ
+N16,SRC_SUM,S01.J105A.P1,S01.J105B.P1,protected branch tee,HOLD,B0748,harness / termination RFQ
+N16,BUS_RET,Head.J106.P2,S01.J105A.P2,"contact alias, cavity proof open",HOLD,B0749,harness / termination RFQ
+N16,BUS_RET,S01.J105A.P2,S01.J105B.P2,K_R return tee,HOLD,B0750,harness / termination RFQ
+N16,AUX12,Head.J106.P3,S01.J105A.P3,"contact alias, cavity proof open",HOLD,B0751,harness / termination RFQ
+N16,AUX12,S01.J105A.P3,S01.J105B.P3,fused local tees,HOLD,B0752,harness / termination RFQ
+N16,AUX_R,Head.J106.P4,S01.J105A.P4,"contact alias, cavity proof open",HOLD,B0753,harness / termination RFQ
+N16,AUX_R,S01.J105A.P4,S01.J105B.P4,separate AUX_R,HOLD,B0754,harness / termination RFQ
+N16,CANH,Head.J106.S1,S01.J105A.S1,"contact alias, cavity proof open",HOLD,B0755,harness / termination RFQ
+N16,CANH,S01.J105A.S1,S01.J105B.S1,"continuous trunk, no shield return",HOLD,B0756,harness / termination RFQ
+N16,CANH,S01.J105A.S1,S01.Control.J7403.1,"CAN stub, 30 mm target",HOLD,B0757,harness / termination RFQ
+N16,CANL,Head.J106.S2,S01.J105A.S2,"contact alias, cavity proof open",HOLD,B0758,harness / termination RFQ
+N16,CANL,S01.J105A.S2,S01.J105B.S2,"continuous trunk, no shield return",HOLD,B0759,harness / termination RFQ
+N16,CANL,S01.J105A.S2,S01.Control.J7402.1,"CAN stub, 30 mm target",HOLD,B0760,harness / termination RFQ
+N16,RUN_A_P,Head.J106.S3,S01.J105A.S3,"contact alias, cavity proof open",HOLD,B0761,harness / termination RFQ
+N16,RUN_A_P,S01.J105A.S3,S01.J105B.S3,"continuous trunk, no shield return",HOLD,B0762,harness / termination RFQ
+N16,RUN_A_N,Head.J106.S4,S01.J105A.S4,"contact alias, cavity proof open",HOLD,B0763,harness / termination RFQ
+N16,RUN_A_N,S01.J105A.S4,S01.J105B.S4,"continuous trunk, no shield return",HOLD,B0764,harness / termination RFQ
+N16,RUN_B_P,Head.J106.S5,S01.J105A.S5,"contact alias, cavity proof open",HOLD,B0765,harness / termination RFQ
+N16,RUN_B_P,S01.J105A.S5,S01.J105B.S5,"continuous trunk, no shield return",HOLD,B0766,harness / termination RFQ
+N16,RUN_B_N,Head.J106.S6,S01.J105A.S6,"contact alias, cavity proof open",HOLD,B0767,harness / termination RFQ
+N16,RUN_B_N,S01.J105A.S6,S01.J105B.S6,"continuous trunk, no shield return",HOLD,B0768,harness / termination RFQ
+N16,HEALTH_F_A,Head.J106.S7,S01.J105A.S7,"contact alias, cavity proof open",HOLD,B0769,harness / termination RFQ
+N16,HEALTH_F_A,S01.J105A.S7,S01.J105B.S7,two independent series health contacts,HOLD,B0770,harness / termination RFQ
+N16,HEALTH_R,Head.J106.S8,S01.J105A.S8,"contact alias, cavity proof open",HOLD,B0771,harness / termination RFQ
+N16,HEALTH_R,S01.J105A.S8,S01.J105B.S8,"continuous trunk, no shield return",HOLD,B0772,harness / termination RFQ
+N16,DOCK_F_A,Head.J106.S9,S01.J105A.S9,"contact alias, cavity proof open",HOLD,B0773,harness / termination RFQ
+N16,DOCK_F_A,S01.J105A.S9,S01.J105B.S9,positive seat and latch contacts,HOLD,B0774,harness / termination RFQ
+N16,DOCK_R,Head.J106.S10,S01.J105A.S10,"contact alias, cavity proof open",HOLD,B0775,harness / termination RFQ
+N16,DOCK_R,S01.J105A.S10,S01.J105B.S10,"continuous trunk, no shield return",HOLD,B0776,harness / termination RFQ
+N16,CLK5_ISO,ClockHead.J3801.1,S01.Control.J1801.1,isolated clock sidecar,HOLD,B0777,harness / termination RFQ
+N16,CLK_A,ClockHead.J3801.2,S01.Control.J1801.2,isolated clock sidecar,HOLD,B0778,harness / termination RFQ
+N16,CLK_B,ClockHead.J3801.3,S01.Control.J1801.3,isolated clock sidecar,HOLD,B0779,harness / termination RFQ
+N16,CLK_R_ISO,ClockHead.J3801.4,S01.Control.J1801.4,isolated clock sidecar,HOLD,B0780,harness / termination RFQ
+N16,SRC_SUM,S01.J105B.P1,S02.J105A.P1,"contact alias, cavity proof open",HOLD,B0781,harness / termination RFQ
+N16,SRC_SUM,S02.J105A.P1,S02.J105B.P1,protected branch tee,HOLD,B0782,harness / termination RFQ
+N16,BUS_RET,S01.J105B.P2,S02.J105A.P2,"contact alias, cavity proof open",HOLD,B0783,harness / termination RFQ
+N16,BUS_RET,S02.J105A.P2,S02.J105B.P2,K_R return tee,HOLD,B0784,harness / termination RFQ
+N16,AUX12,S01.J105B.P3,S02.J105A.P3,"contact alias, cavity proof open",HOLD,B0785,harness / termination RFQ
+N16,AUX12,S02.J105A.P3,S02.J105B.P3,fused local tees,HOLD,B0786,harness / termination RFQ
+N16,AUX_R,S01.J105B.P4,S02.J105A.P4,"contact alias, cavity proof open",HOLD,B0787,harness / termination RFQ
+N16,AUX_R,S02.J105A.P4,S02.J105B.P4,separate AUX_R,HOLD,B0788,harness / termination RFQ
+N16,CANH,S01.J105B.S1,S02.J105A.S1,"contact alias, cavity proof open",HOLD,B0789,harness / termination RFQ
+N16,CANH,S02.J105A.S1,S02.J105B.S1,"continuous trunk, no shield return",HOLD,B0790,harness / termination RFQ
+N16,CANH,S02.J105A.S1,S02.Control.J7403.1,"CAN stub, 30 mm target",HOLD,B0791,harness / termination RFQ
+N16,CANL,S01.J105B.S2,S02.J105A.S2,"contact alias, cavity proof open",HOLD,B0792,harness / termination RFQ
+N16,CANL,S02.J105A.S2,S02.J105B.S2,"continuous trunk, no shield return",HOLD,B0793,harness / termination RFQ
+N16,CANL,S02.J105A.S2,S02.Control.J7402.1,"CAN stub, 30 mm target",HOLD,B0794,harness / termination RFQ
+N16,RUN_A_P,S01.J105B.S3,S02.J105A.S3,"contact alias, cavity proof open",HOLD,B0795,harness / termination RFQ
+N16,RUN_A_P,S02.J105A.S3,S02.J105B.S3,"continuous trunk, no shield return",HOLD,B0796,harness / termination RFQ
+N16,RUN_A_N,S01.J105B.S4,S02.J105A.S4,"contact alias, cavity proof open",HOLD,B0797,harness / termination RFQ
+N16,RUN_A_N,S02.J105A.S4,S02.J105B.S4,"continuous trunk, no shield return",HOLD,B0798,harness / termination RFQ
+N16,RUN_B_P,S01.J105B.S5,S02.J105A.S5,"contact alias, cavity proof open",HOLD,B0799,harness / termination RFQ
+N16,RUN_B_P,S02.J105A.S5,S02.J105B.S5,"continuous trunk, no shield return",HOLD,B0800,harness / termination RFQ
+N16,RUN_B_N,S01.J105B.S6,S02.J105A.S6,"contact alias, cavity proof open",HOLD,B0801,harness / termination RFQ
+N16,RUN_B_N,S02.J105A.S6,S02.J105B.S6,"continuous trunk, no shield return",HOLD,B0802,harness / termination RFQ
+N16,HEALTH_F_A,S01.J105B.S7,S02.J105A.S7,"contact alias, cavity proof open",HOLD,B0803,harness / termination RFQ
+N16,HEALTH_F_A,S02.J105A.S7,S02.J105B.S7,two independent series health contacts,HOLD,B0804,harness / termination RFQ
+N16,HEALTH_R,S01.J105B.S8,S02.J105A.S8,"contact alias, cavity proof open",HOLD,B0805,harness / termination RFQ
+N16,HEALTH_R,S02.J105A.S8,S02.J105B.S8,"continuous trunk, no shield return",HOLD,B0806,harness / termination RFQ
+N16,DOCK_F_A,S01.J105B.S9,S02.J105A.S9,"contact alias, cavity proof open",HOLD,B0807,harness / termination RFQ
+N16,DOCK_F_A,S02.J105A.S9,S02.J105B.S9,positive seat and latch contacts,HOLD,B0808,harness / termination RFQ
+N16,DOCK_R,S01.J105B.S10,S02.J105A.S10,"contact alias, cavity proof open",HOLD,B0809,harness / termination RFQ
+N16,DOCK_R,S02.J105A.S10,S02.J105B.S10,"continuous trunk, no shield return",HOLD,B0810,harness / termination RFQ
+N16,CLK5_ISO,S01.Control.J1802.1,S02.Control.J1801.1,isolated clock sidecar,HOLD,B0811,harness / termination RFQ
+N16,CLK_A,S01.Control.J1802.2,S02.Control.J1801.2,isolated clock sidecar,HOLD,B0812,harness / termination RFQ
+N16,CLK_B,S01.Control.J1802.3,S02.Control.J1801.3,isolated clock sidecar,HOLD,B0813,harness / termination RFQ
+N16,CLK_R_ISO,S01.Control.J1802.4,S02.Control.J1801.4,isolated clock sidecar,HOLD,B0814,harness / termination RFQ
+N16,SRC_SUM,S02.J105B.P1,S03.J105A.P1,"contact alias, cavity proof open",HOLD,B0815,harness / termination RFQ
+N16,SRC_SUM,S03.J105A.P1,S03.J105B.P1,protected branch tee,HOLD,B0816,harness / termination RFQ
+N16,BUS_RET,S02.J105B.P2,S03.J105A.P2,"contact alias, cavity proof open",HOLD,B0817,harness / termination RFQ
+N16,BUS_RET,S03.J105A.P2,S03.J105B.P2,K_R return tee,HOLD,B0818,harness / termination RFQ
+N16,AUX12,S02.J105B.P3,S03.J105A.P3,"contact alias, cavity proof open",HOLD,B0819,harness / termination RFQ
+N16,AUX12,S03.J105A.P3,S03.J105B.P3,fused local tees,HOLD,B0820,harness / termination RFQ
+N16,AUX_R,S02.J105B.P4,S03.J105A.P4,"contact alias, cavity proof open",HOLD,B0821,harness / termination RFQ
+N16,AUX_R,S03.J105A.P4,S03.J105B.P4,separate AUX_R,HOLD,B0822,harness / termination RFQ
+N16,CANH,S02.J105B.S1,S03.J105A.S1,"contact alias, cavity proof open",HOLD,B0823,harness / termination RFQ
+N16,CANH,S03.J105A.S1,S03.J105B.S1,"continuous trunk, no shield return",HOLD,B0824,harness / termination RFQ
+N16,CANH,S03.J105A.S1,S03.Control.J7403.1,"CAN stub, 30 mm target",HOLD,B0825,harness / termination RFQ
+N16,CANL,S02.J105B.S2,S03.J105A.S2,"contact alias, cavity proof open",HOLD,B0826,harness / termination RFQ
+N16,CANL,S03.J105A.S2,S03.J105B.S2,"continuous trunk, no shield return",HOLD,B0827,harness / termination RFQ
+N16,CANL,S03.J105A.S2,S03.Control.J7402.1,"CAN stub, 30 mm target",HOLD,B0828,harness / termination RFQ
+N16,RUN_A_P,S02.J105B.S3,S03.J105A.S3,"contact alias, cavity proof open",HOLD,B0829,harness / termination RFQ
+N16,RUN_A_P,S03.J105A.S3,S03.J105B.S3,"continuous trunk, no shield return",HOLD,B0830,harness / termination RFQ
+N16,RUN_A_N,S02.J105B.S4,S03.J105A.S4,"contact alias, cavity proof open",HOLD,B0831,harness / termination RFQ
+N16,RUN_A_N,S03.J105A.S4,S03.J105B.S4,"continuous trunk, no shield return",HOLD,B0832,harness / termination RFQ
+N16,RUN_B_P,S02.J105B.S5,S03.J105A.S5,"contact alias, cavity proof open",HOLD,B0833,harness / termination RFQ
+N16,RUN_B_P,S03.J105A.S5,S03.J105B.S5,"continuous trunk, no shield return",HOLD,B0834,harness / termination RFQ
+N16,RUN_B_N,S02.J105B.S6,S03.J105A.S6,"contact alias, cavity proof open",HOLD,B0835,harness / termination RFQ
+N16,RUN_B_N,S03.J105A.S6,S03.J105B.S6,"continuous trunk, no shield return",HOLD,B0836,harness / termination RFQ
+N16,HEALTH_F_A,S02.J105B.S7,S03.J105A.S7,"contact alias, cavity proof open",HOLD,B0837,harness / termination RFQ
+N16,HEALTH_F_A,S03.J105A.S7,S03.J105B.S7,two independent series health contacts,HOLD,B0838,harness / termination RFQ
+N16,HEALTH_R,S02.J105B.S8,S03.J105A.S8,"contact alias, cavity proof open",HOLD,B0839,harness / termination RFQ
+N16,HEALTH_R,S03.J105A.S8,S03.J105B.S8,"continuous trunk, no shield return",HOLD,B0840,harness / termination RFQ
+N16,DOCK_F_A,S02.J105B.S9,S03.J105A.S9,"contact alias, cavity proof open",HOLD,B0841,harness / termination RFQ
+N16,DOCK_F_A,S03.J105A.S9,S03.J105B.S9,positive seat and latch contacts,HOLD,B0842,harness / termination RFQ
+N16,DOCK_R,S02.J105B.S10,S03.J105A.S10,"contact alias, cavity proof open",HOLD,B0843,harness / termination RFQ
+N16,DOCK_R,S03.J105A.S10,S03.J105B.S10,"continuous trunk, no shield return",HOLD,B0844,harness / termination RFQ
+N16,CLK5_ISO,S02.Control.J1802.1,S03.Control.J1801.1,isolated clock sidecar,HOLD,B0845,harness / termination RFQ
+N16,CLK_A,S02.Control.J1802.2,S03.Control.J1801.2,isolated clock sidecar,HOLD,B0846,harness / termination RFQ
+N16,CLK_B,S02.Control.J1802.3,S03.Control.J1801.3,isolated clock sidecar,HOLD,B0847,harness / termination RFQ
+N16,CLK_R_ISO,S02.Control.J1802.4,S03.Control.J1801.4,isolated clock sidecar,HOLD,B0848,harness / termination RFQ
+N16,SRC_SUM,S03.J105B.P1,S04.J105A.P1,"contact alias, cavity proof open",HOLD,B0849,harness / termination RFQ
+N16,SRC_SUM,S04.J105A.P1,S04.J105B.P1,protected branch tee,HOLD,B0850,harness / termination RFQ
+N16,BUS_RET,S03.J105B.P2,S04.J105A.P2,"contact alias, cavity proof open",HOLD,B0851,harness / termination RFQ
+N16,BUS_RET,S04.J105A.P2,S04.J105B.P2,K_R return tee,HOLD,B0852,harness / termination RFQ
+N16,AUX12,S03.J105B.P3,S04.J105A.P3,"contact alias, cavity proof open",HOLD,B0853,harness / termination RFQ
+N16,AUX12,S04.J105A.P3,S04.J105B.P3,fused local tees,HOLD,B0854,harness / termination RFQ
+N16,AUX_R,S03.J105B.P4,S04.J105A.P4,"contact alias, cavity proof open",HOLD,B0855,harness / termination RFQ
+N16,AUX_R,S04.J105A.P4,S04.J105B.P4,separate AUX_R,HOLD,B0856,harness / termination RFQ
+N16,CANH,S03.J105B.S1,S04.J105A.S1,"contact alias, cavity proof open",HOLD,B0857,harness / termination RFQ
+N16,CANH,S04.J105A.S1,S04.J105B.S1,"continuous trunk, no shield return",HOLD,B0858,harness / termination RFQ
+N16,CANH,S04.J105A.S1,S04.Control.J7403.1,"CAN stub, 30 mm target",HOLD,B0859,harness / termination RFQ
+N16,CANL,S03.J105B.S2,S04.J105A.S2,"contact alias, cavity proof open",HOLD,B0860,harness / termination RFQ
+N16,CANL,S04.J105A.S2,S04.J105B.S2,"continuous trunk, no shield return",HOLD,B0861,harness / termination RFQ
+N16,CANL,S04.J105A.S2,S04.Control.J7402.1,"CAN stub, 30 mm target",HOLD,B0862,harness / termination RFQ
+N16,RUN_A_P,S03.J105B.S3,S04.J105A.S3,"contact alias, cavity proof open",HOLD,B0863,harness / termination RFQ
+N16,RUN_A_P,S04.J105A.S3,S04.J105B.S3,"continuous trunk, no shield return",HOLD,B0864,harness / termination RFQ
+N16,RUN_A_N,S03.J105B.S4,S04.J105A.S4,"contact alias, cavity proof open",HOLD,B0865,harness / termination RFQ
+N16,RUN_A_N,S04.J105A.S4,S04.J105B.S4,"continuous trunk, no shield return",HOLD,B0866,harness / termination RFQ
+N16,RUN_B_P,S03.J105B.S5,S04.J105A.S5,"contact alias, cavity proof open",HOLD,B0867,harness / termination RFQ
+N16,RUN_B_P,S04.J105A.S5,S04.J105B.S5,"continuous trunk, no shield return",HOLD,B0868,harness / termination RFQ
+N16,RUN_B_N,S03.J105B.S6,S04.J105A.S6,"contact alias, cavity proof open",HOLD,B0869,harness / termination RFQ
+N16,RUN_B_N,S04.J105A.S6,S04.J105B.S6,"continuous trunk, no shield return",HOLD,B0870,harness / termination RFQ
+N16,HEALTH_F_A,S03.J105B.S7,S04.J105A.S7,"contact alias, cavity proof open",HOLD,B0871,harness / termination RFQ
+N16,HEALTH_F_A,S04.J105A.S7,S04.J105B.S7,two independent series health contacts,HOLD,B0872,harness / termination RFQ
+N16,HEALTH_R,S03.J105B.S8,S04.J105A.S8,"contact alias, cavity proof open",HOLD,B0873,harness / termination RFQ
+N16,HEALTH_R,S04.J105A.S8,S04.J105B.S8,"continuous trunk, no shield return",HOLD,B0874,harness / termination RFQ
+N16,DOCK_F_A,S03.J105B.S9,S04.J105A.S9,"contact alias, cavity proof open",HOLD,B0875,harness / termination RFQ
+N16,DOCK_F_A,S04.J105A.S9,S04.J105B.S9,positive seat and latch contacts,HOLD,B0876,harness / termination RFQ
+N16,DOCK_R,S03.J105B.S10,S04.J105A.S10,"contact alias, cavity proof open",HOLD,B0877,harness / termination RFQ
+N16,DOCK_R,S04.J105A.S10,S04.J105B.S10,"continuous trunk, no shield return",HOLD,B0878,harness / termination RFQ
+N16,CLK5_ISO,S03.Control.J1802.1,S04.Control.J1801.1,isolated clock sidecar,HOLD,B0879,harness / termination RFQ
+N16,CLK_A,S03.Control.J1802.2,S04.Control.J1801.2,isolated clock sidecar,HOLD,B0880,harness / termination RFQ
+N16,CLK_B,S03.Control.J1802.3,S04.Control.J1801.3,isolated clock sidecar,HOLD,B0881,harness / termination RFQ
+N16,CLK_R_ISO,S03.Control.J1802.4,S04.Control.J1801.4,isolated clock sidecar,HOLD,B0882,harness / termination RFQ
+N16,SRC_SUM,S04.J105B.P1,S05.J105A.P1,"contact alias, cavity proof open",HOLD,B0883,harness / termination RFQ
+N16,SRC_SUM,S05.J105A.P1,S05.J105B.P1,protected branch tee,HOLD,B0884,harness / termination RFQ
+N16,BUS_RET,S04.J105B.P2,S05.J105A.P2,"contact alias, cavity proof open",HOLD,B0885,harness / termination RFQ
+N16,BUS_RET,S05.J105A.P2,S05.J105B.P2,K_R return tee,HOLD,B0886,harness / termination RFQ
+N16,AUX12,S04.J105B.P3,S05.J105A.P3,"contact alias, cavity proof open",HOLD,B0887,harness / termination RFQ
+N16,AUX12,S05.J105A.P3,S05.J105B.P3,fused local tees,HOLD,B0888,harness / termination RFQ
+N16,AUX_R,S04.J105B.P4,S05.J105A.P4,"contact alias, cavity proof open",HOLD,B0889,harness / termination RFQ
+N16,AUX_R,S05.J105A.P4,S05.J105B.P4,separate AUX_R,HOLD,B0890,harness / termination RFQ
+N16,CANH,S04.J105B.S1,S05.J105A.S1,"contact alias, cavity proof open",HOLD,B0891,harness / termination RFQ
+N16,CANH,S05.J105A.S1,S05.J105B.S1,"continuous trunk, no shield return",HOLD,B0892,harness / termination RFQ
+N16,CANH,S05.J105A.S1,S05.Control.J7403.1,"CAN stub, 30 mm target",HOLD,B0893,harness / termination RFQ
+N16,CANL,S04.J105B.S2,S05.J105A.S2,"contact alias, cavity proof open",HOLD,B0894,harness / termination RFQ
+N16,CANL,S05.J105A.S2,S05.J105B.S2,"continuous trunk, no shield return",HOLD,B0895,harness / termination RFQ
+N16,CANL,S05.J105A.S2,S05.Control.J7402.1,"CAN stub, 30 mm target",HOLD,B0896,harness / termination RFQ
+N16,RUN_A_P,S04.J105B.S3,S05.J105A.S3,"contact alias, cavity proof open",HOLD,B0897,harness / termination RFQ
+N16,RUN_A_P,S05.J105A.S3,S05.J105B.S3,"continuous trunk, no shield return",HOLD,B0898,harness / termination RFQ
+N16,RUN_A_N,S04.J105B.S4,S05.J105A.S4,"contact alias, cavity proof open",HOLD,B0899,harness / termination RFQ
+N16,RUN_A_N,S05.J105A.S4,S05.J105B.S4,"continuous trunk, no shield return",HOLD,B0900,harness / termination RFQ
+N16,RUN_B_P,S04.J105B.S5,S05.J105A.S5,"contact alias, cavity proof open",HOLD,B0901,harness / termination RFQ
+N16,RUN_B_P,S05.J105A.S5,S05.J105B.S5,"continuous trunk, no shield return",HOLD,B0902,harness / termination RFQ
+N16,RUN_B_N,S04.J105B.S6,S05.J105A.S6,"contact alias, cavity proof open",HOLD,B0903,harness / termination RFQ
+N16,RUN_B_N,S05.J105A.S6,S05.J105B.S6,"continuous trunk, no shield return",HOLD,B0904,harness / termination RFQ
+N16,HEALTH_F_A,S04.J105B.S7,S05.J105A.S7,"contact alias, cavity proof open",HOLD,B0905,harness / termination RFQ
+N16,HEALTH_F_A,S05.J105A.S7,S05.J105B.S7,two independent series health contacts,HOLD,B0906,harness / termination RFQ
+N16,HEALTH_R,S04.J105B.S8,S05.J105A.S8,"contact alias, cavity proof open",HOLD,B0907,harness / termination RFQ
+N16,HEALTH_R,S05.J105A.S8,S05.J105B.S8,"continuous trunk, no shield return",HOLD,B0908,harness / termination RFQ
+N16,DOCK_F_A,S04.J105B.S9,S05.J105A.S9,"contact alias, cavity proof open",HOLD,B0909,harness / termination RFQ
+N16,DOCK_F_A,S05.J105A.S9,S05.J105B.S9,positive seat and latch contacts,HOLD,B0910,harness / termination RFQ
+N16,DOCK_R,S04.J105B.S10,S05.J105A.S10,"contact alias, cavity proof open",HOLD,B0911,harness / termination RFQ
+N16,DOCK_R,S05.J105A.S10,S05.J105B.S10,"continuous trunk, no shield return",HOLD,B0912,harness / termination RFQ
+N16,CLK5_ISO,S04.Control.J1802.1,S05.Control.J1801.1,isolated clock sidecar,HOLD,B0913,harness / termination RFQ
+N16,CLK_A,S04.Control.J1802.2,S05.Control.J1801.2,isolated clock sidecar,HOLD,B0914,harness / termination RFQ
+N16,CLK_B,S04.Control.J1802.3,S05.Control.J1801.3,isolated clock sidecar,HOLD,B0915,harness / termination RFQ
+N16,CLK_R_ISO,S04.Control.J1802.4,S05.Control.J1801.4,isolated clock sidecar,HOLD,B0916,harness / termination RFQ
+N16,SRC_SUM,S05.J105B.P1,S06.J105A.P1,"contact alias, cavity proof open",HOLD,B0917,harness / termination RFQ
+N16,SRC_SUM,S06.J105A.P1,S06.J105B.P1,protected branch tee,HOLD,B0918,harness / termination RFQ
+N16,BUS_RET,S05.J105B.P2,S06.J105A.P2,"contact alias, cavity proof open",HOLD,B0919,harness / termination RFQ
+N16,BUS_RET,S06.J105A.P2,S06.J105B.P2,K_R return tee,HOLD,B0920,harness / termination RFQ
+N16,AUX12,S05.J105B.P3,S06.J105A.P3,"contact alias, cavity proof open",HOLD,B0921,harness / termination RFQ
+N16,AUX12,S06.J105A.P3,S06.J105B.P3,fused local tees,HOLD,B0922,harness / termination RFQ
+N16,AUX_R,S05.J105B.P4,S06.J105A.P4,"contact alias, cavity proof open",HOLD,B0923,harness / termination RFQ
+N16,AUX_R,S06.J105A.P4,S06.J105B.P4,separate AUX_R,HOLD,B0924,harness / termination RFQ
+N16,CANH,S05.J105B.S1,S06.J105A.S1,"contact alias, cavity proof open",HOLD,B0925,harness / termination RFQ
+N16,CANH,S06.J105A.S1,S06.J105B.S1,"continuous trunk, no shield return",HOLD,B0926,harness / termination RFQ
+N16,CANH,S06.J105A.S1,S06.Control.J7403.1,"CAN stub, 30 mm target",HOLD,B0927,harness / termination RFQ
+N16,CANL,S05.J105B.S2,S06.J105A.S2,"contact alias, cavity proof open",HOLD,B0928,harness / termination RFQ
+N16,CANL,S06.J105A.S2,S06.J105B.S2,"continuous trunk, no shield return",HOLD,B0929,harness / termination RFQ
+N16,CANL,S06.J105A.S2,S06.Control.J7402.1,"CAN stub, 30 mm target",HOLD,B0930,harness / termination RFQ
+N16,RUN_A_P,S05.J105B.S3,S06.J105A.S3,"contact alias, cavity proof open",HOLD,B0931,harness / termination RFQ
+N16,RUN_A_P,S06.J105A.S3,S06.J105B.S3,"continuous trunk, no shield return",HOLD,B0932,harness / termination RFQ
+N16,RUN_A_N,S05.J105B.S4,S06.J105A.S4,"contact alias, cavity proof open",HOLD,B0933,harness / termination RFQ
+N16,RUN_A_N,S06.J105A.S4,S06.J105B.S4,"continuous trunk, no shield return",HOLD,B0934,harness / termination RFQ
+N16,RUN_B_P,S05.J105B.S5,S06.J105A.S5,"contact alias, cavity proof open",HOLD,B0935,harness / termination RFQ
+N16,RUN_B_P,S06.J105A.S5,S06.J105B.S5,"continuous trunk, no shield return",HOLD,B0936,harness / termination RFQ
+N16,RUN_B_N,S05.J105B.S6,S06.J105A.S6,"contact alias, cavity proof open",HOLD,B0937,harness / termination RFQ
+N16,RUN_B_N,S06.J105A.S6,S06.J105B.S6,"continuous trunk, no shield return",HOLD,B0938,harness / termination RFQ
+N16,HEALTH_F_A,S05.J105B.S7,S06.J105A.S7,"contact alias, cavity proof open",HOLD,B0939,harness / termination RFQ
+N16,HEALTH_F_A,S06.J105A.S7,S06.J105B.S7,two independent series health contacts,HOLD,B0940,harness / termination RFQ
+N16,HEALTH_R,S05.J105B.S8,S06.J105A.S8,"contact alias, cavity proof open",HOLD,B0941,harness / termination RFQ
+N16,HEALTH_R,S06.J105A.S8,S06.J105B.S8,"continuous trunk, no shield return",HOLD,B0942,harness / termination RFQ
+N16,DOCK_F_A,S05.J105B.S9,S06.J105A.S9,"contact alias, cavity proof open",HOLD,B0943,harness / termination RFQ
+N16,DOCK_F_A,S06.J105A.S9,S06.J105B.S9,positive seat and latch contacts,HOLD,B0944,harness / termination RFQ
+N16,DOCK_R,S05.J105B.S10,S06.J105A.S10,"contact alias, cavity proof open",HOLD,B0945,harness / termination RFQ
+N16,DOCK_R,S06.J105A.S10,S06.J105B.S10,"continuous trunk, no shield return",HOLD,B0946,harness / termination RFQ
+N16,CLK5_ISO,S05.Control.J1802.1,S06.Control.J1801.1,isolated clock sidecar,HOLD,B0947,harness / termination RFQ
+N16,CLK_A,S05.Control.J1802.2,S06.Control.J1801.2,isolated clock sidecar,HOLD,B0948,harness / termination RFQ
+N16,CLK_B,S05.Control.J1802.3,S06.Control.J1801.3,isolated clock sidecar,HOLD,B0949,harness / termination RFQ
+N16,CLK_R_ISO,S05.Control.J1802.4,S06.Control.J1801.4,isolated clock sidecar,HOLD,B0950,harness / termination RFQ
+N16,SRC_SUM,S06.J105B.P1,S07.J105A.P1,"contact alias, cavity proof open",HOLD,B0951,harness / termination RFQ
+N16,SRC_SUM,S07.J105A.P1,S07.J105B.P1,protected branch tee,HOLD,B0952,harness / termination RFQ
+N16,BUS_RET,S06.J105B.P2,S07.J105A.P2,"contact alias, cavity proof open",HOLD,B0953,harness / termination RFQ
+N16,BUS_RET,S07.J105A.P2,S07.J105B.P2,K_R return tee,HOLD,B0954,harness / termination RFQ
+N16,AUX12,S06.J105B.P3,S07.J105A.P3,"contact alias, cavity proof open",HOLD,B0955,harness / termination RFQ
+N16,AUX12,S07.J105A.P3,S07.J105B.P3,fused local tees,HOLD,B0956,harness / termination RFQ
+N16,AUX_R,S06.J105B.P4,S07.J105A.P4,"contact alias, cavity proof open",HOLD,B0957,harness / termination RFQ
+N16,AUX_R,S07.J105A.P4,S07.J105B.P4,separate AUX_R,HOLD,B0958,harness / termination RFQ
+N16,CANH,S06.J105B.S1,S07.J105A.S1,"contact alias, cavity proof open",HOLD,B0959,harness / termination RFQ
+N16,CANH,S07.J105A.S1,S07.J105B.S1,"continuous trunk, no shield return",HOLD,B0960,harness / termination RFQ
+N16,CANH,S07.J105A.S1,S07.Control.J7403.1,"CAN stub, 30 mm target",HOLD,B0961,harness / termination RFQ
+N16,CANL,S06.J105B.S2,S07.J105A.S2,"contact alias, cavity proof open",HOLD,B0962,harness / termination RFQ
+N16,CANL,S07.J105A.S2,S07.J105B.S2,"continuous trunk, no shield return",HOLD,B0963,harness / termination RFQ
+N16,CANL,S07.J105A.S2,S07.Control.J7402.1,"CAN stub, 30 mm target",HOLD,B0964,harness / termination RFQ
+N16,RUN_A_P,S06.J105B.S3,S07.J105A.S3,"contact alias, cavity proof open",HOLD,B0965,harness / termination RFQ
+N16,RUN_A_P,S07.J105A.S3,S07.J105B.S3,"continuous trunk, no shield return",HOLD,B0966,harness / termination RFQ
+N16,RUN_A_N,S06.J105B.S4,S07.J105A.S4,"contact alias, cavity proof open",HOLD,B0967,harness / termination RFQ
+N16,RUN_A_N,S07.J105A.S4,S07.J105B.S4,"continuous trunk, no shield return",HOLD,B0968,harness / termination RFQ
+N16,RUN_B_P,S06.J105B.S5,S07.J105A.S5,"contact alias, cavity proof open",HOLD,B0969,harness / termination RFQ
+N16,RUN_B_P,S07.J105A.S5,S07.J105B.S5,"continuous trunk, no shield return",HOLD,B0970,harness / termination RFQ
+N16,RUN_B_N,S06.J105B.S6,S07.J105A.S6,"contact alias, cavity proof open",HOLD,B0971,harness / termination RFQ
+N16,RUN_B_N,S07.J105A.S6,S07.J105B.S6,"continuous trunk, no shield return",HOLD,B0972,harness / termination RFQ
+N16,HEALTH_F_A,S06.J105B.S7,S07.J105A.S7,"contact alias, cavity proof open",HOLD,B0973,harness / termination RFQ
+N16,HEALTH_F_A,S07.J105A.S7,S07.J105B.S7,two independent series health contacts,HOLD,B0974,harness / termination RFQ
+N16,HEALTH_R,S06.J105B.S8,S07.J105A.S8,"contact alias, cavity proof open",HOLD,B0975,harness / termination RFQ
+N16,HEALTH_R,S07.J105A.S8,S07.J105B.S8,"continuous trunk, no shield return",HOLD,B0976,harness / termination RFQ
+N16,DOCK_F_A,S06.J105B.S9,S07.J105A.S9,"contact alias, cavity proof open",HOLD,B0977,harness / termination RFQ
+N16,DOCK_F_A,S07.J105A.S9,S07.J105B.S9,positive seat and latch contacts,HOLD,B0978,harness / termination RFQ
+N16,DOCK_R,S06.J105B.S10,S07.J105A.S10,"contact alias, cavity proof open",HOLD,B0979,harness / termination RFQ
+N16,DOCK_R,S07.J105A.S10,S07.J105B.S10,"continuous trunk, no shield return",HOLD,B0980,harness / termination RFQ
+N16,CLK5_ISO,S06.Control.J1802.1,S07.Control.J1801.1,isolated clock sidecar,HOLD,B0981,harness / termination RFQ
+N16,CLK_A,S06.Control.J1802.2,S07.Control.J1801.2,isolated clock sidecar,HOLD,B0982,harness / termination RFQ
+N16,CLK_B,S06.Control.J1802.3,S07.Control.J1801.3,isolated clock sidecar,HOLD,B0983,harness / termination RFQ
+N16,CLK_R_ISO,S06.Control.J1802.4,S07.Control.J1801.4,isolated clock sidecar,HOLD,B0984,harness / termination RFQ
+N16,SRC_SUM,S07.J105B.P1,S08.J105A.P1,"contact alias, cavity proof open",HOLD,B0985,harness / termination RFQ
+N16,SRC_SUM,S08.J105A.P1,S08.J105B.P1,protected branch tee,HOLD,B0986,harness / termination RFQ
+N16,BUS_RET,S07.J105B.P2,S08.J105A.P2,"contact alias, cavity proof open",HOLD,B0987,harness / termination RFQ
+N16,BUS_RET,S08.J105A.P2,S08.J105B.P2,K_R return tee,HOLD,B0988,harness / termination RFQ
+N16,AUX12,S07.J105B.P3,S08.J105A.P3,"contact alias, cavity proof open",HOLD,B0989,harness / termination RFQ
+N16,AUX12,S08.J105A.P3,S08.J105B.P3,fused local tees,HOLD,B0990,harness / termination RFQ
+N16,AUX_R,S07.J105B.P4,S08.J105A.P4,"contact alias, cavity proof open",HOLD,B0991,harness / termination RFQ
+N16,AUX_R,S08.J105A.P4,S08.J105B.P4,separate AUX_R,HOLD,B0992,harness / termination RFQ
+N16,CANH,S07.J105B.S1,S08.J105A.S1,"contact alias, cavity proof open",HOLD,B0993,harness / termination RFQ
+N16,CANH,S08.J105A.S1,S08.J105B.S1,"continuous trunk, no shield return",HOLD,B0994,harness / termination RFQ
+N16,CANH,S08.J105A.S1,S08.Control.J7403.1,"CAN stub, 30 mm target",HOLD,B0995,harness / termination RFQ
+N16,CANL,S07.J105B.S2,S08.J105A.S2,"contact alias, cavity proof open",HOLD,B0996,harness / termination RFQ
+N16,CANL,S08.J105A.S2,S08.J105B.S2,"continuous trunk, no shield return",HOLD,B0997,harness / termination RFQ
+N16,CANL,S08.J105A.S2,S08.Control.J7402.1,"CAN stub, 30 mm target",HOLD,B0998,harness / termination RFQ
+N16,RUN_A_P,S07.J105B.S3,S08.J105A.S3,"contact alias, cavity proof open",HOLD,B0999,harness / termination RFQ
+N16,RUN_A_P,S08.J105A.S3,S08.J105B.S3,"continuous trunk, no shield return",HOLD,B1000,harness / termination RFQ
+N16,RUN_A_N,S07.J105B.S4,S08.J105A.S4,"contact alias, cavity proof open",HOLD,B1001,harness / termination RFQ
+N16,RUN_A_N,S08.J105A.S4,S08.J105B.S4,"continuous trunk, no shield return",HOLD,B1002,harness / termination RFQ
+N16,RUN_B_P,S07.J105B.S5,S08.J105A.S5,"contact alias, cavity proof open",HOLD,B1003,harness / termination RFQ
+N16,RUN_B_P,S08.J105A.S5,S08.J105B.S5,"continuous trunk, no shield return",HOLD,B1004,harness / termination RFQ
+N16,RUN_B_N,S07.J105B.S6,S08.J105A.S6,"contact alias, cavity proof open",HOLD,B1005,harness / termination RFQ
+N16,RUN_B_N,S08.J105A.S6,S08.J105B.S6,"continuous trunk, no shield return",HOLD,B1006,harness / termination RFQ
+N16,HEALTH_F_A,S07.J105B.S7,S08.J105A.S7,"contact alias, cavity proof open",HOLD,B1007,harness / termination RFQ
+N16,HEALTH_F_A,S08.J105A.S7,S08.J105B.S7,two independent series health contacts,HOLD,B1008,harness / termination RFQ
+N16,HEALTH_R,S07.J105B.S8,S08.J105A.S8,"contact alias, cavity proof open",HOLD,B1009,harness / termination RFQ
+N16,HEALTH_R,S08.J105A.S8,S08.J105B.S8,"continuous trunk, no shield return",HOLD,B1010,harness / termination RFQ
+N16,DOCK_F_A,S07.J105B.S9,S08.J105A.S9,"contact alias, cavity proof open",HOLD,B1011,harness / termination RFQ
+N16,DOCK_F_A,S08.J105A.S9,S08.J105B.S9,positive seat and latch contacts,HOLD,B1012,harness / termination RFQ
+N16,DOCK_R,S07.J105B.S10,S08.J105A.S10,"contact alias, cavity proof open",HOLD,B1013,harness / termination RFQ
+N16,DOCK_R,S08.J105A.S10,S08.J105B.S10,"continuous trunk, no shield return",HOLD,B1014,harness / termination RFQ
+N16,CLK5_ISO,S07.Control.J1802.1,S08.Control.J1801.1,isolated clock sidecar,HOLD,B1015,harness / termination RFQ
+N16,CLK_A,S07.Control.J1802.2,S08.Control.J1801.2,isolated clock sidecar,HOLD,B1016,harness / termination RFQ
+N16,CLK_B,S07.Control.J1802.3,S08.Control.J1801.3,isolated clock sidecar,HOLD,B1017,harness / termination RFQ
+N16,CLK_R_ISO,S07.Control.J1802.4,S08.Control.J1801.4,isolated clock sidecar,HOLD,B1018,harness / termination RFQ
+N16,SRC_SUM,S08.J105B.P1,S09.J105A.P1,"contact alias, cavity proof open",HOLD,B1019,harness / termination RFQ
+N16,SRC_SUM,S09.J105A.P1,S09.J105B.P1,protected branch tee,HOLD,B1020,harness / termination RFQ
+N16,BUS_RET,S08.J105B.P2,S09.J105A.P2,"contact alias, cavity proof open",HOLD,B1021,harness / termination RFQ
+N16,BUS_RET,S09.J105A.P2,S09.J105B.P2,K_R return tee,HOLD,B1022,harness / termination RFQ
+N16,AUX12,S08.J105B.P3,S09.J105A.P3,"contact alias, cavity proof open",HOLD,B1023,harness / termination RFQ
+N16,AUX12,S09.J105A.P3,S09.J105B.P3,fused local tees,HOLD,B1024,harness / termination RFQ
+N16,AUX_R,S08.J105B.P4,S09.J105A.P4,"contact alias, cavity proof open",HOLD,B1025,harness / termination RFQ
+N16,AUX_R,S09.J105A.P4,S09.J105B.P4,separate AUX_R,HOLD,B1026,harness / termination RFQ
+N16,CANH,S08.J105B.S1,S09.J105A.S1,"contact alias, cavity proof open",HOLD,B1027,harness / termination RFQ
+N16,CANH,S09.J105A.S1,S09.J105B.S1,"continuous trunk, no shield return",HOLD,B1028,harness / termination RFQ
+N16,CANH,S09.J105A.S1,S09.Control.J7403.1,"CAN stub, 30 mm target",HOLD,B1029,harness / termination RFQ
+N16,CANL,S08.J105B.S2,S09.J105A.S2,"contact alias, cavity proof open",HOLD,B1030,harness / termination RFQ
+N16,CANL,S09.J105A.S2,S09.J105B.S2,"continuous trunk, no shield return",HOLD,B1031,harness / termination RFQ
+N16,CANL,S09.J105A.S2,S09.Control.J7402.1,"CAN stub, 30 mm target",HOLD,B1032,harness / termination RFQ
+N16,RUN_A_P,S08.J105B.S3,S09.J105A.S3,"contact alias, cavity proof open",HOLD,B1033,harness / termination RFQ
+N16,RUN_A_P,S09.J105A.S3,S09.J105B.S3,"continuous trunk, no shield return",HOLD,B1034,harness / termination RFQ
+N16,RUN_A_N,S08.J105B.S4,S09.J105A.S4,"contact alias, cavity proof open",HOLD,B1035,harness / termination RFQ
+N16,RUN_A_N,S09.J105A.S4,S09.J105B.S4,"continuous trunk, no shield return",HOLD,B1036,harness / termination RFQ
+N16,RUN_B_P,S08.J105B.S5,S09.J105A.S5,"contact alias, cavity proof open",HOLD,B1037,harness / termination RFQ
+N16,RUN_B_P,S09.J105A.S5,S09.J105B.S5,"continuous trunk, no shield return",HOLD,B1038,harness / termination RFQ
+N16,RUN_B_N,S08.J105B.S6,S09.J105A.S6,"contact alias, cavity proof open",HOLD,B1039,harness / termination RFQ
+N16,RUN_B_N,S09.J105A.S6,S09.J105B.S6,"continuous trunk, no shield return",HOLD,B1040,harness / termination RFQ
+N16,HEALTH_F_A,S08.J105B.S7,S09.J105A.S7,"contact alias, cavity proof open",HOLD,B1041,harness / termination RFQ
+N16,HEALTH_F_A,S09.J105A.S7,S09.J105B.S7,two independent series health contacts,HOLD,B1042,harness / termination RFQ
+N16,HEALTH_R,S08.J105B.S8,S09.J105A.S8,"contact alias, cavity proof open",HOLD,B1043,harness / termination RFQ
+N16,HEALTH_R,S09.J105A.S8,S09.J105B.S8,"continuous trunk, no shield return",HOLD,B1044,harness / termination RFQ
+N16,DOCK_F_A,S08.J105B.S9,S09.J105A.S9,"contact alias, cavity proof open",HOLD,B1045,harness / termination RFQ
+N16,DOCK_F_A,S09.J105A.S9,S09.J105B.S9,positive seat and latch contacts,HOLD,B1046,harness / termination RFQ
+N16,DOCK_R,S08.J105B.S10,S09.J105A.S10,"contact alias, cavity proof open",HOLD,B1047,harness / termination RFQ
+N16,DOCK_R,S09.J105A.S10,S09.J105B.S10,"continuous trunk, no shield return",HOLD,B1048,harness / termination RFQ
+N16,CLK5_ISO,S08.Control.J1802.1,S09.Control.J1801.1,isolated clock sidecar,HOLD,B1049,harness / termination RFQ
+N16,CLK_A,S08.Control.J1802.2,S09.Control.J1801.2,isolated clock sidecar,HOLD,B1050,harness / termination RFQ
+N16,CLK_B,S08.Control.J1802.3,S09.Control.J1801.3,isolated clock sidecar,HOLD,B1051,harness / termination RFQ
+N16,CLK_R_ISO,S08.Control.J1802.4,S09.Control.J1801.4,isolated clock sidecar,HOLD,B1052,harness / termination RFQ
+N16,SRC_SUM,S09.J105B.P1,S10.J105A.P1,"contact alias, cavity proof open",HOLD,B1053,harness / termination RFQ
+N16,SRC_SUM,S10.J105A.P1,S10.J105B.P1,protected branch tee,HOLD,B1054,harness / termination RFQ
+N16,BUS_RET,S09.J105B.P2,S10.J105A.P2,"contact alias, cavity proof open",HOLD,B1055,harness / termination RFQ
+N16,BUS_RET,S10.J105A.P2,S10.J105B.P2,K_R return tee,HOLD,B1056,harness / termination RFQ
+N16,AUX12,S09.J105B.P3,S10.J105A.P3,"contact alias, cavity proof open",HOLD,B1057,harness / termination RFQ
+N16,AUX12,S10.J105A.P3,S10.J105B.P3,fused local tees,HOLD,B1058,harness / termination RFQ
+N16,AUX_R,S09.J105B.P4,S10.J105A.P4,"contact alias, cavity proof open",HOLD,B1059,harness / termination RFQ
+N16,AUX_R,S10.J105A.P4,S10.J105B.P4,separate AUX_R,HOLD,B1060,harness / termination RFQ
+N16,CANH,S09.J105B.S1,S10.J105A.S1,"contact alias, cavity proof open",HOLD,B1061,harness / termination RFQ
+N16,CANH,S10.J105A.S1,S10.J105B.S1,"continuous trunk, no shield return",HOLD,B1062,harness / termination RFQ
+N16,CANH,S10.J105A.S1,S10.Control.J7403.1,"CAN stub, 30 mm target",HOLD,B1063,harness / termination RFQ
+N16,CANL,S09.J105B.S2,S10.J105A.S2,"contact alias, cavity proof open",HOLD,B1064,harness / termination RFQ
+N16,CANL,S10.J105A.S2,S10.J105B.S2,"continuous trunk, no shield return",HOLD,B1065,harness / termination RFQ
+N16,CANL,S10.J105A.S2,S10.Control.J7402.1,"CAN stub, 30 mm target",HOLD,B1066,harness / termination RFQ
+N16,RUN_A_P,S09.J105B.S3,S10.J105A.S3,"contact alias, cavity proof open",HOLD,B1067,harness / termination RFQ
+N16,RUN_A_P,S10.J105A.S3,S10.J105B.S3,"continuous trunk, no shield return",HOLD,B1068,harness / termination RFQ
+N16,RUN_A_N,S09.J105B.S4,S10.J105A.S4,"contact alias, cavity proof open",HOLD,B1069,harness / termination RFQ
+N16,RUN_A_N,S10.J105A.S4,S10.J105B.S4,"continuous trunk, no shield return",HOLD,B1070,harness / termination RFQ
+N16,RUN_B_P,S09.J105B.S5,S10.J105A.S5,"contact alias, cavity proof open",HOLD,B1071,harness / termination RFQ
+N16,RUN_B_P,S10.J105A.S5,S10.J105B.S5,"continuous trunk, no shield return",HOLD,B1072,harness / termination RFQ
+N16,RUN_B_N,S09.J105B.S6,S10.J105A.S6,"contact alias, cavity proof open",HOLD,B1073,harness / termination RFQ
+N16,RUN_B_N,S10.J105A.S6,S10.J105B.S6,"continuous trunk, no shield return",HOLD,B1074,harness / termination RFQ
+N16,HEALTH_F_A,S09.J105B.S7,S10.J105A.S7,"contact alias, cavity proof open",HOLD,B1075,harness / termination RFQ
+N16,HEALTH_F_A,S10.J105A.S7,S10.J105B.S7,two independent series health contacts,HOLD,B1076,harness / termination RFQ
+N16,HEALTH_R,S09.J105B.S8,S10.J105A.S8,"contact alias, cavity proof open",HOLD,B1077,harness / termination RFQ
+N16,HEALTH_R,S10.J105A.S8,S10.J105B.S8,"continuous trunk, no shield return",HOLD,B1078,harness / termination RFQ
+N16,DOCK_F_A,S09.J105B.S9,S10.J105A.S9,"contact alias, cavity proof open",HOLD,B1079,harness / termination RFQ
+N16,DOCK_F_A,S10.J105A.S9,S10.J105B.S9,positive seat and latch contacts,HOLD,B1080,harness / termination RFQ
+N16,DOCK_R,S09.J105B.S10,S10.J105A.S10,"contact alias, cavity proof open",HOLD,B1081,harness / termination RFQ
+N16,DOCK_R,S10.J105A.S10,S10.J105B.S10,"continuous trunk, no shield return",HOLD,B1082,harness / termination RFQ
+N16,CLK5_ISO,S09.Control.J1802.1,S10.Control.J1801.1,isolated clock sidecar,HOLD,B1083,harness / termination RFQ
+N16,CLK_A,S09.Control.J1802.2,S10.Control.J1801.2,isolated clock sidecar,HOLD,B1084,harness / termination RFQ
+N16,CLK_B,S09.Control.J1802.3,S10.Control.J1801.3,isolated clock sidecar,HOLD,B1085,harness / termination RFQ
+N16,CLK_R_ISO,S09.Control.J1802.4,S10.Control.J1801.4,isolated clock sidecar,HOLD,B1086,harness / termination RFQ
+N16,SRC_SUM,S10.J105B.P1,S11.J105A.P1,"contact alias, cavity proof open",HOLD,B1087,harness / termination RFQ
+N16,SRC_SUM,S11.J105A.P1,S11.J105B.P1,protected branch tee,HOLD,B1088,harness / termination RFQ
+N16,BUS_RET,S10.J105B.P2,S11.J105A.P2,"contact alias, cavity proof open",HOLD,B1089,harness / termination RFQ
+N16,BUS_RET,S11.J105A.P2,S11.J105B.P2,K_R return tee,HOLD,B1090,harness / termination RFQ
+N16,AUX12,S10.J105B.P3,S11.J105A.P3,"contact alias, cavity proof open",HOLD,B1091,harness / termination RFQ
+N16,AUX12,S11.J105A.P3,S11.J105B.P3,fused local tees,HOLD,B1092,harness / termination RFQ
+N16,AUX_R,S10.J105B.P4,S11.J105A.P4,"contact alias, cavity proof open",HOLD,B1093,harness / termination RFQ
+N16,AUX_R,S11.J105A.P4,S11.J105B.P4,separate AUX_R,HOLD,B1094,harness / termination RFQ
+N16,CANH,S10.J105B.S1,S11.J105A.S1,"contact alias, cavity proof open",HOLD,B1095,harness / termination RFQ
+N16,CANH,S11.J105A.S1,S11.J105B.S1,"continuous trunk, no shield return",HOLD,B1096,harness / termination RFQ
+N16,CANH,S11.J105A.S1,S11.Control.J7403.1,"CAN stub, 30 mm target",HOLD,B1097,harness / termination RFQ
+N16,CANL,S10.J105B.S2,S11.J105A.S2,"contact alias, cavity proof open",HOLD,B1098,harness / termination RFQ
+N16,CANL,S11.J105A.S2,S11.J105B.S2,"continuous trunk, no shield return",HOLD,B1099,harness / termination RFQ
+N16,CANL,S11.J105A.S2,S11.Control.J7402.1,"CAN stub, 30 mm target",HOLD,B1100,harness / termination RFQ
+N16,RUN_A_P,S10.J105B.S3,S11.J105A.S3,"contact alias, cavity proof open",HOLD,B1101,harness / termination RFQ
+N16,RUN_A_P,S11.J105A.S3,S11.J105B.S3,"continuous trunk, no shield return",HOLD,B1102,harness / termination RFQ
+N16,RUN_A_N,S10.J105B.S4,S11.J105A.S4,"contact alias, cavity proof open",HOLD,B1103,harness / termination RFQ
+N16,RUN_A_N,S11.J105A.S4,S11.J105B.S4,"continuous trunk, no shield return",HOLD,B1104,harness / termination RFQ
+N16,RUN_B_P,S10.J105B.S5,S11.J105A.S5,"contact alias, cavity proof open",HOLD,B1105,harness / termination RFQ
+N16,RUN_B_P,S11.J105A.S5,S11.J105B.S5,"continuous trunk, no shield return",HOLD,B1106,harness / termination RFQ
+N16,RUN_B_N,S10.J105B.S6,S11.J105A.S6,"contact alias, cavity proof open",HOLD,B1107,harness / termination RFQ
+N16,RUN_B_N,S11.J105A.S6,S11.J105B.S6,"continuous trunk, no shield return",HOLD,B1108,harness / termination RFQ
+N16,HEALTH_F_A,S10.J105B.S7,S11.J105A.S7,"contact alias, cavity proof open",HOLD,B1109,harness / termination RFQ
+N16,HEALTH_F_A,S11.J105A.S7,S11.J105B.S7,two independent series health contacts,HOLD,B1110,harness / termination RFQ
+N16,HEALTH_R,S10.J105B.S8,S11.J105A.S8,"contact alias, cavity proof open",HOLD,B1111,harness / termination RFQ
+N16,HEALTH_R,S11.J105A.S8,S11.J105B.S8,"continuous trunk, no shield return",HOLD,B1112,harness / termination RFQ
+N16,DOCK_F_A,S10.J105B.S9,S11.J105A.S9,"contact alias, cavity proof open",HOLD,B1113,harness / termination RFQ
+N16,DOCK_F_A,S11.J105A.S9,S11.J105B.S9,positive seat and latch contacts,HOLD,B1114,harness / termination RFQ
+N16,DOCK_R,S10.J105B.S10,S11.J105A.S10,"contact alias, cavity proof open",HOLD,B1115,harness / termination RFQ
+N16,DOCK_R,S11.J105A.S10,S11.J105B.S10,"continuous trunk, no shield return",HOLD,B1116,harness / termination RFQ
+N16,CLK5_ISO,S10.Control.J1802.1,S11.Control.J1801.1,isolated clock sidecar,HOLD,B1117,harness / termination RFQ
+N16,CLK_A,S10.Control.J1802.2,S11.Control.J1801.2,isolated clock sidecar,HOLD,B1118,harness / termination RFQ
+N16,CLK_B,S10.Control.J1802.3,S11.Control.J1801.3,isolated clock sidecar,HOLD,B1119,harness / termination RFQ
+N16,CLK_R_ISO,S10.Control.J1802.4,S11.Control.J1801.4,isolated clock sidecar,HOLD,B1120,harness / termination RFQ
+N16,SRC_SUM,S11.J105B.P1,S12.J105A.P1,"contact alias, cavity proof open",HOLD,B1121,harness / termination RFQ
+N16,SRC_SUM,S12.J105A.P1,S12.J105B.P1,protected branch tee,HOLD,B1122,harness / termination RFQ
+N16,BUS_RET,S11.J105B.P2,S12.J105A.P2,"contact alias, cavity proof open",HOLD,B1123,harness / termination RFQ
+N16,BUS_RET,S12.J105A.P2,S12.J105B.P2,K_R return tee,HOLD,B1124,harness / termination RFQ
+N16,AUX12,S11.J105B.P3,S12.J105A.P3,"contact alias, cavity proof open",HOLD,B1125,harness / termination RFQ
+N16,AUX12,S12.J105A.P3,S12.J105B.P3,fused local tees,HOLD,B1126,harness / termination RFQ
+N16,AUX_R,S11.J105B.P4,S12.J105A.P4,"contact alias, cavity proof open",HOLD,B1127,harness / termination RFQ
+N16,AUX_R,S12.J105A.P4,S12.J105B.P4,separate AUX_R,HOLD,B1128,harness / termination RFQ
+N16,CANH,S11.J105B.S1,S12.J105A.S1,"contact alias, cavity proof open",HOLD,B1129,harness / termination RFQ
+N16,CANH,S12.J105A.S1,S12.J105B.S1,"continuous trunk, no shield return",HOLD,B1130,harness / termination RFQ
+N16,CANH,S12.J105A.S1,S12.Control.J7403.1,"CAN stub, 30 mm target",HOLD,B1131,harness / termination RFQ
+N16,CANL,S11.J105B.S2,S12.J105A.S2,"contact alias, cavity proof open",HOLD,B1132,harness / termination RFQ
+N16,CANL,S12.J105A.S2,S12.J105B.S2,"continuous trunk, no shield return",HOLD,B1133,harness / termination RFQ
+N16,CANL,S12.J105A.S2,S12.Control.J7402.1,"CAN stub, 30 mm target",HOLD,B1134,harness / termination RFQ
+N16,RUN_A_P,S11.J105B.S3,S12.J105A.S3,"contact alias, cavity proof open",HOLD,B1135,harness / termination RFQ
+N16,RUN_A_P,S12.J105A.S3,S12.J105B.S3,"continuous trunk, no shield return",HOLD,B1136,harness / termination RFQ
+N16,RUN_A_N,S11.J105B.S4,S12.J105A.S4,"contact alias, cavity proof open",HOLD,B1137,harness / termination RFQ
+N16,RUN_A_N,S12.J105A.S4,S12.J105B.S4,"continuous trunk, no shield return",HOLD,B1138,harness / termination RFQ
+N16,RUN_B_P,S11.J105B.S5,S12.J105A.S5,"contact alias, cavity proof open",HOLD,B1139,harness / termination RFQ
+N16,RUN_B_P,S12.J105A.S5,S12.J105B.S5,"continuous trunk, no shield return",HOLD,B1140,harness / termination RFQ
+N16,RUN_B_N,S11.J105B.S6,S12.J105A.S6,"contact alias, cavity proof open",HOLD,B1141,harness / termination RFQ
+N16,RUN_B_N,S12.J105A.S6,S12.J105B.S6,"continuous trunk, no shield return",HOLD,B1142,harness / termination RFQ
+N16,HEALTH_F_A,S11.J105B.S7,S12.J105A.S7,"contact alias, cavity proof open",HOLD,B1143,harness / termination RFQ
+N16,HEALTH_F_A,S12.J105A.S7,S12.J105B.S7,two independent series health contacts,HOLD,B1144,harness / termination RFQ
+N16,HEALTH_R,S11.J105B.S8,S12.J105A.S8,"contact alias, cavity proof open",HOLD,B1145,harness / termination RFQ
+N16,HEALTH_R,S12.J105A.S8,S12.J105B.S8,"continuous trunk, no shield return",HOLD,B1146,harness / termination RFQ
+N16,DOCK_F_A,S11.J105B.S9,S12.J105A.S9,"contact alias, cavity proof open",HOLD,B1147,harness / termination RFQ
+N16,DOCK_F_A,S12.J105A.S9,S12.J105B.S9,positive seat and latch contacts,HOLD,B1148,harness / termination RFQ
+N16,DOCK_R,S11.J105B.S10,S12.J105A.S10,"contact alias, cavity proof open",HOLD,B1149,harness / termination RFQ
+N16,DOCK_R,S12.J105A.S10,S12.J105B.S10,"continuous trunk, no shield return",HOLD,B1150,harness / termination RFQ
+N16,CLK5_ISO,S11.Control.J1802.1,S12.Control.J1801.1,isolated clock sidecar,HOLD,B1151,harness / termination RFQ
+N16,CLK_A,S11.Control.J1802.2,S12.Control.J1801.2,isolated clock sidecar,HOLD,B1152,harness / termination RFQ
+N16,CLK_B,S11.Control.J1802.3,S12.Control.J1801.3,isolated clock sidecar,HOLD,B1153,harness / termination RFQ
+N16,CLK_R_ISO,S11.Control.J1802.4,S12.Control.J1801.4,isolated clock sidecar,HOLD,B1154,harness / termination RFQ
+N16,SRC_SUM,S12.J105B.P1,S13.J105A.P1,"contact alias, cavity proof open",HOLD,B1155,harness / termination RFQ
+N16,SRC_SUM,S13.J105A.P1,S13.J105B.P1,protected branch tee,HOLD,B1156,harness / termination RFQ
+N16,BUS_RET,S12.J105B.P2,S13.J105A.P2,"contact alias, cavity proof open",HOLD,B1157,harness / termination RFQ
+N16,BUS_RET,S13.J105A.P2,S13.J105B.P2,K_R return tee,HOLD,B1158,harness / termination RFQ
+N16,AUX12,S12.J105B.P3,S13.J105A.P3,"contact alias, cavity proof open",HOLD,B1159,harness / termination RFQ
+N16,AUX12,S13.J105A.P3,S13.J105B.P3,fused local tees,HOLD,B1160,harness / termination RFQ
+N16,AUX_R,S12.J105B.P4,S13.J105A.P4,"contact alias, cavity proof open",HOLD,B1161,harness / termination RFQ
+N16,AUX_R,S13.J105A.P4,S13.J105B.P4,separate AUX_R,HOLD,B1162,harness / termination RFQ
+N16,CANH,S12.J105B.S1,S13.J105A.S1,"contact alias, cavity proof open",HOLD,B1163,harness / termination RFQ
+N16,CANH,S13.J105A.S1,S13.J105B.S1,"continuous trunk, no shield return",HOLD,B1164,harness / termination RFQ
+N16,CANH,S13.J105A.S1,S13.Control.J7403.1,"CAN stub, 30 mm target",HOLD,B1165,harness / termination RFQ
+N16,CANL,S12.J105B.S2,S13.J105A.S2,"contact alias, cavity proof open",HOLD,B1166,harness / termination RFQ
+N16,CANL,S13.J105A.S2,S13.J105B.S2,"continuous trunk, no shield return",HOLD,B1167,harness / termination RFQ
+N16,CANL,S13.J105A.S2,S13.Control.J7402.1,"CAN stub, 30 mm target",HOLD,B1168,harness / termination RFQ
+N16,RUN_A_P,S12.J105B.S3,S13.J105A.S3,"contact alias, cavity proof open",HOLD,B1169,harness / termination RFQ
+N16,RUN_A_P,S13.J105A.S3,S13.J105B.S3,"continuous trunk, no shield return",HOLD,B1170,harness / termination RFQ
+N16,RUN_A_N,S12.J105B.S4,S13.J105A.S4,"contact alias, cavity proof open",HOLD,B1171,harness / termination RFQ
+N16,RUN_A_N,S13.J105A.S4,S13.J105B.S4,"continuous trunk, no shield return",HOLD,B1172,harness / termination RFQ
+N16,RUN_B_P,S12.J105B.S5,S13.J105A.S5,"contact alias, cavity proof open",HOLD,B1173,harness / termination RFQ
+N16,RUN_B_P,S13.J105A.S5,S13.J105B.S5,"continuous trunk, no shield return",HOLD,B1174,harness / termination RFQ
+N16,RUN_B_N,S12.J105B.S6,S13.J105A.S6,"contact alias, cavity proof open",HOLD,B1175,harness / termination RFQ
+N16,RUN_B_N,S13.J105A.S6,S13.J105B.S6,"continuous trunk, no shield return",HOLD,B1176,harness / termination RFQ
+N16,HEALTH_F_A,S12.J105B.S7,S13.J105A.S7,"contact alias, cavity proof open",HOLD,B1177,harness / termination RFQ
+N16,HEALTH_F_A,S13.J105A.S7,S13.J105B.S7,two independent series health contacts,HOLD,B1178,harness / termination RFQ
+N16,HEALTH_R,S12.J105B.S8,S13.J105A.S8,"contact alias, cavity proof open",HOLD,B1179,harness / termination RFQ
+N16,HEALTH_R,S13.J105A.S8,S13.J105B.S8,"continuous trunk, no shield return",HOLD,B1180,harness / termination RFQ
+N16,DOCK_F_A,S12.J105B.S9,S13.J105A.S9,"contact alias, cavity proof open",HOLD,B1181,harness / termination RFQ
+N16,DOCK_F_A,S13.J105A.S9,S13.J105B.S9,positive seat and latch contacts,HOLD,B1182,harness / termination RFQ
+N16,DOCK_R,S12.J105B.S10,S13.J105A.S10,"contact alias, cavity proof open",HOLD,B1183,harness / termination RFQ
+N16,DOCK_R,S13.J105A.S10,S13.J105B.S10,"continuous trunk, no shield return",HOLD,B1184,harness / termination RFQ
+N16,CLK5_ISO,S12.Control.J1802.1,S13.Control.J1801.1,isolated clock sidecar,HOLD,B1185,harness / termination RFQ
+N16,CLK_A,S12.Control.J1802.2,S13.Control.J1801.2,isolated clock sidecar,HOLD,B1186,harness / termination RFQ
+N16,CLK_B,S12.Control.J1802.3,S13.Control.J1801.3,isolated clock sidecar,HOLD,B1187,harness / termination RFQ
+N16,CLK_R_ISO,S12.Control.J1802.4,S13.Control.J1801.4,isolated clock sidecar,HOLD,B1188,harness / termination RFQ
+N16,SRC_SUM,S13.J105B.P1,S14.J105A.P1,"contact alias, cavity proof open",HOLD,B1189,harness / termination RFQ
+N16,SRC_SUM,S14.J105A.P1,S14.J105B.P1,protected branch tee,HOLD,B1190,harness / termination RFQ
+N16,BUS_RET,S13.J105B.P2,S14.J105A.P2,"contact alias, cavity proof open",HOLD,B1191,harness / termination RFQ
+N16,BUS_RET,S14.J105A.P2,S14.J105B.P2,K_R return tee,HOLD,B1192,harness / termination RFQ
+N16,AUX12,S13.J105B.P3,S14.J105A.P3,"contact alias, cavity proof open",HOLD,B1193,harness / termination RFQ
+N16,AUX12,S14.J105A.P3,S14.J105B.P3,fused local tees,HOLD,B1194,harness / termination RFQ
+N16,AUX_R,S13.J105B.P4,S14.J105A.P4,"contact alias, cavity proof open",HOLD,B1195,harness / termination RFQ
+N16,AUX_R,S14.J105A.P4,S14.J105B.P4,separate AUX_R,HOLD,B1196,harness / termination RFQ
+N16,CANH,S13.J105B.S1,S14.J105A.S1,"contact alias, cavity proof open",HOLD,B1197,harness / termination RFQ
+N16,CANH,S14.J105A.S1,S14.J105B.S1,"continuous trunk, no shield return",HOLD,B1198,harness / termination RFQ
+N16,CANH,S14.J105A.S1,S14.Control.J7403.1,"CAN stub, 30 mm target",HOLD,B1199,harness / termination RFQ
+N16,CANL,S13.J105B.S2,S14.J105A.S2,"contact alias, cavity proof open",HOLD,B1200,harness / termination RFQ
+N16,CANL,S14.J105A.S2,S14.J105B.S2,"continuous trunk, no shield return",HOLD,B1201,harness / termination RFQ
+N16,CANL,S14.J105A.S2,S14.Control.J7402.1,"CAN stub, 30 mm target",HOLD,B1202,harness / termination RFQ
+N16,RUN_A_P,S13.J105B.S3,S14.J105A.S3,"contact alias, cavity proof open",HOLD,B1203,harness / termination RFQ
+N16,RUN_A_P,S14.J105A.S3,S14.J105B.S3,"continuous trunk, no shield return",HOLD,B1204,harness / termination RFQ
+N16,RUN_A_N,S13.J105B.S4,S14.J105A.S4,"contact alias, cavity proof open",HOLD,B1205,harness / termination RFQ
+N16,RUN_A_N,S14.J105A.S4,S14.J105B.S4,"continuous trunk, no shield return",HOLD,B1206,harness / termination RFQ
+N16,RUN_B_P,S13.J105B.S5,S14.J105A.S5,"contact alias, cavity proof open",HOLD,B1207,harness / termination RFQ
+N16,RUN_B_P,S14.J105A.S5,S14.J105B.S5,"continuous trunk, no shield return",HOLD,B1208,harness / termination RFQ
+N16,RUN_B_N,S13.J105B.S6,S14.J105A.S6,"contact alias, cavity proof open",HOLD,B1209,harness / termination RFQ
+N16,RUN_B_N,S14.J105A.S6,S14.J105B.S6,"continuous trunk, no shield return",HOLD,B1210,harness / termination RFQ
+N16,HEALTH_F_A,S13.J105B.S7,S14.J105A.S7,"contact alias, cavity proof open",HOLD,B1211,harness / termination RFQ
+N16,HEALTH_F_A,S14.J105A.S7,S14.J105B.S7,two independent series health contacts,HOLD,B1212,harness / termination RFQ
+N16,HEALTH_R,S13.J105B.S8,S14.J105A.S8,"contact alias, cavity proof open",HOLD,B1213,harness / termination RFQ
+N16,HEALTH_R,S14.J105A.S8,S14.J105B.S8,"continuous trunk, no shield return",HOLD,B1214,harness / termination RFQ
+N16,DOCK_F_A,S13.J105B.S9,S14.J105A.S9,"contact alias, cavity proof open",HOLD,B1215,harness / termination RFQ
+N16,DOCK_F_A,S14.J105A.S9,S14.J105B.S9,positive seat and latch contacts,HOLD,B1216,harness / termination RFQ
+N16,DOCK_R,S13.J105B.S10,S14.J105A.S10,"contact alias, cavity proof open",HOLD,B1217,harness / termination RFQ
+N16,DOCK_R,S14.J105A.S10,S14.J105B.S10,"continuous trunk, no shield return",HOLD,B1218,harness / termination RFQ
+N16,CLK5_ISO,S13.Control.J1802.1,S14.Control.J1801.1,isolated clock sidecar,HOLD,B1219,harness / termination RFQ
+N16,CLK_A,S13.Control.J1802.2,S14.Control.J1801.2,isolated clock sidecar,HOLD,B1220,harness / termination RFQ
+N16,CLK_B,S13.Control.J1802.3,S14.Control.J1801.3,isolated clock sidecar,HOLD,B1221,harness / termination RFQ
+N16,CLK_R_ISO,S13.Control.J1802.4,S14.Control.J1801.4,isolated clock sidecar,HOLD,B1222,harness / termination RFQ
+N16,SRC_SUM,S14.J105B.P1,S15.J105A.P1,"contact alias, cavity proof open",HOLD,B1223,harness / termination RFQ
+N16,SRC_SUM,S15.J105A.P1,S15.J105B.P1,protected branch tee,HOLD,B1224,harness / termination RFQ
+N16,BUS_RET,S14.J105B.P2,S15.J105A.P2,"contact alias, cavity proof open",HOLD,B1225,harness / termination RFQ
+N16,BUS_RET,S15.J105A.P2,S15.J105B.P2,K_R return tee,HOLD,B1226,harness / termination RFQ
+N16,AUX12,S14.J105B.P3,S15.J105A.P3,"contact alias, cavity proof open",HOLD,B1227,harness / termination RFQ
+N16,AUX12,S15.J105A.P3,S15.J105B.P3,fused local tees,HOLD,B1228,harness / termination RFQ
+N16,AUX_R,S14.J105B.P4,S15.J105A.P4,"contact alias, cavity proof open",HOLD,B1229,harness / termination RFQ
+N16,AUX_R,S15.J105A.P4,S15.J105B.P4,separate AUX_R,HOLD,B1230,harness / termination RFQ
+N16,CANH,S14.J105B.S1,S15.J105A.S1,"contact alias, cavity proof open",HOLD,B1231,harness / termination RFQ
+N16,CANH,S15.J105A.S1,S15.J105B.S1,"continuous trunk, no shield return",HOLD,B1232,harness / termination RFQ
+N16,CANH,S15.J105A.S1,S15.Control.J7403.1,"CAN stub, 30 mm target",HOLD,B1233,harness / termination RFQ
+N16,CANL,S14.J105B.S2,S15.J105A.S2,"contact alias, cavity proof open",HOLD,B1234,harness / termination RFQ
+N16,CANL,S15.J105A.S2,S15.J105B.S2,"continuous trunk, no shield return",HOLD,B1235,harness / termination RFQ
+N16,CANL,S15.J105A.S2,S15.Control.J7402.1,"CAN stub, 30 mm target",HOLD,B1236,harness / termination RFQ
+N16,RUN_A_P,S14.J105B.S3,S15.J105A.S3,"contact alias, cavity proof open",HOLD,B1237,harness / termination RFQ
+N16,RUN_A_P,S15.J105A.S3,S15.J105B.S3,"continuous trunk, no shield return",HOLD,B1238,harness / termination RFQ
+N16,RUN_A_N,S14.J105B.S4,S15.J105A.S4,"contact alias, cavity proof open",HOLD,B1239,harness / termination RFQ
+N16,RUN_A_N,S15.J105A.S4,S15.J105B.S4,"continuous trunk, no shield return",HOLD,B1240,harness / termination RFQ
+N16,RUN_B_P,S14.J105B.S5,S15.J105A.S5,"contact alias, cavity proof open",HOLD,B1241,harness / termination RFQ
+N16,RUN_B_P,S15.J105A.S5,S15.J105B.S5,"continuous trunk, no shield return",HOLD,B1242,harness / termination RFQ
+N16,RUN_B_N,S14.J105B.S6,S15.J105A.S6,"contact alias, cavity proof open",HOLD,B1243,harness / termination RFQ
+N16,RUN_B_N,S15.J105A.S6,S15.J105B.S6,"continuous trunk, no shield return",HOLD,B1244,harness / termination RFQ
+N16,HEALTH_F_A,S14.J105B.S7,S15.J105A.S7,"contact alias, cavity proof open",HOLD,B1245,harness / termination RFQ
+N16,HEALTH_F_A,S15.J105A.S7,S15.J105B.S7,two independent series health contacts,HOLD,B1246,harness / termination RFQ
+N16,HEALTH_R,S14.J105B.S8,S15.J105A.S8,"contact alias, cavity proof open",HOLD,B1247,harness / termination RFQ
+N16,HEALTH_R,S15.J105A.S8,S15.J105B.S8,"continuous trunk, no shield return",HOLD,B1248,harness / termination RFQ
+N16,DOCK_F_A,S14.J105B.S9,S15.J105A.S9,"contact alias, cavity proof open",HOLD,B1249,harness / termination RFQ
+N16,DOCK_F_A,S15.J105A.S9,S15.J105B.S9,positive seat and latch contacts,HOLD,B1250,harness / termination RFQ
+N16,DOCK_R,S14.J105B.S10,S15.J105A.S10,"contact alias, cavity proof open",HOLD,B1251,harness / termination RFQ
+N16,DOCK_R,S15.J105A.S10,S15.J105B.S10,"continuous trunk, no shield return",HOLD,B1252,harness / termination RFQ
+N16,CLK5_ISO,S14.Control.J1802.1,S15.Control.J1801.1,isolated clock sidecar,HOLD,B1253,harness / termination RFQ
+N16,CLK_A,S14.Control.J1802.2,S15.Control.J1801.2,isolated clock sidecar,HOLD,B1254,harness / termination RFQ
+N16,CLK_B,S14.Control.J1802.3,S15.Control.J1801.3,isolated clock sidecar,HOLD,B1255,harness / termination RFQ
+N16,CLK_R_ISO,S14.Control.J1802.4,S15.Control.J1801.4,isolated clock sidecar,HOLD,B1256,harness / termination RFQ
+N16,SRC_SUM,S15.J105B.P1,S16.J105A.P1,"contact alias, cavity proof open",HOLD,B1257,harness / termination RFQ
+N16,SRC_SUM,S16.J105A.P1,S16.J105B.P1,protected branch tee,HOLD,B1258,harness / termination RFQ
+N16,BUS_RET,S15.J105B.P2,S16.J105A.P2,"contact alias, cavity proof open",HOLD,B1259,harness / termination RFQ
+N16,BUS_RET,S16.J105A.P2,S16.J105B.P2,K_R return tee,HOLD,B1260,harness / termination RFQ
+N16,AUX12,S15.J105B.P3,S16.J105A.P3,"contact alias, cavity proof open",HOLD,B1261,harness / termination RFQ
+N16,AUX12,S16.J105A.P3,S16.J105B.P3,fused local tees,HOLD,B1262,harness / termination RFQ
+N16,AUX_R,S15.J105B.P4,S16.J105A.P4,"contact alias, cavity proof open",HOLD,B1263,harness / termination RFQ
+N16,AUX_R,S16.J105A.P4,S16.J105B.P4,separate AUX_R,HOLD,B1264,harness / termination RFQ
+N16,CANH,S15.J105B.S1,S16.J105A.S1,"contact alias, cavity proof open",HOLD,B1265,harness / termination RFQ
+N16,CANH,S16.J105A.S1,S16.J105B.S1,"continuous trunk, no shield return",HOLD,B1266,harness / termination RFQ
+N16,CANH,S16.J105A.S1,S16.Control.J7403.1,"CAN stub, 30 mm target",HOLD,B1267,harness / termination RFQ
+N16,CANL,S15.J105B.S2,S16.J105A.S2,"contact alias, cavity proof open",HOLD,B1268,harness / termination RFQ
+N16,CANL,S16.J105A.S2,S16.J105B.S2,"continuous trunk, no shield return",HOLD,B1269,harness / termination RFQ
+N16,CANL,S16.J105A.S2,S16.Control.J7402.1,"CAN stub, 30 mm target",HOLD,B1270,harness / termination RFQ
+N16,RUN_A_P,S15.J105B.S3,S16.J105A.S3,"contact alias, cavity proof open",HOLD,B1271,harness / termination RFQ
+N16,RUN_A_P,S16.J105A.S3,S16.J105B.S3,"continuous trunk, no shield return",HOLD,B1272,harness / termination RFQ
+N16,RUN_A_N,S15.J105B.S4,S16.J105A.S4,"contact alias, cavity proof open",HOLD,B1273,harness / termination RFQ
+N16,RUN_A_N,S16.J105A.S4,S16.J105B.S4,"continuous trunk, no shield return",HOLD,B1274,harness / termination RFQ
+N16,RUN_B_P,S15.J105B.S5,S16.J105A.S5,"contact alias, cavity proof open",HOLD,B1275,harness / termination RFQ
+N16,RUN_B_P,S16.J105A.S5,S16.J105B.S5,"continuous trunk, no shield return",HOLD,B1276,harness / termination RFQ
+N16,RUN_B_N,S15.J105B.S6,S16.J105A.S6,"contact alias, cavity proof open",HOLD,B1277,harness / termination RFQ
+N16,RUN_B_N,S16.J105A.S6,S16.J105B.S6,"continuous trunk, no shield return",HOLD,B1278,harness / termination RFQ
+N16,HEALTH_F_A,S15.J105B.S7,S16.J105A.S7,"contact alias, cavity proof open",HOLD,B1279,harness / termination RFQ
+N16,HEALTH_F_A,S16.J105A.S7,S16.J105B.S7,two independent series health contacts,HOLD,B1280,harness / termination RFQ
+N16,HEALTH_R,S15.J105B.S8,S16.J105A.S8,"contact alias, cavity proof open",HOLD,B1281,harness / termination RFQ
+N16,HEALTH_R,S16.J105A.S8,S16.J105B.S8,"continuous trunk, no shield return",HOLD,B1282,harness / termination RFQ
+N16,DOCK_F_A,S15.J105B.S9,S16.J105A.S9,"contact alias, cavity proof open",HOLD,B1283,harness / termination RFQ
+N16,DOCK_F_A,S16.J105A.S9,S16.J105B.S9,positive seat and latch contacts,HOLD,B1284,harness / termination RFQ
+N16,DOCK_R,S15.J105B.S10,S16.J105A.S10,"contact alias, cavity proof open",HOLD,B1285,harness / termination RFQ
+N16,DOCK_R,S16.J105A.S10,S16.J105B.S10,"continuous trunk, no shield return",HOLD,B1286,harness / termination RFQ
+N16,CLK5_ISO,S15.Control.J1802.1,S16.Control.J1801.1,isolated clock sidecar,HOLD,B1287,harness / termination RFQ
+N16,CLK_A,S15.Control.J1802.2,S16.Control.J1801.2,isolated clock sidecar,HOLD,B1288,harness / termination RFQ
+N16,CLK_B,S15.Control.J1802.3,S16.Control.J1801.3,isolated clock sidecar,HOLD,B1289,harness / termination RFQ
+N16,CLK_R_ISO,S15.Control.J1802.4,S16.Control.J1801.4,isolated clock sidecar,HOLD,B1290,harness / termination RFQ
+N16,SRC_SUM,S16.J105B.P1,insulated NC,end well,HOLD,B1291,harness / termination RFQ
+N16,BUS_RET,S16.J105B.P2,insulated NC,end well,HOLD,B1292,harness / termination RFQ
+N16,AUX12,S16.J105B.P3,insulated NC,end well,HOLD,B1293,harness / termination RFQ
+N16,AUX_R,S16.J105B.P4,insulated NC,end well,HOLD,B1294,harness / termination RFQ
+N16,CANH,S16.J105B.S1,Tail.J107.S1,"contact alias, cavity proof open",HOLD,B1295,harness / termination RFQ
+N16,CANH,Tail.J107.S1,Tail.J1301.1,only terminal pair,HOLD,B1296,harness / termination RFQ
+N16,CANL,S16.J105B.S2,Tail.J107.S2,"contact alias, cavity proof open",HOLD,B1297,harness / termination RFQ
+N16,CANL,Tail.J107.S2,Tail.J1301.2,only terminal pair,HOLD,B1298,harness / termination RFQ
+N16,RUN_A_P,S16.J105B.S3,insulated NC,end well,HOLD,B1299,harness / termination RFQ
+N16,RUN_A_N,S16.J105B.S4,insulated NC,end well,HOLD,B1300,harness / termination RFQ
+N16,RUN_B_P,S16.J105B.S5,insulated NC,end well,HOLD,B1301,harness / termination RFQ
+N16,RUN_B_N,S16.J105B.S6,insulated NC,end well,HOLD,B1302,harness / termination RFQ
+N16,HEALTH_F_A,S16.J105B.S7,Tail.J107.S7,"contact alias, cavity proof open",HOLD,B1303,harness / termination RFQ
+N16,HEALTH_F_A,Tail.J107.S7,Tail.J1302.1,only terminal pair,HOLD,B1304,harness / termination RFQ
+N16,HEALTH_R,S16.J105B.S8,Tail.J107.S8,"contact alias, cavity proof open",HOLD,B1305,harness / termination RFQ
+N16,HEALTH_R,Tail.J107.S8,Tail.J1302.2,only terminal pair,HOLD,B1306,harness / termination RFQ
+N16,DOCK_F_A,S16.J105B.S9,Tail.J107.S9,"contact alias, cavity proof open",HOLD,B1307,harness / termination RFQ
+N16,DOCK_F_A,Tail.J107.S9,Tail.J1303.1,only terminal pair,HOLD,B1308,harness / termination RFQ
+N16,DOCK_R,S16.J105B.S10,Tail.J107.S10,"contact alias, cavity proof open",HOLD,B1309,harness / termination RFQ
+N16,DOCK_R,Tail.J107.S10,Tail.J1303.2,only terminal pair,HOLD,B1310,harness / termination RFQ
+N16,CLK5_ISO,S16.Control.J1802.1,insulated NC,isolated clock sidecar,HOLD,B1311,harness / termination RFQ
+N16,CLK_A,S16.Control.J1802.2,Tail.J1806.1,isolated clock sidecar,HOLD,B1312,harness / termination RFQ
+N16,CLK_B,S16.Control.J1802.3,Tail.J1806.2,isolated clock sidecar,HOLD,B1313,harness / termination RFQ
+N16,CLK_R_ISO,S16.Control.J1802.4,insulated NC,isolated clock sidecar,HOLD,B1314,harness / termination RFQ

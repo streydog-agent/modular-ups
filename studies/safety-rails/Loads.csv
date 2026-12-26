@@ -1,0 +1,22 @@
+Domain,Reservoir,Allocation,V,Load_A,Preload_ohm,Preload_W,Efficiency,Input_W,Overhead_W,Scope
+Head,HOLD12,HEAD_5V,5,0.2,75,0.33333,0.7,1.90476,0.90476,allocation only
+Head,HOLD12,BUS_5V,5,0.08,75,0.33333,0.7,1.04762,0.64762,allocation only
+Head,HOLD12,RUN5_A,5,0.1,75,0.33333,0.7,1.19048,0.69048,allocation only
+Head,HOLD12,RUN5_B,5,0.1,75,0.33333,0.7,1.19048,0.69048,allocation only
+Head,HOLD12,CLK_RAW,5,0.25,75,0.33333,0.7,2.2619,1.0119,allocation only
+Head,HOLD12,CAN_HEAD,5,0.15,0,0,0.8,0.9375,0.1875,allocation only
+Head,HOLD12,BR12,12,0.08,430,0.33488,0.7,1.84983,0.88983,allocation only
+Head,HOLD12,MON_RAW,12,0.13,430,0.33488,0.7,2.70698,1.14698,allocation only
+Head,HOLD12,DOCK12,12,0.035,430,0.33488,0.7,1.07841,0.65841,allocation only
+Head,HOLD12,HEALTH12,12,0.035,430,0.33488,0.7,1.07841,0.65841,allocation only
+Head,HOLD12,CUT12_A,12,0.035,430,0.33488,0.7,1.07841,0.65841,allocation only
+Head,HOLD12,CUT12_B,12,0.035,430,0.33488,0.7,1.07841,0.65841,allocation only
+Station,TAP12,Control R1 incl U8103,12,0.41667,0,0,0.8,6.25,1.25,allocation only
+Station,TAP12,"Safety, two ADC islands",12,0.18,0,0,0.8,2.7,0.54,allocation only
+Station,TAP12,CAN_5V,5,0.12,0,0,0.8,0.75,0.15,allocation only
+Station,TAP12,TEE12,12,0.045,430,0.33488,0.7,1.24983,0.70983,allocation only
+Station,TAP12,ISO12,12,0.04,430,0.33488,0.7,1.16412,0.68412,allocation only
+Station,OVA12,OVP5_A,5,0.04,75,0.33333,0.7,0.7619,0.5619,allocation only
+Station,OVB12,OVP5_B,5,0.04,75,0.33333,0.7,0.7619,0.5619,allocation only
+Battery,BAT_RAW,Fan,12,0.23,0,0,0.8,3.45,0.69,allocation only
+Battery,BAT_RAW,Coils and drivers,12,0.2,0,0,0.8,3.0,0.6,allocation only

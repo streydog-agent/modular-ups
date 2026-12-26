@@ -1,0 +1,22 @@
+ID,Description,Population,Compact_units,Expansion_units,Instrument_units,Single_units,Compact_RFQ_units,Compact_unpriced,Implementation,Status
+Collector,H03 and S01 / metered distribution,head,43,43,0,0,22,23,electrical partition / package unresolved,HOLD
+HeadBias,S05 / isolated normal and protected service feeds,head,83,83,0,0,17,17,electrical partition / package unresolved,HOLD
+Carrier,S05 / isolated quarter brick and open enable,head,5,5,0,0,2,2,routed,HOLD
+Bank,S09 / six individual discharges,head,35,35,0,0,22,22,electrical partition / package unresolved,HOLD
+Brake,S01 / independent analog brake monitor,head,22,22,0,0,11,11,electrical partition / package unresolved,HOLD
+Loops,H03 / separate floating window channels,head,86,86,0,0,18,18,electrical partition / package unresolved,HOLD
+Panel,H03 / controls and positive cold proofs,head,18,16,0,0,15,15,electrical partition / package unresolved,HOLD
+Guardian,S06 / external reset and pickup memory,head,105,105,0,0,15,15,electrical partition / package unresolved,HOLD
+Inverter,S04 and S08 / removable guarded appliance,head,11,11,0,0,8,11,electrical partition / package unresolved,HOLD
+Meter,"S08 / simultaneous load meter, guarded mains side",head,41,41,0,0,15,15,electrical partition / package unresolved,HOLD
+Pod,S11 / fourteen extra cells,pod,0,80,0,0,0,0,electrical partition / package unresolved,HOLD
+Tee,M08 / three independent protected tees,station,321,1498,0,107,33,39,electrical partition / package unresolved,HOLD
+Front,M04 / independent port and precharge,station,126,588,0,42,93,93,electrical partition / package unresolved,HOLD
+JawP,M02P / isolated clamp acquisition,jaw,141,658,0,47,30,30,electrical partition / package unresolved,HOLD
+JawN,M02N / isolated clamp acquisition,jaw,141,658,0,47,30,30,electrical partition / package unresolved,HOLD
+Raw,"M03 / profile, raw and auxiliary readback",station,150,700,0,50,108,108,electrical partition / package unresolved,HOLD
+Station,M06 and M13 / direct inhibit and sticky history,station,186,868,0,62,18,18,electrical partition / package unresolved,HOLD
+Disconnect,M08 and M13 / both supplies and both poles,station,207,966,0,69,66,66,electrical partition / package unresolved,HOLD
+Cooling,M14 / branch protection and independent airflow,station,45,210,0,15,30,30,electrical partition / package unresolved,HOLD
+HeadZero,S09 / individual stored voltage veto,head,93,93,0,0,21,21,electrical partition / package unresolved,HOLD
+SourceZero,M08 / local residual veto,station,153,714,0,51,33,33,electrical partition / package unresolved,HOLD

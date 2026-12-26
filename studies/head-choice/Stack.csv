@@ -1,0 +1,9 @@
+Interface,Nominal_mm,Assumed_min_mm,Adverse_mm,Surplus_mm,Result
+rear solder,0.1,1.0,0.2,-1.1,REJECT
+front floor,1.7,0,0.3,1.4,conditional
+floor stock,2.4,2,0.25,0.15,conditional
+insert spacing,0.3,0,0.3,0.0,REJECT
+insert to wall,0.425,0,0.3,0.125,conditional
+clamp radial,0.05,0,0.05,0.0,REJECT
+wire to board,0.17205,0,0.2,-0.02795,REJECT
+wire to S06,0.86416,0,0.5,0.36416,conditional

@@ -1,0 +1,445 @@
+Endpoint,Partition,Copper,Net,Details,Owner,Status
+J106.P1,Collector,internal,SRC_SUM,"Cold blind mate. Harness owns housing, contacts and terminations.",harness RFQ,HOLD
+J106.P2,Collector,internal,BUS_RET,"Cold blind mate. Harness owns housing, contacts and terminations.",harness RFQ,HOLD
+J106.P3,Collector,internal,AUX12,"Cold blind mate. Harness owns housing, contacts and terminations.",harness RFQ,HOLD
+J106.P4,Collector,internal,AUX_R,"Cold blind mate. Harness owns housing, contacts and terminations.",harness RFQ,HOLD
+J106.S1,Collector,internal,CANH,"Cold blind mate. Harness owns housing, contacts and terminations.",harness RFQ,HOLD
+J106.S2,Collector,internal,CANL,"Cold blind mate. Harness owns housing, contacts and terminations.",harness RFQ,HOLD
+J106.S3,Collector,internal,RUN_A_P,"Cold blind mate. Harness owns housing, contacts and terminations.",harness RFQ,HOLD
+J106.S4,Collector,internal,RUN_A_N,"Cold blind mate. Harness owns housing, contacts and terminations.",harness RFQ,HOLD
+J106.S5,Collector,internal,RUN_B_P,"Cold blind mate. Harness owns housing, contacts and terminations.",harness RFQ,HOLD
+J106.S6,Collector,internal,RUN_B_N,"Cold blind mate. Harness owns housing, contacts and terminations.",harness RFQ,HOLD
+J106.S7,Collector,internal,HEALTH_F_A,"Cold blind mate. Harness owns housing, contacts and terminations.",harness RFQ,HOLD
+J106.S8,Collector,internal,HEALTH_R,"Cold blind mate. Harness owns housing, contacts and terminations.",harness RFQ,HOLD
+J106.S9,Collector,internal,DOCK_F_A,"Cold blind mate. Harness owns housing, contacts and terminations.",harness RFQ,HOLD
+J106.S10,Collector,internal,DOCK_R,"Cold blind mate. Harness owns housing, contacts and terminations.",harness RFQ,HOLD
+J106.S11,Collector,internal,-,"Cold blind mate. Harness owns housing, contacts and terminations.",insulated empty,HOLD
+J106.S12,Collector,internal,-,"Cold blind mate. Harness owns housing, contacts and terminations.",insulated empty,HOLD
+TP90001.1,Collector,internal,SRC_SUM,"Separate fused, guarded test access needed, no common fixture return",test access RFQ,HOLD
+TP90001.2,Collector,internal,SUM_HI,"Separate fused, guarded test access needed, no common fixture return",test access RFQ,HOLD
+TP90001.3,Collector,internal,BUS48,"Separate fused, guarded test access needed, no common fixture return",test access RFQ,HOLD
+TP90001.4,Collector,internal,BUS_RET,"Separate fused, guarded test access needed, no common fixture return",test access RFQ,HOLD
+TP90002.1,Collector,internal,LOAD_P,"Separate fused, guarded test access needed, no common fixture return",test access RFQ,HOLD
+TP90002.2,Collector,internal,LOAD_N,"Separate fused, guarded test access needed, no common fixture return",test access RFQ,HOLD
+TP90002.3,Collector,internal,INV48_P,"Separate fused, guarded test access needed, no common fixture return",test access RFQ,HOLD
+TP90002.4,Collector,internal,INV48_N,"Separate fused, guarded test access needed, no common fixture return",test access RFQ,HOLD
+TP90003.1,Collector,internal,RUN_IN,"Separate fused, guarded test access needed, no common fixture return",test access RFQ,HOLD
+TP90003.2,Collector,internal,BUS_RET,"Separate fused, guarded test access needed, no common fixture return",test access RFQ,HOLD
+J2120.1,Collector,Supervisor,SUM_KN,Supervisor solder lands,harness RFQ,HOLD
+J2120.2,Collector,Supervisor,SUM_KP,Supervisor solder lands,harness RFQ,HOLD
+J2121.1,Collector,Supervisor,LOAD_KN,Supervisor solder lands,harness RFQ,HOLD
+J2121.2,Collector,Supervisor,LOAD_KP,Supervisor solder lands,harness RFQ,HOLD
+J2122.1,Collector,Supervisor,AUX_KN,Supervisor solder lands,harness RFQ,HOLD
+J2122.2,Collector,Supervisor,AUX_KP,Supervisor solder lands,harness RFQ,HOLD
+J2104.1,Collector,Supervisor,BUS_S,Supervisor solder lands,harness RFQ,HOLD
+J2104.2,Collector,Supervisor,BUS_T,Supervisor solder lands,harness RFQ,HOLD
+J2105.1,Collector,Supervisor,BUS_OK,Supervisor solder lands,harness RFQ,HOLD
+J2105.2,Collector,Supervisor,SUM_OK,Supervisor solder lands,harness RFQ,HOLD
+J2105.3,Collector,Supervisor,BUS_RET,Supervisor solder lands,harness RFQ,HOLD
+J401.1,Collector,internal,INV48_P,Interlocked covered DC pair,harness RFQ,HOLD
+J401.2,Collector,internal,INV48_N,Interlocked covered DC pair,harness RFQ,HOLD
+J2500.1,HeadBias,internal,RUN_IN,Carrier separate wire lands J9001..J9004,harness RFQ,HOLD
+J2500.2,HeadBias,internal,BUS_RET,Carrier separate wire lands J9001..J9004,harness RFQ,HOLD
+J2500.3,HeadBias,internal,AUX_R,Carrier separate wire lands J9001..J9004,harness RFQ,HOLD
+J2500.4,HeadBias,internal,RUN12,Carrier separate wire lands J9001..J9004,harness RFQ,HOLD
+J9001.1,Carrier,Carrier,RUN_IN,S05 carrier wire land,harness RFQ,HOLD
+J9002.1,Carrier,Carrier,BUS_RET,S05 carrier wire land,harness RFQ,HOLD
+J9003.1,Carrier,Carrier,AUX_R,S05 carrier wire land,harness RFQ,HOLD
+J9004.1,Carrier,Carrier,RUN12,S05 carrier wire land,harness RFQ,HOLD
+J2501.1,HeadBias,internal,SERVICE_P,"Only separately authorized, floating, current-limited service fixture",harness RFQ,HOLD
+J2501.2,HeadBias,internal,SERVICE_N,"Only separately authorized, floating, current-limited service fixture",harness RFQ,HOLD
+TP90004.1,HeadBias,internal,HOLD12_FL_N,"FLT open-drain, default low. Only a qualified floating 3V3 test pull-up may query.",test access RFQ,HOLD
+TP90004.2,HeadBias,internal,AUX_R,"FLT open-drain, default low. Only a qualified floating 3V3 test pull-up may query.",test access RFQ,HOLD
+TP90005.1,HeadBias,internal,HOLD12,Shrouded residual test pair,test access RFQ,HOLD
+TP90005.2,HeadBias,internal,AUX_R,Shrouded residual test pair,test access RFQ,HOLD
+TP90006.1,HeadBias,internal,HOLD12,Shrouded residual test pair,test access RFQ,HOLD
+TP90006.2,HeadBias,internal,AUX_R,Shrouded residual test pair,test access RFQ,HOLD
+TP90007.1,HeadBias,internal,HOLD12,Shrouded residual test pair,test access RFQ,HOLD
+TP90007.2,HeadBias,internal,AUX_R,Shrouded residual test pair,test access RFQ,HOLD
+TP90008.1,HeadBias,internal,HOLD12,Shrouded residual test pair,test access RFQ,HOLD
+TP90008.2,HeadBias,internal,AUX_R,Shrouded residual test pair,test access RFQ,HOLD
+TP90009.1,HeadBias,internal,HOLD12,Shrouded residual test pair,test access RFQ,HOLD
+TP90009.2,HeadBias,internal,AUX_R,Shrouded residual test pair,test access RFQ,HOLD
+TP90010.1,HeadBias,internal,HOLD12,Shrouded residual test pair,test access RFQ,HOLD
+TP90010.2,HeadBias,internal,AUX_R,Shrouded residual test pair,test access RFQ,HOLD
+J2204.1,HeadBias,Supervisor,HEAD_5V,Supervisor R0,harness RFQ,HOLD
+J2204.2,HeadBias,Supervisor,HEAD_RET,Supervisor R0,harness RFQ,HOLD
+J2101.1,HeadBias,Supervisor,BUS_5V,Supervisor R0,harness RFQ,HOLD
+J2101.2,HeadBias,Supervisor,BUS_RET,Supervisor R0,harness RFQ,HOLD
+J2209.1,HeadBias,Supervisor,CAN_HEAD,Supervisor R0,harness RFQ,HOLD
+J2209.2,HeadBias,Supervisor,CANH,Supervisor R0,harness RFQ,HOLD
+J2209.3,HeadBias,Supervisor,CANL,Supervisor R0,harness RFQ,HOLD
+J2209.4,HeadBias,Supervisor,AUX_R,Supervisor R0,harness RFQ,HOLD
+J2607.1,HeadBias,Supervisor,RUN5_A,Supervisor R0,harness RFQ,HOLD
+J2607.2,HeadBias,Supervisor,RUN_A_N,Supervisor R0,harness RFQ,HOLD
+J2607.3,HeadBias,Supervisor,RUN_A_P,Supervisor R0,harness RFQ,HOLD
+J2607.4,HeadBias,Supervisor,RUN_R_A,Supervisor R0,harness RFQ,HOLD
+J2608.1,HeadBias,Supervisor,RUN5_B,Supervisor R0,harness RFQ,HOLD
+J2608.2,HeadBias,Supervisor,RUN_B_N,Supervisor R0,harness RFQ,HOLD
+J2608.3,HeadBias,Supervisor,RUN_B_P,Supervisor R0,harness RFQ,HOLD
+J2608.4,HeadBias,Supervisor,RUN_R_B,Supervisor R0,harness RFQ,HOLD
+J3805.1,HeadBias,ClockHead,CLK5_ISO,ClockHead protected floating input,harness RFQ,HOLD
+J3805.2,HeadBias,ClockHead,CLK_R_ISO,ClockHead protected floating input,harness RFQ,HOLD
+J3801.1,HeadBias,ClockHead,CLK5_ISO,ClockHead sidecar toward first station,harness RFQ,HOLD
+J3801.2,HeadBias,ClockHead,CLK_A,ClockHead sidecar toward first station,harness RFQ,HOLD
+J3801.3,HeadBias,ClockHead,CLK_B,ClockHead sidecar toward first station,harness RFQ,HOLD
+J3801.4,HeadBias,ClockHead,CLK_R_ISO,ClockHead sidecar toward first station,harness RFQ,HOLD
+J2205.1,HeadBias,Supervisor,HEAD_3V3,Supervisor to ClockHead J3804,harness RFQ,HOLD
+J2205.2,HeadBias,Supervisor,HEAD_RET,Supervisor to ClockHead J3804,harness RFQ,HOLD
+J2205.3,HeadBias,Supervisor,CLK_RST,Supervisor to ClockHead J3804,harness RFQ,HOLD
+J3804.1,HeadBias,ClockHead,HEAD_3V3,"ClockHead logic input, pin 1 renamed CLK3_H",harness RFQ,HOLD
+J3804.2,HeadBias,ClockHead,HEAD_RET,"ClockHead logic input, pin 1 renamed CLK3_H",harness RFQ,HOLD
+J3804.3,HeadBias,ClockHead,CLK_RST,"ClockHead logic input, pin 1 renamed CLK3_H",harness RFQ,HOLD
+J405.1,HeadBias,internal,MON_PLUS,Separate from J404 pairs and coil power,harness RFQ,HOLD
+J405.2,HeadBias,internal,MON_RET,Separate from J404 pairs and coil power,harness RFQ,HOLD
+TP90011.1,Bank,internal,BANK1,Guarded individual can voltage and physical mirror test,test access RFQ,HOLD
+TP90011.2,Bank,internal,BUS_RET,Guarded individual can voltage and physical mirror test,test access RFQ,HOLD
+TP90011.3,Bank,internal,BANK1_FB,Guarded individual can voltage and physical mirror test,test access RFQ,HOLD
+TP90012.1,Bank,internal,BANK2,Guarded individual can voltage and physical mirror test,test access RFQ,HOLD
+TP90012.2,Bank,internal,BUS_RET,Guarded individual can voltage and physical mirror test,test access RFQ,HOLD
+TP90012.3,Bank,internal,BANK2_FB,Guarded individual can voltage and physical mirror test,test access RFQ,HOLD
+TP90013.1,Bank,internal,BANK3,Guarded individual can voltage and physical mirror test,test access RFQ,HOLD
+TP90013.2,Bank,internal,BUS_RET,Guarded individual can voltage and physical mirror test,test access RFQ,HOLD
+TP90013.3,Bank,internal,BANK3_FB,Guarded individual can voltage and physical mirror test,test access RFQ,HOLD
+TP90014.1,Bank,internal,BANK4,Guarded individual can voltage and physical mirror test,test access RFQ,HOLD
+TP90014.2,Bank,internal,BUS_RET,Guarded individual can voltage and physical mirror test,test access RFQ,HOLD
+TP90014.3,Bank,internal,BANK4_FB,Guarded individual can voltage and physical mirror test,test access RFQ,HOLD
+TP90015.1,Bank,internal,BANK5,Guarded individual can voltage and physical mirror test,test access RFQ,HOLD
+TP90015.2,Bank,internal,BUS_RET,Guarded individual can voltage and physical mirror test,test access RFQ,HOLD
+TP90015.3,Bank,internal,BANK5_FB,Guarded individual can voltage and physical mirror test,test access RFQ,HOLD
+TP90016.1,Bank,internal,BANK6,Guarded individual can voltage and physical mirror test,test access RFQ,HOLD
+TP90016.2,Bank,internal,BUS_RET,Guarded individual can voltage and physical mirror test,test access RFQ,HOLD
+TP90016.3,Bank,internal,BANK6_FB,Guarded individual can voltage and physical mirror test,test access RFQ,HOLD
+TP90017.1,Bank,internal,BUS48,Direct residual test before and after rebound interval,test access RFQ,HOLD
+TP90017.2,Bank,internal,BUS_RET,Direct residual test before and after rebound interval,test access RFQ,HOLD
+TP90017.3,Bank,internal,BANK_FB,Direct residual test before and after rebound interval,test access RFQ,HOLD
+TP90018.1,Brake,internal,BR_REF,Brake trigger differential acquisition,test access RFQ,HOLD
+TP90018.2,Brake,internal,BR_SENSE,Brake trigger differential acquisition,test access RFQ,HOLD
+TP90018.3,Brake,internal,BR_OV,Brake trigger differential acquisition,test access RFQ,HOLD
+TP90018.4,Brake,internal,BR_GATE,Brake trigger differential acquisition,test access RFQ,HOLD
+TP90018.5,Brake,internal,BR_SW,Brake trigger differential acquisition,test access RFQ,HOLD
+TP90018.6,Brake,internal,BUS_RET,Brake trigger differential acquisition,test access RFQ,HOLD
+TP90019.1,Loops,internal,DOCK_F,Guarded floating code test. No instrument ground.,test access RFQ,HOLD
+TP90019.2,Loops,internal,DOCK_R,Guarded floating code test. No instrument ground.,test access RFQ,HOLD
+TP90019.3,Loops,internal,DOCK_S,Guarded floating code test. No instrument ground.,test access RFQ,HOLD
+TP90019.4,Loops,internal,DOCKLO,Guarded floating code test. No instrument ground.,test access RFQ,HOLD
+TP90019.5,Loops,internal,DOCKHI,Guarded floating code test. No instrument ground.,test access RFQ,HOLD
+TP90019.6,Loops,internal,DOCK_T,Guarded floating code test. No instrument ground.,test access RFQ,HOLD
+TP90020.1,Loops,internal,HEALTH_F,Guarded floating code test. No instrument ground.,test access RFQ,HOLD
+TP90020.2,Loops,internal,HEALTH_R,Guarded floating code test. No instrument ground.,test access RFQ,HOLD
+TP90020.3,Loops,internal,HEALTH_S,Guarded floating code test. No instrument ground.,test access RFQ,HOLD
+TP90020.4,Loops,internal,HEALTHLO,Guarded floating code test. No instrument ground.,test access RFQ,HOLD
+TP90020.5,Loops,internal,HEALTHHI,Guarded floating code test. No instrument ground.,test access RFQ,HOLD
+TP90020.6,Loops,internal,HEALTH_T,Guarded floating code test. No instrument ground.,test access RFQ,HOLD
+J2208.1,Panel,Supervisor,HEAD_3V3,Supervisor R0,harness RFQ,HOLD
+J2208.2,Panel,Supervisor,HEAD_RET,Supervisor R0,harness RFQ,HOLD
+J2208.3,Panel,Supervisor,UI_SCL,Supervisor R0,harness RFQ,HOLD
+J2208.4,Panel,Supervisor,UI_SDA,Supervisor R0,harness RFQ,HOLD
+J2208.5,Panel,Supervisor,LED_A_PAD,Supervisor R0,harness RFQ,HOLD
+J2208.6,Panel,Supervisor,LED_B_PAD,Supervisor R0,harness RFQ,HOLD
+J2208.7,Panel,Supervisor,LED_C_PAD,Supervisor R0,harness RFQ,HOLD
+J2208.8,Panel,Supervisor,KEY_SEL,Supervisor R0,harness RFQ,HOLD
+J2208.9,Panel,Supervisor,KEY_NEXT,Supervisor R0,harness RFQ,HOLD
+J2601.1,Panel,Supervisor,HEAD_3V3,Supervisor R0,harness RFQ,HOLD
+J2601.2,Panel,Supervisor,RESET_REQ,Supervisor R0,harness RFQ,HOLD
+J2601.3,Panel,Supervisor,HEAD_3V3,Supervisor R0,harness RFQ,HOLD
+J2601.4,Panel,Supervisor,START_REQ,Supervisor R0,harness RFQ,HOLD
+J2601.5,Panel,Supervisor,HEAD_RET,Supervisor R0,harness RFQ,HOLD
+J2601.6,Panel,Supervisor,HOT_OK,Supervisor R0,harness RFQ,HOLD
+J2601.7,Panel,Supervisor,LOCK_OK,Supervisor R0,harness RFQ,HOLD
+J2601.8,Panel,Supervisor,KEY_OK,Supervisor R0,harness RFQ,HOLD
+J2601.9,Panel,Supervisor,SEAT_OK,Supervisor R0,harness RFQ,HOLD
+J3101.1,Panel,Supervisor,TEST_A,Supervisor R0,harness RFQ,HOLD
+J3101.2,Panel,Supervisor,STOP_A,Supervisor R0,harness RFQ,HOLD
+J3101.3,Panel,Supervisor,HEAD_RET,Supervisor R0,harness RFQ,HOLD
+J3101.4,Panel,Supervisor,FIELD_A,Supervisor R0,harness RFQ,HOLD
+J3101.5,Panel,Supervisor,EDM_A,Supervisor R0,harness RFQ,HOLD
+J3101.6,Panel,Supervisor,DOCK_OK,Supervisor R0,harness RFQ,HOLD
+J3101.7,Panel,Supervisor,HEAD_3V3,Supervisor R0,harness RFQ,HOLD
+J3101.8,Panel,Supervisor,BANK_OK,Supervisor R0,harness RFQ,HOLD
+J3102.1,Panel,Supervisor,TEST_B,Supervisor R0,harness RFQ,HOLD
+J3102.2,Panel,Supervisor,STOP_B,Supervisor R0,harness RFQ,HOLD
+J3102.3,Panel,Supervisor,HEAD_RET,Supervisor R0,harness RFQ,HOLD
+J3102.4,Panel,Supervisor,FIELD_B,Supervisor R0,harness RFQ,HOLD
+J3102.5,Panel,Supervisor,EDM_B,Supervisor R0,harness RFQ,HOLD
+J3102.6,Panel,Supervisor,HEALTH_OK,Supervisor R0,harness RFQ,HOLD
+J3102.7,Panel,Supervisor,HEAD_3V3,Supervisor R0,harness RFQ,HOLD
+J3102.8,Panel,Supervisor,PROFILE_OK,Supervisor R0,harness RFQ,HOLD
+J3111.1,Panel,Supervisor,HEAD_RET,Supervisor R0,harness RFQ,HOLD
+J3111.2,Panel,Supervisor,CUT_A,Supervisor R0,harness RFQ,HOLD
+J3111.3,Panel,Supervisor,PERMIT_A,Supervisor R0,harness RFQ,HOLD
+J3111.4,Panel,Supervisor,RUN_FB_A,Supervisor R0,harness RFQ,HOLD
+J3111.5,Panel,Supervisor,DUMP_OFF,Supervisor R0,harness RFQ,HOLD
+J3111.6,Panel,Supervisor,FEED_EN,Supervisor R0,harness RFQ,HOLD
+J3111.7,Panel,Supervisor,FEED_OK,Supervisor R0,harness RFQ,HOLD
+J3112.1,Panel,Supervisor,HEAD_RET,Supervisor R0,harness RFQ,HOLD
+J3112.2,Panel,Supervisor,CUT_B,Supervisor R0,harness RFQ,HOLD
+J3112.3,Panel,Supervisor,PERMIT_B,Supervisor R0,harness RFQ,HOLD
+J3112.4,Panel,Supervisor,RUN_FB_B,Supervisor R0,harness RFQ,HOLD
+J3112.5,Panel,Supervisor,INV_PRE,Supervisor R0,harness RFQ,HOLD
+J3112.6,Panel,Supervisor,INV_MAIN,Supervisor R0,harness RFQ,HOLD
+J3112.7,Panel,Supervisor,INV_OK,Supervisor R0,harness RFQ,HOLD
+J2401.1,Panel,Supervisor,LIMIT_CMD,Supervisor R0,harness RFQ,HOLD
+J2401.2,Panel,Supervisor,LIMIT_ECHO,Supervisor R0,harness RFQ,HOLD
+J2401.3,Panel,Supervisor,INV_PROOF,Supervisor R0,harness RFQ,HOLD
+J2401.4,Panel,Supervisor,HEAD_RET,Supervisor R0,harness RFQ,HOLD
+J402.1,Inverter,internal,RC1,Local operational inhibit at inverter,local inverter plug RFQ,HOLD
+J402.2,Inverter,internal,RC2,Local operational inhibit at inverter,local inverter plug RFQ,HOLD
+J403.1,Inverter,internal,NTS_RX,Expansion only. Compact has no assumed serial interface.,DNP option,HOLD
+J403.2,Inverter,internal,NTS_TX,Expansion only. Compact has no assumed serial interface.,DNP option,HOLD
+J403.3,Inverter,internal,NTS_RET,Expansion only. Compact has no assumed serial interface.,DNP option,HOLD
+J90001.1,Inverter,internal,CASE_FG,Open local protective earth and case bonding connection,assembly integration RFQ,HOLD
+J90001.2,Inverter,internal,PE_LOCAL,Open local protective earth and case bonding connection,assembly integration RFQ,HOLD
+J404.1,Inverter,internal,AC_PERMIT_A_P,12 separate isolated signal and return pairs,harness RFQ,HOLD
+J404.2,Inverter,internal,AC_PERMIT_A_R,12 separate isolated signal and return pairs,harness RFQ,HOLD
+J404.3,Inverter,internal,AC_PERMIT_B_P,12 separate isolated signal and return pairs,harness RFQ,HOLD
+J404.4,Inverter,internal,AC_PERMIT_B_R,12 separate isolated signal and return pairs,harness RFQ,HOLD
+J404.5,Inverter,internal,AC_K_FB1_P,12 separate isolated signal and return pairs,harness RFQ,HOLD
+J404.6,Inverter,internal,AC_K_FB1_R,12 separate isolated signal and return pairs,harness RFQ,HOLD
+J404.7,Inverter,internal,AC_K_FB2_P,12 separate isolated signal and return pairs,harness RFQ,HOLD
+J404.8,Inverter,internal,AC_K_FB2_R,12 separate isolated signal and return pairs,harness RFQ,HOLD
+J404.9,Inverter,internal,AC_PROOF_P,12 separate isolated signal and return pairs,harness RFQ,HOLD
+J404.10,Inverter,internal,AC_PROOF_R,12 separate isolated signal and return pairs,harness RFQ,HOLD
+J404.11,Inverter,internal,LIMIT_OK_P,12 separate isolated signal and return pairs,harness RFQ,HOLD
+J404.12,Inverter,internal,LIMIT_OK_R,12 separate isolated signal and return pairs,harness RFQ,HOLD
+J404.13,Inverter,internal,VARIANT_ID_P,12 separate isolated signal and return pairs,harness RFQ,HOLD
+J404.14,Inverter,internal,VARIANT_ID_R,12 separate isolated signal and return pairs,harness RFQ,HOLD
+J404.15,Inverter,internal,CONTACTOR_ID_P,12 separate isolated signal and return pairs,harness RFQ,HOLD
+J404.16,Inverter,internal,CONTACTOR_ID_R,12 separate isolated signal and return pairs,harness RFQ,HOLD
+J404.17,Inverter,internal,LIMIT_CMD_P,12 separate isolated signal and return pairs,harness RFQ,HOLD
+J404.18,Inverter,internal,LIMIT_CMD_R,12 separate isolated signal and return pairs,harness RFQ,HOLD
+J404.19,Inverter,internal,LIMIT_ECHO_P,12 separate isolated signal and return pairs,harness RFQ,HOLD
+J404.20,Inverter,internal,LIMIT_ECHO_R,12 separate isolated signal and return pairs,harness RFQ,HOLD
+J404.21,Inverter,internal,DEAD_OUTPUT_P,12 separate isolated signal and return pairs,harness RFQ,HOLD
+J404.22,Inverter,internal,DEAD_OUTPUT_R,12 separate isolated signal and return pairs,harness RFQ,HOLD
+J404.23,Inverter,internal,AC_RESET_P,12 separate isolated signal and return pairs,harness RFQ,HOLD
+J404.24,Inverter,internal,AC_RESET_R,12 separate isolated signal and return pairs,harness RFQ,HOLD
+TP90021.1,Pod,internal,POD1,Guarded individual can voltage and physical mirror test,test access RFQ,HOLD
+TP90021.2,Pod,internal,POD_DOCK_N,Guarded individual can voltage and physical mirror test,test access RFQ,HOLD
+TP90021.3,Pod,internal,POD1_FB,Guarded individual can voltage and physical mirror test,test access RFQ,HOLD
+TP90022.1,Pod,internal,POD2,Guarded individual can voltage and physical mirror test,test access RFQ,HOLD
+TP90022.2,Pod,internal,POD_DOCK_N,Guarded individual can voltage and physical mirror test,test access RFQ,HOLD
+TP90022.3,Pod,internal,POD2_FB,Guarded individual can voltage and physical mirror test,test access RFQ,HOLD
+TP90023.1,Pod,internal,POD3,Guarded individual can voltage and physical mirror test,test access RFQ,HOLD
+TP90023.2,Pod,internal,POD_DOCK_N,Guarded individual can voltage and physical mirror test,test access RFQ,HOLD
+TP90023.3,Pod,internal,POD3_FB,Guarded individual can voltage and physical mirror test,test access RFQ,HOLD
+TP90024.1,Pod,internal,POD4,Guarded individual can voltage and physical mirror test,test access RFQ,HOLD
+TP90024.2,Pod,internal,POD_DOCK_N,Guarded individual can voltage and physical mirror test,test access RFQ,HOLD
+TP90024.3,Pod,internal,POD4_FB,Guarded individual can voltage and physical mirror test,test access RFQ,HOLD
+TP90025.1,Pod,internal,POD5,Guarded individual can voltage and physical mirror test,test access RFQ,HOLD
+TP90025.2,Pod,internal,POD_DOCK_N,Guarded individual can voltage and physical mirror test,test access RFQ,HOLD
+TP90025.3,Pod,internal,POD5_FB,Guarded individual can voltage and physical mirror test,test access RFQ,HOLD
+TP90026.1,Pod,internal,POD6,Guarded individual can voltage and physical mirror test,test access RFQ,HOLD
+TP90026.2,Pod,internal,POD_DOCK_N,Guarded individual can voltage and physical mirror test,test access RFQ,HOLD
+TP90026.3,Pod,internal,POD6_FB,Guarded individual can voltage and physical mirror test,test access RFQ,HOLD
+TP90027.1,Pod,internal,POD7,Guarded individual can voltage and physical mirror test,test access RFQ,HOLD
+TP90027.2,Pod,internal,POD_DOCK_N,Guarded individual can voltage and physical mirror test,test access RFQ,HOLD
+TP90027.3,Pod,internal,POD7_FB,Guarded individual can voltage and physical mirror test,test access RFQ,HOLD
+TP90028.1,Pod,internal,POD8,Guarded individual can voltage and physical mirror test,test access RFQ,HOLD
+TP90028.2,Pod,internal,POD_DOCK_N,Guarded individual can voltage and physical mirror test,test access RFQ,HOLD
+TP90028.3,Pod,internal,POD8_FB,Guarded individual can voltage and physical mirror test,test access RFQ,HOLD
+TP90029.1,Pod,internal,POD9,Guarded individual can voltage and physical mirror test,test access RFQ,HOLD
+TP90029.2,Pod,internal,POD_DOCK_N,Guarded individual can voltage and physical mirror test,test access RFQ,HOLD
+TP90029.3,Pod,internal,POD9_FB,Guarded individual can voltage and physical mirror test,test access RFQ,HOLD
+TP90030.1,Pod,internal,POD10,Guarded individual can voltage and physical mirror test,test access RFQ,HOLD
+TP90030.2,Pod,internal,POD_DOCK_N,Guarded individual can voltage and physical mirror test,test access RFQ,HOLD
+TP90030.3,Pod,internal,POD10_FB,Guarded individual can voltage and physical mirror test,test access RFQ,HOLD
+TP90031.1,Pod,internal,POD11,Guarded individual can voltage and physical mirror test,test access RFQ,HOLD
+TP90031.2,Pod,internal,POD_DOCK_N,Guarded individual can voltage and physical mirror test,test access RFQ,HOLD
+TP90031.3,Pod,internal,POD11_FB,Guarded individual can voltage and physical mirror test,test access RFQ,HOLD
+TP90032.1,Pod,internal,POD12,Guarded individual can voltage and physical mirror test,test access RFQ,HOLD
+TP90032.2,Pod,internal,POD_DOCK_N,Guarded individual can voltage and physical mirror test,test access RFQ,HOLD
+TP90032.3,Pod,internal,POD12_FB,Guarded individual can voltage and physical mirror test,test access RFQ,HOLD
+TP90033.1,Pod,internal,POD13,Guarded individual can voltage and physical mirror test,test access RFQ,HOLD
+TP90033.2,Pod,internal,POD_DOCK_N,Guarded individual can voltage and physical mirror test,test access RFQ,HOLD
+TP90033.3,Pod,internal,POD13_FB,Guarded individual can voltage and physical mirror test,test access RFQ,HOLD
+TP90034.1,Pod,internal,POD14,Guarded individual can voltage and physical mirror test,test access RFQ,HOLD
+TP90034.2,Pod,internal,POD_DOCK_N,Guarded individual can voltage and physical mirror test,test access RFQ,HOLD
+TP90034.3,Pod,internal,POD14_FB,Guarded individual can voltage and physical mirror test,test access RFQ,HOLD
+TP90035.1,Pod,internal,POD_BANK,Direct residual test before and after rebound interval,test access RFQ,HOLD
+TP90035.2,Pod,internal,POD_DOCK_N,Direct residual test before and after rebound interval,test access RFQ,HOLD
+TP90035.3,Pod,internal,POD_FB,Direct residual test before and after rebound interval,test access RFQ,HOLD
+J406.1,Pod,internal,POD_DOCK_P,Separate expansion carrier only,harness RFQ,HOLD
+J406.2,Pod,internal,POD_DOCK_N,Separate expansion carrier only,harness RFQ,HOLD
+J406.3,Pod,internal,POD_AUX,Separate expansion carrier only,harness RFQ,HOLD
+J406.4,Pod,internal,POD_RET,Separate expansion carrier only,harness RFQ,HOLD
+J406.5,Pod,internal,POD_A_P,Separate expansion carrier only,harness RFQ,HOLD
+J406.6,Pod,internal,POD_A_R,Separate expansion carrier only,harness RFQ,HOLD
+J406.7,Pod,internal,POD_B_P,Separate expansion carrier only,harness RFQ,HOLD
+J406.8,Pod,internal,POD_B_R,Separate expansion carrier only,harness RFQ,HOLD
+TP90036.1,Tee,internal,TAP12_FL_N,"FLT open-drain, default low. Only a qualified floating 3V3 test pull-up may query.",test access RFQ,HOLD
+TP90036.2,Tee,internal,AUX_R,"FLT open-drain, default low. Only a qualified floating 3V3 test pull-up may query.",test access RFQ,HOLD
+TP90037.1,Tee,internal,TAP12,Shrouded residual test pair,test access RFQ,HOLD
+TP90037.2,Tee,internal,AUX_R,Shrouded residual test pair,test access RFQ,HOLD
+TP90038.1,Tee,internal,TAP12,Shrouded residual test pair,test access RFQ,HOLD
+TP90038.2,Tee,internal,AUX_R,Shrouded residual test pair,test access RFQ,HOLD
+TP90039.1,Tee,internal,TAP12,Shrouded residual test pair,test access RFQ,HOLD
+TP90039.2,Tee,internal,AUX_R,Shrouded residual test pair,test access RFQ,HOLD
+TP90040.1,Tee,internal,OVA12_FL_N,"FLT open-drain, default low. Only a qualified floating 3V3 test pull-up may query.",test access RFQ,HOLD
+TP90040.2,Tee,internal,AUX_R,"FLT open-drain, default low. Only a qualified floating 3V3 test pull-up may query.",test access RFQ,HOLD
+TP90041.1,Tee,internal,OVA12,Shrouded residual test pair,test access RFQ,HOLD
+TP90041.2,Tee,internal,AUX_R,Shrouded residual test pair,test access RFQ,HOLD
+TP90042.1,Tee,internal,OVB12_FL_N,"FLT open-drain, default low. Only a qualified floating 3V3 test pull-up may query.",test access RFQ,HOLD
+TP90042.2,Tee,internal,AUX_R,"FLT open-drain, default low. Only a qualified floating 3V3 test pull-up may query.",test access RFQ,HOLD
+TP90043.1,Tee,internal,OVB12,Shrouded residual test pair,test access RFQ,HOLD
+TP90043.2,Tee,internal,AUX_R,Shrouded residual test pair,test access RFQ,HOLD
+J7801.1,Tee,Power,OVP5_A,Power R1,harness RFQ,HOLD
+J7802.1,Tee,Power,PGND,Power R1,harness RFQ,HOLD
+J7803.1,Tee,Power,OVP_A,Power R1,harness RFQ,HOLD
+J7804.1,Tee,Power,CLR_A_N,Power R1,harness RFQ,HOLD
+J7811.1,Tee,Power,OVP5_B,Power R1,harness RFQ,HOLD
+J7812.1,Tee,Power,PGND,Power R1,harness RFQ,HOLD
+J7813.1,Tee,Power,OVP_B,Power R1,harness RFQ,HOLD
+J7814.1,Tee,Power,CLR_B_N,Power R1,harness RFQ,HOLD
+J7821.1,Tee,Power,RET10,Power R1,harness RFQ,HOLD
+J7822.1,Tee,Power,PGND,Power R1,harness RFQ,HOLD
+J7823.1,Tee,Power,HV_LOCAL,Power R1,harness RFQ,HOLD
+J7824.1,Tee,Power,DUMP_D,Power R1,harness RFQ,HOLD
+J7825.1,Tee,Power,CAP_P,Power R1,harness RFQ,HOLD
+J7826.1,Tee,Power,PGND,Power R1,harness RFQ,HOLD
+J7827.1,Tee,Power,CAP_P,Power R1,harness RFQ,HOLD
+J7828.1,Tee,Power,PGND,Power R1,harness RFQ,HOLD
+J7401.1,Tee,Control,AUX_R,Control R1,harness RFQ,HOLD
+J7402.1,Tee,Control,CANL,Control R1,harness RFQ,HOLD
+J7403.1,Tee,Control,CANH,Control R1,harness RFQ,HOLD
+J7404.1,Tee,Control,CAN_5V,Control R1,harness RFQ,HOLD
+J7451.1,Tee,Control,RET10,Control R1,harness RFQ,HOLD
+J7452.1,Tee,Control,PGND,Control R1,harness RFQ,HOLD
+J7453.1,Tee,Control,RET10,Control R1,harness RFQ,HOLD
+J7454.1,Tee,Control,PGND,Control R1,harness RFQ,HOLD
+J1801.1,Tee,Control,CLK5_ISO,Control R1 sidecar input,harness RFQ,HOLD
+J1801.2,Tee,Control,CLK_A,Control R1 sidecar input,harness RFQ,HOLD
+J1801.3,Tee,Control,CLK_B,Control R1 sidecar input,harness RFQ,HOLD
+J1801.4,Tee,Control,CLK_R_ISO,Control R1 sidecar input,harness RFQ,HOLD
+J1802.1,Tee,Control,CLK5_ISO,Control R1 sidecar output,harness RFQ,HOLD
+J1802.2,Tee,Control,CLK_A,Control R1 sidecar output,harness RFQ,HOLD
+J1802.3,Tee,Control,CLK_B,Control R1 sidecar output,harness RFQ,HOLD
+J1802.4,Tee,Control,CLK_R_ISO,Control R1 sidecar output,harness RFQ,HOLD
+TP90044.1,Tee,internal,TAP12,Check local rails across both conductors,test access RFQ,HOLD
+TP90044.2,Tee,internal,OVA12,Check local rails across both conductors,test access RFQ,HOLD
+TP90044.3,Tee,internal,OVB12,Check local rails across both conductors,test access RFQ,HOLD
+TP90044.4,Tee,internal,AUX_R,Check local rails across both conductors,test access RFQ,HOLD
+J568.1,Front,Control,LV_FAST,Control R1,harness RFQ,HOLD
+J90003.1,Front,internal,LEG_H,Power copper only. Requires guarded tap ECO. No unprotected access.,assembly integration RFQ,HOLD
+TP401.1,Front,internal,BAT_RAW,Guarded independent test points,test access RFQ,HOLD
+TP401.2,Front,internal,PROT,Guarded independent test points,test access RFQ,HOLD
+TP401.3,Front,internal,LV_IN,Guarded independent test points,test access RFQ,HOLD
+TP401.4,Front,internal,MID,Guarded independent test points,test access RFQ,HOLD
+TP401.5,Front,internal,PGND,Guarded independent test points,test access RFQ,HOLD
+TP402.1,Front,internal,HG,Guarded independent test points,test access RFQ,HOLD
+TP402.2,Front,internal,DG,Guarded independent test points,test access RFQ,HOLD
+TP402.3,Front,internal,MID,Guarded independent test points,test access RFQ,HOLD
+TP402.4,Front,internal,VS,Guarded independent test points,test access RFQ,HOLD
+TP403.1,Front,internal,SNS_HI,Guarded independent test points,test access RFQ,HOLD
+TP403.2,Front,internal,SNS_LO,Guarded independent test points,test access RFQ,HOLD
+TP403.3,Front,internal,CS_P,Guarded independent test points,test access RFQ,HOLD
+J101.1,Front,internal,PORT_P,To harness red fused and black force poles,harness RFQ,HOLD
+J101.2,Front,internal,PORT_N,To harness red fused and black force poles,harness RFQ,HOLD
+TP1202.1,Front,Control,OUT_KN,Control R1 Kelvin wire,harness RFQ,HOLD
+TP1203.1,Front,Control,OUT_KP,Control R1 Kelvin wire,harness RFQ,HOLD
+TP8401.1,Front,Control,POST_KP,Control R1 Kelvin wire,harness RFQ,HOLD
+TP8402.1,Front,Control,POST_KN,Control R1 Kelvin wire,harness RFQ,HOLD
+J553.1,Front,Power,OUT_AN,Power R1,harness RFQ,HOLD
+J554.1,Front,Power,PGND,Power R1,harness RFQ,HOLD
+J560.1,Front,Control,BOOST_IN,Control R1,harness RFQ,HOLD
+J561.1,Front,Control,PGND,Control R1,harness RFQ,HOLD
+TP201.1,JawP,internal,K_P,Guarded independent test points,test access RFQ,HOLD
+TP201.2,JawP,internal,J_P,Guarded independent test points,test access RFQ,HOLD
+TP202.1,JawP,internal,M02P_T_DIV,Guarded independent test points,test access RFQ,HOLD
+TP202.2,JawP,internal,M02P_T_BUF,Guarded independent test points,test access RFQ,HOLD
+TP202.3,JawP,internal,M02P_ISO_GND,Guarded independent test points,test access RFQ,HOLD
+J7501.1,JawP,Control,SCLK_P,Control R1,harness RFQ,HOLD
+J7502.1,JawP,Control,DOUT_P,Control R1,harness RFQ,HOLD
+J7503.1,JawP,Control,DIN_P,Control R1,harness RFQ,HOLD
+J7504.1,JawP,Control,CS_N_P,Control R1,harness RFQ,HOLD
+J7505.1,JawP,Control,DRDY_P,Control R1,harness RFQ,HOLD
+J7506.1,JawP,Control,DIAG_P,Control R1,harness RFQ,HOLD
+J7507.1,JawP,Control,PULSE_P,Control R1,harness RFQ,HOLD
+J7508.1,JawP,Control,PGND,Control R1,harness RFQ,HOLD
+J90004.1,JawP,internal,SEN_K_P,H01 protected clamp pigtail. No excitation with contacts open,assembly integration RFQ,HOLD
+J90004.2,JawP,internal,SEN_J_P,H01 protected clamp pigtail. No excitation with contacts open,assembly integration RFQ,HOLD
+J90004.3,JawP,internal,SEN_V_P,H01 protected clamp pigtail. No excitation with contacts open,assembly integration RFQ,HOLD
+J90004.4,JawP,internal,SEN_TH_P,H01 protected clamp pigtail. No excitation with contacts open,assembly integration RFQ,HOLD
+J90004.5,JawP,internal,SEN_TL_P,H01 protected clamp pigtail. No excitation with contacts open,assembly integration RFQ,HOLD
+TP901.1,JawN,internal,J_N,Guarded independent test points,test access RFQ,HOLD
+TP901.2,JawN,internal,K_N,Guarded independent test points,test access RFQ,HOLD
+TP902.1,JawN,internal,M02N_T_DIV,Guarded independent test points,test access RFQ,HOLD
+TP902.2,JawN,internal,M02N_T_BUF,Guarded independent test points,test access RFQ,HOLD
+TP902.3,JawN,internal,M02N_ISO_GND,Guarded independent test points,test access RFQ,HOLD
+J7511.1,JawN,Control,SCLK_N,Control R1,harness RFQ,HOLD
+J7512.1,JawN,Control,DOUT_N,Control R1,harness RFQ,HOLD
+J7513.1,JawN,Control,DIN_N,Control R1,harness RFQ,HOLD
+J7514.1,JawN,Control,CS_N_N,Control R1,harness RFQ,HOLD
+J7515.1,JawN,Control,DRDY_N,Control R1,harness RFQ,HOLD
+J7516.1,JawN,Control,DIAG_N,Control R1,harness RFQ,HOLD
+J7517.1,JawN,Control,PULSE_N,Control R1,harness RFQ,HOLD
+J7518.1,JawN,Control,PGND,Control R1,harness RFQ,HOLD
+J90005.1,JawN,internal,SEN_K_N,H01 protected clamp pigtail. No excitation with contacts open,assembly integration RFQ,HOLD
+J90005.2,JawN,internal,SEN_J_N,H01 protected clamp pigtail. No excitation with contacts open,assembly integration RFQ,HOLD
+J90005.3,JawN,internal,SEN_V_N,H01 protected clamp pigtail. No excitation with contacts open,assembly integration RFQ,HOLD
+J90005.4,JawN,internal,SEN_TH_N,H01 protected clamp pigtail. No excitation with contacts open,assembly integration RFQ,HOLD
+J90005.5,JawN,internal,SEN_TL_N,H01 protected clamp pigtail. No excitation with contacts open,assembly integration RFQ,HOLD
+TP301.1,Raw,internal,SNS_HI,Guarded independent test points,test access RFQ,HOLD
+TP301.2,Raw,internal,SNS_LO,Guarded independent test points,test access RFQ,HOLD
+TP301.3,Raw,internal,VPOST_A,Guarded independent test points,test access RFQ,HOLD
+TP301.4,Raw,internal,VRAW_A,Guarded independent test points,test access RFQ,HOLD
+TP301.5,Raw,internal,IBAT_A,Guarded independent test points,test access RFQ,HOLD
+TP301.6,Raw,internal,PGND,Guarded independent test points,test access RFQ,HOLD
+TP302.1,Raw,internal,VPROT_A,Guarded independent test points,test access RFQ,HOLD
+TP302.2,Raw,internal,VLV_A,Guarded independent test points,test access RFQ,HOLD
+TP302.3,Raw,internal,VHV_A,Guarded independent test points,test access RFQ,HOLD
+TP302.4,Raw,internal,VBUS_A,Guarded independent test points,test access RFQ,HOLD
+TP302.5,Raw,internal,VTEE_A,Guarded independent test points,test access RFQ,HOLD
+TP302.6,Raw,internal,PGND,Guarded independent test points,test access RFQ,HOLD
+J7521.1,Raw,Control,VPOST_A_IN,Control R1. Buffered low voltage only,harness RFQ,HOLD
+J7522.1,Raw,Control,VRAW_A_IN,Control R1. Buffered low voltage only,harness RFQ,HOLD
+J7523.1,Raw,Control,VPROT_A,Control R1. Buffered low voltage only,harness RFQ,HOLD
+J7524.1,Raw,Control,VLV_A,Control R1. Buffered low voltage only,harness RFQ,HOLD
+J7525.1,Raw,Control,VHV_A,Control R1. Buffered low voltage only,harness RFQ,HOLD
+J7526.1,Raw,Control,VBUS_A,Control R1. Buffered low voltage only,harness RFQ,HOLD
+J7527.1,Raw,Control,T_AMB,Control R1. Buffered low voltage only,harness RFQ,HOLD
+J7528.1,Raw,Control,PGND,Control R1. Buffered low voltage only,harness RFQ,HOLD
+J7601.1,Station,Control,FAULT_N,Control R1,harness RFQ,HOLD
+J7602.1,Station,Control,PORT_LOCKED,Control R1,harness RFQ,HOLD
+J7603.1,Station,Control,SAFE_OFF,Control R1,harness RFQ,HOLD
+J7604.1,Station,Control,MAIN_FB,Control R1,harness RFQ,HOLD
+J7605.1,Station,Control,PRE_FB,Control R1,harness RFQ,HOLD
+J7606.1,Station,Control,K_OUT_FB,Control R1,harness RFQ,HOLD
+J7607.1,Station,Control,FRONT_OK,Control R1,harness RFQ,HOLD
+J7608.1,Station,Control,PROOF_OK,Control R1,harness RFQ,HOLD
+J7611.1,Station,Control,PERMIT,Control R1,harness RFQ,HOLD
+J7612.1,Station,Control,FRONT_REQ,Control R1,harness RFQ,HOLD
+J7613.1,Station,Control,EXT_OK,Control R1,harness RFQ,HOLD
+J7614.1,Station,Control,RET_OK,Control R1,harness RFQ,HOLD
+J7615.1,Station,Control,BRANCH_TRIP,Control R1,harness RFQ,HOLD
+J7616.1,Station,Control,INPUT_LOSS,Control R1,harness RFQ,HOLD
+J7617.1,Station,Control,BR_CLEAR,Control R1,harness RFQ,HOLD
+J7618.1,Station,Control,PGND,Control R1,harness RFQ,HOLD
+TP8403.1,Station,Control,PACK_PWM,Control R1. Probe needs dedicated wire/strain review.,harness RFQ,HOLD
+TP8404.1,Station,Control,POST_AVG,Control R1. Probe needs dedicated wire/strain review.,harness RFQ,HOLD
+TP8405.1,Station,Control,PACK_SET,Control R1. Probe needs dedicated wire/strain review.,harness RFQ,HOLD
+TP1216.1,Station,Control,PACK_OC,Control R1. Probe needs dedicated wire/strain review.,harness RFQ,HOLD
+TP1304.1,Station,Control,HARD_OK,Control R1. Probe needs dedicated wire/strain review.,harness RFQ,HOLD
+TP1305.1,Station,Control,CLK_OK,Control R1. Probe needs dedicated wire/strain review.,harness RFQ,HOLD
+TP1309.1,Station,Control,FAST_TRIP,Control R1. Probe needs dedicated wire/strain review.,harness RFQ,HOLD
+TP1312.1,Station,Control,FAST_PLUS,Control R1. Probe needs dedicated wire/strain review.,harness RFQ,HOLD
+TP1351.1,Station,Control,PWM_REQ,Control R1. Probe needs dedicated wire/strain review.,harness RFQ,HOLD
+TP1207.1,Station,Control,POWER_OK,Control R1. Probe needs dedicated wire/strain review.,harness RFQ,HOLD
+TP90045.1,Station,internal,LOCAL_ARM_A,Independent reset timing test,test access RFQ,HOLD
+TP90045.2,Station,internal,LOCAL_ARM_B,Independent reset timing test,test access RFQ,HOLD
+TP90045.3,Station,internal,ALL_DEAD,Independent reset timing test,test access RFQ,HOLD
+TP90045.4,Station,internal,RESET_SAFE,Independent reset timing test,test access RFQ,HOLD
+TP90045.5,Station,internal,SAFE3,Independent reset timing test,test access RFQ,HOLD
+TP90045.6,Station,internal,PGND,Independent reset timing test,test access RFQ,HOLD
+J564.1,Disconnect,Control,ISO_GATE,Control R1,harness RFQ,HOLD
+J565.1,Disconnect,Control,ISO_SRC,Control R1,harness RFQ,HOLD
+J104.1,Disconnect,internal,BUS_TAP,"Branch terminals, force pair, both ends independently protected",harness RFQ,HOLD
+J104.2,Disconnect,internal,TEE_N,"Branch terminals, force pair, both ends independently protected",harness RFQ,HOLD
+J90006.1,Disconnect,internal,HEALTH_IN,Source upstream and downstream cavity assignment in Bindings,assembly integration RFQ,HOLD
+J90006.2,Disconnect,internal,HEALTH_OUT,Source upstream and downstream cavity assignment in Bindings,assembly integration RFQ,HOLD
+J90006.3,Disconnect,internal,DOCK_IN,Source upstream and downstream cavity assignment in Bindings,assembly integration RFQ,HOLD
+J90006.4,Disconnect,internal,DOCK_OUT,Source upstream and downstream cavity assignment in Bindings,assembly integration RFQ,HOLD
+J90006.5,Disconnect,internal,TEE_P,Source upstream and downstream cavity assignment in Bindings,assembly integration RFQ,HOLD
+J90006.6,Disconnect,internal,TEE_N,Source upstream and downstream cavity assignment in Bindings,assembly integration RFQ,HOLD
+J90006.7,Disconnect,internal,AUX12,Source upstream and downstream cavity assignment in Bindings,assembly integration RFQ,HOLD
+J90006.8,Disconnect,internal,AUX_R,Source upstream and downstream cavity assignment in Bindings,assembly integration RFQ,HOLD
