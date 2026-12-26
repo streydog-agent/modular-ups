@@ -1,0 +1,417 @@
+Project,Ref,Type,Previous,Compact_old,Compact_new,Variant,Reason,Status
+Brake,R5016,DNP,DNP,0,0,DNP,Existing open link,HOLD
+Carrier,R2504,DNP,DNP,0,0,DNP,Existing open link,HOLD
+Collector,R90001,DNP,DNP,0,0,DNP,Existing open link,HOLD
+Collector,R90006,DNP,DNP,0,0,DNP,Existing open link,HOLD
+Control,C741,FIT,100n X7R,3,0,DNP,J7451 V5 wired directly,HOLD
+Control,C751,FIT,100n X7R,3,0,DNP,J7453 V3V3 wired directly,HOLD
+Control,C8202,FIT,220p 50V C0G,3,0,DNP,J670 protected 10.5 V class tap,HOLD
+Control,D8200,FIT,DFLS1100Q-7,3,0,DNP,J670 protected 10.5 V class tap,HOLD
+Control,JP602,DNP,DNP OPEN PWM lock,0,0,DNP,Existing open link,HOLD
+Control,L702,FIT,10u SRN4018,3,0,DNP,J7451 V5 wired directly,HOLD
+Control,L703,FIT,6u8 SRN4018,3,0,DNP,J7453 V3V3 wired directly,HOLD
+Control,L8200,FIT,SRN4018-4R7M,3,0,DNP,J670 protected 10.5 V class tap,HOLD
+Control,R535,DNP,SELECT CREST,0,0,DNP,Existing open link,HOLD
+Control,R546,DNP,SELECT RMS,0,0,DNP,Existing open link,HOLD
+Control,R740,FIT,52k3 0.1%,3,0,DNP,J7451 V5 wired directly,HOLD
+Control,R741,FIT,10k0 0.1%,3,0,DNP,J7451 V5 wired directly,HOLD
+Control,R742,FIT,31k2 0.1%,3,0,DNP,J7453 V3V3 wired directly,HOLD
+Control,R743,FIT,10k0 0.1%,3,0,DNP,J7453 V3V3 wired directly,HOLD
+Control,R8200,FIT,47k,3,0,DNP,J670 protected 10.5 V class tap,HOLD
+Control,R8201,FIT,90k9 0.1%,3,0,DNP,J670 protected 10.5 V class tap,HOLD
+Control,R8202,FIT,12k 0.1%,3,0,DNP,J670 protected 10.5 V class tap,HOLD
+Control,R8203,FIT,249k 0.1%,3,3,16k2 0.01% PLT0603Z1622LST1,U8200 total error 0.05%,HOLD
+Control,R8204,FIT,442R 0.1%,3,3,33R2 0.1% TNPW060333R2BEEA,U8200 total error 0.40%,HOLD
+Control,R8205,FIT,9k53 0.1%,3,3,619R 0.01% PLT0603Z6190LST1,U8200 total error 0.05%,HOLD
+Control,R8405,DNP,SELECT POST,0,0,DNP,Existing open link,HOLD
+Control,R8408,DNP,SELECT BOOST,0,0,DNP,Existing open link,HOLD
+Control,U702,FIT,AP63200WU-7,3,0,DNP,J7451 V5 wired directly,HOLD
+Control,U703,FIT,AP63200WU-7,3,0,DNP,J7453 V3V3 wired directly,HOLD
+Control,U8103,FIT,LM2733XMF/NOPB,3,0,DNP,J670 protected 10.5 V class tap,HOLD
+Cooling,C90196,BUY,C5750X7R1H106K230KB,3,0,DNP,Unheld SYS12 via F1401 and K90015 directly to U90170,HOLD
+Cooling,C90222,BUY,GRM31CR71E106KA12L,3,0,DNP,Unheld SYS12 via F1401 and K90015 directly to U90170,HOLD
+Cooling,C90223,BUY,GRM188R71H104KA93D,3,0,DNP,Unheld SYS12 via F1401 and K90015 directly to U90170,HOLD
+Cooling,C90224,BUY,GRM188R71H104KA93D,3,0,DNP,Unheld SYS12 via F1401 and K90015 directly to U90170,HOLD
+Cooling,C90225,BUY,GRM188R71H104KA93D,3,0,DNP,Unheld SYS12 via F1401 and K90015 directly to U90170,HOLD
+Cooling,C90226,BUY,GRM188R71H104KA93D,3,0,DNP,Unheld SYS12 via F1401 and K90015 directly to U90170,HOLD
+Cooling,C90227,BUY,GRM1885C1H330JA01D,3,0,DNP,Unheld SYS12 via F1401 and K90015 directly to U90170,HOLD
+Cooling,C90228,BUY,GRM1885C1H821JA01D,3,0,DNP,Unheld SYS12 via F1401 and K90015 directly to U90170,HOLD
+Cooling,D90011,BUY,STTH2R02A,3,0,DNP,Unheld SYS12 via F1401 and K90015 directly to U90170,HOLD
+Cooling,L90011,BUY,744065100,3,0,DNP,Unheld SYS12 via F1401 and K90015 directly to U90170,HOLD
+Cooling,Q90011,BUY,BSS138W-7-F,3,0,DNP,Unheld SYS12 via F1401 and K90015 directly to U90170,HOLD
+Cooling,Q90012,BUY,MMBTA56-7-F,3,0,DNP,Unheld SYS12 via F1401 and K90015 directly to U90170,HOLD
+Cooling,R90204,BUY,RC0603FR-0710KL,3,0,DNP,Unheld SYS12 via F1401 and K90015 directly to U90170,HOLD
+Cooling,R90322,BUY,RC0603FR-07100KL,3,0,DNP,Unheld SYS12 via F1401 and K90015 directly to U90170,HOLD
+Cooling,R90323,BUY,RC0603FR-07100KL,3,0,DNP,Unheld SYS12 via F1401 and K90015 directly to U90170,HOLD
+Cooling,R90324,BUY,RC0603FR-0756KL,3,0,DNP,Unheld SYS12 via F1401 and K90015 directly to U90170,HOLD
+Cooling,R90325,BUY,RC0603FR-0710KL,3,0,DNP,Unheld SYS12 via F1401 and K90015 directly to U90170,HOLD
+Cooling,R90326,BUY,RC0603FR-0735K7L,3,0,DNP,Unheld SYS12 via F1401 and K90015 directly to U90170,HOLD
+Cooling,R90327,BUY,RT0603BRD071ML,3,0,DNP,Unheld SYS12 via F1401 and K90015 directly to U90170,HOLD
+Cooling,R90328,BUY,RT0603BRD0790K9L,3,0,DNP,Unheld SYS12 via F1401 and K90015 directly to U90170,HOLD
+Cooling,R90329,BUY,RC0603FR-0710KL,3,0,DNP,Unheld SYS12 via F1401 and K90015 directly to U90170,HOLD
+Cooling,R90330,BUY,RC0603FR-0740K2L,3,0,DNP,Unheld SYS12 via F1401 and K90015 directly to U90170,HOLD
+Cooling,R90339,BUY,RC1210FR-0710KL,3,0,DNP,Unheld SYS12 via F1401 and K90015 directly to U90170,HOLD
+Cooling,R90346,DNP,DNP,0,0,DNP,Existing open link,HOLD
+Cooling,U90145,BUY,LTC3115IDHD-1#PBF,3,0,DNP,Unheld SYS12 via F1401 and K90015 directly to U90170,HOLD
+Disconnect,C90176,BUY,GRM21BR71E105KA99L,3,0,DNP,Replace input isolator with floating drive X9650,HOLD
+Disconnect,C90177,BUY,GRM21BR71E105KA99L,3,0,DNP,Replace input isolator with floating drive X9650,HOLD
+Disconnect,C90179,BUY,GRM188R71H104KA93D,3,0,DNP,Replace input isolator with floating drive X9650,HOLD
+Disconnect,C90180,BUY,GRM21BR71E105KA99L,3,0,DNP,Replace input isolator with floating drive X9650,HOLD
+Disconnect,C90181,BUY,GRM188R71H104KA93D,3,0,DNP,Replace input isolator with floating drive X9650,HOLD
+Disconnect,C90191,BUY,GRM188R71H104KA93D,3,0,DNP,Replace isolated tee driver with floating drive X9652,HOLD
+Disconnect,C90192,BUY,GRM21BR71E105KA99L,3,0,DNP,Replace isolated tee driver with floating drive X9652,HOLD
+Disconnect,C90193,BUY,CKG57KX7R2A225M335JH,3,0,DNP,Replace isolated tee driver with floating drive X9652,HOLD
+Disconnect,C90194,BUY,CKG57KX7R1C156M335JH,3,0,DNP,Replace isolated tee driver with floating drive X9652,HOLD
+Disconnect,C90195,BUY,CKG57NC0G2E304J500JH,3,0,DNP,Replace isolated tee driver with floating drive X9652,HOLD
+Disconnect,K90011,RFQ,RFQ-K,3,0,DNP,Unswitched W9601 and T19 direct. Remove old command and feedback,HOLD
+Disconnect,R90183,BUY,RC2512FR-07412RL,3,0,DNP,Replace input isolator with floating drive X9650,HOLD
+Disconnect,R90186,BUY,RC0603FR-072R2L,3,0,DNP,Replace input isolator with floating drive X9650,HOLD
+Disconnect,R90187,BUY,RC0603FR-072R2L,3,0,DNP,Replace input isolator with floating drive X9650,HOLD
+Disconnect,R90188,DNP,DNP,0,0,DNP,Existing open link,HOLD
+Disconnect,R90190,DNP,DNP,0,0,DNP,Existing open link,HOLD
+Disconnect,R90196,BUY,RC0603FR-0720KL,3,0,DNP,Replace isolated tee driver with floating drive X9652,HOLD
+Disconnect,R90198,DNP,DNP,0,0,DNP,Existing open link,HOLD
+Disconnect,R90199,BUY,RC0603FR-072R2L,3,0,DNP,Replace isolated tee driver with floating drive X9652,HOLD
+Disconnect,R90200,BUY,RC2010FR-071KL,3,0,DNP,Replace isolated tee driver with floating drive X9652,HOLD
+Disconnect,U90130,BUY,SCWN03A-12,3,0,DNP,Replace input isolator with floating drive X9650,HOLD
+Disconnect,U90131,BUY,UCC5350SBDR,3,0,DNP,Replace input isolator with floating drive X9650,HOLD
+Disconnect,U90137,BUY,UCC27511DBVR,3,0,DNP,Replace isolated tee driver with floating drive X9652,HOLD
+Disconnect,U90138,BUY,TPSI3052QDWZRQ1,3,0,DNP,Replace isolated tee driver with floating drive X9652,HOLD
+Front,JP401,DNP,DNP,0,0,DNP,Existing open link,HOLD
+Front,R90170,DNP,DNP,0,0,DNP,Existing open link,HOLD
+Guardian,C90067,BUY,GRM21BR71E105KA99L,1,0,DNP,Protected cut A pair,HOLD
+Guardian,C90068,BUY,GRM21BR71E105KA99L,1,0,DNP,Protected cut A pair,HOLD
+Guardian,C90069,BUY,GRM31CR71E106KA12L,1,0,DNP,Protected cut A pair,HOLD
+Guardian,C90070,BUY,GRM188R71H104KA93D,1,0,DNP,Protected cut A pair,HOLD
+Guardian,C90071,BUY,GRM32ER71E226KE15L,1,0,DNP,Protected cut A pair,HOLD
+Guardian,C90072,BUY,GRM32ER71E226KE15L,1,0,DNP,Protected cut A pair,HOLD
+Guardian,C90086,BUY,GRM21BR71E105KA99L,1,0,DNP,Protected cut B pair,HOLD
+Guardian,C90087,BUY,GRM21BR71E105KA99L,1,0,DNP,Protected cut B pair,HOLD
+Guardian,C90088,BUY,GRM31CR71E106KA12L,1,0,DNP,Protected cut B pair,HOLD
+Guardian,C90089,BUY,GRM188R71H104KA93D,1,0,DNP,Protected cut B pair,HOLD
+Guardian,C90090,BUY,GRM32ER71E226KE15L,1,0,DNP,Protected cut B pair,HOLD
+Guardian,C90091,BUY,GRM32ER71E226KE15L,1,0,DNP,Protected cut B pair,HOLD
+Guardian,L90005,BUY,SRN6045-100M,1,0,DNP,Protected cut A pair,HOLD
+Guardian,L90006,BUY,SRN6045-100M,1,0,DNP,Protected cut B pair,HOLD
+Guardian,R90086,DNP,DNP,0,0,DNP,Existing open link,HOLD
+Guardian,R90087,DNP,DNP,0,0,DNP,Existing open link,HOLD
+Guardian,R90090,BUY,RC2512FR-07412RL,1,0,DNP,Protected cut A pair,HOLD
+Guardian,R90091,RFQ,OPEN,1,0,DNP,Protected cut A pair,HOLD
+Guardian,R90092,BUY,RT0603BRD0710KL,1,0,DNP,Protected cut A pair,HOLD
+Guardian,R90100,DNP,DNP,0,0,DNP,Existing open link,HOLD
+Guardian,R90101,DNP,DNP,0,0,DNP,Existing open link,HOLD
+Guardian,R90104,BUY,RC2512FR-07412RL,1,0,DNP,Protected cut B pair,HOLD
+Guardian,R90105,RFQ,OPEN,1,0,DNP,Protected cut B pair,HOLD
+Guardian,R90106,BUY,RT0603BRD0710KL,1,0,DNP,Protected cut B pair,HOLD
+Guardian,U90042,BUY,SCWN03A-12,1,0,DNP,Protected cut A pair,HOLD
+Guardian,U90043,BUY,TPS54302DDCR,1,0,DNP,Protected cut A pair,HOLD
+Guardian,U90060,BUY,SCWN03A-12,1,0,DNP,Protected cut B pair,HOLD
+Guardian,U90061,BUY,TPS54302DDCR,1,0,DNP,Protected cut B pair,HOLD
+HeadBias,C90007,BUY,GRM188R71H104KA93D,1,0,DNP,Retire HOLD12 bank and old converter feed,HOLD
+HeadBias,C90008,BUY,GRM21BR71E105KA99L,1,0,DNP,Retire HOLD12 bank and old converter feed,HOLD
+HeadBias,C90009,BUY,ECA1EHG472,1,0,DNP,Retire HOLD12 bank and old converter feed,HOLD
+HeadBias,C90010,BUY,ECA1EHG472,1,0,DNP,Retire HOLD12 bank and old converter feed,HOLD
+HeadBias,C90011,BUY,ECA1EHG472,1,0,DNP,Retire HOLD12 bank and old converter feed,HOLD
+HeadBias,C90012,BUY,ECA1EHG472,1,0,DNP,Retire HOLD12 bank and old converter feed,HOLD
+HeadBias,C90013,BUY,ECA1EHG472,1,0,DNP,Retire HOLD12 bank and old converter feed,HOLD
+HeadBias,C90014,BUY,ECA1EHG472,1,0,DNP,Retire HOLD12 bank and old converter feed,HOLD
+HeadBias,C90015,BUY,GRM21BR71E105KA99L,1,0,DNP,Replace island primaries and preloads,HOLD
+HeadBias,C90016,BUY,GRM21BR71E105KA99L,1,0,DNP,Replace island primaries and preloads,HOLD
+HeadBias,C90017,BUY,GRM21BR71E105KA99L,1,0,DNP,Replace island primaries and preloads,HOLD
+HeadBias,C90018,BUY,GRM21BR71E105KA99L,1,0,DNP,Replace island primaries and preloads,HOLD
+HeadBias,C90019,BUY,GRM21BR71E105KA99L,1,0,DNP,Replace island primaries and preloads,HOLD
+HeadBias,C90020,BUY,GRM21BR71E105KA99L,1,0,DNP,Replace island primaries and preloads,HOLD
+HeadBias,C90021,BUY,GRM21BR71E105KA99L,1,0,DNP,Replace island primaries and preloads,HOLD
+HeadBias,C90022,BUY,GRM21BR71E105KA99L,1,0,DNP,Replace island primaries and preloads,HOLD
+HeadBias,C90023,BUY,GRM31CR71E106KA12L,1,0,DNP,Replace island primaries and preloads,HOLD
+HeadBias,C90024,BUY,GRM188R71H104KA93D,1,0,DNP,Replace island primaries and preloads,HOLD
+HeadBias,C90025,BUY,GRM32ER71E226KE15L,1,0,DNP,Replace island primaries and preloads,HOLD
+HeadBias,C90026,BUY,GRM32ER71E226KE15L,1,0,DNP,Replace island primaries and preloads,HOLD
+HeadBias,C90030,BUY,GRM21BR71E105KA99L,1,0,DNP,Brake and monitor use protected direct feeds,HOLD
+HeadBias,C90031,BUY,GRM21BR71E105KA99L,1,0,DNP,Brake and monitor use protected direct feeds,HOLD
+HeadBias,C90032,BUY,GRM31CR71E106KA12L,1,0,DNP,Brake and monitor use protected direct feeds,HOLD
+HeadBias,C90033,BUY,GRM188R71H104KA93D,1,0,DNP,Brake and monitor use protected direct feeds,HOLD
+HeadBias,C90034,BUY,GRM32ER71E226KE15L,1,0,DNP,Brake and monitor use protected direct feeds,HOLD
+HeadBias,C90035,BUY,GRM32ER71E226KE15L,1,0,DNP,Brake and monitor use protected direct feeds,HOLD
+HeadBias,C90036,BUY,GRM21BR71E105KA99L,1,0,DNP,Brake and monitor use protected direct feeds,HOLD
+HeadBias,C90037,BUY,GRM21BR71E105KA99L,1,0,DNP,Brake and monitor use protected direct feeds,HOLD
+HeadBias,D3801,BUY,SS34,1,0,DNP,Retain sidecar limiter after guarded clock feed,HOLD
+HeadBias,F2502,RFQ,OPEN,1,0,DNP,Retire HOLD12 bank and old converter feed,HOLD
+HeadBias,F3801,RFQ,OPEN,1,0,DNP,Retain sidecar limiter after guarded clock feed,HOLD
+HeadBias,L90001,BUY,SRN6045-100M,1,0,DNP,Replace island primaries and preloads,HOLD
+HeadBias,L90002,BUY,SRN6045-100M,1,0,DNP,Brake and monitor use protected direct feeds,HOLD
+HeadBias,R90011,BUY,RT0603BRD07750KL,1,0,DNP,Retire HOLD12 bank and old converter feed,HOLD
+HeadBias,R90012,BUY,RT0603BRD07100KL,1,0,DNP,Retire HOLD12 bank and old converter feed,HOLD
+HeadBias,R90013,BUY,RT0603BRD07105KL,1,0,DNP,Retire HOLD12 bank and old converter feed,HOLD
+HeadBias,R90014,BUY,RT0603BRD0710KL,1,0,DNP,Retire HOLD12 bank and old converter feed,HOLD
+HeadBias,R90015,RFQ,OPEN,1,0,DNP,Retire HOLD12 bank and old converter feed,HOLD
+HeadBias,R90016,BUY,RC0603FR-07100RL,1,0,DNP,Retire HOLD12 bank and old converter feed,HOLD
+HeadBias,R90017,BUY,RC0603FR-0747KL,1,0,DNP,Retire HOLD12 bank and old converter feed,HOLD
+HeadBias,R90018,BUY,RC0603FR-0710KL,1,0,DNP,Retire HOLD12 bank and old converter feed,HOLD
+HeadBias,R90019,BUY,RC0603FR-0710KL,1,0,DNP,Retire HOLD12 bank and old converter feed,HOLD
+HeadBias,R90020,BUY,RC0603FR-0710KL,1,0,DNP,Retire HOLD12 bank and old converter feed,HOLD
+HeadBias,R90021,BUY,RC0603FR-0710KL,1,0,DNP,Retire HOLD12 bank and old converter feed,HOLD
+HeadBias,R90022,BUY,RC0603FR-0710KL,1,0,DNP,Retire HOLD12 bank and old converter feed,HOLD
+HeadBias,R90023,BUY,RC0603FR-0710KL,1,0,DNP,Retire HOLD12 bank and old converter feed,HOLD
+HeadBias,R90024,BUY,RC0603FR-074K7L,1,0,DNP,Replace island primaries and preloads,HOLD
+HeadBias,R90025,BUY,RC0603FR-074K7L,1,0,DNP,Replace island primaries and preloads,HOLD
+HeadBias,R90026,BUY,RC0603FR-074K7L,1,0,DNP,Replace island primaries and preloads,HOLD
+HeadBias,R90027,BUY,RC0603FR-074K7L,1,0,DNP,Replace island primaries and preloads,HOLD
+HeadBias,R90028,RFQ,OPEN,1,0,DNP,Replace island primaries and preloads,HOLD
+HeadBias,R90029,BUY,RT0603BRD0710KL,1,0,DNP,Replace island primaries and preloads,HOLD
+HeadBias,R90030,BUY,RC0603FR-074K7L,1,0,DNP,Retain sidecar limiter after guarded clock feed,HOLD
+HeadBias,R90034,BUY,RC2512FR-07412RL,1,0,DNP,Brake and monitor use protected direct feeds,HOLD
+HeadBias,R90035,RFQ,OPEN,1,0,DNP,Brake and monitor use protected direct feeds,HOLD
+HeadBias,R90036,BUY,RT0603BRD0710KL,1,0,DNP,Brake and monitor use protected direct feeds,HOLD
+HeadBias,R90037,BUY,RC0603FR-074K7L,1,0,DNP,Brake and monitor use protected direct feeds,HOLD
+HeadBias,U3802,BUY,SCWN03A-05,1,0,DNP,Retain sidecar limiter after guarded clock feed,HOLD
+HeadBias,U90003,BUY,TPS259470LRPWR,1,0,DNP,Retire HOLD12 bank and old converter feed,HOLD
+HeadBias,U90004,BUY,SCWN03A-05,1,0,DNP,Replace island primaries and preloads,HOLD
+HeadBias,U90005,BUY,SCWN03A-05,1,0,DNP,Replace island primaries and preloads,HOLD
+HeadBias,U90006,BUY,SCWN03A-05,1,0,DNP,Replace island primaries and preloads,HOLD
+HeadBias,U90007,BUY,SCWN03A-05,1,0,DNP,Replace island primaries and preloads,HOLD
+HeadBias,U90008,BUY,TPS54302DDCR,1,0,DNP,Replace island primaries and preloads,HOLD
+HeadBias,U90010,BUY,SCWN03A-12,1,0,DNP,Brake and monitor use protected direct feeds,HOLD
+HeadBias,U90011,BUY,TPS54302DDCR,1,0,DNP,Brake and monitor use protected direct feeds,HOLD
+HeadBias,U90012,BUY,SCWN03A-12,1,0,DNP,Brake and monitor use protected direct feeds,HOLD
+Inverter,INV90002,BUY,NTS-1700-148US,0,0,DNP,Expansion only,HOLD
+Inverter,K90003,BUY,LC1D18JD,0,0,DNP,Expansion only,HOLD
+Inverter,K90005,BUY,LC1D18JD,0,0,DNP,Expansion only,HOLD
+Inverter,U90067,DNP,DNP,0,0,DNP,Existing open link,HOLD
+Inverter,U90071,RFQ,RFQ-U,1,0,DNP,Switched coil supply only via U94007 and U94008,HOLD
+JawN,C901,BUY,GRM31CR71E106KA12L,3,0,DNP,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer,HOLD
+JawN,C90148,BUY,GRM188R71H104KA93D,3,0,DNP,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer,HOLD
+JawN,C90149,BUY,GRM188R71H104KA93D,3,0,DNP,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer,HOLD
+JawN,C90150,BUY,GRM188R71H104KA93D,3,0,DNP,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer,HOLD
+JawN,C902,BUY,GRM21BR71E105KA99L,3,0,DNP,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer,HOLD
+JawN,C903,BUY,GRM188R71H103KA01D,3,0,DNP,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer,HOLD
+JawN,C904,BUY,GRM31CR71E106KA12L,3,0,DNP,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer,HOLD
+JawN,C905,BUY,GRM21BR71E105KA99L,3,0,DNP,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer,HOLD
+JawN,C906,BUY,GRM188R71H103KA01D,3,0,DNP,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer,HOLD
+JawN,C907,BUY,GRM188R71H104KA93D,3,0,DNP,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer,HOLD
+JawN,C908,BUY,GRM188R71H104KA93D,3,0,DNP,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer,HOLD
+JawN,C909,BUY,GRM188R71H104KA93D,3,0,DNP,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer,HOLD
+JawN,C910,BUY,GRM188R71H104KA93D,3,0,DNP,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer,HOLD
+JawN,C911,BUY,GRM21BR71E105KA99L,3,0,DNP,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer,HOLD
+JawN,C912,RFQ,OPEN,3,0,DNP,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer,HOLD
+JawN,C913,BUY,GRM1885C1H101JA01D,3,0,DNP,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer,HOLD
+JawN,C914,BUY,GRM1885C1H101JA01D,3,0,DNP,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer,HOLD
+JawN,C915,BUY,GRM188R71H104KA93D,3,0,DNP,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer,HOLD
+JawN,C916,BUY,GRM188R71H102KA01D,3,0,DNP,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer,HOLD
+JawN,D901,RFQ,OPEN,3,0,DNP,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer,HOLD
+JawN,D902,RFQ,OPEN,3,0,DNP,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer,HOLD
+JawN,FB901,BUY,BLM18AG601SN1D,3,0,DNP,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer,HOLD
+JawN,R901,BUY,RC0603FR-0710KL,3,0,DNP,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer,HOLD
+JawN,R902,BUY,RC0603FR-0710KL,3,0,DNP,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer,HOLD
+JawN,R903,BUY,RC0603FR-0747KL,3,0,DNP,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer,HOLD
+JawN,R904,BUY,RC0603FR-0710KL,3,0,DNP,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer,HOLD
+JawN,R905,BUY,RC0603FR-0710KL,3,0,DNP,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer,HOLD
+JawN,R906,BUY,RC0603FR-0710KL,3,0,DNP,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer,HOLD
+JawN,R907,BUY,RC0603FR-0710KL,3,0,DNP,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer,HOLD
+JawN,R908,BUY,RC0603FR-071ML,3,0,DNP,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer,HOLD
+JawN,R909,BUY,RC0603FR-071ML,3,0,DNP,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer,HOLD
+JawN,R910,BUY,RT0603BRD0720KL,3,0,DNP,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer,HOLD
+JawN,R911,BUY,RC0603FR-07100RL,3,0,DNP,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer,HOLD
+JawN,R912,BUY,RC0603FR-07470RL,3,0,DNP,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer,HOLD
+JawN,U901,BUY,ISOW7741DFMR,3,0,DNP,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer,HOLD
+JawN,U902,BUY,ISO7710DR,3,0,DNP,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer,HOLD
+JawN,U903,BUY,ADS1220IPWR,3,0,DNP,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer,HOLD
+JawN,U904,RFQ,RFQ-U904,3,0,DNP,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer,HOLD
+JawN,U905,RFQ,RFQ-U905,3,0,DNP,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer,HOLD
+JawN,U906,BUY,TLV9001IDBVR,3,0,DNP,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer,HOLD
+JawN,U907,RFQ,RFQ-U907,3,0,DNP,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer,HOLD
+JawN,U908,RFQ,RFQ-U908,3,0,DNP,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer,HOLD
+JawN,U909,BUY,LTV-817S,3,0,DNP,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer,HOLD
+JawP,C201,BUY,GRM31CR71E106KA12L,3,0,DNP,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer,HOLD
+JawP,C202,BUY,GRM21BR71E105KA99L,3,0,DNP,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer,HOLD
+JawP,C203,BUY,GRM188R71H103KA01D,3,0,DNP,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer,HOLD
+JawP,C204,BUY,GRM31CR71E106KA12L,3,0,DNP,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer,HOLD
+JawP,C205,BUY,GRM21BR71E105KA99L,3,0,DNP,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer,HOLD
+JawP,C206,BUY,GRM188R71H103KA01D,3,0,DNP,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer,HOLD
+JawP,C207,BUY,GRM188R71H104KA93D,3,0,DNP,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer,HOLD
+JawP,C208,BUY,GRM188R71H104KA93D,3,0,DNP,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer,HOLD
+JawP,C209,BUY,GRM188R71H104KA93D,3,0,DNP,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer,HOLD
+JawP,C210,BUY,GRM188R71H104KA93D,3,0,DNP,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer,HOLD
+JawP,C211,BUY,GRM21BR71E105KA99L,3,0,DNP,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer,HOLD
+JawP,C212,RFQ,OPEN,3,0,DNP,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer,HOLD
+JawP,C213,BUY,GRM1885C1H101JA01D,3,0,DNP,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer,HOLD
+JawP,C214,BUY,GRM1885C1H101JA01D,3,0,DNP,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer,HOLD
+JawP,C215,BUY,GRM188R71H104KA93D,3,0,DNP,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer,HOLD
+JawP,C216,BUY,GRM188R71H102KA01D,3,0,DNP,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer,HOLD
+JawP,C90145,BUY,GRM188R71H104KA93D,3,0,DNP,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer,HOLD
+JawP,C90146,BUY,GRM188R71H104KA93D,3,0,DNP,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer,HOLD
+JawP,C90147,BUY,GRM188R71H104KA93D,3,0,DNP,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer,HOLD
+JawP,D201,RFQ,OPEN,3,0,DNP,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer,HOLD
+JawP,D202,RFQ,OPEN,3,0,DNP,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer,HOLD
+JawP,FB201,BUY,BLM18AG601SN1D,3,0,DNP,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer,HOLD
+JawP,R201,BUY,RC0603FR-0710KL,3,0,DNP,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer,HOLD
+JawP,R202,BUY,RC0603FR-0710KL,3,0,DNP,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer,HOLD
+JawP,R203,BUY,RC0603FR-0747KL,3,0,DNP,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer,HOLD
+JawP,R204,BUY,RC0603FR-0710KL,3,0,DNP,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer,HOLD
+JawP,R205,BUY,RC0603FR-0710KL,3,0,DNP,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer,HOLD
+JawP,R206,BUY,RC0603FR-0710KL,3,0,DNP,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer,HOLD
+JawP,R207,BUY,RC0603FR-0710KL,3,0,DNP,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer,HOLD
+JawP,R208,BUY,RC0603FR-071ML,3,0,DNP,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer,HOLD
+JawP,R209,BUY,RC0603FR-071ML,3,0,DNP,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer,HOLD
+JawP,R210,BUY,RT0603BRD0720KL,3,0,DNP,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer,HOLD
+JawP,R211,BUY,RC0603FR-07100RL,3,0,DNP,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer,HOLD
+JawP,R212,BUY,RC0603FR-07470RL,3,0,DNP,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer,HOLD
+JawP,U201,BUY,ISOW7741DFMR,3,0,DNP,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer,HOLD
+JawP,U202,BUY,ISO7710DR,3,0,DNP,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer,HOLD
+JawP,U203,BUY,ADS1220IPWR,3,0,DNP,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer,HOLD
+JawP,U204,RFQ,RFQ-U204,3,0,DNP,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer,HOLD
+JawP,U205,RFQ,RFQ-U205,3,0,DNP,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer,HOLD
+JawP,U206,BUY,TLV9001IDBVR,3,0,DNP,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer,HOLD
+JawP,U207,RFQ,RFQ-U207,3,0,DNP,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer,HOLD
+JawP,U208,RFQ,RFQ-U208,3,0,DNP,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer,HOLD
+JawP,U209,BUY,LTV-817S,3,0,DNP,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer,HOLD
+Loops,C90038,BUY,GRM21BR71E105KA99L,1,0,DNP,Protected dock pair,HOLD
+Loops,C90039,BUY,GRM21BR71E105KA99L,1,0,DNP,Protected dock pair,HOLD
+Loops,C90040,BUY,GRM31CR71E106KA12L,1,0,DNP,Protected dock pair,HOLD
+Loops,C90041,BUY,GRM188R71H104KA93D,1,0,DNP,Protected dock pair,HOLD
+Loops,C90042,BUY,GRM32ER71E226KE15L,1,0,DNP,Protected dock pair,HOLD
+Loops,C90043,BUY,GRM32ER71E226KE15L,1,0,DNP,Protected dock pair,HOLD
+Loops,C90047,BUY,GRM21BR71E105KA99L,1,0,DNP,Protected health pair,HOLD
+Loops,C90048,BUY,GRM21BR71E105KA99L,1,0,DNP,Protected health pair,HOLD
+Loops,C90049,BUY,GRM31CR71E106KA12L,1,0,DNP,Protected health pair,HOLD
+Loops,C90050,BUY,GRM188R71H104KA93D,1,0,DNP,Protected health pair,HOLD
+Loops,C90051,BUY,GRM32ER71E226KE15L,1,0,DNP,Protected health pair,HOLD
+Loops,C90052,BUY,GRM32ER71E226KE15L,1,0,DNP,Protected health pair,HOLD
+Loops,L90003,BUY,SRN6045-100M,1,0,DNP,Protected dock pair,HOLD
+Loops,L90004,BUY,SRN6045-100M,1,0,DNP,Protected health pair,HOLD
+Loops,R90038,BUY,RC0603FR-074K7L,1,0,DNP,Protected dock pair,HOLD
+Loops,R90039,RFQ,OPEN,1,0,DNP,Protected dock pair,HOLD
+Loops,R90040,BUY,RT0603BRD0710KL,1,0,DNP,Protected dock pair,HOLD
+Loops,R90060,BUY,RC0603FR-074K7L,1,0,DNP,Protected health pair,HOLD
+Loops,R90061,RFQ,OPEN,1,0,DNP,Protected health pair,HOLD
+Loops,R90062,BUY,RT0603BRD0710KL,1,0,DNP,Protected health pair,HOLD
+Loops,U90015,BUY,SCWN03A-12,1,0,DNP,Protected dock pair,HOLD
+Loops,U90016,BUY,TPS54302DDCR,1,0,DNP,Protected dock pair,HOLD
+Loops,U90021,BUY,SCWN03A-12,1,0,DNP,Protected health pair,HOLD
+Loops,U90022,BUY,TPS54302DDCR,1,0,DNP,Protected health pair,HOLD
+Meter,C90094,BUY,GRM31CR71E106KA12L,1,0,DNP,AC side measurement removed pending isolated T94010 and current trip redesign,HOLD
+Meter,C90095,BUY,GRM188R71H104KA93D,1,0,DNP,AC side measurement removed pending isolated T94010 and current trip redesign,HOLD
+Meter,C90096,BUY,GRM32ER71E226KE15L,1,0,DNP,AC side measurement removed pending isolated T94010 and current trip redesign,HOLD
+Meter,C90097,BUY,GRM32ER71E226KE15L,1,0,DNP,AC side measurement removed pending isolated T94010 and current trip redesign,HOLD
+Meter,C90098,BUY,GRM31CR71E106KA12L,1,0,DNP,AC side measurement removed pending isolated T94010 and current trip redesign,HOLD
+Meter,C90099,BUY,GRM188R71H104KA93D,1,0,DNP,AC side measurement removed pending isolated T94010 and current trip redesign,HOLD
+Meter,C90100,BUY,GRM31CR71E106KA12L,1,0,DNP,AC side measurement removed pending isolated T94010 and current trip redesign,HOLD
+Meter,C90101,BUY,GRM188R71H104KA93D,1,0,DNP,AC side measurement removed pending isolated T94010 and current trip redesign,HOLD
+Meter,C90102,BUY,GRM21BR71E105KA99L,1,0,DNP,AC side measurement removed pending isolated T94010 and current trip redesign,HOLD
+Meter,C90103,BUY,GRM21BR71E105KA99L,1,0,DNP,AC side measurement removed pending isolated T94010 and current trip redesign,HOLD
+Meter,C90104,RFQ,OPEN,1,0,DNP,AC side measurement removed pending isolated T94010 and current trip redesign,HOLD
+Meter,C90105,BUY,GRM188R71H104KA93D,1,0,DNP,AC side measurement removed pending isolated T94010 and current trip redesign,HOLD
+Meter,C90106,BUY,GRM188R71H102KA01D,1,0,DNP,AC side measurement removed pending isolated T94010 and current trip redesign,HOLD
+Meter,C90107,RFQ,OPEN,1,0,DNP,AC side measurement removed pending isolated T94010 and current trip redesign,HOLD
+Meter,C90108,BUY,GRM188R71H104KA93D,1,0,DNP,AC side measurement removed pending isolated T94010 and current trip redesign,HOLD
+Meter,C90109,BUY,GRM188R71H104KA93D,1,0,DNP,AC side measurement removed pending isolated T94010 and current trip redesign,HOLD
+Meter,C90110,BUY,GRM188R71H104KA93D,1,0,DNP,AC side measurement removed pending isolated T94010 and current trip redesign,HOLD
+Meter,C90111,BUY,GRM188R71H104KA93D,1,0,DNP,AC side measurement removed pending isolated T94010 and current trip redesign,HOLD
+Meter,F90008,RFQ,OPEN,1,0,DNP,AC side measurement removed pending isolated T94010 and current trip redesign,HOLD
+Meter,K90006,RFQ,RFQ-K,1,0,DNP,AC side measurement removed pending isolated T94010 and current trip redesign,HOLD
+Meter,L90007,BUY,SRN6045-100M,1,0,DNP,AC side measurement removed pending isolated T94010 and current trip redesign,HOLD
+Meter,R90109,RFQ,OPEN,1,0,DNP,AC side measurement removed pending isolated T94010 and current trip redesign,HOLD
+Meter,R90110,BUY,RT0603BRD0710KL,1,0,DNP,AC side measurement removed pending isolated T94010 and current trip redesign,HOLD
+Meter,R90111,RFQ,OPEN,1,0,DNP,AC side measurement removed pending isolated T94010 and current trip redesign,HOLD
+Meter,R90112,RFQ,OPEN,1,0,DNP,AC side measurement removed pending isolated T94010 and current trip redesign,HOLD
+Meter,R90113,RFQ,OPEN,1,0,DNP,AC side measurement removed pending isolated T94010 and current trip redesign,HOLD
+Meter,R90114,RFQ,OPEN,1,0,DNP,AC side measurement removed pending isolated T94010 and current trip redesign,HOLD
+Meter,R90115,RFQ,OPEN,1,0,DNP,AC side measurement removed pending isolated T94010 and current trip redesign,HOLD
+Meter,R90116,RFQ,OPEN,1,0,DNP,AC side measurement removed pending isolated T94010 and current trip redesign,HOLD
+Meter,R90117,RFQ,OPEN,1,0,DNP,AC side measurement removed pending isolated T94010 and current trip redesign,HOLD
+Meter,R90118,BUY,RC0603FR-07100RL,1,0,DNP,AC side measurement removed pending isolated T94010 and current trip redesign,HOLD
+Meter,R90119,BUY,RC0603FR-07100RL,1,0,DNP,AC side measurement removed pending isolated T94010 and current trip redesign,HOLD
+Meter,U90073,BUY,TPS54302DDCR,1,0,DNP,AC side measurement removed pending isolated T94010 and current trip redesign,HOLD
+Meter,U90074,BUY,UCC12050DVER,1,0,DNP,AC side measurement removed pending isolated T94010 and current trip redesign,HOLD
+Meter,U90075,BUY,ADS131M02IPWR,1,0,DNP,AC side measurement removed pending isolated T94010 and current trip redesign,HOLD
+Meter,U90076,BUY,ISO7741DWR,1,0,DNP,AC side measurement removed pending isolated T94010 and current trip redesign,HOLD
+Meter,U90077,BUY,ISO7721DWVR,1,0,DNP,AC side measurement removed pending isolated T94010 and current trip redesign,HOLD
+Meter,U90078,RFQ,RFQ-U,1,0,DNP,AC side measurement removed pending isolated T94010 and current trip redesign,HOLD
+Meter,U90079,RFQ,RFQ-U,1,0,DNP,AC side measurement removed pending isolated T94010 and current trip redesign,HOLD
+Meter,X90001,BUY,ASE-8.192MHZ-LC-T,1,0,DNP,AC side measurement removed pending isolated T94010 and current trip redesign,HOLD
+Station,R90177,DNP,DNP,0,0,DNP,Existing open link,HOLD
+Station,R90179,DNP,DNP,0,0,DNP,Existing open link,HOLD
+Station,R90181,DNP,DNP,0,0,DNP,Existing open link,HOLD
+Station,R90182,DNP,DNP,0,0,DNP,Existing open link,HOLD
+Supervisor,R2153,FIT,TNPW08059532BEEA,1,1,95k3 0.01% PLT0805Z9532LST1,U2104 direct-feed limits,HOLD
+Supervisor,R2154,FIT,TNPW08059532BEEA,1,1,95k3 0.01% PLT0805Z9532LST1,U2104 direct-feed limits,HOLD
+Supervisor,R2155,FIT,TNPW08051002BEEA,1,1,10k 0.01% PLT0805Z1002LST1,U2104 direct-feed limits,HOLD
+Supervisor,R2160,FIT,TNPW08052942BEEA,1,1,33k2 0.1% TNPW08053322BEEA,U2104 direct-feed limits,HOLD
+Supervisor,R2162,FIT,TNPW08054872BEEA,1,1,50k5 0.1% TNPW08055052BEEA,U2104 direct-feed limits,HOLD
+Supervisor,R2627,DNP,RC0603JR-070RL,0,0,DNP,Existing open link,HOLD
+Supervisor,R2628,DNP,RC0603JR-070RL,0,0,DNP,Existing open link,HOLD
+Supervisor,R3120,DNP,RC0603FR-07100RL,0,0,DNP,Existing open link,HOLD
+Supervisor,R3121,DNP,RC0603FR-07100RL,0,0,DNP,Existing open link,HOLD
+Supervisor,R3122,DNP,RC0603FR-07100RL,0,0,DNP,Existing open link,HOLD
+Supervisor,R3123,DNP,RC0603FR-07100RL,0,0,DNP,Existing open link,HOLD
+Supervisor,R3220,DNP,RC0603FR-07100RL,0,0,DNP,Existing open link,HOLD
+Supervisor,R3221,DNP,RC0603FR-07100RL,0,0,DNP,Existing open link,HOLD
+Supervisor,R3222,DNP,RC0603FR-07100RL,0,0,DNP,Existing open link,HOLD
+Supervisor,R3223,DNP,RC0603FR-07100RL,0,0,DNP,Existing open link,HOLD
+Supervisor,U2110,FIT,TPS7A2033PDBVR,1,0,DNP,Separate direct 3.3 V inputs,HOLD
+Supervisor,U2203,FIT,TPS7A2033PDBVR,1,0,DNP,Separate direct 3.3 V inputs,HOLD
+Tee,C90112,BUY,GRM188R71H104KA93D,3,0,DNP,Retire 12 V eFuses and stores. X9601-X9603 required,HOLD
+Tee,C90113,BUY,GRM21BR71E105KA99L,3,0,DNP,Retire 12 V eFuses and stores. X9601-X9603 required,HOLD
+Tee,C90114,BUY,ECA1EHG472,3,0,DNP,Retire 12 V eFuses and stores. X9601-X9603 required,HOLD
+Tee,C90115,BUY,ECA1EHG472,3,0,DNP,Retire 12 V eFuses and stores. X9601-X9603 required,HOLD
+Tee,C90116,BUY,ECA1EHG472,3,0,DNP,Retire 12 V eFuses and stores. X9601-X9603 required,HOLD
+Tee,C90117,BUY,GRM188R71H104KA93D,3,0,DNP,Retire 12 V eFuses and stores. X9601-X9603 required,HOLD
+Tee,C90118,BUY,GRM21BR71E105KA99L,3,0,DNP,Retire 12 V eFuses and stores. X9601-X9603 required,HOLD
+Tee,C90119,BUY,ECA1EHG222,3,0,DNP,Retire 12 V eFuses and stores. X9601-X9603 required,HOLD
+Tee,C90120,BUY,GRM188R71H104KA93D,3,0,DNP,Retire 12 V eFuses and stores. X9601-X9603 required,HOLD
+Tee,C90121,BUY,GRM21BR71E105KA99L,3,0,DNP,Retire 12 V eFuses and stores. X9601-X9603 required,HOLD
+Tee,C90122,BUY,ECA1EHG222,3,0,DNP,Retire 12 V eFuses and stores. X9601-X9603 required,HOLD
+Tee,C90123,BUY,GRM31CR71E106KA12L,3,0,DNP,Keep load decoupling and RET10 windows,HOLD
+Tee,C90125,BUY,GRM31CR71E106KA12L,3,0,DNP,Keep load decoupling and RET10 windows,HOLD
+Tee,C90126,BUY,GRM188R71H104KA93D,3,0,DNP,Keep load decoupling and RET10 windows,HOLD
+Tee,C90129,BUY,GRM31CR71E106KA12L,3,0,DNP,Keep load decoupling and RET10 windows,HOLD
+Tee,C90130,BUY,GRM188R71H104KA93D,3,0,DNP,Keep load decoupling and RET10 windows,HOLD
+Tee,C90133,BUY,GRM21BR71E105KA99L,3,0,DNP,Keep load decoupling and RET10 windows,HOLD
+Tee,C90136,BUY,GRM21BR71E105KA99L,3,0,DNP,Remove OVP supplies and burdens. Keep local proof and capacitors,HOLD
+Tee,C90140,BUY,GRM21BR71E105KA99L,3,0,DNP,Remove OVP supplies and burdens. Keep local proof and capacitors,HOLD
+Tee,L90008,BUY,SRN6045-100M,3,0,DNP,Keep load decoupling and RET10 windows,HOLD
+Tee,L90009,BUY,SRN6045-100M,3,0,DNP,Keep load decoupling and RET10 windows,HOLD
+Tee,R90120,BUY,RT0603BRD07750KL,3,0,DNP,Retire 12 V eFuses and stores. X9601-X9603 required,HOLD
+Tee,R90121,BUY,RT0603BRD07100KL,3,0,DNP,Retire 12 V eFuses and stores. X9601-X9603 required,HOLD
+Tee,R90122,BUY,RT0603BRD07105KL,3,0,DNP,Retire 12 V eFuses and stores. X9601-X9603 required,HOLD
+Tee,R90123,BUY,RT0603BRD0710KL,3,0,DNP,Retire 12 V eFuses and stores. X9601-X9603 required,HOLD
+Tee,R90124,BUY,RT0603BRD071K65L,3,0,DNP,Retire 12 V eFuses and stores. X9601-X9603 required,HOLD
+Tee,R90125,BUY,RC0603FR-07100RL,3,0,DNP,Retire 12 V eFuses and stores. X9601-X9603 required,HOLD
+Tee,R90126,BUY,RC0603FR-0747KL,3,0,DNP,Retire 12 V eFuses and stores. X9601-X9603 required,HOLD
+Tee,R90127,BUY,RC0603FR-0710KL,3,0,DNP,Retire 12 V eFuses and stores. X9601-X9603 required,HOLD
+Tee,R90128,BUY,RC0603FR-0710KL,3,0,DNP,Retire 12 V eFuses and stores. X9601-X9603 required,HOLD
+Tee,R90129,BUY,RC0603FR-0710KL,3,0,DNP,Retire 12 V eFuses and stores. X9601-X9603 required,HOLD
+Tee,R90130,BUY,RT0603BRD07750KL,3,0,DNP,Retire 12 V eFuses and stores. X9601-X9603 required,HOLD
+Tee,R90131,BUY,RT0603BRD07100KL,3,0,DNP,Retire 12 V eFuses and stores. X9601-X9603 required,HOLD
+Tee,R90132,BUY,RT0603BRD07105KL,3,0,DNP,Retire 12 V eFuses and stores. X9601-X9603 required,HOLD
+Tee,R90133,BUY,RT0603BRD0710KL,3,0,DNP,Retire 12 V eFuses and stores. X9601-X9603 required,HOLD
+Tee,R90134,BUY,RT0603BRD073K32L,3,0,DNP,Retire 12 V eFuses and stores. X9601-X9603 required,HOLD
+Tee,R90135,BUY,RC0603FR-07100RL,3,0,DNP,Retire 12 V eFuses and stores. X9601-X9603 required,HOLD
+Tee,R90136,BUY,RC0603FR-0747KL,3,0,DNP,Retire 12 V eFuses and stores. X9601-X9603 required,HOLD
+Tee,R90137,BUY,RC0603FR-0710KL,3,0,DNP,Retire 12 V eFuses and stores. X9601-X9603 required,HOLD
+Tee,R90138,BUY,RT0603BRD07750KL,3,0,DNP,Retire 12 V eFuses and stores. X9601-X9603 required,HOLD
+Tee,R90139,BUY,RT0603BRD07100KL,3,0,DNP,Retire 12 V eFuses and stores. X9601-X9603 required,HOLD
+Tee,R90140,BUY,RT0603BRD07105KL,3,0,DNP,Retire 12 V eFuses and stores. X9601-X9603 required,HOLD
+Tee,R90141,BUY,RT0603BRD0710KL,3,0,DNP,Retire 12 V eFuses and stores. X9601-X9603 required,HOLD
+Tee,R90142,BUY,RT0603BRD073K32L,3,0,DNP,Retire 12 V eFuses and stores. X9601-X9603 required,HOLD
+Tee,R90143,BUY,RC0603FR-07100RL,3,0,DNP,Retire 12 V eFuses and stores. X9601-X9603 required,HOLD
+Tee,R90144,BUY,RC0603FR-0747KL,3,0,DNP,Retire 12 V eFuses and stores. X9601-X9603 required,HOLD
+Tee,R90145,BUY,RC0603FR-0710KL,3,0,DNP,Retire 12 V eFuses and stores. X9601-X9603 required,HOLD
+Tee,R90146,RFQ,OPEN,3,0,DNP,Keep load decoupling and RET10 windows,HOLD
+Tee,R90147,BUY,RT0603BRD0710KL,3,0,DNP,Keep load decoupling and RET10 windows,HOLD
+Tee,R90148,RFQ,OPEN,3,0,DNP,Keep load decoupling and RET10 windows,HOLD
+Tee,R90149,BUY,RT0603BRD0710KL,3,0,DNP,Keep load decoupling and RET10 windows,HOLD
+Tee,R90155,BUY,RC2512FR-0775RL,3,0,DNP,Remove OVP supplies and burdens. Keep local proof and capacitors,HOLD
+Tee,R90162,BUY,RC2512FR-0775RL,3,0,DNP,Remove OVP supplies and burdens. Keep local proof and capacitors,HOLD
+Tee,U8107,BUY,UWS-12/4.5-Q12N-C,3,0,DNP,Keep load decoupling and RET10 windows,HOLD
+Tee,U90081,BUY,TPS259470LRPWR,3,0,DNP,Retire 12 V eFuses and stores. X9601-X9603 required,HOLD
+Tee,U90082,BUY,TPS259470LRPWR,3,0,DNP,Retire 12 V eFuses and stores. X9601-X9603 required,HOLD
+Tee,U90083,BUY,TPS259470LRPWR,3,0,DNP,Retire 12 V eFuses and stores. X9601-X9603 required,HOLD
+Tee,U90084,BUY,TPS54302DDCR,3,0,DNP,Keep load decoupling and RET10 windows,HOLD
+Tee,U90085,BUY,TPS54302DDCR,3,0,DNP,Keep load decoupling and RET10 windows,HOLD
+Tee,U90086,BUY,TPS7A2033PDBVR,3,0,DNP,Keep load decoupling and RET10 windows,HOLD
+Tee,U90088,BUY,SCWN03A-05,3,0,DNP,Remove OVP supplies and burdens. Keep local proof and capacitors,HOLD
+Tee,U90091,BUY,SCWN03A-05,3,0,DNP,Remove OVP supplies and burdens. Keep local proof and capacitors,HOLD
+SharedHead,U91002,STAGE,-,0,1,SYS5,Single head stage. See SharedHead BOM,HOLD
+SharedHead,U91003,STAGE,-,0,1,SYS3V3,Single head stage. See SharedHead BOM,HOLD
+SharedHead,U91004,STAGE,-,0,1,SYS10V5,Single head stage. See SharedHead BOM,HOLD

@@ -55,7 +55,11 @@ Doubling just those additional resistances leaves 11.80 mV UV margin at SYS3V3 a
 
 The proposed direct 3.345 V feed replaces U2110. Existing R2153–55 and R2160–61 would set the bus threshold to VREF × 20.06 × 100 / 129.4. It rises from 51.158 V to 51.855 V nominal. With U2120 gain 50, a 0.2 mΩ shunt and half-rail bias, the sum comparator reaches VREF × (100 / 148.7 − 0.5) / 0.01 amperes. This moves from 56.92 to 57.70 A. The inherited thresholds have no operating approval.
 
-At the 3.381894 V upper source corner the old ratios allow 52.427 V and 58.34 A before divider and amplifier errors. Block the old settings. With unchanged lower arms the ideal minimum upper resistances to preserve the old nominal crossings at that corner are 32.612 kΩ and 49.630 kΩ. Study 33.2 kΩ and 50.5 kΩ for R2160 and R2162 or independently referenced limits. These alternatives are unimplemented. Include sense offset, low-rail nuisance trips, gain error, ripple and overdrive delays. The U2103 ADC reference and INA241 reference terminals also follow the supply. Recalibrate voltage and current slopes with measured reference voltage. An unchanged 3.30 V conversion constant would read roughly 1.35% low at 3.345 V.
+The [generated Supervisor](../Assembly/) therefore changes R2160 to 33.2 kΩ and R2162 to 50.5 kΩ, both 0.1%. R2161 and R2163 remain 100 kΩ. R2153–55 retain 95.3 kΩ, 95.3 kΩ and 10.0 kΩ at a tighter 0.01%, 5 ppm/K grade. U2104 now compares V_CMP against V_CEIL and I_SRC against I_CEIL at nominal **50.376 V and 55.009 A**. The old 3.3 V nominal values were 51.158 V and 56.923 A.
+
+[Corner results](../Assembly/Limits.csv) apply independent worst signs to the sense and threshold divider tolerances including a 100 K drift sensitivity. With the selected 3.308166–3.381894 V supply range, crossings span 49.677–51.078 V and 53.886–56.143 A. **Low supply can trip before 50 V.** Neither the 46–50 V transient envelope nor a larger roster is established. At the aged high-source corner only 36 mV remains below the old nominal voltage trip. Confirm exact part availability, leakage, reference drop, ratio aging, shunt and amplifier errors, comparator offset, ripple and trip timing. Verify admission and nuisance trips before any release.
+
+U2103.13 and U2120–U2122 pin 7 follow BUS_3V3. Recalibrate all ADC slopes against actual VREF and measured offsets. A fixed 3.30 V constant reads about 1.35% low at 3.345 V. No software correction substitutes for independent interruption. **HOLD.**
 
 ## Replay
 

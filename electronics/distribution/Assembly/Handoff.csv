@@ -1,0 +1,61 @@
+Scope,Replaces,Net,From,To,Requirement
+H,J106.P1,SRC_SUM,J9106.P1,Collector.F2101.1,BUS48 trunk name. F2101 then R2101.1 to .3 before BUS48_HEAD
+H,J106.P2,SYS_RET,J9106.P2,NT91001.2,Unique head bond via NT91001.1 to HEAD_RET_SHARED
+H,B0017,RUN_IN,Collector.R2501.3,Carrier.J9001.1,BUS48_HEAD then F2501 K2501 R2501.1 to .3. Kelvin .2 .4 separate
+H,B0018,HEAD_RET_SHARED,NT91001.1,Carrier.J9002.1,Input BUS_RET
+H,B0019,HEAD_RET_SHARED,NT91001.1,Carrier.J9003.1,Output AUX_R
+H,B0020,RUN12,Carrier.J9004.1,U91000.1,Guarded sole run transfer. U2501 is U91001
+H,J2501,START_P,J91005.1,HeadBias.F2503.1,Service positive through K2502.1 to .2 and transfer block
+H,J2501,START_N,J91005.2,HeadBias.K2502.3,Service negative disconnected upstream of K2502.4
+H,J2204,CTRL_3V3,U93001.3,Supervisor.J2204.1,HEAD_3V3 including panel U90028.2. No 5 V
+H,J2204,HEAD_RET_SHARED,NT91001.1,Supervisor.J2204.2,HEAD_RET
+H,J2101,METER_3V3,U92009.3,Supervisor.J2101.1,BUS_3V3. No 5 V
+H,J2101,HEAD_RET_SHARED,NT91001.1,Supervisor.J2101.2,BUS_RET
+H,B0014,CLOCK_3V3,U93003.5,ClockHead.J3804.1,Isolate Supervisor.J2205.1. No second feed
+H,B0015,HEAD_RET_SHARED,NT91001.1,ClockHead.J3804.2,Retain B0016 CLK_RST with power-off blocking
+H,U3802,CLOCK_5V,U93003.4,HeadBias.U3803.1,Also U3803.3. Output .6 to ClockHead.J3805.1
+H,U3802,HEAD_RET_SHARED,NT91001.1,ClockHead.J3805.2,CLK_R_ISO reference at head only
+H,U90005,RUN5_A,U93005.3,Supervisor.J2607.1,RUN_R_A via J2607.4
+H,U90006,RUN5_B,U93007.3,Supervisor.J2608.1,RUN_R_B via J2608.4
+H,U90008,CAN_HEAD,U93009.3,Supervisor.J2209.1,AUX_R via J2209.4 local
+H,U90010,BR12_HOLD,U92001.4,U92002.1,Brake BR12 only. No contact energy
+H,U90011,BR5_HOLD,U92003.4,U92004.1,Brake BR5
+H,U90042,CUT12_A,U92005.4,Collector.U90001.1,Independent lane protection
+H,U90043,CUT5_A,U92005.5,Guardian.U90044.8,Also HeadZero A
+H,U90060,CUT12_B,U92007.4,Collector.U90002.1,Independent lane protection
+H,U90061,CUT5_B,U92007.5,Guardian.U90062.8,Also HeadZero B
+H,U90015,DOCK12,U94001.4,Loops.U5100.3,DOCK_R referenced at head only
+H,U90016,DOCK5,U94001.5,Loops.U5101.8,Dock proof
+H,U90021,HEALTH12,U94003.4,Loops.U5120.3,HEALTH_R referenced at head only
+H,U90022,HEALTH5,U94003.5,Loops.U5121.8,Health proof
+H,U90012,MON_12V,U94005.4,HeadBias.F90007.1,MON_RAW through fuse to MON_PLUS
+H,U90073,MON_5V,U94005.5,U94006.2,T94010.7 low side only. AC_RET isolated
+H,U90071,COIL12_SW,U94007.4,U94008.1,K1_DO and K2_DO to K90002.5 and K90004.5. Both .6 COIL_R to head only
+S,T05,BUS48,J9601.P1,Disconnect.J90006.5,TEE_P source branch via T18 to Q90010.2
+S,T06,SYS_RET,J9601.P2,W9601.1,One unswitched force bond per station
+S,T07,SYS12,J9601.P3,Disconnect.J90006.7,Direct to F90009.1 and F1401.1
+S,T08,SYS5,J9601.P4,Tee.F90010.1,Also F90011.1 and F9601.1. Insulate old J90006.8. P4 became positive
+S,new,SYS3V3,J9601.P5,F9602.1,Station electronics
+S,new,SYS10V5,J9601.P6,F9603.1,Gate bias with local authorization
+S,T11,SYS12,J9601.P3,Cooling.F1401.1,Delete R8400.3 takeoff. F1401.2 to K90015.1
+S,T19 B0022,PGND,Power.J554.1,Disconnect.J104.2,Direct. Remove K_R.in and K90011.1
+S,T20,NC,Disconnect.K90011.2,NC,Remove former leg to J104.2
+S,T21,PGND,Disconnect.J104.2,Disconnect.J90006.6,STN_RET_HIGH_CURRENT no switched return
+S,new,PGND,Disconnect.J90006.6,W9601.2,Single star to P2. No raw battery or sidecar bypass
+S,U8107,RET10,X9601.3,Power.J7821.1,PGND via J7822.1
+S,U90088,OVP5_A,X9602.3,Power.J7801.1,PGND via J7802.1. Independent ZERO_A and U90089 proof
+S,U90091,OVP5_B,X9603.3,Power.J7811.1,PGND via J7812.1. Independent ZERO_B and U90092 proof
+S,U702,V5,X9604.3,Control.J7451.1,PGND via J7452.1. Separate SAFE5 takeoff
+S,U90084,V5,X9604.3,Control.J7404.1,CAN_5V via J7401.1 AUX_R to local PGND only
+S,U703,V3V3,X9605.3,Control.J7453.1,PGND via J7454.1. Separate SAFE3 takeoff
+S,U8103,V10_AUX,X9606.3,Control.J670.1,One protected splice at B0001. Dedicated onward lead to Power.J570.1
+S,B0002,PGND,Control.J671.1,Power.J571.1,Paired PGND splice to local star. Never AGND
+S,U90145,FAN_SW,Cooling.K90015.2,Cooling.U90170.8,Also .9. No D90011. COIL12 at .23 and .24 to B1401.1 and U404.1
+S,K90015,PGND,Disconnect.J104.2,Cooling.U90170.17,B1401.2 and U404.2 local. Never short RTN_LOCAL .15 or .25
+S,U90130,RET10,X9601.3,X9650.1,Floating output .5 to Control.J564.1. .6 to Control.J565.1 only
+S,U90138,RET10,X9601.3,X9652.1,Floating output .4 TAPG. .5 to TAPSS only
+S,U90139,RET10,X9601.3,X9660.1,K501 driver .5 to K501.3 and .6 to K501.4. Preserve K_OUT feedback
+S,RETURN_DRV,NC,Disconnect.U90139.12,NC,Remove command
+S,RETURN_FB,NC,Disconnect.U90139.13,NC,Require independent X9661.5 P2_OK at X9620.11
+S,RETURN_FB,NC,Disconnect.U90140.24,NC,Rework ZERO_A independently
+S,RETURN_FB,NC,Disconnect.U90141.24,NC,Rework ZERO_B independently
