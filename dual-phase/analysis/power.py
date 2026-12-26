@@ -20,14 +20,14 @@ def dead_loss(x):
     return 1.1*(x.lo+x.hi)*t/x.T
 
 
-def loaded(v, p, n, worn, heavy):
+def loaded(v, p, n, worn, heavy, common=0.):
     """Refer LV losses to the common stiff input and HV losses to export.
     Solve the DC and triangle simultaneously, assuming branch export p/48.
     """
     j = p/48
     rpre, rnext, rout = ((.05482, .02385, .16806) if worn else (.02282, .01585, .07806))
     # Allocations for common and local copper and interconnects are proxies.
-    rshared = .01012+.00243+.001+RSHUNT
+    rshared = .01012+.00243+.001+RSHUNT+common
     rleg = .004
     rac, core, rmos, qout, qrr = ((5, 2., .0094, 121, 244) if heavy else
                                   (1, 0., .007, 91, 122))
@@ -203,3 +203,11 @@ def mixed():
         yield dict(roster=roster, assumed_grade='paired', hypothetical_mA='/'.join(map(str, ma)),
                    controlling='/'.join(stop), **result, headroom_450_W=result['AC_W']-450,
                    qualified_W=0)
+
+
+def formed():
+    # Conservative 144 mm J589 with narrow bend. Additional allowance
+    # only on the common link, keeping the prior copper proxies as well.
+    for v, watts in product((24, 28), ((100/.8+FIXED+45)/3, AC450, 240, AC450/.9)):
+        yield dict(post_V=v, target_W=watts, added_mOhm=3.47,
+                   **loaded(v, watts, 10, False, True, .00347))

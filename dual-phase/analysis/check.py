@@ -191,7 +191,7 @@ def main():
         print('PCB pins and four negative controls pass')
     test()
     print('Known cases, exact charge, 160k-point integration and harmonics pass')
-    tables = dict(Waveforms=stage.operating, Corners=stage.mismatch, Thermal=power.thermal,
+    tables = dict(Waveforms=stage.operating, Corners=stage.mismatch, Thermal=power.thermal, FormedLoss=power.formed,
                   Command=control.command, Transfer=control.transfer, Loop=control.loops,
                   Sampled=sampled.cases, Timing=control.timing, Strap=control.link,
                   Failure=control.failure, Arrest=control.trip_budget, Loss=control.removal,

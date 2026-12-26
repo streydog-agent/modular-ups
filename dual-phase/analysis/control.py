@@ -202,9 +202,9 @@ def link():
     def mutual(mm, pitch):
         return .2*(mm*asinh(mm/pitch)-hypot(mm,pitch)+pitch)
     rho = 1.724e-8*(1+.00393*80)
-    for name, lin, sw in (('L501', 66, 42), ('L502', 50, 58)):
-        r = rho*(lin+sw)*1e6/(3.2*.3)
-        m = mutual(35, 5.23)
+    for name, lin, sw in (('L501', 63.864, 36.689), ('L502', 47.472, 53.258)):
+        r = rho*(lin+sw+6.46*(3.2/1.881-1))*1e6/(3.2*.3)
+        m = mutual(31, 5.23)
         loop = partial(lin)+partial(sw)-2*m
         for gap in (.15, .5, 2.):
             # Hypothetical overlap against nearby metal, relative eps=3.
