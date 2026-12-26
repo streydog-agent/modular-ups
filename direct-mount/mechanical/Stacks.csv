@@ -1,0 +1,29 @@
+part,stack,description,nominal_mm,adverse_mm,residual_mm,status
+L501,MECH_Frame001,maximum body to obstacle,2.035,0.45,1.585,HOLD
+L501,MECH_Boards007,maximum body to obstacle,19.515,0.45,19.065,HOLD
+L501,MP_Collector,maximum body to obstacle,0.585,0.45,0.135,HOLD
+L501,MP_J589_Jacket,maximum body to obstacle,10.147337,0.45,9.697337,HOLD
+L501,MP_M04,maximum body to obstacle,4.232142,0.45,3.782142,HOLD
+L501,MP_Jacket,maximum body to obstacle,9.015,0.45,8.565,HOLD
+L501,arch for 22.73,required machined height,56.02,0,56.02,HOLD
+L501,arch for 23.24,required machined height,55.51,0,55.51,HOLD
+L501,arch for 23.75,required machined height,55.0,0,55.0,HOLD
+L502,MECH_Frame001,maximum body to obstacle,1.715,0.45,1.265,HOLD
+L502,MECH_Boards007,maximum body to obstacle,0.515,0.45,0.065,HOLD
+L502,MP_Collector,maximum body to obstacle,0.585,0.45,0.135,HOLD
+L502,MP_J589_Jacket,maximum body to obstacle,27.09868,0.45,26.64868,HOLD
+L502,MP_M04,maximum body to obstacle,22.331676,0.45,21.881676,HOLD
+L502,MP_Jacket,maximum body to obstacle,28.015,0.45,27.565,HOLD
+L502,arch for 22.73,required machined height,56.02,0,56.02,HOLD
+L502,arch for 23.24,required machined height,55.51,0,55.51,HOLD
+L502,arch for 23.75,required machined height,55.0,0,55.0,HOLD
+AGP,lead corner,slot corner radial allowance,0.309565,0.15,0.159565,HOLD
+AGP,tip above solder,short lead plus .1 each for thickness and seat,0.68,0.2,0.48,HOLD
+C502,lead radius,1.05 wire and pitch 9.92..10.08 plus .10 registration,0.175,0.14,0.035,HOLD
+C502,lead radius,1.05 wire and pitch 9..11,0.175,0.5,-0.325,HOLD
+fan,grille,20.5 height on new posts,1.05,0.5,0.55,HOLD
+fan,grille,20.5 height plus bracket and cover motion,1.05,0.95,0.1,HOLD
+fin,air gap,two .05 edge and two .10 opposing placement errors,1.585294,0.3,1.285294,HOLD
+bed,compression,1.00 free against 0.80 installed and unmatched height,0.2,0.51,-0.31,HOLD
+bed,compression,1.00 free against 0.80 installed and matched height,0.2,0.12,0.08,HOLD
+upper TIM,compression,"0.40 free, 0.30 installed, assumed scatter",0.1,0.15,-0.05,HOLD

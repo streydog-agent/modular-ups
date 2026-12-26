@@ -1,0 +1,36 @@
+id,change,allocation,per_source,per_kit,accounting,status
+Power,revised mounting,DP2 Power / board including Cu and masks,1,3,PCB project,HOLD
+L501,revised mounting,L501 / AGP2923-103KL 10uH,1,3,PCB project,HOLD
+L502,revised mounting,L502 / AGP2923-103KL 10uH,1,3,PCB project,HOLD
+C502,revised mounting,C502 / APL90A821LH080,1,3,PCB project,HOLD
+P1,DP2 scope,"Foot bond, structural and thermally conductive, 0.20",4,12,RFQ open,HOLD
+P2,DP2 scope,"6061 open arch, height selected by measured winding assembly",2,6,RFQ open,HOLD
+P3,DP2 scope,"Compliant dielectric bed, installed 0.80, stake separately or qualify adhesive",2,6,RFQ open,HOLD
+P4,DP2 scope,"Compliant masked-face locator, 0.15",2,6,RFQ open,HOLD
+P5,DP2 scope,"C502 sleeve, 0.25 insulating film with vent open",1,3,RFQ open,HOLD
+P6,DP2 scope,"C502 compliant dielectric collar, take up to actual case",2,6,RFQ open,HOLD
+P7,DP2 scope,C502 insulating support to S30,2,6,RFQ open,HOLD
+P8,DP2 scope,Insulated input bus lower anchor to S04,1,3,RFQ open,HOLD
+M03,DP2 scope,"Reformed insulated OUT_AN, envelope only",1,3,RFQ open,HOLD
+M04,DP2 scope,"Reformed insulated OUT_K, envelope only",1,3,RFQ open,HOLD
+M06,DP2 scope,"Reformed insulated PGND to Control, envelope only",1,3,RFQ open,HOLD
+M07,DP2 scope,"Reformed insulated PGND to K90011 allocation, envelope only",1,3,RFQ open,HOLD
+J589,DP2 scope,"Formed common L_IN, 3.2 x 0.30 Cu",1,3,RFQ open,HOLD
+I1,DP2 scope,L_IN electrical insulation,1,3,RFQ open,HOLD
+A2,DP2 scope,L_IN pad joint allowance,2,6,RFQ open,HOLD
+T1,DP2 scope,Reverse stepped Cu shoe with integral side flange,1,3,RFQ open,HOLD
+T2,DP2 scope,"Shoe to S05 interface, 0.20",1,3,RFQ open,HOLD
+T3,DP2 scope,"Reverse dielectric, 0.45, two different footprints",2,6,RFQ open,HOLD
+T4,DP2 scope,"Upper switch TIM, 0.30",4,12,RFQ open,HOLD
+T5,DP2 scope,"Dielectric compound, 0.175 beneath AlN, 0.10 above",8,24,RFQ open,HOLD
+T6,DP2 scope,"Insulating AlN, two each 5.2 x 2.5 and 4.6 x 1.7, thickness 0.50",4,12,RFQ open,HOLD
+T7,DP2 scope,"Stepped Cu cap, 4.65 main, four local feet",1,3,RFQ open,HOLD
+T8,DP2 scope,Insulating edge guard,1,3,RFQ open,HOLD
+T9,DP2 scope,"Cap to S05 interface, 0.20",1,3,RFQ open,HOLD
+T10,DP2 scope,"Diode-tab dielectric, 1.00, different widths",2,6,RFQ open,HOLD
+S10D,DP2 scope,"Duct fin, 6061, 0.50 x 8.90 x 92",35,105,RFQ open,HOLD
+S10B,DP2 scope,"Conductive root bond, 0.10",35,105,RFQ open,HOLD
+S13,DP2 scope,"Duct cap and grille, machine local relief 0.25",1,3,RFQ open,HOLD
+S13G,DP2 scope,"Fan inlet seal, insulating closed-cell 39 x 39, opening D37.6, 1.05 installed nominal",1,3,RFQ open,HOLD
+S14,DP2 scope,"Fan post, VMQ, installed 7.20",3,9,RFQ open,HOLD
+S15,DP2 scope,"Short fan post, VMQ, installed 2.20",1,3,RFQ open,HOLD

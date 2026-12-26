@@ -1,0 +1,99 @@
+first,other,region,exact_mm,trial_mm,residual_mm,status
+DP2_Power,MECH_Interfaces008,K501 body,3.0,0.45,2.55,HOLD
+DP2_Power,MECH_Interfaces009,K501 contacts,2.0,0.45,1.55,HOLD
+DP2_Power,MP_Logic0,logic pocket,1.0,0.45,0.55,HOLD
+DP2_Power,MP_Logic1,logic pocket,1.0,0.45,0.55,HOLD
+DP2_L502,MECH_Boards007,power ledge,0.515,0.45,0.065,HOLD
+DP2_L501,DP2_L502,winding cases,2.03,0.45,1.58,HOLD
+DP2_L501,MECH_Frame001,rear rail,2.29,0.45,1.84,HOLD
+DP2_L502,MECH_Frame001,rear rail,1.715,0.45,1.265,HOLD
+DP2_L501,MP_Jacket,to reservoir sleeve,9.015,0.45,8.565,HOLD
+DP2_L501,MP_M04,output force lead,4.377694,0.45,3.927694,HOLD
+DP2_C502,MECH_Base,reservoir vent to floor,19.0,0.45,18.55,HOLD
+MP_Collar1,MECH_Frame001,insulated clamp,3.75,0.45,3.3,HOLD
+MP_Collar1,MECH_Boards021,clamp adjacent to shunt support,2.9,0.45,2.45,HOLD
+MP_Jacket,MP_M04,reservoir to output force lead,1.05,0.45,0.6,HOLD
+MP_M04,MECH_Trunk001,output force lead,0.95,0.45,0.5,HOLD
+MP_J589_Jacket,MP_Collar0,power input drop,0.8,0.45,0.35,HOLD
+MP_J589_Jacket,MECH_Trunk001,input drop,0.8,0.45,0.35,HOLD
+MP_J589_Jacket,MP_M06,input to return,0.925318,0.45,0.475318,HOLD
+MP_J589_Jacket,DP2_Control,input to control,0.5,0.45,0.05,HOLD
+MP_M03,MECH_Frame003,output force lead,0.7,0.45,0.25,HOLD
+MP_M03,DP2_D504,diode tail,1.475263,0.45,1.025263,HOLD
+MP_M06,MECH_Boards006,shelf,0.7,0.45,0.25,HOLD
+MP_M06,MECH_Frame002,sidewall,0.5,0.45,0.05,HOLD
+MP_M06,DP2_U611,legacy logic,0.7,0.45,0.25,HOLD
+MP_M06,DP2_U707,legacy logic,0.65,0.45,0.2,HOLD
+MP_M06,DP2_Control,control edge,0.9,0.45,0.45,HOLD
+MP_M06,W01_W03,Kelvin lead,0.815295,0.45,0.365295,HOLD
+MP_M06,W01_W04,Kelvin lead,0.8,0.45,0.35,HOLD
+MP_M06,MP_Collector,bus to T1,0.5,0.45,0.05,HOLD
+MP_Collector,DP2_L501,under-board shoe,0.84,0.45,0.39,HOLD
+MP_Collector,DP2_L502,under-board shoe,0.84,0.45,0.39,HOLD
+MP_Collector,DP2_D611,recess,0.585,0.45,0.135,HOLD
+MP_Collector,DP2_R621,recess,0.85,0.45,0.4,HOLD
+MP_Collector,DP2_C518,passive,0.575,0.45,0.125,HOLD
+MP_Collector,DP2_C612,passive,0.6,0.45,0.15,HOLD
+MP_Collector,MECH_Trunk,J105A termination,0.6,0.45,0.15,HOLD
+MP_Collector,MECH_Frame002,sidewall,1.6,0.45,1.15,HOLD
+DP2_D504,DP2_R580,diode to resistor,0.573,0.45,0.123,HOLD
+DP2_D504,DP2_C502_2_Solder,diode to cap,0.819466,0.45,0.369466,HOLD
+DP2_R501,W01_W03,Q01 current shunt,2.676161,0.45,2.226161,HOLD
+DP2_R591,MECH_Cooler,R591 roof,3.77,0.45,3.32,HOLD
+DP2_R592,MECH_Cooler,R592 roof,3.77,0.45,3.32,HOLD
+MECH_Fan,MECH_Cooler019,B1401 to grille,1.05,0.45,0.6,HOLD
+MP_Skirt,DP2_Q502,skirt to mould,0.55,0.45,0.1,HOLD
+MP_Skirt,DP2_C509,upper ceramic bank,1.954021,0.45,1.504021,HOLD
+MP_SW1_Tile,DP2_Q502,mould clearance,0.575,0.45,0.125,HOLD
+MP_LEG1_Tile,DP2_Q503,mould clearance,0.575,0.45,0.125,HOLD
+MP_LEG1_Tile,DP2_Power_Lands,high side to nearest numbered pad,0.60879,0.45,0.15879,HOLD
+MP_LEG1_Tile,DP2_L501_2_Solder,high side to switch solder,0.905,0.45,0.455,HOLD
+MP_Skirt,DP2_L501_2_Solder,skirt edge to switch solder,1.627552,0.45,1.177552,HOLD
+L501.1,L501.M1,solder to support,1.42,0.45,0.97,HOLD
+L501.1,L501.M2,solder to support,13.22617,0.45,12.77617,HOLD
+L501.1,L501.M3,solder to support,15.107059,0.45,14.657059,HOLD
+L501.1,L501.M4,solder to support,6.65,0.45,6.2,HOLD
+L501.2,L501.M1,solder to support,15.107059,0.45,14.657059,HOLD
+L501.2,L501.M2,solder to support,6.65,0.45,6.2,HOLD
+L501.2,L501.M3,solder to support,1.42,0.45,0.97,HOLD
+L501.2,L501.M4,solder to support,13.22617,0.45,12.77617,HOLD
+MP_SW2_Tile,DP2_Q602,mould clearance,0.575,0.45,0.125,HOLD
+MP_LEG2_Tile,DP2_Q603,mould clearance,0.575,0.45,0.125,HOLD
+MP_LEG2_Tile,DP2_Power_Lands,high side to nearest numbered pad,0.60879,0.45,0.15879,HOLD
+MP_LEG2_Tile,DP2_L502_2_Solder,high side to switch solder,0.905,0.45,0.455,HOLD
+MP_Skirt,DP2_L502_2_Solder,skirt edge to switch solder,1.627552,0.45,1.177552,HOLD
+L502.1,L502.M1,solder to support,1.42,0.45,0.97,HOLD
+L502.1,L502.M2,solder to support,13.22617,0.45,12.77617,HOLD
+L502.1,L502.M3,solder to support,15.107059,0.45,14.657059,HOLD
+L502.1,L502.M4,solder to support,6.65,0.45,6.2,HOLD
+L502.2,L502.M1,solder to support,15.107059,0.45,14.657059,HOLD
+L502.2,L502.M2,solder to support,6.65,0.45,6.2,HOLD
+L502.2,L502.M3,solder to support,1.42,0.45,0.97,HOLD
+L502.2,L502.M4,solder to support,13.22617,0.45,12.77617,HOLD
+MP_M06,DP2_U7801,closest wing body,3.25,0.45,2.8,HOLD
+MP_M03,DP2_R7811,closest wing body,2.95,0.45,2.5,HOLD
+MP_M07,DP2_R7814,closest wing body,4.061096,0.45,3.611096,HOLD
+L501.1,MECH_Cooler,pin tip to roof,4.95,1.15,3.8,HOLD
+DP2_L501_1_Solder,MECH_Cooler,witness to roof,6.13,0.45,5.68,HOLD
+L501.2,MECH_Cooler,pin tip to roof,4.95,1.15,3.8,HOLD
+DP2_L501_2_Solder,MECH_Cooler,witness to roof,6.13,0.45,5.68,HOLD
+L501.M1,MECH_Cooler,pin tip to roof,4.95,1.15,3.8,HOLD
+L501.M2,MECH_Cooler,pin tip to roof,4.95,1.15,3.8,HOLD
+L501.M3,MECH_Cooler,pin tip to roof,4.95,1.15,3.8,HOLD
+L501.M4,MECH_Cooler,pin tip to roof,4.95,1.15,3.8,HOLD
+L502.1,MECH_Cooler,pin tip to roof,4.95,1.15,3.8,HOLD
+DP2_L502_1_Solder,MECH_Cooler,witness to roof,6.13,0.45,5.68,HOLD
+L502.2,MECH_Cooler,pin tip to roof,4.95,1.15,3.8,HOLD
+DP2_L502_2_Solder,MECH_Cooler,witness to roof,6.13,0.45,5.68,HOLD
+L502.M1,MECH_Cooler,pin tip to roof,4.95,1.15,3.8,HOLD
+L502.M2,MECH_Cooler,pin tip to roof,4.95,1.15,3.8,HOLD
+L502.M3,MECH_Cooler,pin tip to roof,4.95,1.15,3.8,HOLD
+L502.M4,MECH_Cooler,pin tip to roof,4.95,1.15,3.8,HOLD
+C502.1,MECH_Cooler,pin tip to roof,5.6,0.65,4.95,HOLD
+DP2_C502_1_Solder,MECH_Cooler,witness to roof,6.13,0.45,5.68,HOLD
+C502.2,MECH_Cooler,pin tip to roof,5.6,0.65,4.95,HOLD
+DP2_C502_2_Solder,MECH_Cooler,witness to roof,6.13,0.45,5.68,HOLD
+MP_Q502_Lower,DP2_Power_Lands,insulator to adjacent pad,0.575,0.45,0.125,HOLD
+MP_Q502_Film,DP2_Power_Lands,reverse film to adjacent pad,0.575,0.45,0.125,HOLD
+MP_Q602_Lower,DP2_Power_Lands,insulator to adjacent pad,1.075,0.45,0.625,HOLD
+MP_Q602_Film,DP2_Power_Lands,reverse film to adjacent pad,1.075,0.45,0.625,HOLD
