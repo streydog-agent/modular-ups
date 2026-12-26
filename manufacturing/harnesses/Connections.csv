@@ -1,0 +1,689 @@
+Span,Instance,Circuit,From,To,Class,Evidence,Cut_ID,Detail,Status
+S01-B0001,S01,V10_AUX,S01.Control.J670.1,S01.Power.J570.1,signal or bias,wire,J570,"10.5 V ±5%, qualify current and undershoot",HOLD
+S02-B0001,S02,V10_AUX,S02.Control.J670.1,S02.Power.J570.1,signal or bias,wire,J570,"10.5 V ±5%, qualify current and undershoot",HOLD
+S03-B0001,S03,V10_AUX,S03.Control.J670.1,S03.Power.J570.1,signal or bias,wire,J570,"10.5 V ±5%, qualify current and undershoot",HOLD
+S01-B0002,S01,PGND,S01.Control.J671.1,S01.Power.J571.1,bias return,wire,J571,"Direct partner of J570, no shared fast switch current",HOLD
+S02-B0002,S02,PGND,S02.Control.J671.1,S02.Power.J571.1,bias return,wire,J571,"Direct partner of J570, no shared fast switch current",HOLD
+S03-B0002,S03,PGND,S03.Control.J671.1,S03.Power.J571.1,bias return,wire,J571,"Direct partner of J570, no shared fast switch current",HOLD
+S01-B0003,S01,UVLO_D,S01.Control.J672.1,S01.Power.J572.1,signal or bias,wire,J572,"Active high 3.3 V only with bias, cutoff and fault proof",HOLD
+S02-B0003,S02,UVLO_D,S02.Control.J672.1,S02.Power.J572.1,signal or bias,wire,J572,"Active high 3.3 V only with bias, cutoff and fault proof",HOLD
+S03-B0003,S03,UVLO_D,S03.Control.J672.1,S03.Power.J572.1,signal or bias,wire,J572,"Active high 3.3 V only with bias, cutoff and fault proof",HOLD
+S01-B0004,S01,EN_PWM,S01.Control.J673.1,S01.Power.J573.1,signal or bias,wire,J573,"Active high 3.3 V switching permit, default low",HOLD
+S02-B0004,S02,EN_PWM,S02.Control.J673.1,S02.Power.J573.1,signal or bias,wire,J573,"Active high 3.3 V switching permit, default low",HOLD
+S03-B0004,S03,EN_PWM,S03.Control.J673.1,S03.Power.J573.1,signal or bias,wire,J573,"Active high 3.3 V switching permit, default low",HOLD
+S01-B0005,S01,NFAULT_D,S01.Control.J674.1,S01.Power.J574.1,signal or bias,wire,J574,Raw 5 V only. High impedance 5 V tolerant input with power-off isolation,HOLD
+S02-B0005,S02,NFAULT_D,S02.Control.J674.1,S02.Power.J574.1,signal or bias,wire,J574,Raw 5 V only. High impedance 5 V tolerant input with power-off isolation,HOLD
+S03-B0005,S03,NFAULT_D,S03.Control.J674.1,S03.Power.J574.1,signal or bias,wire,J574,Raw 5 V only. High impedance 5 V tolerant input with power-off isolation,HOLD
+S01-B0006,S01,SYNCIN,S01.Control.J675.1,S01.Power.J575.1,signal or bias,wire,J575,"Local 100 kHz 250 ns pulse, never connect the rail raw",HOLD
+S02-B0006,S02,SYNCIN,S02.Control.J675.1,S02.Power.J575.1,signal or bias,wire,J575,"Local 100 kHz 250 ns pulse, never connect the rail raw",HOLD
+S03-B0006,S03,SYNCIN,S03.Control.J675.1,S03.Power.J575.1,signal or bias,wire,J575,"Local 100 kHz 250 ns pulse, never connect the rail raw",HOLD
+S01-B0007,S01,CMD_A,S01.Control.J676.1,S01.Power.J576.1,signal or bias,wire,J576,Analog ISETA. R610 and C601 at receiver. Force low on fault,HOLD
+S02-B0007,S02,CMD_A,S02.Control.J676.1,S02.Power.J576.1,signal or bias,wire,J576,Analog ISETA. R610 and C601 at receiver. Force low on fault,HOLD
+S03-B0007,S03,CMD_A,S03.Control.J676.1,S03.Power.J576.1,signal or bias,wire,J576,Analog ISETA. R610 and C601 at receiver. Force low on fault,HOLD
+S01-B0008,S01,AGND,S01.Control.J677.1,S01.Power.J577.1,reference,wire,J577,Kelvin reference only. Remove duplicate M03 NT301 tie,HOLD
+S02-B0008,S02,AGND,S02.Control.J677.1,S02.Power.J577.1,reference,wire,J577,Kelvin reference only. Remove duplicate M03 NT301 tie,HOLD
+S03-B0008,S03,AGND,S03.Control.J677.1,S03.Power.J577.1,reference,wire,J577,Kelvin reference only. Remove duplicate M03 NT301 tie,HOLD
+S01-B0009,S01,IOUT1,S01.Control.J678.1,S01.Power.J578.1,signal or bias,wire,J578,"High impedance, clamp off board, no unpowered injection",HOLD
+S02-B0009,S02,IOUT1,S02.Control.J678.1,S02.Power.J578.1,signal or bias,wire,J578,"High impedance, clamp off board, no unpowered injection",HOLD
+S03-B0009,S03,IOUT1,S03.Control.J678.1,S03.Power.J578.1,signal or bias,wire,J578,"High impedance, clamp off board, no unpowered injection",HOLD
+S01-B0010,S01,CSA1,S01.Control.J567.1,S01.Power.J579.1,Kelvin,wire,J579,Inductor side Kelvin pair with J580,HOLD
+S02-B0010,S02,CSA1,S02.Control.J567.1,S02.Power.J579.1,Kelvin,wire,J579,Inductor side Kelvin pair with J580,HOLD
+S03-B0010,S03,CSA1,S03.Control.J567.1,S03.Power.J579.1,Kelvin,wire,J579,Inductor side Kelvin pair with J580,HOLD
+S01-B0011,S01,CSB1,S01.Control.J566.1,S01.Power.J580.1,Kelvin,wire,J580,LV_FAST side Kelvin pair with J579,HOLD
+S02-B0011,S02,CSB1,S02.Control.J566.1,S02.Power.J580.1,Kelvin,wire,J580,LV_FAST side Kelvin pair with J579,HOLD
+S03-B0011,S03,CSB1,S03.Control.J566.1,S03.Power.J580.1,Kelvin,wire,J580,LV_FAST side Kelvin pair with J579,HOLD
+S01-B0012,S01,SYNCOUT,S01.Control.J681.1,S01.Power.J581.1,signal or bias,wire,J581,"Proof return. 5 V tolerant, preserve R521 signature",HOLD
+S02-B0012,S02,SYNCOUT,S02.Control.J681.1,S02.Power.J581.1,signal or bias,wire,J581,"Proof return. 5 V tolerant, preserve R521 signature",HOLD
+S03-B0012,S03,SYNCOUT,S03.Control.J681.1,S03.Power.J581.1,signal or bias,wire,J581,"Proof return. 5 V tolerant, preserve R521 signature",HOLD
+S01-B0013,S01,FAST_TRIP,S01.Control.J682.1,S01.Power.J582.1,signal or bias,wire,J582,Active high drives Q570 open drain to pull NFAULT_D low. Prove propagation and sensor faults,HOLD
+S02-B0013,S02,FAST_TRIP,S02.Control.J682.1,S02.Power.J582.1,signal or bias,wire,J582,Active high drives Q570 open drain to pull NFAULT_D low. Prove propagation and sensor faults,HOLD
+S03-B0013,S03,FAST_TRIP,S03.Control.J682.1,S03.Power.J582.1,signal or bias,wire,J582,Active high drives Q570 open drain to pull NFAULT_D low. Prove propagation and sensor faults,HOLD
+B0014,KIT,HEAD_3V3,Supervisor.J2205.1,ClockHead.J3804.1,signal or bias,logical,,isolated per domain,HOLD
+B0015,KIT,HEAD_RET,Supervisor.J2205.2,ClockHead.J3804.2,reference,logical,,isolated per domain,HOLD
+B0016,KIT,CLK_RST,Supervisor.J2205.3,ClockHead.J3804.3,clock,logical,,isolated per domain,HOLD
+B0017,KIT,RUN_IN,Carrier.J9001.1,J2500.1,force,logical,,"rear 3.2 x 6 mm land, dedicated pair",HOLD
+B0018,KIT,BUS_RET,Carrier.J9002.1,J2500.2,force return,logical,,"rear 3.2 x 6 mm land, dedicated pair",HOLD
+B0019,KIT,AUX_R,Carrier.J9003.1,J2500.3,force return,logical,,"rear 3.2 x 6 mm land, dedicated pair",HOLD
+B0020,KIT,RUN12,Carrier.J9004.1,J2500.4,force,logical,,"rear 3.2 x 6 mm land, dedicated pair",HOLD
+S01-B0021,S01,OUT_AN,S01.Power.J553.1,S01.SH-LF-02.R502.1,force,wire,M03,force,HOLD
+S02-B0021,S02,OUT_AN,S02.Power.J553.1,S02.SH-LF-02.R502.1,force,wire,M03,force,HOLD
+S03-B0021,S03,OUT_AN,S03.Power.J553.1,S03.SH-LF-02.R502.1,force,wire,M03,force,HOLD
+S01-B0023,S01,POST_KP,S01.SH-LF-02.R8400.2,S01.Control.TP8401.1,Kelvin,wire,W01,separate Kelvin finger,HOLD
+S02-B0023,S02,POST_KP,S02.SH-LF-02.R8400.2,S02.Control.TP8401.1,Kelvin,wire,W01,separate Kelvin finger,HOLD
+S03-B0023,S03,POST_KP,S03.SH-LF-02.R8400.2,S03.Control.TP8401.1,Kelvin,wire,W01,separate Kelvin finger,HOLD
+S01-B0024,S01,POST_KN,S01.SH-LF-02.R8400.4,S01.Control.TP8402.1,Kelvin,wire,W02,separate Kelvin finger,HOLD
+S02-B0024,S02,POST_KN,S02.SH-LF-02.R8400.4,S02.Control.TP8402.1,Kelvin,wire,W02,separate Kelvin finger,HOLD
+S03-B0024,S03,POST_KN,S03.SH-LF-02.R8400.4,S03.Control.TP8402.1,Kelvin,wire,W02,separate Kelvin finger,HOLD
+S01-B0025,S01,OUT_KP,S01.SH-LF-02.R502.2,S01.Control.TP1203.1,Kelvin,wire,W03,separate Kelvin finger,HOLD
+S02-B0025,S02,OUT_KP,S02.SH-LF-02.R502.2,S02.Control.TP1203.1,Kelvin,wire,W03,separate Kelvin finger,HOLD
+S03-B0025,S03,OUT_KP,S03.SH-LF-02.R502.2,S03.Control.TP1203.1,Kelvin,wire,W03,separate Kelvin finger,HOLD
+S01-B0026,S01,OUT_KN,S01.SH-LF-02.R502.4,S01.Control.TP1202.1,Kelvin,wire,W04,separate Kelvin finger,HOLD
+S02-B0026,S02,OUT_KN,S02.SH-LF-02.R502.4,S02.Control.TP1202.1,Kelvin,wire,W04,separate Kelvin finger,HOLD
+S03-B0026,S03,OUT_KN,S03.SH-LF-02.R502.4,S03.Control.TP1202.1,Kelvin,wire,W04,separate Kelvin finger,HOLD
+B0035,KIT,INV48_P,Head.J401.1,Inverter.J401.1,force,mate,,functional ID only. No cavity release,HOLD
+B0036,KIT,INV48_N,Head.J401.2,Inverter.J401.2,force return,mate,,functional ID only. No cavity release,HOLD
+B0037,KIT,MON_PLUS,Head.J405.1,Inverter.J405.1,isolated,mate,,functional ID only. No cavity release,HOLD
+B0038,KIT,MON_RET,Head.J405.2,Inverter.J405.2,isolated,mate,,functional ID only. No cavity release,HOLD
+B0039,KIT,AC_PERMIT_A_P,Head.J404.1,Inverter.J404.1,isolated,mate,,functional ID only. No cavity release,HOLD
+B0040,KIT,AC_PERMIT_A_R,Head.J404.2,Inverter.J404.2,isolated,mate,,functional ID only. No cavity release,HOLD
+B0041,KIT,AC_PERMIT_B_P,Head.J404.3,Inverter.J404.3,isolated,mate,,functional ID only. No cavity release,HOLD
+B0042,KIT,AC_PERMIT_B_R,Head.J404.4,Inverter.J404.4,isolated,mate,,functional ID only. No cavity release,HOLD
+B0043,KIT,AC_K_FB1_P,Head.J404.5,Inverter.J404.5,isolated,mate,,functional ID only. No cavity release,HOLD
+B0044,KIT,AC_K_FB1_R,Head.J404.6,Inverter.J404.6,isolated,mate,,functional ID only. No cavity release,HOLD
+B0045,KIT,AC_K_FB2_P,Head.J404.7,Inverter.J404.7,isolated,mate,,functional ID only. No cavity release,HOLD
+B0046,KIT,AC_K_FB2_R,Head.J404.8,Inverter.J404.8,isolated,mate,,functional ID only. No cavity release,HOLD
+B0047,KIT,AC_PROOF_P,Head.J404.9,Inverter.J404.9,isolated,mate,,functional ID only. No cavity release,HOLD
+B0048,KIT,AC_PROOF_R,Head.J404.10,Inverter.J404.10,isolated,mate,,functional ID only. No cavity release,HOLD
+B0049,KIT,LIMIT_OK_P,Head.J404.11,Inverter.J404.11,isolated,mate,,functional ID only. No cavity release,HOLD
+B0050,KIT,LIMIT_OK_R,Head.J404.12,Inverter.J404.12,isolated,mate,,functional ID only. No cavity release,HOLD
+B0051,KIT,VARIANT_ID_P,Head.J404.13,Inverter.J404.13,isolated,mate,,functional ID only. No cavity release,HOLD
+B0052,KIT,VARIANT_ID_R,Head.J404.14,Inverter.J404.14,isolated,mate,,functional ID only. No cavity release,HOLD
+B0053,KIT,CONTACTOR_ID_P,Head.J404.15,Inverter.J404.15,isolated,mate,,functional ID only. No cavity release,HOLD
+B0054,KIT,CONTACTOR_ID_R,Head.J404.16,Inverter.J404.16,isolated,mate,,functional ID only. No cavity release,HOLD
+B0055,KIT,LIMIT_CMD_P,Head.J404.17,Inverter.J404.17,isolated,mate,,functional ID only. No cavity release,HOLD
+B0056,KIT,LIMIT_CMD_R,Head.J404.18,Inverter.J404.18,isolated,mate,,functional ID only. No cavity release,HOLD
+B0057,KIT,LIMIT_ECHO_P,Head.J404.19,Inverter.J404.19,isolated,mate,,functional ID only. No cavity release,HOLD
+B0058,KIT,LIMIT_ECHO_R,Head.J404.20,Inverter.J404.20,isolated,mate,,functional ID only. No cavity release,HOLD
+B0059,KIT,DEAD_OUTPUT_P,Head.J404.21,Inverter.J404.21,isolated,mate,,functional ID only. No cavity release,HOLD
+B0060,KIT,DEAD_OUTPUT_R,Head.J404.22,Inverter.J404.22,isolated,mate,,functional ID only. No cavity release,HOLD
+B0061,KIT,AC_RESET_P,Head.J404.23,Inverter.J404.23,isolated,mate,,functional ID only. No cavity release,HOLD
+B0062,KIT,AC_RESET_R,Head.J404.24,Inverter.J404.24,isolated,mate,,functional ID only. No cavity release,HOLD
+B0121,KIT,SRC_SUM,Head.J106.P1,S01.J105A.P1,force,mate,,"contact alias, cavity proof open",HOLD
+B0122,KIT,SRC_SUM,S01.J105A.P1,S01.J105B.P1,force,trunk,,protected branch tee,HOLD
+B0123,KIT,BUS_RET,Head.J106.P2,S01.J105A.P2,force return,mate,,"contact alias, cavity proof open",HOLD
+B0124,KIT,BUS_RET,S01.J105A.P2,S01.J105B.P2,force return,trunk,,K_R return tee,HOLD
+B0125,KIT,AUX12,Head.J106.P3,S01.J105A.P3,force,mate,,"contact alias, cavity proof open",HOLD
+B0126,KIT,AUX12,S01.J105A.P3,S01.J105B.P3,force,trunk,,fused local tees,HOLD
+B0127,KIT,AUX_R,Head.J106.P4,S01.J105A.P4,force return,mate,,"contact alias, cavity proof open",HOLD
+B0128,KIT,AUX_R,S01.J105A.P4,S01.J105B.P4,force return,trunk,,separate AUX_R,HOLD
+B0129,KIT,CANH,Head.J106.S1,S01.J105A.S1,CAN,mate,,"contact alias, cavity proof open",HOLD
+B0130,KIT,CANH,S01.J105A.S1,S01.J105B.S1,CAN,trunk,,"continuous trunk, no shield return",HOLD
+B0131,KIT,CANH,S01.J105A.S1,S01.Control.J7403.1,CAN,logical,,"CAN stub, 30 mm target",HOLD
+B0132,KIT,CANL,Head.J106.S2,S01.J105A.S2,CAN,mate,,"contact alias, cavity proof open",HOLD
+B0133,KIT,CANL,S01.J105A.S2,S01.J105B.S2,CAN,trunk,,"continuous trunk, no shield return",HOLD
+B0134,KIT,CANL,S01.J105A.S2,S01.Control.J7402.1,CAN,logical,,"CAN stub, 30 mm target",HOLD
+B0135,KIT,RUN_A_P,Head.J106.S3,S01.J105A.S3,isolated,mate,,"contact alias, cavity proof open",HOLD
+B0136,KIT,RUN_A_P,S01.J105A.S3,S01.J105B.S3,isolated,trunk,,"continuous trunk, no shield return",HOLD
+B0137,KIT,RUN_A_N,Head.J106.S4,S01.J105A.S4,isolated,mate,,"contact alias, cavity proof open",HOLD
+B0138,KIT,RUN_A_N,S01.J105A.S4,S01.J105B.S4,isolated,trunk,,"continuous trunk, no shield return",HOLD
+B0139,KIT,RUN_B_P,Head.J106.S5,S01.J105A.S5,isolated,mate,,"contact alias, cavity proof open",HOLD
+B0140,KIT,RUN_B_P,S01.J105A.S5,S01.J105B.S5,isolated,trunk,,"continuous trunk, no shield return",HOLD
+B0141,KIT,RUN_B_N,Head.J106.S6,S01.J105A.S6,isolated,mate,,"contact alias, cavity proof open",HOLD
+B0142,KIT,RUN_B_N,S01.J105A.S6,S01.J105B.S6,isolated,trunk,,"continuous trunk, no shield return",HOLD
+B0143,KIT,HEALTH_F_A,Head.J106.S7,S01.J105A.S7,loop,mate,,"contact alias, cavity proof open",HOLD
+B0144,KIT,HEALTH_F_A,S01.J105A.S7,S01.J105B.S7,loop,series only,,two independent series health contacts / see T01-T04 and Loops.csv,HOLD
+B0145,KIT,HEALTH_R,Head.J106.S8,S01.J105A.S8,loop,mate,,"contact alias, cavity proof open",HOLD
+B0146,KIT,HEALTH_R,S01.J105A.S8,S01.J105B.S8,loop,trunk,,"continuous trunk, no shield return",HOLD
+B0147,KIT,DOCK_F_A,Head.J106.S9,S01.J105A.S9,loop,mate,,"contact alias, cavity proof open",HOLD
+B0148,KIT,DOCK_F_A,S01.J105A.S9,S01.J105B.S9,loop,series only,,positive seat and latch contacts / see T01-T04 and Loops.csv,HOLD
+B0149,KIT,DOCK_R,Head.J106.S10,S01.J105A.S10,loop,mate,,"contact alias, cavity proof open",HOLD
+B0150,KIT,DOCK_R,S01.J105A.S10,S01.J105B.S10,loop,trunk,,"continuous trunk, no shield return",HOLD
+B0151,KIT,CLK5_ISO,ClockHead.J3801.1,S01.Control.J1801.1,clock,sidecar,,isolated clock sidecar,HOLD
+B0152,KIT,CLK_A,ClockHead.J3801.2,S01.Control.J1801.2,clock,sidecar,,isolated clock sidecar,HOLD
+B0153,KIT,CLK_B,ClockHead.J3801.3,S01.Control.J1801.3,clock,sidecar,,isolated clock sidecar,HOLD
+B0154,KIT,CLK_R_ISO,ClockHead.J3801.4,S01.Control.J1801.4,clock,sidecar,,isolated clock sidecar,HOLD
+B0155,KIT,SRC_SUM,S01.J105B.P1,S02.J105A.P1,force,mate,,"contact alias, cavity proof open",HOLD
+B0156,KIT,SRC_SUM,S02.J105A.P1,S02.J105B.P1,force,trunk,,protected branch tee,HOLD
+B0157,KIT,BUS_RET,S01.J105B.P2,S02.J105A.P2,force return,mate,,"contact alias, cavity proof open",HOLD
+B0158,KIT,BUS_RET,S02.J105A.P2,S02.J105B.P2,force return,trunk,,K_R return tee,HOLD
+B0159,KIT,AUX12,S01.J105B.P3,S02.J105A.P3,force,mate,,"contact alias, cavity proof open",HOLD
+B0160,KIT,AUX12,S02.J105A.P3,S02.J105B.P3,force,trunk,,fused local tees,HOLD
+B0161,KIT,AUX_R,S01.J105B.P4,S02.J105A.P4,force return,mate,,"contact alias, cavity proof open",HOLD
+B0162,KIT,AUX_R,S02.J105A.P4,S02.J105B.P4,force return,trunk,,separate AUX_R,HOLD
+B0163,KIT,CANH,S01.J105B.S1,S02.J105A.S1,CAN,mate,,"contact alias, cavity proof open",HOLD
+B0164,KIT,CANH,S02.J105A.S1,S02.J105B.S1,CAN,trunk,,"continuous trunk, no shield return",HOLD
+B0165,KIT,CANH,S02.J105A.S1,S02.Control.J7403.1,CAN,logical,,"CAN stub, 30 mm target",HOLD
+B0166,KIT,CANL,S01.J105B.S2,S02.J105A.S2,CAN,mate,,"contact alias, cavity proof open",HOLD
+B0167,KIT,CANL,S02.J105A.S2,S02.J105B.S2,CAN,trunk,,"continuous trunk, no shield return",HOLD
+B0168,KIT,CANL,S02.J105A.S2,S02.Control.J7402.1,CAN,logical,,"CAN stub, 30 mm target",HOLD
+B0169,KIT,RUN_A_P,S01.J105B.S3,S02.J105A.S3,isolated,mate,,"contact alias, cavity proof open",HOLD
+B0170,KIT,RUN_A_P,S02.J105A.S3,S02.J105B.S3,isolated,trunk,,"continuous trunk, no shield return",HOLD
+B0171,KIT,RUN_A_N,S01.J105B.S4,S02.J105A.S4,isolated,mate,,"contact alias, cavity proof open",HOLD
+B0172,KIT,RUN_A_N,S02.J105A.S4,S02.J105B.S4,isolated,trunk,,"continuous trunk, no shield return",HOLD
+B0173,KIT,RUN_B_P,S01.J105B.S5,S02.J105A.S5,isolated,mate,,"contact alias, cavity proof open",HOLD
+B0174,KIT,RUN_B_P,S02.J105A.S5,S02.J105B.S5,isolated,trunk,,"continuous trunk, no shield return",HOLD
+B0175,KIT,RUN_B_N,S01.J105B.S6,S02.J105A.S6,isolated,mate,,"contact alias, cavity proof open",HOLD
+B0176,KIT,RUN_B_N,S02.J105A.S6,S02.J105B.S6,isolated,trunk,,"continuous trunk, no shield return",HOLD
+B0177,KIT,HEALTH_after_S01,S01.J105B.S7,S02.J105A.S7,loop,mate,,"contact alias, cavity proof open",HOLD
+B0178,KIT,HEALTH_F_A,S02.J105A.S7,S02.J105B.S7,loop,series only,,two independent series health contacts / see T01-T04 and Loops.csv,HOLD
+B0179,KIT,HEALTH_R,S01.J105B.S8,S02.J105A.S8,loop,mate,,"contact alias, cavity proof open",HOLD
+B0180,KIT,HEALTH_R,S02.J105A.S8,S02.J105B.S8,loop,trunk,,"continuous trunk, no shield return",HOLD
+B0181,KIT,DOCK_after_S01,S01.J105B.S9,S02.J105A.S9,loop,mate,,"contact alias, cavity proof open",HOLD
+B0182,KIT,DOCK_F_A,S02.J105A.S9,S02.J105B.S9,loop,series only,,positive seat and latch contacts / see T01-T04 and Loops.csv,HOLD
+B0183,KIT,DOCK_R,S01.J105B.S10,S02.J105A.S10,loop,mate,,"contact alias, cavity proof open",HOLD
+B0184,KIT,DOCK_R,S02.J105A.S10,S02.J105B.S10,loop,trunk,,"continuous trunk, no shield return",HOLD
+B0185,KIT,CLK5_ISO,S01.Control.J1802.1,S02.Control.J1801.1,clock,sidecar,,isolated clock sidecar,HOLD
+B0186,KIT,CLK_A,S01.Control.J1802.2,S02.Control.J1801.2,clock,sidecar,,isolated clock sidecar,HOLD
+B0187,KIT,CLK_B,S01.Control.J1802.3,S02.Control.J1801.3,clock,sidecar,,isolated clock sidecar,HOLD
+B0188,KIT,CLK_R_ISO,S01.Control.J1802.4,S02.Control.J1801.4,clock,sidecar,,isolated clock sidecar,HOLD
+B0189,KIT,SRC_SUM,S02.J105B.P1,S03.J105A.P1,force,mate,,"contact alias, cavity proof open",HOLD
+B0190,KIT,SRC_SUM,S03.J105A.P1,S03.J105B.P1,force,trunk,,protected branch tee,HOLD
+B0191,KIT,BUS_RET,S02.J105B.P2,S03.J105A.P2,force return,mate,,"contact alias, cavity proof open",HOLD
+B0192,KIT,BUS_RET,S03.J105A.P2,S03.J105B.P2,force return,trunk,,K_R return tee,HOLD
+B0193,KIT,AUX12,S02.J105B.P3,S03.J105A.P3,force,mate,,"contact alias, cavity proof open",HOLD
+B0194,KIT,AUX12,S03.J105A.P3,S03.J105B.P3,force,trunk,,fused local tees,HOLD
+B0195,KIT,AUX_R,S02.J105B.P4,S03.J105A.P4,force return,mate,,"contact alias, cavity proof open",HOLD
+B0196,KIT,AUX_R,S03.J105A.P4,S03.J105B.P4,force return,trunk,,separate AUX_R,HOLD
+B0197,KIT,CANH,S02.J105B.S1,S03.J105A.S1,CAN,mate,,"contact alias, cavity proof open",HOLD
+B0198,KIT,CANH,S03.J105A.S1,S03.J105B.S1,CAN,trunk,,"continuous trunk, no shield return",HOLD
+B0199,KIT,CANH,S03.J105A.S1,S03.Control.J7403.1,CAN,logical,,"CAN stub, 30 mm target",HOLD
+B0200,KIT,CANL,S02.J105B.S2,S03.J105A.S2,CAN,mate,,"contact alias, cavity proof open",HOLD
+B0201,KIT,CANL,S03.J105A.S2,S03.J105B.S2,CAN,trunk,,"continuous trunk, no shield return",HOLD
+B0202,KIT,CANL,S03.J105A.S2,S03.Control.J7402.1,CAN,logical,,"CAN stub, 30 mm target",HOLD
+B0203,KIT,RUN_A_P,S02.J105B.S3,S03.J105A.S3,isolated,mate,,"contact alias, cavity proof open",HOLD
+B0204,KIT,RUN_A_P,S03.J105A.S3,S03.J105B.S3,isolated,trunk,,"continuous trunk, no shield return",HOLD
+B0205,KIT,RUN_A_N,S02.J105B.S4,S03.J105A.S4,isolated,mate,,"contact alias, cavity proof open",HOLD
+B0206,KIT,RUN_A_N,S03.J105A.S4,S03.J105B.S4,isolated,trunk,,"continuous trunk, no shield return",HOLD
+B0207,KIT,RUN_B_P,S02.J105B.S5,S03.J105A.S5,isolated,mate,,"contact alias, cavity proof open",HOLD
+B0208,KIT,RUN_B_P,S03.J105A.S5,S03.J105B.S5,isolated,trunk,,"continuous trunk, no shield return",HOLD
+B0209,KIT,RUN_B_N,S02.J105B.S6,S03.J105A.S6,isolated,mate,,"contact alias, cavity proof open",HOLD
+B0210,KIT,RUN_B_N,S03.J105A.S6,S03.J105B.S6,isolated,trunk,,"continuous trunk, no shield return",HOLD
+B0211,KIT,HEALTH_after_S02,S02.J105B.S7,S03.J105A.S7,loop,mate,,"contact alias, cavity proof open",HOLD
+B0212,KIT,HEALTH_F_A,S03.J105A.S7,S03.J105B.S7,loop,series only,,two independent series health contacts / see T01-T04 and Loops.csv,HOLD
+B0213,KIT,HEALTH_R,S02.J105B.S8,S03.J105A.S8,loop,mate,,"contact alias, cavity proof open",HOLD
+B0214,KIT,HEALTH_R,S03.J105A.S8,S03.J105B.S8,loop,trunk,,"continuous trunk, no shield return",HOLD
+B0215,KIT,DOCK_after_S02,S02.J105B.S9,S03.J105A.S9,loop,mate,,"contact alias, cavity proof open",HOLD
+B0216,KIT,DOCK_F_A,S03.J105A.S9,S03.J105B.S9,loop,series only,,positive seat and latch contacts / see T01-T04 and Loops.csv,HOLD
+B0217,KIT,DOCK_R,S02.J105B.S10,S03.J105A.S10,loop,mate,,"contact alias, cavity proof open",HOLD
+B0218,KIT,DOCK_R,S03.J105A.S10,S03.J105B.S10,loop,trunk,,"continuous trunk, no shield return",HOLD
+B0219,KIT,CLK5_ISO,S02.Control.J1802.1,S03.Control.J1801.1,clock,sidecar,,isolated clock sidecar,HOLD
+B0220,KIT,CLK_A,S02.Control.J1802.2,S03.Control.J1801.2,clock,sidecar,,isolated clock sidecar,HOLD
+B0221,KIT,CLK_B,S02.Control.J1802.3,S03.Control.J1801.3,clock,sidecar,,isolated clock sidecar,HOLD
+B0222,KIT,CLK_R_ISO,S02.Control.J1802.4,S03.Control.J1801.4,clock,sidecar,,isolated clock sidecar,HOLD
+B0223,KIT,SRC_SUM,S03.J105B.P1,insulated NC,force,blind,,end well,HOLD
+B0224,KIT,BUS_RET,S03.J105B.P2,insulated NC,force return,blind,,end well,HOLD
+B0225,KIT,AUX12,S03.J105B.P3,insulated NC,force,blind,,end well,HOLD
+B0226,KIT,AUX_R,S03.J105B.P4,insulated NC,force return,blind,,end well,HOLD
+B0227,KIT,CANH,S03.J105B.S1,Tail.J107.S1,CAN,mate,,"contact alias, cavity proof open",HOLD
+B0228,KIT,CANH,Tail.J107.S1,Tail.J1301.1,CAN,tail,,only terminal pair,HOLD
+B0229,KIT,CANL,S03.J105B.S2,Tail.J107.S2,CAN,mate,,"contact alias, cavity proof open",HOLD
+B0230,KIT,CANL,Tail.J107.S2,Tail.J1301.2,CAN,tail,,only terminal pair,HOLD
+B0231,KIT,RUN_A_P,S03.J105B.S3,insulated NC,isolated,blind,,end well,HOLD
+B0232,KIT,RUN_A_N,S03.J105B.S4,insulated NC,isolated,blind,,end well,HOLD
+B0233,KIT,RUN_B_P,S03.J105B.S5,insulated NC,isolated,blind,,end well,HOLD
+B0234,KIT,RUN_B_N,S03.J105B.S6,insulated NC,isolated,blind,,end well,HOLD
+B0235,KIT,HEALTH_F_B,S03.J105B.S7,Tail.J107.S7,loop,mate,,"contact alias, cavity proof open",HOLD
+B0236,KIT,HEALTH_F_B,Tail.J107.S7,Tail.J1302.1,loop,tail,,only terminal pair,HOLD
+B0237,KIT,HEALTH_R,S03.J105B.S8,Tail.J107.S8,loop,mate,,"contact alias, cavity proof open",HOLD
+B0238,KIT,HEALTH_R,Tail.J107.S8,Tail.J1302.2,loop,tail,,only terminal pair,HOLD
+B0239,KIT,DOCK_F_B,S03.J105B.S9,Tail.J107.S9,loop,mate,,"contact alias, cavity proof open",HOLD
+B0240,KIT,DOCK_F_B,Tail.J107.S9,Tail.J1303.1,loop,tail,,only terminal pair,HOLD
+B0241,KIT,DOCK_R,S03.J105B.S10,Tail.J107.S10,loop,mate,,"contact alias, cavity proof open",HOLD
+B0242,KIT,DOCK_R,Tail.J107.S10,Tail.J1303.2,loop,tail,,only terminal pair,HOLD
+B0243,KIT,CLK5_ISO,S03.Control.J1802.1,insulated NC,clock,blind,,isolated clock sidecar,HOLD
+B0244,KIT,CLK_A,S03.Control.J1802.2,Tail.J1806.1,clock,sidecar,,isolated clock sidecar,HOLD
+B0245,KIT,CLK_B,S03.Control.J1802.3,Tail.J1806.2,clock,sidecar,,isolated clock sidecar,HOLD
+B0246,KIT,CLK_R_ISO,S03.Control.J1802.4,insulated NC,clock,blind,,isolated clock sidecar,HOLD
+S01-T01,S01,HEALTH_IN,S01.J90006.1,S01.J105A.S7,loop,logical,,series contact leg,HOLD
+S02-T01,S02,HEALTH_IN,S02.J90006.1,S02.J105A.S7,loop,logical,,series contact leg,HOLD
+S03-T01,S03,HEALTH_IN,S03.J90006.1,S03.J105A.S7,loop,logical,,series contact leg,HOLD
+S01-T02,S01,HEALTH_OUT,S01.J90006.2,S01.J105B.S7,loop,logical,,series contact leg,HOLD
+S02-T02,S02,HEALTH_OUT,S02.J90006.2,S02.J105B.S7,loop,logical,,series contact leg,HOLD
+S03-T02,S03,HEALTH_OUT,S03.J90006.2,S03.J105B.S7,loop,logical,,series contact leg,HOLD
+S01-T03,S01,DOCK_IN,S01.J90006.3,S01.J105A.S9,loop,logical,,series contact leg,HOLD
+S02-T03,S02,DOCK_IN,S02.J90006.3,S02.J105A.S9,loop,logical,,series contact leg,HOLD
+S03-T03,S03,DOCK_IN,S03.J90006.3,S03.J105A.S9,loop,logical,,series contact leg,HOLD
+S01-T04,S01,DOCK_OUT,S01.J90006.4,S01.J105B.S9,loop,logical,,series contact leg,HOLD
+S02-T04,S02,DOCK_OUT,S02.J90006.4,S02.J105B.S9,loop,logical,,series contact leg,HOLD
+S03-T04,S03,DOCK_OUT,S03.J90006.4,S03.J105B.S9,loop,logical,,series contact leg,HOLD
+S01-T05,S01,TEE_P,S01.J90006.5,S01.J105A.P1,force,logical,,tee to through run,HOLD
+S02-T05,S02,TEE_P,S02.J90006.5,S02.J105A.P1,force,logical,,tee to through run,HOLD
+S03-T05,S03,TEE_P,S03.J90006.5,S03.J105A.P1,force,logical,,tee to through run,HOLD
+S01-T06,S01,TEE_N,S01.J90006.6,S01.J105A.P2,force return,logical,,tee to through run,HOLD
+S02-T06,S02,TEE_N,S02.J90006.6,S02.J105A.P2,force return,logical,,tee to through run,HOLD
+S03-T06,S03,TEE_N,S03.J90006.6,S03.J105A.P2,force return,logical,,tee to through run,HOLD
+S01-T07,S01,AUX12,S01.J90006.7,S01.J105A.P3,force,logical,,tee to through run,HOLD
+S02-T07,S02,AUX12,S02.J90006.7,S02.J105A.P3,force,logical,,tee to through run,HOLD
+S03-T07,S03,AUX12,S03.J90006.7,S03.J105A.P3,force,logical,,tee to through run,HOLD
+S01-T08,S01,AUX_R,S01.J90006.8,S01.J105A.P4,force return,logical,,tee to through run,HOLD
+S02-T08,S02,AUX_R,S02.J90006.8,S02.J105A.P4,force return,logical,,tee to through run,HOLD
+S03-T08,S03,AUX_R,S03.J90006.8,S03.J105A.P4,force return,logical,,tee to through run,HOLD
+S01-T09,S01,RAW_IN,S01.K90008.2,S01.SH-LF-02.R8400.1,force,partial,M01,force or branch takeoff,HOLD
+S02-T09,S02,RAW_IN,S02.K90008.2,S02.SH-LF-02.R8400.1,force,partial,M01,force or branch takeoff,HOLD
+S03-T09,S03,RAW_IN,S03.K90008.2,S03.SH-LF-02.R8400.1,force,partial,M01,force or branch takeoff,HOLD
+S01-T10,S01,BAT_RAW,S01.SH-LF-02.R8400.3,S01.Q401.2,force,partial,M02,force or branch takeoff,HOLD
+S02-T10,S02,BAT_RAW,S02.SH-LF-02.R8400.3,S02.Q401.2,force,partial,M02,force or branch takeoff,HOLD
+S03-T10,S03,BAT_RAW,S03.SH-LF-02.R8400.3,S03.Q401.2,force,partial,M02,force or branch takeoff,HOLD
+S01-T11,S01,BAT_RAW,S01.SH-LF-02.R8400.3,S01.F1401.1,force,logical,,force or branch takeoff,HOLD
+S02-T11,S02,BAT_RAW,S02.SH-LF-02.R8400.3,S02.F1401.1,force,logical,,force or branch takeoff,HOLD
+S03-T11,S03,BAT_RAW,S03.SH-LF-02.R8400.3,S03.F1401.1,force,logical,,force or branch takeoff,HOLD
+S01-T12,S01,OUT_K,S01.SH-LF-02.R502.3,S01.Q90007.2,force,partial,M04,force or branch takeoff,HOLD
+S02-T12,S02,OUT_K,S02.SH-LF-02.R502.3,S02.Q90007.2,force,partial,M04,force or branch takeoff,HOLD
+S03-T12,S03,OUT_K,S03.SH-LF-02.R502.3,S03.Q90007.2,force,partial,M04,force or branch takeoff,HOLD
+S01-T13,S01,LOCAL_SW,S01.Q90008.2,S01.K501.1,force,logical,,force or branch takeoff,HOLD
+S02-T13,S02,LOCAL_SW,S02.Q90008.2,S02.K501.1,force,logical,,force or branch takeoff,HOLD
+S03-T13,S03,LOCAL_SW,S03.Q90008.2,S03.K501.1,force,logical,,force or branch takeoff,HOLD
+S01-T14,S01,OUT_F,S01.K501.2,S01.F501.1,force,logical,,force or branch takeoff,HOLD
+S02-T14,S02,OUT_F,S02.K501.2,S02.F501.1,force,logical,,force or branch takeoff,HOLD
+S03-T14,S03,OUT_F,S03.K501.2,S03.F501.1,force,logical,,force or branch takeoff,HOLD
+S01-T15,S01,BUS_TAP,S01.F501.2,S01.J104.1,force,logical,,force or branch takeoff,HOLD
+S02-T15,S02,BUS_TAP,S02.F501.2,S02.J104.1,force,logical,,force or branch takeoff,HOLD
+S03-T15,S03,BUS_TAP,S03.F501.2,S03.J104.1,force,logical,,force or branch takeoff,HOLD
+S01-T16,S01,BUS_TAP,S01.J104.1,S01.F1101.1,force,logical,,force or branch takeoff,HOLD
+S02-T16,S02,BUS_TAP,S02.J104.1,S02.F1101.1,force,logical,,force or branch takeoff,HOLD
+S03-T16,S03,BUS_TAP,S03.J104.1,S03.F1101.1,force,logical,,force or branch takeoff,HOLD
+S01-T17,S01,TEE_F,S01.F1101.2,S01.Q90009.2,force,logical,,force or branch takeoff,HOLD
+S02-T17,S02,TEE_F,S02.F1101.2,S02.Q90009.2,force,logical,,force or branch takeoff,HOLD
+S03-T17,S03,TEE_F,S03.F1101.2,S03.Q90009.2,force,logical,,force or branch takeoff,HOLD
+S01-T18,S01,TEE_P,S01.Q90010.2,S01.J90006.5,force,logical,,force or branch takeoff,HOLD
+S02-T18,S02,TEE_P,S02.Q90010.2,S02.J90006.5,force,logical,,force or branch takeoff,HOLD
+S03-T18,S03,TEE_P,S03.Q90010.2,S03.J90006.5,force,logical,,force or branch takeoff,HOLD
+S01-T19,S01,PGND,S01.Power.J554.1,S01.K90011.1,force return,partial,M07,force or branch takeoff / same K_R.in evidence as B0022,HOLD
+S02-T19,S02,PGND,S02.Power.J554.1,S02.K90011.1,force return,partial,M07,force or branch takeoff / same K_R.in evidence as B0022,HOLD
+S03-T19,S03,PGND,S03.Power.J554.1,S03.K90011.1,force return,partial,M07,force or branch takeoff / same K_R.in evidence as B0022,HOLD
+S01-T20,S01,TEE_N,S01.K90011.2,S01.J104.2,force return,logical,,force or branch takeoff,HOLD
+S02-T20,S02,TEE_N,S02.K90011.2,S02.J104.2,force return,logical,,force or branch takeoff,HOLD
+S03-T20,S03,TEE_N,S03.K90011.2,S03.J104.2,force return,logical,,force or branch takeoff,HOLD
+S01-T21,S01,TEE_N,S01.J104.2,S01.J90006.6,force return,logical,,force or branch takeoff,HOLD
+S02-T21,S02,TEE_N,S02.J104.2,S02.J90006.6,force return,logical,,force or branch takeoff,HOLD
+S03-T21,S03,TEE_N,S03.J104.2,S03.J90006.6,force return,logical,,force or branch takeoff,HOLD
+S01-T22,S01,RUN_A_P,S01.J105A.S3,S01.U90112.1,isolated,logical,,isolated run receiver stub,HOLD
+S02-T22,S02,RUN_A_P,S02.J105A.S3,S02.U90112.1,isolated,logical,,isolated run receiver stub,HOLD
+S03-T22,S03,RUN_A_P,S03.J105A.S3,S03.U90112.1,isolated,logical,,isolated run receiver stub,HOLD
+S01-T23,S01,RUN_A_N,S01.J105A.S4,S01.U90112.2,isolated,logical,,isolated run receiver stub,HOLD
+S02-T23,S02,RUN_A_N,S02.J105A.S4,S02.U90112.2,isolated,logical,,isolated run receiver stub,HOLD
+S03-T23,S03,RUN_A_N,S03.J105A.S4,S03.U90112.2,isolated,logical,,isolated run receiver stub,HOLD
+S01-T24,S01,RUN_B_P,S01.J105A.S5,S01.U90118.1,isolated,logical,,isolated run receiver stub,HOLD
+S02-T24,S02,RUN_B_P,S02.J105A.S5,S02.U90118.1,isolated,logical,,isolated run receiver stub,HOLD
+S03-T24,S03,RUN_B_P,S03.J105A.S5,S03.U90118.1,isolated,logical,,isolated run receiver stub,HOLD
+S01-T25,S01,RUN_B_N,S01.J105A.S6,S01.U90118.2,isolated,logical,,isolated run receiver stub,HOLD
+S02-T25,S02,RUN_B_N,S02.J105A.S6,S02.U90118.2,isolated,logical,,isolated run receiver stub,HOLD
+S03-T25,S03,RUN_B_N,S03.J105A.S6,S03.U90118.2,isolated,logical,,isolated run receiver stub,HOLD
+S01-L1,S01,SW1,S01.Power.J551.1,S01.L501.SW,force,partial,M05,L501 termination RFQ,HOLD
+S01-L2,S01,L_IN,S01.Control.J562.1,S01.L501.IN,force,partial,M08,L501 termination RFQ,HOLD
+S01-L3,S01,PGND,S01.Power.J552.1,S01.Control.J563.1,force return,wire,M06,force only,HOLD
+S01-L4,S01,BOOST_IN,S01.Control.J560.1,S01.JP401.2,force,partial,M560,JP401 OPEN. Stop on isolated side.,HOLD
+S01-L5,S01,PGND,S01.Control.J561.1,S01.K90008.4,force return,partial,M561,force only,HOLD
+S01-SA3,S01,PACK_PWM,S01.Control.TP8403.1,S01.U90108.3,signal or bias,partial,A01,U90108 unplaced,HOLD
+S01-SA4,S01,POST_AVG,S01.Control.TP8404.1,S01.U90108.4,signal or bias,partial,A02,U90108 unplaced,HOLD
+S01-SA5,S01,PACK_SET,S01.Control.TP8405.1,S01.U90108.5,signal or bias,partial,A03,U90108 unplaced,HOLD
+S01-SP7,S01,POST_KP,S01.Control.TP8401.1,S01.U90108.7,Kelvin,logical,,independent buffered protected tee needed. No second wire on this land,HOLD
+S01-SP8,S01,POST_KN,S01.Control.TP8402.1,S01.U90108.8,Kelvin,logical,,independent buffered protected tee needed. No second wire on this land,HOLD
+S01-RAW0,S01,BAT_RAW,S01.SH-LF-02.R8400.3,S01.U402.1,force,logical,,downstream only. protection at tap,HOLD
+S01-RAW1,S01,BAT_RAW,S01.SH-LF-02.R8400.3,S01.U403.1,force,logical,,downstream only. protection at tap,HOLD
+S01-RAW2,S01,BAT_RAW,S01.SH-LF-02.R8400.3,S01.R305.1,force,logical,,downstream only. protection at tap,HOLD
+S01-RAW3,S01,BAT_RAW,S01.SH-LF-02.R8400.3,S01.TP401.1,force,logical,,downstream only. protection at tap,HOLD
+S01-BB1,S01,HEALTH_IN,S01.J90006.1,S01.K90013.1,loop,logical,,independent series legs. no bypass,HOLD
+S01-BB2,S01,HEALTH_M,S01.K90013.2,S01.K90014.1,loop,logical,,independent series legs. no bypass,HOLD
+S01-BB3,S01,HEALTH_OUT,S01.K90014.2,S01.J90006.2,loop,logical,,independent series legs. no bypass,HOLD
+S01-BB4,S01,DOCK_IN,S01.J90006.3,S01.S90015.1,loop,logical,,independent series legs. no bypass,HOLD
+S01-BB5,S01,DOCK_OUT,S01.S90015.2,S01.J90006.4,loop,logical,,independent series legs. no bypass,HOLD
+S01-BB6,S01,PORT_G_P,S01.K8101.2,S01.K90008.1,force,logical,,independent series legs. no bypass,HOLD
+S01-BB7,S01,PORT_G_N,S01.K8101.4,S01.K90008.3,force return,logical,,independent series legs. no bypass,HOLD
+S01-BB8,S01,PORT_S_P,S01.U90096.2,S01.K8101.1,force,logical,,independent series legs. no bypass,HOLD
+S01-BB9,S01,PORT_S_N,S01.U90097.2,S01.K8101.3,force return,logical,,independent series legs. no bypass,HOLD
+S01-BB10,S01,LOCSS,S01.Q90007.3,S01.Q90008.3,force,logical,,independent series legs. no bypass,HOLD
+S01-BB11,S01,TAPSS,S01.Q90009.3,S01.Q90010.3,force,logical,,independent series legs. no bypass,HOLD
+S01-BB12,S01,OUT_K,S01.SH-LF-02.R502.3,S01.D90008.1,force,logical,,independent series legs. no bypass,HOLD
+S01-BB13,S01,OUT_K,S01.SH-LF-02.R502.3,S01.U90139.6,force,logical,,independent series legs. no bypass,HOLD
+S01-CLP0,S01,PORT_P,S01.H01.P.FUSE_OUT,S01.J101.1,force,hybrid,LOOM-P,fuse at jaw,HOLD
+S01-JFP,S01,PORT_P,S01.J101.1,S01.U90096.1,force,logical,,zero sensor input,HOLD
+S01-CLP1,S01,SEN_K_P,S01.H01.P.K,S01.J90004.1,jaw,hybrid,LOOM-P,alias J102.1 / protected output,HOLD
+S01-JSP1,S01,SEN_K_P,S01.J90004.1,S01.K90009.1,jaw,logical,,K_SEN before electronics,HOLD
+S01-CLP2,S01,SEN_J_P,S01.H01.P.J,S01.J90004.2,jaw,hybrid,LOOM-P,alias J102.2 / protected output,HOLD
+S01-JSP2,S01,SEN_J_P,S01.J90004.2,S01.K90009.2,jaw,logical,,K_SEN before electronics,HOLD
+S01-CLP3,S01,SEN_V_P,S01.H01.P.V,S01.J90004.3,jaw,hybrid,LOOM-P,alias J102.3 / protected output,HOLD
+S01-JSP3,S01,SEN_V_P,S01.J90004.3,S01.K90009.3,jaw,logical,,K_SEN before electronics,HOLD
+S01-CLP4,S01,SEN_TH_P,S01.H01.P.TH,S01.J90004.4,jaw,hybrid,LOOM-P,alias J102.4 / protected output,HOLD
+S01-JSP4,S01,SEN_TH_P,S01.J90004.4,S01.K90009.4,jaw,logical,,K_SEN before electronics,HOLD
+S01-CLP5,S01,SEN_TL_P,S01.H01.P.TL,S01.J90004.5,jaw,hybrid,LOOM-P,alias J102.5 / protected output,HOLD
+S01-JSP5,S01,SEN_TL_P,S01.J90004.5,S01.K90009.5,jaw,logical,,K_SEN before electronics,HOLD
+S01-CLN0,S01,PORT_N,S01.H01.N.FORCE,S01.J101.2,force return,hybrid,LOOM-N,"isolated negative, no chassis tie",HOLD
+S01-JFN,S01,PORT_N,S01.J101.2,S01.U90097.1,force return,logical,,zero sensor input,HOLD
+S01-CLN1,S01,SEN_K_N,S01.H01.N.K,S01.J90005.1,jaw,hybrid,LOOM-N,alias J103.1 / protected output,HOLD
+S01-JSN1,S01,SEN_K_N,S01.J90005.1,S01.K90010.1,jaw,logical,,K_SEN before electronics,HOLD
+S01-CLN2,S01,SEN_J_N,S01.H01.N.J,S01.J90005.2,jaw,hybrid,LOOM-N,alias J103.2 / protected output,HOLD
+S01-JSN2,S01,SEN_J_N,S01.J90005.2,S01.K90010.2,jaw,logical,,K_SEN before electronics,HOLD
+S01-CLN3,S01,SEN_V_N,S01.H01.N.V,S01.J90005.3,jaw,hybrid,LOOM-N,alias J103.3 / protected output,HOLD
+S01-JSN3,S01,SEN_V_N,S01.J90005.3,S01.K90010.3,jaw,logical,,K_SEN before electronics,HOLD
+S01-CLN4,S01,SEN_TH_N,S01.H01.N.TH,S01.J90005.4,jaw,hybrid,LOOM-N,alias J103.4 / protected output,HOLD
+S01-JSN4,S01,SEN_TH_N,S01.J90005.4,S01.K90010.4,jaw,logical,,K_SEN before electronics,HOLD
+S01-CLN5,S01,SEN_TL_N,S01.H01.N.TL,S01.J90005.5,jaw,hybrid,LOOM-N,alias J103.5 / protected output,HOLD
+S01-JSN5,S01,SEN_TL_N,S01.J90005.5,S01.K90010.5,jaw,logical,,K_SEN before electronics,HOLD
+S02-L1,S02,SW1,S02.Power.J551.1,S02.L501.SW,force,partial,M05,L501 termination RFQ,HOLD
+S02-L2,S02,L_IN,S02.Control.J562.1,S02.L501.IN,force,partial,M08,L501 termination RFQ,HOLD
+S02-L3,S02,PGND,S02.Power.J552.1,S02.Control.J563.1,force return,wire,M06,force only,HOLD
+S02-L4,S02,BOOST_IN,S02.Control.J560.1,S02.JP401.2,force,partial,M560,JP401 OPEN. Stop on isolated side.,HOLD
+S02-L5,S02,PGND,S02.Control.J561.1,S02.K90008.4,force return,partial,M561,force only,HOLD
+S02-SA3,S02,PACK_PWM,S02.Control.TP8403.1,S02.U90108.3,signal or bias,partial,A01,U90108 unplaced,HOLD
+S02-SA4,S02,POST_AVG,S02.Control.TP8404.1,S02.U90108.4,signal or bias,partial,A02,U90108 unplaced,HOLD
+S02-SA5,S02,PACK_SET,S02.Control.TP8405.1,S02.U90108.5,signal or bias,partial,A03,U90108 unplaced,HOLD
+S02-SP7,S02,POST_KP,S02.Control.TP8401.1,S02.U90108.7,Kelvin,logical,,independent buffered protected tee needed. No second wire on this land,HOLD
+S02-SP8,S02,POST_KN,S02.Control.TP8402.1,S02.U90108.8,Kelvin,logical,,independent buffered protected tee needed. No second wire on this land,HOLD
+S02-RAW0,S02,BAT_RAW,S02.SH-LF-02.R8400.3,S02.U402.1,force,logical,,downstream only. protection at tap,HOLD
+S02-RAW1,S02,BAT_RAW,S02.SH-LF-02.R8400.3,S02.U403.1,force,logical,,downstream only. protection at tap,HOLD
+S02-RAW2,S02,BAT_RAW,S02.SH-LF-02.R8400.3,S02.R305.1,force,logical,,downstream only. protection at tap,HOLD
+S02-RAW3,S02,BAT_RAW,S02.SH-LF-02.R8400.3,S02.TP401.1,force,logical,,downstream only. protection at tap,HOLD
+S02-BB1,S02,HEALTH_IN,S02.J90006.1,S02.K90013.1,loop,logical,,independent series legs. no bypass,HOLD
+S02-BB2,S02,HEALTH_M,S02.K90013.2,S02.K90014.1,loop,logical,,independent series legs. no bypass,HOLD
+S02-BB3,S02,HEALTH_OUT,S02.K90014.2,S02.J90006.2,loop,logical,,independent series legs. no bypass,HOLD
+S02-BB4,S02,DOCK_IN,S02.J90006.3,S02.S90015.1,loop,logical,,independent series legs. no bypass,HOLD
+S02-BB5,S02,DOCK_OUT,S02.S90015.2,S02.J90006.4,loop,logical,,independent series legs. no bypass,HOLD
+S02-BB6,S02,PORT_G_P,S02.K8101.2,S02.K90008.1,force,logical,,independent series legs. no bypass,HOLD
+S02-BB7,S02,PORT_G_N,S02.K8101.4,S02.K90008.3,force return,logical,,independent series legs. no bypass,HOLD
+S02-BB8,S02,PORT_S_P,S02.U90096.2,S02.K8101.1,force,logical,,independent series legs. no bypass,HOLD
+S02-BB9,S02,PORT_S_N,S02.U90097.2,S02.K8101.3,force return,logical,,independent series legs. no bypass,HOLD
+S02-BB10,S02,LOCSS,S02.Q90007.3,S02.Q90008.3,force,logical,,independent series legs. no bypass,HOLD
+S02-BB11,S02,TAPSS,S02.Q90009.3,S02.Q90010.3,force,logical,,independent series legs. no bypass,HOLD
+S02-BB12,S02,OUT_K,S02.SH-LF-02.R502.3,S02.D90008.1,force,logical,,independent series legs. no bypass,HOLD
+S02-BB13,S02,OUT_K,S02.SH-LF-02.R502.3,S02.U90139.6,force,logical,,independent series legs. no bypass,HOLD
+S02-CLP0,S02,PORT_P,S02.H01.P.FUSE_OUT,S02.J101.1,force,hybrid,LOOM-P,fuse at jaw,HOLD
+S02-JFP,S02,PORT_P,S02.J101.1,S02.U90096.1,force,logical,,zero sensor input,HOLD
+S02-CLP1,S02,SEN_K_P,S02.H01.P.K,S02.J90004.1,jaw,hybrid,LOOM-P,alias J102.1 / protected output,HOLD
+S02-JSP1,S02,SEN_K_P,S02.J90004.1,S02.K90009.1,jaw,logical,,K_SEN before electronics,HOLD
+S02-CLP2,S02,SEN_J_P,S02.H01.P.J,S02.J90004.2,jaw,hybrid,LOOM-P,alias J102.2 / protected output,HOLD
+S02-JSP2,S02,SEN_J_P,S02.J90004.2,S02.K90009.2,jaw,logical,,K_SEN before electronics,HOLD
+S02-CLP3,S02,SEN_V_P,S02.H01.P.V,S02.J90004.3,jaw,hybrid,LOOM-P,alias J102.3 / protected output,HOLD
+S02-JSP3,S02,SEN_V_P,S02.J90004.3,S02.K90009.3,jaw,logical,,K_SEN before electronics,HOLD
+S02-CLP4,S02,SEN_TH_P,S02.H01.P.TH,S02.J90004.4,jaw,hybrid,LOOM-P,alias J102.4 / protected output,HOLD
+S02-JSP4,S02,SEN_TH_P,S02.J90004.4,S02.K90009.4,jaw,logical,,K_SEN before electronics,HOLD
+S02-CLP5,S02,SEN_TL_P,S02.H01.P.TL,S02.J90004.5,jaw,hybrid,LOOM-P,alias J102.5 / protected output,HOLD
+S02-JSP5,S02,SEN_TL_P,S02.J90004.5,S02.K90009.5,jaw,logical,,K_SEN before electronics,HOLD
+S02-CLN0,S02,PORT_N,S02.H01.N.FORCE,S02.J101.2,force return,hybrid,LOOM-N,"isolated negative, no chassis tie",HOLD
+S02-JFN,S02,PORT_N,S02.J101.2,S02.U90097.1,force return,logical,,zero sensor input,HOLD
+S02-CLN1,S02,SEN_K_N,S02.H01.N.K,S02.J90005.1,jaw,hybrid,LOOM-N,alias J103.1 / protected output,HOLD
+S02-JSN1,S02,SEN_K_N,S02.J90005.1,S02.K90010.1,jaw,logical,,K_SEN before electronics,HOLD
+S02-CLN2,S02,SEN_J_N,S02.H01.N.J,S02.J90005.2,jaw,hybrid,LOOM-N,alias J103.2 / protected output,HOLD
+S02-JSN2,S02,SEN_J_N,S02.J90005.2,S02.K90010.2,jaw,logical,,K_SEN before electronics,HOLD
+S02-CLN3,S02,SEN_V_N,S02.H01.N.V,S02.J90005.3,jaw,hybrid,LOOM-N,alias J103.3 / protected output,HOLD
+S02-JSN3,S02,SEN_V_N,S02.J90005.3,S02.K90010.3,jaw,logical,,K_SEN before electronics,HOLD
+S02-CLN4,S02,SEN_TH_N,S02.H01.N.TH,S02.J90005.4,jaw,hybrid,LOOM-N,alias J103.4 / protected output,HOLD
+S02-JSN4,S02,SEN_TH_N,S02.J90005.4,S02.K90010.4,jaw,logical,,K_SEN before electronics,HOLD
+S02-CLN5,S02,SEN_TL_N,S02.H01.N.TL,S02.J90005.5,jaw,hybrid,LOOM-N,alias J103.5 / protected output,HOLD
+S02-JSN5,S02,SEN_TL_N,S02.J90005.5,S02.K90010.5,jaw,logical,,K_SEN before electronics,HOLD
+S03-L1,S03,SW1,S03.Power.J551.1,S03.L501.SW,force,partial,M05,L501 termination RFQ,HOLD
+S03-L2,S03,L_IN,S03.Control.J562.1,S03.L501.IN,force,partial,M08,L501 termination RFQ,HOLD
+S03-L3,S03,PGND,S03.Power.J552.1,S03.Control.J563.1,force return,wire,M06,force only,HOLD
+S03-L4,S03,BOOST_IN,S03.Control.J560.1,S03.JP401.2,force,partial,M560,JP401 OPEN. Stop on isolated side.,HOLD
+S03-L5,S03,PGND,S03.Control.J561.1,S03.K90008.4,force return,partial,M561,force only,HOLD
+S03-SA3,S03,PACK_PWM,S03.Control.TP8403.1,S03.U90108.3,signal or bias,partial,A01,U90108 unplaced,HOLD
+S03-SA4,S03,POST_AVG,S03.Control.TP8404.1,S03.U90108.4,signal or bias,partial,A02,U90108 unplaced,HOLD
+S03-SA5,S03,PACK_SET,S03.Control.TP8405.1,S03.U90108.5,signal or bias,partial,A03,U90108 unplaced,HOLD
+S03-SP7,S03,POST_KP,S03.Control.TP8401.1,S03.U90108.7,Kelvin,logical,,independent buffered protected tee needed. No second wire on this land,HOLD
+S03-SP8,S03,POST_KN,S03.Control.TP8402.1,S03.U90108.8,Kelvin,logical,,independent buffered protected tee needed. No second wire on this land,HOLD
+S03-RAW0,S03,BAT_RAW,S03.SH-LF-02.R8400.3,S03.U402.1,force,logical,,downstream only. protection at tap,HOLD
+S03-RAW1,S03,BAT_RAW,S03.SH-LF-02.R8400.3,S03.U403.1,force,logical,,downstream only. protection at tap,HOLD
+S03-RAW2,S03,BAT_RAW,S03.SH-LF-02.R8400.3,S03.R305.1,force,logical,,downstream only. protection at tap,HOLD
+S03-RAW3,S03,BAT_RAW,S03.SH-LF-02.R8400.3,S03.TP401.1,force,logical,,downstream only. protection at tap,HOLD
+S03-BB1,S03,HEALTH_IN,S03.J90006.1,S03.K90013.1,loop,logical,,independent series legs. no bypass,HOLD
+S03-BB2,S03,HEALTH_M,S03.K90013.2,S03.K90014.1,loop,logical,,independent series legs. no bypass,HOLD
+S03-BB3,S03,HEALTH_OUT,S03.K90014.2,S03.J90006.2,loop,logical,,independent series legs. no bypass,HOLD
+S03-BB4,S03,DOCK_IN,S03.J90006.3,S03.S90015.1,loop,logical,,independent series legs. no bypass,HOLD
+S03-BB5,S03,DOCK_OUT,S03.S90015.2,S03.J90006.4,loop,logical,,independent series legs. no bypass,HOLD
+S03-BB6,S03,PORT_G_P,S03.K8101.2,S03.K90008.1,force,logical,,independent series legs. no bypass,HOLD
+S03-BB7,S03,PORT_G_N,S03.K8101.4,S03.K90008.3,force return,logical,,independent series legs. no bypass,HOLD
+S03-BB8,S03,PORT_S_P,S03.U90096.2,S03.K8101.1,force,logical,,independent series legs. no bypass,HOLD
+S03-BB9,S03,PORT_S_N,S03.U90097.2,S03.K8101.3,force return,logical,,independent series legs. no bypass,HOLD
+S03-BB10,S03,LOCSS,S03.Q90007.3,S03.Q90008.3,force,logical,,independent series legs. no bypass,HOLD
+S03-BB11,S03,TAPSS,S03.Q90009.3,S03.Q90010.3,force,logical,,independent series legs. no bypass,HOLD
+S03-BB12,S03,OUT_K,S03.SH-LF-02.R502.3,S03.D90008.1,force,logical,,independent series legs. no bypass,HOLD
+S03-BB13,S03,OUT_K,S03.SH-LF-02.R502.3,S03.U90139.6,force,logical,,independent series legs. no bypass,HOLD
+S03-CLP0,S03,PORT_P,S03.H01.P.FUSE_OUT,S03.J101.1,force,hybrid,LOOM-P,fuse at jaw,HOLD
+S03-JFP,S03,PORT_P,S03.J101.1,S03.U90096.1,force,logical,,zero sensor input,HOLD
+S03-CLP1,S03,SEN_K_P,S03.H01.P.K,S03.J90004.1,jaw,hybrid,LOOM-P,alias J102.1 / protected output,HOLD
+S03-JSP1,S03,SEN_K_P,S03.J90004.1,S03.K90009.1,jaw,logical,,K_SEN before electronics,HOLD
+S03-CLP2,S03,SEN_J_P,S03.H01.P.J,S03.J90004.2,jaw,hybrid,LOOM-P,alias J102.2 / protected output,HOLD
+S03-JSP2,S03,SEN_J_P,S03.J90004.2,S03.K90009.2,jaw,logical,,K_SEN before electronics,HOLD
+S03-CLP3,S03,SEN_V_P,S03.H01.P.V,S03.J90004.3,jaw,hybrid,LOOM-P,alias J102.3 / protected output,HOLD
+S03-JSP3,S03,SEN_V_P,S03.J90004.3,S03.K90009.3,jaw,logical,,K_SEN before electronics,HOLD
+S03-CLP4,S03,SEN_TH_P,S03.H01.P.TH,S03.J90004.4,jaw,hybrid,LOOM-P,alias J102.4 / protected output,HOLD
+S03-JSP4,S03,SEN_TH_P,S03.J90004.4,S03.K90009.4,jaw,logical,,K_SEN before electronics,HOLD
+S03-CLP5,S03,SEN_TL_P,S03.H01.P.TL,S03.J90004.5,jaw,hybrid,LOOM-P,alias J102.5 / protected output,HOLD
+S03-JSP5,S03,SEN_TL_P,S03.J90004.5,S03.K90009.5,jaw,logical,,K_SEN before electronics,HOLD
+S03-CLN0,S03,PORT_N,S03.H01.N.FORCE,S03.J101.2,force return,hybrid,LOOM-N,"isolated negative, no chassis tie",HOLD
+S03-JFN,S03,PORT_N,S03.J101.2,S03.U90097.1,force return,logical,,zero sensor input,HOLD
+S03-CLN1,S03,SEN_K_N,S03.H01.N.K,S03.J90005.1,jaw,hybrid,LOOM-N,alias J103.1 / protected output,HOLD
+S03-JSN1,S03,SEN_K_N,S03.J90005.1,S03.K90010.1,jaw,logical,,K_SEN before electronics,HOLD
+S03-CLN2,S03,SEN_J_N,S03.H01.N.J,S03.J90005.2,jaw,hybrid,LOOM-N,alias J103.2 / protected output,HOLD
+S03-JSN2,S03,SEN_J_N,S03.J90005.2,S03.K90010.2,jaw,logical,,K_SEN before electronics,HOLD
+S03-CLN3,S03,SEN_V_N,S03.H01.N.V,S03.J90005.3,jaw,hybrid,LOOM-N,alias J103.3 / protected output,HOLD
+S03-JSN3,S03,SEN_V_N,S03.J90005.3,S03.K90010.3,jaw,logical,,K_SEN before electronics,HOLD
+S03-CLN4,S03,SEN_TH_N,S03.H01.N.TH,S03.J90005.4,jaw,hybrid,LOOM-N,alias J103.4 / protected output,HOLD
+S03-JSN4,S03,SEN_TH_N,S03.J90005.4,S03.K90010.4,jaw,logical,,K_SEN before electronics,HOLD
+S03-CLN5,S03,SEN_TL_N,S03.H01.N.TL,S03.J90005.5,jaw,hybrid,LOOM-N,alias J103.5 / protected output,HOLD
+S03-JSN5,S03,SEN_TL_N,S03.J90005.5,S03.K90010.5,jaw,logical,,K_SEN before electronics,HOLD
+RC1,KIT,RC1,J402.1,K90001.1,signal or bias,logical,,"inverter local NC, open requests operation",HOLD
+RC2,KIT,RC2,J402.2,K90001.2,signal or bias,logical,,"inverter local NC, open requests operation",HOLD
+HC01,KIT,SRC_SUM,Head.J106.P1,F2101.1,force,logical,,"protected local node, no stacked crimps",HOLD
+HC02,KIT,SUM_HI,F2101.2,R2101.1,force,logical,,"protected local node, no stacked crimps",HOLD
+HC03,KIT,BUS48,R2101.3,R2102.1,force,logical,,"protected local node, no stacked crimps",HOLD
+HC04,KIT,BUS48,R2101.3,F2501.1,force,logical,,"protected local node, no stacked crimps",HOLD
+HC05,KIT,RUN_F,F2501.2,K2501.1,force,logical,,"protected local node, no stacked crimps",HOLD
+HC06,KIT,RUN_SW,K2501.2,R2501.1,force,logical,,"protected local node, no stacked crimps",HOLD
+HC07,KIT,RUN_IN,R2501.3,J2500.1,force,logical,,"protected local node, no stacked crimps",HOLD
+HC08,KIT,BUS_RET,Head.J106.P2,J2500.2,force return,logical,,"protected local node, no stacked crimps",HOLD
+HC09,KIT,AUX_R,Head.J106.P4,J2500.3,force return,logical,,"protected local node, no stacked crimps",HOLD
+HC10,KIT,AUX12,Head.J106.P3,F2502.1,force,logical,,"protected local node, no stacked crimps",HOLD
+HC11,KIT,BUS_RET,Head.J106.P2,K2101.3,force return,logical,,"protected local node, no stacked crimps",HOLD
+HC12,KIT,LOAD_BUS,R2102.3,K2101.1,force,logical,,"protected local node, no stacked crimps",HOLD
+HC13,KIT,LOAD_P,K2101.2,F2401.1,force,logical,,"protected local node, no stacked crimps",HOLD
+HC14,KIT,INV_FEED,F2401.2,K2401.1,force,logical,,"protected local node, no stacked crimps",HOLD
+HC15,KIT,INV_A,K2401.2,Q90001.2,force,logical,,"protected local node, no stacked crimps",HOLD
+HC16,KIT,FASS,Q90001.3,Q90002.3,force,logical,,"protected local node, no stacked crimps",HOLD
+HC17,KIT,INV_B,Q90002.2,Q90003.2,force,logical,,"protected local node, no stacked crimps",HOLD
+HC18,KIT,FBSS,Q90003.3,Q90004.3,force,logical,,"protected local node, no stacked crimps",HOLD
+HC19,KIT,INV_C,Q90004.2,K2402.1,force,logical,,"protected local node, no stacked crimps",HOLD
+HC20,KIT,INV_C,Q90004.2,K2403.1,force,logical,,"protected local node, no stacked crimps",HOLD
+HC21,KIT,INV_R,K2402.2,R2401.1,force,logical,,"protected local node, no stacked crimps",HOLD
+HC22,KIT,INV48_P,R2401.2,Head.J401.1,force,logical,,"protected local node, no stacked crimps",HOLD
+HC23,KIT,INV48_P,K2403.2,Head.J401.1,force,logical,,"protected local node, no stacked crimps",HOLD
+HC24,KIT,LOAD_N,K2101.4,W2401.1,force,logical,,"protected local node, no stacked crimps",HOLD
+HC25,KIT,INV48_N,W2401.2,Head.J401.2,force,logical,,"protected local node, no stacked crimps",HOLD
+HC26,KIT,CANH,Head.J106.S1,Supervisor.J2209.2,CAN,logical,,"protected local node, no stacked crimps",HOLD
+HC27,KIT,CANL,Head.J106.S2,Supervisor.J2209.3,CAN,logical,,"protected local node, no stacked crimps",HOLD
+HC28,KIT,RUN_A_P,Head.J106.S3,Supervisor.J2607.3,isolated,logical,,"protected local node, no stacked crimps",HOLD
+HC29,KIT,RUN_A_N,Head.J106.S4,Supervisor.J2607.2,isolated,logical,,"protected local node, no stacked crimps",HOLD
+HC30,KIT,RUN_B_P,Head.J106.S5,Supervisor.J2608.3,isolated,logical,,"protected local node, no stacked crimps",HOLD
+HC31,KIT,RUN_B_N,Head.J106.S6,Supervisor.J2608.2,isolated,logical,,"protected local node, no stacked crimps",HOLD
+HC32,KIT,HEALTH_F_A,S90004.2,Head.J106.S7,loop,logical,,"protected local node, no stacked crimps",HOLD
+HC33,KIT,DOCK_F_A,S90002.2,Head.J106.S9,loop,logical,,"protected local node, no stacked crimps",HOLD
+HC34,KIT,HEALTH_I,S90003.2,S90004.1,loop,logical,,"protected local node, no stacked crimps",HOLD
+HC35,KIT,DOCK_I,S90001.2,S90002.1,loop,logical,,"protected local node, no stacked crimps",HOLD
+HC36,KIT,HEALTH_R,Head.J106.S8,U90021.16,loop,logical,,"protected local node, no stacked crimps",HOLD
+HC37,KIT,DOCK_R,Head.J106.S10,U90015.16,loop,logical,,"protected local node, no stacked crimps",HOLD
+HX01,KIT,RUN12,J2500.4,U2502.1,force,logical,,"protected local node, no stacked crimps",HOLD
+HX02,KIT,RUN12,J2500.4,D90003.2,force,logical,,"protected local node, no stacked crimps",HOLD
+HX03,KIT,AUX12,Head.J106.P3,D90003.1,force,logical,,"protected local node, no stacked crimps",HOLD
+HX04,KIT,AUX12,Head.J106.P3,U2502.3,force,logical,,"protected local node, no stacked crimps",HOLD
+HX05,KIT,AUX_R,Head.J106.P4,U2502.4,force return,logical,,"protected local node, no stacked crimps",HOLD
+HX06,KIT,BUS_RET,J2500.2,U2502.13,force return,logical,,"protected local node, no stacked crimps",HOLD
+HX07,KIT,CLK5_ISO,U3803.6,ClockHead.J3805.1,clock,logical,,"protected local node, no stacked crimps",HOLD
+HX08,KIT,CLK_R_ISO,U3803.2,ClockHead.J3805.2,clock,logical,,"protected local node, no stacked crimps",HOLD
+BK1-1,KIT,BUS48,R2101.3,F2111.1,force,logical,,"protected local node, no stacked crimps",HOLD
+BK1-2,KIT,BANK1,F2111.2,C2101.1,force,logical,,"protected local node, no stacked crimps",HOLD
+BK1-3,KIT,BUS_RET,C2101.2,Head.J106.P2,force return,logical,,"protected local node, no stacked crimps",HOLD
+BK1-4,KIT,BANK1,C2101.1,R2111.1,force,logical,,"protected local node, no stacked crimps",HOLD
+BK1-5,KIT,BUS_RET,R2111.2,Head.J106.P2,force return,logical,,"protected local node, no stacked crimps",HOLD
+BK1-6,KIT,BANK1,C2101.1,R2131.1,force,logical,,"protected local node, no stacked crimps",HOLD
+BK1-7,KIT,BANK1_R,R2131.2,K2111.1,force,logical,,"protected local node, no stacked crimps",HOLD
+BK1-8,KIT,BUS_RET,K2111.2,Head.J106.P2,force return,logical,,"protected local node, no stacked crimps",HOLD
+KS1,KIT,SUM_EP,R2101.2,F90001.1,Kelvin,logical,,protect at element finger,HOLD
+KF1,KIT,SUM_KP,F90001.2,Supervisor.J2120.2,Kelvin,logical,,independent negative then positive at Supervisor,HOLD
+BK2-1,KIT,BUS48,R2101.3,F2112.1,force,logical,,"protected local node, no stacked crimps",HOLD
+BK2-2,KIT,BANK2,F2112.2,C2102.1,force,logical,,"protected local node, no stacked crimps",HOLD
+BK2-3,KIT,BUS_RET,C2102.2,Head.J106.P2,force return,logical,,"protected local node, no stacked crimps",HOLD
+BK2-4,KIT,BANK2,C2102.1,R2112.1,force,logical,,"protected local node, no stacked crimps",HOLD
+BK2-5,KIT,BUS_RET,R2112.2,Head.J106.P2,force return,logical,,"protected local node, no stacked crimps",HOLD
+BK2-6,KIT,BANK2,C2102.1,R2132.1,force,logical,,"protected local node, no stacked crimps",HOLD
+BK2-7,KIT,BANK2_R,R2132.2,K2112.1,force,logical,,"protected local node, no stacked crimps",HOLD
+BK2-8,KIT,BUS_RET,K2112.2,Head.J106.P2,force return,logical,,"protected local node, no stacked crimps",HOLD
+KS2,KIT,SUM_EN,R2101.4,F90002.1,Kelvin,logical,,protect at element finger,HOLD
+KF2,KIT,SUM_KN,F90002.2,Supervisor.J2120.1,Kelvin,logical,,independent negative then positive at Supervisor,HOLD
+BK3-1,KIT,BUS48,R2101.3,F2113.1,force,logical,,"protected local node, no stacked crimps",HOLD
+BK3-2,KIT,BANK3,F2113.2,C2103.1,force,logical,,"protected local node, no stacked crimps",HOLD
+BK3-3,KIT,BUS_RET,C2103.2,Head.J106.P2,force return,logical,,"protected local node, no stacked crimps",HOLD
+BK3-4,KIT,BANK3,C2103.1,R2113.1,force,logical,,"protected local node, no stacked crimps",HOLD
+BK3-5,KIT,BUS_RET,R2113.2,Head.J106.P2,force return,logical,,"protected local node, no stacked crimps",HOLD
+BK3-6,KIT,BANK3,C2103.1,R2133.1,force,logical,,"protected local node, no stacked crimps",HOLD
+BK3-7,KIT,BANK3_R,R2133.2,K2113.1,force,logical,,"protected local node, no stacked crimps",HOLD
+BK3-8,KIT,BUS_RET,K2113.2,Head.J106.P2,force return,logical,,"protected local node, no stacked crimps",HOLD
+KS3,KIT,LOAD_EP,R2102.2,F90003.1,Kelvin,logical,,protect at element finger,HOLD
+KF3,KIT,LOAD_KP,F90003.2,Supervisor.J2121.2,Kelvin,logical,,independent negative then positive at Supervisor,HOLD
+BK4-1,KIT,BUS48,R2101.3,F2114.1,force,logical,,"protected local node, no stacked crimps",HOLD
+BK4-2,KIT,BANK4,F2114.2,C2104.1,force,logical,,"protected local node, no stacked crimps",HOLD
+BK4-3,KIT,BUS_RET,C2104.2,Head.J106.P2,force return,logical,,"protected local node, no stacked crimps",HOLD
+BK4-4,KIT,BANK4,C2104.1,R2114.1,force,logical,,"protected local node, no stacked crimps",HOLD
+BK4-5,KIT,BUS_RET,R2114.2,Head.J106.P2,force return,logical,,"protected local node, no stacked crimps",HOLD
+BK4-6,KIT,BANK4,C2104.1,R2134.1,force,logical,,"protected local node, no stacked crimps",HOLD
+BK4-7,KIT,BANK4_R,R2134.2,K2114.1,force,logical,,"protected local node, no stacked crimps",HOLD
+BK4-8,KIT,BUS_RET,K2114.2,Head.J106.P2,force return,logical,,"protected local node, no stacked crimps",HOLD
+KS4,KIT,LOAD_EN,R2102.4,F90004.1,Kelvin,logical,,protect at element finger,HOLD
+KF4,KIT,LOAD_KN,F90004.2,Supervisor.J2121.1,Kelvin,logical,,independent negative then positive at Supervisor,HOLD
+BK5-1,KIT,BUS48,R2101.3,F2115.1,force,logical,,"protected local node, no stacked crimps",HOLD
+BK5-2,KIT,BANK5,F2115.2,C2105.1,force,logical,,"protected local node, no stacked crimps",HOLD
+BK5-3,KIT,BUS_RET,C2105.2,Head.J106.P2,force return,logical,,"protected local node, no stacked crimps",HOLD
+BK5-4,KIT,BANK5,C2105.1,R2115.1,force,logical,,"protected local node, no stacked crimps",HOLD
+BK5-5,KIT,BUS_RET,R2115.2,Head.J106.P2,force return,logical,,"protected local node, no stacked crimps",HOLD
+BK5-6,KIT,BANK5,C2105.1,R2135.1,force,logical,,"protected local node, no stacked crimps",HOLD
+BK5-7,KIT,BANK5_R,R2135.2,K2115.1,force,logical,,"protected local node, no stacked crimps",HOLD
+BK5-8,KIT,BUS_RET,K2115.2,Head.J106.P2,force return,logical,,"protected local node, no stacked crimps",HOLD
+KS5,KIT,AUX_EP,R2501.2,F90005.1,Kelvin,logical,,protect at element finger,HOLD
+KF5,KIT,AUX_KP,F90005.2,Supervisor.J2122.2,Kelvin,logical,,independent negative then positive at Supervisor,HOLD
+BK6-1,KIT,BUS48,R2101.3,F2116.1,force,logical,,"protected local node, no stacked crimps",HOLD
+BK6-2,KIT,BANK6,F2116.2,C2106.1,force,logical,,"protected local node, no stacked crimps",HOLD
+BK6-3,KIT,BUS_RET,C2106.2,Head.J106.P2,force return,logical,,"protected local node, no stacked crimps",HOLD
+BK6-4,KIT,BANK6,C2106.1,R2116.1,force,logical,,"protected local node, no stacked crimps",HOLD
+BK6-5,KIT,BUS_RET,R2116.2,Head.J106.P2,force return,logical,,"protected local node, no stacked crimps",HOLD
+BK6-6,KIT,BANK6,C2106.1,R2136.1,force,logical,,"protected local node, no stacked crimps",HOLD
+BK6-7,KIT,BANK6_R,R2136.2,K2116.1,force,logical,,"protected local node, no stacked crimps",HOLD
+BK6-8,KIT,BUS_RET,K2116.2,Head.J106.P2,force return,logical,,"protected local node, no stacked crimps",HOLD
+KS6,KIT,AUX_EN,R2501.4,F90006.1,Kelvin,logical,,protect at element finger,HOLD
+KF6,KIT,AUX_KN,F90006.2,Supervisor.J2122.1,Kelvin,logical,,independent negative then positive at Supervisor,HOLD
+AC01,KIT,INV48_P,Inverter.J401.1,INV90001.1,force,logical,,functional terminals only. safety and PE review open,HOLD
+AC02,KIT,INV48_N,Inverter.J401.2,INV90001.2,force return,logical,,functional terminals only. safety and PE review open,HOLD
+AC03,KIT,RC1,INV90001.3,J402.1,signal or bias,logical,,functional terminals only. safety and PE review open,HOLD
+AC04,KIT,RC2,INV90001.4,J402.2,signal or bias,logical,,functional terminals only. safety and PE review open,HOLD
+AC05,KIT,LINE_RAW_L,INV90001.5,K90002.1,mains review,logical,,functional terminals only. safety and PE review open,HOLD
+AC06,KIT,LINE_RAW_N,INV90001.6,K90002.3,mains review,logical,,functional terminals only. safety and PE review open,HOLD
+AC07,KIT,K1_L,K90002.2,K90004.1,mains review,logical,,functional terminals only. safety and PE review open,HOLD
+AC08,KIT,K1_N,K90002.4,K90004.3,mains review,logical,,functional terminals only. safety and PE review open,HOLD
+AC09,KIT,SW_L,K90004.2,U90070.1,mains review,logical,,functional terminals only. safety and PE review open,HOLD
+AC10,KIT,SW_N,K90004.4,U90070.2,mains review,logical,,functional terminals only. safety and PE review open,HOLD
+AC11,KIT,OUT_L,U90070.3,J90002.1,mains review,logical,,functional terminals only. safety and PE review open,HOLD
+AC12,KIT,AC_RET,U90070.4,R90111.3,mains review,logical,,functional terminals only. safety and PE review open,HOLD
+AC13,KIT,OUT_N,R90111.1,J90002.2,mains review,logical,,functional terminals only. safety and PE review open,HOLD
+AC14,KIT,FG,INV90001.7,U90072.1,mains review,logical,,functional terminals only. safety and PE review open,HOLD
+AC15,KIT,FG,J90002.3,U90072.1,mains review,logical,,functional terminals only. safety and PE review open,HOLD
+AC16,KIT,CASE_FG,J90001.1,U90072.2,mains review,logical,,functional terminals only. safety and PE review open,HOLD
+AC17,KIT,PE_LOCAL,J90001.2,U90072.3,mains review,logical,,functional terminals only. safety and PE review open,HOLD
+AC18,KIT,MON_PLUS,Inverter.J405.1,U90069.25,isolated,logical,,functional terminals only. safety and PE review open,HOLD
+AC19,KIT,MON_RET,Inverter.J405.2,U90069.26,isolated,logical,,functional terminals only. safety and PE review open,HOLD
+IF01-U90045.4,KIT,AC_PERMIT_A_P,Head.J404.1,U90045.4,isolated,logical,,separate complete pair,HOLD
+IF01-U90069.1,KIT,AC_PERMIT_A_P,Inverter.J404.1,U90069.1,isolated,logical,,separate complete pair,HOLD
+IF02-U90045.3,KIT,AC_PERMIT_A_R,Head.J404.2,U90045.3,isolated,logical,,separate complete pair,HOLD
+IF02-U90069.2,KIT,AC_PERMIT_A_R,Inverter.J404.2,U90069.2,isolated,logical,,separate complete pair,HOLD
+IF03-U90063.4,KIT,AC_PERMIT_B_P,Head.J404.3,U90063.4,isolated,logical,,separate complete pair,HOLD
+IF03-U90069.3,KIT,AC_PERMIT_B_P,Inverter.J404.3,U90069.3,isolated,logical,,separate complete pair,HOLD
+IF04-U90063.3,KIT,AC_PERMIT_B_R,Head.J404.4,U90063.3,isolated,logical,,separate complete pair,HOLD
+IF04-U90069.4,KIT,AC_PERMIT_B_R,Inverter.J404.4,U90069.4,isolated,logical,,separate complete pair,HOLD
+IF05-U90068.1,KIT,AC_K_FB1_P,Head.J404.5,U90068.1,isolated,logical,,separate complete pair,HOLD
+IF05-U90069.5,KIT,AC_K_FB1_P,Inverter.J404.5,U90069.5,isolated,logical,,separate complete pair,HOLD
+IF06-U90068.2,KIT,AC_K_FB1_R,Head.J404.6,U90068.2,isolated,logical,,separate complete pair,HOLD
+IF06-U90069.6,KIT,AC_K_FB1_R,Inverter.J404.6,U90069.6,isolated,logical,,separate complete pair,HOLD
+IF07-U90068.3,KIT,AC_K_FB2_P,Head.J404.7,U90068.3,isolated,logical,,separate complete pair,HOLD
+IF07-U90069.7,KIT,AC_K_FB2_P,Inverter.J404.7,U90069.7,isolated,logical,,separate complete pair,HOLD
+IF08-U90068.4,KIT,AC_K_FB2_R,Head.J404.8,U90068.4,isolated,logical,,separate complete pair,HOLD
+IF08-U90069.8,KIT,AC_K_FB2_R,Inverter.J404.8,U90069.8,isolated,logical,,separate complete pair,HOLD
+IF09-U90068.5,KIT,AC_PROOF_P,Head.J404.9,U90068.5,isolated,logical,,separate complete pair,HOLD
+IF09-U90069.9,KIT,AC_PROOF_P,Inverter.J404.9,U90069.9,isolated,logical,,separate complete pair,HOLD
+IF10-U90068.6,KIT,AC_PROOF_R,Head.J404.10,U90068.6,isolated,logical,,separate complete pair,HOLD
+IF10-U90069.10,KIT,AC_PROOF_R,Inverter.J404.10,U90069.10,isolated,logical,,separate complete pair,HOLD
+IF11-U90068.7,KIT,LIMIT_OK_P,Head.J404.11,U90068.7,isolated,logical,,separate complete pair,HOLD
+IF11-U90069.11,KIT,LIMIT_OK_P,Inverter.J404.11,U90069.11,isolated,logical,,separate complete pair,HOLD
+IF12-U90068.8,KIT,LIMIT_OK_R,Head.J404.12,U90068.8,isolated,logical,,separate complete pair,HOLD
+IF12-U90069.12,KIT,LIMIT_OK_R,Inverter.J404.12,U90069.12,isolated,logical,,separate complete pair,HOLD
+IF13-U90068.9,KIT,VARIANT_ID_P,Head.J404.13,U90068.9,isolated,logical,,separate complete pair,HOLD
+IF13-U90069.13,KIT,VARIANT_ID_P,Inverter.J404.13,U90069.13,isolated,logical,,separate complete pair,HOLD
+IF14-U90068.10,KIT,VARIANT_ID_R,Head.J404.14,U90068.10,isolated,logical,,separate complete pair,HOLD
+IF14-U90069.14,KIT,VARIANT_ID_R,Inverter.J404.14,U90069.14,isolated,logical,,separate complete pair,HOLD
+IF15-U90068.11,KIT,CONTACTOR_ID_P,Head.J404.15,U90068.11,isolated,logical,,separate complete pair,HOLD
+IF15-U90069.15,KIT,CONTACTOR_ID_P,Inverter.J404.15,U90069.15,isolated,logical,,separate complete pair,HOLD
+IF16-U90068.12,KIT,CONTACTOR_ID_R,Head.J404.16,U90068.12,isolated,logical,,separate complete pair,HOLD
+IF16-U90069.16,KIT,CONTACTOR_ID_R,Inverter.J404.16,U90069.16,isolated,logical,,separate complete pair,HOLD
+IF17-U90068.13,KIT,LIMIT_CMD_P,Head.J404.17,U90068.13,isolated,logical,,separate complete pair,HOLD
+IF17-U90069.17,KIT,LIMIT_CMD_P,Inverter.J404.17,U90069.17,isolated,logical,,separate complete pair,HOLD
+IF18-U90068.14,KIT,LIMIT_CMD_R,Head.J404.18,U90068.14,isolated,logical,,separate complete pair,HOLD
+IF18-U90069.18,KIT,LIMIT_CMD_R,Inverter.J404.18,U90069.18,isolated,logical,,separate complete pair,HOLD
+IF19-U90068.15,KIT,LIMIT_ECHO_P,Head.J404.19,U90068.15,isolated,logical,,separate complete pair,HOLD
+IF19-U90069.19,KIT,LIMIT_ECHO_P,Inverter.J404.19,U90069.19,isolated,logical,,separate complete pair,HOLD
+IF20-U90068.16,KIT,LIMIT_ECHO_R,Head.J404.20,U90068.16,isolated,logical,,separate complete pair,HOLD
+IF20-U90069.20,KIT,LIMIT_ECHO_R,Inverter.J404.20,U90069.20,isolated,logical,,separate complete pair,HOLD
+IF21-U90068.17,KIT,DEAD_OUTPUT_P,Head.J404.21,U90068.17,isolated,logical,,separate complete pair,HOLD
+IF21-U90069.21,KIT,DEAD_OUTPUT_P,Inverter.J404.21,U90069.21,isolated,logical,,separate complete pair,HOLD
+IF22-U90068.18,KIT,DEAD_OUTPUT_R,Head.J404.22,U90068.18,isolated,logical,,separate complete pair,HOLD
+IF22-U90069.22,KIT,DEAD_OUTPUT_R,Inverter.J404.22,U90069.22,isolated,logical,,separate complete pair,HOLD
+IF23-U90068.19,KIT,AC_RESET_P,Head.J404.23,U90068.19,isolated,logical,,separate complete pair,HOLD
+IF23-U90069.23,KIT,AC_RESET_P,Inverter.J404.23,U90069.23,isolated,logical,,separate complete pair,HOLD
+IF24-U90068.20,KIT,AC_RESET_R,Head.J404.24,U90068.20,isolated,logical,,separate complete pair,HOLD
+IF24-U90069.24,KIT,AC_RESET_R,Inverter.J404.24,U90069.24,isolated,logical,,separate complete pair,HOLD
+KIT-P033,KIT,BUS_S,Supervisor.J2104.1,F5201.2,signal or bias,logical,,Supervisor solder lands,HOLD
+KIT-P034,KIT,BUS_T,Supervisor.J2104.2,F5202.2,signal or bias,logical,,Supervisor solder lands,HOLD
+KIT-P135,KIT,UI_SCL,Supervisor.J2208.3,DS90001.3,signal or bias,logical,,Supervisor R0,HOLD
+KIT-P136,KIT,UI_SDA,Supervisor.J2208.4,DS90001.4,signal or bias,logical,,Supervisor R0,HOLD
+KIT-P137,KIT,LED_A_PAD,Supervisor.J2208.5,D90005.1,signal or bias,logical,,Supervisor R0,HOLD
+KIT-P138,KIT,LED_B_PAD,Supervisor.J2208.6,D90006.1,signal or bias,logical,,Supervisor R0,HOLD
+KIT-P139,KIT,LED_C_PAD,Supervisor.J2208.7,D90007.1,signal or bias,logical,,Supervisor R0,HOLD
+KIT-P140,KIT,KEY_SEL,Supervisor.J2208.8,S90005.1,signal or bias,logical,,Supervisor R0,HOLD
+KIT-P141,KIT,KEY_NEXT,Supervisor.J2208.9,S90006.1,signal or bias,logical,,Supervisor R0,HOLD
+KIT-P147,KIT,HOT_OK,Supervisor.J2601.6,S90007.2,signal or bias,logical,,Supervisor R0,HOLD
+KIT-P151,KIT,TEST_A,Supervisor.J3101.1,S2601.1,signal or bias,logical,,Supervisor R0,HOLD
+KIT-P154,KIT,FIELD_A,Supervisor.J3101.4,U90046.8,signal or bias,logical,,Supervisor R0,HOLD
+KIT-P159,KIT,TEST_B,Supervisor.J3102.1,S2601.3,signal or bias,logical,,Supervisor R0,HOLD
+KIT-P162,KIT,FIELD_B,Supervisor.J3102.4,U90064.8,signal or bias,logical,,Supervisor R0,HOLD
+KIT-P170,KIT,RUN_FB_A,Supervisor.J3111.4,U90028.7,signal or bias,logical,,Supervisor R0,HOLD
+KIT-P171,KIT,DUMP_OFF,Supervisor.J3111.5,U90066.2,signal or bias,logical,,Supervisor R0,HOLD
+KIT-P172,KIT,FEED_EN,Supervisor.J3111.6,U2502.10,signal or bias,logical,,Supervisor R0,HOLD
+KIT-P177,KIT,RUN_FB_B,Supervisor.J3112.4,U90028.8,signal or bias,logical,,Supervisor R0,HOLD
+KIT-P178,KIT,INV_PRE,Supervisor.J3112.5,U90065.14,signal or bias,logical,,Supervisor R0,HOLD
+KIT-P179,KIT,INV_MAIN,Supervisor.J3112.6,U90065.15,signal or bias,logical,,Supervisor R0,HOLD
+KIT-P180,KIT,INV_OK,Supervisor.J3112.7,U90065.17,signal or bias,logical,,Supervisor R0,HOLD
+KIT-P181,KIT,LIMIT_CMD,Supervisor.J2401.1,U90068.23,isolated,logical,,Supervisor R0,HOLD
+KIT-P182,KIT,LIMIT_ECHO,Supervisor.J2401.2,U90068.24,isolated,logical,,Supervisor R0,HOLD
+S01-P350,S01,SCLK_P,S01.Control.J7501.1,S01.U201.3,signal or bias,logical,,Control R1,HOLD
+S02-P350,S02,SCLK_P,S02.Control.J7501.1,S02.U201.3,signal or bias,logical,,Control R1,HOLD
+S03-P350,S03,SCLK_P,S03.Control.J7501.1,S03.U201.3,signal or bias,logical,,Control R1,HOLD
+S01-P351,S01,DOUT_P,S01.Control.J7502.1,S01.U201.5,signal or bias,logical,,Control R1,HOLD
+S02-P351,S02,DOUT_P,S02.Control.J7502.1,S02.U201.5,signal or bias,logical,,Control R1,HOLD
+S03-P351,S03,DOUT_P,S03.Control.J7502.1,S03.U201.5,signal or bias,logical,,Control R1,HOLD
+S01-P352,S01,DIN_P,S01.Control.J7503.1,S01.U201.4,signal or bias,logical,,Control R1,HOLD
+S02-P352,S02,DIN_P,S02.Control.J7503.1,S02.U201.4,signal or bias,logical,,Control R1,HOLD
+S03-P352,S03,DIN_P,S03.Control.J7503.1,S03.U201.4,signal or bias,logical,,Control R1,HOLD
+S01-P356,S01,PULSE_P,S01.Control.J7507.1,S01.U90099.3,signal or bias,logical,,Control R1,HOLD
+S02-P356,S02,PULSE_P,S02.Control.J7507.1,S02.U90099.3,signal or bias,logical,,Control R1,HOLD
+S03-P356,S03,PULSE_P,S03.Control.J7507.1,S03.U90099.3,signal or bias,logical,,Control R1,HOLD
+S01-P368,S01,SCLK_N,S01.Control.J7511.1,S01.U901.3,signal or bias,logical,,Control R1,HOLD
+S02-P368,S02,SCLK_N,S02.Control.J7511.1,S02.U901.3,signal or bias,logical,,Control R1,HOLD
+S03-P368,S03,SCLK_N,S03.Control.J7511.1,S03.U901.3,signal or bias,logical,,Control R1,HOLD
+S01-P369,S01,DOUT_N,S01.Control.J7512.1,S01.U901.5,signal or bias,logical,,Control R1,HOLD
+S02-P369,S02,DOUT_N,S02.Control.J7512.1,S02.U901.5,signal or bias,logical,,Control R1,HOLD
+S03-P369,S03,DOUT_N,S03.Control.J7512.1,S03.U901.5,signal or bias,logical,,Control R1,HOLD
+S01-P370,S01,DIN_N,S01.Control.J7513.1,S01.U901.4,signal or bias,logical,,Control R1,HOLD
+S02-P370,S02,DIN_N,S02.Control.J7513.1,S02.U901.4,signal or bias,logical,,Control R1,HOLD
+S03-P370,S03,DIN_N,S03.Control.J7513.1,S03.U901.4,signal or bias,logical,,Control R1,HOLD
+S01-P374,S01,PULSE_N,S01.Control.J7517.1,S01.U90100.3,signal or bias,logical,,Control R1,HOLD
+S02-P374,S02,PULSE_N,S02.Control.J7517.1,S02.U90100.3,signal or bias,logical,,Control R1,HOLD
+S03-P374,S03,PULSE_N,S03.Control.J7517.1,S03.U90100.3,signal or bias,logical,,Control R1,HOLD
+S01-P393,S01,VPOST_A_IN,S01.Control.J7521.1,S01.U304.2,signal or bias,logical,,Control R1. Buffered low voltage only,HOLD
+S02-P393,S02,VPOST_A_IN,S02.Control.J7521.1,S02.U304.2,signal or bias,logical,,Control R1. Buffered low voltage only,HOLD
+S03-P393,S03,VPOST_A_IN,S03.Control.J7521.1,S03.U304.2,signal or bias,logical,,Control R1. Buffered low voltage only,HOLD
+S01-P394,S01,VRAW_A_IN,S01.Control.J7522.1,S01.U305.2,signal or bias,logical,,Control R1. Buffered low voltage only,HOLD
+S02-P394,S02,VRAW_A_IN,S02.Control.J7522.1,S02.U305.2,signal or bias,logical,,Control R1. Buffered low voltage only,HOLD
+S03-P394,S03,VRAW_A_IN,S03.Control.J7522.1,S03.U305.2,signal or bias,logical,,Control R1. Buffered low voltage only,HOLD
+S01-P399,S01,T_AMB,S01.Control.J7527.1,S01.U90147.10,signal or bias,logical,,Control R1. Buffered low voltage only,HOLD
+S02-P399,S02,T_AMB,S02.Control.J7527.1,S02.U90147.10,signal or bias,logical,,Control R1. Buffered low voltage only,HOLD
+S03-P399,S03,T_AMB,S03.Control.J7527.1,S03.U90147.10,signal or bias,logical,,Control R1. Buffered low voltage only,HOLD
+S01-P401,S01,FAULT_N,S01.Control.J7601.1,S01.U90142.11,signal or bias,logical,,Control R1,HOLD
+S02-P401,S02,FAULT_N,S02.Control.J7601.1,S02.U90142.11,signal or bias,logical,,Control R1,HOLD
+S03-P401,S03,FAULT_N,S03.Control.J7601.1,S03.U90142.11,signal or bias,logical,,Control R1,HOLD
+S01-P410,S01,FRONT_REQ,S01.Control.J7612.1,S01.U90098.13,signal or bias,logical,,Control R1,HOLD
+S02-P410,S02,FRONT_REQ,S02.Control.J7612.1,S02.U90098.13,signal or bias,logical,,Control R1,HOLD
+S03-P410,S03,FRONT_REQ,S03.Control.J7612.1,S03.U90098.13,signal or bias,logical,,Control R1,HOLD
+S01-P415,S01,BR_CLEAR,S01.Control.J7617.1,S01.R90180.1,signal or bias,logical,,Control R1,HOLD
+S02-P415,S02,BR_CLEAR,S02.Control.J7617.1,S02.R90180.1,signal or bias,logical,,Control R1,HOLD
+S03-P415,S03,BR_CLEAR,S03.Control.J7617.1,S03.R90180.1,signal or bias,logical,,Control R1,HOLD
+S01-P421,S01,HARD_OK,S01.Control.TP1304.1,S01.U90127.6,signal or bias,logical,,Control R1. Probe needs dedicated wire/strain review.,HOLD
+S02-P421,S02,HARD_OK,S02.Control.TP1304.1,S02.U90127.6,signal or bias,logical,,Control R1. Probe needs dedicated wire/strain review.,HOLD
+S03-P421,S03,HARD_OK,S03.Control.TP1304.1,S03.U90127.6,signal or bias,logical,,Control R1. Probe needs dedicated wire/strain review.,HOLD
+S01-P425,S01,PWM_REQ,S01.Control.TP1351.1,S01.R90178.1,signal or bias,logical,,Control R1. Probe needs dedicated wire/strain review.,HOLD
+S02-P425,S02,PWM_REQ,S02.Control.TP1351.1,S02.R90178.1,signal or bias,logical,,Control R1. Probe needs dedicated wire/strain review.,HOLD
+S03-P425,S03,PWM_REQ,S03.Control.TP1351.1,S03.R90178.1,signal or bias,logical,,Control R1. Probe needs dedicated wire/strain review.,HOLD

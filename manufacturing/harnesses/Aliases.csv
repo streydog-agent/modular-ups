@@ -1,0 +1,19 @@
+Location,Alias1,Alias2,Reason,Status
+S01.J105A.P1,SRC_SUM,TEE_P,protected trunk tap,HOLD
+S01.J105A.P2,BUS_RET,TEE_N,protected trunk tap,HOLD
+S01.J105A.S7,HEALTH_F_A,HEALTH_IN,series contact boundary,HOLD
+S01.J105A.S9,DOCK_F_A,DOCK_IN,series contact boundary,HOLD
+S01.J105B.S7,HEALTH_OUT,HEALTH_after_S01,series contact boundary,HOLD
+S01.J105B.S9,DOCK_OUT,DOCK_after_S01,series contact boundary,HOLD
+S02.J105A.P1,SRC_SUM,TEE_P,protected trunk tap,HOLD
+S02.J105A.P2,BUS_RET,TEE_N,protected trunk tap,HOLD
+S02.J105A.S7,HEALTH_IN,HEALTH_after_S01,series contact boundary,HOLD
+S02.J105A.S9,DOCK_IN,DOCK_after_S01,series contact boundary,HOLD
+S02.J105B.S7,HEALTH_OUT,HEALTH_after_S02,series contact boundary,HOLD
+S02.J105B.S9,DOCK_OUT,DOCK_after_S02,series contact boundary,HOLD
+S03.J105A.P1,SRC_SUM,TEE_P,protected trunk tap,HOLD
+S03.J105A.P2,BUS_RET,TEE_N,protected trunk tap,HOLD
+S03.J105A.S7,HEALTH_IN,HEALTH_after_S02,series contact boundary,HOLD
+S03.J105A.S9,DOCK_IN,DOCK_after_S02,series contact boundary,HOLD
+S03.J105B.S7,HEALTH_F_B,HEALTH_OUT,series contact boundary,HOLD
+S03.J105B.S9,DOCK_F_B,DOCK_OUT,series contact boundary,HOLD
