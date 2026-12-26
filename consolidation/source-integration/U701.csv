@@ -1,0 +1,65 @@
+Pin,Pad,Net,Assignment,Passive,Release
+1,VBAT,V3V3,power/reference,-,HOLD
+2,PC13,MON_FAULT_N,buffered readback,-,HOLD
+3,PC14,MON_PORT_LOCKED,buffered readback,-,HOLD
+4,PC15,MON_SAFE_OFF,buffered readback,-,HOLD
+5,PF0,OSC_IN,HSE,16MHz HSE bypass X701,HOLD
+6,PF1,NC,"Unused, HSE bypass",-,HOLD
+7,NRST,NRST,reset,10k up R702,HOLD
+8,PC0,VPOST_A_IN,analog input,-,HOLD
+9,PC1,VRAW_A_IN,analog input,-,HOLD
+10,PC2,POST_ADC,POST_AVG via 10k / 1n,-,HOLD
+11,PC3,VPROT_A,analog input,-,HOLD
+12,PA0,VLV_A,analog input,-,HOLD
+13,PA1,VHV_A,analog input,-,HOLD
+14,PA2,VBUS_A,analog input,-,HOLD
+15,VSS,PGND,power/reference,-,HOLD
+16,VDD,V3V3,power/reference,-,HOLD
+17,PA3,SET_ADC,PACK_SET via 10k / 1n,-,HOLD
+18,PA4,WD_KICK,Watchdog service,47k down R772,HOLD
+19,PA5,SCLK_P,SPI1 SCK,-,HOLD
+20,PA6,DOUT_P,SPI1 MISO,-,HOLD
+21,PA7,DIN_P,SPI1 MOSI,-,HOLD
+22,PC4,BR_ADC,BR_I via 22k / 22k and 1n,-,HOLD
+23,PC5,T_AMB,analog input,-,HOLD
+24,PB0,CS_N_P,GPIO chip select,10k up R782,HOLD
+25,PB1,MON_MAIN_FB,buffered readback,-,HOLD
+26,PB2,MON_PRE_FB,buffered readback,-,HOLD
+27,VSSA,PGND,ADC return PGND,-,HOLD
+28,VREF+,VDDA,power/reference,-,HOLD
+29,VDDA,VDDA,power/reference,-,HOLD
+30,PB10,DIAG_P,open-wire challenge,47k down R708,HOLD
+31,VSS,PGND,power/reference,-,HOLD
+32,VDD,V3V3,power/reference,-,HOLD
+33,PB11,DIAG_N,open-wire challenge,47k down R709,HOLD
+34,PB12,CS_N_N,GPIO chip select,10k up R783,HOLD
+35,PB13,SCLK_N,SPI2 SCK,-,HOLD
+36,PB14,DOUT_N,SPI2 MISO,-,HOLD
+37,PB15,DIN_N,SPI2 MOSI,-,HOLD
+38,PC6,DRDY_P,both-edge capture,-,HOLD
+39,PC7,DRDY_N,both-edge capture,-,HOLD
+40,PC8,PULSE_P,frame proof,47k down R780,HOLD
+41,PC9,PULSE_N,frame proof,47k down R781,HOLD
+42,PA8,CMD_PWM,TIM1_CH1 command,10k down AGND R8220,HOLD
+43,PA9,PACK_PWM,TIM1_CH2 pack,10k down R8403,HOLD
+44,PA10,CMD_FRESH,Command watchdog,47k down R775,HOLD
+45,PA11,FDCAN_RX,FDCAN1 RX,-,HOLD
+46,PA12,FDCAN_TX,FDCAN1 TX,10k up R725,HOLD
+47,VSS,PGND,power/reference,-,HOLD
+48,VDD,V3V3,power/reference,-,HOLD
+49,PA13,SWDIO,SWD,-,HOLD
+50,PA14,SWCLK,SWD,-,HOLD
+51,PA15,MON_K_OUT_FB,buffered readback,-,HOLD
+52,PC10,AUX_ARM,Standby strobe,10k down R8307,HOLD
+53,PC11,RUN_ARM,Run strobe,10k down R8308,HOLD
+54,PC12,PWM_REQ,request,47k down R704,HOLD
+55,PD2,ENROLLED,Cold admission,47k down R706,HOLD
+56,PB3,MON_FRONT_OK,buffered readback,-,HOLD
+57,PB4,MON_PROOF_OK,buffered readback,-,HOLD
+58,PB5,MON_RUN_OK,buffered readback,-,HOLD
+59,PB6,MON_PERMIT,buffered readback,-,HOLD
+60,PB7,MON_HARD_OK,buffered readback,-,HOLD
+61,PB8_BOOT0,BOOT0,boot,10k down R701,HOLD
+62,PB9,FRONT_REQ,Front request,47k down R703,HOLD
+63,VSS,PGND,power/reference,-,HOLD
+64,VDD,V3V3,power/reference,-,HOLD
