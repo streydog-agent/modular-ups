@@ -1,0 +1,44 @@
+#!/bin/bash
+# Run with Debian FreeCAD 1.0, KiCad 9 and optionally Blender 4.3.
+set -eu
+cd "$(dirname "$0")"
+mode=${1:-verify}
+tmp=$(mktemp -d)
+trap 'rm -rf -- "$tmp"' EXIT
+export HOME=$tmp XDG_CONFIG_HOME=$tmp XDG_RUNTIME_DIR=$tmp XDG_CACHE_HOME=$tmp XDG_DATA_HOME=$tmp TMPDIR=$tmp
+export QT_QPA_PLATFORM=offscreen OPENBLAS_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
+export PYTHONPATH="/usr/lib/freecad/lib:/usr/share/freecad/Mod/Part:/usr/lib/freecad/Mod/Part"
+cad(){
+    printf 'DP1  %s\n' "$*"
+    /usr/bin/python3 -B "$@" > "$tmp/cad.log" 2>&1 || { tail -c 3000 "$tmp/cad.log"; return 1; }
+    tail -c 400 "$tmp/cad.log"
+}
+case "$mode" in
+    all|geometry) cad extract.py ;;
+    verify|views|audit)
+        cad extract.py "$tmp"
+        for file in Components Drills Lands FootZone; do cmp "$file.csv" "$tmp/$file.csv"; done ;;
+    *) echo 'Use all, geometry, verify, views or audit.'; exit 2;;
+esac
+if [ "$mode" = geometry ] || [ "$mode" = all ]; then
+    for pose in Source Packed Deployed; do cad assemble.py build "$tmp" "$pose"; done
+    cad evidence.py
+    cad cooling.py
+    cad c02.py "$tmp"
+    cad estimates.py
+    cad bridge.py
+fi
+if [ "$mode" = verify ] || [ "$mode" = geometry ] || [ "$mode" = all ]; then
+    for pose in Source Packed Deployed; do cad assemble.py verify "$tmp" "$pose"; done
+fi
+if [ "$mode" = views ] || [ "$mode" = all ]; then
+    if [ "$mode" = views ]; then
+        for pose in Source Packed Deployed; do cad assemble.py mesh "$tmp" "$pose"; done
+        cad c02.py "$tmp"
+    fi
+    for view in Station Exploded Power Packed Deployed C02; do
+        echo "DP1  $view"
+        blender -b --factory-startup -t "${DP_THREADS:-2}" --python-exit-code 1 -P render.py -- "$tmp" "$view" >"$tmp/render.log" 2>&1 || { tail -c 1000 "$tmp/render.log"; exit 1; }
+    done
+fi
+cad audit.py

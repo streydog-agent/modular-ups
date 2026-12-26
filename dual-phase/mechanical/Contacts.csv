@@ -1,0 +1,67 @@
+first,second,role,gap_mm,status
+MP_J591_Cu,MP_J591_Joint,L1_IN,0.0,HOLD
+MP_J591_Cu,MP_J591_Toe,blade fill,0.0,HOLD
+MP_J591_Toe,MP_L501_1,blade,0.0,HOLD
+MP_J591_Stay,MP_L501_Plate,saddle to yoke,0.0,HOLD
+MP_J591_Stay,MP_J591_Jacket,saddle to insulation,0.0,HOLD
+MP_J551_Cu,MP_J551_Joint,SW1,0.0,HOLD
+MP_J551_Cu,MP_J551_Toe,blade fill,0.0,HOLD
+MP_J551_Toe,MP_L501_2,blade,0.0,HOLD
+MP_J551_Stay,MP_L501_Plate,saddle to yoke,0.0,HOLD
+MP_J551_Stay,MP_J551_Jacket,saddle to insulation,0.0,HOLD
+MP_J592_Cu,MP_J592_Joint,L2_IN,0.0,HOLD
+MP_J592_Cu,MP_J592_Toe,blade fill,0.0,HOLD
+MP_J592_Toe,MP_L502_1,blade,0.0,HOLD
+MP_J592_Stay,MP_L502_Plate,saddle to yoke,0.0,HOLD
+MP_J592_Stay,MP_J592_Jacket,saddle to insulation,0.0,HOLD
+MP_J590_Cu,MP_J590_Joint,SW2,0.0,HOLD
+MP_J590_Cu,MP_J590_Toe,blade fill,0.0,HOLD
+MP_J590_Toe,MP_L502_2,blade,0.0,HOLD
+MP_J590_Stay,MP_L502_Plate,saddle to yoke,0.0,HOLD
+MP_J590_Stay,MP_J590_Jacket,saddle to insulation,0.0,HOLD
+MP_J589_Cu,MP_J589_Joint,L_IN,0.0,HOLD
+MP_J589_Cu,MP_J562_Joint,total input on Control,0.0,HOLD
+MECH_Base,MP_L501_Bond,pedestal stack,0.0,HOLD
+MP_L501_Bond,MP_L501_Pedestal,pedestal stack,0.0,HOLD
+MP_L501_Pedestal,MP_L501_Bed,pedestal stack,0.0,HOLD
+MP_L501_Bed,MP_L501_Body,pedestal stack,0.0,HOLD
+MP_L501_Body,MP_L501_Base,pedestal stack,0.0,HOLD
+MP_L501_Base,MP_L501_Plate,pedestal stack,0.0,HOLD
+MP_L501_SideL,MP_L501_Pedestal,stay attachment,0.0,HOLD
+MP_L501_SideL,MP_L501_Plate,stay attachment,0.0,HOLD
+MP_L501_SideR,MP_L501_Pedestal,stay attachment,0.0,HOLD
+MP_L501_SideR,MP_L501_Plate,stay attachment,0.0,HOLD
+MECH_Base,MP_L502_Bond,pedestal stack,0.0,HOLD
+MP_L502_Bond,MP_L502_Pedestal,pedestal stack,0.0,HOLD
+MP_L502_Pedestal,MP_L502_Bed,pedestal stack,0.0,HOLD
+MP_L502_Bed,MP_L502_Body,pedestal stack,0.0,HOLD
+MP_L502_Body,MP_L502_Base,pedestal stack,0.0,HOLD
+MP_L502_Base,MP_L502_Plate,pedestal stack,0.0,HOLD
+MP_L502_SideL,MP_L502_Pedestal,stay attachment,0.0,HOLD
+MP_L502_SideL,MP_L502_Plate,stay attachment,0.0,HOLD
+MP_L502_SideR,MP_L502_Pedestal,stay attachment,0.0,HOLD
+MP_L502_SideR,MP_L502_Plate,stay attachment,0.0,HOLD
+DP1_Q602,MP_Q602_Upper,top dielectric interface,0.0,HOLD
+MP_Q602_Upper,MP_Bridge,top dielectric interface,0.0,HOLD
+DP1_Power,MP_Q602_Lower,back of board,0.0,HOLD
+MP_Q602_Lower,MP_Collector,collector TIM,0.0,HOLD
+DP1_Q603,MP_Q603_Upper,top dielectric interface,0.0,HOLD
+MP_Q603_Upper,MP_Bridge,top dielectric interface,0.0,HOLD
+DP1_Power,MP_Q603_Lower,back of board,0.0,HOLD
+MP_Q603_Lower,MP_Collector,collector TIM,0.0,HOLD
+DP1_Q502,MP_Q502_Upper,top dielectric interface,0.0,HOLD
+MP_Q502_Upper,MP_Bridge,top dielectric interface,0.0,HOLD
+DP1_Power,MP_Q502_Lower,back of board,0.0,HOLD
+MP_Q502_Lower,MP_Collector,collector TIM,0.0,HOLD
+DP1_Q503,MP_Q503_Upper,top dielectric interface,0.0,HOLD
+MP_Q503_Upper,MP_Bridge,top dielectric interface,0.0,HOLD
+DP1_Power,MP_Q503_Lower,back of board,0.0,HOLD
+MP_Q503_Lower,MP_Collector,collector TIM,0.0,HOLD
+MP_Bridge,MP_BridgeBond,seating,0.0,HOLD
+MP_BridgeBond,MECH_Cooler,seating,0.0,HOLD
+MP_Collector,MP_CollectorBond,seating,0.0,HOLD
+MP_CollectorBond,MECH_Cooler,seating,0.0,HOLD
+DP1_D503,MECH_Cooler026,seating,0.0,HOLD
+DP1_D504,MECH_Cooler027,seating,0.0,HOLD
+MP_J589_Lower,MECH_Base,seating,0.0,HOLD
+MP_J589_Upper,MP_L502_SideR,seating,0.0,HOLD

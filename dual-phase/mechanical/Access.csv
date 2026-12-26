@@ -1,0 +1,29 @@
+target,stage,x0,y0,z0,x1,y1,z1,hits,keys,status
+L501.1,loose reactor and links,54.57,156.055,67.04,55.97,157.455,122.04,0,,HOLD
+L501.1,closed,54.57,156.055,67.04,55.97,157.455,122.04,9,MECH_Cooler MECH_Cooler019 MECH_Cooler026 MECH_Boards010 MECH_Boards012 DP1_Power DP1_Power_Lands DP1_C502 DP1_U7804,HOLD
+L501.2,loose reactor and links,59.8,139.545,67.04,61.2,140.945,122.04,0,,HOLD
+L501.2,closed,59.8,139.545,67.04,61.2,140.945,122.04,8,MECH_Cooler MECH_Cooler019 MECH_Cooler027 MECH_Boards010 DP1_Power DP1_C502 DP1_D504 W01_M04,HOLD
+L502.1,loose reactor and links,20.765,139.545,67.04,22.165,140.945,122.04,0,,HOLD
+L502.1,closed,20.765,139.545,67.04,22.165,140.945,122.04,10,MECH_Cooler MECH_Cooler019 MECH_Boards010 MECH_Boards011 DP1_Power DP1_C502 DP1_Q603 MP_Collector MP_Q603_Lower MP_Guard,HOLD
+L502.2,loose reactor and links,15.535,156.055,67.04,16.935,157.455,122.04,0,,HOLD
+L502.2,closed,15.535,156.055,67.04,16.935,157.455,122.04,5,MECH_Cooler MECH_Cooler019 MECH_Boards010 DP1_Power DP1_C502,HOLD
+J562,bare termination on populated card,61.3,121.8,-18.05,62.7,123.2,13.95,0,,HOLD
+J562,closed access to joint underside,61.3,121.8,-19.25,62.7,123.2,12.75,1,MECH_Base,HOLD
+J551,bare termination on populated card,57.9,127.3,56.85,59.3,128.7,88.85,0,,HOLD
+J551,closed access to joint underside,57.9,127.3,55.65,59.3,128.7,87.65,1,MECH_Trunk001,HOLD
+J589,bare termination on populated card,20.8,111.6,56.85,22.2,113.0,88.85,0,,HOLD
+J589,closed access to joint underside,20.8,111.6,55.65,22.2,113.0,87.65,1,MECH_Trunk,HOLD
+J590,bare termination on populated card,13.3,127.3,56.85,14.7,128.7,88.85,0,,HOLD
+J590,closed access to joint underside,13.3,127.3,55.65,14.7,128.7,87.65,1,MECH_Trunk,HOLD
+J591,bare termination on populated card,57.9,119.3,56.85,59.3,120.7,88.85,0,,HOLD
+J591,closed access to joint underside,57.9,119.3,55.65,59.3,120.7,87.65,2,MECH_Trunk001 MECH_Trunk022,HOLD
+J592,bare termination on populated card,13.3,119.3,56.85,14.7,120.7,88.85,0,,HOLD
+J592,closed access to joint underside,13.3,119.3,55.65,14.7,120.7,87.65,1,MECH_Trunk,HOLD
+TOOL_Gauges,M01 driver against DP1 revisions,5.05,9.05,101.8,8.95,12.95,141.8,0,,HOLD
+TOOL_Gauges001,M01 driver against DP1 revisions,5.05,161.05,101.8,8.95,164.95,141.8,0,,HOLD
+TOOL_Gauges002,M01 driver against DP1 revisions,77.05,9.05,101.8,80.95,12.95,141.8,0,,HOLD
+TOOL_Gauges003,M01 driver against DP1 revisions,77.05,161.05,101.8,80.95,164.95,141.8,0,,HOLD
+TOOL_Gauges004,M01 driver against DP1 revisions,5.05,9.05,-34.8,8.95,12.95,5.2,0,,HOLD
+TOOL_Gauges005,M01 driver against DP1 revisions,5.05,161.05,-34.8,8.95,164.95,5.2,0,,HOLD
+TOOL_Gauges006,M01 driver against DP1 revisions,77.05,9.05,-34.8,80.95,12.95,5.2,0,,HOLD
+TOOL_Gauges007,M01 driver against DP1 revisions,77.05,161.05,-34.8,80.95,164.95,5.2,0,,HOLD

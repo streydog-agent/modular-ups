@@ -1,0 +1,63 @@
+first,other,region,exact_mm,trial_mm,residual_mm,status
+MP_J591_Jacket,MP_J551_Jacket,phase 1 pair,0.479957,0.45,0.02996,HOLD
+MP_J592_Jacket,MP_J590_Jacket,phase 2 pair,0.427054,0.45,-0.02295,HOLD
+MP_J591_Jacket,DP1_D503,diode lead,0.79,0.45,0.34,HOLD
+MP_J591_Jacket,W01_M04,output bus,0.678606,0.45,0.22861,HOLD
+MP_J592_Jacket,DP1_C525,passive,0.465,0.45,0.015,HOLD
+MP_J592_Jacket,DP1_R628,passive,0.705,0.45,0.255,HOLD
+MP_J590_Jacket,MP_M06,folded return,0.421353,0.45,-0.02865,HOLD
+MP_Collector,MP_M06,folded return,0.3,0.45,-0.15,HOLD
+MP_J589_Jacket,DP1_U501,driver clearance,0.927847,0.45,0.47785,HOLD
+MP_J589_Jacket,DP1_Control,input return,0.5,0.45,0.05,HOLD
+MP_J589_Jacket,DP1_R621,bias series resistor,0.413401,0.45,-0.0366,HOLD
+MP_J589_Jacket,MECH_Trunk,J105A keepout,0.55,0.45,0.1,HOLD
+MP_J589_Upper,MECH_Trunk,bond against keepout edge,0.48,0.45,0.03,HOLD
+MP_J562_Joint,MP_M06,return,1.252996,0.45,0.803,HOLD
+MP_M06,DP1_Control,floor run,0.6,0.45,0.15,HOLD
+MP_M06,DP1_U611,legacy low pass,0.35,0.45,-0.1,HOLD
+MP_L501_Plate,MECH_Boards021,shunt seat,0.765,0.45,0.315,HOLD
+MP_L502_SideL,MECH_Frame001,rear post,0.55,0.45,0.1,HOLD
+MP_L502_Body,MECH_Frame001,rear rail,1.565,0.45,1.115,HOLD
+MP_L501_2,W01_M04,tip to output,7.81,0.45,7.36,HOLD
+MP_L501_Plate,MECH_Frame001,rear plate,2.1,0.45,1.65,HOLD
+MP_L502_Plate,MECH_Frame001,rear plate,0.55,0.45,0.1,HOLD
+MP_Collector,MECH_Boards011,collar gap,0.5,0.45,0.05,HOLD
+MP_Collector,MECH_Frame002,sidewall gap,0.55,0.45,0.1,HOLD
+MP_Guard,MECH_Cooler026,diode interface,0.5,0.45,0.05,HOLD
+DP1_R501,W01_W03,nominal Q01 to pickup,2.676161,0.45,2.22616,HOLD
+DP1_R591,MECH_Cooler,shunt top,3.77,0.45,3.32,HOLD
+DP1_R592,MECH_Cooler,shunt top,3.77,0.45,3.32,HOLD
+MP_J591_Cu,MP_L501_M1,conductive edge to mounting pin,0.865,0.45,0.415,HOLD
+MP_J591_Toe,MP_L501_M1,solder to mounting pin,1.395,0.45,0.945,HOLD
+MP_J591_Cu,MP_L501_M2,conductive edge to mounting pin,0.865,0.45,0.415,HOLD
+MP_J591_Toe,MP_L501_M2,solder to mounting pin,13.028186,0.45,12.57819,HOLD
+MP_J591_Cu,MP_L501_M3,conductive edge to mounting pin,6.095,0.45,5.645,HOLD
+MP_J591_Toe,MP_L501_M3,solder to mounting pin,14.697688,0.45,14.24769,HOLD
+MP_J591_Cu,MP_L501_M4,conductive edge to mounting pin,6.095,0.45,5.645,HOLD
+MP_J591_Toe,MP_L501_M4,solder to mounting pin,6.625,0.45,6.175,HOLD
+MP_J551_Cu,MP_L501_M1,conductive edge to mounting pin,13.755725,0.45,13.30573,HOLD
+MP_J551_Toe,MP_L501_M1,solder to mounting pin,14.697688,0.45,14.24769,HOLD
+MP_J551_Cu,MP_L501_M2,conductive edge to mounting pin,6.095,0.45,5.645,HOLD
+MP_J551_Toe,MP_L501_M2,solder to mounting pin,6.625,0.45,6.175,HOLD
+MP_J551_Cu,MP_L501_M3,conductive edge to mounting pin,0.865,0.45,0.415,HOLD
+MP_J551_Toe,MP_L501_M3,solder to mounting pin,1.395,0.45,0.945,HOLD
+MP_J551_Cu,MP_L501_M4,conductive edge to mounting pin,12.180334,0.45,11.73033,HOLD
+MP_J551_Toe,MP_L501_M4,solder to mounting pin,13.028186,0.45,12.57819,HOLD
+MP_J592_Cu,MP_L502_M1,conductive edge to mounting pin,0.865,0.45,0.415,HOLD
+MP_J592_Toe,MP_L502_M1,solder to mounting pin,1.395,0.45,0.945,HOLD
+MP_J592_Cu,MP_L502_M2,conductive edge to mounting pin,12.180334,0.45,11.73033,HOLD
+MP_J592_Toe,MP_L502_M2,solder to mounting pin,13.028186,0.45,12.57819,HOLD
+MP_J592_Cu,MP_L502_M3,conductive edge to mounting pin,13.755725,0.45,13.30573,HOLD
+MP_J592_Toe,MP_L502_M3,solder to mounting pin,14.697688,0.45,14.24769,HOLD
+MP_J592_Cu,MP_L502_M4,conductive edge to mounting pin,6.095,0.45,5.645,HOLD
+MP_J592_Toe,MP_L502_M4,solder to mounting pin,6.625,0.45,6.175,HOLD
+MP_J590_Cu,MP_L502_M1,conductive edge to mounting pin,6.095,0.45,5.645,HOLD
+MP_J590_Toe,MP_L502_M1,solder to mounting pin,14.697688,0.45,14.24769,HOLD
+MP_J590_Cu,MP_L502_M2,conductive edge to mounting pin,6.095,0.45,5.645,HOLD
+MP_J590_Toe,MP_L502_M2,solder to mounting pin,6.625,0.45,6.175,HOLD
+MP_J590_Cu,MP_L502_M3,conductive edge to mounting pin,0.865,0.45,0.415,HOLD
+MP_J590_Toe,MP_L502_M3,solder to mounting pin,1.395,0.45,0.945,HOLD
+MP_J590_Cu,MP_L502_M4,conductive edge to mounting pin,0.865,0.45,0.415,HOLD
+MP_J590_Toe,MP_L502_M4,solder to mounting pin,13.028186,0.45,12.57819,HOLD
+R501 max,W01_W03,Q01 body and solder apron,0.953109,0.45,0.50311,HOLD
+R501 max,MECH_Base,Q01 body and solder apron,1.9,0.45,1.45,HOLD

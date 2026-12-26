@@ -1,0 +1,20 @@
+path,element,length_mm,area_mm2,k_W_mK,element_K_W,sum_K_W,heat_W,at_60C_base_C,spare_K_W,status
+either reactor,dielectric bed,0.8,375,3,0.711111,2.195343,2.412646,65.2966,14.38396,HOLD
+either reactor,6061 pedestal minimum webs,30.5,150,167,1.217565,2.195343,2.412646,65.2966,14.38396,HOLD
+either reactor,floor bond,0.2,375,2,0.266667,2.195343,2.412646,65.2966,14.38396,HOLD
+low side upper only,junction to top allocation,,,,20,36.101518,4.896434,236.7687,-22.82655,HOLD
+low side upper only,top TIM,0.45,17.2,3,8.72093,36.101518,4.896434,236.7687,-22.82655,HOLD
+low side upper only,6061 bridge over pad width,4.5,17.2,167,1.566634,36.101518,4.896434,236.7687,-22.82655,HOLD
+low side upper only,roof bond over pad width,0.2,17.2,2,5.813953,36.101518,4.896434,236.7687,-22.82655,HOLD
+Q602 lower only,junction to bottom allocation,,,,0.8,20.404988,4.896434,159.9117,-7.13002,HOLD
+Q602 lower only,bottom TIM,0.45,26.46,3,5.668934,20.404988,4.896434,159.9117,-7.13002,HOLD
+Q602 lower only,lateral copper,6.15,3.92,385,4.075007,20.404988,4.896434,159.9117,-7.13002,HOLD
+Q602 lower only,collector upstand,8.35,8.96,385,2.420571,20.404988,4.896434,159.9117,-7.13002,HOLD
+Q602 lower only,dry collector interface,0.2,8.96,3,7.440476,20.404988,4.896434,159.9117,-7.13002,HOLD
+Q502 lower only,junction to bottom allocation,,,,0.8,31.669234,4.896434,215.0663,-18.39427,HOLD
+Q502 lower only,bottom TIM,0.45,26.46,3,5.668934,31.669234,4.896434,215.0663,-18.39427,HOLD
+Q502 lower only,lateral copper,23.15,3.92,385,15.339253,31.669234,4.896434,215.0663,-18.39427,HOLD
+Q502 lower only,collector upstand,8.35,8.96,385,2.420571,31.669234,4.896434,215.0663,-18.39427,HOLD
+Q502 lower only,dry collector interface,0.2,8.96,3,7.440476,31.669234,4.896434,215.0663,-18.39427,HOLD
+D503,retained S26 effective,1,120,3,2.777778,2.777778,4.03894,71.2193,13.31555,HOLD
+D504,retained S26 effective,1,120,3,2.777778,2.777778,3.925,70.9028,13.78273,HOLD

@@ -1,0 +1,20 @@
+file,key,label,x0,y0,z0,x1,y1,z1,obstacles,narrow,hits,volume_mm3,status
+CoolingTrial,Pad_Q502,dielectric top TIM,28.05,135.0,91.85,32.35,139.0,92.15,717,3,0,5.16,HOLD
+CoolingTrial,Pad_Q602,dielectric top TIM,11.05,135.0,91.85,15.35,139.0,92.15,718,3,0,5.16,HOLD
+CoolingTrial,Pad_Q503,dielectric top TIM,36.75,135.0,91.85,41.05,139.0,92.15,719,3,0,5.16,HOLD
+CoolingTrial,Pad_Q603,dielectric top TIM,19.75,135.0,91.85,24.05,139.0,92.15,720,3,0,5.16,HOLD
+CoolingTrial,Copper_SW1,front zone witness,29.0,140.2,90.5,34.2,142.15,90.55,721,4,0,0.507,HOLD
+CoolingTrial,Mask_SW1,mask witness only,29.0,140.2,90.55,34.2,142.15,90.575,722,3,0,0.2535,HOLD
+CoolingTrial,Bond_SW1,dielectric compound,29.0,140.2,90.575,34.2,142.15,90.675,723,3,0,1.014,HOLD
+CoolingTrial,Tile_SW1,isolating AlN seat,29.0,140.2,90.675,34.2,142.15,91.175,724,3,0,5.07,HOLD
+CoolingTrial,Top_SW1,dielectric compound,29.3,140.5,91.175,33.9,141.85,91.275,725,3,0,0.621,HOLD
+CoolingTrial,Copper_SW2,front zone witness,12.0,140.2,90.5,17.2,142.15,90.55,726,4,0,0.507,HOLD
+CoolingTrial,Mask_SW2,mask witness only,12.0,140.2,90.55,17.2,142.15,90.575,727,3,0,0.2535,HOLD
+CoolingTrial,Bond_SW2,dielectric compound,12.0,140.2,90.575,17.2,142.15,90.675,728,3,0,1.014,HOLD
+CoolingTrial,Tile_SW2,isolating AlN seat,12.0,140.2,90.675,17.2,142.15,91.175,729,3,0,5.07,HOLD
+CoolingTrial,Top_SW2,dielectric compound,12.3,140.5,91.175,16.9,141.85,91.275,730,3,0,0.621,HOLD
+CoolingTrial,Cap,stepped copper collector,10.0,134.7,91.275,41.15,142.15,96.8,731,12,0,820.293,HOLD
+CoolingTrial,Skirt,insulating edge guard,9.65,134.35,92.02,41.5,142.5,96.8,732,8,0,141.0339,HOLD
+CoolingTrial,Bond,collector to S05,10.0,134.7,96.8,41.15,142.15,97.0,733,1,0,34.814,HOLD
+Guides,Gauge_L502,loose-card pilot,12.22,128.35,83.2,20.75,130.55,88.8,157,5,0,93.67424,HOLD
+Guides,Gauge_L501,loose-card pilot,52.82,128.35,83.2,61.4,130.55,88.8,158,5,0,94.29024,HOLD
