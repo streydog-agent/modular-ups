@@ -5,7 +5,7 @@ prefs=tempfile.TemporaryDirectory()
 for key in ('HOME','XDG_CONFIG_HOME','XDG_RUNTIME_DIR','XDG_CACHE_HOME','XDG_DATA_HOME','TMPDIR'):
     os.environ[key]=prefs.name
 os.environ['QT_QPA_PLATFORM']='offscreen'
-sys.path.append('/usr/lib/freecad/lib')
+sys.path[:0]=['/usr/lib/freecad/lib','/usr/share/freecad/Mod/Part','/usr/lib/freecad/Mod/Part']
 import FreeCAD as App
 import Part
 
