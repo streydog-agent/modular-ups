@@ -1,10 +1,16 @@
 # Engineering roadmap
 
+[Complete kit package](BUILD_PACKAGE.md) · [Deliverables checklist](verification/kit-deliverables.csv) · [kit-package](https://github.com/streydog-agent/modular-ups/issues?q=is%3Aissue%20is%3Aopen%20label%3Akit-package)
+
 [Unassigned offline work](https://github.com/streydog-agent/modular-ups/issues?q=is%3Aissue%20is%3Aopen%20label%3Aagent-ready%20no%3Aassignee) · [All issues](https://github.com/streydog-agent/modular-ups/issues) · [Milestones](https://github.com/streydog-agent/modular-ups/milestones) · [Evidence index](TRACEABILITY.md) · [Release findings](consolidation/Release.md)
 
 The current [Power and Control C design](consolidation/README.md) uses one KEMET APL90A821LH080 at C502 and two boards per battery. Keep 86 mm modular chaining, fixed phase slots and a removable inverter. The three-source 450 W class kit must stay below 20 L with controller, inverter, cables, clamps, covers, tail and case, excluding batteries. The existing **19.835 L** is nominal. It omits the final shunt and wiring integration.
 
 **240 W per source is a goal.** Use the lowest verified battery, installed-path and optional user limit. Account for auxiliaries once, check post, boost and branch waveforms separately, and reject missing evidence. The old fixed-current studies and the earlier 181 W estimate are historical. No source, pack or AC setting has been released.
+
+## Build objective
+
+Prepare one revision that a second builder can use to price, order, assemble and test the complete compact kit. [#74](https://github.com/streydog-agent/modular-ups/issues/74) owns the candidate download for independent prototype review. [#77](https://github.com/streydog-agent/modular-ups/issues/77) reconciles it with the actual compact build. [#39](https://github.com/streydog-agent/modular-ups/issues/39) controls final release. The [build package specification](BUILD_PACKAGE.md) lists what must be in the archive and how it is checked.
 
 ## Assign parallel work
 
@@ -18,6 +24,7 @@ Start from the [live queue](https://github.com/streydog-agent/modular-ups/issues
 | Embedded and safety | [#15](https://github.com/streydog-agent/modular-ups/issues/15) clamp acquisition · [#48](https://github.com/streydog-agent/modular-ups/issues/48) pack supervisor · [#49](https://github.com/streydog-agent/modular-ups/issues/49) safety rails · [#57](https://github.com/streydog-agent/modular-ups/issues/57) cold CAN session | [#7](https://github.com/streydog-agent/modular-ups/issues/7), [#14](https://github.com/streydog-agent/modular-ups/issues/14) and [#17](https://github.com/streydog-agent/modular-ups/issues/17) |
 | Control models | [#50](https://github.com/streydog-agent/modular-ups/issues/50) outer voltage regulator · [#52](https://github.com/streydog-agent/modular-ups/issues/52) dispatch | [#17](https://github.com/streydog-agent/modular-ups/issues/17) and [#18](https://github.com/streydog-agent/modular-ups/issues/18) |
 | Physical interfaces | [#53](https://github.com/streydog-agent/modular-ups/issues/53) clock head · [#54](https://github.com/streydog-agent/modular-ups/issues/54) capacitor mounting · [#55](https://github.com/streydog-agent/modular-ups/issues/55) missing parts and footprint budget | [#10](https://github.com/streydog-agent/modular-ups/issues/10)–12, [#16](https://github.com/streydog-agent/modular-ups/issues/16) and [#56](https://github.com/streydog-agent/modular-ups/issues/56) |
+| Central controller and housings | [#59](https://github.com/streydog-agent/modular-ups/issues/59) architecture and components · [#64](https://github.com/streydog-agent/modular-ups/issues/64) common dock geometry · [#65](https://github.com/streydog-agent/modular-ups/issues/65) materials and process | [#60](https://github.com/streydog-agent/modular-ups/issues/60) controller schematic, [#62](https://github.com/streydog-agent/modular-ups/issues/62) source enclosure and [#63](https://github.com/streydog-agent/modular-ups/issues/63) head enclosure |
 
 ### Assignment brief
 
@@ -33,36 +40,55 @@ The diagram shows the major decisions. Each issue lists its detailed dependencie
 
 ```mermaid
 flowchart TD
-    A["Parallel offline studies"] --> B["Circuit and control integration"]
-    A --> R["Active clean rebuild"]
-    R --> C["19 · Independent architecture decision"]
-    B --> C
-    C --> D["20 · Shared library and interfaces"]
-    D --> E["21 · Power"]
-    D --> F["22 · Control C"]
-    D --> G["23 · Head, bank and inverter"]
-    E --> H["24 · Combined CAD and verification"]
-    F --> H
-    G --> H
-    H --> I["58 · Separately approved inert fit"]
-    I --> J["25 · Prototype lot decision"]
-    J --> K["26–30 · Single-station proof and replication review"]
-    K --> L["31–32 · Chain and fault tests"]
-    L --> M["33 · Compact"]
-    L -.-> N["34 · Optional expansion"]
-    L --> P["36 · Transport and service"]
-    M --> O["35 · Endurance"]
-    N -.-> O
-    O --> Q["37–38 · Compliance and production"]
-    P --> Q
-    Q --> S["39 · Release by configuration"]
+    A["Parallel offline work"] --> B["59 · Controller architecture"]
+    A --> C["64–65 · Shared dock and materials"]
+    B --> SCH["60 · Controller schematic"]
+    B --> D["62–63 · Source and head housings"]
+    C --> D
+    A --> E["Power, firmware models and safety"]
+    D --> F["19 · Architecture review"]
+    E --> SCH
+    SCH --> F
+    E --> F
+    F --> G["20 · Library and interface freeze"]
+    G --> H["21–22 · Power and Control C"]
+    G --> I["61 · Central controller PCB"]
+    I --> J["23 · Head, bank, tail and inverter"]
+    J --> K["24 · Integrated CAD"]
+    H --> K
+    K --> L["66–68, 75–76 · Mechanical and custom parts"]
+    K --> M["69–70 · PCB and cable files"]
+    L --> N["71 · Costed order sheets"]
+    M --> N
+    L --> R["58 · Approved inert checks"]
+    H --> O["72 · Device and calibration files"]
+    J --> O
+    N --> P["73 · Assembly and test manual"]
+    O --> P
+    P --> Q["74 · Complete candidate archive"]
+    Q --> S["25 · Prototype lot decision"]
+    R --> S
+    S --> T["26–30 · One source and replication decision"]
+    T --> U["31–32 · Authorized chain and loss tests"]
+    U --> V["33 · Compact inverter"]
+    U -.-> W["34 · Separate expansion option"]
+    V --> X["35 · Endurance"]
+    W -.-> X
+    X --> Y["77 · Corrected as-built package"]
+    U --> Z["36 · Transport and service"]
+    Z --> AA["37 · Compliance"]
+    X --> AA
+    Y --> PILOT["38 · Pilot"]
+    Z --> PILOT
+    AA --> AB["39 · Release by configuration"]
+    PILOT --> AB
 ```
 
-1. **Resolve design inputs.** [#1](https://github.com/streydog-agent/modular-ups/issues/1) feeds [#2](https://github.com/streydog-agent/modular-ups/issues/2). Combine [#44](https://github.com/streydog-agent/modular-ups/issues/44) and [#55](https://github.com/streydog-agent/modular-ups/issues/55) in [#56](https://github.com/streydog-agent/modular-ups/issues/56). Coordinate [#5](https://github.com/streydog-agent/modular-ups/issues/5)–13 with [#14](https://github.com/streydog-agent/modular-ups/issues/14)–18 using the same source, population and test assumptions. The missing hardware measurements become test requirements with explicit stop criteria.
-2. **Review architecture at [#19](https://github.com/streydog-agent/modular-ups/issues/19).** Require an independent layout decision. [#20](https://github.com/streydog-agent/modular-ups/issues/20) freezes the shared library, pin contracts and manufacturing rules. Keep the current two-board layout available as evidence.
-3. **Integrate in three branches.** [#21](https://github.com/streydog-agent/modular-ups/issues/21) owns Power and the gate-drive layout. [#22](https://github.com/streydog-agent/modular-ups/issues/22) owns Control C, the external shunt schematic and its generators. [#23](https://github.com/streydog-agent/modular-ups/issues/23) owns head, tail, bank and inverter interfaces. Agree any pin or mechanical change across all affected owners before merging. [#24](https://github.com/streydog-agent/modular-ups/issues/24) alone rebuilds the shared geometry, STEP files, packed and deployed models, layer plots and atlas after all three merge.
-4. **Review inert evidence and manufacturing separately.** [#58](https://github.com/streydog-agent/modular-ups/issues/58) requires independent inert authorization. Use nonconductive replicas and an approved procedure. [#25](https://github.com/streydog-agent/modular-ups/issues/25) consumes the results and records a separate lot decision. Do not order or manufacture a prototype on the basis of simulation or issue closure.
-5. **Validate only within signed limits.** [#26](https://github.com/streydog-agent/modular-ups/issues/26)–29 progress from inspection to fault containment. [#30](https://github.com/streydog-agent/modular-ups/issues/30) reviews replication, followed by separately approved [#31](https://github.com/streydog-agent/modular-ups/issues/31)–32 chain tests. [#33](https://github.com/streydog-agent/modular-ups/issues/33) is the compact path. [#34](https://github.com/streydog-agent/modular-ups/issues/34) requires its own 1,500 W module and bank evidence. [#35](https://github.com/streydog-agent/modular-ups/issues/35), [#37](https://github.com/streydog-agent/modular-ups/issues/37) and [#39](https://github.com/streydog-agent/modular-ups/issues/39) require [#34](https://github.com/streydog-agent/modular-ups/issues/34) only for an expansion claim. Record explicit exclusions for compact-only release. [#40](https://github.com/streydog-agent/modular-ups/issues/40)–42 stay outside the baseline.
+1. **Design in parallel.** [#59](https://github.com/streydog-agent/modular-ups/issues/59), [#64](https://github.com/streydog-agent/modular-ups/issues/64) and [#65](https://github.com/streydog-agent/modular-ups/issues/65) can start now. Use common coordinates and pin names for the [#60](https://github.com/streydog-agent/modular-ups/issues/60) controller schematic and [#62](https://github.com/streydog-agent/modular-ups/issues/62) and [#63](https://github.com/streydog-agent/modular-ups/issues/63) housings. Reconcile [#44](https://github.com/streydog-agent/modular-ups/issues/44) and [#55](https://github.com/streydog-agent/modular-ups/issues/55) in [#56](https://github.com/streydog-agent/modular-ups/issues/56). Feed the same [#5](https://github.com/streydog-agent/modular-ups/issues/5)–18 assumptions and component choices into [#19](https://github.com/streydog-agent/modular-ups/issues/19). Preserve the physical data still needed at each test stage.
+2. **Assign one writer per assembly.** After the [#19](https://github.com/streydog-agent/modular-ups/issues/19) decision and [#20](https://github.com/streydog-agent/modular-ups/issues/20) library freeze, [#21](https://github.com/streydog-agent/modular-ups/issues/21) owns Power, [#22](https://github.com/streydog-agent/modular-ups/issues/22) owns Control C and [#61](https://github.com/streydog-agent/modular-ups/issues/61) takes over the native controller project from [#60](https://github.com/streydog-agent/modular-ups/issues/60). [#23](https://github.com/streydog-agent/modular-ups/issues/23) integrates system interfaces around that project. The housing owners maintain their own source files. [#24](https://github.com/streydog-agent/modular-ups/issues/24) alone regenerates shared CAD, STEP, both kit poses and the atlas.
+3. **Prepare the full candidate.** [#66](https://github.com/streydog-agent/modular-ups/issues/66)–68 and [#75](https://github.com/streydog-agent/modular-ups/issues/75)–76 cover mechanical prints, counted hardware, the travel kit and custom components. [#69](https://github.com/streydog-agent/modular-ups/issues/69) and [#70](https://github.com/streydog-agent/modular-ups/issues/70) supply PCB and harness data. [#71](https://github.com/streydog-agent/modular-ups/issues/71) reconciles the order. Combine [#72](https://github.com/streydog-agent/modular-ups/issues/72) device records with [#73](https://github.com/streydog-agent/modular-ups/issues/73) assembly and test instructions. [#74](https://github.com/streydog-agent/modular-ups/issues/74) checks the entire download with an independent dry run.
+4. **Gate physical work.** [#58](https://github.com/streydog-agent/modular-ups/issues/58) requires separate inert approval. [#25](https://github.com/streydog-agent/modular-ups/issues/25) reviews its evidence and the exact [#74](https://github.com/streydog-agent/modular-ups/issues/74) candidate for a limited lot. The complete kit BOM does not authorize procurement. [#26](https://github.com/streydog-agent/modular-ups/issues/26)–29 establish single-station evidence before [#30](https://github.com/streydog-agent/modular-ups/issues/30) considers replication.
+5. **Verify the compact kit.** Record the independent build during [#31](https://github.com/streydog-agent/modular-ups/issues/31) and retain raw evidence from [#32](https://github.com/streydog-agent/modular-ups/issues/32), [#33](https://github.com/streydog-agent/modular-ups/issues/33) and [#35](https://github.com/streydog-agent/modular-ups/issues/35). [#77](https://github.com/streydog-agent/modular-ups/issues/77) corrects the package against those results. [#36](https://github.com/streydog-agent/modular-ups/issues/36)–39 cover transport, compliance, pilot and release. Require [#34](https://github.com/streydog-agent/modular-ups/issues/34) only for an expansion claim. [#40](https://github.com/streydog-agent/modular-ups/issues/40)–42 remain outside the baseline.
 
 **Engineering hold.** Leave JP602, R535, R546, R8405 and R8408 open. Retain cold service, latched shutdown on loss, no automatic restart and no live slot changes. Keep physical work outside offline assignments. Follow the [independent stage decisions](engineering/Signoff.csv) and [fault and fixture criteria](engineering/GATES.md). The [3.28 ms modeled reserve](consolidation/limits/reservoir/README.md) does not relax the 1 ms source-loss demand-stop budget, the 100 µs load-loss injection-stop budget or the faster local 52.5 V protection requirement.
 
@@ -86,7 +112,7 @@ Define the Control C and APL90 variants, installed-path and battery constraints,
 
 ## [02 · Circuit and mechanical design](https://github.com/streydog-agent/modular-ups/milestone/2)
 
-Deliver offline component choices, fault and thermal bounds, mechanical interfaces and test plans for two PCBs per source. Keep the three-source 450 W kit below 20 L. Physical evidence follows separate approvals.
+Capture the central controller schematic and both editable enclosures. Reconcile shared docking, materials, two source PCBs, protection, thermal and control interfaces at 86 mm pitch. Model the complete compact kit below 20 L.
 
 | Deliverable | Lead | Required inputs |
 | --- | --- | --- |
@@ -99,14 +125,20 @@ Deliver offline component choices, fault and thermal bounds, mechanical interfac
 | [#53 · Compare installed and front-entry ClockHead terminations](https://github.com/streydog-agent/modular-ups/issues/53) | Connector and clock engineering | Independent offline work |
 | [#54 · Define the APL90 lead form, support tolerances and vent clearances](https://github.com/streydog-agent/modular-ups/issues/54) | Mechanical and manufacturing engineering | Independent offline work |
 | [#55 · Fit the remaining functional blocks into the two-board source envelope](https://github.com/streydog-agent/modular-ups/issues/55) | Electromechanical integration | Independent offline work |
+| [#59 · Define the central controller architecture and select orderable components](https://github.com/streydog-agent/modular-ups/issues/59) | System electronics | Independent offline work |
+| [#64 · Design the common mechanical dock, retention and sealing interface](https://github.com/streydog-agent/modular-ups/issues/64) | Mechanical interfaces | Independent offline work |
+| [#65 · Select housing materials, finishes and manufacturing processes](https://github.com/streydog-agent/modular-ups/issues/65) | Materials and manufacturing | Independent offline work |
 | [#5 · Design the battery disconnect, precharge and independent input interruption](https://github.com/streydog-agent/modular-ups/issues/5) | Power electronics | [#2](https://github.com/streydog-agent/modular-ups/issues/2), [#3](https://github.com/streydog-agent/modular-ups/issues/3), [#44](https://github.com/streydog-agent/modular-ups/issues/44), [#49](https://github.com/streydog-agent/modular-ups/issues/49) |
 | [#6 · Resolve LM5170-Q1, switching, magnetic and APL90 protection margins](https://github.com/streydog-agent/modular-ups/issues/6) | Power electronics | [#2](https://github.com/streydog-agent/modular-ups/issues/2), [#3](https://github.com/streydog-agent/modular-ups/issues/3), [#45](https://github.com/streydog-agent/modular-ups/issues/45), [#46](https://github.com/streydog-agent/modular-ups/issues/46), [#47](https://github.com/streydog-agent/modular-ups/issues/47), [#54](https://github.com/streydog-agent/modular-ups/issues/54) |
 | [#7 · Bound Control C post, boost, pack and branch trips with calibration error](https://github.com/streydog-agent/modular-ups/issues/7) | Analog engineering | [#2](https://github.com/streydog-agent/modular-ups/issues/2), [#44](https://github.com/streydog-agent/modular-ups/issues/44), [#48](https://github.com/streydog-agent/modular-ups/issues/48) |
 | [#8 · Coordinate two-ended DC faults, reverse protection and contact proof](https://github.com/streydog-agent/modular-ups/issues/8) | Protection engineering | [#2](https://github.com/streydog-agent/modular-ups/issues/2), [#3](https://github.com/streydog-agent/modular-ups/issues/3), [#9](https://github.com/streydog-agent/modular-ups/issues/9), [#44](https://github.com/streydog-agent/modular-ups/issues/44) |
-| [#10 · Specify the chain dock, clock seam and coded-tail tolerance stack](https://github.com/streydog-agent/modular-ups/issues/10) | Connector engineering | [#3](https://github.com/streydog-agent/modular-ups/issues/3), [#53](https://github.com/streydog-agent/modular-ups/issues/53) |
-| [#11 · Budget clamp, lead and travel-case tolerances for the complete compact kit](https://github.com/streydog-agent/modular-ups/issues/11) | Mechanical engineering | [#54](https://github.com/streydog-agent/modular-ups/issues/54), [#55](https://github.com/streydog-agent/modular-ups/issues/55), [#56](https://github.com/streydog-agent/modular-ups/issues/56) |
+| [#10 · Specify the chain dock, clock seam and coded-tail tolerance stack](https://github.com/streydog-agent/modular-ups/issues/10) | Connector engineering | [#3](https://github.com/streydog-agent/modular-ups/issues/3), [#53](https://github.com/streydog-agent/modular-ups/issues/53), [#64](https://github.com/streydog-agent/modular-ups/issues/64) |
+| [#11 · Budget clamp, lead and travel-case tolerances for the complete compact kit](https://github.com/streydog-agent/modular-ups/issues/11) | Mechanical engineering | [#54](https://github.com/streydog-agent/modular-ups/issues/54), [#55](https://github.com/streydog-agent/modular-ups/issues/55), [#56](https://github.com/streydog-agent/modular-ups/issues/56), [#62](https://github.com/streydog-agent/modular-ups/issues/62), [#63](https://github.com/streydog-agent/modular-ups/issues/63) |
 | [#12 · Model installed airflow, hot joints and fail-safe thermal protection](https://github.com/streydog-agent/modular-ups/issues/12) | Thermal engineering | [#45](https://github.com/streydog-agent/modular-ups/issues/45), [#47](https://github.com/streydog-agent/modular-ups/issues/47), [#49](https://github.com/streydog-agent/modular-ups/issues/49) |
 | [#56 · Fit both external shunts and complete the source loom in a FreeCAD study](https://github.com/streydog-agent/modular-ups/issues/56) | Mechanical and harness engineering | [#44](https://github.com/streydog-agent/modular-ups/issues/44), [#55](https://github.com/streydog-agent/modular-ups/issues/55) |
+| [#60 · Capture the complete central controller in a native KiCad schematic](https://github.com/streydog-agent/modular-ups/issues/60) | Controller electronics | [#59](https://github.com/streydog-agent/modular-ups/issues/59), [#9](https://github.com/streydog-agent/modular-ups/issues/9), [#13](https://github.com/streydog-agent/modular-ups/issues/13), [#14](https://github.com/streydog-agent/modular-ups/issues/14), [#16](https://github.com/streydog-agent/modular-ups/issues/16), [#17](https://github.com/streydog-agent/modular-ups/issues/17), [#53](https://github.com/streydog-agent/modular-ups/issues/53) |
+| [#62 · Model a manufacturable battery power module housing in parametric FreeCAD](https://github.com/streydog-agent/modular-ups/issues/62) | Mechanical design | [#10](https://github.com/streydog-agent/modular-ups/issues/10), [#12](https://github.com/streydog-agent/modular-ups/issues/12), [#54](https://github.com/streydog-agent/modular-ups/issues/54), [#55](https://github.com/streydog-agent/modular-ups/issues/55), [#56](https://github.com/streydog-agent/modular-ups/issues/56), [#64](https://github.com/streydog-agent/modular-ups/issues/64), [#65](https://github.com/streydog-agent/modular-ups/issues/65) |
+| [#63 · Model the central controller housing and removable inverter dock in FreeCAD](https://github.com/streydog-agent/modular-ups/issues/63) | Mechanical design | [#9](https://github.com/streydog-agent/modular-ups/issues/9), [#10](https://github.com/streydog-agent/modular-ups/issues/10), [#12](https://github.com/streydog-agent/modular-ups/issues/12), [#13](https://github.com/streydog-agent/modular-ups/issues/13), [#53](https://github.com/streydog-agent/modular-ups/issues/53), [#59](https://github.com/streydog-agent/modular-ups/issues/59), [#64](https://github.com/streydog-agent/modular-ups/issues/64), [#65](https://github.com/streydog-agent/modular-ups/issues/65) |
 
 ## [03 · Controls and fault verification](https://github.com/streydog-agent/modular-ups/milestone/3)
 
@@ -125,21 +157,33 @@ Verify pack supervision, cold startup, phase timing, dispatch, stability and shu
 | [#16 · Verify MachXO2 timing, clock distribution and missing-feedback shutdown](https://github.com/streydog-agent/modular-ups/issues/16) | Digital design | [#53](https://github.com/streydog-agent/modular-ups/issues/53) |
 | [#17 · Integrate cold enrollment, current dispatch and fail-closed CAN supervision](https://github.com/streydog-agent/modular-ups/issues/17) | Controls engineering | [#2](https://github.com/streydog-agent/modular-ups/issues/2), [#14](https://github.com/streydog-agent/modular-ups/issues/14), [#15](https://github.com/streydog-agent/modular-ups/issues/15), [#16](https://github.com/streydog-agent/modular-ups/issues/16), [#48](https://github.com/streydog-agent/modular-ups/issues/48), [#52](https://github.com/streydog-agent/modular-ups/issues/52), [#57](https://github.com/streydog-agent/modular-ups/issues/57) |
 | [#18 · Verify closed-loop stability and removal across mixed-source chains](https://github.com/streydog-agent/modular-ups/issues/18) | Controls and power electronics | [#6](https://github.com/streydog-agent/modular-ups/issues/6), [#7](https://github.com/streydog-agent/modular-ups/issues/7), [#9](https://github.com/streydog-agent/modular-ups/issues/9), [#13](https://github.com/streydog-agent/modular-ups/issues/13), [#16](https://github.com/streydog-agent/modular-ups/issues/16), [#17](https://github.com/streydog-agent/modular-ups/issues/17), [#50](https://github.com/streydog-agent/modular-ups/issues/50), [#51](https://github.com/streydog-agent/modular-ups/issues/51) |
-| [#19 · Review the two-board architecture, controls and safety case independently](https://github.com/streydog-agent/modular-ups/issues/19) | Design review chair | [#1](https://github.com/streydog-agent/modular-ups/issues/1), [#2](https://github.com/streydog-agent/modular-ups/issues/2), [#3](https://github.com/streydog-agent/modular-ups/issues/3), [#5](https://github.com/streydog-agent/modular-ups/issues/5), [#6](https://github.com/streydog-agent/modular-ups/issues/6), [#7](https://github.com/streydog-agent/modular-ups/issues/7), [#8](https://github.com/streydog-agent/modular-ups/issues/8), [#9](https://github.com/streydog-agent/modular-ups/issues/9), [#10](https://github.com/streydog-agent/modular-ups/issues/10), [#11](https://github.com/streydog-agent/modular-ups/issues/11), [#12](https://github.com/streydog-agent/modular-ups/issues/12), [#13](https://github.com/streydog-agent/modular-ups/issues/13), [#14](https://github.com/streydog-agent/modular-ups/issues/14), [#15](https://github.com/streydog-agent/modular-ups/issues/15), [#16](https://github.com/streydog-agent/modular-ups/issues/16), [#17](https://github.com/streydog-agent/modular-ups/issues/17), [#18](https://github.com/streydog-agent/modular-ups/issues/18), [#43](https://github.com/streydog-agent/modular-ups/issues/43) + independent review |
+| [#19 · Review the two-board architecture, controls and safety case independently](https://github.com/streydog-agent/modular-ups/issues/19) | Design review chair | [#1](https://github.com/streydog-agent/modular-ups/issues/1), [#2](https://github.com/streydog-agent/modular-ups/issues/2), [#3](https://github.com/streydog-agent/modular-ups/issues/3), [#5](https://github.com/streydog-agent/modular-ups/issues/5), [#6](https://github.com/streydog-agent/modular-ups/issues/6), [#7](https://github.com/streydog-agent/modular-ups/issues/7), [#8](https://github.com/streydog-agent/modular-ups/issues/8), [#9](https://github.com/streydog-agent/modular-ups/issues/9), [#10](https://github.com/streydog-agent/modular-ups/issues/10), [#11](https://github.com/streydog-agent/modular-ups/issues/11), [#12](https://github.com/streydog-agent/modular-ups/issues/12), [#13](https://github.com/streydog-agent/modular-ups/issues/13), [#14](https://github.com/streydog-agent/modular-ups/issues/14), [#15](https://github.com/streydog-agent/modular-ups/issues/15), [#16](https://github.com/streydog-agent/modular-ups/issues/16), [#17](https://github.com/streydog-agent/modular-ups/issues/17), [#18](https://github.com/streydog-agent/modular-ups/issues/18), [#43](https://github.com/streydog-agent/modular-ups/issues/43), [#59](https://github.com/streydog-agent/modular-ups/issues/59), [#60](https://github.com/streydog-agent/modular-ups/issues/60), [#62](https://github.com/streydog-agent/modular-ups/issues/62), [#63](https://github.com/streydog-agent/modular-ups/issues/63), [#64](https://github.com/streydog-agent/modular-ups/issues/64), [#65](https://github.com/streydog-agent/modular-ups/issues/65) + independent review |
 
-## [04 · PCB integration and prototype decision](https://github.com/streydog-agent/modular-ups/milestone/4)
+## [04 · PCB integration, build package and prototype decision](https://github.com/streydog-agent/modular-ups/milestone/4)
 
-Integrate Power, Control C, head, tail and harnesses in KiCad and FreeCAD. Check manufacturability, tolerance and the separately gated inert evidence before an independent prototype decision.
+Route Power, Control C and the central controller. Integrate both housings, cabling, cap, case and inverter. Deliver one checked purchasing, manufacturing, firmware, assembly and test package for independent lot review. No build permission is implied.
 
 | Deliverable | Lead | Required inputs |
 | --- | --- | --- |
 | [#20 · Approve the component library, stack and design rules for two-board integration](https://github.com/streydog-agent/modular-ups/issues/20) | PCB engineering | [#19](https://github.com/streydog-agent/modular-ups/issues/19), [#54](https://github.com/streydog-agent/modular-ups/issues/54) |
 | [#21 · Integrate the remaining Power board circuitry, high-current paths and exits](https://github.com/streydog-agent/modular-ups/issues/21) | PCB power layout | [#20](https://github.com/streydog-agent/modular-ups/issues/20) |
 | [#22 · Complete Control C metrology, safety, MCU and CAN integration](https://github.com/streydog-agent/modular-ups/issues/22) | PCB mixed-signal layout | [#20](https://github.com/streydog-agent/modular-ups/issues/20) |
-| [#23 · Integrate the controller, clock head, bank, tail and removable inverter interfaces](https://github.com/streydog-agent/modular-ups/issues/23) | PCB and harness engineering | [#20](https://github.com/streydog-agent/modular-ups/issues/20) |
-| [#24 · Integrate all active KiCad boards, wiring and both FreeCAD kit configurations](https://github.com/streydog-agent/modular-ups/issues/24) | Mechanical and PCB integration | [#21](https://github.com/streydog-agent/modular-ups/issues/21), [#22](https://github.com/streydog-agent/modular-ups/issues/22), [#23](https://github.com/streydog-agent/modular-ups/issues/23) |
-| [#25 · Decide whether to authorize a serialized prototype lot](https://github.com/streydog-agent/modular-ups/issues/25) | Manufacturing and safety review | [#24](https://github.com/streydog-agent/modular-ups/issues/24), [#58](https://github.com/streydog-agent/modular-ups/issues/58) + independent review |
-| [#58 · Record independently approved inert dock, clamp and case evidence](https://github.com/streydog-agent/modular-ups/issues/58) | Mechanical verification | [#3](https://github.com/streydog-agent/modular-ups/issues/3), [#10](https://github.com/streydog-agent/modular-ups/issues/10), [#11](https://github.com/streydog-agent/modular-ups/issues/11), [#24](https://github.com/streydog-agent/modular-ups/issues/24) + signed stage approval |
+| [#23 · Integrate the routed controller, bank, clock, tail and inverter interfaces](https://github.com/streydog-agent/modular-ups/issues/23) | PCB and harness engineering | [#20](https://github.com/streydog-agent/modular-ups/issues/20), [#61](https://github.com/streydog-agent/modular-ups/issues/61) |
+| [#24 · Integrate all active KiCad boards, wiring and both FreeCAD kit configurations](https://github.com/streydog-agent/modular-ups/issues/24) | Mechanical and PCB integration | [#21](https://github.com/streydog-agent/modular-ups/issues/21), [#22](https://github.com/streydog-agent/modular-ups/issues/22), [#23](https://github.com/streydog-agent/modular-ups/issues/23), [#61](https://github.com/streydog-agent/modular-ups/issues/61), [#62](https://github.com/streydog-agent/modular-ups/issues/62), [#63](https://github.com/streydog-agent/modular-ups/issues/63), [#64](https://github.com/streydog-agent/modular-ups/issues/64) |
+| [#25 · Decide whether to authorize a serialized prototype lot](https://github.com/streydog-agent/modular-ups/issues/25) | Manufacturing and safety review | [#24](https://github.com/streydog-agent/modular-ups/issues/24), [#58](https://github.com/streydog-agent/modular-ups/issues/58), [#74](https://github.com/streydog-agent/modular-ups/issues/74) + independent review |
+| [#58 · Record independently approved inert dock, clamp and case evidence](https://github.com/streydog-agent/modular-ups/issues/58) | Mechanical verification | [#3](https://github.com/streydog-agent/modular-ups/issues/3), [#10](https://github.com/streydog-agent/modular-ups/issues/10), [#11](https://github.com/streydog-agent/modular-ups/issues/11), [#24](https://github.com/streydog-agent/modular-ups/issues/24), [#66](https://github.com/streydog-agent/modular-ups/issues/66), [#67](https://github.com/streydog-agent/modular-ups/issues/67), [#68](https://github.com/streydog-agent/modular-ups/issues/68), [#75](https://github.com/streydog-agent/modular-ups/issues/75) + signed stage approval |
+| [#61 · Place and route the central controller PCB in KiCad](https://github.com/streydog-agent/modular-ups/issues/61) | Controller PCB layout | [#20](https://github.com/streydog-agent/modular-ups/issues/20), [#60](https://github.com/streydog-agent/modular-ups/issues/60), [#63](https://github.com/streydog-agent/modular-ups/issues/63) |
+| [#66 · Issue battery housing fabrication drawings and assembly instructions for review](https://github.com/streydog-agent/modular-ups/issues/66) | Source manufacturing | [#24](https://github.com/streydog-agent/modular-ups/issues/24), [#62](https://github.com/streydog-agent/modular-ups/issues/62), [#65](https://github.com/streydog-agent/modular-ups/issues/65) |
+| [#67 · Issue central housing fabrication drawings and assembly instructions for review](https://github.com/streydog-agent/modular-ups/issues/67) | Controller manufacturing | [#24](https://github.com/streydog-agent/modular-ups/issues/24), [#63](https://github.com/streydog-agent/modular-ups/issues/63), [#65](https://github.com/streydog-agent/modular-ups/issues/65) |
+| [#68 · Reconcile the mechanical BOM, fasteners, seals and tolerance stacks for the kit](https://github.com/streydog-agent/modular-ups/issues/68) | Mechanical integration | [#66](https://github.com/streydog-agent/modular-ups/issues/66), [#67](https://github.com/streydog-agent/modular-ups/issues/67), [#75](https://github.com/streydog-agent/modular-ups/issues/75), [#76](https://github.com/streydog-agent/modular-ups/issues/76) |
+| [#69 · Generate and independently check PCB fabrication and assembly files](https://github.com/streydog-agent/modular-ups/issues/69) | Electronics manufacturing | [#24](https://github.com/streydog-agent/modular-ups/issues/24) |
+| [#70 · Release drawings and build records for all cable, clamp, busbar and loom assemblies](https://github.com/streydog-agent/modular-ups/issues/70) | Harness engineering | [#24](https://github.com/streydog-agent/modular-ups/issues/24), [#44](https://github.com/streydog-agent/modular-ups/issues/44), [#56](https://github.com/streydog-agent/modular-ups/issues/56) |
+| [#71 · Produce a costed, orderable BOM and supplier packs for one complete compact kit](https://github.com/streydog-agent/modular-ups/issues/71) | Procurement engineering | [#68](https://github.com/streydog-agent/modular-ups/issues/68), [#69](https://github.com/streydog-agent/modular-ups/issues/69), [#70](https://github.com/streydog-agent/modular-ups/issues/70) |
+| [#72 · Deliver reproducible controller, source and phase firmware with programming and calibration records](https://github.com/streydog-agent/modular-ups/issues/72) | Embedded integration | [#17](https://github.com/streydog-agent/modular-ups/issues/17), [#22](https://github.com/streydog-agent/modular-ups/issues/22), [#23](https://github.com/streydog-agent/modular-ups/issues/23), [#61](https://github.com/streydog-agent/modular-ups/issues/61) |
+| [#73 · Write a complete illustrated assembly, commissioning and acceptance manual](https://github.com/streydog-agent/modular-ups/issues/73) | System assembly and test | [#3](https://github.com/streydog-agent/modular-ups/issues/3), [#71](https://github.com/streydog-agent/modular-ups/issues/71), [#72](https://github.com/streydog-agent/modular-ups/issues/72) |
+| [#74 · Assemble and audit one versioned order, build and test package for the compact kit](https://github.com/streydog-agent/modular-ups/issues/74) | Release engineering | [#43](https://github.com/streydog-agent/modular-ups/issues/43), [#68](https://github.com/streydog-agent/modular-ups/issues/68), [#69](https://github.com/streydog-agent/modular-ups/issues/69), [#70](https://github.com/streydog-agent/modular-ups/issues/70), [#71](https://github.com/streydog-agent/modular-ups/issues/71), [#72](https://github.com/streydog-agent/modular-ups/issues/72), [#73](https://github.com/streydog-agent/modular-ups/issues/73), [#75](https://github.com/streydog-agent/modular-ups/issues/75), [#76](https://github.com/streydog-agent/modular-ups/issues/76) |
+| [#75 · Complete the transport case, coded tail, protective covers and inverter dock fabrication set](https://github.com/streydog-agent/modular-ups/issues/75) | Mechanical manufacturing | [#24](https://github.com/streydog-agent/modular-ups/issues/24), [#64](https://github.com/streydog-agent/modular-ups/issues/64), [#65](https://github.com/streydog-agent/modular-ups/issues/65) |
+| [#76 · Specify custom magnetics, cooling assemblies and other parts that have no catalog substitute](https://github.com/streydog-agent/modular-ups/issues/76) | Component engineering | [#24](https://github.com/streydog-agent/modular-ups/issues/24), [#45](https://github.com/streydog-agent/modular-ups/issues/45), [#12](https://github.com/streydog-agent/modular-ups/issues/12) |
 
 ## [05 · Isolated prototype validation](https://github.com/streydog-agent/modular-ups/milestone/5)
 
@@ -155,7 +199,7 @@ Prove instrumentation, interlocks, power conversion and fault containment on one
 
 ## [06 · Chain and inverter qualification](https://github.com/streydog-agent/modular-ups/milestone/6)
 
-Verify mixed-source timing, loss shutdown, measured thermal limits and compact AC operation. Qualify the separate 1,500 W option only for an included expansion release.
+Qualify heterogeneous chains, removal, thermal limits and AC settings. Verify the complete compact kit against the build package. Require separate evidence for the 1,500 W expansion option.
 
 | Deliverable | Lead | Required inputs |
 | --- | --- | --- |
@@ -164,17 +208,18 @@ Verify mixed-source timing, loss shutdown, measured thermal limits and compact A
 | [#33 · Qualify compact inverter settings against measured source and AC limits](https://github.com/streydog-agent/modular-ups/issues/33) | AC validation | [#31](https://github.com/streydog-agent/modular-ups/issues/31), [#32](https://github.com/streydog-agent/modular-ups/issues/32) + signed stage approval |
 | [#34 · Qualify the separately transported 1,500 W module and expansion bank](https://github.com/streydog-agent/modular-ups/issues/34) | AC and bank validation | [#31](https://github.com/streydog-agent/modular-ups/issues/31), [#32](https://github.com/streydog-agent/modular-ups/issues/32) + signed stage approval |
 | [#35 · Establish measured thermal, endurance and derating limits by variant](https://github.com/streydog-agent/modular-ups/issues/35) | Thermal validation | [#33](https://github.com/streydog-agent/modular-ups/issues/33) + [#34](https://github.com/streydog-agent/modular-ups/issues/34) for expansion + signed stage approval |
+| [#77 · Verify an independent compact-kit build and publish the corrected as-built package](https://github.com/streydog-agent/modular-ups/issues/77) | System verification | [#30](https://github.com/streydog-agent/modular-ups/issues/30), [#31](https://github.com/streydog-agent/modular-ups/issues/31), [#32](https://github.com/streydog-agent/modular-ups/issues/32), [#33](https://github.com/streydog-agent/modular-ups/issues/33), [#35](https://github.com/streydog-agent/modular-ups/issues/35), [#74](https://github.com/streydog-agent/modular-ups/issues/74) + signed stage approval |
 
 ## [07 · Product validation and release](https://github.com/streydog-agent/modular-ups/milestone/7)
 
-Close packaging, service, environmental and compliance evidence. Validate manufacturing tests, independent signoff and the controlled release package.
+Resolve transport, compliance, service and pilot evidence. Release the exact revision of the reproducible order, assembly and test package only for independently approved configurations.
 
 | Deliverable | Lead | Required inputs |
 | --- | --- | --- |
 | [#36 · Qualify transport, ingress, mating wear and cold service](https://github.com/streydog-agent/modular-ups/issues/36) | Reliability engineering | [#30](https://github.com/streydog-agent/modular-ups/issues/30), [#31](https://github.com/streydog-agent/modular-ups/issues/31), [#32](https://github.com/streydog-agent/modular-ups/issues/32) + signed stage approval |
 | [#37 · Complete safety, EMC and market applicability review by configuration](https://github.com/streydog-agent/modular-ups/issues/37) | Compliance engineering | [#32](https://github.com/streydog-agent/modular-ups/issues/32), [#33](https://github.com/streydog-agent/modular-ups/issues/33), [#35](https://github.com/streydog-agent/modular-ups/issues/35), [#36](https://github.com/streydog-agent/modular-ups/issues/36) + [#34](https://github.com/streydog-agent/modular-ups/issues/34) for expansion + signed stage approval |
-| [#38 · Validate manufacturing controls, calibration and end-of-line coverage](https://github.com/streydog-agent/modular-ups/issues/38) | Manufacturing engineering | [#30](https://github.com/streydog-agent/modular-ups/issues/30), [#35](https://github.com/streydog-agent/modular-ups/issues/35), [#36](https://github.com/streydog-agent/modular-ups/issues/36) + signed stage approval |
-| [#39 · Record the configuration-specific release decision and service package](https://github.com/streydog-agent/modular-ups/issues/39) | Release review chair | [#35](https://github.com/streydog-agent/modular-ups/issues/35), [#36](https://github.com/streydog-agent/modular-ups/issues/36), [#37](https://github.com/streydog-agent/modular-ups/issues/37), [#38](https://github.com/streydog-agent/modular-ups/issues/38) + [#34](https://github.com/streydog-agent/modular-ups/issues/34) for expansion + independent review |
+| [#38 · Validate manufacturing controls, calibration and end-of-line coverage](https://github.com/streydog-agent/modular-ups/issues/38) | Manufacturing engineering | [#30](https://github.com/streydog-agent/modular-ups/issues/30), [#35](https://github.com/streydog-agent/modular-ups/issues/35), [#36](https://github.com/streydog-agent/modular-ups/issues/36), [#77](https://github.com/streydog-agent/modular-ups/issues/77) + signed stage approval |
+| [#39 · Record the configuration-specific release decision and service package](https://github.com/streydog-agent/modular-ups/issues/39) | Release review chair | [#35](https://github.com/streydog-agent/modular-ups/issues/35), [#36](https://github.com/streydog-agent/modular-ups/issues/36), [#37](https://github.com/streydog-agent/modular-ups/issues/37), [#38](https://github.com/streydog-agent/modular-ups/issues/38), [#77](https://github.com/streydog-agent/modular-ups/issues/77) + [#34](https://github.com/streydog-agent/modular-ups/issues/34) for expansion + independent review |
 
 ## [08 · Deferred options and derivatives](https://github.com/streydog-agent/modular-ups/milestone/8)
 

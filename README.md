@@ -74,6 +74,8 @@ For the implemented controller, use the [Power schematic](consolidation/power/Po
 
 ## Next work
 
+The [compact build package](BUILD_PACKAGE.md) tracks the complete controller, both housings, supplier files, order sheets, programming, assembly and test records. Review the [deliverables checklist](verification/kit-deliverables.csv) before using any export. [#74](https://github.com/streydog-agent/modular-ups/issues/74) collects the candidate files. [#77](https://github.com/streydog-agent/modular-ups/issues/77) reconciles them with a tested kit. The current designs remain on hold.
+
 Start with the [unassigned offline issues](https://github.com/streydog-agent/modular-ups/issues?q=is%3Aissue%20is%3Aopen%20label%3Aagent-ready%20no%3Aassignee) and [assignment guide](ROADMAP.md#assign-parallel-work). The [roadmap](ROADMAP.md) identifies the inputs, board owners and independent review stages. The [evidence index](TRACEABILITY.md) connects release findings to design work and later physical verification. The current [release hold](consolidation/Release.md) applies to every variant.
 
 ## Review and reproduce
