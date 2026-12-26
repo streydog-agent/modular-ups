@@ -1,0 +1,50 @@
+# DP2 · Direct-mount power stage
+
+**Engineering HOLD.** No procurement, fabrication, assembly, battery connection, clock admission or powered testing. Keep JP602, R535, R546, R8405 and R8408 open. KiCad DNP flags alone do not remove paste apertures.
+
+Open each project with KiCad 9 and its stock libraries installed. Keep the local libraries, STEP shapes and [symbol](Symbols-COPYRIGHT) and [footprint](Footprints-COPYRIGHT) notices beside the projects. The unchanged DP1 Control card and the new Power card form one source. The [mounting drawing](drawings/Power-Mounting.pdf) shows the rear components in **front projection**.
+
+| Project | Native schematic plot | All six copper layers | Footprints |
+|---|---|---|---:|
+| [Power DP2](Power/Power.kicad_pro) | [Power](drawings/Power-Schematic.pdf) | [Power](drawings/Power-Copper.pdf) | 166 |
+| [Control DP1](Control/Control.kicad_pro) | [Control](drawings/Control-Schematic.pdf) | [Control](drawings/Control-Copper.pdf) | 374 |
+
+## What moved
+
+The original 68 × 56 mm Power card now has two 17 × 29 mm forward extensions. The inside corners have 0.8 mm radii. The bounding rectangle is **68 × 85 mm**. Nominal laminate area rises from 3,808 to 4,794.27 mm², about 25.9%. Use the unshifted board datum, with u from 0 to 68 and v from −29 to 56. The notch shoulder is at v = 0. Station coordinates are X = 77 − u and Y = 107 + v. Z is 90.5 at F.Cu and 88.9 at B.Cu. The Control coordinates in the tables subtract (100, 50) from native CAD positions.
+
+The independent OVP A and B circuits now occupy the right and left extensions in front projection. Their hand connections move with them. The 13 Control signal lands stay in place. J589 moves to (20, 13.75). The bridge row moves 5 mm toward the front of the station to clear the switch-side slots and thermal contacts. D503 and D504 use bonded tabs, with both obsolete board bores removed. The upright C502 on B.Cu uses straight type A leads. It retains the 820 µF, 80 V KEMET APL90A821LH080 and the R580 damping path.
+
+Panel 13 of the Power schematic places both 10 µH Coilcraft AGP2923-103KL windings on the board. J551, J590, J591 and J592, their solder lands and the four phase links are gone. The [one-source reference BOM](Parts.csv) includes the mechanical and hand connections. [Delta](Delta.csv) compares against the frozen [DP1 index](DP1-Index.csv). Every retained reference keeps its electrical pin map, value and DNP state. [Pins](Pins.csv) lists each physical numbered pad, including repeated MOSFET contacts. [Phase paths](PhasePaths.csv) groups the connections from the native netlists.
+
+| Phase | Force path from Power J589 | High / low switch | U501 outputs | U501 CSA / CSB |
+|---|---|---|---|---|
+| 1 | R591.1 → R591.4 → L501.1 → L501.2 → SW1 | Q503 / Q502 | 22 / 20 | 36 / 35 |
+| 2 | R592.1 → R592.4 → L502.1 → L502.2 → SW2 | Q603 / Q602 | 15 / 17 | 1 / 2 |
+
+Control R501 remains ahead of J562. Its independent U8210 trip path uses force taps. J579/J580 are diagnostic only. Each local shunt sends pin 3 through a protected pair to CSA and pin 2 to CSB. SYNCIN enters U501.40 from J575, OPT stays high for 180° and the nominal 90° return leaves pin 41 via J581. Both enables use J573. The 9.53 kΩ R611 series divider remains ahead of ISETA. Confirm lock, veto timing, phase loss and signed current sharing independently. SYNCOUT cannot prove both legs are active.
+
+## Mechanical and process checks
+
+[Mounts](Mounts.csv) combines native pad, mask and filled-zone readback with separate Excellon drill and route checks. [Coilcraft 932-2](https://www.mouser.com/datasheet/2/597/agp2923-253102.pdf), revised 2024-09-30, gives the component-side pattern. The two local rear footprints are rotated +90°. Pin numbers are project assignments. Confirm lead polarity, handedness and controlled tolerances with physical samples.
+
+* Each power blade uses a 1.54 × 4.83 mm **finished plated slot** and 2.74 × 6.03 mm mask-exposed land on each face. The 0.60 mm nominal annulus surrounds a round-ended route with 3.29 mm cutter travel. This is a proposed interpretation of the supplier's rectangular opening. A centered 0.76 × 3.81 blade clears the rounded ends by 0.310 mm at the corners. Qualify the corner shape, plating and insertion tolerance before accepting it. The nearest slot mask edge is 2.98 mm from the outline.
+* The four Ø1.22 supports per coil have independent Ø2.24 **unplated holes**, no net and 0.45 mm local copper clearance. The centered radial gap is 0.51 mm. Nearest filled copper lies 0.4505 mm from the bore edge. Keep the supports isolated and free of solder. Validate retention, dielectric barriers and shock loading on the structure. The two nominal 37 g bodies require load support independently of their leads.
+* The STEP envelopes model a 0.15 mm seat allowance. With 3.30 ±0.50 lead projection and nominal 1.60 laminate, projection above the front board plane is 1.55 nominal and 1.05 minimum before copper, mask and assembly tolerances. C502 has a 4 mm stand-off, 10 mm pitch and two Ø1.40 plated bores, with a 0.20 radial allowance on nominal Ø1.00 leads. Check actual pitch, strain, polarity, vent, joint access and height. Qualify fillets and barrel fill on representative thermal-mass coupons, including the direct zone connections. These drawings and local models are engineering envelopes.
+* [Via review](PowerVias.csv) measures nominal bore-to-nearest-mask-land distance over both faces. Ordinary minimum is 0.195 mm. Require filled, planarized and copper-capped U501 exposed-pad vias (16 × Ø0.30). The low-side heat paths require **copper-filled**, capped and planarized Q502/Q602 drain vias (12 × Ø0.35 each), masked at the rear. The 20 LEG_H vias under the upper thermal contacts need void-free filling, capping, flush finish and intact mask. Via type, mask, thermal interfaces, adhesion and post-process flatness require supplier sign-off. Verify both annulus and registration, especially at the smallest 0.52/0.30 signal vias. These process requirements cannot be inferred from standard through-via drill output alone.
+
+## Copper and electrical review
+
+Power uses nominal 70 µm copper on six layers. In1 is PGND. In2 carries local phase feeds and switch areas. In3 carries the aggregate feed and common LEG_H under the upper switches. In4 carries AGND, auxiliary rails and reservoir copper. Each shunt force output has six Ø0.38 vias. J589 transfers through seven Ø0.38 vias to the inner distribution and eight Ø0.34 vias to the front distribution. The BRKG escape runs beside BRKS on In2 to leave In3 continuous below the input fanout. [Copper](Copper.csv) gives track summaries and sums of filled zone areas. Overlapping same-net areas can count more than once. Use the [thermal and resistance review](../thermal/) for current distribution and [station model](../mechanical/) for installation.
+
+The gate paths remain asymmetric. HO1/LO1 have one via each, HO2/LO2 have two. Check switching edge rates, source bounce, dead time, Kelvin error, compensation pickup, the relocated R529 bond and both OVP pickup paths. Require review of the adjacent switch pours, field coupling into the controller, R580 continuity and fault absorption. D502 and D602 remain placeholder clamp lands. D503 still separates both high drains from HV_LOCAL, with no intentional LEG_H capacitor. A routing pass establishes connectivity only. It does not release electrical spacing, EMI, thermal ratings, safe operating limits or performance.
+
+## Replay
+
+Run from this directory on Linux with KiCad CLI and matching pcbnew 9.0.2, Python assertions enabled. The verifier reads projects in disposable directories. It runs ERC and DRC with parity, compares every numbered pad to XML nets and checks the retained pin contracts, grid geometry, mask, slot routes and support drills. It refills zone copies and repeats DRC. Power enables all five previously ignored rule categories and uses local symbol filters for the exact pad families. Control is checked again on a copy with its five inherited ignores enabled as warnings. Neither project uses item-specific DRC exclusions. [Native](Native.csv) gives the results.
+
+```sh
+/usr/bin/python3 -B verify.py
+```
+
+Use `--write` only to regenerate the tables. `python3 -B drawings.py` and `python3 -B mounting.py` replay the PDF plots using PyMuPDF. Power copper plotting translates a disposable copy so all negative-v geometry is printable. The native board retains the datum. [models.py](models.py) recreates the two new STEP envelopes with Debian FreeCAD 1.0. Regeneration changes STEP metadata and requires a fresh assembly extraction. Retain the original exports when replaying the supplied checks.
