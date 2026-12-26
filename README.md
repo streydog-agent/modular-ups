@@ -2,21 +2,22 @@
 
 The three-station design uses **23 packaged DC-DC modules, down from 29**. Each station keeps its Power and Control boards, gains a powered isolated tee driver and uses a local buck-boost for the fan and coils. The head keeps all eleven supplies. [Count and exclusions](electronics/interfaces/Auxiliary.md#what-changes-in-the-count)
 
-**Engineering HOLD · 0 units, 0 J.** Keep JP602, R535, R546, R8405 and R8408 open. No purchasing, fabrication, assembly, programming, battery connection or power. [Requirements and release status](docs/requirements.md)
+**Engineering HOLD · 0 units, 0 J.** Keep all inhibits open, including JP602, R535, R546, R8405, R8408, R90198 and R90346. No purchasing, fabrication, assembly, programming, battery connection or power. [Requirements and release status](docs/requirements.md)
 
 ## Trace the power domains
 
 [![Power domains in the three-station kit. The first view follows the 48 V bus, startup and service feeds. The second traces the retained supplies and their separate returns.](docs/PowerDomains.svg)](docs/PowerDomains.svg)
 
-[Open the vector diagram](docs/PowerDomains.svg) · [Electrical handoff](electronics/interfaces/Auxiliary.md) · [Safety and modularity review](docs/design.md#auxiliary-power) · [Power and fault calculations](verification/domains/README.md)
+[Open the vector diagram](docs/PowerDomains.svg) · [Electrical handoff](electronics/interfaces/Auxiliary.md) · [Safety and modularity review](docs/design.md#auxiliary-power) · [Power calculations](verification/domains/README.md) · [Independent fault review](verification/domains/Review.md)
 
 | Inspect | KiCad 9 project | Sheet |
 | --- | --- | --- |
 | Head meter and brake | [HeadBias](electronics/interfaces/HeadBias/HeadBias.kicad_pro) | [BusBias](electronics/drawings/BusBias-Schematic.pdf) |
 | Station tee and input cutoff | [Disconnect](electronics/interfaces/Disconnect/Disconnect.kicad_pro) | [Auxiliary](electronics/drawings/Auxiliary-Schematic.pdf) |
 | Battery-fed fan and coils | [Cooling](electronics/interfaces/Cooling/Cooling.kicad_pro) | [FanBias](electronics/drawings/FanBias-Schematic.pdf) |
+| K90015 contact and fault latch | [Cooling](electronics/interfaces/Cooling/Cooling.kicad_pro) | [Cutoff](electronics/drawings/Cutoff-Schematic.pdf) |
 
-Open [Auxiliary.FCStd](mechanical/Auxiliary.FCStd) in FreeCAD 1.0 for the [package gauges](mechanical/views/Auxiliary.png). The new circuits have no routed host. Startup, independent fault interruption and cooling remain unresolved.
+Open [Auxiliary.FCStd](mechanical/Auxiliary.FCStd) in FreeCAD 1.0 for the [package gauges](mechanical/views/Auxiliary.png). The [installed clearance checks](mechanical/Auxiliary.md) cover selected components. The new circuits have no routed host. Startup, independent fault interruption and cooling remain unresolved.
 
 ## Inspect the fuse bay
 

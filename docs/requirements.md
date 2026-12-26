@@ -19,7 +19,7 @@ See the original [protection tests](specification.md#30-release-tests-for-the-co
 
 ## Auxiliary power
 
-The [power diagram](PowerDomains.svg) shows the intended connections. No physical work or energization is authorized. Keep all [electrical omissions](../electronics/interfaces/Auxiliary.md) in force. The service input at J2501 requires its own independent authorization. There is no qualified battery starter.
+The [power diagram](PowerDomains.svg) shows the intended connections. No physical work or energization is authorized. Keep all [electrical omissions](../electronics/interfaces/Auxiliary.md) in force, including R90198 on the tee and R90346 on the fan cutoff. The service input at J2501 requires its own independent authorization. There is no qualified battery starter.
 
 * **Isolation.** Verify each barrier with all harnesses, sensors, shields, test connections and metalwork present. Keep AUX_R separate from PGND and BUS_RET. Require independent proof of both poles. Loss of the shared auxiliary feed, a missing return or an invalid power-good signal must remove permission and latch the system off.
 * **Power loss.** Verify cold startup, transfer, reverse blocking, branch protection and inrush for three installed taps, including one vacant battery position. Prove shutdown, monitoring and discharge through the measured interruption time at worst voltage, temperature, source impedance and aged capacitance. The [20 ms comparison](../verification/domains/Stores.csv) is illustrative.

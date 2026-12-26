@@ -11,9 +11,10 @@ git worktree add --detach ../ups-aux design/aux-power
 cd ../ups-aux
 git diff --stat f4137c8 HEAD
 python3 -B verification/domains/check.py --check
+python3 -B verification/domains/challenges.py
 ~~~
 
-1. Follow the [power diagram](PowerDomains.svg) through [the three new KiCad sheets](../electronics/interfaces/Auxiliary.md). For each proposed change check the positive rail **and** its return against [Signals](../electronics/interfaces/Signals.csv) and [Pins](../electronics/interfaces/Pins.csv).
+1. Follow the [power diagram](PowerDomains.svg) through [the four new KiCad sheets](../electronics/interfaces/Auxiliary.md). For each proposed change check the positive rail **and** its return against [Signals](../electronics/interfaces/Signals.csv) and [Pins](../electronics/interfaces/Pins.csv).
 2. Open [Auxiliary](../mechanical/Auxiliary.FCStd), [Source](../mechanical/Source.FCStd) and [Deployed](../mechanical/Deployed.FCStd) in FreeCAD 1.0. Compare the package gauges with the [physical allowances](../electronics/interfaces/Envelopes.csv). They account for the same parts.
 3. Compare [hold times](../verification/domains/Stores.csv) and [fault sensitivities](../verification/domains/README.md) with the [release criteria](requirements.md#auxiliary-power). Keep the inhibits open. The [offline checks](#offline-checks) include verification of the unchanged phase schedule.
 
@@ -74,7 +75,7 @@ Run `make verify` for the full suite or choose one area below. Leave Python asse
 
 | Command | Scope and tools |
 | --- | --- |
-| `make electronics` | [Six routed boards and 20 interface projects, including the three-sheet Disconnect project](../electronics/README.md) with KiCad CLI 9.0.2, matching pcbnew and stock libraries |
+| `make electronics` | [Six routed boards and 20 interface projects, including the three-sheet Disconnect and Cooling projects](../electronics/README.md) with KiCad CLI 9.0.2, matching pcbnew and stock libraries |
 | `make mechanical` | [Assembly and service pose checks](../mechanical/README.md) with FreeCAD 1.0 and its Python Part module |
 | `make firmware` | [Inhibited controls](../firmware/README.md) with KiCad 9.0.2, pcbnew, GCC, UBSan, ARM GNU, Icarus Verilog 12, Yosys 0.52 with ABC and Unicorn 2.1.4 |
 | `make engineering` | [Engineering evidence](../verification/) with Python 3.11+, NumPy, SciPy and native CAD tools |
