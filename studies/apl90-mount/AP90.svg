@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="856" viewBox="0 0 1280 856">
+<title>AP90 R1 geometry study • all dimensions in millimetres</title>
+<defs><style>
+text{font-family:DejaVu Sans,sans-serif;fill:#183548;font-size:17px}
+.title{font-size:29px;font-weight:700;fill:white}.sub{font-weight:700;font-size:19px}
+.mid{text-anchor:middle}.small{font-size:15px}.warn{fill:#a23e16;font-weight:bold}
+.dim{fill:none;stroke:#466375;stroke-width:1.4}.dash{stroke-dasharray:5 5}
+.case{fill:#d9efed;stroke:#216c69;stroke-width:2}.seat{fill:#cddee6;stroke:#334f61;stroke-width:1.5}
+.wire{fill:none;stroke:#b56416;stroke-width:12;stroke-linejoin:round}.haz{fill:#fff0db;stroke:#c4581b;stroke-width:1.5}
+</style></defs>
+<rect width="1280" height="856" fill="#fff"/>
+<rect width="1280" height="80" fill="#183548"/>
+<text x="36" y="51" class="title">C502  /  APL90A821LH080   •   AP90 R1</text>
+<text x="1244" y="48" text-anchor="end" style="fill:#fff;font-size:19px">mm   /   HOLD   /   supplier approval pending</text>
+<text x="38" y="122" class="sub">A   Installed plan  •  station X right, Y down</text>
+<path class="dim" d="M100 190V148 M752 190V148 M100 158H752 M94 164l12 -12 M746 164l12 -12"/>
+<text x="426" y="151" class="mid">54.30 max</text>
+<rect class="case" x="100" y="195" width="652" height="294"/>
+<rect class="seat" x="69" y="282" width="31" height="120"/>
+<rect class="haz" x="45" y="270" width="24" height="144"/>
+<path d="M38 253V430" stroke="#183548" stroke-width="6"/>
+<rect x="230" y="183" width="48" height="318" class="seat"/><rect x="626" y="183" width="48" height="318" class="seat"/>
+<path class="dim dash" d="M254 174V515 M650 174V515 M715 342H930"/>
+<path class="wire" d="M752 282h90 M752 402h90"/>
+<circle cx="842" cy="282" r="15" class="seat"/><circle cx="842" cy="402" r="15" class="seat"/>
+<path class="dim" d="M752 236V169 M842 251V169 M752 182H842 M746 188l12 -12 M836 188l12 -12 M868 282h48 M868 402h48 M906 282V402 M900 288l12 -12 M900 408l12 -12"/>
+<text x="797" y="173" class="mid">7.50</text>
+<text class="small" x="776" y="267">2  PGND</text>
+<text class="small warn" x="758" y="444">1  CAP_P  +</text>
+<text x="928" y="344" class="small">10 ±0.08</text>
+<text x="928" y="368" class="small">trial bin</text>
+<text x="450" y="310" class="mid sub">820 µF   /   80 V</text>
+<text x="450" y="346" class="mid">24.5 wide  ×  8.5 high max</text>
+<text x="450" y="388" class="mid">Jacket 0.25  •  collars 4 × 0.75</text>
+<text x="450" y="416" class="mid">Seats 4 × 13  •  select height</text>
+<text x="254" y="535" class="mid">X 24</text><text x="650" y="535" class="mid">X 57</text>
+<path d="M55 414v42h103" class="dim"/><text x="110" y="447" class="small warn">vent</text>
+<text x="40" y="535" class="small">Wall gap 2.60</text>
+<path class="dim" d="M1020 106V510"/>
+<text x="1040" y="145" class="sub">Hole pair</text>
+<text x="1040" y="187">X 73.00</text>
+<text x="1040" y="220">Y 142.5 return</text>
+<text x="1040" y="253">Y 152.5 positive</text>
+<text x="1040" y="299">Ø1.40 ±0.05</text>
+<text x="1040" y="325">finished PTH</text>
+<text x="1040" y="368">Pad span 2.80</text>
+<text x="1040" y="401">Wire Ø1 nominal</text>
+<text x="1040" y="429">Ø1.05 max trial</text>
+<text x="1040" y="475" class="warn">No tab screws</text>
+<path d="M36 554H1244" class="dim"/>
+<text class="sub" x="38" y="591">B   Lead section  •  local X right, Z up</text>
+<rect x="65" y="672" width="82" height="153" class="case"/>
+<rect class="seat" x="150" y="697" width="44" height="115"/>
+<rect x="201" y="707" width="30" height="91" class="seat"/>
+<rect x="245" y="600" width="97" height="29" class="seat"/>
+<path d="M147 753H255 A27 27 0 0 0 282 726V584" stroke="#af621b" stroke-width="18" fill="none"/>
+<circle cx="255" cy="726" r="18" class="seat"/>
+<path class="dim" d="M147 665V640 M147 650H255 M255 650V703 M146 753H48 M287 753H402 M287 584H402 M396 584V753 M390 590l12 -12 M390 759l12 -12"/>
+<text x="201" y="639" class="mid small">6.00</text>
+<text x="368" y="665" class="mid small">9.40</text>
+<text x="368" y="704" class="mid small">R1.50</text>
+<text x="368" y="728" class="mid small">axis</text>
+<text x="483" y="630" class="sub">Seal relief and forming datums  •  local X right, Z up</text>
+<text x="483" y="666">Face X0 at station X65.5  •  lead Z0 at station Z82</text>
+<text x="483" y="701">Stop Ø6 clear to X2.65  •  grooved jaw X2.95 to 4.55  •  split at Z0</text>
+<text x="483" y="736">Withdraw Ø2 mandrel along Y  •  check at Z6.9 to 8.5 through Ø1.35</text>
+<text x="483" y="771">Tool model also shows R2.60 trial  •  no preform or springback approval</text>
+<text x="483" y="814" class="warn">Never force a lead into alignment or restrain the case through the seals.</text>
+</svg>

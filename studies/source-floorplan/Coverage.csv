@@ -1,0 +1,18 @@
+module,board_carried,off_card_I1_or_shell,unresolved,energy_path,isolation_or_access,release
+M02P,J7501-J7508 and U701 SPI1,JawP,Acquisition parts lack a physical host,clamp dissipation and secondary supply,Independent jaw barrier and open-wire challenge,HOLD
+M02N,J7511-J7518 and U701 SPI2,JawN,Acquisition parts lack a physical host,clamp dissipation and secondary supply,Isolate from jaw P and controller,HOLD
+M03,J7521-J7528 and U701 ADC,Raw,Buffered analog wiring and protection,high impedance divider leakage and fault heating,Prevent raw post or jaw potential on MCU,HOLD
+M04,J560-J563 and Q561/Q562,Front and Disconnect,Main and precharge contact bodies plus Q_ISO drivers,high current Control copper to L501,Independent gate return J564/J565,HOLD
+M05,R501 and U501 boost plus C502,SH-LF-02 R502 and L501,2 W single R501 and switching loop,roof S26 and separate tab clamps,300 mV Kelvin stress and sealed lead bend,HOLD
+M06,U604/U605 and U611 plus U612/U617,Station and Disconnect,Proof electronics and expiry budget,retained bias and local hard veto,JP602 open and no autonomous reset,HOLD
+M07,U701 through U704 and U707 plus U711/U712 and U714,Tee for isolated Ret and CAN,EMI and power-off qualification,AP63200 conversion in 5 mm floor gap,CAN secondary and SWD voltage sense only,HOLD
+M08,U8103 and U8200,Tee and Disconnect and SourceZero,Retained supply pack exceeds allocated volume,12 V retained plus independent guards,Positive and negative proof through service,HOLD
+M11,U501 and R571/R572 plus clamps,13-wire direct link,Open-wire stress and inductance,TO-220 and direct bypass,Sole R529 AGND to PGND bond,HOLD
+M12 and M13,U505 and U531 plus U507 and U632,Station and Front,Trip thresholds and independent proof boards absent,Post and branch shunt loss,DNP R535 R546 R8405 R8408,HOLD
+M14,None,Cooling,Airflow and fan drive host,U90145 and B1401 dissipation,Independent airflow proof,HOLD
+M18,J1801/J1802 and U1801/U1802,ClockHead and Tail,Secure cold enrollment clock budget,100 MHz local oscillator,Isolated broadcast and return continuity,HOLD
+K501,None,Disconnect K501 shell allocation,DC opening evidence and actuator,28 x 40 x 32 gross body and contact region,Proof of opening and backfeed prevention,HOLD
+L501,J551 and J562,housing magnetic and shoe S27,Core gap wound part thermal leads and strain,58 x 31 x 58 envelope,2.75 mm nominal to S24 collar,HOLD
+Local OVP,U7801-U7804 U7811-U7814 U7821 Q7801 R580,Tee RD7801/RD7802 plus Disconnect and SourceZero,Pickup conflict and independent 2 us transfer,1.5 ohm external brake path with pulse insulation,Discharge and proof downstream of R580,HOLD
+Post shunt,TP8401 TP8402,R8400 in SH-LF-02,Wire strain and calibration,RAW_IN to BAT_RAW downstream loads,No BAT_RAW at U8103 pin 1,HOLD
+Branch shunt,TP1202 TP1203,R502 in SH-LF-02,Wire strain and calibration,Independent 2 milliohm strip,OUT_KN OUT_KP timing and polarity,HOLD
