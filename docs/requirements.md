@@ -17,6 +17,16 @@ The original 56-section specification records the broader concept. Its proposed 
 
 See the original [protection tests](specification.md#30-release-tests-for-the-core-protections), [open findings](specification.md#43-review-closure-and-added-tests), [broken conductors](specification.md#51-broken-conductors-and-fault-containment) and [dock qualification](specification.md#55-dock-and-enclosure-qualification). Reconcile those requirements against the [current design evidence](design.md) before proposing a decision.
 
+## Auxiliary power
+
+The [power diagram](PowerDomains.svg) shows the intended connections. No physical work or energization is authorized. Keep all [electrical omissions](../electronics/interfaces/Auxiliary.md) in force. The service input at J2501 requires its own independent authorization. There is no qualified battery starter.
+
+* **Isolation.** Verify each barrier with all harnesses, sensors, shields, test connections and metalwork present. Keep AUX_R separate from PGND and BUS_RET. Require independent proof of both poles. Loss of the shared auxiliary feed, a missing return or an invalid power-good signal must remove permission and latch the system off.
+* **Power loss.** Verify cold startup, transfer, reverse blocking, branch protection and inrush for three installed taps, including one vacant battery position. Prove shutdown, monitoring and discharge through the measured interruption time at worst voltage, temperature, source impedance and aged capacitance. The [20 ms comparison](../verification/domains/Stores.csv) is illustrative.
+* **Faults.** Require separate proof of both overvoltage paths, input and tee gate turn-off, fan stall response and hard isolation after a shorted regulator. A failed fan must never consume retained control power or defeat a stop. Check every isolated store for residual energy and rebound before access.
+
+See the [review findings](design.md#auxiliary-power) and [remaining electrical tests](../verification/domains/README.md). The original Rev D targets remain reference values.
+
 ## Fuse service
 
 **No service release.** Both [panel holders](../electronics/interfaces/README.md#station-fuses) are accessible through a hinged cover with a captive screw. There is no mechanical interlock on this cover. Battery and dock locks remain in force. Neither a dark display, a REMOVE indication, an open contactor nor a blown fuse establishes safe access.

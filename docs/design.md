@@ -1,8 +1,27 @@
-# DP2 · Front-panel fuse bay
+# DP2 · Power distribution and station design
 
-[Hardware](../README.md) · [Release status](requirements.md) · [Offline checks](workflow.md#offline-checks) · [Fuse schematic](../electronics/drawings/Fuse-Schematic.pdf)
+[Hardware](../README.md) · [Release status](requirements.md) · [Offline checks](workflow.md#offline-checks) · [Power diagram](PowerDomains.svg) · [Fuse schematic](../electronics/drawings/Fuse-Schematic.pdf)
 
-**Engineering HOLD · 0 units, 0 J.** Each station gains two removable fuses on its positive branch. The through conductors, Power and Control boards and firmware are unchanged. Existing lock functions remain in force. The cover has no interlock. [Cold service](requirements.md#fuse-service) needs independent proof that both sides of each fuse are dead.
+**Engineering HOLD · 0 units, 0 J.** No signed release applies to this branch. The [safety requirements](requirements.md#auxiliary-power) and hardware lockouts still apply.
+
+## Auxiliary power
+
+The [power diagram](PowerDomains.svg) follows the paired conductors from the three station tees to the head and back to each tap. The [KiCad changes](../electronics/interfaces/Auxiliary.md) reduce the packaged SCW-family and UWS converters from six to four per station. With eleven at the head, that gives 23 instead of 29. The 20 × 3 W SCWN and 3 × 54 W UWS ratings sum to 222 W of nameplate capacity. Rail limits are local. The sum gives neither actual demand nor available system output.
+
+| Boundary | Decision and remaining risk |
+| --- | --- |
+| One head | Keep U90007 on the meter and U90010 on the brake. A [shared supply](../verification/domains/RejectedMeter.csv) would require 1.991 W at the meter current limit against a 1.8 W hot allowance. They share HOLD12 upstream and BUS_RET downstream. Preserve both cut, run and loop channels. |
+| One station | Keep U8107 on TAP12 and U90130 on its own floating input-cut secondary. Independent OVA12 and OVB12 stores feed U90088 and U90091. Their outputs share PGND. A common AUX12 failure can reach all three taps. |
+| Tee gates | U90138 transfers drive energy and command across one barrier. Reference the gates to TAPSS at Q90009 and Q90010. Retain R90198 open, the independent input cutoff, K501, K90011 and the two fuses. Verify loss of RET10 and the actual time to interrupt fault current. |
+| Fan and coils | U90145 draws through R8400, F1401, K90015 and D90011. U90170 guards the output. A shorted regulator can exceed the fan limit [before cutoff](../verification/domains/Overshoot.csv). Verify independent isolation, airflow and latch behavior. Never feed this load from RET10. |
+
+A vacant battery position leaves the tap and through conductors in place. The retained load still includes the head and all three stations. The two vacant phase slots remain empty. No board, clock assignment or external interface changes. The [FreeCAD gauges](../mechanical/Auxiliary.FCStd) test selected placements only. The [fan wire trial](../mechanical/reports/AuxTrials.csv) intersects the existing roof. The [feedthrough study](../mechanical/reports/AuxRuns.csv) tests a proposed change on a copy. The off-board circuits still require physical realization, insulation, heat removal and cable routing.
+
+**Power margin remains open.** At 10.8 V the [retained trunk trial](../verification/domains/Chain.csv) needs 52.66 W. At 80% conversion that draws 65.8 W before wiring, above the original 60 W screen. [Output resistor losses](../verification/domains/Bleeds.csv) fall from 7.685 to 4.216 W at nominal voltage. This excludes conversion loss, tee drive and the local fan branch. At 80% capacitance and 10.6 V after a step, the [time to 10 V](../verification/domains/Stores.csv) is 9.97 ms for HOLD12, 6.20 ms for TAP12 and 14.01 ms for each OVP store. None covers the illustrative 20 ms. Startup, selective clearing, undervoltage shutdown and safe discharge remain unproved.
+
+## Front-panel fuse bay
+
+Each station has two removable fuses on its positive branch. The cover has no interlock. [Cold service](requirements.md#fuse-service) needs independent proof that both sides of each fuse are dead.
 
 ## Follow one station
 
@@ -46,7 +65,7 @@ All 13 inter-board signal lands stay in place. J675–J575 carries SYNCIN and J5
 
 ## Where the fit can fail
 
-The [source audit](../mechanical/reports/SourceAudit.csv) checks 826 objects. The [packed](../mechanical/reports/PackedAudit.csv) and [deployed](../mechanical/reports/DeployedAudit.csv) kits each contain 3,579. No modeled pair overlaps by more than 0.00001 mm³ at nominal dimensions. At 314 × 282 × 224 mm the packed case is **19.835 L**. The [upper tolerance stack](../mechanical/reports/Case.csv) reaches **20.069 L**. Batteries, spares, unplaced electronics and their connections remain outside the claim.
+The [station](../mechanical/reports/SourceAudit.csv), [packed](../mechanical/reports/PackedAudit.csv) and [deployed](../mechanical/reports/DeployedAudit.csv) audits include the relevant package gauges. No modeled pair overlaps by more than 0.00001 mm³ at nominal dimensions. At 314 × 282 × 224 mm the packed case is **19.835 L**. The [upper tolerance stack](../mechanical/reports/Case.csv) reaches **20.069 L**. Batteries, spares, unplaced electronics and their connections remain outside the claim.
 
 * **Blade insertion.** Four 1.54 × 4.83 mm finished slots have rounded ends. Under [guided insertion](../verification/review/Guide.csv), ±0.05 mm per axis and ±0.25° yaw plus pattern and transfer errors leave 0.053 mm at the low board opening and just 0.003 mm at the GO plate. At ±0.15 mm and 1° the large blade interferes by 0.127 mm. A 0.45 mm transverse shift fails all four slots.
 * **Wire and metal motion.** With 0.45 mm movement, M06 and the J589 jacket each retain 0.05 mm. The [T1 edge to C527.2](../verification/review/Metal.csv) starts at 0.548 mm. Adding 0.10 mm solder growth loses the gap. Limiting motion to 0.20 mm leaves 0.248 mm. Qualify physical stops, rear fillets and continuous edge insulation. The [Q502 rear pickup](../verification/review/Dielectric.csv) spans 0.171 mm² of HB2 and 0.086 mm² of PGND under the mask.

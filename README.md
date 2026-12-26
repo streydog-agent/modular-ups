@@ -1,10 +1,26 @@
-# Modular UPS · Field-replaceable fuses
+# Modular UPS · Auxiliary power
 
-Each DP2 station has two front-panel fuseholders under a hinged cover. **F501** is on the left at the source end. **F1101** is on the right at the bus tee. A slotted carrier brings each 10 A cartridge out through the front while both boards and the cooler stay in place.
+The three-station design uses **23 packaged DC-DC modules, down from 29**. Each station keeps its Power and Control boards, gains a powered isolated tee driver and uses a local buck-boost for the fan and coils. The head keeps all eleven supplies. [Count and exclusions](electronics/interfaces/Auxiliary.md#what-changes-in-the-count)
 
 **Engineering HOLD · 0 units, 0 J.** Keep JP602, R535, R546, R8405 and R8408 open. No purchasing, fabrication, assembly, programming, battery connection or power. [Requirements and release status](docs/requirements.md)
 
+## Trace the power domains
+
+[![Power domains in the three-station kit. The first view follows the 48 V bus, startup and service feeds. The second traces the retained supplies and their separate returns.](docs/PowerDomains.svg)](docs/PowerDomains.svg)
+
+[Open the vector diagram](docs/PowerDomains.svg) · [Electrical handoff](electronics/interfaces/Auxiliary.md) · [Safety and modularity review](docs/design.md#auxiliary-power) · [Power and fault calculations](verification/domains/README.md)
+
+| Inspect | KiCad 9 project | Sheet |
+| --- | --- | --- |
+| Head meter and brake | [HeadBias](electronics/interfaces/HeadBias/HeadBias.kicad_pro) | [BusBias](electronics/drawings/BusBias-Schematic.pdf) |
+| Station tee and input cutoff | [Disconnect](electronics/interfaces/Disconnect/Disconnect.kicad_pro) | [Auxiliary](electronics/drawings/Auxiliary-Schematic.pdf) |
+| Battery-fed fan and coils | [Cooling](electronics/interfaces/Cooling/Cooling.kicad_pro) | [FanBias](electronics/drawings/FanBias-Schematic.pdf) |
+
+Open [Auxiliary.FCStd](mechanical/Auxiliary.FCStd) in FreeCAD 1.0 for the [package gauges](mechanical/views/Auxiliary.png). The new circuits have no routed host. Startup, independent fault interruption and cooling remain unresolved.
+
 ## Inspect the fuse bay
+
+Each DP2 station has two front-panel fuseholders under a hinged cover. **F501** is on the left at the source end. **F1101** is on the right at the bus tee. A slotted carrier brings each 10 A cartridge out through the front while both boards and the cooler stay in place.
 
 | Closed · [Source.FCStd](mechanical/Source.FCStd) | F501 withdrawn · [Service.FCStd](mechanical/Service.FCStd) |
 | --- | --- |
@@ -36,4 +52,4 @@ Three independent battery stations share a nominal 48 V bus. Each station uses t
 * **Controls** · [Firmware guide](firmware/README.md) · [Phase timing](firmware/sync/Timing.svg) · [Board connections](firmware/sync/Pairs.csv)
 * **Offline checks** · Run `make check` from the repository root. See [tool setup and verification](docs/workflow.md#offline-checks) for the full suite.
 
-This study is on `design/field-fuses`, based on `main` at `8a58681`. [Branch workflow and earlier designs](docs/workflow.md) · [GitHub issues](https://github.com/streydog-agent/modular-ups/issues)
+This study is on `design/aux-power`, based on `design/field-fuses` at `f4137c8`. It is separate from `main`. [Branch workflow and earlier designs](docs/workflow.md) · [GitHub issues](https://github.com/streydog-agent/modular-ups/issues)

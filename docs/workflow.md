@@ -2,6 +2,21 @@
 
 [Hardware](../README.md) · [Requirements](requirements.md) · [GitHub issues](https://github.com/streydog-agent/modular-ups/issues) · [Milestones](https://github.com/streydog-agent/modular-ups/milestones)
 
+## Review the auxiliary power branch
+
+`design/aux-power` starts at `f4137c8` on `design/field-fuses`. Both changes remain separate from `main`. From a clone with this branch available, compare the new design with that starting point.
+
+~~~sh
+git worktree add --detach ../ups-aux design/aux-power
+cd ../ups-aux
+git diff --stat f4137c8 HEAD
+python3 -B verification/domains/check.py --check
+~~~
+
+1. Follow the [power diagram](PowerDomains.svg) through [the three new KiCad sheets](../electronics/interfaces/Auxiliary.md). For each proposed change check the positive rail **and** its return against [Signals](../electronics/interfaces/Signals.csv) and [Pins](../electronics/interfaces/Pins.csv).
+2. Open [Auxiliary](../mechanical/Auxiliary.FCStd), [Source](../mechanical/Source.FCStd) and [Deployed](../mechanical/Deployed.FCStd) in FreeCAD 1.0. Compare the package gauges with the [physical allowances](../electronics/interfaces/Envelopes.csv). They account for the same parts.
+3. Compare [hold times](../verification/domains/Stores.csv) and [fault sensitivities](../verification/domains/README.md) with the [release criteria](requirements.md#auxiliary-power). Keep the inhibits open. The [offline checks](#offline-checks) include verification of the unchanged phase schedule.
+
 ## Review the field-fuse branch
 
 `design/field-fuses` starts at `8a58681`, the DP2 merge on `main`. To review this branch from a clone that has the branch, use a separate worktree. An extracted archive already contains the project files and needs no Git commands.
@@ -59,7 +74,7 @@ Run `make verify` for the full suite or choose one area below. Leave Python asse
 
 | Command | Scope and tools |
 | --- | --- |
-| `make electronics` | [Six routed boards and 20 interface projects, including the two-sheet Disconnect project](../electronics/README.md) with KiCad CLI 9.0.2, matching pcbnew and stock libraries |
+| `make electronics` | [Six routed boards and 20 interface projects, including the three-sheet Disconnect project](../electronics/README.md) with KiCad CLI 9.0.2, matching pcbnew and stock libraries |
 | `make mechanical` | [Assembly and service pose checks](../mechanical/README.md) with FreeCAD 1.0 and its Python Part module |
 | `make firmware` | [Inhibited controls](../firmware/README.md) with KiCad 9.0.2, pcbnew, GCC, UBSan, ARM GNU, Icarus Verilog 12, Yosys 0.52 with ABC and Unicorn 2.1.4 |
 | `make engineering` | [Engineering evidence](../verification/) with Python 3.11+, NumPy, SciPy and native CAD tools |
