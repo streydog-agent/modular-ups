@@ -4,7 +4,13 @@
 
 [Unassigned offline work](https://github.com/streydog-agent/modular-ups/issues?q=is%3Aissue%20is%3Aopen%20label%3Aagent-ready%20no%3Aassignee) · [All issues](https://github.com/streydog-agent/modular-ups/issues) · [Milestones](https://github.com/streydog-agent/modular-ups/milestones) · [Evidence index](TRACEABILITY.md) · [Release findings](consolidation/Release.md)
 
-The current [Power and Control C design](consolidation/README.md) uses one KEMET APL90A821LH080 at C502 and two boards per battery. Keep 86 mm modular chaining, fixed phase slots and a removable inverter. The three-source 450 W class kit must stay below 20 L with controller, inverter, cables, clamps, covers, tail and case, excluding batteries. The existing **19.835 L** is nominal. It omits the final shunt and wiring integration.
+## PK01 review status
+
+Use [the compact kit review](README.md) and [builder's package](BUILD_PACKAGE.md) for the integrated planning population. The original dependency map and issue titles below preserve the Control C reference. A routed file or offline report does not complete a physical milestone.
+
+1. **Resolve the design review.** [Requirements](studies/requirements/), [fixture boundaries](studies/stage-permissions/) and [the 18 findings](reviews/architecture/Concerns.csv) govern #19. R1 has a split reservoir path, missing input bulk and unresolved shunt accuracy. [R2](studies/power-remedy/) fails the aged crest calculation and input clearance. Independent library and assembly review remains necessary.
+2. **Reconcile complete installation.** The three 86 mm stations use Power and Control R1. The [K01 poses](compact-kit/) include ten routed board copies. The 19.835 L nominal case reaches 20.069 L before completion. [I1](consolidation/interfaces/), [W01](studies/source-wiring/) and the [FM01 comparison](studies/fit-remedy/) still leave protected functions, wiring, retained power and physical barriers unresolved. [#58 fixture plans](studies/inert-evidence/) have no physical results.
+3. **Audit one candidate.** [PK01](manufacturing/package/) ties P01, PCBA-01, K01, C01, firmware and BT01 to a single snapshot. Review [#43 comparison exceptions](studies/active-checks/) and all [hold records](engineering/Signoff.csv). #25 requires an independent exact-lot decision. #30 separately controls replication.
 
 **240 W per source is a goal.** Use the lowest verified battery, installed-path and optional user limit. Account for auxiliaries once, check post, boost and branch waveforms separately, and reject missing evidence. The old fixed-current studies and the earlier 181 W estimate are historical. No source, pack or AC setting has been released.
 
@@ -14,7 +20,7 @@ Prepare one revision that a second builder can use to price, order, assemble and
 
 ## Assign parallel work
 
-Start from the [live queue](https://github.com/streydog-agent/modular-ups/issues?q=is%3Aissue%20is%3Aopen%20label%3Aagent-ready%20no%3Aassignee). Assign one issue to each agent in its own branch and checkout. The following groups can run concurrently on the same input revision. For a small first group, prioritize **[#1](https://github.com/streydog-agent/modular-ups/issues/1), [#44](https://github.com/streydog-agent/modular-ups/issues/44), [#46](https://github.com/streydog-agent/modular-ups/issues/46), [#47](https://github.com/streydog-agent/modular-ups/issues/47), [#50](https://github.com/streydog-agent/modular-ups/issues/50) and [#55](https://github.com/streydog-agent/modular-ups/issues/55)**. They cover the requirements, shunt interfaces, local overvoltage, capacitor heating, outer-loop damping and available board space.
+Check the [live queue](https://github.com/streydog-agent/modular-ups/issues?q=is%3Aissue%20is%3Aopen%20label%3Aagent-ready%20no%3Aassignee) and [current evidence](TRACEABILITY.md) for remaining work. The original parallel groups below show dependencies. Keep separate writers for alternative designs and do not overwrite frozen evidence.
 
 | Independent offline work | Assignments | Next consumer |
 | --- | --- | --- |

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Modular UPS · PK01 design review</title>
+<style>
+:root{--navy:#122e3a;--ink:#193945;--muted:#47616d;--teal:#006b6a;--red:#943718;--line:#ccdbdd}
+*{box-sizing:border-box}body{background:#f3f6f6;margin:0;color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+header{background:var(--navy);color:#fff;border-top:5px solid #83d9c7}
+.wrap,main{width:min(1140px,94%);margin:auto}.wrap{padding:24px 0 28px}
+.top,.links,.metrics{display:flex;align-items:center;gap:8px 18px;flex-wrap:wrap}
+.top,.metrics{justify-content:space-between}header .top{color:#9be2d2}.tag,.top,nav a{font-size:13px;font-weight:750;letter-spacing:.07em}
+.top strong{color:#ffc894}h1,h2,p,figure{margin:0}h1{font-size:clamp(35px,5vw,56px);line-height:1.1;letter-spacing:-.04em;margin:20px 0 4px}h2{font-size:clamp(23px,3vw,30px);color:var(--navy);letter-spacing:-.03em;line-height:1.2;margin:6px 0 12px}
+p{max-width:76ch;margin-bottom:13px}a{color:var(--teal);text-decoration-thickness:1px;text-underline-offset:4px}
+a:hover{color:var(--red)}a:focus-visible,select:focus-visible{outline:3px solid #f2a658;outline-offset:3px}
+.hero{display:grid;grid-template-columns:56% auto;margin:24px auto 0;background:#fff;border:1px solid var(--line)}
+.hero img{width:100%;height:100%;object-fit:contain;background:#d9e1e4;display:block}
+aside{padding:23px 26px}aside p{font-size:15px}aside h2{font-size:23px}
+.btn{background:var(--teal);color:#fff;font-weight:700;padding:8px 13px;text-decoration:none;display:inline-block}
+.btn:hover{background:var(--navy);color:#fff}.bad,.stop{color:var(--red)}
+.metrics{background:#e3eeed;padding:14px 25px}.metrics span{font-size:14px}.metrics b{font-size:21px;color:var(--navy);display:block}
+.grid{display:grid;grid-template-columns:175px minmax(0,1fr);gap:32px;margin:28px auto}
+nav{align-self:start;position:sticky;top:16px;display:flex;flex-direction:column;gap:4px}
+nav a{border-left:3px solid var(--line);padding:7px 10px;text-decoration:none;letter-spacing:0;font-size:15px}
+nav a:hover,nav a[aria-current]{border-color:var(--teal);background:#deeeeb}
+section{scroll-margin:14px;background:white;padding:27px 29px 29px;border-bottom:1px solid var(--line)}
+.tag{color:var(--teal)}.links{gap:7px 20px}.links a{font-size:15px;font-weight:600;overflow-wrap:anywhere}
+.table{overflow:auto}table{border-collapse:collapse;text-align:left;width:100%;margin-top:16px;font-size:15px}td,th{border-bottom:1px solid var(--line);padding:9px 8px;white-space:nowrap}thead{background:var(--navy);color:#fff}
+td.links{gap:5px 12px}small{color:var(--muted)}.poses{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:20px}
+.poses img{width:100%;display:block}figcaption{font-size:13px;color:var(--muted);padding-top:5px}
+.inspect{margin:22px 0;padding:20px;background:#edf5f4}label,summary{font-weight:700}summary{cursor:pointer;margin-bottom:12px}
+select{display:block;background:white;border:1px solid #719194;padding:10px;color:var(--ink);width:100%;font:inherit;margin:8px 0 17px}
+#summary{overflow-wrap:anywhere}#summary p{margin:10px 0 0;font-size:15px}#summary b{margin-right:7px}footer{padding:0 0 38px;color:var(--muted);font-size:14px}
+@media(max-width:880px){.grid,.hero{grid-template-columns:1fr}.grid{gap:15px}nav{position:static;flex-direction:row;flex-wrap:wrap}.metrics{gap:12px 24px}section{padding:22px 16px}.poses{grid-template-columns:1fr 1fr}.inspect{padding:13px}nav a{font-size:14px;padding:4px 6px}}
+</style></head>
+<body><header><div class="wrap"><div class="top">PK01 &nbsp; / &nbsp; COMPACT KIT<strong>HOLD &nbsp; / &nbsp; 0 UNITS &nbsp; / &nbsp; 0 J</strong></div>
+<h1>Modular UPS</h1>@EDITION@</div></header>
+<main><div class="hero"><img src="compact-kit/views/Row.png" alt="K01 dry carrier, controller, three sources and a coded tail">
+<aside><h2 class="bad">Engineering hold</h2><p>The electrical installation is incomplete. No ordering, fabrication, assembly, physical programming, battery connection or energized testing is authorized.</p>
+<div class="links"><a class="btn" href="START-HERE.pdf">Read the guide</a><a href="#Desk">Find a test</a></div></aside></div>
+<div class="metrics"><span><b>3 × 2 boards</b>Three source pairs</span><span><b>10 PCBs</b>Six routed designs</span><span><b>20.069 L</b>Adverse case, incomplete</span><span><b>$32,365</b>Unquoted product estimate</span></div>
+<div class="grid"><nav aria-label="Review topics">
+<a href="#Scope">01 &nbsp; Scope</a><a href="#Purchasing">02 &nbsp; Purchasing</a><a href="#Electronics">03 &nbsp; Electronics</a><a href="#Housing">04 &nbsp; Housing</a><a href="#Wiring">05 &nbsp; Wiring</a><a href="#Controls">06 &nbsp; Controls</a><a href="#Desk">07 &nbsp; Step &amp; test lookup</a><a href="#Evidence">08 &nbsp; Evidence</a><a href="#Variants">09 &nbsp; Variants</a>
+</nav><div>@GROUPS@</div></div>
+<footer><a href="manufacturing/package/Files.csv">Ordered file list</a> · In a ZIP, verify the independent digest first and read CANDIDATE.txt. Keep the extracted original unchanged. CSV identifiers may have leading zeroes.</footer></main>
+<script>
+const cards=@CARDS@;
+const by=id=>document.getElementById(id);
+const pick=by('pick');
+for(const [id,val] of Object.entries(cards))pick.add(new Option(id+' · '+val[0],id));
+function review(){
+ const id=pick.value,[title,page,rows,checks,stop,detail]=cards[id];
+ by('picked').textContent=id+' · HOLD';
+ by('page').href='manufacturing/build-test/Bench.pdf#page='+page;
+ by('page').textContent='Manual page '+page;
+ by('basis').textContent=id.startsWith('T')?'Required limits':'Drawing';
+ for(const [k,t] of Object.entries({rows,needs:detail,checks,stop}))by(k).textContent=t;
+}
+pick.onchange=review;pick.value='A09';review();
+function active(){for(const a of document.querySelectorAll('nav a'))a.toggleAttribute('aria-current',a.hash===(location.hash||'#Scope'))}
+addEventListener('hashchange',active);active();
+</script></body></html>

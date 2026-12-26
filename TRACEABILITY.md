@@ -1,8 +1,19 @@
 # Verification and action index
 
-[Roadmap](ROADMAP.md) · [Open work](https://github.com/streydog-agent/modular-ups/issues) · [Current design](consolidation/README.md) · [Historical L3.2 baseline](l32/README.md)
+[Roadmap](ROADMAP.md) · [Open work](https://github.com/streydog-agent/modular-ups/issues) · [PK01 review](BUILD_PACKAGE.md) · [Historical L3.2 baseline](l32/README.md)
 
 This index links open design records to the issues responsible for producing evidence. Each review finding inherits the issue links of its corrective action. Multiple issues on one row separate design, measurement and review. A link records coverage only. The original status, stimulus, acceptance criteria and signoff fields remain in the source registers.
+
+## Compact package evidence
+
+| Questions | Design review | Required disposition |
+| --- | --- | --- |
+| Can we use the ratings and fixture boundaries? | [#1 requirements](studies/requirements/Matrix.csv) · [#3 stages](studies/stage-permissions/Evidence.csv) · [#19 trace of 121 records](reviews/architecture/Trace.csv) | [18 concerns with owners and reopen criteria](reviews/architecture/Concerns.csv). No signatures. |
+| Which circuits match the package? | [#21–22 R1](consolidation/source-integration/Native.csv) · [#23 I1](consolidation/interfaces/Handoff.csv) · [#59–61 Supervisor](consolidation/controller/) · [#69 prints](manufacturing/pcba/) | Resolve R501, R580 and C501, protection hosts, bias power, contacts, placement and independent manufacturing checks. |
+| Is the kit complete and below 20 L? | [#24 K01](compact-kit/) · [#68 assigned parts](manufacturing/mechanical/Ownership.csv) · [#70 exceptions](manufacturing/harnesses/Changes.csv) · [#76 process gaps](manufacturing/custom-parts/Exceptions.csv) | No. The adverse case fails with incomplete contents. [#58](studies/inert-evidence/) has no measured evidence. [FM01](studies/fit-remedy/) and [R2](studies/power-remedy/) remain outside the baseline. |
+| Can a builder order and test? | [#71 actions](manufacturing/purchasing/Actions.csv) · [#72 inhibited identities](firmware/kit/Devices.csv) · [#73 sequence](manufacturing/build-test/Route.csv) · [#74 controls](manufacturing/package/) | [#43 variance](studies/active-checks/Replay.csv) remains open. Require [#25 exact-lot review](reviews/architecture/Prototype.md), separate #30, #77 and #39 decisions. |
+
+The [deliverables register](verification/kit-deliverables.csv) separates file availability from acceptance. Unsigned proposals and empty records are retained as such.
 
 ## Control C and APL90 follow-up
 
