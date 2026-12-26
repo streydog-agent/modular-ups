@@ -1,0 +1,21 @@
+partition,units,rfq_units,hosts,functions,contacts,fuses,proposed_review_scope,retain,status
+Collector,43,22,1,0,5,11,Head distribution,"Current shunts, pilot fusing, polarity, two DC cuts and reflected energy.",HOLD
+HeadBias,83,17,1,1,1,4,Head supply,"Service interlock, dual feed isolation, 23 islands across the kit and low-voltage operation.",HOLD
+Carrier,3,2,0,0,0,0,Carrier restraint,"Keep isolated grip, film and bridge clear. U2501 and PCB2501 counted by board study.",HOLD
+Bank,35,22,1,1,7,6,Head bank,"Independent NC bleed, clamp, per-can protection and direct residual proof.",HOLD
+Brake,22,11,1,1,0,2,Head bank,"Dedicated analog brake, resistor pulse capacity, heat spreading and separate monitor.",HOLD
+Loops,86,18,1,0,2,0,Head control,"Independent floating challenge paths, excitation at each physical loop.",HOLD
+Panel,18,15,1,2,0,0,Head control,"Manual consent, guarded physical stop and two blank proofs.",HOLD
+Guardian,105,15,1,8,0,0,Head control,"Separate lanes, pickup memory, clocks, watchdogs and isolated cutouts.",HOLD
+Inverter,11,8,1,5,1,0,Dry appliance,"Keyed cold exchange, independent line detection, grants and two-pole cuts.",HOLD
+Meter,41,15,1,2,1,1,Dry appliance,"Confine hazardous AC reference, preserve separate direct peak and line veto.",HOLD
+Tee,321,33,3,0,3,9,Control redesign,"Independent OVP feeds, trunk protection, CAP_P NC branch, local discharge and diagnosis.",HOLD
+Front,126,93,3,36,12,0,Source port and Control,"Dual two-pole port cuts, protected input, current sensing, precharge and welded bypass test.",HOLD
+JawP,141,30,3,15,3,0,Isolated positive jaw,"Preserve isolated analog conversion near jaw, challenge and separate lead return.",HOLD
+JawN,141,30,3,15,3,0,Isolated negative jaw,"Separate acquisition, isolated power and challenge. No shared reference to positive jaw.",HOLD
+Raw,150,108,3,33,6,0,Control redesign,Signed raw and tee checks with no alternate return across open K_R.,HOLD
+Station,186,18,3,15,0,0,Control redesign,"Separate timing and trip history, direct asynchronous inhibits, no single firmware dependency.",HOLD
+Disconnect,207,66,3,21,15,6,Power and Control redesign,"Local and tee fast cuts, opposed FETs and drivers, return cut, fuses and positive open proof.",HOLD
+Cooling,45,30,3,6,3,3,Control and isolated thermal probes,"Validate inlet clearance, flow stimulus, veto, independent fan and coil shutdown.",HOLD
+HeadZero,93,21,1,4,0,0,Head bank,"Independent retained per-can measurement, open wire challenge and custody.",HOLD
+SourceZero,153,33,3,6,0,0,Power and Control redesign,Retained independent low-range proof on every side including CAP_P.,HOLD
