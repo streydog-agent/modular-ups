@@ -12,7 +12,7 @@ G = 'studies/dock-interface/'
 GATE = 'studies/stage-permissions/'
 LIMIT = tuple(map(D, ('314.6','282.6','224.6')))
 UPSTREAM = [
-    'BUILD_PACKAGE.md','reviews/architecture/README.md','engineering/Signoff.csv','engineering/GATES.md',
+    'reviews/architecture/README.md','engineering/Signoff.csv','engineering/GATES.md',
     'studies/requirements/Matrix.csv','studies/dock-datums/parameters.json','studies/dock-datums/Stacks.csv',
     'studies/source-wiring/Interfaces.csv','studies/source-wiring/Overlay.FCStd',
     'compact-kit/ECN.csv','compact-kit/Packed.csv','compact-kit/Deployed.csv','compact-kit/Roles.csv',
