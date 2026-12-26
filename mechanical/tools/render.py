@@ -6,6 +6,7 @@ D=Path(__file__).resolve().parents[1]
 scratch,job=sys.argv[sys.argv.index('--')+1:][:2]
 draft='--draft' in sys.argv
 cases={
+    'Auxiliary':('Auxiliary',1750,1450,(.11,-.57,1.65)),
     'Front':('Source',1540,1600,(.32,-1,.22)),
     'Service':('Service',1840,1420,(.96,-1,.48)),
     'Nest':('Nest',1410,1480,(-.66,1.4,.95)),
@@ -25,6 +26,7 @@ scene=bpy.context.scene
 s=scene
 s.render.engine='CYCLES';s.cycles.device='CPU';s.cycles.samples=3 if draft else (20 if job in ('Power','Station','Mount','Exploded','Direct') else 15)
 if job in ('Deployed','Station') and not draft:s.cycles.samples=9
+if job=="Auxiliary" and not draft:s.cycles.samples=28
 s.cycles.use_denoising=False
 s.render.resolution_percentage=32 if draft else (89 if job in ('Power','Station','Mount') else 84)
 s.render.resolution_x=W;s.render.resolution_y=H
@@ -50,7 +52,7 @@ def material(code):
     materials[code]=m
     return m
 def include(g,f,k,n):
-    if job=='Nest':return True
+    if job in ('Nest','Auxiliary'):return True
     if job=='Duct':return f in ('Cooler','Fan')
     if job=='Direct':return f in ('Power','Cooling','Supports') and not n.startswith('J55')
     if job in ('Power','Mount','Cooling','Exploded'):
@@ -62,10 +64,10 @@ def include(g,f,k,n):
         if job in ('Power','Cooling') and k in ('DP2_C502','DP2_L501','DP2_L502'):return False
         return True
     if job=='Station':return f in ('Cartridges','Sockets','FuseLeads','Control','Power','Conductors','Base','Harness','Cooling','Supports') or n.startswith(('J104','S30','SH-LF-02'))
-    if job in ('Front','Service'):return f not in ('Reserved','Trunk')
+    if job in ('Front','Service'):return f not in ('Reserved','Trunk','Tee drive','Fan supply')
     if job=='Packed':return g in ('Chest','Tray','Leaf1','Leaf2','Harness3','Inverter','BlankAC')
     if g.startswith('Source') and f not in ('Frame','Fasteners','Base','Panel','Cooler','Fan','Dock','Connector','Hatch','Sockets','Cartridges'):return False
-    if g=='Head' and f in ('Supervisor','S18','Reserved','I1','Distribution','Bank','Bank supports'):return False
+    if g=='Head' and f in ('Head bias','Supervisor','S18','Reserved','I1','Distribution','Bank','Bank supports'):return False
     return g not in ('Chest','Tray','Lid','Clips','Leaf1','Leaf2') and not g.startswith(('Blank','Cover'))
 def shift(g,f,k):
     if job=='Nest' and g=='Card':return (0,0,14)
@@ -134,6 +136,17 @@ def lettering(msg,point,size,c='F9FBFB',front=False):
     obj.location=Vector(point)*.01
     if front:obj.rotation_euler[0]=math.pi/2
     txt.materials.append(material(c))
+if job=='Auxiliary':
+    for label,x,y,z,size in [
+        ('U90010',23.1,13,16.5,3),('SCWN03A-12',23.1,9,16.5,2.6),
+        ('U90007',57.5,13,16.5,3),('SCWN03A-05',57.5,9,16.5,2.6),
+        ('U90138',12.1,44.1,3.95,1.22),('TPSI3052',12.1,42.65,3.95,1.1),
+        ('U90137',11.25,52.7,3.15,.95),('U90170',66.5,32.5,2.9,1),
+        ('U90145',55,44,2.9,1),('L90011',58,36,4.48,1.7),
+        ('10 uH',58,33.9,4.48,1.4),('D90012',47.1,47,4.02,1.1)]:
+        lettering(label,(x,y+(9 if y>27 else 0),z+.015),size)
+    for label,x,y in [('P1   /   TEE DRIVE',10,34),('B1401   /   FAN SUPPLY',52,34),('HEAD   /   BRAKE AND METER',38,-3)]:
+        lettering(label,(x,y,.1),2.4,'182F3E')
 if job in ('Front','Service'):
     ink='12222C'
     for x,msg in zip((22,32.5,43,53.5,64),('EMPTY','ON','WAIT','REMOVE','FAULT')):

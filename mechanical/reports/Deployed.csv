@@ -574,6 +574,33 @@ Head,I1,I1_Wire1,S05 / Wire1,,-61.1,32.25,77.0,-57.9,43.0,94.5,1,96.307363,C82B3
 Head,I1,I1_Wire2,S05 / Wire2,,-55.1,32.25,77.0,-51.9,43.0,94.5,1,96.307363,C82B32,HOLD
 Head,I1,I1_Wire3,S05 / Wire3,,-29.1,32.25,77.0,-25.9,43.0,94.5,1,96.307363,C82B32,HOLD
 Head,I1,I1_Wire4,S05 / Wire4,,-23.1,32.25,77.0,-19.9,43.0,94.5,1,96.307363,C82B32,HOLD
+Head,Head bias,AX_Foot,H05 / isolated base / gauge only,,-71.75,112.0,9.25,-55.25,134.0,11.0,1,635.25,6C98AB,HOLD
+Head,Head bias,AX_FootBond,H05 / dielectric bond / gauge only,,-71.75,112.0,9.0,-55.25,134.0,9.25,1,90.75,00B590,HOLD
+Head,Head bias,AX_U90010,U90010 / SCWN03A-12 body / gauge only,U90010,-71.75,112.6,15.95,-61.05,133.4,48.25,1,7188.688,172D3A,HOLD
+Head,Head bias,AX_PinU90010_2,U90010.2 / pin station / gauge only,,-61.05,130.345,43.255,-55.25,130.895,43.805,1,1.377981,C0D3D9,HOLD
+Head,Head bias,AX_PinU90010_3,U90010.3 / pin station / gauge only,,-61.05,130.345,40.715,-55.25,130.895,41.265,1,1.377981,C0D3D9,HOLD
+Head,Head bias,AX_PinU90010_9,U90010.9 / pin station / gauge only,,-61.05,130.345,25.475,-55.25,130.895,26.025,1,1.377981,C0D3D9,HOLD
+Head,Head bias,AX_PinU90010_11,U90010.11 / pin station / gauge only,,-61.05,130.345,20.395,-55.25,130.895,20.945,1,1.377981,C0D3D9,HOLD
+Head,Head bias,AX_PinU90010_23,U90010.23 / pin station / gauge only,,-61.05,115.105,43.255,-55.25,115.655,43.805,1,1.377981,C0D3D9,HOLD
+Head,Head bias,AX_PinU90010_22,U90010.22 / pin station / gauge only,,-61.05,115.105,40.715,-55.25,115.655,41.265,1,1.377981,C0D3D9,HOLD
+Head,Head bias,AX_PinU90010_16,U90010.16 / pin station / gauge only,,-61.05,115.105,25.475,-55.25,115.655,26.025,1,1.377981,C0D3D9,HOLD
+Head,Head bias,AX_PinU90010_14,U90010.14 / pin station / gauge only,,-61.05,115.105,20.395,-55.25,115.655,20.945,1,1.377981,C0D3D9,HOLD
+Head,Head bias,AX_U90007,U90007 / SCWN03A-05 body / gauge only,U90007,-71.75,112.6,50.35,-61.05,133.4,82.65,1,7188.688,172D3A,HOLD
+Head,Head bias,AX_PinU90007_2,U90007.2 / pin station / gauge only,,-61.05,115.105,54.795,-55.25,115.655,55.345,1,1.377981,C0D3D9,HOLD
+Head,Head bias,AX_PinU90007_3,U90007.3 / pin station / gauge only,,-61.05,115.105,57.335,-55.25,115.655,57.885,1,1.377981,C0D3D9,HOLD
+Head,Head bias,AX_PinU90007_9,U90007.9 / pin station / gauge only,,-61.05,115.105,72.575,-55.25,115.655,73.125,1,1.377981,C0D3D9,HOLD
+Head,Head bias,AX_PinU90007_11,U90007.11 / pin station / gauge only,,-61.05,115.105,77.655,-55.25,115.655,78.205,1,1.377981,C0D3D9,HOLD
+Head,Head bias,AX_PinU90007_23,U90007.23 / pin station / gauge only,,-61.05,130.345,54.795,-55.25,130.895,55.345,1,1.377981,C0D3D9,HOLD
+Head,Head bias,AX_PinU90007_22,U90007.22 / pin station / gauge only,,-61.05,130.345,57.335,-55.25,130.895,57.885,1,1.377981,C0D3D9,HOLD
+Head,Head bias,AX_PinU90007_16,U90007.16 / pin station / gauge only,,-61.05,130.345,72.575,-55.25,130.895,73.125,1,1.377981,C0D3D9,HOLD
+Head,Head bias,AX_PinU90007_14,U90007.14 / pin station / gauge only,,-61.05,130.345,77.655,-55.25,130.895,78.205,1,1.377981,C0D3D9,HOLD
+Head,Head bias,AX_HeadWeb,RFQ insulated insert / vertical spine / gauge only,,-59.55,112.0,11.0,-55.25,134.0,85.0,1,6984.054293,06748C,HOLD
+Head,Head bias,AX_C90030,C90030 / Head bias / gauge only,C90030,-61.05,114.3,48.55,-59.55,116.6,50.05,1,5.175,D99749,HOLD
+Head,Head bias,AX_C90031,C90031 / Head bias / gauge only,C90031,-61.05,114.3,12.75,-59.55,116.6,14.25,1,5.175,D99749,HOLD
+Head,Head bias,AX_R90034,R90034 / Head bias / gauge only,R90034,-62.55,119.5,11.4,-59.55,128.5,15.5,1,110.7,9BAAAF,HOLD
+Head,Head bias,AX_C90021,C90021 / Head bias / gauge only,C90021,-61.05,129.4,48.55,-59.55,131.7,50.05,1,5.175,D99749,HOLD
+Head,Head bias,AX_C90022,C90022 / Head bias / gauge only,C90022,-61.05,129.4,83.05,-59.55,131.7,84.55,1,5.175,D99749,HOLD
+Head,Head bias,AX_R90027,R90027 / Head bias / gauge only,R90027,-60.55,126.8,83.3,-59.55,128.8,84.3,1,2.0,9BAAAF,HOLD
 Tail,Connector,Item,J1803 | isolated clock cassette,T08,258.52,17.0,31.0,262.0,32.0,50.0,1,985.406983,007C8D,HOLD
 Tail,Connector,Item001,J1803 | independent seal allowance,,258.02,17.0,31.0,258.52,32.0,50.0,1,40.82,071723,HOLD
 Tail,Connector,Item002,J1803.2 | CLK_A,,258.0,23.35,37.35,258.52,25.65,39.65,1,2.160473,D5A354,HOLD
@@ -1926,6 +1953,63 @@ Source1,FuseLeads,FS_Fork,J104.1 / BUS_TAP insulated dual ferrule,W06,37.0,95.0,
 Source1,FuseLeads,FS_Guide14,T14 / split insulating cable anchor to A housing,W07,28.0,70.0,31.0,36.0,76.0,38.0,1,260.601776,07877A,HOLD
 Source1,FuseLeads,FS_Guide15,T15 / insulated cable anchor to A housing,W08,28.0,71.0,18.0,38.0,76.0,25.0,1,311.199439,07877A,HOLD
 Source1,FuseLeads,FS_Guide16,T16 / insulated cable anchor to B housing,W09,50.0,77.0,18.0,58.0,82.0,25.0,1,242.013563,07877A,HOLD
+Source1,Tee drive,AX_TeeWeb,RFQ insulated insert / P1 / gauge only,,37.5,46.5,19.5,55.5,78.5,20.65,1,535.6125,06748C,HOLD
+Source1,Tee drive,AX_U90138,U90138 / TPSI3052-Q1 DWZ / gauge only,U90138,46.475,56.95,20.85,52.725,65.05,23.45,1,131.625,172D3A,HOLD
+Source1,Tee drive,AX_DWZPrimary,U90138 / Primary row and TI land span / gauge only,,47.395,65.05,20.65,51.805,67.35,22.15,4,3.444,C0D3D9,HOLD
+Source1,Tee drive,AX_DWZSecondary,U90138 / Secondary row and TI land span / gauge only,,47.395,54.65,20.65,51.805,56.95,22.15,4,3.444,C0D3D9,HOLD
+Source1,Tee drive,AX_U90137,U90137 / Tee drive / gauge only,U90137,46.25,67.7,20.65,51.25,72.7,22.65,1,50.0,172D3A,HOLD
+Source1,Tee drive,AX_C90193,C90193 / Tee drive / gauge only,C90193,43.35,47.0,20.65,48.85,53.5,24.15,1,125.125,D99749,HOLD
+Source1,Tee drive,AX_C90194,C90194 / Tee drive / gauge only,C90194,49.3,47.0,20.65,54.8,53.5,24.15,1,125.125,D99749,HOLD
+Source1,Tee drive,AX_R90199,R90199 / Tee drive / gauge only,R90199,38.3,52.8,20.65,40.3,53.8,21.65,1,2.0,9BAAAF,HOLD
+Source1,Tee drive,AX_R90202,R90202 / Tee drive / gauge only,R90202,40.8,52.8,20.65,42.8,53.8,21.65,1,2.0,9BAAAF,HOLD
+Source1,Tee drive,AX_C90195,C90195 / Tee drive / gauge only,C90195,39.35,65.8,20.65,45.85,71.3,26.15,1,196.625,D99749,HOLD
+Source1,Tee drive,AX_C90191,C90191 / Tee drive / gauge only,C90191,40.8,71.8,20.65,43.1,73.3,22.15,1,5.175,D99749,HOLD
+Source1,Tee drive,AX_C90192,C90192 / Tee drive / gauge only,C90192,43.5,71.8,20.65,45.8,73.3,22.15,1,5.175,D99749,HOLD
+Source1,Tee drive,AX_R90196,R90196 / Tee drive / gauge only,R90196,51.8,67.8,20.65,52.8,69.8,21.65,1,2.0,9BAAAF,HOLD
+Source1,Tee drive,AX_R90201,R90201 / Tee drive / gauge only,R90201,51.8,70.4,20.65,52.8,72.4,21.65,1,2.0,9BAAAF,HOLD
+Source1,Tee drive,AX_R90200,R90200 / Tee drive / gauge only,R90200,41.25,74.5,20.65,47.25,77.5,21.65,1,18.0,9BAAAF,HOLD
+Source1,Tee drive,AX_TAPG,TAPG / paired drop into P1 / gauge only,,40.3,54.8,20.65,41.7,56.2,33.0,1,19.011348,E07635,HOLD
+Source1,Tee drive,AX_TAPSS,TAPSS / paired drop into P1 / gauge only,,42.3,54.8,20.65,43.7,56.2,33.0,1,19.011348,E07635,HOLD
+Source1,Tee drive,AX_TeeStem,P1 insert / paired dielectric guide / gauge only,,40.0,54.6,20.65,44.0,58.6,33.0,1,159.577304,6C98AB,HOLD
+Source1,Fan supply,AX_FanBond,S05 / insulating bond / gauge only,,29.5,16.5,80.75,52.0,63.5,81.0,1,178.3125,00B590,HOLD
+Source1,Fan supply,AX_FanWeb,RFQ insulated insert / B1401 / gauge only,,29.0,16.0,79.6,57.0,64.0,80.75,1,1007.4,06748C,HOLD
+Source1,Fan supply,AX_R90339,R90339 / Fan supply / gauge only,R90339,45.0,29.6,77.6,49.0,32.6,79.6,1,24.0,9BAAAF,HOLD
+Source1,Fan supply,AX_D90011,D90011 / Fan supply / gauge only,D90011,44.0,25.5,76.6,50.0,28.7,79.6,1,57.6,8E4E76,HOLD
+Source1,Fan supply,AX_D90012,D90012 / Fan supply / gauge only,D90012,42.9,34.0,76.98,51.03,40.22,79.6,1,132.489732,8E4E76,HOLD
+Source1,Fan supply,AX_L90011,L90011 / Fan supply / gauge only,L90011,29.85,42.85,76.52,40.15,53.15,79.6,1,326.7572,334757,HOLD
+Source1,Fan supply,AX_U90145,U90145 / Fan supply / gauge only,U90145,41.0,42.5,78.1,47.0,47.5,79.6,1,45.0,172D3A,HOLD
+Source1,Fan supply,AX_C90196,C90196 / Fan supply / gauge only,C90196,40.95,47.9,75.6,47.05,53.3,79.6,1,131.76,D99749,HOLD
+Source1,Fan supply,AX_C90221,C90221 / Fan supply / gauge only,C90221,47.5,42.5,74.1,54.0,48.0,79.6,1,196.625,D99749,HOLD
+Source1,Fan supply,AX_C90197,C90197 / Fan supply / gauge only,C90197,47.5,48.5,76.8,51.0,51.3,79.6,1,27.44,D99749,HOLD
+Source1,Fan supply,AX_C90222,C90222 / Fan supply / gauge only,C90222,51.5,48.5,76.8,55.0,51.3,79.6,1,27.44,D99749,HOLD
+Source1,Fan supply,AX_U90170,U90170 / Fan supply / gauge only,U90170,29.5,54.0,78.1,35.5,59.0,79.6,1,45.0,172D3A,HOLD
+Source1,Fan supply,AX_Q90011,Q90011 / Fan supply / gauge only,Q90011,36.0,54.0,78.1,39.0,57.0,79.6,1,13.5,172D3A,HOLD
+Source1,Fan supply,AX_Q90012,Q90012 / Fan supply / gauge only,Q90012,39.5,54.0,78.1,42.5,57.0,79.6,1,13.5,172D3A,HOLD
+Source1,Fan supply,AX_C90223,C90223 / Fan supply / gauge only,C90223,43.0,54.0,78.1,45.3,55.5,79.6,1,5.175,D99749,HOLD
+Source1,Fan supply,AX_C90224,C90224 / Fan supply / gauge only,C90224,46.2,54.0,78.1,48.5,55.5,79.6,1,5.175,D99749,HOLD
+Source1,Fan supply,AX_C90225,C90225 / Fan supply / gauge only,C90225,49.4,54.0,78.1,51.7,55.5,79.6,1,5.175,D99749,HOLD
+Source1,Fan supply,AX_C90226,C90226 / Fan supply / gauge only,C90226,52.6,54.0,78.1,54.9,55.5,79.6,1,5.175,D99749,HOLD
+Source1,Fan supply,AX_C90227,C90227 / Fan supply / gauge only,C90227,43.0,56.4,78.1,45.3,57.9,79.6,1,5.175,D99749,HOLD
+Source1,Fan supply,AX_C90228,C90228 / Fan supply / gauge only,C90228,46.2,56.4,78.1,48.5,57.9,79.6,1,5.175,D99749,HOLD
+Source1,Fan supply,AX_C90229,C90229 / Fan supply / gauge only,C90229,49.4,56.4,78.1,51.7,57.9,79.6,1,5.175,D99749,HOLD
+Source1,Fan supply,AX_R90204,R90204 / Fan supply / gauge only,R90204,29.5,59.8,78.6,31.5,60.8,79.6,1,2.0,9BAAAF,HOLD
+Source1,Fan supply,AX_R90322,R90322 / Fan supply / gauge only,R90322,32.25,59.8,78.6,34.25,60.8,79.6,1,2.0,9BAAAF,HOLD
+Source1,Fan supply,AX_R90323,R90323 / Fan supply / gauge only,R90323,35.0,59.8,78.6,37.0,60.8,79.6,1,2.0,9BAAAF,HOLD
+Source1,Fan supply,AX_R90324,R90324 / Fan supply / gauge only,R90324,37.75,59.8,78.6,39.75,60.8,79.6,1,2.0,9BAAAF,HOLD
+Source1,Fan supply,AX_R90325,R90325 / Fan supply / gauge only,R90325,40.5,59.8,78.6,42.5,60.8,79.6,1,2.0,9BAAAF,HOLD
+Source1,Fan supply,AX_R90326,R90326 / Fan supply / gauge only,R90326,43.25,59.8,78.6,45.25,60.8,79.6,1,2.0,9BAAAF,HOLD
+Source1,Fan supply,AX_R90327,R90327 / Fan supply / gauge only,R90327,46.0,59.8,78.6,48.0,60.8,79.6,1,2.0,9BAAAF,HOLD
+Source1,Fan supply,AX_R90328,R90328 / Fan supply / gauge only,R90328,48.75,59.8,78.6,50.75,60.8,79.6,1,2.0,9BAAAF,HOLD
+Source1,Fan supply,AX_R90329,R90329 / Fan supply / gauge only,R90329,51.5,59.8,78.6,53.5,60.8,79.6,1,2.0,9BAAAF,HOLD
+Source1,Fan supply,AX_R90330,R90330 / Fan supply / gauge only,R90330,54.25,59.8,78.6,56.25,60.8,79.6,1,2.0,9BAAAF,HOLD
+Source1,Fan supply,AX_R90331,R90331 / Fan supply / gauge only,R90331,29.5,61.7,78.6,31.5,62.7,79.6,1,2.0,9BAAAF,HOLD
+Source1,Fan supply,AX_R90332,R90332 / Fan supply / gauge only,R90332,32.25,61.7,78.6,34.25,62.7,79.6,1,2.0,9BAAAF,HOLD
+Source1,Fan supply,AX_R90333,R90333 / Fan supply / gauge only,R90333,35.0,61.7,78.6,37.0,62.7,79.6,1,2.0,9BAAAF,HOLD
+Source1,Fan supply,AX_R90334,R90334 / Fan supply / gauge only,R90334,37.75,61.7,78.6,39.75,62.7,79.6,1,2.0,9BAAAF,HOLD
+Source1,Fan supply,AX_R90335,R90335 / Fan supply / gauge only,R90335,40.5,61.7,78.6,42.5,62.7,79.6,1,2.0,9BAAAF,HOLD
+Source1,Fan supply,AX_R90336,R90336 / Fan supply / gauge only,R90336,43.25,61.7,78.6,45.25,62.7,79.6,1,2.0,9BAAAF,HOLD
+Source1,Fan supply,AX_R90337,R90337 / Fan supply / gauge only,R90337,46.0,61.7,78.6,48.0,62.7,79.6,1,2.0,9BAAAF,HOLD
+Source1,Fan supply,AX_R90338,R90338 / Fan supply / gauge only,R90338,48.75,61.7,78.6,50.75,62.7,79.6,1,2.0,9BAAAF,HOLD
 Source2,Dock,MECH_Dock,D10  /  Insulated load stop,D10,168.0,11.0,16.0,172.0,18.0,23.0,1,189.270086,93A9AC,HOLD
 Source2,Dock,MECH_Dock001,D10  /  Insulated load stop,D10,168.0,11.0,85.0,172.0,18.0,92.0,1,189.270086,93A9AC,HOLD
 Source2,Dock,MECH_Dock002,D10  /  Insulated load stop,D10,168.0,156.0,16.0,172.0,163.0,23.0,1,189.270086,93A9AC,HOLD
@@ -2752,6 +2836,63 @@ Source2,FuseLeads,FS_Fork,J104.1 / BUS_TAP insulated dual ferrule,W06,123.0,95.0
 Source2,FuseLeads,FS_Guide14,T14 / split insulating cable anchor to A housing,W07,114.0,70.0,31.0,122.0,76.0,38.0,1,260.601776,07877A,HOLD
 Source2,FuseLeads,FS_Guide15,T15 / insulated cable anchor to A housing,W08,114.0,71.0,18.0,124.0,76.0,25.0,1,311.199439,07877A,HOLD
 Source2,FuseLeads,FS_Guide16,T16 / insulated cable anchor to B housing,W09,136.0,77.0,18.0,144.0,82.0,25.0,1,242.013563,07877A,HOLD
+Source2,Tee drive,AX_TeeWeb,RFQ insulated insert / P1 / gauge only,,123.5,46.5,19.5,141.5,78.5,20.65,1,535.6125,06748C,HOLD
+Source2,Tee drive,AX_U90138,U90138 / TPSI3052-Q1 DWZ / gauge only,U90138,132.475,56.95,20.85,138.725,65.05,23.45,1,131.625,172D3A,HOLD
+Source2,Tee drive,AX_DWZPrimary,U90138 / Primary row and TI land span / gauge only,,133.395,65.05,20.65,137.805,67.35,22.15,4,3.444,C0D3D9,HOLD
+Source2,Tee drive,AX_DWZSecondary,U90138 / Secondary row and TI land span / gauge only,,133.395,54.65,20.65,137.805,56.95,22.15,4,3.444,C0D3D9,HOLD
+Source2,Tee drive,AX_U90137,U90137 / Tee drive / gauge only,U90137,132.25,67.7,20.65,137.25,72.7,22.65,1,50.0,172D3A,HOLD
+Source2,Tee drive,AX_C90193,C90193 / Tee drive / gauge only,C90193,129.35,47.0,20.65,134.85,53.5,24.15,1,125.125,D99749,HOLD
+Source2,Tee drive,AX_C90194,C90194 / Tee drive / gauge only,C90194,135.3,47.0,20.65,140.8,53.5,24.15,1,125.125,D99749,HOLD
+Source2,Tee drive,AX_R90199,R90199 / Tee drive / gauge only,R90199,124.3,52.8,20.65,126.3,53.8,21.65,1,2.0,9BAAAF,HOLD
+Source2,Tee drive,AX_R90202,R90202 / Tee drive / gauge only,R90202,126.8,52.8,20.65,128.8,53.8,21.65,1,2.0,9BAAAF,HOLD
+Source2,Tee drive,AX_C90195,C90195 / Tee drive / gauge only,C90195,125.35,65.8,20.65,131.85,71.3,26.15,1,196.625,D99749,HOLD
+Source2,Tee drive,AX_C90191,C90191 / Tee drive / gauge only,C90191,126.8,71.8,20.65,129.1,73.3,22.15,1,5.175,D99749,HOLD
+Source2,Tee drive,AX_C90192,C90192 / Tee drive / gauge only,C90192,129.5,71.8,20.65,131.8,73.3,22.15,1,5.175,D99749,HOLD
+Source2,Tee drive,AX_R90196,R90196 / Tee drive / gauge only,R90196,137.8,67.8,20.65,138.8,69.8,21.65,1,2.0,9BAAAF,HOLD
+Source2,Tee drive,AX_R90201,R90201 / Tee drive / gauge only,R90201,137.8,70.4,20.65,138.8,72.4,21.65,1,2.0,9BAAAF,HOLD
+Source2,Tee drive,AX_R90200,R90200 / Tee drive / gauge only,R90200,127.25,74.5,20.65,133.25,77.5,21.65,1,18.0,9BAAAF,HOLD
+Source2,Tee drive,AX_TAPG,TAPG / paired drop into P1 / gauge only,,126.3,54.8,20.65,127.7,56.2,33.0,1,19.011348,E07635,HOLD
+Source2,Tee drive,AX_TAPSS,TAPSS / paired drop into P1 / gauge only,,128.3,54.8,20.65,129.7,56.2,33.0,1,19.011348,E07635,HOLD
+Source2,Tee drive,AX_TeeStem,P1 insert / paired dielectric guide / gauge only,,126.0,54.6,20.65,130.0,58.6,33.0,1,159.577304,6C98AB,HOLD
+Source2,Fan supply,AX_FanBond,S05 / insulating bond / gauge only,,115.5,16.5,80.75,138.0,63.5,81.0,1,178.3125,00B590,HOLD
+Source2,Fan supply,AX_FanWeb,RFQ insulated insert / B1401 / gauge only,,115.0,16.0,79.6,143.0,64.0,80.75,1,1007.4,06748C,HOLD
+Source2,Fan supply,AX_R90339,R90339 / Fan supply / gauge only,R90339,131.0,29.6,77.6,135.0,32.6,79.6,1,24.0,9BAAAF,HOLD
+Source2,Fan supply,AX_D90011,D90011 / Fan supply / gauge only,D90011,130.0,25.5,76.6,136.0,28.7,79.6,1,57.6,8E4E76,HOLD
+Source2,Fan supply,AX_D90012,D90012 / Fan supply / gauge only,D90012,128.9,34.0,76.98,137.03,40.22,79.6,1,132.489732,8E4E76,HOLD
+Source2,Fan supply,AX_L90011,L90011 / Fan supply / gauge only,L90011,115.85,42.85,76.52,126.15,53.15,79.6,1,326.7572,334757,HOLD
+Source2,Fan supply,AX_U90145,U90145 / Fan supply / gauge only,U90145,127.0,42.5,78.1,133.0,47.5,79.6,1,45.0,172D3A,HOLD
+Source2,Fan supply,AX_C90196,C90196 / Fan supply / gauge only,C90196,126.95,47.9,75.6,133.05,53.3,79.6,1,131.76,D99749,HOLD
+Source2,Fan supply,AX_C90221,C90221 / Fan supply / gauge only,C90221,133.5,42.5,74.1,140.0,48.0,79.6,1,196.625,D99749,HOLD
+Source2,Fan supply,AX_C90197,C90197 / Fan supply / gauge only,C90197,133.5,48.5,76.8,137.0,51.3,79.6,1,27.44,D99749,HOLD
+Source2,Fan supply,AX_C90222,C90222 / Fan supply / gauge only,C90222,137.5,48.5,76.8,141.0,51.3,79.6,1,27.44,D99749,HOLD
+Source2,Fan supply,AX_U90170,U90170 / Fan supply / gauge only,U90170,115.5,54.0,78.1,121.5,59.0,79.6,1,45.0,172D3A,HOLD
+Source2,Fan supply,AX_Q90011,Q90011 / Fan supply / gauge only,Q90011,122.0,54.0,78.1,125.0,57.0,79.6,1,13.5,172D3A,HOLD
+Source2,Fan supply,AX_Q90012,Q90012 / Fan supply / gauge only,Q90012,125.5,54.0,78.1,128.5,57.0,79.6,1,13.5,172D3A,HOLD
+Source2,Fan supply,AX_C90223,C90223 / Fan supply / gauge only,C90223,129.0,54.0,78.1,131.3,55.5,79.6,1,5.175,D99749,HOLD
+Source2,Fan supply,AX_C90224,C90224 / Fan supply / gauge only,C90224,132.2,54.0,78.1,134.5,55.5,79.6,1,5.175,D99749,HOLD
+Source2,Fan supply,AX_C90225,C90225 / Fan supply / gauge only,C90225,135.4,54.0,78.1,137.7,55.5,79.6,1,5.175,D99749,HOLD
+Source2,Fan supply,AX_C90226,C90226 / Fan supply / gauge only,C90226,138.6,54.0,78.1,140.9,55.5,79.6,1,5.175,D99749,HOLD
+Source2,Fan supply,AX_C90227,C90227 / Fan supply / gauge only,C90227,129.0,56.4,78.1,131.3,57.9,79.6,1,5.175,D99749,HOLD
+Source2,Fan supply,AX_C90228,C90228 / Fan supply / gauge only,C90228,132.2,56.4,78.1,134.5,57.9,79.6,1,5.175,D99749,HOLD
+Source2,Fan supply,AX_C90229,C90229 / Fan supply / gauge only,C90229,135.4,56.4,78.1,137.7,57.9,79.6,1,5.175,D99749,HOLD
+Source2,Fan supply,AX_R90204,R90204 / Fan supply / gauge only,R90204,115.5,59.8,78.6,117.5,60.8,79.6,1,2.0,9BAAAF,HOLD
+Source2,Fan supply,AX_R90322,R90322 / Fan supply / gauge only,R90322,118.25,59.8,78.6,120.25,60.8,79.6,1,2.0,9BAAAF,HOLD
+Source2,Fan supply,AX_R90323,R90323 / Fan supply / gauge only,R90323,121.0,59.8,78.6,123.0,60.8,79.6,1,2.0,9BAAAF,HOLD
+Source2,Fan supply,AX_R90324,R90324 / Fan supply / gauge only,R90324,123.75,59.8,78.6,125.75,60.8,79.6,1,2.0,9BAAAF,HOLD
+Source2,Fan supply,AX_R90325,R90325 / Fan supply / gauge only,R90325,126.5,59.8,78.6,128.5,60.8,79.6,1,2.0,9BAAAF,HOLD
+Source2,Fan supply,AX_R90326,R90326 / Fan supply / gauge only,R90326,129.25,59.8,78.6,131.25,60.8,79.6,1,2.0,9BAAAF,HOLD
+Source2,Fan supply,AX_R90327,R90327 / Fan supply / gauge only,R90327,132.0,59.8,78.6,134.0,60.8,79.6,1,2.0,9BAAAF,HOLD
+Source2,Fan supply,AX_R90328,R90328 / Fan supply / gauge only,R90328,134.75,59.8,78.6,136.75,60.8,79.6,1,2.0,9BAAAF,HOLD
+Source2,Fan supply,AX_R90329,R90329 / Fan supply / gauge only,R90329,137.5,59.8,78.6,139.5,60.8,79.6,1,2.0,9BAAAF,HOLD
+Source2,Fan supply,AX_R90330,R90330 / Fan supply / gauge only,R90330,140.25,59.8,78.6,142.25,60.8,79.6,1,2.0,9BAAAF,HOLD
+Source2,Fan supply,AX_R90331,R90331 / Fan supply / gauge only,R90331,115.5,61.7,78.6,117.5,62.7,79.6,1,2.0,9BAAAF,HOLD
+Source2,Fan supply,AX_R90332,R90332 / Fan supply / gauge only,R90332,118.25,61.7,78.6,120.25,62.7,79.6,1,2.0,9BAAAF,HOLD
+Source2,Fan supply,AX_R90333,R90333 / Fan supply / gauge only,R90333,121.0,61.7,78.6,123.0,62.7,79.6,1,2.0,9BAAAF,HOLD
+Source2,Fan supply,AX_R90334,R90334 / Fan supply / gauge only,R90334,123.75,61.7,78.6,125.75,62.7,79.6,1,2.0,9BAAAF,HOLD
+Source2,Fan supply,AX_R90335,R90335 / Fan supply / gauge only,R90335,126.5,61.7,78.6,128.5,62.7,79.6,1,2.0,9BAAAF,HOLD
+Source2,Fan supply,AX_R90336,R90336 / Fan supply / gauge only,R90336,129.25,61.7,78.6,131.25,62.7,79.6,1,2.0,9BAAAF,HOLD
+Source2,Fan supply,AX_R90337,R90337 / Fan supply / gauge only,R90337,132.0,61.7,78.6,134.0,62.7,79.6,1,2.0,9BAAAF,HOLD
+Source2,Fan supply,AX_R90338,R90338 / Fan supply / gauge only,R90338,134.75,61.7,78.6,136.75,62.7,79.6,1,2.0,9BAAAF,HOLD
 Source3,Dock,MECH_Dock,D10  /  Insulated load stop,D10,254.0,11.0,16.0,258.0,18.0,23.0,1,189.270086,93A9AC,HOLD
 Source3,Dock,MECH_Dock001,D10  /  Insulated load stop,D10,254.0,11.0,85.0,258.0,18.0,92.0,1,189.270086,93A9AC,HOLD
 Source3,Dock,MECH_Dock002,D10  /  Insulated load stop,D10,254.0,156.0,16.0,258.0,163.0,23.0,1,189.270086,93A9AC,HOLD
@@ -3578,3 +3719,60 @@ Source3,FuseLeads,FS_Fork,J104.1 / BUS_TAP insulated dual ferrule,W06,209.0,95.0
 Source3,FuseLeads,FS_Guide14,T14 / split insulating cable anchor to A housing,W07,200.0,70.0,31.0,208.0,76.0,38.0,1,260.601776,07877A,HOLD
 Source3,FuseLeads,FS_Guide15,T15 / insulated cable anchor to A housing,W08,200.0,71.0,18.0,210.0,76.0,25.0,1,311.199439,07877A,HOLD
 Source3,FuseLeads,FS_Guide16,T16 / insulated cable anchor to B housing,W09,222.0,77.0,18.0,230.0,82.0,25.0,1,242.013563,07877A,HOLD
+Source3,Tee drive,AX_TeeWeb,RFQ insulated insert / P1 / gauge only,,209.5,46.5,19.5,227.5,78.5,20.65,1,535.6125,06748C,HOLD
+Source3,Tee drive,AX_U90138,U90138 / TPSI3052-Q1 DWZ / gauge only,U90138,218.475,56.95,20.85,224.725,65.05,23.45,1,131.625,172D3A,HOLD
+Source3,Tee drive,AX_DWZPrimary,U90138 / Primary row and TI land span / gauge only,,219.395,65.05,20.65,223.805,67.35,22.15,4,3.444,C0D3D9,HOLD
+Source3,Tee drive,AX_DWZSecondary,U90138 / Secondary row and TI land span / gauge only,,219.395,54.65,20.65,223.805,56.95,22.15,4,3.444,C0D3D9,HOLD
+Source3,Tee drive,AX_U90137,U90137 / Tee drive / gauge only,U90137,218.25,67.7,20.65,223.25,72.7,22.65,1,50.0,172D3A,HOLD
+Source3,Tee drive,AX_C90193,C90193 / Tee drive / gauge only,C90193,215.35,47.0,20.65,220.85,53.5,24.15,1,125.125,D99749,HOLD
+Source3,Tee drive,AX_C90194,C90194 / Tee drive / gauge only,C90194,221.3,47.0,20.65,226.8,53.5,24.15,1,125.125,D99749,HOLD
+Source3,Tee drive,AX_R90199,R90199 / Tee drive / gauge only,R90199,210.3,52.8,20.65,212.3,53.8,21.65,1,2.0,9BAAAF,HOLD
+Source3,Tee drive,AX_R90202,R90202 / Tee drive / gauge only,R90202,212.8,52.8,20.65,214.8,53.8,21.65,1,2.0,9BAAAF,HOLD
+Source3,Tee drive,AX_C90195,C90195 / Tee drive / gauge only,C90195,211.35,65.8,20.65,217.85,71.3,26.15,1,196.625,D99749,HOLD
+Source3,Tee drive,AX_C90191,C90191 / Tee drive / gauge only,C90191,212.8,71.8,20.65,215.1,73.3,22.15,1,5.175,D99749,HOLD
+Source3,Tee drive,AX_C90192,C90192 / Tee drive / gauge only,C90192,215.5,71.8,20.65,217.8,73.3,22.15,1,5.175,D99749,HOLD
+Source3,Tee drive,AX_R90196,R90196 / Tee drive / gauge only,R90196,223.8,67.8,20.65,224.8,69.8,21.65,1,2.0,9BAAAF,HOLD
+Source3,Tee drive,AX_R90201,R90201 / Tee drive / gauge only,R90201,223.8,70.4,20.65,224.8,72.4,21.65,1,2.0,9BAAAF,HOLD
+Source3,Tee drive,AX_R90200,R90200 / Tee drive / gauge only,R90200,213.25,74.5,20.65,219.25,77.5,21.65,1,18.0,9BAAAF,HOLD
+Source3,Tee drive,AX_TAPG,TAPG / paired drop into P1 / gauge only,,212.3,54.8,20.65,213.7,56.2,33.0,1,19.011348,E07635,HOLD
+Source3,Tee drive,AX_TAPSS,TAPSS / paired drop into P1 / gauge only,,214.3,54.8,20.65,215.7,56.2,33.0,1,19.011348,E07635,HOLD
+Source3,Tee drive,AX_TeeStem,P1 insert / paired dielectric guide / gauge only,,212.0,54.6,20.65,216.0,58.6,33.0,1,159.577304,6C98AB,HOLD
+Source3,Fan supply,AX_FanBond,S05 / insulating bond / gauge only,,201.5,16.5,80.75,224.0,63.5,81.0,1,178.3125,00B590,HOLD
+Source3,Fan supply,AX_FanWeb,RFQ insulated insert / B1401 / gauge only,,201.0,16.0,79.6,229.0,64.0,80.75,1,1007.4,06748C,HOLD
+Source3,Fan supply,AX_R90339,R90339 / Fan supply / gauge only,R90339,217.0,29.6,77.6,221.0,32.6,79.6,1,24.0,9BAAAF,HOLD
+Source3,Fan supply,AX_D90011,D90011 / Fan supply / gauge only,D90011,216.0,25.5,76.6,222.0,28.7,79.6,1,57.6,8E4E76,HOLD
+Source3,Fan supply,AX_D90012,D90012 / Fan supply / gauge only,D90012,214.9,34.0,76.98,223.03,40.22,79.6,1,132.489732,8E4E76,HOLD
+Source3,Fan supply,AX_L90011,L90011 / Fan supply / gauge only,L90011,201.85,42.85,76.52,212.15,53.15,79.6,1,326.7572,334757,HOLD
+Source3,Fan supply,AX_U90145,U90145 / Fan supply / gauge only,U90145,213.0,42.5,78.1,219.0,47.5,79.6,1,45.0,172D3A,HOLD
+Source3,Fan supply,AX_C90196,C90196 / Fan supply / gauge only,C90196,212.95,47.9,75.6,219.05,53.3,79.6,1,131.76,D99749,HOLD
+Source3,Fan supply,AX_C90221,C90221 / Fan supply / gauge only,C90221,219.5,42.5,74.1,226.0,48.0,79.6,1,196.625,D99749,HOLD
+Source3,Fan supply,AX_C90197,C90197 / Fan supply / gauge only,C90197,219.5,48.5,76.8,223.0,51.3,79.6,1,27.44,D99749,HOLD
+Source3,Fan supply,AX_C90222,C90222 / Fan supply / gauge only,C90222,223.5,48.5,76.8,227.0,51.3,79.6,1,27.44,D99749,HOLD
+Source3,Fan supply,AX_U90170,U90170 / Fan supply / gauge only,U90170,201.5,54.0,78.1,207.5,59.0,79.6,1,45.0,172D3A,HOLD
+Source3,Fan supply,AX_Q90011,Q90011 / Fan supply / gauge only,Q90011,208.0,54.0,78.1,211.0,57.0,79.6,1,13.5,172D3A,HOLD
+Source3,Fan supply,AX_Q90012,Q90012 / Fan supply / gauge only,Q90012,211.5,54.0,78.1,214.5,57.0,79.6,1,13.5,172D3A,HOLD
+Source3,Fan supply,AX_C90223,C90223 / Fan supply / gauge only,C90223,215.0,54.0,78.1,217.3,55.5,79.6,1,5.175,D99749,HOLD
+Source3,Fan supply,AX_C90224,C90224 / Fan supply / gauge only,C90224,218.2,54.0,78.1,220.5,55.5,79.6,1,5.175,D99749,HOLD
+Source3,Fan supply,AX_C90225,C90225 / Fan supply / gauge only,C90225,221.4,54.0,78.1,223.7,55.5,79.6,1,5.175,D99749,HOLD
+Source3,Fan supply,AX_C90226,C90226 / Fan supply / gauge only,C90226,224.6,54.0,78.1,226.9,55.5,79.6,1,5.175,D99749,HOLD
+Source3,Fan supply,AX_C90227,C90227 / Fan supply / gauge only,C90227,215.0,56.4,78.1,217.3,57.9,79.6,1,5.175,D99749,HOLD
+Source3,Fan supply,AX_C90228,C90228 / Fan supply / gauge only,C90228,218.2,56.4,78.1,220.5,57.9,79.6,1,5.175,D99749,HOLD
+Source3,Fan supply,AX_C90229,C90229 / Fan supply / gauge only,C90229,221.4,56.4,78.1,223.7,57.9,79.6,1,5.175,D99749,HOLD
+Source3,Fan supply,AX_R90204,R90204 / Fan supply / gauge only,R90204,201.5,59.8,78.6,203.5,60.8,79.6,1,2.0,9BAAAF,HOLD
+Source3,Fan supply,AX_R90322,R90322 / Fan supply / gauge only,R90322,204.25,59.8,78.6,206.25,60.8,79.6,1,2.0,9BAAAF,HOLD
+Source3,Fan supply,AX_R90323,R90323 / Fan supply / gauge only,R90323,207.0,59.8,78.6,209.0,60.8,79.6,1,2.0,9BAAAF,HOLD
+Source3,Fan supply,AX_R90324,R90324 / Fan supply / gauge only,R90324,209.75,59.8,78.6,211.75,60.8,79.6,1,2.0,9BAAAF,HOLD
+Source3,Fan supply,AX_R90325,R90325 / Fan supply / gauge only,R90325,212.5,59.8,78.6,214.5,60.8,79.6,1,2.0,9BAAAF,HOLD
+Source3,Fan supply,AX_R90326,R90326 / Fan supply / gauge only,R90326,215.25,59.8,78.6,217.25,60.8,79.6,1,2.0,9BAAAF,HOLD
+Source3,Fan supply,AX_R90327,R90327 / Fan supply / gauge only,R90327,218.0,59.8,78.6,220.0,60.8,79.6,1,2.0,9BAAAF,HOLD
+Source3,Fan supply,AX_R90328,R90328 / Fan supply / gauge only,R90328,220.75,59.8,78.6,222.75,60.8,79.6,1,2.0,9BAAAF,HOLD
+Source3,Fan supply,AX_R90329,R90329 / Fan supply / gauge only,R90329,223.5,59.8,78.6,225.5,60.8,79.6,1,2.0,9BAAAF,HOLD
+Source3,Fan supply,AX_R90330,R90330 / Fan supply / gauge only,R90330,226.25,59.8,78.6,228.25,60.8,79.6,1,2.0,9BAAAF,HOLD
+Source3,Fan supply,AX_R90331,R90331 / Fan supply / gauge only,R90331,201.5,61.7,78.6,203.5,62.7,79.6,1,2.0,9BAAAF,HOLD
+Source3,Fan supply,AX_R90332,R90332 / Fan supply / gauge only,R90332,204.25,61.7,78.6,206.25,62.7,79.6,1,2.0,9BAAAF,HOLD
+Source3,Fan supply,AX_R90333,R90333 / Fan supply / gauge only,R90333,207.0,61.7,78.6,209.0,62.7,79.6,1,2.0,9BAAAF,HOLD
+Source3,Fan supply,AX_R90334,R90334 / Fan supply / gauge only,R90334,209.75,61.7,78.6,211.75,62.7,79.6,1,2.0,9BAAAF,HOLD
+Source3,Fan supply,AX_R90335,R90335 / Fan supply / gauge only,R90335,212.5,61.7,78.6,214.5,62.7,79.6,1,2.0,9BAAAF,HOLD
+Source3,Fan supply,AX_R90336,R90336 / Fan supply / gauge only,R90336,215.25,61.7,78.6,217.25,62.7,79.6,1,2.0,9BAAAF,HOLD
+Source3,Fan supply,AX_R90337,R90337 / Fan supply / gauge only,R90337,218.0,61.7,78.6,220.0,62.7,79.6,1,2.0,9BAAAF,HOLD
+Source3,Fan supply,AX_R90338,R90338 / Fan supply / gauge only,R90338,220.75,61.7,78.6,222.75,62.7,79.6,1,2.0,9BAAAF,HOLD

@@ -24,7 +24,61 @@ def valid(name):
         assert step.read().strip().endswith(b'END-ISO-10303-21;')
 
 source={key:r for (_,key),r in inventory('Source').items()}
-assert len(source)==826
+assert len(source)==883
+# Allocation gauges are charged to their existing I1 part owners.
+valid('Auxiliary')
+loose={k:r for (_,k),r in inventory('Auxiliary').items()}
+auxhead={k:r for (u,k),r in inventory('Deployed').items() if u=='Head' and k.startswith('AX_')}
+auxsrc={k:r for k,r in source.items() if k.startswith('AX_')}
+assert len(auxhead)==27 and len(auxsrc)==57 and set(loose)==set(auxhead)|set(auxsrc)
+for k,r in {**auxhead,**auxsrc}.items():
+    alt=loose[k]
+    assert alt['unit']==r['deck'] and all(r[f]==alt[f] for f in ('item','rgb','title','solids','volume_mm3')),k
+auxread,=rows('AuxiliaryReopen')
+assert int(auxread['objects'])==len(loose) and auxread['FCStd_solids']==auxread['STEP_solids']=='90'
+assert auxread['valid']=='PASS' and auxread['release']=='HOLD'
+owners={'Tee drive':'Disconnect','Fan supply':'Cooling','Head bias':'HeadBias'}
+env={r['Ref']:r for r in rows('../../electronics/interfaces/Envelopes')}
+bom={r['Ref']:r for r in rows('../../electronics/interfaces/Parts')}
+fitted={r['ref']:r for r in rows('AuxFit')}
+assert len(fitted)==sum(bool(r['item']) for r in loose.values())
+assert set(fitted)=={r['item'] for r in loose.values() if r['item']}
+for ref,m in fitted.items():
+    reg=env[ref]
+    assert reg['Assembly']==owners[m['deck']] and reg['Kind']==bom[ref]['Kind']=='BUY',ref
+    assert int(reg['Compact_qty'])==(1 if m['deck']=='Head bias' else 3)
+    assert reg['MPN']==bom[ref]['MPN']==m['mpn'],ref
+    size=sorted(float(m[d+'1'])-float(m[d+'0']) for d in 'xyz')
+    requested=sorted(float(reg[d+'_mm']) for d in 'LWH')
+    assert all(a+1.e-6>=b for a,b in zip(size,requested)),(ref,size,requested)
+    assert float(m['after_0.20_mm'])>0 and m['status']=='HOLD'
+for k,r in {'U90007':'SCWN03A-05','U90010':'SCWN03A-12','U90138':'TPSI3052QDWZRQ1',
+            'U90137':'UCC27511DBVR','U90145':'LTC3115IDHD-1#PBF','U90170':'TPS26600RHFR'}.items():
+    assert fitted[k]['mpn']==r
+assert 'R90198' not in fitted and bom['R90198']['Kind']=='DNP'
+limits=rows('AuxLimits')
+assert {r['deck'] for r in limits if r['check']=='nearest outside support' and float(r['remaining_mm'])>0}==set(owners)
+assert any(r['check']=='TI land rows only' and float(r['nominal_mm'])==9.1 for r in limits)
+trials=rows('AuxTrials')
+assert sum(' prior ' in r['test'] for r in trials)==18
+assert sum(r['test']=='closed top access' and int(r['hits'])>0 for r in trials)==3
+assert {r['check'] for r in limits if float(r['remaining_mm'])<0}=={
+    'base stack','roof stack or bay','rejected C90192 offset'}
+assert sum(r['check']=='controlled bond line' and float(r['remaining_mm'])==.2 for r in limits)==2
+assert all(int(r['hits']) for r in trials if r['deck']!='Head bias')
+runs=rows('AuxRuns')
+assert len(runs)==16 and all(float(r['residual_mm'])>0 and r['status']=='HOLD' for r in runs)
+pins={(r['Ref'],r['Pin']):r['Net'] for r in rows('../../electronics/interfaces/Pins')}
+for ref,out in [('U90007','BUS_5V'),('U90010','BR12')]:
+    nets={'2':'AUX_R','3':'AUX_R','9':'-','11':'-','14':out,'16':'BUS_RET','22':'HOLD12','23':'HOLD12'}
+    for pin,net in nets.items():
+        assert pins[ref,pin]==net and 'AX_Pin'+ref+'_'+pin in auxhead
+for ref,nets in [('J2101','BUS_5V BUS_RET'),('B1401','COIL12 PGND FAN_RPM FAN_PWM'),
+                 ('Q90009','TAPG TEE_F TAPSS'),('U90138','TEE_EN12 TEE_PX TEE_PRI PGND TAPSS TEE_M TEE_H TAPDRV')]:
+    assert all(pins[ref,str(i)]==v for i,v in enumerate(nets.split(),1))
+assert {r['net'] for r in rows('AuxRoutes')}=={n for (ref,_),n in pins.items() if ref in ('J2101','B1401')}
+print('Auxiliary',len(fitted),'gauged parts,',len(loose),'features / HOLD')
+
 assert not {f'MECH_Interfaces{i:03d}' for i in range(1,7)} & source.keys()
 assert not {'MECH_Panel014','MECH_Panel015','W01_W01','W01_W02'} & source.keys()
 assert {'FS_Pivot','FS_Door','FS_Lock','FS_Danger','FS_TeeBoot','FS_W01','FS_W02'}<=source.keys()
@@ -113,6 +167,14 @@ for name in ['Source','Packed','Deployed']:
             assert all(m[k]==r[k] for k in ('title','deck','solids','item','rgb')),key
             for field,d in zip('x0 y0 z0 x1 y1 z1'.split(),delta):
                 assert abs(float(m[field])+d-float(r[field]))<.0001,(name,unit,key,field)
+    for key,expected in auxhead.items():
+        # The stowed head turns +90 degrees about Z.
+        q=objects.pop(('Head',key))
+        assert all(q[f]==expected[f] for f in ('title','deck','solids','item','rgb','volume_mm3'))
+        fields='x0 y0 z0 x1 y1 z1'.split()
+        x,y,z,X,Y,Z=[float(expected[f]) for f in fields]
+        target=(299-Y,262+x,6+z,299-y,262+X,6+Z) if pack else (x,y,z,X,Y,Z)
+        assert max(abs(float(q[f])-v) for f,v in zip(fields,target))<.0001,(name,key)
     assert base.keys()==objects.keys()
     # Only the front guards and deployed H01 geometry change. The
     # terminated leads retain their length. The bisection in harness.py

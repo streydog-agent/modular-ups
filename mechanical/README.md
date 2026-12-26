@@ -2,15 +2,19 @@
 
 **HOLD for engineering review.** Both 10 µH AGP2923-103KL inductors and the existing APL90 reservoir now terminate directly on Power. The two front extensions free the back of the board for these three parts. Each source still contains two PCBs. The clearance checks below apply to the modeled parts and specified sensitivities. **C502 is inverted** in the illustrated source. The vendor documents upright through horizontal mounting. No operating pose has been approved. Hardware qualification, procurement and energized operation remain on hold.
 
+**Auxiliary power review.** [Inspect the three inserts](Auxiliary.md) for the tee switch, fan supply and independent head bias. The source and kit assemblies include the proposed supports, package volumes and critical pin projections. The head wiring study clears the lid. The existing roof blocks a direct fan feed. A separate test on a copy examines a sealed feedthrough. These RFQ allocations have no released wiring, tooling, thermal or electrical qualification.
+
 **Start with the assemblies in this directory.** The [component models](parts/README.md) supply housing, controller and dock geometry. The [kit code](kit/) positions the case, clamps and auxiliary hardware. [Assembly tools](tools/) build and inspect the active boards. [Reports](reports/) hold the matching inventories and check results.
 
 ![Power module with the two inductors, cooling pads and inverted capacitor on the populated board](views/Direct.png)
 
 | Seated model | FreeCAD | STEP | Inventory | Interference screen | Native and STEP readback |
 |---|---|---|---|---|---|
-| One source | [Source.FCStd](Source.FCStd) | [Source.step](Source.step) | [826](reports/Source.csv) | [Source](reports/SourceAudit.csv) | [Results](reports/SourceReopen.csv) |
-| Packed kit | [Packed.FCStd](Packed.FCStd) | [Packed.step](Packed.step) | [3,579](reports/Packed.csv) | [Packed](reports/PackedAudit.csv) | [Results](reports/PackedReopen.csv) |
-| Deployed kit | [Deployed.FCStd](Deployed.FCStd) | [Deployed.step](Deployed.step) | [3,579](reports/Deployed.csv) | [Deployed](reports/DeployedAudit.csv) | [Results](reports/DeployedReopen.csv) |
+| One source | [Source.FCStd](Source.FCStd) | [Source.step](Source.step) | [883](reports/Source.csv) | [Source](reports/SourceAudit.csv) | [Results](reports/SourceReopen.csv) |
+| Packed kit | [Packed.FCStd](Packed.FCStd) | [Packed.step](Packed.step) | [3,777](reports/Packed.csv) | [Packed](reports/PackedAudit.csv) | [Results](reports/PackedReopen.csv) |
+| Deployed kit | [Deployed.FCStd](Deployed.FCStd) | [Deployed.step](Deployed.step) | [3,777](reports/Deployed.csv) | [Deployed](reports/DeployedAudit.csv) | [Results](reports/DeployedReopen.csv) |
+
+Open [Auxiliary.FCStd](Auxiliary.FCStd) or [Auxiliary.step](Auxiliary.step) to compare the three inserts at the same scale. Use the **Tee drive** and **Fan supply** groups in Source, and the **Head bias** group in either kit, to inspect their installed context. [Package clearances](reports/AuxFit.csv) are measured there.
 
 In Source, toggle a deck with Space. The trunk and reserved volumes start hidden. The front face opens in the installed pose. The **Inspection only / poses in mm** sheet (Review) accepts 0 to 45 mm in **B2** for an exploded inspection. Return to 0 mm for measurement. Power includes both inductors, their copper walls and solder. Supports includes their independent floor mounts and the capacitor restraints. Cooling contains the collectors, insulating stack and diode pads. The exploded display illustrates grouping only. Its displacements do not certify assembly motion.
 
@@ -165,7 +169,7 @@ The 0.45 relative-closure sensitivity follows [W01](https://github.com/streydog-
 
 [Clearances](reports/Clearances.csv), [contact checks](reports/Contacts.csv), [adverse shapes](reports/Adverse.csv) and [stack sensitivities](reports/Stacks.csv) separate nominal fits from failure cases. Retain and guide M06 through the side passage. A 0.05 residual cannot support an uncontrolled hand bend. The J589 jacket also leaves 0.05 to Control under this trial. For opposite 0.45 movement of the two windings the remaining case clearance is 1.13. Require a go/no-go check over the entire route plus a qualified strain restraint, vibration and thermal-cycle test. The [bond insets](reports/Pads.csv) on J589 and J562 are 0.90. The fixed J563 joint keeps an inherited 0.20 inset, leaving 0.05 under a 0.15 assembly target. A 0.45 placement error would overrun it by 0.25. Gauge and secure the joint separately. The T1-to-C527.2 diagonal allowance of 0.5483 also disappears under 0.45 approach plus 0.10 solder overrun. Inspect fillets, control T1 with a fixture and provide qualified insulation around the shoe. See the [independent review](../verification/review/).
 
-All [16 populated loose-board approaches](reports/Access.csv) clear an ideal straight Ø1.4 inspection probe. Closed access is obstructed. Eight inherited driver gauges clear the changes. [Roof lifts](reports/Lift.csv) check eight sampled offsets through 40 after fastener removal and release of thermal bonds. This board inspection gives no solder tool, hot work or powered access approval.
+All [16 populated loose-board approaches](reports/Access.csv) clear an ideal straight Ø1.4 inspection probe. Closed access is obstructed. Eight inherited driver gauges clear the changes. [Roof lifts](reports/Lift.csv) check eight sampled offsets through 40 after fastener removal and release of thermal bonds. The fan supply moves with S05. This trial assumes disconnection of auxiliary leads first. This board inspection gives no solder tool, hot work or powered access approval.
 
 ## Kit and repeatability
 
@@ -173,13 +177,13 @@ All [16 populated loose-board approaches](reports/Access.csv) clear an ideal str
 
 ![Open compact transit case](views/Packed.png)
 
-Both kit configurations keep ten board copies, all three identical sources at 86 pitch, the unchanged head, tail, six clamps and six stored or deployed leads. Occupied packed dimensions remain **314 × 282 × 224 mm**, or **19.834752 L** nominal. The [high-side stack](reports/Case.csv) can exceed 20 L. Lead bend and insulation tolerances, complete protection and connections, spare parts, batteries and unplaced electronics remain outside this fit claim.
+Both kit configurations keep ten board copies, all three identical sources at 86 pitch, the head with its bias allocation, tail, six clamps and six stored or deployed leads. Occupied packed dimensions remain **314 × 282 × 224 mm**, or **19.834752 L** nominal. The [high-side stack](reports/Case.csv) can exceed 20 L. Lead bend and insulation tolerances, complete protection and connections, spare parts, batteries and unplaced electronics remain outside this fit claim.
 
 Each assembly is screened for solid common volume greater than 0.00001 mm³ after a positive three-axis box filter. The two kit poses reuse checked source-internal pairs only after rigid placement and solid inventory verification. The [source](reports/SourceClashes.csv), [packed](reports/PackedClashes.csv) and [deployed](reports/DeployedClashes.csv) reports document intersections. Reopening checks every native member, the 30 and 0 mm inspection poses, and STEP validity, aggregate volume, bounds and solid count.
 
 Run with Debian FreeCAD 1.0, KiCad 9 Python bindings and optionally Blender 4.3. Run in this directory. The wrapper creates a temporary settings directory. The geometry and all modes regenerate the files locally and can take several minutes. Rebuild the separate [GO plate](../verification/review/) first if the aperture drawing changes.
 
-The default `bash rebuild.sh` runs `verify`. It compares fresh FCStd and STEP readbacks with the saved `*Reopen.csv` reports for Source, Packed, Deployed and Nest. It also reopens the native Service view and recomputes the fuse contact, fit and motion reports. A missing or changed report fails verification. Only `geometry` and `all` replace these reports. Run regeneration in a separate worktree and review the differences.
+The default `bash rebuild.sh` runs `verify`. It compares fresh FCStd and STEP readbacks with the saved `*Reopen.csv` reports for Source, Packed, Deployed, Auxiliary and Nest. It remeasures the auxiliary package gaps and obstruction trials against the occupied source and head. It also reopens the native Service view and recomputes the fuse contact, fit and motion reports. A missing or changed report fails verification. Only `geometry` and `all` replace these reports. Run regeneration in a separate worktree and review the differences.
 
 ```sh
 bash rebuild.sh audit      # Live PCB extraction against the stored mechanical ledger
