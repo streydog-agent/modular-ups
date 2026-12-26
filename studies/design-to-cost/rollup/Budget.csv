@@ -1,0 +1,13 @@
+case,rows,usd,left_1500_usd,left_2000_usd,scope,release_qty,status
+LIST,60,910.42,589.58,1089.58,Supported subset of BASE,0,HOLD
+LIMITED,68,935.64,564.36,1064.36,Limited subset of BASE,0,HOLD
+COUNTED,63,931.98,568.02,1068.02,BASE numeric stock excluding discontinued,0,HOLD
+BASE,128,1846.06,-346.06,153.94,"Exact code subset, separate study lots",0,HOLD
+TRIAL,273,3011.52,-1511.52,-1011.52,"Conditional components and stock, separate study lots",0,HOLD
+BASE_POOL,128,1838.67,-338.67,161.33,"Same SKU breaks across studies, no cross-supplier transfer or PCBA pooling",0,HOLD
+TRIAL_POOL,273,3001.96,-1501.96,-1001.96,"Same SKU breaks across studies, no cross-supplier transfer or PCBA pooling",0,HOLD
+CORE,66,993.81,506.19,1006.19,"One counted SKU per available exact MPN, four extra board lots",0,HOLD
+CORE_DUTY,66,1033.83,466.17,966.17,"Core with possible inverter duty only, other charges unresolved",0,HOLD
+PCBA_EXTRA,17,79.37,1420.63,1920.63,"Outside TRIAL, power comparison for one hypothetical assembly lot",0,HOLD
+REPACK,128,1794.60,-294.60,205.40,"BASE with SCWN 5 V and taped 2200 uF substitutions on identical sites, qualification required",0,HOLD
+TRIAL_CATALOG,180,2915.87,-1415.87,-915.87,"Trial without assembly-only price comparisons, still limited and incomplete",0,HOLD
