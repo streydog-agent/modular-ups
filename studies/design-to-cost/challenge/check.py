@@ -99,7 +99,7 @@ def challenge():
 
     path = HERE / 'Evidence.csv'
     check(sha256(path.read_bytes()).hexdigest() ==
-          'a25970bcb4b5d20a31e0515a61d9bdf44ca084153b04f5a7cc2fdbe52e0ddfb1', 'observations')
+          '6efb8c86f7d4d4e6792cd736f8684ad572f101b4ff603773581ec4d6ad1b94a2', 'observations')
     offers = {}
     for r in read(path):
         check(r['status'] == 'HOLD' and r['release_qty'] == '0', r['screen'])
@@ -139,8 +139,10 @@ def challenge():
     caps = {r['ceiling_usd']: D(r['cap_usd']) for r in read(DTC / 'rollup/Caps.csv')
             if r['group'] == 'Three reactors'}
     check(c01 == 720 and caps == {'1500': D('200.19'), '2000': D('294.32')}, 'reactor comparison')
-    for n in (18, 25, 50, 100):
+    # The next lower tier is at 500, above observed stock. Keep the 50+ rate at 100.
+    for n, expected in [(18, '171.90'), (25, '208.25'), (50, '409.00'), (100, '818.00')]:
         cost = extension(offers['SIX'], n)
+        check(cost == D(expected), f"AGP2923-103KL tier for {n}")
         print('Bodies', n, cost, 'room vs C01, 2k, 1.5k', c01 - cost,
               caps['2000'] - cost, caps['1500'] - cost)
 

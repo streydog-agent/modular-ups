@@ -33,7 +33,9 @@ The [custom requirement](../../../manufacturing/custom-parts/Inspection.csv) and
 | 18 | $9.55 | $171.90 | $548.10 | $122.42 / $28.29 |
 | 25 | $8.33 | $208.25 | $511.75 | $86.07 / −$8.06 |
 | 50 | $8.18 | $409.00 | $311.00 | −$114.68 / −$208.81 |
-| 100 | $7.15 | $715.00 | $5.00 | −$420.68 / −$514.81 |
+| 100 | $8.18 | $818.00 | −$98.00 | −$523.68 / −$617.81 |
+
+The $7.15 tier starts at 500 pieces, beyond the 259 shown in stock. At 100 pieces the 50-piece rate applies. Buying that many exceeds the entire $720 allowance by $98 before any assembly.
 
 The [proportional allocation exercise](../rollup/Caps.csv) gives all three reactors $294.32 at $2,000 and $200.19 at $1,500. The amounts left above must cover **all** remaining reactor work across the kit. With 25 bought, at least 18 must qualify even before reserving witnesses. No yield is known. At the larger ceiling the $86.07 residual would fund only 57 minutes of the $90/h proxy across three assemblies before any other material. The lower ceiling already fails this 25-piece scenario. No savings credited.
 
