@@ -1,4 +1,4 @@
-"""Native FreeCAD inspection tree and STEP interchange for the DP1 variation."""
+"""Native FreeCAD inspection tree and STEP interchange for the DP2 variation."""
 import sys,zipfile,math
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -7,13 +7,13 @@ from model import App,Part,V,rgb,bounds,write,rows
 from build import records
 D=Path(__file__).resolve().parents[1]/'reports'
 hidden={'Reserved','Frame','Connector','Panel','Trunk','Fan','Fasteners','Cooler','Dock'}
-motion={'L501':(1,0,0),'L502':(-1,0,0),'Power':(0,0,1.2),'Cooling':(0,0,2.3),
+motion={'Supports':(0,.85,-.45),'Power':(0,0,1.2),'Cooling':(0,0,2.3),
         'Control':(0,0,-.75),'Base':(0,0,-1.3),'Cooler':(0,0,3.6),'Fan':(0,0,3.6),
         'Frame':(0,-2,0),'Fasteners':(0,-2,0),'Conductors':(0,.8,.4)}
 def explode(d):
     sheet=d.addObject('Spreadsheet::Sheet','Review')
     sheet.Label='Inspection only  /  poses in mm'
-    sheet.set('A1','DP1      /      HOLD')
+    sheet.set('A1','DP2      /      HOLD')
     sheet.set('A2','Explode (0 to 45 mm)')
     sheet.set('B2','0 mm')
     sheet.set('A3','0 mm = seated')
@@ -45,7 +45,7 @@ def export(name,parts):
     pref=App.ParamGet('User parameter:BaseApp/Preferences/Document')
     pref.SetInt('CountBackupFiles',0);pref.SetBool('CreateBackupFiles',False);pref.SetBool('SaveThumbnail',False)
     App.ParamGet('User parameter:BaseApp/Preferences/View').SetBool('AnimationEnabled',False)
-    d=App.newDocument(name);d.Label='DP1   /   '+name+'   /   OCCUPIED PARTS ONLY   /   HOLD'
+    d=App.newDocument(name);d.Label='DP2   /   '+name+'   /   OCCUPIED PARTS ONLY   /   HOLD'
     groups={};source=name=='Source'
     if source:sheet=explode(d)
     for (unit,family),entries in cards.items():
@@ -62,12 +62,15 @@ def export(name,parts):
             groups[group].addObject(obj)
             obj.Label=(p.title+'    ['+p.key+']') if source else unit+'  /  '+family
             obj.Shape=p.shape if source else Part.makeCompound([q.shape for q in items])
-            for key,val in [('Members',' '.join(q.key for q in items)),('Revision','DP1'),('Status','HOLD'),
+            for key,val in [('Members',' '.join(q.key for q in items)),('Revision','DP2'),('Status','HOLD'),
                             ('Unit',unit),('DeckName',family),('Item',p.part if source else '')]:
                 obj.addProperty('App::PropertyString',key,'Inventory')
                 setattr(obj,key,val)
             obj.ViewObject.DisplayMode='Shaded';obj.ViewObject.LineWidth=1
-            if source:obj.ViewObject.ShapeColor=rgb(p.color)
+            if source:
+                obj.ViewObject.ShapeColor=rgb(p.color)
+                if p.key in ('DP2_L501','DP2_L502'):
+                    obj.ViewObject.DiffuseColor=[rgb('293842' if s.Volume>100 else 'CDD9D6') for s in p.shape.Solids for f in s.Faces]
             else:obj.ViewObject.DiffuseColor=[rgb(q.color) for q in items for face in q.shape.Faces]
         if (name=='Packed' and group in ('Lid','Clips')) or (source and group in hidden):
             groups[group].Visibility=False
@@ -111,7 +114,7 @@ def verify(name, *, regenerate=False):
         for k,s in zip(members,solids,strict=True):
             row=lookup.pop((o.Unit,k))
             assert row['deck']==o.DeckName and int(row['solids'])==len(s.Solids)
-            assert max(abs(x-float(row[field])) for x,field in zip(bounds(s),'x0 y0 z0 x1 y1 z1'.split()))<.0001
+            assert max(abs(x-float(row[field])) for x,field in zip(bounds(s),'x0 y0 z0 x1 y1 z1'.split()))<.0001,(o.Unit,k,bounds(s),row)
             assert abs(s.Volume-float(row['volume_mm3']))<max(.0001,abs(s.Volume)*1e-5)
     assert not lookup
     if name=='Source':

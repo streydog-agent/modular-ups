@@ -15,7 +15,11 @@ esac
 export PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1
 "$py" -B -c 'if not __debug__: raise SystemExit("Run with Python assertions enabled")'
 "$py" -B magnetics/check.py --check
-if [ "$mode" = quick ]; then exit 0; fi
+if [ "$mode" = quick ]; then
+    "$py" -B review/fit.py
+    "$py" -B review/cooling.py
+    exit 0
+fi
 
-"$py" -B analysis/check.py --check
+bash thermal/check.sh
 bash review/check.sh

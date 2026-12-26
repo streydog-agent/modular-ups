@@ -67,10 +67,10 @@ Open the [last full tree](https://github.com/streydog-agent/modular-ups/tree/7fc
 
 These links are for comparison only. The earlier purchasing, fabrication, assembly and commissioning records do not apply to this branch.
 
-For offline retrieval use `git show 1b243a9:ROADMAP.md` or `git worktree add --detach ../ups-history 7fcb192`. To regenerate the original DP1 PDF from history, use the handoff's [tool requirements](https://github.com/streydog-agent/modular-ups/blob/998960286ecdc7aae940325cd10ee413f7c4364e/dual-phase/README.md) and this command sequence from a full clone. The generated PDF cites paths in that historical checkout.
+For offline retrieval use `git show 1b243a9:ROADMAP.md` or `git worktree add --detach ../ups-history 7fcb192`. To regenerate the original DP2 PDF from history, use the handoff's [tool requirements](https://github.com/streydog-agent/modular-ups/blob/7fcb192cdc7b5420c7b140d3299a71171a463d19/direct-mount/README.md) and this command sequence from a full clone. The generated PDF cites paths in that historical checkout.
 
 ~~~sh
-git worktree add --detach ../ups-review 9989602
+git worktree add --detach ../ups-review 7fcb192
 out="$(mktemp -d)"
-(cd ../ups-review && python3 -B dual-phase/package/brief.py "$out")
+(cd ../ups-review && python3 -B direct-mount/package/brief.py "$out")
 ~~~

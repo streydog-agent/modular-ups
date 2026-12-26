@@ -1,67 +1,189 @@
 first,second,role,gap_mm,status
-MP_J591_Cu,MP_J591_Joint,L1_IN,0.0,HOLD
-MP_J591_Cu,MP_J591_Toe,blade fill,0.0,HOLD
-MP_J591_Toe,MP_L501_1,blade,0.0,HOLD
-MP_J591_Stay,MP_L501_Plate,saddle to yoke,0.0,HOLD
-MP_J591_Stay,MP_J591_Jacket,saddle to insulation,0.0,HOLD
-MP_J551_Cu,MP_J551_Joint,SW1,0.0,HOLD
-MP_J551_Cu,MP_J551_Toe,blade fill,0.0,HOLD
-MP_J551_Toe,MP_L501_2,blade,0.0,HOLD
-MP_J551_Stay,MP_L501_Plate,saddle to yoke,0.0,HOLD
-MP_J551_Stay,MP_J551_Jacket,saddle to insulation,0.0,HOLD
-MP_J592_Cu,MP_J592_Joint,L2_IN,0.0,HOLD
-MP_J592_Cu,MP_J592_Toe,blade fill,0.0,HOLD
-MP_J592_Toe,MP_L502_1,blade,0.0,HOLD
-MP_J592_Stay,MP_L502_Plate,saddle to yoke,0.0,HOLD
-MP_J592_Stay,MP_J592_Jacket,saddle to insulation,0.0,HOLD
-MP_J590_Cu,MP_J590_Joint,SW2,0.0,HOLD
-MP_J590_Cu,MP_J590_Toe,blade fill,0.0,HOLD
-MP_J590_Toe,MP_L502_2,blade,0.0,HOLD
-MP_J590_Stay,MP_L502_Plate,saddle to yoke,0.0,HOLD
-MP_J590_Stay,MP_J590_Jacket,saddle to insulation,0.0,HOLD
-MP_J589_Cu,MP_J589_Joint,L_IN,0.0,HOLD
-MP_J589_Cu,MP_J562_Joint,total input on Control,0.0,HOLD
-MECH_Base,MP_L501_Bond,pedestal stack,0.0,HOLD
-MP_L501_Bond,MP_L501_Pedestal,pedestal stack,0.0,HOLD
-MP_L501_Pedestal,MP_L501_Bed,pedestal stack,0.0,HOLD
-MP_L501_Bed,MP_L501_Body,pedestal stack,0.0,HOLD
-MP_L501_Body,MP_L501_Base,pedestal stack,0.0,HOLD
-MP_L501_Base,MP_L501_Plate,pedestal stack,0.0,HOLD
-MP_L501_SideL,MP_L501_Pedestal,stay attachment,0.0,HOLD
-MP_L501_SideL,MP_L501_Plate,stay attachment,0.0,HOLD
-MP_L501_SideR,MP_L501_Pedestal,stay attachment,0.0,HOLD
-MP_L501_SideR,MP_L501_Plate,stay attachment,0.0,HOLD
-MECH_Base,MP_L502_Bond,pedestal stack,0.0,HOLD
-MP_L502_Bond,MP_L502_Pedestal,pedestal stack,0.0,HOLD
-MP_L502_Pedestal,MP_L502_Bed,pedestal stack,0.0,HOLD
-MP_L502_Bed,MP_L502_Body,pedestal stack,0.0,HOLD
-MP_L502_Body,MP_L502_Base,pedestal stack,0.0,HOLD
-MP_L502_Base,MP_L502_Plate,pedestal stack,0.0,HOLD
-MP_L502_SideL,MP_L502_Pedestal,stay attachment,0.0,HOLD
-MP_L502_SideL,MP_L502_Plate,stay attachment,0.0,HOLD
-MP_L502_SideR,MP_L502_Pedestal,stay attachment,0.0,HOLD
-MP_L502_SideR,MP_L502_Plate,stay attachment,0.0,HOLD
-DP1_Q602,MP_Q602_Upper,top dielectric interface,0.0,HOLD
-MP_Q602_Upper,MP_Bridge,top dielectric interface,0.0,HOLD
-DP1_Power,MP_Q602_Lower,back of board,0.0,HOLD
-MP_Q602_Lower,MP_Collector,collector TIM,0.0,HOLD
-DP1_Q603,MP_Q603_Upper,top dielectric interface,0.0,HOLD
-MP_Q603_Upper,MP_Bridge,top dielectric interface,0.0,HOLD
-DP1_Power,MP_Q603_Lower,back of board,0.0,HOLD
-MP_Q603_Lower,MP_Collector,collector TIM,0.0,HOLD
-DP1_Q502,MP_Q502_Upper,top dielectric interface,0.0,HOLD
-MP_Q502_Upper,MP_Bridge,top dielectric interface,0.0,HOLD
-DP1_Power,MP_Q502_Lower,back of board,0.0,HOLD
-MP_Q502_Lower,MP_Collector,collector TIM,0.0,HOLD
-DP1_Q503,MP_Q503_Upper,top dielectric interface,0.0,HOLD
-MP_Q503_Upper,MP_Bridge,top dielectric interface,0.0,HOLD
-DP1_Power,MP_Q503_Lower,back of board,0.0,HOLD
-MP_Q503_Lower,MP_Collector,collector TIM,0.0,HOLD
-MP_Bridge,MP_BridgeBond,seating,0.0,HOLD
-MP_BridgeBond,MECH_Cooler,seating,0.0,HOLD
-MP_Collector,MP_CollectorBond,seating,0.0,HOLD
-MP_CollectorBond,MECH_Cooler,seating,0.0,HOLD
-DP1_D503,MECH_Cooler026,seating,0.0,HOLD
-DP1_D504,MECH_Cooler027,seating,0.0,HOLD
-MP_J589_Lower,MECH_Base,seating,0.0,HOLD
-MP_J589_Upper,MP_L502_SideR,seating,0.0,HOLD
+DP2_L501,DP2_L501_1_Solder,L1_IN termination,0.0,HOLD
+DP2_L501_1_Solder,DP2_L501_1_Wall,L1_IN termination,0.0,HOLD
+DP2_L501_1_Wall,DP2_Power,L1_IN termination,0.0,HOLD
+DP2_L501_1_Wall,DP2_Power_Lands,L1_IN termination,0.0,HOLD
+DP2_L501_1_Solder,DP2_Power_Lands,L1_IN termination,0.0,HOLD
+DP2_L501,DP2_L501_2_Solder,SW1 termination,0.0,HOLD
+DP2_L501_2_Solder,DP2_L501_2_Wall,SW1 termination,0.0,HOLD
+DP2_L501_2_Wall,DP2_Power,SW1 termination,0.0,HOLD
+DP2_L501_2_Wall,DP2_Power_Lands,SW1 termination,0.0,HOLD
+DP2_L501_2_Solder,DP2_Power_Lands,SW1 termination,0.0,HOLD
+DP2_L502,DP2_L502_1_Solder,L2_IN termination,0.0,HOLD
+DP2_L502_1_Solder,DP2_L502_1_Wall,L2_IN termination,0.0,HOLD
+DP2_L502_1_Wall,DP2_Power,L2_IN termination,0.0,HOLD
+DP2_L502_1_Wall,DP2_Power_Lands,L2_IN termination,0.0,HOLD
+DP2_L502_1_Solder,DP2_Power_Lands,L2_IN termination,0.0,HOLD
+DP2_L502,DP2_L502_2_Solder,SW2 termination,0.0,HOLD
+DP2_L502_2_Solder,DP2_L502_2_Wall,SW2 termination,0.0,HOLD
+DP2_L502_2_Wall,DP2_Power,SW2 termination,0.0,HOLD
+DP2_L502_2_Wall,DP2_Power_Lands,SW2 termination,0.0,HOLD
+DP2_L502_2_Solder,DP2_Power_Lands,SW2 termination,0.0,HOLD
+DP2_C502,DP2_C502_1_Solder,CAP_P termination,0.0,HOLD
+DP2_C502_1_Solder,DP2_C502_1_Wall,CAP_P termination,0.0,HOLD
+DP2_C502_1_Wall,DP2_Power,CAP_P termination,0.0,HOLD
+DP2_C502_1_Wall,DP2_Power_Lands,CAP_P termination,0.0,HOLD
+DP2_C502_1_Solder,DP2_Power_Lands,CAP_P termination,0.0,HOLD
+DP2_C502,DP2_C502_2_Solder,PGND termination,0.0,HOLD
+DP2_C502_2_Solder,DP2_C502_2_Wall,PGND termination,0.0,HOLD
+DP2_C502_2_Wall,DP2_Power,PGND termination,0.0,HOLD
+DP2_C502_2_Wall,DP2_Power_Lands,PGND termination,0.0,HOLD
+DP2_C502_2_Solder,DP2_Power_Lands,PGND termination,0.0,HOLD
+MECH_Base,MP_L501_BondA,arch attachment,0.0,HOLD
+MP_L501_BondA,MP_L501_Stand,arch attachment,0.0,HOLD
+MECH_Base,MP_L501_BondB,arch attachment,0.0,HOLD
+MP_L501_BondB,MP_L501_Stand,arch attachment,0.0,HOLD
+MP_L501_Stand,MP_L501_Bed,magnetic support,0.0,HOLD
+MP_L501_Bed,DP2_L501,magnetic support,0.0,HOLD
+DP2_L501,MP_L501_Seat,magnetic support,0.0,HOLD
+MP_L501_Seat,DP2_Power,magnetic support,0.0,HOLD
+MECH_Base,MP_L502_BondA,arch attachment,0.0,HOLD
+MP_L502_BondA,MP_L502_Stand,arch attachment,0.0,HOLD
+MECH_Base,MP_L502_BondB,arch attachment,0.0,HOLD
+MP_L502_BondB,MP_L502_Stand,arch attachment,0.0,HOLD
+MP_L502_Stand,MP_L502_Bed,magnetic support,0.0,HOLD
+MP_L502_Bed,DP2_L502,magnetic support,0.0,HOLD
+DP2_L502,MP_L502_Seat,magnetic support,0.0,HOLD
+MP_L502_Seat,DP2_Power,magnetic support,0.0,HOLD
+DP2_C502,MP_Jacket,C502 to S30,0.0,HOLD
+MP_Jacket,MP_Collar0,C502 to S30,0.0,HOLD
+MP_Collar0,MP_Bracket0,C502 to S30,0.0,HOLD
+MP_Bracket0,MECH_Boards021,C502 to S30,0.0,HOLD
+DP2_C502,MP_Jacket,C502 to S30,0.0,HOLD
+MP_Jacket,MP_Collar1,C502 to S30,0.0,HOLD
+MP_Collar1,MP_Bracket1,C502 to S30,0.0,HOLD
+MP_Bracket1,MECH_Boards021,C502 to S30,0.0,HOLD
+MP_J589_Cu,MP_J589_Joint,power joint,0.0,HOLD
+MP_J589_Cu,MP_J562_Joint,control joint,0.0,HOLD
+MP_J589_Lower,MECH_Base,floor,0.0,HOLD
+MP_J589_Lower,MP_J589_Jacket,retainer,0.0,HOLD
+MP_M03,MECH_Power092,J553,0.0,HOLD
+MP_M03,MECH_Wiring005,R502.1,0.0,HOLD
+MP_M03,W01_G05,guide,0.0,HOLD
+MP_M04,MECH_Wiring007,R502.3,0.0,HOLD
+MP_M06,MECH_Power089,J552,0.0,HOLD
+MP_M06,W01_F563,J563 foot,0.0,HOLD
+MP_M07,MECH_Power095,J554,0.0,HOLD
+MP_M07,MP_Logic0,K90011 allocation,0.0,HOLD
+MECH_Cooler020,MECH_Fan,fan post,0.0,HOLD
+MECH_Cooler021,MECH_Fan,fan post,0.0,HOLD
+MECH_Cooler022,MECH_Fan,fan post,0.0,HOLD
+MECH_Cooler023,MECH_Fan,fan post,0.0,HOLD
+MP_FanSeal,MECH_Fan,inlet seal,0.0,HOLD
+MP_FanSeal,MECH_Cooler019,inlet seal,0.0,HOLD
+DP2_Q502,MP_Q502_Upper,upper TIM,0.0,HOLD
+MP_Q502_Upper,MP_Cap,stepped bridge,0.0,HOLD
+DP2_Q503,MP_Q503_Upper,upper TIM,0.0,HOLD
+MP_Q503_Upper,MP_Cap,stepped bridge,0.0,HOLD
+DP2_Q602,MP_Q602_Upper,upper TIM,0.0,HOLD
+MP_Q602_Upper,MP_Cap,stepped bridge,0.0,HOLD
+DP2_Q603,MP_Q603_Upper,upper TIM,0.0,HOLD
+MP_Q603_Upper,MP_Cap,stepped bridge,0.0,HOLD
+DP2_Power,MP_LEG1_Copper,thermal path,0.0,HOLD
+MP_LEG1_Copper,MP_LEG1_Mask,thermal path,0.0,HOLD
+MP_LEG1_Mask,MP_LEG1_Bond,thermal path,0.0,HOLD
+MP_LEG1_Bond,MP_LEG1_Tile,thermal path,0.0,HOLD
+MP_LEG1_Tile,MP_LEG1_Top,thermal path,0.0,HOLD
+MP_LEG1_Top,MP_Cap,thermal path,0.0,HOLD
+DP2_Power,MP_SW1_Copper,thermal path,0.0,HOLD
+MP_SW1_Copper,MP_SW1_Mask,thermal path,0.0,HOLD
+MP_SW1_Mask,MP_SW1_Bond,thermal path,0.0,HOLD
+MP_SW1_Bond,MP_SW1_Tile,thermal path,0.0,HOLD
+MP_SW1_Tile,MP_SW1_Top,thermal path,0.0,HOLD
+MP_SW1_Top,MP_Cap,thermal path,0.0,HOLD
+DP2_Power,MP_Q502_Film,thermal path,0.0,HOLD
+MP_Q502_Film,MP_Q502_Lower,thermal path,0.0,HOLD
+MP_Q502_Lower,MP_Collector,thermal path,0.0,HOLD
+DP2_D503,MP_D503_Pad,thermal path,0.0,HOLD
+MP_D503_Pad,MECH_Cooler,thermal path,0.0,HOLD
+DP2_Power,MP_LEG2_Copper,thermal path,0.0,HOLD
+MP_LEG2_Copper,MP_LEG2_Mask,thermal path,0.0,HOLD
+MP_LEG2_Mask,MP_LEG2_Bond,thermal path,0.0,HOLD
+MP_LEG2_Bond,MP_LEG2_Tile,thermal path,0.0,HOLD
+MP_LEG2_Tile,MP_LEG2_Top,thermal path,0.0,HOLD
+MP_LEG2_Top,MP_Cap,thermal path,0.0,HOLD
+DP2_Power,MP_SW2_Copper,thermal path,0.0,HOLD
+MP_SW2_Copper,MP_SW2_Mask,thermal path,0.0,HOLD
+MP_SW2_Mask,MP_SW2_Bond,thermal path,0.0,HOLD
+MP_SW2_Bond,MP_SW2_Tile,thermal path,0.0,HOLD
+MP_SW2_Tile,MP_SW2_Top,thermal path,0.0,HOLD
+MP_SW2_Top,MP_Cap,thermal path,0.0,HOLD
+DP2_Power,MP_Q602_Film,thermal path,0.0,HOLD
+MP_Q602_Film,MP_Q602_Lower,thermal path,0.0,HOLD
+MP_Q602_Lower,MP_Collector,thermal path,0.0,HOLD
+DP2_D504,MP_D504_Pad,thermal path,0.0,HOLD
+MP_D504_Pad,MECH_Cooler,thermal path,0.0,HOLD
+MP_Collector,MP_CollectorBond,roof interface,0.0,HOLD
+MP_CollectorBond,MECH_Cooler,roof interface,0.0,HOLD
+MP_Cap,MP_CapBond,roof interface,0.0,HOLD
+MP_CapBond,MECH_Cooler,roof interface,0.0,HOLD
+MECH_Cooler,MP_Root00,fin bond,0.0,HOLD
+MP_Root00,MP_Fin00,fin bond,0.0,HOLD
+MECH_Cooler,MP_Root01,fin bond,0.0,HOLD
+MP_Root01,MP_Fin01,fin bond,0.0,HOLD
+MECH_Cooler,MP_Root02,fin bond,0.0,HOLD
+MP_Root02,MP_Fin02,fin bond,0.0,HOLD
+MECH_Cooler,MP_Root03,fin bond,0.0,HOLD
+MP_Root03,MP_Fin03,fin bond,0.0,HOLD
+MECH_Cooler,MP_Root04,fin bond,0.0,HOLD
+MP_Root04,MP_Fin04,fin bond,0.0,HOLD
+MECH_Cooler,MP_Root05,fin bond,0.0,HOLD
+MP_Root05,MP_Fin05,fin bond,0.0,HOLD
+MECH_Cooler,MP_Root06,fin bond,0.0,HOLD
+MP_Root06,MP_Fin06,fin bond,0.0,HOLD
+MECH_Cooler,MP_Root07,fin bond,0.0,HOLD
+MP_Root07,MP_Fin07,fin bond,0.0,HOLD
+MECH_Cooler,MP_Root08,fin bond,0.0,HOLD
+MP_Root08,MP_Fin08,fin bond,0.0,HOLD
+MECH_Cooler,MP_Root09,fin bond,0.0,HOLD
+MP_Root09,MP_Fin09,fin bond,0.0,HOLD
+MECH_Cooler,MP_Root10,fin bond,0.0,HOLD
+MP_Root10,MP_Fin10,fin bond,0.0,HOLD
+MECH_Cooler,MP_Root11,fin bond,0.0,HOLD
+MP_Root11,MP_Fin11,fin bond,0.0,HOLD
+MECH_Cooler,MP_Root12,fin bond,0.0,HOLD
+MP_Root12,MP_Fin12,fin bond,0.0,HOLD
+MECH_Cooler,MP_Root13,fin bond,0.0,HOLD
+MP_Root13,MP_Fin13,fin bond,0.0,HOLD
+MECH_Cooler,MP_Root14,fin bond,0.0,HOLD
+MP_Root14,MP_Fin14,fin bond,0.0,HOLD
+MECH_Cooler,MP_Root15,fin bond,0.0,HOLD
+MP_Root15,MP_Fin15,fin bond,0.0,HOLD
+MECH_Cooler,MP_Root16,fin bond,0.0,HOLD
+MP_Root16,MP_Fin16,fin bond,0.0,HOLD
+MECH_Cooler,MP_Root17,fin bond,0.0,HOLD
+MP_Root17,MP_Fin17,fin bond,0.0,HOLD
+MECH_Cooler,MP_Root18,fin bond,0.0,HOLD
+MP_Root18,MP_Fin18,fin bond,0.0,HOLD
+MECH_Cooler,MP_Root19,fin bond,0.0,HOLD
+MP_Root19,MP_Fin19,fin bond,0.0,HOLD
+MECH_Cooler,MP_Root20,fin bond,0.0,HOLD
+MP_Root20,MP_Fin20,fin bond,0.0,HOLD
+MECH_Cooler,MP_Root21,fin bond,0.0,HOLD
+MP_Root21,MP_Fin21,fin bond,0.0,HOLD
+MECH_Cooler,MP_Root22,fin bond,0.0,HOLD
+MP_Root22,MP_Fin22,fin bond,0.0,HOLD
+MECH_Cooler,MP_Root23,fin bond,0.0,HOLD
+MP_Root23,MP_Fin23,fin bond,0.0,HOLD
+MECH_Cooler,MP_Root24,fin bond,0.0,HOLD
+MP_Root24,MP_Fin24,fin bond,0.0,HOLD
+MECH_Cooler,MP_Root25,fin bond,0.0,HOLD
+MP_Root25,MP_Fin25,fin bond,0.0,HOLD
+MECH_Cooler,MP_Root26,fin bond,0.0,HOLD
+MP_Root26,MP_Fin26,fin bond,0.0,HOLD
+MECH_Cooler,MP_Root27,fin bond,0.0,HOLD
+MP_Root27,MP_Fin27,fin bond,0.0,HOLD
+MECH_Cooler,MP_Root28,fin bond,0.0,HOLD
+MP_Root28,MP_Fin28,fin bond,0.0,HOLD
+MECH_Cooler,MP_Root29,fin bond,0.0,HOLD
+MP_Root29,MP_Fin29,fin bond,0.0,HOLD
+MECH_Cooler,MP_Root30,fin bond,0.0,HOLD
+MP_Root30,MP_Fin30,fin bond,0.0,HOLD
+MECH_Cooler,MP_Root31,fin bond,0.0,HOLD
+MP_Root31,MP_Fin31,fin bond,0.0,HOLD
+MECH_Cooler,MP_Root32,fin bond,0.0,HOLD
+MP_Root32,MP_Fin32,fin bond,0.0,HOLD
+MECH_Cooler,MP_Root33,fin bond,0.0,HOLD
+MP_Root33,MP_Fin33,fin bond,0.0,HOLD
+MECH_Cooler,MP_Root34,fin bond,0.0,HOLD
+MP_Root34,MP_Fin34,fin bond,0.0,HOLD

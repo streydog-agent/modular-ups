@@ -1,6 +1,6 @@
-# DP1 magnetics and component prices
+# Magnetics and component prices
 
-**Use two Coilcraft AGP2923-103KL, 10 µH each, as the DP1 design basis.** Each of the three sources has one winding per 100 kHz phase. The six bodies cost **$57.30** in this US catalog sample. **HOLD** for engineering review. No orders, builds, substitutions or powered work authorized.
+**Use two Coilcraft AGP2923-103KL, 10 µH each, as the DP2 design basis.** Each of the three sources has one winding per 100 kHz phase. The six bodies cost **$57.30** in this US catalog sample. **HOLD** for engineering review. No orders, builds, substitutions or powered work authorized.
 
 ## Why 10 µH
 
@@ -12,7 +12,7 @@ Mouser via ECIA TrustedParts US, retrieved 26 December 2026 UTC. The table holds
 | [AGP2923-103KL](https://www.trustedparts.com/en/search/AGP2923-103KL) | **10** | **8.10** | **30 / 34 / 37** | **259** | **9.55** | **19.10** | **57.30** |
 | [AGP2923-153KL](https://www.trustedparts.com/en/search/AGP2923-153KL) | 15 | 12.15 | 20.5 / 23 / 24.5 | 2,230 | 8.39 | 16.78 | 50.34 |
 
-The $6.96 premium per kit buys a useful compromise. At equal voltage and on-time, 4.7 µH gives 2.13 times the 10 µH current ramp. Interleaving can cancel input ripple while each winding still carries its own current. The 15 µH ramp is lower but the 27 A single-leg characterization target exceeds even its published 30% drop point. At 10 µH the room-temperature 10% drop point is 3 A above that target. A hypothetical 10% downward shift of that current consumes all 3 A. **27 A is a stress comparison.** Fault current may exceed it. The [electrical study](../analysis/) governs ripple, protection timing and the operating envelope.
+The $6.96 premium per kit buys a useful compromise. At equal voltage and on-time, 4.7 µH gives 2.13 times the 10 µH current ramp. Interleaving can cancel input ripple while each winding still carries its own current. The 15 µH ramp is lower but the 27 A single-leg characterization target exceeds even its published 30% drop point. At 10 µH the room-temperature 10% drop point is 3 A above that target. A hypothetical 10% downward shift of that current consumes all 3 A. **27 A is a stress comparison.** Fault current may exceed it. See the [installed loss model](../thermal/) and [independent review](../review/) for DP2. No operating envelope is qualified.
 
 [Coilcraft 932](https://www.mouser.com/datasheet/2/597/agp2923-253102.pdf) gives ±10% at 300 kHz, 0.1 Vrms. The trial multiplies minimum initial L by 0.90 for a bias sensitivity. This supplies no hot differential minimum. The separate 90% current sensitivity in [Comparison.csv](Comparison.csv) shifts the 10% bias point. Verify installed differential L, mutual coupling, temperature, transient response and both current directions across actual bias and fault excursions. Do not extrapolate the 8.1 µH model beyond characterized conditions or divide a single-leg fault equally between phases.
 
@@ -20,17 +20,17 @@ All three have nominal/max DCR 2.30/2.60 mΩ at 25 °C and reference 19/26 A at 
 
 ## Installation and alternatives
 
-[Terminals.csv](Terminals.csv) uses document 932-2's recommended **board top view** relative to the centered pin pattern, X right and Y down, in mm. Reflect Y in a Y-up frame before applying assembly rotations. Pin numbers are DP1 assignments. Keep phase 1 from J591 through L501.1–2 to J551, phase 2 from J592 through L502.1–2 to J590. No common terminal between windings.
+[Terminals.csv](Terminals.csv) uses document 932-2's recommended **board top view** relative to the centered pin pattern, X right and Y down, in mm. Reflect Y in a Y-up frame before applying assembly rotations. Pin numbers are project assignments. [Phase paths](../../electronics/PhasePaths.csv) run from R591 or R592 through L501 or L502 directly to SW1 or SW2. No common terminal between windings.
 
 * The body is 26.92 ±0.51 wide, 16.97 maximum deep and 23.24 ±0.51 high. Leads project 3.30 ±0.50. Allow 27.43 × 16.97 × 27.55 including leads. Two bodies weigh 74 g and take 54.86 mm side by side before separation. Check the actual mount, rounded reserve, electrical clearances, nearby metal and strain relief.
-* Each body needs two separate force contacts. The tin-silver over copper terminals measure 3.81 × 0.76 on a stagger of 16.51 × 5.23. Recommended rectangular board slots are 4.83 × 1.54. Four Ø1.22 mechanical pins use a 15.90 × 11.38 pattern and Ø2.24 board holes. Keep the supports electrically isolated. The dimensions describe board openings. An off-board copper frame needs its own qualified joints, independent retention and insulation. It preserves two boards per source without introducing a coil PCB.
+* Each body needs two separate force contacts. The tin-silver over copper terminals measure 3.81 × 0.76 on a stagger of 16.51 × 5.23. Recommended rectangular board slots are 4.83 × 1.54. Four Ø1.22 mechanical pins use a 15.90 × 11.38 pattern and Ø2.24 board holes. Keep the supports electrically isolated. The dimensions describe board openings. Check the [plated slots](../../electronics/Mounts.csv), unplated support bores and [independent floor supports](../../mechanical/reports/Supports.csv).
 * [Windings.csv](Windings.csv) also compares SER2918H in all three values. Six 10 µH SMD parts cost $44.94 but give a 28 A 10% point and 2.86 mΩ maximum DCR. They require a different mounting interface including the third stability pad. Resolve the listing's 20% vs the manufacturer's 10% tolerance. The 15 µH AGP4233-153ME reaches 45 A at 10% drop but six cost $112.98. Its 40.30 × 36.80 × 33.30 maximum rectangular envelope including leads exceeds the 31 mm reserve depth on every axis. None is a drop-in alternate.
 
-The visible Coilcraft sheets require prior approval for high-risk or medical use. The 932-1 PDF also contains preproduction wording in extracted text that is absent from the rendered footer. Obtain written confirmation of current production status, application approval, controlled drawings and off-board mounting suitability.
+The visible Coilcraft sheets require prior approval for high-risk or medical use. The 932-1 PDF also contains preproduction wording in extracted text that is absent from the rendered footer. Obtain written confirmation of current production status, application approval, controlled drawings and mounting suitability.
 
 ## Three priced component lines
 
-[Cost.csv](Cost.csv) marks exactly three rows DP1. Other rows are mutually exclusive price comparisons. This is a **partial subtotal** for one three-source kit. It excludes the retained Q7801 switches, controllers, passives, boards, frames, wiring, assembly, screening, freight, tariffs, taxes and other system costs. It gives no savings credit against the original kit.
+[Cost.csv](Cost.csv) retains the three DP1 prices for these unchanged parts. Other rows are mutually exclusive price comparisons. This is a **partial subtotal** for one three-source kit. It excludes the retained Q7801 switches, controllers, passives, boards, frames, wiring, assembly, screening, freight, tariffs, taxes and other system costs. It gives no savings credit against the original kit.
 
 | Population | Distributor SKU | Need | Priced | USD tier | Extension |
 |---|---|---:|---:|---:|---:|

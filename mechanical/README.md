@@ -1,106 +1,155 @@
-# DP1 · Two-phase source and compact kit
+# DP2 · Direct-mounted power assembly
 
-**Engineering review only · HOLD.** Each station uses two [10 µH Coilcraft AGP2923-103KL](../verification/magnetics/) and the two [DP1 KiCad boards](../electronics/). The modeled parts fit at nominal dimensions. The installed switch cooling exceeds the junction limit in the high-loss screen. Tolerance, insulation, service access and complete electrical installation remain open. No procurement, fabrication, assembly, power or field release.
+**HOLD for engineering review.** Both 10 µH AGP2923-103KL inductors and the existing APL90 reservoir now terminate directly on Power. The two front extensions free the back of the board for these three parts. Each source still contains two PCBs. The clearance checks below apply to the modeled parts and specified sensitivities. **C502 is inverted** in the illustrated source. The vendor documents upright through horizontal mounting. No operating pose has been approved. Hardware qualification, procurement and energized operation remain on hold.
 
 **Start with the assemblies in this directory.** The [component models](parts/README.md) supply housing, controller and dock geometry. The [kit code](kit/) positions the case, clamps and auxiliary hardware. [Assembly tools](tools/) build and inspect the active boards. [Reports](reports/) hold the matching inventories and check results.
 
-![Rear cutaway of the two reactor cradles, insulated links, Control and Power](views/Station.png)
+![Power module with the two inductors, cooling pads and inverted capacitor on the populated board](views/Direct.png)
 
-| Assembly | Editable native | STEP | Inventory | Nominal candidates | Readback |
+| Seated model | FreeCAD | STEP | Inventory | Interference screen | Native and STEP readback |
 |---|---|---|---|---|---|
-| Single source | [Source.FCStd](Source.FCStd) | [Source.step](Source.step) | [724 objects](reports/Source.csv) | [2,106](reports/SourceAudit.csv) | [3,052 solids](reports/SourceReopen.csv) |
-| Three stations in transit | [Packed.FCStd](Packed.FCStd) | [Packed.step](Packed.step) | [3,273 objects](reports/Packed.csv) | [10,462](reports/PackedAudit.csv) | [10,278 solids](reports/PackedReopen.csv) |
-| Isolated bench | [Deployed.FCStd](Deployed.FCStd) | [Deployed.step](Deployed.step) | [3,273 objects](reports/Deployed.csv) | [7,062](reports/DeployedAudit.csv) | [10,278 solids](reports/DeployedReopen.csv) |
-| Separate C02 thermal trial | [C02.FCStd](parts/fixtures/C02.FCStd) | [Replacement only](parts/fixtures/CoolingTrial.step) | [734 features](reports/C02.csv) | [Trial checks](reports/TrialFit.csv) | [17 new solids](reports/TrialReopen.csv) |
+| One source | [Source.FCStd](Source.FCStd) | [Source.step](Source.step) | [777](reports/Source.csv) | [Source](reports/SourceAudit.csv) | [Results](reports/SourceReopen.csv) |
+| Packed kit | [Packed.FCStd](Packed.FCStd) | [Packed.step](Packed.step) | [3,432](reports/Packed.csv) | [Packed](reports/PackedAudit.csv) | [Results](reports/PackedReopen.csv) |
+| Deployed kit | [Deployed.FCStd](Deployed.FCStd) | [Deployed.step](Deployed.step) | [3,432](reports/Deployed.csv) | [Deployed](reports/DeployedAudit.csv) | [Results](reports/DeployedReopen.csv) |
 
-The native files and STEP exchanges open independently of this checkout. In Source, expand a deck and use Space to toggle visibility. The enclosure, trunk, dock and external cooling groups start hidden. Change **Review → B2** from 0 mm to 30 mm to spread decks for inspection. Return to 0 mm for measurements. This movement illustrates grouping only. The kit documents group features by unit and deck with ordered keys in **Members**. Packed opens with Lid and Clips hidden. STEP includes hidden geometry at rest. Each source feature is a solid or compound with editable placement. Edit the generator dimensions to revise the shapes. Images hide selected layers and add explanatory legends.
+In Source, toggle a deck with Space. The housing, dock, trunk, fan, outer cooler and reserved volumes start hidden. The **Inspection only / poses in mm** sheet (Review) accepts 0 to 45 mm in **B2** for an exploded inspection. Return to 0 mm for measurement. Power includes both inductors, their copper walls and solder. Supports includes their independent floor mounts and the capacitor restraints. Cooling contains the collectors, insulating stack and diode pads. The exploded display illustrates grouping only. Its displacements do not certify assembly motion.
 
-## Station geometry
+Each native source part has editable placement, a persistent inventory key and a generated solid or compound. The kit files group the same members into decks for performance. Open Packed with Lid and Clips hidden, then toggle either to see the closed case. All STEP files include hidden solids at rest. Regenerate geometry from [KiCad](../electronics/), [assembly code](tools/assemble.py) and [hardware dimensions](tools/hardware.py) to revise individual shapes. Pictures selectively hide layers and add inspection legends.
 
-All dimensions are mm. X points toward the coded tail, Y to the rear and Z upward from the feet. Dock protrusions overlap the adjacent station's bounding box by design. A single occupied envelope spans 99 × 173.75 × 112 at **86 mm pitch**. [K01](https://github.com/streydog-agent/modular-ups/tree/1b243a9223437bb2b394ae6264abda0041835a56/compact-kit/) supplies the external hardware and [W01](https://github.com/streydog-agent/modular-ups/tree/1b243a9223437bb2b394ae6264abda0041835a56/studies/source-wiring/) the retained internal wire and bus envelopes.
+## Board and terminal registration
 
-| Card | KiCad local u,v to station X,Y | Front / rear Z | Fitted bodies |
+Power spans **68 × 85 mm overall**. Two 17 × 29 mm wings and two R0.80 inside corners take laminate area before drilling from 3,808 to **4,794.275 mm²**, up 25.9%. The opening preserves K501 and the inter-board loom. Both electronics clusters formerly at the rear now occupy the wings.
+
+| PCB | KiCad local coordinates → station X, Y | Front Z | Back Z | Fitted STEP bodies |
+|---|---|---:|---:|---:|
+| Power | 77 − u, 107 + v | 90.5 | 88.9 | 128 |
+| Control | 8 + u, 25 + v | 14 | 15.6 | 245 |
+
+All dimensions are in mm. +X points to the tail, +Y to the rear, +Z toward the roof. Local v starts at −29 on Power. [Extraction](tools/extract.py) reads the real [outline and milling arcs](reports/Outline.csv), [540 footprints](reports/Components.csv), [1,498 numbered pad faces](reports/Lands.csv), [30 drills](reports/Drills.csv) and project-local STEP digests. The 1.60 Power envelope includes 1.16 dielectric, six 0.070 copper layers and two 0.010 masks. On the installed card, the outer copper lies at Z88.91–88.98 and 90.42–90.49, with the outer masks at 88.90 and 90.50. The six plated inductor and reservoir terminals use 12 recessed rings, with 0.010 mask relief and solder volumes beginning at the exposed copper. Six further recesses accept the masked thermal witnesses on the Cooling deck. Hiding Cooling exposes these local cuts. Other numbered contacts use K01's 0.05 allowance beyond the mask plane for solder and component seating. Elsewhere the laminate represents the stack as a whole. Routing, tenting, resin, ordinary fillets and vias are absent from these solids. KiCad controls manufacturing data.
+
+![Power viewed from the solder side, with the two magnetic pin fields and reservoir leads exposed for inspection](views/Power.png)
+
+| Part | Center X, Y | Contact 1 | Contact 2 |
 |---|---|---|---|
-| Control · 70 × 106 | 8 + u, 25 + v | 14 / 15.6 | 245 |
-| Power · 68 × 56 | 77 − u, 107 + v | 90.5 / 88.9 | 126 |
+| L501 | 38, 148.75 | L1_IN at 35.385, 157.005 | SW1 at 40.615, 140.495 |
+| L502 | 19, 148.75 | L2_IN at 16.385, 157.005 | SW2 at 21.615, 140.495 |
+| C502 | 60, 147.5 | CAP_P at 60, 152.5 | PGND at 60, 142.5 |
 
-[Extraction](tools/extract.py) reads both native layouts. The [542 footprints](reports/Components.csv) include the package STEP digests, DNP states and transforms. [1,494 numbered pad faces](reports/Lands.csv) have 0.05 occupancy and the laminates include [20 component holes](reports/Drills.csv). CAD omits routing, vias, mask and fillets except for explicit witnesses. KiCad controls the artwork. The [Q01](https://github.com/streydog-agent/modular-ups/tree/1b243a9223437bb2b394ae6264abda0041835a56/studies/shunt-selection/) R501 aggregate shunt now sits at X63, Y102.5 on Control. Power carries R591/R592 and Q502/Q503/Q602/Q603. Two S26 interfaces remain at D503/D504. The legacy E55, S27 shoe, old MOSFET pads, single-phase exits and earlier source board population have been removed from all three assemblies. The M04/M08 label in Reserved names a legacy electronics allocation. It is independent of the retired W01 M08 conductor.
+[Registration](reports/Registration.csv) matches all 14 STEP leads to actual board openings. The inductor check independently maps [Coilcraft drawing 932-2](../verification/magnetics/) using X = Xc + y_down, Y = Yc − x_right. The four rectangular blades enter plated 1.54 × 4.83 **round-ended** slots. The eight Ø1.22 support pins enter Ø2.24 NPTHs without numbers, assigned nets or plated walls. Each force terminal and each C502 lead has a 0.025 copper wall allowance outside its intended finished opening, a filled joint witness and a 0.38 solder lip. Confirm finished dimensions, annular coverage and selective solder specifications with the fabricator. No formed phase links, link yokes, E55, auxiliary inductor PCB or remote capacitor feeder remain.
 
-![Power with both shunts, both half bridges and retained diodes, upper thermal hardware removed](views/Power.png)
+![Underside view of both reactor bodies, straight-lead capacitor and front extensions](views/Mount.png)
 
-All 13 board-to-board harness endpoints retain their positions, faces and nets. SYNCIN runs J675 to J575 and SYNCOUT J581 to J681. J579/J580 reach J567/J566 for the aggregate diagnostic. The phase shunts stay local to Power. [Audit](tools/audit.py) checks all 26 contacts against K01 and the names against the installed harness. Clock authority, timing, immunity, sensing error and interleaving require [electrical validation](../verification/analysis/).
+### Insertion and support
 
-## Two supported reactors
+* **Use a fixture for insertion.** A 0.76 × 3.81 blade has 0.39 side clearance on the straight walls, but the minimum at its corners is **0.309565**. The transverse 0.15 displacement screen clears all blades and support pins. The 0.45 displacement screen intersects all four blade slots. The one-axis sensitivity alone gives no simultaneous XY or yaw limit. The guided screening budget below is tighter. Check actual blade section, pin pattern, skew, plating and tool runout before approving the process. The [adverse trials](reports/Adverse.csv) apply displacement to the unsoldered lead inside its finished opening.
+* The 0.15 masked-side seat leaves **1.56** nominal projection above Z90.49 front copper, 1.06 with the shortest lead. The 0.38 witness lip leaves 0.68, or 0.48 if seating and thickness each increase another 0.10. Recheck with the actual copper and solder stack. Nominal tip-to-roof space is 4.95, with 3.80 remaining after 0.50 lead variation, 0.20 assembly stack and 0.45 approach.
+* C502 retains straight Ø1.0 leads at 10 pitch, 4.0 from case to board. Trim witnesses end 0.91 above the modeled pads. A 1.05 lead in a 1.40 opening with 0.04 pitch error per side and 0.10 registration allowance leaves only **0.035**. Free pitch spanning 9 to 11 fails. Retain a validated sorting or fit gauge and check seal loads. A 0.25 open insulating sleeve, two take-up collars and two insulating stays transfer load to S30. The bottom vent is 19.0 above the floor, with 18.5 of modeled exclusion. See the orientation and restraint risks below.
+* Each winding body has a separate open 6061 arch to S04, two 3 × 24 bonded feet, a 15 × 24 dielectric support bed and a compliant 7 × 9 upper locator clear of the terminals. Match the arch to the measured stack. With 0.20 foot bonds and an installed 0.80 bed, body height 22.73–23.75 requires arch height **56.02–55.00** respectively. The [1.00 free-pad sensitivity](reports/Stacks.csv) loses preload with an unmatched arch height. Keep bond thickness, flatness and cure conditions under control. A non-adhesive gap pad alone cannot retain a winding under inversion or side load.
 
-![Exploded pair showing pedestals, dielectric beds, side keeps, holes, terminal slots and curved straps](views/Exploded.png)
+![Exploded inspection of the plated pin fields, direct terminations, insulating seats and matching floor supports](views/Exploded.png)
 
-The blades face upward, keeping the drops short. L501 and L502 center at X57.885 and 18.85, both at Y148.5. The [supplier pattern](../verification/magnetics/Terminals.csv) maps to X = Xc + s·y_down, Y = 148.5 − s·x_right with s = +1 and −1 respectively. [Registration](reports/Registration.csv) records all 12 leads. Filled body envelopes are 16.97 maximum × 26.92 ±0.51 × 23.24 ±0.51. A hollow 6061 pedestal carries each body through a 0.8 dielectric bed and a 0.2 floor bond. PEEK side stays connect the pedestal to a 1.5 yoke at Z63.74. Their bonded laps need mechanical qualification. The retention load belongs on the cradle, clear of the leads.
+The [load sensitivity](reports/Supports.csv) assigns all winding inertia to the support to estimate required capacity. At 30 g, one 37 g body gives 10.89 N, 0.030 MPa mean bed stress and, including the 23.33 g arch, 0.123 MPa mean foot stress. An idealized foot-group calculation gives 1.64 MPa peak bending stress at the edge. The load path requires a qualified compliant structural bond or additional retention. The test omits peel, shock amplification, tolerances, fatigue, creep, temperature effects, ferrite strength and real load sharing with solder joints. Verify lead strain and adhesive shear with actual samples and dynamic testing before crediting strain relief.
 
-Each 0.76 × 3.81 blade crosses a 1.54 × 4.83 slot in the yoke and formed copper. Four Ø1.22 support pins per body have separate Ø2.24 holes and no electrical connection. Minimum modeled lead extension past the copper is 0.85, leaving 0.35 above the joint witness. The smallest nominal copper edge to support pin is 0.865. Verify voltage spacing, edge coverage, conductive debris and joint spread before accepting that value. [Delta](reports/Delta.csv) counts installed changes per source and per kit. The six reactor bodies are already priced at $57.30 in [magnetics](../verification/magnetics/). Tooling, formed links, fixtures, supports, thermal parts and assembly remain unquoted. C02 and temporary guides are separate evaluations.
+### Removable alignment tooling
 
-| Route | [Developed length](reports/Formed.csv) | Function |
-|---|---:|---|
-| J591 → L501.1 | 62.587 | L1_IN after R591 |
-| J551 → L501.2 | 36.000 | SW1 |
-| J592 → L502.1 | 47.069 | L2_IN after R592 |
-| J590 → L502.2 | 52.553 | SW2 |
-| J589 → J562 | 144.205 | Common L_IN to Control |
+![Bench fixture with independent L501, L502 and C502 nests under the loose Power board](views/Nest.png)
 
-The blanks use 3.2 × 0.30 copper with 1.30 centerline radius, 0.15 face and 0.20 edge insulation. The phase pairs sit on 4.08 and 4.03 pitch before spreading to 5.23 through the Y133.1 drop. [Terminations](reports/Terminations.csv) locates the webs. Each insulated toe has a cured saddle tied to its yoke. Two additional anchors secure the common feed to the floor and the L502 stay. J551 and J590 offset +0.55 and +0.47 in X within the rear pads. The revised [M06 PGND envelope](reports/Return.csv) follows X10.46, Z87.15 under Power. Its 1.10 minimum bend radius and close approach to the collector require a fresh forming and insulation review.
+[Native bench fixture](Nest.FCStd) · [STEP](Nest.step) · [parts](reports/Nest.csv) · [readback](reports/NestReopen.csv) · [separate GO plate](../verification/review/Gauge.FCStd)
 
-Lengths run from contact edge to blade center or opposite contact edge. The hot copper columns include the angled entry panel only. The [electrical link calculation](../verification/analysis/Strap.csv) adds the vertical web correction, giving 2.373 and 2.437 mΩ at 100 °C. These estimates exclude joint resistance, local crowding, the blade slot neck and AC excess. At each slotted toe the combined edge ligaments total 1.66 across the slot. Open-pair partials of 37.70 and 36.27 nH describe the coil leads. Commutation-loop inductance and displacement current into adjacent electronics require separate checks.
+The tooling in [nest.py](tools/nest.py) stays on the bench. It adds no board or kit hardware. The saved fixture has the loose, populated Power board at its seated datum with all 14 unsoldered leads in place. Hide Card to expose the three holders and the pilot pins. The illustration lifts the card 14 mm.
 
-## Nominal contact and limits
+1. Reference H552 on the round pilot, H551 on the relieved pilot, both at Y111.5 on a 59 baseline. Measure the actual holes in the plate and work. The nominal CAD pilot diameter of 2.695 presupposes precision matching to the measured 2.700 openings. With perfect registration the [play sensitivity](reports/Pilot.csv) uses 0.01561 of the 0.030 radial transfer budget. That leaves 0.01439 to cover every hole-location, profile, wear and repeatability error. A 2.690 pilot consumes 0.03122 and fails the budget. Ordinary nominal tooling holes offer no such guarantee. Sort, independently register optically or reject.
+2. Measure the whole lead pattern and support each body in its own removable liner. Adjust each carrier before setting the two locks. Two Ø3.2 clearances on Ø2.0 shank envelopes provide 0.60 radial freedom. Match the nominal 1.00 shim beneath each inductor to its height (0.49–1.51) and a 0.15 upper locator. C502 bears on two narrow pads clear of its vent. Select the liner and carrier setting to the measured terminals. Never force pins into alignment by pushing on the case.
+3. First check the complete pin field with the [1.70-thick gauge](../verification/review/Gauge.step), remove it and recheck registration before transferring to the board. The [transfer study](reports/Transfer.csv) checks the two independent descents from 8 above datum to seated at nine heights each. The 6.6-high pilots engage before the longest pins. The [guided sensitivity](../verification/review/Guide.csv) uses ±0.05 each axis and ±0.25° yaw on the inductor pair with additional pattern and transfer errors. Its conservative bound leaves just 0.002709 at the gauge and 0.052709 at the board. Verify the measured free fit, reject binding and prohibit forcing the gauge. For [C502](../verification/review/Capacitor.csv) require 9.92–10.08 free pitch and 0.060 total radial misregistration including transfer. In the Ø1.19 gauge, Ø1.05 wire plus 0.04 pitch deviation per lead and 0.03 centering exhaust the clearance. Select for positive measured margin. Verify pin straightness through thickness, lead seating, fully engaged lock location, exact profile, transfer drift, and final solder and inspection access with actual tools.
 
-The three [source](reports/SourceClashes.csv), [transit](reports/PackedClashes.csv) and [bench](reports/DeployedClashes.csv) occurrence screens have zero common volumes above 0.00001 mm³ after a positive bounding-box filter. The kit counts include 6,318 internal station pairs per pose reused after checking rigid placement. [Contact checks](reports/Contacts.csv) show zero gap at 66 modeled interfaces. These include idealized zero-thickness bonds. Positive contact pressure, usable solder area, retention strength, dielectric performance and continuous assembly motion are unproven.
+The fixtures represent locating and clearance geometry. Threads, compliant fitting, preload, release, metrology, tolerances and hot-process limits are open. The guide does not make out-of-tolerance parts fit.
 
-* **Reject the 0.45 displacement trial.** [Exact clearances](reports/Clearances.csv) give 0.479957 and 0.427054 jacket gaps. The W01 sensitivity combines 0.15 each for forming, placement and movement. Translating J592 by −0.45 in X into J590 gives [0.1322044 mm³ interference](reports/GuideTrial.csv). [Other translations](reports/Adverse.csv) also intersect M06 with J590 and the collector. Check J589 to R621 at 0.4134 and M06 to U611 at 0.35. The enlarged R501 witness keeps 0.953 to W03.
-* [Guides.FCStd](parts/fixtures/Guides.FCStd) and [Guides.step](parts/fixtures/Guides.step) propose two removable gauges for the loose Power card. U-shaped 3.76 slots at Y128.35–130.55 allow ±0.08 per jacket. Combining 0.16 relative play with a provisional 0.14 total for guide error, springback and motion gives 0.30. That leaves 0.127 at the phase 2 pair. Reject any sample that exceeds the allocated closing motion. Demonstrate full-length control after removal, thermal cycling and shock. These gauges cannot correct other stacks.
-* [Bond insets](reports/Pads.csv) at J551 and J590 are 0.35 and 0.43. Both fail the 0.45 trial. [Stacks](reports/Stacks.csv) also show a 0.39 blade half-clearance, only 0.015 at each maximum-width body flank, and 0.20 bed compression room against 0.51 height variation. Match or redesign the cradle, bed, yoke and thermal pad stacks. Validate blade orientation, adhesive thickness, compressive loads, fatigue and clearances with measured parts.
-* [Access](reports/Access.csv) checks Ø1.4 straight probes at the four loose blade ends and six bare pads on populated cards. All ten paths are clear loose and obstructed closed. Eight existing driver gauges clear the DP1 changes. Require an independently verified off-chassis fixture, joint sequence, tool envelope and insertion path before assembly review. No closed service access is assumed.
+### C502 orientation and restraint
 
-## Switch cooling and the C02 alternative
+**Operating hold.** [KEMET A4121_APL90, page 5](https://content.kemet.com/datasheets/KEM_A4121_APL90.pdf#page=5) describes upright through horizontal mounting, requires body clamping for the vibration rating, calls for case insulation and requires an open vent. In the current board orientation the two leads exit upward and the vent faces the floor. This inverted pose needs explicit manufacturer acceptance or redesign for a documented orientation before any powered use.
 
-**Prioritize C02 for qualification.** [Source](Source.FCStd) and both kit poses retain the baseline. [C02.FCStd](parts/fixtures/C02.FCStd) shows the replacement installed in a separate full source. Power and Cooling start visible. [CoolingTrial.FCStd](parts/fixtures/CoolingTrial.FCStd) isolates just the 17 additions, including four copper and mask witnesses. [C02.csv](reports/C02.csv) identifies all seven removed features. The two configurations are mutually exclusive.
+The [in-bay comparison](reports/ReservoirFit.csv) removes C502 and its local restraints, then checks only the case and vent against the rest of the station. Even this smaller prerequisite collides in **all 62 samples**.
 
-![C02 stepped copper bridge above its four top pads and two isolated AlN interfaces on Power](views/C02.png)
+| Candidate | Interference |
+|---|---|
+| Straight on F.Cu, 4.0 standoff | Tip reaches Z151.4 through the roof at Z97 |
+| Same holes, horizontal, 6.5 elbow allocation | Left end X−3.4 hits both coils and sidewall. Right end X123.4 hits sidewall and output loom |
+| Horizontal, rotated hole pair | Rearward reaches Y210.9 through the rear rail. Forward hits installed parts at every sampled Z25–82 in 1.0 increments |
 
-The [24 V, 240 W DC clean high-loss demand](../verification/analysis/Thermal.csv) assigns 4.896 W per low-side switch including the full switching penalty and 0.458 W per high side. The 125 °C target allows 13.275 K/W at a fixed 60 °C reference. [Conduction](reports/Conduction.csv) separates individual paths. [Bridge](reports/Bridge.csv) couples four junctions, two low-side drains and two shared collector nodes. The fixed boundary is the **roof temperature**, requiring its own sink and airflow margin.
+These tests omit elbows, insulation, support, gas clearance, matching the revised pads and lead inductance. They rule out the sampled simple rotations. A different bay or qualified capacitor arrangement would require a new electrical, cooling and mechanical check. Changing the orientation of the deployed system would alter vent, airflow, stability, cable and mounting conditions. No such change is assumed.
 
-| Collector configuration | Roof °C | Q502 °C | Q602 °C | Margin to 125 °C |
-|---|---:|---:|---:|---:|
-| Installed 6061 cap | 60 | 167.59 | 160.06 | −42.59 |
-| C02 idealized interfaces | 60 | 117.35 | 115.09 | +7.65 |
-| C02 with 3 K/W additional contact loss per modeled path | 60 | 122.95 | 120.50 | +2.05 |
-| C02 warm roof | 70 | 127.35 | 125.09 | −2.35 |
-| C02 adverse contact, spreading and roof | 70 | 151.34 | 148.97 | −26.34 |
+The installed open sleeve ends at Z30.6. The lower collar starts 7 above the vent exclusion and the tube clears the board by 4. The full 10 × 12 × 19 axial projection is open to the floor. The floor still intercepts a downward discharge. Verify gas temperature, pressure, exhaust path and protection against debris and electrolyte. A free axial projection alone cannot establish safe venting.
 
-Both configurations use a 0.70 lower copper plate, 0.45 isolating pads and a narrow upstand around the board edge. The installed upper path has 0.45 pads and a 4.50 aluminum bridge to the roof with a PEEK guard. C02 uses 0.30 pads, a stepped 4.65 copper cap, 0.20 roof interface and a separate 5.20 × 1.95 × 0.50 AlN tile at each masked switch zone. Each tile has 0.10 dielectric bonds on both faces. The [zone screen](reports/FootZone.csv) found all 4,200 samples per foot on actual front fills at 0.05 spacing. Keep the mask intact. Copper and mask are positional witnesses only. Confirm finished heights, vias, isolation, ceramic overhang, pressure limits, stray capacitance and clearance to the gate network.
+Each collar bears on an isolating stay over 15 × 5, continued to the S30 seat. The [reaction study](reports/ReservoirSupport.csv) follows the [earlier sensitivity range](https://github.com/streydog-agent/modular-ups/tree/1b243a9223437bb2b394ae6264abda0041835a56/studies/apl90-mount/) with 14 g at 30 g acceleration and 18 g at 50 g. Using the mid-body mass center and supports on 23 pitch gives a peak nominal reaction of 7.77 N in the higher trial. Crediting only half of one stay gives 0.235 MPa mean stress and 71.93 N mm offset moment at S30. Verify clamping pressure and grip, heat and creep, insulation to terminals and shunt, and the entire load path through the support. Bond capacity, seal strength and fatigue remain unknown.
 
-The [network](tools/bridge.py) assumes 20 K/W junction-to-top, 0.8 to drain, and five effective Ø0.38 barrels with 0.025 plating per low side. It optimistically assumes continuous backside collection. The C02 screen uses 6 W/(m·K) interfaces, 0.025 mask and a 1.825 lateral run through 4.5 × 0.07 copper. The adverse case uses three barrels, 3 W/(m·K), 0.035 mask, 3.50 run and added contact loss. No installed conductivity or spreading has been measured. The individual coil cradle path adds 2.20 K/W before winding, contact and floor spreading losses. D503/D504 retain S26 interfaces. Confirm all channels together, including shunts, airflow obstruction, failed fan, hot ambient, voltage isolation and thermal cycling. Neither cooling configuration qualifies operation.
+## Cooling installation
 
-## Kit and expansion
+![Exploded copper bridge over both half bridges, four ceramic feet, upper pads and tab insulators](views/Cooling.png)
 
-![Deployed head and 450 W dry carrier, three stations, coded tail and all six clamps](views/Deployed.png)
+The installed design uses a stepped copper cap across all four switches. Four AlN seats reach the masked front plane. A separate 1.85-thick reverse copper shoe wraps around the left edge to the roof. The [hardware list](reports/Hardware.csv) identifies the new elements and quantities. These are engineering allocations, with sourcing and process validation open.
 
-The bench row starts at X0, 86 and 172. The head starts at −80 and the tail at 258. Packed origins shift by (24, 6, 6). Both assemblies include ten designed board copies across six projects, six clamps and [six Ø6.5 leads](https://github.com/streydog-agent/modular-ups/blob/1b243a9223437bb2b394ae6264abda0041835a56/manufacturing/harnesses/Coils.csv) with nominal stored lengths 470.643 positive and 487.564 negative. The 25.6787 stored radius misses a provisional 4D limit by 0.3213. The [hybrid cable section](https://github.com/streydog-agent/modular-ups/tree/1b243a9223437bb2b394ae6264abda0041835a56/manufacturing/harnesses/) lacks tolerance margin. Verify cable construction, stowage, terminal strain and connectors. The [1,500 W class study](https://github.com/streydog-agent/modular-ups/blob/1b243a9223437bb2b394ae6264abda0041835a56/studies/kit-tolerances/Expansion.step) replaces the entire compact appliance carrier at the unchanged head interface. Its separate 520 × 282 × 109 envelope and additional bank stay outside the compact order.
+| Path | Installed stack to collector | Shared outlet |
+|---|---|---|
+| Four molded switch tops | 4.3 × 4.0 insulating interface, 0.300 thick | 4.65 copper cap + 0.20 roof interface |
+| Front SW1, SW2 | 0.070 Cu + 0.010 mask + 0.175 dielectric bond + 0.50 AlN + 0.10 bond | 5.2 × 2.5 AlN to 4.6 × 1.9 copper foot |
+| Front LEG_H, two locations | Same layer thicknesses | 4.6 × 1.7 AlN to 4.0 × 1.1 copper foot |
+| Reverse Q502 / Q602 | 0.080 Cu and mask allocation + 0.450 dielectric | 5.4 × 4.6 / 5.4 × 4.8 shoes to T1 |
+| D503 / D504 | 1.00 insulating tab interface | 11.5 × 24 / 11.6 × 24 to S05 |
 
-![Open transit case with the top tray and one lead set exposed](views/Packed.png)
+[Exact stack heights](reports/ThermalStack.csv) reference the installed board. The gaps are 0.175 from the front mask to AlN and 0.450 from the reverse mask to T1. An extra 0.020 of outward finish leaves 0.155 for the tile bond or 0.430 for the reverse dielectric. Insulation, voids, minimum bond thickness and pressure govern acceptance. Screen every seated stack and reject assemblies outside validated limits. A nominal 0.40 free upper pad targeting 0.30 installed loses preload under +0.15 gap growth. Demonstrate actual dimensional control and dielectric strength.
 
-**[Nominal occupied case](reports/Case.csv) · 314 × 282 × 224 · 19.834752 L.** Covers and restraints are included. Batteries and spares are separate. Independent high-side limits reach 20.068977 L. A proposed conditioned gauge including instrument uncertainty yields 19.957550 L, rising to 20.041457 L under the +20 K expansion sensitivity. The [I1 study](https://github.com/streydog-agent/modular-ups/tree/1b243a9223437bb2b394ae6264abda0041835a56/studies/kit-tolerances/) still has 1,964 loose installation envelopes outside these represented assemblies. Bank protection, receivers, terminations, external routing, reserved blocks and [station floorplan](https://github.com/streydog-agent/modular-ups/tree/1b243a9223437bb2b394ae6264abda0041835a56/studies/source-floorplan/) omissions remain open. This model cannot establish a complete under-20 L electrical installation.
+The four [F.Cu fill screens](reports/FootZone.csv) cover every 0.05 grid site on their intended nets. The rear film represents a physical envelope. [Electrical coverage](../verification/thermal/Coverage.csv) accounts for the smaller effective reverse copper. See the [thermal study](../verification/thermal/) for installed contact areas, fan passages, heat loads, loss sharing and conditional operating limits. Geometry alone cannot establish cooling performance.
 
-## Repeat checks
+![Exploded roof assembly showing the grille, green inlet gasket, fan, two orange flow-sensing allocations and fin channels](views/Duct.png)
 
-Run from this directory with Debian FreeCAD 1.0, KiCad 9 Python bindings, NumPy and Blender 4.3 for views. The [rebuild wrapper](rebuild.sh) isolates preferences and temporary meshes. Full rebuilds regenerate files here and can take tens of minutes.
+S10 now has 35 fins, 0.50 × 8.90 × 92 plus a 0.10 root bond, at 70.9/34 pitch. The 34 nominal gaps are 1.5853. A trial with two 0.05 edge errors and two 0.10 placement errors leaves 1.2853. Check bow, bond squeeze-out, debris, actual pressure drop, airflow supervision and loss of flow. Three 7.20 VMQ posts and one 2.20 post lower the 40 mm fan by 0.50. The S13 underside has 0.25 local relief over the fan frame, X8.7–50.3 and Y16.7–58.3, around an untouched central Ø34.2 area. Grille slot area stays unchanged. Verify the 0.75 remaining thickness under transport load, edge condition and deflection. Frame clearance is 1.05 nominal or 0.10 after +0.50 fan thickness and +0.45 relative motion. The +1.10 lift trial interferes. Apply a physical clearance gauge and verify the full swept fan envelope.
 
-The default `bash rebuild.sh` runs `verify`. It compares fresh FCStd and STEP readbacks with the saved `*Reopen.csv` reports for Source, Packed and Deployed. A missing or changed report fails verification. Only `geometry` and `all` replace these reports. Run regeneration in a separate worktree and review the differences.
+S13G is a replaceable closed-cell dielectric seal within the 41.6 square relief. Its 39 square footprint has a Ø37.6 inlet, a minimum 0.70 web and four Ø4.2 mounting reliefs. Each face seats on [355.22 mm²](reports/Inlet.csv). The circular opening leaves 1,110.36 mm² and a nominal 0.80 radial allowance over the Ø36 frame inlet. Keep the compressed edge, adhesive and flash clear of every slot and the rotor. The 1.30 free grade compresses to 1.05 nominal (19.2%). Select free height near measured gap divided by 0.80, including adhesive. The gauge trials constrain installed variation to the smaller of ±0.10 or ±8% of free thickness to stay within 10–30% compression. At the tallest fan this requires ±0.055. The independent 0.45 housing stress trial above would exceed the seal control range. Check leakage, gasket compression set, replacement, retention, post shear and grille deflection. The seal cannot certify fan flow.
+
+The [installed thermal analysis](../verification/thermal/) still fails the 60 °C enclosure test. At a 24 V post and a 35 °C intake, the clean 240 W DC trial reaches 64.11 °C at the body, 61.53 °C at the roof and 65.57 °C locally under the winding supports. A component-level gain from the new copper paths cannot establish an operating rating. The [production sensitivities](../verification/thermal/Gauges.csv) require metered and inspected bond lines. A 1.016 free winding pad targeting 0.80 needs selected arch height and a controlled gap. The [rear copper inspection](../verification/review/Dielectric.csv) finds 0.257 mm² on other nets under Q502, comprising [0.171 mm² of HB2 and 0.086 mm² of PGND](../verification/review/README.md). Use continuous, independently qualified dielectric over that footprint. Do not credit the solder mask for isolation.
+
+## Cable routing and installed clearances
+
+![Cutaway from the rear, showing direct mounts, routing, thermal collector and lower Control board](views/Station.png)
+
+The [wire ledger](reports/WireRuns.csv) and [bend coordinates](reports/WirePaths.csv) replace W01 routes M03, M04, M06 and M07. M03 turns around the right extension, M04 clears the inverted capacitor, M06 passes between S03 and T1, and M07 ends at the revised K90011 allocation. The insulated J589–J562 common input uses a single 3.2 × 0.30 blank about 98.63 long. Validate edgewise offsets, insulation, pull relief and copper loss. The four W01 runs are swept insulation envelopes, with open endpoints marked by an asterisk. The 13 inter-board connections retain their original lands and wire destinations, including SYNCIN, SYNCOUT, CSA1 and CSB1.
+
+The M06/M07 electronics reserve moves away from the wings. The original 11,994 mm³ now occupies three pockets at X58–78 Y43–77 Z87–96, X8–28 Y65–77 Z87–96 and X30–55 Y43–63 Z65–72.428. This preserves allocated volume only. The [floorplan review](https://github.com/streydog-agent/modular-ups/tree/1b243a9223437bb2b394ae6264abda0041835a56/studies/source-floorplan/) still requires component-level placement, clearance, thermal and connector validation.
+
+The 0.45 relative-closure sensitivity follows [W01](https://github.com/streydog-agent/modular-ups/tree/1b243a9223437bb2b394ae6264abda0041835a56/studies/source-wiring/) for flexible runs. Applying it to selected installed features below is a conservative check. It does not define electrical spacing or allow this much pin travel after soldering.
+
+| Pair | Gap | After 0.45 |
+|---|---:|---:|
+| PGND M06 to wall or T1 | 0.500 | 0.050 |
+| M06 to U611 | 0.700 | 0.250 |
+| Output force M04 to J105B reserve | 0.950 | 0.500 |
+| L502 to S22 shelf | 0.515 | 0.065 |
+| Winding cases, at max short dimension | 2.030 | 1.580 |
+| Maximum-length winding to T1 | 0.585 | 0.135 |
+| D504 to R580 | 0.573 | 0.123 |
+
+[Clearances](reports/Clearances.csv), [contact checks](reports/Contacts.csv), [adverse shapes](reports/Adverse.csv) and [stack sensitivities](reports/Stacks.csv) separate nominal fits from failure cases. Retain and guide M06 through the side passage. A 0.05 residual cannot support an uncontrolled hand bend. The J589 jacket also leaves 0.05 to Control under this trial. For opposite 0.45 movement of the two windings the remaining case clearance is 1.13. Require a go/no-go check over the entire route plus a qualified strain restraint, vibration and thermal-cycle test. The [bond insets](reports/Pads.csv) on J589 and J562 are 0.90. The fixed J563 joint keeps an inherited 0.20 inset, leaving 0.05 under a 0.15 assembly target. A 0.45 placement error would overrun it by 0.25. Gauge and secure the joint separately. The T1-to-C527.2 diagonal allowance of 0.5483 also disappears under 0.45 approach plus 0.10 solder overrun. Inspect fillets, control T1 with a fixture and provide qualified insulation around the shoe. See the [independent review](../verification/review/).
+
+All [16 populated loose-board approaches](reports/Access.csv) clear an ideal straight Ø1.4 inspection probe. Closed access is obstructed. Eight inherited driver gauges clear the changes. [Roof lifts](reports/Lift.csv) check eight sampled offsets through 40 after fastener removal and release of thermal bonds. No continuous path, solder tool, cycle sequence, hot work, field replacement or powered-access approval follows from these tests.
+
+## Kit and repeatability
+
+![Bench arrangement with three sources, head, tail, clamps and 450 W dry inverter carrier](views/Deployed.png)
+
+![Open compact transit case](views/Packed.png)
+
+Both kit configurations keep ten board copies, all three identical sources at 86 pitch, the unchanged head, tail, six clamps and six stored or deployed leads. Occupied packed dimensions remain **314 × 282 × 224 mm**, or **19.834752 L** nominal. The [high-side stack](reports/Case.csv) can exceed 20 L. Lead bend and insulation tolerances, complete protection and connections, spare parts, batteries and unplaced electronics remain outside this fit claim.
+
+Each assembly is screened for solid common volume greater than 0.00001 mm³ after a positive three-axis box filter. The two kit poses reuse checked source-internal pairs only after rigid placement and solid inventory verification. The [source](reports/SourceClashes.csv), [packed](reports/PackedClashes.csv) and [deployed](reports/DeployedClashes.csv) reports document intersections. Reopening checks every native member, the 30 and 0 mm inspection poses, and STEP validity, aggregate volume, bounds and solid count.
+
+Run with Debian FreeCAD 1.0, KiCad 9 Python bindings and optionally Blender 4.3. Run in this directory. The wrapper creates a temporary settings directory. The geometry and all modes regenerate the files locally and can take several minutes. Rebuild the separate [GO plate](../verification/review/) first if the aperture drawing changes.
+
+The default `bash rebuild.sh` runs `verify`. It compares fresh FCStd and STEP readbacks with the saved `*Reopen.csv` reports for Source, Packed, Deployed and Nest. A missing or changed report fails verification. Only `geometry` and `all` replace these reports. Run regeneration in a separate worktree and review the differences.
 
 ```sh
-bash rebuild.sh audit      # Live KiCad extraction, stored fit, pose and inventory checks
-bash rebuild.sh verify     # Also reopen all three main native and STEP assemblies
-bash rebuild.sh geometry   # Rebuild geometry, trial files and evidence, then verify
-bash rebuild.sh views      # Recreate the six illustrations and C02 context
-bash rebuild.sh all        # Full rebuild, readback and rendering
+bash rebuild.sh audit      # Live PCB extraction against the stored mechanical ledger
+bash rebuild.sh verify     # Also reopen FCStd and STEP
+bash rebuild.sh geometry   # Rebuild assemblies, reports and readback
+bash rebuild.sh views      # Recreate the illustrations
+bash rebuild.sh all        # Full sequence
 ```
-
-The readback compares every native member's bounds, volume, deck and solids against its inventory. It tests the source spreadsheet at 30 and 0 mm, validates STEP shapes and compares aggregate counts, volumes and bounds. The fast regression verifies all three station copies in both poses against Source and the remaining kit hardware against K01. The individual risk trials are intentionally retained even when they fail.

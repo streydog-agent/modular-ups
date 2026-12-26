@@ -1,6 +1,6 @@
-# Modular UPS · DP1 · Formed copper links
+# Modular UPS · DP2 · Direct-mounted inductors
 
-DP1 is the baseline for the dual-phase design. Four formed copper links connect two separately supported inductors to each Power board. The installed switch cooling fails the high-loss screen.
+DP2 mounts both inductors on the underside of the Power board. The modeled parts fit at nominal dimensions. At a 35 °C inlet, the floor under the windings exceeds the 60 °C limit in the shared 450 W AC trial.
 
 **Engineering HOLD · 0 units, 0 J.** Keep JP602, R535, R546, R8405 and R8408 open. No purchasing, fabrication, assembly, programming, battery connection or power. [Requirements and release status](docs/requirements.md)
 
@@ -19,13 +19,13 @@ Three independent battery stations share a nominal 48 V bus. Each station uses t
 
 [One station](mechanical/Source.FCStd) · [Packed kit](mechanical/Packed.FCStd) · [Deployed kit](mechanical/Deployed.FCStd) · [Station STEP](mechanical/Source.step) · [Assembly guide](mechanical/README.md) · [Housing models](mechanical/parts/)
 
-![Cutaway of one DP1 station showing the two boards and winding supports](mechanical/views/Station.png)
+![Cutaway of one DP2 station showing the two boards and winding supports](mechanical/views/Station.png)
 
 ## Review and change the design
 
-* **Design review** · [Findings and open risks](docs/design.md) · [Power loss](verification/analysis/) · [Formed links](mechanical/reports/Formed.csv) · [Board warnings](electronics/Warnings.csv)
+* **Design review** · [Findings and open risks](docs/design.md) · [Cooling](verification/thermal/) · [Mounting drawing](electronics/drawings/Power-Mounting.pdf) · [Insertion gauge](verification/review/Gauge.FCStd)
 * **Electronics** · [Board guide](electronics/README.md) · [Station parts](electronics/Parts.csv) · [Pad map](electronics/Pins.csv) · [Interface schematics](electronics/interfaces/) · [Component pricing](verification/magnetics/)
 * **Controls** · [Firmware guide](firmware/README.md) · [Phase timing](firmware/sync/Timing.svg) · [Board connections](firmware/sync/Pairs.csv)
 * **Offline checks** · Run `make check` from the repository root. See [tool setup and verification](docs/workflow.md#offline-checks) for the full suite.
 
-[DP2 on main](https://github.com/streydog-agent/modular-ups/tree/main) · [Compare DP1 → DP2](https://github.com/streydog-agent/modular-ups/compare/design%2Fdp1...design%2Fdp2) · [Git workflow and earlier records](docs/workflow.md) · [GitHub issues](https://github.com/streydog-agent/modular-ups/issues)
+[DP1 baseline](https://github.com/streydog-agent/modular-ups/tree/design/dp1) · [Compare DP1 → DP2](https://github.com/streydog-agent/modular-ups/compare/design%2Fdp1...design%2Fdp2) · [Git workflow and earlier records](docs/workflow.md) · [GitHub issues](https://github.com/streydog-agent/modular-ups/issues)

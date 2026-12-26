@@ -1,0 +1,33 @@
+item,nominal_mm,allowance_mm,min_mm,max_mm,trial_floor_mm,trial_ceiling_mm,verdict,free_mm,squeeze_pct,min_squeeze_pct,max_squeeze_pct,release
+fan to relieved grille,1.05,0.75,0.3,1.8,0.25,,inside,,,,,HOLD
+fan seal stock,1.05,0.75,0.3,1.8,0.91,1.17,outside,1.3,19.230769,-38.461538,76.923077,HOLD
+fan seal selected,1.05,0.1,0.95,1.15,0.91,1.17,inside,1.3,19.230769,11.538462,26.923077,HOLD
+seal selected for 19.5 mm frame,1.55,0.1,1.45,1.65,1.35625,1.74375,inside,1.9375,20.0,14.83871,25.16129,HOLD
+seal selected for 20.5 mm frame,0.55,0.055,0.495,0.605,0.48125,0.61875,inside,0.6875,20.0,12.0,28.0,HOLD
+fan radial rebate,0.8,0.4,0.4,1.2,0.25,,inside,,,,,HOLD
+fan to left cheek,0.8,0.4,0.4,1.2,0.25,,inside,,,,,HOLD
+short post top to pocket,2.2,0.3,1.9,2.5,1.75,,inside,,,,,HOLD
+fin channel width,1.585294,0.15,1.435294,1.735294,1.45,,outside,,,,,HOLD
+fin root adhesive,0.1,0.05,0.05,0.15,0.075,0.125,outside,,,,,HOLD
+AlN upper compound inset,0.3,0.35,-0.05,0.65,0.05,,outside,,,,,HOLD
+AlN upper compound inset selected,0.3,0.15,0.15,0.45,0.05,,inside,,,,,HOLD
+Q502_Upper,0.3,0.35,-0.05,0.65,0.2,0.4,outside,,,,,HOLD
+Q502_Upper fixture target,0.3,0.05,0.25,0.35,0.2,0.4,inside,,,,,HOLD
+Q502_Lower,0.45,0.2,0.25,0.65,0.35,0.55,outside,,,,,HOLD
+Q502_Lower fixture target,0.45,0.05,0.4,0.5,0.35,0.55,inside,,,,,HOLD
+SW1_Bond,0.175,0.2,-0.025,0.375,0.125,0.225,outside,,,,,HOLD
+SW1_Bond fixture target,0.175,0.025,0.15,0.2,0.125,0.225,inside,,,,,HOLD
+SW1_Top,0.1,0.15,-0.05,0.25,0.075,0.125,outside,,,,,HOLD
+SW1_Top fixture target,0.1,0.0125,0.0875,0.1125,0.075,0.125,inside,,,,,HOLD
+CapBond,0.2,0.15,0.05,0.35,0.15,0.25,outside,,,,,HOLD
+CapBond fixture target,0.2,0.025,0.175,0.225,0.15,0.25,inside,,,,,HOLD
+CollectorBond,0.2,0.15,0.05,0.35,0.15,0.25,outside,,,,,HOLD
+CollectorBond fixture target,0.2,0.025,0.175,0.225,0.15,0.25,inside,,,,,HOLD
+D503_Pad nominal stock,1.0,0.15,0.85,1.15,0.7112,0.9144,outside,1.016,1.574803,-13.188976,16.338583,HOLD
+D503_Pad selected,1.0,0.08,0.92,1.08,0.875,1.125,inside,1.25,20.0,13.6,26.4,HOLD
+D504_Pad nominal stock,1.0,0.15,0.85,1.15,0.7112,0.9144,outside,1.016,1.574803,-13.188976,16.338583,HOLD
+D504_Pad selected,1.0,0.08,0.92,1.08,0.875,1.125,inside,1.25,20.0,13.6,26.4,HOLD
+L501 unsorted height,0.8,0.69,0.11,1.49,0.7112,0.9144,outside,1.016,21.259843,-46.653543,89.173228,HOLD
+L501 matched stand,0.8,0.05,0.75,0.85,0.7112,0.9144,inside,1.016,21.259843,16.338583,26.181102,HOLD
+L502 unsorted height,0.8,0.69,0.11,1.49,0.7112,0.9144,outside,1.016,21.259843,-46.653543,89.173228,HOLD
+L502 matched stand,0.8,0.05,0.75,0.85,0.7112,0.9144,inside,1.016,21.259843,16.338583,26.181102,HOLD
