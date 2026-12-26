@@ -1,0 +1,110 @@
+"""Replay the shared-rail KiCad handoff. No board writes or hardware access."""
+import argparse
+import csv
+from hashlib import sha256
+import io
+import os
+from pathlib import Path
+import shutil
+import subprocess
+from tempfile import TemporaryDirectory
+from typing import NamedTuple
+import xml.etree.ElementTree as ET
+
+from check_faults import challenge, failures, verify
+
+HERE = Path(__file__).resolve().parent
+PROJECTS = ('SharedHead', 'SharedStation')
+
+
+class Pin(NamedTuple):
+    project: str
+    sheet: str
+    ref: str
+    pin: str
+    function: str
+    kind: str
+    net: str
+    value: str
+    dnp: str
+
+
+def export(project, scratch):
+    """ERC plus all pins, including open links, NCs and off-board functions."""
+    path = scratch / project
+    shutil.copytree(HERE / project, path)
+    sch = path / (project + '.kicad_sch')
+    for args in (('erc', '--severity-all', '--exit-code-violations', '-o', 'erc.txt'),
+                 ('export', 'netlist', '--format', 'kicadxml', '-o', 'nets.xml')):
+        subprocess.run(['kicad-cli', 'sch', *args, sch], cwd=path,
+                       env=dict(os.environ, HOME=str(scratch)), check=True)
+    xml = ET.parse(path / 'nets.xml')
+    assert xml.findtext('design/tool').startswith('Eeschema 9.'), 'Use KiCad 9'
+    parts = {}
+    for part in xml.findall('components/comp'):
+        ref = part.get('ref')
+        assert ref not in parts and ref != 'K90011', ref
+        sheet = part.find("property[@name='Sheetfile']").get('value')
+        dnp = part.find("property[@name='dnp']") is not None
+        parts[ref] = sheet, part.findtext('value'), str(int(dnp))
+    found = set()
+    for net in xml.findall('nets/net'):
+        for node in net.findall('node'):
+            ref = node.get('ref')
+            found.add(ref)
+            sheet, value, dnp = parts[ref]
+            yield Pin(project, sheet, ref, node.get('pin'), node.get('pinfunction', ''),
+                      node.get('pintype'), net.get('name'), value, dnp)
+    assert found == parts.keys(), (project, 'missing terminals', parts.keys() - found)
+
+
+def record(name, columns, data, write):
+    out = io.StringIO()
+    writer = csv.writer(out, lineterminator='\n')
+    writer.writerow(columns)
+    writer.writerows(data)
+    path = HERE / name
+    if write:
+        path.write_text(out.getvalue(), encoding='utf8')
+    elif path.read_text(encoding='utf8') != out.getvalue():
+        raise SystemExit(f'{path} differs from replay. Review the change before regenerating.')
+
+
+def inputs():
+    # Link quick-mode data to the exact CAD inputs last exported with KiCad.
+    for project in PROJECTS:
+        for path in sorted((HERE / project).iterdir()):
+            if path.suffix in ('.kicad_sch', '.kicad_sym', '.kicad_pro') or path.name == 'sym-lib-table':
+                yield path
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument('--cad', action='store_true', help='also run ERC and compare fresh XML')
+    group.add_argument('--write', action='store_true', help='regenerate evidence from the native projects')
+    args = parser.parse_args()
+    if not __debug__:
+        raise SystemExit('Run with assertions enabled.')
+    if args.cad or args.write:
+        with TemporaryDirectory() as tmp:
+            pins = [p for name in PROJECTS for p in export(name, Path(tmp))]
+    else:
+        with (HERE / 'Pins.csv').open(encoding='utf8', newline='') as f:
+            pins = [Pin(**row) for row in csv.DictReader(f)]
+    by_pin = {p.ref + '.' + p.pin: p for p in pins}
+    assert len(pins) == len(by_pin), 'Repeated terminal or reference across projects'
+    verify(by_pin)
+    tests = challenge(by_pin)
+    faults = list(failures(by_pin))
+    record('Pins.csv', Pin._fields, sorted(pins), args.write)
+    record('Failure.csv', faults[0]._fields, faults, args.write)
+    record('Sources.csv', ('source', 'sha256'),
+           [(p.relative_to(HERE), sha256(p.read_bytes()).hexdigest())
+            for p in [*inputs(), HERE / 'Pins.csv']], args.write)
+    print(f'Checked {len(pins)} shared-rail pins and {len(faults)} loss cases. '
+          f'Rejected {tests} mutations. HOLD.')
+
+
+if __name__ == '__main__':
+    main()
