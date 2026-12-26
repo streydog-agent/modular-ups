@@ -192,26 +192,3 @@ def rejection():
             yield dict(AC_W=watts, lost=lost, survivor_each_W=mean/3,
                        lost_W=delta, first_to_46_ms=1000*b, after_1ms_V=left(.001),
                        after_2ms_V=left(.002), after_3ms_V=left(.003))
-
-
-def link():
-    # DP1 preliminary four strap lengths, mm, not installed extraction.
-    from math import asinh, pi
-    def partial(mm):
-        return .2*mm*(log(2*mm/3.5)+.5+.2235*3.5/mm)
-    def mutual(mm, pitch):
-        return .2*(mm*asinh(mm/pitch)-hypot(mm,pitch)+pitch)
-    rho = 1.724e-8*(1+.00393*80)
-    for name, lin, sw in (('L501', 63.864, 36.689), ('L502', 47.472, 53.258)):
-        r = rho*(lin+sw+6.46*(3.2/1.881-1))*1e6/(3.2*.3)
-        m = mutual(31, 5.23)
-        loop = partial(lin)+partial(sw)-2*m
-        for gap in (.15, .5, 2.):
-            # Hypothetical overlap against nearby metal, relative eps=3.
-            pf = 8.854e-3*3*sw*3.2/gap
-            yield dict(link=name, LV_length_mm=lin, SW_length_mm=sw, R100_mOhm=r,
-                       link_7A_W=.049*r, skin100k_mm=1000*sqrt(rho/(pi*1e5*4e-7*pi)),
-                       LV_partial_nH=partial(lin), SW_partial_nH=partial(sw),
-                       opposite_mutual_nH=m, pair_nH=loop, delta_uH_percent=100*loop/8100,
-                       mutual_32V_mV=m*32/8.1, overlap_gap_mm=gap, overlap_pF=pf,
-                       induced_52V_20ns_mA=pf*52/20, energy_loss_100k_W=pf*52**2*1e-7)

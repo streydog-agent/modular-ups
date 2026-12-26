@@ -11,6 +11,7 @@ os.environ['OPENBLAS_NUM_THREADS'] = '1'
 import numpy as np
 import stage
 import bus
+import formed
 import control
 import power
 import sampled
@@ -173,11 +174,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--check', action='store_true')
     parser.add_argument('--standalone', action='store_true',
-                        help='omit physical PCB pad checks for detached table archives')
+                        help='omit physical PCB pad and formed geometry checks for detached table archives')
     args = parser.parse_args()
     if not args.standalone:
         p, c = read_board('Power'), read_board('Control')
         check_circuit(p, c)
+        formed.validate(HERE.parent/'mechanical')
         for ref, pin, wrong in [('U501', 29, 'AGND'), ('U501', 43, 'AGND'),
                                 ('R592', 2, 'A2_K'), ('C504', 1, 'LEG_H')]:
             before = p[ref][1][pin]
@@ -193,7 +195,7 @@ def main():
     print('Known cases, exact charge, 160k-point integration and harmonics pass')
     tables = dict(Waveforms=stage.operating, Corners=stage.mismatch, Thermal=power.thermal, FormedLoss=power.formed,
                   Command=control.command, Transfer=control.transfer, Loop=control.loops,
-                  Sampled=sampled.cases, Timing=control.timing, Strap=control.link,
+                  Sampled=sampled.cases, Timing=control.timing, Strap=formed.straps,
                   Failure=control.failure, Arrest=control.trip_budget, Loss=control.removal,
                   Removal=control.rejection, Equal=power.equal, Shared=bus.shared,
                   Reservoir=bus.remedies, Mixed=power.mixed)

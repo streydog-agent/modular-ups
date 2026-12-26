@@ -206,8 +206,14 @@ def mixed():
 
 
 def formed():
-    # Conservative 144 mm J589 with narrow bend. Additional allowance
-    # only on the common link, keeping the prior copper proxies as well.
+    from formed import PAIRS, link_data
+    # Add J589 to the proxy common path. Retain 4 mOhm per branch, which
+    # includes the two corresponding links. Joints are a separate sensitivity.
+    common = link_data('J589')[2]
+    r1, r2 = [sum(sum(link_data(j)[2:]) for j in (a,b)) for _, a,b in PAIRS]
     for v, watts in product((24, 28), ((100/.8+FIXED+45)/3, AC450, 240, AC450/.9)):
-        yield dict(post_V=v, target_W=watts, added_mOhm=3.47,
-                   **loaded(v, watts, 10, False, True, .00347))
+        result = loaded(v, watts, 10, False, True, common/1000)
+        i, j = result['rms_R501_A'], result['rms_leg_A']
+        yield dict(post_V=v, target_W=watts, added_mOhm=common,
+                   J589_W=common*i*i/1000, L501_links_W=r1*j*j/1000, L502_links_W=r2*j*j/1000,
+                   ten_joints_100uOhm_W=.0001*(2*i*i+8*j*j), **result)
