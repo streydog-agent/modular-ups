@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="825" viewBox="0 0 1500 825">
+<title>Three DP1 sources at 100 kHz with six interleaved legs</title>
+<desc>Timing markers for the three first phases, three internal partners and separate oscillator returns.</desc>
+<rect width="1500" height="825" fill="white"/>
+<g font-family="DejaVu Sans, sans-serif">
+<rect width="1500" height="147" fill="#142c42"/>
+<text x="48" y="43" font-size="19" font-weight="700" fill="#98decd" text-anchor="start">DP1     /     MODULAR UPS     •     SOURCE TIMING</text>
+<text x="1448" y="43" font-size="19" font-weight="700" fill="#ffd09a" text-anchor="end">HOLD     /     NO DRIVE</text>
+<text x="46" y="105" font-size="44" font-weight="700" fill="white" text-anchor="start">Six phase slots across three battery modules</text>
+<text x="48" y="189" font-size="22" font-weight="400" fill="#485f71" text-anchor="start">100 kHz per leg     •     10 µs cycle     •     10 ns per tick     •     Common launch delay omitted</text>
+<circle cx="65" cy="240" r="11" fill="#16548b"/>
+<text x="90" y="248" font-size="22" font-weight="700" fill="#16548b" text-anchor="start">CH1  /  external SYNCIN</text>
+<path d="M501 250 l12 -22 l12 22z" fill="#007769"/>
+<text x="538" y="248" font-size="22" font-weight="700" fill="#007769" text-anchor="start">CH2  /  internal +180°</text>
+<path d="M956 240 l11 -11 l11 11 l-11 11z" fill="white" stroke="#a3500b" stroke-width="3"/>
+<text x="992" y="248" font-size="22" font-weight="700" fill="#a3500b" text-anchor="start">SYNCOUT  /  monitor +90°</text>
+<text x="48" y="311" font-size="19" font-weight="400" fill="#485f71" text-anchor="start">Nominal</text>
+<text x="223.0" y="311" font-size="20" font-weight="700" fill="#485f71" text-anchor="middle">0°</text>
+<path d="M223.0 327 L223.0 660" stroke="#d7e0e7" stroke-width="2"/>
+<text x="420.89" y="311" font-size="20" font-weight="700" fill="#485f71" text-anchor="middle">60°</text>
+<path d="M420.89 327 L420.89 660" stroke="#d7e0e7" stroke-width="2"/>
+<text x="617.61" y="311" font-size="20" font-weight="700" fill="#485f71" text-anchor="middle">120°</text>
+<path d="M617.61 327 L617.61 660" stroke="#d7e0e7" stroke-width="2"/>
+<text x="815.5" y="311" font-size="20" font-weight="700" fill="#485f71" text-anchor="middle">180°</text>
+<path d="M815.5 327 L815.5 660" stroke="#d7e0e7" stroke-width="2"/>
+<text x="1013.39" y="311" font-size="20" font-weight="700" fill="#485f71" text-anchor="middle">240°</text>
+<path d="M1013.39 327 L1013.39 660" stroke="#d7e0e7" stroke-width="2"/>
+<text x="1210.11" y="311" font-size="20" font-weight="700" fill="#485f71" text-anchor="middle">300°</text>
+<path d="M1210.11 327 L1210.11 660" stroke="#d7e0e7" stroke-width="2"/>
+<text x="1408.0" y="311" font-size="20" font-weight="700" fill="#485f71" text-anchor="middle">360°</text>
+<path d="M1408.0 327 L1408.0 660" stroke="#d7e0e7" stroke-width="2"/>
+<text x="48" y="384" font-size="23" font-weight="700" fill="#142c42" text-anchor="start">Source 1</text>
+<path d="M223.0 377 L1408.0 377" stroke="#b7c6d2" stroke-width="2"/>
+<circle cx="223.0" cy="377" r="11" fill="#16548b"/>
+<text x="223.0" y="411" font-size="19" font-weight="700" fill="#16548b" text-anchor="middle">0</text>
+<path d="M803.5 387 l12 -22 l12 22z" fill="#007769"/>
+<text x="815.5" y="411" font-size="19" font-weight="700" fill="#007769" text-anchor="middle">500</text>
+<path d="M508.25 377 l11 -11 l11 11 l-11 11z" fill="white" stroke="#a3500b" stroke-width="3"/>
+<text x="519.25" y="411" font-size="19" font-weight="700" fill="#a3500b" text-anchor="middle">250</text>
+<text x="48" y="478" font-size="23" font-weight="700" fill="#142c42" text-anchor="start">Source 2</text>
+<path d="M223.0 471 L1408.0 471" stroke="#b7c6d2" stroke-width="2"/>
+<circle cx="617.61" cy="471" r="11" fill="#16548b"/>
+<text x="617.61" y="505" font-size="19" font-weight="700" fill="#16548b" text-anchor="middle">333</text>
+<path d="M1198.11 481 l12 -22 l12 22z" fill="#007769"/>
+<text x="1210.11" y="505" font-size="19" font-weight="700" fill="#007769" text-anchor="middle">833</text>
+<path d="M902.86 471 l11 -11 l11 11 l-11 11z" fill="white" stroke="#a3500b" stroke-width="3"/>
+<text x="913.86" y="505" font-size="19" font-weight="700" fill="#a3500b" text-anchor="middle">583</text>
+<text x="48" y="572" font-size="23" font-weight="700" fill="#142c42" text-anchor="start">Source 3</text>
+<path d="M223.0 565 L1408.0 565" stroke="#b7c6d2" stroke-width="2"/>
+<circle cx="1013.39" cy="565" r="11" fill="#16548b"/>
+<text x="1013.39" y="599" font-size="19" font-weight="700" fill="#16548b" text-anchor="middle">667</text>
+<path d="M408.89 575 l12 -22 l12 22z" fill="#007769"/>
+<text x="420.89" y="599" font-size="19" font-weight="700" fill="#007769" text-anchor="middle">167</text>
+<path d="M1298.64 565 l11 -11 l11 11 l-11 11z" fill="white" stroke="#a3500b" stroke-width="3"/>
+<text x="1309.64" y="599" font-size="19" font-weight="700" fill="#a3500b" text-anchor="middle">917</text>
+<text x="48" y="656" font-size="20" font-weight="700" fill="#142c42" text-anchor="start">Order</text>
+<text x="223.0" y="656" font-size="20" font-weight="700" fill="#16548b" text-anchor="middle">S1 · CH1</text>
+<text x="815.5" y="656" font-size="20" font-weight="700" fill="#007769" text-anchor="middle">S1 · CH2</text>
+<text x="617.61" y="656" font-size="20" font-weight="700" fill="#16548b" text-anchor="middle">S2 · CH1</text>
+<text x="1210.11" y="656" font-size="20" font-weight="700" fill="#007769" text-anchor="middle">S2 · CH2</text>
+<text x="1013.39" y="656" font-size="20" font-weight="700" fill="#16548b" text-anchor="middle">S3 · CH1</text>
+<text x="420.89" y="656" font-size="20" font-weight="700" fill="#007769" text-anchor="middle">S3 · CH2</text>
+<rect x="34" y="700" width="1432" height="100" rx="9" fill="#edf3f6"/>
+<text x="53" y="740" font-size="21" font-weight="700" fill="#142c42" text-anchor="start">A cold vacancy leaves both slots empty. Loss during operation requires all sources and the inverter to stop.</text>
+<text x="53" y="775" font-size="21" font-weight="400" fill="#485f71" text-anchor="start">Markers show nominal ticks modulo 1,000. Confirm both gate pairs, both switch nodes and both winding currents.</text>
+</g></svg>

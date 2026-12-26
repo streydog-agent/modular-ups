@@ -1,0 +1,45 @@
+injection,observer,latched,authorized_W
+nominal standby,standby only,False,0
+forged feedback during standby,standby only,False,0
+nominal conversion,synthetic agreement,False,0
+all observations forged coherently,synthetic agreement,False,0
+feedback only during conversion,CH1 gate,True,0
+unexpected conduction,standby activity,True,0
+excluded expansion,roster,True,0
+missing middle,timebase or missing station,True,0
+cold middle vacancy,synthetic agreement,False,0
+activity in vacancy,vacancy,True,0
+compacted vacancy,wrong slot,True,0
+polarity reversed,polarity or delay,True,0
+slot changed,wrong slot,True,0
+open SYNCIN,missing timestamp,True,0
+stalled SYNCIN,SYNCIN width,True,0
+legacy SYNCOUT,SYNCOUT delay,True,0
+lost reference,timebase or missing station,True,0
+multiple pulses,timebase or missing station,True,0
+phase 2 on phase 1,CH2 timing,True,0
+CH1 missing,CH1 gate,True,0
+CH1 double edge,CH1 gate,True,0
+CH1 both gates,CH1 gate,True,0
+CH1 driver open,CH1 gate,True,0
+CH1 node stuck,CH1 node,True,0
+CH1 open winding,CH1 slope,True,0
+CH1 skew -110 ns,synthetic agreement,False,0
+CH1 skew -111 ns,CH1 timing,True,0
+CH1 skew 110 ns,synthetic agreement,False,0
+CH1 skew 111 ns,CH1 timing,True,0
+CH2 missing,CH2 gate,True,0
+CH2 double edge,CH2 gate,True,0
+CH2 both gates,CH2 gate,True,0
+CH2 driver open,CH2 gate,True,0
+CH2 node stuck,CH2 node,True,0
+CH2 open winding,CH2 slope,True,0
+CH2 skew -128 ns,synthetic agreement,False,0
+CH2 skew -129 ns,CH2 timing,True,0
+CH2 skew 128 ns,synthetic agreement,False,0
+CH2 skew 129 ns,CH2 timing,True,0
+errors accumulate,pairwise timing,True,0
+next head edge 110000 sequence 1,synthetic agreement,False,0
+next head edge 110041 sequence 1,sequence,True,0
+next head edge 110000 sequence 0,sequence,True,0
+next head edge 110000 sequence 2,sequence,True,0
