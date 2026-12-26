@@ -17,6 +17,10 @@ Open the project in KiCad 9 with the stock symbol, footprint and 3D libraries. K
 
 The [interface register](interfaces/README.md) links 20 schematic projects and accounts for the routed Carrier. The six routed boards make ten installed PCB instances. Additional electronics, access, isolation and wiring remain unresolved.
 
+## Auxiliary power
+
+See the [three native sheets, review plots and electrical handoff](interfaces/Auxiliary.md) for separate head supplies, the floating tee gate driver and local fan supply. The compact design retains 23 packaged converters in the SCWN and UWS families. The two station PCBs and their synchronization paths are unchanged.
+
 ### Station fuses
 
 Open [Disconnect](interfaces/Disconnect/Disconnect.kicad_pro) and select **Fuses** in the hierarchy. The [A4 drawing](drawings/Fuse-Schematic.pdf) shows F501 at the source end and F1101 at the tee end of J104. Each panel holder takes a slotted cap and a 10 A ceramic link. All six items per station belong to the [interface BOM](interfaces/Parts.csv) and stay off the routed PCBs. See the [terminal map and service limits](interfaces/README.md#station-fuses) before reviewing the front panel. **Cold service only.** The cover has no interlock and the bus can backfeed a stopped station.

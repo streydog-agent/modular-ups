@@ -97,22 +97,22 @@ TP90009,HeadBias,interface,Boundary / Shrouded residual test pair,0,0,0,0,,,HOLD
 C90014,HeadBias,ECA1EHG472,"4700u 25V / NHG-A case and ripple study. Check lifecycle, effective ESR and alternate.",1,1,0,0,2.7,https://industrial.panasonic.com/cdbs/www-data/pdf/RDF0000/ABA0000C1215.pdf,HOLD,BUY
 R90023,HeadBias,RC0603FR-0710KL,10k / Unpowered decay only. No release by timer.,1,1,0,0,0.02,,HOLD,BUY
 TP90010,HeadBias,interface,Boundary / Shrouded residual test pair,0,0,0,0,,,HOLD,PORT
-U90004,HeadBias,SCW03A-05,"ISO 5V / 9–18 V primary, check minimum load, creepage and transients",1,1,0,0,12,https://www.meanwell.com/Upload/PDF/SCW03/SCW03-SPEC.PDF,HOLD,BUY
+U90004,HeadBias,SCWN03A-05,"SCWN03A-05 / 9–18 V isolated. No minimum load. Verify regulation, input fuse and creepage.",1,1,0,0,9.60,https://media.masterelectronics.com/productfiles/mf-mw/scwn03dcwn03-spec.pdfpdfjs.pdf,HOLD,BUY
 C90015,HeadBias,GRM21BR71E105KA99L,1u / Effective capacitance and HF loop at installation required,1,1,0,0,0.12,,HOLD,BUY
 C90016,HeadBias,GRM21BR71E105KA99L,1u / Effective capacitance and HF loop at installation required,1,1,0,0,0.12,,HOLD,BUY
-R90024,HeadBias,OPEN,75R 1W / Preload to cover minimum DC load at no demand,1,1,0,0,,,HOLD,RFQ
-U90005,HeadBias,SCW03A-05,"ISO 5V / 9–18 V primary, check minimum load, creepage and transients",1,1,0,0,12,https://www.meanwell.com/Upload/PDF/SCW03/SCW03-SPEC.PDF,HOLD,BUY
+R90024,HeadBias,RC0603FR-074K7L,"4k7 / Local output bleed. Check hot rating, decay and backfeed. No timed release.",1,1,0,0,0.02,,HOLD,BUY
+U90005,HeadBias,SCWN03A-05,"SCWN03A-05 / 9–18 V isolated. No minimum load. Verify regulation, input fuse and creepage.",1,1,0,0,9.60,https://media.masterelectronics.com/productfiles/mf-mw/scwn03dcwn03-spec.pdfpdfjs.pdf,HOLD,BUY
 C90017,HeadBias,GRM21BR71E105KA99L,1u / Effective capacitance and HF loop at installation required,1,1,0,0,0.12,,HOLD,BUY
 C90018,HeadBias,GRM21BR71E105KA99L,1u / Effective capacitance and HF loop at installation required,1,1,0,0,0.12,,HOLD,BUY
-R90025,HeadBias,OPEN,75R 1W / Preload to cover minimum DC load at no demand,1,1,0,0,,,HOLD,RFQ
-U90006,HeadBias,SCW03A-05,"ISO 5V / 9–18 V primary, check minimum load, creepage and transients",1,1,0,0,12,https://www.meanwell.com/Upload/PDF/SCW03/SCW03-SPEC.PDF,HOLD,BUY
+R90025,HeadBias,RC0603FR-074K7L,"4k7 / Local output bleed. Check hot rating, decay and backfeed. No timed release.",1,1,0,0,0.02,,HOLD,BUY
+U90006,HeadBias,SCWN03A-05,"SCWN03A-05 / 9–18 V isolated. No minimum load. Verify regulation, input fuse and creepage.",1,1,0,0,9.60,https://media.masterelectronics.com/productfiles/mf-mw/scwn03dcwn03-spec.pdfpdfjs.pdf,HOLD,BUY
 C90019,HeadBias,GRM21BR71E105KA99L,1u / Effective capacitance and HF loop at installation required,1,1,0,0,0.12,,HOLD,BUY
 C90020,HeadBias,GRM21BR71E105KA99L,1u / Effective capacitance and HF loop at installation required,1,1,0,0,0.12,,HOLD,BUY
-R90026,HeadBias,OPEN,75R 1W / Preload to cover minimum DC load at no demand,1,1,0,0,,,HOLD,RFQ
-U90007,HeadBias,SCW03A-05,"ISO 5V / 9–18 V primary, check minimum load, creepage and transients",1,1,0,0,12,https://www.meanwell.com/Upload/PDF/SCW03/SCW03-SPEC.PDF,HOLD,BUY
+R90026,HeadBias,RC0603FR-074K7L,"4k7 / Local output bleed. Check hot rating, decay and backfeed. No timed release.",1,1,0,0,0.02,,HOLD,BUY
+U90007,HeadBias,SCWN03A-05,"SCWN03A-05 / 9–18 V isolated. No minimum load. Verify regulation, input fuse and creepage.",1,1,0,0,9.60,https://media.masterelectronics.com/productfiles/mf-mw/scwn03dcwn03-spec.pdfpdfjs.pdf,HOLD,BUY
 C90021,HeadBias,GRM21BR71E105KA99L,1u / Effective capacitance and HF loop at installation required,1,1,0,0,0.12,,HOLD,BUY
 C90022,HeadBias,GRM21BR71E105KA99L,1u / Effective capacitance and HF loop at installation required,1,1,0,0,0.12,,HOLD,BUY
-R90027,HeadBias,OPEN,75R 1W / Preload to cover minimum DC load at no demand,1,1,0,0,,,HOLD,RFQ
+R90027,HeadBias,RC0603FR-074K7L,"4k7 / Local output bleed. Check hot rating, decay and backfeed. No timed release.",1,1,0,0,0.02,,HOLD,BUY
 U90008,HeadBias,TPS54302DDCR,5V buck / 5.00 V nominal. EN float uses internal pull-up.,1,1,0,0,1.12,https://www.ti.com/lit/ds/symlink/tps54302.pdf,HOLD,BUY
 C90023,HeadBias,GRM31CR71E106KA12L,10u / Effective capacitance and HF loop at installation required,1,1,0,0,0.12,,HOLD,BUY
 C90024,HeadBias,GRM188R71H104KA93D,100n / Effective capacitance and HF loop at installation required,1,1,0,0,0.12,,HOLD,BUY
@@ -128,10 +128,10 @@ J2607,HeadBias,interface,Boundary / Supervisor R0,0,0,0,0,,,HOLD,PORT
 J2608,HeadBias,interface,Boundary / Supervisor R0,0,0,0,0,,,HOLD,PORT
 F3801,HeadBias,OPEN,"DC fuse / S18 / selectivity, breaking capacity, pulse test and holder unresolved",1,1,0,0,,,HOLD,RFQ
 D3801,HeadBias,SS34,SS34 / Clock reverse block,1,1,0,0,0.25,https://www.vishay.com/docs/88751/ss32.pdf,HOLD,BUY
-U3802,HeadBias,SCW03A-05,"ISO 5V / 9–18 V primary, check minimum load, creepage and transients",1,1,0,0,12,https://www.meanwell.com/Upload/PDF/SCW03/SCW03-SPEC.PDF,HOLD,BUY
+U3802,HeadBias,SCWN03A-05,"SCWN03A-05 / 9–18 V isolated. No minimum load. Verify regulation, input fuse and creepage.",1,1,0,0,9.60,https://media.masterelectronics.com/productfiles/mf-mw/scwn03dcwn03-spec.pdfpdfjs.pdf,HOLD,BUY
 C90027,HeadBias,GRM21BR71E105KA99L,1u / Effective capacitance and HF loop at installation required,1,1,0,0,0.12,,HOLD,BUY
 C90028,HeadBias,GRM21BR71E105KA99L,1u / Effective capacitance and HF loop at installation required,1,1,0,0,0.12,,HOLD,BUY
-R90030,HeadBias,OPEN,75R 1W / Preload to cover minimum DC load at no demand,1,1,0,0,,,HOLD,RFQ
+R90030,HeadBias,RC0603FR-074K7L,"4k7 / Local output bleed. Check hot rating, decay and backfeed. No timed release.",1,1,0,0,0.02,,HOLD,BUY
 U3803,HeadBias,TPS2553DBVR,"Switch / Active high, clock current limit. Externally latch fault.",1,1,0,0,0.75,https://www.ti.com/lit/ds/symlink/tps2553.pdf,HOLD,BUY
 R90031,HeadBias,RC0603FR-07100KL,100k / 0603 signal unless explicit rating. Check installed error.,1,1,0,0,0.02,,HOLD,BUY
 R3802,HeadBias,RC0603FR-0710KL,10k / 0603 signal unless explicit rating. Check installed error.,1,1,0,0,0.02,,HOLD,BUY
@@ -143,10 +143,10 @@ J3805,HeadBias,interface,Boundary / ClockHead protected floating input,0,0,0,0,,
 J3801,HeadBias,interface,Boundary / ClockHead sidecar toward first station,0,0,0,0,,,HOLD,PORT
 J2205,HeadBias,interface,Boundary / Supervisor to ClockHead J3804,0,0,0,0,,,HOLD,PORT
 J3804,HeadBias,interface,"Boundary / ClockHead logic input, pin 1 renamed CLK3_H",0,0,0,0,,,HOLD,PORT
-U90010,HeadBias,SCW03A-12,"ISO 12V / 9–18 V primary, check minimum load, creepage and transients",1,1,0,0,12,https://www.meanwell.com/Upload/PDF/SCW03/SCW03-SPEC.PDF,HOLD,BUY
+U90010,HeadBias,SCWN03A-12,"SCWN03A-12 / 9–18 V isolated. No minimum load. Verify regulation, input fuse and creepage.",1,1,0,0,9.97,https://media.masterelectronics.com/productfiles/mf-mw/scwn03dcwn03-spec.pdfpdfjs.pdf,HOLD,BUY
 C90030,HeadBias,GRM21BR71E105KA99L,1u / Effective capacitance and HF loop at installation required,1,1,0,0,0.12,,HOLD,BUY
 C90031,HeadBias,GRM21BR71E105KA99L,1u / Effective capacitance and HF loop at installation required,1,1,0,0,0.12,,HOLD,BUY
-R90034,HeadBias,OPEN,430R 1W / Preload to cover minimum DC load at no demand,1,1,0,0,,,HOLD,RFQ
+R90034,HeadBias,RC2512FR-07412RL,"412R 1W / 1% minimum burden. Verify hot rating, rail minima and fail-open behavior.",1,1,0,0,,,HOLD,BUY
 U90011,HeadBias,TPS54302DDCR,5V buck / 5.00 V nominal. EN float uses internal pull-up.,1,1,0,0,1.12,https://www.ti.com/lit/ds/symlink/tps54302.pdf,HOLD,BUY
 C90032,HeadBias,GRM31CR71E106KA12L,10u / Effective capacitance and HF loop at installation required,1,1,0,0,0.12,,HOLD,BUY
 C90033,HeadBias,GRM188R71H104KA93D,100n / Effective capacitance and HF loop at installation required,1,1,0,0,0.12,,HOLD,BUY
@@ -155,10 +155,10 @@ C90035,HeadBias,GRM32ER71E226KE15L,22u / Effective capacitance and HF loop at in
 L90002,HeadBias,SRN6045-100M,"10uH / Screen peak saturation, EMC and loop response",1,1,0,0,0.8,,HOLD,BUY
 R90035,HeadBias,OPEN,74k0 0.1% / 0603 signal unless explicit rating. Check installed error.,1,1,0,0,,,HOLD,RFQ
 R90036,HeadBias,RT0603BRD0710KL,10k0 0.1% / 0603 signal unless explicit rating. Check installed error.,1,1,0,0,0.12,,HOLD,BUY
-U90012,HeadBias,SCW03A-12,"ISO 12V / 9–18 V primary, check minimum load, creepage and transients",1,1,0,0,12,https://www.meanwell.com/Upload/PDF/SCW03/SCW03-SPEC.PDF,HOLD,BUY
+U90012,HeadBias,SCWN03A-12,"SCWN03A-12 / 9–18 V isolated. No minimum load. Verify regulation, input fuse and creepage.",1,1,0,0,9.97,https://media.masterelectronics.com/productfiles/mf-mw/scwn03dcwn03-spec.pdfpdfjs.pdf,HOLD,BUY
 C90036,HeadBias,GRM21BR71E105KA99L,1u / Effective capacitance and HF loop at installation required,1,1,0,0,0.12,,HOLD,BUY
 C90037,HeadBias,GRM21BR71E105KA99L,1u / Effective capacitance and HF loop at installation required,1,1,0,0,0.12,,HOLD,BUY
-R90037,HeadBias,OPEN,430R 1W / Preload to cover minimum DC load at no demand,1,1,0,0,,,HOLD,RFQ
+R90037,HeadBias,RC0603FR-074K7L,"4k7 / Local output bleed. Check hot rating, decay and backfeed. No timed release.",1,1,0,0,0.02,,HOLD,BUY
 F90007,HeadBias,OPEN,"DC fuse / J405 retained monitor only / selectivity, breaking capacity, pulse test and holder unresolved",1,1,0,0,,,HOLD,RFQ
 J405,HeadBias,interface,Boundary / Separate from J404 pairs and coil power,0,0,0,0,,,HOLD,PORT
 F2111,Bank,OPEN,"DC fuse / Separate local can. Verify neighboring feed and each fault direction / selectivity, breaking capacity, pulse test and holder unresolved",1,1,0,0,,,HOLD,RFQ
@@ -225,10 +225,10 @@ R5022,Brake,OPEN,"3R pulse / Check 0.75 ohm pulse group I2t, response and coolin
 R5023,Brake,OPEN,"3R pulse / Check 0.75 ohm pulse group I2t, response and cooling",1,1,0,0,,,HOLD,RFQ
 TP90018,Brake,interface,Boundary / Brake trigger differential acquisition,0,0,0,0,,,HOLD,PORT
 U90014,Brake,RFQ-U,"Brake proof / Independent gate, current, resistor continuity and rail checks with two isolated safe outputs",1,1,0,0,,,HOLD,RFQ
-U90015,Loops,SCW03A-12,"ISO 12V / 9–18 V primary, check minimum load, creepage and transients",1,1,0,0,12,https://www.meanwell.com/Upload/PDF/SCW03/SCW03-SPEC.PDF,HOLD,BUY
+U90015,Loops,SCWN03A-12,"SCWN03A-12 / 9–18 V isolated. No minimum load. Verify regulation, input fuse and creepage.",1,1,0,0,9.97,https://media.masterelectronics.com/productfiles/mf-mw/scwn03dcwn03-spec.pdfpdfjs.pdf,HOLD,BUY
 C90038,Loops,GRM21BR71E105KA99L,1u / Effective capacitance and HF loop at installation required,1,1,0,0,0.12,,HOLD,BUY
 C90039,Loops,GRM21BR71E105KA99L,1u / Effective capacitance and HF loop at installation required,1,1,0,0,0.12,,HOLD,BUY
-R90038,Loops,OPEN,430R 1W / Preload to cover minimum DC load at no demand,1,1,0,0,,,HOLD,RFQ
+R90038,Loops,RC0603FR-074K7L,"4k7 / Local output bleed. Check hot rating, decay and backfeed. No timed release.",1,1,0,0,0.02,,HOLD,BUY
 U90016,Loops,TPS54302DDCR,5V buck / 5.00 V nominal. EN float uses internal pull-up.,1,1,0,0,1.12,https://www.ti.com/lit/ds/symlink/tps54302.pdf,HOLD,BUY
 C90040,Loops,GRM31CR71E106KA12L,10u / Effective capacitance and HF loop at installation required,1,1,0,0,0.12,,HOLD,BUY
 C90041,Loops,GRM188R71H104KA93D,100n / Effective capacitance and HF loop at installation required,1,1,0,0,0.12,,HOLD,BUY
@@ -269,10 +269,10 @@ R90059,Loops,RC0603FR-0710KL,10k / 0603 signal unless explicit rating. Check ins
 S90001,Loops,RFQ-S,DOCK pole A / Independent actuated dry pole on head latch #1,1,1,0,0,,,HOLD,RFQ
 S90002,Loops,RFQ-S,DOCK pole B / Separate head latch #2. Prove opening before separation.,1,1,0,0,,,HOLD,RFQ
 TP90019,Loops,interface,Boundary / Guarded floating code test. No instrument ground.,0,0,0,0,,,HOLD,PORT
-U90021,Loops,SCW03A-12,"ISO 12V / 9–18 V primary, check minimum load, creepage and transients",1,1,0,0,12,https://www.meanwell.com/Upload/PDF/SCW03/SCW03-SPEC.PDF,HOLD,BUY
+U90021,Loops,SCWN03A-12,"SCWN03A-12 / 9–18 V isolated. No minimum load. Verify regulation, input fuse and creepage.",1,1,0,0,9.97,https://media.masterelectronics.com/productfiles/mf-mw/scwn03dcwn03-spec.pdfpdfjs.pdf,HOLD,BUY
 C90047,Loops,GRM21BR71E105KA99L,1u / Effective capacitance and HF loop at installation required,1,1,0,0,0.12,,HOLD,BUY
 C90048,Loops,GRM21BR71E105KA99L,1u / Effective capacitance and HF loop at installation required,1,1,0,0,0.12,,HOLD,BUY
-R90060,Loops,OPEN,430R 1W / Preload to cover minimum DC load at no demand,1,1,0,0,,,HOLD,RFQ
+R90060,Loops,RC0603FR-074K7L,"4k7 / Local output bleed. Check hot rating, decay and backfeed. No timed release.",1,1,0,0,0.02,,HOLD,BUY
 U90022,Loops,TPS54302DDCR,5V buck / 5.00 V nominal. EN float uses internal pull-up.,1,1,0,0,1.12,https://www.ti.com/lit/ds/symlink/tps54302.pdf,HOLD,BUY
 C90049,Loops,GRM31CR71E106KA12L,10u / Effective capacitance and HF loop at installation required,1,1,0,0,0.12,,HOLD,BUY
 C90050,Loops,GRM188R71H104KA93D,100n / Effective capacitance and HF loop at installation required,1,1,0,0,0.12,,HOLD,BUY
@@ -370,10 +370,10 @@ R90086,Guardian,DNP,OPEN / No DC actuation,0,0,0,0,,,HOLD,DNP
 R90087,Guardian,DNP,OPEN / No AC actuation,0,0,0,0,,,HOLD,DNP
 R90088,Guardian,RC0603FR-0710KL,10k / 0603 signal unless explicit rating. Check installed error.,1,1,0,0,0.02,,HOLD,BUY
 R90089,Guardian,RC0603FR-0710KL,10k / 0603 signal unless explicit rating. Check installed error.,1,1,0,0,0.02,,HOLD,BUY
-U90042,Guardian,SCW03A-12,"ISO 12V / 9–18 V primary, check minimum load, creepage and transients",1,1,0,0,12,https://www.meanwell.com/Upload/PDF/SCW03/SCW03-SPEC.PDF,HOLD,BUY
+U90042,Guardian,SCWN03A-12,"SCWN03A-12 / 9–18 V isolated. No minimum load. Verify regulation, input fuse and creepage.",1,1,0,0,9.97,https://media.masterelectronics.com/productfiles/mf-mw/scwn03dcwn03-spec.pdfpdfjs.pdf,HOLD,BUY
 C90067,Guardian,GRM21BR71E105KA99L,1u / Effective capacitance and HF loop at installation required,1,1,0,0,0.12,,HOLD,BUY
 C90068,Guardian,GRM21BR71E105KA99L,1u / Effective capacitance and HF loop at installation required,1,1,0,0,0.12,,HOLD,BUY
-R90090,Guardian,OPEN,430R 1W / Preload to cover minimum DC load at no demand,1,1,0,0,,,HOLD,RFQ
+R90090,Guardian,RC2512FR-07412RL,"412R 1W / 1% minimum burden. Verify hot rating, rail minima and fail-open behavior.",1,1,0,0,,,HOLD,BUY
 U90043,Guardian,TPS54302DDCR,5V buck / 5.00 V nominal. EN float uses internal pull-up.,1,1,0,0,1.12,https://www.ti.com/lit/ds/symlink/tps54302.pdf,HOLD,BUY
 C90069,Guardian,GRM31CR71E106KA12L,10u / Effective capacitance and HF loop at installation required,1,1,0,0,0.12,,HOLD,BUY
 C90070,Guardian,GRM188R71H104KA93D,100n / Effective capacitance and HF loop at installation required,1,1,0,0,0.12,,HOLD,BUY
@@ -423,10 +423,10 @@ R90100,Guardian,DNP,OPEN / No DC actuation,0,0,0,0,,,HOLD,DNP
 R90101,Guardian,DNP,OPEN / No AC actuation,0,0,0,0,,,HOLD,DNP
 R90102,Guardian,RC0603FR-0710KL,10k / 0603 signal unless explicit rating. Check installed error.,1,1,0,0,0.02,,HOLD,BUY
 R90103,Guardian,RC0603FR-0710KL,10k / 0603 signal unless explicit rating. Check installed error.,1,1,0,0,0.02,,HOLD,BUY
-U90060,Guardian,SCW03A-12,"ISO 12V / 9–18 V primary, check minimum load, creepage and transients",1,1,0,0,12,https://www.meanwell.com/Upload/PDF/SCW03/SCW03-SPEC.PDF,HOLD,BUY
+U90060,Guardian,SCWN03A-12,"SCWN03A-12 / 9–18 V isolated. No minimum load. Verify regulation, input fuse and creepage.",1,1,0,0,9.97,https://media.masterelectronics.com/productfiles/mf-mw/scwn03dcwn03-spec.pdfpdfjs.pdf,HOLD,BUY
 C90086,Guardian,GRM21BR71E105KA99L,1u / Effective capacitance and HF loop at installation required,1,1,0,0,0.12,,HOLD,BUY
 C90087,Guardian,GRM21BR71E105KA99L,1u / Effective capacitance and HF loop at installation required,1,1,0,0,0.12,,HOLD,BUY
-R90104,Guardian,OPEN,430R 1W / Preload to cover minimum DC load at no demand,1,1,0,0,,,HOLD,RFQ
+R90104,Guardian,RC2512FR-07412RL,"412R 1W / 1% minimum burden. Verify hot rating, rail minima and fail-open behavior.",1,1,0,0,,,HOLD,BUY
 U90061,Guardian,TPS54302DDCR,5V buck / 5.00 V nominal. EN float uses internal pull-up.,1,1,0,0,1.12,https://www.ti.com/lit/ds/symlink/tps54302.pdf,HOLD,BUY
 C90088,Guardian,GRM31CR71E106KA12L,10u / Effective capacitance and HF loop at installation required,1,1,0,0,0.12,,HOLD,BUY
 C90089,Guardian,GRM188R71H104KA93D,100n / Effective capacitance and HF loop at installation required,1,1,0,0,0.12,,HOLD,BUY
@@ -677,10 +677,10 @@ R90153,Tee,RT0603BRD0710KL,10k 0.1% / 0603 signal unless explicit rating. Check 
 U90087,Tee,TPS3700DDCR,Window / Open drain pair. External PG evidence separately required.,3,14,0,1,0.92,https://www.ti.com/lit/ds/symlink/tps3700.pdf,HOLD,BUY
 R90154,Tee,RC0603FR-0710KL,10k / 0603 signal unless explicit rating. Check installed error.,3,14,0,1,0.02,,HOLD,BUY
 C90135,Tee,GRM188R71H104KA93D,100n / Effective capacitance and HF loop at installation required,3,14,0,1,0.12,,HOLD,BUY
-U90088,Tee,SCW03A-05,"ISO 5V / 9–18 V primary, check minimum load, creepage and transients",3,14,0,1,12,https://www.meanwell.com/Upload/PDF/SCW03/SCW03-SPEC.PDF,HOLD,BUY
+U90088,Tee,SCWN03A-05,"SCWN03A-05 / 9–18 V isolated. No minimum load. Verify regulation, input fuse and creepage.",3,14,0,1,9.60,https://media.masterelectronics.com/productfiles/mf-mw/scwn03dcwn03-spec.pdfpdfjs.pdf,HOLD,BUY
 C90136,Tee,GRM21BR71E105KA99L,1u / Effective capacitance and HF loop at installation required,3,14,0,1,0.12,,HOLD,BUY
 C90137,Tee,GRM21BR71E105KA99L,1u / Effective capacitance and HF loop at installation required,3,14,0,1,0.12,,HOLD,BUY
-R90155,Tee,OPEN,75R 1W / Preload to cover minimum DC load at no demand,3,14,0,1,,,HOLD,RFQ
+R90155,Tee,RC2512FR-0775RL,"75R 1W / OVP minimum burden 1%. Verify hot rating, rail minima and fail-open behavior.",3,14,0,1,,,HOLD,BUY
 R90156,Tee,RT0603BRD07107KL,107k 0.1% / 0603 signal unless explicit rating. Check installed error.,3,14,0,1,0.12,,HOLD,BUY
 R90157,Tee,RT0603BRD0710KL,10k 0.1% / 0603 signal unless explicit rating. Check installed error.,3,14,0,1,0.12,,HOLD,BUY
 R90158,Tee,RT0603BRD07121KL,121k 0.1% / 0603 signal unless explicit rating. Check installed error.,3,14,0,1,0.12,,HOLD,BUY
@@ -695,10 +695,10 @@ J7801,Tee,interface,Boundary / Power R1,0,0,0,0,,,HOLD,PORT
 J7802,Tee,interface,Boundary / Power R1,0,0,0,0,,,HOLD,PORT
 J7803,Tee,interface,Boundary / Power R1,0,0,0,0,,,HOLD,PORT
 J7804,Tee,interface,Boundary / Power R1,0,0,0,0,,,HOLD,PORT
-U90091,Tee,SCW03A-05,"ISO 5V / 9–18 V primary, check minimum load, creepage and transients",3,14,0,1,12,https://www.meanwell.com/Upload/PDF/SCW03/SCW03-SPEC.PDF,HOLD,BUY
+U90091,Tee,SCWN03A-05,"SCWN03A-05 / 9–18 V isolated. No minimum load. Verify regulation, input fuse and creepage.",3,14,0,1,9.60,https://media.masterelectronics.com/productfiles/mf-mw/scwn03dcwn03-spec.pdfpdfjs.pdf,HOLD,BUY
 C90140,Tee,GRM21BR71E105KA99L,1u / Effective capacitance and HF loop at installation required,3,14,0,1,0.12,,HOLD,BUY
 C90141,Tee,GRM21BR71E105KA99L,1u / Effective capacitance and HF loop at installation required,3,14,0,1,0.12,,HOLD,BUY
-R90162,Tee,OPEN,75R 1W / Preload to cover minimum DC load at no demand,3,14,0,1,,,HOLD,RFQ
+R90162,Tee,RC2512FR-0775RL,"75R 1W / OVP minimum burden 1%. Verify hot rating, rail minima and fail-open behavior.",3,14,0,1,,,HOLD,BUY
 R90163,Tee,RT0603BRD07107KL,107k 0.1% / 0603 signal unless explicit rating. Check installed error.,3,14,0,1,0.12,,HOLD,BUY
 R90164,Tee,RT0603BRD0710KL,10k 0.1% / 0603 signal unless explicit rating. Check installed error.,3,14,0,1,0.12,,HOLD,BUY
 R90165,Tee,RT0603BRD07121KL,121k 0.1% / 0603 signal unless explicit rating. Check installed error.,3,14,0,1,0.12,,HOLD,BUY
@@ -1062,14 +1062,14 @@ R90181,Station,DNP,OPEN / No OVP latch reset,0,0,0,0,,,HOLD,DNP
 Q90006,Station,BSS138W-7-F,"N-FET / Independent pull-down, positive control.",3,14,0,1,0.12,https://www.diodes.com/assets/Datasheets/BSS138W.pdf,HOLD,BUY
 R90182,Station,DNP,OPEN / No OVP latch reset,0,0,0,0,,,HOLD,DNP
 TP90045,Station,interface,Boundary / Independent reset timing test,0,0,0,0,,,HOLD,PORT
-U90130,Disconnect,SCW03A-12,"ISO 12V / 9–18 V primary, check minimum load, creepage and transients",3,14,0,1,12,https://www.meanwell.com/Upload/PDF/SCW03/SCW03-SPEC.PDF,HOLD,BUY
+U90130,Disconnect,SCWN03A-12,"SCWN03A-12 / 9–18 V isolated. No minimum load. Verify regulation, input fuse and creepage.",3,14,0,1,9.97,https://media.masterelectronics.com/productfiles/mf-mw/scwn03dcwn03-spec.pdfpdfjs.pdf,HOLD,BUY
 C90176,Disconnect,GRM21BR71E105KA99L,1u / Effective capacitance and HF loop at installation required,3,14,0,1,0.12,,HOLD,BUY
 C90177,Disconnect,GRM21BR71E105KA99L,1u / Effective capacitance and HF loop at installation required,3,14,0,1,0.12,,HOLD,BUY
-R90183,Disconnect,OPEN,430R 1W / Preload to cover minimum DC load at no demand,3,14,0,1,,,HOLD,RFQ
+R90183,Disconnect,RC2512FR-07412RL,"412R 1W / 1% minimum burden. Verify hot rating, rail minima and fail-open behavior.",3,14,0,1,,,HOLD,BUY
 U90131,Disconnect,UCC5350SBDR,Isolated driver / Split drive. IN- level must be limited to VCC1. Gate drive changed from 10.5 V trial.,3,14,0,1,3.6,https://www.ti.com/lit/ds/symlink/ucc5350.pdf,HOLD,BUY
-R90184,Disconnect,RC0603FR-0710KL,10k / 0603 signal unless explicit rating. Check installed error.,3,14,0,1,0.02,,HOLD,BUY
-U90132,Disconnect,SN74LVC1G126DBVR,buffer / 5 V tolerant input to 3V3. Check Ioff and pin injection.,3,14,0,1,0.18,https://www.ti.com/lit/ds/symlink/sn74lvc1g126.pdf,HOLD,BUY
-R90185,Disconnect,RC0603FR-0710KL,10k / 0603 signal unless explicit rating. Check installed error.,3,14,0,1,0.02,,HOLD,BUY
+R90184,Disconnect,RC0603FR-0710KL,10k / Receiver pull-up on OVP5_A. No feed from SAFE3.,3,14,0,1,0.02,,HOLD,BUY
+U90132,Disconnect,SN74LVC1G126DBVR,buffer / 5 V tolerant input. Enable only for valid OVPG_A. Check Ioff on loss of SAFE3.,3,14,0,1,0.18,https://www.ti.com/lit/ds/symlink/sn74lvc1g126.pdf,HOLD,BUY
+R90185,Disconnect,RC0603FR-0710KL,10k / Veto pull-up to SAFE3 when U90132 is disabled.,3,14,0,1,0.02,,HOLD,BUY
 C90178,Disconnect,GRM188R71H104KA93D,100n / Effective capacitance and HF loop at installation required,3,14,0,1,0.12,,HOLD,BUY
 U90133,Disconnect,OPEN,"Input monitor / Check rail loss cross-inhibit, OFF independent of PWM, no level bypass",3,14,0,1,,,HOLD,RFQ
 R90186,Disconnect,RC0603FR-072R2L,2R2 / 0603 signal unless explicit rating. Check installed error.,3,14,0,1,0.02,,HOLD,BUY
@@ -1100,32 +1100,21 @@ FC501,Disconnect,0031.1613,0031.1613 / SOURCE / slotted 6.3 x 32 mm cap for FH50
 F1101,Disconnect,0314010.MXP,"0314010.MXP   10 A / TEE / 3AB fast ceramic 125 VDC in FH1101. Verify DC fault duty, derating and coordination.",3,14,0,1,1.42,https://www.farnell.com/datasheets/4601088.pdf,HOLD,BUY
 FH1101,Disconnect,0031.1631,FEC 0031.1631 / TEE / FEC solder holder. Use FC1101 with F1101.,3,14,0,1,5.06,https://www.farnell.com/datasheets/3975272.pdf,HOLD,BUY
 FC1101,Disconnect,0031.1613,0031.1613 / TEE / slotted 6.3 x 32 mm cap for FH1101.,3,14,0,1,4.72,https://www.farnell.com/datasheets/3975271.pdf,HOLD,BUY
-U90135,Disconnect,SCW03A-12,"ISO 12V / 9–18 V primary, check minimum load, creepage and transients",3,14,0,1,12,https://www.meanwell.com/Upload/PDF/SCW03/SCW03-SPEC.PDF,HOLD,BUY
-C90185,Disconnect,GRM21BR71E105KA99L,1u / Effective capacitance and HF loop at installation required,3,14,0,1,0.12,,HOLD,BUY
-C90186,Disconnect,GRM21BR71E105KA99L,1u / Effective capacitance and HF loop at installation required,3,14,0,1,0.12,,HOLD,BUY
-R90195,Disconnect,OPEN,430R 1W / Preload to cover minimum DC load at no demand,3,14,0,1,,,HOLD,RFQ
-U90136,Disconnect,TPS54302DDCR,5V buck / 5.00 V nominal. EN float uses internal pull-up.,3,14,0,1,1.12,https://www.ti.com/lit/ds/symlink/tps54302.pdf,HOLD,BUY
-C90187,Disconnect,GRM31CR71E106KA12L,10u / Effective capacitance and HF loop at installation required,3,14,0,1,0.12,,HOLD,BUY
-C90188,Disconnect,GRM188R71H104KA93D,100n / Effective capacitance and HF loop at installation required,3,14,0,1,0.12,,HOLD,BUY
-C90189,Disconnect,GRM32ER71E226KE15L,22u / Effective capacitance and HF loop at installation required,3,14,0,1,0.12,,HOLD,BUY
-C90190,Disconnect,GRM32ER71E226KE15L,22u / Effective capacitance and HF loop at installation required,3,14,0,1,0.12,,HOLD,BUY
-L90010,Disconnect,SRN6045-100M,"10uH / Screen peak saturation, EMC and loop response",3,14,0,1,0.8,,HOLD,BUY
-R90196,Disconnect,OPEN,74k0 0.1% / 0603 signal unless explicit rating. Check installed error.,3,14,0,1,,,HOLD,RFQ
-R90197,Disconnect,RT0603BRD0710KL,10k0 0.1% / 0603 signal unless explicit rating. Check installed error.,3,14,0,1,0.12,,HOLD,BUY
-U90137,Disconnect,ISO7710FDR,Tee permit / Backfeed forbidden on either pole,3,14,0,1,2.15,https://www.ti.com/lit/ds/symlink/iso7710.pdf,HOLD,BUY
-C90191,Disconnect,GRM188R71H104KA93D,100n / Effective capacitance and HF loop at installation required,3,14,0,1,0.12,,HOLD,BUY
-C90192,Disconnect,GRM188R71H104KA93D,100n / Effective capacitance and HF loop at installation required,3,14,0,1,0.12,,HOLD,BUY
+R90196,Disconnect,RC0603FR-0720KL,20k / PXFR 1%. Validate secondary startup and recovery.,3,14,0,1,,,HOLD,BUY
+U90137,Disconnect,UCC27511DBVR,UCC27511DBVR / Noninverting line driver. Tie split outputs. Check EN slew on loss of RET10.,3,14,0,1,1.18,https://www.ti.com/lit/ds/symlink/ucc27511.pdf,HOLD,BUY
+C90191,Disconnect,GRM188R71H104KA93D,100n / Verify minimum effective capacitance at bias and temperature.,3,14,0,1,0.12,,HOLD,BUY
+C90192,Disconnect,GRM21BR71E105KA99L,1u / Verify minimum effective capacitance at bias and temperature.,3,14,0,1,0.12,,HOLD,BUY
 Q90009,Disconnect,IPP023N10N5,"100 V N / Common-source back-to-back. Insulate drain tab. Verify SOA, TVS and static gate load.",3,14,0,1,4.2,https://www.infineon.com/part/IPP023N10N5,HOLD,BUY
 Q90010,Disconnect,IPP023N10N5,"100 V N / Common-source back-to-back. Insulate drain tab. Verify SOA, TVS and static gate load.",3,14,0,1,4.2,https://www.infineon.com/part/IPP023N10N5,HOLD,BUY
-R90198,Disconnect,DNP,OPEN / Fast electronic interruption study. No gate permit.,0,0,0,0,,,HOLD,DNP
-U90138,Disconnect,LTC7001IMSE#PBF,"HS pump / Check dc gate load, optional external bootstrap path, TS and stored charge.",3,14,0,1,6.5,https://www.analog.com/media/en/technical-documentation/data-sheets/ltc7001.pdf,HOLD,BUY
-C90193,Disconnect,GRM21BR71E105KA99L,1u / Effective capacitance and HF loop at installation required,3,14,0,1,0.12,,HOLD,BUY
-C90194,Disconnect,GRM188R71H104KA93D,100n / Effective capacitance and HF loop at installation required,3,14,0,1,0.12,,HOLD,BUY
-C90195,Disconnect,GRM21BR71E105KA99L,1u / Effective capacitance and HF loop at installation required,3,14,0,1,0.12,,HOLD,BUY
-R90199,Disconnect,RC0603FR-072R2L,2R2 / 0603 signal unless explicit rating. Check installed error.,3,14,0,1,0.02,,HOLD,BUY
-R90200,Disconnect,RC0603FR-0710RL,10R / 0603 signal unless explicit rating. Check installed error.,3,14,0,1,0.02,,HOLD,BUY
-R90201,Disconnect,RC0603FR-0710KL,10k / 0603 signal unless explicit rating. Check installed error.,3,14,0,1,0.02,,HOLD,BUY
-R90202,Disconnect,RC0603FR-071ML,1M / 0603 signal unless explicit rating. Check installed error.,3,14,0,1,0.02,,HOLD,BUY
+R90198,Disconnect,DNP,OPEN / No tee drive. Keep physical omission.,0,0,0,0,,,HOLD,DNP
+U90138,Disconnect,TPSI3052QDWZRQ1,"TPSI3052QDWZRQ1 / Isolated powered switch driver. Two-wire mode. Confirm timing, gate charge and VGS.",3,14,0,1,5.557,https://www.ti.com/lit/ds/symlink/tpsi3052-q1.pdf,HOLD,BUY
+C90193,Disconnect,CKG57KX7R2A225M335JH,2u2 / CDIV1 X7R 100 V 20%. Check effective series capacitance.,3,14,0,1,,https://product.tdk.com/system/files/dam/doc/product/capacitor/ceramic/mlcc/catalog/mlcc_commercial_megacap_en.pdf,HOLD,BUY
+C90194,Disconnect,CKG57KX7R1C156M335JH,15u / CDIV2 X7R 16 V 20%. Require effective ratio at least 3.,3,14,0,1,,https://product.tdk.com/system/files/dam/doc/product/capacitor/ceramic/mlcc/catalog/mlcc_commercial_megacap_en.pdf,HOLD,BUY
+C90195,Disconnect,CKG57NC0G2E304J500JH,300n / Primary VDDP C0G 5%. Check 220 to 330 nF effective.,3,14,0,1,,https://product.tdk.com/system/files/dam/doc/product/capacitor/ceramic/mlcc/catalog/mlcc_commercial_megacap_en.pdf,HOLD,BUY
+R90199,Disconnect,RC0603FR-072R2L,"2R2 / Floating gate resistor. Verify peak pulse, ringing and turn-off.",3,14,0,1,0.02,,HOLD,BUY
+R90200,Disconnect,RC2010FR-071KL,1k 0.75W / Primary disable load. Verify EN discharge on loss of RET10.,3,14,0,1,,,HOLD,BUY
+R90201,Disconnect,RC0603FR-0710KL,10k / IN+ pull-down before barrier.,3,14,0,1,0.02,,HOLD,BUY
+R90202,Disconnect,RC0603FR-07100KL,100k / Gate-source bleed at switch. Check dV/dt and stored charge.,3,14,0,1,0.02,,HOLD,BUY
 D90009,Disconnect,OPEN,Bidirectional TVS / Size to parasitic L and peak current including fault clamp. Need <100 V worst case.,3,14,0,1,,,HOLD,RFQ
 K90011,Disconnect,RFQ-K,Return NO / Independent return break and pole witness,3,14,0,1,,,HOLD,RFQ
 J104,Disconnect,interface,"Boundary / Branch terminals, force pair, both ends independently protected",0,0,0,0,,,HOLD,PORT
@@ -1143,11 +1132,11 @@ S90015,Disconnect,RFQ-S,"Dock NO / Independent passive seat and both latch proof
 J90006,Disconnect,interface,Boundary / Source upstream and downstream cavity assignment in Bindings,0,0,0,0,,,HOLD,PORT
 F1401,Cooling,OPEN,"DC fuse / Protected and metered battery-local power downstream of K8101 and R8400 / selectivity, breaking capacity, pulse test and holder unresolved",3,14,0,1,,,HOLD,RFQ
 K90015,Cooling,RFQ-K,Bias cutoff / Independent fault cutoff of all post-fed loads,3,14,0,1,,,HOLD,RFQ
-U90145,Cooling,UWS-12/4.5-Q12N-C,"Local 12V / Protected 10.4 to 31.5 V input. No tie of case metal across domains. Include no-load, stall and startup.",3,14,0,1,49,https://www.murata.com/-/media/webrenewal/products/power/datasheet/uws-q12.ashx,HOLD,BUY
+U90145,Cooling,LTC3115IDHD-1#PBF,"LTC3115IDHD-1#PBF / Regulate 12 V at COIL_RAW. Verify loop, gate drive loss, hot current, inrush and input derating.",3,14,0,1,,https://www.analog.com/media/en/technical-documentation/data-sheets/31151fb.pdf,HOLD,BUY
 Q90011,Cooling,BSS138W-7-F,Bias enable / NO pull-down to allow local supply.,3,14,0,1,0.12,,HOLD,BUY
 R90204,Cooling,RC0603FR-0710KL,10k / 0603 signal unless explicit rating. Check installed error.,3,14,0,1,0.02,,HOLD,BUY
-C90196,Cooling,GRM31CR71E106KA12L,10u / Effective capacitance and HF loop at installation required,3,14,0,1,0.12,,HOLD,BUY
-C90197,Cooling,GRM31CR71E106KA12L,10u / Effective capacitance and HF loop at installation required,3,14,0,1,0.12,,HOLD,BUY
+C90196,Cooling,C5750X7R1H106K230KB,"10u 50V / Confirm DC bias, derating and effective capacitance.",3,14,0,1,,https://product.tdk.com/system/files/dam/doc/product/capacitor/ceramic/mlcc/catalog/mlcc_commercial_general_en.pdf,HOLD,BUY
+C90197,Cooling,GRM32ER71E226KE15L,22u 25V / Require at least 16u effective. Prove OV overshoot and fault survival.,3,14,0,1,0.12,,HOLD,BUY
 B1401,Cooling,9GA0412P6G001,Fan / Fan counted by cooling/housing owner. Verify lead order and speed feedback.,0,0,0,0,,,HOLD,BOUNDARY
 RT1401,Cooling,OPEN,"10k NTC / Insulated probes, independent trip path and lead proof",3,14,0,1,,,HOLD,RFQ
 RT1402,Cooling,OPEN,"10k NTC / Insulated probes, independent trip path and lead proof",3,14,0,1,,,HOLD,RFQ
@@ -1155,7 +1144,7 @@ RT1403,Cooling,OPEN,"10k NTC / Insulated probes, independent trip path and lead 
 RT1404,Cooling,OPEN,"10k NTC / Insulated probes, independent trip path and lead proof",3,14,0,1,,,HOLD,RFQ
 RT1405,Cooling,OPEN,"10k NTC / Insulated probes, independent trip path and lead proof",3,14,0,1,,,HOLD,RFQ
 U90146,Cooling,RFQ-U,Flow proof / Two flow positions and separate blockage tests,3,14,0,1,,,HOLD,RFQ
-U90147,Cooling,RFQ-U,"M14 fail stop / Positive cooling, ambient and thermal proof. INPUT_LOSS fails high. Separate tach and flow, no CPU-only protection.",3,14,0,1,,,HOLD,RFQ
+U90147,Cooling,RFQ-U,"M14 fail stop / Read COIL_FLT_N and actual COIL12 separately. Latch INPUT_LOSS high on fault. Keep tach, flow and thermal proof.",3,14,0,1,,,HOLD,RFQ
 R90205,HeadZero,RC0603FR-072K2L,2k2 / 0603 signal unless explicit rating. Check installed error.,1,1,0,0,0.02,,HOLD,BUY
 U90148,HeadZero,LM4040A25IDBZR,2V5 / Independent per lane,1,1,0,0,1.32,https://www.ti.com/lit/ds/symlink/lm4040.pdf,HOLD,BUY
 R90206,HeadZero,RT0603BRD07137KL,137k 0.1% / 0603 signal unless explicit rating. Check installed error.,1,1,0,0,0.12,,HOLD,BUY
@@ -1323,3 +1312,36 @@ INT9717,Disconnect,RFQ-INTEGRATION-Disconnect,"M08 and M13 / both supplies and b
 INT9718,Cooling,RFQ-INTEGRATION-Cooling,"M14 / branch protection and independent airflow / carrier, assembly, strain relief, isolation and cooling. Separate listed components excluded.",3,14,0,1,,,HOLD,RFQ
 INT9719,HeadZero,RFQ-INTEGRATION-HeadZero,"S09 / individual stored voltage veto / carrier, assembly, strain relief, isolation and cooling. Separate listed components excluded.",1,1,0,0,,,HOLD,RFQ
 INT9720,SourceZero,RFQ-INTEGRATION-SourceZero,"M08 / local residual veto / carrier, assembly, strain relief, isolation and cooling. Separate listed components excluded.",3,14,0,1,,,HOLD,RFQ
+R90319,Disconnect,RC0603FR-07100KL,100k / OVPG_A receiver pull-down.,3,14,0,1,0.02,,HOLD,BUY
+U90170,Cooling,TPS26600RHFR,"TPS26600RHFR / Current limiting latch mode. Test UV and OV restart, power loss and reverse conduction.",3,14,0,1,4.086,https://www.ti.com/lit/ds/symlink/tps2660.pdf,HOLD,BUY
+L90011,Cooling,744065100,10uH / Check hot saturation and 1 MHz core loss.,3,14,0,1,,https://www.we-online.com/components/products/datasheet/744065100.pdf,HOLD,BUY
+Q90012,Cooling,MMBTA56-7-F,MMBTA56 / PNP base pulled low only by Q90011. Verify high-temperature leakage.,3,14,0,1,,https://www.diodes.com/datasheet/download/MMBTA56.pdf,HOLD,BUY
+D90011,Cooling,STTH2R02A,STTH2R02A / Series reverse block. Verify forward and reverse losses and upstream clamp.,3,14,0,1,,https://www.st.com/resource/en/datasheet/stth2r02.pdf,HOLD,BUY
+D90012,Cooling,SS36-E3/57T,"SS36 / Output clamp anode to PGND. Verify impulse, eFuse limits and inductive energy.",3,14,0,1,,https://www.vishay.com/docs/88751/ss32.pdf,HOLD,BUY
+C90221,Cooling,CKG57NX5R1H226M500JH,22u 50V / Check effective capacitance with bias and temperature.,3,14,0,1,,https://product.tdk.com/system/files/dam/doc/product/capacitor/ceramic/mlcc/catalog/mlcc_commercial_megacap_en.pdf,HOLD,BUY
+C90222,Cooling,GRM31CR71E106KA12L,10u 25V / Require at least 4.7u effective close to PVCC.,3,14,0,1,0.12,,HOLD,BUY
+C90223,Cooling,GRM188R71H104KA93D,100n / Verify minimum effective capacitance at bias and temperature.,3,14,0,1,0.12,,HOLD,BUY
+C90224,Cooling,GRM188R71H104KA93D,100n / Verify minimum effective capacitance at bias and temperature.,3,14,0,1,0.12,,HOLD,BUY
+C90225,Cooling,GRM188R71H104KA93D,100n / Verify minimum effective capacitance at bias and temperature.,3,14,0,1,0.12,,HOLD,BUY
+C90226,Cooling,GRM188R71H104KA93D,100n / Verify minimum effective capacitance at bias and temperature.,3,14,0,1,0.12,,HOLD,BUY
+C90227,Cooling,GRM1885C1H330JA01D,33p / Verify minimum effective capacitance at bias and temperature.,3,14,0,1,,,HOLD,BUY
+C90228,Cooling,GRM1885C1H821JA01D,820p / Verify minimum effective capacitance at bias and temperature.,3,14,0,1,,,HOLD,BUY
+C90229,Cooling,GRM188R71H103KA01D,10n / Verify minimum effective capacitance at bias and temperature.,3,14,0,1,,,HOLD,BUY
+R90322,Cooling,RC0603FR-07100KL,100k / Base pull-up to protected input.,3,14,0,1,0.02,,HOLD,BUY
+R90323,Cooling,RC0603FR-07100KL,100k / Limit Q90011 drain current.,3,14,0,1,0.02,,HOLD,BUY
+R90324,Cooling,RC0603FR-0756KL,56k / RUN upper arm.,3,14,0,1,,,HOLD,BUY
+R90325,Cooling,RC0603FR-0710KL,10k / RUN pull-down.,3,14,0,1,0.02,,HOLD,BUY
+R90326,Cooling,RC0603FR-0735K7L,35k7 / Set switching frequency near 1 MHz.,3,14,0,1,,,HOLD,BUY
+R90327,Cooling,RT0603BRD071ML,1M 0.1% / Feedback upper arm.,3,14,0,1,,,HOLD,BUY
+R90328,Cooling,RT0603BRD0790K9L,90k9 0.1% / Feedback lower arm.,3,14,0,1,,,HOLD,BUY
+R90329,Cooling,RC0603FR-0710KL,10k / Feed-forward damping.,3,14,0,1,0.02,,HOLD,BUY
+R90330,Cooling,RC0603FR-0740K2L,40k2 / Compensation. Verify Bode response and bias.,3,14,0,1,,,HOLD,BUY
+R90331,Cooling,RT0603BRD0778K7L,78k7 0.1% / UV upper arm.,3,14,0,1,,,HOLD,BUY
+R90332,Cooling,RT0603BRD0710KL,10k 0.1% / UV lower arm.,3,14,0,1,0.12,,HOLD,BUY
+R90333,Cooling,RT0603BRD0797K6L,97k6 0.1% / OV upper arm.,3,14,0,1,,,HOLD,BUY
+R90334,Cooling,RT0603BRD0710KL,10k 0.1% / OV lower arm.,3,14,0,1,0.12,,HOLD,BUY
+R90335,Cooling,RC0603FR-07402KL,402k / Select current limiting with latch on overload.,3,14,0,1,,,HOLD,BUY
+R90336,Cooling,RC0603FR-0712KL,12k / Set nominal 1 A current limit.,3,14,0,1,,,HOLD,BUY
+R90337,Cooling,RC0603FR-0710KL,10k / Open drain fault status. Verify Ioff.,3,14,0,1,0.02,,HOLD,BUY
+R90338,Cooling,RC0603FR-074K7L,4k7 / Local output bleed. No timed release.,3,14,0,1,0.02,,HOLD,BUY
+R90339,Cooling,RC1210FR-0710KL,10k 0.5W / Limit reverse voltage from D90011 leakage. Verify at temperature.,3,14,0,1,,,HOLD,BUY

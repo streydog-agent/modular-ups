@@ -64,8 +64,8 @@ TP90010.1,HeadBias,internal,HOLD12,Shrouded residual test pair,test access RFQ,H
 TP90010.2,HeadBias,internal,AUX_R,Shrouded residual test pair,test access RFQ,HOLD
 J2204.1,HeadBias,Supervisor,HEAD_5V,Supervisor R0,harness RFQ,HOLD
 J2204.2,HeadBias,Supervisor,HEAD_RET,Supervisor R0,harness RFQ,HOLD
-J2101.1,HeadBias,Supervisor,BUS_5V,Supervisor R0,harness RFQ,HOLD
-J2101.2,HeadBias,Supervisor,BUS_RET,Supervisor R0,harness RFQ,HOLD
+J2101.1,HeadBias,Supervisor,BUS_5V,Supervisor R0 / dedicated U90007. No BR5 connection.,harness RFQ,HOLD
+J2101.2,HeadBias,Supervisor,BUS_RET,Supervisor R0 / return with BUS_5V. Never use AUX_R.,harness RFQ,HOLD
 J2209.1,HeadBias,Supervisor,CAN_HEAD,Supervisor R0,harness RFQ,HOLD
 J2209.2,HeadBias,Supervisor,CANH,Supervisor R0,harness RFQ,HOLD
 J2209.3,HeadBias,Supervisor,CANL,Supervisor R0,harness RFQ,HOLD
@@ -283,13 +283,13 @@ TP90042.1,Tee,internal,OVB12_FL_N,"FLT open-drain, default low. Only a qualified
 TP90042.2,Tee,internal,AUX_R,"FLT open-drain, default low. Only a qualified floating 3V3 test pull-up may query.",test access RFQ,HOLD
 TP90043.1,Tee,internal,OVB12,Shrouded residual test pair,test access RFQ,HOLD
 TP90043.2,Tee,internal,AUX_R,Shrouded residual test pair,test access RFQ,HOLD
-J7801.1,Tee,Power,OVP5_A,Power R1,harness RFQ,HOLD
+J7801.1,Tee,Power,OVP5_A,Power R1 / U90088 feed. Receiver pull-up R90184 and burden R90155 stay on channel A.,harness RFQ,HOLD
 J7802.1,Tee,Power,PGND,Power R1,harness RFQ,HOLD
-J7803.1,Tee,Power,OVP_A,Power R1,harness RFQ,HOLD
+J7803.1,Tee,Power,OVP_A,Power R1 / push-pull high trip. Return only to PGND. No SAFE3 pull-up.,harness RFQ,HOLD
 J7804.1,Tee,Power,CLR_A_N,Power R1,harness RFQ,HOLD
-J7811.1,Tee,Power,OVP5_B,Power R1,harness RFQ,HOLD
+J7811.1,Tee,Power,OVP5_B,Power R1 / U90091 feed. Independent R90162 burden on channel B.,harness RFQ,HOLD
 J7812.1,Tee,Power,PGND,Power R1,harness RFQ,HOLD
-J7813.1,Tee,Power,OVP_B,Power R1,harness RFQ,HOLD
+J7813.1,Tee,Power,OVP_B,Power R1 / push-pull high trip. Keep separate from OVP_A.,harness RFQ,HOLD
 J7814.1,Tee,Power,CLR_B_N,Power R1,harness RFQ,HOLD
 J7821.1,Tee,Power,RET10,Power R1,harness RFQ,HOLD
 J7822.1,Tee,Power,PGND,Power R1,harness RFQ,HOLD
@@ -431,8 +431,8 @@ TP90045.3,Station,internal,ALL_DEAD,Independent reset timing test,test access RF
 TP90045.4,Station,internal,RESET_SAFE,Independent reset timing test,test access RFQ,HOLD
 TP90045.5,Station,internal,SAFE3,Independent reset timing test,test access RFQ,HOLD
 TP90045.6,Station,internal,PGND,Independent reset timing test,test access RFQ,HOLD
-J564.1,Disconnect,Control,ISO_GATE,Control R1,harness RFQ,HOLD
-J565.1,Disconnect,Control,ISO_SRC,Control R1,harness RFQ,HOLD
+J564.1,Disconnect,Control,ISO_GATE,Control R1 / isolated U90131 gate output. Route tightly with J565.1.,harness RFQ,HOLD
+J565.1,Disconnect,Control,ISO_SRC,"Control R1 / floating switch source. No tie to PGND, TAPSS or TEE_N.",harness RFQ,HOLD
 J104.1,Disconnect,internal,BUS_TAP,"Branch terminals, force pair, both ends independently protected",harness RFQ,HOLD
 J104.2,Disconnect,internal,TEE_N,"Branch terminals, force pair, both ends independently protected",harness RFQ,HOLD
 J90006.1,Disconnect,internal,HEALTH_IN,Source upstream and downstream cavity assignment in Bindings,assembly integration RFQ,HOLD

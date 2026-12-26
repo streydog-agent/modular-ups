@@ -11,6 +11,10 @@ The [Carrier](../Carrier/Carrier.kicad_pro) is the sole routed board in this 21-
 | Clamp sensing | [JawP](JawP/JawP.kicad_pro) · [JawN](JawN/JawN.kicad_pro) |
 | Expansion only | [Pod](Pod/Pod.kicad_pro) |
 
+## Auxiliary power
+
+See the [three native sheets, review plots and electrical handoff](Auxiliary.md) for separate head supplies, the floating tee gate driver and local fan supply. The compact design retains 23 packaged converters in the SCWN and UWS families. The two station PCBs and their synchronization paths are unchanged.
+
 ## Station fuses
 
 Open [Disconnect](Disconnect/Disconnect.kicad_pro) in KiCad 9 and enter [Fuses](Disconnect/Fuses.kicad_sch), sheet 2. The [A4 plot](../drawings/Fuse-Schematic.pdf) follows one station from K501.2 through J104.1 to Q90009.2. Each dashed outline is a panel holder. Its contacts share the numbered ends of the removable link. Only the link conducts between them. FC501 and FC1101 are separate mechanical BOM symbols with no extra pins.

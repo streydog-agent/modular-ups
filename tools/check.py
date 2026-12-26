@@ -43,9 +43,10 @@ def projects(files):
     # Derive the allowed projects from the same registers as the engineering checks.
     boards = register(ELECTRONICS/'Native.csv', 'board') | register(INTERFACES/'BoardChecks.csv', 'Board')
     sheets = register(INTERFACES/'Assemblies.csv', 'ID') - boards
-    # Disconnect owns a second, hierarchical sheet. Keep the rest of the
-    # project inventory exact, including the one-project-per-board rule.
-    required = {INTERFACES/'Disconnect'/'Fuses.kicad_sch'}
+    # Child sheets belong to their parent projects and have no separate PCB.
+    required = {INTERFACES / project / (sheet + '.kicad_sch')
+                for project, sheet in [('Disconnect', 'Fuses'), ('Disconnect', 'Auxiliary'),
+                                       ('HeadBias', 'BusBias'), ('Cooling', 'FanBias')]}
     for name in boards | sheets:
         base = (ELECTRONICS if name in boards else INTERFACES) / name
         required.update([base/f'{name}.kicad_pro', base/f'{name}.kicad_sch', base/'sym-lib-table'])
@@ -62,7 +63,7 @@ def projects(files):
             if json.loads(path.read_text())['meta']['filename'] != path.name:
                 raise SystemExit(f'{path} has inconsistent project metadata.')
     # The service pose is a native inspection view. The other models include STEP.
-    models = ('Source', 'Service', 'Packed', 'Deployed', 'Nest')
+    models = ('Source', 'Service', 'Packed', 'Deployed', 'Nest', 'Auxiliary')
     for name in models:
         path = Path('mechanical') / (name + '.FCStd')
         if path not in files:

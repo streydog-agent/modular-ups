@@ -9,6 +9,8 @@ import xml.etree.ElementTree as ET
 
 import pcbnew
 
+from check_auxiliary import check_auxiliary, checked_name, POWER_SHEETS
+
 ROOT = Path(__file__).resolve().parent
 INTERFACES = ROOT / 'interfaces'
 MECHANICAL = ROOT.parent / 'mechanical/reports'
@@ -41,12 +43,18 @@ def check_project(project, routed, pins, scratch):
         netlist = ET.parse(copy / 'nets.xml')
         nets = netlist.findall('nets/net')
         actual = {
-            (n.get('ref'), n.get('pin')): net.get('name').lstrip('/')
+            (n.get('ref'), n.get('pin')): checked_name(name, net.get('name'))
             for net in nets for n in net.findall('node')
             if not n.get('ref').startswith('X98') and not net.get('name').startswith('unconnected-')
         }
         expected = pins[name]
         assert expected == actual, (name, list(expected.items() ^ actual.items())[:5])
+        if name in POWER_SHEETS:
+            fields = 'Reference,Value,MPN,Status,Datasheet'
+            run('sch', 'export', 'bom', '--exclude-dnp', '--fields', fields,
+                '--labels', fields, '-o', 'parts.csv', schematic)
+            with (copy / 'parts.csv').open() as stream:
+                check_auxiliary(name, register, netlist, list(csv.DictReader(stream)))
         if name == 'Disconnect':
             # Check the population separately. Pin comparison misses an absent
             # cap, a DNP link or a substituted holder with the same contacts.
