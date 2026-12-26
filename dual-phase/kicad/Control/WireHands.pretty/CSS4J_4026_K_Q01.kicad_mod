@@ -1,0 +1,65 @@
+(footprint "CSS4J_4026_K_Q01"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(descr "Bourns CSS4J-4026 page 2 solder lands. Q01 trace geometry under review")
+	(tags "resistor shunt CSS4J")
+	(property "Reference" "REF**"
+		(at 0 -4.8 0)
+		(layer "F.SilkS")
+		(uuid "e64357ee-67ea-437d-842c-edd4e9b0e817")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "CSS4J-4026K-5L00F 4W HOLD"
+		(at 0 4.8 0)
+		(layer "F.Fab")
+		(uuid "6d43eee8-d677-4710-a5b6-ed0a393d7e86")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "43a355dd-2659-4979-ba88-a760956ad562")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "95c003da-70d8-48a1-b453-e1224c97f655")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+(fp_rect (start -5.03 -3.3) (end 5.03 3.3) (stroke (width 0.05) (type solid)) (fill none) (layer "F.Fab") (uuid "1054b3ad-1a50-5842-8848-2973ce47fff3"))
+(fp_rect (start -5.65 -4.0) (end 5.65 4.0) (stroke (width 0.05) (type solid)) (fill none) (layer "F.CrtYd") (uuid "386e5804-2ac2-55fb-8d7e-316c5e56b5c0"))
+(fp_circle (center -5.93 0.85) (end -5.76 0.85) (stroke (width 0.12) (type solid)) (fill yes) (layer "F.SilkS") (uuid "6c7774af-dcc1-5484-a8fa-e4e7ceabb405"))
+(pad "1" smd rect (at -4.025 0.85 0) (size 2.55 5.6) (layers "F.Cu" "F.Mask" "F.Paste")  (uuid "57b9538d-cc11-58ee-911d-5b81525c8020"))
+(pad "2" smd rect (at -4.025 -3.2 0) (size 2.55 0.9) (layers "F.Cu" "F.Mask" "F.Paste")  (uuid "5f240e42-2a02-55e3-b931-790801ca349f"))
+(pad "3" smd rect (at 4.025 -3.2 0) (size 2.55 0.9) (layers "F.Cu" "F.Mask" "F.Paste")  (uuid "a3ba728f-6cd1-5ab9-ad97-34c0aea7db18"))
+(pad "4" smd rect (at 4.025 0.85 0) (size 2.55 5.6) (layers "F.Cu" "F.Mask" "F.Paste")  (uuid "d471b47f-8840-5a68-aabc-b5588f3ee566"))
+(model "${KIPRJMOD}/Shapes/CSS4J.step" (offset (xyz 0 0 0.1))(scale (xyz 1 1 1))(rotate (xyz 0 0 0)))
+)
