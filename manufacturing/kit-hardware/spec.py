@@ -1,0 +1,85 @@
+"""K01 / controlled part dictionary. Bare K, Item etc identifiers come from model.py."""
+from collections import namedtuple
+Spec=namedtuple('Spec','number title price material recipe method requirement')
+catalog={};owners={}
+def line(code,keys,title,price,stock,recipe,process,requirement):
+    assert code not in catalog
+    catalog[code]=Spec(code,title,price,stock,recipe,process,requirement)
+    if type(keys)==int:keys=[keys]
+    if type(keys)==str:keys=keys.split()
+    for k in keys:
+        key=('K%03d'%k if type(k)==int else k)
+        assert key not in owners,key
+        owners[key]=code
+mach='Machine after blanking';cut='Profile from sheet';form='Machine solid rim';mold='Cast and trim'
+rig='PC-ABS FR';pad='VMQ 50A';foam='VMQ foam';film='PET + PSA';hot='G10 FR4';dry='PEEK 450G'
+line('T01','Item015','Coded tail shell',65,rig,'shell',mach,'Open +X. Rear web 2.00. Bond two skids below. No takeoff.')
+line('T02','Item016','Insulated closing plate',18,rig,'X5',cut,'Bond to T01 after tail code and contact inspection.')
+line('T03','Item017 Item018','Tail skid',4,pad,'A1',mold,'Carry on two independent seats. Flush Z0 with chain.')
+line('T04','Item019','Tail ID band',1,film,'A.25',cut,'Orange marked CODED J107. Never use as a plain cover.')
+for k,n,t in [(61,'T05','PCB seat'),(62,'T06','Edge fence'),(63,'T07','Retaining lip')]:
+    line(n,['Item%03d'%j for j in range(k,k+10,3)],t,3,dry,'B',mach,'Four per board. Maintain 0.15 guide gaps. Keep off pads and leads.')
+line('T08','Item','J1803 two-contact cassette',35,'RFQ dielectric','RFQ','RFQ','Clock pins 2 and 3 only. Integral gasket, terminals and housing.')
+line('T09','Item010','J107 coded blind plug',58,'RFQ dielectric','RFQ','RFQ','Blind power wells. Six signal positions. Body and flange only. H04 owns contacts.')
+line('G01',[0,17],'Clock pocket seal',4,pad,'A.55',mold,'Both plain guards. No conductive feature.')
+line('G02',4,'A-side insulating mask',5,dry,'X5',cut,'CoverA fits source A. No termination or proof.')
+line('G03',[15,25],'Transit cap plate',20,rig,'X6',mach,'Mark A or B on assembly. Never bridge signal pins.')
+line('G04',[16,26],'Dry cover marker',1,film,'X.4',cut,'Orange. Mark PLAIN GUARD plus A or B in black.')
+line('G05',24,'B-side insulating mask',5,dry,'X4',cut,'CoverB fits head or last B. No termination or proof.')
+line('G06','J101','Source port shield',3,'PC FR + peel PSA','B',cut,'Fit to each dry J101 in transit. Adhesive on bezel only.')
+line('G07','H405','Head port shield',5,'PC FR + peel PSA','X3',cut,'Fit over the closed shutter. Keep seals and keys dry.')
+line('G08','A405','Inverter port shield',5,'PC FR + peel PSA','X3',cut,'Over closed shutter. Screen 0.50 gap to tray. No exposed metal.')
+line('C01',27,'Case bottom',41,rig,'Z11',cut,'Locate X0 Y1. Continuous bond under C02. Check flatness loaded.')
+line('C02',28,'Deep transport tub',245,rig,'case',form,'End thickness 3.00, sides 2.00. Inner R8. Tool draw and warp on hold.')
+line('C03',29,'Deck liner',18,pad,'Z8',cut,'2.00 seated. Bond full area, no steps or lift.')
+line('C04',[30+i+j for i in range(4) for j in (0,10,20)],'Source foot collar',4,rig,'pocket',mach,'18.60 x 24.60 R3.30 window. Match foot. 0.30 radial play.')
+line('C05',[34,44,54],'Front bumper',3,foam,'A.5',mold,'Stay below guarded inlet. No force applied to interface.')
+line('C06',[35,45,55],'Rear bumper',3,foam,'A.5',mold,'Do not preload vent patch or controller shutter.')
+line('C07',[60,61,62,63],'Controller foot collar',5,rig,'pocket',mach,'32.60 x 14.60 R3.30 window. Apply K01-01 shift on rear pair.')
+line('C08',range(66,70),'Front reinforcing strip',2,rig,'A.4',mach,'Keep within outer gauge after bonding.')
+line('C09',[70,72],'Front draw clip',30,'RFQ stainless','RFQ','RFQ','Removable. 22 x 1 x 39 skin allocation only. Concealed receiver unresolved.')
+line('C10',[71,73],'Rear lift clip',30,'RFQ stainless','RFQ','RFQ','Removable. 22 x 1 x 24 skin allocation only. Require proof of retention.')
+line('C11',74,'Case warning label',4,film,'A.4',cut,'Mark K01 HOLD and PACK ONLY WHEN ISOLATED.')
+line('C12',[75,76,79,80],'Long-edge tray stop',3,rig,'A.25',mach,'Gauge opposing pair after closure. Nominal play 0.25 each.')
+line('C13',range(83,87),'End tray stop',3,rig,'A.2',mach,'Thin guide. Gauge against P04 after bedding.')
+line('C14','Ledge0 Ledge1 Ledge2 Ledge3','Positive tray seat',3,rig,'B',mach,'K01-09. Bond at Z114. Keep right seats aft. Support Z120 with empty lower bay.')
+line('P01',[36+i+j for i in range(4) for j in (0,10,20)],'Roof edge pad',2,foam,'A.4',mold,'Load chassis edges. Do not compress S13 or carry via fins.')
+line('P02',[64,65],'Controller roof pad',3,foam,'A.5',mold,'Apply load at enclosure margins. Protect buttons and screen.')
+line('P03',87,'Lift-out deck',38,rig,'Z7',cut,'On four C14 seats. Check sag under the largest measured load.')
+line('P04',88,'Tray perimeter',140,rig,'rim',form,'Inner R5. Wall 2.00. Maintain registration through full lift.')
+line('P05',89,'Long divider',13,rig,'A.45',mach,'2.00 thick. Keep 116 clear in coil pocket. No abrasive edge.')
+for n,key,title in [('P06',90,'Lead cushion'),('P07',91,'AC cushion')]:
+    line(n,key,title,10,pad,'A.35',mold,'1.00 seated. Full-area bond. Keep surface flat.')
+line('P08',range(92,96),'AC foot socket',4,rig,'ring',mach,'Match OD18 feet to ID18.50. Support carrier independently.')
+line('P09',[96,98,100,102],'Removable catch post',12,'RFQ PEEK','RFQ','RFQ','Release from outside flange before lifting. Lock and proof unresolved.')
+line('P10',[97,99,101,103],'Tray keeper lug',4,dry,'A.35',mach,'Mounted on P09. Remove both together before lifting carrier.')
+line('P11',[104,116],'Harness divider',12,hot,'Z5',cut,'0.80 thickness. Seal all edges. Keep layers indexed.')
+for i,start in enumerate([105,117,128]):
+    line('P'+str(12+i),range(start,start+5),'Column '+str(i+1),3,rig,'cyl',mach,'OD8. Bottom against lower support. Five per layer.')
+    line('P'+str(15+i),range(start+5,start+11),'Coil peg '+str(i+1),3,'PA12 FR','cyl',mach,'OD5.20. Six per layer. Smooth seam and gauge cable diameter.')
+line('L01',139,'Lid seal',18,foam,'case',cut,'Knife cut 2.60 free. Model seated at 2.00. Check full witness.')
+line('L02',140,'Lid lip',32,rig,'case',form,'Inner R8, centred. Check diagonal and full compression.')
+line('L03',141,'Roof panel',37,rig,'Z11',cut,'Check flatness with handle and ridges fitted.')
+line('L04',range(142,150),'Outer rib',4,rig,'Z2',cut,'Keep maximum installed Z224 including label and strap.')
+line('L05',150,'Lid legend',5,film,'Z9',cut,'Mark K01 / MODULAR UPS / DRY REVIEW ONLY.')
+line('L06',151,'Warning stripe',1,film,'Z2',cut,'Orange. Bond inside L05 contour.')
+line('L07',[152,153],'Strap land',12,'316L','Z3',mach,'Passivate. No carry load approved. Anchorage unresolved.')
+line('L08',154,'Flat strap',15,'Polyester web','Z2',cut,'Seal edges. No carrying by this strap pending anchor proof.')
+line('L09',[77,78,81,82],'Tray hold pad',2,foam,'A.25',mold,'Seat on P04 upper rim. Verify closure travel with actual pad.')
+line('A01',range(155,159),'AC carrier foot',5,pad,'cyl',mold,'OD18. Bottom Z0. Four points of independent support.')
+line('A02',[159,162,165,168],'M4 edge nut',6,'A4 stainless','tap',mach,'M4 x 0.7-6H through. Slide in over flange from edge. Check engagement.')
+line('A03',[160,163,166,169],'M4 x 8 button screw',.70,'A4-70 ISO 7380-1','RFQ','RFQ','One head plus one shank envelope. No washer. Prove thread and grip.')
+line('A04',171,'Insulating spine',85,hot,'spine',mach,'Four clearance holes OD4.70. Seal edges. Keep shutter load-free.')
+line('A05',[205,206],'Exhaust divider',8,hot,'A.3',mach,'Keep airflow open upward. No contact with fan or termination.')
+line('A06',207,'DC protection shell',30,'RFQ PEEK','RFQ','RFQ','Two guarded terminations and two key windows. No cable or lug approval.')
+line('A07',215,'Receiver backplate',18,dry,'A1.3',mach,'Support face X-3. Do not use for alignment or weight.')
+line('A08',216,'Cold dock insert',85,'RFQ protected','RFQ','RFQ','Shutter, targets, lock and ID windows only. Separate contacts and circuitry.')
+line('A09',230,'AC protection enclosure',80,'RFQ PC FR','RFQ','RFQ','Enclosure only. Meter, receptacle and internal protection priced by I1.')
+line('A10',231,'Captive factory coupler',25,'RFQ PC FR','RFQ','RFQ','Protect OEM receptacle. Mating, cable exit and bond tests pending.')
+line('A11',[232,233],'Air passage rail',7,hot,'A1.2',mach,'Open cooling path at inlet. Prove with actual appliance.')
+line('A12',234,'Safety compartment cover',18,hot,'A1',mach,'Screw holes depend on A09 release. Solid drill blank only.')
+line('A13',range(235,239),'Security screw set member',2,'RFQ captive','RFQ','RFQ','One per witness. Drive, length, torque and insert unresolved.')
+line('A14',range(243,249),'Outlet guard rib',3,rig,'A.8',mach,'Bond above A12. Keep clear of controls and guarded slot.')
+def item(p):
+    if p.part:return p.part
+    return owners.get(p.key,'')

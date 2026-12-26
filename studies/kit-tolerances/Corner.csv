@@ -1,0 +1,26 @@
+test,moving,fixed,seated_gap_mm,dx,dy,dz,moved_gap_mm,overlap_mm3,screen,status
+source foot 1,Source1/MECH_Base002,Chest/K031,0.3,0.35,0,0,0.0,18.232478,reject,HOLD
+foot selected 1,Source1/MECH_Base002,Chest/K031,0.3,0.2,0,0,0.1,0.0,positive,HOLD
+J101 shield 1,Blank1/J101,Chest/K028,2.0,0,-1.1,0,0.9,0.0,positive,HOLD
+intake to deck 1,Source1/MECH_Cooler019,Tray/K087,2.0,0,0,1.6,0.4,0,positive,HOLD
+source foot 2,Source2/MECH_Base004,Chest/K043,0.3,0.35,0,0,0.0,18.232478,reject,HOLD
+foot selected 2,Source2/MECH_Base004,Chest/K043,0.3,0.2,0,0,0.1,0.0,positive,HOLD
+J101 shield 2,Blank2/J101,Chest/K028,2.0,0,-1.1,0,0.9,0.0,positive,HOLD
+intake to deck 2,Source2/MECH_Cooler019,Tray/K087,2.0,0,0,1.6,0.4,0,positive,HOLD
+source foot 3,Source3/MECH_Base002,Chest/K051,0.3,0.35,0,0,0.0,18.232478,reject,HOLD
+foot selected 3,Source3/MECH_Base002,Chest/K051,0.3,0.2,0,0,0.1,0.0,positive,HOLD
+J101 shield 3,Blank3/J101,Chest/K028,2.0,0,-1.1,0,0.9,0.0,positive,HOLD
+intake to deck 3,Source3/MECH_Cooler019,Tray/K087,2.0,0,0,1.6,0.4,0,positive,HOLD
+head foot,Head/MECH_Base002,Chest/K060,0.3,0.35,0,0,0.0,9.232478,reject,HOLD
+head stop,Head/MECH_Panel004,Chest/K028,12.0,1.25,0,0,10.75,0.0,positive,HOLD
+head shield to station,BlankHead/H405,Source2/MECH_Dock020,1.5,0,-1.5,0,0.0,0.0,reject,HOLD
+cover A,CoverA/MECH_Dock019,Chest/K028,1.5,-1.25,0,0,0.331069,0.0,positive,HOLD
+cover B,CoverB/K025,Chest/K028,5.0,0,1.25,0,3.75,0.0,positive,HOLD
+tail plate,Tail/Item016,Chest/K028,3.0,1.55,0,0,1.45,0.0,positive,HOLD
+inverter guard,BlankAC/A405,Tray/K088,0.5,0.9,0,0,0.0,2897.709734,reject,HOLD
+AC feet,Inverter/K156,Tray/K093,0.25,0.2,0,0,0.05,0.0,positive,HOLD
+tray lateral,Tray/K088,Chest/K075,0.25,0,0.35,0,0.0,475.598892,reject,HOLD
+tray axial,Tray/K088,Chest/K083,0.25,0.35,0,0,0.0,429.040104,reject,HOLD
+M4 clearance,Inverter/K163,Inverter/K171,0.35,0.175,0,0,0.175,0.0,positive,HOLD
+leaf 1,Leaf1/K104,Tray/K088,0.5,0.35,0,0,0.15,0.0,positive,HOLD
+leaf 2,Leaf2/K116,Tray/K088,0.5,0.35,0,0,0.15,0.0,positive,HOLD

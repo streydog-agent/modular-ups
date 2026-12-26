@@ -1,0 +1,198 @@
+id,unit,key,x0,y0,z0,x1,y1,z1,title,status
+T01,Tail,Item015,4.0,7.0,6.0,24.0,167.0,102.0,Coded tail shell,HOLD
+T02,Tail,Item016,24.0,9.0,8.0,26.0,165.0,100.0,Insulated closing plate,HOLD
+T03,Tail,Item017,7.0,24.0,-0.0,21.0,48.0,6.0,Tail skid,HOLD
+T03,Tail,Item018,7.0,126.0,-0.0,21.0,150.0,6.0,Tail skid,HOLD
+T04,Tail,Item019,8.0,18.0,102.0,19.0,156.0,102.7,Tail ID band,HOLD
+T05,Tail,Item061,6.0,31.0,32.0,8.4,36.0,33.5,PCB seat,HOLD
+T05,Tail,Item064,6.0,31.0,70.5,8.4,36.0,72.0,PCB seat,HOLD
+T05,Tail,Item067,6.0,65.0,32.0,8.4,70.0,33.5,PCB seat,HOLD
+T05,Tail,Item070,6.0,65.0,70.5,8.4,70.0,72.0,PCB seat,HOLD
+T06,Tail,Item062,6.0,31.0,30.35,11.1,36.0,31.85,Edge fence,HOLD
+T06,Tail,Item065,6.0,31.0,72.15,11.1,36.0,73.65,Edge fence,HOLD
+T06,Tail,Item068,6.0,65.0,30.35,11.1,70.0,31.85,Edge fence,HOLD
+T06,Tail,Item071,6.0,65.0,72.15,11.1,70.0,73.65,Edge fence,HOLD
+T07,Tail,Item063,10.15,31.0,32.0,11.1,36.0,33.0,Retaining lip,HOLD
+T07,Tail,Item066,10.15,31.0,71.0,11.1,36.0,72.0,Retaining lip,HOLD
+T07,Tail,Item069,10.15,65.0,32.0,11.1,70.0,33.0,Retaining lip,HOLD
+T07,Tail,Item072,10.15,65.0,71.0,11.1,70.0,72.0,Retaining lip,HOLD
+T08,Tail,Item,0.52,17.0,31.0,4.0,32.0,50.0,J1803 two-contact cassette,HOLD
+T09,Tail,Item010,2.0,42.0,22.0,4.0,132.0,86.0,J107 coded blind plug,HOLD
+G01,CoverA,K000,-4.0,17.0,31.0,-0.08,32.0,50.0,Clock pocket seal,HOLD
+G01,CoverB,K017,0.08,17.0,31.0,4.0,32.0,50.0,Clock pocket seal,HOLD
+G02,CoverA,K004,-4.0,42.0,22.0,-2.5,132.0,86.0,A-side insulating mask,HOLD
+G03,CoverA,K015,-12.0,7.0,10.0,-4.0,167.0,98.0,Transit cap plate,HOLD
+G03,CoverB,K025,4.0,7.0,10.0,12.0,167.0,98.0,Transit cap plate,HOLD
+G04,CoverA,K016,-12.0,28.0,98.0,-4.0,146.0,99.0,Dry cover marker,HOLD
+G04,CoverB,K026,4.0,28.0,98.0,12.0,146.0,99.0,Dry cover marker,HOLD
+G05,CoverB,K024,1.5,42.0,22.0,4.0,132.0,86.0,B-side insulating mask,HOLD
+G06,Blank1,J101,22.0,-1.0,30.0,64.0,0.0,70.0,Source port shield,HOLD
+G06,Blank2,J101,22.0,-1.0,30.0,64.0,0.0,70.0,Source port shield,HOLD
+G06,Blank3,J101,22.0,-1.0,30.0,64.0,0.0,70.0,Source port shield,HOLD
+G07,BlankHead,H405,-80.75,31.0,11.0,-80.0,129.0,85.0,Head port shield,HOLD
+G08,BlankAC,A405,0.0,31.0,11.0,0.5,129.0,85.0,Inverter port shield,HOLD
+C01,Chest,K027,-0.0,1.0,0.0,314.0,281.0,4.0,Case bottom,HOLD
+C02,Chest,K028,-0.0,1.0,4.0,314.0,281.0,208.0,Deep transport tub,HOLD
+C03,Chest,K029,5.0,5.0,4.0,309.0,277.0,6.0,Deck liner,HOLD
+C04,Chest,K030,31.0,21.0,6.0,55.0,51.0,10.5,Source foot collar,HOLD
+C04,Chest,K031,31.0,135.0,6.0,55.0,165.0,10.5,Source foot collar,HOLD
+C04,Chest,K032,79.0,21.0,6.0,103.0,51.0,10.5,Source foot collar,HOLD
+C04,Chest,K033,79.0,135.0,6.0,103.0,165.0,10.5,Source foot collar,HOLD
+C04,Chest,K040,117.0,21.0,6.0,141.0,51.0,10.5,Source foot collar,HOLD
+C04,Chest,K041,117.0,135.0,6.0,141.0,165.0,10.5,Source foot collar,HOLD
+C04,Chest,K042,165.0,21.0,6.0,189.0,51.0,10.5,Source foot collar,HOLD
+C04,Chest,K043,165.0,135.0,6.0,189.0,165.0,10.5,Source foot collar,HOLD
+C04,Chest,K050,203.0,21.0,6.0,227.0,51.0,10.5,Source foot collar,HOLD
+C04,Chest,K051,203.0,135.0,6.0,227.0,165.0,10.5,Source foot collar,HOLD
+C04,Chest,K052,251.0,21.0,6.0,275.0,51.0,10.5,Source foot collar,HOLD
+C04,Chest,K053,251.0,135.0,6.0,275.0,165.0,10.5,Source foot collar,HOLD
+C05,Chest,K034,38.0,3.0,11.25,96.0,12.6,14.75,Front bumper,HOLD
+C05,Chest,K044,124.0,3.0,11.25,182.0,12.6,14.75,Front bumper,HOLD
+C05,Chest,K054,210.0,3.0,11.25,268.0,12.6,14.75,Front bumper,HOLD
+C06,Chest,K035,38.0,173.4,11.25,96.0,179.0,14.75,Rear bumper,HOLD
+C06,Chest,K045,124.0,173.4,11.25,182.0,179.0,14.75,Rear bumper,HOLD
+C06,Chest,K055,210.0,173.4,11.25,268.0,179.0,14.75,Rear bumper,HOLD
+C07,Chest,K060,38.0,187.0,6.0,76.0,207.0,10.5,Controller foot collar,HOLD
+C07,Chest,K061,38.0,235.0,6.0,76.0,255.0,10.5,Controller foot collar,HOLD
+C07,Chest,K062,246.0,187.0,6.0,284.0,207.0,10.5,Controller foot collar,HOLD
+C07,Chest,K063,246.0,235.0,6.0,284.0,255.0,10.5,Controller foot collar,HOLD
+C08,Chest,K066,16.0,-0.0,14.0,18.0,1.0,188.0,Front reinforcing strip,HOLD
+C08,Chest,K067,78.0,-0.0,14.0,80.0,1.0,188.0,Front reinforcing strip,HOLD
+C08,Chest,K068,234.0,-0.0,14.0,236.0,1.0,188.0,Front reinforcing strip,HOLD
+C08,Chest,K069,296.0,-0.0,14.0,298.0,1.0,188.0,Front reinforcing strip,HOLD
+C09,Clips,K070,39.0,-0.0,178.0,61.0,1.0,217.0,Front draw clip,HOLD
+C09,Clips,K072,253.0,-0.0,178.0,275.0,1.0,217.0,Front draw clip,HOLD
+C10,Clips,K071,39.0,281.0,193.0,61.0,282.0,217.0,Rear lift clip,HOLD
+C10,Clips,K073,253.0,281.0,193.0,275.0,282.0,217.0,Rear lift clip,HOLD
+C11,Chest,K074,99.0,-0.0,80.0,215.0,1.0,118.0,Case warning label,HOLD
+C12,Chest,K075,37.0,3.0,124.0,77.0,4.75,184.0,Long-edge tray stop,HOLD
+C12,Chest,K076,37.0,277.25,124.0,77.0,279.0,184.0,Long-edge tray stop,HOLD
+C12,Chest,K079,234.0,3.0,124.0,274.0,4.75,184.0,Long-edge tray stop,HOLD
+C12,Chest,K080,234.0,277.25,124.0,274.0,279.0,184.0,Long-edge tray stop,HOLD
+C13,Chest,K083,3.0,26.0,124.0,3.75,62.0,184.0,End tray stop,HOLD
+C13,Chest,K084,3.0,213.0,124.0,3.75,249.0,184.0,End tray stop,HOLD
+C13,Chest,K085,310.25,26.0,124.0,311.0,62.0,184.0,End tray stop,HOLD
+C13,Chest,K086,310.25,213.0,124.0,311.0,249.0,184.0,End tray stop,HOLD
+C14,Chest,Ledge0,3.0,42.0,114.0,10.0,82.0,120.0,Positive tray seat,HOLD
+C14,Chest,Ledge1,3.0,195.0,114.0,10.0,235.0,120.0,Positive tray seat,HOLD
+C14,Chest,Ledge2,304.0,176.0,114.0,311.0,216.0,120.0,Positive tray seat,HOLD
+C14,Chest,Ledge3,304.0,229.0,114.0,311.0,269.0,120.0,Positive tray seat,HOLD
+P01,Tray,K036,28.4,23.0,108.0,30.8,83.0,120.0,Roof edge pad,HOLD
+P01,Tray,K037,28.4,101.0,108.0,30.8,161.0,120.0,Roof edge pad,HOLD
+P01,Tray,K038,103.2,23.0,108.0,105.6,83.0,120.0,Roof edge pad,HOLD
+P01,Tray,K039,103.2,101.0,108.0,105.6,161.0,120.0,Roof edge pad,HOLD
+P01,Tray,K046,114.4,23.0,108.0,116.8,83.0,120.0,Roof edge pad,HOLD
+P01,Tray,K047,114.4,101.0,108.0,116.8,161.0,120.0,Roof edge pad,HOLD
+P01,Tray,K048,189.2,23.0,108.0,191.6,83.0,120.0,Roof edge pad,HOLD
+P01,Tray,K049,189.2,101.0,108.0,191.6,161.0,120.0,Roof edge pad,HOLD
+P01,Tray,K056,200.4,23.0,108.0,202.8,83.0,120.0,Roof edge pad,HOLD
+P01,Tray,K057,200.4,101.0,108.0,202.8,161.0,120.0,Roof edge pad,HOLD
+P01,Tray,K058,275.2,23.0,108.0,277.6,83.0,120.0,Roof edge pad,HOLD
+P01,Tray,K059,275.2,101.0,108.0,277.6,161.0,120.0,Roof edge pad,HOLD
+P02,Tray,K064,33.0,199.0,110.0,38.0,241.0,120.0,Controller roof pad,HOLD
+P02,Tray,K065,283.0,199.0,110.0,288.0,241.0,120.0,Controller roof pad,HOLD
+P03,Tray,K087,4.0,5.0,120.0,310.0,277.0,123.0,Lift-out deck,HOLD
+P04,Tray,K088,4.0,5.0,123.0,310.0,277.0,211.0,Tray perimeter,HOLD
+P05,Tray,K089,6.0,123.0,123.0,308.0,125.0,210.0,Long divider,HOLD
+P06,Tray,K090,8.0,9.0,123.0,306.0,120.0,124.0,Lead cushion,HOLD
+P07,Tray,K091,8.0,128.0,123.0,306.0,272.0,124.0,AC cushion,HOLD
+P08,Tray,K092,12.0,137.5,124.0,36.0,161.5,128.5,AC foot socket,HOLD
+P08,Tray,K093,12.0,238.5,124.0,36.0,262.5,128.5,AC foot socket,HOLD
+P08,Tray,K094,254.0,137.5,124.0,278.0,161.5,128.5,AC foot socket,HOLD
+P08,Tray,K095,254.0,238.5,124.0,278.0,262.5,128.5,AC foot socket,HOLD
+P09,Tray,K096,56.0,129.1,124.0,64.0,133.1,135.0,Removable catch post,HOLD
+P09,Tray,K098,56.0,266.9,124.0,64.0,270.9,135.0,Removable catch post,HOLD
+P09,Tray,K100,289.0,129.1,124.0,297.0,133.1,135.0,Removable catch post,HOLD
+P09,Tray,K102,289.0,266.9,124.0,297.0,270.9,135.0,Removable catch post,HOLD
+P10,Tray,K097,56.0,133.1,132.4,64.0,138.1,135.0,Tray keeper lug,HOLD
+P10,Tray,K099,56.0,261.9,132.4,64.0,266.9,135.0,Tray keeper lug,HOLD
+P10,Tray,K101,289.0,133.1,132.4,297.0,138.1,135.0,Tray keeper lug,HOLD
+P10,Tray,K103,289.0,261.9,132.4,297.0,266.9,135.0,Tray keeper lug,HOLD
+P11,Leaf1,K104,6.5,7.5,153.95,307.5,122.5,154.75,Harness divider,HOLD
+P11,Leaf2,K116,6.5,7.5,184.45,307.5,122.5,185.25,Harness divider,HOLD
+P12,Leaf1,K105,14.0,14.0,124.0,22.0,22.0,153.95,Column 1,HOLD
+P12,Leaf1,K106,14.0,60.5,124.0,22.0,68.5,153.95,Column 1,HOLD
+P12,Leaf1,K107,14.0,107.0,124.0,22.0,115.0,153.95,Column 1,HOLD
+P12,Leaf1,K108,290.0,14.0,124.0,298.0,22.0,153.95,Column 1,HOLD
+P12,Leaf1,K109,290.0,107.0,124.0,298.0,115.0,153.95,Column 1,HOLD
+P15,Leaf1,K110,130.4,61.9,124.0,135.6,67.1,153.95,Coil peg 1,HOLD
+P15,Leaf1,K111,214.4,61.9,124.0,219.6,67.1,153.95,Coil peg 1,HOLD
+P15,Leaf1,K112,172.4,19.9,124.0,177.6,25.1,153.95,Coil peg 1,HOLD
+P15,Leaf1,K113,172.4,103.9,124.0,177.6,109.1,153.95,Coil peg 1,HOLD
+P15,Leaf1,K114,114.4,61.9,124.0,119.6,67.1,153.95,Coil peg 1,HOLD
+P15,Leaf1,K115,230.4,61.9,124.0,235.6,67.1,153.95,Coil peg 1,HOLD
+P13,Leaf2,K117,14.0,14.0,154.75,22.0,22.0,184.45,Column 2,HOLD
+P13,Leaf2,K118,14.0,60.5,154.75,22.0,68.5,184.45,Column 2,HOLD
+P13,Leaf2,K119,14.0,107.0,154.75,22.0,115.0,184.45,Column 2,HOLD
+P13,Leaf2,K120,290.0,14.0,154.75,298.0,22.0,184.45,Column 2,HOLD
+P13,Leaf2,K121,290.0,107.0,154.75,298.0,115.0,184.45,Column 2,HOLD
+P16,Leaf2,K122,130.4,61.9,154.75,135.6,67.1,184.45,Coil peg 2,HOLD
+P16,Leaf2,K123,214.4,61.9,154.75,219.6,67.1,184.45,Coil peg 2,HOLD
+P16,Leaf2,K124,172.4,19.9,154.75,177.6,25.1,184.45,Coil peg 2,HOLD
+P16,Leaf2,K125,172.4,103.9,154.75,177.6,109.1,184.45,Coil peg 2,HOLD
+P16,Leaf2,K126,114.4,61.9,154.75,119.6,67.1,184.45,Coil peg 2,HOLD
+P16,Leaf2,K127,230.4,61.9,154.75,235.6,67.1,184.45,Coil peg 2,HOLD
+P14,Lid,K128,14.0,14.0,185.6,22.0,22.0,219.0,Column 3,HOLD
+P14,Lid,K129,14.0,60.5,185.6,22.0,68.5,219.0,Column 3,HOLD
+P14,Lid,K130,14.0,107.0,185.6,22.0,115.0,219.0,Column 3,HOLD
+P14,Lid,K131,290.0,14.0,185.6,298.0,22.0,219.0,Column 3,HOLD
+P14,Lid,K132,290.0,107.0,185.6,298.0,115.0,219.0,Column 3,HOLD
+P17,Lid,K133,130.4,61.9,185.6,135.6,67.1,219.0,Coil peg 3,HOLD
+P17,Lid,K134,214.4,61.9,185.6,219.6,67.1,219.0,Coil peg 3,HOLD
+P17,Lid,K135,172.4,19.9,185.6,177.6,25.1,219.0,Coil peg 3,HOLD
+P17,Lid,K136,172.4,103.9,185.6,177.6,109.1,219.0,Coil peg 3,HOLD
+P17,Lid,K137,114.4,61.9,185.6,119.6,67.1,219.0,Coil peg 3,HOLD
+P17,Lid,K138,230.4,61.9,185.6,235.6,67.1,219.0,Coil peg 3,HOLD
+L01,Lid,K139,-0.0,1.0,208.0,314.0,281.0,210.0,Lid seal,HOLD
+L02,Lid,K140,-0.0,1.0,210.0,314.0,281.0,219.0,Lid lip,HOLD
+L03,Lid,K141,-0.0,1.0,219.0,314.0,281.0,222.0,Roof panel,HOLD
+L04,Lid,K142,15.0,18.0,222.0,20.0,264.0,224.0,Outer rib,HOLD
+L04,Lid,K143,27.0,18.0,222.0,32.0,264.0,224.0,Outer rib,HOLD
+L04,Lid,K144,39.0,18.0,222.0,44.0,264.0,224.0,Outer rib,HOLD
+L04,Lid,K145,51.0,18.0,222.0,56.0,264.0,224.0,Outer rib,HOLD
+L04,Lid,K146,258.0,18.0,222.0,263.0,264.0,224.0,Outer rib,HOLD
+L04,Lid,K147,270.0,18.0,222.0,275.0,264.0,224.0,Outer rib,HOLD
+L04,Lid,K148,282.0,18.0,222.0,287.0,264.0,224.0,Outer rib,HOLD
+L04,Lid,K149,294.0,18.0,222.0,299.0,264.0,224.0,Outer rib,HOLD
+L05,Lid,K150,69.0,84.0,222.0,245.0,198.0,223.0,Lid legend,HOLD
+L06,Lid,K151,76.0,94.0,223.0,82.0,188.0,224.0,Warning stripe,HOLD
+L07,Lid,K152,79.0,34.0,222.0,101.0,58.0,224.0,Strap land,HOLD
+L07,Lid,K153,213.0,34.0,222.0,235.0,58.0,224.0,Strap land,HOLD
+L08,Lid,K154,101.0,36.0,222.0,213.0,56.0,223.8,Flat strap,HOLD
+L09,Lid,K077,37.0,5.0,211.0,77.0,7.0,219.0,Tray hold pad,HOLD
+L09,Lid,K078,37.0,275.0,211.0,77.0,277.0,219.0,Tray hold pad,HOLD
+L09,Lid,K081,234.0,5.0,211.0,274.0,7.0,219.0,Tray hold pad,HOLD
+L09,Lid,K082,234.0,275.0,211.0,274.0,277.0,219.0,Tray hold pad,HOLD
+A01,Inverter,K155,-292.0,7.0,0.0,-274.0,25.0,5.0,AC carrier foot,HOLD
+A01,Inverter,K156,-292.0,108.0,0.0,-274.0,126.0,5.0,AC carrier foot,HOLD
+A01,Inverter,K157,-50.0,7.0,0.0,-32.0,25.0,5.0,AC carrier foot,HOLD
+A01,Inverter,K158,-50.0,108.0,0.0,-32.0,126.0,5.0,AC carrier foot,HOLD
+A02,Inverter,K159,-76.5,3.5,9.5,-65.5,10.5,13.5,M4 edge nut,HOLD
+A02,Inverter,K162,-76.5,122.5,9.5,-65.5,129.5,13.5,M4 edge nut,HOLD
+A02,Inverter,K165,-196.5,3.5,9.5,-185.5,10.5,13.5,M4 edge nut,HOLD
+A02,Inverter,K168,-196.5,122.5,9.5,-185.5,129.5,13.5,M4 edge nut,HOLD
+A03,Inverter,K160,-73.0,5.0,5.0,-69.0,9.0,13.0,M4 x 8 button screw,HOLD
+A03,Inverter,K163,-73.0,124.0,5.0,-69.0,128.0,13.0,M4 x 8 button screw,HOLD
+A03,Inverter,K166,-193.0,5.0,5.0,-189.0,9.0,13.0,M4 x 8 button screw,HOLD
+A03,Inverter,K169,-193.0,124.0,5.0,-189.0,128.0,13.0,M4 x 8 button screw,HOLD
+A04,Inverter,K171,-300.0,-0.0,5.0,-3.0,133.0,8.0,Insulating spine,HOLD
+A05,Inverter,K205,-26.0,37.5,8.0,-8.0,38.5,88.0,Exhaust divider,HOLD
+A05,Inverter,K206,-26.0,87.0,8.0,-8.0,88.0,88.0,Exhaust divider,HOLD
+A06,Inverter,K207,-26.0,88.5,10.0,-11.0,118.5,58.0,DC protection shell,HOLD
+A07,Inverter,K215,-8.0,31.0,8.0,-3.0,129.0,88.0,Receiver backplate,HOLD
+A08,Inverter,K216,-3.0,74.0,13.0,0.0,86.0,20.0,Cold dock insert,HOLD
+A09,Inverter,K230,-300.0,5.0,8.0,-253.0,128.0,86.0,AC protection enclosure,HOLD
+A10,Inverter,K231,-253.0,37.5,11.0,-236.0,95.5,61.0,Captive factory coupler,HOLD
+A11,Inverter,K232,-253.0,12.5,11.0,-236.0,16.5,61.0,Air passage rail,HOLD
+A11,Inverter,K233,-253.0,116.5,11.0,-236.0,120.5,61.0,Air passage rail,HOLD
+A12,Inverter,K234,-298.0,7.0,86.0,-255.0,126.0,89.0,Safety compartment cover,HOLD
+A13,Inverter,K235,-294.0,13.0,89.0,-290.0,17.0,89.7,Security screw set member,HOLD
+A13,Inverter,K236,-294.0,116.0,89.0,-290.0,120.0,89.7,Security screw set member,HOLD
+A13,Inverter,K237,-263.0,13.0,89.0,-259.0,17.0,89.7,Security screw set member,HOLD
+A13,Inverter,K238,-263.0,116.0,89.0,-259.0,120.0,89.7,Security screw set member,HOLD
+A14,Inverter,K243,-292.0,52.0,89.0,-261.0,55.0,90.9,Outlet guard rib,HOLD
+A14,Inverter,K244,-292.0,62.2,89.0,-261.0,65.2,90.9,Outlet guard rib,HOLD
+A14,Inverter,K245,-292.0,72.4,89.0,-261.0,75.4,90.9,Outlet guard rib,HOLD
+A14,Inverter,K246,-292.0,82.6,89.0,-261.0,85.6,90.9,Outlet guard rib,HOLD
+A14,Inverter,K247,-292.0,92.8,89.0,-261.0,95.8,90.9,Outlet guard rib,HOLD
+A14,Inverter,K248,-292.0,103.0,89.0,-261.0,106.0,90.9,Outlet guard rib,HOLD

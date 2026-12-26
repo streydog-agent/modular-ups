@@ -1,0 +1,72 @@
+id,rev,sheet,title,process,qty,x,y,z,status
+T01,K01,1,Coded tail shell,Machine after blanking,1,20.0,160.0,96.0,HOLD
+T02,K01,2,Insulated closing plate,Profile from sheet,1,2.0,156.0,92.0,HOLD
+T03,K01,3,Tail skid,Cast and trim,2,14.0,24.0,6.0,HOLD
+T04,K01,4,Tail ID band,Profile from sheet,1,11.0,138.0,0.7,HOLD
+T05,K01,5,PCB seat,Machine after blanking,4,2.4,5.0,1.5,HOLD
+T06,K01,6,Edge fence,Machine after blanking,4,5.1,5.0,1.5,HOLD
+T07,K01,7,Retaining lip,Machine after blanking,4,0.95,5.0,1.0,HOLD
+T08,K01,8,J1803 two-contact cassette,RFQ,1,4.0,15.0,19.0,HOLD
+T09,K01,9,J107 coded blind plug,RFQ,1,5.5,90.0,64.0,HOLD
+G01,K01,10,Clock pocket seal,Cast and trim,2,3.92,15.0,19.0,HOLD
+G02,K01,11,A-side insulating mask,Profile from sheet,1,1.5,90.0,64.0,HOLD
+G03,K01,12,Transit cap plate,Machine after blanking,2,8.0,160.0,88.0,HOLD
+G04,K01,13,Dry cover marker,Profile from sheet,2,8.0,118.0,1.0,HOLD
+G05,K01,14,B-side insulating mask,Profile from sheet,1,2.5,90.0,64.0,HOLD
+G06,K01,15,Source port shield,Profile from sheet,3,42.0,1.0,40.0,HOLD
+G07,K01,16,Head port shield,Profile from sheet,1,0.75,98.0,74.0,HOLD
+G08,K01,17,Inverter port shield,Profile from sheet,1,0.5,98.0,74.0,HOLD
+C01,K01,18,Case bottom,Profile from sheet,1,314.0,280.0,4.0,HOLD
+C02,K01,19,Deep transport tub,Machine solid rim,1,314.0,280.0,204.0,HOLD
+C03,K01,20,Deck liner,Profile from sheet,1,304.0,272.0,2.0,HOLD
+C04,K01,21,Source foot collar,Machine after blanking,12,24.0,30.0,4.5,HOLD
+C05,K01,22,Front bumper,Cast and trim,3,58.0,9.6,3.5,HOLD
+C06,K01,23,Rear bumper,Cast and trim,3,58.0,5.6,3.5,HOLD
+C07,K01,24,Controller foot collar,Machine after blanking,4,38.0,20.0,4.5,HOLD
+C08,K01,25,Front reinforcing strip,Machine after blanking,4,2.0,1.0,174.0,HOLD
+C09,K01,26,Front draw clip,RFQ,2,22.0,1.0,39.0,HOLD
+C10,K01,27,Rear lift clip,RFQ,2,22.0,1.0,24.0,HOLD
+C11,K01,28,Case warning label,Profile from sheet,1,116.0,1.0,38.0,HOLD
+C12,K01,29,Long-edge tray stop,Machine after blanking,4,40.0,1.75,60.0,HOLD
+C13,K01,30,End tray stop,Machine after blanking,4,0.75,36.0,60.0,HOLD
+C14,K01,31,Positive tray seat,Machine after blanking,4,7.0,40.0,6.0,HOLD
+P01,K01,32,Roof edge pad,Cast and trim,12,2.4,60.0,12.0,HOLD
+P02,K01,33,Controller roof pad,Cast and trim,2,5.0,42.0,10.0,HOLD
+P03,K01,34,Lift-out deck,Profile from sheet,1,306.0,272.0,3.0,HOLD
+P04,K01,35,Tray perimeter,Machine solid rim,1,306.0,272.0,88.0,HOLD
+P05,K01,36,Long divider,Machine after blanking,1,302.0,2.0,87.0,HOLD
+P06,K01,37,Lead cushion,Cast and trim,1,298.0,111.0,1.0,HOLD
+P07,K01,38,AC cushion,Cast and trim,1,298.0,144.0,1.0,HOLD
+P08,K01,39,AC foot socket,Machine after blanking,4,24.0,24.0,4.5,HOLD
+P09,K01,40,Removable catch post,RFQ,4,8.0,4.0,11.0,HOLD
+P10,K01,41,Tray keeper lug,Machine after blanking,4,8.0,5.0,2.6,HOLD
+P11,K01,42,Harness divider,Profile from sheet,2,301.0,115.0,0.8,HOLD
+P12,K01,43,Column 1,Machine after blanking,5,8.0,8.0,29.95,HOLD
+P15,K01,44,Coil peg 1,Machine after blanking,6,5.2,5.2,29.95,HOLD
+P13,K01,45,Column 2,Machine after blanking,5,8.0,8.0,29.7,HOLD
+P16,K01,46,Coil peg 2,Machine after blanking,6,5.2,5.2,29.7,HOLD
+P14,K01,47,Column 3,Machine after blanking,5,8.0,8.0,33.4,HOLD
+P17,K01,48,Coil peg 3,Machine after blanking,6,5.2,5.2,33.4,HOLD
+L01,K01,49,Lid seal,Profile from sheet,1,314.0,280.0,2.0,HOLD
+L02,K01,50,Lid lip,Machine solid rim,1,314.0,280.0,9.0,HOLD
+L03,K01,51,Roof panel,Profile from sheet,1,314.0,280.0,3.0,HOLD
+L04,K01,52,Outer rib,Profile from sheet,8,5.0,246.0,2.0,HOLD
+L05,K01,53,Lid legend,Profile from sheet,1,176.0,114.0,1.0,HOLD
+L06,K01,54,Warning stripe,Profile from sheet,1,6.0,94.0,1.0,HOLD
+L07,K01,55,Strap land,Machine after blanking,2,22.0,24.0,2.0,HOLD
+L08,K01,56,Flat strap,Profile from sheet,1,112.0,20.0,1.8,HOLD
+L09,K01,57,Tray hold pad,Cast and trim,4,40.0,2.0,8.0,HOLD
+A01,K01,58,AC carrier foot,Cast and trim,4,18.0,18.0,5.0,HOLD
+A02,K01,59,M4 edge nut,Machine after blanking,4,11.0,7.0,4.0,HOLD
+A03,K01,60,M4 x 8 button screw,RFQ,4,9.0,9.0,11.2,HOLD
+A04,K01,61,Insulating spine,Machine after blanking,1,297.0,133.0,3.0,HOLD
+A05,K01,62,Exhaust divider,Machine after blanking,2,18.0,1.0,80.0,HOLD
+A06,K01,63,DC protection shell,RFQ,1,16.0,30.0,64.0,HOLD
+A07,K01,64,Receiver backplate,Machine after blanking,1,5.0,98.0,80.0,HOLD
+A08,K01,65,Cold dock insert,RFQ,1,3.0,94.0,70.0,HOLD
+A09,K01,66,AC protection enclosure,RFQ,1,47.0,123.0,78.0,HOLD
+A10,K01,67,Captive factory coupler,RFQ,1,17.0,58.0,50.0,HOLD
+A11,K01,68,Air passage rail,Machine after blanking,2,17.0,4.0,50.0,HOLD
+A12,K01,69,Safety compartment cover,Machine after blanking,1,43.0,119.0,3.0,HOLD
+A13,K01,70,Security screw set member,RFQ,4,4.0,4.0,0.7,HOLD
+A14,K01,71,Outlet guard rib,Machine after blanking,6,31.0,3.0,1.9,HOLD

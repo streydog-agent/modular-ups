@@ -1,0 +1,6 @@
+injection,cause,result,status
+missing seal,missing or unknown part,REJECT,HOLD
+duplicate fastener,duplicate CAD occurrence,REJECT,HOLD
+wrong quantity,quantity error,REJECT,HOLD
+obsolete drawing,stale drawing,REJECT,HOLD
+duplicate shunt,duplicate purchase,REJECT,HOLD

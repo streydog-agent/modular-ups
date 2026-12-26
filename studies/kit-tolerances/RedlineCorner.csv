@@ -1,0 +1,9 @@
+test,moving,fixed,seated_gap_mm,dx,dy,dz,moved_gap_mm,overlap_mm3,screen,status
+source foot 1,Source1/MECH_Base002,Chest/K031,0.3,0.2,0,0,0.1,0.0,positive,HOLD
+source foot 2,Source2/MECH_Base004,Chest/K043,0.3,0.2,0,0,0.1,0.0,positive,HOLD
+source foot 3,Source3/MECH_Base002,Chest/K051,0.3,0.2,0,0,0.1,0.0,positive,HOLD
+head foot,Head/MECH_Base002,Chest/K060,0.3,0.2,0,0,0.1,0.0,positive,HOLD
+head shield to station,BlankHead/H405,Source2/MECH_Dock020,1.5,0,-1.2,0,0.3,0,positive,HOLD
+inverter guard,BlankAC/A405,Tray/K088,0.5,0.41,0,0,0.09,0.0,positive,HOLD
+tray lateral,Tray/K088,Chest/K075,0.25,0,0.19,0,0.06,0,positive,HOLD
+tray axial,Tray/K088,Chest/K083,0.25,0.19,0,0,0.06,0,positive,HOLD
