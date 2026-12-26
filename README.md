@@ -8,7 +8,7 @@ The head has **one converter each for 12 V, 5 V, 3.3 V and 10.5 V** for the enti
 
 [![Four shared auxiliary rails on a six-way trunk with one common high-current bus return](docs/PowerDomains.svg)](docs/PowerDomains.svg)
 
-[Electrical handoff](electronics/distribution/README.md) · [Design review](docs/design.md#auxiliary-power) · [Sizing and fault limits](verification/shared/README.md) · [Loss cases](electronics/distribution/Failure.csv)
+[Electrical handoff](electronics/distribution/README.md) · [Design review](docs/design.md#auxiliary-power) · [Sizing and fault limits](verification/shared/README.md) · [Loss cases](electronics/distribution/Failure.csv) · [FreeCAD package review](mechanical/Shared.md)
 
 | Current proposal | Open in KiCad 9 | Inspect |
 | --- | --- | --- |
@@ -32,7 +32,7 @@ Open [Disconnect.kicad_pro](electronics/interfaces/Disconnect/Disconnect.kicad_p
 
 ## Base hardware and mechanical references
 
-The six routed projects are **inputs** to the review variant. Their original population and the old interface pinouts are superseded for shared power. The FreeCAD 1.0 assemblies retain earlier cables, K90011 space and regulator allowances. Use them to inspect the underlying structure and fuse access only.
+The six routed projects are **inputs** to the review variant. Their original population and the old interface pinouts are superseded for shared power. The base FreeCAD 1.0 assemblies retain earlier cables, K90011 space and regulator allowances. The [shared-rail envelope study](mechanical/Shared.md) derives separate head package and lead gauges from the packed assembly. The return route, connectors and complete harness still need space.
 
 | Board | Copies | Open in KiCad | Purpose |
 | --- | ---: | --- | --- |

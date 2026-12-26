@@ -4,7 +4,7 @@
 
 ## Review the shared rails
 
-`design/shared-rails` starts at `b4948e2` on `design/aux-power`. Review its [new projects, terminal map and assembly changes](../electronics/distribution/README.md) first. The original board and interface projects remain inputs to the variant generator. The mechanical assemblies and firmware cover the earlier geometry and controls. An extracted checkout needs no Git history.
+`design/shared-rails` starts at `b4948e2` on `design/aux-power`. Review its [new projects, terminal map and assembly changes](../electronics/distribution/README.md) first. The original board and interface projects remain inputs to the variant generator. The base mechanical assemblies and firmware cover the earlier geometry and controls. See the [packed envelope study](../mechanical/Shared.md) for the separate FreeCAD replay. An extracted checkout needs no Git history.
 
 ~~~sh
 git diff --stat b4948e2 HEAD
