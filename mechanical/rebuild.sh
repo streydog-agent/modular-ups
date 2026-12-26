@@ -29,7 +29,9 @@ if [ "$mode" = geometry ] || [ "$mode" = all ]; then
     cad bridge.py
 fi
 if [ "$mode" = verify ] || [ "$mode" = geometry ] || [ "$mode" = all ]; then
-    for pose in Source Packed Deployed; do cad assemble.py verify "$tmp" "$pose"; done
+    readback=verify
+    if [ "$mode" != verify ]; then readback=record; fi
+    for pose in Source Packed Deployed; do cad assemble.py "$readback" "$tmp" "$pose"; done
 fi
 if [ "$mode" = views ] || [ "$mode" = all ]; then
     if [ "$mode" = views ]; then

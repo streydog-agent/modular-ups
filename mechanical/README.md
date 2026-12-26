@@ -93,6 +93,8 @@ The bench row starts at X0, 86 and 172. The head starts at −80 and the tail at
 
 Run from this directory with Debian FreeCAD 1.0, KiCad 9 Python bindings, NumPy and Blender 4.3 for views. The [rebuild wrapper](rebuild.sh) isolates preferences and temporary meshes. Full rebuilds regenerate files here and can take tens of minutes.
 
+The default `bash rebuild.sh` runs `verify`. It compares fresh FCStd and STEP readbacks with the saved `*Reopen.csv` reports for Source, Packed and Deployed. A missing or changed report fails verification. Only `geometry` and `all` replace these reports. Run regeneration in a separate worktree and review the differences.
+
 ```sh
 bash rebuild.sh audit      # Live KiCad extraction, stored fit, pose and inventory checks
 bash rebuild.sh verify     # Also reopen all three main native and STEP assemblies

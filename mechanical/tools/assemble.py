@@ -115,8 +115,9 @@ def check(name,parts,trial=False):
 
 def run():
     task,temp=sys.argv[1:3]
-    if task=='verify':
-        for n in (sys.argv[3:] or ('Source','Packed','Deployed')):verify(n)
+    if task in ('verify', 'record'):
+        for n in (sys.argv[3:] or ('Source', 'Packed', 'Deployed')):
+            verify(n, regenerate=(task == 'record'))
         return
     base=model.core()
     src=source(base)
