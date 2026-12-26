@@ -128,9 +128,23 @@ def registers():
     pins('D3801', 'CLK_DC CLK_F')
     pins('U90094', 'RET_PG PGND OVPG_A RET_OK SAFE3 OVPG_B')
     pins('U90131', 'SAFE3 ISO_EN VETO_ISO PGND ISO12 ISO_H ISO_L ISO_SRC')
-    pins('U90132', 'OVPG_A OVP_A PGND VETO_ISO SAFE3')
+    pins('U90132', 'OVPG_A OVP_A_BUF PGND VETO_ISO SAFE3')
+    for i, signal in enumerate(['RET_PG', 'OVPG_A', 'OVPG_B'], 1):
+        fitted(f'U9017{i}', 'SN74LVC1G17DBVR', 3)
+        pins(f'U9017{i}', f'- {signal}_RAW PGND {signal} SAFE3')
+        fitted(f'R9035{i}', 'RC0603FR-07100KL', 3)
+        pins(f'R9035{i}', f'{signal}_RAW PGND')
+    fitted('U90174', 'SN74LVC1G17DBVR', 3)
+    pins('U90174', '- OVP_A PGND OVP_A_BUF SAFE3')
+    pins('R90354', 'OVP_A_BUF SAFE3')
+    for ref, source, dest in [('U90090', 'OVP_A', 'OVN_A'), ('U90093', 'OVP_B', 'OVN_B'),
+                              ('U90105', 'INPUT_LOSS_LOCAL', 'INPUT_LOSS_N')]:
+        fitted(ref, 'SN74LVC1G14DBVR', 3)
+        pins(ref, f'- {source} PGND {dest} SAFE3')
     pins('R90184', 'OVP_A OVP5_A')
     pins('R90319', 'OVPG_A PGND')
+    fitted('R90319', 'RC0603FR-07470RL', 3)
+    fitted('R90354', 'RC0603FR-07470RL', 3)
     pins('R90185', 'VETO_ISO SAFE3')
     pins('R90188', 'ISO_REQ ISO_EN')
     pins('R90190', 'ALLOW_A LOCEN')
@@ -214,7 +228,9 @@ def switch_wiring():
                                    ('OVP5_A','U90089',90156,'OVPG_A'),
                                    ('OVP5_B','U90092',90163,'OVPG_B')]:
         fitted(ref, 'TPS3700DDCR', 3)
-        pins(ref, f'{good} PGND {good}L {good}H SAFE3 {good}')
+        pins(ref, f'{good}_RAW PGND {good}L {good}H SAFE3 {good}_RAW')
+        pins(f'R{low+4}', f'SAFE3 {good}_RAW')
+        fitted(f'R{low+4}', 'RC0603FR-0710KL', 3)
         pins(f'R{low}', f'{source} {good}L')
         pins(f'R{low+1}', f'{good}L PGND')
         pins(f'R{low+2}', f'{source} {good}H')
@@ -447,7 +463,7 @@ def cooling_wiring():
     for r in (90332,90334):
         fitted(f'R{r}', 'RT0603BRD0710KL', 3)
     pins('F1401', 'BAT_RAW FAN_F')
-    pins('K90015', 'FAN_F FAN_SW PORT_HEALTH BIAS_OPEN')
+    pins('K90015', 'FAN_F FAN_SW BIAS_CLOSE BIAS_OPEN')
     pins('U90145', 'FAN_RUN FAN_SW2 COIL_RAW PGND PGND FAN_VC FAN_FB FAN_RT FAN_VCC '
                   'FAN_IN FAN_VCC FAN_BST2 FAN_BST1 FAN_IN FAN_SW1 FAN_VCC PGND')
     pins('U90170', '- - - - - - - COIL_RAW COIL_RAW FAN_UV - FAN_OV FAN_MODE - RTN_LOCAL '
@@ -483,9 +499,30 @@ def cooling_wiring():
     pins('U404', 'COIL12 PGND PRE_REQ MAIN_REQ PRE_DRIVE MAIN_DRIVE RELAY_CUT')
     pins('U90147', 'SAFE3 PGND LOCAL_PROFILE TAP_WINDOW RT_ROOF RT_COIL RT_K RT_CAN RT_AMB '
                    'T_AMB COIL12 FAN_RPM FAN_PWM AIRFLOW FLOW_TEST BIAS_OPEN BIAS_ALLOW CLK_OK '
-                   'INPUT_LOSS START_OK RUN_WIN I_TRIP FAST_BUS_TRIP COIL_FLT_N')
-    for p in ['U90098.18','J7616.1','U90105.2']:
-        pin(p, 'INPUT_LOSS')
+                   'INPUT_LOSS_LOCAL START_OK RUN_WIN I_TRIP FAST_BUS_TRIP COIL_FLT_N '
+                   'BIAS_KEEP BIAS_ARM BIAS_GRACE RESET_LOCAL PACK_PROOF')
+    pin('U90098.18', 'INPUT_LOSS_LOCAL')
+    pins('R90174', 'SAFE3 INPUT_LOSS_LOCAL')
+    pins('Q90013', 'INPUT_LOSS_N PGND INPUT_LOSS')
+    pins('R90355', 'INPUT_LOSS_N PGND')
+    pin('J7616.1', 'INPUT_LOSS')
+    pin('U309.5', 'START_OK')
+    pin('U309.6', 'RUN_WIN')
+    for ref, family in [('U90180', '21'), ('U90181', '74'), ('U90182', '32')]:
+        fitted(ref, 'SN74HCS' + family + 'PWR', 3)
+    pins('U90180', 'PORT_REQ PORT_HEALTH - PORT_LOCKED PORT2_REQ PACK_PROOF PGND '
+                   'BIAS_CLR_N PACK_PROOF BIAS_KEEP - BIAS_HOLD RET_OK SAFE3')
+    pins('U90181', 'BIAS_CLR_N SAFE3 BIAS_ARM SAFE3 BIAS_Q - PGND - - SAFE3 PGND PGND PGND SAFE3')
+    pins('U90182', 'INPUT_LOSS_N BIAS_GRACE BIAS_HOLD PGND PGND - PGND - PGND PGND - PGND PGND SAFE3')
+    for n, signal in enumerate(['PORT_REQ', 'PORT_HEALTH', 'PORT_LOCKED', 'RET_OK', 'INPUT_LOSS_N',
+                                'BIAS_GRACE', None, None, 'BIAS_ARM', 'BIAS_KEEP', 'PORT2_REQ'], 40):
+        if signal:
+            fitted(f'R903{n}', 'RC0603FR-07100KL', 3)
+            pins(f'R903{n}', signal + ' PGND')
+    fitted('R90346', 'DNP', 0)
+    pins('R90346', 'BIAS_Q BIAS_CLOSE')
+    fitted('R90347', 'RC0603FR-0710KL', 3)
+    pins('R90347', 'BIAS_CLOSE PGND')
 
 
 def bleeds():

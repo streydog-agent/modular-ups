@@ -46,7 +46,8 @@ def projects(files):
     # Child sheets belong to their parent projects and have no separate PCB.
     required = {INTERFACES / project / (sheet + '.kicad_sch')
                 for project, sheet in [('Disconnect', 'Fuses'), ('Disconnect', 'Auxiliary'),
-                                       ('HeadBias', 'BusBias'), ('Cooling', 'FanBias')]}
+                                       ('HeadBias', 'BusBias'), ('Cooling', 'FanBias'),
+                                       ('Cooling', 'Cutoff')]}
     for name in boards | sheets:
         base = (ELECTRONICS if name in boards else INTERFACES) / name
         required.update([base/f'{name}.kicad_pro', base/f'{name}.kicad_sch', base/'sym-lib-table'])

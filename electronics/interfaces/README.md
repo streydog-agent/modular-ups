@@ -13,7 +13,7 @@ The [Carrier](../Carrier/Carrier.kicad_pro) is the sole routed board in this 21-
 
 ## Auxiliary power
 
-See the [three native sheets, review plots and electrical handoff](Auxiliary.md) for separate head supplies, the floating tee gate driver and local fan supply. The compact design retains 23 packaged converters in the SCWN and UWS families. The two station PCBs and their synchronization paths are unchanged.
+See the [four native child sheets, review plots and electrical handoff](Auxiliary.md) for separate head supplies, the floating tee gate driver, local fan supply and contact inhibit. The compact design retains 23 packaged converters in the SCWN and UWS families. The two station PCBs and their synchronization paths are unchanged.
 
 ## Station fuses
 

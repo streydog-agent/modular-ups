@@ -689,7 +689,7 @@ U90089,Tee,BUY,TPS3700DDCR,small IC,estimate,5,5,2,0.05,3,14,1,Window / Open dra
 R90160,Tee,BUY,RC0603FR-0710KL,resistor,estimate,2,1,1,0.002,3,14,1,10k / 0603 signal unless explicit rating. Check installed error.,HOLD
 C90138,Tee,BUY,GRM188R71H104KA93D,small capacitor,estimate,2.3,1.5,1.5,0.0052,3,14,1,100n / Effective capacitance and HF loop at installation required,HOLD
 R90161,Tee,BUY,RC0603FR-074K7L,resistor,estimate,2,1,1,0.002,3,14,1,4k7 / 0603 signal unless explicit rating. Check installed error.,HOLD
-U90090,Tee,BUY,SN74LVC1G04DBVR,small IC,estimate,5,5,2,0.05,3,14,1,Invert / 5 V tolerant. Trip output falls on high fault.,HOLD
+U90090,Tee,BUY,SN74LVC1G14DBVR,Schmitt inverter,estimate,5,5,2,0.05,3,14,1,Invert ST / 5 V tolerant Schmitt input. Trip output falls on high fault.,HOLD
 C90139,Tee,BUY,GRM188R71H104KA93D,small capacitor,estimate,2.3,1.5,1.5,0.0052,3,14,1,100n / Effective capacitance and HF loop at installation required,HOLD
 J7801,Tee,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Power R1,HOLD
 J7802,Tee,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Power R1,HOLD
@@ -707,7 +707,7 @@ U90092,Tee,BUY,TPS3700DDCR,small IC,estimate,5,5,2,0.05,3,14,1,Window / Open dra
 R90167,Tee,BUY,RC0603FR-0710KL,resistor,estimate,2,1,1,0.002,3,14,1,10k / 0603 signal unless explicit rating. Check installed error.,HOLD
 C90142,Tee,BUY,GRM188R71H104KA93D,small capacitor,estimate,2.3,1.5,1.5,0.0052,3,14,1,100n / Effective capacitance and HF loop at installation required,HOLD
 R90168,Tee,BUY,RC0603FR-074K7L,resistor,estimate,2,1,1,0.002,3,14,1,4k7 / 0603 signal unless explicit rating. Check installed error.,HOLD
-U90093,Tee,BUY,SN74LVC1G04DBVR,small IC,estimate,5,5,2,0.05,3,14,1,Invert / 5 V tolerant. Trip output falls on high fault.,HOLD
+U90093,Tee,BUY,SN74LVC1G14DBVR,Schmitt inverter,estimate,5,5,2,0.05,3,14,1,Invert ST / 5 V tolerant Schmitt input. Trip output falls on high fault.,HOLD
 C90143,Tee,BUY,GRM188R71H104KA93D,small capacitor,estimate,2.3,1.5,1.5,0.0052,3,14,1,100n / Effective capacitance and HF loop at installation required,HOLD
 J7811,Tee,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Power R1,HOLD
 J7812,Tee,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Power R1,HOLD
@@ -1006,7 +1006,7 @@ R90173,Station,BUY,RC0603FR-0710KL,resistor,estimate,2,1,1,0.002,3,14,1,10k / 06
 U90104,Station,BUY,SN74LVC1G04DBVR,small IC,estimate,5,5,2,0.05,3,14,1,Invert / 5 V tolerant. Trip output falls on high fault.,HOLD
 C90155,Station,BUY,GRM188R71H104KA93D,small capacitor,estimate,2.3,1.5,1.5,0.0052,3,14,1,100n / Effective capacitance and HF loop at installation required,HOLD
 R90174,Station,BUY,RC0603FR-0710KL,resistor,estimate,2,1,1,0.002,3,14,1,10k / 0603 signal unless explicit rating. Check installed error.,HOLD
-U90105,Station,BUY,SN74LVC1G04DBVR,small IC,estimate,5,5,2,0.05,3,14,1,Invert / 5 V tolerant. Trip output falls on high fault.,HOLD
+U90105,Station,BUY,SN74LVC1G14DBVR,Schmitt inverter,estimate,5,5,2,0.05,3,14,1,Invert ST / 5 V tolerant Schmitt input. Trip output falls on high fault.,HOLD
 C90156,Station,BUY,GRM188R71H104KA93D,small capacitor,estimate,2.3,1.5,1.5,0.0052,3,14,1,100n / Effective capacitance and HF loop at installation required,HOLD
 R90175,Station,BUY,RC0603FR-0710KL,resistor,estimate,2,1,1,0.002,3,14,1,10k / 0603 signal unless explicit rating. Check installed error.,HOLD
 U90106,Station,BUY,SN74LVC1G04DBVR,small IC,estimate,5,5,2,0.05,3,14,1,Invert / 5 V tolerant. Trip output falls on high fault.,HOLD
@@ -1131,7 +1131,7 @@ U90144,Disconnect,RFQ,RFQ-U,unresolved function,estimate,15,10,5,0.75,3,14,1,"He
 S90015,Disconnect,RFQ,RFQ-S,control or contact,estimate,15,15,20,4.5,3,14,1,"Dock NO / Independent passive seat and both latch proofs at both faces, fail before power movement",HOLD
 J90006,Disconnect,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Source upstream and downstream cavity assignment in Bindings,HOLD
 F1401,Cooling,RFQ,OPEN,protected takeoff and holder,estimate,32,10,12,3.84,3,14,1,"DC fuse / Protected and metered battery-local power downstream of K8101 and R8400 / selectivity, breaking capacity, pulse test and holder unresolved",HOLD
-K90015,Cooling,RFQ,RFQ-K,relay and mirror,estimate,20,10,12,2.4,3,14,1,Bias cutoff / Independent fault cutoff of all post-fed loads,HOLD
+K90015,Cooling,RFQ,RFQ-K,relay and mirror,estimate,20,10,12,2.4,3,14,1,"Bias cutoff / Normally open. 3 is active-high logic only. Require isolated drive, de-energize to open and prove mirror on 4.",HOLD
 U90145,Cooling,BUY,LTC3115IDHD-1#PBF,DFN land allowance,candidate,6,5,1.5,0.045,3,14,1,"LTC3115IDHD-1#PBF / Regulate 12 V at COIL_RAW. Verify loop, gate drive loss, hot current, inrush and input derating.",HOLD
 Q90011,Cooling,BUY,BSS138W-7-F,small switch,estimate,3,3,1.5,0.0135,3,14,1,Bias enable / NO pull-down to allow local supply.,HOLD
 R90204,Cooling,BUY,RC0603FR-0710KL,resistor,estimate,2,1,1,0.002,3,14,1,10k / 0603 signal unless explicit rating. Check installed error.,HOLD
@@ -1144,7 +1144,7 @@ RT1403,Cooling,RFQ,OPEN,insulated sensor,estimate,6,5,4,0.12,3,14,1,"10k NTC / I
 RT1404,Cooling,RFQ,OPEN,insulated sensor,estimate,6,5,4,0.12,3,14,1,"10k NTC / Insulated probes, independent trip path and lead proof",HOLD
 RT1405,Cooling,RFQ,OPEN,insulated sensor,estimate,6,5,4,0.12,3,14,1,"10k NTC / Insulated probes, independent trip path and lead proof",HOLD
 U90146,Cooling,RFQ,RFQ-U,unresolved function,estimate,15,10,5,0.75,3,14,1,Flow proof / Two flow positions and separate blockage tests,HOLD
-U90147,Cooling,RFQ,RFQ-U,unresolved function,estimate,15,10,5,0.75,3,14,1,"M14 fail stop / Read COIL_FLT_N and actual COIL12 separately. Latch INPUT_LOSS high on fault. Keep tach, flow and thermal proof.",HOLD
+U90147,Cooling,RFQ,RFQ-U,unresolved function,estimate,15,10,5,0.75,3,14,1,M14 fail stop / Require independent hardware stop and one cold arm. Latch INPUT_LOSS_LOCAL high and drop BIAS_KEEP on fault. See Cutoff.,HOLD
 R90205,HeadZero,BUY,RC0603FR-072K2L,resistor,estimate,2,1,1,0.002,1,1,0,2k2 / 0603 signal unless explicit rating. Check installed error.,HOLD
 U90148,HeadZero,BUY,LM4040A25IDBZR,small IC,estimate,5,5,2,0.05,1,1,0,2V5 / Independent per lane,HOLD
 R90206,HeadZero,BUY,RT0603BRD07137KL,resistor,estimate,2,1,1,0.002,1,1,0,137k 0.1% / 0603 signal unless explicit rating. Check installed error.,HOLD
@@ -1312,7 +1312,21 @@ INT9717,Disconnect,RFQ,RFQ-INTEGRATION-Disconnect,integration labour and carrier
 INT9718,Cooling,RFQ,RFQ-INTEGRATION-Cooling,integration labour and carrier,separate uplift,0,0,0,0.0,3,14,1,"M14 / branch protection and independent airflow / carrier, assembly, strain relief, isolation and cooling. Separate listed components excluded.",HOLD
 INT9719,HeadZero,RFQ,RFQ-INTEGRATION-HeadZero,integration labour and carrier,separate uplift,0,0,0,0.0,1,1,0,"S09 / individual stored voltage veto / carrier, assembly, strain relief, isolation and cooling. Separate listed components excluded.",HOLD
 INT9720,SourceZero,RFQ,RFQ-INTEGRATION-SourceZero,integration labour and carrier,separate uplift,0,0,0,0.0,3,14,1,"M08 / local residual veto / carrier, assembly, strain relief, isolation and cooling. Separate listed components excluded.",HOLD
-R90319,Disconnect,BUY,RC0603FR-07100KL,resistor,estimate,2,1,1,0.002,3,14,1,100k / OVPG_A receiver pull-down.,HOLD
+U90171,Tee,BUY,SN74LVC1G17DBVR,Schmitt buffer,estimate,5,5,2,0.05,3,14,1,SN74LVC1G17 / Independent Schmitt receiver. Check levels and rise and fall with actual load.,HOLD
+C90231,Tee,BUY,GRM188R71H104KA93D,capacitor,estimate,2.3,1.5,1.5,0.0052,3,14,1,100n / Verify minimum effective capacitance at bias and temperature.,HOLD
+R90351,Tee,BUY,RC0603FR-07100KL,resistor,estimate,2,1,1,0.002,3,14,1,100k / Bias raw window low on lost SAFE3 pull-up.,HOLD
+U90172,Tee,BUY,SN74LVC1G17DBVR,Schmitt buffer,estimate,5,5,2,0.05,3,14,1,SN74LVC1G17 / Independent Schmitt receiver. Check levels and rise and fall with actual load.,HOLD
+C90232,Tee,BUY,GRM188R71H104KA93D,capacitor,estimate,2.3,1.5,1.5,0.0052,3,14,1,100n / Verify minimum effective capacitance at bias and temperature.,HOLD
+R90352,Tee,BUY,RC0603FR-07100KL,resistor,estimate,2,1,1,0.002,3,14,1,100k / Bias raw window low on lost SAFE3 pull-up.,HOLD
+U90173,Tee,BUY,SN74LVC1G17DBVR,Schmitt buffer,estimate,5,5,2,0.05,3,14,1,SN74LVC1G17 / Independent Schmitt receiver. Check levels and rise and fall with actual load.,HOLD
+C90233,Tee,BUY,GRM188R71H104KA93D,capacitor,estimate,2.3,1.5,1.5,0.0052,3,14,1,100n / Verify minimum effective capacitance at bias and temperature.,HOLD
+R90353,Tee,BUY,RC0603FR-07100KL,resistor,estimate,2,1,1,0.002,3,14,1,100k / Bias raw window low on lost SAFE3 pull-up.,HOLD
+Q90013,Station,BUY,BSS138W-7-F,small switch,estimate,3,3,1.5,0.0135,3,14,1,BSS138W / Open-drain fault mirror. Check SAFE3 loss and VGS with separate V3V3.,HOLD
+R90355,Station,BUY,RC0603FR-0710KL,resistor,estimate,2,1,1,0.002,3,14,1,10k / Fit at Q90013 gate. Verify release on complete SAFE3 loss.,HOLD
+R90319,Disconnect,BUY,RC0603FR-07470RL,resistor,estimate,2,1,1,0.002,3,14,1,470R / OVPG_A receiver pull-down.,HOLD
+U90174,Disconnect,BUY,SN74LVC1G17DBVR,Schmitt buffer,estimate,5,5,2,0.05,3,14,1,SN74LVC1G17 / Independent Schmitt receiver. Check levels and rise and fall with actual load.,HOLD
+C90234,Disconnect,BUY,GRM188R71H104KA93D,capacitor,estimate,2.3,1.5,1.5,0.0052,3,14,1,100n / Verify minimum effective capacitance at bias and temperature.,HOLD
+R90354,Disconnect,BUY,RC0603FR-07470RL,resistor,estimate,2,1,1,0.002,3,14,1,470R / Fail high at the input of U90132 on an open buffer lead.,HOLD
 U90170,Cooling,BUY,TPS26600RHFR,VQFN land allowance,candidate,6,5,1.5,0.045,3,14,1,"TPS26600RHFR / Current limiting latch mode. Test UV and OV restart, power loss and reverse conduction.",HOLD
 L90011,Cooling,BUY,744065100,power inductor,candidate,10.3,10.3,3.08,0.3268,3,14,1,10uH / Check hot saturation and 1 MHz core loss.,HOLD
 Q90012,Cooling,BUY,MMBTA56-7-F,small switch,estimate,3,3,1.5,0.0135,3,14,1,MMBTA56 / PNP base pulled low only by Q90011. Verify high-temperature leakage.,HOLD
@@ -1345,3 +1359,20 @@ R90336,Cooling,BUY,RC0603FR-0712KL,resistor,estimate,2,1,1,0.002,3,14,1,12k / Se
 R90337,Cooling,BUY,RC0603FR-0710KL,resistor,estimate,2,1,1,0.002,3,14,1,10k / Open drain fault status. Verify Ioff.,HOLD
 R90338,Cooling,BUY,RC0603FR-074K7L,resistor,estimate,2,1,1,0.002,3,14,1,4k7 / Local output bleed. No timed release.,HOLD
 R90339,Cooling,BUY,RC1210FR-0710KL,resistor,estimate,4,3,2,0.024,3,14,1,10k 0.5W / Limit reverse voltage from D90011 leakage. Verify at temperature.,HOLD
+U90180,Cooling,BUY,SN74HCS21PWR,Schmitt logic,estimate,6,7,1.5,0.063,3,14,1,SN74HCS21PWR / Schmitt logic. Check partial power and recovery before a supervised cold arm.,HOLD
+C90240,Cooling,BUY,GRM188R71H104KA93D,capacitor,estimate,2.3,1.5,1.5,0.0052,3,14,1,100n / Verify minimum effective capacitance at bias and temperature.,HOLD
+U90182,Cooling,BUY,SN74HCS32PWR,Schmitt logic,estimate,6,7,1.5,0.063,3,14,1,SN74HCS32PWR / Schmitt logic. Check partial power and recovery before a supervised cold arm.,HOLD
+C90242,Cooling,BUY,GRM188R71H104KA93D,capacitor,estimate,2.3,1.5,1.5,0.0052,3,14,1,100n / Verify minimum effective capacitance at bias and temperature.,HOLD
+U90181,Cooling,BUY,SN74HCS74PWR,Schmitt logic,estimate,6,7,1.5,0.063,3,14,1,SN74HCS74PWR / Schmitt logic. Check partial power and recovery before a supervised cold arm.,HOLD
+C90241,Cooling,BUY,GRM188R71H104KA93D,capacitor,estimate,2.3,1.5,1.5,0.0052,3,14,1,100n / Verify minimum effective capacitance at bias and temperature.,HOLD
+R90340,Cooling,BUY,RC0603FR-07100KL,resistor,estimate,2,1,1,0.002,3,14,1,100k / Default the permit low. Confirm leakage at temperature.,HOLD
+R90341,Cooling,BUY,RC0603FR-07100KL,resistor,estimate,2,1,1,0.002,3,14,1,100k / Default the permit low. Confirm leakage at temperature.,HOLD
+R90342,Cooling,BUY,RC0603FR-07100KL,resistor,estimate,2,1,1,0.002,3,14,1,100k / Default the permit low. Confirm leakage at temperature.,HOLD
+R90343,Cooling,BUY,RC0603FR-07100KL,resistor,estimate,2,1,1,0.002,3,14,1,100k / Default the permit low. Confirm leakage at temperature.,HOLD
+R90344,Cooling,BUY,RC0603FR-07100KL,resistor,estimate,2,1,1,0.002,3,14,1,100k / Default the permit low. Confirm leakage at temperature.,HOLD
+R90345,Cooling,BUY,RC0603FR-07100KL,resistor,estimate,2,1,1,0.002,3,14,1,100k / Default the permit low. Confirm leakage at temperature.,HOLD
+R90350,Cooling,BUY,RC0603FR-07100KL,resistor,estimate,2,1,1,0.002,3,14,1,100k / Default the permit low. Confirm leakage at temperature.,HOLD
+R90348,Cooling,BUY,RC0603FR-07100KL,resistor,estimate,2,1,1,0.002,3,14,1,100k / Default the permit low. Confirm leakage at temperature.,HOLD
+R90349,Cooling,BUY,RC0603FR-07100KL,resistor,estimate,2,1,1,0.002,3,14,1,100k / Default the permit low. Confirm leakage at temperature.,HOLD
+R90346,Cooling,DNP,DNP,inhibit,excluded,0,0,0,0.0,0,0,0,OPEN / Leave out to inhibit NO bias cutoff.,HOLD
+R90347,Cooling,BUY,RC0603FR-0710KL,resistor,estimate,2,1,1,0.002,3,14,1,10k / Fit at K90015.3 logic input to disable an open lead.,HOLD

@@ -689,7 +689,7 @@ U90089,Tee,TPS3700DDCR,Window / Open drain pair. External PG evidence separately
 R90160,Tee,RC0603FR-0710KL,10k / 0603 signal unless explicit rating. Check installed error.,3,14,0,1,0.02,,HOLD,BUY
 C90138,Tee,GRM188R71H104KA93D,100n / Effective capacitance and HF loop at installation required,3,14,0,1,0.12,,HOLD,BUY
 R90161,Tee,RC0603FR-074K7L,4k7 / 0603 signal unless explicit rating. Check installed error.,3,14,0,1,0.02,,HOLD,BUY
-U90090,Tee,SN74LVC1G04DBVR,Invert / 5 V tolerant. Trip output falls on high fault.,3,14,0,1,0.16,https://www.ti.com/lit/ds/symlink/sn74lvc1g04.pdf,HOLD,BUY
+U90090,Tee,SN74LVC1G14DBVR,Invert ST / 5 V tolerant Schmitt input. Trip output falls on high fault.,3,14,0,1,,https://www.ti.com/lit/ds/symlink/sn74lvc1g14.pdf,HOLD,BUY
 C90139,Tee,GRM188R71H104KA93D,100n / Effective capacitance and HF loop at installation required,3,14,0,1,0.12,,HOLD,BUY
 J7801,Tee,interface,Boundary / Power R1,0,0,0,0,,,HOLD,PORT
 J7802,Tee,interface,Boundary / Power R1,0,0,0,0,,,HOLD,PORT
@@ -707,7 +707,7 @@ U90092,Tee,TPS3700DDCR,Window / Open drain pair. External PG evidence separately
 R90167,Tee,RC0603FR-0710KL,10k / 0603 signal unless explicit rating. Check installed error.,3,14,0,1,0.02,,HOLD,BUY
 C90142,Tee,GRM188R71H104KA93D,100n / Effective capacitance and HF loop at installation required,3,14,0,1,0.12,,HOLD,BUY
 R90168,Tee,RC0603FR-074K7L,4k7 / 0603 signal unless explicit rating. Check installed error.,3,14,0,1,0.02,,HOLD,BUY
-U90093,Tee,SN74LVC1G04DBVR,Invert / 5 V tolerant. Trip output falls on high fault.,3,14,0,1,0.16,https://www.ti.com/lit/ds/symlink/sn74lvc1g04.pdf,HOLD,BUY
+U90093,Tee,SN74LVC1G14DBVR,Invert ST / 5 V tolerant Schmitt input. Trip output falls on high fault.,3,14,0,1,,https://www.ti.com/lit/ds/symlink/sn74lvc1g14.pdf,HOLD,BUY
 C90143,Tee,GRM188R71H104KA93D,100n / Effective capacitance and HF loop at installation required,3,14,0,1,0.12,,HOLD,BUY
 J7811,Tee,interface,Boundary / Power R1,0,0,0,0,,,HOLD,PORT
 J7812,Tee,interface,Boundary / Power R1,0,0,0,0,,,HOLD,PORT
@@ -1006,7 +1006,7 @@ R90173,Station,RC0603FR-0710KL,10k / 0603 signal unless explicit rating. Check i
 U90104,Station,SN74LVC1G04DBVR,Invert / 5 V tolerant. Trip output falls on high fault.,3,14,0,1,0.16,https://www.ti.com/lit/ds/symlink/sn74lvc1g04.pdf,HOLD,BUY
 C90155,Station,GRM188R71H104KA93D,100n / Effective capacitance and HF loop at installation required,3,14,0,1,0.12,,HOLD,BUY
 R90174,Station,RC0603FR-0710KL,10k / 0603 signal unless explicit rating. Check installed error.,3,14,0,1,0.02,,HOLD,BUY
-U90105,Station,SN74LVC1G04DBVR,Invert / 5 V tolerant. Trip output falls on high fault.,3,14,0,1,0.16,https://www.ti.com/lit/ds/symlink/sn74lvc1g04.pdf,HOLD,BUY
+U90105,Station,SN74LVC1G14DBVR,Invert ST / 5 V tolerant Schmitt input. Trip output falls on high fault.,3,14,0,1,,https://www.ti.com/lit/ds/symlink/sn74lvc1g14.pdf,HOLD,BUY
 C90156,Station,GRM188R71H104KA93D,100n / Effective capacitance and HF loop at installation required,3,14,0,1,0.12,,HOLD,BUY
 R90175,Station,RC0603FR-0710KL,10k / 0603 signal unless explicit rating. Check installed error.,3,14,0,1,0.02,,HOLD,BUY
 U90106,Station,SN74LVC1G04DBVR,Invert / 5 V tolerant. Trip output falls on high fault.,3,14,0,1,0.16,https://www.ti.com/lit/ds/symlink/sn74lvc1g04.pdf,HOLD,BUY
@@ -1131,7 +1131,7 @@ U90144,Disconnect,RFQ-U,"Health B / Stop on local fault, require independently p
 S90015,Disconnect,RFQ-S,"Dock NO / Independent passive seat and both latch proofs at both faces, fail before power movement",3,14,0,1,,,HOLD,RFQ
 J90006,Disconnect,interface,Boundary / Source upstream and downstream cavity assignment in Bindings,0,0,0,0,,,HOLD,PORT
 F1401,Cooling,OPEN,"DC fuse / Protected and metered battery-local power downstream of K8101 and R8400 / selectivity, breaking capacity, pulse test and holder unresolved",3,14,0,1,,,HOLD,RFQ
-K90015,Cooling,RFQ-K,Bias cutoff / Independent fault cutoff of all post-fed loads,3,14,0,1,,,HOLD,RFQ
+K90015,Cooling,RFQ-K,"Bias cutoff / Normally open. 3 is active-high logic only. Require isolated drive, de-energize to open and prove mirror on 4.",3,14,0,1,,,HOLD,RFQ
 U90145,Cooling,LTC3115IDHD-1#PBF,"LTC3115IDHD-1#PBF / Regulate 12 V at COIL_RAW. Verify loop, gate drive loss, hot current, inrush and input derating.",3,14,0,1,,https://www.analog.com/media/en/technical-documentation/data-sheets/31151fb.pdf,HOLD,BUY
 Q90011,Cooling,BSS138W-7-F,Bias enable / NO pull-down to allow local supply.,3,14,0,1,0.12,,HOLD,BUY
 R90204,Cooling,RC0603FR-0710KL,10k / 0603 signal unless explicit rating. Check installed error.,3,14,0,1,0.02,,HOLD,BUY
@@ -1144,7 +1144,7 @@ RT1403,Cooling,OPEN,"10k NTC / Insulated probes, independent trip path and lead 
 RT1404,Cooling,OPEN,"10k NTC / Insulated probes, independent trip path and lead proof",3,14,0,1,,,HOLD,RFQ
 RT1405,Cooling,OPEN,"10k NTC / Insulated probes, independent trip path and lead proof",3,14,0,1,,,HOLD,RFQ
 U90146,Cooling,RFQ-U,Flow proof / Two flow positions and separate blockage tests,3,14,0,1,,,HOLD,RFQ
-U90147,Cooling,RFQ-U,"M14 fail stop / Read COIL_FLT_N and actual COIL12 separately. Latch INPUT_LOSS high on fault. Keep tach, flow and thermal proof.",3,14,0,1,,,HOLD,RFQ
+U90147,Cooling,RFQ-U,M14 fail stop / Require independent hardware stop and one cold arm. Latch INPUT_LOSS_LOCAL high and drop BIAS_KEEP on fault. See Cutoff.,3,14,0,1,,,HOLD,RFQ
 R90205,HeadZero,RC0603FR-072K2L,2k2 / 0603 signal unless explicit rating. Check installed error.,1,1,0,0,0.02,,HOLD,BUY
 U90148,HeadZero,LM4040A25IDBZR,2V5 / Independent per lane,1,1,0,0,1.32,https://www.ti.com/lit/ds/symlink/lm4040.pdf,HOLD,BUY
 R90206,HeadZero,RT0603BRD07137KL,137k 0.1% / 0603 signal unless explicit rating. Check installed error.,1,1,0,0,0.12,,HOLD,BUY
@@ -1312,7 +1312,21 @@ INT9717,Disconnect,RFQ-INTEGRATION-Disconnect,"M08 and M13 / both supplies and b
 INT9718,Cooling,RFQ-INTEGRATION-Cooling,"M14 / branch protection and independent airflow / carrier, assembly, strain relief, isolation and cooling. Separate listed components excluded.",3,14,0,1,,,HOLD,RFQ
 INT9719,HeadZero,RFQ-INTEGRATION-HeadZero,"S09 / individual stored voltage veto / carrier, assembly, strain relief, isolation and cooling. Separate listed components excluded.",1,1,0,0,,,HOLD,RFQ
 INT9720,SourceZero,RFQ-INTEGRATION-SourceZero,"M08 / local residual veto / carrier, assembly, strain relief, isolation and cooling. Separate listed components excluded.",3,14,0,1,,,HOLD,RFQ
-R90319,Disconnect,RC0603FR-07100KL,100k / OVPG_A receiver pull-down.,3,14,0,1,0.02,,HOLD,BUY
+U90171,Tee,SN74LVC1G17DBVR,SN74LVC1G17 / Independent Schmitt receiver. Check levels and rise and fall with actual load.,3,14,0,1,,https://www.ti.com/lit/ds/symlink/sn74lvc1g17.pdf,HOLD,BUY
+C90231,Tee,GRM188R71H104KA93D,100n / Verify minimum effective capacitance at bias and temperature.,3,14,0,1,0.12,,HOLD,BUY
+R90351,Tee,RC0603FR-07100KL,100k / Bias raw window low on lost SAFE3 pull-up.,3,14,0,1,0.02,,HOLD,BUY
+U90172,Tee,SN74LVC1G17DBVR,SN74LVC1G17 / Independent Schmitt receiver. Check levels and rise and fall with actual load.,3,14,0,1,,https://www.ti.com/lit/ds/symlink/sn74lvc1g17.pdf,HOLD,BUY
+C90232,Tee,GRM188R71H104KA93D,100n / Verify minimum effective capacitance at bias and temperature.,3,14,0,1,0.12,,HOLD,BUY
+R90352,Tee,RC0603FR-07100KL,100k / Bias raw window low on lost SAFE3 pull-up.,3,14,0,1,0.02,,HOLD,BUY
+U90173,Tee,SN74LVC1G17DBVR,SN74LVC1G17 / Independent Schmitt receiver. Check levels and rise and fall with actual load.,3,14,0,1,,https://www.ti.com/lit/ds/symlink/sn74lvc1g17.pdf,HOLD,BUY
+C90233,Tee,GRM188R71H104KA93D,100n / Verify minimum effective capacitance at bias and temperature.,3,14,0,1,0.12,,HOLD,BUY
+R90353,Tee,RC0603FR-07100KL,100k / Bias raw window low on lost SAFE3 pull-up.,3,14,0,1,0.02,,HOLD,BUY
+Q90013,Station,BSS138W-7-F,BSS138W / Open-drain fault mirror. Check SAFE3 loss and VGS with separate V3V3.,3,14,0,1,0.12,,HOLD,BUY
+R90355,Station,RC0603FR-0710KL,10k / Fit at Q90013 gate. Verify release on complete SAFE3 loss.,3,14,0,1,0.02,,HOLD,BUY
+R90319,Disconnect,RC0603FR-07470RL,470R / OVPG_A receiver pull-down.,3,14,0,1,0.02,,HOLD,BUY
+U90174,Disconnect,SN74LVC1G17DBVR,SN74LVC1G17 / Independent Schmitt receiver. Check levels and rise and fall with actual load.,3,14,0,1,,https://www.ti.com/lit/ds/symlink/sn74lvc1g17.pdf,HOLD,BUY
+C90234,Disconnect,GRM188R71H104KA93D,100n / Verify minimum effective capacitance at bias and temperature.,3,14,0,1,0.12,,HOLD,BUY
+R90354,Disconnect,RC0603FR-07470RL,470R / Fail high at the input of U90132 on an open buffer lead.,3,14,0,1,0.02,,HOLD,BUY
 U90170,Cooling,TPS26600RHFR,"TPS26600RHFR / Current limiting latch mode. Test UV and OV restart, power loss and reverse conduction.",3,14,0,1,4.086,https://www.ti.com/lit/ds/symlink/tps2660.pdf,HOLD,BUY
 L90011,Cooling,744065100,10uH / Check hot saturation and 1 MHz core loss.,3,14,0,1,,https://www.we-online.com/components/products/datasheet/744065100.pdf,HOLD,BUY
 Q90012,Cooling,MMBTA56-7-F,MMBTA56 / PNP base pulled low only by Q90011. Verify high-temperature leakage.,3,14,0,1,,https://www.diodes.com/datasheet/download/MMBTA56.pdf,HOLD,BUY
@@ -1345,3 +1359,20 @@ R90336,Cooling,RC0603FR-0712KL,12k / Set nominal 1 A current limit.,3,14,0,1,,,H
 R90337,Cooling,RC0603FR-0710KL,10k / Open drain fault status. Verify Ioff.,3,14,0,1,0.02,,HOLD,BUY
 R90338,Cooling,RC0603FR-074K7L,4k7 / Local output bleed. No timed release.,3,14,0,1,0.02,,HOLD,BUY
 R90339,Cooling,RC1210FR-0710KL,10k 0.5W / Limit reverse voltage from D90011 leakage. Verify at temperature.,3,14,0,1,,,HOLD,BUY
+U90180,Cooling,SN74HCS21PWR,SN74HCS21PWR / Schmitt logic. Check partial power and recovery before a supervised cold arm.,3,14,0,1,,https://www.ti.com/lit/ds/symlink/sn74hcs21.pdf,HOLD,BUY
+C90240,Cooling,GRM188R71H104KA93D,100n / Verify minimum effective capacitance at bias and temperature.,3,14,0,1,0.12,,HOLD,BUY
+U90182,Cooling,SN74HCS32PWR,SN74HCS32PWR / Schmitt logic. Check partial power and recovery before a supervised cold arm.,3,14,0,1,,https://www.ti.com/lit/ds/symlink/sn74hcs32.pdf,HOLD,BUY
+C90242,Cooling,GRM188R71H104KA93D,100n / Verify minimum effective capacitance at bias and temperature.,3,14,0,1,0.12,,HOLD,BUY
+U90181,Cooling,SN74HCS74PWR,SN74HCS74PWR / Schmitt logic. Check partial power and recovery before a supervised cold arm.,3,14,0,1,,https://www.ti.com/lit/ds/symlink/sn74hcs74.pdf,HOLD,BUY
+C90241,Cooling,GRM188R71H104KA93D,100n / Verify minimum effective capacitance at bias and temperature.,3,14,0,1,0.12,,HOLD,BUY
+R90340,Cooling,RC0603FR-07100KL,100k / Default the permit low. Confirm leakage at temperature.,3,14,0,1,0.02,,HOLD,BUY
+R90341,Cooling,RC0603FR-07100KL,100k / Default the permit low. Confirm leakage at temperature.,3,14,0,1,0.02,,HOLD,BUY
+R90342,Cooling,RC0603FR-07100KL,100k / Default the permit low. Confirm leakage at temperature.,3,14,0,1,0.02,,HOLD,BUY
+R90343,Cooling,RC0603FR-07100KL,100k / Default the permit low. Confirm leakage at temperature.,3,14,0,1,0.02,,HOLD,BUY
+R90344,Cooling,RC0603FR-07100KL,100k / Default the permit low. Confirm leakage at temperature.,3,14,0,1,0.02,,HOLD,BUY
+R90345,Cooling,RC0603FR-07100KL,100k / Default the permit low. Confirm leakage at temperature.,3,14,0,1,0.02,,HOLD,BUY
+R90350,Cooling,RC0603FR-07100KL,100k / Default the permit low. Confirm leakage at temperature.,3,14,0,1,0.02,,HOLD,BUY
+R90348,Cooling,RC0603FR-07100KL,100k / Default the permit low. Confirm leakage at temperature.,3,14,0,1,0.02,,HOLD,BUY
+R90349,Cooling,RC0603FR-07100KL,100k / Default the permit low. Confirm leakage at temperature.,3,14,0,1,0.02,,HOLD,BUY
+R90346,Cooling,DNP,OPEN / Leave out to inhibit NO bias cutoff.,0,0,0,0,,,HOLD,DNP
+R90347,Cooling,RC0603FR-0710KL,10k / Fit at K90015.3 logic input to disable an open lead.,3,14,0,1,0.02,,HOLD,BUY

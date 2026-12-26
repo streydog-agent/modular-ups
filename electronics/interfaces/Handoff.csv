@@ -412,7 +412,7 @@ J7612.1,Station,Control,FRONT_REQ,Control R1,harness RFQ,HOLD
 J7613.1,Station,Control,EXT_OK,Control R1,harness RFQ,HOLD
 J7614.1,Station,Control,RET_OK,Control R1,harness RFQ,HOLD
 J7615.1,Station,Control,BRANCH_TRIP,Control R1,harness RFQ,HOLD
-J7616.1,Station,Control,INPUT_LOSS,Control R1,harness RFQ,HOLD
+J7616.1,Station,Control,INPUT_LOSS,Control R1 / Q90013 open drain. Use R8311 on V3V3. Do not connect to INPUT_LOSS_LOCAL.,harness RFQ,HOLD
 J7617.1,Station,Control,BR_CLEAR,Control R1,harness RFQ,HOLD
 J7618.1,Station,Control,PGND,Control R1,harness RFQ,HOLD
 TP8403.1,Station,Control,PACK_PWM,Control R1. Probe needs dedicated wire/strain review.,harness RFQ,HOLD
