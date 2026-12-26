@@ -1,0 +1,9 @@
+(version 1)
+# L01 Tail / HOLD. Use only with matching project settings.
+(rule "L01 Tail track_width" (constraint track_width (min 0.2mm)))
+(rule "L01 Tail hole_size" (constraint hole_size (min 0.3mm)))
+(rule "L01 Tail hole_clearance" (constraint hole_clearance (min 0.25mm)))
+(rule "L01 Tail hole_to_hole" (constraint hole_to_hole (min 0.25mm)))
+(rule "L01 Tail annular_width" (constraint annular_width (min 0.15mm)))
+(rule "L01 Tail via_diameter" (constraint via_diameter (min 0.6mm)))
+(rule "L01 Tail edge_clearance" (constraint edge_clearance (min 0.5mm)))

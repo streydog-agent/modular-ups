@@ -1,0 +1,275 @@
+board,ref,pin,side,u,v,rear_u,net,i1_partition,i1_net,port_id,review,span_ids,peers,release
+Carrier,J9001,1,bottom,11.0,6.0,49.0,RUN_IN,Carrier,RUN_IN,P044,in spans,B0017,J2500.1,HOLD
+Carrier,J9002,1,bottom,17.0,6.0,43.0,BUS_RET,Carrier,BUS_RET,P045,in spans,B0018,J2500.2,HOLD
+Carrier,J9003,1,bottom,43.0,6.0,17.0,AUX_R,Carrier,AUX_R,P046,in spans,B0019,J2500.3,HOLD
+Carrier,J9004,1,bottom,49.0,6.0,11.0,RUN12,Carrier,RUN12,P047,in spans,B0020,J2500.4,HOLD
+ClockHead,J3801,1,top,72.0,26.0,5.0,CLK5_ISO,HeadBias,CLK5_ISO,P082,in spans,B0151,S01.Control.J1801.1,HOLD
+ClockHead,J3801,2,top,72.0,22.0,5.0,CLK_A,HeadBias,CLK_A,P083,in spans,B0152,S01.Control.J1801.2,HOLD
+ClockHead,J3801,3,top,72.0,18.0,5.0,CLK_B,HeadBias,CLK_B,P084,in spans,B0153,S01.Control.J1801.3,HOLD
+ClockHead,J3801,4,top,72.0,14.0,5.0,CLK_R_ISO,HeadBias,CLK_R_ISO,P085,in spans,B0154,S01.Control.J1801.4,HOLD
+ClockHead,J3804,1,top,5.0,12.0,72.0,CLK3_H,HeadBias,HEAD_3V3,P089,in spans,B0014,Supervisor.J2205.1,HOLD
+ClockHead,J3804,2,top,5.0,16.0,72.0,HEAD_RET,HeadBias,HEAD_RET,P090,in spans,B0015,Supervisor.J2205.2,HOLD
+ClockHead,J3804,3,top,5.0,20.0,72.0,CLK_RST,HeadBias,CLK_RST,P091,in spans,B0016,Supervisor.J2205.3,HOLD
+ClockHead,J3805,1,top,66.3,10.0,10.7,CLK5_ISO,HeadBias,CLK5_ISO,P080,in spans,HX07,U3803.6,HOLD
+ClockHead,J3805,2,top,66.3,6.0,10.7,CLK_R_ISO,HeadBias,CLK_R_ISO,P081,in spans,HX08,U3803.2,HOLD
+Control,J1801,1,top,34.5,14.0,35.5,CLK5_ISO,Tee,CLK5_ISO,P309,in spans,B0151 B0185 B0219,ClockHead.J3801.1 S01.Control.J1802.1 S02.Control.J1802.1,HOLD
+Control,J1801,2,top,34.5,10.0,35.5,CLK_A,Tee,CLK_A,P310,in spans,B0152 B0186 B0220,ClockHead.J3801.2 S01.Control.J1802.2 S02.Control.J1802.2,HOLD
+Control,J1801,3,top,34.5,6.0,35.5,CLK_B,Tee,CLK_B,P311,in spans,B0153 B0187 B0221,ClockHead.J3801.3 S01.Control.J1802.3 S02.Control.J1802.3,HOLD
+Control,J1801,4,top,34.5,2.0,35.5,CLK_R_ISO,Tee,CLK_R_ISO,P312,in spans,B0154 B0188 B0222,ClockHead.J3801.4 S01.Control.J1802.4 S02.Control.J1802.4,HOLD
+Control,J1802,1,top,41.5,14.0,28.5,CLK5_ISO,Tee,CLK5_ISO,P313,in spans,B0185 B0219 B0243,S02.Control.J1801.1 S03.Control.J1801.1 insulated NC,HOLD
+Control,J1802,2,top,41.5,10.0,28.5,CLK_A,Tee,CLK_A,P314,in spans,B0186 B0220 B0244,S02.Control.J1801.2 S03.Control.J1801.2 Tail.J1806.1,HOLD
+Control,J1802,3,top,41.5,6.0,28.5,CLK_B,Tee,CLK_B,P315,in spans,B0187 B0221 B0245,S02.Control.J1801.3 S03.Control.J1801.3 Tail.J1806.2,HOLD
+Control,J1802,4,top,41.5,2.0,28.5,CLK_R_ISO,Tee,CLK_R_ISO,P316,in spans,B0188 B0222 B0246,S02.Control.J1801.4 S03.Control.J1801.4 insulated NC,HOLD
+Control,J560,1,top,54.0,30.5,16.0,BOOST_IN,Front,BOOST_IN,P343,in spans,S01-L4 S02-L4 S03-L4,S01.JP401.2 S02.JP401.2 S03.JP401.2,HOLD
+Control,J561,1,top,64.0,30.5,6.0,PGND,Front,PGND,P344,in spans,S01-L5 S02-L5 S03-L5,S01.K90008.4 S02.K90008.4 S03.K90008.4,HOLD
+Control,J562,1,top,54.0,97.5,16.0,L_IN,,,,span,S01-L2 S02-L2 S03-L2,S01.L501.IN S02.L501.IN S03.L501.IN,HOLD
+Control,J563,1,top,64.0,97.5,6.0,PGND,,,,span,S01-L3 S02-L3 S03-L3,S01.Power.J552.1 S02.Power.J552.1 S03.Power.J552.1,HOLD
+Control,J564,1,top,66.8,54.28,3.2,ISO_GATE,Disconnect,ISO_GATE,P433,unplaced bus,,,HOLD
+Control,J565,1,top,66.8,50.6,3.2,ISO_SRC,Disconnect,ISO_SRC,P434,unplaced bus,,,HOLD
+Control,J566,1,top,66.8,78.2,3.2,CSB1,,,,span,S01-B0011 S02-B0011 S03-B0011,S01.Power.J580.1 S02.Power.J580.1 S03.Power.J580.1,HOLD
+Control,J567,1,top,66.8,80.4,3.2,CSA1,,,,span,S01-B0010 S02-B0010 S03-B0010,S01.Power.J579.1 S02.Power.J579.1 S03.Power.J579.1,HOLD
+Control,J568,1,top,66.8,60.5,3.2,LV_FAST,Front,LV_FAST,P321,unplaced bus,,,HOLD
+Control,J670,1,bottom,5.0,74.0,65.0,V10_AUX,,,,span,S01-B0001 S02-B0001 S03-B0001,S01.Power.J570.1 S02.Power.J570.1 S03.Power.J570.1,HOLD
+Control,J671,1,bottom,3.0,74.0,67.0,PGND,,,,span,S01-B0002 S02-B0002 S03-B0002,S01.Power.J571.1 S02.Power.J571.1 S03.Power.J571.1,HOLD
+Control,J672,1,bottom,7.0,74.0,63.0,UVLO_D,,,,span,S01-B0003 S02-B0003 S03-B0003,S01.Power.J572.1 S02.Power.J572.1 S03.Power.J572.1,HOLD
+Control,J673,1,bottom,17.0,74.0,53.0,EN_PWM,,,,span,S01-B0004 S02-B0004 S03-B0004,S01.Power.J573.1 S02.Power.J573.1 S03.Power.J573.1,HOLD
+Control,J674,1,bottom,21.0,74.0,49.0,NFAULT_D,,,,span,S01-B0005 S02-B0005 S03-B0005,S01.Power.J574.1 S02.Power.J574.1 S03.Power.J574.1,HOLD
+Control,J675,1,bottom,15.0,74.0,55.0,SYNCIN,,,,span,S01-B0006 S02-B0006 S03-B0006,S01.Power.J575.1 S02.Power.J575.1 S03.Power.J575.1,HOLD
+Control,J676,1,bottom,9.0,74.0,61.0,CMD_A,,,,span,S01-B0007 S02-B0007 S03-B0007,S01.Power.J576.1 S02.Power.J576.1 S03.Power.J576.1,HOLD
+Control,J677,1,bottom,11.0,74.0,59.0,AGND,,,,span,S01-B0008 S02-B0008 S03-B0008,S01.Power.J577.1 S02.Power.J577.1 S03.Power.J577.1,HOLD
+Control,J678,1,bottom,19.0,74.0,51.0,IOUT1,,,,span,S01-B0009 S02-B0009 S03-B0009,S01.Power.J578.1 S02.Power.J578.1 S03.Power.J578.1,HOLD
+Control,J681,1,bottom,13.0,74.0,57.0,SYNCOUT,,,,span,S01-B0012 S02-B0012 S03-B0012,S01.Power.J581.1 S02.Power.J581.1 S03.Power.J581.1,HOLD
+Control,J682,1,bottom,23.0,74.0,47.0,FAST_TRIP,,,,span,S01-B0013 S02-B0013 S03-B0013,S01.Power.J582.1 S02.Power.J582.1 S03.Power.J582.1,HOLD
+Control,J7401,1,top,1.85,97.0,68.15,AUX_R,Tee,AUX_R,P301,unplaced bus,,,HOLD
+Control,J7402,1,top,1.85,99.25,68.15,CANL,Tee,CANL,P302,in spans,B0134 B0168 B0202,S01.J105A.S2 S02.J105A.S2 S03.J105A.S2,HOLD
+Control,J7403,1,top,1.85,101.5,68.15,CANH,Tee,CANH,P303,in spans,B0131 B0165 B0199,S01.J105A.S1 S02.J105A.S1 S03.J105A.S1,HOLD
+Control,J7404,1,top,1.85,103.75,68.15,CAN_5V,Tee,CAN_5V,P304,unplaced bus,,,HOLD
+Control,J7451,1,top,54.4,7.4,15.6,RET10,Tee,RET10,P305,unplaced bus,,,HOLD
+Control,J7452,1,top,54.4,9.45,15.6,PGND,Tee,PGND,P306,unplaced bus,,,HOLD
+Control,J7453,1,top,54.4,18.7,15.6,RET10,Tee,RET10,P307,unplaced bus,,,HOLD
+Control,J7454,1,top,54.4,20.75,15.6,PGND,Tee,PGND,P308,unplaced bus,,,HOLD
+Control,J7501,1,top,1.65,15.55,68.35,SCLK_P,JawP,SCLK_P,P350,pin match,S01-P350 S02-P350 S03-P350,S01.U201.3 S02.U201.3 S03.U201.3,HOLD
+Control,J7502,1,top,3.55,15.55,66.45,DOUT_P,JawP,DOUT_P,P351,pin match,S01-P351 S02-P351 S03-P351,S01.U201.5 S02.U201.5 S03.U201.5,HOLD
+Control,J7503,1,top,7.45,15.55,62.55,DIN_P,JawP,DIN_P,P352,pin match,S01-P352 S02-P352 S03-P352,S01.U201.4 S02.U201.4 S03.U201.4,HOLD
+Control,J7504,1,top,9.35,15.55,60.65,CS_N_P,JawP,CS_N_P,P353,unplaced bus,,,HOLD
+Control,J7505,1,top,11.25,15.55,58.75,DRDY_P,JawP,DRDY_P,P354,unplaced bus,,,HOLD
+Control,J7506,1,top,13.15,15.55,56.85,DIAG_P,JawP,DIAG_P,P355,unplaced bus,,,HOLD
+Control,J7507,1,top,15.05,15.55,54.95,PULSE_P,JawP,PULSE_P,P356,pin match,S01-P356 S02-P356 S03-P356,S01.U90099.3 S02.U90099.3 S03.U90099.3,HOLD
+Control,J7508,1,top,16.95,15.55,53.05,PGND,JawP,PGND,P357,unplaced bus,,,HOLD
+Control,J7511,1,top,1.65,18.91,68.35,SCLK_N,JawN,SCLK_N,P368,pin match,S01-P368 S02-P368 S03-P368,S01.U901.3 S02.U901.3 S03.U901.3,HOLD
+Control,J7512,1,top,3.55,18.91,66.45,DOUT_N,JawN,DOUT_N,P369,pin match,S01-P369 S02-P369 S03-P369,S01.U901.5 S02.U901.5 S03.U901.5,HOLD
+Control,J7513,1,top,7.45,18.91,62.55,DIN_N,JawN,DIN_N,P370,pin match,S01-P370 S02-P370 S03-P370,S01.U901.4 S02.U901.4 S03.U901.4,HOLD
+Control,J7514,1,top,9.35,18.91,60.65,CS_N_N,JawN,CS_N_N,P371,unplaced bus,,,HOLD
+Control,J7515,1,top,11.25,18.91,58.75,DRDY_N,JawN,DRDY_N,P372,unplaced bus,,,HOLD
+Control,J7516,1,top,13.15,18.91,56.85,DIAG_N,JawN,DIAG_N,P373,unplaced bus,,,HOLD
+Control,J7517,1,top,15.05,18.91,54.95,PULSE_N,JawN,PULSE_N,P374,pin match,S01-P374 S02-P374 S03-P374,S01.U90100.3 S02.U90100.3 S03.U90100.3,HOLD
+Control,J7518,1,top,16.95,18.91,53.05,PGND,JawN,PGND,P375,unplaced bus,,,HOLD
+Control,J7521,1,top,1.65,22.27,68.35,VPOST_A_IN,Raw,VPOST_A_IN,P393,pin match,S01-P393 S02-P393 S03-P393,S01.U304.2 S02.U304.2 S03.U304.2,HOLD
+Control,J7522,1,top,3.55,22.27,66.45,VRAW_A_IN,Raw,VRAW_A_IN,P394,pin match,S01-P394 S02-P394 S03-P394,S01.U305.2 S02.U305.2 S03.U305.2,HOLD
+Control,J7523,1,top,7.45,22.27,62.55,VPROT_A,Raw,VPROT_A,P395,unplaced bus,,,HOLD
+Control,J7524,1,top,9.35,22.27,60.65,VLV_A,Raw,VLV_A,P396,unplaced bus,,,HOLD
+Control,J7525,1,top,11.25,22.27,58.75,VHV_A,Raw,VHV_A,P397,unplaced bus,,,HOLD
+Control,J7526,1,top,13.15,22.27,56.85,VBUS_A,Raw,VBUS_A,P398,unplaced bus,,,HOLD
+Control,J7527,1,top,15.05,22.27,54.95,T_AMB,Raw,T_AMB,P399,pin match,S01-P399 S02-P399 S03-P399,S01.U90147.10 S02.U90147.10 S03.U90147.10,HOLD
+Control,J7528,1,top,16.95,22.27,53.05,PGND,Raw,PGND,P400,unplaced bus,,,HOLD
+Control,J7601,1,bottom,26.0,99.5,44.0,FAULT_N,Station,FAULT_N,P401,pin match,S01-P401 S02-P401 S03-P401,S01.U90142.11 S02.U90142.11 S03.U90142.11,HOLD
+Control,J7602,1,bottom,28.75,99.5,41.25,PORT_LOCKED,Station,PORT_LOCKED,P402,unplaced bus,,,HOLD
+Control,J7603,1,bottom,31.5,99.5,38.5,SAFE_OFF,Station,SAFE_OFF,P403,unplaced bus,,,HOLD
+Control,J7604,1,bottom,34.25,99.5,35.75,MAIN_FB,Station,MAIN_FB,P404,unplaced bus,,,HOLD
+Control,J7605,1,bottom,37.0,99.5,33.0,PRE_FB,Station,PRE_FB,P405,unplaced bus,,,HOLD
+Control,J7606,1,bottom,39.75,99.5,30.25,K_OUT_FB,Station,K_OUT_FB,P406,unplaced bus,,,HOLD
+Control,J7607,1,bottom,42.5,99.5,27.5,FRONT_OK,Station,FRONT_OK,P407,unplaced bus,,,HOLD
+Control,J7608,1,bottom,45.25,99.5,24.75,PROOF_OK,Station,PROOF_OK,P408,unplaced bus,,,HOLD
+Control,J7611,1,bottom,26.0,103.0,44.0,PERMIT,Station,PERMIT,P409,unplaced bus,,,HOLD
+Control,J7612,1,bottom,28.75,103.0,41.25,FRONT_REQ,Station,FRONT_REQ,P410,pin match,S01-P410 S02-P410 S03-P410,S01.U90098.13 S02.U90098.13 S03.U90098.13,HOLD
+Control,J7613,1,bottom,31.5,103.0,38.5,EXT_OK,Station,EXT_OK,P411,unplaced bus,,,HOLD
+Control,J7614,1,bottom,34.25,103.0,35.75,RET_OK,Station,RET_OK,P412,unplaced bus,,,HOLD
+Control,J7615,1,bottom,37.0,103.0,33.0,BRANCH_TRIP,Station,BRANCH_TRIP,P413,unplaced bus,,,HOLD
+Control,J7616,1,bottom,39.75,103.0,30.25,INPUT_LOSS,Station,INPUT_LOSS,P414,unplaced bus,,,HOLD
+Control,J7617,1,bottom,42.5,103.0,27.5,BR_CLEAR,Station,BR_CLEAR,P415,pin match,S01-P415 S02-P415 S03-P415,S01.R90180.1 S02.R90180.1 S03.R90180.1,HOLD
+Control,J7618,1,bottom,45.25,103.0,24.75,PGND,Station,PGND,P416,unplaced bus,,,HOLD
+Control,TP1202,1,top,6.54,26.15,63.46,OUT_KN,Front,OUT_KN,P337,in spans,S01-B0026 S02-B0026 S03-B0026,S01.SH-LF-02.R502.4 S02.SH-LF-02.R502.4 S03.SH-LF-02.R502.4,HOLD
+Control,TP1203,1,top,9.08,26.15,60.92,OUT_KP,Front,OUT_KP,P338,in spans,S01-B0025 S02-B0025 S03-B0025,S01.SH-LF-02.R502.2 S02.SH-LF-02.R502.2 S03.SH-LF-02.R502.2,HOLD
+Control,TP1204,1,top,11.96,91.0,58.04,BRANCH_TRIP,,,,local access,,,HOLD
+Control,TP1205,1,top,14.5,91.0,55.5,BR_CLEAR,,,,local access,,,HOLD
+Control,TP1206,1,top,17.04,91.0,52.96,PGND,,,,local access,,,HOLD
+Control,TP1207,1,top,19.58,91.0,50.42,POWER_OK,Station,POWER_OK,P426,unplaced bus,,,HOLD
+Control,TP1208,1,top,22.12,91.0,47.88,V3V3,,,,local access,,,HOLD
+Control,TP1209,1,top,24.66,91.0,45.34,PGND,,,,local access,,,HOLD
+Control,TP1210,1,top,27.2,91.0,42.8,V5,,,,local access,,,HOLD
+Control,TP1211,1,top,12.7,37.05,57.3,BR_I,,,,local access,,,HOLD
+Control,TP1212,1,top,17.25,36.25,52.75,BR_REF,,,,local access,,,HOLD
+Control,TP1213,1,top,8.0,44.55,62.0,BR_BIAS,,,,local access,,,HOLD
+Control,TP1214,1,top,11.8,44.55,58.2,PGND,,,,local access,,,HOLD
+Control,TP1215,1,top,20.0,46.1,50.0,BR_RMS,,,,local access,,,HOLD
+Control,TP1216,1,top,4.0,55.75,66.0,PACK_OC,Station,PACK_OC,P420,unplaced bus,,,HOLD
+Control,TP1217,1,top,16.2,55.75,53.8,BR_HOT,,,,local access,,,HOLD
+Control,TP1218,1,top,4.0,66.35,66.0,BR_PEAK,,,,local access,,,HOLD
+Control,TP1219,1,top,20.0,66.35,50.0,BR_REVERSE,,,,local access,,,HOLD
+Control,TP1220,1,top,12.35,77.95,57.65,BR_SET,,,,local access,,,HOLD
+Control,TP1221,1,top,16.25,81.8,53.75,BR_PRE_N,,,,local access,,,HOLD
+Control,TP1222,1,top,4.7,87.8,65.3,BR_LATCH,,,,local access,,,HOLD
+Control,TP1223,1,top,20.0,81.8,50.0,PGND,,,,local access,,,HOLD
+Control,TP1304,1,top,39.77,56.15,30.23,HARD_OK,Station,HARD_OK,P421,pin match,S01-P421 S02-P421 S03-P421,S01.U90127.6 S02.U90127.6 S03.U90127.6,HOLD
+Control,TP1305,1,top,42.31,56.15,27.69,CLK_OK,Station,CLK_OK,P422,unplaced bus,,,HOLD
+Control,TP1308,1,top,34.69,91.85,35.31,CLK_BAD,,,,local access,,,HOLD
+Control,TP1309,1,top,37.23,91.85,32.77,FAST_TRIP,Station,FAST_TRIP,P423,unplaced bus,,,HOLD
+Control,TP1311,1,top,42.31,91.85,27.69,INPUT_LOSS,,,,local access,,,HOLD
+Control,TP1312,1,top,44.85,91.85,25.15,FAST_PLUS,Station,FAST_PLUS,P424,unplaced bus,,,HOLD
+Control,TP1313,1,top,45.15,63.5,24.85,CLK_HELD,,,,local access,,,HOLD
+Control,TP1314,1,top,45.15,72.5,24.85,CK_LOST,,,,local access,,,HOLD
+Control,TP1315,1,top,45.15,68.3,24.85,CK_READY,,,,local access,,,HOLD
+Control,TP1316,1,top,45.15,59.3,24.85,HELD_CLR_N,,,,local access,,,HOLD
+Control,TP1317,1,top,45.15,81.0,24.85,PGND,,,,local access,,,HOLD
+Control,TP1351,1,top,32.15,56.15,37.85,PWM_REQ,Station,PWM_REQ,P425,pin match,S01-P425 S02-P425 S03-P425,S01.R90178.1 S02.R90178.1 S03.R90178.1,HOLD
+Control,TP1805,1,top,5.5,8.0,64.5,CLK_RX,,,,local access,,,HOLD
+Control,TP7301,1,top,45.9,33.8,24.1,SWDIO,,,,local access,,,HOLD
+Control,TP7302,1,top,45.9,35.65,24.1,SWCLK,,,,local access,,,HOLD
+Control,TP7303,1,top,45.9,37.5,24.1,NRST,,,,local access,,,HOLD
+Control,TP7304,1,top,45.9,39.35,24.1,V3V3,,,,local access,,,HOLD
+Control,TP7305,1,top,45.9,41.2,24.1,PGND,,,,local access,,,HOLD
+Control,TP8200,1,bottom,2.25,56.5,67.75,CMD_PWM,,,,local access,,,HOLD
+Control,TP8201,1,bottom,22.0,68.3,48.0,IOUT_PROBE,,,,local access,,,HOLD
+Control,TP8310,1,bottom,33.5,26.4,36.5,CK_TMS,,,,local access,,,HOLD
+Control,TP8311,1,bottom,36.0,26.4,34.0,CK_TCK,,,,local access,,,HOLD
+Control,TP8312,1,bottom,38.5,26.4,31.5,CK_TDI,,,,local access,,,HOLD
+Control,TP8313,1,bottom,41.0,26.4,29.0,CK_TDO,,,,local access,,,HOLD
+Control,TP8314,1,bottom,14.0,49.8,56.0,ENROLLED,,,,local access,,,HOLD
+Control,TP8315,1,bottom,13.7,63.0,56.3,AUX_ARM,,,,local access,,,HOLD
+Control,TP8316,1,bottom,16.1,65.6,53.9,RUN_ARM,,,,local access,,,HOLD
+Control,TP8401,1,bottom,2.5,27.0,67.5,POST_KP,Front,POST_KP,P339,in spans,S01-B0023 S02-B0023 S03-B0023 S01-SP7 S02-SP7 S03-SP7,S01.SH-LF-02.R8400.2 S02.SH-LF-02.R8400.2 S03.SH-LF-02.R8400.2 S01.U90108.7 S02.U90108.7 S03.U90108.7,HOLD
+Control,TP8402,1,bottom,6.5,27.0,63.5,POST_KN,Front,POST_KN,P340,in spans,S01-B0024 S02-B0024 S03-B0024 S01-SP8 S02-SP8 S03-SP8,S01.SH-LF-02.R8400.4 S02.SH-LF-02.R8400.4 S03.SH-LF-02.R8400.4 S01.U90108.8 S02.U90108.8 S03.U90108.8,HOLD
+Control,TP8403,1,bottom,2.5,41.5,67.5,PACK_PWM,Station,PACK_PWM,P417,in spans,S01-SA3 S02-SA3 S03-SA3,S01.U90108.3 S02.U90108.3 S03.U90108.3,HOLD
+Control,TP8404,1,bottom,10.5,37.0,59.5,POST_AVG,Station,POST_AVG,P418,in spans,S01-SA4 S02-SA4 S03-SA4,S01.U90108.4 S02.U90108.4 S03.U90108.4,HOLD
+Control,TP8405,1,bottom,12.3,42.0,57.7,PACK_SET,Station,PACK_SET,P419,in spans,S01-SA5 S02-SA5 S03-SA5,S01.U90108.5 S02.U90108.5 S03.U90108.5,HOLD
+Power,J551,1,top,48.0,5.5,20.0,SW1,,,,span,S01-L1 S02-L1 S03-L1,S01.L501.SW S02.L501.SW S03.L501.SW,HOLD
+Power,J552,1,top,56.5,5.5,11.5,PGND,,,,span,S01-L3 S02-L3 S03-L3,S01.Control.J563.1 S02.Control.J563.1 S03.Control.J563.1,HOLD
+Power,J553,1,top,11.5,5.5,56.5,OUT_AN,Front,OUT_AN,P341,in spans,S01-B0021 S02-B0021 S03-B0021,S01.SH-LF-02.R502.1 S02.SH-LF-02.R502.1 S03.SH-LF-02.R502.1,HOLD
+Power,J554,1,top,19.5,5.5,48.5,PGND,Front,PGND,P342,in spans,S01-T19 S02-T19 S03-T19,S01.K90011.1 S02.K90011.1 S03.K90011.1,HOLD
+Power,J570,1,bottom,42.0,2.0,26.0,V10_AUX,,,,span,S01-B0001 S02-B0001 S03-B0001,S01.Control.J670.1 S02.Control.J670.1 S03.Control.J670.1,HOLD
+Power,J571,1,bottom,43.75,2.0,24.25,PGND,,,,span,S01-B0002 S02-B0002 S03-B0002,S01.Control.J671.1 S02.Control.J671.1 S03.Control.J671.1,HOLD
+Power,J572,1,bottom,40.25,2.0,27.75,UVLO_D,,,,span,S01-B0003 S02-B0003 S03-B0003,S01.Control.J672.1 S02.Control.J672.1 S03.Control.J672.1,HOLD
+Power,J573,1,bottom,31.5,2.0,36.5,EN_PWM,,,,span,S01-B0004 S02-B0004 S03-B0004,S01.Control.J673.1 S02.Control.J673.1 S03.Control.J673.1,HOLD
+Power,J574,1,bottom,24.5,2.0,43.5,NFAULT_D,,,,span,S01-B0005 S02-B0005 S03-B0005,S01.Control.J674.1 S02.Control.J674.1 S03.Control.J674.1,HOLD
+Power,J575,1,bottom,33.25,2.0,34.75,SYNCIN,,,,span,S01-B0006 S02-B0006 S03-B0006,S01.Control.J675.1 S02.Control.J675.1 S03.Control.J675.1,HOLD
+Power,J576,1,bottom,38.5,2.0,29.5,CMD_A,,,,span,S01-B0007 S02-B0007 S03-B0007,S01.Control.J676.1 S02.Control.J676.1 S03.Control.J676.1,HOLD
+Power,J577,1,bottom,36.75,2.0,31.25,AGND,,,,span,S01-B0008 S02-B0008 S03-B0008,S01.Control.J677.1 S02.Control.J677.1 S03.Control.J677.1,HOLD
+Power,J578,1,bottom,29.75,2.0,38.25,IOUT1,,,,span,S01-B0009 S02-B0009 S03-B0009,S01.Control.J678.1 S02.Control.J678.1 S03.Control.J678.1,HOLD
+Power,J579,1,bottom,28.0,2.0,40.0,CSA1,,,,span,S01-B0010 S02-B0010 S03-B0010,S01.Control.J567.1 S02.Control.J567.1 S03.Control.J567.1,HOLD
+Power,J580,1,bottom,26.25,2.0,41.75,CSB1,,,,span,S01-B0011 S02-B0011 S03-B0011,S01.Control.J566.1 S02.Control.J566.1 S03.Control.J566.1,HOLD
+Power,J581,1,bottom,35.0,2.0,33.0,SYNCOUT,,,,span,S01-B0012 S02-B0012 S03-B0012,S01.Control.J681.1 S02.Control.J681.1 S03.Control.J681.1,HOLD
+Power,J582,1,bottom,22.75,2.0,45.25,FAST_TRIP,,,,span,S01-B0013 S02-B0013 S03-B0013,S01.Control.J682.1 S02.Control.J682.1 S03.Control.J682.1,HOLD
+Power,J7801,1,top,21.3,53.85,46.7,OVP5_A,Tee,OVP5_A,P285,unplaced bus,,,HOLD
+Power,J7802,1,top,23.4,53.85,44.6,PGND,Tee,PGND,P286,unplaced bus,,,HOLD
+Power,J7803,1,top,25.5,53.85,42.5,OVP_A,Tee,OVP_A,P287,unplaced bus,,,HOLD
+Power,J7804,1,top,27.6,53.85,40.4,CLR_A_N,Tee,CLR_A_N,P288,DNP isolation,,,HOLD
+Power,J7811,1,top,50.5,53.85,17.5,OVP5_B,Tee,OVP5_B,P289,unplaced bus,,,HOLD
+Power,J7812,1,top,52.6,53.85,15.4,PGND,Tee,PGND,P290,unplaced bus,,,HOLD
+Power,J7813,1,top,54.7,53.85,13.3,OVP_B,Tee,OVP_B,P291,unplaced bus,,,HOLD
+Power,J7814,1,top,56.8,53.85,11.2,CLR_B_N,Tee,CLR_B_N,P292,DNP isolation,,,HOLD
+Power,J7821,1,top,1.8,22.4,66.2,RET10,Tee,RET10,P293,unplaced bus,,,HOLD
+Power,J7822,1,top,4.85,22.4,63.15,PGND,Tee,PGND,P294,unplaced bus,,,HOLD
+Power,J7823,1,top,11.1,20.5,56.9,HV_LOCAL,Tee,HV_LOCAL,P295,unplaced bus,,,HOLD
+Power,J7824,1,top,11.1,15.85,56.9,DUMP_D,Tee,DUMP_D,P296,unplaced bus,,,HOLD
+Power,J7825,1,top,1.85,50.15,66.15,CAP_P,Tee,CAP_P,P297,unplaced bus,,,HOLD
+Power,J7826,1,top,4.85,50.15,63.15,PGND,Tee,PGND,P298,unplaced bus,,,HOLD
+Power,J7827,1,top,1.85,53.8,66.15,CAP_P,Tee,CAP_P,P299,unplaced bus,,,HOLD
+Power,J7828,1,top,4.85,53.8,63.15,PGND,Tee,PGND,P300,unplaced bus,,,HOLD
+Supervisor,J2101,1,top,57.5,93.1,2.5,BUS_5V,HeadBias,BUS_5V,P066,unplaced bus,,,HOLD
+Supervisor,J2101,2,top,57.5,94.9,2.5,BUS_RET,HeadBias,BUS_RET,P067,unplaced bus,,,HOLD
+Supervisor,J2104,1,top,8.1,109.7,51.9,BUS_S,Collector,BUS_S,P033,pin match,KIT-P033,F5201.2,HOLD
+Supervisor,J2104,2,top,9.9,109.7,50.1,BUS_T,Collector,BUS_T,P034,pin match,KIT-P034,F5202.2,HOLD
+Supervisor,J2105,1,top,2.0,93.2,58.0,BUS_OK,Collector,BUS_OK,P035,unplaced bus,,,HOLD
+Supervisor,J2105,2,top,2.0,95.0,58.0,SUM_OK,Collector,SUM_OK,P036,unplaced bus,,,HOLD
+Supervisor,J2105,3,top,2.0,96.8,58.0,BUS_RET,Collector,BUS_RET,P037,unplaced bus,,,HOLD
+Supervisor,J2120,1,top,18.1,109.7,41.9,SUM_KN,Collector,SUM_KN,P027,in spans,KF2,F90002.2,HOLD
+Supervisor,J2120,2,top,19.9,109.7,40.1,SUM_KP,Collector,SUM_KP,P028,in spans,KF1,F90001.2,HOLD
+Supervisor,J2121,1,top,35.1,109.7,24.9,LOAD_KN,Collector,LOAD_KN,P029,in spans,KF4,F90004.2,HOLD
+Supervisor,J2121,2,top,36.9,109.7,23.1,LOAD_KP,Collector,LOAD_KP,P030,in spans,KF3,F90003.2,HOLD
+Supervisor,J2122,1,top,46.1,109.7,13.9,AUX_KN,Collector,AUX_KN,P031,in spans,KF6,F90006.2,HOLD
+Supervisor,J2122,2,top,47.9,109.7,12.1,AUX_KP,Collector,AUX_KP,P032,in spans,KF5,F90005.2,HOLD
+Supervisor,J2201,1,top,25.5,30.0,34.5,HEAD_3V3,,,,local access,,,HOLD
+Supervisor,J2201,2,top,27.3,30.0,32.7,SWDIO,,,,local access,,,HOLD
+Supervisor,J2201,3,top,29.1,30.0,30.9,HEAD_RET,,,,local access,,,HOLD
+Supervisor,J2201,4,top,30.9,30.0,29.1,SWCLK,,,,local access,,,HOLD
+Supervisor,J2201,5,top,32.7,30.0,27.3,NRST,,,,local access,,,HOLD
+Supervisor,J2201,6,top,34.5,30.0,25.5,HEAD_RET,,,,local access,,,HOLD
+Supervisor,J2204,1,top,2.0,23.1,58.0,HEAD_5V,HeadBias,HEAD_5V,P064,unplaced bus,,,HOLD
+Supervisor,J2204,2,top,2.0,24.9,58.0,HEAD_RET,HeadBias,HEAD_RET,P065,unplaced bus,,,HOLD
+Supervisor,J2205,1,top,58.0,23.2,2.0,HEAD_3V3,HeadBias,HEAD_3V3,P086,in spans,B0014,ClockHead.J3804.1,HOLD
+Supervisor,J2205,2,top,58.0,25.0,2.0,HEAD_RET,HeadBias,HEAD_RET,P087,in spans,B0015,ClockHead.J3804.2,HOLD
+Supervisor,J2205,3,top,58.0,26.8,2.0,CLK_RST,HeadBias,CLK_RST,P088,in spans,B0016,ClockHead.J3804.3,HOLD
+Supervisor,J2208,1,top,22.8,63.0,37.2,HEAD_3V3,Panel,HEAD_3V3,P133,unplaced bus,,,HOLD
+Supervisor,J2208,2,top,24.6,63.0,35.4,HEAD_RET,Panel,HEAD_RET,P134,unplaced bus,,,HOLD
+Supervisor,J2208,3,top,26.4,63.0,33.6,UI_SCL,Panel,UI_SCL,P135,pin match,KIT-P135,DS90001.3,HOLD
+Supervisor,J2208,4,top,28.2,63.0,31.8,UI_SDA,Panel,UI_SDA,P136,pin match,KIT-P136,DS90001.4,HOLD
+Supervisor,J2208,5,top,30.0,63.0,30.0,LED_A_PAD,Panel,LED_A_PAD,P137,pin match,KIT-P137,D90005.1,HOLD
+Supervisor,J2208,6,top,31.8,63.0,28.2,LED_B_PAD,Panel,LED_B_PAD,P138,pin match,KIT-P138,D90006.1,HOLD
+Supervisor,J2208,7,top,33.6,63.0,26.4,LED_C_PAD,Panel,LED_C_PAD,P139,pin match,KIT-P139,D90007.1,HOLD
+Supervisor,J2208,8,top,35.4,63.0,24.6,KEY_SEL,Panel,KEY_SEL,P140,pin match,KIT-P140,S90005.1,HOLD
+Supervisor,J2208,9,top,37.2,63.0,22.8,KEY_NEXT,Panel,KEY_NEXT,P141,pin match,KIT-P141,S90006.1,HOLD
+Supervisor,J2209,1,top,27.3,2.3,32.7,CAN_HEAD,HeadBias,CAN_HEAD,P068,unplaced bus,,,HOLD
+Supervisor,J2209,2,top,29.1,2.3,30.9,CANH,HeadBias,CANH,P069,in spans,HC26,Head.J106.S1,HOLD
+Supervisor,J2209,3,top,30.9,2.3,29.1,CANL,HeadBias,CANL,P070,in spans,HC27,Head.J106.S2,HOLD
+Supervisor,J2209,4,top,32.7,2.3,27.3,AUX_R,HeadBias,AUX_R,P071,unplaced bus,,,HOLD
+Supervisor,J2401,1,top,36.8,75.3,23.2,LIMIT_CMD,Panel,LIMIT_CMD,P181,pin match,KIT-P181,U90068.23,HOLD
+Supervisor,J2401,2,top,38.6,75.3,21.4,LIMIT_ECHO,Panel,LIMIT_ECHO,P182,pin match,KIT-P182,U90068.24,HOLD
+Supervisor,J2401,3,top,40.4,75.3,19.6,INV_PROOF,Panel,INV_PROOF,P183,unplaced bus,,,HOLD
+Supervisor,J2401,4,top,42.2,75.3,17.8,HEAD_RET,Panel,HEAD_RET,P184,unplaced bus,,,HOLD
+Supervisor,J2601,1,top,22.8,70.0,37.2,HEAD_3V3,Panel,HEAD_3V3,P142,unplaced bus,,,HOLD
+Supervisor,J2601,2,top,24.6,70.0,35.4,RESET_REQ,Panel,RESET_REQ,P143,unplaced bus,,,HOLD
+Supervisor,J2601,3,top,26.4,70.0,33.6,HEAD_3V3,Panel,HEAD_3V3,P144,unplaced bus,,,HOLD
+Supervisor,J2601,4,top,28.2,70.0,31.8,START_REQ,Panel,START_REQ,P145,unplaced bus,,,HOLD
+Supervisor,J2601,5,top,30.0,70.0,30.0,HEAD_RET,Panel,HEAD_RET,P146,unplaced bus,,,HOLD
+Supervisor,J2601,6,top,31.8,70.0,28.2,HOT_OK,Panel,HOT_OK,P147,pin match,KIT-P147,S90007.2,HOLD
+Supervisor,J2601,7,top,33.6,70.0,26.4,LOCK_OK,Panel,LOCK_OK,P148,unplaced bus,,,HOLD
+Supervisor,J2601,8,top,35.4,70.0,24.6,KEY_OK,Panel,KEY_OK,P149,unplaced bus,,,HOLD
+Supervisor,J2601,9,top,37.2,70.0,22.8,SEAT_OK,Panel,SEAT_OK,P150,unplaced bus,,,HOLD
+Supervisor,J2607,1,top,9.3,2.3,50.7,RUN5_A,HeadBias,RUN5_A,P072,unplaced bus,,,HOLD
+Supervisor,J2607,2,top,11.1,2.3,48.9,RUN_A_N,HeadBias,RUN_A_N,P073,in spans,HC29,Head.J106.S4,HOLD
+Supervisor,J2607,3,top,12.9,2.3,47.1,RUN_A_P,HeadBias,RUN_A_P,P074,in spans,HC28,Head.J106.S3,HOLD
+Supervisor,J2607,4,top,14.7,2.3,45.3,RUN_R_A,HeadBias,RUN_R_A,P075,unplaced bus,,,HOLD
+Supervisor,J2608,1,top,45.3,2.3,14.7,RUN5_B,HeadBias,RUN5_B,P076,unplaced bus,,,HOLD
+Supervisor,J2608,2,top,47.1,2.3,12.9,RUN_B_N,HeadBias,RUN_B_N,P077,in spans,HC31,Head.J106.S6,HOLD
+Supervisor,J2608,3,top,48.9,2.3,11.1,RUN_B_P,HeadBias,RUN_B_P,P078,in spans,HC30,Head.J106.S5,HOLD
+Supervisor,J2608,4,top,50.7,2.3,9.3,RUN_R_B,HeadBias,RUN_R_B,P079,unplaced bus,,,HOLD
+Supervisor,J3101,1,top,2.0,32.7,58.0,TEST_A,Panel,TEST_A,P151,pin match,KIT-P151,S2601.1,HOLD
+Supervisor,J3101,2,top,2.0,34.5,58.0,STOP_A,Panel,STOP_A,P152,unplaced bus,,,HOLD
+Supervisor,J3101,3,top,2.0,36.3,58.0,HEAD_RET,Panel,HEAD_RET,P153,unplaced bus,,,HOLD
+Supervisor,J3101,4,top,2.0,38.1,58.0,FIELD_A,Panel,FIELD_A,P154,pin match,KIT-P154,U90046.8,HOLD
+Supervisor,J3101,5,top,2.0,39.9,58.0,EDM_A,Panel,EDM_A,P155,unplaced bus,,,HOLD
+Supervisor,J3101,6,top,2.0,41.7,58.0,DOCK_OK,Panel,DOCK_OK,P156,unplaced bus,,,HOLD
+Supervisor,J3101,7,top,2.0,43.5,58.0,HEAD_3V3,Panel,HEAD_3V3,P157,unplaced bus,,,HOLD
+Supervisor,J3101,8,top,2.0,45.3,58.0,BANK_OK,Panel,BANK_OK,P158,unplaced bus,,,HOLD
+Supervisor,J3102,1,top,58.0,32.7,2.0,TEST_B,Panel,TEST_B,P159,pin match,KIT-P159,S2601.3,HOLD
+Supervisor,J3102,2,top,58.0,34.5,2.0,STOP_B,Panel,STOP_B,P160,unplaced bus,,,HOLD
+Supervisor,J3102,3,top,58.0,36.3,2.0,HEAD_RET,Panel,HEAD_RET,P161,unplaced bus,,,HOLD
+Supervisor,J3102,4,top,58.0,38.1,2.0,FIELD_B,Panel,FIELD_B,P162,pin match,KIT-P162,U90064.8,HOLD
+Supervisor,J3102,5,top,58.0,39.9,2.0,EDM_B,Panel,EDM_B,P163,unplaced bus,,,HOLD
+Supervisor,J3102,6,top,58.0,41.7,2.0,HEALTH_OK,Panel,HEALTH_OK,P164,unplaced bus,,,HOLD
+Supervisor,J3102,7,top,58.0,43.5,2.0,HEAD_3V3,Panel,HEAD_3V3,P165,unplaced bus,,,HOLD
+Supervisor,J3102,8,top,58.0,45.3,2.0,PROFILE_OK,Panel,PROFILE_OK,P166,unplaced bus,,,HOLD
+Supervisor,J3111,1,top,2.0,53.6,58.0,HEAD_RET,Panel,HEAD_RET,P167,unplaced bus,,,HOLD
+Supervisor,J3111,2,top,2.0,55.4,58.0,CUT_A,Panel,CUT_A,P168,unplaced bus,,,HOLD
+Supervisor,J3111,3,top,2.0,57.2,58.0,PERMIT_A,Panel,PERMIT_A,P169,unplaced bus,,,HOLD
+Supervisor,J3111,4,top,2.0,59.0,58.0,RUN_FB_A,Panel,RUN_FB_A,P170,pin match,KIT-P170,U90028.7,HOLD
+Supervisor,J3111,5,top,2.0,60.8,58.0,DUMP_OFF,Panel,DUMP_OFF,P171,pin match,KIT-P171,U90066.2,HOLD
+Supervisor,J3111,6,top,2.0,62.6,58.0,FEED_EN,Panel,FEED_EN,P172,pin match,KIT-P172,U2502.10,HOLD
+Supervisor,J3111,7,top,2.0,64.4,58.0,FEED_OK,Panel,FEED_OK,P173,unplaced bus,,,HOLD
+Supervisor,J3112,1,top,58.0,53.6,2.0,HEAD_RET,Panel,HEAD_RET,P174,unplaced bus,,,HOLD
+Supervisor,J3112,2,top,58.0,55.4,2.0,CUT_B,Panel,CUT_B,P175,unplaced bus,,,HOLD
+Supervisor,J3112,3,top,58.0,57.2,2.0,PERMIT_B,Panel,PERMIT_B,P176,unplaced bus,,,HOLD
+Supervisor,J3112,4,top,58.0,59.0,2.0,RUN_FB_B,Panel,RUN_FB_B,P177,pin match,KIT-P177,U90028.8,HOLD
+Supervisor,J3112,5,top,58.0,60.8,2.0,INV_PRE,Panel,INV_PRE,P178,pin match,KIT-P178,U90065.14,HOLD
+Supervisor,J3112,6,top,58.0,62.6,2.0,INV_MAIN,Panel,INV_MAIN,P179,pin match,KIT-P179,U90065.15,HOLD
+Supervisor,J3112,7,top,58.0,64.4,2.0,INV_OK,Panel,INV_OK,P180,pin match,KIT-P180,U90065.17,HOLD
+Tail,J1301,1,top,51.5,31.5,4.5,CANH,,,,span,B0228,Tail.J107.S1,HOLD
+Tail,J1301,2,top,51.5,27.5,4.5,CANL,,,,span,B0230,Tail.J107.S2,HOLD
+Tail,J1302,1,top,51.5,20.5,4.5,HEALTH_F_B,,,,span,B0236,Tail.J107.S7,HOLD
+Tail,J1302,2,top,51.5,16.5,4.5,HEALTH_R,,,,span,B0238,Tail.J107.S8,HOLD
+Tail,J1303,1,top,51.5,9.5,4.5,DOCK_F_B,,,,span,B0240,Tail.J107.S9,HOLD
+Tail,J1303,2,top,51.5,5.5,4.5,DOCK_R,,,,span,B0242,Tail.J107.S10,HOLD
+Tail,J1806,1,top,6.5,33.5,49.5,CLK_A,,,,span,B0244,S03.Control.J1802.2,HOLD
+Tail,J1806,2,top,6.5,29.5,49.5,CLK_B,,,,span,B0245,S03.Control.J1802.3,HOLD
+Tail,TP1301,1,top,43.5,30.77,12.5,CANH,,,,local access,,,HOLD
+Tail,TP1301,2,top,43.5,28.23,12.5,CANL,,,,local access,,,HOLD

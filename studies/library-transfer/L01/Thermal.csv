@@ -1,0 +1,6 @@
+board,ref,pin,net,face,windows,copper_mm2,exposed_mm2,paste_mm2,paste_pct_exposed,outside_mm2,max_outside_mm2,trial_dx,trial_dy,release
+Power,Q7801,5,/DUMP_D,F,16,22.492515,22.492515,12.405031,55.152,0.0,0.239197,0.05,0.05,HOLD
+Power,U501,49,/PGND,B,1,42.25,21.16,21.16,100.0,0.0,0.4575,0.05,0.05,HOLD
+Control,Q561,5,BOOST_IN,F,14,40.568,40.568,27.099283,66.8,0.0,0.0,0.05,0.05,HOLD
+Control,Q562,5,LV_FAST,F,14,40.568,40.568,27.099283,66.8,0.0,0.0,0.05,0.05,HOLD
+Control,U1802,33,PGND,B,9,11.9025,11.9025,7.327497,61.563,0.0,0.0,0.05,0.05,HOLD

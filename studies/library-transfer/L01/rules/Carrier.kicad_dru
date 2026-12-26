@@ -1,0 +1,10 @@
+(version 1)
+# L01 Carrier / HOLD. Use only with matching project settings.
+(rule "L01 Carrier track_width" (constraint track_width (min 0.2mm)))
+(rule "L01 Carrier clearance" (constraint clearance (min 0.2mm)))
+(rule "L01 Carrier hole_size" (constraint hole_size (min 0.3mm)))
+(rule "L01 Carrier hole_clearance" (constraint hole_clearance (min 0.25mm)))
+(rule "L01 Carrier hole_to_hole" (constraint hole_to_hole (min 0.25mm)))
+(rule "L01 Carrier annular_width" (constraint annular_width (min 0.1mm)))
+(rule "L01 Carrier via_diameter" (constraint via_diameter (min 0.5mm)))
+(rule "L01 Carrier edge_clearance" (constraint edge_clearance (min 0.5mm)))

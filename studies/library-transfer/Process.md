@@ -1,0 +1,46 @@
+# L01 · Manufacturing review and counterexamples
+
+**Engineering HOLD.** Independent analysis of saved design records. No independent human reviewer or fabricator has accepted these processes. All dimensions below use mm unless noted. The variation cases are hypotheses for supplier review. They confer no manufacturing capability, current or insulation rating.
+
+## J7822 can wick solder through a nominally tented via
+
+![Power J7822 mask opening, nearby drills and proposed stitch](L01/J7822.svg)
+
+[Front mask D24](../../manufacturing/pcba/HOLD/Power/cam/Power-F_Mask.gbr) places a 2 × 1, R0.25 opening at (4.85,22.40). [T2 drill](../../manufacturing/pcba/HOLD/Power/cam/Power-PTH.drl) is Ø0.40 at (5.55,23.05). Positive v is down. The hole center falls within the straight section of the lower edge at v22.90. Thus 23.05 − 0.20 − 22.90 = **−0.050**. PGND copper is intentionally continuous, so net checks alone cannot diagnose the hazard. This is a hand land with no paste. The prior [wicking table](../board-rules/Wicking.csv) lists the 20 rear thermal holes. [L01](L01/Wick.csv) finds **one additional overlap per source** by checking drilled radii against the opening geometry, including rounded corners. Require a new location or qualified fill and planar cap, solder spread, joint pull, underside deposit, insulation and contamination evidence. Keep the P294 return termination unresolved.
+
+[Controlled scratch trial](trial.py) preserves the Ø0.80 via land and through span at (5.85,23.75). It retains the surface return by adding 0.45-wide F.Cu segments through (4.85,22.40), (4.85,22.45), (5.85,23.45), (5.85,23.75). After fill, reopening and all-track DRC, parity and unconnected checks return zero. [Drill-to-mask gap](L01/Stitch.csv) is 0.678051, nearest alternate-side gap 1.860. A 0.125 approach allowance, comprising 0.05 larger mask opening per side and 0.075 relative center displacement, leaves 0.553051 front. The copper-land edge retains 0.353051 under the same approach. These numbers exclude drill growth. No changed PCB or plot leaves scratch.
+
+**The workaround changes current sharing.** [Affected filled regions](L01/Plane.csv) include the F.Cu HV_LOCAL patch (+0.014483 mm²) and In2.Cu HV_LOCAL (−0.033962 mm²). At 0.08 grid, 25 µm wall and 100 °C, replaying the [R1 feeder solver](../../consolidation/source-integration/feeder.py) gives the following [comparison](L01/Compare.csv).
+
+| Local section | R1 | Moved |
+|---|---:|---:|
+| HV_LOCAL mΩ | 1.233901 | 1.346557 |
+| CAP_P mΩ | 1.113950 | 1.113950 |
+| PGND mΩ | 1.110269 | 1.069961 |
+| Copper total mΩ | 3.458120 | 3.530468 |
+| Selected via A at 27 A sensitivity | 4.20478 | 5.72839 |
+| Highest single via A at that point | 9.50749 | 9.13066 |
+
+The 2.09% increase in local resistance and higher return share require renewed pickup, gate bounce, commutation, EMC, hot-barrel, joint and fault evaluation. The ideal contact model omits lead attachment and early bus spreading. [Barrel sensitivities](L01/Barrel.csv) use cylindrical area πt(d+t) for finished bore d and plating t, length 1.24, resistivity 1.724×10⁻⁸ Ω m at 20 °C with 0.00393/K coefficient. One missing via in each supply trio raises a modeled survivor to 14.007 A and 216 mW at the fault sensitivity. No DC or pulse qualification.
+
+## Refill changes Supervisor R0 even with the original libraries
+
+[layout.py](../../consolidation/controller/layout.py) fills before restoring the final project settings. The recorded local zone clearance is 0.160 and final project clearance 0.125. Opening the original project in a disposable tree and refilling with KiCad 9.0.2 increases **all ten** supply and return polygons. [Differences](L01/Supervisor.csv) reach +51.88007 mm² HEAD_3V3 and +48.08597 mm² HEAD_RET. The filled geometry is sensitive to the rules active at fill time. An otherwise clean netlist does not protect this copper.
+
+| [Copper command comparison](L01/Copper.csv) to PCBA-01 | Result |
+|---|---|
+| Saved Supervisor R0, directly replotted | All six layers match |
+| Same project after plain refill | In1.Cu and In4.Cu change, four others match |
+| Same project plus [L01 rules](L01/rules/Supervisor.kicad_dru) after refill | All six match |
+
+The test discards only the creation date commands and generated time comments. The retained [In1](../../manufacturing/pcba/HOLD/Supervisor/cam/Supervisor-In1_Cu.gbr) and [In4](../../manufacturing/pcba/HOLD/Supervisor/cam/Supervisor-In4_Cu.gbr) represent saved copper. The proposed zone-only 0.200 clearance reproduces them without imposing that minimum on 0.125 signal tracks. This is a candidate correction. The controller owner must reconcile the generator, project, keeper geometry and rule review before rebasing. Avoid general clearance overrides that weaken larger local zones. [All six transfers](L01/Refill.csv) compare zone areas on temporary refill. Area agreement alone cannot establish identical contours.
+
+## Process envelope awaiting review
+
+* **Stack and etch.** Preserve the [stack list](../../manufacturing/pcba/Stack.csv), layer order and [measured track populations](L01/Foil.csv). Power has four 70 µm layers. Control has four 70 µm and two inner 35 µm. Respect 0.20 line and space on both. A 25 µm loss per edge reduces a minimum 70 µm route to 0.0105 mm². Supervisor's 0.125 on 18 µm falls to 0.00135 mm². This is a section screen, separate from retained spacing, thermal spreading or neck-down. Confirm pressed thickness, copper finish and registration. ClockHead is 1.62 including nominal mask. Carrier’s 70 µm sides and Tail’s default 35 µm need actual construction drawings. Carrier’s native width and clearance minima are zero. Its supplemental rule requires 0.20. Never assign that rule to a filled project.
+* **Drill and annuli.** [1,737 hits](L01/Drill.csv) include 195 L1–3 and 157 L4–6 blind Control vias, 0.635 copper depth and 2.117 aspect. Preserve the [separate laminate proposal](../board-rules/README.md) pending plating, fill, cap, bond, press registration and cycling coupons. No through substitution. A 75 µm radial offset and 50 µm diametral growth leave 0.05 ring on a 0.60/0.30 via. A further 25 µm radial etch loss leaves 0.025. The same case consumes **all** nominal ring on Supervisor’s 745 Ø0.45/0.20 vias at 8:1 aspect. Require retained inner and outer annulus evidence or redesign. Nominal hole web uses the closest actual drill pair with overlapping layer spans.
+* **Mask and stencil.** [Opening gaps](L01/Mask.csv) use rounded rectangles, circles, oblongs and the two rectilinear drain polygons. Different pad numbers are compared even on the same net. The 0.15 gap at Supervisor U2104 reduces to 0.05 after 50 µm expansion on each opening. Misregistration against copper needs separate coupons. Minimum rectangular or rounded aperture area divided by perimeter × 125 µm trial foil is 0.8042 at Control U1802.1. [Thermal unions](L01/Thermal.csv) use native tessellated geometry. U501.49 prints the entire 4.60 square opening over 6.50 square copper. A ±0.05 shift on both axes can put 0.4575 mm² outside the opening. Redesign the single window. Keep 16 U501 and four U1802 vias filled, planarized and copper-capped as a process request. Review U1802's nine tiles, Q7801’s twelve tiles plus toes, Q561/2 custom drains, wetting, SPI, X-ray voids and second-pass retention independently.
+* **Returns and access.** [Opposite pin rows](L01/Barrier.csv) range from 7.25 to 8.85 at the logic isolators. Carrier’s module rows span 47.975, but the central board exclusion is only 12. The [Control CAN projection](../board-rules/Isolation.csv) reaches 3.80. Check every copper layer, cable exit, actual wall and surface path, material group, pollution, surge and applicable insulation standard. Preserve separate RUN_A/B returns, CAN AUX_R, BUS_RET, HEAD_RET, CLK_R_ISO, PGND and isolated measurement references. [Access](L01/Access.csv) tests a 1 mm radius disk centered on every integral contact against other same-face exposed pads. Minimum excess 0.25. Bodies, jackets, supports, joint height, tools and assembled access remain open. Recheck J7403/4 before enclosure closure and meter/J2201 guarded access.
+* **Formed devices.** [C502 proposal](../apl90-mount/AP90.svg) enters from the rear, square positive CAP_P at (4,45.5), round PGND at (4,35.5). The ±1 pitch catalog extremes miss by 0.30 per pin. Retain only the hypothetical 9.92–10.08 unforced sort, ≤1.05 lead including burr, Ø1.40 ±0.05 finished holes and ≥25 µm wall request. Verify shoulder, springback, trim, seal protection and the 35% strain warning with KEMET. Two insulating collars and selected bonded seats must unload both pins. [Extreme gaps](../apl90-mount/Stack.csv) are 2.20 to board, 2.15 at the vent and 1.95 to L501. Require vent and vibration evidence, intact insulation, separated S26 tabs and no through fastener. Reject the single 1 W R501 against 2 W required. R580 strip fracture leaves CAP_P isolated and charged, requiring independent proof on both islands.
+
+No process in this record supersedes the [PCBA inspection holds](../../manufacturing/pcba/Process.md). Require the owners in [Review.csv](Review.csv) to review one revised design and sign externally before any change in status.

@@ -1,0 +1,10 @@
+board,ref,row1_return,net1,row2_return,net2,near1,near2,mask_gap_mm,after_50um_each,release
+Control,U707,4,PGND,5,AUX_R,1,8,8.85,8.75,HOLD
+Control,U1801,2,PGND,9,CLK_R_ISO,1,16,7.25,7.15,HOLD
+Supervisor,U2101,2,HEAD_RET,9,BUS_RET,1,16,7.25,7.15,HOLD
+Supervisor,U2102,4,BUS_RET,5,HEAD_RET,1,8,8.85,8.75,HOLD
+Supervisor,U2201,2,HEAD_RET,9,AUX_R,1,16,7.25,7.15,HOLD
+Supervisor,U2607,2,HEAD_RET,9,RUN_R_A,1,16,7.25,7.15,HOLD
+Supervisor,U2608,2,HEAD_RET,9,RUN_R_B,1,16,7.25,7.15,HOLD
+ClockHead,U3801,2,HEAD_RET,9,CLK_R_ISO,1,16,7.25,7.15,HOLD
+Carrier,U2501,3,BUS_RET,4,AUX_R,1,8,47.975,47.875,HOLD
