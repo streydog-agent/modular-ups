@@ -11,6 +11,57 @@ The [Carrier](../Carrier/Carrier.kicad_pro) is the sole routed board in this 21-
 | Clamp sensing | [JawP](JawP/JawP.kicad_pro) · [JawN](JawN/JawN.kicad_pro) |
 | Expansion only | [Pod](Pod/Pod.kicad_pro) |
 
+## Station fuses
+
+Open [Disconnect](Disconnect/Disconnect.kicad_pro) in KiCad 9 and enter [Fuses](Disconnect/Fuses.kicad_sch), sheet 2. The [A4 plot](../drawings/Fuse-Schematic.pdf) follows one station from K501.2 through J104.1 to Q90009.2. Each dashed outline is a panel holder. Its contacts share the numbered ends of the removable link. Only the link conducts between them. FC501 and FC1101 are separate mechanical BOM symbols with no extra pins.
+
+| Front view | Link | Solder holder | Slotted cap | Axis X / Z, mm |
+|---|---|---|---|---|
+| Left, source | F501 | FH501 | FC501 | 32.5 / 28.5 |
+| Right, tee | F1101 | FH1101 | FC1101 | 61 / 28.5 |
+
+Both shoulders seat at Y = 8.5 mm in the [station model](../../mechanical/Source.FCStd). Each position requires one of each item below. A holder alone omits the carrier and fuse.
+
+| Part | Selected component | USD each |
+|---|---|---:|
+| Link | [Littelfuse 0314010.MXP](https://www.farnell.com/datasheets/4601088.pdf), 3AB fast ceramic, 10 A, 125 VDC | 1.42 |
+| Body | [SCHURTER FEC 0031.1631](https://www.farnell.com/datasheets/3975272.pdf), rear solder tabs | 5.06 |
+| Cap | [SCHURTER 0031.1613](https://www.farnell.com/datasheets/3975271.pdf), slotted, 6.3 × 32 mm | 4.72 |
+
+The [price and protection study](../../verification/fuses/README.md) supports **$22.40 per station** and **$67.20 for three stations**. The inherited 14-station column scales the same rounded unit prices to $313.60 for comparison only. These subtotals exclude the cover, seals, leads, installation and spares. [Envelopes](Envelopes.csv) reserves 56.5 × 22 × 22 mm per installed holder. The nested cap and cartridge dimensions add no second space claim in [PartitionFit](PartitionFit.csv).
+
+### Contact assignments
+
+| [Run](Breakout.csv) | From | Net | To | Rear tab in installed orientation |
+|---|---|---|---|---|
+| T14 | K501.2 | OUT_F | FH501.1 | Upper, deep contact |
+| T15 | FH501.2 | BUS_TAP | J104.1 | Lower, cap contact |
+| T16 | J104.1 | BUS_TAP | FH1101.1 | Lower, cap contact |
+| T17 | FH1101.2 | TEE_F | Q90009.2 | Upper, deep contact |
+
+The tab numbers are project assignments. Verify deep and cap continuity independently against supplier samples before accepting the keyed orientation. Keep the R321 and U90139–U90141 sense points and D90009 clamp on the nets shown in [Signals](Signals.csv). J104.2 stays on TEE_N, separated from PGND by K90011. Moving J101 higher preserves PORT_P and PORT_N. The S07 lamp strip remains a mechanical allowance with no new electrical assignments.
+
+The [modeled runs](../../mechanical/reports/FuseRuns.csv) use 16 AWG stranded copper in a 3 mm jacket with individual 4 mm outer sleeves on T14 and T17. Their nominal 51.85 and 8.00 mm centerlines exclude joint and dressing allowances. The source can feed a fault on T14 and the bank can feed a fault on T17 upstream of the nearest link. Keep those leads separate, short, booted and anchored.
+
+Verify the solder joints, insulation, vibration life, bend radius, fault energy and fast interruption in both directions. K501, J104 and the tee terminations remain provisional. Require independent cutoff below fuse pickup and demonstrate that prospective bank discharge stays within the interrupt rating before any powered trial.
+
+### Cold service only
+
+The hinged cover has a captive screw and two face seals. There is no cover interlock. OFF, an open K501 or a blown link cannot prove isolation. A future service procedure must isolate and secure all battery, auxiliary and bus feeds, discharge stored energy and independently prove both sides of each link dead, including isolated returns. A failed R580 can leave C502 charged. Keep all existing inhibit, discharge and pole checks.
+
+**Protected test access remains open.** U90140 and U90141 monitor BUS_TAP and TEE_P but neither directly monitors OUT_F or TEE_F. U90139.4 sees OUT_F only. With a link open or the tee switch off, ZERO_A and ZERO_B cannot establish that both rear feeds are dead. Resolve independent, current-limited verification at each contact and its applicable return before service release. Keep unfused probes out of the bay.
+
+After verified isolation, a technician could release the captive screw and the selected cap with a flat-blade screwdriver, then withdraw the carrier and link through the front. The boards and cooling stay in place. Investigate the fault, use only the specified link, restore the cap and seals, then verify containment before any separate restart decision. Never open under load, bypass a fuse or infer an enclosure rating from the holder. The engineering hold remains in force.
+
+### Replay
+
+The [project checks](../check_projects.py) export a fresh KiCad BOM and XML netlist to a temporary directory. They compare the six items, contact assignments, sense points and harness connections with the interface registers and the [station inventory](../../mechanical/reports/Source.csv). To regenerate just the A4 plot from this directory, run
+
+~~~sh
+kicad-cli sch export pdf --pages 2 --no-background-color --exclude-pdf-property-popups \
+    --exclude-pdf-hierarchical-links -o ../drawings/Fuse-Schematic.pdf Disconnect/Disconnect.kicad_sch
+~~~
+
 ## Trace a connection
 
 1. Find a board land in [Terminals](Terminals.csv). J3804.1 is the explicit CLK3_H to HEAD_3V3 alias. Use the board, station instance and refdes together.

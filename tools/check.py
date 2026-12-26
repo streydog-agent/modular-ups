@@ -43,7 +43,9 @@ def projects(files):
     # Derive the allowed projects from the same registers as the engineering checks.
     boards = register(ELECTRONICS/'Native.csv', 'board') | register(INTERFACES/'BoardChecks.csv', 'Board')
     sheets = register(INTERFACES/'Assemblies.csv', 'ID') - boards
-    required = set()
+    # Disconnect owns a second, hierarchical sheet. Keep the rest of the
+    # project inventory exact, including the one-project-per-board rule.
+    required = {INTERFACES/'Disconnect'/'Fuses.kicad_sch'}
     for name in boards | sheets:
         base = (ELECTRONICS if name in boards else INTERFACES) / name
         required.update([base/f'{name}.kicad_pro', base/f'{name}.kicad_sch', base/'sym-lib-table'])
@@ -71,7 +73,7 @@ def projects(files):
             if digest in seen:
                 raise SystemExit(f'{path} duplicates {seen[digest]}. Use Git for design history.')
             seen[digest] = path
-    print(f'Checked {len(boards)} routed board projects, {len(sheets)} interface sheets and three assemblies.')
+    print(f'Checked {len(boards)} routed board projects, {len(sheets)} interface projects and three assemblies.')
 
 
 def assets(files):

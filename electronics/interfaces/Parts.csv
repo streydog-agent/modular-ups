@@ -1094,8 +1094,12 @@ R90193,Disconnect,RC0603FR-0710KL,10k / 0603 signal unless explicit rating. Chec
 R90194,Disconnect,RC0603FR-071ML,1M / 0603 signal unless explicit rating. Check installed error.,3,14,0,1,0.02,,HOLD,BUY
 D90008,Disconnect,OPEN,Bidirectional TVS / Size to parasitic L and peak current including fault clamp. Need <100 V worst case.,3,14,0,1,,,HOLD,RFQ
 K501,Disconnect,RFQ-K501,"Branch NO / Physical opening evidence, no software substitute",3,14,0,1,,,HOLD,RFQ
-F501,Disconnect,OPEN,"DC fuse / Source end / selectivity, breaking capacity, pulse test and holder unresolved",3,14,0,1,,,HOLD,RFQ
-F1101,Disconnect,OPEN,"DC fuse / Tee end / selectivity, breaking capacity, pulse test and holder unresolved",3,14,0,1,,,HOLD,RFQ
+F501,Disconnect,0314010.MXP,"0314010.MXP   10 A / SOURCE / 3AB fast ceramic 125 VDC in FH501. Verify DC fault duty, derating and coordination.",3,14,0,1,1.42,https://www.farnell.com/datasheets/4601088.pdf,HOLD,BUY
+FH501,Disconnect,0031.1631,FEC 0031.1631 / SOURCE / FEC solder holder. Use FC501 with F501.,3,14,0,1,5.06,https://www.farnell.com/datasheets/3975272.pdf,HOLD,BUY
+FC501,Disconnect,0031.1613,0031.1613 / SOURCE / slotted 6.3 x 32 mm cap for FH501.,3,14,0,1,4.72,https://www.farnell.com/datasheets/3975271.pdf,HOLD,BUY
+F1101,Disconnect,0314010.MXP,"0314010.MXP   10 A / TEE / 3AB fast ceramic 125 VDC in FH1101. Verify DC fault duty, derating and coordination.",3,14,0,1,1.42,https://www.farnell.com/datasheets/4601088.pdf,HOLD,BUY
+FH1101,Disconnect,0031.1631,FEC 0031.1631 / TEE / FEC solder holder. Use FC1101 with F1101.,3,14,0,1,5.06,https://www.farnell.com/datasheets/3975272.pdf,HOLD,BUY
+FC1101,Disconnect,0031.1613,0031.1613 / TEE / slotted 6.3 x 32 mm cap for FH1101.,3,14,0,1,4.72,https://www.farnell.com/datasheets/3975271.pdf,HOLD,BUY
 U90135,Disconnect,SCW03A-12,"ISO 12V / 9–18 V primary, check minimum load, creepage and transients",3,14,0,1,12,https://www.meanwell.com/Upload/PDF/SCW03/SCW03-SPEC.PDF,HOLD,BUY
 C90185,Disconnect,GRM21BR71E105KA99L,1u / Effective capacitance and HF loop at installation required,3,14,0,1,0.12,,HOLD,BUY
 C90186,Disconnect,GRM21BR71E105KA99L,1u / Effective capacitance and HF loop at installation required,3,14,0,1,0.12,,HOLD,BUY

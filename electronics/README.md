@@ -15,7 +15,11 @@ Open the project in KiCad 9 with the stock symbol, footprint and 3D libraries. K
 | Controller | [Carrier](Carrier/Carrier.kicad_pro) | 1 | Auxiliary supply with its enable held open |
 | End cap | [Tail](Tail/Tail.kicad_pro) | 1 | Separate CAN and clock terminations and two loop codes |
 
-The [interface register](interfaces/README.md) links 20 functional schematics and accounts for the routed Carrier. A schematic defines logical connections only. The six routed boards make ten installed PCB instances. Additional electronics, access, isolation and wiring remain unresolved.
+The [interface register](interfaces/README.md) links 20 schematic projects and accounts for the routed Carrier. The six routed boards make ten installed PCB instances. Additional electronics, access, isolation and wiring remain unresolved.
+
+### Station fuses
+
+Open [Disconnect](interfaces/Disconnect/Disconnect.kicad_pro) and select **Fuses** in the hierarchy. The [A4 drawing](drawings/Fuse-Schematic.pdf) shows F501 at the source end and F1101 at the tee end of J104. Each panel holder takes a slotted cap and a 10 A ceramic link. All six items per station belong to the [interface BOM](interfaces/Parts.csv) and stay off the routed PCBs. See the [terminal map and service limits](interfaces/README.md#station-fuses) before reviewing the front panel. **Cold service only.** The cover has no interlock and the bus can backfeed a stopped station.
 
 ### Controller and tail
 
@@ -26,7 +30,7 @@ The [interface register](interfaces/README.md) links 20 functional schematics an
 
 ### Offline checks
 
-Run from this directory with assertions enabled and the matching KiCad CLI and Python bindings. The source verifier uses disposable copies of Power and Control. The second command checks the four other boards, the interface sheets and the terminal map against all six boards.
+Run from this directory with assertions enabled and the matching KiCad CLI and Python bindings. The source verifier uses disposable copies of Power and Control. The second command checks the four other boards, the interface sheets, the terminal map against all six boards and the installed fuse assignments against the mechanical reports.
 
 ~~~sh
 /usr/bin/python3 -B verify.py

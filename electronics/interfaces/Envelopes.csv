@@ -1094,8 +1094,12 @@ R90193,Disconnect,BUY,RC0603FR-0710KL,resistor,estimate,2,1,1,0.002,3,14,1,10k /
 R90194,Disconnect,BUY,RC0603FR-071ML,resistor,estimate,2,1,1,0.002,3,14,1,1M / 0603 signal unless explicit rating. Check installed error.,HOLD
 D90008,Disconnect,RFQ,OPEN,power diode,estimate,11,5,21,1.155,3,14,1,Bidirectional TVS / Size to parasitic L and peak current including fault clamp. Need <100 V worst case.,HOLD
 K501,Disconnect,RFQ,RFQ-K501,DC contactor incl witness,estimate,35,28,30,29.4,3,14,1,"Branch NO / Physical opening evidence, no software substitute",HOLD
-F501,Disconnect,RFQ,OPEN,protected takeoff and holder,estimate,32,10,12,3.84,3,14,1,"DC fuse / Source end / selectivity, breaking capacity, pulse test and holder unresolved",HOLD
-F1101,Disconnect,RFQ,OPEN,protected takeoff and holder,estimate,32,10,12,3.84,3,14,1,"DC fuse / Tee end / selectivity, breaking capacity, pulse test and holder unresolved",HOLD
+F501,Disconnect,BUY,0314010.MXP,3AB cartridge limit,inside FH501,32.87,6.65,6.65,1.4536,3,14,1,"0314010.MXP   10 A / SOURCE / 3AB fast ceramic 125 VDC in FH501. Verify DC fault duty, derating and coordination.",HOLD
+FH501,Disconnect,BUY,0031.1631,installed holder incl cap and link,reserved,56.5,22,22,27.346,3,14,1,FEC 0031.1631 / SOURCE / FEC solder holder. Use FC501 with F501.,HOLD
+FC501,Disconnect,BUY,0031.1613,slotted cap,inside FH501,34.5,11.85,11.85,4.8446,3,14,1,0031.1613 / SOURCE / slotted 6.3 x 32 mm cap for FH501.,HOLD
+F1101,Disconnect,BUY,0314010.MXP,3AB cartridge limit,inside FH1101,32.87,6.65,6.65,1.4536,3,14,1,"0314010.MXP   10 A / TEE / 3AB fast ceramic 125 VDC in FH1101. Verify DC fault duty, derating and coordination.",HOLD
+FH1101,Disconnect,BUY,0031.1631,installed holder incl cap and link,reserved,56.5,22,22,27.346,3,14,1,FEC 0031.1631 / TEE / FEC solder holder. Use FC1101 with F1101.,HOLD
+FC1101,Disconnect,BUY,0031.1613,slotted cap,inside FH1101,34.5,11.85,11.85,4.8446,3,14,1,0031.1613 / TEE / slotted 6.3 x 32 mm cap for FH1101.,HOLD
 U90135,Disconnect,BUY,SCW03A-12,DIP plus leads,candidate,31.8,20.3,16.01,10.3351,3,14,1,"ISO 12V / 9–18 V primary, check minimum load, creepage and transients",HOLD
 C90185,Disconnect,BUY,GRM21BR71E105KA99L,small capacitor,estimate,2.3,1.5,1.5,0.0052,3,14,1,1u / Effective capacitance and HF loop at installation required,HOLD
 C90186,Disconnect,BUY,GRM21BR71E105KA99L,small capacitor,estimate,2.3,1.5,1.5,0.0052,3,14,1,1u / Effective capacitance and HF loop at installation required,HOLD

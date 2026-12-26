@@ -12,10 +12,10 @@ T10,station,R8400.3,BAT_RAW,Q401.2,force or branch takeoff,harness RFQ,HOLD
 T11,station,R8400.3,BAT_RAW,F1401.1,force or branch takeoff,harness RFQ,HOLD
 T12,station,R502.3,OUT_K,Q90007.2,force or branch takeoff,harness RFQ,HOLD
 T13,station,Q90008.2,LOCAL_SW,K501.1,force or branch takeoff,harness RFQ,HOLD
-T14,station,K501.2,OUT_F,F501.1,force or branch takeoff,harness RFQ,HOLD
-T15,station,F501.2,BUS_TAP,J104.1,force or branch takeoff,harness RFQ,HOLD
-T16,station,J104.1,BUS_TAP,F1101.1,force or branch takeoff,harness RFQ,HOLD
-T17,station,F1101.2,TEE_F,Q90009.2,force or branch takeoff,harness RFQ,HOLD
+T14,station,K501.2,OUT_F,FH501.1,16 AWG Cu / upper deep tab / separate guarded unfused stub,harness RFQ,HOLD
+T15,station,FH501.2,BUS_TAP,J104.1,16 AWG Cu / lower cap tab / branch joint,harness RFQ,HOLD
+T16,station,J104.1,BUS_TAP,FH1101.1,16 AWG Cu / lower cap tab / branch joint,harness RFQ,HOLD
+T17,station,FH1101.2,TEE_F,Q90009.2,16 AWG Cu / upper deep tab / separate guarded unfused stub,harness RFQ,HOLD
 T18,station,Q90010.2,TEE_P,J90006.5,force or branch takeoff,harness RFQ,HOLD
 T19,station,J554.1,PGND,K90011.1,force or branch takeoff,harness RFQ,HOLD
 T20,station,K90011.2,TEE_N,J104.2,force or branch takeoff,harness RFQ,HOLD
