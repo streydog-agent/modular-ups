@@ -1,0 +1,21 @@
+card,lookup,owner,intervention,status
+A01,manufacturing/purchasing/Order.csv,#71,Match by allocation then line. The two kit_plan fields differ for wire. No approved quantities or supplier.,HOLD
+A02,manufacturing/pcba/OpenLinks.csv,#20 #69,Use all 61 exclusions for compact. J7822 has a drill inside the mask window. Approve none by visual clearance.,HOLD
+A03,firmware/kit/Access.csv,#69 #72,No pin contact or programming. Protect the sealed stencil and require both-face records before any selective hand work.,HOLD
+A04,manufacturing/harnesses/Ends.csv,#70,Reconcile 1354 labels plus T08 intermediate witnesses. Six series-only obligations forbid a direct span.,HOLD
+A05,manufacturing/harnesses/Pod.csv,#70,Review red upstream fuse separately. Require preclosure proof of every core and each separate lead protector. JawIdentity and JawPairs supplement T02.,HOLD
+A06,manufacturing/source/Inspection.csv,#66 #64,Do not transfer seal targets to dry blanks. Need real captive stop and two independent latch proofs per B cassette.,HOLD
+A07,studies/source-wiring/Access.csv,#66 #70,Use K01-02 at the one S21 block per station. A01 here means PACK_PWM. Reserve J7403 and J7404 checks before M06.,HOLD
+A08,manufacturing/harnesses/Cuts.csv,#44 #70,Do not duplicate either 2 milliohm shunt or its Kelvin leads. Require polarity at both ends before occlusion and after any rework.,HOLD
+A09,studies/apl90-mount/AP90.svg,#54 #69,Use AP90 for C502 forming. K01-03 concerns R501 only. C01 pp5-6 cover tabs and cooling. One rear component only.,HOLD
+A10,manufacturing/harnesses/Changes.csv,#70 #23,T19 also owns B0022. Verify true K90011 return cut and separate R501 force pickup from Kelvin sense. No LEG_H access.,HOLD
+A11,manufacturing/custom-parts/ProbeFit.csv,#66 #76,Resolve RT1405 grille and four isolated tab compression loads. Do not conceal rejected probe accesses or the open captive-base problem.,HOLD
+A12,manufacturing/controller/Inspection.csv,#67 #61,Compare front S18 only against H16. Do not infer terminated glands or J406 proof from solid blanks.,HOLD
+A13,manufacturing/pcba/HOLD/Carrier/Pads.csv,#23 #67,Trace U2501 once. R2504 stays absent. Require H23 and six independent isolation and decay records. No retained bias credit.,HOLD
+A14,manufacturing/pcba/Cut.csv,#60 #67,Preserve both Guardian lanes and separate Brake R5016. Require unobstructed calibrated access before fitting the actuator.,HOLD
+A15,manufacturing/harnesses/Tail.csv,#70 #68,Check TailPins and TailPairs before any paired components. No contact in ten blind positions. Neither plain cover may encode an end.,HOLD
+A16,manufacturing/mechanical/Fasteners.csv,#68 #75,Reject A03 engagement. Require physical blank M3501 and independent AC and DC cuts. J403 and U90067 absent.,HOLD
+A17,studies/inert-evidence/ReachTargets.csv,#58 #64,The 86 mm origin increment does not validate float. No complete post family or load-bearing proof exists.,HOLD
+A18,compact-kit/ECN.csv,#68,Apply K01-01 to K060 and K061 only. Use K01-09 for right ledges. Reject unknown support reactions and catch travel.,HOLD
+A19,studies/kit-tolerances/Lift.csv,#24 #58,Review row and head guards separately. Reject missing park and recovery records. Nominal vertical removal gives no skew allowance.,HOLD
+A20,manufacturing/harnesses/Coils.csv,#24 #58,Check all six coils at maximum OD. Reject axis or total-volume failure even where nominal CAD clears. No credit for unplaced parts.,HOLD

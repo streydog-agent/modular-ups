@@ -1,0 +1,11 @@
+stop_before,related_steps,proposed_scope,evidence_needed,archive_sha256,article_id,serial,lot,mask_hash,fixture_revision,G03_ref,G04_ref,lower_gate_records,independent_decision,next_gate,decision_ref,witness,discrepancy,status
+003,005 007 016 019,Supervisor R0 only,No source mask. T05 separate programming authority. T08 head channels only.,,,,,,,,,,,,,,,HOLD
+006,006 008 015 017 018 019,Separate source metrology coupon,Missing mask. No M05 or attached bank. No R0 substitution.,,,,,,,,,,,,,,,HOLD
+009,012 013 014,Loose instrument-support coupons,Repeat per loose article and test. No active electronics.,,,,,,,,,,,,,,,HOLD
+020,025-030,Non-switching article,Fresh interlock coupon and G05 review. No conversion.,,,,,,,,,,,,,,,HOLD
+031,038-050,Changed single,Fresh G06 proof. No use of the instrument serial.,,,,,,,,,,,,,,,HOLD
+036,036 037,Separate loose single-source coupons,Require their own G03 and G04 before 036.,,,,,,,,,,,,,,,HOLD
+051,056-059,Specialist fault article,G06 and G07 evidence plus separate fault-cell decisions.,,,,,,,,,,,,,,,HOLD
+061,061-083 087-117,Distinct compact lot after G09,No replication by inheritance. Repeat G03 and G04 per serial.,,,,,,,,,,,,,,,HOLD
+084,084 085 086,Separate loose compact coupons,Require their own G03 and G04 before 084.,,,,,,,,,,,,,,,HOLD
+118,118-138,Replicated compact configuration,Repeat all applicable lower proofs before G10. Separate decisions through G17.,,,,,,,,,,,,,,,HOLD
