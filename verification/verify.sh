@@ -16,6 +16,7 @@ export PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1
 "$py" -B -c 'if not __debug__: raise SystemExit("Run with Python assertions enabled")'
 "$py" -B magnetics/check.py --check
 "$py" -B fuses/check.py --check
+"$py" -B domains/check.py --check
 if [ "$mode" = quick ]; then
     "$py" -B review/fit.py
     "$py" -B review/cooling.py
