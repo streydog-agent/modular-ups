@@ -2,7 +2,7 @@
 
 A portable 48 V power system designed to combine batteries of different voltages. Each battery has its own current-controlled boost converter. The sources connect in a chain to a controller and a removable AC inverter. A coded end cap closes the chain.
 
-**L3.2 is the current engineering study. Power remains inhibited.** Battery loss calls for a latched shutdown and a verified cold restart. Uninterrupted output, hot swapping and continuous power ratings have yet to be demonstrated. The routed circuits now share two KiCad boards per battery module. The controller retains its clock board and the end cap uses one passive PCB. The full power system and production firmware remain incomplete. Keep batteries and appliances disconnected.
+**Control C is the current source-board design for review. Power remains inhibited.** [Current limits and evidence](consolidation/limits/README.md) · [KiCad Control project](consolidation/limits/Control/Control.kicad_pro) · [Schematic](consolidation/limits/Control.pdf) · [Shunt wiring](consolidation/limits/Wiring.pdf) · [FreeCAD station](consolidation/limits/fit/Source.FCStd)
 
 [Illustrated design review](l32/L32_Review.pdf) · [Design guide](l32/README.md) · [Roadmap](ROADMAP.md) · [Engineering milestones](https://github.com/streydog-agent/modular-ups/milestones) · [Open issues](https://github.com/streydog-agent/modular-ups/issues)
 
@@ -10,13 +10,13 @@ A portable 48 V power system designed to combine batteries of different voltages
 
 ## Two boards per battery module
 
-[Design and test results](consolidation/README.md) · [Copper and component locations](consolidation/review/Boards.pdf) · [Schematics](consolidation/review/Schematics.pdf) · [Offline interactive viewer](consolidation/review/Explore.html) · [FreeCAD source module](consolidation/mechanical/Source.FCStd)
+[Control B design and test results](consolidation/README.md) · [Copper and component locations](consolidation/review/Boards.pdf) · [Schematics](consolidation/review/Schematics.pdf) · [Offline interactive viewer](consolidation/review/Explore.html) · [FreeCAD source module](consolidation/mechanical/Source.FCStd)
 
 ![Battery module and rear face of Power with LM5170-Q1 and local drive](consolidation/review/Overview.png)
 
 **The LM5170-Q1 is U501 on the back of [Power](consolidation/power/)**, centered at (43, 12) mm in KiCad. Open the [annotated layout](consolidation/review/Controller.png), [FreeCAD underside view](consolidation/mechanical/Power.FCStd) or [pin and loop review](consolidation/boost/). Both gate drives stay on Power. A dedicated pair runs to R501 on Control.
 
-Each battery module still has **two PCBs**. Power carries the switching stage and center-fed reservoir at the cooled roof. [Control B](consolidation/control/) uses the rear of the floor PCB for the [10.5 V bias converter, analog command and fault trip](consolidation/aux/) and [phase generator, watchdog and shutdown latch](consolidation/phase/). A [13-wire harness](consolidation/mechanical/Harness.FCStd) connects them. Each end is identified in the [wire and pin map](consolidation/review/Harness.csv).
+Each battery module has **two PCBs**. Power carries the boost controller and reservoir. Control C replaces Control B on the floor of the station and adds measured battery, boost and programmable pack trips. The 13 existing harness connections stay in place. New shunt and supervision wiring requires integration. The overview images and full-kit studies below show revision B.
 
 ![Control board front and rear, with the phase engine and shutdown latch identified](consolidation/review/ControlFaces.png)
 
@@ -28,7 +28,7 @@ The [nine earlier layouts](boards/README.md) and [phase 1–4 evidence](engineer
 
 ## What fits in the kit
 
-The current [packed](consolidation/mechanical/Packed.FCStd) and [deployed](consolidation/mechanical/Deployed.FCStd) FreeCAD files include the consolidated boards. The compact kit measures **314 × 282 × 224 mm** in FreeCAD, or **19.835 L**. That includes the 450 W class inverter, controller, three source housings, six clamps and leads, covers, tail and case. Batteries travel separately. The 1,500 W class inverter and its additional capacitor bank are a separate option.
+The Control B [packed](consolidation/mechanical/Packed.FCStd) and [deployed](consolidation/mechanical/Deployed.FCStd) FreeCAD files include the consolidated boards. The compact kit measures **314 × 282 × 224 mm** in FreeCAD, or **19.835 L**. That includes the 450 W class inverter, controller, three source housings, six clamps and leads, covers, tail and case. Batteries travel separately. The 1,500 W class inverter and its additional capacitor bank are a separate option.
 
 | Original L3.2 configuration | Baseline FreeCAD assembly | Baseline STEP export |
 | --- | --- | --- |
@@ -60,15 +60,15 @@ Open the project in KiCad 9 with its sibling library folder intact. Each hierarc
 
 For the implemented controller, use the [Power schematic](consolidation/power/Power.kicad_sch) and [pin changes](consolidation/power/Capture.md). In the original system study see M05 for power conversion, M11 for the LM5170-Q1, M12–M14 for protection and cooling, and S18/M18 for clock distribution. The [net audit](l32/electrical/verification/net_audit.md) covers schematic connections. The earlier [L3.1 space study](l31/floorplan/README.md) contains only drawing-layer graphics. All system-level symbols remain excluded from direct board transfer. The routed cards have their own physical schematics.
 
-| Quantity | L3.2 interpretation |
+| Quantity | Control C design basis |
 | --- | --- |
-| Battery input | 10 A total average ceiling per source. The 9 A scheduling ceiling is further restricted by hardware. The nominal command limits are 8.50 A below the foldback transition and 6.02 A above it. |
-| Output branch | 6 A continuous RMS including ripple, 8 A repetitive crest and 240 W mean are simultaneous design limits. At 48 V that limits mean export to 5 A before margin. |
-| Dispatch | Provisional boost input budgets of 216 W through 24.4 V loaded upper bound and 208 W above that. No unqualified source receives permission. |
+| Battery input | The [host model](engineering/controls/README.md#battery-draw-per-module) uses the lowest applicable battery, board, hot-path and optional user limit. Total draw includes auxiliaries. No fixed 10 A cutoff. |
+| Output branch | 240 W is the delivery goal. Compute mean, RMS and crest constraints separately using the installed path, waveform and protection data. |
+| Dispatch | [Program each pack](consolidation/limits/pack/README.md) at cold enrollment. Require verified trip bounds and readback. Keep JP602 and the four threshold arms open for review. |
 | Clock | The head distributes an isolated 100 kHz reference. Fixed phase slots give 120° spacing with three sources. A missing battery leaves a vacant slot during shutdown. |
-| System output | Inverter nameplate and usable AC power differ. With the installed limiter, [24 / 18 / 12 V sources](consolidation/aux/Capacity.md) project about 159 W nominal and 147 W adverse at 88% net source efficiency. Three 24 V sources project 181 W and 168 W. Actual authorization is zero. |
+| System output | The [previous Control B estimate](consolidation/aux/Capacity.md) of 181 W nominal for three 24 V batteries cannot be carried over to C. Usable AC capacity remains unverified. |
 
-**Input decision** — Keep the 10 A total average per battery. The [L3.3 feasibility study](studies/L33_Feasibility/Decision.md) found that the 15 A alternative needs new current scaling, protection coordination, capacitor and thermal qualification. Neither a higher input rating nor a 235 W operating setting is part of this baseline. The 240 W ceiling remains in force.
+**Rating decision.** The [earlier feasibility study](studies/L33_Feasibility/Decision.md) documents a 10 A versus 15 A trade. Current limits now require evidence from the installed power path. [Control C](consolidation/limits/) remains inhibited until those measurements are available.
 
 ## Next work
 

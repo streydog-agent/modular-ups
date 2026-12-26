@@ -1,6 +1,6 @@
-# 10 A requirements baseline for design work
+# Requirements and rating evidence
 
-The owner retained 10 A. Other dispositions below are engineering recommendations for requirements review. None approves operation. The [original change requests](../tdr/brief/Changes.csv) and [original brief](../references/Battery_Module_Design_RevD.md) remain available.
+The current [Control C study](../consolidation/limits/) replaces the fixed input, output and wattage ceilings. Treat 240 W as a performance goal. The population examples below and their fixed values document the earlier comparison. None approves operation. See the [original brief](../references/Battery_Module_Design_RevD.md).
 
 | Request | Working disposition | Condition for release |
 |---|---|---|
@@ -29,9 +29,11 @@ Ratings above identify the inverter models. Settings come from [cold dispatch](.
 
 ## Battery admission
 
-Propose a sliding **100 ms mean** measured on the battery side of all takeoffs, summed over both auxiliary and converter paths, plus independent 1 ms supervisory estimates and continuous hardware protection. This is a new test definition pending pack review. Include startup and shutdown. Never subtract backward current as credit. No commanded overload or new peak allowance. The 8 A crest limit is on the 48 V branch. Actual pack ripple, BMS peak tolerance and fault clearing require separate qualification.
+Propose a sliding **100 ms mean** measured on the battery side of all takeoffs, summed over both auxiliary and converter paths, plus independent 1 ms supervisory estimates and continuous hardware protection. This is a new test definition pending pack review. Include startup and shutdown. Never subtract backward current as credit. No commanded overload or new peak allowance. The prior 8 A crest assumption concerned the output only. Determine pulse limits from the actual parts and clearing time. Actual pack ripple, BMS peak tolerance and fault clearing require separate qualification.
 
-[Budget.csv](analysis/Budget.csv) covers 10.4, 12, 18, 24 and 31.5 V plus crossover sensitivities. Each lower loaded voltage is paired with an illustrative upper bound 1/60 higher, capped at 31.5 V. Command ≤9 A, reserve 0.8 A auxiliaries and ±0.1 A tracking. Limit the high-side boost input to 216 W if the full interval ends at or below 24.4 V and 208 W otherwise. Use unity as the upper conversion bound and the indicated net efficiency as a lower sensitivity, without deducting path loss a second time. Never combine the high efficiency and high temperature tests as a guaranteed profile.
+Apply the [per-battery calculation](controls/README.md#battery-draw-per-module) to every command. The lower of characterized pack and system capability governs total post current. Subtract bounded auxiliary and tracking currents once to obtain a boost request. Require verified limits across the full voltage and temperature interval.
+
+[Budget.csv](analysis/Budget.csv) preserves the earlier sensitivity study at 10.4, 12, 18, 24 and 31.5 V plus crossover points. It assumed a 9 A command cap, 0.8 A auxiliaries, ±0.1 A tracking and 216 W through 24.4 V or 208 W above. Its upper loaded voltage is 1/60 higher than the lower voltage, capped at 31.5 V. These values apply only to that study. Use unity as the upper conversion bound and the indicated net efficiency as a lower sensitivity, without deducting path loss a second time. Never combine the high efficiency and high temperature tests as a guaranteed profile.
 
 The 25 mΩ and 85 mΩ paths illustrate sag and return to open circuit. The latter uses an illustrative 8 A hot cap. Measure actual pack DC resistance, polarization and cable loss across state of charge and temperature. Verify loaded minimum, cold-start window, no-load recovery and BMS reconnect voltage independently. In particular, 10.4 V is a running boundary and 31.5 V has no upward window left. A source recovered above the permitted window is ineligible. Low-voltage derating is automatic. At 88% the lower projections are only 81.45 W at 10.4 V and 93.98 W at 12 V.
 

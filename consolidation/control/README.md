@@ -1,12 +1,14 @@
 # Source Control B
 
+**Control B reference.** For the replacement design, thresholds and per-battery protection see [Control C](../limits/README.md). The fixed current ranges and power assumptions on this page belong to the earlier study.
+
 **Unpowered design review only. Keep fabrication, assembly and battery connection on hold.** Open [Control.kicad_pro](Control.kicad_pro) in KiCad 9. The [schematic](Control.kicad_sch) has 29 numbered circuit groups. The [routed PCB](Control.kicad_pcb) merges the previously separate InputCutoff, guard, Interlock and ClockTap circuits. The [Power board](../power/) remains a separate assembly.
 
 [FreeCAD detail](../mechanical/Control.FCStd) · [KiCad front](../review/ControlFront.png) · [KiCad rear](../review/ControlBack.png) · [Interboard harness](../review/Harness.csv)
 
 ![Input board, rear timing and local bias](../review/ControlOverview.png)
 
-The 10 A average input limit covers the entire battery path. Retain the 9 A boost command ceiling and the existing voltage, thermal and power derating. The simultaneous 6 A RMS, 8 A repetitive peak and 240 W mean branch limits do not imply continuous 240 W dispatch.
+The 10 A average input limit covers the entire battery path. Use the [lower of pack and system capability](../../engineering/controls/README.md#battery-draw-per-module) for each module. The nominal hardware range remains 8.50 A or 6.02 A at the boost input. Verify the operating range and include ripple, thermal and protection margins within 6 A RMS, 8 A repetitive peak and 240 W mean on the output branch.
 
 ## Where to look
 

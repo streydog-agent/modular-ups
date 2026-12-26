@@ -1,0 +1,126 @@
+location,pin,net,evidence
+Power,Q503.3,SW1,PCB export
+Power,Q503.2,LEG_H,PCB export
+Power,D503.1,LEG_H,PCB export
+Power,D503.3,LEG_H,PCB export
+Power,D503.2,HV_LOCAL,PCB export
+Power,U501.6,HV_LOCAL,PCB export
+Power,D504.1,HV_LOCAL,PCB export
+Power,D504.3,HV_LOCAL,PCB export
+Power,D504.2,OUT_AN,PCB export
+Power,J553.1,OUT_AN,PCB export
+Power,J554.1,PGND,PCB export
+Power,C502.1,HV_LOCAL,PCB export
+Power,C502.2,PGND,PCB export
+Power,C503.1,HV_LOCAL,PCB export
+Power,C503.2,PGND,PCB export
+Power,C504.1,HV_LOCAL,PCB export
+Power,C504.2,PGND,PCB export
+Power,C505.1,HV_LOCAL,PCB export
+Power,C505.2,PGND,PCB export
+Power,C506.1,HV_LOCAL,PCB export
+Power,C506.2,PGND,PCB export
+Power,C507.1,HV_LOCAL,PCB export
+Power,C507.2,PGND,PCB export
+Power,C508.1,HV_LOCAL,PCB export
+Power,C508.2,PGND,PCB export
+Power,C509.1,HV_LOCAL,PCB export
+Power,C509.2,PGND,PCB export
+Power,C524.1,HV_LOCAL,PCB export
+Power,C524.2,PGND,PCB export
+M05,R502.1,OUT_AN,functional intent only
+M05,R502.2,OUT_KP,functional intent only
+M05,R502.3,OUT_K,functional intent only
+M05,R502.4,OUT_KN,functional intent only
+M05,K501.1,OUT_K,functional intent only
+M05,K501.2,OUT_F,functional intent only
+M05,F501.1,OUT_F,functional intent only
+M05,F501.2,BUS_TAP,functional intent only
+H02,J104.1,BUS_TAP,functional intent only
+H02,F1101.1,BUS_TAP,functional intent only
+H02,F1101.2,TEE_P,functional intent only
+H02,J104.2,PGND,functional intent only
+H02,W1107.1,PGND,functional intent only
+H02,W1107.2,TEE_N,functional intent only
+H02,W1101.1,SRC_SUM,functional intent only
+H02,W1101.2,TEE_P,functional intent only
+H02,W1103.1,TEE_P,functional intent only
+H02,W1103.2,SRC_SUM_B,functional intent only
+H02,W1102.1,BUS_RET,functional intent only
+H02,W1102.2,TEE_N,functional intent only
+H02,W1104.1,TEE_N,functional intent only
+H02,W1104.2,BUS_RET_B,functional intent only
+H02,J1051.P1,SRC_SUM,functional intent only
+H02,J1051.P2,BUS_RET,functional intent only
+H02,J1052.P1,SRC_SUM_B,functional intent only
+H02,J1052.P2,BUS_RET_B,functional intent only
+Control,TP1201.1,OUT_K,PCB export
+Control,TP1202.1,OUT_KN,PCB export
+Control,TP1203.1,OUT_KP,PCB export
+Control,U505.1,BR_IN_N,PCB export
+Control,U505.8,BR_IN_P,PCB export
+Control,U505.5,BR_I,PCB export
+Control,U505.3,BR_BIAS,PCB export
+Control,U505.7,BR_BIAS,PCB export
+Control,U530.3,BR_FAST_IN,PCB export
+Control,U530.4,BR_PK_REF,PCB export
+Control,U539.3,BR_REV_REF,PCB export
+Control,U539.4,BR_FAST_IN,PCB export
+Control,U531.3,BR_VI_LP,PCB export
+Control,U531.4,BR_PWR_REF,PCB export
+Control,U535.2,BR_RMS_IN,PCB export
+Control,U535.3,BR_BIAS,PCB export
+Control,U535.5,BR_RMS,PCB export
+Control,U536.3,BR_RMS,PCB export
+Control,U536.4,BR_RMS_REF,PCB export
+Control,U537.1,BR_PEAK,PCB export
+Control,U537.2,BR_REVERSE,PCB export
+Control,U537.4,BR_POWER,PCB export
+Control,U537.5,BR_HOT,PCB export
+Control,U537.8,BR_SET,PCB export
+Control,U538.6,BR_SET,PCB export
+Control,U538.4,BR_PRE_N,PCB export
+Control,U534.4,BR_PRE_N,PCB export
+Control,U534.5,BR_LATCH,PCB export
+Control,U537.13,BR_LATCH,PCB export
+Control,U537.11,BRANCH_TRIP,PCB export
+Control,U634.2,BRANCH_TRIP,PCB export
+Control,U634.8,FAST_PLUS,PCB export
+Control,U1805.3,FAST_PLUS,PCB export
+Control,U507.5,FAST_SAFE,PCB export
+Control,U612.1,PRE_OK,PCB export
+Control,U612.5,UVLO_D,PCB export
+Control,U617.6,RUN_OK,PCB export
+Control,U612.13,RUN_OK,PCB export
+Control,JP602.1,PWM_DRV,PCB export
+Control,JP602.2,EN_PWM,PCB export
+Control,R533.1,BR_REF,PCB export
+Control,R533.2,BR_B_DIV,PCB export
+Control,R534.1,BR_B_DIV,PCB export
+Control,R534.2,PGND,PCB export
+Control,R535.1,BR_REF,PCB export
+Control,R535.2,BR_PK_REF,PCB export
+Control,R536.1,BR_PK_REF,PCB export
+Control,R536.2,PGND,PCB export
+Control,R537.1,BR_REF,PCB export
+Control,R537.2,BR_REV_REF,PCB export
+Control,R538.1,BR_REV_REF,PCB export
+Control,R538.2,PGND,PCB export
+Control,R539.1,OUT_K,PCB export
+Control,R539.2,BR_TAP_MID,PCB export
+Control,R540.1,BR_TAP_MID,PCB export
+Control,R540.2,BR_VI_LP,PCB export
+Control,R541.1,BR_I,PCB export
+Control,R541.2,BR_VI_LP,PCB export
+Control,R542.1,BR_REF,PCB export
+Control,R542.2,BR_PWR_REF,PCB export
+Control,R543.1,BR_PWR_REF,PCB export
+Control,R543.2,PGND,PCB export
+Control,R544.1,BR_I,PCB export
+Control,R544.2,BR_RMS_IN,PCB export
+Control,R545.1,BR_RMS_IN,PCB export
+Control,R545.2,BR_BIAS,PCB export
+Control,R546.1,BR_REF,PCB export
+Control,R546.2,BR_RMS_REF,PCB export
+Control,R547.1,BR_RMS_REF,PCB export
+Control,R547.2,PGND,PCB export

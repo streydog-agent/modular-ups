@@ -2,7 +2,8 @@
 from pathlib import Path
 import json
 
-def write(spec,uid):
+def write(spec,uid,revision=None):
+    dnp={'JP602'} | (revision.dnp if revision else set())
     project=lib='Control'
     pins={r:s[2] for r,s in spec.items()}
     values={r:s[0] for r,s in spec.items()}
@@ -18,6 +19,7 @@ def write(spec,uid):
     def prop(name,val,x,y,hide=False,size=1.27):
         return f'(property "{name}" {q(val)} (at {x:.4f} {y:.4f} 0) {fx(size,hide=hide)})'
     def note(x,y,t,h=1.75):
+        if revision:t=revision.text(t)
         art.append(f'(text {q(t)} (exclude_from_sim no) (at {x} {y} 0) {fx(h,"left")} (uuid "{uid(t+str(x)+str(y))}"))')
     def line(x,y,X,Y,weight=.24):
         art.append(f'(polyline (pts (xy {x} {y})(xy {X} {Y})) (stroke (width {weight})(type default)) (fill (type none)) (uuid "{uid(str((x,y,X,Y)))}"))')
@@ -70,12 +72,13 @@ def write(spec,uid):
         return name,height,geo
     used=set()
     def put(ref,x,y):
+        if revision and ref in revision.omit:return
         assert ref not in used,ref
         used.add(ref)
         x=round(round(x/1.27)*1.27,3);y=round(round(y/1.27)*1.27,3)
         name,h,loc=symbol(ref)
         tp=ref.startswith(('TP','J')) and ref!='JP602'
-        body=f'(symbol (lib_id "{lib}:{name}")(at {x} {y} 0) (unit 1)(exclude_from_sim no)(in_bom '+('no' if tp else 'yes')+f')(on_board yes)(dnp {"yes" if ref=="JP602" else "no"})(uuid "{uid(ref)}")\n'
+        body=f'(symbol (lib_id "{lib}:{name}")(at {x} {y} 0) (unit 1)(exclude_from_sim no)(in_bom '+('no' if tp else 'yes')+f')(on_board yes)(dnp {"yes" if ref in dnp else "no"})(uuid "{uid(ref)}")\n'
         body+=prop('Reference',ref,x,y-h-1.78,size=1.40)
         body+=prop('Value',values[ref],x,y+h+1.78,hide=tp,size=1.22)
         body+=prop('Footprint',footprint(ref),x,y,True)
@@ -124,6 +127,7 @@ def write(spec,uid):
             ('23    /    M06   •   Buffer and permit','U619 selects ground without EN_PWM. Test unpowered feedthrough.'),
             ('24    /    M11   •   Analog harness','IOUT1 is a monitor only. Use a high impedance load at TP8201.'),
     ]
+    if revision:revision.panels(panels)
     def cell(i):
         cols=4
         x=23+(i-1)%cols*199;y=36+(i-1)//cols*118
@@ -172,10 +176,10 @@ def write(spec,uid):
     col=cell(19);col(1,35,0,'U8210');col(1,62,0,'C8210')
     col(2,28,19,'R8210 R8211 C8211')
     col=cell(20);col(1,34,0,'U8211');col(1,56,14,'C8212 C8213')
-    col(2,26,14,'R8212 R8213 R8215 R8216 R8217')
+    col(2,26,14,'R8212 R8213 R8405 R8406' if revision else 'R8212 R8213 R8215 R8216 R8217')
     col=cell(21);col(1,32,0,'U8220');col(1,53,14,'C8220 C8221')
     col(2,29,17,'TP8200 R8220')
-    col=cell(22);col(1,31,0,'U8221');col(1,54,0,'C8222');col(1,77,0,'Q8220')
+    col=cell(22);col(1,31,0,'U8221');col(1,54,0,'C8222');col(1,77,0,'R8420' if revision else 'Q8220')
     col(2,25,17,'R8221 R8222 C8223 R8223')
     col=cell(23);col(1,31,0,'U618');col(1,54,0,'C8224')
     col(2,31,0,'U619');col(2,54,14,'C8225 R609')
@@ -213,10 +217,11 @@ def write(spec,uid):
     col(1,29,17,'J670 J671 J672 J673')
     col(2,29,17,'J675 J681')
     col(3,29,17,'J674 J682')
-    note(23,762,'CONTROL B     /     REVIEW HOLD     •     JP602 OPEN',2.6)
-    note(23,774,'External V5 and V3V3, input conditioning, reversible isolation, branch switching and verified dead-state logic are required. V10_AUX serves U501 only.',1.95)
-    note(23,786,'Limit total battery input to 10 A average including auxiliaries. Apply voltage, power, current and temperature derating before issuing a command.',1.95)
-    note(23,798,'No fabrication, battery connection, live service or automatic restart is authorized.',1.95)
+    if revision:revision.panels_extra(put,note,box,line)
+    if not revision:note(23,762,'CONTROL B     /     REVIEW HOLD     •     JP602 OPEN',2.6)
+    if not revision:note(23,774,'External V5 and V3V3, input conditioning, reversible isolation, branch switching and verified dead-state logic are required. V10_AUX serves U501 only.',1.95)
+    if not revision:note(23,786,'Limit total battery input to 10 A average including auxiliaries. Apply voltage, power, current and temperature derating before issuing a command.',1.95)
+    if not revision:note(23,798,'No fabrication, battery connection, live service or automatic restart is authorized.',1.95)
     assert used==set(pins),set(pins)-used
     def library(prefix):
         return '\n'.join(f'(symbol "{prefix}{key}"\n{body})' for key,body in symbols.items())
@@ -226,6 +231,7 @@ def write(spec,uid):
 (lib_symbols
 {library(lib+":")})
 '''
+    if revision:doc=doc.replace('(rev "B")','(rev "C")')
     doc+='\n'.join(art+instances)+'\n(sheet_instances (path "/"(page "1"))))\n'
     Path(project+'.kicad_sch').write_text(doc)
 

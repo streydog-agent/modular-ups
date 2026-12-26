@@ -1,0 +1,27 @@
+Control C  |  Computational checks  |  HOLD
+KiCad 9.0.2 zero ERC, DRC, unconnected and parity findings
+PASS 240 references and 676 pin assignments including shunts, setpoints, DNP and bypass removal
+PASS 2048 gate combinations including pack, independent limits, fast inhibit and latch preset
+PASS 8,000 divider fits, missing-data tests and 108 goal probes
+Charge mV 12.4215 set residual mV 0.12892748328629602 dynamic A 0.27020358056265986
+
+PASS saved current studies and all five pack test groups. No release.
+PASS wiring ERC, eight external endpoints and four Kelvin pins
+Control C saved geometry, placement and external inventory checks passed. HOLD.
+PASS all 18 mesh resistance values identical to reported precision for B and C.
+PASS dual clamp 2 frames, 448 token fault injections, bracket, challenge, NTC and expiry
+PASS pack, sag, thermal, wiring, hardware range, invalid evidence and 63303 current limits
+PASS total pack pickup, readback loss, late arrest and early trip, one-mA boundary
+PASS simultaneous post, boost and output mean, RMS and peak, thermal, efficiency and optional physical power
+PASS pack-bound cold program, board substitutions, zero with isolation proof, one-mA overrequest
+PASS 4.509 kW synthetic aggregate overflow rejected
+PASS mixed packs, pack identity, stale evidence, reduced limits, recovery voltage and decay
+PASS receive only, CRC-32C and 384 single-bit errors, age, latch, wrap, ACK, roster, decay, current, total and path vetoes
+
+Earlier Control B kit and phase regression
+Nominal packed volume 19.834752 L
+review/ClockSweep.csv three-source maximum span 4.975 ns
+head/Sweep.csv three-source maximum span 5.0125 ns
+PASS battery limits and nominal Control B pin comparison
+PASS saved design checks. Fabrication, assembly, battery attachment and operation remain on hold.
+PASS 345 artifact hashes, stale poles and swapped DRDY rejected

@@ -1,5 +1,7 @@
 # U501 local boost controller
 
+**Control B reference.** For the replacement design, thresholds and per-battery protection see [Control C](../limits/README.md). The fixed current ranges and power assumptions on this page belong to the earlier study.
+
 [Power schematic](../power/Power.kicad_sch) · [Power layout](../power/Power.kicad_pcb) · [All 49 contacts](PinReview.csv) · [External interfaces](Interfaces.csv) · [Component data](circuit.json)
 
 **Engineering hold.** The LM5170-Q1 and its local circuitry are on the existing Power PCB. The controller drives Q502 and Q503 through R512 and R513. No external gate-drive cable or third controller board is used. Input disconnect and shunt R501 remain on Control. These files do not authorize fabrication, battery connection, charging or powered work.
@@ -16,7 +18,7 @@ The [Control PCB](../control/) carries the [10.5 V supply and limited command](.
 
 ## Current and protection
 
-[Current.csv](Current.csv) uses 10 A total average, at most 9 A scheduled boost, 0.8 A auxiliary draw and 0.1 A positive tracking allowance. The upper loaded voltage determines the power cap, 216 W through 24.4 V and 208 W above. Lower profile limits still apply.
+Use the [per-battery host calculation](../../engineering/controls/README.md#battery-draw-per-module) for proposed commands. [Current.csv](Current.csv) preserves a sensitivity study with 10 A total average, at most 9 A scheduled boost, 0.8 A auxiliary draw, 0.1 A positive tracking allowance and a power cap of 216 W through 24.4 V or 208 W above.
 
 1. R501 is a 5 mΩ four-wire shunt. Nominal ISETA conversion is 4 A/V. At the 50 mV test point TI §7.5 gives 19.7–20.3 mV/V. Applying 20.3 mV/V and the [existing](../../engineering/Protection.md) ±1.3% shunt scenario at 2.250 V predicts **9.255 A plus 0.8 A = 10.055 A**. The high loaded-voltage case at 31.5 V also exceeds its 208 W input budget by 2.66 W in this model. These are sensitivity estimates extrapolated away from TI's test point. They exclude DAC error, wiring, noise, offset and low-current nonlinearity.
 2. To bound actual boost current to 9.1 A in that illustrative corner, limit the **pin** to 2.212 V. Reserving another illustrative 5 mV yields 2.207 V or 8.829 A nominal. At 31.5 V the corresponding example is 1.600 V. The table separates the board input from the upstream buffer voltage through R609, assuming the 170 kΩ internal pulldown and 10 kΩ R610. Require calibrated command conversion and positive bounds for the complete chain. Hardware-authorized current remains zero pending qualification.
@@ -26,7 +28,11 @@ The [Control PCB](../control/) carries the [10.5 V supply and limited command](.
 
 ### Conservative command conversion
 
-[command.py](command.py) translates the [offline dispatch ceiling](../../l32/dispatch/rating.py) into a conservative **ISETA pin target**. The earlier illustration in [Current.csv](Current.csv) uses the tracking allowance to calculate a pin bound. The new calculation keeps the full 0.1 A allowance separate for residual tracking error, even at the power boundary. Use [Command.csv](Command.csv) for that comparison. Both models assume a 5 mV positive pin error.
+[command.py](command.py) takes a request and the [host limit](../../engineering/controls/Current.csv) in whole mA. It applies the shunt and gain corner and an illustrative 5 mV pin error. The host has already allowed for auxiliary demand and residual tracking. [ProfileCommand.csv](ProfileCommand.csv) compares this pin bound with [Control B's nominal full scale](../aux/Command.csv). The comparison uses only examples outside the uncertain foldback transition including an assumed 250 mV path drop. It does not generate PWM duty or establish any real operating point.
+
+At 24.0–24.4 V with a synthetic 216 W branch allowance, the calculated 8.752 A command gives a 2.123 V pin bound. Control B reaches about 1.504 V nominal, corresponding to 6.018 A nominal. At 17.5–18.0 V the example 6 A pack limits the command to 5.1 A and the pin bound to 1.235 V, below the board's 2.124 V full scale. These examples separate the profile calculation from fixed hardware range. The high-gain model, nominal gain and full-scale tolerance are distinct. Verify the entire signal chain before assigning any calibrated range.
+
+For reproduction, [Command.csv](Command.csv) retains the [earlier dispatch assumptions](../../l32/dispatch/rating.py) with 0.1 A residual tracking error, even at the power boundary. The older [Current.csv](Current.csv) uses the tracking allowance to calculate a pin bound. Both models assume a 5 mV positive pin error.
 
 For a positive request in the modeled range, take the smaller of the request and the dispatch cap, multiply by 4.935 mΩ / 20.3 mV per volt, subtract 5 mV and round down to a whole microvolt. With the nominal 0.8 A auxiliary reserve this gives **2.182931 V** at the 9 A scheduling cap, or 8.732 A nominal. The high-gain model including tracking and auxiliaries then reaches 9.90 A. At a 31.5 V upper bound the target falls to **1.575944 V**. These are estimates at U501.45. The buffer, cable, input divider, calibration and independent hardware ceiling still need verification.
 

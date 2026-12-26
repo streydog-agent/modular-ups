@@ -1,0 +1,14 @@
+case,command_limit_mA,profile_pin_limit_uV,nominal_board_full_scale_uV,limiting_factor_at_nominal,authorized_W,release
+system,9100,2207241,2123793,board,0,HOLD
+battery,5100,1234827,2123793,profile,0,HOLD
+hot_path,3600,870172,2123793,profile,0,HOLD
+sag,2100,505517,2123793,profile,0,HOLD
+lower_aux,9600,2328793,2123793,board,0,HOLD
+power,8752,2122641,1504411,board,0,HOLD
+restricted_range,5500,1332068,1504411,profile,0,HOLD
+expired,0,0,1504411,inhibited,0,HOLD
+synthetic_higher_current,11100,2693448,1504411,board,0,HOLD
+hot_output,10080,2445482,1504411,board,0,HOLD
+verified_efficiency_example,10395,2522060,1504411,board,0,HOLD
+pack_program,6100,1477931,1504411,profile,0,HOLD
+pack_disabled,0,0,1504411,inhibited,0,HOLD

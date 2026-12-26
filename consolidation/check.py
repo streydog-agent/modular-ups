@@ -3,6 +3,7 @@ from pathlib import Path
 from decimal import Decimal
 from zipfile import ZipFile
 import csv, json, os, subprocess, sys, tempfile
+from boost.command import profile_table
 
 D=Path(__file__).resolve().parent
 os.chdir(D)
@@ -12,6 +13,7 @@ def table(name):
     with open(name) as f:return list(csv.DictReader(f))
 
 if '--native' in sys.argv:
+    subprocess.run([sys.executable,'-B','limits/check.py','--native-only'],check=True)
     for tool,script,*args in [
             ('/usr/bin/python3','control/verify.py'),('/usr/bin/python3','power/audit_capture.py'),
             ('/usr/bin/python3','power/check.py'),(sys.executable,'verify.py'),
@@ -71,4 +73,6 @@ assert max(float(r['max_ratio']) for r in pair if r['screen']=='screened')<=.52
 assert all(r['qualified']=='False' for r in pair)
 capacity=table('aux/Capacity.csv')
 assert len(capacity)==260 and all(r['authorized_W']=='0' for r in capacity)
+assert Path('boost/ProfileCommand.csv').read_text()==profile_table()
+print('PASS battery limits and nominal Control B pin comparison')
 print('PASS saved design checks. Fabrication, assembly, battery attachment and operation remain on hold.')

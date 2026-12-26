@@ -1,6 +1,6 @@
 # Phase 1–4 engineering record
 
-**Decision — keep the 10 A baseline. Hold prototype release.** [View the boards](../boards/README.md) · [Electrical study](analysis/README.md) · [Second review](Review.md) · [Verification](Verification.md) · [Staged decisions](Signoff.csv)
+**Earlier 10 A study. Hold prototype release.** Current work uses the [Control C path audit](../consolidation/limits/README.md) and [battery programs](controls/README.md#per-battery-program). [View the boards](../boards/README.md) · [Electrical study](analysis/README.md) · [Second review](Review.md) · [Verification](Verification.md) · [Staged decisions](Signoff.csv)
 
 The nine local boards establish specific placements and routes. The full product still needs the battery front end, converter drive, complete hardwired stop and sensing, control processor, protected supplies, collection and braking, inverter interfaces, interconnects and mechanical qualification. The [source evidence index](../TRACEABILITY.md) remains authoritative for the earlier open actions.
 

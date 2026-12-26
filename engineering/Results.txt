@@ -13,10 +13,16 @@ Packed 1176 solids, matching reload reports, 10 aligned clock contacts, 3 fan fr
 Expansion 2964 solids, matching reload reports, 58 aligned clock contacts, 14 fan frames PASS
 Sidecar mappings, isolated links, watchdog, feedback, output veto and R523 DNP PASS
 PASS dual clamp 2 frames, 448 token fault injections, bracket, challenge, NTC and expiry
+PASS pack, sag, thermal, wiring, hardware range, invalid evidence and 63303 current limits
+PASS total pack pickup, readback loss, late arrest and early trip, one-mA boundary
+PASS simultaneous post, boost and output mean, RMS and peak, thermal, efficiency and optional physical power
+PASS pack-bound cold program, board substitutions, zero with isolation proof, one-mA overrequest
+PASS 4.509 kW synthetic aggregate overflow rejected
+PASS mixed packs, pack identity, stale evidence, reduced limits, recovery voltage and decay
 PASS receive only, CRC-32C and 384 single-bit errors, age, latch, wrap, ACK, roster, decay, current, total and path vetoes
 PASS 2047 nonhealthy stop combinations, held reset, charge and contact blocks
 PASS 80 step and inverter combinations, wrong identity, latch, VA and current ceilings
-PASS 342 artifact hashes, stale poles and swapped DRDY rejected
+PASS 345 artifact hashes, stale poles and swapped DRDY rejected
 
 Cold RTL checks
 PASS 136/136 simulated profiles, offsets, widths, acquisition, enrollment loss and latch

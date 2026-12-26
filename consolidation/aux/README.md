@@ -1,5 +1,7 @@
 # Local bias, analog command and independent current trip
 
+**Control B reference.** For the replacement design, thresholds and per-battery protection see [Control C](../limits/README.md). The fixed current ranges and power assumptions on this page belong to the earlier study.
+
 [Control schematic](../control/Control.kicad_sch) · [Control PCB](../control/Control.kicad_pcb) · [Physical parts](parts.json) · [Pin audit](PinAudit.csv) · [U501](../boost/) · [Permit and latch](../phase/)
 
 **Engineering hold.** The circuit adds 47 parts including two probe lands to Control. It requires regulated V5 and V3V3. It does not authorize fabrication, battery attachment, powering or load tests. Command estimates apply only to settled signals and the stated assumptions.
@@ -42,7 +44,7 @@ U8220 creates 2.5 V referenced to J677. U8221 switches R8221 between CMD_REF and
 | Low, through 23.948 V in the envelope | 2.124 V | 8.495 A | 9.758 A | 214.52 W |
 | Folded, through 31.5 V | 1.504 V | 6.018 A | 7.200 A | 201.59 W |
 
-Nominal rising threshold is 22.20 V, falling about 21.78 V. The [threshold sweep](Trip.csv) allows a combined range of 20.33–23.70 V, including hysteresis, supply and component errors. The low-range power calculation assumes at most another **0.25 V** from sensed BOOST_IN to the profile's loaded upper voltage. Verify this discrepancy over actual traces, cables, contacts and all useful loads. Lower profile, thermal and [dispatch](../boost/Command.csv) limits take precedence. The hard ceilings cannot detect a stale command, failed divider, shorted U619 or wrong profile.
+Nominal rising threshold is 22.20 V, falling about 21.78 V. The [threshold sweep](Trip.csv) allows a combined range of 20.33–23.70 V, including hysteresis, supply and component errors. The low-range power calculation assumes at most another **0.25 V** from sensed BOOST_IN to the profile's loaded upper voltage. Verify this discrepancy over actual traces, cables, contacts and all useful loads. Lower battery, thermal and [command](../boost/ProfileCommand.csv) limits take precedence. The hard ceilings cannot detect a stale command, failed divider, shorted U619 or wrong profile.
 
 **Capacity consequence.** Three 24 V sources at the folded nominal ceiling supply at most about 433 W DC to their boost stages before conversion losses. A 450 W inverter nameplate does not imply 450 W available from this combination. See the [population study](Capacity.md) for alternatives.
 

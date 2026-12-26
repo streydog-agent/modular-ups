@@ -87,7 +87,7 @@ def project(spec):
         entries.append(f'  (lib (name "{lib}")(type "KiCad")(uri "{root}/{lib}.pretty")(options "")(descr ""))')
     Path('fp-lib-table').write_text('(fp_lib_table (version 7)\n'+'\n'.join(entries)+'\n)\n')
     Path('sym-lib-table').write_text('(sym_lib_table (version 7)(lib (name "Control")(type "KiCad")(uri "${KIPRJMOD}/Control.kicad_sym")(options "")(descr "Control pin map")))\n')
-def build(spec,cards,byref):
+def build(spec,cards,byref,*,revision=None):
     k.KIID.SeedGenerator(1901)
     tmp=tempfile.TemporaryDirectory();stage=Path(tmp.name)
     (stage/'Control.kicad_pro').write_bytes(Path('Control.kicad_pro').read_bytes())
@@ -95,7 +95,7 @@ def build(spec,cards,byref):
     b.SetCopperLayerCount(4)
     title=b.GetTitleBlock()
     title.SetTitle('Control    /    M05 input, M12 guard, M13 interlock, M18 isolated receiver')
-    title.SetRevision('B / 10 A');title.SetComment(0,'Unpowered review only')
+    title.SetRevision('C / CURRENT' if revision else 'B / 10 A');title.SetComment(0,'Unpowered review only')
     b.SetTitleBlock(title)
     nets={}
     def net(n):
@@ -129,7 +129,7 @@ def build(spec,cards,byref):
     corners=[(0,0),(70,0),(70,106),(0,106),(0,0)]
     for a,c in zip(corners,corners[1:]):line(a,c)
     jobs=[];groups=defaultdict(list);rows=[];pads=[]
-    extra=extension.components()
+    extra=revision.rear if revision else extension.components()
     coords={}
     def obstacle(n,pin,u,v,sx,sy,r,mask,hole):
         jobs.append(f'pad {n} {pin} {u:.6f} {v:.6f} {sx:.6f} {sy:.6f} {r:.6f} {mask} {hole}')
@@ -139,7 +139,7 @@ def build(spec,cards,byref):
         assert f is not None,(ref,fp)
         f.SetFPIDAsString(fp);f.SetReference(ref);f.SetValue(value)
         f.SetPosition(pt(x,y))
-        if ref=='JP602':f.SetDNP(True)
+        if ref=='JP602' or (revision and ref in revision.dnp):f.SetDNP(True)
         b.Add(f)
         if ref in extra:f.Flip(f.GetPosition(),k.FLIP_DIRECTION_LEFT_RIGHT)
         f.SetOrientationDegrees(angle if ref not in extra else 180+angle)
@@ -226,6 +226,7 @@ def build(spec,cards,byref):
                   ('BR_IN_N',[(6.6,30),(6.6,31.5),(6.9,31.8),(6.5,32.2),(6.5,33.9)]),
                   ('BR_IN_P',[(9,30),(9,31.6),(8.8,31.8),(9.1,32.1),(9.1,33.9)])]:
         fixed(n,pts);del groups[n]
+    if revision:revision.kelvin(fixed,groups,k.B_Cu)
     access('CLK_RX',[(5.5,8),(5.5,24.1)])
     access('LV_FAST',[(55.635,76.015),(55.635,74),(47.5,74)])
     access('L_IN',[(54.365,81.985),(54.365,84),(47.5,84)])
@@ -252,6 +253,7 @@ def build(spec,cards,byref):
                    '507.14':8310,'612.14':8311,'617.14':8312,
                    '8200.5':8203,'8210.6':8210,'8211.8':8212,'8220.3':8220,
                    '8221.5':8222,'618.5':8224,'619.5':8225})
+    if revision:direct.update(revision.bypass)
     jobs.append('D V3V3 X1801.4 C8308.1')
     groups['V3V3'].remove('X1801.4')
     groups['V3V3'].remove('C8308.1')
@@ -281,7 +283,7 @@ def build(spec,cards,byref):
         for pin in groups.pop(n):jobs.append(f'P {n} {pin} -')
     for n in list(groups):signal(n)
     exe=stage/'route'
-    subprocess.run(['g++','-O3','-std=c++17','route.cpp','-o',exe],check=True)
+    subprocess.run(['g++','-O3','-std=c++17',Path(__file__).resolve().parent/'route.cpp','-o',exe],check=True)
     r=subprocess.run([exe],input='\n'.join(jobs),text=True,stdout=subprocess.PIPE)
     for row in r.stdout.splitlines():
         n,l,x,y,q,a,c=row.split()
@@ -289,7 +291,7 @@ def build(spec,cards,byref):
         if l!=q:via(n,start)
         else:trace(n,start,(int(a)/10,int(c)/10),k.F_Cu if l=='0' else k.B_Cu,.20)
     silk(59.5,8,'CONTROL',1.65)
-    silk(59.5,11,'REV B    /    10 A',1.0)
+    silk(59.5,11,'REV C   /   HOLD' if revision else 'REV B    /    10 A',1.0)
     silk(59.5,15,'UNPOWERED',.87)
     silk(7.8,3.35,'M18   RX',.95)
     silk(5.5,10.1,'CLK_RX')
@@ -299,7 +301,7 @@ def build(spec,cards,byref):
     silk(21,26,'M12   /   GUARD',.96)
     silk(38.5,43,'M13',1.45)
     silk(38.5,46,'INTERLOCK',.96)
-    for x,y,s in [(4,24.5,'V'),(6.54,24.5,'-'),(9.08,24.5,'+'),(11.96,92.7,'T'),
+    for x,y,s in ([] if revision else [(4,24.5,'V')])+[(6.54,24.5,'-'),(9.08,24.5,'+'),(11.96,92.7,'T'),
                   (14.5,92.7,'C'),(17.04,92.7,'G'),(19.58,92.7,'K'),(22.12,92.7,'3'),
                   (24.66,92.7,'G'),(27.2,92.7,'5'),(32.15,54.5,'R'),(39.77,54.5,'H'),(42.31,54.5,'K'),
                   (34.69,93.55,'B'),(37.23,93.55,'F'),(42.31,93.55,'I'),(44.85,93.55,'+')]:
@@ -310,8 +312,9 @@ def build(spec,cards,byref):
     silk(51,79,'R501',.85,False,90)
     silk(24,99,'MODULAR UPS    /    SOURCE CONTROL',1.18)
     silk(24,102,'REVIEW ONLY     •     NO FABRICATION',.87)
-    silk(24,88,'CONTROL B    /    HOLD',1,True)
-    silk(24,92,'BIAS     •     PROOF     •     PHASE',.92,True)
+    if revision:revision.legends(silk)
+    else:silk(24,88,'CONTROL B    /    HOLD',1,True)
+    if not revision:silk(24,92,'BIAS     •     PROOF     •     PHASE',.92,True)
     import components3d
     components3d.install(b)
     b.BuildConnectivity();k.ZONE_FILLER(b).Fill(b.Zones())
