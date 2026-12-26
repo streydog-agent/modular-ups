@@ -1,0 +1,401 @@
+article,left,right,through_or_state,required,decision
+MAP,P1,SRC_SUM,independent through,blind empty,HOLD
+MAP,P2,BUS_RET,independent through,blind empty,HOLD
+MAP,P3,AUX12,independent through,blind empty,HOLD
+MAP,P4,AUX_R,independent through,blind empty,HOLD
+MAP,S1,CANH,independent through,120 ohm pair,HOLD
+MAP,S2,CANL,independent through,120 ohm pair,HOLD
+MAP,S3,RUN_A+,independent through,empty,HOLD
+MAP,S4,RUN_A-,independent through,empty,HOLD
+MAP,S5,RUN_B+,independent through,empty,HOLD
+MAP,S6,RUN_B-,independent through,empty,HOLD
+MAP,S7,HEALTH_F,Series healthy and both B contacts,2200 ohm pair,HOLD
+MAP,S8,HEALTH_R,independent through,2200 ohm pair,HOLD
+MAP,S9,DOCK_F,Series both A contacts,3320 ohm pair,HOLD
+MAP,S10,DOCK_R,independent through,3320 ohm pair,HOLD
+MAP,S11,NC,empty,empty,HOLD
+MAP,S12,NC,empty,empty,HOLD
+MAP,CLK.1,CLK5_ISO,independent through,empty,HOLD
+MAP,CLK.2,CLK_A,independent through,120 ohm pair,HOLD
+MAP,CLK.3,CLK_B,independent through,120 ohm pair,HOLD
+MAP,CLK.4,CLK_R_ISO,independent through,empty,HOLD
+TAIL,P1,P2,isolated row,open,HOLD
+THROUGH,P1,P2,"no tail, head or local load",open,HOLD
+TAIL,P1,P3,isolated row,open,HOLD
+THROUGH,P1,P3,"no tail, head or local load",open,HOLD
+TAIL,P1,P4,isolated row,open,HOLD
+THROUGH,P1,P4,"no tail, head or local load",open,HOLD
+TAIL,P1,S1,isolated row,open,HOLD
+THROUGH,P1,S1,"no tail, head or local load",open,HOLD
+TAIL,P1,S2,isolated row,open,HOLD
+THROUGH,P1,S2,"no tail, head or local load",open,HOLD
+TAIL,P1,S3,isolated row,open,HOLD
+THROUGH,P1,S3,"no tail, head or local load",open,HOLD
+TAIL,P1,S4,isolated row,open,HOLD
+THROUGH,P1,S4,"no tail, head or local load",open,HOLD
+TAIL,P1,S5,isolated row,open,HOLD
+THROUGH,P1,S5,"no tail, head or local load",open,HOLD
+TAIL,P1,S6,isolated row,open,HOLD
+THROUGH,P1,S6,"no tail, head or local load",open,HOLD
+TAIL,P1,S7,isolated row,open,HOLD
+THROUGH,P1,S7,"no tail, head or local load",open,HOLD
+TAIL,P1,S8,isolated row,open,HOLD
+THROUGH,P1,S8,"no tail, head or local load",open,HOLD
+TAIL,P1,S9,isolated row,open,HOLD
+THROUGH,P1,S9,"no tail, head or local load",open,HOLD
+TAIL,P1,S10,isolated row,open,HOLD
+THROUGH,P1,S10,"no tail, head or local load",open,HOLD
+TAIL,P1,S11,isolated row,open,HOLD
+THROUGH,P1,S11,"no tail, head or local load",open,HOLD
+TAIL,P1,S12,isolated row,open,HOLD
+THROUGH,P1,S12,"no tail, head or local load",open,HOLD
+TAIL,P1,CLK.1,isolated row,open,HOLD
+THROUGH,P1,CLK.1,"no tail, head or local load",open,HOLD
+TAIL,P1,CLK.2,isolated row,open,HOLD
+THROUGH,P1,CLK.2,"no tail, head or local load",open,HOLD
+TAIL,P1,CLK.3,isolated row,open,HOLD
+THROUGH,P1,CLK.3,"no tail, head or local load",open,HOLD
+TAIL,P1,CLK.4,isolated row,open,HOLD
+THROUGH,P1,CLK.4,"no tail, head or local load",open,HOLD
+TAIL,P2,P3,isolated row,open,HOLD
+THROUGH,P2,P3,"no tail, head or local load",open,HOLD
+TAIL,P2,P4,isolated row,open,HOLD
+THROUGH,P2,P4,"no tail, head or local load",open,HOLD
+TAIL,P2,S1,isolated row,open,HOLD
+THROUGH,P2,S1,"no tail, head or local load",open,HOLD
+TAIL,P2,S2,isolated row,open,HOLD
+THROUGH,P2,S2,"no tail, head or local load",open,HOLD
+TAIL,P2,S3,isolated row,open,HOLD
+THROUGH,P2,S3,"no tail, head or local load",open,HOLD
+TAIL,P2,S4,isolated row,open,HOLD
+THROUGH,P2,S4,"no tail, head or local load",open,HOLD
+TAIL,P2,S5,isolated row,open,HOLD
+THROUGH,P2,S5,"no tail, head or local load",open,HOLD
+TAIL,P2,S6,isolated row,open,HOLD
+THROUGH,P2,S6,"no tail, head or local load",open,HOLD
+TAIL,P2,S7,isolated row,open,HOLD
+THROUGH,P2,S7,"no tail, head or local load",open,HOLD
+TAIL,P2,S8,isolated row,open,HOLD
+THROUGH,P2,S8,"no tail, head or local load",open,HOLD
+TAIL,P2,S9,isolated row,open,HOLD
+THROUGH,P2,S9,"no tail, head or local load",open,HOLD
+TAIL,P2,S10,isolated row,open,HOLD
+THROUGH,P2,S10,"no tail, head or local load",open,HOLD
+TAIL,P2,S11,isolated row,open,HOLD
+THROUGH,P2,S11,"no tail, head or local load",open,HOLD
+TAIL,P2,S12,isolated row,open,HOLD
+THROUGH,P2,S12,"no tail, head or local load",open,HOLD
+TAIL,P2,CLK.1,isolated row,open,HOLD
+THROUGH,P2,CLK.1,"no tail, head or local load",open,HOLD
+TAIL,P2,CLK.2,isolated row,open,HOLD
+THROUGH,P2,CLK.2,"no tail, head or local load",open,HOLD
+TAIL,P2,CLK.3,isolated row,open,HOLD
+THROUGH,P2,CLK.3,"no tail, head or local load",open,HOLD
+TAIL,P2,CLK.4,isolated row,open,HOLD
+THROUGH,P2,CLK.4,"no tail, head or local load",open,HOLD
+TAIL,P3,P4,isolated row,open,HOLD
+THROUGH,P3,P4,"no tail, head or local load",open,HOLD
+TAIL,P3,S1,isolated row,open,HOLD
+THROUGH,P3,S1,"no tail, head or local load",open,HOLD
+TAIL,P3,S2,isolated row,open,HOLD
+THROUGH,P3,S2,"no tail, head or local load",open,HOLD
+TAIL,P3,S3,isolated row,open,HOLD
+THROUGH,P3,S3,"no tail, head or local load",open,HOLD
+TAIL,P3,S4,isolated row,open,HOLD
+THROUGH,P3,S4,"no tail, head or local load",open,HOLD
+TAIL,P3,S5,isolated row,open,HOLD
+THROUGH,P3,S5,"no tail, head or local load",open,HOLD
+TAIL,P3,S6,isolated row,open,HOLD
+THROUGH,P3,S6,"no tail, head or local load",open,HOLD
+TAIL,P3,S7,isolated row,open,HOLD
+THROUGH,P3,S7,"no tail, head or local load",open,HOLD
+TAIL,P3,S8,isolated row,open,HOLD
+THROUGH,P3,S8,"no tail, head or local load",open,HOLD
+TAIL,P3,S9,isolated row,open,HOLD
+THROUGH,P3,S9,"no tail, head or local load",open,HOLD
+TAIL,P3,S10,isolated row,open,HOLD
+THROUGH,P3,S10,"no tail, head or local load",open,HOLD
+TAIL,P3,S11,isolated row,open,HOLD
+THROUGH,P3,S11,"no tail, head or local load",open,HOLD
+TAIL,P3,S12,isolated row,open,HOLD
+THROUGH,P3,S12,"no tail, head or local load",open,HOLD
+TAIL,P3,CLK.1,isolated row,open,HOLD
+THROUGH,P3,CLK.1,"no tail, head or local load",open,HOLD
+TAIL,P3,CLK.2,isolated row,open,HOLD
+THROUGH,P3,CLK.2,"no tail, head or local load",open,HOLD
+TAIL,P3,CLK.3,isolated row,open,HOLD
+THROUGH,P3,CLK.3,"no tail, head or local load",open,HOLD
+TAIL,P3,CLK.4,isolated row,open,HOLD
+THROUGH,P3,CLK.4,"no tail, head or local load",open,HOLD
+TAIL,P4,S1,isolated row,open,HOLD
+THROUGH,P4,S1,"no tail, head or local load",open,HOLD
+TAIL,P4,S2,isolated row,open,HOLD
+THROUGH,P4,S2,"no tail, head or local load",open,HOLD
+TAIL,P4,S3,isolated row,open,HOLD
+THROUGH,P4,S3,"no tail, head or local load",open,HOLD
+TAIL,P4,S4,isolated row,open,HOLD
+THROUGH,P4,S4,"no tail, head or local load",open,HOLD
+TAIL,P4,S5,isolated row,open,HOLD
+THROUGH,P4,S5,"no tail, head or local load",open,HOLD
+TAIL,P4,S6,isolated row,open,HOLD
+THROUGH,P4,S6,"no tail, head or local load",open,HOLD
+TAIL,P4,S7,isolated row,open,HOLD
+THROUGH,P4,S7,"no tail, head or local load",open,HOLD
+TAIL,P4,S8,isolated row,open,HOLD
+THROUGH,P4,S8,"no tail, head or local load",open,HOLD
+TAIL,P4,S9,isolated row,open,HOLD
+THROUGH,P4,S9,"no tail, head or local load",open,HOLD
+TAIL,P4,S10,isolated row,open,HOLD
+THROUGH,P4,S10,"no tail, head or local load",open,HOLD
+TAIL,P4,S11,isolated row,open,HOLD
+THROUGH,P4,S11,"no tail, head or local load",open,HOLD
+TAIL,P4,S12,isolated row,open,HOLD
+THROUGH,P4,S12,"no tail, head or local load",open,HOLD
+TAIL,P4,CLK.1,isolated row,open,HOLD
+THROUGH,P4,CLK.1,"no tail, head or local load",open,HOLD
+TAIL,P4,CLK.2,isolated row,open,HOLD
+THROUGH,P4,CLK.2,"no tail, head or local load",open,HOLD
+TAIL,P4,CLK.3,isolated row,open,HOLD
+THROUGH,P4,CLK.3,"no tail, head or local load",open,HOLD
+TAIL,P4,CLK.4,isolated row,open,HOLD
+THROUGH,P4,CLK.4,"no tail, head or local load",open,HOLD
+TAIL,S1,S2,isolated row,R1301,HOLD
+THROUGH,S1,S2,"no tail, head or local load",open,HOLD
+TAIL,S1,S3,isolated row,open,HOLD
+THROUGH,S1,S3,"no tail, head or local load",open,HOLD
+TAIL,S1,S4,isolated row,open,HOLD
+THROUGH,S1,S4,"no tail, head or local load",open,HOLD
+TAIL,S1,S5,isolated row,open,HOLD
+THROUGH,S1,S5,"no tail, head or local load",open,HOLD
+TAIL,S1,S6,isolated row,open,HOLD
+THROUGH,S1,S6,"no tail, head or local load",open,HOLD
+TAIL,S1,S7,isolated row,open,HOLD
+THROUGH,S1,S7,"no tail, head or local load",open,HOLD
+TAIL,S1,S8,isolated row,open,HOLD
+THROUGH,S1,S8,"no tail, head or local load",open,HOLD
+TAIL,S1,S9,isolated row,open,HOLD
+THROUGH,S1,S9,"no tail, head or local load",open,HOLD
+TAIL,S1,S10,isolated row,open,HOLD
+THROUGH,S1,S10,"no tail, head or local load",open,HOLD
+TAIL,S1,S11,isolated row,open,HOLD
+THROUGH,S1,S11,"no tail, head or local load",open,HOLD
+TAIL,S1,S12,isolated row,open,HOLD
+THROUGH,S1,S12,"no tail, head or local load",open,HOLD
+TAIL,S1,CLK.1,isolated row,open,HOLD
+THROUGH,S1,CLK.1,"no tail, head or local load",open,HOLD
+TAIL,S1,CLK.2,isolated row,open,HOLD
+THROUGH,S1,CLK.2,"no tail, head or local load",open,HOLD
+TAIL,S1,CLK.3,isolated row,open,HOLD
+THROUGH,S1,CLK.3,"no tail, head or local load",open,HOLD
+TAIL,S1,CLK.4,isolated row,open,HOLD
+THROUGH,S1,CLK.4,"no tail, head or local load",open,HOLD
+TAIL,S2,S3,isolated row,open,HOLD
+THROUGH,S2,S3,"no tail, head or local load",open,HOLD
+TAIL,S2,S4,isolated row,open,HOLD
+THROUGH,S2,S4,"no tail, head or local load",open,HOLD
+TAIL,S2,S5,isolated row,open,HOLD
+THROUGH,S2,S5,"no tail, head or local load",open,HOLD
+TAIL,S2,S6,isolated row,open,HOLD
+THROUGH,S2,S6,"no tail, head or local load",open,HOLD
+TAIL,S2,S7,isolated row,open,HOLD
+THROUGH,S2,S7,"no tail, head or local load",open,HOLD
+TAIL,S2,S8,isolated row,open,HOLD
+THROUGH,S2,S8,"no tail, head or local load",open,HOLD
+TAIL,S2,S9,isolated row,open,HOLD
+THROUGH,S2,S9,"no tail, head or local load",open,HOLD
+TAIL,S2,S10,isolated row,open,HOLD
+THROUGH,S2,S10,"no tail, head or local load",open,HOLD
+TAIL,S2,S11,isolated row,open,HOLD
+THROUGH,S2,S11,"no tail, head or local load",open,HOLD
+TAIL,S2,S12,isolated row,open,HOLD
+THROUGH,S2,S12,"no tail, head or local load",open,HOLD
+TAIL,S2,CLK.1,isolated row,open,HOLD
+THROUGH,S2,CLK.1,"no tail, head or local load",open,HOLD
+TAIL,S2,CLK.2,isolated row,open,HOLD
+THROUGH,S2,CLK.2,"no tail, head or local load",open,HOLD
+TAIL,S2,CLK.3,isolated row,open,HOLD
+THROUGH,S2,CLK.3,"no tail, head or local load",open,HOLD
+TAIL,S2,CLK.4,isolated row,open,HOLD
+THROUGH,S2,CLK.4,"no tail, head or local load",open,HOLD
+TAIL,S3,S4,isolated row,open,HOLD
+THROUGH,S3,S4,"no tail, head or local load",open,HOLD
+TAIL,S3,S5,isolated row,open,HOLD
+THROUGH,S3,S5,"no tail, head or local load",open,HOLD
+TAIL,S3,S6,isolated row,open,HOLD
+THROUGH,S3,S6,"no tail, head or local load",open,HOLD
+TAIL,S3,S7,isolated row,open,HOLD
+THROUGH,S3,S7,"no tail, head or local load",open,HOLD
+TAIL,S3,S8,isolated row,open,HOLD
+THROUGH,S3,S8,"no tail, head or local load",open,HOLD
+TAIL,S3,S9,isolated row,open,HOLD
+THROUGH,S3,S9,"no tail, head or local load",open,HOLD
+TAIL,S3,S10,isolated row,open,HOLD
+THROUGH,S3,S10,"no tail, head or local load",open,HOLD
+TAIL,S3,S11,isolated row,open,HOLD
+THROUGH,S3,S11,"no tail, head or local load",open,HOLD
+TAIL,S3,S12,isolated row,open,HOLD
+THROUGH,S3,S12,"no tail, head or local load",open,HOLD
+TAIL,S3,CLK.1,isolated row,open,HOLD
+THROUGH,S3,CLK.1,"no tail, head or local load",open,HOLD
+TAIL,S3,CLK.2,isolated row,open,HOLD
+THROUGH,S3,CLK.2,"no tail, head or local load",open,HOLD
+TAIL,S3,CLK.3,isolated row,open,HOLD
+THROUGH,S3,CLK.3,"no tail, head or local load",open,HOLD
+TAIL,S3,CLK.4,isolated row,open,HOLD
+THROUGH,S3,CLK.4,"no tail, head or local load",open,HOLD
+TAIL,S4,S5,isolated row,open,HOLD
+THROUGH,S4,S5,"no tail, head or local load",open,HOLD
+TAIL,S4,S6,isolated row,open,HOLD
+THROUGH,S4,S6,"no tail, head or local load",open,HOLD
+TAIL,S4,S7,isolated row,open,HOLD
+THROUGH,S4,S7,"no tail, head or local load",open,HOLD
+TAIL,S4,S8,isolated row,open,HOLD
+THROUGH,S4,S8,"no tail, head or local load",open,HOLD
+TAIL,S4,S9,isolated row,open,HOLD
+THROUGH,S4,S9,"no tail, head or local load",open,HOLD
+TAIL,S4,S10,isolated row,open,HOLD
+THROUGH,S4,S10,"no tail, head or local load",open,HOLD
+TAIL,S4,S11,isolated row,open,HOLD
+THROUGH,S4,S11,"no tail, head or local load",open,HOLD
+TAIL,S4,S12,isolated row,open,HOLD
+THROUGH,S4,S12,"no tail, head or local load",open,HOLD
+TAIL,S4,CLK.1,isolated row,open,HOLD
+THROUGH,S4,CLK.1,"no tail, head or local load",open,HOLD
+TAIL,S4,CLK.2,isolated row,open,HOLD
+THROUGH,S4,CLK.2,"no tail, head or local load",open,HOLD
+TAIL,S4,CLK.3,isolated row,open,HOLD
+THROUGH,S4,CLK.3,"no tail, head or local load",open,HOLD
+TAIL,S4,CLK.4,isolated row,open,HOLD
+THROUGH,S4,CLK.4,"no tail, head or local load",open,HOLD
+TAIL,S5,S6,isolated row,open,HOLD
+THROUGH,S5,S6,"no tail, head or local load",open,HOLD
+TAIL,S5,S7,isolated row,open,HOLD
+THROUGH,S5,S7,"no tail, head or local load",open,HOLD
+TAIL,S5,S8,isolated row,open,HOLD
+THROUGH,S5,S8,"no tail, head or local load",open,HOLD
+TAIL,S5,S9,isolated row,open,HOLD
+THROUGH,S5,S9,"no tail, head or local load",open,HOLD
+TAIL,S5,S10,isolated row,open,HOLD
+THROUGH,S5,S10,"no tail, head or local load",open,HOLD
+TAIL,S5,S11,isolated row,open,HOLD
+THROUGH,S5,S11,"no tail, head or local load",open,HOLD
+TAIL,S5,S12,isolated row,open,HOLD
+THROUGH,S5,S12,"no tail, head or local load",open,HOLD
+TAIL,S5,CLK.1,isolated row,open,HOLD
+THROUGH,S5,CLK.1,"no tail, head or local load",open,HOLD
+TAIL,S5,CLK.2,isolated row,open,HOLD
+THROUGH,S5,CLK.2,"no tail, head or local load",open,HOLD
+TAIL,S5,CLK.3,isolated row,open,HOLD
+THROUGH,S5,CLK.3,"no tail, head or local load",open,HOLD
+TAIL,S5,CLK.4,isolated row,open,HOLD
+THROUGH,S5,CLK.4,"no tail, head or local load",open,HOLD
+TAIL,S6,S7,isolated row,open,HOLD
+THROUGH,S6,S7,"no tail, head or local load",open,HOLD
+TAIL,S6,S8,isolated row,open,HOLD
+THROUGH,S6,S8,"no tail, head or local load",open,HOLD
+TAIL,S6,S9,isolated row,open,HOLD
+THROUGH,S6,S9,"no tail, head or local load",open,HOLD
+TAIL,S6,S10,isolated row,open,HOLD
+THROUGH,S6,S10,"no tail, head or local load",open,HOLD
+TAIL,S6,S11,isolated row,open,HOLD
+THROUGH,S6,S11,"no tail, head or local load",open,HOLD
+TAIL,S6,S12,isolated row,open,HOLD
+THROUGH,S6,S12,"no tail, head or local load",open,HOLD
+TAIL,S6,CLK.1,isolated row,open,HOLD
+THROUGH,S6,CLK.1,"no tail, head or local load",open,HOLD
+TAIL,S6,CLK.2,isolated row,open,HOLD
+THROUGH,S6,CLK.2,"no tail, head or local load",open,HOLD
+TAIL,S6,CLK.3,isolated row,open,HOLD
+THROUGH,S6,CLK.3,"no tail, head or local load",open,HOLD
+TAIL,S6,CLK.4,isolated row,open,HOLD
+THROUGH,S6,CLK.4,"no tail, head or local load",open,HOLD
+TAIL,S7,S8,isolated row,R1302,HOLD
+THROUGH,S7,S8,"no tail, head or local load",open,HOLD
+TAIL,S7,S9,isolated row,open,HOLD
+THROUGH,S7,S9,"no tail, head or local load",open,HOLD
+TAIL,S7,S10,isolated row,open,HOLD
+THROUGH,S7,S10,"no tail, head or local load",open,HOLD
+TAIL,S7,S11,isolated row,open,HOLD
+THROUGH,S7,S11,"no tail, head or local load",open,HOLD
+TAIL,S7,S12,isolated row,open,HOLD
+THROUGH,S7,S12,"no tail, head or local load",open,HOLD
+TAIL,S7,CLK.1,isolated row,open,HOLD
+THROUGH,S7,CLK.1,"no tail, head or local load",open,HOLD
+TAIL,S7,CLK.2,isolated row,open,HOLD
+THROUGH,S7,CLK.2,"no tail, head or local load",open,HOLD
+TAIL,S7,CLK.3,isolated row,open,HOLD
+THROUGH,S7,CLK.3,"no tail, head or local load",open,HOLD
+TAIL,S7,CLK.4,isolated row,open,HOLD
+THROUGH,S7,CLK.4,"no tail, head or local load",open,HOLD
+TAIL,S8,S9,isolated row,open,HOLD
+THROUGH,S8,S9,"no tail, head or local load",open,HOLD
+TAIL,S8,S10,isolated row,open,HOLD
+THROUGH,S8,S10,"no tail, head or local load",open,HOLD
+TAIL,S8,S11,isolated row,open,HOLD
+THROUGH,S8,S11,"no tail, head or local load",open,HOLD
+TAIL,S8,S12,isolated row,open,HOLD
+THROUGH,S8,S12,"no tail, head or local load",open,HOLD
+TAIL,S8,CLK.1,isolated row,open,HOLD
+THROUGH,S8,CLK.1,"no tail, head or local load",open,HOLD
+TAIL,S8,CLK.2,isolated row,open,HOLD
+THROUGH,S8,CLK.2,"no tail, head or local load",open,HOLD
+TAIL,S8,CLK.3,isolated row,open,HOLD
+THROUGH,S8,CLK.3,"no tail, head or local load",open,HOLD
+TAIL,S8,CLK.4,isolated row,open,HOLD
+THROUGH,S8,CLK.4,"no tail, head or local load",open,HOLD
+TAIL,S9,S10,isolated row,R1303,HOLD
+THROUGH,S9,S10,"no tail, head or local load",open,HOLD
+TAIL,S9,S11,isolated row,open,HOLD
+THROUGH,S9,S11,"no tail, head or local load",open,HOLD
+TAIL,S9,S12,isolated row,open,HOLD
+THROUGH,S9,S12,"no tail, head or local load",open,HOLD
+TAIL,S9,CLK.1,isolated row,open,HOLD
+THROUGH,S9,CLK.1,"no tail, head or local load",open,HOLD
+TAIL,S9,CLK.2,isolated row,open,HOLD
+THROUGH,S9,CLK.2,"no tail, head or local load",open,HOLD
+TAIL,S9,CLK.3,isolated row,open,HOLD
+THROUGH,S9,CLK.3,"no tail, head or local load",open,HOLD
+TAIL,S9,CLK.4,isolated row,open,HOLD
+THROUGH,S9,CLK.4,"no tail, head or local load",open,HOLD
+TAIL,S10,S11,isolated row,open,HOLD
+THROUGH,S10,S11,"no tail, head or local load",open,HOLD
+TAIL,S10,S12,isolated row,open,HOLD
+THROUGH,S10,S12,"no tail, head or local load",open,HOLD
+TAIL,S10,CLK.1,isolated row,open,HOLD
+THROUGH,S10,CLK.1,"no tail, head or local load",open,HOLD
+TAIL,S10,CLK.2,isolated row,open,HOLD
+THROUGH,S10,CLK.2,"no tail, head or local load",open,HOLD
+TAIL,S10,CLK.3,isolated row,open,HOLD
+THROUGH,S10,CLK.3,"no tail, head or local load",open,HOLD
+TAIL,S10,CLK.4,isolated row,open,HOLD
+THROUGH,S10,CLK.4,"no tail, head or local load",open,HOLD
+TAIL,S11,S12,isolated row,open,HOLD
+THROUGH,S11,S12,"no tail, head or local load",open,HOLD
+TAIL,S11,CLK.1,isolated row,open,HOLD
+THROUGH,S11,CLK.1,"no tail, head or local load",open,HOLD
+TAIL,S11,CLK.2,isolated row,open,HOLD
+THROUGH,S11,CLK.2,"no tail, head or local load",open,HOLD
+TAIL,S11,CLK.3,isolated row,open,HOLD
+THROUGH,S11,CLK.3,"no tail, head or local load",open,HOLD
+TAIL,S11,CLK.4,isolated row,open,HOLD
+THROUGH,S11,CLK.4,"no tail, head or local load",open,HOLD
+TAIL,S12,CLK.1,isolated row,open,HOLD
+THROUGH,S12,CLK.1,"no tail, head or local load",open,HOLD
+TAIL,S12,CLK.2,isolated row,open,HOLD
+THROUGH,S12,CLK.2,"no tail, head or local load",open,HOLD
+TAIL,S12,CLK.3,isolated row,open,HOLD
+THROUGH,S12,CLK.3,"no tail, head or local load",open,HOLD
+TAIL,S12,CLK.4,isolated row,open,HOLD
+THROUGH,S12,CLK.4,"no tail, head or local load",open,HOLD
+TAIL,CLK.1,CLK.2,isolated row,open,HOLD
+THROUGH,CLK.1,CLK.2,"no tail, head or local load",open,HOLD
+TAIL,CLK.1,CLK.3,isolated row,open,HOLD
+THROUGH,CLK.1,CLK.3,"no tail, head or local load",open,HOLD
+TAIL,CLK.1,CLK.4,isolated row,open,HOLD
+THROUGH,CLK.1,CLK.4,"no tail, head or local load",open,HOLD
+TAIL,CLK.2,CLK.3,isolated row,R1803,HOLD
+THROUGH,CLK.2,CLK.3,"no tail, head or local load",open,HOLD
+TAIL,CLK.2,CLK.4,isolated row,open,HOLD
+THROUGH,CLK.2,CLK.4,"no tail, head or local load",open,HOLD
+TAIL,CLK.3,CLK.4,isolated row,open,HOLD
+THROUGH,CLK.3,CLK.4,"no tail, head or local load",open,HOLD
