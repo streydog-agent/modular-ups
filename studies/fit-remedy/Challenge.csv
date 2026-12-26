@@ -1,0 +1,41 @@
+condition,flag_A,flag_B,both_high,challenge,permit,status
+absent,0,0,0,missing proof,0,HOLD
+absent,0,1,0,missing proof,0,HOLD
+absent,1,0,0,missing proof,0,HOLD
+absent,1,1,1,needs independent identity and custody,0,HOLD
+reversed,0,0,0,missing proof,0,HOLD
+reversed,0,1,0,missing proof,0,HOLD
+reversed,1,0,0,missing proof,0,HOLD
+reversed,1,1,1,needs independent identity and custody,0,HOLD
+off axis,0,0,0,missing proof,0,HOLD
+off axis,0,1,0,missing proof,0,HOLD
+off axis,1,0,0,missing proof,0,HOLD
+off axis,1,1,1,needs independent identity and custody,0,HOLD
+open A,0,0,0,missing proof,0,HOLD
+open A,0,1,0,missing proof,0,HOLD
+open A,1,0,0,missing proof,0,HOLD
+open A,1,1,1,needs independent identity and custody,0,HOLD
+open B,0,0,0,missing proof,0,HOLD
+open B,0,1,0,missing proof,0,HOLD
+open B,1,0,0,missing proof,0,HOLD
+open B,1,1,1,needs independent identity and custody,0,HOLD
+both forged,0,0,0,missing proof,0,HOLD
+both forged,0,1,0,missing proof,0,HOLD
+both forged,1,0,0,missing proof,0,HOLD
+both forged,1,1,1,needs independent identity and custody,0,HOLD
+single retainer,0,0,0,missing proof,0,HOLD
+single retainer,0,1,0,missing proof,0,HOLD
+single retainer,1,0,0,missing proof,0,HOLD
+single retainer,1,1,1,needs independent identity and custody,0,HOLD
+full seat,0,0,0,missing proof,0,HOLD
+full seat,0,1,0,missing proof,0,HOLD
+full seat,1,0,0,missing proof,0,HOLD
+full seat,1,1,1,needs independent identity and custody,0,HOLD
+duplicate key,0,0,0,missing proof,0,HOLD
+duplicate key,0,1,0,missing proof,0,HOLD
+duplicate key,1,0,0,missing proof,0,HOLD
+duplicate key,1,1,1,needs independent identity and custody,0,HOLD
+pod present,0,0,0,missing proof,0,HOLD
+pod present,0,1,0,missing proof,0,HOLD
+pod present,1,0,0,missing proof,0,HOLD
+pod present,1,1,1,needs independent identity and custody,0,HOLD
