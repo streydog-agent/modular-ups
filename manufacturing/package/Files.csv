@@ -1,112 +1,133 @@
 sequence,topic,document,relative_path,permission
 001,Scope,Illustrated guide,START-HERE.pdf,HOLD
-002,Scope,Applicability,manufacturing/package/Applicability.csv,HOLD
-003,Scope,Stage decisions,engineering/Signoff.csv,HOLD
-004,Scope,Builder guide,BUILD_PACKAGE.md,HOLD
-005,Scope,Checklist,verification/kit-deliverables.csv,HOLD
-006,Scope,Checks,manufacturing/package/README.md,HOLD
-007,Purchasing,Cost explorer,manufacturing/purchasing/index.html,HOLD
-008,Purchasing,Order model,manufacturing/purchasing/Order.csv,HOLD
-009,Purchasing,Allocation,manufacturing/purchasing/Allocation.csv,HOLD
-010,Purchasing,Totals,manufacturing/purchasing/Totals.csv,HOLD
-011,Purchasing,Supplier packets,manufacturing/purchasing/Packets.md,HOLD
-012,Purchasing,Support,manufacturing/purchasing/Bench.csv,HOLD
-013,Purchasing,Exclusions,manufacturing/purchasing/Exclusions.csv,HOLD
-014,Purchasing,Gaps,manufacturing/purchasing/Gaps.csv,HOLD
-015,Purchasing,Actions,manufacturing/purchasing/Actions.csv,HOLD
-016,PCB Power,Schematic,manufacturing/pcba/HOLD/Power/Schematic.pdf,HOLD
-017,PCB Power,Print,manufacturing/pcba/HOLD/Power/Drawing.pdf,HOLD
-018,PCB Power,BOM,manufacturing/pcba/HOLD/Power/Assembly.csv,HOLD
-019,PCB Power,Pads,manufacturing/pcba/HOLD/Power/Pads.csv,HOLD
-020,PCB Power,X2 and NC,manufacturing/pcba/HOLD/Power/cam/,HOLD
-021,PCB Control,Schematic,manufacturing/pcba/HOLD/Control/Schematic.pdf,HOLD
-022,PCB Control,Print,manufacturing/pcba/HOLD/Control/Drawing.pdf,HOLD
-023,PCB Control,BOM,manufacturing/pcba/HOLD/Control/Assembly.csv,HOLD
-024,PCB Control,Pads,manufacturing/pcba/HOLD/Control/Pads.csv,HOLD
-025,PCB Control,X2 and NC,manufacturing/pcba/HOLD/Control/cam/,HOLD
-026,PCB Supervisor,Schematic,manufacturing/pcba/HOLD/Supervisor/Schematic.pdf,HOLD
-027,PCB Supervisor,Print,manufacturing/pcba/HOLD/Supervisor/Drawing.pdf,HOLD
-028,PCB Supervisor,BOM,manufacturing/pcba/HOLD/Supervisor/Assembly.csv,HOLD
-029,PCB Supervisor,Pads,manufacturing/pcba/HOLD/Supervisor/Pads.csv,HOLD
-030,PCB Supervisor,X2 and NC,manufacturing/pcba/HOLD/Supervisor/cam/,HOLD
-031,PCB ClockHead,Schematic,manufacturing/pcba/HOLD/ClockHead/Schematic.pdf,HOLD
-032,PCB ClockHead,Print,manufacturing/pcba/HOLD/ClockHead/Drawing.pdf,HOLD
-033,PCB ClockHead,BOM,manufacturing/pcba/HOLD/ClockHead/Assembly.csv,HOLD
-034,PCB ClockHead,Pads,manufacturing/pcba/HOLD/ClockHead/Pads.csv,HOLD
-035,PCB ClockHead,X2 and NC,manufacturing/pcba/HOLD/ClockHead/cam/,HOLD
-036,PCB Carrier,Schematic,manufacturing/pcba/HOLD/Carrier/Schematic.pdf,HOLD
-037,PCB Carrier,Print,manufacturing/pcba/HOLD/Carrier/Drawing.pdf,HOLD
-038,PCB Carrier,BOM,manufacturing/pcba/HOLD/Carrier/Assembly.csv,HOLD
-039,PCB Carrier,Pads,manufacturing/pcba/HOLD/Carrier/Pads.csv,HOLD
-040,PCB Carrier,X2 and NC,manufacturing/pcba/HOLD/Carrier/cam/,HOLD
-041,PCB Tail,Schematic,manufacturing/pcba/HOLD/Tail/Schematic.pdf,HOLD
-042,PCB Tail,Print,manufacturing/pcba/HOLD/Tail/Drawing.pdf,HOLD
-043,PCB Tail,BOM,manufacturing/pcba/HOLD/Tail/Assembly.csv,HOLD
-044,PCB Tail,Pads,manufacturing/pcba/HOLD/Tail/Pads.csv,HOLD
-045,PCB Tail,X2 and NC,manufacturing/pcba/HOLD/Tail/cam/,HOLD
-046,Electronics,Electronics atlas,compact-atlas/index.html,HOLD
-047,Electronics,Stack,manufacturing/pcba/Stack.csv,HOLD
-048,Electronics,Inhibits,manufacturing/pcba/OpenLinks.csv,HOLD
-049,Electronics,Stencil,manufacturing/pcba/Stencil.pdf,HOLD
-050,Electronics,Native projects,manufacturing/pcba/README.md,HOLD
-051,Electronics,I1 interface map,consolidation/interfaces/Interfaces.pdf,HOLD
-052,Electronics,I1 net records,consolidation/interfaces/Handoff.csv,HOLD
-053,Housing,K01 book,compact-kit/Assembly.pdf,HOLD
-054,Housing,Packed CAD,compact-kit/Packed.FCStd,HOLD
-055,Housing,Deployed CAD,compact-kit/Deployed.FCStd,HOLD
-056,Housing,Both STEP exports,compact-kit/README.md,HOLD
-057,Housing,K01 changes,compact-kit/ECN.csv,HOLD
-058,Housing,Source book,manufacturing/source/Assembly.pdf,HOLD
-059,Housing,Head book,manufacturing/controller/Assembly.pdf,HOLD
-060,Housing,Shared prints,manufacturing/kit-hardware/Drawings.pdf,HOLD
-061,Housing,Joint schedule,manufacturing/mechanical/Fasteners.csv,HOLD
-062,Housing,Case study,studies/kit-tolerances/Case.csv,HOLD
-063,Wiring,Harness book,manufacturing/harnesses/Harness.pdf,HOLD
-064,Wiring,Connections,manufacturing/harnesses/Connections.csv,HOLD
-065,Wiring,Endpoints,manufacturing/harnesses/Ends.csv,HOLD
-066,Wiring,I1 ports,manufacturing/harnesses/PortMap.csv,HOLD
-067,Wiring,Process gaps,manufacturing/harnesses/Tooling.csv,HOLD
-068,Wiring,C01 drawings,manufacturing/custom-parts/Drawings.pdf,HOLD
-069,Wiring,C01 inspections,manufacturing/custom-parts/Inspection.csv,HOLD
-070,Controls,Device roles,firmware/kit/Devices.csv,HOLD
-071,Controls,Calibration,firmware/kit/Calibration.csv,HOLD
-072,Controls,Build identities,firmware/kit/Artifacts.csv,HOLD
-073,Controls,Programming boundaries,firmware/kit/Programming.md,HOLD
-074,Controls,Portable tools,firmware/kit/Tools.csv,HOLD
-075,Desk,BT01 manual,manufacturing/build-test/Bench.pdf,HOLD
-076,Desk,Route,manufacturing/build-test/Route.csv,HOLD
-077,Desk,Sheets,manufacturing/build-test/Steps.csv,HOLD
-078,Desk,Tests,manufacturing/build-test/Tests.csv,HOLD
-079,Desk,Fixtures,manufacturing/build-test/Fixtures.csv,HOLD
-080,Desk,Decision form,studies/stage-permissions/Decision.csv,HOLD
-081,Desk,BT01 instructions,manufacturing/build-test/README.md,HOLD
-082,Forms,AsBuilt,manufacturing/build-test/forms/AsBuilt.csv,HOLD
-083,Forms,Build,manufacturing/build-test/forms/Build.csv,HOLD
-084,Forms,Common,manufacturing/build-test/forms/Common.csv,HOLD
-085,Forms,Custody,manufacturing/build-test/forms/Custody.csv,HOLD
-086,Forms,Deviation,manufacturing/build-test/forms/Deviation.csv,HOLD
-087,Forms,Identity,manufacturing/build-test/forms/Identity.csv,HOLD
-088,Forms,Joint,manufacturing/build-test/forms/Joint.csv,HOLD
-089,Forms,Limit,manufacturing/build-test/forms/Limit.csv,HOLD
-090,Forms,Loom,manufacturing/build-test/forms/Loom.csv,HOLD
-091,Forms,Meter,manufacturing/build-test/forms/Meter.csv,HOLD
-092,Forms,Packout,manufacturing/build-test/forms/Packout.csv,HOLD
-093,Forms,Receipt,manufacturing/build-test/forms/Receipt.csv,HOLD
-094,Forms,Runs,manufacturing/build-test/forms/Runs.csv,HOLD
-095,Forms,Settings,manufacturing/build-test/forms/Settings.csv,HOLD
-096,Forms,TraceIndex,manufacturing/build-test/forms/TraceIndex.csv,HOLD
-097,Forms,Traveler,manufacturing/build-test/forms/Traveler.csv,HOLD
-098,Evidence,18 concerns,reviews/architecture/Concerns.csv,HOLD
-099,Evidence,121 references,reviews/architecture/Trace.csv,HOLD
-100,Evidence,Stage conditions,studies/stage-permissions/Evidence.csv,HOLD
-101,Evidence,Inert fixtures,studies/inert-evidence/Fixtures.pdf,HOLD
-102,Evidence,Witness plan,studies/inert-evidence/Matrix.csv,HOLD
-103,Evidence,Replay exceptions,studies/active-checks/Replay.csv,HOLD
-104,Evidence,Roadmap,ROADMAP.md,HOLD
-105,Evidence,Traceability,TRACEABILITY.md,HOLD
-106,Variants,R2 study,studies/power-remedy/README.md,HOLD
-107,Variants,FM01 report,studies/fit-remedy/Review.pdf,HOLD
-108,Variants,Q01 study,studies/shunt-selection/README.md,HOLD
-109,Variants,Short CAN tap,manufacturing/harnesses/Tap.csv,HOLD
-110,Variants,Expansion study,manufacturing/purchasing/ExpansionStudy.csv,HOLD
-111,Variants,Expansion model,studies/kit-tolerances/Expansion.step,HOLD
+002,Scope,Read first · corrections,manufacturing/package/Review-notes.pdf,HOLD
+003,Scope,Review source,reviews/prototype/Corrections.md,HOLD
+004,Scope,First ZIP review,reviews/prototype/README.md,HOLD
+005,Scope,Applicability,manufacturing/package/Applicability.csv,HOLD
+006,Scope,Stage decisions,engineering/Signoff.csv,HOLD
+007,Scope,Builder guide,BUILD_PACKAGE.md,HOLD
+008,Scope,Checklist,verification/kit-deliverables.csv,HOLD
+009,Scope,Checks,manufacturing/package/README.md,HOLD
+010,Purchasing,Review corrections,manufacturing/package/Review-notes.pdf,HOLD
+011,Purchasing,Supplier holds,reviews/prototype/PacketStops.csv,HOLD
+012,Purchasing,Reconciled packets,reviews/prototype/Packets.csv,HOLD
+013,Purchasing,Cost explorer,manufacturing/purchasing/index.html,HOLD
+014,Purchasing,Order model,manufacturing/purchasing/Order.csv,HOLD
+015,Purchasing,Allocation,manufacturing/purchasing/Allocation.csv,HOLD
+016,Purchasing,Totals,manufacturing/purchasing/Totals.csv,HOLD
+017,Purchasing,Supplier packets,manufacturing/purchasing/Packets.md,HOLD
+018,Purchasing,Support,manufacturing/purchasing/Bench.csv,HOLD
+019,Purchasing,Exclusions,manufacturing/purchasing/Exclusions.csv,HOLD
+020,Purchasing,Gaps,manufacturing/purchasing/Gaps.csv,HOLD
+021,Purchasing,Actions,manufacturing/purchasing/Actions.csv,HOLD
+022,PCB Power,Schematic,manufacturing/pcba/HOLD/Power/Schematic.pdf,HOLD
+023,PCB Power,Print,manufacturing/pcba/HOLD/Power/Drawing.pdf,HOLD
+024,PCB Power,BOM,manufacturing/pcba/HOLD/Power/Assembly.csv,HOLD
+025,PCB Power,Pads,manufacturing/pcba/HOLD/Power/Pads.csv,HOLD
+026,PCB Power,X2 and NC,manufacturing/pcba/HOLD/Power/cam/,HOLD
+027,PCB Control,Schematic,manufacturing/pcba/HOLD/Control/Schematic.pdf,HOLD
+028,PCB Control,Print,manufacturing/pcba/HOLD/Control/Drawing.pdf,HOLD
+029,PCB Control,BOM,manufacturing/pcba/HOLD/Control/Assembly.csv,HOLD
+030,PCB Control,Pads,manufacturing/pcba/HOLD/Control/Pads.csv,HOLD
+031,PCB Control,X2 and NC,manufacturing/pcba/HOLD/Control/cam/,HOLD
+032,PCB Supervisor,Schematic,manufacturing/pcba/HOLD/Supervisor/Schematic.pdf,HOLD
+033,PCB Supervisor,Print,manufacturing/pcba/HOLD/Supervisor/Drawing.pdf,HOLD
+034,PCB Supervisor,BOM,manufacturing/pcba/HOLD/Supervisor/Assembly.csv,HOLD
+035,PCB Supervisor,Pads,manufacturing/pcba/HOLD/Supervisor/Pads.csv,HOLD
+036,PCB Supervisor,X2 and NC,manufacturing/pcba/HOLD/Supervisor/cam/,HOLD
+037,PCB ClockHead,Schematic,manufacturing/pcba/HOLD/ClockHead/Schematic.pdf,HOLD
+038,PCB ClockHead,Print,manufacturing/pcba/HOLD/ClockHead/Drawing.pdf,HOLD
+039,PCB ClockHead,BOM,manufacturing/pcba/HOLD/ClockHead/Assembly.csv,HOLD
+040,PCB ClockHead,Pads,manufacturing/pcba/HOLD/ClockHead/Pads.csv,HOLD
+041,PCB ClockHead,X2 and NC,manufacturing/pcba/HOLD/ClockHead/cam/,HOLD
+042,PCB Carrier,Schematic,manufacturing/pcba/HOLD/Carrier/Schematic.pdf,HOLD
+043,PCB Carrier,Print,manufacturing/pcba/HOLD/Carrier/Drawing.pdf,HOLD
+044,PCB Carrier,BOM,manufacturing/pcba/HOLD/Carrier/Assembly.csv,HOLD
+045,PCB Carrier,Pads,manufacturing/pcba/HOLD/Carrier/Pads.csv,HOLD
+046,PCB Carrier,X2 and NC,manufacturing/pcba/HOLD/Carrier/cam/,HOLD
+047,PCB Tail,Schematic,manufacturing/pcba/HOLD/Tail/Schematic.pdf,HOLD
+048,PCB Tail,Print,manufacturing/pcba/HOLD/Tail/Drawing.pdf,HOLD
+049,PCB Tail,BOM,manufacturing/pcba/HOLD/Tail/Assembly.csv,HOLD
+050,PCB Tail,Pads,manufacturing/pcba/HOLD/Tail/Pads.csv,HOLD
+051,PCB Tail,X2 and NC,manufacturing/pcba/HOLD/Tail/cam/,HOLD
+052,Electronics,Electronics atlas,compact-atlas/index.html,HOLD
+053,Electronics,Stack,manufacturing/pcba/Stack.csv,HOLD
+054,Electronics,30 named omissions,manufacturing/package/Omissions.csv,HOLD
+055,Electronics,31 more exclusions,manufacturing/package/AdditionalDNP.csv,HOLD
+056,Electronics,Board links,manufacturing/pcba/OpenLinks.csv,HOLD
+057,Electronics,I1 pins,consolidation/interfaces/Pins.csv,HOLD
+058,Electronics,Stencil,manufacturing/pcba/Stencil.pdf,HOLD
+059,Electronics,Native projects,manufacturing/pcba/README.md,HOLD
+060,Electronics,I1 interface map,consolidation/interfaces/Interfaces.pdf,HOLD
+061,Electronics,I1 net records,consolidation/interfaces/Handoff.csv,HOLD
+062,Housing,Paired views,manufacturing/package/Poses.pdf,HOLD
+063,Housing,K01 book,compact-kit/Assembly.pdf,HOLD
+064,Housing,Packed CAD,compact-kit/Packed.FCStd,HOLD
+065,Housing,Deployed CAD,compact-kit/Deployed.FCStd,HOLD
+066,Housing,Both STEP exports,compact-kit/README.md,HOLD
+067,Housing,K01 changes,compact-kit/ECN.csv,HOLD
+068,Housing,Source book,manufacturing/source/Assembly.pdf,HOLD
+069,Housing,Head book,manufacturing/controller/Assembly.pdf,HOLD
+070,Housing,Shared prints,manufacturing/kit-hardware/Drawings.pdf,HOLD
+071,Housing,Joint schedule,manufacturing/mechanical/Fasteners.csv,HOLD
+072,Housing,Case study,studies/kit-tolerances/Case.csv,HOLD
+073,Wiring,Harness book,manufacturing/harnesses/Harness.pdf,HOLD
+074,Wiring,Connections,manufacturing/harnesses/Connections.csv,HOLD
+075,Wiring,Endpoints,manufacturing/harnesses/Ends.csv,HOLD
+076,Wiring,I1 ports,manufacturing/harnesses/PortMap.csv,HOLD
+077,Wiring,Process gaps,manufacturing/harnesses/Tooling.csv,HOLD
+078,Wiring,C502 forming,studies/apl90-mount/AP90.svg,HOLD
+079,Wiring,C01 drawings,manufacturing/custom-parts/Drawings.pdf,HOLD
+080,Wiring,C01 inspections,manufacturing/custom-parts/Inspection.csv,HOLD
+081,Controls,Device roles,firmware/kit/Devices.csv,HOLD
+082,Controls,Calibration,firmware/kit/Calibration.csv,HOLD
+083,Controls,Build identities,firmware/kit/Artifacts.csv,HOLD
+084,Controls,Programming boundaries,firmware/kit/Programming.md,HOLD
+085,Controls,Portable tools,firmware/kit/Tools.csv,HOLD
+086,Desk,Review corrections,manufacturing/package/Review-notes.pdf,HOLD
+087,Desk,BT01 manual,manufacturing/build-test/Bench.pdf,HOLD
+088,Desk,Assembly holds,reviews/prototype/Stops.csv,HOLD
+089,Desk,Gate holds,reviews/prototype/GateStops.csv,HOLD
+090,Desk,Visit index,reviews/prototype/Visits.csv,HOLD
+091,Desk,Route,manufacturing/build-test/Route.csv,HOLD
+092,Desk,Sheets,manufacturing/build-test/Steps.csv,HOLD
+093,Desk,Tests,manufacturing/build-test/Tests.csv,HOLD
+094,Desk,Fixtures,manufacturing/build-test/Fixtures.csv,HOLD
+095,Desk,Decision form,studies/stage-permissions/Decision.csv,HOLD
+096,Desk,BT01 instructions,manufacturing/build-test/README.md,HOLD
+097,Forms,Articles,reviews/prototype/forms/Articles.csv,HOLD
+098,Forms,JawIdentity,reviews/prototype/forms/JawIdentity.csv,HOLD
+099,Forms,JawPairs,reviews/prototype/forms/JawPairs.csv,HOLD
+100,Forms,Stock,reviews/prototype/forms/Stock.csv,HOLD
+101,Forms,TailPairs,reviews/prototype/forms/TailPairs.csv,HOLD
+102,Forms,TailPins,reviews/prototype/forms/TailPins.csv,HOLD
+103,Forms,AsBuilt,manufacturing/build-test/forms/AsBuilt.csv,HOLD
+104,Forms,Build,manufacturing/build-test/forms/Build.csv,HOLD
+105,Forms,Common,manufacturing/build-test/forms/Common.csv,HOLD
+106,Forms,Custody,manufacturing/build-test/forms/Custody.csv,HOLD
+107,Forms,Deviation,manufacturing/build-test/forms/Deviation.csv,HOLD
+108,Forms,Identity,manufacturing/build-test/forms/Identity.csv,HOLD
+109,Forms,Joint,manufacturing/build-test/forms/Joint.csv,HOLD
+110,Forms,Limit,manufacturing/build-test/forms/Limit.csv,HOLD
+111,Forms,Loom,manufacturing/build-test/forms/Loom.csv,HOLD
+112,Forms,Meter,manufacturing/build-test/forms/Meter.csv,HOLD
+113,Forms,Packout,manufacturing/build-test/forms/Packout.csv,HOLD
+114,Forms,Receipt,manufacturing/build-test/forms/Receipt.csv,HOLD
+115,Forms,Runs,manufacturing/build-test/forms/Runs.csv,HOLD
+116,Forms,Settings,manufacturing/build-test/forms/Settings.csv,HOLD
+117,Forms,TraceIndex,manufacturing/build-test/forms/TraceIndex.csv,HOLD
+118,Forms,Traveler,manufacturing/build-test/forms/Traveler.csv,HOLD
+119,Evidence,18 concerns,reviews/architecture/Concerns.csv,HOLD
+120,Evidence,121 references,reviews/architecture/Trace.csv,HOLD
+121,Evidence,Stage conditions,studies/stage-permissions/Evidence.csv,HOLD
+122,Evidence,Inert fixtures,studies/inert-evidence/Fixtures.pdf,HOLD
+123,Evidence,Witness plan,studies/inert-evidence/Matrix.csv,HOLD
+124,Evidence,Replay exceptions,studies/active-checks/Replay.csv,HOLD
+125,Evidence,Roadmap,ROADMAP.md,HOLD
+126,Evidence,Traceability,TRACEABILITY.md,HOLD
+127,Variants,R2 study,studies/power-remedy/README.md,HOLD
+128,Variants,FM01 report,studies/fit-remedy/Review.pdf,HOLD
+129,Variants,Q01 study,studies/shunt-selection/README.md,HOLD
+130,Variants,Short CAN tap,manufacturing/harnesses/Tap.csv,HOLD
+131,Variants,Expansion study,manufacturing/purchasing/ExpansionStudy.csv,HOLD
+132,Variants,Expansion model,studies/kit-tolerances/Expansion.step,HOLD

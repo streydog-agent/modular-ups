@@ -98,6 +98,7 @@ for j,(n,t) in enumerate([('10 boards','6 routed designs'),('20.069 L','Adverse 
 rule(604)
 tx(L,631,'Open index.html from the extracted folder',14,'B',navy)
 para(L,652,'Select a review topic, trace a component in the board atlas or look up an assembly sheet and test record. Keep the folders together. Use the full edition for native sources and the complete audit.',U,10.3,15,698)
+tx(L,696,'If local files are blocked, use the loopback instructions in CANDIDATE.txt.',9.6,'S',teal)
 for i,(name,p) in enumerate([('Board map','2'),('Packed kit','3'),('Costs','4'),('Test records','5'),('Blockers','6')]):
     x=L+i*105.8
     box(x,715,98,37,shade);tx(x+8,738,p,11,'B',teal);tx(x+24,738,name,9,'S',navy)
@@ -127,8 +128,8 @@ table(400,['DESIGN','COUNT','REVISION','FITS / CARD','ROLE'],[
 ('ClockHead','1','S18-front','12','Isolated master reference'),
 ('Carrier','1','I1','1','Inhibited auxiliary supply'),
 ('Tail','1','L3.2','4','Combined termination')],[8,106,167,250,341],25)
-section(605,'Check the fitted population before reading the plots','The ten cards account for 1,249 placements. I1 owns U2501. Keep JP602, R535, R546, R8405 and R8408 open on each Control, ten sites open on Supervisor and R2504 open on Carrier. JP401 remains open separately. The two-card station still lacks installed protection hardware.',680)
-warn(693,70,'Use the R1 pair only for this review.','Earlier Control C, the original rear-entry clock and the separate Q01 and R2 studies have different connections or footprints. Mixing their CAM, solder masks or placement files invalidates the review.')
+section(605,'Check the fitted population before reading the plots','The ten cards have 1,249 fits including U2501. Keep five links open on each Control, ten on Supervisor and R2504 on Carrier. Add three JP401 barriers and one Brake R5016 to those 26 omissions. Also exclude 30 further I1 links and the U90067 serial option. See both omission registers.',680)
+warn(693,70,'Read the review corrections before the purchasing or assembly files.','Use the R1 pair only. Omit all links in Omissions.csv and AdditionalDNP.csv under manufacturing/package. Keep Q01, R2 and earlier Control C layouts separate.')
 footer(2,'compact-atlas/index.html  /  manufacturing/pcba/HOLD/Power/Pads.csv')
 # 03
 title(3,'Mechanical','What travels in the case?','Three source housings, head, tail, covers, restraints, the 450 W class dock and carrier, six protected clamps and three paired leads. Batteries travel separately.')
@@ -198,3 +199,28 @@ tx(L+12,708,'python3 -B manufacturing/package/verify.py --desk',10,'M',aqua)
 para(L,742,'The highlights edition omits native designs and the desk audit. Neither edition contains a physical approval. Preserve any mismatch and stop review of the affected copy.',U,10,14.5,775)
 footer(6,'reviews/architecture/Concerns.csv  /  studies/power-remedy/  /  manufacturing/package/')
 c.save()
+
+# Two original, unaltered FreeCAD renders on one landscape comparison sheet.
+W,H=1120,818
+L=34
+U=W-2*L
+c=canvas.Canvas(str(root/'manufacturing/package/Poses.pdf'),pagesize=(W,H),pageCompression=1,invariant=True)
+c.setTitle('Modular UPS | K01 transit and deployment')
+c.setAuthor('Modular UPS · Release engineering')
+box(0,0,W,108,navy);box(0,0,W,5,aqua)
+tx(L,34,'MODULAR UPS    /    K01    /    MECHANICAL REVIEW',12,'B',aqua)
+tx(W-L,34,'HOLD    /    NO HARDWARE OR POWER AUTHORIZED',12,'B',gold,'r')
+tx(L,81,'Three battery sources, one travel case',31,'B',white)
+for x,caption in [(L,'01    PACKED   /   UPPER TRAY'),(572,'02    DEPLOYED   /   BATTERIES EXCLUDED')]:
+    tx(x,144,caption,13,'B',teal)
+image('Open',L,162,514)
+image('Deployed',580,162,482)
+# Use remaining white space under the shorter tray render for its scale label.
+tx(L,631,'314 × 282 × 224 mm at nominal dimensions',13,'S',slate)
+tx(L,671,'19.835 L nominal   /   20.069 L at high build',18,'B',navy)
+tx(572,671,'Three clamp pairs   /   two PCBs per source',18,'B',navy)
+para(L,695,'The removable 450 W class appliance and coiled leads sit above the controller, three source housings and coded tail.',503,13,19,745)
+para(572,695,'The 86 mm stations chain to the head and tail. The larger inverter and its additional bank are a separate expansion study.',503,13,19,745)
+box(L,751,U,44,warm);box(L,751,4,44,red)
+tx(L+16,779,'Fit remains open. The high-side case exceeds 20 L before 1,964 unplaced electrical envelopes are integrated.',13,'B',red)
+c.showPage();c.save()

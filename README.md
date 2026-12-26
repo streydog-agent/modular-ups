@@ -2,11 +2,13 @@
 
 **HOLD for engineering review.** Zero units and zero electrical energy authorized. Do not order parts, fabricate, assemble, program, connect batteries or apply power. No independent approval, measured rating or tested kit is available.
 
-[Start here · illustrated guide](START-HERE.pdf) · [Package and review sequence](BUILD_PACKAGE.md) · [Open findings](reviews/architecture/Concerns.csv) · [Stage decisions](engineering/Signoff.csv)
+[Start here · illustrated guide](START-HERE.pdf) · [Packed and deployed](manufacturing/package/Poses.pdf) · [Package and review sequence](BUILD_PACKAGE.md) · [First-lot review](reviews/prototype/README.md) · [Open findings](reviews/architecture/Concerns.csv) · [Stage decisions](engineering/Signoff.csv)
 
 ![Compact K01 study with a dry 450 W carrier, controller, three sources and coded tail](compact-kit/views/Row.png)
 
-**Open [index.html](index.html) after extraction** for the offline review. Trace each board in the [electronics atlas](compact-atlas/index.html), explore the [purchasing estimate](manufacturing/purchasing/index.html) or look up a step, test and record in the [illustrated manual](manufacturing/build-test/Bench.pdf). Keep all folders together. GitHub shows the source of the local HTML tools.
+**Read the [six correction sheets](manufacturing/package/Review-notes.pdf) before P01 or BT01.** The [30 named omissions](manufacturing/package/Omissions.csv) include three JP401 barriers and one Brake R5016 in addition to 26 board positions. Check [31 more I1 exclusions](manufacturing/package/AdditionalDNP.csv) separately. Unplaced circuits cannot earn inspection credit.
+
+**Open [index.html](index.html) after extraction** for the offline review. Trace each board in the [electronics atlas](compact-atlas/index.html), explore the [purchasing estimate](manufacturing/purchasing/index.html) or look up a step, test and record in the [illustrated manual](manufacturing/build-test/Bench.pdf). Keep all folders together. GitHub shows the source of the local HTML tools. If your browser blocks local files, follow the [loopback instructions](manufacturing/package/README.md#open-the-offline-tools).
 
 ## The design under review
 
@@ -30,6 +32,7 @@ The ten routed PCB instances are only part of the system. [Assembly prints and C
 
 * **Volume.** The represented case is 314 × 282 × 224 mm, or 19.835 L nominal. [High-side tolerances](studies/kit-tolerances/) reach 20.069 L before resolving 1,964 unplaced electrical envelopes, missing M3501 key hardware and incomplete cable routes. [FM01](studies/fit-remedy/Review.pdf) reaches 19.916 L in a revised case trial with loose envelopes. It leaves 1,628 working positions unresolved. No complete under-20 L fit has been demonstrated.
 * **Power.** The 240 W source target and inverter nameplate give no operating setting. [Illustrative assumptions](studies/requirements/) allow at most 436 W AC before line losses from three ideal 240 W contributions. No pack profile, chain length or fault response has been qualified. Loss requires shutdown and a new cold session. No live exchange.
+* **Manufacturing.** The Power J7822 mask opening overlaps a via. A Supervisor R0 zone refill changes two inner copper layers. Keep the original exports frozen for comparison.
 * **Cost.** The [planning list](manufacturing/purchasing/) estimates about **$32,400** for the compact product. All 808 lines lack quotes. Additional services, fixtures, spares, freight, tax and unresolved parts are separate. All purchase quantities authorized today are zero.
 * **Variants.** [Q01 shunt](studies/shunt-selection/), [CAN tap](manufacturing/harnesses/Tap.csv), [R2 distributed storage](studies/power-remedy/) and [FM01 fit work](studies/fit-remedy/) are independent studies. No alternative is part of the compact order or CAM. [1,500 W class expansion](studies/kit-tolerances/Expansion.step) requires separate design, packaging and qualification.
 

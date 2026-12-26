@@ -9,7 +9,7 @@ import tempfile
 import zipfile
 
 import hub
-from verify import ROOT,PK,Tags,read,require,digest,inventory,manifest
+from verify import ROOT,PK,Tags,require,digest,inventory,manifest,links,check_scope
 
 GROUPS=[
  ('studies/power-remedy/','Power conversion','R2 study only'),
@@ -53,8 +53,12 @@ def control_files(root,rev,lite):
     ident+='Modular UPS | Engineering review only | 0 units | 0 J\n'
     ident+='No physical work, purchase, programming or operation. No signatures.\n'
     ident+='Read START-HERE.pdf and open index.html. Preserve the original.\n'
+    ident+='Read manufacturing/package/Review-notes.pdf before P01 or BT01.\n'
     ident+='Compare the external ZIP digest first. Verify from the extraction root.\n'
     ident+='python3 -B manufacturing/package/verify.py'+('' if lite else ' --desk')+'\n'
+    ident+='If your browser blocks local files, use this command from the extracted root.\n'
+    ident+='python3 -m http.server 8765 --bind 127.0.0.1\n'
+    ident+='Open http://127.0.0.1:8765/ on this computer. Stop the server with Ctrl+C.\n'
     if lite:
         ident+='Excerpts only. Underlying citations, native files and desk checks require the full edition.\n'
     (root/'CANDIDATE.txt').write_text(ident)
@@ -82,6 +86,35 @@ def brief(full,root):
     for name in sorted(files-set(outputs)):
         (root/name).parent.mkdir(parents=True,exist_ok=True)
         shutil.copyfile(full/name,root/name)
+def challenges(root,lite):
+    # The caller passes an expendable, already-verified ZIP extraction.
+    def reject(check,reason):
+        try:
+            check()
+        except ValueError as error:
+            require(str(error).startswith(reason),'unexpected rejection '+str(error))
+            print('REJECT |',reason)
+        else:
+            raise ValueError('undetected change '+reason)
+    def change(path,before,after,check,message):
+        f=root/path
+        old=f.read_bytes()
+        require(before in old,'mutation sentinel '+path)
+        try:
+            f.write_bytes(old.replace(before,after,1))
+            reject(check,message)
+        finally:
+            f.write_bytes(old)
+    path='manufacturing/purchasing/Order.csv'
+    change(path,b',0,HOLD',b',1,HOLD',lambda:manifest(root),'modified file '+path)
+    change('index.html',b'href="START-HERE.pdf"',b'href="STALE.pdf"',lambda:links(root,['index.html']),'broken link index.html -> STALE.pdf')
+    if not lite:
+        change('engineering/Signoff.csv',b',HOLD',b',PASS',lambda:check_scope(root),'stage progression')
+        change(PK+'Applicability.csv',b',0,0,HOLD',b',1,0,HOLD',lambda:check_scope(root),'application permission')
+    path=root/'START-HERE.pdf'
+    path.rename(root.parent/'withheld.pdf')
+    reject(lambda:manifest(root),'missing START-HERE.pdf')
+
 def write_zip(root,out,rev,lite):
     edition=control_files(root,rev,lite)
     filename='Modular-UPS-'+('Highlights' if lite else 'Review')
@@ -101,18 +134,7 @@ def write_zip(root,out,rev,lite):
         cmd=[sys.executable,'-B',PK+'verify.py']
         subprocess.run(cmd+([] if lite else ['--desk']),cwd=extracted,check=True)
         require(subprocess.run(cmd+['--check-release'],cwd=extracted).returncode==3,'expected denied release')
-        # Only mutate the isolated copy after all positive checks and the denial test.
-        q=extracted/'manufacturing/purchasing/Order.csv'
-        data=q.read_bytes()
-        require(b',0,HOLD' in data,'quantity sentinel')
-        q.write_bytes(data.replace(b',0,HOLD',b',1,HOLD',1))
-        try:
-            manifest(extracted)
-        except ValueError as e:
-            require(str(e)=='modified file manufacturing/purchasing/Order.csv',str(e))
-            print('REJECT | changed release quantity on extracted copy')
-        else:
-            raise ValueError('corruption undetected')
+        challenges(extracted,lite)
     line=digest(path)+'  '+path.name+'\n'
     (out/(path.name+'.sha256')).write_text(line)
     print(line,end='',flush=True)

@@ -106,13 +106,21 @@ def links(root,names):
     for i,row in enumerate(read(root/PK/'Files.csv'),1):
         require(row['sequence']==f'{i:03d}' and row['permission']=='HOLD','file index status')
         total+=local(root,root/'index.html',row['relative_path'])
+    inputs=('Corrections.md','Stops.csv','GateStops.csv','PacketStops.csv')
+    tag=hashlib.sha256(b''.join((root/'reviews/prototype'/k).read_bytes() for k in inputs)).hexdigest().encode()
+    require(tag in (root/PK/'Review-notes.pdf').read_bytes(),'stale corrective sheets')
     print(total,'relative Markdown targets, static HTML links and file index entries resolved')
 
 def check_scope(root):
-    for row in read(root/PK/'Applicability.csv'):
+    scopes=read(root/PK/'Applicability.csv')
+    expect={'Isolated instrument':'260.15','Single source':'7753.09','Compact':'32365.03','Service pool':'123.56','Expansion':'','Fit':'','Alternates':''}
+    require(len(scopes)==len(expect) and {r['scope']:r['planning_cost_USD'] for r in scopes}==expect,'applicability or price drift')
+    checklist=read(root/'verification/kit-deliverables.csv')
+    require(len(checklist)==38 and len({r['Owner issue'] for r in checklist})==38,'incomplete checklist')
+    for row in scopes:
         require((row['lot_units'],row['physical_J'],row['permissions'])==('0','0','HOLD'),'application permission')
         local(root,root/'index.html',row['record'])
-    for row in read(root/'verification/kit-deliverables.csv'):
+    for row in checklist:
         require(row['Status']=='HOLD' and not row['Reviewed by'],'unchecked approval')
         if row['Evidence path']:
             local(root,root/'index.html',row['Evidence path'])
@@ -130,13 +138,14 @@ def check_scope(root):
         for k in ('source','drawing'):
             if row[k]:
                 local(root,root/'index.html',row[k])
-    print('Six stage records, 17 gates, 138 route entries, 45 cards and allocation source links checked')
+    print('61 omission checks, six stage records, 17 gates, 138 route entries, 45 cards and allocation source links checked')
 
 CHECKS=(
     'studies/active-checks/check.py',
     'studies/requirements/check.py',
     'studies/stage-permissions/check.py',
     'reviews/architecture/audit.py',
+    'reviews/prototype/audit.py',
     'manufacturing/pcba/verify.py',
     'manufacturing/purchasing/verify.py',
     'manufacturing/build-test/verify.py',
