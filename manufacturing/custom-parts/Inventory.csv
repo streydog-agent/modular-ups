@@ -1,0 +1,111 @@
+ledger,ref,MPN_or_material,compact_reference_qty,drawing_or_scope,K01_token,Packed,Deployed,description,follow_up,release
+C01,CP-L501,2 x TDK B66335G0000X187 N87 blanks modified by winder,3,manufacturing/custom-parts/Drawings.pdf,MECH_Interfaces,3,3,Insulated-exit 68 uH reactor incl former winding termination blocks and insulation,X01 X02 X03,HOLD
+Mechanical,S05,6061-T651,3,manufacturing/source/drawings/S05.pdf,S05,3,3,Roof and fan pocket,X07 X08 X09 X11,HOLD
+Mechanical,S10,6061-T6,45,manufacturing/source/drawings/S10.pdf,S10,45,45,Duct fin,X07 X08 X09 X11,HOLD
+Mechanical,S11,6061-T6,6,manufacturing/source/drawings/S11.pdf,S11,6,6,Plenum cheek,X07 X08 X09 X11,HOLD
+Mechanical,S12,6061-T6,3,manufacturing/source/drawings/S12.pdf,S12,3,3,Plenum lip,X07 X08 X09 X11,HOLD
+Mechanical,S13,5052-H32,3,manufacturing/source/drawings/S13.pdf,S13,3,3,Duct cap and intake grille,X07 X08 X09 X11,HOLD
+Mechanical,S14,VMQ 50A,9,manufacturing/source/drawings/S14.pdf,S14,9,9,Fan post,X07 X08 X09 X11,HOLD
+Mechanical,S15,VMQ 50A,3,manufacturing/source/drawings/S15.pdf,S15,3,3,Short fan post,X07 X08 X09 X11,HOLD
+Mechanical,S23,Nomex 410,3,manufacturing/source/drawings/S23.pdf,S23,3,3,C502 open sleeve,X06,HOLD
+Mechanical,S24,VMQ 50A,6,manufacturing/source/drawings/S24.pdf,S24,6,6,C502 isolating collar,X06,HOLD
+Mechanical,S25,PEEK 450G,6,manufacturing/source/drawings/S25.pdf,S25,6,6,C502 insulated seat,X06,HOLD
+Mechanical,S26,GAP PAD TGP 3000,12,manufacturing/source/drawings/S26.pdf,S26,12,12,Tab dielectric pad,X04,HOLD
+Mechanical,S27,PEEK 450G,3,manufacturing/source/drawings/S27.pdf,S27,3,3,L501 base shoe,X03,HOLD
+Mechanical,S28,VMQ 50A,12,manufacturing/source/drawings/S28.pdf,S28,12,12,Leadframe retaining collar,X15,HOLD
+Mechanical,S29,PEEK 450G,3,manufacturing/source/drawings/S29.pdf,S29,3,3,Post frame seat,X15,HOLD
+Mechanical,S30,PEEK 450G,3,manufacturing/source/drawings/S30.pdf,S30,3,3,Output frame seat,X15,HOLD
+Mechanical,SH-LF-02,Cu/PEEK RFQ,6,manufacturing/source/README.md,SH-LF-02,6,6,Shunt frame with WSK25122L000DEA,X15,HOLD
+Mechanical,D21,RFQ dual proof,10,manufacturing/source/README.md,D21,10,10,Draw cartridge with captive lock,X13,HOLD
+Mechanical,H02,6061-T651,1,manufacturing/controller/drawings/H02.pdf,H02,1,1,Bank rear spreader,X07 X18 X19 X20,HOLD
+Mechanical,H06,6061-T651,1,manufacturing/controller/drawings/H06.pdf,H06,1,1,Supervisor cover,X07 X18 X19 X20,HOLD
+Mechanical,H08,6061-T6,10,manufacturing/controller/drawings/H08.pdf,H08,10,10,Rear fin,X07 X18 X19 X20,HOLD
+Mechanical,H09,6061-T6,10,manufacturing/controller/drawings/H09.pdf,H09,10,10,Lid fin,X07 X18 X19 X20,HOLD
+Mechanical,H17,VMQ 50A,2,manufacturing/controller/drawings/H17.pdf,H17,2,2,Bank lower saddle,X19 X21,HOLD
+Mechanical,H21,VMQ 50A,2,manufacturing/controller/drawings/H21.pdf,H21,2,2,Bank interstitial web 1,X19 X21,HOLD
+Mechanical,H22,VMQ 50A,2,manufacturing/controller/drawings/H22.pdf,H22,2,2,Bank interstitial web 2,X19 X21,HOLD
+Mechanical,H23,"1.60 nominal placeholder, grade and routing unresolved",1,compact-kit/ECN.csv,MECH_Bank018,1,1,C2101 through C2106 notched bank mounting carrier only,X21,HOLD
+Mechanical,B1401,9GA0412P6G001,3,housings/source/README.md,MECH_Fan,3,3,Sanyo Denki fan candidate,X08 X09,HOLD
+I1,B1401,9GA0412P6G001,0,Cooling,,,,Fan / Fan counted by cooling/housing owner. Verify lead order and speed feedback.,X08 X09,HOLD
+I1,R502,SH-LF-02,0,Front,,,,2m 4T / Counted mounted WSK25122L000DEA in housings/source/Parts.csv. Do not order twice.,X15,HOLD
+I1,R8400,SH-LF-02,0,Front,,,,2m 4T / Counted mounted WSK25122L000DEA in housings/source/Parts.csv. Do not order twice.,X15,HOLD
+PCBA,C502,APL90A821LH080,3,R1 Power,MECH_Power079,3,3,PowerCard:CP_APL90_LH_Formed_P10,X05 X06,HOLD
+PCBA,R501,WSK25125L000DEA,3,R1 Control,R1_R501,3,3,WireHands:WSK2512_T119_R1,X15,HOLD
+PCBA,R580,WSK2512R0100DEA,3,R1 Power,R1_R580,3,3,PowerCard:WSK2512_T119_R1,X15,HOLD
+PCBA,Q561,SQJQ112E,3,R1 Control,MECH_Control105,3,3,Package_TO_SOT_SMD:LFPAK88,X15,HOLD
+PCBA,Q562,SQJQ112E,3,R1 Control,MECH_Control106,3,3,Package_TO_SOT_SMD:LFPAK88,X15,HOLD
+PCBA,Q502,CSD19536KCS,3,R1 Power,MECH_Power063,3,3,PowerCard:TO-220-3_Horizontal_TabUp_D140,X04 X05,HOLD
+PCBA,Q503,CSD19536KCS,3,R1 Power,MECH_Power067,3,3,PowerCard:TO-220-3_Horizontal_TabUp_D140,X04 X05,HOLD
+PCBA,D503,STPS30100ST,3,R1 Power,MECH_Power071,3,3,PowerCard:TO-220-3_Horizontal_TabUp_D140,X04 X05,HOLD
+PCBA,D504,STPS30100ST,3,R1 Power,MECH_Power075,3,3,PowerCard:TO-220-3_Horizontal_TabUp_D140,X04 X05,HOLD
+Harness,H05-L551,W01-L551,3,H05,MECH_Power086,3,3,L551 SW1 formed strap including dielectric and joint ends,X02,HOLD
+Harness,H05-L552,W01-L552,3,H05,MECH_Power089,3,3,L552 PGND formed strap including dielectric and joint ends,X02,HOLD
+Harness,H05-L553,W01-L553,3,H05,MECH_Power092,3,3,L553 OUT_AN formed strap including dielectric and joint ends,X02,HOLD
+Harness,H05-L554,W01-L554,3,H05,MECH_Power095,3,3,L554 PGND formed strap including dielectric and joint ends,X02,HOLD
+Harness,H05-M05,W01-M05,3,H05,W01_M05,3,3,M05 SW1 formed strap including dielectric and joint ends,X02,HOLD
+Harness,H05-M08,W01-M08,3,H05,W01_M08,3,3,M08 L_IN formed strap including dielectric and joint ends,X02,HOLD
+Harness,H05-F,OPEN,3,H05,W01_F562A,3,3,Force feet F560..563 and F562A,X02,HOLD
+Harness,H01-T,NTCLE413E2103F106A,6,H01,,,,Sense jaw 10k 1% NTC with integral leads,X13,HOLD
+Harness,H01-RT,OPEN,12,H01,,,,4.99k in each TH and TL lead inside jaw pod,X13,HOLD
+Harness,H01-M,OPEN,6,H01,,,,"Jaw pods, over-pivot flexible loom, boots, keeper, brake and independent proof set per clip",X13,HOLD
+Harness,H01-P,BU-111-2,3,H01,,,,Mueller red isolated jaws,X13,HOLD
+Harness,H01-N,BU-111-0,3,H01,,,,Mueller black isolated jaws,X13,HOLD
+Harness,H01-JT,OPEN,3,H01,,,,"Source-side isolated fanout to U90096/97 + K90009/10, dedicated conductors and tails",X13,HOLD
+Harness,H02-104,OPEN,3,H02,,,,"J104 mated 2-pole set with contacts, BUS_TAP and TEE_N only",X14,HOLD
+Harness,H01-F,OPEN,3,H01,,,,Red upstream DC fuse cartridge and touch-safe holder,X14,HOLD
+Harness,H01-J,OPEN,3,H01,,,,"Keyed J101 + J102/103 guarded mating set, two force and ten signal ways including both ends, strain backs and lock",X14,HOLD
+Harness,H02-AP,C10-781685-021,12,H02,,,,P1..4 25 mm2,X12,HOLD
+Harness,H02-BP,C10-781690-021,12,H02,,,,P1..4 25 mm2,X12,HOLD
+Harness,H03-BP,C10-781690-021,4,H03,,,,P1..4 25 mm2,X14,HOLD
+Harness,H02-TH,OPEN,12,H02,,,,RT1101..4 insulated crimp sensor and dedicated pair. Interface missing,X12,HOLD
+I1,U90146,RFQ-U,3,Cooling,,,,Flow proof / Two flow positions and separate blockage tests,X08 X10 X11,HOLD
+I1,U90147,RFQ-U,3,Cooling,,,,"M14 fail stop / Positive cooling, ambient and thermal proof. INPUT_LOSS fails high. Separate tach and flow, no CPU-only protection.",X08 X10 X11,HOLD
+I1,INT9718,RFQ-INTEGRATION-Cooling,3,Cooling,,,,"M14 / branch protection and independent airflow / carrier, assembly, strain relief, isolation and cooling. Separate listed components excluded.",X08 X10 X11,HOLD
+I1,U90145,UWS-12/4.5-Q12N-C,3,Cooling,,,,"Local 12V / Protected 10.4 to 31.5 V input. No tie of case metal across domains. Include no-load, stall and startup.",X09,HOLD
+I1,F1401,OPEN,3,Cooling,,,,"DC fuse / Protected and metered battery-local power downstream of K8101 and R8400 / selectivity, breaking capacity, pulse test and holder unresolved",X09,HOLD
+I1,K90015,RFQ-K,3,Cooling,,,,Bias cutoff / Independent fault cutoff of all post-fed loads,X09,HOLD
+I1,RT1401,OPEN,3,Cooling,,,,"10k NTC / Insulated probes, independent trip path and lead proof",X10,HOLD
+I1,RT1402,OPEN,3,Cooling,,,,"10k NTC / Insulated probes, independent trip path and lead proof",X10,HOLD
+I1,RT1403,OPEN,3,Cooling,,,,"10k NTC / Insulated probes, independent trip path and lead proof",X10,HOLD
+I1,RT1404,OPEN,3,Cooling,,,,"10k NTC / Insulated probes, independent trip path and lead proof",X10,HOLD
+I1,RT1405,OPEN,3,Cooling,,,,"10k NTC / Insulated probes, independent trip path and lead proof",X11,HOLD
+I1,INT9713,RFQ-INTEGRATION-JawP,3,JawP,,,,"M02P / isolated clamp acquisition / carrier, assembly, strain relief, isolation and cooling. Separate listed components excluded.",X13,HOLD
+I1,INT9714,RFQ-INTEGRATION-JawN,3,JawN,,,,"M02N / isolated clamp acquisition / carrier, assembly, strain relief, isolation and cooling. Separate listed components excluded.",X13,HOLD
+I1,U206,TLV9001IDBVR,3,JawP,,,,NTC buffer / Gain one,X13,HOLD
+I1,U906,TLV9001IDBVR,3,JawN,,,,NTC buffer / Gain one,X13,HOLD
+I1,K90009,RFQ-K,3,JawP,,,,"5 sense poles / Individually proved low EMF sense contacts, including thermistor return",X13,HOLD
+I1,K90010,RFQ-K,3,JawN,,,,"5 sense poles / Individually proved low EMF sense contacts, including thermistor return",X13,HOLD
+I1,INT9717,RFQ-INTEGRATION-Disconnect,3,Disconnect,,,,"M08 and M13 / both supplies and both poles / carrier, assembly, strain relief, isolation and cooling. Separate listed components excluded.",X14,HOLD
+I1,K501,RFQ-K501,3,Disconnect,,,,"Branch NO / Physical opening evidence, no software substitute",X14,HOLD
+I1,K8101,RFQ-K8101,3,Front,,,,K_PORT / Two poles with independent actual feedback,X14,HOLD
+I1,K402,RFQ-K402,3,Front,,,,K_MAIN / NO / K_MAIN / NO,X14,HOLD
+I1,INT9711,RFQ-INTEGRATION-Tee,3,Tee,,,,"M08 / three independent protected tees / carrier, assembly, strain relief, isolation and cooling. Separate listed components excluded.",X16,HOLD
+I1,RD7801,PWR263S-35-3R00J,3,Tee,,,,"3R 35W / Power R1 independent dump pulse. Verify thermal stack, precise suffix and SOA.",X16,HOLD
+I1,RD7802,PWR263S-35-3R00J,3,Tee,,,,"3R 35W / Power R1 independent dump pulse. Verify thermal stack, precise suffix and SOA.",X16,HOLD
+I1,INT9712,RFQ-INTEGRATION-Front,3,Front,,,,"M04 / independent port and precharge / carrier, assembly, strain relief, isolation and cooling. Separate listed components excluded.",X17,HOLD
+I1,Q401,CSD19536KCS,3,Front,,,,100V N / TO220 package mapping replaces functional D/S/G,X17,HOLD
+I1,Q402,CSD19536KCS,3,Front,,,,100V N / TO220 package mapping replaces functional D/S/G,X17,HOLD
+I1,R414,OPEN,3,Front,,,,22R / pulse hold / 22R / pulse hold / verify rating and drift,X17,HOLD
+I1,R401,OPEN,3,Front,,,,"1m 4T / At least 1W, <=50ppm/K. Verify element-only contacts.",X17,HOLD
+I1,U406,RFQ-U406,3,Front,,,,Resistor thermal t / Resistor thermal trip,X17,HOLD
+I1,INT9700,RFQ-INTEGRATION-Collector,1,Collector,,,,"H03 and S01 / metered distribution / carrier, assembly, strain relief, isolation and cooling. Separate listed components excluded.",X18,HOLD
+I1,R2101,OPEN,1,Collector,,,,0.2m 4T / Force and element taps distinct. Verify terminal orientation and thermal fit.,X18,HOLD
+I1,R2102,OPEN,1,Collector,,,,0.2m 4T / Force and element taps distinct. Verify terminal orientation and thermal fit.,X18,HOLD
+I1,R2501,WSK25125L000DEA,1,Collector,,,,5m 4T / Force and element taps distinct. Verify terminal orientation and thermal fit.,X18,HOLD
+I1,INT9703,RFQ-INTEGRATION-Bank,1,Bank,,,,"S09 / six individual discharges / carrier, assembly, strain relief, isolation and cooling. Separate listed components excluded.",X19,HOLD
+I1,R2103,OPEN,1,Bank,,,,"220R 25W 1% / Nominal 1% installed. HSA25220RJ 5% requires screening, excluded here.",X19,HOLD
+I1,R2131,OPEN,1,Bank,,,,1k 5W 1% / Continuous replenishment requires thermal qualification,X19,HOLD
+I1,R2132,OPEN,1,Bank,,,,1k 5W 1% / Continuous replenishment requires thermal qualification,X19,HOLD
+I1,R2133,OPEN,1,Bank,,,,1k 5W 1% / Continuous replenishment requires thermal qualification,X19,HOLD
+I1,R2134,OPEN,1,Bank,,,,1k 5W 1% / Continuous replenishment requires thermal qualification,X19,HOLD
+I1,R2135,OPEN,1,Bank,,,,1k 5W 1% / Continuous replenishment requires thermal qualification,X19,HOLD
+I1,R2136,OPEN,1,Bank,,,,1k 5W 1% / Continuous replenishment requires thermal qualification,X19,HOLD
+I1,U90013,RFQ-U,1,Bank,,,,"BANK proof / Monitor mirrors, NC release, direct voltages, lock and thermal. Must prove no missing can.",X19,HOLD
+I1,INT9704,RFQ-INTEGRATION-Brake,1,Brake,,,,"S01 / independent analog brake monitor / carrier, assembly, strain relief, isolation and cooling. Separate listed components excluded.",X20,HOLD
+I1,Q5010,IPP023N10N5,1,Brake,,,,"100 V NMOS / TO-220 drain tab / check SOA, overshoot and tab isolation",X20,HOLD
+I1,R5020,OPEN,1,Brake,,,,"3R pulse / Check 0.75 ohm pulse group I2t, response and cooling",X20,HOLD
+I1,R5021,OPEN,1,Brake,,,,"3R pulse / Check 0.75 ohm pulse group I2t, response and cooling",X20,HOLD
+I1,R5022,OPEN,1,Brake,,,,"3R pulse / Check 0.75 ohm pulse group I2t, response and cooling",X20,HOLD
+I1,R5023,OPEN,1,Brake,,,,"3R pulse / Check 0.75 ohm pulse group I2t, response and cooling",X20,HOLD
+I1,INT9708,RFQ-INTEGRATION-Inverter,1,Inverter,,,,"S04 and S08 / removable guarded appliance / carrier, assembly, strain relief, isolation and cooling. Separate listed components excluded.",X22,HOLD
+I1,INT9709,RFQ-INTEGRATION-Meter,1,Meter,,,,"S08 / simultaneous load meter, guarded mains side / carrier, assembly, strain relief, isolation and cooling. Separate listed components excluded.",X22,HOLD

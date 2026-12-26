@@ -1,0 +1,11 @@
+feature,nominal_mm,tolerance_charge_mm,minimum_mm,residual_mm,release
+B1 to post per side X,0.4,0.12,0.2,0.08,HOLD
+B1 to post per side Y,0.45,0.13,0.2,0.12,HOLD
+B1 to enamel X,0.1,0.07,0.02,0.01,HOLD
+B1 to enamel Y,0.1,0.07,0.02,0.01,HOLD
+I1 radial excess both sides,0.1,0.07,0.02,0.01,HOLD
+I2 to edge of XZ reservation,0.4,0.1,0.25,0.05,HOLD
+jog 2.50 enamel to enamel,0.3092945,0.01,0.1,0.1992945,HOLD
+jog 2.30 enamel to enamel,0.1224175,0.01,0.1,0.0124175,HOLD
+L2 to top of reserve,0.2,0.19,0,0.01,HOLD
+T2 return to core,0.6,0.09,0.5,0.01,HOLD
