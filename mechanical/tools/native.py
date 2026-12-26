@@ -6,10 +6,10 @@ from collections import defaultdict
 from model import App,Part,V,rgb,bounds,write,rows
 from build import records
 D=Path(__file__).resolve().parents[1]/'reports'
-hidden={'Reserved','Frame','Connector','Panel','Trunk','Fan','Fasteners','Cooler','Dock'}
+hidden={'Reserved','Trunk'}
 motion={'Supports':(0,.85,-.45),'Power':(0,0,1.2),'Cooling':(0,0,2.3),
         'Control':(0,0,-.75),'Base':(0,0,-1.3),'Cooler':(0,0,3.6),'Fan':(0,0,3.6),
-        'Frame':(0,-2,0),'Fasteners':(0,-2,0),'Conductors':(0,.8,.4)}
+        'Frame':(0,-2,0),'Fasteners':(0,-2,0),'Conductors':(0,.8,.4),'Hatch':(0,-3.5,0),'Panel':(0,-2,0),'Cartridges':(0,-3,0),'Sockets':(0,-2,0)}
 def explode(d):
     sheet=d.addObject('Spreadsheet::Sheet','Review')
     sheet.Label='Inspection only  /  poses in mm'
@@ -77,7 +77,7 @@ def export(name,parts):
     d.recompute()
     assert all('Invalid' not in o.State for o in d.Objects)
     view=Gui.activeDocument().activeView();view.viewAxonometric()
-    if source:view.setCameraOrientation(App.Rotation(V(0,0,1),140).multiply(App.Rotation(V(1,0,0),59)))
+    if source:view.setCameraOrientation(App.Rotation(V(0,0,1),22).multiply(App.Rotation(V(1,0,0),70)))
     view.fitAll()
     d.saveAs(str(D.parent/(name+'.FCStd')));App.closeDocument(d.Name)
     print('Native',name,len(cards),'decks',flush=True)

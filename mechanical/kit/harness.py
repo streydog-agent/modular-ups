@@ -139,7 +139,7 @@ def build(a,packed):
     metrics.clear()
     for j,port in enumerate((43,129,215)):
         g='Harness'+str(j+1);z=j*PITCH
-        _plug(a,g,V(299,57.5,z+14) if packed else V(port,0,50),0 if packed else 90)
+        _plug(a,g,V(299,57.5,z+14) if packed else V(port,0,65),0 if packed else 90)
         for side in (-1,1):
             routes=_stored(side,z)
             target=sum(e.Length for e in routes)
@@ -151,7 +151,7 @@ def build(a,packed):
                 angle=97+(i-2.5)*5
                 x=186+(i-2.5)*98
                 off=App.Rotation(Z,angle).multVec(V(131 if side<0 else 114,side*22,0))
-                dest=V(port+side*8,-34,50)
+                dest=V(port+side*8,-34,65)
                 lo=380.;hi=730.
                 for _ in range(18):
                     dist=(lo+hi)/2

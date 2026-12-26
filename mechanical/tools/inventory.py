@@ -53,6 +53,33 @@ for ref in ('Power','L501','L502','C502'):
     lines.append([ref,'revised mounting',s['title'],1,3,'PCB project'])
 for key,label in labels.items():
     lines.append([key,'DP2 scope',label,items[key],3*items[key],'RFQ open'])
+# Count purchased assemblies once, irrespective of the number of solids used
+# to distinguish contact springs, bodies and cap ferrules in a service pose.
+service=[
+    ('S01','6061 front rail / holder counterbores and M2.5 blind tap',1),
+    ('S07','reduced five-lamp strip',1),
+    ('R01','J101 separate retainer allowance',2),
+    ('R02','J101 latch indication allowance',2),
+    ('H01','FR insulating cover with integral hinge ears and blind seal seats',1),
+    ('H02','bonded fixed hinge block',2),('H03','peened 1.7 hinge pin',1),
+    ('H04','VMQ closed cell ring 25.9 OD 22.3 ID 1.25 free',2),
+    ('H05','M2.5 captive slotted screw with 1.6 neck',1),
+    ('H06','UV resistant cold service legend',1),('H07','fuse location legend',2),
+    ('W01','soldered rear joint allocation',4),('W02','line-side dielectric over-sleeve',2),
+    ('W03','potted terminal boot',4),('W04','Q90009.2 contact seat',1),
+    ('W05','insulated K501.2 foot',1),('W06','J104.1 double wire joint',1),
+    ('W07','T14 split cable stay',1),('W08','T15 cable stay',1),('W09','T16 cable stay',1),
+    ('W10','P1 tee shoe overmold',1)]
+for key,label,n in service:
+    assert n==sum(p['item']==key for p in inventory.values()),key
+    lines.append([key,'service',label,n,3*n,'RFQ open'])
+for suffix in ('501','1101'):
+    for prefix,part in [('FH','SCHURTER 0031.1631 with fixing nut'),
+                        ('FC','SCHURTER 0031.1613 slotted cap'),
+                        ('F','Littelfuse 0314010.MXP 10 A cartridge')]:
+        lines.append([prefix+suffix,'service',part,1,3,'Disconnect'])
+for n in range(14,18):
+    lines.append(['T'+str(n),'service','16 AWG OD3 insulated wire per FuseRuns',1,3,'Disconnect'])
 write('Hardware.csv','id change allocation per_source per_kit accounting',lines)
 paths=[]
 def path(name,seq,start,stop):

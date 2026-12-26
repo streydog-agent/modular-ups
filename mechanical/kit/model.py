@@ -160,7 +160,7 @@ def hardware(common):
     # Thin removable shipping shields on the force ports and shuttered inverter faces.
     for j in range(3):
         parts.append(Piece('Blank'+str(j+1),'Protection','J101','J101 dead guard',palette['blue'],
-                           Part.makeBox(42,1,40,V(22,-1,30))))
+                           Part.makeBox(42,1,40,V(22,-1,45))))
     parts.append(Piece('BlankHead','Protection','H405','Head DC guard',palette['blue'],dock._rounded(-80.75,31,11,.75,98,74,3)))
     parts.append(Piece('BlankAC','Protection','A405','Inverter DC guard',palette['blue'],dock._rounded(0,31,11,.5,98,74,3)))
     for p in parts:p.part=spec.item(p)
@@ -177,7 +177,7 @@ def pose(g,packed):
     if g.startswith('Source') or g.startswith('Harness') or g in ['Inverter','Tail','Head']:return layout.pose(g,False,3)
     # Keep every transport part in a separate, empty chest to the left.
     drop={'CoverA':(24,6,-4),'CoverB':(275,6,-4),'BlankHead':(29,120,44),'BlankAC':(108,120,124.5),
-          'Blank1':(185,216,125),'Blank2':(185,258,125),'Blank3':(185,300,125)}
+          'Blank1':(185,231,125),'Blank2':(185,273,125),'Blank3':(185,315,125)}
     rot=App.Rotation()
     if g.startswith('Blank'):rot=App.Rotation(V(0,1,0) if g in ('BlankHead','BlankAC') else V(1,0,0),90)
     return App.Placement(V(-740,0,0)+V(*drop.get(g,(0,0,0))),rot)

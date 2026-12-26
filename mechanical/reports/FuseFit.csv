@@ -1,0 +1,23 @@
+pair,nominal,trial,residual,units,status
+FS_FH501_Socket to FS_W02 / Kelvin drop,0.5,0.45,0.05,mm,HOLD
+FS_FH1101_Socket to W01_M01 / shunt force,2.133981,0.45,1.683981,mm,HOLD
+FS_FH501_CapTabBoot to DP2_L8200 / Control,1.030776,0.45,0.580776,mm,HOLD
+FS_Door to MECH_Panel012 / arm key,0.75,0.45,0.3,mm,HOLD
+FS_T14_Guard to MECH_Trunk014 / P3,0.5,0.45,0.05,mm,HOLD
+FS_T14_Guard to MECH_Trunk018 / P4,0.5,0.45,0.05,mm,HOLD
+FS_FH501_Carrier to FS_Door / cover gap,2.0,0.45,1.55,mm,HOLD
+FS_T16 to DP2_Control / Control,3.65,0.45,3.2,mm,HOLD
+FS_W02 to FS_W01 / Kelvin pair,0.5,0.45,0.05,mm,HOLD
+FS_T17_Guard to FS_TeeBoot / overlap seat,0.0,0,0.0,mm,HOLD
+cap radial,0.175,0.1,0.075,mm,HOLD
+fuse radial,0.275,0.1,0.175,mm,HOLD
+nut pocket radial,0.680345,0.3,0.380345,mm,HOLD
+screw slot side,0.1,0.05,0.05,mm,HOLD
+cap slot side,0.4,0.15,0.25,mm,HOLD
+M16 radial,0.1,0.075,0.025,mm,HOLD
+lug axial model,1,0.56,0.44,mm,HOLD
+thin driver radial,0.25,0.15,0.1,mm,HOLD
+captive thread retracted,0.35,0.2,0.15,mm,HOLD
+hinge diametral play,0.3,0.1,0.2,mm,HOLD
+cover compression low,0.25,0.1,0.15,mm,HOLD
+cover compression high,0.25,-0.1,0.35,mm,HOLD

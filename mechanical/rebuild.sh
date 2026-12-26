@@ -22,6 +22,7 @@ case "$mode" in
 esac
 if [ "$mode" = geometry ] || [ "$mode" = all ]; then
     for pose in Source Packed Deployed; do cad assemble.py build "$tmp" "$pose"; done
+    cad service.py build "$tmp"
     cad nest.py build "$tmp"
     cad evidence.py
     cad reservoir.py
@@ -31,14 +32,16 @@ if [ "$mode" = verify ] || [ "$mode" = geometry ] || [ "$mode" = all ]; then
     readback=verify
     if [ "$mode" != verify ]; then readback=record; fi
     for pose in Source Packed Deployed; do cad assemble.py "$readback" "$tmp" "$pose"; done
+    cad service.py "$readback" "$tmp"
     cad nest.py "$readback"
 fi
 if [ "$mode" = views ] || [ "$mode" = all ]; then
     if [ "$mode" = views ]; then
         for pose in Source Packed Deployed; do cad assemble.py mesh "$tmp" "$pose"; done
+        cad service.py mesh "$tmp"
         cad nest.py mesh "$tmp"
     fi
-    for view in Station Direct Mount Exploded Power Cooling Duct Nest Packed Deployed; do
+    for view in Front Service Station Direct Mount Exploded Power Cooling Duct Nest Packed Deployed; do
         echo "DP2  $view"
         blender -b --factory-startup -t "${DP_THREADS:-2}" --python-exit-code 1 -P render.py -- "$tmp" "$view" >"$tmp/render.log" 2>&1 || { tail -c 1000 "$tmp/render.log"; exit 1; }
     done

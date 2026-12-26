@@ -6,6 +6,8 @@ D=Path(__file__).resolve().parents[1]
 scratch,job=sys.argv[sys.argv.index('--')+1:][:2]
 draft='--draft' in sys.argv
 cases={
+    'Front':('Source',1540,1600,(.32,-1,.22)),
+    'Service':('Service',1840,1420,(.96,-1,.48)),
     'Nest':('Nest',1410,1480,(-.66,1.4,.95)),
     'Duct':('Source',1540,1220,(1.25,-.77,.82)),
     'Station':('Source',1640,1480,(-.83,1.45,.80)),
@@ -22,6 +24,7 @@ bpy.ops.wm.read_factory_settings(use_empty=True)
 scene=bpy.context.scene
 s=scene
 s.render.engine='CYCLES';s.cycles.device='CPU';s.cycles.samples=3 if draft else (20 if job in ('Power','Station','Mount','Exploded','Direct') else 15)
+if job in ('Deployed','Station') and not draft:s.cycles.samples=9
 s.cycles.use_denoising=False
 s.render.resolution_percentage=32 if draft else (89 if job in ('Power','Station','Mount') else 84)
 s.render.resolution_x=W;s.render.resolution_y=H
@@ -58,9 +61,10 @@ def include(g,f,k,n):
         if f!='Power' or n.startswith(('J55',)):return False
         if job in ('Power','Cooling') and k in ('DP2_C502','DP2_L501','DP2_L502'):return False
         return True
-    if job=='Station':return f in ('Control','Power','Conductors','Base','Harness','Cooling','Supports') or n.startswith(('F501','F1101','J104','S30','SH-LF-02'))
+    if job=='Station':return f in ('Cartridges','Sockets','FuseLeads','Control','Power','Conductors','Base','Harness','Cooling','Supports') or n.startswith(('J104','S30','SH-LF-02'))
+    if job in ('Front','Service'):return f not in ('Reserved','Trunk')
     if job=='Packed':return g in ('Chest','Tray','Leaf1','Leaf2','Harness3','Inverter','BlankAC')
-    if g.startswith('Source') and f not in ('Frame','Fasteners','Base','Panel','Cooler','Fan','Dock','Connector'):return False
+    if g.startswith('Source') and f not in ('Frame','Fasteners','Base','Panel','Cooler','Fan','Dock','Connector','Hatch','Sockets','Cartridges'):return False
     if g=='Head' and f in ('Supervisor','S18','Reserved','I1','Distribution','Bank','Bank supports'):return False
     return g not in ('Chest','Tray','Lid','Clips','Leaf1','Leaf2') and not g.startswith(('Blank','Cover'))
 def shift(g,f,k):
@@ -130,9 +134,28 @@ def lettering(msg,point,size,c='F9FBFB',front=False):
     obj.location=Vector(point)*.01
     if front:obj.rotation_euler[0]=math.pi/2
     txt.materials.append(material(c))
+if job in ('Front','Service'):
+    ink='12222C'
+    for x,msg in zip((22,32.5,43,53.5,64),('EMPTY','ON','WAIT','REMOVE','FAULT')):
+        lettering(msg,(x,4.92,93),1.65,'E9E5D8',True)
+    lettering('BATTERY     /     J101',(43,-.06,66),3.1,'FFFFFF',True)
+    lettering('ISOLATE  BEFORE  SERVICE',(43,-.06,62),1.65,'E9E5D8',True)
+    if job=='Front':
+        lettering('DANGER    /    COLD ONLY',(46.5,.54,30.4),3.2,ink,True)
+        lettering('ISOLATE BATTERY + BUS',(46.5,.54,26.9),2.75,ink,True)
+        lettering('STORED CHARGE   /   VERIFY ZERO',(46.5,.54,23.5),2.25,ink,True)
+        lettering('10 A    125 VDC    0314010.MXP',(46.5,.54,20.2),2.1,ink,True)
+        for x,t in [(32.5,'F501  SOURCE'),(61,'F1101  TEE')]:
+            lettering(t,(x,.54,37.8),2.15,'FFFFFF',True)
+    else:
+        lettering('F501',(32.5,4.38,36.2),1.9,'FFFFFF',True)
+        lettering('F1101',(61,4.38,36.2),1.9,'FFFFFF',True)
+        lettering('10 A',(61,4.38,20.7),1.8,'FFFFFF',True)
 if job=='Deployed':
     for j,x in enumerate((43,129,215),1):
-        lettering('S 0'+str(j),(x,4.88,87),8,front=True)
+        lettering('S 0'+str(j),(x,-.12,79),4,front=True)
+        lettering('DANGER   /   ISOLATE',(x+3.5,.54,28),4.1,'142332',True)
+        lettering('BATTERY  +  BUS',(x+3.5,.54,23),3.4,'142332',True)
     lettering('STOP',(-40,-.12,70),6.8,front=True)
     lettering('450 W    /    DRY DOCK',(-131,72,61.1),12)
     lettering('ISOLATE   BEFORE   SEPARATION',(-131,59,61.1),5.6,'93A9AC')
@@ -161,17 +184,25 @@ if job in ('Exploded','Station','Mount','Nest'):
         for words,z,tint,size in [(r,81,'FFFFFF',4.1),('10 uH',75.8,'F5B670',3.1)]:
             rear(words,x,162.27,z+(10 if job=='Exploded' else 0),size,tint)
     rear('C502',64 if job=='Exploded' else 60,160.05 if job!='Mount' else 159.81,45+(10 if job=='Exploded' else 0),2.25,'173948' if job!='Mount' else 'FFFFFF')
+if job=='Front':
+    # Inspection crop around the front face and ledge.
+    bounds=np.array([[x,y,z] for x in (.08,.78) for y in (0,.6) for z in (.02,1.10)])@matrix
+    low=bounds.min(axis=0);high=bounds.max(axis=0)
+if job=='Service':
+    bounds=np.array([[x,y,z] for x in (.08,.78) for y in (-.06,.12) for z in (.025,.91)]+
+                    [[x,y,z] for x in (.26,.39) for y in (-1.14,-.66) for z in (.2,.4)])@matrix
+    low=bounds.min(axis=0);high=bounds.max(axis=0)
 center=rot@Vector((low+high)/2)
 span=max(high[0]-low[0],(high[1]-low[1])*W/H)
 bpy.ops.object.camera_add(location=center+direction*48)
 cam=bpy.context.object;cam.rotation_euler=rot.to_euler();cam.data.type='ORTHO'
 cam.data.ortho_scale=span*1.10*max(1,H/W);s.camera=cam
 bpy.ops.mesh.primitive_plane_add(size=240,location=(0,0,1.05 if job=="Mount" else -.002))
-floor=material('B7CECF')
+floor=material('7D9DA3' if job=='Service' else 'B7CECF')
 bpy.context.object.data.materials.append(floor)
 shader=floor.node_tree.nodes['Principled BSDF']
 shader.inputs['Emission Color'].default_value=rgb('E4EAEA')
-shader.inputs['Emission Strength'].default_value=.45
+shader.inputs['Emission Strength'].default_value=.19 if job=='Service' else .45
 def area(p,w,r,col):
     fac=span/6
     bpy.ops.object.light_add(type='AREA',location=center+Vector((p[0],p[1],-p[2] if job=="Mount" else p[2]))*fac)

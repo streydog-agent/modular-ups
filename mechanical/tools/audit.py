@@ -1,5 +1,5 @@
 """Fast inventory regression. Run rebuild.sh verify for live OCCT readback."""
-import csv
+import csv,math
 from collections import Counter
 from pathlib import Path
 from zipfile import ZipFile
@@ -24,7 +24,29 @@ def valid(name):
         assert step.read().strip().endswith(b'END-ISO-10303-21;')
 
 source={key:r for (_,key),r in inventory('Source').items()}
-assert len(source)==777
+assert len(source)==826
+assert not {f'MECH_Interfaces{i:03d}' for i in range(1,7)} & source.keys()
+assert not {'MECH_Panel014','MECH_Panel015','W01_W01','W01_W02'} & source.keys()
+assert {'FS_Pivot','FS_Door','FS_Lock','FS_Danger','FS_TeeBoot','FS_W01','FS_W02'}<=source.keys()
+for suffix in ('501','1101'):
+    for prefix,item,code in [('FH'+suffix+'_Socket','FH','0031.1631'),
+                             ('FH'+suffix+'_Carrier','FC','0031.1613'),
+                             ('F'+suffix+'_Link','F','0314010.MXP')]:
+        p=source['FS_'+prefix]
+        assert code in p['title'] and p['item']==item+suffix
+    assert 'FS_F'+suffix+'_Seal' in source
+for r in rows('BayVolumes'):
+    assert float(r['installed_mm3'])>=float(r['original_mm3'])>float(r['relieved_mm3'])
+assert {p['id'] for p in rows('FuseRuns')}=={'T14','T15','T16','T17'}
+assert {p['id'] for p in rows('FuseRuns') if float(p['guard_mm'])>=4}=={'T14','T17'}
+assert len(rows('FuseContacts'))>=49 and all(float(r['gap_mm'])==0 for r in rows('FuseContacts'))
+assert len(rows('FuseFit'))>=20 and all(float(r['residual'])>=0 for r in rows('FuseFit'))
+assert len(rows('FuseAccess'))>=72 and all(int(r['hits'])==0 for r in rows('FuseAccess'))
+for f in ['F501','F1101']:
+    assert any(p['target']==f and 'maximum link' in p['test'] for p in rows('FuseAccess'))
+with ZipFile(D.parent/'Service.FCStd') as archive:assert archive.testzip() is None
+readback,=rows('ServiceReopen')
+assert int(readback['features'])==len(source) and int(readback['moved'])==11
 assert {'DP2_L501','DP2_L502','MP_L501_Stand','MP_L502_Stand','MP_Jacket','DP2_Control','DP2_Power','MP_M06','MP_D503_Pad','MP_D504_Pad','MP_LEG1_Tile','MP_LEG2_Tile'}<=source.keys()
 assert not ({'MECH_Interfaces','MECH_Boards015','MECH_Cooler024','MECH_Cooler025',
              'W01_F562','W01_F562A','W01_M05','W01_M06','W01_M08'}&source.keys())
@@ -92,8 +114,34 @@ for name in ['Source','Packed','Deployed']:
             for field,d in zip('x0 y0 z0 x1 y1 z1'.split(),delta):
                 assert abs(float(m[field])+d-float(r[field]))<.0001,(name,unit,key,field)
     assert base.keys()==objects.keys()
+    # Only the front guards and deployed H01 geometry change. The
+    # terminated leads retain their length. The bisection in harness.py
+    # shifts each clamp rigidly along Y to follow its own new rise.
+    jaw={}
     for key,r in objects.items():
-        assert all(r[f]==base[key][f] for f in ('title','deck','solids','x0','y0','z0','x1','y1','z1')),key
+        assert all(r[f]==base[key][f] for f in ('title','deck','solids')),key
+        a,b=key
+        delta=[float(r[f])-float(base[key][f]) for f in ('x0','y0','z0','x1','y1','z1')]
+        expected=[0]*6
+        if pack and b=='J101':expected=[0,0,15]*2
+        if not pack and a.startswith('Harness'):
+            index=int(b[1:])%60
+            if index<5:expected=[0,0,15]*2
+            else:
+                change=jaw.setdefault((a,index>32),delta[1])
+                assert 4<change<9
+                if index in (32,59):expected=[0,change,0,0,0,15]
+                else:expected=[0,change,0]*2
+        assert max(abs(i-j) for i,j in zip(delta,expected))<.0001,(name,key,delta)
+    assert len(jaw)==(0 if pack else 6)
+    if not pack:
+        # Constant OD sweep volume divided by cross-section is an
+        # independent installed length check against the stowed model.
+        stored=inventory('Packed')
+        for key,r in objects.items():
+            if r['deck']=='Cable':
+                delta=abs(float(r['volume_mm3'])-float(stored[key]['volume_mm3']))
+                assert delta/(math.pi*3.25**2)<.003,key
 
 assert all(float(p['gap_mm'])==0 for p in rows('Contacts')) and len(rows('Contacts'))>=165
 assert len(rows('Pads'))==6 and all(float(p['gap_mm'])==0 for p in rows('Pads'))
