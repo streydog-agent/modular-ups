@@ -49,10 +49,58 @@ def leads():
     assert all(float(r['length_mm']) > 0 and r['status'] == 'HOLD' for r in runs)
     length = sum(float(r['length_mm']) + 20.5 for r in runs)
     assert round(length, 2) == 223.85
-    mohm = length / 1000 * 17.24 * (1 + .00393 * (70 - 20)) / 1.31
+
+    def wire_mohm(temp):
+        return length / 1000 * 17.24 * (1 + .00393 * (temp - 20)) / 1.31
+
+    mohm = wire_mohm(70)
     assert round(mohm, 2) == 3.52 and round(5**2 * mohm / 1000, 3) == .088
-    assert {float(r['group_I2R_W']) for r in read(HERE.parent / 'thermal/Joints.csv')
-            if r['item'] == 'J104_links' and float(r['DC_W']) == 240} == {.5}
+    # Reconcile both wire sets inside the same 20 mΩ residual. No change
+    # to the saved DP2 power balance. Compare at the older 100 °C Cu probe.
+    thermal = HERE.parent / 'thermal'
+    joints = [r for r in read(thermal / 'Joints.csv') if float(r['DC_W']) == 240]
+    assert {float(r['group_I2R_W']) for r in joints if r['item'] == 'J104_links'} == {.5}
+    balance = [r for r in read(thermal / 'Balance.csv') if float(r['DC_W']) == 240
+               and float(r['post_V']) == 24 and float(r['grid_mm']) == .1 and r['stress'] == 'high']
+    assert sorted(r['wear'] for r in balance) == ['clean', 'worn']
+    names = ('R502', 'K501', 'F501_F1101', 'J104_links')
+    for row in balance:
+        watts = {r['item']: float(r['group_I2R_W']) for r in joints
+                 if r['wear'] == row['wear'] and r['item'] in names
+                 and r['post_V'] == row['post_V'] and float(r['recirc_K']) == 5}
+        assert len(watts) == len(names)
+        assert abs(sum(watts.values()) - float(row['export_W'])) < 1e-6
+        residual = watts['J104_links'] * 1000 / 5**2
+        assert residual == 20 and round(wire_mohm(100), 2) == 3.87
+        left = residual - float(row['out_mOhm']) - wire_mohm(100)
+        assert round(left, 2) == 10.53 and round(left - 4 * 3, 2) == -1.47
+
+
+def proof_gap():
+    """Document which isolated points the existing RFQ monitors actually see."""
+    pins = {(r['Ref'], r['Pin']): r['Net'] for r in read(PARTS.with_name('Pins.csv'))
+            if r['Assembly'] == 'Disconnect'}
+    assert pins['J104', '2'] == pins['K90011', '2'] == 'TEE_N'
+    assert pins['K90011', '1'] == 'PGND'
+    for near, far, common in [('Q90007', 'Q90008', 'LOCSS'), ('Q90009', 'Q90010', 'TAPSS')]:
+        assert pins[near, '3'] == pins[far, '3'] == common
+    assert pins['Q90009', '2'] == pins['D90009', '1'] == 'TEE_F'
+    assert pins['Q90010', '2'] == pins['D90009', '2'] == 'TEE_P'
+    contacts = [pins[ref, pin] for ref in ('FH501', 'FH1101') for pin in ('1', '2')]
+    assert contacts == ['OUT_F', 'BUS_TAP', 'BUS_TAP', 'TEE_F']
+    for monitor in ('U90139', 'U90140', 'U90141'):
+        seen = {net for (ref, pin), net in pins.items() if ref == monitor}
+        assert {'PGND', 'TEE_N', 'TEE_P', 'BUS_TAP'} <= seen
+        missing = {'TEE_F'} if monitor == 'U90139' else {'TEE_F', 'OUT_F'}
+        assert set(contacts) - seen == missing, 'Reassess direct proof at fuse tabs'
+
+    # Hypothetical isolated tester in MΩ. A weak 5 V source can appear
+    # lower than the reading for a stiff 0.5 V source. No pass threshold.
+    def reading(volts, source):
+        return volts * 10 / (source + 2 * 2 * .1 + 10)
+
+    assert round(reading(5, 100), 5) == .45290
+    assert round(reading(.5, 0), 5) == .48077
 
 
 def heating():
@@ -132,6 +180,7 @@ def main():
     parts = read(PARTS)
     price(parts)
     leads()
+    proof_gap()
     table('Heating.csv', heating(), write)
     table('Storage.csv', storage(parts), write)
     print('F501/F1101 HOLD | 6 holders, caps and links GBP 52.56 | fault duty unverified')
