@@ -61,11 +61,14 @@ def projects(files):
         if path.suffix == '.kicad_pro':
             if json.loads(path.read_text())['meta']['filename'] != path.name:
                 raise SystemExit(f'{path} has inconsistent project metadata.')
-    for pose in ('Source', 'Packed', 'Deployed'):
-        for suffix in ('.FCStd', '.step'):
-            path = Path('mechanical') / (pose + suffix)
-            if path not in files:
-                raise SystemExit(f'Missing assembly {path}')
+    # The service pose is a native inspection view. The other models include STEP.
+    models = ('Source', 'Service', 'Packed', 'Deployed', 'Nest')
+    for name in models:
+        path = Path('mechanical') / (name + '.FCStd')
+        if path not in files:
+            raise SystemExit(f'Missing model {path}')
+        if name != 'Service' and path.with_suffix('.step') not in files:
+            raise SystemExit(f"Missing model {path.with_suffix('.step')}")
     seen = {}
     for path in sorted(files):
         if path.suffix in {'.FCStd', '.kicad_pcb'}:
@@ -73,7 +76,7 @@ def projects(files):
             if digest in seen:
                 raise SystemExit(f'{path} duplicates {seen[digest]}. Use Git for design history.')
             seen[digest] = path
-    print(f'Checked {len(boards)} routed board projects, {len(sheets)} interface projects and three assemblies.')
+    print(f'Checked {len(boards)} routed board projects, {len(sheets)} interface projects and {len(models)} FreeCAD models.')
 
 
 def assets(files):
