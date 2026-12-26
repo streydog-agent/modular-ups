@@ -1,6 +1,7 @@
 """Native FreeCAD inspection tree and STEP interchange for the DP2 variation."""
 import sys,zipfile,math
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from collections import defaultdict
 from model import App,Part,V,rgb,bounds,write,rows
 from build import records
@@ -81,7 +82,23 @@ def export(name,parts):
     d.saveAs(str(D.parent/(name+'.FCStd')));App.closeDocument(d.Name)
     print('Native',name,len(cards),'decks',flush=True)
 
-def verify(name):
+def readback_report(name, values, *, regenerate=False):
+    """Compare the exact CSV, preserving the recorded evidence during verification."""
+    path = D / (name + 'Reopen.csv')
+    header = 'pose objects features FCStd_solids STEP_solids FCStd_mm3 STEP_mm3 x0 y0 z0 x1 y1 z1 valid release'
+    if regenerate:
+        write(path, header, [values])
+        return
+    with TemporaryDirectory() as temp:
+        actual = Path(temp) / path.name
+        write(actual, header, [values])
+        if not path.is_file():
+            raise SystemExit(f'Missing FreeCAD readback report {path}')
+        if path.read_bytes() != actual.read_bytes():
+            raise SystemExit(f'FreeCAD readback differs from {path}')
+
+
+def verify(name, *, regenerate=False):
     path=D.parent/(name+'.FCStd')
     with zipfile.ZipFile(path) as a:assert a.testzip() is None
     doc=App.openDocument(str(path));doc.recompute()
@@ -115,5 +132,6 @@ def verify(name):
     assert n0==len(t.Solids) and abs(v-t.Volume)<v*1e-5
     assert max(abs(x-y) for x,y in zip(size,bounds(t)))<1e-4
     assert t.isValid()
-    write(D/(name+'Reopen.csv'),'pose objects features FCStd_solids STEP_solids FCStd_mm3 STEP_mm3 x0 y0 z0 x1 y1 z1 valid release',
-          [[name,len(m),len(pieces),n0,len(t.Solids),round(v,4),round(t.Volume,4),*size,'PASS','HOLD']])
+    values = [name, len(m), len(pieces), n0, len(t.Solids), round(v, 4), round(t.Volume, 4),
+              *size, 'PASS', 'HOLD']
+    readback_report(name, values, regenerate=regenerate)

@@ -144,6 +144,8 @@ Each assembly is screened for solid common volume greater than 0.00001 mm³ afte
 
 Run with Debian FreeCAD 1.0, KiCad 9 Python bindings and optionally Blender 4.3. Run in this directory. The wrapper creates a temporary settings directory. The geometry and all modes regenerate the files locally and can take several minutes. Rebuild the separate [GO plate](../verification/review/) first if the aperture drawing changes.
 
+The default `bash rebuild.sh` runs `verify`. It compares fresh FCStd and STEP readbacks with the saved `*Reopen.csv` reports for Source, Packed, Deployed and Nest. A missing or changed report fails verification. Only `geometry` and `all` replace these reports. Run regeneration in a separate worktree and review the differences.
+
 ```sh
 bash rebuild.sh audit      # Live PCB extraction against the stored mechanical ledger
 bash rebuild.sh verify     # Also reopen FCStd and STEP

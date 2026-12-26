@@ -124,4 +124,7 @@ if __name__=='__main__':
     elif sys.argv[1]=='mesh':
         stock,card=loose_card()
         build.mesh('Nest',tools()+stock+card,Path(sys.argv[2]))
-    else:verify('Nest')
+    elif sys.argv[1] in ('verify', 'record'):
+        verify('Nest', regenerate=(sys.argv[1] == 'record'))
+    else:
+        raise SystemExit('Use build, mesh, verify or record.')

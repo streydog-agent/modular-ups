@@ -28,8 +28,10 @@ if [ "$mode" = geometry ] || [ "$mode" = all ]; then
     cad inventory.py
 fi
 if [ "$mode" = verify ] || [ "$mode" = geometry ] || [ "$mode" = all ]; then
-    for pose in Source Packed Deployed; do cad assemble.py verify "$tmp" "$pose"; done
-    cad nest.py verify
+    readback=verify
+    if [ "$mode" != verify ]; then readback=record; fi
+    for pose in Source Packed Deployed; do cad assemble.py "$readback" "$tmp" "$pose"; done
+    cad nest.py "$readback"
 fi
 if [ "$mode" = views ] || [ "$mode" = all ]; then
     if [ "$mode" = views ]; then
