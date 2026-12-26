@@ -1,6 +1,8 @@
 # Auxiliary power review
 
-**Engineering HOLD · 0 units · 0 J.** This revision reduces the number of packaged converters. The registers preserve separate feeds, returns, open permits and signal paths. They cannot establish safe shutdown time, fault containment, insulation, thermal performance or safe access. The [three-station boundary](../../docs/requirements.md), [stage decisions](../../docs/Signoff.csv) and all existing inhibits apply. Leave JP602, R535, R546, R8405 and R8408 open.
+**Engineering HOLD · 0 units · 0 J.** This revision reduces the number of packaged converters. The registers preserve separate feeds, returns, open permits and signal paths. They cannot establish safe shutdown time, fault containment, insulation, thermal performance or safe access. The [three-station boundary](../../docs/requirements.md), [stage decisions](../../docs/Signoff.csv) and all existing inhibits apply. Leave JP602, R535, R546, R8405, R8408 and the new K90015 command link R90346 open.
+
+[Independent fault challenges](Review.md) cover the revised veto, split fault signal, bias latch, retained through paths, vacant positions and expansion limits.
 
 ## What changed
 
@@ -61,12 +63,14 @@ Credit **no guaranteed ride-through**. A 9.5 V floor leaves little margin to SCW
 | A or B OVP feed shorted or open | F90010/U90082/OVA12 and F90011/U90083/OVB12 remain separate. The corresponding U90089/92 window must clear RET_OK through U90094, both arm paths and local cutoff. Prove the other trip still works. Both monitors share SAFE3 and PGND. Loss of either requires passive inhibition and head stop. |
 | TAP12 short or U8107, SAFE5 or SAFE3 missing | Preserve independent stores, drop all enables and coil power, retain discharge and dead-state checks. Verify no backfeed through J7801/J7811, signal clamps, CAN, ADC, gate supplies or RFQ boundaries. Verify reverse blocking with a single failed stage. |
 | Tee driver stuck high, source shorted or K90011 welded | Demand local cutoff, open both independent contacts where possible and block restart. Prove both current directions and actual isolation of every segment. A passive gate bleed, return contact or logic proof alone is insufficient. |
-| Local converter feedback open, upper switch short, motor locked or D90011 failed | U90170 must limit and isolate before unsafe voltage or heat. U90147 must latch INPUT_LOSS and inhibit start and run. Require contact opening even with RUN stuck, loss of airflow or a stalled controller. Test an eFuse stuck on separately. |
+| Local converter feedback open, upper switch short, motor locked or D90011 failed | U90170 must limit and isolate before unsafe voltage or heat. U90147 must latch INPUT_LOSS_LOCAL, drop BIAS_KEEP and inhibit start and run. Require contact opening even with RUN stuck, loss of airflow or a stalled controller. Test an eFuse stuck on separately. |
 | Meter fault, brake loss or either cut unavailable | Remove both run lanes, loads and AC permission. Verify current interruption, dump and resistor continuity independently of the affected rail. Check shared HOLD12 collapse and welded discharge paths. |
 | Return break, insulation failure or service | Check actual voltages and currents on both sides of every open pole, chassis, ancillary wiring and test connections. TEE_N can separate from PGND. ZERO_A/B miss OUT_F and TEE_F. No dead-state or removal credit until [all service gaps](../fuses/README.md) close. |
 
 No additional pack, new cross-station feed or raw battery paralleling is assumed. Prove absence of sneak current with isolated sources, tied running returns and all combinations of open poles. At loss of either arm, watchdog, source, return or through continuity, require a latched stop without software and no spontaneous restart on rail recovery. Confirm common-cause failure behavior before crediting independent cutoffs.
 
 ## Reproduce
+
+Run `sh verification/verify.sh quick` to include the [independent structural tests](challenges.py) and their in-memory faults.
 
 Run `python3 -B verification/domains/check.py --check` from the repository root. The script verifies interface pin maps, catalog selections, DNP inhibits and board-side consumers against the saved registers, recomputes 13 tables and requires specified adverse cases to remain visible. Run with `--write` only to deliberately regenerate tables after review. Inputs are recorded part data and trial assumptions. [Sources.csv](Sources.csv) is the manually curated evidence index. The [full project checks](../README.md) separately cover native file readback. No register comparison proves actual conduction, signal polarity inside an RFQ device or insulation integrity.
