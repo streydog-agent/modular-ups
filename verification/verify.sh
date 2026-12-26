@@ -16,9 +16,12 @@ export PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1
 "$py" -B -c 'if not __debug__: raise SystemExit("Run with Python assertions enabled")'
 "$py" -B magnetics/check.py --check
 "$py" -B fuses/check.py --check
+echo 'Replaying superseded auxiliary inputs for comparison:'
 "$py" -B domains/check.py --check
 "$py" -B domains/challenges.py
+echo 'Checking shared-rail design:'
 "$py" -B shared/check.py --check
+"$py" -B ../electronics/distribution/SharedHead/windows.py --check
 "$py" -B ../electronics/distribution/check.py
 "$py" -B ../electronics/distribution/Assembly/build.py --check
 if [ "$mode" = quick ]; then

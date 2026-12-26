@@ -17,6 +17,8 @@ Open [SharedHead in KiCad 9](SharedHead/SharedHead.kicad_pro) or the [five-page 
 
 U91001 and U2501 are the same unit. Only the auxiliary rail sources count here. The main conversion stages remain pack-specific. The isolated cold supply is external. Gate pumps drive their own source-referenced pairs. The proposed branch switches and reverse blockers create no further regulated rails. See the [stage choices](SharedHead/README.md), [components](SharedHead/Parts.csv), [supply migration](../../verification/shared/Migration.csv) and [review variant](Assembly/).
 
+The new 3.345 V control feed also shifts the Supervisor comparator and measurement references. Apply the [variant population](Assembly/Population.csv) and requalify the limits and ADC calibration before relying on any head measurement.
+
 The [selected window calculation](SharedHead/Windows.csv) includes revised Control R8203–R8205 values of 16.2 kΩ, 33.2 Ω and 619 Ω. The 10.62 V trial leaves just 17.51 mV of undervoltage margin and 14.26 mV of overvoltage margin before additional errors. Both margins fail with 2 mΩ per pole. Earlier [nominal and trim trials](../../verification/shared/Margins.csv) use the old monitor ladder. Verify real connector and branch drops, load steps, ripple, component drift and the hot pickup window before relying on any setting.
 
 ## What changes at a station

@@ -95,6 +95,19 @@ def main():
     by_pin = {p.ref + '.' + p.pin: p for p in pins}
     assert len(pins) == len(by_pin), 'Repeated terminal or reference across projects'
     verify(by_pin)
+    with (HERE / 'SharedHead/Parts.csv').open(encoding='utf8', newline='') as f:
+        parts = list(csv.DictReader(f))
+    expected = {(r['Ref'], r['Sheet'], r['Value'], r['Status']) for r in parts}
+    actual = {(pin.ref, Path(pin.sheet).stem, pin.value, 'DNP' if pin.dnp == '1' else 'HOLD')
+              for pin in pins if pin.project == 'SharedHead' and pin.sheet != 'SharedHead.kicad_sch'}
+    assert actual == expected and len(expected) == len(parts), sorted(actual ^ expected)[:6]
+    # Tie the selected voltage screen back to the actual paired feedback arms.
+    with (HERE / 'SharedHead/Windows.csv').open(encoding='utf8', newline='') as f:
+        targets = {r['rail']: float(r['target_V']) for r in csv.DictReader(f) if r['case'] == 'selected'}
+    for prefix, rail, reference in [('R9150', 'SYS5', .5), ('R9160', 'SYS3V3', .5),
+                                    ('R9170', 'SYS10V5', 1.2)]:
+        top, bottom = [float(by_pin[prefix + n + '.1'].value.replace('k', '.')) for n in '56']
+        assert abs(reference * (1 + top / bottom) - targets[rail]) < 1e-6, rail
     tests = challenge(by_pin)
     faults = list(failures(by_pin))
     record('Pins.csv', Pin._fields, sorted(pins), args.write)
