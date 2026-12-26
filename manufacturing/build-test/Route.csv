@@ -1,0 +1,139 @@
+seq,population,gate,card,subject,record,status
+001,Replica,G01,#58 scope,Review,lot/serial/001-issue58/trial/index.csv,HOLD
+002,Replica,G02,#58 evidence,Review,lot/serial/002-issue58/trial/index.csv,HOLD
+003,Instrument,G03,A01,Review,lot/serial/003-A01/trial/index.csv,HOLD
+004,Instrument,G04,A01,Review,lot/serial/004-A01/trial/index.csv,HOLD
+005,Instrument,G04,A02,R0 only,lot/serial/005-A02/trial/index.csv,HOLD
+006,Instrument,G04,A02,separate coupon mask required,lot/serial/006-A02/trial/index.csv,HOLD
+007,Instrument,G04,A03,R0 only,lot/serial/007-A03/trial/index.csv,HOLD
+008,Instrument,G04,A03,separate coupon mask required,lot/serial/008-A03/trial/index.csv,HOLD
+009,Loose coupons,G03,A01,Review,lot/serial/009-A01/trial/index.csv,HOLD
+010,Loose coupons,G04,A01,Review,lot/serial/010-A01/trial/index.csv,HOLD
+011,Loose coupons,G04,A04,Review,lot/serial/011-A04/trial/index.csv,HOLD
+012,Loose coupons,G05,T01,Loose coupons,lot/serial/012-T01/trial/index.csv,HOLD
+013,Loose coupons,G05,T02,Loose coupons,lot/serial/013-T02/trial/index.csv,HOLD
+014,Loose coupons,G05,T03,Loose coupons,lot/serial/014-T03/trial/index.csv,HOLD
+015,Metrology,G05,T04,Metrology,lot/serial/015-T04/trial/index.csv,HOLD
+016,Metrology,G05,T05,Metrology,lot/serial/016-T05/trial/index.csv,HOLD
+017,Metrology,G05,T06,Metrology,lot/serial/017-T06/trial/index.csv,HOLD
+018,Metrology,G05,T07,Metrology,lot/serial/018-T07/trial/index.csv,HOLD
+019,Metrology,G05,T08,Metrology,lot/serial/019-T08/trial/index.csv,HOLD
+020,Non-switching,G03,A01,Review,lot/serial/020-A01/trial/index.csv,HOLD
+021,Non-switching,G04,A01,Review,lot/serial/021-A01/trial/index.csv,HOLD
+022,Non-switching,G04,A02,new reviewed mask,lot/serial/022-A02/trial/index.csv,HOLD
+023,Non-switching,G04,A03,new reviewed mask,lot/serial/023-A03/trial/index.csv,HOLD
+024,Non-switching,G04,reconcile #25 changes,Review,lot/serial/024-reconcile/trial/index.csv,HOLD
+025,Non-switching,G06,T09,Non-switching,lot/serial/025-T09/trial/index.csv,HOLD
+026,Non-switching,G06,T10,Non-switching,lot/serial/026-T10/trial/index.csv,HOLD
+027,Non-switching,G06,T11,Non-switching,lot/serial/027-T11/trial/index.csv,HOLD
+028,Non-switching,G06,T12,Non-switching,lot/serial/028-T12/trial/index.csv,HOLD
+029,Non-switching,G06,T13,Non-switching,lot/serial/029-T13/trial/index.csv,HOLD
+030,Non-switching,G06,T14,Non-switching,lot/serial/030-T14/trial/index.csv,HOLD
+031,Single revised,G03,A01,Review,lot/serial/031-A01/trial/index.csv,HOLD
+032,Single revised,G04,A01,Review,lot/serial/032-A01/trial/index.csv,HOLD
+033,Single revised,G04,A02,new reviewed mask,lot/serial/033-A02/trial/index.csv,HOLD
+034,Single revised,G04,A03,new reviewed mask,lot/serial/034-A03/trial/index.csv,HOLD
+035,Single revised,G04,A04,single only,lot/serial/035-A04/trial/index.csv,HOLD
+036,Single loose coupons,G05,T01,Single loose coupons,lot/serial/036-T01/trial/index.csv,HOLD
+037,Single loose coupons,G05,T02,Single loose coupons,lot/serial/037-T02/trial/index.csv,HOLD
+038,Single revised,G04,A05,single only,lot/serial/038-A05/trial/index.csv,HOLD
+039,Single revised,G04,A06,single only,lot/serial/039-A06/trial/index.csv,HOLD
+040,Single revised,G04,A07,single only,lot/serial/040-A07/trial/index.csv,HOLD
+041,Single revised,G04,A08,single only,lot/serial/041-A08/trial/index.csv,HOLD
+042,Single revised,G04,A09,single only,lot/serial/042-A09/trial/index.csv,HOLD
+043,Single revised,G04,A10,single only,lot/serial/043-A10/trial/index.csv,HOLD
+044,Single revised,G04,A11,single only,lot/serial/044-A11/trial/index.csv,HOLD
+045,Single revised,G04,reconcile #25 changes,Review,lot/serial/045-reconcile/trial/index.csv,HOLD
+046,Single revised,G07,T15,Single revised,lot/serial/046-T15/trial/index.csv,HOLD
+047,Single revised,G07,T16,Single revised,lot/serial/047-T16/trial/index.csv,HOLD
+048,Single revised,G07,T17,Single revised,lot/serial/048-T17/trial/index.csv,HOLD
+049,Single revised,G07,T18,Single revised,lot/serial/049-T18/trial/index.csv,HOLD
+050,Single revised,G07,T19,Single revised,lot/serial/050-T19/trial/index.csv,HOLD
+051,Fault cell,G03,A01,Review,lot/serial/051-A01/trial/index.csv,HOLD
+052,Fault cell,G04,A01,Review,lot/serial/052-A01/trial/index.csv,HOLD
+053,Fault cell,G04,A02,new reviewed mask,lot/serial/053-A02/trial/index.csv,HOLD
+054,Fault cell,G04,A03,new reviewed mask,lot/serial/054-A03/trial/index.csv,HOLD
+055,Fault cell,G04,reconcile #25 changes,Review,lot/serial/055-reconcile/trial/index.csv,HOLD
+056,Fault cell,G08,T20,Fault cell,lot/serial/056-T20/trial/index.csv,HOLD
+057,Fault cell,G08,T21,Fault cell,lot/serial/057-T21/trial/index.csv,HOLD
+058,Fault cell,G08,T22,Fault cell,lot/serial/058-T22/trial/index.csv,HOLD
+059,Fault cell,G08,T23,Fault cell,lot/serial/059-T23/trial/index.csv,HOLD
+060,Replication,G09,T24,Replication,lot/serial/060-T24/trial/index.csv,HOLD
+061,Compact,G03,A01,Review,lot/serial/061-A01/trial/index.csv,HOLD
+062,Compact,G04,A01,Review,lot/serial/062-A01/trial/index.csv,HOLD
+063,Compact,G04,A02,S01.Power,lot/serial/063-A02/trial/index.csv,HOLD
+064,Compact,G04,A02,S01.Control,lot/serial/064-A02/trial/index.csv,HOLD
+065,Compact,G04,A02,S02.Power,lot/serial/065-A02/trial/index.csv,HOLD
+066,Compact,G04,A02,S02.Control,lot/serial/066-A02/trial/index.csv,HOLD
+067,Compact,G04,A02,S03.Power,lot/serial/067-A02/trial/index.csv,HOLD
+068,Compact,G04,A02,S03.Control,lot/serial/068-A02/trial/index.csv,HOLD
+069,Compact,G04,A02,Head.Supervisor,lot/serial/069-A02/trial/index.csv,HOLD
+070,Compact,G04,A02,Head.ClockHead,lot/serial/070-A02/trial/index.csv,HOLD
+071,Compact,G04,A02,Head.Carrier,lot/serial/071-A02/trial/index.csv,HOLD
+072,Compact,G04,A02,Tail.Tail,lot/serial/072-A02/trial/index.csv,HOLD
+073,Compact,G04,A03,S01.Power,lot/serial/073-A03/trial/index.csv,HOLD
+074,Compact,G04,A03,S01.Control,lot/serial/074-A03/trial/index.csv,HOLD
+075,Compact,G04,A03,S02.Power,lot/serial/075-A03/trial/index.csv,HOLD
+076,Compact,G04,A03,S02.Control,lot/serial/076-A03/trial/index.csv,HOLD
+077,Compact,G04,A03,S03.Power,lot/serial/077-A03/trial/index.csv,HOLD
+078,Compact,G04,A03,S03.Control,lot/serial/078-A03/trial/index.csv,HOLD
+079,Compact,G04,A03,Head.Supervisor,lot/serial/079-A03/trial/index.csv,HOLD
+080,Compact,G04,A03,Head.ClockHead,lot/serial/080-A03/trial/index.csv,HOLD
+081,Compact,G04,A03,Head.Carrier,lot/serial/081-A03/trial/index.csv,HOLD
+082,Compact,G04,A03,Tail.Tail,lot/serial/082-A03/trial/index.csv,HOLD
+083,Compact,G04,A04,Review,lot/serial/083-A04/trial/index.csv,HOLD
+084,Compact loose coupons,G05,T01,Compact loose coupons,lot/serial/084-T01/trial/index.csv,HOLD
+085,Compact loose coupons,G05,T02,Compact loose coupons,lot/serial/085-T02/trial/index.csv,HOLD
+086,Compact loose coupons,G05,T03,Compact loose coupons,lot/serial/086-T03/trial/index.csv,HOLD
+087,Compact,G04,A05,S01,lot/serial/087-A05/trial/index.csv,HOLD
+088,Compact,G04,A05,S02,lot/serial/088-A05/trial/index.csv,HOLD
+089,Compact,G04,A05,S03,lot/serial/089-A05/trial/index.csv,HOLD
+090,Compact,G04,A06,S01,lot/serial/090-A06/trial/index.csv,HOLD
+091,Compact,G04,A06,S02,lot/serial/091-A06/trial/index.csv,HOLD
+092,Compact,G04,A06,S03,lot/serial/092-A06/trial/index.csv,HOLD
+093,Compact,G04,A07,S01,lot/serial/093-A07/trial/index.csv,HOLD
+094,Compact,G04,A07,S02,lot/serial/094-A07/trial/index.csv,HOLD
+095,Compact,G04,A07,S03,lot/serial/095-A07/trial/index.csv,HOLD
+096,Compact,G04,A08,S01,lot/serial/096-A08/trial/index.csv,HOLD
+097,Compact,G04,A08,S02,lot/serial/097-A08/trial/index.csv,HOLD
+098,Compact,G04,A08,S03,lot/serial/098-A08/trial/index.csv,HOLD
+099,Compact,G04,A09,S01,lot/serial/099-A09/trial/index.csv,HOLD
+100,Compact,G04,A09,S02,lot/serial/100-A09/trial/index.csv,HOLD
+101,Compact,G04,A09,S03,lot/serial/101-A09/trial/index.csv,HOLD
+102,Compact,G04,A10,S01,lot/serial/102-A10/trial/index.csv,HOLD
+103,Compact,G04,A10,S02,lot/serial/103-A10/trial/index.csv,HOLD
+104,Compact,G04,A10,S03,lot/serial/104-A10/trial/index.csv,HOLD
+105,Compact,G04,A11,S01,lot/serial/105-A11/trial/index.csv,HOLD
+106,Compact,G04,A11,S02,lot/serial/106-A11/trial/index.csv,HOLD
+107,Compact,G04,A11,S03,lot/serial/107-A11/trial/index.csv,HOLD
+108,Compact,G04,A12,Head,lot/serial/108-A12/trial/index.csv,HOLD
+109,Compact,G04,A13,Head,lot/serial/109-A13/trial/index.csv,HOLD
+110,Compact,G04,A14,Head,lot/serial/110-A14/trial/index.csv,HOLD
+111,Compact,G04,A15,Tail,lot/serial/111-A15/trial/index.csv,HOLD
+112,Compact,G04,A16,Dock,lot/serial/112-A16/trial/index.csv,HOLD
+113,Compact,G04,A17,Kit,lot/serial/113-A17/trial/index.csv,HOLD
+114,Compact,G04,A18,Case,lot/serial/114-A18/trial/index.csv,HOLD
+115,Compact,G04,A19,Case,lot/serial/115-A19/trial/index.csv,HOLD
+116,Compact,G04,A20,Case,lot/serial/116-A20/trial/index.csv,HOLD
+117,Compact,G04,reconcile #25 changes,Review,lot/serial/117-reconcile/trial/index.csv,HOLD
+118,Compact,G10,T25,Compact,lot/serial/118-T25/trial/index.csv,HOLD
+119,Compact,G10,T26,Compact,lot/serial/119-T26/trial/index.csv,HOLD
+120,Compact,G10,T27,Compact,lot/serial/120-T27/trial/index.csv,HOLD
+121,Compact,G10,T28,Compact,lot/serial/121-T28/trial/index.csv,HOLD
+122,Compact,G10,T29,Compact,lot/serial/122-T29/trial/index.csv,HOLD
+123,Compact,G10,T30,Compact,lot/serial/123-T30/trial/index.csv,HOLD
+124,Compact,G11,T31,Compact,lot/serial/124-T31/trial/index.csv,HOLD
+125,Compact,G11,T32,Compact,lot/serial/125-T32/trial/index.csv,HOLD
+126,Compact,G11,T33,Compact,lot/serial/126-T33/trial/index.csv,HOLD
+127,Compact,G11,T34,Compact,lot/serial/127-T34/trial/index.csv,HOLD
+128,Compact,G12,T35,Compact,lot/serial/128-T35/trial/index.csv,HOLD
+129,Compact,G13,T36,S01,lot/serial/129-T36/trial/index.csv,HOLD
+130,Compact,G13,T36,S02,lot/serial/130-T36/trial/index.csv,HOLD
+131,Compact,G13,T36,S03,lot/serial/131-T36/trial/index.csv,HOLD
+132,Compact,G14,T37,Compact,lot/serial/132-T37/trial/index.csv,HOLD
+133,Compact,G14,T38,Compact,lot/serial/133-T38/trial/index.csv,HOLD
+134,Compact,G14,T39,Compact,lot/serial/134-T39/trial/index.csv,HOLD
+135,Compact,G16,T42,Compact,lot/serial/135-T42/trial/index.csv,HOLD
+136,Compact,G16,T43,Compact,lot/serial/136-T43/trial/index.csv,HOLD
+137,Compact,G17,T44,Compact,lot/serial/137-T44/trial/index.csv,HOLD
+138,Compact,G17,T45,Compact,lot/serial/138-T45/trial/index.csv,HOLD
