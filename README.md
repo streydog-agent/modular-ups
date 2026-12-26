@@ -74,7 +74,7 @@ For the implemented controller, use the [Power schematic](consolidation/power/Po
 
 ## Next work
 
-Start with [#1 · the operating envelope](https://github.com/streydog-agent/modular-ups/issues/1) and the [phased roadmap](ROADMAP.md). The [verification index](TRACEABILITY.md) maps the earlier decisions, review findings and qualification checks to GitHub issues. For work remaining on the boards, follow [#21 · power routing](https://github.com/streydog-agent/modular-ups/issues/21), [#22 · sensing and controls](https://github.com/streydog-agent/modular-ups/issues/22), [#23 · controller and dock interfaces](https://github.com/streydog-agent/modular-ups/issues/23) and [#24 · the component atlas](https://github.com/streydog-agent/modular-ups/issues/24).
+Start with the [unassigned offline issues](https://github.com/streydog-agent/modular-ups/issues?q=is%3Aissue%20is%3Aopen%20label%3Aagent-ready%20no%3Aassignee) and [assignment guide](ROADMAP.md#assign-parallel-work). The [roadmap](ROADMAP.md) identifies the inputs, board owners and independent review stages. The [evidence index](TRACEABILITY.md) connects release findings to design work and later physical verification. The current [release hold](consolidation/Release.md) applies to every variant.
 
 ## Review and reproduce
 
