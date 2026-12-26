@@ -2,7 +2,22 @@
 
 [Hardware](../README.md) · [Requirements](requirements.md) · [GitHub issues](https://github.com/streydog-agent/modular-ups/issues) · [Milestones](https://github.com/streydog-agent/modular-ups/milestones)
 
+## Review the shared rails
+
+`design/shared-rails` starts at `b4948e2` on `design/aux-power`. Review its [new projects, terminal map and assembly changes](../electronics/distribution/README.md) first. The original board and interface projects remain inputs to the variant generator. The mechanical assemblies and firmware cover the earlier geometry and controls. An extracted checkout needs no Git history.
+
+~~~sh
+git diff --stat b4948e2 HEAD
+make check
+make electronics
+make engineering
+~~~
+
+The [shared-rail checks](../electronics/distribution/check.py) compare registered inputs and pins, mutate the wiring and trace supply loss. The electronics target reruns ERC and netlist extraction and creates disposable KiCad review variants. The [load and voltage study](../verification/shared/README.md) includes the signed common return and distant tap limits. A passing replay leaves all physical work on hold.
+
 ## Review the auxiliary power branch
+
+This earlier study is retained for comparison. Its diagram and supplies are superseded on the shared-rail branch.
 
 `design/aux-power` starts at `f4137c8` on `design/field-fuses`. Both changes remain separate from `main`. From a clone with this branch available, compare the new design with that starting point.
 
@@ -14,7 +29,7 @@ python3 -B verification/domains/check.py --check
 python3 -B verification/domains/challenges.py
 ~~~
 
-1. Follow the [power diagram](PowerDomains.svg) through [the four new KiCad sheets](../electronics/interfaces/Auxiliary.md). For each proposed change check the positive rail **and** its return against [Signals](../electronics/interfaces/Signals.csv) and [Pins](../electronics/interfaces/Pins.csv).
+1. In the earlier worktree follow `docs/PowerDomains.svg` through [the four auxiliary sheets](../electronics/interfaces/Auxiliary.md). Check the positive rail **and** its return against [Signals](../electronics/interfaces/Signals.csv) and [Pins](../electronics/interfaces/Pins.csv).
 2. Open [Auxiliary](../mechanical/Auxiliary.FCStd), [Source](../mechanical/Source.FCStd) and [Deployed](../mechanical/Deployed.FCStd) in FreeCAD 1.0. Compare the package gauges with the [physical allowances](../electronics/interfaces/Envelopes.csv). They account for the same parts.
 3. Compare [hold times](../verification/domains/Stores.csv) and [fault sensitivities](../verification/domains/README.md) with the [release criteria](requirements.md#auxiliary-power). Keep the inhibits open. The [offline checks](#offline-checks) include verification of the unchanged phase schedule.
 
@@ -75,7 +90,7 @@ Run `make verify` for the full suite or choose one area below. Leave Python asse
 
 | Command | Scope and tools |
 | --- | --- |
-| `make electronics` | [Six routed boards and 20 interface projects, including the three-sheet Disconnect and Cooling projects](../electronics/README.md) with KiCad CLI 9.0.2, matching pcbnew and stock libraries |
+| `make electronics` | [Two shared-rail projects and generated variants, plus six base routed boards and 20 input interface projects](../electronics/README.md) with KiCad CLI 9.0.2, matching pcbnew and stock libraries |
 | `make mechanical` | [Assembly and service pose checks](../mechanical/README.md) with FreeCAD 1.0 and its Python Part module |
 | `make firmware` | [Inhibited controls](../firmware/README.md) with KiCad 9.0.2, pcbnew, GCC, UBSan, ARM GNU, Icarus Verilog 12, Yosys 0.52 with ABC and Unicorn 2.1.4 |
 | `make engineering` | [Engineering evidence](../verification/) with Python 3.11+, NumPy, SciPy and native CAD tools |

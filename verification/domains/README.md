@@ -1,5 +1,7 @@
 # Auxiliary power review
 
+**Earlier circuit study at `b4948e2`.** The [shared-rail handoff](../../electronics/distribution/README.md) supersedes these supply, return and harness assignments. The original files support regression checks and the review variant.
+
 **Engineering HOLD · 0 units · 0 J.** This revision reduces the number of packaged converters. The registers preserve separate feeds, returns, open permits and signal paths. They cannot establish safe shutdown time, fault containment, insulation, thermal performance or safe access. The [three-station boundary](../../docs/requirements.md), [stage decisions](../../docs/Signoff.csv) and all existing inhibits apply. Leave JP602, R535, R546, R8405, R8408 and the new K90015 command link R90346 open.
 
 [Independent fault challenges](Review.md) cover the revised veto, split fault signal, bias latch, retained through paths, vacant positions and expansion limits.

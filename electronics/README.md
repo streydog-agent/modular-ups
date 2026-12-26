@@ -2,7 +2,13 @@
 
 **Engineering HOLD.** No procurement, fabrication, assembly, battery connection, clock admission or powered testing. Keep JP602, R535, R546, R8405 and R8408 open. KiCad DNP flags alone do not remove paste apertures.
 
-## Open a board
+## Shared auxiliary rails
+
+Start with the [electrical handoff](distribution/README.md), [SharedHead](distribution/SharedHead/SharedHead.kicad_pro), [SharedStation](distribution/SharedStation/SharedStation.kicad_pro) and [compact population changes](distribution/Assembly/Population.csv). The common return replaces K90011. P4 is now +5 V. The proposed six-way connector must physically exclude the old harness. All four stages serve the whole kit.
+
+## Base board inputs
+
+The following routed boards, plots, clock interfaces and original part tables describe the inputs to the review variant. Their old auxiliary populations, return assignments and cable maps are superseded. Use the [variant generator](distribution/Assembly/build.py) for the modified projects. The new feeders, pins, barriers and component placement still require design and qualification.
 
 Open the project in KiCad 9 with the stock symbol, footprint and 3D libraries. Keep each project directory intact. Local library tables resolve against the directory containing the project. The component models under Shapes and Models are engineering envelopes.
 
@@ -19,7 +25,7 @@ The [interface register](interfaces/README.md) links 20 schematic projects and a
 
 ## Auxiliary power
 
-See the [four native child sheets, review plots and electrical handoff](interfaces/Auxiliary.md) for separate head supplies, the floating tee gate driver, local fan supply and contact inhibit. The compact design retains 23 packaged converters in the SCWN and UWS families. The two station PCBs and their synchronization paths are unchanged.
+The [prior interface study](interfaces/Auxiliary.md) documents the retired local supplies. The [migration table](../verification/shared/Migration.csv) traces their replacements. Each station keeps its two PCB positions.
 
 ### Station fuses
 
@@ -34,7 +40,7 @@ Open [Disconnect](interfaces/Disconnect/Disconnect.kicad_pro) and select **Fuses
 
 ### Offline checks
 
-Run from this directory with assertions enabled and the matching KiCad CLI and Python bindings. The source verifier uses disposable copies of Power and Control. The second command checks the four other boards, the interface sheets, the terminal map against all six boards and the installed fuse assignments against the mechanical reports.
+Run `make electronics` at the repository root to include the shared projects and variant build. For the base inputs alone, run from this directory with assertions enabled and the matching KiCad CLI and Python bindings. The source verifier uses disposable copies of Power and Control. The second command checks the four other boards, the interface sheets, the terminal map against all six boards and the installed fuse assignments against the mechanical reports.
 
 ~~~sh
 /usr/bin/python3 -B verify.py

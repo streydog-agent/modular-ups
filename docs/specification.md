@@ -2,7 +2,9 @@
 
 **Schematic design specification • Revision D • 24 December 2026**
 
-This release supersedes A through C. Each numbered section matches one PDF page. For the revised interfaces read §§03, 05, 34–38 and 46–56. Use §§28–31, 43 and 55 for design reviews. All hardware validation remains open.
+**Historical baseline.** [Current requirements](requirements.md#auxiliary-power) and the [shared-rail handoff](../electronics/distribution/README.md) supersede the auxiliary distribution, isolation, power connector and return assignments below on this branch.
+
+Revision D superseded A through C. Each numbered section matches one PDF page. For the revised interfaces read §§03, 05, 34–38 and 46–56. Use §§28–31, 43 and 55 for design reviews. All hardware validation remains open.
 
 ## 01. Design brief
 

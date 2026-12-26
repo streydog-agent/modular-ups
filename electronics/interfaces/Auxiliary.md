@@ -1,5 +1,7 @@
 # Auxiliary power review
 
+**Earlier circuit study at `b4948e2`.** The [shared-rail handoff](../distribution/README.md) supersedes these supply, return and harness assignments. The original files support regression checks and the review variant.
+
 **Engineering HOLD • 0 units • 0 J.** Offline design only. No procurement, manufacture, connection, programming or powered work. Keep every physical omission, including R90179, R90181, R90182, R90188, R90190, R90198, R90346, JP401 and the carrier enable R2504.
 
 Open the parent project in KiCad 9, then select the child in the hierarchy. These off-board functions have no routed host. Each station still has one Power board and one Control board. The clock, phases, board interfaces and two [field fuse positions](README.md#station-fuses) are unchanged.

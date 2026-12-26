@@ -1,5 +1,7 @@
 # Electrical interfaces
 
+**Earlier circuit study at `b4948e2`.** The [shared-rail handoff](../distribution/README.md) supersedes these supply, return and harness assignments. The original files support regression checks and the review variant.
+
 **Engineering HOLD.** These schematics document the unresolved functions around the [six board projects](../README.md). No purchasing, fabrication, assembly, programming, battery connection or powered work is approved. The inherited endpoint study predates the two-phase conversion. Verify every change to the source harness and protection arrangements before relying on it.
 
 The [Carrier](../Carrier/Carrier.kicad_pro) is the sole routed board in this 21-partition register. The 20 schematic-only projects below describe external or unfinished functions. Keep each project file beside its schematic. KiCad 9 uses the project to resolve the local symbol library during electrical rule checks. The Pod sheet has zero compact population. No electrical connection to an expansion bank is approved.
@@ -13,7 +15,7 @@ The [Carrier](../Carrier/Carrier.kicad_pro) is the sole routed board in this 21-
 
 ## Auxiliary power
 
-See the [four native child sheets, review plots and electrical handoff](Auxiliary.md) for separate head supplies, the floating tee gate driver, local fan supply and contact inhibit. The compact design retains 23 packaged converters in the SCWN and UWS families. The two station PCBs and their synchronization paths are unchanged.
+See the [four native child sheets, review plots and electrical handoff](Auxiliary.md) for separate head supplies, the floating tee gate driver, local fan supply and contact inhibit. This earlier design retained 23 packaged converters in the SCWN and UWS families. The two station PCBs and their synchronization paths are unchanged.
 
 ## Station fuses
 
@@ -43,7 +45,7 @@ The [price and protection study](../../verification/fuses/README.md) supports **
 | T16 | J104.1 | BUS_TAP | FH1101.1 | Lower, cap contact |
 | T17 | FH1101.2 | TEE_F | Q90009.2 | Upper, deep contact |
 
-The tab numbers are project assignments. Verify deep and cap continuity independently against supplier samples before accepting the keyed orientation. Keep the R321 and U90139–U90141 sense points and D90009 clamp on the nets shown in [Signals](Signals.csv). J104.2 stays on TEE_N, separated from PGND by K90011. Moving J101 higher preserves PORT_P and PORT_N. The S07 lamp strip remains a mechanical allowance with no new electrical assignments.
+The tab numbers are project assignments. Verify deep and cap continuity independently against supplier samples before accepting the keyed orientation. Keep the R321 and U90139–U90141 sense points and D90009 clamp on the nets shown in [Signals](Signals.csv). This earlier design placed J104.2 on TEE_N behind K90011. The shared design removes K90011 and bonds J104.2 to P2 through W9601. Moving J101 higher preserves PORT_P and PORT_N. The S07 lamp strip remains a mechanical allowance with no new electrical assignments.
 
 The [modeled runs](../../mechanical/reports/FuseRuns.csv) use 16 AWG stranded copper in a 3 mm jacket with individual 4 mm outer sleeves on T14 and T17. Their nominal 51.85 and 8.00 mm centerlines exclude joint and dressing allowances. The source can feed a fault on T14 and the bank can feed a fault on T17 upstream of the nearest link. Keep those leads separate, short, booted and anchored.
 

@@ -1,23 +1,22 @@
-# Modular UPS · Auxiliary power
+# Modular UPS · Four shared auxiliary rails
 
-The three-station design uses **23 packaged DC-DC modules, down from 29**. Each station keeps its Power and Control boards, gains a powered isolated tee driver and uses a local buck-boost for the fan and coils. The head keeps all eleven supplies. [Count and exclusions](electronics/interfaces/Auxiliary.md#what-changes-in-the-count)
+The head has **one converter each for 12 V, 5 V, 3.3 V and 10.5 V** for the entire three-station kit. All three stations keep their battery-specific 48 V boost stage and two boards. There are no separate safety supplies. The new P2 bus negative is permanent. **K90011 is removed.** Both battery contactors still switch both poles.
 
-**Engineering HOLD · 0 units, 0 J.** Keep all inhibits open, including JP602, R535, R546, R8405, R8408, R90198 and R90346. No purchasing, fabrication, assembly, programming, battery connection or power. [Requirements and release status](docs/requirements.md)
+**Engineering HOLD · 0 units, 0 J.** No procurement, fabrication, assembly, programming, battery connection or power. Keep every inhibit open. The proposed six-way power interface must **never mate with the old harness**. P4 now carries +5 V where the old interface had a return. [Requirements and release status](docs/requirements.md)
 
 ## Trace the power domains
 
-[![Power domains in the three-station kit. The first view follows the 48 V bus, startup and service feeds. The second traces the retained supplies and their separate returns.](docs/PowerDomains.svg)](docs/PowerDomains.svg)
+[![Four shared auxiliary rails on a six-way trunk with one common high-current bus return](docs/PowerDomains.svg)](docs/PowerDomains.svg)
 
-[Open the vector diagram](docs/PowerDomains.svg) · [Electrical handoff](electronics/interfaces/Auxiliary.md) · [Safety and modularity review](docs/design.md#auxiliary-power) · [Power calculations](verification/domains/README.md) · [Independent fault review](verification/domains/Review.md)
+[Electrical handoff](electronics/distribution/README.md) · [Design review](docs/design.md#auxiliary-power) · [Sizing and fault limits](verification/shared/README.md) · [Loss cases](electronics/distribution/Failure.csv)
 
-| Inspect | KiCad 9 project | Sheet |
+| Current proposal | Open in KiCad 9 | Inspect |
 | --- | --- | --- |
-| Head meter and brake | [HeadBias](electronics/interfaces/HeadBias/HeadBias.kicad_pro) | [BusBias](electronics/drawings/BusBias-Schematic.pdf) |
-| Station tee and input cutoff | [Disconnect](electronics/interfaces/Disconnect/Disconnect.kicad_pro) | [Auxiliary](electronics/drawings/Auxiliary-Schematic.pdf) |
-| Battery-fed fan and coils | [Cooling](electronics/interfaces/Cooling/Cooling.kicad_pro) | [FanBias](electronics/drawings/FanBias-Schematic.pdf) |
-| K90015 contact and fault latch | [Cooling](electronics/interfaces/Cooling/Cooling.kicad_pro) | [Cutoff](electronics/drawings/Cutoff-Schematic.pdf) |
+| One head | [SharedHead](electronics/distribution/SharedHead/SharedHead.kicad_pro) | [Schematic](electronics/drawings/SharedHead-Schematic.pdf) · [Rail selection and limits](electronics/distribution/SharedHead/README.md) |
+| Repeat at each station | [SharedStation](electronics/distribution/SharedStation/SharedStation.kicad_pro) | [Schematic](electronics/drawings/SharedStation-Schematic.pdf) · [Terminal map](electronics/distribution/Pins.csv) |
+| Board and interface changes | [Generate the review variant](electronics/distribution/Assembly/) | [Population changes](electronics/distribution/Assembly/Population.csv) · [Supply disposition](verification/shared/Migration.csv) |
 
-Open [Auxiliary.FCStd](mechanical/Auxiliary.FCStd) in FreeCAD 1.0 for the [package gauges](mechanical/views/Auxiliary.png). The [installed clearance checks](mechanical/Auxiliary.md) cover selected components. The new circuits have no routed host. Startup, independent fault interruption and cooling remain unresolved.
+The four stages share a failure path. A sustained loss of the head’s 12 V feed can disable every rail, including both protection channels and their monitors. Startup, interruption without control power, isolation, voltage margins, cooling and installation remain open. The new distribution has no routed host.
 
 ## Inspect the fuse bay
 
@@ -31,9 +30,9 @@ Open [Disconnect.kicad_pro](electronics/interfaces/Disconnect/Disconnect.kicad_p
 
 **Cold service only.** The captive screw holds the cover shut. There is no cover interlock. A stopped station can still receive power from the bus, and ZERO_A and ZERO_B miss both outer fuse nodes. [Independent proof of isolation](docs/requirements.md#fuse-service) remains unresolved. Never remove a live fuse.
 
-## Open the hardware
+## Base hardware and mechanical references
 
-Three independent battery stations share a nominal 48 V bus. Each station uses the same Power and Control boards. The head and coded tail are shared. Open the projects in KiCad 9 and the assemblies in FreeCAD 1.0.
+The six routed projects are **inputs** to the review variant. Their original population and the old interface pinouts are superseded for shared power. The FreeCAD 1.0 assemblies retain earlier cables, K90011 space and regulator allowances. Use them to inspect the underlying structure and fuse access only.
 
 | Board | Copies | Open in KiCad | Purpose |
 | --- | ---: | --- | --- |
@@ -49,8 +48,8 @@ Three independent battery stations share a nominal 48 V bus. Each station uses t
 ## Review and change the design
 
 * **Design review** · [Findings and open risks](docs/design.md) · [Cooling](verification/thermal/) · [Mounting drawing](electronics/drawings/Power-Mounting.pdf) · [Insertion gauge](verification/review/Gauge.FCStd)
-* **Electronics** · [Board guide](electronics/README.md) · [Board parts](electronics/Parts.csv) · [Interface parts](electronics/interfaces/Parts.csv) · [Pad map](electronics/Pins.csv) · [Interface schematics](electronics/interfaces/) · [Magnetics pricing](verification/magnetics/)
+* **Electronics** · [Board guide](electronics/README.md) · [Base board parts](electronics/Parts.csv) · [Base interface parts](electronics/interfaces/Parts.csv) · [Pad map](electronics/Pins.csv) · [Interface schematics](electronics/interfaces/) · [Magnetics pricing](verification/magnetics/)
 * **Controls** · [Firmware guide](firmware/README.md) · [Phase timing](firmware/sync/Timing.svg) · [Board connections](firmware/sync/Pairs.csv)
 * **Offline checks** · Run `make check` from the repository root. See [tool setup and verification](docs/workflow.md#offline-checks) for the full suite.
 
-This study is on `design/aux-power`, based on `design/field-fuses` at `f4137c8`. It is separate from `main`. [Branch workflow and earlier designs](docs/workflow.md) · [GitHub issues](https://github.com/streydog-agent/modular-ups/issues)
+This study is on `design/shared-rails`, based on `design/aux-power` at `b4948e2`. It is separate from `main`. [Branch workflow and earlier designs](docs/workflow.md) · [GitHub issues](https://github.com/streydog-agent/modular-ups/issues)

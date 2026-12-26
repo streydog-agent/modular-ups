@@ -1,5 +1,7 @@
 # Cutoff and cooling fault review
 
+**Earlier circuit study at `b4948e2`.** The [shared-rail handoff](../../electronics/distribution/README.md) supersedes these supply, return and harness assignments. The original files support regression checks and the review variant.
+
 [Power budgets and limits](README.md) · [Datasheets](Sources.csv) · [Interface pins](../../electronics/interfaces/Pins.csv) · [Service gaps](../fuses/README.md)
 
 **Engineering HOLD · 0 units · 0 J.** The following are analytical challenges and required evidence. No hardware, functional safety, dielectric or live fault test was performed.

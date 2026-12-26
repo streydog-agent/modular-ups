@@ -2,6 +2,8 @@
 
 **Engineering HOLD · 0 units, 0 J.** The hardware choice establishes a fit and protection study. Fault duty, hot operation, environmental sealing and touch protection of the installed assembly remain unverified. Keep all existing inhibits and [stage restrictions](../../docs/requirements.md). Cold service only.
 
+**Shared-rail update.** Both fuse positions, carriers and positive runs remain. [SharedStation](../../electronics/distribution/README.md) replaces the return contact with W9601. The M07 route to K90011, hot path budget and zero-sensing assignments below refer to the older installation. Verify the revised high-current bond, fault paths and service proof separately.
+
 [Disconnect schematic](../../electronics/interfaces/Disconnect/Disconnect.kicad_pro) · [Fuse sheet](../../electronics/interfaces/Disconnect/Fuses.kicad_sch) · [Station](../../mechanical/Source.FCStd) · [Parts](../../electronics/interfaces/Parts.csv) · [Wire ends](../../electronics/interfaces/Breakout.csv)
 
 ## Parts for three stations
@@ -29,7 +31,7 @@ The 29 Nov 2022 FEC drawing pp. 2–4 pairs these components as 0031.1633. Count
 
 ### Missing proof with the cover closed
 
-**Service remains blocked.** In the [Disconnect pin register](../../electronics/interfaces/Pins.csv), U90140 and U90141 see BUS_TAP and TEE_P. Neither sees OUT_F or TEE_F directly. U90139 sees OUT_F but also lacks TEE_F. An open tee switch can separate TEE_F from TEE_P, a broken T15 or T16 can split BUS_TAP, and K90011 can separate J104.2 (TEE_N) from PGND. The monitors are provisional and cannot prove isolation after losing power.
+**Service remains blocked.** In the [Disconnect pin register](../../electronics/interfaces/Pins.csv), U90140 and U90141 see BUS_TAP and TEE_P. Neither sees OUT_F or TEE_F directly. U90139 sees OUT_F but also lacks TEE_F. An open tee switch can separate TEE_F from TEE_P, a broken T15 or T16 can split BUS_TAP, and the retired K90011 could separate J104.2 (TEE_N) from PGND. The monitors are provisional and cannot prove isolation after losing power.
 
 A future option is a separate keyed, sealed, touch-protected test port accessible with the cover shut. It is absent from the current circuit and housing. Give each of the four holder tabs and each of PGND, TEE_N and case two independent sense paths. Put two series voltage- and pulse-rated limiters at each pickup inside the insulated termination, ahead of any added lead. Keep the paths floating and separate. Review single faults, leakage, insulation, routing, ingress and fit before adopting this option.
 

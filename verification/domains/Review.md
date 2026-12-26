@@ -1,5 +1,7 @@
 # Independent review of the auxiliary changes
 
+**Earlier circuit study at `b4948e2`.** The [shared-rail handoff](../../electronics/distribution/README.md) supersedes these supply, return and harness assignments. The original files support regression checks and the review variant.
+
 **Engineering HOLD · 0 units · 0 J.** The proposed 23 packaged supplies retain the six routed board designs and three identical through stations at f4137c8. Isolation inside the former fan converter has changed and tee drive now depends on retained control power. Neither safe interruption nor equivalent fault coverage has been established. Keep all omissions in place, including R90346. No physical work, procurement, connection, programming or power is authorized.
 
 ## What the comparison tests
