@@ -1,0 +1,368 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "serial",
+    "pack_id",
+    "profile_id",
+    "board_id",
+    "firmware",
+    "calibration",
+    "revision",
+    "age_us",
+    "valid_us",
+    "min_mV",
+    "max_mV",
+    "soc_pct",
+    "ambient_C",
+    "battery_C",
+    "qualified_mA",
+    "programmed_mA",
+    "characterized_mA",
+    "bms_mA",
+    "low_mV",
+    "high_mV",
+    "floor_mV",
+    "margin_mV",
+    "impedance_mohm",
+    "sense_low_mA",
+    "sense_high_mA",
+    "wire_mA",
+    "thermal_mA",
+    "converter_mA",
+    "reach_mA",
+    "aux_mA",
+    "tracking_mA",
+    "branch_hot_mA",
+    "branch_floor_mV",
+    "efficiency_permille",
+    "schema",
+    "policy",
+    "evidence",
+    "isolated",
+    "fresh",
+    "verified",
+    "revoked",
+    "ground",
+    "recovery",
+    "mean_window_ms",
+    "rms_window_ms",
+    "crest_bandwidth_kHz",
+    "raw_record",
+    "post_mean_mA",
+    "post_rms_mA",
+    "post_peak_mA",
+    "post_ripple_mA",
+    "post_above_mA",
+    "boost_mean_mA",
+    "boost_rms_mA",
+    "boost_peak_mA",
+    "boost_ripple_mA",
+    "boost_above_mA",
+    "branch_mean_mA",
+    "branch_rms_mA",
+    "branch_peak_mA",
+    "branch_ripple_mA",
+    "branch_above_mA"
+  ],
+  "properties": {
+    "serial": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 65535
+    },
+    "pack_id": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 65535
+    },
+    "profile_id": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 65535
+    },
+    "board_id": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 65535
+    },
+    "firmware": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 65535
+    },
+    "calibration": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 65535
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 65535
+    },
+    "age_us": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 65535
+    },
+    "valid_us": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 65535
+    },
+    "min_mV": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 65535
+    },
+    "max_mV": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 65535
+    },
+    "soc_pct": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "ambient_C": {
+      "type": "integer",
+      "minimum": -40,
+      "maximum": 65535
+    },
+    "battery_C": {
+      "type": "integer",
+      "minimum": -40,
+      "maximum": 65535
+    },
+    "qualified_mA": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 65535
+    },
+    "programmed_mA": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 65535
+    },
+    "characterized_mA": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 65535
+    },
+    "bms_mA": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 65535
+    },
+    "low_mV": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 65535
+    },
+    "high_mV": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 65535
+    },
+    "floor_mV": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 65535
+    },
+    "margin_mV": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 65535
+    },
+    "impedance_mohm": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 65535
+    },
+    "sense_low_mA": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 65535
+    },
+    "sense_high_mA": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 65535
+    },
+    "wire_mA": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 65535
+    },
+    "thermal_mA": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 65535
+    },
+    "converter_mA": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 65535
+    },
+    "reach_mA": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 65535
+    },
+    "aux_mA": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 65535
+    },
+    "tracking_mA": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 65535
+    },
+    "branch_hot_mA": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 65535
+    },
+    "branch_floor_mV": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 65535
+    },
+    "efficiency_permille": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 65535
+    },
+    "schema": {
+      "const": "discharge/v1"
+    },
+    "policy": {
+      "enum": [
+        "USE_QUALIFIED",
+        "USER_LIMIT"
+      ]
+    },
+    "evidence": {
+      "enum": [
+        "synthetic",
+        "unmeasured"
+      ]
+    },
+    "isolated": {
+      "type": "boolean"
+    },
+    "fresh": {
+      "type": "boolean"
+    },
+    "verified": {
+      "type": "boolean"
+    },
+    "revoked": {
+      "type": "boolean"
+    },
+    "ground": {
+      "const": "isolated"
+    },
+    "recovery": {
+      "const": "cold"
+    },
+    "mean_window_ms": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 65535
+    },
+    "rms_window_ms": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 65535
+    },
+    "crest_bandwidth_kHz": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 65535
+    },
+    "raw_record": {
+      "type": "string",
+      "minLength": 1
+    },
+    "post_mean_mA": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 65535
+    },
+    "post_rms_mA": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 65535
+    },
+    "post_peak_mA": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 65535
+    },
+    "post_ripple_mA": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 65535
+    },
+    "post_above_mA": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 65535
+    },
+    "boost_mean_mA": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 65535
+    },
+    "boost_rms_mA": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 65535
+    },
+    "boost_peak_mA": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 65535
+    },
+    "boost_ripple_mA": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 65535
+    },
+    "boost_above_mA": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 65535
+    },
+    "branch_mean_mA": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 65535
+    },
+    "branch_rms_mA": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 65535
+    },
+    "branch_peak_mA": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 65535
+    },
+    "branch_ripple_mA": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 65535
+    },
+    "branch_above_mA": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 65535
+    }
+  }
+}

@@ -1,0 +1,35 @@
+# #12 · Installed losses, flow and independent thermal veto
+
+**HOLD · offline proposal** · [Reproduction, inputs and test gates](../coupled-validation/README.md) · [Model](heat.py)
+
+**5 CFM is insufficient for the combined clean 24 V probe with recirculation.** [Heat_W](Heat_W.csv) balances 60 simultaneous post-to-bus cases. [Goal](Goal.csv) solves the source current needed to deliver 240 W. [Hotspots_C](Hotspots_C.csv) checks 96 installed sensitivities. Every value is a proposed screen. No measured thermal or operating limit exists.
+
+## Power accounting
+
+Use loaded post V, boost average I and solve for branch DC j such that V·Ipost = 48j + Σloss. Positive current flows to head. The upstream bias proxy 8.732 W is taken once at BAT_RAW, including gate drive, fan, coils and control provision. Calculate the constant-power auxiliary current after upstream I²R drop. Verify against final rail and actuator counts. Solve q = j/I, ΔI = q(1−q)·52.5/(54.4 µH·100 kHz), winding mean square I²+ΔI²/12. Additional branch AC RMS 1.2 A, modeled 20 nH damped C502 loss, a resistor, and MLCC allowance are simultaneous sensitivities. They are not measured correlated peaks. Electronic load and inverter overhead belong to the head.
+
+* Use [input estimates](../input-protection/), [winding](../winding/), [supplier register](../../l32/thermal/Sources.csv), [switching sensitivities](../../consolidation/limits/input/screen.py) and [output loss basis](../../consolidation/limits/output/README.md). Clean/worn joint resistance in ohms and every stage constant are explicit in [heat.py](heat.py). D503/D504 use 0.475 Imean + 0.006 Irms² + 1.4 W reverse leakage stress each. Q502/Q503 include conduction, 60 ns overlap, commutation charge and 345.6 ns total body-diode dwell. No second efficiency penalty.
+* For [20 nH, 12 mΩ](../reservoir-ripple/Mounting.csv) reserve 0.214 W C502 and 0.364 W damping, plus 60 mW hypothetical combined bypass. At [40 nH low damping](../reservoir-ripple/Elements.csv) a single ceramic can approach 54 mW and C502 0.577 W. Exclude that network and characterize each dielectric. C501 ESR and ripple, actual snubbers, controller and active cutoff losses, casing thermal bridges and fault arcs need measurements.
+* At 24 V and 11.364 A winding the clean result delivers 237.59 W and the worn case 230.36 W. To reach 240 W takes 11.479/11.855 A plus 0.368/0.374 A auxiliaries. Against the [100 kHz winding screen](../winding/Operating.csv), even the clean 11.479 A exceeds the nominal 11.416 A first averaged intercept with trimmed force taps. At 28 V and 31.5 V the goal has more arithmetic room, still subject to all hot waveform and profile constraints. The low-voltage goal solver stops at 40 A if there is no crossing. This search boundary has no operational meaning. Values outside device envelopes only illustrate infeasibility.
+
+## Installed airflow
+
+Use the [Sanyo Denki 9GA0412P6G001](https://products.sanyodenki.com/en/sanace/dc/dc-fan/9GA0412P6G001/) candidate, 40 × 40 × 20 mm, 12 V, 0.23 A, [prior test basis](../../l32/checks/README.md). Free delivery 14.8 CFM and static 318 Pa are different endpoints. The [linear pressure sensitivity](../../l32/checks/Cooling.csv) gives 5.60 CFM at K=10 and 4.24 CFM at K=20. Obtain the actual fan curve and measure pressure-flow through all fourteen 3.6 × 9 × 92 mm passages, turns, duct seals, guards and obstructions. Verify flow distribution with adjacent hot stations, intake recirculation, worn bearings, reduced voltage and loaded filters.
+
+Model UA = 0.9 h × 14 × (0.0036+0.018) × 0.092 W/K, conductance ṁcp[1−exp(−UA/ṁcp)] + 1/2.2 W/K. At stall use 1/4 + 9 × 0.02947 W/K. Compare [previous Airgate](../../l32/checks/Airgate.csv). Add 5 K adjacent-station recirculation to 30/40 °C inlet. Both seam poles carry a 64 A comparison even with local drive off. At 0.2/1.0 mΩ each they add 1.64/8.19 W. For 30 °C inlet at 5 CFM and h=55, clean 45.61 W gives 0.650 K/W and 64.63 °C body. Worn 59.54 W gives 73.68 °C and 106.45 °C seam. Even PWM-off, the worn seam reaches 74.71 °C. At 7 CFM and assumed h=70, clean body reaches 59.47 °C. This is a candidate test point. The design must meet ≤30 K rise, ≤60 °C body, ≤0.65 K/W and every joint limit simultaneously. Stall values are failure indicators outside the valid material range.
+
+## Sensor map and stop proposal
+
+| Measurement sites | Proposed screening target and independent veto |
+|---|---|
+| Inlet, outlet, pressure across fin stack, tach and housing centre | Prove actual through-flow and loss-dependent temperature. Low flow, pressure disagreement, blocked channel or missing pulse must veto even at normal tach |
+| Red and black jaw metal and each crimp, F101 holder, J101, K8101, K402 and K501, both branch fuses and J104 | Screen joints and relays to 70 °C or their lower supplier limit. Jaw NTC cannot establish crimp temperature. Monitor polarized mV loss versus current |
+| Both seam contacts and adjacent compression joints | Screen 80 °C. Independent aggregate shutdown remains active when the local converter is off |
+| R8400, R501, R502, damper and their copper | 100 °C provisional hot spot plus verified lower ambient derating. Measure resistance drift and tapping error concurrently |
+| L501 inner turns and core gap, Q401/402, Q561/562, Q502/503 and diode tabs | Screen 100 °C winding and 125 °C junction with measured case-to-junction rise. Verify tab isolation under force and heat |
+| C502 case and leads, individual ceramics and C524 | 105 °C polymer probe, 100 °C bypass probe. Require all ripple, thermal, vent and lifetime evidence |
+| Local pulse absorber, head brake, R414, control bias and fan conversion | Per-pulse temperature and continuous hot rating. The local brake column uses 0.85 W × 15 K/W as a repeat sensitivity only. Measure full [pulse duty](../local-ovp/Pulse.csv) including one-open and repeated faults |
+
+The hot-spot model assigns explicit trial K/W coefficients and 3 K sensor error. For each measured site set earliest hard trip no higher than allowable minus calibration, thermal lag, after-heating and worst interruption rise. Lower dispatch continuously against the minimum current from the measured network. For an isolated joint use √[(Tlimit−Tlocal−errors)/(Rhot·θ)] only as a starting point. Iterate on coupled heat. Require independent normally healthy analog windows on critical sites, retained overtemperature latch, open/short and plausible-frozen sensor detection with proof stimulus. No positive command from an unknown sensor, hot restart or tach-only bypass. Confirm fan start at cold bias before any demand.
+
+At #28 map every proposed sensor to measured hot spots using calibrated insulated probes and simultaneous I²R, airflow and thermal imaging with matched emissivity. Validate all configurations and obstructions. At #35 run to equilibrium for at least three hours at worst inlet with neighbors, warmed joints and repeated transients. Check post-shutdown peaks, fan failure, missing sensor, retained monitoring and containment. Refit model and reapprove only under the independent gate process.
