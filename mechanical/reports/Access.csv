@@ -1,29 +1,41 @@
 target,stage,x0,y0,z0,x1,y1,z1,hits,keys,status
-L501.1,loose reactor and links,54.57,156.055,67.04,55.97,157.455,122.04,0,,HOLD
-L501.1,closed,54.57,156.055,67.04,55.97,157.455,122.04,9,MECH_Cooler MECH_Cooler019 MECH_Cooler026 MECH_Boards010 MECH_Boards012 DP1_Power DP1_Power_Lands DP1_C502 DP1_U7804,HOLD
-L501.2,loose reactor and links,59.8,139.545,67.04,61.2,140.945,122.04,0,,HOLD
-L501.2,closed,59.8,139.545,67.04,61.2,140.945,122.04,8,MECH_Cooler MECH_Cooler019 MECH_Cooler027 MECH_Boards010 DP1_Power DP1_C502 DP1_D504 W01_M04,HOLD
-L502.1,loose reactor and links,20.765,139.545,67.04,22.165,140.945,122.04,0,,HOLD
-L502.1,closed,20.765,139.545,67.04,22.165,140.945,122.04,10,MECH_Cooler MECH_Cooler019 MECH_Boards010 MECH_Boards011 DP1_Power DP1_C502 DP1_Q603 MP_Collector MP_Q603_Lower MP_Guard,HOLD
-L502.2,loose reactor and links,15.535,156.055,67.04,16.935,157.455,122.04,0,,HOLD
-L502.2,closed,15.535,156.055,67.04,16.935,157.455,122.04,5,MECH_Cooler MECH_Cooler019 MECH_Boards010 DP1_Power DP1_C502,HOLD
-J562,bare termination on populated card,61.3,121.8,-18.05,62.7,123.2,13.95,0,,HOLD
-J562,closed access to joint underside,61.3,121.8,-19.25,62.7,123.2,12.75,1,MECH_Base,HOLD
-J551,bare termination on populated card,57.9,127.3,56.85,59.3,128.7,88.85,0,,HOLD
-J551,closed access to joint underside,57.9,127.3,55.65,59.3,128.7,87.65,1,MECH_Trunk001,HOLD
-J589,bare termination on populated card,20.8,111.6,56.85,22.2,113.0,88.85,0,,HOLD
-J589,closed access to joint underside,20.8,111.6,55.65,22.2,113.0,87.65,1,MECH_Trunk,HOLD
-J590,bare termination on populated card,13.3,127.3,56.85,14.7,128.7,88.85,0,,HOLD
-J590,closed access to joint underside,13.3,127.3,55.65,14.7,128.7,87.65,1,MECH_Trunk,HOLD
-J591,bare termination on populated card,57.9,119.3,56.85,59.3,120.7,88.85,0,,HOLD
-J591,closed access to joint underside,57.9,119.3,55.65,59.3,120.7,87.65,2,MECH_Trunk001 MECH_Trunk022,HOLD
-J592,bare termination on populated card,13.3,119.3,56.85,14.7,120.7,88.85,0,,HOLD
-J592,closed access to joint underside,13.3,119.3,55.65,14.7,120.7,87.65,1,MECH_Trunk,HOLD
-TOOL_Gauges,M01 driver against DP1 revisions,5.05,9.05,101.8,8.95,12.95,141.8,0,,HOLD
-TOOL_Gauges001,M01 driver against DP1 revisions,5.05,161.05,101.8,8.95,164.95,141.8,0,,HOLD
-TOOL_Gauges002,M01 driver against DP1 revisions,77.05,9.05,101.8,80.95,12.95,141.8,0,,HOLD
-TOOL_Gauges003,M01 driver against DP1 revisions,77.05,161.05,101.8,80.95,164.95,141.8,0,,HOLD
-TOOL_Gauges004,M01 driver against DP1 revisions,5.05,9.05,-34.8,8.95,12.95,5.2,0,,HOLD
-TOOL_Gauges005,M01 driver against DP1 revisions,5.05,161.05,-34.8,8.95,164.95,5.2,0,,HOLD
-TOOL_Gauges006,M01 driver against DP1 revisions,77.05,9.05,-34.8,80.95,12.95,5.2,0,,HOLD
-TOOL_Gauges007,M01 driver against DP1 revisions,77.05,161.05,-34.8,80.95,164.95,5.2,0,,HOLD
+L501.1,populated loose power card,34.685,156.305,92.05,36.085,157.705,131.05,0,,HOLD
+L501.1,closed,34.685,156.305,92.05,36.085,157.705,131.05,4,MECH_Cooler MECH_Cooler019 MP_Fin13 MP_Root13,HOLD
+L501.2,populated loose power card,39.915,139.795,92.05,41.315,141.195,131.05,0,,HOLD
+L501.2,closed,39.915,139.795,92.05,41.315,141.195,131.05,4,MECH_Cooler MECH_Cooler019 MP_Fin16 MP_Root16,HOLD
+L501.M1,populated loose power card,31.61,156.0,92.05,33.01,157.4,131.05,0,,HOLD
+L501.M1,closed,31.61,156.0,92.05,33.01,157.4,131.05,4,MECH_Cooler MECH_Cooler019 MP_Fin12 MP_Root12,HOLD
+L501.M2,populated loose power card,31.61,140.1,92.05,33.01,141.5,131.05,0,,HOLD
+L501.M2,closed,31.61,140.1,92.05,33.01,141.5,131.05,4,MECH_Cooler MECH_Cooler019 MP_Fin12 MP_Root12,HOLD
+L501.M3,populated loose power card,42.99,140.1,92.05,44.39,141.5,131.05,0,,HOLD
+L501.M3,closed,42.99,140.1,92.05,44.39,141.5,131.05,4,MECH_Cooler MECH_Cooler019 MP_Fin17 MP_Root17,HOLD
+L501.M4,populated loose power card,42.99,156.0,92.05,44.39,157.4,131.05,0,,HOLD
+L501.M4,closed,42.99,156.0,92.05,44.39,157.4,131.05,4,MECH_Cooler MECH_Cooler019 MP_Fin17 MP_Root17,HOLD
+L502.1,populated loose power card,15.685,156.305,92.05,17.085,157.705,131.05,0,,HOLD
+L502.1,closed,15.685,156.305,92.05,17.085,157.705,131.05,4,MECH_Cooler MECH_Cooler019 MP_Fin04 MP_Root04,HOLD
+L502.2,populated loose power card,20.915,139.795,92.05,22.315,141.195,131.05,0,,HOLD
+L502.2,closed,20.915,139.795,92.05,22.315,141.195,131.05,4,MECH_Cooler MECH_Cooler019 MP_Fin07 MP_Root07,HOLD
+L502.M1,populated loose power card,12.61,156.0,92.05,14.01,157.4,131.05,0,,HOLD
+L502.M1,closed,12.61,156.0,92.05,14.01,157.4,131.05,4,MECH_Cooler MECH_Cooler019 MP_Fin03 MP_Root03,HOLD
+L502.M2,populated loose power card,12.61,140.1,92.05,14.01,141.5,131.05,0,,HOLD
+L502.M2,closed,12.61,140.1,92.05,14.01,141.5,131.05,4,MECH_Cooler MECH_Cooler019 MP_Fin03 MP_Root03,HOLD
+L502.M3,populated loose power card,23.99,140.1,92.05,25.39,141.5,131.05,0,,HOLD
+L502.M3,closed,23.99,140.1,92.05,25.39,141.5,131.05,4,MECH_Cooler MECH_Cooler019 MP_Fin08 MP_Root08,HOLD
+L502.M4,populated loose power card,23.99,156.0,92.05,25.39,157.4,131.05,0,,HOLD
+L502.M4,closed,23.99,156.0,92.05,25.39,157.4,131.05,4,MECH_Cooler MECH_Cooler019 MP_Fin08 MP_Root08,HOLD
+C502.1,populated loose power card,59.3,151.8,91.4,60.7,153.2,130.4,0,,HOLD
+C502.1,closed,59.3,151.8,91.4,60.7,153.2,130.4,4,MECH_Cooler MECH_Cooler019 MP_Fin25 MP_Root25,HOLD
+C502.2,populated loose power card,59.3,141.8,91.4,60.7,143.2,130.4,0,,HOLD
+C502.2,closed,59.3,141.8,91.4,60.7,143.2,130.4,4,MECH_Cooler MECH_Cooler019 MP_Fin25 MP_Root25,HOLD
+J589,loose before link,56.3,120.05,53.85,57.7,121.45,88.85,0,,HOLD
+J589,closed,56.3,120.05,53.85,57.7,121.45,88.85,4,MECH_Trunk022 MP_J589_Joint MP_J589_Cu MP_J589_Jacket,HOLD
+J562,loose before link,61.3,121.8,-21.05,62.7,123.2,13.95,0,,HOLD
+J562,closed,61.3,121.8,-21.05,62.7,123.2,13.95,4,MECH_Base MP_J562_Joint MP_J589_Cu MP_J589_Jacket,HOLD
+TOOL_Gauges,driver against DP2 changes,5.05,9.05,101.8,8.95,12.95,141.8,0,,HOLD
+TOOL_Gauges001,driver against DP2 changes,5.05,161.05,101.8,8.95,164.95,141.8,0,,HOLD
+TOOL_Gauges002,driver against DP2 changes,77.05,9.05,101.8,80.95,12.95,141.8,0,,HOLD
+TOOL_Gauges003,driver against DP2 changes,77.05,161.05,101.8,80.95,164.95,141.8,0,,HOLD
+TOOL_Gauges004,driver against DP2 changes,5.05,9.05,-34.8,8.95,12.95,5.2,0,,HOLD
+TOOL_Gauges005,driver against DP2 changes,5.05,161.05,-34.8,8.95,164.95,5.2,0,,HOLD
+TOOL_Gauges006,driver against DP2 changes,77.05,9.05,-34.8,80.95,12.95,5.2,0,,HOLD
+TOOL_Gauges007,driver against DP2 changes,77.05,161.05,-34.8,80.95,164.95,5.2,0,,HOLD

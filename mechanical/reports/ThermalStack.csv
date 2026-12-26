@@ -1,0 +1,47 @@
+path,feature,z0,z1,thickness,description,status
+SW1,SW1_Copper,90.42,90.49,0.07,SW1 / zone witness,HOLD
+SW1,SW1_Mask,90.49,90.5,0.01,SW1 / mask witness,HOLD
+SW1,SW1_Bond,90.5,90.675,0.175,SW1 / dielectric compound,HOLD
+SW1,SW1_Tile,90.675,91.175,0.5,SW1 / isolating AlN seat,HOLD
+SW1,SW1_Top,91.175,91.275,0.1,SW1 / dielectric compound,HOLD
+SW1,Cap,91.275,96.8,5.525,stepped copper collector,HOLD
+SW1,CapBond,96.8,97.0,0.2,collector to S05,HOLD
+SW2,SW2_Copper,90.42,90.49,0.07,SW2 / zone witness,HOLD
+SW2,SW2_Mask,90.49,90.5,0.01,SW2 / mask witness,HOLD
+SW2,SW2_Bond,90.5,90.675,0.175,SW2 / dielectric compound,HOLD
+SW2,SW2_Tile,90.675,91.175,0.5,SW2 / isolating AlN seat,HOLD
+SW2,SW2_Top,91.175,91.275,0.1,SW2 / dielectric compound,HOLD
+SW2,Cap,91.275,96.8,5.525,stepped copper collector,HOLD
+SW2,CapBond,96.8,97.0,0.2,collector to S05,HOLD
+LEG1,LEG1_Copper,90.42,90.49,0.07,LEG1 / zone witness,HOLD
+LEG1,LEG1_Mask,90.49,90.5,0.01,LEG1 / mask witness,HOLD
+LEG1,LEG1_Bond,90.5,90.675,0.175,LEG1 / dielectric compound,HOLD
+LEG1,LEG1_Tile,90.675,91.175,0.5,LEG1 / isolating AlN seat,HOLD
+LEG1,LEG1_Top,91.175,91.275,0.1,LEG1 / dielectric compound,HOLD
+LEG1,Cap,91.275,96.8,5.525,stepped copper collector,HOLD
+LEG1,CapBond,96.8,97.0,0.2,collector to S05,HOLD
+LEG2,LEG2_Copper,90.42,90.49,0.07,LEG2 / zone witness,HOLD
+LEG2,LEG2_Mask,90.49,90.5,0.01,LEG2 / mask witness,HOLD
+LEG2,LEG2_Bond,90.5,90.675,0.175,LEG2 / dielectric compound,HOLD
+LEG2,LEG2_Tile,90.675,91.175,0.5,LEG2 / isolating AlN seat,HOLD
+LEG2,LEG2_Top,91.175,91.275,0.1,LEG2 / dielectric compound,HOLD
+LEG2,Cap,91.275,96.8,5.525,stepped copper collector,HOLD
+LEG2,CapBond,96.8,97.0,0.2,collector to S05,HOLD
+Q502 reverse,Q502_Lower,88.45,88.9,0.45,Q502 / dielectric TIM,HOLD
+Q502 reverse,Q502_Film,88.9,88.98,0.08,Q502 / masked board allocation,HOLD
+Q602 reverse,Q602_Lower,88.45,88.9,0.45,Q602 / dielectric TIM,HOLD
+Q602 reverse,Q602_Film,88.9,88.98,0.08,Q602 / masked board allocation,HOLD
+Q502 top,Q502_Upper,91.85,92.15,0.3,Q502 / dielectric top TIM,HOLD
+Q502 top,Cap,92.15,96.8,4.65,stepped copper collector,HOLD
+Q502 top,CapBond,96.8,97.0,0.2,collector to S05,HOLD
+Q602 top,Q602_Upper,91.85,92.15,0.3,Q602 / dielectric top TIM,HOLD
+Q602 top,Cap,92.15,96.8,4.65,stepped copper collector,HOLD
+Q602 top,CapBond,96.8,97.0,0.2,collector to S05,HOLD
+Q503 top,Q503_Upper,91.85,92.15,0.3,Q503 / dielectric top TIM,HOLD
+Q503 top,Cap,92.15,96.8,4.65,stepped copper collector,HOLD
+Q503 top,CapBond,96.8,97.0,0.2,collector to S05,HOLD
+Q603 top,Q603_Upper,91.85,92.15,0.3,Q603 / dielectric top TIM,HOLD
+Q603 top,Cap,92.15,96.8,4.65,stepped copper collector,HOLD
+Q603 top,CapBond,96.8,97.0,0.2,collector to S05,HOLD
+D503,D503_Pad,96.0,97.0,1.0,D503 / tab dielectric pad,HOLD
+D504,D504_Pad,96.0,97.0,1.0,D504 / tab dielectric pad,HOLD

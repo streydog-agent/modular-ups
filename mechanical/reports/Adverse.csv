@@ -1,5 +1,39 @@
-moving,fixed,dx,dy,dz,common_mm3,trial,status
-MP_J591_Jacket,MP_J551_Jacket,0.45,0.0,0.0,0.0,clear,HOLD
-MP_J592_Jacket,DP1_C525,0.45,0.0,0.0,0.0,clear,HOLD
-MP_J590_Jacket,MP_M06,-0.45,0.0,0.0,0.001697,INTERSECTION,HOLD
-MP_Collector,MP_M06,0.0,0.0,-0.45,0.437554,INTERSECTION,HOLD
+moving,fixed,dx,dy,dz,common_mm3,result,status
+L501.1,finished opening,0.15,0,0,0.0,clear,HOLD
+L501.1,finished opening,0.45,0,0,0.378151,clash,HOLD
+L501.2,finished opening,0.15,0,0,0.0,clear,HOLD
+L501.2,finished opening,0.45,0,0,0.378151,clash,HOLD
+L501.M1,finished opening,0.15,0,0,0.0,clear,HOLD
+L501.M1,finished opening,0.45,0,0,0.0,clear,HOLD
+L501.M2,finished opening,0.15,0,0,0.0,clear,HOLD
+L501.M2,finished opening,0.45,0,0,0.0,clear,HOLD
+L501.M3,finished opening,0.15,0,0,0.0,clear,HOLD
+L501.M3,finished opening,0.45,0,0,0.0,clear,HOLD
+L501.M4,finished opening,0.15,0,0,0.0,clear,HOLD
+L501.M4,finished opening,0.45,0,0,0.0,clear,HOLD
+L502.1,finished opening,0.15,0,0,0.0,clear,HOLD
+L502.1,finished opening,0.45,0,0,0.378151,clash,HOLD
+L502.2,finished opening,0.15,0,0,0.0,clear,HOLD
+L502.2,finished opening,0.45,0,0,0.378151,clash,HOLD
+L502.M1,finished opening,0.15,0,0,0.0,clear,HOLD
+L502.M1,finished opening,0.45,0,0,0.0,clear,HOLD
+L502.M2,finished opening,0.15,0,0,0.0,clear,HOLD
+L502.M2,finished opening,0.45,0,0,0.0,clear,HOLD
+L502.M3,finished opening,0.15,0,0,0.0,clear,HOLD
+L502.M3,finished opening,0.45,0,0,0.0,clear,HOLD
+L502.M4,finished opening,0.15,0,0,0.0,clear,HOLD
+L502.M4,finished opening,0.45,0,0,0.0,clear,HOLD
+C502.1,finished opening,0.15,0,0,0.0,clear,HOLD
+C502.1,finished opening,0.45,0,0,0.3327198,clash,HOLD
+C502.2,finished opening,0.15,0,0,0.0,clear,HOLD
+C502.2,finished opening,0.45,0,0,0.3327198,clash,HOLD
+MP_M06,MP_Collector,0.45,0.0,0.0,0.0,clear,HOLD
+MP_M06,MECH_Frame002,-0.45,0.0,0.0,0.0,clear,HOLD
+MP_M06,DP2_U611,0.0,0.0,0.45,0.0,clear,HOLD
+DP2_R580,DP2_D504,-0.45,0.0,0.0,0.0,clear,HOLD
+MP_Collector,DP2_D611,0.0,-0.45,0.0,0.0,clear,HOLD
+MP_Collector,DP2_C518,0.0,-0.45,0.0,0.0,clear,HOLD
+MP_Collector,DP2_C612,0.0,-0.45,0.0,0.0,clear,HOLD
+MECH_Fan,MECH_Cooler019,0.0,0.0,0.5,0.0,clear,HOLD
+MECH_Fan,MECH_Cooler019,0.0,0.0,0.95,0.0,clear,HOLD
+MECH_Fan,MECH_Cooler019,0.0,0.0,1.1,27.6924823,clash,HOLD

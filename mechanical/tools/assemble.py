@@ -1,4 +1,4 @@
-"""DP1 source and 3-station kit. All geometry is for engineering review only."""
+"""DP2 source and 3-station kit. All geometry is for engineering review only."""
 from pathlib import Path
 import sys,math,hashlib
 from collections import defaultdict,Counter
@@ -12,22 +12,63 @@ import hardware
 from native import export,verify
 
 
+def capsule(x,y,w,h,z,t):
+    if w==h:return Part.makeCylinder(w/2,t,V(x,y,z))
+    assert w<h
+    a,b=y-(h-w)/2,y+(h-w)/2
+    return hardware.join(box(x-w/2,a,z,w,h-w,t),*[Part.makeCylinder(w/2,t,V(x,k,z)) for k in (a,b)])
 def new_boards():
-    # Keep K01's LFPAK custom paddle treatment and retain real numbered copper on each side.
+    # Preserve K01's LFPAK treatment. Outside the 1.60 mask envelope the
+    # 0.05 solids are contact allowances for solder tails and local joints.
+    # Model true 70 um integral rings and 25 um wall on the new terminations.
     lands=model.copper(D/"Lands.csv")
     parts=[]
     def add(key,label,c,s):
         parts.append(Piece('Source',name,key,label,c,s))
     for name,x,y,z,w,h in [('Control',8,25,14,70,106),('Power',9,107,88.9,68,56)]:
-        pcb=box(x,y,z,w,h,1.6)
         def locate(u,v):
             return (8+float(u),25+float(v)) if name=='Control' else (77-float(u),107+float(v))
+        edges=[]
+        for p in rows(D/'Outline.csv'):
+            if p['board']!=name:continue
+            def point(t):return V(*locate(p['u'+t],p['v'+t]),z)
+            if p['uMid']:edges.append(Part.Arc(point(''),point('Mid'),point('End')).toShape())
+            else:edges.append(Part.makeLine(point(''),point('End')))
+        pcb=Part.Face(Part.Wire(edges)).extrude(V(0,0,1.6))
+        area=4794+2*.8**2*(1-math.pi/4) if name=='Power' else 7420
+        assert abs(pcb.Volume/1.6-area)<1e-4
+        pads=list(lands[name].Solids)
+        terminals=[]
         for p in rows(D/'Drills.csv'):
             if p['board']!=name:continue
             a,b=locate(p['u'],p['v'])
-            pcb=pcb.cut(Part.makeCylinder(float(p['drill'])/2,2,V(a,b,z-.2)))
-        add('DP1_'+name,'DP1 '+name+' / laminate',palette['pcb'],pcb)
-        add('DP1_'+name+'_Lands',name+' / numbered pads',palette['gold'],lands[name])
+            cut=capsule(a,b,float(p['drill']),float(p['depth']),z-.2,2)
+            if p['pin'] and p['ref'] in ('L501','L502','C502'):
+                # Nominal dimensions are taken as FINISHED holes. Reserve .025
+                # wall copper outside the opening plus a top solder witness.
+                w,h=float(p['drill']),float(p['depth'])
+                outer=capsule(a,b,w+.05,h+.05,z+.08,1.44)
+                pcb=pcb.cut(outer)
+                key=p['ref']+'_'+p['pin']
+                add('DP2_'+key+'_Wall',key+' / PTH wall','BB7127',outer.cut(cut))
+                terminals.append((key,p['ref'],a,b,w,h))
+                # The nominal stack includes both masks. Recess each annulus
+                # to the copper datum and leave .010 of mask relief above it.
+                for q in rows(D/'Lands.csv'):
+                    if q['ref']!=p['ref'] or q['pin']!=p['pin']:continue
+                    front=q['face']=='F.Cu'
+                    height=z+1.6 if front else z-.05
+                    i,=[i for i,t in enumerate(pads) if (t.CenterOfMass-V(a,b,height+.025)).Length<1e-5]
+                    def land(bottom,thickness):
+                        u,v=float(q['width']),float(q['depth'])
+                        if q['ref']=='C502' and q['pin']=='1':
+                            return box(a-u/2,b-v/2,bottom,u,v,thickness)
+                        return capsule(a,b,u,v,bottom,thickness)
+                    pcb=pcb.cut(land(90.42 if front else 88.88,.10))
+                    pads[i]=land(90.42 if front else 88.91,.070).cut(cut).Solids[0]
+            else:pcb=pcb.cut(cut)
+        add('DP2_'+name,'DP2 '+name+' / board including Cu and masks',palette['pcb'],pcb)
+        add('DP2_'+name+'_Lands',name+' / numbered contact seats and PTH rings',palette['gold'],Part.makeCompound(pads))
         links={}
         for p in rows(D/'Components.csv'):
             if p['board']!=name or not p['model']:continue
@@ -47,10 +88,20 @@ def new_boards():
             color='152D38' if ref[0] in 'UQXD' else '9BAAAF' if ref.startswith('R') else 'CD963D'
             if ref=='C502':color='007C8D'
             if ref in ('R591','R592','R501'):color='D38351'
-            add('DP1_'+ref,ref+' / '+p['value'],color,s)
+            if ref in hardware.coils:color='293842'
+            add('DP2_'+ref,ref+' / '+p['value'],color,s)
+            for key,r,a,b,w,h in terminals:
+                if r!=ref:continue
+                fill=hardware.join(capsule(a,b,w,h,88.91,1.58),capsule(a,b,w+.55,h+.55,90.49,.38))
+                fill=fill.cut(s).removeSplitter()
+                assert len(fill.Solids)==1
+                add('DP2_'+key+'_Solder',key+' / solder volume witness','CDD9D6',fill)
     return parts
 
 def retained(p):
+    if p.key in ('MECH_Reserved001','MECH_Reserved004'):return False
+    if p.part in ('S23','S24','S25','S26','S10'):return False
+    if p.key in ('W01_M03','W01_M04','W01_M07'):return False
     if p.key in ['MECH_Interfaces','MECH_Boards015','MECH_Cooler024','MECH_Cooler025']:return False
     if p.family=='Power':return p.title.startswith(('J552 ','J553 ','J554 '))
     if p.family=='Control':return 'wire tail' in p.title
@@ -63,7 +114,26 @@ def source(base):
         if unit=='Source1':allparts.append(Piece('Source','W01','W01_'+n.split()[0],n,c,s))
     out=[p for p in allparts if retained(p)]+new_boards()
     print('Installed boards',len(out),flush=True)
+    for p in out:
+        if p.part=='S13':
+            # Preserve the central 34.2 mm diameter of the one-millimetre grille.
+            # The .25 underside rebate relieves only the perimeter over the fan.
+            tool=box(8.7,16.7,110.95,41.6,41.6,.30).cut(Part.makeCylinder(17.1,.6,V(29.5,37.5,110.8)))
+            p.shape=p.shape.cut(tool).removeSplitter()
+            assert p.shape.isValid() and len(p.shape.Solids)==1
+        if p.part in ('S14','S15'):
+            p.shape=p.shape.cut(box(0,0,90.2,86,70,1))
+        if p.family=='Fan' and p.title.startswith('B1401'):p.shape=p.shape.translated(V(0,0,-.50))
     hardware.create(out,D)
+    # These 6 local cuts expose the inner copper datum of the thermal
+    # witnesses. The rest of the card includes Cu and mask within 1.60.
+    pcb,=[p for p in out if p.key=='DP2_Power']
+    contacts=[p for p in out if p.family=='Cooling' and p.key.endswith(('_Film','_Copper'))]
+    assert len(contacts)==6
+    for p in contacts:
+        x,y,z,x1,y1,z1=bounds(p.shape)
+        pcb.shape=pcb.shape.cut(box(x,y,90.42 if z>90 else 88.88,x1-x,y1-y,.10))
+    assert pcb.shape.isValid() and len(pcb.shape.Solids)==1
     assert len({p.key for p in out})==len(out)
     return out
 
@@ -93,7 +163,7 @@ def check(name,parts,trial=False):
     for i,p in enumerate(parts):
         for j,t in enumerate(parts[:i]):
             if not positive(b[i],b[j]):continue
-            if trial and not any(s.key.startswith(('DP1_','MP_')) for s in (p,t)):continue
+            if trial and not any(s.key.startswith(('DP2_','MP_')) for s in (p,t)):continue
             count+=1
             if name!='Source' and p.unit==t.unit and p.unit.startswith('Source'):
                 cache+=1

@@ -1,217 +1,157 @@
-"""DP1 off-board active hardware in the M01 right-handed station frame.
-
-X to tail, Y to rear, Z from feet to fan. Lengths in mm. All dimensions are
-review proposals. Each blade is a through lead in a slotted metal termination
-on a PEEK yoke. There is no printed circuit in this carrier.
-"""
+"""DP2 in M01 coordinates in mm. Occupancy and retention studies only."""
 import math
-from collections import Counter
-from model import App,Part,V,Piece,rows,write,palette,bounds,positive,apply
+from model import App,Part,V,Piece,rows,write,bounds
 import loom
 from loom import box,fillets,X,Y,Z
 CU='DC8542';TIN='CDD9D6';PEEK='E4D8B9';VMQ='43A6AB'
 BODY='26353D';AL='9DAEB3';COAT='086284'
-coils={'L501':(57.885,1),'L502':(18.85,-1)}
-# Direction signs give XY transforms for the inverted supplier mounting diagram.
-# X = Xc + sign * y_down, Y = Yc - sign * x_right.
-YC=148.5
-BASE=40.5
-SEAT=BASE+23.24
-PLATE=1.50
-JACKET=.15
-TOP=SEAT+PLATE+JACKET
-LINK=TOP+.15
-WIDTH=3.2
-EDGE=133.1
-def skew(points,z,t):
-    return Part.Face(Part.makePolygon([V(x,y,z) for x,y in points+[points[0]]])).extrude(V(0,0,t))
-
-def bend(points,r,w,t):
-    """Sheet with constant section normal to planar neutral line, radii measured to centre."""
-    p=[V(*q) for q in points];line=fillets(p,[r]*(len(p)-2))
-    v=(p[1]-p[0]).normalize().cross(X)
-    assert abs(v.Length-1)<1e-7
-    rect=[p[0]+X*(i*w/2)+v*(j*t/2) for i,j in ((1,1),(-1,1),(-1,-1),(1,-1))]
-    s=line.makePipeShell([Part.makePolygon(rect+[rect[0]])],True,False)
-    assert s.isValid() and len(s.Solids)==1 and abs(s.Volume-w*t*line.Length)<1e-4
-    return s,line.Length
+coils={'L501':(38,148.75),'L502':(19,148.75)}
 def join(*items):
     s=items[0].multiFuse(list(items[1:])).removeSplitter()
     assert s.isValid() and len(s.Solids)==1
     return s.Solids[0]
-
-def insulated(copper,outer,joint,openings=()):
-    shell=outer.cut(copper)
-    for q in [joint,*openings]:shell=shell.cut(q)
-    shell=shell.removeSplitter()
-    assert shell.isValid() and len(shell.Solids)==1
-    return shell
-
-def mounting(shape,x,y,wx,wy,z,h):
-    if shape=='round':return Part.makeCylinder(wx/2,h,V(x,y,z))
-    return box(x-wx/2,y-wy/2,z,wx,wy,h)
+def skew(points,z,t):
+    return Part.Face(Part.makePolygon([V(x,y,z) for x,y in points+[points[0]]])).extrude(V(0,0,t))
 
 def create(parts,D):
     def add(family,key,title,s,color,part=''):
-        assert s.isValid() and len(s.Solids)>0,(key,title)
+        assert s.isValid() and len(s.Solids),(key,title)
         parts.append(Piece('Source',family,'MP_'+key,title,color,s,part))
         return s
-    def link(key,title,s,color,part=''):return add('Conductors',key,title,s,color,part)
-    terminals=rows(D.parents[1]/'verification/magnetics/Terminals.csv')
-    contacts=[p for p in rows(D/'Lands.csv') if p['board']=='Power']
-    lines=[];reg=[];endpoints=[];clips=[]
-    for ref,(xc,sign) in coils.items():
-        def put(suffix,label,s,color,part=''):
-            return add(ref,ref+'_'+suffix,ref+' / '+label,s,color,part)
-        def slab(w,d,z,h):return box(xc-w/2,YC-d/2,z,w,d,h)
-        # Package and bobbin extents are filled. Colour boundaries are illustrative.
-        # 16.97 maximum short dimension. 26.92 and 23.24 nominal from 932-2.
-        put('Body','AGP2923-103KL / occupied body',slab(16.97,26.92,BASE,21.74),BODY,ref)
-        put('Base','terminal shoulder',slab(16.97,26.92,SEAT-1.5,1.5),'4B5958')
-        # Split pedestal supplies a conduction path without a wraparound metal clamp.
-        # The insulating foot and cap carry the entire body. Pins are unloaded.
-        put('Bond','floor bond',slab(15,25,9,.2),VMQ,'A1')
-        pedestal=slab(15,25,9.2,30.5)
-        pedestal=pedestal.cut(box(xc-4.5,YC-13,12,9,26,24.8)).removeSplitter()
-        put('Pedestal','hollow floor pedestal',pedestal,AL,'P1')
-        put('Bed','compliant dielectric thermal bed',slab(15,25,39.7,.8),VMQ,'P2')
-        plate=slab(19.0,27.8,SEAT,PLATE)
-        # Two independent keeps and bonded sidewalls take load to the pedestal.
-        for side,direction in [('L',-1),('R',1)]:
-            xx=xc+direction*9.0
-            keep=box(xx-.5,YC-10,30,1,20,SEAT-30)
-            toe=box(xc+(7.5 if direction==1 else -8.5),YC-10,30,1,20,8.5)
-            put('Side'+side,'pedestal side stay',join(keep,toe),PEEK,'P3')
-        for p in terminals:
-            k=p['pin'];c=p['shape']
-            x=round(xc+sign*float(p['y_down_mm']),6)
-            y=round(YC-sign*float(p['x_right_mm']),6)
-            a,b,u,v=(float(p[k]) for k in ['lead_y_mm','lead_x_mm','opening_y_mm','opening_x_mm'])
-            h=float(p['projection_nom_mm'])
-            plate=plate.cut(mounting(c,x,y,u,v,SEAT-.1,PLATE+.2))
-            lead=put(k,p['role'],mounting(c,x,y,a,b,SEAT,h),TIN)
-            reg.append([ref,k,x,y,round(SEAT,4),c,a,b,u,v,round((u-a)/2,4),round((v-b)/2,4),h,'HOLD'])
-            if c=='round':continue
-            shunt=k=='1'
-            j=('J591' if shunt else 'J551') if ref=='L501' else ('J592' if shunt else 'J590')
-            row,=[p for p in contacts if p['ref']==j]
-            net=row['net'].lstrip('/')
-            assert row['face']=='B.Cu' and (net==('L'+ref[-1]+'_IN' if shunt else 'SW'+ref[-1]))
-            cx=77-float(row['u'])+{'J590':.47,'J551':.55}.get(j,0.);cy=107+float(row['v'])
-            assert (float(row['width']),float(row['depth']))==(5.,7.)
-            # Side by side against the J105A/B allocations, then both turn down
-            # in the clear slot between the dock keepouts and C502 sleeve.
-            tx=cx if not shunt else (55.07 if sign==1 else 18.50)
-            start=cy-(2.6 if shunt else 1.85)
-            foot=4.4
-            joint=link(j+'_Joint',j+' / '+net+' pad bond',box(cx-1.6,start,88.65,3.2,foot,.20),TIN,'A2')
-            def form(w,t):
-                tang=cy+1.8
-                if shunt:
-                    head=skew([(cx-w/2,start),(cx+w/2,start),(cx+w/2,tang),
-                               (tx+w/2,125.6),(tx+w/2,127),(tx-w/2,127),(tx-w/2,125.6),
-                               (cx-w/2,tang)],88.5-t/2,t)
-                    entry=127
-                else:head=None;entry=start
-                s,l1=bend([(tx,entry,88.5),(tx,EDGE,88.5),(tx,EDGE,84)],1.30,w,t)
-                q,l2=bend([(x,EDGE,69),(x,EDGE,LINK),(x,y+3.5,LINK)],1.30,w,t)
-                # Offset the web of the second pair, keeping its bends parallel.
-                bx=[V(tx+i*w/2,EDGE+j*t/2,84) for i,j in ((1,1),(-1,1),(-1,-1),(1,-1))]
-                mid=Part.Face(Part.makePolygon(bx+[bx[0]])).extrude(V(x-tx,0,-15))
-                pieces=[s,mid,q]
-                if head is not None:pieces.append(head)
-                total=l1+l2+math.hypot(15,x-tx)-3.5
-                if shunt:total+=foot+math.hypot(125.6-tang,tx-cx)+1.4
-                return join(*pieces),total
-            blank,length=form(WIDTH,.30)
-            slot=mounting('rect',x,y,u,v,TOP-.1,.5)
-            copper=link(j+'_Cu',j+' / '+net+' to '+ref+'.'+k,blank.cut(slot),CU,j)
-            outer,_=form(3.6,.6)
-            guard=box(x-1.8,y-3,TOP+.3,3.6,6.5,.25)
-            opening=mounting('rect',x,y,u,v,SEAT,PLATE+2)
-            jacket=link(j+'_Jacket',j+' / insulation',insulated(copper,outer,joint,[guard,opening]),COAT if shunt else 'E88531','I1')
-            # Solder volume represented inside the aperture and up to a witness lip.
-            toe=mounting('rect',x,y,u,v,TOP,.3)
-            lip=mounting('rect',x,y,u+.6,v+.6,TOP+.3,.5)
-            link(j+'_Toe',j+' / '+ref+'.'+k+' terminal fill',join(toe,lip).cut(lead),TIN,'A3')
-            lines.append([j,net,ref+'.'+k,length,3.2,.3,1.3,math.hypot(3.8,tx-cx) if shunt else 0])
-            endpoints.append((j,cx,cy,x,y))
-            # Bond each jacket to the yoke just ahead of its exposed toe.
-            clips.append((j,x,y,ref))
-        put('Plate','slotted insulating yoke',plate,PEEK,'P4')
-    for j,x,y,ref in clips:
-        # Cured saddles wrap the insulated strip, clear both blade and support holes.
-        ret=box(x-2.2,y-5.8,TOP-JACKET,4.4,1.6,1.1)
-        jacket=next(p.shape for p in parts if p.key=='MP_'+j+'_Jacket')
-        cu=next(p.shape for p in parts if p.key=='MP_'+j+'_Cu')
-        ret=ret.cut(jacket).cut(cu).removeSplitter()
-        add(ref,j+'_Stay',j+' / bonded saddle',ret,VMQ,'P5')
-    input_path(link,lines)
-    return_path(add,D)
+    for ref,(x,y) in coils.items():
+        def put(k,n,s,c,part):return add('Supports',ref+'_'+k,ref+' / '+n,s,c,part)
+        def bed(w,d,z,h):return box(x-w/2,y-d/2,z,w,d,h)
+        # Independent open arch. Machine the upper surface to the measured stack.
+        # Neither a metal band round the winding nor a pressed load at the PTHs.
+        for k,l in [('A',-7.5),('B',4.5)]:
+            put('Bond'+k,'foot adhesive',box(x+l,y-12,9,3,24,.2),VMQ,'P1')
+        stand=bed(15,24,9.2,55.51).cut(box(x-4.5,y-13,9,9,26,52.71)).removeSplitter()
+        put('Stand','matched 6061 open arch',stand,AL,'P2')
+        put('Bed','bonded dielectric thermal support',bed(15,24,64.71,.80),VMQ,'P3')
+        put('Seat','compliant locator on masked face',bed(7,9,88.75,.15),VMQ,'P4')
+    # Upright bulk reservoir, open vent to the floor, supported by the adjacent frame.
+    def sleeve(w,d,z,h):return box(60-w/2,147.5-d/2,z,w,d,h)
+    add('Supports','Jacket','C502 / insulating sleeve',sleeve(9,25,30.6,54.3).cut(
+        sleeve(8.5,24.5,30,56)),PEEK,'P5')
+    for i,z in enumerate([35,58]):
+        add('Supports','Collar'+str(i),'C502 / compliant clamp',
+            sleeve(10.5,26.5,z,5).cut(sleeve(9,25,z-.5,6)),'FF892E','P6')
+        add('Supports','Bracket'+str(i),'C502 / isolating stay to S30',
+            box(65.25,140,z,2.9,15,5),PEEK,'P7')
+    add('Reserved','Vent','C502 / vent exclusion',sleeve(10,12,9.5,18.5),'007C8D')
+    # Shared M06/M07 space moves forward, including one volume below fan pocket.
+    # This preserves a booking in cubic mm, not a placement of outstanding functions.
+    for key,(x,y,z,w,d,h) in enumerate([(58,43,87,20,34,9),(8,65,87,20,12,9),
+                                              (30,43,65,25,20,7.428)]):
+        add('Reserved','Logic'+str(key),'M06 and M07 / shared reserve '+str(key+1),
+            box(x,y,z,w,d,h),'007C8D')
+    wiring(add,D)
     cooler(add)
-    if D is not None:
-        write(D/'Registration.csv','part pin X Y seat_Z shape width depth cut_width cut_depth X_inset Y_inset projection status',reg)
-        output=[]
-        for j,n,d,l,w,t,r,oblique in lines:
-            # Correct for oblique webs by conservative normal cross section.
-            eff=(8.3 if j=='J589' else 3.8)/oblique if oblique else 1
-            resistance=1.724e-5*1.3144*((l-oblique)+oblique/eff)/(w*t)*1000
-            output.append([j,n,d,round(l,5),w,t,r,round(w*eff,4),round(resistance,6),'HOLD'])
-        write(D/'Formed.csv','start net end length_mm width_mm thickness_mm radius_mm min_width_mm hot_Cu_mOhm status',output)
-        write(D/'Terminations.csv','pad station_X station_Y blade_X blade_Y',endpoints)
+    seal=box(10,18,110.2,39,39,1.05).cut(Part.makeCylinder(18.8,2,V(29.5,37.5,110)))
+    for x in (13.5,45.5):
+        for y in (21.5,53.5):
+            seal=seal.cut(Part.makeCylinder(2.1,2,V(x,y,110)))
+    assert len(seal.Solids)==1
+    add('Cooler','FanSeal','S13G / selected closed-cell inlet gasket',seal,'3A585A','S13G')
+    for i in range(35):
+        x=7.3+i*(70.9/34)
+        add('Cooler','Fin%02d'%i,'S10 / duct vane %02d'%i,box(x,68,102.1,.50,92,8.90),'93A9AC','S10D')
+        add('Cooler','Root%02d'%i,'S10 / thermal joint %02d'%i,box(x,68,102,.50,92,.10),VMQ,'S10B')
 
-def return_path(add,D):
-    # PGND W01. Pull the under-board passage toward the left wall, allowing
-    # a free rear drop for the L502 pair. Other transitions follow W01.
-    path=[(20.5,100,95.5),(20.5,94.5,95.5),(7.4,94.5,95.5),(7.4,94.5,87.15),
-          (10.46,94.5,87.15),(10.46,134.4,87.15),(7.1,134.4,87.15),(7.1,134.4,22),
-          (7.1,128.6,16.2),(7.1,128.6,10.25),(33,128.6,10.25),(42,128.6,11.95),
-          (72,128.6,11.95),(72,122.5,11.95)]
+def wiring(add,D):
     route=loom.Loom()
-    route.sweep('M06','PGND','J552.1','J563.1',path,[3.5,1.6,1.1,1.94,1.94,1.35,3,3,1.6,3,3,3],3.6,.6,X)
-    add('Conductors','M06','M06 / revised insulated PGND envelope',route.parts['M06'],'C89645','M06')
-    write(D/'Return.csv','route vertex X Y Z radius',route.vertices)
+    run=route.sweep
+    # Force harness occupancy. The W01 endpoint normals and section envelopes
+    # are retained. A new run passes around the vertical bulk capacitor.
+    run('M03','OUT_AN','J553.1','R502.1',
+        [(65.5,100,95.5),(65.5,94.5,95.5),(78.9,94.5,95.5),(78.9,94.5,87.3),
+         (73,94.5,87.3),(73,136.3,87.3),(79,136.3,87.3),(79,136.3,77),
+         (79,142,69),(79,142,21),(73.5,142,21),(73.5,142,27)],
+        [3.5,1.5,1.5,3,3,1.6,5,5,2,2],3.6,.6,X)
+    run('M04','OUT_K','R502.3','Q90007.2*',
+        [(73.5,142,69),(73.5,142,75.35),(73.5,133.45,75.35),
+         (50,133.45,75.35),(50,120,75.35),(50,120,65)],[4,2.4,2.4,4],5.4,1,Y)
+    run('M06','PGND','J552.1','J563.1',
+        [(20.5,100,95.5),(20.5,94.5,95.5),(6.8,94.5,95.5),(6.8,94.5,91.40),
+         (6.8,136,91.40),(6.8,136,22),(6.8,128.6,16.2),(6.8,128.6,10.25),
+         (33,128.6,10.25),(42,128.6,11.6),(63,128.6,11.6),(67,128.6,11.95),(72,128.6,11.95),(72,122.5,11.95)],
+        [3.5,1.5,2.5,3,3,3,1.6,3,3,3,3,3],3.6,.6,X)
+    run('M07','PGND','J554.1','K90011.1*',
+        [(60.5,100,95.5),(60.5,81.5,95.5),(72,81.5,95.5),(72,77,95.5)],
+        [3,3],3.6,.6,X)
+    for k,s in route.parts.items():
+        add('Conductors',k,k+' / '+route.links[k][0]+' / insulated allocation',s,'C89645',k)
+    write(D/'WirePaths.csv','route vertex X Y Z radius',route.vertices)
+    data=[[k,*route.links[k],*[round(x,6) for x in route.routes[k]]] for k in route.parts]
+    input_path(add,data,D)
+    write(D/'WireRuns.csv','route net start end length_mm min_R_mm width thick',data)
 
-def input_path(link,lines):
-    # One common total-current blank. An S offset dips below adjacent small
-    # parts. A broad transverse flat at the rear bridges from X28 to X62.
-    x=21.5;z=86.85;X1=27.8;Y1=132.85
-    joint=link('J589_Joint','J589 / L_IN bond',box(x-1.6,109.4,88.65,3.2,4.4,.2),TIN,'A2')
-    bottom=link('J562_Joint','J562 / L_IN bond',box(60.4,121.4,13.35,3.2,4.8,.6),TIN,'A2')
+def input_path(add,data,D):
+    def put(key,title,s,c,part=''):return add('Conductors',key,title,s,c,part)
+    # One bonded common input link, moved clear of the magnetic terminals.
+    x=57; X1=55.4; y=127.5; y1=133.15
+    joint=put('J589_Joint','J589 / L_IN bond',box(x-1.6,118.55,88.65,3.2,4.4,.2),TIN,'A2')
+    bottom=put('J562_Joint','J562 / L_IN bond',box(60.4,121.4,13.35,3.2,4.8,.6),TIN,'A2')
     def form(w,t):
-        top,l=bend([(x,109.4,88.5),(x,114.3,88.5),(x,116.8,z),(x,117.3,z)],1.30,w,t)
-        panel=skew([(x-w/2,117.3),(x+w/2,117.3),(X1+w/2,125.6),(X1-w/2,125.6)],z-t/2,t)
-        high,a=bend([(X1,125.6,z),(X1,Y1,z),(X1,Y1,23)],1.30,w,t)
-        low,b=bend([(62,Y1,18),(62,Y1,13.20),(62,121.4,13.20)],1.30,w,t)
-        # Rounded outside corners may be added after forming trials.
-        extra=(w-3.2)/2
-        section=[(X1-w/2,23),(X1+w/2,23),(X1+w/2,22+extra),(62+w/2,22+extra),
-                 (62+w/2,18),(62-w/2,18),(62-w/2,18.6-extra),(X1-w/2,18.6-extra)]
-        pts=[V(q,Y1-t/2,r) for q,r in section]
-        bar=Part.Face(Part.makePolygon(pts+[pts[0]])).extrude(V(0,t,0))
-        return join(top,panel,high,bar,low),l+a+b+math.hypot(6.3,8.3)+5+62-X1
+        def bend(path,r):
+            p=[V(*q) for q in path];line=fillets(p,[r]*(len(p)-2))
+            v=(p[1]-p[0]).normalize().cross(X)
+            rect=[p[0]+X*(i*w/2)+v*(j*t/2) for i,j in ((1,1),(-1,1),(-1,-1),(1,-1))]
+            s=line.makePipeShell([Part.makePolygon(rect+[rect[0]])],True,False)
+            assert s.isValid() and abs(s.Volume-w*t*line.Length)<1e-4
+            return s,line.Length
+        panel=skew([(x-w/2,118.55),(x+w/2,118.55),(x+w/2,122.95),(X1+w/2,125.3),
+                     (X1+w/2,125.6),(X1-w/2,125.6),(X1-w/2,125.3),(x-w/2,122.95)],88.5-t/2,t)
+        high,a=bend([(X1,125.6,88.5),(X1,y,88.5),(X1,y,60),
+                     (X1,y1,54),(X1,y1,46)],1.30)
+        low,b=bend([(62,y1,27),(62,y1,13.2),(62,121.4,13.2)],1.30)
+        pts=[V(X1+i*w/2,y1+j*t/2,46) for i,j in ((1,1),(-1,1),(-1,-1),(1,-1))]
+        web=Part.Face(Part.makePolygon(pts+[pts[0]])).extrude(V(62-X1,0,-19))
+        return join(panel,high,web,low),a+b+math.hypot(19,62-X1)+4.7+math.hypot(x-X1,2.35)
     strip,length=form(3.2,.30)
-    link('J589_Cu','J589 / L_IN to J562',strip,CU,'J589')
-    shell=link('J589_Jacket','J589 / double-sided insulation',insulated(strip,form(3.6,.6)[0],joint,[bottom]),'087368','I1')
-    # Anchors on the floor and the right-hand L502 yoke. Form in place.
-    for ident,host,blank in [('Lower','S04',box(42,131.65,9,6,2.6,14.4)),
-                              ('Upper','L502 stay',box(27.6,132.48,47,3.2,6.02,4.5))]:
-        anchor=blank.cut(strip).cut(shell).removeSplitter()
-        assert len(anchor.Solids)==1 and anchor.Volume < blank.Volume
-        link('J589_'+ident,'J589 / anchor to '+host,anchor,VMQ,'P6')
-    lines.append(['J589','L_IN','J562',length,3.2,.30,1.30,math.hypot(6.3,8.3)])
+    put('J589_Cu','J589 / L_IN to J562',strip,CU,'J589')
+    shell=form(3.6,.6)[0].cut(strip).cut(joint).cut(bottom).removeSplitter()
+    put('J589_Jacket','J589 / insulation',shell,'087368','I1')
+    anchor=box(59.2,132.2,9,5.6,2.35,14).cut(strip).cut(shell).removeSplitter()
+    put('J589_Lower','J589 / anchor to S04',anchor,VMQ,'P8')
+    data.append(['J589','L_IN','J589.1','J562.1',round(length,6),1.30,3.2,.30])
 
 def cooler(add):
-    def sink(key,title,shape,color,part):add('Cooling',key,title,shape,color,part)
-    # One insulated copper shoe across the reverse under channel drains,
-    # returning to the roof outside the left edge. No direct drain common.
-    sink('Collector','Cu shoe / lateral path to S05',
-         join(box(6.55,135.0,87.75,35.1,5.6,.70),box(6.55,135.0,88.45,1.6,5.6,8.35)),CU,'T1')
-    sink('CollectorBond','collector to S05',box(6.55,135.0,96.8,1.6,5.6,.20),VMQ,'T2')
-    for x,r in [(13.5,'Q602'),(22.2,'Q603'),(30.5,'Q502'),(39.2,'Q503')]:
-        sink(r+'_Lower',r+' / lower dielectric TIM',box(x-2.55,135.1,88.45,4.9,5.4,.45),VMQ,'T3')
-        sink(r+'_Upper',r+' / upper dielectric TIM',box(x-2.45,135,91.85,4.3,4,.45),VMQ,'T4')
-    sink('Bridge','Al bridge to S05',box(10,134.7,92.30,31.15,4.6,4.5),AL,'T5')
-    sink('BridgeBond','bridge / S05 bond',box(10,134.7,96.8,31.15,4.6,.2),VMQ,'T6')
-    sink('Guard','bridge dielectric skirt',box(9.65,134.35,92.05,31.85,5.3,4.75).cut(
-            box(10,134.7,92.0,31.15,4.6,5)),PEEK,'T7')
+    def put(key,title,s,c,part=''):return add('Cooling',key,title,s,c,part)
+    # Reverse-side copper shoe and wider roof interface.
+    base=skew([(7.6,128),(17,128),(17,131.25),(26.6,131.25),(26.6,129.85),
+               (34.25,129.85),(34.25,134.45),(26.6,134.45),(26.6,134.4),(7.6,134.4)],86.6,1.85)
+    def flange(z,h):return join(box(7.6,121,z,4.4,7,h),box(7.6,128,z,.9,6.4,h))
+    put('Collector','T1 / stepped copper shoe',
+        join(base,box(7.6,121,88.45,.9,13.4,7.15),flange(95.6,1.2)),CU,'T1')
+    put('CollectorBond','T1 / S05 thermal interface',flange(96.8,.20),VMQ,'T2')
+    for r,x in [('Q602',11.5),('Q502',28.5)]:
+        # Lower face is a thermal stack witness only. Check real copper separately.
+        for suffix,title,z,t,c in [('Film','masked board allocation',88.900,.080,'128470'),
+                                    ('Lower','dielectric TIM',88.45,.450,VMQ)]:
+            put(r+'_'+suffix,r+' / '+title,box(x,129.85 if r=="Q502" else 129.4,z,5.4,4.6 if r=='Q502' else 4.8,t),c,'T3' if suffix=='Lower' else '')
+    # Stepped top bridge inspired by DP1 C02, with a wider AlN foot.
+    feet=[('SW1',31.6,5.2,2.5),('SW2',14.6,5.2,2.5),
+          ('LEG1',40.05,4.6,1.7),('LEG2',23.05,4.6,1.7)]
+    def cap(z,t):
+        pieces=[box(10,129.7,z,31.15,4.6,t)]
+        for _,x,w,d in feet:pieces.append(box(x-w/2-.1,134.3,z,w+.2,d+.9,t))
+        return join(*pieces)
+    top=cap(92.15,4.65)
+    guard=box(9.65,129.35,92.40,31.85,5.30,4.40)
+    for r,x in [('Q502',30.5),('Q602',13.5),('Q503',39.2),('Q603',22.2)]:
+        put(r+'_Upper',r+' / dielectric top TIM',box(x-2.45,130,91.85,4.3,4,.30),VMQ,'T4')
+    for n,x,w,d in feet:
+        def foot(z,h):return box(x-w/2,135.2,z,w,d,h)
+        put(n+'_Copper',n+' / zone witness',foot(90.42,.070),'BC854B')
+        put(n+'_Mask',n+' / mask witness',foot(90.49,.010),'128470')
+        put(n+'_Bond',n+' / dielectric compound',foot(90.50,.175),'028E99','T5')
+        put(n+'_Tile',n+' / isolating AlN seat',foot(90.675,.50),'E7EBD9','T6')
+        put(n+'_Top',n+' / dielectric compound',box(x-w/2+.3,135.5,91.175,w-.6,d-.6,.10),'028E99','T5')
+        top=join(top,box(x-w/2+.3,135.5,91.275,w-.6,d-.6,.875))
+        guard=join(guard,box(x-w/2-.45,134.65,92.40,w+.9,d+.90,4.40))
+    put('Cap','stepped copper collector',top,'C5823F','T7')
+    put('Skirt','insulating edge guard',guard.cut(cap(92,5)).removeSplitter(),PEEK,'T8')
+    put('CapBond','collector to S05',cap(96.8,.2),VMQ,'T9')
+    for i,x,w in [(503,52.5,11.5),(504,66.8,11.6)]:
+        put('D'+str(i)+'_Pad','D'+str(i)+' / tab dielectric pad',box(x-w/2,135,96,w,24,1),VMQ,'T10')

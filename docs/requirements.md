@@ -19,7 +19,7 @@ See the original [protection tests](specification.md#30-release-tests-for-the-co
 
 ## Manufacturing and independent review
 
-Start with [Power and Control parts](../electronics/Parts.csv), [pin assignments](../electronics/Pins.csv), [via review](../electronics/PowerVias.csv) and [station hardware changes](../mechanical/reports/Delta.csv). These cover part of the design. Neither a complete purchase list nor a fabrication package has been released. Earlier CAM, harness routes and component totals belong to different hardware.
+Start with [Power and Control parts](../electronics/Parts.csv), [pin assignments](../electronics/Pins.csv), [via review](../electronics/PowerVias.csv) and [station hardware changes](../mechanical/reports/Hardware.csv). These cover part of the design. Neither a complete purchase list nor a fabrication package has been released. Earlier CAM, harness routes and component totals belong to different hardware.
 
 For a future review identify the exact Git commit, scope, lot, serials, population, software, fixture, instrument calibration, energy bounds and abort criteria. Keep signed decisions and raw records with the applicable configuration. Each stage requires independent approval. A merged change, closed issue or passing offline check cannot grant permission for physical work.
 

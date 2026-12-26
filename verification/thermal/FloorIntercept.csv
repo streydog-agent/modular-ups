@@ -1,0 +1,81 @@
+post_V,ambient_C,recirc_K,duct,wear,CFM,flow_screen,last_temp_only_DC_W,three_equal_after_reserve_AC_W,command_margin_A,next_DC_W,temperature_or_rise,interpretation,release
+24.0,20.0,5.0,installed,clean,5.154107,met,230.0,403.2708,0.648315,235,floor_rise,HOLD,HOLD
+24.0,20.0,5.0,installed,worn,5.154107,met,180.0,295.2708,2.784239,185,floor_rise,HOLD,HOLD
+24.0,20.0,5.0,low supply,clean,4.421565,below,210.0,360.0708,1.589162,215,floor_rise,HOLD,HOLD
+24.0,20.0,5.0,low supply,worn,4.421565,below,170.0,273.6708,3.269082,175,floor_rise,HOLD,HOLD
+24.0,20.0,5.0,inlet half,clean,4.707423,below,220.0,381.6708,1.119598,225,floor_rise,HOLD,HOLD
+24.0,20.0,5.0,inlet half,worn,4.707423,below,175.0,284.4708,3.027044,180,floor_rise,HOLD,HOLD
+24.0,20.0,5.0,combined,clean,2.804618,below,,,,30,K/W floor_K/W,none from 30 W,HOLD
+24.0,20.0,5.0,combined,worn,2.804618,below,,,,30,K/W floor_K/W,none from 30 W,HOLD
+24.0,20.0,5.0,stall,clean,0.0,below,,,,30,Q502 Q602 Q503 Q603 D503 D504 Qiso L501 L502 R501 R591 R592 R580 seam K501 C502 body roof rise K/W floor floor_rise floor_K/W,none from 30 W,HOLD
+24.0,20.0,5.0,stall,worn,0.0,below,,,,30,Q502 Q602 Q503 Q603 D503 D504 Qiso L501 L502 R501 R591 R592 R580 seam K501 C502 body roof rise K/W floor floor_rise floor_K/W,none from 30 W,HOLD
+24.0,25.0,5.0,installed,clean,5.154107,met,230.0,403.2708,0.648315,235,floor floor_rise,HOLD,HOLD
+24.0,25.0,5.0,installed,worn,5.154107,met,180.0,295.2708,2.784239,185,K501 floor floor_rise,HOLD,HOLD
+24.0,25.0,5.0,low supply,clean,4.421565,below,210.0,360.0708,1.589162,215,floor floor_rise,HOLD,HOLD
+24.0,25.0,5.0,low supply,worn,4.421565,below,170.0,273.6708,3.269082,175,K501 floor floor_rise,HOLD,HOLD
+24.0,25.0,5.0,inlet half,clean,4.707423,below,220.0,381.6708,1.119598,225,floor floor_rise,HOLD,HOLD
+24.0,25.0,5.0,inlet half,worn,4.707423,below,175.0,284.4708,3.027044,180,K501 floor floor_rise,HOLD,HOLD
+24.0,25.0,5.0,combined,clean,2.804618,below,,,,30,K/W floor_K/W,none from 30 W,HOLD
+24.0,25.0,5.0,combined,worn,2.804618,below,,,,30,K/W floor_K/W,none from 30 W,HOLD
+24.0,25.0,5.0,stall,clean,0.0,below,,,,30,Q502 Q602 Q503 Q603 D503 D504 Qiso L501 L502 R501 R591 R592 R580 seam K501 C502 body roof rise K/W floor floor_rise floor_K/W,none from 30 W,HOLD
+24.0,25.0,5.0,stall,worn,0.0,below,,,,30,Q502 Q602 Q503 Q603 D503 D504 Qiso L501 L502 R501 R591 R592 R580 seam K501 C502 body roof rise K/W floor floor_rise floor_K/W,none from 30 W,HOLD
+24.0,30.0,5.0,installed,clean,5.154107,met,150.0,230.4708,4.371339,155,floor,HOLD,HOLD
+24.0,30.0,5.0,installed,worn,5.154107,met,120.0,158.4708,5.648757,125,floor,HOLD,HOLD
+24.0,30.0,5.0,low supply,clean,4.421565,below,130.0,182.4708,5.285816,135,floor,HOLD,HOLD
+24.0,30.0,5.0,low supply,worn,4.421565,below,105.0,122.4708,6.34893,110,floor,HOLD,HOLD
+24.0,30.0,5.0,inlet half,clean,4.707423,below,135.0,194.4708,5.057777,140,floor,HOLD,HOLD
+24.0,30.0,5.0,inlet half,worn,4.707423,below,110.0,134.4708,6.116207,115,floor,HOLD,HOLD
+24.0,30.0,5.0,combined,clean,2.804618,below,,,,30,K501 body roof K/W floor floor_K/W,none from 30 W,HOLD
+24.0,30.0,5.0,combined,worn,2.804618,below,,,,30,K501 body roof K/W floor floor_K/W,none from 30 W,HOLD
+24.0,30.0,5.0,stall,clean,0.0,below,,,,30,Q502 Q602 Q503 Q603 D503 D504 Qiso L501 L502 R501 R591 R592 R580 seam K501 C502 body roof rise K/W floor floor_rise floor_K/W,none from 30 W,HOLD
+24.0,30.0,5.0,stall,worn,0.0,below,,,,30,Q502 Q602 Q503 Q603 D503 D504 Qiso L501 L502 R501 R591 R592 R580 seam K501 C502 body roof rise K/W floor floor_rise floor_K/W,none from 30 W,HOLD
+24.0,40.0,5.0,installed,clean,5.154107,met,,,,30,K501 body roof floor,none from 30 W,HOLD
+24.0,40.0,5.0,installed,worn,5.154107,met,,,,30,K501 body roof floor,none from 30 W,HOLD
+24.0,40.0,5.0,low supply,clean,4.421565,below,,,,30,K501 body roof floor,none from 30 W,HOLD
+24.0,40.0,5.0,low supply,worn,4.421565,below,,,,30,K501 body roof floor,none from 30 W,HOLD
+24.0,40.0,5.0,inlet half,clean,4.707423,below,,,,30,K501 body roof floor,none from 30 W,HOLD
+24.0,40.0,5.0,inlet half,worn,4.707423,below,,,,30,K501 body roof floor,none from 30 W,HOLD
+24.0,40.0,5.0,combined,clean,2.804618,below,,,,30,K501 body roof K/W floor floor_K/W,none from 30 W,HOLD
+24.0,40.0,5.0,combined,worn,2.804618,below,,,,30,K501 body roof K/W floor floor_K/W,none from 30 W,HOLD
+24.0,40.0,5.0,stall,clean,0.0,below,,,,30,Q502 Q602 Q503 Q603 D503 D504 Qiso L501 L502 R501 R591 R592 R580 seam K501 C502 body roof rise K/W floor floor_rise floor_K/W,none from 30 W,HOLD
+24.0,40.0,5.0,stall,worn,0.0,below,,,,30,Q502 Q602 Q503 Q603 D503 D504 Qiso L501 L502 R501 R591 R592 R580 seam K501 C502 body roof rise K/W floor floor_rise floor_K/W,none from 30 W,HOLD
+28.0,20.0,5.0,installed,clean,5.154107,met,255.0,457.2708,1.343497,260,floor_rise,HOLD,HOLD
+28.0,20.0,5.0,installed,worn,5.154107,met,205.0,349.2708,3.146064,210,floor_rise,HOLD,HOLD
+28.0,20.0,5.0,low supply,clean,4.421565,below,235.0,414.0708,2.138767,240,floor_rise,HOLD,HOLD
+28.0,20.0,5.0,low supply,worn,4.421565,below,185.0,306.0708,3.963118,190,floor_rise,HOLD,HOLD
+28.0,20.0,5.0,inlet half,clean,4.707423,below,245.0,435.6708,1.741694,250,floor_rise,HOLD,HOLD
+28.0,20.0,5.0,inlet half,worn,4.707423,below,195.0,327.6708,3.555594,200,floor_rise,HOLD,HOLD
+28.0,20.0,5.0,combined,clean,2.804618,below,,,,30,K/W floor_K/W,none from 30 W,HOLD
+28.0,20.0,5.0,combined,worn,2.804618,below,,,,30,K/W floor_K/W,none from 30 W,HOLD
+28.0,20.0,5.0,stall,clean,0.0,below,,,,30,Q502 Q602 Q503 Q603 D503 D504 Qiso L501 L502 R501 R591 R592 R580 seam K501 C502 body roof rise K/W floor floor_rise floor_K/W,none from 30 W,HOLD
+28.0,20.0,5.0,stall,worn,0.0,below,,,,30,Q502 Q602 Q503 Q603 D503 D504 Qiso L501 L502 R501 R591 R592 R580 seam K501 C502 body roof rise K/W floor floor_rise floor_K/W,none from 30 W,HOLD
+28.0,25.0,5.0,installed,clean,5.154107,met,255.0,457.2708,1.343497,260,floor floor_rise,HOLD,HOLD
+28.0,25.0,5.0,installed,worn,5.154107,met,195.0,327.6708,3.555594,200,K501,HOLD,HOLD
+28.0,25.0,5.0,low supply,clean,4.421565,below,235.0,414.0708,2.138767,240,floor floor_rise,HOLD,HOLD
+28.0,25.0,5.0,low supply,worn,4.421565,below,185.0,306.0708,3.963118,190,K501 floor floor_rise,HOLD,HOLD
+28.0,25.0,5.0,inlet half,clean,4.707423,below,245.0,435.6708,1.741694,250,floor floor_rise,HOLD,HOLD
+28.0,25.0,5.0,inlet half,worn,4.707423,below,190.0,316.8708,3.759605,195,K501,HOLD,HOLD
+28.0,25.0,5.0,combined,clean,2.804618,below,,,,30,K/W floor_K/W,none from 30 W,HOLD
+28.0,25.0,5.0,combined,worn,2.804618,below,,,,30,K/W floor_K/W,none from 30 W,HOLD
+28.0,25.0,5.0,stall,clean,0.0,below,,,,30,Q502 Q602 Q503 Q603 D503 D504 Qiso L501 L502 R501 R591 R592 R580 seam K501 C502 body roof rise K/W floor floor_rise floor_K/W,none from 30 W,HOLD
+28.0,25.0,5.0,stall,worn,0.0,below,,,,30,Q502 Q602 Q503 Q603 D503 D504 Qiso L501 L502 R501 R591 R592 R580 seam K501 C502 body roof rise K/W floor floor_rise floor_K/W,none from 30 W,HOLD
+28.0,30.0,5.0,installed,clean,5.154107,met,165.0,262.8708,4.887514,170,floor,HOLD,HOLD
+28.0,30.0,5.0,installed,worn,5.154107,met,135.0,194.4708,5.971632,140,floor,HOLD,HOLD
+28.0,30.0,5.0,low supply,clean,4.421565,below,140.0,206.4708,5.856648,145,floor,HOLD,HOLD
+28.0,30.0,5.0,low supply,worn,4.421565,below,115.0,146.4708,6.762078,120,floor,HOLD,HOLD
+28.0,30.0,5.0,inlet half,clean,4.707423,below,150.0,230.4708,5.469754,155,floor,HOLD,HOLD
+28.0,30.0,5.0,inlet half,worn,4.707423,below,120.0,158.4708,6.565127,125,floor,HOLD,HOLD
+28.0,30.0,5.0,combined,clean,2.804618,below,,,,30,K501 body roof K/W floor floor_K/W,none from 30 W,HOLD
+28.0,30.0,5.0,combined,worn,2.804618,below,,,,30,K501 body roof K/W floor floor_K/W,none from 30 W,HOLD
+28.0,30.0,5.0,stall,clean,0.0,below,,,,30,Q502 Q602 Q503 Q603 D503 D504 Qiso L501 L502 R501 R591 R592 R580 seam K501 C502 body roof rise K/W floor floor_rise floor_K/W,none from 30 W,HOLD
+28.0,30.0,5.0,stall,worn,0.0,below,,,,30,Q502 Q602 Q503 Q603 D503 D504 Qiso L501 L502 R501 R591 R592 R580 seam K501 C502 body roof rise K/W floor floor_rise floor_K/W,none from 30 W,HOLD
+28.0,40.0,5.0,installed,clean,5.154107,met,,,,30,K501 body roof floor,none from 30 W,HOLD
+28.0,40.0,5.0,installed,worn,5.154107,met,,,,30,K501 body roof floor,none from 30 W,HOLD
+28.0,40.0,5.0,low supply,clean,4.421565,below,,,,30,K501 body roof floor,none from 30 W,HOLD
+28.0,40.0,5.0,low supply,worn,4.421565,below,,,,30,K501 body roof floor,none from 30 W,HOLD
+28.0,40.0,5.0,inlet half,clean,4.707423,below,,,,30,K501 body roof floor,none from 30 W,HOLD
+28.0,40.0,5.0,inlet half,worn,4.707423,below,,,,30,K501 body roof floor,none from 30 W,HOLD
+28.0,40.0,5.0,combined,clean,2.804618,below,,,,30,K501 body roof K/W floor floor_K/W,none from 30 W,HOLD
+28.0,40.0,5.0,combined,worn,2.804618,below,,,,30,K501 body roof K/W floor floor_K/W,none from 30 W,HOLD
+28.0,40.0,5.0,stall,clean,0.0,below,,,,30,Q502 Q602 Q503 Q603 D503 D504 Qiso L501 L502 R501 R591 R592 R580 seam K501 C502 body roof rise K/W floor floor_rise floor_K/W,none from 30 W,HOLD
+28.0,40.0,5.0,stall,worn,0.0,below,,,,30,Q502 Q602 Q503 Q603 D503 D504 Qiso L501 L502 R501 R591 R592 R580 seam K501 C502 body roof rise K/W floor floor_rise floor_K/W,none from 30 W,HOLD

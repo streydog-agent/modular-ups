@@ -1,17 +1,18 @@
-# DP1 engineering evidence
+# DP2 engineering evidence
 
-**HOLD.** The modeled single-leg fault reaches 27 A in 1.151 µs. Worn contacts put the 24 V, 240 W trial above nominal command. Neither fault interruption nor installed cooling has been qualified. [Stage decisions](../docs/Signoff.csv) · [Design review](../docs/design.md)
+**HOLD.** At the shared 450 W AC target and a 35 °C inlet, both clean-contact floor estimates exceed the 60 °C limit. Cooling, insulation, mounting and fault protection remain open. [Stage decisions](../docs/Signoff.csv) · [Design review](../docs/design.md)
 
 | Review | Evidence |
 | --- | --- |
 | Winding choice and cost | [Magnetics](magnetics/README.md) · [Terminal pattern](magnetics/Terminals.csv) · [Three priced lines](magnetics/Cost.csv) |
-| Phase current and fault interruption | [Electrical model](analysis/README.md) · [Waveforms](analysis/Waveforms.csv) · [Shorted leg](analysis/Arrest.csv) |
-| Connections and losses | [Contact checks](review/Contacts.csv) · [Hot copper](review/Balance.csv) · [Independent review](review/README.md) |
+| Temperature and useful airflow | [Cooling model](thermal/README.md) · [Floor temperatures](thermal/Heat.csv) · [Flow limits](thermal/AirLimits.csv) |
+| Insertion and electrical clearance | [Joint review](review/README.md) · [GO plate](review/Gauge.FCStd) · [Tool margins](review/Guide.csv) · [Insulation](review/Dielectric.csv) |
+| Two-phase calculations | [Switching model](analysis/stage.py) · [Diode loss](analysis/power.py) · [Installed power balance](thermal/balance.py) |
 | Related checks | [Board readback](../electronics/Native.csv) · [Assembly records](../mechanical/reports/) · [Clock and inhibit logic](../firmware/sync/) |
 
 ## Run from the repository root
 
-`sh verification/verify.sh quick` uses Python 3.11+ and its standard library to compare the winding, bridge and shunt choices with the station parts and repeat the price calculations.
+`sh verification/verify.sh quick` uses Python 3.11+ and its standard library to compare the winding, bridge and shunt choices with the station parts and repeat the price calculations. It also repeats the insertion, pressure and heat accounting checks against recorded assemblies and thermal tables.
 
 `sh verification/verify.sh` runs the full engineering checks with Debian `/usr/bin/python3`, NumPy, SciPy, KiCad 9.0.2 with pcbnew, FreeCAD 1.0 with Part and Bash. The checks compare the saved records to new calculations and native geometry. They require no network or previous checkout. Keep assertions enabled.
 
