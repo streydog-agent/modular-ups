@@ -1,0 +1,10 @@
+tool,version,scope,Debian_or_PyPI,distribution_sha256_if_recorded
+arm-none-eabi-gcc,14.2.1 20241119,freestanding Cortex-M4 build,gcc-arm-none-eabi_14.2.rel1-1_amd64.deb,99252fdda02ad134e8c3c344d3c843f7aa5c0d006e92a5b3d53daf4bd935b5d3
+arm-none-eabi-binutils,2.44,link and raw binary,binutils-arm-none-eabi_2.44-3+23+b1_amd64.deb,c9c4944e54de852536b4f6a238a682c38a6243cdc2843dd1c4f587e046c0615b
+Python,3.12.14,host and build,CPython,
+Unicorn,2.1.4,offline Cortex-M4,unicorn==2.1.4,
+cc,14.2.0,C11 host,GCC,
+KiCad,9.0.2,snapshot schematics and pads,KiCad CLI and matching pcbnew via system Python,
+Icarus Verilog,12.0,phase simulation,iverilog and vvp,
+Yosys,0.52 fee39a3284c90249e1d9684cf6944ffbbcbb8f90,phase sizing,with ABC,
+Diamond,unavailable,SG32I vendor placement and timing,HOLD,

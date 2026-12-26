@@ -1,0 +1,27 @@
+device,test,result,authorized_W
+U701,match,same,0
+U701,erased,invalid boot vector,0
+U701,wrong device,identity / version / pin contract / disabled profile,0
+U701,short read,full 512 KiB readback required,0
+U701,unexpected tail,byte compare or non-erased tail,0
+U701,stack,invalid boot vector,0
+U701,vector,invalid boot vector,0
+U701,image version,identity / version / pin contract / disabled profile,0
+U701,role,identity / version / pin contract / disabled profile,0
+U701,pin tag,identity / version / pin contract / disabled profile,0
+U701,profile,identity / version / pin contract / disabled profile,0
+U701,CRC,readback CRC,0
+U701,flash mismatch,byte compare or non-erased tail,0
+U2202,match,same,0
+U2202,erased,invalid boot vector,0
+U2202,wrong device,identity / version / pin contract / disabled profile,0
+U2202,short read,full 512 KiB readback required,0
+U2202,unexpected tail,byte compare or non-erased tail,0
+U2202,stack,invalid boot vector,0
+U2202,vector,invalid boot vector,0
+U2202,image version,identity / version / pin contract / disabled profile,0
+U2202,role,identity / version / pin contract / disabled profile,0
+U2202,pin tag,identity / version / pin contract / disabled profile,0
+U2202,profile,identity / version / pin contract / disabled profile,0
+U2202,CRC,readback CRC,0
+U2202,flash mismatch,byte compare or non-erased tail,0

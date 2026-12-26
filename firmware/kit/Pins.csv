@@ -1,0 +1,129 @@
+device,pin,pad,net,allocation,passive,review,firmware_writes
+U701,1,VBAT,V3V3,power,-,supply,0
+U701,2,PC13,MON_FAULT_N,monitor,-,reset mux,0
+U701,3,PC14,MON_PORT_LOCKED,monitor,-,reset mux,0
+U701,4,PC15,MON_SAFE_OFF,monitor,-,reset mux,0
+U701,5,PF0,OSC_IN,HSE bypass,16MHz HSE bypass X701,reset mux,0
+U701,6,PF1,NC,NC,-,reset mux,0
+U701,7,NRST,NRST,NRST,10k up R702,hardware NRST,0
+U701,8,PC0,VPOST_A_IN,ADC1_IN6,-,reset mux,0
+U701,9,PC1,VRAW_A_IN,ADC1_IN7,-,reset mux,0
+U701,10,PC2,POST_ADC,ADC1_IN8,-,reset mux,0
+U701,11,PC3,VPROT_A,ADC1_IN9,-,reset mux,0
+U701,12,PA0,VLV_A,ADC1_IN1,-,reset mux,0
+U701,13,PA1,VHV_A,ADC1_IN2,-,reset mux,0
+U701,14,PA2,VBUS_A,ADC1_IN3,-,reset mux,0
+U701,15,VSS,PGND,power,-,supply,0
+U701,16,VDD,V3V3,power,-,supply,0
+U701,17,PA3,SET_ADC,ADC1_IN4,-,reset mux,0
+U701,18,PA4,WD_KICK,future request,47k down R772,reset mux,0
+U701,19,PA5,SCLK_P,AF5 SPI1 SCK,-,reset mux,0
+U701,20,PA6,DOUT_P,AF5 SPI1 MISO,-,reset mux,0
+U701,21,PA7,DIN_P,AF5 SPI1 MOSI,-,reset mux,0
+U701,22,PC4,BR_ADC,ADC2_IN5,-,reset mux,0
+U701,23,PC5,T_AMB,ADC2_IN11,-,reset mux,0
+U701,24,PB0,CS_N_P,future request,10k up R782,reset mux,0
+U701,25,PB1,MON_MAIN_FB,monitor,-,reset mux,0
+U701,26,PB2,MON_PRE_FB,monitor,-,reset mux,0
+U701,27,VSSA,PGND,power,-,supply,0
+U701,28,VREF+,VDDA,power,-,supply,0
+U701,29,VDDA,VDDA,power,-,supply,0
+U701,30,PB10,DIAG_P,future request,47k down R708,reset mux,0
+U701,31,VSS,PGND,power,-,supply,0
+U701,32,VDD,V3V3,power,-,supply,0
+U701,33,PB11,DIAG_N,future request,47k down R709,reset mux,0
+U701,34,PB12,CS_N_N,future request,10k up R783,reset mux,0
+U701,35,PB13,SCLK_N,AF5 SPI2 SCK,-,reset mux,0
+U701,36,PB14,DOUT_N,AF5 SPI2 MISO,-,reset mux,0
+U701,37,PB15,DIN_N,AF5 SPI2 MOSI,-,reset mux,0
+U701,38,PC6,DRDY_P,EXTI6 both edges,-,reset mux,0
+U701,39,PC7,DRDY_N,EXTI7 both edges,-,reset mux,0
+U701,40,PC8,PULSE_P,future request,47k down R780,reset mux,0
+U701,41,PC9,PULSE_N,future request,47k down R781,reset mux,0
+U701,42,PA8,CMD_PWM,AF6 TIM1_CH1,10k down AGND R8220,reset mux,0
+U701,43,PA9,PACK_PWM,AF6 TIM1_CH2,10k down R8403,reset mux,0
+U701,44,PA10,CMD_FRESH,future request,47k down R775,reset mux,0
+U701,45,PA11,FDCAN_RX,AF9 FDCAN1 RX,-,reset mux,0
+U701,46,PA12,FDCAN_TX,AF9 FDCAN1 TX,10k up R725,reset mux,0
+U701,47,VSS,PGND,power,-,supply,0
+U701,48,VDD,V3V3,power,-,supply,0
+U701,49,PA13,SWDIO,AF0 SWDIO,-,SWD only,0
+U701,50,PA14,SWCLK,AF0 SWCLK,-,SWD only,0
+U701,51,PA15,MON_K_OUT_FB,monitor,-,reset mux,0
+U701,52,PC10,AUX_ARM,future request,10k down R8307,reset mux,0
+U701,53,PC11,RUN_ARM,future request,10k down R8308,reset mux,0
+U701,54,PC12,PWM_REQ,future request,47k down R704,reset mux,0
+U701,55,PD2,ENROLLED,future request,47k down R706,reset mux,0
+U701,56,PB3,MON_FRONT_OK,monitor,-,reset mux,0
+U701,57,PB4,MON_PROOF_OK,monitor,-,reset mux,0
+U701,58,PB5,MON_RUN_OK,monitor,-,reset mux,0
+U701,59,PB6,MON_PERMIT,monitor,-,reset mux,0
+U701,60,PB7,MON_HARD_OK,monitor,-,reset mux,0
+U701,61,PB8_BOOT0,BOOT0,BOOT0 low,10k down R701,reset mux,0
+U701,62,PB9,FRONT_REQ,future request,47k down R703,reset mux,0
+U701,63,VSS,PGND,power,-,supply,0
+U701,64,VDD,V3V3,power,-,supply,0
+U2202,1,VBAT,HEAD_3V3,power,-,supply,0
+U2202,2,PC13,KEY_SEL,monitor,-,reset mux,0
+U2202,3,PC14,KEY_NEXT,monitor,-,reset mux,0
+U2202,4,PC15,-,NC,-,reset mux,0
+U2202,5,PF0,HSE8,HSE bypass,-,reset mux,0
+U2202,6,PF1,-,NC,-,reset mux,0
+U2202,7,PG10,NRST,NRST,-,hardware NRST,0
+U2202,8,PC0,WATCH_A,future request,external low,reset mux,0
+U2202,9,PC1,WATCH_B,future request,external low,reset mux,0
+U2202,10,PC2,RESET_REQ,future request,external low,reset mux,0
+U2202,11,PC3,START_REQ,future request,external low,reset mux,0
+U2202,12,PA0,PULSE_A,AF1 TIM2_CH1,external low,reset mux,0
+U2202,13,PA1,PULSE_B,AF2 TIM5_CH2,external low,reset mux,0
+U2202,14,PA2,HEALTH_OK,monitor,-,reset mux,0
+U2202,15,VSS,HEAD_RET,power,-,supply,0
+U2202,16,VDD,HEAD_3V3,power,-,supply,0
+U2202,17,PA3,DOCK_OK,monitor,-,reset mux,0
+U2202,18,PA4,CS_N,future request,R2218 up,reset mux,0
+U2202,19,PA5,SCLK,AF5 SPI1 SCK,-,reset mux,0
+U2202,20,PA6,ADC_DO,AF5 SPI1 MISO,-,reset mux,0
+U2202,21,PA7,ADC_DI,AF5 SPI1 MOSI,-,reset mux,0
+U2202,22,PC4,V_OK,monitor,-,reset mux,0
+U2202,23,PC5,I_OK,monitor,-,reset mux,0
+U2202,24,PB0,BANK_OK,monitor,-,reset mux,0
+U2202,25,PB1,PROFILE_OK,monitor,-,reset mux,0
+U2202,26,PB2,FEED_OK,monitor,-,reset mux,0
+U2202,27,VSSA,HEAD_RET,power,-,supply,0
+U2202,28,VREF+,AVDD,power,-,supply,0
+U2202,29,VDDA,AVDD,power,-,supply,0
+U2202,30,PB10,LOAD_REQ,future request,external low,reset mux,0
+U2202,31,VSS,HEAD_RET,power,-,supply,0
+U2202,32,VDD,HEAD_3V3,power,-,supply,0
+U2202,33,PB11,INV_REQ,future request,external low,reset mux,0
+U2202,34,PB12,DUMP_REQ,future request,external low,reset mux,0
+U2202,35,PB13,LIMIT_CMD,future request,external inhibit required,reset mux,0
+U2202,36,PB14,LIMIT_ECHO,monitor,-,reset mux,0
+U2202,37,PB15,INV_OK,monitor,-,reset mux,0
+U2202,38,PC6,SEAT_OK,monitor,-,reset mux,0
+U2202,39,PC7,HOT_OK,monitor,-,reset mux,0
+U2202,40,PC8,KEY_OK,monitor,-,reset mux,0
+U2202,41,PC9,LOCK_OK,monitor,-,reset mux,0
+U2202,42,PA8,LED_A,future request,-,reset mux,0
+U2202,43,PA9,LED_B,future request,-,reset mux,0
+U2202,44,PA10,LED_C,future request,-,reset mux,0
+U2202,45,PA11,H_RX,AF9 FDCAN1 RX,-,reset mux,0
+U2202,46,PA12,H_TX,AF9 FDCAN1 TX,R2217 up,reset mux,0
+U2202,47,VSS,HEAD_RET,power,-,supply,0
+U2202,48,VDD,HEAD_3V3,power,-,supply,0
+U2202,49,PA13,SWDIO,AF0 SWDIO,-,SWD only,0
+U2202,50,PA14,SWCLK,AF0 SWCLK,-,SWD only,0
+U2202,51,PA15,-,NC,-,reset mux,0
+U2202,52,PC10,FEED_REQ,future request,external low,reset mux,0
+U2202,53,PC11,MAIN_REQ,future request,external low,reset mux,0
+U2202,54,PC12,PRE_REQ,future request,external low,reset mux,0
+U2202,55,PD2,INV_PROOF,monitor,-,reset mux,0
+U2202,56,PB3,ARMED_A,monitor,-,reset mux,0
+U2202,57,PB4,ARMED_B,monitor,-,reset mux,0
+U2202,58,PB5,RUN_FB_A,monitor,-,reset mux,0
+U2202,59,PB6,UI_SCL,AF4 I2C1 SCL,-,reset mux,0
+U2202,60,PB7,UI_SDA,AF4 I2C1 SDA,-,reset mux,0
+U2202,61,PB8,BOOT0,BOOT0 low,R2216 down,reset mux,0
+U2202,62,PB9,RUN_FB_B,monitor,-,reset mux,0
+U2202,63,VSS,HEAD_RET,power,-,supply,0
+U2202,64,VDD,HEAD_3V3,power,-,supply,0
