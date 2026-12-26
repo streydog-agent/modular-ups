@@ -1,0 +1,21 @@
+alias,function,J105A,J105B_J106,through,J107,both_blanks,cavity,release
+P1,SRC_SUM,C10-781685-021,C10-781690-021,independent through,blind empty,empty,supplier drawing required,HOLD
+P2,BUS_RET,C10-781685-021,C10-781690-021,independent through,blind empty,empty,supplier drawing required,HOLD
+P3,AUX12,C10-781685-021,C10-781690-021,independent through,blind empty,empty,supplier drawing required,HOLD
+P4,AUX_R,C10-781685-021,C10-781690-021,independent through,blind empty,empty,supplier drawing required,HOLD
+S1,CANH,ZH-795850-161,C10-780107-161,independent through,120 ohm pair,empty,supplier drawing required,HOLD
+S2,CANL,ZH-795850-161,C10-780107-161,independent through,120 ohm pair,empty,supplier drawing required,HOLD
+S3,RUN_A+,ZH-795850-161,C10-780107-161,independent through,empty,empty,supplier drawing required,HOLD
+S4,RUN_A-,ZH-795850-161,C10-780107-161,independent through,empty,empty,supplier drawing required,HOLD
+S5,RUN_B+,ZH-795850-161,C10-780107-161,independent through,empty,empty,supplier drawing required,HOLD
+S6,RUN_B-,ZH-795850-161,C10-780107-161,independent through,empty,empty,supplier drawing required,HOLD
+S7,HEALTH_F,ZH-795850-161,C10-780107-161,Series healthy and both B contacts,2200 ohm pair,empty,supplier drawing required,HOLD
+S8,HEALTH_R,ZH-795850-161,C10-780107-161,independent through,2200 ohm pair,empty,supplier drawing required,HOLD
+S9,DOCK_F,ZH-795850-161,C10-780107-161,Series both A contacts,3320 ohm pair,empty,supplier drawing required,HOLD
+S10,DOCK_R,ZH-795850-161,C10-780107-161,independent through,3320 ohm pair,empty,supplier drawing required,HOLD
+S11,NC,none,none,empty,empty,empty,supplier drawing required,HOLD
+S12,NC,none,none,empty,empty,empty,supplier drawing required,HOLD
+CLK.1,CLK5_ISO,cassette,cassette,independent through,empty,empty,Y24.5 Z34.5 proxy,HOLD
+CLK.2,CLK_A,cassette,cassette,independent through,120 ohm pair,empty,Y24.5 Z38.5 proxy,HOLD
+CLK.3,CLK_B,cassette,cassette,independent through,120 ohm pair,empty,Y24.5 Z42.5 proxy,HOLD
+CLK.4,CLK_R_ISO,cassette,cassette,independent through,empty,empty,Y24.5 Z46.5 proxy,HOLD

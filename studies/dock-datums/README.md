@@ -1,0 +1,32 @@
+# M01 · Shared mechanical interface
+
+**Engineering HOLD / #64**. Origin revision `876dc5e9ac5a9cff747ad632e049e5878e8400f1`. Uses the [Rev D requirements](../../references/Battery_Module_Design_RevD.md) and the retained [L3.2 connector reservations](../../l32/mechanical/source/dock.py). The [orientation print](Interface.pdf), [native master](Master.FCStd), [STEP](Master.step) and [parameters](parameters.json) define one downstream B to upstream A joint. See [qualification](../dock-interface/README.md), [process P01](../housing-process/README.md), [source](../../housings/source/README.md) and [controller](../../housings/controller/README.md).
+
+## Coordinate control
+
+Use installed mm throughout. A is the common support plane Z0. B is the first mating plane X0. C is the front envelope Y0. A and B **face names** are connector roles, distinct from the datum letters. +X runs from inverter to coded tail, +Y toward rear fins and +Z toward the removable lid. J106 lies on the controller at X0. The source repeats its B face at X86. Tail J107 seats at X258 and extends 26. The head inverter plane is X-80. Never substitute the inverter interface for a battery seam.
+
+The two instances of each common D drawing share form and dimensions. Origin values on each housing sheet are installed coordinates for that housing. Preserve all common geometry in [joint.py](joint.py). Do not hand-edit one side. Any mating, material, tolerance, support or pitch change increments the interface revision, triggers both housings, guarded tail, plain covers, fixture and case checks, and invalidates the matching physical proof. Master Motion B2 lifts both hooks clear for inspection. B3 opens the joint. Set B2 to 2.5 mm before B3 to 12 mm. Return B3 to zero before B2. Motion shows displacement, not an actuator or a safe release.
+
+## Load path and review limits
+
+Each enclosure bears on four compliant feet. The tail uses its own two skids. Reactions from latch cartridges and keepers go into the end rails and side panels, then the four D10 stops and opposing rails. D11/12 pilot into replaceable D13/14 sleeves. The connector, its clock insert and D17 seal have no assigned carrying load. The D19/20 hooks at X+11.5 engage behind D18 at X+9. Do not add this overhang to the seated pitch. Free-hand carrying of the row is excluded. The current stop and guide bond lands, rear head latch pocket, independent lock and proof cartridge lack structural evidence. Positive backing and secondary restraint must survive the actual load before release.
+
+| Screen | Computed result | Decision |
+| --- | --- | --- |
+| Four operating and transit mate families plus inverter states | [Nine comparisons](Mates.csv) show no nominal positive-volume intersections above 0.00001 mm³. The inverter envelopes stop at the common plane. | Covers and tail use earlier L3.2 mating features and the combined passive tail. No physical bottoming, sliding or seal proof. |
+| Approach | [Tip and land](Stacks.csv) at 3.25 and 1.75 before zero, insulating nose at 1.50. Worst illustrative straight-land lead 0.09. Nominal residual pilot captured clearance 0.30. | Support mismatch 0.12 and radial stacks leave 0.04. A 0.20 step binds. Level independently. |
+| Parameter trial | Changing `pilot_clearance` from 0.30 to 0.18 changes D13 bore from 9.00 to 8.76. [Both native and STEP](Variation.csv) reopen. | Residual changes from +0.04 to -0.08. Reject reduced bore. |
+| Wrong alignment | [Pilot results](Pilot.csv) show binding at 0.45 lateral and with inverted small sleeve opposite large pilot. A 1.50 gap can appear aligned. | Require independent seat and both latches. Partial travel blocks permission. |
+| Hooks | [Closed keeper](Hook.csv) interferes on uncommanded withdrawal. At 2.5 outward simulated lift, 0.60 remains across sampled gaps. | Require a qualified cartridge, captured pivot travel and retention independent of proof switching. Rigid translation is an inspection pose only. |
+| D17 | [Worst squeeze](Seal.csv) 14.17–30.04%, including assumed axial stop wear. The seal model is seated. | Set initial acceptance study to 15–30%. Both extreme corners miss. Tighten stop and foam tolerances or change stock after compression data. |
+| Force | Effective area 1,177.47 mm² at assumed 0.03–0.12 MPa, plus 70 N insertion and 35 N harness load. Up to 246.3 N against two assumed 180 N latches. | Single latch short by 66.3 N in the high case. No allowance for imbalance, shock or friction beyond those guesses. Require measured curves. |
+| Bottoming | Hard stop stack predicts 0.07 remaining between the insulating nose and unmapped field, 0.15 at shoulder and 0.55 at pilot end using the stated proxy offsets. | Supplier contact reach, float and axial overtravel unknown. A seal cannot determine the final gap. Reject bottoming before all four stops. |
+
+[Proof.csv](Proof.csv) keeps all permissions disabled, including the closed state. The geometry uses a proposed 1.00 draw travel after hook capture, 0.25 lost motion ahead of release and 0.10 each for proof variation and early interruption, giving 0.05 motion reserve. A trapped independent lock must physically block release until every feed is isolated and dead state is proved. Never rely on pin length, order or a software decision.
+
+## Regeneration
+
+From repository root, run `bash studies/dock-datums/rebuild.sh` in a **clean candidate copy** using Debian FreeCAD 1.0, its system Python bindings, ReportLab, DejaVu fonts and Poppler. It writes only the M01 outputs, including blank traveler templates. Save filled records elsewhere. The script uses private preferences and no hardware interfaces. Individual native parts use editable analytic primitives, cuts and fusions. Assembly shape snapshots and external references regenerate from the recipes. [Reopen evidence](Reopen.csv) checks valid solids, volume, extents and centroid after native and neutral round trips. Binary timestamps may vary.
+
+[Stacks](Stacks.csv) screen assumed tolerances arithmetically. The current 314 × 282 × 224 case is nominal 19.834752 L. Adding 0.70 per overall dimension gives approximately 19.991 L. Adding 0.75 gives 20.002 L, unacceptable. Use [the original case study](../../consolidation/review/Case.csv) only as a sensitivity. A tolerated case, actual cables, compliant stops, harness bows and full loaded proof belong to #11, #24 and #58. No service access is permitted while packed.

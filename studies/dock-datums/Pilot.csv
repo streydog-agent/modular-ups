@@ -1,0 +1,5 @@
+case,gap_mm,lateral_mm,vertical_mm,interference_mm3,nearest_sleeve_mm,decision,release
+nominal,0,0,0,0.0,0.3,Geometric target only,HOLD
+partial,1.5,0,0,0.0,0.3,REJECT - missing proof,HOLD
+off axis,0,0.45,0,1.2995,0.0,REJECT - missing proof,HOLD
+upside down,0,0,0,33.3253,0.0,REJECT - missing proof,HOLD

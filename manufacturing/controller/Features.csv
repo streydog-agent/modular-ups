@@ -1,0 +1,119 @@
+item,feature,op,type,x,y,z,axis,width_or_radius,depth_or_height_or_R2,height_if_box_or_cone,edge_R,callout
+D10,1,KEEP,Block,-4,11,16,X,4,7,7,1.4,
+D11,1,KEEP,Cylinder,-4,23,79,X,6.2,3.65,,0,
+D11,2,KEEP,Cylinder,-0.35,23,79,X,4.2,2.1,,0,
+D11,3,KEEP,Cone,1.75,23,79,X,4.2,2.4000000000000004,1.5,0,Taper
+D12,1,KEEP,Cylinder,-4,151,28,X,5.4,3.65,,0,
+D12,2,KEEP,Cylinder,-0.35,151,28,X,3.4,2.1,,0,
+D12,3,KEEP,Cone,1.75,151,28,X,3.4,1.5999999999999999,1.5,0,Taper
+D15,1,KEEP,Block,-4,35,15,X,3,104,78,5,
+D15,2,CUT,Block,-4.1,40,20,X,3.2,94,68,0.6,
+D17,1,KEEP,Block,-1,36,16,X,2,102,76,5,
+D17,2,CUT,Block,-1.1,39.5,19.5,X,2.2,95,69,1.5,
+D19,1,KEEP,Block,-17,1.0,56,Z,28.5,1.5,8,0,
+D19,2,KEEP,Block,9,2.5,56,Z,2.5,3.7,8,0,
+D19,3,CUT,Cylinder,-11,0.9,60,Y,1.55,1.7,,0,
+D20,1,KEEP,Block,-17,171.5,56,Z,28.5,1.5,8,0,
+D20,2,KEEP,Block,9,167.8,56,Z,2.5,3.7,8,0,
+D20,3,CUT,Cylinder,-11,171.4,60,Y,1.55,1.7,,0,
+H18,1,KEEP,Block,-7,41.25,21.25,X,3,91.5,65.5,4.75,
+H19,1,KEEP,Block,-7,41,21,X,3,92,66,5,
+H19,2,CUT,Block,-7.1,41.25,21.25,X,3.2,91.5,65.5,4.75,
+H14,1,KEEP,Block,-73,45.4,81,Z,8.6,5.2,6.5,0,
+H14,2,KEEP,Block,-69.6,45.4,87.5,Z,5.2,5.2,0.5,0,
+H14,3,CUT,Cylinder,-67,48,80.9,Z,1,7.2,,0,M2 through
+H15,1,KEEP,Block,-15.6,45.4,81,Z,8.6,5.2,6.5,0,
+H15,2,KEEP,Block,-15.6,45.4,87.5,Z,5.2,5.2,0.5,0,
+H15,3,CUT,Cylinder,-13,48,80.9,Z,1,7.2,,0,M2 through
+H01,1,KEEP,Block,-76,7,9,Z,72,8,90,0,
+H01,2,CUT,Cylinder,-40,6.9,70,Y,11.25,8.2,,0,Stop stem
+H01,3,CUT,Cylinder,-56,6.9,28,Y,9,8.2,,0,Dead check
+H01,4,CUT,Cylinder,-24,6.9,28,Y,9,8.2,,0,Dead check
+H01,5,CUT,Cylinder,-69,11,8.9,Z,1,6.6,,0,M2 x 0.4-6H full 6.5
+H01,6,CUT,Cylinder,-69,11,8.9,Z,0.8,7.6,,0,Pilot depth 7.5 flat
+H01,7,CUT,Cylinder,-69,11,92.5,Z,1,6.6,,0,M2 x 0.4-6H full 6.5
+H01,8,CUT,Cylinder,-69,11,91.5,Z,0.8,7.6,,0,Pilot depth 7.5 flat
+H01,9,CUT,Cylinder,-11,11,8.9,Z,1,6.6,,0,M2 x 0.4-6H full 6.5
+H01,10,CUT,Cylinder,-11,11,8.9,Z,0.8,7.6,,0,Pilot depth 7.5 flat
+H01,11,CUT,Cylinder,-11,11,92.5,Z,1,6.6,,0,M2 x 0.4-6H full 6.5
+H01,12,CUT,Cylinder,-11,11,91.5,Z,0.8,7.6,,0,Pilot depth 7.5 flat
+H02,1,KEEP,Block,-76,258,9,Z,72,6,90,0,
+H02,2,CUT,Block,-22,257.9,9.5,Y,6,1.6,67,1,Carrier relief 1.5
+H02,3,CUT,Cylinder,-69,261,8.9,Z,1,6.6,,0,M2 x 0.4-6H full 6.5
+H02,4,CUT,Cylinder,-69,261,8.9,Z,0.8,7.6,,0,Pilot depth 7.5 flat
+H02,5,CUT,Cylinder,-69,261,92.5,Z,1,6.6,,0,M2 x 0.4-6H full 6.5
+H02,6,CUT,Cylinder,-69,261,91.5,Z,0.8,7.6,,0,Pilot depth 7.5 flat
+H02,7,CUT,Cylinder,-11,261,8.9,Z,1,6.6,,0,M2 x 0.4-6H full 6.5
+H02,8,CUT,Cylinder,-11,261,8.9,Z,0.8,7.6,,0,Pilot depth 7.5 flat
+H02,9,CUT,Cylinder,-11,261,92.5,Z,1,6.6,,0,M2 x 0.4-6H full 6.5
+H02,10,CUT,Cylinder,-11,261,91.5,Z,0.8,7.6,,0,Pilot depth 7.5 flat
+H03,1,KEEP,Block,-7,15,9,Z,3,243,90,0,
+H03,2,CUT,Block,-7.1,41,21,X,3.2,92,66,5,Service port
+H03,3,CUT,Block,-7.1,23.6,33.6,X,3.2,1.8,1.8,0.35,Clock
+H03,4,CUT,Block,-7.1,23.6,37.6,X,3.2,1.8,1.8,0.35,Clock
+H03,5,CUT,Block,-7.1,23.6,41.6,X,3.2,1.8,1.8,0.35,Clock
+H03,6,CUT,Block,-7.1,23.6,45.6,X,3.2,1.8,1.8,0.35,Clock
+H03,7,CUT,Block,-7.1,166,52,X,3.2,7,18,1,Rear latch
+H04,1,KEEP,Block,-76,15,9,Z,3,243,90,0,
+H04,2,CUT,Cylinder,-76.1,178,27,X,11,3.2,,0,Bank relief
+H04,3,CUT,Cylinder,-76.1,178,59,X,11,3.2,,0,Bank relief
+H04,4,CUT,Cylinder,-76.1,210,27,X,11,3.2,,0,Bank relief
+H04,5,CUT,Cylinder,-76.1,210,59,X,11,3.2,,0,Bank relief
+H04,6,CUT,Cylinder,-76.1,242,27,X,11,3.2,,0,Bank relief
+H04,7,CUT,Cylinder,-76.1,242,59,X,11,3.2,,0,Bank relief
+H04,8,CUT,Block,-76.1,58,26,X,3.2,44,44,3,DC port
+H04,9,CUT,Block,-76.1,75,14,X,3.2,10,5,1,J405
+H04,10,CUT,Cylinder,-76.1,143,48,X,4,3.2,,0,Vent
+H05,1,KEEP,Block,-76,7,5,Z,72,257,4,0,
+H05,2,CUT,Block,-75.6,7.4,8.55,Z,71.2,256.2,0.55,1.65,Rebate 0.45
+H05,3,KEEP,Block,-74.39999999999999,8.6,8.55,Z,68.8,253.79999999999998,0.45,0.45,Retained island
+H05,4,CUT,Block,-52,45,7.4,Z,42,79,1.7,1,S18 pocket 1.60
+H05,5,CUT,Cylinder,-69,11,4.9,Z,1.2,5.2,,0,Through clearance
+H05,6,CUT,Cylinder,-69,11,4.9,Z,2.15,2.3,,0,Head counterbore 2.20 deep
+H05,7,CUT,Cylinder,-69,261,4.9,Z,1.2,5.2,,0,Through clearance
+H05,8,CUT,Cylinder,-69,261,4.9,Z,2.15,2.3,,0,Head counterbore 2.20 deep
+H05,9,CUT,Cylinder,-11,11,4.9,Z,1.2,5.2,,0,Through clearance
+H05,10,CUT,Cylinder,-11,11,4.9,Z,2.15,2.3,,0,Head counterbore 2.20 deep
+H05,11,CUT,Cylinder,-11,261,4.9,Z,1.2,5.2,,0,Through clearance
+H05,12,CUT,Cylinder,-11,261,4.9,Z,2.15,2.3,,0,Head counterbore 2.20 deep
+H06,1,KEEP,Block,-76,7,99,Z,72,257,5,0,
+H06,2,CUT,Block,-75.6,7.4,98.9,Z,71.2,256.2,0.55,1.65,Rebate 0.45
+H06,3,KEEP,Block,-74.39999999999999,8.6,99.0,Z,68.8,253.79999999999998,0.45,0.45,Retained island
+H06,4,CUT,Block,-63,62,98.9,Z,46,46,5.2,2,Display
+H06,5,CUT,Cylinder,-55,125,98.9,Z,4.5,5.2,,0,Function key
+H06,6,CUT,Cylinder,-40,125,98.9,Z,4.5,5.2,,0,Function key
+H06,7,CUT,Cylinder,-25,125,98.9,Z,4.5,5.2,,0,Function key
+H06,8,CUT,Cylinder,-69,11,98.9,Z,1.2,5.2,,0,Through clearance
+H06,9,CUT,Cylinder,-69,11,101.8,Z,2.15,2.3,,0,Head counterbore 2.20 deep
+H06,10,CUT,Cylinder,-69,261,98.9,Z,1.2,5.2,,0,Through clearance
+H06,11,CUT,Cylinder,-69,261,101.8,Z,2.15,2.3,,0,Head counterbore 2.20 deep
+H06,12,CUT,Cylinder,-11,11,98.9,Z,1.2,5.2,,0,Through clearance
+H06,13,CUT,Cylinder,-11,11,101.8,Z,2.15,2.3,,0,Head counterbore 2.20 deep
+H06,14,CUT,Cylinder,-11,261,98.9,Z,1.2,5.2,,0,Through clearance
+H06,15,CUT,Cylinder,-11,261,101.8,Z,2.15,2.3,,0,Head counterbore 2.20 deep
+H20,1,KEEP,Block,-75.6,7.4,8.55,Z,71.2,256.2,0.45,1.65,
+H20,2,CUT,Block,-74.39999999999999,8.6,8.45,Z,68.8,253.79999999999998,0.65,0.45,
+H07,1,KEEP,Block,-72,18,0,Z,14,32,5,3,
+H08,1,KEEP,Block,-72,264,11,Z,2.4,20,86,0,
+H09,1,KEEP,Block,-72,159,104,Z,2.4,98,8,0,
+H10,1,KEEP,Block,-77,162,10,Z,1,96,65,0,
+H11,1,KEEP,Block,-76,58.2,26.2,X,3,43.6,43.6,3,
+H12,1,KEEP,Block,-76,75.2,14.2,X,3,9.6,4.6,1,
+H13,1,KEEP,Block,-78.8,134,39,X,2.2,18,18,1,
+H13,2,KEEP,Block,-76.6,135,41,Z,0.6,2,14,0,
+H13,3,KEEP,Block,-76.6,149,41,Z,0.6,2,14,0,
+H16,1,KEEP,Block,-51.6,45.4,7.4,Z,41.2,78.2,1.7,1,
+H17,1,KEEP,Block,-62,162,9,Z,10,96,12,0,
+H17,2,CUT,Cylinder,-62.1,178,27,X,15.9,10.2,,0,Saddle
+H17,3,CUT,Cylinder,-62.1,210,27,X,15.9,10.2,,0,Saddle
+H17,4,CUT,Cylinder,-62.1,242,27,X,15.9,10.2,,0,Saddle
+H21,1,KEEP,Block,-62,185,34,Z,10,18,18,0,
+H21,2,CUT,Cylinder,-62.1,178,27,X,15.9,10.2,,0,
+H21,3,CUT,Cylinder,-62.1,178,59,X,15.9,10.2,,0,
+H21,4,CUT,Cylinder,-62.1,210,27,X,15.9,10.2,,0,
+H21,5,CUT,Cylinder,-62.1,210,59,X,15.9,10.2,,0,
+H22,1,KEEP,Block,-62,217,34,Z,10,18,18,0,
+H22,2,CUT,Cylinder,-62.1,210,27,X,15.9,10.2,,0,
+H22,3,CUT,Cylinder,-62.1,210,59,X,15.9,10.2,,0,
+H22,4,CUT,Cylinder,-62.1,242,27,X,15.9,10.2,,0,
+H22,5,CUT,Cylinder,-62.1,242,59,X,15.9,10.2,,0,

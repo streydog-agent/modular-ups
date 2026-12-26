@@ -1,0 +1,44 @@
+item,rev,description,unit,qty_per_assembly,buy_make,drawing,material,estimate_usd_each,stage,status
+D10,M01,Insulated load stop,ea,8,MAKE,D10,PEEK 450G,3,Dock,HOLD
+D11,M01,Pilot 1,ea,1,MAKE,D11,PEEK 450G,12,Dock,HOLD
+D13,M01,Pilot bushing 1,ea,1,MAKE,D13,PEEK 450G,7,Dock,HOLD
+D12,M01,Pilot 2,ea,1,MAKE,D12,PEEK 450G,12,Dock,HOLD
+D14,M01,Pilot bushing 2,ea,1,MAKE,D14,PEEK 450G,7,Dock,HOLD
+D15,M01,B cassette land,ea,1,MAKE,D15,PEEK 450G,25,Dock,HOLD
+D16,M01,A cassette land,ea,1,MAKE,D16,PEEK 450G,25,Dock,HOLD
+D17,M01,Face seal / seated,ea,1,MAKE,D17,VMQ sponge,9,Dock,HOLD
+D18,M01,Latch keeper,ea,2,MAKE,D18,17-4 PH H1150,12,Dock,HOLD
+D19,M01,Front latch hook,ea,1,MAKE,D19,17-4 PH H1150,18,Dock,HOLD
+D20,M01,Rear latch hook,ea,1,MAKE,D20,17-4 PH H1150,18,Dock,HOLD
+D21,M01,Draw cartridge with captive lock,ea,2,BUY,RFQ,RFQ dual proof,48,Dock,HOLD
+S18,M01,Insulated service cassette,ea,2,MAKE,S18,PEEK 450G,21,Dock,HOLD
+S19,M01,Dry cassette edge bead,ea,2,MAKE,S19,RTV 3145,2,Dock,HOLD
+S01,M01,Field rail,ea,1,MAKE,S01,6061-T651,55,Frame,HOLD
+S02,M01,Rear rail with posts,ea,1,MAKE,S02,6061-T651,47,Frame,HOLD
+S03,M01,Service sidewall,ea,2,MAKE,S03,6061-T651,36,Frame,HOLD
+S04,M01,Insulated floor,ea,1,MAKE,S04,6061-T651,50,Base,HOLD
+S05,M01,Roof and fan pocket,ea,1,MAKE,S05,6061-T651,120,Cooler,HOLD
+S20,M01,Lid and base seal,ea,2,MAKE,S20,VMQ sponge,11,Frame,HOLD
+F08,M01,M2 x 8 socket screw,ea,8,BUY,RFQ,A4-70 ISO 4762,0.38,Fasteners,HOLD
+S06,M01,Isolation foot,ea,4,MAKE,S06,VMQ 50A,4,Base,HOLD
+S07,M01,Lamp escutcheon,ea,1,MAKE,S07,UV PC FR,12,Panel,HOLD
+S08,M01,Port bumper,ea,1,MAKE,S08,VMQ 50A,11,Panel,HOLD
+S09,M01,Shielded vent seat,ea,1,MAKE,S09,PEEK 450G,6,Panel,HOLD
+M01V,M01,Pressure vent patch,ea,1,BUY,RFQ,ePTFE PSA,4,Panel,HOLD
+S10,M01,Duct fin,ea,15,MAKE,S10,6061-T6,2,Cooler,HOLD
+S11,M01,Plenum cheek,ea,2,MAKE,S11,6061-T6,2,Cooler,HOLD
+S12,M01,Plenum lip,ea,1,MAKE,S12,6061-T6,2,Cooler,HOLD
+S13,M01,Duct cap and intake grille,ea,1,MAKE,S13,5052-H32,28,Cooler,HOLD
+S14,M01,Fan post,ea,3,MAKE,S14,VMQ 50A,3,Cooler,HOLD
+S15,M01,Short fan post,ea,1,MAKE,S15,VMQ 50A,3,Cooler,HOLD
+SH-LF-02,M01,Shunt frame with WSK25122L000DEA,ea,2,BUY,RFQ,Cu/PEEK RFQ,28,Boards,HOLD
+S21,M01,Control edge block,ea,4,MAKE,S21,PEEK 450G,3,Boards,HOLD
+S22,M01,Power shelf,ea,4,MAKE,S22,PEEK 450G,3,Boards,HOLD
+S23,M01,C502 open sleeve,ea,1,MAKE,S23,Nomex 410,2,Boards,HOLD
+S24,M01,C502 isolating collar,ea,2,MAKE,S24,VMQ 50A,6,Boards,HOLD
+S25,M01,C502 insulated seat,ea,2,MAKE,S25,PEEK 450G,3,Boards,HOLD
+S26,M01,Tab dielectric pad,ea,4,MAKE,S26,GAP PAD TGP 3000,4,Cooler,HOLD
+S27,M01,L501 base shoe,ea,1,MAKE,S27,PEEK 450G,14,Boards,HOLD
+S28,M01,Leadframe retaining collar,ea,4,MAKE,S28,VMQ 50A,4,Boards,HOLD
+S29,M01,Post frame seat,ea,1,MAKE,S29,PEEK 450G,8,Boards,HOLD
+S30,M01,Output frame seat,ea,1,MAKE,S30,PEEK 450G,8,Boards,HOLD

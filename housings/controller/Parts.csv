@@ -1,0 +1,34 @@
+item,rev,description,unit,qty_per_assembly,buy_make,drawing,material,estimate_usd_each,stage,status
+D10,M01,Insulated load stop,ea,4,MAKE,D10,PEEK 450G,3,Dock,HOLD
+D11,M01,Pilot 1,ea,1,MAKE,D11,PEEK 450G,12,Dock,HOLD
+D12,M01,Pilot 2,ea,1,MAKE,D12,PEEK 450G,12,Dock,HOLD
+D15,M01,B cassette land,ea,1,MAKE,D15,PEEK 450G,25,Dock,HOLD
+D17,M01,Face seal / seated,ea,1,MAKE,D17,VMQ sponge,9,Dock,HOLD
+D19,M01,Front latch hook,ea,1,MAKE,D19,17-4 PH H1150,18,Dock,HOLD
+D20,M01,Rear latch hook,ea,1,MAKE,D20,17-4 PH H1150,18,Dock,HOLD
+D21,M01,Draw cartridge with captive lock,ea,2,BUY,RFQ,RFQ dual proof,48,Dock,HOLD
+H18,M01,Insulated service cassette,ea,1,MAKE,H18,PEEK 450G,21,Dock,HOLD
+H19,M01,Dry cassette edge bead,ea,1,MAKE,H19,RTV 3145,2,Dock,HOLD
+H14,M01,Left board cleat,ea,2,MAKE,H14,6061-T651,9,Frame,HOLD
+H15,M01,Right board cleat,ea,2,MAKE,H15,6061-T651,9,Frame,HOLD
+F06,M01,M2 x 6 socket screw,ea,4,BUY,RFQ,A4-70 ISO 4762,0.32,Fasteners,HOLD
+H01,M01,Stop and service rail,ea,1,MAKE,H01,6061-T651,45,Frame,HOLD
+H02,M01,Bank rear spreader,ea,1,MAKE,H02,6061-T651,46,Frame,HOLD
+H03,M01,J106 and clock wall,ea,1,MAKE,H03,6061-T651,53,Frame,HOLD
+H04,M01,Inverter wall,ea,1,MAKE,H04,6061-T651,61,Frame,HOLD
+H05,M01,Pocketed floor,ea,1,MAKE,H05,6061-T651,74,Base,HOLD
+H06,M01,Supervisor cover,ea,1,MAKE,H06,6061-T651,72,Lid,HOLD
+H20,M01,Lid and base seal,ea,2,MAKE,H20,VMQ sponge,11,Frame,HOLD
+F08,M01,M2 x 8 socket screw,ea,8,BUY,RFQ,A4-70 ISO 4762,0.38,Fasteners,HOLD
+H07,M01,Isolation foot,ea,4,MAKE,H07,VMQ 50A,4,Base,HOLD
+H08,M01,Rear fin,ea,10,MAKE,H08,6061-T6,3,Frame,HOLD
+H09,M01,Lid fin,ea,10,MAKE,H09,6061-T6,3,Lid,HOLD
+H10,M01,Vent relief closure,ea,1,MAKE,H10,FR4 G10,10,Frame,HOLD
+H11,M01,Inverter blank feedthrough,ea,1,MAKE,H11,PEEK 450G,14,Frame,HOLD
+H12,M01,Monitor blank feedthrough,ea,1,MAKE,H12,PEEK 450G,6,Frame,HOLD
+M01V,M01,Pressure vent patch,ea,1,BUY,RFQ,ePTFE PSA,4,Panel,HOLD
+H13,M01,Shielded vent seat,ea,1,MAKE,H13,PEEK 450G,6,Panel,HOLD
+H16,M01,S18 dielectric tray,ea,1,MAKE,H16,FR4 G10,14,Base,HOLD
+H17,M01,Bank lower saddle,ea,2,MAKE,H17,VMQ 50A,16,Bank supports,HOLD
+H21,M01,Bank interstitial web 1,ea,2,MAKE,H21,VMQ 50A,8,Bank supports,HOLD
+H22,M01,Bank interstitial web 2,ea,2,MAKE,H22,VMQ 50A,8,Bank supports,HOLD
