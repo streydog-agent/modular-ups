@@ -2,7 +2,6 @@
 import argparse
 import hashlib
 import re
-import time
 import zipfile
 from pathlib import Path, PurePosixPath
 
@@ -100,7 +99,7 @@ The list covers every other file in this archive. No external binaries included.
     manifest=[]
     with zipfile.ZipFile(z,'w') as archive:
         def add(member,data):
-            info=zipfile.ZipInfo(f'{name}/{member}',time.gmtime()[:6])
+            info=zipfile.ZipInfo(f'{name}/{member}')  # Fixed ZIP epoch for repeatable checksums.
             info.external_attr=((0o100755 if member.endswith('.sh') else 0o100644)<<16)
             archive.writestr(info,data,compress_type=zipfile.ZIP_DEFLATED,compresslevel=5)
         for member,p in sorted(payload.items()):
@@ -127,7 +126,7 @@ def main():
         if not required.exists():raise FileNotFoundError(required)
     full=build(out,'Direct-Mount','direct-mount/**/* '+SUPPORT+CONTEXT)
     k=build(out,'KiCad','direct-mount/kicad/**/*')
-    m=build(out,'FreeCAD','direct-mount/mechanical/**/* direct-mount/review/*.csv direct-mount/review/README.md direct-mount/review/Gauge.FCStd direct-mount/review/Gauge.step')
+    m=build(out,'FreeCAD','direct-mount/mechanical/**/* direct-mount/review/**/*')
     deliverables=[out/'DP2-Review.pdf',out/'DP2-Source.png',full,k,m]
     (out/'DP2-SHA256SUMS.txt').write_text(''.join(f'{sha(p.read_bytes())}  {p.name}\n' for p in deliverables))
 
