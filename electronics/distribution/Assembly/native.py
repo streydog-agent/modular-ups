@@ -9,6 +9,8 @@ import uuid
 import xml.etree.ElementTree as ET
 
 BASE = Path(__file__).resolve().parents[2]
+with Path(__file__).with_name('Notes.csv').open() as stream:
+    NOTES = [(r['Superseded'],r['Shared']) for r in csv.DictReader(stream)]
 CONTROL = {'J7451': 'V5', 'J7453': 'V3V3'}
 SUPERVISOR = {'HEAD_5V': 'HEAD_3V3', 'BUS_5V': 'BUS_3V3'}
 VALUES = {'R8203': '16k2 0.01%', 'R8204': '33R2 0.1%', 'R8205': '619R 0.01%'}
@@ -110,6 +112,13 @@ def schematic(source, name, omitted, found):
         for old, new in SUPERVISOR.items():
             source = source.replace(f'(label "{old}"', f'(label "{new}"')
         source = source.replace('S05 retained isolated 5 V', 'CTRL_3V3 only').replace('S05 isolated metering 5 V', 'METER_3V3 only')
+    # Restrict wording updates to visible sheet text, never to net names.
+    def revise_note(match):
+        note = match[0]
+        for old,new in NOTES:
+            note = note.replace(old,new)
+        return note
+    source = re.sub(r'\(text "[^"]*"', revise_note, source)
     return re.sub(r'\(rev "[^"]*"', '(rev "SHARED / DNP / HOLD"', source, count=1)
 
 
@@ -171,6 +180,10 @@ def layout(source, name, omitted):
             block = block.replace(f'(net {ids["RET10"]})', f'(net {ids[rail]})')
         return block
     source = FEATURE.sub(feature, source)
+    source = re.sub(r'\(rev "[^"]*"', '(rev "SHARED / DNP / HOLD"', source, count=1)
+    source = source.replace('(gr_text "CONTROL DP1 ', '(gr_text "CONTROL SR1 ')
+    source = source.replace('(gr_text "SUPERVISOR R0 ', '(gr_text "SUPERVISOR SR ')
+    source = source.replace('(gr_text "R0  HOLD"', '(gr_text "SR  HOLD"')
     assert found == omitted, (name, found ^ omitted)
     assert '"RET10"' not in source
     return source.rstrip()[:-1] + ''.join(added) + ')\n'
