@@ -80,7 +80,7 @@ def render():
                 font='DejaVuSans'+('-Bold' if bold else '')
                 pg.insert_text((x,y),s,fontsize=size,fontname='dv'+str(int(bold)),
                   fontfile='/usr/share/fonts/truetype/dejavu/'+font+'.ttf',color=color)
-            label(42,40,'MODULAR UPS     /     PCB INTEGRATION                                  L3.2     •     10 A INPUT LIMIT',14,teal,True)
+            label(42,40,'MODULAR UPS     /     PCB INTEGRATION                                  CONTROL C     •     APL90',14,teal,True)
             label(967,40,'ENGINEERING HOLD',15,(.68,.28,.09),True)
             label(42,93,title,34,dark,True)
             label(42,128,subtitle,18,muted)
@@ -96,7 +96,7 @@ def render():
         mechanical('U501 and the boost stage',
           'One LM5170-Q1 per battery module     /     Power PCB     /     B.Cu     /     43.0 mm from the left, 12.0 mm from the top in KiCad',
           [('Source1','01     /     MODULE','Two boards per source',['Power sits at the cooled roof.','A dedicated pair brings the shunt','signal up from Control.']),
-           ('Power','02     /     POWER     •     68 × 56 mm','Rear component face',['The square IC above the two bulk','capacitors is U501. Thirteen pads','along the edge carry its interfaces.']),
+           ('Power','02     /     POWER     •     68 × 56 mm','Rear component face',['C502 is the rectangular 820 µF','reservoir. The square IC next to','it is the boost controller U501.']),
            ('Driver','03     /     U501     •     PHP0048C','Local gate drive',['The 48 leads surround the thermal','pad. LO1 drives Q502 through R512.','HO1 drives Q503 through R513.'])],
           'FreeCAD geometry at different scales. Housing and magnetics hidden. JP602 remains open on Control. No fabrication or power.','Overview.png')
         def package_views():
@@ -112,7 +112,7 @@ def render():
             label(42,91,'Both faces of the boost converter',34,dark,True)
             for x,name,title,foot in [
                    (42,'Front','F.Cu    /    Roof side','Left to right    •    D504, D503, Q503 and Q502'),
-                   (611,'Underside','B.Cu    /    Controller side','U501 sits above the two 470 µF capacitors.')]:
+                   (611,'Underside','B.Cu    /    Controller side','C502 is the 80 V APL90 polymer reservoir.')]:
                 pg.draw_rect((x,124,x+547,656),fill=(1,1,1),color=None)
                 label(x+21,161,title,19,teal,True)
                 pg.insert_image((x+11,176,x+536,612),filename=name+'.png')
@@ -126,14 +126,13 @@ def render():
             pg.draw_line((850,286),(898,286),color=(1,1,1),width=1.5)
             pg.draw_circle((850,286),2,color=(1,1,1),fill=(1,1,1))
             tag(915,289,'U501')
-            tag(759,426,'C502')
-            tag(759,526,'C503')
+            tag(874,473,'C502    /    820 uF    80 V')
             label(42,700,'Direct views from each side. The right image is mirrored relative to the copper maps. Labels are overlays.',15,muted)
             label(42,724,'KiCad uses the FreeCAD package envelopes. Wiring, thermal interfaces and supports are shown in the assembly models.',15,muted)
             pg.get_pixmap(matrix=fitz.Matrix(1.65,1.65)).save('BothFaces.png')
             pg=doc.new_page(width=1200,height=750)
             pg.draw_rect(pg.rect,fill=(.93,.95,.96),color=None)
-            label(42,40,'MODULAR UPS     /     KiCad 9     •     CONTROL B     /     70 × 106 mm',14,teal,True)
+            label(42,40,'MODULAR UPS     /     KiCad 9     •     CONTROL C     /     70 × 106 mm',14,teal,True)
             label(967,40,'ENGINEERING HOLD',15,(.68,.28,.09),True)
             label(42,91,'Two faces of the battery control board',34,dark,True)
             for x,name,title,foot in [
@@ -144,7 +143,7 @@ def render():
                 pg.insert_image((x+110,176,x+437,612),filename=name+'.png')
                 label(x+24,637,foot,15,dark)
             for x,y,a,z,part in [(117,232,266,232,'U1801'),(515,369,386,369,'Q561'),(515,413,386,413,'Q562'),
-                    (515,488,386,488,'R501'),(689,327,876,327,'U1802'),(1082,326,942,326,'U8103'),
+                    (515,488,386,488,'R501'),(689,327,876,327,'U1802'),(1082,307,942,326,'U8103'),(1082,339,992,333,'U8401'),(1082,364,984,355,'U8402'),
                     (1082,392,932,392,'U507'),(1082,422,930,422,'U612'),(689,398,889,398,'U617'),
                     (689,422,862,422,'U8210'),(1082,470,991,470,'J670')]:
                 pg.draw_line((x,y),(a,z),color=teal,width=1.9)
@@ -152,8 +151,35 @@ def render():
                 pg.draw_circle((a,z),2,color=teal,fill=(.97,.75,.28))
                 tag(x,y+3,part)
             label(42,700,'Both images look directly at the mounting face. Flip the rear image horizontally to compare with the routing maps.',15,muted)
-            label(42,724,'JP602 stays open. The models show 158 populated component envelopes. The wire joints and retention features are in Harness.FCStd.',15,muted)
+            label(42,724,'JP602 stays open. Control C has 164 populated component envelopes. Four trip resistors remain unpopulated pending measurements.',15,muted)
             pg.get_pixmap(matrix=fitz.Matrix(1.65,1.65)).save('ControlFaces.png')
+            pg=doc.new_page(width=1200,height=750)
+            pg.draw_rect(pg.rect,fill=(.93,.95,.96),color=None)
+            label(42,40,'MODULAR UPS     /     POWER     /     C502     •     HV_LOCAL',14,teal,True)
+            label(967,40,'ENGINEERING HOLD',15,(.68,.28,.09),True)
+            label(42,91,'One polymer reservoir per source',34,dark,True)
+            label(42,128,'KEMET APL90A821LH080    /    820 µF ±20%    /    80 V    /    53.8 × 24 × 8 mm nominal    /    Straight leads formed for assembly',16,muted)
+            pg.draw_rect((42,156,590,665),fill=(1,1,1),color=None)
+            pg.insert_image((49,171,581,648),filename='Reservoir.png')
+            label(619,191,'Electrical path',19,teal,True)
+            for j,t in enumerate(['Pin 1 connects to HV_LOCAL. Pin 2 returns to PGND.',
+                                   'The holes sit on 10 mm centers. Six 2.2 µF ceramics',
+                                   'remain at the switching leg. Verify ripple and ringing.']):
+                label(619,225+24*j,t,16)
+            label(619,326,'Installation',19,teal,True)
+            for j,t in enumerate(['Two insulating bands support the body. The maximum case',
+                                  'clears the PCB by 2.65 mm. The vent has 2.6 mm to the wall.',
+                                  'Confirm vent clearance and load the bands, never the leads.']):
+                label(619,360+24*j,t,16)
+            label(619,460,'Limits to verify',19,teal,True)
+            for j,t in enumerate(['At 100 kHz in natural convection the catalog lists 15.9 A',
+                                  'RMS at 105 °C and 11.2 A at 125 °C. Measure installed',
+                                  'current, temperature and bus overshoot after source loss.',
+                                  'The 240 W goal still needs separate proof of winding,',
+                                  'controller, interrupter and output current margins.']):
+                label(619,494+24*j,t,16)
+            label(42,713,'FreeCAD assembly with insulation, restraint and maximum case dimensions. The surrounding enclosure is hidden.',15,muted)
+            pg.get_pixmap(matrix=fitz.Matrix(1.5,1.5)).save('Polymer.png')
         package_views()
         b=boards[0]
         detail=text(52,55,'POWER     /     M11     •     REAR COMPONENT FACE',20,'#6ce4cb',True)+text(52,110,'Boost controller and surrounding circuitry',40,bold=True)
@@ -162,10 +188,10 @@ def render():
         detail+='<g clip-path="url(#window)"><g transform="translate(-445,197) scale(30)">'+shape(b,'B.Cu',True)+'</g></g>'
         detail+=text(52,956,'J579 and J580 sense R501 on Control. R528, C516 and C517 set compensation. D511 and C512 supply the high-side driver.',19,'#b3c8d6')
         page(svg(1600,1000,detail),'Controller.png')
-        mechanical('Control B     /     Bias, shutdown and phase timing',
+        mechanical('Control C     /     Battery protection and phase timing',
           'The existing 70 × 106 mm board now uses both faces. Thirteen insulated wires connect the two PCBs inside each module.',
           [('Control','01     /     FRONT','Input and branch protection',['R501 provides the Kelvin signal.','The input FETs and the isolated','clock receiver stay on the front.']),
-           ('ControlRear','02     /     REAR','Timing and bias',['U1802 generates the phase pulse.','U8103 supplies dedicated gate bias.','JP602 stays open during review.']),
+           ('ControlRear','02     /     REAR','Current limits and timing',['U8401 measures battery current.','U8402 sets the pack threshold.','U1802 generates the phase pulse.']),
            ('Source1','03     /     WIRES','Two levels, one module',['The Kelvin pair has its own path.','Eleven new wires carry bias, trip,','clock, feedback and command.'])],
           'Component envelopes and wire routes from FreeCAD. The upstream power supply, independent isolation and cold-start controls still require integration.','ControlOverview.png')
         mechanical('Three sources and a coded end cap',
@@ -190,7 +216,7 @@ def render():
                 t+=text(x,225,'REFERENCE',16,'#6ce4cb',True)+text(x+160,225,'FUNCTION',16,'#6ce4cb',True)
                 chosen=keys
                 if b['id']=='Control' and face=='B.Cu':
-                    chosen='U1802 X1801 U1803 U1807 U8103 U8200 U8210 U8211 U8221 U619 U507 U612 U617 JP602 J670'.split()
+                    chosen='U1802 X1801 U1803 U8103 U8210 U8211 U8401 U8402 U8403 U618 U619 U507 U612 U617 JP602 J670'.split()
                 entries=[r for r in chosen if any(p['ref']==r and p['face']==face for p in b['parts'])]
                 for j,r in enumerate(entries):
                     p=next(p for p in b['parts'] if p['ref']==r)
@@ -206,11 +232,15 @@ def render():
         doc.save('Boards.pdf',garbage=4,deflate=True)
         print(len(doc),'review pages')
         sch=fitz.open()
-        for b in boards:
-            file=Path(b['path']).with_suffix('.kicad_sch')
+        files=[Path(b['path']).with_suffix('.kicad_sch') for b in boards]
+        files.insert(2,Path('../limits/Wiring/Harness.kicad_sch'))
+        toc=[]
+        for file in files:
+            toc.append([1,{'Harness':'Battery and output shunts','Control':'Control C','Power':'Power and APL90','Tail':'Tail'}[file.stem],len(sch)+1])
             out=Path(tmp)/'schematic.pdf'
             subprocess.run(['kicad-cli','sch','export','pdf','-o',str(out),str(file)],check=True)
             with fitz.open(out) as part: sch.insert_pdf(part)
+        sch.set_toc(toc)
         sch.save('Schematics.pdf',garbage=4,deflate=True)
         print(len(sch),'schematic pages')
 if __name__=='__main__':render()

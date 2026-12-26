@@ -1,423 +1,423 @@
-Previous,Ref,Pin,Signal,PCB,NewRef,NewPin,Disposition
-BoostLeg,C504,1,HV_LOCAL,Power,C504,1,same
-BoostLeg,C504,2,PGND,Power,C504,2,same
-BoostLeg,C505,1,HV_LOCAL,Power,C505,1,same
-BoostLeg,C505,2,PGND,Power,C505,2,same
-BoostLeg,C506,1,HV_LOCAL,Power,C506,1,same
-BoostLeg,C506,2,PGND,Power,C506,2,same
-BoostLeg,C507,1,HV_LOCAL,Power,C507,1,same
-BoostLeg,C507,2,PGND,Power,C507,2,same
-BoostLeg,C508,1,HV_LOCAL,Power,C508,1,same
-BoostLeg,C508,2,PGND,Power,C508,2,same
-BoostLeg,C509,1,HV_LOCAL,Power,C509,1,same
-BoostLeg,C509,2,PGND,Power,C509,2,same
-BoostLeg,D502,1,SW1,Power,D502,1,same
-BoostLeg,D502,2,PGND,Power,D502,2,same
-BoostLeg,D503,1,LEG_H,Power,D503,1,same
-BoostLeg,D503,2,HV_LOCAL,Power,D503,2,same
-BoostLeg,D503,3,LEG_H,Power,D503,3,same
-BoostLeg,D504,1,HV_LOCAL,Power,D504,1,same
-BoostLeg,D504,2,OUT_AN,Power,D504,2,same
-BoostLeg,D504,3,HV_LOCAL,Power,D504,3,same
-BoostLeg,J551,1,SW1,Power,J551,1,same
-BoostLeg,J552,1,PGND,Power,J552,1,same
-BoostLeg,J553,1,OUT_AN,Power,J553,1,same
-BoostLeg,J554,1,PGND,Power,J554,1,same
-BoostLeg,J555,1,HV_LOCAL,Power,,,direct copper
-BoostLeg,J555,2,PGND,Power,,,direct copper
-BoostLeg,J556,1,LO1,Power,U501,20,direct gate drive
-BoostLeg,J556,2,PGND,Power,U501,18,direct gate drive
-BoostLeg,J557,1,HO1,Power,U501,22,direct gate drive
-BoostLeg,J557,2,SW1,Power,U501,24,direct gate drive
-BoostLeg,Q502,1,GL,Power,Q502,1,same
-BoostLeg,Q502,2,SW1,Power,Q502,2,same
-BoostLeg,Q502,3,PGND,Power,Q502,3,same
-BoostLeg,Q503,1,GH,Power,Q503,1,same
-BoostLeg,Q503,2,LEG_H,Power,Q503,2,same
-BoostLeg,Q503,3,SW1,Power,Q503,3,same
-BoostLeg,R512,1,LO1,Power,R512,1,same
-BoostLeg,R512,2,GL,Power,R512,2,same
-BoostLeg,R513,1,HO1,Power,R513,1,same
-BoostLeg,R513,2,GH,Power,R513,2,same
-BoostLeg,R514,1,GL,Power,R514,1,same
-BoostLeg,R514,2,PGND,Power,R514,2,same
-BoostLeg,R515,1,GH,Power,R515,1,same
-BoostLeg,R515,2,SW1,Power,R515,2,same
-BulkBank,C502,1,HV_LOCAL,Power,C502,1,same
-BulkBank,C502,2,PGND,Power,C502,2,same
-BulkBank,C503,1,HV_LOCAL,Power,C503,1,same
-BulkBank,C503,2,PGND,Power,C503,2,same
-BulkBank,J558,1,HV_LOCAL,Power,,,direct copper
-BulkBank,J559,1,PGND,Power,,,direct copper
-ClockTail,J1806,1,CLK_A,Tail,J1806,1,same
-ClockTail,J1806,2,CLK_B,Tail,J1806,2,same
-ClockTail,R1803,1,CLK_A,Tail,R1803,1,same
-ClockTail,R1803,2,CLK_B,Tail,R1803,2,same
-ClockTap,C1801,1,V3V3,Control,C1801,1,same
-ClockTap,C1801,2,PGND,Control,C1801,2,same
-ClockTap,C1802,1,CLK5_ISO,Control,C1802,1,same
-ClockTap,C1802,2,CLK_R_ISO,Control,C1802,2,same
-ClockTap,C1803,1,CLK5_ISO,Control,C1803,1,same
-ClockTap,C1803,2,CLK_R_ISO,Control,C1803,2,same
-ClockTap,J1801,1,CLK5_ISO,Control,J1801,1,same
-ClockTap,J1801,2,CLK_A,Control,J1801,2,same
-ClockTap,J1801,3,CLK_B,Control,J1801,3,same
-ClockTap,J1801,4,CLK_R_ISO,Control,J1801,4,same
-ClockTap,J1802,1,CLK5_ISO,Control,J1802,1,same
-ClockTap,J1802,2,CLK_A,Control,J1802,2,same
-ClockTap,J1802,3,CLK_B,Control,J1802,3,same
-ClockTap,J1802,4,CLK_R_ISO,Control,J1802,4,same
-ClockTap,J1805,1,V3V3,Control,TP1208,1,shared supply
-ClockTap,J1805,2,CLK_RX,Control,TP1805,1,reassigned
-ClockTap,J1805,3,PGND,Control,TP1206,1,shared supply
-ClockTap,U1801,1,V3V3,Control,U1801,1,same
-ClockTap,U1801,10,NC,Control,U1801,10,same
-ClockTap,U1801,11,NC,Control,U1801,11,same
-ClockTap,U1801,12,CLK_A,Control,U1801,12,same
-ClockTap,U1801,13,CLK_B,Control,U1801,13,same
-ClockTap,U1801,14,NC,Control,U1801,14,same
-ClockTap,U1801,15,CLK_R_ISO,Control,U1801,15,same
-ClockTap,U1801,16,CLK5_ISO,Control,U1801,16,same
-ClockTap,U1801,2,PGND,Control,U1801,2,same
-ClockTap,U1801,3,CLK_RX,Control,U1801,3,same
-ClockTap,U1801,4,PGND,Control,U1801,4,same
-ClockTap,U1801,5,PGND,Control,U1801,5,same
-ClockTap,U1801,6,PGND,Control,U1801,6,same
-ClockTap,U1801,7,NC,Control,U1801,7,same
-ClockTap,U1801,8,PGND,Control,U1801,8,same
-ClockTap,U1801,9,CLK_R_ISO,Control,U1801,9,same
-InputCutoff,C551,1,BOOST_IN,Control,C551,1,same
-InputCutoff,C551,2,PGND,Control,C551,2,same
-InputCutoff,D501,1,LV_FAST,Control,D501,1,same
-InputCutoff,D501,2,PGND,Control,D501,2,same
-InputCutoff,J560,1,BOOST_IN,Control,J560,1,same
-InputCutoff,J561,1,PGND,Control,J561,1,same
-InputCutoff,J562,1,L_IN,Control,J562,1,same
-InputCutoff,J563,1,PGND,Control,J563,1,same
-InputCutoff,J564,1,ISO_GATE,Control,J564,1,same
-InputCutoff,J565,1,ISO_SRC,Control,J565,1,same
-InputCutoff,J566,1,CSB1,Control,J566,1,same
-InputCutoff,J567,1,CSA1,Control,J567,1,same
-InputCutoff,J568,1,LV_FAST,Control,J568,1,same
-InputCutoff,Q561,1,ISO_GATE,Control,Q561,1,same
-InputCutoff,Q561,2,ISO_SRC,Control,Q561,2,same
-InputCutoff,Q561,3,ISO_SRC,Control,Q561,3,same
-InputCutoff,Q561,4,ISO_SRC,Control,Q561,4,same
-InputCutoff,Q561,5,BOOST_IN,Control,Q561,5,same
-InputCutoff,Q561,5,BOOST_IN,Control,Q561,5,same
-InputCutoff,Q561,5,BOOST_IN,Control,Q561,5,same
-InputCutoff,Q561,5,BOOST_IN,Control,Q561,5,same
-InputCutoff,Q561,5,BOOST_IN,Control,Q561,5,same
-InputCutoff,Q561,5,BOOST_IN,Control,Q561,5,same
-InputCutoff,Q561,5,BOOST_IN,Control,Q561,5,same
-InputCutoff,Q561,5,BOOST_IN,Control,Q561,5,same
-InputCutoff,Q561,5,BOOST_IN,Control,Q561,5,same
-InputCutoff,Q561,5,BOOST_IN,Control,Q561,5,same
-InputCutoff,Q561,5,BOOST_IN,Control,Q561,5,same
-InputCutoff,Q561,5,BOOST_IN,Control,Q561,5,same
-InputCutoff,Q561,5,BOOST_IN,Control,Q561,5,same
-InputCutoff,Q561,5,BOOST_IN,Control,Q561,5,same
-InputCutoff,Q561,5,BOOST_IN,Control,Q561,5,same
-InputCutoff,Q562,1,ISO_GATE,Control,Q562,1,same
-InputCutoff,Q562,2,ISO_SRC,Control,Q562,2,same
-InputCutoff,Q562,3,ISO_SRC,Control,Q562,3,same
-InputCutoff,Q562,4,ISO_SRC,Control,Q562,4,same
-InputCutoff,Q562,5,LV_FAST,Control,Q562,5,same
-InputCutoff,Q562,5,LV_FAST,Control,Q562,5,same
-InputCutoff,Q562,5,LV_FAST,Control,Q562,5,same
-InputCutoff,Q562,5,LV_FAST,Control,Q562,5,same
-InputCutoff,Q562,5,LV_FAST,Control,Q562,5,same
-InputCutoff,Q562,5,LV_FAST,Control,Q562,5,same
-InputCutoff,Q562,5,LV_FAST,Control,Q562,5,same
-InputCutoff,Q562,5,LV_FAST,Control,Q562,5,same
-InputCutoff,Q562,5,LV_FAST,Control,Q562,5,same
-InputCutoff,Q562,5,LV_FAST,Control,Q562,5,same
-InputCutoff,Q562,5,LV_FAST,Control,Q562,5,same
-InputCutoff,Q562,5,LV_FAST,Control,Q562,5,same
-InputCutoff,Q562,5,LV_FAST,Control,Q562,5,same
-InputCutoff,Q562,5,LV_FAST,Control,Q562,5,same
-InputCutoff,Q562,5,LV_FAST,Control,Q562,5,same
-InputCutoff,R501,1,LV_FAST,Control,R501,1,same
-InputCutoff,R501,2,CSB1,Control,R501,2,same
-InputCutoff,R501,3,CSA1,Control,R501,3,same
-InputCutoff,R501,4,L_IN,Control,R501,4,same
-InputCutoff,R561,1,ISO_GATE,Control,R561,1,same
-InputCutoff,R561,2,ISO_SRC,Control,R561,2,same
-Interlock,C631,1,V3V3,Control,C631,1,same
-Interlock,C631,2,PGND,Control,C631,2,same
-Interlock,C632,1,V3V3,Control,C632,1,same
-Interlock,C632,2,PGND,Control,C632,2,same
-Interlock,C633,1,V3V3,Control,C633,1,same
-Interlock,C633,2,PGND,Control,C633,2,same
-Interlock,C634,1,V3V3,Control,C634,1,same
-Interlock,C634,2,PGND,Control,C634,2,same
-Interlock,R631,1,CLK_HELD,Control,R631,1,same
-Interlock,R631,2,PGND,Control,R631,2,same
-Interlock,R633,1,BR_CLEAR,Control,R633,1,same
-Interlock,R633,2,PGND,Control,R633,2,same
-Interlock,R634,1,FAST_PLUS,Control,R634,1,same
-Interlock,R634,2,V3V3,Control,R634,2,same
-Interlock,TP1301,1,PWM_REQ,Control,TP1351,1,reassigned
-Interlock,TP1302,1,BR_CLEAR,Control,TP1205,1,merged access
-Interlock,TP1303,1,POWER_OK,Control,TP1207,1,merged access
-Interlock,TP1304,1,HARD_OK,Control,TP1304,1,same
-Interlock,TP1305,1,CLK_OK,Control,TP1305,1,same
-Interlock,TP1306,1,V3V3,Control,TP1208,1,merged access
-Interlock,TP1307,1,PGND,Control,TP1206,1,merged access
-Interlock,TP1308,1,CLK_BAD,Control,TP1308,1,same
-Interlock,TP1309,1,FAST_TRIP,Control,TP1309,1,same
-Interlock,TP1310,1,BRANCH_TRIP,Control,TP1204,1,merged access
-Interlock,TP1311,1,INPUT_LOSS,Control,TP1311,1,same
-Interlock,TP1312,1,FAST_PLUS,Control,TP1312,1,same
-Interlock,TP1313,1,CLK_HELD,Control,TP1313,1,same
-Interlock,TP1314,1,CK_LOST,Control,TP1314,1,same
-Interlock,TP1315,1,CK_READY,Control,TP1315,1,same
-Interlock,TP1316,1,HELD_CLR_N,Control,TP1316,1,same
-Interlock,TP1317,1,PGND,Control,TP1317,1,same
-Interlock,U631,1,HELD_CLR_N,Control,U631,1,same
-Interlock,U631,10,V3V3,Control,U631,10,same
-Interlock,U631,11,PGND,Control,U631,11,same
-Interlock,U631,12,PGND,Control,U631,12,same
-Interlock,U631,13,V3V3,Control,U631,13,same
-Interlock,U631,14,V3V3,Control,U631,14,same
-Interlock,U631,2,CK_READY,Control,U631,2,same
-Interlock,U631,3,PWM_REQ,Control,U631,3,same
-Interlock,U631,4,V3V3,Control,U631,4,same
-Interlock,U631,5,CLK_HELD,Control,U631,5,same
-Interlock,U631,6,NC,Control,U631,6,same
-Interlock,U631,7,PGND,Control,U631,7,same
-Interlock,U631,8,NC,Control,U631,8,same
-Interlock,U631,9,NC,Control,U631,9,same
-Interlock,U632,1,CLOCK_CLEAR_N,Control,U632,1,same
-Interlock,U632,10,CLK_HELD,Control,U632,10,same
-Interlock,U632,11,NC,Control,U632,11,same
-Interlock,U632,12,PGND,Control,U632,12,same
-Interlock,U632,13,PGND,Control,U632,13,same
-Interlock,U632,14,V3V3,Control,U632,14,same
-Interlock,U632,2,POWER_OK,Control,U632,2,same
-Interlock,U632,3,HELD_CLR_N,Control,U632,3,same
-Interlock,U632,4,CLK_OK,Control,U632,4,same
-Interlock,U632,5,HARD_OK,Control,U632,5,same
-Interlock,U632,6,CK_READY,Control,U632,6,same
-Interlock,U632,7,PGND,Control,U632,7,same
-Interlock,U632,8,CK_LOST,Control,U632,8,same
-Interlock,U632,9,CLK_BAD,Control,U632,9,same
-Interlock,U633,1,NC,Control,U633,1,same
-Interlock,U633,2,BR_CLEAR,Control,U633,2,same
-Interlock,U633,3,PGND,Control,U633,3,same
-Interlock,U633,4,CLOCK_CLEAR_N,Control,U633,4,same
-Interlock,U633,5,V3V3,Control,U633,5,same
-Interlock,U634,1,FAST_TRIP,Control,U634,1,same
-Interlock,U634,10,INPUT_LOSS,Control,U634,10,same
-Interlock,U634,11,NC,Control,U634,11,same
-Interlock,U634,12,PGND,Control,U634,12,same
-Interlock,U634,13,PGND,Control,U634,13,same
-Interlock,U634,14,V3V3,Control,U634,14,same
-Interlock,U634,2,BRANCH_TRIP,Control,U634,2,same
-Interlock,U634,3,TRIP_BASE,Control,U634,3,same
-Interlock,U634,4,TRIP_BASE,Control,U634,4,same
-Interlock,U634,5,CK_LOST,Control,U634,5,same
-Interlock,U634,6,TRIP_PRE,Control,U634,6,same
-Interlock,U634,7,PGND,Control,U634,7,same
-Interlock,U634,8,FAST_PLUS,Control,U634,8,same
-Interlock,U634,9,TRIP_PRE,Control,U634,9,same
-Service,J1301,1,CANH,Tail,J1301,1,same
-Service,J1301,2,CANL,Tail,J1301,2,same
-Service,J1302,1,HEALTH_F_B,Tail,J1302,1,same
-Service,J1302,2,HEALTH_R,Tail,J1302,2,same
-Service,J1303,1,DOCK_F_B,Tail,J1303,1,same
-Service,J1303,2,DOCK_R,Tail,J1303,2,same
-Service,R1301,1,CANH,Tail,R1301,1,same
-Service,R1301,2,CANL,Tail,R1301,2,same
-Service,R1302,1,HEALTH_F_B,Tail,R1302,1,same
-Service,R1302,2,HEALTH_R,Tail,R1302,2,same
-Service,R1303,1,DOCK_F_B,Tail,R1303,1,same
-Service,R1303,2,DOCK_R,Tail,R1303,2,same
-Service,TP1301,1,CANH,Tail,TP1301,1,same
-Service,TP1301,2,CANL,Tail,TP1301,2,same
-guard,C530,1,BR_IN_P,Control,C530,1,same
-guard,C530,2,BR_IN_N,Control,C530,2,same
-guard,C531,1,V5,Control,C531,1,same
-guard,C531,2,PGND,Control,C531,2,same
-guard,C532,1,V5,Control,C532,1,same
-guard,C532,2,PGND,Control,C532,2,same
-guard,C533,1,BR_ESR,Control,C533,1,same
-guard,C533,2,PGND,Control,C533,2,same
-guard,C534,1,V5,Control,C534,1,same
-guard,C534,2,PGND,Control,C534,2,same
-guard,C535,1,V3V3,Control,C535,1,same
-guard,C535,2,PGND,Control,C535,2,same
-guard,C536,1,V3V3,Control,C536,1,same
-guard,C536,2,PGND,Control,C536,2,same
-guard,C537,1,BR_VI_LP,Control,C537,1,same
-guard,C537,2,PGND,Control,C537,2,same
-guard,C538,1,V3V3,Control,C538,1,same
-guard,C538,2,PGND,Control,C538,2,same
-guard,C539,1,BR_RMS,Control,C539,1,same
-guard,C539,2,PGND,Control,C539,2,same
-guard,C540,1,V5,Control,C540,1,same
-guard,C540,2,PGND,Control,C540,2,same
-guard,C541,1,V3V3,Control,C541,1,same
-guard,C541,2,PGND,Control,C541,2,same
-guard,C542,1,V3V3,Control,C542,1,same
-guard,C542,2,PGND,Control,C542,2,same
-guard,C543,1,V3V3,Control,C543,1,same
-guard,C543,2,PGND,Control,C543,2,same
-guard,C544,1,V3V3,Control,C544,1,same
-guard,C544,2,PGND,Control,C544,2,same
-guard,R530,1,OUT_KP,Control,R530,1,same
-guard,R530,2,BR_IN_P,Control,R530,2,same
-guard,R531,1,OUT_KN,Control,R531,1,same
-guard,R531,2,BR_IN_N,Control,R531,2,same
-guard,R532,1,BR_REF,Control,R532,1,same
-guard,R532,2,BR_ESR,Control,R532,2,same
-guard,R533,1,BR_REF,Control,R533,1,same
-guard,R533,2,BR_B_DIV,Control,R533,2,same
-guard,R534,1,BR_B_DIV,Control,R534,1,same
-guard,R534,2,PGND,Control,R534,2,same
-guard,R535,1,BR_REF,Control,R535,1,same
-guard,R535,2,BR_PK_REF,Control,R535,2,same
-guard,R536,1,BR_PK_REF,Control,R536,1,same
-guard,R536,2,PGND,Control,R536,2,same
-guard,R537,1,BR_REF,Control,R537,1,same
-guard,R537,2,BR_REV_REF,Control,R537,2,same
-guard,R538,1,BR_REV_REF,Control,R538,1,same
-guard,R538,2,PGND,Control,R538,2,same
-guard,R539,1,OUT_K,Control,R539,1,same
-guard,R539,2,BR_TAP_MID,Control,R539,2,same
-guard,R540,1,BR_TAP_MID,Control,R540,1,same
-guard,R540,2,BR_VI_LP,Control,R540,2,same
-guard,R541,1,BR_I,Control,R541,1,same
-guard,R541,2,BR_VI_LP,Control,R541,2,same
-guard,R542,1,BR_REF,Control,R542,1,same
-guard,R542,2,BR_PWR_REF,Control,R542,2,same
-guard,R543,1,BR_PWR_REF,Control,R543,1,same
-guard,R543,2,PGND,Control,R543,2,same
-guard,R544,1,BR_I,Control,R544,1,same
-guard,R544,2,BR_RMS_IN,Control,R544,2,same
-guard,R545,1,BR_RMS_IN,Control,R545,1,same
-guard,R545,2,BR_BIAS,Control,R545,2,same
-guard,R546,1,BR_REF,Control,R546,1,same
-guard,R546,2,BR_RMS_REF,Control,R546,2,same
-guard,R547,1,BR_RMS_REF,Control,R547,1,same
-guard,R547,2,PGND,Control,R547,2,same
-guard,R548,1,BR_PRE_N,Control,R548,1,same
-guard,R548,2,PGND,Control,R548,2,same
-guard,R549,1,BRANCH_TRIP,Control,R549,1,same
-guard,R549,2,V3V3,Control,R549,2,same
-guard,R550,1,BR_I,Control,R550,1,same
-guard,R550,2,BR_FAST_IN,Control,R550,2,same
-guard,TP1201,1,OUT_K,Control,TP1201,1,same
-guard,TP1202,1,OUT_KN,Control,TP1202,1,same
-guard,TP1203,1,OUT_KP,Control,TP1203,1,same
-guard,TP1204,1,BRANCH_TRIP,Control,TP1204,1,same
-guard,TP1205,1,BR_CLEAR,Control,TP1205,1,same
-guard,TP1206,1,PGND,Control,TP1206,1,same
-guard,TP1207,1,POWER_OK,Control,TP1207,1,same
-guard,TP1208,1,V3V3,Control,TP1208,1,same
-guard,TP1209,1,PGND,Control,TP1209,1,same
-guard,TP1210,1,V5,Control,TP1210,1,same
-guard,TP1211,1,BR_I,Control,TP1211,1,same
-guard,TP1212,1,BR_REF,Control,TP1212,1,same
-guard,TP1213,1,BR_BIAS,Control,TP1213,1,same
-guard,TP1214,1,PGND,Control,TP1214,1,same
-guard,TP1215,1,BR_RMS,Control,TP1215,1,same
-guard,TP1216,1,BR_POWER,Control,TP1216,1,same
-guard,TP1217,1,BR_HOT,Control,TP1217,1,same
-guard,TP1218,1,BR_PEAK,Control,TP1218,1,same
-guard,TP1219,1,BR_REVERSE,Control,TP1219,1,same
-guard,TP1220,1,BR_SET,Control,TP1220,1,same
-guard,TP1221,1,BR_PRE_N,Control,TP1221,1,same
-guard,TP1222,1,BR_LATCH,Control,TP1222,1,same
-guard,TP1223,1,PGND,Control,TP1223,1,same
-guard,U505,1,BR_IN_N,Control,U505,1,same
-guard,U505,2,PGND,Control,U505,2,same
-guard,U505,3,BR_BIAS,Control,U505,3,same
-guard,U505,4,PGND,Control,U505,4,same
-guard,U505,5,BR_I,Control,U505,5,same
-guard,U505,6,V5,Control,U505,6,same
-guard,U505,7,BR_BIAS,Control,U505,7,same
-guard,U505,8,BR_IN_P,Control,U505,8,same
-guard,U530,1,BR_PEAK,Control,U530,1,same
-guard,U530,2,PGND,Control,U530,2,same
-guard,U530,3,BR_FAST_IN,Control,U530,3,same
-guard,U530,4,BR_PK_REF,Control,U530,4,same
-guard,U530,5,V3V3,Control,U530,5,same
-guard,U531,1,BR_POWER,Control,U531,1,same
-guard,U531,2,PGND,Control,U531,2,same
-guard,U531,3,BR_VI_LP,Control,U531,3,same
-guard,U531,4,BR_PWR_REF,Control,U531,4,same
-guard,U531,5,V3V3,Control,U531,5,same
-guard,U532,1,V5,Control,U532,1,same
-guard,U532,2,V5,Control,U532,2,same
-guard,U532,3,NC,Control,U532,3,same
-guard,U532,4,PGND,Control,U532,4,same
-guard,U532,5,NC,Control,U532,5,same
-guard,U532,6,BR_REF,Control,U532,6,same
-guard,U532,7,NC,Control,U532,7,same
-guard,U532,8,NC,Control,U532,8,same
-guard,U533,1,BR_BIAS,Control,U533,1,same
-guard,U533,2,PGND,Control,U533,2,same
-guard,U533,3,BR_B_DIV,Control,U533,3,same
-guard,U533,4,BR_BIAS,Control,U533,4,same
-guard,U533,5,V5,Control,U533,5,same
-guard,U534,1,V3V3,Control,U534,1,same
-guard,U534,10,V3V3,Control,U534,10,same
-guard,U534,11,PGND,Control,U534,11,same
-guard,U534,12,PGND,Control,U534,12,same
-guard,U534,13,V3V3,Control,U534,13,same
-guard,U534,14,V3V3,Control,U534,14,same
-guard,U534,2,PGND,Control,U534,2,same
-guard,U534,3,BR_CLEAR,Control,U534,3,same
-guard,U534,4,BR_PRE_N,Control,U534,4,same
-guard,U534,5,BR_LATCH,Control,U534,5,same
-guard,U534,6,NC,Control,U534,6,same
-guard,U534,7,PGND,Control,U534,7,same
-guard,U534,8,NC,Control,U534,8,same
-guard,U534,9,NC,Control,U534,9,same
-guard,U535,1,PGND,Control,U535,1,same
-guard,U535,2,BR_RMS_IN,Control,U535,2,same
-guard,U535,3,BR_BIAS,Control,U535,3,same
-guard,U535,4,NC,Control,U535,4,same
-guard,U535,5,BR_RMS,Control,U535,5,same
-guard,U535,6,PGND,Control,U535,6,same
-guard,U535,7,V5,Control,U535,7,same
-guard,U535,8,PGND,Control,U535,8,same
-guard,U536,1,BR_HOT,Control,U536,1,same
-guard,U536,2,PGND,Control,U536,2,same
-guard,U536,3,BR_RMS,Control,U536,3,same
-guard,U536,4,BR_RMS_REF,Control,U536,4,same
-guard,U536,5,V3V3,Control,U536,5,same
-guard,U537,1,BR_PEAK,Control,U537,1,same
-guard,U537,10,BR_AVG,Control,U537,10,same
-guard,U537,11,BRANCH_TRIP,Control,U537,11,same
-guard,U537,12,BR_SET,Control,U537,12,same
-guard,U537,13,BR_LATCH,Control,U537,13,same
-guard,U537,14,V3V3,Control,U537,14,same
-guard,U537,2,BR_REVERSE,Control,U537,2,same
-guard,U537,3,BR_IMM,Control,U537,3,same
-guard,U537,4,BR_POWER,Control,U537,4,same
-guard,U537,5,BR_HOT,Control,U537,5,same
-guard,U537,6,BR_AVG,Control,U537,6,same
-guard,U537,7,PGND,Control,U537,7,same
-guard,U537,8,BR_SET,Control,U537,8,same
-guard,U537,9,BR_IMM,Control,U537,9,same
-guard,U538,1,BR_RAIL_BAD,Control,U538,1,same
-guard,U538,10,NC,Control,U538,10,same
-guard,U538,11,PGND,Control,U538,11,same
-guard,U538,12,PGND,Control,U538,12,same
-guard,U538,13,NC,Control,U538,13,same
-guard,U538,14,V3V3,Control,U538,14,same
-guard,U538,2,POWER_OK,Control,U538,2,same
-guard,U538,3,POWER_OK,Control,U538,3,same
-guard,U538,4,BR_PRE_N,Control,U538,4,same
-guard,U538,5,BR_RAIL_BAD,Control,U538,5,same
-guard,U538,6,BR_SET,Control,U538,6,same
-guard,U538,7,PGND,Control,U538,7,same
-guard,U538,8,PGND,Control,U538,8,same
-guard,U538,9,PGND,Control,U538,9,same
-guard,U539,1,BR_REVERSE,Control,U539,1,same
-guard,U539,2,PGND,Control,U539,2,same
-guard,U539,3,BR_REV_REF,Control,U539,3,same
-guard,U539,4,BR_FAST_IN,Control,U539,4,same
-guard,U539,5,V3V3,Control,U539,5,same
+Previous,Ref,Pin,Signal,PCB,NewRef,NewPin,Disposition,CurrentSignal
+BoostLeg,C504,1,HV_LOCAL,Power,C504,1,same,HV_LOCAL
+BoostLeg,C504,2,PGND,Power,C504,2,same,PGND
+BoostLeg,C505,1,HV_LOCAL,Power,C505,1,same,HV_LOCAL
+BoostLeg,C505,2,PGND,Power,C505,2,same,PGND
+BoostLeg,C506,1,HV_LOCAL,Power,C506,1,same,HV_LOCAL
+BoostLeg,C506,2,PGND,Power,C506,2,same,PGND
+BoostLeg,C507,1,HV_LOCAL,Power,C507,1,same,HV_LOCAL
+BoostLeg,C507,2,PGND,Power,C507,2,same,PGND
+BoostLeg,C508,1,HV_LOCAL,Power,C508,1,same,HV_LOCAL
+BoostLeg,C508,2,PGND,Power,C508,2,same,PGND
+BoostLeg,C509,1,HV_LOCAL,Power,C509,1,same,HV_LOCAL
+BoostLeg,C509,2,PGND,Power,C509,2,same,PGND
+BoostLeg,D502,1,SW1,Power,D502,1,same,SW1
+BoostLeg,D502,2,PGND,Power,D502,2,same,PGND
+BoostLeg,D503,1,LEG_H,Power,D503,1,same,LEG_H
+BoostLeg,D503,2,HV_LOCAL,Power,D503,2,same,HV_LOCAL
+BoostLeg,D503,3,LEG_H,Power,D503,3,same,LEG_H
+BoostLeg,D504,1,HV_LOCAL,Power,D504,1,same,HV_LOCAL
+BoostLeg,D504,2,OUT_AN,Power,D504,2,same,OUT_AN
+BoostLeg,D504,3,HV_LOCAL,Power,D504,3,same,HV_LOCAL
+BoostLeg,J551,1,SW1,Power,J551,1,same,SW1
+BoostLeg,J552,1,PGND,Power,J552,1,same,PGND
+BoostLeg,J553,1,OUT_AN,Power,J553,1,same,OUT_AN
+BoostLeg,J554,1,PGND,Power,J554,1,same,PGND
+BoostLeg,J555,1,HV_LOCAL,Power,,,direct copper,HV_LOCAL
+BoostLeg,J555,2,PGND,Power,,,direct copper,PGND
+BoostLeg,J556,1,LO1,Power,U501,20,direct gate drive,LO1
+BoostLeg,J556,2,PGND,Power,U501,18,direct gate drive,PGND
+BoostLeg,J557,1,HO1,Power,U501,22,direct gate drive,HO1
+BoostLeg,J557,2,SW1,Power,U501,24,direct gate drive,SW1
+BoostLeg,Q502,1,GL,Power,Q502,1,same,GL
+BoostLeg,Q502,2,SW1,Power,Q502,2,same,SW1
+BoostLeg,Q502,3,PGND,Power,Q502,3,same,PGND
+BoostLeg,Q503,1,GH,Power,Q503,1,same,GH
+BoostLeg,Q503,2,LEG_H,Power,Q503,2,same,LEG_H
+BoostLeg,Q503,3,SW1,Power,Q503,3,same,SW1
+BoostLeg,R512,1,LO1,Power,R512,1,same,LO1
+BoostLeg,R512,2,GL,Power,R512,2,same,GL
+BoostLeg,R513,1,HO1,Power,R513,1,same,HO1
+BoostLeg,R513,2,GH,Power,R513,2,same,GH
+BoostLeg,R514,1,GL,Power,R514,1,same,GL
+BoostLeg,R514,2,PGND,Power,R514,2,same,PGND
+BoostLeg,R515,1,GH,Power,R515,1,same,GH
+BoostLeg,R515,2,SW1,Power,R515,2,same,SW1
+BulkBank,C502,1,HV_LOCAL,Power,C502,1,single 820 uF polymer,HV_LOCAL
+BulkBank,C502,2,PGND,Power,C502,2,single 820 uF polymer,PGND
+BulkBank,C503,1,HV_LOCAL,Power,C502,1,single 820 uF polymer,HV_LOCAL
+BulkBank,C503,2,PGND,Power,C502,2,single 820 uF polymer,PGND
+BulkBank,J558,1,HV_LOCAL,Power,,,direct copper,HV_LOCAL
+BulkBank,J559,1,PGND,Power,,,direct copper,PGND
+ClockTail,J1806,1,CLK_A,Tail,J1806,1,same,CLK_A
+ClockTail,J1806,2,CLK_B,Tail,J1806,2,same,CLK_B
+ClockTail,R1803,1,CLK_A,Tail,R1803,1,same,CLK_A
+ClockTail,R1803,2,CLK_B,Tail,R1803,2,same,CLK_B
+ClockTap,C1801,1,V3V3,Control,C1801,1,same,V3V3
+ClockTap,C1801,2,PGND,Control,C1801,2,same,PGND
+ClockTap,C1802,1,CLK5_ISO,Control,C1802,1,same,CLK5_ISO
+ClockTap,C1802,2,CLK_R_ISO,Control,C1802,2,same,CLK_R_ISO
+ClockTap,C1803,1,CLK5_ISO,Control,C1803,1,same,CLK5_ISO
+ClockTap,C1803,2,CLK_R_ISO,Control,C1803,2,same,CLK_R_ISO
+ClockTap,J1801,1,CLK5_ISO,Control,J1801,1,same,CLK5_ISO
+ClockTap,J1801,2,CLK_A,Control,J1801,2,same,CLK_A
+ClockTap,J1801,3,CLK_B,Control,J1801,3,same,CLK_B
+ClockTap,J1801,4,CLK_R_ISO,Control,J1801,4,same,CLK_R_ISO
+ClockTap,J1802,1,CLK5_ISO,Control,J1802,1,same,CLK5_ISO
+ClockTap,J1802,2,CLK_A,Control,J1802,2,same,CLK_A
+ClockTap,J1802,3,CLK_B,Control,J1802,3,same,CLK_B
+ClockTap,J1802,4,CLK_R_ISO,Control,J1802,4,same,CLK_R_ISO
+ClockTap,J1805,1,V3V3,Control,TP1208,1,shared supply,V3V3
+ClockTap,J1805,2,CLK_RX,Control,TP1805,1,reassigned,CLK_RX
+ClockTap,J1805,3,PGND,Control,TP1206,1,shared supply,PGND
+ClockTap,U1801,1,V3V3,Control,U1801,1,same,V3V3
+ClockTap,U1801,10,NC,Control,U1801,10,same,NC
+ClockTap,U1801,11,NC,Control,U1801,11,same,NC
+ClockTap,U1801,12,CLK_A,Control,U1801,12,same,CLK_A
+ClockTap,U1801,13,CLK_B,Control,U1801,13,same,CLK_B
+ClockTap,U1801,14,NC,Control,U1801,14,same,NC
+ClockTap,U1801,15,CLK_R_ISO,Control,U1801,15,same,CLK_R_ISO
+ClockTap,U1801,16,CLK5_ISO,Control,U1801,16,same,CLK5_ISO
+ClockTap,U1801,2,PGND,Control,U1801,2,same,PGND
+ClockTap,U1801,3,CLK_RX,Control,U1801,3,same,CLK_RX
+ClockTap,U1801,4,PGND,Control,U1801,4,same,PGND
+ClockTap,U1801,5,PGND,Control,U1801,5,same,PGND
+ClockTap,U1801,6,PGND,Control,U1801,6,same,PGND
+ClockTap,U1801,7,NC,Control,U1801,7,same,NC
+ClockTap,U1801,8,PGND,Control,U1801,8,same,PGND
+ClockTap,U1801,9,CLK_R_ISO,Control,U1801,9,same,CLK_R_ISO
+InputCutoff,C551,1,BOOST_IN,Control,C551,1,same,BOOST_IN
+InputCutoff,C551,2,PGND,Control,C551,2,same,PGND
+InputCutoff,D501,1,LV_FAST,Control,D501,1,same,LV_FAST
+InputCutoff,D501,2,PGND,Control,D501,2,same,PGND
+InputCutoff,J560,1,BOOST_IN,Control,J560,1,same,BOOST_IN
+InputCutoff,J561,1,PGND,Control,J561,1,same,PGND
+InputCutoff,J562,1,L_IN,Control,J562,1,same,L_IN
+InputCutoff,J563,1,PGND,Control,J563,1,same,PGND
+InputCutoff,J564,1,ISO_GATE,Control,J564,1,same,ISO_GATE
+InputCutoff,J565,1,ISO_SRC,Control,J565,1,same,ISO_SRC
+InputCutoff,J566,1,CSB1,Control,J566,1,same,CSB1
+InputCutoff,J567,1,CSA1,Control,J567,1,same,CSA1
+InputCutoff,J568,1,LV_FAST,Control,J568,1,same,LV_FAST
+InputCutoff,Q561,1,ISO_GATE,Control,Q561,1,same,ISO_GATE
+InputCutoff,Q561,2,ISO_SRC,Control,Q561,2,same,ISO_SRC
+InputCutoff,Q561,3,ISO_SRC,Control,Q561,3,same,ISO_SRC
+InputCutoff,Q561,4,ISO_SRC,Control,Q561,4,same,ISO_SRC
+InputCutoff,Q561,5,BOOST_IN,Control,Q561,5,same,BOOST_IN
+InputCutoff,Q561,5,BOOST_IN,Control,Q561,5,same,BOOST_IN
+InputCutoff,Q561,5,BOOST_IN,Control,Q561,5,same,BOOST_IN
+InputCutoff,Q561,5,BOOST_IN,Control,Q561,5,same,BOOST_IN
+InputCutoff,Q561,5,BOOST_IN,Control,Q561,5,same,BOOST_IN
+InputCutoff,Q561,5,BOOST_IN,Control,Q561,5,same,BOOST_IN
+InputCutoff,Q561,5,BOOST_IN,Control,Q561,5,same,BOOST_IN
+InputCutoff,Q561,5,BOOST_IN,Control,Q561,5,same,BOOST_IN
+InputCutoff,Q561,5,BOOST_IN,Control,Q561,5,same,BOOST_IN
+InputCutoff,Q561,5,BOOST_IN,Control,Q561,5,same,BOOST_IN
+InputCutoff,Q561,5,BOOST_IN,Control,Q561,5,same,BOOST_IN
+InputCutoff,Q561,5,BOOST_IN,Control,Q561,5,same,BOOST_IN
+InputCutoff,Q561,5,BOOST_IN,Control,Q561,5,same,BOOST_IN
+InputCutoff,Q561,5,BOOST_IN,Control,Q561,5,same,BOOST_IN
+InputCutoff,Q561,5,BOOST_IN,Control,Q561,5,same,BOOST_IN
+InputCutoff,Q562,1,ISO_GATE,Control,Q562,1,same,ISO_GATE
+InputCutoff,Q562,2,ISO_SRC,Control,Q562,2,same,ISO_SRC
+InputCutoff,Q562,3,ISO_SRC,Control,Q562,3,same,ISO_SRC
+InputCutoff,Q562,4,ISO_SRC,Control,Q562,4,same,ISO_SRC
+InputCutoff,Q562,5,LV_FAST,Control,Q562,5,same,LV_FAST
+InputCutoff,Q562,5,LV_FAST,Control,Q562,5,same,LV_FAST
+InputCutoff,Q562,5,LV_FAST,Control,Q562,5,same,LV_FAST
+InputCutoff,Q562,5,LV_FAST,Control,Q562,5,same,LV_FAST
+InputCutoff,Q562,5,LV_FAST,Control,Q562,5,same,LV_FAST
+InputCutoff,Q562,5,LV_FAST,Control,Q562,5,same,LV_FAST
+InputCutoff,Q562,5,LV_FAST,Control,Q562,5,same,LV_FAST
+InputCutoff,Q562,5,LV_FAST,Control,Q562,5,same,LV_FAST
+InputCutoff,Q562,5,LV_FAST,Control,Q562,5,same,LV_FAST
+InputCutoff,Q562,5,LV_FAST,Control,Q562,5,same,LV_FAST
+InputCutoff,Q562,5,LV_FAST,Control,Q562,5,same,LV_FAST
+InputCutoff,Q562,5,LV_FAST,Control,Q562,5,same,LV_FAST
+InputCutoff,Q562,5,LV_FAST,Control,Q562,5,same,LV_FAST
+InputCutoff,Q562,5,LV_FAST,Control,Q562,5,same,LV_FAST
+InputCutoff,Q562,5,LV_FAST,Control,Q562,5,same,LV_FAST
+InputCutoff,R501,1,LV_FAST,Control,R501,1,same,LV_FAST
+InputCutoff,R501,2,CSB1,Control,R501,2,same,CSB1
+InputCutoff,R501,3,CSA1,Control,R501,3,same,CSA1
+InputCutoff,R501,4,L_IN,Control,R501,4,same,L_IN
+InputCutoff,R561,1,ISO_GATE,Control,R561,1,same,ISO_GATE
+InputCutoff,R561,2,ISO_SRC,Control,R561,2,same,ISO_SRC
+Interlock,C631,1,V3V3,Control,C631,1,same,V3V3
+Interlock,C631,2,PGND,Control,C631,2,same,PGND
+Interlock,C632,1,V3V3,Control,C632,1,same,V3V3
+Interlock,C632,2,PGND,Control,C632,2,same,PGND
+Interlock,C633,1,V3V3,Control,C633,1,same,V3V3
+Interlock,C633,2,PGND,Control,C633,2,same,PGND
+Interlock,C634,1,V3V3,Control,C634,1,same,V3V3
+Interlock,C634,2,PGND,Control,C634,2,same,PGND
+Interlock,R631,1,CLK_HELD,Control,R631,1,same,CLK_HELD
+Interlock,R631,2,PGND,Control,R631,2,same,PGND
+Interlock,R633,1,BR_CLEAR,Control,R633,1,same,BR_CLEAR
+Interlock,R633,2,PGND,Control,R633,2,same,PGND
+Interlock,R634,1,FAST_PLUS,Control,R634,1,same,FAST_PLUS
+Interlock,R634,2,V3V3,Control,R634,2,same,V3V3
+Interlock,TP1301,1,PWM_REQ,Control,TP1351,1,reassigned,PWM_REQ
+Interlock,TP1302,1,BR_CLEAR,Control,TP1205,1,merged access,BR_CLEAR
+Interlock,TP1303,1,POWER_OK,Control,TP1207,1,merged access,POWER_OK
+Interlock,TP1304,1,HARD_OK,Control,TP1304,1,same,HARD_OK
+Interlock,TP1305,1,CLK_OK,Control,TP1305,1,same,CLK_OK
+Interlock,TP1306,1,V3V3,Control,TP1208,1,merged access,V3V3
+Interlock,TP1307,1,PGND,Control,TP1206,1,merged access,PGND
+Interlock,TP1308,1,CLK_BAD,Control,TP1308,1,same,CLK_BAD
+Interlock,TP1309,1,FAST_TRIP,Control,TP1309,1,same,FAST_TRIP
+Interlock,TP1310,1,BRANCH_TRIP,Control,TP1204,1,merged access,BRANCH_TRIP
+Interlock,TP1311,1,INPUT_LOSS,Control,TP1311,1,same,INPUT_LOSS
+Interlock,TP1312,1,FAST_PLUS,Control,TP1312,1,same,FAST_PLUS
+Interlock,TP1313,1,CLK_HELD,Control,TP1313,1,same,CLK_HELD
+Interlock,TP1314,1,CK_LOST,Control,TP1314,1,same,CK_LOST
+Interlock,TP1315,1,CK_READY,Control,TP1315,1,same,CK_READY
+Interlock,TP1316,1,HELD_CLR_N,Control,TP1316,1,same,HELD_CLR_N
+Interlock,TP1317,1,PGND,Control,TP1317,1,same,PGND
+Interlock,U631,1,HELD_CLR_N,Control,U631,1,same,HELD_CLR_N
+Interlock,U631,10,V3V3,Control,U631,10,same,V3V3
+Interlock,U631,11,PGND,Control,U631,11,same,PGND
+Interlock,U631,12,PGND,Control,U631,12,same,PGND
+Interlock,U631,13,V3V3,Control,U631,13,same,V3V3
+Interlock,U631,14,V3V3,Control,U631,14,same,V3V3
+Interlock,U631,2,CK_READY,Control,U631,2,same,CK_READY
+Interlock,U631,3,PWM_REQ,Control,U631,3,same,PWM_REQ
+Interlock,U631,4,V3V3,Control,U631,4,same,V3V3
+Interlock,U631,5,CLK_HELD,Control,U631,5,same,CLK_HELD
+Interlock,U631,6,NC,Control,U631,6,same,NC
+Interlock,U631,7,PGND,Control,U631,7,same,PGND
+Interlock,U631,8,NC,Control,U631,8,same,NC
+Interlock,U631,9,NC,Control,U631,9,same,NC
+Interlock,U632,1,CLOCK_CLEAR_N,Control,U632,1,same,CLOCK_CLEAR_N
+Interlock,U632,10,CLK_HELD,Control,U632,10,same,CLK_HELD
+Interlock,U632,11,NC,Control,U632,11,same,NC
+Interlock,U632,12,PGND,Control,U632,12,same,PGND
+Interlock,U632,13,PGND,Control,U632,13,same,PGND
+Interlock,U632,14,V3V3,Control,U632,14,same,V3V3
+Interlock,U632,2,POWER_OK,Control,U632,2,same,POWER_OK
+Interlock,U632,3,HELD_CLR_N,Control,U632,3,same,HELD_CLR_N
+Interlock,U632,4,CLK_OK,Control,U632,4,same,CLK_OK
+Interlock,U632,5,HARD_OK,Control,U632,5,same,HARD_OK
+Interlock,U632,6,CK_READY,Control,U632,6,same,CK_READY
+Interlock,U632,7,PGND,Control,U632,7,same,PGND
+Interlock,U632,8,CK_LOST,Control,U632,8,same,CK_LOST
+Interlock,U632,9,CLK_BAD,Control,U632,9,same,CLK_BAD
+Interlock,U633,1,NC,Control,U633,1,same,NC
+Interlock,U633,2,BR_CLEAR,Control,U633,2,same,BR_CLEAR
+Interlock,U633,3,PGND,Control,U633,3,same,PGND
+Interlock,U633,4,CLOCK_CLEAR_N,Control,U633,4,same,CLOCK_CLEAR_N
+Interlock,U633,5,V3V3,Control,U633,5,same,V3V3
+Interlock,U634,1,FAST_TRIP,Control,U634,1,current protection revision,FAST_TRIP
+Interlock,U634,10,INPUT_LOSS,Control,U634,10,current protection revision,INPUT_LOSS
+Interlock,U634,11,NC,Control,U634,11,current protection revision,SUPPLY_TRIP
+Interlock,U634,12,PGND,Control,U634,12,current protection revision,PACK_OC
+Interlock,U634,13,PGND,Control,U634,13,current protection revision,PATH_OC
+Interlock,U634,14,V3V3,Control,U634,14,current protection revision,V3V3
+Interlock,U634,2,BRANCH_TRIP,Control,U634,2,current protection revision,BRANCH_TRIP
+Interlock,U634,3,TRIP_BASE,Control,U634,3,current protection revision,TRIP_BASE
+Interlock,U634,4,TRIP_BASE,Control,U634,4,current protection revision,TRIP_BASE
+Interlock,U634,5,CK_LOST,Control,U634,5,current protection revision,CK_LOST
+Interlock,U634,6,TRIP_PRE,Control,U634,6,current protection revision,TRIP_PRE
+Interlock,U634,7,PGND,Control,U634,7,current protection revision,PGND
+Interlock,U634,8,FAST_PLUS,Control,U634,8,current protection revision,FAST_PLUS
+Interlock,U634,9,TRIP_PRE,Control,U634,9,current protection revision,TRIP_PRE
+Service,J1301,1,CANH,Tail,J1301,1,same,CANH
+Service,J1301,2,CANL,Tail,J1301,2,same,CANL
+Service,J1302,1,HEALTH_F_B,Tail,J1302,1,same,HEALTH_F_B
+Service,J1302,2,HEALTH_R,Tail,J1302,2,same,HEALTH_R
+Service,J1303,1,DOCK_F_B,Tail,J1303,1,same,DOCK_F_B
+Service,J1303,2,DOCK_R,Tail,J1303,2,same,DOCK_R
+Service,R1301,1,CANH,Tail,R1301,1,same,CANH
+Service,R1301,2,CANL,Tail,R1301,2,same,CANL
+Service,R1302,1,HEALTH_F_B,Tail,R1302,1,same,HEALTH_F_B
+Service,R1302,2,HEALTH_R,Tail,R1302,2,same,HEALTH_R
+Service,R1303,1,DOCK_F_B,Tail,R1303,1,same,DOCK_F_B
+Service,R1303,2,DOCK_R,Tail,R1303,2,same,DOCK_R
+Service,TP1301,1,CANH,Tail,TP1301,1,same,CANH
+Service,TP1301,2,CANL,Tail,TP1301,2,same,CANL
+guard,C530,1,BR_IN_P,Control,C530,1,same,BR_IN_P
+guard,C530,2,BR_IN_N,Control,C530,2,same,BR_IN_N
+guard,C531,1,V5,Control,C531,1,same,V5
+guard,C531,2,PGND,Control,C531,2,same,PGND
+guard,C532,1,V5,Control,C532,1,same,V5
+guard,C532,2,PGND,Control,C532,2,same,PGND
+guard,C533,1,BR_ESR,Control,C533,1,same,BR_ESR
+guard,C533,2,PGND,Control,C533,2,same,PGND
+guard,C534,1,V5,Control,C534,1,same,V5
+guard,C534,2,PGND,Control,C534,2,same,PGND
+guard,C535,1,V3V3,Control,C535,1,same,V3V3
+guard,C535,2,PGND,Control,C535,2,same,PGND
+guard,C536,1,V3V3,Control,C536,1,same,V3V3
+guard,C536,2,PGND,Control,C536,2,same,PGND
+guard,C537,1,BR_VI_LP,Control,C537,1,current protection revision,PACK_SET
+guard,C537,2,PGND,Control,C537,2,current protection revision,PGND
+guard,C538,1,V3V3,Control,C538,1,same,V3V3
+guard,C538,2,PGND,Control,C538,2,same,PGND
+guard,C539,1,BR_RMS,Control,C539,1,same,BR_RMS
+guard,C539,2,PGND,Control,C539,2,same,PGND
+guard,C540,1,V5,Control,C540,1,same,V5
+guard,C540,2,PGND,Control,C540,2,same,PGND
+guard,C541,1,V3V3,Control,C541,1,same,V3V3
+guard,C541,2,PGND,Control,C541,2,same,PGND
+guard,C542,1,V3V3,Control,C542,1,same,V3V3
+guard,C542,2,PGND,Control,C542,2,same,PGND
+guard,C543,1,V3V3,Control,C543,1,same,V3V3
+guard,C543,2,PGND,Control,C543,2,same,PGND
+guard,C544,1,V3V3,Control,C544,1,same,V3V3
+guard,C544,2,PGND,Control,C544,2,same,PGND
+guard,R530,1,OUT_KP,Control,R530,1,same,OUT_KP
+guard,R530,2,BR_IN_P,Control,R530,2,same,BR_IN_P
+guard,R531,1,OUT_KN,Control,R531,1,same,OUT_KN
+guard,R531,2,BR_IN_N,Control,R531,2,same,BR_IN_N
+guard,R532,1,BR_REF,Control,R532,1,same,BR_REF
+guard,R532,2,BR_ESR,Control,R532,2,same,BR_ESR
+guard,R533,1,BR_REF,Control,R533,1,same,BR_REF
+guard,R533,2,BR_B_DIV,Control,R533,2,same,BR_B_DIV
+guard,R534,1,BR_B_DIV,Control,R534,1,same,BR_B_DIV
+guard,R534,2,PGND,Control,R534,2,same,PGND
+guard,R535,1,BR_REF,Control,R535,1,same,BR_REF
+guard,R535,2,BR_PK_REF,Control,R535,2,same,BR_PK_REF
+guard,R536,1,BR_PK_REF,Control,R536,1,same,BR_PK_REF
+guard,R536,2,PGND,Control,R536,2,same,PGND
+guard,R537,1,BR_REF,Control,R537,1,same,BR_REF
+guard,R537,2,BR_REV_REF,Control,R537,2,same,BR_REV_REF
+guard,R538,1,BR_REV_REF,Control,R538,1,same,BR_REV_REF
+guard,R538,2,PGND,Control,R538,2,same,PGND
+guard,R539,1,OUT_K,Control,,,power estimator removed,
+guard,R539,2,BR_TAP_MID,Control,,,power estimator removed,
+guard,R540,1,BR_TAP_MID,Control,,,power estimator removed,
+guard,R540,2,BR_VI_LP,Control,,,power estimator removed,
+guard,R541,1,BR_I,Control,R541,1,current protection revision,PACK_CHOP
+guard,R541,2,BR_VI_LP,Control,R541,2,current protection revision,PACK_SET
+guard,R542,1,BR_REF,Control,,,power estimator removed,
+guard,R542,2,BR_PWR_REF,Control,,,power estimator removed,
+guard,R543,1,BR_PWR_REF,Control,,,power estimator removed,
+guard,R543,2,PGND,Control,,,power estimator removed,
+guard,R544,1,BR_I,Control,R544,1,same,BR_I
+guard,R544,2,BR_RMS_IN,Control,R544,2,same,BR_RMS_IN
+guard,R545,1,BR_RMS_IN,Control,R545,1,same,BR_RMS_IN
+guard,R545,2,BR_BIAS,Control,R545,2,same,BR_BIAS
+guard,R546,1,BR_REF,Control,R546,1,same,BR_REF
+guard,R546,2,BR_RMS_REF,Control,R546,2,same,BR_RMS_REF
+guard,R547,1,BR_RMS_REF,Control,R547,1,same,BR_RMS_REF
+guard,R547,2,PGND,Control,R547,2,same,PGND
+guard,R548,1,BR_PRE_N,Control,R548,1,same,BR_PRE_N
+guard,R548,2,PGND,Control,R548,2,same,PGND
+guard,R549,1,BRANCH_TRIP,Control,R549,1,same,BRANCH_TRIP
+guard,R549,2,V3V3,Control,R549,2,same,V3V3
+guard,R550,1,BR_I,Control,R550,1,same,BR_I
+guard,R550,2,BR_FAST_IN,Control,R550,2,same,BR_FAST_IN
+guard,TP1201,1,OUT_K,Control,,,power estimator removed,
+guard,TP1202,1,OUT_KN,Control,TP1202,1,same,OUT_KN
+guard,TP1203,1,OUT_KP,Control,TP1203,1,same,OUT_KP
+guard,TP1204,1,BRANCH_TRIP,Control,TP1204,1,same,BRANCH_TRIP
+guard,TP1205,1,BR_CLEAR,Control,TP1205,1,same,BR_CLEAR
+guard,TP1206,1,PGND,Control,TP1206,1,same,PGND
+guard,TP1207,1,POWER_OK,Control,TP1207,1,same,POWER_OK
+guard,TP1208,1,V3V3,Control,TP1208,1,same,V3V3
+guard,TP1209,1,PGND,Control,TP1209,1,same,PGND
+guard,TP1210,1,V5,Control,TP1210,1,same,V5
+guard,TP1211,1,BR_I,Control,TP1211,1,same,BR_I
+guard,TP1212,1,BR_REF,Control,TP1212,1,same,BR_REF
+guard,TP1213,1,BR_BIAS,Control,TP1213,1,same,BR_BIAS
+guard,TP1214,1,PGND,Control,TP1214,1,same,PGND
+guard,TP1215,1,BR_RMS,Control,TP1215,1,same,BR_RMS
+guard,TP1216,1,BR_POWER,Control,TP1216,1,current protection revision,PACK_OC
+guard,TP1217,1,BR_HOT,Control,TP1217,1,same,BR_HOT
+guard,TP1218,1,BR_PEAK,Control,TP1218,1,same,BR_PEAK
+guard,TP1219,1,BR_REVERSE,Control,TP1219,1,same,BR_REVERSE
+guard,TP1220,1,BR_SET,Control,TP1220,1,same,BR_SET
+guard,TP1221,1,BR_PRE_N,Control,TP1221,1,same,BR_PRE_N
+guard,TP1222,1,BR_LATCH,Control,TP1222,1,same,BR_LATCH
+guard,TP1223,1,PGND,Control,TP1223,1,same,PGND
+guard,U505,1,BR_IN_N,Control,U505,1,same,BR_IN_N
+guard,U505,2,PGND,Control,U505,2,same,PGND
+guard,U505,3,BR_BIAS,Control,U505,3,same,BR_BIAS
+guard,U505,4,PGND,Control,U505,4,same,PGND
+guard,U505,5,BR_I,Control,U505,5,same,BR_I
+guard,U505,6,V5,Control,U505,6,same,V5
+guard,U505,7,BR_BIAS,Control,U505,7,same,BR_BIAS
+guard,U505,8,BR_IN_P,Control,U505,8,same,BR_IN_P
+guard,U530,1,BR_PEAK,Control,U530,1,same,BR_PEAK
+guard,U530,2,PGND,Control,U530,2,same,PGND
+guard,U530,3,BR_FAST_IN,Control,U530,3,same,BR_FAST_IN
+guard,U530,4,BR_PK_REF,Control,U530,4,same,BR_PK_REF
+guard,U530,5,V3V3,Control,U530,5,same,V3V3
+guard,U531,1,BR_POWER,Control,U531,1,current protection revision,PACK_OC
+guard,U531,2,PGND,Control,U531,2,current protection revision,PGND
+guard,U531,3,BR_VI_LP,Control,U531,3,current protection revision,POST_AVG
+guard,U531,4,BR_PWR_REF,Control,U531,4,current protection revision,PACK_SET
+guard,U531,5,V3V3,Control,U531,5,current protection revision,V3V3
+guard,U532,1,V5,Control,U532,1,same,V5
+guard,U532,2,V5,Control,U532,2,same,V5
+guard,U532,3,NC,Control,U532,3,same,NC
+guard,U532,4,PGND,Control,U532,4,same,PGND
+guard,U532,5,NC,Control,U532,5,same,NC
+guard,U532,6,BR_REF,Control,U532,6,same,BR_REF
+guard,U532,7,NC,Control,U532,7,same,NC
+guard,U532,8,NC,Control,U532,8,same,NC
+guard,U533,1,BR_BIAS,Control,U533,1,same,BR_BIAS
+guard,U533,2,PGND,Control,U533,2,same,PGND
+guard,U533,3,BR_B_DIV,Control,U533,3,same,BR_B_DIV
+guard,U533,4,BR_BIAS,Control,U533,4,same,BR_BIAS
+guard,U533,5,V5,Control,U533,5,same,V5
+guard,U534,1,V3V3,Control,U534,1,same,V3V3
+guard,U534,10,V3V3,Control,U534,10,same,V3V3
+guard,U534,11,PGND,Control,U534,11,same,PGND
+guard,U534,12,PGND,Control,U534,12,same,PGND
+guard,U534,13,V3V3,Control,U534,13,same,V3V3
+guard,U534,14,V3V3,Control,U534,14,same,V3V3
+guard,U534,2,PGND,Control,U534,2,same,PGND
+guard,U534,3,BR_CLEAR,Control,U534,3,same,BR_CLEAR
+guard,U534,4,BR_PRE_N,Control,U534,4,same,BR_PRE_N
+guard,U534,5,BR_LATCH,Control,U534,5,same,BR_LATCH
+guard,U534,6,NC,Control,U534,6,same,NC
+guard,U534,7,PGND,Control,U534,7,same,PGND
+guard,U534,8,NC,Control,U534,8,same,NC
+guard,U534,9,NC,Control,U534,9,same,NC
+guard,U535,1,PGND,Control,U535,1,same,PGND
+guard,U535,2,BR_RMS_IN,Control,U535,2,same,BR_RMS_IN
+guard,U535,3,BR_BIAS,Control,U535,3,same,BR_BIAS
+guard,U535,4,NC,Control,U535,4,same,NC
+guard,U535,5,BR_RMS,Control,U535,5,same,BR_RMS
+guard,U535,6,PGND,Control,U535,6,same,PGND
+guard,U535,7,V5,Control,U535,7,same,V5
+guard,U535,8,PGND,Control,U535,8,same,PGND
+guard,U536,1,BR_HOT,Control,U536,1,same,BR_HOT
+guard,U536,2,PGND,Control,U536,2,same,PGND
+guard,U536,3,BR_RMS,Control,U536,3,same,BR_RMS
+guard,U536,4,BR_RMS_REF,Control,U536,4,same,BR_RMS_REF
+guard,U536,5,V3V3,Control,U536,5,same,V3V3
+guard,U537,1,BR_PEAK,Control,U537,1,current protection revision,BR_PEAK
+guard,U537,10,BR_AVG,Control,U537,10,current protection revision,BR_AVG
+guard,U537,11,BRANCH_TRIP,Control,U537,11,current protection revision,BRANCH_TRIP
+guard,U537,12,BR_SET,Control,U537,12,current protection revision,BR_SET
+guard,U537,13,BR_LATCH,Control,U537,13,current protection revision,BR_LATCH
+guard,U537,14,V3V3,Control,U537,14,current protection revision,V3V3
+guard,U537,2,BR_REVERSE,Control,U537,2,current protection revision,BR_REVERSE
+guard,U537,3,BR_IMM,Control,U537,3,current protection revision,BR_IMM
+guard,U537,4,BR_POWER,Control,U537,4,current protection revision,SUPPLY_TRIP
+guard,U537,5,BR_HOT,Control,U537,5,current protection revision,BR_HOT
+guard,U537,6,BR_AVG,Control,U537,6,current protection revision,BR_AVG
+guard,U537,7,PGND,Control,U537,7,current protection revision,PGND
+guard,U537,8,BR_SET,Control,U537,8,current protection revision,BR_SET
+guard,U537,9,BR_IMM,Control,U537,9,current protection revision,BR_IMM
+guard,U538,1,BR_RAIL_BAD,Control,U538,1,current protection revision,BR_RAIL_BAD
+guard,U538,10,NC,Control,U538,10,current protection revision,PATH_OK
+guard,U538,11,PGND,Control,U538,11,current protection revision,PATH_OK
+guard,U538,12,PGND,Control,U538,12,current protection revision,PATH_OK
+guard,U538,13,NC,Control,U538,13,current protection revision,PATH_OC
+guard,U538,14,V3V3,Control,U538,14,current protection revision,V3V3
+guard,U538,2,POWER_OK,Control,U538,2,current protection revision,POWER_OK
+guard,U538,3,POWER_OK,Control,U538,3,current protection revision,POWER_OK
+guard,U538,4,BR_PRE_N,Control,U538,4,current protection revision,BR_PRE_N
+guard,U538,5,BR_RAIL_BAD,Control,U538,5,current protection revision,BR_RAIL_BAD
+guard,U538,6,BR_SET,Control,U538,6,current protection revision,BR_SET
+guard,U538,7,PGND,Control,U538,7,current protection revision,PGND
+guard,U538,8,PGND,Control,U538,8,current protection revision,POST_OC
+guard,U538,9,PGND,Control,U538,9,current protection revision,BOOST_OC
+guard,U539,1,BR_REVERSE,Control,U539,1,same,BR_REVERSE
+guard,U539,2,PGND,Control,U539,2,same,PGND
+guard,U539,3,BR_REV_REF,Control,U539,3,same,BR_REV_REF
+guard,U539,4,BR_FAST_IN,Control,U539,4,same,BR_FAST_IN
+guard,U539,5,V3V3,Control,U539,5,same,V3V3

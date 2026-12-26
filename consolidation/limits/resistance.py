@@ -1,4 +1,4 @@
-"""Recheck the actual revision C high-current path and unchanged Power board."""
+"""Recheck the actual revision C high-current path against the earlier Control on the same APL90 Power layout."""
 from pathlib import Path
 from input.copper import main
 import csv

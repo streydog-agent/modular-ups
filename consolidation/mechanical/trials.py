@@ -30,11 +30,9 @@ def tests(pieces,exits,bb,overlap):
     trial('Upper shared plane','70 x 138 at power height',Part.makeBox(70,138,1.6,V(8,25,88.9)),True)
     trial('Middle plane','70 x 138 at middle of housing',Part.makeBox(70,138,1.6,V(8,25,52)),True)
     trial('Vertical plane','138 x 84, long axis',Part.makeBox(1.6,138,84,V(42.2,25,11)),True)
-    # A bare lower sheet can clear. Check instead where the *horizontal* cans
-    # would be with the present rear mounting moved onto the floor card.
-    for y in (140,155):
-        trial('Lower shared plane','13 mm can above floor card at y='+str(y),
-              Part.makeCylinder(6.5,42,V(12.5,y,22.5),V(1,0,0)),True)
+    # Project the same horizontal polymer case above the proposed floor card.
+    trial('Lower shared plane','54.3 x 24.5 x 8.5 APL90 body at y=147.5',
+          Part.makeBox(54.3,24.5,8.5,V(11.2,135.25,18.25)),True)
     straps=[];control=[]
     for name,ref,pin,net,x,y,z,*_ in exits:
         if ref not in ('J551','J552','J553','J554','J560','J561','J562','J563'):continue

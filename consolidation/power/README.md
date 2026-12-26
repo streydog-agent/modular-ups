@@ -2,11 +2,11 @@
 
 [KiCad project](Power.kicad_pro) · [Schematic](Power.kicad_sch) · [PCB](Power.kicad_pcb) · [Power.FCStd](../mechanical/Power.FCStd) · [Native checks](checks.json) · [Controller calculations](../boost/README.md)
 
-**U501 is on the underside, between the two horizontal capacitors and the row of signal lands.** Open the KiCad board, use Find on U501 and select B.Cu. Its center is (43, 12) mm in the top projection. In the installed source this puts its exposed pad at (34, 119, 88.9) mm. The [offline viewer](../review/Explore.html) opens on the controller and identifies each pin.
+**U501 is on the underside, between the APL90 reservoir and the row of signal lands.** Open the KiCad board, use Find on U501 and select B.Cu. Its center is (43, 12) mm in the top projection. In the installed source this puts its exposed pad at (34, 119, 88.9) mm. The [offline viewer](../review/Explore.html) opens on the controller and identifies each pin.
 
 ![LM5170-Q1, shunt connections and bootstrap network](../review/Controller.png)
 
-The 68 × 56 × 1.6 mm board contains the LM5170-Q1, local bias filtering and programming networks, gate drives, switching leg and reservoir. It replaces [BoostLeg and BulkBank](../../boards/power/README.md). The input disconnect and R501 stay on [Control](../control/). The design retains **10 A total average input** including auxiliaries, with simultaneous 6 A RMS, 8 A repetitive crest and 240 W mean branch limits. Lower scheduling limits still apply.
+The 68 × 56 × 1.6 mm board contains the LM5170-Q1, local bias filtering and programming networks, gate drives, switching leg and reservoir. It replaces [BoostLeg and BulkBank](../../boards/power/README.md). The input disconnect and R501 stay on [Control C](../limits/). The local HV reservoir is one KEMET APL90A821LH080. The 240 W output goal is conditional on the installed power path, load and admitted battery. Verify actual input, output and aggregate limits before operation.
 
 **Engineering hold.** This is a routed local circuit for design review. Do not fabricate, purchase, connect or energize it. Control now supplies the local bias, command buffer, phase logic and independent peak detector. Upstream regulated rails, dispatch, verified isolation, discharge, assembly qualification and powered validation remain open.
 
@@ -26,9 +26,9 @@ The 68 × 56 × 1.6 mm board contains the LM5170-Q1, local bias filtering and pr
 
 ### Power path
 
-- C502 and C503 connect directly to HV_LOCAL and PGND. Removing J555, J558 and J559 eliminates the flying reservoir wires. C504–C509 bypass the leg. In2.Cu carries the can feed opposite the B.Cu return region. In1.Cu carries PGND. The proposed stack uses four 70 µm copper layers. The controller’s 0.50 mm pitch and 0.30 mm lands leave 0.20 mm between pads. Power now uses 0.20 mm minimum copper clearance and trace width across the project, down from 0.30 mm clearance and 0.25 mm width. The 0.30 mm hole clearance, 0.45 mm board edge clearance and 0.40 mm zone clearance are retained. No DRC exclusions are used. Review heavy-copper etching and voltage separation before choosing a manufacturing process.
+- C502 connects directly to HV_LOCAL and PGND. C503 is retired. Removing J555, J558 and J559 eliminates the flying reservoir wires. C504–C509 bypass the leg. In2.Cu carries the reservoir feed opposite the B.Cu return region. In1.Cu carries PGND. The proposed stack uses four 70 µm copper layers. The controller’s 0.50 mm pitch and 0.30 mm lands leave 0.20 mm between pads. Power now uses 0.20 mm minimum copper clearance and trace width across the project, down from 0.30 mm clearance and 0.25 mm width. The 0.30 mm hole clearance, 0.45 mm board edge clearance and 0.40 mm zone clearance are retained. No DRC exclusions are used. Review heavy-copper etching and voltage separation before choosing a manufacturing process.
 - The F.Cu switch feed from J551 leaves the back face available for the controller. F.Cu and In2.Cu reinforce SW1 and LEG_H along the device row. J551 reaches the switch end of external L501. J552 is its paired return. J553 feeds external R502 at OUT_AN and J554 is the output return. Reserve dedicated sense conductors at R502. D502 is an unqualified switch clamp.
-- The nominal 2.250 V command can exceed the 10 A battery limit with shunt and controller tolerances. The [offline command calculation](../boost/Command.csv) reduces the low-voltage target to 2.182931 V and falls further at high input voltage. The [Control limiter](../aux/) now supplies a bounded analog command and secondary FAST_TRIP detector using separate force-pad taps. The [phase logic](../phase/) gates operation. Verify execution, latched shutdown, physical interruption, clock loss, bootstrap limits and differential sense protection. The chip’s startup switch test remains disabled.
+- [Control C](../limits/) monitors total post and boost currents, retains FAST_TRIP, and uses separate branch RMS, crest and reverse protection. Keep the four threshold positions and JP602 open. The [phase logic](../phase/) gates operation. Verify command tracking, latched shutdown, physical interruption, clock loss, bootstrap limits and differential sense protection. The chip’s startup switch test remains disabled.
 
 ## Physical fit
 
@@ -36,46 +36,37 @@ Local coordinates use the upper-left corner viewed from F.Cu. The front maps to 
 
 The four [formed copper links](../mechanical/Links.csv) and their insulation replace straight wires that collided with the logic and relay volumes. Each 3.2 × 0.30 mm copper transition stops at Y = 100 mm. The [13 harness conductors](../mechanical/SignalPaths.csv) connect the two Kelvin taps and eleven other leads to Control. Qualify the modeled routes, joints, current capacity, insulation, restraint and tool access before using the assembly.
 
-The four horizontal tab-up TO-220 footprints align the device centers with the existing X = 17.5, 33.5, 49.5 and 65.5 mm roof lanes. Their pad rows lie at Y = 131.35 mm. The contact model reserves Z = 91.3–96 mm for the switch bodies and 91.4–96 mm for the diodes under separate insulating interfaces to the Z = 97 mm roof. This leaves only 0.8 mm between the PCB front and the nominal body. Confirm package-specific bends, exposed tab voltage, electrical isolation and contact pressure against supplier drawings. The standard footprint contains a tab hole. **No fastener may extend through the board into the cans.** An insulated clamp and independent mechanical support are required.
+The four horizontal tab-up TO-220 footprints align the device centers with the existing X = 17.5, 33.5, 49.5 and 65.5 mm roof lanes. Their pad rows lie at Y = 131.35 mm. The contact model reserves Z = 91.3–96 mm for the switch bodies and 91.4–96 mm for the diodes under separate insulating interfaces to the Z = 97 mm roof. This leaves only 0.8 mm between the PCB front and the nominal body. Confirm package-specific bends, exposed tab voltage, electrical isolation and contact pressure against supplier drawings. The standard footprint contains a tab hole. **No fastener may extend through the board into the polymer capacitor or its restraint.** An insulated clamp and independent mechanical support are required.
 
-The rear [custom capacitor footprint](PowerCard.pretty/CP_13x42_Formed_P5.kicad_mod) turns both 5 mm pitch radial leads into the board. Positive is the square pad. C502 and C503 sit at Y = 140 and 155 mm, with bodies along −X. The model reserves 13 mm diameter, 42 mm length, 5 mm vent space and 3.5 mm between sleeve end and drill axis. At Z = 82 mm center the sleeve top is only 0.4 mm below B.Cu. Require approved preforming and independent restraint, check venting, dielectric separation, sleeve tolerances and tab heat. KiCad's 3D view alone cannot establish these clearances. Refer to [FreeCAD](../mechanical/).
+### C502 on the rear of Power
+
+The [custom footprint](PowerCard.pretty/CP_APL90_LH_Formed_P10.kicad_mod) places the square **positive pad 1** at (4, 45.5) mm and round return pad 2 at (4, 35.5) mm as viewed from F.Cu. Both have 2.8 mm lands and 1.4 mm plated holes. The [KEMET APL90 datasheet](https://content.kemet.com/datasheets/KEM_A4121_APL90.pdf), pp. 2–3 and 8, provides the LH dimensions and electrical ratings. Order code **APL90A821LH080** specifies the straight Type A leads. This design assumes separate forming and trimming of both 1 mm wires.
+
+| Mechanical check | Model and outstanding evidence |
+| --- | --- |
+| Body | Maximum 54.3 × 24.5 × 8.5 mm with 56.9 mm maximum overall case length including the vent. The terminal end face is at X = 65.5 mm. The case extends along −X about Y = 147.5, Z = 82 mm. Verify clearance at the projecting vent and a safe relief path past the sidewall. |
+| Lead form | 7.5 mm offset to the drilled axes. The [bend study](../mechanical/APLLeads.csv) assumes a 1.5 mm centerline radius. At 10 ±1 mm unformed pitch each lead can be 0.50 mm off center, exceeding the nominal 0.20 mm radial gap. Require an approved lead form, a pitch fixture, hole and placement tolerances, and a solder process check. Avoid force at either terminal seal. |
+| Restraint | Two [insulated seats](../mechanical/Clamps.csv) at board coordinates u = 20 and 53 mm support an open-ended jacket. Verify clamp force, adhesive, vibration, dielectric barriers, assembly access and high-current connection temperatures. The component STEP shows the package. Refer to the [installed FreeCAD station](../mechanical/Source.FCStd) for its restraints. |
 
 ## Electrical screening
 
-Each 470 µF can sees the full DC link voltage. The pair stores 1.30 J at nominal 940 µF and 52.5 V. Discharge, contact proof and monitoring remain external. Check isolated energy and recovery against the [bank review](../../engineering/DC.md).
+![C502 connection, lead locations, filled copper and clamp positions](Feeder.png)
 
-### Center-fed capacitor pair
+KEMET specifies 820 µF ±20%, 80 V and 7.5 mΩ maximum ESR at 20 °C and 100 kHz. With natural convection the **100 kHz ripple ratings** are 19.4 A at 85 °C, 15.9 A at 105 °C and 11.2 A at 125 °C. These ratings apply to capacitor current. Qualify cooling inside the module, repetitive peak voltage including overshoot, actual harmonics and useful lifetime. The datasheet lists 2,000 hours at 125 °C under rated voltage and ripple for operational lifetime. Its separate endurance test applies no ripple. Clarify the qualification conditions with KEMET.
 
-![Saved In2 and B copper and modeled branch current versus frequency](Balance.png)
+At 52.5 V, C502 stores 1.130 J nominal and 1.356 J at the upper tolerance, excluding bypasses. Its lower initial corner is 656 µF. Recheck load rejection, overvoltage timing, precharge, bleed, stored energy and both steady and transient behavior with the [reservoir analysis](../limits/reservoir/). D503 separates the reservoir from the switch leg. D504 feeds the branch. Discharge and external interruption remain separate requirements.
 
-The earlier copper fed C502 first and added 15 mm each way to C503. The [revised layout](reservoir.py) uses a broadside pair on In2.Cu and B.Cu, with a 4.7 mm trunk, a 2.8 mm transverse feed centered at Y = 40.5 mm, and two mirrored arms around the D504 tab hole. Eight return stitches meet In1 upstream. The In1 plane stops above the cans, so neither PGND barrel can bypass the intended branch geometry. The two faces have opposite-polarity pad clearances. All 83 component transforms and 591 routed track segments are unchanged. Only zone boundaries and stitching changed. The shield clears both locating holes by explicit corner setbacks.
+The [copper geometry](reservoir.py) routes HV_LOCAL on In2.Cu with PGND on the adjacent B.Cu layer. The feed from y = 28 mm is 8.2 mm wide before opposite-polarity pad clearance. Eight return vias meet the In1.Cu ground plane upstream. The end of that plane avoids a parallel shunt at C502.2. Both contours pass to the left of the D504 tab hole as seen from F.Cu.
 
-[Mesh.csv](Mesh.csv) uses the **saved KiCad filled polygons**. The [solver](balance.py) samples each face on 0.25, 0.125 and 0.10 mm grids and solves a square-resistor network. It holds the incoming trunk at Y = 28 mm equipotential, merges each pad into one terminal, and injects unit current into each can in turn. Subtracting the mutual term from each driving-point resistance separates the two branch impedances from the common path. The hot sheet uses 70 µm copper and 1.724 × 10⁻⁸ Ω·m at 20 °C with a 0.00393/K coefficient to 100 °C.
+[Mesh.csv](Mesh.csv) uses the **saved KiCad filled polygons**. The [solver](feeder.py) rasterizes each layer on 0.25, 0.125 and 0.10 mm grids and solves the square-resistor network from an equipotential cut at y = 28 mm to each land. It uses 70 µm copper with resistivity 1.724 × 10⁻⁸ Ω·m at 20 °C and a 0.00393/K coefficient to 100 °C.
 
-At 0.10 mm mesh spacing the model predicts **2.268 and 2.299 mΩ** for the C502 and C503 supply-plus-return branches. The common portion below the cut adds 2.275 mΩ. For 5 A RMS into the pair split evenly, this region alone dissipates about 85 mW. Add upstream common copper, vias, leads and local current crowding before thermal qualification. The narrowest branch section is 2 mm. Field spreading, high-frequency resistance, via inductance and actual stackup need verification.
-
-The inductance proxy uses μ₀ × 0.27 mm times the average of the two face square counts. This yields 1.189/1.205 nH for the two branches. The approximation assumes opposing currents on parallel layers, ignores fringing and lead mutual coupling, and becomes less representative where the pads separate.
-
-| Ripple sensitivity | Largest modeled can fraction |
-| --- | ---: |
-| Matched 470 µF, 10 nH, three ESR values and four spot frequencies | 50.036% |
-| Opposite ±10% ESR, same spot frequencies | 54.89% |
-| Broader matched sweep | 50.074% |
-| Screened pairs including residual arm imbalance | 51.20% |
-| Opposite ±10% ESR including residuals | 54.95% |
-| Unsorted ±10% ESR with ±20% C and ESL illustration | 60.00% |
-
-[sharing.csv](sharing.csv) covers 20, 33 and 95 mΩ can ESR at 120 Hz, 90 kHz, 100 kHz and 1 MHz on each of the three numerical grids. All 36 matched results stay below 52%. At 33 mΩ and 100 kHz on the finest grid, C502 carries 50.022% by magnitude. The ratios use |Zother / (Z502 + Z503)|. Because the branch phases may differ, their magnitudes need not add to 100%.
-
-[Pairing.csv](Pairing.csv) spans 1,029 frequency samples from 120 Hz to 1 MHz, three grids, three mean ESRs, three mean capacitances from 376 to 564 µF and three mean lead ESLs from 8 to 12 nH. The copper inductance multiplier varies from 0.5 to 2. The screened cases add opposite ±0.10 mΩ and ±0.10 nH residuals per arm. This is a sensitivity range, independent of the actual distribution of purchased parts.
-
-**Screen pairs using m = |X₁ − X₂| / (X₁ + X₂).** Target m ≤ 2% for ESR and ≤ 1% each for capacitance and ESL, corresponding to largest-to-smallest ratios of 1.0408 and 1.0202. For the screened C, ESL and copper cases, solving |Zother| ≤ 0.52 × |Z502 + Z503| for opposing ESR variation yields a limiting m of 3.837%. Equal and opposite ESR shifts preserve the denominator. The stricter 2% target retains modeling margin. Verify actual ESR versus frequency, temperature, DC bias and age. Measure both can currents simultaneously under load, clock disturbance and removal. The pair model excludes interaction with the ceramic bank, source wiring and inverter. Revisit upstream loop inductance and link overshoot because of the longer common feed. The 52% split and can ripple rating remain unqualified.
+The finest grid estimates **1.070 mΩ** for the two feeder segments together. At an illustrative 5 A RMS that portion dissipates about 27 mW. The estimate excludes solder, plating, upstream copper, terminal seals, bends, barrel resistance and switching effects. The 0.561 nH parallel-plate proxy uses µ₀ × 0.27 mm times the average number of squares. This omits the unequal path lengths at the 10 mm pitch, via fields, fringing and the leads. Measure the installed impedance including the bypass network before assigning trip thresholds or ripple credit.
 
 ## Native models and verification
 
-[Shapes](Shapes/) contains 15 local STEP models for 64 components. The board references these files directly. The [STEP comparison](../mechanical/KiCad3D.csv) matches all 130 component solids to [Power.FCStd](../mechanical/Power.FCStd) by position, area and volume relative to each mounting face. Wire pads and locating holes have no fitted component. Envelopes simplify package details. Use FreeCAD for the installation, insulation and harness geometry.
+[Shapes](Shapes/) contains 15 local STEP models for 63 components. The board references these files directly. The [STEP comparison](../mechanical/KiCad3D.csv) matches the component solids to [Power.FCStd](../mechanical/Power.FCStd) by position, area and volume relative to each mounting face. Wire pads and locating holes have no fitted component. Envelopes simplify package details. Use FreeCAD for the installation, insulation and harness geometry.
 
-KiCad 9.0.2 checks cover 83 footprints, 197 numbered contacts, 591 track segments, 116 vias and 15 filled zones. The [capture audit](CapturePins.csv) compares functional pin names and terminal assignments against the circuit definition and earlier studies. The PCB check independently compares the saved board with an exported schematic netlist. It also checks can polarity, TO-220 lead rows and drills, terminal paste exclusions and the local model references.
+KiCad 9.0.2 checks cover 82 footprints, 195 numbered contacts, 591 track segments, 116 vias and 15 filled zones. The [capture audit](CapturePins.csv) compares functional pin names and terminal assignments against the circuit definition and earlier studies. The PCB check independently compares the saved board with an exported schematic netlist. It also checks can polarity, TO-220 lead rows and drills, terminal paste exclusions and the local model references.
 
 Follow the [repository checks](../README.md#reproduction). In a disposable copy, regenerate the inputs from the repository root with the following commands. Use KiCad 9 with its stock libraries and Python bindings, NumPy, SciPy, Matplotlib for the figure and a C++17 compiler. Keep the adjacent boost and control libraries and the Shapes folder together.
 
@@ -86,7 +77,7 @@ python3 -B consolidation/boost/footprint.py
 /usr/bin/python3 -B consolidation/power/build.py
 /usr/bin/python3 -B consolidation/power/audit_capture.py
 /usr/bin/python3 -B consolidation/power/check.py
-/usr/bin/python3 -B consolidation/power/draw_balance.py
+/usr/bin/python3 -B consolidation/power/draw_feeder.py
 python3 -B consolidation/verify.py
 ```
 

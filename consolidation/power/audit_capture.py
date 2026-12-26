@@ -39,13 +39,13 @@ def audit_map():
               if r['Sheet'] in ('M05','M06','M11','M18')}
     audit={}
     refs=['U501','D502','D503','D504','D511','Q502','Q503','C601','R607','R610','R1802']
-    refs+=[f'C{k}' for k in range(502,518)]
+    refs+=[f'C{k}' for k in range(502,518) if k!=503]
     refs+=[f'R{k}' for k in range(510,529) if k!=523]
     for ref in refs:
         order=ORDER.get(ref,range(1,50) if ref=='U501' else (1,2))
         for pin,old in enumerate(order,1):
             r=base[ref,old];net=r['Net']
-            action='match'
+            action='single polymer reservoir' if ref=='C502' else 'match'
             if ref in ORDER:
                 action='physical pin order'
             if ref=='U501' and pin in CH2:
@@ -69,7 +69,7 @@ def expected():
 def run():
     audit=audit_map()
     target={key:data[0] for key,data in audit.items()}
-    assert len(target)==197
+    assert len(target)==195
     with TemporaryDirectory() as tmp:
         d=Path(tmp)
         def check(*args):
@@ -105,6 +105,10 @@ def run():
     parts={n.get('ref'):n for n in tree.findall('components/comp')}
     assert set(parts)=={k[0] for k in target}|{'H551','H552'}
     assert {r for r in parts if {'AGND','PGND'}<={n for (ref,p),n in actual.items() if r==ref}}=={'U501','R529'}
+    assert 'C503' not in parts
+    assert parts['C502'].findtext('value')=='APL90A821LH080'
+    assert parts['C502'].findtext('footprint')=='PowerCard:CP_APL90_LH_Formed_P10'
+    assert (actual['C502','1'],actual['C502','2'])==('HV_LOCAL','PGND')
     assert parts['R529'].findtext('value')=='0R'
     for ref in ('Q502','Q503','D503','D504'):
         assert parts[ref].findtext('footprint')=='PowerCard:TO-220-3_Horizontal_TabUp_D140',ref

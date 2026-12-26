@@ -25,4 +25,4 @@ def install(board):
         fp.Models().clear()
         fp.Models().push_back(model)
         count+=1
-    assert count==64,count
+    assert count==63,count

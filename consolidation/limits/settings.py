@@ -1,7 +1,8 @@
 """Calculate *conditional* hardware pickups and physical intercepts, never a power authorization."""
 from pathlib import Path
 from math import isfinite, sqrt
-import csv, json
+import csv
+from reservoir.parts import MPN, ripple_probe
 D=Path(__file__).resolve().parent
 E96=[100,102,105,107,110,113,115,118,121,124,127,130,133,137,140,143,
      147,150,154,158,162,165,169,174,178,182,187,191,196,200,205,210,
@@ -49,16 +50,7 @@ def select(part,allowable_A,extra_A):
         return r,early,late
     return None
 
-def capacitor(split,f_khz):
-    # Max triangular ripple and worst duty, allowing all switching ripple to flow in the cans.
-    pp=52.5e3/(4*54.4*f_khz)
-    pair=2.86*(.94 if f_khz<100 else 1)/split
-    # q in (0,1): ripple^2 = q(1-q) I^2 + q pp^2/12.
-    # Bound pp at all q by its half-duty maximum, then maximize this quadratic in q.
-    return pair+sqrt(pair*pair-pp**2/12)
-
 def generate():
-    split=json.loads((D.parent/'power/checks.json').read_text())['sharing_screen']['pairing']
     fit=[]
     def trial(part,basis,limit,extra):
         result=select(part,limit,extra)
@@ -71,10 +63,13 @@ def generate():
     # Illustrate sensitivity. These are neither selected operating settings nor hot ratings.
     trial('R8405','U401 nominal coordination only',12*50/(43000*.001),0)
     trial('R8405','same plus illustrative ramp',12*50/(43000*.001),.020/.09775+50*.001312)
-    for group in ('unsorted','screened'):
-        for f in (90,100):
-            trial('R8408',f'{group} cans {f} kHz',capacitor(split[group],f),0)
-    trial('R8408','screened 90 kHz plus illustrative ramp',capacitor(split['screened'],90),.020/.0985+50*.001312)
+    # Component stress examples only. The hot winding and minimum transient
+    # interrupt budget, once measured, must be evaluated simultaneously.
+    for f in (90,100):
+        pp=52.5e3/(4*54.4*f)
+        target=sqrt(12**2-pp**2/12)
+        trial('R8408',f'L501 12 Arms target at {f} kHz',target,0)
+        trial('R8408',f'L501 target plus illustrative ramp {f} kHz',target,.020/.0985+50*.001312)
     # Current scale tests only. Fuse label is no proof of hot use. No pulse rating inferred.
     trial('R546','branch fuse catalog current only',10.,0)
     trial('R535','full 2.5 V comparator reference only',crossing('R535',0,1),0)
@@ -91,19 +86,24 @@ def generate():
     high=(2.5*1.004+.003+.000002*3920*1.0035)*(1+.18*1.0035/.9965)
     high=high/(1+99.65/10150)+.005
     print(f'U501 nominal {nominal:.5f} V, {4*nominal:.4f} A, high probe incl 0.1 A tracking {high*.0203/.004935+.1:.3f} A')
-    # Input-only necessary conditions for 240 W. These omit thermal and coordination constraints.
+    # Test how much current is required at the goal. The bank pulse RMS
+    # excludes circulating current. See reservoir/model.py for actual sharing estimates.
     table=[]
-    for group in ('screened','unsorted'):
+    for temp in (105,125):
         for f in (90,100):
-            pair=capacitor(split[group],f)
             for v in (10.4,12,18,22,24,24.4,26,28,31.5):
                 for eta in (.8,.88,.94):
                     need=240/(v*eta)
-                    table.append(dict(pair=group,kHz=f,loaded_V=v,assumed_efficiency=eta,
-                        goal_boost_A=need,goal_branch_A_at_46V=240/46,
-                        all_duty_capacitor_screen_A=pair,can_only_W=v*pair*eta,
-                        can_only_branch_A_at_46V=v*pair*eta/46,
-                        inside_all_duty_screen=need<=pair))
+                    q=eta*v/48
+                    pp=q*(1-q)*52.5e3/(54.4*f)
+                    peak=need+pp/2
+                    pulse=sqrt(q*(1-q)*need**2+q*pp**2/12)
+                    clip=.0385*24.375e-6*68100*.999/.005065
+                    table.append(dict(C502=MPN,kHz=f,temp_probe_C=temp,loaded_V=v,assumed_efficiency=eta,
+                        goal_boost_A=need,goal_branch_A_at_46V=240/46,goal_branch_A_at_48V=240/48,
+                        command_nominal_headroom_A=4*nominal-need,goal_winding_crest_A=peak,
+                        goal_winding_RMS_A=sqrt(need*need+pp**2/12),U501_early_headroom_A=clip-peak,
+                        total_local_pulse_RMS_A=pulse,C502_single_tone_probe_A=ripple_probe(f,temp)))
     save('Goal',table)
     print('PASS 8,000 divider fits, missing-data tests and',len(table),'goal probes')
 if __name__=='__main__':generate()

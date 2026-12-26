@@ -224,17 +224,23 @@ def local_parts():
         {pads})
 '''
         (directory/(name+'.kicad_mod')).write_text(re.sub(r'(?m)[ \t]+$', '', body))
-    footprint('CP_13x42_Formed_P5','Radial 470uF review can laid down with preformed leads and 3.5mm axial space',
-              (-1.6,-9.25,45.75,4.25),'''
-              (fp_rect (start 3.5 -9)(end 45.5 4)(stroke (width .1)(type default))(fill none)(layer "F.Fab"))
-              (fp_line (start 0 -5)(end 3.5 -5)(stroke (width .4)(type default))(layer "F.Fab"))
-              (fp_line (start 0 0)(end 3.5 0)(stroke (width .4)(type default))(layer "F.Fab"))
-              (fp_line (start 3.35 -9.1)(end 3.35 4.1)(stroke (width .15)(type default))(layer "F.SilkS"))
-              (fp_line (start 45.65 -9.1)(end 45.65 4.1)(stroke (width .15)(type default))(layer "F.SilkS"))
-              (fp_line (start 2.25 -.5)(end 2.25 .5)(stroke (width .15)(type default))(layer "F.SilkS"))
-              (fp_line (start 1.75 0)(end 2.75 0)(stroke (width .15)(type default))(layer "F.SilkS"))''','''
-              (pad "1" thru_hole rect (at 0 0)(size 2.5 2.5)(drill 1.2)(layers "*.Cu" "*.Mask"))
-              (pad "2" thru_hole circle (at 0 -5)(size 2.5 2.5)(drill 1.2)(layers "*.Cu" "*.Mask"))
+    # Local x grows from the lead bend towards the vent. KiCad flips the
+    # y coordinates when mounted on B.Cu. Use the largest datasheet body
+    # dimensions and reserve L2 at the projecting vent.
+    footprint('CP_APL90_LH_Formed_P10','KEMET APL90A821LH080, Type A 1 mm wires preformed for horizontal mounting, 7.5 mm offset, verify tooling',
+              (-1.9,-7.5,64.65,17.5),'''
+              (fp_rect (start 7.5 -7.25)(end 61.8 17.25)(stroke (width .1)(type default))(fill none)(layer "F.Fab"))
+              (fp_rect (start 61.8 0)(end 64.4 10)(stroke (width .1)(type default))(fill none)(layer "F.Fab"))
+              (fp_line (start 0 10)(end 7.5 10)(stroke (width .55)(type default))(layer "F.Fab"))
+              (fp_line (start 0 0)(end 7.5 0)(stroke (width .55)(type default))(layer "F.Fab"))
+              (fp_line (start 7.35 -7.35)(end 7.35 2.5)(stroke (width .15)(type default))(layer "F.SilkS"))
+              (fp_line (start 7.35 7)(end 7.35 17.35)(stroke (width .15)(type default))(layer "F.SilkS"))
+              (fp_line (start 61.95 -7.35)(end 61.95 17.35)(stroke (width .15)(type default))(layer "F.SilkS"))
+              (fp_line (start 2.75 -.7)(end 2.75 .7)(stroke (width .2)(type default))(layer "F.SilkS"))
+              (fp_line (start 2.05 0)(end 3.45 0)(stroke (width .2)(type default))(layer "F.SilkS"))
+              (fp_line (start 2.05 10)(end 3.45 10)(stroke (width .2)(type default))(layer "F.SilkS"))''','''
+              (pad "1" thru_hole rect (at 0 0)(size 2.8 2.8)(drill 1.4)(layers "*.Cu" "*.Mask"))
+              (pad "2" thru_hole circle (at 0 10)(size 2.8 2.8)(drill 1.4)(layers "*.Cu" "*.Mask"))
               ''','through_hole')
     for name,X,w,h in [('Power_5x8',[0],5,8)]:
         pads='\n'.join(f'(pad "{i}" smd roundrect (at {x} 0)(size {w} {h})(layers "F.Cu" "F.Mask")(roundrect_rratio .10))' for i,x in enumerate(X,1))
@@ -249,9 +255,8 @@ def power():
         fet=ref.startswith('Q')
         component(ref,'CSD19536KCS' if fet else 'STPS30100ST',
                   'Transistor_FET:Q_NMOS_GDS' if fet else 'Device:D_Schottky_AKA',to220,n,x-2.54,24.35,0,(x,45.6))
-    for i,y in enumerate((30.5,45.5)):
-        component('C'+str(502+i),'UHW2A471MHD','Device:C_Polarized',
-                  'PowerCard:CP_13x42_Formed_P5',['HV_LOCAL','PGND'],19,y,0,(15,y+2.5),True)
+    component('C502','APL90A821LH080','Device:C_Polarized',
+              'PowerCard:CP_APL90_LH_Formed_P10',['HV_LOCAL','PGND'],4,45.5,0,(4,40.5),True)
     component('D502','100 V clamp / HOLD','Device:D_Schottky','Diode_SMD:D_SMB',['SW1','PGND'],51,16.2,0,(51,12.85))
     for i in range(6):
         x=18.1+3.26*i
@@ -285,7 +290,7 @@ def power():
     area('HV_LOCAL',F,7.9,18.6,36,22.5)
     area('LEG_H',I,23,22.8,44.75,28.6)
     area('SW1',I,45.25,22.8,60.65,28.6)
-    # Matched In2/B copper arms. Avoid an In1 shunt path beneath either can.
+    # Overlap the In2/B current paths to C502. Keep the return off In1 near the capacitor.
     plane('HV_LOCAL',I,reservoir.supply())
     for x in (21,22.5,24,25.5,27,28.5,30,31.5):
         via('HV_LOCAL',x,21.75)
@@ -305,12 +310,10 @@ def power():
     for x,y in [(53.15,14.3),(53.15,18.1)]:
         via('PGND',x,y)
         trace('PGND',F,1.15,(x,16.2),(x,y))
-    silk('U501    /    M11',5.5,40,1,True,90)
-    silk('POWER',8.1,32,.95,True,90)
-
-    silk('C502+',19.5,28.05,.8)
-    silk('C503+',19.5,43.1,.8)
-    silk('10 A AVG INPUT LIMIT     /     HOLD',40,51.5,1.1)
+    silk('U501    /    M11',34.5,34,1,True)
+    silk('POWER    /    820 uF    80 V',34.5,46,.95,True)
+    silk('C502+',3.65,48.6,.8)
+    silk('POWER   /   APL90    /    REVIEW HOLD',39,51.5,1.1)
     drive()
     models.install(board)
     finish()

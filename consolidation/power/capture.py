@@ -11,6 +11,7 @@ project='Power'
 def ident(tag):
     return str(uuid5(NAMESPACE_DNS,'modular-ups/consolidation/power/'+project+'/'+str(tag)))
 root=ident('root')
+APL='https://content.kemet.com/datasheets/KEM_A4121_APL90.pdf'
 TI='https://www.ti.com/lit/ds/symlink/lm5170-q1.pdf'
 # Read independently from SNVSAQ6D table 6-1 and fig. 6-1, top view.
 # Pin 10 is UVLO in the drawing and the functional description.
@@ -86,7 +87,7 @@ def place(ref,x,y,angle=0,dx=3,dy=-1,align='left'):
     value,lib_id,fp_id,pins,uid=parts.pop(ref)
     bom="(in_bom no)" if ref[0] in 'JH#' or ref.startswith('TP') else "(in_bom yes)"
     s=f'(symbol (lib_id {q(lib_id)}) (at {x*1.27:.4f} {y*1.27:.4f} {angle})(unit 1)(exclude_from_sim no){bom}(on_board yes)(dnp no)(uuid "{uid}")'
-    for i,(k,v) in enumerate([('Reference',ref),('Value',value),('Footprint',fp_id),('Datasheet',TI if ref=='U501' else '')]):
+    for i,(k,v) in enumerate([('Reference',ref),('Value',value),('Footprint',fp_id),('Datasheet',TI if ref=='U501' else APL if ref=='C502' else '')]):
         hidden='(hide yes)' if i>=2 or (i==0 and ref[0]=='#') else ''
         s+=f'(property "{k}" {q(v)} (at {(x+dx)*1.27:.4f} {(y+dy+2*i)*1.27:.4f} {angle%180}) (effects (font (size 1.14 1.14)) (justify {align}) {hidden}))'
     for no in pins:
@@ -119,8 +120,7 @@ def leg():
         stock(r,'CSD19536KCS' if fet else 'STPS30100ST',
               'Transistor_FET:Q_NMOS_GDS' if fet else 'Device:D_Schottky_AKA',
               'PowerCard:TO-220-3_Horizontal_TabUp_D140')
-    for r in ['C502','C503']:
-        stock(r,'UHW2A471MHD','Device:C_Polarized','PowerCard:CP_13x42_Formed_P5')
+    stock('C502','APL90A821LH080','Device:C_Polarized','PowerCard:CP_APL90_LH_Formed_P10')
     stock('D502','100 V clamp / HOLD','Device:D_Schottky','Diode_SMD:D_SMB')
     for i in range(504,510):
         stock(f'C{i}','2u2 100V','Device:C','Capacitor_SMD:C_1210_3225Metric')
@@ -169,12 +169,12 @@ def leg():
     label('PGND',93,99)
     wire((129,49),(129,66))
     dot(129,49)
-    xs=[129,140,151,162,173,184,196,212]
+    xs=[129,140,151,162,173,184,201]
     for i,x in enumerate(xs):
-        place('C'+str([504,505,506,507,508,509,502,503][i]),x,80,dx=1.8)
+        place('C'+str([504,505,506,507,508,509,502][i]),x,80,dx=1.8)
         wire((x,66),(x,77))
         wire((x,83),(x,99))
-        if i<7:
+        if i+1<len(xs):
             for y in [66,99]:
                 wire((x,y),(xs[i+1],y))
                 if i>0 or y==99:
@@ -187,7 +187,7 @@ def leg():
     note('Input return',59,123)
     note('R502.1   /   shunt',93,123)
     note('Load return',142,123)
-    note('C502 + C503     /     940 µF total, 100 V',163,117)
+    note('C502     /     820 µF, 80 V polymer',163,117)
     note('HV_LOCAL remains charged. Verify discharge.',163,123)
     note('MOUNTING',17,135,1.3,True)
     for k,x in enumerate((17,48)):
@@ -380,7 +380,7 @@ def main():
     spec={p['ref']:p for p in raw}
     assert len(raw)==len(spec)
     note('MODULAR UPS     /     BATTERY MODULE     •     M05  +  M11     /     BOOST CONVERTER',13,15,2.95,True)
-    note('One 10 A average input allocation includes the converter and auxiliaries. Limit boost command to 9 A and retain all system derating.',13,21,1.55)
+    note('Input and branch ratings await board and battery qualification. Confirm C502 ripple, voltage and thermal limits on each assembly.',13,21,1.55)
     note('ENGINEERING REVIEW ONLY     /     NO FABRICATION OR POWER',320,15,2.05,True)
     note('External timing, bias, protection and magnetic components remain required.',320,21,1.55)
     leg()
@@ -391,8 +391,8 @@ def main():
     assert not parts,list(parts)
     Path('Power.kicad_sch').write_text(f"""(kicad_sch (version 20250114) (generator "eeschema")
 (uuid "{root}") (paper "A2")
-(title_block (title "Power   /   LM5170-Q1 boost channel") (rev "B / review")
-(company "Modular UPS    /    L3.2") (comment 1 "Engineering hold    |    10 A average battery limit"))
+(title_block (title "Power   /   LM5170-Q1 boost channel") (rev "C / review")
+(company "Modular UPS    /    L3.2") (comment 1 "Engineering hold    |    820 uF, 80 V local polymer"))
 (lib_symbols
 {chr(10).join(libraries.values())})
 {chr(10).join(sch)}

@@ -11,5 +11,5 @@ for side in top bottom; do
     image=ControlFront
     if [[ "$side" = bottom ]]; then image=ControlBack; fi
     kicad-cli pcb render --side "$side" --quality high --width 1080 --height 1440 \
-        --zoom 0.90 -o "$image.png" ../control/Control.kicad_pcb
+        --zoom 0.90 -o "$image.png" ../limits/Control/Control.kicad_pcb
 done

@@ -11,12 +11,17 @@ def read_models(name,section='Power'):
     with ZipFile(D/(name+'.FCStd')) as archive:
         assert archive.testzip() is None
         root=ET.fromstring(archive.read('Document.xml'))
+        if name=='Source':
+            links=root.find(f'./ObjectData/Object[@name="{section}"]/Properties/Property[@name="Group"]/LinkList')
+            members={o.get('value') for o in links}
+            assert members
         for obj in root.find('ObjectData'):
+            if name=='Source' and obj.get('name') not in members:continue
             pr=obj.find('Properties')
             record=pr.find('Property[@name="Shape"]/Part')
             if record is None:continue
             label=pr.find('Property[@name="Label"]/String').get('value')
-            if name in ('Packed','Deployed') and not label.endswith('   /   '+section):continue
+            if name in ('Packed','Deployed') and not (label.startswith('Source') and label.endswith('   /   '+section)):continue
             # These exported Part compounds carry absolute positions in their
             # shape records. Verify the feature transform has not changed.
             pl=pr.find('Property[@name="Placement"]/PropertyPlacement')
@@ -30,7 +35,9 @@ def signature(solid,shift):
     return (solid.Volume,solid.Area,*center)
 
 def audit(section):
-    reference=[signature(s,App.Vector()) for _,shape in read_models(section) for s in shape.Solids]
+    detail='Source' if section in ('Supports','Reserved') else section
+    reference=[signature(s,App.Vector()) for _,shape in read_models(detail,section) for s in shape.Solids]
+    assert reference
     table=[]
     for model in ('Packed','Deployed'):
         positions=dict(read_models(model,section))
@@ -56,4 +63,4 @@ def audit(section):
     print('Verified',len(table),'installed',section,'copies against',len(reference),'individual solids per board')
 
 if __name__=='__main__':
-    for section in ('Power','Control','Harness'):audit(section)
+    for section in ('Power','Control','Harness','Supports','Reserved'):audit(section)

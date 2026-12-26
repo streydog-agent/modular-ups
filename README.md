@@ -2,21 +2,21 @@
 
 A portable 48 V power system designed to combine batteries of different voltages. Each battery has its own current-controlled boost converter. The sources connect in a chain to a controller and a removable AC inverter. A coded end cap closes the chain.
 
-**Control C is the current source-board design for review. Power remains inhibited.** [Current limits and evidence](consolidation/limits/README.md) · [KiCad Control project](consolidation/limits/Control/Control.kicad_pro) · [Schematic](consolidation/limits/Control.pdf) · [Shunt wiring](consolidation/limits/Wiring.pdf) · [FreeCAD station](consolidation/limits/fit/Source.FCStd)
+**The current source uses [Power with a single KEMET APL90](consolidation/power/Power.kicad_pro) and Control C. Power remains inhibited.** [Current limits and evidence](consolidation/limits/README.md) · [KiCad Control project](consolidation/limits/Control/Control.kicad_pro) · [Schematic](consolidation/limits/Control.pdf) · [Shunt wiring](consolidation/limits/Wiring.pdf) · [FreeCAD station](consolidation/limits/fit/Source.FCStd)
 
-[Illustrated design review](l32/L32_Review.pdf) · [Design guide](l32/README.md) · [Roadmap](ROADMAP.md) · [Engineering milestones](https://github.com/streydog-agent/modular-ups/milestones) · [Open issues](https://github.com/streydog-agent/modular-ups/issues)
+[Original L3.2 design review](l32/L32_Review.pdf) · [Design guide](l32/README.md) · [Roadmap](ROADMAP.md) · [Engineering milestones](https://github.com/streydog-agent/modular-ups/milestones) · [Open issues](https://github.com/streydog-agent/modular-ups/issues)
 
-![Deployed compact system with the inverter on the left, controller, three source stations and tail cap](l32/mechanical/review/Row.png)
+![Original L3.2 deployed compact system with the inverter on the left, controller, three source stations and tail cap](l32/mechanical/review/Row.png)
 
 ## Two boards per battery module
 
-[Control B design and test results](consolidation/README.md) · [Copper and component locations](consolidation/review/Boards.pdf) · [Schematics](consolidation/review/Schematics.pdf) · [Offline interactive viewer](consolidation/review/Explore.html) · [FreeCAD source module](consolidation/mechanical/Source.FCStd)
+[Current design and test results](consolidation/README.md) · [Copper and component locations](consolidation/review/Boards.pdf) · [Schematics](consolidation/review/Schematics.pdf) · [Offline interactive viewer](consolidation/review/Explore.html) · [FreeCAD source module](consolidation/mechanical/Source.FCStd)
 
-![Battery module and rear face of Power with LM5170-Q1 and local drive](consolidation/review/Overview.png)
+![KEMET APL90 on the underside of Power, installed supports and electrical review](consolidation/review/Polymer.png)
 
 **The LM5170-Q1 is U501 on the back of [Power](consolidation/power/)**, centered at (43, 12) mm in KiCad. Open the [annotated layout](consolidation/review/Controller.png), [FreeCAD underside view](consolidation/mechanical/Power.FCStd) or [pin and loop review](consolidation/boost/). Both gate drives stay on Power. A dedicated pair runs to R501 on Control.
 
-Each battery module has **two PCBs**. Power carries the boost controller and reservoir. Control C replaces Control B on the floor of the station and adds measured battery, boost and programmable pack trips. The 13 existing harness connections stay in place. New shunt and supervision wiring requires integration. The overview images and full-kit studies below show revision B.
+Each battery module has **two PCBs**. One **820 µF, 80 V APL90A821LH080** at C502 replaces two 470 µF, 100 V electrolytics. The six ceramic bypass capacitors remain. See the [ripple and stability study](consolidation/limits/reservoir/) and [system bank calculations](consolidation/System.md). Control C adds post, boost and programmable pack trips. All 13 existing harness connections remain. The external post shunt and supervision wiring still need physical integration.
 
 ![Control board front and rear, with the phase engine and shutdown latch identified](consolidation/review/ControlFaces.png)
 
@@ -28,7 +28,7 @@ The [nine earlier layouts](boards/README.md) and [phase 1–4 evidence](engineer
 
 ## What fits in the kit
 
-The Control B [packed](consolidation/mechanical/Packed.FCStd) and [deployed](consolidation/mechanical/Deployed.FCStd) FreeCAD files include the consolidated boards. The compact kit measures **314 × 282 × 224 mm** in FreeCAD, or **19.835 L**. That includes the 450 W class inverter, controller, three source housings, six clamps and leads, covers, tail and case. Batteries travel separately. The 1,500 W class inverter and its additional capacitor bank are a separate option.
+The current [packed](consolidation/mechanical/Packed.FCStd) and [deployed](consolidation/mechanical/Deployed.FCStd) FreeCAD files include the consolidated boards. The compact kit measures **314 × 282 × 224 mm** in FreeCAD, or **19.835 L**. That includes the 450 W class inverter, controller, three source housings, six clamps and leads, covers, tail and case. Batteries travel separately. The 1,500 W class inverter and its additional capacitor bank are a separate option.
 
 | Original L3.2 configuration | Baseline FreeCAD assembly | Baseline STEP export |
 | --- | --- | --- |
@@ -37,10 +37,10 @@ The Control B [packed](consolidation/mechanical/Packed.FCStd) and [deployed](con
 | Large inverter fit check | [Upgrade](l32/mechanical/models/L32_Upgrade.FCStd) | [Upgrade STEP](l32/mechanical/models/L32_Upgrade.step) |
 | Fourteen-source example | [Expansion](l32/mechanical/models/L32_Expansion.FCStd) | [Expansion STEP](l32/mechanical/models/L32_Expansion.step) |
 
-Download the [standalone viewer](l32/mechanical/review/L32_viewer.html) and open it locally in a WebGL 2 browser. Choose **Configure** to vary the chain from 1 to 16 stations, **Layers** to see packing order, or **Source** to inspect the power stage. The models reserve space for components. Physical fit, tolerance, sealing and cooling still need tests.
+For the original L3.2 geometry, download the [standalone viewer](l32/mechanical/review/L32_viewer.html) and open it locally in a WebGL 2 browser. Choose **Configure** to vary the chain from 1 to 16 stations, **Layers** to see packing order, or **Source** to inspect the power stage. The models reserve space for components. Physical fit, tolerance, sealing and cooling still need tests.
 
 <details>
-<summary>See the packing order and source module</summary>
+<summary>See the original L3.2 packing order and source module</summary>
 
 | Travel case | Source module |
 | --- | --- |
@@ -50,9 +50,11 @@ Download the [standalone viewer](l32/mechanical/review/L32_viewer.html) and open
 
 ## Electrical design
 
-Open the project in KiCad 9 with its sibling library folder intact. Each hierarchy includes a representative source station. The 821 references include functional blocks and omitted parts. The [population table](l32/electrical/population.csv) records which parts each variant omits.
+Open [Power](consolidation/power/Power.kicad_pro), [Control C](consolidation/limits/Control/Control.kicad_pro) and [Tail](consolidation/tail/Tail.kicad_pro) in KiCad 9 with their libraries intact. The [variant table](consolidation/review/Reservoir.csv) gives the current reservoir quantities for compact, expanded and instrument builds.
 
-| Variant | Project | Schematic |
+The following L3.2 projects preserve the historical 821-reference functional hierarchy, including the superseded capacitor pair. Use the [original population table](l32/electrical/population.csv) only to interpret those drawings.
+
+| Archived variant | Project | Schematic |
 | --- | --- | --- |
 | Compact | [Battery_L32](l32/electrical/kicad/Battery_L32.kicad_pro) | [PDF](l32/electrical/Battery_L32.pdf) |
 | Expanded bank | [Upgrade_L32](l32/electrical/upgrade/Upgrade_L32.kicad_pro) | [PDF](l32/electrical/Upgrade_L32.pdf) |
@@ -76,7 +78,7 @@ Start with [#1 · the operating envelope](https://github.com/streydog-agent/modu
 
 ## Review and reproduce
 
-The [integrated analysis](l32/checks/README.md) explains the assumptions behind the [thermal study](l32/thermal/README.md), [protection study](l32/protection/README.md), [clock RTL and simulation](l32/clock/README.md) and [dispatch results](l32/dispatch/Dispatch.csv). Check the [qualification register](l32/checks/Qualification.csv) before interpreting any pass. Thermal margins assume installed airflow. Capacitor fault interruption, contact isolation, trip timing and the real inverter response remain open.
+Follow the [current reproduction instructions](consolidation/README.md#reproduction) for the routed boards and FreeCAD assemblies. The earlier [integrated analysis](l32/checks/README.md) explains the assumptions behind the [thermal study](l32/thermal/README.md), [protection study](l32/protection/README.md), [clock RTL and simulation](l32/clock/README.md) and [dispatch results](l32/dispatch/Dispatch.csv). Check the [qualification register](l32/checks/Qualification.csv) before interpreting any pass. Thermal margins assume installed airflow. Capacitor fault interruption, contact isolation, trip timing and the real inverter response remain open.
 
 Run these read-only checks from the root with Python 3.11 or later. Node.js adds viewer syntax validation.
 
@@ -91,9 +93,10 @@ To regenerate the offline studies in a writable copy, use `bash l32/reproduce.sh
 
 | Stage | Evidence |
 | --- | --- |
-| Current L3.2 | [Synchronized module package](l32/README.md) and [qualification work](l32/checks/Qualification.csv) |
+| Power APL90 and Control C | [Design](consolidation/README.md) and [release review](consolidation/Release.md) |
+| Original L3.2 | [Synchronized module package](l32/README.md) and [qualification work](l32/checks/Qualification.csv) |
 | L3.1 | [Engineering package](l31/README.md), [loop stability](l31/stability/README.md), [mixed-source study](l31/multisource/README.md), [actions](l31/review/Actions.csv) and [verification](l31/review/Verification.csv) |
 | L3 | [Expandable mechanical concept](chain/README.md), [design review](tdr/README.md) and [36 findings](tdr/decisions/Findings.csv) |
 | C3 and Rev D | [Fixed-slot concept](compact/README.md), [original requirements](references/Battery_Module_Design_RevD.md), [initial package](REV_D.md) and [open decisions](verification/issues.csv) |
 
-Earlier models are retained for comparison. L3.2 supersedes their dimensions and calculations where they differ. Trace open decisions explicitly before changing the operating envelope. Supplier links and part candidates are recorded with each study.
+Earlier models are retained for comparison. Use the consolidated designs for the current hardware. Trace open decisions explicitly before changing the operating envelope. Supplier links and part candidates are recorded with each study.

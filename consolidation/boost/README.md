@@ -1,12 +1,12 @@
 # U501 local boost controller
 
-**Control B reference.** For the replacement design, thresholds and per-battery protection see [Control C](../limits/README.md). The fixed current ranges and power assumptions on this page belong to the earlier study.
+**The local U501 circuit remains on Power.** Use [Control C](../limits/README.md) for the installed command circuit and per-battery protection. See [C502 and the coupled loops](../limits/reservoir/) for the updated reservoir. The fixed current ranges and power assumptions below belong to Control B.
 
 [Power schematic](../power/Power.kicad_sch) · [Power layout](../power/Power.kicad_pcb) · [All 49 contacts](PinReview.csv) · [External interfaces](Interfaces.csv) · [Component data](circuit.json)
 
 **Engineering hold.** The LM5170-Q1 and its local circuitry are on the existing Power PCB. The controller drives Q502 and Q503 through R512 and R513. No external gate-drive cable or third controller board is used. Input disconnect and shunt R501 remain on Control. These files do not authorize fabrication, battery connection, charging or powered work.
 
-The [Control PCB](../control/) carries the [10.5 V supply and limited command](../aux/), [phase generation and two-stage enable](../phase/). The [13-wire harness](../review/Harness.csv) connects these boards. The supply inputs, cold-start authority and independent energy interruption still require integration. A scheduled 9 A command is unsafe to assume accurate without calibration. The electrical model can exceed the 10 A total budget at that setting. See the current calculation below.
+The earlier [Control B PCB](../control/) carries the [10.5 V supply and limited command](../aux/), [phase generation and two-stage enable](../phase/). The [13-wire harness](../review/Harness.csv) connects these boards. The supply inputs, cold-start authority and independent energy interruption still require integration. A scheduled 9 A command is unsafe to assume accurate without calibration. The electrical model can exceed the 10 A total budget at that setting. See the current calculation below.
 
 ## Pin and part decisions
 

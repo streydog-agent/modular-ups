@@ -75,6 +75,12 @@ def read_source():
         assert len(group.Group)==len(entries)
         items.extend((group.Name,p.Label,c,p.Shape.copy()) for p,c in zip(group.Group,entries))
     assert items and not colors
+    # Refuse an earlier station even if its shell and pose still fit.
+    names=[label for _,label,_,_ in items]
+    assert sum(s.startswith('C502   /   APL90A821LH080') for s in names)==1
+    assert not any(s.startswith('C503') for s in names)
+    assert sum(s.startswith('C502   /   clamp ') for s in names)==2
+    assert any(s.startswith('U8401   /   INA241') for s in names)
     App.closeDocument(doc.Name)
     return items
 
@@ -176,7 +182,7 @@ def make(name):
     print(name,dims,count,'candidates',flush=True)
     if name=='Packed':assert dims==[314,282,224]
     doc=App.newDocument(name)
-    doc.Label=name+'   /   3 sources + 450 W class inverter   /   HOLD'
+    doc.Label=name+'   /   3 Control C + APL90 sources and 450 W class inverter   /   HOLD'
     parents={}
     cards=0
     for (g,key),parts in entries.items():

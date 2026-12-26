@@ -1,19 +1,20 @@
 #!/usr/bin/python3
-"""Native DRC, ERC, source-to-pad checks and passive network sensitivities."""
+"""Native DRC, ERC, source-to-pad checks and reservoir path evidence."""
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from xml.etree import ElementTree as ET
 import subprocess
 import json
 import csv
-from balance import sharing
+from feeder import mesh
 
 import pcbnew as pcb
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
 CARD = HERE / 'Power.kicad_pcb'
-OMITTED = {'J555','J558','J559','J556','J557'}
+REMOVED_LANDS = {'J555','J558','J559','J556','J557'}
+OMITTED = REMOVED_LANDS | {'C503'}
 
 from audit_capture import expected
 from models import model_name
@@ -60,7 +61,7 @@ def review():
     assert ds['rules']['min_hole_clearance']==.30 and ds['rules']['min_track_width']==.20
     b=pcb.LoadBoard(str(CARD))
     assert b.GetCopperLayerCount()==4
-    assert len(b.GetFootprints())==83
+    assert len(b.GetFootprints())==82
     assert abs(pcb.ToMM(b.GetDesignSettings().GetBoardThickness())-1.6)<1e-6
     pads={}
     terminals=[]
@@ -78,7 +79,7 @@ def review():
             assert not fp.Models()
         if ref in legs:
             assert fp.GetFPID().GetLibItemName()=='TO-220-3_Horizontal_TabUp_D140' and fp.GetLayer()==pcb.F_Cu
-        if ref in ('C502','C503'):
+        if ref=='C502':
             assert fp.GetLayer()==pcb.B_Cu
         for pad in fp.Pads():
             pin=pad.GetNumber()
@@ -88,8 +89,14 @@ def review():
             u,v=pcb.ToMM(pad.GetPosition())
             if ref in legs:
                 assert abs(u-legs[ref]-2.54*(int(pin)-2))<1e-6 and abs(v-24.35)<1e-6
-            if ref in ('C502','C503'):
-                assert u==19 and v==(30.5 if ref=='C502' else 45.5)+5*(int(pin)-1)
+            if ref=='C502':
+                assert u==4 and v==45.5-10*(int(pin)-1)
+                assert fp.GetValue()=='APL90A821LH080'
+                assert str(fp.GetFPID().GetLibItemName())=='CP_APL90_LH_Formed_P10'
+                assert pcb.ToMM(pad.GetSize())==(2.8,2.8)
+                assert abs(pcb.ToMM(pad.GetDrillSize().x)-1.4)<1e-6
+                assert pad.GetShape()==(pcb.PAD_SHAPE_RECT if pin=='1' else pcb.PAD_SHAPE_CIRCLE)
+                assert n==('HV_LOCAL' if pin=='1' else 'PGND')
             if ref in legs:
                 assert abs(pcb.ToMM(pad.GetDrillSize().x)-1.40)<1e-6
             if ref=='U501':
@@ -100,7 +107,7 @@ def review():
                 assert not pad.IsOnLayer(pcb.F_Paste) and not pad.IsOnLayer(pcb.B_Paste)
                 terminals.append([ref,pin,n,u,v,round(77-u,4),round(107+v,4),90.5 if front else 88.9,'HOLD'])
     assert pads==now
-    assert len(models)==64 and len(set(models))==15
+    assert len(models)==63 and len(set(models))==15
     tracks=list(b.GetTracks())
     via_ct=sum(t.GetClass()=='PCB_VIA' for t in tracks)
     zones=list(b.Zones())
@@ -111,12 +118,14 @@ def review():
         w.writerows(sorted(terminals))
     return dict(kicad=dr['kicad_version'],footprints=len(b.GetFootprints()),numbered_pads=len(pads),
                 models_placed=len(models),model_types=len(set(models)),
-                prior_numbered_pads=len(before),eliminated_lands=sorted(OMITTED),via_count=via_ct,
+                prior_numbered_pads=len(before),eliminated_lands=sorted(REMOVED_LANDS),removed_parts=["C503"],via_count=via_ct,
                 track_segments=len(tracks)-via_ct,filled_zones=len(zones),layers=b.GetCopperLayerCount(),
                 ERC=0,DRC=0,unconnected=0,schematic_parity=0,source_map='PASS',release='HOLD')
 
 if __name__=='__main__':
     data=review()
-    data['sharing_screen']=sharing()
+    finest=mesh()[-1]
+    data['C502']=dict(part='APL90A821LH080',uF=820,V=80,feeder_100C_mohm=round(finest['R_mohm'],6),
+                      feeder_L_nH_proxy=round(finest['L_nH_proxy'],6),qualified=False)
     (HERE/'checks.json').write_text(json.dumps(data,indent=2)+'\n')
     print(json.dumps(data,indent=2))

@@ -1,6 +1,6 @@
-"""Place Control C in the original station and check nominal interference in FreeCAD."""
+"""Place Control C in the APL90 station and check nominal interference in FreeCAD."""
 from pathlib import Path
-import os, sys, csv, json, time, subprocess, shutil
+import os, sys, csv, json, time, subprocess, shutil, hashlib
 from collections import Counter
 HERE=Path(__file__).resolve().parent
 M=HERE.parents[1]/'mechanical'
@@ -24,7 +24,11 @@ placement={r['Ref']:r for r in table(HERE.parent/'Control/placement.csv')}
 old=fit.boards['Control']
 assert sorted(board['outline'])==sorted(old['outline'])
 parts={p['ref']:p for p in board['parts']}
-oldrefs={p['ref']:p for p in old['parts']}
+oldrefs=json.loads((TMP/'baseline.json').read_text())
+assert old['pads']==board['pads']
+assert {p['ref'] for p in old['parts'] if p['dnp']} == set(board['dnp'])
+for p in old['parts']:
+    assert all(p[k]==parts[p['ref']][k] for k in ('value','package','origin','angle','face','box')), p['ref']
 new=set(parts)-set(oldrefs)
 removed=set(oldrefs)-set(parts)
 dnps=set(board['dnp'])
@@ -89,7 +93,7 @@ screen.rows('PadAccess.csv','board,reference,pin,net,x_mm,y_mm,z_mm,width_mm,dep
 
 def save(name):
     doc=App.newDocument(name)
-    doc.Label=('Control C rear components' if name=='Control' else 'Station with Control C and original Power')+' / HOLD'
+    doc.Label=('Control C rear components' if name=='Control' else 'Station with Control C and KEMET APL90 Power')+' / HOLD'
     groups={}
     n=solids=0
     for card,label,c,s,kind in fit.pieces:
@@ -131,9 +135,10 @@ def save(name):
 control=save('Control')
 source=save('Source')
 screen.rows('Audit.csv','item,result',[
-    ['KiCad SHA256',board['sha256']],['Footprints',len(parts)],['Bare DNP sites',len(dnps)],
+    ['KiCad SHA256',board['sha256']],['Power SHA256',hashlib.sha256((M.parent/'power/Power.kicad_pcb').read_bytes()).hexdigest()],
+    ['Footprints',len(parts)],['Bare DNP sites',len(dnps)],
     ['New references',len(new)],['Removed references',len(removed)],['Installed bodies',len(bodies)],
-    ['Original non-Control inventory entries matched',sum(baseline.values())],
+    ['APL90 non-Control inventory entries matched',sum(baseline.values())],
     ['Retained interboard routes',len(paths)],['Intersection candidates',trials],['Hits over 1e-5 mm3',len(hits)],
     ['Package envelopes checked',len(checks)],['Minimum new package to external envelope mm',min(r[-3] for r in checks if r[2]=='new')],
     ['Control features',control[0]],['Control solids',control[1]],['Control reload','PASS'],

@@ -1,27 +1,29 @@
-Control C  |  Computational checks  |  HOLD
-KiCad 9.0.2 zero ERC, DRC, unconnected and parity findings
-PASS 240 references and 676 pin assignments including shunts, setpoints, DNP and bypass removal
-PASS 2048 gate combinations including pack, independent limits, fast inhibit and latch preset
-PASS 8,000 divider fits, missing-data tests and 108 goal probes
-Charge mV 12.4215 set residual mV 0.12892748328629602 dynamic A 0.27020358056265986
+Control C and Power APL90 | Computational review | HOLD
 
-PASS saved current studies and all five pack test groups. No release.
-PASS wiring ERC, eight external endpoints and four Kelvin pins
-Control C saved geometry, placement and external inventory checks passed. HOLD.
-PASS all 18 mesh resistance values identical to reported precision for B and C.
-PASS dual clamp 2 frames, 448 token fault injections, bracket, challenge, NTC and expiry
-PASS pack, sag, thermal, wiring, hardware range, invalid evidence and 63303 current limits
-PASS total pack pickup, readback loss, late arrest and early trip, one-mA boundary
-PASS simultaneous post, boost and output mean, RMS and peak, thermal, efficiency and optional physical power
-PASS pack-bound cold program, board substitutions, zero with isolation proof, one-mA overrequest
-PASS 4.509 kW synthetic aggregate overflow rejected
-PASS mixed packs, pack identity, stale evidence, reduced limits, recovery voltage and decay
-PASS receive only, CRC-32C and 384 single-bit errors, age, latch, wrap, ACK, roster, decay, current, total and path vetoes
+KiCad 9.0.2
+PASS  Power 82 footprints / 195 numbered pins, Control C 240 / 676, Tail 9 / 18.
+PASS  Zero ERC, DRC, unconnected or schematic parity findings on these three projects and both ClockHead options.
+PASS  422 legacy pin positions mapped. All 13 harness paths and both R501 Kelvin connections checked.
+PASS  External wiring ERC, eight external endpoints and four Kelvin pins.
+PASS  One APL90 between HV_LOCAL and PGND, six 2.2 uF ceramics and C524. C503 retired.
 
-Earlier Control B kit and phase regression
-Nominal packed volume 19.834752 L
-review/ClockSweep.csv three-source maximum span 4.975 ns
-head/Sweep.csv three-source maximum span 5.0125 ns
-PASS battery limits and nominal Control B pin comparison
-PASS saved design checks. Fabrication, assembly, battery attachment and operation remain on hold.
-PASS 345 artifact hashes, stale poles and swapped DRDY rejected
+Offline circuit and control checks
+PASS  2,048 gate combinations including pack, independent limits, fast inhibit and latch preset.
+PASS  8,000 divider fits, missing-data tests, 108 goal probes and five pack test groups.
+PASS  Six phase synthesis profiles and 18 injected incidents. Restart without fresh arm events was inhibited.
+PASS  Host tests including 448 token fault injections, 63,303 current limits and 384 single-bit errors.
+PASS  Battery-specific commands, stale or invalid evidence, late arrest, isolation proof and readback checks.
+PASS  Three-source modeled clock span 4.975 ns installed, 5.0125 ns for the proposed head.
+HOLD  14 and 16 sources exceed 15 ns in some cases.
+HOLD  489 of 576 harmonic cases retain positive lower OR current. 374 of 432 coupled tests pass the synchronized positive-conduction check.
+HOLD  Thermal, load rejection, damping, precharge and loss-of-source findings remain open. See ../Release.md.
+
+Mechanical verification
+PASS  KiCad STEP matches 63 populated Power models and 164 populated Control C models.
+PASS  Station reopened with 580 features, 1,809 solids and zero overlaps in 560 candidate pairs.
+PASS  Three sources in each pose. Installed Power, Control, harness, supports and reserved volumes match.
+PASS  Packed 2,402 features and 5,093 candidate pairs. Deployed 2,247 features and 2,333 candidate pairs.
+PASS  Both cases reopened with zero modeled overlaps. Nominal case volume 19.834752 L.
+HOLD  External post shunt, new wiring, final terminations, lead forming and restraint qualification remain open.
+
+Keep JP602, R535, R546, R8405 and R8408 open. No fabrication, battery attachment or power release.

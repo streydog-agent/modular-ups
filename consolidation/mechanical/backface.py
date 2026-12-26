@@ -22,7 +22,7 @@ for family in ('R','C'):
         PACKAGES[family+'_'+code+'Metric']=dims
 
 def load():
-    with (Path(__file__).resolve().parent/'../control/placement.csv').open() as stream:
+    with (Path(__file__).resolve().parent/'../limits/Control/placement.csv').open() as stream:
         return {row['Ref']:row for row in csv.DictReader(stream)}
 
 def populate(part,board,placed,add):

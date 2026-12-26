@@ -7,7 +7,10 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 power = next(b for b in json.loads((HERE.parent/'review/geometry.json').read_text()) if b['id']=='Power')
 pads = {f'{p[0]}.{p[1]}':p for p in power['pads'] if p[1]}
-assert len(pads)==197
+assert len(pads)==195
+assert pads['C502.1'][2:7]==['/HV_LOCAL',4.,45.5,2.8,2.8]
+assert pads['C502.2'][2:7]==['/PGND',4.,35.5,2.8,2.8]
+assert not any(name.startswith('C503.') for name in pads)
 assert pads['U501.49'][2:7]==['/PGND',43.,12.,6.5,6.5]
 assert pads['U501.49'][-1]==['B.Cu']
 thermal = {(x,y,net,d,h) for net,x,y,d,h in power['vias'] if abs(x-43)<3.25 and abs(y-12)<3.25}

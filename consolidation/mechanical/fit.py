@@ -9,7 +9,7 @@ os.chdir(D)
 sys.path.insert(0,str(D.parents[1]/'l32/mechanical/source'))
 from base import App,Part,V,palette
 import FreeCADGui as Gui,layout,dock,MeshPart
-import driver, links, sense, tabs, backface, loom
+import apl, driver, links, sense, tabs, backface, loom
 
 Gui.showMainWindow()
 App.ParamGet('User parameter:BaseApp/Preferences/Document').SetInt('CountBackupFiles',0)
@@ -57,7 +57,7 @@ def fixed():
     """Never silently drop a connector, tee, cooler or power component."""
     for _,n,c,s in dock._master():
         if n.startswith(('M01 |','HV_LOCAL |','C504 |','M12 |','M18 | 100','C502 |','C503 |')):
-            decisions.append([n,'replace','Routed Control and Power, bent cans, separate R502 reserve'])
+            decisions.append([n,'replace','Routed Control and Power, single KEMET polymer, separate R502 reserve'])
             continue
         if n.startswith(('Q502 |','Q503 |','D503 |','D504 |')):
             if 'insulation' in n:
@@ -82,7 +82,7 @@ def fixed():
     add('Reserved','M02P, M02N and M03   /   Sensing volume only','blue',
         box(9,18,15.6,32,22,65),'reservation')
     add('Reserved','R502   /   External shunt allocation only','blue',
-        box(69,133,17,8,29,70),'reservation')
+        box(69,133,16.5,9,29,63),'reservation')
     rows('Delta.csv','original,action,disposition',decisions)
 
 def mount():
@@ -112,15 +112,7 @@ def elbow(begin,corner,end,radius,wire_r):
 def devices():
     # 1 mm isolated thermal interfaces are retained from syncfit.stage.
     tabs.populate(boards['Power'],pin,add)
-    for ref,yt in [('C502',140),('C503',155)]:
-        pp=[pin('Power',ref,i) for i in (1,2)]
-        center=(pp[0]+pp[1])*.5
-        assert abs(center.x-58)<.01 and abs(center.y-yt)<.01 and abs(abs(pp[0].y-pp[1].y)-5)<.01,(ref,center)
-        add('Power',ref+'   /   sleeve','blue',Part.makeCylinder(6.5,42,V(12.5,yt,82),V(1,0,0)))
-        add('Reserved',ref+'   /   vent reserve','trim',Part.makeCylinder(5.8,5,V(7.5,yt,82),V(1,0,0)),'reservation')
-        for i,pt in enumerate(pp,1):
-            add('Power',ref+'.'+str(i)+'   /   formed lead','gold',
-                elbow(V(54.5,pt.y,82),V(pt.x,pt.y,82),V(pt.x,pt.y,91.4),1.5,.4),'lead')
+    apl.install(boards["Power"],pin,add,elbow)
 
 def laminate(name):
     b=boards[name];loc=axes[name]
@@ -135,7 +127,8 @@ def laminate(name):
     placements=backface.load() if name=='Control' else {}
     for p in b['parts']:
         ref=p['ref'];x,y,w,d=p['box']
-        if ref in ('C502','C503','Q502','Q503','D503','D504'):continue
+        if p.get('dnp'):continue
+        if ref in ('C502','Q502','Q503','D503','D504'):continue
         if name=='Control' and p['face']=='B.Cu':
             backface.populate(p,b,placements,add)
             continue
@@ -229,7 +222,7 @@ def pose_table(cards):
 
 def export():
     doc=App.newDocument('Battery')
-    doc.Label='U501 source   /   10 A engineering review   /   HOLD'
+    doc.Label='Control C + KEMET APL90   /   Engineering review   /   HOLD'
     groups={}
     mesh=[]
     hidden=('Housing','Cooling','Dock','Reserved')
@@ -270,8 +263,8 @@ def export():
 def detail(name):
     """Open each electronics detail in a useful orientation."""
     doc=App.newDocument(name)
-    titles={'Power':'M05 + M11   /   Power board seen from B.Cu',
-            'Control':'Auxiliary supply and phase control   /   B.Cu',
+    titles={'Power':'Power with APL90   /   B.Cu',
+            'Control':'Control C   /   B.Cu',
             'Harness':'Thirteen Power to Control connections'}
     doc.Label=titles[name]+'   /   HOLD'
     labels={'U501':'LM5170-Q1','M11':'Local control','Links':'Candidate transitions',

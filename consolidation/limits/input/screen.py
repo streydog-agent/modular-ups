@@ -1,6 +1,8 @@
 """Conditional intercepts and heating probes. No dispatched current or release."""
 from pathlib import Path
-import csv, json, math, itertools
+import csv, math, itertools, sys
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+from reservoir.parts import ripple_probe
 D=Path(__file__).resolve().parent
 def rows(file):
     with (D/file).open() as f: return list(csv.DictReader(f))
@@ -14,7 +16,6 @@ copper=rows('Copper.csv')
 def cu(board,net=None,last=None):
     return sum(float(r['hot_mohm']) for r in copper if r['grid_mm']=='0.15' and r['board']==board
                and (net is None or r['net']==net) and (last is None or r['last']==last))
-split=json.loads((D/'../../power/checks.json').read_text())['sharing_screen']['pairing']
 trip=rows('../../aux/Trip.csv')
 fast=min(float(r['trip_early_A']) for r in trip)
 tight=min(float(r['trip_early_A']) for r in trip if float(r['L_sense_nH'])<=5 and float(r['force_added_mohm'])<=.5)
@@ -31,19 +32,19 @@ for v,fs,(eff,bus) in itertools.product([10.4,12,18,22,24,26,28,31.5],[67.5,90,1
     q=v*eff/bus
     pp=q*(1-q)*52.5e3/(54.4*fs)
     ac2=pp**2/12
-    def can(s):return root(((2.86*(.94 if fs<100 else 1)/s)**2-q*ac2)/(q*(1-q)))
     key=dict(V_loaded=v,f_kHz=fs,eta_probe=eff,bus_V=bus,q=q,pp_A=pp)
     envelope.append(dict(**key,avg_at_U501_low_A=lo-pp/2,avg_at_U8211_early_A=fast-pp/2,
         avg_at_U8211_tighter_A=tight-pp/2,avg_at_L501_target_A=root(12**2-ac2),
-        avg_at_R501_conditional_1W_A=root(1/.005065-ac2),avg_at_unsorted_can_A=can(split['unsorted']),
-        avg_at_paired_can_A=can(split['screened']),avg_at_equal_can_A=can(.5)))
+        avg_at_R501_conditional_1W_A=root(1/.005065-ac2),
+        C502_100kHz_or_scaled_probe_105C_A=ripple_probe(fs,105),
+        C502_100kHz_or_scaled_probe_125C_A=ripple_probe(fs,125)))
     if eff!=.88:continue
     for i in [6,8.5,10,12,14]:
         pk=i+pp/2
         m2=i*i+ac2
         f=fs*1000
         pair_cu=(1-q)*(cu('Power','SW1','Q502.2')+cu('Power','PGND'))+q*(cu('Power','SW1','Q503.3')+cu('Power','LEG_H'))
-        loss.append(dict(**key,boost_avg_A=i,pk_A=pk,rms_A=root(m2),can_pair_rms_A=root(i*i*q*(1-q)+ac2*q),
+        loss.append(dict(**key,boost_avg_A=i,pk_A=pk,rms_A=root(m2),unsplit_local_rms_A=root(i*i*q*(1-q)+ac2*q),
             H01_boot_proxy_W=i*i*.0052*length*1.3144,H01_2m_W=i*i*.0052*2*1.3144,
             mW_per_mohm_DC=i*i,R401_DC_W=i*i*.001,links_W=links*m2/1000,Control_mesh_W=cu('Control')*m2/1000,
             R501_W=.005065*m2,Q561_562_1x_W=.00506*m2,Q561_562_2x_W=.01012*m2,

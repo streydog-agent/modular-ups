@@ -48,10 +48,8 @@ U501,46,AGND,power_in,AGND,M11,46,AGND,AGND,match,HOLD
 U501,47,OSC,input,OSC_D,M11,47,OSC,OSC_D,match,HOLD
 U501,48,DT,input,DT_D,M11,48,DT,DT_D,match,HOLD
 U501,49,EP,passive,PGND,M11,49,EP,PGND,match,HOLD
-C502,1,,passive,HV_LOCAL,M05,1,1,HV_LOCAL,match,HOLD
-C502,2,,passive,PGND,M05,2,2,PGND,match,HOLD
-C503,1,,passive,HV_LOCAL,M05,1,1,HV_LOCAL,match,HOLD
-C503,2,,passive,PGND,M05,2,2,PGND,match,HOLD
+C502,1,,passive,HV_LOCAL,M05,1,1,HV_LOCAL,single polymer reservoir,HOLD
+C502,2,,passive,PGND,M05,2,2,PGND,single polymer reservoir,HOLD
 C504,1,,passive,HV_LOCAL,M05,1,1,HV_LOCAL,match,HOLD
 C504,2,,passive,PGND,M05,2,2,PGND,match,HOLD
 C505,1,,passive,HV_LOCAL,M05,1,1,HV_LOCAL,match,HOLD

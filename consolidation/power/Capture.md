@@ -4,12 +4,13 @@
 
 Open **Power.kicad_pro** in KiCad 9. Keep the sibling boost and control directories for the local PHP and wire-pad footprints. The drawing uses one A2 sheet so its named connections resolve locally. The center of the upper row is U501. The upper left contains the switching devices and reservoir. The upper right lists the 13 signal and bias terminals. The lower panels show the electrically connected support networks.
 
-**Engineering hold.** This is a schematic of the converter board. The [Control networks](../control/) now provide bias, command, phase generation and trip detection through the [harness](../mechanical/SignalPaths.csv). Power delivery, interruption, magnetic hardware and the complete assembly still require verification. Keep fabrication, assembly and operation on hold.
+**Engineering hold.** This is a schematic of the converter board. The [Control C networks](../limits/) now provide bias, command, phase generation and trip detection through the [harness](../mechanical/SignalPaths.csv). Power delivery, interruption, magnetic hardware and the complete assembly still require verification. Keep fabrication, assembly and operation on hold.
 
 ## Follow the switching path
 
 | Function | Path on Power | Boundary to the rest of the module |
 | --- | --- | --- |
+| Reservoir | C502.1 → HV_LOCAL, C502.2 → PGND. C504–C509 remain across the same rails. | One 820 µF, 80 V KEMET APL90A821LH080 on the rear replaces both previous 470 µF capacitors. Test the [assembled path](README.md#electrical-screening) before setting limits. |
 | Low-side drive | U501.20 → R512 → Q502 gate. R514 returns to PGND. | J551 is the switching end of L501. J552 is the return. |
 | High-side drive | U501.22 → R513 → Q503 gate. R515 returns to SW1. U501.23 and C512 form the floating supply with the rectifier at D511. | Gate drive is local. J556 and J557 have been removed. |
 | Current sense | R571/R572 feed U501.36/.35. C521 and the antiparallel D512/D513 span the filtered pair. | J579 → Control J567 → R501.3 on the inductor side. J580 → Control J566 → R501.2 on the supply side. Verify common-mode transients independently. |
@@ -18,6 +19,8 @@ Open **Power.kicad_pro** in KiCad 9. Keep the sibling boost and control director
 | Startup and trip | J572 controls UVLO, J573 controls EN1 and J576 drives ISETA. J582 drives Q570 to pull nFAULT low. J574 exposes nFAULT. | Verify input thresholds, reset sequencing and independent interruption. Q570 alone cannot detect an open FAST_TRIP lead. |
 
 ## Differences from the original study
+
+- C503 is retired. C502 retains the positive and negative nets from M05 and changes to the [APL90 Type A footprint](PowerCard.pretty/CP_APL90_LH_Formed_P10.kicad_mod). The audit checks the exact order code, footprint and polarity.
 
 - The old conceptual R501 symbol called its Kelvin output pin 4. **Control uses physical pad 3 for CSA1 and pad 2 for CSB1.** On the installed WSK2512 footprint, force current goes through pads 1 and 4. Follow the [physical cross-board check](../review/Kelvin.csv).
 
@@ -36,6 +39,6 @@ The local file derives from [KiCad Community Package_TO_SOT_THT](https://gitlab.
 
 ## Reproduce
 
-From this directory run `/usr/bin/python3 -B audit_capture.py` to check the saved schematic against L3.2, the revised design and an independent terminal map. The script runs all-severity ERC, exports a KiCad XML netlist and writes [CapturePins.csv](CapturePins.csv). It checks 197 numbered positions including all 49 U501 contacts and the eight intentional opens. Two mechanical holes bring the footprint count to 83. No live measurements enter these checks.
+From this directory run `/usr/bin/python3 -B audit_capture.py` to check the saved schematic against L3.2, the revised design and an independent terminal map. The script runs all-severity ERC, exports a KiCad XML netlist and writes [CapturePins.csv](CapturePins.csv). It checks 195 numbered positions including all 49 U501 contacts and the eight intentional opens. Two mechanical holes bring the footprint count to 82. No live measurements enter these checks.
 
 To regenerate the schematic and project-local symbol from a clean copy, run `/usr/bin/python3 -B capture.py`. This replaces any manual edits to both files. Then rerun the audit and board checks.

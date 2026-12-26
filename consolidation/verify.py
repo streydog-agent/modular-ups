@@ -6,8 +6,20 @@ D=Path(__file__).resolve().parent
 os.chdir(D)
 sys.path.insert(0,str(D/'power'))
 from audit_capture import expected
-from control import extension
-new_control=extension.components()
+# Control C's populated circuit includes intentional changes to legacy trip logic.
+# Check each altered legacy pin explicitly as well as checking the complete pin set.
+with open("limits/Control/pads.csv") as f:
+    control_pins={(p["Ref"],p["Pin"]):p["Net"] for p in csv.DictReader(f)}
+retired={"TP1201","R539","R540","R542","R543"}
+reassigned={
+    "U634.11":"SUPPLY_TRIP","U634.12":"PACK_OC","U634.13":"PATH_OC",
+    "C537.1":"PACK_SET","R541.1":"PACK_CHOP","R541.2":"PACK_SET",
+    "TP1216.1":"PACK_OC","U531.1":"PACK_OC","U531.3":"POST_AVG",
+    "U531.4":"PACK_SET","U537.4":"SUPPLY_TRIP","U538.8":"POST_OC",
+    "U538.9":"BOOST_OC","U538.10":"PATH_OK","U538.11":"PATH_OK",
+    "U538.12":"PATH_OK","U538.13":"PATH_OC"}
+assert all(control_pins[tuple(k.split('.'))]==v for k,v in reassigned.items())
+changed={key.split('.')[0] for key in reassigned}
 subprocess.run(['/usr/bin/python3','-B','review/extract.py'],check=True)
 old=json.loads(Path('../boards/review/geometry.json').read_text())
 current=json.loads(Path('review/geometry.json').read_text())
@@ -52,6 +64,11 @@ for b in current:
             before.add(newref)
             where='same'
             if r in eliminated:newref='';where='direct copper'
+            elif name=='Power' and r in {'C502','C503'}:
+                newref='C502';where='single 820 uF polymer'
+            elif name=='Control' and r in retired:
+                newref='';where='power estimator removed'
+            elif name=='Control' and r in changed:where='current protection revision'
             elif r in probes:newref=probes[r];where='merged access'
             elif newref!=r:where='reassigned'
             parts.append([src['id'],r,name,newref,where])
@@ -66,32 +83,40 @@ for b in current:
                 if r in ('J556','J557'):
                     rr,pp='U501',{'PGND':'18','SW1':'24','HO1':'22','LO1':'20'}[net]
                     how='direct gate drive'
+                target=net if name!='Control' else reassigned.get(rr+'.'+pp,net)
                 if rr:
-                    assert physical.get((rr,pp))==net,(src['id'],r,pin,net,rr,pp,physical.get((rr,pp)))
-                    oldpins[rr,pp]=net
+                    assert physical.get((rr,pp))==target,(src['id'],r,pin,target,rr,pp,physical.get((rr,pp)))
+                    oldpins[rr,pp]=target
+                elif name=='Control' and r in retired:
+                    assert not any(ref==r for ref,pin_id in physical)
+                    target=''
                 else:
                     assert net in ('HV_LOCAL','PGND')
-                    assert all(physical[x,'1' if net=='HV_LOCAL' else '2']==net for x in ('C502','C503','C504','C509'))
-                maps.append([src['id'],r,pin,net,name,rr,pp if rr else '',how])
+                    assert all(physical[x,'1' if net=='HV_LOCAL' else '2']==net for x in ('C502','C504','C509'))
+                maps.append([src['id'],r,pin,net,name,rr,pp if rr else '',how,target])
     newrefs={p['ref'] for p in b['parts']}
     extra=set(physical)-set(oldpins)
     if name=='Power':
         assert physical=={k:norm(n) for k,n in expected().items()}
+        assert 'C503' not in newrefs
+        assert next(r for r in b['parts'] if r['ref']=='C502')['value']=='APL90A821LH080'
         assert {r for r,p in extra}==newrefs-before
     elif name=="Control":
-        additions={tuple(k.split(".")):norm(n) for k,n in extension.expected().items()}
-        assert extra==additions.keys() and physical=={**oldpins,**additions}
+        assert physical==control_pins,physical.items() ^ control_pins.items()
+        assert {r["ref"] for r in b["parts"] if r["dnp"]}=={"R535","R546","R8405","R8408","JP602"}
         assert {r for r,p in extra}==newrefs-before
     else:assert not extra,(name,extra)
-    assert not before-newrefs-eliminated-set(probes),(name,before-newrefs)
-    for ref in newrefs-before:parts.append(['','',name,ref,'controller circuit' if name=='Power' else new_control[ref]['group'] if name=='Control' else 'mechanical'])
+    removed=before-newrefs-eliminated-set(probes)
+    assert removed=={'Control':retired,'Power':{'C503'},'Tail':set()}[name],(name,removed)
+    for r in b['parts']:
+        if r['ref'] not in before:parts.append(['','',name,r['ref'],'controller circuit' if name=='Power' else r['prior']])
     for n in sorted(set(physical.values())-{'NC'}):
         pins=[r+'.'+p for (r,p),m in physical.items() if m==n]
         nets.append([name,n,len(pins),' '.join(sorted(pins))])
     audit.append([name,dr['kicad_version'],len(b['layers']),len(b['parts']),len(physical),len(b['tracks']),len(b['vias']),*nerr,'HOLD'])
     print('PASS',audit[-1],flush=True)
 tsv('Native','PCB KiCad Layers Footprints NumberedPins Segments Vias ERC DRC Unconnected Parity Release',audit)
-tsv('PinMigration','Previous Ref Pin Signal PCB NewRef NewPin Disposition',sorted(maps))
+tsv('PinMigration','Previous Ref Pin Signal PCB NewRef NewPin Disposition CurrentSignal',sorted(maps))
 tsv('PartMigration','Previous Ref PCB NewRef Disposition',sorted(parts))
 tsv('Nets','PCB Signal Count Pins',nets)
 print(len(maps),'old pin positions checked. Fabrication and operation held.')

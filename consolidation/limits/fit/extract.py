@@ -56,3 +56,14 @@ data=dict(id='Control',outline=outline,parts=parts,pads=sorted(pads),dnp=sorted(
 assert digest==hashlib.sha256(file.read_bytes()).hexdigest()
 Path('control.json').write_text(json.dumps(data))
 print('KiCad',pcb.GetBuildVersion(),len(parts),'footprints',len(pads),'pads',sorted(dnps),'unpopulated')
+
+# Compare revision C to the archived routed B file, independently of which
+# board is active in review/geometry.json.
+legacy = pcb.LoadBoard(str(D.parents[1]/'control/Control.kicad_pcb'))
+parts_b = {}
+for fp in legacy.GetFootprints():
+    ref = fp.GetReference()
+    parts_b[ref] = dict(value=fp.GetValue(), package=str(fp.GetFPID().GetLibItemName()),
+                        origin=xy(fp.GetPosition()), angle=fp.GetOrientationDegrees(),
+                        face=legacy.GetLayerName(fp.GetLayer()))
+Path('baseline.json').write_text(json.dumps(parts_b))

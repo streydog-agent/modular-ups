@@ -4,6 +4,7 @@ from decimal import Decimal
 from zipfile import ZipFile
 import csv, json, os, subprocess, sys, tempfile
 from boost.command import profile_table
+from system import verify as verify_variants
 
 D=Path(__file__).resolve().parent
 os.chdir(D)
@@ -13,9 +14,9 @@ def table(name):
     with open(name) as f:return list(csv.DictReader(f))
 
 if '--native' in sys.argv:
-    subprocess.run([sys.executable,'-B','limits/check.py','--native-only'],check=True)
+    subprocess.run([sys.executable,'-B','limits/check.py'],check=True)
     for tool,script,*args in [
-            ('/usr/bin/python3','control/verify.py'),('/usr/bin/python3','power/audit_capture.py'),
+            ('/usr/bin/python3','power/audit_capture.py'),
             ('/usr/bin/python3','power/check.py'),(sys.executable,'verify.py'),
             (sys.executable,'phase/verify.py','--board','--pins-only'),
             (sys.executable,'aux/delivery.py')]:
@@ -35,10 +36,13 @@ assert cards.keys()=={'Power','Control','Tail'}
 for r in cards.values():
     assert all(r[k]=='0' for k in ('ERC','DRC','Unconnected','Parity')) and r['Release']=='HOLD'
 assert len(table('review/Index.csv'))==sum(int(r['Footprints']) for r in cards.values())
-assert json.loads(Path('control/audit.json').read_text())['DNP']==['JP602']
-for path in ('control/KiCad3D.csv','mechanical/KiCad3D.csv'):
+assert len(table('review/PinMigration.csv'))==422
+assert {r['reference'] for r in table('review/Index.csv') if r['board']=='Control' and r['dnp']=='1'}=={'JP602','R535','R546','R8405','R8408'}
+assert {r['reference'] for r in table('review/Index.csv') if r['board']=='Control'}=={r['Ref'] for r in table('limits/Control/placement.csv')}
+verify_variants()
+for path,expected in [('limits/fit/KiCad3D.csv',164),('mechanical/KiCad3D.csv',63)]:
     rows=table(path)
-    assert len(rows)==(158 if path.startswith('control') else 64)
+    assert len(rows)==expected,(path,len(rows))
     assert all(r['comparison']=='PASS' and r['release']=='HOLD' for r in rows)
 assert len(table('review/Harness.csv'))==13
 assert len(table('mechanical/JointFit.csv'))==26 and len(table('mechanical/StrainRelief.csv'))==7
@@ -46,6 +50,12 @@ poses={r['state']:r for r in table('review/Kit.csv')}
 assert poses.keys()=={'Packed','Deployed'}
 for key,p in poses.items():
     assert int(p['routed_boards'])==3*2+1+1 and p['overlaps']=='0' and p['reload']=='PASS' and p['release']=='HOLD'
+for group in ('Power','Control','Harness','Supports','Reserved'):
+    installed=table('mechanical/Installed'+group+'.csv')
+    expected={(pose,'Source'+str(n)+'   /   '+group) for pose in poses for n in range(1,4)}
+    assert len(installed)==6 and {(r['configuration'],r['board']) for r in installed}==expected
+    assert all(r['comparison']=='PASS' and int(r['solids'])>0 and r['release']=='HOLD' for r in installed)
+print('PASS installed Power, Control C, harness, restraints and reservations in all six source placements')
 for name in ['head/Head']+['mechanical/'+n for n in ['Control','Power','Harness','Source',*poses]]:
     with ZipFile(name+'.FCStd') as model:
         assert model.testzip() is None and 'Document.xml' in model.namelist()
@@ -68,11 +78,24 @@ for path in ['review/ClockSweep.csv','head/Sweep.csv']:
     compact=[float(r['span_ns']) for r in rows if r['stations']=='3']
     assert len(compact)==72 and max(compact)<=15
     print(path,'three-source maximum span',max(compact),'ns')
-pair=table('power/Pairing.csv')
-assert max(float(r['max_ratio']) for r in pair if r['screen']=='screened')<=.52
-assert all(r['qualified']=='False' for r in pair)
-capacity=table('aux/Capacity.csv')
-assert len(capacity)==260 and all(r['authorized_W']=='0' for r in capacity)
+mesh=table('power/Mesh.csv')
+assert len(mesh)==3 and {float(row['grid_mm']) for row in mesh}=={.1,.125,.25}
+assert all(r['branch']=='C502' and r['qualified']=='False' and
+           all(float(r[k])>0 for k in ['supply_squares','return_squares','R_mohm','L_nH_proxy']) for r in mesh)
+goal=table('limits/Goal.csv')
+assert goal and all(r['C502']=='APL90A821LH080' and r['authorized_W']=='0' and r['release']=='HOLD' for r in goal)
+for path in ('mechanical/Inventory.csv','limits/fit/Inventory.csv'):
+    inventory=table(path)
+    assert len([r for r in inventory if 'APL90A821LH080' in r['reference']])==1
+    assert not any(r['reference'].startswith('C503') for r in inventory)
+for path in ('Power','Control','Source','Packed','Deployed'):
+    with ZipFile('mechanical/'+path+'.FCStd') as model:
+        data=model.read('Document.xml')
+        if path=='Power' or path=='Source':
+            assert b'APL90A821LH080' in data and b'C503   /' not in data
+        if path=='Control' or path=='Source':
+            assert b'U8401' in data
+assert 'APL90A821LH080' in Path('review/Explore.html').read_text()
 assert Path('boost/ProfileCommand.csv').read_text()==profile_table()
-print('PASS battery limits and nominal Control B pin comparison')
+print('PASS active APL90 reservoir, Control C and archived Control B host comparison')
 print('PASS saved design checks. Fabrication, assembly, battery attachment and operation remain on hold.')

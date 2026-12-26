@@ -8,9 +8,9 @@
 <main><article><h1 id="title"></h1><p id="desc"></p>
 <div class="tools"><div id="layer"></div><label><input type="checkbox" id="labels" checked>References</label><label><input type="checkbox" id="planes" checked>Fills</label></div>
 <div id="frame"></div>
-<div class="tools"><select id="net" aria-label="Highlight a net"></select><button onclick="inspectController()">Find U501</button><button onclick="choose(cards[1]);select('U1802')">Find phase engine</button><button id="clear">Clear</button><button id="minus">−</button><button id="fit">Fit</button><button id="plus">+</button><small>Top projection on every layer</small></div></article>
+<div class="tools"><select id="net" aria-label="Highlight a net"></select><button onclick="inspectController()">Find U501</button><button onclick="choose(cards[0]);select('C502')">Find APL90</button><button onclick="choose(cards[1]);select('U8401')">Battery current</button><button onclick="choose(cards[1]);select('U1802')">Find phase engine</button><button id="clear">Clear</button><button id="minus">−</button><button id="fit">Fit</button><button id="plus">+</button><small>Top projection on every layer</small></div></article>
 <aside><input type="search" id="search" placeholder="Search by part, old card or net" aria-label="Filter components"><div id="details"></div><div id="index"></div></aside></main>
-<footer>Choose a label for its pins or a trace for its net. References and net names are local to each board. U501 and the bulk capacitors are on B.Cu. Gold indicates pads. Footprint bounds and hole depictions are approximate. Use KiCad for exact shapes.</footer>
+<footer>Choose a label for its pins or a trace for its net. References and net names are local to each board. U501 and C502 are on B.Cu. Gold indicates pads. Footprint bounds and hole depictions are approximate. Use KiCad for exact shapes.</footer>
 <script>
 const cards=/*BOARDS*/;
 const $=id=>document.getElementById(id), all=q=>document.querySelectorAll(q);
@@ -52,7 +52,9 @@ function draw(){
  if(part){
   add(d,'h2',part.ref+'   '+part.value);add(d,'p',part.function+' · '+part.package);
   add(d,'p','Circuit · '+part.prior);add(d,'p','Anchor '+part.origin.join(', ')+' mm · '+part.angle+'° · '+part.face);
-  add(d,'p',part.crossref==='local'?'Local board reference':'L3.2 lookup · '+part.crossref+' · '+part.baseline);
+  add(d,'p',part.crossref==='local'?'Local board reference':'Historical L3.2 value · '+part.crossref+' · '+part.baseline);
+  if(part.ref==='C502') add(d,'p','C502.1 is HV_LOCAL (+). C502.2 is PGND (−). APL90 uses formed leads on 10 mm centers.');
+  if(part.dnp && part.ref!=='JP602') add(d,'p','DNP · Threshold awaiting measured limits.');
   if(part.ref==='JP602') add(d,'p','DNP · Leave open. PWM drive is inhibited.');
   if(part.ref==='U1802') add(d,'p','Commissioning image required. No switching authority.');
   if(part.ref==='U501') {

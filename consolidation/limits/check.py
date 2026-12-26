@@ -2,6 +2,7 @@
 import json,sys,subprocess,csv,itertools,tempfile
 from pathlib import Path
 from xml.etree import ElementTree as ET
+from reservoir.parts import MPN
 D=Path(__file__).resolve().parent
 C=D/'Control'
 if not __debug__:raise RuntimeError('Assertions must be on')
@@ -82,15 +83,43 @@ for bits in itertools.product([0,1],repeat=len(args)):
     assert d['FAST_PLUS']==any(bits[:10])
     assert d['BR_PRE_N']==(bits[10] and not any(bits[:6]))
 print('PASS 2048 gate combinations including pack, independent limits, fast inhibit and latch preset')
+with tempfile.TemporaryDirectory() as tmp:
+    f=Path(tmp)/'power.xml'
+    run('kicad-cli','sch','export','netlist','--format','kicadxml','-o',f,'Power.kicad_sch',where=D.parent/'power')
+    p=ET.parse(f)
+    values={x.get('ref'):x.findtext('value') for x in p.findall('./components/comp')}
+    paths={a.get('ref')+'.'+a.get('pin'):n.get('name').lstrip('/')
+           for n in p.findall('./nets/net') for a in n.findall('node')}
+    assert values['C502']==MPN and 'C503' not in values and list(values.values()).count(MPN)==1
+    for c in ['C502','C524']+[f'C{n}' for n in range(504,510)]:
+        assert (paths[c+'.1'],paths[c+'.2'])==('HV_LOCAL','PGND')
+        if c not in ('C502','C524'):assert values[c]=='2u2 100V'
+    assert values['C524']=='10n X7R 100V'
+    print('PASS one APL90 on HV_LOCAL, six ceramic bypasses and C524 from KiCad netlist')
 if '--native-only' not in sys.argv:
     files=[D/p for p in ['Goal.csv','Sensitivity.csv','pack/Examples.csv','pack/Steps.csv']]
+    studies=('reservoir/Harmonics','reservoir/Impedance','reservoir/Convergence','reservoir/Stability',
+             'reservoir/Rejection','reservoir/Removal','output/Path','output/AC','output/Command',
+             'output/Envelope','output/Losses','output/Pickups','input/Envelope','input/Loss','input/Fault')
+    files.extend(D/(p+'.csv') for p in studies)
     previous=[p.read_bytes() for p in files]
-    for src in ('settings.py','pack/model.py','pack/test_model.py'):
-        print(run(sys.executable,'-B',D/src,where=D).strip().split('\n')[-1])
+    for src in ('settings.py','pack/model.py','pack/test_model.py','input/screen.py',
+                'reservoir/model.py','reservoir/stability.py','output/evaluate.py'):
+        output=run(sys.executable,'-B',D/src,where=D).strip().splitlines()
+        if output and src!='input/screen.py':print(output[-1])
     for p,b in zip(files,previous):
         assert p.read_bytes()==b,p
         assert all(r['release']=='HOLD' and not int(r.get('authorized_W','0')) for r in table(p))
-    print('PASS saved current studies and all five pack test groups. No release.')
+    assert len(table('Goal.csv'))==108 and all(r['C502']==MPN for r in table('Goal.csv'))
+    assert all(r['fitted']=='NO' for r in table('Sensitivity.csv'))
+    ripple=table('reservoir/Harmonics.csv')
+    valid=[r for r in ripple if r['OR_positive']=='True']
+    assert 0<len(valid)<len(ripple)==576
+    assert max(float(r['C502_100k_equiv_A']) for r in valid)>11.2
+    assert len(table('reservoir/Stability.csv'))==432
+    assert min(float(r['DC_CPL_ratio']) for r in table('reservoir/Stability.csv'))>1
+    assert all(float(r['headroom_52V5_V'])<0 for r in table('reservoir/Rejection.csv') if float(r['trip_V'])==52.5)
+    print('PASS saved APL90, current limits and five pack test groups. No release.')
 # The separate drawing represents force and Kelvin endpoints, not another PCB.
 with tempfile.TemporaryDirectory() as tmp:
     f=Path(tmp)/'wiring.json'

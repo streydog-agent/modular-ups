@@ -27,7 +27,7 @@ def main():
     hardware={r['reference'].split()[0]:r for r in inventory
               if r['group']=='Control' and r['kind']=='component'}
     log=[];back=[]
-    placements=read('../control/placement.csv')
+    placements=read('../limits/Control/placement.csv')
     assert set(parts)=={r['Ref'] for r in placements}
     for row in placements:
         h=float(row['allowance_mm'])
@@ -37,7 +37,7 @@ def main():
         front=part['face']=='F.Cu'
         bottom,top=(13.92-h,13.92) if front else (15.6,15.6+h)
         bounds=[8+x-w/2,25+y-d/2,bottom,8+x+w/2,25+y+d/2,top]
-        option=ref.startswith('JP') and 'DNP' in part['value']
+        option=part['dnp']
         assert option or ref in hardware,(ref,'missing body')
         if not front and not option:
             actual=[float(hardware[ref][k]) for k in ('x0','y0','z0','x1','y1','z1')]

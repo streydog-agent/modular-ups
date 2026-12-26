@@ -125,7 +125,7 @@ Interfaces,K501 | contacts and drive allowance,legacy,1,29.0,98.0,63.5,57.0,105.
 Reserved,M06 and M07 | reduced logic with relay cutout,legacy,2,9.0,44.0,88.0,77.0,105.0,94.0
 Reserved,M18 | isolated clock through loom zone,legacy,1,6.5,16.0,10.0,79.5,19.0,13.0
 Reserved,"M02P, M02N and M03   /   Sensing volume only",reservation,1,9.0,18.0,15.6,41.0,40.0,80.6
-Reserved,R502   /   External shunt allocation only,reservation,1,69.0,133.0,17.0,77.0,162.0,87.0
+Reserved,R502   /   External shunt allocation only,reservation,1,69.0,133.0,16.5,78.0,162.0,79.5
 Supports,Control seat 1,seat,1,6.0,28.2,9.0,9.15,33.8,14.0
 Supports,Control seat 2,seat,1,6.0,121.2,9.0,9.15,126.8,14.0
 Supports,Control seat 3,seat,1,76.85,28.2,9.0,80.0,33.8,14.0
@@ -491,7 +491,7 @@ Power,U501   /   LM5170QPHPRQ1  PHP0048C,component,1,30.4,115.4,87.62,37.6,122.6
 Power,U501   /   pin one,mark,1,31.04,116.04,87.62,31.86,116.86,87.7
 Power,U501.49   /   exposed pad,lead,1,31.7,116.7,88.66,36.3,121.3,88.82
 Power,U501.1-48   /   gull wings,lead,48,29.4,114.4,88.22,38.6,123.6,88.82
-Power,Terminal lands,lands,213,13.91,108.0,88.85,69.09,158.75,90.55
+Power,Terminal lands,lands,209,13.91,108.0,88.85,74.4,153.9,90.55
 Power,Q502   /   TO-220 tab up,component,1,12.32,137.65,91.3,22.68,153.4,96.0
 Power,Q502.1   /   formed lead,lead,1,19.36,131.115,88.0,20.72,137.65,93.31
 Power,Q502.2   /   formed lead,lead,1,16.82,131.115,88.0,18.18,137.65,93.31
@@ -508,14 +508,19 @@ Power,D504   /   TO-220 tab up,component,1,60.3,137.65,91.4,70.7,153.4,96.0
 Power,D504.1   /   formed lead,lead,1,67.265,131.0,88.0,68.815,137.65,93.44
 Power,D504.2   /   formed lead,lead,1,64.725,131.0,88.0,66.275,137.65,93.44
 Power,D504.3   /   formed lead,lead,1,62.185,131.0,88.0,63.735,137.65,93.44
-Power,C502   /   sleeve,component,1,12.5,133.5,75.5,54.5,146.5,88.5
-Reserved,C502   /   vent reserve,reservation,1,7.5,134.2,76.2,12.5,145.8,87.8
-Power,C502.1   /   formed lead,lead,1,54.5,137.1,81.6,58.4,137.9,91.4
-Power,C502.2   /   formed lead,lead,1,54.5,142.1,81.6,58.4,142.9,91.4
-Power,C503   /   sleeve,component,1,12.5,148.5,75.5,54.5,161.5,88.5
-Reserved,C503   /   vent reserve,reservation,1,7.5,149.2,76.2,12.5,160.8,87.8
-Power,C503.1   /   formed lead,lead,1,54.5,152.1,81.6,58.4,152.9,91.4
-Power,C503.2   /   formed lead,lead,1,54.5,157.1,81.6,58.4,157.9,91.4
+Power,C502   /   APL90A821LH080 820u 80V,component,1,11.2,135.25,77.75,65.5,159.75,86.25
+Power,C502   /   positive mark,index,1,60.5,151.0,77.75,63.5,154.0,77.8
+Power,C502   /   vent end,vent,1,8.6,142.5,77.75,11.2,152.5,86.25
+Power,C502.1   /   seal envelope,seal,1,65.5,150.0,79.5,68.0,155.0,84.5
+Power,C502.1   /   formed lead,lead,1,65.5,152.0,81.5,73.5,153.0,91.4
+Power,C502.2   /   seal envelope,seal,1,65.5,141.3,80.8,68.0,143.7,83.2
+Power,C502.2   /   formed lead,lead,1,65.5,142.0,81.5,73.5,143.0,91.4
+Supports,C502   /   dielectric jacket,insulator,1,11.2,135.0,77.5,65.5,160.0,86.5
+Supports,C502   /   clamp 1,clamp,1,22.0,134.25,76.75,26.0,160.75,87.25
+Supports,C502   /   insulated seat 1,bond,1,22.0,141.0,87.25,26.0,154.0,88.9
+Supports,C502   /   clamp 2,clamp,1,55.0,134.25,76.75,59.0,160.75,87.25
+Supports,C502   /   insulated seat 2,bond,1,55.0,141.0,87.25,59.0,154.0,88.9
+Reserved,C502   /   open vent path,reservation,1,6.6,141.5,77.5,8.6,153.5,86.5
 Power,J551   /   formed copper,link,1,23.9,100.0,90.75,30.6,115.8,95.65
 Power,J551   /   joint allowance,bond,1,27.4,111.0,90.55,30.6,115.8,90.75
 Power,J551   /   insulation,cover,1,23.7,100.0,90.6,30.8,115.8,95.8

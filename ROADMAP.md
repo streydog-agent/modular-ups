@@ -6,11 +6,11 @@
 
 ## Current priorities
 
-The [release review](consolidation/Release.md) still holds fabrication and power. Retain the two-PCB arrangement. The [new station fit](consolidation/limits/fit/) excludes the added shunt and wiring. Repeat packed and deployed checks including these parts.
+The [release review](consolidation/Release.md) still holds fabrication and power. Retain the two-PCB arrangement. The [packed and deployed checks](consolidation/review/Kit.csv) include Control C and a single APL90 per source. Repeat them with the external post shunt, supervision wiring and production restraints.
 
-1. **#2, #5–9, #14.** Integrate R8400 ahead of all loads, complete external interruption, characterize the post, boost and branch paths hot, and fit the four [Control C thresholds](consolidation/limits/Sensitivity.csv) only after measuring error, ripple and fault rise. Verify U531 readback, calibration, startup and fail-safe operation.
-2. **#16–18, #22.** Place and time the phase logic for the actual device. Complete external arm authority and calibrated command generation. Reconcile [available AC power](consolidation/aux/Capacity.md) with dispatch before assigning settings. Check the response to battery removal without automatic restart.
-3. **#10–13, #20–24.** Review package and land tolerances, retention, capacitor pairing, installation and heat. Decide the [front-entry clock head](consolidation/head/) after thermal, insulation and contact checks. Complete the bank, controller, dock and inverter circuitry. The three-source line model is within 15 ns. Longer configurations still exceed it.
+1. **#2, #5–9, #14.** Integrate R8400 ahead of all loads, complete external interruption, characterize the post, boost and branch paths hot, and fit the four [Control C thresholds](consolidation/limits/Sensitivity.csv) only after measuring error, ripple and fault rise. Verify U531 readback, calibration, startup and fail-safe operation. Resolve the modeled 53.83 V local rejection against the 52.5 V system limit. Repeat [precharge and discharge checks](consolidation/System.md) on every reachable bank.
+2. **#16–18, #22.** Place and time the phase logic for the actual device. Complete external arm authority and calibrated command generation. Measure the inverter input response and close the [DC damping and loss-of-source gaps](consolidation/limits/reservoir/) before assigning settings. Check the response to battery removal without automatic restart.
+3. **#10–13, #20–24.** Qualify the [C502 lead form and restraints](consolidation/power/README.md#c502-on-the-rear-of-power), assembled loop inductance, ceramic heating and vent path. Decide the [front-entry clock head](consolidation/head/) after thermal, insulation and contact checks. Complete the bank, controller, dock and inverter circuitry. The three-source line model is within 15 ns. Longer configurations still exceed it.
 4. **#19, #25–30.** Repeat schematic, layout, mechanical and independent safety review on the complete configuration. Require a separate [recorded release](engineering/Signoff.csv) before each physical stage.
 
 ## Work sequence

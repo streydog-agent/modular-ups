@@ -1,6 +1,6 @@
 first,second,nominal_mm,after_0.5mm_total_motion,after_1mm_total_motion,action,release
 Power/U501,Dock/J105A | Termination,2.8956,2.3956,1.8956,PHP0048C body and leads to nearest fixed dock reserve,HOLD
-Power/U501,Power/C502   /   sleeve,11.212,10.712,10.212,Maintain rear access to drive circuitry,HOLD
+Power/U501,Power/C502   /   APL90,11.9028,11.4028,10.9028,Maintain rear access to drive circuitry,HOLD
 Power/U501,Power/Q503.1,7.515,7.015,6.515,Keep high-side gate lead separate from driver body,HOLD
 Power/J551   /   insulation,Power/J552   /   insulation,1.4,0.9,0.4,Side-by-side switch path and local return,HOLD
 Power/J553   /   insulation,Power/J554   /   insulation,1.4,0.9,0.4,Side-by-side output and return,HOLD
@@ -16,12 +16,16 @@ Harness/J580   /   CSB1   /   J566,Dock/J105B | Float,2.0,1.5,1.0,Maintain space
 Harness/J580   /   CSB1   /   J566,Dock/P4 | H02,6.7746,6.2746,5.7746,Keep sense leads clear of fourth tee,HOLD
 Harness/J579   /   CSA1   /   J567,"Dock/CAN, RUN",1.8,1.3,0.8,Keep sense leads clear of data bundle,HOLD
 Harness/J579   /   CSA1   /   J567,Interfaces/K501,0.95,0.45,-0.05,Drop into gap beyond contact allowance,HOLD
-Power/C502   /   sleeve,Power/Laminate,0.4,-0.1,-0.6,Allow can placement and sleeve OD variation,HOLD
-Power/C503   /   sleeve,Power/Laminate,0.4,-0.1,-0.6,Allow can placement and sleeve OD variation,HOLD
-Power/C502   /   sleeve,Power/C503   /   sleeve,2.0,1.5,1.0,Verify strain relief and venting at temperature,HOLD
-Power/C502   /   sleeve,Interfaces/L501,1.5,1.0,0.5,"Include clamp, magnetic winding and restraint",HOLD
-Power/C503   /   sleeve,Housing/Rear shield,3.0,2.5,2.0,Maintain room for retention,HOLD
-Power/C502   /   sleeve,Dock/J105A | Termination,1.5,1.0,0.5,Include docking motion,HOLD
+Power/C502   /   APL90,Power/Laminate,2.65,2.15,1.65,Includes space for clamp and bonded seat,HOLD
+Power/C502   /   APL90,Power/Q502.1,4.0614,3.5614,3.0614,Include insulation and trim rear leads,HOLD
+Power/C502   /   vent end,Housing/Sidewall,2.6,2.1,1.6,Qualify vent relief distance and direction,HOLD
+Power/C502   /   APL90,Interfaces/L501,3.75,3.25,2.75,"Include clamp, magnetic winding and restraint",HOLD
+Supports/C502   /   clamp,Interfaces/L501,2.75,2.25,1.75,Check clamp travel and hot winding,HOLD
+Supports/C502   /   clamp,Housing/Rear shield,3.75,3.25,2.75,Confirm assembly access,HOLD
+Power/C502   /   APL90,Dock/J105A | Termination,3.25,2.75,2.25,Include docking motion,HOLD
+Power/C502.1   /   formed lead,Reserved/R502,2.0,1.5,1.0,Check lead to output shunt separation,HOLD
+Power/C502.2   /   formed lead,Reserved/R502,2.0,1.5,1.0,Check lead to output shunt separation,HOLD
+Reserved/R502,Housing/Isolated floor,7.5,7.0,6.5,Wider output shunt reserve protects control wire exit,HOLD
 Power/Q502   /   TO,Power/Laminate,0.8,0.3,-0.2,PCB flatness and standoff,HOLD
 Power/D504   /   TO,Power/Laminate,0.9,0.4,-0.1,PCB flatness and standoff,HOLD
 Power/Q502   /   TO,Cooling/M14 | sealed,1.0,0.5,0.0,"Allocated to thermal insulator, no tolerance credit",HOLD
