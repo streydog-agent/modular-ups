@@ -5,6 +5,7 @@
 | Review | Evidence |
 | --- | --- |
 | Winding choice and cost | [Magnetics](magnetics/README.md) · [Terminal pattern](magnetics/Terminals.csv) · [Three priced lines](magnetics/Cost.csv) |
+| External branch fuses | [Holders, links and cold service](fuses/README.md) · [Heating](fuses/Heating.csv) · [Stored energy](fuses/Storage.csv) |
 | Temperature and useful airflow | [Cooling model](thermal/README.md) · [Floor temperatures](thermal/Heat.csv) · [Flow limits](thermal/AirLimits.csv) |
 | Insertion and electrical clearance | [Joint review](review/README.md) · [GO plate](review/Gauge.FCStd) · [Tool margins](review/Guide.csv) · [Insulation](review/Dielectric.csv) |
 | Two-phase calculations | [Switching model](analysis/stage.py) · [Diode loss](analysis/power.py) · [Installed power balance](thermal/balance.py) |
@@ -12,7 +13,7 @@
 
 ## Run from the repository root
 
-`sh verification/verify.sh quick` uses Python 3.11+ and its standard library to compare the winding, bridge and shunt choices with the station parts and repeat the price calculations. It also repeats the insertion, pressure and heat accounting checks against recorded assemblies and thermal tables.
+`sh verification/verify.sh quick` uses Python 3.11+ and its standard library to compare the winding, bridge, shunt and fuse choices with the parts registers and repeat the price calculations. It also repeats the insertion, pressure, stored energy and heat accounting checks against recorded assemblies and thermal tables.
 
 `sh verification/verify.sh` runs the full engineering checks with Debian `/usr/bin/python3`, NumPy, SciPy, KiCad 9.0.2 with pcbnew, FreeCAD 1.0 with Part and Bash. The checks compare the saved records to new calculations and native geometry. They require no network or previous checkout. Keep assertions enabled.
 
