@@ -1,9 +1,0 @@
-state,left_loop,right_loop,seat,lock,permit,reason
-0 isolated,0,0,0,0,0,service proof before access
-1 pilots,0,0,0,0,0,no closure
-2 captured,0,0,0,0,0,contact travel unverified
-3 seated,0,0,1,0,0,no proof
-4 one latch,1,0,1,0,0,reject
-5 both,1,1,1,0,0,secondary not proved
-6 captive,1,1,1,1,0,only eligible for separate electrical supervision
-7 release challenge,0,0,1,1,0,proof must open before any separation

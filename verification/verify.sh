@@ -1,0 +1,21 @@
+#!/bin/sh
+# Read-only comparisons against the evidence in this checkout.
+set -eu
+cd "$(dirname "$0")"
+case $# in
+    0) mode=full ;;
+    1) mode=$1 ;;
+    *) mode=invalid ;;
+esac
+case "$mode" in
+    quick) py=python3 ;;
+    full) py=/usr/bin/python3 ;;
+    *) echo "Usage: sh verification/verify.sh [quick|full]" >&2; exit 2 ;;
+esac
+export PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1
+"$py" -B -c 'if not __debug__: raise SystemExit("Run with Python assertions enabled")'
+"$py" -B magnetics/check.py --check
+if [ "$mode" = quick ]; then exit 0; fi
+
+"$py" -B analysis/check.py --check
+bash review/check.sh

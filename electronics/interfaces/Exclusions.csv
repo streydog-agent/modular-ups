@@ -1,0 +1,11 @@
+Item,Compact_qty,Expansion_qty,Reason
+Field.csv / Components.csv / Nodes.csv,0,0,"Reference only. I1 supersedes logical endpoints, no second procurement."
+SH-LF-02,0,0,"Count via ../../mechanical/parts/source/Parts.csv only, two per station including mounted R502 and R8400."
+B1401,0,0,Cooling owner supplies one per station. See M14.
+"ClockHead rear, Service, ClockTail",0,0,Replaced by one front ClockHead and one combined Tail.
+J403 status interface,0,0,No compact serial. Expansion adapter still disabled.
+JP602 R535 R546 R8405 R8408 JP401 R5016 R2504,0,0,Open in all review variants. Also omit ten Supervisor links.
+Black start / battery starter / accessories,0,0,Absent. No alternate power path.
+14 extra cans,0,14,Only in Pod. Already counted in Parts.csv.
+"Controller, clock, tail and two source PCBs",0,0,Separate PCBA owner. Carrier is the only extra routed board in this allocation.
+"Wire, lugs, cavity inserts, bend restraints",0,0,Harness owner except M2503. Integral lands J9001..4 in substrate.

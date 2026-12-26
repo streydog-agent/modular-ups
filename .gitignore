@@ -1,15 +1,32 @@
-mechanical/build/
+# Local tooling, test output and packages
+.env
+.venv/
 __pycache__/
 *.pyc
-*.FCBak
+*.DS_Store
+/var/cache/fontconfig/
+/build/
+/out/
+/dist/
+mechanical/build/
+*.zip
+*.o
+*.elf
+*.bin
+*.vcd
+
+# KiCad local settings, backups and project locks
 *.kicad_prl
 *-backups/
 *.lck
 ~*
-*.FCStd[0-9]*
-*.FCStd.bak
+_autosave-*
+\#auto_saved_files\#
+fp-info-cache
 *.kicad_sch-bak
 *.kicad_pcb-bak
-*.DS_Store
-.env
-.venv/
+
+# FreeCAD save history
+*.FCBak
+*.FCStd[0-9]*
+*.FCStd.bak

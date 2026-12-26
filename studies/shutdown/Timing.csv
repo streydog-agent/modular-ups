@@ -1,9 +1,0 @@
-Event,Limit_us,Detect_us,Signal_us,Actuator_us,Reserve_us,Sum_us,Margin_us,Evidence
-clock best study logic,100,27.095,20,30,20,97.095,2.905,no physical credit
-pulse missing 2kHz,100,500,20,30,20,570,-470,no physical credit
-pulse missing 3kHz,100,333.333,20,30,20,403.333,-303.333,no physical credit
-source loss electronic goals,1000,100,100,600,200,1000,0,no physical credit
-relay sensitivity,1000,100,100,4000,200,4400,-3400,no physical credit
-AC full-cycle detection,1000,16666.667,100,600,200,17566.667,-16566.667,no physical credit
-local A or B goal,2,0.65,0.2,0.8,0.35,2.0,0.0,no physical credit
-slow local path,2,1.25,0.25,1.5,0.35,3.35,-1.35,no physical credit

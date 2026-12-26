@@ -1,9 +1,0 @@
-(version 1)
-# L01 Power / HOLD. Use only with matching project settings.
-(rule "L01 Power track_width" (constraint track_width (min 0.2mm)))
-(rule "L01 Power hole_size" (constraint hole_size (min 0.3mm)))
-(rule "L01 Power hole_clearance" (constraint hole_clearance (min 0.3mm)))
-(rule "L01 Power hole_to_hole" (constraint hole_to_hole (min 0.25mm)))
-(rule "L01 Power annular_width" (constraint annular_width (min 0.15mm)))
-(rule "L01 Power via_diameter" (constraint via_diameter (min 0.5mm)))
-(rule "L01 Power edge_clearance" (constraint edge_clearance (min 0.45mm)))

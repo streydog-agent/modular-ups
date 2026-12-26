@@ -1,8 +1,0 @@
-scope,revision,physical_design,planning_cost_USD,lot_units,physical_J,permissions,review_boundary,record
-Isolated instrument,R0,Supervisor bare board and 191 fits,260.15,0,0,HOLD,No source metrology mask and no fixture approval,studies/stage-permissions/Evidence.csv
-Single source,R1,One Power and Control pair with local hardware,7753.09,0,0,HOLD,Independent single source only and no central head,manufacturing/purchasing/Totals.csv
-Compact,K01,Three R1 pairs and three head cards and one Tail,32365.03,0,0,HOLD,Incomplete product excluding batteries and support,compact-kit/README.md
-Service pool,K01,Mechanical spares only,123.56,0,0,HOLD,No addition to product subtotal,manufacturing/purchasing/Totals.csv
-Expansion,Study,Alternative inverter and bank with separate chain study,,0,0,HOLD,No purchasable expansion or chain admission,studies/kit-tolerances/Expansion.csv
-Fit,IE01,Inert fixtures,,0,0,HOLD,No inert build or witness results,studies/inert-evidence/Matrix.csv
-Alternates,Studies,Q01 shunt or short CAN tap or R2 cards or FM01 packaging,,0,0,HOLD,Excluded from CAM and P01,manufacturing/package/README.md

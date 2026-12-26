@@ -1,0 +1,76 @@
+# Working on the design
+
+[Hardware](../README.md) · [Requirements](requirements.md) · [GitHub issues](https://github.com/streydog-agent/modular-ups/issues) · [Milestones](https://github.com/streydog-agent/modular-ups/milestones)
+
+## One checkout, one design
+
+`main` follows the accepted design. Use `design/dp1` for the baseline with formed copper links and `design/dp2` for the direct-mount change merged into `main`. Both use the same paths. Close the editors and commit local work before switching. To open the baseline and then return to `main`, run the following from a clone.
+
+~~~sh
+git fetch origin
+git switch design/dp1
+git switch main
+~~~
+
+Compare the designs without changing your working tree. To inspect both at once, add a separate worktree outside this repository with `git worktree add --detach ../ups-baseline origin/design/dp1`.
+
+~~~sh
+git diff --stat origin/design/dp1 origin/design/dp2 -- electronics/Power mechanical
+git log --oneline --follow -- electronics/Power/Power.kicad_pcb
+~~~
+
+Start a branch for a major investigation that could be accepted or abandoned. Keep routine edits and intermediate revisions in commits on the relevant branch. Choose a descriptive name in place of the example.
+
+~~~sh
+git switch main
+git pull --ff-only
+git switch -c design/cooling-study
+~~~
+
+Edit the existing files in place. Commit changes and their evidence together. Keep backups, generated ZIPs and alternate copies of projects outside the tracked tree. If an investigation stays experimental, leave it on its branch. For an accepted design, review its differences and verification results, then merge from a clean, up-to-date `main` with a merge commit.
+
+~~~sh
+git switch main
+git pull --ff-only
+git diff --stat main...design/cooling-study
+git merge --no-ff design/cooling-study
+make verify
+~~~
+
+## Offline checks
+
+Run `make check` from the repository root on Linux with GNU Make, Bash, Python 3.11+, GCC with UBSan and `diff`. It checks the links, project structure, local models, host firmware tests and a subset of the engineering evidence.
+
+Run `make verify` for the full suite or choose one area below. Leave Python assertions enabled. Regenerate records and save CAD files in a separate worktree to protect the evidence being checked.
+
+| Command | Scope and tools |
+| --- | --- |
+| `make electronics` | [Six boards and 20 standalone interface schematics](../electronics/README.md) with KiCad CLI 9.0.2, matching pcbnew and stock libraries |
+| `make mechanical` | [Assembly checks](../mechanical/README.md) with FreeCAD 1.0 and its Python Part module |
+| `make firmware` | [Inhibited controls](../firmware/README.md) with KiCad 9.0.2, pcbnew, GCC, UBSan, ARM GNU, Icarus Verilog 12, Yosys 0.52 with ABC and Unicorn 2.1.4 |
+| `make engineering` | [Engineering evidence](../verification/) with Python 3.11+, NumPy, SciPy and native CAD tools |
+
+A passing run checks the recorded digital evidence. Independent engineering review and separate [stage decisions](Signoff.csv) still apply.
+
+## Earlier records
+
+Open the [last full tree](https://github.com/streydog-agent/modular-ups/tree/7fcb192cdc7b5420c7b140d3299a71171a463d19/) for paths cited in older issues and reports. For the current review use the [system requirements](requirements.md), [technical findings](design.md) and [engineering evidence](../verification/).
+
+| Find | Original Git record |
+| --- | --- |
+| Historical tasks, decisions and qualification cases | [Issue index](https://github.com/streydog-agent/modular-ups/blob/1b243a9223437bb2b394ae6264abda0041835a56/ROADMAP.md#issue-index) · [Evidence index](https://github.com/streydog-agent/modular-ups/blob/1b243a9223437bb2b394ae6264abda0041835a56/TRACEABILITY.md) · [Open Rev D decisions](https://github.com/streydog-agent/modular-ups/blob/1b243a9223437bb2b394ae6264abda0041835a56/verification/issues.csv) |
+| Design history before the two-phase source | [Rev D](https://github.com/streydog-agent/modular-ups/tree/40883c36e9ea2e3ff3032b6cf02ade2d8a68cdf7/) · [L3.2](https://github.com/streydog-agent/modular-ups/tree/61c923b27df8a1be64fabf5c685ceb56c52dfce6/) · [Nine boards](https://github.com/streydog-agent/modular-ups/tree/16d4b7130cdd66937595f58b5cc85fb809981b61/boards/) · [Control C and APL90](https://github.com/streydog-agent/modular-ups/tree/68cbfee39b45a1fd6aa1fb26ae2f91dbf6bf61af/consolidation/) |
+| Single-phase compact kit and cost studies | [Kit overview](https://github.com/streydog-agent/modular-ups/blob/1b243a9223437bb2b394ae6264abda0041835a56/README.md) · [Planning package](https://github.com/streydog-agent/modular-ups/blob/1b243a9223437bb2b394ae6264abda0041835a56/BUILD_PACKAGE.md) · [Design-to-cost study](https://github.com/streydog-agent/modular-ups/tree/1b243a9223437bb2b394ae6264abda0041835a56/studies/design-to-cost/) |
+| Housing and transport records | [#66](https://github.com/streydog-agent/modular-ups/issues/66) [Source traveler](https://github.com/streydog-agent/modular-ups/blob/1b243a9223437bb2b394ae6264abda0041835a56/manufacturing/source/Traveler.csv) · [#67](https://github.com/streydog-agent/modular-ups/issues/67) [Controller traveler](https://github.com/streydog-agent/modular-ups/blob/1b243a9223437bb2b394ae6264abda0041835a56/manufacturing/controller/Traveler.csv) · [#75](https://github.com/streydog-agent/modular-ups/issues/75) [Case and tail drawings](https://github.com/streydog-agent/modular-ups/blob/1b243a9223437bb2b394ae6264abda0041835a56/manufacturing/kit-hardware/Drawings.pdf) |
+| Earlier production planning | [#69](https://github.com/streydog-agent/modular-ups/issues/69) [PCB records](https://github.com/streydog-agent/modular-ups/tree/1b243a9223437bb2b394ae6264abda0041835a56/manufacturing/pcba/) · [#70](https://github.com/streydog-agent/modular-ups/issues/70) [Harnesses](https://github.com/streydog-agent/modular-ups/tree/1b243a9223437bb2b394ae6264abda0041835a56/manufacturing/harnesses/) · [#71](https://github.com/streydog-agent/modular-ups/issues/71) [Earlier bill of materials](https://github.com/streydog-agent/modular-ups/blob/1b243a9223437bb2b394ae6264abda0041835a56/manufacturing/purchasing/Order.csv) · [#74](https://github.com/streydog-agent/modular-ups/issues/74) [Package audit](https://github.com/streydog-agent/modular-ups/tree/1b243a9223437bb2b394ae6264abda0041835a56/manufacturing/package/) |
+| Original two-phase handoffs | [DP1 · `9989602`](https://github.com/streydog-agent/modular-ups/tree/998960286ecdc7aae940325cd10ee413f7c4364e/dual-phase/) · [DP2 · `7fcb192`](https://github.com/streydog-agent/modular-ups/tree/7fcb192cdc7b5420c7b140d3299a71171a463d19/direct-mount/) |
+
+These links are for comparison only. The earlier purchasing, fabrication, assembly and commissioning records do not apply to this branch.
+
+For offline retrieval use `git show 1b243a9:ROADMAP.md` or `git worktree add --detach ../ups-history 7fcb192`. To regenerate the original DP1 PDF from history, use the handoff's [tool requirements](https://github.com/streydog-agent/modular-ups/blob/998960286ecdc7aae940325cd10ee413f7c4364e/dual-phase/README.md) and this command sequence from a full clone. The generated PDF cites paths in that historical checkout.
+
+~~~sh
+git worktree add --detach ../ups-review 9989602
+out="$(mktemp -d)"
+(cd ../ups-review && python3 -B dual-phase/package/brief.py "$out")
+~~~

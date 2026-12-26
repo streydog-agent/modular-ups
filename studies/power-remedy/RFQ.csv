@@ -1,9 +1,0 @@
-board,refs,per_source,kit_three,manufacturer,request_code,package,requirement,evidence,open,authorized,status
-Control,C7951..C7960,10,30,Nichicon,GYF1H470MCQ1GS,6.3x7.7 standard,47uF 50V 40mOhm 1.4A 23.5uA,GYF,"verify land solder vent clearance at J105B cold Z lifetime leakage and impulse",0,HOLD
-Power,C7901..C7908,8,24,Nichicon,GYF1J121MCQ1GS,10x10 standard,120uF 63V 30mOhm 2A 75.6uA,GYF,"verify land solder vent lid ESL reverse fault ripple life and binning",0,HOLD
-Power,R7801 R7811,2,6,Vishay,TNPW0603324KBYEA,0603,324k 0.1% 10ppm/K,TNPW,"code inferred confirm feasibility voltage and assembled ratio over life",0,HOLD
-Power,R7802 R7812,2,6,Vishay,TNPW0603267KBYEA,0603,267k 0.1% 10ppm/K,TNPW,"code inferred confirm feasibility voltage and assembled ratio over life",0,HOLD
-Power,R7803 R7813,2,6,Vishay,TNPW040230K9BYED,0402,30.9k 0.1% 10ppm/K,TNPW,"code inferred confirm feasibility voltage and assembled ratio over life",0,HOLD
-Power,C7801 C7811,2,6,OPEN,OPEN,0603,100pF effective 100V C0G,Divider,"include board parasitics and differential ratio tracking over life",0,HOLD
-Power,C7802 C7812,2,6,OPEN,OPEN,0603,1912.621pF effective C0G,Divider,"custom selection match mounted transients and prove fault voltage",0,HOLD
-Power,C502 R580,0,0,DELETE,DELETE,none,delete branch,R2,"direct bus proof redesign required",0,HOLD

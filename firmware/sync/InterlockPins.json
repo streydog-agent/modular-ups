@@ -1,0 +1,346 @@
+{
+  "U1802": [
+    "CK_TDO",
+    "V3V3",
+    "PGND",
+    "XO_100M",
+    "CLK_RX",
+    "V3V3",
+    "V3V3",
+    null,
+    null,
+    null,
+    "CLK_FB",
+    "CLK_TX_S",
+    "CK_PHASE_OK",
+    "UVLO_D",
+    "V3V3",
+    "CK_SN_N",
+    null,
+    "V3V3",
+    "V3V3",
+    "CLK_RST_N",
+    null,
+    "PGND",
+    "CK_DONE",
+    "V3V3",
+    "CK_PROGRAM_N",
+    "CK_JTAGEN",
+    null,
+    null,
+    "CK_TMS",
+    "CK_TCK",
+    "V3V3",
+    "CK_TDI",
+    "PGND"
+  ],
+  "C1804": [
+    "V3V3",
+    "PGND"
+  ],
+  "C8301": [
+    "V3V3",
+    "PGND"
+  ],
+  "C8302": [
+    "V3V3",
+    "PGND"
+  ],
+  "C8303": [
+    "V3V3",
+    "PGND"
+  ],
+  "C8304": [
+    "V3V3",
+    "PGND"
+  ],
+  "C8305": [
+    "V3V3",
+    "PGND"
+  ],
+  "C8306": [
+    "V3V3",
+    "PGND"
+  ],
+  "C8307": [
+    "V3V3",
+    "PGND"
+  ],
+  "C1805": [
+    "V3V3",
+    "PGND"
+  ],
+  "R1801": [
+    "CLK_TX_S",
+    "SYNCIN"
+  ],
+  "R1805": [
+    "CK_PHASE_OK",
+    "PGND"
+  ],
+  "X1801": [
+    "V3V3",
+    "PGND",
+    "XO_100M",
+    "V3V3"
+  ],
+  "C8308": [
+    "V3V3",
+    "PGND"
+  ],
+  "TP8310": [
+    "CK_TMS"
+  ],
+  "TP8311": [
+    "CK_TCK"
+  ],
+  "TP8312": [
+    "CK_TDI"
+  ],
+  "TP8313": [
+    "CK_TDO"
+  ],
+  "R8300": [
+    "CK_TCK",
+    "PGND"
+  ],
+  "R8301": [
+    "CK_JTAGEN",
+    "V3V3"
+  ],
+  "R8302": [
+    "CK_PROGRAM_N",
+    "V3V3"
+  ],
+  "R8303": [
+    "CK_DONE",
+    "V3V3"
+  ],
+  "R8304": [
+    "CK_SN_N",
+    "V3V3"
+  ],
+  "U1806": [
+    "PGND",
+    "CLK_RST_N",
+    "V3V3"
+  ],
+  "C8309": [
+    "V3V3",
+    "PGND"
+  ],
+  "U1803": [
+    "PGND",
+    "SYNCIN",
+    "CLK_RST_N",
+    "PGND",
+    "CK_WD_OK",
+    "WD_C",
+    "WD_RC",
+    "V3V3"
+  ],
+  "R1804": [
+    "V3V3",
+    "WD_RC"
+  ],
+  "C1807": [
+    "WD_RC",
+    "WD_C"
+  ],
+  "C1808": [
+    "V3V3",
+    "PGND"
+  ],
+  "U1807": [
+    "SYNCOUT",
+    "PGND",
+    "NFAULT_D",
+    "DRIVE_OK",
+    "V3V3",
+    "CLK_FB"
+  ],
+  "C1806": [
+    "V3V3",
+    "PGND"
+  ],
+  "R8305": [
+    "NFAULT_D",
+    "PGND"
+  ],
+  "U1805": [
+    "CLK_OK",
+    "PGND",
+    "FAST_PLUS",
+    "FAST_SAFE",
+    "V3V3",
+    "CLK_BAD"
+  ],
+  "C1809": [
+    "V3V3",
+    "PGND"
+  ],
+  "U507": [
+    "BIAS_OK",
+    "HARD_OK",
+    null,
+    "POWER_OK",
+    "FAST_SAFE",
+    "SAFE_COMB",
+    "PGND",
+    "PRE_OK",
+    "SAFE_COMB",
+    "CLK_RST_N",
+    null,
+    "ENROLLED",
+    "CLOCK_CLEAR_N",
+    "V3V3"
+  ],
+  "C8310": [
+    "V3V3",
+    "PGND"
+  ],
+  "R8306": [
+    "HARD_OK",
+    "PGND"
+  ],
+  "U612": [
+    "PRE_OK",
+    "V3V3",
+    "AUX_ARM",
+    "V3V3",
+    "UVLO_D",
+    null,
+    "PGND",
+    null,
+    "PWM_PERMIT",
+    "V3V3",
+    "RUN_ARM",
+    "V3V3",
+    "RUN_OK",
+    "V3V3"
+  ],
+  "C8311": [
+    "V3V3",
+    "PGND"
+  ],
+  "TP8314": [
+    "ENROLLED"
+  ],
+  "R706": [
+    "ENROLLED",
+    "PGND"
+  ],
+  "TP8315": [
+    "AUX_ARM"
+  ],
+  "R8307": [
+    "AUX_ARM",
+    "PGND"
+  ],
+  "TP8316": [
+    "RUN_ARM"
+  ],
+  "R8308": [
+    "RUN_ARM",
+    "PGND"
+  ],
+  "U617": [
+    "CK_PHASE_OK",
+    "CK_WD_OK",
+    "UVLO_D",
+    "CLK_OK",
+    "DRIVE_OK",
+    "RUN_OK",
+    "PGND",
+    "PWM_DRV",
+    "PWM_PERMIT",
+    "CLK_HELD",
+    "PWM_REQ",
+    "CLK_OK",
+    "CLK_RST_N",
+    "V3V3"
+  ],
+  "C8312": [
+    "V3V3",
+    "PGND"
+  ],
+  "R1806": [
+    "CLK_OK",
+    "PGND"
+  ],
+  "R704": [
+    "PWM_REQ",
+    "PGND"
+  ],
+  "JP602": [
+    "PWM_DRV",
+    "EN_PWM"
+  ],
+  "R8309": [
+    "EN_PWM",
+    "PGND"
+  ],
+  "R8310": [
+    "POWER_OK",
+    "PGND"
+  ],
+  "R8311": [
+    "V3V3",
+    "INPUT_LOSS"
+  ],
+  "U631": [
+    "HELD_CLR_N",
+    "CK_READY",
+    "PWM_REQ",
+    "V3V3",
+    "CLK_HELD",
+    null,
+    "PGND",
+    null,
+    null,
+    "V3V3",
+    "PGND",
+    "PGND",
+    "V3V3",
+    "V3V3"
+  ],
+  "U632": [
+    "CLOCK_CLEAR_N",
+    "POWER_OK",
+    "HELD_CLR_N",
+    "CLK_OK",
+    "HARD_OK",
+    "CK_READY",
+    "PGND",
+    "CK_LOST",
+    "CLK_BAD",
+    "CLK_HELD",
+    null,
+    "PGND",
+    "PGND",
+    "V3V3"
+  ],
+  "U633": [
+    null,
+    "BR_CLEAR",
+    "PGND",
+    "CLOCK_CLEAR_N",
+    "V3V3"
+  ],
+  "U634": [
+    "FAST_TRIP",
+    "BRANCH_TRIP",
+    "TRIP_BASE",
+    "TRIP_BASE",
+    "CK_LOST",
+    "TRIP_PRE",
+    "PGND",
+    "FAST_PLUS",
+    "TRIP_PRE",
+    "INPUT_LOSS",
+    "SUPPLY_TRIP",
+    "PACK_OC",
+    "PATH_OC",
+    "V3V3"
+  ]
+}

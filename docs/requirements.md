@@ -1,0 +1,32 @@
+# System requirements and release status
+
+[Hardware](../README.md) · [Design review](design.md) · [Stage decisions](Signoff.csv) · [Original Rev D specification](specification.md)
+
+**Engineering HOLD.** The [stage register](Signoff.csv) has no signed approvals. Inert physical fit is pending. Manufacture is held at zero units and every electrical stage at zero joules. No procurement, fabrication, assembly, programming, battery connection or energized operation is approved. Leave **JP602, R535, R546, R8405 and R8408 open**.
+
+## Scope of this review
+
+The original 56-section specification records the broader concept. Its proposed ratings, live exchange, accessories and expansion options do not apply to this three-station study.
+
+| Area | Review boundary and missing evidence |
+| --- | --- |
+| Energy | One isolated battery per source, one current request per battery and a shared nominal 48 V bus. The 240 W DC per source and 450 W AC system targets have no released setting. Battery profiles, harness limits, calibrated trips and an independent load stop remain open. |
+| Faults | A coherent clock return can pass with a missing conversion. Verify both gate pairs and signed currents independently. A break at R580 can leave C502 charged and remove absorption. Prove interruption, isolation and discharge for each segment. |
+| Service | Cold service only. A missing through-path, live loss or phase failure requires a latched stop. No automatic restart, hot exchange or live reassignment. A verified cold vacancy leaves both phase slots vacant. |
+| Transport | Three 86 mm stations, one head, one tail and six clamp leads. The [case study](../mechanical/reports/Case.csv) gives 19.835 L nominal and 20.069 L at independent upper tolerances. Complete installed fit below 20 L remains unproven. |
+
+See the original [protection tests](specification.md#30-release-tests-for-the-core-protections), [open findings](specification.md#43-review-closure-and-added-tests), [broken conductors](specification.md#51-broken-conductors-and-fault-containment) and [dock qualification](specification.md#55-dock-and-enclosure-qualification). Reconcile those requirements against the [current design evidence](design.md) before proposing a decision.
+
+## Manufacturing and independent review
+
+Start with [Power and Control parts](../electronics/Parts.csv), [pin assignments](../electronics/Pins.csv), [via review](../electronics/PowerVias.csv) and [station hardware changes](../mechanical/reports/Delta.csv). These cover part of the design. Neither a complete purchase list nor a fabrication package has been released. Earlier CAM, harness routes and component totals belong to different hardware.
+
+For a future review identify the exact Git commit, scope, lot, serials, population, software, fixture, instrument calibration, energy bounds and abort criteria. Keep signed decisions and raw records with the applicable configuration. Each stage requires independent approval. A merged change, closed issue or passing offline check cannot grant permission for physical work.
+
+| Decision | Issue | Earlier evidence to reconcile |
+| --- | --- | --- |
+| Requirements and independent safety | [#1](https://github.com/streydog-agent/modular-ups/issues/1), [#3](https://github.com/streydog-agent/modular-ups/issues/3), [#19](https://github.com/streydog-agent/modular-ups/issues/19) | [Requirements matrix](https://github.com/streydog-agent/modular-ups/blob/1b243a9223437bb2b394ae6264abda0041835a56/studies/requirements/Matrix.csv) · [Fixture and evidence contract](https://github.com/streydog-agent/modular-ups/tree/1b243a9223437bb2b394ae6264abda0041835a56/studies/stage-permissions/) |
+| Inert fit and limited lot | [#58](https://github.com/streydog-agent/modular-ups/issues/58), [#25](https://github.com/streydog-agent/modular-ups/issues/25) | [Fixture proposals](https://github.com/streydog-agent/modular-ups/tree/1b243a9223437bb2b394ae6264abda0041835a56/studies/inert-evidence/) · [Prototype corrections](https://github.com/streydog-agent/modular-ups/blob/1b243a9223437bb2b394ae6264abda0041835a56/reviews/prototype/Corrections.md) |
+| Build records and independent repeat | [#73](https://github.com/streydog-agent/modular-ups/issues/73), [#77](https://github.com/streydog-agent/modular-ups/issues/77) | [Blank traveler](https://github.com/streydog-agent/modular-ups/blob/1b243a9223437bb2b394ae6264abda0041835a56/manufacturing/build-test/forms/Traveler.csv) · [Test register](https://github.com/streydog-agent/modular-ups/blob/1b243a9223437bb2b394ae6264abda0041835a56/manufacturing/build-test/Tests.csv) |
+
+[Find the original drawings, review packages and issue index](workflow.md#earlier-records).
