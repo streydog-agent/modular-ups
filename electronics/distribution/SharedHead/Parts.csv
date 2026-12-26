@@ -1,0 +1,93 @@
+Sheet,Ref,Value,Candidate_MPN,Grade_or_task,Status,Role
+CarrierFeed,F2101,Collector fuse,OPEN,Engineering requirement only,HOLD,"DC rating, breaking capacity and selectivity open."
+CarrierFeed,R2101,0.2 mΩ / 4T,OPEN,Engineering requirement only,HOLD,Four-terminal shunt. Use separate Kelvin routes with protected sense leads.
+CarrierFeed,F2501,Feed fuse,OPEN,Engineering requirement only,HOLD,DC fuse coordination and inrush open.
+CarrierFeed,K2501,NO feed and mirror,OPEN,Engineering requirement only,HOLD,"Monitored, normally open feed. Independent interrupt and mirror required."
+CarrierFeed,R2501,WSK25125L000DEA,WSK25125L000DEA,Catalog candidate,HOLD,Four-terminal shunt. Use separate Kelvin routes with protected sense leads.
+CarrierFeed,U91011,Guard and shunt readback,OPEN,Engineering requirement only,HOLD,"Protected, separately fused Kelvin inputs. Include startup authority from the cold path, run current proof, monitor loss, independent OV and default-open transfer."
+CarrierFeed,U91001,iQE48017A120V-001-R,iQE48017A120V-001-R,Catalog candidate,HOLD,"Existing carrier U2501, 36–75 V to 12 V, 17 A nominal. Tie senses at terminals and leave trim open."
+CarrierFeed,R2504,OPEN / DNP,DNP,Leave absent,DNP,Physical inhibit
+CarrierFeed,C91001,1u 100V,OPEN,"X7R 100 V, verify surge margin",HOLD,Local capacitance
+CarrierFeed,C91002,100n 100V,OPEN,"X7R 100 V, verify surge margin",HOLD,Local capacitance
+CarrierFeed,C91003,22u 25V,OPEN,"X7R 25 V, bias and RMS qualification open",HOLD,Local capacitance
+CarrierFeed,C91004,100n 25V,OPEN,"X7R 25 V, bias and RMS qualification open",HOLD,Local capacitance
+Rail5,U91002,TPSM843A26RDGR,TPSM843A26RDGR,Catalog candidate,HOLD,"16 A integrated-inductor buck, RDG-25. Keep BP5, SW and BOOT open. Sense output at positive filter and Kelvin return."
+Rail5,R91501,68k1 DNP,DNP,Leave absent,DNP,Physical inhibit
+Rail5,R91502,10k0,TNPW060310K0BEEA,0.1% 25 ppm/K. Require 1% total.,HOLD,"Setpoint, control or bias"
+Rail5,R91503,11k8,TNPW060311K8BEEA,0.1% 25 ppm/K. Require 1% total.,HOLD,"Setpoint, control or bias"
+Rail5,R91504,18k2,TNPW060318K2BEEA,0.1% 25 ppm/K. Require 1% total.,HOLD,"Setpoint, control or bias"
+Rail5,U91590,Protected launch,OPEN,Engineering requirement only,HOLD,"Nonconverting output path. DC fuse, reverse blocking, current limit, independent window, latch and fail-low indication. Ratings and host open."
+Rail5,R91505,9k00,PLT0603Z9001LST1,0.01% 5 ppm/K. Require 0.05% total.,HOLD,"Setpoint, control or bias"
+Rail5,R91506,1k00,PLT0603Z1001LST1,0.01% 5 ppm/K. Require 0.05% total.,HOLD,"Setpoint, control or bias"
+Rail5,R91507,10k0,TNPW060310K0BEEA,0.1% 25 ppm/K. Require 1% total.,HOLD,"Setpoint, control or bias"
+Rail5,C91501,22u,OPEN,"X7R 25 V, bias and RMS qualification open",HOLD,Local capacitance
+Rail5,C91502,22u,OPEN,"X7R 25 V, bias and RMS qualification open",HOLD,Local capacitance
+Rail5,C91503,10u,OPEN,"X7R 25 V, bias and RMS qualification open",HOLD,Local capacitance
+Rail5,C91504,10u,OPEN,"X7R 25 V, bias and RMS qualification open",HOLD,Local capacitance
+Rail5,C91505,1u,OPEN,"X7R 25 V, bias and RMS qualification open",HOLD,Local capacitance
+Rail5,C91506,1u,OPEN,"X7R 25 V, bias and RMS qualification open",HOLD,Local capacitance
+Rail5,C91507,100n,OPEN,"X7R 25 V, bias and RMS qualification open",HOLD,Local capacitance
+Rail5,C91508,100n,OPEN,"X7R 25 V, bias and RMS qualification open",HOLD,Local capacitance
+Rail5,C91509,100n,OPEN,"X7R 25 V, bias and RMS qualification open",HOLD,Local capacitance
+Rail5,C91510,100n,OPEN,"X7R 25 V, bias and RMS qualification open",HOLD,Local capacitance
+Rail5,C91511,100n,OPEN,"X7R 25 V, bias and RMS qualification open",HOLD,Local capacitance
+Rail5,C91512,47u,OPEN,"X7R 10 V, verify effective capacitance",HOLD,Local capacitance
+Rail5,C91513,47u,OPEN,"X7R 10 V, verify effective capacitance",HOLD,Local capacitance
+Rail5,C91514,47u,OPEN,"X7R 10 V, verify effective capacitance",HOLD,Local capacitance
+Rail5,C91515,47u,OPEN,"X7R 10 V, verify effective capacitance",HOLD,Local capacitance
+Rail5,C91516,47u,OPEN,"X7R 10 V, verify effective capacitance",HOLD,Local capacitance
+Rail5,C91517,47u,OPEN,"X7R 10 V, verify effective capacitance",HOLD,Local capacitance
+Rail5,C91518,47u,OPEN,"X7R 10 V, verify effective capacitance",HOLD,Local capacitance
+Rail5,C91519,47u,OPEN,"X7R 10 V, verify effective capacitance",HOLD,Local capacitance
+Rail3V3,U91003,TPSM843A26RDGR,TPSM843A26RDGR,Catalog candidate,HOLD,"16 A integrated-inductor buck, RDG-25. Keep BP5, SW and BOOT open. Sense output at positive filter and Kelvin return."
+Rail3V3,R91601,68k1 DNP,DNP,Leave absent,DNP,Physical inhibit
+Rail3V3,R91602,10k0,TNPW060310K0BEEA,0.1% 25 ppm/K. Require 1% total.,HOLD,"Setpoint, control or bias"
+Rail3V3,R91603,11k8,TNPW060311K8BEEA,0.1% 25 ppm/K. Require 1% total.,HOLD,"Setpoint, control or bias"
+Rail3V3,R91604,18k2,TNPW060318K2BEEA,0.1% 25 ppm/K. Require 1% total.,HOLD,"Setpoint, control or bias"
+Rail3V3,U91690,Protected launch,OPEN,Engineering requirement only,HOLD,"Nonconverting output path. DC fuse, reverse blocking, current limit, independent window, latch and fail-low indication. Ratings and host open."
+Rail3V3,R91605,5k69,PLT0603Z5691LST1,0.01% 5 ppm/K. Require 0.05% total.,HOLD,"Setpoint, control or bias"
+Rail3V3,R91606,1k00,PLT0603Z1001LST1,0.01% 5 ppm/K. Require 0.05% total.,HOLD,"Setpoint, control or bias"
+Rail3V3,R91607,10k0,TNPW060310K0BEEA,0.1% 25 ppm/K. Require 1% total.,HOLD,"Setpoint, control or bias"
+Rail3V3,C91601,22u,OPEN,"X7R 25 V, bias and RMS qualification open",HOLD,Local capacitance
+Rail3V3,C91602,22u,OPEN,"X7R 25 V, bias and RMS qualification open",HOLD,Local capacitance
+Rail3V3,C91603,10u,OPEN,"X7R 25 V, bias and RMS qualification open",HOLD,Local capacitance
+Rail3V3,C91604,10u,OPEN,"X7R 25 V, bias and RMS qualification open",HOLD,Local capacitance
+Rail3V3,C91605,1u,OPEN,"X7R 25 V, bias and RMS qualification open",HOLD,Local capacitance
+Rail3V3,C91606,1u,OPEN,"X7R 25 V, bias and RMS qualification open",HOLD,Local capacitance
+Rail3V3,C91607,100n,OPEN,"X7R 25 V, bias and RMS qualification open",HOLD,Local capacitance
+Rail3V3,C91608,100n,OPEN,"X7R 25 V, bias and RMS qualification open",HOLD,Local capacitance
+Rail3V3,C91609,100n,OPEN,"X7R 25 V, bias and RMS qualification open",HOLD,Local capacitance
+Rail3V3,C91610,100n,OPEN,"X7R 25 V, bias and RMS qualification open",HOLD,Local capacitance
+Rail3V3,C91611,100n,OPEN,"X7R 25 V, bias and RMS qualification open",HOLD,Local capacitance
+Rail3V3,C91612,47u,OPEN,"X7R 10 V, verify effective capacitance",HOLD,Local capacitance
+Rail3V3,C91613,47u,OPEN,"X7R 10 V, verify effective capacitance",HOLD,Local capacitance
+Rail3V3,C91614,47u,OPEN,"X7R 10 V, verify effective capacitance",HOLD,Local capacitance
+Rail3V3,C91615,47u,OPEN,"X7R 10 V, verify effective capacitance",HOLD,Local capacitance
+Rail3V3,C91616,47u,OPEN,"X7R 10 V, verify effective capacitance",HOLD,Local capacitance
+Rail3V3,C91617,47u,OPEN,"X7R 10 V, verify effective capacitance",HOLD,Local capacitance
+Rail3V3,C91618,47u,OPEN,"X7R 10 V, verify effective capacitance",HOLD,Local capacitance
+Rail3V3,C91619,47u,OPEN,"X7R 10 V, verify effective capacitance",HOLD,Local capacitance
+Rail10V5,U91004,TPS552892RYQR,TPS552892RYQR,Catalog candidate,HOLD,"RYQ-21 four-switch buck-boost. Internal VCC, FPWM. ISP and ISN at VOUT. Require external current protection."
+Rail10V5,R91701,68k1 DNP,DNP,Leave absent,DNP,Physical inhibit
+Rail10V5,R91702,10k0,TNPW060310K0BEEA,0.1% 25 ppm/K. Require 1% total.,HOLD,"Setpoint, control or bias"
+Rail10V5,R91703,49k9,TNPW060349K9BEEA,0.1% 25 ppm/K. Require 1% total.,HOLD,"Setpoint, control or bias"
+Rail10V5,C91701,10u 10V,OPEN,"X7R 10 V, verify effective capacitance",HOLD,Local capacitance
+Rail10V5,R91704,10k0,TNPW060310K0BEEA,0.1% 25 ppm/K. Require 1% total.,HOLD,"Setpoint, control or bias"
+Rail10V5,U91790,Protected launch,OPEN,Engineering requirement only,HOLD,"Nonconverting output path. DC fuse, reverse blocking, current limit, independent window, latch and fail-low indication. Ratings and host open."
+Rail10V5,R91705,9k42,PLT0603Z9421LST1,0.01% 5 ppm/K. Require 0.05% total.,HOLD,"Setpoint, control or bias"
+Rail10V5,R91706,1k20,PLT0603Z1201LST1,0.01% 5 ppm/K. Require 0.05% total.,HOLD,"Setpoint, control or bias"
+Rail10V5,R91707,10k0,TNPW060310K0BEEA,0.1% 25 ppm/K. Require 1% total.,HOLD,"Setpoint, control or bias"
+Rail10V5,C91702,10n,OPEN,"C0G 25 V 5%, compensation trial",HOLD,Local capacitance
+Rail10V5,C91703,22p,OPEN,"C0G 25 V 5%, compensation trial",HOLD,Local capacitance
+Rail10V5,C91704,100n,OPEN,"X7R 25 V, bias and RMS qualification open",HOLD,Local capacitance
+Rail10V5,L91701,4u7,XAL7070-472ME,TI Table 8-2 candidate. Verify hot L and saturation.,HOLD,Power inductor
+Rail10V5,C91705,100n,OPEN,"X7R 25 V, bias and RMS qualification open",HOLD,Local capacitance
+Rail10V5,C91706,22u,OPEN,"X7R 25 V, bias and RMS qualification open",HOLD,Local capacitance
+Rail10V5,C91707,22u,OPEN,"X7R 25 V, bias and RMS qualification open",HOLD,Local capacitance
+Rail10V5,C91708,22u,OPEN,"X7R 25 V, bias and RMS qualification open",HOLD,Local capacitance
+Rail10V5,C91709,100n,OPEN,"X7R 25 V, bias and RMS qualification open",HOLD,Local capacitance
+Rail10V5,C91710,22u,OPEN,"X7R 25 V, bias and RMS qualification open",HOLD,Local capacitance
+Rail10V5,C91711,22u,OPEN,"X7R 25 V, bias and RMS qualification open",HOLD,Local capacitance
+Rail10V5,C91712,22u,OPEN,"X7R 25 V, bias and RMS qualification open",HOLD,Local capacitance
+Rail10V5,C91713,22u,OPEN,"X7R 25 V, bias and RMS qualification open",HOLD,Local capacitance
+Rail10V5,C91714,100n,OPEN,"X7R 25 V, bias and RMS qualification open",HOLD,Local capacitance
