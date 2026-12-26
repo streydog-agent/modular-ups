@@ -1,0 +1,14 @@
+item,source,output,controller_endpoint,component_candidate,design_envelope,USD_estimate_each,reference,status
+Run converter,F2501 K2501 R2501 48V,12V AUX12/AUX_R,external from BUS48,TEN 100-4812,100W class; derate to 75W budget after fit and thermal review,128,https://www.tracopower.com/products/ten100.pdf,HOLD footprint and approval
+Cold supply,separate isolated protected startup,12V AUX12/AUX_R,monitored OR transfer outside PCB,unselected,0W approved; no battery starter,,engineering/BASELINE.md,HOLD safety supply
+Head primary,HEAD_F and AUX_R,5V HEAD_5V/HEAD_RET,J2204,TMR 3-1211,3W candidate; budget 0.20A after protection,14,https://www.tracopower.com/products/tmr3.pdf,HOLD
+Head regulator,HEAD_5V/HEAD_RET,3.3V HEAD_3V3/HEAD_RET,U2203 and J2205,TPS7A2033PDBVR,0.20A test envelope below 300mA rating; 0.34W at 5V,0,https://www.ti.com/lit/ds/symlink/tps7a20.pdf,HOLD
+RUN A,HEAD_F and AUX_R,5V RUN5_A/RUN_R_A,J2607.1/4,TMR 3-1211,0.10A screen; separate island,14,https://www.tracopower.com/products/tmr3.pdf,HOLD
+RUN B,HEAD_F and AUX_R,5V RUN5_B/RUN_R_B,J2608.1/4,TMR 3-1211,0.10A screen; separate island,14,https://www.tracopower.com/products/tmr3.pdf,HOLD
+CAN,protected AUX12 and AUX_R,5V CAN_HEAD/AUX_R,J2209.1/4,TSR 1-2450,nonisolated only within AUX_R domain; 0.15A screen,7,https://www.tracopower.com/products/tsr1.pdf,HOLD need P4-open monitor
+Meter,HEAD_F and AUX_R,5V BUS_5V/BUS_RET,J2101.1/2,TMR 3-1211,0.08A test envelope; secondary references BUS_RET,14,https://www.tracopower.com/products/tmr3.pdf,HOLD
+Serial reference,Field.F3801 D3801 U3802,5V CLK5_ISO/CLK_R_ISO,ClockHead J3805 only,TMR 3-1211 + TPS2553DBVR,independent 0.6A nameplate upstream; limit and OC telemetry open,15,https://www.ti.com/lit/ds/symlink/tps2553.pdf,HOLD
+DOCK and HEALTH,separate protected tees,two independent 6V excitation and 5V supplies,Field.J5100 and J5120,unselected,do not bond either loop return to any other rail,,Field.kicad_sch,HOLD
+Brake,independent retained bias,5V and 12V BUS_RET,Field.J5010,unselected,protected through trip and energy decay,,Field.kicad_sch,HOLD
+AC monitor,separate protected retained supply,MON_PLUS/MON_RET,J405,unselected,verify limiter and contact release through source loss,,engineering/GATES.md,HOLD
+Pod,protected isolated S10 switch,POD_AUX/POD_RET,J406.3/4,unselected,expansion only; no compact population,,l32/electrical/intended_nets.csv,HOLD

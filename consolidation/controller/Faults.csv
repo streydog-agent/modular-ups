@@ -1,0 +1,28 @@
+Pin_or_condition,Injection,Ideal_result
+Cold / keys held at rail recovery,all async clears asserted then released,no request resumes
+STOP_A,single low during pickup / all other proofs high / recovery with keys held,all pre-link requests low
+STOP_B,single low during pickup / all other proofs high / recovery with keys held,all pre-link requests low
+FIELD_A,single low during pickup / all other proofs high / recovery with keys held,all pre-link requests low
+FIELD_B,single low during pickup / all other proofs high / recovery with keys held,all pre-link requests low
+DOCK_OK,single low during pickup / all other proofs high / recovery with keys held,all pre-link requests low
+HEALTH_OK,single low during pickup / all other proofs high / recovery with keys held,all pre-link requests low
+PROFILE_OK,single low during pickup / all other proofs high / recovery with keys held,all pre-link requests low
+BANK_OK,single low during pickup / all other proofs high / recovery with keys held,all pre-link requests low
+WD_A,single low during pickup / all other proofs high / recovery with keys held,all pre-link requests low
+WD_B,single low during pickup / all other proofs high / recovery with keys held,all pre-link requests low
+V_OK,single low during pickup / all other proofs high / recovery with keys held,all pre-link requests low
+I_OK,single low during pickup / all other proofs high / recovery with keys held,all pre-link requests low
+HOT_OK,single low during pickup / all other proofs high / recovery with keys held,all pre-link requests low
+KEY_OK,single low during pickup / all other proofs high / recovery with keys held,all pre-link requests low
+LOCK_OK,single low during pickup / all other proofs high / recovery with keys held,all pre-link requests low
+SEAT_OK,single low during pickup / all other proofs high / recovery with keys held,all pre-link requests low
+FEED_OK,single low during pickup / all other proofs high / recovery with keys held,all pre-link requests low
+INV_OK,single low during pickup / all other proofs high / recovery with keys held,all pre-link requests low
+EDM_A,absent contact proof at reset,no cross-gated permission
+EDM_B,absent contact proof at reset,no cross-gated permission
+LOAD_REQ,withdrawn after pickup and reasserted,fresh reset and start required
+LOAD_REQ,held through startup,no pre-link load or AC request before fresh edge
+FEED_OK,negative control / HOLD_A stuck high,unsafe pre-link behavior detected / separate FIELD loss still clears and locks out
+FEED_OK,negative control / HOLD_A+HOLD_B stuck high,unsafe pre-link behavior detected / separate FIELD loss still clears and locks out
+INV_OK,negative control / HOLD_B stuck high,unsafe pre-link behavior detected / separate FIELD loss still clears and locks out
+INV_OK,negative control / HOLD_A+HOLD_B stuck high,unsafe pre-link behavior detected / separate FIELD loss still clears and locks out
