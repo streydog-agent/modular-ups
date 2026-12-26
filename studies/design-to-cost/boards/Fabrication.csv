@@ -1,0 +1,7 @@
+board,layers,qty,width_mm,height_mm,kit_area_in2,lot_in2,raw_max_pcs,base_usd,assumed_oz,copper_usd,min_hole_mm,hole_usd,trace_mil,trace_usd,test_usd,lead_free_hal_usd,comparison_usd,pool_qty,pool_in2,pool_usd,sources,status
+Power,4,3,68,56,17.71,50,8,79.99,2,10,0.3,10,>=7,0,0,10,109.99,,,,gp1 gpp,BENCHMARK ONLY
+Control,6,3,70,106,34.50,50,4,119.99,2,20,0.3,10,>=7,0,0,10,159.99,,,,gp1 gpp,BENCHMARK ONLY
+Supervisor,6,1,60,112,10.42,50,4,119.99,1,0,0.2,15,4,15,0,10,159.99,,,,gp1 gpp,BENCHMARK ONLY
+ClockHead,4,1,77,40,4.77,50,10,79.99,1,0,0.3,10,>=7,0,0,10,99.99,3,14.32,14.32,gp1 gpp gp2,BENCHMARK ONLY
+Carrier,2,1,60,42,3.91,50,12,39.99,2,10,1.25,0,>=7,0,20,10,79.99,,,,gp1 gpp,BENCHMARK ONLY
+Tail,2,1,56,40,3.47,50,14,39.99,1,0,0.7,0,>=7,0,20,10,69.99,3,10.42,5.21,gp1 gpp gp2,BENCHMARK ONLY
