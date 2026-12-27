@@ -1,0 +1,1942 @@
+site,group,units,function,mpn,rate,basis,cash_low,cash_plan,cash_high
+AC.Select,AC protection,1,Physical compact 450 W selector and independent actual setting readback beyond J404 isolated channels,,AC_SEL,Allowance,3.00,15.00,50.00
+AC.Shock,AC protection,1,Downstream shock and branch overcurrent hardware with test function separate from electronic limiter and J90002,,AC_SAFE,Allowance,21.00,57.00,185.00
+B10.Rsense,Internal wiring,6,Dedicated protected remote Kelvin pair cross-board beyond original links,,LEAD,Allowance,0.72,3.90,18.00
+Bank.C2101,Head guards,1,6800u 80V,LLS1K682MELB,,Counted,7.99,7.99,7.99
+Bank.C2102,Head guards,1,6800u 80V,LLS1K682MELB,,Counted,7.99,7.99,7.99
+Bank.C2103,Head guards,1,6800u 80V,LLS1K682MELB,,Counted,7.99,7.99,7.99
+Bank.C2104,Head guards,1,6800u 80V,LLS1K682MELB,,Counted,7.99,7.99,7.99
+Bank.C2105,Head guards,1,6800u 80V,LLS1K682MELB,,Counted,7.99,7.99,7.99
+Bank.C2106,Head guards,1,6800u 80V,LLS1K682MELB,,Counted,7.99,7.99,7.99
+Bank.F2111,Head guards,1,DC fuse,,FBANK,Allowance,3.00,8.00,30.00
+Bank.F2112,Head guards,1,DC fuse,,FBANK,Allowance,3.00,8.00,30.00
+Bank.F2113,Head guards,1,DC fuse,,FBANK,Allowance,3.00,8.00,30.00
+Bank.F2114,Head guards,1,DC fuse,,FBANK,Allowance,3.00,8.00,30.00
+Bank.F2115,Head guards,1,DC fuse,,FBANK,Allowance,3.00,8.00,30.00
+Bank.F2116,Head guards,1,DC fuse,,FBANK,Allowance,3.00,8.00,30.00
+Bank.K2102,Head guards,1,Main NC,,DUMP,Allowance,3.00,15.00,60.00
+Bank.K2111,Head guards,1,NC Form B switched discharge with separate status sensing,AQY410EHAX,,Counted,3.45,3.45,3.45
+Bank.K2111.LED,Head guards,1,Private LED drive and current limit,,LED_DRIVE,Allowance,0.20,0.65,2.25
+Bank.K2111.sense,Head guards,1,Actual resistor-side voltage witness with active test,,AMP,Allowance,0.60,2.75,8.00
+Bank.K2112,Head guards,1,NC Form B switched discharge with separate status sensing,AQY410EHAX,,Counted,3.46,3.46,3.46
+Bank.K2112.LED,Head guards,1,Private LED drive and current limit,,LED_DRIVE,Allowance,0.20,0.65,2.25
+Bank.K2112.sense,Head guards,1,Actual resistor-side voltage witness with active test,,AMP,Allowance,0.60,2.75,8.00
+Bank.K2113,Head guards,1,NC Form B switched discharge with separate status sensing,AQY410EHAX,,Counted,3.45,3.45,3.45
+Bank.K2113.LED,Head guards,1,Private LED drive and current limit,,LED_DRIVE,Allowance,0.20,0.65,2.25
+Bank.K2113.sense,Head guards,1,Actual resistor-side voltage witness with active test,,AMP,Allowance,0.60,2.75,8.00
+Bank.K2114,Head guards,1,NC Form B switched discharge with separate status sensing,AQY410EHAX,,Counted,3.46,3.46,3.46
+Bank.K2114.LED,Head guards,1,Private LED drive and current limit,,LED_DRIVE,Allowance,0.20,0.65,2.25
+Bank.K2114.sense,Head guards,1,Actual resistor-side voltage witness with active test,,AMP,Allowance,0.60,2.75,8.00
+Bank.K2115,Head guards,1,NC Form B switched discharge with separate status sensing,AQY410EHAX,,Counted,3.45,3.45,3.45
+Bank.K2115.LED,Head guards,1,Private LED drive and current limit,,LED_DRIVE,Allowance,0.20,0.65,2.25
+Bank.K2115.sense,Head guards,1,Actual resistor-side voltage witness with active test,,AMP,Allowance,0.60,2.75,8.00
+Bank.K2116,Head guards,1,NC Form B switched discharge with separate status sensing,AQY410EHAX,,Counted,3.46,3.46,3.46
+Bank.K2116.LED,Head guards,1,Private LED drive and current limit,,LED_DRIVE,Allowance,0.20,0.65,2.25
+Bank.K2116.sense,Head guards,1,Actual resistor-side voltage witness with active test,,AMP,Allowance,0.60,2.75,8.00
+Bank.R2103,Head guards,1,150 Ω on retained independent mechanical NC,LTO100F150R0FTE3,PULSE,Allowance,2.00,7.00,21.00
+Bank.R2104,Head guards,1,1M,RC0603FR-071ML,,Counted,0.08,0.08,0.08
+Bank.R2111,Head guards,1,10M,RC0603FR-0710ML,,Counted,0.06,0.06,0.06
+Bank.R2112,Head guards,1,10M,RC0603FR-0710ML,,Counted,0.07,0.07,0.07
+Bank.R2113,Head guards,1,10M,RC0603FR-0710ML,,Counted,0.06,0.06,0.06
+Bank.R2114,Head guards,1,10M,RC0603FR-0710ML,,Counted,0.06,0.06,0.06
+Bank.R2115,Head guards,1,10M,RC0603FR-0710ML,,Counted,0.07,0.07,0.07
+Bank.R2116,Head guards,1,10M,RC0603FR-0710ML,,Counted,0.06,0.06,0.06
+Bank.R2131,Head guards,1,1k 5W 1%,,POWER_R,Allowance,0.45,1.60,5.00
+Bank.R2132,Head guards,1,1k 5W 1%,,POWER_R,Allowance,0.45,1.60,5.00
+Bank.R2133,Head guards,1,1k 5W 1%,,POWER_R,Allowance,0.45,1.60,5.00
+Bank.R2134,Head guards,1,1k 5W 1%,,POWER_R,Allowance,0.45,1.60,5.00
+Bank.R2135,Head guards,1,1k 5W 1%,,POWER_R,Allowance,0.45,1.60,5.00
+Bank.R2136,Head guards,1,1k 5W 1%,,POWER_R,Allowance,0.45,1.60,5.00
+Bank.U90013,Head guards,1,BANK proof,,EXT,Allowance,2.50,10.00,40.00
+Brake.C5011,Head guards,1,100n,GRM188R71H104KA93D,CAP,Allowance,0.03,0.16,0.65
+Brake.C5012,Head guards,1,100n,GRM188R71H104KA93D,CAP,Allowance,0.03,0.16,0.65
+Brake.C5013,Head guards,1,1u,GRM21BR71E105KA99L,CAP,Allowance,0.03,0.16,0.65
+Brake.C5014,Head guards,1,REF5025 input or output 2.2 µF,,CAP,Allowance,0.03,0.16,0.65
+Brake.C5015,Head guards,1,REF5025 input or output 2.2 µF,,CAP,Allowance,0.03,0.16,0.65
+Brake.F5010,Head guards,1,DC fuse,,FMAIN,Allowance,5.00,24.00,70.00
+Brake.F5011,Head guards,1,DC fuse,,FMAIN,Allowance,5.00,24.00,70.00
+Brake.Q5010,Head guards,1,100 V TOLL replaces TO-220. New lands and cooling required,IPT015N10N5ATMA1,,Counted,3.54,3.54,3.54
+Brake.R5010,Head guards,1,92k total 300 ppm,,R_BRK,Allowance,3.00,5.04,10.00
+Brake.R5011,Head guards,1,92k total 300 ppm,,R_BRK,Allowance,3.00,5.04,10.00
+Brake.R5012,Head guards,1,10k total 300 ppm,,R_BRK,Allowance,3.00,5.04,10.00
+Brake.R5014,Head guards,1,4R7,,PRECR,Allowance,0.08,0.22,0.90
+Brake.R5015,Head guards,1,2R2,RC0603FR-072R2L,,Counted,0.04,0.04,0.04
+Brake.R5017,Head guards,1,10k,RC0603FR-0710KL,,Counted,0.01,0.01,0.01
+Brake.R5018,Head guards,1,732k feedback 1% installed,TNPW0603732KBEEA,PRECR,Allowance,0.08,0.22,0.90
+Brake.R5020,Head guards,1,5.6 Ω per parallel leg. 100 J group open,LTO100F5R600FTE3,PULSE,Allowance,2.00,7.00,21.00
+Brake.R5021,Head guards,1,5.6 Ω per parallel leg. 100 J group open,LTO100F5R600FTE3,PULSE,Allowance,2.00,7.00,21.00
+Brake.R5022,Head guards,1,5.6 Ω per parallel leg. 100 J group open,LTO100F5R600FTE3,PULSE,Allowance,2.00,7.00,21.00
+Brake.R5023,Head guards,1,5.6 Ω per parallel leg. 100 J group open,LTO100F5R600FTE3,PULSE,Allowance,2.00,7.00,21.00
+Brake.U5010,Head guards,1,Dedicated precision reference,REF5025EIDR,,Counted,8.29,8.29,8.29
+Brake.U5011,Head guards,1,TLV3201,TLV3201AIDBVR,,Short,1.24,1.24,1.24
+Brake.U5012,Head guards,1,UCC27511,UCC27511DBVR,,Short,0.80,0.80,0.80
+Brake.U90014,Head guards,1,Brake proof,,EXT,Allowance,2.50,10.00,40.00
+C502.C110,Station guards,6,Two formed C11000 100 x 16 x 0.40 mm straps per can,,STRAP,Allowance,5.40,30.00,114.00
+C502.Guard,Station guards,3,Lug cradle vent cowl shield ties and dry protected probe well,,INSERT,Allowance,3.60,21.00,84.00
+C502.Leads,Station guards,9,LED control pair and independent midpoint witness,,LEAD,Allowance,1.08,5.85,27.00
+C502.Lugs,Station guards,12,Individual protected sense stamping,,FOOT,Allowance,6.00,36.00,132.00
+C502.Pins,Station guards,6,Upper braze and insulated support,,FOOT,Allowance,3.00,18.00,66.00
+C502.R47K,Station guards,12,Four 47 kΩ 1206 test protection sites per station,CRCW120647K0FKEA,HV,Allowance,2.40,9.60,30.00
+CAD.A01,AC shell,4,Independent elastomer foot,,SPACER,Allowance,0.56,3.80,20.00
+CAD.A02,AC shell,4,thread reserve,,SPACER,Allowance,0.56,3.80,20.00
+CAD.A03,AC shell,4,Underside M4 stud allocation,,FAST,Allowance,0.36,1.68,8.00
+CAD.A04,AC shell,1,cold exchange only,,PANEL,Allowance,3.50,26.00,110.00
+CAD.A05,AC shell,2,Exhaust chimney cheek,,SPACER,Allowance,0.28,1.90,10.00
+CAD.A06,AC shell,1,crimp hold,,INSERT,Allowance,1.20,7.00,28.00
+CAD.A07,AC shell,1,Cold-interface support,,INSERT,Allowance,1.20,7.00,28.00
+CAD.A08,AC shell,1,J405 | Isolated monitor feed shutter,,PANEL,Allowance,3.50,26.00,110.00
+CAD.A09,AC shell,1,HOLD,,PANEL,Allowance,3.50,26.00,110.00
+CAD.A10,AC shell,1,coupler hold,,INSERT,Allowance,1.20,7.00,28.00
+CAD.A11,AC shell,2,Output inlet plenum edge,,SPACER,Allowance,0.28,1.90,10.00
+CAD.A12,AC shell,1,Independent protection lid,,INSERT,Allowance,1.20,7.00,28.00
+CAD.A13,AC shell,4,Tamper-resistant fastener,,FAST,Allowance,0.36,1.68,8.00
+CAD.A14,AC shell,6,Guard stiffener,,SPACER,Allowance,0.84,5.70,30.00
+CAD.A2,Internal wiring,6,L_IN pad joint allowance,,BEAD,Allowance,0.72,4.80,18.00
+CAD.Bay.H01,Service bay,3,FR insulating cover with integral hinge ears and blind seal seats,,INSERT,Allowance,3.60,21.00,84.00
+CAD.Bay.H02,Service bay,6,bonded fixed hinge block,,SPACER,Allowance,0.84,5.70,30.00
+CAD.Bay.H03,Service bay,3,peened 1.7 hinge pin,,SPACER,Allowance,0.42,2.85,15.00
+CAD.Bay.H04,Service bay,6,VMQ closed cell ring 25.9 OD 22.3 ID 1.25 free,,SPACER,Allowance,0.84,5.70,30.00
+CAD.Bay.H05,Service bay,3,M2.5 captive slotted screw with 1.6 neck,,SPACER,Allowance,0.42,2.85,15.00
+CAD.Bay.H06,Service bay,3,UV resistant cold service legend,,LABEL,Allowance,0.66,3.00,12.00
+CAD.Bay.H07,Service bay,6,fuse location legend,,LABEL,Allowance,1.32,6.00,24.00
+CAD.C01,Case,1,Impact floor,,PANEL,Allowance,3.50,26.00,110.00
+CAD.C03,Case,1,Support liner,,STRIP,Allowance,0.75,4.00,15.00
+CAD.C04,Case,12,Source foot pocket,,SPACER,Allowance,1.68,11.40,60.00
+CAD.C05,Case,3,Front sill buffer,,SPACER,Allowance,0.42,2.85,15.00
+CAD.C06,Case,3,Rear sill buffer,,SPACER,Allowance,0.42,2.85,15.00
+CAD.C07,Case,4,Head foot pocket,,SPACER,Allowance,0.56,3.80,20.00
+CAD.C08,Case,4,Front stiffener,,STRIP,Allowance,3.00,16.00,60.00
+CAD.C09,Case,2,Recessed latch,,LATCH,Allowance,1.50,7.00,32.00
+CAD.C10,Case,2,Rear lift-off latch,,LATCH,Allowance,1.50,7.00,32.00
+CAD.C11,Case,1,Case label,,LABEL,Allowance,0.22,1.00,4.00
+CAD.C12,Case,4,Tray lateral register,,SPACER,Allowance,0.56,3.80,20.00
+CAD.C13,Case,4,Tray axial register,,SPACER,Allowance,0.56,3.80,20.00
+CAD.C14,Case,4,Tray seat,,SPACER,Allowance,0.56,3.80,20.00
+CAD.D10,Dock,40,Insulated load stop,,SPACER,Allowance,5.60,38.00,200.00
+CAD.D11,Dock,5,Pilot 1,,PILOT,Allowance,2.25,10.00,35.00
+CAD.D12,Dock,5,Pilot 2,,PILOT,Allowance,2.25,10.00,35.00
+CAD.D13,Dock,5,Pilot bushing 1,,PILOT,Allowance,2.25,10.00,35.00
+CAD.D14,Dock,5,Pilot bushing 2,,PILOT,Allowance,2.25,10.00,35.00
+CAD.D15,Dock,5,B cassette land,,INSERT,Allowance,6.00,35.00,140.00
+CAD.D16,Dock,5,A cassette land,,INSERT,Allowance,6.00,35.00,140.00
+CAD.D17,Dock,5,Face seal / seated,,SEAL,Allowance,4.00,15.00,70.00
+CAD.D18,Dock,10,Latch keeper,,LATCH,Allowance,7.50,35.00,160.00
+CAD.D19,Dock,5,Front latch hook,,LATCH,Allowance,3.75,17.50,80.00
+CAD.D20,Dock,5,Rear latch hook,,LATCH,Allowance,3.75,17.50,80.00
+CAD.D21,Dock,10,Draw cartridge with captive lock,,LOCK,Allowance,30.00,120.00,450.00
+CAD.F06,Station shells,4,M2 x 6 socket screw,,FAST,Allowance,0.36,1.68,8.00
+CAD.F08,Station shells,32,M2 x 8 socket screw,,FAST,Allowance,2.88,13.44,64.00
+CAD.G01,Tail and guards,2,Clock | insulating blank,,SPACER,Allowance,0.28,1.90,10.00
+CAD.G02,Tail and guards,1,Plain nonconducting blank,,SPACER,Allowance,0.14,0.95,5.00
+CAD.G03,Tail and guards,2,B,,INSERT,Allowance,2.40,14.00,56.00
+CAD.G04,Tail and guards,2,Storage stripe,,LABEL,Allowance,0.44,2.00,8.00
+CAD.G05,Tail and guards,1,no end codes,,SPACER,Allowance,0.14,0.95,5.00
+CAD.G06,Tail and guards,3,J101 dead guard,,SPACER,Allowance,0.42,2.85,15.00
+CAD.G07,Tail and guards,1,Head DC guard,,SPACER,Allowance,0.14,0.95,5.00
+CAD.G08,Tail and guards,1,Inverter DC guard,,SPACER,Allowance,0.14,0.95,5.00
+CAD.H02,Head shell,1,Bank rear spreader,,PANEL,Allowance,3.50,26.00,110.00
+CAD.H05,Head shell,1,Pocketed floor,,PANEL,Allowance,3.50,26.00,110.00
+CAD.H07,Head shell,4,Isolation foot,,SPACER,Allowance,0.56,3.80,20.00
+CAD.H08,Cooling,10,Rear fin,,FIN,Allowance,1.20,7.50,30.00
+CAD.H09,Cooling,10,Lid fin,,FIN,Allowance,1.20,7.50,30.00
+CAD.H10,Head shell,1,Vent relief closure,,SPACER,Allowance,0.14,0.95,5.00
+CAD.H11,Head shell,1,Revised DC gland replacing blank,,INSERT,Allowance,1.20,7.00,28.00
+CAD.H12,Head shell,1,Revised signal gland replacing blank,,INSERT,Allowance,1.20,7.00,28.00
+CAD.H13,Head shell,1,Shielded vent seat,,SPACER,Allowance,0.14,0.95,5.00
+CAD.H14,Head shell,2,Left board cleat,,SPACER,Allowance,0.28,1.90,10.00
+CAD.H15,Head shell,2,Right board cleat,,SPACER,Allowance,0.28,1.90,10.00
+CAD.H16,Head shell,1,S18 dielectric tray,,INSERT,Allowance,1.20,7.00,28.00
+CAD.H17,Head shell,2,Bank lower saddle,,SPACER,Allowance,0.28,1.90,10.00
+CAD.H18,Dock,1,Insulated service cassette,,INSERT,Allowance,1.20,7.00,28.00
+CAD.H19,Dock,1,Dry cassette edge bead,,BEAD,Allowance,0.12,0.80,3.00
+CAD.H20,Station shells,2,Lid and base seal,,SEAL,Allowance,1.60,6.00,28.00
+CAD.H21,Head shell,2,Bank interstitial web 1,,SPACER,Allowance,0.28,1.90,10.00
+CAD.H22,Head shell,2,Bank interstitial web 2,,SPACER,Allowance,0.28,1.90,10.00
+CAD.I1,Internal wiring,3,L_IN electrical insulation,,BEAD,Allowance,0.36,2.40,9.00
+CAD.J589,Internal wiring,3,"Formed common L_IN, 3.2 x 0.30 Cu",,STRAP,Allowance,2.70,15.00,57.00
+CAD.L01,Case,1,Gasket witness,,STRIP,Allowance,0.75,4.00,15.00
+CAD.L02,Case,1,Lid rim,,STRIP,Allowance,0.75,4.00,15.00
+CAD.L04,Case,8,Protective ridge,,SPACER,Allowance,1.12,7.60,40.00
+CAD.L05,Case,1,Equipment label,,LABEL,Allowance,0.22,1.00,4.00
+CAD.L06,Case,1,Index stripe,,LABEL,Allowance,0.22,1.00,4.00
+CAD.L07,Case,2,Flat strap anchor,,STRIP,Allowance,1.50,8.00,30.00
+CAD.L08,Case,1,Webbing,,STRIP,Allowance,0.75,4.00,15.00
+CAD.L09,Case,4,Tray rim snubber,,SPACER,Allowance,0.56,3.80,20.00
+CAD.M01V,Station shells,4,Pressure vent patch,,FAST,Allowance,0.36,1.68,8.00
+CAD.M03,Internal wiring,3,"Reformed insulated OUT_AN, envelope only",,STRAP,Allowance,2.70,15.00,57.00
+CAD.M04,Internal wiring,3,"Reformed insulated OUT_K, envelope only",,STRAP,Allowance,2.70,15.00,57.00
+CAD.M06,Internal wiring,3,"Reformed insulated PGND to Control, envelope only",,STRAP,Allowance,2.70,15.00,57.00
+CAD.P01,Case,12,Source roof edge snubber,,SPACER,Allowance,1.68,11.40,60.00
+CAD.P02,Case,2,Head roof edge snubber,,SPACER,Allowance,0.28,1.90,10.00
+CAD.P03,Case,1,Lift out tray,,PANEL,Allowance,3.50,26.00,110.00
+CAD.P04,Case,1,Impact rim,,TRAY,Allowance,8.00,35.00,150.00
+CAD.P05,Case,1,Interbay wall,,STRIP,Allowance,0.75,4.00,15.00
+CAD.P06,Case,1,Tray liner,,SPACER,Allowance,0.14,0.95,5.00
+CAD.P07,Case,1,Tray liner,,SPACER,Allowance,0.14,0.95,5.00
+CAD.P08,Case,4,AC foot register,,SPACER,Allowance,0.56,3.80,20.00
+CAD.P09,Case,4,Release before lifting AC,,SPACER,Allowance,0.56,3.80,20.00
+CAD.P1,Cooling,12,"Foot bond, structural and thermally conductive, 0.20",,BEAD,Allowance,1.44,9.60,36.00
+CAD.P10,Case,4,AC carrier keeper,,SPACER,Allowance,0.56,3.80,20.00
+CAD.P11,Case,2,Drop-in harness shelf,,STRIP,Allowance,1.50,8.00,30.00
+CAD.P12,Case,5,Self-stacking spacer,,SPACER,Allowance,0.70,4.75,25.00
+CAD.P13,Case,5,Self-stacking spacer,,SPACER,Allowance,0.70,4.75,25.00
+CAD.P14,Case,5,Self-stacking spacer,,SPACER,Allowance,0.70,4.75,25.00
+CAD.P15,Case,6,Coil guide,,SPACER,Allowance,0.84,5.70,30.00
+CAD.P16,Case,6,Coil guide,,SPACER,Allowance,0.84,5.70,30.00
+CAD.P17,Case,6,Coil guide,,SPACER,Allowance,0.84,5.70,30.00
+CAD.P2,Cooling,6,"6061 open arch, height selected by measured winding assembly",,ARCH,Allowance,7.20,54.00,240.00
+CAD.P3,Cooling,6,"Compliant dielectric bed, installed 0.80, stake separately or qualify adhesive",,PAD,Allowance,1.80,9.60,42.00
+CAD.P4,Cooling,6,"Compliant masked-face locator, 0.15",,PAD,Allowance,1.80,9.60,42.00
+CAD.P5,Station shells,3,"C502 sleeve, 0.25 insulating film with vent open",,SPACER,Allowance,0.42,2.85,15.00
+CAD.P6,Station shells,6,"C502 compliant dielectric collar, take up to actual case",,SPACER,Allowance,0.84,5.70,30.00
+CAD.P7,Station shells,6,C502 insulating support to S30,,SPACER,Allowance,0.84,5.70,30.00
+CAD.P8,Station shells,3,Insulated input bus lower anchor to S04,,SPACER,Allowance,0.42,2.85,15.00
+CAD.R01,Station shells,6,J101 separate retainer allowance,,PILOT,Allowance,2.70,12.00,42.00
+CAD.R02,Station shells,6,J101 latch indication allowance,,PILOT,Allowance,2.70,12.00,42.00
+CAD.S05,Cooling,3,"Skived or extruded duct roof, base with fan pocket and integral 35 fins",,EXTR,Allowance,42.00,135.00,435.00
+CAD.S06,Station shells,12,Isolation foot,,SPACER,Allowance,1.68,11.40,60.00
+CAD.S07,Station shells,3,reduced five-lamp strip,,INSERT,Allowance,3.60,21.00,84.00
+CAD.S08,Station shells,3,Port bumper,,SPACER,Allowance,0.42,2.85,15.00
+CAD.S09,Station shells,3,Shielded vent seat,,SPACER,Allowance,0.42,2.85,15.00
+CAD.S11,Cooling,6,Plenum cheek,,SPACER,Allowance,0.84,5.70,30.00
+CAD.S12,Cooling,3,Plenum lip,,SPACER,Allowance,0.42,2.85,15.00
+CAD.S13,Cooling,3,"Duct cap and grille, machine local relief 0.25",,INSERT,Allowance,3.60,21.00,84.00
+CAD.S13G,Cooling,3,"Fan inlet seal, insulating closed-cell 39 x 39, opening D37.6, 1.05 installed nominal",,SPACER,Allowance,0.42,2.85,15.00
+CAD.S14,Cooling,9,"Fan post, VMQ, installed 7.20",,SPACER,Allowance,1.26,8.55,45.00
+CAD.S15,Cooling,3,"Short fan post, VMQ, installed 2.20",,SPACER,Allowance,0.42,2.85,15.00
+CAD.S18,Dock,6,Insulated service cassette,,INSERT,Allowance,7.20,42.00,168.00
+CAD.S19,Dock,6,Dry cassette edge bead,,BEAD,Allowance,0.72,4.80,18.00
+CAD.S20,Station shells,6,Lid and base seal,,SEAL,Allowance,4.80,18.00,84.00
+CAD.S21,Station shells,12,Control edge block,,SPACER,Allowance,1.68,11.40,60.00
+CAD.S22,Station shells,12,Power shelf,,SPACER,Allowance,1.68,11.40,60.00
+CAD.S28,Station shells,12,Leadframe retaining collar,,SPACER,Allowance,1.68,11.40,60.00
+CAD.S29,Station shells,3,Post frame seat,,SPACER,Allowance,0.42,2.85,15.00
+CAD.S30,Station shells,3,Output frame seat,,SPACER,Allowance,0.42,2.85,15.00
+CAD.SH-LF-02,Station shells,6,Cu and dielectric frame only. Shunts in Mounted,,FRAME,Allowance,12.00,66.00,228.00
+CAD.T01,Tail and guards,1,H04 | Keyed cap shell,,PANEL,Allowance,3.50,26.00,110.00
+CAD.T02,Tail and guards,1,H04 | Insulated outer lid,,INSERT,Allowance,1.20,7.00,28.00
+CAD.T03,Tail and guards,2,Cap support skid001,,SPACER,Allowance,0.28,1.90,10.00
+CAD.T04,Tail and guards,1,Terminal stripe,,LABEL,Allowance,0.22,1.00,4.00
+CAD.T05,Tail and guards,4,72,,SPACER,Allowance,0.56,3.80,20.00
+CAD.T06,Tail and guards,4,72,,SPACER,Allowance,0.56,3.80,20.00
+CAD.T07,Tail and guards,4,72,,SPACER,Allowance,0.56,3.80,20.00
+CAD.T08,Tail and guards,1,J1803 | isolated clock cassette,,INSERT,Allowance,1.20,7.00,28.00
+CAD.T09,Tail and guards,1,New keyed tail insert. Six power wells insulated. No force contacts,,INSERT,Allowance,1.20,7.00,28.00
+CAD.T1,Cooling,3,Reverse stepped Cu shoe with integral side flange,,SHOE,Allowance,9.00,69.00,300.00
+CAD.T10,Cooling,6,"Diode-tab dielectric, 1.00, different widths",,PAD,Allowance,1.80,9.60,42.00
+CAD.T2,Cooling,3,"Shoe to S05 interface, 0.20",,PAD,Allowance,0.90,4.80,21.00
+CAD.T3,Cooling,6,"Reverse dielectric, 0.45, two different footprints",,PAD,Allowance,1.80,9.60,42.00
+CAD.T4,Cooling,12,"Upper switch TIM, 0.30",,PAD,Allowance,3.60,19.20,84.00
+CAD.T5,Cooling,24,"Dielectric compound, 0.175 beneath AlN, 0.10 above",,BEAD,Allowance,2.88,19.20,72.00
+CAD.T6,Cooling,12,"Insulating AlN, two each 5.2 x 2.5 and 4.6 x 1.7, thickness 0.50",,CERAMIC,Allowance,10.80,60.00,264.00
+CAD.T7,Cooling,3,"Stepped Cu cap, 4.65 main, four local feet",,SHOE,Allowance,9.00,69.00,300.00
+CAD.T8,Cooling,3,Insulating edge guard,,PAD,Allowance,0.90,4.80,21.00
+CAD.T9,Cooling,3,"Cap to S05 interface, 0.20",,PAD,Allowance,0.90,4.80,21.00
+CAD.W01,Service bay,12,soldered rear joint allocation,,BOOT,Allowance,4.20,24.00,96.00
+CAD.W02,Service bay,6,line-side dielectric over-sleeve,,BOOT,Allowance,2.10,12.00,48.00
+CAD.W03,Service bay,12,potted terminal boot,,BOOT,Allowance,4.20,24.00,96.00
+CAD.W04,Service bay,3,Q90009.2 contact seat,,BOOT,Allowance,1.05,6.00,24.00
+CAD.W05,Service bay,3,insulated K501.2 foot,,BOOT,Allowance,1.05,6.00,24.00
+CAD.W06,Service bay,3,J104.1 double wire joint,,BOOT,Allowance,1.05,6.00,24.00
+CAD.W07,Service bay,3,T14 split cable stay,,BOOT,Allowance,1.05,6.00,24.00
+CAD.W08,Service bay,3,T15 cable stay,,BOOT,Allowance,1.05,6.00,24.00
+CAD.W09,Service bay,3,T16 cable stay,,BOOT,Allowance,1.05,6.00,24.00
+CAD.W10,Service bay,3,P1 tee shoe overmold,,BOOT,Allowance,1.05,6.00,24.00
+Carrier.FU86,Transfer,1,Independent 15 A fast-blow converter input. DC/let-through open,0324015.MXP,,Counted,2.83,2.83,2.83
+Carrier.FU86.support,Transfer,1,Insulated termination close to converter,,S3_ISO,Allowance,0.75,2.00,5.00
+Carrier.R86ab,Aux rails,2,499k + 499k TRIM pin 6 to local -Sense for 11.940 V nominal,RT0603BRD07499KL,,Counted,0.21,0.21,0.21
+Carrier.U2501,Aux rails,1,U91001 single isolated 18–75 V 12 V/10 A. H key only,UWE-12/10-Q48N-C,,Counted,72.57,72.57,72.57
+Clip.Black,Jaw harness,3,Black split jaws,BU-111-0,,Counted,14.82,14.82,14.82
+Clip.Bundle,Jaw harness,6,Hybrid jacket flex breakout splice and sealed ends. Ø6.5 trial,,JACKET,Allowance,9.60,42.00,180.00
+Clip.FSRC,Jaw harness,3,Positive post high breaking capacity DC cartridge and shielded holder,,JFS,Allowance,39.00,198.96,420.00
+Clip.Force,Jaw harness,6,One force per clip incl positive jumper. 650 mm unverified each,,WIRE10,Allowance,27.00,72.75,135.00
+Clip.Guard,Jaw harness,6,Insulated pods hinge relief keeper brake and independent lock proof,,JGUARD,Allowance,24.00,120.00,420.00
+Clip.KJ,Jaw harness,24,4.99k 1% pulse and flame rated two per K and J pickup provisional rating,ERJP06F4991V,,Counted,1.90,1.90,1.90
+Clip.NTC,Jaw harness,6,One on each independent sense jaw,NTCLE413E2103F106A,,Counted,8.82,8.82,8.82
+Clip.Posts,Jaw harness,3,Guarded M8 x 1.25 post pair unless included in approved battery,,POST,Allowance,15.00,54.00,180.00
+Clip.Red,Jaw harness,3,Red split jaws,BU-111-2,,Counted,14.82,14.82,14.82
+Clip.Sense,Jaw harness,30,Five individual signal conductors per clip at trial 650 mm each,,WIRE24,Allowance,12.68,39.44,105.65
+Clip.TH,Jaw harness,12,4.99k 0.1% pulse and flame rated one per TH and TL lead provisional rating,RA73F1J4K99BTDF,,Counted,28.68,28.68,28.68
+Clip.V,Jaw harness,12,10k 1% same duty two per V pickup provisional rating,ERJP06F1002V,,Counted,0.85,0.85,0.85
+ClockHead.C3801,ClockHead,1,100n X7R,,CAP,Allowance,0.03,0.16,0.65
+ClockHead.C3802,ClockHead,1,100n X7R,,CAP,Allowance,0.03,0.16,0.65
+ClockHead.C3803,ClockHead,1,1u X7R,,CAP,Allowance,0.03,0.16,0.65
+ClockHead.C3804,ClockHead,1,100n X7R,,CAP,Allowance,0.03,0.16,0.65
+ClockHead.C3805,ClockHead,1,100n X7R,,CAP,Allowance,0.03,0.16,0.65
+ClockHead.C3806,ClockHead,1,10u X7R,,BULK,Allowance,0.35,1.20,4.50
+ClockHead.C3807,ClockHead,1,4u7 X7R,,BULK,Allowance,0.35,1.20,4.50
+ClockHead.R3801,ClockHead,1,120R 1% 0.5W,,PRECR,Allowance,0.08,0.22,0.90
+ClockHead.R3803,ClockHead,1,10k 1%,,RES,Allowance,0.01,0.06,0.20
+ClockHead.U3801,ClockHead,1,ISO1450DW,ISO1450DW,,Counted,8.15,8.15,8.15
+ClockHead.U3805,ClockHead,1,74HC390D,74HC390D,SHAPE,Allowance,1.00,3.00,8.00
+ClockHead.X3801,ClockHead,1,ASE 10MHz 3V3,,XO,Allowance,0.95,2.00,5.00
+Collector.C90001,Head guards,1,1u,GRM21BR71E105KA99L,CAP,Allowance,0.03,0.16,0.65
+Collector.C90002,Head guards,1,100n,GRM188R71H104KA93D,CAP,Allowance,0.03,0.16,0.65
+Collector.C90003,Head guards,1,1u,GRM21BR71E105KA99L,CAP,Allowance,0.03,0.16,0.65
+Collector.C90004,Head guards,1,1u,GRM21BR71E105KA99L,CAP,Allowance,0.03,0.16,0.65
+Collector.C90005,Head guards,1,100n,GRM188R71H104KA93D,CAP,Allowance,0.03,0.16,0.65
+Collector.C90006,Head guards,1,1u,GRM21BR71E105KA99L,CAP,Allowance,0.03,0.16,0.65
+Collector.D90001,Head guards,1,Bidirectional TVS,,TVS,Allowance,0.28,1.25,4.00
+Collector.D90002,Head guards,1,Bidirectional TVS,,TVS,Allowance,0.28,1.25,4.00
+Collector.F2101,Head guards,1,DC fuse,,FMAIN,Allowance,5.00,24.00,70.00
+Collector.F2401,Head guards,1,DC fuse,,FMAIN,Allowance,5.00,24.00,70.00
+Collector.F2501,Head guards,1,DC fuse,,FMAIN,Allowance,5.00,24.00,70.00
+Collector.F5201,Head guards,1,DC fuse,,FSIG,Allowance,0.50,2.61,8.00
+Collector.F5202,Head guards,1,DC fuse,,FSIG,Allowance,0.50,2.61,8.00
+Collector.F90001,Head guards,1,DC fuse,,FSIG,Allowance,0.50,2.61,8.00
+Collector.F90002,Head guards,1,DC fuse,,FSIG,Allowance,0.50,2.61,8.00
+Collector.F90003,Head guards,1,DC fuse,,FSIG,Allowance,0.50,2.61,8.00
+Collector.F90004,Head guards,1,DC fuse,,FSIG,Allowance,0.50,2.61,8.00
+Collector.F90005,Head guards,1,DC fuse,,FSIG,Allowance,0.50,2.61,8.00
+Collector.F90006,Head guards,1,DC fuse,,FSIG,Allowance,0.50,2.61,8.00
+Collector.K2101,Head guards,1,2 NO poles,,DC2,Allowance,35.00,105.00,370.00
+Collector.K2401,Head guards,1,Safety NO,,DC1,Allowance,15.00,58.00,185.00
+Collector.K2402,Head guards,1,Precharge NO,,PRE,Allowance,8.00,39.02,100.00
+Collector.K2403,Head guards,1,Main NO,,DC1,Allowance,15.00,58.00,185.00
+Collector.K2501,Head guards,1,NO feed,,DC1,Allowance,15.00,58.00,185.00
+Collector.Q90001,Head guards,1,100 V TOLL replaces TO-220. New lands and cooling required,IPT015N10N5ATMA1,,Counted,3.54,3.54,3.54
+Collector.Q90002,Head guards,1,100 V TOLL replaces TO-220. New lands and cooling required,IPT015N10N5ATMA1,,Counted,3.54,3.54,3.54
+Collector.Q90003,Head guards,1,100 V TOLL replaces TO-220. New lands and cooling required,IPT015N10N5ATMA1,,Counted,3.54,3.54,3.54
+Collector.Q90004,Head guards,1,100 V TOLL replaces TO-220. New lands and cooling required,IPT015N10N5ATMA1,,Counted,3.54,3.54,3.54
+Collector.R2101,Head guards,1,0.2m 4T,,SHUNT,Allowance,2.50,6.50,25.00
+Collector.R2102,Head guards,1,0.2m 4T,,SHUNT,Allowance,2.50,6.50,25.00
+Collector.R2401,Head guards,1,100 Ω precharge pulse,LTO100F100R0FTE3,PULSE,Allowance,2.00,7.00,21.00
+Collector.R2501,Head guards,1,5m 4T,WSK25125L000DEA,,Short,5.03,5.03,5.03
+Collector.R90002,Head guards,1,2R2,RC0603FR-072R2L,,Counted,0.03,0.03,0.03
+Collector.R90003,Head guards,1,10R,RC0603FR-0710RL,,Counted,0.04,0.04,0.04
+Collector.R90004,Head guards,1,10k,RC0603FR-0710KL,,Counted,0.01,0.01,0.01
+Collector.R90005,Head guards,1,1M,RC0603FR-071ML,,Counted,0.07,0.07,0.07
+Collector.R90007,Head guards,1,2R2,RC0603FR-072R2L,,Counted,0.04,0.04,0.04
+Collector.R90008,Head guards,1,10R,RC0603FR-0710RL,,Counted,0.05,0.05,0.05
+Collector.R90009,Head guards,1,10k,RC0603FR-0710KL,,Counted,0.02,0.02,0.02
+Collector.R90010,Head guards,1,1M,RC0603FR-071ML,,Counted,0.08,0.08,0.08
+Collector.U90001,Head guards,1,HS pump,LTC7001IMSE#PBF,,Counted,9.38,9.38,9.38
+Collector.U90002,Head guards,1,HS pump,LTC7001IMSE#PBF,,Counted,9.38,9.38,9.38
+Control.C1801,Control,3,100n X7R,,CAP,Allowance,0.09,0.48,1.95
+Control.C1802,Control,3,100n X7R,,CAP,Allowance,0.09,0.48,1.95
+Control.C1803,Control,3,1u X7R,,CAP,Allowance,0.09,0.48,1.95
+Control.C1804,Control,3,100n X7R 10V,,CAP,Allowance,0.09,0.48,1.95
+Control.C1805,Control,3,4u7 X7R 10V,,BULK,Allowance,1.05,3.60,13.50
+Control.C1806,Control,3,100n X7R 10V,,CAP,Allowance,0.09,0.48,1.95
+Control.C1807,Control,3,1n C0G 5%,,CAP,Allowance,0.09,0.48,1.95
+Control.C1808,Control,3,100n X7R 10V,,CAP,Allowance,0.09,0.48,1.95
+Control.C1809,Control,3,100n X7R 10V,,CAP,Allowance,0.09,0.48,1.95
+Control.C530,Control,3,1u adjust L/R,,CAP,Allowance,0.09,0.48,1.95
+Control.C531,Control,3,100n U505,,CAP,Allowance,0.09,0.48,1.95
+Control.C532,Control,3,1u U532,,CAP,Allowance,0.09,0.48,1.95
+Control.C533,Control,3,4u7 effective,,BULK,Allowance,1.05,3.60,13.50
+Control.C534,Control,3,100n U533,,CAP,Allowance,0.09,0.48,1.95
+Control.C535,Control,3,100n U530,,CAP,Allowance,0.09,0.48,1.95
+Control.C536,Control,3,100n U539,,CAP,Allowance,0.09,0.48,1.95
+Control.C537,Control,3,100n stable,,CAP,Allowance,0.09,0.48,1.95
+Control.C538,Control,3,100n U531,,CAP,Allowance,0.09,0.48,1.95
+Control.C539,Control,3,1u effective,,CAP,Allowance,0.09,0.48,1.95
+Control.C540,Control,3,100n U535,,CAP,Allowance,0.09,0.48,1.95
+Control.C541,Control,3,100n U536,,CAP,Allowance,0.09,0.48,1.95
+Control.C542,Control,3,100n U537,,CAP,Allowance,0.09,0.48,1.95
+Control.C543,Control,3,100n U538,,CAP,Allowance,0.09,0.48,1.95
+Control.C544,Control,3,100n U534,,CAP,Allowance,0.09,0.48,1.95
+Control.C551,Control,3,2u2 100V,,BULK,Allowance,1.05,3.60,13.50
+Control.C631,Control,3,100n,,CAP,Allowance,0.09,0.48,1.95
+Control.C632,Control,3,100n,,CAP,Allowance,0.09,0.48,1.95
+Control.C633,Control,3,100n,,CAP,Allowance,0.09,0.48,1.95
+Control.C634,Control,3,100n,,CAP,Allowance,0.09,0.48,1.95
+Control.C701,Control,3,100n X7R,,CAP,Allowance,0.09,0.48,1.95
+Control.C702,Control,3,100n X7R,,CAP,Allowance,0.09,0.48,1.95
+Control.C703,Control,3,100n X7R,,CAP,Allowance,0.09,0.48,1.95
+Control.C704,Control,3,100n X7R,,CAP,Allowance,0.09,0.48,1.95
+Control.C705,Control,3,100n X7R,,CAP,Allowance,0.09,0.48,1.95
+Control.C706,Control,3,4u7 10V,,BULK,Allowance,1.05,3.60,13.50
+Control.C707,Control,3,100n,,CAP,Allowance,0.09,0.48,1.95
+Control.C708,Control,3,1u,,CAP,Allowance,0.09,0.48,1.95
+Control.C709,Control,3,100n,,CAP,Allowance,0.09,0.48,1.95
+Control.C710,Control,3,1u,,CAP,Allowance,0.09,0.48,1.95
+Control.C711,Control,3,100n X7R,,CAP,Allowance,0.09,0.48,1.95
+Control.C721,Control,3,1n C0G,,CAP,Allowance,0.09,0.48,1.95
+Control.C722,Control,3,1n C0G,,CAP,Allowance,0.09,0.48,1.95
+Control.C723,Control,3,1n C0G,,CAP,Allowance,0.09,0.48,1.95
+Control.C730,Control,3,100n X7R,,CAP,Allowance,0.09,0.48,1.95
+Control.C731,Control,3,100n X7R,,CAP,Allowance,0.09,0.48,1.95
+Control.C732,Control,3,100n X7R,,CAP,Allowance,0.09,0.48,1.95
+Control.C733,Control,3,100n X7R,,CAP,Allowance,0.09,0.48,1.95
+Control.C740,Control,3,10u 25V,,BULK,Allowance,1.05,3.60,13.50
+Control.C742,Control,3,22u 10V,,BULK,Allowance,1.05,3.60,13.50
+Control.C743,Control,3,22u 10V,,BULK,Allowance,1.05,3.60,13.50
+Control.C750,Control,3,10u 25V,,BULK,Allowance,1.05,3.60,13.50
+Control.C752,Control,3,22u 10V,,BULK,Allowance,1.05,3.60,13.50
+Control.C753,Control,3,22u 10V,,BULK,Allowance,1.05,3.60,13.50
+Control.C760,Control,3,100n X7R,,CAP,Allowance,0.09,0.48,1.95
+Control.C761,Control,3,100n X7R,,CAP,Allowance,0.09,0.48,1.95
+Control.C762,Control,3,100n X7R,,CAP,Allowance,0.09,0.48,1.95
+Control.C770,Control,3,100n X7R,,CAP,Allowance,0.09,0.48,1.95
+Control.C771,Control,3,100n stable,,CAP,Allowance,0.09,0.48,1.95
+Control.C773,Control,3,100n X7R,,CAP,Allowance,0.09,0.48,1.95
+Control.C774,Control,3,100n stable,,CAP,Allowance,0.09,0.48,1.95
+Control.C8200,Control,3,4u7 16V X7R,,BULK,Allowance,1.05,3.60,13.50
+Control.C8200R,Control,6,Reference bypass and output 1 µF X7R,,CAP,Allowance,0.18,0.96,3.90
+Control.C8201,Control,3,22u 25V X7R,,BULK,Allowance,1.05,3.60,13.50
+Control.C8203,Control,3,100n 16V X7R,,CAP,Allowance,0.09,0.48,1.95
+Control.C8210,Control,3,100n 16V X7R,,CAP,Allowance,0.09,0.48,1.95
+Control.C8211,Control,3,1n 100V C0G,,CAP,Allowance,0.09,0.48,1.95
+Control.C8212,Control,3,100n 16V X7R,,CAP,Allowance,0.09,0.48,1.95
+Control.C8213,Control,3,1n 50V C0G,,CAP,Allowance,0.09,0.48,1.95
+Control.C8220,Control,3,220n 16V X7R,,CAP,Allowance,0.09,0.48,1.95
+Control.C8221,Control,3,1u 16V X7R,,CAP,Allowance,0.09,0.48,1.95
+Control.C8222,Control,3,100n 16V X7R,,CAP,Allowance,0.09,0.48,1.95
+Control.C8223,Control,3,180 nF effective ±20% CMD_F to AGND,,CAP,Allowance,0.09,0.48,1.95
+Control.C8224,Control,3,100n 16V X7R,,CAP,Allowance,0.09,0.48,1.95
+Control.C8225,Control,3,100n 16V X7R,,CAP,Allowance,0.09,0.48,1.95
+Control.C8301,Control,3,100n X7R 10V,,CAP,Allowance,0.09,0.48,1.95
+Control.C8302,Control,3,100n X7R 10V,,CAP,Allowance,0.09,0.48,1.95
+Control.C8303,Control,3,100n X7R 10V,,CAP,Allowance,0.09,0.48,1.95
+Control.C8304,Control,3,100n X7R 10V,,CAP,Allowance,0.09,0.48,1.95
+Control.C8305,Control,3,100n X7R 10V,,CAP,Allowance,0.09,0.48,1.95
+Control.C8306,Control,3,100n X7R 10V,,CAP,Allowance,0.09,0.48,1.95
+Control.C8307,Control,3,100n X7R 10V,,CAP,Allowance,0.09,0.48,1.95
+Control.C8308,Control,3,100n X7R 10V,,CAP,Allowance,0.09,0.48,1.95
+Control.C8309,Control,3,100n X7R 10V,,CAP,Allowance,0.09,0.48,1.95
+Control.C8310,Control,3,100n X7R 10V,,CAP,Allowance,0.09,0.48,1.95
+Control.C8311,Control,3,100n X7R 10V,,CAP,Allowance,0.09,0.48,1.95
+Control.C8312,Control,3,100n X7R 10V,,CAP,Allowance,0.09,0.48,1.95
+Control.C8400,Control,3,1n 100V C0G,,CAP,Allowance,0.09,0.48,1.95
+Control.C8401,Control,3,100n X7R,,CAP,Allowance,0.09,0.48,1.95
+Control.C8402,Control,3,100n X7R,,CAP,Allowance,0.09,0.48,1.95
+Control.C8403,Control,3,100n X7R,,CAP,Allowance,0.09,0.48,1.95
+Control.C8404,Control,3,100n X7R,,CAP,Allowance,0.09,0.48,1.95
+Control.C8407,Control,3,100n X7R,,CAP,Allowance,0.09,0.48,1.95
+Control.D501,Control,3,100 V SMC / HOLD,,TVS,Allowance,0.84,3.75,12.00
+Control.FB701,Control,3,BLM18AG601SN1D,BLM18AG601SN1D,,Counted,0.39,0.39,0.39
+Control.Q561,Control,3,SQJQ112E,SQJQ112E,SQ,Allowance,6.00,11.67,24.00
+Control.Q562,Control,3,SQJQ112E,SQJQ112E,SQ,Allowance,6.00,11.67,24.00
+Control.R1801,Control,3,33R,,RES,Allowance,0.04,0.16,0.60
+Control.R1804,Control,3,18k2 1%,,RES,Allowance,0.03,0.17,0.60
+Control.R1805,Control,3,2k2,,RES,Allowance,0.04,0.16,0.60
+Control.R1806,Control,3,10k,,RES,Allowance,0.04,0.17,0.60
+Control.R501,Control,3,CSS4J-4026K-5L00F 4W HOLD,CSS4J-4026K-5L00F,,Counted,5.35,5.35,5.35
+Control.R530,Control,3,0R50 matched,,MATCH,Allowance,0.75,3.75,15.00
+Control.R531,Control,3,0R50 matched,,MATCH,Allowance,0.75,3.75,15.00
+Control.R532,Control,3,1R1 series ESR,,RES,Allowance,0.03,0.16,0.60
+Control.R533,Control,3,9k00 ratio,,MATCH,Allowance,0.75,3.75,15.00
+Control.R534,Control,3,1k00 ratio,,MATCH,Allowance,0.75,3.75,15.00
+Control.R536,Control,3,10k0 ratio,,MATCH,Allowance,0.75,3.75,15.00
+Control.R537,Control,3,24k0 ratio,,MATCH,Allowance,0.75,3.75,15.00
+Control.R538,Control,3,1k00 ratio,,MATCH,Allowance,0.75,3.75,15.00
+Control.R541,Control,3,10k0 0.1%,,PRECR,Allowance,0.24,0.66,2.70
+Control.R544,Control,3,12k0 ratio,,MATCH,Allowance,0.75,3.75,15.00
+Control.R545,Control,3,4k00 ratio,,MATCH,Allowance,0.75,3.75,15.00
+Control.R547,Control,3,10k0 ratio,,MATCH,Allowance,0.75,3.75,15.00
+Control.R548,Control,3,47k fail low,,RES,Allowance,0.04,0.17,0.60
+Control.R549,Control,3,47k fail high,,RES,Allowance,0.03,0.16,0.60
+Control.R550,Control,3,1k00 clamp feed,,RES,Allowance,0.04,0.17,0.60
+Control.R561,Control,3,10k,,RES,Allowance,0.04,0.16,0.60
+Control.R609,Control,3,100R 0.1%,,PRECR,Allowance,0.24,0.66,2.70
+Control.R631,Control,3,47k,,RES,Allowance,0.03,0.17,0.60
+Control.R633,Control,3,47k,,RES,Allowance,0.04,0.16,0.60
+Control.R634,Control,3,47k,,RES,Allowance,0.03,0.17,0.60
+Control.R701,Control,3,10k,,RES,Allowance,0.04,0.16,0.60
+Control.R702,Control,3,10k,,RES,Allowance,0.04,0.17,0.60
+Control.R703,Control,3,47k,,RES,Allowance,0.03,0.16,0.60
+Control.R704,Control,3,47k,,RES,Allowance,0.04,0.17,0.60
+Control.R706,Control,3,47k,,RES,Allowance,0.03,0.16,0.60
+Control.R708,Control,3,47k,,RES,Allowance,0.04,0.17,0.60
+Control.R709,Control,3,47k,,RES,Allowance,0.04,0.16,0.60
+Control.R721,Control,3,10k 0.1%,,PRECR,Allowance,0.24,0.66,2.70
+Control.R722,Control,3,10k 0.1%,,PRECR,Allowance,0.24,0.66,2.70
+Control.R723,Control,3,22k 0.1%,,PRECR,Allowance,0.24,0.66,2.70
+Control.R724,Control,3,22k 0.1%,,PRECR,Allowance,0.24,0.66,2.70
+Control.R725,Control,3,10k,,RES,Allowance,0.03,0.17,0.60
+Control.R760,Control,3,110k 0.1%,,PRECR,Allowance,0.24,0.66,2.70
+Control.R761,Control,3,10k0 0.1%,,PRECR,Allowance,0.24,0.66,2.70
+Control.R762,Control,3,120k 0.1%,,PRECR,Allowance,0.24,0.66,2.70
+Control.R763,Control,3,10k0 0.1%,,PRECR,Allowance,0.24,0.66,2.70
+Control.R764,Control,3,69k8 0.1%,,PRECR,Allowance,0.24,0.66,2.70
+Control.R765,Control,3,10k0 0.1%,,PRECR,Allowance,0.24,0.66,2.70
+Control.R766,Control,3,76k8 0.1%,,PRECR,Allowance,0.24,0.66,2.70
+Control.R767,Control,3,10k0 0.1%,,PRECR,Allowance,0.24,0.66,2.70
+Control.R768,Control,3,10k,,RES,Allowance,0.04,0.16,0.60
+Control.R769,Control,3,10k,,RES,Allowance,0.03,0.17,0.60
+Control.R770,Control,3,10k,,RES,Allowance,0.04,0.16,0.60
+Control.R771,Control,3,30k1 0.1%,,PRECR,Allowance,0.24,0.66,2.70
+Control.R772,Control,3,47k,,RES,Allowance,0.03,0.17,0.60
+Control.R774,Control,3,18k2 0.1%,,PRECR,Allowance,0.24,0.66,2.70
+Control.R775,Control,3,47k,,RES,Allowance,0.04,0.16,0.60
+Control.R780,Control,3,47k,,RES,Allowance,0.04,0.17,0.60
+Control.R781,Control,3,47k,,RES,Allowance,0.03,0.16,0.60
+Control.R782,Control,3,10k,,RES,Allowance,0.04,0.17,0.60
+Control.R783,Control,3,10k,,RES,Allowance,0.03,0.16,0.60
+Control.R8203,Control,3,UV top 24.0k,TNPW060324K0BEEA,,Counted,0.58,0.58,0.58
+Control.R8204,Control,3,UV low 10k,RT0603BRD0710KL,,Counted,0.24,0.24,0.24
+Control.R8205,Control,3,OV upper part A 24k,TNPW060324K0BEEA,,Counted,0.58,0.58,0.58
+Control.R8205b,Control,3,OV upper part B 1k2,RT0603BRD071K2L,,Counted,0.32,0.32,0.32
+Control.R8205c,Control,3,OV low 10k,RT0603BRD0710KL,,Counted,0.24,0.24,0.24
+Control.R8205d,Control,3,OV upper part C 1k,RT0603BRD071KL,,Counted,0.22,0.22,0.22
+Control.R8206,Control,3,4k7,,RES,Allowance,0.04,0.17,0.60
+Control.R820Remote3,Control,3,UV top 24.0k,TNPW060324K0BEEA,,Counted,0.58,0.58,0.58
+Control.R820Remote4,Control,3,UV low 10k,RT0603BRD0710KL,,Counted,0.24,0.24,0.24
+Control.R820Remote5,Control,3,OV upper part A 24k,TNPW060324K0BEEA,,Counted,0.58,0.58,0.58
+Control.R820Remote5b,Control,3,OV upper part B 1k2,RT0603BRD071K2L,,Counted,0.33,0.33,0.33
+Control.R820Remote5c,Control,3,OV low 10k,RT0603BRD0710KL,,Counted,0.24,0.24,0.24
+Control.R820Remote5d,Control,3,OV upper part C 1k,RT0603BRD071KL,,Counted,0.22,0.22,0.22
+Control.R8210,Control,3,1R 0.1%,,PRECR,Allowance,0.24,0.66,2.70
+Control.R8211,Control,3,1R 0.1%,,PRECR,Allowance,0.24,0.66,2.70
+Control.R8212,Control,3,11k 0.1%,,PRECR,Allowance,0.24,0.66,2.70
+Control.R8213,Control,3,10k 0.1%,,PRECR,Allowance,0.24,0.66,2.70
+Control.R8220,Control,3,10k,,RES,Allowance,0.04,0.16,0.60
+Control.R8221,Control,3,3k92 0.1%,,PRECR,Allowance,0.24,0.66,2.70
+Control.R8222,Control,3,10k0 0.1%,,PRECR,Allowance,0.24,0.66,2.70
+Control.R8224,Control,3,100k,,RES,Allowance,0.03,0.17,0.60
+Control.R8300,Control,3,4k7,,RES,Allowance,0.04,0.16,0.60
+Control.R8301,Control,3,1k,,RES,Allowance,0.03,0.17,0.60
+Control.R8302,Control,3,4k7,,RES,Allowance,0.04,0.16,0.60
+Control.R8303,Control,3,4k7,,RES,Allowance,0.04,0.17,0.60
+Control.R8304,Control,3,4k7,,RES,Allowance,0.03,0.16,0.60
+Control.R8305,Control,3,100k,,RES,Allowance,0.04,0.17,0.60
+Control.R8306,Control,3,10k,,RES,Allowance,0.03,0.16,0.60
+Control.R8307,Control,3,10k,,RES,Allowance,0.04,0.17,0.60
+Control.R8308,Control,3,10k,,RES,Allowance,0.04,0.16,0.60
+Control.R8309,Control,3,47k,,RES,Allowance,0.03,0.17,0.60
+Control.R8310,Control,3,10k,,RES,Allowance,0.04,0.16,0.60
+Control.R8311,Control,3,10k,,RES,Allowance,0.03,0.17,0.60
+Control.R8401,Control,3,1R 0.1%,,PRECR,Allowance,0.24,0.66,2.70
+Control.R8402,Control,3,1R 0.1%,,PRECR,Allowance,0.24,0.66,2.70
+Control.R8403,Control,3,10k0 0.1%,,PRECR,Allowance,0.24,0.66,2.70
+Control.R8404,Control,3,10k0 0.1%,,PRECR,Allowance,0.24,0.66,2.70
+Control.R8406,Control,3,10k0 0.1%,,PRECR,Allowance,0.24,0.66,2.70
+Control.R8407,Control,3,10k0 0.1%,,PRECR,Allowance,0.24,0.66,2.70
+Control.R8409,Control,3,10k0 0.1%,,PRECR,Allowance,0.24,0.66,2.70
+Control.R8420,Control,3,1k80 0.1%,,PRECR,Allowance,0.24,0.66,2.70
+Control.U1801,Control,3,ISO1450DW,ISO1450DW,,Counted,24.45,24.45,24.45
+Control.U1802,Control,3,LCMXO2-1200HC-6SG32I,LCMXO2-1200HC-6SG32I,,Counted,38.04,38.04,38.04
+Control.U1803,Control,3,SN74LVC1G123DCUR,SN74LVC1G123DCUR,,Short,4.64,4.64,4.64
+Control.U1805,Control,3,SN74LVC2G04DCKR,SN74LVC2G04DCKR,,Short,0.69,0.69,0.69
+Control.U1806,Control,3,TLV809EA29DCKR,TLV809EA29DCKR,,Counted,2.85,2.85,2.85
+Control.U1807,Control,3,SN74LVC2G17DCKR,SN74LVC2G17DCKR,,Short,0.84,0.84,0.84
+Control.U505,Control,3,INA241A4DDFR,INA241A4DDFR,IA,Allowance,8.40,10.50,19.50
+Control.U507,Control,3,SN74HCS21PWR,SN74HCS21PWR,,Unconfirmed,1.09,1.09,1.09
+Control.U530,Control,3,TLV3201DBVR ordering suffix trial,TLV3201AIDBVR,,Short,3.72,3.72,3.72
+Control.U531,Control,3,TLV3201DBVR ordering suffix trial,TLV3201AIDBVR,,Short,3.71,3.71,3.71
+Control.U532,Control,3,REF5025EID ordering suffix trial,REF5025EIDR,,Counted,24.87,24.87,24.87
+Control.U533,Control,3,OPA333AIDBVR,OPA333AIDBVR,,Counted,8.28,8.28,8.28
+Control.U534,Control,3,SN74HCS74PW ordering suffix trial,SN74HCS74PWR,,Counted,0.83,0.83,0.83
+Control.U535,Control,3,LTC1968IMS8 ordering suffix trial,LTC1968IMS8#PBF,,Counted,70.56,70.56,70.56
+Control.U536,Control,3,TLV3201DBVR ordering suffix trial,TLV3201AIDBVR,,Short,3.72,3.72,3.72
+Control.U537,Control,3,SN74HCS32PW ordering suffix trial,SN74HCS32PWR,,Unconfirmed,1.03,1.03,1.03
+Control.U538,Control,3,SN74HCS02PW,SN74HCS02PW,LOGIC_IC,Allowance,0.36,1.26,4.50
+Control.U539,Control,3,TLV3201DBVR ordering suffix trial,TLV3201AIDBVR,,Short,3.72,3.72,3.72
+Control.U604,Control,3,SN74LVC1G123DCUR,SN74LVC1G123DCUR,,Short,4.65,4.65,4.65
+Control.U605,Control,3,SN74LVC1G123DCUR,SN74LVC1G123DCUR,,Short,4.64,4.64,4.64
+Control.U611,Control,3,SN74HCS21PWR,SN74HCS21PWR,,Unconfirmed,1.09,1.09,1.09
+Control.U612,Control,3,SN74HCS74PWR,SN74HCS74PWR,,Counted,0.84,0.84,0.84
+Control.U617,Control,3,SN74HCS11PWR,SN74HCS11PWR,,Counted,1.38,1.38,1.38
+Control.U618,Control,3,TLV9001IDBVR,TLV9001IDBVR,,Counted,1.55,1.55,1.55
+Control.U619,Control,3,SN74LVC1G3157DCKR,SN74LVC1G3157DCKR,,Counted,0.47,0.47,0.47
+Control.U631,Control,3,SN74HCS74PW ordering suffix trial,SN74HCS74PWR,,Counted,0.83,0.83,0.83
+Control.U632,Control,3,SN74HCS08PW ordering suffix trial,SN74HCS08PWR,,Unconfirmed,1.02,1.02,1.02
+Control.U633,Control,3,SN74LVC1G04 ordering suffix trial,SN74LVC1G04DBVR,,Short,0.40,0.40,0.40
+Control.U634,Control,3,SN74HCS32PW ordering suffix trial,SN74HCS32PWR,,Unconfirmed,1.02,1.02,1.02
+Control.U701,Control,3,STM32G474RET6,STM32G474RET6,,Short,32.10,32.10,32.10
+Control.U704,Control,3,TPS3700DDCR,TPS3700DDCR,,Counted,4.77,4.77,4.77
+Control.U707,Control,3,ISO1042DWVR,ISO1042DWVR,,Short,14.96,14.96,14.96
+Control.U711,Control,3,SN74LVC244APWR,SN74LVC244APWR,,Counted,1.56,1.56,1.56
+Control.U712,Control,3,SN74LVC244APWR,SN74LVC244APWR,,Counted,1.56,1.56,1.56
+Control.U714,Control,3,TPS3700DDCR,TPS3700DDCR,,Counted,4.78,4.78,4.78
+Control.U8200,Control,3,"Local and true load-end V10_AUX window, open drains",TLV9024PWR,,Counted,4.08,4.08,4.08
+Control.U8200D,Control,3,Differential fail-low load-end translation and return proof,,AMP,Allowance,1.80,8.25,24.00
+Control.U8200R,Control,3,Private 3 V voltage reference from 5 V,REF35300QDBVR,,Counted,7.59,7.59,7.59
+Control.U8200V,Control,3,Fail-low monitored reference and window freshness into BIAS_OK,,LOGIC,Allowance,1.80,9.00,39.00
+Control.U8210,Control,3,INA241A2IDDFR,INA241A2IDDFR,,Short,13.29,13.29,13.29
+Control.U8211,Control,3,TLV9032DGKR,TLV9032DGKR,,Unconfirmed,6.67,6.67,6.67
+Control.U8220,Control,3,REF35250QDBVR,REF35250QDBVR,,Short,6.33,6.33,6.33
+Control.U8221,Control,3,SN74LVC1G3157DCKR,SN74LVC1G3157DCKR,,Counted,0.46,0.46,0.46
+Control.U8401,Control,3,INA241A3IDDFR,INA241A3IDDFR,,Counted,11.30,11.30,11.30
+Control.U8402,Control,3,SN74LVC1G3157DCKR,SN74LVC1G3157DCKR,,Counted,0.47,0.47,0.47
+Control.U8403,Control,3,TLV3201DBVR ordering suffix trial,TLV3201AIDBVR,,Short,3.72,3.72,3.72
+Control.X1801,Control,3,ASE-100.000MHZ-LC-T,ASE-100.000MHZ-LC-T,,Counted,5.82,5.82,5.82
+Control.X701,Control,3,ASE-16.000MHZ-LC-T,ASE-16.000MHZ-LC-T,,Counted,3.21,3.21,3.21
+Cooling.C90197,Station guards,3,22u 25V,GRM32ER71E226KE15L,BULK,Allowance,1.05,3.60,13.50
+Cooling.C90221,Station guards,3,22u 50V,CKG57NX5R1H226M500JH,,Counted,12.99,12.99,12.99
+Cooling.C90229,Station guards,3,10n,GRM188R71H103KA01D,CAP,Allowance,0.09,0.48,1.95
+Cooling.C90240,Station guards,3,100n,GRM188R71H104KA93D,CAP,Allowance,0.09,0.48,1.95
+Cooling.C90241,Station guards,3,100n,GRM188R71H104KA93D,CAP,Allowance,0.09,0.48,1.95
+Cooling.C90242,Station guards,3,100n,GRM188R71H104KA93D,CAP,Allowance,0.09,0.48,1.95
+Cooling.D90012,Station guards,3,SS36,SS36-E3/57T,TVS,Allowance,0.84,3.75,12.00
+Cooling.F1401,Station guards,3,DC fuse,,FSIG,Allowance,1.50,7.83,24.00
+Cooling.Fan,Cooling,3,B1401 40 mm PWM fan with tachometer,9GA0412P6G001,,Counted,47.55,47.55,47.55
+Cooling.K90015,Station guards,3,Bias cutoff,,PROOF,Allowance,7.50,27.00,105.00
+Cooling.R90331,Station guards,3,78k7 0.1%,RT0603BRD0778K7L,PRECR,Allowance,0.24,0.66,2.70
+Cooling.R90332,Station guards,3,10k 0.1%,RT0603BRD0710KL,,Counted,0.24,0.24,0.24
+Cooling.R90333,Station guards,3,97k6 0.1%,RT0603BRD0797K6L,PRECR,Allowance,0.24,0.66,2.70
+Cooling.R90334,Station guards,3,10k 0.1%,RT0603BRD0710KL,,Counted,0.24,0.24,0.24
+Cooling.R90335,Station guards,3,402k,RC0603FR-07402KL,RES,Allowance,0.04,0.16,0.60
+Cooling.R90336,Station guards,3,12k,RC0603FR-0712KL,RES,Allowance,0.04,0.17,0.60
+Cooling.R90337,Station guards,3,10k,RC0603FR-0710KL,,Counted,0.03,0.03,0.03
+Cooling.R90338,Station guards,3,4k7,RC0603FR-074K7L,,Counted,0.12,0.12,0.12
+Cooling.R90340,Station guards,3,100k,RC0603FR-07100KL,,Counted,0.05,0.05,0.05
+Cooling.R90341,Station guards,3,100k,RC0603FR-07100KL,,Counted,0.05,0.05,0.05
+Cooling.R90342,Station guards,3,100k,RC0603FR-07100KL,,Counted,0.05,0.05,0.05
+Cooling.R90343,Station guards,3,100k,RC0603FR-07100KL,,Counted,0.05,0.05,0.05
+Cooling.R90344,Station guards,3,100k,RC0603FR-07100KL,,Counted,0.05,0.05,0.05
+Cooling.R90345,Station guards,3,100k,RC0603FR-07100KL,,Counted,0.06,0.06,0.06
+Cooling.R90347,Station guards,3,10k,RC0603FR-0710KL,,Counted,0.04,0.04,0.04
+Cooling.R90348,Station guards,3,100k,RC0603FR-07100KL,,Counted,0.05,0.05,0.05
+Cooling.R90349,Station guards,3,100k,RC0603FR-07100KL,,Counted,0.05,0.05,0.05
+Cooling.R90350,Station guards,3,100k,RC0603FR-07100KL,,Counted,0.05,0.05,0.05
+Cooling.RT1401,Station guards,3,10k NTC,,NTC,Allowance,2.10,4.95,18.00
+Cooling.RT1402,Station guards,3,10k NTC,,NTC,Allowance,2.10,4.95,18.00
+Cooling.RT1403,Station guards,3,10k NTC,,NTC,Allowance,2.10,4.95,18.00
+Cooling.RT1404,Station guards,3,10k NTC,,NTC,Allowance,2.10,4.95,18.00
+Cooling.RT1405,Station guards,3,10k NTC,,NTC,Allowance,2.10,4.95,18.00
+Cooling.U90146,Station guards,3,Flow proof,,FLOW,Allowance,15.00,54.00,150.00
+Cooling.U90147,Station guards,3,M14 fail stop,,EXT,Allowance,7.50,30.00,120.00
+Cooling.U90170,Station guards,3,TPS26600RHFR,TPS26600RHFR,,Counted,11.82,11.82,11.82
+Cooling.U90180,Station guards,3,SN74HCS21PWR,SN74HCS21PWR,,Unconfirmed,1.09,1.09,1.09
+Cooling.U90181,Station guards,3,SN74HCS74PWR,SN74HCS74PWR,,Counted,0.84,0.84,0.84
+Cooling.U90182,Station guards,3,SN74HCS32PWR,SN74HCS32PWR,,Unconfirmed,1.03,1.03,1.03
+Disconnect.C90178,Station guards,3,100n,GRM188R71H104KA93D,CAP,Allowance,0.09,0.48,1.95
+Disconnect.C90182,Station guards,3,1u,GRM21BR71E105KA99L,CAP,Allowance,0.09,0.48,1.95
+Disconnect.C90183,Station guards,3,100n,GRM188R71H104KA93D,CAP,Allowance,0.09,0.48,1.95
+Disconnect.C90184,Station guards,3,1u,GRM21BR71E105KA99L,CAP,Allowance,0.09,0.48,1.95
+Disconnect.C90234,Station guards,3,100n,GRM188R71H104KA93D,CAP,Allowance,0.09,0.48,1.95
+Disconnect.D90008,Station guards,3,Bidirectional TVS,,TVS,Allowance,0.84,3.75,12.00
+Disconnect.D90009,Station guards,3,Bidirectional TVS,,TVS,Allowance,0.84,3.75,12.00
+Disconnect.F1101,Service fuses,3,0314010.MXP   10 A,0314010.MXP,,Counted,4.00,4.00,4.00
+Disconnect.F501,Service fuses,3,0314010.MXP   10 A,0314010.MXP,,Counted,4.00,4.00,4.00
+Disconnect.FC1101,Service fuses,3,0031.1613,0031.1613,,Counted,21.87,21.87,21.87
+Disconnect.FC501,Service fuses,3,0031.1613,0031.1613,,Counted,21.87,21.87,21.87
+Disconnect.FH1101,Service fuses,3,FEC 0031.1631,0031.1631,,Counted,21.80,21.80,21.80
+Disconnect.FH501,Service fuses,3,FEC 0031.1631,0031.1631,,Counted,21.80,21.80,21.80
+Disconnect.K501,Station guards,3,Branch NO,,DC1,Allowance,45.00,174.00,555.00
+Disconnect.K90013,Station guards,3,Dry contact health loop. Second pole test only,TX2-12V,,Counted,7.74,7.74,7.74
+Disconnect.K90013.driver,Station guards,3,Coil switch and energized-to-prove suppression,,DC_DRV,Allowance,3.00,9.00,36.00
+Disconnect.K90014,Station guards,3,Dry contact health loop. Second pole test only,TX2-12V,,Counted,7.74,7.74,7.74
+Disconnect.K90014.driver,Station guards,3,Coil switch and energized-to-prove suppression,,DC_DRV,Allowance,3.00,9.00,36.00
+Disconnect.Q90007,Station guards,3,100 V TOLL replaces TO-220. New lands and cooling required,IPT015N10N5ATMA1,,Counted,10.62,10.62,10.62
+Disconnect.Q90008,Station guards,3,100 V TOLL replaces TO-220. New lands and cooling required,IPT015N10N5ATMA1,,Counted,10.62,10.62,10.62
+Disconnect.Q90009,Station guards,3,100 V TOLL replaces TO-220. New lands and cooling required,IPT015N10N5ATMA1,,Counted,10.62,10.62,10.62
+Disconnect.Q90010,Station guards,3,100 V TOLL replaces TO-220. New lands and cooling required,IPT015N10N5ATMA1,,Counted,10.62,10.62,10.62
+Disconnect.R90184,Station guards,3,10k,RC0603FR-0710KL,,Counted,0.03,0.03,0.03
+Disconnect.R90185,Station guards,3,10k,RC0603FR-0710KL,,Counted,0.04,0.04,0.04
+Disconnect.R90189,Station guards,3,10k,RC0603FR-0710KL,,Counted,0.04,0.04,0.04
+Disconnect.R90191,Station guards,3,2R2,RC0603FR-072R2L,,Counted,0.11,0.11,0.11
+Disconnect.R90192,Station guards,3,10R,RC0603FR-0710RL,,Counted,0.13,0.13,0.13
+Disconnect.R90193,Station guards,3,10k,RC0603FR-0710KL,,Counted,0.03,0.03,0.03
+Disconnect.R90194,Station guards,3,1M,RC0603FR-071ML,,Counted,0.22,0.22,0.22
+Disconnect.R90201,Station guards,3,10k,RC0603FR-0710KL,,Counted,0.04,0.04,0.04
+Disconnect.R90202,Station guards,3,100k,RC0603FR-07100KL,,Counted,0.05,0.05,0.05
+Disconnect.R90203,Station guards,3,Direct HV_LOCAL 330k,CRCW2512330KFKEG,,Short,4.34,4.34,4.34
+Disconnect.R90203.sense,Station guards,3,DISCHG_FB actual challenged HV_LOCAL decay,,AMP,Allowance,1.80,8.25,24.00
+Disconnect.R90319,Station guards,3,470R,RC0603FR-07470RL,,Counted,0.17,0.17,0.17
+Disconnect.R90354,Station guards,3,470R,RC0603FR-07470RL,,Counted,0.17,0.17,0.17
+Disconnect.S90015,Station guards,3,Dock NO,,DOCK_PROOF,Allowance,30.00,87.00,270.00
+Disconnect.U90132,Station guards,3,buffer,SN74LVC1G126DBVR,,Short,0.41,0.41,0.41
+Disconnect.U90133,Station guards,3,Input monitor,,LOGIC,Allowance,1.80,9.00,39.00
+Disconnect.U90134,Station guards,3,HS pump,LTC7001IMSE#PBF,,Counted,28.14,28.14,28.14
+Disconnect.U90139,Station guards,3,Branch proof,,EXT,Allowance,7.50,30.00,120.00
+Disconnect.U90140,Station guards,3,Dead A,,ZERO,Allowance,15.00,54.00,195.00
+Disconnect.U90141,Station guards,3,Dead B,,ZERO,Allowance,15.00,54.00,195.00
+Disconnect.U90142,Station guards,3,Port guardian,,EXT,Allowance,7.50,30.00,120.00
+Disconnect.U90143,Station guards,3,Health A,,LOGIC,Allowance,1.80,9.00,39.00
+Disconnect.U90144,Station guards,3,Health B,,LOGIC,Allowance,1.80,9.00,39.00
+Disconnect.U90174,Station guards,3,SN74LVC1G17,SN74LVC1G17DBVR,,Short,0.42,0.42,0.42
+F9671_F9673.Body,Starter taps,6,Separate insulated fuse cradles,,S3_ISO,Allowance,4.50,12.00,30.00
+Fab.Carrier,Bare PCBs,1,2L Murata carrier rerouted 70 µm and trim pads,,Carrier,Allowance,9.00,40.00,125.00
+Fab.ClockHead,Bare PCBs,1,4L isolated clock,,ClockHead,Allowance,14.34,65.01,195.00
+Fab.Control,Bare PCBs,3,70 x 106 mm 6L through-only. 70 µm outer copper. No blind holes,,CTL6,Allowance,120.00,255.00,705.00
+Fab.Power,Bare PCBs,3,6L 2 oz custom power copper slots and cooling interfaces,,Power,Allowance,165.00,540.00,1275.00
+Fab.Supervisor,Bare PCBs,1,6L through-only head logic with interface bus kept separate,,HEAD6,Allowance,60.00,120.00,280.00
+Fab.Tail,Bare PCBs,1,2L coded terminator,,Tail,Allowance,5.22,20.01,60.00
+Fold.5052,Shell stock,1,One 36 x 48 blank for sidewalls and tray folds. Preserve separate floor insulation,7126,,Unconfirmed,71.72,71.72,71.72
+Fold.insulators,Shell stock,5,Separate four liners plus impact isolation inside case,,ELECT,Allowance,5.00,20.00,80.00
+Front.C401,Battery path,3,10n seed,,CAP,Allowance,0.09,0.48,1.95
+Front.C402,Battery path,3,1u seed,,CAP,Allowance,0.09,0.48,1.95
+Front.C403,Battery path,3,100n,GRM188R71H104KA93D,CAP,Allowance,0.09,0.48,1.95
+Front.C404,Battery path,3,>=100n and 10x Ciss,,CAP,Allowance,0.09,0.48,1.95
+Front.C405,Battery path,3,68n,,CAP,Allowance,0.09,0.48,1.95
+Front.K401,Battery path,3,K_PRE,,PRE,Allowance,24.00,117.06,300.00
+Front.K402,Battery path,3,K_MAIN,,DC1,Allowance,45.00,174.00,555.00
+Front.K8101,Battery path,3,K_PORT,,DC2,Allowance,105.00,315.00,1110.00
+Front.K90008,Battery path,3,Backup 2P,,DC2,Allowance,105.00,315.00,1110.00
+Front.Q401,Battery path,3,100V N,CSD19536KCS,,Counted,19.59,19.59,19.59
+Front.Q402,Battery path,3,100V N,CSD19536KCS,,Counted,19.59,19.59,19.59
+Front.R401,Battery path,3,1m 4T,,SHUNT,Allowance,7.50,19.50,75.00
+Front.R402,Battery path,3,50R,,PRECR,Allowance,0.24,0.66,2.70
+Front.R403,Battery path,3,100R seed,,PRECR,Allowance,0.24,0.66,2.70
+Front.R404,Battery path,3,10k,RC0603FR-0710KL,,Counted,0.03,0.03,0.03
+Front.R405,Battery path,3,47k,RC0603FR-0747KL,,Counted,0.07,0.07,0.07
+Front.R406,Battery path,3,70k 0.1%,,PRECR,Allowance,0.24,0.66,2.70
+Front.R407,Battery path,3,70k 0.1%,,PRECR,Allowance,0.24,0.66,2.70
+Front.R408,Battery path,3,10k 0.1%,RT0603BRD0710KL,,Counted,0.24,0.24,0.24
+Front.R409,Battery path,3,302k 0.1%,,PRECR,Allowance,0.24,0.66,2.70
+Front.R410,Battery path,3,302k 0.1%,,PRECR,Allowance,0.24,0.66,2.70
+Front.R411,Battery path,3,10k 0.1%,RT0603BRD0710KL,,Counted,0.24,0.24,0.24
+Front.R412,Battery path,3,43k,,PRECR,Allowance,0.24,0.66,2.70
+Front.R413,Battery path,3,100k latch seed,,PRECR,Allowance,0.24,0.66,2.70
+Front.R414,Battery path,3,22 Ω precharge pulse,LTO100F22R00FTE3,PULSE,Allowance,6.00,21.00,63.00
+Front.R415,Battery path,3,47k,RC0603FR-0747KL,,Counted,0.07,0.07,0.07
+Front.R416,Battery path,3,47k,RC0603FR-0747KL,,Counted,0.07,0.07,0.07
+Front.R417,Battery path,3,47k,RC0603FR-0747KL,,Counted,0.06,0.06,0.06
+Front.U401,Battery path,3,Breaker,LM74930QRGERQ1,,Counted,19.29,19.29,19.29
+Front.U402,Battery path,3,Reverse-safe TVS,,TVS,Allowance,0.84,3.75,12.00
+Front.U403,Battery path,3,VS limiter,,AMP,Allowance,1.80,8.25,24.00
+Front.U404,Battery path,3,Coil cut + suppres,,EXT,Allowance,7.50,30.00,120.00
+Front.U405,Battery path,3,Kelvin residual,,AMP,Allowance,1.80,8.25,24.00
+Front.U406,Battery path,3,Resistor thermal t,,AMP,Allowance,1.80,8.25,24.00
+Front.U407,Battery path,3,Slope and tail tim,,LOGIC,Allowance,1.80,9.00,39.00
+Front.U408,Battery path,3,PROT TVS,,TVS,Allowance,0.84,3.75,12.00
+Front.U409,Battery path,3,VS + drive + FLT q,,EXT,Allowance,7.50,30.00,120.00
+Front.U90095,Battery path,3,Diagnostics,,EXT,Allowance,7.50,30.00,120.00
+Front.U90096,Battery path,3,Zero channel,,LOGIC,Allowance,1.80,9.00,39.00
+Front.U90097,Battery path,3,Zero channel,,LOGIC,Allowance,1.80,9.00,39.00
+Front.U90098,Battery path,3,Front sequencer,,EXT,Allowance,7.50,30.00,120.00
+Guardian.C90056,Head guards,1,100n,GRM188R71H104KA93D,CAP,Allowance,0.03,0.16,0.65
+Guardian.C90057,Head guards,1,100n,GRM188R71H104KA93D,CAP,Allowance,0.03,0.16,0.65
+Guardian.C90058,Head guards,1,100n,GRM188R71H104KA93D,CAP,Allowance,0.03,0.16,0.65
+Guardian.C90059,Head guards,1,100n,GRM188R71H104KA93D,CAP,Allowance,0.03,0.16,0.65
+Guardian.C90060,Head guards,1,100n,GRM188R71H104KA93D,CAP,Allowance,0.03,0.16,0.65
+Guardian.C90061,Head guards,1,100n,GRM188R71H104KA93D,CAP,Allowance,0.03,0.16,0.65
+Guardian.C90062,Head guards,1,100n,GRM188R71H104KA93D,CAP,Allowance,0.03,0.16,0.65
+Guardian.C90063,Head guards,1,100n,GRM188R71H104KA93D,CAP,Allowance,0.03,0.16,0.65
+Guardian.C90064,Head guards,1,100n,GRM188R71H104KA93D,CAP,Allowance,0.03,0.16,0.65
+Guardian.C90065,Head guards,1,100n,GRM188R71H104KA93D,CAP,Allowance,0.03,0.16,0.65
+Guardian.C90066,Head guards,1,100n,GRM188R71H104KA93D,CAP,Allowance,0.03,0.16,0.65
+Guardian.C90073,Head guards,1,100n,GRM188R71H104KA93D,CAP,Allowance,0.03,0.16,0.65
+Guardian.C90074,Head guards,1,100n,GRM188R71H104KA93D,CAP,Allowance,0.03,0.16,0.65
+Guardian.C90075,Head guards,1,100n,GRM188R71H104KA93D,CAP,Allowance,0.03,0.16,0.65
+Guardian.C90076,Head guards,1,100n,GRM188R71H104KA93D,CAP,Allowance,0.03,0.16,0.65
+Guardian.C90077,Head guards,1,100n,GRM188R71H104KA93D,CAP,Allowance,0.03,0.16,0.65
+Guardian.C90078,Head guards,1,100n,GRM188R71H104KA93D,CAP,Allowance,0.03,0.16,0.65
+Guardian.C90079,Head guards,1,100n,GRM188R71H104KA93D,CAP,Allowance,0.03,0.16,0.65
+Guardian.C90080,Head guards,1,100n,GRM188R71H104KA93D,CAP,Allowance,0.03,0.16,0.65
+Guardian.C90081,Head guards,1,100n,GRM188R71H104KA93D,CAP,Allowance,0.03,0.16,0.65
+Guardian.C90082,Head guards,1,100n,GRM188R71H104KA93D,CAP,Allowance,0.03,0.16,0.65
+Guardian.C90083,Head guards,1,100n,GRM188R71H104KA93D,CAP,Allowance,0.03,0.16,0.65
+Guardian.C90084,Head guards,1,100n,GRM188R71H104KA93D,CAP,Allowance,0.03,0.16,0.65
+Guardian.C90085,Head guards,1,100n,GRM188R71H104KA93D,CAP,Allowance,0.03,0.16,0.65
+Guardian.C90092,Head guards,1,100n,GRM188R71H104KA93D,CAP,Allowance,0.03,0.16,0.65
+Guardian.C90093,Head guards,1,100n,GRM188R71H104KA93D,CAP,Allowance,0.03,0.16,0.65
+Guardian.R90081,Head guards,1,10k,RC0603FR-0710KL,,Counted,0.02,0.02,0.02
+Guardian.R90082,Head guards,1,10k,RC0603FR-0710KL,,Counted,0.01,0.01,0.01
+Guardian.R90083,Head guards,1,10k,RC0603FR-0710KL,,Counted,0.01,0.01,0.01
+Guardian.R90084,Head guards,1,10k,RC0603FR-0710KL,,Counted,0.01,0.01,0.01
+Guardian.R90085,Head guards,1,10k,RC0603FR-0710KL,,Counted,0.01,0.01,0.01
+Guardian.R90088,Head guards,1,10k,RC0603FR-0710KL,,Counted,0.02,0.02,0.02
+Guardian.R90089,Head guards,1,10k,RC0603FR-0710KL,,Counted,0.01,0.01,0.01
+Guardian.R90093,Head guards,1,10k,RC0603FR-0710KL,,Counted,0.01,0.01,0.01
+Guardian.R90094,Head guards,1,470R,RC0603FR-07470RL,,Counted,0.05,0.05,0.05
+Guardian.R90095,Head guards,1,10k,RC0603FR-0710KL,,Counted,0.01,0.01,0.01
+Guardian.R90096,Head guards,1,10k,RC0603FR-0710KL,,Counted,0.01,0.01,0.01
+Guardian.R90097,Head guards,1,10k,RC0603FR-0710KL,,Counted,0.02,0.02,0.02
+Guardian.R90098,Head guards,1,10k,RC0603FR-0710KL,,Counted,0.01,0.01,0.01
+Guardian.R90099,Head guards,1,10k,RC0603FR-0710KL,,Counted,0.01,0.01,0.01
+Guardian.R90102,Head guards,1,10k,RC0603FR-0710KL,,Counted,0.01,0.01,0.01
+Guardian.R90103,Head guards,1,10k,RC0603FR-0710KL,,Counted,0.01,0.01,0.01
+Guardian.R90107,Head guards,1,10k,RC0603FR-0710KL,,Counted,0.02,0.02,0.02
+Guardian.R90108,Head guards,1,470R,RC0603FR-07470RL,,Counted,0.06,0.06,0.06
+Guardian.S90013,Head guards,1,Consent A,,SWITCH,Allowance,1.00,5.00,18.00
+Guardian.S90014,Head guards,1,Consent B,,SWITCH,Allowance,1.00,5.00,18.00
+Guardian.U90029,Head guards,1,Lane A,,LOGIC,Allowance,0.60,3.00,13.00
+Guardian.U90030,Head guards,1,AND3,SN74LVC1G11DBVR,,Unconfirmed,0.25,0.25,0.25
+Guardian.U90031,Head guards,1,AND3,SN74LVC1G11DBVR,,Unconfirmed,0.25,0.25,0.25
+Guardian.U90032,Head guards,1,Invert,SN74LVC1G04DBVR,,Short,0.13,0.13,0.13
+Guardian.U90033,Head guards,1,History,SN74LVC1G74DCUR,LOGIC_IC,Allowance,0.12,0.42,1.50
+Guardian.U90034,Head guards,1,OR,SN74LVC1G32DBVR,,Counted,0.14,0.14,0.14
+Guardian.U90035,Head guards,1,AND3,SN74LVC1G11DBVR,,Unconfirmed,0.24,0.24,0.24
+Guardian.U90036,Head guards,1,Release A,,LOGIC,Allowance,0.60,3.00,13.00
+Guardian.U90037,Head guards,1,DFF,SN74LVC1G74DCUR,LOGIC_IC,Allowance,0.12,0.42,1.50
+Guardian.U90038,Head guards,1,DFF,SN74LVC1G74DCUR,LOGIC_IC,Allowance,0.12,0.42,1.50
+Guardian.U90039,Head guards,1,DFF,SN74LVC1G74DCUR,LOGIC_IC,Allowance,0.12,0.42,1.50
+Guardian.U90040,Head guards,1,AND3,SN74LVC1G11DBVR,,Unconfirmed,0.25,0.25,0.25
+Guardian.U90041,Head guards,1,AND3,SN74LVC1G11DBVR,,Unconfirmed,0.25,0.25,0.25
+Guardian.U90044,Head guards,1,Isolated cut,ISO7710FDR,,Unconfirmed,1.60,1.60,1.60
+Guardian.U90045,Head guards,1,AC request,LTV-817S,OPTO,Allowance,0.20,0.65,1.50
+Guardian.U90046,Head guards,1,Monitor A,,LOGIC,Allowance,0.60,3.00,13.00
+Guardian.U90047,Head guards,1,Lane B,,LOGIC,Allowance,0.60,3.00,13.00
+Guardian.U90048,Head guards,1,AND3,SN74LVC1G11DBVR,,Unconfirmed,0.25,0.25,0.25
+Guardian.U90049,Head guards,1,AND3,SN74LVC1G11DBVR,,Unconfirmed,0.24,0.24,0.24
+Guardian.U90050,Head guards,1,Invert,SN74LVC1G04DBVR,,Short,0.13,0.13,0.13
+Guardian.U90051,Head guards,1,History,SN74LVC1G74DCUR,LOGIC_IC,Allowance,0.12,0.42,1.50
+Guardian.U90052,Head guards,1,OR,SN74LVC1G32DBVR,,Counted,0.14,0.14,0.14
+Guardian.U90053,Head guards,1,AND3,SN74LVC1G11DBVR,,Unconfirmed,0.25,0.25,0.25
+Guardian.U90054,Head guards,1,Release B,,LOGIC,Allowance,0.60,3.00,13.00
+Guardian.U90055,Head guards,1,DFF,SN74LVC1G74DCUR,LOGIC_IC,Allowance,0.12,0.42,1.50
+Guardian.U90056,Head guards,1,DFF,SN74LVC1G74DCUR,LOGIC_IC,Allowance,0.12,0.42,1.50
+Guardian.U90057,Head guards,1,DFF,SN74LVC1G74DCUR,LOGIC_IC,Allowance,0.12,0.42,1.50
+Guardian.U90058,Head guards,1,AND3,SN74LVC1G11DBVR,,Unconfirmed,0.25,0.25,0.25
+Guardian.U90059,Head guards,1,AND3,SN74LVC1G11DBVR,,Unconfirmed,0.25,0.25,0.25
+Guardian.U90062,Head guards,1,Isolated cut,ISO7710FDR,,Unconfirmed,1.59,1.59,1.59
+Guardian.U90063,Head guards,1,AC request,LTV-817S,OPTO,Allowance,0.20,0.65,1.50
+Guardian.U90064,Head guards,1,Monitor B,,LOGIC,Allowance,0.60,3.00,13.00
+Guardian.U90065,Head guards,1,S04 drive,,EXT,Allowance,2.50,10.00,40.00
+Guardian.U90066,Head guards,1,Dump monitor,,EXT,Allowance,2.50,10.00,40.00
+HKey.Cold,Starter taps,3,H key 1 to 10 link,,WD,Allowance,0.12,0.69,3.00
+HKey.I,Starter taps,3,H key 2 to 4 0,CRCW06030000Z0EA,RES,Allowance,0.03,0.16,0.60
+HKey.ID,Starter taps,3,H key 1 to 7 680,CRCW0603680RFKEA,,Counted,0.07,0.07,0.07
+HKey.OV,Starter taps,3,H key 2 to 6 1000,TNPW06031K00BEEA,PRECR,Allowance,0.24,0.66,2.70
+HKey.Pilot,Starter taps,3,H key 8 to 9 link,,WD,Allowance,0.12,0.69,3.00
+HKey.UV,Starter taps,3,H key 5 to 3 22600,TNPW060322K6BEEA,PRECR,Allowance,0.24,0.66,2.70
+Harness.AClocal,AC wiring,1,Captive inverter outlet pick-up dry branch cable remote and local lead ends. U90072 separate,,AC_LOCAL,Allowance,8.00,27.00,98.00
+Harness.ACpower,AC wiring,1,J401 protected DC mating set both ends incl lugs boots and tails,,AC_DC,Allowance,10.00,41.00,115.00
+Harness.ACsignals,AC wiring,4,4 insulated J404/405 rear guards,,PLUG,Allowance,4.00,16.00,64.00
+Harness.ACsignals.Lead,AC wiring,26,J404/405 pilot crimp,43030-0002,,Counted,3.70,3.70,3.70
+Harness.ACsignals.Port,AC wiring,26,J404/405 pilot crimp,43031-0002,,Counted,3.49,3.49,3.49
+Harness.ACsignals.cuts,AC wiring,26,26 individual 0.4 m AWG24 signal conductors before offcut,,SIGNAL24,Allowance,6.76,21.04,56.35
+Harness.BatteryPort,Jaw harness,3,Captive keyed jaw adapter lock neck,,GLOVE,Allowance,6.00,21.00,84.00
+Harness.BatteryPort.Lead.Ag,Jaw harness,6,J101 force crimp,261G3-LPBK,,Counted,6.30,6.30,6.30
+Harness.BatteryPort.Lead.Black,Jaw harness,3,J101 negative shield,1327G6FP-BK,,Counted,2.36,2.36,2.36
+Harness.BatteryPort.Lead.Ends,Jaw harness,30,J102/J103 isolated signal crimp,43030-0002,,Counted,4.27,4.27,4.27
+Harness.BatteryPort.Lead.Red,Jaw harness,3,J101 positive shield,1327FP-BK,,Counted,2.21,2.21,2.21
+Harness.BatteryPort.Lead.Signals,Jaw harness,3,J102/J103 keyed 5+5 body,43025-1000,,Counted,2.25,2.25,2.25
+Harness.BatteryPort.Port.Ag,Jaw harness,6,J101 force crimp,261G3-LPBK,,Counted,6.30,6.30,6.30
+Harness.BatteryPort.Port.Black,Jaw harness,3,J101 negative shield,1327G6FP-BK,,Counted,2.36,2.36,2.36
+Harness.BatteryPort.Port.Ends,Jaw harness,30,J102/J103 isolated signal crimp,43031-0002,,Counted,4.04,4.04,4.04
+Harness.BatteryPort.Port.Red,Jaw harness,3,J101 positive shield,1327FP-BK,,Counted,2.22,2.22,2.22
+Harness.BatteryPort.Port.Signals,Jaw harness,3,J102/J103 keyed 5+5 body,43020-1000,,Counted,3.24,3.24,3.24
+Harness.Boards,Internal wiring,39,B0001 to B0013 leads between Power and Control with ends,,LEAD,Allowance,4.68,25.35,117.00
+Harness.Branch,Internal wiring,6,J104 replaced by two permanent guarded splice lands. Four test tabs stay,,BOND,Allowance,6.00,36.00,132.00
+Harness.Crimps,Internal wiring,18,Temperature pickup allowance at six power joints per station beyond RT1401 to RT1405,,NTC,Allowance,12.60,29.70,108.00
+Harness.Fanout,Jaw harness,3,Dedicated tails to U90096 U90097 K90009 K90010,,FANOUT,Allowance,9.00,39.00,135.00
+Harness.ForceFeet,Internal wiring,9,F560 F561 F563 trial. J552 through J554 board lands and revised L_IN counted separately,,FOOT,Allowance,4.50,27.00,99.00
+Harness.Fuse,Service bay,3,One isolated 223.852414 mm set of four wires per station,,FUSE16,Allowance,1.65,4.32,9.00
+Harness.Head,Internal wiring,1,Controller and panel wiring incl protected bank bars Kelvin and clock fanout to head face,,HEAD_LOOM,Allowance,15.00,60.00,215.00
+Harness.HeadFace.Ag,Dock,6,10 AWG silver crimp,261G3-LPBK,,Counted,6.30,6.30,6.30
+Harness.HeadFace.B,Dock,1,Sole P2 return,1327G6FP-BK,,Counted,0.79,0.79,0.79
+Harness.HeadFace.Clk,Dock,1,Separate clock insert and contacts,,CLK,Allowance,1.50,5.00,16.00
+Harness.HeadFace.R,Dock,5,Shuttered locked P1 and P3–P6,1327FP-BK,,Counted,3.69,3.69,3.69
+Harness.HeadFace.Seal,Dock,1,Key and redundant insulating seals,,WELL,Allowance,0.70,3.50,15.00
+Harness.HeadFace.Sig,Dock,1,S1–10 in new 12-way body,43020-1200,,Counted,0.90,0.90,0.90
+Harness.HeadFace.SigEnd,Dock,10,Independent pilot terminations,43031-0002,,Counted,1.34,1.34,1.34
+Harness.HeadProof,Head guards,1,Guarded measurement points for bank cans rails selector and each head store. Excludes instruments,,PROOF_PORT,Allowance,10.00,45.00,160.00
+Harness.Input,Internal wiring,12,M01 M02 M560 M561 formed conductors with dielectric and ends,,STRAP,Allowance,10.80,60.00,228.00
+Harness.J404.Lead,AC wiring,1,Guarded isolated low-energy coupler,43025-2400,,Counted,1.63,1.63,1.63
+Harness.J404.Port,AC wiring,1,Guarded isolated low-energy coupler,43020-2400,,Counted,2.12,2.12,2.12
+Harness.J405.Lead,AC wiring,1,Guarded isolated low-energy coupler,43025-0200,,Counted,0.41,0.41,0.41
+Harness.J405.Port,AC wiring,1,Guarded isolated low-energy coupler,43020-0200,,Counted,0.35,0.35,0.35
+Harness.Local,Internal wiring,3,Station remainder incl W03 W04 A01 to A03 Kelvin pickup wires new starter and logic tails fan wiring and lead insulation,,LOCAL,Allowance,24.00,84.00,300.00
+Harness.Proof,Station guards,3,Closed-cover protected tab and split branch access plus CAP_P and return. Includes incremental independent release pickup channels,,PROOF_PORT,Allowance,30.00,135.00,480.00
+Harness.Relief,Internal wiring,39,G01 to G06 reliefs and SR1 to SR7 stakes,,SPACER,Allowance,5.46,37.05,195.00
+Harness.Remote,AC wiring,1,J402 local inverter remote. Confirm header,XHP-2,,Counted,0.10,0.10,0.10
+Harness.Return,Internal wiring,6,T19 J554.1 to J104.2 and T21 from J104.2 to J90006.6. W9601 separate,,STRAP,Allowance,5.40,30.00,114.00
+Harness.Signal,Dock,3,Ten through lines per station incl split S7 S9 series and separate clock pair path,,SIGNAL,Allowance,15.00,69.00,210.00
+Harness.StationA.Ag,Dock,18,10 AWG silver crimp,261G3-LPBK,,Counted,18.90,18.90,18.90
+Harness.StationA.B,Dock,3,Sole P2 return,1327G6FP-BK,,Counted,2.36,2.36,2.36
+Harness.StationA.Clk,Dock,3,Separate clock insert and contacts,,CLK,Allowance,4.50,15.00,48.00
+Harness.StationA.R,Dock,15,Shuttered locked P1 and P3–P6,1327FP-BK,,Counted,11.07,11.07,11.07
+Harness.StationA.Seal,Dock,3,Key and redundant insulating seals,,WELL,Allowance,2.10,10.50,45.00
+Harness.StationA.Sig,Dock,3,S1–10 in new 12-way body,43025-1200,,Counted,2.43,2.43,2.43
+Harness.StationA.SigEnd,Dock,30,Independent pilot terminations,43030-0002,,Counted,4.28,4.28,4.28
+Harness.StationB.Ag,Dock,18,10 AWG silver crimp,261G3-LPBK,,Counted,18.90,18.90,18.90
+Harness.StationB.B,Dock,3,Sole P2 return,1327G6FP-BK,,Counted,2.36,2.36,2.36
+Harness.StationB.Clk,Dock,3,Separate clock insert and contacts,,CLK,Allowance,4.50,15.00,48.00
+Harness.StationB.R,Dock,15,Shuttered locked P1 and P3–P6,1327FP-BK,,Counted,11.07,11.07,11.07
+Harness.StationB.Seal,Dock,3,Key and redundant insulating seals,,WELL,Allowance,2.10,10.50,45.00
+Harness.StationB.Sig,Dock,3,S1–10 in new 12-way body,43020-1200,,Counted,2.71,2.71,2.71
+Harness.StationB.SigEnd,Dock,30,Independent pilot terminations,43031-0002,,Counted,4.03,4.03,4.03
+Harness.Tail.Clk,Tail and guards,1,Separate clock insert and contacts,,CLK,Allowance,1.50,5.00,16.00
+Harness.Tail.Sig,Tail and guards,1,S1–10 in new 12-way body,43025-1200,,Counted,0.81,0.81,0.81
+Harness.Tail.SigEnd,Tail and guards,6,Independent pilot terminations,43030-0002,,Counted,0.85,0.85,0.85
+Harness.Term,AC wiring,2,J402 candidate socket,SXH-001T-P0.6,,Counted,0.07,0.07,0.07
+Harness.Towers,Internal wiring,21,J1202 J1203 J8401 through J8405 insulated terminations,,FOOT,Allowance,10.50,63.00,231.00
+Harness.Trunk,Dock,18,18 separate 86 mm AWG10 copper segments and tee insulation,,TRUNK,Allowance,9.00,34.20,90.00
+Head.Bank,Head shell,1,Notched can carrier H23 and six individual restraints beyond H17 H21 H22,,CAN,Allowance,6.00,28.00,95.00
+Head.Blank,Head shell,1,M3501 compact-only pod key blank distinct from transit G07. Proof switches in Panel,,INSERT,Allowance,1.20,7.00,28.00
+HeadBias.C90027,Head guards,1,1u,GRM21BR71E105KA99L,CAP,Allowance,0.03,0.16,0.65
+HeadBias.C90028,Head guards,1,1u,GRM21BR71E105KA99L,CAP,Allowance,0.03,0.16,0.65
+HeadBias.C90029,Head guards,1,1u,GRM21BR71E105KA99L,CAP,Allowance,0.03,0.16,0.65
+HeadBias.F90007,Head guards,1,DC fuse,,FSIG,Allowance,0.50,2.61,8.00
+HeadBias.R3802,Head guards,1,10k,RC0603FR-0710KL,,Counted,0.01,0.01,0.01
+HeadBias.R90031,Head guards,1,100k,RC0603FR-07100KL,,Counted,0.02,0.02,0.02
+HeadBias.R90032,Head guards,1,1k,RC0603FR-071KL,,Counted,0.06,0.06,0.06
+HeadBias.R90033,Head guards,1,10k,RC0603FR-0710KL,,Counted,0.01,0.01,0.01
+HeadBias.U3803,Head guards,1,Switch,TPS2553DBVR,,Short,1.28,1.28,1.28
+HeadBias.U90009,Head guards,1,Photo NPN,LTV-817S,OPTO,Allowance,0.20,0.65,1.50
+HeadZero.C90198,Head guards,1,100n,GRM188R71H104KA93D,CAP,Allowance,0.03,0.16,0.65
+HeadZero.C90199,Head guards,1,100n,GRM188R71H104KA93D,CAP,Allowance,0.03,0.16,0.65
+HeadZero.C90200,Head guards,1,100n,GRM188R71H104KA93D,CAP,Allowance,0.03,0.16,0.65
+HeadZero.C90201,Head guards,1,100n,GRM188R71H104KA93D,CAP,Allowance,0.03,0.16,0.65
+HeadZero.C90202,Head guards,1,100n,GRM188R71H104KA93D,CAP,Allowance,0.03,0.16,0.65
+HeadZero.C90203,Head guards,1,100n,GRM188R71H104KA93D,CAP,Allowance,0.03,0.16,0.65
+HeadZero.C90204,Head guards,1,100n,GRM188R71H104KA93D,CAP,Allowance,0.03,0.16,0.65
+HeadZero.C90205,Head guards,1,100n,GRM188R71H104KA93D,CAP,Allowance,0.03,0.16,0.65
+HeadZero.R90205,Head guards,1,2k2,RC0603FR-072K2L,,Counted,0.05,0.05,0.05
+HeadZero.R90206,Head guards,1,137k 0.1%,RT0603BRD07137KL,PRECR,Allowance,0.08,0.22,0.90
+HeadZero.R90207,Head guards,1,1k00 0.1%,RT0603BRD071KL,,Counted,0.07,0.07,0.07
+HeadZero.R90208,Head guards,1,499k 0.1%,RT0603BRD07499KL,,Counted,0.10,0.10,0.10
+HeadZero.R90209,Head guards,1,499k 0.1%,RT0603BRD07499KL,,Counted,0.11,0.11,0.11
+HeadZero.R90210,Head guards,1,68k1 0.1%,RT0603BRD0768K1L,,Counted,0.08,0.08,0.08
+HeadZero.R90211,Head guards,1,3M90 1%,,HV,Allowance,0.20,0.80,2.50
+HeadZero.R90212,Head guards,1,499k 0.1%,RT0603BRD07499KL,,Counted,0.10,0.10,0.10
+HeadZero.R90213,Head guards,1,499k 0.1%,RT0603BRD07499KL,,Counted,0.11,0.11,0.11
+HeadZero.R90214,Head guards,1,68k1 0.1%,RT0603BRD0768K1L,,Counted,0.09,0.09,0.09
+HeadZero.R90215,Head guards,1,3M90 1%,,HV,Allowance,0.20,0.80,2.50
+HeadZero.R90216,Head guards,1,499k 0.1%,RT0603BRD07499KL,,Counted,0.10,0.10,0.10
+HeadZero.R90217,Head guards,1,499k 0.1%,RT0603BRD07499KL,,Counted,0.10,0.10,0.10
+HeadZero.R90218,Head guards,1,68k1 0.1%,RT0603BRD0768K1L,,Counted,0.08,0.08,0.08
+HeadZero.R90219,Head guards,1,3M90 1%,,HV,Allowance,0.20,0.80,2.50
+HeadZero.R90220,Head guards,1,499k 0.1%,RT0603BRD07499KL,,Counted,0.11,0.11,0.11
+HeadZero.R90221,Head guards,1,499k 0.1%,RT0603BRD07499KL,,Counted,0.10,0.10,0.10
+HeadZero.R90222,Head guards,1,68k1 0.1%,RT0603BRD0768K1L,,Counted,0.08,0.08,0.08
+HeadZero.R90223,Head guards,1,3M90 1%,,HV,Allowance,0.20,0.80,2.50
+HeadZero.R90224,Head guards,1,499k 0.1%,RT0603BRD07499KL,,Counted,0.11,0.11,0.11
+HeadZero.R90225,Head guards,1,499k 0.1%,RT0603BRD07499KL,,Counted,0.10,0.10,0.10
+HeadZero.R90226,Head guards,1,68k1 0.1%,RT0603BRD0768K1L,,Counted,0.09,0.09,0.09
+HeadZero.R90227,Head guards,1,3M90 1%,,HV,Allowance,0.20,0.80,2.50
+HeadZero.R90228,Head guards,1,499k 0.1%,RT0603BRD07499KL,,Counted,0.11,0.11,0.11
+HeadZero.R90229,Head guards,1,499k 0.1%,RT0603BRD07499KL,,Counted,0.10,0.10,0.10
+HeadZero.R90230,Head guards,1,68k1 0.1%,RT0603BRD0768K1L,,Counted,0.08,0.08,0.08
+HeadZero.R90231,Head guards,1,3M90 1%,,HV,Allowance,0.20,0.80,2.50
+HeadZero.R90232,Head guards,1,499k 0.1%,RT0603BRD07499KL,,Counted,0.10,0.10,0.10
+HeadZero.R90233,Head guards,1,499k 0.1%,RT0603BRD07499KL,,Counted,0.11,0.11,0.11
+HeadZero.R90234,Head guards,1,68k1 0.1%,RT0603BRD0768K1L,,Counted,0.08,0.08,0.08
+HeadZero.R90235,Head guards,1,3M90 1%,,HV,Allowance,0.20,0.80,2.50
+HeadZero.R90236,Head guards,1,499k 0.1%,RT0603BRD07499KL,,Counted,0.10,0.10,0.10
+HeadZero.R90237,Head guards,1,499k 0.1%,RT0603BRD07499KL,,Counted,0.11,0.11,0.11
+HeadZero.R90238,Head guards,1,68k1 0.1%,RT0603BRD0768K1L,,Counted,0.08,0.08,0.08
+HeadZero.R90239,Head guards,1,3M90 1%,,HV,Allowance,0.20,0.80,2.50
+HeadZero.R90240,Head guards,1,2k2,RC0603FR-072K2L,,Counted,0.04,0.04,0.04
+HeadZero.R90241,Head guards,1,137k 0.1%,RT0603BRD07137KL,PRECR,Allowance,0.08,0.22,0.90
+HeadZero.R90242,Head guards,1,1k00 0.1%,RT0603BRD071KL,,Counted,0.07,0.07,0.07
+HeadZero.R90243,Head guards,1,499k 0.1%,RT0603BRD07499KL,,Counted,0.10,0.10,0.10
+HeadZero.R90244,Head guards,1,499k 0.1%,RT0603BRD07499KL,,Counted,0.11,0.11,0.11
+HeadZero.R90245,Head guards,1,68k1 0.1%,RT0603BRD0768K1L,,Counted,0.09,0.09,0.09
+HeadZero.R90246,Head guards,1,3M90 1%,,HV,Allowance,0.20,0.80,2.50
+HeadZero.R90247,Head guards,1,499k 0.1%,RT0603BRD07499KL,,Counted,0.10,0.10,0.10
+HeadZero.R90248,Head guards,1,499k 0.1%,RT0603BRD07499KL,,Counted,0.10,0.10,0.10
+HeadZero.R90249,Head guards,1,68k1 0.1%,RT0603BRD0768K1L,,Counted,0.08,0.08,0.08
+HeadZero.R90250,Head guards,1,3M90 1%,,HV,Allowance,0.20,0.80,2.50
+HeadZero.R90251,Head guards,1,499k 0.1%,RT0603BRD07499KL,,Counted,0.11,0.11,0.11
+HeadZero.R90252,Head guards,1,499k 0.1%,RT0603BRD07499KL,,Counted,0.10,0.10,0.10
+HeadZero.R90253,Head guards,1,68k1 0.1%,RT0603BRD0768K1L,,Counted,0.08,0.08,0.08
+HeadZero.R90254,Head guards,1,3M90 1%,,HV,Allowance,0.20,0.80,2.50
+HeadZero.R90255,Head guards,1,499k 0.1%,RT0603BRD07499KL,,Counted,0.11,0.11,0.11
+HeadZero.R90256,Head guards,1,499k 0.1%,RT0603BRD07499KL,,Counted,0.10,0.10,0.10
+HeadZero.R90257,Head guards,1,68k1 0.1%,RT0603BRD0768K1L,,Counted,0.09,0.09,0.09
+HeadZero.R90258,Head guards,1,3M90 1%,,HV,Allowance,0.20,0.80,2.50
+HeadZero.R90259,Head guards,1,499k 0.1%,RT0603BRD07499KL,,Counted,0.11,0.11,0.11
+HeadZero.R90260,Head guards,1,499k 0.1%,RT0603BRD07499KL,,Counted,0.10,0.10,0.10
+HeadZero.R90261,Head guards,1,68k1 0.1%,RT0603BRD0768K1L,,Counted,0.08,0.08,0.08
+HeadZero.R90262,Head guards,1,3M90 1%,,HV,Allowance,0.20,0.80,2.50
+HeadZero.R90263,Head guards,1,499k 0.1%,RT0603BRD07499KL,,Counted,0.10,0.10,0.10
+HeadZero.R90264,Head guards,1,499k 0.1%,RT0603BRD07499KL,,Counted,0.11,0.11,0.11
+HeadZero.R90265,Head guards,1,68k1 0.1%,RT0603BRD0768K1L,,Counted,0.08,0.08,0.08
+HeadZero.R90266,Head guards,1,3M90 1%,,HV,Allowance,0.20,0.80,2.50
+HeadZero.R90267,Head guards,1,499k 0.1%,RT0603BRD07499KL,,Counted,0.10,0.10,0.10
+HeadZero.R90268,Head guards,1,499k 0.1%,RT0603BRD07499KL,,Counted,0.11,0.11,0.11
+HeadZero.R90269,Head guards,1,68k1 0.1%,RT0603BRD0768K1L,,Counted,0.09,0.09,0.09
+HeadZero.R90270,Head guards,1,3M90 1%,,HV,Allowance,0.20,0.80,2.50
+HeadZero.R90271,Head guards,1,499k 0.1%,RT0603BRD07499KL,,Counted,0.10,0.10,0.10
+HeadZero.R90272,Head guards,1,499k 0.1%,RT0603BRD07499KL,,Counted,0.11,0.11,0.11
+HeadZero.R90273,Head guards,1,68k1 0.1%,RT0603BRD0768K1L,,Counted,0.08,0.08,0.08
+HeadZero.R90274,Head guards,1,3M90 1%,,HV,Allowance,0.20,0.80,2.50
+HeadZero.U90148,Head guards,1,2V5,LM4040A25IDBZR,,Unconfirmed,2.08,2.08,2.08
+HeadZero.U90149,Head guards,1,Residual channels formerly in 49 and 50,TLV9024PWR,,Counted,1.36,1.36,1.36
+HeadZero.U90149.PU,Head guards,4,Individual open-drain pull-up 10k to same local domain,CRCW060310K0FKEA,,Counted,0.08,0.08,0.08
+HeadZero.U90151,Head guards,1,Residual channels formerly in 51 and 52,TLV9024PWR,,Counted,1.36,1.36,1.36
+HeadZero.U90151.PU,Head guards,4,Individual open-drain pull-up 10k to same local domain,CRCW060310K0FKEA,,Counted,0.08,0.08,0.08
+HeadZero.U90153,Head guards,1,Proof scan A,,ZERO,Allowance,5.00,18.00,65.00
+HeadZero.U90154,Head guards,1,Custody A,,LOGIC,Allowance,0.60,3.00,13.00
+HeadZero.U90155,Head guards,1,2V5,LM4040A25IDBZR,,Unconfirmed,2.07,2.07,2.07
+HeadZero.U90156,Head guards,1,Residual channels formerly in 56 and 57,TLV9024PWR,,Counted,1.36,1.36,1.36
+HeadZero.U90156.PU,Head guards,4,Individual open-drain pull-up 10k to same local domain,CRCW060310K0FKEA,,Counted,0.08,0.08,0.08
+HeadZero.U90158,Head guards,1,Residual channels formerly in 58 and 59,TLV9024PWR,,Counted,1.36,1.36,1.36
+HeadZero.U90158.PU,Head guards,4,Individual open-drain pull-up 10k to same local domain,CRCW060310K0FKEA,,Counted,0.08,0.08,0.08
+HeadZero.U90160,Head guards,1,Proof scan B,,ZERO,Allowance,5.00,18.00,65.00
+HeadZero.U90161,Head guards,1,Custody B,,LOGIC,Allowance,0.60,3.00,13.00
+Host.AC,AC protection,1,Isolated control host supports and AC separation barriers inside lid. Excludes measurement electronics,,AC_HOST,Allowance,9.00,54.00,220.00
+Host.Head,Head guards,1,Shared rail and protection hosts including launch web and isolated supports outside Supervisor ClockHead and Carrier,,HEAD_HOST,Allowance,24.00,120.00,425.00
+Host.Station,Station guards,3,Station integrated protected interconnect and insulated supports for interface and distribution blocks. No extra station PCB assumed,,STATION_HOST,Allowance,36.00,195.00,780.00
+Inverter.INV90001,Inverter,1,NTS-450-148US,NTS-450-148US,,Counted,116.67,116.67,116.67
+Inverter.J90002,AC protection,1,Guarded outlet,,AC_OUT,Allowance,6.00,16.00,45.00
+Inverter.K90001,AC protection,1,RC short NC,,REED,Allowance,2.50,6.00,20.00
+Inverter.K90002,AC protection,1,G7SA-3A1B DC12,G7SA-3A1B DC12,,Counted,54.25,54.25,54.25
+Inverter.K90004,AC protection,1,G7SA-3A1B DC12,G7SA-3A1B DC12,,Counted,54.25,54.25,54.25
+Inverter.U90068,AC protection,1,Head codec,,AC_ID,Allowance,9.00,29.00,80.00
+Inverter.U90069,AC protection,1,AC monitor,,AC_LIMIT,Allowance,12.00,48.00,125.00
+Inverter.U90070,AC protection,1,Current limit,,AC_CUT,Allowance,8.00,24.00,90.00
+Inverter.U90072,AC protection,1,FG bond,,EARTH,Allowance,4.00,12.00,35.00
+J91005.Body,Starter taps,1,Head dog seal and bushings,,S3_DOG,Allowance,3.00,12.00,45.00
+J9671.Body,Starter taps,3,Local shutter and dead-front nose,,S3_NOSE,Allowance,3.60,18.00,66.00
+J9680.Body,Starter taps,3,Key carrier on captive lead,,S3_KEY,Allowance,3.60,21.00,84.00
+JawN.K90010,Battery path,3,5 sense poles,,SENSE,Allowance,24.00,66.00,210.00
+JawN.R913,Battery path,3,10k,RC0603FR-0710KL,,Counted,0.04,0.04,0.04
+JawN.U90100,Battery path,3,Jaw timer,,LOGIC,Allowance,1.80,9.00,39.00
+JawP.K90009,Battery path,3,5 sense poles,,SENSE,Allowance,24.00,66.00,210.00
+JawP.R213,Battery path,3,10k,RC0603FR-0710KL,,Counted,0.03,0.03,0.03
+JawP.U90099,Battery path,3,Jaw timer,,LOGIC,Allowance,1.80,9.00,39.00
+Loops.C90044,Head guards,1,100n,GRM188R71H104KA93D,CAP,Allowance,0.03,0.16,0.65
+Loops.C90045,Head guards,1,100n,GRM188R71H104KA93D,CAP,Allowance,0.03,0.16,0.65
+Loops.C90046,Head guards,1,100n,GRM188R71H104KA93D,CAP,Allowance,0.03,0.16,0.65
+Loops.C90053,Head guards,1,100n,GRM188R71H104KA93D,CAP,Allowance,0.03,0.16,0.65
+Loops.C90054,Head guards,1,100n,GRM188R71H104KA93D,CAP,Allowance,0.03,0.16,0.65
+Loops.C90055,Head guards,1,100n,GRM188R71H104KA93D,CAP,Allowance,0.03,0.16,0.65
+Loops.K5100,Head guards,1,Test NO,,REED,Allowance,2.50,6.00,20.00
+Loops.K5120,Head guards,1,Test NO,,REED,Allowance,2.50,6.00,20.00
+Loops.R90041,Head guards,1,200k 0.1%,RT0603BRD07200KL,,Counted,0.11,0.11,0.11
+Loops.R90042,Head guards,1,1k93 0.1%,,PRECR,Allowance,0.08,0.22,0.90
+Loops.R90043,Head guards,1,7k50 0.1%,,PRECR,Allowance,0.08,0.22,0.90
+Loops.R90044,Head guards,1,82k5 0.1%,RT0603BRD0782K5L,PRECR,Allowance,0.08,0.22,0.90
+Loops.R90045,Head guards,1,150k 0.1%,RT0603BRD07150KL,,Counted,0.12,0.12,0.12
+Loops.R90046,Head guards,1,150k 0.1%,RT0603BRD07150KL,,Counted,0.12,0.12,0.12
+Loops.R90047,Head guards,1,100k 0.1%,RT0603BRD07100KL,,Counted,0.13,0.13,0.13
+Loops.R90048,Head guards,1,2k2,RC0603FR-072K2L,,Counted,0.05,0.05,0.05
+Loops.R90049,Head guards,1,221k 0.1%,RT0603BRD07221KL,PRECR,Allowance,0.08,0.22,0.90
+Loops.R90050,Head guards,1,100k 0.1%,RT0603BRD07100KL,,Counted,0.14,0.14,0.14
+Loops.R90051,Head guards,1,182k 0.1%,RT0603BRD07182KL,PRECR,Allowance,0.08,0.22,0.90
+Loops.R90052,Head guards,1,100k 0.1%,RT0603BRD07100KL,,Counted,0.13,0.13,0.13
+Loops.R90053,Head guards,1,250k 0.1%,,PRECR,Allowance,0.08,0.22,0.90
+Loops.R90054,Head guards,1,10k 0.1%,RT0603BRD0710KL,,Counted,0.08,0.08,0.08
+Loops.R90055,Head guards,1,320k 0.1%,,PRECR,Allowance,0.08,0.22,0.90
+Loops.R90056,Head guards,1,10k 0.1%,RT0603BRD0710KL,,Counted,0.08,0.08,0.08
+Loops.R90057,Head guards,1,10k,RC0603FR-0710KL,,Counted,0.01,0.01,0.01
+Loops.R90058,Head guards,1,750R,RC0603FR-07750RL,,Counted,0.10,0.10,0.10
+Loops.R90059,Head guards,1,10k,RC0603FR-0710KL,,Counted,0.02,0.02,0.02
+Loops.R90063,Head guards,1,200k 0.1%,RT0603BRD07200KL,,Counted,0.10,0.10,0.10
+Loops.R90064,Head guards,1,1k00 0.1%,RT0603BRD071KL,,Counted,0.08,0.08,0.08
+Loops.R90065,Head guards,1,4k02 0.1%,,PRECR,Allowance,0.08,0.22,0.90
+Loops.R90066,Head guards,1,150k 0.1%,RT0603BRD07150KL,,Counted,0.11,0.11,0.11
+Loops.R90067,Head guards,1,150k 0.1%,RT0603BRD07150KL,,Counted,0.12,0.12,0.12
+Loops.R90068,Head guards,1,100k 0.1%,RT0603BRD07100KL,,Counted,0.13,0.13,0.13
+Loops.R90069,Head guards,1,2k2,RC0603FR-072K2L,,Counted,0.04,0.04,0.04
+Loops.R90070,Head guards,1,143k 0.1%,RT0603BRD07143KL,PRECR,Allowance,0.08,0.22,0.90
+Loops.R90071,Head guards,1,100k 0.1%,RT0603BRD07100KL,,Counted,0.14,0.14,0.14
+Loops.R90072,Head guards,1,113k 0.1%,RT0603BRD07113KL,PRECR,Allowance,0.08,0.22,0.90
+Loops.R90073,Head guards,1,100k 0.1%,RT0603BRD07100KL,,Counted,0.13,0.13,0.13
+Loops.R90074,Head guards,1,250k 0.1%,,PRECR,Allowance,0.08,0.22,0.90
+Loops.R90075,Head guards,1,10k 0.1%,RT0603BRD0710KL,,Counted,0.08,0.08,0.08
+Loops.R90076,Head guards,1,320k 0.1%,,PRECR,Allowance,0.08,0.22,0.90
+Loops.R90077,Head guards,1,10k 0.1%,RT0603BRD0710KL,,Counted,0.08,0.08,0.08
+Loops.R90078,Head guards,1,10k,RC0603FR-0710KL,,Counted,0.01,0.01,0.01
+Loops.R90079,Head guards,1,750R,RC0603FR-07750RL,,Counted,0.10,0.10,0.10
+Loops.R90080,Head guards,1,10k,RC0603FR-0710KL,,Counted,0.01,0.01,0.01
+Loops.S90001,Head guards,1,DOCK pole A,,CONTACT,Allowance,1.50,4.00,15.00
+Loops.S90002,Head guards,1,DOCK pole B,,CONTACT,Allowance,1.50,4.00,15.00
+Loops.S90003,Head guards,1,HEALTH pole A,,CONTACT,Allowance,1.50,4.00,15.00
+Loops.S90004,Head guards,1,HEALTH pole B,,CONTACT,Allowance,1.50,4.00,15.00
+Loops.U5100,Head guards,1,LT3092,LT3092IST#PBF,,Short,7.20,7.20,7.20
+Loops.U5101,Head guards,1,Window,TLV3202AIDGKR,,Counted,1.86,1.86,1.86
+Loops.U5120,Head guards,1,LT3092,LT3092IST#PBF,,Short,7.20,7.20,7.20
+Loops.U5121,Head guards,1,Window,TLV3202AIDGKR,,Counted,1.86,1.86,1.86
+Loops.U90017,Head guards,1,2V5,LM4040A25IDBZR,,Unconfirmed,2.08,2.08,2.08
+Loops.U90018,Head guards,1,Window,TPS3700DDCR,,Counted,1.59,1.59,1.59
+Loops.U90019,Head guards,1,AND3,SN74LVC1G11DBVR,,Unconfirmed,0.24,0.24,0.24
+Loops.U90020,Head guards,1,Photo NPN,LTV-817S,OPTO,Allowance,0.20,0.65,1.50
+Loops.U90023,Head guards,1,2V5,LM4040A25IDBZR,,Unconfirmed,2.07,2.07,2.07
+Loops.U90024,Head guards,1,Window,TPS3700DDCR,,Counted,1.59,1.59,1.59
+Loops.U90025,Head guards,1,AND3,SN74LVC1G11DBVR,,Unconfirmed,0.25,0.25,0.25
+Loops.U90026,Head guards,1,Photo NPN,LTV-817S,OPTO,Allowance,0.20,0.65,1.50
+Mounted.R502,Station guards,3,Loose output Kelvin element. Retained CAD.SH-LF-02 frame,WSK25122L000DEA,,Short,10.73,10.73,10.73
+Mounted.R8400,Station guards,3,Loose post Kelvin element. Retained CAD.SH-LF-02 frame,WSK25122L000DEA,,Short,10.74,10.74,10.74
+Panel.D90005,Head guards,1,Indicator,,LED,Allowance,0.15,0.50,2.00
+Panel.D90006,Head guards,1,Indicator,,LED,Allowance,0.15,0.50,2.00
+Panel.D90007,Head guards,1,Indicator,,LED,Allowance,0.15,0.50,2.00
+Panel.DS90001,Head guards,1,OLED,,OLED,Allowance,5.00,20.00,55.00
+Panel.S2601,Head guards,1,Stop 2 NC,XA1E-BV3U02R,ESTOP,Allowance,35.00,77.49,155.00
+Panel.S2602,Head guards,1,NO manual,,SWITCH,Allowance,1.00,5.00,18.00
+Panel.S2603,Head guards,1,NO manual,,SWITCH,Allowance,1.00,5.00,18.00
+Panel.S90005,Head guards,1,NO button,B3F-1000,,Counted,0.19,0.19,0.19
+Panel.S90006,Head guards,1,NO button,B3F-1000,,Counted,0.19,0.19,0.19
+Panel.S90007,Head guards,1,Dry proof,,CONTACT,Allowance,1.50,4.00,15.00
+Panel.S90008,Head guards,1,Dry proof,,CONTACT,Allowance,1.50,4.00,15.00
+Panel.S90009,Head guards,1,Dry proof,,CONTACT,Allowance,1.50,4.00,15.00
+Panel.S90010,Head guards,1,Dry proof,,CONTACT,Allowance,1.50,4.00,15.00
+Panel.S90011,Head guards,1,Dry proof,,CONTACT,Allowance,1.50,4.00,15.00
+Panel.S90012,Head guards,1,Dry proof,,CONTACT,Allowance,1.50,4.00,15.00
+Panel.U90027,Head guards,1,Profile interlock,,EXT,Allowance,2.50,10.00,40.00
+Panel.U90028,Head guards,1,Test sequencer,,EXT,Allowance,2.50,10.00,40.00
+Power.C502,Power,3,APL90A821LH080,APL90A821LH080,,Counted,36.27,36.27,36.27
+Power.C504,Power,3,2u2 100V,,BULK,Allowance,1.05,3.60,13.50
+Power.C505,Power,3,2u2 100V,,BULK,Allowance,1.05,3.60,13.50
+Power.C506,Power,3,2u2 100V,,BULK,Allowance,1.05,3.60,13.50
+Power.C507,Power,3,2u2 100V,,BULK,Allowance,1.05,3.60,13.50
+Power.C508,Power,3,2u2 100V,,BULK,Allowance,1.05,3.60,13.50
+Power.C509,Power,3,2u2 100V,,BULK,Allowance,1.05,3.60,13.50
+Power.C510,Power,3,4u7 X7R 25V,,BULK,Allowance,1.05,3.60,13.50
+Power.C511,Power,3,2u2 X7R 25V,,CAP,Allowance,0.09,0.48,1.95
+Power.C512,Power,3,470n X7R 25V,,CAP,Allowance,0.09,0.48,1.95
+Power.C513,Power,3,1n C0G,,CAP,Allowance,0.09,0.48,1.95
+Power.C514,Power,3,22n X7R,,CAP,Allowance,0.09,0.48,1.95
+Power.C515,Power,3,10n X7R,,CAP,Allowance,0.09,0.48,1.95
+Power.C516,Power,3,10u X7R 16V,,BULK,Allowance,1.05,3.60,13.50
+Power.C517,Power,3,22n 5%,,CAP,Allowance,0.09,0.48,1.95
+Power.C518,Power,3,100n X7R 25V,,CAP,Allowance,0.09,0.48,1.95
+Power.C519,Power,3,1n C0G,,CAP,Allowance,0.09,0.48,1.95
+Power.C520,Power,3,22n 5%,,CAP,Allowance,0.09,0.48,1.95
+Power.C521,Power,3,100n X7R,,CAP,Allowance,0.09,0.48,1.95
+Power.C522,Power,3,100p C0G 100V,,CAP,Allowance,0.09,0.48,1.95
+Power.C523,Power,3,100p C0G 100V,,CAP,Allowance,0.09,0.48,1.95
+Power.C524,Power,3,10n X7R 100V,,CAP,Allowance,0.09,0.48,1.95
+Power.C525,Power,3,22p C0G,,CAP,Allowance,0.09,0.48,1.95
+Power.C526,Power,3,22p C0G,,CAP,Allowance,0.09,0.48,1.95
+Power.C527,Power,3,100n X7R 25V,,CAP,Allowance,0.09,0.48,1.95
+Power.C601,Power,3,220p C0G,,CAP,Allowance,0.09,0.48,1.95
+Power.C612,Power,3,470n X7R 25V,,CAP,Allowance,0.09,0.48,1.95
+Power.C615,Power,3,10n X7R,,CAP,Allowance,0.09,0.48,1.95
+Power.C616,Power,3,10u X7R 16V,,BULK,Allowance,1.05,3.60,13.50
+Power.C621,Power,3,100n X7R,,CAP,Allowance,0.09,0.48,1.95
+Power.C622,Power,3,100p C0G 100V,,CAP,Allowance,0.09,0.48,1.95
+Power.C623,Power,3,100p C0G 100V,,CAP,Allowance,0.09,0.48,1.95
+Power.C7801,Power,3,100p 100V C0G,,CAP,Allowance,0.09,0.48,1.95
+Power.C7802,Power,3,1907p eff C0G,,BULK,Allowance,1.05,3.60,13.50
+Power.C7803,Power,3,100n X7R,,CAP,Allowance,0.09,0.48,1.95
+Power.C7804,Power,3,1u 10V,,CAP,Allowance,0.09,0.48,1.95
+Power.C7805,Power,3,1u 10V,,CAP,Allowance,0.09,0.48,1.95
+Power.C7806,Power,3,100n X7R,,CAP,Allowance,0.09,0.48,1.95
+Power.C7807,Power,3,100n X7R,,CAP,Allowance,0.09,0.48,1.95
+Power.C7811,Power,3,100p 100V C0G,,CAP,Allowance,0.09,0.48,1.95
+Power.C7812,Power,3,1907p eff C0G,,BULK,Allowance,1.05,3.60,13.50
+Power.C7813,Power,3,100n X7R,,CAP,Allowance,0.09,0.48,1.95
+Power.C7814,Power,3,1u 10V,,CAP,Allowance,0.09,0.48,1.95
+Power.C7815,Power,3,1u 10V,,CAP,Allowance,0.09,0.48,1.95
+Power.C7816,Power,3,100n X7R,,CAP,Allowance,0.09,0.48,1.95
+Power.C7817,Power,3,100n X7R,,CAP,Allowance,0.09,0.48,1.95
+Power.C7821,Power,3,100n X7R,,CAP,Allowance,0.09,0.48,1.95
+Power.C7822,Power,3,2u2 25V,,CAP,Allowance,0.09,0.48,1.95
+Power.D502,Power,3,100 V clamp / HOLD,,TVS,Allowance,0.84,3.75,12.00
+Power.D503,Power,3,STPS30100ST,STPS30100ST,,Counted,7.29,7.29,7.29
+Power.D504,Power,3,STPS30100ST,STPS30100ST,,Counted,7.29,7.29,7.29
+Power.D511,Power,3,DFLS1100Q-7,DFLS1100Q-7,,Short,2.04,2.04,2.04
+Power.D512,Power,3,BAT54HT1G,BAT54HT1G,,Counted,0.27,0.27,0.27
+Power.D513,Power,3,BAT54HT1G,BAT54HT1G,,Counted,0.27,0.27,0.27
+Power.D602,Power,3,100 V clamp / HOLD,,TVS,Allowance,0.84,3.75,12.00
+Power.D611,Power,3,DFLS1100Q-7,DFLS1100Q-7,,Short,2.04,2.04,2.04
+Power.D612,Power,3,BAT54HT1G,BAT54HT1G,,Counted,0.27,0.27,0.27
+Power.D613,Power,3,BAT54HT1G,BAT54HT1G,,Counted,0.27,0.27,0.27
+Power.L501,Power,3,AGP2923-103KL 10uH,AGP2923-103KL,,Counted,28.65,28.65,28.65
+Power.L502,Power,3,AGP2923-103KL 10uH,AGP2923-103KL,,Counted,28.65,28.65,28.65
+Power.Q502,Power,3,BSC035N10NS5ATMA1,BSC035N10NS5ATMA1,,Counted,5.10,5.10,5.10
+Power.Q503,Power,3,BSC035N10NS5ATMA1,BSC035N10NS5ATMA1,,Counted,5.11,5.11,5.11
+Power.Q570,Power,3,BSS138W-7-F,BSS138W-7-F,,Short,0.46,0.46,0.46
+Power.Q602,Power,3,BSC035N10NS5ATMA1,BSC035N10NS5ATMA1,,Counted,5.10,5.10,5.10
+Power.Q603,Power,3,BSC035N10NS5ATMA1,BSC035N10NS5ATMA1,,Counted,5.11,5.11,5.11
+Power.Q7801,Power,3,BSC035N10NS5ATMA1,BSC035N10NS5ATMA1,,Counted,5.10,5.10,5.10
+Power.R1802,Power,3,10k,,RES,Allowance,0.04,0.17,0.60
+Power.R510,Power,3,24R9 1%,,RES,Allowance,0.03,0.16,0.60
+Power.R511,Power,3,3R3,,RES,Allowance,0.04,0.17,0.60
+Power.R512,Power,3,2R2,,RES,Allowance,0.04,0.16,0.60
+Power.R513,Power,3,2R2,,RES,Allowance,0.03,0.17,0.60
+Power.R514,Power,3,10k,,RES,Allowance,0.04,0.16,0.60
+Power.R515,Power,3,10k,,RES,Allowance,0.03,0.17,0.60
+Power.R516,Power,3,40k2 0.1%,,PRECR,Allowance,0.24,0.66,2.70
+Power.R517,Power,3,39k2 1%,,RES,Allowance,0.04,0.16,0.60
+Power.R518,Power,3,76k8 0.1%,,PRECR,Allowance,0.24,0.66,2.70
+Power.R519,Power,3,68k1 0.1%,,PRECR,Allowance,0.24,0.66,2.70
+Power.R520,Power,3,34k8 0.1%,,PRECR,Allowance,0.24,0.66,2.70
+Power.R521,Power,3,10k,,RES,Allowance,0.04,0.17,0.60
+Power.R522,Power,3,20k,,RES,Allowance,0.03,0.16,0.60
+Power.R524,Power,3,20k,,RES,Allowance,0.04,0.17,0.60
+Power.R525,Power,3,95k3 1%,,RES,Allowance,0.03,0.16,0.60
+Power.R526,Power,3,10k,,RES,Allowance,0.04,0.17,0.60
+Power.R527,Power,3,9k09 0.1%,,PRECR,Allowance,0.24,0.66,2.70
+Power.R528,Power,3,61R9 1%,,RES,Allowance,0.04,0.16,0.60
+Power.R529,Power,3,0R,,RES,Allowance,0.03,0.17,0.60
+Power.R570,Power,3,95k3 1%,,RES,Allowance,0.04,0.16,0.60
+Power.R571,Power,3,1R 0.1%,,PRECR,Allowance,0.24,0.66,2.70
+Power.R572,Power,3,1R 0.1%,,PRECR,Allowance,0.24,0.66,2.70
+Power.R573,Power,3,100R,,RES,Allowance,0.03,0.17,0.60
+Power.R574,Power,3,47k,,RES,Allowance,0.04,0.16,0.60
+Power.R580,Power,3,10 mΩ 3 W independent 2-pin damper A,WSLP2512R0100FEA,,Short,3.93,3.93,3.93
+Power.R581,Power,3,10 mΩ 3 W independent 2-pin damper B,WSLP2512R0100FEA,,Short,3.93,3.93,3.93
+Power.R591,Power,3,CSS4J-4026K-5L00F,CSS4J-4026K-5L00F,,Counted,5.34,5.34,5.34
+Power.R592,Power,3,CSS4J-4026K-5L00F,CSS4J-4026K-5L00F,,Counted,5.35,5.35,5.35
+Power.R607,Power,3,10k,,RES,Allowance,0.03,0.17,0.60
+Power.R610,Power,3,10k 0.1%,,PRECR,Allowance,0.24,0.66,2.70
+Power.R611,Power,3,9k53 0.1%,,PRECR,Allowance,0.24,0.66,2.70
+Power.R612,Power,3,2R2,,RES,Allowance,0.04,0.16,0.60
+Power.R613,Power,3,2R2,,RES,Allowance,0.04,0.17,0.60
+Power.R614,Power,3,10k,,RES,Allowance,0.03,0.16,0.60
+Power.R615,Power,3,10k,,RES,Allowance,0.04,0.17,0.60
+Power.R621,Power,3,3R3,,RES,Allowance,0.03,0.16,0.60
+Power.R627,Power,3,9k09 0.1%,,PRECR,Allowance,0.24,0.66,2.70
+Power.R628,Power,3,61R9 1%,,RES,Allowance,0.04,0.17,0.60
+Power.R671,Power,3,1R 0.1%,,PRECR,Allowance,0.24,0.66,2.70
+Power.R672,Power,3,1R 0.1%,,PRECR,Allowance,0.24,0.66,2.70
+Power.R7801,Power,3,4M080 matched,,MATCH,Allowance,0.75,3.75,15.00
+Power.R7802,Power,3,3M548 matched,,MATCH,Allowance,0.75,3.75,15.00
+Power.R7803,Power,3,400k matched,,MATCH,Allowance,0.75,3.75,15.00
+Power.R7804,Power,3,10k,,RES,Allowance,0.04,0.16,0.60
+Power.R7811,Power,3,4M080 matched,,MATCH,Allowance,0.75,3.75,15.00
+Power.R7812,Power,3,3M548 matched,,MATCH,Allowance,0.75,3.75,15.00
+Power.R7813,Power,3,400k matched,,MATCH,Allowance,0.75,3.75,15.00
+Power.R7814,Power,3,10k,,RES,Allowance,0.03,0.17,0.60
+Power.R7821,Power,3,2R2,,RES,Allowance,0.04,0.16,0.60
+Power.R7822,Power,3,2R2,,RES,Allowance,0.03,0.17,0.60
+Power.R7823,Power,3,10k,,RES,Allowance,0.04,0.16,0.60
+Power.R7824,Power,3,10k,,RES,Allowance,0.04,0.17,0.60
+Power.U501,Power,3,LM5170QPHPRQ1,LM5170QPHPRQ1,,Unconfirmed,37.24,37.24,37.24
+Power.U7801,Power,3,TLV3201DBVR ordering suffix trial,TLV3201AIDBVR,,Short,3.71,3.71,3.71
+Power.U7802,Power,3,REF35250QDBVR,REF35250QDBVR,,Short,6.32,6.32,6.32
+Power.U7803,Power,3,SN74LVC1G32DCKR,SN74LVC1G32DCKR,,Counted,0.39,0.39,0.39
+Power.U7804,Power,3,SN74LVC1G08DCKR,SN74LVC1G08DCKR,,Counted,0.30,0.30,0.30
+Power.U7811,Power,3,TLV3201DBVR ordering suffix trial,TLV3201AIDBVR,,Short,3.72,3.72,3.72
+Power.U7812,Power,3,REF35250QDBVR,REF35250QDBVR,,Short,6.33,6.33,6.33
+Power.U7813,Power,3,SN74LVC1G32DCKR,SN74LVC1G32DCKR,,Counted,0.39,0.39,0.39
+Power.U7814,Power,3,SN74LVC1G08DCKR,SN74LVC1G08DCKR,,Counted,0.30,0.30,0.30
+Power.U7821,Power,3,UCC27511ADBVR,UCC27511ADBVR,,Counted,3.24,3.24,3.24
+Raw.C301,Battery path,3,100n,GRM188R71H104KA93D,CAP,Allowance,0.09,0.48,1.95
+Raw.C302,Battery path,3,100n,GRM188R71H104KA93D,CAP,Allowance,0.09,0.48,1.95
+Raw.C303,Battery path,3,Match,,CAP,Allowance,0.09,0.48,1.95
+Raw.C304,Battery path,3,Match,,CAP,Allowance,0.09,0.48,1.95
+Raw.C305,Battery path,3,Match,,CAP,Allowance,0.09,0.48,1.95
+Raw.C306,Battery path,3,Match,,CAP,Allowance,0.09,0.48,1.95
+Raw.C307,Battery path,3,100n,GRM188R71H104KA93D,CAP,Allowance,0.09,0.48,1.95
+Raw.C308,Battery path,3,10n,GRM188R71H103KA01D,CAP,Allowance,0.09,0.48,1.95
+Raw.C90151,Battery path,3,100n,GRM188R71H104KA93D,CAP,Allowance,0.09,0.48,1.95
+Raw.C90152,Battery path,3,100n,GRM188R71H104KA93D,CAP,Allowance,0.09,0.48,1.95
+Raw.K301,Battery path,3,Off-state reed NO,,REED,Allowance,7.50,18.00,60.00
+Raw.K302,Battery path,3,Off-state reed NO,,REED,Allowance,7.50,18.00,60.00
+Raw.R301,Battery path,3,460k matched,,KELVIN,Allowance,1.35,4.50,18.00
+Raw.R302,Battery path,3,460k matched,,KELVIN,Allowance,1.35,4.50,18.00
+Raw.R303,Battery path,3,20k matched,,KELVIN,Allowance,1.35,4.50,18.00
+Raw.R304,Battery path,3,20k matched,,KELVIN,Allowance,1.35,4.50,18.00
+Raw.R305,Battery path,3,480k matched,,KELVIN,Allowance,1.35,4.50,18.00
+Raw.R306,Battery path,3,480k matched,,KELVIN,Allowance,1.35,4.50,18.00
+Raw.R307,Battery path,3,20k matched,,KELVIN,Allowance,1.35,4.50,18.00
+Raw.R308,Battery path,3,20k matched,,KELVIN,Allowance,1.35,4.50,18.00
+Raw.R309,Battery path,3,1M HV,,HV,Allowance,0.60,2.40,7.50
+Raw.R310,Battery path,3,1M HV,,HV,Allowance,0.60,2.40,7.50
+Raw.R311,Battery path,3,1k,RC0603FR-071KL,,Counted,0.20,0.20,0.20
+Raw.R312,Battery path,3,950k,,HV,Allowance,0.60,2.40,7.50
+Raw.R313,Battery path,3,950k,,HV,Allowance,0.60,2.40,7.50
+Raw.R314,Battery path,3,100k,RC0603FR-07100KL,,Counted,0.05,0.05,0.05
+Raw.R315,Battery path,3,950k,,HV,Allowance,0.60,2.40,7.50
+Raw.R316,Battery path,3,950k,,HV,Allowance,0.60,2.40,7.50
+Raw.R317,Battery path,3,100k,RC0603FR-07100KL,,Counted,0.05,0.05,0.05
+Raw.R318,Battery path,3,950k,,HV,Allowance,0.60,2.40,7.50
+Raw.R319,Battery path,3,950k,,HV,Allowance,0.60,2.40,7.50
+Raw.R320,Battery path,3,100k,RC0603FR-07100KL,,Counted,0.05,0.05,0.05
+Raw.R321,Battery path,3,950k,,HV,Allowance,0.60,2.40,7.50
+Raw.R322,Battery path,3,950k,,HV,Allowance,0.60,2.40,7.50
+Raw.R323,Battery path,3,100k,RC0603FR-07100KL,,Counted,0.05,0.05,0.05
+Raw.U301,Battery path,3,Buffered reference,,AMP,Allowance,1.80,8.25,24.00
+Raw.U302,Battery path,3,Difference,TLV9001IDBVR,,Counted,1.56,1.56,1.56
+Raw.U303,Battery path,3,Difference,TLV9001IDBVR,,Counted,1.55,1.55,1.55
+Raw.U304,Battery path,3,ADC clamp + driver,,AMP,Allowance,1.80,8.25,24.00
+Raw.U305,Battery path,3,ADC clamp + driver,,AMP,Allowance,1.80,8.25,24.00
+Raw.U307,Battery path,3,CSA,INA241A4IDDFR,,Short,10.49,10.49,10.49
+Raw.U308,Battery path,3,Fast profile compa,,LOGIC,Allowance,1.80,9.00,39.00
+Raw.U309,Battery path,3,Signed start,,LOGIC,Allowance,1.80,9.00,39.00
+Raw.U310,Battery path,3,Buffer,,AMP,Allowance,1.80,8.25,24.00
+Raw.U311,Battery path,3,Buffer,,AMP,Allowance,1.80,8.25,24.00
+Raw.U312,Battery path,3,Buffer,,AMP,Allowance,1.80,8.25,24.00
+Raw.U313,Battery path,3,Buffer,,AMP,Allowance,1.80,8.25,24.00
+Raw.U315,Battery path,3,Tap,,AMP,Allowance,1.80,8.25,24.00
+Raw.U90101,Battery path,3,Isolated tee,,ISENSE,Allowance,15.00,36.00,96.00
+SharedHead.C91001,Transfer,4,4 × 180u 80V,EEU-FS1K181,,Counted,6.48,6.48,6.48
+SharedHead.C91002,Transfer,1,100n 100V,,CAP,Allowance,0.03,0.16,0.65
+SharedHead.C91003,Transfer,2,2 × 1200u 25V,EEU-FS1E122,,Counted,2.50,2.50,2.50
+SharedHead.C91004,Transfer,1,100n 25V,,CAP,Allowance,0.03,0.16,0.65
+SharedHead.C91101,Transfer,1,10n,,CAP,Allowance,0.03,0.16,0.65
+SharedHead.C91102,Transfer,1,100n 100V,,CAP,Allowance,0.03,0.16,0.65
+SharedHead.C91501,Aux rails,1,22u,,BULK,Allowance,0.35,1.20,4.50
+SharedHead.C91502,Aux rails,1,22u,,BULK,Allowance,0.35,1.20,4.50
+SharedHead.C91503,Aux rails,1,10u,,BULK,Allowance,0.35,1.20,4.50
+SharedHead.C91504,Aux rails,1,10u,,BULK,Allowance,0.35,1.20,4.50
+SharedHead.C91505,Aux rails,1,"VREG5 bypass, target 4.7 µF effective at 4.7 V",CGA5L1X7R1C106K160AC,,Counted,0.32,0.32,0.32
+SharedHead.C91506,Aux rails,1,1u,,CAP,Allowance,0.03,0.16,0.65
+SharedHead.C91507,Aux rails,1,100n,,CAP,Allowance,0.03,0.16,0.65
+SharedHead.C91508,Aux rails,1,100n,,CAP,Allowance,0.03,0.16,0.65
+SharedHead.C91509,Aux rails,1,100n,,CAP,Allowance,0.03,0.16,0.65
+SharedHead.C91510,Aux rails,1,100n,,CAP,Allowance,0.03,0.16,0.65
+SharedHead.C91511,Aux rails,1,100n,,CAP,Allowance,0.03,0.16,0.65
+SharedHead.C91512,Aux rails,1,47u,,BULK,Allowance,0.35,1.20,4.50
+SharedHead.C91513,Aux rails,1,47u,,BULK,Allowance,0.35,1.20,4.50
+SharedHead.C91514,Aux rails,1,47u,,BULK,Allowance,0.35,1.20,4.50
+SharedHead.C91515,Aux rails,1,47u,,BULK,Allowance,0.35,1.20,4.50
+SharedHead.C91516,Aux rails,1,47u,,BULK,Allowance,0.35,1.20,4.50
+SharedHead.C91517,Aux rails,1,47u,,BULK,Allowance,0.35,1.20,4.50
+SharedHead.C91518,Aux rails,1,47u,,BULK,Allowance,0.35,1.20,4.50
+SharedHead.C91519,Aux rails,1,47u,,BULK,Allowance,0.35,1.20,4.50
+SharedHead.C91520,Aux rails,1,Feedforward across complete top pair 150 pF,C0603C151J5GACTU,,Counted,0.11,0.11,0.11
+SharedHead.C91521,Aux rails,1,Soft-start 22 nF X7R,,CAP,Allowance,0.03,0.16,0.65
+SharedHead.C91601,Aux rails,1,22u,,BULK,Allowance,0.35,1.20,4.50
+SharedHead.C91602,Aux rails,1,22u,,BULK,Allowance,0.35,1.20,4.50
+SharedHead.C91603,Aux rails,1,10u,,BULK,Allowance,0.35,1.20,4.50
+SharedHead.C91604,Aux rails,1,10u,,BULK,Allowance,0.35,1.20,4.50
+SharedHead.C91605,Aux rails,1,"VREG5 bypass, target 4.7 µF effective at 4.7 V",CGA5L1X7R1C106K160AC,,Counted,0.31,0.31,0.31
+SharedHead.C91606,Aux rails,1,1u,,CAP,Allowance,0.03,0.16,0.65
+SharedHead.C91607,Aux rails,1,100n,,CAP,Allowance,0.03,0.16,0.65
+SharedHead.C91608,Aux rails,1,100n,,CAP,Allowance,0.03,0.16,0.65
+SharedHead.C91609,Aux rails,1,100n,,CAP,Allowance,0.03,0.16,0.65
+SharedHead.C91610,Aux rails,1,100n,,CAP,Allowance,0.03,0.16,0.65
+SharedHead.C91611,Aux rails,1,100n,,CAP,Allowance,0.03,0.16,0.65
+SharedHead.C91612,Aux rails,1,47u,,BULK,Allowance,0.35,1.20,4.50
+SharedHead.C91613,Aux rails,1,47u,,BULK,Allowance,0.35,1.20,4.50
+SharedHead.C91614,Aux rails,1,47u,,BULK,Allowance,0.35,1.20,4.50
+SharedHead.C91615,Aux rails,1,47u,,BULK,Allowance,0.35,1.20,4.50
+SharedHead.C91616,Aux rails,1,47u,,BULK,Allowance,0.35,1.20,4.50
+SharedHead.C91617,Aux rails,1,47u,,BULK,Allowance,0.35,1.20,4.50
+SharedHead.C91618,Aux rails,1,47u,,BULK,Allowance,0.35,1.20,4.50
+SharedHead.C91619,Aux rails,1,47u,,BULK,Allowance,0.35,1.20,4.50
+SharedHead.C91620,Aux rails,1,Feedforward across complete top pair 150 pF,C0603C151J5GACTU,,Counted,0.11,0.11,0.11
+SharedHead.C91621,Aux rails,1,Soft-start 22 nF X7R,,CAP,Allowance,0.03,0.16,0.65
+SharedHead.C91701,Aux rails,1,10u 10V,,BULK,Allowance,0.35,1.20,4.50
+SharedHead.C91702,Aux rails,1,10n,,CAP,Allowance,0.03,0.16,0.65
+SharedHead.C91703,Aux rails,1,22p,,CAP,Allowance,0.03,0.16,0.65
+SharedHead.C91704,Aux rails,1,100n,,CAP,Allowance,0.03,0.16,0.65
+SharedHead.C91705,Aux rails,1,100n,,CAP,Allowance,0.03,0.16,0.65
+SharedHead.C91706,Aux rails,1,22u,,BULK,Allowance,0.35,1.20,4.50
+SharedHead.C91707,Aux rails,1,22u,,BULK,Allowance,0.35,1.20,4.50
+SharedHead.C91708,Aux rails,1,22u,,BULK,Allowance,0.35,1.20,4.50
+SharedHead.C91709,Aux rails,1,100n,,CAP,Allowance,0.03,0.16,0.65
+SharedHead.C91710,Aux rails,1,22u,,BULK,Allowance,0.35,1.20,4.50
+SharedHead.C91711,Aux rails,1,22u,,BULK,Allowance,0.35,1.20,4.50
+SharedHead.C91712,Aux rails,1,22u,,BULK,Allowance,0.35,1.20,4.50
+SharedHead.C91713,Aux rails,1,22u,,BULK,Allowance,0.35,1.20,4.50
+SharedHead.C91714,Aux rails,1,100n,,CAP,Allowance,0.03,0.16,0.65
+SharedHead.C92001,Head guards,1,Individual reverse-isolated reserve,EEU-FS1E122,,Counted,1.25,1.25,1.25
+SharedHead.C92002,Head guards,1,Individual reverse-isolated reserve,EEU-FS1E122,,Counted,1.25,1.25,1.25
+SharedHead.C97300,Starter taps,1,Isolation bypass • keep each return local,CGA3E1X7R1E105K080AC,,Counted,0.17,0.17,0.17
+SharedHead.C97301,Starter taps,1,Isolation bypass • keep each return local,C0603C102K5RACTU,,Counted,0.10,0.10,0.10
+SharedHead.C97302,Starter taps,1,Isolation bypass • keep each return local,C0603C104K5RACTU,,Counted,0.05,0.05,0.05
+SharedHead.C97303,Starter taps,1,Isolation bypass • keep each return local,C0603C102K5RACTU,,Counted,0.11,0.11,0.11
+SharedHead.C97304,Starter taps,1,Isolation bypass • keep each return local,C0603C104K5RACTU,,Counted,0.05,0.05,0.05
+SharedHead.C97305,Starter taps,1,Isolation bypass • keep each return local,C0603C102K5RACTU,,Counted,0.10,0.10,0.10
+SharedHead.C97306,Starter taps,1,Isolation bypass • keep each return local,CGA3E1X7R1E105K080AC,,Counted,0.18,0.18,0.18
+SharedHead.C97310,Starter taps,1,Local bypass,C0603C104K5RACTU,,Counted,0.05,0.05,0.05
+SharedHead.C97311,Starter taps,1,Local bypass,C0603C104K5RACTU,,Counted,0.05,0.05,0.05
+SharedHead.C97322,Starter taps,1,Local bypass,C0603C104K5RACTU,,Counted,0.05,0.05,0.05
+SharedHead.J91005.1327FP,Starter taps,1,Only matching red housing in bulk bag,1327FP-BK,,Counted,0.74,0.74,0.74
+SharedHead.J91005.1327G6FP,Starter taps,1,Only matching black housing in bulk bag,1327G6FP-BK,,Counted,0.79,0.79,0.79
+SharedHead.J91005.1331,Starter taps,2,Replaces the existing open mating-contact line. No accessory interface.,1331,,Counted,1.08,1.08,1.08
+SharedHead.K9671,Starter taps,1,Spring slide moves J91005 directly,,S3_BODY,Allowance,4.00,16.00,55.00
+SharedHead.L91501,Aux rails,1,SW to VOUT 1.5 µH 27 A 3 mΩ max,SRP1265A-1R5M,,Counted,1.29,1.29,1.29
+SharedHead.L91601,Aux rails,1,SW to VOUT 1.5 µH 27 A 3 mΩ max,SRP1265A-1R5M,,Counted,1.29,1.29,1.29
+SharedHead.L91701,Aux rails,1,4u7,XAL7070-472ME,CHOKE,Allowance,1.50,5.00,12.00
+SharedHead.NT91001,Head guards,1,Single rated permanent return bond,,BOND,Allowance,1.00,6.00,22.00
+SharedHead.Q91101,Transfer,1,BSC035N10NS5,BSC035N10NS5ATMA1,,Counted,1.71,1.71,1.71
+SharedHead.Q91102,Transfer,1,BSC035N10NS5,BSC035N10NS5ATMA1,,Counted,1.70,1.70,1.70
+SharedHead.Q91103,Transfer,1,BSC035N10NS5,BSC035N10NS5ATMA1,,Counted,1.70,1.70,1.70
+SharedHead.Q91104,Transfer,1,BSC035N10NS5,BSC035N10NS5ATMA1,,Counted,1.70,1.70,1.70
+SharedHead.Q91106,Transfer,1,BSC035N10NS5,BSC035N10NS5ATMA1,,Counted,1.70,1.70,1.70
+SharedHead.Q91109,Transfer,1,BSC035N10NS5,BSC035N10NS5ATMA1,,Counted,1.70,1.70,1.70
+SharedHead.Q91201,Transfer,1,BSC035N10NS5,BSC035N10NS5ATMA1,,Counted,1.70,1.70,1.70
+SharedHead.Q91202,Transfer,1,BSC035N10NS5,BSC035N10NS5ATMA1,,Counted,1.71,1.71,1.71
+SharedHead.Q91203,Transfer,1,BSC035N10NS5,BSC035N10NS5ATMA1,,Counted,1.70,1.70,1.70
+SharedHead.Q91204,Transfer,1,BSC035N10NS5,BSC035N10NS5ATMA1,,Counted,1.70,1.70,1.70
+SharedHead.Q91206,Transfer,1,BSC035N10NS5,BSC035N10NS5ATMA1,,Counted,1.70,1.70,1.70
+SharedHead.R91002,Transfer,1,7k50 1 W primary fixed,CRCW25127K50FKEG,,Short,1.45,1.45,1.45
+SharedHead.R91003,Transfer,1,3k3,,PRECR,Allowance,0.08,0.22,0.90
+SharedHead.R91101,Transfer,1,5m6   1% total,,SHUNT,Allowance,2.50,6.50,25.00
+SharedHead.R91102,Transfer,1,27k4,,PRECR,Allowance,0.08,0.22,0.90
+SharedHead.R91103,Transfer,1,27k4,,PRECR,Allowance,0.08,0.22,0.90
+SharedHead.R91104,Transfer,1,10k0,,PRECR,Allowance,0.08,0.22,0.90
+SharedHead.R91105,Transfer,1,100k,,PRECR,Allowance,0.08,0.22,0.90
+SharedHead.R91106,Transfer,2,Parallel 24 Ω pulse pair for 12 Ω,LTO100F24R00FTE3,PULSE,Allowance,4.00,14.00,42.00
+SharedHead.R91107,Transfer,1,124k,,PRECR,Allowance,0.08,0.22,0.90
+SharedHead.R91108,Transfer,1,10k0,,PRECR,Allowance,0.08,0.22,0.90
+SharedHead.R91109,Transfer,1,47k,,RES,Allowance,0.01,0.05,0.20
+SharedHead.R91110,Transfer,1,47k,,RES,Allowance,0.01,0.06,0.20
+SharedHead.R91111,Transfer,1,47k,,RES,Allowance,0.01,0.05,0.20
+SharedHead.R91206,Transfer,1,3.3 Ω guarded transfer,LTO100F3R300FTE3,,Short,9.58,9.58,9.58
+SharedHead.R91209,Transfer,1,47k,,RES,Allowance,0.01,0.06,0.20
+SharedHead.R91210,Transfer,1,47k,,RES,Allowance,0.02,0.05,0.20
+SharedHead.R91211,Transfer,1,47k,,RES,Allowance,0.01,0.06,0.20
+SharedHead.R91502,Aux rails,1,10k0,TNPW060310K0BEEA,,Counted,0.27,0.27,0.27
+SharedHead.R91503,Aux rails,1,RM_L MODE to AGND 51k 1%,CRCW060351K0FKEA,,Counted,0.10,0.10,0.10
+SharedHead.R91504,Aux rails,1,RM_H VREG5 to MODE 200k 1%,CRCW0603200KFKEA,,Counted,0.11,0.11,0.11
+SharedHead.R91505,Aux rails,1,VOUT through series upper pair to FB 7K32,RT0603BRD077K32L,,Counted,0.85,0.85,0.85
+SharedHead.R91506,Aux rails,1,FB to AGND 1k,RT0603BRD071KL,,Counted,0.07,0.07,0.07
+SharedHead.R91507,Aux rails,1,10k0,TNPW060310K0BEEA,,Counted,0.26,0.26,0.26
+SharedHead.R91508,Aux rails,1,Series trim at hot end 13R0,CRCW060313R0FKEA,,Counted,0.11,0.11,0.11
+SharedHead.R91602,Aux rails,1,10k0,TNPW060310K0BEEA,,Counted,0.27,0.27,0.27
+SharedHead.R91603,Aux rails,1,RM_L MODE to AGND 51k 1%,CRCW060351K0FKEA,,Counted,0.10,0.10,0.10
+SharedHead.R91604,Aux rails,1,RM_H VREG5 to MODE 200k 1%,CRCW0603200KFKEA,,Counted,0.11,0.11,0.11
+SharedHead.R91605,Aux rails,1,VOUT through series upper pair to FB 4K53,RT0603BRD074K53L,,Counted,0.85,0.85,0.85
+SharedHead.R91606,Aux rails,1,FB to AGND 1k,RT0603BRD071KL,,Counted,0.07,0.07,0.07
+SharedHead.R91607,Aux rails,1,10k0,TNPW060310K0BEEA,,Counted,0.27,0.27,0.27
+SharedHead.R91608,Aux rails,1,Series trim at hot end 47R,RT0603BRD0747RL,,Counted,0.15,0.15,0.15
+SharedHead.R91609,Aux rails,1,Upper pair additional 13 Ω for 3.354 V nominal,CRCW060313R0FKEA,,Counted,0.11,0.11,0.11
+SharedHead.R91702,Aux rails,1,10k0,TNPW060310K0BEEA,,Counted,0.27,0.27,0.27
+SharedHead.R91703,Aux rails,1,49k9,TNPW060349K9BEEA,,Counted,0.21,0.21,0.21
+SharedHead.R91704,Aux rails,1,10k0,TNPW060310K0BEEA,,Counted,0.26,0.26,0.26
+SharedHead.R91705,Aux rails,1,10.53 V nominal trim part A 9k09,RT0603BRD079K09L,,Counted,0.85,0.85,0.85
+SharedHead.R91706,Aux rails,1,TPS552892 FB lower 1k20,RT0603BRD071K2L,,Counted,0.10,0.10,0.10
+SharedHead.R91707,Aux rails,1,10k0,TNPW060310K0BEEA,,Counted,0.27,0.27,0.27
+SharedHead.R91708,Aux rails,1,10.53 V nominal trim part B 240R,TNPW0603240RBEEA,,Counted,0.26,0.26,0.26
+SharedHead.R92001,Head guards,1,Independent reserve decay 7k5,CRCW25127K50FKEG,,Short,1.45,1.45,1.45
+SharedHead.R92002,Head guards,1,Independent reserve decay 7k5,CRCW25127K50FKEG,,Short,1.45,1.45,1.45
+SharedHead.R9682,Starter taps,1,Local dock discharge independent of electronics,CRCW120622K0FKEA,,Counted,0.22,0.22,0.22
+SharedHead.R97300,Starter taps,1,Signed dock 40 to 1 divider,CRCW060339K0FKEA,,Counted,0.25,0.25,0.25
+SharedHead.R97301,Starter taps,1,Signed dock 40 to 1 divider,CRCW06031K00FKEA,,Counted,0.04,0.04,0.04
+SharedHead.R97303,Starter taps,1,Both active levels require V5 and DIAG,CRCW060310K0FKEA,,Counted,0.02,0.02,0.02
+SharedHead.R97304,Starter taps,1,Both active levels require V5 and DIAG,CRCW060310K0FKEA,,Counted,0.02,0.02,0.02
+SharedHead.R97305,Starter taps,1,Both active levels require V5 and DIAG,CRCW060310K0FKEA,,Counted,0.02,0.02,0.02
+SharedHead.R97306,Starter taps,1,Differential window or live challenge margin,CRCW060310K0FKEA,,Counted,0.02,0.02,0.02
+SharedHead.R97307,Starter taps,1,Differential window or live challenge margin,CRCW06032M74FKEA,,Counted,0.10,0.10,0.10
+SharedHead.R97308,Starter taps,1,Differential window or live challenge margin,CRCW060310K0FKEA,,Counted,0.02,0.02,0.02
+SharedHead.R97309,Starter taps,1,Differential window or live challenge margin,CRCW06032M74FKEA,,Counted,0.10,0.10,0.10
+SharedHead.R97310,Starter taps,1,Differential window or live challenge margin,CRCW060310K0FKEA,,Counted,0.02,0.02,0.02
+SharedHead.R97311,Starter taps,1,Differential window or live challenge margin,CRCW0603100KFKEA,,Counted,0.03,0.03,0.03
+SharedHead.R97312,Starter taps,1,Differential window or live challenge margin,CRCW060310K0FKEA,,Counted,0.02,0.02,0.02
+SharedHead.R97313,Starter taps,1,Differential window or live challenge margin,CRCW0603100KFKEA,,Counted,0.02,0.02,0.02
+SharedHead.SlideInhibit,Starter taps,1,Positive anti-reclose latch and trip,,S3_KEEP,Allowance,2.50,10.00,40.00
+SharedHead.T94010,AC protection,1,Isolated voltage and current pickups plus independent crest path,,AC_BARRIER,Allowance,10.00,35.00,100.00
+SharedHead.U91000,Aux rails,1,Protected 12 V launch,,LAUNCH,Allowance,1.60,5.00,18.00
+SharedHead.U91002,Aux rails,1,12 A synchronous buck. 1.2 MHz FCCM ILIM-1,TPS56C215RNNR,,Counted,1.97,1.97,1.97
+SharedHead.U91003,Aux rails,1,12 A synchronous buck. 1.2 MHz FCCM ILIM-1,TPS56C215RNNR,,Counted,1.97,1.97,1.97
+SharedHead.U91004,Aux rails,1,TPS552892RYQR,TPS552892RYQR,,Short,7.62,7.62,7.62
+SharedHead.U91011,Transfer,1,Bus guard and 9–11 A limiter,,TRANSFER,Allowance,7.00,25.00,90.00
+SharedHead.U91101,Transfer,1,LM5069MM-1/NOPB,LM5069MM-1/NOPB,,Short,6.15,6.15,6.15
+SharedHead.U91590,Aux rails,1,Protected launch,,LAUNCH,Allowance,1.60,5.00,18.00
+SharedHead.U91690,Aux rails,1,Protected launch,,LAUNCH,Allowance,1.60,5.00,18.00
+SharedHead.U91790,Aux rails,1,Protected launch,,LAUNCH,Allowance,1.60,5.00,18.00
+SharedHead.U92001,Head guards,1,Single protected nonconverting branch including local fuse where needed,,PASS,Allowance,1.30,4.00,12.00
+SharedHead.U92003,Head guards,1,Single protected nonconverting branch including local fuse where needed,,PASS,Allowance,1.30,4.00,12.00
+SharedHead.U92005,Head guards,1,Protected two-channel branch,,DUAL_PASS,Allowance,2.60,8.00,24.00
+SharedHead.U92007,Head guards,1,Protected two-channel branch,,DUAL_PASS,Allowance,2.60,8.00,24.00
+SharedHead.U92009,Head guards,1,Single protected nonconverting branch including local fuse where needed,,PASS,Allowance,1.30,4.00,12.00
+SharedHead.U93001,Head guards,1,Single protected nonconverting branch including local fuse where needed,,PASS,Allowance,1.30,4.00,12.00
+SharedHead.U93003,Head guards,1,Protected two-channel branch,,DUAL_PASS,Allowance,2.60,8.00,24.00
+SharedHead.U93005,Head guards,1,Single protected nonconverting branch including local fuse where needed,,PASS,Allowance,1.30,4.00,12.00
+SharedHead.U93007,Head guards,1,Single protected nonconverting branch including local fuse where needed,,PASS,Allowance,1.30,4.00,12.00
+SharedHead.U93009,Head guards,1,Single protected nonconverting branch including local fuse where needed,,PASS,Allowance,1.30,4.00,12.00
+SharedHead.U94001,Head guards,1,Protected two-channel branch,,DUAL_PASS,Allowance,2.60,8.00,24.00
+SharedHead.U94003,Head guards,1,Protected two-channel branch,,DUAL_PASS,Allowance,2.60,8.00,24.00
+SharedHead.U94005,Head guards,1,Protected two-channel branch,,DUAL_PASS,Allowance,2.60,8.00,24.00
+SharedHead.U94007,Head guards,1,Single protected nonconverting branch including local fuse where needed,,PASS,Allowance,1.30,4.00,12.00
+SharedHead.U94008,AC protection,1,Two independent fail-off coil cuts and suppression,,COIL,Allowance,3.00,12.00,38.00
+SharedHead.U95001,Head guards,1,Independent branch windows and votes beyond point protection,,EXT,Allowance,2.50,10.00,40.00
+SharedHead.U95002,Head guards,1,Independent branch windows and votes beyond point protection,,EXT,Allowance,2.50,10.00,40.00
+SharedHead.U97300,Starter taps,1,Isolated differential voltage across the open starter pair. No external load on LDO.,AMC3330DWER,,Short,5.82,5.82,5.82
+SharedHead.U97310,Starter taps,1,"Bipolar zero, live challenge, output plausibility",TLV9024PWR,,Counted,1.36,1.36,1.36
+SharedHead.U97311,Starter taps,1,Inhibit both witnesses while V5 is marginal.,TLV809EA46DBZR,,Unconfirmed,0.37,0.37,0.37
+SharedHead.U97322,Starter taps,1,Independent veto from DIAG and V5 reset. Neither witness is valid without both.,SN74HCS08PWR,,Unconfirmed,0.34,0.34,0.34
+SharedHead.U97322.valid,Starter taps,1,Head stale-proof latch and heartbeat qualification,,S3_VALID,Allowance,0.60,3.00,13.00
+SharedHead.X91012,Transfer,1,Primary enable and isolation,,TRANSFER,Allowance,7.00,25.00,90.00
+SharedHead.X91013,Transfer,1,Off-state proof,,TRANSFER,Allowance,7.00,25.00,90.00
+SharedHead.X91100,Transfer,1,Timed cold gate and isolation,,TRANSFER,Allowance,7.00,25.00,90.00
+SharedStation.C9670,Starter taps,3,Local bypass,C1206C224K1RACTU,,Counted,3.29,3.29,3.29
+SharedStation.C9671,Starter taps,3,Local bypass,C1206C224K1RACTU,,Counted,3.28,3.28,3.28
+SharedStation.C9672,Starter taps,3,Local bypass,CGA5L1X7R1C106K160AC,,Counted,0.96,0.96,0.96
+SharedStation.C9673,Starter taps,3,Local bypass,C0603C104K5RACTU,,Counted,0.16,0.16,0.16
+SharedStation.C9674,Starter taps,3,Local bypass,C0603C104K5RACTU,,Counted,0.15,0.15,0.15
+SharedStation.C9675,Starter taps,3,Local bypass,C0603C104K5RACTU,,Counted,0.15,0.15,0.15
+SharedStation.C9676,Starter taps,3,Local bypass,C0603C104K5RACTU,,Counted,0.16,0.16,0.16
+SharedStation.C9680,Starter taps,3,Gate charge pump,C0805C224K5RACTU,,Counted,0.71,0.71,0.71
+SharedStation.C9681,Starter taps,3,Gate charge pump,C0805C224K5RACTU,,Counted,0.70,0.70,0.70
+SharedStation.C9683,Starter taps,3,Local bypass,C1210C105K1RACTU,,Counted,3.51,3.51,3.51
+SharedStation.C9684,Starter taps,3,Local bypass,CGA5L1X7R1C106K160AC,,Counted,0.95,0.95,0.95
+SharedStation.C9690,Starter taps,3,Controlled inrush • TI Fig 9-3,C0805C102J1GACTU,CAP,Allowance,0.09,0.48,1.95
+SharedStation.C9691,Starter taps,3,Controlled inrush • TI Fig 9-3,C0805C102J1GACTU,CAP,Allowance,0.09,0.48,1.95
+SharedStation.C9692,Starter taps,3,Local bypass,CGA5L1X7R1C106K160AC,,Counted,0.95,0.95,0.95
+SharedStation.C97000,Starter taps,3,Local bypass,C0603C104K5RACTU,,Counted,0.15,0.15,0.15
+SharedStation.C97001,Starter taps,3,Local bypass,C0603C104K5RACTU,,Counted,0.15,0.15,0.15
+SharedStation.C97002,Starter taps,3,Local bypass,C0603C104K5RACTU,,Counted,0.15,0.15,0.15
+SharedStation.C97200,Starter taps,3,Local bypass,C0603C104K5RACTU,,Counted,0.16,0.16,0.16
+SharedStation.C97201,Starter taps,3,Local bypass,C0603C104K5RACTU,,Counted,0.15,0.15,0.15
+SharedStation.C97205,Starter taps,3,Local bypass,C0603C104K5RACTU,,Counted,0.15,0.15,0.15
+SharedStation.C97210,Starter taps,3,Local bypass,C0603C104K5RACTU,,Counted,0.16,0.16,0.16
+SharedStation.C97211,Starter taps,3,Local bypass,C0603C104K5RACTU,,Counted,0.15,0.15,0.15
+SharedStation.C97320,Starter taps,3,Local bypass,C0603C104K5RACTU,,Counted,0.15,0.15,0.15
+SharedStation.C97321,Starter taps,3,Local bypass,C0603C104K5RACTU,,Counted,0.15,0.15,0.15
+SharedStation.D9671,Starter taps,3,Bidirectional raw interruption clamp,SMCJ33CA-E3/57T,,Counted,2.85,2.85,2.85
+SharedStation.D97000,Starter taps,3,Opposed differential clamp • banded end is K,MURS120T3G,,Counted,0.81,0.81,0.81
+SharedStation.D97001,Starter taps,3,Opposed differential clamp • banded end is K,MURS120T3G,,Counted,0.81,0.81,0.81
+SharedStation.D97010,Starter taps,3,Opposed differential clamp • banded end is K,MURS120T3G,,Counted,0.81,0.81,0.81
+SharedStation.D97011,Starter taps,3,Opposed differential clamp • banded end is K,MURS120T3G,,Counted,0.81,0.81,0.81
+SharedStation.F9601,Station guards,3,New 5 V logic and 3.3 V and gate fuses,,FSIG,Allowance,1.50,7.83,24.00
+SharedStation.F9602,Station guards,3,New 5 V logic and 3.3 V and gate fuses,,FSIG,Allowance,1.50,7.83,24.00
+SharedStation.F9603,Station guards,3,New 5 V logic and 3.3 V and gate fuses,,FSIG,Allowance,1.50,7.83,24.00
+SharedStation.F9671,Starter taps,3,Supplementary starter branch link • no profile credit,0324015.MXP,,Counted,8.49,8.49,8.49
+SharedStation.F9673,Starter taps,3,Signal bias fault containment,0324.375MXP,S3_AUX,Allowance,8.61,26.13,54.00
+SharedStation.J9671,Starter taps,6,Shuttered fixed contacts. Mate only to sprung moving head J91005,1331,,Counted,3.24,3.24,3.24
+SharedStation.J9671.1327FP,Starter taps,3,Fixed dock plus in bulk bag,1327FP-BK,,Counted,2.21,2.21,2.21
+SharedStation.J9671.1327G6FP,Starter taps,3,Fixed dock minus in bulk bag,1327G6FP-BK,,Counted,2.36,2.36,2.36
+SharedStation.J9680,Starter taps,3,Key belongs to locked battery harness. See Key.csv.,B10B-XH-A(LF)(SN),,Counted,1.17,1.17,1.17
+SharedStation.J9680.SXH-001T-P0.6,Starter taps,30,Ten terminals for H. Leave 10 empty for L. Include internal links and crimp verification.,SXH-001T-P0.6,,Counted,1.11,1.11,1.11
+SharedStation.J9680.XHP-10,Starter taps,3,Captive plug attached to the selected battery,XHP-10,,Counted,0.53,0.53,0.53
+SharedStation.J9680.tails,Starter taps,30,Offboard XH header to isolated key circuits,,WD,Allowance,1.20,6.90,30.00
+SharedStation.Q9671,Starter taps,3,Cold reverse blocker,BSC035N10NS5ATMA1,,Counted,5.11,5.11,5.11
+SharedStation.Q9672,Starter taps,3,Cold positive disconnect • remains off after release,BSC035N10NS5ATMA1,,Counted,5.10,5.10,5.10
+SharedStation.Q9673,Starter taps,3,Reverse battery barrier. Body diode supplies the guard before ARM.,BSC035N10NS5ATMA1,,Counted,5.11,5.11,5.11
+SharedStation.Q9674,Starter taps,3,All load veto upstream of both takeoffs,BSC035N10NS5ATMA1,,Counted,5.10,5.10,5.10
+SharedStation.Q9675,Starter taps,3,Test current sink. Off in all force states.,CSD18543Q3A,,Short,1.70,1.70,1.70
+SharedStation.R10282,Starter taps,3,Contact wetting and default low,CRCW06034K32FKEA,,Counted,0.11,0.11,0.11
+SharedStation.R10284,Starter taps,3,Contact wetting and default low,CRCW06034K32FKEA,,Counted,0.11,0.11,0.11
+SharedStation.R10285,Starter taps,3,Contact wetting and default low,CRCW06034K32FKEA,,Counted,0.10,0.10,0.10
+SharedStation.R10670,Starter taps,3,Passive source-referenced gate bleed,CRCW06031M00FKEA,,Counted,0.16,0.16,0.16
+SharedStation.R10671,Starter taps,3,Passive source-referenced gate bleed,CRCW06031M00FKEA,,Counted,0.17,0.17,0.17
+SharedStation.R10690,Starter taps,3,Passive source-referenced gate bleed,CRCW06031M00FKEA,,Counted,0.16,0.16,0.16
+SharedStation.R10691,Starter taps,3,Passive source-referenced gate bleed,CRCW06031M00FKEA,,Counted,0.16,0.16,0.16
+SharedStation.R10710,Starter taps,3,Default blocked,CRCW060310K0FKEA,,Counted,0.06,0.06,0.06
+SharedStation.R10711,Starter taps,3,Default blocked,CRCW060310K0FKEA,,Counted,0.06,0.06,0.06
+SharedStation.R10730,Starter taps,3,High inhibits • default off when the latch floats,CRCW060347K0FKEA,,Counted,0.23,0.23,0.23
+SharedStation.R10731,Starter taps,3,High inhibits • default off when the latch floats,CRCW060347K0FKEA,,Counted,0.23,0.23,0.23
+SharedStation.R10750,Starter taps,3,Gate fall isolation • TI Fig 9-3,CRCW06031K00FKEA,,Counted,0.11,0.11,0.11
+SharedStation.R10751,Starter taps,3,Gate fall isolation • TI Fig 9-3,CRCW06031K00FKEA,,Counted,0.12,0.12,0.12
+SharedStation.R9670,Starter taps,3,Aggregate post sense BEFORE both takeoffs,WSK25122L000DEA,,Short,10.73,10.73,10.73
+SharedStation.R9672,Starter taps,3,Signed starter return including the proof load,WSK25125L000DEA,,Short,15.09,15.09,15.09
+SharedStation.R9678,Starter taps,3,Discharge disabled switch output,CRCW12062K20FKEA,,Counted,0.21,0.21,0.21
+SharedStation.R9679,Starter taps,3,Series split for voltage and heat,CRCW12062K20FKEA,,Counted,0.22,0.22,0.22
+SharedStation.R9680,Starter taps,3,Discharge disabled switch output,CRCW12062K20FKEA,,Counted,0.21,0.21,0.21
+SharedStation.R9681,Starter taps,3,Series split for voltage and heat,CRCW12062K20FKEA,,Counted,0.21,0.21,0.21
+SharedStation.R9683,Starter taps,3,Input surge resistance for comparator bias,CRCW251210R0FKEA,POWER_R,Allowance,1.35,4.80,15.00
+SharedStation.R9684,Starter taps,3,Limit EN voltage on an input transient,CRCW0603100KFKEA,,Counted,0.08,0.08,0.08
+SharedStation.R9685,Starter taps,3,Limit EN voltage on an input transient,CRCW0603100KFKEA,,Counted,0.07,0.07,0.07
+SharedStation.R9686,Starter taps,3,Independent datum undervoltage,TNPW0603110RBEEA,PRECR,Allowance,0.24,0.66,2.70
+SharedStation.R9687,Starter taps,3,Independent datum undervoltage,TNPW060310K0BEEA,,Counted,0.80,0.80,0.80
+SharedStation.R9688,Starter taps,3,Independent datum overvoltage,TNPW0603110RBEEA,PRECR,Allowance,0.24,0.66,2.70
+SharedStation.R9689,Starter taps,3,Independent datum overvoltage,TNPW060310K0BEEA,,Counted,0.80,0.80,0.80
+SharedStation.R9690,Starter taps,3,Default reset release on valid reference,CRCW060310K0FKEA,,Counted,0.06,0.06,0.06
+SharedStation.R97000,Starter taps,3,Kelvin series at shunt,TNPW12064R70BEEA,PRECR,Allowance,0.24,0.66,2.70
+SharedStation.R97001,Starter taps,3,Kelvin series at shunt,TNPW12064R70BEEA,PRECR,Allowance,0.24,0.66,2.70
+SharedStation.R97002,Starter taps,3,Sense positive post after ideal diode,TNPW060349K9BEEA,,Counted,0.63,0.63,0.63
+SharedStation.R97003,Starter taps,3,Sense positive post after ideal diode,TNPW06034K99BEEA,,Counted,0.78,0.78,0.78
+SharedStation.R97004,Starter taps,3,Match Kelvin load and reveal open sense,TNPW060354K9BEEA,PRECR,Allowance,0.24,0.66,2.70
+SharedStation.R97010,Starter taps,3,Kelvin series at shunt,TNPW12064R70BEEA,PRECR,Allowance,0.24,0.66,2.70
+SharedStation.R97011,Starter taps,3,Kelvin series at shunt,TNPW12064R70BEEA,PRECR,Allowance,0.24,0.66,2.70
+SharedStation.R97012,Starter taps,3,Open sense forces positive common mode,TNPW060320K0BEEA,,Counted,0.78,0.78,0.78
+SharedStation.R97013,Starter taps,3,Open sense forces positive common mode,TNPW060320K0BEEA,,Counted,0.78,0.78,0.78
+SharedStation.R97020,Starter taps,3,Maximum even with a shorted H link,TNPW0603590RBEEA,PRECR,Allowance,0.24,0.66,2.70
+SharedStation.R97021,Starter taps,3,Missing current code trips,TNPW060310K0BEEA,,Counted,0.80,0.80,0.80
+SharedStation.R97022,Starter taps,3,Missing UV code trips,TNPW060310K0BEEA,,Counted,0.80,0.80,0.80
+SharedStation.R97023,Starter taps,3,Missing OV code trips,TNPW060310K0BEEA,,Counted,0.81,0.81,0.81
+SharedStation.R97024,Starter taps,3,Signed current reverse comparator,TNPW060310K0BEEA,,Counted,0.80,0.80,0.80
+SharedStation.R97025,Starter taps,3,Signed current reverse comparator,TNPW06039K53BEEA,PRECR,Allowance,0.24,0.66,2.70
+SharedStation.R97026,Starter taps,3,Independent physical key confirmation,CRCW0603680RFKEA,,Counted,0.08,0.08,0.08
+SharedStation.R97027,Starter taps,3,Distinguish seated head from other positions,CRCW0603680RFKEA,,Counted,0.07,0.07,0.07
+SharedStation.R97028,Starter taps,3,Open drain wired trip,CRCW06033K30FKEA,,Counted,0.33,0.33,0.33
+SharedStation.R97029,Starter taps,3,ADC differential zero check,TNPW060310K0BEEA,,Counted,0.80,0.80,0.80
+SharedStation.R97030,Starter taps,3,ADC differential zero check,TNPW060310K0BEEA,,Counted,0.80,0.80,0.80
+SharedStation.R97031,Starter taps,3,Post voltage proof,CRCW060349K9FKEA,,Counted,0.31,0.31,0.31
+SharedStation.R97032,Starter taps,3,Post voltage proof,CRCW06034K99FKEA,,Counted,0.31,0.31,0.31
+SharedStation.R97033,Starter taps,3,High impedance diagnostic sampler • one-way loading budget,CRCW0603470KFKEA,,Counted,0.10,0.10,0.10
+SharedStation.R97034,Starter taps,3,High impedance diagnostic sampler • one-way loading budget,CRCW0603470KFKEA,,Counted,0.10,0.10,0.10
+SharedStation.R97035,Starter taps,3,High impedance diagnostic sampler • one-way loading budget,CRCW0603470KFKEA,,Counted,0.10,0.10,0.10
+SharedStation.R97036,Starter taps,3,High impedance diagnostic sampler • one-way loading budget,CRCW0603470KFKEA,,Counted,0.10,0.10,0.10
+SharedStation.R97037,Starter taps,3,High impedance diagnostic sampler • one-way loading budget,CRCW0603470KFKEA,,Counted,0.10,0.10,0.10
+SharedStation.R97038,Starter taps,3,High impedance diagnostic sampler • one-way loading budget,CRCW060310K0FKEA,,Counted,0.06,0.06,0.06
+SharedStation.R97039,Starter taps,3,High impedance diagnostic sampler • one-way loading budget,CRCW060310K0FKEA,,Counted,0.06,0.06,0.06
+SharedStation.R97040,Starter taps,3,Test load rated for a stuck arm button,CRCW2512220RFKEA,POWER_R,Allowance,1.35,4.80,15.00
+SharedStation.R97041,Starter taps,3,Test load rated for a stuck arm button,CRCW2512220RFKEA,POWER_R,Allowance,1.35,4.80,15.00
+SharedStation.R97042,Starter taps,3,Test load rated for a stuck arm button,CRCW2512220RFKEA,POWER_R,Allowance,1.35,4.80,15.00
+SharedStation.R97043,Starter taps,3,Defined off if the key or press is missing,CRCW06034K32FKEA,,Counted,0.11,0.11,0.11
+SharedStation.R97200,Starter taps,3,Reset and broken-wire default,CRCW060347K0FKEA,,Counted,0.23,0.23,0.23
+SharedStation.R97201,Starter taps,3,Reset and broken-wire default,CRCW060347K0FKEA,,Counted,0.23,0.23,0.23
+SharedStation.R97202,Starter taps,3,Reset and broken-wire default,CRCW060347K0FKEA,,Counted,0.24,0.24,0.24
+SharedStation.R97203,Starter taps,3,Reset and broken-wire default,CRCW060347K0FKEA,,Counted,0.23,0.23,0.23
+SharedStation.R97204,Starter taps,3,Protect direct asynchronous release,CRCW060310K0FKEA,,Counted,0.06,0.06,0.06
+SharedStation.R97205,Starter taps,3,Protect direct hardwired trip,CRCW060310K0FKEA,,Counted,0.06,0.06,0.06
+SharedStation.R97320,Starter taps,3,POST_OK defaults to refusal,CRCW060322K0FKEA,,Counted,0.10,0.10,0.10
+SharedStation.R97321,Starter taps,3,Framed return defaults to refusal,CRCW060322K0FKEA,,Counted,0.10,0.10,0.10
+SharedStation.R97711,Starter taps,3,Timer SET,TNPW1206604KBEEA,PRECR,Allowance,0.24,0.66,2.70
+SharedStation.R97712,Starter taps,3,Timer DIV code,TNPW0603100KBEEA,,Counted,0.78,0.78,0.78
+SharedStation.R97713,Starter taps,3,Timer DIV code,TNPW060388K7BEEA,,Counted,0.87,0.87,0.87
+SharedStation.R97715,Starter taps,3,Timer SET,TNPW060360K4BEEA,,Counted,0.78,0.78,0.78
+SharedStation.R97716,Starter taps,3,Timer DIV code,TNPW0603100KBEEA,,Counted,0.78,0.78,0.78
+SharedStation.R97717,Starter taps,3,Timer DIV code,TNPW060339K2BEEA,,Counted,0.84,0.84,0.84
+SharedStation.S9671,Starter taps,3,Last make and first break contact. Distinct from head seat.,D2F-01F-D3,S3_SWITCH,Allowance,4.80,7.50,15.00
+SharedStation.S9672,Starter taps,3,Manual hold tests both shunts. Release clocks a verified arm.,D2F-01F-D3,S3_SWITCH,Allowance,4.80,7.50,15.00
+SharedStation.S9673,Starter taps,3,Positive key in the head only,D2F-01F-D3,S3_SWITCH,Allowance,4.80,7.50,15.00
+SharedStation.S9674,Starter taps,3,Directly follows the positive metal terminal,D2F-01F-D3,S3_SWITCH,Allowance,4.80,7.50,15.00
+SharedStation.S9674_5.cams,Starter taps,3,Insulated followers return from each moving pole,,S3_REWORK,Allowance,3.00,12.00,42.00
+SharedStation.S9675,Starter taps,3,Directly follows the negative metal terminal,D2F-01F-D3,S3_SWITCH,Allowance,4.80,7.50,15.00
+SharedStation.U9670,Starter taps,3,Common drain • reverse and independent interruption,LM74800QDRRRQ1,,Counted,9.54,9.54,9.54
+SharedStation.U9671,Starter taps,3,Common drain • reverse and independent interruption,LM74800QDRRRQ1,,Counted,9.54,9.54,9.54
+SharedStation.U9672,Starter taps,3,"Local 5 V signal reference bias, protected gate control only",TPS7A1650DRBR,,Unconfirmed,11.62,11.62,11.62
+SharedStation.U9673,Starter taps,3,3.000 V datum. Local bridge and comparators only.,REF35300QDBVR,,Counted,7.59,7.59,7.59
+SharedStation.U9674,Starter taps,3,"4.63 V local POR, 200 ms nominal",TLV809EA46DBZR,,Unconfirmed,1.09,1.09,1.09
+SharedStation.U9675,Starter taps,3,Compare both 3 V datums with two one-percent windows,TLV9022DDFR,CMP,Allowance,1.95,3.72,9.00
+SharedStation.U9676,Starter taps,3,Independent 3 V datum for hard reference guard,REF35300QDBVR,,Counted,7.59,7.59,7.59
+SharedStation.U97000,Starter taps,3,"Signed current, 1.500 V center. Reserved pin 4 must be grounded.",INA241A3IDDFR,,Counted,11.30,11.30,11.30
+SharedStation.U97001,Starter taps,3,"Signed current, 1.500 V center. Reserved pin 4 must be grounded.",INA241A3IDDFR,,Counted,11.30,11.30,11.30
+SharedStation.U97002,Starter taps,3,"Hardware low voltage, high voltage and bidirectional current veto",TLV9024PWR,,Counted,4.08,4.08,4.08
+SharedStation.U97200,Starter taps,3,Independent per-pack release tests. 18 and 19 read fresh challenge and V5 validity,ATTINY1627-MUR,,Counted,3.66,3.66,3.66
+SharedStation.U97201,Starter taps,3,"Non-retriggerable START duration • code 7, nominal 25.33 s",LTC6993HS6-1#TRPBF,S3_TIMING,Allowance,12.00,21.36,42.00
+SharedStation.U97205,Starter taps,3,"Key pilot freshness • code 4, nominal 4.948 ms",LTC6993HS6-2#TRPBF,S3_TIMING,Allowance,12.00,21.36,42.00
+SharedStation.U97210,Starter taps,3,Hardwired latch clear. Three independent limits on cold hold.,SN74HCS21PWR,,Unconfirmed,1.09,1.09,1.09
+SharedStation.U97211,Starter taps,3,Edge latches. First loss clears POST. First release clears cold.,SN74HCS74PWR,,Counted,0.83,0.83,0.83
+SharedStation.U97320,Starter taps,3,2+2 isolation. Local validity + challenge return and POST + framed proof,ISO6742FDWR,,Counted,8.97,8.97,8.97
+SharedStation.U97320.valid,Starter taps,3,"Local V5 proof, freshness and returned validity",,S3_VALID,Allowance,1.80,9.00,39.00
+SharedStation.W9601,Station guards,3,Permanent rated P2 bond distinct from T19 and T21,,BOND,Allowance,3.00,18.00,66.00
+SharedStation.X9601,Station guards,3,Protected nonconverting tap after separately counted fuse,,PASS,Allowance,3.90,12.00,36.00
+SharedStation.X9602,Station guards,3,Protected nonconverting tap after separately counted fuse,,PASS,Allowance,3.90,12.00,36.00
+SharedStation.X9603,Station guards,3,Protected nonconverting tap after separately counted fuse,,PASS,Allowance,3.90,12.00,36.00
+SharedStation.X9604,Station guards,3,Protected nonconverting tap after separately counted fuse,,PASS,Allowance,3.90,12.00,36.00
+SharedStation.X9605,Station guards,3,Protected nonconverting tap after separately counted fuse,,PASS,Allowance,3.90,12.00,36.00
+SharedStation.X9606,Station guards,3,Protected nonconverting tap after separately counted fuse,,PASS,Allowance,3.90,12.00,36.00
+SharedStation.X9621,Battery path,3,Two independent jaw barriers and sensing chains per station. Clock receiver already on Control,,JAW_ADC,Allowance,75.00,162.00,375.00
+SharedStation.X9650,Station guards,3,3-wire V5 gated isolated floating drive,TPSI3050QDWZRQ1,,Counted,18.99,18.99,18.99
+SharedStation.X9650.Cb,Station guards,3,VDDP 100 nF bypass,C0603C104K5RACTU,,Counted,0.16,0.16,0.16
+SharedStation.X9650.Cdiv,Station guards,6,Secondary split store ≥4.7 µF effective each,CGA5L1X7R1C106K160AC,,Counted,1.91,1.91,1.91
+SharedStation.X9650.Cin,Station guards,6,VDDP ≥1 µF effective,CGA3E1X7R1E105K080AC,,Counted,1.03,1.03,1.03
+SharedStation.X9650.Dgs,Station guards,3,Gate clamp referenced to source,,TVS,Allowance,0.84,3.75,12.00
+SharedStation.X9650.Permit,Station guards,3,Independent enable veto beyond driver,,LOGIC,Allowance,1.80,9.00,39.00
+SharedStation.X9650.Rdown,Station guards,3,EN pull down,CRCW060310K0FKEA,,Counted,0.06,0.06,0.06
+SharedStation.X9650.Rgate,Station guards,6,10 Ω gate stopper per FET,CRCW060310R0FKEA,RES,Allowance,0.07,0.33,1.20
+SharedStation.X9650.Rgs,Station guards,6,47k gate to own source,CRCW060347K0FKEA,,Counted,0.46,0.46,0.46
+SharedStation.X9650.Rmode,Station guards,3,PXFR 11k,TNPW060311K0BEEA,,Counted,0.81,0.81,0.81
+SharedStation.X9652,Station guards,3,3-wire V5 gated isolated floating drive,TPSI3050QDWZRQ1,,Counted,18.99,18.99,18.99
+SharedStation.X9652.Cb,Station guards,3,VDDP 100 nF bypass,C0603C104K5RACTU,,Counted,0.15,0.15,0.15
+SharedStation.X9652.Cdiv,Station guards,6,Secondary split store ≥4.7 µF effective each,CGA5L1X7R1C106K160AC,,Counted,1.90,1.90,1.90
+SharedStation.X9652.Cin,Station guards,6,VDDP ≥1 µF effective,CGA3E1X7R1E105K080AC,,Counted,1.04,1.04,1.04
+SharedStation.X9652.Dgs,Station guards,3,Gate clamp referenced to source,,TVS,Allowance,0.84,3.75,12.00
+SharedStation.X9652.Permit,Station guards,3,Independent enable veto beyond driver,,LOGIC,Allowance,1.80,9.00,39.00
+SharedStation.X9652.Rdown,Station guards,3,EN pull down,CRCW060310K0FKEA,,Counted,0.06,0.06,0.06
+SharedStation.X9652.Rgate,Station guards,6,10 Ω gate stopper per FET,CRCW060310R0FKEA,RES,Allowance,0.07,0.33,1.20
+SharedStation.X9652.Rgs,Station guards,6,47k gate to own source,CRCW060347K0FKEA,,Counted,0.46,0.46,0.46
+SharedStation.X9652.Rmode,Station guards,3,PXFR 11k,TNPW060311K0BEEA,,Counted,0.81,0.81,0.81
+SharedStation.X9661,Station guards,3,Direct continuity challenge under reverse or zero flow,,P2_PROOF,Allowance,12.00,48.00,129.00
+SourceZero.C90206,Station guards,3,100n,GRM188R71H104KA93D,CAP,Allowance,0.09,0.48,1.95
+SourceZero.C90207,Station guards,3,100n,GRM188R71H104KA93D,CAP,Allowance,0.09,0.48,1.95
+SourceZero.C90208,Station guards,3,100n,GRM188R71H104KA93D,CAP,Allowance,0.09,0.48,1.95
+SourceZero.C90209,Station guards,3,100n,GRM188R71H104KA93D,CAP,Allowance,0.09,0.48,1.95
+SourceZero.R90275,Station guards,3,2k2,RC0603FR-072K2L,,Counted,0.14,0.14,0.14
+SourceZero.R90276,Station guards,3,137k 0.1%,RT0603BRD07137KL,PRECR,Allowance,0.24,0.66,2.70
+SourceZero.R90277,Station guards,3,1k00 0.1%,RT0603BRD071KL,,Counted,0.22,0.22,0.22
+SourceZero.R90278,Station guards,3,499k 0.1%,RT0603BRD07499KL,,Counted,0.31,0.31,0.31
+SourceZero.R90279,Station guards,3,499k 0.1%,RT0603BRD07499KL,,Counted,0.31,0.31,0.31
+SourceZero.R90280,Station guards,3,68k1 0.1%,RT0603BRD0768K1L,,Counted,0.25,0.25,0.25
+SourceZero.R90281,Station guards,3,3M90 1%,,HV,Allowance,0.60,2.40,7.50
+SourceZero.R90282,Station guards,3,499k 0.1%,RT0603BRD07499KL,,Counted,0.31,0.31,0.31
+SourceZero.R90283,Station guards,3,499k 0.1%,RT0603BRD07499KL,,Counted,0.32,0.32,0.32
+SourceZero.R90284,Station guards,3,68k1 0.1%,RT0603BRD0768K1L,,Counted,0.25,0.25,0.25
+SourceZero.R90285,Station guards,3,3M90 1%,,HV,Allowance,0.60,2.40,7.50
+SourceZero.R90286,Station guards,3,499k 0.1%,RT0603BRD07499KL,,Counted,0.31,0.31,0.31
+SourceZero.R90287,Station guards,3,499k 0.1%,RT0603BRD07499KL,,Counted,0.31,0.31,0.31
+SourceZero.R90288,Station guards,3,68k1 0.1%,RT0603BRD0768K1L,,Counted,0.25,0.25,0.25
+SourceZero.R90289,Station guards,3,3M90 1%,,HV,Allowance,0.60,2.40,7.50
+SourceZero.R90290,Station guards,3,499k 0.1%,RT0603BRD07499KL,,Counted,0.31,0.31,0.31
+SourceZero.R90291,Station guards,3,499k 0.1%,RT0603BRD07499KL,,Counted,0.32,0.32,0.32
+SourceZero.R90292,Station guards,3,68k1 0.1%,RT0603BRD0768K1L,,Counted,0.24,0.24,0.24
+SourceZero.R90293,Station guards,3,3M90 1%,,HV,Allowance,0.60,2.40,7.50
+SourceZero.R90294,Station guards,3,2k2,RC0603FR-072K2L,,Counted,0.13,0.13,0.13
+SourceZero.R90295,Station guards,3,137k 0.1%,RT0603BRD07137KL,PRECR,Allowance,0.24,0.66,2.70
+SourceZero.R90296,Station guards,3,1k00 0.1%,RT0603BRD071KL,,Counted,0.22,0.22,0.22
+SourceZero.R90297,Station guards,3,499k 0.1%,RT0603BRD07499KL,,Counted,0.31,0.31,0.31
+SourceZero.R90298,Station guards,3,499k 0.1%,RT0603BRD07499KL,,Counted,0.31,0.31,0.31
+SourceZero.R90299,Station guards,3,68k1 0.1%,RT0603BRD0768K1L,,Counted,0.25,0.25,0.25
+SourceZero.R90300,Station guards,3,3M90 1%,,HV,Allowance,0.60,2.40,7.50
+SourceZero.R90301,Station guards,3,499k 0.1%,RT0603BRD07499KL,,Counted,0.32,0.32,0.32
+SourceZero.R90302,Station guards,3,499k 0.1%,RT0603BRD07499KL,,Counted,0.31,0.31,0.31
+SourceZero.R90303,Station guards,3,68k1 0.1%,RT0603BRD0768K1L,,Counted,0.25,0.25,0.25
+SourceZero.R90304,Station guards,3,3M90 1%,,HV,Allowance,0.60,2.40,7.50
+SourceZero.R90305,Station guards,3,499k 0.1%,RT0603BRD07499KL,,Counted,0.31,0.31,0.31
+SourceZero.R90306,Station guards,3,499k 0.1%,RT0603BRD07499KL,,Counted,0.31,0.31,0.31
+SourceZero.R90307,Station guards,3,68k1 0.1%,RT0603BRD0768K1L,,Counted,0.25,0.25,0.25
+SourceZero.R90308,Station guards,3,3M90 1%,,HV,Allowance,0.60,2.40,7.50
+SourceZero.R90309,Station guards,3,499k 0.1%,RT0603BRD07499KL,,Counted,0.32,0.32,0.32
+SourceZero.R90310,Station guards,3,499k 0.1%,RT0603BRD07499KL,,Counted,0.31,0.31,0.31
+SourceZero.R90311,Station guards,3,68k1 0.1%,RT0603BRD0768K1L,,Counted,0.25,0.25,0.25
+SourceZero.R90312,Station guards,3,3M90 1%,,HV,Allowance,0.60,2.40,7.50
+SourceZero.U90162,Station guards,3,2V5,LM4040A25IDBZR,,Unconfirmed,6.23,6.23,6.23
+SourceZero.U90163,Station guards,3,Residual channels formerly in 63 and 64,TLV9024PWR,,Counted,4.08,4.08,4.08
+SourceZero.U90163.PU,Station guards,12,Individual open-drain pull-up 10k to same local domain,CRCW060310K0FKEA,,Counted,0.24,0.24,0.24
+SourceZero.U90165,Station guards,3,Proof scan A,,ZERO,Allowance,15.00,54.00,195.00
+SourceZero.U90166,Station guards,3,2V5,LM4040A25IDBZR,,Unconfirmed,6.22,6.22,6.22
+SourceZero.U90167,Station guards,3,Residual channels formerly in 67 and 68,TLV9024PWR,,Counted,4.08,4.08,4.08
+SourceZero.U90167.PU,Station guards,12,Individual open-drain pull-up 10k to same local domain,CRCW060310K0FKEA,,Counted,0.24,0.24,0.24
+SourceZero.U90169,Station guards,3,Proof scan B,,ZERO,Allowance,15.00,54.00,195.00
+Station.C90153,Station guards,3,100n,GRM188R71H104KA93D,CAP,Allowance,0.09,0.48,1.95
+Station.C90154,Station guards,3,100n,GRM188R71H104KA93D,CAP,Allowance,0.09,0.48,1.95
+Station.C90155,Station guards,3,100n,GRM188R71H104KA93D,CAP,Allowance,0.09,0.48,1.95
+Station.C90156,Station guards,3,100n,GRM188R71H104KA93D,CAP,Allowance,0.09,0.48,1.95
+Station.C90157,Station guards,3,100n,GRM188R71H104KA93D,CAP,Allowance,0.09,0.48,1.95
+Station.C90158,Station guards,3,100n,GRM188R71H104KA93D,CAP,Allowance,0.09,0.48,1.95
+Station.C90159,Station guards,3,100n,GRM188R71H104KA93D,CAP,Allowance,0.09,0.48,1.95
+Station.C90160,Station guards,3,100n,GRM188R71H104KA93D,CAP,Allowance,0.09,0.48,1.95
+Station.C90161,Station guards,3,100n,GRM188R71H104KA93D,CAP,Allowance,0.09,0.48,1.95
+Station.C90162,Station guards,3,100n,GRM188R71H104KA93D,CAP,Allowance,0.09,0.48,1.95
+Station.C90163,Station guards,3,100n,GRM188R71H104KA93D,CAP,Allowance,0.09,0.48,1.95
+Station.C90164,Station guards,3,100n,GRM188R71H104KA93D,CAP,Allowance,0.09,0.48,1.95
+Station.C90165,Station guards,3,100n,GRM188R71H104KA93D,CAP,Allowance,0.09,0.48,1.95
+Station.C90166,Station guards,3,100n,GRM188R71H104KA93D,CAP,Allowance,0.09,0.48,1.95
+Station.C90167,Station guards,3,100n,GRM188R71H104KA93D,CAP,Allowance,0.09,0.48,1.95
+Station.C90168,Station guards,3,100n,GRM188R71H104KA93D,CAP,Allowance,0.09,0.48,1.95
+Station.C90169,Station guards,3,100n,GRM188R71H104KA93D,CAP,Allowance,0.09,0.48,1.95
+Station.C90170,Station guards,3,100n,GRM188R71H104KA93D,CAP,Allowance,0.09,0.48,1.95
+Station.C90171,Station guards,3,100n,GRM188R71H104KA93D,CAP,Allowance,0.09,0.48,1.95
+Station.C90172,Station guards,3,100n,GRM188R71H104KA93D,CAP,Allowance,0.09,0.48,1.95
+Station.C90173,Station guards,3,100n,GRM188R71H104KA93D,CAP,Allowance,0.09,0.48,1.95
+Station.C90174,Station guards,3,100n,GRM188R71H104KA93D,CAP,Allowance,0.09,0.48,1.95
+Station.C90175,Station guards,3,100n,GRM188R71H104KA93D,CAP,Allowance,0.09,0.48,1.95
+Station.Q90005,Station guards,3,N-FET,BSS138W-7-F,,Short,0.47,0.47,0.47
+Station.Q90006,Station guards,3,N-FET,BSS138W-7-F,,Short,0.46,0.46,0.46
+Station.Q90013,Station guards,3,BSS138W,BSS138W-7-F,,Short,0.46,0.46,0.46
+Station.R90171,Station guards,3,10k,RC0603FR-0710KL,,Counted,0.04,0.04,0.04
+Station.R90172,Station guards,3,10k,RC0603FR-0710KL,,Counted,0.03,0.03,0.03
+Station.R90173,Station guards,3,10k,RC0603FR-0710KL,,Counted,0.04,0.04,0.04
+Station.R90174,Station guards,3,10k,RC0603FR-0710KL,,Counted,0.03,0.03,0.03
+Station.R90175,Station guards,3,10k,RC0603FR-0710KL,,Counted,0.04,0.04,0.04
+Station.R90176,Station guards,3,10k,RC0603FR-0710KL,,Counted,0.04,0.04,0.04
+Station.R90178,Station guards,3,10k,RC0603FR-0710KL,,Counted,0.03,0.03,0.03
+Station.R90180,Station guards,3,10k,RC0603FR-0710KL,,Counted,0.04,0.04,0.04
+Station.R90355,Station guards,3,10k,RC0603FR-0710KL,,Counted,0.04,0.04,0.04
+Station.U90102,Station guards,3,Invert,SN74LVC1G04DBVR,,Short,0.40,0.40,0.40
+Station.U90103,Station guards,3,Invert,SN74LVC1G04DBVR,,Short,0.39,0.39,0.39
+Station.U90104,Station guards,3,Invert,SN74LVC1G04DBVR,,Short,0.40,0.40,0.40
+Station.U90105,Station guards,3,Invert ST,SN74LVC1G14DBVR,LOGIC_IC,Allowance,0.36,1.26,4.50
+Station.U90106,Station guards,3,Invert,SN74LVC1G04DBVR,,Short,0.39,0.39,0.39
+Station.U90107,Station guards,3,Invert,SN74LVC1G04DBVR,,Short,0.40,0.40,0.40
+Station.U90108,Station guards,3,Settings proof,,LOGIC,Allowance,1.80,9.00,39.00
+Station.U90109,Station guards,3,AND3,SN74LVC1G11DBVR,,Unconfirmed,0.74,0.74,0.74
+Station.U90110,Station guards,3,AND3,SN74LVC1G11DBVR,,Unconfirmed,0.75,0.75,0.75
+Station.U90111,Station guards,3,AND3,SN74LVC1G11DBVR,,Unconfirmed,0.74,0.74,0.74
+Station.U90112,Station guards,3,Decoder A,,ISENSE,Allowance,15.00,36.00,96.00
+Station.U90113,Station guards,3,AND3,SN74LVC1G11DBVR,,Unconfirmed,0.74,0.74,0.74
+Station.U90114,Station guards,3,AND3,SN74LVC1G11DBVR,,Unconfirmed,0.74,0.74,0.74
+Station.U90115,Station guards,3,AND3,SN74LVC1G11DBVR,,Unconfirmed,0.75,0.75,0.75
+Station.U90116,Station guards,3,DFF,SN74LVC1G74DCUR,LOGIC_IC,Allowance,0.36,1.26,4.50
+Station.U90117,Station guards,3,History A,,LOGIC,Allowance,1.80,9.00,39.00
+Station.U90118,Station guards,3,Decoder B,,ISENSE,Allowance,15.00,36.00,96.00
+Station.U90119,Station guards,3,AND3,SN74LVC1G11DBVR,,Unconfirmed,0.74,0.74,0.74
+Station.U90120,Station guards,3,AND3,SN74LVC1G11DBVR,,Unconfirmed,0.74,0.74,0.74
+Station.U90121,Station guards,3,AND3,SN74LVC1G11DBVR,,Unconfirmed,0.74,0.74,0.74
+Station.U90122,Station guards,3,DFF,SN74LVC1G74DCUR,LOGIC_IC,Allowance,0.36,1.26,4.50
+Station.U90123,Station guards,3,History B,,LOGIC,Allowance,1.80,9.00,39.00
+Station.U90124,Station guards,3,AND3,SN74LVC1G11DBVR,,Unconfirmed,0.75,0.75,0.75
+Station.U90125,Station guards,3,AND3,SN74LVC1G11DBVR,,Unconfirmed,0.74,0.74,0.74
+Station.U90126,Station guards,3,AND3,SN74LVC1G11DBVR,,Unconfirmed,0.74,0.74,0.74
+Station.U90127,Station guards,3,AND3,SN74LVC1G11DBVR,,Unconfirmed,0.75,0.75,0.75
+Station.U90128,Station guards,3,AND3,SN74LVC1G11DBVR,,Unconfirmed,0.74,0.74,0.74
+Station.U90129,Station guards,3,AND3,SN74LVC1G11DBVR,,Unconfirmed,0.74,0.74,0.74
+Supervisor.C1201,Supervisor,1,GRM188R71C104KA01D,GRM188R71C104KA01D,CAP,Allowance,0.03,0.16,0.65
+Supervisor.C1202,Supervisor,1,GRM188R61C105KA12D,GRM188R61C105KA12D,,Counted,0.09,0.09,0.09
+Supervisor.C1203,Supervisor,1,GRM188R71C104KA01D,GRM188R71C104KA01D,CAP,Allowance,0.03,0.16,0.65
+Supervisor.C2101,Supervisor,1,GRM188R71C104KA01D,GRM188R71C104KA01D,CAP,Allowance,0.03,0.16,0.65
+Supervisor.C2102,Supervisor,1,GRM188R71C104KA01D,GRM188R71C104KA01D,CAP,Allowance,0.03,0.16,0.65
+Supervisor.C2103,Supervisor,1,GRM188R71C104KA01D,GRM188R71C104KA01D,CAP,Allowance,0.03,0.16,0.65
+Supervisor.C2104,Supervisor,1,GRM188R71C104KA01D,GRM188R71C104KA01D,CAP,Allowance,0.03,0.16,0.65
+Supervisor.C2110,Supervisor,1,GRM21BR61C475KA73L,GRM21BR61C475KA73L,BULK,Allowance,0.35,1.20,4.50
+Supervisor.C2111,Supervisor,1,GRM21BR61C475KA73L,GRM21BR61C475KA73L,BULK,Allowance,0.35,1.20,4.50
+Supervisor.C2112,Supervisor,1,GRM188R71C104KA01D,GRM188R71C104KA01D,CAP,Allowance,0.03,0.16,0.65
+Supervisor.C2113,Supervisor,1,GRM188R61C105KA12D,GRM188R61C105KA12D,,Counted,0.08,0.08,0.08
+Supervisor.C2120,Supervisor,1,GRM188R71C104KA01D,GRM188R71C104KA01D,CAP,Allowance,0.03,0.16,0.65
+Supervisor.C2121,Supervisor,1,GRM188R71C104KA01D,GRM188R71C104KA01D,CAP,Allowance,0.03,0.16,0.65
+Supervisor.C2122,Supervisor,1,GRM188R71C104KA01D,GRM188R71C104KA01D,CAP,Allowance,0.03,0.16,0.65
+Supervisor.C2150,Supervisor,1,GRM1885C1H102JA01D,GRM1885C1H102JA01D,,Counted,0.06,0.06,0.06
+Supervisor.C2151,Supervisor,1,GRM188R71C104KA01D,GRM188R71C104KA01D,CAP,Allowance,0.03,0.16,0.65
+Supervisor.C2156ab,Supervisor,2,1 µF private reference bypass,,CAP,Allowance,0.06,0.32,1.30
+Supervisor.C2203,Supervisor,1,GRM21BR61C475KA73L,GRM21BR61C475KA73L,BULK,Allowance,0.35,1.20,4.50
+Supervisor.C2204,Supervisor,1,GRM21BR61C475KA73L,GRM21BR61C475KA73L,BULK,Allowance,0.35,1.20,4.50
+Supervisor.C2206,Supervisor,1,GRM188R71C104KA01D,GRM188R71C104KA01D,CAP,Allowance,0.03,0.16,0.65
+Supervisor.C2207,Supervisor,1,GRM188R71C104KA01D,GRM188R71C104KA01D,CAP,Allowance,0.03,0.16,0.65
+Supervisor.C2208,Supervisor,1,GRM188R71C104KA01D,GRM188R71C104KA01D,CAP,Allowance,0.03,0.16,0.65
+Supervisor.C2209,Supervisor,1,GRM188R71C104KA01D,GRM188R71C104KA01D,CAP,Allowance,0.03,0.16,0.65
+Supervisor.C2210,Supervisor,1,GRM188R71C104KA01D,GRM188R71C104KA01D,CAP,Allowance,0.03,0.16,0.65
+Supervisor.C2211,Supervisor,1,GRM188R71C104KA01D,GRM188R71C104KA01D,CAP,Allowance,0.03,0.16,0.65
+Supervisor.C2212,Supervisor,1,GRM188R71C104KA01D,GRM188R71C104KA01D,CAP,Allowance,0.03,0.16,0.65
+Supervisor.C2213,Supervisor,1,GRM188R71C104KA01D,GRM188R71C104KA01D,CAP,Allowance,0.03,0.16,0.65
+Supervisor.C2214,Supervisor,1,GRM188R71C104KA01D,GRM188R71C104KA01D,CAP,Allowance,0.03,0.16,0.65
+Supervisor.C2215,Supervisor,1,GRM21BR61C475KA73L,GRM21BR61C475KA73L,BULK,Allowance,0.35,1.20,4.50
+Supervisor.C2216,Supervisor,1,GRM188R71C104KA01D,GRM188R71C104KA01D,CAP,Allowance,0.03,0.16,0.65
+Supervisor.C2217,Supervisor,1,GRM188R61C105KA12D,GRM188R61C105KA12D,,Counted,0.09,0.09,0.09
+Supervisor.C2607,Supervisor,1,GRM188R71C104KA01D,GRM188R71C104KA01D,CAP,Allowance,0.03,0.16,0.65
+Supervisor.C2608,Supervisor,1,GRM188R71C104KA01D,GRM188R71C104KA01D,CAP,Allowance,0.03,0.16,0.65
+Supervisor.C2617,Supervisor,1,GRM188R71C104KA01D,GRM188R71C104KA01D,CAP,Allowance,0.03,0.16,0.65
+Supervisor.C2618,Supervisor,1,GRM188R71C104KA01D,GRM188R71C104KA01D,CAP,Allowance,0.03,0.16,0.65
+Supervisor.C2627,Supervisor,1,GRM188R61C105KA12D,GRM188R61C105KA12D,,Counted,0.08,0.08,0.08
+Supervisor.C2628,Supervisor,1,GRM188R61C105KA12D,GRM188R61C105KA12D,,Counted,0.09,0.09,0.09
+Supervisor.C2630,Supervisor,1,GRM188R71H103KA01D,GRM188R71H103KA01D,CAP,Allowance,0.03,0.16,0.65
+Supervisor.C2631,Supervisor,1,GRM188R71H103KA01D,GRM188R71H103KA01D,CAP,Allowance,0.03,0.16,0.65
+Supervisor.C3101,Supervisor,1,GRM188R71C104KA01D,GRM188R71C104KA01D,CAP,Allowance,0.03,0.16,0.65
+Supervisor.C3102,Supervisor,1,GRM188R71C104KA01D,GRM188R71C104KA01D,CAP,Allowance,0.03,0.16,0.65
+Supervisor.C3103,Supervisor,1,GRM188R71C104KA01D,GRM188R71C104KA01D,CAP,Allowance,0.03,0.16,0.65
+Supervisor.C3104,Supervisor,1,GRM188R71C104KA01D,GRM188R71C104KA01D,CAP,Allowance,0.03,0.16,0.65
+Supervisor.C3105,Supervisor,1,GRM188R71C104KA01D,GRM188R71C104KA01D,CAP,Allowance,0.03,0.16,0.65
+Supervisor.C3106,Supervisor,1,GRM188R71C104KA01D,GRM188R71C104KA01D,CAP,Allowance,0.03,0.16,0.65
+Supervisor.C3107,Supervisor,1,GRM188R71C104KA01D,GRM188R71C104KA01D,CAP,Allowance,0.03,0.16,0.65
+Supervisor.C3108,Supervisor,1,GRM188R71C104KA01D,GRM188R71C104KA01D,CAP,Allowance,0.03,0.16,0.65
+Supervisor.C3109,Supervisor,1,GRM188R71C104KA01D,GRM188R71C104KA01D,CAP,Allowance,0.03,0.16,0.65
+Supervisor.C3110,Supervisor,1,GRM188R71C104KA01D,GRM188R71C104KA01D,CAP,Allowance,0.03,0.16,0.65
+Supervisor.C3112,Supervisor,1,GRM188R71H103KA01D,GRM188R71H103KA01D,CAP,Allowance,0.03,0.16,0.65
+Supervisor.C3113,Supervisor,1,GRM188R71C104KA01D,GRM188R71C104KA01D,CAP,Allowance,0.03,0.16,0.65
+Supervisor.C3114,Supervisor,1,GRM188R71C104KA01D,GRM188R71C104KA01D,CAP,Allowance,0.03,0.16,0.65
+Supervisor.C3115,Supervisor,1,GRM188R71C104KA01D,GRM188R71C104KA01D,CAP,Allowance,0.03,0.16,0.65
+Supervisor.C3116,Supervisor,1,GRM188R71C104KA01D,GRM188R71C104KA01D,CAP,Allowance,0.03,0.16,0.65
+Supervisor.C3117,Supervisor,1,GRM188R71C104KA01D,GRM188R71C104KA01D,CAP,Allowance,0.03,0.16,0.65
+Supervisor.C3118,Supervisor,1,GRM188R71C104KA01D,GRM188R71C104KA01D,CAP,Allowance,0.03,0.16,0.65
+Supervisor.C3201,Supervisor,1,GRM188R71C104KA01D,GRM188R71C104KA01D,CAP,Allowance,0.03,0.16,0.65
+Supervisor.C3202,Supervisor,1,GRM188R71C104KA01D,GRM188R71C104KA01D,CAP,Allowance,0.03,0.16,0.65
+Supervisor.C3203,Supervisor,1,GRM188R71C104KA01D,GRM188R71C104KA01D,CAP,Allowance,0.03,0.16,0.65
+Supervisor.C3204,Supervisor,1,GRM188R71C104KA01D,GRM188R71C104KA01D,CAP,Allowance,0.03,0.16,0.65
+Supervisor.C3205,Supervisor,1,GRM188R71C104KA01D,GRM188R71C104KA01D,CAP,Allowance,0.03,0.16,0.65
+Supervisor.C3206,Supervisor,1,GRM188R71C104KA01D,GRM188R71C104KA01D,CAP,Allowance,0.03,0.16,0.65
+Supervisor.C3207,Supervisor,1,GRM188R71C104KA01D,GRM188R71C104KA01D,CAP,Allowance,0.03,0.16,0.65
+Supervisor.C3208,Supervisor,1,GRM188R71C104KA01D,GRM188R71C104KA01D,CAP,Allowance,0.03,0.16,0.65
+Supervisor.C3209,Supervisor,1,GRM188R71C104KA01D,GRM188R71C104KA01D,CAP,Allowance,0.03,0.16,0.65
+Supervisor.C3210,Supervisor,1,GRM188R71C104KA01D,GRM188R71C104KA01D,CAP,Allowance,0.03,0.16,0.65
+Supervisor.C3212,Supervisor,1,GRM188R71H103KA01D,GRM188R71H103KA01D,CAP,Allowance,0.03,0.16,0.65
+Supervisor.C3213,Supervisor,1,GRM188R71C104KA01D,GRM188R71C104KA01D,CAP,Allowance,0.03,0.16,0.65
+Supervisor.C3214,Supervisor,1,GRM188R71C104KA01D,GRM188R71C104KA01D,CAP,Allowance,0.03,0.16,0.65
+Supervisor.C3215,Supervisor,1,GRM188R71C104KA01D,GRM188R71C104KA01D,CAP,Allowance,0.03,0.16,0.65
+Supervisor.C3216,Supervisor,1,GRM188R71C104KA01D,GRM188R71C104KA01D,CAP,Allowance,0.03,0.16,0.65
+Supervisor.C3217,Supervisor,1,GRM188R71C104KA01D,GRM188R71C104KA01D,CAP,Allowance,0.03,0.16,0.65
+Supervisor.C3218,Supervisor,1,GRM188R71C104KA01D,GRM188R71C104KA01D,CAP,Allowance,0.03,0.16,0.65
+Supervisor.R1201,Supervisor,1,RC1206FR-07120RL,RC1206FR-07120RL,RES,Allowance,0.01,0.05,0.20
+Supervisor.R2105,Supervisor,1,RC0603FR-0710KL,RC0603FR-0710KL,,Counted,0.01,0.01,0.01
+Supervisor.R2106,Supervisor,1,RC0603FR-0710KL,RC0603FR-0710KL,,Counted,0.01,0.01,0.01
+Supervisor.R2113,Supervisor,1,RC0603FR-07100KL,RC0603FR-07100KL,,Counted,0.02,0.02,0.02
+Supervisor.R2150,Supervisor,1,TNPW08059532BEEA,TNPW08059532BEEA,PRECR,Allowance,0.08,0.22,0.90
+Supervisor.R2151,Supervisor,1,TNPW08059532BEEA,TNPW08059532BEEA,PRECR,Allowance,0.08,0.22,0.90
+Supervisor.R2152,Supervisor,1,TNPW08051002BEEA,TNPW08051002BEEA,PRECR,Allowance,0.08,0.22,0.90
+Supervisor.R2153,Supervisor,1,78k7 upper section of independent bus ceiling,RT0603BRD0778K7L,,Counted,0.43,0.43,0.43
+Supervisor.R2154,Supervisor,1,78k7 upper section of independent bus ceiling,RT0603BRD0778K7L,,Counted,0.42,0.42,0.42
+Supervisor.R2154b,Supervisor,1,Upper stack series trim 1k2,RT0603BRD071K2L,,Counted,0.11,0.11,0.11
+Supervisor.R2155,Supervisor,1,10k lower arm at U2104.2,RT0603BRD0710KL,,Counted,0.08,0.08,0.08
+Supervisor.R2162,Supervisor,1,TNPW08055052BEEA,TNPW08055052BEEA,PRECR,Allowance,0.08,0.22,0.90
+Supervisor.R2163,Supervisor,1,TNPW08051003BEEA,TNPW08051003BEEA,PRECR,Allowance,0.08,0.22,0.90
+Supervisor.R2206,Supervisor,1,RC0603FR-0710KL,RC0603FR-0710KL,,Counted,0.01,0.01,0.01
+Supervisor.R2209,Supervisor,1,RC0603FR-0733RL,RC0603FR-0733RL,,Counted,0.10,0.10,0.10
+Supervisor.R2215,Supervisor,1,RC0603JR-070RL,RC0603JR-070RL,RES,Allowance,0.02,0.06,0.20
+Supervisor.R2216,Supervisor,1,RC0603FR-0710KL,RC0603FR-0710KL,,Counted,0.01,0.01,0.01
+Supervisor.R2217,Supervisor,1,RC0603FR-0710KL,RC0603FR-0710KL,,Counted,0.02,0.02,0.02
+Supervisor.R2218,Supervisor,1,RC0603FR-0710KL,RC0603FR-0710KL,,Counted,0.01,0.01,0.01
+Supervisor.R2220,Supervisor,1,RC0603FR-074K7L,RC0603FR-074K7L,,Counted,0.04,0.04,0.04
+Supervisor.R2221,Supervisor,1,RC0603FR-074K7L,RC0603FR-074K7L,,Counted,0.04,0.04,0.04
+Supervisor.R2222,Supervisor,1,RC0603FR-071KL,RC0603FR-071KL,,Counted,0.06,0.06,0.06
+Supervisor.R2223,Supervisor,1,RC0603FR-071KL,RC0603FR-071KL,,Counted,0.07,0.07,0.07
+Supervisor.R2224,Supervisor,1,RC0603FR-071KL,RC0603FR-071KL,,Counted,0.06,0.06,0.06
+Supervisor.R2225,Supervisor,1,RC0603FR-0710KL,RC0603FR-0710KL,,Counted,0.01,0.01,0.01
+Supervisor.R2226,Supervisor,1,RC0603FR-0710KL,RC0603FR-0710KL,,Counted,0.01,0.01,0.01
+Supervisor.R2607,Supervisor,1,RC0603FR-0710KL,RC0603FR-0710KL,,Counted,0.01,0.01,0.01
+Supervisor.R2608,Supervisor,1,RC0603FR-0710KL,RC0603FR-0710KL,,Counted,0.02,0.02,0.02
+Supervisor.R2617,Supervisor,1,RC0603FR-0710KL,RC0603FR-0710KL,,Counted,0.01,0.01,0.01
+Supervisor.R2618,Supervisor,1,RC0603FR-0710KL,RC0603FR-0710KL,,Counted,0.01,0.01,0.01
+Supervisor.R2630,Supervisor,1,RC0603FR-0710KL,RC0603FR-0710KL,,Counted,0.01,0.01,0.01
+Supervisor.R2631,Supervisor,1,RC0603FR-0710KL,RC0603FR-0710KL,,Counted,0.01,0.01,0.01
+Supervisor.R2632,Supervisor,1,RC0603FR-0710KL,RC0603FR-0710KL,,Counted,0.02,0.02,0.02
+Supervisor.R2633,Supervisor,1,RC0603FR-0710KL,RC0603FR-0710KL,,Counted,0.01,0.01,0.01
+Supervisor.R2634,Supervisor,1,RC0603FR-0710KL,RC0603FR-0710KL,,Counted,0.01,0.01,0.01
+Supervisor.R2635,Supervisor,1,RC0603FR-0710KL,RC0603FR-0710KL,,Counted,0.01,0.01,0.01
+Supervisor.R3101,Supervisor,1,RC0603FR-07100RL,RC0603FR-07100RL,,Counted,0.12,0.12,0.12
+Supervisor.R3102,Supervisor,1,RC0603FR-0747KL,RC0603FR-0747KL,,Counted,0.03,0.03,0.03
+Supervisor.R3110,Supervisor,1,RC0603FR-0710KL,RC0603FR-0710KL,,Counted,0.01,0.01,0.01
+Supervisor.R3111,Supervisor,1,RC0603FR-0710KL,RC0603FR-0710KL,,Counted,0.02,0.02,0.02
+Supervisor.R3112,Supervisor,1,RC0603FR-0710KL,RC0603FR-0710KL,,Counted,0.01,0.01,0.01
+Supervisor.R3113,Supervisor,1,RC0603FR-0710KL,RC0603FR-0710KL,,Counted,0.01,0.01,0.01
+Supervisor.R3114,Supervisor,1,RC0603FR-0710KL,RC0603FR-0710KL,,Counted,0.01,0.01,0.01
+Supervisor.R3115,Supervisor,1,RC0603FR-0710KL,RC0603FR-0710KL,,Counted,0.01,0.01,0.01
+Supervisor.R3116,Supervisor,1,RC0603FR-0710KL,RC0603FR-0710KL,,Counted,0.02,0.02,0.02
+Supervisor.R3117,Supervisor,1,RC0603FR-0710KL,RC0603FR-0710KL,,Counted,0.01,0.01,0.01
+Supervisor.R3130,Supervisor,1,RC0603FR-0710KL,RC0603FR-0710KL,,Counted,0.01,0.01,0.01
+Supervisor.R3131,Supervisor,1,RC0603FR-0710KL,RC0603FR-0710KL,,Counted,0.01,0.01,0.01
+Supervisor.R3132,Supervisor,1,RC0603FR-0710KL,RC0603FR-0710KL,,Counted,0.01,0.01,0.01
+Supervisor.R3133,Supervisor,1,RC0603FR-0710KL,RC0603FR-0710KL,,Counted,0.02,0.02,0.02
+Supervisor.R3140,Supervisor,1,RC0603FR-0710KL,RC0603FR-0710KL,,Counted,0.01,0.01,0.01
+Supervisor.R3141,Supervisor,1,RC0603FR-0710KL,RC0603FR-0710KL,,Counted,0.01,0.01,0.01
+Supervisor.R3142,Supervisor,1,RC0603FR-0710KL,RC0603FR-0710KL,,Counted,0.01,0.01,0.01
+Supervisor.R3201,Supervisor,1,RC0603FR-07100RL,RC0603FR-07100RL,,Counted,0.12,0.12,0.12
+Supervisor.R3202,Supervisor,1,RC0603FR-0747KL,RC0603FR-0747KL,,Counted,0.02,0.02,0.02
+Supervisor.R3210,Supervisor,1,RC0603FR-0710KL,RC0603FR-0710KL,,Counted,0.01,0.01,0.01
+Supervisor.R3211,Supervisor,1,RC0603FR-0710KL,RC0603FR-0710KL,,Counted,0.02,0.02,0.02
+Supervisor.R3212,Supervisor,1,RC0603FR-0710KL,RC0603FR-0710KL,,Counted,0.01,0.01,0.01
+Supervisor.R3213,Supervisor,1,RC0603FR-0710KL,RC0603FR-0710KL,,Counted,0.01,0.01,0.01
+Supervisor.R3214,Supervisor,1,RC0603FR-0710KL,RC0603FR-0710KL,,Counted,0.01,0.01,0.01
+Supervisor.R3215,Supervisor,1,RC0603FR-0710KL,RC0603FR-0710KL,,Counted,0.01,0.01,0.01
+Supervisor.R3216,Supervisor,1,RC0603FR-0710KL,RC0603FR-0710KL,,Counted,0.02,0.02,0.02
+Supervisor.R3217,Supervisor,1,RC0603FR-0710KL,RC0603FR-0710KL,,Counted,0.01,0.01,0.01
+Supervisor.R3230,Supervisor,1,RC0603FR-0710KL,RC0603FR-0710KL,,Counted,0.01,0.01,0.01
+Supervisor.R3231,Supervisor,1,RC0603FR-0710KL,RC0603FR-0710KL,,Counted,0.01,0.01,0.01
+Supervisor.R3232,Supervisor,1,RC0603FR-0710KL,RC0603FR-0710KL,,Counted,0.01,0.01,0.01
+Supervisor.R3233,Supervisor,1,RC0603FR-0710KL,RC0603FR-0710KL,,Counted,0.02,0.02,0.02
+Supervisor.R3240,Supervisor,1,RC0603FR-0710KL,RC0603FR-0710KL,,Counted,0.01,0.01,0.01
+Supervisor.R3241,Supervisor,1,RC0603FR-0710KL,RC0603FR-0710KL,,Counted,0.01,0.01,0.01
+Supervisor.R3242,Supervisor,1,RC0603FR-0710KL,RC0603FR-0710KL,,Counted,0.01,0.01,0.01
+Supervisor.U2101,Supervisor,1,ISO7741DWR,ISO7741DWR,,Unconfirmed,3.95,3.95,3.95
+Supervisor.U2102,Supervisor,1,ISO7720FDWVR,ISO7720FDWVR,,Unconfirmed,2.49,2.49,2.49
+Supervisor.U2103,Supervisor,1,MCP3204-BI/SL,MCP3204-BI/SL,ADCM,Allowance,4.00,7.50,14.00
+Supervisor.U2104,Supervisor,1,TLV3202AIDGKR,TLV3202AIDGKR,,Counted,1.86,1.86,1.86
+Supervisor.U2120,Supervisor,1,INA241A3DGKR ordering suffix trial,INA241A3IDGKR,,Unconfirmed,3.50,3.50,3.50
+Supervisor.U2121,Supervisor,1,INA241A3DGKR ordering suffix trial,INA241A3IDGKR,,Unconfirmed,3.49,3.49,3.49
+Supervisor.U2122,Supervisor,1,INA241A3DGKR ordering suffix trial,INA241A3IDGKR,,Unconfirmed,3.50,3.50,3.50
+Supervisor.U2156,Supervisor,1,Private 3 V ceiling reference,REF35300QDBVR,,Counted,2.53,2.53,2.53
+Supervisor.U2157,Supervisor,1,Reference valid and unpowered isolation veto,,LOGIC,Allowance,0.60,3.00,13.00
+Supervisor.U2201,Supervisor,1,ISO1042DWR,ISO1042DWR,,Short,5.27,5.27,5.27
+Supervisor.U2202,Supervisor,1,STM32G474RET6,STM32G474RET6,,Short,10.70,10.70,10.70
+Supervisor.U2206,Supervisor,1,TPS3808G33DBVR,TPS3808G33DBVR,SUP,Allowance,0.80,1.70,5.00
+Supervisor.U2207,Supervisor,1,SN74LVC1G04DBVR,SN74LVC1G04DBVR,,Short,0.13,0.13,0.13
+Supervisor.U2607,Supervisor,1,ISO1410DWR,ISO1410DWR,,Counted,7.04,7.04,7.04
+Supervisor.U2608,Supervisor,1,ISO1410DWR,ISO1410DWR,,Counted,7.04,7.04,7.04
+Supervisor.U3101,Supervisor,1,SN74LVC1G123DCUR,SN74LVC1G123DCUR,,Short,1.55,1.55,1.55
+Supervisor.U3102,Supervisor,1,SN74LVC1G11DBVR,SN74LVC1G11DBVR,,Unconfirmed,0.25,0.25,0.25
+Supervisor.U3103,Supervisor,1,SN74LVC1G11DBVR,SN74LVC1G11DBVR,,Unconfirmed,0.25,0.25,0.25
+Supervisor.U3104,Supervisor,1,SN74LVC1G11DBVR,SN74LVC1G11DBVR,,Unconfirmed,0.24,0.24,0.24
+Supervisor.U3105,Supervisor,1,SN74LVC1G11DBVR,SN74LVC1G11DBVR,,Unconfirmed,0.25,0.25,0.25
+Supervisor.U3106,Supervisor,1,SN74LVC2G74DCUR,SN74LVC2G74DCUR,,Short,0.40,0.40,0.40
+Supervisor.U3107,Supervisor,1,SN74LVC2G74DCUR,SN74LVC2G74DCUR,,Short,0.39,0.39,0.39
+Supervisor.U3108,Supervisor,1,SN74LVC1G11DBVR,SN74LVC1G11DBVR,,Unconfirmed,0.25,0.25,0.25
+Supervisor.U3109,Supervisor,1,SN74LVC1G11DBVR,SN74LVC1G11DBVR,,Unconfirmed,0.25,0.25,0.25
+Supervisor.U3110,Supervisor,1,SN74LVC1G11DBVR,SN74LVC1G11DBVR,,Unconfirmed,0.24,0.24,0.24
+Supervisor.U3113,Supervisor,1,SN74LVC1G11DBVR,SN74LVC1G11DBVR,,Unconfirmed,0.25,0.25,0.25
+Supervisor.U3114,Supervisor,1,SN74LVC1G11DBVR,SN74LVC1G11DBVR,,Unconfirmed,0.25,0.25,0.25
+Supervisor.U3115,Supervisor,1,SN74LVC1G11DBVR,SN74LVC1G11DBVR,,Unconfirmed,0.25,0.25,0.25
+Supervisor.U3116,Supervisor,1,SN74LVC1G97DBVR,SN74LVC1G97DBVR,,Counted,0.11,0.11,0.11
+Supervisor.U3117,Supervisor,1,SN74LVC1G11DBVR,SN74LVC1G11DBVR,,Unconfirmed,0.24,0.24,0.24
+Supervisor.U3118,Supervisor,1,SN74LVC2G74DCUR,SN74LVC2G74DCUR,,Short,0.40,0.40,0.40
+Supervisor.U3201,Supervisor,1,SN74LVC1G123DCUR,SN74LVC1G123DCUR,,Short,1.55,1.55,1.55
+Supervisor.U3202,Supervisor,1,SN74LVC1G11DBVR,SN74LVC1G11DBVR,,Unconfirmed,0.25,0.25,0.25
+Supervisor.U3203,Supervisor,1,SN74LVC1G11DBVR,SN74LVC1G11DBVR,,Unconfirmed,0.25,0.25,0.25
+Supervisor.U3204,Supervisor,1,SN74LVC1G11DBVR,SN74LVC1G11DBVR,,Unconfirmed,0.25,0.25,0.25
+Supervisor.U3205,Supervisor,1,SN74LVC1G11DBVR,SN74LVC1G11DBVR,,Unconfirmed,0.24,0.24,0.24
+Supervisor.U3206,Supervisor,1,SN74LVC2G74DCUR,SN74LVC2G74DCUR,,Short,0.39,0.39,0.39
+Supervisor.U3207,Supervisor,1,SN74LVC2G74DCUR,SN74LVC2G74DCUR,,Short,0.40,0.40,0.40
+Supervisor.U3208,Supervisor,1,SN74LVC1G11DBVR,SN74LVC1G11DBVR,,Unconfirmed,0.25,0.25,0.25
+Supervisor.U3209,Supervisor,1,SN74LVC1G11DBVR,SN74LVC1G11DBVR,,Unconfirmed,0.25,0.25,0.25
+Supervisor.U3210,Supervisor,1,SN74LVC1G11DBVR,SN74LVC1G11DBVR,,Unconfirmed,0.25,0.25,0.25
+Supervisor.U3213,Supervisor,1,SN74LVC1G11DBVR,SN74LVC1G11DBVR,,Unconfirmed,0.24,0.24,0.24
+Supervisor.U3214,Supervisor,1,SN74LVC1G11DBVR,SN74LVC1G11DBVR,,Unconfirmed,0.25,0.25,0.25
+Supervisor.U3215,Supervisor,1,SN74LVC1G11DBVR,SN74LVC1G11DBVR,,Unconfirmed,0.25,0.25,0.25
+Supervisor.U3216,Supervisor,1,SN74LVC1G97DBVR,SN74LVC1G97DBVR,,Counted,0.11,0.11,0.11
+Supervisor.U3217,Supervisor,1,SN74LVC1G11DBVR,SN74LVC1G11DBVR,,Unconfirmed,0.25,0.25,0.25
+Supervisor.U3218,Supervisor,1,SN74LVC2G74DCUR,SN74LVC2G74DCUR,,Short,0.39,0.39,0.39
+Supervisor.X2201,Supervisor,1,ASE-8.000MHZ-LC-T,ASE-8.000MHZ-LC-T,XO,Allowance,0.95,2.00,5.00
+Tail.R1301,Tail,1,120R 1% 0.5W,,PRECR,Allowance,0.08,0.22,0.90
+Tail.R1302,Tail,1,2k20 1%,,RES,Allowance,0.01,0.05,0.20
+Tail.R1303,Tail,1,3k32 1%,,RES,Allowance,0.01,0.06,0.20
+Tail.R1803,Tail,1,120R 1% 0.5W,,PRECR,Allowance,0.08,0.22,0.90
+Tee.C90124,Station guards,3,22u,GRM32ER71E226KE15L,BULK,Allowance,1.05,3.60,13.50
+Tee.C90127,Station guards,3,22u,GRM32ER71E226KE15L,BULK,Allowance,1.05,3.60,13.50
+Tee.C90128,Station guards,3,22u,GRM32ER71E226KE15L,BULK,Allowance,1.05,3.60,13.50
+Tee.C90131,Station guards,3,22u,GRM32ER71E226KE15L,BULK,Allowance,1.05,3.60,13.50
+Tee.C90132,Station guards,3,22u,GRM32ER71E226KE15L,BULK,Allowance,1.05,3.60,13.50
+Tee.C90134,Station guards,3,1u,GRM21BR71E105KA99L,CAP,Allowance,0.09,0.48,1.95
+Tee.C90135,Station guards,3,100n,GRM188R71H104KA93D,CAP,Allowance,0.09,0.48,1.95
+Tee.C90137,Station guards,3,1u,GRM21BR71E105KA99L,CAP,Allowance,0.09,0.48,1.95
+Tee.C90138,Station guards,3,100n,GRM188R71H104KA93D,CAP,Allowance,0.09,0.48,1.95
+Tee.C90139,Station guards,3,100n,GRM188R71H104KA93D,CAP,Allowance,0.09,0.48,1.95
+Tee.C90141,Station guards,3,1u,GRM21BR71E105KA99L,CAP,Allowance,0.09,0.48,1.95
+Tee.C90142,Station guards,3,100n,GRM188R71H104KA93D,CAP,Allowance,0.09,0.48,1.95
+Tee.C90143,Station guards,3,100n,GRM188R71H104KA93D,CAP,Allowance,0.09,0.48,1.95
+Tee.C90144,Station guards,3,100n,GRM188R71H104KA93D,CAP,Allowance,0.09,0.48,1.95
+Tee.C90231,Station guards,3,100n,GRM188R71H104KA93D,CAP,Allowance,0.09,0.48,1.95
+Tee.C90232,Station guards,3,100n,GRM188R71H104KA93D,CAP,Allowance,0.09,0.48,1.95
+Tee.C90233,Station guards,3,100n,GRM188R71H104KA93D,CAP,Allowance,0.09,0.48,1.95
+Tee.F90009,Station guards,3,DC fuse,,FSIG,Allowance,1.50,7.83,24.00
+Tee.F90010,Station guards,3,DC fuse,,FSIG,Allowance,1.50,7.83,24.00
+Tee.F90011,Station guards,3,DC fuse,,FSIG,Allowance,1.50,7.83,24.00
+Tee.K90007,Station guards,3,NC Form B switched discharge with separate status sensing,AQY410EHAX,,Counted,10.36,10.36,10.36
+Tee.K90007.LED,Station guards,3,Private LED drive and current limit,,LED_DRIVE,Allowance,0.60,1.95,6.75
+Tee.K90007.sense,Station guards,3,Actual resistor-side voltage witness with active test,,AMP,Allowance,1.80,8.25,24.00
+Tee.R90150,Station guards,3,253k 0.1%,,PRECR,Allowance,0.24,0.66,2.70
+Tee.R90151,Station guards,3,10k 0.1%,RT0603BRD0710KL,,Counted,0.24,0.24,0.24
+Tee.R90152,Station guards,3,316k 0.1%,RT0603BRD07316KL,PRECR,Allowance,0.24,0.66,2.70
+Tee.R90153,Station guards,3,10k 0.1%,RT0603BRD0710KL,,Counted,0.24,0.24,0.24
+Tee.R90154,Station guards,3,10k,RC0603FR-0710KL,,Counted,0.04,0.04,0.04
+Tee.R90156,Station guards,3,107k 0.1%,RT0603BRD07107KL,,Counted,0.30,0.30,0.30
+Tee.R90157,Station guards,3,10k 0.1%,RT0603BRD0710KL,,Counted,0.24,0.24,0.24
+Tee.R90158,Station guards,3,121k 0.1%,RT0603BRD07121KL,,Counted,0.32,0.32,0.32
+Tee.R90159,Station guards,3,10k 0.1%,RT0603BRD0710KL,,Counted,0.24,0.24,0.24
+Tee.R90160,Station guards,3,10k,RC0603FR-0710KL,,Counted,0.03,0.03,0.03
+Tee.R90161,Station guards,3,4k7,RC0603FR-074K7L,,Counted,0.13,0.13,0.13
+Tee.R90163,Station guards,3,107k 0.1%,RT0603BRD07107KL,,Counted,0.30,0.30,0.30
+Tee.R90164,Station guards,3,10k 0.1%,RT0603BRD0710KL,,Counted,0.24,0.24,0.24
+Tee.R90165,Station guards,3,121k 0.1%,RT0603BRD07121KL,,Counted,0.32,0.32,0.32
+Tee.R90166,Station guards,3,10k 0.1%,RT0603BRD0710KL,,Counted,0.24,0.24,0.24
+Tee.R90167,Station guards,3,10k,RC0603FR-0710KL,,Counted,0.04,0.04,0.04
+Tee.R90168,Station guards,3,4k7,RC0603FR-074K7L,,Counted,0.12,0.12,0.12
+Tee.R90169,Station guards,3,8k2 1 W switched at C502,CRCW25128K20FKEG,POWER_R,Allowance,1.35,4.80,15.00
+Tee.R90351,Station guards,3,100k,RC0603FR-07100KL,,Counted,0.05,0.05,0.05
+Tee.R90352,Station guards,3,100k,RC0603FR-07100KL,,Counted,0.05,0.05,0.05
+Tee.R90353,Station guards,3,100k,RC0603FR-07100KL,,Counted,0.05,0.05,0.05
+Tee.RD7801,Station guards,3,3R 35W,PWR263S-35-3R00J,,Counted,12.81,12.81,12.81
+Tee.RD7802,Station guards,3,3R 35W,PWR263S-35-3R00J,,Counted,12.81,12.81,12.81
+Tee.U90087,Station guards,3,Window,TPS3700DDCR,,Counted,4.77,4.77,4.77
+Tee.U90089,Station guards,3,Window,TPS3700DDCR,,Counted,4.78,4.78,4.78
+Tee.U90090,Station guards,3,Invert ST,SN74LVC1G14DBVR,LOGIC_IC,Allowance,0.36,1.26,4.50
+Tee.U90092,Station guards,3,Window,TPS3700DDCR,,Counted,4.77,4.77,4.77
+Tee.U90093,Station guards,3,Invert ST,SN74LVC1G14DBVR,LOGIC_IC,Allowance,0.36,1.26,4.50
+Tee.U90094,Station guards,3,AND3,SN74LVC1G11DBVR,,Unconfirmed,0.74,0.74,0.74
+Tee.U90171,Station guards,3,SN74LVC1G17,SN74LVC1G17DBVR,,Short,0.43,0.43,0.43
+Tee.U90172,Station guards,3,SN74LVC1G17,SN74LVC1G17DBVR,,Short,0.42,0.42,0.42
+Tee.U90173,Station guards,3,SN74LVC1G17,SN74LVC1G17DBVR,,Short,0.42,0.42,0.42
+Transfer.Mechanics,Transfer,1,Revised cold leadframe and seat Cincon pad and spreader five Carrier leads and M2503 rear grip and vent guard,,COLD_HOST,Allowance,9.00,50.00,175.00

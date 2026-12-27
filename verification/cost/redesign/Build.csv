@@ -1,0 +1,13 @@
+scope,boundary,low,plan,high
+Material,Kit cash including allowances and shortages,4858.32,12197.09,36508.79
+Consumables,Scenario using #84 support,83.00,325.00,765.00
+Self,Material plus consumables. Personal time and equipment excluded,4941.32,12522.09,37273.79
+Setup,Carry original CAM plus stencil sensitivity,405.00,2125.00,5735.00
+Conversion,Original labor and placement sensitivity. New work unquoted,2194.80,10892.30,37580.50
+Shop,Self plus setup and conversion once,7541.12,25539.39,80589.29
+Freight,One kit. No destination or tax assumption,70.00,270.00,950.00
+Shop shipped,Contract trial plus freight once. Excludes tax,7611.12,25809.39,81539.29
+Extra SMT,Isolated sensitivity per additional 100 placements outside above lines,10,35,125
+Tools,Outside. Reusable,1529.97,4029.97,12150.00
+Fixture,Outside. Reusable,1350.00,3700.00,13000.00
+Lab,Outside. Qualification,2800.00,8300.00,24800.00

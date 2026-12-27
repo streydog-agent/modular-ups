@@ -1,0 +1,130 @@
+rate,unit,installed,buy,fitted_low,fitted_plan,fitted_high,cash_low,cash_plan,cash_high,sites
+AC_BARRIER,ea,1.00000,1,10.00,35.00,100.00,10.00,35.00,100.00,SharedHead.T94010
+AC_CUT,ea,1.00000,1,8.00,24.00,90.00,8.00,24.00,90.00,Inverter.U90070
+AC_DC,ea,1.00000,1,10.00,41.00,115.00,10.00,41.00,115.00,Harness.ACpower
+AC_HOST,ea,1.00000,1,9.00,54.00,220.00,9.00,54.00,220.00,Host.AC
+AC_ID,ea,1.00000,1,9.00,29.00,80.00,9.00,29.00,80.00,Inverter.U90068
+AC_LIMIT,ea,1.00000,1,12.00,48.00,125.00,12.00,48.00,125.00,Inverter.U90069
+AC_LOCAL,ea,1.00000,1,8.00,27.00,98.00,8.00,27.00,98.00,Harness.AClocal
+AC_OUT,ea,1.00000,1,6.00,16.00,45.00,6.00,16.00,45.00,Inverter.J90002
+AC_SAFE,ea,1.00000,1,21.00,57.00,185.00,21.00,57.00,185.00,AC.Shock
+AC_SEL,ea,1.00000,1,3.00,15.00,50.00,3.00,15.00,50.00,AC.Select
+ADCM,ea,1.00000,1,4.00,7.50,14.00,4.00,7.50,14.00,Supervisor.U2103
+AMP,ea,48.00000,48,28.80,132.00,384.00,28.80,132.00,384.00,Bank.K2111.sense | Bank.K2112.sense | Bank.K2113.sense | Bank.K2114.sense | Bank.K2115.sense | Bank.K2116.sense | Control.U8200D | Disconnect.R90203.sense | Front.U403 | Front.U405 | Front.U406 | Raw.U301 | Raw.U304 | Raw.U305 | Raw.U310 | Raw.U311 | Raw.U312 | Raw.U313 | Raw.U315 | Tee.K90007.sense
+ARCH,ea,6.00000,6,7.20,54.00,240.00,7.20,54.00,240.00,CAD.P2
+BEAD,ea,52.00000,52,6.24,41.60,156.00,6.24,41.60,156.00,CAD.A2 | CAD.H19 | CAD.I1 | CAD.P1 | CAD.S19 | CAD.T5
+BOND,ea,10.00000,10,10.00,60.00,220.00,10.00,60.00,220.00,Harness.Branch | SharedHead.NT91001 | SharedStation.W9601
+BOOT,ea,51.00000,51,17.85,102.00,408.00,17.85,102.00,408.00,CAD.W01 | CAD.W02 | CAD.W03 | CAD.W04 | CAD.W05 | CAD.W06 | CAD.W07 | CAD.W08 | CAD.W09 | CAD.W10
+BULK,ea,126.00000,126,44.10,151.20,567.00,44.10,151.20,567.00,ClockHead.C3806 | ClockHead.C3807 | Control.C1805 | Control.C533 | Control.C551 | Control.C706 | Control.C740 | Control.C742 | Control.C743 | Control.C750 | Control.C752 | Control.C753 | Control.C8200 | Control.C8201 | Cooling.C90197 | Power.C504 | Power.C505 | Power.C506 | Power.C507 | Power.C508 | Power.C509 | Power.C510 | Power.C516 | Power.C616 | Power.C7802 | Power.C7812 | SharedHead.C91501 | SharedHead.C91502 | SharedHead.C91503 | SharedHead.C91504 | SharedHead.C91512 | SharedHead.C91513 | SharedHead.C91514 | SharedHead.C91515 | SharedHead.C91516 | SharedHead.C91517 | SharedHead.C91518 | SharedHead.C91519 | SharedHead.C91601 | SharedHead.C91602 | SharedHead.C91603 | SharedHead.C91604 | SharedHead.C91612 | SharedHead.C91613 | SharedHead.C91614 | SharedHead.C91615 | SharedHead.C91616 | SharedHead.C91617 | SharedHead.C91618 | SharedHead.C91619 | SharedHead.C91701 | SharedHead.C91706 | SharedHead.C91707 | SharedHead.C91708 | SharedHead.C91710 | SharedHead.C91711 | SharedHead.C91712 | SharedHead.C91713 | Supervisor.C2110 | Supervisor.C2111 | Supervisor.C2203 | Supervisor.C2204 | Supervisor.C2215 | Tee.C90124 | Tee.C90127 | Tee.C90128 | Tee.C90131 | Tee.C90132
+CAN,ea,1.00000,1,6.00,28.00,95.00,6.00,28.00,95.00,Head.Bank
+CAP,ea,692.00000,692,20.76,110.72,449.80,20.76,110.72,449.80,Brake.C5011 | Brake.C5012 | Brake.C5013 | Brake.C5014 | Brake.C5015 | ClockHead.C3801 | ClockHead.C3802 | ClockHead.C3803 | ClockHead.C3804 | ClockHead.C3805 | Collector.C90001 | Collector.C90002 | Collector.C90003 | Collector.C90004 | Collector.C90005 | Collector.C90006 | Control.C1801 | Control.C1802 | Control.C1803 | Control.C1804 | Control.C1806 | Control.C1807 | Control.C1808 | Control.C1809 | Control.C530 | Control.C531 | Control.C532 | Control.C534 | Control.C535 | Control.C536 | Control.C537 | Control.C538 | Control.C539 | Control.C540 | Control.C541 | Control.C542 | Control.C543 | Control.C544 | Control.C631 | Control.C632 | Control.C633 | Control.C634 | Control.C701 | Control.C702 | Control.C703 | Control.C704 | Control.C705 | Control.C707 | Control.C708 | Control.C709 | Control.C710 | Control.C711 | Control.C721 | Control.C722 | Control.C723 | Control.C730 | Control.C731 | Control.C732 | Control.C733 | Control.C760 | Control.C761 | Control.C762 | Control.C770 | Control.C771 | Control.C773 | Control.C774 | Control.C8200R | Control.C8203 | Control.C8210 | Control.C8211 | Control.C8212 | Control.C8213 | Control.C8220 | Control.C8221 | Control.C8222 | Control.C8223 | Control.C8224 | Control.C8225 | Control.C8301 | Control.C8302 | Control.C8303 | Control.C8304 | Control.C8305 | Control.C8306 | Control.C8307 | Control.C8308 | Control.C8309 | Control.C8310 | Control.C8311 | Control.C8312 | Control.C8400 | Control.C8401 | Control.C8402 | Control.C8403 | Control.C8404 | Control.C8407 | Cooling.C90229 | Cooling.C90240 | Cooling.C90241 | Cooling.C90242 | Disconnect.C90178 | Disconnect.C90182 | Disconnect.C90183 | Disconnect.C90184 | Disconnect.C90234 | Front.C401 | Front.C402 | Front.C403 | Front.C404 | Front.C405 | Guardian.C90056 | Guardian.C90057 | Guardian.C90058 | Guardian.C90059 | Guardian.C90060 | Guardian.C90061 | Guardian.C90062 | Guardian.C90063 | Guardian.C90064 | Guardian.C90065 | Guardian.C90066 | Guardian.C90073 | Guardian.C90074 | Guardian.C90075 | Guardian.C90076 | Guardian.C90077 | Guardian.C90078 | Guardian.C90079 | Guardian.C90080 | Guardian.C90081 | Guardian.C90082 | Guardian.C90083 | Guardian.C90084 | Guardian.C90085 | Guardian.C90092 | Guardian.C90093 | HeadBias.C90027 | HeadBias.C90028 | HeadBias.C90029 | HeadZero.C90198 | HeadZero.C90199 | HeadZero.C90200 | HeadZero.C90201 | HeadZero.C90202 | HeadZero.C90203 | HeadZero.C90204 | HeadZero.C90205 | Loops.C90044 | Loops.C90045 | Loops.C90046 | Loops.C90053 | Loops.C90054 | Loops.C90055 | Power.C511 | Power.C512 | Power.C513 | Power.C514 | Power.C515 | Power.C517 | Power.C518 | Power.C519 | Power.C520 | Power.C521 | Power.C522 | Power.C523 | Power.C524 | Power.C525 | Power.C526 | Power.C527 | Power.C601 | Power.C612 | Power.C615 | Power.C621 | Power.C622 | Power.C623 | Power.C7801 | Power.C7803 | Power.C7804 | Power.C7805 | Power.C7806 | Power.C7807 | Power.C7811 | Power.C7813 | Power.C7814 | Power.C7815 | Power.C7816 | Power.C7817 | Power.C7821 | Power.C7822 | Raw.C301 | Raw.C302 | Raw.C303 | Raw.C304 | Raw.C305 | Raw.C306 | Raw.C307 | Raw.C308 | Raw.C90151 | Raw.C90152 | SharedHead.C91002 | SharedHead.C91004 | SharedHead.C91101 | SharedHead.C91102 | SharedHead.C91506 | SharedHead.C91507 | SharedHead.C91508 | SharedHead.C91509 | SharedHead.C91510 | SharedHead.C91511 | SharedHead.C91521 | SharedHead.C91606 | SharedHead.C91607 | SharedHead.C91608 | SharedHead.C91609 | SharedHead.C91610 | SharedHead.C91611 | SharedHead.C91621 | SharedHead.C91702 | SharedHead.C91703 | SharedHead.C91704 | SharedHead.C91705 | SharedHead.C91709 | SharedHead.C91714 | SharedStation.C9690 | SharedStation.C9691 | SourceZero.C90206 | SourceZero.C90207 | SourceZero.C90208 | SourceZero.C90209 | Station.C90153 | Station.C90154 | Station.C90155 | Station.C90156 | Station.C90157 | Station.C90158 | Station.C90159 | Station.C90160 | Station.C90161 | Station.C90162 | Station.C90163 | Station.C90164 | Station.C90165 | Station.C90166 | Station.C90167 | Station.C90168 | Station.C90169 | Station.C90170 | Station.C90171 | Station.C90172 | Station.C90173 | Station.C90174 | Station.C90175 | Supervisor.C1201 | Supervisor.C1203 | Supervisor.C2101 | Supervisor.C2102 | Supervisor.C2103 | Supervisor.C2104 | Supervisor.C2112 | Supervisor.C2120 | Supervisor.C2121 | Supervisor.C2122 | Supervisor.C2151 | Supervisor.C2156ab | Supervisor.C2206 | Supervisor.C2207 | Supervisor.C2208 | Supervisor.C2209 | Supervisor.C2210 | Supervisor.C2211 | Supervisor.C2212 | Supervisor.C2213 | Supervisor.C2214 | Supervisor.C2216 | Supervisor.C2607 | Supervisor.C2608 | Supervisor.C2617 | Supervisor.C2618 | Supervisor.C2630 | Supervisor.C2631 | Supervisor.C3101 | Supervisor.C3102 | Supervisor.C3103 | Supervisor.C3104 | Supervisor.C3105 | Supervisor.C3106 | Supervisor.C3107 | Supervisor.C3108 | Supervisor.C3109 | Supervisor.C3110 | Supervisor.C3112 | Supervisor.C3113 | Supervisor.C3114 | Supervisor.C3115 | Supervisor.C3116 | Supervisor.C3117 | Supervisor.C3118 | Supervisor.C3201 | Supervisor.C3202 | Supervisor.C3203 | Supervisor.C3204 | Supervisor.C3205 | Supervisor.C3206 | Supervisor.C3207 | Supervisor.C3208 | Supervisor.C3209 | Supervisor.C3210 | Supervisor.C3212 | Supervisor.C3213 | Supervisor.C3214 | Supervisor.C3215 | Supervisor.C3216 | Supervisor.C3217 | Supervisor.C3218 | Tee.C90134 | Tee.C90135 | Tee.C90137 | Tee.C90138 | Tee.C90139 | Tee.C90141 | Tee.C90142 | Tee.C90143 | Tee.C90144 | Tee.C90231 | Tee.C90232 | Tee.C90233
+CERAMIC,ea,12.00000,12,10.80,60.00,264.00,10.80,60.00,264.00,CAD.T6
+CHOKE,ea,1.00000,1,1.50,5.00,12.00,1.50,5.00,12.00,SharedHead.L91701
+CLK,ea,8.00000,8,12.00,40.00,128.00,12.00,40.00,128.00,Harness.HeadFace.Clk | Harness.StationA.Clk | Harness.StationB.Clk | Harness.Tail.Clk
+CMP,ea,3.00000,3,1.95,3.72,9.00,1.95,3.72,9.00,SharedStation.U9675
+COIL,ea,1.00000,1,3.00,12.00,38.00,3.00,12.00,38.00,SharedHead.U94008
+COLD_HOST,ea,1.00000,1,9.00,50.00,175.00,9.00,50.00,175.00,Transfer.Mechanics
+CONTACT,ea,10.00000,10,15.00,40.00,150.00,15.00,40.00,150.00,Loops.S90001 | Loops.S90002 | Loops.S90003 | Loops.S90004 | Panel.S90007 | Panel.S90008 | Panel.S90009 | Panel.S90010 | Panel.S90011 | Panel.S90012
+CTL6,ea,3.00000,3,120.00,255.00,705.00,120.00,255.00,705.00,Fab.Control
+Carrier,ea,1.00000,1,9.00,40.00,125.00,9.00,40.00,125.00,Fab.Carrier
+ClockHead,ea,1.00000,3,4.78,21.67,65.00,14.34,65.01,195.00,Fab.ClockHead
+DC1,ea,9.00000,9,135.00,522.00,1665.00,135.00,522.00,1665.00,Collector.K2401 | Collector.K2403 | Collector.K2501 | Disconnect.K501 | Front.K402
+DC2,ea,7.00000,7,245.00,735.00,2590.00,245.00,735.00,2590.00,Collector.K2101 | Front.K8101 | Front.K90008
+DC_DRV,ea,6.00000,6,6.00,18.00,72.00,6.00,18.00,72.00,Disconnect.K90013.driver | Disconnect.K90014.driver
+DOCK_PROOF,ea,3.00000,3,30.00,87.00,270.00,30.00,87.00,270.00,Disconnect.S90015
+DUAL_PASS,ea,6.00000,6,15.60,48.00,144.00,15.60,48.00,144.00,SharedHead.U92005 | SharedHead.U92007 | SharedHead.U93003 | SharedHead.U94001 | SharedHead.U94003 | SharedHead.U94005
+DUMP,ea,1.00000,1,3.00,15.00,60.00,3.00,15.00,60.00,Bank.K2102
+EARTH,ea,1.00000,1,4.00,12.00,35.00,4.00,12.00,35.00,Inverter.U90072
+ELECT,ea,5.00000,5,5.00,20.00,80.00,5.00,20.00,80.00,Fold.insulators
+ESTOP,ea,1.00000,1,35.00,77.49,155.00,35.00,77.49,155.00,Panel.S2601
+EXT,ea,29.00000,29,72.50,290.00,1160.00,72.50,290.00,1160.00,Bank.U90013 | Brake.U90014 | Cooling.U90147 | Disconnect.U90139 | Disconnect.U90142 | Front.U404 | Front.U409 | Front.U90095 | Front.U90098 | Guardian.U90065 | Guardian.U90066 | Panel.U90027 | Panel.U90028 | SharedHead.U95001 | SharedHead.U95002
+EXTR,ea,3.00000,3,42.00,135.00,435.00,42.00,135.00,435.00,CAD.S05
+FANOUT,ea,3.00000,3,9.00,39.00,135.00,9.00,39.00,135.00,Harness.Fanout
+FAST,ea,48.00000,48,4.32,20.16,96.00,4.32,20.16,96.00,CAD.A03 | CAD.A13 | CAD.F06 | CAD.F08 | CAD.M01V
+FBANK,ea,6.00000,6,18.00,48.00,180.00,18.00,48.00,180.00,Bank.F2111 | Bank.F2112 | Bank.F2113 | Bank.F2114 | Bank.F2115 | Bank.F2116
+FIN,ea,20.00000,20,2.40,15.00,60.00,2.40,15.00,60.00,CAD.H08 | CAD.H09
+FLOW,ea,3.00000,3,15.00,54.00,150.00,15.00,54.00,150.00,Cooling.U90146
+FMAIN,ea,5.00000,5,25.00,120.00,350.00,25.00,120.00,350.00,Brake.F5010 | Brake.F5011 | Collector.F2101 | Collector.F2401 | Collector.F2501
+FOOT,ea,48.00000,48,24.00,144.00,528.00,24.00,144.00,528.00,C502.Lugs | C502.Pins | Harness.ForceFeet | Harness.Towers
+FRAME,ea,6.00000,6,12.00,66.00,228.00,12.00,66.00,228.00,CAD.SH-LF-02
+FSIG,ea,30.00000,30,15.00,78.30,240.00,15.00,78.30,240.00,Collector.F5201 | Collector.F5202 | Collector.F90001 | Collector.F90002 | Collector.F90003 | Collector.F90004 | Collector.F90005 | Collector.F90006 | Cooling.F1401 | HeadBias.F90007 | SharedStation.F9601 | SharedStation.F9602 | SharedStation.F9603 | Tee.F90009 | Tee.F90010 | Tee.F90011
+GLOVE,ea,3.00000,3,6.00,21.00,84.00,6.00,21.00,84.00,Harness.BatteryPort
+HEAD6,ea,1.00000,1,60.00,120.00,280.00,60.00,120.00,280.00,Fab.Supervisor
+HEAD_HOST,ea,1.00000,1,24.00,120.00,425.00,24.00,120.00,425.00,Host.Head
+HEAD_LOOM,ea,1.00000,1,15.00,60.00,215.00,15.00,60.00,215.00,Harness.Head
+HV,ea,82.00000,82,16.40,65.60,205.00,16.40,65.60,205.00,C502.R47K | HeadZero.R90211 | HeadZero.R90215 | HeadZero.R90219 | HeadZero.R90223 | HeadZero.R90227 | HeadZero.R90231 | HeadZero.R90235 | HeadZero.R90239 | HeadZero.R90246 | HeadZero.R90250 | HeadZero.R90254 | HeadZero.R90258 | HeadZero.R90262 | HeadZero.R90266 | HeadZero.R90270 | HeadZero.R90274 | Raw.R309 | Raw.R310 | Raw.R312 | Raw.R313 | Raw.R315 | Raw.R316 | Raw.R318 | Raw.R319 | Raw.R321 | Raw.R322 | SourceZero.R90281 | SourceZero.R90285 | SourceZero.R90289 | SourceZero.R90293 | SourceZero.R90300 | SourceZero.R90304 | SourceZero.R90308 | SourceZero.R90312
+IA,ea,3.00000,3,8.40,10.50,19.50,8.40,10.50,19.50,Control.U505
+INSERT,ea,42.00000,42,50.40,294.00,1176.00,50.40,294.00,1176.00,C502.Guard | CAD.A06 | CAD.A07 | CAD.A10 | CAD.A12 | CAD.Bay.H01 | CAD.D15 | CAD.D16 | CAD.G03 | CAD.H11 | CAD.H12 | CAD.H16 | CAD.H18 | CAD.S07 | CAD.S13 | CAD.S18 | CAD.T02 | CAD.T08 | CAD.T09 | Head.Blank
+ISENSE,ea,9.00000,9,45.00,108.00,288.00,45.00,108.00,288.00,Raw.U90101 | Station.U90112 | Station.U90118
+JACKET,ea,6.00000,6,9.60,42.00,180.00,9.60,42.00,180.00,Clip.Bundle
+JAW_ADC,ea,3.00000,3,75.00,162.00,375.00,75.00,162.00,375.00,SharedStation.X9621
+JFS,ea,3.00000,3,39.00,198.96,420.00,39.00,198.96,420.00,Clip.FSRC
+JGUARD,ea,6.00000,6,24.00,120.00,420.00,24.00,120.00,420.00,Clip.Guard
+KELVIN,ea,24.00000,24,10.80,36.00,144.00,10.80,36.00,144.00,Raw.R301 | Raw.R302 | Raw.R303 | Raw.R304 | Raw.R305 | Raw.R306 | Raw.R307 | Raw.R308
+LABEL,ea,15.00000,15,3.30,15.00,60.00,3.30,15.00,60.00,CAD.Bay.H06 | CAD.Bay.H07 | CAD.C11 | CAD.G04 | CAD.L05 | CAD.L06 | CAD.T04
+LATCH,ea,24.00000,24,18.00,84.00,384.00,18.00,84.00,384.00,CAD.C09 | CAD.C10 | CAD.D18 | CAD.D19 | CAD.D20
+LAUNCH,ea,4.00000,4,6.40,20.00,72.00,6.40,20.00,72.00,SharedHead.U91000 | SharedHead.U91590 | SharedHead.U91690 | SharedHead.U91790
+LEAD,ea,54.00000,54,6.48,35.10,162.00,6.48,35.10,162.00,B10.Rsense | C502.Leads | Harness.Boards
+LED,ea,3.00000,3,0.45,1.50,6.00,0.45,1.50,6.00,Panel.D90005 | Panel.D90006 | Panel.D90007
+LED_DRIVE,ea,9.00000,9,1.80,5.85,20.25,1.80,5.85,20.25,Bank.K2111.LED | Bank.K2112.LED | Bank.K2113.LED | Bank.K2114.LED | Bank.K2115.LED | Bank.K2116.LED | Tee.K90007.LED
+LOCAL,ea,3.00000,3,24.00,84.00,300.00,24.00,84.00,300.00,Harness.Local
+LOCK,ea,10.00000,10,30.00,120.00,450.00,30.00,120.00,450.00,CAD.D21
+LOGIC,ea,57.00000,57,34.20,171.00,741.00,34.20,171.00,741.00,Control.U8200V | Disconnect.U90133 | Disconnect.U90143 | Disconnect.U90144 | Front.U407 | Front.U90096 | Front.U90097 | Guardian.U90029 | Guardian.U90036 | Guardian.U90046 | Guardian.U90047 | Guardian.U90054 | Guardian.U90064 | HeadZero.U90154 | HeadZero.U90161 | JawN.U90100 | JawP.U90099 | Raw.U308 | Raw.U309 | SharedStation.X9650.Permit | SharedStation.X9652.Permit | Station.U90108 | Station.U90117 | Station.U90123 | Supervisor.U2157
+LOGIC_IC,ea,26.00000,26,3.12,10.92,39.00,3.12,10.92,39.00,Control.U538 | Guardian.U90033 | Guardian.U90037 | Guardian.U90038 | Guardian.U90039 | Guardian.U90051 | Guardian.U90055 | Guardian.U90056 | Guardian.U90057 | Station.U90105 | Station.U90116 | Station.U90122 | Tee.U90090 | Tee.U90093
+MATCH,ea,48.00000,48,12.00,60.00,240.00,12.00,60.00,240.00,Control.R530 | Control.R531 | Control.R533 | Control.R534 | Control.R536 | Control.R537 | Control.R538 | Control.R544 | Control.R545 | Control.R547 | Power.R7801 | Power.R7802 | Power.R7803 | Power.R7811 | Power.R7812 | Power.R7813
+NTC,ea,33.00000,33,23.10,54.45,198.00,23.10,54.45,198.00,Cooling.RT1401 | Cooling.RT1402 | Cooling.RT1403 | Cooling.RT1404 | Cooling.RT1405 | Harness.Crimps
+OLED,ea,1.00000,1,5.00,20.00,55.00,5.00,20.00,55.00,Panel.DS90001
+OPTO,ea,5.00000,5,1.00,3.25,7.50,1.00,3.25,7.50,Guardian.U90045 | Guardian.U90063 | HeadBias.U90009 | Loops.U90020 | Loops.U90026
+P2_PROOF,ea,3.00000,3,12.00,48.00,129.00,12.00,48.00,129.00,SharedStation.X9661
+PAD,ea,45.00000,45,13.50,72.00,315.00,13.50,72.00,315.00,CAD.P3 | CAD.P4 | CAD.T10 | CAD.T2 | CAD.T3 | CAD.T4 | CAD.T8 | CAD.T9
+PANEL,ea,8.00000,8,28.00,208.00,880.00,28.00,208.00,880.00,CAD.A04 | CAD.A08 | CAD.A09 | CAD.C01 | CAD.H02 | CAD.H05 | CAD.P03 | CAD.T01
+PASS,ea,26.00000,26,33.80,104.00,312.00,33.80,104.00,312.00,SharedHead.U92001 | SharedHead.U92003 | SharedHead.U92009 | SharedHead.U93001 | SharedHead.U93005 | SharedHead.U93007 | SharedHead.U93009 | SharedHead.U94007 | SharedStation.X9601 | SharedStation.X9602 | SharedStation.X9603 | SharedStation.X9604 | SharedStation.X9605 | SharedStation.X9606
+PILOT,ea,32.00000,32,14.40,64.00,224.00,14.40,64.00,224.00,CAD.D11 | CAD.D12 | CAD.D13 | CAD.D14 | CAD.R01 | CAD.R02
+PLUG,ea,4.00000,4,4.00,16.00,64.00,4.00,16.00,64.00,Harness.ACsignals
+POST,ea,3.00000,3,15.00,54.00,180.00,15.00,54.00,180.00,Clip.Posts
+POWER_R,ea,21.00000,21,9.45,33.60,105.00,9.45,33.60,105.00,Bank.R2131 | Bank.R2132 | Bank.R2133 | Bank.R2134 | Bank.R2135 | Bank.R2136 | SharedStation.R9683 | SharedStation.R97040 | SharedStation.R97041 | SharedStation.R97042 | Tee.R90169
+PRE,ea,4.00000,4,32.00,156.08,400.00,32.00,156.08,400.00,Collector.K2402 | Front.K401
+PRECR,ea,235.00000,235,18.80,51.70,211.50,18.80,51.70,211.50,Brake.R5014 | Brake.R5018 | ClockHead.R3801 | Control.R541 | Control.R609 | Control.R721 | Control.R722 | Control.R723 | Control.R724 | Control.R760 | Control.R761 | Control.R762 | Control.R763 | Control.R764 | Control.R765 | Control.R766 | Control.R767 | Control.R771 | Control.R774 | Control.R8210 | Control.R8211 | Control.R8212 | Control.R8213 | Control.R8221 | Control.R8222 | Control.R8401 | Control.R8402 | Control.R8403 | Control.R8404 | Control.R8406 | Control.R8407 | Control.R8409 | Control.R8420 | Cooling.R90331 | Cooling.R90333 | Front.R402 | Front.R403 | Front.R406 | Front.R407 | Front.R409 | Front.R410 | Front.R412 | Front.R413 | HKey.OV | HKey.UV | HeadZero.R90206 | HeadZero.R90241 | Loops.R90042 | Loops.R90043 | Loops.R90044 | Loops.R90049 | Loops.R90051 | Loops.R90053 | Loops.R90055 | Loops.R90065 | Loops.R90070 | Loops.R90072 | Loops.R90074 | Loops.R90076 | Power.R516 | Power.R518 | Power.R519 | Power.R520 | Power.R527 | Power.R571 | Power.R572 | Power.R610 | Power.R611 | Power.R627 | Power.R671 | Power.R672 | SharedHead.R91003 | SharedHead.R91102 | SharedHead.R91103 | SharedHead.R91104 | SharedHead.R91105 | SharedHead.R91107 | SharedHead.R91108 | SharedStation.R9686 | SharedStation.R9688 | SharedStation.R97000 | SharedStation.R97001 | SharedStation.R97004 | SharedStation.R97010 | SharedStation.R97011 | SharedStation.R97020 | SharedStation.R97025 | SharedStation.R97711 | SourceZero.R90276 | SourceZero.R90295 | Supervisor.R2150 | Supervisor.R2151 | Supervisor.R2152 | Supervisor.R2162 | Supervisor.R2163 | Tail.R1301 | Tail.R1803 | Tee.R90150 | Tee.R90152
+PROOF,ea,3.00000,3,7.50,27.00,105.00,7.50,27.00,105.00,Cooling.K90015
+PROOF_PORT,ea,4.00000,4,40.00,180.00,640.00,40.00,180.00,640.00,Harness.HeadProof | Harness.Proof
+PULSE,ea,11.00000,11,22.00,77.00,231.00,22.00,77.00,231.00,Bank.R2103 | Brake.R5020 | Brake.R5021 | Brake.R5022 | Brake.R5023 | Collector.R2401 | Front.R414 | SharedHead.R91106
+Power,ea,3.00000,3,165.00,540.00,1275.00,165.00,540.00,1275.00,Fab.Power
+REED,ea,9.00000,9,22.50,54.00,180.00,22.50,54.00,180.00,Inverter.K90001 | Loops.K5100 | Loops.K5120 | Raw.K301 | Raw.K302
+RES,ea,257.00000,257,3.08,14.14,51.40,3.08,14.14,51.40,ClockHead.R3803 | Control.R1801 | Control.R1804 | Control.R1805 | Control.R1806 | Control.R532 | Control.R548 | Control.R549 | Control.R550 | Control.R561 | Control.R631 | Control.R633 | Control.R634 | Control.R701 | Control.R702 | Control.R703 | Control.R704 | Control.R706 | Control.R708 | Control.R709 | Control.R725 | Control.R768 | Control.R769 | Control.R770 | Control.R772 | Control.R775 | Control.R780 | Control.R781 | Control.R782 | Control.R783 | Control.R8206 | Control.R8220 | Control.R8224 | Control.R8300 | Control.R8301 | Control.R8302 | Control.R8303 | Control.R8304 | Control.R8305 | Control.R8306 | Control.R8307 | Control.R8308 | Control.R8309 | Control.R8310 | Control.R8311 | Cooling.R90335 | Cooling.R90336 | HKey.I | Power.R1802 | Power.R510 | Power.R511 | Power.R512 | Power.R513 | Power.R514 | Power.R515 | Power.R517 | Power.R521 | Power.R522 | Power.R524 | Power.R525 | Power.R526 | Power.R528 | Power.R529 | Power.R570 | Power.R573 | Power.R574 | Power.R607 | Power.R612 | Power.R613 | Power.R614 | Power.R615 | Power.R621 | Power.R628 | Power.R7804 | Power.R7814 | Power.R7821 | Power.R7822 | Power.R7823 | Power.R7824 | SharedHead.R91109 | SharedHead.R91110 | SharedHead.R91111 | SharedHead.R91209 | SharedHead.R91210 | SharedHead.R91211 | SharedStation.X9650.Rgate | SharedStation.X9652.Rgate | Supervisor.R1201 | Supervisor.R2215 | Tail.R1302 | Tail.R1303
+R_BRK,ea,3.00000,3,9.00,15.12,30.00,9.00,15.12,30.00,Brake.R5010 | Brake.R5011 | Brake.R5012
+S3_AUX,ea,3.00000,3,8.61,26.13,54.00,8.61,26.13,54.00,SharedStation.F9673
+S3_BODY,ea,1.00000,1,4.00,16.00,55.00,4.00,16.00,55.00,SharedHead.K9671
+S3_DOG,ea,1.00000,1,3.00,12.00,45.00,3.00,12.00,45.00,J91005.Body
+S3_ISO,ea,7.00000,7,5.25,14.00,35.00,5.25,14.00,35.00,Carrier.FU86.support | F9671_F9673.Body
+S3_KEEP,ea,1.00000,1,2.50,10.00,40.00,2.50,10.00,40.00,SharedHead.SlideInhibit
+S3_KEY,ea,3.00000,3,3.60,21.00,84.00,3.60,21.00,84.00,J9680.Body
+S3_NOSE,ea,3.00000,3,3.60,18.00,66.00,3.60,18.00,66.00,J9671.Body
+S3_REWORK,ea,3.00000,3,3.00,12.00,42.00,3.00,12.00,42.00,SharedStation.S9674_5.cams
+S3_SWITCH,ea,15.00000,15,24.00,37.50,75.00,24.00,37.50,75.00,SharedStation.S9671 | SharedStation.S9672 | SharedStation.S9673 | SharedStation.S9674 | SharedStation.S9675
+S3_TIMING,ea,6.00000,6,24.00,42.72,84.00,24.00,42.72,84.00,SharedStation.U97201 | SharedStation.U97205
+S3_VALID,ea,4.00000,4,2.40,12.00,52.00,2.40,12.00,52.00,SharedHead.U97322.valid | SharedStation.U97320.valid
+SEAL,ea,13.00000,13,10.40,39.00,182.00,10.40,39.00,182.00,CAD.D17 | CAD.H20 | CAD.S20
+SENSE,ea,6.00000,6,48.00,132.00,420.00,48.00,132.00,420.00,JawN.K90010 | JawP.K90009
+SHAPE,ea,1.00000,1,1.00,3.00,8.00,1.00,3.00,8.00,ClockHead.U3805
+SHOE,ea,6.00000,6,18.00,138.00,600.00,18.00,138.00,600.00,CAD.T1 | CAD.T7
+SHUNT,ea,6.00000,6,15.00,39.00,150.00,15.00,39.00,150.00,Collector.R2101 | Collector.R2102 | Front.R401 | SharedHead.R91101
+SIGNAL,ea,3.00000,3,15.00,69.00,210.00,15.00,69.00,210.00,Harness.Signal
+SPACER,ea,363.00000,363,50.82,344.85,1815.00,50.82,344.85,1815.00,CAD.A01 | CAD.A02 | CAD.A05 | CAD.A11 | CAD.A14 | CAD.Bay.H02 | CAD.Bay.H03 | CAD.Bay.H04 | CAD.Bay.H05 | CAD.C04 | CAD.C05 | CAD.C06 | CAD.C07 | CAD.C12 | CAD.C13 | CAD.C14 | CAD.D10 | CAD.G01 | CAD.G02 | CAD.G05 | CAD.G06 | CAD.G07 | CAD.G08 | CAD.H07 | CAD.H10 | CAD.H13 | CAD.H14 | CAD.H15 | CAD.H17 | CAD.H21 | CAD.H22 | CAD.L04 | CAD.L09 | CAD.P01 | CAD.P02 | CAD.P06 | CAD.P07 | CAD.P08 | CAD.P09 | CAD.P10 | CAD.P12 | CAD.P13 | CAD.P14 | CAD.P15 | CAD.P16 | CAD.P17 | CAD.P5 | CAD.P6 | CAD.P7 | CAD.P8 | CAD.S06 | CAD.S08 | CAD.S09 | CAD.S11 | CAD.S12 | CAD.S13G | CAD.S14 | CAD.S15 | CAD.S21 | CAD.S22 | CAD.S28 | CAD.S29 | CAD.S30 | CAD.T03 | CAD.T05 | CAD.T06 | CAD.T07 | Harness.Relief
+SQ,ea,6.00000,6,12.00,23.34,48.00,12.00,23.34,48.00,Control.Q561 | Control.Q562
+STATION_HOST,ea,3.00000,3,36.00,195.00,780.00,36.00,195.00,780.00,Host.Station
+STRAP,ea,36.00000,36,32.40,180.00,684.00,32.40,180.00,684.00,C502.C110 | CAD.J589 | CAD.M03 | CAD.M04 | CAD.M06 | Harness.Input | Harness.Return
+STRIP,ea,13.00000,13,9.75,52.00,195.00,9.75,52.00,195.00,CAD.C03 | CAD.C08 | CAD.L01 | CAD.L02 | CAD.L07 | CAD.L08 | CAD.P05 | CAD.P11
+SUP,ea,1.00000,1,0.80,1.70,5.00,0.80,1.70,5.00,Supervisor.U2206
+SWITCH,ea,4.00000,4,4.00,20.00,72.00,4.00,20.00,72.00,Guardian.S90013 | Guardian.S90014 | Panel.S2602 | Panel.S2603
+TRANSFER,ea,4.00000,4,28.00,100.00,360.00,28.00,100.00,360.00,SharedHead.U91011 | SharedHead.X91012 | SharedHead.X91013 | SharedHead.X91100
+TRAY,ea,1.00000,1,8.00,35.00,150.00,8.00,35.00,150.00,CAD.P04
+TRUNK,ea,18.00000,18,9.00,34.20,90.00,9.00,34.20,90.00,Harness.Trunk
+TVS,ea,32.00000,32,8.96,40.00,128.00,8.96,40.00,128.00,Collector.D90001 | Collector.D90002 | Control.D501 | Cooling.D90012 | Disconnect.D90008 | Disconnect.D90009 | Front.U402 | Front.U408 | Power.D502 | Power.D602 | SharedStation.X9650.Dgs | SharedStation.X9652.Dgs
+Tail,ea,1.00000,3,1.74,6.67,20.00,5.22,20.01,60.00,Fab.Tail
+WD,ea,36.00000,36,1.44,8.28,36.00,1.44,8.28,36.00,HKey.Cold | HKey.Pilot | SharedStation.J9680.tails
+WELL,ea,7.00000,7,4.90,24.50,105.00,4.90,24.50,105.00,Harness.HeadFace.Seal | Harness.StationA.Seal | Harness.StationB.Seal
+WIRE10,ft,12.79528,15,23.03,62.06,115.16,27.00,72.75,135.00,Clip.Force
+WIRE16,ft,2.20327,3,1.21,3.17,6.61,1.65,4.32,9.00,Harness.Fuse
+WIRE24,ft,98.09711,108,17.66,54.93,147.15,19.44,60.48,162.00,Clip.Sense | Harness.ACsignals.cuts
+XO,ea,2.00000,2,1.90,4.00,10.00,1.90,4.00,10.00,ClockHead.X3801 | Supervisor.X2201
+ZERO,ea,14.00000,14,70.00,252.00,910.00,70.00,252.00,910.00,Disconnect.U90140 | Disconnect.U90141 | HeadZero.U90153 | HeadZero.U90160 | SourceZero.U90165 | SourceZero.U90169

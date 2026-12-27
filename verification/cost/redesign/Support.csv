@@ -1,0 +1,27 @@
+section,id,qty,unit,low,plan,high,scope
+Consumables,Paste,1,batch,28,95,220,Flux paste wire solder and cleaning. Remove where included in conversion
+Consumables,Dress,1,batch,20,65,135,Identification sleeves and bundling. Installed seals boots and durable labels charged separately
+Consumables,Offcut,1,batch,35,165,410,Unused ends of adhesive thermal pad and small stock packs only. H039 H040 H048 scale. Deduct supplier-included excess
+Setup,CAM,6,design,30,125,360,Board preparation and panel coupons per design. Avoid duplication with fabrication offers
+Setup,Stencil,5,design,45,275,715,Per SMT design programs stencils and feeders. Excludes hand-only Carrier. PA1 as headline
+Conversion,SMT,SMT,placement,0.10,0.35,1.25,Inspection and placement on defined PCBs only
+Conversion,Hand,HAND,placement,4,12,38,Five hand placements per Power plus the Carrier converter
+Conversion,Station,3,assembly,175,720,2550,Incremental interface integration per station incl starter. Trial 5h at 35 to 17h at 150. Plan 8h at 90
+Conversion,Head,1,assembly,220,900,3450,Supplemental head and AC host assembly incl safety islands controls and contacts. Plan 10h at 90
+Conversion,Wire,1,kit,420,2700,9000,Trial cut strip crimp and internal harness conversion 12h at 35 to 60h at 150. Plan 30h at 90
+Conversion,Join,1,kit,700,3600,12000,Mechanical integration only. 20h at 35 to 80h at 150. Plan 40h at 90
+Conversion,Inspect,1,kit,140,900,3300,Receiving inspection cold continuity witness and records. Plan 10h at 90. Excludes qualification
+Delivery,Freight,1,kit,70,270,950,Scenario only. Split shipments fabrication packaging and ground freight. No ship-to or origin known
+Tools,Hands,1,set,400,950,2400,Shared ESD torque extraction and insulated drivers
+Tools,Inspection,1,set,450,1100,3000,Shared microscope dimensional and thickness gauges
+Tools,Crimp,1,set,500,1800,6500,Wire-end dies and press. H047 for one comparison tool. Outsource instead where included
+Tools,SWD,1,set,179.97,179.97,250,STLINK-V3SET and B-STLINK-ISOL comparison at Newark 84AC2883 and 23AJ5485. Confirm compatibility
+Fixture,Guard,1,set,400,1200,5000,Guarded isolated test interface. No J2501 service starter
+Fixture,Form,1,set,350,900,2900,Component forming and pitch gauge
+Fixture,Cold,1,set,300,850,2700,Inert post chain and lock gauges
+Fixture,Prog,3,adapter,100,250,800,Keyed independent programming adapters. Separate from pod
+Lab,Jaw,2,channel,350,850,2400,Independent floating voltage and resistance standards per jaw
+Lab,Shunt,1,set,600,1800,5500,Four-wire transfer standards
+Lab,Voltage,1,set,400,1200,3600,Independent calibrated DMM and isolated reference
+Lab,Timing,1,set,500,1800,5500,Traceable timing standards and isolated capture. Scope channels additional
+Lab,Thermal,1,set,600,1800,5400,Traceable bath and probes. Chamber additional

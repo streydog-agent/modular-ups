@@ -1,0 +1,131 @@
+rate,low,plan,high,moq,multiple,basis
+RES,0.012,0.055,0.20,,,Unselected commodity SMD. See RC0603 family
+CAP,0.03,0.16,0.65,,,Bypass and small dielectric average. GRM188 family cut strips and assorted values
+BULK,0.35,1.20,4.50,,,MLCC bulk blend. GRM32 and 72R4216 scale. Effective capacitance and actual piece count open
+PRECR,0.08,0.22,0.90,,,RT0603 0.1 percent and larger lead parts
+MATCH,0.25,1.25,5,,,Allowance per matched site not per pair. B013 and 65AK0620 brackets
+KELVIN,0.45,1.50,6,,,Raw precision divider site or share of array. B013 and 65AK0621
+HV,0.20,0.80,2.5,,,High voltage lead resistors and distributed ratio network. Each listed element
+KJ,0.08,0.22,1,,,H030 H031 plus flame and pulse review
+RT,0.50,2.39,4,,,H032 ten-piece benchmark for thermistor lead
+TVS,0.28,1.25,4,,,Protection clamp body. Select on transient and leakage
+PULSE,2,7,21,,,Precharge or surge resistor. PWR263S base plus thermal mounting
+POWER_R,0.45,1.60,5,,,Local or can discharge resistor and thermal clearance material
+SHUNT,2.50,6.50,25,,,Four-terminal at rated hot accuracy. CSS4J and WSK families
+LED,0.15,0.50,2,,,Indicator only
+XO,0.95,2,5,,,ASE clock family. Frequency and startup unproved
+OLED,5,20,55,,,Display module excluding controls
+SWITCH,1,5,18,,,Independent manual contact. Dry switch 36K7261 scale plus actuator
+CONTACT,1.5,4,15,,,Positive closure dry contact. Guard and slit review
+DOCK_PROOF,10,29,90,,,At least six independent physical switch actions per station. 36K7261 plus actuator and separate wiring
+NTC,0.7,1.65,6,,,Insulated thermal pickup and bond. Clip NTC price scale only
+FLOW,5,18,50,,,Duct airflow transducer per station separate from fan tach
+AMP,0.6,2.75,8,,,Raw front-end analog stage. TLV3202 and TLV9001 scale plus local support
+LOGIC,0.6,3,13,,,Per listed logic function. A few gates reference and comparator to small multichip veto
+EXT,2.5,10,40,,,Sequencer drive cut or supervisory circuitry. Several gates plus drivers
+ZERO,5,18,65,,,Independently powered isolated dead-state scan and challenge per functional block. AMC3330DWER scale only
+ISENSE,5,12,32,,,Isolated differential receiver or current measurement and watchdog. ISO1450DW AMC1301DWVR
+JAW_ADC,25,54,125,,,Two isolated analog chains with temperature and validity. ADS1220IPWR ISO7710DR barriers and front end. Separate timer and contacts
+DC1,15,58,185,,,One NO force path and auxiliary proof. 44AM7578 precharge scale plus feedback or larger 08AK9511 duty
+DC2,35,105,370,,,Two DC force poles and separate mirror proof. Two 44AM7578 plus proof or two 96K9637 scale. No validated part
+PRE,8,39.02,100,,,NO precharge with opening proof. 44AM7578 single pole scale only
+DUMP,3,15,60,,,Fail-closed bleed with proof. 35K4530 to guided 51AC7236 scales only
+SENSE,8,22,70,,,Five low thermal EMF poles and proof set. Three signal relays 67K1295 or 29AH3226 plus indication
+REED,2.5,6,20,,,One dry signal remote or challenge function
+PROOF,2.5,9,35,,,Isolated energize-to-prove lane or bias cut. 67K1295 plus drive and proof
+FMAIN,5,24,70,,,Branch or collector DC fuse and mount. 39X0288 and Class CC references bracket size only
+FBANK,3,8,30,,,Individual bank fuse mount. 39X0288 scale plus insulation
+FSIG,0.5,2.61,8,,,Low energy lead or local electronics fusing. 12J2836 scale
+AC_ID,9,29,80,,,Independent pair isolators and challenge logic. ISO7710DR x10 scale. Includes code transport
+AC_LIMIT,12,48,125,,,AC measurement ADC processing reference watchdog independent crest and reset logic. ADS131M02IPWR plus independent paths
+AC_CUT,8,24,90,,,Line and load trip electronics additional to G7SA and physical branch protection
+AC_BARRIER,10,35,100,,,Independent isolated line current and voltage front ends plus crest. AMC3330DWER and AMC1311BDWVR scale. No ADC double charge
+EARTH,4,12,35,,,Unswitched site-dependent PE and frame conductor bond and stud
+AC_OUT,6,16,45,,,Guarded downstream outlet. Protective device separately
+AC_SAFE,21,57,185,,,Shock device and independent thermal overcurrent protection. 57AC8951 cost scale. PE and neutral study open
+AC_SEL,3,15,50,,,Hard power setting with actual code feedback. No credit for absent K90006
+COIL,3,12,38,,,Two isolated vetoes and suppression beyond retained contactors
+LAUNCH,1.6,5,18,,,Protected branch launch and proof at the head. TPS259470LRPWR scale plus rated switch
+TRANSFER,7,25,90,,,Independent launch limiter selector or proof assembly. Shunts and listed power devices separate
+STORE,4,16,70,,,Independent hold-up assembly per reserve. LLS1K682MELB price scale only
+PASS,1.3,4,12,,,Single branch switch overvoltage proof and clamp. TPS259470LRPWR scale. Excludes listed fuses
+DUAL_PASS,2.6,8,24,,,Two protected nonconverting channels
+PUMP,4,13,33,,,Floating branch drive with veto. LTC7001IMSE and ISO7710DR price scales
+P2_PROOF,4,16,43,,,Independent continuity challenge across bonded return including reverse and zero cases
+START_FUSE,4,12,65,,,Starter DC fuse and protected mount separate from source cartridge
+START_SW,27,90,320,,,Mechanical two-pole starter with mirrors. 44AM7578 pole scale plus release proof
+START_SOCKET,5,18,55,,,Insulated two-pole dock with separate head-only key. H004 H005 pole scale
+HEAD_KEY,8,24,75,,,Head actuating dog paired contacts and gasket
+PROFILE,2,10,38,,,Mechanical entitlement selection and rejection key
+COLD,7,25,80,,,Per self-powered protection or isolated proof block. Measure before enabling. Isolated acquisition and local veto
+BOND,1,6,22,,,Rated single permanent bond joint and insulated end
+FAST,0.09,0.42,2,,,Screw nut stud or captive fastener. H013 reference
+PILOT,0.45,2,7,,,Pilot bushing or retainer
+LABEL,0.22,1,4,,,Durable printed or marked legend
+LOCK,3,12,45,,,Captive draw lock cartridge. Latch metal separate
+LATCH,0.75,3.5,16,,,Single keeper hook or case latch
+SPACER,0.14,0.95,5,,,Individual insulating stop rib boss seat post or stay. H043 sheet nesting plus forming
+INSERT,1.2,7,28,,,Insulated carrier cover cassette or grille from sheet or cast stock excluding connector contacts
+SEAL,0.8,3,14,,,Formed dielectric seal
+BEAD,0.12,0.80,3,,,Cut dielectric or portion of tube. H040 H048 cost only
+STRIP,0.75,4,15,,,Cut liner stiffener strap or rim
+PANEL,3.5,26,110,,,Wall skin base rail or shutter. H041 blank scale to one-off processed part. Preserve actual alloy
+TUB,18,80,350,,,Case base shell with formed edges. Lid and tray separate
+TRAY,8,35,150,,,Protective formed tray or rim
+BOOT,0.35,2,8,,,Insulated joint sleeve potting or cable stay. No wire
+STRAP,0.9,5,19,,,Formed Cu link with dielectric and ends. H042 stock plus processing
+FRAME,2,11,38,,,Cu shunt frame with insulating support. No sense element
+ROOF,5,36,130,,,Roof with machined fan pocket. Fins separate
+FIN,0.12,0.75,3,,,Individual fin cut from blank. H041 area scale plus processing
+ROOT,0.05,0.29,1,,,Fin adhesive portion. H048 scale only. Thermal conductivity not established
+ARCH,1.2,9,40,,,Formed or machined winding support
+SHOE,3,23,100,,,Stepped copper part including integral flange or feet. H042 stock scale
+PAD,0.30,1.60,7,,,Individual dielectric or thermal cut piece. H039 area plus trim
+CERAMIC,0.9,5,22,,,Diced AlN insulator and reject allowance per piece. RFQ for custom thickness
+JGUARD,4,20,70,,,Insulated guarded hinge keeper brake and lock proof per clip
+JFS,13,66.32,140,,,Source cartridge and enclosed guard. 02B8081 plus 92B1170 Class CC scale only. Does not fit
+POST,5,18,60,,,Guarded M8 landing pair with insulated hardware. Omit only when supplied and qualified with pack
+WIRE10,1.8,4.85,9,,,USD per ft. W10 single wire comparator only. Verify flex cross-section and taper
+WIRE24,0.18,0.56,1.50,,,USD per ft. W24 comparator only. Cables have individual isolated signals
+WIRE16,0.55,1.44,3,,,USD per ft. W16 comparator only. Verify OD bend rating and fusing
+JACKET,1.6,7,30,,,Hybrid force plus sense jacket and strain transition per clip
+BATPORT,9,32,120,,,Keyed port mating set. H016 power H021 H022 contact price scales plus locking guards
+FANOUT,3,13,45,,,Station-side insulated fanout tails to two isolated sense groups and force monitors
+BRANCH,4,14,45,,,J104 complete two-pole mating set. H016 halves as scale only
+FACE,15,43,155,,,New six-way connector half incl ten signal contacts and clock insert. H001 to H006 scales only. No legacy part reuse
+TAIL_LOOM,2.5,12,35,,,Signal contacts and separate clock transition. No power contacts
+TEE,1.5,6,22,,,Through conductor and insulated tee between face contacts
+SIGNAL,5,23,70,,,Per-station through signal and separate clock loom. Preserve independent split loops
+LEAD,0.12,0.65,3,,,Short crimped or soldered conductor with ends. H027 H028
+FOOT,0.5,3,11,,,Individual copper foot or tower with insulator
+LOCAL,8,28,100,,,Station remainder at 20 to 40 short lead equivalents plus dielectric reliefs
+PROOF_PORT,10,45,160,,,Per housing guarded multi-node access challenge and dual release additions including suppression and fused leads
+HEAD_LOOM,15,60,215,,,Head wiring allowance about six bus straps plus 40 control leads
+STATION_HOST,12,65,260,,,Incremental interconnect and insulated integration at Power Control and local leadframes. Parts and conversion separate
+HEAD_HOST,24,120,425,,,Head protection and rail host copper dielectric and supports. Bare six project PCBs separate
+AC_HOST,9,54,220,,,Protected AC host and reinforced supports. No power electronics or shell
+CAN,6,28,95,,,Notched can carrier with six individual restraints
+COLD_HOST,9,50,175,,,Selector frame cold rail and Cincon thermal hardware plus lead restraint. H039 H042 scales
+AC_WIRE,14,42,145,,,52 ends and 10.4 m trial leads plus housings. H023 to H028 and W24 scales. No sharing between pairs
+AC_DC,10,41,115,,,Guarded J401 pair and insulated tails. Two H029 scales only
+AC_LOCAL,8,27,98,,,Local mains and control leads with protection and ends beyond external couplers
+LOGIC_IC,0.12,0.42,1.5,,,Single logic package silicon. B006 to B010
+SHAPE,1,3,8,,,Unconfirmed counter or oscillator grade. SF-family logic scale only
+IA,2.8,3.50,6.50,,,Instrumentation amplifier. B002 or B003 plus suffix risk
+RMS,16,23.52,37,,,RMS precision IC. B004 separate ordering suffix
+REF,4,8.29,16,,,B005 alternate reference grade
+CMP,0.65,1.24,3,,,B012 comparator suffix
+SQ,2,3.89,8,,,B011 power device suffix
+OPTO,0.2,0.65,1.50,,,Unresolved optocoupler purchase code. CTR and speed hold
+ESTOP,35,77.49,155,,,05R0253 near-code emergency stop only. Contact geometry and duty unknown
+CHOKE,1.5,5,12,,,Head rail boost inductor family. Verify specific XAL7070 suffix current saturation and thermal
+PLT,3,5.04,10,,,65AK0620 and 65AK0621 different values. No available exact low-lot solution demonstrated
+IPP,2.43,8.30,12,,,17 positions. JLC silicon price scale to Newark 20AM6499 different suffix comparison
+ADCM,4,7.5,14,,,Single converter. Assembly silicon indication plus low-volume premium
+SUP,0.8,1.7,5,,,Single supervisory IC. Assembly silicon indication plus low-volume premium
+Power,55,180,425,1,1,PF1 plus process and custom verification premium
+Control,100,235,600,1,1,PF1 plus larger unsupported HDI allowance
+Supervisor,80,180,400,1,1,PF1 one unit with uncertain area and stack
+ClockHead,4.78,21.67,65,3,3,PF2 minimum three. Trial per-unit from 14.32 pool or 65 lot planning
+Carrier,9,40,125,1,1,PF1 single design custom stack and pin walls
+Tail,1.74,6.67,20,3,3,PF2 minimum three. Trial per-unit from 5.21 pool or 20 lot planning
