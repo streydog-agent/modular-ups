@@ -42,6 +42,16 @@ def verify_circuit():
         'Pilot': ('8','9'), 'Cold': ('1','10')}
     pins = {r['ref']+'.'+r['pin']: r for r in model.read(DESIGN.parent / 'Pins.csv')
             if r['ref'] in bom}
+    # DS40002234B §4.1.1 mandates GND at the exposed pad. Those four
+    # local returns occupy separate electrical domains.
+    captured = {(r['ref'],r['pin']):r for r in model.read(DESIGN.parent/'Pins.csv')}
+    for ref,node in (('U97200','/PORT_N'),('U91370','/START_N'),('U91480','/HEAD_RET_SHARED')):
+        for pin,kind in [('3','power_in'),('25','passive')]:
+            r = captured[ref,pin]
+            assert (r['function'],r['kind'],r['net']) == (('GND' if pin=='3' else 'EP'),kind,node)
+    ac = {r['Pin']:(r['Function'],r['Net']) for r in model.read(DESIGN.parents[1]/'interfaces/Pins.csv')
+          if r['Ref']=='U90069'}
+    assert ac['3']==('GND','MON_RET') and ac['25']==('EP','MON_RET')
     contract = {}
     for row in (model.read(DESIGN / 'TapPins.csv') +
                 model.read(DESIGN.parent / 'SharedHead/WitnessPins.csv')):

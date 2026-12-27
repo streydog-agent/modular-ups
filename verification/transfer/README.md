@@ -2,6 +2,8 @@
 
 **Design study, HOLD, zero authorized joules.** No PCB release, authorization to fit links, firmware image, programming, bench operation or safety credit. The nominal H model transfers in 6.90 ms. The conditional H corners also converge, but the actual device limits do **not** guarantee the required 50 µs break, 9–11 A acquisition, hot safe operating area or 300 mV loaded proof. The unscreened limiter, receiver, dock bleeder, aged capacitors, leakage and several fault cases fail. Keep R91199, R91299 and R2504 absent. Independent station and downstream inhibits stay in place.
 
+U91370.25 bonds only to START_N and U91480.25 only to HEAD_RET_SHARED, each at its own .3. Crossing those returns would defeat the transfer isolation. The VQFN exposed pad requires ground under [Microchip DS40002234B §4.1.1](https://ww1.microchip.com/downloads/aemDocuments/documents/MCU08/ProductDocuments/DataSheets/ATtiny1624-26-27-DataSheet-DS40002234B.pdf). The [pin check](../tap/check.py) compares all three KiCad passive EP pins to the corresponding ground pins and checks AC1 U90069.25 on MON_RET. Verify the center copper, paste, vias and local return independently before layout approval.
+
 [Wiring overview](Overview.svg) · [KiCad pages](../../electronics/drawings/SharedHead-Schematic.pdf) · [package pins](../../electronics/distribution/SharedHead/TransferPins.csv) · [device sources](Data.csv) · [fault dispositions](Faults.csv) · [time histories](Transient.svg) · [placement study](Packages.svg)
 
 ![Two isolated poles, one bank, independent release witnesses and control domains](Overview.svg)

@@ -37,9 +37,9 @@ def prop(k,v,x,y,size=1.3,bold=False,hide=False):
     return f'(property "{k}" "{v}"(at {xy(x,y)} 0){eff(size,bold=bold,hide=hide)})'
 def wire(x1,y1,x2,y2):
     return f'(wire(pts(xy {xy(x1,y1)})(xy {xy(x2,y2)}))(stroke(width 0)(type default))(uuid "{serial()}"))'
-def label(name,x,y,side=1,hi=False):
+def label(name,x,y,side=1,hi=False,identity=None):
     key='hierarchical_label' if hi else 'label'
-    return f'({key} "{name}"'+('(shape passive)' if hi else '')+f'(at {xy(x,y)} {0 if side==1 else 180})'+eff(1.62,'left' if side==1 else 'right')+f'(uuid "{serial()}"))'
+    return f'({key} "{name}"'+('(shape passive)' if hi else '')+f'(at {xy(x,y)} {0 if side==1 else 180})'+eff(1.62,'left' if side==1 else 'right')+f'(uuid "{identity or serial()}"))'
 def txt(s,x,y,size=1.94,bold=False,color='30 51 77'):
     return f'(text "{s}"(exclude_from_sim no)(at {xy(x,y)} 0){eff(size,"left",bold,color)}(uuid "{serial()}"))'
 def rule(x,y,w,th=.45,color='11 105 112'):
@@ -410,7 +410,7 @@ for j,(a,b) in enumerate([('C_POR','DELAY_N'),('CE_N','DELAY_B')]):
     R(91353+j,47000,a,b,8,561+34*j,'L','Stagger high-current driver power-up')
     C(91353+j,'1u',b,G,8,578+34*j,'Delayed gate-bias wake. PGOOD still required for all three.')
 bar(637,0,6,'11    Cold sequencer and isolated negative-enable sink')
-tiny(91370,'PULSE_I C_INADC START_N C_RAW5 C_ZERO NO_PILOT CPG HOT_PG C_ON CBA CBB C_LIVE C_LOCK C_Q CPOFF CNOFF !SHOT_P !SHOT_N !FIRE !BOOST !C_KEEP !CNV_REQ - C_POR -',0,681,'Manual-cycle-only cold startup timing and live test pulses')
+tiny(91370,'PULSE_I C_INADC START_N C_RAW5 C_ZERO NO_PILOT CPG HOT_PG C_ON CBA CBB C_LIVE C_LOCK C_Q CPOFF CNOFF !SHOT_P !SHOT_N !FIRE !BOOST !C_KEEP !CNV_REQ - C_POR START_N',0,681,'Manual-cycle-only cold startup timing and live test pulses')
 opto(91371,'C_LIVE',B,G,'EN_DRIVE_N','PRI_RET',1,670)
 opto(91372,'C_LIVE',B,G,'SRC_N',S,1,701)
 line(733,'The first contact drives only the floating primary remote. The second can bootstrap the RUN12 launch guard.',0)
@@ -539,7 +539,7 @@ ctrl(91470,'14','FEED_N FEED_ON;R_VALID_INT VALID_N;VALID_N RUN_VALID',10,656,'P
 nobridge(91299,'R_DRIVE','R_PAIR',11,650,'Independent run-pair inhibit')
 R(91298,47000,'R_PAIR',S,11,670)
 bar(697,0,6,'13    Session control and release report')
-tiny(91480,'BUS_X8 ADC_DV HEAD_RET_SHARED SYS5 RAMP R_SAFE COLD_READY !TRAIN_CMD CLK_OK REQ_OK FRESH LOCK_COLD WINDOW OPEN_TRUE R_ON RBA !K_CMD !ARM_EDGE !CUT_CMD !R_KEEP !BY_CMD !CONFIRM - R_VALID_INT -',0,734,'State supervision only. Hardware gates and timeouts act independently.')
+tiny(91480,'BUS_X8 ADC_DV HEAD_RET_SHARED SYS5 RAMP R_SAFE COLD_READY !TRAIN_CMD CLK_OK REQ_OK FRESH LOCK_COLD WINDOW OPEN_TRUE R_ON RBA !K_CMD !ARM_EDGE !CUT_CMD !R_KEEP !BY_CMD !CONFIRM - R_VALID_INT HEAD_RET_SHARED',0,734,'State supervision only. Hardware gates and timeouts act independently.')
 for j,key in enumerate(['K_CMD','ARM_EDGE','CUT_CMD','R_KEEP','BY_CMD','CONFIRM','TRAIN_CMD','H_HEAD_TRAIN']):
     R(91480+j,47000,key,S,1+j%3,713+18*(j//3))
 R(91488,10000,'DELTA','ADC_DV',4,713,'L','Limit residual C91248 current if the ADC supply collapses')
@@ -586,7 +586,9 @@ def part(ref,sn,mpn,foot,ds,net,x,y,typ):
         else:
             side=1 if dr==180 else -1
             xb=xx+side*3.81
-            labels += [wire(xx,yy,xb,yy),label(sig,xb,yy,side)]
+            # New EP label keeps all existing unrelated UUIDs stable.
+            ep=uid(ref+'.EP') if mpn=='ATTINY1627-MUR' and n=='25' else None
+            labels += [wire(xx,yy,xb,yy),label(sig,xb,yy,side,identity=ep)]
     a+=f'(instances(project "{proj}"(path "{newpath[name]}"(reference "{ref}")(unit 1)))))'
     return '\n'.join([a,*labels])
 def s(x):return round(x/1.27)*1.27

@@ -2,6 +2,8 @@
 
 **HOLD.** The [station circuit and pin audit](../../electronics/distribution/SharedStation/README.md) describe a candidate split across the two existing station boards and the central head. Both enable links remain absent. All nonzero values here are desk cases. No hardware, fixture, contact exercise, firmware loading or manufacturing permission. The [instrument boundary](../../docs/fixture-permissions.md) applies even to a programmer or continuity meter.
 
+U97200.25 bonds to PORT_N like its .3. PRESS_N would bypass R9672. A shared return would defeat the isolation boundary. The VQFN exposed pad requires ground under [Microchip DS40002234B §4.1.1](https://ww1.microchip.com/downloads/aemDocuments/documents/MCU08/ProductDocuments/DataSheets/ATtiny1624-26-27-DataSheet-DS40002234B.pdf). The [pin check](../tap/check.py) compares all three KiCad passive EP pins to the corresponding ground pins and checks AC1 U90069.25 on MON_RET. Verify the center copper, paste, vias and local return independently before layout approval.
+
 ## What passed on paper
 
 * The high-side hardware comparator can cover a 15 A H class and a 10 A L class under the [stated error budget](Limits.csv). Only **H at S01** can supply a cold start. The wider-temperature, fault, prospective short, startup pulse and fit screens constrain this result.

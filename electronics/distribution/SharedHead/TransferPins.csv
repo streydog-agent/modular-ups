@@ -163,7 +163,7 @@ ColdSwitch,R91353,/ColdSwitch/C_POR /ColdSwitch/DELAY_N,CRCW040247K0FKED,0402,CL
 ColdSwitch,C91353,/ColdSwitch/DELAY_N /START_N,CGA3E1X7R1E105K080AC,0603,c2
 ColdSwitch,R91354,/ColdSwitch/CE_N /ColdSwitch/DELAY_B,CRCW040247K0FKED,0402,CL
 ColdSwitch,C91354,/ColdSwitch/DELAY_B /START_N,CGA3E1X7R1E105K080AC,0603,c2
-ColdSwitch,U91370,/ColdSwitch/PULSE_I /ColdSwitch/C_INADC /START_N /ColdSwitch/C_RAW5 /ColdSwitch/C_ZERO /ColdSwitch/NO_PILOT /ColdSwitch/CPG /ColdSwitch/HOT_PG /ColdSwitch/C_ON /ColdSwitch/CBA /ColdSwitch/CBB /ColdSwitch/C_LIVE /ColdSwitch/C_LOCK /ColdSwitch/C_Q /ColdSwitch/CPOFF /ColdSwitch/CNOFF /ColdSwitch/SHOT_P /ColdSwitch/SHOT_N /ColdSwitch/FIRE /ColdSwitch/BOOST /ColdSwitch/C_KEEP /ColdSwitch/CNV_REQ NC /ColdSwitch/C_POR NC,ATTINY1627-MUR,VQFN-24+EP,tiny
+ColdSwitch,U91370,/ColdSwitch/PULSE_I /ColdSwitch/C_INADC /START_N /ColdSwitch/C_RAW5 /ColdSwitch/C_ZERO /ColdSwitch/NO_PILOT /ColdSwitch/CPG /ColdSwitch/HOT_PG /ColdSwitch/C_ON /ColdSwitch/CBA /ColdSwitch/CBB /ColdSwitch/C_LIVE /ColdSwitch/C_LOCK /ColdSwitch/C_Q /ColdSwitch/CPOFF /ColdSwitch/CNOFF /ColdSwitch/SHOT_P /ColdSwitch/SHOT_N /ColdSwitch/FIRE /ColdSwitch/BOOST /ColdSwitch/C_KEEP /ColdSwitch/CNV_REQ NC /ColdSwitch/C_POR /START_N,ATTINY1627-MUR,VQFN-24+EP,tiny
 ColdSwitch,C91370,/ColdSwitch/C_RAW5 /START_N,C0603C104K5RACTU,0603,c1
 ColdSwitch,R91371,/ColdSwitch/C_RAW5 /ColdSwitch/LED91371,CRCW0402510RFKED,0402,CL
 ColdSwitch,Q91371,/ColdSwitch/C_LIVE /START_N /ColdSwitch/SINK91371,2N7002LT1G,SOT-23,MM2
@@ -380,7 +380,7 @@ CarrierFeed,U91470,/CarrierFeed/FEED_N /CarrierFeed/FEED_ON R_VALID_INT /Carrier
 CarrierFeed,C91470,/SYS5 /HEAD_RET_SHARED,C0603C104K5RACTU,0603,c1
 CarrierFeed,R91299,/CarrierFeed/R_DRIVE /CarrierFeed/R_PAIR,DNP,Open lands,DNP
 CarrierFeed,R91298,/CarrierFeed/R_PAIR /HEAD_RET_SHARED,CRCW040247K0FKED,0402,CL
-CarrierFeed,U91480,/CarrierFeed/BUS_X8 /CarrierFeed/ADC_DV /HEAD_RET_SHARED /SYS5 /CarrierFeed/RAMP /CarrierFeed/R_SAFE /COLD_READY /CarrierFeed/TRAIN_CMD /CarrierFeed/CLK_OK /CarrierFeed/REQ_OK /CarrierFeed/FRESH /LOCK_COLD /CarrierFeed/WINDOW /CarrierFeed/OPEN_TRUE /CarrierFeed/R_ON /CarrierFeed/RBA /CarrierFeed/K_CMD /CarrierFeed/ARM_EDGE /CarrierFeed/CUT_CMD /CarrierFeed/R_KEEP /CarrierFeed/BY_CMD /CarrierFeed/CONFIRM NC R_VALID_INT NC,ATTINY1627-MUR,VQFN-24+EP,tiny
+CarrierFeed,U91480,/CarrierFeed/BUS_X8 /CarrierFeed/ADC_DV /HEAD_RET_SHARED /SYS5 /CarrierFeed/RAMP /CarrierFeed/R_SAFE /COLD_READY /CarrierFeed/TRAIN_CMD /CarrierFeed/CLK_OK /CarrierFeed/REQ_OK /CarrierFeed/FRESH /LOCK_COLD /CarrierFeed/WINDOW /CarrierFeed/OPEN_TRUE /CarrierFeed/R_ON /CarrierFeed/RBA /CarrierFeed/K_CMD /CarrierFeed/ARM_EDGE /CarrierFeed/CUT_CMD /CarrierFeed/R_KEEP /CarrierFeed/BY_CMD /CarrierFeed/CONFIRM NC R_VALID_INT /HEAD_RET_SHARED,ATTINY1627-MUR,VQFN-24+EP,tiny
 CarrierFeed,C91480,/SYS5 /HEAD_RET_SHARED,C0603C104K5RACTU,0603,c1
 CarrierFeed,R91480,/CarrierFeed/K_CMD /HEAD_RET_SHARED,CRCW040247K0FKED,0402,CL
 CarrierFeed,R91481,/CarrierFeed/ARM_EDGE /HEAD_RET_SHARED,CRCW040247K0FKED,0402,CL

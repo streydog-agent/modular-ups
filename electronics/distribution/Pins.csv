@@ -769,7 +769,7 @@ SharedHead,CarrierFeed.kicad_sch,U91480,21,PC4,output,/CarrierFeed/BY_CMD,ATTINY
 SharedHead,CarrierFeed.kicad_sch,U91480,22,PC5,output,/CarrierFeed/CONFIRM,ATTINY1627-MUR,0
 SharedHead,CarrierFeed.kicad_sch,U91480,23,PA0_UPDI,passive+no_connect,unconnected-(U91480-PA0_UPDI-Pad23),ATTINY1627-MUR,0
 SharedHead,CarrierFeed.kicad_sch,U91480,24,PA1,input,R_VALID_INT,ATTINY1627-MUR,0
-SharedHead,CarrierFeed.kicad_sch,U91480,25,EP,passive+no_connect,unconnected-(U91480-EP-Pad25),ATTINY1627-MUR,0
+SharedHead,CarrierFeed.kicad_sch,U91480,25,EP,passive,/HEAD_RET_SHARED,ATTINY1627-MUR,0
 SharedHead,CarrierFeed.kicad_sch,U91480,3,GND,power_in,/HEAD_RET_SHARED,ATTINY1627-MUR,0
 SharedHead,CarrierFeed.kicad_sch,U91480,4,VDD,power_in,/SYS5,ATTINY1627-MUR,0
 SharedHead,CarrierFeed.kicad_sch,U91480,5,PA4,input,/CarrierFeed/RAMP,ATTINY1627-MUR,0
@@ -1343,7 +1343,7 @@ SharedHead,ColdSwitch.kicad_sch,U91370,21,PC4,output,/ColdSwitch/C_KEEP,ATTINY16
 SharedHead,ColdSwitch.kicad_sch,U91370,22,PC5,output,/ColdSwitch/CNV_REQ,ATTINY1627-MUR,0
 SharedHead,ColdSwitch.kicad_sch,U91370,23,PA0_UPDI,passive+no_connect,unconnected-(U91370-PA0_UPDI-Pad23),ATTINY1627-MUR,0
 SharedHead,ColdSwitch.kicad_sch,U91370,24,PA1,input,/ColdSwitch/C_POR,ATTINY1627-MUR,0
-SharedHead,ColdSwitch.kicad_sch,U91370,25,EP,passive+no_connect,unconnected-(U91370-EP-Pad25),ATTINY1627-MUR,0
+SharedHead,ColdSwitch.kicad_sch,U91370,25,EP,passive,/START_N,ATTINY1627-MUR,0
 SharedHead,ColdSwitch.kicad_sch,U91370,3,GND,power_in,/START_N,ATTINY1627-MUR,0
 SharedHead,ColdSwitch.kicad_sch,U91370,4,VDD,power_in,/ColdSwitch/C_RAW5,ATTINY1627-MUR,0
 SharedHead,ColdSwitch.kicad_sch,U91370,5,PA4,input,/ColdSwitch/C_ZERO,ATTINY1627-MUR,0
@@ -5191,7 +5191,7 @@ SharedStation,TapPermit.kicad_sch,U97200,21,PC4,output,/StartTap/TapPermit/ARM_E
 SharedStation,TapPermit.kicad_sch,U97200,22,PC5,output,/StartTap/TapPermit/FIRE_EDGE,ATTINY1627-MUR,0
 SharedStation,TapPermit.kicad_sch,U97200,23,PA0_UPDI,passive+no_connect,unconnected-(U97200-PA0_UPDI-Pad23),ATTINY1627-MUR,0
 SharedStation,TapPermit.kicad_sch,U97200,24,PA1,input,/StartTap/M_AI,ATTINY1627-MUR,0
-SharedStation,TapPermit.kicad_sch,U97200,25,EP,passive+no_connect,unconnected-(U97200-EP-Pad25),ATTINY1627-MUR,0
+SharedStation,TapPermit.kicad_sch,U97200,25,EP,passive,/PORT_N,ATTINY1627-MUR,0
 SharedStation,TapPermit.kicad_sch,U97200,3,GND,power_in,/PORT_N,ATTINY1627-MUR,0
 SharedStation,TapPermit.kicad_sch,U97200,4,VDD,power_in,/StartTap/BREF,ATTINY1627-MUR,0
 SharedStation,TapPermit.kicad_sch,U97200,5,PA4,input,/StartTap/M_V_CELL,ATTINY1627-MUR,0

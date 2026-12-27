@@ -359,6 +359,7 @@ def challenge(pins):
             if not pins[key].kind.endswith('+no_connect'):
                 reject({key: pins[key]._replace(net='OPEN')})
     for key, other in [
+        ('U97200.25','/PRESS_N'), ('U91370.25','/'+H), ('U91480.25','/START_N'),
         ('U501.6', 'CAP_P'), ('U501.39', 'PWM_DRV'), ('R580.1', 'CAP_P'), ('R581.2', '/HV_LOCAL'),
         ('D507.3', '/HV_LOCAL'), ('D99002.2', '/BridgeGuardA/DUMP_D_A'),
         ('C552.1', '/LV_FAST'), ('C553.2', '/BOOST_IN'), ('C554.1', '/BridgeStores/CAP_P'),
