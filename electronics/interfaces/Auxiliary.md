@@ -8,10 +8,10 @@ Open the parent project in KiCad 9, then select the child in the hierarchy. Thes
 
 | Project | Child sheet | Review plot | Electrical change |
 |---|---|---|---|
-| [HeadBias](HeadBias/HeadBias.kicad_pro) | [BusBias](HeadBias/BusBias.kicad_sch), 2 | [Meter and brake](../drawings/BusBias-Schematic.pdf) | Separate converters and return paths to BUS_RET |
-| [Disconnect](Disconnect/Disconnect.kicad_pro) | [Auxiliary](Disconnect/Auxiliary.kicad_sch), 3 | [Floating drive](../drawings/Auxiliary-Schematic.pdf) | U90138 transfers energy and command to the tee gates |
-| [Cooling](Cooling/Cooling.kicad_pro) | [FanBias](Cooling/FanBias.kicad_sch), 2 | [Fan and coils](../drawings/FanBias-Schematic.pdf) | Local buck-boost with separate output cutoff |
-| [Cooling](Cooling/Cooling.kicad_pro) | [Cutoff](Cooling/Cutoff.kicad_sch), 3 | [Independent inhibit](../drawings/Cutoff-Schematic.pdf) | Active-pack authorization, asynchronous clear and physical omission |
+| [HeadBias](HeadBias/HeadBias.kicad_pro) | [BusBias](HeadBias/BusBias.kicad_sch), 2 | [Meter and brake, p. 4](../drawings/HeadInterfaces-Schematic.pdf#page=4) | Separate converters and return paths to BUS_RET |
+| [Disconnect](Disconnect/Disconnect.kicad_pro) | [Auxiliary](Disconnect/Auxiliary.kicad_sch), 3 | [Floating drive, p. 7](../drawings/StationInterfaces-Schematic.pdf#page=7) | U90138 transfers energy and command to the tee gates |
+| [Cooling](Cooling/Cooling.kicad_pro) | [FanBias](Cooling/FanBias.kicad_sch), 2 | [Fan and coils, p. 10](../drawings/StationInterfaces-Schematic.pdf#page=10) | Local buck-boost with separate output cutoff |
+| [Cooling](Cooling/Cooling.kicad_pro) | [Cutoff](Cooling/Cutoff.kicad_sch), 3 | [Independent inhibit, p. 11](../drawings/StationInterfaces-Schematic.pdf#page=11) | Active-pack authorization, asynchronous clear and physical omission |
 
 ## What changes in the count
 
@@ -59,11 +59,4 @@ Use [pins](Pins.csv), [net endpoints](Signals.csv), [board lands](Terminals.csv)
 
 ## Replay
 
-From the repository root, run `make electronics` with KiCad 9 and its system Python. [Project checks](../check_projects.py) compare native XML, exported BOMs, pin functions, no-connects, DNP omissions and child ports with the registers. [Auxiliary checks](../check_auxiliary.py) also constrain the named rail pairs, installed quantities, isolated returns and cutoff nets. Regenerate each plot from this directory with the corresponding command.
-
-~~~sh
-kicad-cli sch export pdf --pages 2 --no-background-color --exclude-pdf-property-popups --exclude-pdf-hierarchical-links -o ../drawings/BusBias-Schematic.pdf HeadBias/HeadBias.kicad_sch
-kicad-cli sch export pdf --pages 3 --no-background-color --exclude-pdf-property-popups --exclude-pdf-hierarchical-links -o ../drawings/Auxiliary-Schematic.pdf Disconnect/Disconnect.kicad_sch
-kicad-cli sch export pdf --pages 2 --no-background-color --exclude-pdf-property-popups --exclude-pdf-hierarchical-links -o ../drawings/FanBias-Schematic.pdf Cooling/Cooling.kicad_sch
-kicad-cli sch export pdf --pages 3 --no-background-color --exclude-pdf-property-popups --exclude-pdf-hierarchical-links -o ../drawings/Cutoff-Schematic.pdf Cooling/Cooling.kicad_sch
-~~~
+From the repository root, run `make electronics` with KiCad 9 and its system Python. [Project checks](../check_projects.py) compare native XML, exported BOMs, pin functions, no-connects, DNP omissions and child ports with the registers. [Auxiliary checks](../check_auxiliary.py) also constrain the named rail pairs, installed quantities, isolated returns and cutoff nets. See the [drawing workflow](../drawings/README.md) to regenerate the full parent projects. These child circuits are retained for comparison.
