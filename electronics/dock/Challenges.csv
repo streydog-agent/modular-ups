@@ -1,48 +1,90 @@
 trial,count_or_expiry_ms,result,authorized_J,status
-AC1 installed,1228,blocked_without_both_proofs,0,HOLD
-Synthetic complete oracle,1228,state_test_only,0,HOLD
-seated,1226,lost_and_no_automatic_restart,0,HOLD
-key,1226,lost_and_no_automatic_restart,0,HOLD
-legacy_pad_blank,1226,lost_and_no_automatic_restart,0,HOLD
-field_window,1226,lost_and_no_automatic_restart,0,HOLD
-pe,1226,lost_and_no_automatic_restart,0,HOLD
-no_backfeed,1226,lost_and_no_automatic_restart,0,HOLD
-limits,1226,lost_and_no_automatic_restart,0,HOLD
-controls,1226,lost_and_no_automatic_restart,0,HOLD
-grant_s4,1226,lost_and_no_automatic_restart,0,HOLD
-lock_cold,1226,lost_and_no_automatic_restart,0,HOLD
-cold_open,1226,lost_and_no_automatic_restart,0,HOLD
-n_proof,1226,lost_and_no_automatic_restart,0,HOLD
-grant_t4,1226,lost_and_no_automatic_restart,0,HOLD
-budget,1226,lost_and_no_automatic_restart,0,HOLD
-hard_path,1226,lost_and_no_automatic_restart,0,HOLD
-pwm_owned,1226,lost_and_no_automatic_restart,0,HOLD
-monitors,1226,lost_and_no_automatic_restart,0,HOLD
-echo,1226,lost_and_no_automatic_restart,0,HOLD
-agree,1226,lost_and_no_automatic_restart,0,HOLD
-pulse_fresh,1226,lost_and_no_automatic_restart,0,HOLD
-clean,1226,lost_and_no_automatic_restart,0,HOLD
-stage_ok,1226,lost_and_no_automatic_restart,0,HOLD
-drain_ok,1226,lost_and_no_automatic_restart,0,HOLD
-mux_good,1226,lost_and_no_automatic_restart,0,HOLD
-power,1226,lost_and_no_automatic_restart,0,HOLD
-a_fault,1226,lost_and_no_automatic_restart,0,HOLD
-b_fault,1226,lost_and_no_automatic_restart,0,HOLD
-stale,1226,lost_and_no_automatic_restart,0,HOLD
+AC1 installed,1533,blocked_without_independent_proof,0,HOLD
+Missing physical channels,1533,blocked_without_independent_proof,0,HOLD
+Synthetic complete oracle,1533,state_test_only,0,HOLD
+limit_path,1531,lost_and_no_automatic_restart,0,HOLD
+dead_path,1531,lost_and_no_automatic_restart,0,HOLD
+field_path,1531,lost_and_no_automatic_restart,0,HOLD
+seated,1531,lost_and_no_automatic_restart,0,HOLD
+key,1531,lost_and_no_automatic_restart,0,HOLD
+legacy_pad_blank,1531,lost_and_no_automatic_restart,0,HOLD
+field_window,1531,lost_and_no_automatic_restart,0,HOLD
+pe,1531,lost_and_no_automatic_restart,0,HOLD
+no_backfeed,1531,lost_and_no_automatic_restart,0,HOLD
+limits,1531,lost_and_no_automatic_restart,0,HOLD
+controls,1531,lost_and_no_automatic_restart,0,HOLD
+grant_s4,1531,lost_and_no_automatic_restart,0,HOLD
+lock_cold,1531,lost_and_no_automatic_restart,0,HOLD
+cold_open,1531,lost_and_no_automatic_restart,0,HOLD
+n_proof,1531,lost_and_no_automatic_restart,0,HOLD
+grant_t4,1531,lost_and_no_automatic_restart,0,HOLD
+budget,1531,lost_and_no_automatic_restart,0,HOLD
+hard_path,1531,lost_and_no_automatic_restart,0,HOLD
+pwm_owned,1531,lost_and_no_automatic_restart,0,HOLD
+monitors,1531,lost_and_no_automatic_restart,0,HOLD
+echo,1531,lost_and_no_automatic_restart,0,HOLD
+agree,1531,lost_and_no_automatic_restart,0,HOLD
+pulse_fresh,1531,lost_and_no_automatic_restart,0,HOLD
+clean,1531,lost_and_no_automatic_restart,0,HOLD
+stage_ok,1531,lost_and_no_automatic_restart,0,HOLD
+drain_ok,1531,lost_and_no_automatic_restart,0,HOLD
+mux_good,1531,lost_and_no_automatic_restart,0,HOLD
+power,1531,lost_and_no_automatic_restart,0,HOLD
+a_fault,1531,lost_and_no_automatic_restart,0,HOLD
+b_fault,1531,lost_and_no_automatic_restart,0,HOLD
+stale,1531,lost_and_no_automatic_restart,0,HOLD
 RC open before precharge,1,forced_trip,0,HOLD
 premature waveform,1,forced_trip,0,HOLD
 premature K3,1,forced_trip,0,HOLD
-K1 proof lost,1,forced_trip,0,HOLD
+PRE closes before K1,1,forced_trip,0,HOLD
+initial stale zero,1,forced_trip,0,HOLD
+stale done,1,forced_trip,0,HOLD
 late A despite current,1,forced_trip,0,HOLD
 late B during main pickup,1,forced_trip,0,HOLD
 positive residual A,1,forced_trip,0,HOLD
 reverse residual B,1,forced_trip,0,HOLD
+opposite boundaries,1,forced_trip,0,HOLD
+missing analog,1,forced_trip,0,HOLD
+invalid analog,1,forced_trip,0,HOLD
+unknown dead during acquisition,1,forced_trip,0,HOLD
+nonfinite analog,1,forced_trip,0,HOLD
+simultaneous feedback edge,1,forced_trip,0,HOLD
+main bounce,1,forced_trip,0,HOLD
+RC drops after pull,1,forced_trip,0,HOLD
+dead missing before waveform,1,forced_trip,0,HOLD
+live indication while RC moving,1,forced_trip,0,HOLD
 line hidden by cancellation,1,forced_trip,0,HOLD
 welded mirror,1,forced_trip,0,HOLD
 spurious dead,1,forced_trip,0,HOLD
 missing verified reset,1,forced_trip,0,HOLD
-expired precharge,3506,deadline_not_retriggerable,0,HOLD
-expired main,307,deadline_not_retriggerable,0,HOLD
-expired movement,258,deadline_not_retriggerable,0,HOLD
-expired acquisition,10208,deadline_not_retriggerable,0,HOLD
+start too close to reset,1,forced_trip,0,HOLD
+early reset,1,forced_trip,0,HOLD
+continuous k1_fb,1496,single_missing_sample_locks,0,HOLD
+continuous pre_fb,456,single_missing_sample_locks,0,HOLD
+continuous load_p_fb,1497,single_missing_sample_locks,0,HOLD
+continuous load_n_fb,1497,single_missing_sample_locks,0,HOLD
+continuous main_fb,1039,single_missing_sample_locks,0,HOLD
+continuous timer_a,459,single_missing_sample_locks,0,HOLD
+continuous timer_b,459,single_missing_sample_locks,0,HOLD
+continuous current_history,458,single_missing_sample_locks,0,HOLD
+continuous pre_done,422,single_missing_sample_locks,0,HOLD
+continuous dead,497,single_missing_sample_locks,0,HOLD
+continuous residual_a_mV,846,signed_late_lock,0,HOLD
+continuous residual_b_mV,846,signed_late_lock,0,HOLD
+dead and live exclusivity,16,consistent_only,0,HOLD
+one PRE done and later recovery,1,no_latch_bypass,0,HOLD
+expired first pickup,58,deadline_not_retriggerable,0,HOLD
+expired precharge,3194,deadline_not_retriggerable,0,HOLD
+expired main,516,deadline_not_retriggerable,0,HOLD
+expired movement,543,deadline_not_retriggerable,0,HOLD
+expired acquisition,10493,deadline_not_retriggerable,0,HOLD
+shared deadline includes MAIN,3185,no_retrigger_on_main,0,HOLD
 complete fresh reset then separate arm,1,synthetic_only,0,HOLD
+OV1 a 180 ms min,1533,joint_synthetic_only,0,HOLD
+OV1 b 180 ms min,1533,joint_synthetic_only,0,HOLD
+OV1 a 180 ms max,1533,joint_synthetic_only,0,HOLD
+OV1 b 180 ms max,1533,joint_synthetic_only,0,HOLD
+OV1 a 420 ms min,1533,joint_synthetic_only,0,HOLD
+OV1 b 420 ms min,1533,joint_synthetic_only,0,HOLD
+OV1 a 420 ms max,1533,joint_synthetic_only,0,HOLD
+OV1 b 420 ms max,1533,joint_synthetic_only,0,HOLD

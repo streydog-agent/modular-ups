@@ -9,6 +9,8 @@ from tempfile import TemporaryDirectory
 import xml.etree.ElementTree as ET
 
 from capture_ac import generate, HERE, IF, EL, PAIR, read, rows, sync
+import guard
+import veto  # SharedHead OV1 timing and state replay
 from guard import challenges
 
 
@@ -57,7 +59,10 @@ def interface(write,cad,tmp):
     pins={(r['Ref'],r['Pin']):r['Net'] for r in read(IF/'Pins.csv')}
     for r,net in [('U90045','A'),('U90063','B')]:
         assert pins[r,'4']=='RC_OPTO_'+net+'_C' and pins[r,'3']=='RC_OPTO_'+net+'_E'
-    assert pins['R2401','1']=='INV_R' and pins['R2404','2']=='INV48_P'
+    for part,expected in [('W2401','LOAD_N INV48_N'),
+              ('K2101','LOAD_BUS LOAD_P BUS_RET LOAD_N LOAD_DRIVE LOAD_P_FB LOAD_N_FB')]:
+        assert [pins[part,str(j)] for j in range(1,len(expected.split())+1)]==expected.split()
+    assert pins['R2401','1']=='INV_R'  and pins['R2404','2']=='INV48_P'
     assert pins['R2401','2']==pins['R2404','1']=='INV_PRE_MID'
     assert pins['F90007','1']=='MON_RAW' and pins['F90007','2']==pins['J405','1']=='MON_PLUS'
     status={r['Ref']:r['Kind'] for r in read(IF/'Parts.csv')}
@@ -235,6 +240,45 @@ def links():
         yield label,r,low,high,1000*6/(1020+r*1.02+5),'DC_challenge_only'
 
 
+def joint():
+    """The oracle's synthetic trajectory must also obey OV1's two timers."""
+    assert guard.MIN_WINDOW_MS<veto.MIN_MS<guard.MIN_WINDOW_MS+1
+    assert guard.MAX_WINDOW_MS-1<veto.MAX_MS<guard.MAX_WINDOW_MS
+    assert guard.RESIDUAL_MV<=veto.WINDOW_MV<guard.RESIDUAL_MV+.001
+    assert veto.Lane().delay==guard.DWELL_MS
+    assert guard.RESIDUAL_MV+guard.ERROR_MV<78.
+    for dwell,end,side in product((180,420),(veto.MIN_MS,veto.MAX_MS),('a','b')):
+        lane=veto.Lane(delay=dwell,end=end)
+        review=guard.Review(True)
+        for s in guard.attempt():
+            state=review.step(s)
+            run=s.ms>=guard.START-1
+            pre=guard.START<=s.ms<guard.ACQUIRE
+            main=s.ms>=guard.MAIN
+            sample=veto.Sample(s.ms,power=s.power,reset=s.reset,arm=run,host=run,guardian=run,
+                               pre=pre,main=main,pre_fb=s.pre_fb,main_fb=s.main_fb,
+                               residual_mV=getattr(s,'residual_'+side+'_mV'))
+            cross,charge,pick=lane.step(sample)
+            assert (cross,charge,pick)==(run,pre and not s.main_fb,main),(s.ms,state,lane)
+            assert state!=guard.State.TRIPPED
+        assert state==guard.State.RUN
+        yield 'OV1 '+side+' '+str(dwell)+' ms '+('min' if end==veto.MIN_MS else 'max'),len(list(guard.attempt())),'joint_synthetic_only'
+
+
+def effective():
+    # Favorable schedule assumes no unobserved tick latency. Deduct a
+    # separate sample allowance at entry, end of dwell and pickup as trials.
+    for leak,margin in product((1.,1.5,1.75),(0,1,3)):
+        threshold=(guard.RESIDUAL_MV-guard.ERROR_MV)/1000.
+        delta=leak*42./1000.
+        available=guard.MIN_WINDOW_MS-guard.DWELL_MS-guard.PICK_MS-guard.CLOSE_MS-margin
+        tau=42.*log((52.5-delta)/(threshold-delta)) if delta<threshold else None
+        cap=available/tau if tau else 0.
+        assert cap<10.
+        yield leak,margin,available,threshold*1e3,cap,tau*10 if tau else None,(
+            'late_10mF' if tau else 'no_convergence')
+
+
 def table_inputs():
     yield 'Outlet','Vsource PF series_ohm tap_W Vsocket Iload_A series_W Winverter VAload Wload result',outlet()
     yield 'Delivery','bus_V hot_mohm Wac eff Wdc terminal_V Adc path_W margin_to_45V result',delivery()
@@ -245,7 +289,8 @@ def table_inputs():
     yield 'Pickup','winding_C SYS12 min_coil_ohm drive_mA trial_voltage_V pickup_est_V gate_min_est_V cold_pair_upper_W result',coils()
     yield 'Probe','common_gain_pF f_Hz radius_mm E_rms_V phase_lead_deg Hall_mT Hall_rms_V result',observation()
     yield 'Codes','item ohm min_V max_V min_mA result',links()
-    yield 'Challenges','trial count_or_expiry_ms result',challenges()
+    yield 'GuardLimit','leak_mA reserve_ms available_ms residual_mV Cmax_mF need_10mF_ms result',effective()
+    yield 'Challenges','trial count_or_expiry_ms result',list(challenges())+list(joint())
 
 
 def render(v):
