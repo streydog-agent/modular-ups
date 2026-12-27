@@ -1,0 +1,19 @@
+state,barriers_pF,stray_pF,slew_V_per_us,current_mA,qualification
+parked,1,0,0.08,0.00008,measure peak and aliasing
+parked,1,0,100,0.1,measure peak and aliasing
+parked,1,0,1000,1,measure peak and aliasing
+parked,1,10,0.08,0.00088,measure peak and aliasing
+parked,1,10,100,1.1,measure peak and aliasing
+parked,1,10,1000,11,above 10 mA
+parked,1,50,0.08,0.00408,measure peak and aliasing
+parked,1,50,100,5.1,measure peak and aliasing
+parked,1,50,1000,51,above 10 mA
+one or both seated,5.5,0,0.08,0.00044,measure peak and aliasing
+one or both seated,5.5,0,100,0.55,measure peak and aliasing
+one or both seated,5.5,0,1000,5.5,measure peak and aliasing
+one or both seated,5.5,10,0.08,0.00124,measure peak and aliasing
+one or both seated,5.5,10,100,1.55,measure peak and aliasing
+one or both seated,5.5,10,1000,15.5,above 10 mA
+one or both seated,5.5,50,0.08,0.00444,measure peak and aliasing
+one or both seated,5.5,50,100,5.55,measure peak and aliasing
+one or both seated,5.5,50,1000,55.5,above 10 mA

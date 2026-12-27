@@ -8,7 +8,7 @@ from typing import NamedTuple
 H, S = 'HEAD_RET_SHARED', 'STN_RET_HIGH_CURRENT'
 RAILS = ('SYS12', 'SYS5', 'SYS3V3', 'SYS10V5')
 WAYS = ('BUS48', 'SYS_RET', *RAILS)
-OPEN_HEAD = {'R2504', 'R91501', 'R91601', 'R91701'}
+OPEN_HEAD = {'R2504', 'R91199', 'R91299', 'R91501', 'R91601', 'R91701'}
 OPEN_STATION = {'R90188', 'R90190', 'R90198', 'R90346', 'JP401', 'R97700', 'R97701'}
 
 # Required interfaces, in pin number order unless explicitly numbered.
@@ -37,7 +37,7 @@ U92008 CUT12_B CUT5_B HEAD_RET_SHARED ARM_B EDM_B
 U92009 SYS3V3 HEAD_RET_SHARED METER_3V3 METER_OK
 U92010 METER_3V3 HEAD_RET_SHARED DC_VALID
 U93001 SYS3V3 HEAD_RET_SHARED CTRL_3V3 CTRL_OK
-U93002 CTRL_3V3 HEAD_RET_SHARED START_EDGE RESET_EDGE CTRL_PROOF XFER_REQ M1_CLEAR CAN_RX
+U93002 CTRL_3V3 HEAD_RET_SHARED START_EDGE RESET_EDGE CTRL_PROOF XFER_REQ M1_CLEAR CAN_RX H_POST_RX H_CLEAR_RX N_PROOF COLD_OPEN LOCK_COLD RUN_VALID CLK_PROOF DC_VALID H_HEAD_TRAIN CUT_A_OK CUT_B_OK ARM_A ARM_B EDM_A EDM_B COLD_READY
 U93003 SYS5 SYS3V3 HEAD_RET_SHARED CLOCK_5V CLOCK_3V3 CLK_OK
 U93004 CLOCK_5V CLOCK_3V3 HEAD_RET_SHARED CLK_PROOF
 U93005 SYS5 HEAD_RET_SHARED RUN5_A RUN_A_OK
@@ -145,65 +145,32 @@ X9661 RET10 STN_RET_HIGH_CURRENT SYS_RET PATH_TEST P2_OK
 # primary return to the common secondary. No raw pair on the trunk.
 def tap_contract():
     """Approved pin order, separate from CAD export. Keep full nested sheet names."""
-    result = {'StartTap': '', 'TapSense': '', 'TapPermit': ''}
-    path = Path(__file__).parent / 'SharedStation/TapPins.csv'
-    with path.open(encoding='utf8', newline='') as f:
-        for row in csv.DictReader(f):
-            result[row['Sheet']] += row['Ref'] + ' ' + row['Pin_order'] + '\n'
+    result = {'StartTap': '', 'TapSense': '', 'TapPermit': '', 'TapWitness': ''}
+    for name in ('SharedStation/TapPins.csv', 'SharedHead/WitnessPins.csv'):
+        with (Path(__file__).parent / name).open(encoding='utf8', newline='') as f:
+            for row in csv.DictReader(f):
+                assert (row['Sheet'] == 'TapWitness') == name.startswith('SharedHead/')
+                result[row['Sheet']] += row['Ref'] + ' ' + row['Pin_order'] + '\n'
     assert all(result.values())
     return result
 
 
 TAP = tap_contract()
-COLD = """
-R91101 START_P /HOT_SENSE
-Q91109 /COLD_IN /COLD_IN /COLD_IN /HOT_GATE /HOT_SENSE
-U91101 /HOT_SENSE START_P /HOT_UV /HOT_OV START_N /HOT_TIME /HOT_PWR /HOT_PG /COLD_IN /HOT_GATE
-R91102 /HOT_PWR START_N
-C91101 /HOT_TIME START_N
-C91102 START_P START_N
-R91103 START_P /HOT_UV
-R91104 /HOT_UV START_N
-R91105 START_P /HOT_PG
-R91107 START_P /HOT_OV
-R91108 /HOT_OV START_N
-X91100 START_P START_N /HOT_PG /COLD_IN /C_PRE VIN_PRI PRI_RET LOCK_COLD /HOT_UV RUN_OPEN /CPLUS_G /CPLUS_SS /CMINUS_G /CMINUS_SS /C_BYPASS VIN_PRI COLD_READY COLD_OPEN
-"""
-CARRIER = """
-F2101 BUS48 /SUM_HI
-R2101 /SUM_HI /SUM_KP /BUS48_HEAD /SUM_KN
-F2501 /BUS48_HEAD /RUN_F
-K2501 /RUN_F /RUN_SW /FEED_DRIVE /FEED_MIRROR HEAD_RET_SHARED
-R2501 /RUN_SW /AUX_KP /RUN_IN /AUX_KN
-R2504 /EN_Q_N /EN_DRIVE_N
-U91001 VIN_PRI /EN_Q_N PRI_RET HEAD_RET_SHARED HEAD_RET_SHARED NC RUN12 RUN12
-U91011 /SUM_KP /SUM_KN /AUX_KP /AUX_KN /BUS48_HEAD HEAD_RET_SHARED RUN12 XFER_REQ CLK_PROOF /FEED_MIRROR COLD_OPEN VIN_PRI PRI_RET /R_PRE /RUN_IN /FEED_DRIVE /RPLUS_G /RPLUS_SS /RMINUS_G /RMINUS_SS /R_BYPASS VIN_PRI LOCK_COLD RUN_VALID /RUN_GATE_OK
-X91012 VIN_PRI PRI_RET COLD_READY LOCK_COLD /RUN_GATE_OK RUN_VALID /EN_DRIVE_N SOURCE_OK
-X91013 /RUN_IN HEAD_RET_SHARED /RPLUS_SS /RMINUS_SS /R_PRE VIN_PRI PRI_RET /FEED_MIRROR RUN_OPEN
-C91001 VIN_PRI PRI_RET
-C91002 VIN_PRI PRI_RET
-C91003 RUN12 HEAD_RET_SHARED
-C91004 RUN12 HEAD_RET_SHARED
-R91002 VIN_PRI PRI_RET
-R91003 RUN12 HEAD_RET_SHARED
-"""
+START_SHEETS = TAP
 
 
-def switches(num, side, positive, negative):
-    """Exact opposing-body diode orientation and source-referenced bleeds."""
-    pos, neg = '/' + side + 'PLUS_', '/' + side + 'MINUS_'
-    pre, bypass = '/' + side + '_PRE', '/' + side + '_BYPASS'
-    def fet(n, gate, source, drain):
-        return f'Q{num+n} {source} {source} {source} {gate} {drain}\n'
-    return (fet(1, pos + 'G', pos + 'SS', positive) + fet(2, pos + 'G', pos + 'SS', pre)
-            + fet(3, neg + 'G', neg + 'SS', negative) + fet(4, neg + 'G', neg + 'SS', 'PRI_RET')
-            + fet(6, bypass, 'VIN_PRI', pre) + f'R{num+6} {pre} VIN_PRI\n'
-            + f'R{num+9} {bypass} VIN_PRI\nR{num+10} {pos}G {pos}SS\nR{num+11} {neg}G {neg}SS\n')
+def transfer_contract():
+    """Preserve exact scoped names, unconnected pads and IEC contact numbers."""
+    path = Path(__file__).parent / 'SharedHead/TransferPins.csv'
+    with path.open(encoding='utf8', newline='') as f:
+        for row in csv.DictReader(f):
+            for pos, item in enumerate(row['Pin_order'].split(), 1):
+                pad, _, net = item.rpartition('=')
+                yield row['Ref'] + '.' + (pad or str(pos)), (row['Sheet'] + '.kicad_sch', net)
 
 
-START_SHEETS = {**TAP,
-                'ColdSwitch': COLD + switches(91100, 'C', '/COLD_IN', 'START_N'),
-                'CarrierFeed': CARRIER + switches(91200, 'R', '/RUN_IN', H)}
+TRANSFER = dict(transfer_contract())
+TRANSFER_IC = {key.split('.')[0] for key in TRANSFER if key.startswith('U')}
 
 
 def required(table):
@@ -235,7 +202,7 @@ def verify(pins):
     assert pins['NT91001.1'].value == 'Rated return bond'
     for k, p in pins.items():
         if p.project == 'SharedStation':
-            assert p.sheet == 'SharedStation.kicad_sch' or p.sheet.removesuffix('.kicad_sch') in TAP, k
+            assert p.sheet == 'SharedStation.kicad_sch' or p.sheet.removesuffix('.kicad_sch') in TAP.keys() - {'TapWitness'}, k
             assert p.dnp == str(int(p.ref in OPEN_STATION)), k
         elif p.sheet == 'SharedHead.kicad_sch':
             assert p.dnp == '0', k
@@ -247,9 +214,15 @@ def verify(pins):
 def check_sources(pins, nets):
     converters = {'U91001': 'CQB100W8-36S12N', 'U91002': 'TPSM843A26RDGR',
                   'U91003': 'TPSM843A26RDGR', 'U91004': 'TPS552892RYQR'}
-    allowed = set(converters) | {'U91011', 'U91101', 'U91590', 'U91690', 'U91790'}
+    allowed = set(converters) | TRANSFER_IC | {'U91590', 'U91690', 'U91790'}
     children = {k: p for k, p in pins.items() if p.project == 'SharedHead' and p.sheet != 'SharedHead.kicad_sch'}
+    allowed.update({'U97300', 'U97310', 'U97311', 'U97312', 'U97322', 'U97323', 'U97324', 'U97325'})
     assert {p.ref for p in children.values() if p.ref.startswith('U')} == allowed
+    actual = {k for k, p in children.items() if p.sheet in ('ColdSwitch.kicad_sch', 'CarrierFeed.kicad_sch')}
+    assert actual == TRANSFER.keys(), sorted(actual ^ TRANSFER.keys())[:6]
+    for key, (sheet, signal) in TRANSFER.items():
+        p = children[key]
+        assert p.sheet == sheet and ('NC' if p.kind.endswith('+no_connect') else p.net) == signal, key
     for key, pin in children.items():
         assert pin.project == 'SharedHead'
         if pin.ref in converters:
@@ -281,8 +254,12 @@ def check_sources(pins, nets):
             part(sheet, name, values)
     # Critical numerical and control choices do not silently move on --write.
     for name, value in {'C91001': '4 × 180u 80V', 'C91003': '2 × 1200u 25V',
-                        'R91101': '5m6   1% total', 'R91106': '12 Ω   ±5%',
-                        'R91206': '3.3 Ω  ±5%', 'C91101': '10n', 'R91102': '27k4',
+                        'R91101': '5m6 / 0.5%', 'R91106': '12 Ω / 5%',
+                        'R91206': '3.3 Ω / 1%', 'C91101': '22n / C0G 50V', 'R91102': '27k4',
+                        'U91011': 'LTC4286AUK#PBF', 'R2501': '2m / 4T',
+                        'Q91109': 'IPB020N10N5LF', 'Q91209': 'IPB020N10N5LF',
+                        'U91373': 'ISO6741FDWR', 'U91240': 'AMC3330DWER',
+                        'R91002': '7k5', 'R91121': '180R / fusible',
                         'U91101': 'LM5069MM-1/NOPB', 'F9671': '15 A • 125 Vdc',
                         'R9670': '2m • 4T', 'R9672': '5m • 4T',
                         'U9670': 'LM74800QDRRRQ1', 'U9671': 'LM74800QDRRRQ1',
@@ -291,9 +268,13 @@ def check_sources(pins, nets):
                         'U97211': 'SN74HCS74PWR', 'U97300': 'AMC3330DWER',
                         'U97320': 'ISO6742FDWR', 'R97020': '590R', 'R97021': '10k',
                         'R97022': '10k', 'R97023': '10k', 'R97711': '604k',
-                        'R97715': '60.4k'}.items():
+                        'R97715': '60.4k', 'R97723': '619k', 'U97202': 'TPS3435CAEBJDDFR',
+                        'U97312': 'OPA2333AIDGKR', 'R9682': '8.2k'}.items():
         assert pins[name + '.1'].value == value
-    assert pins['X91012.7'].kind == 'open_collector'
+    assert pins['K2501.11'].value == '1 NO + 1 NC'
+    assert pins['U91371.3'].net == pins['U91230.3'].net == '/PRI_RET'
+    assert pins['U91371.4'].net == pins['U91230.4'].net == 'EN_DRIVE_N'
+    assert pins['U91373.8'].net == '/START_N' and pins['U91373.9'].net == '/' + H
     assert pins['J91005.1'].value == 'M1 dock'
     for index, (sheet, rail) in enumerate(zip(('Rail5', 'Rail3V3', 'Rail10V5'), RAILS[1:]), 5):
         prefix = f'R91{index}0'
@@ -342,13 +323,17 @@ def challenge(pins):
                 reject({key: pins[key]._replace(net='OPEN')})
     for key, other in [
         ('U91001.3', H), ('J91005.2', H), ('Q91104.5', H), ('Q91204.5', H),
-        ('R2504.2', 'PRI_RET'), ('X91012.1', 'RUN12'), ('X91100.1', 'SYS12'),
-        ('U91011.11', 'COLD_READY'), ('X91100.10', 'COLD_OPEN'), ('Q91102.4', 'LOCK_COLD'),
-        ('J9671.2', S), ('K9671.1', 'PORT_P'), ('X9630.1', 'PORT_P'),
-        ('U9670.7', S), ('U9671.6', 'SYS12'), ('K9671.3', 'PORT_N'),
+        ('R2504.2', 'PRI_RET'), ('U91371.3', 'RUN12'), ('U91373.1', 'SYS12'),
+        ('U91011.11', 'COLD_READY'), ('U91373.12', '/COLD_OPEN'), ('Q91102.4', 'LOCK_COLD'),
+        ('J9671.2', S), ('J9671.1', 'PORT_P'), ('X9630.1', 'PORT_P'),
+        ('U9670.7', S), ('U9671.6', 'SYS12'), ('J9671.2', 'PORT_N'), ('J97350.3', 'START_N'),
+        ('J9672.1', 'PORT_N'), ('U97322.10', 'SYS5'), ('U97322.5', 'SYS5'),
+        ('U93002.9', 'HEAD_RET_SHARED'), ('U93002.10', 'CTRL_3V3'),
+        ('U97202.7', 'BREF'), ('U97204.2', 'BREF'), ('U97203.6', 'BREF'),
         ('R9672.1', 'PORT_N'), ('U97300.2', S), ('U97320.8', S), ('U97211.1', 'BREF'),
         ('J9680.10', 'BREF'), ('U97002.2', 'SYS12'), ('R9670.3', 'PORT_P'), ('U91000.3', 'RUN_VALID'),
         ('U91000.5', 'XFER_REQ'), ('U93002.7', 'CTRL_PROOF'),
+        *((f'U93002.{i}', H) for i in range(11, 25)),
         ('J9601.P4', 'AUX_R'), ('J9106.P6', 'SYS3V3'), ('J9602.5', S),
         ('U91000.5', H), ('T94010.2', H), ('X9650.6', S), ('X9652.5', S),
         ('K90008.3', S), ('K8101.3', S), ('K90008.6', 'OPEN_P'),
@@ -360,7 +345,7 @@ def challenge(pins):
     ]:
         reject({key: pins[key]._replace(net=other)})
     for key, pin in pins.items():
-        if pin.ref.startswith('U91') and not pin.ref.startswith(('U91000', 'U91101', 'U91001', 'U91011')) and 'no_connect' not in pin.kind:
+        if (key in TRANSFER or pin.ref.startswith(('U915', 'U916', 'U917', 'U9100'))) and 'no_connect' not in pin.kind:
             reject({key: pin._replace(net='OPEN')})
     for ref in OPEN_STATION | OPEN_HEAD:
         reject({ref + '.1': pins[ref + '.1']._replace(dnp='0')})

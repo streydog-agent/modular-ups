@@ -1,0 +1,31 @@
+id,challenge,hazard,required_response,independent_gap,evidence,authorized_J,status
+01,START_N or START_P welded at release,One conductor survives and differential quiet can be deceptive,Both physical returns plus no new live indication plus measured pole separation,Common follower damage and hidden frame leakage,S4,0,HOLD
+02,Dead C_RAW5 before handoff,Silent witness might be read as idle,ISO6741F default low cannot produce both required highs,Verify power ordering and default leakage,Logic.csv,0,HOLD
+03,Open return frozen high before lock,Shorted pole may be missed,Require both low during cold and both high after lock,Common-mode simultaneous false transition remains hazardous,handoff.c,0,HOLD
+04,Open return lost after first run edge,Stale cold proof during recharge,CONTINUE clears ARM before validity and locks out retries,Measure propagation against driver brownout,Logic.csv,0,HOLD
+05,Any one opposed FET short,Body diode bridges inactive pole,Require powered drain evidence on both legs and reject illegal combinations,False diode indication or shared bias fault can mask short,PoleShort.csv,0,HOLD
+06,Q91106 welded or R91106 short,Uncontrolled initial inrush,Require current and resistor drop on first two samples,LM5069 acquisition and station interruption must protect before detection,SOA.csv,0,HOLD
+07,Q91106 open or R91106 open,Stalled precharge or heating,Require both current transitions and local gate and low drop before enable,Single guard failure needs independent cutoff,sequence.c,0,HOLD
+08,Q91206 welded or R91206 short,Full voltage appears on limit FET before authorization,Missing resistor-drop history denies validity,Verify high-drop foldback and timer SOA before pulse,Sweep.csv,0,HOLD
+09,Q91206 or discharge network open,Long dwell in resistor or residual shunt gate,Step guard expires without a returned bypass,Prove end of conduction and hot resistor recovery,SOA.csv,0,HOLD
+10,Q91109 short or Kelvin loss,Battery overload bypasses LM5069,Independent station latch and source fuse required,Interruption and fuse let-through unresolved,SOA.csv,0,HOLD
+11,Q91209 short or shunt pickup error,Excess current at bypass,Independent inhibit from SW_SAFE and both cut channels,Threshold above target and current can exceed 11 A before veto,Sweep.csv,0,HOLD
+12,Gate resistor open or driver output stuck,One channel retains charge during break,Require both live drain tests before releasing opposite branch,Verify dark gate discharge and loaded Miller response,Limits.csv,0,HOLD
+13,Residual or oversized primary,Unexpected polarity or missed timing,Reject absent initial drop and late loaded proof,Direct measurements required at every isolated island,Sweep.csv,0,HOLD
+14,K2501 welded or mirror lead broken,Early live RUN input,Require NC pilot and both unpowered pulse tests before cold feed,Test guided linkage and mirror tampering,S4,0,HOLD
+15,F2501 or K2501 open,Run feed never present,Require FEED_N low before arm and actual loaded response,Stored gate charge and contact bounce may delay detection,Sweep.csv,0,HOLD
+16,K2501 coil bias disappears,Arc from live release,Electronic poles must open first,No contact arc rating credited for full peak,Limits.csv,0,HOLD
+17,EN optical path open or overlap too short,Brick stops and rails collapse,Independent DC and clock loss revoke commands,Storage margin fails several realistic dark cases,T4Dark.csv,0,HOLD
+18,EN optical path short,Premature conversion draws through precharge,Reject current and drop mismatch and remove both sources,Verify independent DC disable and boot default,Limits.csv,0,HOLD
+19,DELTA frozen or reversed,False bypass or false valid,Require high to low history plus RAMP and local shunt proof,One plausible shared receiver bias can evade gross veto,Receiver.csv,0,HOLD
+20,Matched but stale calibration,Localized continuous heating,Bound gross drop and demand independent temperature cutoff and service review,No demonstrated thermal trip at worst 3.41 W,Exposure.csv,0,HOLD
+21,ADC VDD lost ahead of charged signal,Injection holds logic in undefined state,Remove enable and require qualified POR,Series current limit alone cannot prove pin survival,controller.c,0,HOLD
+22,Missing SET or monostable frozen,Unlimited resistor pulse,Software deadline plus independent station shutdown and thermal cut,No single timer credit against destructive energy,SOA.csv,0,HOLD
+23,Q91120 missing or leaky dock,False home or sustained heating,Require both home and quiet interval with armed witness,Verify leakage signs and hot sort through life,S4,0,HOLD
+24,Q91120 short,Fire at R91121,Require fusible clearing and noncombustible mounting,5.8 W fault and actual fusing curve remain open,Limits.csv,0,HOLD
+25,CPU stall reset or stale request,Re-entry or latched enable,Watchdog and asynchronous lock and sampled proof loss deny retry,Prove BOD and output defaults including rail rebound,controller.c,0,HOLD
+26,False lock pulse or stale S4 frame,Early physical release,Require actual validity and ordered reports with fresh pulse train,Common cause corruption and identity enforcement remain open,linktest.c,0,HOLD
+27,Second press during RUN,Pack reconnected to live machine,LOCK stays asserted and any recovered open witness or failed report trips,Verify full loss of power sequencing without automatic revival,handoff.c,0,HOLD
+28,Faulted ground bridge between isolated sides,Return current persists despite open FETs,Require isolated measurements and separate continuity proofs,Working clearance and assembled dielectric test unresolved,Data.csv,0,HOLD
+29,Reverse branch current below fault threshold,Battery sees uncommanded charge,Use both isolation poles and independent signed current checks,Analog veto insensitive to hundreds of mA,Limits.csv,0,HOLD
+30,Common clock or stop channel loss,Unsupervised conversion,Asynchronous cut and revoke request and clear release,Physical independent adapters and EDM ownership remain open,handoff.c,0,HOLD

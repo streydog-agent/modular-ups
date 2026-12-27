@@ -68,15 +68,28 @@ def budgets():
     assert {float(r['Cin_uF']) for r in rows(V/'start/Transfer.csv')} == {576,864,884}
     assert float(rows(V/'start/LoadRamps.csv')[0]['uF']) == 2880
     # R9670 and pack leads are within the 20 mΩ shared allocation.
-    fets = ['Q9671','Q9672','Q91101','Q91102','Q91103','Q91104','Q91106','Q91109']
+    fets = ['Q9671','Q9672','Q91101','Q91102','Q91103','Q91104','Q91106']
     assert all(bom[q]['Candidate_MPN']=='BSC035N10NS5ATMA1' for q in fets)
+    assert bom['Q91109']['Candidate_MPN']=='IPB020N10N5LFATMA1'
+    assert bom['Q91209']['Candidate_MPN']==bom['Q91109']['Candidate_MPN']
     cu = next(float(r['loop_mohm']) for r in rows(V/'shared/Carrier.csv')
               if r['side']=='primary' and int(r['carrier_C'])==85)
-    hot = 20 + len(fets)*3.5*1.5 + 5.6*1.01 + cu
-    assert hot < 80
+    # S2 counted eight identical hot devices. Keep that arithmetic only as
+    # historical sensitivity. S4 budgets 6.3 mΩ mounted for the new Q91109,
+    # independent of its unrelated 2.0 mΩ data-sheet test at 25 °C and 100 A.
+    old = 20 + 8*3.5*1.5 + 5.6*1.01 + cu
+    assert old < 80
+    cases = rows(V/'tap/Paths.csv')
+    trials = [float(r['resistance_mohm']) for r in cases
+              if r['path']=='cold' and float(r['hot_factor'])==1.8]
+    hot = max(trials)
+    assert abs(hot-117.4635)<1e-6 and hot<120
+    assert any(float(r['resistance_mohm'])>120 for r in cases if r['path']=='cold')
+    assert abs(34.97+10.10+2*6.3+5.0675+4+3+5*6.3+6.3+5.656+4.27-hot)<1e-6
     peak = max(float(r['heat_at_80pct_W']) for r in rows(V/'start/Stages.csv') if r['result']=='inside')
     assert peak < 19
-    print(f'Trial cold loop leaves {80-hot:.2f} mΩ for remaining series elements. '
+    print(f'Historical 80 mΩ S2 trial left {80-old:.2f} mΩ. '
+          f'S4/T4 hot allocation {hot:.4f} of 120 mΩ, 2x sensitivity fails. '
           f'At 45 °C and {peak:.2f} W require ≤{(105-45)/peak:.2f} K/W, case to ambient. HOLD.')
 
 

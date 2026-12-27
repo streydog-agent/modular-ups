@@ -1,202 +1,1396 @@
 project,sheet,ref,pin,function,kind,net,value,dnp
-SharedHead,CarrierFeed.kicad_sch,C91001,1,A,passive,/VIN_PRI,4 × 180u 80V,0
-SharedHead,CarrierFeed.kicad_sch,C91001,2,B,passive,/PRI_RET,4 × 180u 80V,0
-SharedHead,CarrierFeed.kicad_sch,C91002,1,A,passive,/VIN_PRI,100n 100V,0
-SharedHead,CarrierFeed.kicad_sch,C91002,2,B,passive,/PRI_RET,100n 100V,0
-SharedHead,CarrierFeed.kicad_sch,C91003,1,A,passive,/RUN12,2 × 1200u 25V,0
-SharedHead,CarrierFeed.kicad_sch,C91003,2,B,passive,/HEAD_RET_SHARED,2 × 1200u 25V,0
-SharedHead,CarrierFeed.kicad_sch,C91004,1,A,passive,/RUN12,100n 25V,0
-SharedHead,CarrierFeed.kicad_sch,C91004,2,B,passive,/HEAD_RET_SHARED,100n 25V,0
-SharedHead,CarrierFeed.kicad_sch,F2101,1,IN,passive,/BUS48,Collector fuse,0
-SharedHead,CarrierFeed.kicad_sch,F2101,2,OUT,passive,/CarrierFeed/SUM_HI,Collector fuse,0
-SharedHead,CarrierFeed.kicad_sch,F2501,1,IN,passive,/CarrierFeed/BUS48_HEAD,Feed fuse,0
-SharedHead,CarrierFeed.kicad_sch,F2501,2,OUT,passive,/CarrierFeed/RUN_F,Feed fuse,0
-SharedHead,CarrierFeed.kicad_sch,K2501,1,IN,passive,/CarrierFeed/RUN_F,NO feed and mirror,0
-SharedHead,CarrierFeed.kicad_sch,K2501,2,OUT,passive,/CarrierFeed/RUN_SW,NO feed and mirror,0
-SharedHead,CarrierFeed.kicad_sch,K2501,3,CMD,input,/CarrierFeed/FEED_DRIVE,NO feed and mirror,0
-SharedHead,CarrierFeed.kicad_sch,K2501,4,MIRROR,passive,/CarrierFeed/FEED_MIRROR,NO feed and mirror,0
-SharedHead,CarrierFeed.kicad_sch,K2501,5,RTN,passive,/HEAD_RET_SHARED,NO feed and mirror,0
-SharedHead,CarrierFeed.kicad_sch,Q91201,1,S,passive,/CarrierFeed/RPLUS_SS,BSC035N10NS5,0
-SharedHead,CarrierFeed.kicad_sch,Q91201,2,S,passive,/CarrierFeed/RPLUS_SS,BSC035N10NS5,0
-SharedHead,CarrierFeed.kicad_sch,Q91201,3,S,passive,/CarrierFeed/RPLUS_SS,BSC035N10NS5,0
-SharedHead,CarrierFeed.kicad_sch,Q91201,4,G,input,/CarrierFeed/RPLUS_G,BSC035N10NS5,0
-SharedHead,CarrierFeed.kicad_sch,Q91201,5,D,passive,/CarrierFeed/RUN_IN,BSC035N10NS5,0
-SharedHead,CarrierFeed.kicad_sch,Q91202,1,S,passive,/CarrierFeed/RPLUS_SS,BSC035N10NS5,0
-SharedHead,CarrierFeed.kicad_sch,Q91202,2,S,passive,/CarrierFeed/RPLUS_SS,BSC035N10NS5,0
-SharedHead,CarrierFeed.kicad_sch,Q91202,3,S,passive,/CarrierFeed/RPLUS_SS,BSC035N10NS5,0
-SharedHead,CarrierFeed.kicad_sch,Q91202,4,G,input,/CarrierFeed/RPLUS_G,BSC035N10NS5,0
-SharedHead,CarrierFeed.kicad_sch,Q91202,5,D,passive,/CarrierFeed/R_PRE,BSC035N10NS5,0
-SharedHead,CarrierFeed.kicad_sch,Q91203,1,S,passive,/CarrierFeed/RMINUS_SS,BSC035N10NS5,0
-SharedHead,CarrierFeed.kicad_sch,Q91203,2,S,passive,/CarrierFeed/RMINUS_SS,BSC035N10NS5,0
-SharedHead,CarrierFeed.kicad_sch,Q91203,3,S,passive,/CarrierFeed/RMINUS_SS,BSC035N10NS5,0
-SharedHead,CarrierFeed.kicad_sch,Q91203,4,G,input,/CarrierFeed/RMINUS_G,BSC035N10NS5,0
+SharedHead,CarrierFeed.kicad_sch,C91001,1,POS,passive,/VIN_PRI,4 × 180u 80V,0
+SharedHead,CarrierFeed.kicad_sch,C91001,2,NEG,passive,/PRI_RET,4 × 180u 80V,0
+SharedHead,CarrierFeed.kicad_sch,C91002,1,1,passive,/VIN_PRI,100n / 100V,0
+SharedHead,CarrierFeed.kicad_sch,C91002,2,2,passive,/PRI_RET,100n / 100V,0
+SharedHead,CarrierFeed.kicad_sch,C91003,1,POS,passive,/RUN12,2 × 1200u 25V,0
+SharedHead,CarrierFeed.kicad_sch,C91003,2,NEG,passive,/HEAD_RET_SHARED,2 × 1200u 25V,0
+SharedHead,CarrierFeed.kicad_sch,C91004,1,1,passive,/RUN12,100n / 50V,0
+SharedHead,CarrierFeed.kicad_sch,C91004,2,2,passive,/HEAD_RET_SHARED,100n / 50V,0
+SharedHead,CarrierFeed.kicad_sch,C91201,1,1,passive,/CarrierFeed/RUN_SW,100n / 100V,0
+SharedHead,CarrierFeed.kicad_sch,C91201,2,2,passive,/HEAD_RET_SHARED,100n / 100V,0
+SharedHead,CarrierFeed.kicad_sch,C91202,1,1,passive,/CarrierFeed/HS_V,1u / 25V,0
+SharedHead,CarrierFeed.kicad_sch,C91202,2,2,passive,/HEAD_RET_SHARED,1u / 25V,0
+SharedHead,CarrierFeed.kicad_sch,C91203,1,1,passive,/CarrierFeed/HS_D,1u / 25V,0
+SharedHead,CarrierFeed.kicad_sch,C91203,2,2,passive,/HEAD_RET_SHARED,1u / 25V,0
+SharedHead,CarrierFeed.kicad_sch,C91204,1,1,passive,/CarrierFeed/OC_TIME,22n / C0G 50V,0
+SharedHead,CarrierFeed.kicad_sch,C91204,2,2,passive,/HEAD_RET_SHARED,22n / C0G 50V,0
+SharedHead,CarrierFeed.kicad_sch,C91222,1,1,passive,/SYS5,100n / 50V,0
+SharedHead,CarrierFeed.kicad_sch,C91222,2,2,passive,/HEAD_RET_SHARED,100n / 50V,0
+SharedHead,CarrierFeed.kicad_sch,C91240,1,1,passive,/CarrierFeed/PRI_ISO,1u / 25V,0
+SharedHead,CarrierFeed.kicad_sch,C91240,2,2,passive,/PRI_RET,1u / 25V,0
+SharedHead,CarrierFeed.kicad_sch,C91241,1,1,passive,/CarrierFeed/PRI_ISO,1n / C0G 100V,0
+SharedHead,CarrierFeed.kicad_sch,C91241,2,2,passive,/PRI_RET,1n / C0G 100V,0
+SharedHead,CarrierFeed.kicad_sch,C91242,1,1,passive,/CarrierFeed/PRI_LDO,100n / 50V,0
+SharedHead,CarrierFeed.kicad_sch,C91242,2,2,passive,/PRI_RET,100n / 50V,0
+SharedHead,CarrierFeed.kicad_sch,C91243,1,1,passive,/CarrierFeed/PRI_LDO,1n / C0G 100V,0
+SharedHead,CarrierFeed.kicad_sch,C91243,2,2,passive,/PRI_RET,1n / C0G 100V,0
+SharedHead,CarrierFeed.kicad_sch,C91244,1,1,passive,/CarrierFeed/ISO_LD,100n / 50V,0
+SharedHead,CarrierFeed.kicad_sch,C91244,2,2,passive,/HEAD_RET_SHARED,100n / 50V,0
+SharedHead,CarrierFeed.kicad_sch,C91245,1,1,passive,/SYS5,1n / C0G 100V,0
+SharedHead,CarrierFeed.kicad_sch,C91245,2,2,passive,/HEAD_RET_SHARED,1n / C0G 100V,0
+SharedHead,CarrierFeed.kicad_sch,C91246,1,1,passive,/SYS5,1u / 25V,0
+SharedHead,CarrierFeed.kicad_sch,C91246,2,2,passive,/HEAD_RET_SHARED,1u / 25V,0
+SharedHead,CarrierFeed.kicad_sch,C91247,1,1,passive,/SYS5,100n / 50V,0
+SharedHead,CarrierFeed.kicad_sch,C91247,2,2,passive,/HEAD_RET_SHARED,100n / 50V,0
+SharedHead,CarrierFeed.kicad_sch,C91248,1,1,passive,/CarrierFeed/DELTA,100n / 50V,0
+SharedHead,CarrierFeed.kicad_sch,C91248,2,2,passive,/HEAD_RET_SHARED,100n / 50V,0
+SharedHead,CarrierFeed.kicad_sch,C91260,1,1,passive,/SYS5,100n / 50V,0
+SharedHead,CarrierFeed.kicad_sch,C91260,2,2,passive,/HEAD_RET_SHARED,100n / 50V,0
+SharedHead,CarrierFeed.kicad_sch,C91261,1,1,passive,/SYS5,100n / 50V,0
+SharedHead,CarrierFeed.kicad_sch,C91261,2,2,passive,/HEAD_RET_SHARED,100n / 50V,0
+SharedHead,CarrierFeed.kicad_sch,C91280,1,1,passive,/SYS5,100n / 50V,0
+SharedHead,CarrierFeed.kicad_sch,C91280,2,2,passive,/HEAD_RET_SHARED,100n / 50V,0
+SharedHead,CarrierFeed.kicad_sch,C91283,1,1,passive,/SYS5,100n / 50V,0
+SharedHead,CarrierFeed.kicad_sch,C91283,2,2,passive,/HEAD_RET_SHARED,100n / 50V,0
+SharedHead,CarrierFeed.kicad_sch,C91286,1,1,passive,/SYS5,100n / 50V,0
+SharedHead,CarrierFeed.kicad_sch,C91286,2,2,passive,/HEAD_RET_SHARED,100n / 50V,0
+SharedHead,CarrierFeed.kicad_sch,C91400,1,1,passive,/SYS5,2u2 / 16V,0
+SharedHead,CarrierFeed.kicad_sch,C91400,2,2,passive,/HEAD_RET_SHARED,2u2 / 16V,0
+SharedHead,CarrierFeed.kicad_sch,C91401,1,1,passive,/CarrierFeed/RP17,1u / 50V,0
+SharedHead,CarrierFeed.kicad_sch,C91401,2,2,passive,/CarrierFeed/RP5,1u / 50V,0
+SharedHead,CarrierFeed.kicad_sch,C91402,1,1,passive,/CarrierFeed/RP5,4u7 / 25V,0
+SharedHead,CarrierFeed.kicad_sch,C91402,2,2,passive,RPLUS_SS,4u7 / 25V,0
+SharedHead,CarrierFeed.kicad_sch,C91403,1,1,passive,/CarrierFeed/RPCAP,2u2 / 16V,0
+SharedHead,CarrierFeed.kicad_sch,C91403,2,2,passive,RPLUS_SS,2u2 / 16V,0
+SharedHead,CarrierFeed.kicad_sch,C91420,1,1,passive,/SYS5,2u2 / 16V,0
+SharedHead,CarrierFeed.kicad_sch,C91420,2,2,passive,/HEAD_RET_SHARED,2u2 / 16V,0
+SharedHead,CarrierFeed.kicad_sch,C91421,1,1,passive,/CarrierFeed/RN17,1u / 50V,0
+SharedHead,CarrierFeed.kicad_sch,C91421,2,2,passive,/CarrierFeed/RN5,1u / 50V,0
+SharedHead,CarrierFeed.kicad_sch,C91422,1,1,passive,/CarrierFeed/RN5,4u7 / 25V,0
+SharedHead,CarrierFeed.kicad_sch,C91422,2,2,passive,RMINUS_SS,4u7 / 25V,0
+SharedHead,CarrierFeed.kicad_sch,C91423,1,1,passive,/CarrierFeed/RNCAP,2u2 / 16V,0
+SharedHead,CarrierFeed.kicad_sch,C91423,2,2,passive,RMINUS_SS,2u2 / 16V,0
+SharedHead,CarrierFeed.kicad_sch,C91440,1,1,passive,/SYS5,2u2 / 16V,0
+SharedHead,CarrierFeed.kicad_sch,C91440,2,2,passive,/HEAD_RET_SHARED,2u2 / 16V,0
+SharedHead,CarrierFeed.kicad_sch,C91441,1,1,passive,/CarrierFeed/RB17,2u2 / 50V,0
+SharedHead,CarrierFeed.kicad_sch,C91441,2,2,passive,/CarrierFeed/RB5,2u2 / 50V,0
+SharedHead,CarrierFeed.kicad_sch,C91442,1,1,passive,/CarrierFeed/RB5,10u / 16V,0
+SharedHead,CarrierFeed.kicad_sch,C91442,2,2,passive,/VIN_PRI,10u / 16V,0
+SharedHead,CarrierFeed.kicad_sch,C91443,1,1,passive,/CarrierFeed/R_BYPASS,22n / C0G 50V,0
+SharedHead,CarrierFeed.kicad_sch,C91443,2,2,passive,/VIN_PRI,22n / C0G 50V,0
+SharedHead,CarrierFeed.kicad_sch,C91460,1,1,passive,/SYS5,100n / 50V,0
+SharedHead,CarrierFeed.kicad_sch,C91460,2,2,passive,/HEAD_RET_SHARED,100n / 50V,0
+SharedHead,CarrierFeed.kicad_sch,C91461,1,1,passive,/SYS5,100n / 50V,0
+SharedHead,CarrierFeed.kicad_sch,C91461,2,2,passive,/HEAD_RET_SHARED,100n / 50V,0
+SharedHead,CarrierFeed.kicad_sch,C91462,1,1,passive,/SYS5,100n / 50V,0
+SharedHead,CarrierFeed.kicad_sch,C91462,2,2,passive,/HEAD_RET_SHARED,100n / 50V,0
+SharedHead,CarrierFeed.kicad_sch,C91463,1,1,passive,/SYS5,100n / 50V,0
+SharedHead,CarrierFeed.kicad_sch,C91463,2,2,passive,/HEAD_RET_SHARED,100n / 50V,0
+SharedHead,CarrierFeed.kicad_sch,C91464,1,1,passive,/SYS5,100n / 50V,0
+SharedHead,CarrierFeed.kicad_sch,C91464,2,2,passive,/HEAD_RET_SHARED,100n / 50V,0
+SharedHead,CarrierFeed.kicad_sch,C91465,1,1,passive,/SYS5,100n / 50V,0
+SharedHead,CarrierFeed.kicad_sch,C91465,2,2,passive,/HEAD_RET_SHARED,100n / 50V,0
+SharedHead,CarrierFeed.kicad_sch,C91466,1,1,passive,/SYS5,100n / 50V,0
+SharedHead,CarrierFeed.kicad_sch,C91466,2,2,passive,/HEAD_RET_SHARED,100n / 50V,0
+SharedHead,CarrierFeed.kicad_sch,C91467,1,1,passive,/SYS5,100n / 50V,0
+SharedHead,CarrierFeed.kicad_sch,C91467,2,2,passive,/HEAD_RET_SHARED,100n / 50V,0
+SharedHead,CarrierFeed.kicad_sch,C91468,1,1,passive,/SYS5,100n / 50V,0
+SharedHead,CarrierFeed.kicad_sch,C91468,2,2,passive,/HEAD_RET_SHARED,100n / 50V,0
+SharedHead,CarrierFeed.kicad_sch,C91469,1,1,passive,/SYS5,100n / 50V,0
+SharedHead,CarrierFeed.kicad_sch,C91469,2,2,passive,/HEAD_RET_SHARED,100n / 50V,0
+SharedHead,CarrierFeed.kicad_sch,C91470,1,1,passive,/SYS5,100n / 50V,0
+SharedHead,CarrierFeed.kicad_sch,C91470,2,2,passive,/HEAD_RET_SHARED,100n / 50V,0
+SharedHead,CarrierFeed.kicad_sch,C91480,1,1,passive,/SYS5,100n / 50V,0
+SharedHead,CarrierFeed.kicad_sch,C91480,2,2,passive,/HEAD_RET_SHARED,100n / 50V,0
+SharedHead,CarrierFeed.kicad_sch,D91221,1,A,passive,/CarrierFeed/COIL_N,MURS120,0
+SharedHead,CarrierFeed.kicad_sch,D91221,2,K,passive,/RUN12,MURS120,0
+SharedHead,CarrierFeed.kicad_sch,D91225,1,A,passive,/CarrierFeed/SUM_GP,MURS120,0
+SharedHead,CarrierFeed.kicad_sch,D91225,2,K,passive,/CarrierFeed/SUM_GN,MURS120,0
+SharedHead,CarrierFeed.kicad_sch,D91226,1,A,passive,/CarrierFeed/SUM_GN,MURS120,0
+SharedHead,CarrierFeed.kicad_sch,D91226,2,K,passive,/CarrierFeed/SUM_GP,MURS120,0
+SharedHead,CarrierFeed.kicad_sch,D91260,1,A,passive,/CarrierFeed/RIP,MURS120,0
+SharedHead,CarrierFeed.kicad_sch,D91260,2,K,passive,/CarrierFeed/RIN,MURS120,0
+SharedHead,CarrierFeed.kicad_sch,D91261,1,A,passive,/CarrierFeed/RIN,MURS120,0
+SharedHead,CarrierFeed.kicad_sch,D91261,2,K,passive,/CarrierFeed/RIP,MURS120,0
+SharedHead,CarrierFeed.kicad_sch,D91400,1,A1,passive,/CarrierFeed/RPD1,BAV99,0
+SharedHead,CarrierFeed.kicad_sch,D91400,2,K2,passive,RUN_IN,BAV99,0
+SharedHead,CarrierFeed.kicad_sch,D91400,3,K1_A2,passive,RUN_IN,BAV99,0
+SharedHead,CarrierFeed.kicad_sch,D91401,1,A1,passive,/CarrierFeed/RPD2,BAV99,0
+SharedHead,CarrierFeed.kicad_sch,D91401,2,K2,passive,R_PRE,BAV99,0
+SharedHead,CarrierFeed.kicad_sch,D91401,3,K1_A2,passive,R_PRE,BAV99,0
+SharedHead,CarrierFeed.kicad_sch,D91420,1,A1,passive,/CarrierFeed/RND1,BAV99,0
+SharedHead,CarrierFeed.kicad_sch,D91420,2,K2,passive,/HEAD_RET_SHARED,BAV99,0
+SharedHead,CarrierFeed.kicad_sch,D91420,3,K1_A2,passive,/HEAD_RET_SHARED,BAV99,0
+SharedHead,CarrierFeed.kicad_sch,D91421,1,A1,passive,/CarrierFeed/RND2,BAV99,0
+SharedHead,CarrierFeed.kicad_sch,D91421,2,K2,passive,/PRI_RET,BAV99,0
+SharedHead,CarrierFeed.kicad_sch,D91421,3,K1_A2,passive,/PRI_RET,BAV99,0
+SharedHead,CarrierFeed.kicad_sch,D91440,1,A1,passive,/CarrierFeed/RBM1,BAV99,0
+SharedHead,CarrierFeed.kicad_sch,D91440,2,K2,passive,/CarrierFeed/RBL2,BAV99,0
+SharedHead,CarrierFeed.kicad_sch,D91440,3,K1_A2,passive+no_connect,unconnected-(D91440-K1_A2-Pad3),BAV99,0
+SharedHead,CarrierFeed.kicad_sch,D91441,1,A1,passive,/CarrierFeed/RBL2,BAV99,0
+SharedHead,CarrierFeed.kicad_sch,D91441,2,K2,passive,/VIN_PRI,BAV99,0
+SharedHead,CarrierFeed.kicad_sch,D91441,3,K1_A2,passive+no_connect,unconnected-(D91441-K1_A2-Pad3),BAV99,0
+SharedHead,CarrierFeed.kicad_sch,D91442,1,A1,passive,/CarrierFeed/R_BYPASS,BAV99,0
+SharedHead,CarrierFeed.kicad_sch,D91442,2,K2,passive,/CarrierFeed/RB_RETURN,BAV99,0
+SharedHead,CarrierFeed.kicad_sch,D91442,3,K1_A2,passive,/CarrierFeed/RB_RETURN,BAV99,0
+SharedHead,CarrierFeed.kicad_sch,F2101,1,1,passive,/BUS48,Collector fuse,0
+SharedHead,CarrierFeed.kicad_sch,F2101,2,2,passive,/CarrierFeed/SUM_HI,Collector fuse,0
+SharedHead,CarrierFeed.kicad_sch,F2501,1,1,passive,/CarrierFeed/BUS48_HEAD,15 A / 125 Vdc,0
+SharedHead,CarrierFeed.kicad_sch,F2501,2,2,passive,/CarrierFeed/RUN_F,15 A / 125 Vdc,0
+SharedHead,CarrierFeed.kicad_sch,K2501,11,C1,passive,/CarrierFeed/RUN_F,1 NO + 1 NC,0
+SharedHead,CarrierFeed.kicad_sch,K2501,12,NC1,passive+no_connect,unconnected-(K2501-NC1-Pad12),1 NO + 1 NC,0
+SharedHead,CarrierFeed.kicad_sch,K2501,14,NO1,passive,/CarrierFeed/RUN_SW,1 NO + 1 NC,0
+SharedHead,CarrierFeed.kicad_sch,K2501,21,C2,passive,MIRROR_HI,1 NO + 1 NC,0
+SharedHead,CarrierFeed.kicad_sch,K2501,22,NC2,passive,/RUN_OPEN,1 NO + 1 NC,0
+SharedHead,CarrierFeed.kicad_sch,K2501,24,NO2,passive+no_connect,unconnected-(K2501-NO2-Pad24),1 NO + 1 NC,0
+SharedHead,CarrierFeed.kicad_sch,K2501,A1,A1,passive,/RUN12,1 NO + 1 NC,0
+SharedHead,CarrierFeed.kicad_sch,K2501,A2,A2,passive,/CarrierFeed/COIL_N,1 NO + 1 NC,0
+SharedHead,CarrierFeed.kicad_sch,Q91201,1,S,passive,RPLUS_SS,BSC035N10NS5,0
+SharedHead,CarrierFeed.kicad_sch,Q91201,2,S,passive,RPLUS_SS,BSC035N10NS5,0
+SharedHead,CarrierFeed.kicad_sch,Q91201,3,S,passive,RPLUS_SS,BSC035N10NS5,0
+SharedHead,CarrierFeed.kicad_sch,Q91201,4,G,input,/CarrierFeed/RPG1,BSC035N10NS5,0
+SharedHead,CarrierFeed.kicad_sch,Q91201,5,D,passive,RUN_IN,BSC035N10NS5,0
+SharedHead,CarrierFeed.kicad_sch,Q91202,1,S,passive,RPLUS_SS,BSC035N10NS5,0
+SharedHead,CarrierFeed.kicad_sch,Q91202,2,S,passive,RPLUS_SS,BSC035N10NS5,0
+SharedHead,CarrierFeed.kicad_sch,Q91202,3,S,passive,RPLUS_SS,BSC035N10NS5,0
+SharedHead,CarrierFeed.kicad_sch,Q91202,4,G,input,/CarrierFeed/RPG2,BSC035N10NS5,0
+SharedHead,CarrierFeed.kicad_sch,Q91202,5,D,passive,R_PRE,BSC035N10NS5,0
+SharedHead,CarrierFeed.kicad_sch,Q91203,1,S,passive,RMINUS_SS,BSC035N10NS5,0
+SharedHead,CarrierFeed.kicad_sch,Q91203,2,S,passive,RMINUS_SS,BSC035N10NS5,0
+SharedHead,CarrierFeed.kicad_sch,Q91203,3,S,passive,RMINUS_SS,BSC035N10NS5,0
+SharedHead,CarrierFeed.kicad_sch,Q91203,4,G,input,/CarrierFeed/RNG1,BSC035N10NS5,0
 SharedHead,CarrierFeed.kicad_sch,Q91203,5,D,passive,/HEAD_RET_SHARED,BSC035N10NS5,0
-SharedHead,CarrierFeed.kicad_sch,Q91204,1,S,passive,/CarrierFeed/RMINUS_SS,BSC035N10NS5,0
-SharedHead,CarrierFeed.kicad_sch,Q91204,2,S,passive,/CarrierFeed/RMINUS_SS,BSC035N10NS5,0
-SharedHead,CarrierFeed.kicad_sch,Q91204,3,S,passive,/CarrierFeed/RMINUS_SS,BSC035N10NS5,0
-SharedHead,CarrierFeed.kicad_sch,Q91204,4,G,input,/CarrierFeed/RMINUS_G,BSC035N10NS5,0
+SharedHead,CarrierFeed.kicad_sch,Q91204,1,S,passive,RMINUS_SS,BSC035N10NS5,0
+SharedHead,CarrierFeed.kicad_sch,Q91204,2,S,passive,RMINUS_SS,BSC035N10NS5,0
+SharedHead,CarrierFeed.kicad_sch,Q91204,3,S,passive,RMINUS_SS,BSC035N10NS5,0
+SharedHead,CarrierFeed.kicad_sch,Q91204,4,G,input,/CarrierFeed/RNG2,BSC035N10NS5,0
 SharedHead,CarrierFeed.kicad_sch,Q91204,5,D,passive,/PRI_RET,BSC035N10NS5,0
 SharedHead,CarrierFeed.kicad_sch,Q91206,1,S,passive,/VIN_PRI,BSC035N10NS5,0
 SharedHead,CarrierFeed.kicad_sch,Q91206,2,S,passive,/VIN_PRI,BSC035N10NS5,0
 SharedHead,CarrierFeed.kicad_sch,Q91206,3,S,passive,/VIN_PRI,BSC035N10NS5,0
 SharedHead,CarrierFeed.kicad_sch,Q91206,4,G,input,/CarrierFeed/R_BYPASS,BSC035N10NS5,0
-SharedHead,CarrierFeed.kicad_sch,Q91206,5,D,passive,/CarrierFeed/R_PRE,BSC035N10NS5,0
-SharedHead,CarrierFeed.kicad_sch,R2101,1,IN,passive,/CarrierFeed/SUM_HI,0.2 mΩ / 4T,0
-SharedHead,CarrierFeed.kicad_sch,R2101,2,K+,passive,/CarrierFeed/SUM_KP,0.2 mΩ / 4T,0
-SharedHead,CarrierFeed.kicad_sch,R2101,3,OUT,passive,/CarrierFeed/BUS48_HEAD,0.2 mΩ / 4T,0
-SharedHead,CarrierFeed.kicad_sch,R2101,4,K−,passive,/CarrierFeed/SUM_KN,0.2 mΩ / 4T,0
-SharedHead,CarrierFeed.kicad_sch,R2501,1,IN,passive,/CarrierFeed/RUN_SW,WSK25125L000DEA,0
-SharedHead,CarrierFeed.kicad_sch,R2501,2,K+,passive,/CarrierFeed/AUX_KP,WSK25125L000DEA,0
-SharedHead,CarrierFeed.kicad_sch,R2501,3,OUT,passive,/CarrierFeed/RUN_IN,WSK25125L000DEA,0
-SharedHead,CarrierFeed.kicad_sch,R2501,4,K−,passive,/CarrierFeed/AUX_KN,WSK25125L000DEA,0
-SharedHead,CarrierFeed.kicad_sch,R2504,1,PIN_2,passive,/CarrierFeed/EN_Q_N,DNP / inhibit,1
-SharedHead,CarrierFeed.kicad_sch,R2504,2,DRIVE,passive,/CarrierFeed/EN_DRIVE_N,DNP / inhibit,1
-SharedHead,CarrierFeed.kicad_sch,R91002,1,A,passive,/VIN_PRI,33k,0
-SharedHead,CarrierFeed.kicad_sch,R91002,2,B,passive,/PRI_RET,33k,0
-SharedHead,CarrierFeed.kicad_sch,R91003,1,A,passive,/RUN12,3k3,0
-SharedHead,CarrierFeed.kicad_sch,R91003,2,B,passive,/HEAD_RET_SHARED,3k3,0
-SharedHead,CarrierFeed.kicad_sch,R91206,1,A,passive,/CarrierFeed/R_PRE,3.3 Ω  ±5%,0
-SharedHead,CarrierFeed.kicad_sch,R91206,2,B,passive,/VIN_PRI,3.3 Ω  ±5%,0
-SharedHead,CarrierFeed.kicad_sch,R91209,1,A,passive,/CarrierFeed/R_BYPASS,47k,0
-SharedHead,CarrierFeed.kicad_sch,R91209,2,B,passive,/VIN_PRI,47k,0
-SharedHead,CarrierFeed.kicad_sch,R91210,1,A,passive,/CarrierFeed/RPLUS_G,47k,0
-SharedHead,CarrierFeed.kicad_sch,R91210,2,B,passive,/CarrierFeed/RPLUS_SS,47k,0
-SharedHead,CarrierFeed.kicad_sch,R91211,1,A,passive,/CarrierFeed/RMINUS_G,47k,0
-SharedHead,CarrierFeed.kicad_sch,R91211,2,B,passive,/CarrierFeed/RMINUS_SS,47k,0
-SharedHead,CarrierFeed.kicad_sch,U91001,1,VIN+,passive,/VIN_PRI,CQB100W8-36S12N,0
-SharedHead,CarrierFeed.kicad_sch,U91001,2,ON/OFF,passive,/CarrierFeed/EN_Q_N,CQB100W8-36S12N,0
-SharedHead,CarrierFeed.kicad_sch,U91001,3,VIN−,passive,/PRI_RET,CQB100W8-36S12N,0
-SharedHead,CarrierFeed.kicad_sch,U91001,4,VOUT−,passive,/HEAD_RET_SHARED,CQB100W8-36S12N,0
-SharedHead,CarrierFeed.kicad_sch,U91001,5,SENSE−,passive,/HEAD_RET_SHARED,CQB100W8-36S12N,0
+SharedHead,CarrierFeed.kicad_sch,Q91206,5,D,passive,R_PRE,BSC035N10NS5,0
+SharedHead,CarrierFeed.kicad_sch,Q91209,1,G,input,/CarrierFeed/R_LIMIT,IPB020N10N5LF,0
+SharedHead,CarrierFeed.kicad_sch,Q91209,2,D_TAB,passive,/CarrierFeed/RUN_DS,IPB020N10N5LF,0
+SharedHead,CarrierFeed.kicad_sch,Q91209,3,S,passive,RUN_IN,IPB020N10N5LF,0
+SharedHead,CarrierFeed.kicad_sch,Q91221,1,G,input,/CarrierFeed/FEED_COIL,2N7002LT1G,0
+SharedHead,CarrierFeed.kicad_sch,Q91221,2,S,passive,/HEAD_RET_SHARED,2N7002LT1G,0
+SharedHead,CarrierFeed.kicad_sch,Q91221,3,D,passive,/CarrierFeed/COIL_N,2N7002LT1G,0
+SharedHead,CarrierFeed.kicad_sch,Q91230,1,G,input,/CarrierFeed/HOLD_RUN,2N7002LT1G,0
+SharedHead,CarrierFeed.kicad_sch,Q91230,2,S,passive,/HEAD_RET_SHARED,2N7002LT1G,0
+SharedHead,CarrierFeed.kicad_sch,Q91230,3,D,passive,/CarrierFeed/SINK91230,2N7002LT1G,0
+SharedHead,CarrierFeed.kicad_sch,Q91231,1,G,input,/CarrierFeed/HOLD_RUN,2N7002LT1G,0
+SharedHead,CarrierFeed.kicad_sch,Q91231,2,S,passive,/HEAD_RET_SHARED,2N7002LT1G,0
+SharedHead,CarrierFeed.kicad_sch,Q91231,3,D,passive,SRC_N,2N7002LT1G,0
+SharedHead,CarrierFeed.kicad_sch,Q91232,1,G,input,SRC_N,BSS84-G,0
+SharedHead,CarrierFeed.kicad_sch,Q91232,2,S,passive,/RUN12,BSS84-G,0
+SharedHead,CarrierFeed.kicad_sch,Q91232,3,D,passive,/CarrierFeed/SRC12,BSS84-G,0
+SharedHead,CarrierFeed.kicad_sch,Q91400,1,G,input,/CarrierFeed/RPD,BSS84-G,0
+SharedHead,CarrierFeed.kicad_sch,Q91400,2,S,passive,/CarrierFeed/RPCAP,BSS84-G,0
+SharedHead,CarrierFeed.kicad_sch,Q91400,3,D,passive,/CarrierFeed/RPPROBE,BSS84-G,0
+SharedHead,CarrierFeed.kicad_sch,Q91420,1,G,input,/CarrierFeed/RND,BSS84-G,0
+SharedHead,CarrierFeed.kicad_sch,Q91420,2,S,passive,/CarrierFeed/RNCAP,BSS84-G,0
+SharedHead,CarrierFeed.kicad_sch,Q91420,3,D,passive,/CarrierFeed/RNPROBE,BSS84-G,0
+SharedHead,CarrierFeed.kicad_sch,R2101,1,A,passive,/CarrierFeed/SUM_HI,0m2 / 4T,0
+SharedHead,CarrierFeed.kicad_sch,R2101,2,KA,passive,/CarrierFeed/SUM_KP,0m2 / 4T,0
+SharedHead,CarrierFeed.kicad_sch,R2101,3,B,passive,/CarrierFeed/BUS48_HEAD,0m2 / 4T,0
+SharedHead,CarrierFeed.kicad_sch,R2101,4,KB,passive,/CarrierFeed/SUM_KN,0m2 / 4T,0
+SharedHead,CarrierFeed.kicad_sch,R2501,1,A,passive,/CarrierFeed/RUN_SW,2m / 4T,0
+SharedHead,CarrierFeed.kicad_sch,R2501,2,KA,passive,/CarrierFeed/AUX_KP,2m / 4T,0
+SharedHead,CarrierFeed.kicad_sch,R2501,3,B,passive,/CarrierFeed/RUN_DS,2m / 4T,0
+SharedHead,CarrierFeed.kicad_sch,R2501,4,KB,passive,/CarrierFeed/AUX_KN,2m / 4T,0
+SharedHead,CarrierFeed.kicad_sch,R2504,1,1,passive,/CarrierFeed/EN_Q_N,DNP / inhibit,1
+SharedHead,CarrierFeed.kicad_sch,R2504,2,2,passive,EN_DRIVE_N,DNP / inhibit,1
+SharedHead,CarrierFeed.kicad_sch,R91002,1,1,passive,/VIN_PRI,7k5,0
+SharedHead,CarrierFeed.kicad_sch,R91002,2,2,passive,/PRI_RET,7k5,0
+SharedHead,CarrierFeed.kicad_sch,R91003,1,1,passive,/RUN12,3k3,0
+SharedHead,CarrierFeed.kicad_sch,R91003,2,2,passive,/HEAD_RET_SHARED,3k3,0
+SharedHead,CarrierFeed.kicad_sch,R91206,1,1,passive,R_PRE,3.3 Ω / 1%,0
+SharedHead,CarrierFeed.kicad_sch,R91206,2,2,passive,/VIN_PRI,3.3 Ω / 1%,0
+SharedHead,CarrierFeed.kicad_sch,R91209,1,1,passive,/CarrierFeed/R_BYPASS,220k,0
+SharedHead,CarrierFeed.kicad_sch,R91209,2,2,passive,/VIN_PRI,220k,0
+SharedHead,CarrierFeed.kicad_sch,R91210,1,1,passive,/CarrierFeed/RPG1,47k,0
+SharedHead,CarrierFeed.kicad_sch,R91210,2,2,passive,RPLUS_SS,47k,0
+SharedHead,CarrierFeed.kicad_sch,R91211,1,1,passive,/CarrierFeed/RNG1,47k,0
+SharedHead,CarrierFeed.kicad_sch,R91211,2,2,passive,RMINUS_SS,47k,0
+SharedHead,CarrierFeed.kicad_sch,R91213,1,1,passive,/CarrierFeed/RPG2,47k,0
+SharedHead,CarrierFeed.kicad_sch,R91213,2,2,passive,RPLUS_SS,47k,0
+SharedHead,CarrierFeed.kicad_sch,R91214,1,1,passive,/CarrierFeed/RNG2,47k,0
+SharedHead,CarrierFeed.kicad_sch,R91214,2,2,passive,RMINUS_SS,47k,0
+SharedHead,CarrierFeed.kicad_sch,R91216,1,1,passive,RUN_IN,100k,0
+SharedHead,CarrierFeed.kicad_sch,R91216,2,2,passive,/HEAD_RET_SHARED,100k,0
+SharedHead,CarrierFeed.kicad_sch,R91217,1,1,passive,/CarrierFeed/R_DRV,10R,0
+SharedHead,CarrierFeed.kicad_sch,R91217,2,2,passive,/CarrierFeed/R_LIMIT,10R,0
+SharedHead,CarrierFeed.kicad_sch,R91218,1,1,passive,/CarrierFeed/R_LIMIT,4700k,0
+SharedHead,CarrierFeed.kicad_sch,R91218,2,2,passive,RUN_IN,4700k,0
+SharedHead,CarrierFeed.kicad_sch,R91219,1,1,passive,RUN_IN,365k,0
+SharedHead,CarrierFeed.kicad_sch,R91219,2,2,passive,/CarrierFeed/FOLDBACK,365k,0
+SharedHead,CarrierFeed.kicad_sch,R91220,1,1,passive,RUN_IN,154k,0
+SharedHead,CarrierFeed.kicad_sch,R91220,2,2,passive,/CarrierFeed/R_FB,154k,0
+SharedHead,CarrierFeed.kicad_sch,R91221,1,1,passive,/CarrierFeed/R_FB,10k,0
+SharedHead,CarrierFeed.kicad_sch,R91221,2,2,passive,/HEAD_RET_SHARED,10k,0
+SharedHead,CarrierFeed.kicad_sch,R91222,1,1,passive,/SYS5,4.7k,0
+SharedHead,CarrierFeed.kicad_sch,R91222,2,2,passive,/CarrierFeed/FEED_N,4.7k,0
+SharedHead,CarrierFeed.kicad_sch,R91223,1,1,passive,/CarrierFeed/FEED_COIL,47k,0
+SharedHead,CarrierFeed.kicad_sch,R91223,2,2,passive,/HEAD_RET_SHARED,47k,0
+SharedHead,CarrierFeed.kicad_sch,R91224,1,1,passive,/SYS5,4.7k,0
+SharedHead,CarrierFeed.kicad_sch,R91224,2,2,passive,/CarrierFeed/SW_SAFE,4.7k,0
+SharedHead,CarrierFeed.kicad_sch,R91225,1,1,passive,/CarrierFeed/SUM_KP,4.7R,0
+SharedHead,CarrierFeed.kicad_sch,R91225,2,2,passive,/CarrierFeed/SUM_GP,4.7R,0
+SharedHead,CarrierFeed.kicad_sch,R91226,1,1,passive,/CarrierFeed/SUM_KN,4.7R,0
+SharedHead,CarrierFeed.kicad_sch,R91226,2,2,passive,/CarrierFeed/SUM_GN,4.7R,0
+SharedHead,CarrierFeed.kicad_sch,R91227,1,1,passive,/CarrierFeed/RUN_SW,100k,0
+SharedHead,CarrierFeed.kicad_sch,R91227,2,2,passive,/HEAD_RET_SHARED,100k,0
+SharedHead,CarrierFeed.kicad_sch,R91228,1,1,passive,/LOCK_COLD,47k,0
+SharedHead,CarrierFeed.kicad_sch,R91228,2,2,passive,/HEAD_RET_SHARED,47k,0
+SharedHead,CarrierFeed.kicad_sch,R91230,1,1,passive,/SYS5,510R,0
+SharedHead,CarrierFeed.kicad_sch,R91230,2,2,passive,/CarrierFeed/LED91230,510R,0
+SharedHead,CarrierFeed.kicad_sch,R91231,1,1,passive,/RUN12,22k,0
+SharedHead,CarrierFeed.kicad_sch,R91231,2,2,passive,SRC_N,22k,0
+SharedHead,CarrierFeed.kicad_sch,R91232,1,1,passive,/CarrierFeed/SRC12,27k,0
+SharedHead,CarrierFeed.kicad_sch,R91232,2,2,passive,/SOURCE_OK,27k,0
+SharedHead,CarrierFeed.kicad_sch,R91233,1,1,passive,/SOURCE_OK,10k,0
+SharedHead,CarrierFeed.kicad_sch,R91233,2,2,passive,/HEAD_RET_SHARED,10k,0
+SharedHead,CarrierFeed.kicad_sch,R91240,1,1,passive,/SYS5,4.7k,0
+SharedHead,CarrierFeed.kicad_sch,R91240,2,2,passive,/CarrierFeed/DIAG_OK,4.7k,0
+SharedHead,CarrierFeed.kicad_sch,R91241,1,1,passive,/VIN_PRI,200k,0
+SharedHead,CarrierFeed.kicad_sch,R91241,2,2,passive,/CarrierFeed/PRI_DIV,200k,0
+SharedHead,CarrierFeed.kicad_sch,R91242,1,1,passive,/CarrierFeed/PRI_DIV,1k,0
+SharedHead,CarrierFeed.kicad_sch,R91242,2,2,passive,/PRI_RET,1k,0
+SharedHead,CarrierFeed.kicad_sch,R91243,1,1,passive,/CarrierFeed/BUS48_HEAD,200k,0
+SharedHead,CarrierFeed.kicad_sch,R91243,2,2,passive,/CarrierFeed/BUS_DIV,200k,0
+SharedHead,CarrierFeed.kicad_sch,R91244,1,1,passive,/CarrierFeed/BUS_DIV,1k,0
+SharedHead,CarrierFeed.kicad_sch,R91244,2,2,passive,/HEAD_RET_SHARED,1k,0
+SharedHead,CarrierFeed.kicad_sch,R91245,1,1,passive,/CarrierFeed/BUS_FB,10k,0
+SharedHead,CarrierFeed.kicad_sch,R91245,2,2,passive,/HEAD_RET_SHARED,10k,0
+SharedHead,CarrierFeed.kicad_sch,R91246,1,1,passive,/CarrierFeed/BUS_X8,70k,0
+SharedHead,CarrierFeed.kicad_sch,R91246,2,2,passive,/CarrierFeed/BUS_FB,70k,0
+SharedHead,CarrierFeed.kicad_sch,R91247,1,1,passive,/CarrierFeed/V_N,2k,0
+SharedHead,CarrierFeed.kicad_sch,R91247,2,2,passive,/CarrierFeed/SUM_POS,2k,0
+SharedHead,CarrierFeed.kicad_sch,R91248,1,1,passive,/CarrierFeed/BUS_X8,8k,0
+SharedHead,CarrierFeed.kicad_sch,R91248,2,2,passive,/CarrierFeed/SUM_POS,8k,0
+SharedHead,CarrierFeed.kicad_sch,R91249,1,1,passive,/SYS5,480k,0
+SharedHead,CarrierFeed.kicad_sch,R91249,2,2,passive,/CarrierFeed/SUM_POS,480k,0
+SharedHead,CarrierFeed.kicad_sch,R91250,1,1,passive,/CarrierFeed/SUM_POS,53.3k,0
+SharedHead,CarrierFeed.kicad_sch,R91250,2,2,passive,/HEAD_RET_SHARED,53.3k,0
+SharedHead,CarrierFeed.kicad_sch,R91251,1,1,passive,/CarrierFeed/V_P,2k,0
+SharedHead,CarrierFeed.kicad_sch,R91251,2,2,passive,/CarrierFeed/SUM_NEG,2k,0
+SharedHead,CarrierFeed.kicad_sch,R91252,1,1,passive,/CarrierFeed/SUM_NEG,8k,0
+SharedHead,CarrierFeed.kicad_sch,R91252,2,2,passive,/HEAD_RET_SHARED,8k,0
+SharedHead,CarrierFeed.kicad_sch,R91253,1,1,passive,/CarrierFeed/DV_RAW,48k,0
+SharedHead,CarrierFeed.kicad_sch,R91253,2,2,passive,/CarrierFeed/SUM_NEG,48k,0
+SharedHead,CarrierFeed.kicad_sch,R91254,1,1,passive,/CarrierFeed/DV_RAW,1k,0
+SharedHead,CarrierFeed.kicad_sch,R91254,2,2,passive,/CarrierFeed/DELTA,1k,0
+SharedHead,CarrierFeed.kicad_sch,R91260,1,1,passive,/CarrierFeed/AUX_KP,4.7R,0
+SharedHead,CarrierFeed.kicad_sch,R91260,2,2,passive,/CarrierFeed/RIP,4.7R,0
+SharedHead,CarrierFeed.kicad_sch,R91261,1,1,passive,/CarrierFeed/AUX_KN,4.7R,0
+SharedHead,CarrierFeed.kicad_sch,R91261,2,2,passive,/CarrierFeed/RIN,4.7R,0
+SharedHead,CarrierFeed.kicad_sch,R91262,1,1,passive,/SYS5,10.4k,0
+SharedHead,CarrierFeed.kicad_sch,R91262,2,2,passive,/CarrierFeed/I_MIN,10.4k,0
+SharedHead,CarrierFeed.kicad_sch,R91263,1,1,passive,/CarrierFeed/I_MIN,10k,0
+SharedHead,CarrierFeed.kicad_sch,R91263,2,2,passive,/HEAD_RET_SHARED,10k,0
+SharedHead,CarrierFeed.kicad_sch,R91264,1,1,passive,/SYS5,3.57k,0
+SharedHead,CarrierFeed.kicad_sch,R91264,2,2,passive,/CarrierFeed/I_MAX,3.57k,0
+SharedHead,CarrierFeed.kicad_sch,R91265,1,1,passive,/CarrierFeed/I_MAX,10k,0
+SharedHead,CarrierFeed.kicad_sch,R91265,2,2,passive,/HEAD_RET_SHARED,10k,0
+SharedHead,CarrierFeed.kicad_sch,R91266,1,1,passive,/SYS5,10k,0
+SharedHead,CarrierFeed.kicad_sch,R91266,2,2,passive,/CarrierFeed/COARSE_V,10k,0
+SharedHead,CarrierFeed.kicad_sch,R91267,1,1,passive,/CarrierFeed/COARSE_V,18.7k,0
+SharedHead,CarrierFeed.kicad_sch,R91267,2,2,passive,/HEAD_RET_SHARED,18.7k,0
+SharedHead,CarrierFeed.kicad_sch,R91268,1,1,passive,/SYS5,73.2k,0
+SharedHead,CarrierFeed.kicad_sch,R91268,2,2,passive,/CarrierFeed/FINE_V,73.2k,0
+SharedHead,CarrierFeed.kicad_sch,R91269,1,1,passive,/CarrierFeed/FINE_V,10k,0
+SharedHead,CarrierFeed.kicad_sch,R91269,2,2,passive,/HEAD_RET_SHARED,10k,0
+SharedHead,CarrierFeed.kicad_sch,R91270,1,1,passive,/SYS5,10k,0
+SharedHead,CarrierFeed.kicad_sch,R91270,2,2,passive,/CarrierFeed/COARSE,10k,0
+SharedHead,CarrierFeed.kicad_sch,R91271,1,1,passive,/SYS5,10k,0
+SharedHead,CarrierFeed.kicad_sch,R91271,2,2,passive,/CarrierFeed/FINE,10k,0
+SharedHead,CarrierFeed.kicad_sch,R91280,1,1,passive,/CarrierFeed/SET91280,210k,0
+SharedHead,CarrierFeed.kicad_sch,R91280,2,2,passive,/HEAD_RET_SHARED,210k,0
+SharedHead,CarrierFeed.kicad_sch,R91281,1,1,passive,/SYS5,715k,0
+SharedHead,CarrierFeed.kicad_sch,R91281,2,2,passive,/CarrierFeed/DIV91280,715k,0
+SharedHead,CarrierFeed.kicad_sch,R91282,1,1,passive,/CarrierFeed/DIV91280,280k,0
+SharedHead,CarrierFeed.kicad_sch,R91282,2,2,passive,/HEAD_RET_SHARED,280k,0
+SharedHead,CarrierFeed.kicad_sch,R91283,1,1,passive,/CarrierFeed/SET91283,124k,0
+SharedHead,CarrierFeed.kicad_sch,R91283,2,2,passive,/HEAD_RET_SHARED,124k,0
+SharedHead,CarrierFeed.kicad_sch,R91284,1,1,passive,/SYS5,715k,0
+SharedHead,CarrierFeed.kicad_sch,R91284,2,2,passive,/CarrierFeed/DIV91283,715k,0
+SharedHead,CarrierFeed.kicad_sch,R91285,1,1,passive,/CarrierFeed/DIV91283,280k,0
+SharedHead,CarrierFeed.kicad_sch,R91285,2,2,passive,/HEAD_RET_SHARED,280k,0
+SharedHead,CarrierFeed.kicad_sch,R91286,1,1,passive,/CLK_PROOF,47k,0
+SharedHead,CarrierFeed.kicad_sch,R91286,2,2,passive,/HEAD_RET_SHARED,47k,0
+SharedHead,CarrierFeed.kicad_sch,R91287,1,1,passive,/XFER_REQ,47k,0
+SharedHead,CarrierFeed.kicad_sch,R91287,2,2,passive,/HEAD_RET_SHARED,47k,0
+SharedHead,CarrierFeed.kicad_sch,R91288,1,1,passive,/M1_CLEAR,47k,0
+SharedHead,CarrierFeed.kicad_sch,R91288,2,2,passive,/HEAD_RET_SHARED,47k,0
+SharedHead,CarrierFeed.kicad_sch,R91298,1,1,passive,/CarrierFeed/R_PAIR,47k,0
+SharedHead,CarrierFeed.kicad_sch,R91298,2,2,passive,/HEAD_RET_SHARED,47k,0
+SharedHead,CarrierFeed.kicad_sch,R91299,1,1,passive,/CarrierFeed/R_DRIVE,DNP / inhibit,1
+SharedHead,CarrierFeed.kicad_sch,R91299,2,2,passive,/CarrierFeed/R_PAIR,DNP / inhibit,1
+SharedHead,CarrierFeed.kicad_sch,R91400,1,1,passive,/CarrierFeed/RPRESP,499k,0
+SharedHead,CarrierFeed.kicad_sch,R91400,2,2,passive,RPLUS_SS,499k,0
+SharedHead,CarrierFeed.kicad_sch,R91401,1,1,passive,/SYS5,4.7k,0
+SharedHead,CarrierFeed.kicad_sch,R91401,2,2,passive,/CarrierFeed/RPA,4.7k,0
+SharedHead,CarrierFeed.kicad_sch,R91402,1,1,passive,/SYS5,4.7k,0
+SharedHead,CarrierFeed.kicad_sch,R91402,2,2,passive,/CarrierFeed/RPB,4.7k,0
+SharedHead,CarrierFeed.kicad_sch,R91403,1,1,passive,/CarrierFeed/RPD,4.7R,0
+SharedHead,CarrierFeed.kicad_sch,R91403,2,2,passive,/CarrierFeed/RPG1,4.7R,0
+SharedHead,CarrierFeed.kicad_sch,R91404,1,1,passive,/CarrierFeed/RPD,4.7R,0
+SharedHead,CarrierFeed.kicad_sch,R91404,2,2,passive,/CarrierFeed/RPG2,4.7R,0
+SharedHead,CarrierFeed.kicad_sch,R91405,1,1,passive,/CarrierFeed/RP5,2.2k,0
+SharedHead,CarrierFeed.kicad_sch,R91405,2,2,passive,/CarrierFeed/RPCAP,2.2k,0
+SharedHead,CarrierFeed.kicad_sch,R91406,1,1,passive,/CarrierFeed/RPPROBE,22R,0
+SharedHead,CarrierFeed.kicad_sch,R91406,2,2,passive,/CarrierFeed/RPD1,22R,0
+SharedHead,CarrierFeed.kicad_sch,R91407,1,1,passive,/CarrierFeed/RP5,22k,0
+SharedHead,CarrierFeed.kicad_sch,R91407,2,2,passive,/CarrierFeed/RPD1,22k,0
+SharedHead,CarrierFeed.kicad_sch,R91408,1,1,passive,/CarrierFeed/RPD1,22k,0
+SharedHead,CarrierFeed.kicad_sch,R91408,2,2,passive,/CarrierFeed/RPM1,22k,0
+SharedHead,CarrierFeed.kicad_sch,R91409,1,1,passive,/CarrierFeed/RPM1,33k,0
+SharedHead,CarrierFeed.kicad_sch,R91409,2,2,passive,RPLUS_SS,33k,0
+SharedHead,CarrierFeed.kicad_sch,R91410,1,1,passive,/CarrierFeed/RPPROBE,22R,0
+SharedHead,CarrierFeed.kicad_sch,R91410,2,2,passive,/CarrierFeed/RPD2,22R,0
+SharedHead,CarrierFeed.kicad_sch,R91411,1,1,passive,/CarrierFeed/RP5,22k,0
+SharedHead,CarrierFeed.kicad_sch,R91411,2,2,passive,/CarrierFeed/RPD2,22k,0
+SharedHead,CarrierFeed.kicad_sch,R91412,1,1,passive,/CarrierFeed/RPD2,22k,0
+SharedHead,CarrierFeed.kicad_sch,R91412,2,2,passive,/CarrierFeed/RPM2,22k,0
+SharedHead,CarrierFeed.kicad_sch,R91413,1,1,passive,/CarrierFeed/RPM2,33k,0
+SharedHead,CarrierFeed.kicad_sch,R91413,2,2,passive,RPLUS_SS,33k,0
+SharedHead,CarrierFeed.kicad_sch,R91420,1,1,passive,/CarrierFeed/RNRESP,499k,0
+SharedHead,CarrierFeed.kicad_sch,R91420,2,2,passive,RMINUS_SS,499k,0
+SharedHead,CarrierFeed.kicad_sch,R91421,1,1,passive,/SYS5,4.7k,0
+SharedHead,CarrierFeed.kicad_sch,R91421,2,2,passive,/CarrierFeed/RNA,4.7k,0
+SharedHead,CarrierFeed.kicad_sch,R91422,1,1,passive,/SYS5,4.7k,0
+SharedHead,CarrierFeed.kicad_sch,R91422,2,2,passive,/CarrierFeed/RNB,4.7k,0
+SharedHead,CarrierFeed.kicad_sch,R91423,1,1,passive,/CarrierFeed/RND,4.7R,0
+SharedHead,CarrierFeed.kicad_sch,R91423,2,2,passive,/CarrierFeed/RNG1,4.7R,0
+SharedHead,CarrierFeed.kicad_sch,R91424,1,1,passive,/CarrierFeed/RND,4.7R,0
+SharedHead,CarrierFeed.kicad_sch,R91424,2,2,passive,/CarrierFeed/RNG2,4.7R,0
+SharedHead,CarrierFeed.kicad_sch,R91425,1,1,passive,/CarrierFeed/RN5,2.2k,0
+SharedHead,CarrierFeed.kicad_sch,R91425,2,2,passive,/CarrierFeed/RNCAP,2.2k,0
+SharedHead,CarrierFeed.kicad_sch,R91426,1,1,passive,/CarrierFeed/RNPROBE,22R,0
+SharedHead,CarrierFeed.kicad_sch,R91426,2,2,passive,/CarrierFeed/RND1,22R,0
+SharedHead,CarrierFeed.kicad_sch,R91427,1,1,passive,/CarrierFeed/RN5,22k,0
+SharedHead,CarrierFeed.kicad_sch,R91427,2,2,passive,/CarrierFeed/RND1,22k,0
+SharedHead,CarrierFeed.kicad_sch,R91428,1,1,passive,/CarrierFeed/RND1,22k,0
+SharedHead,CarrierFeed.kicad_sch,R91428,2,2,passive,/CarrierFeed/RNM1,22k,0
+SharedHead,CarrierFeed.kicad_sch,R91429,1,1,passive,/CarrierFeed/RNM1,33k,0
+SharedHead,CarrierFeed.kicad_sch,R91429,2,2,passive,RMINUS_SS,33k,0
+SharedHead,CarrierFeed.kicad_sch,R91430,1,1,passive,/CarrierFeed/RNPROBE,22R,0
+SharedHead,CarrierFeed.kicad_sch,R91430,2,2,passive,/CarrierFeed/RND2,22R,0
+SharedHead,CarrierFeed.kicad_sch,R91431,1,1,passive,/CarrierFeed/RN5,22k,0
+SharedHead,CarrierFeed.kicad_sch,R91431,2,2,passive,/CarrierFeed/RND2,22k,0
+SharedHead,CarrierFeed.kicad_sch,R91432,1,1,passive,/CarrierFeed/RND2,22k,0
+SharedHead,CarrierFeed.kicad_sch,R91432,2,2,passive,/CarrierFeed/RNM2,22k,0
+SharedHead,CarrierFeed.kicad_sch,R91433,1,1,passive,/CarrierFeed/RNM2,33k,0
+SharedHead,CarrierFeed.kicad_sch,R91433,2,2,passive,RMINUS_SS,33k,0
+SharedHead,CarrierFeed.kicad_sch,R91440,1,1,passive,/CarrierFeed/RBRESP,499k,0
+SharedHead,CarrierFeed.kicad_sch,R91440,2,2,passive,/VIN_PRI,499k,0
+SharedHead,CarrierFeed.kicad_sch,R91441,1,1,passive,/SYS5,4.7k,0
+SharedHead,CarrierFeed.kicad_sch,R91441,2,2,passive,/CarrierFeed/RBA,4.7k,0
+SharedHead,CarrierFeed.kicad_sch,R91442,1,1,passive,/SYS5,4.7k,0
+SharedHead,CarrierFeed.kicad_sch,R91442,2,2,passive,/CarrierFeed/RBB,4.7k,0
+SharedHead,CarrierFeed.kicad_sch,R91443,1,1,passive,/CarrierFeed/RBD,27k,0
+SharedHead,CarrierFeed.kicad_sch,R91443,2,2,passive,/CarrierFeed/R_BYPASS,27k,0
+SharedHead,CarrierFeed.kicad_sch,R91444,1,1,passive,/CarrierFeed/R_BYPASS,330k,0
+SharedHead,CarrierFeed.kicad_sch,R91444,2,2,passive,/CarrierFeed/RBM2,330k,0
+SharedHead,CarrierFeed.kicad_sch,R91445,1,1,passive,/CarrierFeed/RBM2,10k,0
+SharedHead,CarrierFeed.kicad_sch,R91445,2,2,passive,/VIN_PRI,10k,0
+SharedHead,CarrierFeed.kicad_sch,R91446,1,1,passive,R_PRE,4.02k,0
+SharedHead,CarrierFeed.kicad_sch,R91446,2,2,passive,/CarrierFeed/RBLIM,4.02k,0
+SharedHead,CarrierFeed.kicad_sch,R91447,1,1,passive,/CarrierFeed/RBLIM,4.02k,0
+SharedHead,CarrierFeed.kicad_sch,R91447,2,2,passive,/CarrierFeed/RBM1,4.02k,0
+SharedHead,CarrierFeed.kicad_sch,R91448,1,1,passive,/CarrierFeed/RB5,1M,0
+SharedHead,CarrierFeed.kicad_sch,R91448,2,2,passive,/CarrierFeed/RBM1,1M,0
+SharedHead,CarrierFeed.kicad_sch,R91449,1,1,passive,/SYS5,4.7k,0
+SharedHead,CarrierFeed.kicad_sch,R91449,2,2,passive,/CarrierFeed/RPG,4.7k,0
+SharedHead,CarrierFeed.kicad_sch,R91450,1,1,passive,/CarrierFeed/RB_RETURN,47R,0
+SharedHead,CarrierFeed.kicad_sch,R91450,2,2,passive,/CarrierFeed/RBD,47R,0
+SharedHead,CarrierFeed.kicad_sch,R91480,1,1,passive,/CarrierFeed/K_CMD,47k,0
+SharedHead,CarrierFeed.kicad_sch,R91480,2,2,passive,/HEAD_RET_SHARED,47k,0
+SharedHead,CarrierFeed.kicad_sch,R91481,1,1,passive,/CarrierFeed/ARM_EDGE,47k,0
+SharedHead,CarrierFeed.kicad_sch,R91481,2,2,passive,/HEAD_RET_SHARED,47k,0
+SharedHead,CarrierFeed.kicad_sch,R91482,1,1,passive,/CarrierFeed/CUT_CMD,47k,0
+SharedHead,CarrierFeed.kicad_sch,R91482,2,2,passive,/HEAD_RET_SHARED,47k,0
+SharedHead,CarrierFeed.kicad_sch,R91483,1,1,passive,/CarrierFeed/R_KEEP,47k,0
+SharedHead,CarrierFeed.kicad_sch,R91483,2,2,passive,/HEAD_RET_SHARED,47k,0
+SharedHead,CarrierFeed.kicad_sch,R91484,1,1,passive,/CarrierFeed/BY_CMD,47k,0
+SharedHead,CarrierFeed.kicad_sch,R91484,2,2,passive,/HEAD_RET_SHARED,47k,0
+SharedHead,CarrierFeed.kicad_sch,R91485,1,1,passive,/CarrierFeed/CONFIRM,47k,0
+SharedHead,CarrierFeed.kicad_sch,R91485,2,2,passive,/HEAD_RET_SHARED,47k,0
+SharedHead,CarrierFeed.kicad_sch,R91486,1,1,passive,/CarrierFeed/TRAIN_CMD,47k,0
+SharedHead,CarrierFeed.kicad_sch,R91486,2,2,passive,/HEAD_RET_SHARED,47k,0
+SharedHead,CarrierFeed.kicad_sch,R91487,1,1,passive,H_HEAD_TRAIN,47k,0
+SharedHead,CarrierFeed.kicad_sch,R91487,2,2,passive,/HEAD_RET_SHARED,47k,0
+SharedHead,CarrierFeed.kicad_sch,R91488,1,1,passive,/CarrierFeed/DELTA,10k,0
+SharedHead,CarrierFeed.kicad_sch,R91488,2,2,passive,/CarrierFeed/ADC_DV,10k,0
+SharedHead,CarrierFeed.kicad_sch,R91489,1,1,passive,/RUN_VALID,20k,0
+SharedHead,CarrierFeed.kicad_sch,R91489,2,2,passive,/HEAD_RET_SHARED,20k,0
+SharedHead,CarrierFeed.kicad_sch,U91001,1,VIN+,input,/VIN_PRI,CQB100W8-36S12N,0
+SharedHead,CarrierFeed.kicad_sch,U91001,2,ON_OFF,input,/CarrierFeed/EN_Q_N,CQB100W8-36S12N,0
+SharedHead,CarrierFeed.kicad_sch,U91001,3,VIN-,input,/PRI_RET,CQB100W8-36S12N,0
+SharedHead,CarrierFeed.kicad_sch,U91001,4,VOUT-,power_out,/HEAD_RET_SHARED,CQB100W8-36S12N,0
+SharedHead,CarrierFeed.kicad_sch,U91001,5,SENSE-,passive,/HEAD_RET_SHARED,CQB100W8-36S12N,0
 SharedHead,CarrierFeed.kicad_sch,U91001,6,TRIM,passive+no_connect,unconnected-(U91001-TRIM-Pad6),CQB100W8-36S12N,0
 SharedHead,CarrierFeed.kicad_sch,U91001,7,SENSE+,passive,/RUN12,CQB100W8-36S12N,0
 SharedHead,CarrierFeed.kicad_sch,U91001,8,VOUT+,power_out,/RUN12,CQB100W8-36S12N,0
-SharedHead,CarrierFeed.kicad_sch,U91011,1,SUM+,passive,/CarrierFeed/SUM_KP,Bus guard and 9–11 A limiter,0
-SharedHead,CarrierFeed.kicad_sch,U91011,10,MIRROR,input,/CarrierFeed/FEED_MIRROR,Bus guard and 9–11 A limiter,0
-SharedHead,CarrierFeed.kicad_sch,U91011,11,OFF,input,/COLD_OPEN,Bus guard and 9–11 A limiter,0
-SharedHead,CarrierFeed.kicad_sch,U91011,12,VIN_+,input,/VIN_PRI,Bus guard and 9–11 A limiter,0
-SharedHead,CarrierFeed.kicad_sch,U91011,13,VIN_−,input,/PRI_RET,Bus guard and 9–11 A limiter,0
-SharedHead,CarrierFeed.kicad_sch,U91011,14,PRE,input,/CarrierFeed/R_PRE,Bus guard and 9–11 A limiter,0
-SharedHead,CarrierFeed.kicad_sch,U91011,15,FEED,input,/CarrierFeed/RUN_IN,Bus guard and 9–11 A limiter,0
-SharedHead,CarrierFeed.kicad_sch,U91011,16,K2501,output,/CarrierFeed/FEED_DRIVE,Bus guard and 9–11 A limiter,0
-SharedHead,CarrierFeed.kicad_sch,U91011,17,G+,output,/CarrierFeed/RPLUS_G,Bus guard and 9–11 A limiter,0
-SharedHead,CarrierFeed.kicad_sch,U91011,18,SS+,passive,/CarrierFeed/RPLUS_SS,Bus guard and 9–11 A limiter,0
-SharedHead,CarrierFeed.kicad_sch,U91011,19,G−,output,/CarrierFeed/RMINUS_G,Bus guard and 9–11 A limiter,0
-SharedHead,CarrierFeed.kicad_sch,U91011,2,SUM−,passive,/CarrierFeed/SUM_KN,Bus guard and 9–11 A limiter,0
-SharedHead,CarrierFeed.kicad_sch,U91011,20,SS−,passive,/CarrierFeed/RMINUS_SS,Bus guard and 9–11 A limiter,0
-SharedHead,CarrierFeed.kicad_sch,U91011,21,BYPASS,output,/CarrierFeed/R_BYPASS,Bus guard and 9–11 A limiter,0
-SharedHead,CarrierFeed.kicad_sch,U91011,22,SRC,passive,/VIN_PRI,Bus guard and 9–11 A limiter,0
-SharedHead,CarrierFeed.kicad_sch,U91011,23,BREAK,output,/LOCK_COLD,Bus guard and 9–11 A limiter,0
-SharedHead,CarrierFeed.kicad_sch,U91011,24,PROVED,output,/RUN_VALID,Bus guard and 9–11 A limiter,0
-SharedHead,CarrierFeed.kicad_sch,U91011,25,RAMP,output,/CarrierFeed/RUN_GATE_OK,Bus guard and 9–11 A limiter,0
-SharedHead,CarrierFeed.kicad_sch,U91011,3,AUX+,passive,/CarrierFeed/AUX_KP,Bus guard and 9–11 A limiter,0
-SharedHead,CarrierFeed.kicad_sch,U91011,4,AUX−,passive,/CarrierFeed/AUX_KN,Bus guard and 9–11 A limiter,0
-SharedHead,CarrierFeed.kicad_sch,U91011,5,BUS,passive,/CarrierFeed/BUS48_HEAD,Bus guard and 9–11 A limiter,0
-SharedHead,CarrierFeed.kicad_sch,U91011,6,RTN,passive,/HEAD_RET_SHARED,Bus guard and 9–11 A limiter,0
-SharedHead,CarrierFeed.kicad_sch,U91011,7,VCC,power_in,/RUN12,Bus guard and 9–11 A limiter,0
-SharedHead,CarrierFeed.kicad_sch,U91011,8,REQUEST,input,/XFER_REQ,Bus guard and 9–11 A limiter,0
-SharedHead,CarrierFeed.kicad_sch,U91011,9,CLOCK,input,/CLK_PROOF,Bus guard and 9–11 A limiter,0
-SharedHead,CarrierFeed.kicad_sch,X91012,1,IN,passive,/VIN_PRI,Primary enable and isolation,0
-SharedHead,CarrierFeed.kicad_sch,X91012,2,LOCAL,passive,/PRI_RET,Primary enable and isolation,0
-SharedHead,CarrierFeed.kicad_sch,X91012,3,START,input,/COLD_READY,Primary enable and isolation,0
-SharedHead,CarrierFeed.kicad_sch,X91012,4,BREAK,input,/LOCK_COLD,Primary enable and isolation,0
-SharedHead,CarrierFeed.kicad_sch,X91012,5,RAMP,input,/CarrierFeed/RUN_GATE_OK,Primary enable and isolation,0
-SharedHead,CarrierFeed.kicad_sch,X91012,6,RUN,input,/RUN_VALID,Primary enable and isolation,0
-SharedHead,CarrierFeed.kicad_sch,X91012,7,SINK,open_collector,/CarrierFeed/EN_DRIVE_N,Primary enable and isolation,0
-SharedHead,CarrierFeed.kicad_sch,X91012,8,GOOD,output,/SOURCE_OK,Primary enable and isolation,0
-SharedHead,CarrierFeed.kicad_sch,X91013,1,IN,input,/CarrierFeed/RUN_IN,Off-state proof,0
-SharedHead,CarrierFeed.kicad_sch,X91013,2,RTN,passive,/HEAD_RET_SHARED,Off-state proof,0
-SharedHead,CarrierFeed.kicad_sch,X91013,3,SRC+,input,/CarrierFeed/RPLUS_SS,Off-state proof,0
-SharedHead,CarrierFeed.kicad_sch,X91013,4,SRC−,input,/CarrierFeed/RMINUS_SS,Off-state proof,0
-SharedHead,CarrierFeed.kicad_sch,X91013,5,PRE,input,/CarrierFeed/R_PRE,Off-state proof,0
-SharedHead,CarrierFeed.kicad_sch,X91013,6,OUT+,input,/VIN_PRI,Off-state proof,0
-SharedHead,CarrierFeed.kicad_sch,X91013,7,OUT−,input,/PRI_RET,Off-state proof,0
-SharedHead,CarrierFeed.kicad_sch,X91013,8,K_AUX,passive,/CarrierFeed/FEED_MIRROR,Off-state proof,0
-SharedHead,CarrierFeed.kicad_sch,X91013,9,OFF,passive,/RUN_OPEN,Off-state proof,0
-SharedHead,ColdSwitch.kicad_sch,C91101,1,A,passive,/ColdSwitch/HOT_TIME,10n,0
-SharedHead,ColdSwitch.kicad_sch,C91101,2,B,passive,/START_N,10n,0
-SharedHead,ColdSwitch.kicad_sch,C91102,1,A,passive,/START_P,100n 100V,0
-SharedHead,ColdSwitch.kicad_sch,C91102,2,B,passive,/START_N,100n 100V,0
+SharedHead,CarrierFeed.kicad_sch,U91011,1,SOURCE,input,RUN_IN,LTC4286AUK#PBF,0
+SharedHead,CarrierFeed.kicad_sch,U91011,10,VIN,input,/CarrierFeed/RUN_SW,LTC4286AUK#PBF,0
+SharedHead,CarrierFeed.kicad_sch,U91011,11,UV,input,/CarrierFeed/HS_V,LTC4286AUK#PBF,0
+SharedHead,CarrierFeed.kicad_sch,U91011,12,OV,input,/HEAD_RET_SHARED,LTC4286AUK#PBF,0
+SharedHead,CarrierFeed.kicad_sch,U91011,13,INTVCC,power_out,/CarrierFeed/HS_V,LTC4286AUK#PBF,0
+SharedHead,CarrierFeed.kicad_sch,U91011,14,GND,power_in,/HEAD_RET_SHARED,LTC4286AUK#PBF,0
+SharedHead,CarrierFeed.kicad_sch,U91011,15,DVCC,power_out,/CarrierFeed/HS_D,LTC4286AUK#PBF,0
+SharedHead,CarrierFeed.kicad_sch,U91011,16,ADR0,input,/HEAD_RET_SHARED,LTC4286AUK#PBF,0
+SharedHead,CarrierFeed.kicad_sch,U91011,17,ADR1,input,/HEAD_RET_SHARED,LTC4286AUK#PBF,0
+SharedHead,CarrierFeed.kicad_sch,U91011,18,NC,passive+no_connect,unconnected-(U91011-NC-Pad18),LTC4286AUK#PBF,0
+SharedHead,CarrierFeed.kicad_sch,U91011,19,CFIG3,input,/HEAD_RET_SHARED,LTC4286AUK#PBF,0
+SharedHead,CarrierFeed.kicad_sch,U91011,2,DNC,passive+no_connect,unconnected-(U91011-DNC-Pad2),LTC4286AUK#PBF,0
+SharedHead,CarrierFeed.kicad_sch,U91011,20,TMR,passive,/CarrierFeed/OC_TIME,LTC4286AUK#PBF,0
+SharedHead,CarrierFeed.kicad_sch,U91011,21,CFIG4,input,/HEAD_RET_SHARED,LTC4286AUK#PBF,0
+SharedHead,CarrierFeed.kicad_sch,U91011,22,DNC,passive+no_connect,unconnected-(U91011-DNC-Pad22),LTC4286AUK#PBF,0
+SharedHead,CarrierFeed.kicad_sch,U91011,23,EN,input,/CarrierFeed/HS_V,LTC4286AUK#PBF,0
+SharedHead,CarrierFeed.kicad_sch,U91011,24,CFIG5,input,/HEAD_RET_SHARED,LTC4286AUK#PBF,0
+SharedHead,CarrierFeed.kicad_sch,U91011,25,ISET,input,/CarrierFeed/HS_V,LTC4286AUK#PBF,0
+SharedHead,CarrierFeed.kicad_sch,U91011,26,CFIG6,input,/HEAD_RET_SHARED,LTC4286AUK#PBF,0
+SharedHead,CarrierFeed.kicad_sch,U91011,27,SCL,input,/CarrierFeed/HS_D,LTC4286AUK#PBF,0
+SharedHead,CarrierFeed.kicad_sch,U91011,28,SDAI,input,/CarrierFeed/HS_D,LTC4286AUK#PBF,0
+SharedHead,CarrierFeed.kicad_sch,U91011,29,SDAO,open_collector+no_connect,unconnected-(U91011-SDAO-Pad29),LTC4286AUK#PBF,0
+SharedHead,CarrierFeed.kicad_sch,U91011,3,GATE,output,/CarrierFeed/R_DRV,LTC4286AUK#PBF,0
+SharedHead,CarrierFeed.kicad_sch,U91011,30,GPIO8,passive,/HEAD_RET_SHARED,LTC4286AUK#PBF,0
+SharedHead,CarrierFeed.kicad_sch,U91011,31,GPIO7,passive,/HEAD_RET_SHARED,LTC4286AUK#PBF,0
+SharedHead,CarrierFeed.kicad_sch,U91011,32,GPIO6,input,/HEAD_RET_SHARED,LTC4286AUK#PBF,0
+SharedHead,CarrierFeed.kicad_sch,U91011,33,GPIO5,passive+no_connect,unconnected-(U91011-GPIO5-Pad33),LTC4286AUK#PBF,0
+SharedHead,CarrierFeed.kicad_sch,U91011,34,GPIO4,passive,/HEAD_RET_SHARED,LTC4286AUK#PBF,0
+SharedHead,CarrierFeed.kicad_sch,U91011,35,GPIO3,passive,/HEAD_RET_SHARED,LTC4286AUK#PBF,0
+SharedHead,CarrierFeed.kicad_sch,U91011,36,GPIO2,open_collector,/CarrierFeed/SW_SAFE,LTC4286AUK#PBF,0
+SharedHead,CarrierFeed.kicad_sch,U91011,37,GPIO1,open_collector,/CarrierFeed/FEED_N,LTC4286AUK#PBF,0
+SharedHead,CarrierFeed.kicad_sch,U91011,38,FB,input,/CarrierFeed/R_FB,LTC4286AUK#PBF,0
+SharedHead,CarrierFeed.kicad_sch,U91011,39,VDSFB,passive,/CarrierFeed/FOLDBACK,LTC4286AUK#PBF,0
+SharedHead,CarrierFeed.kicad_sch,U91011,4,ADC-,input,/CarrierFeed/AUX_KN,LTC4286AUK#PBF,0
+SharedHead,CarrierFeed.kicad_sch,U91011,40,PAD,power_in,/HEAD_RET_SHARED,LTC4286AUK#PBF,0
+SharedHead,CarrierFeed.kicad_sch,U91011,5,SENSE-,input,/CarrierFeed/AUX_KN,LTC4286AUK#PBF,0
+SharedHead,CarrierFeed.kicad_sch,U91011,6,SENSE+,input,/CarrierFeed/AUX_KP,LTC4286AUK#PBF,0
+SharedHead,CarrierFeed.kicad_sch,U91011,7,ADC+,input,/CarrierFeed/AUX_KP,LTC4286AUK#PBF,0
+SharedHead,CarrierFeed.kicad_sch,U91011,8,CFIG1,input,/CarrierFeed/RUN_SW,LTC4286AUK#PBF,0
+SharedHead,CarrierFeed.kicad_sch,U91011,9,CFIG2,input,/CarrierFeed/RUN_SW,LTC4286AUK#PBF,0
+SharedHead,CarrierFeed.kicad_sch,U91222,1,GND,power_in,/HEAD_RET_SHARED,TLV809EA46DBZR,0
+SharedHead,CarrierFeed.kicad_sch,U91222,2,RESETn,output,/CarrierFeed/R_POR,TLV809EA46DBZR,0
+SharedHead,CarrierFeed.kicad_sch,U91222,3,VDD,power_in,/SYS5,TLV809EA46DBZR,0
+SharedHead,CarrierFeed.kicad_sch,U91230,1,A,passive,/CarrierFeed/LED91230,VO617A-4,0
+SharedHead,CarrierFeed.kicad_sch,U91230,2,K,passive,/CarrierFeed/SINK91230,VO617A-4,0
+SharedHead,CarrierFeed.kicad_sch,U91230,3,E,passive,/PRI_RET,VO617A-4,0
+SharedHead,CarrierFeed.kicad_sch,U91230,4,C,passive,EN_DRIVE_N,VO617A-4,0
+SharedHead,CarrierFeed.kicad_sch,U91240,1,DCDC_V,power_out,/CarrierFeed/PRI_ISO,AMC3330DWER,0
+SharedHead,CarrierFeed.kicad_sch,U91240,10,OUTN,output,/CarrierFeed/V_N,AMC3330DWER,0
+SharedHead,CarrierFeed.kicad_sch,U91240,11,OUTP,output,/CarrierFeed/V_P,AMC3330DWER,0
+SharedHead,CarrierFeed.kicad_sch,U91240,12,VDD,power_in,/SYS5,AMC3330DWER,0
+SharedHead,CarrierFeed.kicad_sch,U91240,13,LDO,power_out,/CarrierFeed/ISO_LD,AMC3330DWER,0
+SharedHead,CarrierFeed.kicad_sch,U91240,14,DIAGn,open_collector,/CarrierFeed/DIAG_OK,AMC3330DWER,0
+SharedHead,CarrierFeed.kicad_sch,U91240,15,DGND,passive,/HEAD_RET_SHARED,AMC3330DWER,0
+SharedHead,CarrierFeed.kicad_sch,U91240,16,DCDC_IN,power_in,/CarrierFeed/ISO_LD,AMC3330DWER,0
+SharedHead,CarrierFeed.kicad_sch,U91240,2,DCDC_G,passive,/PRI_RET,AMC3330DWER,0
+SharedHead,CarrierFeed.kicad_sch,U91240,3,HLDO_IN,power_in,/CarrierFeed/PRI_ISO,AMC3330DWER,0
+SharedHead,CarrierFeed.kicad_sch,U91240,4,NC,passive+no_connect,unconnected-(U91240-NC-Pad4),AMC3330DWER,0
+SharedHead,CarrierFeed.kicad_sch,U91240,5,HLDO_OUT,power_out,/CarrierFeed/PRI_LDO,AMC3330DWER,0
+SharedHead,CarrierFeed.kicad_sch,U91240,6,INP,input,/CarrierFeed/PRI_DIV,AMC3330DWER,0
+SharedHead,CarrierFeed.kicad_sch,U91240,7,INN,input,/PRI_RET,AMC3330DWER,0
+SharedHead,CarrierFeed.kicad_sch,U91240,8,HGND,passive,/PRI_RET,AMC3330DWER,0
+SharedHead,CarrierFeed.kicad_sch,U91240,9,GND,passive,/HEAD_RET_SHARED,AMC3330DWER,0
+SharedHead,CarrierFeed.kicad_sch,U91241,1,OUTA,output,/CarrierFeed/BUS_X8,OPA2388IDGKR,0
+SharedHead,CarrierFeed.kicad_sch,U91241,2,-INA,input,/CarrierFeed/BUS_FB,OPA2388IDGKR,0
+SharedHead,CarrierFeed.kicad_sch,U91241,3,IN_A,input,/CarrierFeed/BUS_DIV,OPA2388IDGKR,0
+SharedHead,CarrierFeed.kicad_sch,U91241,4,GND,power_in,/HEAD_RET_SHARED,OPA2388IDGKR,0
+SharedHead,CarrierFeed.kicad_sch,U91241,5,IN_B,input,/CarrierFeed/SUM_POS,OPA2388IDGKR,0
+SharedHead,CarrierFeed.kicad_sch,U91241,6,-INB,input,/CarrierFeed/SUM_NEG,OPA2388IDGKR,0
+SharedHead,CarrierFeed.kicad_sch,U91241,7,OUTB,output,/CarrierFeed/DV_RAW,OPA2388IDGKR,0
+SharedHead,CarrierFeed.kicad_sch,U91241,8,VCC,power_in,/SYS5,OPA2388IDGKR,0
+SharedHead,CarrierFeed.kicad_sch,U91260,1,IN-,input,/CarrierFeed/RIN,INA241A3IDDFR,0
+SharedHead,CarrierFeed.kicad_sch,U91260,2,GND,power_in,/HEAD_RET_SHARED,INA241A3IDDFR,0
+SharedHead,CarrierFeed.kicad_sch,U91260,3,REF2,input,/HEAD_RET_SHARED,INA241A3IDDFR,0
+SharedHead,CarrierFeed.kicad_sch,U91260,4,NC,power_in,/HEAD_RET_SHARED,INA241A3IDDFR,0
+SharedHead,CarrierFeed.kicad_sch,U91260,5,OUT,output,/CarrierFeed/RAMP,INA241A3IDDFR,0
+SharedHead,CarrierFeed.kicad_sch,U91260,6,VS,power_in,/SYS5,INA241A3IDDFR,0
+SharedHead,CarrierFeed.kicad_sch,U91260,7,REF1,input,/SYS5,INA241A3IDDFR,0
+SharedHead,CarrierFeed.kicad_sch,U91260,8,IN+,input,/CarrierFeed/RIP,INA241A3IDDFR,0
+SharedHead,CarrierFeed.kicad_sch,U91261,1,OUT2,open_collector,/CarrierFeed/SW_SAFE,TLV9024PWR,0
+SharedHead,CarrierFeed.kicad_sch,U91261,10,D-,input,/CarrierFeed/DELTA,TLV9024PWR,0
+SharedHead,CarrierFeed.kicad_sch,U91261,11,D+,input,/CarrierFeed/FINE_V,TLV9024PWR,0
+SharedHead,CarrierFeed.kicad_sch,U91261,12,GND,power_in,/HEAD_RET_SHARED,TLV9024PWR,0
+SharedHead,CarrierFeed.kicad_sch,U91261,13,OUT4,open_collector,/CarrierFeed/FINE,TLV9024PWR,0
+SharedHead,CarrierFeed.kicad_sch,U91261,14,OUT3,open_collector,/CarrierFeed/COARSE,TLV9024PWR,0
+SharedHead,CarrierFeed.kicad_sch,U91261,2,OUT1,open_collector,/CarrierFeed/SW_SAFE,TLV9024PWR,0
+SharedHead,CarrierFeed.kicad_sch,U91261,3,VCC,power_in,/SYS5,TLV9024PWR,0
+SharedHead,CarrierFeed.kicad_sch,U91261,4,A-,input,/CarrierFeed/I_MIN,TLV9024PWR,0
+SharedHead,CarrierFeed.kicad_sch,U91261,5,A+,input,/CarrierFeed/RAMP,TLV9024PWR,0
+SharedHead,CarrierFeed.kicad_sch,U91261,6,B-,input,/CarrierFeed/RAMP,TLV9024PWR,0
+SharedHead,CarrierFeed.kicad_sch,U91261,7,B+,input,/CarrierFeed/I_MAX,TLV9024PWR,0
+SharedHead,CarrierFeed.kicad_sch,U91261,8,C-,input,/CarrierFeed/DELTA,TLV9024PWR,0
+SharedHead,CarrierFeed.kicad_sch,U91261,9,C+,input,/CarrierFeed/COARSE_V,TLV9024PWR,0
+SharedHead,CarrierFeed.kicad_sch,U91280,1,TRIG,input,/CarrierFeed/R_ARM,LTC6993HS6-1#TRPBF,0
+SharedHead,CarrierFeed.kicad_sch,U91280,2,GND,power_in,/HEAD_RET_SHARED,LTC6993HS6-1#TRPBF,0
+SharedHead,CarrierFeed.kicad_sch,U91280,3,SET,passive,/CarrierFeed/SET91280,LTC6993HS6-1#TRPBF,0
+SharedHead,CarrierFeed.kicad_sch,U91280,4,DIV,input,/CarrierFeed/DIV91280,LTC6993HS6-1#TRPBF,0
+SharedHead,CarrierFeed.kicad_sch,U91280,5,VCC,power_in,/SYS5,LTC6993HS6-1#TRPBF,0
+SharedHead,CarrierFeed.kicad_sch,U91280,6,OUT,output,/CarrierFeed/WINDOW,LTC6993HS6-1#TRPBF,0
+SharedHead,CarrierFeed.kicad_sch,U91283,1,TRIG,input,/LOCK_COLD,LTC6993HS6-1#TRPBF,0
+SharedHead,CarrierFeed.kicad_sch,U91283,2,GND,power_in,/HEAD_RET_SHARED,LTC6993HS6-1#TRPBF,0
+SharedHead,CarrierFeed.kicad_sch,U91283,3,SET,passive,/CarrierFeed/SET91283,LTC6993HS6-1#TRPBF,0
+SharedHead,CarrierFeed.kicad_sch,U91283,4,DIV,input,/CarrierFeed/DIV91283,LTC6993HS6-1#TRPBF,0
+SharedHead,CarrierFeed.kicad_sch,U91283,5,VCC,power_in,/SYS5,LTC6993HS6-1#TRPBF,0
+SharedHead,CarrierFeed.kicad_sch,U91283,6,OUT,output,/CarrierFeed/STEP_TIME,LTC6993HS6-1#TRPBF,0
+SharedHead,CarrierFeed.kicad_sch,U91286,1,A1,input,/CLK_PROOF,SN74AHCT14PWR,0
+SharedHead,CarrierFeed.kicad_sch,U91286,10,Y5,output,/CarrierFeed/FRAME_N,SN74AHCT14PWR,0
+SharedHead,CarrierFeed.kicad_sch,U91286,11,A5,input,/M1_CLEAR,SN74AHCT14PWR,0
+SharedHead,CarrierFeed.kicad_sch,U91286,12,Y6,output,/CarrierFeed/FRESH,SN74AHCT14PWR,0
+SharedHead,CarrierFeed.kicad_sch,U91286,13,A6,input,/CarrierFeed/FRAME_N,SN74AHCT14PWR,0
+SharedHead,CarrierFeed.kicad_sch,U91286,14,VCC,power_in,/SYS5,SN74AHCT14PWR,0
+SharedHead,CarrierFeed.kicad_sch,U91286,2,Y1,output,/CarrierFeed/CLK_N,SN74AHCT14PWR,0
+SharedHead,CarrierFeed.kicad_sch,U91286,3,A2,input,/CarrierFeed/CLK_N,SN74AHCT14PWR,0
+SharedHead,CarrierFeed.kicad_sch,U91286,4,Y2,output,/CarrierFeed/CLK_OK,SN74AHCT14PWR,0
+SharedHead,CarrierFeed.kicad_sch,U91286,5,A3,input,/XFER_REQ,SN74AHCT14PWR,0
+SharedHead,CarrierFeed.kicad_sch,U91286,6,Y3,output,/CarrierFeed/REQ_N,SN74AHCT14PWR,0
+SharedHead,CarrierFeed.kicad_sch,U91286,7,GND,power_in,/HEAD_RET_SHARED,SN74AHCT14PWR,0
+SharedHead,CarrierFeed.kicad_sch,U91286,8,Y4,output,/CarrierFeed/REQ_OK,SN74AHCT14PWR,0
+SharedHead,CarrierFeed.kicad_sch,U91286,9,A4,input,/CarrierFeed/REQ_N,SN74AHCT14PWR,0
+SharedHead,CarrierFeed.kicad_sch,U91400,1,EN,input,/CarrierFeed/R_PAIR,TPSI3123DVXR,0
+SharedHead,CarrierFeed.kicad_sch,U91400,10,RESP,passive,/CarrierFeed/RPRESP,TPSI3123DVXR,0
+SharedHead,CarrierFeed.kicad_sch,U91400,11,ALM2_CMP,input,/CarrierFeed/RPM2,TPSI3123DVXR,0
+SharedHead,CarrierFeed.kicad_sch,U91400,12,ALM1_CMP,input,/CarrierFeed/RPM1,TPSI3123DVXR,0
+SharedHead,CarrierFeed.kicad_sch,U91400,13,VDDM,power_out,/CarrierFeed/RP5,TPSI3123DVXR,0
+SharedHead,CarrierFeed.kicad_sch,U91400,14,VSSS,passive,RPLUS_SS,TPSI3123DVXR,0
+SharedHead,CarrierFeed.kicad_sch,U91400,15,VDDH,power_out,/CarrierFeed/RP17,TPSI3123DVXR,0
+SharedHead,CarrierFeed.kicad_sch,U91400,16,VDRV,output,/CarrierFeed/RPD,TPSI3123DVXR,0
+SharedHead,CarrierFeed.kicad_sch,U91400,2,CE,input,/SYS5,TPSI3123DVXR,0
+SharedHead,CarrierFeed.kicad_sch,U91400,3,VSSP,power_in,/HEAD_RET_SHARED,TPSI3123DVXR,0
+SharedHead,CarrierFeed.kicad_sch,U91400,4,VDDP,power_in,/SYS5,TPSI3123DVXR,0
+SharedHead,CarrierFeed.kicad_sch,U91400,5,PGOOD,open_collector,/CarrierFeed/RPG,TPSI3123DVXR,0
+SharedHead,CarrierFeed.kicad_sch,U91400,6,ALM1,open_collector,/CarrierFeed/RPA,TPSI3123DVXR,0
+SharedHead,CarrierFeed.kicad_sch,U91400,7,ALM2,open_collector,/CarrierFeed/RPB,TPSI3123DVXR,0
+SharedHead,CarrierFeed.kicad_sch,U91400,8,VSSP,power_in,/HEAD_RET_SHARED,TPSI3123DVXR,0
+SharedHead,CarrierFeed.kicad_sch,U91400,9,VSSS,passive,RPLUS_SS,TPSI3123DVXR,0
+SharedHead,CarrierFeed.kicad_sch,U91420,1,EN,input,/CarrierFeed/R_PAIR,TPSI3123DVXR,0
+SharedHead,CarrierFeed.kicad_sch,U91420,10,RESP,passive,/CarrierFeed/RNRESP,TPSI3123DVXR,0
+SharedHead,CarrierFeed.kicad_sch,U91420,11,ALM2_CMP,input,/CarrierFeed/RNM2,TPSI3123DVXR,0
+SharedHead,CarrierFeed.kicad_sch,U91420,12,ALM1_CMP,input,/CarrierFeed/RNM1,TPSI3123DVXR,0
+SharedHead,CarrierFeed.kicad_sch,U91420,13,VDDM,power_out,/CarrierFeed/RN5,TPSI3123DVXR,0
+SharedHead,CarrierFeed.kicad_sch,U91420,14,VSSS,passive,RMINUS_SS,TPSI3123DVXR,0
+SharedHead,CarrierFeed.kicad_sch,U91420,15,VDDH,power_out,/CarrierFeed/RN17,TPSI3123DVXR,0
+SharedHead,CarrierFeed.kicad_sch,U91420,16,VDRV,output,/CarrierFeed/RND,TPSI3123DVXR,0
+SharedHead,CarrierFeed.kicad_sch,U91420,2,CE,input,/SYS5,TPSI3123DVXR,0
+SharedHead,CarrierFeed.kicad_sch,U91420,3,VSSP,power_in,/HEAD_RET_SHARED,TPSI3123DVXR,0
+SharedHead,CarrierFeed.kicad_sch,U91420,4,VDDP,power_in,/SYS5,TPSI3123DVXR,0
+SharedHead,CarrierFeed.kicad_sch,U91420,5,PGOOD,open_collector,/CarrierFeed/RPG,TPSI3123DVXR,0
+SharedHead,CarrierFeed.kicad_sch,U91420,6,ALM1,open_collector,/CarrierFeed/RNA,TPSI3123DVXR,0
+SharedHead,CarrierFeed.kicad_sch,U91420,7,ALM2,open_collector,/CarrierFeed/RNB,TPSI3123DVXR,0
+SharedHead,CarrierFeed.kicad_sch,U91420,8,VSSP,power_in,/HEAD_RET_SHARED,TPSI3123DVXR,0
+SharedHead,CarrierFeed.kicad_sch,U91420,9,VSSS,passive,RMINUS_SS,TPSI3123DVXR,0
+SharedHead,CarrierFeed.kicad_sch,U91440,1,EN,input,/CarrierFeed/R_SHUNT,TPSI3120DVXR,0
+SharedHead,CarrierFeed.kicad_sch,U91440,10,RESP,passive,/CarrierFeed/RBRESP,TPSI3120DVXR,0
+SharedHead,CarrierFeed.kicad_sch,U91440,11,ALM2_CMP,input,/CarrierFeed/RBM2,TPSI3120DVXR,0
+SharedHead,CarrierFeed.kicad_sch,U91440,12,ALM1_CMP,input,/CarrierFeed/RBM1,TPSI3120DVXR,0
+SharedHead,CarrierFeed.kicad_sch,U91440,13,VDDM,power_out,/CarrierFeed/RB5,TPSI3120DVXR,0
+SharedHead,CarrierFeed.kicad_sch,U91440,14,VSSS,passive,/VIN_PRI,TPSI3120DVXR,0
+SharedHead,CarrierFeed.kicad_sch,U91440,15,VDDH,power_out,/CarrierFeed/RB17,TPSI3120DVXR,0
+SharedHead,CarrierFeed.kicad_sch,U91440,16,VDRV,output,/CarrierFeed/RBD,TPSI3120DVXR,0
+SharedHead,CarrierFeed.kicad_sch,U91440,2,CE,input,/SYS5,TPSI3120DVXR,0
+SharedHead,CarrierFeed.kicad_sch,U91440,3,VSSP,power_in,/HEAD_RET_SHARED,TPSI3120DVXR,0
+SharedHead,CarrierFeed.kicad_sch,U91440,4,VDDP,power_in,/SYS5,TPSI3120DVXR,0
+SharedHead,CarrierFeed.kicad_sch,U91440,5,PGOOD,open_collector,/CarrierFeed/RPG,TPSI3120DVXR,0
+SharedHead,CarrierFeed.kicad_sch,U91440,6,ALM1,open_collector,/CarrierFeed/RBA,TPSI3120DVXR,0
+SharedHead,CarrierFeed.kicad_sch,U91440,7,ALM2,open_collector,/CarrierFeed/RBB,TPSI3120DVXR,0
+SharedHead,CarrierFeed.kicad_sch,U91440,8,VSSP,power_in,/HEAD_RET_SHARED,TPSI3120DVXR,0
+SharedHead,CarrierFeed.kicad_sch,U91440,9,VSSS,passive,/VIN_PRI,TPSI3120DVXR,0
+SharedHead,CarrierFeed.kicad_sch,U91460,1,Y1,output,/CarrierFeed/RPOFF,SN74HCS02BQAR,0
+SharedHead,CarrierFeed.kicad_sch,U91460,10,Y3,output,/CarrierFeed/PRE_LOW,SN74HCS02BQAR,0
+SharedHead,CarrierFeed.kicad_sch,U91460,11,A4,input,/CarrierFeed/RBB,SN74HCS02BQAR,0
+SharedHead,CarrierFeed.kicad_sch,U91460,12,B4,input,/CarrierFeed/RBB,SN74HCS02BQAR,0
+SharedHead,CarrierFeed.kicad_sch,U91460,13,Y4,output,/CarrierFeed/RB_ON,SN74HCS02BQAR,0
+SharedHead,CarrierFeed.kicad_sch,U91460,14,VCC,power_in,/SYS5,SN74HCS02BQAR,0
+SharedHead,CarrierFeed.kicad_sch,U91460,15,PAD,passive,/HEAD_RET_SHARED,SN74HCS02BQAR,0
+SharedHead,CarrierFeed.kicad_sch,U91460,2,A1,input,/CarrierFeed/RPA,SN74HCS02BQAR,0
+SharedHead,CarrierFeed.kicad_sch,U91460,3,B1,input,/CarrierFeed/RPB,SN74HCS02BQAR,0
+SharedHead,CarrierFeed.kicad_sch,U91460,4,Y2,output,/CarrierFeed/RNOFF,SN74HCS02BQAR,0
+SharedHead,CarrierFeed.kicad_sch,U91460,5,A2,input,/CarrierFeed/RNA,SN74HCS02BQAR,0
+SharedHead,CarrierFeed.kicad_sch,U91460,6,B2,input,/CarrierFeed/RNB,SN74HCS02BQAR,0
+SharedHead,CarrierFeed.kicad_sch,U91460,7,GND,power_in,/HEAD_RET_SHARED,SN74HCS02BQAR,0
+SharedHead,CarrierFeed.kicad_sch,U91460,8,A3,input,/COLD_OPEN,SN74HCS02BQAR,0
+SharedHead,CarrierFeed.kicad_sch,U91460,9,B3,input,N_PROOF,SN74HCS02BQAR,0
+SharedHead,CarrierFeed.kicad_sch,U91461,1,A1,input,/CarrierFeed/RPOFF,SN74HCS21PWR,0
+SharedHead,CarrierFeed.kicad_sch,U91461,10,B2,input,/COLD_READY,SN74HCS21PWR,0
+SharedHead,CarrierFeed.kicad_sch,U91461,11,NC,passive+no_connect,unconnected-(U91461-NC-Pad11),SN74HCS21PWR,0
+SharedHead,CarrierFeed.kicad_sch,U91461,12,C2,input,/CarrierFeed/PRE_LOW,SN74HCS21PWR,0
+SharedHead,CarrierFeed.kicad_sch,U91461,13,D2,input,/CarrierFeed/FEED_ON,SN74HCS21PWR,0
+SharedHead,CarrierFeed.kicad_sch,U91461,14,VCC,power_in,/SYS5,SN74HCS21PWR,0
+SharedHead,CarrierFeed.kicad_sch,U91461,2,B1,input,/CarrierFeed/RNOFF,SN74HCS21PWR,0
+SharedHead,CarrierFeed.kicad_sch,U91461,3,NC,passive+no_connect,unconnected-(U91461-NC-Pad3),SN74HCS21PWR,0
+SharedHead,CarrierFeed.kicad_sch,U91461,4,C1,input,/CarrierFeed/RBA,SN74HCS21PWR,0
+SharedHead,CarrierFeed.kicad_sch,U91461,5,D1,input,/CarrierFeed/RBB,SN74HCS21PWR,0
+SharedHead,CarrierFeed.kicad_sch,U91461,6,Y1,output,/CarrierFeed/NO_LOAD,SN74HCS21PWR,0
+SharedHead,CarrierFeed.kicad_sch,U91461,7,GND,power_in,/HEAD_RET_SHARED,SN74HCS21PWR,0
+SharedHead,CarrierFeed.kicad_sch,U91461,8,Y2,output,/CarrierFeed/PRE_OK,SN74HCS21PWR,0
+SharedHead,CarrierFeed.kicad_sch,U91461,9,A2,input,/CarrierFeed/NO_LOAD,SN74HCS21PWR,0
+SharedHead,CarrierFeed.kicad_sch,U91462,1,A1,input,/CarrierFeed/R_POR,SN74HCS21PWR,0
+SharedHead,CarrierFeed.kicad_sch,U91462,10,B2,input,/CarrierFeed/RPG,SN74HCS21PWR,0
+SharedHead,CarrierFeed.kicad_sch,U91462,11,NC,passive+no_connect,unconnected-(U91462-NC-Pad11),SN74HCS21PWR,0
+SharedHead,CarrierFeed.kicad_sch,U91462,12,C2,input,/CarrierFeed/SW_SAFE,SN74HCS21PWR,0
+SharedHead,CarrierFeed.kicad_sch,U91462,13,D2,input,/CarrierFeed/DIAG_OK,SN74HCS21PWR,0
+SharedHead,CarrierFeed.kicad_sch,U91462,14,VCC,power_in,/SYS5,SN74HCS21PWR,0
+SharedHead,CarrierFeed.kicad_sch,U91462,2,B1,input,/CarrierFeed/CLK_OK,SN74HCS21PWR,0
+SharedHead,CarrierFeed.kicad_sch,U91462,3,NC,passive+no_connect,unconnected-(U91462-NC-Pad3),SN74HCS21PWR,0
+SharedHead,CarrierFeed.kicad_sch,U91462,4,C1,input,/CarrierFeed/REQ_OK,SN74HCS21PWR,0
+SharedHead,CarrierFeed.kicad_sch,U91462,5,D1,input,/CarrierFeed/R_KEEP,SN74HCS21PWR,0
+SharedHead,CarrierFeed.kicad_sch,U91462,6,Y1,output,/CarrierFeed/HOST_OK,SN74HCS21PWR,0
+SharedHead,CarrierFeed.kicad_sch,U91462,7,GND,power_in,/HEAD_RET_SHARED,SN74HCS21PWR,0
+SharedHead,CarrierFeed.kicad_sch,U91462,8,Y2,output,/CarrierFeed/R_SAFE,SN74HCS21PWR,0
+SharedHead,CarrierFeed.kicad_sch,U91462,9,A2,input,/CarrierFeed/HOST_OK,SN74HCS21PWR,0
+SharedHead,CarrierFeed.kicad_sch,U91463,1,CLRn1,input,/CarrierFeed/ARM_CLEAR,SN74HCS74BQAR,0
+SharedHead,CarrierFeed.kicad_sch,U91463,10,PREn2,input,/SYS5,SN74HCS74BQAR,0
+SharedHead,CarrierFeed.kicad_sch,U91463,11,CLK2,input,/CarrierFeed/CUT_EDGE,SN74HCS74BQAR,0
+SharedHead,CarrierFeed.kicad_sch,U91463,12,D2,input,/SYS5,SN74HCS74BQAR,0
+SharedHead,CarrierFeed.kicad_sch,U91463,13,CLRn2,input,/CarrierFeed/R_POR,SN74HCS74BQAR,0
+SharedHead,CarrierFeed.kicad_sch,U91463,14,VCC,power_in,/SYS5,SN74HCS74BQAR,0
+SharedHead,CarrierFeed.kicad_sch,U91463,15,PAD,passive,/HEAD_RET_SHARED,SN74HCS74BQAR,0
+SharedHead,CarrierFeed.kicad_sch,U91463,2,D1,input,/CarrierFeed/PRE_OK,SN74HCS74BQAR,0
+SharedHead,CarrierFeed.kicad_sch,U91463,3,CLK1,input,/CarrierFeed/ARM_EDGE,SN74HCS74BQAR,0
+SharedHead,CarrierFeed.kicad_sch,U91463,4,PREn1,input,/SYS5,SN74HCS74BQAR,0
+SharedHead,CarrierFeed.kicad_sch,U91463,5,Q1,output,/CarrierFeed/R_ARM,SN74HCS74BQAR,0
+SharedHead,CarrierFeed.kicad_sch,U91463,6,Qn1,output+no_connect,unconnected-(U91463-Qn1-Pad6),SN74HCS74BQAR,0
+SharedHead,CarrierFeed.kicad_sch,U91463,7,GND,power_in,/HEAD_RET_SHARED,SN74HCS74BQAR,0
+SharedHead,CarrierFeed.kicad_sch,U91463,8,Qn2,output+no_connect,unconnected-(U91463-Qn2-Pad8),SN74HCS74BQAR,0
+SharedHead,CarrierFeed.kicad_sch,U91463,9,Q2,output,/LOCK_COLD,SN74HCS74BQAR,0
+SharedHead,CarrierFeed.kicad_sch,U91464,1,A1,input,/CarrierFeed/K_CMD,SN74HCS08BQAR,0
+SharedHead,CarrierFeed.kicad_sch,U91464,10,B3,input,N_PROOF,SN74HCS08BQAR,0
+SharedHead,CarrierFeed.kicad_sch,U91464,11,Y4,output,/CarrierFeed/HOLD_RUN,SN74HCS08BQAR,0
+SharedHead,CarrierFeed.kicad_sch,U91464,12,A4,input,/CarrierFeed/TIME_OK,SN74HCS08BQAR,0
+SharedHead,CarrierFeed.kicad_sch,U91464,13,B4,input,/CarrierFeed/R_ARM,SN74HCS08BQAR,0
+SharedHead,CarrierFeed.kicad_sch,U91464,14,VCC,power_in,/SYS5,SN74HCS08BQAR,0
+SharedHead,CarrierFeed.kicad_sch,U91464,15,PAD,passive,/HEAD_RET_SHARED,SN74HCS08BQAR,0
+SharedHead,CarrierFeed.kicad_sch,U91464,2,B1,input,/CarrierFeed/R_SAFE,SN74HCS08BQAR,0
+SharedHead,CarrierFeed.kicad_sch,U91464,3,Y1,output,/CarrierFeed/FEED_COIL,SN74HCS08BQAR,0
+SharedHead,CarrierFeed.kicad_sch,U91464,4,A2,input,/CarrierFeed/CUT_CMD,SN74HCS08BQAR,0
+SharedHead,CarrierFeed.kicad_sch,U91464,5,B2,input,/CarrierFeed/R_ARM,SN74HCS08BQAR,0
+SharedHead,CarrierFeed.kicad_sch,U91464,6,Y2,output,/CarrierFeed/CUT_EDGE,SN74HCS08BQAR,0
+SharedHead,CarrierFeed.kicad_sch,U91464,7,GND,power_in,/HEAD_RET_SHARED,SN74HCS08BQAR,0
+SharedHead,CarrierFeed.kicad_sch,U91464,8,Y3,output,/CarrierFeed/OPEN_TRUE,SN74HCS08BQAR,0
+SharedHead,CarrierFeed.kicad_sch,U91464,9,A3,input,/COLD_OPEN,SN74HCS08BQAR,0
+SharedHead,CarrierFeed.kicad_sch,U91465,1,A1,input,/CarrierFeed/WINDOW,SN74HCS32BQAR,0
+SharedHead,CarrierFeed.kicad_sch,U91465,10,B3,input,R_VALID_INT,SN74HCS32BQAR,0
+SharedHead,CarrierFeed.kicad_sch,U91465,11,Y4,output,/CarrierFeed/CONTINUE,SN74HCS32BQAR,0
+SharedHead,CarrierFeed.kicad_sch,U91465,12,A4,input,/CarrierFeed/NOT_SEEN,SN74HCS32BQAR,0
+SharedHead,CarrierFeed.kicad_sch,U91465,13,B4,input,/CarrierFeed/PROVEN,SN74HCS32BQAR,0
+SharedHead,CarrierFeed.kicad_sch,U91465,14,VCC,power_in,/SYS5,SN74HCS32BQAR,0
+SharedHead,CarrierFeed.kicad_sch,U91465,15,PAD,passive,/HEAD_RET_SHARED,SN74HCS32BQAR,0
+SharedHead,CarrierFeed.kicad_sch,U91465,2,B1,input,R_VALID_INT,SN74HCS32BQAR,0
+SharedHead,CarrierFeed.kicad_sch,U91465,3,Y1,output,/CarrierFeed/TIME_OK,SN74HCS32BQAR,0
+SharedHead,CarrierFeed.kicad_sch,U91465,4,A2,input,/CarrierFeed/STEP_TIME,SN74HCS32BQAR,0
+SharedHead,CarrierFeed.kicad_sch,U91465,5,B2,input,/CarrierFeed/R_BYP,SN74HCS32BQAR,0
+SharedHead,CarrierFeed.kicad_sch,U91465,6,Y2,output,/CarrierFeed/PHASE_OK,SN74HCS32BQAR,0
+SharedHead,CarrierFeed.kicad_sch,U91465,7,GND,power_in,/HEAD_RET_SHARED,SN74HCS32BQAR,0
+SharedHead,CarrierFeed.kicad_sch,U91465,8,Y3,output,/CarrierFeed/PROVEN,SN74HCS32BQAR,0
+SharedHead,CarrierFeed.kicad_sch,U91465,9,A3,input,/CarrierFeed/OPEN_TRUE,SN74HCS32BQAR,0
+SharedHead,CarrierFeed.kicad_sch,U91466,1,A1,input,/CarrierFeed/HOLD_RUN,SN74HCS21PWR,0
+SharedHead,CarrierFeed.kicad_sch,U91466,10,B2,input,/CarrierFeed/COARSE,SN74HCS21PWR,0
+SharedHead,CarrierFeed.kicad_sch,U91466,11,NC,passive+no_connect,unconnected-(U91466-NC-Pad11),SN74HCS21PWR,0
+SharedHead,CarrierFeed.kicad_sch,U91466,12,C2,input,/CarrierFeed/BY_CMD,SN74HCS21PWR,0
+SharedHead,CarrierFeed.kicad_sch,U91466,13,D2,input,/CarrierFeed/PROVEN,SN74HCS21PWR,0
+SharedHead,CarrierFeed.kicad_sch,U91466,14,VCC,power_in,/SYS5,SN74HCS21PWR,0
+SharedHead,CarrierFeed.kicad_sch,U91466,2,B1,input,/CarrierFeed/PROVEN,SN74HCS21PWR,0
+SharedHead,CarrierFeed.kicad_sch,U91466,3,NC,passive+no_connect,unconnected-(U91466-NC-Pad3),SN74HCS21PWR,0
+SharedHead,CarrierFeed.kicad_sch,U91466,4,C1,input,/CarrierFeed/PHASE_OK,SN74HCS21PWR,0
+SharedHead,CarrierFeed.kicad_sch,U91466,5,D1,input,/LOCK_COLD,SN74HCS21PWR,0
+SharedHead,CarrierFeed.kicad_sch,U91466,6,Y1,output,/CarrierFeed/R_DRIVE,SN74HCS21PWR,0
+SharedHead,CarrierFeed.kicad_sch,U91466,7,GND,power_in,/HEAD_RET_SHARED,SN74HCS21PWR,0
+SharedHead,CarrierFeed.kicad_sch,U91466,8,Y2,output,/CarrierFeed/R_SHUNT,SN74HCS21PWR,0
+SharedHead,CarrierFeed.kicad_sch,U91466,9,A2,input,/CarrierFeed/R_PAIR,SN74HCS21PWR,0
+SharedHead,CarrierFeed.kicad_sch,U91467,1,A1,input,/CarrierFeed/RPA,SN74HCS21PWR,0
+SharedHead,CarrierFeed.kicad_sch,U91467,10,B2,input,/CarrierFeed/R_BYP,SN74HCS21PWR,0
+SharedHead,CarrierFeed.kicad_sch,U91467,11,NC,passive+no_connect,unconnected-(U91467-NC-Pad11),SN74HCS21PWR,0
+SharedHead,CarrierFeed.kicad_sch,U91467,12,C2,input,/CarrierFeed/FINE,SN74HCS21PWR,0
+SharedHead,CarrierFeed.kicad_sch,U91467,13,D2,input,/CarrierFeed/R_PAIR,SN74HCS21PWR,0
+SharedHead,CarrierFeed.kicad_sch,U91467,14,VCC,power_in,/SYS5,SN74HCS21PWR,0
+SharedHead,CarrierFeed.kicad_sch,U91467,2,B1,input,/CarrierFeed/RPB,SN74HCS21PWR,0
+SharedHead,CarrierFeed.kicad_sch,U91467,3,NC,passive+no_connect,unconnected-(U91467-NC-Pad3),SN74HCS21PWR,0
+SharedHead,CarrierFeed.kicad_sch,U91467,4,C1,input,/CarrierFeed/RNA,SN74HCS21PWR,0
+SharedHead,CarrierFeed.kicad_sch,U91467,5,D1,input,/CarrierFeed/RNB,SN74HCS21PWR,0
+SharedHead,CarrierFeed.kicad_sch,U91467,6,Y1,output,/CarrierFeed/R_ON,SN74HCS21PWR,0
+SharedHead,CarrierFeed.kicad_sch,U91467,7,GND,power_in,/HEAD_RET_SHARED,SN74HCS21PWR,0
+SharedHead,CarrierFeed.kicad_sch,U91467,8,Y2,output,/CarrierFeed/PATH_OK,SN74HCS21PWR,0
+SharedHead,CarrierFeed.kicad_sch,U91467,9,A2,input,/CarrierFeed/R_ON,SN74HCS21PWR,0
+SharedHead,CarrierFeed.kicad_sch,U91468,1,CLRn1,input,/CarrierFeed/VALID_CLR,SN74HCS74BQAR,0
+SharedHead,CarrierFeed.kicad_sch,U91468,10,PREn2,input,/SYS5,SN74HCS74BQAR,0
+SharedHead,CarrierFeed.kicad_sch,U91468,11,CLK2,input,/CarrierFeed/R_DRIVE,SN74HCS74BQAR,0
+SharedHead,CarrierFeed.kicad_sch,U91468,12,D2,input,/SYS5,SN74HCS74BQAR,0
+SharedHead,CarrierFeed.kicad_sch,U91468,13,CLRn2,input,/CarrierFeed/R_POR,SN74HCS74BQAR,0
+SharedHead,CarrierFeed.kicad_sch,U91468,14,VCC,power_in,/SYS5,SN74HCS74BQAR,0
+SharedHead,CarrierFeed.kicad_sch,U91468,15,PAD,passive,/HEAD_RET_SHARED,SN74HCS74BQAR,0
+SharedHead,CarrierFeed.kicad_sch,U91468,2,D1,input,/SYS5,SN74HCS74BQAR,0
+SharedHead,CarrierFeed.kicad_sch,U91468,3,CLK1,input,/CarrierFeed/CONFIRM,SN74HCS74BQAR,0
+SharedHead,CarrierFeed.kicad_sch,U91468,4,PREn1,input,/SYS5,SN74HCS74BQAR,0
+SharedHead,CarrierFeed.kicad_sch,U91468,5,Q1,output,R_VALID_INT,SN74HCS74BQAR,0
+SharedHead,CarrierFeed.kicad_sch,U91468,6,Qn1,output+no_connect,unconnected-(U91468-Qn1-Pad6),SN74HCS74BQAR,0
+SharedHead,CarrierFeed.kicad_sch,U91468,7,GND,power_in,/HEAD_RET_SHARED,SN74HCS74BQAR,0
+SharedHead,CarrierFeed.kicad_sch,U91468,8,Qn2,output,/CarrierFeed/NOT_SEEN,SN74HCS74BQAR,0
+SharedHead,CarrierFeed.kicad_sch,U91468,9,Q2,output+no_connect,unconnected-(U91468-Q2-Pad9),SN74HCS74BQAR,0
+SharedHead,CarrierFeed.kicad_sch,U91469,1,A1,input,/CarrierFeed/RBA,SN74HCS08BQAR,0
+SharedHead,CarrierFeed.kicad_sch,U91469,10,B3,input,/CarrierFeed/PATH_OK,SN74HCS08BQAR,0
+SharedHead,CarrierFeed.kicad_sch,U91469,11,Y4,output,H_HEAD_TRAIN,SN74HCS08BQAR,0
+SharedHead,CarrierFeed.kicad_sch,U91469,12,A4,input,/CarrierFeed/TRAIN_CMD,SN74HCS08BQAR,0
+SharedHead,CarrierFeed.kicad_sch,U91469,13,B4,input,R_VALID_INT,SN74HCS08BQAR,0
+SharedHead,CarrierFeed.kicad_sch,U91469,14,VCC,power_in,/SYS5,SN74HCS08BQAR,0
+SharedHead,CarrierFeed.kicad_sch,U91469,15,PAD,passive,/HEAD_RET_SHARED,SN74HCS08BQAR,0
+SharedHead,CarrierFeed.kicad_sch,U91469,2,B1,input,/CarrierFeed/RB_ON,SN74HCS08BQAR,0
+SharedHead,CarrierFeed.kicad_sch,U91469,3,Y1,output,/CarrierFeed/R_BYP,SN74HCS08BQAR,0
+SharedHead,CarrierFeed.kicad_sch,U91469,4,A2,input,/CarrierFeed/CONTINUE,SN74HCS08BQAR,0
+SharedHead,CarrierFeed.kicad_sch,U91469,5,B2,input,/CarrierFeed/R_SAFE,SN74HCS08BQAR,0
+SharedHead,CarrierFeed.kicad_sch,U91469,6,Y2,output,/CarrierFeed/ARM_CLEAR,SN74HCS08BQAR,0
+SharedHead,CarrierFeed.kicad_sch,U91469,7,GND,power_in,/HEAD_RET_SHARED,SN74HCS08BQAR,0
+SharedHead,CarrierFeed.kicad_sch,U91469,8,Y3,output,/CarrierFeed/VALID_CLR,SN74HCS08BQAR,0
+SharedHead,CarrierFeed.kicad_sch,U91469,9,A3,input,/CarrierFeed/HOLD_RUN,SN74HCS08BQAR,0
+SharedHead,CarrierFeed.kicad_sch,U91470,1,A1,input,/CarrierFeed/FEED_N,SN74HCS14BQAR,0
+SharedHead,CarrierFeed.kicad_sch,U91470,10,Y5,output+no_connect,unconnected-(U91470-Y5-Pad10),SN74HCS14BQAR,0
+SharedHead,CarrierFeed.kicad_sch,U91470,11,A5,input,/HEAD_RET_SHARED,SN74HCS14BQAR,0
+SharedHead,CarrierFeed.kicad_sch,U91470,12,Y6,output+no_connect,unconnected-(U91470-Y6-Pad12),SN74HCS14BQAR,0
+SharedHead,CarrierFeed.kicad_sch,U91470,13,A6,input,/HEAD_RET_SHARED,SN74HCS14BQAR,0
+SharedHead,CarrierFeed.kicad_sch,U91470,14,VCC,power_in,/SYS5,SN74HCS14BQAR,0
+SharedHead,CarrierFeed.kicad_sch,U91470,15,PAD,passive,/HEAD_RET_SHARED,SN74HCS14BQAR,0
+SharedHead,CarrierFeed.kicad_sch,U91470,2,Y1,output,/CarrierFeed/FEED_ON,SN74HCS14BQAR,0
+SharedHead,CarrierFeed.kicad_sch,U91470,3,A2,input,R_VALID_INT,SN74HCS14BQAR,0
+SharedHead,CarrierFeed.kicad_sch,U91470,4,Y2,output,/CarrierFeed/VALID_N,SN74HCS14BQAR,0
+SharedHead,CarrierFeed.kicad_sch,U91470,5,A3,input,/CarrierFeed/VALID_N,SN74HCS14BQAR,0
+SharedHead,CarrierFeed.kicad_sch,U91470,6,Y3,output,/RUN_VALID,SN74HCS14BQAR,0
+SharedHead,CarrierFeed.kicad_sch,U91470,7,GND,power_in,/HEAD_RET_SHARED,SN74HCS14BQAR,0
+SharedHead,CarrierFeed.kicad_sch,U91470,8,Y4,output+no_connect,unconnected-(U91470-Y4-Pad8),SN74HCS14BQAR,0
+SharedHead,CarrierFeed.kicad_sch,U91470,9,A4,input,/HEAD_RET_SHARED,SN74HCS14BQAR,0
+SharedHead,CarrierFeed.kicad_sch,U91480,1,PA2,input,/CarrierFeed/BUS_X8,ATTINY1627-MUR,0
+SharedHead,CarrierFeed.kicad_sch,U91480,10,PB6,input,/CarrierFeed/REQ_OK,ATTINY1627-MUR,0
+SharedHead,CarrierFeed.kicad_sch,U91480,11,PB5,input,/CarrierFeed/FRESH,ATTINY1627-MUR,0
+SharedHead,CarrierFeed.kicad_sch,U91480,12,PB4,input,/LOCK_COLD,ATTINY1627-MUR,0
+SharedHead,CarrierFeed.kicad_sch,U91480,13,PB3,input,/CarrierFeed/WINDOW,ATTINY1627-MUR,0
+SharedHead,CarrierFeed.kicad_sch,U91480,14,PB2,input,/CarrierFeed/OPEN_TRUE,ATTINY1627-MUR,0
+SharedHead,CarrierFeed.kicad_sch,U91480,15,PB1,input,/CarrierFeed/R_ON,ATTINY1627-MUR,0
+SharedHead,CarrierFeed.kicad_sch,U91480,16,PB0,input,/CarrierFeed/RBA,ATTINY1627-MUR,0
+SharedHead,CarrierFeed.kicad_sch,U91480,17,PC0,output,/CarrierFeed/K_CMD,ATTINY1627-MUR,0
+SharedHead,CarrierFeed.kicad_sch,U91480,18,PC1,output,/CarrierFeed/ARM_EDGE,ATTINY1627-MUR,0
+SharedHead,CarrierFeed.kicad_sch,U91480,19,PC2,output,/CarrierFeed/CUT_CMD,ATTINY1627-MUR,0
+SharedHead,CarrierFeed.kicad_sch,U91480,2,PA3,input,/CarrierFeed/ADC_DV,ATTINY1627-MUR,0
+SharedHead,CarrierFeed.kicad_sch,U91480,20,PC3,output,/CarrierFeed/R_KEEP,ATTINY1627-MUR,0
+SharedHead,CarrierFeed.kicad_sch,U91480,21,PC4,output,/CarrierFeed/BY_CMD,ATTINY1627-MUR,0
+SharedHead,CarrierFeed.kicad_sch,U91480,22,PC5,output,/CarrierFeed/CONFIRM,ATTINY1627-MUR,0
+SharedHead,CarrierFeed.kicad_sch,U91480,23,PA0_UPDI,passive+no_connect,unconnected-(U91480-PA0_UPDI-Pad23),ATTINY1627-MUR,0
+SharedHead,CarrierFeed.kicad_sch,U91480,24,PA1,input,R_VALID_INT,ATTINY1627-MUR,0
+SharedHead,CarrierFeed.kicad_sch,U91480,25,EP,passive+no_connect,unconnected-(U91480-EP-Pad25),ATTINY1627-MUR,0
+SharedHead,CarrierFeed.kicad_sch,U91480,3,GND,power_in,/HEAD_RET_SHARED,ATTINY1627-MUR,0
+SharedHead,CarrierFeed.kicad_sch,U91480,4,VDD,power_in,/SYS5,ATTINY1627-MUR,0
+SharedHead,CarrierFeed.kicad_sch,U91480,5,PA4,input,/CarrierFeed/RAMP,ATTINY1627-MUR,0
+SharedHead,CarrierFeed.kicad_sch,U91480,6,PA5,input,/CarrierFeed/R_SAFE,ATTINY1627-MUR,0
+SharedHead,CarrierFeed.kicad_sch,U91480,7,PA6,input,/COLD_READY,ATTINY1627-MUR,0
+SharedHead,CarrierFeed.kicad_sch,U91480,8,PA7,output,/CarrierFeed/TRAIN_CMD,ATTINY1627-MUR,0
+SharedHead,CarrierFeed.kicad_sch,U91480,9,PB7,input,/CarrierFeed/CLK_OK,ATTINY1627-MUR,0
+SharedHead,ColdSwitch.kicad_sch,C91101,1,1,passive,/ColdSwitch/HOT_TIME,22n / C0G 50V,0
+SharedHead,ColdSwitch.kicad_sch,C91101,2,2,passive,/START_N,22n / C0G 50V,0
+SharedHead,ColdSwitch.kicad_sch,C91102,1,1,passive,/START_P,220n / 100V,0
+SharedHead,ColdSwitch.kicad_sch,C91102,2,2,passive,/START_N,220n / 100V,0
+SharedHead,ColdSwitch.kicad_sch,C91103,1,1,passive,/ColdSwitch/C_RAW5,100n / 50V,0
+SharedHead,ColdSwitch.kicad_sch,C91103,2,2,passive,/START_N,100n / 50V,0
+SharedHead,ColdSwitch.kicad_sch,C91117,1,1,passive,/ColdSwitch/LINEAR_IN,1u / 100V,0
+SharedHead,ColdSwitch.kicad_sch,C91117,2,2,passive,/START_N,1u / 100V,0
+SharedHead,ColdSwitch.kicad_sch,C91118,1,1,passive,/ColdSwitch/C_RAW5,10u / 16V,0
+SharedHead,ColdSwitch.kicad_sch,C91118,2,2,passive,/START_N,10u / 16V,0
+SharedHead,ColdSwitch.kicad_sch,C91300,1,1,passive,/ColdSwitch/C_RAW5,2u2 / 16V,0
+SharedHead,ColdSwitch.kicad_sch,C91300,2,2,passive,/START_N,2u2 / 16V,0
+SharedHead,ColdSwitch.kicad_sch,C91301,1,1,passive,/ColdSwitch/CP17,1u / 50V,0
+SharedHead,ColdSwitch.kicad_sch,C91301,2,2,passive,/ColdSwitch/CP5,1u / 50V,0
+SharedHead,ColdSwitch.kicad_sch,C91302,1,1,passive,/ColdSwitch/CP5,4u7 / 25V,0
+SharedHead,ColdSwitch.kicad_sch,C91302,2,2,passive,/ColdSwitch/CPLUS_SS,4u7 / 25V,0
+SharedHead,ColdSwitch.kicad_sch,C91303,1,1,passive,/ColdSwitch/CPCAP,2u2 / 16V,0
+SharedHead,ColdSwitch.kicad_sch,C91303,2,2,passive,/ColdSwitch/CPLUS_SS,2u2 / 16V,0
+SharedHead,ColdSwitch.kicad_sch,C91320,1,1,passive,/ColdSwitch/C_RAW5,2u2 / 16V,0
+SharedHead,ColdSwitch.kicad_sch,C91320,2,2,passive,/START_N,2u2 / 16V,0
+SharedHead,ColdSwitch.kicad_sch,C91321,1,1,passive,/ColdSwitch/CN17,1u / 50V,0
+SharedHead,ColdSwitch.kicad_sch,C91321,2,2,passive,/ColdSwitch/CN5,1u / 50V,0
+SharedHead,ColdSwitch.kicad_sch,C91322,1,1,passive,/ColdSwitch/CN5,4u7 / 25V,0
+SharedHead,ColdSwitch.kicad_sch,C91322,2,2,passive,/ColdSwitch/CMINUS_SS,4u7 / 25V,0
+SharedHead,ColdSwitch.kicad_sch,C91323,1,1,passive,/ColdSwitch/CNCAP,2u2 / 16V,0
+SharedHead,ColdSwitch.kicad_sch,C91323,2,2,passive,/ColdSwitch/CMINUS_SS,2u2 / 16V,0
+SharedHead,ColdSwitch.kicad_sch,C91340,1,1,passive,/ColdSwitch/C_RAW5,2u2 / 16V,0
+SharedHead,ColdSwitch.kicad_sch,C91340,2,2,passive,/START_N,2u2 / 16V,0
+SharedHead,ColdSwitch.kicad_sch,C91341,1,1,passive,/ColdSwitch/CB17,1u / 50V,0
+SharedHead,ColdSwitch.kicad_sch,C91341,2,2,passive,/ColdSwitch/CB5,1u / 50V,0
+SharedHead,ColdSwitch.kicad_sch,C91342,1,1,passive,/ColdSwitch/CB5,4u7 / 25V,0
+SharedHead,ColdSwitch.kicad_sch,C91342,2,2,passive,/VIN_PRI,4u7 / 25V,0
+SharedHead,ColdSwitch.kicad_sch,C91353,1,1,passive,/ColdSwitch/DELAY_N,1u / 25V,0
+SharedHead,ColdSwitch.kicad_sch,C91353,2,2,passive,/START_N,1u / 25V,0
+SharedHead,ColdSwitch.kicad_sch,C91354,1,1,passive,/ColdSwitch/DELAY_B,1u / 25V,0
+SharedHead,ColdSwitch.kicad_sch,C91354,2,2,passive,/START_N,1u / 25V,0
+SharedHead,ColdSwitch.kicad_sch,C91360,1,1,passive,/ColdSwitch/C_RAW5,100n / 50V,0
+SharedHead,ColdSwitch.kicad_sch,C91360,2,2,passive,/START_N,100n / 50V,0
+SharedHead,ColdSwitch.kicad_sch,C91361,1,1,passive,/ColdSwitch/C_RAW5,100n / 50V,0
+SharedHead,ColdSwitch.kicad_sch,C91361,2,2,passive,/START_N,100n / 50V,0
+SharedHead,ColdSwitch.kicad_sch,C91362,1,1,passive,/ColdSwitch/C_RAW5,100n / 50V,0
+SharedHead,ColdSwitch.kicad_sch,C91362,2,2,passive,/START_N,100n / 50V,0
+SharedHead,ColdSwitch.kicad_sch,C91363,1,1,passive,/ColdSwitch/C_RAW5,100n / 50V,0
+SharedHead,ColdSwitch.kicad_sch,C91363,2,2,passive,/START_N,100n / 50V,0
+SharedHead,ColdSwitch.kicad_sch,C91364,1,1,passive,/ColdSwitch/C_RAW5,100n / 50V,0
+SharedHead,ColdSwitch.kicad_sch,C91364,2,2,passive,/START_N,100n / 50V,0
+SharedHead,ColdSwitch.kicad_sch,C91365,1,1,passive,/ColdSwitch/C_RAW5,100n / 50V,0
+SharedHead,ColdSwitch.kicad_sch,C91365,2,2,passive,/START_N,100n / 50V,0
+SharedHead,ColdSwitch.kicad_sch,C91366,1,1,passive,/ColdSwitch/C_RAW5,100n / 50V,0
+SharedHead,ColdSwitch.kicad_sch,C91366,2,2,passive,/START_N,100n / 50V,0
+SharedHead,ColdSwitch.kicad_sch,C91367,1,1,passive,/ColdSwitch/C_RAW5,100n / 50V,0
+SharedHead,ColdSwitch.kicad_sch,C91367,2,2,passive,/START_N,100n / 50V,0
+SharedHead,ColdSwitch.kicad_sch,C91368,1,1,passive,/ColdSwitch/C_RAW5,100n / 50V,0
+SharedHead,ColdSwitch.kicad_sch,C91368,2,2,passive,/START_N,100n / 50V,0
+SharedHead,ColdSwitch.kicad_sch,C91370,1,1,passive,/ColdSwitch/C_RAW5,100n / 50V,0
+SharedHead,ColdSwitch.kicad_sch,C91370,2,2,passive,/START_N,100n / 50V,0
+SharedHead,ColdSwitch.kicad_sch,C91373,1,1,passive,/ColdSwitch/C_RAW5,100n / 50V,0
+SharedHead,ColdSwitch.kicad_sch,C91373,2,2,passive,/START_N,100n / 50V,0
+SharedHead,ColdSwitch.kicad_sch,C91374,1,1,passive,/SYS5,100n / 50V,0
+SharedHead,ColdSwitch.kicad_sch,C91374,2,2,passive,/HEAD_RET_SHARED,100n / 50V,0
+SharedHead,ColdSwitch.kicad_sch,C91380,1,1,passive,/ColdSwitch/C_RAW5,100n / 50V,0
+SharedHead,ColdSwitch.kicad_sch,C91380,2,2,passive,/START_N,100n / 50V,0
+SharedHead,ColdSwitch.kicad_sch,C91381,1,1,passive,/ColdSwitch/C_RAW5,100n / 50V,0
+SharedHead,ColdSwitch.kicad_sch,C91381,2,2,passive,/START_N,100n / 50V,0
+SharedHead,ColdSwitch.kicad_sch,C91382,1,1,passive,/ColdSwitch/C_RAW5,10u / 16V,0
+SharedHead,ColdSwitch.kicad_sch,C91382,2,2,passive,/START_N,10u / 16V,0
+SharedHead,ColdSwitch.kicad_sch,D91101,1,A,passive,/START_N,SMCJ33A,0
+SharedHead,ColdSwitch.kicad_sch,D91101,2,K,passive,/START_P,SMCJ33A,0
+SharedHead,ColdSwitch.kicad_sch,D91117,1,A1,passive,/ColdSwitch/C_RAW5,BAV99,0
+SharedHead,ColdSwitch.kicad_sch,D91117,2,K2,passive,/ColdSwitch/LINEAR_IN,BAV99,0
+SharedHead,ColdSwitch.kicad_sch,D91117,3,K1_A2,passive,/ColdSwitch/LINEAR_IN,BAV99,0
+SharedHead,ColdSwitch.kicad_sch,D91118,1,A1,passive,/ColdSwitch/COLD_IN,BAV199,0
+SharedHead,ColdSwitch.kicad_sch,D91118,2,K2,passive,/ColdSwitch/LDO_AN,BAV199,0
+SharedHead,ColdSwitch.kicad_sch,D91118,3,K1_A2,passive,/ColdSwitch/LDO_AN,BAV199,0
+SharedHead,ColdSwitch.kicad_sch,D91300,1,A1,passive,/ColdSwitch/CPD1,BAV99,0
+SharedHead,ColdSwitch.kicad_sch,D91300,2,K2,passive,/ColdSwitch/COLD_IN,BAV99,0
+SharedHead,ColdSwitch.kicad_sch,D91300,3,K1_A2,passive,/ColdSwitch/COLD_IN,BAV99,0
+SharedHead,ColdSwitch.kicad_sch,D91301,1,A1,passive,/ColdSwitch/CPD2,BAV99,0
+SharedHead,ColdSwitch.kicad_sch,D91301,2,K2,passive,/ColdSwitch/C_PRE,BAV99,0
+SharedHead,ColdSwitch.kicad_sch,D91301,3,K1_A2,passive,/ColdSwitch/C_PRE,BAV99,0
+SharedHead,ColdSwitch.kicad_sch,D91320,1,A1,passive,/ColdSwitch/CND1,BAV99,0
+SharedHead,ColdSwitch.kicad_sch,D91320,2,K2,passive,/START_N,BAV99,0
+SharedHead,ColdSwitch.kicad_sch,D91320,3,K1_A2,passive,/START_N,BAV99,0
+SharedHead,ColdSwitch.kicad_sch,D91321,1,A1,passive,/ColdSwitch/CND2,BAV99,0
+SharedHead,ColdSwitch.kicad_sch,D91321,2,K2,passive,/PRI_RET,BAV99,0
+SharedHead,ColdSwitch.kicad_sch,D91321,3,K1_A2,passive,/PRI_RET,BAV99,0
+SharedHead,ColdSwitch.kicad_sch,D91340,1,A1,passive,/ColdSwitch/CBM1,BAV99,0
+SharedHead,ColdSwitch.kicad_sch,D91340,2,K2,passive,/ColdSwitch/CBL2,BAV99,0
+SharedHead,ColdSwitch.kicad_sch,D91340,3,K1_A2,passive+no_connect,unconnected-(D91340-K1_A2-Pad3),BAV99,0
+SharedHead,ColdSwitch.kicad_sch,D91341,1,A1,passive,/ColdSwitch/CBL2,BAV99,0
+SharedHead,ColdSwitch.kicad_sch,D91341,2,K2,passive,/VIN_PRI,BAV99,0
+SharedHead,ColdSwitch.kicad_sch,D91341,3,K1_A2,passive+no_connect,unconnected-(D91341-K1_A2-Pad3),BAV99,0
+SharedHead,ColdSwitch.kicad_sch,D91380,1,A,passive,/ColdSwitch/CIP,MURS120,0
+SharedHead,ColdSwitch.kicad_sch,D91380,2,K,passive,/ColdSwitch/CIN,MURS120,0
+SharedHead,ColdSwitch.kicad_sch,D91381,1,A,passive,/ColdSwitch/CIN,MURS120,0
+SharedHead,ColdSwitch.kicad_sch,D91381,2,K,passive,/ColdSwitch/CIP,MURS120,0
+SharedHead,ColdSwitch.kicad_sch,D91390,1,A1,passive,/ColdSwitch/TPPLO,BAV99,0
+SharedHead,ColdSwitch.kicad_sch,D91390,2,K2,passive,/ColdSwitch/PULSE_V,BAV99,0
+SharedHead,ColdSwitch.kicad_sch,D91390,3,K1_A2,passive,/ColdSwitch/PULSE_V,BAV99,0
+SharedHead,ColdSwitch.kicad_sch,D91391,1,A1,passive,/ColdSwitch/TPNLO,BAV99,0
+SharedHead,ColdSwitch.kicad_sch,D91391,2,K2,passive,/ColdSwitch/PULSE_V,BAV99,0
+SharedHead,ColdSwitch.kicad_sch,D91391,3,K1_A2,passive,/ColdSwitch/PULSE_V,BAV99,0
+SharedHead,ColdSwitch.kicad_sch,D91394,1,A1,passive,/ColdSwitch/TPPHI,BAV99,0
+SharedHead,ColdSwitch.kicad_sch,D91394,2,K2,passive,RUN_IN,BAV99,0
+SharedHead,ColdSwitch.kicad_sch,D91394,3,K1_A2,passive,RUN_IN,BAV99,0
+SharedHead,ColdSwitch.kicad_sch,D91395,1,A1,passive,/ColdSwitch/TPPHI,BAV99,0
+SharedHead,ColdSwitch.kicad_sch,D91395,2,K2,passive,R_PRE,BAV99,0
+SharedHead,ColdSwitch.kicad_sch,D91395,3,K1_A2,passive,R_PRE,BAV99,0
+SharedHead,ColdSwitch.kicad_sch,D91396,1,A1,passive,/ColdSwitch/TPNHI,BAV99,0
+SharedHead,ColdSwitch.kicad_sch,D91396,2,K2,passive,/HEAD_RET_SHARED,BAV99,0
+SharedHead,ColdSwitch.kicad_sch,D91396,3,K1_A2,passive,/HEAD_RET_SHARED,BAV99,0
+SharedHead,ColdSwitch.kicad_sch,D91397,1,A1,passive,/ColdSwitch/TPNHI,BAV99,0
+SharedHead,ColdSwitch.kicad_sch,D91397,2,K2,passive,/PRI_RET,BAV99,0
+SharedHead,ColdSwitch.kicad_sch,D91397,3,K1_A2,passive,/PRI_RET,BAV99,0
 SharedHead,ColdSwitch.kicad_sch,Q91101,1,S,passive,/ColdSwitch/CPLUS_SS,BSC035N10NS5,0
 SharedHead,ColdSwitch.kicad_sch,Q91101,2,S,passive,/ColdSwitch/CPLUS_SS,BSC035N10NS5,0
 SharedHead,ColdSwitch.kicad_sch,Q91101,3,S,passive,/ColdSwitch/CPLUS_SS,BSC035N10NS5,0
-SharedHead,ColdSwitch.kicad_sch,Q91101,4,G,input,/ColdSwitch/CPLUS_G,BSC035N10NS5,0
+SharedHead,ColdSwitch.kicad_sch,Q91101,4,G,input,/ColdSwitch/CPG1,BSC035N10NS5,0
 SharedHead,ColdSwitch.kicad_sch,Q91101,5,D,passive,/ColdSwitch/COLD_IN,BSC035N10NS5,0
 SharedHead,ColdSwitch.kicad_sch,Q91102,1,S,passive,/ColdSwitch/CPLUS_SS,BSC035N10NS5,0
 SharedHead,ColdSwitch.kicad_sch,Q91102,2,S,passive,/ColdSwitch/CPLUS_SS,BSC035N10NS5,0
 SharedHead,ColdSwitch.kicad_sch,Q91102,3,S,passive,/ColdSwitch/CPLUS_SS,BSC035N10NS5,0
-SharedHead,ColdSwitch.kicad_sch,Q91102,4,G,input,/ColdSwitch/CPLUS_G,BSC035N10NS5,0
+SharedHead,ColdSwitch.kicad_sch,Q91102,4,G,input,/ColdSwitch/CPG2,BSC035N10NS5,0
 SharedHead,ColdSwitch.kicad_sch,Q91102,5,D,passive,/ColdSwitch/C_PRE,BSC035N10NS5,0
 SharedHead,ColdSwitch.kicad_sch,Q91103,1,S,passive,/ColdSwitch/CMINUS_SS,BSC035N10NS5,0
 SharedHead,ColdSwitch.kicad_sch,Q91103,2,S,passive,/ColdSwitch/CMINUS_SS,BSC035N10NS5,0
 SharedHead,ColdSwitch.kicad_sch,Q91103,3,S,passive,/ColdSwitch/CMINUS_SS,BSC035N10NS5,0
-SharedHead,ColdSwitch.kicad_sch,Q91103,4,G,input,/ColdSwitch/CMINUS_G,BSC035N10NS5,0
+SharedHead,ColdSwitch.kicad_sch,Q91103,4,G,input,/ColdSwitch/CNG1,BSC035N10NS5,0
 SharedHead,ColdSwitch.kicad_sch,Q91103,5,D,passive,/START_N,BSC035N10NS5,0
 SharedHead,ColdSwitch.kicad_sch,Q91104,1,S,passive,/ColdSwitch/CMINUS_SS,BSC035N10NS5,0
 SharedHead,ColdSwitch.kicad_sch,Q91104,2,S,passive,/ColdSwitch/CMINUS_SS,BSC035N10NS5,0
 SharedHead,ColdSwitch.kicad_sch,Q91104,3,S,passive,/ColdSwitch/CMINUS_SS,BSC035N10NS5,0
-SharedHead,ColdSwitch.kicad_sch,Q91104,4,G,input,/ColdSwitch/CMINUS_G,BSC035N10NS5,0
+SharedHead,ColdSwitch.kicad_sch,Q91104,4,G,input,/ColdSwitch/CNG2,BSC035N10NS5,0
 SharedHead,ColdSwitch.kicad_sch,Q91104,5,D,passive,/PRI_RET,BSC035N10NS5,0
 SharedHead,ColdSwitch.kicad_sch,Q91106,1,S,passive,/VIN_PRI,BSC035N10NS5,0
 SharedHead,ColdSwitch.kicad_sch,Q91106,2,S,passive,/VIN_PRI,BSC035N10NS5,0
 SharedHead,ColdSwitch.kicad_sch,Q91106,3,S,passive,/VIN_PRI,BSC035N10NS5,0
 SharedHead,ColdSwitch.kicad_sch,Q91106,4,G,input,/ColdSwitch/C_BYPASS,BSC035N10NS5,0
 SharedHead,ColdSwitch.kicad_sch,Q91106,5,D,passive,/ColdSwitch/C_PRE,BSC035N10NS5,0
-SharedHead,ColdSwitch.kicad_sch,Q91109,1,S,passive,/ColdSwitch/COLD_IN,BSC035N10NS5,0
-SharedHead,ColdSwitch.kicad_sch,Q91109,2,S,passive,/ColdSwitch/COLD_IN,BSC035N10NS5,0
-SharedHead,ColdSwitch.kicad_sch,Q91109,3,S,passive,/ColdSwitch/COLD_IN,BSC035N10NS5,0
-SharedHead,ColdSwitch.kicad_sch,Q91109,4,G,input,/ColdSwitch/HOT_GATE,BSC035N10NS5,0
-SharedHead,ColdSwitch.kicad_sch,Q91109,5,D,passive,/ColdSwitch/HOT_SENSE,BSC035N10NS5,0
-SharedHead,ColdSwitch.kicad_sch,R91101,1,IN,passive,/START_P,5m6   1% total,0
-SharedHead,ColdSwitch.kicad_sch,R91101,2,SENSE,passive,/ColdSwitch/HOT_SENSE,5m6   1% total,0
-SharedHead,ColdSwitch.kicad_sch,R91102,1,A,passive,/ColdSwitch/HOT_PWR,27k4,0
-SharedHead,ColdSwitch.kicad_sch,R91102,2,B,passive,/START_N,27k4,0
-SharedHead,ColdSwitch.kicad_sch,R91103,1,A,passive,/START_P,27k4,0
-SharedHead,ColdSwitch.kicad_sch,R91103,2,B,passive,/ColdSwitch/HOT_UV,27k4,0
-SharedHead,ColdSwitch.kicad_sch,R91104,1,A,passive,/ColdSwitch/HOT_UV,10k0,0
-SharedHead,ColdSwitch.kicad_sch,R91104,2,B,passive,/START_N,10k0,0
-SharedHead,ColdSwitch.kicad_sch,R91105,1,A,passive,/START_P,100k,0
-SharedHead,ColdSwitch.kicad_sch,R91105,2,B,passive,/ColdSwitch/HOT_PG,100k,0
-SharedHead,ColdSwitch.kicad_sch,R91106,1,A,passive,/ColdSwitch/C_PRE,12 Ω   ±5%,0
-SharedHead,ColdSwitch.kicad_sch,R91106,2,B,passive,/VIN_PRI,12 Ω   ±5%,0
-SharedHead,ColdSwitch.kicad_sch,R91107,1,A,passive,/START_P,124k,0
-SharedHead,ColdSwitch.kicad_sch,R91107,2,B,passive,/ColdSwitch/HOT_OV,124k,0
-SharedHead,ColdSwitch.kicad_sch,R91108,1,A,passive,/ColdSwitch/HOT_OV,10k0,0
-SharedHead,ColdSwitch.kicad_sch,R91108,2,B,passive,/START_N,10k0,0
-SharedHead,ColdSwitch.kicad_sch,R91109,1,A,passive,/ColdSwitch/C_BYPASS,47k,0
-SharedHead,ColdSwitch.kicad_sch,R91109,2,B,passive,/VIN_PRI,47k,0
-SharedHead,ColdSwitch.kicad_sch,R91110,1,A,passive,/ColdSwitch/CPLUS_G,47k,0
-SharedHead,ColdSwitch.kicad_sch,R91110,2,B,passive,/ColdSwitch/CPLUS_SS,47k,0
-SharedHead,ColdSwitch.kicad_sch,R91111,1,A,passive,/ColdSwitch/CMINUS_G,47k,0
-SharedHead,ColdSwitch.kicad_sch,R91111,2,B,passive,/ColdSwitch/CMINUS_SS,47k,0
+SharedHead,ColdSwitch.kicad_sch,Q91109,1,G,input,/ColdSwitch/HOT_GATE,IPB020N10N5LF,0
+SharedHead,ColdSwitch.kicad_sch,Q91109,2,D_TAB,passive,/ColdSwitch/HOT_SENSE,IPB020N10N5LF,0
+SharedHead,ColdSwitch.kicad_sch,Q91109,3,S,passive,/ColdSwitch/COLD_IN,IPB020N10N5LF,0
+SharedHead,ColdSwitch.kicad_sch,Q91120,1,G,input,/START_N,DN2540,0
+SharedHead,ColdSwitch.kicad_sch,Q91120,2,D_TAB,passive,/START_P,DN2540,0
+SharedHead,ColdSwitch.kicad_sch,Q91120,3,S,passive,/ColdSwitch/DEPL,DN2540,0
+SharedHead,ColdSwitch.kicad_sch,Q91300,1,G,input,/ColdSwitch/CPD,BSS84-G,0
+SharedHead,ColdSwitch.kicad_sch,Q91300,2,S,passive,/ColdSwitch/CPCAP,BSS84-G,0
+SharedHead,ColdSwitch.kicad_sch,Q91300,3,D,passive,/ColdSwitch/CPPROBE,BSS84-G,0
+SharedHead,ColdSwitch.kicad_sch,Q91320,1,G,input,/ColdSwitch/CND,BSS84-G,0
+SharedHead,ColdSwitch.kicad_sch,Q91320,2,S,passive,/ColdSwitch/CNCAP,BSS84-G,0
+SharedHead,ColdSwitch.kicad_sch,Q91320,3,D,passive,/ColdSwitch/CNPROBE,BSS84-G,0
+SharedHead,ColdSwitch.kicad_sch,Q91371,1,G,input,/ColdSwitch/C_LIVE,2N7002LT1G,0
+SharedHead,ColdSwitch.kicad_sch,Q91371,2,S,passive,/START_N,2N7002LT1G,0
+SharedHead,ColdSwitch.kicad_sch,Q91371,3,D,passive,/ColdSwitch/SINK91371,2N7002LT1G,0
+SharedHead,ColdSwitch.kicad_sch,Q91372,1,G,input,/ColdSwitch/C_LIVE,2N7002LT1G,0
+SharedHead,ColdSwitch.kicad_sch,Q91372,2,S,passive,/START_N,2N7002LT1G,0
+SharedHead,ColdSwitch.kicad_sch,Q91372,3,D,passive,/ColdSwitch/SINK91372,2N7002LT1G,0
+SharedHead,ColdSwitch.kicad_sch,Q91380,1,G,input,/RUN_OPEN,2N7002LT1G,0
+SharedHead,ColdSwitch.kicad_sch,Q91380,2,S,passive,/START_N,2N7002LT1G,0
+SharedHead,ColdSwitch.kicad_sch,Q91380,3,D,passive,/ColdSwitch/NO_PILOT,2N7002LT1G,0
+SharedHead,ColdSwitch.kicad_sch,Q91390,1,G,input,/ColdSwitch/SHOT_P,2N7002LT1G,0
+SharedHead,ColdSwitch.kicad_sch,Q91390,2,S,passive,/ColdSwitch/PULSE_I,2N7002LT1G,0
+SharedHead,ColdSwitch.kicad_sch,Q91390,3,D,passive,/ColdSwitch/TPPLO,2N7002LT1G,0
+SharedHead,ColdSwitch.kicad_sch,Q91391,1,G,input,/ColdSwitch/SHOT_N,2N7002LT1G,0
+SharedHead,ColdSwitch.kicad_sch,Q91391,2,S,passive,/ColdSwitch/PULSE_I,2N7002LT1G,0
+SharedHead,ColdSwitch.kicad_sch,Q91391,3,D,passive,/ColdSwitch/TPNLO,2N7002LT1G,0
+SharedHead,ColdSwitch.kicad_sch,R91101,1,1,passive,/START_P,5m6 / 0.5%,0
+SharedHead,ColdSwitch.kicad_sch,R91101,2,2,passive,/ColdSwitch/HOT_SENSE,5m6 / 0.5%,0
+SharedHead,ColdSwitch.kicad_sch,R91102,1,1,passive,/ColdSwitch/HOT_PWR,27k4,0
+SharedHead,ColdSwitch.kicad_sch,R91102,2,2,passive,/START_N,27k4,0
+SharedHead,ColdSwitch.kicad_sch,R91103,1,1,passive,/START_P,27k4,0
+SharedHead,ColdSwitch.kicad_sch,R91103,2,2,passive,/ColdSwitch/HOT_UV,27k4,0
+SharedHead,ColdSwitch.kicad_sch,R91104,1,1,passive,/ColdSwitch/HOT_UV,10k0,0
+SharedHead,ColdSwitch.kicad_sch,R91104,2,2,passive,/START_N,10k0,0
+SharedHead,ColdSwitch.kicad_sch,R91105,1,1,passive,/ColdSwitch/C_RAW5,10k,0
+SharedHead,ColdSwitch.kicad_sch,R91105,2,2,passive,/ColdSwitch/HOT_PG,10k,0
+SharedHead,ColdSwitch.kicad_sch,R91106,1,1,passive,/ColdSwitch/C_PRE,12 Ω / 5%,0
+SharedHead,ColdSwitch.kicad_sch,R91106,2,2,passive,/VIN_PRI,12 Ω / 5%,0
+SharedHead,ColdSwitch.kicad_sch,R91107,1,1,passive,/START_P,124k,0
+SharedHead,ColdSwitch.kicad_sch,R91107,2,2,passive,/ColdSwitch/HOT_OV,124k,0
+SharedHead,ColdSwitch.kicad_sch,R91108,1,1,passive,/ColdSwitch/HOT_OV,10k0,0
+SharedHead,ColdSwitch.kicad_sch,R91108,2,2,passive,/START_N,10k0,0
+SharedHead,ColdSwitch.kicad_sch,R91109,1,1,passive,/ColdSwitch/C_BYPASS,47k,0
+SharedHead,ColdSwitch.kicad_sch,R91109,2,2,passive,/VIN_PRI,47k,0
+SharedHead,ColdSwitch.kicad_sch,R91110,1,1,passive,/ColdSwitch/CPG1,47k,0
+SharedHead,ColdSwitch.kicad_sch,R91110,2,2,passive,/ColdSwitch/CPLUS_SS,47k,0
+SharedHead,ColdSwitch.kicad_sch,R91111,1,1,passive,/ColdSwitch/CNG1,47k,0
+SharedHead,ColdSwitch.kicad_sch,R91111,2,2,passive,/ColdSwitch/CMINUS_SS,47k,0
+SharedHead,ColdSwitch.kicad_sch,R91112,1,1,passive,/ColdSwitch/HOT_GATE,4700k,0
+SharedHead,ColdSwitch.kicad_sch,R91112,2,2,passive,/ColdSwitch/COLD_IN,4700k,0
+SharedHead,ColdSwitch.kicad_sch,R91113,1,1,passive,/ColdSwitch/CPG2,47k,0
+SharedHead,ColdSwitch.kicad_sch,R91113,2,2,passive,/ColdSwitch/CPLUS_SS,47k,0
+SharedHead,ColdSwitch.kicad_sch,R91114,1,1,passive,/ColdSwitch/CNG2,47k,0
+SharedHead,ColdSwitch.kicad_sch,R91114,2,2,passive,/ColdSwitch/CMINUS_SS,47k,0
+SharedHead,ColdSwitch.kicad_sch,R91117,1,1,passive,/ColdSwitch/LDO_AN,100R,0
+SharedHead,ColdSwitch.kicad_sch,R91117,2,2,passive,/ColdSwitch/LINEAR_IN,100R,0
+SharedHead,ColdSwitch.kicad_sch,R91118,1,1,passive,/ColdSwitch/LINEAR_IN,100k,0
+SharedHead,ColdSwitch.kicad_sch,R91118,2,2,passive,/ColdSwitch/LIN_EN,100k,0
+SharedHead,ColdSwitch.kicad_sch,R91119,1,1,passive,/ColdSwitch/LIN_EN,100k,0
+SharedHead,ColdSwitch.kicad_sch,R91119,2,2,passive,/START_N,100k,0
+SharedHead,ColdSwitch.kicad_sch,R91120,1,1,passive,/ColdSwitch/C_RAW5,2.2k,0
+SharedHead,ColdSwitch.kicad_sch,R91120,2,2,passive,/START_N,2.2k,0
+SharedHead,ColdSwitch.kicad_sch,R91121,1,1,passive,/ColdSwitch/DEPL,180R / fusible,0
+SharedHead,ColdSwitch.kicad_sch,R91121,2,2,passive,/START_N,180R / fusible,0
+SharedHead,ColdSwitch.kicad_sch,R91198,1,1,passive,/ColdSwitch/C_PAIR,47k,0
+SharedHead,ColdSwitch.kicad_sch,R91198,2,2,passive,/START_N,47k,0
+SharedHead,ColdSwitch.kicad_sch,R91199,1,1,passive,/ColdSwitch/C_Q,DNP / inhibit,1
+SharedHead,ColdSwitch.kicad_sch,R91199,2,2,passive,/ColdSwitch/C_PAIR,DNP / inhibit,1
+SharedHead,ColdSwitch.kicad_sch,R91300,1,1,passive,/ColdSwitch/CPRESP,499k,0
+SharedHead,ColdSwitch.kicad_sch,R91300,2,2,passive,/ColdSwitch/CPLUS_SS,499k,0
+SharedHead,ColdSwitch.kicad_sch,R91301,1,1,passive,/ColdSwitch/C_RAW5,4.7k,0
+SharedHead,ColdSwitch.kicad_sch,R91301,2,2,passive,/ColdSwitch/CPA,4.7k,0
+SharedHead,ColdSwitch.kicad_sch,R91302,1,1,passive,/ColdSwitch/C_RAW5,4.7k,0
+SharedHead,ColdSwitch.kicad_sch,R91302,2,2,passive,/ColdSwitch/CPB,4.7k,0
+SharedHead,ColdSwitch.kicad_sch,R91303,1,1,passive,/ColdSwitch/CPD,4.7R,0
+SharedHead,ColdSwitch.kicad_sch,R91303,2,2,passive,/ColdSwitch/CPG1,4.7R,0
+SharedHead,ColdSwitch.kicad_sch,R91304,1,1,passive,/ColdSwitch/CPD,4.7R,0
+SharedHead,ColdSwitch.kicad_sch,R91304,2,2,passive,/ColdSwitch/CPG2,4.7R,0
+SharedHead,ColdSwitch.kicad_sch,R91305,1,1,passive,/ColdSwitch/CP5,2.2k,0
+SharedHead,ColdSwitch.kicad_sch,R91305,2,2,passive,/ColdSwitch/CPCAP,2.2k,0
+SharedHead,ColdSwitch.kicad_sch,R91306,1,1,passive,/ColdSwitch/CPPROBE,22R,0
+SharedHead,ColdSwitch.kicad_sch,R91306,2,2,passive,/ColdSwitch/CPD1,22R,0
+SharedHead,ColdSwitch.kicad_sch,R91307,1,1,passive,/ColdSwitch/CP5,22k,0
+SharedHead,ColdSwitch.kicad_sch,R91307,2,2,passive,/ColdSwitch/CPD1,22k,0
+SharedHead,ColdSwitch.kicad_sch,R91308,1,1,passive,/ColdSwitch/CPD1,22k,0
+SharedHead,ColdSwitch.kicad_sch,R91308,2,2,passive,/ColdSwitch/CPM1,22k,0
+SharedHead,ColdSwitch.kicad_sch,R91309,1,1,passive,/ColdSwitch/CPM1,33k,0
+SharedHead,ColdSwitch.kicad_sch,R91309,2,2,passive,/ColdSwitch/CPLUS_SS,33k,0
+SharedHead,ColdSwitch.kicad_sch,R91310,1,1,passive,/ColdSwitch/CPPROBE,22R,0
+SharedHead,ColdSwitch.kicad_sch,R91310,2,2,passive,/ColdSwitch/CPD2,22R,0
+SharedHead,ColdSwitch.kicad_sch,R91311,1,1,passive,/ColdSwitch/CP5,22k,0
+SharedHead,ColdSwitch.kicad_sch,R91311,2,2,passive,/ColdSwitch/CPD2,22k,0
+SharedHead,ColdSwitch.kicad_sch,R91312,1,1,passive,/ColdSwitch/CPD2,22k,0
+SharedHead,ColdSwitch.kicad_sch,R91312,2,2,passive,/ColdSwitch/CPM2,22k,0
+SharedHead,ColdSwitch.kicad_sch,R91313,1,1,passive,/ColdSwitch/CPM2,33k,0
+SharedHead,ColdSwitch.kicad_sch,R91313,2,2,passive,/ColdSwitch/CPLUS_SS,33k,0
+SharedHead,ColdSwitch.kicad_sch,R91320,1,1,passive,/ColdSwitch/CNRESP,499k,0
+SharedHead,ColdSwitch.kicad_sch,R91320,2,2,passive,/ColdSwitch/CMINUS_SS,499k,0
+SharedHead,ColdSwitch.kicad_sch,R91321,1,1,passive,/ColdSwitch/C_RAW5,4.7k,0
+SharedHead,ColdSwitch.kicad_sch,R91321,2,2,passive,/ColdSwitch/CNA,4.7k,0
+SharedHead,ColdSwitch.kicad_sch,R91322,1,1,passive,/ColdSwitch/C_RAW5,4.7k,0
+SharedHead,ColdSwitch.kicad_sch,R91322,2,2,passive,/ColdSwitch/CNB,4.7k,0
+SharedHead,ColdSwitch.kicad_sch,R91323,1,1,passive,/ColdSwitch/CND,4.7R,0
+SharedHead,ColdSwitch.kicad_sch,R91323,2,2,passive,/ColdSwitch/CNG1,4.7R,0
+SharedHead,ColdSwitch.kicad_sch,R91324,1,1,passive,/ColdSwitch/CND,4.7R,0
+SharedHead,ColdSwitch.kicad_sch,R91324,2,2,passive,/ColdSwitch/CNG2,4.7R,0
+SharedHead,ColdSwitch.kicad_sch,R91325,1,1,passive,/ColdSwitch/CN5,2.2k,0
+SharedHead,ColdSwitch.kicad_sch,R91325,2,2,passive,/ColdSwitch/CNCAP,2.2k,0
+SharedHead,ColdSwitch.kicad_sch,R91326,1,1,passive,/ColdSwitch/CNPROBE,22R,0
+SharedHead,ColdSwitch.kicad_sch,R91326,2,2,passive,/ColdSwitch/CND1,22R,0
+SharedHead,ColdSwitch.kicad_sch,R91327,1,1,passive,/ColdSwitch/CN5,22k,0
+SharedHead,ColdSwitch.kicad_sch,R91327,2,2,passive,/ColdSwitch/CND1,22k,0
+SharedHead,ColdSwitch.kicad_sch,R91328,1,1,passive,/ColdSwitch/CND1,22k,0
+SharedHead,ColdSwitch.kicad_sch,R91328,2,2,passive,/ColdSwitch/CNM1,22k,0
+SharedHead,ColdSwitch.kicad_sch,R91329,1,1,passive,/ColdSwitch/CNM1,33k,0
+SharedHead,ColdSwitch.kicad_sch,R91329,2,2,passive,/ColdSwitch/CMINUS_SS,33k,0
+SharedHead,ColdSwitch.kicad_sch,R91330,1,1,passive,/ColdSwitch/CNPROBE,22R,0
+SharedHead,ColdSwitch.kicad_sch,R91330,2,2,passive,/ColdSwitch/CND2,22R,0
+SharedHead,ColdSwitch.kicad_sch,R91331,1,1,passive,/ColdSwitch/CN5,22k,0
+SharedHead,ColdSwitch.kicad_sch,R91331,2,2,passive,/ColdSwitch/CND2,22k,0
+SharedHead,ColdSwitch.kicad_sch,R91332,1,1,passive,/ColdSwitch/CND2,22k,0
+SharedHead,ColdSwitch.kicad_sch,R91332,2,2,passive,/ColdSwitch/CNM2,22k,0
+SharedHead,ColdSwitch.kicad_sch,R91333,1,1,passive,/ColdSwitch/CNM2,33k,0
+SharedHead,ColdSwitch.kicad_sch,R91333,2,2,passive,/ColdSwitch/CMINUS_SS,33k,0
+SharedHead,ColdSwitch.kicad_sch,R91340,1,1,passive,/ColdSwitch/CBRESP,499k,0
+SharedHead,ColdSwitch.kicad_sch,R91340,2,2,passive,/VIN_PRI,499k,0
+SharedHead,ColdSwitch.kicad_sch,R91341,1,1,passive,/ColdSwitch/C_RAW5,4.7k,0
+SharedHead,ColdSwitch.kicad_sch,R91341,2,2,passive,/ColdSwitch/CBA,4.7k,0
+SharedHead,ColdSwitch.kicad_sch,R91342,1,1,passive,/ColdSwitch/C_RAW5,4.7k,0
+SharedHead,ColdSwitch.kicad_sch,R91342,2,2,passive,/ColdSwitch/CBB,4.7k,0
+SharedHead,ColdSwitch.kicad_sch,R91343,1,1,passive,/ColdSwitch/CBD,10R,0
+SharedHead,ColdSwitch.kicad_sch,R91343,2,2,passive,/ColdSwitch/C_BYPASS,10R,0
+SharedHead,ColdSwitch.kicad_sch,R91344,1,1,passive,/ColdSwitch/C_BYPASS,330k,0
+SharedHead,ColdSwitch.kicad_sch,R91344,2,2,passive,/ColdSwitch/CBM2,330k,0
+SharedHead,ColdSwitch.kicad_sch,R91345,1,1,passive,/ColdSwitch/CBM2,10k,0
+SharedHead,ColdSwitch.kicad_sch,R91345,2,2,passive,/VIN_PRI,10k,0
+SharedHead,ColdSwitch.kicad_sch,R91346,1,1,passive,/ColdSwitch/C_PRE,4.02k,0
+SharedHead,ColdSwitch.kicad_sch,R91346,2,2,passive,/ColdSwitch/CBLIM,4.02k,0
+SharedHead,ColdSwitch.kicad_sch,R91347,1,1,passive,/ColdSwitch/CBLIM,4.02k,0
+SharedHead,ColdSwitch.kicad_sch,R91347,2,2,passive,/ColdSwitch/CBM1,4.02k,0
+SharedHead,ColdSwitch.kicad_sch,R91348,1,1,passive,/ColdSwitch/CB5,1M,0
+SharedHead,ColdSwitch.kicad_sch,R91348,2,2,passive,/ColdSwitch/CBM1,1M,0
+SharedHead,ColdSwitch.kicad_sch,R91349,1,1,passive,/ColdSwitch/C_RAW5,4.7k,0
+SharedHead,ColdSwitch.kicad_sch,R91349,2,2,passive,/ColdSwitch/CPG,4.7k,0
+SharedHead,ColdSwitch.kicad_sch,R91350,1,1,passive,/ColdSwitch/C_SET,100k,0
+SharedHead,ColdSwitch.kicad_sch,R91350,2,2,passive,/START_N,100k,0
+SharedHead,ColdSwitch.kicad_sch,R91351,1,1,passive,/ColdSwitch/C_RAW5,649k,0
+SharedHead,ColdSwitch.kicad_sch,R91351,2,2,passive,/ColdSwitch/C_DIV,649k,0
+SharedHead,ColdSwitch.kicad_sch,R91352,1,1,passive,/ColdSwitch/C_DIV,340k,0
+SharedHead,ColdSwitch.kicad_sch,R91352,2,2,passive,/START_N,340k,0
+SharedHead,ColdSwitch.kicad_sch,R91353,1,1,passive,/ColdSwitch/C_POR,47k,0
+SharedHead,ColdSwitch.kicad_sch,R91353,2,2,passive,/ColdSwitch/DELAY_N,47k,0
+SharedHead,ColdSwitch.kicad_sch,R91354,1,1,passive,/ColdSwitch/CE_N,47k,0
+SharedHead,ColdSwitch.kicad_sch,R91354,2,2,passive,/ColdSwitch/DELAY_B,47k,0
+SharedHead,ColdSwitch.kicad_sch,R91360,1,1,passive,/ColdSwitch/C_KEEP,47k,0
+SharedHead,ColdSwitch.kicad_sch,R91360,2,2,passive,/START_N,47k,0
+SharedHead,ColdSwitch.kicad_sch,R91361,1,1,passive,/ColdSwitch/FIRE,47k,0
+SharedHead,ColdSwitch.kicad_sch,R91361,2,2,passive,/START_N,47k,0
+SharedHead,ColdSwitch.kicad_sch,R91362,1,1,passive,/ColdSwitch/BOOST,47k,0
+SharedHead,ColdSwitch.kicad_sch,R91362,2,2,passive,/START_N,47k,0
+SharedHead,ColdSwitch.kicad_sch,R91363,1,1,passive,/ColdSwitch/CNV_REQ,47k,0
+SharedHead,ColdSwitch.kicad_sch,R91363,2,2,passive,/START_N,47k,0
+SharedHead,ColdSwitch.kicad_sch,R91364,1,1,passive,/ColdSwitch/C_LOCK,47k,0
+SharedHead,ColdSwitch.kicad_sch,R91364,2,2,passive,/START_N,47k,0
+SharedHead,ColdSwitch.kicad_sch,R91371,1,1,passive,/ColdSwitch/C_RAW5,510R,0
+SharedHead,ColdSwitch.kicad_sch,R91371,2,2,passive,/ColdSwitch/LED91371,510R,0
+SharedHead,ColdSwitch.kicad_sch,R91372,1,1,passive,/ColdSwitch/C_RAW5,510R,0
+SharedHead,ColdSwitch.kicad_sch,R91372,2,2,passive,/ColdSwitch/LED91372,510R,0
+SharedHead,ColdSwitch.kicad_sch,R91375,1,1,passive,/COLD_OPEN,22k,0
+SharedHead,ColdSwitch.kicad_sch,R91375,2,2,passive,/HEAD_RET_SHARED,22k,0
+SharedHead,ColdSwitch.kicad_sch,R91376,1,1,passive,N_PROOF,22k,0
+SharedHead,ColdSwitch.kicad_sch,R91376,2,2,passive,/HEAD_RET_SHARED,22k,0
+SharedHead,ColdSwitch.kicad_sch,R91377,1,1,passive,/COLD_READY,22k,0
+SharedHead,ColdSwitch.kicad_sch,R91377,2,2,passive,/HEAD_RET_SHARED,22k,0
+SharedHead,ColdSwitch.kicad_sch,R91380,1,1,passive,/START_P,4.7R,0
+SharedHead,ColdSwitch.kicad_sch,R91380,2,2,passive,/ColdSwitch/CIP,4.7R,0
+SharedHead,ColdSwitch.kicad_sch,R91381,1,1,passive,/ColdSwitch/HOT_SENSE,4.7R,0
+SharedHead,ColdSwitch.kicad_sch,R91381,2,2,passive,/ColdSwitch/CIN,4.7R,0
+SharedHead,ColdSwitch.kicad_sch,R91382,1,1,passive,/ColdSwitch/C_RAW5,10k,0
+SharedHead,ColdSwitch.kicad_sch,R91382,2,2,passive,/ColdSwitch/CI_H,10k,0
+SharedHead,ColdSwitch.kicad_sch,R91383,1,1,passive,/ColdSwitch/CI_H,432R,0
+SharedHead,ColdSwitch.kicad_sch,R91383,2,2,passive,/ColdSwitch/CI_L,432R,0
+SharedHead,ColdSwitch.kicad_sch,R91384,1,1,passive,/ColdSwitch/CI_L,10k,0
+SharedHead,ColdSwitch.kicad_sch,R91384,2,2,passive,/START_N,10k,0
+SharedHead,ColdSwitch.kicad_sch,R91385,1,1,passive,/ColdSwitch/C_RAW5,4.7k,0
+SharedHead,ColdSwitch.kicad_sch,R91385,2,2,passive,/ColdSwitch/C_ZERO,4.7k,0
+SharedHead,ColdSwitch.kicad_sch,R91386,1,1,passive,/ColdSwitch/COLD_IN,100k,0
+SharedHead,ColdSwitch.kicad_sch,R91386,2,2,passive,/ColdSwitch/C_INADC,100k,0
+SharedHead,ColdSwitch.kicad_sch,R91387,1,1,passive,/ColdSwitch/C_INADC,750R,0
+SharedHead,ColdSwitch.kicad_sch,R91387,2,2,passive,/START_N,750R,0
+SharedHead,ColdSwitch.kicad_sch,R91388,1,1,passive,/ColdSwitch/COLD_IN,1.5k,0
+SharedHead,ColdSwitch.kicad_sch,R91388,2,2,passive,MIRROR_HI,1.5k,0
+SharedHead,ColdSwitch.kicad_sch,R91389,1,1,passive,/RUN_OPEN,680R,0
+SharedHead,ColdSwitch.kicad_sch,R91389,2,2,passive,/START_N,680R,0
+SharedHead,ColdSwitch.kicad_sch,R91390,1,1,passive,/ColdSwitch/C_RAW5,10k,0
+SharedHead,ColdSwitch.kicad_sch,R91390,2,2,passive,/ColdSwitch/NO_PILOT,10k,0
+SharedHead,ColdSwitch.kicad_sch,R91391,1,1,passive,/ColdSwitch/PULSE_I,10R,0
+SharedHead,ColdSwitch.kicad_sch,R91391,2,2,passive,/START_N,10R,0
+SharedHead,ColdSwitch.kicad_sch,R91392,1,1,passive,/ColdSwitch/C_RAW5,10R,0
+SharedHead,ColdSwitch.kicad_sch,R91392,2,2,passive,/ColdSwitch/PULSE_V,10R,0
+SharedHead,ColdSwitch.kicad_sch,R91393,1,1,passive,/ColdSwitch/SHOT_P,47k,0
+SharedHead,ColdSwitch.kicad_sch,R91393,2,2,passive,/START_N,47k,0
+SharedHead,ColdSwitch.kicad_sch,R91394,1,1,passive,/ColdSwitch/SHOT_N,47k,0
+SharedHead,ColdSwitch.kicad_sch,R91394,2,2,passive,/START_N,47k,0
+SharedHead,ColdSwitch.kicad_sch,R91395,1,1,passive,/ColdSwitch/TPPHI,220R,0
+SharedHead,ColdSwitch.kicad_sch,R91395,2,2,passive,RPLUS_SS,220R,0
+SharedHead,ColdSwitch.kicad_sch,R91396,1,1,passive,/ColdSwitch/TPNHI,220R,0
+SharedHead,ColdSwitch.kicad_sch,R91396,2,2,passive,RMINUS_SS,220R,0
+SharedHead,ColdSwitch.kicad_sch,T91390,1,PRI_DOT,passive,/ColdSwitch/PULSE_V,78601/9C,0
+SharedHead,ColdSwitch.kicad_sch,T91390,3,PRI_END,passive,/ColdSwitch/TPPLO,78601/9C,0
+SharedHead,ColdSwitch.kicad_sch,T91390,4,SEC_END,passive,RPLUS_SS,78601/9C,0
+SharedHead,ColdSwitch.kicad_sch,T91390,6,SEC_DOT,passive,/ColdSwitch/TPPHI,78601/9C,0
+SharedHead,ColdSwitch.kicad_sch,T91391,1,PRI_DOT,passive,/ColdSwitch/PULSE_V,78601/9C,0
+SharedHead,ColdSwitch.kicad_sch,T91391,3,PRI_END,passive,/ColdSwitch/TPNLO,78601/9C,0
+SharedHead,ColdSwitch.kicad_sch,T91391,4,SEC_END,passive,RMINUS_SS,78601/9C,0
+SharedHead,ColdSwitch.kicad_sch,T91391,6,SEC_DOT,passive,/ColdSwitch/TPNHI,78601/9C,0
 SharedHead,ColdSwitch.kicad_sch,U91101,1,SENSE,input,/ColdSwitch/HOT_SENSE,LM5069MM-1/NOPB,0
 SharedHead,ColdSwitch.kicad_sch,U91101,10,GATE,output,/ColdSwitch/HOT_GATE,LM5069MM-1/NOPB,0
-SharedHead,ColdSwitch.kicad_sch,U91101,2,VIN,passive,/START_P,LM5069MM-1/NOPB,0
-SharedHead,ColdSwitch.kicad_sch,U91101,3,UVLO,passive,/ColdSwitch/HOT_UV,LM5069MM-1/NOPB,0
-SharedHead,ColdSwitch.kicad_sch,U91101,4,OVLO,passive,/ColdSwitch/HOT_OV,LM5069MM-1/NOPB,0
-SharedHead,ColdSwitch.kicad_sch,U91101,5,GND,passive,/START_N,LM5069MM-1/NOPB,0
+SharedHead,ColdSwitch.kicad_sch,U91101,2,VIN,input,/START_P,LM5069MM-1/NOPB,0
+SharedHead,ColdSwitch.kicad_sch,U91101,3,UVLO,input,/ColdSwitch/HOT_UV,LM5069MM-1/NOPB,0
+SharedHead,ColdSwitch.kicad_sch,U91101,4,OVLO,input,/ColdSwitch/HOT_OV,LM5069MM-1/NOPB,0
+SharedHead,ColdSwitch.kicad_sch,U91101,5,GND,power_in,/START_N,LM5069MM-1/NOPB,0
 SharedHead,ColdSwitch.kicad_sch,U91101,6,TIMER,passive,/ColdSwitch/HOT_TIME,LM5069MM-1/NOPB,0
 SharedHead,ColdSwitch.kicad_sch,U91101,7,PWR,passive,/ColdSwitch/HOT_PWR,LM5069MM-1/NOPB,0
 SharedHead,ColdSwitch.kicad_sch,U91101,8,PGD,open_collector,/ColdSwitch/HOT_PG,LM5069MM-1/NOPB,0
-SharedHead,ColdSwitch.kicad_sch,U91101,9,OUT,passive,/ColdSwitch/COLD_IN,LM5069MM-1/NOPB,0
-SharedHead,ColdSwitch.kicad_sch,X91100,1,VIN,passive,/START_P,Timed cold gate and isolation,0
-SharedHead,ColdSwitch.kicad_sch,X91100,10,RUN_OFF,passive,/RUN_OPEN,Timed cold gate and isolation,0
-SharedHead,ColdSwitch.kicad_sch,X91100,11,G+,output,/ColdSwitch/CPLUS_G,Timed cold gate and isolation,0
-SharedHead,ColdSwitch.kicad_sch,X91100,12,SS+,passive,/ColdSwitch/CPLUS_SS,Timed cold gate and isolation,0
-SharedHead,ColdSwitch.kicad_sch,X91100,13,G−,output,/ColdSwitch/CMINUS_G,Timed cold gate and isolation,0
-SharedHead,ColdSwitch.kicad_sch,X91100,14,SS−,passive,/ColdSwitch/CMINUS_SS,Timed cold gate and isolation,0
-SharedHead,ColdSwitch.kicad_sch,X91100,15,BYPASS,output,/ColdSwitch/C_BYPASS,Timed cold gate and isolation,0
-SharedHead,ColdSwitch.kicad_sch,X91100,16,SRC,passive,/VIN_PRI,Timed cold gate and isolation,0
-SharedHead,ColdSwitch.kicad_sch,X91100,17,READY,output,/COLD_READY,Timed cold gate and isolation,0
-SharedHead,ColdSwitch.kicad_sch,X91100,18,BOTH_OFF,output,/COLD_OPEN,Timed cold gate and isolation,0
-SharedHead,ColdSwitch.kicad_sch,X91100,2,RTN,passive,/START_N,Timed cold gate and isolation,0
-SharedHead,ColdSwitch.kicad_sch,X91100,3,PGD,input,/ColdSwitch/HOT_PG,Timed cold gate and isolation,0
-SharedHead,ColdSwitch.kicad_sch,X91100,4,INPUT,input,/ColdSwitch/COLD_IN,Timed cold gate and isolation,0
-SharedHead,ColdSwitch.kicad_sch,X91100,5,DROP_+,input,/ColdSwitch/C_PRE,Timed cold gate and isolation,0
-SharedHead,ColdSwitch.kicad_sch,X91100,6,DROP_−,input,/VIN_PRI,Timed cold gate and isolation,0
-SharedHead,ColdSwitch.kicad_sch,X91100,7,LOCAL_−,input,/PRI_RET,Timed cold gate and isolation,0
-SharedHead,ColdSwitch.kicad_sch,X91100,8,LOCK,input,/LOCK_COLD,Timed cold gate and isolation,0
-SharedHead,ColdSwitch.kicad_sch,X91100,9,UV_HOLD,open_collector,/ColdSwitch/HOT_UV,Timed cold gate and isolation,0
+SharedHead,ColdSwitch.kicad_sch,U91101,9,OUT,input,/ColdSwitch/COLD_IN,LM5069MM-1/NOPB,0
+SharedHead,ColdSwitch.kicad_sch,U91102,1,OUT,power_out,/ColdSwitch/C_RAW5,TPS7A1650DRBR,0
+SharedHead,ColdSwitch.kicad_sch,U91102,2,DNC,passive+no_connect,unconnected-(U91102-DNC-Pad2),TPS7A1650DRBR,0
+SharedHead,ColdSwitch.kicad_sch,U91102,3,PG,open_collector+no_connect,unconnected-(U91102-PG-Pad3),TPS7A1650DRBR,0
+SharedHead,ColdSwitch.kicad_sch,U91102,4,GND,power_in,/START_N,TPS7A1650DRBR,0
+SharedHead,ColdSwitch.kicad_sch,U91102,5,EN,input,/ColdSwitch/LIN_EN,TPS7A1650DRBR,0
+SharedHead,ColdSwitch.kicad_sch,U91102,6,NC,passive+no_connect,unconnected-(U91102-NC-Pad6),TPS7A1650DRBR,0
+SharedHead,ColdSwitch.kicad_sch,U91102,7,DELAY,passive+no_connect,unconnected-(U91102-DELAY-Pad7),TPS7A1650DRBR,0
+SharedHead,ColdSwitch.kicad_sch,U91102,8,IN,input,/ColdSwitch/LINEAR_IN,TPS7A1650DRBR,0
+SharedHead,ColdSwitch.kicad_sch,U91102,9,PAD,power_in,/START_N,TPS7A1650DRBR,0
+SharedHead,ColdSwitch.kicad_sch,U91103,1,GND,power_in,/START_N,TLV809EA46DBZR,0
+SharedHead,ColdSwitch.kicad_sch,U91103,2,RESETn,output,/ColdSwitch/C_POR,TLV809EA46DBZR,0
+SharedHead,ColdSwitch.kicad_sch,U91103,3,VDD,power_in,/ColdSwitch/C_RAW5,TLV809EA46DBZR,0
+SharedHead,ColdSwitch.kicad_sch,U91300,1,EN,input,/ColdSwitch/C_PAIR,TPSI3123DVXR,0
+SharedHead,ColdSwitch.kicad_sch,U91300,10,RESP,passive,/ColdSwitch/CPRESP,TPSI3123DVXR,0
+SharedHead,ColdSwitch.kicad_sch,U91300,11,ALM2_CMP,input,/ColdSwitch/CPM2,TPSI3123DVXR,0
+SharedHead,ColdSwitch.kicad_sch,U91300,12,ALM1_CMP,input,/ColdSwitch/CPM1,TPSI3123DVXR,0
+SharedHead,ColdSwitch.kicad_sch,U91300,13,VDDM,power_out,/ColdSwitch/CP5,TPSI3123DVXR,0
+SharedHead,ColdSwitch.kicad_sch,U91300,14,VSSS,passive,/ColdSwitch/CPLUS_SS,TPSI3123DVXR,0
+SharedHead,ColdSwitch.kicad_sch,U91300,15,VDDH,power_out,/ColdSwitch/CP17,TPSI3123DVXR,0
+SharedHead,ColdSwitch.kicad_sch,U91300,16,VDRV,output,/ColdSwitch/CPD,TPSI3123DVXR,0
+SharedHead,ColdSwitch.kicad_sch,U91300,2,CE,input,/ColdSwitch/C_POR,TPSI3123DVXR,0
+SharedHead,ColdSwitch.kicad_sch,U91300,3,VSSP,power_in,/START_N,TPSI3123DVXR,0
+SharedHead,ColdSwitch.kicad_sch,U91300,4,VDDP,power_in,/ColdSwitch/C_RAW5,TPSI3123DVXR,0
+SharedHead,ColdSwitch.kicad_sch,U91300,5,PGOOD,open_collector,/ColdSwitch/CPG,TPSI3123DVXR,0
+SharedHead,ColdSwitch.kicad_sch,U91300,6,ALM1,open_collector,/ColdSwitch/CPA,TPSI3123DVXR,0
+SharedHead,ColdSwitch.kicad_sch,U91300,7,ALM2,open_collector,/ColdSwitch/CPB,TPSI3123DVXR,0
+SharedHead,ColdSwitch.kicad_sch,U91300,8,VSSP,power_in,/START_N,TPSI3123DVXR,0
+SharedHead,ColdSwitch.kicad_sch,U91300,9,VSSS,passive,/ColdSwitch/CPLUS_SS,TPSI3123DVXR,0
+SharedHead,ColdSwitch.kicad_sch,U91320,1,EN,input,/ColdSwitch/C_PAIR,TPSI3123DVXR,0
+SharedHead,ColdSwitch.kicad_sch,U91320,10,RESP,passive,/ColdSwitch/CNRESP,TPSI3123DVXR,0
+SharedHead,ColdSwitch.kicad_sch,U91320,11,ALM2_CMP,input,/ColdSwitch/CNM2,TPSI3123DVXR,0
+SharedHead,ColdSwitch.kicad_sch,U91320,12,ALM1_CMP,input,/ColdSwitch/CNM1,TPSI3123DVXR,0
+SharedHead,ColdSwitch.kicad_sch,U91320,13,VDDM,power_out,/ColdSwitch/CN5,TPSI3123DVXR,0
+SharedHead,ColdSwitch.kicad_sch,U91320,14,VSSS,passive,/ColdSwitch/CMINUS_SS,TPSI3123DVXR,0
+SharedHead,ColdSwitch.kicad_sch,U91320,15,VDDH,power_out,/ColdSwitch/CN17,TPSI3123DVXR,0
+SharedHead,ColdSwitch.kicad_sch,U91320,16,VDRV,output,/ColdSwitch/CND,TPSI3123DVXR,0
+SharedHead,ColdSwitch.kicad_sch,U91320,2,CE,input,/ColdSwitch/CE_N,TPSI3123DVXR,0
+SharedHead,ColdSwitch.kicad_sch,U91320,3,VSSP,power_in,/START_N,TPSI3123DVXR,0
+SharedHead,ColdSwitch.kicad_sch,U91320,4,VDDP,power_in,/ColdSwitch/C_RAW5,TPSI3123DVXR,0
+SharedHead,ColdSwitch.kicad_sch,U91320,5,PGOOD,open_collector,/ColdSwitch/CPG,TPSI3123DVXR,0
+SharedHead,ColdSwitch.kicad_sch,U91320,6,ALM1,open_collector,/ColdSwitch/CNA,TPSI3123DVXR,0
+SharedHead,ColdSwitch.kicad_sch,U91320,7,ALM2,open_collector,/ColdSwitch/CNB,TPSI3123DVXR,0
+SharedHead,ColdSwitch.kicad_sch,U91320,8,VSSP,power_in,/START_N,TPSI3123DVXR,0
+SharedHead,ColdSwitch.kicad_sch,U91320,9,VSSS,passive,/ColdSwitch/CMINUS_SS,TPSI3123DVXR,0
+SharedHead,ColdSwitch.kicad_sch,U91340,1,EN,input,/ColdSwitch/C_SHUNT,TPSI3120DVXR,0
+SharedHead,ColdSwitch.kicad_sch,U91340,10,RESP,passive,/ColdSwitch/CBRESP,TPSI3120DVXR,0
+SharedHead,ColdSwitch.kicad_sch,U91340,11,ALM2_CMP,input,/ColdSwitch/CBM2,TPSI3120DVXR,0
+SharedHead,ColdSwitch.kicad_sch,U91340,12,ALM1_CMP,input,/ColdSwitch/CBM1,TPSI3120DVXR,0
+SharedHead,ColdSwitch.kicad_sch,U91340,13,VDDM,power_out,/ColdSwitch/CB5,TPSI3120DVXR,0
+SharedHead,ColdSwitch.kicad_sch,U91340,14,VSSS,passive,/VIN_PRI,TPSI3120DVXR,0
+SharedHead,ColdSwitch.kicad_sch,U91340,15,VDDH,power_out,/ColdSwitch/CB17,TPSI3120DVXR,0
+SharedHead,ColdSwitch.kicad_sch,U91340,16,VDRV,output,/ColdSwitch/CBD,TPSI3120DVXR,0
+SharedHead,ColdSwitch.kicad_sch,U91340,2,CE,input,/ColdSwitch/CE_B,TPSI3120DVXR,0
+SharedHead,ColdSwitch.kicad_sch,U91340,3,VSSP,power_in,/START_N,TPSI3120DVXR,0
+SharedHead,ColdSwitch.kicad_sch,U91340,4,VDDP,power_in,/ColdSwitch/C_RAW5,TPSI3120DVXR,0
+SharedHead,ColdSwitch.kicad_sch,U91340,5,PGOOD,open_collector,/ColdSwitch/CPG,TPSI3120DVXR,0
+SharedHead,ColdSwitch.kicad_sch,U91340,6,ALM1,open_collector,/ColdSwitch/CBA,TPSI3120DVXR,0
+SharedHead,ColdSwitch.kicad_sch,U91340,7,ALM2,open_collector,/ColdSwitch/CBB,TPSI3120DVXR,0
+SharedHead,ColdSwitch.kicad_sch,U91340,8,VSSP,power_in,/START_N,TPSI3120DVXR,0
+SharedHead,ColdSwitch.kicad_sch,U91340,9,VSSS,passive,/VIN_PRI,TPSI3120DVXR,0
+SharedHead,ColdSwitch.kicad_sch,U91360,1,Y1,output,/ColdSwitch/CPOFF,SN74HCS02BQAR,0
+SharedHead,ColdSwitch.kicad_sch,U91360,10,Y3,output,/ColdSwitch/C_FREE,SN74HCS02BQAR,0
+SharedHead,ColdSwitch.kicad_sch,U91360,11,A4,input,/ColdSwitch/NO_PILOT,SN74HCS02BQAR,0
+SharedHead,ColdSwitch.kicad_sch,U91360,12,B4,input,/ColdSwitch/C_LOCK,SN74HCS02BQAR,0
+SharedHead,ColdSwitch.kicad_sch,U91360,13,Y4,output,/ColdSwitch/C_START,SN74HCS02BQAR,0
+SharedHead,ColdSwitch.kicad_sch,U91360,14,VCC,power_in,/ColdSwitch/C_RAW5,SN74HCS02BQAR,0
+SharedHead,ColdSwitch.kicad_sch,U91360,15,PAD,passive,/START_N,SN74HCS02BQAR,0
+SharedHead,ColdSwitch.kicad_sch,U91360,2,A1,input,/ColdSwitch/CPA,SN74HCS02BQAR,0
+SharedHead,ColdSwitch.kicad_sch,U91360,3,B1,input,/ColdSwitch/CPB,SN74HCS02BQAR,0
+SharedHead,ColdSwitch.kicad_sch,U91360,4,Y2,output,/ColdSwitch/CNOFF,SN74HCS02BQAR,0
+SharedHead,ColdSwitch.kicad_sch,U91360,5,A2,input,/ColdSwitch/CNA,SN74HCS02BQAR,0
+SharedHead,ColdSwitch.kicad_sch,U91360,6,B2,input,/ColdSwitch/CNB,SN74HCS02BQAR,0
+SharedHead,ColdSwitch.kicad_sch,U91360,7,GND,power_in,/START_N,SN74HCS02BQAR,0
+SharedHead,ColdSwitch.kicad_sch,U91360,8,A3,input,/ColdSwitch/C_PAIR,SN74HCS02BQAR,0
+SharedHead,ColdSwitch.kicad_sch,U91360,9,B3,input,/ColdSwitch/C_SHUNT,SN74HCS02BQAR,0
+SharedHead,ColdSwitch.kicad_sch,U91361,1,A1,input,/ColdSwitch/C_POR,SN74HCS21PWR,0
+SharedHead,ColdSwitch.kicad_sch,U91361,10,B2,input,/ColdSwitch/CPB,SN74HCS21PWR,0
+SharedHead,ColdSwitch.kicad_sch,U91361,11,NC,passive+no_connect,unconnected-(U91361-NC-Pad11),SN74HCS21PWR,0
+SharedHead,ColdSwitch.kicad_sch,U91361,12,C2,input,/ColdSwitch/CNA,SN74HCS21PWR,0
+SharedHead,ColdSwitch.kicad_sch,U91361,13,D2,input,/ColdSwitch/CNB,SN74HCS21PWR,0
+SharedHead,ColdSwitch.kicad_sch,U91361,14,VCC,power_in,/ColdSwitch/C_RAW5,SN74HCS21PWR,0
+SharedHead,ColdSwitch.kicad_sch,U91361,2,B1,input,/ColdSwitch/HOT_PG,SN74HCS21PWR,0
+SharedHead,ColdSwitch.kicad_sch,U91361,3,NC,passive+no_connect,unconnected-(U91361-NC-Pad3),SN74HCS21PWR,0
+SharedHead,ColdSwitch.kicad_sch,U91361,4,C1,input,/ColdSwitch/CPG,SN74HCS21PWR,0
+SharedHead,ColdSwitch.kicad_sch,U91361,5,D1,input,/ColdSwitch/C_KEEP,SN74HCS21PWR,0
+SharedHead,ColdSwitch.kicad_sch,U91361,6,Y1,output,/ColdSwitch/C_HEALTH,SN74HCS21PWR,0
+SharedHead,ColdSwitch.kicad_sch,U91361,7,GND,power_in,/START_N,SN74HCS21PWR,0
+SharedHead,ColdSwitch.kicad_sch,U91361,8,Y2,output,/ColdSwitch/C_ON,SN74HCS21PWR,0
+SharedHead,ColdSwitch.kicad_sch,U91361,9,A2,input,/ColdSwitch/CPA,SN74HCS21PWR,0
+SharedHead,ColdSwitch.kicad_sch,U91362,1,CLRn1,input,/ColdSwitch/C_ALLOW,SN74HCS74BQAR,0
+SharedHead,ColdSwitch.kicad_sch,U91362,10,PREn2,input,/ColdSwitch/C_RAW5,SN74HCS74BQAR,0
+SharedHead,ColdSwitch.kicad_sch,U91362,11,CLK2,input,/ColdSwitch/BOOST,SN74HCS74BQAR,0
+SharedHead,ColdSwitch.kicad_sch,U91362,12,D2,input,/ColdSwitch/C_Q,SN74HCS74BQAR,0
+SharedHead,ColdSwitch.kicad_sch,U91362,13,CLRn2,input,/ColdSwitch/C_ALLOW,SN74HCS74BQAR,0
+SharedHead,ColdSwitch.kicad_sch,U91362,14,VCC,power_in,/ColdSwitch/C_RAW5,SN74HCS74BQAR,0
+SharedHead,ColdSwitch.kicad_sch,U91362,15,PAD,passive,/START_N,SN74HCS74BQAR,0
+SharedHead,ColdSwitch.kicad_sch,U91362,2,D1,input,/ColdSwitch/C_START,SN74HCS74BQAR,0
+SharedHead,ColdSwitch.kicad_sch,U91362,3,CLK1,input,/ColdSwitch/FIRE,SN74HCS74BQAR,0
+SharedHead,ColdSwitch.kicad_sch,U91362,4,PREn1,input,/ColdSwitch/C_RAW5,SN74HCS74BQAR,0
+SharedHead,ColdSwitch.kicad_sch,U91362,5,Q1,output,/ColdSwitch/C_Q,SN74HCS74BQAR,0
+SharedHead,ColdSwitch.kicad_sch,U91362,6,Qn1,output,/ColdSwitch/NO_C,SN74HCS74BQAR,0
+SharedHead,ColdSwitch.kicad_sch,U91362,7,GND,power_in,/START_N,SN74HCS74BQAR,0
+SharedHead,ColdSwitch.kicad_sch,U91362,8,Qn2,output+no_connect,unconnected-(U91362-Qn2-Pad8),SN74HCS74BQAR,0
+SharedHead,ColdSwitch.kicad_sch,U91362,9,Q2,output,/ColdSwitch/C_SHUNT,SN74HCS74BQAR,0
+SharedHead,ColdSwitch.kicad_sch,U91363,1,A1,input,/ColdSwitch/C_HEALTH,SN74HCS08BQAR,0
+SharedHead,ColdSwitch.kicad_sch,U91363,10,B3,input,/ColdSwitch/CBB,SN74HCS08BQAR,0
+SharedHead,ColdSwitch.kicad_sch,U91363,11,Y4,output,/ColdSwitch/C_IDLE,SN74HCS08BQAR,0
+SharedHead,ColdSwitch.kicad_sch,U91363,12,A4,input,/ColdSwitch/C_HEALTH,SN74HCS08BQAR,0
+SharedHead,ColdSwitch.kicad_sch,U91363,13,B4,input,/ColdSwitch/GATES_LOW,SN74HCS08BQAR,0
+SharedHead,ColdSwitch.kicad_sch,U91363,14,VCC,power_in,/ColdSwitch/C_RAW5,SN74HCS08BQAR,0
+SharedHead,ColdSwitch.kicad_sch,U91363,15,PAD,passive,/START_N,SN74HCS08BQAR,0
+SharedHead,ColdSwitch.kicad_sch,U91363,2,B1,input,/ColdSwitch/FREE_LOCK,SN74HCS08BQAR,0
+SharedHead,ColdSwitch.kicad_sch,U91363,3,Y1,output,/ColdSwitch/C_EAR,SN74HCS08BQAR,0
+SharedHead,ColdSwitch.kicad_sch,U91363,4,A2,input,/ColdSwitch/C_EAR,SN74HCS08BQAR,0
+SharedHead,ColdSwitch.kicad_sch,U91363,5,B2,input,/ColdSwitch/PRE_CONT,SN74HCS08BQAR,0
+SharedHead,ColdSwitch.kicad_sch,U91363,6,Y2,output,/ColdSwitch/C_ALLOW,SN74HCS08BQAR,0
+SharedHead,ColdSwitch.kicad_sch,U91363,7,GND,power_in,/START_N,SN74HCS08BQAR,0
+SharedHead,ColdSwitch.kicad_sch,U91363,8,Y3,output,/ColdSwitch/GATES_LOW,SN74HCS08BQAR,0
+SharedHead,ColdSwitch.kicad_sch,U91363,9,A3,input,/ColdSwitch/C_FREE,SN74HCS08BQAR,0
+SharedHead,ColdSwitch.kicad_sch,U91364,1,A1,input,/ColdSwitch/C_LOCK,SN74HCS14BQAR,0
+SharedHead,ColdSwitch.kicad_sch,U91364,10,Y5,output,/ColdSwitch/NEG_B,SN74HCS14BQAR,0
+SharedHead,ColdSwitch.kicad_sch,U91364,11,A5,input,/ColdSwitch/DELAY_B,SN74HCS14BQAR,0
+SharedHead,ColdSwitch.kicad_sch,U91364,12,Y6,output,/ColdSwitch/CE_B,SN74HCS14BQAR,0
+SharedHead,ColdSwitch.kicad_sch,U91364,13,A6,input,/ColdSwitch/NEG_B,SN74HCS14BQAR,0
+SharedHead,ColdSwitch.kicad_sch,U91364,14,VCC,power_in,/ColdSwitch/C_RAW5,SN74HCS14BQAR,0
+SharedHead,ColdSwitch.kicad_sch,U91364,15,PAD,passive,/START_N,SN74HCS14BQAR,0
+SharedHead,ColdSwitch.kicad_sch,U91364,2,Y1,output,/ColdSwitch/FREE_LOCK,SN74HCS14BQAR,0
+SharedHead,ColdSwitch.kicad_sch,U91364,3,A2,input,/ColdSwitch/CBB,SN74HCS14BQAR,0
+SharedHead,ColdSwitch.kicad_sch,U91364,4,Y2,output,/ColdSwitch/BY_G,SN74HCS14BQAR,0
+SharedHead,ColdSwitch.kicad_sch,U91364,5,A3,input,/ColdSwitch/DELAY_N,SN74HCS14BQAR,0
+SharedHead,ColdSwitch.kicad_sch,U91364,6,Y3,output,/ColdSwitch/NEG_N,SN74HCS14BQAR,0
+SharedHead,ColdSwitch.kicad_sch,U91364,7,GND,power_in,/START_N,SN74HCS14BQAR,0
+SharedHead,ColdSwitch.kicad_sch,U91364,8,Y4,output,/ColdSwitch/CE_N,SN74HCS14BQAR,0
+SharedHead,ColdSwitch.kicad_sch,U91364,9,A4,input,/ColdSwitch/NEG_N,SN74HCS14BQAR,0
+SharedHead,ColdSwitch.kicad_sch,U91365,1,A1,input,/ColdSwitch/C_ON,SN74HCS21PWR,0
+SharedHead,ColdSwitch.kicad_sch,U91365,10,B2,input,/ColdSwitch/C_SHUNT,SN74HCS21PWR,0
+SharedHead,ColdSwitch.kicad_sch,U91365,11,NC,passive+no_connect,unconnected-(U91365-NC-Pad11),SN74HCS21PWR,0
+SharedHead,ColdSwitch.kicad_sch,U91365,12,C2,input,/ColdSwitch/C_Q,SN74HCS21PWR,0
+SharedHead,ColdSwitch.kicad_sch,U91365,13,D2,input,/ColdSwitch/CNV_REQ,SN74HCS21PWR,0
+SharedHead,ColdSwitch.kicad_sch,U91365,14,VCC,power_in,/ColdSwitch/C_RAW5,SN74HCS21PWR,0
+SharedHead,ColdSwitch.kicad_sch,U91365,2,B1,input,/ColdSwitch/BY_G,SN74HCS21PWR,0
+SharedHead,ColdSwitch.kicad_sch,U91365,3,NC,passive+no_connect,unconnected-(U91365-NC-Pad3),SN74HCS21PWR,0
+SharedHead,ColdSwitch.kicad_sch,U91365,4,C1,input,/ColdSwitch/CBA,SN74HCS21PWR,0
+SharedHead,ColdSwitch.kicad_sch,U91365,5,D1,input,/ColdSwitch/C_HEALTH,SN74HCS21PWR,0
+SharedHead,ColdSwitch.kicad_sch,U91365,6,Y1,output,/ColdSwitch/GATE_OK,SN74HCS21PWR,0
+SharedHead,ColdSwitch.kicad_sch,U91365,7,GND,power_in,/START_N,SN74HCS21PWR,0
+SharedHead,ColdSwitch.kicad_sch,U91365,8,Y2,output,/ColdSwitch/C_LIVE,SN74HCS21PWR,0
+SharedHead,ColdSwitch.kicad_sch,U91365,9,A2,input,/ColdSwitch/GATE_OK,SN74HCS21PWR,0
+SharedHead,ColdSwitch.kicad_sch,U91366,1,A1,input,/ColdSwitch/C_IDLE,SN74HCS21PWR,0
+SharedHead,ColdSwitch.kicad_sch,U91366,10,B2,input,/ColdSwitch/CNOFF,SN74HCS21PWR,0
+SharedHead,ColdSwitch.kicad_sch,U91366,11,NC,passive+no_connect,unconnected-(U91366-NC-Pad11),SN74HCS21PWR,0
+SharedHead,ColdSwitch.kicad_sch,U91366,12,C2,input,/ColdSwitch/C_ZERO,SN74HCS21PWR,0
+SharedHead,ColdSwitch.kicad_sch,U91366,13,D2,input,/ColdSwitch/C_LOCK,SN74HCS21PWR,0
+SharedHead,ColdSwitch.kicad_sch,U91366,14,VCC,power_in,/ColdSwitch/C_RAW5,SN74HCS21PWR,0
+SharedHead,ColdSwitch.kicad_sch,U91366,2,B1,input,/ColdSwitch/CPOFF,SN74HCS21PWR,0
+SharedHead,ColdSwitch.kicad_sch,U91366,3,NC,passive+no_connect,unconnected-(U91366-NC-Pad3),SN74HCS21PWR,0
+SharedHead,ColdSwitch.kicad_sch,U91366,4,C1,input,/ColdSwitch/C_ZERO,SN74HCS21PWR,0
+SharedHead,ColdSwitch.kicad_sch,U91366,5,D1,input,/ColdSwitch/C_LOCK,SN74HCS21PWR,0
+SharedHead,ColdSwitch.kicad_sch,U91366,6,Y1,output,/ColdSwitch/OPEN_P,SN74HCS21PWR,0
+SharedHead,ColdSwitch.kicad_sch,U91366,7,GND,power_in,/START_N,SN74HCS21PWR,0
+SharedHead,ColdSwitch.kicad_sch,U91366,8,Y2,output,/ColdSwitch/OPEN_N,SN74HCS21PWR,0
+SharedHead,ColdSwitch.kicad_sch,U91366,9,A2,input,/ColdSwitch/C_IDLE,SN74HCS21PWR,0
+SharedHead,ColdSwitch.kicad_sch,U91367,1,A1,input,/ColdSwitch/NO_C,SN74HCS32BQAR,0
+SharedHead,ColdSwitch.kicad_sch,U91367,10,B3,input,/ColdSwitch/CHARGED,SN74HCS32BQAR,0
+SharedHead,ColdSwitch.kicad_sch,U91367,11,Y4,output+no_connect,unconnected-(U91367-Y4-Pad11),SN74HCS32BQAR,0
+SharedHead,ColdSwitch.kicad_sch,U91367,12,A4,input,/START_N,SN74HCS32BQAR,0
+SharedHead,ColdSwitch.kicad_sch,U91367,13,B4,input,/START_N,SN74HCS32BQAR,0
+SharedHead,ColdSwitch.kicad_sch,U91367,14,VCC,power_in,/ColdSwitch/C_RAW5,SN74HCS32BQAR,0
+SharedHead,ColdSwitch.kicad_sch,U91367,15,PAD,passive,/START_N,SN74HCS32BQAR,0
+SharedHead,ColdSwitch.kicad_sch,U91367,2,B1,input,/ColdSwitch/C_EARLY,SN74HCS32BQAR,0
+SharedHead,ColdSwitch.kicad_sch,U91367,3,Y1,output,/ColdSwitch/ARM_TIME,SN74HCS32BQAR,0
+SharedHead,ColdSwitch.kicad_sch,U91367,4,A2,input,/ColdSwitch/C_SHUNT,SN74HCS32BQAR,0
+SharedHead,ColdSwitch.kicad_sch,U91367,5,B2,input,/ColdSwitch/C_ZERO,SN74HCS32BQAR,0
+SharedHead,ColdSwitch.kicad_sch,U91367,6,Y2,output,/ColdSwitch/CHARGED,SN74HCS32BQAR,0
+SharedHead,ColdSwitch.kicad_sch,U91367,7,GND,power_in,/START_N,SN74HCS32BQAR,0
+SharedHead,ColdSwitch.kicad_sch,U91367,8,Y3,output,/ColdSwitch/PRE_CONT,SN74HCS32BQAR,0
+SharedHead,ColdSwitch.kicad_sch,U91367,9,A3,input,/ColdSwitch/ARM_TIME,SN74HCS32BQAR,0
+SharedHead,ColdSwitch.kicad_sch,U91368,1,TRIG,input,/ColdSwitch/C_KEEP,LTC6993HS6-1#TRPBF,0
+SharedHead,ColdSwitch.kicad_sch,U91368,2,GND,power_in,/START_N,LTC6993HS6-1#TRPBF,0
+SharedHead,ColdSwitch.kicad_sch,U91368,3,SET,passive,/ColdSwitch/C_SET,LTC6993HS6-1#TRPBF,0
+SharedHead,ColdSwitch.kicad_sch,U91368,4,DIV,input,/ColdSwitch/C_DIV,LTC6993HS6-1#TRPBF,0
+SharedHead,ColdSwitch.kicad_sch,U91368,5,VCC,power_in,/ColdSwitch/C_RAW5,LTC6993HS6-1#TRPBF,0
+SharedHead,ColdSwitch.kicad_sch,U91368,6,OUT,output,/ColdSwitch/C_EARLY,LTC6993HS6-1#TRPBF,0
+SharedHead,ColdSwitch.kicad_sch,U91370,1,PA2,input,/ColdSwitch/PULSE_I,ATTINY1627-MUR,0
+SharedHead,ColdSwitch.kicad_sch,U91370,10,PB6,input,/ColdSwitch/CBA,ATTINY1627-MUR,0
+SharedHead,ColdSwitch.kicad_sch,U91370,11,PB5,input,/ColdSwitch/CBB,ATTINY1627-MUR,0
+SharedHead,ColdSwitch.kicad_sch,U91370,12,PB4,input,/ColdSwitch/C_LIVE,ATTINY1627-MUR,0
+SharedHead,ColdSwitch.kicad_sch,U91370,13,PB3,input,/ColdSwitch/C_LOCK,ATTINY1627-MUR,0
+SharedHead,ColdSwitch.kicad_sch,U91370,14,PB2,input,/ColdSwitch/C_Q,ATTINY1627-MUR,0
+SharedHead,ColdSwitch.kicad_sch,U91370,15,PB1,input,/ColdSwitch/CPOFF,ATTINY1627-MUR,0
+SharedHead,ColdSwitch.kicad_sch,U91370,16,PB0,input,/ColdSwitch/CNOFF,ATTINY1627-MUR,0
+SharedHead,ColdSwitch.kicad_sch,U91370,17,PC0,output,/ColdSwitch/SHOT_P,ATTINY1627-MUR,0
+SharedHead,ColdSwitch.kicad_sch,U91370,18,PC1,output,/ColdSwitch/SHOT_N,ATTINY1627-MUR,0
+SharedHead,ColdSwitch.kicad_sch,U91370,19,PC2,output,/ColdSwitch/FIRE,ATTINY1627-MUR,0
+SharedHead,ColdSwitch.kicad_sch,U91370,2,PA3,input,/ColdSwitch/C_INADC,ATTINY1627-MUR,0
+SharedHead,ColdSwitch.kicad_sch,U91370,20,PC3,output,/ColdSwitch/BOOST,ATTINY1627-MUR,0
+SharedHead,ColdSwitch.kicad_sch,U91370,21,PC4,output,/ColdSwitch/C_KEEP,ATTINY1627-MUR,0
+SharedHead,ColdSwitch.kicad_sch,U91370,22,PC5,output,/ColdSwitch/CNV_REQ,ATTINY1627-MUR,0
+SharedHead,ColdSwitch.kicad_sch,U91370,23,PA0_UPDI,passive+no_connect,unconnected-(U91370-PA0_UPDI-Pad23),ATTINY1627-MUR,0
+SharedHead,ColdSwitch.kicad_sch,U91370,24,PA1,input,/ColdSwitch/C_POR,ATTINY1627-MUR,0
+SharedHead,ColdSwitch.kicad_sch,U91370,25,EP,passive+no_connect,unconnected-(U91370-EP-Pad25),ATTINY1627-MUR,0
+SharedHead,ColdSwitch.kicad_sch,U91370,3,GND,power_in,/START_N,ATTINY1627-MUR,0
+SharedHead,ColdSwitch.kicad_sch,U91370,4,VDD,power_in,/ColdSwitch/C_RAW5,ATTINY1627-MUR,0
+SharedHead,ColdSwitch.kicad_sch,U91370,5,PA4,input,/ColdSwitch/C_ZERO,ATTINY1627-MUR,0
+SharedHead,ColdSwitch.kicad_sch,U91370,6,PA5,input,/ColdSwitch/NO_PILOT,ATTINY1627-MUR,0
+SharedHead,ColdSwitch.kicad_sch,U91370,7,PA6,input,/ColdSwitch/CPG,ATTINY1627-MUR,0
+SharedHead,ColdSwitch.kicad_sch,U91370,8,PA7,input,/ColdSwitch/HOT_PG,ATTINY1627-MUR,0
+SharedHead,ColdSwitch.kicad_sch,U91370,9,PB7,input,/ColdSwitch/C_ON,ATTINY1627-MUR,0
+SharedHead,ColdSwitch.kicad_sch,U91371,1,A,passive,/ColdSwitch/LED91371,VO617A-4,0
+SharedHead,ColdSwitch.kicad_sch,U91371,2,K,passive,/ColdSwitch/SINK91371,VO617A-4,0
+SharedHead,ColdSwitch.kicad_sch,U91371,3,E,passive,/PRI_RET,VO617A-4,0
+SharedHead,ColdSwitch.kicad_sch,U91371,4,C,passive,EN_DRIVE_N,VO617A-4,0
+SharedHead,ColdSwitch.kicad_sch,U91372,1,A,passive,/ColdSwitch/LED91372,VO617A-4,0
+SharedHead,ColdSwitch.kicad_sch,U91372,2,K,passive,/ColdSwitch/SINK91372,VO617A-4,0
+SharedHead,ColdSwitch.kicad_sch,U91372,3,E,passive,/HEAD_RET_SHARED,VO617A-4,0
+SharedHead,ColdSwitch.kicad_sch,U91372,4,C,passive,SRC_N,VO617A-4,0
+SharedHead,ColdSwitch.kicad_sch,U91373,1,VCC1,power_in,/ColdSwitch/C_RAW5,ISO6741FDWR,0
+SharedHead,ColdSwitch.kicad_sch,U91373,10,EN2,input,/SYS5,ISO6741FDWR,0
+SharedHead,ColdSwitch.kicad_sch,U91373,11,IND,input,/LOCK_COLD,ISO6741FDWR,0
+SharedHead,ColdSwitch.kicad_sch,U91373,12,OUTC,output,N_PROOF,ISO6741FDWR,0
+SharedHead,ColdSwitch.kicad_sch,U91373,13,OUTB,output,/COLD_OPEN,ISO6741FDWR,0
+SharedHead,ColdSwitch.kicad_sch,U91373,14,OUTA,output,/COLD_READY,ISO6741FDWR,0
+SharedHead,ColdSwitch.kicad_sch,U91373,15,GND2,power_in,/HEAD_RET_SHARED,ISO6741FDWR,0
+SharedHead,ColdSwitch.kicad_sch,U91373,16,VCC2,power_in,/SYS5,ISO6741FDWR,0
+SharedHead,ColdSwitch.kicad_sch,U91373,2,GND1,power_in,/START_N,ISO6741FDWR,0
+SharedHead,ColdSwitch.kicad_sch,U91373,3,INA,input,/ColdSwitch/C_LIVE,ISO6741FDWR,0
+SharedHead,ColdSwitch.kicad_sch,U91373,4,INB,input,/ColdSwitch/OPEN_P,ISO6741FDWR,0
+SharedHead,ColdSwitch.kicad_sch,U91373,5,INC,input,/ColdSwitch/OPEN_N,ISO6741FDWR,0
+SharedHead,ColdSwitch.kicad_sch,U91373,6,OUTD,output,/ColdSwitch/C_LOCK,ISO6741FDWR,0
+SharedHead,ColdSwitch.kicad_sch,U91373,7,EN1,input,/ColdSwitch/C_RAW5,ISO6741FDWR,0
+SharedHead,ColdSwitch.kicad_sch,U91373,8,GND1,power_in,/START_N,ISO6741FDWR,0
+SharedHead,ColdSwitch.kicad_sch,U91373,9,GND2,power_in,/HEAD_RET_SHARED,ISO6741FDWR,0
+SharedHead,ColdSwitch.kicad_sch,U91380,1,IN-,input,/ColdSwitch/CIN,INA241A3IDDFR,0
+SharedHead,ColdSwitch.kicad_sch,U91380,2,GND,power_in,/START_N,INA241A3IDDFR,0
+SharedHead,ColdSwitch.kicad_sch,U91380,3,REF2,input,/START_N,INA241A3IDDFR,0
+SharedHead,ColdSwitch.kicad_sch,U91380,4,NC,power_in,/START_N,INA241A3IDDFR,0
+SharedHead,ColdSwitch.kicad_sch,U91380,5,OUT,output,/ColdSwitch/CAMP,INA241A3IDDFR,0
+SharedHead,ColdSwitch.kicad_sch,U91380,6,VS,power_in,/ColdSwitch/C_RAW5,INA241A3IDDFR,0
+SharedHead,ColdSwitch.kicad_sch,U91380,7,REF1,input,/ColdSwitch/C_RAW5,INA241A3IDDFR,0
+SharedHead,ColdSwitch.kicad_sch,U91380,8,IN+,input,/ColdSwitch/CIP,INA241A3IDDFR,0
+SharedHead,ColdSwitch.kicad_sch,U91381,1,OUT1,open_collector,/ColdSwitch/C_ZERO,TLV9022DDFR,0
+SharedHead,ColdSwitch.kicad_sch,U91381,2,IN1-,input,/ColdSwitch/CI_L,TLV9022DDFR,0
+SharedHead,ColdSwitch.kicad_sch,U91381,3,IN1+,input,/ColdSwitch/CAMP,TLV9022DDFR,0
+SharedHead,ColdSwitch.kicad_sch,U91381,4,GND,power_in,/START_N,TLV9022DDFR,0
+SharedHead,ColdSwitch.kicad_sch,U91381,5,IN2+,input,/ColdSwitch/CI_H,TLV9022DDFR,0
+SharedHead,ColdSwitch.kicad_sch,U91381,6,IN2-,input,/ColdSwitch/CAMP,TLV9022DDFR,0
+SharedHead,ColdSwitch.kicad_sch,U91381,7,OUT2,open_collector,/ColdSwitch/C_ZERO,TLV9022DDFR,0
+SharedHead,ColdSwitch.kicad_sch,U91381,8,VCC,power_in,/ColdSwitch/C_RAW5,TLV9022DDFR,0
 SharedHead,Rail10V5.kicad_sch,C91701,1,A,passive,/Rail10V5/VCC,10u 10V,0
 SharedHead,Rail10V5.kicad_sch,C91701,2,B,passive,/HEAD_RET_SHARED,10u 10V,0
 SharedHead,Rail10V5.kicad_sch,C91702,1,A,passive,/Rail10V5/ZERO,10n,0
@@ -435,8 +1629,8 @@ SharedHead,SharedHead.kicad_sch,C92001,1,A,passive,/BR12_HOLD,Store,0
 SharedHead,SharedHead.kicad_sch,C92001,2,B,passive,/HEAD_RET_SHARED,Store,0
 SharedHead,SharedHead.kicad_sch,C92002,1,A,passive,/BR5_HOLD,Store,0
 SharedHead,SharedHead.kicad_sch,C92002,2,B,passive,/HEAD_RET_SHARED,Store,0
-SharedHead,SharedHead.kicad_sch,J91005,1,START+,passive,/START_P,M1 dock,0
-SharedHead,SharedHead.kicad_sch,J91005,2,START−,passive,/START_N,M1 dock,0
+SharedHead,SharedHead.kicad_sch,J91005,1,START+,power_out,/START_P,M1 dock,0
+SharedHead,SharedHead.kicad_sch,J91005,2,START−,power_out,/START_N,M1 dock,0
 SharedHead,SharedHead.kicad_sch,J9106,P1,48_V,passive,/BUS48,New keyed trunk,0
 SharedHead,SharedHead.kicad_sch,J9106,P2,RETURN,passive,/SYS_RET,New keyed trunk,0
 SharedHead,SharedHead.kicad_sch,J9106,P3,12_V,passive,/SYS12,New keyed trunk,0
@@ -531,13 +1725,29 @@ SharedHead,SharedHead.kicad_sch,U93001,2,RTN,passive,/HEAD_RET_SHARED,Pass switc
 SharedHead,SharedHead.kicad_sch,U93001,3,OUT1,power_out,/CTRL_3V3,Pass switch,0
 SharedHead,SharedHead.kicad_sch,U93001,4,GOOD,output,/CTRL_OK,Pass switch,0
 SharedHead,SharedHead.kicad_sch,U93002,1,3V3,power_in,/CTRL_3V3,Supervisor and panel,0
+SharedHead,SharedHead.kicad_sch,U93002,10,COLD_RX,input,/H_CLEAR_RX,Supervisor and panel,0
+SharedHead,SharedHead.kicad_sch,U93002,11,N_PROOF,input,N_PROOF,Supervisor and panel,0
+SharedHead,SharedHead.kicad_sch,U93002,12,COLD_OPEN,input,/COLD_OPEN,Supervisor and panel,0
+SharedHead,SharedHead.kicad_sch,U93002,13,LOCK_COLD,input,/LOCK_COLD,Supervisor and panel,0
+SharedHead,SharedHead.kicad_sch,U93002,14,RUN_VALID,input,/RUN_VALID,Supervisor and panel,0
+SharedHead,SharedHead.kicad_sch,U93002,15,CLK_PROOF,input,/CLK_PROOF,Supervisor and panel,0
+SharedHead,SharedHead.kicad_sch,U93002,16,DC_VALID,input,/DC_VALID,Supervisor and panel,0
+SharedHead,SharedHead.kicad_sch,U93002,17,H_HEAD_TRAIN,input,H_HEAD_TRAIN,Supervisor and panel,0
+SharedHead,SharedHead.kicad_sch,U93002,18,CUT_A_OK,input,/CUT_A_OK,Supervisor and panel,0
+SharedHead,SharedHead.kicad_sch,U93002,19,CUT_B_OK,input,/CUT_B_OK,Supervisor and panel,0
 SharedHead,SharedHead.kicad_sch,U93002,2,RTN,passive,/HEAD_RET_SHARED,Supervisor and panel,0
+SharedHead,SharedHead.kicad_sch,U93002,20,ARM_A,input,/ARM_A,Supervisor and panel,0
+SharedHead,SharedHead.kicad_sch,U93002,21,ARM_B,input,/ARM_B,Supervisor and panel,0
+SharedHead,SharedHead.kicad_sch,U93002,22,EDM_A,input,/EDM_A,Supervisor and panel,0
+SharedHead,SharedHead.kicad_sch,U93002,23,EDM_B,input,/EDM_B,Supervisor and panel,0
+SharedHead,SharedHead.kicad_sch,U93002,24,COLD_READY,input,/COLD_READY,Supervisor and panel,0
 SharedHead,SharedHead.kicad_sch,U93002,3,START,output,/START_EDGE,Supervisor and panel,0
 SharedHead,SharedHead.kicad_sch,U93002,4,RESET,output,/RESET_EDGE,Supervisor and panel,0
 SharedHead,SharedHead.kicad_sch,U93002,5,PROOF,output,/CTRL_PROOF,Supervisor and panel,0
 SharedHead,SharedHead.kicad_sch,U93002,6,TRANSFER,output,/XFER_REQ,Supervisor and panel,0
 SharedHead,SharedHead.kicad_sch,U93002,7,M1_OFF,output,/M1_CLEAR,Supervisor and panel,0
 SharedHead,SharedHead.kicad_sch,U93002,8,CAN_RX,input,/CAN_RX,Supervisor and panel,0
+SharedHead,SharedHead.kicad_sch,U93002,9,POST_RX,input,/H_POST_RX,Supervisor and panel,0
 SharedHead,SharedHead.kicad_sch,U93003,1,5,power_in,/SYS5,Dual pass switch,0
 SharedHead,SharedHead.kicad_sch,U93003,2,3V3,power_in,/SYS3V3,Dual pass switch,0
 SharedHead,SharedHead.kicad_sch,U93003,3,RTN,passive,/HEAD_RET_SHARED,Dual pass switch,0
@@ -670,6 +1880,171 @@ SharedHead,SharedHead.kicad_sch,U95004,6,XFER,input,/XFER_OK,AC interlock,0
 SharedHead,SharedHead.kicad_sch,U95004,7,VCC,power_in,/CTRL_3V3,AC interlock,0
 SharedHead,SharedHead.kicad_sch,U95004,8,RTN,passive,/HEAD_RET_SHARED,AC interlock,0
 SharedHead,SharedHead.kicad_sch,U95004,9,EN,output,/AC_ENABLE,AC interlock,0
+SharedHead,TapWitness.kicad_sch,C97300,1,1,passive,/TapWitness/DOCK_ISO,1u,0
+SharedHead,TapWitness.kicad_sch,C97300,2,2,passive,/START_N,1u,0
+SharedHead,TapWitness.kicad_sch,C97301,1,1,passive,/TapWitness/DOCK_ISO,1n,0
+SharedHead,TapWitness.kicad_sch,C97301,2,2,passive,/START_N,1n,0
+SharedHead,TapWitness.kicad_sch,C97302,1,1,passive,/TapWitness/DOCK_LDO,100n / C0G 50V,0
+SharedHead,TapWitness.kicad_sch,C97302,2,2,passive,/START_N,100n / C0G 50V,0
+SharedHead,TapWitness.kicad_sch,C97303,1,1,passive,/TapWitness/DOCK_LDO,1n,0
+SharedHead,TapWitness.kicad_sch,C97303,2,2,passive,/START_N,1n,0
+SharedHead,TapWitness.kicad_sch,C97304,1,1,passive,/TapWitness/LD,100n,0
+SharedHead,TapWitness.kicad_sch,C97304,2,2,passive,/HEAD_RET_SHARED,100n,0
+SharedHead,TapWitness.kicad_sch,C97305,1,1,passive,/SYS5,1n,0
+SharedHead,TapWitness.kicad_sch,C97305,2,2,passive,/HEAD_RET_SHARED,1n,0
+SharedHead,TapWitness.kicad_sch,C97306,1,1,passive,/SYS5,1u,0
+SharedHead,TapWitness.kicad_sch,C97306,2,2,passive,/HEAD_RET_SHARED,1u,0
+SharedHead,TapWitness.kicad_sch,C97307,1,1,passive,/TapWitness/VS_IN,1n,0
+SharedHead,TapWitness.kicad_sch,C97307,2,2,passive,/START_N,1n,0
+SharedHead,TapWitness.kicad_sch,C97308,1,1,passive,/TapWitness/DOCK_ISO,100n,0
+SharedHead,TapWitness.kicad_sch,C97308,2,2,passive,/START_N,100n,0
+SharedHead,TapWitness.kicad_sch,C97310,1,1,passive,/SYS5,100n,0
+SharedHead,TapWitness.kicad_sch,C97310,2,2,passive,/HEAD_RET_SHARED,100n,0
+SharedHead,TapWitness.kicad_sch,C97311,1,1,passive,/SYS5,100n,0
+SharedHead,TapWitness.kicad_sch,C97311,2,2,passive,/HEAD_RET_SHARED,100n,0
+SharedHead,TapWitness.kicad_sch,C97312,1,1,passive,/SYS5,100n,0
+SharedHead,TapWitness.kicad_sch,C97312,2,2,passive,/HEAD_RET_SHARED,100n,0
+SharedHead,TapWitness.kicad_sch,C97322,1,1,passive,/SYS5,100n,0
+SharedHead,TapWitness.kicad_sch,C97322,2,2,passive,/HEAD_RET_SHARED,100n,0
+SharedHead,TapWitness.kicad_sch,C97323,1,1,passive,/SYS5,100n,0
+SharedHead,TapWitness.kicad_sch,C97323,2,2,passive,/HEAD_RET_SHARED,100n,0
+SharedHead,TapWitness.kicad_sch,C97324,1,1,passive,/SYS5,100n,0
+SharedHead,TapWitness.kicad_sch,C97324,2,2,passive,/HEAD_RET_SHARED,100n,0
+SharedHead,TapWitness.kicad_sch,C97325,1,1,passive,/CTRL_3V3,100n,0
+SharedHead,TapWitness.kicad_sch,C97325,2,2,passive,/HEAD_RET_SHARED,100n,0
+SharedHead,TapWitness.kicad_sch,J97350,1,POST,passive,/TapWitness/PX_POST,PX1 … PX4,0
+SharedHead,TapWitness.kicad_sch,J97350,2,DATA,passive,/TapWitness/PX_DATA,PX1 … PX4,0
+SharedHead,TapWitness.kicad_sch,J97350,3,LIVE,passive,/TapWitness/PX_LIVE,PX1 … PX4,0
+SharedHead,TapWitness.kicad_sch,J97350,4,ZERO,passive,/TapWitness/PX_ZERO,PX1 … PX4,0
+SharedHead,TapWitness.kicad_sch,R9682,1,1,passive,/START_P,8.2k,0
+SharedHead,TapWitness.kicad_sch,R9682,2,2,passive,/START_N,8.2k,0
+SharedHead,TapWitness.kicad_sch,R97300,1,1,passive,/START_P,68.1k,0
+SharedHead,TapWitness.kicad_sch,R97300,2,2,passive,/TapWitness/97300_DIV,68.1k,0
+SharedHead,TapWitness.kicad_sch,R97301,1,1,passive,/TapWitness/97300_DIV,68.1k,0
+SharedHead,TapWitness.kicad_sch,R97301,2,2,passive,/TapWitness/VS_IN,68.1k,0
+SharedHead,TapWitness.kicad_sch,R97302,1,1,passive,/TapWitness/VS_IN,2k,0
+SharedHead,TapWitness.kicad_sch,R97302,2,2,passive,/START_N,2k,0
+SharedHead,TapWitness.kicad_sch,R97303,1,1,passive,/TapWitness/VS_IN,2k,0
+SharedHead,TapWitness.kicad_sch,R97303,2,2,passive,/START_N,2k,0
+SharedHead,TapWitness.kicad_sch,R97306,1,1,passive,/TapWitness/A_N,10k,0
+SharedHead,TapWitness.kicad_sch,R97306,2,2,passive,/TapWitness/Z_N,10k,0
+SharedHead,TapWitness.kicad_sch,R97307,1,1,passive,/TapWitness/Z_N,226k,0
+SharedHead,TapWitness.kicad_sch,R97307,2,2,passive,/SYS5,226k,0
+SharedHead,TapWitness.kicad_sch,R97308,1,1,passive,/TapWitness/A_P,10k,0
+SharedHead,TapWitness.kicad_sch,R97308,2,2,passive,/TapWitness/Z_P,10k,0
+SharedHead,TapWitness.kicad_sch,R97309,1,1,passive,/TapWitness/Z_P,226k,0
+SharedHead,TapWitness.kicad_sch,R97309,2,2,passive,/SYS5,226k,0
+SharedHead,TapWitness.kicad_sch,R97310,1,1,passive,/TapWitness/V_N,10k,0
+SharedHead,TapWitness.kicad_sch,R97310,2,2,passive,/TapWitness/H_N,10k,0
+SharedHead,TapWitness.kicad_sch,R97311,1,1,passive,/TapWitness/H_N,200k,0
+SharedHead,TapWitness.kicad_sch,R97311,2,2,passive,/SYS5,200k,0
+SharedHead,TapWitness.kicad_sch,R97312,1,1,passive,/HEAD_RET_SHARED,10k,0
+SharedHead,TapWitness.kicad_sch,R97312,2,2,passive,/TapWitness/VM,10k,0
+SharedHead,TapWitness.kicad_sch,R97313,1,1,passive,/TapWitness/VM,100k,0
+SharedHead,TapWitness.kicad_sch,R97313,2,2,passive,/SYS5,100k,0
+SharedHead,TapWitness.kicad_sch,R97314,1,1,passive,/TapWitness/A_P,20k,0
+SharedHead,TapWitness.kicad_sch,R97314,2,2,passive,/TapWitness/FB_P,20k,0
+SharedHead,TapWitness.kicad_sch,R97315,1,1,passive,/TapWitness/FB_P,1k,0
+SharedHead,TapWitness.kicad_sch,R97315,2,2,passive,/TapWitness/FB_N,1k,0
+SharedHead,TapWitness.kicad_sch,R97316,1,1,passive,/TapWitness/FB_N,20k,0
+SharedHead,TapWitness.kicad_sch,R97316,2,2,passive,/TapWitness/A_N,20k,0
+SharedHead,TapWitness.kicad_sch,R97317,1,1,passive,/SYS5,10k,0
+SharedHead,TapWitness.kicad_sch,R97317,2,2,passive,/TapWitness/DIAG,10k,0
+SharedHead,TapWitness.kicad_sch,R97318,1,1,passive,/SYS5,10k,0
+SharedHead,TapWitness.kicad_sch,R97318,2,2,passive,/TapWitness/QUIET,10k,0
+SharedHead,TapWitness.kicad_sch,R97319,1,1,passive,/SYS5,10k,0
+SharedHead,TapWitness.kicad_sch,R97319,2,2,passive,/TapWitness/LIVE,10k,0
+SharedHead,TapWitness.kicad_sch,R97323,1,1,passive,H_HEAD_TRAIN,47k,0
+SharedHead,TapWitness.kicad_sch,R97323,2,2,passive,/HEAD_RET_SHARED,47k,0
+SharedHead,TapWitness.kicad_sch,R97324,1,1,passive,R_VALID_INT,47k,0
+SharedHead,TapWitness.kicad_sch,R97324,2,2,passive,/HEAD_RET_SHARED,47k,0
+SharedHead,TapWitness.kicad_sch,R97350,1,1,passive,/TapWitness/PX_POST,68k,0
+SharedHead,TapWitness.kicad_sch,R97350,2,2,passive,/HEAD_RET_SHARED,68k,0
+SharedHead,TapWitness.kicad_sch,R97351,1,1,passive,/TapWitness/PX_DATA,68k,0
+SharedHead,TapWitness.kicad_sch,R97351,2,2,passive,/HEAD_RET_SHARED,68k,0
+SharedHead,TapWitness.kicad_sch,R97352,1,1,passive,/TapWitness/LIVE_OUT,1k,0
+SharedHead,TapWitness.kicad_sch,R97352,2,2,passive,/TapWitness/PX_LIVE,1k,0
+SharedHead,TapWitness.kicad_sch,R97353,1,1,passive,/TapWitness/ZERO_OUT,1k,0
+SharedHead,TapWitness.kicad_sch,R97353,2,2,passive,/TapWitness/PX_ZERO,1k,0
+SharedHead,TapWitness.kicad_sch,U97300,1,DCDC_V,power_out,/TapWitness/DOCK_ISO,AMC3330DWER,0
+SharedHead,TapWitness.kicad_sch,U97300,10,OUTN,output,/TapWitness/V_N,AMC3330DWER,0
+SharedHead,TapWitness.kicad_sch,U97300,11,OUTP,output,/TapWitness/V_P,AMC3330DWER,0
+SharedHead,TapWitness.kicad_sch,U97300,12,VDD,power_in,/SYS5,AMC3330DWER,0
+SharedHead,TapWitness.kicad_sch,U97300,13,LDO,power_out,/TapWitness/LD,AMC3330DWER,0
+SharedHead,TapWitness.kicad_sch,U97300,14,DIAGn,open_collector,/TapWitness/DIAG,AMC3330DWER,0
+SharedHead,TapWitness.kicad_sch,U97300,15,DGND,passive,/HEAD_RET_SHARED,AMC3330DWER,0
+SharedHead,TapWitness.kicad_sch,U97300,16,DCDC_IN,power_in,/TapWitness/LD,AMC3330DWER,0
+SharedHead,TapWitness.kicad_sch,U97300,2,DCDC_G,passive,/START_N,AMC3330DWER,0
+SharedHead,TapWitness.kicad_sch,U97300,3,HLDO_IN,power_in,/TapWitness/DOCK_ISO,AMC3330DWER,0
+SharedHead,TapWitness.kicad_sch,U97300,4,NC,passive+no_connect,unconnected-(U97300-NC-Pad4),AMC3330DWER,0
+SharedHead,TapWitness.kicad_sch,U97300,5,HLDO_OUT,power_out,/TapWitness/DOCK_LDO,AMC3330DWER,0
+SharedHead,TapWitness.kicad_sch,U97300,6,INP,input,/TapWitness/VS_IN,AMC3330DWER,0
+SharedHead,TapWitness.kicad_sch,U97300,7,INN,input,/START_N,AMC3330DWER,0
+SharedHead,TapWitness.kicad_sch,U97300,8,HGND,passive,/START_N,AMC3330DWER,0
+SharedHead,TapWitness.kicad_sch,U97300,9,GND,passive,/HEAD_RET_SHARED,AMC3330DWER,0
+SharedHead,TapWitness.kicad_sch,U97310,1,Y2,open_collector,/TapWitness/QUIET,TLV9024PWR,0
+SharedHead,TapWitness.kicad_sch,U97310,10,D-,input,/TapWitness/VM,TLV9024PWR,0
+SharedHead,TapWitness.kicad_sch,U97310,11,D+,input,/TapWitness/V_N,TLV9024PWR,0
+SharedHead,TapWitness.kicad_sch,U97310,12,GND,power_in,/HEAD_RET_SHARED,TLV9024PWR,0
+SharedHead,TapWitness.kicad_sch,U97310,13,Y4,open_collector,/TapWitness/QUIET,TLV9024PWR,0
+SharedHead,TapWitness.kicad_sch,U97310,14,Y3,open_collector,/TapWitness/LIVE,TLV9024PWR,0
+SharedHead,TapWitness.kicad_sch,U97310,2,Y1,open_collector,/TapWitness/QUIET,TLV9024PWR,0
+SharedHead,TapWitness.kicad_sch,U97310,3,VCC,power_in,/SYS5,TLV9024PWR,0
+SharedHead,TapWitness.kicad_sch,U97310,4,A-,input,/TapWitness/A_P,TLV9024PWR,0
+SharedHead,TapWitness.kicad_sch,U97310,5,A+,input,/TapWitness/Z_N,TLV9024PWR,0
+SharedHead,TapWitness.kicad_sch,U97310,6,B-,input,/TapWitness/A_N,TLV9024PWR,0
+SharedHead,TapWitness.kicad_sch,U97310,7,B+,input,/TapWitness/Z_P,TLV9024PWR,0
+SharedHead,TapWitness.kicad_sch,U97310,8,C-,input,/TapWitness/H_N,TLV9024PWR,0
+SharedHead,TapWitness.kicad_sch,U97310,9,C+,input,/TapWitness/V_P,TLV9024PWR,0
+SharedHead,TapWitness.kicad_sch,U97311,1,GND,power_in,/HEAD_RET_SHARED,TLV809EA46DBZR,0
+SharedHead,TapWitness.kicad_sch,U97311,2,RESETn,output,/TapWitness/SYS_GOOD,TLV809EA46DBZR,0
+SharedHead,TapWitness.kicad_sch,U97311,3,VDD,power_in,/SYS5,TLV809EA46DBZR,0
+SharedHead,TapWitness.kicad_sch,U97312,1,OUTA,output,/TapWitness/A_P,OPA2333AIDGKR,0
+SharedHead,TapWitness.kicad_sch,U97312,2,IN-A,input,/TapWitness/FB_P,OPA2333AIDGKR,0
+SharedHead,TapWitness.kicad_sch,U97312,3,IN+A,input,/TapWitness/V_P,OPA2333AIDGKR,0
+SharedHead,TapWitness.kicad_sch,U97312,4,GND,power_in,/HEAD_RET_SHARED,OPA2333AIDGKR,0
+SharedHead,TapWitness.kicad_sch,U97312,5,IN+B,input,/TapWitness/V_N,OPA2333AIDGKR,0
+SharedHead,TapWitness.kicad_sch,U97312,6,IN-B,input,/TapWitness/FB_N,OPA2333AIDGKR,0
+SharedHead,TapWitness.kicad_sch,U97312,7,OUTB,output,/TapWitness/A_N,OPA2333AIDGKR,0
+SharedHead,TapWitness.kicad_sch,U97312,8,VCC,power_in,/SYS5,OPA2333AIDGKR,0
+SharedHead,TapWitness.kicad_sch,U97322,1,A1,input,/TapWitness/DIAG,SN74HCS08PWR,0
+SharedHead,TapWitness.kicad_sch,U97322,10,B3,input,H_HEAD_TRAIN,SN74HCS08PWR,0
+SharedHead,TapWitness.kicad_sch,U97322,11,Y4,output,/TapWitness/ZERO_SRC,SN74HCS08PWR,0
+SharedHead,TapWitness.kicad_sch,U97322,12,A4,input,/TapWitness/LOCK_OK,SN74HCS08PWR,0
+SharedHead,TapWitness.kicad_sch,U97322,13,B4,input,/TapWitness/PHASE,SN74HCS08PWR,0
+SharedHead,TapWitness.kicad_sch,U97322,14,VCC,power_in,/SYS5,SN74HCS08PWR,0
+SharedHead,TapWitness.kicad_sch,U97322,2,B1,input,/TapWitness/SYS_GOOD,SN74HCS08PWR,0
+SharedHead,TapWitness.kicad_sch,U97322,3,Y1,output,/TapWitness/PROOF_OK,SN74HCS08PWR,0
+SharedHead,TapWitness.kicad_sch,U97322,4,A2,input,/TapWitness/PROOF_OK,SN74HCS08PWR,0
+SharedHead,TapWitness.kicad_sch,U97322,5,B2,input,R_VALID_INT,SN74HCS08PWR,0
+SharedHead,TapWitness.kicad_sch,U97322,6,Y2,output,/TapWitness/LOCK_OK,SN74HCS08PWR,0
+SharedHead,TapWitness.kicad_sch,U97322,7,GND,power_in,/HEAD_RET_SHARED,SN74HCS08PWR,0
+SharedHead,TapWitness.kicad_sch,U97322,8,Y3,output,/TapWitness/TRAIN,SN74HCS08PWR,0
+SharedHead,TapWitness.kicad_sch,U97322,9,A3,input,/TapWitness/LIVE,SN74HCS08PWR,0
+SharedHead,TapWitness.kicad_sch,U97323,1,1A,input,/TapWitness/TRAIN,SN74LVC2G32DCTR,0
+SharedHead,TapWitness.kicad_sch,U97323,2,1B,input,/TapWitness/QUIET,SN74LVC2G32DCTR,0
+SharedHead,TapWitness.kicad_sch,U97323,3,2Y,output+no_connect,unconnected-(U97323-2Y-Pad3),SN74LVC2G32DCTR,0
+SharedHead,TapWitness.kicad_sch,U97323,4,GND,power_in,/HEAD_RET_SHARED,SN74LVC2G32DCTR,0
+SharedHead,TapWitness.kicad_sch,U97323,5,2A,input,/HEAD_RET_SHARED,SN74LVC2G32DCTR,0
+SharedHead,TapWitness.kicad_sch,U97323,6,2B,input,/HEAD_RET_SHARED,SN74LVC2G32DCTR,0
+SharedHead,TapWitness.kicad_sch,U97323,7,1Y,output,/TapWitness/PHASE,SN74LVC2G32DCTR,0
+SharedHead,TapWitness.kicad_sch,U97323,8,VCC,power_in,/SYS5,SN74LVC2G32DCTR,0
+SharedHead,TapWitness.kicad_sch,U97324,1,1A,input,/TapWitness/LIVE,SN74LVC2G08DCTR,0
+SharedHead,TapWitness.kicad_sch,U97324,2,1B,input,/TapWitness/PROOF_OK,SN74LVC2G08DCTR,0
+SharedHead,TapWitness.kicad_sch,U97324,3,2Y,output,/TapWitness/ZERO_OUT,SN74LVC2G08DCTR,0
+SharedHead,TapWitness.kicad_sch,U97324,4,GND,power_in,/HEAD_RET_SHARED,SN74LVC2G08DCTR,0
+SharedHead,TapWitness.kicad_sch,U97324,5,2A,input,/TapWitness/ZERO_SRC,SN74LVC2G08DCTR,0
+SharedHead,TapWitness.kicad_sch,U97324,6,2B,input,/TapWitness/PROOF_OK,SN74LVC2G08DCTR,0
+SharedHead,TapWitness.kicad_sch,U97324,7,1Y,output,/TapWitness/LIVE_OUT,SN74LVC2G08DCTR,0
+SharedHead,TapWitness.kicad_sch,U97324,8,VCC,power_in,/SYS5,SN74LVC2G08DCTR,0
+SharedHead,TapWitness.kicad_sch,U97325,1,1A,input,/TapWitness/PX_POST,SN74LVC2G08DCTR,0
+SharedHead,TapWitness.kicad_sch,U97325,2,1B,input,/CTRL_3V3,SN74LVC2G08DCTR,0
+SharedHead,TapWitness.kicad_sch,U97325,3,2Y,output,/H_CLEAR_RX,SN74LVC2G08DCTR,0
+SharedHead,TapWitness.kicad_sch,U97325,4,GND,power_in,/HEAD_RET_SHARED,SN74LVC2G08DCTR,0
+SharedHead,TapWitness.kicad_sch,U97325,5,2A,input,/TapWitness/PX_DATA,SN74LVC2G08DCTR,0
+SharedHead,TapWitness.kicad_sch,U97325,6,2B,input,/CTRL_3V3,SN74LVC2G08DCTR,0
+SharedHead,TapWitness.kicad_sch,U97325,7,1Y,output,/H_POST_RX,SN74LVC2G08DCTR,0
+SharedHead,TapWitness.kicad_sch,U97325,8,VCC,power_in,/CTRL_3V3,SN74LVC2G08DCTR,0
 SharedStation,SharedStation.kicad_sch,B1401,1,+,power_in,/COIL12,Fan,0
 SharedStation,SharedStation.kicad_sch,B1401,2,−,power_in,/STN_RET_HIGH_CURRENT,Fan,0
 SharedStation,SharedStation.kicad_sch,B1401,3,Tach,output,/FAN_RPM,Fan,0
@@ -961,48 +2336,60 @@ SharedStation,StartTap.kicad_sch,C9671,1,1,passive,/StartTap/CATH,220n / 100V,0
 SharedStation,StartTap.kicad_sch,C9671,2,2,passive,/PORT_N,220n / 100V,0
 SharedStation,StartTap.kicad_sch,C9672,1,1,passive,/StartTap/BREF,10u,0
 SharedStation,StartTap.kicad_sch,C9672,2,2,passive,/PORT_N,10u,0
-SharedStation,StartTap.kicad_sch,C9673,1,1,passive,/StartTap/BREF,100n,0
-SharedStation,StartTap.kicad_sch,C9673,2,2,passive,/PORT_N,100n,0
+SharedStation,StartTap.kicad_sch,C9673,1,1,passive,/StartTap/BREF,220n / 50V,0
+SharedStation,StartTap.kicad_sch,C9673,2,2,passive,/PORT_N,220n / 50V,0
 SharedStation,StartTap.kicad_sch,C9674,1,1,passive,/StartTap/BREF,100n,0
 SharedStation,StartTap.kicad_sch,C9674,2,2,passive,/PORT_N,100n,0
 SharedStation,StartTap.kicad_sch,C9675,1,1,passive,/StartTap/BREF,100n,0
 SharedStation,StartTap.kicad_sch,C9675,2,2,passive,/PORT_N,100n,0
-SharedStation,StartTap.kicad_sch,C9676,1,1,passive,/StartTap/BREF,100n,0
-SharedStation,StartTap.kicad_sch,C9676,2,2,passive,/PORT_N,100n,0
+SharedStation,StartTap.kicad_sch,C9676,1,1,passive,/StartTap/BREF,220n / 50V,0
+SharedStation,StartTap.kicad_sch,C9676,2,2,passive,/PORT_N,220n / 50V,0
+SharedStation,StartTap.kicad_sch,C9678,1,1,passive,/PORT_P,150n / 100V,0
+SharedStation,StartTap.kicad_sch,C9678,2,2,passive,/PORT_N,150n / 100V,0
+SharedStation,StartTap.kicad_sch,C9679,1,1,passive,/POST_P,150n / 100V,0
+SharedStation,StartTap.kicad_sch,C9679,2,2,passive,/PORT_N,150n / 100V,0
 SharedStation,StartTap.kicad_sch,C9680,1,1,passive,/StartTap/CAP9670,220n / 50V,0
 SharedStation,StartTap.kicad_sch,C9680,2,2,passive,/StartTap/DIR_P,220n / 50V,0
 SharedStation,StartTap.kicad_sch,C9681,1,1,passive,/StartTap/CAP9671,220n / 50V,0
 SharedStation,StartTap.kicad_sch,C9681,2,2,passive,/StartTap/CATH,220n / 50V,0
 SharedStation,StartTap.kicad_sch,C9683,1,1,passive,/StartTap/BIAS_IN,1u / 100V,0
 SharedStation,StartTap.kicad_sch,C9683,2,2,passive,/PORT_N,1u / 100V,0
-SharedStation,StartTap.kicad_sch,C9684,1,1,passive,/StartTap/REF3,10u,0
-SharedStation,StartTap.kicad_sch,C9684,2,2,passive,/PORT_N,10u,0
+SharedStation,StartTap.kicad_sch,C9684,1,1,passive,/StartTap/REF3,220n / 50V,0
+SharedStation,StartTap.kicad_sch,C9684,2,2,passive,/PORT_N,220n / 50V,0
+SharedStation,StartTap.kicad_sch,C9686,1,1,passive,/StartTap/TAP_F,150n / 100V,0
+SharedStation,StartTap.kicad_sch,C9686,2,2,passive,/PORT_N,150n / 100V,0
+SharedStation,StartTap.kicad_sch,C9687,1,1,passive,/StartTap/TAP_OUT,150n / 100V,0
+SharedStation,StartTap.kicad_sch,C9687,2,2,passive,/PORT_N,150n / 100V,0
 SharedStation,StartTap.kicad_sch,C9690,1,1,passive,/StartTap/RAMP9670,1n / C0G 100V,0
 SharedStation,StartTap.kicad_sch,C9690,2,2,passive,/PORT_N,1n / C0G 100V,0
 SharedStation,StartTap.kicad_sch,C9691,1,1,passive,/StartTap/RAMP9671,1n / C0G 100V,0
 SharedStation,StartTap.kicad_sch,C9691,2,2,passive,/PORT_N,1n / C0G 100V,0
-SharedStation,StartTap.kicad_sch,C9692,1,1,passive,/StartTap/W_REF,10u,0
-SharedStation,StartTap.kicad_sch,C9692,2,2,passive,/PORT_N,10u,0
+SharedStation,StartTap.kicad_sch,C9692,1,1,passive,/StartTap/W_REF,220n / 50V,0
+SharedStation,StartTap.kicad_sch,C9692,2,2,passive,/PORT_N,220n / 50V,0
+SharedStation,StartTap.kicad_sch,C9693,1,1,passive,/StartTap/BREF,10u,0
+SharedStation,StartTap.kicad_sch,C9693,2,2,passive,/PORT_N,10u,0
+SharedStation,StartTap.kicad_sch,C9694,1,1,passive,/StartTap/BREF,10u,0
+SharedStation,StartTap.kicad_sch,C9694,2,2,passive,/PORT_N,10u,0
+SharedStation,StartTap.kicad_sch,C9695,1,1,passive,/StartTap/BREF,10u,0
+SharedStation,StartTap.kicad_sch,C9695,2,2,passive,/PORT_N,10u,0
 SharedStation,StartTap.kicad_sch,D9671,1,A,passive,/PORT_P,SMCJ33CA,0
 SharedStation,StartTap.kicad_sch,D9671,2,B,passive,/PORT_N,SMCJ33CA,0
+SharedStation,StartTap.kicad_sch,D9683,1,A,passive,/StartTap/BIAS_R,MURS120,0
+SharedStation,StartTap.kicad_sch,D9683,2,K,passive,/StartTap/BIAS_IN,MURS120,0
 SharedStation,StartTap.kicad_sch,F9671,1,1,passive,/POST_P,15 A • 125 Vdc,0
 SharedStation,StartTap.kicad_sch,F9671,2,2,passive,/StartTap/TAP_F,15 A • 125 Vdc,0
 SharedStation,StartTap.kicad_sch,F9673,1,1,passive,/StartTap/PRE_P,375 mA,0
 SharedStation,StartTap.kicad_sch,F9673,2,2,passive,/StartTap/BIAS_F,375 mA,0
-SharedStation,StartTap.kicad_sch,J9671,1,P,passive,/StartTap/TAP_OUT,Head dock,0
-SharedStation,StartTap.kicad_sch,J9671,2,N,passive,/StartTap/PRESS_N,Head dock,0
-SharedStation,StartTap.kicad_sch,K9671,1,P1,passive,/StartTap/COLD_P,2 × Ag pair,0
-SharedStation,StartTap.kicad_sch,K9671,2,P2,passive,/StartTap/TAP_OUT,2 × Ag pair,0
-SharedStation,StartTap.kicad_sch,K9671,3,N1,passive,/StartTap/COLD_N,2 × Ag pair,0
-SharedStation,StartTap.kicad_sch,K9671,4,N2,passive,/StartTap/PRESS_N,2 × Ag pair,0
+SharedStation,StartTap.kicad_sch,J9671,1,P,passive,/StartTap/TAP_OUT,Fixed half,0
+SharedStation,StartTap.kicad_sch,J9671,2,N,passive,/StartTap/PRESS_N,Fixed half,0
 SharedStation,StartTap.kicad_sch,Q9671,1,S,passive,/StartTap/TAP_F,BSC035N10NS5,0
 SharedStation,StartTap.kicad_sch,Q9671,2,S,passive,/StartTap/TAP_F,BSC035N10NS5,0
 SharedStation,StartTap.kicad_sch,Q9671,3,S,passive,/StartTap/TAP_F,BSC035N10NS5,0
 SharedStation,StartTap.kicad_sch,Q9671,4,G,input,/StartTap/CDG,BSC035N10NS5,0
 SharedStation,StartTap.kicad_sch,Q9671,5,D,passive,/StartTap/CATH,BSC035N10NS5,0
-SharedStation,StartTap.kicad_sch,Q9672,1,S,passive,/StartTap/COLD_P,BSC035N10NS5,0
-SharedStation,StartTap.kicad_sch,Q9672,2,S,passive,/StartTap/COLD_P,BSC035N10NS5,0
-SharedStation,StartTap.kicad_sch,Q9672,3,S,passive,/StartTap/COLD_P,BSC035N10NS5,0
+SharedStation,StartTap.kicad_sch,Q9672,1,S,passive,/StartTap/TAP_OUT,BSC035N10NS5,0
+SharedStation,StartTap.kicad_sch,Q9672,2,S,passive,/StartTap/TAP_OUT,BSC035N10NS5,0
+SharedStation,StartTap.kicad_sch,Q9672,3,S,passive,/StartTap/TAP_OUT,BSC035N10NS5,0
 SharedStation,StartTap.kicad_sch,Q9672,4,G,input,/StartTap/CHG,BSC035N10NS5,0
 SharedStation,StartTap.kicad_sch,Q9672,5,D,passive,/StartTap/CATH,BSC035N10NS5,0
 SharedStation,StartTap.kicad_sch,Q9673,1,S,passive,/PORT_P,BSC035N10NS5,0
@@ -1022,7 +2409,7 @@ SharedStation,StartTap.kicad_sch,R10671,2,2,passive,/StartTap/TAP_F,1M,0
 SharedStation,StartTap.kicad_sch,R10690,1,1,passive,/StartTap/AHG,1M,0
 SharedStation,StartTap.kicad_sch,R10690,2,2,passive,/POST_P,1M,0
 SharedStation,StartTap.kicad_sch,R10691,1,1,passive,/StartTap/CHG,1M,0
-SharedStation,StartTap.kicad_sch,R10691,2,2,passive,/StartTap/COLD_P,1M,0
+SharedStation,StartTap.kicad_sch,R10691,2,2,passive,/StartTap/TAP_OUT,1M,0
 SharedStation,StartTap.kicad_sch,R10710,1,1,passive,/StartTap/POST_EN,10k,0
 SharedStation,StartTap.kicad_sch,R10710,2,2,passive,/PORT_N,10k,0
 SharedStation,StartTap.kicad_sch,R10711,1,1,passive,/StartTap/COLD_EN,10k,0
@@ -1039,7 +2426,7 @@ SharedStation,StartTap.kicad_sch,R9670,1,F+,passive,/StartTap/DIR_P,2m • 4T,0
 SharedStation,StartTap.kicad_sch,R9670,2,K+,passive,/StartTap/AKP,2m • 4T,0
 SharedStation,StartTap.kicad_sch,R9670,3,F-,passive,/StartTap/PRE_P,2m • 4T,0
 SharedStation,StartTap.kicad_sch,R9670,4,K-,passive,/StartTap/AKN,2m • 4T,0
-SharedStation,StartTap.kicad_sch,R9672,1,F+,passive,/StartTap/COLD_N,5m • 4T,0
+SharedStation,StartTap.kicad_sch,R9672,1,F+,passive,/StartTap/PRESS_N,5m • 4T,0
 SharedStation,StartTap.kicad_sch,R9672,2,K+,passive,/StartTap/CKP,5m • 4T,0
 SharedStation,StartTap.kicad_sch,R9672,3,F-,passive,/PORT_N,5m • 4T,0
 SharedStation,StartTap.kicad_sch,R9672,4,K-,passive,/StartTap/CKN,5m • 4T,0
@@ -1047,28 +2434,28 @@ SharedStation,StartTap.kicad_sch,R9678,1,1,passive,/POST_P,2.2k,0
 SharedStation,StartTap.kicad_sch,R9678,2,2,passive,/StartTap/BLED0,2.2k,0
 SharedStation,StartTap.kicad_sch,R9679,1,1,passive,/StartTap/BLED0,2.2k,0
 SharedStation,StartTap.kicad_sch,R9679,2,2,passive,/PORT_N,2.2k,0
-SharedStation,StartTap.kicad_sch,R9680,1,1,passive,/StartTap/COLD_P,2.2k,0
+SharedStation,StartTap.kicad_sch,R9680,1,1,passive,/StartTap/TAP_OUT,2.2k,0
 SharedStation,StartTap.kicad_sch,R9680,2,2,passive,/StartTap/BLED1,2.2k,0
 SharedStation,StartTap.kicad_sch,R9681,1,1,passive,/StartTap/BLED1,2.2k,0
-SharedStation,StartTap.kicad_sch,R9681,2,2,passive,/StartTap/COLD_N,2.2k,0
-SharedStation,StartTap.kicad_sch,R9682,1,1,passive,/StartTap/TAP_OUT,22k,0
-SharedStation,StartTap.kicad_sch,R9682,2,2,passive,/StartTap/PRESS_N,22k,0
+SharedStation,StartTap.kicad_sch,R9681,2,2,passive,/StartTap/PRESS_N,2.2k,0
 SharedStation,StartTap.kicad_sch,R9683,1,1,passive,/StartTap/BIAS_F,10R,0
-SharedStation,StartTap.kicad_sch,R9683,2,2,passive,/StartTap/BIAS_IN,10R,0
+SharedStation,StartTap.kicad_sch,R9683,2,2,passive,/StartTap/BIAS_R,10R,0
 SharedStation,StartTap.kicad_sch,R9684,1,1,passive,/StartTap/BIAS_IN,100k,0
 SharedStation,StartTap.kicad_sch,R9684,2,2,passive,/StartTap/BIAS_EN,100k,0
 SharedStation,StartTap.kicad_sch,R9685,1,1,passive,/StartTap/BIAS_EN,100k,0
 SharedStation,StartTap.kicad_sch,R9685,2,2,passive,/PORT_N,100k,0
-SharedStation,StartTap.kicad_sch,R9686,1,1,passive,/StartTap/W_REF,110R,0
-SharedStation,StartTap.kicad_sch,R9686,2,2,passive,/StartTap/RL,110R,0
-SharedStation,StartTap.kicad_sch,R9687,1,1,passive,/StartTap/RL,10k,0
-SharedStation,StartTap.kicad_sch,R9687,2,2,passive,/PORT_N,10k,0
-SharedStation,StartTap.kicad_sch,R9688,1,1,passive,/StartTap/REF3,110R,0
-SharedStation,StartTap.kicad_sch,R9688,2,2,passive,/StartTap/RH,110R,0
-SharedStation,StartTap.kicad_sch,R9689,1,1,passive,/StartTap/RH,10k,0
-SharedStation,StartTap.kicad_sch,R9689,2,2,passive,/PORT_N,10k,0
+SharedStation,StartTap.kicad_sch,R9686,1,1,passive,/StartTap/W_REF,22R,0
+SharedStation,StartTap.kicad_sch,R9686,2,2,passive,/StartTap/RL,22R,0
+SharedStation,StartTap.kicad_sch,R9687,1,1,passive,/StartTap/RL,2k,0
+SharedStation,StartTap.kicad_sch,R9687,2,2,passive,/PORT_N,2k,0
+SharedStation,StartTap.kicad_sch,R9688,1,1,passive,/StartTap/REF3,22R,0
+SharedStation,StartTap.kicad_sch,R9688,2,2,passive,/StartTap/RH,22R,0
+SharedStation,StartTap.kicad_sch,R9689,1,1,passive,/StartTap/RH,2k,0
+SharedStation,StartTap.kicad_sch,R9689,2,2,passive,/PORT_N,2k,0
 SharedStation,StartTap.kicad_sch,R9690,1,1,passive,/StartTap/BREF,10k,0
 SharedStation,StartTap.kicad_sch,R9690,2,2,passive,/StartTap/REF_OK,10k,0
+SharedStation,StartTap.kicad_sch,R9691,1,1,passive,/StartTap/BREF,4.7k,0
+SharedStation,StartTap.kicad_sch,R9691,2,2,passive,/PORT_N,4.7k,0
 SharedStation,StartTap.kicad_sch,U9670,1,DGATE,output,/StartTap/ADG,LM74800QDRRRQ1,0
 SharedStation,StartTap.kicad_sch,U9670,10,VS,input,/StartTap/DIR_P,LM74800QDRRRQ1,0
 SharedStation,StartTap.kicad_sch,U9670,11,CAP,output,/StartTap/CAP9670,LM74800QDRRRQ1,0
@@ -1094,7 +2481,7 @@ SharedStation,StartTap.kicad_sch,U9671,5,OV,input,/StartTap/C_BLOCK,LM74800QDRRR
 SharedStation,StartTap.kicad_sch,U9671,6,EN,input,/StartTap/COLD_EN,LM74800QDRRRQ1,0
 SharedStation,StartTap.kicad_sch,U9671,7,GND,power_in,/PORT_N,LM74800QDRRRQ1,0
 SharedStation,StartTap.kicad_sch,U9671,8,HGATE,output,/StartTap/CHG,LM74800QDRRRQ1,0
-SharedStation,StartTap.kicad_sch,U9671,9,OUT,input,/StartTap/COLD_P,LM74800QDRRRQ1,0
+SharedStation,StartTap.kicad_sch,U9671,9,OUT,input,/StartTap/TAP_OUT,LM74800QDRRRQ1,0
 SharedStation,StartTap.kicad_sch,U9672,1,OUT,power_out,/StartTap/BREF,TPS7A1650DRBR,0
 SharedStation,StartTap.kicad_sch,U9672,2,DNC,passive+no_connect,unconnected-(U9672-DNC-Pad2),TPS7A1650DRBR,0
 SharedStation,StartTap.kicad_sch,U9672,3,PG,open_collector+no_connect,unconnected-(U9672-PG-Pad3),TPS7A1650DRBR,0
@@ -1106,7 +2493,7 @@ SharedStation,StartTap.kicad_sch,U9672,8,IN,input,/StartTap/BIAS_IN,TPS7A1650DRB
 SharedStation,StartTap.kicad_sch,U9672,9,PAD,power_in,/PORT_N,TPS7A1650DRBR,0
 SharedStation,StartTap.kicad_sch,U9673,1,GND,power_in,/PORT_N,REF35300QDBVR,0
 SharedStation,StartTap.kicad_sch,U9673,2,GND,power_in,/PORT_N,REF35300QDBVR,0
-SharedStation,StartTap.kicad_sch,U9673,3,EN,input,/StartTap/BREF,REF35300QDBVR,0
+SharedStation,StartTap.kicad_sch,U9673,3,EN,input,/StartTap/BGOOD,REF35300QDBVR,0
 SharedStation,StartTap.kicad_sch,U9673,4,VIN,power_in,/StartTap/BREF,REF35300QDBVR,0
 SharedStation,StartTap.kicad_sch,U9673,5,NR,passive+no_connect,unconnected-(U9673-NR-Pad5),REF35300QDBVR,0
 SharedStation,StartTap.kicad_sch,U9673,6,VREF,power_out,/StartTap/REF3,REF35300QDBVR,0
@@ -1123,7 +2510,7 @@ SharedStation,StartTap.kicad_sch,U9675,7,OUT2,open_collector,/StartTap/REF_OK,TL
 SharedStation,StartTap.kicad_sch,U9675,8,VCC,power_in,/StartTap/BREF,TLV9022DDFR,0
 SharedStation,StartTap.kicad_sch,U9676,1,GND,power_in,/PORT_N,REF35300QDBVR,0
 SharedStation,StartTap.kicad_sch,U9676,2,GND,power_in,/PORT_N,REF35300QDBVR,0
-SharedStation,StartTap.kicad_sch,U9676,3,EN,input,/StartTap/BREF,REF35300QDBVR,0
+SharedStation,StartTap.kicad_sch,U9676,3,EN,input,/StartTap/BGOOD,REF35300QDBVR,0
 SharedStation,StartTap.kicad_sch,U9676,4,VIN,power_in,/StartTap/BREF,REF35300QDBVR,0
 SharedStation,StartTap.kicad_sch,U9676,5,NR,passive+no_connect,unconnected-(U9676-NR-Pad5),REF35300QDBVR,0
 SharedStation,StartTap.kicad_sch,U9676,6,VREF,power_out,/StartTap/W_REF,REF35300QDBVR,0
@@ -1131,36 +2518,30 @@ SharedStation,TapPermit.kicad_sch,C97200,1,1,passive,/StartTap/BREF,100n,0
 SharedStation,TapPermit.kicad_sch,C97200,2,2,passive,/PORT_N,100n,0
 SharedStation,TapPermit.kicad_sch,C97201,1,1,passive,/StartTap/BREF,100n,0
 SharedStation,TapPermit.kicad_sch,C97201,2,2,passive,/PORT_N,100n,0
+SharedStation,TapPermit.kicad_sch,C97202,1,1,passive,/StartTap/BREF,100n,0
+SharedStation,TapPermit.kicad_sch,C97202,2,2,passive,/PORT_N,100n,0
+SharedStation,TapPermit.kicad_sch,C97203,1,1,passive,/StartTap/BREF,100n,0
+SharedStation,TapPermit.kicad_sch,C97203,2,2,passive,/PORT_N,100n,0
+SharedStation,TapPermit.kicad_sch,C97204,1,1,passive,/StartTap/BREF,100n,0
+SharedStation,TapPermit.kicad_sch,C97204,2,2,passive,/PORT_N,100n,0
 SharedStation,TapPermit.kicad_sch,C97205,1,1,passive,/StartTap/BREF,100n,0
 SharedStation,TapPermit.kicad_sch,C97205,2,2,passive,/PORT_N,100n,0
 SharedStation,TapPermit.kicad_sch,C97210,1,1,passive,/StartTap/BREF,100n,0
 SharedStation,TapPermit.kicad_sch,C97210,2,2,passive,/PORT_N,100n,0
 SharedStation,TapPermit.kicad_sch,C97211,1,1,passive,/StartTap/BREF,100n,0
 SharedStation,TapPermit.kicad_sch,C97211,2,2,passive,/PORT_N,100n,0
-SharedStation,TapPermit.kicad_sch,C97300,1,1,passive,/StartTap/TapPermit/DOCK_ISO,1u,0
-SharedStation,TapPermit.kicad_sch,C97300,2,2,passive,/StartTap/PRESS_N,1u,0
-SharedStation,TapPermit.kicad_sch,C97301,1,1,passive,/StartTap/TapPermit/DOCK_ISO,1n,0
-SharedStation,TapPermit.kicad_sch,C97301,2,2,passive,/StartTap/PRESS_N,1n,0
-SharedStation,TapPermit.kicad_sch,C97302,1,1,passive,/StartTap/TapPermit/DOCK_LDO,100n,0
-SharedStation,TapPermit.kicad_sch,C97302,2,2,passive,/StartTap/PRESS_N,100n,0
-SharedStation,TapPermit.kicad_sch,C97303,1,1,passive,/StartTap/TapPermit/DOCK_LDO,1n,0
-SharedStation,TapPermit.kicad_sch,C97303,2,2,passive,/StartTap/PRESS_N,1n,0
-SharedStation,TapPermit.kicad_sch,C97304,1,1,passive,/StartTap/TapPermit/LD,100n,0
-SharedStation,TapPermit.kicad_sch,C97304,2,2,passive,/STN_RET_HIGH_CURRENT,100n,0
-SharedStation,TapPermit.kicad_sch,C97305,1,1,passive,/V5,1n,0
-SharedStation,TapPermit.kicad_sch,C97305,2,2,passive,/STN_RET_HIGH_CURRENT,1n,0
-SharedStation,TapPermit.kicad_sch,C97306,1,1,passive,/V5,1u,0
-SharedStation,TapPermit.kicad_sch,C97306,2,2,passive,/STN_RET_HIGH_CURRENT,1u,0
-SharedStation,TapPermit.kicad_sch,C97310,1,1,passive,/V5,100n,0
-SharedStation,TapPermit.kicad_sch,C97310,2,2,passive,/STN_RET_HIGH_CURRENT,100n,0
-SharedStation,TapPermit.kicad_sch,C97311,1,1,passive,/V5,100n,0
-SharedStation,TapPermit.kicad_sch,C97311,2,2,passive,/STN_RET_HIGH_CURRENT,100n,0
 SharedStation,TapPermit.kicad_sch,C97320,1,1,passive,/StartTap/BREF,100n,0
 SharedStation,TapPermit.kicad_sch,C97320,2,2,passive,/PORT_N,100n,0
 SharedStation,TapPermit.kicad_sch,C97321,1,1,passive,/V5,100n,0
 SharedStation,TapPermit.kicad_sch,C97321,2,2,passive,/STN_RET_HIGH_CURRENT,100n,0
-SharedStation,TapPermit.kicad_sch,C97322,1,1,passive,/V5,100n,0
-SharedStation,TapPermit.kicad_sch,C97322,2,2,passive,/STN_RET_HIGH_CURRENT,100n,0
+SharedStation,TapPermit.kicad_sch,C97326,1,1,passive,/V5,100n,0
+SharedStation,TapPermit.kicad_sch,C97326,2,2,passive,/STN_RET_HIGH_CURRENT,100n,0
+SharedStation,TapPermit.kicad_sch,C97327,1,1,passive,/V5,100n,0
+SharedStation,TapPermit.kicad_sch,C97327,2,2,passive,/STN_RET_HIGH_CURRENT,100n,0
+SharedStation,TapPermit.kicad_sch,J9672,1,POST,passive,/StartTap/TapPermit/PX_POST,PX1 … PX4,0
+SharedStation,TapPermit.kicad_sch,J9672,2,DATA,passive,/StartTap/TapPermit/PX_DATA,PX1 … PX4,0
+SharedStation,TapPermit.kicad_sch,J9672,3,LIVE,passive,/StartTap/TapPermit/PX_LIVE,PX1 … PX4,0
+SharedStation,TapPermit.kicad_sch,J9672,4,ZERO,passive,/StartTap/TapPermit/PX_ZERO,PX1 … PX4,0
 SharedStation,TapPermit.kicad_sch,R97200,1,1,passive,/StartTap/PILOT,47k,0
 SharedStation,TapPermit.kicad_sch,R97200,2,2,passive,/PORT_N,47k,0
 SharedStation,TapPermit.kicad_sch,R97201,1,1,passive,/StartTap/TapPermit/ARM_EDGE,47k,0
@@ -1173,37 +2554,19 @@ SharedStation,TapPermit.kicad_sch,R97204,1,1,passive,/StartTap/PRESS,10k,0
 SharedStation,TapPermit.kicad_sch,R97204,2,2,passive,/StartTap/TapPermit/P_SENSE,10k,0
 SharedStation,TapPermit.kicad_sch,R97205,1,1,passive,/StartTap/TapPermit/POST_REQ,10k,0
 SharedStation,TapPermit.kicad_sch,R97205,2,2,passive,/StartTap/TapPermit/P_READ,10k,0
-SharedStation,TapPermit.kicad_sch,R97300,1,1,passive,/StartTap/TAP_OUT,39k,0
-SharedStation,TapPermit.kicad_sch,R97300,2,2,passive,/StartTap/TapPermit/VS_IN,39k,0
-SharedStation,TapPermit.kicad_sch,R97301,1,1,passive,/StartTap/TapPermit/VS_IN,1k,0
-SharedStation,TapPermit.kicad_sch,R97301,2,2,passive,/StartTap/PRESS_N,1k,0
-SharedStation,TapPermit.kicad_sch,R97303,1,1,passive,/V5,10k,0
-SharedStation,TapPermit.kicad_sch,R97303,2,2,passive,/StartTap/TapPermit/DIAG,10k,0
-SharedStation,TapPermit.kicad_sch,R97304,1,1,passive,/V5,10k,0
-SharedStation,TapPermit.kicad_sch,R97304,2,2,passive,/StartTap/TapPermit/QUIET,10k,0
-SharedStation,TapPermit.kicad_sch,R97305,1,1,passive,/V5,10k,0
-SharedStation,TapPermit.kicad_sch,R97305,2,2,passive,/StartTap/TapPermit/LIVE,10k,0
-SharedStation,TapPermit.kicad_sch,R97306,1,1,passive,/StartTap/TapPermit/V_N,10k,0
-SharedStation,TapPermit.kicad_sch,R97306,2,2,passive,/StartTap/TapPermit/Z_N,10k,0
-SharedStation,TapPermit.kicad_sch,R97307,1,1,passive,/StartTap/TapPermit/Z_N,2740k,0
-SharedStation,TapPermit.kicad_sch,R97307,2,2,passive,/V5,2740k,0
-SharedStation,TapPermit.kicad_sch,R97308,1,1,passive,/StartTap/TapPermit/V_P,10k,0
-SharedStation,TapPermit.kicad_sch,R97308,2,2,passive,/StartTap/TapPermit/Z_P,10k,0
-SharedStation,TapPermit.kicad_sch,R97309,1,1,passive,/StartTap/TapPermit/Z_P,2740k,0
-SharedStation,TapPermit.kicad_sch,R97309,2,2,passive,/V5,2740k,0
-SharedStation,TapPermit.kicad_sch,R97310,1,1,passive,/StartTap/TapPermit/V_N,10k,0
-SharedStation,TapPermit.kicad_sch,R97310,2,2,passive,/StartTap/TapPermit/H_N,10k,0
-SharedStation,TapPermit.kicad_sch,R97311,1,1,passive,/StartTap/TapPermit/H_N,100k,0
-SharedStation,TapPermit.kicad_sch,R97311,2,2,passive,/V5,100k,0
-SharedStation,TapPermit.kicad_sch,R97312,1,1,passive,/STN_RET_HIGH_CURRENT,10k,0
-SharedStation,TapPermit.kicad_sch,R97312,2,2,passive,/StartTap/TapPermit/VM,10k,0
-SharedStation,TapPermit.kicad_sch,R97313,1,1,passive,/StartTap/TapPermit/VM,100k,0
-SharedStation,TapPermit.kicad_sch,R97313,2,2,passive,/V5,100k,0
 SharedStation,TapPermit.kicad_sch,R97320,1,1,passive,/POST_OK,22k,0
 SharedStation,TapPermit.kicad_sch,R97320,2,2,passive,/STN_RET_HIGH_CURRENT,22k,0
 SharedStation,TapPermit.kicad_sch,R97321,1,1,passive,/COLD_CLEAR,22k,0
 SharedStation,TapPermit.kicad_sch,R97321,2,2,passive,/STN_RET_HIGH_CURRENT,22k,0
-SharedStation,TapPermit.kicad_sch,R97700,1,1,passive,/StartTap/TapPermit/POST_REQ,OPEN • DNP,1
+SharedStation,TapPermit.kicad_sch,R97340,1,1,passive,/POST_OK,1k,0
+SharedStation,TapPermit.kicad_sch,R97340,2,2,passive,/StartTap/TapPermit/PX_POST,1k,0
+SharedStation,TapPermit.kicad_sch,R97341,1,1,passive,/COLD_CLEAR,1k,0
+SharedStation,TapPermit.kicad_sch,R97341,2,2,passive,/StartTap/TapPermit/PX_DATA,1k,0
+SharedStation,TapPermit.kicad_sch,R97342,1,1,passive,/V5,68k,0
+SharedStation,TapPermit.kicad_sch,R97342,2,2,passive,/StartTap/TapPermit/PX_LIVE,68k,0
+SharedStation,TapPermit.kicad_sch,R97343,1,1,passive,/STN_RET_HIGH_CURRENT,68k,0
+SharedStation,TapPermit.kicad_sch,R97343,2,2,passive,/StartTap/TapPermit/PX_ZERO,68k,0
+SharedStation,TapPermit.kicad_sch,R97700,1,1,passive,/StartTap/TapPermit/POST_GATED,OPEN • DNP,1
 SharedStation,TapPermit.kicad_sch,R97700,2,2,passive,/StartTap/POST_EN,OPEN • DNP,1
 SharedStation,TapPermit.kicad_sch,R97701,1,1,passive,/StartTap/TapPermit/COLD_REQ,OPEN • DNP,1
 SharedStation,TapPermit.kicad_sch,R97701,2,2,passive,/StartTap/COLD_EN,OPEN • DNP,1
@@ -1219,6 +2582,12 @@ SharedStation,TapPermit.kicad_sch,R97716,1,1,passive,/StartTap/BREF,100k,0
 SharedStation,TapPermit.kicad_sch,R97716,2,2,passive,/StartTap/TapPermit/DIV97205,100k,0
 SharedStation,TapPermit.kicad_sch,R97717,1,1,passive,/StartTap/TapPermit/DIV97205,39.2k,0
 SharedStation,TapPermit.kicad_sch,R97717,2,2,passive,/PORT_N,39.2k,0
+SharedStation,TapPermit.kicad_sch,R97723,1,1,passive,/StartTap/TapPermit/SET97203,619k,0
+SharedStation,TapPermit.kicad_sch,R97723,2,2,passive,/PORT_N,619k,0
+SharedStation,TapPermit.kicad_sch,R97724,1,1,passive,/StartTap/BREF,100k,0
+SharedStation,TapPermit.kicad_sch,R97724,2,2,passive,/StartTap/TapPermit/DIV97203,100k,0
+SharedStation,TapPermit.kicad_sch,R97725,1,1,passive,/StartTap/TapPermit/DIV97203,88.7k,0
+SharedStation,TapPermit.kicad_sch,R97725,2,2,passive,/PORT_N,88.7k,0
 SharedStation,TapPermit.kicad_sch,U97200,1,PA2,input,/StartTap/M_CI,ATTINY1627-MUR,0
 SharedStation,TapPermit.kicad_sch,U97200,10,PB6,input,/StartTap/HOME_P,ATTINY1627-MUR,0
 SharedStation,TapPermit.kicad_sch,U97200,11,PB5,input,/StartTap/M_UV,ATTINY1627-MUR,0
@@ -1250,6 +2619,28 @@ SharedStation,TapPermit.kicad_sch,U97201,3,SET,passive,/StartTap/TapPermit/SET97
 SharedStation,TapPermit.kicad_sch,U97201,4,DIV,input,/StartTap/TapPermit/DIV97201,LTC6993HS6-1#TRPBF,0
 SharedStation,TapPermit.kicad_sch,U97201,5,VCC,power_in,/StartTap/BREF,LTC6993HS6-1#TRPBF,0
 SharedStation,TapPermit.kicad_sch,U97201,6,OUT,output,/StartTap/TapPermit/WINDOW,LTC6993HS6-1#TRPBF,0
+SharedStation,TapPermit.kicad_sch,U97202,1,SET0,input,/PORT_N,TPS3435CAEBJDDFR,0
+SharedStation,TapPermit.kicad_sch,U97202,2,MRn,input,/StartTap/BREF,TPS3435CAEBJDDFR,0
+SharedStation,TapPermit.kicad_sch,U97202,3,WDI,input,/StartTap/PILOT,TPS3435CAEBJDDFR,0
+SharedStation,TapPermit.kicad_sch,U97202,4,GND,power_in,/PORT_N,TPS3435CAEBJDDFR,0
+SharedStation,TapPermit.kicad_sch,U97202,5,SET1,input,/PORT_N,TPS3435CAEBJDDFR,0
+SharedStation,TapPermit.kicad_sch,U97202,6,EN,input,/StartTap/BREF,TPS3435CAEBJDDFR,0
+SharedStation,TapPermit.kicad_sch,U97202,7,WDOn,open_collector,/StartTap/REF_OK,TPS3435CAEBJDDFR,0
+SharedStation,TapPermit.kicad_sch,U97202,8,VDD,power_in,/StartTap/BREF,TPS3435CAEBJDDFR,0
+SharedStation,TapPermit.kicad_sch,U97203,1,TRIG,input,/StartTap/TapPermit/STARTED,LTC6993HS6-1#TRPBF,0
+SharedStation,TapPermit.kicad_sch,U97203,2,GND,power_in,/PORT_N,LTC6993HS6-1#TRPBF,0
+SharedStation,TapPermit.kicad_sch,U97203,3,SET,passive,/StartTap/TapPermit/SET97203,LTC6993HS6-1#TRPBF,0
+SharedStation,TapPermit.kicad_sch,U97203,4,DIV,input,/StartTap/TapPermit/DIV97203,LTC6993HS6-1#TRPBF,0
+SharedStation,TapPermit.kicad_sch,U97203,5,VCC,power_in,/StartTap/BREF,LTC6993HS6-1#TRPBF,0
+SharedStation,TapPermit.kicad_sch,U97203,6,OUT,output,/StartTap/TapPermit/WIN_2,LTC6993HS6-1#TRPBF,0
+SharedStation,TapPermit.kicad_sch,U97204,1,1A,input,/StartTap/TapPermit/COLD_PRE,SN74LVC2G08DCTR,0
+SharedStation,TapPermit.kicad_sch,U97204,2,1B,input,/StartTap/PRESS,SN74LVC2G08DCTR,0
+SharedStation,TapPermit.kicad_sch,U97204,3,2Y,output,/StartTap/TapPermit/POST_GATED,SN74LVC2G08DCTR,0
+SharedStation,TapPermit.kicad_sch,U97204,4,GND,power_in,/PORT_N,SN74LVC2G08DCTR,0
+SharedStation,TapPermit.kicad_sch,U97204,5,2A,input,/StartTap/TapPermit/POST_REQ,SN74LVC2G08DCTR,0
+SharedStation,TapPermit.kicad_sch,U97204,6,2B,input,/StartTap/TapPermit/READY,SN74LVC2G08DCTR,0
+SharedStation,TapPermit.kicad_sch,U97204,7,1Y,output,/StartTap/TapPermit/COLD_REQ,SN74LVC2G08DCTR,0
+SharedStation,TapPermit.kicad_sch,U97204,8,VCC,power_in,/StartTap/BREF,SN74LVC2G08DCTR,0
 SharedStation,TapPermit.kicad_sch,U97205,1,TRIG,input,/StartTap/PILOT,LTC6993HS6-2#TRPBF,0
 SharedStation,TapPermit.kicad_sch,U97205,2,GND,power_in,/PORT_N,LTC6993HS6-2#TRPBF,0
 SharedStation,TapPermit.kicad_sch,U97205,3,SET,passive,/StartTap/TapPermit/SET97205,LTC6993HS6-2#TRPBF,0
@@ -1268,8 +2659,8 @@ SharedStation,TapPermit.kicad_sch,U97210,4,C1,input,/StartTap/REF_OK,SN74HCS21PW
 SharedStation,TapPermit.kicad_sch,U97210,5,D1,input,/StartTap/TapPermit/RECENT,SN74HCS21PWR,0
 SharedStation,TapPermit.kicad_sch,U97210,6,Y1,output,/StartTap/TapPermit/READY,SN74HCS21PWR,0
 SharedStation,TapPermit.kicad_sch,U97210,7,GND,power_in,/PORT_N,SN74HCS21PWR,0
-SharedStation,TapPermit.kicad_sch,U97210,8,Y2,output,/StartTap/TapPermit/COLD_REQ,SN74HCS21PWR,0
-SharedStation,TapPermit.kicad_sch,U97210,9,A2,input,/StartTap/PRESS,SN74HCS21PWR,0
+SharedStation,TapPermit.kicad_sch,U97210,8,Y2,output,/StartTap/TapPermit/COLD_PRE,SN74HCS21PWR,0
+SharedStation,TapPermit.kicad_sch,U97210,9,A2,input,/StartTap/TapPermit/WIN_2,SN74HCS21PWR,0
 SharedStation,TapPermit.kicad_sch,U97211,1,CLRn1,input,/StartTap/TapPermit/READY,SN74HCS74PWR,0
 SharedStation,TapPermit.kicad_sch,U97211,10,PREn2,input,/StartTap/BREF,SN74HCS74PWR,0
 SharedStation,TapPermit.kicad_sch,U97211,11,CLK2,input,/StartTap/TapPermit/FIRE_EDGE,SN74HCS74PWR,0
@@ -1284,41 +2675,8 @@ SharedStation,TapPermit.kicad_sch,U97211,6,Qn1,output,/StartTap/BLOCK,SN74HCS74P
 SharedStation,TapPermit.kicad_sch,U97211,7,GND,power_in,/PORT_N,SN74HCS74PWR,0
 SharedStation,TapPermit.kicad_sch,U97211,8,Qn2,output,/StartTap/C_BLOCK,SN74HCS74PWR,0
 SharedStation,TapPermit.kicad_sch,U97211,9,Q2,output,/StartTap/TapPermit/STARTED,SN74HCS74PWR,0
-SharedStation,TapPermit.kicad_sch,U97300,1,DCDC_V,power_out,/StartTap/TapPermit/DOCK_ISO,AMC3330DWER,0
-SharedStation,TapPermit.kicad_sch,U97300,10,OUTN,output,/StartTap/TapPermit/V_N,AMC3330DWER,0
-SharedStation,TapPermit.kicad_sch,U97300,11,OUTP,output,/StartTap/TapPermit/V_P,AMC3330DWER,0
-SharedStation,TapPermit.kicad_sch,U97300,12,VDD,power_in,/V5,AMC3330DWER,0
-SharedStation,TapPermit.kicad_sch,U97300,13,LDO,power_out,/StartTap/TapPermit/LD,AMC3330DWER,0
-SharedStation,TapPermit.kicad_sch,U97300,14,DIAGn,open_collector,/StartTap/TapPermit/DIAG,AMC3330DWER,0
-SharedStation,TapPermit.kicad_sch,U97300,15,DGND,passive,/STN_RET_HIGH_CURRENT,AMC3330DWER,0
-SharedStation,TapPermit.kicad_sch,U97300,16,DCDC_IN,power_in,/StartTap/TapPermit/LD,AMC3330DWER,0
-SharedStation,TapPermit.kicad_sch,U97300,2,DCDC_G,passive,/StartTap/PRESS_N,AMC3330DWER,0
-SharedStation,TapPermit.kicad_sch,U97300,3,HLDO_IN,power_in,/StartTap/TapPermit/DOCK_ISO,AMC3330DWER,0
-SharedStation,TapPermit.kicad_sch,U97300,4,NC,passive+no_connect,unconnected-(U97300-NC-Pad4),AMC3330DWER,0
-SharedStation,TapPermit.kicad_sch,U97300,5,HLDO_OUT,power_out,/StartTap/TapPermit/DOCK_LDO,AMC3330DWER,0
-SharedStation,TapPermit.kicad_sch,U97300,6,INP,input,/StartTap/TapPermit/VS_IN,AMC3330DWER,0
-SharedStation,TapPermit.kicad_sch,U97300,7,INN,input,/StartTap/PRESS_N,AMC3330DWER,0
-SharedStation,TapPermit.kicad_sch,U97300,8,HGND,passive,/StartTap/PRESS_N,AMC3330DWER,0
-SharedStation,TapPermit.kicad_sch,U97300,9,GND,passive,/STN_RET_HIGH_CURRENT,AMC3330DWER,0
-SharedStation,TapPermit.kicad_sch,U97310,1,Y2,open_collector,/StartTap/TapPermit/QUIET,TLV9024PWR,0
-SharedStation,TapPermit.kicad_sch,U97310,10,D-,input,/StartTap/TapPermit/VM,TLV9024PWR,0
-SharedStation,TapPermit.kicad_sch,U97310,11,D+,input,/StartTap/TapPermit/V_N,TLV9024PWR,0
-SharedStation,TapPermit.kicad_sch,U97310,12,GND,power_in,/STN_RET_HIGH_CURRENT,TLV9024PWR,0
-SharedStation,TapPermit.kicad_sch,U97310,13,Y4,open_collector,/StartTap/TapPermit/QUIET,TLV9024PWR,0
-SharedStation,TapPermit.kicad_sch,U97310,14,Y3,open_collector,/StartTap/TapPermit/LIVE,TLV9024PWR,0
-SharedStation,TapPermit.kicad_sch,U97310,2,Y1,open_collector,/StartTap/TapPermit/QUIET,TLV9024PWR,0
-SharedStation,TapPermit.kicad_sch,U97310,3,VCC,power_in,/V5,TLV9024PWR,0
-SharedStation,TapPermit.kicad_sch,U97310,4,A-,input,/StartTap/TapPermit/V_P,TLV9024PWR,0
-SharedStation,TapPermit.kicad_sch,U97310,5,A+,input,/StartTap/TapPermit/Z_N,TLV9024PWR,0
-SharedStation,TapPermit.kicad_sch,U97310,6,B-,input,/StartTap/TapPermit/V_N,TLV9024PWR,0
-SharedStation,TapPermit.kicad_sch,U97310,7,B+,input,/StartTap/TapPermit/Z_P,TLV9024PWR,0
-SharedStation,TapPermit.kicad_sch,U97310,8,C-,input,/StartTap/TapPermit/H_N,TLV9024PWR,0
-SharedStation,TapPermit.kicad_sch,U97310,9,C+,input,/StartTap/TapPermit/V_P,TLV9024PWR,0
-SharedStation,TapPermit.kicad_sch,U97311,1,GND,power_in,/STN_RET_HIGH_CURRENT,TLV809EA46DBZR,0
-SharedStation,TapPermit.kicad_sch,U97311,2,RESETn,output,/StartTap/TapPermit/SYS_GOOD,TLV809EA46DBZR,0
-SharedStation,TapPermit.kicad_sch,U97311,3,VDD,power_in,/V5,TLV809EA46DBZR,0
 SharedStation,TapPermit.kicad_sch,U97320,1,VCC1,power_in,/StartTap/BREF,ISO6742FDWR,0
-SharedStation,TapPermit.kicad_sch,U97320,10,EN2,input,/StartTap/TapPermit/PROOF_OK,ISO6742FDWR,0
+SharedStation,TapPermit.kicad_sch,U97320,10,EN2,input,/StartTap/TapPermit/STN_OK,ISO6742FDWR,0
 SharedStation,TapPermit.kicad_sch,U97320,11,IND,input,/StartTap/TapPermit/QUIET_OK,ISO6742FDWR,0
 SharedStation,TapPermit.kicad_sch,U97320,12,INC,input,/StartTap/TapPermit/LIVE_OK,ISO6742FDWR,0
 SharedStation,TapPermit.kicad_sch,U97320,13,OUTB,output,/COLD_CLEAR,ISO6742FDWR,0
@@ -1333,26 +2691,27 @@ SharedStation,TapPermit.kicad_sch,U97320,6,OUTD,output,/StartTap/TapPermit/ON_ZE
 SharedStation,TapPermit.kicad_sch,U97320,7,EN1,input,/StartTap/BREF,ISO6742FDWR,0
 SharedStation,TapPermit.kicad_sch,U97320,8,GND1,power_in,/PORT_N,ISO6742FDWR,0
 SharedStation,TapPermit.kicad_sch,U97320,9,GND2,power_in,/STN_RET_HIGH_CURRENT,ISO6742FDWR,0
-SharedStation,TapPermit.kicad_sch,U97322,1,A1,input,/StartTap/TapPermit/DIAG,SN74HCS08PWR,0
-SharedStation,TapPermit.kicad_sch,U97322,10,B3,input,/StartTap/TapPermit/LIVE,SN74HCS08PWR,0
-SharedStation,TapPermit.kicad_sch,U97322,11,Y4,output+no_connect,unconnected-(U97322-Y4-Pad11),SN74HCS08PWR,0
-SharedStation,TapPermit.kicad_sch,U97322,12,A4,input,/STN_RET_HIGH_CURRENT,SN74HCS08PWR,0
-SharedStation,TapPermit.kicad_sch,U97322,13,B4,input,/STN_RET_HIGH_CURRENT,SN74HCS08PWR,0
-SharedStation,TapPermit.kicad_sch,U97322,14,VCC,power_in,/V5,SN74HCS08PWR,0
-SharedStation,TapPermit.kicad_sch,U97322,2,B1,input,/StartTap/TapPermit/SYS_GOOD,SN74HCS08PWR,0
-SharedStation,TapPermit.kicad_sch,U97322,3,Y1,output,/StartTap/TapPermit/PROOF_OK,SN74HCS08PWR,0
-SharedStation,TapPermit.kicad_sch,U97322,4,A2,input,/StartTap/TapPermit/PROOF_OK,SN74HCS08PWR,0
-SharedStation,TapPermit.kicad_sch,U97322,5,B2,input,/StartTap/TapPermit/QUIET,SN74HCS08PWR,0
-SharedStation,TapPermit.kicad_sch,U97322,6,Y2,output,/StartTap/TapPermit/QUIET_OK,SN74HCS08PWR,0
-SharedStation,TapPermit.kicad_sch,U97322,7,GND,power_in,/STN_RET_HIGH_CURRENT,SN74HCS08PWR,0
-SharedStation,TapPermit.kicad_sch,U97322,8,Y3,output,/StartTap/TapPermit/LIVE_OK,SN74HCS08PWR,0
-SharedStation,TapPermit.kicad_sch,U97322,9,A3,input,/StartTap/TapPermit/PROOF_OK,SN74HCS08PWR,0
+SharedStation,TapPermit.kicad_sch,U97326,1,1A,input,/StartTap/TapPermit/PX_LIVE,SN74LVC2G08DCTR,0
+SharedStation,TapPermit.kicad_sch,U97326,2,1B,input,/StartTap/TapPermit/STN_OK,SN74LVC2G08DCTR,0
+SharedStation,TapPermit.kicad_sch,U97326,3,2Y,output,/StartTap/TapPermit/QUIET_OK,SN74LVC2G08DCTR,0
+SharedStation,TapPermit.kicad_sch,U97326,4,GND,power_in,/STN_RET_HIGH_CURRENT,SN74LVC2G08DCTR,0
+SharedStation,TapPermit.kicad_sch,U97326,5,2A,input,/StartTap/TapPermit/PX_ZERO,SN74LVC2G08DCTR,0
+SharedStation,TapPermit.kicad_sch,U97326,6,2B,input,/StartTap/TapPermit/STN_OK,SN74LVC2G08DCTR,0
+SharedStation,TapPermit.kicad_sch,U97326,7,1Y,output,/StartTap/TapPermit/LIVE_OK,SN74LVC2G08DCTR,0
+SharedStation,TapPermit.kicad_sch,U97326,8,VCC,power_in,/V5,SN74LVC2G08DCTR,0
+SharedStation,TapPermit.kicad_sch,U97327,1,GND,power_in,/STN_RET_HIGH_CURRENT,TLV809EA46DBZR,0
+SharedStation,TapPermit.kicad_sch,U97327,2,RESETn,output,/StartTap/TapPermit/STN_OK,TLV809EA46DBZR,0
+SharedStation,TapPermit.kicad_sch,U97327,3,VDD,power_in,/V5,TLV809EA46DBZR,0
 SharedStation,TapSense.kicad_sch,C97000,1,1,passive,/StartTap/BREF,100n,0
 SharedStation,TapSense.kicad_sch,C97000,2,2,passive,/PORT_N,100n,0
 SharedStation,TapSense.kicad_sch,C97001,1,1,passive,/StartTap/BREF,100n,0
 SharedStation,TapSense.kicad_sch,C97001,2,2,passive,/PORT_N,100n,0
 SharedStation,TapSense.kicad_sch,C97002,1,1,passive,/StartTap/BREF,100n,0
 SharedStation,TapSense.kicad_sch,C97002,2,2,passive,/PORT_N,100n,0
+SharedStation,TapSense.kicad_sch,C97050,1,1,passive,/StartTap/M_V_CELL,1n,0
+SharedStation,TapSense.kicad_sch,C97050,2,2,passive,/PORT_N,1n,0
+SharedStation,TapSense.kicad_sch,C97054,1,1,passive,/StartTap/V_POST,1n,0
+SharedStation,TapSense.kicad_sch,C97054,2,2,passive,/PORT_N,1n,0
 SharedStation,TapSense.kicad_sch,D97000,1,A,passive,/StartTap/TapSense/AIP,MURS120,0
 SharedStation,TapSense.kicad_sch,D97000,2,K,passive,/StartTap/TapSense/AIN,MURS120,0
 SharedStation,TapSense.kicad_sch,D97001,1,A,passive,/StartTap/TapSense/AIN,MURS120,0
@@ -1371,9 +2730,9 @@ SharedStation,TapSense.kicad_sch,J9680,6,HIGH,passive,/StartTap/TapSense/OV,Capt
 SharedStation,TapSense.kicad_sch,J9680,7,ID,passive,/StartTap/ID,Captive key,0
 SharedStation,TapSense.kicad_sch,J9680,8,DRIVE,passive,/StartTap/TICK,Captive key,0
 SharedStation,TapSense.kicad_sch,J9680,9,RETURN,passive,/StartTap/PILOT,Captive key,0
-SharedStation,TapSense.kicad_sch,Q9675,1,S,passive,/StartTap/COLD_N,CSD18543Q3A,0
-SharedStation,TapSense.kicad_sch,Q9675,2,S,passive,/StartTap/COLD_N,CSD18543Q3A,0
-SharedStation,TapSense.kicad_sch,Q9675,3,S,passive,/StartTap/COLD_N,CSD18543Q3A,0
+SharedStation,TapSense.kicad_sch,Q9675,1,S,passive,/StartTap/PRESS_N,CSD18543Q3A,0
+SharedStation,TapSense.kicad_sch,Q9675,2,S,passive,/StartTap/PRESS_N,CSD18543Q3A,0
+SharedStation,TapSense.kicad_sch,Q9675,3,S,passive,/StartTap/PRESS_N,CSD18543Q3A,0
 SharedStation,TapSense.kicad_sch,Q9675,4,G,input,/StartTap/ARM_TOUCH,CSD18543Q3A,0
 SharedStation,TapSense.kicad_sch,Q9675,5,D,passive,/StartTap/TapSense/T3,CSD18543Q3A,0
 SharedStation,TapSense.kicad_sch,Q9675,6,D,passive,/StartTap/TapSense/T3,CSD18543Q3A,0
@@ -1425,18 +2784,12 @@ SharedStation,TapSense.kicad_sch,R97029,1,1,passive,/StartTap/REF3,10k,0
 SharedStation,TapSense.kicad_sch,R97029,2,2,passive,/StartTap/MID,10k,0
 SharedStation,TapSense.kicad_sch,R97030,1,1,passive,/StartTap/MID,10k,0
 SharedStation,TapSense.kicad_sch,R97030,2,2,passive,/PORT_N,10k,0
-SharedStation,TapSense.kicad_sch,R97031,1,1,passive,/POST_P,49.9k,0
-SharedStation,TapSense.kicad_sch,R97031,2,2,passive,/StartTap/V_POST,49.9k,0
-SharedStation,TapSense.kicad_sch,R97032,1,1,passive,/StartTap/V_POST,4.99k,0
-SharedStation,TapSense.kicad_sch,R97032,2,2,passive,/PORT_N,4.99k,0
 SharedStation,TapSense.kicad_sch,R97033,1,1,passive,/StartTap/TapSense/I_SET,470k,0
 SharedStation,TapSense.kicad_sch,R97033,2,2,passive,/StartTap/M_I_SET,470k,0
 SharedStation,TapSense.kicad_sch,R97034,1,1,passive,/StartTap/TapSense/UV,470k,0
 SharedStation,TapSense.kicad_sch,R97034,2,2,passive,/StartTap/M_UV,470k,0
 SharedStation,TapSense.kicad_sch,R97035,1,1,passive,/StartTap/TapSense/OV,470k,0
 SharedStation,TapSense.kicad_sch,R97035,2,2,passive,/StartTap/M_OV,470k,0
-SharedStation,TapSense.kicad_sch,R97036,1,1,passive,/StartTap/TapSense/V_CELL,470k,0
-SharedStation,TapSense.kicad_sch,R97036,2,2,passive,/StartTap/M_V_CELL,470k,0
 SharedStation,TapSense.kicad_sch,R97037,1,1,passive,/StartTap/REF3,470k,0
 SharedStation,TapSense.kicad_sch,R97037,2,2,passive,/StartTap/M_REF3,470k,0
 SharedStation,TapSense.kicad_sch,R97038,1,1,passive,/StartTap/TapSense/AI,10k,0
@@ -1451,6 +2804,22 @@ SharedStation,TapSense.kicad_sch,R97042,1,1,passive,/StartTap/TapSense/T2,220R,0
 SharedStation,TapSense.kicad_sch,R97042,2,2,passive,/StartTap/TapSense/T3,220R,0
 SharedStation,TapSense.kicad_sch,R97043,1,1,passive,/StartTap/PRESS,4.32k,0
 SharedStation,TapSense.kicad_sch,R97043,2,2,passive,/PORT_N,4.32k,0
+SharedStation,TapSense.kicad_sch,R97050,1,1,passive,/StartTap/PRE_P,68.1k,0
+SharedStation,TapSense.kicad_sch,R97050,2,2,passive,/StartTap/TapSense/97050_DIV,68.1k,0
+SharedStation,TapSense.kicad_sch,R97051,1,1,passive,/StartTap/TapSense/97050_DIV,68.1k,0
+SharedStation,TapSense.kicad_sch,R97051,2,2,passive,/StartTap/M_V_CELL,68.1k,0
+SharedStation,TapSense.kicad_sch,R97052,1,1,passive,/StartTap/M_V_CELL,2k,0
+SharedStation,TapSense.kicad_sch,R97052,2,2,passive,/PORT_N,2k,0
+SharedStation,TapSense.kicad_sch,R97053,1,1,passive,/StartTap/M_V_CELL,2k,0
+SharedStation,TapSense.kicad_sch,R97053,2,2,passive,/PORT_N,2k,0
+SharedStation,TapSense.kicad_sch,R97054,1,1,passive,/POST_P,68.1k,0
+SharedStation,TapSense.kicad_sch,R97054,2,2,passive,/StartTap/TapSense/97054_DIV,68.1k,0
+SharedStation,TapSense.kicad_sch,R97055,1,1,passive,/StartTap/TapSense/97054_DIV,68.1k,0
+SharedStation,TapSense.kicad_sch,R97055,2,2,passive,/StartTap/V_POST,68.1k,0
+SharedStation,TapSense.kicad_sch,R97056,1,1,passive,/StartTap/V_POST,2k,0
+SharedStation,TapSense.kicad_sch,R97056,2,2,passive,/PORT_N,2k,0
+SharedStation,TapSense.kicad_sch,R97057,1,1,passive,/StartTap/V_POST,2k,0
+SharedStation,TapSense.kicad_sch,R97057,2,2,passive,/PORT_N,2k,0
 SharedStation,TapSense.kicad_sch,S9671,1,COM,passive,/StartTap/TapSense/DOG,Full stroke,0
 SharedStation,TapSense.kicad_sch,S9671,2,NC,passive+no_connect,unconnected-(S9671-NC-Pad2),Full stroke,0
 SharedStation,TapSense.kicad_sch,S9671,3,NO,passive,/StartTap/PRESS,Full stroke,0

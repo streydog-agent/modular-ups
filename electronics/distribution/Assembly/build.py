@@ -152,6 +152,12 @@ def terminals():
         if end != 'NC':
             assert shared[end.split('.', 1)[1]] == {'TAP_OUT':'START_P', 'PRESS_N':'START_N'}[rail]
             idx[origin] = rail
+    # These four pressure contacts exist only at the S01 moving head.
+    # Both ends are buffered and share the existing P2 reference.
+    px = ('PX_POST','PX_DATA','PX_LIVE','PX_ZERO')
+    for i, rail in enumerate(px,1):
+        assert shared[f'J97350.{i}'] == shared[f'J9672.{i}'] == rail
+        idx[f'S01.J9672.{i}'] = rail
     rows = read(HERE / 'Handoff.csv')
     for r in rows:
         assert r['Scope'] in ('H','S') and r['Requirement'] and None not in r
@@ -173,6 +179,8 @@ def terminals():
         pin = 'Carrier.'+ref+'.1'
         assert [v for (a,b),v in changed.items() if pin in (a,b)] == [net], ref
         assert idx[pin] == ('AUX_R' if ref == 'J9003' else net)
+    for i, rail in enumerate(px,1):
+        assert changed[f'J97350.{i}',f'S01.J9672.{i}'] == rail
     assert changed['J91005.1','S01.J9671.1'] == 'START_P'
     assert changed['J91005.2','S01.J9671.2'] == 'START_N'
     assert changed['Power.J554.1','Disconnect.J104.2'] == 'PGND'

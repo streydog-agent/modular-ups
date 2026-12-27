@@ -5,6 +5,51 @@
 #include <stdio.h>
 #include <string.h>
 
+/* Both 6-bit muxes share a 2-bit VIA per DS40002234B §§30.5.13–14.
+ * Exercise the same select_path() used on AVR, including a stuck-bit fault. */
+#define TAP_MUX_MODEL
+enum { ADC_VIA_PGA_gc=64, ADC_VIA_ADC_gc=0, ADC_MUXNEG_AIN3_gc=3, ADC_MUXNEG_GND_gc=48 };
+static uint8_t shared_via, negative_bits, pos, broken;
+static void model_write(uint8_t *reg, uint8_t value)
+{
+    *reg = value & 63u;
+    shared_via = broken ? 0 : value & 192u;
+}
+#define WRITE_NEG(v) model_write(&negative_bits,(v))
+#define WRITE_POS(v) model_write(&pos,(v))
+#define READ_NEG() (negative_bits | shared_via)
+#define READ_POS() (pos | shared_via)
+#include "mux.h"
+
+static void registers(void)
+{
+    WRITE_POS(1 | ADC_VIA_PGA_gc);
+    WRITE_NEG(ADC_MUXNEG_AIN3_gc);
+    assert(READ_POS() == 1 && READ_NEG() == 3);
+    assert(36 / 16 == 2);
+    puts("positive-only VIA then direct negative write,old path loses PGA gain");
+    for (int prior = 0; prior < 256; ++prior)
+        for (int mux = 1; mux <= 10; ++mux) {
+            WRITE_NEG(prior);
+            bool diff = mux == 1 || mux == 2 || mux == 4 || mux == 5;
+            assert(select_path(mux,diff));
+            assert(shared_via == (diff ? 64 : 0) && pos == mux);
+            assert(negative_bits == ((mux == 4 || mux == 5) ? 48 : 3));
+            assert(select_path(mux,false) && !shared_via);
+        }
+    broken = 1;
+    assert(!select_path(1,true));
+    broken = 0;
+    for (int mv=11000; mv<=31500; mv+=100) {
+        /* 5 V reference. Replay encoding and controller's fixed point
+         * conversion on the newly attenuated differential channels. */
+        int raw=(int)(mv/137.2/5000*2048*16+.5);
+        int recovered=(int)((int32_t)raw*51450/2458);
+        assert(raw>0 && raw<2047 && recovered>mv-20 && recovered<mv+20);
+    }
+    puts("shared VIA register and 256 previous states,gain restored and readback fault denied");
+}
+
 static unsigned tests;
 static guard g;
 static sample s;
@@ -83,9 +128,22 @@ static void active(void)
     assert(g.seen_live && g.state == COLD && !g.fire_edge);
 }
 
-static void released(void)
+static void trained(void)
 {
     active();
+    s.cold_ma = 65;
+    for (int i = 0; i < 3; ++i) {
+        s.zero = true; tick(10);
+        assert(!g.locked);
+        s.zero = false; tick(10);
+    }
+    assert(g.locked && g.state == COLD);
+}
+
+static void released(void)
+{
+    trained();
+    s.zero = true; tick(10);
     s.press = false;
     tick(1);
     assert(g.state == RELEASE);
@@ -98,7 +156,7 @@ static void released(void)
 static void completed(void)
 {
     released();
-    tick(249);
+    tick(319);
     assert(g.state == RELEASE);
     tick(1);
     assert(g.state == RUN);
@@ -137,9 +195,19 @@ static void vectors(void)
     active(); s.total_ma = -500; tick(1); rejected("aggregate reverse after boot");
     active(); s.cold_ma = 11501; tick(1); rejected("branch above secondary limit");
     active(); s.cold_ma = -101; tick(1); rejected("reverse branch after boot");
-    active(); tick(22000); rejected("button held beyond diagnostic deadline");
+    active(); tick(23000); rejected("button held beyond diagnostic deadline");
     active(); s.live = false; tick(1); rejected("power lost during hold");
-    active(); s.zero = true; tick(1); rejected("simultaneous live and zero");
+    active(); s.zero = true; tick(1); rejected("lock pulse under starter load");
+    active(); s.press = false; tick(1); rejected("early release even after live current");
+    active(); s.cold_ma = 50; s.zero = true; tick(13); rejected("static high lock");
+    active(); s.cold_ma = 50; s.zero = true; tick(7); s.zero = false; tick(1);
+    rejected("short lock high");
+    active(); s.cold_ma = 50; s.zero = true; tick(10); s.zero = false; tick(7);
+    s.zero = true; tick(1); rejected("short lock low");
+    trained(); s.press = false; tick(1); rejected("no two-report lock dwell");
+    trained(); tick(3); rejected("frozen lock after challenge");
+    trained(); s.live = false; tick(1); rejected("lost live during lock");
+    trained(); s.cold_ma = 251; tick(1); rejected("load resumes after transfer");
     active(); s.post = false; tick(1); rejected("hard trip observed");
     released(); s.hp = false; tick(1000); rejected("weld positive");
     released(); s.hn = false; tick(1000); rejected("weld negative");
@@ -147,6 +215,9 @@ static void vectors(void)
     released(); s.zero = false; tick(100); rejected("unpowered witness after release");
     released(); s.cold_ma = 5; tick(1000); rejected("positive current at release");
     released(); s.cold_ma = -5; tick(1000); rejected("negative current at release");
+    trained(); s.zero = true; tick(10); s.press = false; tick(1);
+    s.hp = s.hn = true; s.cold_ma = 0; tick(760);
+    rejected("PX live stuck high masks quiet");
     completed(); s.press = true; tick(1); rejected("repeat start after handoff");
     completed(); s.zero = false; tick(1); rejected("loss of V5 in operation");
     completed(); s.key = NO_KEY; tick(1); rejected("invalid key in operation");
@@ -154,10 +225,170 @@ static void vectors(void)
     completed(); s.arm = true; tick(1); rejected("repeat ARM");
     completed(); tick(90000); assert(g.state == RUN);
     puts("H head challenge then stable release,conditional run report");
-    armed(L_REMOTE); s.zero = true; tick(300); assert(g.state == RUN);
-    puts("L run only with zero dock,conditional run report");
-    armed(H_REMOTE); s.zero = true; tick(300); assert(g.state == RUN);
-    puts("H remote with zero dock,conditional run report");
+    armed(L_REMOTE); s.live = true; tick(300); assert(g.state == RUN);
+    puts("L run only after local V5,conditional run report");
+    s.live = false; tick(1); rejected("remote local rail lost");
+    armed(H_REMOTE); s.live = true; tick(300); assert(g.state == RUN);
+    puts("H remote after local V5,conditional run report");
+}
+
+static void pulse_train(void)
+{
+    int accepted=0, refused=0;
+    for (int high=1; high<=16; ++high) {
+        for (int low=1; low<=16; ++low) {
+            active();
+            s.cold_ma=50;
+            for (int k=0; k<6; ++k) {
+                s.zero=true; tick(high);
+                s.zero=false; tick(low);
+            }
+            if (high>=8 && high<=12 && low>=8 && low<=12) {
+                assert(g.state==COLD && g.locked && g.lock_age==18);
+                ++accepted;
+            } else {
+                assert(g.state==LOCK && !g.pilot);
+                ++refused;
+            }
+        }
+    }
+    assert(accepted==25 && refused==231);
+    puts("256 lock high and low combinations,25 bounded and 231 rejected");
+}
+
+/* The pressure pilot and the powered voltage witness cross independent
+ * barriers. Compare their *samples*. An earlier analog edge between polls
+ * cannot be distinguished from a concurrent edge. */
+static void opened(void)
+{
+    trained();
+    s.zero=true;
+    tick(8);
+    assert(g.lock_age==18 && g.locked);
+    s.press=s.live=s.zero=false;
+    s.cold_ma=0;
+}
+
+static void release_edges(void)
+{
+    active(); s.press=s.live=false; s.cold_ma=0; tick(1);
+    rejected("simultaneous loss before lock");
+    trained(); s.zero=true; tick(7); assert(g.lock_age==17);
+    s.press=false; tick(1); rejected("opening sample cannot finish lock");
+    trained(); s.zero=true; tick(7); s.press=s.live=s.zero=false;
+    tick(1); rejected("early concurrent loss at 17 ticks");
+    opened(); s.post=false; tick(1); rejected("concurrent post loss");
+    opened(); s.cold_ma=121; tick(1); rejected("concurrent high branch load");
+    opened(); s.hp=true; tick(1); rejected("positive home before first break");
+    opened(); s.hn=true; tick(1); rejected("negative home before first break");
+    opened(); tick(1); s.live=true; tick(1); rejected("live returns after concurrent loss");
+    opened(); tick(94); assert(g.state==RELEASE); tick(1);
+    rejected("concurrent unpowered witness persists");
+    opened(); tick(1); s.press=true; tick(1); rejected("pilot bounces after concurrent loss");
+    opened(); tick(1); s.hp=s.hn=s.zero=true;
+    tick(319); assert(g.state==RELEASE); s.zero=false; tick(1);
+    rejected("last quiet sample missing");
+    /* Validate the final prior sample, first released sample, persistence
+     * and fresh host state for every possible transmit-byte phase. */
+    for (int offset=0;offset<7;++offset) {
+        active();
+        monitor m={.key=H_HEAD,.state=COLD};
+        evidence e={true,true,true,false,false,false};
+        uint8_t p[7];
+        bool permit=false;
+        for (int t=0;t<515;++t) {
+            if (t>=28 && t<128) {
+                s.cold_ma=65;
+                e.held_proved=e.lock_cold=e.run_valid=true;
+                s.zero=((t-28)%20)<10;
+            } else if (t==128) {
+                s.cold_ma=0;
+                s.press=s.live=s.zero=false;
+            } else if (t==165) s.hp=s.hn=s.zero=true;
+            tick(1);
+            assert(g.state==(t<128? COLD : t<484? RELEASE : RUN));
+            if (t%7==offset) {
+                frame(p,&g,m.next);
+                monitor bad=m;
+                evidence f=e;
+                f.lock_cold=false;
+                if (g.state==RELEASE)
+                    assert(!observe(&bad,p,f) && bad.failed);
+                assert(observe(&m,p,e));
+            }
+            permit=power_allowed(&m,e,1);
+            assert(permit==(m.state==RUN && m.count==2));
+            if (t<491) assert(!permit);
+        }
+        assert(permit && !m.failed);
+    }
+    puts("all 7 report phases on concurrent loss,only fresh ordered released reports authorize");
+}
+
+static void sampling(void)
+{
+    const int periods[]={952,1000,1053};
+    const int delays[]={-1100,-500,-1,0,1,218,500,1053,1500};
+    int prior=0, same=0, later=0;
+    for (int high=8;high<=12;++high) for (int low=8;low<=12;++low) {
+        int period=high+low;
+        active();
+        s.cold_ma=65;
+        for (int n=0;n<6*period;++n) {
+            s.zero=n%period<high;
+            tick(1);
+        }
+        assert(g.lock_age==18 && g.locked);
+        for (int phase=0;phase<period;++phase) {
+            guard held=g;
+            sample last=s;
+            for (unsigned k=0;k<sizeof periods/sizeof *periods;++k) {
+                int us=periods[k];
+                /* d is the elapsed time since the pilot opened at t=0.
+                 * The prior PRESS-high sample was at t=d-us. */
+                for (int d=0;d<us;d+=100) {
+                    for (unsigned j=0;j<sizeof delays/sizeof *delays;++j) {
+                        int lag=delays[j];
+                        g=held; s=last;
+                        s.live=lag>d-us;
+                        s.zero=s.live && phase<high;
+                        tick(1);
+                        if (!s.live) {
+                            assert(g.state==LOCK && !g.pilot);
+                            s.press=false; tick(2);
+                            assert(g.state==LOCK);
+                            ++prior;
+                            continue;
+                        }
+                        s.press=false;
+                        s.cold_ma=0;
+                        s.live=lag>d;
+                        s.zero=s.live && (phase+1)%period<high;
+                        tick(1);
+                        assert(g.state==RELEASE && !g.fire_edge);
+                        if (s.live) ++later;
+                        else ++same;
+                        /* Instant voltage decay cannot imply instant home. */
+                        for (int n=1;n<=2;++n) {
+                            s.live=lag>d+n*us;
+                            s.zero=s.live && (phase+1+n)%period<high;
+                            tick(1);
+                        }
+                        assert(!s.live && !s.zero && g.lost_live);
+                        tick(30);
+                        s.hp=s.hn=s.zero=true;
+                        tick(319); assert(g.state==RELEASE);
+                        tick(1); assert(g.state==RUN);
+                    }
+                }
+            }
+            g=held; s=last;
+            s.zero=phase<high;
+            tick(1);
+        }
+    }
+    assert(prior==23000 && same==72000 && later==44500);
+    puts("139500 sampled release offsets,23000 prior losses rejected 72000 concurrent and 44500 later require fresh quiet");
 }
 
 static void stream(void)
@@ -182,10 +413,105 @@ static void stream(void)
     puts("stale or static frames,denied");
 }
 
+static void semantic_frames(void)
+{
+    uint8_t p[7];
+    guard packet = {.state=RUN,.key=H_HEAD,.seen_live=true,.locked=true};
+    for (int total=-128; total < 128; ++total) {
+        for (int branch=-128; branch<128; ++branch) {
+            packet.post_ma=total*125;
+            packet.branch_ma=branch;
+            frame(p,&packet,0);
+            bool valid = total >= -2 && total <= 120 && branch >= -4 && branch <= 4;
+            assert(receive(p,0,H_HEAD,RUN) == valid);
+            packet.state = RELEASE;
+            frame(p,&packet,0);
+            valid = total >= -2 && total <= 120 && branch >= -120 && branch <= 120;
+            assert(receive(p,0,H_HEAD,RELEASE) == valid);
+            packet.state = COLD;
+            packet.locked = false;
+            packet.branch_ma = branch*125;
+            frame(p,&packet,0);
+            valid = total >= -2 && total <= 120 && branch >= -1 &&
+                    branch <= 92 && branch <= total+7;
+            assert(receive(p,0,H_HEAD,COLD) == valid);
+            packet = (guard){.state=RUN,.key=H_HEAD,.seen_live=true,.locked=true};
+        }
+    }
+    packet.branch_ma = 2000;
+    frame(p,&packet,0);
+    assert(p[5] == 127 && !receive(p,0,H_HEAD,RUN));
+    packet = (guard){.state=RUN,.key=L_REMOTE,.post_ma=10125};
+    frame(p,&packet,0);
+    assert(!receive(p,0,L_REMOTE,RUN));
+    packet.post_ma = 9000;
+    frame(p,&packet,0);
+    assert(receive(p,0,L_REMOTE,RUN));
+    packet.state = RELEASE;
+    frame(p,&packet,0);
+    assert(!receive(p,0,L_REMOTE,RELEASE));
+    puts("196608 CRC-correct current tuples plus saturation,implausible states and current denied");
+}
+
+static void host(void)
+{
+    monitor m = {.key=H_HEAD, .state=COLD, .next=254};
+    evidence e = {true,true,true,false,false,false};
+    guard packet = {.state=COLD,.key=H_HEAD,.seen_live=true,.post_ma=3000,.branch_ma=2900};
+    uint8_t p[7];
+    for (int i=0; i<8; ++i) {
+        packet.state = i<4 ? COLD : i<6 ? RELEASE : RUN;
+        if (i==2) {
+            packet.locked = true;
+            packet.branch_ma = 0;
+        }
+        frame(p,&packet,m.next);
+        monitor fault = m;
+        if (i==2) {
+            assert(!observe(&fault,p,e) && fault.failed);
+            e.held_proved = e.lock_cold = e.run_valid = true;
+            assert(!observe(&fault,p,e));
+        }
+        if (i==3) {
+            packet.state = RELEASE;
+            uint8_t other[7];
+            frame(other,&packet,m.next);
+            assert(!observe(&fault,other,e));
+            packet.state = COLD;
+        }
+        if (i==4) {
+            packet.state = RUN;
+            uint8_t other[7];
+            frame(other,&packet,m.next);
+            assert(!observe(&fault,other,e));
+            packet.state = RELEASE;
+        }
+        assert(observe(&m,p,e));
+        assert(power_allowed(&m,e,7) == (i==7));
+    }
+    for (int i=0; i<6; ++i) {
+        monitor fault = m;
+        evidence f = e;
+        bool *signals[] = {&f.stop_a_ok,&f.stop_b_ok,&f.post_ok,&f.held_proved,&f.lock_cold,&f.run_valid};
+        *signals[i] = false;
+        assert(!power_allowed(&fault,f,0) && fault.failed);
+        assert(!power_allowed(&fault,e,0));
+    }
+    assert(power_allowed(&m,e,11));
+    assert(!power_allowed(&m,e,1) && m.failed);
+    puts("host independent LOCK and proof expiry,no conversion on frames alone");
+}
+
 int main(void)
 {
     puts("case,result");
+    registers();
     vectors();
+    pulse_train();
+    release_edges();
+    sampling();
+    semantic_frames();
+    host();
     stream();
     assert(tests >= 40);
     return 0;

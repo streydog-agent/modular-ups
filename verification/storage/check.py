@@ -85,9 +85,39 @@ def review(tab):
         if key in links:
             assert links[key]['copies']=='0'
     assert links['Power','R580']['pins'].endswith('4=CAP_P')
+    assert links['SharedStation','J9671']['pins']=='1=StartTap/TAP_OUT 2=StartTap/PRESS_N'
+    assert links['SharedHead','R9682']['pins']=='1=START_P 2=START_N'
+    assert links['SharedHead','Q91120']['pins']=='1=START_N 2=START_P 3=ColdSwitch/DEPL'
+    assert links['SharedHead','R91121']['pins']=='1=ColdSwitch/DEPL 2=START_N'
+    for ref,net,min_v in (('C91117','ColdSwitch/LINEAR_IN',31.5),
+                          ('C91201','CarrierFeed/RUN_SW',52.5),
+                          ('C91401','CarrierFeed/RP17',16.)):
+        item, = [r for r in tab['Islands'] if r['project']=='SharedHead' and ref in r['refs'].split()]
+        assert item['pin1']==net and item['trial_V'] >= min_v
+    assert ('SharedStation','K9671') not in links
+    for ref in ('R97700','R97701'):
+        assert links['SharedStation',ref]['copies']=='0'
+    for project,ref,pair,count in (
+            ('SharedStation','C9678','PORT_P','3'),('SharedStation','C9679','POST_P','3'),
+            ('SharedStation','C9686','StartTap/TAP_F','3'),
+            ('SharedStation','C9687','StartTap/TAP_OUT','3'),
+            ('SharedHead','C97307','TapWitness/VS_IN','1')):
+        part, = [r for r in tab['Pins'] if r['project']==project and r['ref']==ref]
+        assert part['pin1']==pair and part['copies']==count
+        assert part['pin2']==('PORT_N' if count=='3' else 'START_N')
     assert links['SharedHead','R91002']['pins']=='1=VIN_PRI 2=PRI_RET'
     for k in ('R5010','R5011','R5012','U5011','U5012'):
         assert links['Brake',k]['copies']=='1'
+    for ref in ('R2504','R91199','R91299'):
+        assert links['SharedHead',ref]['copies']=='0'
+    for ref in ('R2501','Q91109','Q91209','Q91120','T91390','T91391','U91011',
+                'U91370','U91480','R91206','R91106','R91121','R91254'):
+        assert links['SharedHead',ref]['copies']=='1'
+    assert links['SharedHead','R91002']['value']=='7k5'
+    hand = {r['case']:r['result'] for r in tab['T4']}
+    assert hand['slow_H']==hand['nominal']==hand['low_C']=='inside_trial'
+    assert hand['legacy_L']=='input window' and hand['cold_support']=='recovery reserve'
+    assert any(r['result']=='refuse' and r['variant']=='UWE' for r in tab['T4Dark'])
     assert any(r['project']=='Raw' and r['result']=='unknown' for r in tab['Islands'])
 
 

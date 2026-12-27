@@ -1,0 +1,16 @@
+phase,a,b,combinations,accepted,criterion,authorized_J,status
+live cold proof,0,0,8185,0,P and N required,0,HOLD
+live cold proof,0,1,3,0,P and N required,0,HOLD
+live cold proof,1,0,3,0,P and N required,0,HOLD
+live cold proof,1,1,1,1,P and N required,0,HOLD
+before valid,0,0,128,0,LOCK_COLD and run drive,0,HOLD
+before valid,1,0,123,0,LOCK_COLD and run drive,0,HOLD
+before valid,1,1,5,5,LOCK_COLD and run drive,0,HOLD
+post valid,0,0,128,0,LOCK_COLD and run drive,0,HOLD
+post valid,1,0,88,0,LOCK_COLD and run drive,0,HOLD
+post valid,1,1,40,40,LOCK_COLD and run drive,0,HOLD
+PRE_OK,-,-,1024,1,RPA- RPB- RNA- RNB- RBA RBB COLD_READY COLD_OPEN- N_PROOF- FEED_N-,0,HOLD
+PATH_OK,-,-,256,1,RPA RPB RNA RNB RBA RBB- FINE R_PAIR,0,HOLD
+R_SAFE,-,-,128,1,R_POR CLK_OK REQ_OK R_KEEP RPG SW_SAFE DIAG_OK,0,HOLD
+C_LIVE,-,-,8192,1,CPA CPB CNA CNB CBB- CBA C_POR HOT_PG CPG C_KEEP C_Q C_SHUNT CNV_REQ,0,HOLD
+R_SHUNT,-,-,16,1,R_PAIR COARSE BY_CMD PROVEN,0,HOLD

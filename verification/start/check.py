@@ -189,13 +189,13 @@ def schematic():
         'C91001': ('/VIN_PRI', '/PRI_RET'),
         'C91003': ('/RUN12', '/HEAD_RET_SHARED'),
         'R91106': ('/ColdSwitch/C_PRE', '/VIN_PRI'),
-        'R91206': ('/CarrierFeed/R_PRE', '/VIN_PRI'),
+        'R91206': ('R_PRE', '/VIN_PRI'),
         'R414': ('/PRE_R', '/LV_IN'),
     }.items():
         assert all(pins[ref, n]['net'] == net for n, net in enumerate(nets, 1))
     for ref, prefix in [('C91001', '4 × 180u'), ('C91003', '2 × 1200u'),
                         ('R91101', '5m6'), ('R91106', '12 Ω'), ('R91206', '3.3 Ω'),
-                        ('R414', '22 Ω'), ('R91002', '33k'), ('R91003', '3k3'),
+                        ('R414', '22 Ω'), ('R91002', '7k5'), ('R91003', '3k3'),
                         ('U91001', 'CQB100W8-36S12N')]:
         assert pins[ref, 1]['value'].startswith(prefix), ref
     assert pins['R2504', 1]['dnp'] == '1'

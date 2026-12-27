@@ -80,7 +80,7 @@ def inputs():
     # Link quick-mode data to the exact CAD inputs last exported with KiCad.
     for project in PROJECTS:
         for path in sorted((HERE / project).iterdir()):
-            if path.suffix in ('.kicad_sch', '.kicad_sym', '.kicad_pro') or path.name in ('sym-lib-table', 'fp-lib-table', 'Parts.csv', 'TapPins.csv', 'Hardware.csv', 'Key.csv'):
+            if path.suffix in ('.kicad_sch', '.kicad_sym', '.kicad_pro') or path.name in ('sym-lib-table', 'fp-lib-table', 'Parts.csv', 'TapPins.csv', 'TransferPins.csv', 'Hardware.csv', 'Key.csv', 'WitnessPins.csv'):
                 yield path
 
 
@@ -104,7 +104,7 @@ def main():
     with (HERE / 'SharedHead/Parts.csv').open(encoding='utf8', newline='') as f:
         parts = list(csv.DictReader(f))
     for row in parts:
-        qty = 0 if row['Status'] == 'DNP' else {'C91001': 4, 'C91003': 2}.get(row['Ref'], 1)
+        qty = 0 if row['Status'] == 'DNP' else {'C91001': 4, 'C91003': 2, 'J97350': 4}.get(row['Ref'], 1)
         assert int(row['Units_per_head']) == qty, row['Ref']
     expected = {(r['Ref'], r['Sheet'], r['Value'], r['Status']) for r in parts}
     actual = {(pin.ref, Path(pin.sheet).stem, pin.value, 'DNP' if pin.dnp == '1' else 'HOLD')
@@ -117,7 +117,7 @@ def main():
               for p in pins if p.project == 'SharedStation' and p.sheet != 'SharedStation.kicad_sch'}
     assert actual == expected and len(expected) == len(taps), sorted(actual ^ expected)[:6]
     for row in taps:
-        qty = 0 if row['Status'] == 'DNP' else {'K9671': 4, 'J9671': 2}.get(row['Ref'], 1)
+        qty = 0 if row['Status'] == 'DNP' else {'J9671': 2}.get(row['Ref'], 1)
         assert int(row['Units_per_station']) == qty and row['Candidate_MPN'] not in ('', 'OPEN'), row
     # Tie the selected voltage screen back to the actual paired feedback arms.
     with (HERE / 'SharedHead/Windows.csv').open(encoding='utf8', newline='') as f:

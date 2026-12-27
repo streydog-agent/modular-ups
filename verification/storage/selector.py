@@ -11,6 +11,12 @@ sys.path.insert(0,str(Path(__file__).resolve().parent.parent/'start'))
 import model as m
 sys.path.pop(0)
 
+sys.path.insert(0,str(Path(__file__).resolve().parent.parent/'transfer'))
+try:
+    import dynamics as d
+finally:
+    sys.path.pop(0)
+
 COMMON = .035
 COLD = .120
 MAIN = .030
@@ -146,6 +152,46 @@ def convergence():
                            difference=change, screen=limit, result='integration_only')
 
 
+def t4():
+    # Direct integrations of the actual staged drive. Preserve the
+    # earlier 60 mOhm, constant-limit comparisons independently above.
+    for q in d.stories():
+        if q.label in ('nominal','low_C','slow_H','legacy_L','cold_support',
+                        'support_revision','aged_contacts','unretired_primary'):
+            yield d.simulate(q)
+
+
+def updated_cold():
+    # The additional cold electronics are upstream of VIN_PRI and consume
+    # station budget for the entire held interval. The 120 mOhm drop charged
+    # to them is conservative. R91106 is already bypassed here.
+    for v,p,eta,parallel in product((11.,24.,29.2,31.5),(STRESS,d.TRANSFER_W),
+                                     (.75,.80),(False,True)):
+        pilot = RAMP_A if parallel else 0.
+        pin=m.cpl(v-COMMON*(m.AUX_BAT+pilot)-COLD*d.AUX_COLD,COLD,p/eta)
+        bias=p/(eta*pin)+d.AUX_COLD
+        post=bias+m.AUX_BAT+pilot
+        volts=v-COMMON*post-MAIN*pilot
+        yield dict(post_V=v,pilot_A=pilot,eta=eta,SYS12_W=p,cold_A=bias,post_A=post,
+                   VIN_PRI_V=pin,LV_V=volts,hot_margin_A=m.COLD_MIN_A-bias-.60,
+                   key_margin_A=12.6-post-.60-.1*parallel,
+                   result='H_trial' if 24<=v<=29.2 else 'sensitivity')
+
+
+def converter_hold():
+    # Deliberately remove all primary conversion. Normal T4 never commands
+    # this condition. Keep rail and battery inhibits independent of arithmetic.
+    for label,source in [('Cincon',m.SOURCE_LO),('UWE',11.399)]:
+        for cap,r,us in product((.00144,.0036),(.020,.035),(0,50,55)):
+            floor=m.TRUNK_LO+.2
+            i=d.TRANSFER_W/floor
+            end=sqrt(max(0,source**2-2*(d.TRANSFER_W+r*i*i)*us*1e-6/cap))-r*i-.20
+            yield dict(variant=label,output_uF=cap*1e6,ESR_mohm=r*1000,off_us=us,
+                       load_W=d.TRANSFER_W,worst_V=end,spare_mV=(end-m.TRUNK_LO)*1e3,
+                       result='arithmetic_only' if end>=m.TRUNK_LO else 'refuse')
+
+
 def tables():
     return {'Cold':source(), 'Primary':precharge(), 'Hold':hold(),
-            'Transfer':transfer(), 'Convergence':convergence()}
+            'Transfer':transfer(), 'Convergence':convergence(),
+            'T4':t4(),'T4Cold':updated_cold(),'T4Dark':converter_hold()}

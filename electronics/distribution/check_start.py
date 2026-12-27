@@ -31,16 +31,17 @@ def map_paths(pins):
             if reverse:
                 arcs[nets[b]].add(nets[a])
 
-        # K9671 pressed, both tap enables admitted, Q91109 on. All raw connections
+        # J91005 seated on J9671, both tap enables admitted and both limit FETs on. All raw connections
         # remain within one station and its own two isolated head leads.
-        for ref, a, b in [('R9670', 1, 3), ('R9672', 1, 3), ('F9671', 1, 2), ('K9671', 1, 2),
-                          ('K9671', 3, 4), ('R91101', 1, 2), ('R91106', 1, 2),
+        for ref, a, b in [('R9670', 1, 3), ('R9672', 1, 3), ('F9671', 1, 2),
+                          ('R91101', 1, 2), ('R91106', 1, 2),
                           ('F2101', 1, 2), ('R2101', 1, 3), ('F2501', 1, 2),
-                          ('K2501', 1, 2), ('R2501', 1, 3), ('R91206', 1, 2)]:
+                          ('K2501', 11, 14), ('R2501', 1, 3), ('R91206', 1, 2),
+                          ('Q91109', 2, 3), ('Q91209', 2, 3)]:
             add(f'{ref}.{a}', f'{ref}.{b}')
         for n in '12':
             add('J9671.' + n, 'J91005.' + n)
-        for n in (9671, 9672, 9673, 9674, 91109):
+        for n in (9671, 9672, 9673, 9674):
             add(f'Q{n}.1', f'Q{n}.5')
         for closed, pair in zip(enabled, [91101, 91103, 91201, 91203]):
             for n in (pair, pair + 1):
@@ -92,7 +93,7 @@ def cold_limits(pins):
     def component(ref):
         return pins[ref + '.1'].value
     for ref, value in [('R91103', '27k4'), ('R91104', '10k0'), ('R91107', '124k'),
-                       ('R91108', '10k0'), ('R91002', '33k'), ('R91003', '3k3')]:
+                       ('R91108', '10k0'), ('R91002', '7k5'), ('R91003', '3k3')]:
         assert component(ref) == value
 
     def report(name, values, unit, note):
@@ -104,17 +105,18 @@ def cold_limits(pins):
                             ('OV rising', 124000, (0,)), ('OV falling', 124000, (-30, -12))]:
         threshold = (2.45, 2.55) if label.startswith('UV') else (2.4, 2.6)
         corners = [v * (1 + top * rt / (10000 * rb)) + top * rt * (i + bias) * 1e-6
-                   for v, rt, rb, i, bias in product(threshold, (.999, 1.001),
-                                                     (.999, 1.001), hys, (-1, 1))]
+                   for v, rt, rb, i, bias in product(threshold, (.997, 1.003),
+                                                     (.997, 1.003), hys, (-1, 1))]
         if label == 'UV rising':
             assert max(corners) < 11
         if label == 'OV rising':
             assert min(corners) > 31.5
-        yield report(label, corners, 'V', 'LM5069 at J91005 only. X9671 imposes the battery profile.')
-    t = [10e-9 * m * v / (i * 1e-6) * 1e3
+        yield report(label, corners, 'V', 'LM5069 at J91005 only. S4 key and independent guard impose the battery profile.')
+    assert component('C91101') == '22n / C0G 50V'
+    t = [22e-9 * m * v / (i * 1e-6) * 1e3
          for m, v, i in product((.9, 1.1), (3.76, 4.16), (3, 8))]
     yield report('Insertion', t, 'ms', 'Add gate ramp before the separate precharge dwell.')
-    f = [10e-9 * m * v / (i * 1e-6) * 1e3
+    f = [22e-9 * m * v / (i * 1e-6) * 1e3
          for m, v, i in product((.9, 1.1), (3.76, 4.16), (51, 120))]
     yield report('Fault timer', f, 'ms', 'Time to comparator only. Add gate removal and current decay.')
     limits = [v / (5.6 * m) for v, m in product((48.5, 61.5), (.99, 1.01))]

@@ -21,6 +21,9 @@ def leak(v):
     # divider load, including three BUS_TAPs. No leakage credit against other draw.
     rz = 499e3*.999 + 1/(1/(567.1e3*.999) + 1/(3.90e6*.99))
     head = 16/rz + 1/970e3 + 6/9.7e6 + 1/(195.6e3*.999) + 2/(200.6e3*.999) + 3/1.94e6
+    # U91241 bus tap across the reachable head, 0.1% installed trial.
+    # K2501 opens all other U91011 draws during passive head precharge.
+    head += 1/(201e3*.999)
     local = 8/rz + 2/1.94e6 + 2/8e6 + 1/320.1e3
     # Optional PhotoMOS. 10 uA per can switch, including one on CAP_P.
     return v*head+6*10e-6, v*local+10e-6+10e-6
@@ -29,7 +32,7 @@ def leak(v):
 def leakage():
     for v in (11.,24.,29.2,31.5):
         head, local = leak(v)
-        for case, per, other in (('budget',.00010,0.), ('aged_example',.00025,0.),
+        for case, per, other in (('budget',.00010,0.),('T4_sensor_omitted',.00010,-v/(201e3*.999)), ('aged_example',.00025,0.),
                 ('five_min_rated',b.LEAK,0.),('active_LM5170',.00010,.001),
                 ('one_dump_closed',.0001,v/970), ('main_dump_closed',.0001,v/213.4)):
             c502 = .01*820*80*1e-6
@@ -42,8 +45,10 @@ def leakage():
 
 
 def ramp():
-    timer, = [r for r in rows(ROOT/'verification/tap/Times.csv') if r['timer']=='U97201']
-    maximum = float(timer['max_s'])
+    # Include failure of either SET or DIV network, counting only the
+    # remaining physically independent monostable in that case.
+    times = {r['timer']: float(r['max_s']) for r in rows(ROOT/'verification/tap/Times.csv')}
+    maximum = max(times['U97201'],times['U97203'])
     for v, (label,c), tol, ma in product((11.,24.,29.2,31.5),
             (('legacy',.055), ('one_pilot',PILOT), ('three_fault',ALL_LOCAL),
              ('local_only',b.LOCAL+C551)),(.01,.05),(1,2.5,3,3.2,3.5,4,16)):

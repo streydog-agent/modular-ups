@@ -1,4 +1,6 @@
 case,result
+positive-only VIA then direct negative write,old path loses PGA gain
+shared VIA register and 256 previous states,gain restored and readback fault denied
 unrecognized key,latched refusal
 held at application,latched refusal
 ARM already pressed,latched refusal
@@ -30,7 +32,15 @@ branch above secondary limit,latched refusal
 reverse branch after boot,latched refusal
 button held beyond diagnostic deadline,latched refusal
 power lost during hold,latched refusal
-simultaneous live and zero,latched refusal
+lock pulse under starter load,latched refusal
+early release even after live current,latched refusal
+static high lock,latched refusal
+short lock high,latched refusal
+short lock low,latched refusal
+no two-report lock dwell,latched refusal
+frozen lock after challenge,latched refusal
+lost live during lock,latched refusal
+load resumes after transfer,latched refusal
 hard trip observed,latched refusal
 weld positive,latched refusal
 weld negative,latched refusal
@@ -38,13 +48,31 @@ backfed dock,latched refusal
 unpowered witness after release,latched refusal
 positive current at release,latched refusal
 negative current at release,latched refusal
+PX live stuck high masks quiet,latched refusal
 repeat start after handoff,latched refusal
 loss of V5 in operation,latched refusal
 invalid key in operation,latched refusal
 post loss with latch high,latched refusal
 repeat ARM,latched refusal
 H head challenge then stable release,conditional run report
-L run only with zero dock,conditional run report
-H remote with zero dock,conditional run report
+L run only after local V5,conditional run report
+remote local rail lost,latched refusal
+H remote after local V5,conditional run report
+256 lock high and low combinations,25 bounded and 231 rejected
+simultaneous loss before lock,latched refusal
+opening sample cannot finish lock,latched refusal
+early concurrent loss at 17 ticks,latched refusal
+concurrent post loss,latched refusal
+concurrent high branch load,latched refusal
+positive home before first break,latched refusal
+negative home before first break,latched refusal
+live returns after concurrent loss,latched refusal
+concurrent unpowered witness persists,latched refusal
+pilot bounces after concurrent loss,latched refusal
+last quiet sample missing,latched refusal
+all 7 report phases on concurrent loss,only fresh ordered released reports authorize
+139500 sampled release offsets,23000 prior losses rejected 72000 concurrent and 44500 later require fresh quiet
+196608 CRC-correct current tuples plus saturation,implausible states and current denied
+host independent LOCK and proof expiry,no conversion on frames alone
 256 sequence numbers and 14336 bit flips,bad frames denied
 stale or static frames,denied

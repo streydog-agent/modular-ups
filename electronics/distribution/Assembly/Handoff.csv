@@ -14,9 +14,9 @@ S,J101,PRE_P,R9670.3,Q9674.5,Autonomous load interruption upstream of both takeo
 S,J101,POST_P,Q9674.1,F9671.1,Starter split before both main battery disconnects
 S,J101,TAP_F,F9671.2,Q9671.1,Supplementary starter link
 S,J101,CATH,Q9671.5,Q9672.5,Cold switch common drain
-S,J101,COLD_P,Q9672.1,K9671.1,Head key and full stroke required
+S,J101,TAP_OUT,Q9672.1,J9671.1,The physical gap is J9671 to J91005. Full stroke before electrical start
 S,J101,PORT_N,J101.2,R9672.3,Same raw pack only. Keep main return on J101 side
-S,J101,COLD_N,R9672.1,K9671.3,Measure starter return without sharing P2
+S,J101,PRESS_N,R9672.1,J9671.2,No P2 bond. Meter the separate starter return through R9672
 H,J2204,CTRL_3V3,U93001.3,Supervisor.J2204.1,HEAD_3V3 including panel U90028.2. No 5 V
 H,J2204,HEAD_RET_SHARED,NT91001.1,Supervisor.J2204.2,HEAD_RET
 H,J2101,METER_3V3,U92009.3,Supervisor.J2101.1,BUS_3V3. No 5 V
@@ -69,3 +69,7 @@ S,RETURN_DRV,NC,Disconnect.U90139.12,NC,Remove command
 S,RETURN_FB,NC,Disconnect.U90139.13,NC,Require independent X9661.5 P2_OK at X9620.11
 S,RETURN_FB,NC,Disconnect.U90140.24,NC,Rework ZERO_A independently
 S,RETURN_FB,NC,Disconnect.U90141.24,NC,Rework ZERO_B independently
+H,X9672,PX_POST,J97350.1,S01.J9672.1,Station to head POST_OK. Buffered P2 reference
+H,X9672,PX_DATA,J97350.2,S01.J9672.2,Station to head framed COLD_CLEAR. Verify age and identity
+H,X9672,PX_LIVE,J97350.3,S01.J9672.3,Head to station live challenge. No tail route
+H,X9672,PX_ZERO,J97350.4,S01.J9672.4,Head to station lock train while live then active quiet

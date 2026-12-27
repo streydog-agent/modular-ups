@@ -1,0 +1,61 @@
+ref,event,duration_us,volts,amps,peak_W,rectangular_J,case_C,read_down_curve,units,read_down_at_25,linear_trial,demand,screen,authorized_J,status
+Q91109,LM5069 acquired limit,2100,31.5,2,63,0.1323,25,inf6 10 ms at 60 V,A,9,9,2,below_trial,0,HOLD
+Q91109,LM5069 acquired limit,2100,31.5,2,63,0.1323,80,inf6 10 ms at 60 V,A,9,5.04,2,below_trial,0,HOLD
+Q91109,LM5069 acquired limit,2100,31.5,2,63,0.1323,105,inf6 10 ms at 60 V,A,9,3.24,2,below_trial,0,HOLD
+Q91109,LM5069 acquired limit,2100,31.5,2,63,0.1323,125,inf6 10 ms at 60 V,A,9,1.8,2,above_trial,0,HOLD
+Q91109,LM5069 short if power foldback late,2100,31.5,11.1,349.65,0.734265,25,inf6 10 ms at 60 V,A,9,9,11.1,above_trial,0,HOLD
+Q91109,LM5069 short if power foldback late,2100,31.5,11.1,349.65,0.734265,80,inf6 10 ms at 60 V,A,9,5.04,11.1,above_trial,0,HOLD
+Q91109,LM5069 short if power foldback late,2100,31.5,11.1,349.65,0.734265,105,inf6 10 ms at 60 V,A,9,3.24,11.1,above_trial,0,HOLD
+Q91109,LM5069 short if power foldback late,2100,31.5,11.1,349.65,0.734265,125,inf6 10 ms at 60 V,A,9,1.8,11.1,above_trial,0,HOLD
+Q91109,Breaker step before decay,10,53.3,23.45,1249.885,0.01249885,25,inf6 100 µs at 100 V,A,35,35,23.45,below_trial,0,HOLD
+Q91109,Breaker step before decay,10,53.3,23.45,1249.885,0.01249885,80,inf6 100 µs at 100 V,A,35,19.6,23.45,above_trial,0,HOLD
+Q91109,Breaker step before decay,10,53.3,23.45,1249.885,0.01249885,105,inf6 100 µs at 100 V,A,35,12.6,23.45,above_trial,0,HOLD
+Q91109,Breaker step before decay,10,53.3,23.45,1249.885,0.01249885,125,inf6 100 µs at 100 V,A,35,7,23.45,above_trial,0,HOLD
+Q91209,"Installed bypass, 12V restricted VDS",1371,12,11,132,0.180972,25,inf6 10 ms at 15 V,A,36,36,11,below_trial,0,HOLD
+Q91209,"Installed bypass, 12V restricted VDS",1371,12,11,132,0.180972,80,inf6 10 ms at 15 V,A,36,20.16,11,below_trial,0,HOLD
+Q91209,"Installed bypass, 12V restricted VDS",1371,12,11,132,0.180972,105,inf6 10 ms at 15 V,A,36,12.96,11,below_trial,0,HOLD
+Q91209,"Installed bypass, 12V restricted VDS",1371,12,11,132,0.180972,125,inf6 10 ms at 15 V,A,36,7.2,11,above_trial,0,HOLD
+Q91209,High-drop foldback fault including gate decay,4400,52.5,4.92,258.3,1.13652,25,inf6 10 ms at 60 V,A,9,9,4.92,below_trial,0,HOLD
+Q91209,High-drop foldback fault including gate decay,4400,52.5,4.92,258.3,1.13652,80,inf6 10 ms at 60 V,A,9,5.04,4.92,below_trial,0,HOLD
+Q91209,High-drop foldback fault including gate decay,4400,52.5,4.92,258.3,1.13652,105,inf6 10 ms at 60 V,A,9,3.24,4.92,above_trial,0,HOLD
+Q91209,High-drop foldback fault including gate decay,4400,52.5,4.92,258.3,1.13652,125,inf6 10 ms at 60 V,A,9,1.8,4.92,above_trial,0,HOLD
+Q91209,Full limit if foldback absent,4400,52.5,11,577.5,2.541,25,inf6 10 ms at 60 V,A,9,9,11,above_trial,0,HOLD
+Q91209,Full limit if foldback absent,4400,52.5,11,577.5,2.541,80,inf6 10 ms at 60 V,A,9,5.04,11,above_trial,0,HOLD
+Q91209,Full limit if foldback absent,4400,52.5,11,577.5,2.541,105,inf6 10 ms at 60 V,A,9,3.24,11,above_trial,0,HOLD
+Q91209,Full limit if foldback absent,4400,52.5,11,577.5,2.541,125,inf6 10 ms at 60 V,A,9,1.8,11,above_trial,0,HOLD
+Q91206,Recharge bypass shunt,45,12,11,132,0.00594,25,BSC 100 µs at 12 V,A,70,70,11,below_trial,0,HOLD
+Q91206,Recharge bypass shunt,45,12,11,132,0.00594,80,BSC 100 µs at 12 V,A,70,39.2,11,below_trial,0,HOLD
+Q91206,Recharge bypass shunt,45,12,11,132,0.00594,105,BSC 100 µs at 12 V,A,70,25.2,11,below_trial,0,HOLD
+Q91206,Recharge bypass shunt,45,12,11,132,0.00594,125,BSC 100 µs at 12 V,A,70,14,11,below_trial,0,HOLD
+Q91101…4 or Q91201…4,Fast opening with limited kick,10,60,11,660,0.0066,25,BSC 10 µs at 60 V,A,55,55,11,below_trial,0,HOLD
+Q91101…4 or Q91201…4,Fast opening with limited kick,10,60,11,660,0.0066,80,BSC 10 µs at 60 V,A,55,30.8,11,below_trial,0,HOLD
+Q91101…4 or Q91201…4,Fast opening with limited kick,10,60,11,660,0.0066,105,BSC 10 µs at 60 V,A,55,19.8,11,below_trial,0,HOLD
+Q91101…4 or Q91201…4,Fast opening with limited kick,10,60,11,660,0.0066,125,BSC 10 µs at 60 V,A,55,11,11,below_trial,0,HOLD
+Q91101…4 or Q91201…4,Slow isolation failure,100,60,11,660,0.066,25,BSC 100 µs at 60 V,A,3.5,3.5,11,above_trial,0,HOLD
+Q91101…4 or Q91201…4,Slow isolation failure,100,60,11,660,0.066,80,BSC 100 µs at 60 V,A,3.5,1.96,11,above_trial,0,HOLD
+Q91101…4 or Q91201…4,Slow isolation failure,100,60,11,660,0.066,105,BSC 100 µs at 60 V,A,3.5,1.26,11,above_trial,0,HOLD
+Q91101…4 or Q91201…4,Slow isolation failure,100,60,11,660,0.066,125,BSC 100 µs at 60 V,A,3.5,0.7,11,above_trial,0,HOLD
+Q91106,Cold shunt after residual,100,0.3,3,0.9,0.00009,25,BSC 100 µs at 12 V,A,70,70,3,below_trial,0,HOLD
+Q91106,Cold shunt after residual,100,0.3,3,0.9,0.00009,80,BSC 100 µs at 12 V,A,70,39.2,3,below_trial,0,HOLD
+Q91106,Cold shunt after residual,100,0.3,3,0.9,0.00009,105,BSC 100 µs at 12 V,A,70,25.2,3,below_trial,0,HOLD
+Q91106,Cold shunt after residual,100,0.3,3,0.9,0.00009,125,BSC 100 µs at 12 V,A,70,14,3,below_trial,0,HOLD
+R91106,Normal cold peak held for 1 ms,1000,31.5,2.782157895,87.637973684,0.087637974,25,LTO 1 ms,J,2.5,2.5,0.087637974,below_trial,0,HOLD
+R91106,Normal cold peak held for 1 ms,1000,31.5,2.782157895,87.637973684,0.087637974,80,LTO 1 ms,J,2.5,1.583333333,0.087637974,below_trial,0,HOLD
+R91106,Normal cold peak held for 1 ms,1000,31.5,2.782157895,87.637973684,0.087637974,105,LTO 1 ms,J,2.5,1.166666667,0.087637974,below_trial,0,HOLD
+R91106,Normal cold peak held for 1 ms,1000,31.5,2.782157895,87.637973684,0.087637974,125,LTO 1 ms,J,2.5,0.833333333,0.087637974,below_trial,0,HOLD
+R91106,Cold stalled through longest healthy one-shot,68813,31.5,2.763157895,87.039473684,5.989447303,25,LTO 50 ms,J,20,20,5.989447303,below_trial,0,HOLD
+R91106,Cold stalled through longest healthy one-shot,68813,31.5,2.763157895,87.039473684,5.989447303,80,LTO 50 ms,J,20,12.666666667,5.989447303,below_trial,0,HOLD
+R91106,Cold stalled through longest healthy one-shot,68813,31.5,2.763157895,87.039473684,5.989447303,105,LTO 50 ms,J,20,9.333333333,5.989447303,below_trial,0,HOLD
+R91106,Cold stalled through longest healthy one-shot,68813,31.5,2.763157895,87.039473684,5.989447303,125,LTO 50 ms,J,20,6.666666667,5.989447303,below_trial,0,HOLD
+R91206,Predecessor peak and energy,3172.749391727,37.363636364,11,411,1.304,25,LTO 1 ms,J,2.5,2.5,1.304,below_trial,0,HOLD
+R91206,Predecessor peak and energy,3172.749391727,37.363636364,11,411,1.304,80,LTO 1 ms,J,2.5,1.583333333,1.304,below_trial,0,HOLD
+R91206,Predecessor peak and energy,3172.749391727,37.363636364,11,411,1.304,105,LTO 1 ms,J,2.5,1.166666667,1.304,above_trial,0,HOLD
+R91206,Predecessor peak and energy,3172.749391727,37.363636364,11,411,1.304,125,LTO 1 ms,J,2.5,0.833333333,1.304,above_trial,0,HOLD
+R91206,Unbypassed 11 A including switch delay,10680,38.115,11,419.265,4.4777502,25,LTO 10 ms,J,8.5,8.5,4.4777502,below_trial,0,HOLD
+R91206,Unbypassed 11 A including switch delay,10680,38.115,11,419.265,4.4777502,80,LTO 10 ms,J,8.5,5.383333333,4.4777502,below_trial,0,HOLD
+R91206,Unbypassed 11 A including switch delay,10680,38.115,11,419.265,4.4777502,105,LTO 10 ms,J,8.5,3.966666667,4.4777502,above_trial,0,HOLD
+R91206,Unbypassed 11 A including switch delay,10680,38.115,11,419.265,4.4777502,125,LTO 10 ms,J,8.5,2.833333333,4.4777502,above_trial,0,HOLD
+R91206,Dynamic peak held for 1 ms,1000,17.33109931,11,190.642092411,0.190642092,25,LTO 1 ms,J,2.5,2.5,0.190642092,below_trial,0,HOLD
+R91206,Dynamic peak held for 1 ms,1000,17.33109931,11,190.642092411,0.190642092,80,LTO 1 ms,J,2.5,1.583333333,0.190642092,below_trial,0,HOLD
+R91206,Dynamic peak held for 1 ms,1000,17.33109931,11,190.642092411,0.190642092,105,LTO 1 ms,J,2.5,1.166666667,0.190642092,below_trial,0,HOLD
+R91206,Dynamic peak held for 1 ms,1000,17.33109931,11,190.642092411,0.190642092,125,LTO 1 ms,J,2.5,0.833333333,0.190642092,below_trial,0,HOLD

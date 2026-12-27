@@ -6,6 +6,9 @@
 #include <avr/cpufunc.h>
 #include <avr/wdt.h>
 #include "sequence.h"
+#include "mux.h"
+
+static void stop(void);
 
 #define TICK PIN3_bm
 #define ARM PIN4_bm
@@ -14,8 +17,7 @@
 /* Waits cannot refresh the hardware timer. A conversion stall drops permission. */
 static int16_t adc(uint8_t mux, bool diff)
 {
-    ADC0.MUXPOS = mux | (diff ? ADC_VIA_PGA_gc : ADC_VIA_ADC_gc);
-    ADC0.MUXNEG = ADC_MUXNEG_AIN3_gc;
+    if (!select_path(mux,diff)) stop();
     ADC0.CTRLE = (mux >= 4 && mux <= 9) ? 128 : 32;
     ADC0.INTFLAGS = ADC_RESRDY_bm;
     ADC0.COMMAND = ADC_MODE_SINGLE_12BIT_gc | ADC_START_IMMEDIATE_gc |
@@ -48,9 +50,12 @@ static sample acquire(mode state)
     s.zero = pc & PIN2_bm;
     uint16_t ref = adc(6,false);
     if (!window(ref,2458,105)) return s;
-    uint16_t cell = adc(4,false), post = adc(5,false);
-    s.cell_mv = cell * 33000UL / ref;
-    s.post_dead = post < 30;
+    /* Two independent 137.2:1 dividers. Compare with internal ground via
+     * PGA x16. 137.2 * (4096/2048) * 3000 / 16 = 51450. */
+    int16_t cell = adc(4,true), post = adc(5,true);
+    if (cell <= 0 || cell >= 2047 || post < -5 || post >= 2047) return s;
+    s.cell_mv = cell * 51450UL / ref;
+    s.post_dead = post < 16;
     s.post_live = window(post,cell,cell/16);
     int16_t id = adc(10,false);
     bool high = window(id,2731,145) || window(id,1365,130);

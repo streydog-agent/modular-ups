@@ -1,0 +1,57 @@
+item,minimum,maximum,unit,basis,authorized_J,status
+COARSE,11.213293695,11.884246585,V,Raw installed analog error ≤160 mV. Hardware gross veto only.,0,HOLD
+FINE,0.236233023,0.609699234,V,Raw installed analog error ≤160 mV. Hardware gross veto only.,0,HOLD
+FINE no calibration,-0.393766977,1.239699234,V,Untrimmed adverse physical veto range. No normal permit when the trim table is absent.,0,HOLD
+Calibrated physical proof,-0.175,0.29,V,Five fresh consecutive samples. Residual budget must include count conversion and dynamic error.,0,HOLD
+R91246 step,0.060375,0.060375,V,"100 Ω nominal increments. Target nearest R91246 at 48.3 V common input, remeasure static error.",0,HOLD
+Q91120 sorted worst,119.648773,119.648773,°C,Screen 17 mA installed at every hot input. Keep 180 Ω fast tail. Verify ≤140 K/W including neighboring Q91109 heat.,0,HOLD
+Q91120 preselection,16.959064327,16.959064327,mA,"2.45 V at 10 µA, published drift applied at 100 K. A trial prescreen only. Measure the actual assembled I–V curve.",0,HOLD
+SW_SAFE minus,-0.694444794,-0.294929133,A,"U91261. Include ±9 mV front end and ±2 mV comparator. Asynchronous veto, not the limiter.",0,HOLD
+SW_SAFE plus,11.332305884,12.379746122,A,"U91261. Include ±9 mV front end and ±2 mV comparator. Asynchronous veto, not the limiter.",0,HOLD
+C_ZERO,0.13548163,0.243623548,A,"Both signs. R91101 5.6 mΩ ±1%, INA241A3 50× ±0.1%, comparator and full-chain error ±11 mV",0,HOLD
+Kelvin pickup bias,-0.00474935,0.00474935,V,"4.7 Ω pickup pair. Only given zero-differential bias range, qualify dynamic mismatch.",0,HOLD
+Precharge to C_ZERO,0.00004838,0.12730345,A,"After 57 ms. Includes 19 mA primary off + bleeder, ≤65 mA bias and ≤15 mA pilot. Before 65.536 ms hardware limit.",0,HOLD
+Cold 100 ms resistor drop,0.00000018,0.250659755,V,Voltage across R91106. Include remaining resistance separately in the differential and hot-charge check.,0,HOLD
+First two ON samples,1.249307259,2.297213844,A,2.2 ms latest. Both resistor drop and current must be high before admitting the bypass.,0,HOLD
+BYP drop,0.263393794,0.282016498,V,TPSI3120 pin 12. Four-diode stack dynamic leakage at the trip point requires its own error margin.,0,HOLD
+BYP high gate,10.348059221,10.840700475,V,TPSI3120 pin 11. Require ≥10 V on proof.,0,HOLD
+Q91206 gate after shaping,13.270547019,15.016235182,V,"Resistive division after R91443, excluding leakage during switching.",0,HOLD
+Q91206 control RC only,511.786909358,936.606053217,µs,"C91443 plus bleeds. Also add FET and Miller charge, signal propagation and actual switched load.",0,HOLD
+Pair test anode,2.010200035,2.118903033,V,TPSI3123 per drain. Low ALM output requires high anode and an operating driver.,0,HOLD
+Floating anode hold,3.329834689,3.329834689,V,Minimum source-divider trial ignoring leakage. During stuck-on need BAV99 drop plus VDS below trip.,0,HOLD
+Probe current available,0.000071771,0.000071771,A,Only maintenance resistor. A leaky unpowered channel can deny start.,0,HOLD
+Test pulse current,0.252525253,0.252525253,A,"Worst single leg, neglecting FET RDS. Include both simultaneous legs on BSS84.",0,HOLD
+Reservoir droop,0.242,0.242,V,"Two 121 nC allocations, installed C ≥1 µF at 5 V.",0,HOLD
+Drain short evidence,1.077,1.077,V,Shorted or conducting channel including a ≤1 V diode. Must stay below anode trip.,0,HOLD
+T91390/1 v.t,34.3,43.35,Vµs,One pulse. 56 Vµs part. No repetitive drive or secondary storage.,0,HOLD
+Healthy pulse plateau,0.189566237,0.262881756,V,"10 Ω sense. 10 mH, 220 Ω reflected load with series losses. ADC window 101…379 mV.",0,HOLD
+Failed pulse plateau,1.065929204,2.201895735,V,"Hard short, reflected diode, winding and 2N7002, before leakage-inductance settling. Verify pulse aperture.",0,HOLD
+NC pilot current,0.010445999,0.014595496,A,"Force-guided 21–22 only, 10 mA pilot minimum. Load after bias is present.",0,HOLD
+LTC4286 full DC limit,9.110127827,10.920651068,A,R2501 in mΩ. Includes 20 µV pickup. Does not include dynamic overdrive.,0,HOLD
+LTC4286 30% foldback,1.366519174,4.914292981,A,"At high VDS only. Fig 8 is typical, validate active characteristic and ramp-up at bypass.",0,HOLD
+LTC4286 PG pickup,40.932769691,43.045889669,V,Require FEED_N asserted and all four drain witnesses low before arm.,0,HOLD
+LTC4286 startup,258.1,285.2,ms,"Only internal debounce and PG. Add relay movement, bounce, gate slew, symbol pin capacitance and qualification.",0,HOLD
+LTC4286 TMR,1.98,4.226933333,ms,"Fully discharged start, comparator only. Retained timer charge shortens this.",0,HOLD
+TMR residual,1.80576,1.80576,ms,At stated low threshold. No second attempt in a held session.,0,HOLD
+R91218 plus IGSS,8.008811519,8.008811519,µA,"Compare 10 µA gate-drive test, GATE high 10…14 V and Q91209 IGSS test at 20 V.",0,HOLD
+OC acquisition budget,10.8,10.8,A,"Acceptance requires screened DC high ≤10.0 A, 0.4 A/µs maximum slew, ≤1.5 µs actuation and ≤0.2 A total ringing.",0,HOLD
+OC adverse latency,23.5,23.5,µs,Typical Qgd at 180 A and 50 V divided by 6 mA. Not a timing prediction. Slow sink alone cannot prove the 1.5 µs budget.,0,HOLD
+OC unscreened trial,11.720651068,11.720651068,A,Over 11 A even on the proposed dynamic budget. Reject unscreened parts.,0,HOLD
+Gate slew sensitivity,1.851851852,1.851851852,A/µs,"Shunt at 5 V, 100 S trial transconductance. Ignores Miller, source motion and circuit response.",0,HOLD
+LM5069 DC power trial,37.152921336,44.836136086,W,"TI equation 9 model, typical. The datasheet limit spread is at a different RPWR and voltage.",0,HOLD
+Linear pass loss,0.000002304,0.49284,W,Each Q91109 or Q91209 at 4 mΩ fully enhanced trial. Excludes ramp and fault.,0,HOLD
+Free turn-off energy,60.5,60.5,µJ,One 1 µH loop. Not a repetitive avalanche rating. Bound measured spikes at every isolated drain.,0,HOLD
+Control gate drains,0.5,1.125,µF,Required effective series drive store for either a pair or shaped shunt. Require Cdiv2 ≥ 3 Cdiv1 in circuit.,0,HOLD
+Private LDO power,0.671775,1.4464,W,"D91118 and R91117 in series. Check exposed pad, junction and resistor derating over the entire held press.",0,HOLD
+Pulse on R91117,1.01,1.01,W,100 mA as an input-power limit trial. Separately qualify charging pulse into C91117.,0,HOLD
+Dock steady shunt worst,0.657504,0.657504,W,DN2540 at proposed 24 mA top clamp. Verify 20+ s thermal transient and hot leakage.,0,HOLD
+DN2540 hot trial,142.448032,142.448032,°C,"133 K/W on reference copper. Fails 125 °C design target, qualify at lower current or cooler local ambient.",0,HOLD
+Shorted Q91120,5.802631579,5.802631579,W,R91121 continuous challenge. Prove fusible clearing without sustained heating or PCB damage.,0,HOLD
+C91102 and C9687,229.4,510.6,nF,Direct pair only. Total before the hot switch and after station cutoff must be ≤1 µF including parasitics.,0,HOLD
+U91368 qualified interval,62.2592,68.8128,ms,"Include SET drift, divider and environment in ±5%. A missing SET can stop the oscillator. Require independent timeout.",0,HOLD
+U91280 qualified interval,16.34304,18.06336,ms,"Include SET drift, divider and environment in ±5%. A missing SET can stop the oscillator. Require independent timeout.",0,HOLD
+U91283 qualified interval,9.650176,10.665984,ms,"Include SET drift, divider and environment in ±5%. A missing SET can stop the oscillator. Require independent timeout.",0,HOLD
+Break budget,47.6,47.6,µs,"Logic, release, charge, drain proof, alarm, logic, make and gate. Loaded delay and CE conditions remain unproved.",0,HOLD
+VDDP loss release,210,210,µs,TPSI tHL_VDRV_PD test. An unpowered state is a latched refusal and never permission to make.,0,HOLD
+Earliest valid release,284.761904762,284.761904762,ms,S4 home confirmation with adverse PRESS to OPEN_TRUE phase.,0,HOLD
+Latest valid release,700.631578947,700.631578947,ms,"Includes two post-home reports, host processing and OPEN_TRUE skew.",0,HOLD
