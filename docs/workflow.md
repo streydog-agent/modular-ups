@@ -2,6 +2,55 @@
 
 [Hardware](../README.md) · [Requirements](requirements.md) · [GitHub issues](https://github.com/streydog-agent/modular-ups/issues) · [Milestones](https://github.com/streydog-agent/modular-ups/milestones)
 
+## Review the first-module start
+
+`design/module-one-start` builds on `design/shared-rails` at `755f37c`. Inspect [the sequence](startup.md), [the routed carrier](../electronics/Carrier/Carrier.kicad_pro), [the complete head and station schematics](../electronics/distribution/README.md), and [the FreeCAD assembly](../mechanical/Startup.FCStd). Use `git diff --stat 755f37c HEAD` to review this change alone. Run `make check` for the host checks, including the startup replay, or `make verify` for the CAD and firmware suite.
+
+## Review the shared rails
+
+`design/shared-rails` starts at `b4948e2` on `design/aux-power`. Review its [new projects, terminal map and assembly changes](../electronics/distribution/README.md) first. The original board and interface projects remain inputs to the variant generator. The base mechanical assemblies and firmware cover the earlier geometry and controls. See the [packed envelope study](../mechanical/Shared.md) for the separate FreeCAD replay. An extracted checkout needs no Git history.
+
+~~~sh
+git diff --stat b4948e2 HEAD
+make check
+make electronics
+make engineering
+~~~
+
+The [shared-rail checks](../electronics/distribution/check.py) compare registered inputs and pins, mutate the wiring and trace supply loss. The electronics target reruns ERC and netlist extraction and creates disposable KiCad review variants. The [load and voltage study](../verification/shared/README.md) includes the signed common return and distant tap limits. A passing replay leaves all physical work on hold.
+
+## Review the auxiliary power branch
+
+This earlier study is retained for comparison. Its diagram and supplies are superseded on the shared-rail branch.
+
+`design/aux-power` starts at `f4137c8` on `design/field-fuses`. Both changes remain separate from `main`. From a clone with this branch available, compare the new design with that starting point.
+
+~~~sh
+git worktree add --detach ../ups-aux design/aux-power
+cd ../ups-aux
+git diff --stat f4137c8 HEAD
+python3 -B verification/domains/check.py --check
+python3 -B verification/domains/challenges.py
+~~~
+
+1. In the earlier worktree follow `docs/PowerDomains.svg` through [the four auxiliary sheets](../electronics/interfaces/Auxiliary.md). Check the positive rail **and** its return against [Signals](../electronics/interfaces/Signals.csv) and [Pins](../electronics/interfaces/Pins.csv).
+2. Open [Auxiliary](../mechanical/Auxiliary.FCStd), [Source](../mechanical/Source.FCStd) and [Deployed](../mechanical/Deployed.FCStd) in FreeCAD 1.0. Compare the package gauges with the [physical allowances](../electronics/interfaces/Envelopes.csv). They account for the same parts.
+3. Compare [hold times](../verification/domains/Stores.csv) and [fault sensitivities](../verification/domains/README.md) with the [release criteria](requirements.md#auxiliary-power). Keep the inhibits open. The [offline checks](#offline-checks) include verification of the unchanged phase schedule.
+
+## Review the field-fuse branch
+
+`design/field-fuses` starts at `8a58681`, the DP2 merge on `main`. To review this branch from a clone that has the branch, use a separate worktree. An extracted archive already contains the project files and needs no Git commands.
+
+~~~sh
+git worktree add --detach ../ups-fuses design/field-fuses
+cd ../ups-fuses
+git diff --stat 8a58681 HEAD
+~~~
+
+1. In FreeCAD 1.0 compare [Source](../mechanical/Source.FCStd) with [Service](../mechanical/Service.FCStd). Review the [access trials](../mechanical/reports/FuseAccess.csv) for both cartridges and the [fit margins](../mechanical/reports/FuseFit.csv).
+2. In KiCad 9 open [Disconnect](../electronics/interfaces/Disconnect/Disconnect.kicad_pro) and choose **Fuses** in the schematic hierarchy. Match the [sheet](../electronics/drawings/Fuse-Schematic.pdf) to [T14 through T17](../mechanical/reports/FuseRuns.csv) and the [interface parts](../electronics/interfaces/Parts.csv).
+3. Run `python3 -B verification/fuses/check.py --check` from the repository root for the [cost, heat and energy checks](../verification/fuses/README.md). Review the [service hold](requirements.md#fuse-service) alongside the results.
+
 ## One checkout, one design
 
 `main` follows the accepted design. Use `design/dp1` for the baseline with formed copper links and `design/dp2` for the direct-mount change merged into `main`. Both use the same paths. Close the editors and commit local work before switching. To open the baseline and then return to `main`, run the following from a clone.
@@ -45,8 +94,8 @@ Run `make verify` for the full suite or choose one area below. Leave Python asse
 
 | Command | Scope and tools |
 | --- | --- |
-| `make electronics` | [Six boards and 20 standalone interface schematics](../electronics/README.md) with KiCad CLI 9.0.2, matching pcbnew and stock libraries |
-| `make mechanical` | [Assembly checks](../mechanical/README.md) with FreeCAD 1.0 and its Python Part module |
+| `make electronics` | [Two shared-rail projects and generated variants, plus six base routed boards and 20 input interface projects](../electronics/README.md) with KiCad CLI 9.0.2, matching pcbnew and stock libraries |
+| `make mechanical` | [Assembly and service pose checks](../mechanical/README.md) with FreeCAD 1.0 and its Python Part module |
 | `make firmware` | [Inhibited controls](../firmware/README.md) with KiCad 9.0.2, pcbnew, GCC, UBSan, ARM GNU, Icarus Verilog 12, Yosys 0.52 with ABC and Unicorn 2.1.4 |
 | `make engineering` | [Engineering evidence](../verification/) with Python 3.11+, NumPy, SciPy and native CAD tools |
 

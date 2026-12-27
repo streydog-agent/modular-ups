@@ -2,7 +2,13 @@
 
 **Engineering HOLD.** No procurement, fabrication, assembly, battery connection, clock admission or powered testing. Keep JP602, R535, R546, R8405 and R8408 open. KiCad DNP flags alone do not remove paste apertures.
 
-## Open a board
+## Shared auxiliary rails
+
+Start with the [electrical handoff](distribution/README.md), [SharedHead](distribution/SharedHead/SharedHead.kicad_pro), [SharedStation](distribution/SharedStation/SharedStation.kicad_pro) and [compact population changes](distribution/Assembly/Population.csv). The common return replaces K90011. P4 is now +5 V. The proposed six-way connector must physically exclude the old harness. All four stages serve the whole kit.
+
+## Base board inputs
+
+The following routed boards, plots, clock interfaces and original part tables describe the inputs to the review variant. Their old auxiliary populations, return assignments and cable maps are superseded. Use the [variant generator](distribution/Assembly/build.py) for the modified projects. The new feeders, pins, barriers and component placement still require design and qualification.
 
 Open the project in KiCad 9 with the stock symbol, footprint and 3D libraries. Keep each project directory intact. Local library tables resolve against the directory containing the project. The component models under Shapes and Models are engineering envelopes.
 
@@ -15,18 +21,26 @@ Open the project in KiCad 9 with the stock symbol, footprint and 3D libraries. K
 | Controller | [Carrier](Carrier/Carrier.kicad_pro) | 1 | Auxiliary supply with its enable held open |
 | End cap | [Tail](Tail/Tail.kicad_pro) | 1 | Separate CAN and clock terminations and two loop codes |
 
-The [interface register](interfaces/README.md) links 20 functional schematics and accounts for the routed Carrier. A schematic defines logical connections only. The six routed boards make ten installed PCB instances. Additional electronics, access, isolation and wiring remain unresolved.
+The [interface register](interfaces/README.md) links 20 schematic projects and accounts for the routed Carrier. The six routed boards make ten installed PCB instances. Additional electronics, access, isolation and wiring remain unresolved.
+
+## Auxiliary power
+
+The [prior interface study](interfaces/Auxiliary.md) documents the retired local supplies. The [migration table](../verification/shared/Migration.csv) traces their replacements. Each station keeps its two PCB positions.
+
+### Station fuses
+
+Open [Disconnect](interfaces/Disconnect/Disconnect.kicad_pro) and select **Fuses** in the hierarchy. The [A4 drawing](drawings/Fuse-Schematic.pdf) shows F501 at the source end and F1101 at the tee end of J104. Each panel holder takes a slotted cap and a 10 A ceramic link. All six items per station belong to the [interface BOM](interfaces/Parts.csv) and stay off the routed PCBs. See the [terminal map and service limits](interfaces/README.md#station-fuses) before reviewing the front panel. **Cold service only.** The cover has no interlock and the bus can backfeed a stopped station.
 
 ### Controller and tail
 
 * Use the [Supervisor pins](Supervisor/Pins.csv), [parts](Supervisor/Parts.csv) and [faults](Supervisor/Faults.csv) to identify its 224 positions. Ten links must stay omitted. The project uses simplified package models.
 * The nine [front lands](ClockHead/FrontPads.csv) leave clearance for [ClockHead leads](ClockHead/Leads.csv). J3804 receives 3.3 V and reset. J3805 takes the separate floating 5 V feed. Keep their return domains isolated.
-* [Carrier pads](Carrier/Pads.csv) and [routes](Carrier/Routes.csv) locate the rear connections. Keep R2504 open. The [installed model](../mechanical/parts/Installed.step) includes bridge and cable exits. Its origin is already in the controller frame.
+* [Carrier pads](Carrier/Pads.csv) and [routes](Carrier/Routes.csv) locate five rear connections. The [updated carrier](drawings/Carrier-Schematic.pdf) uses the 9–75 V Cincon, with guarded negative enable and both force paths widened to 3 mm. Keep R2504 open. Refer to the [new FreeCAD study](../mechanical/Startup.md) for fit. The old Installed.step shows the earlier brick and bridge.
 * [Tail leads](Tail/Leads.csv) and [parts](Tail/parts.csv) cover the passive combined termination board. R1803 and R1301 each terminate one independent bus at 120 Ω. R1302 and R1303 code HEALTH and DOCK at 2.20 kΩ and 3.32 kΩ. Keep the returns separate.
 
 ### Offline checks
 
-Run from this directory with assertions enabled and the matching KiCad CLI and Python bindings. The source verifier uses disposable copies of Power and Control. The second command checks the four other boards, the interface sheets and the terminal map against all six boards.
+Run `make electronics` at the repository root to include the shared projects and variant build. For the base inputs alone, run from this directory with assertions enabled and the matching KiCad CLI and Python bindings. The source verifier uses disposable copies of Power and Control. The second command checks the four other boards, the interface sheets, the terminal map against all six boards and the installed fuse assignments against the mechanical reports.
 
 ~~~sh
 /usr/bin/python3 -B verify.py

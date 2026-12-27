@@ -1,0 +1,473 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1680" height="2376" viewBox="0 0 1680 2376" role="img" aria-labelledby="title desc">
+<title id="title">Modular UPS shared power domains</title>
+<desc id="desc">Engineering HOLD. One 12 V carrier and three head regulators feed three protected station taps. Six power ways carry the 48 V bus, a permanent common return and four auxiliary rails. The station view details battery contacts, gate pumps, protected branches and continuity sensing. No physical installation or energized operation is authorized.</desc>
+<g font-family="Liberation Sans, Arial, sans-serif">
+<g id="head-and-trunk" transform="translate(0 0)">
+<rect x="0" y="0" width="1680" height="1188" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1680" height="9" fill="#112F40"/>
+<rect x="0" y="0" width="480" height="9" fill="#006E68"/>
+<text x="56" y="54" font-size="20" fill="#006E68" font-weight="bold" letter-spacing="2">MODULAR UPS   /   DP2      •      01    HEAD AND TRUNK</text>
+<text x="1624" y="54" font-size="20" fill="#98312E" font-weight="bold" text-anchor="end" letter-spacing="1">ENGINEERING HOLD     /     0 UNITS     /     0 J</text>
+<text x="54" y="117" font-size="55" fill="#112F40" font-weight="bold">Four shared auxiliary rails</text>
+<text x="1624" y="111" font-size="24" fill="#486172" text-anchor="end">One converter per rail   /   Three identical station taps</text>
+<path d="M56 144 L1624 144" fill="none" stroke="#D1DFE3" stroke-width="2" stroke-linejoin="round"/>
+<g id="keyed-power" transform="translate(0 0)">
+<rect x="1061" y="186" width="130" height="640" fill="#F1F6F7" rx="10"/>
+<text x="1126" y="218" font-size="24" fill="#112F40" font-weight="bold" text-anchor="middle">S01</text>
+<text x="1126" y="797" font-size="20" fill="#486172" font-weight="bold" text-anchor="middle">J9601</text>
+<rect x="1243" y="186" width="130" height="640" fill="#F1F6F7" rx="10"/>
+<text x="1308" y="218" font-size="24" fill="#112F40" font-weight="bold" text-anchor="middle">S02</text>
+<text x="1308" y="797" font-size="20" fill="#486172" font-weight="bold" text-anchor="middle">J9601</text>
+<rect x="1425" y="186" width="130" height="640" fill="#F1F6F7" rx="10"/>
+<text x="1490" y="218" font-size="24" fill="#112F40" font-weight="bold" text-anchor="middle">S03</text>
+<text x="1490" y="797" font-size="20" fill="#486172" font-weight="bold" text-anchor="middle">J9601</text>
+<text x="969" y="211" font-size="22" fill="#112F40" font-weight="bold" text-anchor="middle">J9106</text>
+<text x="1601" y="211" font-size="20" fill="#486172" font-weight="bold" text-anchor="middle">J9107</text>
+<g id="BUS48" transform="translate(0 0)">
+<path d="M942 260 L1605 260" fill="none" stroke="#135D91" stroke-width="4" stroke-linejoin="round"/>
+<circle cx="1126" cy="260" r="8" fill="#135D91"/>
+<circle cx="1126" cy="260" r="3" fill="#FFFFFF"/>
+<circle cx="1308" cy="260" r="8" fill="#135D91"/>
+<circle cx="1308" cy="260" r="3" fill="#FFFFFF"/>
+<circle cx="1490" cy="260" r="8" fill="#135D91"/>
+<circle cx="1490" cy="260" r="3" fill="#FFFFFF"/>
+<path d="M1050 260 l15.0 8.25 l0.0 -16.5 Z" fill="#135D91" stroke="#135D91" stroke-width="1" stroke-linejoin="round"/>
+<path d="M1217 260 l15.0 8.25 l0.0 -16.5 Z" fill="#135D91" stroke="#135D91" stroke-width="1" stroke-linejoin="round"/>
+<path d="M1399 260 l15.0 8.25 l0.0 -16.5 Z" fill="#135D91" stroke="#135D91" stroke-width="1" stroke-linejoin="round"/>
+<path d="M1605 249 L1605 271" fill="none" stroke="#135D91" stroke-width="4" stroke-linejoin="round"/>
+<rect x="941" y="240" width="56" height="40" fill="#135D91" rx="6"/>
+<text x="969" y="268" font-size="22" fill="#FFFFFF" font-weight="bold" text-anchor="middle">P1</text>
+</g>
+<g id="SYS_RET" transform="translate(0 0)">
+<path d="M942 352 L1605 352" fill="none" stroke="#112F40" stroke-width="7" stroke-linejoin="round"/>
+<circle cx="1126" cy="352" r="8" fill="#112F40"/>
+<circle cx="1126" cy="352" r="3" fill="#FFFFFF"/>
+<circle cx="1308" cy="352" r="8" fill="#112F40"/>
+<circle cx="1308" cy="352" r="3" fill="#FFFFFF"/>
+<circle cx="1490" cy="352" r="8" fill="#112F40"/>
+<circle cx="1490" cy="352" r="3" fill="#FFFFFF"/>
+<path d="M1027 352 l16.0 8.8 l0.0 -17.6 Z" fill="#112F40" stroke="#112F40" stroke-width="1" stroke-linejoin="round"/>
+<path d="M1073 352 l-16.0 -8.8 l0.0 17.6 Z" fill="#112F40" stroke="#112F40" stroke-width="1" stroke-linejoin="round"/>
+<path d="M1194 352 l16.0 8.8 l0.0 -17.6 Z" fill="#112F40" stroke="#112F40" stroke-width="1" stroke-linejoin="round"/>
+<path d="M1240 352 l-16.0 -8.8 l0.0 17.6 Z" fill="#112F40" stroke="#112F40" stroke-width="1" stroke-linejoin="round"/>
+<path d="M1376 352 l16.0 8.8 l0.0 -17.6 Z" fill="#112F40" stroke="#112F40" stroke-width="1" stroke-linejoin="round"/>
+<path d="M1422 352 l-16.0 -8.8 l0.0 17.6 Z" fill="#112F40" stroke="#112F40" stroke-width="1" stroke-linejoin="round"/>
+<path d="M1605 341 L1605 363" fill="none" stroke="#112F40" stroke-width="4" stroke-linejoin="round"/>
+<rect x="941" y="332" width="56" height="40" fill="#112F40" rx="6"/>
+<text x="969" y="360" font-size="22" fill="#FFFFFF" font-weight="bold" text-anchor="middle">P2</text>
+<text x="1308" y="327" font-size="22" fill="#112F40" font-weight="bold" text-anchor="middle">SYS_RET   /   current can reverse</text>
+</g>
+<g id="SYS12" transform="translate(0 0)">
+<path d="M942 450 L1605 450" fill="none" stroke="#006E68" stroke-width="4" stroke-linejoin="round"/>
+<circle cx="1126" cy="450" r="8" fill="#006E68"/>
+<circle cx="1126" cy="450" r="3" fill="#FFFFFF"/>
+<circle cx="1308" cy="450" r="8" fill="#006E68"/>
+<circle cx="1308" cy="450" r="3" fill="#FFFFFF"/>
+<circle cx="1490" cy="450" r="8" fill="#006E68"/>
+<circle cx="1490" cy="450" r="3" fill="#FFFFFF"/>
+<path d="M1050 450 l-15.0 -8.25 l0.0 16.5 Z" fill="#006E68" stroke="#006E68" stroke-width="1" stroke-linejoin="round"/>
+<path d="M1217 450 l-15.0 -8.25 l0.0 16.5 Z" fill="#006E68" stroke="#006E68" stroke-width="1" stroke-linejoin="round"/>
+<path d="M1399 450 l-15.0 -8.25 l0.0 16.5 Z" fill="#006E68" stroke="#006E68" stroke-width="1" stroke-linejoin="round"/>
+<path d="M1605 439 L1605 461" fill="none" stroke="#006E68" stroke-width="4" stroke-linejoin="round"/>
+<rect x="941" y="430" width="56" height="40" fill="#006E68" rx="6"/>
+<text x="969" y="458" font-size="22" fill="#FFFFFF" font-weight="bold" text-anchor="middle">P3</text>
+<path d="M688 450 L943 450" fill="none" stroke="#006E68" stroke-width="4" stroke-linejoin="round"/>
+<text x="789" y="436" font-size="25" fill="#006E68" font-weight="bold">SYS12</text>
+</g>
+<g id="SYS5" transform="translate(0 0)">
+<path d="M942 558 L1605 558" fill="none" stroke="#006E68" stroke-width="4" stroke-linejoin="round"/>
+<circle cx="1126" cy="558" r="8" fill="#006E68"/>
+<circle cx="1126" cy="558" r="3" fill="#FFFFFF"/>
+<circle cx="1308" cy="558" r="8" fill="#006E68"/>
+<circle cx="1308" cy="558" r="3" fill="#FFFFFF"/>
+<circle cx="1490" cy="558" r="8" fill="#006E68"/>
+<circle cx="1490" cy="558" r="3" fill="#FFFFFF"/>
+<path d="M1050 558 l-15.0 -8.25 l0.0 16.5 Z" fill="#006E68" stroke="#006E68" stroke-width="1" stroke-linejoin="round"/>
+<path d="M1217 558 l-15.0 -8.25 l0.0 16.5 Z" fill="#006E68" stroke="#006E68" stroke-width="1" stroke-linejoin="round"/>
+<path d="M1399 558 l-15.0 -8.25 l0.0 16.5 Z" fill="#006E68" stroke="#006E68" stroke-width="1" stroke-linejoin="round"/>
+<path d="M1605 547 L1605 569" fill="none" stroke="#006E68" stroke-width="4" stroke-linejoin="round"/>
+<rect x="941" y="538" width="56" height="40" fill="#006E68" rx="6"/>
+<text x="969" y="566" font-size="22" fill="#FFFFFF" font-weight="bold" text-anchor="middle">P4</text>
+<path d="M688 558 L943 558" fill="none" stroke="#006E68" stroke-width="4" stroke-linejoin="round"/>
+<text x="789" y="544" font-size="25" fill="#006E68" font-weight="bold">SYS5</text>
+</g>
+<g id="SYS3V3" transform="translate(0 0)">
+<path d="M942 658 L1605 658" fill="none" stroke="#006E68" stroke-width="4" stroke-linejoin="round"/>
+<circle cx="1126" cy="658" r="8" fill="#006E68"/>
+<circle cx="1126" cy="658" r="3" fill="#FFFFFF"/>
+<circle cx="1308" cy="658" r="8" fill="#006E68"/>
+<circle cx="1308" cy="658" r="3" fill="#FFFFFF"/>
+<circle cx="1490" cy="658" r="8" fill="#006E68"/>
+<circle cx="1490" cy="658" r="3" fill="#FFFFFF"/>
+<path d="M1050 658 l-15.0 -8.25 l0.0 16.5 Z" fill="#006E68" stroke="#006E68" stroke-width="1" stroke-linejoin="round"/>
+<path d="M1217 658 l-15.0 -8.25 l0.0 16.5 Z" fill="#006E68" stroke="#006E68" stroke-width="1" stroke-linejoin="round"/>
+<path d="M1399 658 l-15.0 -8.25 l0.0 16.5 Z" fill="#006E68" stroke="#006E68" stroke-width="1" stroke-linejoin="round"/>
+<path d="M1605 647 L1605 669" fill="none" stroke="#006E68" stroke-width="4" stroke-linejoin="round"/>
+<rect x="941" y="638" width="56" height="40" fill="#006E68" rx="6"/>
+<text x="969" y="666" font-size="22" fill="#FFFFFF" font-weight="bold" text-anchor="middle">P5</text>
+<path d="M688 658 L943 658" fill="none" stroke="#006E68" stroke-width="4" stroke-linejoin="round"/>
+<text x="789" y="644" font-size="25" fill="#006E68" font-weight="bold">SYS3V3</text>
+</g>
+<g id="SYS10V5" transform="translate(0 0)">
+<path d="M942 758 L1605 758" fill="none" stroke="#006E68" stroke-width="4" stroke-linejoin="round"/>
+<circle cx="1126" cy="758" r="8" fill="#006E68"/>
+<circle cx="1126" cy="758" r="3" fill="#FFFFFF"/>
+<circle cx="1308" cy="758" r="8" fill="#006E68"/>
+<circle cx="1308" cy="758" r="3" fill="#FFFFFF"/>
+<circle cx="1490" cy="758" r="8" fill="#006E68"/>
+<circle cx="1490" cy="758" r="3" fill="#FFFFFF"/>
+<path d="M1050 758 l-15.0 -8.25 l0.0 16.5 Z" fill="#006E68" stroke="#006E68" stroke-width="1" stroke-linejoin="round"/>
+<path d="M1217 758 l-15.0 -8.25 l0.0 16.5 Z" fill="#006E68" stroke="#006E68" stroke-width="1" stroke-linejoin="round"/>
+<path d="M1399 758 l-15.0 -8.25 l0.0 16.5 Z" fill="#006E68" stroke="#006E68" stroke-width="1" stroke-linejoin="round"/>
+<path d="M1605 747 L1605 769" fill="none" stroke="#006E68" stroke-width="4" stroke-linejoin="round"/>
+<rect x="941" y="738" width="56" height="40" fill="#006E68" rx="6"/>
+<text x="969" y="766" font-size="22" fill="#FFFFFF" font-weight="bold" text-anchor="middle">P6</text>
+<path d="M688 758 L943 758" fill="none" stroke="#006E68" stroke-width="4" stroke-linejoin="round"/>
+<text x="789" y="744" font-size="25" fill="#006E68" font-weight="bold">SYS10V5</text>
+</g>
+</g>
+<g id="collector-and-transfer" transform="translate(0 0)">
+<text x="56" y="195" font-size="26" fill="#135D91" font-weight="bold">Startup and run</text>
+<text x="889" y="194" font-size="21" fill="#486172" text-anchor="end">Carrier U2501 appears once as U91001</text>
+<path d="M943 260 L890 260" fill="none" stroke="#135D91" stroke-width="4" stroke-linejoin="round"/>
+<path d="M883 260 l12.0 6.6000000000000005 l0.0 -13.200000000000001 Z" fill="#135D91" stroke="#135D91" stroke-width="1" stroke-linejoin="round"/>
+<rect x="655" y="222" width="222" height="76" fill="#E5F0F8" rx="7"/>
+<text x="766.0" y="256.0" font-size="23" fill="#135D91" font-weight="bold" text-anchor="middle">BUS48</text>
+<text x="766.0" y="283.0" font-size="20" fill="#135D91" text-anchor="middle">F2101 + R2101</text>
+<path d="M650 260 L610 260" fill="none" stroke="#135D91" stroke-width="4" stroke-linejoin="round"/>
+<path d="M603 260 l12.0 6.6000000000000005 l0.0 -13.200000000000001 Z" fill="#135D91" stroke="#135D91" stroke-width="1" stroke-linejoin="round"/>
+<rect x="436" y="222" width="162" height="76" fill="#E5F0F8" rx="7"/>
+<text x="517.0" y="256.0" font-size="21" fill="#135D91" font-weight="bold" text-anchor="middle">BUS48_HEAD</text>
+<text x="517.0" y="283.0" font-size="19" fill="#135D91" text-anchor="middle">Collector</text>
+<path d="M432 260 L394 260" fill="none" stroke="#135D91" stroke-width="4" stroke-linejoin="round"/>
+<path d="M387 260 l12.0 6.6000000000000005 l0.0 -13.200000000000001 Z" fill="#135D91" stroke="#135D91" stroke-width="1" stroke-linejoin="round"/>
+<rect x="56" y="222" width="325" height="76" fill="#E5F0F8" rx="7"/>
+<text x="218.5" y="256.0" font-size="23" fill="#135D91" font-weight="bold" text-anchor="middle">F2501 + K2501 + R2501</text>
+<text x="218.5" y="283.0" font-size="20" fill="#135D91" text-anchor="middle">RUN_IN   /   guard U91011</text>
+<path d="M218 298 L218 305" fill="none" stroke="#135D91" stroke-width="3" stroke-linejoin="round"/>
+<path d="M218 311 l6.6000000000000005 -12.0 l-13.200000000000001 0.0 Z" fill="#135D91" stroke="#135D91" stroke-width="1" stroke-linejoin="round"/>
+<g id="input-selection">
+<rect x="56" y="315" width="325" height="76" fill="#E5F0F8" rx="7"/>
+<text x="218.5" y="348" font-size="23" fill="#135D91" font-weight="bold" text-anchor="middle">Two-pole selection</text>
+<text x="218.5" y="376" font-size="19" fill="#135D91" text-anchor="middle">Open both before closing</text>
+<path d="M385 353 L447 353" fill="none" stroke="#006E68" stroke-width="4"/>
+<path d="M453 353 l-12 -7 v14 Z" fill="#006E68"/>
+<rect x="56" y="412" width="325" height="76" fill="#EFEAF7" rx="7"/>
+<text x="218.5" y="445" font-size="23" fill="#65448B" font-weight="bold" text-anchor="middle">S01 only   /   11–31.5 V</text>
+<text x="218.5" y="472" font-size="20" fill="#65448B" text-anchor="middle">F9671 • J9671 to J91005</text>
+<path d="M218 412 V396" stroke="#65448B" stroke-width="4"/>
+<path d="M218 393 l-7 12 h14 Z" fill="#65448B"/>
+</g>
+<g id="U91001">
+<rect x="459" y="315" width="229" height="84" fill="#006E68" rx="7"/>
+<text x="573" y="340" font-size="21" fill="#FFFFFF" font-weight="bold" text-anchor="middle">U91001</text>
+<text x="573" y="365" font-size="19" fill="#FFFFFF" text-anchor="middle">CQB100W8-36S12N</text>
+<text x="573" y="388" font-size="18" fill="#FFFFFF" text-anchor="middle">9–75 V to 12 V</text>
+<path d="M573 399 V414" stroke="#006E68" stroke-width="3"/>
+<path d="M573 417 l-7 -12 h14 Z" fill="#006E68"/>
+<rect x="459" y="420" width="229" height="68" fill="#DEF2EE" rx="8"/>
+<text x="573" y="448" font-size="21" fill="#006E68" font-weight="bold" text-anchor="middle">U91000</text>
+<text x="573" y="475" font-size="19" fill="#006E68" text-anchor="middle">Protected output</text>
+</g>
+<rect x="716" y="314" width="208" height="76" fill="#F1F6F7" rx="7"/>
+<text x="820.0" y="348.0" font-size="23" fill="#112F40" font-weight="bold" text-anchor="middle">NT91001</text>
+<text x="820.0" y="375.0" font-size="18" fill="#112F40" text-anchor="middle">HEAD_RET_SHARED</text>
+<path d="M924 352 L942 352" fill="none" stroke="#112F40" stroke-width="7" stroke-linejoin="round"/>
+<circle cx="731" cy="450" r="7" fill="#006E68"/>
+<path d="M731 450 V506 H78 V758" fill="none" stroke="#006E68" stroke-width="4" stroke-linejoin="round"/>
+<path d="M365 506 l14.0 7.700000000000001 l0.0 -15.400000000000002 Z" fill="#006E68" stroke="#006E68" stroke-width="1" stroke-linejoin="round"/>
+<circle cx="78" cy="558" r="7" fill="#006E68"/>
+<path d="M80 558 L131 558" fill="none" stroke="#006E68" stroke-width="4" stroke-linejoin="round"/>
+<path d="M137 558 l-12.0 -6.6000000000000005 l0.0 13.200000000000001 Z" fill="#006E68" stroke="#006E68" stroke-width="1" stroke-linejoin="round"/>
+<g id="U91002" transform="translate(0 0)">
+<rect x="142" y="520" width="315" height="76" fill="#006E68" rx="7"/>
+<text x="158" y="566" font-size="24" fill="#FFFFFF" font-weight="bold">U91002</text>
+<path d="M265 536 L265 580" fill="none" stroke="#7AC0B7" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="361.0" y="555" font-size="23" fill="#FFFFFF" font-weight="bold" text-anchor="middle">5.00 V</text>
+<text x="361.0" y="581" font-size="19" fill="#FFFFFF" text-anchor="middle">Buck</text>
+</g>
+<path d="M462 558 L495 558" fill="none" stroke="#006E68" stroke-width="4" stroke-linejoin="round"/>
+<path d="M501 558 l-12.0 -6.6000000000000005 l0.0 13.200000000000001 Z" fill="#006E68" stroke="#006E68" stroke-width="1" stroke-linejoin="round"/>
+<rect x="506" y="520" width="182" height="76" fill="#F1F6F7" rx="7"/>
+<text x="597.0" y="554.0" font-size="23" fill="#112F40" font-weight="bold" text-anchor="middle">U91590</text>
+<text x="597.0" y="581.0" font-size="19" fill="#112F40" text-anchor="middle">Output protection</text>
+<path d="M796 558 l-14.0 -7.700000000000001 l0.0 15.400000000000002 Z" fill="#006E68" stroke="#006E68" stroke-width="1" stroke-linejoin="round"/>
+<circle cx="78" cy="658" r="7" fill="#006E68"/>
+<path d="M80 658 L131 658" fill="none" stroke="#006E68" stroke-width="4" stroke-linejoin="round"/>
+<path d="M137 658 l-12.0 -6.6000000000000005 l0.0 13.200000000000001 Z" fill="#006E68" stroke="#006E68" stroke-width="1" stroke-linejoin="round"/>
+<g id="U91003" transform="translate(0 0)">
+<rect x="142" y="620" width="315" height="76" fill="#006E68" rx="7"/>
+<text x="158" y="666" font-size="24" fill="#FFFFFF" font-weight="bold">U91003</text>
+<path d="M265 636 L265 680" fill="none" stroke="#7AC0B7" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="361.0" y="655" font-size="23" fill="#FFFFFF" font-weight="bold" text-anchor="middle">3.345 V</text>
+<text x="361.0" y="681" font-size="19" fill="#FFFFFF" text-anchor="middle">Buck</text>
+</g>
+<path d="M462 658 L495 658" fill="none" stroke="#006E68" stroke-width="4" stroke-linejoin="round"/>
+<path d="M501 658 l-12.0 -6.6000000000000005 l0.0 13.200000000000001 Z" fill="#006E68" stroke="#006E68" stroke-width="1" stroke-linejoin="round"/>
+<rect x="506" y="620" width="182" height="76" fill="#F1F6F7" rx="7"/>
+<text x="597.0" y="654.0" font-size="23" fill="#112F40" font-weight="bold" text-anchor="middle">U91690</text>
+<text x="597.0" y="681.0" font-size="19" fill="#112F40" text-anchor="middle">Output protection</text>
+<path d="M796 658 l-14.0 -7.700000000000001 l0.0 15.400000000000002 Z" fill="#006E68" stroke="#006E68" stroke-width="1" stroke-linejoin="round"/>
+<circle cx="78" cy="758" r="7" fill="#006E68"/>
+<path d="M80 758 L131 758" fill="none" stroke="#006E68" stroke-width="4" stroke-linejoin="round"/>
+<path d="M137 758 l-12.0 -6.6000000000000005 l0.0 13.200000000000001 Z" fill="#006E68" stroke="#006E68" stroke-width="1" stroke-linejoin="round"/>
+<g id="U91004" transform="translate(0 0)">
+<rect x="142" y="720" width="315" height="76" fill="#006E68" rx="7"/>
+<text x="158" y="766" font-size="24" fill="#FFFFFF" font-weight="bold">U91004</text>
+<path d="M265 736 L265 780" fill="none" stroke="#7AC0B7" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="361.0" y="755" font-size="23" fill="#FFFFFF" font-weight="bold" text-anchor="middle">10.62 V</text>
+<text x="361.0" y="781" font-size="19" fill="#FFFFFF" text-anchor="middle">Buck-boost</text>
+</g>
+<path d="M462 758 L495 758" fill="none" stroke="#006E68" stroke-width="4" stroke-linejoin="round"/>
+<path d="M501 758 l-12.0 -6.6000000000000005 l0.0 13.200000000000001 Z" fill="#006E68" stroke="#006E68" stroke-width="1" stroke-linejoin="round"/>
+<rect x="506" y="720" width="182" height="76" fill="#F1F6F7" rx="7"/>
+<text x="597.0" y="754.0" font-size="23" fill="#112F40" font-weight="bold" text-anchor="middle">U91790</text>
+<text x="597.0" y="781.0" font-size="19" fill="#112F40" text-anchor="middle">Output protection</text>
+<path d="M796 758 l-14.0 -7.700000000000001 l0.0 15.400000000000002 Z" fill="#006E68" stroke="#006E68" stroke-width="1" stroke-linejoin="round"/>
+</g>
+<path d="M56 843 L1624 843" fill="none" stroke="#D1DFE3" stroke-width="2" stroke-linejoin="round"/>
+<g id="head-branches" transform="translate(0 0)">
+<text x="56" y="885" font-size="31" fill="#112F40" font-weight="bold">Protected loads at the head</text>
+<text x="1624" y="884" font-size="22" fill="#486172" text-anchor="end">These branches use switches and storage. Each returns to HEAD_RET_SHARED.</text>
+<text x="56" y="936" font-size="26" fill="#006E68" font-weight="bold">Brake and fast cuts</text>
+<text x="56" y="975" font-size="22" fill="#112F40">SYS12 to U92001 and BR12_HOLD</text>
+<text x="56" y="1009" font-size="22" fill="#112F40">SYS5 to U92003 and BR5_HOLD</text>
+<text x="56" y="1043" font-size="22" fill="#112F40">C92001 and C92002 hold brake bias.</text>
+<text x="56" y="1077" font-size="22" fill="#112F40">U92005 and U92007 feed cuts A and B.</text>
+<text x="590" y="936" font-size="26" fill="#006E68" font-weight="bold">Control and timing</text>
+<text x="590" y="975" font-size="22" fill="#112F40">SYS3V3 to U92009 and METER_3V3</text>
+<text x="590" y="1009" font-size="22" fill="#112F40">SYS3V3 to U93001 and CTRL_3V3</text>
+<text x="590" y="1043" font-size="22" fill="#112F40">U93003 passes SYS5 and SYS3V3 to clock.</text>
+<text x="590" y="1077" font-size="22" fill="#112F40">SYS5 feeds RUN A, RUN B and CAN.</text>
+<text x="1118" y="936" font-size="26" fill="#006E68" font-weight="bold">AC and interlocks</text>
+<text x="1118" y="975" font-size="22" fill="#112F40">SYS12 and SYS5 feed dock, health and</text>
+<text x="1118" y="1009" font-size="22" fill="#112F40">the AC monitor. T94010 must isolate sensing.</text>
+<text x="1118" y="1043" font-size="22" fill="#112F40">U95004 interlocks the U94007 coil feed.</text>
+<text x="1118" y="1077" font-size="22" fill="#112F40">No release coil draws on brake storage.</text>
+</g>
+<path d="M56 1121 L1624 1121" fill="none" stroke="#D1DFE3" stroke-width="2" stroke-linejoin="round"/>
+<text x="56" y="1161" font-size="21" fill="#98312E" font-weight="bold">P4 is now +5 V. Require new keys throughout. J9107 ends each way in an insulated well. No adapter.</text>
+<text x="1624" y="1161" font-size="21" fill="#112F40" font-weight="bold" text-anchor="end">01   /   design/shared-rails</text>
+</g>
+<g id="station" transform="translate(0 1188)">
+<rect x="0" y="0" width="1680" height="1188" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1680" height="9" fill="#112F40"/>
+<rect x="0" y="0" width="480" height="9" fill="#006E68"/>
+<text x="56" y="54" font-size="20" fill="#006E68" font-weight="bold" letter-spacing="2">MODULAR UPS   /   DP2      •      02    STATION TAP</text>
+<text x="1624" y="54" font-size="20" fill="#98312E" font-weight="bold" text-anchor="end" letter-spacing="1">ENGINEERING HOLD     /     0 UNITS     /     0 J</text>
+<text x="54" y="117" font-size="55" fill="#112F40" font-weight="bold">One station, repeated three times</text>
+<text x="1624" y="111" font-size="24" fill="#486172" text-anchor="end">J9105A to J9105B   /   Branch at J9601</text>
+<path d="M56 144 L1624 144" fill="none" stroke="#D1DFE3" stroke-width="2" stroke-linejoin="round"/>
+<g id="positive-and-return" transform="translate(0 0)">
+<text x="56" y="200" font-size="31" fill="#112F40" font-weight="bold">Battery and 48 V path</text>
+<text x="1624" y="199" font-size="22" fill="#486172" text-anchor="end">R9670 measures total draw. Only the head can actuate the fused J9671 pair.</text>
+<rect x="56" y="227" width="225" height="80" fill="#FFF1DC" rx="7"/>
+<text x="168.5" y="263.0" font-size="23" fill="#A44710" font-weight="bold" text-anchor="middle">J101   /   battery</text>
+<text x="168.5" y="290.0" font-size="20" fill="#A44710" text-anchor="middle">R9670   /   X9630</text>
+<path d="M284 267.0 L310 267.0" fill="none" stroke="#135D91" stroke-width="3" stroke-linejoin="round"/>
+<path d="M316 267.0 l-12.0 -6.6000000000000005 l0.0 13.200000000000001 Z" fill="#135D91" stroke="#135D91" stroke-width="1" stroke-linejoin="round"/>
+<rect x="321" y="227" width="250" height="80" fill="#FFF1DC" rx="7"/>
+<text x="446.0" y="263.0" font-size="23" fill="#A44710" font-weight="bold" text-anchor="middle">K8101 + K90008</text>
+<text x="446.0" y="290.0" font-size="20" fill="#A44710" text-anchor="middle">Both poles in series</text>
+<path d="M574 267.0 L600 267.0" fill="none" stroke="#135D91" stroke-width="3" stroke-linejoin="round"/>
+<path d="M606 267.0 l-12.0 -6.6000000000000005 l0.0 13.200000000000001 Z" fill="#135D91" stroke="#135D91" stroke-width="1" stroke-linejoin="round"/>
+<rect x="611" y="227" width="300" height="80" fill="#E5F0F8" rx="7"/>
+<text x="761.0" y="263.0" font-size="23" fill="#135D91" font-weight="bold" text-anchor="middle">R8400   /   BAT_RAW</text>
+<text x="761.0" y="290.0" font-size="20" fill="#135D91" text-anchor="middle">X9631   •   K401 + R414 / K402</text>
+<path d="M914 267.0 L940 267.0" fill="none" stroke="#135D91" stroke-width="3" stroke-linejoin="round"/>
+<path d="M946 267.0 l-12.0 -6.6000000000000005 l0.0 13.200000000000001 Z" fill="#135D91" stroke="#135D91" stroke-width="1" stroke-linejoin="round"/>
+<rect x="951" y="227" width="285" height="80" fill="#E5F0F8" rx="7"/>
+<text x="1093.5" y="263.0" font-size="23" fill="#135D91" font-weight="bold" text-anchor="middle">JP401 open   /   input</text>
+<text x="1093.5" y="290.0" font-size="20" fill="#135D91" text-anchor="middle">Q561 + Q562   •   R501</text>
+<path d="M1239 267.0 L1265 267.0" fill="none" stroke="#135D91" stroke-width="3" stroke-linejoin="round"/>
+<path d="M1271 267.0 l-12.0 -6.6000000000000005 l0.0 13.200000000000001 Z" fill="#135D91" stroke="#135D91" stroke-width="1" stroke-linejoin="round"/>
+<rect x="1276" y="227" width="348" height="80" fill="#E5F0F8" rx="7"/>
+<text x="1450.0" y="263.0" font-size="23" fill="#135D91" font-weight="bold" text-anchor="middle">X9632   /   U501 boost</text>
+<text x="1450.0" y="290.0" font-size="20" fill="#135D91" text-anchor="middle">Two phases   •   D503 + D504</text>
+<rect x="56" y="339" width="225" height="76" fill="#E5F0F8" rx="7"/>
+<text x="168.5" y="373.0" font-size="23" fill="#135D91" font-weight="bold" text-anchor="middle">OUT_AN   /   R502</text>
+<text x="168.5" y="400.0" font-size="20" fill="#135D91" text-anchor="middle">OUT_K</text>
+<path d="M284 377.0 L310 377.0" fill="none" stroke="#135D91" stroke-width="3" stroke-linejoin="round"/>
+<path d="M316 377.0 l-12.0 -6.6000000000000005 l0.0 13.200000000000001 Z" fill="#135D91" stroke="#135D91" stroke-width="1" stroke-linejoin="round"/>
+<rect x="321" y="339" width="250" height="76" fill="#E5F0F8" rx="7"/>
+<text x="446.0" y="373.0" font-size="23" fill="#135D91" font-weight="bold" text-anchor="middle">Q90007 + Q90008</text>
+<text x="446.0" y="400.0" font-size="20" fill="#135D91" text-anchor="middle">LOCAL_SW   /   K501</text>
+<path d="M574 377.0 L600 377.0" fill="none" stroke="#135D91" stroke-width="3" stroke-linejoin="round"/>
+<path d="M606 377.0 l-12.0 -6.6000000000000005 l0.0 13.200000000000001 Z" fill="#135D91" stroke="#135D91" stroke-width="1" stroke-linejoin="round"/>
+<rect x="611" y="339" width="300" height="76" fill="#E5F0F8" rx="7"/>
+<text x="761.0" y="373.0" font-size="21" fill="#135D91" font-weight="bold" text-anchor="middle">F501   /   J104.1   /   F1101</text>
+<text x="761.0" y="400.0" font-size="20" fill="#135D91" text-anchor="middle">BUS_TAP between fuses</text>
+<path d="M914 377.0 L940 377.0" fill="none" stroke="#135D91" stroke-width="3" stroke-linejoin="round"/>
+<path d="M946 377.0 l-12.0 -6.6000000000000005 l0.0 13.200000000000001 Z" fill="#135D91" stroke="#135D91" stroke-width="1" stroke-linejoin="round"/>
+<rect x="951" y="339" width="285" height="76" fill="#E5F0F8" rx="7"/>
+<text x="1093.5" y="373.0" font-size="23" fill="#135D91" font-weight="bold" text-anchor="middle">Q90009 + Q90010</text>
+<text x="1093.5" y="400.0" font-size="20" fill="#135D91" text-anchor="middle">TEE_F   /   positive tee</text>
+<path d="M1239 377.0 L1265 377.0" fill="none" stroke="#135D91" stroke-width="3" stroke-linejoin="round"/>
+<path d="M1271 377.0 l-12.0 -6.6000000000000005 l0.0 13.200000000000001 Z" fill="#135D91" stroke="#135D91" stroke-width="1" stroke-linejoin="round"/>
+<rect x="1276" y="339" width="348" height="76" fill="#E5F0F8" rx="7"/>
+<text x="1450.0" y="373.0" font-size="23" fill="#135D91" font-weight="bold" text-anchor="middle">P1   /   BUS48</text>
+<text x="1450.0" y="400.0" font-size="20" fill="#135D91" text-anchor="middle">Export to head</text>
+<path d="M1450 307 V323 H42 V377 H50" fill="none" stroke="#135D91" stroke-width="3" stroke-linejoin="round"/>
+<path d="M807 323 l12.0 6.6000000000000005 l0.0 -13.200000000000001 Z" fill="#135D91" stroke="#135D91" stroke-width="1" stroke-linejoin="round"/>
+<path d="M54 377 l-10.0 -5.5 l0.0 11.0 Z" fill="#135D91" stroke="#135D91" stroke-width="1" stroke-linejoin="round"/>
+<rect x="56" y="444" width="1568" height="87" fill="#F1F6F7" rx="7"/>
+<rect x="77" y="467" width="56" height="40" fill="#112F40" rx="6"/>
+<text x="105" y="495" font-size="22" fill="#FFFFFF" font-weight="bold" text-anchor="middle">P2</text>
+<text x="153" y="495" font-size="24" fill="#112F40" font-weight="bold">SYS_RET</text>
+<path d="M273 487 L343 487" fill="none" stroke="#112F40" stroke-width="6" stroke-linejoin="round"/>
+<text x="433" y="495" font-size="24" fill="#112F40" font-weight="bold" text-anchor="middle">W9601</text>
+<path d="M513 487 L585 487" fill="none" stroke="#112F40" stroke-width="6" stroke-linejoin="round"/>
+<text x="607" y="495" font-size="23" fill="#112F40" font-weight="bold">STN_RET_HIGH_CURRENT</text>
+<path d="M920 487 L982 487" fill="none" stroke="#112F40" stroke-width="6" stroke-linejoin="round"/>
+<text x="1001" y="495" font-size="24" fill="#112F40" font-weight="bold">J104.2</text>
+<text x="1599" y="478" font-size="22" fill="#112F40" font-weight="bold" text-anchor="end">Sole permanent power return</text>
+<text x="1599" y="508" font-size="20" fill="#486172" text-anchor="end">K90011 and its control are removed.</text>
+</g>
+<g id="fused-station-branches" transform="translate(0 0)">
+<text x="56" y="589" font-size="30" fill="#112F40" font-weight="bold">Fused branches</text>
+<text x="951" y="586" font-size="20" fill="#486172" text-anchor="end">X9601 to X9606 limit and block reverse current.</text>
+<path d="M977 565 L977 1087" fill="none" stroke="#D1DFE3" stroke-width="2" stroke-linejoin="round"/>
+<g id="station-F90009" transform="translate(0 0)">
+<rect x="254" y="613" width="698" height="54" fill="#F1F6F7"/>
+<rect x="56" y="620" width="56" height="40" fill="#006E68" rx="6"/>
+<text x="84" y="648" font-size="22" fill="#FFFFFF" font-weight="bold" text-anchor="middle">P3</text>
+<text x="127" y="648" font-size="21" fill="#006E68" font-weight="bold">SYS12</text>
+<path d="M248 640 L248 697" fill="none" stroke="#006E68" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="248" cy="640" r="5" fill="#006E68"/>
+<path d="M248 640 L272 640" fill="none" stroke="#006E68" stroke-width="3" stroke-linejoin="round"/>
+<path d="M278 640 l-12.0 -6.6000000000000005 l0.0 13.200000000000001 Z" fill="#006E68" stroke="#006E68" stroke-width="1" stroke-linejoin="round"/>
+<text x="290" y="648" font-size="21" fill="#112F40" font-weight="bold">F90009</text>
+<path d="M374 640 L391 640" fill="none" stroke="#006E68" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M397 640 l-12.0 -6.6000000000000005 l0.0 13.200000000000001 Z" fill="#006E68" stroke="#006E68" stroke-width="1" stroke-linejoin="round"/>
+<text x="408" y="648" font-size="21" fill="#112F40" font-weight="bold">X9601</text>
+<path d="M494 640 L513 640" fill="none" stroke="#006E68" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M519 640 l-12.0 -6.6000000000000005 l0.0 13.200000000000001 Z" fill="#006E68" stroke="#006E68" stroke-width="1" stroke-linejoin="round"/>
+<text x="530" y="648" font-size="21" fill="#006E68" font-weight="bold">RET10</text>
+<text x="658" y="648" font-size="20" fill="#112F40">Gate pumps and monitors</text>
+</g>
+<g id="station-F1401" transform="translate(0 0)">
+<circle cx="248" cy="697" r="5" fill="#006E68"/>
+<path d="M248 697 L272 697" fill="none" stroke="#006E68" stroke-width="3" stroke-linejoin="round"/>
+<path d="M278 697 l-12.0 -6.6000000000000005 l0.0 13.200000000000001 Z" fill="#006E68" stroke="#006E68" stroke-width="1" stroke-linejoin="round"/>
+<text x="290" y="705" font-size="21" fill="#112F40" font-weight="bold">F1401</text>
+<path d="M374 697 L391 697" fill="none" stroke="#006E68" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M397 697 l-12.0 -6.6000000000000005 l0.0 13.200000000000001 Z" fill="#006E68" stroke="#006E68" stroke-width="1" stroke-linejoin="round"/>
+<text x="408" y="705" font-size="21" fill="#112F40" font-weight="bold">K90015</text>
+<path d="M494 697 L513 697" fill="none" stroke="#006E68" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M519 697 l-12.0 -6.6000000000000005 l0.0 13.200000000000001 Z" fill="#006E68" stroke="#006E68" stroke-width="1" stroke-linejoin="round"/>
+<text x="530" y="705" font-size="21" fill="#006E68" font-weight="bold">X9640</text>
+<text x="658" y="705" font-size="20" fill="#112F40">COIL12   /   B1401 and U404</text>
+</g>
+<g id="station-F90010" transform="translate(0 0)">
+<rect x="254" y="727" width="698" height="54" fill="#F1F6F7"/>
+<rect x="56" y="734" width="56" height="40" fill="#006E68" rx="6"/>
+<text x="84" y="762" font-size="22" fill="#FFFFFF" font-weight="bold" text-anchor="middle">P4</text>
+<text x="127" y="762" font-size="21" fill="#006E68" font-weight="bold">SYS5</text>
+<path d="M248 754 L248 868" fill="none" stroke="#006E68" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="248" cy="754" r="5" fill="#006E68"/>
+<path d="M248 754 L272 754" fill="none" stroke="#006E68" stroke-width="3" stroke-linejoin="round"/>
+<path d="M278 754 l-12.0 -6.6000000000000005 l0.0 13.200000000000001 Z" fill="#006E68" stroke="#006E68" stroke-width="1" stroke-linejoin="round"/>
+<text x="290" y="762" font-size="21" fill="#112F40" font-weight="bold">F90010</text>
+<path d="M374 754 L391 754" fill="none" stroke="#006E68" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M397 754 l-12.0 -6.6000000000000005 l0.0 13.200000000000001 Z" fill="#006E68" stroke="#006E68" stroke-width="1" stroke-linejoin="round"/>
+<text x="408" y="762" font-size="21" fill="#112F40" font-weight="bold">X9602</text>
+<path d="M494 754 L513 754" fill="none" stroke="#006E68" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M519 754 l-12.0 -6.6000000000000005 l0.0 13.200000000000001 Z" fill="#006E68" stroke="#006E68" stroke-width="1" stroke-linejoin="round"/>
+<text x="530" y="762" font-size="21" fill="#006E68" font-weight="bold">OVP5_A</text>
+<text x="658" y="762" font-size="20" fill="#112F40">X9612   /   J7801 and ZERO A</text>
+</g>
+<g id="station-F90011" transform="translate(0 0)">
+<circle cx="248" cy="811" r="5" fill="#006E68"/>
+<path d="M248 811 L272 811" fill="none" stroke="#006E68" stroke-width="3" stroke-linejoin="round"/>
+<path d="M278 811 l-12.0 -6.6000000000000005 l0.0 13.200000000000001 Z" fill="#006E68" stroke="#006E68" stroke-width="1" stroke-linejoin="round"/>
+<text x="290" y="819" font-size="21" fill="#112F40" font-weight="bold">F90011</text>
+<path d="M374 811 L391 811" fill="none" stroke="#006E68" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M397 811 l-12.0 -6.6000000000000005 l0.0 13.200000000000001 Z" fill="#006E68" stroke="#006E68" stroke-width="1" stroke-linejoin="round"/>
+<text x="408" y="819" font-size="21" fill="#112F40" font-weight="bold">X9603</text>
+<path d="M494 811 L513 811" fill="none" stroke="#006E68" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M519 811 l-12.0 -6.6000000000000005 l0.0 13.200000000000001 Z" fill="#006E68" stroke="#006E68" stroke-width="1" stroke-linejoin="round"/>
+<text x="530" y="819" font-size="21" fill="#006E68" font-weight="bold">OVP5_B</text>
+<text x="658" y="819" font-size="20" fill="#112F40">X9613   /   J7811 and ZERO B</text>
+</g>
+<g id="station-F9601" transform="translate(0 0)">
+<rect x="254" y="841" width="698" height="54" fill="#F1F6F7"/>
+<circle cx="248" cy="868" r="5" fill="#006E68"/>
+<path d="M248 868 L272 868" fill="none" stroke="#006E68" stroke-width="3" stroke-linejoin="round"/>
+<path d="M278 868 l-12.0 -6.6000000000000005 l0.0 13.200000000000001 Z" fill="#006E68" stroke="#006E68" stroke-width="1" stroke-linejoin="round"/>
+<text x="290" y="876" font-size="21" fill="#112F40" font-weight="bold">F9601</text>
+<path d="M374 868 L391 868" fill="none" stroke="#006E68" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M397 868 l-12.0 -6.6000000000000005 l0.0 13.200000000000001 Z" fill="#006E68" stroke="#006E68" stroke-width="1" stroke-linejoin="round"/>
+<text x="408" y="876" font-size="21" fill="#112F40" font-weight="bold">X9604</text>
+<path d="M494 868 L513 868" fill="none" stroke="#006E68" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M519 868 l-12.0 -6.6000000000000005 l0.0 13.200000000000001 Z" fill="#006E68" stroke="#006E68" stroke-width="1" stroke-linejoin="round"/>
+<text x="530" y="876" font-size="21" fill="#006E68" font-weight="bold">V5</text>
+<text x="658" y="876" font-size="20" fill="#112F40">X9614   /   Control, SAFE5, CAN</text>
+</g>
+<g id="station-F9602" transform="translate(0 0)">
+<rect x="56" y="905" width="56" height="40" fill="#006E68" rx="6"/>
+<text x="84" y="933" font-size="22" fill="#FFFFFF" font-weight="bold" text-anchor="middle">P5</text>
+<text x="127" y="933" font-size="21" fill="#006E68" font-weight="bold">SYS3V3</text>
+<path d="M248 925 L272 925" fill="none" stroke="#006E68" stroke-width="3" stroke-linejoin="round"/>
+<path d="M278 925 l-12.0 -6.6000000000000005 l0.0 13.200000000000001 Z" fill="#006E68" stroke="#006E68" stroke-width="1" stroke-linejoin="round"/>
+<text x="290" y="933" font-size="21" fill="#112F40" font-weight="bold">F9602</text>
+<path d="M374 925 L391 925" fill="none" stroke="#006E68" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M397 925 l-12.0 -6.6000000000000005 l0.0 13.200000000000001 Z" fill="#006E68" stroke="#006E68" stroke-width="1" stroke-linejoin="round"/>
+<text x="408" y="933" font-size="21" fill="#112F40" font-weight="bold">X9605</text>
+<path d="M494 925 L513 925" fill="none" stroke="#006E68" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M519 925 l-12.0 -6.6000000000000005 l0.0 13.200000000000001 Z" fill="#006E68" stroke="#006E68" stroke-width="1" stroke-linejoin="round"/>
+<text x="530" y="933" font-size="21" fill="#006E68" font-weight="bold">V3V3</text>
+<text x="658" y="933" font-size="20" fill="#112F40">X9615   /   MCU and SAFE3</text>
+</g>
+<g id="station-F9603" transform="translate(0 0)">
+<rect x="254" y="955" width="698" height="54" fill="#F1F6F7"/>
+<rect x="56" y="962" width="56" height="40" fill="#006E68" rx="6"/>
+<text x="84" y="990" font-size="22" fill="#FFFFFF" font-weight="bold" text-anchor="middle">P6</text>
+<text x="127" y="990" font-size="21" fill="#006E68" font-weight="bold">SYS10V5</text>
+<path d="M248 982 L272 982" fill="none" stroke="#006E68" stroke-width="3" stroke-linejoin="round"/>
+<path d="M278 982 l-12.0 -6.6000000000000005 l0.0 13.200000000000001 Z" fill="#006E68" stroke="#006E68" stroke-width="1" stroke-linejoin="round"/>
+<text x="290" y="990" font-size="21" fill="#112F40" font-weight="bold">F9603</text>
+<path d="M374 982 L391 982" fill="none" stroke="#006E68" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M397 982 l-12.0 -6.6000000000000005 l0.0 13.200000000000001 Z" fill="#006E68" stroke="#006E68" stroke-width="1" stroke-linejoin="round"/>
+<text x="408" y="990" font-size="21" fill="#112F40" font-weight="bold">X9606</text>
+<path d="M494 982 L513 982" fill="none" stroke="#006E68" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M519 982 l-12.0 -6.6000000000000005 l0.0 13.200000000000001 Z" fill="#006E68" stroke="#006E68" stroke-width="1" stroke-linejoin="round"/>
+<text x="530" y="990" font-size="21" fill="#006E68" font-weight="bold">V10_AUX</text>
+<text x="658" y="990" font-size="20" fill="#112F40">X9616   /   J670 to J570 to U501</text>
+</g>
+<text x="56" y="1049" font-size="21" fill="#486172">The fan and relay branch has no reserve. X9617 monitors both OVP outputs on V3V3.</text>
+<text x="56" y="1082" font-size="21" fill="#486172">Separate fuses cannot prevent a SYS5 source fault from reaching both OVP channels.</text>
+</g>
+<g id="sense-and-drive" transform="translate(0 0)">
+<text x="1011" y="589" font-size="30" fill="#112F40" font-weight="bold">Floating gate pumps</text>
+<text x="1011" y="629" font-size="22" fill="#486172">RET10 supplies three source-referenced drives.</text>
+<rect x="1008" y="659" width="615" height="48" fill="#EFEAF7"/>
+<text x="1024" y="691" font-size="21" fill="#65448B" font-weight="bold">X9650</text>
+<text x="1130" y="691" font-size="21" fill="#112F40">Input</text>
+<path d="M1220 684 L1254 684" fill="none" stroke="#65448B" stroke-width="3" stroke-linejoin="round"/>
+<path d="M1260 684 l-12.0 -6.6000000000000005 l0.0 13.200000000000001 Z" fill="#65448B" stroke="#65448B" stroke-width="1" stroke-linejoin="round"/>
+<text x="1281" y="691" font-size="21" fill="#65448B" font-weight="bold">ISO_GATE   /   ISO_SRC</text>
+<text x="1024" y="741" font-size="21" fill="#65448B" font-weight="bold">X9651</text>
+<text x="1130" y="741" font-size="21" fill="#112F40">Local</text>
+<path d="M1220 734 L1254 734" fill="none" stroke="#65448B" stroke-width="3" stroke-linejoin="round"/>
+<path d="M1260 734 l-12.0 -6.6000000000000005 l0.0 13.200000000000001 Z" fill="#65448B" stroke="#65448B" stroke-width="1" stroke-linejoin="round"/>
+<text x="1281" y="741" font-size="21" fill="#65448B" font-weight="bold">LOCG   /   LOCSS</text>
+<rect x="1008" y="759" width="615" height="48" fill="#EFEAF7"/>
+<text x="1024" y="791" font-size="21" fill="#65448B" font-weight="bold">X9652</text>
+<text x="1130" y="791" font-size="21" fill="#112F40">Tee</text>
+<path d="M1220 784 L1254 784" fill="none" stroke="#65448B" stroke-width="3" stroke-linejoin="round"/>
+<path d="M1260 784 l-12.0 -6.6000000000000005 l0.0 13.200000000000001 Z" fill="#65448B" stroke="#65448B" stroke-width="1" stroke-linejoin="round"/>
+<text x="1281" y="791" font-size="21" fill="#65448B" font-weight="bold">TAPG   /   TAPSS</text>
+<text x="1011" y="851" font-size="22" fill="#65448B" font-weight="bold">Keep all three floating sources off P2.</text>
+<text x="1011" y="910" font-size="28" fill="#112F40" font-weight="bold">Independent return proof</text>
+<text x="1011" y="952" font-size="22" fill="#112F40">X9661 senses P2 at high impedance. PATH_TEST</text>
+<text x="1011" y="984" font-size="22" fill="#112F40">must establish continuity before X9620 trusts P2_OK.</text>
+<text x="1011" y="1034" font-size="22" fill="#112F40">Isolate high-impedance jaw sensing at X9621 and</text>
+<text x="1011" y="1066" font-size="22" fill="#112F40">the clock inputs. Never route power through</text>
+<text x="1011" y="1098" font-size="22" fill="#112F40">a shield, Kelvin lead or signal return.</text>
+</g>
+<path d="M56 1121 L1624 1121" fill="none" stroke="#D1DFE3" stroke-width="2" stroke-linejoin="round"/>
+<text x="56" y="1161" font-size="21" fill="#486172">X blocks are proposals. Keep all inhibits open. Wiring, mechanical fit and fault response remain unverified.</text>
+<text x="1624" y="1161" font-size="21" fill="#112F40" font-weight="bold" text-anchor="end">02   /   design/shared-rails</text>
+</g>
+</g>
+</svg>

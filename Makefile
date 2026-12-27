@@ -16,6 +16,9 @@ layout:
 electronics:
 	cd electronics && "$(KICAD_PYTHON)" -B verify.py
 	"$(KICAD_PYTHON)" -B electronics/check_projects.py
+	"$(KICAD_PYTHON)" -B electronics/distribution/check.py --cad
+	@set -eu; scratch=$$(mktemp -d); trap 'rm -rf -- "$$scratch"' EXIT; \
+	  "$(KICAD_PYTHON)" -B electronics/distribution/Assembly/build.py --check --cad "$$scratch/variant"
 	if test -f electronics/extra_rules.py; then python3 -B electronics/extra_rules.py; fi
 
 mechanical:

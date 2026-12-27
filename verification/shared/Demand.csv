@@ -1,0 +1,27 @@
+location,load,units,SYS12,SYS5,SYS3V3,SYS10V5,compact_W,allocation
+H,HEAD_5V,1,0,0,1,0,1,Supervisor and panel incl overhead
+H,BUS_5V,1,0,0,0.400000,0,0.400000,Supervisor U2103 U2120..22 and limits incl reserve
+H,RUN5_A,1,0,0.500000,0,0,0.500000,U2607
+H,RUN5_B,1,0,0.500000,0,0,0.500000,U2608
+H,CAN_HEAD,1,0,0.750000,0,0,0.750000,U2201
+H,CLK_RAW,1,0,1.230000,0.020000,0,1.250000,ClockHead and isolated sidecar receivers
+H,BR12,1,0.720000,0.240000,0,0,0.960000,Brake gate comparator and proof
+H,MON_RAW,1,0.600000,0.960000,0,0,1.560000,Monitor and redesigned AC measurement
+H,DOCK12,1,0.240000,0.180000,0,0,0.420000,Dock excitation and window
+H,HEALTH12,1,0.240000,0.180000,0,0,0.420000,Health excitation and window
+H,CUT12_A,1,0.240000,0.180000,0,0,0.420000,Cut A and zero proof A
+H,CUT12_B,1,0.240000,0.180000,0,0,0.420000,Cut B and zero proof B
+H,Inverter coils RFQ,1,2.400000,0,0,0,2.400000,K90002 K90004 new switched feed
+H,Other head actuators RFQ,1,2.400000,0,0,0,2.400000,Additional reserve for unknown actuator loads
+H,Head overhead,1,0.600000,0,0,0,0.600000,Guard and discharge reserve
+S,Control R1 incl U8103,3,0,1,2.950000,1.050000,15.000000,Includes U501 gate drive once
+S,"Safety, two ADC islands",3,0.360000,0.600000,1.200000,0,6.480000,Includes redesigned jaw sensing and control
+S,CAN_5V,3,0,0.600000,0,0,1.800000,U707
+S,OVP5_A,3,0,0.200000,0,0,0.600000,J7801 and zero proof A
+S,OVP5_B,3,0,0.200000,0,0,0.600000,J7811 and zero proof B
+S,ISO12,3,0.480000,0,0,0,1.440000,Replacement input gate drive allowance
+S,Tee replacement,3,0.249600,0,0,0,0.748800,Prior driver input allowance before U8107 losses
+S,Fan,3,2.760000,0,0,0,8.280000,B1401
+S,Coils and drivers,3,2.400000,0,0,0,7.200000,U404 K401 K402
+S,Fan branch overhead,3,0.060000,0,0,0,0.180000,5 mA allowance
+S,Other station actuators RFQ,3,2.400000,0,0,0,7.200000,K501 port and contact hardware reserve

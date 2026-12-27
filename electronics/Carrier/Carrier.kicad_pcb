@@ -84,12 +84,13 @@
 	)
 	(net 0 "")
 	(net 1 "/AUX_R")
-	(net 2 "/BUS_RET")
+	(net 2 "/PRI_RET")
 	(net 3 "/EN_Q_N")
 	(net 4 "/RUN12")
-	(net 5 "/RUN_IN")
+	(net 5 "/VIN_PRI")
+	(net 7 "/EN_DRIVE_N")
 	(net 6 "unconnected-(U2501-TRIM-Pad6)")
-	(footprint "Carrier:Quarter"
+	(footprint "Carrier:CQB100W8"
 		(layer "F.Cu")
 		(uuid "db02ecb2-b1ba-4cf4-9145-c6ef49d853f3")
 		(at 130 71)
@@ -105,7 +106,7 @@
 				)
 			)
 		)
-		(property "Value" "iQE48017A120V-001-R"
+		(property "Value" "CQB100W8-36S12N"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -145,8 +146,8 @@
 		(sheetfile "Carrier.kicad_sch")
 		(attr through_hole)
 		(fp_rect
-			(start -29.145 -18.605)
-			(end 29.145 18.605)
+			(start -28.95 -18.4)
+			(end 28.95 18.4)
 			(stroke
 				(width 0.12)
 				(type default)
@@ -161,7 +162,7 @@
 			(drill 1.25)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net 5 "/RUN_IN")
+			(net 5 "/VIN_PRI")
 			(pinfunction "VIN_P")
 			(pintype "passive")
 			(uuid "8fce61f3-54ed-432e-818f-adce28735974")
@@ -183,7 +184,7 @@
 			(drill 1.25)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net 2 "/BUS_RET")
+			(net 2 "/PRI_RET")
 			(pinfunction "VIN_N")
 			(pintype "passive")
 			(uuid "fed72249-5c92-4796-a17b-0d0952afab56")
@@ -244,7 +245,7 @@
 			(uuid "5304e7a8-bef1-474f-aaec-b9757c1f5b9f")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/Quarter.step"
+		(model "${KIPRJMOD}/CQB100W8.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -328,7 +329,7 @@
 			(at 1 0)
 			(size 1.15 1.35)
 			(layers "B.Cu" "B.Mask")
-			(net 2 "/BUS_RET")
+			(net 7 "/EN_DRIVE_N")
 			(pinfunction "P2")
 			(pintype "passive")
 			(uuid "d46c65ab-9429-4bad-8ae8-85f9cd852734")
@@ -398,10 +399,80 @@
 			(at 0 0)
 			(size 3.2 6)
 			(layers "B.Cu" "B.Mask")
-			(net 2 "/BUS_RET")
+			(net 2 "/PRI_RET")
 			(pinfunction "P1")
 			(pintype "passive")
 			(uuid "d47653af-b918-402b-826e-c1266778b037")
+		)
+		(embedded_fonts no)
+	)
+	(footprint "Carrier:Wire"
+		(layer "B.Cu")
+		(uuid "a363f4bd-84bb-44f9-9c80-0cffb4268f9a")
+		(at 112 67)
+		(property "Reference" "J9005"
+			(at 0 0 180)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "bcc91eaa-88e1-4f15-8b4e-16a691bc41fd")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Value" "Boundary"
+			(at 0 0 180)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "336b53be-3171-4eb2-8313-7673aa1060cb")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 180)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "fd19735b-6ffb-4696-94c2-c74a2416010a")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 180)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "ffbc52ce-7db8-4b71-bc04-d18604f87a91")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(path "/8f4069d7-3a3b-4659-8be2-c3f429deae96")
+		(sheetfile "Carrier.kicad_sch")
+		(attr smd exclude_from_pos_files exclude_from_bom)
+		(pad "1" smd rect
+			(at 0 0)
+			(size 3.2 6)
+			(layers "B.Cu" "B.Mask")
+			(net 7 "/EN_DRIVE_N")
+			(pinfunction "P1")
+			(pintype "passive")
+			(uuid "8c3ebdad-ec32-4e2f-9933-cbc99163fcf5")
 		)
 		(embedded_fonts no)
 	)
@@ -468,7 +539,7 @@
 			(at 0 0)
 			(size 3.2 6)
 			(layers "B.Cu" "B.Mask")
-			(net 5 "/RUN_IN")
+			(net 5 "/VIN_PRI")
 			(pinfunction "P1")
 			(pintype "passive")
 			(uuid "665e10b7-fbb4-453f-95f5-ba6491cedb5e")
@@ -655,7 +726,7 @@
 		(layer "Edge.Cuts")
 		(uuid "ca5f553f-9ea8-4eea-8b70-89525f72d17c")
 	)
-	(gr_text "S05   /   I1   /   HOLD"
+	(gr_text "S05   /   M1   /   HOLD"
 		(at 130 82 0)
 		(layer "B.SilkS")
 		(uuid "026cf14e-4574-4e17-85c7-f245c4bdc133")
@@ -668,7 +739,7 @@
 		)
 	)
 	(gr_text "R2504"
-		(at 109.5 68 0)
+		(at 107.8 68 0)
 		(layer "B.SilkS")
 		(uuid "0b7ca61c-e5c9-45cb-92d0-1e02ba9d45d2")
 		(effects
@@ -679,7 +750,7 @@
 			(justify mirror)
 		)
 	)
-	(gr_text "48-"
+	(gr_text "IN-"
 		(at 117 51.65 0)
 		(layer "B.SilkS")
 		(uuid "54218717-2e34-43a4-9e6b-5ec000e9beda")
@@ -691,7 +762,19 @@
 			(justify mirror)
 		)
 	)
-	(gr_text "48+"
+	(gr_text "EN"
+		(at 112 62.65 0)
+		(layer "B.SilkS")
+		(uuid "ec1adc76-6f0a-48a8-aa20-ef2bd84ba435")
+		(effects
+			(font
+				(size 0.93 0.93)
+				(thickness 0.15)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "IN+"
 		(at 111 51.65 0)
 		(layer "B.SilkS")
 		(uuid "7340db19-b430-4ba7-8f93-b50a02059d7d")
@@ -786,23 +869,23 @@
 	(segment
 		(start 110.5 78.62)
 		(end 111 78.62)
-		(width 2)
+		(width 3)
 		(layer "B.Cu")
 		(net 2)
 		(uuid "08ae2880-2620-459c-8391-0197c3d35898")
 	)
 	(segment
 		(start 110.5 71)
-		(end 110.5 78.62)
+		(end 110.5 70.5)
 		(width 0.35)
 		(layer "B.Cu")
-		(net 2)
+		(net 7)
 		(uuid "1a9c3ca7-b4e4-49ba-9ec7-ad2b19d46c74")
 	)
 	(segment
 		(start 104.6 78.62)
 		(end 110.5 78.62)
-		(width 2)
+		(width 3)
 		(layer "B.Cu")
 		(net 2)
 		(uuid "2369baee-86bf-48e8-9c47-9d8fde2c8626")
@@ -810,7 +893,7 @@
 	(segment
 		(start 111 78.62)
 		(end 117 72.62)
-		(width 2)
+		(width 3)
 		(layer "B.Cu")
 		(net 2)
 		(uuid "75406cb7-0948-4e82-a6f0-7a364be486fa")
@@ -818,7 +901,7 @@
 	(segment
 		(start 117 72.62)
 		(end 117 56)
-		(width 2)
+		(width 3)
 		(layer "B.Cu")
 		(net 2)
 		(uuid "8a420a82-45cc-47d0-a58a-f442a3a64bf5")
@@ -858,7 +941,7 @@
 	(segment
 		(start 111 56.98)
 		(end 111 56)
-		(width 2)
+		(width 3)
 		(layer "B.Cu")
 		(net 5)
 		(uuid "e188f65a-2233-486f-b040-88f7348f6651")
@@ -866,7 +949,7 @@
 	(segment
 		(start 104.6 63.38)
 		(end 111 56.98)
-		(width 2)
+		(width 3)
 		(layer "B.Cu")
 		(net 5)
 		(uuid "e5a1f524-03c6-4616-83ec-f254ec4a7a3f")
@@ -938,4 +1021,6 @@
 		)
 	)
 	(embedded_fonts no)
+	(segment (start 110.5 70.5)(end 112 69)(width 0.35)(layer "B.Cu")(net 7)(uuid "0975201b-3863-4602-af4c-f4d6bbcb682e"))
+	(segment (start 112 69)(end 112 67)(width 0.35)(layer "B.Cu")(net 7)(uuid "d2ff00a9-7804-49e3-bc4c-9b5ca55fdb8c"))
 )

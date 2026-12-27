@@ -1,0 +1,50 @@
+Superseded,Shared
+CONTROL DP1,CONTROL SR1
+DP1    /     HOLD,SR1    /     HOLD
+Dedicated gate bias,Shared gate bias via J670
+Retained 10.5 V input,Shared V5 and V3V3
+V5 and V3V3 conversion,J7451 5 V   /   J7453 3.345 V
+SUPERVISOR R0,SUPERVISOR SR
+RUN_EN links open. Separate 5 V islands. One CAN termination.,RUN_EN links open. Guarded 5 V taps. One CAN termination.
+06  Isolated bus metering and overlimit,06  Bus metering and overlimit
+BUS_RET island. Only fused Kelvin taps. No trunk current on PCB.,BUS_RET at head. Fused Kelvin taps. No trunk current on PCB.
+See Ports.csv for every terminal and Pins.csv for the canonical pin map.,See Assembly/Handoff.csv and the shared terminal map.
+Battery-side fan and coil supply,Shared fan and coil supply
+Precede this stage with F1401 and K90015. Keep the isolated retained supply independent. No operating point is approved.,SYS12 via F1401 and K90015. Use U90170 downstream. Old buck-boost is DNP. No operating point is approved.
+02    /    12 V BUCK-BOOST,02    /    BUCK-BOOST DNP
+VCC and PVCC share a short local connection.,FAN_SW feeds U90170.8 and .9 directly.
+Keep BIAS_ALLOW low without positive proof. K90015 must interrupt the,Keep the bias links open. K90015 must interrupt the unheld SYS12
+"battery feed even if RUN sticks high. Verify discharge, output faults,","feed if the eFuse fails short. Verify discharge, output faults,"
+"Check U90145 case loss at full coil pickup, fan stall and hot restart.","Check U90170 case loss at full coil pickup, fan stall and hot restart."
+Floating tee drive,Tee drive retirement
+Two-wire operation isolates TAPSS. Do not return the secondary to TEE_N or PGND.,See SharedStation X9652. Keep TAPSS separate from PGND and P2.
+U90137 draws bias from retained RET10.,U90137 and U90138 are DNP.
+U90138    /    ISOLATION,U90138    /    DNP
+"Meet both EN edges at ≥65 V/ms,","X9652 needs an active veto,"
+including loss of RET10. Verify the,passive turn-off and protection
+1k load at high line and temperature.,against loss of RET10.
+C90195 must stay within 220–330 nF.,Retain R90201 at TAPEN.
+Use matched dielectric and tolerance.,Use a source-referenced drive.
+Require effective C90194 ≥ 3 × C90193.,Retain R90202 at the gates.
+K90011 still breaks TEE_N.,K90011 DNP. P2 permanent.
+The input cutoff keeps its own U90130 and U90131.,Input cutoff via X9650. U90130 and U90131 DNP.
+M08 and M13 / both supplies and both poles,M08 and M13 / protected positive and permanent P2
+J104.2 returns on TEE_N,J104.2 returns to P2
+via K90011. See sheet 1.,via W9601. K90011 DNP.
+Separate meter and brake feeds,Meter and brake retirements
+TWO ISOLATED OUTPUTS,OLD OUTPUTS DNP
+A meter fault must not take down brake bias. Prove selectivity upstream of each converter.,See SharedHead for guarded feeds. Prove selectivity and independent brake action.
+ISOLATED OUTPUTS SHARE BUS_RET,FORMER OUTPUTS   /   DNP
+U90007 feeds J2101 and U2110. No branch,U92009 feeds J2101. U2110 is DNP.
+connects the supervisor load to BR5.,Keep the meter separate from BR5.
+Keep NC pins 9 and 11 open.,Remove the old 5 V feed.
+U90010 powers the direct brake path and U90011.,U92001 and U92003 supply the brake.
+HOLD12 remains a shared failure point.,SYS12 remains a shared failure point.
+"The 412R brake load remains. Verify discharge, backfeed and","Remove the old 412R load. Verify discharge, backfeed and"
+both sides of each isolated barrier. No timed release.,all independent proof points. No timed release.
+S05 / isolated normal and protected service feeds,S05 / legacy feeds DNP. See SharedHead ColdSwitch and CarrierFeed
+M02N / isolated clamp acquisition,M02N / DNP acquisition. See X9621
+M02P / isolated clamp acquisition,M02P / DNP acquisition. See X9621
+H03 / separate floating window channels,H03 / separate window channels
+"S08 / simultaneous load meter, guarded mains side",S08 / former mains meter DNP. See T94010
+M08 / three independent protected tees,M08 / protected feeds from SharedStation

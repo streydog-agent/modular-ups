@@ -2,6 +2,8 @@
 
 **HOLD.** The new pickups reduce modeled switch temperatures. The station still misses the 60 °C body target at 240 W and at an equal share of 450 W AC with a 35 °C intake. Even the cases that clear the temperature screens require measured flow, proven insulation, mechanical control and independent protection. No energized test, build or rating is authorized. Keep JP602, R535, R546, R8405 and R8408 open.
 
+**Auxiliary revision.** [Loads.csv](Loads.csv), [Allocations.csv](Allocations.csv) and the coupled runs below retain the previous supply allocations for comparison. The [updated rail review](../domains/README.md) supersedes their auxiliary topology and active bias estimates. At low line the local fan and coil branch can draw more than the old allowance. Do not scale the thermal results into an operating point. Re-run with measured electrical losses, installed thermal paths, hot contacts, startup and failed flow before making a thermal decision.
+
 ## What changed
 
 The two AGP2923-103KL windings now connect at their own slotted Power terminals inside the existing pitch. Both have a dedicated floor path. All four FETs use a shared copper cap and individual ceramic drain pickups. The two low-side drain fields also feed a stepped copper shoe below Power. The fan gets a relieved cover and inlet seal. Thirty-five thin fins fit within the existing duct. These are [modeled parts](../../mechanical/reports/Source.csv) in the assembled station.

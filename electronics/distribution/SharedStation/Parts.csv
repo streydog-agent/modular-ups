@@ -1,0 +1,11 @@
+Ref,Candidate_MPN,Units_per_station,Grade_or_task,Status,Role
+R9670,WSK25122L000DEA,1,2 mΩ Kelvin. Verify insertion drop and hot limit.,HOLD,Sum all module 1 startup plus boost currents before the split.
+F9671,OPEN,1,"12 A trial, ≥60 V DC, interrupt and I²t qualification required.",HOLD,At J101 near the shunt. Coordinate with the jaw fuse and combined draw.
+K9671,OPEN,1,"Mechanical two-pole normally open, mirror indications, DC under-load release.",HOLD,Requires the head-only key. Hold to start. Release isolates the tap.
+Q9671,BSC035N10NS5ATMA1,1,"100 V, verify hot gate and surge stress.",HOLD,Common-source reverse and timeout cutoff.
+Q9672,BSC035N10NS5ATMA1,1,"100 V, verify hot gate and surge stress.",HOLD,Common-source reverse and timeout cutoff.
+R9671,OPEN,1,"47 kΩ ±1%, check discharging time.",HOLD,Bias off in addition to active gate discharge.
+J9671,OPEN,1,"Two-pole shrouded keyed blind mate, 1 positive, 2 negative.",HOLD,Only J91005 at head can enable. Preserve clearance under skew and partial insertion.
+S9671,OPEN,1,Passive keyed pack profile selection.,HOLD,"Reject missing, invalid or unknown current entitlement."
+X9671,OPEN,1,"Self-powered profile window, signed current cutoff, manual reset, 30 s maximum.",HOLD,Protect both shunt sense lines and guard both poles. Use a fresh edge and latch fault.
+X9672,OPEN,1,Isolated current and per-pole off-state proof.,HOLD,POST_OK gates the station. Transmit COLD_CLEAR to the head after release.

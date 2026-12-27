@@ -1,12 +1,46 @@
-# Modular UPS · DP2 · Direct-mounted inductors
+# Modular UPS · Module 1 startup
 
-DP2 mounts both inductors on the underside of the Power board. The modeled parts fit at nominal dimensions. At a 35 °C inlet, the floor under the windings exceeds the 60 °C limit in the shared 450 W AC trial.
+The head has **one converter each for 12 V, 5 V, 3.3 V and 10.5 V** for the entire three-station kit. All three stations keep their battery-specific 48 V boost stage and two boards. There are no separate safety supplies. The new P2 bus negative is permanent. **K90011 is removed.** Both battery contactors still switch both poles.
 
-**Engineering HOLD · 0 units, 0 J.** Keep JP602, R535, R546, R8405 and R8408 open. No purchasing, fabrication, assembly, programming, battery connection or power. [Requirements and release status](docs/requirements.md)
+**Engineering HOLD · 0 units, 0 J.** No procurement, fabrication, assembly, programming, battery connection or power. Keep every inhibit open. The proposed six-way power interface must **never mate with the old harness**. P4 now carries +5 V where the old interface had a return. [Requirements and release status](docs/requirements.md)
 
-## Open the hardware
+## Review the startup design
 
-Three independent battery stations share a nominal 48 V bus. Each station uses the same Power and Control boards. The head and coded tail are shared. Open the projects in KiCad 9 and the assemblies in FreeCAD 1.0.
+The first battery powers the controller through the head-only keyed contact. The supervisor establishes the 100 kHz clock and selects a qualified boost stage. The same [Cincon 9–75 V converter](electronics/Carrier/Carrier.kicad_pro) then transfers to the regulated 48 V bus. A second pack can supply the first boost while the first pack remains the sole startup source.
+
+[Sequence and limits](docs/startup.md) · [Handoff plot](verification/start/Transfer.svg) · [Source and fault checks](verification/start/README.md) · [Routed carrier schematic](electronics/drawings/Carrier-Schematic.pdf) · [FreeCAD dock](mechanical/Startup.FCStd) · [STEP](mechanical/Startup.step)
+
+[![Controller, carrier and repeatable battery contact](mechanical/views/Startup.png)](mechanical/Startup.md)
+
+## Trace the power domains
+
+[![Four shared auxiliary rails on a six-way trunk with one common high-current bus return](docs/PowerDomains.svg)](docs/PowerDomains.svg)
+
+[Electrical handoff](electronics/distribution/README.md) · [Design review](docs/design.md#auxiliary-power) · [Sizing and fault limits](verification/shared/README.md) · [Loss cases](electronics/distribution/Failure.csv) · [FreeCAD package review](mechanical/Shared.md)
+
+| Current proposal | Open in KiCad 9 | Inspect |
+| --- | --- | --- |
+| One head | [SharedHead](electronics/distribution/SharedHead/SharedHead.kicad_pro) | [Schematic](electronics/drawings/SharedHead-Schematic.pdf) · [Rail selection and limits](electronics/distribution/SharedHead/README.md) |
+| Repeat at each station | [SharedStation](electronics/distribution/SharedStation/SharedStation.kicad_pro) | [Schematic](electronics/drawings/SharedStation-Schematic.pdf) · [Terminal map](electronics/distribution/Pins.csv) |
+| Board and interface changes | [Generate the review variant](electronics/distribution/Assembly/) | [Population changes](electronics/distribution/Assembly/Population.csv) · [Supply disposition](verification/shared/Migration.csv) |
+
+The four stages share a failure path. A sustained loss of the head’s 12 V feed can disable every rail, including both protection channels and their monitors. Startup, interruption without control power, isolation, voltage margins, cooling and installation remain open. The new distribution has no routed host.
+
+## Inspect the fuse bay
+
+Each DP2 station has two front-panel fuseholders under a hinged cover. **F501** is on the left at the source end. **F1101** is on the right at the bus tee. A slotted carrier brings each 10 A cartridge out through the front while both boards and the cooler stay in place.
+
+| Closed · [Source.FCStd](mechanical/Source.FCStd) | F501 withdrawn · [Service.FCStd](mechanical/Service.FCStd) |
+| --- | --- |
+| ![Front of the station with the captive cover below J101](mechanical/views/Front.png) | ![Open cover, left carrier and ceramic cartridge withdrawn, right carrier seated](mechanical/views/Service.png) |
+
+Open [Disconnect.kicad_pro](electronics/interfaces/Disconnect/Disconnect.kicad_pro) in KiCad 9 and select **Fuses** in the sheet tree. The [schematic PDF](electronics/drawings/Fuse-Schematic.pdf) follows the same left-to-right path through J104.1. See the [terminal map](electronics/interfaces/README.md#station-fuses), [access checks](mechanical/reports/FuseAccess.csv) and [selection, cost and fault study](verification/fuses/README.md).
+
+**Cold service only.** The captive screw holds the cover shut. There is no cover interlock. A stopped station can still receive power from the bus, and ZERO_A and ZERO_B miss both outer fuse nodes. [Independent proof of isolation](docs/requirements.md#fuse-service) remains unresolved. Never remove a live fuse.
+
+## Base hardware and mechanical references
+
+Carrier includes the routed wide-input replacement and its separate enable. The other five routed projects remain **inputs** to the review variant. Their original population and the old interface pinouts are superseded for shared power. The base FreeCAD 1.0 assemblies retain earlier cables, K90011 space and regulator allowances. The [shared-rail envelope study](mechanical/Shared.md) derives separate head package and lead gauges from the packed assembly. The return route, connectors and complete harness still need space.
 
 | Board | Copies | Open in KiCad | Purpose |
 | --- | ---: | --- | --- |
@@ -17,15 +51,13 @@ Three independent battery stations share a nominal 48 V bus. Each station uses t
 | Carrier | 1 | [Carrier.kicad_pro](electronics/Carrier/Carrier.kicad_pro) | Auxiliary supply carrier |
 | Tail | 1 | [Tail.kicad_pro](electronics/Tail/Tail.kicad_pro) | End termination |
 
-[One station](mechanical/Source.FCStd) · [Packed kit](mechanical/Packed.FCStd) · [Deployed kit](mechanical/Deployed.FCStd) · [Station STEP](mechanical/Source.step) · [Assembly guide](mechanical/README.md) · [Housing models](mechanical/parts/)
-
-![Cutaway of one DP2 station showing the two boards and winding supports](mechanical/views/Station.png)
+[Packed kit](mechanical/Packed.FCStd) · [Deployed kit](mechanical/Deployed.FCStd) · [Station STEP](mechanical/Source.step) · [Assembly guide](mechanical/README.md) · [Housing models](mechanical/parts/)
 
 ## Review and change the design
 
 * **Design review** · [Findings and open risks](docs/design.md) · [Cooling](verification/thermal/) · [Mounting drawing](electronics/drawings/Power-Mounting.pdf) · [Insertion gauge](verification/review/Gauge.FCStd)
-* **Electronics** · [Board guide](electronics/README.md) · [Station parts](electronics/Parts.csv) · [Pad map](electronics/Pins.csv) · [Interface schematics](electronics/interfaces/) · [Component pricing](verification/magnetics/)
+* **Electronics** · [Board guide](electronics/README.md) · [Base board parts](electronics/Parts.csv) · [Base interface parts](electronics/interfaces/Parts.csv) · [Pad map](electronics/Pins.csv) · [Interface schematics](electronics/interfaces/) · [Magnetics pricing](verification/magnetics/)
 * **Controls** · [Firmware guide](firmware/README.md) · [Phase timing](firmware/sync/Timing.svg) · [Board connections](firmware/sync/Pairs.csv)
 * **Offline checks** · Run `make check` from the repository root. See [tool setup and verification](docs/workflow.md#offline-checks) for the full suite.
 
-[DP1 baseline](https://github.com/streydog-agent/modular-ups/tree/design/dp1) · [Compare DP1 → DP2](https://github.com/streydog-agent/modular-ups/compare/design%2Fdp1...design%2Fdp2) · [Git workflow and earlier records](docs/workflow.md) · [GitHub issues](https://github.com/streydog-agent/modular-ups/issues)
+This study is on `design/module-one-start`, based on `design/shared-rails` at `755f37c`. It is separate from `main`. [Branch workflow and earlier designs](docs/workflow.md) · [GitHub issues](https://github.com/streydog-agent/modular-ups/issues)

@@ -1,0 +1,17 @@
+gauge,from,to,jacket_mm,length_mm,nearest,gap_mm,approach_mm,residual_mm,status
+BUS_5V,AX_HeadWeb,MECH_Supervisor337,0.8,41.74645,MECH_Supervisor339,1.0,0.45,0.55,HOLD
+BUS_RET,AX_HeadWeb,MECH_Supervisor339,0.8,34.78532,MECH_Lid,0.8,0.45,0.35,HOLD
+head pair,,,,,each other,1.0,0.45,0.55,HOLD
+OD4 feedthrough to MECH_Cooler,,,,,each other,0.25,0.1,0.15,HOLD
+OD4 feedthrough to AX_FanBond,,,,,each other,0.25,0.1,0.15,HOLD
+COIL12,AX_FanWeb,MECH_Fan,1,9.45,AX_FanBond,0.68934,0.45,0.23934,HOLD
+PGND,AX_FanWeb,MECH_Fan,1,9.45,AX_FanBond,0.68934,0.45,0.23934,HOLD
+FAN_RPM,AX_FanWeb,MECH_Fan,1,9.45,AX_FanBond,0.68934,0.45,0.23934,HOLD
+FAN_PWM,AX_FanWeb,MECH_Fan,1,9.45,AX_FanBond,0.68934,0.45,0.23934,HOLD
+sleeve outer web,,,,,OD,0.43934,0.2,0.23934,HOLD
+COIL12 to PGND,,,,,each other,0.5,0.2,0.3,HOLD
+COIL12 to FAN_RPM,,,,,each other,0.5,0.2,0.3,HOLD
+COIL12 to FAN_PWM,,,,,each other,1.12132,0.2,0.92132,HOLD
+PGND to FAN_RPM,,,,,each other,1.12132,0.2,0.92132,HOLD
+PGND to FAN_PWM,,,,,each other,0.5,0.2,0.3,HOLD
+FAN_RPM to FAN_PWM,,,,,each other,0.5,0.2,0.3,HOLD

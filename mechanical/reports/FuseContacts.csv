@@ -1,0 +1,52 @@
+a,b,role,gap_mm,status
+FS_FH501_Nut,MECH_Frame,seat or seal,0.0,HOLD
+FS_FH501_Socket,MECH_Frame,seat or seal,0.0,HOLD
+FS_F501_Seal,MECH_Frame,seat or seal,0.0,HOLD
+FS_F501_Seal,FS_Door,seat or seal,0.0,HOLD
+FS_FH501_Seat,FS_F501_Rear,seat or seal,0.0,HOLD
+FS_FH501_Spring,FS_F501_Front,seat or seal,0.0,HOLD
+FS_FH501_Deep,FS_FH501_DeepJoint,tab to solder,0.0,HOLD
+FS_FH501_DeepJoint,FS_FH501_DeepBoot,boot,0.0,HOLD
+FS_FH501_CapTab,FS_FH501_CapTabJoint,tab to solder,0.0,HOLD
+FS_FH501_CapTabJoint,FS_FH501_CapTabBoot,boot,0.0,HOLD
+FS_FH1101_Nut,MECH_Frame,seat or seal,0.0,HOLD
+FS_FH1101_Socket,MECH_Frame,seat or seal,0.0,HOLD
+FS_F1101_Seal,MECH_Frame,seat or seal,0.0,HOLD
+FS_F1101_Seal,FS_Door,seat or seal,0.0,HOLD
+FS_FH1101_Seat,FS_F1101_Rear,seat or seal,0.0,HOLD
+FS_FH1101_Spring,FS_F1101_Front,seat or seal,0.0,HOLD
+FS_FH1101_Deep,FS_FH1101_DeepJoint,tab to solder,0.0,HOLD
+FS_FH1101_DeepJoint,FS_FH1101_DeepBoot,boot,0.0,HOLD
+FS_FH1101_CapTab,FS_FH1101_CapTabJoint,tab to solder,0.0,HOLD
+FS_FH1101_CapTabJoint,FS_FH1101_CapTabBoot,boot,0.0,HOLD
+MECH_Interfaces009,FS_Relay,T14,0.0,HOLD
+FS_Relay,FS_T14,T14,0.0,HOLD
+FS_T14,FS_FH501_DeepJoint,T14,0.0,HOLD
+FS_FH501_CapTabJoint,FS_T15,T15,0.0,HOLD
+FS_T15,FS_Fork,T15,0.0,HOLD
+FS_Fork,MECH_Interfaces007,T15,0.0,HOLD
+FS_Fork,FS_T16,T16,0.0,HOLD
+FS_T16,FS_FH1101_CapTabJoint,T16,0.0,HOLD
+FS_FH1101_DeepJoint,FS_T17,T17,0.0,HOLD
+FS_T17,FS_Tee,T17,0.0,HOLD
+FS_Tee,MECH_Trunk005,T17,0.0,HOLD
+MECH_Wiring,FS_W01,W01,0.0,HOLD
+FS_W01,W01_J8401,W01,0.0,HOLD
+MECH_Wiring002,FS_W02,W02,0.0,HOLD
+FS_W02,W01_J8402,W02,0.0,HOLD
+FS_Tee,FS_TeeBoot,shoe,0.0,HOLD
+FS_TeeBoot,FS_T17_Guard,shoe,0.0,HOLD
+FS_T17_Guard,FS_T17,shoe,0.0,HOLD
+MECH_Frame,FS_Clevis0,hinge,0.0,HOLD
+FS_Clevis0,FS_Pivot,hinge,0.0,HOLD
+FS_Pivot,FS_Clevis1,hinge,0.0,HOLD
+FS_Clevis1,MECH_Frame,hinge,0.0,HOLD
+FS_Door,FS_Lock,captive,0.0,HOLD
+FS_Lock,MECH_Frame,captive,0.0,HOLD
+MECH_Trunk,FS_Guide14,guide14,0.0,HOLD
+FS_Guide14,FS_T14_Guard,guide14,0.0,HOLD
+FS_T14_Guard,FS_T14,guide14,0.0,HOLD
+MECH_Trunk,FS_Guide15,guide15,0.0,HOLD
+FS_Guide15,FS_T15,guide15,0.0,HOLD
+MECH_Trunk001,FS_Guide16,guide16,0.0,HOLD
+FS_Guide16,FS_T16,guide16,0.0,HOLD

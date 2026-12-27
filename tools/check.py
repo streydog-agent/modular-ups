@@ -11,6 +11,7 @@ from urllib.parse import unquote, urlsplit
 ROOT = Path(__file__).resolve().parents[1]
 ELECTRONICS = Path('electronics')
 INTERFACES = ELECTRONICS / 'interfaces'
+DISTRIBUTION = ELECTRONICS / 'distribution'
 
 
 def inventory():
@@ -43,12 +44,25 @@ def projects(files):
     # Derive the allowed projects from the same registers as the engineering checks.
     boards = register(ELECTRONICS/'Native.csv', 'board') | register(INTERFACES/'BoardChecks.csv', 'Board')
     sheets = register(INTERFACES/'Assemblies.csv', 'ID') - boards
-    required = set()
+    # Child sheets belong to their parent projects and have no separate PCB.
+    required = {INTERFACES / project / (sheet + '.kicad_sch')
+                for project, sheet in [('Disconnect', 'Fuses'), ('Disconnect', 'Auxiliary'),
+                                       ('HeadBias', 'BusBias'), ('Cooling', 'FanBias'),
+                                       ('Cooling', 'Cutoff')]}
     for name in boards | sheets:
         base = (ELECTRONICS if name in boards else INTERFACES) / name
         required.update([base/f'{name}.kicad_pro', base/f'{name}.kicad_sch', base/'sym-lib-table'])
         if name in boards:
             required.update([base/f'{name}.kicad_pcb', base/'fp-lib-table'])
+    # The shared-rail study replaces auxiliary power distribution. Keep the
+    # original projects registered as inputs to the population and fit checks.
+    distribution = {'SharedHead': ('ColdSwitch', 'CarrierFeed', 'Rail5', 'Rail3V3', 'Rail10V5'),
+                    'SharedStation': ('StartTap',)}
+    for name, children in distribution.items():
+        base = DISTRIBUTION / name
+        required.update([base/f'{name}.kicad_pro', base/'sym-lib-table'])
+        required.update(base/f'{sheet}.kicad_sch' for sheet in (name, *children))
+    required.add(DISTRIBUTION / "SharedHead/fp-lib-table")
     actual = {p for p in files if p.suffix in {'.kicad_pcb', '.kicad_pro', '.kicad_sch'}
               or p.name in {'sym-lib-table', 'fp-lib-table'}}
     if actual != required:
@@ -59,11 +73,14 @@ def projects(files):
         if path.suffix == '.kicad_pro':
             if json.loads(path.read_text())['meta']['filename'] != path.name:
                 raise SystemExit(f'{path} has inconsistent project metadata.')
-    for pose in ('Source', 'Packed', 'Deployed'):
-        for suffix in ('.FCStd', '.step'):
-            path = Path('mechanical') / (pose + suffix)
-            if path not in files:
-                raise SystemExit(f'Missing assembly {path}')
+    # The service pose is a native inspection view. The other models include STEP.
+    models = ('Source', 'Service', 'Packed', 'Deployed', 'Nest', 'Auxiliary', 'Startup')
+    for name in models:
+        path = Path('mechanical') / (name + '.FCStd')
+        if path not in files:
+            raise SystemExit(f'Missing model {path}')
+        if name != 'Service' and path.with_suffix('.step') not in files:
+            raise SystemExit(f"Missing model {path.with_suffix('.step')}")
     seen = {}
     for path in sorted(files):
         if path.suffix in {'.FCStd', '.kicad_pcb'}:
@@ -71,7 +88,7 @@ def projects(files):
             if digest in seen:
                 raise SystemExit(f'{path} duplicates {seen[digest]}. Use Git for design history.')
             seen[digest] = path
-    print(f'Checked {len(boards)} routed board projects, {len(sheets)} interface sheets and three assemblies.')
+    print(f'Checked {len(boards)} routed board projects, {len(sheets)} interface projects plus {len(distribution)} shared-rail projects and {len(models)} FreeCAD models.')
 
 
 def assets(files):

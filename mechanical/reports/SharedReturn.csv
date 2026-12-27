@@ -1,0 +1,9 @@
+probe,length_mm,member,result,volume_mm3,gap_mm,status
+Direct,66.65351,Source1/DP2_Power,intersection,4.3044,0,HOLD
+Direct,66.65351,Source1/MECH_Interfaces009,intersection,205.57491,0,HOLD
+Direct,66.65351,Source1/MECH_Trunk001,intersection,23.36197,0,HOLD
+Formed,130.28672,Source1/MECH_Trunk001,intersection,67.86942,0,HOLD
+Formed,130.28672,Source1/MP_Logic0,intersection,18.66373,0,HOLD
+Relief,130.28672,Source1/MECH_Trunk001,removed allocation,1848.0,,HOLD
+Relief,130.28672,Source1/MP_Logic0,removed allocation,148.5,,HOLD
+Relief,130.28672,Source1/MECH_Cooler,nearest after trial,0,1.2,HOLD

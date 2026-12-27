@@ -24,7 +24,7 @@ Source,Dock,MECH_Dock021,S18  /  Insulated service cassette,S18,4.0,41.25,21.25,
 Source,Dock,MECH_Dock022,S18  /  Insulated service cassette,S18,80.0,41.25,21.25,82.0,132.75,86.75,1,11947.764368,11222F,HOLD
 Source,Dock,MECH_Dock023,S19  /  Dry cassette edge bead,S19,4.0,41.0,21.0,6.0,133.0,87.0,1,153.315264,00A48B,HOLD
 Source,Dock,MECH_Dock024,S19  /  Dry cassette edge bead,S19,80.0,41.0,21.0,82.0,133.0,87.0,1,153.315264,00A48B,HOLD
-Source,Frame,MECH_Frame,S01  /  Field rail,S01,4.0,7.0,9.0,82.0,15.0,97.0,1,44407.665583,D5E0E3,HOLD
+Source,Frame,MECH_Frame,S01 / raised J101 and recessed fuse seats,S01,4.0,7.0,9.0,82.0,15.0,97.0,1,39439.352543,D5E0E3,HOLD
 Source,Frame,MECH_Frame001,S02  /  Rear rail with posts,S02,4.0,158.5,9.0,82.0,167.0,97.0,1,22013.412408,253A47,HOLD
 Source,Frame,MECH_Frame002,S03  /  Service sidewall,S03,4.0,15.0,9.0,6.0,158.5,97.0,1,13154.920367,455E6C,HOLD
 Source,Frame,MECH_Frame003,S03  /  Service sidewall,S03,80.0,15.0,9.0,82.0,158.5,97.0,1,13154.920367,455E6C,HOLD
@@ -44,8 +44,8 @@ Source,Base,MECH_Base001,S06  /  Isolation foot,S06,10.0,18.0,0.0,28.0,42.0,5.0,
 Source,Base,MECH_Base002,S06  /  Isolation foot,S06,10.0,132.0,0.0,28.0,156.0,5.0,1,2121.371669,071723,HOLD
 Source,Base,MECH_Base003,S06  /  Isolation foot,S06,58.0,18.0,0.0,76.0,42.0,5.0,1,2121.371669,071723,HOLD
 Source,Base,MECH_Base004,S06  /  Isolation foot,S06,58.0,132.0,0.0,76.0,156.0,5.0,1,2121.371669,071723,HOLD
-Source,Panel,MECH_Panel,S07  /  Lamp escutcheon,S07,12.0,5.0,70.0,74.0,7.0,95.0,1,3096.137167,11222F,HOLD
-Source,Panel,MECH_Panel001,S08  /  Port bumper,S08,19.0,3.0,30.0,67.0,7.0,69.0,1,2736.0,253A47,HOLD
+Source,Panel,MECH_Panel,S07 / five lamp strip,S07,12.0,5.0,85.5,74.0,7.0,95.5,1,1233.132741,11222F,HOLD
+Source,Panel,MECH_Panel001,S08  /  Port bumper,S08,19.0,3.0,45.0,67.0,7.0,84.0,1,2736.0,253A47,HOLD
 Source,Panel,MECH_Panel002,S09  /  Shielded vent seat,S09,34.0,167.0,41.0,52.0,170.0,59.0,1,802.959289,455E6C,HOLD
 Source,Panel,MECH_Panel003,M01V  /  Pressure vent patch,M01V,37.0,167.0,44.0,49.0,167.25,56.0,1,28.274334,E9E5D8,HOLD
 Source,Cooler,MECH_Cooler016,S11  /  Plenum cheek,S11,7.3,13.0,102.0,8.7,68.0,111.0,1,693.0,455E6C,HOLD
@@ -111,12 +111,6 @@ Source,Power,MECH_Power094,J553   /   insulation,,63.7,100.0,90.6,67.3,115.8,95.
 Source,Power,MECH_Power095,J554   /   formed copper,,55.9,100.0,90.75,62.1,115.8,95.65,1,16.997533,D5A354,HOLD
 Source,Power,MECH_Power096,J554   /   joint allowance,,55.9,111.0,90.55,59.1,115.8,90.75,1,3.072,071723,HOLD
 Source,Power,MECH_Power097,J554   /   insulation,,55.7,100.0,90.6,62.3,115.8,95.8,1,18.942917,071723,HOLD
-Source,Interfaces,MECH_Interfaces001,F501 | 10 x 38 body,,30.7,51.0,19.2,40.9,89.0,29.4,1,3105.087347,455E6C,HOLD
-Source,Interfaces,MECH_Interfaces002,F501 | contact allowance,,29.7,45.0,17.0,41.9,51.0,31.0,1,1022.348495,455E6C,HOLD
-Source,Interfaces,MECH_Interfaces003,F501 | contact allowance001,,29.7,89.0,17.0,41.9,95.0,31.0,1,1022.348495,455E6C,HOLD
-Source,Interfaces,MECH_Interfaces004,F1101 | 10 x 38 body,,45.1,51.0,19.2,55.3,89.0,29.4,1,3105.087347,455E6C,HOLD
-Source,Interfaces,MECH_Interfaces005,F1101 | contact allowance,,44.1,45.0,17.0,56.3,51.0,31.0,1,1022.348495,455E6C,HOLD
-Source,Interfaces,MECH_Interfaces006,F1101 | contact allowance001,,44.1,89.0,17.0,56.3,95.0,31.0,1,1022.348495,455E6C,HOLD
 Source,Interfaces,MECH_Interfaces007,J104 | internal two pole allowance,,33.0,98.0,16.7,52.0,122.0,31.7,1,6832.119691,455E6C,HOLD
 Source,Interfaces,MECH_Interfaces008,K501 | DC interrupt body allocation,,29.0,65.0,63.5,57.0,98.0,95.5,1,29539.549797,455E6C,HOLD
 Source,Interfaces,MECH_Interfaces009,K501 | contacts and drive allowance,,29.0,98.0,63.5,57.0,105.0,95.5,1,6257.789081,455E6C,HOLD
@@ -166,26 +160,24 @@ Source,Harness,MECH_Harness042,SR4   /   Kelvin return,,61.5,104.9,15.6,63.5,110
 Source,Harness,MECH_Harness043,SR5   /   Bias comb,,28.8,105.5,15.6,32.35,118.5,27.4,1,198.296452,FF892E,HOLD
 Source,Harness,MECH_Harness044,SR6   /   Midspan web,,29.6,107.6,54.0,42.8,110.9,56.5,1,99.866124,FF892E,HOLD
 Source,Harness,MECH_Harness045,SR7   /   Kelvin tie,,54.25,107.95,54.0,56.35,110.05,56.5,1,9.611283,FF892E,HOLD
-Source,Panel,MECH_Panel004,EMPTY | dark lens,,20.5,4.3,74.5,23.5,5.0,77.5,1,4.948008,071723,HOLD
-Source,Panel,MECH_Panel005,ON | dark lens,,31.0,4.3,74.5,34.0,5.0,77.5,1,4.948008,071723,HOLD
-Source,Panel,MECH_Panel006,WAIT | dark lens,,41.5,4.3,74.5,44.5,5.0,77.5,1,4.948008,071723,HOLD
-Source,Panel,MECH_Panel007,REMOVE | dark lens,,52.0,4.3,74.5,55.0,5.0,77.5,1,4.948008,071723,HOLD
-Source,Panel,MECH_Panel008,FAULT | dark lens,,62.5,4.3,74.5,65.5,5.0,77.5,1,4.948008,071723,HOLD
-Source,Panel,MECH_Panel009,Guarded force and sense interface,,24.0,-0.0,32.0,62.0,3.0,68.0,1,3978.124022,071723,HOLD
-Source,Panel,MECH_Panel010,Access lock boss,,9.3,4.0,41.3,18.7,7.0,50.7,1,208.193345,071723,HOLD
-Source,Panel,MECH_Panel011,Arm key / local proof,,11.0,2.0,43.0,17.0,4.0,49.0,1,56.548668,FF892E,HOLD
-Source,Panel,MECH_Panel012,Access lock boss001,,67.3,4.0,41.3,76.7,7.0,50.7,1,208.193345,071723,HOLD
-Source,Panel,MECH_Panel013,Arm key / local proof001,,69.0,2.0,43.0,75.0,4.0,49.0,1,56.548668,FF892E,HOLD
-Source,Panel,MECH_Panel014,Captive retainer,,16.0,4.0,14.0,70.0,7.0,24.0,1,1525.744834,071723,HOLD
-Source,Panel,MECH_Panel015,Latch witness,,31.0,2.0,16.0,55.0,4.0,22.0,1,271.105505,FF892E,HOLD
+Source,Panel,MECH_Panel004,EMPTY | dark lens,,20.5,4.3,88.5,23.5,5.0,91.5,1,4.948008,071723,HOLD
+Source,Panel,MECH_Panel005,ON | dark lens,,31.0,4.3,88.5,34.0,5.0,91.5,1,4.948008,071723,HOLD
+Source,Panel,MECH_Panel006,WAIT | dark lens,,41.5,4.3,88.5,44.5,5.0,91.5,1,4.948008,071723,HOLD
+Source,Panel,MECH_Panel007,REMOVE | dark lens,,52.0,4.3,88.5,55.0,5.0,91.5,1,4.948008,071723,HOLD
+Source,Panel,MECH_Panel008,FAULT | dark lens,,62.5,4.3,88.5,65.5,5.0,91.5,1,4.948008,071723,HOLD
+Source,Panel,MECH_Panel009,Guarded force and sense interface,,24.0,-0.0,47.0,62.0,3.0,83.0,1,3978.124022,071723,HOLD
+Source,Panel,MECH_Panel010,Access lock boss,,9.3,4.0,43.3,18.7,7.0,52.7,1,208.193345,071723,HOLD
+Source,Panel,MECH_Panel011,Arm key / local proof,,11.0,2.0,45.0,17.0,4.0,51.0,1,56.548668,FF892E,HOLD
+Source,Panel,MECH_Panel012,Access lock boss001,,67.3,4.0,43.3,76.7,7.0,52.7,1,208.193345,071723,HOLD
+Source,Panel,MECH_Panel013,Arm key / local proof001,,69.0,2.0,45.0,75.0,4.0,51.0,1,56.548668,FF892E,HOLD
 Source,Fan,MECH_Fan,B1401 | 9GA0412P6G001 frame study,,9.5,17.5,90.2,49.5,57.5,110.2,1,11076.992927,071723,HOLD
 Source,Fan,MECH_Fan001,B1401 | rotor reserve,,22.2,30.2,91.5,36.8,44.8,108.5,1,2846.063033,071723,HOLD
 Source,Fan,MECH_Fan002,B1401 | tach supervision,,23.5,31.5,108.5,35.5,43.5,108.85,1,39.584067,071723,HOLD
 Source,Fan,MECH_Fan003,B1401 | swept path study,,13.262413,20.299966,95.5,46.8,54.700034,105.5,7,2026.5,071723,HOLD
 Source,Fan,MECH_Fan004,M14 | flow proof zone,,60.0,27.0,102.0,68.0,35.0,110.5,1,427.256601,FF892E,HOLD
 Source,Fan,MECH_Fan005,M14 | flow proof zone001,,60.0,44.0,102.0,68.0,52.0,110.5,1,427.256601,FF892E,HOLD
-Source,Trunk,MECH_Trunk,J105A | Termination keepout,,6.0,42.0,22.0,28.0,132.0,86.0,1,126417.840614,455E6C,HOLD
-Source,Trunk,MECH_Trunk001,J105B | Float and termination keepout,,58.0,42.0,22.0,80.0,132.0,86.0,1,126417.840614,455E6C,HOLD
+Source,Trunk,MECH_Trunk,J105A | Termination keepout / revised pocket,,6.0,42.0,18.0,28.0,132.0,86.0,1,126655.008761,455E6C,HOLD
+Source,Trunk,MECH_Trunk001,J105B | Float and termination keepout / revised pocket,,49.0,42.0,18.0,80.0,132.0,86.0,1,127662.477796,455E6C,HOLD
 Source,Trunk,MECH_Trunk002,P1 through lead reserve,,28.0,51.0,49.0,37.0,61.0,59.0,1,706.858347,455E6C,HOLD
 Source,Trunk,MECH_Trunk003,P1 through lead reserve001,,49.0,51.0,49.0,58.0,61.0,59.0,1,706.858347,455E6C,HOLD
 Source,Trunk,MECH_Trunk004,P1 | H02 protected tee / hold,,37.0,50.0,46.0,49.0,62.0,62.0,1,2282.71046,455E6C,HOLD
@@ -207,9 +199,9 @@ Source,Trunk,MECH_Trunk019,P4 through lead reserve001,,49.0,96.0,49.0,58.0,106.0
 Source,Trunk,MECH_Trunk020,P4 | H02 protected tee / hold,,37.0,95.0,46.0,49.0,107.0,62.0,1,2282.71046,455E6C,HOLD
 Source,Trunk,MECH_Trunk021,P4 | Return branch,,38.0,96.0,33.0,48.0,106.0,46.0,1,1291.653764,455E6C,HOLD
 Source,Trunk,MECH_Trunk022,"CAN, RUN, HEALTH and DOCK bundle",,28.0,111.5,48.5,58.0,122.5,59.5,1,2850.995333,455E6C,HOLD
-Source,Reserved,MECH_Reserved,M04 and M08 | cutout study,,53.0,16.0,15.6,78.0,41.0,89.6,1,46144.896723,007C8D,HOLD
+Source,Reserved,MECH_Reserved,M04 and M08 | cutout study / revised pocket,,53.0,16.0,15.6,79.6,41.0,95.0,1,46854.416244,007C8D,HOLD
 Source,Reserved,MECH_Reserved002,M18 | isolated clock through loom zone,,6.5,16.0,10.0,79.5,19.0,13.0,1,636.709026,007C8D,HOLD
-Source,Reserved,MECH_Reserved003,"M02P, M02N and M03   /   Sensing volume only",,9.0,18.0,15.6,41.0,40.0,80.6,1,45760.0,007C8D,HOLD
+Source,Reserved,MECH_Reserved003,"M02P, M02N and M03   /   Sensing volume only / revised pocket",,6.5,15.6,15.6,41.0,40.0,80.6,1,47615.189537,007C8D,HOLD
 Source,Trunk,MECH_Trunk023,Sensor lead start,,29.15,55.65,61.0,29.85,56.35,63.0,1,0.76969,D5A354,HOLD
 Source,Trunk,MECH_Trunk024,Sensor lead start,,30.15,55.65,61.0,30.85,56.35,63.0,1,0.76969,D5A354,HOLD
 Source,Trunk,MECH_Trunk025,Sensor lead start,,29.15,70.65,61.0,29.85,71.35,63.0,1,0.76969,D5A354,HOLD
@@ -240,8 +232,6 @@ Source,W01,W01_J1202,J1202 / OUT_KN,,14.24,50.55,10.6,14.84,51.75,13.95,1,2.412,
 Source,W01,W01_J8403,J8403 / PACK_PWM,,10.2,65.9,15.65,10.8,67.1,21.4,1,4.14,CE993F,HOLD
 Source,W01,W01_J8404,J8404 / POST_AVG,,18.2,61.4,15.65,18.8,62.6,21.4,1,4.14,CE993F,HOLD
 Source,W01,W01_J8405,J8405 / PACK_SET,,20.0,66.4,15.65,20.6,67.6,21.4,1,4.14,CE993F,HOLD
-Source,W01,W01_W01,W01 / POST_KP,,10.0,42.0,18.3,47.5,51.4,48.5,1,56.667868,0069A8,HOLD
-Source,W01,W01_W02,W02 / POST_KN,,14.0,42.0,18.3,47.5,51.4,50.5,1,53.371178,0069A8,HOLD
 Source,W01,W01_W03,W03 / OUT_KP,,16.58,51.75,9.85,74.5,160.7,47.5,1,155.480337,0069A8,HOLD
 Source,W01,W01_W04,W04 / OUT_KN,,14.04,51.75,9.85,74.0,162.7,49.5,1,160.680553,0069A8,HOLD
 Source,W01,W01_A01,A01 / PACK_PWM,,10.2,40.0,20.6,10.8,65.9,21.2,1,7.323052,984974,HOLD
@@ -776,3 +766,119 @@ Source,Cooler,MP_Fin33,S10 / duct vane 33,S10D,76.114706,68.0,102.1,76.614706,16
 Source,Cooler,MP_Root33,S10 / thermal joint 33,S10B,76.114706,68.0,102.0,76.614706,160.0,102.1,1,4.6,43A6AB,HOLD
 Source,Cooler,MP_Fin34,S10 / duct vane 34,S10D,78.2,68.0,102.1,78.7,160.0,111.0,1,409.4,93A9AC,HOLD
 Source,Cooler,MP_Root34,S10 / thermal joint 34,S10B,78.2,68.0,102.0,78.7,160.0,102.1,1,4.6,43A6AB,HOLD
+Source,Panel,FS_Keeper0,J101 / captive retainer allocation,R01,10.0,4.0,69.0,18.0,7.0,83.0,1,333.424778,172630,HOLD
+Source,Panel,FS_Flag0,J101 / latch witness,R02,12.0,2.0,72.0,16.0,4.0,80.0,1,62.283185,FFA72F,HOLD
+Source,Panel,FS_Keeper1,J101 / captive retainer allocation,R01,68.0,4.0,69.0,76.0,7.0,83.0,1,333.424778,172630,HOLD
+Source,Panel,FS_Flag1,J101 / latch witness,R02,70.0,2.0,72.0,74.0,4.0,80.0,1,62.283185,FFA72F,HOLD
+Source,Panel,FS_Clevis0,Fixed hinge block / bond to S01,H02,14.0,0.8,9.6,17.0,7.0,12.8,1,42.276426,26353D,HOLD
+Source,Panel,FS_Clevis1,Fixed hinge block / bond to S01,H02,76.0,0.8,9.6,79.0,7.0,12.8,1,42.276426,26353D,HOLD
+Source,Panel,FS_Pivot,Peened hinge pin,H03,13.5,1.3,10.1,79.5,3.5,12.3,1,151.338372,CDD9D6,HOLD
+Source,Panel,FS_F501_Seal,"F501 / VMQ face seal 1.25 free, 1.00 seated",H04,19.55,6.0,15.55,45.45,7.0,41.45,1,136.282289,07877A,HOLD
+Source,Panel,FS_F1101_Seal,"F1101 / VMQ face seal 1.25 free, 1.00 seated",H04,48.05,6.0,15.55,73.95,7.0,41.45,1,136.282289,07877A,HOLD
+Source,Hatch,FS_Door,Hinged insulating cover / cold service only,H01,17.5,0.8,9.6,75.5,6.0,42.55,1,5943.564992,26353D,HOLD
+Source,Hatch,FS_Lock,M2.5 captive screw / 1.2 slot / 3.85 retract,H05,43.85,0.1,35.6,49.65,10.5,41.4,1,71.938701,CDD9D6,HOLD
+Source,Hatch,FS_Danger,DANGER / COLD ONLY / ISOLATE BATTERY + BUS / STORED CHARGE / VERIFY ZERO,H06,19.0,0.6,18.0,74.0,0.8,33.0,1,164.752779,FFA72F,HOLD
+Source,Hatch,FS_F501_Label,F501 / 0314010.MXP / 10 A,H07,23.5,0.6,35.0,41.5,0.8,40.5,1,19.690124,07877A,HOLD
+Source,Hatch,FS_F1101_Label,F1101 / 0314010.MXP / 10 A,H07,52.0,0.6,35.0,70.0,0.8,40.5,1,19.690124,07877A,HOLD
+Source,Sockets,FS_FH501_Nut,FH501 / SW19 fixing nut,FH501,21.530345,12.0,19.0,43.469655,14.0,38.0,1,223.146482,ABBBBA,HOLD
+Source,Sockets,FS_FH501_Deep,FH501 / .1 / deep solder tab,FH501,29.35,48.0,32.1,35.65,61.0,32.9,1,63.006726,CDD9D6,HOLD
+Source,Sockets,FS_FH501_CapTab,FH501 / .2 / cap solder tab,FH501,29.35,43.930541,20.822299,35.65,55.887152,23.693923,1,57.927955,CDD9D6,HOLD
+Source,Sockets,FS_FH501_Socket,FH501 / SCHURTER 0031.1631 FEC / M16x2 P1,FH501,23.0,4.5,19.0,42.0,53.5,38.0,1,3681.757976,172630,HOLD
+Source,Sockets,FS_FH501_Carrier,FH501 / SCHURTER 0031.1613 / slotted cap,FC501,26.575,4.5,22.575,38.425,35.0,34.425,1,2226.610437,415361,HOLD
+Source,Sockets,FS_FH501_Ferrule,FH501 / carrier ring / contact allowance,FC501,26.575,35.0,22.575,38.425,39.0,34.425,1,278.290131,CDD9D6,HOLD
+Source,Sockets,FS_FH501_Spring,FH501 / cap spring allowance,FC501,29.9,12.0,25.9,35.1,15.0,31.1,1,63.711499,DC8542,HOLD
+Source,Sockets,FS_FH501_Seat,FH501 / deep spring allowance,FH501,29.9,46.75,25.9,35.1,47.75,31.1,1,21.237166,DC8542,HOLD
+Source,Cartridges,FS_F501_Front,F501 / Littelfuse 0314010.MXP 10 A / Front,F501,29.325,15.0,25.325,35.675,21.0,31.675,1,190.015305,CDD9D6,HOLD
+Source,Cartridges,FS_F501_Link,F501 / Littelfuse 0314010.MXP 10 A / Link,F501,29.45,21.0,25.45,35.55,40.75,31.55,1,577.187147,E5ECE8,HOLD
+Source,Cartridges,FS_F501_Rear,F501 / Littelfuse 0314010.MXP 10 A / Rear,F501,29.325,40.75,25.325,35.675,46.75,31.675,1,190.015305,CDD9D6,HOLD
+Source,Sockets,FS_FH1101_Nut,FH1101 / SW19 fixing nut,FH1101,50.030345,12.0,19.0,71.969655,14.0,38.0,1,223.146482,ABBBBA,HOLD
+Source,Sockets,FS_FH1101_Deep,FH1101 / .2 / deep solder tab,FH1101,57.85,48.0,32.1,64.15,61.0,32.9,1,63.006726,CDD9D6,HOLD
+Source,Sockets,FS_FH1101_CapTab,FH1101 / .1 / cap solder tab,FH1101,57.85,43.930541,20.822299,64.15,55.887152,23.693923,1,57.927955,CDD9D6,HOLD
+Source,Sockets,FS_FH1101_Socket,FH1101 / SCHURTER 0031.1631 FEC / M16x2 P1,FH1101,51.5,4.5,19.0,70.5,53.5,38.0,1,3681.757976,172630,HOLD
+Source,Sockets,FS_FH1101_Carrier,FH1101 / SCHURTER 0031.1613 / slotted cap,FC1101,55.075,4.5,22.575,66.925,35.0,34.425,1,2226.610437,415361,HOLD
+Source,Sockets,FS_FH1101_Ferrule,FH1101 / carrier ring / contact allowance,FC1101,55.075,35.0,22.575,66.925,39.0,34.425,1,278.290131,CDD9D6,HOLD
+Source,Sockets,FS_FH1101_Spring,FH1101 / cap spring allowance,FC1101,58.4,12.0,25.9,63.6,15.0,31.1,1,63.711499,DC8542,HOLD
+Source,Sockets,FS_FH1101_Seat,FH1101 / deep spring allowance,FH1101,58.4,46.75,25.9,63.6,47.75,31.1,1,21.237166,DC8542,HOLD
+Source,Cartridges,FS_F1101_Front,F1101 / Littelfuse 0314010.MXP 10 A / Front,F1101,57.825,15.0,25.325,64.175,21.0,31.675,1,190.015305,CDD9D6,HOLD
+Source,Cartridges,FS_F1101_Link,F1101 / Littelfuse 0314010.MXP 10 A / Link,F1101,57.95,21.0,25.45,64.05,40.75,31.55,1,577.187147,E5ECE8,HOLD
+Source,Cartridges,FS_F1101_Rear,F1101 / Littelfuse 0314010.MXP 10 A / Rear,F1101,57.825,40.75,25.325,64.175,46.75,31.675,1,190.015305,CDD9D6,HOLD
+Source,FuseLeads,FS_W01,W01 / POST_KP / revised drop,,10.0,42.0,18.3,47.5,51.4,48.5,1,60.612247,0069A8,HOLD
+Source,FuseLeads,FS_W02,W02 / POST_KN / revised drop,,14.0,42.0,18.3,47.5,51.4,50.5,1,57.160501,0069A8,HOLD
+Source,FuseLeads,FS_T14,T14 / OUT_F / 16 AWG jacket envelope,T14,31.0,62.0,33.0,34.0,95.0,60.0,1,366.502914,D5432A,HOLD
+Source,FuseLeads,FS_T14_Guard,T14 / independent dielectric sheath,W02,30.5,62.0,32.5,34.5,95.5,60.0,1,285.057822,FFA72F,HOLD
+Source,FuseLeads,FS_T15,T15 / BUS_TAP / 16 AWG jacket envelope,T15,31.0,57.0,19.25,41.5,95.0,24.0,1,279.254032,D38D49,HOLD
+Source,FuseLeads,FS_T16,T16 / BUS_TAP / 16 AWG jacket envelope,T16,44.5,57.0,19.25,62.5,95.0,24.0,1,300.390017,D38D49,HOLD
+Source,FuseLeads,FS_T17,T17 / TEE_F / 16 AWG jacket envelope,T17,48.0,54.5,33.0,56.0,57.5,36.0,1,56.548668,D5432A,HOLD
+Source,FuseLeads,FS_T17_Guard,T17 / independent dielectric sheath,W02,48.0,54.0,32.5,56.0,58.0,36.5,1,43.982297,FFA72F,HOLD
+Source,FuseLeads,FS_FH501_DeepJoint,FH501 / Deep / tinned wire joint,W01,30.5,55.0,32.9,34.5,62.0,36.3,1,95.2,CDD9D6,HOLD
+Source,FuseLeads,FS_FH501_DeepBoot,FH501 / Deep / dielectric overmold,W03,28.6,47.9,30.7,36.4,64.0,37.4,1,598.824412,07877A,HOLD
+Source,FuseLeads,FS_FH501_CapTabJoint,FH501 / CapTab / tinned wire joint,W01,30.5,51.0,19.25,34.5,57.0,22.25,1,59.451628,CDD9D6,HOLD
+Source,FuseLeads,FS_FH501_CapTabBoot,FH501 / CapTab / dielectric overmold,W03,28.5,43.5,18.35,36.5,59.0,24.5,1,507.73945,07877A,HOLD
+Source,FuseLeads,FS_FH1101_DeepJoint,FH1101 / Deep / tinned wire joint,W01,56.0,54.0,32.9,63.0,58.0,36.3,1,95.2,CDD9D6,HOLD
+Source,FuseLeads,FS_FH1101_DeepBoot,FH1101 / Deep / dielectric overmold,W03,55.0,47.9,30.7,65.0,62.0,37.4,1,714.374384,07877A,HOLD
+Source,FuseLeads,FS_FH1101_CapTabJoint,FH1101 / CapTab / tinned wire joint,W01,59.0,51.0,19.25,63.0,57.0,22.25,1,59.451628,CDD9D6,HOLD
+Source,FuseLeads,FS_FH1101_CapTabBoot,FH1101 / CapTab / dielectric overmold,W03,57.0,43.5,18.35,65.0,59.0,24.5,1,507.73945,07877A,HOLD
+Source,FuseLeads,FS_Tee,Q90009.2 / TEE_F joint seat,W04,46.0,54.0,32.5,48.0,58.0,33.55,1,4.259668,CDD9D6,HOLD
+Source,FuseLeads,FS_TeeBoot,Q90009.2 / insulating shroud,W10,45.0,53.0,31.5,50.0,59.0,37.5,1,69.997093,07877A,HOLD
+Source,FuseLeads,FS_Relay,K501.2 / OUT_F insulated flag contact,W05,30.5,91.5,60.0,34.5,101.0,63.5,1,113.5,07877A,HOLD
+Source,FuseLeads,FS_Fork,J104.1 / BUS_TAP insulated dual ferrule,W06,37.0,95.0,19.5,49.0,98.0,25.5,1,213.424778,26353D,HOLD
+Source,FuseLeads,FS_Guide14,T14 / split insulating cable anchor to A housing,W07,28.0,70.0,31.0,36.0,76.0,38.0,1,260.601776,07877A,HOLD
+Source,FuseLeads,FS_Guide15,T15 / insulated cable anchor to A housing,W08,28.0,71.0,18.0,38.0,76.0,25.0,1,311.199439,07877A,HOLD
+Source,FuseLeads,FS_Guide16,T16 / insulated cable anchor to B housing,W09,50.0,77.0,18.0,58.0,82.0,25.0,1,242.013563,07877A,HOLD
+Source,Tee drive,AX_TeeWeb,RFQ insulated insert / P1 / gauge only,,37.5,46.5,19.5,55.5,78.5,20.65,1,535.6125,06748C,HOLD
+Source,Tee drive,AX_U90138,U90138 / TPSI3052-Q1 DWZ / gauge only,U90138,46.475,56.95,20.85,52.725,65.05,23.45,1,131.625,172D3A,HOLD
+Source,Tee drive,AX_DWZPrimary,U90138 / Primary row and TI land span / gauge only,,47.395,65.05,20.65,51.805,67.35,22.15,4,3.444,C0D3D9,HOLD
+Source,Tee drive,AX_DWZSecondary,U90138 / Secondary row and TI land span / gauge only,,47.395,54.65,20.65,51.805,56.95,22.15,4,3.444,C0D3D9,HOLD
+Source,Tee drive,AX_U90137,U90137 / Tee drive / gauge only,U90137,46.25,67.7,20.65,51.25,72.7,22.65,1,50.0,172D3A,HOLD
+Source,Tee drive,AX_C90193,C90193 / Tee drive / gauge only,C90193,43.35,47.0,20.65,48.85,53.5,24.15,1,125.125,D99749,HOLD
+Source,Tee drive,AX_C90194,C90194 / Tee drive / gauge only,C90194,49.3,47.0,20.65,54.8,53.5,24.15,1,125.125,D99749,HOLD
+Source,Tee drive,AX_R90199,R90199 / Tee drive / gauge only,R90199,38.3,52.8,20.65,40.3,53.8,21.65,1,2.0,9BAAAF,HOLD
+Source,Tee drive,AX_R90202,R90202 / Tee drive / gauge only,R90202,40.8,52.8,20.65,42.8,53.8,21.65,1,2.0,9BAAAF,HOLD
+Source,Tee drive,AX_C90195,C90195 / Tee drive / gauge only,C90195,39.35,65.8,20.65,45.85,71.3,26.15,1,196.625,D99749,HOLD
+Source,Tee drive,AX_C90191,C90191 / Tee drive / gauge only,C90191,40.8,71.8,20.65,43.1,73.3,22.15,1,5.175,D99749,HOLD
+Source,Tee drive,AX_C90192,C90192 / Tee drive / gauge only,C90192,43.5,71.8,20.65,45.8,73.3,22.15,1,5.175,D99749,HOLD
+Source,Tee drive,AX_R90196,R90196 / Tee drive / gauge only,R90196,51.8,67.8,20.65,52.8,69.8,21.65,1,2.0,9BAAAF,HOLD
+Source,Tee drive,AX_R90201,R90201 / Tee drive / gauge only,R90201,51.8,70.4,20.65,52.8,72.4,21.65,1,2.0,9BAAAF,HOLD
+Source,Tee drive,AX_R90200,R90200 / Tee drive / gauge only,R90200,41.25,74.5,20.65,47.25,77.5,21.65,1,18.0,9BAAAF,HOLD
+Source,Tee drive,AX_TAPG,TAPG / paired drop into P1 / gauge only,,40.3,54.8,20.65,41.7,56.2,33.0,1,19.011348,E07635,HOLD
+Source,Tee drive,AX_TAPSS,TAPSS / paired drop into P1 / gauge only,,42.3,54.8,20.65,43.7,56.2,33.0,1,19.011348,E07635,HOLD
+Source,Tee drive,AX_TeeStem,P1 insert / paired dielectric guide / gauge only,,40.0,54.6,20.65,44.0,58.6,33.0,1,159.577304,6C98AB,HOLD
+Source,Fan supply,AX_FanBond,S05 / insulating bond / gauge only,,29.5,16.5,80.75,52.0,63.5,81.0,1,178.3125,00B590,HOLD
+Source,Fan supply,AX_FanWeb,RFQ insulated insert / B1401 / gauge only,,29.0,16.0,79.6,57.0,64.0,80.75,1,1007.4,06748C,HOLD
+Source,Fan supply,AX_R90339,R90339 / Fan supply / gauge only,R90339,45.0,29.6,77.6,49.0,32.6,79.6,1,24.0,9BAAAF,HOLD
+Source,Fan supply,AX_D90011,D90011 / Fan supply / gauge only,D90011,44.0,25.5,76.6,50.0,28.7,79.6,1,57.6,8E4E76,HOLD
+Source,Fan supply,AX_D90012,D90012 / Fan supply / gauge only,D90012,42.9,34.0,76.98,51.03,40.22,79.6,1,132.489732,8E4E76,HOLD
+Source,Fan supply,AX_L90011,L90011 / Fan supply / gauge only,L90011,29.85,42.85,76.52,40.15,53.15,79.6,1,326.7572,334757,HOLD
+Source,Fan supply,AX_U90145,U90145 / Fan supply / gauge only,U90145,41.0,42.5,78.1,47.0,47.5,79.6,1,45.0,172D3A,HOLD
+Source,Fan supply,AX_C90196,C90196 / Fan supply / gauge only,C90196,40.95,47.9,75.6,47.05,53.3,79.6,1,131.76,D99749,HOLD
+Source,Fan supply,AX_C90221,C90221 / Fan supply / gauge only,C90221,47.5,42.5,74.1,54.0,48.0,79.6,1,196.625,D99749,HOLD
+Source,Fan supply,AX_C90197,C90197 / Fan supply / gauge only,C90197,47.5,48.5,76.8,51.0,51.3,79.6,1,27.44,D99749,HOLD
+Source,Fan supply,AX_C90222,C90222 / Fan supply / gauge only,C90222,51.5,48.5,76.8,55.0,51.3,79.6,1,27.44,D99749,HOLD
+Source,Fan supply,AX_U90170,U90170 / Fan supply / gauge only,U90170,29.5,54.0,78.1,35.5,59.0,79.6,1,45.0,172D3A,HOLD
+Source,Fan supply,AX_Q90011,Q90011 / Fan supply / gauge only,Q90011,36.0,54.0,78.1,39.0,57.0,79.6,1,13.5,172D3A,HOLD
+Source,Fan supply,AX_Q90012,Q90012 / Fan supply / gauge only,Q90012,39.5,54.0,78.1,42.5,57.0,79.6,1,13.5,172D3A,HOLD
+Source,Fan supply,AX_C90223,C90223 / Fan supply / gauge only,C90223,43.0,54.0,78.1,45.3,55.5,79.6,1,5.175,D99749,HOLD
+Source,Fan supply,AX_C90224,C90224 / Fan supply / gauge only,C90224,46.2,54.0,78.1,48.5,55.5,79.6,1,5.175,D99749,HOLD
+Source,Fan supply,AX_C90225,C90225 / Fan supply / gauge only,C90225,49.4,54.0,78.1,51.7,55.5,79.6,1,5.175,D99749,HOLD
+Source,Fan supply,AX_C90226,C90226 / Fan supply / gauge only,C90226,52.6,54.0,78.1,54.9,55.5,79.6,1,5.175,D99749,HOLD
+Source,Fan supply,AX_C90227,C90227 / Fan supply / gauge only,C90227,43.0,56.4,78.1,45.3,57.9,79.6,1,5.175,D99749,HOLD
+Source,Fan supply,AX_C90228,C90228 / Fan supply / gauge only,C90228,46.2,56.4,78.1,48.5,57.9,79.6,1,5.175,D99749,HOLD
+Source,Fan supply,AX_C90229,C90229 / Fan supply / gauge only,C90229,49.4,56.4,78.1,51.7,57.9,79.6,1,5.175,D99749,HOLD
+Source,Fan supply,AX_R90204,R90204 / Fan supply / gauge only,R90204,29.5,59.8,78.6,31.5,60.8,79.6,1,2.0,9BAAAF,HOLD
+Source,Fan supply,AX_R90322,R90322 / Fan supply / gauge only,R90322,32.25,59.8,78.6,34.25,60.8,79.6,1,2.0,9BAAAF,HOLD
+Source,Fan supply,AX_R90323,R90323 / Fan supply / gauge only,R90323,35.0,59.8,78.6,37.0,60.8,79.6,1,2.0,9BAAAF,HOLD
+Source,Fan supply,AX_R90324,R90324 / Fan supply / gauge only,R90324,37.75,59.8,78.6,39.75,60.8,79.6,1,2.0,9BAAAF,HOLD
+Source,Fan supply,AX_R90325,R90325 / Fan supply / gauge only,R90325,40.5,59.8,78.6,42.5,60.8,79.6,1,2.0,9BAAAF,HOLD
+Source,Fan supply,AX_R90326,R90326 / Fan supply / gauge only,R90326,43.25,59.8,78.6,45.25,60.8,79.6,1,2.0,9BAAAF,HOLD
+Source,Fan supply,AX_R90327,R90327 / Fan supply / gauge only,R90327,46.0,59.8,78.6,48.0,60.8,79.6,1,2.0,9BAAAF,HOLD
+Source,Fan supply,AX_R90328,R90328 / Fan supply / gauge only,R90328,48.75,59.8,78.6,50.75,60.8,79.6,1,2.0,9BAAAF,HOLD
+Source,Fan supply,AX_R90329,R90329 / Fan supply / gauge only,R90329,51.5,59.8,78.6,53.5,60.8,79.6,1,2.0,9BAAAF,HOLD
+Source,Fan supply,AX_R90330,R90330 / Fan supply / gauge only,R90330,54.25,59.8,78.6,56.25,60.8,79.6,1,2.0,9BAAAF,HOLD
+Source,Fan supply,AX_R90331,R90331 / Fan supply / gauge only,R90331,29.5,61.7,78.6,31.5,62.7,79.6,1,2.0,9BAAAF,HOLD
+Source,Fan supply,AX_R90332,R90332 / Fan supply / gauge only,R90332,32.25,61.7,78.6,34.25,62.7,79.6,1,2.0,9BAAAF,HOLD
+Source,Fan supply,AX_R90333,R90333 / Fan supply / gauge only,R90333,35.0,61.7,78.6,37.0,62.7,79.6,1,2.0,9BAAAF,HOLD
+Source,Fan supply,AX_R90334,R90334 / Fan supply / gauge only,R90334,37.75,61.7,78.6,39.75,62.7,79.6,1,2.0,9BAAAF,HOLD
+Source,Fan supply,AX_R90335,R90335 / Fan supply / gauge only,R90335,40.5,61.7,78.6,42.5,62.7,79.6,1,2.0,9BAAAF,HOLD
+Source,Fan supply,AX_R90336,R90336 / Fan supply / gauge only,R90336,43.25,61.7,78.6,45.25,62.7,79.6,1,2.0,9BAAAF,HOLD
+Source,Fan supply,AX_R90337,R90337 / Fan supply / gauge only,R90337,46.0,61.7,78.6,48.0,62.7,79.6,1,2.0,9BAAAF,HOLD
+Source,Fan supply,AX_R90338,R90338 / Fan supply / gauge only,R90338,48.75,61.7,78.6,50.75,62.7,79.6,1,2.0,9BAAAF,HOLD

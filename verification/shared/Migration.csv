@@ -1,0 +1,38 @@
+ref,location,old_MPN,compact,known_devices,old_output,proposed_source,disposition,status
+U201,JawP,ISOW7741DFMR,3,3,M02P_ISO_3V3,SYS3V3,Replace positive jaw measurement architecture,HOLD
+U2110,Supervisor,TPS7A2033PDBVR,1,1,BUS_3V3,SYS3V3,Remove local regulator,HOLD
+U2203,Supervisor,TPS7A2033PDBVR,1,1,HEAD_3V3,SYS3V3,Remove local regulator,HOLD
+U2501,Carrier,CQB100W8-36S12N,1,1,RUN12,SYS12,U91001 wide input behind two-pole M1 and BUS48 selector,HOLD
+U3802,HeadBias,SCWN03A-05,1,1,CLK_RAW,SYS5,Replace with protected branch,HOLD
+U702,Control,AP63200WU-7,3,3,V5,SYS5,Remove local stage,HOLD
+U703,Control,AP63200WU-7,3,3,V3V3,SYS3V3,Remove local regulator,HOLD
+U8103,Control,LM2733XMF/NOPB,3,3,V10_AUX,SYS10V5,Remove local boost and keep enable and window requirements,HOLD
+U8107,Tee,UWS-12/4.5-Q12N-C,3,3,RET10,SYS12,Replace after return redesign,HOLD
+U90004,HeadBias,SCWN03A-05,1,1,HEAD_5V,SYS3V3,Feed redesigned Supervisor and panel directly,HOLD
+U90005,HeadBias,SCWN03A-05,1,1,RUN5_A,SYS5,Replace with protected branch,HOLD
+U90006,HeadBias,SCWN03A-05,1,1,RUN5_B,SYS5,Replace with protected branch,HOLD
+U90007,HeadBias,SCWN03A-05,1,1,BUS_5V,SYS3V3,Eliminate intermediate 5 V and feed meter after redesign,HOLD
+U90008,HeadBias,TPS54302DDCR,1,1,CAN_HEAD,SYS5,Remove local stage,HOLD
+U90010,HeadBias,SCWN03A-12,1,1,BR12,SYS12,Replace with protected branch,HOLD
+U90011,HeadBias,TPS54302DDCR,1,1,BR5,SYS5,Remove local stage,HOLD
+U90012,HeadBias,SCWN03A-12,1,1,MON_RAW,SYS12,Replace with protected branch,HOLD
+U90015,Loops,SCWN03A-12,1,1,DOCK12,SYS12,Replace with protected branch,HOLD
+U90016,Loops,TPS54302DDCR,1,1,DOCK5,SYS5,Remove local stage,HOLD
+U90021,Loops,SCWN03A-12,1,1,HEALTH12,SYS12,Replace with protected branch,HOLD
+U90022,Loops,TPS54302DDCR,1,1,HEALTH5,SYS5,Remove local stage,HOLD
+U90042,Guardian,SCWN03A-12,1,1,CUT12_A,SYS12,Replace with protected branch,HOLD
+U90043,Guardian,TPS54302DDCR,1,1,CUT5_A,SYS5,Remove local stage,HOLD
+U90060,Guardian,SCWN03A-12,1,1,CUT12_B,SYS12,Replace with protected branch,HOLD
+U90061,Guardian,TPS54302DDCR,1,1,CUT5_B,SYS5,Remove local stage,HOLD
+U90071,Inverter,RFQ-U,1,0,K1_DO K2_DO,SYS12,Replace RFQ isolated supply with switched coil feeds,HOLD
+U90073,Meter,TPS54302DDCR,1,1,AUX5_AC,SYS5,Remove local stage,HOLD
+U90074,Meter,UCC12050DVER,1,1,AC3,SYS5,Replace sensing boundary before sharing low-voltage ADC power,HOLD
+U90084,Tee,TPS54302DDCR,3,3,CAN_5V,SYS5,Remove local stage,HOLD
+U90085,Tee,TPS54302DDCR,3,3,SAFE5,SYS5,Remove local stage,HOLD
+U90086,Tee,TPS7A2033PDBVR,3,3,SAFE3,SYS3V3,Remove local regulator,HOLD
+U90088,Tee,SCWN03A-05,3,3,OVP5_A,SYS5,Replace with protected branch,HOLD
+U90091,Tee,SCWN03A-05,3,3,OVP5_B,SYS5,Replace with protected branch,HOLD
+U901,JawN,ISOW7741DFMR,3,3,M02N_ISO_3V3,SYS3V3,Replace negative jaw measurement architecture,HOLD
+U90130,Disconnect,SCWN03A-12,3,3,ISO12,SYS12,Replace floating cutoff drive design,HOLD
+U90138,Disconnect,TPSI3052QDWZRQ1,3,3,TEE_H,SYS12,Replace with nonisolated floating gate drive design,HOLD
+U90145,Cooling,LTC3115IDHD-1#PBF,3,3,COIL_RAW,SYS12,Replace with unheld switched fan and coil branch,HOLD

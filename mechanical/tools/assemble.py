@@ -8,7 +8,7 @@ sys.path.insert(0,str(D.parent/'kit'))
 import model,build,loom
 from model import App,Part,V,Piece,rows,write,palette,bounds,pose,apply,positive,rgb
 from loom import box
-import hardware
+import hardware,fusebay,auxiliary
 from native import export,verify
 
 
@@ -99,6 +99,7 @@ def new_boards():
     return parts
 
 def retained(p):
+    if fusebay.replace(p):return False
     if p.key in ('MECH_Reserved001','MECH_Reserved004'):return False
     if p.part in ('S23','S24','S25','S26','S10'):return False
     if p.key in ('W01_M03','W01_M04','W01_M07'):return False
@@ -125,6 +126,9 @@ def source(base):
             p.shape=p.shape.cut(box(0,0,90.2,86,70,1))
         if p.family=='Fan' and p.title.startswith('B1401'):p.shape=p.shape.translated(V(0,0,-.50))
     hardware.create(out,D)
+    fusebay.create(out,D)
+    auxiliary.tee(out)
+    auxiliary.fan(out)
     # These 6 local cuts expose the inner copper datum of the thermal
     # witnesses. The rest of the card includes Cu and mask within 1.60.
     pcb,=[p for p in out if p.key=='DP2_Power']
@@ -151,7 +155,7 @@ def check(name,parts,trial=False):
         if name!='Source' and p.unit.startswith('Source'):
             witness=ref[p.key]
             delta=tuple(pose(p.unit,name=='Packed').Base)*2
-            assert max(abs(a-float(witness[k])-v) for a,k,v in zip(b[i],'x0 y0 z0 x1 y1 z1'.split(),delta))<1e-5
+            assert max(abs(a-float(witness[k])-v) for a,k,v in zip(b[i],'x0 y0 z0 x1 y1 z1'.split(),delta))<1e-5,(p.uid,b[i],witness,delta)
             assert abs(s.Volume-float(witness['volume_mm3']))<.0001
             assert len(s.Solids)==int(witness['solids'])
         else:assert s.isValid() and len(s.Solids),(p.uid,p.title)
@@ -163,7 +167,7 @@ def check(name,parts,trial=False):
     for i,p in enumerate(parts):
         for j,t in enumerate(parts[:i]):
             if not positive(b[i],b[j]):continue
-            if trial and not any(s.key.startswith(('DP2_','MP_')) for s in (p,t)):continue
+            if trial and not any(s.key.startswith(('DP2_','MP_','FS_','MECH_Panel','MECH_Frame','MECH_Reserved','MECH_Trunk')) for s in (p,t)):continue
             count+=1
             if name!='Source' and p.unit==t.unit and p.unit.startswith('Source'):
                 cache+=1
@@ -190,6 +194,7 @@ def run():
             verify(n, regenerate=(task == 'record'))
         return
     base=model.core()
+    auxiliary.head(base)
     src=source(base)
     if task=='trial':
         check('Source',src,True)
@@ -217,7 +222,7 @@ def run():
         if task=='mesh' or n=='Source':build.mesh(n,parts,Path(temp))
         else:
             # Exterior studio views omit internal boards and unit-specific wiring.
-            exterior=[p for p in parts if not p.unit.startswith('Source') or p.family in ('Frame','Fasteners','Base','Panel','Cooler','Fan','Dock','Connector')]
+            exterior=[p for p in parts if not p.unit.startswith('Source') or p.family in ('Frame','Fasteners','Base','Panel','Cooler','Fan','Dock','Connector','Hatch','Sockets','Cartridges')]
             build.mesh(n,exterior,Path(temp))
 
 if __name__=='__main__':run()

@@ -1,0 +1,25 @@
+Project,Retire,Reason
+Control,U702 L702 C741 R740 R741,J7451 V5 wired directly
+Control,U703 L703 C751 R742 R743,J7453 V3V3 wired directly
+Control,U8103 L8200 D8200 R8200 R8201 R8202 C8202,J670 protected 10.5 V class tap
+Supervisor,U2110 U2203,Separate direct 3.3 V inputs
+HeadBias,F2503 K2502 D90003 D90004 U2502,Remove old service inlet switching and output OR. Two-pole selection ahead of U91001
+HeadBias,F2502 U90003 R90011-90023 C90007-90014,Retire HOLD12 bank and old converter feed
+HeadBias,U90004-90008 R90024-90029 C90015-90026 L90001,Replace island primaries and preloads
+HeadBias,F3801 D3801 U3802 R90030,Retain sidecar limiter after guarded clock feed
+HeadBias,U90010-90012 R90034-90037 C90030-90037 L90002,Brake and monitor use protected direct feeds
+Loops,U90015-90016 C90038-90043 R90038-90040 L90003,Protected dock pair
+Loops,U90021-90022 C90047-90052 R90060-90062 L90004,Protected health pair
+Guardian,U90042-90043 C90067-90072 R90090-90092 L90005,Protected cut A pair
+Guardian,U90060-90061 C90086-90091 R90104-90106 L90006,Protected cut B pair
+Inverter,U90071,Switched coil supply only via U94007 and U94008
+Meter,*,AC side measurement removed pending isolated T94010 and current trip redesign
+JawP,* !K90009 !R213 !U90099,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawN,* !K90010 !R913 !U90100,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+Tee,U90081-90083 C90112-90122 R90120-90145,Retire 12 V eFuses and stores. X9601-X9603 required
+Tee,U8107 U90084-90086 L90008-90009 R90146-90149 C90123 C90125-90126 C90129-90130 C90133,Keep load decoupling and RET10 windows
+Tee,U90088 U90091 C90136 C90140 R90155 R90162,Remove OVP supplies and burdens. Keep local proof and capacitors
+Disconnect,U90130-90131 R90183 R90186-90187 C90176-90177 C90179-90181,Replace input isolator with floating drive X9650
+Disconnect,U90137-90138 R90196 R90199 R90200 C90191-90195,Replace isolated tee driver with floating drive X9652
+Disconnect,K90011,Unswitched W9601 and T19 direct. Remove old command and feedback
+Cooling,U90145 Q90011 Q90012 R90204 C90196 L90011 D90011 C90222-90228 R90322-90330 R90339,Unheld SYS12 via F1401 and K90015 directly to U90170

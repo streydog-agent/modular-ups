@@ -1,0 +1,45 @@
+deck,check,first,second,nominal_mm,approach_mm,remaining_mm,status
+Tee drive,nearest outside support,AX_TeeWeb,FS_Guide15,1.0,0.45,0.55,HOLD
+Tee drive,rejected C90192 offset,AX_C90192,AX_U90137,0.05,0.2,-0.15,HOLD
+Tee drive,adjacent wire or obstruction,AX_TeeWeb,FS_T15,1.845366,0.45,1.395366,HOLD
+Tee drive,adjacent wire or obstruction,AX_TeeWeb,FS_T16,1.2087,0.45,0.7587,HOLD
+Tee drive,adjacent wire or obstruction,AX_TeeWeb,FS_FH501_CapTabBoot,1.0,0.45,0.55,HOLD
+Tee drive,adjacent wire or obstruction,AX_TeeWeb,FS_FH1101_CapTabBoot,1.5,0.45,1.05,HOLD
+Tee drive,adjacent wire or obstruction,AX_TeeWeb,FS_Guide15,1.0,0.45,0.55,HOLD
+Tee drive,adjacent wire or obstruction,AX_TeeWeb,MECH_Trunk001,4.35,0.45,3.9,HOLD
+Tee drive,adjacent wire or obstruction,AX_TeeWeb,DP2_U1802,3.1,0.45,2.65,HOLD
+Tee drive,adjacent wire or obstruction,AX_TeeWeb,DP2_X1801,2.6,0.45,2.15,HOLD
+Tee drive,adjacent wire or obstruction,AX_TeeWeb,FS_W02,2.0,0.45,1.55,HOLD
+Tee drive,P1 terminal overmold,AX_TeeStem,FS_TeeBoot,1.0,0.45,0.55,HOLD
+Tee drive,guide web,AX_TAPG,AX_TAPSS,0.6,0.2,0.4,HOLD
+Tee drive,formed row envelopes,AX_DWZPrimary,AX_DWZSecondary,8.1,0.3,7.8,HOLD
+Tee drive,TI land rows only,AX_DWZPrimary,AX_DWZSecondary,9.1,0.3,8.8,HOLD
+Tee drive,intentional seat,AX_TeeStem,MECH_Trunk005,0.0,0,0.0,HOLD
+Tee drive,intentional seat,AX_TAPG,MECH_Trunk005,0.0,0,0.0,HOLD
+Tee drive,intentional seat,AX_TAPSS,MECH_Trunk005,0.0,0,0.0,HOLD
+Fan supply,nearest outside support,AX_FanWeb,MECH_Reserved,1.0,0.45,0.55,HOLD
+Fan supply,roof stack or bay,AX_FanWeb,MECH_Cooler,0.25,0.45,-0.2,HOLD
+Fan supply,roof stack or bay,AX_U90145,MECH_Cooler,1.4,0.45,0.95,HOLD
+Fan supply,roof stack or bay,AX_U90170,MECH_Cooler,1.4,0.45,0.95,HOLD
+Fan supply,roof stack or bay,AX_D90011,W01_M02,1.1,0.45,0.65,HOLD
+Fan supply,roof stack or bay,AX_D90012,W01_M02,1.969873,0.45,1.519873,HOLD
+Fan supply,roof stack or bay,AX_C90221,MP_Logic2,1.672,0.45,1.222,HOLD
+Fan supply,roof stack or bay,AX_L90011,MP_Logic2,4.092,0.45,3.642,HOLD
+Fan supply,controlled bond line,AX_FanWeb,MECH_Cooler,0.25,0.05,0.2,HOLD
+Fan supply,intentional seat,AX_FanBond,MECH_Cooler,0.0,0,0.0,HOLD
+Head bias,nearest outside support,AX_Foot,MECH_Reserved,1.0,0.45,0.55,HOLD
+Head bias,head stack or bay,AX_U90010,MECH_Frame007,1.25,0.45,0.8,HOLD
+Head bias,head stack or bay,AX_U90007,MECH_Frame007,1.25,0.45,0.8,HOLD
+Head bias,head stack or bay,AX_PinU90010_14,MECH_Reserved006,1.25,0.45,0.8,HOLD
+Head bias,head stack or bay,AX_PinU90010_23,MECH_Reserved006,1.25,0.45,0.8,HOLD
+Head bias,head stack or bay,AX_HeadWeb,MECH_Supervisor,3.0,0.45,2.55,HOLD
+Head bias,head stack or bay,AX_Foot,MECH_Reserved,1.0,0.45,0.55,HOLD
+Head bias,head stack or bay,AX_HeadWeb,MECH_Reserved005,2.0,0.45,1.55,HOLD
+Head bias,BR12 preload to case,AX_R90034,AX_U90010,0.45,0.3,0.15,HOLD
+Head bias,BR12 preload to base,AX_R90034,AX_Foot,0.4,0.3,0.1,HOLD
+Head bias,between bodies,AX_U90010,AX_U90007,2.1,0.3,1.8,HOLD
+Head bias,BUS_5V to HOLD12,AX_PinU90007_14,AX_PinU90007_22,19.77,0.5,19.27,HOLD
+Head bias,BR12 to HOLD12,AX_PinU90010_14,AX_PinU90010_22,19.77,0.5,19.27,HOLD
+Head bias,base stack,AX_Foot,MECH_Base,0.25,0.45,-0.2,HOLD
+Head bias,controlled bond line,AX_Foot,MECH_Base,0.25,0.05,0.2,HOLD
+Head bias,intentional seat,AX_FootBond,MECH_Base,0.0,0,0.0,HOLD

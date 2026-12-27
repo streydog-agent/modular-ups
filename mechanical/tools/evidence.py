@@ -286,11 +286,11 @@ housing=App.openDocument(str(ROOT/'mechanical/parts/source/Assembly.FCStd'))
 tools={o.Name:o.Shape for o in housing.Objects if o.Name.startswith('TOOL_')}
 assert len(tools)==8
 for name,t in tools.items():
-    assert not gauge(name,'driver against DP2 changes',t,lambda r:r.startswith(('MP_','DP2_')))
+    assert not gauge(name,'driver against DP2 changes',t,lambda r:r.startswith(('MP_','DP2_','AX_')))
 App.closeDocument(housing.Name)
 save('Access','target stage x0 y0 z0 x1 y1 z1 hits keys',access)
 service=[]
-moving={k for k,r in metadata.items() if r['deck'] in ('Cooler','Fan')}
+moving={k for k,r in metadata.items() if r['deck'] in ('Cooler','Fan','Fan supply')}
 fixed={k for k,r in metadata.items() if k not in moving and r['deck']!='Fasteners'}
 for z in (.10,.5,1,3,8,15,24,40):
     count=0;hits=[]

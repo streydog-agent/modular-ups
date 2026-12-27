@@ -6,6 +6,10 @@ D=Path(__file__).resolve().parents[1]
 scratch,job=sys.argv[sys.argv.index('--')+1:][:2]
 draft='--draft' in sys.argv
 cases={
+    'Startup':('Startup',1870,1120,(.53,-1,.64)),
+    'Auxiliary':('Auxiliary',1750,1450,(.11,-.57,1.65)),
+    'Front':('Source',1540,1600,(.32,-1,.22)),
+    'Service':('Service',1840,1420,(.96,-1,.48)),
     'Nest':('Nest',1410,1480,(-.66,1.4,.95)),
     'Duct':('Source',1540,1220,(1.25,-.77,.82)),
     'Station':('Source',1640,1480,(-.83,1.45,.80)),
@@ -22,6 +26,8 @@ bpy.ops.wm.read_factory_settings(use_empty=True)
 scene=bpy.context.scene
 s=scene
 s.render.engine='CYCLES';s.cycles.device='CPU';s.cycles.samples=3 if draft else (20 if job in ('Power','Station','Mount','Exploded','Direct') else 15)
+if job in ('Deployed','Station') and not draft:s.cycles.samples=9
+if job=='Auxiliary' and not draft:s.cycles.samples=28
 s.cycles.use_denoising=False
 s.render.resolution_percentage=32 if draft else (89 if job in ('Power','Station','Mount') else 84)
 s.render.resolution_x=W;s.render.resolution_y=H
@@ -47,7 +53,7 @@ def material(code):
     materials[code]=m
     return m
 def include(g,f,k,n):
-    if job=='Nest':return True
+    if job in ('Nest','Auxiliary','Startup'):return True
     if job=='Duct':return f in ('Cooler','Fan')
     if job=='Direct':return f in ('Power','Cooling','Supports') and not n.startswith('J55')
     if job in ('Power','Mount','Cooling','Exploded'):
@@ -58,10 +64,11 @@ def include(g,f,k,n):
         if f!='Power' or n.startswith(('J55',)):return False
         if job in ('Power','Cooling') and k in ('DP2_C502','DP2_L501','DP2_L502'):return False
         return True
-    if job=='Station':return f in ('Control','Power','Conductors','Base','Harness','Cooling','Supports') or n.startswith(('F501','F1101','J104','S30','SH-LF-02'))
+    if job=='Station':return f in ('Cartridges','Sockets','FuseLeads','Control','Power','Conductors','Base','Harness','Cooling','Supports') or n.startswith(('J104','S30','SH-LF-02'))
+    if job in ('Front','Service'):return f not in ('Reserved','Trunk','Tee drive','Fan supply')
     if job=='Packed':return g in ('Chest','Tray','Leaf1','Leaf2','Harness3','Inverter','BlankAC')
-    if g.startswith('Source') and f not in ('Frame','Fasteners','Base','Panel','Cooler','Fan','Dock','Connector'):return False
-    if g=='Head' and f in ('Supervisor','S18','Reserved','I1','Distribution','Bank','Bank supports'):return False
+    if g.startswith('Source') and f not in ('Frame','Fasteners','Base','Panel','Cooler','Fan','Dock','Connector','Hatch','Sockets','Cartridges'):return False
+    if g=='Head' and f in ('Head bias','Supervisor','S18','Reserved','I1','Distribution','Bank','Bank supports'):return False
     return g not in ('Chest','Tray','Lid','Clips','Leaf1','Leaf2') and not g.startswith(('Blank','Cover'))
 def shift(g,f,k):
     if job=='Nest' and g=='Card':return (0,0,14)
@@ -130,9 +137,39 @@ def lettering(msg,point,size,c='F9FBFB',front=False):
     obj.location=Vector(point)*.01
     if front:obj.rotation_euler[0]=math.pi/2
     txt.materials.append(material(c))
+if job=='Auxiliary':
+    for label,x,y,z,size in [
+        ('U90010',23.1,13,16.5,3),('SCWN03A-12',23.1,9,16.5,2.6),
+        ('U90007',57.5,13,16.5,3),('SCWN03A-05',57.5,9,16.5,2.6),
+        ('U90138',12.1,44.1,3.95,1.22),('TPSI3052',12.1,42.65,3.95,1.1),
+        ('U90137',11.25,52.7,3.15,.95),('U90170',66.5,32.5,2.9,1),
+        ('U90145',55,44,2.9,1),('L90011',58,36,4.48,1.7),
+        ('10 uH',58,33.9,4.48,1.4),('D90012',47.1,47,4.02,1.1)]:
+        lettering(label,(x,y+(9 if y>27 else 0),z+.015),size)
+    for label,x,y in [('P1   /   TEE DRIVE',10,34),('B1401   /   FAN SUPPLY',52,34),('HEAD   /   BRAKE AND METER',38,-3)]:
+        lettering(label,(x,y,.1),2.4,'182F3E')
+if job in ('Front','Service'):
+    ink='12222C'
+    for x,msg in zip((22,32.5,43,53.5,64),('EMPTY','ON','WAIT','REMOVE','FAULT')):
+        lettering(msg,(x,4.92,93),1.65,'E9E5D8',True)
+    lettering('BATTERY     /     J101',(43,-.06,66),3.1,'FFFFFF',True)
+    lettering('ISOLATE  BEFORE  SERVICE',(43,-.06,62),1.65,'E9E5D8',True)
+    if job=='Front':
+        lettering('DANGER    /    COLD ONLY',(46.5,.54,30.4),3.2,ink,True)
+        lettering('ISOLATE BATTERY + BUS',(46.5,.54,26.9),2.75,ink,True)
+        lettering('STORED CHARGE   /   VERIFY ZERO',(46.5,.54,23.5),2.25,ink,True)
+        lettering('10 A    125 VDC    0314010.MXP',(46.5,.54,20.2),2.1,ink,True)
+        for x,t in [(32.5,'F501  SOURCE'),(61,'F1101  TEE')]:
+            lettering(t,(x,.54,37.8),2.15,'FFFFFF',True)
+    else:
+        lettering('F501',(32.5,4.38,36.2),1.9,'FFFFFF',True)
+        lettering('F1101',(61,4.38,36.2),1.9,'FFFFFF',True)
+        lettering('10 A',(61,4.38,20.7),1.8,'FFFFFF',True)
 if job=='Deployed':
     for j,x in enumerate((43,129,215),1):
-        lettering('S 0'+str(j),(x,4.88,87),8,front=True)
+        lettering('S 0'+str(j),(x,-.12,79),4,front=True)
+        lettering('DANGER   /   ISOLATE',(x+3.5,.54,28),4.1,'142332',True)
+        lettering('BATTERY  +  BUS',(x+3.5,.54,23),3.4,'142332',True)
     lettering('STOP',(-40,-.12,70),6.8,front=True)
     lettering('450 W    /    DRY DOCK',(-131,72,61.1),12)
     lettering('ISOLATE   BEFORE   SEPARATION',(-131,59,61.1),5.6,'93A9AC')
@@ -161,23 +198,80 @@ if job in ('Exploded','Station','Mount','Nest'):
         for words,z,tint,size in [(r,81,'FFFFFF',4.1),('10 uH',75.8,'F5B670',3.1)]:
             rear(words,x,162.27,z+(10 if job=='Exploded' else 0),size,tint)
     rear('C502',64 if job=='Exploded' else 60,160.05 if job!='Mount' else 159.81,45+(10 if job=='Exploded' else 0),2.25,'173948' if job!='Mount' else 'FFFFFF')
+if job=='Front':
+    # Inspection crop around the front face and ledge.
+    bounds=np.array([[x,y,z] for x in (.08,.78) for y in (0,.6) for z in (.02,1.10)])@matrix
+    low=bounds.min(axis=0);high=bounds.max(axis=0)
+if job=='Service':
+    bounds=np.array([[x,y,z] for x in (.08,.78) for y in (-.06,.12) for z in (.025,.91)]+
+                    [[x,y,z] for x in (.26,.39) for y in (-1.14,-.66) for z in (.2,.4)])@matrix
+    low=bounds.min(axis=0);high=bounds.max(axis=0)
 center=rot@Vector((low+high)/2)
 span=max(high[0]-low[0],(high[1]-low[1])*W/H)
 bpy.ops.object.camera_add(location=center+direction*48)
 cam=bpy.context.object;cam.rotation_euler=rot.to_euler();cam.data.type='ORTHO'
 cam.data.ortho_scale=span*1.10*max(1,H/W);s.camera=cam
 bpy.ops.mesh.primitive_plane_add(size=240,location=(0,0,1.05 if job=="Mount" else -.002))
-floor=material('B7CECF')
+floor=material('7D9DA3' if job=='Service' else 'B7CECF')
 bpy.context.object.data.materials.append(floor)
 shader=floor.node_tree.nodes['Principled BSDF']
 shader.inputs['Emission Color'].default_value=rgb('E4EAEA')
-shader.inputs['Emission Strength'].default_value=.45
+shader.inputs['Emission Strength'].default_value=.19 if job=='Service' else .45
 def area(p,w,r,col):
     fac=span/6
     bpy.ops.object.light_add(type='AREA',location=center+Vector((p[0],p[1],-p[2] if job=="Mount" else p[2]))*fac)
     o=bpy.context.object;o.data.energy=w*fac**2;o.data.shape='DISK';o.data.size=r*fac;o.data.color=col
     o.rotation_euler=(center-o.location).to_track_quat('-Z','Y').to_euler()
 area((-3,-4,7),740,5,(1,.96,.90));area((6,-2,4),480,4,(.82,.94,1));area((1,5,5),710,3.8,(.85,.94,1))
+if job=='Startup':
+    # Flat leaders on the orthographic camera plane, authored for this
+    # inspection angle. Positions are in 598 x 358 design units.
+    scale=cam.data.ortho_scale/598
+    def flatink(code):
+        m=bpy.data.materials.new(code+'Ink');m.use_nodes=True
+        n=m.node_tree.nodes
+        emission=n.new('ShaderNodeEmission')
+        emission.inputs['Color'].default_value=rgb(code)
+        m.node_tree.links.new(emission.outputs[0],n['Material Output'].inputs['Surface'])
+        return m
+    ink=flatink('102937')
+    jade=flatink('006771')
+    def pixel(x,y,depth=0):
+        return center+rot@Vector(((x-299)*scale,(179-y)*scale,4+.01*depth))
+    def note(x,y,title,detail='',point=None,side='LEFT'):
+        def label(x,y,text,size,color):
+            q=bpy.data.curves.new(text,'FONT')
+            q.body=text;q.align_x=side;q.align_y='CENTER';q.size=size*scale
+            o=bpy.data.objects.new(text,q);s.collection.objects.link(o)
+            o.visible_shadow=False;o.visible_diffuse=False;o.visible_glossy=False
+            o.location=pixel(x,y,1);o.rotation_euler=rot.to_euler()
+            q.materials.append(color)
+        label(x,y,title,10.3,ink)
+        if detail:label(x,y+10,detail,8.4,jade)
+        if point:
+            xx,yy=point
+            sx=x+(5 if side=='RIGHT' else -5)
+            line=bpy.data.curves.new('Leader','CURVE')
+            line.dimensions='3D';line.bevel_depth=.45*scale
+            spline=line.splines.new('POLY');spline.points.add(2)
+            for pt,xy in zip(spline.points,[(sx,y),(sx+(xx-sx)*.46,y),(xx,yy)]):
+                pt.co=(*pixel(*xy),1)
+            o=bpy.data.objects.new('Guide',line);s.collection.objects.link(o)
+            o.visible_shadow=False;o.visible_diffuse=False
+            line.materials.append(jade)
+            bpy.ops.mesh.primitive_uv_sphere_add(segments=12,ring_count=6,radius=1.8*scale,location=pixel(xx,yy))
+            dot=s.view_layers[0].objects.active;dot.visible_shadow=False;dot.visible_diffuse=False
+            dot.data.materials.append(jade)
+    note(104,59,'12 V output','2 × 1,200 µF',(142,65),'RIGHT')
+    note(155,86,'Input bank','4 × 180 µF',(197,77),'RIGHT')
+    note(95,147,'U91001','Cincon 100 W',(153,161),'RIGHT')
+    note(73,257,'H01 plate','Thermal path',(133,267),'RIGHT')
+    note(497,49,'Bus switches','48 V feed',(458,116))
+    note(526,133,'Cold path','Module 1',(458,139))
+    note(319,170,'J91005','Head only',(333,224),'RIGHT')
+    note(485,222,'F9671','Battery tap',(442,263))
+    note(483,282,'K9671','Two poles',(412,280))
+    note(320,300,'START','Hold to start',(375,298),'RIGHT')
 out=Path(scratch) if draft else D/'views';out.mkdir(exist_ok=True)
 s.render.filepath=str(out/(job+'.png'))
 bpy.ops.render.render(write_still=True)

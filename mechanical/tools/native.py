@@ -6,10 +6,10 @@ from collections import defaultdict
 from model import App,Part,V,rgb,bounds,write,rows
 from build import records
 D=Path(__file__).resolve().parents[1]/'reports'
-hidden={'Reserved','Frame','Connector','Panel','Trunk','Fan','Fasteners','Cooler','Dock'}
-motion={'Supports':(0,.85,-.45),'Power':(0,0,1.2),'Cooling':(0,0,2.3),
+hidden={'Reserved','Trunk'}
+motion={'Fan supply':(0,0,3.6),'Supports':(0,.85,-.45),'Power':(0,0,1.2),'Cooling':(0,0,2.3),
         'Control':(0,0,-.75),'Base':(0,0,-1.3),'Cooler':(0,0,3.6),'Fan':(0,0,3.6),
-        'Frame':(0,-2,0),'Fasteners':(0,-2,0),'Conductors':(0,.8,.4)}
+        'Frame':(0,-2,0),'Fasteners':(0,-2,0),'Conductors':(0,.8,.4),'Hatch':(0,-3.5,0),'Panel':(0,-2,0),'Cartridges':(0,-3,0),'Sockets':(0,-2,0)}
 def explode(d):
     sheet=d.addObject('Spreadsheet::Sheet','Review')
     sheet.Label='Inspection only  /  poses in mm'
@@ -45,7 +45,9 @@ def export(name,parts):
     pref=App.ParamGet('User parameter:BaseApp/Preferences/Document')
     pref.SetInt('CountBackupFiles',0);pref.SetBool('CreateBackupFiles',False);pref.SetBool('SaveThumbnail',False)
     App.ParamGet('User parameter:BaseApp/Preferences/View').SetBool('AnimationEnabled',False)
-    d=App.newDocument(name);d.Label='DP2   /   '+name+'   /   OCCUPIED PARTS ONLY   /   HOLD'
+    rev='DP2' if name=='Nest' else 'AUX'
+    scope='OCCUPIED PARTS ONLY' if name=='Nest' else 'PARTS AND GAUGES'
+    d=App.newDocument(name);d.Label=rev+'   /   '+name+'   /   '+scope+'   /   HOLD'
     groups={};source=name=='Source'
     if source:sheet=explode(d)
     for (unit,family),entries in cards.items():
@@ -62,7 +64,7 @@ def export(name,parts):
             groups[group].addObject(obj)
             obj.Label=(p.title+'    ['+p.key+']') if source else unit+'  /  '+family
             obj.Shape=p.shape if source else Part.makeCompound([q.shape for q in items])
-            for key,val in [('Members',' '.join(q.key for q in items)),('Revision','DP2'),('Status','HOLD'),
+            for key,val in [('Members',' '.join(q.key for q in items)),('Revision',rev),('Status','HOLD'),
                             ('Unit',unit),('DeckName',family),('Item',p.part if source else '')]:
                 obj.addProperty('App::PropertyString',key,'Inventory')
                 setattr(obj,key,val)
@@ -77,7 +79,7 @@ def export(name,parts):
     d.recompute()
     assert all('Invalid' not in o.State for o in d.Objects)
     view=Gui.activeDocument().activeView();view.viewAxonometric()
-    if source:view.setCameraOrientation(App.Rotation(V(0,0,1),140).multiply(App.Rotation(V(1,0,0),59)))
+    if source:view.setCameraOrientation(App.Rotation(V(0,0,1),22).multiply(App.Rotation(V(1,0,0),70)))
     view.fitAll()
     d.saveAs(str(D.parent/(name+'.FCStd')));App.closeDocument(d.Name)
     print('Native',name,len(cards),'decks',flush=True)
