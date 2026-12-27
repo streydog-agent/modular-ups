@@ -24,3 +24,4 @@ Disconnect,U90137-90138 R90196 R90199 R90200 C90191-90195,Replace isolated tee d
 Disconnect,K90011,Unswitched W9601 and T19 direct. Remove old command and feedback
 Cooling,U90145 Q90011 Q90012 R90204 C90196 L90011 D90011 C90222-90228 R90322-90330 R90339,Unheld SYS12 via F1401 and K90015 directly to U90170
 Supervisor,R2150-2152 U2121 C2150,IO1 replaces the CH0 divider and CH2 amplifier. Remove shunt capacitor. PCB changes required.
+Collector,Q90001-90004,AC1 parallel IPT015 pairs Q98705-12 replace all four IPP devices. Do not co-populate.

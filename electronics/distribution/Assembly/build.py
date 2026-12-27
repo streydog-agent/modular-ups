@@ -169,6 +169,9 @@ def terminals():
             if pin.count('.') == 2:
                 assert pin in idx, pin
                 if r['Net'] in ('SYS_RET','PGND','HEAD_RET_SHARED'):
+                    if pin=='HeadBias.J405.2':
+                        assert r['Net']=='HEAD_RET_SHARED' and idx[pin]=='MON_RET' and r['To']=='U94005.3'
+                        continue
                     assert idx[pin] in ('PGND','TEE_N','HEAD_RET','CLK_R_ISO','AUX_R','BUS_RET'), pin
     changed = {(row['From'],row['To']):row['Net'] for row in rows}
     expected = {

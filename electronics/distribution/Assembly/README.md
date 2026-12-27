@@ -1,5 +1,7 @@
 # Compact shared-rail review variant
 
+> [AC1](../../dock/README.md) retires Collector Q90001–04 for the eight-device trial and shifts J405 to a physically incompatible guarded 3.3 V pair. The two RC relays are operational inhibits only. Apply the revised [handoff](Handoff.csv). No AC permission.
+
 **Engineering HOLD · 0 units · 0 J.** No purchasing, fabrication, assembly, wiring, programming, connection or power. Keep every physical inhibit open. The old P4 contact carried a return. It would short the new 5 V source. Mechanically exclude legacy plugs, boards and tails at every joint. No adapter or field modification.
 
 ## Inspect the proposed hardware

@@ -38,9 +38,9 @@ H,U90015,DOCK12,U94001.4,Loops.U5100.3,DOCK_R referenced at head only
 H,U90016,DOCK5,U94001.5,Loops.U5101.8,Dock proof
 H,U90021,HEALTH12,U94003.4,Loops.U5120.3,HEALTH_R referenced at head only
 H,U90022,HEALTH5,U94003.5,Loops.U5121.8,Health proof
-H,U90012,MON_12V,U94005.4,HeadBias.F90007.1,MON_RAW through fuse to MON_PLUS
-H,U90073,MON_5V,U94005.5,U94006.2,T94010.7 low side only. AC_RET isolated
-H,U90071,COIL12_SW,U94007.4,U94008.1,K1_DO and K2_DO to K90002.5 and K90004.5. Both .6 COIL_R to head only
+H,U90012,MON_12V,U94005.4,U94006.1,Head guard only. Never to AC1 J405
+H,U90073,MON_5V,U94005.5,U94006.2,T94010.7 low side only. No AC1 mains or RC connection
+H,U90071,COIL12_SW,U94007.4,U94008.1,AC1 F98701.1 and F98702.1 only. Separate COIL_RTN_A and B from Q98702.2 and Q98704.2 to U94008.2
 S,T05,BUS48,J9601.P1,Disconnect.J90006.5,TEE_P source branch via T18 to Q90010.2
 S,T06,SYS_RET,J9601.P2,W9601.1,One unswitched force bond per station
 S,T07,SYS12,J9601.P3,Disconnect.J90006.7,Direct to F90009.1 and F1401.1
@@ -90,3 +90,10 @@ H,new,REF3,X98614.13,Supervisor.U2103.13,Meter ECO replaces old trace. No route 
 H,new,L_A,X98606.1,Supervisor.R2222.1,Panel only. Isolate previous direct PA wiring.
 H,new,L_B,X98606.2,Supervisor.R2223.1,Panel only. Isolate previous direct PA wiring.
 H,new,L_C,X98606.3,Supervisor.R2224.1,Panel only. Isolate previous direct PA wiring.
+H,new,MON_RAW,Inverter.U98701.6,HeadBias.F90007.1,AC1 switched CTRL_3V3. Through F90007 to J405.1. Never apply 12 V
+H,new,HEAD_RET_SHARED,HeadBias.J405.2,U94005.3,Only AC1 monitor MON_RET. Dedicated star to HEAD_RET_SHARED
+H,new,FIELD_RX,Inverter.U90068.28,J94009.1,No mains on head. AC1 observation pulse decoder
+H,new,LIMIT_RX,Inverter.U90068.29,J94009.2,Fail low. AC1 missing proof
+H,new,DEAD_RX,Inverter.U90068.30,J94009.3,Fail low. AC1 missing proof
+H,new,OBS_EN,Inverter.U98702.4,Inverter.U98701.3,XFER_OK and METER_OK and MON_OK qualified
+H,new,COIL_FB,Inverter.U90068.31,U95004.5,U94008.5 functional alias of U90068.31 only. Condition coded NC and NO states from U90068.1-4

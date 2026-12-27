@@ -31,7 +31,8 @@ def export(out):
 KEYS = {
     'Bank': r'(?:[FKR]21\d+|U90013|TP9001[1-6])',
     'Brake': r'[RUQF]50\d+',
-    'Collector': r'(?:[FRK]2[145]\d+|Q9000[1-4]|TP9000[1-3])',
+    'Collector': r'(?:[FRK]2[145]\d+|Q9000[1-4]|TP9000[1-3]|D9000[12]|U9000[12]|R900(?:0[1-9]|10))',
+    'Inverter': r'(?:INV90001|[FQDRUS]987\d+|K9000[24]|U9006[89]|J40[24]|J9000[12])',
     'Front': r'(?:K40[12]|R414|U40[578])',
     'Control': r'(?:R8221|R501|Q56[12]|JP401)',
     'Power': r'(?:R58[01]|[RCU]78\d+|J782[235678]|D50[34]|Q7801)',
@@ -106,13 +107,15 @@ def decode(part):
     if p in ('SharedHead','SharedStation') and ref in ('C9690','C9691','C97302'):
         assert 'C0G' in value
         return 'C0G_trial',1,v,v*.94,v*1.06
-    if p=='SharedHead' and ref.startswith(('C91','C986')) and 'C0G' in value:
+    if p in ('SharedHead','Inverter') and ref.startswith(('C91','C986','C987','C988')) and 'C0G' in value:
         return 'C0G_trial',1,v,v*.90,v*1.10
     return 'ceramic_trial',1,v,0.,v*1.20*1.15
 
 
 def stress(pair):
     p,a,b = pair
+    if p=='Inverter' and a not in ('FABST','FBBST'):
+        return 13.0 if a=='MON_PLUS' else 5.5  # wrong legacy supply applied at J405, window not proved
     if p=='SharedHead' and (a.startswith('HeadIO/') or a in ('METER_3V3','MON_5V')):
         return 6.  # one failed-low reference, monitor or op amp. No overvoltage rating implied
     if p=='SharedHead' and a=='CarrierFeed/R_BYPASS':

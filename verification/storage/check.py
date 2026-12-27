@@ -84,6 +84,14 @@ def review(tab):
     for key in (('Brake','R5016'),('Control','JP401')):
         if key in links:
             assert links[key]['copies']=='0'
+    for ref in ('Q90001','Q90002','Q90003','Q90004'):
+        assert links['Collector',ref]['copies']=='0'
+    assert links['Collector','R2401']['pins']=='1=INV_R 2=INV_PRE_MID'
+    assert links['Collector','R2404']['pins']=='1=INV_PRE_MID 2=INV48_P'
+    for number in range(98705,98713):
+        assert links['Inverter','Q'+str(number)]['copies']=='1'
+    assert links['Inverter','U98712']['pins'].endswith('3=INV48_N 4=DRAIN_A_R')
+    assert links['Inverter','U98713']['pins'].endswith('3=INV48_N 4=DRAIN_B_R')
     assert links['Power','R580']['pins'].endswith('4=CAP_P')
     assert links['SharedStation','J9671']['pins']=='1=StartTap/TAP_OUT 2=StartTap/PRESS_N'
     assert links['SharedHead','R9682']['pins']=='1=START_P 2=START_N'

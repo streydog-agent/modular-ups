@@ -1,0 +1,121 @@
+Ref,Location,Scope,Kind,MPN,Package,Install,L_mm,W_mm,H_mm,Price_each_USD,Function,Status
+INV90001,AC,compact,BUY,NTS-450-148GFCI,OEM 450,1,210,130,55,165.37,"Unmodified. 120 V 60 Hz DIP 1,2 ON, 3,4 OFF. Verify exact order, ground and face.",HOLD
+J90002,AC,compact,PORT,interface,interface,0,0,0,0,,Integral factory GFCI face. Zero added copper. Blank second outlet.,HOLD
+J90001,AC,head,PORT,interface,interface,0,0,0,0,,No switched PE. Resolve bond and neutral under exact installation.,HOLD
+U90072,AC,head,RFQ,RFQ-BOND,bond,1,20,10,10,,"PE first and last. Do not connect signal, P2 or P4.",HOLD
+J402,AC,compact,PORT,interface,interface,0,0,0,0,,Local remote. SXH-001T terminals. Fit both NO-POWER shorts at inlet.,HOLD
+J404,Dock,compact,PORT,interface,interface,0,0,0,0,,"P1/P2 switched on both poles. Isolated transfer of data, no RC or AC return.",HOLD
+U90068,Head,compact,RFQ,RFQ-U,head codec,1,22.2,18.45,4.1,,Ten pair interfaces. Distinct floating stimuli. Challenge IDs and mirrors. No assertion with either proof open.,HOLD
+F98701,Head,compact,BUY,0467.125NRHF,0603,1,1.7,0.95,1,,"Source fuse trial. Check cold R, hot pickup, reverse feed, interruption and I²t.",HOLD
+R98701,Head,compact,BUY,RC0603FR-0710KL,0603,1,1.7,0.95,1,,Default high gate,HOLD
+R98702,Head,compact,BUY,RC0603FR-0710KL,0603,1,1.7,0.95,1,,Default low gate,HOLD
+Q98701,Head,compact,BUY,BSS84-G,SOT23,1,3.1,3,1.3,,High-side pole. Body diode toward fused feed.,HOLD
+Q98702,Head,compact,BUY,2N7002K-7,SOT23,1,3.1,3,1.3,,Low-side pole. Body diode out from return.,HOLD
+D98701,AC,compact,BUY,SMCJ15CA-E3/57T,SMC,1,8.2,6.4,2.7,,"Bidirectional clamp right at coil. Verify energy, release, temperature and dock transients.",HOLD
+K90002,AC,compact,BUY,SFS2-DC12V,SFS2,1,40,13,24,15.08,"RC inhibit only. Pins 3/4 and 5/6 NC, 7/8 and 9/10 NO. No mains.",HOLD
+R98705,AC,compact,BUY,RC0603FR-072K21L,0603,1,1.7,0.95,1,,Released NC code,HOLD
+R98706,AC,compact,BUY,RC0603FR-071KL,0603,1,1.7,0.95,1,,Pulled NO code,HOLD
+F98702,Head,compact,BUY,0467.125NRHF,0603,1,1.7,0.95,1,,"Source fuse trial. Check cold R, hot pickup, reverse feed, interruption and I²t.",HOLD
+R98703,Head,compact,BUY,RC0603FR-0710KL,0603,1,1.7,0.95,1,,Default high gate,HOLD
+R98704,Head,compact,BUY,RC0603FR-0710KL,0603,1,1.7,0.95,1,,Default low gate,HOLD
+Q98703,Head,compact,BUY,BSS84-G,SOT23,1,3.1,3,1.3,,High-side pole. Body diode toward fused feed.,HOLD
+Q98704,Head,compact,BUY,2N7002K-7,SOT23,1,3.1,3,1.3,,Low-side pole. Body diode out from return.,HOLD
+D98702,AC,compact,BUY,SMCJ15CA-E3/57T,SMC,1,8.2,6.4,2.7,,"Bidirectional clamp right at coil. Verify energy, release, temperature and dock transients.",HOLD
+K90004,AC,compact,BUY,SFS2-DC12V,SFS2,1,40,13,24,15.08,"RC inhibit only. Pins 3/4 and 5/6 NC, 7/8 and 9/10 NO. No mains.",HOLD
+R98707,AC,compact,BUY,RC0603FR-072K21L,0603,1,1.7,0.95,1,,Released NC code,HOLD
+R98708,AC,compact,BUY,RC0603FR-071KL,0603,1,1.7,0.95,1,,Pulled NO code,HOLD
+R98709,AC,compact,BUY,RC0603FR-073K32L,0603,1,1.7,0.95,1,,"OEM-450 keyed ID, require selected challenge",HOLD
+R98710,AC,compact,BUY,RC0603FR-076K81L,0603,1,1.7,0.95,1,,Incompatible with strict AC switching. Forced rejection.,HOLD
+S98701,AC,compact,RFQ,RFQ-NO,lever,1,14,6,8,,Dry local manual reset. Cannot clear active trip.,HOLD
+R98711,AC,compact,BUY,RC0603FR-071K5L,0603,1,1.7,0.95,1,,Reset loop current code,HOLD
+U98701,Head,compact,BUY,TPS22919DCKR,SC70-6,1,2.3,2.5,1.2,,Head-side post-transfer guarded monitor feed. No switched coil load permitted.,HOLD
+R98712,Head,compact,BUY,RC0603FR-0747KL,0603,1,1.7,0.95,1,,Hold disabled at boot,HOLD
+C98701,Head,compact,BUY,GRM21BR71E105KA99L,0805,1,2.2,1.45,1.4,,Switch input,HOLD
+E98701,AC,compact,RFQ,RFQ-ELECTRODE,electrode,1,6,4,0.2,,Insulated plate outside plug. No safety credit from field absence.,HOLD
+R98713,AC,compact,RFQ,RFQ-1G,1206,1,3.4,1.8,1.2,,"Clean, guarded high Z feedback",HOLD
+C98702,AC,compact,BUY,C0603C200J5GACTU,0603,1,1.7,0.95,1,,Charge feedback,HOLD
+U98704,AC,compact,BUY,DRV5055A1QDBZR,SOT23,1,3.1,3,1.3,,Current field probe at registered plug. Validate alignment and external cancellation.,HOLD
+C98706,AC,compact,BUY,GRM188R71H104KA93D,0603,1,1.7,0.95,1,,Local HF bypass,HOLD
+R98717,AC,compact,BUY,RC0603FR-0747RL,0603,1,1.7,0.95,1,,Symmetric ADC isolation,HOLD
+R98719,AC,compact,BUY,RC0603FR-0747RL,0603,1,1.7,0.95,1,,Symmetric ADC isolation,HOLD
+E98702,AC,compact,RFQ,RFQ-ELECTRODE,electrode,1,6,4,0.2,,Insulated plate outside plug. No safety credit from field absence.,HOLD
+R98714,AC,compact,RFQ,RFQ-1G,1206,1,3.4,1.8,1.2,,"Clean, guarded high Z feedback",HOLD
+C98703,AC,compact,BUY,C0603C200J5GACTU,0603,1,1.7,0.95,1,,Charge feedback,HOLD
+U98705,AC,compact,BUY,DRV5055A1QDBZR,SOT23,1,3.1,3,1.3,,Current field probe at registered plug. Validate alignment and external cancellation.,HOLD
+C98707,AC,compact,BUY,GRM188R71H104KA93D,0603,1,1.7,0.95,1,,Local HF bypass,HOLD
+R98718,AC,compact,BUY,RC0603FR-0747RL,0603,1,1.7,0.95,1,,Symmetric ADC isolation,HOLD
+R98720,AC,compact,BUY,RC0603FR-0747RL,0603,1,1.7,0.95,1,,Symmetric ADC isolation,HOLD
+R98715,AC,compact,BUY,RC0603FR-0710KL,0603,1,1.7,0.95,1,,Midpoint upper,HOLD
+R98716,AC,compact,BUY,RC0603FR-0710KL,0603,1,1.7,0.95,1,,Midpoint lower,HOLD
+C98704,AC,compact,BUY,GRM21BR71E105KA99L,0805,1,2.2,1.45,1.4,,Midpoint bypass,HOLD
+U98703,AC,compact,BUY,OPA2320AIDGKR,VSSOP8,1,3.2,5.2,1.2,,Twin inverting charge receivers.,HOLD
+C98705,AC,compact,BUY,GRM188R71H104KA93D,0603,1,1.7,0.95,1,,Local HF bypass,HOLD
+C98708,AC,compact,BUY,C0603C102J5GACTU,0603,1,1.7,0.95,1,,Differential ADC filter,HOLD
+C98709,AC,compact,BUY,C0603C102J5GACTU,0603,1,1.7,0.95,1,,Differential ADC filter,HOLD
+U98706,AC,compact,BUY,ADS131M02IPWR,TSSOP20,1,6.6,6.6,1.2,,Simultaneous V/I capture. Check internal reference and CRC.,HOLD
+C98710,AC,compact,BUY,GRM21BR71E105KA99L,0805,1,2.2,1.45,1.4,,ADS131M02 supply local,HOLD
+C98711,AC,compact,BUY,GRM21BR71E105KA99L,0805,1,2.2,1.45,1.4,,ADS131M02 supply local,HOLD
+C98712,AC,compact,BUY,GRM188R71H224KA88D,0603,1,1.7,0.95,1,,ADC internal regulator bypass,HOLD
+U90069,AC,compact,BUY,ATTINY1627-MUR,VQFN24,1,4.2,4.2,1.1,,Local observer. CLKOUT from divided 16 MHz. SPI mode 1. No grant output or serial control of RC.,HOLD
+C98715,AC,compact,BUY,GRM188R71H104KA93D,0603,1,1.7,0.95,1,,Local HF bypass,HOLD
+C98713,AC,compact,BUY,GRM21BR71A475KA73L,0805,1,2.2,1.45,1.4,,Cartridge input bulk,HOLD
+R98721,AC,compact,BUY,RC0603FR-0710KL,0603,1,1.7,0.95,1,,Open J405 local decay,HOLD
+INV90002,Pod,pod,BUY,NTS-1700-148US,Pod,0,400,184,70,,Expansion-only appliance. Strict AC external protection remains open.,HOLD
+K90003,Pod,pod,BUY,LC1D18JD,LC1D,0,45,86,100,,"Pod functional view only. Resolve exact poles, coil, trip and readback.",HOLD
+K90005,Pod,pod,BUY,LC1D18JD,LC1D,0,45,86,100,,"Pod functional view only. Resolve exact poles, coil, trip and readback.",HOLD
+U90071,Omit,head,RFQ,RFQ-U,legacy,0,40,30,16,,Base register only. Retired by Assembly overlay. Never part of AC1 compact.,HOLD
+J403,Pod,pod,PORT,interface,interface,0,0,0,0,,Isolated RS232 on expansion if verified. No compact serial connection.,HOLD
+U90067,Pod,pod,DNP,DNP,interface,0,0,0,0,,Never a compact authority.,HOLD
+U98702,Head,compact,BUY,SN74LVC1G11DCKR,SC70-6,1,2.3,2.5,1.2,,Post-transfer observation remains requested during an AC trip. No control power via data.,HOLD
+R98722,Head,compact,BUY,RC0603FR-0747KL,0603,1,1.7,0.95,1,,Assert only with active source,HOLD
+R98723,Head,compact,BUY,RC0603FR-0747KL,0603,1,1.7,0.95,1,,Assert only with active source,HOLD
+R98724,Head,compact,BUY,RC0603FR-0747KL,0603,1,1.7,0.95,1,,Assert only with active source,HOLD
+C98714,Head,compact,BUY,GRM188R71H104KA93D,0603,1,1.7,0.95,1,,Local HF bypass,HOLD
+U98707,AC,compact,BUY,TPS259470LRPWR,QFN10,1,2.2,2.2,1,,Independent voltage window and reverse block. Reject the wrong supply. Prove pulse response.,HOLD
+R98725,AC,compact,BUY,RT0603BRD0714K7L,0603,1,1.7,0.95,1,,Input window 0.1% ratio,HOLD
+R98726,AC,compact,BUY,RT0603BRD0710KL,0603,1,1.7,0.95,1,,Input window 0.1% ratio,HOLD
+R98727,AC,compact,BUY,RT0603BRD0718K7L,0603,1,1.7,0.95,1,,Input window 0.1% ratio,HOLD
+R98728,AC,compact,BUY,RT0603BRD0710KL,0603,1,1.7,0.95,1,,Input window 0.1% ratio,HOLD
+R98729,AC,compact,BUY,RC0603FR-076K65L,0603,1,1.7,0.95,1,,0.5 A nominal secondary limit only,HOLD
+C98716,AC,compact,BUY,C0603C102J5GACTU,0603,1,1.7,0.95,1,,Meter turn-on slew,HOLD
+C98717,AC,compact,BUY,GRM21BR71E105KA99L,0805,1,2.2,1.45,1.4,,Input surge study,HOLD
+R98730,AC,compact,BUY,RC0603FR-0710KL,0603,1,1.7,0.95,1,,Upstream discharge,HOLD
+R98731,AC,compact,BUY,RC0603FR-0710KL,0603,1,1.7,0.95,1,,Hold ADC deselected,HOLD
+R98732,AC,compact,BUY,RC0603FR-0710KL,0603,1,1.7,0.95,1,,Hold ADC reset until initialized,HOLD
+R98733,AC,compact,BUY,RC0603FR-07270RL,0603,1,1.7,0.95,1,,LED current screen,HOLD
+U98708,AC,compact,BUY,LTV-817S,Opto,1,7.6,10.2,4.8,,Open-collector response to separate head challenge. Verify CTR and propagation.,HOLD
+R98734,AC,compact,BUY,RC0603FR-0747KL,0603,1,1.7,0.95,1,,Default off at high impedance,HOLD
+R98735,AC,compact,BUY,RC0603FR-07270RL,0603,1,1.7,0.95,1,,LED current screen,HOLD
+U98709,AC,compact,BUY,LTV-817S,Opto,1,7.6,10.2,4.8,,Open-collector response to separate head challenge. Verify CTR and propagation.,HOLD
+R98736,AC,compact,BUY,RC0603FR-0747KL,0603,1,1.7,0.95,1,,Default off at high impedance,HOLD
+U98710,AC,compact,BUY,LTV-817S,Opto,1,7.6,10.2,4.8,,Isolated zero-only challenge. No DC command authority.,HOLD
+R98737,AC,compact,BUY,RC0603FR-0710KL,0603,1,1.7,0.95,1,,Command defaults inactive,HOLD
+U98711,AC,compact,BUY,SN74LVC1G123DCUR,VSSOP-8,1,3.3,4.9,1.1,,"Falling edge challenge. Validate timing, static states and boot. Hardware timeout independent of MCU.",HOLD
+R98738,AC,compact,BUY,RC0603FR-07100KL,0603,1,1.7,0.95,1,,Monostable timing,HOLD
+C98718,AC,compact,BUY,GRM188R71H104KA93D,0603,1,1.7,0.95,1,,Monostable timing,HOLD
+C98719,AC,compact,BUY,GRM188R71H104KA93D,0603,1,1.7,0.95,1,,Local HF bypass,HOLD
+R98739,AC,compact,BUY,RC0603FR-0747KL,0603,1,1.7,0.95,1,,Drain B closed without intentional MCU assertion,HOLD
+R98740,AC,compact,BUY,RC0603FR-07270RL,0603,1,1.7,0.95,1,,PhotoMOS LED current,HOLD
+U98712,DC,compact,BUY,AQY410EHAX,Opto,1,7.6,10.2,4.8,3.59,Form B PhotoMOS closed with LED off. Prove independent discharge and open during full precharge.,HOLD
+R98742,DC,compact,BUY,LTO100F910R0FTE3,TO247,1,21,16.5,5.7,,Guarded hot case and independent path,HOLD
+R98741,AC,compact,BUY,RC0603FR-07270RL,0603,1,1.7,0.95,1,,PhotoMOS LED current,HOLD
+U98713,DC,compact,BUY,AQY410EHAX,Opto,1,7.6,10.2,4.8,3.59,Form B PhotoMOS closed with LED off. Prove independent discharge and open during full precharge.,HOLD
+R98743,DC,compact,BUY,LTO100F910R0FTE3,TO247,1,21,16.5,5.7,,Guarded hot case and independent path,HOLD
+Q98705,Head,compact,BUY,IPT015N10N5ATMA1,TOLL,1,11.88,10.58,2.4,6.67,"Tab terminal 9. Gates separately damped. Verify hot sharing, driver headroom and bidirectional SOA.",HOLD
+R98744,Head,compact,BUY,RC0603FR-072R2L,0603,1,1.7,0.95,1,,"Local gate damping, pulse rating open",HOLD
+Q98706,Head,compact,BUY,IPT015N10N5ATMA1,TOLL,1,11.88,10.58,2.4,6.67,"Tab terminal 9. Gates separately damped. Verify hot sharing, driver headroom and bidirectional SOA.",HOLD
+R98745,Head,compact,BUY,RC0603FR-072R2L,0603,1,1.7,0.95,1,,"Local gate damping, pulse rating open",HOLD
+Q98707,Head,compact,BUY,IPT015N10N5ATMA1,TOLL,1,11.88,10.58,2.4,6.67,"Tab terminal 9. Gates separately damped. Verify hot sharing, driver headroom and bidirectional SOA.",HOLD
+R98746,Head,compact,BUY,RC0603FR-072R2L,0603,1,1.7,0.95,1,,"Local gate damping, pulse rating open",HOLD
+Q98708,Head,compact,BUY,IPT015N10N5ATMA1,TOLL,1,11.88,10.58,2.4,6.67,"Tab terminal 9. Gates separately damped. Verify hot sharing, driver headroom and bidirectional SOA.",HOLD
+R98747,Head,compact,BUY,RC0603FR-072R2L,0603,1,1.7,0.95,1,,"Local gate damping, pulse rating open",HOLD
+Q98709,Head,compact,BUY,IPT015N10N5ATMA1,TOLL,1,11.88,10.58,2.4,6.67,"Tab terminal 9. Gates separately damped. Verify hot sharing, driver headroom and bidirectional SOA.",HOLD
+R98748,Head,compact,BUY,RC0603FR-072R2L,0603,1,1.7,0.95,1,,"Local gate damping, pulse rating open",HOLD
+Q98710,Head,compact,BUY,IPT015N10N5ATMA1,TOLL,1,11.88,10.58,2.4,6.67,"Tab terminal 9. Gates separately damped. Verify hot sharing, driver headroom and bidirectional SOA.",HOLD
+R98749,Head,compact,BUY,RC0603FR-072R2L,0603,1,1.7,0.95,1,,"Local gate damping, pulse rating open",HOLD
+Q98711,Head,compact,BUY,IPT015N10N5ATMA1,TOLL,1,11.88,10.58,2.4,6.67,"Tab terminal 9. Gates separately damped. Verify hot sharing, driver headroom and bidirectional SOA.",HOLD
+R98750,Head,compact,BUY,RC0603FR-072R2L,0603,1,1.7,0.95,1,,"Local gate damping, pulse rating open",HOLD
+Q98712,Head,compact,BUY,IPT015N10N5ATMA1,TOLL,1,11.88,10.58,2.4,6.67,"Tab terminal 9. Gates separately damped. Verify hot sharing, driver headroom and bidirectional SOA.",HOLD
+R98751,Head,compact,BUY,RC0603FR-072R2L,0603,1,1.7,0.95,1,,"Local gate damping, pulse rating open",HOLD
+C98720,Head,compact,BUY,GRM31CR71E225KA88L,1206,1,3.4,1.8,1.2,,Additional bootstrap. Require effective combined C.,HOLD
+C98721,Head,compact,BUY,GRM31CR71E225KA88L,1206,1,3.4,1.8,1.2,,Additional bootstrap. Require effective combined C.,HOLD

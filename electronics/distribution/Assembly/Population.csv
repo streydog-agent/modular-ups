@@ -1,6 +1,10 @@
 Project,Ref,Type,Previous,Compact_old,Compact_new,Variant,Reason,Status
 Brake,R5016,DNP,DNP,0,0,DNP,Existing open link,HOLD
 Carrier,R2504,DNP,DNP,0,0,DNP,Existing open link,HOLD
+Collector,Q90001,BUY,IPP023N10N5,1,0,DNP,AC1 parallel IPT015 pairs Q98705-12 replace all four IPP devices. Do not co-populate.,HOLD
+Collector,Q90002,BUY,IPP023N10N5,1,0,DNP,AC1 parallel IPT015 pairs Q98705-12 replace all four IPP devices. Do not co-populate.,HOLD
+Collector,Q90003,BUY,IPP023N10N5,1,0,DNP,AC1 parallel IPT015 pairs Q98705-12 replace all four IPP devices. Do not co-populate.,HOLD
+Collector,Q90004,BUY,IPP023N10N5,1,0,DNP,AC1 parallel IPT015 pairs Q98705-12 replace all four IPP devices. Do not co-populate.,HOLD
 Collector,R90001,DNP,DNP,0,0,DNP,Existing open link,HOLD
 Collector,R90006,DNP,DNP,0,0,DNP,Existing open link,HOLD
 Control,C741,FIT,100n X7R,3,0,DNP,J7451 V5 wired directly,HOLD

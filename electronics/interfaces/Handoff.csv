@@ -184,37 +184,40 @@ J2401.1,Panel,Supervisor,LIMIT_CMD,Supervisor R0,harness RFQ,HOLD
 J2401.2,Panel,Supervisor,LIMIT_ECHO,Supervisor R0,harness RFQ,HOLD
 J2401.3,Panel,Supervisor,INV_PROOF,Supervisor R0,harness RFQ,HOLD
 J2401.4,Panel,Supervisor,HEAD_RET,Supervisor R0,harness RFQ,HOLD
-J402.1,Inverter,internal,RC1,Local operational inhibit at inverter,local inverter plug RFQ,HOLD
-J402.2,Inverter,internal,RC2,Local operational inhibit at inverter,local inverter plug RFQ,HOLD
-J403.1,Inverter,internal,NTS_RX,Expansion only. Compact has no assumed serial interface.,DNP option,HOLD
-J403.2,Inverter,internal,NTS_TX,Expansion only. Compact has no assumed serial interface.,DNP option,HOLD
-J403.3,Inverter,internal,NTS_RET,Expansion only. Compact has no assumed serial interface.,DNP option,HOLD
-J90001.1,Inverter,internal,CASE_FG,Open local protective earth and case bonding connection,assembly integration RFQ,HOLD
-J90001.2,Inverter,internal,PE_LOCAL,Open local protective earth and case bonding connection,assembly integration RFQ,HOLD
-J404.1,Inverter,internal,AC_PERMIT_A_P,12 separate isolated signal and return pairs,harness RFQ,HOLD
-J404.2,Inverter,internal,AC_PERMIT_A_R,12 separate isolated signal and return pairs,harness RFQ,HOLD
-J404.3,Inverter,internal,AC_PERMIT_B_P,12 separate isolated signal and return pairs,harness RFQ,HOLD
-J404.4,Inverter,internal,AC_PERMIT_B_R,12 separate isolated signal and return pairs,harness RFQ,HOLD
-J404.5,Inverter,internal,AC_K_FB1_P,12 separate isolated signal and return pairs,harness RFQ,HOLD
-J404.6,Inverter,internal,AC_K_FB1_R,12 separate isolated signal and return pairs,harness RFQ,HOLD
-J404.7,Inverter,internal,AC_K_FB2_P,12 separate isolated signal and return pairs,harness RFQ,HOLD
-J404.8,Inverter,internal,AC_K_FB2_R,12 separate isolated signal and return pairs,harness RFQ,HOLD
-J404.9,Inverter,internal,AC_PROOF_P,12 separate isolated signal and return pairs,harness RFQ,HOLD
-J404.10,Inverter,internal,AC_PROOF_R,12 separate isolated signal and return pairs,harness RFQ,HOLD
-J404.11,Inverter,internal,LIMIT_OK_P,12 separate isolated signal and return pairs,harness RFQ,HOLD
-J404.12,Inverter,internal,LIMIT_OK_R,12 separate isolated signal and return pairs,harness RFQ,HOLD
-J404.13,Inverter,internal,VARIANT_ID_P,12 separate isolated signal and return pairs,harness RFQ,HOLD
-J404.14,Inverter,internal,VARIANT_ID_R,12 separate isolated signal and return pairs,harness RFQ,HOLD
-J404.15,Inverter,internal,CONTACTOR_ID_P,12 separate isolated signal and return pairs,harness RFQ,HOLD
-J404.16,Inverter,internal,CONTACTOR_ID_R,12 separate isolated signal and return pairs,harness RFQ,HOLD
-J404.17,Inverter,internal,LIMIT_CMD_P,12 separate isolated signal and return pairs,harness RFQ,HOLD
-J404.18,Inverter,internal,LIMIT_CMD_R,12 separate isolated signal and return pairs,harness RFQ,HOLD
-J404.19,Inverter,internal,LIMIT_ECHO_P,12 separate isolated signal and return pairs,harness RFQ,HOLD
-J404.20,Inverter,internal,LIMIT_ECHO_R,12 separate isolated signal and return pairs,harness RFQ,HOLD
-J404.21,Inverter,internal,DEAD_OUTPUT_P,12 separate isolated signal and return pairs,harness RFQ,HOLD
-J404.22,Inverter,internal,DEAD_OUTPUT_R,12 separate isolated signal and return pairs,harness RFQ,HOLD
-J404.23,Inverter,internal,AC_RESET_P,12 separate isolated signal and return pairs,harness RFQ,HOLD
-J404.24,Inverter,internal,AC_RESET_R,12 separate isolated signal and return pairs,harness RFQ,HOLD
+J90002.1,Inverter,internal,OEM_L,Integral factory GFCI face. Zero added copper. Blank second outlet.,AC1 / AC,HOLD
+J90002.2,Inverter,internal,OEM_N,Integral factory GFCI face. Zero added copper. Blank second outlet.,AC1 / AC,HOLD
+J90002.3,Inverter,internal,FG,Integral factory GFCI face. Zero added copper. Blank second outlet.,AC1 / AC,HOLD
+J90001.1,Inverter,internal,CASE_FG,No switched PE. Resolve bond and neutral under exact installation.,AC1 / AC,HOLD
+J90001.2,Inverter,internal,PE_LOCAL,No switched PE. Resolve bond and neutral under exact installation.,AC1 / AC,HOLD
+J402.1,Inverter,internal,RC1,Local remote. SXH-001T terminals. Fit both NO-POWER shorts at inlet.,AC1 / AC,HOLD
+J402.2,Inverter,internal,RC2,Local remote. SXH-001T terminals. Fit both NO-POWER shorts at inlet.,AC1 / AC,HOLD
+J404.1,Inverter,internal,AC_PERMIT_A_P,"P1/P2 switched on both poles. Isolated transfer of data, no RC or AC return.",AC1 / Dock,HOLD
+J404.2,Inverter,internal,AC_PERMIT_A_R,"P1/P2 switched on both poles. Isolated transfer of data, no RC or AC return.",AC1 / Dock,HOLD
+J404.3,Inverter,internal,AC_PERMIT_B_P,"P1/P2 switched on both poles. Isolated transfer of data, no RC or AC return.",AC1 / Dock,HOLD
+J404.4,Inverter,internal,AC_PERMIT_B_R,"P1/P2 switched on both poles. Isolated transfer of data, no RC or AC return.",AC1 / Dock,HOLD
+J404.5,Inverter,internal,AC_K_FB1_P,"P1/P2 switched on both poles. Isolated transfer of data, no RC or AC return.",AC1 / Dock,HOLD
+J404.6,Inverter,internal,AC_K_FB1_R,"P1/P2 switched on both poles. Isolated transfer of data, no RC or AC return.",AC1 / Dock,HOLD
+J404.7,Inverter,internal,AC_K_FB2_P,"P1/P2 switched on both poles. Isolated transfer of data, no RC or AC return.",AC1 / Dock,HOLD
+J404.8,Inverter,internal,AC_K_FB2_R,"P1/P2 switched on both poles. Isolated transfer of data, no RC or AC return.",AC1 / Dock,HOLD
+J404.9,Inverter,internal,AC_PROOF_P,"P1/P2 switched on both poles. Isolated transfer of data, no RC or AC return.",AC1 / Dock,HOLD
+J404.10,Inverter,internal,AC_PROOF_R,"P1/P2 switched on both poles. Isolated transfer of data, no RC or AC return.",AC1 / Dock,HOLD
+J404.11,Inverter,internal,LIMIT_OK_P,"P1/P2 switched on both poles. Isolated transfer of data, no RC or AC return.",AC1 / Dock,HOLD
+J404.12,Inverter,internal,LIMIT_OK_R,"P1/P2 switched on both poles. Isolated transfer of data, no RC or AC return.",AC1 / Dock,HOLD
+J404.13,Inverter,internal,VARIANT_ID_P,"P1/P2 switched on both poles. Isolated transfer of data, no RC or AC return.",AC1 / Dock,HOLD
+J404.14,Inverter,internal,VARIANT_ID_R,"P1/P2 switched on both poles. Isolated transfer of data, no RC or AC return.",AC1 / Dock,HOLD
+J404.15,Inverter,internal,CONTACTOR_ID_P,"P1/P2 switched on both poles. Isolated transfer of data, no RC or AC return.",AC1 / Dock,HOLD
+J404.16,Inverter,internal,CONTACTOR_ID_R,"P1/P2 switched on both poles. Isolated transfer of data, no RC or AC return.",AC1 / Dock,HOLD
+J404.17,Inverter,internal,LIMIT_CMD_P,"P1/P2 switched on both poles. Isolated transfer of data, no RC or AC return.",AC1 / Dock,HOLD
+J404.18,Inverter,internal,LIMIT_CMD_R,"P1/P2 switched on both poles. Isolated transfer of data, no RC or AC return.",AC1 / Dock,HOLD
+J404.19,Inverter,internal,LIMIT_ECHO_P,"P1/P2 switched on both poles. Isolated transfer of data, no RC or AC return.",AC1 / Dock,HOLD
+J404.20,Inverter,internal,LIMIT_ECHO_R,"P1/P2 switched on both poles. Isolated transfer of data, no RC or AC return.",AC1 / Dock,HOLD
+J404.21,Inverter,internal,DEAD_OUTPUT_P,"P1/P2 switched on both poles. Isolated transfer of data, no RC or AC return.",AC1 / Dock,HOLD
+J404.22,Inverter,internal,DEAD_OUTPUT_R,"P1/P2 switched on both poles. Isolated transfer of data, no RC or AC return.",AC1 / Dock,HOLD
+J404.23,Inverter,internal,AC_RESET_P,"P1/P2 switched on both poles. Isolated transfer of data, no RC or AC return.",AC1 / Dock,HOLD
+J404.24,Inverter,internal,AC_RESET_R,"P1/P2 switched on both poles. Isolated transfer of data, no RC or AC return.",AC1 / Dock,HOLD
+J403.1,Inverter,internal,NTS_RX,Isolated RS232 on expansion if verified. No compact serial connection.,AC1 / Pod,HOLD
+J403.2,Inverter,internal,NTS_TX,Isolated RS232 on expansion if verified. No compact serial connection.,AC1 / Pod,HOLD
+J403.3,Inverter,internal,NTS_RET,Isolated RS232 on expansion if verified. No compact serial connection.,AC1 / Pod,HOLD
 TP90021.1,Pod,internal,POD1,Guarded individual can voltage and physical mirror test,test access RFQ,HOLD
 TP90021.2,Pod,internal,POD_DOCK_N,Guarded individual can voltage and physical mirror test,test access RFQ,HOLD
 TP90021.3,Pod,internal,POD1_FB,Guarded individual can voltage and physical mirror test,test access RFQ,HOLD

@@ -1876,23 +1876,23 @@ SharedHead,SharedHead.kicad_sch,J93011,S6,S6,passive,/RUN_B_N,Signals only,0
 SharedHead,SharedHead.kicad_sch,J93011,S7,S7,passive,/HEALTH_F,Signals only,0
 SharedHead,SharedHead.kicad_sch,J93011,S8,S8,passive,/HEALTH_R,Signals only,0
 SharedHead,SharedHead.kicad_sch,J93011,S9,S9,passive,/DOCK_F,Signals only,0
-SharedHead,SharedHead.kicad_sch,J94009,1,L,passive,/AC_LINE,Measurement boundary,0
-SharedHead,SharedHead.kicad_sch,J94009,2,N,passive,/AC_NEUTRAL,Measurement boundary,0
-SharedHead,SharedHead.kicad_sch,J94009,3,I,passive,/AC_PICKUP,Measurement boundary,0
+SharedHead,SharedHead.kicad_sch,J94009,1,FIELD,passive,/FIELD_RX,Measurement boundary,0
+SharedHead,SharedHead.kicad_sch,J94009,2,LIMIT,passive,/LIMIT_RX,Measurement boundary,0
+SharedHead,SharedHead.kicad_sch,J94009,3,DEAD,passive,/DEAD_RX,Measurement boundary,0
 SharedHead,SharedHead.kicad_sch,NT91001,1,HEAD,passive,/HEAD_RET_SHARED,Rated return bond,0
 SharedHead,SharedHead.kicad_sch,NT91001,2,TRUNK,passive,/SYS_RET,Rated return bond,0
 SharedHead,SharedHead.kicad_sch,R92001,1,A,passive,/BR12_HOLD,Bleed,0
 SharedHead,SharedHead.kicad_sch,R92001,2,B,passive,/HEAD_RET_SHARED,Bleed,0
 SharedHead,SharedHead.kicad_sch,R92002,1,A,passive,/BR5_HOLD,Bleed,0
 SharedHead,SharedHead.kicad_sch,R92002,2,B,passive,/HEAD_RET_SHARED,Bleed,0
-SharedHead,SharedHead.kicad_sch,T94010,1,L,passive,/AC_LINE,Isolated V and I sensors,0
-SharedHead,SharedHead.kicad_sch,T94010,2,N,passive,/AC_NEUTRAL,Isolated V and I sensors,0
-SharedHead,SharedHead.kicad_sch,T94010,3,I,passive,/AC_PICKUP,Isolated V and I sensors,0
-SharedHead,SharedHead.kicad_sch,T94010,4,V,output,/AC_SENSE_V,Isolated V and I sensors,0
-SharedHead,SharedHead.kicad_sch,T94010,5,I,output,/AC_SENSE_I,Isolated V and I sensors,0
-SharedHead,SharedHead.kicad_sch,T94010,6,TRIP,output,/PEAK_TRIP,Isolated V and I sensors,0
-SharedHead,SharedHead.kicad_sch,T94010,7,5_V,power_in,/MON_5V,Isolated V and I sensors,0
-SharedHead,SharedHead.kicad_sch,T94010,8,RTN,passive,/HEAD_RET_SHARED,Isolated V and I sensors,0
+SharedHead,SharedHead.kicad_sch,T94010,1,FIELD,passive,/FIELD_RX,Field proof receiver,0
+SharedHead,SharedHead.kicad_sch,T94010,2,LIMIT,passive,/LIMIT_RX,Field proof receiver,0
+SharedHead,SharedHead.kicad_sch,T94010,3,DEAD,passive,/DEAD_RX,Field proof receiver,0
+SharedHead,SharedHead.kicad_sch,T94010,4,V,output,/AC_SENSE_V,Field proof receiver,0
+SharedHead,SharedHead.kicad_sch,T94010,5,I,output,/AC_SENSE_I,Field proof receiver,0
+SharedHead,SharedHead.kicad_sch,T94010,6,TRIP,output,/PEAK_TRIP,Field proof receiver,0
+SharedHead,SharedHead.kicad_sch,T94010,7,5_V,power_in,/MON_5V,Field proof receiver,0
+SharedHead,SharedHead.kicad_sch,T94010,8,RTN,passive,/HEAD_RET_SHARED,Field proof receiver,0
 SharedHead,SharedHead.kicad_sch,U91000,1,RAW,power_in,/RUN12,Protected 12 V launch,0
 SharedHead,SharedHead.kicad_sch,U91000,2,BUS,input,/RUN_VALID,Protected 12 V launch,0
 SharedHead,SharedHead.kicad_sch,U91000,3,PATH,input,/SOURCE_OK,Protected 12 V launch,0
@@ -2045,13 +2045,13 @@ SharedHead,SharedHead.kicad_sch,U94005,3,RTN,passive,/HEAD_RET_SHARED,Dual pass 
 SharedHead,SharedHead.kicad_sch,U94005,4,OUT1,power_out,/MON_12V,Dual pass switch,0
 SharedHead,SharedHead.kicad_sch,U94005,5,OUT2,power_out,/MON_5V,Dual pass switch,0
 SharedHead,SharedHead.kicad_sch,U94005,6,GOOD,output,/MON_OK,Dual pass switch,0
-SharedHead,SharedHead.kicad_sch,U94006,1,12,power_in,/MON_12V,AC monitor and ADC,0
-SharedHead,SharedHead.kicad_sch,U94006,2,5,power_in,/MON_5V,AC monitor and ADC,0
-SharedHead,SharedHead.kicad_sch,U94006,3,RTN,passive,/HEAD_RET_SHARED,AC monitor and ADC,0
-SharedHead,SharedHead.kicad_sch,U94006,4,V,input,/AC_SENSE_V,AC monitor and ADC,0
-SharedHead,SharedHead.kicad_sch,U94006,5,I,input,/AC_SENSE_I,AC monitor and ADC,0
-SharedHead,SharedHead.kicad_sch,U94006,6,GOOD,output,/LINE_PROOF,AC monitor and ADC,0
-SharedHead,SharedHead.kicad_sch,U94006,7,TRIP,input,/PEAK_TRIP,AC monitor and ADC,0
+SharedHead,SharedHead.kicad_sch,U94006,1,12,power_in,/MON_12V,AC phase guard,0
+SharedHead,SharedHead.kicad_sch,U94006,2,5,power_in,/MON_5V,AC phase guard,0
+SharedHead,SharedHead.kicad_sch,U94006,3,RTN,passive,/HEAD_RET_SHARED,AC phase guard,0
+SharedHead,SharedHead.kicad_sch,U94006,4,V,input,/AC_SENSE_V,AC phase guard,0
+SharedHead,SharedHead.kicad_sch,U94006,5,I,input,/AC_SENSE_I,AC phase guard,0
+SharedHead,SharedHead.kicad_sch,U94006,6,GOOD,output,/STAGE_SAFE,AC phase guard,0
+SharedHead,SharedHead.kicad_sch,U94006,7,TRIP,input,/PEAK_TRIP,AC phase guard,0
 SharedHead,SharedHead.kicad_sch,U94007,1,12,power_in,/SYS12,Switched 12 V,0
 SharedHead,SharedHead.kicad_sch,U94007,2,RTN,passive,/HEAD_RET_SHARED,Switched 12 V,0
 SharedHead,SharedHead.kicad_sch,U94007,3,ENABLE,input,/AC_ENABLE,Switched 12 V,0
@@ -2103,7 +2103,7 @@ SharedHead,SharedHead.kicad_sch,U95003,8,RTN,passive,/HEAD_RET_SHARED,Dual arm a
 SharedHead,SharedHead.kicad_sch,U95003,9,A,output,/ARM_A,Dual arm and restart,0
 SharedHead,SharedHead.kicad_sch,U95004,1,A,input,/ARM_A,AC interlock,0
 SharedHead,SharedHead.kicad_sch,U95004,2,B,input,/ARM_B,AC interlock,0
-SharedHead,SharedHead.kicad_sch,U95004,3,LINE,input,/LINE_PROOF,AC interlock,0
+SharedHead,SharedHead.kicad_sch,U95004,3,STAGE,input,/STAGE_SAFE,AC interlock,0
 SharedHead,SharedHead.kicad_sch,U95004,4,SUPPLY,input,/COIL_OK,AC interlock,0
 SharedHead,SharedHead.kicad_sch,U95004,5,FB,input,/COIL_FB,AC interlock,0
 SharedHead,SharedHead.kicad_sch,U95004,6,XFER,input,/XFER_OK,AC interlock,0
