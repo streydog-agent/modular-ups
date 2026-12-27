@@ -1,0 +1,133 @@
+#!/usr/bin/env python3
+"""Rebuild the #9 arithmetic or compare the checked-in evidence."""
+import argparse
+from collections import Counter
+import csv
+from io import StringIO
+from pathlib import Path
+
+import bank
+import inventory
+import protection
+import selector
+import sequence
+
+HERE = Path(__file__).resolve().parent
+ZERO = dict(authorized_J='0',status='HOLD')
+
+
+def fmt(x):
+    if x is None:
+        return ''
+    if isinstance(x,float):
+        return f'{x:.9f}'.rstrip('0').rstrip('.') or '0'
+    return str(x)
+
+
+def render(values):
+    assert values
+    buf = StringIO()
+    fields = list(values[0]) + list(ZERO)
+    writer = csv.DictWriter(buf,fieldnames=fields,lineterminator='\n')
+    writer.writeheader()
+    for value in values:
+        assert list(value)==fields[:-2]
+        writer.writerow({k:fmt(v) for k,v in value.items()} | ZERO)
+    return buf.getvalue().encode('utf8')
+
+
+def snapshot(name):
+    rows = inventory.rows(HERE/name)
+    for row in rows:
+        assert all(row.pop(k)==v for k,v in ZERO.items())
+    return rows
+
+
+def interfaces():
+    for path in ('States.csv','Changes.csv','Sources.csv'):
+        data = inventory.rows(HERE/path)
+        assert len(data)>=8 and len({r['id'] for r in data})==len(data),path
+        assert all(all(r.get(k)==v for k,v in ZERO.items()) for r in data),path
+        assert all(all(r.values()) and None not in r for r in data),path
+    # Preserve prior adverse evidence independently from the new proposal.
+    prior = HERE.parent/'envelopes'
+    assert any(r['step_W']=='450' and float(r['need_J'])>3.85 and
+               float(r['usable_J'])<.97 for r in inventory.rows(prior/'Steps.csv'))
+    assert any(r['case']=='all_sources_gone' and float(r['model_ceiling_us'])<799
+               for r in inventory.rows(prior/'Loss.csv'))
+    assert any(abs(float(r['spare_W'])-1.596997)<1e-5 and
+               abs(float(r['head_floor_W'])-686.702327)<1e-5
+               for r in inventory.rows(prior/'Delivery.csv'))
+
+
+def review(tab):
+    assert len(tab['Reach'])==512
+    assert len([r for r in tab['Reach'] if r['result']=='all_links_only'])==1
+    assert all(abs(r['head_J']+r['trapped_J']-bank.MAX*52.5**2/2)<1e-10
+               for r in tab['Reach'])
+    assert any(r['case']=='new_relaxed' and r['result']=='refuse' for r in tab['Brake'])
+    assert any(r['island']=='primary_present_864' and 6.40<r['V60']<6.41
+               for r in tab['Decay'])
+    for name in ('can_NC','head_revised_main_only','primary_181','primary_221',
+                 'C502_new','output','brake12_trial','brake5_trial'):
+        row, = [r for r in tab['Decay'] if r['island']==name and not r['feed_uA']]
+        assert row['V60']<.4, (name,row)
+    for n,lower_stop,upper_stop,lower_dump,upper_dump in ((6,1071,1072,172,173),(5,791,792,42,43)):
+        row, = [r for r in tab['Extinction'] if r['available_cans']==n
+                and r['crest_V']==48.75 and r['trough_V']==47.45 and r['cable_uH']==10]
+        assert lower_stop<row['stop_us']<upper_stop and lower_dump<row['dump_us']<upper_dump
+    assert any(r['R91106_ohm']==12 and r['load_mA']==19 and r['post_V']==31.5
+               and r['Cin_uF']==1000 and r['result']=='inside_model' for r in tab['Primary'])
+    assert any(r['case']=='five_min_rated' and r['trial_total_mA']>15 for r in tab['Leakage'])
+    assert len(tab['Pins'])>=600
+    links = {(r['project'],r['ref']):r for r in tab['Topology']}
+    for key in (('Brake','R5016'),('Control','JP401')):
+        if key in links:
+            assert links[key]['copies']=='0'
+    assert links['Power','R580']['pins'].endswith('4=CAP_P')
+    assert links['SharedHead','R91002']['pins']=='1=VIN_PRI 2=PRI_RET'
+    for k in ('R5010','R5011','R5012','U5011','U5012'):
+        assert links['Brake',k]['copies']=='1'
+    assert any(r['project']=='Raw' and r['result']=='unknown' for r in tab['Islands'])
+
+
+def main():
+    if not __debug__:
+        raise SystemExit('Run with assertions enabled')
+    parser = argparse.ArgumentParser(description=__doc__)
+    group = parser.add_mutually_exclusive_group(required=True)
+    group.add_argument('--check',action='store_true')
+    group.add_argument('--write',action='store_true')
+    parser.add_argument('--native',action='store_true',help='re-export KiCad pins for comparison')
+    parser.add_argument('--grid',action='store_true',help='run additional transfer corners')
+    args = parser.parse_args()
+    pins,links = (inventory.native() if args.native else
+                  (snapshot('Pins.csv'),snapshot('Topology.csv')))
+    interfaces()
+    tables = ({'Pins':pins, 'Topology':links} | inventory.tables(pins) | bank.tables() | sequence.tables() |
+              selector.tables() | protection.tables())
+    result = {k:list(v) for k,v in tables.items()}
+    review(result)
+    for name,values in result.items():
+        output = HERE/(name+'.csv')
+        body = render(values)
+        if args.write:
+            output.write_bytes(body)
+        elif output.read_bytes()!=body:
+            raise SystemExit(f'{output.name} differs, review before regeneration')
+    print(f'{len(result)} tables, {sum(map(len,result.values()))} rows, '
+          f'{len(pins)} KiCad refs, {len(result["Islands"])} installed pairs. HOLD, zero J.')
+    if args.grid:
+        cases = list(selector.extended())
+        assert len(cases)==192
+        for v in (11.,24.,29.2):
+            rows = [r for r in cases if r['first_V']==v]
+            print(f'{v:g} V: {Counter(r["result"] for r in rows)}, '
+                  f'min pins {min(r["min_input_V"] for r in rows):.6f} V, '
+                  f'min bus {min(r["min_bus_V"] for r in rows):.6f} V')
+            if v>=24:
+                assert all(r['result']=='inside' for r in rows)
+
+
+if __name__=='__main__':
+    main()
