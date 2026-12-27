@@ -19,7 +19,7 @@ TI = 'https://www.ti.com/lit/ds/symlink/{}.pdf'
 
 def create():
     a = Sheet('SharedHead','HeadIO','/'+HEAD+'/'+PID,'First slot, transfer witnesses and load meter',
-              'IO1',ports=PORTS,globals_=('N_PROOF','H_HEAD_TRAIN'))
+              'IO1',ports=PORTS,globals_=('N_PROOF','H_HEAD_TRAIN','LOAD_KP','LOAD_KN'))
     s = a.text
     def ic(x,y,ref,mpn,pkg,fn,names,nets,src,ins=(),outs=(),width=14):
         a.part(x,y,Item(ref,mpn,mpn,pkg,fn,pins(names,nets,ins,outs),TI.format(src)),width)

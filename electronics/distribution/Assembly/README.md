@@ -35,6 +35,10 @@ Use only the switched unheld SYS12 path F1401 → K90015 → U90170 → COIL12. 
 
 At the head, use two-pole input selection before the converter. J9002 is floating PRI_RET. J9003 alone returns the output to NT91001.1. The J9005 driver uses J9002 as its primary reference. Do not populate F2503, K2502, D90003, D90004 or U2502, or fit either legacy J2500 or J2501 interface. The old B0017–20 harness is superseded. Reference legacy head-side local returns to NT91001.1, including MON_RET, BR and cut returns, through distinct rated leads. Never bond AC_RET, appliance grounds, jaw commons, raw pack negatives or the upstream starter negative. The old Meter and isolated jaw acquisition chains are DNP. X9621 and T94010 need qualified isolation, temperature, independent crest, stale-data and shutdown circuits. Withhold all permits until these are implemented.
 
+## Replacement harness
+
+The IO1 and OV1 rows in [Handoff](Handoff.csv) are required cuts and new conductors. The generated baseline Supervisor, Collector, Guardian and Panel files alone do not realize these changes. Maintain the U93002 TX path and IO1 substitutions. Insert OV1 ahead of both DC commands and consume the independent safe arms at each stop destination. Keep every abandoned enable link open. Check unavailable and contradictory mirrors as faults. The product remains unpowered.
+
 ## Replay
 
 From the repository root use Python 3.11+ with assertions enabled. The second command requires KiCad 9 and an unused destination path.

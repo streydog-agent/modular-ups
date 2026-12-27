@@ -31,9 +31,9 @@ U92002 BR12_HOLD HEAD_RET_SHARED BRAKE_OV BRAKE_OK
 U92003 SYS5 HEAD_RET_SHARED CMP_OK BR5_HOLD HEAD_RET_SHARED
 U92004 BR5_HOLD HEAD_RET_SHARED BRAKE_OV
 U92005 SYS12 SYS5 HEAD_RET_SHARED CUT12_A CUT5_A CUT_A_OK
-U92006 CUT12_A CUT5_A HEAD_RET_SHARED ARM_A EDM_A
+U92006 CUT12_A CUT5_A HEAD_RET_SHARED SAFE_ARM_A EDM_A
 U92007 SYS12 SYS5 HEAD_RET_SHARED CUT12_B CUT5_B CUT_B_OK
-U92008 CUT12_B CUT5_B HEAD_RET_SHARED ARM_B EDM_B
+U92008 CUT12_B CUT5_B HEAD_RET_SHARED SAFE_ARM_B EDM_B
 U92009 SYS3V3 HEAD_RET_SHARED METER_3V3 METER_OK
 U92010 METER_3V3 HEAD_RET_SHARED DC_VALID
 U93001 SYS3V3 HEAD_RET_SHARED CTRL_3V3 CTRL_OK
@@ -41,9 +41,9 @@ U93002 CTRL_3V3 HEAD_RET_SHARED START_EDGE RESET_EDGE CTRL_PROOF XFER_REQ M1_CLE
 U93003 SYS5 SYS3V3 HEAD_RET_SHARED CLOCK_5V CLOCK_3V3 CLK_OK
 U93004 CLOCK_5V CLOCK_3V3 HEAD_RET_SHARED CLK_PROOF
 U93005 SYS5 HEAD_RET_SHARED RUN5_A RUN_A_OK
-U93006 RUN5_A HEAD_RET_SHARED ARM_A RUN_A_P RUN_A_N
+U93006 RUN5_A HEAD_RET_SHARED SAFE_ARM_A RUN_A_P RUN_A_N
 U93007 SYS5 HEAD_RET_SHARED RUN5_B RUN_B_OK
-U93008 RUN5_B HEAD_RET_SHARED ARM_B RUN_B_P RUN_B_N
+U93008 RUN5_B HEAD_RET_SHARED SAFE_ARM_B RUN_B_P RUN_B_N
 U93009 SYS5 HEAD_RET_SHARED CAN_HEAD CAN_OK
 U93010 CAN_HEAD HEAD_RET_SHARED CANH CANL CAN_RX CAN_TX CTRL_3V3
 U94001 SYS12 SYS5 HEAD_RET_SHARED DOCK12 DOCK5 DOCK_OK
@@ -53,11 +53,11 @@ U94004 HEALTH12 HEALTH5 HEAD_RET_SHARED HEALTH_F HEALTH_R HEALTH_VALID
 U94005 SYS12 SYS5 HEAD_RET_SHARED MON_12V MON_5V MON_OK
 U94006 MON_12V MON_5V HEAD_RET_SHARED AC_SENSE_V AC_SENSE_I STAGE_SAFE PEAK_TRIP
 U94007 SYS12 HEAD_RET_SHARED AC_ENABLE COIL12_SW COIL_OK
-U94008 COIL12_SW HEAD_RET_SHARED ARM_A ARM_B COIL_FB
+U94008 COIL12_SW HEAD_RET_SHARED SAFE_ARM_A SAFE_ARM_B COIL_FB
 U95001 DRV_OK CMP_OK CUT_A_OK CUT_B_OK METER_OK BRAKE_OK DC_VALID SUPPLY_OK SYS5_OK SYS3V3_OK SYS10V5_OK CLK_PROOF CTRL_3V3 HEAD_RET_SHARED HEAD_GOOD
 U95002 CTRL_OK CLK_OK RUN_A_OK RUN_B_OK CAN_OK DOCK_OK HEALTH_OK MON_OK DOCK_VALID HEALTH_VALID CTRL_PROOF CTRL_3V3 HEAD_RET_SHARED FIELD_GOOD
 U95003 HEAD_GOOD FIELD_GOOD EDM_A EDM_B RESET_EDGE START_EDGE CTRL_3V3 HEAD_RET_SHARED ARM_A ARM_B
-U95004 ARM_A ARM_B STAGE_SAFE COIL_OK COIL_FB XFER_OK CTRL_3V3 HEAD_RET_SHARED AC_ENABLE
+U95004 SAFE_ARM_A SAFE_ARM_B STAGE_SAFE COIL_OK COIL_FB XFER_OK CTRL_3V3 HEAD_RET_SHARED AC_ENABLE
 """
 
 SHAREDSTATION = """
@@ -217,15 +217,18 @@ def check_sources(pins, nets):
     allowed = set(converters) | TRANSFER_IC | {'U91590', 'U91690', 'U91790'}
     children = {k: p for k, p in pins.items() if p.project == 'SharedHead' and p.sheet != 'SharedHead.kicad_sch'}
     # Independent of the functional U93002 block, pin-authoritative adapter view.
-    expected_io = {}
-    with (Path(__file__).parent / 'SharedHead/HeadPins.csv').open(encoding='utf8') as stream:
-        for row in csv.DictReader(stream):
-            for assignment in row['Pin_order'].split():
-                pad, target = assignment.split('=')
-                expected_io[row['Ref'] + '.' + pad] = target
-    actual_io = {k: ('NC' if v.kind.endswith('+no_connect') else v.net)
-                 for k, v in children.items() if v.sheet == 'HeadIO.kicad_sch'}
-    assert actual_io == expected_io, sorted(actual_io.items() ^ expected_io.items())[:6]
+    for page, table in [('HeadIO', 'HeadPins'), ('HeadOV', 'OverPins')]:
+        expected_io = {}
+        with (Path(__file__).parent / f'SharedHead/{table}.csv').open(encoding='utf8') as stream:
+            for row in csv.DictReader(stream):
+                for assignment in row['Pin_order'].split():
+                    pad, target = assignment.split('=')
+                    expected_io[row['Ref'] + '.' + pad] = target
+        actual_io = {k: ('NC' if v.kind.endswith('+no_connect') else v.net)
+                     for k, v in children.items() if v.sheet == page + '.kicad_sch'}
+        assert actual_io == expected_io, sorted(actual_io.items() ^ expected_io.items())[:6]
+    for base in (98800, 98850):
+        allowed.update(f'U{base+i}' for i in (*range(17), 18, 19, 22, 24, 27, 28, 29, 31, 33, 37, 38, 39, 42, 43, 45, 46, 47, 49))
     allowed.update({'U98600','U98601','U98604','U98611','U98612','U98613'})
     allowed.update({'U97300', 'U97310', 'U97311', 'U97312', 'U97322', 'U97323', 'U97324', 'U97325'})
     assert {p.ref for p in children.values() if p.ref.startswith('U')} == allowed

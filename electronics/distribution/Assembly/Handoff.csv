@@ -97,3 +97,33 @@ H,new,LIMIT_RX,Inverter.U90068.29,J94009.2,Fail low. AC1 missing proof
 H,new,DEAD_RX,Inverter.U90068.30,J94009.3,Fail low. AC1 missing proof
 H,new,OBS_EN,Inverter.U98702.4,Inverter.U98701.3,XFER_OK and METER_OK and MON_OK qualified
 H,new,COIL_FB,Inverter.U90068.31,U95004.5,U94008.5 functional alias of U90068.31 only. Condition coded NC and NO states from U90068.1-4
+H,new,BANK_A,Collector.R2101.3,X98800.1,OV1 Kelvin A after F2101 and R2101 at storage bus. R98800 at bank stud. No unsleeved tap
+H,new,BANK_B,Collector.R2101.3,X98850.1,OV1 Kelvin B after F2101 and R2101. R98850 separate physical tap and star
+H,new,PRE_H_A,Collector.K2403.1,X98800.2,INV_C positive. Both series resistors at source
+H,new,PRE_L_A,Collector.K2403.2,X98800.3,INV48_P positive. Both series resistors at source
+H,new,PRE_H_B,Collector.K2403.1,X98850.2,Independent INV_C pair after bank B
+H,new,PRE_L_B,Collector.K2403.2,X98850.3,Independent INV48_P pair
+H,new,FAEN_A,X98800.4,Collector.U90001.4,Shunt veto only. Keep R90001 DNP and R90004 local
+H,new,FBEN_B,X98850.4,Collector.U90002.4,Shunt veto only. Keep R90006 DNP and R90009 local
+H,new,INV_PRE,Panel.J3112.5,X98801.1,Replace direct connection to Guardian.U90065.14
+H,new,INV_MAIN,Panel.J3112.6,X98801.2,Replace direct connection to Guardian.U90065.15
+H,new,INV_PRE_FB,Guardian.U90065.12,X98802.1,3.3 V qualified high only on actual closed mirror. Require isolation from coil
+H,new,INV_MAIN_FB,Guardian.U90065.13,X98802.2,Positive closed mirror with independent open proof required at driver
+H,INV_PRE,PRE_TO_H,X98802.3,Guardian.U90065.14,Only timed OV1 conjunction. Remove raw request copper
+H,INV_MAIN,MAIN_TO_H,X98802.4,Guardian.U90065.15,Only OV1 valid pickup or retained main. Remove raw request copper
+H,new,LOAD_KP,Collector.J2121.2,D98800.1,Differential clamp local to U98611.8 after F90003
+H,new,LOAD_KN,Collector.J2121.1,D98800.2,Differential clamp local to U98611.1 after F90004
+H,new,HOST_A,Supervisor.U3108.4,X98803.1,Sample raw HARD_A only. No direct positive outputs from this net
+H,new,HOST_B,Supervisor.U3208.4,X98853.1,Sample raw HARD_B only
+H,new,GUARDIAN_A,Guardian.U90038.5,X98803.2,Require guarded SAFE_A fresh START after reset. Do not alias Supervisor SAFE_A
+H,new,GUARDIAN_B,Guardian.U90056.5,X98853.2,Require independent Guardian SAFE_B
+H,BR12,ACT12_A,X98803.3,Guardian.U90065.3,Only fused unheld SYS12. Remove old brake feed. Independently disable all power coils
+H,BR12,ACT12_B,X98853.3,Guardian.U90066.5,Only fused unheld SYS12 for dump monitor. No retained brake feed
+H,HARD_A,SAFE_ARM_A,U98807.4,Supervisor.R2627.1,Remove raw HARD_A and keep R2627 DNP. Destination U2607.5 pulls low via R2607
+H,HARD_B,SAFE_ARM_B,U98857.4,Supervisor.R2628.1,Remove raw HARD_B and keep R2628 DNP. Destination U2608.5 pulls low via R2608
+H,HARD_A,SAFE_ARM_A,U98807.4,Supervisor.U3109.1,Keep R3120 and R3121 DNP
+H,HARD_B,SAFE_ARM_B,U98857.4,Supervisor.U3209.1,Keep R3220 and R3221 DNP
+H,HARD_A,SAFE_ARM_A,U98807.4,Supervisor.U3118.2,Retain latch clear on actual loss. Never authorize stale PICKED_A
+H,HARD_B,SAFE_ARM_B,U98857.4,Supervisor.U3218.2,Guardian consent required separately
+H,HARD_A,SAFE_ARM_A,U98807.4,Supervisor.U3113.1,Dump release demand. Keep R3122 DNP
+H,HARD_A,SAFE_ARM_A,U98807.4,Supervisor.U3114.1,Feed demand. Keep R3123 DNP. Never bypass T4

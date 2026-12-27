@@ -124,7 +124,17 @@ def review(tab):
     assert links['SharedHead','R91002']['value']=='7k5'
     assert links['SharedHead','U98613']['pins'].startswith('1=HeadIO/REF_EN 2=MON_5V ')
     assert links['SharedHead','R98649']['pins']=='1=HeadIO/REF3 2=HEAD_RET_SHARED'
-    assert links['SharedHead','U98611']['pins'].endswith('7=HeadIO/REF3 8=HeadIO/LOAD_KP')
+    assert links['SharedHead','U98611']['pins'].endswith('7=HeadIO/REF3 8=LOAD_KP')
+    assert links['SharedHead','D98800']['pins']=='1=LOAD_KP 2=LOAD_KN'
+    for i,side in enumerate('AB'):
+        n=98800+i*50
+        assert '4=SAFE_ARM_'+side in links['SharedHead','U'+str(n+7)]['pins'].split()
+        assert '7=HeadOV/TRIP_N_'+side in links['SharedHead','U'+str(n+6)]['pins'].split()
+        for ref,node in ((n+6,'HeadOV/REF_'),(n+7,'CUT5_'),(n+103,'CUT12_')):
+            assert links['SharedHead','R'+str(ref)]['pins']==f'1={node}{side} 2=HEAD_RET_SHARED'
+        for ref,node in ((n+41,'HeadOV/REF_'),(n+40,'CUT5_'),(n+8,'CUT12_')):
+            item,=[r for r in tab['Pins'] if r['project']=='SharedHead' and r['ref']=='C'+str(ref)]
+            assert (item['copies'],item['pin1'],item['pin2'])==('1',node+side,'HEAD_RET_SHARED')
     for ref, count in [('C2150','0'),('C2121','1')]:
         row, = [r for r in tab['Pins'] if r['project']=='Supervisor' and r['ref']==ref]
         assert row['copies']==count

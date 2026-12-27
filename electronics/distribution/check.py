@@ -80,7 +80,7 @@ def inputs():
     # Link quick-mode data to the exact CAD inputs last exported with KiCad.
     for project in PROJECTS:
         for path in sorted((HERE / project).iterdir()):
-            if path.suffix in ('.kicad_sch', '.kicad_sym', '.kicad_pro') or path.name in ('sym-lib-table', 'fp-lib-table', 'Parts.csv', 'TapPins.csv', 'TransferPins.csv', 'Hardware.csv', 'Key.csv', 'WitnessPins.csv', 'HeadPins.csv'):
+            if path.suffix in ('.kicad_sch', '.kicad_sym', '.kicad_pro') or path.name in ('sym-lib-table', 'fp-lib-table', 'Parts.csv', 'TapPins.csv', 'TransferPins.csv', 'Hardware.csv', 'Key.csv', 'WitnessPins.csv', 'HeadPins.csv', 'OverPins.csv'):
                 yield path
 
 

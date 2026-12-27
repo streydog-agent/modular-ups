@@ -56,7 +56,7 @@ def projects(files):
             required.update([base/f'{name}.kicad_pcb', base/'fp-lib-table'])
     # The shared-rail study replaces auxiliary power distribution. Keep the
     # original projects registered as inputs to the population and fit checks.
-    distribution = {'SharedHead': ('ColdSwitch', 'CarrierFeed', 'Rail5', 'Rail3V3', 'Rail10V5', 'TapWitness', 'HeadIO'),
+    distribution = {'SharedHead': ('ColdSwitch', 'CarrierFeed', 'Rail5', 'Rail3V3', 'Rail10V5', 'TapWitness', 'HeadIO', 'HeadOV'),
                     'SharedStation': ('StartTap', 'TapSense', 'TapPermit')}
     for name, children in distribution.items():
         base = DISTRIBUTION / name

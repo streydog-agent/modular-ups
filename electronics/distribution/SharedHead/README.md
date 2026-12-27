@@ -83,7 +83,11 @@ The [generated Supervisor](../Assembly/) therefore changes R2160 to 33.2 kΩ and
 
 [Corner results](../Assembly/Limits.csv) apply independent worst signs to the sense and threshold divider tolerances including a 100 K drift sensitivity. With the selected 3.308166–3.381894 V supply range, crossings span 49.677–51.078 V and 53.886–56.143 A. **Low supply can trip before 50 V.** Neither the 46–50 V transient envelope nor a larger roster is established. At the aged high-source corner only 36 mV remains below the old nominal voltage trip. Confirm exact part availability, leakage, reference drop, ratio aging, shunt and amplifier errors, comparator offset, ripple and trip timing. Verify admission and nuisance trips before any release.
 
-U2103.13 and U2120–U2122 pin 7 follow BUS_3V3. Recalibrate all ADC slopes against actual VREF and measured offsets. A fixed 3.30 V constant reads about 1.35% low at 3.345 V. No software correction substitutes for independent interruption. **HOLD.**
+IO1 moves U2103.13 and U98611.7 to the 3.000 V REF3 on the replacement harness. U98611 replaces U2121. Keep U2120.7 and U2122.7 at BUS_3V3 for the independent comparators. Recalibrate all ADC slopes against actual VREF and measured offsets. A fixed 3.30 V constant overreads the nominal 3.000 V reference by 10%. No software correction substitutes for independent interruption. **HOLD.**
+
+### HeadOV and controller handoff
+
+The [OV1 veto](HeadOV.kicad_sch) adds two bank-voltage channels, independent trip history, timed DC pickup and a floating shunt clamp. [Physical assignments](OverPins.csv) and [replacement harness](../Assembly/Handoff.csv) distinguish H1 raw ARM from SAFE_ARM. Keep every prior inhibit DNP. Each ACT12 branch uses the unheld SYS12 source. The two brake stores may never hold an actuator. The 48.769 V nominal test and the 73.609 mV signed precharge window both require calibrated hardware and actual independent shutdown. Neither gives AC permission. See [source](../../head/over.py) and [tests](../../head/veto.py).
 
 ## Replay
 

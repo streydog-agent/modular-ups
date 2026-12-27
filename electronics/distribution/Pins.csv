@@ -1553,14 +1553,14 @@ SharedHead,HeadIO.kicad_sch,U98604,5,P3,passive+no_connect,unconnected-(U98604-P
 SharedHead,HeadIO.kicad_sch,U98604,6,SCL,passive,/HeadIO/UI_SCL,PCA9536DGKR,0
 SharedHead,HeadIO.kicad_sch,U98604,7,SDA,passive,/HeadIO/UI_SDA,PCA9536DGKR,0
 SharedHead,HeadIO.kicad_sch,U98604,8,VCC,passive,/CTRL_3V3,PCA9536DGKR,0
-SharedHead,HeadIO.kicad_sch,U98611,1,IN-,input,/HeadIO/LOAD_KN,INA241A5IDGKR,0
+SharedHead,HeadIO.kicad_sch,U98611,1,IN-,input,LOAD_KN,INA241A5IDGKR,0
 SharedHead,HeadIO.kicad_sch,U98611,2,GND,passive,/HEAD_RET_SHARED,INA241A5IDGKR,0
 SharedHead,HeadIO.kicad_sch,U98611,3,REF2,input,/HEAD_RET_SHARED,INA241A5IDGKR,0
 SharedHead,HeadIO.kicad_sch,U98611,4,NC,passive,/HEAD_RET_SHARED,INA241A5IDGKR,0
 SharedHead,HeadIO.kicad_sch,U98611,5,OUT,output,/HeadIO/I_LOAD,INA241A5IDGKR,0
 SharedHead,HeadIO.kicad_sch,U98611,6,VS,passive,/METER_3V3,INA241A5IDGKR,0
 SharedHead,HeadIO.kicad_sch,U98611,7,REF1,input,/HeadIO/REF3,INA241A5IDGKR,0
-SharedHead,HeadIO.kicad_sch,U98611,8,IN+,input,/HeadIO/LOAD_KP,INA241A5IDGKR,0
+SharedHead,HeadIO.kicad_sch,U98611,8,IN+,input,LOAD_KP,INA241A5IDGKR,0
 SharedHead,HeadIO.kicad_sch,U98612,1,OUTA,output,/HeadIO/CH0,OPA2388IDGKR,0
 SharedHead,HeadIO.kicad_sch,U98612,2,INA-,input,/HeadIO/CH0,OPA2388IDGKR,0
 SharedHead,HeadIO.kicad_sch,U98612,3,INA+,input,/HeadIO/V_LP,OPA2388IDGKR,0
@@ -1596,8 +1596,8 @@ SharedHead,HeadIO.kicad_sch,X98606,1,R2222.1,passive,/HeadIO/L_A,R2222 … R2224
 SharedHead,HeadIO.kicad_sch,X98606,2,R2223.1,passive,/HeadIO/L_B,R2222 … R2224,0
 SharedHead,HeadIO.kicad_sch,X98606,3,R2224.1,passive,/HeadIO/L_C,R2222 … R2224,0
 SharedHead,HeadIO.kicad_sch,X98610,1,J2104.1,passive,/HeadIO/BUS_S,Fused input taps,0
-SharedHead,HeadIO.kicad_sch,X98610,2,J2121.2,passive,/HeadIO/LOAD_KP,Fused input taps,0
-SharedHead,HeadIO.kicad_sch,X98610,3,J2121.1,passive,/HeadIO/LOAD_KN,Fused input taps,0
+SharedHead,HeadIO.kicad_sch,X98610,2,J2121.2,passive,LOAD_KP,Fused input taps,0
+SharedHead,HeadIO.kicad_sch,X98610,3,J2121.1,passive,LOAD_KN,Fused input taps,0
 SharedHead,HeadIO.kicad_sch,X98614,1,CH0,passive,/HeadIO/FS0,U2103  /  MCP3204,0
 SharedHead,HeadIO.kicad_sch,X98614,10,DOUT,passive,/HeadIO/DOUT,U2103  /  MCP3204,0
 SharedHead,HeadIO.kicad_sch,X98614,11,CLK,passive,/HeadIO/CLK,U2103  /  MCP3204,0
@@ -1618,6 +1618,988 @@ SharedHead,HeadIO.kicad_sch,X98615,3,SEL_N,passive,/HeadIO/SEL_N,Existing paths,
 SharedHead,HeadIO.kicad_sch,X98615,4,DIN,passive,/HeadIO/DIN,Existing paths,0
 SharedHead,HeadIO.kicad_sch,X98615,5,DOUT,passive,/HeadIO/DOUT,Existing paths,0
 SharedHead,HeadIO.kicad_sch,X98615,6,CLK,passive,/HeadIO/CLK,Existing paths,0
+SharedHead,HeadOV.kicad_sch,C98800,1,1,passive,/CUT5_A,100n,0
+SharedHead,HeadOV.kicad_sch,C98800,2,2,passive,/HEAD_RET_SHARED,100n,0
+SharedHead,HeadOV.kicad_sch,C98801,1,1,passive,/CUT5_A,100n,0
+SharedHead,HeadOV.kicad_sch,C98801,2,2,passive,/HEAD_RET_SHARED,100n,0
+SharedHead,HeadOV.kicad_sch,C98802,1,1,passive,/CUT5_A,100n,0
+SharedHead,HeadOV.kicad_sch,C98802,2,2,passive,/HEAD_RET_SHARED,100n,0
+SharedHead,HeadOV.kicad_sch,C98803,1,1,passive,/CTRL_3V3,100n,0
+SharedHead,HeadOV.kicad_sch,C98803,2,2,passive,/HEAD_RET_SHARED,100n,0
+SharedHead,HeadOV.kicad_sch,C98804,1,1,passive,/CTRL_3V3,100n,0
+SharedHead,HeadOV.kicad_sch,C98804,2,2,passive,/HEAD_RET_SHARED,100n,0
+SharedHead,HeadOV.kicad_sch,C98805,1,1,passive,/CTRL_3V3,100n,0
+SharedHead,HeadOV.kicad_sch,C98805,2,2,passive,/HEAD_RET_SHARED,100n,0
+SharedHead,HeadOV.kicad_sch,C98806,1,1,passive,/CTRL_3V3,100n,0
+SharedHead,HeadOV.kicad_sch,C98806,2,2,passive,/HEAD_RET_SHARED,100n,0
+SharedHead,HeadOV.kicad_sch,C98807,1,1,passive,/CTRL_3V3,100n,0
+SharedHead,HeadOV.kicad_sch,C98807,2,2,passive,/HEAD_RET_SHARED,100n,0
+SharedHead,HeadOV.kicad_sch,C98808,1,1,passive,/CUT12_A,100n,0
+SharedHead,HeadOV.kicad_sch,C98808,2,2,passive,/HEAD_RET_SHARED,100n,0
+SharedHead,HeadOV.kicad_sch,C98809,1,1,passive,/CUT12_A,100n,0
+SharedHead,HeadOV.kicad_sch,C98809,2,2,passive,/HEAD_RET_SHARED,100n,0
+SharedHead,HeadOV.kicad_sch,C98810,1,1,passive,/CUT5_A,100n,0
+SharedHead,HeadOV.kicad_sch,C98810,2,2,passive,/HEAD_RET_SHARED,100n,0
+SharedHead,HeadOV.kicad_sch,C98811,1,1,passive,/CUT5_A,100n,0
+SharedHead,HeadOV.kicad_sch,C98811,2,2,passive,/HEAD_RET_SHARED,100n,0
+SharedHead,HeadOV.kicad_sch,C98812,1,1,passive,/CUT5_A,100n,0
+SharedHead,HeadOV.kicad_sch,C98812,2,2,passive,/HEAD_RET_SHARED,100n,0
+SharedHead,HeadOV.kicad_sch,C98813,1,1,passive,/CTRL_3V3,100n,0
+SharedHead,HeadOV.kicad_sch,C98813,2,2,passive,/HEAD_RET_SHARED,100n,0
+SharedHead,HeadOV.kicad_sch,C98814,1,1,passive,/CTRL_3V3,100n,0
+SharedHead,HeadOV.kicad_sch,C98814,2,2,passive,/HEAD_RET_SHARED,100n,0
+SharedHead,HeadOV.kicad_sch,C98815,1,1,passive,/CTRL_3V3,100n,0
+SharedHead,HeadOV.kicad_sch,C98815,2,2,passive,/HEAD_RET_SHARED,100n,0
+SharedHead,HeadOV.kicad_sch,C98816,1,1,passive,/CTRL_3V3,100n,0
+SharedHead,HeadOV.kicad_sch,C98816,2,2,passive,/HEAD_RET_SHARED,100n,0
+SharedHead,HeadOV.kicad_sch,C98818,1,1,passive,/CTRL_3V3,100n,0
+SharedHead,HeadOV.kicad_sch,C98818,2,2,passive,/HEAD_RET_SHARED,100n,0
+SharedHead,HeadOV.kicad_sch,C98819,1,1,passive,/CTRL_3V3,100n,0
+SharedHead,HeadOV.kicad_sch,C98819,2,2,passive,/HEAD_RET_SHARED,100n,0
+SharedHead,HeadOV.kicad_sch,C98822,1,1,passive,/CTRL_3V3,100n,0
+SharedHead,HeadOV.kicad_sch,C98822,2,2,passive,/HEAD_RET_SHARED,100n,0
+SharedHead,HeadOV.kicad_sch,C98824,1,1,passive,/CTRL_3V3,100n,0
+SharedHead,HeadOV.kicad_sch,C98824,2,2,passive,/HEAD_RET_SHARED,100n,0
+SharedHead,HeadOV.kicad_sch,C98827,1,1,passive,/CTRL_3V3,100n,0
+SharedHead,HeadOV.kicad_sch,C98827,2,2,passive,/HEAD_RET_SHARED,100n,0
+SharedHead,HeadOV.kicad_sch,C98828,1,1,passive,/CTRL_3V3,100n,0
+SharedHead,HeadOV.kicad_sch,C98828,2,2,passive,/HEAD_RET_SHARED,100n,0
+SharedHead,HeadOV.kicad_sch,C98829,1,1,passive,/CTRL_3V3,100n,0
+SharedHead,HeadOV.kicad_sch,C98829,2,2,passive,/HEAD_RET_SHARED,100n,0
+SharedHead,HeadOV.kicad_sch,C98831,1,1,passive,/CTRL_3V3,100n,0
+SharedHead,HeadOV.kicad_sch,C98831,2,2,passive,/HEAD_RET_SHARED,100n,0
+SharedHead,HeadOV.kicad_sch,C98833,1,1,passive,/CTRL_3V3,100n,0
+SharedHead,HeadOV.kicad_sch,C98833,2,2,passive,/HEAD_RET_SHARED,100n,0
+SharedHead,HeadOV.kicad_sch,C98837,1,1,passive,/CTRL_3V3,100n,0
+SharedHead,HeadOV.kicad_sch,C98837,2,2,passive,/HEAD_RET_SHARED,100n,0
+SharedHead,HeadOV.kicad_sch,C98840,1,1,passive,/CUT5_A,2u2,0
+SharedHead,HeadOV.kicad_sch,C98840,2,2,passive,/HEAD_RET_SHARED,2u2,0
+SharedHead,HeadOV.kicad_sch,C98841,1,1,passive,/HeadOV/REF_A,4u7,0
+SharedHead,HeadOV.kicad_sch,C98841,2,2,passive,/HEAD_RET_SHARED,4u7,0
+SharedHead,HeadOV.kicad_sch,C98842,1,1,passive,/CTRL_3V3,100n,0
+SharedHead,HeadOV.kicad_sch,C98842,2,2,passive,/HEAD_RET_SHARED,100n,0
+SharedHead,HeadOV.kicad_sch,C98843,1,1,passive,/CTRL_3V3,100n,0
+SharedHead,HeadOV.kicad_sch,C98843,2,2,passive,/HEAD_RET_SHARED,100n,0
+SharedHead,HeadOV.kicad_sch,C98845,1,1,passive,/CTRL_3V3,100n,0
+SharedHead,HeadOV.kicad_sch,C98845,2,2,passive,/HEAD_RET_SHARED,100n,0
+SharedHead,HeadOV.kicad_sch,C98846,1,1,passive,/CTRL_3V3,100n,0
+SharedHead,HeadOV.kicad_sch,C98846,2,2,passive,/HEAD_RET_SHARED,100n,0
+SharedHead,HeadOV.kicad_sch,C98847,1,1,passive,/CTRL_3V3,100n,0
+SharedHead,HeadOV.kicad_sch,C98847,2,2,passive,/HEAD_RET_SHARED,100n,0
+SharedHead,HeadOV.kicad_sch,C98849,1,1,passive,/CTRL_3V3,100n,0
+SharedHead,HeadOV.kicad_sch,C98849,2,2,passive,/HEAD_RET_SHARED,100n,0
+SharedHead,HeadOV.kicad_sch,C98850,1,1,passive,/CUT5_B,100n,0
+SharedHead,HeadOV.kicad_sch,C98850,2,2,passive,/HEAD_RET_SHARED,100n,0
+SharedHead,HeadOV.kicad_sch,C98851,1,1,passive,/CUT5_B,100n,0
+SharedHead,HeadOV.kicad_sch,C98851,2,2,passive,/HEAD_RET_SHARED,100n,0
+SharedHead,HeadOV.kicad_sch,C98852,1,1,passive,/CUT5_B,100n,0
+SharedHead,HeadOV.kicad_sch,C98852,2,2,passive,/HEAD_RET_SHARED,100n,0
+SharedHead,HeadOV.kicad_sch,C98853,1,1,passive,/CTRL_3V3,100n,0
+SharedHead,HeadOV.kicad_sch,C98853,2,2,passive,/HEAD_RET_SHARED,100n,0
+SharedHead,HeadOV.kicad_sch,C98854,1,1,passive,/CTRL_3V3,100n,0
+SharedHead,HeadOV.kicad_sch,C98854,2,2,passive,/HEAD_RET_SHARED,100n,0
+SharedHead,HeadOV.kicad_sch,C98855,1,1,passive,/CTRL_3V3,100n,0
+SharedHead,HeadOV.kicad_sch,C98855,2,2,passive,/HEAD_RET_SHARED,100n,0
+SharedHead,HeadOV.kicad_sch,C98856,1,1,passive,/CTRL_3V3,100n,0
+SharedHead,HeadOV.kicad_sch,C98856,2,2,passive,/HEAD_RET_SHARED,100n,0
+SharedHead,HeadOV.kicad_sch,C98857,1,1,passive,/CTRL_3V3,100n,0
+SharedHead,HeadOV.kicad_sch,C98857,2,2,passive,/HEAD_RET_SHARED,100n,0
+SharedHead,HeadOV.kicad_sch,C98858,1,1,passive,/CUT12_B,100n,0
+SharedHead,HeadOV.kicad_sch,C98858,2,2,passive,/HEAD_RET_SHARED,100n,0
+SharedHead,HeadOV.kicad_sch,C98859,1,1,passive,/CUT12_B,100n,0
+SharedHead,HeadOV.kicad_sch,C98859,2,2,passive,/HEAD_RET_SHARED,100n,0
+SharedHead,HeadOV.kicad_sch,C98860,1,1,passive,/CUT5_B,100n,0
+SharedHead,HeadOV.kicad_sch,C98860,2,2,passive,/HEAD_RET_SHARED,100n,0
+SharedHead,HeadOV.kicad_sch,C98861,1,1,passive,/CUT5_B,100n,0
+SharedHead,HeadOV.kicad_sch,C98861,2,2,passive,/HEAD_RET_SHARED,100n,0
+SharedHead,HeadOV.kicad_sch,C98862,1,1,passive,/CUT5_B,100n,0
+SharedHead,HeadOV.kicad_sch,C98862,2,2,passive,/HEAD_RET_SHARED,100n,0
+SharedHead,HeadOV.kicad_sch,C98863,1,1,passive,/CTRL_3V3,100n,0
+SharedHead,HeadOV.kicad_sch,C98863,2,2,passive,/HEAD_RET_SHARED,100n,0
+SharedHead,HeadOV.kicad_sch,C98864,1,1,passive,/CTRL_3V3,100n,0
+SharedHead,HeadOV.kicad_sch,C98864,2,2,passive,/HEAD_RET_SHARED,100n,0
+SharedHead,HeadOV.kicad_sch,C98865,1,1,passive,/CTRL_3V3,100n,0
+SharedHead,HeadOV.kicad_sch,C98865,2,2,passive,/HEAD_RET_SHARED,100n,0
+SharedHead,HeadOV.kicad_sch,C98866,1,1,passive,/CTRL_3V3,100n,0
+SharedHead,HeadOV.kicad_sch,C98866,2,2,passive,/HEAD_RET_SHARED,100n,0
+SharedHead,HeadOV.kicad_sch,C98868,1,1,passive,/CTRL_3V3,100n,0
+SharedHead,HeadOV.kicad_sch,C98868,2,2,passive,/HEAD_RET_SHARED,100n,0
+SharedHead,HeadOV.kicad_sch,C98869,1,1,passive,/CTRL_3V3,100n,0
+SharedHead,HeadOV.kicad_sch,C98869,2,2,passive,/HEAD_RET_SHARED,100n,0
+SharedHead,HeadOV.kicad_sch,C98872,1,1,passive,/CTRL_3V3,100n,0
+SharedHead,HeadOV.kicad_sch,C98872,2,2,passive,/HEAD_RET_SHARED,100n,0
+SharedHead,HeadOV.kicad_sch,C98874,1,1,passive,/CTRL_3V3,100n,0
+SharedHead,HeadOV.kicad_sch,C98874,2,2,passive,/HEAD_RET_SHARED,100n,0
+SharedHead,HeadOV.kicad_sch,C98877,1,1,passive,/CTRL_3V3,100n,0
+SharedHead,HeadOV.kicad_sch,C98877,2,2,passive,/HEAD_RET_SHARED,100n,0
+SharedHead,HeadOV.kicad_sch,C98878,1,1,passive,/CTRL_3V3,100n,0
+SharedHead,HeadOV.kicad_sch,C98878,2,2,passive,/HEAD_RET_SHARED,100n,0
+SharedHead,HeadOV.kicad_sch,C98879,1,1,passive,/CTRL_3V3,100n,0
+SharedHead,HeadOV.kicad_sch,C98879,2,2,passive,/HEAD_RET_SHARED,100n,0
+SharedHead,HeadOV.kicad_sch,C98881,1,1,passive,/CTRL_3V3,100n,0
+SharedHead,HeadOV.kicad_sch,C98881,2,2,passive,/HEAD_RET_SHARED,100n,0
+SharedHead,HeadOV.kicad_sch,C98883,1,1,passive,/CTRL_3V3,100n,0
+SharedHead,HeadOV.kicad_sch,C98883,2,2,passive,/HEAD_RET_SHARED,100n,0
+SharedHead,HeadOV.kicad_sch,C98887,1,1,passive,/CTRL_3V3,100n,0
+SharedHead,HeadOV.kicad_sch,C98887,2,2,passive,/HEAD_RET_SHARED,100n,0
+SharedHead,HeadOV.kicad_sch,C98890,1,1,passive,/CUT5_B,2u2,0
+SharedHead,HeadOV.kicad_sch,C98890,2,2,passive,/HEAD_RET_SHARED,2u2,0
+SharedHead,HeadOV.kicad_sch,C98891,1,1,passive,/HeadOV/REF_B,4u7,0
+SharedHead,HeadOV.kicad_sch,C98891,2,2,passive,/HEAD_RET_SHARED,4u7,0
+SharedHead,HeadOV.kicad_sch,C98892,1,1,passive,/CTRL_3V3,100n,0
+SharedHead,HeadOV.kicad_sch,C98892,2,2,passive,/HEAD_RET_SHARED,100n,0
+SharedHead,HeadOV.kicad_sch,C98893,1,1,passive,/CTRL_3V3,100n,0
+SharedHead,HeadOV.kicad_sch,C98893,2,2,passive,/HEAD_RET_SHARED,100n,0
+SharedHead,HeadOV.kicad_sch,C98895,1,1,passive,/CTRL_3V3,100n,0
+SharedHead,HeadOV.kicad_sch,C98895,2,2,passive,/HEAD_RET_SHARED,100n,0
+SharedHead,HeadOV.kicad_sch,C98896,1,1,passive,/CTRL_3V3,100n,0
+SharedHead,HeadOV.kicad_sch,C98896,2,2,passive,/HEAD_RET_SHARED,100n,0
+SharedHead,HeadOV.kicad_sch,C98897,1,1,passive,/CTRL_3V3,100n,0
+SharedHead,HeadOV.kicad_sch,C98897,2,2,passive,/HEAD_RET_SHARED,100n,0
+SharedHead,HeadOV.kicad_sch,C98899,1,1,passive,/CTRL_3V3,100n,0
+SharedHead,HeadOV.kicad_sch,C98899,2,2,passive,/HEAD_RET_SHARED,100n,0
+SharedHead,HeadOV.kicad_sch,C98904,1,1,passive,/HeadOV/USE_CLK_RC_A,1n C0G,0
+SharedHead,HeadOV.kicad_sch,C98904,2,2,passive,/HEAD_RET_SHARED,1n C0G,0
+SharedHead,HeadOV.kicad_sch,C98905,1,1,passive,/HeadOV/ASK_CLK_RC_A,1n C0G,0
+SharedHead,HeadOV.kicad_sch,C98905,2,2,passive,/HEAD_RET_SHARED,1n C0G,0
+SharedHead,HeadOV.kicad_sch,C98954,1,1,passive,/HeadOV/USE_CLK_RC_B,1n C0G,0
+SharedHead,HeadOV.kicad_sch,C98954,2,2,passive,/HEAD_RET_SHARED,1n C0G,0
+SharedHead,HeadOV.kicad_sch,C98955,1,1,passive,/HeadOV/ASK_CLK_RC_B,1n C0G,0
+SharedHead,HeadOV.kicad_sch,C98955,2,2,passive,/HEAD_RET_SHARED,1n C0G,0
+SharedHead,HeadOV.kicad_sch,D98800,1,P,passive,LOAD_KP,SMCJ10CA,0
+SharedHead,HeadOV.kicad_sch,D98800,2,N,passive,LOAD_KN,SMCJ10CA,0
+SharedHead,HeadOV.kicad_sch,D98801,1,K,passive,/HeadOV/ACT12_A,SS24-13-F,0
+SharedHead,HeadOV.kicad_sch,D98801,2,A,passive,/HeadOV/ACT_F_A,SS24-13-F,0
+SharedHead,HeadOV.kicad_sch,D98851,1,K,passive,/HeadOV/ACT12_B,SS24-13-F,0
+SharedHead,HeadOV.kicad_sch,D98851,2,A,passive,/HeadOV/ACT_F_B,SS24-13-F,0
+SharedHead,HeadOV.kicad_sch,F98800,1,IN,passive,/SYS12,1 A,0
+SharedHead,HeadOV.kicad_sch,F98800,2,OUT,passive,/HeadOV/ACT_F_A,1 A,0
+SharedHead,HeadOV.kicad_sch,F98850,1,IN,passive,/SYS12,1 A,0
+SharedHead,HeadOV.kicad_sch,F98850,2,OUT,passive,/HeadOV/ACT_F_B,1 A,0
+SharedHead,HeadOV.kicad_sch,Q98800,1,G,passive,/HeadOV/GATE_A,2N7002K-7,0
+SharedHead,HeadOV.kicad_sch,Q98800,2,S,passive,/HEAD_RET_SHARED,2N7002K-7,0
+SharedHead,HeadOV.kicad_sch,Q98800,3,D,passive,/HeadOV/FAEN_A,2N7002K-7,0
+SharedHead,HeadOV.kicad_sch,Q98850,1,G,passive,/HeadOV/GATE_B,2N7002K-7,0
+SharedHead,HeadOV.kicad_sch,Q98850,2,S,passive,/HEAD_RET_SHARED,2N7002K-7,0
+SharedHead,HeadOV.kicad_sch,Q98850,3,D,passive,/HeadOV/FBEN_B,2N7002K-7,0
+SharedHead,HeadOV.kicad_sch,R98800,1,1,passive,/HeadOV/BANK_A,5k76,0
+SharedHead,HeadOV.kicad_sch,R98800,2,2,passive,/HeadOV/TOP1_A,5k76,0
+SharedHead,HeadOV.kicad_sch,R98801,1,1,passive,/HeadOV/TOP1_A,1M,0
+SharedHead,HeadOV.kicad_sch,R98801,2,2,passive,/HeadOV/TOP2_A,1M,0
+SharedHead,HeadOV.kicad_sch,R98802,1,1,passive,/HeadOV/TOP2_A,845k,0
+SharedHead,HeadOV.kicad_sch,R98802,2,2,passive,/HeadOV/TAP_A,845k,0
+SharedHead,HeadOV.kicad_sch,R98803,1,1,passive,/HeadOV/TAP_A,100k,0
+SharedHead,HeadOV.kicad_sch,R98803,2,2,passive,/HEAD_RET_SHARED,100k,0
+SharedHead,HeadOV.kicad_sch,R98804,1,1,passive,/HeadOV/OV_ERR_A,150k,0
+SharedHead,HeadOV.kicad_sch,R98804,2,2,passive,/HeadOV/OV_FB_A,150k,0
+SharedHead,HeadOV.kicad_sch,R98805,1,1,passive,/HeadOV/OV_FB_A,10k,0
+SharedHead,HeadOV.kicad_sch,R98805,2,2,passive,/HeadOV/REF_A,10k,0
+SharedHead,HeadOV.kicad_sch,R98806,1,1,passive,/HeadOV/REF_A,10k,0
+SharedHead,HeadOV.kicad_sch,R98806,2,2,passive,/HEAD_RET_SHARED,10k,0
+SharedHead,HeadOV.kicad_sch,R98807,1,1,passive,/CUT5_A,2k2,0
+SharedHead,HeadOV.kicad_sch,R98807,2,2,passive,/HEAD_RET_SHARED,2k2,0
+SharedHead,HeadOV.kicad_sch,R98808,1,1,passive,/HeadOV/BELOW_A,47k,0
+SharedHead,HeadOV.kicad_sch,R98808,2,2,passive,/HEAD_RET_SHARED,47k,0
+SharedHead,HeadOV.kicad_sch,R98809,1,1,passive,/CUT_A_OK,10k,0
+SharedHead,HeadOV.kicad_sch,R98809,2,2,passive,/HEAD_RET_SHARED,10k,0
+SharedHead,HeadOV.kicad_sch,R98810,1,1,passive,/CUT5_A,100k,0
+SharedHead,HeadOV.kicad_sch,R98810,2,2,passive,/HeadOV/S5_A,100k,0
+SharedHead,HeadOV.kicad_sch,R98811,1,1,passive,/HeadOV/S5_A,10k,0
+SharedHead,HeadOV.kicad_sch,R98811,2,2,passive,/HEAD_RET_SHARED,10k,0
+SharedHead,HeadOV.kicad_sch,R98812,1,1,passive,/CUT12_A,249k,0
+SharedHead,HeadOV.kicad_sch,R98812,2,2,passive,/HeadOV/S12_A,249k,0
+SharedHead,HeadOV.kicad_sch,R98813,1,1,passive,/HeadOV/S12_A,10k,0
+SharedHead,HeadOV.kicad_sch,R98813,2,2,passive,/HEAD_RET_SHARED,10k,0
+SharedHead,HeadOV.kicad_sch,R98814,1,1,passive,/CTRL_3V3,10k,0
+SharedHead,HeadOV.kicad_sch,R98814,2,2,passive,/HeadOV/PG_A,10k,0
+SharedHead,HeadOV.kicad_sch,R98815,1,1,passive,/SAFE_ARM_A,47k,0
+SharedHead,HeadOV.kicad_sch,R98815,2,2,passive,/HEAD_RET_SHARED,47k,0
+SharedHead,HeadOV.kicad_sch,R98816,1,1,passive,/HeadOV/OV_TRIP_A,100R,0
+SharedHead,HeadOV.kicad_sch,R98816,2,2,passive,/HeadOV/GATE_A,100R,0
+SharedHead,HeadOV.kicad_sch,R98817,1,1,passive,/HeadOV/GATE_A,47k,0
+SharedHead,HeadOV.kicad_sch,R98817,2,2,passive,/HEAD_RET_SHARED,47k,0
+SharedHead,HeadOV.kicad_sch,R98818,1,1,passive,LOAD_KP,1k5,0
+SharedHead,HeadOV.kicad_sch,R98818,2,2,passive,/HeadOV/SH_M_A,1k5,0
+SharedHead,HeadOV.kicad_sch,R98819,1,1,passive,/HeadOV/SH_M_A,1k5,0
+SharedHead,HeadOV.kicad_sch,R98819,2,2,passive,/HeadOV/SH_A,1k5,0
+SharedHead,HeadOV.kicad_sch,R98820,1,1,passive,/HeadOV/PRE_H_A,12k4,0
+SharedHead,HeadOV.kicad_sch,R98820,2,2,passive,/HeadOV/MID_H_A,12k4,0
+SharedHead,HeadOV.kicad_sch,R98821,1,1,passive,/HeadOV/MID_H_A,12k4,0
+SharedHead,HeadOV.kicad_sch,R98821,2,2,passive,/HeadOV/V_H_A,12k4,0
+SharedHead,HeadOV.kicad_sch,R98822,1,1,passive,/HeadOV/PRE_L_A,12k4,0
+SharedHead,HeadOV.kicad_sch,R98822,2,2,passive,/HeadOV/MID_L_A,12k4,0
+SharedHead,HeadOV.kicad_sch,R98823,1,1,passive,/HeadOV/MID_L_A,12k4,0
+SharedHead,HeadOV.kicad_sch,R98823,2,2,passive,/HeadOV/V_L_A,12k4,0
+SharedHead,HeadOV.kicad_sch,R98824,1,1,passive,/HeadOV/REF_A,22k,0
+SharedHead,HeadOV.kicad_sch,R98824,2,2,passive,/HeadOV/BR_A,22k,0
+SharedHead,HeadOV.kicad_sch,R98825,1,1,passive,/HeadOV/DIFF_A,100k,0
+SharedHead,HeadOV.kicad_sch,R98825,2,2,passive,/HeadOV/IN_NEG_A,100k,0
+SharedHead,HeadOV.kicad_sch,R98826,1,1,passive,/HeadOV/AMP_A,1M,0
+SharedHead,HeadOV.kicad_sch,R98826,2,2,passive,/HeadOV/IN_NEG_A,1M,0
+SharedHead,HeadOV.kicad_sch,R98827,1,1,passive,/HeadOV/REF_A,1k,0
+SharedHead,HeadOV.kicad_sch,R98827,2,2,passive,/HeadOV/IN_POS_A,1k,0
+SharedHead,HeadOV.kicad_sch,R98828,1,1,passive,/HeadOV/IN_POS_A,21k,0
+SharedHead,HeadOV.kicad_sch,R98828,2,2,passive,/HEAD_RET_SHARED,21k,0
+SharedHead,HeadOV.kicad_sch,R98829,1,1,passive,/HeadOV/REF_A,20k,0
+SharedHead,HeadOV.kicad_sch,R98829,2,2,passive,/HeadOV/LO_A,20k,0
+SharedHead,HeadOV.kicad_sch,R98830,1,1,passive,/HeadOV/LO_A,5k76,0
+SharedHead,HeadOV.kicad_sch,R98830,2,2,passive,/HEAD_RET_SHARED,5k76,0
+SharedHead,HeadOV.kicad_sch,R98831,1,1,passive,/HeadOV/REF_A,5k76,0
+SharedHead,HeadOV.kicad_sch,R98831,2,2,passive,/HeadOV/HI_A,5k76,0
+SharedHead,HeadOV.kicad_sch,R98832,1,1,passive,/HeadOV/HI_A,20k,0
+SharedHead,HeadOV.kicad_sch,R98832,2,2,passive,/HEAD_RET_SHARED,20k,0
+SharedHead,HeadOV.kicad_sch,R98833,1,1,passive,/CTRL_3V3,100k,0
+SharedHead,HeadOV.kicad_sch,R98833,2,2,passive,/HeadOV/TIME_A,100k,0
+SharedHead,HeadOV.kicad_sch,R98834,1,1,passive,/CTRL_3V3,10k,0
+SharedHead,HeadOV.kicad_sch,R98834,2,2,passive,/HeadOV/DWELL_A,10k,0
+SharedHead,HeadOV.kicad_sch,R98835,1,1,passive,/HeadOV/SET_A,78k7,0
+SharedHead,HeadOV.kicad_sch,R98835,2,2,passive,/HEAD_RET_SHARED,78k7,0
+SharedHead,HeadOV.kicad_sch,R98836,1,1,passive,/CTRL_3V3,1M,0
+SharedHead,HeadOV.kicad_sch,R98836,2,2,passive,/HeadOV/DIV_A,1M,0
+SharedHead,HeadOV.kicad_sch,R98837,1,1,passive,/HeadOV/DIV_A,887k,0
+SharedHead,HeadOV.kicad_sch,R98837,2,2,passive,/HEAD_RET_SHARED,887k,0
+SharedHead,HeadOV.kicad_sch,R98838,1,1,passive,/HeadOV/PRE_A,47k,0
+SharedHead,HeadOV.kicad_sch,R98838,2,2,passive,/HEAD_RET_SHARED,47k,0
+SharedHead,HeadOV.kicad_sch,R98839,1,1,passive,/HeadOV/MAIN_A,47k,0
+SharedHead,HeadOV.kicad_sch,R98839,2,2,passive,/HEAD_RET_SHARED,47k,0
+SharedHead,HeadOV.kicad_sch,R98840,1,1,passive,/HeadOV/INV_PRE,47k,0
+SharedHead,HeadOV.kicad_sch,R98840,2,2,passive,/HEAD_RET_SHARED,47k,0
+SharedHead,HeadOV.kicad_sch,R98841,1,1,passive,/HeadOV/INV_MAIN,47k,0
+SharedHead,HeadOV.kicad_sch,R98841,2,2,passive,/HEAD_RET_SHARED,47k,0
+SharedHead,HeadOV.kicad_sch,R98842,1,1,passive,/HeadOV/INV_PRE_FB,47k,0
+SharedHead,HeadOV.kicad_sch,R98842,2,2,passive,/HEAD_RET_SHARED,47k,0
+SharedHead,HeadOV.kicad_sch,R98843,1,1,passive,/HeadOV/INV_MAIN_FB,47k,0
+SharedHead,HeadOV.kicad_sch,R98843,2,2,passive,/HEAD_RET_SHARED,47k,0
+SharedHead,HeadOV.kicad_sch,R98844,1,1,passive,/HeadOV/LO_OK_A,47k,0
+SharedHead,HeadOV.kicad_sch,R98844,2,2,passive,/HEAD_RET_SHARED,47k,0
+SharedHead,HeadOV.kicad_sch,R98845,1,1,passive,/HeadOV/HI_OK_A,47k,0
+SharedHead,HeadOV.kicad_sch,R98845,2,2,passive,/HEAD_RET_SHARED,47k,0
+SharedHead,HeadOV.kicad_sch,R98846,1,1,passive,/ARM_A,47k,0
+SharedHead,HeadOV.kicad_sch,R98846,2,2,passive,/HEAD_RET_SHARED,47k,0
+SharedHead,HeadOV.kicad_sch,R98847,1,1,passive,/RESET_EDGE,47k,0
+SharedHead,HeadOV.kicad_sch,R98847,2,2,passive,/HEAD_RET_SHARED,47k,0
+SharedHead,HeadOV.kicad_sch,R98848,1,1,passive,/HeadOV/PRE_TO_H,10k,0
+SharedHead,HeadOV.kicad_sch,R98848,2,2,passive,/HEAD_RET_SHARED,10k,0
+SharedHead,HeadOV.kicad_sch,R98849,1,1,passive,/HeadOV/HOST_A,47k,0
+SharedHead,HeadOV.kicad_sch,R98849,2,2,passive,/HEAD_RET_SHARED,47k,0
+SharedHead,HeadOV.kicad_sch,R98850,1,1,passive,/HeadOV/BANK_B,5k76,0
+SharedHead,HeadOV.kicad_sch,R98850,2,2,passive,/HeadOV/TOP1_B,5k76,0
+SharedHead,HeadOV.kicad_sch,R98851,1,1,passive,/HeadOV/TOP1_B,1M,0
+SharedHead,HeadOV.kicad_sch,R98851,2,2,passive,/HeadOV/TOP2_B,1M,0
+SharedHead,HeadOV.kicad_sch,R98852,1,1,passive,/HeadOV/TOP2_B,845k,0
+SharedHead,HeadOV.kicad_sch,R98852,2,2,passive,/HeadOV/TAP_B,845k,0
+SharedHead,HeadOV.kicad_sch,R98853,1,1,passive,/HeadOV/TAP_B,100k,0
+SharedHead,HeadOV.kicad_sch,R98853,2,2,passive,/HEAD_RET_SHARED,100k,0
+SharedHead,HeadOV.kicad_sch,R98854,1,1,passive,/HeadOV/OV_ERR_B,150k,0
+SharedHead,HeadOV.kicad_sch,R98854,2,2,passive,/HeadOV/OV_FB_B,150k,0
+SharedHead,HeadOV.kicad_sch,R98855,1,1,passive,/HeadOV/OV_FB_B,10k,0
+SharedHead,HeadOV.kicad_sch,R98855,2,2,passive,/HeadOV/REF_B,10k,0
+SharedHead,HeadOV.kicad_sch,R98856,1,1,passive,/HeadOV/REF_B,10k,0
+SharedHead,HeadOV.kicad_sch,R98856,2,2,passive,/HEAD_RET_SHARED,10k,0
+SharedHead,HeadOV.kicad_sch,R98857,1,1,passive,/CUT5_B,2k2,0
+SharedHead,HeadOV.kicad_sch,R98857,2,2,passive,/HEAD_RET_SHARED,2k2,0
+SharedHead,HeadOV.kicad_sch,R98858,1,1,passive,/HeadOV/BELOW_B,47k,0
+SharedHead,HeadOV.kicad_sch,R98858,2,2,passive,/HEAD_RET_SHARED,47k,0
+SharedHead,HeadOV.kicad_sch,R98859,1,1,passive,/CUT_B_OK,10k,0
+SharedHead,HeadOV.kicad_sch,R98859,2,2,passive,/HEAD_RET_SHARED,10k,0
+SharedHead,HeadOV.kicad_sch,R98860,1,1,passive,/CUT5_B,100k,0
+SharedHead,HeadOV.kicad_sch,R98860,2,2,passive,/HeadOV/S5_B,100k,0
+SharedHead,HeadOV.kicad_sch,R98861,1,1,passive,/HeadOV/S5_B,10k,0
+SharedHead,HeadOV.kicad_sch,R98861,2,2,passive,/HEAD_RET_SHARED,10k,0
+SharedHead,HeadOV.kicad_sch,R98862,1,1,passive,/CUT12_B,249k,0
+SharedHead,HeadOV.kicad_sch,R98862,2,2,passive,/HeadOV/S12_B,249k,0
+SharedHead,HeadOV.kicad_sch,R98863,1,1,passive,/HeadOV/S12_B,10k,0
+SharedHead,HeadOV.kicad_sch,R98863,2,2,passive,/HEAD_RET_SHARED,10k,0
+SharedHead,HeadOV.kicad_sch,R98864,1,1,passive,/CTRL_3V3,10k,0
+SharedHead,HeadOV.kicad_sch,R98864,2,2,passive,/HeadOV/PG_B,10k,0
+SharedHead,HeadOV.kicad_sch,R98865,1,1,passive,/SAFE_ARM_B,47k,0
+SharedHead,HeadOV.kicad_sch,R98865,2,2,passive,/HEAD_RET_SHARED,47k,0
+SharedHead,HeadOV.kicad_sch,R98866,1,1,passive,/HeadOV/OV_TRIP_B,100R,0
+SharedHead,HeadOV.kicad_sch,R98866,2,2,passive,/HeadOV/GATE_B,100R,0
+SharedHead,HeadOV.kicad_sch,R98867,1,1,passive,/HeadOV/GATE_B,47k,0
+SharedHead,HeadOV.kicad_sch,R98867,2,2,passive,/HEAD_RET_SHARED,47k,0
+SharedHead,HeadOV.kicad_sch,R98868,1,1,passive,LOAD_KP,1k5,0
+SharedHead,HeadOV.kicad_sch,R98868,2,2,passive,/HeadOV/SH_M_B,1k5,0
+SharedHead,HeadOV.kicad_sch,R98869,1,1,passive,/HeadOV/SH_M_B,1k5,0
+SharedHead,HeadOV.kicad_sch,R98869,2,2,passive,/HeadOV/SH_B,1k5,0
+SharedHead,HeadOV.kicad_sch,R98870,1,1,passive,/HeadOV/PRE_H_B,12k4,0
+SharedHead,HeadOV.kicad_sch,R98870,2,2,passive,/HeadOV/MID_H_B,12k4,0
+SharedHead,HeadOV.kicad_sch,R98871,1,1,passive,/HeadOV/MID_H_B,12k4,0
+SharedHead,HeadOV.kicad_sch,R98871,2,2,passive,/HeadOV/V_H_B,12k4,0
+SharedHead,HeadOV.kicad_sch,R98872,1,1,passive,/HeadOV/PRE_L_B,12k4,0
+SharedHead,HeadOV.kicad_sch,R98872,2,2,passive,/HeadOV/MID_L_B,12k4,0
+SharedHead,HeadOV.kicad_sch,R98873,1,1,passive,/HeadOV/MID_L_B,12k4,0
+SharedHead,HeadOV.kicad_sch,R98873,2,2,passive,/HeadOV/V_L_B,12k4,0
+SharedHead,HeadOV.kicad_sch,R98874,1,1,passive,/HeadOV/REF_B,22k,0
+SharedHead,HeadOV.kicad_sch,R98874,2,2,passive,/HeadOV/BR_B,22k,0
+SharedHead,HeadOV.kicad_sch,R98875,1,1,passive,/HeadOV/DIFF_B,100k,0
+SharedHead,HeadOV.kicad_sch,R98875,2,2,passive,/HeadOV/IN_NEG_B,100k,0
+SharedHead,HeadOV.kicad_sch,R98876,1,1,passive,/HeadOV/AMP_B,1M,0
+SharedHead,HeadOV.kicad_sch,R98876,2,2,passive,/HeadOV/IN_NEG_B,1M,0
+SharedHead,HeadOV.kicad_sch,R98877,1,1,passive,/HeadOV/REF_B,1k,0
+SharedHead,HeadOV.kicad_sch,R98877,2,2,passive,/HeadOV/IN_POS_B,1k,0
+SharedHead,HeadOV.kicad_sch,R98878,1,1,passive,/HeadOV/IN_POS_B,21k,0
+SharedHead,HeadOV.kicad_sch,R98878,2,2,passive,/HEAD_RET_SHARED,21k,0
+SharedHead,HeadOV.kicad_sch,R98879,1,1,passive,/HeadOV/REF_B,20k,0
+SharedHead,HeadOV.kicad_sch,R98879,2,2,passive,/HeadOV/LO_B,20k,0
+SharedHead,HeadOV.kicad_sch,R98880,1,1,passive,/HeadOV/LO_B,5k76,0
+SharedHead,HeadOV.kicad_sch,R98880,2,2,passive,/HEAD_RET_SHARED,5k76,0
+SharedHead,HeadOV.kicad_sch,R98881,1,1,passive,/HeadOV/REF_B,5k76,0
+SharedHead,HeadOV.kicad_sch,R98881,2,2,passive,/HeadOV/HI_B,5k76,0
+SharedHead,HeadOV.kicad_sch,R98882,1,1,passive,/HeadOV/HI_B,20k,0
+SharedHead,HeadOV.kicad_sch,R98882,2,2,passive,/HEAD_RET_SHARED,20k,0
+SharedHead,HeadOV.kicad_sch,R98883,1,1,passive,/CTRL_3V3,100k,0
+SharedHead,HeadOV.kicad_sch,R98883,2,2,passive,/HeadOV/TIME_B,100k,0
+SharedHead,HeadOV.kicad_sch,R98884,1,1,passive,/CTRL_3V3,10k,0
+SharedHead,HeadOV.kicad_sch,R98884,2,2,passive,/HeadOV/DWELL_B,10k,0
+SharedHead,HeadOV.kicad_sch,R98885,1,1,passive,/HeadOV/SET_B,78k7,0
+SharedHead,HeadOV.kicad_sch,R98885,2,2,passive,/HEAD_RET_SHARED,78k7,0
+SharedHead,HeadOV.kicad_sch,R98886,1,1,passive,/CTRL_3V3,1M,0
+SharedHead,HeadOV.kicad_sch,R98886,2,2,passive,/HeadOV/DIV_B,1M,0
+SharedHead,HeadOV.kicad_sch,R98887,1,1,passive,/HeadOV/DIV_B,887k,0
+SharedHead,HeadOV.kicad_sch,R98887,2,2,passive,/HEAD_RET_SHARED,887k,0
+SharedHead,HeadOV.kicad_sch,R98888,1,1,passive,/HeadOV/PRE_B,47k,0
+SharedHead,HeadOV.kicad_sch,R98888,2,2,passive,/HEAD_RET_SHARED,47k,0
+SharedHead,HeadOV.kicad_sch,R98889,1,1,passive,/HeadOV/MAIN_B,47k,0
+SharedHead,HeadOV.kicad_sch,R98889,2,2,passive,/HEAD_RET_SHARED,47k,0
+SharedHead,HeadOV.kicad_sch,R98890,1,1,passive,/HeadOV/INV_PRE,47k,0
+SharedHead,HeadOV.kicad_sch,R98890,2,2,passive,/HEAD_RET_SHARED,47k,0
+SharedHead,HeadOV.kicad_sch,R98891,1,1,passive,/HeadOV/INV_MAIN,47k,0
+SharedHead,HeadOV.kicad_sch,R98891,2,2,passive,/HEAD_RET_SHARED,47k,0
+SharedHead,HeadOV.kicad_sch,R98892,1,1,passive,/HeadOV/INV_PRE_FB,47k,0
+SharedHead,HeadOV.kicad_sch,R98892,2,2,passive,/HEAD_RET_SHARED,47k,0
+SharedHead,HeadOV.kicad_sch,R98893,1,1,passive,/HeadOV/INV_MAIN_FB,47k,0
+SharedHead,HeadOV.kicad_sch,R98893,2,2,passive,/HEAD_RET_SHARED,47k,0
+SharedHead,HeadOV.kicad_sch,R98894,1,1,passive,/HeadOV/LO_OK_B,47k,0
+SharedHead,HeadOV.kicad_sch,R98894,2,2,passive,/HEAD_RET_SHARED,47k,0
+SharedHead,HeadOV.kicad_sch,R98895,1,1,passive,/HeadOV/HI_OK_B,47k,0
+SharedHead,HeadOV.kicad_sch,R98895,2,2,passive,/HEAD_RET_SHARED,47k,0
+SharedHead,HeadOV.kicad_sch,R98896,1,1,passive,/ARM_B,47k,0
+SharedHead,HeadOV.kicad_sch,R98896,2,2,passive,/HEAD_RET_SHARED,47k,0
+SharedHead,HeadOV.kicad_sch,R98897,1,1,passive,/RESET_EDGE,47k,0
+SharedHead,HeadOV.kicad_sch,R98897,2,2,passive,/HEAD_RET_SHARED,47k,0
+SharedHead,HeadOV.kicad_sch,R98898,1,1,passive,/HeadOV/MAIN_TO_H,10k,0
+SharedHead,HeadOV.kicad_sch,R98898,2,2,passive,/HEAD_RET_SHARED,10k,0
+SharedHead,HeadOV.kicad_sch,R98899,1,1,passive,/HeadOV/HOST_B,47k,0
+SharedHead,HeadOV.kicad_sch,R98899,2,2,passive,/HEAD_RET_SHARED,47k,0
+SharedHead,HeadOV.kicad_sch,R98900,1,1,passive,/HeadOV/WINDOW_A,3k3,0
+SharedHead,HeadOV.kicad_sch,R98900,2,2,passive,/HeadOV/USE_CLK_RC_A,3k3,0
+SharedHead,HeadOV.kicad_sch,R98901,1,1,passive,/HeadOV/INV_MAIN,3k3,0
+SharedHead,HeadOV.kicad_sch,R98901,2,2,passive,/HeadOV/ASK_CLK_RC_A,3k3,0
+SharedHead,HeadOV.kicad_sch,R98902,1,1,passive,/HeadOV/GUARDIAN_A,47k,0
+SharedHead,HeadOV.kicad_sch,R98902,2,2,passive,/HEAD_RET_SHARED,47k,0
+SharedHead,HeadOV.kicad_sch,R98903,1,1,passive,/CUT12_A,22k,0
+SharedHead,HeadOV.kicad_sch,R98903,2,2,passive,/HEAD_RET_SHARED,22k,0
+SharedHead,HeadOV.kicad_sch,R98950,1,1,passive,/HeadOV/WINDOW_B,3k3,0
+SharedHead,HeadOV.kicad_sch,R98950,2,2,passive,/HeadOV/USE_CLK_RC_B,3k3,0
+SharedHead,HeadOV.kicad_sch,R98951,1,1,passive,/HeadOV/INV_MAIN,3k3,0
+SharedHead,HeadOV.kicad_sch,R98951,2,2,passive,/HeadOV/ASK_CLK_RC_B,3k3,0
+SharedHead,HeadOV.kicad_sch,R98952,1,1,passive,/HeadOV/GUARDIAN_B,47k,0
+SharedHead,HeadOV.kicad_sch,R98952,2,2,passive,/HEAD_RET_SHARED,47k,0
+SharedHead,HeadOV.kicad_sch,R98953,1,1,passive,/CUT12_B,22k,0
+SharedHead,HeadOV.kicad_sch,R98953,2,2,passive,/HEAD_RET_SHARED,22k,0
+SharedHead,HeadOV.kicad_sch,U98800,1,OUT,output,/HeadOV/OV_ERR_A,OPA388IDBVR,0
+SharedHead,HeadOV.kicad_sch,U98800,2,GND,passive,/HEAD_RET_SHARED,OPA388IDBVR,0
+SharedHead,HeadOV.kicad_sch,U98800,3,IN+,input,/HeadOV/TAP_A,OPA388IDBVR,0
+SharedHead,HeadOV.kicad_sch,U98800,4,IN-,input,/HeadOV/OV_FB_A,OPA388IDBVR,0
+SharedHead,HeadOV.kicad_sch,U98800,5,V+,passive,/CUT5_A,OPA388IDBVR,0
+SharedHead,HeadOV.kicad_sch,U98801,1,OUT,output,/HeadOV/BELOW_A,TLV3201AIDBVR,0
+SharedHead,HeadOV.kicad_sch,U98801,2,GND,passive,/HEAD_RET_SHARED,TLV3201AIDBVR,0
+SharedHead,HeadOV.kicad_sch,U98801,3,IN+,input,/HeadOV/REF_A,TLV3201AIDBVR,0
+SharedHead,HeadOV.kicad_sch,U98801,4,IN-,input,/HeadOV/OV_ERR_A,TLV3201AIDBVR,0
+SharedHead,HeadOV.kicad_sch,U98801,5,V+,passive,/CUT5_A,TLV3201AIDBVR,0
+SharedHead,HeadOV.kicad_sch,U98802,1,EN,input,/CUT5_A,REF5025EIDR,0
+SharedHead,HeadOV.kicad_sch,U98802,2,VIN,passive,/CUT5_A,REF5025EIDR,0
+SharedHead,HeadOV.kicad_sch,U98802,3,TEMP,passive+no_connect,unconnected-(U98802-TEMP-Pad3),REF5025EIDR,0
+SharedHead,HeadOV.kicad_sch,U98802,4,GND,passive,/HEAD_RET_SHARED,REF5025EIDR,0
+SharedHead,HeadOV.kicad_sch,U98802,5,NR,passive+no_connect,unconnected-(U98802-NR-Pad5),REF5025EIDR,0
+SharedHead,HeadOV.kicad_sch,U98802,6,OUT,output,/HeadOV/REF_A,REF5025EIDR,0
+SharedHead,HeadOV.kicad_sch,U98802,7,NC,passive+no_connect,unconnected-(U98802-NC-Pad7),REF5025EIDR,0
+SharedHead,HeadOV.kicad_sch,U98802,8,DNC,passive+no_connect,unconnected-(U98802-DNC-Pad8),REF5025EIDR,0
+SharedHead,HeadOV.kicad_sch,U98803,1,RESET_N,passive,/HeadOV/PG_A,TPS3808G01DBVR,0
+SharedHead,HeadOV.kicad_sch,U98803,2,GND,passive,/HEAD_RET_SHARED,TPS3808G01DBVR,0
+SharedHead,HeadOV.kicad_sch,U98803,3,MR_N,input,/CUT_A_OK,TPS3808G01DBVR,0
+SharedHead,HeadOV.kicad_sch,U98803,4,CT,passive+no_connect,unconnected-(U98803-CT-Pad4),TPS3808G01DBVR,0
+SharedHead,HeadOV.kicad_sch,U98803,5,SENSE,input,/HeadOV/S5_A,TPS3808G01DBVR,0
+SharedHead,HeadOV.kicad_sch,U98803,6,VDD,passive,/CTRL_3V3,TPS3808G01DBVR,0
+SharedHead,HeadOV.kicad_sch,U98804,1,RESET_N,passive,/HeadOV/PG_A,TPS3808G01DBVR,0
+SharedHead,HeadOV.kicad_sch,U98804,2,GND,passive,/HEAD_RET_SHARED,TPS3808G01DBVR,0
+SharedHead,HeadOV.kicad_sch,U98804,3,MR_N,input,/CUT_A_OK,TPS3808G01DBVR,0
+SharedHead,HeadOV.kicad_sch,U98804,4,CT,passive+no_connect,unconnected-(U98804-CT-Pad4),TPS3808G01DBVR,0
+SharedHead,HeadOV.kicad_sch,U98804,5,SENSE,input,/HeadOV/S12_A,TPS3808G01DBVR,0
+SharedHead,HeadOV.kicad_sch,U98804,6,VDD,passive,/CTRL_3V3,TPS3808G01DBVR,0
+SharedHead,HeadOV.kicad_sch,U98805,1,A,input,/HeadOV/BELOW_A,SN74LVC1G11DCKR,0
+SharedHead,HeadOV.kicad_sch,U98805,2,GND,passive,/HEAD_RET_SHARED,SN74LVC1G11DCKR,0
+SharedHead,HeadOV.kicad_sch,U98805,3,B,input,/HeadOV/PG_A,SN74LVC1G11DCKR,0
+SharedHead,HeadOV.kicad_sch,U98805,4,Y,output,/HeadOV/TRIP_N_A,SN74LVC1G11DCKR,0
+SharedHead,HeadOV.kicad_sch,U98805,5,VCC,passive,/CTRL_3V3,SN74LVC1G11DCKR,0
+SharedHead,HeadOV.kicad_sch,U98805,6,C,input,/HeadOV/SESSION_A,SN74LVC1G11DCKR,0
+SharedHead,HeadOV.kicad_sch,U98806,1,CLK,input,/RESET_EDGE,SN74LVC1G74DCUR,0
+SharedHead,HeadOV.kicad_sch,U98806,2,D,input,/HeadOV/BUSY_A,SN74LVC1G74DCUR,0
+SharedHead,HeadOV.kicad_sch,U98806,3,Q_N,output,/HeadOV/OV_FREE_A,SN74LVC1G74DCUR,0
+SharedHead,HeadOV.kicad_sch,U98806,4,GND,passive,/HEAD_RET_SHARED,SN74LVC1G74DCUR,0
+SharedHead,HeadOV.kicad_sch,U98806,5,Q,output,/HeadOV/OV_TRIP_A,SN74LVC1G74DCUR,0
+SharedHead,HeadOV.kicad_sch,U98806,6,CLR_N,input,/CTRL_3V3,SN74LVC1G74DCUR,0
+SharedHead,HeadOV.kicad_sch,U98806,7,PRE_N,input,/HeadOV/TRIP_N_A,SN74LVC1G74DCUR,0
+SharedHead,HeadOV.kicad_sch,U98806,8,VCC,passive,/CTRL_3V3,SN74LVC1G74DCUR,0
+SharedHead,HeadOV.kicad_sch,U98807,1,A,input,/HeadOV/CROSS_A,SN74LVC1G11DCKR,0
+SharedHead,HeadOV.kicad_sch,U98807,2,GND,passive,/HEAD_RET_SHARED,SN74LVC1G11DCKR,0
+SharedHead,HeadOV.kicad_sch,U98807,3,B,input,/HeadOV/TRIP_N_A,SN74LVC1G11DCKR,0
+SharedHead,HeadOV.kicad_sch,U98807,4,Y,output,/SAFE_ARM_A,SN74LVC1G11DCKR,0
+SharedHead,HeadOV.kicad_sch,U98807,5,VCC,passive,/CTRL_3V3,SN74LVC1G11DCKR,0
+SharedHead,HeadOV.kicad_sch,U98807,6,C,input,/HeadOV/OV_FREE_A,SN74LVC1G11DCKR,0
+SharedHead,HeadOV.kicad_sch,U98808,1,REFB,input,/HeadOV/BUF_A,INA149AIDR,0
+SharedHead,HeadOV.kicad_sch,U98808,2,IN-,input,/HeadOV/V_L_A,INA149AIDR,0
+SharedHead,HeadOV.kicad_sch,U98808,3,IN+,input,/HeadOV/V_H_A,INA149AIDR,0
+SharedHead,HeadOV.kicad_sch,U98808,4,V-,passive,/HEAD_RET_SHARED,INA149AIDR,0
+SharedHead,HeadOV.kicad_sch,U98808,5,REFA,input,/HeadOV/BUF_A,INA149AIDR,0
+SharedHead,HeadOV.kicad_sch,U98808,6,OUT,output,/HeadOV/DIFF_A,INA149AIDR,0
+SharedHead,HeadOV.kicad_sch,U98808,7,V+,passive,/CUT12_A,INA149AIDR,0
+SharedHead,HeadOV.kicad_sch,U98808,8,NC,passive+no_connect,unconnected-(U98808-NC-Pad8),INA149AIDR,0
+SharedHead,HeadOV.kicad_sch,U98809,1,OUT,output,/HeadOV/BUF_A,OPA191IDBVR,0
+SharedHead,HeadOV.kicad_sch,U98809,2,GND,passive,/HEAD_RET_SHARED,OPA191IDBVR,0
+SharedHead,HeadOV.kicad_sch,U98809,3,IN+,input,/HeadOV/BR_A,OPA191IDBVR,0
+SharedHead,HeadOV.kicad_sch,U98809,4,IN-,input,/HeadOV/BUF_A,OPA191IDBVR,0
+SharedHead,HeadOV.kicad_sch,U98809,5,V+,passive,/CUT12_A,OPA191IDBVR,0
+SharedHead,HeadOV.kicad_sch,U98810,1,OUT,output,/HeadOV/AMP_A,OPA388IDBVR,0
+SharedHead,HeadOV.kicad_sch,U98810,2,GND,passive,/HEAD_RET_SHARED,OPA388IDBVR,0
+SharedHead,HeadOV.kicad_sch,U98810,3,IN+,input,/HeadOV/IN_POS_A,OPA388IDBVR,0
+SharedHead,HeadOV.kicad_sch,U98810,4,IN-,input,/HeadOV/IN_NEG_A,OPA388IDBVR,0
+SharedHead,HeadOV.kicad_sch,U98810,5,V+,passive,/CUT5_A,OPA388IDBVR,0
+SharedHead,HeadOV.kicad_sch,U98811,1,OUT,output,/HeadOV/LO_OK_A,TLV3201AIDBVR,0
+SharedHead,HeadOV.kicad_sch,U98811,2,GND,passive,/HEAD_RET_SHARED,TLV3201AIDBVR,0
+SharedHead,HeadOV.kicad_sch,U98811,3,IN+,input,/HeadOV/AMP_A,TLV3201AIDBVR,0
+SharedHead,HeadOV.kicad_sch,U98811,4,IN-,input,/HeadOV/LO_A,TLV3201AIDBVR,0
+SharedHead,HeadOV.kicad_sch,U98811,5,V+,passive,/CUT5_A,TLV3201AIDBVR,0
+SharedHead,HeadOV.kicad_sch,U98812,1,OUT,output,/HeadOV/HI_OK_A,TLV3201AIDBVR,0
+SharedHead,HeadOV.kicad_sch,U98812,2,GND,passive,/HEAD_RET_SHARED,TLV3201AIDBVR,0
+SharedHead,HeadOV.kicad_sch,U98812,3,IN+,input,/HeadOV/HI_A,TLV3201AIDBVR,0
+SharedHead,HeadOV.kicad_sch,U98812,4,IN-,input,/HeadOV/AMP_A,TLV3201AIDBVR,0
+SharedHead,HeadOV.kicad_sch,U98812,5,V+,passive,/CUT5_A,TLV3201AIDBVR,0
+SharedHead,HeadOV.kicad_sch,U98813,1,A,input,/HeadOV/LO_OK_A,SN74LVC1G11DCKR,0
+SharedHead,HeadOV.kicad_sch,U98813,2,GND,passive,/HEAD_RET_SHARED,SN74LVC1G11DCKR,0
+SharedHead,HeadOV.kicad_sch,U98813,3,B,input,/HeadOV/HI_OK_A,SN74LVC1G11DCKR,0
+SharedHead,HeadOV.kicad_sch,U98813,4,Y,output,/HeadOV/BAND_A,SN74LVC1G11DCKR,0
+SharedHead,HeadOV.kicad_sch,U98813,5,VCC,passive,/CTRL_3V3,SN74LVC1G11DCKR,0
+SharedHead,HeadOV.kicad_sch,U98813,6,C,input,/HeadOV/INV_PRE_FB,SN74LVC1G11DCKR,0
+SharedHead,HeadOV.kicad_sch,U98814,1,RESET_N,passive,/HeadOV/DWELL_A,TPS3808G01DBVR,0
+SharedHead,HeadOV.kicad_sch,U98814,2,GND,passive,/HEAD_RET_SHARED,TPS3808G01DBVR,0
+SharedHead,HeadOV.kicad_sch,U98814,3,MR_N,input,/HeadOV/BAND_A,TPS3808G01DBVR,0
+SharedHead,HeadOV.kicad_sch,U98814,4,CT,passive,/HeadOV/TIME_A,TPS3808G01DBVR,0
+SharedHead,HeadOV.kicad_sch,U98814,5,SENSE,input,/CTRL_3V3,TPS3808G01DBVR,0
+SharedHead,HeadOV.kicad_sch,U98814,6,VDD,passive,/CTRL_3V3,TPS3808G01DBVR,0
+SharedHead,HeadOV.kicad_sch,U98815,1,TRIG,input,/HeadOV/INV_PRE,LTC6993HS6-1#TRPBF,0
+SharedHead,HeadOV.kicad_sch,U98815,2,GND,passive,/HEAD_RET_SHARED,LTC6993HS6-1#TRPBF,0
+SharedHead,HeadOV.kicad_sch,U98815,3,SET,passive,/HeadOV/SET_A,LTC6993HS6-1#TRPBF,0
+SharedHead,HeadOV.kicad_sch,U98815,4,DIV,passive,/HeadOV/DIV_A,LTC6993HS6-1#TRPBF,0
+SharedHead,HeadOV.kicad_sch,U98815,5,V+,passive,/CTRL_3V3,LTC6993HS6-1#TRPBF,0
+SharedHead,HeadOV.kicad_sch,U98815,6,OUT,output,/HeadOV/WINDOW_A,LTC6993HS6-1#TRPBF,0
+SharedHead,HeadOV.kicad_sch,U98816,1,1CLR_N,input,/HeadOV/OV_FREE_A,SN74LVC74ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98816,10,2PRE_N,input,/CTRL_3V3,SN74LVC74ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98816,11,2CLK,input,/HeadOV/ASK_CLK_A,SN74LVC74ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98816,12,2D,input,/CTRL_3V3,SN74LVC74ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98816,13,2CLR_N,input,/HeadOV/OV_FREE_A,SN74LVC74ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98816,14,VCC,passive,/CTRL_3V3,SN74LVC74ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98816,15,EP,passive+no_connect,unconnected-(U98816-EP-Pad15),SN74LVC74ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98816,2,1D,input,/CTRL_3V3,SN74LVC74ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98816,3,1CLK,input,/HeadOV/USE_CLK_A,SN74LVC74ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98816,4,1PRE_N,input,/CTRL_3V3,SN74LVC74ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98816,5,1Q,output,/HeadOV/USED_A,SN74LVC74ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98816,6,1Q_N,output,/HeadOV/UNUSED_A,SN74LVC74ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98816,7,GND,passive,/HEAD_RET_SHARED,SN74LVC74ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98816,8,2Q_N,output,/HeadOV/IDLE_A,SN74LVC74ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98816,9,2Q,output,/HeadOV/ASKED_A,SN74LVC74ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98818,1,CLK,input,/HeadOV/INV_MAIN_FB,SN74LVC1G74DCUR,0
+SharedHead,HeadOV.kicad_sch,U98818,2,D,input,/HeadOV/PICK_K_A,SN74LVC1G74DCUR,0
+SharedHead,HeadOV.kicad_sch,U98818,3,Q_N,output,/HeadOV/UNSEALED_A,SN74LVC1G74DCUR,0
+SharedHead,HeadOV.kicad_sch,U98818,4,GND,passive,/HEAD_RET_SHARED,SN74LVC1G74DCUR,0
+SharedHead,HeadOV.kicad_sch,U98818,5,Q,output,/HeadOV/SEALED_A,SN74LVC1G74DCUR,0
+SharedHead,HeadOV.kicad_sch,U98818,6,CLR_N,input,/HeadOV/OV_FREE_A,SN74LVC1G74DCUR,0
+SharedHead,HeadOV.kicad_sch,U98818,7,PRE_N,input,/CTRL_3V3,SN74LVC1G74DCUR,0
+SharedHead,HeadOV.kicad_sch,U98818,8,VCC,passive,/CTRL_3V3,SN74LVC1G74DCUR,0
+SharedHead,HeadOV.kicad_sch,U98819,1,1A,input,/HeadOV/INV_PRE,SN74LVC11ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98819,10,3B,input,/HeadOV/INV_MAIN,SN74LVC11ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98819,11,3C,input,/HeadOV/USED_A,SN74LVC11ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98819,12,1Y,output,/HeadOV/EARLY_A,SN74LVC11ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98819,13,1C,input,/HeadOV/CROSS_A,SN74LVC11ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98819,14,VCC,passive,/CTRL_3V3,SN74LVC11ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98819,15,EP,passive+no_connect,unconnected-(U98819-EP-Pad15),SN74LVC11ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98819,2,1B,input,/HeadOV/WINDOW_A,SN74LVC11ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98819,3,2A,input,/HeadOV/EARLY_A,SN74LVC11ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98819,4,2B,input,/HeadOV/DWELL_A,SN74LVC11ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98819,5,2C,input,/HeadOV/BAND_A,SN74LVC11ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98819,6,2Y,output,/HeadOV/QUAL_A,SN74LVC11ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98819,7,GND,passive,/HEAD_RET_SHARED,SN74LVC11ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98819,8,3Y,output,/HeadOV/ENTRY_A,SN74LVC11ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98819,9,3A,input,/HeadOV/QUAL_A,SN74LVC11ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98822,1,1A,input,/HeadOV/ENTRY_A,SN74LVC11ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98822,10,3B,input,/HeadOV/EARLY_A,SN74LVC11ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98822,11,3C,input,/CTRL_3V3,SN74LVC11ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98822,12,1Y,output,/HeadOV/PICK_K_A,SN74LVC11ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98822,13,1C,input,/HeadOV/ASKED_A,SN74LVC11ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98822,14,VCC,passive,/CTRL_3V3,SN74LVC11ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98822,15,EP,passive+no_connect,unconnected-(U98822-EP-Pad15),SN74LVC11ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98822,2,1B,input,/SAFE_ARM_A,SN74LVC11ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98822,3,2A,input,/HeadOV/BOTH_A,SN74LVC11ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98822,4,2B,input,/HeadOV/SEALED_A,SN74LVC11ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98822,5,2C,input,/CTRL_3V3,SN74LVC11ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98822,6,2Y,output,/HeadOV/HOLD_K_A,SN74LVC11ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98822,7,GND,passive,/HEAD_RET_SHARED,SN74LVC11ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98822,8,3Y,output,/HeadOV/CHARGING_A,SN74LVC11ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98822,9,3A,input,/HeadOV/ORDER_A,SN74LVC11ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98824,1,1A,input,/HeadOV/IDLE_A,SN74LVC32ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98824,10,3B,input,/HeadOV/LIVE_A,SN74LVC32ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98824,11,4Y,output,/HeadOV/OK_PICK_A,SN74LVC32ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98824,12,4A,input,/HeadOV/ORDER_A,SN74LVC32ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98824,13,4B,input,/HeadOV/HOLD_K_A,SN74LVC32ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98824,14,VCC,passive,/CTRL_3V3,SN74LVC32ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98824,15,EP,passive+no_connect,unconnected-(U98824-EP-Pad15),SN74LVC32ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98824,2,1B,input,/HeadOV/ENTRY_A,SN74LVC32ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98824,3,1Y,output,/HeadOV/ORDER_A,SN74LVC32ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98824,4,2A,input,/HeadOV/HOLD_K_A,SN74LVC32ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98824,5,2B,input,/HeadOV/CHARGING_A,SN74LVC32ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98824,6,2Y,output,/HeadOV/LIVE_A,SN74LVC32ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98824,7,GND,passive,/HEAD_RET_SHARED,SN74LVC32ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98824,8,3Y,output,/HeadOV/OK_USE_A,SN74LVC32ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98824,9,3A,input,/HeadOV/UNUSED_A,SN74LVC32ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98827,1,1A,input,/HeadOV/NO_RUN_A,SN74LVC32ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98827,10,3B,input,/HeadOV/GUARDIAN_A,SN74LVC32ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98827,11,4Y,output+no_connect,unconnected-(U98827-4Y-Pad11),SN74LVC32ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98827,12,4A,input,/HEAD_RET_SHARED,SN74LVC32ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98827,13,4B,input,/HEAD_RET_SHARED,SN74LVC32ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98827,14,VCC,passive,/CTRL_3V3,SN74LVC32ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98827,15,EP,passive+no_connect,unconnected-(U98827-EP-Pad15),SN74LVC32ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98827,2,1B,input,/HeadOV/CROSS_A,SN74LVC32ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98827,3,1Y,output,/HeadOV/ARM_LIVE_A,SN74LVC32ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98827,4,2A,input,/HeadOV/BUSY0_A,SN74LVC32ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98827,5,2B,input,/HeadOV/HOST_A,SN74LVC32ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98827,6,2Y,output,/HeadOV/BUSY1_A,SN74LVC32ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98827,7,GND,passive,/HEAD_RET_SHARED,SN74LVC32ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98827,8,3Y,output,/HeadOV/BUSY_A,SN74LVC32ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98827,9,3A,input,/HeadOV/BUSY1_A,SN74LVC32ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98828,1,A,input,/HeadOV/ARM_LIVE_A,SN74LVC1G11DCKR,0
+SharedHead,HeadOV.kicad_sch,U98828,2,GND,passive,/HEAD_RET_SHARED,SN74LVC1G11DCKR,0
+SharedHead,HeadOV.kicad_sch,U98828,3,B,input,/HeadOV/RULE_A,SN74LVC1G11DCKR,0
+SharedHead,HeadOV.kicad_sch,U98828,4,Y,output,/HeadOV/SESSION_A,SN74LVC1G11DCKR,0
+SharedHead,HeadOV.kicad_sch,U98828,5,VCC,passive,/CTRL_3V3,SN74LVC1G11DCKR,0
+SharedHead,HeadOV.kicad_sch,U98828,6,C,input,/CTRL_3V3,SN74LVC1G11DCKR,0
+SharedHead,HeadOV.kicad_sch,U98829,1,1A,input,/HeadOV/OK_USE_A,SN74LVC11ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98829,10,3B,input,/SAFE_ARM_A,SN74LVC11ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98829,11,3C,input,/HeadOV/ASKED_A,SN74LVC11ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98829,12,1Y,output,/HeadOV/RULE_A,SN74LVC11ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98829,13,1C,input,/HeadOV/VALID_A,SN74LVC11ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98829,14,VCC,passive,/CTRL_3V3,SN74LVC11ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98829,15,EP,passive+no_connect,unconnected-(U98829-EP-Pad15),SN74LVC11ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98829,2,1B,input,/HeadOV/OK_PICK_A,SN74LVC11ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98829,3,2A,input,/HeadOV/CHARGING_A,SN74LVC11ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98829,4,2B,input,/SAFE_ARM_A,SN74LVC11ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98829,5,2C,input,/HeadOV/TURN_ON_A,SN74LVC11ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98829,6,2Y,output,/HeadOV/PRE_A,SN74LVC11ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98829,7,GND,passive,/HEAD_RET_SHARED,SN74LVC11ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98829,8,3Y,output,/HeadOV/MAIN_A,SN74LVC11ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98829,9,3A,input,/HeadOV/DRIVE_A,SN74LVC11ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98831,1,1A,input,/HeadOV/HOLD_K_A,SN74LVC32ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98831,10,3B,input,/HeadOV/ASKED_A,SN74LVC32ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98831,11,4Y,output,/HeadOV/HELD_A,SN74LVC32ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98831,12,4A,input,/HeadOV/UNSEALED_A,SN74LVC32ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98831,13,4B,input,/HeadOV/BOTH_A,SN74LVC32ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98831,14,VCC,passive,/CTRL_3V3,SN74LVC32ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98831,15,EP,passive+no_connect,unconnected-(U98831-EP-Pad15),SN74LVC32ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98831,2,1B,input,/HeadOV/PICK_K_A,SN74LVC32ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98831,3,1Y,output,/HeadOV/DRIVE_A,SN74LVC32ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98831,4,2A,input,/HeadOV/PRE_OPEN_A,SN74LVC32ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98831,5,2B,input,/HeadOV/USED_A,SN74LVC32ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98831,6,2Y,output,/HeadOV/PRE_ORDER_A,SN74LVC32ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98831,7,GND,passive,/HEAD_RET_SHARED,SN74LVC32ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98831,8,3Y,output,/HeadOV/MAIN_ORDER_A,SN74LVC32ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98831,9,3A,input,/HeadOV/MAIN_OPEN_A,SN74LVC32ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98833,1,1A,input,/HeadOV/INV_PRE,SN74LVC32ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98833,10,3B,input,/HeadOV/PULLED_A,SN74LVC32ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98833,11,4Y,output,/HeadOV/BUSY0_A,SN74LVC32ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98833,12,4A,input,/HeadOV/PENDING_A,SN74LVC32ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98833,13,4B,input,/ARM_A,SN74LVC32ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98833,14,VCC,passive,/CTRL_3V3,SN74LVC32ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98833,15,EP,passive+no_connect,unconnected-(U98833-EP-Pad15),SN74LVC32ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98833,2,1B,input,/HeadOV/INV_MAIN,SN74LVC32ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98833,3,1Y,output,/HeadOV/ACTIVE_A,SN74LVC32ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98833,4,2A,input,/HeadOV/INV_PRE_FB,SN74LVC32ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98833,5,2B,input,/HeadOV/INV_MAIN_FB,SN74LVC32ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98833,6,2Y,output,/HeadOV/PULLED_A,SN74LVC32ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98833,7,GND,passive,/HEAD_RET_SHARED,SN74LVC32ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98833,8,3Y,output,/HeadOV/PENDING_A,SN74LVC32ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98833,9,3A,input,/HeadOV/ACTIVE_A,SN74LVC32ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98837,1,A,input,/HeadOV/PRE_A,SN74LVC1G11DCKR,0
+SharedHead,HeadOV.kicad_sch,U98837,2,GND,passive,/HEAD_RET_SHARED,SN74LVC1G11DCKR,0
+SharedHead,HeadOV.kicad_sch,U98837,3,B,input,/HeadOV/PRE_B,SN74LVC1G11DCKR,0
+SharedHead,HeadOV.kicad_sch,U98837,4,Y,output,/HeadOV/PRE_TO_H,SN74LVC1G11DCKR,0
+SharedHead,HeadOV.kicad_sch,U98837,5,VCC,passive,/CTRL_3V3,SN74LVC1G11DCKR,0
+SharedHead,HeadOV.kicad_sch,U98837,6,C,input,/CTRL_3V3,SN74LVC1G11DCKR,0
+SharedHead,HeadOV.kicad_sch,U98838,1,A,passive,/HeadOV/SH_A,LTV-817S,0
+SharedHead,HeadOV.kicad_sch,U98838,2,K,passive,LOAD_KN,LTV-817S,0
+SharedHead,HeadOV.kicad_sch,U98838,3,E,passive,/HEAD_RET_SHARED,LTV-817S,0
+SharedHead,HeadOV.kicad_sch,U98838,4,C,passive,/HeadOV/PG_A,LTV-817S,0
+SharedHead,HeadOV.kicad_sch,U98839,1,A,passive,LOAD_KN,LTV-817S,0
+SharedHead,HeadOV.kicad_sch,U98839,2,K,passive,/HeadOV/SH_A,LTV-817S,0
+SharedHead,HeadOV.kicad_sch,U98839,3,E,passive,/HEAD_RET_SHARED,LTV-817S,0
+SharedHead,HeadOV.kicad_sch,U98839,4,C,passive,/HeadOV/PG_A,LTV-817S,0
+SharedHead,HeadOV.kicad_sch,U98842,1,RESET_N,passive,/HeadOV/PG_A,TPS3808G33DBVR,0
+SharedHead,HeadOV.kicad_sch,U98842,2,GND,passive,/HEAD_RET_SHARED,TPS3808G33DBVR,0
+SharedHead,HeadOV.kicad_sch,U98842,3,MR_N,input,/CTRL_3V3,TPS3808G33DBVR,0
+SharedHead,HeadOV.kicad_sch,U98842,4,CT,passive+no_connect,unconnected-(U98842-CT-Pad4),TPS3808G33DBVR,0
+SharedHead,HeadOV.kicad_sch,U98842,5,SENSE,input,/CTRL_3V3,TPS3808G33DBVR,0
+SharedHead,HeadOV.kicad_sch,U98842,6,VDD,passive,/CTRL_3V3,TPS3808G33DBVR,0
+SharedHead,HeadOV.kicad_sch,U98843,1,1A,input,/HeadOV/USE_CLK_RC_A,SN74LVC2G17DCKR,0
+SharedHead,HeadOV.kicad_sch,U98843,2,GND,passive,/HEAD_RET_SHARED,SN74LVC2G17DCKR,0
+SharedHead,HeadOV.kicad_sch,U98843,3,2A,input,/HeadOV/ASK_CLK_RC_A,SN74LVC2G17DCKR,0
+SharedHead,HeadOV.kicad_sch,U98843,4,2Y,output,/HeadOV/ASK_CLK_A,SN74LVC2G17DCKR,0
+SharedHead,HeadOV.kicad_sch,U98843,5,VCC,passive,/CTRL_3V3,SN74LVC2G17DCKR,0
+SharedHead,HeadOV.kicad_sch,U98843,6,1Y,output,/HeadOV/USE_CLK_A,SN74LVC2G17DCKR,0
+SharedHead,HeadOV.kicad_sch,U98845,1,1A,input,/HeadOV/INV_PRE_FB,SN74LVC2G04DCKR,0
+SharedHead,HeadOV.kicad_sch,U98845,2,GND,passive,/HEAD_RET_SHARED,SN74LVC2G04DCKR,0
+SharedHead,HeadOV.kicad_sch,U98845,3,2A,input,/HeadOV/INV_MAIN_FB,SN74LVC2G04DCKR,0
+SharedHead,HeadOV.kicad_sch,U98845,4,2Y,output,/HeadOV/MAIN_OPEN_A,SN74LVC2G04DCKR,0
+SharedHead,HeadOV.kicad_sch,U98845,5,VCC,passive,/CTRL_3V3,SN74LVC2G04DCKR,0
+SharedHead,HeadOV.kicad_sch,U98845,6,1Y,output,/HeadOV/PRE_OPEN_A,SN74LVC2G04DCKR,0
+SharedHead,HeadOV.kicad_sch,U98846,1,A,input,/ARM_A,SN74LVC1G11DCKR,0
+SharedHead,HeadOV.kicad_sch,U98846,2,GND,passive,/HEAD_RET_SHARED,SN74LVC1G11DCKR,0
+SharedHead,HeadOV.kicad_sch,U98846,3,B,input,/HeadOV/HOST_A,SN74LVC1G11DCKR,0
+SharedHead,HeadOV.kicad_sch,U98846,4,Y,output,/HeadOV/CROSS_A,SN74LVC1G11DCKR,0
+SharedHead,HeadOV.kicad_sch,U98846,5,VCC,passive,/CTRL_3V3,SN74LVC1G11DCKR,0
+SharedHead,HeadOV.kicad_sch,U98846,6,C,input,/HeadOV/GUARDIAN_A,SN74LVC1G11DCKR,0
+SharedHead,HeadOV.kicad_sch,U98847,1,CLK,input,/HeadOV/CROSS_A,SN74LVC1G74DCUR,0
+SharedHead,HeadOV.kicad_sch,U98847,2,D,input,/CTRL_3V3,SN74LVC1G74DCUR,0
+SharedHead,HeadOV.kicad_sch,U98847,3,Q_N,output,/HeadOV/NO_RUN_A,SN74LVC1G74DCUR,0
+SharedHead,HeadOV.kicad_sch,U98847,4,GND,passive,/HEAD_RET_SHARED,SN74LVC1G74DCUR,0
+SharedHead,HeadOV.kicad_sch,U98847,5,Q,output+no_connect,unconnected-(U98847-Q-Pad5),SN74LVC1G74DCUR,0
+SharedHead,HeadOV.kicad_sch,U98847,6,CLR_N,input,/HeadOV/OV_FREE_A,SN74LVC1G74DCUR,0
+SharedHead,HeadOV.kicad_sch,U98847,7,PRE_N,input,/CTRL_3V3,SN74LVC1G74DCUR,0
+SharedHead,HeadOV.kicad_sch,U98847,8,VCC,passive,/CTRL_3V3,SN74LVC1G74DCUR,0
+SharedHead,HeadOV.kicad_sch,U98849,1,1A,input,/HeadOV/INV_MAIN,SN74LVC11ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98849,10,3B,input,/HeadOV/USED_A,SN74LVC11ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98849,11,3C,input,/CTRL_3V3,SN74LVC11ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98849,12,1Y,output,/HeadOV/BOTH_A,SN74LVC11ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98849,13,1C,input,/HeadOV/CROSS_A,SN74LVC11ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98849,14,VCC,passive,/CTRL_3V3,SN74LVC11ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98849,15,EP,passive+no_connect,unconnected-(U98849-EP-Pad15),SN74LVC11ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98849,2,1B,input,/HeadOV/INV_MAIN_FB,SN74LVC11ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98849,3,2A,input,/HeadOV/PRE_ORDER_A,SN74LVC11ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98849,4,2B,input,/HeadOV/MAIN_ORDER_A,SN74LVC11ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98849,5,2C,input,/HeadOV/HELD_A,SN74LVC11ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98849,6,2Y,output,/HeadOV/VALID_A,SN74LVC11ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98849,7,GND,passive,/HEAD_RET_SHARED,SN74LVC11ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98849,8,3Y,output,/HeadOV/TURN_ON_A,SN74LVC11ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98849,9,3A,input,/HeadOV/UNSEALED_A,SN74LVC11ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98850,1,OUT,output,/HeadOV/OV_ERR_B,OPA388IDBVR,0
+SharedHead,HeadOV.kicad_sch,U98850,2,GND,passive,/HEAD_RET_SHARED,OPA388IDBVR,0
+SharedHead,HeadOV.kicad_sch,U98850,3,IN+,input,/HeadOV/TAP_B,OPA388IDBVR,0
+SharedHead,HeadOV.kicad_sch,U98850,4,IN-,input,/HeadOV/OV_FB_B,OPA388IDBVR,0
+SharedHead,HeadOV.kicad_sch,U98850,5,V+,passive,/CUT5_B,OPA388IDBVR,0
+SharedHead,HeadOV.kicad_sch,U98851,1,OUT,output,/HeadOV/BELOW_B,TLV3201AIDBVR,0
+SharedHead,HeadOV.kicad_sch,U98851,2,GND,passive,/HEAD_RET_SHARED,TLV3201AIDBVR,0
+SharedHead,HeadOV.kicad_sch,U98851,3,IN+,input,/HeadOV/REF_B,TLV3201AIDBVR,0
+SharedHead,HeadOV.kicad_sch,U98851,4,IN-,input,/HeadOV/OV_ERR_B,TLV3201AIDBVR,0
+SharedHead,HeadOV.kicad_sch,U98851,5,V+,passive,/CUT5_B,TLV3201AIDBVR,0
+SharedHead,HeadOV.kicad_sch,U98852,1,EN,input,/CUT5_B,REF5025EIDR,0
+SharedHead,HeadOV.kicad_sch,U98852,2,VIN,passive,/CUT5_B,REF5025EIDR,0
+SharedHead,HeadOV.kicad_sch,U98852,3,TEMP,passive+no_connect,unconnected-(U98852-TEMP-Pad3),REF5025EIDR,0
+SharedHead,HeadOV.kicad_sch,U98852,4,GND,passive,/HEAD_RET_SHARED,REF5025EIDR,0
+SharedHead,HeadOV.kicad_sch,U98852,5,NR,passive+no_connect,unconnected-(U98852-NR-Pad5),REF5025EIDR,0
+SharedHead,HeadOV.kicad_sch,U98852,6,OUT,output,/HeadOV/REF_B,REF5025EIDR,0
+SharedHead,HeadOV.kicad_sch,U98852,7,NC,passive+no_connect,unconnected-(U98852-NC-Pad7),REF5025EIDR,0
+SharedHead,HeadOV.kicad_sch,U98852,8,DNC,passive+no_connect,unconnected-(U98852-DNC-Pad8),REF5025EIDR,0
+SharedHead,HeadOV.kicad_sch,U98853,1,RESET_N,passive,/HeadOV/PG_B,TPS3808G01DBVR,0
+SharedHead,HeadOV.kicad_sch,U98853,2,GND,passive,/HEAD_RET_SHARED,TPS3808G01DBVR,0
+SharedHead,HeadOV.kicad_sch,U98853,3,MR_N,input,/CUT_B_OK,TPS3808G01DBVR,0
+SharedHead,HeadOV.kicad_sch,U98853,4,CT,passive+no_connect,unconnected-(U98853-CT-Pad4),TPS3808G01DBVR,0
+SharedHead,HeadOV.kicad_sch,U98853,5,SENSE,input,/HeadOV/S5_B,TPS3808G01DBVR,0
+SharedHead,HeadOV.kicad_sch,U98853,6,VDD,passive,/CTRL_3V3,TPS3808G01DBVR,0
+SharedHead,HeadOV.kicad_sch,U98854,1,RESET_N,passive,/HeadOV/PG_B,TPS3808G01DBVR,0
+SharedHead,HeadOV.kicad_sch,U98854,2,GND,passive,/HEAD_RET_SHARED,TPS3808G01DBVR,0
+SharedHead,HeadOV.kicad_sch,U98854,3,MR_N,input,/CUT_B_OK,TPS3808G01DBVR,0
+SharedHead,HeadOV.kicad_sch,U98854,4,CT,passive+no_connect,unconnected-(U98854-CT-Pad4),TPS3808G01DBVR,0
+SharedHead,HeadOV.kicad_sch,U98854,5,SENSE,input,/HeadOV/S12_B,TPS3808G01DBVR,0
+SharedHead,HeadOV.kicad_sch,U98854,6,VDD,passive,/CTRL_3V3,TPS3808G01DBVR,0
+SharedHead,HeadOV.kicad_sch,U98855,1,A,input,/HeadOV/BELOW_B,SN74LVC1G11DCKR,0
+SharedHead,HeadOV.kicad_sch,U98855,2,GND,passive,/HEAD_RET_SHARED,SN74LVC1G11DCKR,0
+SharedHead,HeadOV.kicad_sch,U98855,3,B,input,/HeadOV/PG_B,SN74LVC1G11DCKR,0
+SharedHead,HeadOV.kicad_sch,U98855,4,Y,output,/HeadOV/TRIP_N_B,SN74LVC1G11DCKR,0
+SharedHead,HeadOV.kicad_sch,U98855,5,VCC,passive,/CTRL_3V3,SN74LVC1G11DCKR,0
+SharedHead,HeadOV.kicad_sch,U98855,6,C,input,/HeadOV/SESSION_B,SN74LVC1G11DCKR,0
+SharedHead,HeadOV.kicad_sch,U98856,1,CLK,input,/RESET_EDGE,SN74LVC1G74DCUR,0
+SharedHead,HeadOV.kicad_sch,U98856,2,D,input,/HeadOV/BUSY_B,SN74LVC1G74DCUR,0
+SharedHead,HeadOV.kicad_sch,U98856,3,Q_N,output,/HeadOV/OV_FREE_B,SN74LVC1G74DCUR,0
+SharedHead,HeadOV.kicad_sch,U98856,4,GND,passive,/HEAD_RET_SHARED,SN74LVC1G74DCUR,0
+SharedHead,HeadOV.kicad_sch,U98856,5,Q,output,/HeadOV/OV_TRIP_B,SN74LVC1G74DCUR,0
+SharedHead,HeadOV.kicad_sch,U98856,6,CLR_N,input,/CTRL_3V3,SN74LVC1G74DCUR,0
+SharedHead,HeadOV.kicad_sch,U98856,7,PRE_N,input,/HeadOV/TRIP_N_B,SN74LVC1G74DCUR,0
+SharedHead,HeadOV.kicad_sch,U98856,8,VCC,passive,/CTRL_3V3,SN74LVC1G74DCUR,0
+SharedHead,HeadOV.kicad_sch,U98857,1,A,input,/HeadOV/CROSS_B,SN74LVC1G11DCKR,0
+SharedHead,HeadOV.kicad_sch,U98857,2,GND,passive,/HEAD_RET_SHARED,SN74LVC1G11DCKR,0
+SharedHead,HeadOV.kicad_sch,U98857,3,B,input,/HeadOV/TRIP_N_B,SN74LVC1G11DCKR,0
+SharedHead,HeadOV.kicad_sch,U98857,4,Y,output,/SAFE_ARM_B,SN74LVC1G11DCKR,0
+SharedHead,HeadOV.kicad_sch,U98857,5,VCC,passive,/CTRL_3V3,SN74LVC1G11DCKR,0
+SharedHead,HeadOV.kicad_sch,U98857,6,C,input,/HeadOV/OV_FREE_B,SN74LVC1G11DCKR,0
+SharedHead,HeadOV.kicad_sch,U98858,1,REFB,input,/HeadOV/BUF_B,INA149AIDR,0
+SharedHead,HeadOV.kicad_sch,U98858,2,IN-,input,/HeadOV/V_L_B,INA149AIDR,0
+SharedHead,HeadOV.kicad_sch,U98858,3,IN+,input,/HeadOV/V_H_B,INA149AIDR,0
+SharedHead,HeadOV.kicad_sch,U98858,4,V-,passive,/HEAD_RET_SHARED,INA149AIDR,0
+SharedHead,HeadOV.kicad_sch,U98858,5,REFA,input,/HeadOV/BUF_B,INA149AIDR,0
+SharedHead,HeadOV.kicad_sch,U98858,6,OUT,output,/HeadOV/DIFF_B,INA149AIDR,0
+SharedHead,HeadOV.kicad_sch,U98858,7,V+,passive,/CUT12_B,INA149AIDR,0
+SharedHead,HeadOV.kicad_sch,U98858,8,NC,passive+no_connect,unconnected-(U98858-NC-Pad8),INA149AIDR,0
+SharedHead,HeadOV.kicad_sch,U98859,1,OUT,output,/HeadOV/BUF_B,OPA191IDBVR,0
+SharedHead,HeadOV.kicad_sch,U98859,2,GND,passive,/HEAD_RET_SHARED,OPA191IDBVR,0
+SharedHead,HeadOV.kicad_sch,U98859,3,IN+,input,/HeadOV/BR_B,OPA191IDBVR,0
+SharedHead,HeadOV.kicad_sch,U98859,4,IN-,input,/HeadOV/BUF_B,OPA191IDBVR,0
+SharedHead,HeadOV.kicad_sch,U98859,5,V+,passive,/CUT12_B,OPA191IDBVR,0
+SharedHead,HeadOV.kicad_sch,U98860,1,OUT,output,/HeadOV/AMP_B,OPA388IDBVR,0
+SharedHead,HeadOV.kicad_sch,U98860,2,GND,passive,/HEAD_RET_SHARED,OPA388IDBVR,0
+SharedHead,HeadOV.kicad_sch,U98860,3,IN+,input,/HeadOV/IN_POS_B,OPA388IDBVR,0
+SharedHead,HeadOV.kicad_sch,U98860,4,IN-,input,/HeadOV/IN_NEG_B,OPA388IDBVR,0
+SharedHead,HeadOV.kicad_sch,U98860,5,V+,passive,/CUT5_B,OPA388IDBVR,0
+SharedHead,HeadOV.kicad_sch,U98861,1,OUT,output,/HeadOV/LO_OK_B,TLV3201AIDBVR,0
+SharedHead,HeadOV.kicad_sch,U98861,2,GND,passive,/HEAD_RET_SHARED,TLV3201AIDBVR,0
+SharedHead,HeadOV.kicad_sch,U98861,3,IN+,input,/HeadOV/AMP_B,TLV3201AIDBVR,0
+SharedHead,HeadOV.kicad_sch,U98861,4,IN-,input,/HeadOV/LO_B,TLV3201AIDBVR,0
+SharedHead,HeadOV.kicad_sch,U98861,5,V+,passive,/CUT5_B,TLV3201AIDBVR,0
+SharedHead,HeadOV.kicad_sch,U98862,1,OUT,output,/HeadOV/HI_OK_B,TLV3201AIDBVR,0
+SharedHead,HeadOV.kicad_sch,U98862,2,GND,passive,/HEAD_RET_SHARED,TLV3201AIDBVR,0
+SharedHead,HeadOV.kicad_sch,U98862,3,IN+,input,/HeadOV/HI_B,TLV3201AIDBVR,0
+SharedHead,HeadOV.kicad_sch,U98862,4,IN-,input,/HeadOV/AMP_B,TLV3201AIDBVR,0
+SharedHead,HeadOV.kicad_sch,U98862,5,V+,passive,/CUT5_B,TLV3201AIDBVR,0
+SharedHead,HeadOV.kicad_sch,U98863,1,A,input,/HeadOV/LO_OK_B,SN74LVC1G11DCKR,0
+SharedHead,HeadOV.kicad_sch,U98863,2,GND,passive,/HEAD_RET_SHARED,SN74LVC1G11DCKR,0
+SharedHead,HeadOV.kicad_sch,U98863,3,B,input,/HeadOV/HI_OK_B,SN74LVC1G11DCKR,0
+SharedHead,HeadOV.kicad_sch,U98863,4,Y,output,/HeadOV/BAND_B,SN74LVC1G11DCKR,0
+SharedHead,HeadOV.kicad_sch,U98863,5,VCC,passive,/CTRL_3V3,SN74LVC1G11DCKR,0
+SharedHead,HeadOV.kicad_sch,U98863,6,C,input,/HeadOV/INV_PRE_FB,SN74LVC1G11DCKR,0
+SharedHead,HeadOV.kicad_sch,U98864,1,RESET_N,passive,/HeadOV/DWELL_B,TPS3808G01DBVR,0
+SharedHead,HeadOV.kicad_sch,U98864,2,GND,passive,/HEAD_RET_SHARED,TPS3808G01DBVR,0
+SharedHead,HeadOV.kicad_sch,U98864,3,MR_N,input,/HeadOV/BAND_B,TPS3808G01DBVR,0
+SharedHead,HeadOV.kicad_sch,U98864,4,CT,passive,/HeadOV/TIME_B,TPS3808G01DBVR,0
+SharedHead,HeadOV.kicad_sch,U98864,5,SENSE,input,/CTRL_3V3,TPS3808G01DBVR,0
+SharedHead,HeadOV.kicad_sch,U98864,6,VDD,passive,/CTRL_3V3,TPS3808G01DBVR,0
+SharedHead,HeadOV.kicad_sch,U98865,1,TRIG,input,/HeadOV/INV_PRE,LTC6993HS6-1#TRPBF,0
+SharedHead,HeadOV.kicad_sch,U98865,2,GND,passive,/HEAD_RET_SHARED,LTC6993HS6-1#TRPBF,0
+SharedHead,HeadOV.kicad_sch,U98865,3,SET,passive,/HeadOV/SET_B,LTC6993HS6-1#TRPBF,0
+SharedHead,HeadOV.kicad_sch,U98865,4,DIV,passive,/HeadOV/DIV_B,LTC6993HS6-1#TRPBF,0
+SharedHead,HeadOV.kicad_sch,U98865,5,V+,passive,/CTRL_3V3,LTC6993HS6-1#TRPBF,0
+SharedHead,HeadOV.kicad_sch,U98865,6,OUT,output,/HeadOV/WINDOW_B,LTC6993HS6-1#TRPBF,0
+SharedHead,HeadOV.kicad_sch,U98866,1,1CLR_N,input,/HeadOV/OV_FREE_B,SN74LVC74ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98866,10,2PRE_N,input,/CTRL_3V3,SN74LVC74ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98866,11,2CLK,input,/HeadOV/ASK_CLK_B,SN74LVC74ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98866,12,2D,input,/CTRL_3V3,SN74LVC74ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98866,13,2CLR_N,input,/HeadOV/OV_FREE_B,SN74LVC74ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98866,14,VCC,passive,/CTRL_3V3,SN74LVC74ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98866,15,EP,passive+no_connect,unconnected-(U98866-EP-Pad15),SN74LVC74ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98866,2,1D,input,/CTRL_3V3,SN74LVC74ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98866,3,1CLK,input,/HeadOV/USE_CLK_B,SN74LVC74ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98866,4,1PRE_N,input,/CTRL_3V3,SN74LVC74ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98866,5,1Q,output,/HeadOV/USED_B,SN74LVC74ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98866,6,1Q_N,output,/HeadOV/UNUSED_B,SN74LVC74ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98866,7,GND,passive,/HEAD_RET_SHARED,SN74LVC74ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98866,8,2Q_N,output,/HeadOV/IDLE_B,SN74LVC74ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98866,9,2Q,output,/HeadOV/ASKED_B,SN74LVC74ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98868,1,CLK,input,/HeadOV/INV_MAIN_FB,SN74LVC1G74DCUR,0
+SharedHead,HeadOV.kicad_sch,U98868,2,D,input,/HeadOV/PICK_K_B,SN74LVC1G74DCUR,0
+SharedHead,HeadOV.kicad_sch,U98868,3,Q_N,output,/HeadOV/UNSEALED_B,SN74LVC1G74DCUR,0
+SharedHead,HeadOV.kicad_sch,U98868,4,GND,passive,/HEAD_RET_SHARED,SN74LVC1G74DCUR,0
+SharedHead,HeadOV.kicad_sch,U98868,5,Q,output,/HeadOV/SEALED_B,SN74LVC1G74DCUR,0
+SharedHead,HeadOV.kicad_sch,U98868,6,CLR_N,input,/HeadOV/OV_FREE_B,SN74LVC1G74DCUR,0
+SharedHead,HeadOV.kicad_sch,U98868,7,PRE_N,input,/CTRL_3V3,SN74LVC1G74DCUR,0
+SharedHead,HeadOV.kicad_sch,U98868,8,VCC,passive,/CTRL_3V3,SN74LVC1G74DCUR,0
+SharedHead,HeadOV.kicad_sch,U98869,1,1A,input,/HeadOV/INV_PRE,SN74LVC11ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98869,10,3B,input,/HeadOV/INV_MAIN,SN74LVC11ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98869,11,3C,input,/HeadOV/USED_B,SN74LVC11ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98869,12,1Y,output,/HeadOV/EARLY_B,SN74LVC11ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98869,13,1C,input,/HeadOV/CROSS_B,SN74LVC11ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98869,14,VCC,passive,/CTRL_3V3,SN74LVC11ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98869,15,EP,passive+no_connect,unconnected-(U98869-EP-Pad15),SN74LVC11ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98869,2,1B,input,/HeadOV/WINDOW_B,SN74LVC11ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98869,3,2A,input,/HeadOV/EARLY_B,SN74LVC11ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98869,4,2B,input,/HeadOV/DWELL_B,SN74LVC11ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98869,5,2C,input,/HeadOV/BAND_B,SN74LVC11ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98869,6,2Y,output,/HeadOV/QUAL_B,SN74LVC11ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98869,7,GND,passive,/HEAD_RET_SHARED,SN74LVC11ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98869,8,3Y,output,/HeadOV/ENTRY_B,SN74LVC11ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98869,9,3A,input,/HeadOV/QUAL_B,SN74LVC11ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98872,1,1A,input,/HeadOV/ENTRY_B,SN74LVC11ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98872,10,3B,input,/HeadOV/EARLY_B,SN74LVC11ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98872,11,3C,input,/CTRL_3V3,SN74LVC11ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98872,12,1Y,output,/HeadOV/PICK_K_B,SN74LVC11ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98872,13,1C,input,/HeadOV/ASKED_B,SN74LVC11ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98872,14,VCC,passive,/CTRL_3V3,SN74LVC11ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98872,15,EP,passive+no_connect,unconnected-(U98872-EP-Pad15),SN74LVC11ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98872,2,1B,input,/SAFE_ARM_B,SN74LVC11ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98872,3,2A,input,/HeadOV/BOTH_B,SN74LVC11ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98872,4,2B,input,/HeadOV/SEALED_B,SN74LVC11ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98872,5,2C,input,/CTRL_3V3,SN74LVC11ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98872,6,2Y,output,/HeadOV/HOLD_K_B,SN74LVC11ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98872,7,GND,passive,/HEAD_RET_SHARED,SN74LVC11ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98872,8,3Y,output,/HeadOV/CHARGING_B,SN74LVC11ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98872,9,3A,input,/HeadOV/ORDER_B,SN74LVC11ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98874,1,1A,input,/HeadOV/IDLE_B,SN74LVC32ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98874,10,3B,input,/HeadOV/LIVE_B,SN74LVC32ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98874,11,4Y,output,/HeadOV/OK_PICK_B,SN74LVC32ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98874,12,4A,input,/HeadOV/ORDER_B,SN74LVC32ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98874,13,4B,input,/HeadOV/HOLD_K_B,SN74LVC32ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98874,14,VCC,passive,/CTRL_3V3,SN74LVC32ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98874,15,EP,passive+no_connect,unconnected-(U98874-EP-Pad15),SN74LVC32ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98874,2,1B,input,/HeadOV/ENTRY_B,SN74LVC32ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98874,3,1Y,output,/HeadOV/ORDER_B,SN74LVC32ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98874,4,2A,input,/HeadOV/HOLD_K_B,SN74LVC32ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98874,5,2B,input,/HeadOV/CHARGING_B,SN74LVC32ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98874,6,2Y,output,/HeadOV/LIVE_B,SN74LVC32ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98874,7,GND,passive,/HEAD_RET_SHARED,SN74LVC32ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98874,8,3Y,output,/HeadOV/OK_USE_B,SN74LVC32ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98874,9,3A,input,/HeadOV/UNUSED_B,SN74LVC32ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98877,1,1A,input,/HeadOV/NO_RUN_B,SN74LVC32ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98877,10,3B,input,/HeadOV/GUARDIAN_B,SN74LVC32ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98877,11,4Y,output+no_connect,unconnected-(U98877-4Y-Pad11),SN74LVC32ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98877,12,4A,input,/HEAD_RET_SHARED,SN74LVC32ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98877,13,4B,input,/HEAD_RET_SHARED,SN74LVC32ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98877,14,VCC,passive,/CTRL_3V3,SN74LVC32ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98877,15,EP,passive+no_connect,unconnected-(U98877-EP-Pad15),SN74LVC32ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98877,2,1B,input,/HeadOV/CROSS_B,SN74LVC32ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98877,3,1Y,output,/HeadOV/ARM_LIVE_B,SN74LVC32ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98877,4,2A,input,/HeadOV/BUSY0_B,SN74LVC32ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98877,5,2B,input,/HeadOV/HOST_B,SN74LVC32ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98877,6,2Y,output,/HeadOV/BUSY1_B,SN74LVC32ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98877,7,GND,passive,/HEAD_RET_SHARED,SN74LVC32ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98877,8,3Y,output,/HeadOV/BUSY_B,SN74LVC32ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98877,9,3A,input,/HeadOV/BUSY1_B,SN74LVC32ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98878,1,A,input,/HeadOV/ARM_LIVE_B,SN74LVC1G11DCKR,0
+SharedHead,HeadOV.kicad_sch,U98878,2,GND,passive,/HEAD_RET_SHARED,SN74LVC1G11DCKR,0
+SharedHead,HeadOV.kicad_sch,U98878,3,B,input,/HeadOV/RULE_B,SN74LVC1G11DCKR,0
+SharedHead,HeadOV.kicad_sch,U98878,4,Y,output,/HeadOV/SESSION_B,SN74LVC1G11DCKR,0
+SharedHead,HeadOV.kicad_sch,U98878,5,VCC,passive,/CTRL_3V3,SN74LVC1G11DCKR,0
+SharedHead,HeadOV.kicad_sch,U98878,6,C,input,/CTRL_3V3,SN74LVC1G11DCKR,0
+SharedHead,HeadOV.kicad_sch,U98879,1,1A,input,/HeadOV/OK_USE_B,SN74LVC11ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98879,10,3B,input,/SAFE_ARM_B,SN74LVC11ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98879,11,3C,input,/HeadOV/ASKED_B,SN74LVC11ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98879,12,1Y,output,/HeadOV/RULE_B,SN74LVC11ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98879,13,1C,input,/HeadOV/VALID_B,SN74LVC11ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98879,14,VCC,passive,/CTRL_3V3,SN74LVC11ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98879,15,EP,passive+no_connect,unconnected-(U98879-EP-Pad15),SN74LVC11ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98879,2,1B,input,/HeadOV/OK_PICK_B,SN74LVC11ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98879,3,2A,input,/HeadOV/CHARGING_B,SN74LVC11ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98879,4,2B,input,/SAFE_ARM_B,SN74LVC11ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98879,5,2C,input,/HeadOV/TURN_ON_B,SN74LVC11ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98879,6,2Y,output,/HeadOV/PRE_B,SN74LVC11ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98879,7,GND,passive,/HEAD_RET_SHARED,SN74LVC11ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98879,8,3Y,output,/HeadOV/MAIN_B,SN74LVC11ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98879,9,3A,input,/HeadOV/DRIVE_B,SN74LVC11ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98881,1,1A,input,/HeadOV/HOLD_K_B,SN74LVC32ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98881,10,3B,input,/HeadOV/ASKED_B,SN74LVC32ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98881,11,4Y,output,/HeadOV/HELD_B,SN74LVC32ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98881,12,4A,input,/HeadOV/UNSEALED_B,SN74LVC32ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98881,13,4B,input,/HeadOV/BOTH_B,SN74LVC32ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98881,14,VCC,passive,/CTRL_3V3,SN74LVC32ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98881,15,EP,passive+no_connect,unconnected-(U98881-EP-Pad15),SN74LVC32ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98881,2,1B,input,/HeadOV/PICK_K_B,SN74LVC32ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98881,3,1Y,output,/HeadOV/DRIVE_B,SN74LVC32ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98881,4,2A,input,/HeadOV/PRE_OPEN_B,SN74LVC32ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98881,5,2B,input,/HeadOV/USED_B,SN74LVC32ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98881,6,2Y,output,/HeadOV/PRE_ORDER_B,SN74LVC32ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98881,7,GND,passive,/HEAD_RET_SHARED,SN74LVC32ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98881,8,3Y,output,/HeadOV/MAIN_ORDER_B,SN74LVC32ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98881,9,3A,input,/HeadOV/MAIN_OPEN_B,SN74LVC32ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98883,1,1A,input,/HeadOV/INV_PRE,SN74LVC32ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98883,10,3B,input,/HeadOV/PULLED_B,SN74LVC32ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98883,11,4Y,output,/HeadOV/BUSY0_B,SN74LVC32ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98883,12,4A,input,/HeadOV/PENDING_B,SN74LVC32ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98883,13,4B,input,/ARM_B,SN74LVC32ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98883,14,VCC,passive,/CTRL_3V3,SN74LVC32ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98883,15,EP,passive+no_connect,unconnected-(U98883-EP-Pad15),SN74LVC32ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98883,2,1B,input,/HeadOV/INV_MAIN,SN74LVC32ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98883,3,1Y,output,/HeadOV/ACTIVE_B,SN74LVC32ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98883,4,2A,input,/HeadOV/INV_PRE_FB,SN74LVC32ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98883,5,2B,input,/HeadOV/INV_MAIN_FB,SN74LVC32ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98883,6,2Y,output,/HeadOV/PULLED_B,SN74LVC32ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98883,7,GND,passive,/HEAD_RET_SHARED,SN74LVC32ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98883,8,3Y,output,/HeadOV/PENDING_B,SN74LVC32ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98883,9,3A,input,/HeadOV/ACTIVE_B,SN74LVC32ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98887,1,A,input,/HeadOV/MAIN_A,SN74LVC1G11DCKR,0
+SharedHead,HeadOV.kicad_sch,U98887,2,GND,passive,/HEAD_RET_SHARED,SN74LVC1G11DCKR,0
+SharedHead,HeadOV.kicad_sch,U98887,3,B,input,/HeadOV/MAIN_B,SN74LVC1G11DCKR,0
+SharedHead,HeadOV.kicad_sch,U98887,4,Y,output,/HeadOV/MAIN_TO_H,SN74LVC1G11DCKR,0
+SharedHead,HeadOV.kicad_sch,U98887,5,VCC,passive,/CTRL_3V3,SN74LVC1G11DCKR,0
+SharedHead,HeadOV.kicad_sch,U98887,6,C,input,/CTRL_3V3,SN74LVC1G11DCKR,0
+SharedHead,HeadOV.kicad_sch,U98888,1,A,passive,/HeadOV/SH_B,LTV-817S,0
+SharedHead,HeadOV.kicad_sch,U98888,2,K,passive,LOAD_KN,LTV-817S,0
+SharedHead,HeadOV.kicad_sch,U98888,3,E,passive,/HEAD_RET_SHARED,LTV-817S,0
+SharedHead,HeadOV.kicad_sch,U98888,4,C,passive,/HeadOV/PG_B,LTV-817S,0
+SharedHead,HeadOV.kicad_sch,U98889,1,A,passive,LOAD_KN,LTV-817S,0
+SharedHead,HeadOV.kicad_sch,U98889,2,K,passive,/HeadOV/SH_B,LTV-817S,0
+SharedHead,HeadOV.kicad_sch,U98889,3,E,passive,/HEAD_RET_SHARED,LTV-817S,0
+SharedHead,HeadOV.kicad_sch,U98889,4,C,passive,/HeadOV/PG_B,LTV-817S,0
+SharedHead,HeadOV.kicad_sch,U98892,1,RESET_N,passive,/HeadOV/PG_B,TPS3808G33DBVR,0
+SharedHead,HeadOV.kicad_sch,U98892,2,GND,passive,/HEAD_RET_SHARED,TPS3808G33DBVR,0
+SharedHead,HeadOV.kicad_sch,U98892,3,MR_N,input,/CTRL_3V3,TPS3808G33DBVR,0
+SharedHead,HeadOV.kicad_sch,U98892,4,CT,passive+no_connect,unconnected-(U98892-CT-Pad4),TPS3808G33DBVR,0
+SharedHead,HeadOV.kicad_sch,U98892,5,SENSE,input,/CTRL_3V3,TPS3808G33DBVR,0
+SharedHead,HeadOV.kicad_sch,U98892,6,VDD,passive,/CTRL_3V3,TPS3808G33DBVR,0
+SharedHead,HeadOV.kicad_sch,U98893,1,1A,input,/HeadOV/USE_CLK_RC_B,SN74LVC2G17DCKR,0
+SharedHead,HeadOV.kicad_sch,U98893,2,GND,passive,/HEAD_RET_SHARED,SN74LVC2G17DCKR,0
+SharedHead,HeadOV.kicad_sch,U98893,3,2A,input,/HeadOV/ASK_CLK_RC_B,SN74LVC2G17DCKR,0
+SharedHead,HeadOV.kicad_sch,U98893,4,2Y,output,/HeadOV/ASK_CLK_B,SN74LVC2G17DCKR,0
+SharedHead,HeadOV.kicad_sch,U98893,5,VCC,passive,/CTRL_3V3,SN74LVC2G17DCKR,0
+SharedHead,HeadOV.kicad_sch,U98893,6,1Y,output,/HeadOV/USE_CLK_B,SN74LVC2G17DCKR,0
+SharedHead,HeadOV.kicad_sch,U98895,1,1A,input,/HeadOV/INV_PRE_FB,SN74LVC2G04DCKR,0
+SharedHead,HeadOV.kicad_sch,U98895,2,GND,passive,/HEAD_RET_SHARED,SN74LVC2G04DCKR,0
+SharedHead,HeadOV.kicad_sch,U98895,3,2A,input,/HeadOV/INV_MAIN_FB,SN74LVC2G04DCKR,0
+SharedHead,HeadOV.kicad_sch,U98895,4,2Y,output,/HeadOV/MAIN_OPEN_B,SN74LVC2G04DCKR,0
+SharedHead,HeadOV.kicad_sch,U98895,5,VCC,passive,/CTRL_3V3,SN74LVC2G04DCKR,0
+SharedHead,HeadOV.kicad_sch,U98895,6,1Y,output,/HeadOV/PRE_OPEN_B,SN74LVC2G04DCKR,0
+SharedHead,HeadOV.kicad_sch,U98896,1,A,input,/ARM_B,SN74LVC1G11DCKR,0
+SharedHead,HeadOV.kicad_sch,U98896,2,GND,passive,/HEAD_RET_SHARED,SN74LVC1G11DCKR,0
+SharedHead,HeadOV.kicad_sch,U98896,3,B,input,/HeadOV/HOST_B,SN74LVC1G11DCKR,0
+SharedHead,HeadOV.kicad_sch,U98896,4,Y,output,/HeadOV/CROSS_B,SN74LVC1G11DCKR,0
+SharedHead,HeadOV.kicad_sch,U98896,5,VCC,passive,/CTRL_3V3,SN74LVC1G11DCKR,0
+SharedHead,HeadOV.kicad_sch,U98896,6,C,input,/HeadOV/GUARDIAN_B,SN74LVC1G11DCKR,0
+SharedHead,HeadOV.kicad_sch,U98897,1,CLK,input,/HeadOV/CROSS_B,SN74LVC1G74DCUR,0
+SharedHead,HeadOV.kicad_sch,U98897,2,D,input,/CTRL_3V3,SN74LVC1G74DCUR,0
+SharedHead,HeadOV.kicad_sch,U98897,3,Q_N,output,/HeadOV/NO_RUN_B,SN74LVC1G74DCUR,0
+SharedHead,HeadOV.kicad_sch,U98897,4,GND,passive,/HEAD_RET_SHARED,SN74LVC1G74DCUR,0
+SharedHead,HeadOV.kicad_sch,U98897,5,Q,output+no_connect,unconnected-(U98897-Q-Pad5),SN74LVC1G74DCUR,0
+SharedHead,HeadOV.kicad_sch,U98897,6,CLR_N,input,/HeadOV/OV_FREE_B,SN74LVC1G74DCUR,0
+SharedHead,HeadOV.kicad_sch,U98897,7,PRE_N,input,/CTRL_3V3,SN74LVC1G74DCUR,0
+SharedHead,HeadOV.kicad_sch,U98897,8,VCC,passive,/CTRL_3V3,SN74LVC1G74DCUR,0
+SharedHead,HeadOV.kicad_sch,U98899,1,1A,input,/HeadOV/INV_MAIN,SN74LVC11ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98899,10,3B,input,/HeadOV/USED_B,SN74LVC11ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98899,11,3C,input,/CTRL_3V3,SN74LVC11ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98899,12,1Y,output,/HeadOV/BOTH_B,SN74LVC11ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98899,13,1C,input,/HeadOV/CROSS_B,SN74LVC11ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98899,14,VCC,passive,/CTRL_3V3,SN74LVC11ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98899,15,EP,passive+no_connect,unconnected-(U98899-EP-Pad15),SN74LVC11ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98899,2,1B,input,/HeadOV/INV_MAIN_FB,SN74LVC11ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98899,3,2A,input,/HeadOV/PRE_ORDER_B,SN74LVC11ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98899,4,2B,input,/HeadOV/MAIN_ORDER_B,SN74LVC11ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98899,5,2C,input,/HeadOV/HELD_B,SN74LVC11ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98899,6,2Y,output,/HeadOV/VALID_B,SN74LVC11ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98899,7,GND,passive,/HEAD_RET_SHARED,SN74LVC11ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98899,8,3Y,output,/HeadOV/TURN_ON_B,SN74LVC11ABQAR,0
+SharedHead,HeadOV.kicad_sch,U98899,9,3A,input,/HeadOV/UNSEALED_B,SN74LVC11ABQAR,0
+SharedHead,HeadOV.kicad_sch,X98800,1,BANK,passive,/HeadOV/BANK_A,Collector    /    cold pins,0
+SharedHead,HeadOV.kicad_sch,X98800,2,INV_C,passive,/HeadOV/PRE_H_A,Collector    /    cold pins,0
+SharedHead,HeadOV.kicad_sch,X98800,3,INV48_P,passive,/HeadOV/PRE_L_A,Collector    /    cold pins,0
+SharedHead,HeadOV.kicad_sch,X98800,4,FAST,passive,/HeadOV/FAEN_A,Collector    /    cold pins,0
+SharedHead,HeadOV.kicad_sch,X98801,1,P5,passive,/HeadOV/INV_PRE,Panel    /    J3112,0
+SharedHead,HeadOV.kicad_sch,X98801,2,P6,passive,/HeadOV/INV_MAIN,Panel    /    J3112,0
+SharedHead,HeadOV.kicad_sch,X98802,1,P12,passive,/HeadOV/INV_PRE_FB,Guardian    /    U90065,0
+SharedHead,HeadOV.kicad_sch,X98802,2,P13,passive,/HeadOV/INV_MAIN_FB,Guardian    /    U90065,0
+SharedHead,HeadOV.kicad_sch,X98802,3,P14,passive,/HeadOV/PRE_TO_H,Guardian    /    U90065,0
+SharedHead,HeadOV.kicad_sch,X98802,4,P15,passive,/HeadOV/MAIN_TO_H,Guardian    /    U90065,0
+SharedHead,HeadOV.kicad_sch,X98803,1,HARD,passive,/HeadOV/HOST_A,Existing driver boundaries,0
+SharedHead,HeadOV.kicad_sch,X98803,2,SAFE,passive,/HeadOV/GUARDIAN_A,Existing driver boundaries,0
+SharedHead,HeadOV.kicad_sch,X98803,3,ACT12,passive,/HeadOV/ACT12_A,Existing driver boundaries,0
+SharedHead,HeadOV.kicad_sch,X98850,1,BANK,passive,/HeadOV/BANK_B,Collector    /    cold pins,0
+SharedHead,HeadOV.kicad_sch,X98850,2,INV_C,passive,/HeadOV/PRE_H_B,Collector    /    cold pins,0
+SharedHead,HeadOV.kicad_sch,X98850,3,INV48_P,passive,/HeadOV/PRE_L_B,Collector    /    cold pins,0
+SharedHead,HeadOV.kicad_sch,X98850,4,FAST,passive,/HeadOV/FBEN_B,Collector    /    cold pins,0
+SharedHead,HeadOV.kicad_sch,X98853,1,HARD,passive,/HeadOV/HOST_B,Existing driver boundaries,0
+SharedHead,HeadOV.kicad_sch,X98853,2,SAFE,passive,/HeadOV/GUARDIAN_B,Existing driver boundaries,0
+SharedHead,HeadOV.kicad_sch,X98853,3,ACT12,passive,/HeadOV/ACT12_B,Existing driver boundaries,0
 SharedHead,Rail10V5.kicad_sch,C91701,1,A,passive,/Rail10V5/VCC,10u 10V,0
 SharedHead,Rail10V5.kicad_sch,C91701,2,B,passive,/HEAD_RET_SHARED,10u 10V,0
 SharedHead,Rail10V5.kicad_sch,C91702,1,A,passive,/Rail10V5/ZERO,10n,0
@@ -1927,7 +2909,7 @@ SharedHead,SharedHead.kicad_sch,U92005,6,GOOD,output,/CUT_A_OK,Dual pass switch,
 SharedHead,SharedHead.kicad_sch,U92006,1,12,power_in,/CUT12_A,Fast cut A and zero sense,0
 SharedHead,SharedHead.kicad_sch,U92006,2,5,power_in,/CUT5_A,Fast cut A and zero sense,0
 SharedHead,SharedHead.kicad_sch,U92006,3,RTN,passive,/HEAD_RET_SHARED,Fast cut A and zero sense,0
-SharedHead,SharedHead.kicad_sch,U92006,4,ARM,input,/ARM_A,Fast cut A and zero sense,0
+SharedHead,SharedHead.kicad_sch,U92006,4,ARM,input,/SAFE_ARM_A,Fast cut A and zero sense,0
 SharedHead,SharedHead.kicad_sch,U92006,5,PROOF,output,/EDM_A,Fast cut A and zero sense,0
 SharedHead,SharedHead.kicad_sch,U92007,1,12,power_in,/SYS12,Dual pass switch,0
 SharedHead,SharedHead.kicad_sch,U92007,2,5,power_in,/SYS5,Dual pass switch,0
@@ -1938,7 +2920,7 @@ SharedHead,SharedHead.kicad_sch,U92007,6,GOOD,output,/CUT_B_OK,Dual pass switch,
 SharedHead,SharedHead.kicad_sch,U92008,1,12,power_in,/CUT12_B,Fast cut B and zero sense,0
 SharedHead,SharedHead.kicad_sch,U92008,2,5,power_in,/CUT5_B,Fast cut B and zero sense,0
 SharedHead,SharedHead.kicad_sch,U92008,3,RTN,passive,/HEAD_RET_SHARED,Fast cut B and zero sense,0
-SharedHead,SharedHead.kicad_sch,U92008,4,ARM,input,/ARM_B,Fast cut B and zero sense,0
+SharedHead,SharedHead.kicad_sch,U92008,4,ARM,input,/SAFE_ARM_B,Fast cut B and zero sense,0
 SharedHead,SharedHead.kicad_sch,U92008,5,PROOF,output,/EDM_B,Fast cut B and zero sense,0
 SharedHead,SharedHead.kicad_sch,U92009,1,3V3,power_in,/SYS3V3,Pass switch,0
 SharedHead,SharedHead.kicad_sch,U92009,2,RTN,passive,/HEAD_RET_SHARED,Pass switch,0
@@ -1992,7 +2974,7 @@ SharedHead,SharedHead.kicad_sch,U93005,3,OUT1,power_out,/RUN5_A,Pass switch,0
 SharedHead,SharedHead.kicad_sch,U93005,4,GOOD,output,/RUN_A_OK,Pass switch,0
 SharedHead,SharedHead.kicad_sch,U93006,1,5,power_in,/RUN5_A,RUN A transmitter,0
 SharedHead,SharedHead.kicad_sch,U93006,2,RTN,passive,/HEAD_RET_SHARED,RUN A transmitter,0
-SharedHead,SharedHead.kicad_sch,U93006,3,ARM,input,/ARM_A,RUN A transmitter,0
+SharedHead,SharedHead.kicad_sch,U93006,3,ARM,input,/SAFE_ARM_A,RUN A transmitter,0
 SharedHead,SharedHead.kicad_sch,U93006,4,P,passive,/RUN_A_P,RUN A transmitter,0
 SharedHead,SharedHead.kicad_sch,U93006,5,N,passive,/RUN_A_N,RUN A transmitter,0
 SharedHead,SharedHead.kicad_sch,U93007,1,5,power_in,/SYS5,Pass switch,0
@@ -2001,7 +2983,7 @@ SharedHead,SharedHead.kicad_sch,U93007,3,OUT1,power_out,/RUN5_B,Pass switch,0
 SharedHead,SharedHead.kicad_sch,U93007,4,GOOD,output,/RUN_B_OK,Pass switch,0
 SharedHead,SharedHead.kicad_sch,U93008,1,5,power_in,/RUN5_B,RUN B transmitter,0
 SharedHead,SharedHead.kicad_sch,U93008,2,RTN,passive,/HEAD_RET_SHARED,RUN B transmitter,0
-SharedHead,SharedHead.kicad_sch,U93008,3,ARM,input,/ARM_B,RUN B transmitter,0
+SharedHead,SharedHead.kicad_sch,U93008,3,ARM,input,/SAFE_ARM_B,RUN B transmitter,0
 SharedHead,SharedHead.kicad_sch,U93008,4,P,passive,/RUN_B_P,RUN B transmitter,0
 SharedHead,SharedHead.kicad_sch,U93008,5,N,passive,/RUN_B_N,RUN B transmitter,0
 SharedHead,SharedHead.kicad_sch,U93009,1,5,power_in,/SYS5,Pass switch,0
@@ -2059,8 +3041,8 @@ SharedHead,SharedHead.kicad_sch,U94007,4,OUT1,power_out,/COIL12_SW,Switched 12 V
 SharedHead,SharedHead.kicad_sch,U94007,5,GOOD,output,/COIL_OK,Switched 12 V,0
 SharedHead,SharedHead.kicad_sch,U94008,1,12,power_in,/COIL12_SW,Dual coil cutout,0
 SharedHead,SharedHead.kicad_sch,U94008,2,RTN,passive,/HEAD_RET_SHARED,Dual coil cutout,0
-SharedHead,SharedHead.kicad_sch,U94008,3,A,input,/ARM_A,Dual coil cutout,0
-SharedHead,SharedHead.kicad_sch,U94008,4,B,input,/ARM_B,Dual coil cutout,0
+SharedHead,SharedHead.kicad_sch,U94008,3,A,input,/SAFE_ARM_A,Dual coil cutout,0
+SharedHead,SharedHead.kicad_sch,U94008,4,B,input,/SAFE_ARM_B,Dual coil cutout,0
 SharedHead,SharedHead.kicad_sch,U94008,5,MIRROR,output,/COIL_FB,Dual coil cutout,0
 SharedHead,SharedHead.kicad_sch,U95001,1,IN1,input,/DRV_OK,Branch windows A,0
 SharedHead,SharedHead.kicad_sch,U95001,10,IN10,input,/SYS3V3_OK,Branch windows A,0
@@ -2101,8 +3083,8 @@ SharedHead,SharedHead.kicad_sch,U95003,6,START,input,/START_EDGE,Dual arm and re
 SharedHead,SharedHead.kicad_sch,U95003,7,VCC,power_in,/CTRL_3V3,Dual arm and restart,0
 SharedHead,SharedHead.kicad_sch,U95003,8,RTN,passive,/HEAD_RET_SHARED,Dual arm and restart,0
 SharedHead,SharedHead.kicad_sch,U95003,9,A,output,/ARM_A,Dual arm and restart,0
-SharedHead,SharedHead.kicad_sch,U95004,1,A,input,/ARM_A,AC interlock,0
-SharedHead,SharedHead.kicad_sch,U95004,2,B,input,/ARM_B,AC interlock,0
+SharedHead,SharedHead.kicad_sch,U95004,1,A,input,/SAFE_ARM_A,AC interlock,0
+SharedHead,SharedHead.kicad_sch,U95004,2,B,input,/SAFE_ARM_B,AC interlock,0
 SharedHead,SharedHead.kicad_sch,U95004,3,STAGE,input,/STAGE_SAFE,AC interlock,0
 SharedHead,SharedHead.kicad_sch,U95004,4,SUPPLY,input,/COIL_OK,AC interlock,0
 SharedHead,SharedHead.kicad_sch,U95004,5,FB,input,/COIL_FB,AC interlock,0

@@ -1,4 +1,4 @@
-"""Small deterministic KiCad 9 writer for two off-board capture sheets.
+"""Small deterministic KiCad 9 writer for off-board capture sheets.
 
 All electrical assignments live in the individual designs. Coordinates here
 are mm. This is deliberately a schematic writer, never a footprint or layout
@@ -110,7 +110,7 @@ class Sheet:
         assert r not in self.items
         self.items[r] = item
         prefix = re.match('[A-Z]+',r)[0]
-        key = 'IO1_'+r
+        key = ('OV1_' if self.name=='HeadOV' else 'IO1_')+r
         simple = item.layout in ('R','C','NO','NC','F','D','JMP')
         length = 3.81
         pins = item.pin
