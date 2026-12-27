@@ -183,6 +183,50 @@ def access(cold, parts):
     return tests
 
 
+def transfer_devices(cold,head):
+    """Check the historical eleven gauges and the live T4 power positions.
+
+    The old Q91109 box is a geometric regression only. Q91209 had no
+    corresponding gauge. Selection owns both real D2PAK reservations.
+    """
+    switching='BSC035N10NS5ATMA1'
+    linear='IPB020N10N5LFATMA1'
+    banks=(('911','ColdSwitch','C','/ColdSwitch/COLD_IN','/ColdSwitch/C_PRE','/START_N'),
+           ('912','CarrierFeed','R','RUN_IN','R_PRE','/HEAD_RET_SHARED'))
+    expected={}
+    for bank,sheet,side,supply,pre,negative in banks:
+        base='Q'+bank+'0'
+        root='/'+sheet+'/'
+        common=root if side=='C' else ''
+        for n,source,gate,drain in (
+            (1,common+side+'PLUS_SS','PG1',supply),
+            (2,common+side+'PLUS_SS','PG2',pre),
+            (3,common+side+'MINUS_SS','NG1',negative),
+            (4,common+side+'MINUS_SS','NG2','/PRI_RET'),
+            (6,'/VIN_PRI','_BYPASS',pre)):
+            pins=' '.join([source]*3+[root+side+gate,drain])
+            expected[base+str(n)]=(sheet,switching,'PG-TDSON-8',pins)
+        gate,drain=('HOT_GATE','HOT_SENSE') if side=='C' else ('R_LIMIT','RUN_DS')
+        expected[base+'9']=(sheet,linear,'D2PAK-3',' '.join([root+gate,root+drain,supply]))
+    historical={k.split('CS_')[1] for k in cold if k.startswith('Head/CS_Q')}
+    assert historical==set(expected)-{'Q91209'}
+    def selected(r):
+        return r.startswith(('Q9110','Q9120'))
+    assert {k for k,v in head.items() if selected(k) or v in (switching,linear)}==set(expected)
+    assert all(head[k]==v[1] for k,v in expected.items())
+    items=[r for r in rows(E/'distribution/SharedHead/Parts.csv') if selected(r['Ref'])]
+    assert len(items)==len(expected)
+    assert all((r['Sheet'],r['Candidate_MPN'],r['Grade_or_task'])==expected[r['Ref']][:3]
+               and r['Units_per_head']=='1' for r in items)
+    current=[r for r in rows(E/'distribution/SharedHead/TransferPins.csv')
+             if selected(r['Ref']) or r['MPN'] in (switching,linear)]
+    assert len(current)==len(expected)
+    assert {r['Ref']:(r['Sheet'],r['MPN'],r['Package'],r['Pin_order'])
+            for r in current}==expected
+    tap={r['Ref']:r for r in rows(E/'distribution/SharedStation/Parts.csv')}
+    assert all(tap[k]['Candidate_MPN']==switching for k in ('Q9671','Q9672'))
+
+
 def registration(cold):
     """Map U2501 pins and B-side tabs to the actual routed Carrier register."""
     pad = rows(E/'Carrier/Pads.csv')
@@ -190,8 +234,7 @@ def registration(cold):
     assert part['MPN']==BRICK
     head = {r['Ref']:r['Candidate_MPN'] for r in rows(E/'distribution/SharedHead/Parts.csv')}
     assert head['U91001']==BRICK and head['C91001']=='EEU-FS1K181' and head['C91003']=='EEU-FS1E122'
-    assert {k for k,v in head.items() if v=='BSC035N10NS5ATMA1'} == {
-        k.split('CS_')[1] for k in cold if k.startswith('Head/CS_Q')}
+    transfer_devices(cold,head)
     for ref,qty in [('C91001',4),('C91003',2)]:
         assert sum(head[ref] in p.title for p in cold.values())==qty
     step = Part.read(str(E/'Carrier/CQB100W8.step'))
