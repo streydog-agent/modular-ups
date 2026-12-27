@@ -1,0 +1,210 @@
+n,case,result,authority,status
+3,missing commission,enrollment,0,HOLD
+3,residual charge,enrollment,0,HOLD
+3,wrong end code,enrollment,0,HOLD
+3,prior session,enrollment,0,HOLD
+3,missing index reply,enrollment,0,HOLD
+3,identity order,enrollment,0,HOLD
+3,physical census shorter,enrollment,0,HOLD
+3,duplicate response,enrollment,0,HOLD
+3,serial,enrollment,0,HOLD
+3,pack,enrollment,0,HOLD
+3,calibration,enrollment,0,HOLD
+3,policy,enrollment,0,HOLD
+3,slot,enrollment,0,HOLD
+3,firmware,enrollment,0,HOLD
+3,profile,enrollment,0,HOLD
+3,changed pack,enrollment,0,HOLD
+3,changed calibration,enrollment,0,HOLD
+3,changed slot,enrollment,0,HOLD
+3,changed firmware,enrollment,0,HOLD
+3,first missing,enrollment,0,HOLD
+3,reordered phase,appointment,0,HOLD
+3,lost leg,appointment,0,HOLD
+3,reset,appointment,0,HOLD
+3,clock loss,appointment,0,HOLD
+3,hardware cut,retained trip,0,HOLD
+3,health loss,appointment,0,HOLD
+3,late packet,appointment,0,HOLD
+3,wrong issue,appointment,0,HOLD
+3,early apply,appointment,0,HOLD
+3,late apply,appointment,0,HOLD
+3,old CH0,appointment,0,HOLD
+3,DMA repeats CH2,appointment,0,HOLD
+3,version or flags,command header,0,HOLD
+3,wrong session,command header,0,HOLD
+3,wrong sequence,command header,0,HOLD
+3,unused field,mask,0,HOLD
+3,frame corruption,command wire,0,HOLD
+3,short frame,command wire,0,HOLD
+3,over pilot,request,0,HOLD
+3,unload conflict,mask,0,HOLD
+3,zero representation,request,0,HOLD
+3,late time evidence,issue witness,0,HOLD
+3,mixed epoch,issue witness,0,HOLD
+3,cold vacancy commanded,request,0,HOLD
+3,reset in transfer,status,0,HOLD
+3,bad status session,session,0,HOLD
+3,hold prior echo,status,0,HOLD
+3,reverse post,status,0,HOLD
+3,reverse branch,status,0,HOLD
+3,stale status sample,timestamp,0,HOLD
+3,bad proof,status,0,HOLD
+3,lost aux,diagnostic,0,HOLD
+3,invalid temperature,diagnostic,0,HOLD
+3,repeat diagnostic,diagnostic,0,HOLD
+3,wrong address,identifier,0,HOLD
+3,stop event,event,0,HOLD
+3,address alias,sender,0,HOLD
+3,duplicate status,status,0,HOLD
+3,replacement after expiry,status timeout,0,HOLD
+3,unconfirmed transfer,ack timeout,0,HOLD
+3,command expiry,command timeout,0,HOLD
+3,status_at expiry,status timeout,0,HOLD
+3,diag_at expiry,diagnostic timeout,0,HOLD
+3,no command by freeze,missed appointment,0,HOLD
+3,unattested diagnostic wrap,diagnostic,0,HOLD
+3,duplicate command,command header,0,HOLD
+3,no independent issue evidence at rollover,wrap not attested,0,HOLD
+3,archived command and witness after wrap,issue witness,0,HOLD
+4,missing commission,enrollment,0,HOLD
+4,residual charge,enrollment,0,HOLD
+4,wrong end code,enrollment,0,HOLD
+4,prior session,enrollment,0,HOLD
+4,missing index reply,enrollment,0,HOLD
+4,identity order,enrollment,0,HOLD
+4,physical census shorter,enrollment,0,HOLD
+4,duplicate response,enrollment,0,HOLD
+4,serial,enrollment,0,HOLD
+4,pack,enrollment,0,HOLD
+4,calibration,enrollment,0,HOLD
+4,policy,enrollment,0,HOLD
+4,slot,enrollment,0,HOLD
+4,firmware,enrollment,0,HOLD
+4,profile,enrollment,0,HOLD
+4,changed pack,enrollment,0,HOLD
+4,changed calibration,enrollment,0,HOLD
+4,changed slot,enrollment,0,HOLD
+4,changed firmware,enrollment,0,HOLD
+4,first missing,enrollment,0,HOLD
+4,reordered phase,appointment,0,HOLD
+4,lost leg,appointment,0,HOLD
+4,reset,appointment,0,HOLD
+4,clock loss,appointment,0,HOLD
+4,hardware cut,retained trip,0,HOLD
+4,health loss,appointment,0,HOLD
+4,late packet,appointment,0,HOLD
+4,wrong issue,appointment,0,HOLD
+4,early apply,appointment,0,HOLD
+4,late apply,appointment,0,HOLD
+4,old CH0,appointment,0,HOLD
+4,DMA repeats CH2,appointment,0,HOLD
+4,version or flags,command header,0,HOLD
+4,wrong session,command header,0,HOLD
+4,wrong sequence,command header,0,HOLD
+4,unused field,mask,0,HOLD
+4,frame corruption,command wire,0,HOLD
+4,short frame,command wire,0,HOLD
+4,over pilot,request,0,HOLD
+4,unload conflict,mask,0,HOLD
+4,zero representation,request,0,HOLD
+4,late time evidence,issue witness,0,HOLD
+4,mixed epoch,issue witness,0,HOLD
+4,cold vacancy commanded,request,0,HOLD
+4,reset in transfer,status,0,HOLD
+4,bad status session,session,0,HOLD
+4,hold prior echo,status,0,HOLD
+4,reverse post,status,0,HOLD
+4,reverse branch,status,0,HOLD
+4,stale status sample,timestamp,0,HOLD
+4,bad proof,status,0,HOLD
+4,lost aux,diagnostic,0,HOLD
+4,invalid temperature,diagnostic,0,HOLD
+4,repeat diagnostic,diagnostic,0,HOLD
+4,wrong address,identifier,0,HOLD
+4,stop event,event,0,HOLD
+4,address alias,sender,0,HOLD
+4,duplicate status,status,0,HOLD
+4,replacement after expiry,status timeout,0,HOLD
+4,unconfirmed transfer,ack timeout,0,HOLD
+4,command expiry,command timeout,0,HOLD
+4,status_at expiry,status timeout,0,HOLD
+4,diag_at expiry,diagnostic timeout,0,HOLD
+4,no command by freeze,missed appointment,0,HOLD
+4,unattested diagnostic wrap,diagnostic,0,HOLD
+4,duplicate command,command header,0,HOLD
+4,no independent issue evidence at rollover,wrap not attested,0,HOLD
+4,archived command and witness after wrap,issue witness,0,HOLD
+6,missing commission,enrollment,0,HOLD
+6,residual charge,enrollment,0,HOLD
+6,wrong end code,enrollment,0,HOLD
+6,prior session,enrollment,0,HOLD
+6,missing index reply,enrollment,0,HOLD
+6,identity order,enrollment,0,HOLD
+6,physical census shorter,enrollment,0,HOLD
+6,duplicate response,enrollment,0,HOLD
+6,serial,enrollment,0,HOLD
+6,pack,enrollment,0,HOLD
+6,calibration,enrollment,0,HOLD
+6,policy,enrollment,0,HOLD
+6,slot,enrollment,0,HOLD
+6,firmware,enrollment,0,HOLD
+6,profile,enrollment,0,HOLD
+6,changed pack,enrollment,0,HOLD
+6,changed calibration,enrollment,0,HOLD
+6,changed slot,enrollment,0,HOLD
+6,changed firmware,enrollment,0,HOLD
+6,first missing,enrollment,0,HOLD
+6,reordered phase,appointment,0,HOLD
+6,lost leg,appointment,0,HOLD
+6,reset,appointment,0,HOLD
+6,clock loss,appointment,0,HOLD
+6,hardware cut,retained trip,0,HOLD
+6,health loss,appointment,0,HOLD
+6,late packet,appointment,0,HOLD
+6,wrong issue,appointment,0,HOLD
+6,early apply,appointment,0,HOLD
+6,late apply,appointment,0,HOLD
+6,old CH0,appointment,0,HOLD
+6,DMA repeats CH2,appointment,0,HOLD
+6,version or flags,command header,0,HOLD
+6,wrong session,command header,0,HOLD
+6,wrong sequence,command header,0,HOLD
+6,unused field,mask,0,HOLD
+6,frame corruption,command wire,0,HOLD
+6,short frame,command wire,0,HOLD
+6,over pilot,request,0,HOLD
+6,unload conflict,mask,0,HOLD
+6,zero representation,request,0,HOLD
+6,late time evidence,issue witness,0,HOLD
+6,mixed epoch,issue witness,0,HOLD
+6,cold vacancy commanded,request,0,HOLD
+6,reset in transfer,status,0,HOLD
+6,bad status session,session,0,HOLD
+6,hold prior echo,status,0,HOLD
+6,reverse post,status,0,HOLD
+6,reverse branch,status,0,HOLD
+6,stale status sample,timestamp,0,HOLD
+6,bad proof,status,0,HOLD
+6,lost aux,diagnostic,0,HOLD
+6,invalid temperature,diagnostic,0,HOLD
+6,repeat diagnostic,diagnostic,0,HOLD
+6,wrong address,identifier,0,HOLD
+6,stop event,event,0,HOLD
+6,address alias,sender,0,HOLD
+6,duplicate status,status,0,HOLD
+6,replacement after expiry,status timeout,0,HOLD
+6,unconfirmed transfer,ack timeout,0,HOLD
+6,command expiry,command timeout,0,HOLD
+6,status_at expiry,status timeout,0,HOLD
+6,diag_at expiry,diagnostic timeout,0,HOLD
+6,no command by freeze,missed appointment,0,HOLD
+6,unattested diagnostic wrap,diagnostic,0,HOLD
+6,duplicate command,command header,0,HOLD
+6,no independent issue evidence at rollover,wrap not attested,0,HOLD
+6,archived command and witness after wrap,issue witness,0,HOLD
+1,out of study,enrollment,0,HOLD
+2,out of study,enrollment,0,HOLD
+5,out of study,enrollment,0,HOLD
+14,out of study,enrollment,0,HOLD
+16,out of study,enrollment,0,HOLD

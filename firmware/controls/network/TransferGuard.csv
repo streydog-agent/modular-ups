@@ -1,0 +1,30 @@
+challenge,samples,reject,status
+break_us 1199,1,appointment,HOLD
+break_us 1501,1,appointment,HOLD
+gap 51,1,appointment,HOLD
+received 501,1,appointment,HOLD
+release 505,1,appointment,HOLD
+release 515,1,appointment,HOLD
+lead 0,1,appointment,HOLD
+hold 4000,1,appointment,HOLD
+error_mV 20.01,1,calibration,HOLD
+residual_mV 40.01,1,calibration,HOLD
+hf_mV 20.01,1,calibration,HOLD
+legs False,1,proof,HOLD
+transfer False,1,proof,HOLD
+rails False,1,proof,HOLD
+dead False,1,proof,HOLD
+start False,1,proof,HOLD
+first_slot False,1,proof,HOLD
+scans False,1,proof,HOLD
+status False,1,proof,HOLD
+ack False,1,proof,HOLD
+missing,1,scan,HOLD
+repeated buffer,1,scan,HOLD
+1 kHz only,1,scan,HOLD
+late,1,scan,HOLD
+one code 0,812,scan,HOLD
+one code 3284,812,scan,HOLD
+one code 3291,812,scan,HOLD
+one code 4095,812,scan,HOLD
+coherent alias,1,scan,HOLD
