@@ -38,8 +38,8 @@ def board_boundary():
         assert int(row['Compact']) == (3 if row['Role'] == 'station' else 1)
         path = E / name / (name + '.kicad_pcb')
         # The cold-start carrier replaces the prior 36–75 V board in place.
-        # All other routed inputs must still match the field-fuse baseline.
-        key = 'SHA256_new_carrier' if name == 'Carrier' else 'SHA256_f4137c8'
+        # P40 changes U3805 second-decade routing. Keep both prior hashes.
+        key = {'Carrier': 'SHA256_new_carrier', 'ClockHead': 'SHA256_P40'}.get(name, 'SHA256_f4137c8')
         assert sha256(path.read_bytes()).hexdigest() == row[key], name
     assert {f.stem for f in E.glob('*/*.kicad_pcb')} == {r['Board'] for r in baseline}
     sup = rows(E / 'Supervisor/Parts.csv')

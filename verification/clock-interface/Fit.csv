@@ -1,0 +1,12 @@
+test,unit,margin,trial_inside,status
+tip on 2.30 pad,mm,0.0321,True,HOLD
+extra .04 error,mm,-0.0079,False,HOLD
+1 mm bead overlap,mm,0.6171,True,HOLD
+"old gap, no squeeze",mm,-0.04,False,HOLD
+worst latch RFQ,N,72.055124,True,HOLD
+metal or flush dielectric at -0.14,mm,0.06,True,HOLD
+metal or flush dielectric at +0.14,mm,0.06,True,HOLD
+recessed dielectric at -0.14,mm,-0.18,False,HOLD
+recessed dielectric at +0.14,mm,-0.46,False,HOLD
+squeeze aged thin,percentage point,0.236287,True,HOLD
+squeeze fresh thick,percentage point,0.469388,True,HOLD

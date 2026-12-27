@@ -1,0 +1,5 @@
+head,AB_swap,first_rise_at,fall_at,next_at,first_RX_rise_ns,high_10ns,accept,status
+prior,0,50,100,150,5000,500,False,HOLD
+prior,1,50,100,150,10000,500,False,HOLD
+P40,0,40,80,140,4000,400,True,HOLD
+P40,1,40,80,140,8000,600,False,HOLD

@@ -17,7 +17,7 @@ Open the project in KiCad 9 with the stock symbol, footprint and 3D libraries. K
 | Each source | [Power](Power/Power.kicad_pro) | 3 | Two-phase converter, current sensing and reservoir |
 | Each source | [Control](Control/Control.kicad_pro) | 3 | Isolation, aggregate current sensing and inhibition |
 | Controller | [Supervisor](Supervisor/Supervisor.kicad_pro) | 1 | Monitoring, metering and independent control interfaces |
-| Controller | [ClockHead](ClockHead/ClockHead.kicad_pro) | 1 | Front-entry isolated clock distributor |
+| Controller | [ClockHead](ClockHead/ClockHead.kicad_pro) | 1 | [P40 distributor](drawings/ClockHead-Schematic.pdf) with isolated station receivers |
 | Controller | [Carrier](Carrier/Carrier.kicad_pro) | 1 | Auxiliary supply with its enable held open |
 | End cap | [Tail](Tail/Tail.kicad_pro) | 1 | Separate CAN and clock terminations and two loop codes |
 
@@ -34,7 +34,7 @@ Open [Disconnect](interfaces/Disconnect/Disconnect.kicad_pro) and select **Fuses
 ### Controller and tail
 
 * Use the [Supervisor pins](Supervisor/Pins.csv), [parts](Supervisor/Parts.csv) and [faults](Supervisor/Faults.csv) to identify its 224 positions. Ten links must stay omitted. The project uses simplified package models.
-* The nine [front lands](ClockHead/FrontPads.csv) leave clearance for [ClockHead leads](ClockHead/Leads.csv). J3804 receives 3.3 V and reset. J3805 takes the separate floating 5 V feed. Keep their return domains isolated.
+* The nine [front lands](ClockHead/FrontPads.csv) leave clearance for [ClockHead leads](ClockHead/Leads.csv). J3804 receives 3.3 V and reset. J3805 takes guarded 5 V with a dedicated return bonded to P2 at the head only per [Handoff](distribution/Assembly/Handoff.csv). Keep station logic off that return. The [P40 wiring](../verification/clock-interface/README.md) requires matching receivers and rejects the old 50% clock.
 * [Carrier pads](Carrier/Pads.csv) and [routes](Carrier/Routes.csv) locate five rear connections. The [updated carrier](drawings/Carrier-Schematic.pdf) uses the 9–75 V Cincon, with guarded negative enable and both force paths widened to 3 mm. Keep R2504 open. Refer to the [new FreeCAD study](../mechanical/Startup.md) for fit. The old Installed.step shows the earlier brick and bridge.
 * [Tail leads](Tail/Leads.csv) and [parts](Tail/parts.csv) cover the passive combined termination board. R1803 and R1301 each terminate one independent bus at 120 Ω. R1302 and R1303 code HEALTH and DOCK at 2.20 kΩ and 3.32 kΩ. Keep the returns separate.
 

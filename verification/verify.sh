@@ -22,8 +22,10 @@ echo 'Replaying superseded auxiliary inputs for comparison:'
 echo 'Checking shared-rail design:'
 "$py" -B shared/check.py --check
 if [ "$mode" = full ]; then
+    "$py" -B clock-interface/check.py --check
     "$py" -B start/check.py --check --rtl
 else
+    "$py" -B clock-interface/check.py --host
     "$py" -B start/check.py --check
 fi
 "$py" -B ../electronics/distribution/SharedHead/windows.py --check
