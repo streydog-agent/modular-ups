@@ -1,0 +1,131 @@
+assembly,reference,export_value,export_pins,authorized_J,status
+Power,U501,LM5170QPHPRQ1,1=/CSA2_PROT 2=/CSB2_PROT 3=unconnected-(U501-NC-Pad3) 4=/VINX 5=unconnected-(U501-NC-Pad5) 6=/HV_LOCAL 7=unconnected-(U501-NC-Pad7) 8=/RAMP2 9=/OVPA 10=/UVLO_D 11=/COMP2 12=/SS_D 13=/SW2 14=/HB2 15=/HO2 16=unconnected-(U501-NC-Pad16) 17=/LO2 18=/PGND 19=/V10_AUX 20=/LO1 21=unconnected-(U501-NC-Pad21) 22=/HO1 23=/HB1 24=/SW1 25=/OVPB 26=/COMP1 27=/NFAULT_D 28=/RAMP1 29=/VCCA_D 30=/IPK 31=/VCCA_D 32=unconnected-(U501-NC-Pad32) 33=/BRKS 34=/BRKG 35=/CSB_PROT 36=/CSA_PROT 37=/IOUT1 38=/IOUT2 39=/EN_PWM 40=/SYNCIN 41=/SYNCOUT 42=/AGND 43=/EN_PWM 44=/AGND 45=/ISETA 46=/AGND 47=/OSC_D 48=/DT_D 49=/PGND,0,HOLD
+Power,R528,61R9 1%,1=/COMP1 2=/COMP_X,0,HOLD
+Power,R628,61R9 1%,1=/COMP2 2=/COMP_X2,0,HOLD
+Power,C516,10u X7R 16V,1=/COMP_X 2=/AGND,0,HOLD
+Power,C616,10u X7R 16V,1=/COMP_X2 2=/AGND,0,HOLD
+Power,C517,22n 5%,1=/COMP1 2=/AGND,0,HOLD
+Power,C520,22n 5%,1=/COMP2 2=/AGND,0,HOLD
+Power,C513,1n C0G,1=/RAMP1 2=/AGND,0,HOLD
+Power,C519,1n C0G,1=/RAMP2 2=/AGND,0,HOLD
+Power,R525,95k3 1%,1=/VINX 2=/RAMP1,0,HOLD
+Power,R570,95k3 1%,1=/VINX 2=/RAMP2,0,HOLD
+Power,R518,76k8 0.1%,1=/IPK 2=/AGND,0,HOLD
+Power,C514,22n X7R,1=/SS_D 2=/AGND,0,HOLD
+Power,R516,40k2 0.1%,1=/OSC_D 2=/AGND,0,HOLD
+Power,R517,39k2 1%,1=/DT_D 2=/AGND,0,HOLD
+Power,R519,68k1 0.1%,1=/OVPA 2=/AGND,0,HOLD
+Power,R520,34k8 0.1%,1=/OVPB 2=/AGND,0,HOLD
+Power,R526,10k,1=/UVLO_D 2=/AGND,0,HOLD
+Power,R521,10k,1=/SYNCOUT 2=/AGND,0,HOLD
+Power,R522,20k,1=/BRKS 2=/AGND,0,HOLD
+Power,R524,20k,1=/BRKG 2=/BRKS,0,HOLD
+Power,R607,10k,1=/EN_PWM 2=/PGND,0,HOLD
+Power,Q570,BSS138W-7-F,1=/TRIP_G 2=/AGND 3=/NFAULT_D,0,HOLD
+Power,R573,100R,1=/FAST_TRIP 2=/TRIP_G,0,HOLD
+Power,R574,47k,1=/TRIP_G 2=/AGND,0,HOLD
+Power,J572,UVLO_D,1=/UVLO_D,0,HOLD
+Power,J573,EN_PWM,1=/EN_PWM,0,HOLD
+Power,J574,NFAULT_D,1=/NFAULT_D,0,HOLD
+Power,J581,SYNCOUT,1=/SYNCOUT,0,HOLD
+Power,R591,CSS4J-4026K-5L00F,1=/L_IN 2=/B1_K 3=/A1_K 4=/L1_IN,0,HOLD
+Power,R592,CSS4J-4026K-5L00F,1=/L_IN 2=/B2_K 3=/A2_K 4=/L2_IN,0,HOLD
+Power,R571,1R 0.1%,1=/A1_K 2=/CSA_PROT,0,HOLD
+Power,R572,1R 0.1%,1=/B1_K 2=/CSB_PROT,0,HOLD
+Power,R671,1R 0.1%,1=/A2_K 2=/CSA2_PROT,0,HOLD
+Power,R672,1R 0.1%,1=/B2_K 2=/CSB2_PROT,0,HOLD
+Power,C521,100n X7R,1=/CSA_PROT 2=/CSB_PROT,0,HOLD
+Power,C621,100n X7R,1=/CSA2_PROT 2=/CSB2_PROT,0,HOLD
+Power,R610,10k 0.1%,1=/ISETA 2=/AGND,0,HOLD
+Power,R611,9k53 0.1%,1=/CMD_A 2=/ISETA,0,HOLD
+Power,C601,220p C0G,1=/ISETA 2=/AGND,0,HOLD
+Power,C502,APL90A821LH080,1=/CAP_P 2=/PGND,0,HOLD
+Power,C504,2u2 100V,1=/HV_LOCAL 2=/PGND,0,HOLD
+Power,C505,2u2 100V,1=/HV_LOCAL 2=/PGND,0,HOLD
+Power,C506,2u2 100V,1=/HV_LOCAL 2=/PGND,0,HOLD
+Power,C507,2u2 100V,1=/HV_LOCAL 2=/PGND,0,HOLD
+Power,C508,2u2 100V,1=/HV_LOCAL 2=/PGND,0,HOLD
+Power,C509,2u2 100V,1=/HV_LOCAL 2=/PGND,0,HOLD
+Power,R580,WSK2512R0100DEA,1=/HV_LOCAL 2=unconnected-(R580-E2-Pad2) 3=unconnected-(R580-E1-Pad3) 4=/CAP_P,0,HOLD
+Power,L501,AGP2923-103KL 10uH,1=/L1_IN 2=/SW1,0,HOLD
+Power,L502,AGP2923-103KL 10uH,1=/L2_IN 2=/SW2,0,HOLD
+Power,D503,STPS30100ST,1=/LEG_H 2=/HV_LOCAL 3=/LEG_H,0,HOLD
+Power,D504,STPS30100ST,1=/HV_LOCAL 2=/OUT_AN 3=/HV_LOCAL,0,HOLD
+Power,Q7801,BSC035N10NS5ATMA1,1=/PGND 2=/PGND 3=/PGND 4=/DUMP_G 5=/DUMP_D,0,HOLD
+Power,U7821,UCC27511ADBVR,1=/RET10 2=/G_H 3=/G_L 4=/PGND 5=/PGND 6=/OVP_B,0,HOLD
+Power,J7823,HV_LOCAL,1=/HV_LOCAL,0,HOLD
+Power,J7824,DUMP_D,1=/DUMP_D,0,HOLD
+Control,U701,STM32G474RET6,1=V3V3 2=MON_FAULT_N 3=MON_PORT_LOCKED 4=MON_SAFE_OFF 5=OSC_IN 6=unconnected-(U701-PF1-Pad6) 7=NRST 8=VPOST_A_IN 9=VRAW_A_IN 10=POST_ADC 11=VPROT_A 12=VLV_A 13=VHV_A 14=VBUS_A 15=PGND 16=V3V3 17=SET_ADC 18=WD_KICK 19=SCLK_P 20=DOUT_P 21=DIN_P 22=BR_ADC 23=T_AMB 24=CS_N_P 25=MON_MAIN_FB 26=MON_PRE_FB 27=PGND 28=VDDA 29=VDDA 30=DIAG_P 31=PGND 32=V3V3 33=DIAG_N 34=CS_N_N 35=SCLK_N 36=DOUT_N 37=DIN_N 38=DRDY_P 39=DRDY_N 40=PULSE_P 41=PULSE_N 42=CMD_PWM 43=PACK_PWM 44=CMD_FRESH 45=FDCAN_RX 46=FDCAN_TX 47=PGND 48=V3V3 49=SWDIO 50=SWCLK 51=MON_K_OUT_FB 52=AUX_ARM 53=RUN_ARM 54=PWM_REQ 55=ENROLLED 56=MON_FRONT_OK 57=MON_PROOF_OK 58=MON_RUN_OK 59=MON_PERMIT 60=MON_HARD_OK 61=BOOT0 62=FRONT_REQ 63=PGND 64=V3V3,0,HOLD
+Control,U8220,REF35250QDBVR,1=AGND 2=AGND 3=V3V3 4=V3V3 5=unconnected-(U8220-NR-Pad5) 6=CMD_REF,0,HOLD
+Control,U8221,SN74LVC1G3157DCKR,1=CMD_REF 2=AGND 3=AGND 4=CMD_CHOP 5=V3V3 6=CMD_PWM,0,HOLD
+Control,C8223,470n 16V X7R,1=CMD_F 2=AGND,0,HOLD
+Control,R8221,3k92 0.1%,1=CMD_CHOP 2=CMD_F,0,HOLD
+Control,R8222,10k0 0.1%,1=CMD_FB 2=AGND,0,HOLD
+Control,R8420,1k80 0.1%,1=CMD_DRV 2=CMD_FB,0,HOLD
+Control,U618,TLV9001IDBVR,1=CMD_DRV 2=AGND 3=CMD_F 4=CMD_FB 5=V3V3,0,HOLD
+Control,U619,SN74LVC1G3157DCKR,1=CMD_DRV 2=AGND 3=AGND 4=CMD_BUF 5=V3V3 6=EN_PWM,0,HOLD
+Control,R609,100R 0.1%,1=CMD_BUF 2=CMD_A,0,HOLD
+Control,R501,CSS4J-4026K-5L00F 4W HOLD,1=LV_FAST 2=CSB1 3=CSA1 4=L_IN,0,HOLD
+Control,U505,INA241A4DDFR,1=BR_IN_N 2=PGND 3=BR_BIAS 4=PGND 5=BR_I 6=V5 7=BR_BIAS 8=BR_IN_P,0,HOLD
+Control,U8210,INA241A2IDDFR,1=TRIP_N 2=PGND 3=PGND 4=PGND 5=TRIP_I 6=V3V3 7=PGND 8=TRIP_P,0,HOLD
+Control,C551,2u2 100V,1=BOOST_IN 2=PGND,0,HOLD
+Control,J560,BOOST_IN,1=BOOST_IN,0,HOLD
+Control,J561,PGND,1=PGND,0,HOLD
+Control,Q561,SQJQ112E,1=ISO_GATE 2=ISO_SRC 3=ISO_SRC 4=ISO_SRC 5=BOOST_IN,0,HOLD
+Control,Q562,SQJQ112E,1=ISO_GATE 2=ISO_SRC 3=ISO_SRC 4=ISO_SRC 5=LV_FAST,0,HOLD
+Control,U612,SN74HCS74PWR,1=PRE_OK 2=V3V3 3=AUX_ARM 4=V3V3 5=UVLO_D 6=unconnected-(U612-1Q_N-Pad6) 7=PGND 8=unconnected-(U612-2Q_N-Pad8) 9=PWM_PERMIT 10=V3V3 11=RUN_ARM 12=V3V3 13=RUN_OK 14=V3V3,0,HOLD
+Control,U617,SN74HCS11PWR,1=CK_PHASE_OK 2=CK_WD_OK 3=UVLO_D 4=CLK_OK 5=DRIVE_OK 6=RUN_OK 7=PGND 8=PWM_DRV 9=PWM_PERMIT 10=CLK_HELD 11=PWM_REQ 12=CLK_OK 13=CLK_RST_N 14=V3V3,0,HOLD
+Control,U1807,SN74LVC2G17DCKR,1=SYNCOUT 2=PGND 3=NFAULT_D 4=DRIVE_OK 5=V3V3 6=CLK_FB,0,HOLD
+Control,JP602,DNP OPEN PWM lock,1=PWM_DRV 2=EN_PWM,0,HOLD
+Control,J672,UVLO_D,1=UVLO_D,0,HOLD
+Control,J673,EN_PWM,1=EN_PWM,0,HOLD
+Control,J674,NFAULT_D,1=NFAULT_D,0,HOLD
+Control,J681,SYNCOUT,1=SYNCOUT,0,HOLD
+Supervisor,U2103,MCP3204-BI/SL MCP3204-BI/SL,1=V_BUS 2=I_SRC 3=I_LOAD 4=I_AUX 5=- 6=- 7=BUS_RET 8=SEL_N 9=DIN 10=DOUT 11=CLK 12=BUS_RET 13=BUS_3V3 14=BUS_3V3,0,HOLD
+Supervisor,U2120,INA241A3DGKR INA241A3DGKR,1=SUM_KN 2=BUS_RET 3=BUS_RET 4=BUS_RET 5=I_SRC 6=BUS_3V3 7=BUS_3V3 8=SUM_KP,0,HOLD
+Supervisor,U2121,INA241A3DGKR INA241A3DGKR,1=LOAD_KN 2=BUS_RET 3=BUS_RET 4=BUS_RET 5=I_LOAD 6=BUS_3V3 7=BUS_3V3 8=LOAD_KP,0,HOLD
+Supervisor,U2122,INA241A3DGKR INA241A3DGKR,1=AUX_KN 2=BUS_RET 3=BUS_RET 4=BUS_RET 5=I_AUX 6=BUS_3V3 7=BUS_3V3 8=AUX_KP,0,HOLD
+Supervisor,R2150,TNPW08059532BEEA 95k3 0.1%,1=BUS_S 2=DIV_0,0,HOLD
+Supervisor,R2151,TNPW08059532BEEA 95k3 0.1%,1=DIV_0 2=V_BUS,0,HOLD
+Supervisor,R2152,TNPW08051002BEEA 10k 0.1%,1=V_BUS 2=BUS_RET,0,HOLD
+Supervisor,C2150,GRM1885C1H102JA01D 1n,1=V_BUS 2=BUS_RET,0,HOLD
+Supervisor,J2104,PCB feature Wire land,1=BUS_S 2=BUS_T,0,HOLD
+Supervisor,J2121,PCB feature Wire land,1=LOAD_KN 2=LOAD_KP,0,HOLD
+Collector,R2102,OPEN 0.2m 4T / Force and element taps distinct. Verify terminal orientation and thermal fit.,1=BUS48 2=LOAD_EP 3=LOAD_BUS 4=LOAD_EN,0,HOLD
+Collector,F90003,"OPEN DC fuse / Kelvin fuse at element. Verify amplifier series error / selectivity, breaking capacity, pulse test and holder unresolved",1=LOAD_EP 2=LOAD_KP,0,HOLD
+Collector,F90004,"OPEN DC fuse / Kelvin fuse at element. Verify amplifier series error / selectivity, breaking capacity, pulse test and holder unresolved",1=LOAD_EN 2=LOAD_KN,0,HOLD
+Collector,J2121,interface Boundary / Supervisor solder lands,1=LOAD_KN 2=LOAD_KP,0,HOLD
+Front,U401,"LM74930QRGERQ1 Breaker / RGE. Verify pad 25 RTN isolation, timer and fault behavior.",1=DG 2=MID 3=- 4=UV 5=OV 6=EN_FRONT 7=EN_FRONT 8=- 9=TMR 10=- 11=ILIM 12=FLT_N 13=PGND 14=HG_DRV 15=MID 16=PGND 17=- 18=SH_C 19=SNS_LO 20=CS_P 21=- 22=VS 23=CAP 24=SH_C 25=-,0,HOLD
+Front,Q401,CSD19536KCS 100V N / TO220 package mapping replaces functional D/S/G,1=HG 2=BAT_RAW 3=MID,0,HOLD
+Front,Q402,CSD19536KCS 100V N / TO220 package mapping replaces functional D/S/G,1=DG 2=SH_C 3=MID,0,HOLD
+Front,U405,RFQ-U405 Kelvin residual /  / Kelvin residual / signed,1=PROT 2=LV_IN 3=RESID_OK 4=LEADS_OK 5=SAFE5 6=PGND,0,HOLD
+Front,U407,RFQ-U407 Slope and tail tim / Slope and tail timer,1=PRE_FB 2=MAIN_FB 3=LEADS_OK 4=RESID_OK 5=PRE_HOT 6=BLEED_VALID 7=VPROT_A 8=VLV_A 9=PRE_OK 10=PRE_FAIL 11=SAFE5 12=PGND,0,HOLD
+Front,K401,RFQ-K401 K_PRE / NO / K_PRE / NO,1=PROT 2=PRE_R 3=PRE_DRIVE 4=PRE_FB,0,HOLD
+Front,K402,RFQ-K402 K_MAIN / NO / K_MAIN / NO,1=PROT 2=LV_IN 3=MAIN_DRIVE 4=MAIN_FB,0,HOLD
+Front,R414,OPEN 22R / pulse hold / 22R / pulse hold / verify rating and drift,1=PRE_R 2=LV_IN,0,HOLD
+Bank,F2111,"OPEN DC fuse / Separate local can. Verify neighboring feed and each fault direction / selectivity, breaking capacity, pulse test and holder unresolved",1=BUS48 2=BANK1,0,HOLD
+Bank,F2112,"OPEN DC fuse / Separate local can. Verify neighboring feed and each fault direction / selectivity, breaking capacity, pulse test and holder unresolved",1=BUS48 2=BANK2,0,HOLD
+Bank,F2113,"OPEN DC fuse / Separate local can. Verify neighboring feed and each fault direction / selectivity, breaking capacity, pulse test and holder unresolved",1=BUS48 2=BANK3,0,HOLD
+Bank,F2114,"OPEN DC fuse / Separate local can. Verify neighboring feed and each fault direction / selectivity, breaking capacity, pulse test and holder unresolved",1=BUS48 2=BANK4,0,HOLD
+Bank,F2115,"OPEN DC fuse / Separate local can. Verify neighboring feed and each fault direction / selectivity, breaking capacity, pulse test and holder unresolved",1=BUS48 2=BANK5,0,HOLD
+Bank,F2116,"OPEN DC fuse / Separate local can. Verify neighboring feed and each fault direction / selectivity, breaking capacity, pulse test and holder unresolved",1=BUS48 2=BANK6,0,HOLD
+Bank,C2101,"LLS1K682MELB 6800u 80V / Positive pin 1. Screen dimensions, drift and ripple.",1=BANK1 2=BUS_RET,0,HOLD
+Bank,C2102,"LLS1K682MELB 6800u 80V / Positive pin 1. Screen dimensions, drift and ripple.",1=BANK2 2=BUS_RET,0,HOLD
+Bank,C2103,"LLS1K682MELB 6800u 80V / Positive pin 1. Screen dimensions, drift and ripple.",1=BANK3 2=BUS_RET,0,HOLD
+Bank,C2104,"LLS1K682MELB 6800u 80V / Positive pin 1. Screen dimensions, drift and ripple.",1=BANK4 2=BUS_RET,0,HOLD
+Bank,C2105,"LLS1K682MELB 6800u 80V / Positive pin 1. Screen dimensions, drift and ripple.",1=BANK5 2=BUS_RET,0,HOLD
+Bank,C2106,"LLS1K682MELB 6800u 80V / Positive pin 1. Screen dimensions, drift and ripple.",1=BANK6 2=BUS_RET,0,HOLD
+Tee,K90007,"RFQ-K CAP_P NC / Independent side of R580, cannot depend on HV_LOCAL",1=CAP_P 2=CAN_BLEED 3=DISCHG_CTRL 4=CAN_BLEED_FB,0,HOLD
+Tee,RD7801,"PWR263S-35-3R00J 3R 35W / Power R1 independent dump pulse. Verify thermal stack, precise suffix and SOA.",1=HV_LOCAL 2=DUMP_D,0,HOLD
+Tee,RD7802,"PWR263S-35-3R00J 3R 35W / Power R1 independent dump pulse. Verify thermal stack, precise suffix and SOA.",1=HV_LOCAL 2=DUMP_D,0,HOLD
+Disconnect,J104,"interface Boundary / Branch terminals, force pair, both ends independently protected",1=BUS_TAP 2=TEE_N,0,HOLD
+Disconnect,K90012,RFQ-K DC local NC / Fail-engaged switched discharge,1=HV_LOCAL 2=LOCAL_BLEED 3=DISCHG_CTRL 4=DISCHG_FB,0,HOLD
+Disconnect,R90203,"OPEN 10k 1W 1% / HV_LOCAL can discharge, qualify continuous and replenished failure",1=LOCAL_BLEED 2=PGND,0,HOLD
+Disconnect,Q90007,"IPP023N10N5 100 V N / Common-source back-to-back. Insulate drain tab. Verify SOA, TVS and static gate load.",1=LOCG 2=OUT_K 3=LOCSS,0,HOLD
+Disconnect,Q90008,"IPP023N10N5 100 V N / Common-source back-to-back. Insulate drain tab. Verify SOA, TVS and static gate load.",1=LOCG 2=LOCAL_SW 3=LOCSS,0,HOLD
+Disconnect,Q90009,"IPP023N10N5 100 V N / Common-source back-to-back. Insulate drain tab. Verify SOA, TVS and static gate load.",1=TAPG 2=TEE_F 3=TAPSS,0,HOLD
+Disconnect,Q90010,"IPP023N10N5 100 V N / Common-source back-to-back. Insulate drain tab. Verify SOA, TVS and static gate load.",1=TAPG 2=TEE_P 3=TAPSS,0,HOLD
+Disconnect,F1101,"0314010.MXP 0314010.MXP   10 A / TEE / 3AB fast ceramic 125 VDC in FH1101. Verify DC fault duty, derating and coordination.",1=BUS_TAP 2=TEE_F,0,HOLD
+SharedHead,U92005,Dual pass switch,1=/SYS12 2=/SYS5 3=/HEAD_RET_SHARED 4=/CUT12_A 5=/CUT5_A 6=/CUT_A_OK,0,HOLD
+SharedHead,U92007,Dual pass switch,1=/SYS12 2=/SYS5 3=/HEAD_RET_SHARED 4=/CUT12_B 5=/CUT5_B 6=/CUT_B_OK,0,HOLD
+SharedStation,J104,Branch joint,1=/BUS_TAP 2=/STN_RET_HIGH_CURRENT,0,HOLD
