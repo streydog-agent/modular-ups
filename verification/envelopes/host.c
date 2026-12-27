@@ -8,6 +8,11 @@ typedef struct {
     Evidence samples[3];
     uint16_t requests[3];
 } Vector;
+typedef struct {
+    Node node;
+    Evidence first, next;
+    unsigned request, age;
+} Cycle;
 #include "vectors.h"
 
 static void put(uint8_t *p, uint32_t x, unsigned n) {
@@ -84,6 +89,17 @@ int main(void) {
                    b.command_ma, b.branch_mean_ma, b.branch_mw,
                    (unsigned)b.isolated, (unsigned)exact, (unsigned)accepts(v, i));
         }
+    }
+    // Reapply the same request at the loaded readback, preserving C history.
+    for (unsigned k = 0; k < sizeof(cycles)/sizeof(cycles[0]); ++k) {
+        const Cycle *c = &cycles[k];
+        Receiver r;
+        assert(cold(&r, &c->node, &c->node, 1, 1, 0, true, true));
+        bool first = step(&r, c->first, c->request, 0, false);
+        bool next = step(&r, c->next, c->request, c->age, false);
+        bool again = step(&r, next ? c->next : c->first, c->request, 0, false);
+        printf("%u,%u,%u,%u\n", (unsigned)first, (unsigned)next,
+               (unsigned)again, (unsigned)r.latched);
     }
     assert(authorized_w() == 0);
 }

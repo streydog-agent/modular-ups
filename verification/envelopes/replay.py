@@ -1,5 +1,4 @@
 """Independent replay of firmware/controls/current.c and receive.c."""
-import math
 import re
 import subprocess
 import tempfile
@@ -23,7 +22,7 @@ def changed(**kwargs):
 def station(mv, recovered=None):
     """Illustrative voltage bins. 18 V and 31.5 V are deliberately generic."""
     high = mv+800 if recovered is None else recovered
-    p = {"post_low_mv": min(mv+765, high), "delivery_mv": mv, "loaded_high_mv": high}
+    p = {"post_low_mv": min(mv+767, high), "delivery_mv": mv, "loaded_high_mv": high}
     if mv == 12000:
         p.update(profile=12001, min_mv=11000, max_mv=14600, bms_ma=15000,
                  floor_mv=11200, margin_mv=300, resistance_mohm_100ms_1s_10s_long=[30, 35, 40, 45])
@@ -40,6 +39,10 @@ def vectors():
         "reference24": trial(),
         "measured_steady": rolling(10300),
         "measured_reserve": rolling(11531),
+        "wide_reserve_high": rolling(11731),
+        "wide_static_centered": rolling(11760),
+        "readback_missing": changed(window=dict(current_span_ma=0)),
+        "readback_wider": changed(pack=dict(current_high_ma=101)),
         "nominal12": station(12000), "nominal18": station(18000),
         "recovery29V2": station(24000, 29200),
         "overvoltage": changed(pack=dict(loaded_high_mv=29201)),
@@ -125,27 +128,107 @@ def compare():
             tests.append(dict(case=name, position=i+1, **r, roster_ok=int(ok),
                               delivery_mV=x["pack"]["delivery_mv"], high_mV=x["pack"]["loaded_high_mv"],
                               authorized_W=0, status="HOLD"))
+    transitions, repeated = zip(*cycles(), strict=True)
     with tempfile.TemporaryDirectory(prefix="ups-envelope-") as work:
         scratch = Path(work)
         (scratch/"vectors.h").write_text("static const Vector vectors[]={\n" + ",\n".join(lines) + "\n};\n")
+        with (scratch/"vectors.h").open("a") as header:
+            header.write("static const Cycle cycles[]={\n" + ",\n".join(repeated) + "\n};\n")
         binary = scratch / "replay"
         subprocess.run(["gcc", "-std=c11", "-O1", "-Wall", "-Wextra", "-Werror",
                         "-fsanitize=undefined", "-fno-sanitize-recover=undefined",
                         "-I", HOST, "-I", scratch, HERE/"host.c", HOST/"current.c",
                         HOST/"receive.c", HOST/"monitor.c", "-o", binary], check=True)
         observed = subprocess.check_output([binary], text=True).splitlines()
-    for row, response in zip(tests, observed, strict=True):
+    for row, response in zip(transitions, observed[len(tests):], strict=True):
+        got = [int(v) for v in response.split(",")]
+        ok = row["expected_accept"]
+        assert got == [1, ok, ok, 1-ok], (row, got)
+        row["C_first"], row["C_second"], row["C_third"], row["C_latched"] = got
+    for row, response in zip(tests, observed[:len(tests)], strict=True):
         got = [int(v) for v in response.split(",")]
         want = [int(row[k]) for k in fields] + [row["roster_ok"], 0]
         assert got == want, (row["case"], row["position"], got, want)
         row["isolated"] = int(row["isolated"])
         row["C_budget_mA"], row["C_accept"], row["C_plus_1mA"] = got[4], got[-2], got[-1]
-    return tests
+    return tests, list(transitions)
 
 
 def rolling(i_ma):
     """Paired observation on a synthetic 50 mΩ Thévenin line at the low bin."""
-    x = trial()
+    # Retain the original paired-centre probe for comparison and regression.
+    x = changed(window=dict(post_span_mv=20, current_span_ma=200))
     x["pack"].update(current_low_ma=max(0, i_ma-100), current_high_ma=i_ma+100,
-                     post_low_mv=24765 - math.ceil(i_ma*.050))
+                     post_low_mv=24765 - (i_ma*50+999)//1000)
     return x
+
+
+def profile(mv=24000, width=800, current_span=100, post_span=8, eta=840):
+    """An illustrative line centred to leave equal guard at both ends."""
+    x = station(mv, mv+width)
+    x["window"].update(current_span_ma=current_span, post_span_mv=post_span)
+    x["path"]["efficiency_low_permille"] = eta
+    p = x["pack"]
+    p.update(current_low_ma=0, current_high_ma=current_span,
+             post_low_mv=mv+(width+750)//2-post_span)
+    return x
+
+
+def observed(base, actual_ma, current_sign, post_sign):
+    """Cover independent measurement errors at both ends of the true interval.
+
+    The voltage follows actual current. It does not follow reported current.
+    At the lower (upper) extreme round the voltage outward down (up).
+    """
+    assert current_sign in (-1, 1) and post_sign in (-1, 1)
+    x = dict(base, pack=base["pack"].copy())
+    p, w = x["pack"], x["window"]
+    width = p["loaded_high_mv"]-p["delivery_mv"]
+    true_uv = (p["delivery_mv"]+(width+750)//2)*1000 - actual_ma*50
+    ilow = max(0, actual_ma - (w["current_span_ma"] if current_sign < 0 else 0))
+    ihigh = actual_ma + (w["current_span_ma"] if current_sign > 0 else 0)
+    vlo = true_uv//1000-w["post_span_mv"] if post_sign < 0 else (true_uv+999)//1000
+    p.update(post_low_mv=vlo, current_low_ma=ilow, current_high_ma=ihigh)
+    return x
+
+
+def cycles():
+    """Start with valid data, apply a second frame, try to repeat after it."""
+    def sequence(name, first, command, sample, command_age=2999):
+        n, before, _ = project(first)
+        n_after, after, _ = project(sample)
+        assert n == n_after
+        b, check = limits(first), limits(sample)
+        assert b["accepted_ma"] >= command
+        assert first["pack"]["loaded_high_mv"] == sample["pack"]["loaded_high_mv"]
+        ok = check["accepted_ma"] >= command and command_age < 3000
+        w, p, h = sample["window"], sample["pack"], sample["path"]
+        actual = command+h["tracking_ma"]+h["auxiliary_high_ma"]
+        assert p["current_low_ma"] <= actual <= p["current_high_ma"]
+        row = dict(case=name, request_mA=command, static_mA=b["accepted_ma"],
+                   sustained_mA=b["sustained_ma"], current_span_mA=w["current_span_ma"],
+                   voltage_span_mV=w["post_span_mv"], post_mean_mA=actual,
+                   post_crest_mA=actual+sample["post"]["above_mean_ma"],
+                   readback_low_mA=p["current_low_ma"], readback_high_mA=p["current_high_ma"],
+                   host_ceiling_mA=min(b["post_ma"], b["nontrip_ma"]),
+                   sample_age_us=after["age_us"], command_age_us=command_age,
+                   budget=check["result"], expected_accept=int(ok))
+        return row, initializer(dict(node=n, first=before, next=after, request=command, age=command_age))
+
+    for name, cmd, centre in (("old_reserve_high", 11456, 11731),
+                              ("old_static_centred", 11585, 11760)):
+        yield sequence(name, rolling(0), cmd, rolling(centre))
+    for option, base, cmd in (("narrow", profile(), 11456),
+                              ("wide87", profile(width=900, current_span=200, post_span=40), 11319),
+                              ("balanced", profile(width=900, current_span=200, post_span=40, eta=850), 11223)):
+        cap = limits(base)["sustained_ma"]
+        for label, request in (("reserve", cmd), ("ceiling", cap), ("over", cap+1)):
+            for a, v in ((1, 1), (1, -1), (-1, 1), (-1, -1)):
+                y = observed(base, request+175, a, v)
+                yield sequence(f"{option}_{label}_I{a}_V{v}", base, request, y)
+        y = observed(base, cap+175, 1, 1)
+        y["environment"] = dict(y["environment"], age_us=2989)
+        yield sequence(option+"_last_sample", base, cap, y)
+        yield sequence(option+"_expired_command", base, cap, y, 3000)
+        y["environment"]["age_us"] = 2990
+        yield sequence(option+"_expired_sample", base, cap, y)

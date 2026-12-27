@@ -82,6 +82,9 @@ def screen(x):
     if not max(p["min_mv"], p["floor_mv"]) + p["margin_mv"] <= p["delivery_mv"] <= p["post_low_mv"]:
         return "delivery_voltage"
     w, d = x["window"], dynamic(x)
+    if (w["current_span_ma"] <= 0 or w["post_span_mv"] <= 0 or
+            p["current_high_ma"]-p["current_low_ma"] > w["current_span_ma"]):
+        return "readback"
     if min(w.values()) < 0 or not w["fast_mohm"] or w["event_upper_ma"] < g["late_ma"]+g["to_arrest_ma"]:
         return "event_bound"
     if d["low_mv"] < p["delivery_mv"] or d["high_mv"] > p["loaded_high_mv"]:
@@ -146,7 +149,8 @@ def limits(x, slot=0):
                   nontrip_ma=e["nontrip_ma"], arrest_ma=e["arrest_ma"],
                   battery_ma=0, system_ma=0, post_ma=0, boost_ma=0, command_ma=0,
                   branch_mean_ma=0, branch_mw=0, isolated=False,
-                  accepted_ma=0, low_mw=0, upper_mw=0, result="reject")
+                  accepted_ma=0, low_mw=0, upper_mw=0, sustained_ma=0,
+                  sustained_mw=0, result="reject")
 
     def reject(reason):
         result["result"] = "reject_" + reason
@@ -194,5 +198,13 @@ def limits(x, slot=0):
         return reject("no_tracking_or_pickup_room")
     low = max(0, cap-err)*p["delivery_mv"]*h["efficiency_low_permille"] // 10**6
     high = ((cap+err)*gain+10**6-1) // 10**6
-    result.update(accepted_ma=cap, low_mw=low, upper_mw=high, result="synthetic_only")
+    # An honestly reported mean interval can extend a full width above truth.
+    # Preserve that room at BOTH C readback boundaries, independently of the
+    # analog crest allowance already embedded in nontrip_ma. The host alone
+    # does not reserve this margin. Reach limits continue to apply to commands.
+    span = x["window"]["current_span_ma"]
+    repeat = max(0, min(cap, min(post, e["nontrip_ma"])-aux-err-span))
+    delivery = max(0, repeat-err)*p["delivery_mv"]*h["efficiency_low_permille"] // 10**6
+    result.update(accepted_ma=cap, low_mw=low, upper_mw=high,
+                  sustained_ma=repeat, sustained_mw=delivery, result="synthetic_only")
     return result

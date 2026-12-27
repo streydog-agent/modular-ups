@@ -5,7 +5,7 @@ import io
 import math
 
 from limits import HERE, ROOT, dynamic, limits, read_csv, trial
-from replay import compare, rolling
+from replay import compare, observed, profile, rolling
 from system import budgets, runtime, voltage_bins
 from startup import startup, transfer
 from dynamics import waveforms, steps, loss, ripple
@@ -35,40 +35,63 @@ def requirements():
     assert trial()["authorized_W"] == 0
     # The guard is a requirement on early pickup AND the latest actual current.
     assert limits(trial())["accepted_ma"] == 11585
+    assert limits(trial())["sustained_ma"] == 11485
+    assert limits(rolling(0))["sustained_ma"] == 11385
+    assert limits(rolling(11456+100+75+100))["result"] == "reject_post"
+    assert limits(rolling(11585+100+75))["result"] == "reject_post"
     assert math.isqrt(500000000//21) == 4879  # 0.5 W in a trial 21 mΩ hot link, mA
 
 
 def tracking():
-    # Exercise all paired synthetic values across a monotonically changing current.
-    # No history or voltage recovery credit outside this explicitly modeled line.
-    minimum = 10**6
-    for current in range(11532):
-        x = rolling(current)
-        d = dynamic(x)
-        minimum = min(minimum, d["low_mv"]-24000, 24800-d["high_mv"])
-        assert 24000 <= d["low_mv"] <= d["high_mv"] <= 24800
-        assert d["horizon_us"] == 3150 and d["drift_mv"] == 8
-        assert limits(x)["accepted_ma"] >= 11456
-    assert minimum == 1
-    for name, parameters in (
-            ("reference", {}), ("high_fast_R", dict(fast_mohm=51)),
-            ("extra_input_error", dict(post_span_mv=25)),
-            ("stale_measurement", dict(sample_skew_us=3250)),
-            ("excess_drift", dict(unmodeled_slew_mv_s=3000))):
-        for sample in (0, 10300, 11531):
-            x = rolling(sample)
-            x["window"].update(parameters)
+    # At every actual post mean test both signs of independent voltage
+    # and current measurement errors. Do not stop at a command or its centre.
+    for option, base, minimum in (
+            ("narrow", profile(), 3),
+            ("wide", profile(width=900, current_span=200, post_span=40), 16)):
+        p, h = base["pack"], base["path"]
+        cap = limits(base)["sustained_ma"]
+        stop = cap+h["tracking_ma"]+h["auxiliary_high_ma"]
+        for a, v in ((-1, -1), (-1, 1), (1, -1), (1, 1)):
+            low, high = 10**6, 10**6
+            for actual in range(stop+1):
+                x = observed(base, actual, a, v)
+                d = dynamic(x)
+                low = min(low, d["low_mv"]-p["delivery_mv"])
+                high = min(high, p["loaded_high_mv"]-d["high_mv"])
+                assert d["horizon_us"] == 3150 and d["drift_mv"] == 8
+                assert limits(x)["sustained_ma"] >= cap
+            assert min(low, high) >= minimum
+            yield dict(case=option, current_sign=a, voltage_sign=v,
+                       post_mean_max_mA=stop, samples=stop+1, **x["window"],
+                       horizon_us=d["horizon_us"], drift_mv=d["drift_mv"],
+                       low_margin_mV=low, high_margin_mV=high, result="synthetic_only")
+    for name, base, changes in (
+            ("old_errors", profile(current_span=200, post_span=20), {}),
+            ("old_voltage", profile(post_span=20), {}),
+            ("high_fast_R", profile(), dict(fast_mohm=51)),
+            ("extra_skew", profile(), dict(sample_skew_us=4250)),
+            ("excess_drift", profile(), dict(unmodeled_slew_mv_s=3000))):
+        base["window"].update(changes)
+        fail = False
+        for a in (-1, 1):
+            x = observed(base, 11631, a, a)
             d = dynamic(x)
-            yield dict(case=name, current_mA=sample, **x["window"], **d,
+            b = limits(x)
+            fail |= b["result"] == "reject_voltage_window"
+            yield dict(case=name, current_sign=a, voltage_sign=a,
+                       post_mean_max_mA=11631, samples=1, **x["window"],
+                       horizon_us=d["horizon_us"], drift_mv=d["drift_mv"],
                        low_margin_mV=d["low_mv"]-24000,
-                       high_margin_mV=24800-d["high_mv"], result=limits(x)["result"])
+                       high_margin_mV=24800-d["high_mv"], result=b["result"])
+        assert fail, name
 
 
 def results():
-    req = compare()
+    req, repeat = compare()
     idx = {r["case"]: r for r in req if r["position"] == 1}
     for case in ("phase2_unknown", "revoked", "expired_sample", "expired_profile",
                  "missing_bms", "missing_profile", "late_cut", "no_readback", "aged",
+                 "wide_reserve_high", "wide_static_centered", "readback_missing", "readback_wider",
                  "too_hot", "overprogram", "zero_live", "reduce7_no_word", "fast_R_drift"):
         assert not idx[case]["accepted_ma"] and not idx[case]["roster_ok"], case
     assert idx["hot_branch"]["accepted_ma"] < idx["reference24"]["accepted_ma"]
@@ -78,14 +101,36 @@ def results():
     assert idx["revoked_middle"]["roster_ok"] == 0
     assert idx["mixed_low"]["roster_ok"] == idx["mixed_high"]["roster_ok"] == 1
     yield "Host", req
+    cyc = {r["case"]: r for r in repeat}
+    assert cyc["old_reserve_high"]["readback_high_mA"] == 11831
+    assert cyc["old_static_centred"]["readback_high_mA"] == 11860
+    for name in ("old_reserve_high", "old_static_centred"):
+        assert cyc[name]["C_latched"]
+    for option in ("narrow", "wide87", "balanced"):
+        for label in ("reserve", "ceiling"):
+            assert all(r["C_third"] for r in repeat if r["case"].startswith(option+"_"+label))
+        assert cyc[option+"_over_I1_V1"]["C_latched"]
+        assert cyc[option+"_last_sample"]["C_third"]
+        assert cyc[option+"_expired_command"]["C_latched"] and cyc[option+"_expired_sample"]["C_latched"]
+    yield "Cycles", repeat
     yield "Recovery", list(tracking())
     bins = list(voltage_bins())
-    assert sum(r["bin_high_mV"]-r["bin_low_mV"]+1 for r in bins) == 4401
+    for name, count, minimum in (("narrow", 4401, 27), ("wide_bias87", 4301, 9),
+                                 ("wide_balanced", 4301, 90)):
+        rows = [r for r in bins if r["option"] == name]
+        assert sum(r["bin_high_mV"]-r["bin_low_mV"]+1 for r in rows) == count
+        assert min(r["spare_mA"] for r in rows) == minimum
+        for r in rows:
+            assert r["max_span_mA"] == r["spare_mA"]+r["span_mA"]
     yield "Bins", bins
     output = list(budgets())
     watts = {r["case"]: r for r in output}
-    assert 7 < watts["24_design"]["spare_W"] < 7.1
-    assert watts["24_eff88"]["spare_W"] < 0 < watts["24_eff89"]["spare_W"]
+    assert 7 < watts["24_static_only"]["spare_W"] < 7.1
+    assert 1.59 < watts["24_design"]["spare_W"] < 1.60
+    assert -3.85 < watts["24_legacy_readback"]["spare_W"] < -3.84
+    assert watts["24_eff88"]["spare_W"] < watts["24_eff89"]["spare_W"] < 0
+    assert watts["26_wide"]["spare_W"] < watts["24_wide"]["spare_W"] < 0
+    assert watts["24_wide_balanced"]["spare_W"] > watts["24_wide_bias87"]["spare_W"] > 1
     for case in ("24_fixed40_incremental", "24_hot_wiring", "24_full_recovery",
                  "24_prior_floor_proxy35", "24_unfiltered_post", "24_hot_fuse_bay",
                  "24_weak_middle", "12_all", "24_18_12"):
@@ -143,5 +188,6 @@ if __name__ == "__main__":
         elif path.read_bytes() != data:
             raise SystemExit(f"Reconcile {path.name} against revised inputs")
     print(f"Checked {len(tables)} envelope tables, {len(tables['Host'])} C budget/receiver rows, "
-          "11,532 paired samples, 4,401 voltage bins and "
+          f"{len(tables['Cycles'])} C sequences, {sum(r['samples'] for r in tables['Recovery'])} "
+          "readback corners, 13,003 voltage bins and "
           f"{sum(w['cases'] for w in tables['Waveforms'])} switching cases. HOLD, 0 W.")
