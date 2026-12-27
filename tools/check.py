@@ -64,6 +64,10 @@ def projects(files):
         required.update([base/f'{name}.kicad_pro', base/'sym-lib-table'])
         required.update(base/f'{sheet}.kicad_sch' for sheet in (name, *children))
     required.add(DISTRIBUTION / "SharedHead/fp-lib-table")
+    required.add(DISTRIBUTION / "SharedStation/fp-lib-table")
+    metrology = DISTRIBUTION / "SharedStation/Metrology.pretty"
+    if {p for p in files if p.parent == metrology} != {metrology / "CSS4J_4026_2m_Head_M1.kicad_mod"}:
+        raise SystemExit("Unexpected or missing M1 metrology land")
     actual = {p for p in files if p.suffix in {'.kicad_pcb', '.kicad_pro', '.kicad_sch'}
               or p.name in {'sym-lib-table', 'fp-lib-table'}}
     if actual != required:
