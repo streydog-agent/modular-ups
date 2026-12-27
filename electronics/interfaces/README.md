@@ -21,7 +21,7 @@ See the [four native child sheets, review plots and electrical handoff](Auxiliar
 
 ## Station fuses
 
-Open [Disconnect](Disconnect/Disconnect.kicad_pro) in KiCad 9 and enter [Fuses](Disconnect/Fuses.kicad_sch), sheet 2. The [A4 plot](../drawings/Fuse-Schematic.pdf) follows one station from K501.2 through J104.1 to Q90009.2. Each dashed outline is a panel holder. Its contacts share the numbered ends of the removable link. Only the link conducts between them. FC501 and FC1101 are separate mechanical BOM symbols with no extra pins.
+Open [Disconnect](Disconnect/Disconnect.kicad_pro) in KiCad 9 and enter [Fuses](Disconnect/Fuses.kicad_sch), sheet 2. The [A4 plot, p. 6](../drawings/StationInterfaces-Schematic.pdf#page=6) follows one station from K501.2 through J104.1 to Q90009.2. Each dashed outline is a panel holder. Its contacts share the numbered ends of the removable link. Only the link conducts between them. FC501 and FC1101 are separate mechanical BOM symbols with no extra pins.
 
 | Front view | Link | Solder holder | Slotted cap | Axis X / Z, mm |
 |---|---|---|---|---|
@@ -63,12 +63,7 @@ After verified isolation, a technician could release the captive screw and the s
 
 ### Replay
 
-The [project checks](../check_projects.py) export a fresh KiCad BOM and XML netlist to a temporary directory. They compare the six items, contact assignments, sense points and harness connections with the interface registers and the [station inventory](../../mechanical/reports/Source.csv). To regenerate just the A4 plot from this directory, run
-
-~~~sh
-kicad-cli sch export pdf --pages 2 --no-background-color --exclude-pdf-property-popups \
-    --exclude-pdf-hierarchical-links -o ../drawings/Fuse-Schematic.pdf Disconnect/Disconnect.kicad_sch
-~~~
+The [project checks](../check_projects.py) export a fresh KiCad BOM and XML netlist to a temporary directory. They compare the six items, contact assignments, sense points and harness connections with the interface registers and the [station inventory](../../mechanical/reports/Source.csv). The fuses are on page 6 of the complete station interface volume. Use the [drawing workflow](../drawings/README.md) to regenerate it.
 
 ## Trace a connection
 

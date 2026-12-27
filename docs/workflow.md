@@ -4,15 +4,21 @@
 
 Read [the orchestration rules](../AGENTS.md) and [current handoff](handoff.md) before assigning work. Use the specified base for this review. See the [architecture decisions](architecture-review.md) and [proposed boundaries](interfaces.csv).
 
-The approved design branches through `design/module-one-start` are included in [the merge into main](https://github.com/streydog-agent/modular-ups/commit/e2383d4dfa187f7885ac43399f96b9e5738dad10). The comparisons below use fixed Git revisions so they still work after a branch moves.
+The approved designs through `archive/module-one-start` are included in [the merge into main](https://github.com/streydog-agent/modular-ups/commit/e2383d4dfa187f7885ac43399f96b9e5738dad10). The comparisons below use fixed Git revisions so they still work after a branch moves.
+
+## Active branches and archived designs
+
+Use `main` for the merged baseline, `design/compact-450` for ongoing design review and `design/value-450` for the separate cost experiment. Open the [drawing index](../electronics/drawings/README.md) on the same branch as the KiCad source. Each branch exports its own hierarchy. Do not copy a PDF across revisions.
+
+Merged experiments are preserved at the tags `archive/dp1`, `archive/dp2`, `archive/field-fuses`, `archive/aux-power`, `archive/shared-rails` and `archive/module-one-start`. Fetch with `git fetch origin --tags --prune`. For an isolated copy use `git worktree add --detach ../ups-history archive/dp1`. For future work, archive a merged branch only after confirming its ancestry, open reviews, and matching remote tag. Retain unique investigations separately.
 
 ## Review the first-module start
 
-`design/module-one-start` builds on `design/shared-rails` at `755f37c`. Inspect [the sequence](startup.md), [the routed carrier](../electronics/Carrier/Carrier.kicad_pro), [the head and station schematic studies](../electronics/distribution/README.md), and [the FreeCAD assembly](../mechanical/Startup.FCStd). Use `git diff --stat 755f37c 1f12386` to review this change alone. Run `make check` for the host checks, including the startup replay, or `make verify` for the CAD and firmware suite.
+`archive/module-one-start` builds on `archive/shared-rails` at `755f37c`. Inspect [the sequence](startup.md), [the routed carrier](../electronics/Carrier/Carrier.kicad_pro), [the head and station schematic studies](../electronics/distribution/README.md), and [the FreeCAD assembly](../mechanical/Startup.FCStd). Use `git diff --stat 755f37c 1f12386` to review this change alone. Run `make check` for the host checks, including the startup replay, or `make verify` for the CAD and firmware suite.
 
 ## Review the shared rails
 
-`design/shared-rails` starts at `b4948e2` on `design/aux-power`. Review its [new projects, terminal map and assembly changes](../electronics/distribution/README.md) first. The original board and interface projects remain inputs to the variant generator. The base mechanical assemblies and firmware cover the earlier geometry and controls. See the [packed envelope study](../mechanical/Shared.md) for the separate FreeCAD replay. An extracted checkout needs no Git history.
+`archive/shared-rails` starts at `b4948e2` on `archive/aux-power`. Review its [new projects, terminal map and assembly changes](../electronics/distribution/README.md) first. The original board and interface projects remain inputs to the variant generator. The base mechanical assemblies and firmware cover the earlier geometry and controls. See the [packed envelope study](../mechanical/Shared.md) for the separate FreeCAD replay. An extracted checkout needs no Git history.
 
 ~~~sh
 git diff --stat b4948e2 755f37c
@@ -27,7 +33,7 @@ The [shared-rail checks](../electronics/distribution/check.py) compare registere
 
 This earlier study is retained for comparison. The shared-rail design supersedes its diagram and supply population.
 
-`design/aux-power` starts at `f4137c8` on `design/field-fuses`. Use the earlier commit to review the intermediate design in isolation.
+`archive/aux-power` starts at `f4137c8` on `archive/field-fuses`. Use the earlier commit to review the intermediate design in isolation.
 
 ~~~sh
 git worktree add --detach ../ups-aux b4948e2
@@ -43,7 +49,7 @@ python3 -B verification/domains/challenges.py
 
 ## Review the field-fuse branch
 
-`design/field-fuses` starts at `8a58681`, the DP2 merge on `main`. To inspect that change alone, use a separate worktree. An extracted archive already contains the project files and needs no Git commands.
+`archive/field-fuses` starts at `8a58681`, the DP2 merge on `main`. To inspect that change alone, use a separate worktree. An extracted archive already contains the project files and needs no Git commands.
 
 ~~~sh
 git worktree add --detach ../ups-fuses f4137c8
@@ -52,23 +58,23 @@ git diff --stat 8a58681 HEAD
 ~~~
 
 1. In FreeCAD 1.0 compare [Source](../mechanical/Source.FCStd) with [Service](../mechanical/Service.FCStd). Review the [access trials](../mechanical/reports/FuseAccess.csv) for both cartridges and the [fit margins](../mechanical/reports/FuseFit.csv).
-2. In KiCad 9 open [Disconnect](../electronics/interfaces/Disconnect/Disconnect.kicad_pro) and choose **Fuses** in the schematic hierarchy. Match the [sheet](../electronics/drawings/Fuse-Schematic.pdf) to [T14 through T17](../mechanical/reports/FuseRuns.csv) and the [interface parts](../electronics/interfaces/Parts.csv).
+2. In KiCad 9 open [Disconnect](../electronics/interfaces/Disconnect/Disconnect.kicad_pro) and choose **Fuses** in the schematic hierarchy. Match the [sheet, p. 6](../electronics/drawings/StationInterfaces-Schematic.pdf#page=6) to [T14 through T17](../mechanical/reports/FuseRuns.csv) and the [interface parts](../electronics/interfaces/Parts.csv).
 3. Run `python3 -B verification/fuses/check.py --check` from the repository root for the [cost, heat and energy checks](../verification/fuses/README.md). Review the [service hold](requirements.md#fuse-service) alongside the results.
 
 ## One checkout, one design
 
-`main` follows the accepted design. Use `design/dp1` for the baseline with formed copper links and `design/dp2` for the direct-mount change merged into `main`. Both use the same paths. Close the editors and commit local work before switching. To open the baseline and then return to `main`, run the following from a clone.
+`main` follows the accepted design. Use `archive/dp1` for the baseline with formed copper links and `archive/dp2` for the direct-mount change merged into `main`. Both use the same paths. Close the editors and commit local work before switching. To open the baseline and then return to `main`, run the following from a clone.
 
 ~~~sh
-git fetch origin
-git switch design/dp1
+git fetch origin --tags
+git switch --detach archive/dp1
 git switch main
 ~~~
 
-Compare the designs without changing your working tree. To inspect both at once, add a separate worktree outside this repository with `git worktree add --detach ../ups-baseline origin/design/dp1`.
+Compare the designs without changing your working tree. To inspect both at once, add a separate worktree outside this repository with `git worktree add --detach ../ups-baseline archive/dp1`.
 
 ~~~sh
-git diff --stat origin/design/dp1 origin/design/dp2 -- electronics/Power mechanical
+git diff --stat archive/dp1 archive/dp2 -- electronics/Power mechanical
 git log --oneline --follow -- electronics/Power/Power.kicad_pcb
 ~~~
 

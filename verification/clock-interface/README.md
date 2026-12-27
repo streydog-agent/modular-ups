@@ -1,6 +1,6 @@
 # P40 · clock from head to tail
 
-**HOLD · design study only · 0 W and 0 J authorized.** S18/P40 changes the [native head](../../electronics/ClockHead/ClockHead.kicad_pro) and [drawing](../../electronics/drawings/ClockHead-Schematic.pdf). The new stamp paths, relocated Control tap, sealed inserts, power and timing limits are proposals. Older S18 wiring, old 50% receiver logic, an unknown head or mixed revisions must inhibit every station. Keep hardware inhibit links open. The matched station study is [#16](../../firmware/sync/README.md).
+**HOLD · design study only · 0 W and 0 J authorized.** S18/P40 changes the [native head](../../electronics/ClockHead/ClockHead.kicad_pro) and [drawing, p. 5](../../electronics/drawings/Boards-Schematic.pdf#page=5). The new stamp paths, relocated Control tap, sealed inserts, power and timing limits are proposals. Older S18 wiring, old 50% receiver logic, an unknown head or mixed revisions must inhibit every station. Keep hardware inhibit links open. The matched station study is [#16](../../firmware/sync/README.md).
 
 ## Hand-off to #10 and #63
 
@@ -61,7 +61,7 @@ Retain 60 ns receiver, 20 capture, 10 rounding, 2 oscillators, 10 I/O, 20 signal
 2. Measure installed line impulse and TDR on each length and vacancy. Record probe capacitance and simultaneous differential and common-mode waveforms at TX and **every** tee and end on both edges. Correlate the 15 ns budget including uncertainty, actual receiver thresholds, level margin, ripple, crossing multiplicity and startup. Include short, open, duplicate tail, swaps, loss of any rail or return, noisy hot and cold corners, reset at all phases and stuck/extra clocks.
 3. Use independent isolated common timestamps, ≤5 ns per channel including deskew, and unwrapped head counts. Verify boot with zero energy, no stale state, full receiver acquisition, propagation and both legs at the devices, every timing corner and loss phase. Require latched withdrawal on uncertainty even with MCU and communications absent. Repeat latch, service, containment, voltage, thermal, EMC and phase/ripple reviews on the final hardware.
 
-From the repository root run `python3 -B verification/clock-interface/check.py --host` with Python 3.11+ and GCC, or `python3 -B verification/clock-interface/check.py --check` to compare fresh KiCad 9 XML, pcbnew pads and tracks too. `--write` regenerates the CSV evidence. [Native head](../../electronics/ClockHead/) drawing command is `kicad-cli sch export pdf -o electronics/drawings/ClockHead-Schematic.pdf electronics/ClockHead/ClockHead.kicad_sch`. Also run `make electronics` for ERC, DRC, schematic and board consistency. No hardware access.
+From the repository root run `python3 -B verification/clock-interface/check.py --host` with Python 3.11+ and GCC, or `python3 -B verification/clock-interface/check.py --check` to compare fresh KiCad 9 XML, pcbnew pads and tracks too. `--write` regenerates the CSV evidence. [Native head](../../electronics/ClockHead/) appears in the board volume. Regenerate with `python3 -B tools/schematics.py --write`. Also run `make electronics` for ERC, DRC, schematic and board consistency. No hardware access.
 
 | Source and use | Reviewed PDF SHA-256 |
 |---|---|

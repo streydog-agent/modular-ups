@@ -2,7 +2,7 @@
 
 **#13 / #17 / #19 / #50 / #51 / #59 · HOLD · 0 units · 0 J.** No power-up, reset, load, field service, purchase or release is authorized. The only installed dispatch value is **zero**. AC1 examines a change to §§26, 27 and 42. The present specification still requires monitored series AC isolation, downstream dead proof, independent limiting, isolated pairs, verified telemetry and a deliberate AC close. The factory receptacle fails those requirements. There is no waiver.
 
-[Inverter sheet](../drawings/Inverter-Schematic.pdf) · [Collector](../drawings/Collector-Schematic.pdf) · [Guardian](../drawings/Guardian-Schematic.pdf) · [Head](../drawings/SharedHead-Schematic.pdf) · [Parts by location](Hardware.csv) · [Sources](Sources.csv)
+[Inverter sheet, p. 10](../drawings/HeadInterfaces-Schematic.pdf#page=10) · [Collector, p. 2](../drawings/HeadInterfaces-Schematic.pdf#page=2) · [Guardian, p. 9](../drawings/HeadInterfaces-Schematic.pdf#page=9) · [Head](../drawings/SharedHead-Schematic.pdf) · [Parts by location](Hardware.csv) · [Sources](Sources.csv)
 
 ## Power at the user's plug
 

@@ -1,4 +1,4 @@
-"""R1-style vector KiCad plots, front projection. No production fabrication layers."""
+"""Copper only. See tools/schematics.py for schematics. Vector KiCad plots, front projection. No production fabrication layers."""
 from pathlib import Path
 import fitz,tempfile,subprocess,shutil,os
 ROOT=Path(__file__).resolve().parent
@@ -10,7 +10,6 @@ for name,x,y,w,h in [('Power',45,40,68,85),('Control',100,50,70,106)]:
     with tempfile.TemporaryDirectory() as tmp:
         dest=Path(tmp)/name;shutil.copytree(ROOT/name,dest)
         env=dict(os.environ,HOME=tmp)
-        subprocess.run(['kicad-cli','sch','export','pdf','-o',OUT/(name+'-Schematic.pdf'),dest/(name+'.kicad_sch')],env=env,check=True)
         rev='DP2' if name=='Power' else 'DP1'
         if name=='Power':
             # KiCad's PDF page begins at (0,0). Translate just the plotting copy

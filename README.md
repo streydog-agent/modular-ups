@@ -1,5 +1,7 @@
 # Modular UPS · Compact three-module system
 
+**Compact design review** · [Schematic index and board map](electronics/drawings/README.md) · [Battery station](electronics/drawings/SharedStation-Schematic.pdf) · [Controller](electronics/drawings/SharedHead-Schematic.pdf) · [Six PCB designs](electronics/drawings/Boards-Schematic.pdf)
+
 **Compact design review** · [Findings and recommendations](docs/architecture-review.md) · [Interface register](docs/interfaces.csv) · [Orchestration rules](AGENTS.md) · [Resume here](docs/handoff.md)
 
 [Roadmap to the prototype](docs/roadmap.md) · [Ready for offline work](https://github.com/streydog-agent/modular-ups/issues?q=is%3Aissue+is%3Aopen+label%3Aagent-ready) · [Current release decisions](docs/Signoff.csv)
@@ -12,7 +14,7 @@ The head has **one converter each for 12 V, 5 V, 3.3 V and 10.5 V** for the enti
 
 The first battery powers the controller through the head-only keyed contact. The supervisor establishes the 100 kHz clock and selects a qualified boost stage. The same [Cincon 9–75 V converter](electronics/Carrier/Carrier.kicad_pro) then transfers to the regulated 48 V bus. A second pack can supply the first boost while the first pack remains the sole startup source.
 
-[Sequence and limits](docs/startup.md) · [Handoff plot](verification/start/Transfer.svg) · [Source and fault checks](verification/start/README.md) · [Routed carrier schematic](electronics/drawings/Carrier-Schematic.pdf) · [FreeCAD dock](mechanical/Startup.FCStd) · [STEP](mechanical/Startup.step)
+[Sequence and limits](docs/startup.md) · [Handoff plot](verification/start/Transfer.svg) · [Source and fault checks](verification/start/README.md) · [Routed carrier schematic, p. 6](electronics/drawings/Boards-Schematic.pdf#page=6) · [FreeCAD dock](mechanical/Startup.FCStd) · [STEP](mechanical/Startup.step)
 
 [![Controller, carrier and repeatable battery contact](mechanical/views/Startup.png)](mechanical/Startup.md)
 
@@ -38,7 +40,7 @@ Each DP2 station has two front-panel fuseholders under a hinged cover. **F501** 
 | --- | --- |
 | ![Front of the station with the captive cover below J101](mechanical/views/Front.png) | ![Open cover, left carrier and ceramic cartridge withdrawn, right carrier seated](mechanical/views/Service.png) |
 
-Open [Disconnect.kicad_pro](electronics/interfaces/Disconnect/Disconnect.kicad_pro) in KiCad 9 and select **Fuses** in the sheet tree. The [schematic PDF](electronics/drawings/Fuse-Schematic.pdf) follows the same left-to-right path through J104.1. See the [terminal map](electronics/interfaces/README.md#station-fuses), [access checks](mechanical/reports/FuseAccess.csv) and [selection, cost and fault study](verification/fuses/README.md).
+Open [Disconnect.kicad_pro](electronics/interfaces/Disconnect/Disconnect.kicad_pro) in KiCad 9 and select **Fuses** in the sheet tree. The [schematic PDF, p. 6](electronics/drawings/StationInterfaces-Schematic.pdf#page=6) follows the same left-to-right path through J104.1. See the [terminal map](electronics/interfaces/README.md#station-fuses), [access checks](mechanical/reports/FuseAccess.csv) and [selection, cost and fault study](verification/fuses/README.md).
 
 **Cold service only.** The captive screw holds the cover shut. There is no cover interlock. A stopped station can still receive power from the bus, and ZERO_A and ZERO_B miss both outer fuse nodes. [Independent proof of isolation](docs/requirements.md#fuse-service) remains unresolved. Never remove a live fuse.
 
@@ -48,8 +50,8 @@ Carrier includes the routed wide-input replacement and its separate enable. The 
 
 | Board | Copies | Open in KiCad | Purpose |
 | --- | ---: | --- | --- |
-| Power | 3 | [Power.kicad_pro](electronics/Power/Power.kicad_pro) | [Two-phase boost stage](electronics/drawings/Power-Schematic.pdf) |
-| Control | 3 | [Control.kicad_pro](electronics/Control/Control.kicad_pro) | [Battery sensing and protection](electronics/drawings/Control-Schematic.pdf) |
+| Power | 3 | [Power.kicad_pro](electronics/Power/Power.kicad_pro) | [Two-phase boost stage, p. 2](electronics/drawings/Boards-Schematic.pdf#page=2) |
+| Control | 3 | [Control.kicad_pro](electronics/Control/Control.kicad_pro) | [Battery sensing and protection, p. 3](electronics/drawings/Boards-Schematic.pdf#page=3) |
 | Supervisor | 1 | [Supervisor.kicad_pro](electronics/Supervisor/Supervisor.kicad_pro) | System supervision |
 | ClockHead | 1 | [ClockHead.kicad_pro](electronics/ClockHead/ClockHead.kicad_pro) | Master timing reference |
 | Carrier | 1 | [Carrier.kicad_pro](electronics/Carrier/Carrier.kicad_pro) | Auxiliary supply carrier |

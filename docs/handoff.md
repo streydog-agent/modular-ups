@@ -4,6 +4,8 @@
 
 ## What to recover
 
+- Follow-up scope was repository organization and schematic publication only. [Drawing index](../electronics/drawings/README.md) and [branch tags](workflow.md#active-branches-and-archived-designs) are the entry points. All six merged branch tips were retained. The next #46 review should address the [52.50 V ceiling and shorted dump](architecture-review.md#follow-up-for-46-and-19--challenge-the-5250-v-ceiling) before adding hardware. No change to circuit limits or implementation status.
+
 - Working branch `design/compact-450`. Last reviewed hardware snapshot `7954445482cbd800814aea29120d05c0d4443a6f`. This documentation follows it. Compare the actual HEAD with that snapshot. `main` at review was `d988180`, 42 commits behind the hardware snapshot. No merge was requested. The [value branch](https://github.com/streydog-agent/modular-ups/tree/6f0c2ebd88c6947d0bd6a9d29da71801b4533ffe/verification/cost/value) is an alternative with different parts and costs.
 - No active implementation owners. The prior selector, joint and return workers were interrupted. At review the local untracked directory `verification/shared/return/` contained unfinished #80 work. Preserve and inspect it separately. It is absent from the reviewed commit and from new clones. Never silently stage it or use it to qualify a return path. Check for other dirty work before editing.
 - Prior broad checks at `252fd3a` passed. At `7954445` the scoped layout, K1 including AVR, M1, B1, assembly, storage, overvoltage and network checks completed. A later full rerun on that snapshot was **stopped during make check**. No full-suite pass is claimed for this revision. Historical job IDs and scratch helpers are not restart instructions.
