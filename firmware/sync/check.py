@@ -48,7 +48,7 @@ def run(work, host, write):
 
     report('Comparison.csv', firmware(work, host))
     report('ClockBudget.csv', bridge.timing())
-    report('Bridge.csv', bridge.bindings())
+    report('Bridge.csv', bridge.bindings(None if host else work))
     report('Archived.csv', bridge.archived())
     plant = transfer.model(work)
     report('Adverse.csv', transfer.challenges(plant))
@@ -79,7 +79,7 @@ def run(work, host, write):
             target.write_bytes(file.read_bytes())
         else:
             assert file.read_bytes() == target.read_bytes(), f'{target} differs'
-    print('PASS 136 profiles, 44 witness trials, 71 pulse faults, 48 transfers, all 65536 requests. HOLD.')
+    print('PASS 136 profiles, 44 witness trials, 76 pulse faults, 48 transfers, all 65536 requests. HOLD.')
 
 
 if __name__ == '__main__':

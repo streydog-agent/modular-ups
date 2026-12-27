@@ -1,0 +1,25 @@
+board,revision,ref,pads,trial_A,V14_mV,V23_mV,inputs,amplifier_pickup,disposition
+Power,input,R591,as drawn,-1,-5,-5,R572.1 R571.1,2−3,check installed
+Power,input,R591,as drawn,1,5,5,R572.1 R571.1,2−3,check installed
+Power,input,R591,swap,-1,-5,5,R572.1 R571.1,2−3,reject swap
+Power,input,R591,swap,1,5,-5,R572.1 R571.1,2−3,reject swap
+Power,input,R592,as drawn,-1,-5,-5,R672.1 R671.1,2−3,check installed
+Power,input,R592,as drawn,1,5,5,R672.1 R671.1,2−3,check installed
+Power,input,R592,swap,-1,-5,5,R672.1 R671.1,2−3,reject swap
+Power,input,R592,swap,1,5,-5,R672.1 R671.1,2−3,reject swap
+Power,M1,R591,as drawn,-1,-5,-5,R572.1 R571.1,2−3,check installed
+Power,M1,R591,as drawn,1,5,5,R572.1 R571.1,2−3,check installed
+Power,M1,R591,swap,-1,-5,5,R572.1 R571.1,2−3,reject swap
+Power,M1,R591,swap,1,5,-5,R572.1 R571.1,2−3,reject swap
+Power,M1,R592,as drawn,-1,-5,-5,R672.1 R671.1,2−3,check installed
+Power,M1,R592,as drawn,1,5,5,R672.1 R671.1,2−3,check installed
+Power,M1,R592,swap,-1,-5,5,R672.1 R671.1,2−3,reject swap
+Power,M1,R592,swap,1,5,-5,R672.1 R671.1,2−3,reject swap
+Control,input,R501,as drawn,-1,-5,-5,R8210.1 R8211.1,force 1−4,reject force tap
+Control,input,R501,as drawn,1,5,5,R8210.1 R8211.1,force 1−4,reject force tap
+Control,input,R501,swap,-1,-5,5,R8210.1 R8211.1,force 1−4,reject swap
+Control,input,R501,swap,1,5,-5,R8210.1 R8211.1,force 1−4,reject swap
+Control,M1,R501,as drawn,-1,-5,-5,R8210.1 R8211.1,2−3,check installed
+Control,M1,R501,as drawn,1,5,5,R8210.1 R8211.1,2−3,check installed
+Control,M1,R501,swap,-1,-5,5,R8210.1 R8211.1,2−3,reject swap
+Control,M1,R501,swap,1,5,-5,R8210.1 R8211.1,2−3,reject swap

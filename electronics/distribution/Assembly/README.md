@@ -45,6 +45,10 @@ At the head, use two-pole input selection before the converter. J9002 is floatin
 
 The IO1 and OV1 rows in [Handoff](Handoff.csv) are required cuts and new conductors. The generated baseline Supervisor, Collector, Guardian and Panel files alone do not realize these changes. Maintain the U93002 TX path and IO1 substitutions. Insert OV1 ahead of both DC commands and consume the independent safe arms at each stop destination. Keep every abandoned enable link open. Check unavailable and contradictory mirrors as faults. The product remains unpowered.
 
+## M1 shunt polarity
+
+**Keep Q01 on Power and Control.** The [physical comparison](../../../verification/metrology/Polarity.md) shows why the battery-side CSB input must be positive in boost. Both phase layouts keep their existing sense wiring. The Control variant moves R8210 and R8211 from force copper onto the two R501 Kelvin exits. Use the review copies generated below. Check both polarities on all three paths. The head uses a different 2 mΩ land.
+
 ## Replay
 
 From the repository root use Python 3.11+ with assertions enabled. The second command requires KiCad 9 and an unused destination path.

@@ -1,6 +1,8 @@
 """B1 overlay checks. Compare terminals rather than assuming unchanged net names."""
 import csv
 from pathlib import Path
+import subprocess
+import xml.etree.ElementTree as ET
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
@@ -12,12 +14,22 @@ def read(path):
         return list(csv.DictReader(f))
 
 
-def bindings():
+def bindings(work=None):
     pads = {r['Ref']+'.'+p.split('=')[0]:p.split('=')[1]
             for r in read(CAD/'BridgePins.csv') if r['Sheet']=='BridgeCore'
             for p in r['Pin_order'].split()}
     mpn = {r['Ref']:r['Candidate_MPN'] for r in read(CAD/'BridgeParts.csv')}
     assert mpn['U501']=='LM5170QPHPRQ1' and mpn['C8223']=='C0603C104K5RACTU'
+    if work is not None:
+        out = work/'SharedStation.xml'
+        subprocess.run(['kicad-cli','sch','export','netlist','--format','kicadxml','-o',out,
+                        CAD/'SharedStation.kicad_sch'],check=True)
+        native = {p.get('ref')+'.'+p.get('pin'):net.get('name')
+                  for net in ET.parse(out).findall('./nets/net') for p in net}
+        for key,net in pads.items():
+            if net!='NC':
+                assert native[key]==net,(key,net,native.get(key))
+        assert native['R501.4']==pads['R591.1'] and native['R501.1']=='/LV_FAST'
     def group(terminals):
         nets = {pads[k] for k in terminals.split()}
         assert len(nets)==1 and 'NC' not in nets, (terminals,nets)
@@ -29,6 +41,7 @@ def bindings():
     group('R8221.2 C8223.1 X99203.3')
     group('U501.40 X99201.6')
     group('U501.41 X99201.7')
+    assert group('R591.1 R592.1')=='/L_IN'
     unique = set()
     for j, (lo,ho,sw,a,b) in enumerate(((20,22,24,36,35),(17,15,13,1,2)),1):
         r = 'R'+str(j+4)
@@ -46,9 +59,12 @@ def bindings():
             'low veto':f'{u}.5',
             'HO':f'U501.{ho} {r}13.1',
             'high gate':f'{r}13.2 {q}03.4',
-            'SW':f'U501.{sw} {q}02.5 {q}03.1',
-            'K+':f'{sh}.3 {r}71.1',
-            'K-':f'{sh}.2 {r}72.1',
+            'SW':f'U501.{sw} {q}02.5 {q}03.1 L50{j}.2',
+            'winding':f'{sh}.4 L50{j}.1',
+            # TI SNVSAQ6D Table 6-1. CSA is adjacent to the winding.
+            # Boost uses a positive CSB minus CSA difference.
+            'K+':f'{sh}.2 {r}72.1 X992{j}0.2',
+            'K-':f'{sh}.3 {r}71.1 X992{j}0.1',
             'CSA':f'{r}71.2 {cap}.1 U501.{a}',
             'CSB':f'{r}72.2 {cap}.2 U501.{b}',
         }
@@ -92,7 +108,7 @@ def timing():
 
 
 def archived():
-    """The legacy four-terminal pin ordering can reverse all three signs."""
+    """Check pad adjacency and distinguish clockwise numbering from polarity."""
     from math import dist
     pins = {(r['board'],r['reference'],r['pin']):r for r in read(ROOT/'electronics/Pins.csv')}
     for ref,board in (('R501','Control'),('R591','Power'),('R592','Power')):
@@ -101,6 +117,13 @@ def archived():
         d12,d13 = dist(xy[0],xy[1]),dist(xy[0],xy[2])
         assert d12<d13 and dist(xy[3],xy[2])<dist(xy[3],xy[1])
         assert p[0]['net'].lstrip('/')==('LV_FAST' if ref=='R501' else 'L_IN')
+        downstream = 'L_IN' if ref=='R501' else f'L{ref[-1]}_IN'
+        assert p[3]['net'].lstrip('/')==downstream
+        plus,minus = (r['net'].lstrip('/') for r in p[1:3])
+        assert (plus,minus)==(('CSB1','CSA1') if ref=='R501' else
+                             (f'B{ref[-1]}_K',f'A{ref[-1]}_K'))
         yield dict(archive=board,shunt=ref,pin1_to_2_mm=round(d12,5),pin1_to_3_mm=round(d13,5),
-                   physical_pair='1+2 4+3',required_pair='1+3 4+2',result='reject legacy polarity',
-                   status='HOLD')
+                   physical_pair='1+2 4+3',boost_from=p[0]['net'].lstrip('/'),boost_to=downstream,
+                   positive_difference=f'{plus} - {minus}',witness='V2 - V3',
+                   prior_receiver='force 1 - 4, Kelvin required' if ref=='R501' else 'CSB - CSA',
+                   reject='V3 - V2',status='HOLD')

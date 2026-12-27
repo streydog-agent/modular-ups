@@ -267,6 +267,10 @@ def main():
                 project = native.generate(name, group, path)
                 if args.cad:
                     native.verify(project, group, home)
+                if name in ('Control','Power'):
+                    fp = project/'WireHands.pretty'/native.shunts.LAND
+                    assert fp.read_bytes() == native.shunts.AUTHORITY.read_bytes()
+                    yield fp.relative_to(path), sha256(fp.read_bytes()).hexdigest()
                 for file in sorted(project.glob('*.kicad_*')):
                     if file.suffix in ('.kicad_sch','.kicad_sym','.kicad_pcb'):
                         yield file.relative_to(path), sha256(file.read_bytes()).hexdigest()

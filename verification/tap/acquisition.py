@@ -91,7 +91,7 @@ def reports():
     assert sum(row[1] for row in quiet()) == 1500
     assert max(row[-1] for row in alias() if row[1]==1000 and row[2]==8) > 11.9
     assert any(row[-1]=='reject' and row[5]==50 for row in settling())
-    yield 'Scan','state phase aux_mux span commands ADC_clocks software_clocks_after_tolerance',clocks()
+    yield 'Scan','state phase aux_mux span commands conversion_CPU_clocks software_clocks_after_tolerance',clocks()
     yield 'Acquisition','path R_kohm C_pF sample_us tau_us leakage_nA memory_mV DC_mV screen_mV disposition',settling()
     yield 'Noise','samples correlation rms_mA real_mA DC_bias_mA one_pass all_320_if_independent interpretation',noise()
     yield 'Alias','osc_ratio signal_Hz samples_per_burst nominal_fold_Hz min_burst_gain max_burst_gain residual_for_12mA',alias()

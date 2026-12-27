@@ -59,6 +59,7 @@ class Leg:
     final_A: float
     mean_A: float
     reverse_A: float
+    kelvin_23_mV: float  # signed, compensated V(.2) minus V(.3), period mean
     kelvin: bool = True
     pair_intact: bool = True
     pulses: int = 1
@@ -76,6 +77,7 @@ class Capture:
     legs: tuple
     total_A: float
     post_A: float
+    trunk_23_mV: float  # independent R501 Kelvin pair, same sign convention
     rx_width: int = 4000
     sync_width: int = 250
     fb_width: int = 300
@@ -97,7 +99,7 @@ def leg_record(j, lo, w, initial, final):
     off = lo+on
     end = min(off+30+segment,lo+10000-173)
     return Leg(j,lo,off,lo+30,off+30,lo+80,off+173,end,segment,initial,
-               w.peak,final,w.average,0.)
+               w.peak,final,w.average,0.,5*w.average)
 
 
 def pulse_bank(f, label, steady=False):
@@ -158,6 +160,9 @@ def check_leg(z, channel, L, low, high):
     area = ((z.start_A+z.peak_A)*on+(z.peak_A+z.final_A)*z.duration)/20000
     if abs(area-z.mean_A)>.025:
         return 'average'
+    if (not isfinite(z.kelvin_23_mV) or z.kelvin_23_mV<=0 or
+        abs(z.kelvin_23_mV/5-z.mean_A)>.025):
+        return 'winding Kelvin'
     return ''
 
 
@@ -172,7 +177,7 @@ def record(n, i, label, epoch, pair, skew=0):
     t = sync+110+skew
     legs = (shifted(pair[0],t),shifted(pair[1],t+5000))
     total = sum(z.mean_A for z in legs)
-    return Capture(epoch,i+1,1000*(i//3)+ord(label),head,rx,sync,sync+2500,legs,total,total+.20)
+    return Capture(epoch,i+1,1000*(i//3)+ord(label),head,rx,sync,sync+2500,legs,total,total+.20,5*total)
 
 
 def validate(q, n, i, label, epoch, now):
@@ -202,6 +207,9 @@ def validate(q, n, i, label, epoch, now):
             return reason
     if not isfinite(q.total_A) or abs(a.mean_A+b.mean_A-q.total_A)>.075:
         return 'sum'
+    if (not isfinite(q.trunk_23_mV) or q.trunk_23_mV<=0 or
+        abs(q.trunk_23_mV/5-q.total_A)>.075):
+        return 'common Kelvin'
     if not isfinite(q.post_A) or q.post_A<0 or q.post_A>15 or abs(q.total_A+.2-q.post_A)>.075:
         return 'post'
     if min(a.mean_A,b.mean_A)<=0 or max(a.mean_A,b.mean_A)>.57*q.total_A:
@@ -289,6 +297,7 @@ def challenges(f):
     yield challenge('incomplete',q,'age',b.lo+9999)
     yield challenge('opposed errors at same sum',replace(q,legs=(replace(a,mean_A=a.mean_A+.2),
                     replace(b,mean_A=b.mean_A-.2))),'average')
+    yield challenge('R501 reverse Kelvin',replace(q,trunk_23_mV=-q.trunk_23_mV),'common Kelvin')
     for j,z in enumerate(q.legs):
         def one(y):
             return replace(q,legs=((a,y) if j else (y,b)))
@@ -304,6 +313,9 @@ def challenges(f):
             yield challenge(f'leg {j+1} {k} {v}',one(replace(z,**{k:v})),reason)
         yield challenge(f'leg {j+1} displaced',one(shifted(z,175)),'phase')
         yield challenge(f'leg {j+1} stale',one(shifted(z,-10000)),'phase')
+        yield challenge(f'leg {j+1} reverse Kelvin',
+                        one(replace(z,kelvin_23_mV=-z.kelvin_23_mV)),'winding Kelvin')
+        yield challenge(f'leg {j+1} shorted Kelvin',one(replace(z,kelvin_23_mV=0.)),'winding Kelvin')
     # Same fixed-phase sample repeats every millisecond and can miss a pulse
     # violation in any of the other 99 periods. Test all possible alignments.
     for poll in range(100):

@@ -8,6 +8,8 @@ import subprocess
 import uuid
 import xml.etree.ElementTree as ET
 
+import shunts
+
 BASE = Path(__file__).resolve().parents[2]
 with Path(__file__).with_name('Notes.csv').open() as stream:
     NOTES = [(r['Superseded'],r['Shared']) for r in csv.DictReader(stream)]
@@ -120,6 +122,7 @@ def schematic(source, name, omitted, found):
     source = interface(SYMBOL.sub(change, source), name)
     source = inactive_pins(source, name)
     if name == 'Control':
+        source = shunts.schematic(source)
         def retarget(match):
             return match[0].replace('RET10', PADS[CONTROL_LABELS[match[1]]])
         source, n = re.subn(r'\(global_label "RET10".*?\(at [\d.]+ ([\d.]+) ', retarget, source)
@@ -163,6 +166,9 @@ def layout(source, name, omitted):
         added += [segment(ids['/HEAD_3V3'], 'F', 0.4, '122.8625 73.05', '125.1375 73.05'),
                   segment(ids['/BUS_3V3'], 'F', 0.4, '147.8625 138.05', '150.1375 138.05')]
 
+    if name == "Control":
+        added.extend(shunts.routes(ids,segment))
+
     def feature(match):
         block = match.group()
         if match[1] == 'footprint':
@@ -194,6 +200,8 @@ def layout(source, name, omitted):
             else:
                 return ''
             block = block.replace(f'(net {ids["RET10"]})', f'(net {ids[rail]})')
+        if name == 'Control':
+            return shunts.modify(block,match[1],ids,ref if match[1]=='footprint' else '')
         return block
     source = FEATURE.sub(feature, source)
     source = re.sub(r'\(rev "[^"]*"', '(rev "SHARED / DNP / HOLD"', source, count=1)
@@ -315,11 +323,19 @@ def verify(project, omitted, home):
         for ref, (_, value, mpn) in LIMITS.items():
             assert (bom[ref]['Value'], bom[ref]['MPN']) == (value, mpn)
     expected = {
-        'Power': {'RET10':'J7821.1', 'COMP1':'R528.1 C517.1 U501.26',
+        'Power': {'L_IN':'R591.1 R592.1', 'L1_IN':'R591.4 L501.1', 'L2_IN':'R592.4 L502.1',
+                  'A1_K':'R591.3 R571.1','B1_K':'R591.2 R572.1',
+                  'CSA_PROT':'R571.2 C521.1 U501.36','CSB_PROT':'R572.2 C521.2 U501.35',
+                  'A2_K':'R592.3 R671.1','B2_K':'R592.2 R672.1',
+                  'CSA2_PROT':'R671.2 C621.1 U501.1','CSB2_PROT':'R672.2 C621.2 U501.2',
+                  'RET10':'J7821.1', 'COMP1':'R528.1 C517.1 U501.26',
                   'COMP2':'R628.1 C520.1 U501.11', 'COMP_X':'R528.2 C516.1',
-                  'COMP_X2':'R628.2 C616.1', 'AGND':'C516.2 C616.2 C517.2 C520.2',
+                  'COMP_X2':'R628.2 C616.1', 'AGND':'C516.2 C616.2 C517.2 C520.2 U501.44',
                   'CAP_P':'C502.1 R580.4', 'HV_LOCAL':'R580.1 D503.2 D504.1'},
-        'Control': {'CMD_F':'R8221.2 C8223.1 U618.3', 'AGND':'C8223.2', 'V5':'J7451.1 C740.1 L702.2', 'V3V3':'J7453.1 C750.1 L703.2',
+        'Control': {'LV_FAST':'R501.1 Q562.5','L_IN':'R501.4 J562.1',
+                    'CSA1':'R501.3 J567.1 R8211.1','CSB1':'R501.2 J566.1 R8210.1',
+                    'TRIP_P':'R8210.2 C8211.1 U8210.8','TRIP_N':'R8211.2 C8211.2 U8210.1',
+                    'CMD_F':'R8221.2 C8223.1 U618.3', 'AGND':'C8223.2', 'V5':'J7451.1 C740.1 L702.2', 'V3V3':'J7453.1 C750.1 L703.2',
                     'PARK_5':'U702.2 U702.3', 'PARK_3':'U703.2 U703.3',
                     'V10_AUX':'J670.1 C8201.1 R8203.1', 'ISO_SRC':'J565.1 Q561.2 Q562.2'},
         'Supervisor': {'BUS_3V3':'J2101.1 U2110.5 R2160.1 R2162.1 U2120.7 U2103.13',

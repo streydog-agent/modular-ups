@@ -1,0 +1,64 @@
+(footprint "CSS4J_4026_2m_Head_M1"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(descr "Bourns CSS4J-4026 page 2 solder lands. M1. 2m head R2501 only. 1 with 2 and 3 with 4. HOLD")
+	(tags "resistor shunt CSS4J")
+	(property "Reference" "REF**"
+		(at 0 -4.8 0)
+		(layer "F.SilkS")
+		(uuid "389755bd-62ff-57b7-9f9c-8e79907f01e5")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "CSS4J-4026K-2L00F 6W HOLD"
+		(at 0 4.8 0)
+		(layer "F.Fab")
+		(uuid "93809f30-44bc-53c0-9d37-880f6421fb0a")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "f0edca4a-1239-57b3-aab7-51474758ddad")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "c69dd7f6-d904-57f6-abc5-9bf19e1c3a04")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+(fp_rect (start -5.03 -3.3) (end 5.03 3.3) (stroke (width 0.05) (type solid)) (fill none) (layer "F.Fab") (uuid "66829c81-98c4-5ee6-97f7-f79eafd14522"))
+(fp_rect (start -5.65 -4.0) (end 5.65 4.0) (stroke (width 0.05) (type solid)) (fill none) (layer "F.CrtYd") (uuid "c7160f2e-ec28-5e84-8371-264bb305d90c"))
+(fp_circle (center -5.93 0.85) (end -5.76 0.85) (stroke (width 0.12) (type solid)) (fill yes) (layer "F.SilkS") (uuid "89612641-c363-5491-9d00-6181420d3381"))
+(pad "1" smd rect (at -4.025 0.85 0) (size 2.55 5.6) (layers "F.Cu" "F.Mask" "F.Paste")  (uuid "2385064f-98bd-54d2-ae1a-67b0a773e047"))
+(pad "2" smd rect (at -4.025 -3.2 0) (size 2.55 0.9) (layers "F.Cu" "F.Mask" "F.Paste")  (uuid "4fadc10b-7abf-59aa-8996-ee264af2d07e"))
+(pad "4" smd rect (at 4.025 -3.2 0) (size 2.55 0.9) (layers "F.Cu" "F.Mask" "F.Paste")  (uuid "222b1bfb-6bca-5df9-a721-7fd12d924d38"))
+(pad "3" smd rect (at 4.025 0.85 0) (size 2.55 5.6) (layers "F.Cu" "F.Mask" "F.Paste")  (uuid "fd6761de-6cc7-50c4-8358-410666fe6051"))
+)

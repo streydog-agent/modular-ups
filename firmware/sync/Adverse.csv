@@ -28,6 +28,7 @@ absent converter with coherent return,missing leg,0,HOLD
 delayed,age,0,HOLD
 incomplete,age,0,HOLD
 opposed errors at same sum,average,0,HOLD
+R501 reverse Kelvin,common Kelvin,0,HOLD
 leg 1 channel 2,identity,0,HOLD
 leg 1 pair_intact False,identity,0,HOLD
 leg 1 kelvin False,identity,0,HOLD
@@ -47,6 +48,8 @@ leg 1 duration 0,pulse,0,HOLD
 leg 1 peak_A nan,unknown current,0,HOLD
 leg 1 displaced,phase,0,HOLD
 leg 1 stale,phase,0,HOLD
+leg 1 reverse Kelvin,winding Kelvin,0,HOLD
+leg 1 shorted Kelvin,winding Kelvin,0,HOLD
 leg 2 channel 1,identity,0,HOLD
 leg 2 pair_intact False,identity,0,HOLD
 leg 2 kelvin False,identity,0,HOLD
@@ -66,6 +69,8 @@ leg 2 duration 0,pulse,0,HOLD
 leg 2 peak_A nan,unknown current,0,HOLD
 leg 2 displaced,phase,0,HOLD
 leg 2 stale,phase,0,HOLD
+leg 2 reverse Kelvin,winding Kelvin,0,HOLD
+leg 2 shorted Kelvin,winding Kelvin,0,HOLD
 5 nH transient at 50 ns,volt seconds,0,HOLD
 5 nH transient at 100 ns,volt seconds,0,HOLD
 5 nH transient at 200 ns,volt seconds,0,HOLD
