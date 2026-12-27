@@ -55,10 +55,11 @@ K2403,Collector,RFQ-K2403,"Main NO / Positive open proof, interlock with K2402",
 W2401,Collector,Harness,Paired return / Harness owner counts conductor and two lug ends,0,0,0,0,,,HOLD,BOUNDARY
 J401,Collector,interface,Boundary / Interlocked covered DC pair,0,0,0,0,,,HOLD,PORT
 J2500,HeadBias,interface,Boundary / Carrier separate wire lands J9001..J9004,0,0,0,0,,,HOLD,PORT
-U2501,Carrier,iQE48017A120V-001-R,iQE48017A120V-001-R / Negative logic. No remote sense leads. Both sense pins joined at power terminals.,1,1,0,0,89,https://www.emea.lambda.tdk.com/uk/KB/iqe-datasheet.pdf,HOLD,BUY
+U2501,Carrier,CQB100W8-36S12N,CQB100W8-36S12N / 9-75 V in. 12 V 8.3 A. Floating primary. Negative enable. Local sense.,1,1,0,0,,https://www.cincon.com/productdownload/Datasheet-CQB100W8-series.pdf,HOLD,BUY
 R2504,Carrier,DNP,OPEN / Inhibit at negative logic control. Never bridge.,0,0,0,0,,,HOLD,DNP
 J9001,Carrier,interface,Boundary / S05 carrier wire land,0,0,0,0,,,HOLD,PORT
 J9002,Carrier,interface,Boundary / S05 carrier wire land,0,0,0,0,,,HOLD,PORT
+J9005,Carrier,interface,Boundary / S05 carrier wire land,0,0,0,0,,,HOLD,PORT
 J9003,Carrier,interface,Boundary / S05 carrier wire land,0,0,0,0,,,HOLD,PORT
 J9004,Carrier,interface,Boundary / S05 carrier wire land,0,0,0,0,,,HOLD,PORT
 J2501,HeadBias,interface,"Boundary / Only separately authorized, floating, current-limited service fixture",0,0,0,0,,,HOLD,PORT

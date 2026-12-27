@@ -6,7 +6,7 @@
 
 ## What the comparison tests
 
-Run `python3 -B verification/domains/challenges.py` or `sh verification/verify.sh quick` from the repository root. [Challenges](challenges.py) uses local records with Python assertions enabled. [Board hashes](Boards.csv) are from the native PCB files at f4137c8. A future board revision needs fresh comparison. No checkout history or live sources are required. The script rejects 593 deliberately altered cases, including 411 passive bridge tests.
+Run `python3 -B verification/domains/challenges.py` or `sh verification/verify.sh quick` from the repository root. [Challenges](challenges.py) uses local records with Python assertions enabled. [Board hashes](Boards.csv) retain the native PCB records at f4137c8. The Cincon carrier alone uses a revised fingerprint, with pin and route checks in [the board audit](../../electronics/check_projects.py). No checkout history or live sources are required. The script rejects 593 deliberately altered cases, including 411 passive bridge tests.
 
 | Boundary | Recorded evidence and negative controls |
 |---|---|

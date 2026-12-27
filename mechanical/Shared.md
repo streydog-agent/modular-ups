@@ -1,5 +1,7 @@
 # Shared auxiliary rails · packed geometry
 
+**Current cold start.** See the [module 1 interface and Cincon carrier](Startup.md), [native assembly](Startup.FCStd) and [STEP](Startup.step). The startup model replaces the former carrier, bridge and leads and changes S01, S03 and H03. The geometry below supplies the remaining context and keepouts.
+
 **Engineering HOLD · 0 units · 0 J.** The three new head stages have room for a first package study. The permanent return still lacks a demonstrated route. No procurement, fabrication, modification, assembly, wiring, connection or power. Keep all inhibits open.
 
 ## Inspect the model

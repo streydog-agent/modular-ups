@@ -42,7 +42,7 @@ U90010 powers the direct brake path and U90011.,U92001 and U92003 supply the bra
 HOLD12 remains a shared failure point.,SYS12 remains a shared failure point.
 "The 412R brake load remains. Verify discharge, backfeed and","Remove the old 412R load. Verify discharge, backfeed and"
 both sides of each isolated barrier. No timed release.,all independent proof points. No timed release.
-S05 / isolated normal and protected service feeds,S05 / run and protected service feeds
+S05 / isolated normal and protected service feeds,S05 / legacy feeds DNP. See SharedHead ColdSwitch and CarrierFeed
 M02N / isolated clamp acquisition,M02N / DNP acquisition. See X9621
 M02P / isolated clamp acquisition,M02P / DNP acquisition. See X9621
 H03 / separate floating window channels,H03 / separate window channels

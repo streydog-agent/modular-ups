@@ -1,0 +1,17 @@
+cold_positive,cold_negative,bus_positive,bus_negative,cold_path,bus_path,short_hazard,disposition
+0,0,0,0,open,open,-,break
+0,0,0,1,open,negative only,-,reject
+0,0,1,0,open,positive only,-,reject
+0,0,1,1,open,connected,-,bus
+0,1,0,0,negative only,open,-,reject
+0,1,0,1,negative only,negative only,joined returns,reject
+0,1,1,0,negative only,positive only,-,reject
+0,1,1,1,negative only,connected,joined returns,reject
+1,0,0,0,positive only,open,-,reject
+1,0,0,1,positive only,negative only,-,reject
+1,0,1,0,positive only,positive only,joined positives,reject
+1,0,1,1,positive only,connected,joined positives,reject
+1,1,0,0,connected,open,-,cold
+1,1,0,1,connected,negative only,joined returns,reject
+1,1,1,0,connected,positive only,joined positives,reject
+1,1,1,1,connected,connected,joined positives and joined returns,reject

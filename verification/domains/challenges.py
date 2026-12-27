@@ -37,7 +37,10 @@ def board_boundary():
         name = row['Board']
         assert int(row['Compact']) == (3 if row['Role'] == 'station' else 1)
         path = E / name / (name + '.kicad_pcb')
-        assert sha256(path.read_bytes()).hexdigest() == row['SHA256_f4137c8'], name
+        # The cold-start carrier replaces the prior 36–75 V board in place.
+        # All other routed inputs must still match the field-fuse baseline.
+        key = 'SHA256_new_carrier' if name == 'Carrier' else 'SHA256_f4137c8'
+        assert sha256(path.read_bytes()).hexdigest() == row[key], name
     assert {f.stem for f in E.glob('*/*.kicad_pcb')} == {r['Board'] for r in baseline}
     sup = rows(E / 'Supervisor/Parts.csv')
     for variant in ('Compact', 'Expansion', 'Instrument'):

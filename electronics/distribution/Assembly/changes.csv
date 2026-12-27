@@ -3,6 +3,7 @@ Control,U702 L702 C741 R740 R741,J7451 V5 wired directly
 Control,U703 L703 C751 R742 R743,J7453 V3V3 wired directly
 Control,U8103 L8200 D8200 R8200 R8201 R8202 C8202,J670 protected 10.5 V class tap
 Supervisor,U2110 U2203,Separate direct 3.3 V inputs
+HeadBias,F2503 K2502 D90003 D90004 U2502,Remove old service inlet switching and output OR. Two-pole selection ahead of U91001
 HeadBias,F2502 U90003 R90011-90023 C90007-90014,Retire HOLD12 bank and old converter feed
 HeadBias,U90004-90008 R90024-90029 C90015-90026 L90001,Replace island primaries and preloads
 HeadBias,F3801 D3801 U3802 R90030,Retain sidecar limiter after guarded clock feed

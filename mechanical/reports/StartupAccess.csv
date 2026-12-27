@@ -1,0 +1,16 @@
+check,nominal_gap_mm,intersection_mm3,status
+Source1 mates Contact1,0.0,0.0,HOLD
+Source1 mates Contact2,0.0,0.0,HOLD
+Source1 mates Dog,0.0,0.0,HOLD
+Source2 remains open Contact1,5.109442,0.0,HOLD
+Source2 remains open Contact2,6.254798,0.0,HOLD
+Source2 remains open Dog,5.078041,0.0,HOLD
+Source3 remains open Contact1,5.109442,0.0,HOLD
+Source3 remains open Contact2,6.254798,0.0,HOLD
+Source3 remains open Dog,5.078041,0.0,HOLD
+Shroud 1 side play,0.55,0.0,HOLD
+Shroud 2 side play,0.55,0.0,HOLD
+START 14 mm finger path,0.5,0.0,HOLD
+START finger reaches face,0.0,0.0,HOLD
+START released,0.25,0.0,HOLD
+Fuse cover sweep 0 to 90 by 5 degrees,13.758725,,HOLD

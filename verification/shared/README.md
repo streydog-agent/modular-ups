@@ -6,7 +6,7 @@
 
 ## Source and load accounting
 
-[Migration](Migration.csv) traces each replaced supply by reference against [I1](../../electronics/interfaces/Parts.csv), [Control](../../electronics/Parts.csv) and [Supervisor](../../electronics/Supervisor/Parts.csv). Compact quantities include 23 SCWN/UWS modules, the carrier, 13 TPS54302 bucks, three fan stages, six AP63200 bucks, three LM2733 boosts, five linear regulators, seven isolated measurement supplies and three power-transferring tee drivers. Of **64 identified devices**, only carrier U2501 remains in the proposed set. Three new head stages make four. The separate unresolved U90071 supply function also moves to the common 12 V feed. Its part count is unknown.
+[Migration](Migration.csv) traces each replaced supply by reference against [I1](../../electronics/interfaces/Parts.csv), [Control](../../electronics/Parts.csv) and [Supervisor](../../electronics/Supervisor/Parts.csv). Compact quantities include 23 SCWN/UWS modules, the carrier, 13 TPS54302 bucks, three fan stages, six AP63200 bucks, three LM2733 boosts, five linear regulators, seven isolated measurement supplies and three power-transferring tee drivers. Of **64 identified devices**, only the position U2501 remains and now carries a Cincon CQB100W8-36S12N. Three new head stages make four. The separate unresolved U90071 supply function also moves to the common 12 V feed. Its part count is unknown.
 
 This scope excludes the main 48 V power stages, appliance internals, precision references, current sources, internal gate charge pumps, bootstrap circuits and external service equipment. Count neither the carrier twice nor clock, sensor and gate loads again at their upstream converters. Isolation changes require replacement circuits, including the AC sensing boundary, jaw sensing and floating gate drive. Never connect AC_RET, ISO_SRC, TAPSS or jaw returns to P2. Rework the panel sequencer U90028 and direct 3.3 V meter interface, including references, thresholds and startup.
 
@@ -16,16 +16,16 @@ The splits between voltages are assumptions. Add 5 mA per fan branch, 200 mA per
 
 | Source | New way | Direct load W | Source A at nominal V | First segment A | Trial hot capacity A |
 |---|---|---:|---:|---:|---:|
-| SYS12 | P3 | 33.809 | 5.913 including all child inputs | 2.177 | 12 |
+| SYS12 | P3 | 33.809 | 5.913 including all child inputs | 2.177 | 8.3 nameplate |
 | SYS5 | P4 | 12.700 | 2.540 | 1.560 | 8 |
 | SYS3V3 | P5 | 13.870 | 4.203 | 3.773 | 10 |
 | SYS10V5 | P6 | 3.150 | 0.300 | 0.300 | 2 |
 
 [Feeders](Feeders.csv) totals 63.529 W direct. Each lower rail draws independently from SYS12 at 80% assumed efficiency. SYS12 supplies 70.959 W before omitted losses. The pickup sensitivity triples each motor and doubles the 200 mA coil allowance, reaching 94.719 W. The resulting 1.095 A cooling demand exceeds the inherited 0.95 A minimum current limit. The other cases concentrate each split budget entirely on one of its assigned rails to test sizing uncertainty. These mutually exclusive extremes cannot be summed. Retain separate protected taps, a full installed load reservation with a vacant pack, and actual hardware authorization for each load. No vacant-position load credit.
 
-[Transfer](Transfer.csv) models one conducting input at a time. Use the guarded BUS48 feed to U2501 for run and the separately authorized two-pole service path for a cold start. Require reverse blocking, monitored transfer and service disconnection. There is no battery starter. At 12 V before a trial 0.5 V OR loss, run takes 6.17 A and pickup takes 8.24 A. At 80% carrier efficiency the respective bus loads are **92.55 and 123.55 W**, above the original 60 W target. The 10.8 V case tests reduced rail voltage. Reject it for pickup if the inherited 10.893 V maximum rising threshold applies. Check inrush, source tolerance, hold-up recharge, protection selectivity and any unallocated loads before fixing ratings. The old 30 W starter example cannot sustain even the modeled run demand.
+[Transfer](Transfer.csv) is a static sensitivity using delivered power and a 0.20 V path loss allowance. At 11.5 V, 6.17 A run and 8.24 A simultaneous pickup exclude the extra 2 W allowance. Simultaneous pickup already exceeds the 8.3 A nameplate at 10.8 V. The 10.8 V point is below the 10.893 V rising threshold. The former output OR is retired. See the [timed study](../start/README.md) for total staged limits, input selection, bus support, dropout sensitivity and invalid cases. Derate at the actual converter case and input conditions.
 
-[Carrier](Carrier.csv) screens the [3 mm B.Cu paths](../../electronics/Carrier/Routes.csv) at 70 µm with 17.2 nΩ·m copper at 20 °C and 0.393%/K rise. Exclude local sense stubs. At 85 °C and 12 A the estimated 51 mV drop and 0.62 W loss precede harness, pads, joints and switches. The 17 A module rating alone cannot qualify the board. Qualify the proposed new feed paths. The [Control route study](../../electronics/distribution/Assembly/Copper.csv) includes only the two revised positive runs. Existing test points and 0.2 mm signal traces provide no feeder rating.
+[Carrier](Carrier.csv) screens both [3 mm B.Cu loops](../../electronics/Carrier/Routes.csv) at 70 µm with 17.2 nΩ·m copper at 20 °C and 0.393%/K rise. Exclude sense and enable stubs. At 85 °C each loop adds 4.27 mΩ. The 11 A primary case drops 47 mV and dissipates 0.52 W. The 8.3 A secondary case drops 35 mV and dissipates 0.29 W. These exclude harnesses, pads, joints and switches. The [Control route study](../../electronics/distribution/Assembly/Copper.csv) includes only the two revised positive runs. Existing test points and 0.2 mm signal traces provide no feeder rating.
 
 ## Common return and voltage windows
 

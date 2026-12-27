@@ -1,8 +1,16 @@
-# Modular UPS · Four shared auxiliary rails
+# Modular UPS · Module 1 startup
 
 The head has **one converter each for 12 V, 5 V, 3.3 V and 10.5 V** for the entire three-station kit. All three stations keep their battery-specific 48 V boost stage and two boards. There are no separate safety supplies. The new P2 bus negative is permanent. **K90011 is removed.** Both battery contactors still switch both poles.
 
 **Engineering HOLD · 0 units, 0 J.** No procurement, fabrication, assembly, programming, battery connection or power. Keep every inhibit open. The proposed six-way power interface must **never mate with the old harness**. P4 now carries +5 V where the old interface had a return. [Requirements and release status](docs/requirements.md)
+
+## Review the startup design
+
+The first battery powers the controller through the head-only keyed contact. The supervisor establishes the 100 kHz clock and selects a qualified boost stage. The same [Cincon 9–75 V converter](electronics/Carrier/Carrier.kicad_pro) then transfers to the regulated 48 V bus. A second pack can supply the first boost while the first pack remains the sole startup source.
+
+[Sequence and limits](docs/startup.md) · [Handoff plot](verification/start/Transfer.svg) · [Source and fault checks](verification/start/README.md) · [Routed carrier schematic](electronics/drawings/Carrier-Schematic.pdf) · [FreeCAD dock](mechanical/Startup.FCStd) · [STEP](mechanical/Startup.step)
+
+[![Controller, carrier and repeatable battery contact](mechanical/views/Startup.png)](mechanical/Startup.md)
 
 ## Trace the power domains
 
@@ -32,7 +40,7 @@ Open [Disconnect.kicad_pro](electronics/interfaces/Disconnect/Disconnect.kicad_p
 
 ## Base hardware and mechanical references
 
-The six routed projects are **inputs** to the review variant. Their original population and the old interface pinouts are superseded for shared power. The base FreeCAD 1.0 assemblies retain earlier cables, K90011 space and regulator allowances. The [shared-rail envelope study](mechanical/Shared.md) derives separate head package and lead gauges from the packed assembly. The return route, connectors and complete harness still need space.
+Carrier includes the routed wide-input replacement and its separate enable. The other five routed projects remain **inputs** to the review variant. Their original population and the old interface pinouts are superseded for shared power. The base FreeCAD 1.0 assemblies retain earlier cables, K90011 space and regulator allowances. The [shared-rail envelope study](mechanical/Shared.md) derives separate head package and lead gauges from the packed assembly. The return route, connectors and complete harness still need space.
 
 | Board | Copies | Open in KiCad | Purpose |
 | --- | ---: | --- | --- |
@@ -52,4 +60,4 @@ The six routed projects are **inputs** to the review variant. Their original pop
 * **Controls** · [Firmware guide](firmware/README.md) · [Phase timing](firmware/sync/Timing.svg) · [Board connections](firmware/sync/Pairs.csv)
 * **Offline checks** · Run `make check` from the repository root. See [tool setup and verification](docs/workflow.md#offline-checks) for the full suite.
 
-This study is on `design/shared-rails`, based on `design/aux-power` at `b4948e2`. It is separate from `main`. [Branch workflow and earlier designs](docs/workflow.md) · [GitHub issues](https://github.com/streydog-agent/modular-ups/issues)
+This study is on `design/module-one-start`, based on `design/shared-rails` at `755f37c`. It is separate from `main`. [Branch workflow and earlier designs](docs/workflow.md) · [GitHub issues](https://github.com/streydog-agent/modular-ups/issues)

@@ -56,12 +56,13 @@ def projects(files):
             required.update([base/f'{name}.kicad_pcb', base/'fp-lib-table'])
     # The shared-rail study replaces auxiliary power distribution. Keep the
     # original projects registered as inputs to the population and fit checks.
-    distribution = {'SharedHead': ('CarrierFeed', 'Rail5', 'Rail3V3', 'Rail10V5'),
-                    'SharedStation': ()}
+    distribution = {'SharedHead': ('ColdSwitch', 'CarrierFeed', 'Rail5', 'Rail3V3', 'Rail10V5'),
+                    'SharedStation': ('StartTap',)}
     for name, children in distribution.items():
         base = DISTRIBUTION / name
         required.update([base/f'{name}.kicad_pro', base/'sym-lib-table'])
         required.update(base/f'{sheet}.kicad_sch' for sheet in (name, *children))
+    required.add(DISTRIBUTION / "SharedHead/fp-lib-table")
     actual = {p for p in files if p.suffix in {'.kicad_pcb', '.kicad_pro', '.kicad_sch'}
               or p.name in {'sym-lib-table', 'fp-lib-table'}}
     if actual != required:
@@ -73,7 +74,7 @@ def projects(files):
             if json.loads(path.read_text())['meta']['filename'] != path.name:
                 raise SystemExit(f'{path} has inconsistent project metadata.')
     # The service pose is a native inspection view. The other models include STEP.
-    models = ('Source', 'Service', 'Packed', 'Deployed', 'Nest', 'Auxiliary')
+    models = ('Source', 'Service', 'Packed', 'Deployed', 'Nest', 'Auxiliary', 'Startup')
     for name in models:
         path = Path('mechanical') / (name + '.FCStd')
         if path not in files:

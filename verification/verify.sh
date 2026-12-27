@@ -21,9 +21,15 @@ echo 'Replaying superseded auxiliary inputs for comparison:'
 "$py" -B domains/challenges.py
 echo 'Checking shared-rail design:'
 "$py" -B shared/check.py --check
+if [ "$mode" = full ]; then
+    "$py" -B start/check.py --check --rtl
+else
+    "$py" -B start/check.py --check
+fi
 "$py" -B ../electronics/distribution/SharedHead/windows.py --check
 "$py" -B ../electronics/distribution/check.py
 "$py" -B ../electronics/distribution/Assembly/build.py --check
+"$py" -B ../tools/check_startup.py
 if [ "$mode" = quick ]; then
     "$py" -B review/fit.py
     "$py" -B review/cooling.py

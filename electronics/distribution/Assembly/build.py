@@ -102,6 +102,14 @@ def trunk():
         yield rail, source, f'Tail.J9107.{pin}', 'individual insulated well. NO CONTACT', 'HOLD'
 
 
+def cold_mates():
+    for n in (1, 2, 3):
+        for i, net in enumerate(('TAP_OUT', 'PRESS_N'), 1):
+            mate = 'Head.J91005.' + str(i) if n == 1 else 'NC'
+            role = 'head key and two-pole start' if n == 1 else 'dead front / no key / plunger released'
+            yield net, f'S0{n}.J9671.{i}', mate, role, 'HOLD'
+
+
 def screen():
     # Whole protected tap through each land as a sensitivity. Actual station
     # electronics and CAN split off locally before these short board routes.
@@ -136,6 +144,14 @@ def terminals():
         for pin in (a,b):
             if '.J9106.' in pin or '.J9601.' in pin:
                 assert shared[pin.split('.',1)[1]] == rail
+    # Only the head has a mating actuator. Two raw battery conductors stop
+    # at the first docking face. Retain the inactive sockets on S02 and S03.
+    for rail, origin, end, _, _ in cold_mates():
+        pole = origin.rsplit('.', 1)[1]
+        assert shared['J9671.' + pole] == rail
+        if end != 'NC':
+            assert shared[end.split('.', 1)[1]] == {'TAP_OUT':'START_P', 'PRESS_N':'START_N'}[rail]
+            idx[origin] = rail
     rows = read(HERE / 'Handoff.csv')
     for r in rows:
         assert r['Scope'] in ('H','S') and r['Requirement'] and None not in r
@@ -149,6 +165,16 @@ def terminals():
                 if r['Net'] in ('SYS_RET','PGND','HEAD_RET_SHARED'):
                     assert idx[pin] in ('PGND','TEE_N','HEAD_RET','CLK_R_ISO','AUX_R','BUS_RET'), pin
     changed = {(row['From'],row['To']):row['Net'] for row in rows}
+    expected = {
+        'J9001':'VIN_PRI', 'J9002':'PRI_RET', 'J9003':'HEAD_RET_SHARED',
+        'J9004':'RUN12', 'J9005':'EN_DRIVE_N'
+    }
+    for ref, net in expected.items():
+        pin = 'Carrier.'+ref+'.1'
+        assert [v for (a,b),v in changed.items() if pin in (a,b)] == [net], ref
+        assert idx[pin] == ('AUX_R' if ref == 'J9003' else net)
+    assert changed['J91005.1','S01.J9671.1'] == 'START_P'
+    assert changed['J91005.2','S01.J9671.2'] == 'START_N'
     assert changed['Power.J554.1','Disconnect.J104.2'] == 'PGND'
     assert changed['J9601.P4','Tee.F90010.1'] == 'SYS5'
     assert changed['J9601.P3','Cooling.F1401.1'] == 'SYS12'
@@ -202,6 +228,7 @@ def main():
     print('HOLD. Retired', sum(map(len, retired.values())), 'references including 63 known supplies and the coil RFQ')
     terminals()
     record('Limits.csv', 'Case Corner Vref_V Trip_V Trip_A Old_nom_V Old_nom_A Status', limits(), args.write)
+    record('StartPair.csv', 'Local_net From To Connection Status', cold_mates(), args.write)
     record('Trunk.csv', 'Net From To Connection Status', trunk(), args.write)
     record('Copper.csv', 'Rail Case Width_F_mm Width_B_mm Cu_um Length_mm Tap_A Trace_mohm Vias_mohm Drop_mV Loss_mW Status',
            screen(), args.write)

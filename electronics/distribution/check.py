@@ -12,6 +12,7 @@ from typing import NamedTuple
 import xml.etree.ElementTree as ET
 
 from check_faults import challenge, failures, verify
+from check_start import cold_limits, map_paths
 
 HERE = Path(__file__).resolve().parent
 PROJECTS = ('SharedHead', 'SharedStation')
@@ -31,7 +32,10 @@ class Pin(NamedTuple):
 
 def export(project, scratch):
     """ERC plus all pins, including open links, NCs and off-board functions."""
-    path = scratch / project
+    path = scratch / 'electronics/distribution' / project
+    if project == 'SharedHead':
+        carrier = HERE.parent / 'Carrier/Carrier.pretty'
+        shutil.copytree(carrier, scratch / 'electronics/Carrier/Carrier.pretty')
     shutil.copytree(HERE / project, path)
     sch = path / (project + '.kicad_sch')
     for args in (('erc', '--severity-all', '--exit-code-violations', '-o', 'erc.txt'),
@@ -46,6 +50,8 @@ def export(project, scratch):
         assert ref not in parts and ref != 'K90011', ref
         sheet = part.find("property[@name='Sheetfile']").get('value')
         dnp = part.find("property[@name='dnp']") is not None
+        if ref == 'U91001':
+            assert part.findtext('footprint') == 'Carrier:CQB100W8'
         parts[ref] = sheet, part.findtext('value'), str(int(dnp))
     found = set()
     for net in xml.findall('nets/net'):
@@ -74,7 +80,7 @@ def inputs():
     # Link quick-mode data to the exact CAD inputs last exported with KiCad.
     for project in PROJECTS:
         for path in sorted((HERE / project).iterdir()):
-            if path.suffix in ('.kicad_sch', '.kicad_sym', '.kicad_pro') or path.name == 'sym-lib-table':
+            if path.suffix in ('.kicad_sch', '.kicad_sym', '.kicad_pro') or path.name in ('sym-lib-table', 'fp-lib-table', 'Parts.csv'):
                 yield path
 
 
@@ -97,10 +103,17 @@ def main():
     verify(by_pin)
     with (HERE / 'SharedHead/Parts.csv').open(encoding='utf8', newline='') as f:
         parts = list(csv.DictReader(f))
+    for row in parts:
+        qty = 0 if row['Status'] == 'DNP' else {'C91001': 4, 'C91003': 2}.get(row['Ref'], 1)
+        assert int(row['Units_per_head']) == qty, row['Ref']
     expected = {(r['Ref'], r['Sheet'], r['Value'], r['Status']) for r in parts}
     actual = {(pin.ref, Path(pin.sheet).stem, pin.value, 'DNP' if pin.dnp == '1' else 'HOLD')
               for pin in pins if pin.project == 'SharedHead' and pin.sheet != 'SharedHead.kicad_sch'}
     assert actual == expected and len(expected) == len(parts), sorted(actual ^ expected)[:6]
+    with (HERE / 'SharedStation/Parts.csv').open(encoding='utf8', newline='') as f:
+        taps = list(csv.DictReader(f))
+    assert {r['Ref'] for r in taps} == {p.ref for p in pins if p.sheet == 'StartTap.kicad_sch'}
+    assert all(r['Units_per_station'] == '1' and r['Status'] == 'HOLD' for r in taps)
     # Tie the selected voltage screen back to the actual paired feedback arms.
     with (HERE / 'SharedHead/Windows.csv').open(encoding='utf8', newline='') as f:
         targets = {r['rail']: float(r['target_V']) for r in csv.DictReader(f) if r['case'] == 'selected'}
@@ -110,11 +123,15 @@ def main():
         assert abs(reference * (1 + top / bottom) - targets[rail]) < 1e-6, rail
     tests = challenge(by_pin)
     faults = list(failures(by_pin))
+    paths, limits = list(map_paths(by_pin)), list(cold_limits(by_pin))
+    record('Selector.csv', paths[0]._fields, paths, args.write)
+    record('ColdLimits.csv', limits[0]._fields, limits, args.write)
     record('Pins.csv', Pin._fields, sorted(pins), args.write)
     record('Failure.csv', faults[0]._fields, faults, args.write)
     record('Sources.csv', ('source', 'sha256'),
            [(p.relative_to(HERE), sha256(p.read_bytes()).hexdigest())
             for p in [*inputs(), HERE / 'Pins.csv']], args.write)
+    print(f'Checked {len(paths)} selector states, eight drain shorts and {len(limits)} cold limits.')
     print(f'Checked {len(pins)} shared-rail pins and {len(faults)} loss cases. '
           f'Rejected {tests} mutations. HOLD.')
 

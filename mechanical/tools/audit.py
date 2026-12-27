@@ -241,3 +241,24 @@ assert len([r for r in tests if r['result']=='clash'])==7
 case=rows('Case')
 assert float(case[0]['litres'])<20<float(case[-1]['litres'])
 print('DP2 geometry and stored risk checks complete / HOLD')
+
+# Module 1 only. Check the station population without relying on file counts
+# to distinguish a head contact from a station receptacle.
+valid('Startup')
+start = rows('StartupFit')
+gauges = {r['member'] for r in start}
+assert len(start) == len(gauges)
+station_keys = [{v.split('/')[1] for v in gauges if v.startswith(f'Source{k}/')} for k in [1,2,3]]
+assert station_keys[0] == station_keys[1] == station_keys[2]
+assert {'CS_Socket','CS_Contact1','CS_Contact2','CS_K9671','CS_F9671','CS_Q9671','CS_Q9672'} <= station_keys[0]
+assert {k for k in gauges if k.endswith('CS_Dog')} == {'Head/CS_Dog'}
+assert all(float(r['gap_mm'])>0 for r in start)
+presets = {r['pose']:r for r in rows('StartupAudit')}
+for r in presets.values():
+    assert int(r['new']) == len(gauges) and int(r['overlaps']) == 0
+    assert int(r['directed_pairs']) == (int(r['members'])-1)*len(gauges)
+assert [float(presets['Packed'][k]) for k in ('width','depth','height')] == [314,282,224]
+assert len(rows('StartupCarrier')) == 13
+check,=rows('StartupReopen')
+assert check['native_solids']==check['STEP_solids']==check['members']=='116'
+print('Module 1 dock',len(gauges),'installed gauges, matched station profiles / HOLD')

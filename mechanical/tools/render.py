@@ -6,6 +6,7 @@ D=Path(__file__).resolve().parents[1]
 scratch,job=sys.argv[sys.argv.index('--')+1:][:2]
 draft='--draft' in sys.argv
 cases={
+    'Startup':('Startup',1870,1120,(.53,-1,.64)),
     'Auxiliary':('Auxiliary',1750,1450,(.11,-.57,1.65)),
     'Front':('Source',1540,1600,(.32,-1,.22)),
     'Service':('Service',1840,1420,(.96,-1,.48)),
@@ -26,7 +27,7 @@ scene=bpy.context.scene
 s=scene
 s.render.engine='CYCLES';s.cycles.device='CPU';s.cycles.samples=3 if draft else (20 if job in ('Power','Station','Mount','Exploded','Direct') else 15)
 if job in ('Deployed','Station') and not draft:s.cycles.samples=9
-if job=="Auxiliary" and not draft:s.cycles.samples=28
+if job=='Auxiliary' and not draft:s.cycles.samples=28
 s.cycles.use_denoising=False
 s.render.resolution_percentage=32 if draft else (89 if job in ('Power','Station','Mount') else 84)
 s.render.resolution_x=W;s.render.resolution_y=H
@@ -52,7 +53,7 @@ def material(code):
     materials[code]=m
     return m
 def include(g,f,k,n):
-    if job in ('Nest','Auxiliary'):return True
+    if job in ('Nest','Auxiliary','Startup'):return True
     if job=='Duct':return f in ('Cooler','Fan')
     if job=='Direct':return f in ('Power','Cooling','Supports') and not n.startswith('J55')
     if job in ('Power','Mount','Cooling','Exploded'):
@@ -222,6 +223,55 @@ def area(p,w,r,col):
     o=bpy.context.object;o.data.energy=w*fac**2;o.data.shape='DISK';o.data.size=r*fac;o.data.color=col
     o.rotation_euler=(center-o.location).to_track_quat('-Z','Y').to_euler()
 area((-3,-4,7),740,5,(1,.96,.90));area((6,-2,4),480,4,(.82,.94,1));area((1,5,5),710,3.8,(.85,.94,1))
+if job=='Startup':
+    # Flat leaders on the orthographic camera plane, authored for this
+    # inspection angle. Positions are in 598 x 358 design units.
+    scale=cam.data.ortho_scale/598
+    def flatink(code):
+        m=bpy.data.materials.new(code+'Ink');m.use_nodes=True
+        n=m.node_tree.nodes
+        emission=n.new('ShaderNodeEmission')
+        emission.inputs['Color'].default_value=rgb(code)
+        m.node_tree.links.new(emission.outputs[0],n['Material Output'].inputs['Surface'])
+        return m
+    ink=flatink('102937')
+    jade=flatink('006771')
+    def pixel(x,y,depth=0):
+        return center+rot@Vector(((x-299)*scale,(179-y)*scale,4+.01*depth))
+    def note(x,y,title,detail='',point=None,side='LEFT'):
+        def label(x,y,text,size,color):
+            q=bpy.data.curves.new(text,'FONT')
+            q.body=text;q.align_x=side;q.align_y='CENTER';q.size=size*scale
+            o=bpy.data.objects.new(text,q);s.collection.objects.link(o)
+            o.visible_shadow=False;o.visible_diffuse=False;o.visible_glossy=False
+            o.location=pixel(x,y,1);o.rotation_euler=rot.to_euler()
+            q.materials.append(color)
+        label(x,y,title,10.3,ink)
+        if detail:label(x,y+10,detail,8.4,jade)
+        if point:
+            xx,yy=point
+            sx=x+(5 if side=='RIGHT' else -5)
+            line=bpy.data.curves.new('Leader','CURVE')
+            line.dimensions='3D';line.bevel_depth=.45*scale
+            spline=line.splines.new('POLY');spline.points.add(2)
+            for pt,xy in zip(spline.points,[(sx,y),(sx+(xx-sx)*.46,y),(xx,yy)]):
+                pt.co=(*pixel(*xy),1)
+            o=bpy.data.objects.new('Guide',line);s.collection.objects.link(o)
+            o.visible_shadow=False;o.visible_diffuse=False
+            line.materials.append(jade)
+            bpy.ops.mesh.primitive_uv_sphere_add(segments=12,ring_count=6,radius=1.8*scale,location=pixel(xx,yy))
+            dot=s.view_layers[0].objects.active;dot.visible_shadow=False;dot.visible_diffuse=False
+            dot.data.materials.append(jade)
+    note(104,59,'12 V output','2 × 1,200 µF',(142,65),'RIGHT')
+    note(155,86,'Input bank','4 × 180 µF',(197,77),'RIGHT')
+    note(95,147,'U91001','Cincon 100 W',(153,161),'RIGHT')
+    note(73,257,'H01 plate','Thermal path',(133,267),'RIGHT')
+    note(497,49,'Bus switches','48 V feed',(458,116))
+    note(526,133,'Cold path','Module 1',(458,139))
+    note(319,170,'J91005','Head only',(333,224),'RIGHT')
+    note(485,222,'F9671','Battery tap',(442,263))
+    note(483,282,'K9671','Two poles',(412,280))
+    note(320,300,'START','Hold to start',(375,298),'RIGHT')
 out=Path(scratch) if draft else D/'views';out.mkdir(exist_ok=True)
 s.render.filepath=str(out/(job+'.png'))
 bpy.ops.render.render(write_still=True)

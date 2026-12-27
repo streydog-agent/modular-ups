@@ -136,8 +136,12 @@ HeadBias,C90035,BUY,GRM32ER71E226KE15L,1,0,DNP,Brake and monitor use protected d
 HeadBias,C90036,BUY,GRM21BR71E105KA99L,1,0,DNP,Brake and monitor use protected direct feeds,HOLD
 HeadBias,C90037,BUY,GRM21BR71E105KA99L,1,0,DNP,Brake and monitor use protected direct feeds,HOLD
 HeadBias,D3801,BUY,SS34,1,0,DNP,Retain sidecar limiter after guarded clock feed,HOLD
+HeadBias,D90003,BUY,STPS20L45D,1,0,DNP,Remove old service inlet switching and output OR. Two-pole selection ahead of U91001,HOLD
+HeadBias,D90004,BUY,STPS20L45D,1,0,DNP,Remove old service inlet switching and output OR. Two-pole selection ahead of U91001,HOLD
 HeadBias,F2502,RFQ,OPEN,1,0,DNP,Retire HOLD12 bank and old converter feed,HOLD
+HeadBias,F2503,RFQ,OPEN,1,0,DNP,Remove old service inlet switching and output OR. Two-pole selection ahead of U91001,HOLD
 HeadBias,F3801,RFQ,OPEN,1,0,DNP,Retain sidecar limiter after guarded clock feed,HOLD
+HeadBias,K2502,RFQ,RFQ-K2502,1,0,DNP,Remove old service inlet switching and output OR. Two-pole selection ahead of U91001,HOLD
 HeadBias,L90001,BUY,SRN6045-100M,1,0,DNP,Replace island primaries and preloads,HOLD
 HeadBias,L90002,BUY,SRN6045-100M,1,0,DNP,Brake and monitor use protected direct feeds,HOLD
 HeadBias,R90011,BUY,RT0603BRD07750KL,1,0,DNP,Retire HOLD12 bank and old converter feed,HOLD
@@ -164,6 +168,7 @@ HeadBias,R90034,BUY,RC2512FR-07412RL,1,0,DNP,Brake and monitor use protected dir
 HeadBias,R90035,RFQ,OPEN,1,0,DNP,Brake and monitor use protected direct feeds,HOLD
 HeadBias,R90036,BUY,RT0603BRD0710KL,1,0,DNP,Brake and monitor use protected direct feeds,HOLD
 HeadBias,R90037,BUY,RC0603FR-074K7L,1,0,DNP,Brake and monitor use protected direct feeds,HOLD
+HeadBias,U2502,RFQ,RFQ-U2502,1,0,DNP,Remove old service inlet switching and output OR. Two-pole selection ahead of U91001,HOLD
 HeadBias,U3802,BUY,SCWN03A-05,1,0,DNP,Retain sidecar limiter after guarded clock feed,HOLD
 HeadBias,U90003,BUY,TPS259470LRPWR,1,0,DNP,Retire HOLD12 bank and old converter feed,HOLD
 HeadBias,U90004,BUY,SCWN03A-05,1,0,DNP,Replace island primaries and preloads,HOLD

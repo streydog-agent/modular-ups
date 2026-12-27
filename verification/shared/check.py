@@ -10,7 +10,7 @@ D = HERE.parent / 'domains'
 RAILS = ('SYS12', 'SYS5', 'SYS3V3', 'SYS10V5')
 VOLTS = (12, 5, 3.3, 10.5)
 WAYS = ('P3', 'P4', 'P5', 'P6')
-HOT = (12, 8, 10, 2)
+HOT = (8.3, 8, 10, 2)  # First entry is the CQB nameplate ceiling, before thermal derating.
 ETA = .80
 N = 3
 
@@ -23,7 +23,7 @@ def read(path):
 def inventory():
     """Only count devices which supply a rail or transfer isolated power."""
     families = {
-        'SCWN03A-05', 'SCWN03A-12', 'UWS-12/4.5-Q12N-C', 'iQE48017A120V-001-R',
+        'SCWN03A-05', 'SCWN03A-12', 'UWS-12/4.5-Q12N-C', 'CQB100W8-36S12N',
         'TPS54302DDCR', 'TPS7A2033PDBVR', 'ISOW7741DFMR', 'UCC12050DVER',
         'TPSI3052QDWZRQ1', 'LTC3115IDHD-1#PBF', 'LM2733XMF/NOPB', 'AP63200WU-7',
         'RFQ-U',  # U90071 alone has a stated coil supply role
@@ -55,7 +55,7 @@ def inventory():
     for ref, rail in zip('U2203 U2110 U90086 U703'.split(), 'HEAD_3V3 BUS_3V3 SAFE3 V3V3'.split()):
         disposition[ref] = (rail, 'SYS3V3', 'Remove local regulator')
     disposition.update({
-        'U2501': ('RUN12', 'SYS12', 'Keep sole 48 to 12 stage behind run guard'),
+        'U2501': ('RUN12', 'SYS12', 'U91001 wide input behind two-pole M1 and BUS48 selector'),
         'U8107': ('RET10', 'SYS12', 'Replace after return redesign'),
         'U8103': ('V10_AUX', 'SYS10V5', 'Remove local boost and keep enable and window requirements'),
         'U90145': ('COIL_RAW', 'SYS12', 'Replace with unheld switched fan and coil branch'),
@@ -163,10 +163,10 @@ def transfer(rows):
         for v in (11.5, 10.8):
             p = item['source_W']
             current = p / v
-            yield dict(case=item['case'], after_OR_V=v, after_OR_W=p,
-                       source_A=current, OR_trial_drop_V=.50, OR_loss_W=.50 * current,
-                       bus_at_80pct_W=(p + .50 * current) / ETA,
-                       reserve_vs_60W_W=60 - (p + .50 * current) / ETA,
+            yield dict(case=item['case'], delivered_V=v, delivered_W=p,
+                       source_A=current, path_drop_V=.20, path_loss_W=.20 * current,
+                       bus_at_80pct_W=(p + .20 * current) / ETA,
+                       reserve_vs_60W_W=60 - (p + .20 * current) / ETA,
                        target_margin_A=HOT[0] - current, status='HOLD')
 
 
@@ -250,12 +250,14 @@ def copper():
     # B.Cu only. The narrower sense stubs do not carry the output current.
     routes = read(E / 'Carrier/Routes.csv')
     paths = {r['Net']: float(r['Length_mm']) for r in routes if float(r['Width_mm']) == 3}
-    assert paths == {'AUX_R': 31.5053, 'RUN12': 10.031}
+    assert paths == {'AUX_R': 31.5053, 'RUN12': 10.031, 'VIN_PRI': 10.031, 'PRI_RET': 31.5053}
     for temp in (20, 85):
         rho = .0172 * (1 + .00393 * (temp - 20))  # ohm mm²/m
-        ohms = rho * sum(paths.values()) * .001 / (3 * .070)
-        for current in (HOT[0], 17):
-            yield dict(carrier_C=temp, current_A=current, loop_mohm=1000 * ohms,
+        for side, pair, currents in [('primary', ('VIN_PRI', 'PRI_RET'), (9, 11, 14)),
+                                     ('secondary', ('RUN12', 'AUX_R'), (6.17, 8.3))]:
+            ohms = rho * sum(paths[net] for net in pair) * .001 / (3 * .070)
+            for current in currents:
+                yield dict(side=side, carrier_C=temp, current_A=current, loop_mohm=1000 * ohms,
                        trace_drop_mV=1000 * current * ohms, loss_W=current ** 2 * ohms,
                        status='HOLD')
 

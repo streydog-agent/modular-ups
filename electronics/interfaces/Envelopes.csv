@@ -55,10 +55,11 @@ K2403,Collector,RFQ,RFQ-K2403,DC contactor incl witness,estimate,35,28,30,29.4,1
 W2401,Collector,BOUNDARY,Harness,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Paired return / Harness owner counts conductor and two lug ends,HOLD
 J401,Collector,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Interlocked covered DC pair,HOLD
 J2500,HeadBias,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Carrier separate wire lands J9001..J9004,HOLD
-U2501,Carrier,BUY,iQE48017A120V-001-R,1/4 plus leads,carrier,58.29,37.21,15.623,33.8858,1,1,0,iQE48017A120V-001-R / Negative logic. No remote sense leads. Both sense pins joined at power terminals.,HOLD
+U2501,Carrier,BUY,CQB100W8-36S12N,1/4 plus leads,carrier,58.29,37.21,15.623,33.8858,1,1,0,CQB100W8-36S12N / 9-75 V in. 12 V 8.3 A. Floating primary. Negative enable. Local sense.,HOLD
 R2504,Carrier,DNP,DNP,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,OPEN / Inhibit at negative logic control. Never bridge.,HOLD
 J9001,Carrier,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / S05 carrier wire land,HOLD
 J9002,Carrier,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / S05 carrier wire land,HOLD
+J9005,Carrier,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / S05 carrier wire land,HOLD
 J9003,Carrier,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / S05 carrier wire land,HOLD
 J9004,Carrier,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / S05 carrier wire land,HOLD
 J2501,HeadBias,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,"Boundary / Only separately authorized, floating, current-limited service fixture",HOLD

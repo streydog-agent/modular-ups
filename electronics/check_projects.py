@@ -55,6 +55,8 @@ def check_project(project, routed, pins, scratch):
                 '--labels', fields, '-o', 'parts.csv', schematic)
             with (copy / 'parts.csv').open() as stream:
                 check_auxiliary(name, register, netlist, list(csv.DictReader(stream)))
+        if name == 'Carrier':
+            check_carrier(copy, netlist)
         if name == 'Disconnect':
             # Check the population separately. Pin comparison misses an absent
             # cap, a DNP link or a substituted holder with the same contacts.
@@ -63,6 +65,71 @@ def check_project(project, routed, pins, scratch):
                 '--fields', fields, '--labels', fields, '-o', 'fuses.csv', schematic)
             with (copy / 'fuses.csv').open() as stream:
                 check_fuses(netlist, list(csv.DictReader(stream)))
+
+
+def check_carrier(project, netlist):
+    """Check the floating primary, Cincon drawing and measured carrier copper."""
+    module = 'CQB100W8-36S12N'
+    board = pcbnew.LoadBoard(str(project / 'Carrier.kicad_pcb'))
+    footprints = {fp.GetReference(): fp for fp in board.GetFootprints()}
+    ic = footprints['U2501']
+    assert ic.GetValue() == module and ic.GetFPID().GetLibItemName() == 'CQB100W8'
+    assert footprints['R2504'].IsDNP()
+    assert 'U2501' in {r['Ref'] for r in register('Parts') if r['MPN'] == module}
+    assert netlist.findtext("components/comp[@ref='U2501']/value") == module
+    assert netlist.find("components/comp[@ref='R2504']/property[@name='dnp']") is not None
+    primary = {'VIN_PRI', 'PRI_RET', 'EN_Q_N', 'EN_DRIVE_N'}
+    secondary = {'RUN12', 'AUX_R'}
+
+    # SharedHead and the routed carrier use the same physical component.
+    with (ROOT / 'distribution/Pins.csv').open() as stream:
+        shared = {(r['ref'], r['pin']):r for r in csv.DictReader(stream)
+                  if r['project']=='SharedHead' and r['ref'] in ('U91001', 'R2504')}
+    canonical = ['VIN_PRI', 'EN_Q_N', 'PRI_RET', 'AUX_R', 'AUX_R', '-','RUN12', 'RUN12']
+    for n, net in enumerate(canonical, 1):
+        pin = ic.FindPadByNumber(str(n))
+        row = shared['U91001', str(n)]
+        assert row['value'] == module
+        if net == '-':
+            assert 'no_connect' in row['kind'] and pin.GetNetname().startswith('unconnected-')
+        else:
+            assert pin.GetNetname() == '/' + net
+            assert row['net'].split('/')[-1] == ('HEAD_RET_SHARED' if net=='AUX_R' else net)
+        x, y = pcbnew.ToMM(pin.GetPosition() - ic.GetPosition())
+        # Bottom-view case drawing, p. 10. Footprint is the top view.
+        assert x == (-25.4 if n < 4 else 25.4)
+        assert y == [-7.62, 0, 7.62, 7.62, 3.81, 0, -3.81, -7.62][n-1]
+        assert pcbnew.ToMM(pin.GetDrillSize().x) == (1.85 if n in (4, 8) else 1.25)
+    for n, net in enumerate(('EN_Q_N','EN_DRIVE_N'), 1):
+        assert shared['R2504',str(n)]['net'].split('/')[-1] == net
+        assert footprints['R2504'].FindPadByNumber(str(n)).GetNetname() == '/' + net
+    with (ROOT / 'Carrier/Pads.csv').open() as stream:
+        pads = {(r['Ref'],r['Pin']):r for r in csv.DictReader(stream)}
+    assert len(pads) == sum(fp.GetPadCount() for fp in footprints.values())
+    for fp in footprints.values():
+        for pin in fp.Pads():
+            row = pads[fp.GetReference(),pin.GetNumber()]
+            assert pin.GetNetname()==row['Net']
+            x,y = pcbnew.ToMM(pin.GetPosition())
+            assert abs(x-100-float(row['u_mm'])) < .001 and abs(y-50-float(row['v_mm'])) < .001
+    # Check both legs of each 3 mm force path, not just the PCB labels.
+    lengths = {}
+    for track in board.GetTracks():
+        net = track.GetNetname().lstrip('/')
+        assert net in primary | secondary and track.GetLayer() == pcbnew.B_Cu
+        box = track.GetBoundingBox()
+        if net in primary:
+            assert pcbnew.ToMM(box.GetRight()) < 124
+        else:
+            assert pcbnew.ToMM(box.GetLeft()) > 136
+        key = (net,pcbnew.ToMM(track.GetWidth()))
+        lengths[key] = lengths.get(key,0) + track.GetLength()/1e6
+    with (ROOT / 'Carrier/Routes.csv').open() as stream:
+        route = {(r['Net'],float(r['Width_mm'])):float(r['Length_mm']) for r in csv.DictReader(stream)}
+    assert route.keys() == lengths.keys()
+    for k, actual in lengths.items():
+        assert abs(route[k]-actual) < .001, (k, actual, route[k])
+    print('Cincon primary, enable, local sense, pin drawing and eight route groups checked. HOLD.')
 
 
 def check_fuses(netlist, population):

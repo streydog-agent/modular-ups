@@ -1,5 +1,7 @@
 # DP2 · Direct-mounted power assembly
 
+**Current cold start.** See the [module 1 interface and Cincon carrier](Startup.md), [native assembly](Startup.FCStd) and [STEP](Startup.step). The startup model replaces the former carrier, bridge and leads and changes S01, S03 and H03. The geometry below supplies the remaining context and keepouts.
+
 **Shared auxiliary rails.** See the [packed gauge review and unresolved return path](Shared.md). The assemblies and wiring below are inputs to that study. Their auxiliary interfaces and M07 do not apply to the shared-rail variant.
 
 **HOLD for engineering review.** Both 10 µH AGP2923-103KL inductors and the existing APL90 reservoir now terminate directly on Power. The two front extensions free the back of the board for these three parts. Each source still contains two PCBs. The clearance checks below apply to the modeled parts and specified sensitivities. **C502 is inverted** in the illustrated source. The vendor documents upright through horizontal mounting. No operating pose has been approved. Hardware qualification, procurement and energized operation remain on hold.

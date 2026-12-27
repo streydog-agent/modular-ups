@@ -37,6 +37,7 @@ if [ "$mode" = verify ] || [ "$mode" = geometry ] || [ "$mode" = all ]; then
     cad nest.py "$readback"
     cad auxview.py "$readback" "$tmp"
     cad auxcheck.py "$readback"
+    cad startup.py "$readback" "$tmp"
 fi
 if [ "$mode" = views ] || [ "$mode" = all ]; then
     if [ "$mode" = views ]; then
@@ -44,8 +45,9 @@ if [ "$mode" = views ] || [ "$mode" = all ]; then
         cad service.py mesh "$tmp"
         cad auxview.py mesh "$tmp"
         cad nest.py mesh "$tmp"
+        cad startup.py view "$tmp"
     fi
-    for view in Auxiliary Front Service Station Direct Mount Exploded Power Cooling Duct Nest Packed Deployed; do
+    for view in Startup Auxiliary Front Service Station Direct Mount Exploded Power Cooling Duct Nest Packed Deployed; do
         echo "DP2  $view"
         blender -b --factory-startup -t "${DP_THREADS:-2}" --python-exit-code 1 -P render.py -- "$tmp" "$view" >"$tmp/render.log" 2>&1 || { tail -c 1000 "$tmp/render.log"; exit 1; }
     done

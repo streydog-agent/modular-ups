@@ -42,8 +42,9 @@ J2500.1,HeadBias,internal,RUN_IN,Carrier separate wire lands J9001..J9004,harnes
 J2500.2,HeadBias,internal,BUS_RET,Carrier separate wire lands J9001..J9004,harness RFQ,HOLD
 J2500.3,HeadBias,internal,AUX_R,Carrier separate wire lands J9001..J9004,harness RFQ,HOLD
 J2500.4,HeadBias,internal,RUN12,Carrier separate wire lands J9001..J9004,harness RFQ,HOLD
-J9001.1,Carrier,Carrier,RUN_IN,S05 carrier wire land,harness RFQ,HOLD
-J9002.1,Carrier,Carrier,BUS_RET,S05 carrier wire land,harness RFQ,HOLD
+J9001.1,Carrier,Carrier,VIN_PRI,S05 carrier wire land,harness RFQ,HOLD
+J9002.1,Carrier,Carrier,PRI_RET,S05 carrier wire land,harness RFQ,HOLD
+J9005.1,Carrier,Carrier,EN_DRIVE_N,S05 carrier wire land,harness RFQ,HOLD
 J9003.1,Carrier,Carrier,AUX_R,S05 carrier wire land,harness RFQ,HOLD
 J9004.1,Carrier,Carrier,RUN12,S05 carrier wire land,harness RFQ,HOLD
 J2501.1,HeadBias,internal,SERVICE_P,"Only separately authorized, floating, current-limited service fixture",harness RFQ,HOLD

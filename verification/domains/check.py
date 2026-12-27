@@ -121,7 +121,7 @@ def registers():
             bleed = 'R' + str(start+j)
             assert parts[bleed]['MPN'] == 'RC0603FR-0710KL'
             pins(bleed, name + ' AUX_R')
-    fitted('U2501', 'iQE48017A120V-001-R', 1)
+    fitted('U2501', 'CQB100W8-36S12N', 1)
     fitted('U8107', 'UWS-12/4.5-Q12N-C', 3)
     pins('U8107', 'TAP12 AUX_R AUX_R PGND PGND - RET10 RET10')
     pins('K90011', 'PGND TEE_N RETURN_DRV RETURN_FB')

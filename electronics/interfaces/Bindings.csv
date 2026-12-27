@@ -15,10 +15,10 @@ station,FAST_TRIP,Control.J682.1,Power.J582.1,Active high drives Q570 open drain
 head,HEAD_3V3,Supervisor.J2205.1,ClockHead.J3804.1,isolated per domain,HOLD,B0014,harness / termination RFQ
 head,HEAD_RET,Supervisor.J2205.2,ClockHead.J3804.2,isolated per domain,HOLD,B0015,harness / termination RFQ
 head,CLK_RST,Supervisor.J2205.3,ClockHead.J3804.3,isolated per domain,HOLD,B0016,harness / termination RFQ
-head,RUN_IN,Carrier.J9001.1,HeadBias.J2500.1,"rear 3.2 x 6 mm land, dedicated pair",HOLD,B0017,harness / termination RFQ
-head,BUS_RET,Carrier.J9002.1,HeadBias.J2500.2,"rear 3.2 x 6 mm land, dedicated pair",HOLD,B0018,harness / termination RFQ
-head,AUX_R,Carrier.J9003.1,HeadBias.J2500.3,"rear 3.2 x 6 mm land, dedicated pair",HOLD,B0019,harness / termination RFQ
-head,RUN12,Carrier.J9004.1,HeadBias.J2500.4,"rear 3.2 x 6 mm land, dedicated pair",HOLD,B0020,harness / termination RFQ
+head,VIN_PRI,Carrier.J9001.1,SharedHead.U91001.1,"rear 3.2 x 6 mm land, dedicated pair",HOLD,B0017,harness / termination RFQ
+head,PRI_RET,Carrier.J9002.1,SharedHead.U91001.3,"rear 3.2 x 6 mm land, dedicated pair",HOLD,B0018,harness / termination RFQ
+head,AUX_R,Carrier.J9003.1,SharedHead.NT91001.1,"rear 3.2 x 6 mm land, dedicated pair",HOLD,B0019,harness / termination RFQ
+head,RUN12,Carrier.J9004.1,SharedHead.U91001.8,"rear 3.2 x 6 mm land, dedicated pair",HOLD,B0020,harness / termination RFQ
 station,OUT_AN,Power.J553.1,SH-LF-02.R502.1,force,HOLD,B0021,harness / termination RFQ
 station,PGND,Power.J554.1,K_R.in,force,HOLD,B0022,harness / termination RFQ
 station,POST_KP,SH-LF-02.R8400.2,Control TP8401,separate Kelvin finger,HOLD,B0023,harness / termination RFQ
@@ -1313,3 +1313,4 @@ N16,CLK5_ISO,S16.Control.J1802.1,insulated NC,isolated clock sidecar,HOLD,B1311,
 N16,CLK_A,S16.Control.J1802.2,Tail.J1806.1,isolated clock sidecar,HOLD,B1312,harness / termination RFQ
 N16,CLK_B,S16.Control.J1802.3,Tail.J1806.2,isolated clock sidecar,HOLD,B1313,harness / termination RFQ
 N16,CLK_R_ISO,S16.Control.J1802.4,insulated NC,isolated clock sidecar,HOLD,B1314,harness / termination RFQ
+head,EN_DRIVE_N,Carrier.J9005.1,SharedHead.R2504.2,Primary guard sink only. DNP R2504,HOLD,B-EN,harness / termination RFQ

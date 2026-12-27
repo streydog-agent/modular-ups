@@ -1,5 +1,7 @@
 # Auxiliary power in the occupied kit
 
+**Current cold start.** See the [module 1 interface and Cincon carrier](Startup.md), [native assembly](Startup.FCStd) and [STEP](Startup.step). The startup model replaces the former carrier, bridge and leads and changes S01, S03 and H03. The geometry below supplies the remaining context and keepouts.
+
 **HOLD · zero units, zero energy.** The checks below establish room for selected packages, inserts and lead gauges. No auxiliary insert has approved conductors, tooling, insulation, mounting or thermal performance. The original battery, brake, disconnect, field-service and stored-energy restrictions all remain in force.
 
 ![The tee drive and fan supply above two independent head converters, shown loose at a common scale](views/Auxiliary.png)

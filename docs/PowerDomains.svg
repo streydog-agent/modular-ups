@@ -127,7 +127,7 @@
 </g>
 </g>
 <g id="collector-and-transfer" transform="translate(0 0)">
-<text x="56" y="195" font-size="26" fill="#135D91" font-weight="bold">Run input</text>
+<text x="56" y="195" font-size="26" fill="#135D91" font-weight="bold">Startup and run</text>
 <text x="889" y="194" font-size="21" fill="#486172" text-anchor="end">Carrier U2501 appears once as U91001</text>
 <path d="M943 260 L890 260" fill="none" stroke="#135D91" stroke-width="4" stroke-linejoin="round"/>
 <path d="M883 260 l12.0 6.6000000000000005 l0.0 -13.200000000000001 Z" fill="#135D91" stroke="#135D91" stroke-width="1" stroke-linejoin="round"/>
@@ -146,25 +146,29 @@
 <text x="218.5" y="283.0" font-size="20" fill="#135D91" text-anchor="middle">RUN_IN   /   guard U91011</text>
 <path d="M218 298 L218 305" fill="none" stroke="#135D91" stroke-width="3" stroke-linejoin="round"/>
 <path d="M218 311 l6.6000000000000005 -12.0 l-13.200000000000001 0.0 Z" fill="#135D91" stroke="#135D91" stroke-width="1" stroke-linejoin="round"/>
-<g id="U91001" transform="translate(0 0)">
-<rect x="56" y="315" width="325" height="76" fill="#006E68" rx="7"/>
-<text x="72" y="361" font-size="24" fill="#FFFFFF" font-weight="bold">U91001</text>
-<path d="M179 331 L179 375" fill="none" stroke="#7AC0B7" stroke-width="1.5" stroke-linejoin="round"/>
-<text x="280.0" y="350" font-size="23" fill="#FFFFFF" font-weight="bold" text-anchor="middle">12 V   /   RUN12</text>
-<text x="280.0" y="376" font-size="19" fill="#FFFFFF" text-anchor="middle">Carrier</text>
-</g>
-<path d="M385 353 L447 353" fill="none" stroke="#006E68" stroke-width="4" stroke-linejoin="round"/>
-<path d="M453 353 l-12.0 -6.6000000000000005 l0.0 13.200000000000001 Z" fill="#006E68" stroke="#006E68" stroke-width="1" stroke-linejoin="round"/>
-<rect x="459" y="315" width="229" height="173" fill="#DEF2EE" rx="8"/>
-<text x="573" y="359" font-size="26" fill="#006E68" font-weight="bold" text-anchor="middle">U91000</text>
-<text x="573" y="395" font-size="22" fill="#006E68" text-anchor="middle">Transfer and</text>
-<text x="573" y="422" font-size="22" fill="#006E68" text-anchor="middle">hold-up</text>
-<text x="573" y="461" font-size="20" fill="#006E68" font-weight="bold" text-anchor="middle">XFER_OK</text>
+<g id="input-selection">
+<rect x="56" y="315" width="325" height="76" fill="#E5F0F8" rx="7"/>
+<text x="218.5" y="348" font-size="23" fill="#135D91" font-weight="bold" text-anchor="middle">Two-pole selection</text>
+<text x="218.5" y="376" font-size="19" fill="#135D91" text-anchor="middle">Open both before closing</text>
+<path d="M385 353 L447 353" fill="none" stroke="#006E68" stroke-width="4"/>
+<path d="M453 353 l-12 -7 v14 Z" fill="#006E68"/>
 <rect x="56" y="412" width="325" height="76" fill="#EFEAF7" rx="7"/>
-<text x="218.5" y="446.0" font-size="23" fill="#65448B" font-weight="bold" text-anchor="middle">J91005   /   cold input</text>
-<text x="218.5" y="473.0" font-size="20" fill="#65448B" text-anchor="middle">Isolated, two-pole supply</text>
-<path d="M385 450 L447 450" fill="none" stroke="#65448B" stroke-width="4" stroke-linejoin="round"/>
-<path d="M453 450 l-12.0 -6.6000000000000005 l0.0 13.200000000000001 Z" fill="#65448B" stroke="#65448B" stroke-width="1" stroke-linejoin="round"/>
+<text x="218.5" y="445" font-size="23" fill="#65448B" font-weight="bold" text-anchor="middle">S01 only   /   11–31.5 V</text>
+<text x="218.5" y="472" font-size="20" fill="#65448B" text-anchor="middle">F9671 • J9671 to J91005</text>
+<path d="M218 412 V396" stroke="#65448B" stroke-width="4"/>
+<path d="M218 393 l-7 12 h14 Z" fill="#65448B"/>
+</g>
+<g id="U91001">
+<rect x="459" y="315" width="229" height="84" fill="#006E68" rx="7"/>
+<text x="573" y="340" font-size="21" fill="#FFFFFF" font-weight="bold" text-anchor="middle">U91001</text>
+<text x="573" y="365" font-size="19" fill="#FFFFFF" text-anchor="middle">CQB100W8-36S12N</text>
+<text x="573" y="388" font-size="18" fill="#FFFFFF" text-anchor="middle">9–75 V to 12 V</text>
+<path d="M573 399 V414" stroke="#006E68" stroke-width="3"/>
+<path d="M573 417 l-7 -12 h14 Z" fill="#006E68"/>
+<rect x="459" y="420" width="229" height="68" fill="#DEF2EE" rx="8"/>
+<text x="573" y="448" font-size="21" fill="#006E68" font-weight="bold" text-anchor="middle">U91000</text>
+<text x="573" y="475" font-size="19" fill="#006E68" text-anchor="middle">Protected output</text>
+</g>
 <rect x="716" y="314" width="208" height="76" fill="#F1F6F7" rx="7"/>
 <text x="820.0" y="348.0" font-size="23" fill="#112F40" font-weight="bold" text-anchor="middle">NT91001</text>
 <text x="820.0" y="375.0" font-size="18" fill="#112F40" text-anchor="middle">HEAD_RET_SHARED</text>
@@ -256,10 +260,10 @@
 <path d="M56 144 L1624 144" fill="none" stroke="#D1DFE3" stroke-width="2" stroke-linejoin="round"/>
 <g id="positive-and-return" transform="translate(0 0)">
 <text x="56" y="200" font-size="31" fill="#112F40" font-weight="bold">Battery and 48 V path</text>
-<text x="1624" y="199" font-size="22" fill="#486172" text-anchor="end">X9633 must prove all four battery contacts. Keep the raw negatives separate.</text>
+<text x="1624" y="199" font-size="22" fill="#486172" text-anchor="end">R9670 measures total draw. Only the head can actuate the fused J9671 pair.</text>
 <rect x="56" y="227" width="225" height="80" fill="#FFF1DC" rx="7"/>
 <text x="168.5" y="263.0" font-size="23" fill="#A44710" font-weight="bold" text-anchor="middle">J101   /   battery</text>
-<text x="168.5" y="290.0" font-size="20" fill="#A44710" text-anchor="middle">X9630   •   both poles</text>
+<text x="168.5" y="290.0" font-size="20" fill="#A44710" text-anchor="middle">R9670   /   X9630</text>
 <path d="M284 267.0 L310 267.0" fill="none" stroke="#135D91" stroke-width="3" stroke-linejoin="round"/>
 <path d="M316 267.0 l-12.0 -6.6000000000000005 l0.0 13.200000000000001 Z" fill="#135D91" stroke="#135D91" stroke-width="1" stroke-linejoin="round"/>
 <rect x="321" y="227" width="250" height="80" fill="#FFF1DC" rx="7"/>

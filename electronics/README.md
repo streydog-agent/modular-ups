@@ -35,7 +35,7 @@ Open [Disconnect](interfaces/Disconnect/Disconnect.kicad_pro) and select **Fuses
 
 * Use the [Supervisor pins](Supervisor/Pins.csv), [parts](Supervisor/Parts.csv) and [faults](Supervisor/Faults.csv) to identify its 224 positions. Ten links must stay omitted. The project uses simplified package models.
 * The nine [front lands](ClockHead/FrontPads.csv) leave clearance for [ClockHead leads](ClockHead/Leads.csv). J3804 receives 3.3 V and reset. J3805 takes the separate floating 5 V feed. Keep their return domains isolated.
-* [Carrier pads](Carrier/Pads.csv) and [routes](Carrier/Routes.csv) locate the rear connections. Keep R2504 open. The [installed model](../mechanical/parts/Installed.step) includes bridge and cable exits. Its origin is already in the controller frame.
+* [Carrier pads](Carrier/Pads.csv) and [routes](Carrier/Routes.csv) locate five rear connections. The [updated carrier](drawings/Carrier-Schematic.pdf) uses the 9–75 V Cincon, with guarded negative enable and both force paths widened to 3 mm. Keep R2504 open. Refer to the [new FreeCAD study](../mechanical/Startup.md) for fit. The old Installed.step shows the earlier brick and bridge.
 * [Tail leads](Tail/Leads.csv) and [parts](Tail/parts.csv) cover the passive combined termination board. R1803 and R1301 each terminate one independent bus at 120 Ω. R1302 and R1303 code HEALTH and DOCK at 2.20 kΩ and 3.32 kΩ. Keep the returns separate.
 
 ### Offline checks
