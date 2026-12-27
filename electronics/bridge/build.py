@@ -66,7 +66,7 @@ def native(all_pages, write):
     project = json.loads(pro.read_text())
     sheets = [x for x in project['sheets'] if not x[1].startswith('Bridge')]
     assert [t[1] for t in sheets[:4]] == ['SharedStation','StartTap','TapSense','TapPermit']
-    assert sheets[0][0] == ROOT and [t[1] for t in sheets[4:]] == ['SensePeak','SenseHalt']
+    assert sheets[0][0] == ROOT and [t[1] for t in sheets[4:]] == ['SensePeak','SenseHalt','SensePack','SenseProof']
     project['sheets'] = sheets[:4] + [[path(s.name),s.name] for s in all_pages] + sheets[4:]
     sync(pro,json.dumps(project,indent=2)+'\n',write)
     prior = root.read_text()

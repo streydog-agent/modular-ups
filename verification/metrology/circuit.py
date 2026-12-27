@@ -201,5 +201,9 @@ def halt():
     return s
 
 
+sys.path.insert(0,str(HERE.parent/'pack-limit'))
+
+
 def pages():
-    return [peak(),halt()]
+    from pack import pack_pages
+    return [peak(),halt(),*pack_pages()]

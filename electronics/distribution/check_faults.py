@@ -180,7 +180,7 @@ def station_contract(name):
 
 BRIDGE = dict(station_contract('BridgePins.csv'))
 SENSE = dict(station_contract('SensePins.csv'))
-SENSE_PAGES = {'SensePeak','SenseHalt'}
+SENSE_PAGES = {'SensePeak','SenseHalt','SensePack','SenseProof'}
 assert {Path(v[0]).stem for v in SENSE.values()} == SENSE_PAGES
 BRIDGE_PAGES = {'BridgeCore', 'BridgeHalt', 'BridgeGuardA', 'BridgeGuardB', 'BridgeStores'}
 STATION_PAGES = BRIDGE_PAGES | SENSE_PAGES | (TAP.keys() - {'TapWitness'})

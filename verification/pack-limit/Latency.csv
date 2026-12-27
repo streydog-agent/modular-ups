@@ -1,0 +1,14 @@
+case,initial_us,evaluate_us,drop_VALID_us,plus_10us_cut_us,rise_at_15mA_us_A,basis,authorized_J,status
+S4_or_Hardware,0,0,0.08,10.08,0.1512,separate_actual_post_timing,0,HOLD
+real_K1_comparator,1.5,0.05,1.63,11.63,0.17445,slew_to_OD_then_logic,0,HOLD
+missing_identity,0,0,0.08,10.08,0.1512,async_contact,0,HOLD
+wrong_period,10.06,7,18.14,28.14,0.4221,edge_ISR,0,HOLD
+missing_edge,516,5,522.08,532.08,7.9812,TCB1_foreground,0,HOLD
+missing_ADC,453,453,907.08,917.08,13.7562,sample_to_decision,0,HOLD
+wrong_duty,906,453,1360.08,1370.08,20.5512,first_frame_transition,0,HOLD
+halted_host,2265,453,2719.08,2729.08,40.9362,last_matching_dwell,0,HOLD
+halted_guard,0,1550,1550.08,1560.08,23.4012,unconditional_pulse_expiry,0,HOLD
+stuck_average,8607,453,9061.08,9071.08,136.0662,filter_disagreement,0,HOLD
+characterization_expired,3000,0,3000.08,3010.08,45.1512,external_timed_seal,0,HOLD
+manual_reset,0,1,1.08,11.08,0.1662,MR_to_RESET_installed,0,HOLD
+undervoltage,0,30,30.08,40.08,0.6012,SENSE_to_RESET_installed,0,HOLD

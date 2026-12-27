@@ -25,6 +25,8 @@ def lots():
         base='../electronics/distribution/'
         parts={r['Ref']:r for r in data(base+'SharedStation/'+page+'Parts.csv')}
         for item in data(base+'Assembly/'+page+'Delta.csv'):
+            if tag=='M1' and item['Sheet'] not in ('SensePeak','SenseHalt'):
+                continue
             if item['Action']!='ADD':
                 continue
             ref=item['Ref']

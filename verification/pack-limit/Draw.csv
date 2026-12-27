@@ -1,0 +1,10 @@
+item,V3V3_mA,basis,group,authorized_J,status
+retained U307 and U8401,6.4,3.2 mA max apiece at zero differential,retained,0,HOLD
+retained U531 and switch,0.25,existing circuit allowance excluding U532 on V5,retained,0,HOLD
+U98300 active,10,CPU at 10 MHz ADC and dynamic IO screen,new,0,HOLD
+three dividers and datum,0.95,"REF35300 + 3 V into 10.787k,25k,19.76k plus bias",new,0,HOLD
+logic,0.5,fault gates plus three analog switches over temperature,new,0,HOLD
+U98208 and U98301,0.25,comparators and POR,new,0,HOLD
+U98302,0.45,active state and retrigger loss,new,0,HOLD
+eleven pull currents,3.811111111,simultaneous high or loaded pulls,new,0,HOLD
+challenge,5,additional injection pulse only,test_only,0,HOLD

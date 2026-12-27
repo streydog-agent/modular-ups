@@ -59,7 +59,7 @@ def projects(files):
     distribution = {'SharedHead': ('ColdSwitch', 'CarrierFeed', 'Rail5', 'Rail3V3', 'Rail10V5', 'TapWitness', 'HeadIO', 'HeadOV'),
                     'SharedStation': ('StartTap', 'TapSense', 'TapPermit', 'BridgeCore', 'BridgeHalt',
                                       'BridgeGuardA', 'BridgeGuardB', 'BridgeStores',
-                                      'SensePeak', 'SenseHalt')}
+                                      'SensePeak', 'SenseHalt', 'SensePack', 'SenseProof')}
     for name, children in distribution.items():
         base = DISTRIBUTION / name
         required.update([base/f'{name}.kicad_pro', base/'sym-lib-table'])

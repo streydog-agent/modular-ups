@@ -1,9 +1,98 @@
 Board,Ref,Input,Old_value,Action,MPN,Compact_qty,Sheet,Role,Status
+Control,C537,Control,100n stable,SUPERSEDE,C0805C104K5RACTU,3,SensePack,Retain 0805. Verify biased capacitance,HOLD
+Control,C8404,Control,100n X7R,SUPERSEDE,C0603C104K5RACTU,3,SensePack,Qualify effective capacitance against both loads,HOLD
+Control,C98200,,,ADD,C0603C104K5RACTU,3,SensePack,Local bypass,HOLD
+Control,C98201,,,ADD,C0603C104K5RACTU,3,SensePack,Local bypass,HOLD
+Control,C98202,,,ADD,C0603C105K4RACTU,3,SensePack,Verify 3 V datum stability with all sense departures,HOLD
+Control,C98203,,,ADD,C0603C104K5RACTU,3,SensePack,At U307.6,HOLD
+Control,C98204,,,ADD,C0603C104K5RACTU,3,SensePack,Local bypass,HOLD
+Control,C98205,,,ADD,C0603C104K5RACTU,3,SensePack,Local bypass,HOLD
+Control,C98208,,,ADD,C0603C104K5RACTU,3,SensePack,Local bypass,HOLD
+Control,C98300,,,ADD,C0603C104K5RACTU,3,SenseProof,Local bypass,HOLD
+Control,C98301,,,ADD,C0603C104K5RACTU,3,SenseProof,Local bypass,HOLD
+Control,C98302,,,ADD,C0603C104K5RACTU,3,SenseProof,Local bypass,HOLD
+Control,C98303,,,ADD,C0805C104K5RACTU,3,SenseProof,Qualify actual output pulse over voltage and temperature,HOLD
+Control,C98305,,,ADD,C0603C104K5RACTU,3,SenseProof,Local bypass,HOLD
+Control,C98306,,,ADD,C0603C104K5RACTU,3,SenseProof,Local bypass,HOLD
+Control,C98307,,,ADD,C0603C104K5RACTU,3,SenseProof,Local bypass,HOLD
+Control,C98308,,,ADD,C0603C104K5RACTU,3,SenseProof,Local bypass,HOLD
+Control,C98309,,,ADD,C0603C104K5RACTU,3,SenseProof,Local bypass,HOLD
+Control,C98310,,,ADD,C0603C104K5RACTU,3,SenseProof,Local bypass,HOLD
+Control,Q98200,,,ADD,BSS138W-7-F,3,SensePack,Verify low at Q98200.3 with 3 V drive before proof,HOLD
+Control,R541,Control,10k0 0.1%,SUPERSEDE,RT0603BRD0710KL,3,SensePack,Retain one millisecond nominal,HOLD
+Control,R8401,Control,1R 0.1%,SUPERSEDE,RT0603BRD071RL,3,SensePack,Control. Retain shunt lead at TP8401,HOLD
+Control,R8402,Control,1R 0.1%,SUPERSEDE,RT0603BRD071RL,3,SensePack,Control. Retain shunt lead at TP8402,HOLD
+Control,R8403,Control,10k0 0.1%,SUPERSEDE,RT0603BRD0710KL,3,SensePack,Zero duty on open PA9,HOLD
+Control,R8404,Control,10k0 0.1%,SUPERSEDE,RT0603BRD0710KL,3,SensePack,Retain one millisecond nominal,HOLD
 Control,R98050,,,ADD,CRCW25121K50FKEGHP,3,SensePeak,Select matched power pair at shunt and receiver,HOLD
 Control,R98054,,,ADD,CRCW25121K50FKEGHP,3,SensePeak,Select matched power pair at shunt and receiver,HOLD
+Control,R98200,,,ADD,RT0603BRD074K99L,3,SensePack,Force a real U531 crossing while cold and inhibited,HOLD
+Control,R98210,,,ADD,RT0603BRD07787RL,3,SensePack,Illustrative H build only. Substitute the qualified pack resistor,HOLD
+Control,R98211,,,ADD,RT0603BRD0710KL,3,SensePack,Missing programmed resistor pulls low,HOLD
+Control,R98212,,,ADD,RT0603BRD0710KL,3,SensePack,"Fixed pilot ceiling, H startup only",HOLD
+Control,R98213,,,ADD,RT0603BRD0715KL,3,SensePack,Pilot divider,HOLD
+Control,R98214,,,ADD,RC0603FR-071ML,3,SensePack,Receiver pull-down. Include divider loading,HOLD
+Control,R98215,,,ADD,RT0603BRD0710KL,3,SensePack,Independent reverse veto threshold,HOLD
+Control,R98216,,,ADD,RT0603BRD079K76L,3,SensePack,Near −0.18 A. Characterize reversal elsewhere,HOLD
+Control,R98217,,,ADD,RC0603FR-07470RL,3,SensePack,Cold challenge pulls the upper threshold only downward,HOLD
+Control,R98218,,,ADD,RC0603FR-0710KL,3,SensePack,No injection without active drive,HOLD
+Control,R98300,,,ADD,RC0603FR-071KL,3,SenseProof,"Series ADC input. Check leakage, kicks and open lead at PACK_SET",HOLD
+Control,R98301,,,ADD,RC0603FR-071KL,3,SenseProof,"Series ADC input. Check leakage, kicks and open lead at POST_AVG",HOLD
+Control,R98302,,,ADD,RC0603FR-071KL,3,SenseProof,"Series ADC input. Check leakage, kicks and open lead at POST_I",HOLD
+Control,R98303,,,ADD,RC0603FR-071KL,3,SenseProof,"Series ADC input. Check leakage, kicks and open lead at IBAT_FAST",HOLD
+Control,R98304,,,ADD,RC0603FR-071KL,3,SenseProof,"Series ADC input. Check leakage, kicks and open lead at K_REF3",HOLD
+Control,R98305,,,ADD,RC0603FR-071KL,3,SenseProof,"Series ADC input. Check leakage, kicks and open lead at BR_REF",HOLD
+Control,R98306,,,ADD,RC0603FR-071KL,3,SenseProof,"Series ADC input. Check leakage, kicks and open lead at PROFILE_LIM",HOLD
+Control,R98307,,,ADD,RC0603FR-071KL,3,SenseProof,"Series ADC input. Check leakage, kicks and open lead at K_HIGH",HOLD
+Control,R98310,,,ADD,RC0603FR-0710KL,3,SenseProof,Default low at local proof input,HOLD
+Control,R98311,,,ADD,RC0603FR-0710KL,3,SenseProof,Default low at local proof input,HOLD
+Control,R98312,,,ADD,RC0603FR-0710KL,3,SenseProof,Default low at local proof input,HOLD
+Control,R98313,,,ADD,RC0603FR-0710KL,3,SenseProof,Default low at local proof input,HOLD
+Control,R98314,,,ADD,RC0603FR-071KL,3,SenseProof,Actual TP8403 through passive tap to PC2,HOLD
+Control,R98315,,,ADD,RC0603FR-07100KL,3,SenseProof,Open tap loses edges,HOLD
+Control,R98316,,,ADD,RC0603FR-0710KL,3,SenseProof,Local open drain pull-up,HOLD
+Control,R98317,,,ADD,RC0603FR-071KL,3,SenseProof,Independent challenge to station PF1. Verify partial power,HOLD
+Control,R98318,,,ADD,RC0603FR-0710KL,3,SenseProof,Default low at PF1,HOLD
+Control,R98319,,,ADD,RC0603FR-0710KL,3,SenseProof,Retriggerable pulse timing,HOLD
+Control,R98320,,,ADD,RC0603FR-0710KL,3,SenseProof,"No software, no pulses",HOLD
+Control,R98321,,,ADD,RC0603FR-0710KL,3,SenseProof,One fresh rising edge required,HOLD
+Control,R98322,,,ADD,RC0603FR-0710KL,3,SenseProof,Default inhibit at U90109.6,HOLD
+Control,R98323,,,ADD,RC0603FR-0710KL,3,SenseProof,Missing inverter holds the latch open,HOLD
+Control,R98324,,,ADD,RC0603FR-0710KL,3,SenseProof,Hold manual reset asserted on guard reset or disconnect,HOLD
+Control,U307,Raw,INA241A4IDDFR,SUPERSEDE,INA241A4IDDFR,3,SensePack,"New split reference, 1.5 V zero. Remove BOTH REF025 traces",HOLD
+Control,U308,Raw,RFQ-U308,DNP,DNP,0,SenseProof,U98208 and U98306 replace the single comparator block,HOLD
+Control,U531,Control,TLV3201DBVR,SUPERSEDE,TLV3201AIDBVR,3,SensePack,High to stop through U634.12 and U90103.2,HOLD
+Control,U8401,Control,INA241A3IDDFR,SUPERSEDE,INA241A3IDDFR,3,SensePack,"Positive current, 100 mV/A",HOLD
+Control,U8402,Control,SN74LVC1G3157DCKR,SUPERSEDE,SN74LVC1G3157DCKR,3,SensePack,"Existing reference switch, high selects B2",HOLD
+Control,U90108,Station,RFQ-U,DNP,DNP,0,SenseProof,"U98300 plus physical ladder, test, watchdog and latched inhibit",HOLD
+Control,U98200,,,ADD,SN74LVC1G3157DCKR,3,SensePack,Challenge only raises POST_AVG. B1 intentionally isolated,HOLD
+Control,U98201,,,ADD,REF35300QDBVR,3,SensePack,Independent 3 V datum on SAFE3,HOLD
+Control,U98204,,,ADD,SN74LVC1G3157DCKR,3,SensePack,Select pilot unless the independent starter isolation proof is high,HOLD
+Control,U98205,,,ADD,SN74LVC1G3157DCKR,3,SensePack,Select pilot unless the independent starter isolation proof is high,HOLD
+Control,U98208,,,ADD,TLV3202AIDGKR,3,SensePack,"Replaces U308. A trips high on excessive positive current, B low on reverse",HOLD
+Control,U98300,,,ADD,ATTINY1627-MUR,3,SenseProof,Local supervised setting check. No clock or permission until tested,HOLD
+Control,U98301,,,ADD,TPS3808G33DBVR,3,SenseProof,Supply veto clears hardware watchdog. Inspect CT time,HOLD
+Control,U98302,,,ADD,SN74LVC1G123DCTR,3,SenseProof,Retrigger from qualified positive PC0 edges only. Screen width,HOLD
+Control,U98305,,,ADD,SN74LVC1G04DCKR,3,SenseProof,Direct hardware inhibit on any injection request,HOLD
+Control,U98306,,,ADD,SN74LVC1G04DCKR,3,SenseProof,Veto on U98208 forward pickup,HOLD
+Control,U98307,,,ADD,SN74LVC1G11DCKR,3,SenseProof,All current paths must be in range,HOLD
+Control,U98308,,,ADD,SN74LVC1G11DCKR,3,SenseProof,Independent pack and session permission,HOLD
+Control,U98309,,,ADD,SN74LVC1G11DCKR,3,SenseProof,Asynchronous latched cutoff,HOLD
+Control,U98310,,,ADD,SN74LVC1G74DCUR,3,SenseProof,Clear low dominates. Require new arm edge after a cold challenge,HOLD
 Control,X98050,,,ALIAS,EXISTING,0,SensePeak,Control departures after both 1k50 resistors,HOLD
 Control,X98130,,,ALIAS,EXISTING,0,SenseHalt,TP8401 and TP8402 then R8401 and R8402 to U8401.8 and .1 respectively,HOLD
 Control,X98131,,,ALIAS,EXISTING,0,SenseHalt,TP1203 and TP1202 then R530 and R531 to U505.8 and .1 respectively,HOLD
+Control,X98200,,,ALIAS,EXISTING,0,SensePack,R721/2 with C721/2 into U701.10 and .17. TP1216 also to U634.12 and U90103.2,HOLD
+Control,X98201,,,ALIAS,EXISTING,0,SensePack,Copper from X9605.3. Separate retained SAFE3 spur with its own continuity proof,HOLD
+Control,X98202,,,ALIAS,EXISTING,0,SensePack,Direct TP8403 actual switch input. U532 is the existing REF5025EID on V5,HOLD
+Control,X98203,,,ALIAS,EXISTING,0,SensePack,"SH_C from Front. Keep R402.1 and TP403.1 at E+, U401.19 and TP403.2 at E−",HOLD
+Control,X98204,,,ALIAS,EXISTING,0,SensePack,R311 input now centered at 1.5 V. U90147 fault is active high,HOLD
+Control,X98300,,,ALIAS,EXISTING,0,SenseProof,"U309.4 and U90142.15. Active high only with current physical profile, identity and transfer state",HOLD
+Control,X98301,,,ALIAS,EXISTING,0,SenseProof,Two independent normally open dry proofs to own SAFE3. Confirm both starter poles and measured zero,HOLD
+Control,X98302,,,ALIAS,EXISTING,0,SenseProof,Remap PF1 from NC to high-impedance input. PA9 remains the measured PWM output,HOLD
+Control,X98303,,,ALIAS,EXISTING,0,SenseProof,Actual inverter and active high proof. Other stops and U90111.1 stay independent,HOLD
+Control,X98304,,,ALIAS,EXISTING,0,SenseProof,Required independent #14 cut of both B1 witnesses and actual gate energy. No physical implementation claimed,HOLD
+Mount,R401,Front,OPEN,SUPERSEDE,CSS4J-4026R-1L00F,3,SensePack,Trial only. 75 ppm/K versus original 50 ppm/K ceiling,HOLD
 Power,C98001,,,ADD,C1206C106K3RACTU,3,SensePeak,Verify biased capacitance and shunt stability,HOLD
 Power,C98002,,,ADD,C0603C104K5RACTU,3,SensePeak,Differential local bypass,HOLD
 Power,C98004,,,ADD,C0603C104K5RACTU,3,SensePeak,Differential local bypass,HOLD

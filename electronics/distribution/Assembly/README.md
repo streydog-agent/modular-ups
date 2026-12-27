@@ -62,3 +62,7 @@ python3 -B electronics/distribution/Assembly/build.py --check --cad /tmp/ups-sha
 ~~~
 
 The quick check regenerates native files in temporary storage and checks [hashes](Sources.csv), quantities, routes and limits. The CAD check also exports fresh XML and DNP-filtered BOMs, verifies key pins and runs full-severity ERC plus DRC and schematic parity on the two revised PCBs. Open each project with its local libraries. KiCad keeps DNP components and pads in XML. Use the DNP flag and the filtered BOM. Never derive a stencil or assembly program from these files. Review intentional changes before refreshing the CSV results with `--write`. No routed harness, replacement isolation circuit or fabrication approval is implied by a clean replay.
+
+## K1 physical setting overlay
+
+Apply [SenseDelta ordering](SenseDelta.csv) once after the base population and B1. The [SensePack](../SharedStation/SensePack.kicad_sch) and [SenseProof](../SharedStation/SenseProof.kicad_sch) sheets replace U308 and U90108 RFQ blocks and reissue twelve existing positions. The [K1 review](../../../verification/pack-limit/README.md) contains the signed pickup changes, challenge protocol, unassigned sites and inhibited guards. No generated assembly copy implements these connections. R401 changes the old .3 and .4 assignments. U307 must lose both REF025 connections. Station U701.6 is still NC until physically remapped. Do not mate or power either variant.

@@ -4,6 +4,7 @@ from collections import Counter
 import json
 from materials import WSK, footprint
 from circuit import EXTERNAL, LOCAL, KELVIN, PROJ, EL, ROOT, pages, path
+from pack import BASE, REMOVED, COMMON, PAGES
 from capture import eff, label, read, rows, segment, sync, uid, xy
 
 ASSEMBLY=PROJ.parent/'Assembly'
@@ -119,21 +120,29 @@ def registers(all_pages,write):
     parts,pins,delta=[],[],[]
     old={r['reference']:(r['board'],r['value']) for r in read(EL/'Parts.csv')}
     old.update({r['Ref']:('B1',r['Value']) for r in read(PROJ/'BridgeParts.csv')})
+    old.update({r['Ref']:(r['Assembly'],r['MPN']) for r in read(EL/'interfaces/Parts.csv')
+                if r['Ref'] in ('R401','U307',*REMOVED)})
     cross=Counter()
     for s in all_pages:
         for ref,i in s.items.items():
             count=int(i.kind=='BUY')
-            assert ref not in old and i.kind in ('ALIAS','BUY') and i.mpn,ref
+            assert i.kind in ('ALIAS','BUY') and i.mpn,ref
+            source,prior=old.get(ref,('',''))
+            assert source==BASE.get(ref,''),ref
+            action='SUPERSEDE' if source else 'ADD' if count else i.kind
             parts.append((ref,i.mpn,count,i.package,'HOLD',i.role,s.name,i.value,i.package,i.source))
             pins.append((s.name,ref,ordered(s,i)))
-            delta.append((s.side[ref],ref,'','','ADD' if count else i.kind,i.mpn,3*count,s.name,i.role,'HOLD'))
+            delta.append((s.side[ref],ref,source,prior,action,i.mpn,3*count,s.name,i.role,'HOLD'))
         cross.update(set(net for item in s.items.values() for _,_,net,_ in item.pin if net in s.globals))
-    assert {k for k,v in cross.items() if v==1}==EXTERNAL and set(cross)==LOCAL|EXTERNAL
+    for ref,(source,role) in REMOVED.items():
+        assert old[ref][0]==source
+        delta.append(('Control',ref,source,old[ref][1],'DNP','DNP',0,PAGES[1],role,'HOLD'))
+    assert {k for k,v in cross.items() if v==1}==EXTERNAL and set(cross)==LOCAL|EXTERNAL|COMMON
     assert len(set(r[1] for r in delta))==len(delta)
     sync(PROJ/'SenseParts.csv',rows('Ref Candidate_MPN Units_per_station Grade_or_task Status Role Sheet Value Package Source'.split(),parts),write)
     sync(PROJ/'SensePins.csv',rows(('Sheet','Ref','Pin_order'),pins),write)
     sync(ASSEMBLY/'SenseDelta.csv',rows('Board Ref Input Old_value Action MPN Compact_qty Sheet Role Status'.split(),sorted(delta)),write)
-    print(f'M1    {len(parts)} entries, {sum(t[2] for t in parts)} packages per station and {sum(len(t[2].split()) for t in pins)} terminals. HOLD.')
+    print(f'M1 / K1    {len(parts)} entries, {sum(t[2] for t in parts)} packages per station and {sum(len(t[2].split()) for t in pins)} terminals. HOLD.')
 
 
 def run(write=False):
