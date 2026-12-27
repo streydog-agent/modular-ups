@@ -1,8 +1,10 @@
 # CAN FD, cold commissioning and pilot transfer
 
+**Decision scope.** The [current evidence rule](../../../docs/requirements.md#evidence-for-decisions) applies. Earlier trial values and verdicts below describe the modeled population. Derive operating limits and circuit choices from current evidence.
+
 **Engineering HOLD, 0 W, 0 J.** This is an offline design check for #57. Keep all existing inhibits open. No hardware access, firmware image, connection, commissioning, test or AC permission. The three-station candidate needs a measured harness and a physical shutdown path. Four and six stations are cold extension studies with the same 450 W inverter ceiling. Neither length is enabled by the installed clock logic.
 
-The [1 ms schedule](Timeline.csv) uses one atomic [V4 command](../../../docs/specification.md) and budgets a separate, optional timing witness. Under the assumptions below, one failed command and one repeat leave **9 µs before freeze**. The oldest aligned voltage sample is **583 µs** at compare and **593.051 µs** including the next full PWM period. Physical input lag, asynchronous change, estimation and settling remain separate. An unqualified readback, bus fault, missed deadline or stale proof requires a latched stop.
+The [1 ms schedule](Timeline.csv) uses one atomic [V4 command](../receive.c) and budgets a separate, optional timing witness. Under the assumptions below, one failed command and one repeat leave **9 µs before freeze**. The oldest aligned voltage sample is **583 µs** at compare and **593.051 µs** including the next full PWM period. Physical input lag, asynchronous change, estimation and settling remain separate. An unqualified readback, bus fault, missed deadline or stale proof requires a latched stop.
 
 ## Reproduce from the repository root
 

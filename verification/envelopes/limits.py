@@ -110,7 +110,11 @@ def project(x, slot=0):
     ident = dict(serial=serial, pack_id=10001+slot, profile_id=p["profile"], policy_revision=1)
     board = dict(id=45001, power_mode=2 if h["power_mw"] else 1, power_mw=h["power_mw"])
     u = x["programmed_ma"]
-    node = dict(**ident, board=board, slot=slot, firmware=1, calibration=1,
+    # Explicit host test conditions, shared with controls/replay_path.h.
+    path = dict(post_min_mv=10400, post_max_mv=31500, bus_min_mv=46000, bus_max_mv=50000,
+                loop_uohm=400, export_mw=2944000, rise_uv=190000, command_us=3000,
+                status_ms=60, diagnostic_ms=300)
+    node = dict(**ident, board=board, path=path, slot=slot, firmware=1, calibration=1,
                 policy=1 if u is None else 2, programmed_ma=u or 0,
                 **{k: p[k] for k in ("max_ma", "min_mv", "max_mv")})
     e = dict(**ident, board_id=board["id"], session=1, seq=1,
@@ -160,7 +164,7 @@ def limits(x, slot=0):
         return reject(why)
     if not e["verified"] or not e["fresh"] or e["revoked"] or e["age_us"] >= e["valid_for_us"]:
         return reject("evidence")
-    if not 10400 <= p["min_mv"] <= p["max_mv"] <= 31500 or not p["max_ma"]:
+    if not n["path"]["post_min_mv"] <= p["min_mv"] <= p["max_mv"] <= n["path"]["post_max_mv"] or not p["max_ma"]:
         return reject("identity")
     if not p["current_low_ma"] <= p["current_high_ma"]:
         return reject("measurement")
@@ -169,7 +173,7 @@ def limits(x, slot=0):
         return result
     if not p["min_mv"] <= p["post_low_mv"] <= p["loaded_high_mv"] <= p["max_mv"]:
         return reject("voltage")
-    if not 46000 <= e["branch_floor_mv"] <= 50000 or any(e[k] <= 0 for k in (
+    if not n["path"]["bus_min_mv"] <= e["branch_floor_mv"] <= n["path"]["bus_max_mv"] or any(e[k] <= 0 for k in (
             "bms_ma", "characterized_ma", "wiring_ma", "thermal_ma", "converter_ma",
             "branch_hot_ma", "reachable_command_ma", "auxiliary_high_ma", "tracking_ma", "floor_mv")):
         return reject("missing_bound")

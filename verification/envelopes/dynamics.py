@@ -5,7 +5,7 @@ import sys
 
 from limits import ROOT, limits, trial
 from replay import station
-from system import AC, BUS, C_MAX, C_MIN, DC_OHM, ETA, LAG, TAU, V_INV, budget, inverter
+from system import AC, BUS, C_MAX, C_MIN, DC_OHM, ETA, LAG, TAU, V_INV, historical_budget, inverter
 
 # Reuse only the DP2 piecewise-linear switching model, without its old system loads.
 sys.path.insert(0, str(ROOT / "verification/analysis"))
@@ -16,11 +16,11 @@ sys.path.pop(0)
 def waveforms():
     """Worst sampled values. Nominal matched inductance cannot bound an aged pair."""
     base = trial()
-    duty = budget([base]*3)
+    duty = historical_budget([base]*3)
     for mv, stress, point in product((24000, 26000, 28400), (False, True), ("run", "reserve", "cap")):
         x = station(mv)
         power = ((duty["head_demand_W"]+duty["transport_W"])/3 if point == "run"
-                 else duty["required_each_W"])
+                 else duty["historical_required_each_W"])
         cmd = (limits(x)["accepted_ma"] if point == "cap"
                else ceil(power*1e6/(mv*ETA)) + 100)
         spread = (7.2, 11.) if stress else (8.1, 11.)
@@ -98,7 +98,7 @@ def ripple():
 
 def loss():
     """Head only. Compare total load rejection with total source dropout."""
-    duty = budget([trial()]*3)
+    duty = historical_budget([trial()]*3)
     ceiling = 3*(6.3+1.)*50
     inv = inverter(.90, 0.)
     load_peak = duty["bias_bus_W"]+20+2*inv["inverter_W"]+DC_OHM*inv["inv_crest_A"]**2

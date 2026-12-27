@@ -31,7 +31,7 @@ An unverified waveform, zero rating or exhausted headroom blocks a positive requ
 | Bound | Calculation |
 | --- | --- |
 | Battery | Minimum of the pack rating, BMS or independent protection limit, characterized continuous limit under present conditions and voltage sag limit. Include pack ripple and pulse constraints in the characterization. |
-| Output | Multiply the allowable branch mean by the proven lower branch voltage. Use 46 V over the full bus window. A higher minimum requires proof through shutdown. Apply an additional power ceiling only when the assembly has a physical power constraint, including any existing power trip. |
+| Output | Multiply the allowable branch mean by the proven lower branch voltage. Prove this bound through shutdown. Apply an additional power ceiling only when the assembly has a physical power constraint, including any existing power trip. |
 | Converter | Minimum of the verified hot boost mean, the boost waveform limit and the output allowance divided by upper loaded battery voltage and upper conversion efficiency. Use 1000 permille for unity unless a tighter upper bound is proven. |
 | System | Minimum of post waveform limit, permitted wiring and contact current, hot input limit and converter allowance plus auxiliary upper current. |
 | Total post | Minimum of system, battery and applicable user limit. |
@@ -51,7 +51,7 @@ At cold enrollment supply an authenticated, revisioned program associated with t
 
 Changing the program or hardware specification requires a new cold session. A live reduction in pack capability or revocation invalidates an unsafe pending command immediately.
 
-Use [Rev D §§18 and 40](../../docs/specification.md) with the revised branch limits. In mV, mA and mΩ the sag ceiling is `I_low + floor(1000 × (V_low − max(V_profile_min, V_floor) − V_margin) / R_high)`. Reject a point below the protected floor or an observed upper current above the new limit. A voltage step can tighten the continuous limit. It cannot qualify a pack.
+Use the [characterized battery and hardware bounds](../../docs/requirements.md#battery-priority-and-runtime). In mV, mA and mΩ the sag ceiling is `I_low + floor(1000 × (V_low − max(V_profile_min, V_floor) − V_margin) / R_high)`. Reject a point below the protected floor or an observed upper current above the new limit. A voltage step can tighten the continuous limit. It cannot qualify a pack.
 
 ### Evidence and expiry
 
@@ -68,9 +68,9 @@ The calculation above is the pre-trip budget. Before accepting any active statio
 
 ## Cold command inspection
 
-[receive.c](receive.c) reads the 48-byte v4 command in [§38](../../docs/specification.md). It checks CRC-32C, exact next sequence including wrap, masks, unused slots, cold serial order, version, calibration, profile, phase and increasing session. The caller must retain the last session across reset, verify order out of band and enforce manual and dead-state proofs. A nonzero current command during unload is rejected as ambiguous. A missing acknowledgement trips. Until positive decay proof retain the larger of old and new commands at every station.
+[receive.c](receive.c) reads the 48-byte v4 command in [the host replay](network/README.md). It checks CRC-32C, exact next sequence including wrap, masks, unused slots, cold serial order, version, calibration, profile, phase and increasing session. The caller must retain the last session across reset, verify order out of band and enforce manual and dead-state proofs. A nonzero current command during unload is rejected as ambiguous. A missing acknowledgement trips. Until positive decay proof retain the larger of old and new commands at every station.
 
-Accumulate 64-bit µW rounded up per branch with the verified upper efficiency, a 46 V trunk floor, 0.4 mΩ per loop and head, 10 mV uncertainty and 190 mV remaining rise. The 2944 W ceiling bounds head current to 64 A. The C receiver alone cannot validate operating steps. Physical CAN timing, enrollment, periodic timeout source, status decoders, watchdog, contact proofs and disconnection hardware remain open.
+The receiver rounds branch power up in 64-bit µW. The caller must supply a consistent PathSpec for the entire cold roster, including the battery-side hardware window, bus window, loop resistance, export and rise bounds and expiry times. Missing or inconsistent inputs block admission. [Synthetic inputs](replay_path.h) reproduce the older tests only. Establish actual limits from the [installed path](../../docs/requirements.md#evidence-for-decisions). The receiver cannot validate the supplied ratings. Physical CAN timing, enrollment, timeouts, status decoders, watchdog, contact proofs and disconnection hardware remain open.
 
 ## Clock and handoff
 

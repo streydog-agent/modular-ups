@@ -183,17 +183,13 @@ def experiment(model,fn,tag,order='AAA',initial=46.65,demand=24.5,final=2.6,
             max_KCL_nA=np.max(out[:,4])*1e9,max_KKT_uV=np.max(out[:,5])*1e6)))
     lo,n,y,pulse,metrics=min(worst,key=lambda c:c[0])
     limits={k:(min if k.startswith('low_') else max)(a[4][k] for a in worst) for k in metrics}
-    good=min(limits[k] for k in ('low_head_V','low_tee_V','low_J104_V'))>=46.10
-    good &= max(limits['high_head_V'],limits['high_tee_V'],limits['high_J104_V'])<=49.535
-    good &= limits['high_local_V']<52.40 and limits['last_export_cell_us']<=35.
-    good &= limits['last_D503_us']<=35. and max(gates)<=8. and release<=20. and release+duration<=40.
     result=row(case=tag,order=order,phases=angles,h_ns=h*1e3,worst_trigger_us=n*h,
                initial_bank_V=initial,C_mF=c*.001,R_mohm=r*1e3,
                demand_A=demand,remaining_A=final,pre_low_V=min(head),pre_low_J104_V=np.min(taps),
                pre_pp_J104_V=max(np.ptp(taps,axis=0)),gate1_us=gates[0],gate2_us=gates[1],
                gate3_us=gates[2],freewheel=tail,open_us=cut,fall_us=fall,
                dock_open_us=release,dock_fall_us=duration,steady_A=np.sum(q.mean(axis=0)),
-               first_periodic_step_uV=check*1e6,**limits,screen='conducting_only' if good else 'refuse')
+               first_periodic_step_uV=check*1e6,**limits)
     trace=[]
     if record:
         low=np.argmin(y[:,9:12])//3

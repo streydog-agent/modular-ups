@@ -1,4 +1,5 @@
 /* Synthetic records for an offline current-budget comparison. No approved packs. */
+#include "replay_path.h"
 #include "monitor.h"
 #include <stdio.h>
 
@@ -15,7 +16,7 @@ static void show(const char *name, Node n, Evidence e) {
 int main(void) {
     Node n={.serial=1,.calibration=1,.firmware=1,.min_mv=15000,.max_mv=31500,
             .max_ma=15000,.pack_id=1001,.profile_id=1,.policy_revision=1,.policy=USE_QUALIFIED,
-            .board={.id=10,.post={10000,11000,15000},.boost={11000,12000,15500},
+            .path=REPLAY_PATH,.board={.id=10,.post={10000,11000,15000},.boost={11000,12000,15500},
                     .branch={7000,7200,8400},.power_mode=PHYSICAL_POWER,.power_mw=216000}};
     Evidence e={.serial=1,.pack_id=1001,.profile_id=1,.verified=true,.fresh=true,
         .characterized_ma=12000,.bms_ma=14000,.post_low_mv=17500,

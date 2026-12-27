@@ -34,6 +34,11 @@ def available(p,order,eta=.84):
     return a-1.860673
 
 
+def historical_allowance(available_w, restore_w):
+    """Original comparison columns only. Current recovery margin is unknown."""
+    return max(45., available_w*.1, restore_w)
+
+
 def power():
     rows = []
     for action,order,module in [('prior','AAA',trial('AAA')),('trial','AAA',trial('AAA')),
@@ -60,13 +65,14 @@ def power():
             demand = head+inv_w+wire+20.
             max_local = (1131.6+13.21*1.38)*1e-6+C_HV
             restore = .5*(.058752+3*max_local)*(48.**2-46.**2)/.095
-            reserve = max(45.,available_w*.1,restore)
+            reserve = historical_allowance(available_w,restore)
             spare = available_w-demand-reserve
             rows.append(row(case=action,order=order,mask=p['mask'],aux_eff=eta,boost_eff=boost,
                             inv_eff=inv,SYS12_W=aux,aux_primary_W=bias,bus_aux_W=head,
                             inv_loss_W=wire,load_W=demand,available_W=available_w,
+                            gross_headroom_W=available_w-demand,recovery_margin_W='',
                             reserve_W=reserve,spare_W=spare,
-                            screen='capacity_only' if spare>=0. else 'refuse'))
+                            historical_screen='capacity_only' if spare>=0. else 'refuse'))
     return rows
 
 
@@ -226,5 +232,6 @@ def stack():
         spare = .90*output-need
         yield row(case=name,AC_W=load,request_A=cmd,SYS12_W=RUN+extra,boost_floor=boost,
                   aux_floor=bias,inv_floor=inv,wire_mohm=wire*1e3,path_mohm=contact*1e3,
-                  floor_W=output,after_reserve_W=.9*output,need_W=need,spare_W=spare,
-                  screen='capacity_only' if spare>=0. else 'refuse')
+                  floor_W=output,gross_headroom_W=output-need,recovery_margin_W='',
+                  after_reserve_W=.9*output,need_W=need,spare_W=spare,
+                  historical_screen='capacity_only' if spare>=0. else 'refuse')

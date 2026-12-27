@@ -287,7 +287,6 @@ def replay(fine=False, tests=None, traces_for_events=False, uniform=False):
     result = []
     smallest = min(np.diff(mesh))*1.e3/TICKS
     for j,p in enumerate(cases):
-        okay = high[j,0] <= 52.4 and low[j,0] >= 46. and last[j,0] < 24.99 and floor[j,0]>p.post
         result.append(row(case=j,name=p.name,max_step_ns=1 if fine else 2,
             min_step_ns=smallest,intervals=len(mesh)-1,links=p.links,G=p.gyc,
             dumps=p.dumps,on_us=p.start,skew_us=p.lag,gate_us=p.off,edge_ns=p.slope*1000.,
@@ -307,5 +306,5 @@ def replay(fine=False, tests=None, traces_for_events=False, uniform=False):
             last_A=current[j,0],winding_end_mJ=final_coil[j,0],
             fw_residual_mJ=remaining[j,0],BE_fw_mJ=fw_loss[j,0],fw_error_nJ=fw_error[j,0]*1.e6,
             BE_loss_mJ=cap_error[j,0],error_nJ=error[j,0]*1.e6,
-            screen='waveform_only' if okay else 'refuse'))
+            end_V=u[j,0]))
     return result,traces

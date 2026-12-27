@@ -1,4 +1,4 @@
-"""L3.2 compact use of Rev D H02–04. All dimensions in mm and provisional.
+"""Compact inverter dock geometry. All dimensions in mm and provisional.
 
 Nominal interface planes at X=0 and X=86. Profiles reserve mating space only.
 The compact insert is a 90 x 64 fit assumption. Amphenol [31], pp. 6–8,

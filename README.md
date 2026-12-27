@@ -4,7 +4,7 @@
 
 **Schematics** · [Schematic index and board map](electronics/drawings/README.md) · [Battery station](electronics/drawings/SharedStation-Schematic.pdf) · [Controller](electronics/drawings/SharedHead-Schematic.pdf) · [Six PCB designs](electronics/drawings/Boards-Schematic.pdf)
 
-[Roadmap](docs/roadmap.md) · [Schematic freeze](https://github.com/streydog-agent/modular-ups/issues/89) · [Architecture review](docs/architecture-review.md) · [Interfaces](docs/interfaces.csv) · [Release decisions](docs/Signoff.csv)
+[Current objectives and evidence](docs/requirements.md#evidence-for-decisions) · [Roadmap](docs/roadmap.md) · [Schematic freeze](https://github.com/streydog-agent/modular-ups/issues/89) · [Architecture review](docs/architecture-review.md) · [Interfaces](docs/interfaces.csv) · [Release decisions](docs/Signoff.csv)
 
 The head has **one converter each for 12 V, 5 V, 3.3 V and 10.5 V** for the entire three-station kit. All three stations keep their battery-specific 48 V boost stage and two boards. There are no separate safety supplies. The new P2 bus negative is permanent. **K90011 is removed.** Both battery contactors still switch both poles.
 

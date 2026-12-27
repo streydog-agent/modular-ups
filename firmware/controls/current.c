@@ -13,7 +13,12 @@ bool same_board(const BoardSpec *a, const BoardSpec *b) {
 }
 bool valid_spec(const Node *n) {
     const BoardSpec *s=&n->board;
-    return s->id && rated(s->post) && rated(s->boost) && rated(s->branch) &&
+    const PathSpec *p=&n->path;
+    return p->post_min_mv && p->post_min_mv<=n->min_mv && n->min_mv<=n->max_mv &&
+           n->max_mv<=p->post_max_mv && p->bus_min_mv && p->bus_min_mv<=p->bus_max_mv &&
+           p->loop_uohm && p->export_mw && p->rise_uv &&
+           p->command_us && p->status_ms && p->diagnostic_ms &&
+           s->id && rated(s->post) && rated(s->boost) && rated(s->branch) &&
            ((s->power_mode==PHYSICAL_POWER && s->power_mw) ||
             (s->power_mode==CURRENT_ONLY && !s->power_mw)) &&
            n->policy_revision && (n->policy==USER_LIMIT ||
@@ -41,8 +46,7 @@ CurrentBudget budget(const Node *n, const Evidence *e) {
         e->age_us>=e->valid_for_us || e->policy_revision!=n->policy_revision ||
         e->board_id!=n->board.id || !n->serial || !n->pack_id || !n->profile_id || !n->max_ma ||
         n->serial!=e->serial || n->pack_id!=e->pack_id || n->profile_id!=e->profile_id ||
-        !n->calibration || !n->firmware || n->min_mv<10400 || n->max_mv>31500 ||
-        n->min_mv>n->max_mv || e->current_low_ma>e->current_high_ma)
+        !n->calibration || !n->firmware || e->current_low_ma>e->current_high_ma)
         return b;
 
     /* No credit for zero demand without independent proof of isolation,
@@ -55,7 +59,7 @@ CurrentBudget budget(const Node *n, const Evidence *e) {
         e->loaded_high_mv>n->max_mv ||
         !e->floor_mv || !e->resistance_high_mohm || !e->characterized_ma || !e->bms_ma ||
         !e->wiring_ma || !e->thermal_ma || !e->converter_ma || !e->reachable_command_ma ||
-        e->branch_floor_mv<46000 || e->branch_floor_mv>50000 ||
+        e->branch_floor_mv<n->path.bus_min_mv || e->branch_floor_mv>n->path.bus_max_mv ||
         !e->branch_hot_ma || !e->auxiliary_high_ma || !e->tracking_ma ||
         !e->efficiency_high_permille || e->efficiency_high_permille>1000u)
         return b;

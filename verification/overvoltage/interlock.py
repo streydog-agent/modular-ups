@@ -139,8 +139,8 @@ def protection(events):
         ('V10_AUX_open',15,'held B','UVLO, high-side bias and Miller shutdown'),
         ('P2_open',17,'none','reference loss invalidates gates and measurements'),
         ('high_both',17,'none','no second pulse after stale latched FIRED'),
-        ('stuck_gate',16,'one','5 us is too late. Require independent input block'),
-        ('X7R_L',275,'one','edge and common neck exceed local limit'),
+        ('stuck_gate',16,'one','compare delayed arrest with hot component stress'),
+        ('X7R_L',275,'one','bound interconnect and switch overshoot'),
         ('isolated_G',19,'one','prove terminal drainage and no continued service'),
         ('all_G',31,'one','both direct hybrids missing'),
         ('D503',15,'one','D507 copper and body diodes need independent proof'),
@@ -154,7 +154,7 @@ def protection(events):
         x = events[i] if i is not None else {}
         result.append(row(fault=name,case=i if i is not None else '',survivor=side,
                           peak_V=x.get('peak_V',''),final_current_us=x.get('last10mA_us',''),
-                          condition=x.get('screen','unbounded'),action=note))
+                          condition='trace_only' if x else 'unbounded',action=note))
     return result
 
 

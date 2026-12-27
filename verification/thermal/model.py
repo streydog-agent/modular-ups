@@ -94,10 +94,10 @@ def intercepts(include_floor=False):
             last = row
         q = last['DC_W'] if last else None
         # Purely arithmetic three-equal-source mapping, before common wire drops.
-        ac = max(0,.8*(3*q-FIXED-max(45,.3*q))) if q else ''
+        ac = max(0,.8*(3*q-FIXED)) if q else ''
         yield dict(post_V=v,ambient_C=room,recirc_K=5.,duct=duct,wear=row['wear'],CFM=row['CFM'],
                    flow_screen='below' if row['CFM']<5 else 'met',
-                   last_temp_only_DC_W=q or '',three_equal_after_reserve_AC_W=ac,
+                   last_temp_only_DC_W=q or '',three_equal_before_recovery_AC_W=ac,
                    command_margin_A=last['command_A_left'] if last else '',
                    next_DC_W=p if fail else '',temperature_or_rise=' '.join(fail) or 'grid exhausted',
                    interpretation='HOLD' if q else 'none from 30 W')

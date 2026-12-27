@@ -6,7 +6,7 @@ import math
 
 from limits import HERE, ROOT, dynamic, limits, read_csv, trial
 from replay import compare, observed, profile, rolling
-from system import budgets, runtime, voltage_bins
+from system import headroom, budgets, runtime, voltage_bins
 from startup import startup, transfer
 from dynamics import waveforms, steps, loss, ripple
 
@@ -124,18 +124,32 @@ def results():
         for r in rows:
             assert r["max_span_mA"] == r["spare_mA"]+r["span_mA"]
     yield "Bins", bins
+    assert headroom(600, 550) == (50, None)
+    assert headroom(600, 550, deficit_j=3, recovery_s=.05) == (50, -10)
+    assert headroom(550, 560, deficit_j=0, recovery_s=1) == (-10, -10)
+    for energy, time in [(None,1),(1,None),(-1,1),(1,0),(math.nan,1),(1,math.inf)]:
+        try:
+            headroom(600, 550, deficit_j=energy, recovery_s=time)
+        except ValueError:
+            continue
+        raise AssertionError("Invalid transition data accepted")
     output = list(budgets())
     watts = {r["case"]: r for r in output}
-    assert 7 < watts["24_static_only"]["spare_W"] < 7.1
-    assert 1.59 < watts["24_design"]["spare_W"] < 1.60
-    assert -3.85 < watts["24_legacy_readback"]["spare_W"] < -3.84
-    assert watts["24_eff88"]["spare_W"] < watts["24_eff89"]["spare_W"] < 0
-    assert watts["26_wide"]["spare_W"] < watts["24_wide"]["spare_W"] < 0
-    assert watts["24_wide_balanced"]["spare_W"] > watts["24_wide_bias87"]["spare_W"] > 1
+    assert 7 < watts["24_static_only"]["historical_spare_W"] < 7.1
+    assert 1.59 < watts["24_design"]["historical_spare_W"] < 1.60
+    assert -3.85 < watts["24_legacy_readback"]["historical_spare_W"] < -3.84
+    assert watts["24_eff88"]["historical_spare_W"] < watts["24_eff89"]["historical_spare_W"] < 0
+    assert watts["26_wide"]["historical_spare_W"] < watts["24_wide"]["historical_spare_W"] < 0
+    assert watts["24_wide_balanced"]["historical_spare_W"] > watts["24_wide_bias87"]["historical_spare_W"] > 1
     for case in ("24_fixed40_incremental", "24_hot_wiring", "24_full_recovery",
                  "24_prior_floor_proxy35", "24_unfiltered_post", "24_hot_fuse_bay",
                  "24_weak_middle", "12_all", "24_18_12"):
-        assert watts[case]["arithmetic"].startswith("outside"), case
+        assert watts[case]["historical_arithmetic"].startswith("outside"), case
+    for item in output:
+        assert item["gross_headroom_W"] == item["head_floor_W"]-item["head_demand_W"]
+        assert item["recovery_margin_W"] == ""
+    assert watts["24_legacy_readback"]["gross_headroom_W"] > 0
+    assert watts["12_all"]["gross_headroom_W"] < 0
     yield "Delivery", output
     yield "Runtime", list(runtime())
     starts = list(startup())

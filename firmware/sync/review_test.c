@@ -1,3 +1,4 @@
+#include "replay_path.h"
 #include "review.h"
 #include <assert.h>
 #include <stdio.h>
@@ -21,7 +22,7 @@ static DPReview fixture(unsigned vacant) {
         nodes[i]=(Node){.serial=i+1,.calibration=11+i,.firmware=12,.min_mv=20000,.max_mv=24400,
             .max_ma=15000,.slot=i,.pack_id=201+i,.profile_id=77,.policy_revision=1,
             .policy=hole?USER_LIMIT:USE_QUALIFIED,
-            .board={.id=10,.post={12500,13000,16000},.boost={11500,12700,15000},
+            .path=REPLAY_PATH,.board={.id=10,.post={12500,13000,16000},.boost={11500,12700,15000},
                     .branch={6500,7200,8400},.power_mode=CURRENT_ONLY}};
         fixed[i]=(DPBinding){i+1,11+i,50+i,253,3,i+1,hole};
         vote[i]=(DPProof){.measured=fixed[i],.session=2,.seq=1,.through_path=true,.isolated=hole,

@@ -93,8 +93,6 @@ def replay(h,fine):
     out=[]
     for j,stim in enumerate(cases):
         top,name=stim[:2]
-        okay=(peak[j]<=52.40 and minimum[j]>=46. and last[j]<24.99 and
-              (not reverse[j] or reverse[j]>last[j]))
         out.append(row(topology=top,trial=name,each_ohm=nominal[j],count=int(count[j]),
           trial_spread=scale[j],on_mohm=path[j]*1e3,dump_nH=wire[j]*1e3,crest_A=amps[j],
           step_ns=h*1e3,onset_us=start[j],slew_us=edge[j],gate_off_us=gate[j],
@@ -103,7 +101,7 @@ def replay(h,fine):
           max_dump_A=peak_i[j],each_peak_W=peak_w[j],each_mJ_to_25us=joules[j],
           pass_peak_W=peak_fet[j],pass_mJ_to_25us=j_fet[j],max_KCL_uA=v_err[j]*1.e6,
           residual_25us_mJ=.0005*sum(c[j]*vc[j]**2),
-          screen='waveform_only' if okay else 'refuse'))
+          end_V=node[j]))
     return out
 
 

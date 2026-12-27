@@ -55,7 +55,7 @@ def interfaces():
                float(r['usable_J'])<.97 for r in inventory.rows(prior/'Steps.csv'))
     assert any(r['case']=='all_sources_gone' and float(r['model_ceiling_us'])<799
                for r in inventory.rows(prior/'Loss.csv'))
-    assert any(abs(float(r['spare_W'])-1.596997)<1e-5 and
+    assert any(abs(float(r['gross_headroom_W'])-70.267229)<1e-5 and not r['recovery_margin_W'] and
                abs(float(r['head_floor_W'])-686.702327)<1e-5
                for r in inventory.rows(prior/'Delivery.csv'))
 

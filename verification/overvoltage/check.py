@@ -23,7 +23,7 @@ def solve():
     series, points = drive.replay(tests=sweeping, traces_for_events=True)
     wave, passive = series[:len(main)], series[len(main):]
     # Purposefully include both misses and both edges of the gate drive
-    # screen. Preserve the advertised result even when a rerun rejects it.
+    # sweep. Compare integration grids without inferring a device rating.
     indices = [12,14,13,15,16,69,243,255,256,279,291,360,386,395,422,
                len(main)+21,len(main)+32,len(main)+41]
     fine,_ = drive.replay(True,[sweeping[i] for i in indices])
@@ -36,35 +36,36 @@ def solve():
         assert abs(dp)<.020 and abs(dmin)<.020
         assert abs(b['RD_mJ']-a['RD_mJ'])<.05
         grid.append(row(main_case=i,fine_case=j,uniform_2ns_V=old[j]['peak_V'],
-                        uniform_2ns_test=old[j]['screen'],peak_V=a['peak_V'],fine_V=b['peak_V'],
+                        peak_V=a['peak_V'],fine_V=b['peak_V'],
                         delta_mV=dp*1.e3,min_delta_mV=dmin*1.e3,
                         RD_delta_mJ=b['RD_mJ']-a['RD_mJ'],
                         Q_peak_delta_W=b['Q_peak_W']-a['Q_peak_W'],
                         D_peak_delta_A=b['D_peak_A']-a['D_peak_A'],
-                        first=a['screen'],second=b['screen']))
+                        end_V=a['end_V'],fine_end_V=b['end_V']))
     assert all(abs(q['fw_error_nJ'])<.10 and abs(q['error_nJ'])<1. for q in series+fine)
     assert len(points)==1161
-    for stem in (0,6,12):
-        assert all(x['screen']=='waveform_only' for x in wave[stem:stem+4])
-    assert 52.04<wave[15]['peak_V']<52.06
+    # Solver regressions in volts. The precision here checks reproducibility only.
+    def compare(values, expected):
+        assert len(values)==len(expected)
+        assert all(abs(v-e)<.00001 for v,e in zip(values,expected))
+    compare([wave[i]['peak_V'] for i in (15,16,17,31,69,243,275)],
+            [52.051321,52.555496,52.840204,52.867465,52.952447,53.766846,56.470479])
+    compare([wave[14]['flowing_min_V'],wave[14]['min_V']],[46.913883,45.422016])
+    compare([old[6]['peak_V'],fine[6]['peak_V']],[52.048689,53.774300])
+    compare([passive[i]['peak_V'] for i in (1,7,21,32,41)],
+            [52.130088,53.053611,52.330716,52.829245,52.400953])
+    assert all(r['min_V']<=r['end_V']<=r['peak_V'] for r in series+fine)
     assert 3.87<wave[15]['pack_tail_mJ']<3.89 and wave[15]['last10mA_us']<10.
-    assert wave[14]['flowing_min_V']>46. and wave[14]['min_V']<46.
-    assert all(wave[i]['peak_V']>52.50 for i in (16,17,31,69,275))
-    assert old[6]['peak_V']<52.4 and wave[243]['peak_V']>53. and fine[6]['peak_V']>53.
-    assert all(p['screen']=='waveform_only' for p in wave
-               if p['name'] in ('launch','asymmetric') and p['fall_ns']>=50.)
-    assert all(p['screen']=='refuse' for p in wave
-               if p['name']=='asymmetric' and p['fall_ns']==10.)
     assert any(p['D_peak_A']>14. for p in wave if p['name']=='launch')
-    assert any(p['last_A']>29. and p['screen']=='refuse' for p in wave)
+    assert any(p['last_A']>29. for p in wave)
     for j,stem in enumerate(('A1','A2','A3')):
         assert passive[j*20]['name']==stem
-    selected = [q for q in wave if q['name']=='installed']
-    assert len(selected)==72 and all(q['screen']=='waveform_only' for q in selected)
-    assert {q['fall_ns'] for q in selected}=={50.,52.,197.,200.}
-    assert passive[1]['peak_V']<52.4 and passive[7]['peak_V']>53.
-    assert passive[21]['peak_V']<52.4 and passive[32]['peak_V']>52.5
-    assert passive[41]['peak_V']>52.4
+    for name,count,peak in (('installed',72,52.051321),('launch',32,53.909505),
+                            ('asymmetric',36,53.921685)):
+        group = [q for q in wave if q['name']==name]
+        assert len(group)==count
+        compare([max(q['peak_V'] for q in group)],[peak])
+    assert {q['fall_ns'] for q in wave if q['name']=='installed'}=={50.,52.,197.,200.}
     return {'Events.csv':wave, 'Trace.csv':points, 'Alternatives.csv':passive,
             'Fine.csv':fine, 'Resolution.csv':grid}
 

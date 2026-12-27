@@ -23,9 +23,9 @@ def validate(data):
             continue
         points={r['case']:r for r in data[name+'.csv']}
         for order in ('ABC','AAA','CBA','CCC'):
-            assert points[order+'_standard']['screen']=='conducting_only'
-            assert points[order+'_slow_dock']['screen']=='refuse'
-        assert points['rapid']['screen']==points['late_gate']['screen']=='refuse'
+            assert points[order+'_standard']['low_tee_V']>points[order+'_slow_dock']['low_tee_V']
+        assert abs(points['rapid']['low_tee_V']-41.799)<.002
+        assert abs(points['late_gate']['last_D503_us']-35.535)<.01
         assert abs(points['coarse']['low_tee_V']-points['fine']['low_tee_V'])<.002
     for name in ('Loss','LossDense'):
         if name+'.csv' not in data:
@@ -42,11 +42,14 @@ def validate(data):
     assert tests['trough_dock_1_0']['screen']==tests['rupture_3_1']['screen']=='refuse'
     assert min(q['first_negative_cell_us'] for q in data['Backfeed.csv']
            if q['pair'].startswith('G_') and q['cable_uH']>=.83 and q['first_negative_cell_us']!='')>8.
-    assert any(q['case']=='R580_open' and q['screen']=='refuse' for q in data['LocalWave.csv'])
+    assert abs(max(q['peak_HV_V'] for q in data['LocalWave.csv'] if q['case']=='R580_open')-129.135)<.001
+    for q in data['Local.csv']:
+        assert abs(.5*q['cap_uF']*(q['energy_only_V']**2-q['trip_V']**2)-1e3*q['need_mJ'])<1e-6
     dumps={(r['trial'],r['step_ns']):r for r in data['Absorber.csv'] if
            r['topology']=='open_plus_G' and r['crest_A']==30. and r['onset_us']==1.}
-    assert dumps['stock',2.]['screen']=='waveform_only'
-    assert dumps['open',2.]['screen']==dumps['both_1R5',2.]['screen']=='refuse'
+    assert abs(dumps['stock',2.]['peak_V']-52.050064)<.00001
+    assert abs(dumps['open',2.]['peak_V']-52.460325)<.00001
+    assert abs(dumps['both_1R5',2.]['min_while_freewheel_V']-38.728830)<.00001
     assert abs(dumps['stock',2.]['peak_V']-dumps['stock',1.]['peak_V'])<.005
     assert all(q['flag']=='below_nominal' for q in data['Links.csv'] if
                q['case']=='old_retire' and q['start_V']==24.)

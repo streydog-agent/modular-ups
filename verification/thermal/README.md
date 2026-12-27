@@ -1,5 +1,7 @@
 # DP2 installed cooling and power balance
 
+**Study scope.** Apply the [current evidence rule](../../docs/requirements.md#evidence-for-decisions). Historical thresholds, recommendations and pass/fail columns below reproduce the stated trials only. Re-establish limits for the actual parts and operating conditions before making a design decision.
+
 **HOLD.** The new pickups reduce modeled switch temperatures. The station still misses the 60 °C body target at 240 W and at an equal share of 450 W AC with a 35 °C intake. Even the cases that clear the temperature screens require measured flow, proven insulation, mechanical control and independent protection. No energized test, build or rating is authorized. Keep JP602, R535, R546, R8405 and R8408 open.
 
 **Auxiliary revision.** [Loads.csv](Loads.csv), [Allocations.csv](Allocations.csv) and the coupled runs below retain the previous supply allocations for comparison. The [updated rail review](../domains/README.md) supersedes their auxiliary topology and active bias estimates. At low line the local fan and coil branch can draw more than the old allowance. Do not scale the thermal results into an operating point. Re-run with measured electrical losses, installed thermal paths, hot contacts, startup and failed flow before making a thermal decision.
@@ -32,7 +34,7 @@ The [project screening criteria](https://github.com/streydog-agent/modular-ups/b
 | 150 | Comparison | 7.31 / 6.21 | 53.53 / 52.88 | 58.53 / 57.88 | Clears clean thermal screens |
 | 226.471 | Three sharing 450 W AC | 10.86 / 9.20 | 58.15 / 56.62 | 63.15 / 61.62 | Body too hot |
 | 240 | Per-source goal | 11.50 / 9.74 | 59.11 / 57.39 | 64.11 / 62.39 | Body, roof and relay |
-| 251.634 | 450 W with reserve | 12.06 / 10.20 | 59.97 / 58.08 | 64.97 / 63.08 | Also above nominal command at 24 V |
+| 251.634 | historical 450 W reserve case | 12.06 / 10.20 | 59.97 / 58.08 | 64.97 / 63.08 | Also above nominal command at 24 V |
 
 At 24 V and 240 W, 44.429 W post loss plus 13.638 W retained and 0.090 W seam heating gives **58.157 W** local allocation. Rise 29.11 K and 0.501 K/W clear those two tests. Body 64.11 °C, roof 61.53 °C and K501 68.85 °C plus allowance fail. Exhaust is 50.76 °C. Worn losses raise the body to 69.54 °C and require 11.871 A boost against 11.680 A nominal reach. The 95.637 W case still clears these thermal tests with wear. Voltage recovery, startup, phase balance, protection, sag and delivery limits remain separate vetoes.
 

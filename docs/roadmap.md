@@ -4,6 +4,8 @@
 
 [First batch on GitHub](https://github.com/streydog-agent/modular-ups/issues?q=is%3Aissue+is%3Aopen+label%3Aagent-ready) · [Kit deliverables](https://github.com/streydog-agent/modular-ups/issues?q=is%3Aissue+is%3Aopen+label%3Akit-package) · [Review decisions](https://github.com/streydog-agent/modular-ups/issues?q=is%3Aissue+is%3Aopen+label%3Areview-gate) · [Milestones](https://github.com/streydog-agent/modular-ups/milestones)
 
+Apply [the evidence rule](requirements.md#evidence-for-decisions) to every issue. Recover any proposed limits from current evidence before using them.
+
 The deliverable is one revision that another builder can price, order, assemble and test. It covers three identical two-board stations, controller, tail, removable 450 W inverter, housing and case hardware, cables and clamps. Batteries are excluded. The targets are **under 20 L at tolerance** and **$1,500–$2,000 for the kit**. The 240 W per source and 450 W AC goals still need measured limits.
 
 **Engineering hold.** [Signoff.csv](Signoff.csv) records the permitted scope. There is no authorization to order, fabricate, program devices or apply power. Merge, issue closure and an archive checksum do not change those permissions.

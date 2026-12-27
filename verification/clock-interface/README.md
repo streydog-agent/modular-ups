@@ -1,5 +1,7 @@
 # P40 · clock from head to tail
 
+**Study scope.** Apply the [current evidence rule](../../docs/requirements.md#evidence-for-decisions). Historical thresholds, recommendations and pass/fail columns below reproduce the stated trials only. Re-establish limits for the actual parts and operating conditions before making a design decision.
+
 **HOLD · design study only · 0 W and 0 J authorized.** S18/P40 changes the [native head](../../electronics/ClockHead/ClockHead.kicad_pro) and [drawing, p. 5](../../electronics/drawings/Boards-Schematic.pdf#page=5). The new stamp paths, relocated Control tap, sealed inserts, power and timing limits are proposals. Older S18 wiring, old 50% receiver logic, an unknown head or mixed revisions must inhibit every station. Keep hardware inhibit links open. The matched station study is [#16](../../firmware/sync/README.md).
 
 ## Hand-off to #10 and #63

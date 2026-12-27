@@ -1,5 +1,7 @@
 # DP2 independent review
 
+**Decision scope.** The [current evidence rule](../../docs/requirements.md#evidence-for-decisions) applies. Earlier trial values and verdicts below describe the modeled population. Derive operating limits and circuit choices from current evidence.
+
 **Engineering HOLD.** Both 10 µH AGP2923-103KL parts fit the expanded Power board at nominal dimensions. Assembly registration, rear fillets, dielectric isolation and the hot operating envelope remain unqualified. The 240 W DC trial exceeds the case and roof temperature limits. Keep JP602, R535, R546, R8405 and R8408 open. No purchase, fabrication, assembly, programming, battery connection or powered operation is authorized.
 
 ## Board and phase checks
