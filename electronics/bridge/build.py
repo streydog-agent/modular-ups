@@ -2,7 +2,7 @@
 import argparse
 import json
 from collections import Counter
-from sheets import EL, G, PROJ, ROOT, SHARED, pages, path
+from sheets import EL, G, PROJ, ROOT, SHARED, PICKUPS, pages, path
 from capture import eff, label, read, rows, segment, sync, uid, xy
 
 
@@ -65,8 +65,9 @@ def native(all_pages, write):
         sync(PROJ/(s.name+'.kicad_sch'),s.schematic().replace('IO1_','BR1_'),write)
     project = json.loads(pro.read_text())
     sheets = [x for x in project['sheets'] if not x[1].startswith('Bridge')]
-    assert len(sheets) == 4 and sheets[0][0] == ROOT
-    project['sheets'] = sheets + [[path(s.name),s.name] for s in all_pages]
+    assert [t[1] for t in sheets[:4]] == ['SharedStation','StartTap','TapSense','TapPermit']
+    assert sheets[0][0] == ROOT and [t[1] for t in sheets[4:]] == ['SensePeak','SenseHalt']
+    project['sheets'] = sheets[:4] + [[path(s.name),s.name] for s in all_pages] + sheets[4:]
     sync(pro,json.dumps(project,indent=2)+'\n',write)
     prior = root.read_text()
     assert prior.count(END) == 1
@@ -122,7 +123,8 @@ def registers(all_pages,write):
                 action = 'RETUNE'
             delta.append((board,ref,source,value,action,i.mpn,3*count,s.name,i.role,'HOLD'))
         branch_count.update(set(net for item in s.items.values() for _,_,net,_ in item.pin if net in SHARED))
-    assert set(branch_count)==SHARED and min(branch_count.values()) >= 2
+    assert set(branch_count)==SHARED
+    assert {net for net,count in branch_count.items() if count==1} == set(PICKUPS.values())
     for ref in ('F90010','F90011'):
         source,value = old[ref]
         delta.append((source,ref,source,value,'SUPERSEDE',FUSE,3,'SharedStation','SYS5 takeoff, verify selectivity','HOLD'))

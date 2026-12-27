@@ -1,0 +1,109 @@
+Board,Ref,Input,Old_value,Action,MPN,Compact_qty,Sheet,Role,Status
+Control,R98050,,,ADD,CRCW25121K50FKEGHP,3,SensePeak,Select matched power pair at shunt and receiver,HOLD
+Control,R98054,,,ADD,CRCW25121K50FKEGHP,3,SensePeak,Select matched power pair at shunt and receiver,HOLD
+Control,X98050,,,ALIAS,EXISTING,0,SensePeak,Control departures after both 1k50 resistors,HOLD
+Control,X98130,,,ALIAS,EXISTING,0,SenseHalt,TP8401 and TP8402 then R8401 and R8402 to U8401.8 and .1 respectively,HOLD
+Control,X98131,,,ALIAS,EXISTING,0,SenseHalt,TP1203 and TP1202 then R530 and R531 to U505.8 and .1 respectively,HOLD
+Power,C98001,,,ADD,C1206C106K3RACTU,3,SensePeak,Verify biased capacitance and shunt stability,HOLD
+Power,C98002,,,ADD,C0603C104K5RACTU,3,SensePeak,Differential local bypass,HOLD
+Power,C98004,,,ADD,C0603C104K5RACTU,3,SensePeak,Differential local bypass,HOLD
+Power,C98005,,,ADD,C0603C104K5RACTU,3,SensePeak,Differential local bypass,HOLD
+Power,C98010,,,ADD,C1206C103J1GACTU,3,SensePeak,"Target 1 nH shunt. Include all clamp, pad and cable capacitance",HOLD
+Power,C98011,,,ADD,C0603C104K5RACTU,3,SensePeak,Differential local bypass,HOLD
+Power,C98012,,,ADD,C0603C104K5RACTU,3,SensePeak,Differential local bypass,HOLD
+Power,C98030,,,ADD,C1206C103J1GACTU,3,SensePeak,"Target 1 nH shunt. Include all clamp, pad and cable capacitance",HOLD
+Power,C98031,,,ADD,C0603C104K5RACTU,3,SensePeak,Differential local bypass,HOLD
+Power,C98032,,,ADD,C0603C104K5RACTU,3,SensePeak,Differential local bypass,HOLD
+Power,C98050,,,ADD,C0603C101J1GACTU,3,SensePeak,"Target 1 nH shunt. Include all clamp, pad and cable capacitance",HOLD
+Power,C98051,,,ADD,C0603C104K5RACTU,3,SensePeak,Differential local bypass,HOLD
+Power,C98052,,,ADD,C0603C104K5RACTU,3,SensePeak,Differential local bypass,HOLD
+Power,C98080,,,ADD,C0603C104K5RACTU,3,SensePeak,Differential local bypass,HOLD
+Power,C98081,,,ADD,C0603C104K5RACTU,3,SensePeak,Differential local bypass,HOLD
+Power,C98082,,,ADD,C0603C104K5RACTU,3,SensePeak,Differential local bypass,HOLD
+Power,C98083,,,ADD,C0603C104K5RACTU,3,SensePeak,Differential local bypass,HOLD
+Power,C98084,,,ADD,C0603C104K5RACTU,3,SensePeak,Local bypass,HOLD
+Power,C98110,,,ADD,C0603C104K5RACTU,3,SenseHalt,Local bypass,HOLD
+Power,C98111,,,ADD,C0603C104K5RACTU,3,SenseHalt,Local bypass,HOLD
+Power,C98112,,,ADD,C0603C104K5RACTU,3,SenseHalt,Local bypass,HOLD
+Power,C98120,,,ADD,C0603C104K5RACTU,3,SenseHalt,Local bypass,HOLD
+Power,C98121,,,ADD,C0603C104K5RACTU,3,SenseHalt,Local bypass,HOLD
+Power,C98122,,,ADD,C0603C104K5RACTU,3,SenseHalt,Local bypass,HOLD
+Power,D98010,,,ADD,BAT54S-7-F,3,SensePeak,Inverse parallel pair at receiver ahead of gain arms. Reject hot imbalance,HOLD
+Power,D98030,,,ADD,BAT54S-7-F,3,SensePeak,Inverse parallel pair at receiver ahead of gain arms. Reject hot imbalance,HOLD
+Power,D98050,,,ADD,BAT54S-7-F,3,SensePeak,Inverse parallel pair at receiver ahead of gain arms. Reject hot imbalance,HOLD
+Power,D98051,,,ADD,BAT54S-7-F,3,SensePeak,"Steer either polarity at the receiver. Verify input current, leakage and rail injection",HOLD
+Power,D98052,,,ADD,BAT54S-7-F,3,SensePeak,"Steer either polarity at the receiver. Verify input current, leakage and rail injection",HOLD
+Power,Q98000,,,ADD,BSS138W-7-F,3,SensePeak,Default off. Verify leakage at maximum temperature,HOLD
+Power,R98000,,,ADD,RC0603FR-0739R2L,3,SensePeak,Constant sink. The tab is live,HOLD
+Power,R98001,,,ADD,RC0603FR-0722KL,3,SensePeak,Unconnected control inhibits bias,HOLD
+Power,R98002,,,ADD,RT0603BRD0710KL,3,SensePeak,Set shunt voltage,HOLD
+Power,R98003,,,ADD,RT0603BRD0710KL,3,SensePeak,Set shunt voltage,HOLD
+Power,R98004,,,ADD,RC0603FR-0710KL,3,SensePeak,Open drain. CT open selects fixed delay,HOLD
+Power,R98005,,,ADD,RC0603FR-07562RL,3,SensePeak,Feed all five divider legs and reference,HOLD
+Power,R98006,,,ADD,RT0603BRD0710KL,3,SensePeak,Amplifier midpoint divider,HOLD
+Power,R98007,,,ADD,RT0603BRD0710KL,3,SensePeak,Amplifier midpoint divider,HOLD
+Power,R98008,,,ADD,RT0603BRD0710KL,3,SensePeak,Common negative threshold,HOLD
+Power,R98009,,,ADD,RT0603BRD079K76L,3,SensePeak,Common negative threshold,HOLD
+Power,R98010,,,ADD,RT0603BRD0710RL,3,SensePeak,Dedicated differential lead resistor at shunt,HOLD
+Power,R98011,,,ADD,RT0603BRD072K49L,3,SensePeak,"Input arm, select matched pair",HOLD
+Power,R98012,,,ADD,RT0603BRD074K99L,3,SensePeak,"Common-mode arm, select matched pair",HOLD
+Power,R98013,,,ADD,RT0603BRD0724K9L,3,SensePeak,"Feedback pair, select for gain and rejection",HOLD
+Power,R98014,,,ADD,RT0603BRD0710RL,3,SensePeak,Dedicated differential lead resistor at shunt,HOLD
+Power,R98015,,,ADD,RT0603BRD072K49L,3,SensePeak,"Input arm, select matched pair",HOLD
+Power,R98016,,,ADD,RT0603BRD074K99L,3,SensePeak,"Common-mode arm, select matched pair",HOLD
+Power,R98017,,,ADD,RT0603BRD0724K9L,3,SensePeak,"Feedback pair, select for gain and rejection",HOLD
+Power,R98018,,,ADD,RT0603BRD074K99L,3,SensePeak,"High-side divider, installed trim",HOLD
+Power,R98019,,,ADD,RT0603BRD0710KL,3,SensePeak,"Low-side divider, installed trim",HOLD
+Power,R98020,,,ADD,RT0603BRD0768R1L,3,SensePeak,Nominal series trim. Replacement selection requires recalculation,HOLD
+Power,R98030,,,ADD,RT0603BRD0710RL,3,SensePeak,Dedicated differential lead resistor at shunt,HOLD
+Power,R98031,,,ADD,RT0603BRD072K49L,3,SensePeak,"Input arm, select matched pair",HOLD
+Power,R98032,,,ADD,RT0603BRD074K99L,3,SensePeak,"Common-mode arm, select matched pair",HOLD
+Power,R98033,,,ADD,RT0603BRD0724K9L,3,SensePeak,"Feedback pair, select for gain and rejection",HOLD
+Power,R98034,,,ADD,RT0603BRD0710RL,3,SensePeak,Dedicated differential lead resistor at shunt,HOLD
+Power,R98035,,,ADD,RT0603BRD072K49L,3,SensePeak,"Input arm, select matched pair",HOLD
+Power,R98036,,,ADD,RT0603BRD074K99L,3,SensePeak,"Common-mode arm, select matched pair",HOLD
+Power,R98037,,,ADD,RT0603BRD0724K9L,3,SensePeak,"Feedback pair, select for gain and rejection",HOLD
+Power,R98038,,,ADD,RT0603BRD074K99L,3,SensePeak,"High-side divider, installed trim",HOLD
+Power,R98039,,,ADD,RT0603BRD0710KL,3,SensePeak,"Low-side divider, installed trim",HOLD
+Power,R98040,,,ADD,RT0603BRD0768R1L,3,SensePeak,Nominal series trim. Replacement selection requires recalculation,HOLD
+Power,R98051,,,ADD,CRCW25121K50FKEGHP,3,SensePeak,Select matched power pair at shunt and receiver,HOLD
+Power,R98052,,,ADD,RT0603BRD076K04L,3,SensePeak,"Common-mode arm, select matched pair",HOLD
+Power,R98053,,,ADD,RT0603BRD0715KL,3,SensePeak,"Feedback pair, select for gain and rejection",HOLD
+Power,R98055,,,ADD,CRCW25121K50FKEGHP,3,SensePeak,Select matched power pair at shunt and receiver,HOLD
+Power,R98056,,,ADD,RT0603BRD076K04L,3,SensePeak,"Common-mode arm, select matched pair",HOLD
+Power,R98057,,,ADD,RT0603BRD0715KL,3,SensePeak,"Feedback pair, select for gain and rejection",HOLD
+Power,R98058,,,ADD,RT0603BRD076K98L,3,SensePeak,"High-side divider, installed trim",HOLD
+Power,R98059,,,ADD,RT0603BRD0710KL,3,SensePeak,"Low-side divider, installed trim",HOLD
+Power,R98060,,,ADD,RT0603BRD07100RL,3,SensePeak,Guard between cable clamp and summing junction,HOLD
+Power,R98061,,,ADD,RT0603BRD07100RL,3,SensePeak,Guard between cable clamp and summing junction,HOLD
+Power,R98100,,,ADD,RC0603FR-0722KL,3,SenseHalt,Missing isolator disables both outputs,HOLD
+Power,R98101,,,ADD,RC0603FR-0722KL,3,SenseHalt,Missing isolator disables both outputs,HOLD
+Power,R98102,,,ADD,RC0603FR-0722KL,3,SenseHalt,Unplugged disables. Independently prove both contacts,HOLD
+Power,R98103,,,ADD,RC0603FR-0722KL,3,SenseHalt,Unplugged disables. Independently prove both contacts,HOLD
+Power,R98104,,,ADD,RC0603FR-0722KL,3,SenseHalt,Unplugged disables. Independently prove both contacts,HOLD
+Power,R98105,,,ADD,RC0603FR-0722KL,3,SenseHalt,Unplugged disables. Independently prove both contacts,HOLD
+Power,U98000,,,ADD,LM317AEMP/NOPB,3,SensePeak,Current sink with tab at OUT,HOLD
+Power,U98001,,,ADD,ATL431BQDBZR,3,SensePeak,"V+ to LOW5 shunt, no exported bias",HOLD
+Power,U98002,,,ADD,TPS3808G50DBVR,3,SensePeak,Undervoltage holds both isolator inputs low,HOLD
+Power,U98003,,,ADD,LM4040A41IDBZR,3,SensePeak,Reference shunt. DBZ.3 to anode,HOLD
+Power,U98004,,,ADD,OPA2836IDGSR,3,SensePeak,"Independent phase inputs, common package",HOLD
+Power,U98005,,,ADD,OPA2836IDGSR,3,SensePeak,R501 and low-impedance midpoint,HOLD
+Power,U98010,,,ADD,TLV3511DCKR,3,SensePeak,High while inside UP bound,HOLD
+Power,U98011,,,ADD,TLV3511DCKR,3,SensePeak,High while inside DN bound,HOLD
+Power,U98030,,,ADD,TLV3511DCKR,3,SensePeak,High while inside UP bound,HOLD
+Power,U98031,,,ADD,TLV3511DCKR,3,SensePeak,High while inside DN bound,HOLD
+Power,U98050,,,ADD,TLV3511DCKR,3,SensePeak,High while inside UP bound,HOLD
+Power,U98051,,,ADD,TLV3511DCKR,3,SensePeak,High while inside DN bound,HOLD
+Power,U98080,,,ADD,SN74LVC1G11DCKR,3,SensePeak,AND the UP tests,HOLD
+Power,U98081,,,ADD,SN74LVC1G11DCKR,3,SensePeak,AND the DN tests,HOLD
+Power,U98082,,,ADD,SN74LVC2G08DCUR,3,SensePeak,Gate both signs on local supply,HOLD
+Power,U98083,,,ADD,ISO7720FDR,3,SensePeak,Level transfer only. No safety isolation across P2,HOLD
+Power,U98110,,,ADD,SN74LVC1G11DCKR,3,SenseHalt,Active-low clear,HOLD
+Power,U98111,,,ADD,SN74LVC1G74DCUR,3,SenseHalt,New off-state physical test and fresh edge required,HOLD
+Power,U98112,,,ADD,SN74LVC1G11DCKR,3,SenseHalt,Fast bypass of clear latency to both U99009 and U99109,HOLD
+Power,U98120,,,ADD,SN74LVC1G11DCKR,3,SenseHalt,Active-low clear,HOLD
+Power,U98121,,,ADD,SN74LVC1G74DCUR,3,SenseHalt,New off-state physical test and fresh edge required,HOLD
+Power,U98122,,,ADD,SN74LVC1G11DCKR,3,SenseHalt,Fast bypass of clear latency to both U99009 and U99109,HOLD
+Power,X98000,,,ALIAS,EXISTING,0,SensePeak,Isolated normally open permission. Close only to own V5 after physical bypass evidence,HOLD
+Power,X98051,,,ALIAS,EXISTING,0,SensePeak,Power arrivals ahead of both 1k50 receiver resistors,HOLD
+Power,X98100,,,ALIAS,EXISTING,0,SenseHalt,"Four separate dry inputs. OK maintains power, bias, limits, command, wiring and timing proof",HOLD

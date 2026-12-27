@@ -3326,17 +3326,17 @@ SharedStation,BridgeCore.kicad_sch,R528,1,1,passive,BR_COMP1,196R,0
 SharedStation,BridgeCore.kicad_sch,R528,2,2,passive,/BridgeCore/COMP_X,196R,0
 SharedStation,BridgeCore.kicad_sch,R529,1,1,passive,BR_AGND,0R,0
 SharedStation,BridgeCore.kicad_sch,R529,2,2,passive,/STN_RET_HIGH_CURRENT,0R,0
-SharedStation,BridgeCore.kicad_sch,R571,1,1,passive,/BridgeCore/A1_K,1R,0
+SharedStation,BridgeCore.kicad_sch,R571,1,1,passive,BR_A1_K,1R,0
 SharedStation,BridgeCore.kicad_sch,R571,2,2,passive,/BridgeCore/CSA_PROT,1R,0
-SharedStation,BridgeCore.kicad_sch,R572,1,1,passive,/BridgeCore/B1_K,1R,0
+SharedStation,BridgeCore.kicad_sch,R572,1,1,passive,BR_B1_K,1R,0
 SharedStation,BridgeCore.kicad_sch,R572,2,2,passive,/BridgeCore/CSB_PROT,1R,0
 SharedStation,BridgeCore.kicad_sch,R591,1,I1,passive,/L_IN,5m • 4T,0
-SharedStation,BridgeCore.kicad_sch,R591,2,E2,passive,/BridgeCore/B1_K,5m • 4T,0
-SharedStation,BridgeCore.kicad_sch,R591,3,E1,passive,/BridgeCore/A1_K,5m • 4T,0
+SharedStation,BridgeCore.kicad_sch,R591,2,E2,passive,BR_B1_K,5m • 4T,0
+SharedStation,BridgeCore.kicad_sch,R591,3,E1,passive,BR_A1_K,5m • 4T,0
 SharedStation,BridgeCore.kicad_sch,R591,4,I2,passive,/BridgeCore/L1_IN,5m • 4T,0
 SharedStation,BridgeCore.kicad_sch,R592,1,I1,passive,/L_IN,5m • 4T,0
-SharedStation,BridgeCore.kicad_sch,R592,2,E2,passive,/BridgeCore/B2_K,5m • 4T,0
-SharedStation,BridgeCore.kicad_sch,R592,3,E1,passive,/BridgeCore/A2_K,5m • 4T,0
+SharedStation,BridgeCore.kicad_sch,R592,2,E2,passive,BR_B2_K,5m • 4T,0
+SharedStation,BridgeCore.kicad_sch,R592,3,E1,passive,BR_A2_K,5m • 4T,0
 SharedStation,BridgeCore.kicad_sch,R592,4,I2,passive,/BridgeCore/L2_IN,5m • 4T,0
 SharedStation,BridgeCore.kicad_sch,R612,1,1,passive,/BridgeCore/RISE2,2R2,0
 SharedStation,BridgeCore.kicad_sch,R612,2,2,passive,/BridgeCore/GL2,2R2,0
@@ -3348,9 +3348,9 @@ SharedStation,BridgeCore.kicad_sch,R615,1,1,passive,/BridgeCore/GH2,10k,0
 SharedStation,BridgeCore.kicad_sch,R615,2,2,passive,/BridgeCore/SW2,10k,0
 SharedStation,BridgeCore.kicad_sch,R628,1,1,passive,BR_COMP2,196R,0
 SharedStation,BridgeCore.kicad_sch,R628,2,2,passive,/BridgeCore/COMP_X2,196R,0
-SharedStation,BridgeCore.kicad_sch,R671,1,1,passive,/BridgeCore/A2_K,1R,0
+SharedStation,BridgeCore.kicad_sch,R671,1,1,passive,BR_A2_K,1R,0
 SharedStation,BridgeCore.kicad_sch,R671,2,2,passive,/BridgeCore/CSA2_PROT,1R,0
-SharedStation,BridgeCore.kicad_sch,R672,1,1,passive,/BridgeCore/B2_K,1R,0
+SharedStation,BridgeCore.kicad_sch,R672,1,1,passive,BR_B2_K,1R,0
 SharedStation,BridgeCore.kicad_sch,R672,2,2,passive,/BridgeCore/CSB2_PROT,1R,0
 SharedStation,BridgeCore.kicad_sch,R8221,1,1,passive,/BridgeCore/CMD_CHOP,3k92,0
 SharedStation,BridgeCore.kicad_sch,R8221,2,2,passive,/BridgeCore/CMD_F,3k92,0
@@ -3456,12 +3456,12 @@ SharedStation,BridgeCore.kicad_sch,X99203,3,SENSE,passive,/BridgeCore/CMD_F,Cont
 SharedStation,BridgeCore.kicad_sch,X99204,1,A,passive,/LEG_H,D503 • existing,0
 SharedStation,BridgeCore.kicad_sch,X99204,2,K,passive,/HV_LOCAL,D503 • existing,0
 SharedStation,BridgeCore.kicad_sch,X99204,3,A,passive,/LEG_H,D503 • existing,0
-SharedStation,BridgeCore.kicad_sch,X99210,1,E1,passive,/BridgeCore/A1_K,HARD LIMIT 1,0
-SharedStation,BridgeCore.kicad_sch,X99210,2,E2,passive,/BridgeCore/B1_K,HARD LIMIT 1,0
+SharedStation,BridgeCore.kicad_sch,X99210,1,E1,passive,BR_A1_K,HARD LIMIT 1,0
+SharedStation,BridgeCore.kicad_sch,X99210,2,E2,passive,BR_B1_K,HARD LIMIT 1,0
 SharedStation,BridgeCore.kicad_sch,X99210,3,S,passive,/STN_RET_HIGH_CURRENT,HARD LIMIT 1,0
 SharedStation,BridgeCore.kicad_sch,X99210,4,G,passive,/BridgeCore/GL,HARD LIMIT 1,0
-SharedStation,BridgeCore.kicad_sch,X99220,1,E1,passive,/BridgeCore/A2_K,HARD LIMIT 2,0
-SharedStation,BridgeCore.kicad_sch,X99220,2,E2,passive,/BridgeCore/B2_K,HARD LIMIT 2,0
+SharedStation,BridgeCore.kicad_sch,X99220,1,E1,passive,BR_A2_K,HARD LIMIT 2,0
+SharedStation,BridgeCore.kicad_sch,X99220,2,E2,passive,BR_B2_K,HARD LIMIT 2,0
 SharedStation,BridgeCore.kicad_sch,X99220,3,S,passive,/STN_RET_HIGH_CURRENT,HARD LIMIT 2,0
 SharedStation,BridgeCore.kicad_sch,X99220,4,G,passive,/BridgeCore/GL2,HARD LIMIT 2,0
 SharedStation,BridgeGuardA.kicad_sch,C7801,1,1,passive,/HV_LOCAL,100p C0G,0
@@ -4308,6 +4308,323 @@ SharedStation,BridgeStores.kicad_sch,X99453,3,MID,passive,/BridgeStores/M554,TES
 SharedStation,BridgeStores.kicad_sch,X99463,1,POS,passive,/BridgeStores/P555,TEST 555,0
 SharedStation,BridgeStores.kicad_sch,X99463,2,NEG,passive,/BridgeStores/N555,TEST 555,0
 SharedStation,BridgeStores.kicad_sch,X99463,3,MID,passive,/BridgeStores/M555,TEST 555,0
+SharedStation,SenseHalt.kicad_sch,C98110,1,1,passive,/V5,100n 50V,0
+SharedStation,SenseHalt.kicad_sch,C98110,2,2,passive,/STN_RET_HIGH_CURRENT,100n 50V,0
+SharedStation,SenseHalt.kicad_sch,C98111,1,1,passive,/V5,100n 50V,0
+SharedStation,SenseHalt.kicad_sch,C98111,2,2,passive,/STN_RET_HIGH_CURRENT,100n 50V,0
+SharedStation,SenseHalt.kicad_sch,C98112,1,1,passive,/V5,100n 50V,0
+SharedStation,SenseHalt.kicad_sch,C98112,2,2,passive,/STN_RET_HIGH_CURRENT,100n 50V,0
+SharedStation,SenseHalt.kicad_sch,C98120,1,1,passive,/V5,100n 50V,0
+SharedStation,SenseHalt.kicad_sch,C98120,2,2,passive,/STN_RET_HIGH_CURRENT,100n 50V,0
+SharedStation,SenseHalt.kicad_sch,C98121,1,1,passive,/V5,100n 50V,0
+SharedStation,SenseHalt.kicad_sch,C98121,2,2,passive,/STN_RET_HIGH_CURRENT,100n 50V,0
+SharedStation,SenseHalt.kicad_sch,C98122,1,1,passive,/V5,100n 50V,0
+SharedStation,SenseHalt.kicad_sch,C98122,2,2,passive,/STN_RET_HIGH_CURRENT,100n 50V,0
+SharedStation,SenseHalt.kicad_sch,R98100,1,1,passive,M_UP,22k,0
+SharedStation,SenseHalt.kicad_sch,R98100,2,2,passive,/STN_RET_HIGH_CURRENT,22k,0
+SharedStation,SenseHalt.kicad_sch,R98101,1,1,passive,M_DN,22k,0
+SharedStation,SenseHalt.kicad_sch,R98101,2,2,passive,/STN_RET_HIGH_CURRENT,22k,0
+SharedStation,SenseHalt.kicad_sch,R98102,1,1,passive,/SenseHalt/PER1,22k,0
+SharedStation,SenseHalt.kicad_sch,R98102,2,2,passive,/STN_RET_HIGH_CURRENT,22k,0
+SharedStation,SenseHalt.kicad_sch,R98103,1,1,passive,/SenseHalt/PER2,22k,0
+SharedStation,SenseHalt.kicad_sch,R98103,2,2,passive,/STN_RET_HIGH_CURRENT,22k,0
+SharedStation,SenseHalt.kicad_sch,R98104,1,1,passive,/SenseHalt/ARM1,22k,0
+SharedStation,SenseHalt.kicad_sch,R98104,2,2,passive,/STN_RET_HIGH_CURRENT,22k,0
+SharedStation,SenseHalt.kicad_sch,R98105,1,1,passive,/SenseHalt/ARM2,22k,0
+SharedStation,SenseHalt.kicad_sch,R98105,2,2,passive,/STN_RET_HIGH_CURRENT,22k,0
+SharedStation,SenseHalt.kicad_sch,U98110,1,A,input,M_UP,LVC1G11,0
+SharedStation,SenseHalt.kicad_sch,U98110,2,GND,passive,/STN_RET_HIGH_CURRENT,LVC1G11,0
+SharedStation,SenseHalt.kicad_sch,U98110,3,B,input,M_DN,LVC1G11,0
+SharedStation,SenseHalt.kicad_sch,U98110,4,Y,output,/SenseHalt/CLR1,LVC1G11,0
+SharedStation,SenseHalt.kicad_sch,U98110,5,VCC,passive,/V5,LVC1G11,0
+SharedStation,SenseHalt.kicad_sch,U98110,6,C,input,/SenseHalt/PER1,LVC1G11,0
+SharedStation,SenseHalt.kicad_sch,U98111,1,CLK,input,/SenseHalt/ARM1,LVC1G74,0
+SharedStation,SenseHalt.kicad_sch,U98111,2,D,input,/V5,LVC1G74,0
+SharedStation,SenseHalt.kicad_sch,U98111,3,Q_N,passive+no_connect,unconnected-(U98111-Q_N-Pad3),LVC1G74,0
+SharedStation,SenseHalt.kicad_sch,U98111,4,GND,passive,/STN_RET_HIGH_CURRENT,LVC1G74,0
+SharedStation,SenseHalt.kicad_sch,U98111,5,Q,output,/SenseHalt/LAT1,LVC1G74,0
+SharedStation,SenseHalt.kicad_sch,U98111,6,CLR_N,input,/SenseHalt/CLR1,LVC1G74,0
+SharedStation,SenseHalt.kicad_sch,U98111,7,PRE_N,input,/V5,LVC1G74,0
+SharedStation,SenseHalt.kicad_sch,U98111,8,VCC,passive,/V5,LVC1G74,0
+SharedStation,SenseHalt.kicad_sch,U98112,1,A,input,M_UP,LVC1G11,0
+SharedStation,SenseHalt.kicad_sch,U98112,2,GND,passive,/STN_RET_HIGH_CURRENT,LVC1G11,0
+SharedStation,SenseHalt.kicad_sch,U98112,3,B,input,M_DN,LVC1G11,0
+SharedStation,SenseHalt.kicad_sch,U98112,4,Y,output,BR_PK1,LVC1G11,0
+SharedStation,SenseHalt.kicad_sch,U98112,5,VCC,passive,/V5,LVC1G11,0
+SharedStation,SenseHalt.kicad_sch,U98112,6,C,input,/SenseHalt/LAT1,LVC1G11,0
+SharedStation,SenseHalt.kicad_sch,U98120,1,A,input,M_UP,LVC1G11,0
+SharedStation,SenseHalt.kicad_sch,U98120,2,GND,passive,/STN_RET_HIGH_CURRENT,LVC1G11,0
+SharedStation,SenseHalt.kicad_sch,U98120,3,B,input,M_DN,LVC1G11,0
+SharedStation,SenseHalt.kicad_sch,U98120,4,Y,output,/SenseHalt/CLR2,LVC1G11,0
+SharedStation,SenseHalt.kicad_sch,U98120,5,VCC,passive,/V5,LVC1G11,0
+SharedStation,SenseHalt.kicad_sch,U98120,6,C,input,/SenseHalt/PER2,LVC1G11,0
+SharedStation,SenseHalt.kicad_sch,U98121,1,CLK,input,/SenseHalt/ARM2,LVC1G74,0
+SharedStation,SenseHalt.kicad_sch,U98121,2,D,input,/V5,LVC1G74,0
+SharedStation,SenseHalt.kicad_sch,U98121,3,Q_N,passive+no_connect,unconnected-(U98121-Q_N-Pad3),LVC1G74,0
+SharedStation,SenseHalt.kicad_sch,U98121,4,GND,passive,/STN_RET_HIGH_CURRENT,LVC1G74,0
+SharedStation,SenseHalt.kicad_sch,U98121,5,Q,output,/SenseHalt/LAT2,LVC1G74,0
+SharedStation,SenseHalt.kicad_sch,U98121,6,CLR_N,input,/SenseHalt/CLR2,LVC1G74,0
+SharedStation,SenseHalt.kicad_sch,U98121,7,PRE_N,input,/V5,LVC1G74,0
+SharedStation,SenseHalt.kicad_sch,U98121,8,VCC,passive,/V5,LVC1G74,0
+SharedStation,SenseHalt.kicad_sch,U98122,1,A,input,M_UP,LVC1G11,0
+SharedStation,SenseHalt.kicad_sch,U98122,2,GND,passive,/STN_RET_HIGH_CURRENT,LVC1G11,0
+SharedStation,SenseHalt.kicad_sch,U98122,3,B,input,M_DN,LVC1G11,0
+SharedStation,SenseHalt.kicad_sch,U98122,4,Y,output,BR_PK2,LVC1G11,0
+SharedStation,SenseHalt.kicad_sch,U98122,5,VCC,passive,/V5,LVC1G11,0
+SharedStation,SenseHalt.kicad_sch,U98122,6,C,input,/SenseHalt/LAT2,LVC1G11,0
+SharedStation,SenseHalt.kicad_sch,X98100,1,V5,passive,/V5,#14 PROOF,0
+SharedStation,SenseHalt.kicad_sch,X98100,2,OK1,passive,/SenseHalt/PER1,#14 PROOF,0
+SharedStation,SenseHalt.kicad_sch,X98100,3,OK2,passive,/SenseHalt/PER2,#14 PROOF,0
+SharedStation,SenseHalt.kicad_sch,X98100,4,ARM1,passive,/SenseHalt/ARM1,#14 PROOF,0
+SharedStation,SenseHalt.kicad_sch,X98100,5,ARM2,passive,/SenseHalt/ARM2,#14 PROOF,0
+SharedStation,SenseHalt.kicad_sch,X98100,6,RET,passive,/STN_RET_HIGH_CURRENT,#14 PROOF,0
+SharedStation,SenseHalt.kicad_sch,X98130,1,E+,passive,/POST_KP,R8400 • WSK,0
+SharedStation,SenseHalt.kicad_sch,X98130,2,E-,passive,/POST_KN,R8400 • WSK,0
+SharedStation,SenseHalt.kicad_sch,X98131,1,E+,passive,/OUT_KP,R502 • WSK,0
+SharedStation,SenseHalt.kicad_sch,X98131,2,E-,passive,/OUT_KN,R502 • WSK,0
+SharedStation,SensePeak.kicad_sch,C98001,1,1,passive,/L_IN,10u 25V,0
+SharedStation,SensePeak.kicad_sch,C98001,2,2,passive,/SensePeak/LOW5,10u 25V,0
+SharedStation,SensePeak.kicad_sch,C98002,1,1,passive,/L_IN,100n 50V,0
+SharedStation,SensePeak.kicad_sch,C98002,2,2,passive,/SensePeak/LOW5,100n 50V,0
+SharedStation,SensePeak.kicad_sch,C98004,1,1,passive,/L_IN,100n 50V,0
+SharedStation,SensePeak.kicad_sch,C98004,2,2,passive,/SensePeak/LOW5,100n 50V,0
+SharedStation,SensePeak.kicad_sch,C98005,1,1,passive,/L_IN,100n 50V,0
+SharedStation,SensePeak.kicad_sch,C98005,2,2,passive,/SensePeak/LOW5,100n 50V,0
+SharedStation,SensePeak.kicad_sch,C98010,1,1,passive,/SensePeak/P1_PF,10n C0G 100V,0
+SharedStation,SensePeak.kicad_sch,C98010,2,2,passive,/SensePeak/P1_NF,10n C0G 100V,0
+SharedStation,SensePeak.kicad_sch,C98011,1,1,passive,/L_IN,100n 50V,0
+SharedStation,SensePeak.kicad_sch,C98011,2,2,passive,/SensePeak/LOW5,100n 50V,0
+SharedStation,SensePeak.kicad_sch,C98012,1,1,passive,/L_IN,100n 50V,0
+SharedStation,SensePeak.kicad_sch,C98012,2,2,passive,/SensePeak/LOW5,100n 50V,0
+SharedStation,SensePeak.kicad_sch,C98030,1,1,passive,/SensePeak/P2_PF,10n C0G 100V,0
+SharedStation,SensePeak.kicad_sch,C98030,2,2,passive,/SensePeak/P2_NF,10n C0G 100V,0
+SharedStation,SensePeak.kicad_sch,C98031,1,1,passive,/L_IN,100n 50V,0
+SharedStation,SensePeak.kicad_sch,C98031,2,2,passive,/SensePeak/LOW5,100n 50V,0
+SharedStation,SensePeak.kicad_sch,C98032,1,1,passive,/L_IN,100n 50V,0
+SharedStation,SensePeak.kicad_sch,C98032,2,2,passive,/SensePeak/LOW5,100n 50V,0
+SharedStation,SensePeak.kicad_sch,C98050,1,1,passive,/SensePeak/SUM_PF,100p C0G 100V,0
+SharedStation,SensePeak.kicad_sch,C98050,2,2,passive,/SensePeak/SUM_NF,100p C0G 100V,0
+SharedStation,SensePeak.kicad_sch,C98051,1,1,passive,/L_IN,100n 50V,0
+SharedStation,SensePeak.kicad_sch,C98051,2,2,passive,/SensePeak/LOW5,100n 50V,0
+SharedStation,SensePeak.kicad_sch,C98052,1,1,passive,/L_IN,100n 50V,0
+SharedStation,SensePeak.kicad_sch,C98052,2,2,passive,/SensePeak/LOW5,100n 50V,0
+SharedStation,SensePeak.kicad_sch,C98080,1,1,passive,/L_IN,100n 50V,0
+SharedStation,SensePeak.kicad_sch,C98080,2,2,passive,/SensePeak/LOW5,100n 50V,0
+SharedStation,SensePeak.kicad_sch,C98081,1,1,passive,/L_IN,100n 50V,0
+SharedStation,SensePeak.kicad_sch,C98081,2,2,passive,/SensePeak/LOW5,100n 50V,0
+SharedStation,SensePeak.kicad_sch,C98082,1,1,passive,/L_IN,100n 50V,0
+SharedStation,SensePeak.kicad_sch,C98082,2,2,passive,/SensePeak/LOW5,100n 50V,0
+SharedStation,SensePeak.kicad_sch,C98083,1,1,passive,/L_IN,100n 50V,0
+SharedStation,SensePeak.kicad_sch,C98083,2,2,passive,/SensePeak/LOW5,100n 50V,0
+SharedStation,SensePeak.kicad_sch,C98084,1,1,passive,/V5,100n 50V,0
+SharedStation,SensePeak.kicad_sch,C98084,2,2,passive,/STN_RET_HIGH_CURRENT,100n 50V,0
+SharedStation,SensePeak.kicad_sch,D98010,1,A,passive,/SensePeak/P1_PF,BAT54S,0
+SharedStation,SensePeak.kicad_sch,D98010,2,K,passive,/SensePeak/P1_PF,BAT54S,0
+SharedStation,SensePeak.kicad_sch,D98010,3,MID,passive,/SensePeak/P1_NF,BAT54S,0
+SharedStation,SensePeak.kicad_sch,D98030,1,A,passive,/SensePeak/P2_PF,BAT54S,0
+SharedStation,SensePeak.kicad_sch,D98030,2,K,passive,/SensePeak/P2_PF,BAT54S,0
+SharedStation,SensePeak.kicad_sch,D98030,3,MID,passive,/SensePeak/P2_NF,BAT54S,0
+SharedStation,SensePeak.kicad_sch,D98050,1,A,passive,/SensePeak/SUM_PF,BAT54S,0
+SharedStation,SensePeak.kicad_sch,D98050,2,K,passive,/SensePeak/SUM_PF,BAT54S,0
+SharedStation,SensePeak.kicad_sch,D98050,3,MID,passive,/SensePeak/SUM_NF,BAT54S,0
+SharedStation,SensePeak.kicad_sch,D98051,1,A,passive,/SensePeak/LOW5,BAT54S,0
+SharedStation,SensePeak.kicad_sch,D98051,2,K,passive,/L_IN,BAT54S,0
+SharedStation,SensePeak.kicad_sch,D98051,3,MID,passive,/SensePeak/SUM_PC,BAT54S,0
+SharedStation,SensePeak.kicad_sch,D98052,1,A,passive,/SensePeak/LOW5,BAT54S,0
+SharedStation,SensePeak.kicad_sch,D98052,2,K,passive,/L_IN,BAT54S,0
+SharedStation,SensePeak.kicad_sch,D98052,3,MID,passive,/SensePeak/SUM_NC,BAT54S,0
+SharedStation,SensePeak.kicad_sch,Q98000,1,G,passive,/SensePeak/BIAS,BSS138W,0
+SharedStation,SensePeak.kicad_sch,Q98000,2,S,passive,/STN_RET_HIGH_CURRENT,BSS138W,0
+SharedStation,SensePeak.kicad_sch,Q98000,3,D,passive,/SensePeak/TAIL,BSS138W,0
+SharedStation,SensePeak.kicad_sch,R98000,1,1,passive,/SensePeak/SET,39R2,0
+SharedStation,SensePeak.kicad_sch,R98000,2,2,passive,/SensePeak/TAIL,39R2,0
+SharedStation,SensePeak.kicad_sch,R98001,1,1,passive,/SensePeak/BIAS,22k,0
+SharedStation,SensePeak.kicad_sch,R98001,2,2,passive,/STN_RET_HIGH_CURRENT,22k,0
+SharedStation,SensePeak.kicad_sch,R98002,1,1,passive,/L_IN,10k,0
+SharedStation,SensePeak.kicad_sch,R98002,2,2,passive,/SensePeak/DIV,10k,0
+SharedStation,SensePeak.kicad_sch,R98003,1,1,passive,/SensePeak/DIV,10k,0
+SharedStation,SensePeak.kicad_sch,R98003,2,2,passive,/SensePeak/LOW5,10k,0
+SharedStation,SensePeak.kicad_sch,R98004,1,1,passive,/SensePeak/RAIL_OK,10k,0
+SharedStation,SensePeak.kicad_sch,R98004,2,2,passive,/L_IN,10k,0
+SharedStation,SensePeak.kicad_sch,R98005,1,1,passive,/L_IN,562R,0
+SharedStation,SensePeak.kicad_sch,R98005,2,2,passive,/SensePeak/REF4,562R,0
+SharedStation,SensePeak.kicad_sch,R98006,1,1,passive,/SensePeak/REF4,10k,0
+SharedStation,SensePeak.kicad_sch,R98006,2,2,passive,/SensePeak/HALF,10k,0
+SharedStation,SensePeak.kicad_sch,R98007,1,1,passive,/SensePeak/HALF,10k,0
+SharedStation,SensePeak.kicad_sch,R98007,2,2,passive,/SensePeak/LOW5,10k,0
+SharedStation,SensePeak.kicad_sch,R98008,1,1,passive,/SensePeak/REF4,10k,0
+SharedStation,SensePeak.kicad_sch,R98008,2,2,passive,/SensePeak/REV,10k,0
+SharedStation,SensePeak.kicad_sch,R98009,1,1,passive,/SensePeak/REV,9k76,0
+SharedStation,SensePeak.kicad_sch,R98009,2,2,passive,/SensePeak/LOW5,9k76,0
+SharedStation,SensePeak.kicad_sch,R98010,1,1,passive,BR_B1_K,10R,0
+SharedStation,SensePeak.kicad_sch,R98010,2,2,passive,/SensePeak/P1_PF,10R,0
+SharedStation,SensePeak.kicad_sch,R98011,1,1,passive,/SensePeak/P1_PF,2k49,0
+SharedStation,SensePeak.kicad_sch,R98011,2,2,passive,/SensePeak/P1_P,2k49,0
+SharedStation,SensePeak.kicad_sch,R98012,1,1,passive,/SensePeak/P1_P,4k99,0
+SharedStation,SensePeak.kicad_sch,R98012,2,2,passive,/SensePeak/LOW5,4k99,0
+SharedStation,SensePeak.kicad_sch,R98013,1,1,passive,/SensePeak/P1_P,24k9,0
+SharedStation,SensePeak.kicad_sch,R98013,2,2,passive,/SensePeak/MID,24k9,0
+SharedStation,SensePeak.kicad_sch,R98014,1,1,passive,BR_A1_K,10R,0
+SharedStation,SensePeak.kicad_sch,R98014,2,2,passive,/SensePeak/P1_NF,10R,0
+SharedStation,SensePeak.kicad_sch,R98015,1,1,passive,/SensePeak/P1_NF,2k49,0
+SharedStation,SensePeak.kicad_sch,R98015,2,2,passive,/SensePeak/P1_N,2k49,0
+SharedStation,SensePeak.kicad_sch,R98016,1,1,passive,/SensePeak/P1_N,4k99,0
+SharedStation,SensePeak.kicad_sch,R98016,2,2,passive,/SensePeak/LOW5,4k99,0
+SharedStation,SensePeak.kicad_sch,R98017,1,1,passive,/SensePeak/P1_N,24k9,0
+SharedStation,SensePeak.kicad_sch,R98017,2,2,passive,/SensePeak/P1_I,24k9,0
+SharedStation,SensePeak.kicad_sch,R98018,1,1,passive,/SensePeak/REF4,4k99,0
+SharedStation,SensePeak.kicad_sch,R98018,2,2,passive,/SensePeak/P1_TRIP,4k99,0
+SharedStation,SensePeak.kicad_sch,R98019,1,1,passive,/SensePeak/P1_TRIP,10k,0
+SharedStation,SensePeak.kicad_sch,R98019,2,2,passive,/SensePeak/P1_ADJ,10k,0
+SharedStation,SensePeak.kicad_sch,R98020,1,1,passive,/SensePeak/P1_ADJ,68R1,0
+SharedStation,SensePeak.kicad_sch,R98020,2,2,passive,/SensePeak/LOW5,68R1,0
+SharedStation,SensePeak.kicad_sch,R98030,1,1,passive,BR_B2_K,10R,0
+SharedStation,SensePeak.kicad_sch,R98030,2,2,passive,/SensePeak/P2_PF,10R,0
+SharedStation,SensePeak.kicad_sch,R98031,1,1,passive,/SensePeak/P2_PF,2k49,0
+SharedStation,SensePeak.kicad_sch,R98031,2,2,passive,/SensePeak/P2_P,2k49,0
+SharedStation,SensePeak.kicad_sch,R98032,1,1,passive,/SensePeak/P2_P,4k99,0
+SharedStation,SensePeak.kicad_sch,R98032,2,2,passive,/SensePeak/LOW5,4k99,0
+SharedStation,SensePeak.kicad_sch,R98033,1,1,passive,/SensePeak/P2_P,24k9,0
+SharedStation,SensePeak.kicad_sch,R98033,2,2,passive,/SensePeak/MID,24k9,0
+SharedStation,SensePeak.kicad_sch,R98034,1,1,passive,BR_A2_K,10R,0
+SharedStation,SensePeak.kicad_sch,R98034,2,2,passive,/SensePeak/P2_NF,10R,0
+SharedStation,SensePeak.kicad_sch,R98035,1,1,passive,/SensePeak/P2_NF,2k49,0
+SharedStation,SensePeak.kicad_sch,R98035,2,2,passive,/SensePeak/P2_N,2k49,0
+SharedStation,SensePeak.kicad_sch,R98036,1,1,passive,/SensePeak/P2_N,4k99,0
+SharedStation,SensePeak.kicad_sch,R98036,2,2,passive,/SensePeak/LOW5,4k99,0
+SharedStation,SensePeak.kicad_sch,R98037,1,1,passive,/SensePeak/P2_N,24k9,0
+SharedStation,SensePeak.kicad_sch,R98037,2,2,passive,/SensePeak/P2_I,24k9,0
+SharedStation,SensePeak.kicad_sch,R98038,1,1,passive,/SensePeak/REF4,4k99,0
+SharedStation,SensePeak.kicad_sch,R98038,2,2,passive,/SensePeak/P2_TRIP,4k99,0
+SharedStation,SensePeak.kicad_sch,R98039,1,1,passive,/SensePeak/P2_TRIP,10k,0
+SharedStation,SensePeak.kicad_sch,R98039,2,2,passive,/SensePeak/P2_ADJ,10k,0
+SharedStation,SensePeak.kicad_sch,R98040,1,1,passive,/SensePeak/P2_ADJ,68R1,0
+SharedStation,SensePeak.kicad_sch,R98040,2,2,passive,/SensePeak/LOW5,68R1,0
+SharedStation,SensePeak.kicad_sch,R98050,1,1,passive,/CSB1,1k50,0
+SharedStation,SensePeak.kicad_sch,R98050,2,2,passive,/SensePeak/SUM_PF,1k50,0
+SharedStation,SensePeak.kicad_sch,R98051,1,1,passive,/SensePeak/SUM_PF,1k50,0
+SharedStation,SensePeak.kicad_sch,R98051,2,2,passive,/SensePeak/SUM_PC,1k50,0
+SharedStation,SensePeak.kicad_sch,R98052,1,1,passive,/SensePeak/SUM_P,6k04,0
+SharedStation,SensePeak.kicad_sch,R98052,2,2,passive,/SensePeak/LOW5,6k04,0
+SharedStation,SensePeak.kicad_sch,R98053,1,1,passive,/SensePeak/SUM_P,15k,0
+SharedStation,SensePeak.kicad_sch,R98053,2,2,passive,/SensePeak/MID,15k,0
+SharedStation,SensePeak.kicad_sch,R98054,1,1,passive,/CSA1,1k50,0
+SharedStation,SensePeak.kicad_sch,R98054,2,2,passive,/SensePeak/SUM_NF,1k50,0
+SharedStation,SensePeak.kicad_sch,R98055,1,1,passive,/SensePeak/SUM_NF,1k50,0
+SharedStation,SensePeak.kicad_sch,R98055,2,2,passive,/SensePeak/SUM_NC,1k50,0
+SharedStation,SensePeak.kicad_sch,R98056,1,1,passive,/SensePeak/SUM_N,6k04,0
+SharedStation,SensePeak.kicad_sch,R98056,2,2,passive,/SensePeak/LOW5,6k04,0
+SharedStation,SensePeak.kicad_sch,R98057,1,1,passive,/SensePeak/SUM_N,15k,0
+SharedStation,SensePeak.kicad_sch,R98057,2,2,passive,/SensePeak/SUM_I,15k,0
+SharedStation,SensePeak.kicad_sch,R98058,1,1,passive,/SensePeak/REF4,6k98,0
+SharedStation,SensePeak.kicad_sch,R98058,2,2,passive,/SensePeak/SUM_TRIP,6k98,0
+SharedStation,SensePeak.kicad_sch,R98059,1,1,passive,/SensePeak/SUM_TRIP,10k,0
+SharedStation,SensePeak.kicad_sch,R98059,2,2,passive,/SensePeak/LOW5,10k,0
+SharedStation,SensePeak.kicad_sch,R98060,1,1,passive,/SensePeak/SUM_PC,100R,0
+SharedStation,SensePeak.kicad_sch,R98060,2,2,passive,/SensePeak/SUM_P,100R,0
+SharedStation,SensePeak.kicad_sch,R98061,1,1,passive,/SensePeak/SUM_NC,100R,0
+SharedStation,SensePeak.kicad_sch,R98061,2,2,passive,/SensePeak/SUM_N,100R,0
+SharedStation,SensePeak.kicad_sch,U98000,1,ADJ,passive,/SensePeak/TAIL,LM317A,0
+SharedStation,SensePeak.kicad_sch,U98000,2,OUT,passive,/SensePeak/SET,LM317A,0
+SharedStation,SensePeak.kicad_sch,U98000,3,IN,passive,/SensePeak/LOW5,LM317A,0
+SharedStation,SensePeak.kicad_sch,U98000,4,TAB,passive,/SensePeak/SET,LM317A,0
+SharedStation,SensePeak.kicad_sch,U98001,1,K,passive,/L_IN,ATL431B,0
+SharedStation,SensePeak.kicad_sch,U98001,2,REF,passive,/SensePeak/DIV,ATL431B,0
+SharedStation,SensePeak.kicad_sch,U98001,3,A,passive,/SensePeak/LOW5,ATL431B,0
+SharedStation,SensePeak.kicad_sch,U98002,1,RST_N,passive,/SensePeak/RAIL_OK,TPS3808G50,0
+SharedStation,SensePeak.kicad_sch,U98002,2,GND,passive,/SensePeak/LOW5,TPS3808G50,0
+SharedStation,SensePeak.kicad_sch,U98002,3,MR_N,passive,/L_IN,TPS3808G50,0
+SharedStation,SensePeak.kicad_sch,U98002,4,CT,passive+no_connect,unconnected-(U98002-CT-Pad4),TPS3808G50,0
+SharedStation,SensePeak.kicad_sch,U98002,5,SENSE,passive,/L_IN,TPS3808G50,0
+SharedStation,SensePeak.kicad_sch,U98002,6,VDD,passive,/L_IN,TPS3808G50,0
+SharedStation,SensePeak.kicad_sch,U98003,1,K,passive,/SensePeak/REF4,4.096 V,0
+SharedStation,SensePeak.kicad_sch,U98003,2,A,passive,/SensePeak/LOW5,4.096 V,0
+SharedStation,SensePeak.kicad_sch,U98003,3,SUB,passive,/SensePeak/LOW5,4.096 V,0
+SharedStation,SensePeak.kicad_sch,U98004,1,OUT1,output,/SensePeak/P1_I,OPA2836,0
+SharedStation,SensePeak.kicad_sch,U98004,10,VS+,passive,/L_IN,OPA2836,0
+SharedStation,SensePeak.kicad_sch,U98004,2,IN1-,input,/SensePeak/P1_N,OPA2836,0
+SharedStation,SensePeak.kicad_sch,U98004,3,IN1+,input,/SensePeak/P1_P,OPA2836,0
+SharedStation,SensePeak.kicad_sch,U98004,4,VS-,passive,/SensePeak/LOW5,OPA2836,0
+SharedStation,SensePeak.kicad_sch,U98004,5,PD1,input,/L_IN,OPA2836,0
+SharedStation,SensePeak.kicad_sch,U98004,6,PD2,input,/L_IN,OPA2836,0
+SharedStation,SensePeak.kicad_sch,U98004,7,IN2+,input,/SensePeak/P2_P,OPA2836,0
+SharedStation,SensePeak.kicad_sch,U98004,8,IN2-,input,/SensePeak/P2_N,OPA2836,0
+SharedStation,SensePeak.kicad_sch,U98004,9,OUT2,output,/SensePeak/P2_I,OPA2836,0
+SharedStation,SensePeak.kicad_sch,U98005,1,OUT1,output,/SensePeak/SUM_I,OPA2836,0
+SharedStation,SensePeak.kicad_sch,U98005,10,VS+,passive,/L_IN,OPA2836,0
+SharedStation,SensePeak.kicad_sch,U98005,2,IN1-,input,/SensePeak/SUM_N,OPA2836,0
+SharedStation,SensePeak.kicad_sch,U98005,3,IN1+,input,/SensePeak/SUM_P,OPA2836,0
+SharedStation,SensePeak.kicad_sch,U98005,4,VS-,passive,/SensePeak/LOW5,OPA2836,0
+SharedStation,SensePeak.kicad_sch,U98005,5,PD1,input,/L_IN,OPA2836,0
+SharedStation,SensePeak.kicad_sch,U98005,6,PD2,input,/L_IN,OPA2836,0
+SharedStation,SensePeak.kicad_sch,U98005,7,IN2+,input,/SensePeak/HALF,OPA2836,0
+SharedStation,SensePeak.kicad_sch,U98005,8,IN2-,input,/SensePeak/MID,OPA2836,0
+SharedStation,SensePeak.kicad_sch,U98005,9,OUT2,output,/SensePeak/MID,OPA2836,0
+SharedStation,SensePeak.kicad_sch,U98010,1,OUT,output,/SensePeak/P1_UP,TLV3511,0
+SharedStation,SensePeak.kicad_sch,U98010,2,V-,passive,/SensePeak/LOW5,TLV3511,0
+SharedStation,SensePeak.kicad_sch,U98010,3,IN+,input,/SensePeak/P1_TRIP,TLV3511,0
+SharedStation,SensePeak.kicad_sch,U98010,4,IN-,input,/SensePeak/P1_I,TLV3511,0
+SharedStation,SensePeak.kicad_sch,U98010,5,V+,passive,/L_IN,TLV3511,0
+SharedStation,SensePeak.kicad_sch,U98011,1,OUT,output,/SensePeak/P1_DN,TLV3511,0
+SharedStation,SensePeak.kicad_sch,U98011,2,V-,passive,/SensePeak/LOW5,TLV3511,0
+SharedStation,SensePeak.kicad_sch,U98011,3,IN+,input,/SensePeak/P1_I,TLV3511,0
+SharedStation,SensePeak.kicad_sch,U98011,4,IN-,input,/SensePeak/REV,TLV3511,0
+SharedStation,SensePeak.kicad_sch,U98011,5,V+,passive,/L_IN,TLV3511,0
+SharedStation,SensePeak.kicad_sch,U98030,1,OUT,output,/SensePeak/P2_UP,TLV3511,0
+SharedStation,SensePeak.kicad_sch,U98030,2,V-,passive,/SensePeak/LOW5,TLV3511,0
+SharedStation,SensePeak.kicad_sch,U98030,3,IN+,input,/SensePeak/P2_TRIP,TLV3511,0
+SharedStation,SensePeak.kicad_sch,U98030,4,IN-,input,/SensePeak/P2_I,TLV3511,0
+SharedStation,SensePeak.kicad_sch,U98030,5,V+,passive,/L_IN,TLV3511,0
+SharedStation,SensePeak.kicad_sch,U98031,1,OUT,output,/SensePeak/P2_DN,TLV3511,0
+SharedStation,SensePeak.kicad_sch,U98031,2,V-,passive,/SensePeak/LOW5,TLV3511,0
+SharedStation,SensePeak.kicad_sch,U98031,3,IN+,input,/SensePeak/P2_I,TLV3511,0
+SharedStation,SensePeak.kicad_sch,U98031,4,IN-,input,/SensePeak/REV,TLV3511,0
+SharedStation,SensePeak.kicad_sch,U98031,5,V+,passive,/L_IN,TLV3511,0
+SharedStation,SensePeak.kicad_sch,U98050,1,OUT,output,/SensePeak/SUM_UP,TLV3511,0
+SharedStation,SensePeak.kicad_sch,U98050,2,V-,passive,/SensePeak/LOW5,TLV3511,0
+SharedStation,SensePeak.kicad_sch,U98050,3,IN+,input,/SensePeak/SUM_TRIP,TLV3511,0
+SharedStation,SensePeak.kicad_sch,U98050,4,IN-,input,/SensePeak/SUM_I,TLV3511,0
+SharedStation,SensePeak.kicad_sch,U98050,5,V+,passive,/L_IN,TLV3511,0
+SharedStation,SensePeak.kicad_sch,U98051,1,OUT,output,/SensePeak/SUM_DN,TLV3511,0
+SharedStation,SensePeak.kicad_sch,U98051,2,V-,passive,/SensePeak/LOW5,TLV3511,0
+SharedStation,SensePeak.kicad_sch,U98051,3,IN+,input,/SensePeak/SUM_I,TLV3511,0
+SharedStation,SensePeak.kicad_sch,U98051,4,IN-,input,/SensePeak/REV,TLV3511,0
+SharedStation,SensePeak.kicad_sch,U98051,5,V+,passive,/L_IN,TLV3511,0
+SharedStation,SensePeak.kicad_sch,U98080,1,A,input,/SensePeak/P1_UP,LVC1G11,0
+SharedStation,SensePeak.kicad_sch,U98080,2,GND,passive,/SensePeak/LOW5,LVC1G11,0
+SharedStation,SensePeak.kicad_sch,U98080,3,B,input,/SensePeak/P2_UP,LVC1G11,0
+SharedStation,SensePeak.kicad_sch,U98080,4,Y,output,/SensePeak/ALL_UP,LVC1G11,0
+SharedStation,SensePeak.kicad_sch,U98080,5,VCC,passive,/L_IN,LVC1G11,0
+SharedStation,SensePeak.kicad_sch,U98080,6,C,input,/SensePeak/SUM_UP,LVC1G11,0
+SharedStation,SensePeak.kicad_sch,U98081,1,A,input,/SensePeak/P1_DN,LVC1G11,0
+SharedStation,SensePeak.kicad_sch,U98081,2,GND,passive,/SensePeak/LOW5,LVC1G11,0
+SharedStation,SensePeak.kicad_sch,U98081,3,B,input,/SensePeak/P2_DN,LVC1G11,0
+SharedStation,SensePeak.kicad_sch,U98081,4,Y,output,/SensePeak/ALL_DN,LVC1G11,0
+SharedStation,SensePeak.kicad_sch,U98081,5,VCC,passive,/L_IN,LVC1G11,0
+SharedStation,SensePeak.kicad_sch,U98081,6,C,input,/SensePeak/SUM_DN,LVC1G11,0
+SharedStation,SensePeak.kicad_sch,U98082,1,1A,input,/SensePeak/ALL_UP,LVC2G08,0
+SharedStation,SensePeak.kicad_sch,U98082,2,1B,input,/SensePeak/RAIL_OK,LVC2G08,0
+SharedStation,SensePeak.kicad_sch,U98082,3,2Y,output,/SensePeak/DN_OK,LVC2G08,0
+SharedStation,SensePeak.kicad_sch,U98082,4,GND,passive,/SensePeak/LOW5,LVC2G08,0
+SharedStation,SensePeak.kicad_sch,U98082,5,2A,input,/SensePeak/ALL_DN,LVC2G08,0
+SharedStation,SensePeak.kicad_sch,U98082,6,2B,input,/SensePeak/RAIL_OK,LVC2G08,0
+SharedStation,SensePeak.kicad_sch,U98082,7,1Y,output,/SensePeak/UP_OK,LVC2G08,0
+SharedStation,SensePeak.kicad_sch,U98082,8,VCC,passive,/L_IN,LVC2G08,0
+SharedStation,SensePeak.kicad_sch,U98083,1,VCC1,passive,/L_IN,ISO7720F,0
+SharedStation,SensePeak.kicad_sch,U98083,2,INA,input,/SensePeak/UP_OK,ISO7720F,0
+SharedStation,SensePeak.kicad_sch,U98083,3,INB,input,/SensePeak/DN_OK,ISO7720F,0
+SharedStation,SensePeak.kicad_sch,U98083,4,GND1,passive,/SensePeak/LOW5,ISO7720F,0
+SharedStation,SensePeak.kicad_sch,U98083,5,GND2,passive,/STN_RET_HIGH_CURRENT,ISO7720F,0
+SharedStation,SensePeak.kicad_sch,U98083,6,OUTB,output,M_DN,ISO7720F,0
+SharedStation,SensePeak.kicad_sch,U98083,7,OUTA,output,M_UP,ISO7720F,0
+SharedStation,SensePeak.kicad_sch,U98083,8,VCC2,passive,/V5,ISO7720F,0
+SharedStation,SensePeak.kicad_sch,X98000,1,LOCAL,passive,/V5,#14 BIAS,0
+SharedStation,SensePeak.kicad_sch,X98000,2,NO,passive,/SensePeak/BIAS,#14 BIAS,0
+SharedStation,SensePeak.kicad_sch,X98000,3,RET,passive,/STN_RET_HIGH_CURRENT,#14 BIAS,0
+SharedStation,SensePeak.kicad_sch,X98050,1,B,passive,/SensePeak/SUM_PF,J566 and J567,0
+SharedStation,SensePeak.kicad_sch,X98050,2,A,passive,/SensePeak/SUM_NF,J566 and J567,0
+SharedStation,SensePeak.kicad_sch,X98051,1,B,passive,/SensePeak/SUM_PF,J580 and J579,0
+SharedStation,SensePeak.kicad_sch,X98051,2,A,passive,/SensePeak/SUM_NF,J580 and J579,0
 SharedStation,SharedStation.kicad_sch,B1401,1,+,power_in,/COIL12,Fan,0
 SharedStation,SharedStation.kicad_sch,B1401,2,−,power_in,/STN_RET_HIGH_CURRENT,Fan,0
 SharedStation,SharedStation.kicad_sch,B1401,3,Tach,output,/FAN_RPM,Fan,0
@@ -4411,12 +4728,18 @@ SharedStation,SharedStation.kicad_sch,Q90010,2,D,passive,/BUS48,N,0
 SharedStation,SharedStation.kicad_sch,Q90010,3,S,passive,/TAPSS,N,0
 SharedStation,SharedStation.kicad_sch,R414,1,1,passive,/PRE_R,22 Ω pulse,0
 SharedStation,SharedStation.kicad_sch,R414,2,2,passive,/LV_IN,22 Ω pulse,0
-SharedStation,SharedStation.kicad_sch,R501,1,1,passive,/LV_FAST,5 mΩ,0
-SharedStation,SharedStation.kicad_sch,R501,4,2,passive,/L_IN,5 mΩ,0
-SharedStation,SharedStation.kicad_sch,R502,1,1,passive,/OUT_AN,2 mΩ,0
-SharedStation,SharedStation.kicad_sch,R502,3,2,passive,/OUT_K,2 mΩ,0
-SharedStation,SharedStation.kicad_sch,R8400,1,1,passive,/RAW_IN,2 mΩ,0
-SharedStation,SharedStation.kicad_sch,R8400,3,2,passive,/BAT_RAW,2 mΩ,0
+SharedStation,SharedStation.kicad_sch,R501,1,I1,passive,/LV_FAST,5 mΩ,0
+SharedStation,SharedStation.kicad_sch,R501,2,CSB1,passive,/CSB1,5 mΩ,0
+SharedStation,SharedStation.kicad_sch,R501,3,CSA1,passive,/CSA1,5 mΩ,0
+SharedStation,SharedStation.kicad_sch,R501,4,I2,passive,/L_IN,5 mΩ,0
+SharedStation,SharedStation.kicad_sch,R502,1,I2,passive,/OUT_AN,2 mΩ,0
+SharedStation,SharedStation.kicad_sch,R502,2,OUT_KP,passive,/OUT_KP,2 mΩ,0
+SharedStation,SharedStation.kicad_sch,R502,3,I1,passive,/OUT_K,2 mΩ,0
+SharedStation,SharedStation.kicad_sch,R502,4,OUT_KN,passive,/OUT_KN,2 mΩ,0
+SharedStation,SharedStation.kicad_sch,R8400,1,I2,passive,/RAW_IN,2 mΩ,0
+SharedStation,SharedStation.kicad_sch,R8400,2,POST_KP,passive,/POST_KP,2 mΩ,0
+SharedStation,SharedStation.kicad_sch,R8400,3,I1,passive,/BAT_RAW,2 mΩ,0
+SharedStation,SharedStation.kicad_sch,R8400,4,POST_KN,passive,/POST_KN,2 mΩ,0
 SharedStation,SharedStation.kicad_sch,R90188,1,1,passive,/ISO_REQ,OPEN,1
 SharedStation,SharedStation.kicad_sch,R90188,2,2,passive,/ISO_EN,OPEN,1
 SharedStation,SharedStation.kicad_sch,R90190,1,1,passive,/ALLOW_A,OPEN,1

@@ -1,7 +1,7 @@
 """Check both the B1 authoring source and independent points on the KiCad graph."""
 from collections import Counter, defaultdict
 import build
-from sheets import EL, G, PROJ, pages
+from sheets import EL, G, PROJ, PICKUPS, pages
 from capture import read
 
 
@@ -49,7 +49,7 @@ def exported():
 def mechanical(index):
     fitted = {r['reference']:r for r in read(EL/'Parts.csv') if r['board'] in ('Power','Control')}
     assert 'JP401' in index and fitted['JP602']['dnp']=='1'
-    patterns = {'BR_EN':'EN_PWM','BR_SS':'SS_D','BR_ISETA':'ISETA',G:'PGND',
+    patterns = {**{v:k for k,v in PICKUPS.items()},'BR_EN':'EN_PWM','BR_SS':'SS_D','BR_ISETA':'ISETA',G:'PGND',
                 'BR_AGND':'AGND','BR_COMP1':'COMP1','BR_COMP2':'COMP2'}
     for ref in ('U501','L501','L502','R591','R592','C502','C504','C551','C8223',
                 'R528','R628','C516','C616','C517','C520','C521','C621'):

@@ -113,6 +113,15 @@ def review(tab):
         pair, = [r for r in tab['Islands'] if r['project']=='SharedStation' and
                  r['pin1']==net and r['pin2']=='STN_RET_HIGH_CURRENT']
         assert pair['trial_V']==volts and items<=set(pair['refs'].split()) and pair['copies']==3
+    # M1 tail is fitted after R501. A direct L_IN bypass would change
+    # the shunt's fault response, even with the bias permission open.
+    tail, = [r for r in tab['Islands'] if r['project']=='SharedStation' and r['pin1']=='L_IN']
+    assert tail['pin2']=='SensePeak/LOW5' and tail['trial_V']==52.5
+    assert tail['copies']==3 and tail['elements_per_copy']==14
+    assert links['SharedStation','Q98000']['pins']=='1=SensePeak/BIAS 2=STN_RET_HIGH_CURRENT 3=SensePeak/TAIL'
+    for k,n in enumerate(('P1','P2','SUM')):
+        link=links['SharedStation','C'+str(98010+20*k)]
+        assert link['pins']==f'1=SensePeak/{n}_PF 2=SensePeak/{n}_NF' and link['copies']=='3'
     assert links['SharedStation','J9671']['pins']=='1=StartTap/TAP_OUT 2=StartTap/PRESS_N'
     assert links['SharedHead','R9682']['pins']=='1=START_P 2=START_N'
     assert links['SharedHead','Q91120']['pins']=='1=START_N 2=START_P 3=ColdSwitch/DEPL'

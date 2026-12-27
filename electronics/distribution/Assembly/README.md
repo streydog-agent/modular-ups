@@ -45,7 +45,10 @@ At the head, use two-pole input selection before the converter. J9002 is floatin
 
 The IO1 and OV1 rows in [Handoff](Handoff.csv) are required cuts and new conductors. The generated baseline Supervisor, Collector, Guardian and Panel files alone do not realize these changes. Maintain the U93002 TX path and IO1 substitutions. Insert OV1 ahead of both DC commands and consume the independent safe arms at each stop destination. Keep every abandoned enable link open. Check unavailable and contradictory mirrors as faults. The product remains unpowered.
 
-## M1 shunt polarity
+## M1 shunt polarity and protected departures
+
+Apply [SenseDelta](SenseDelta.csv) after BridgeDelta. The [M1 review](../../../verification/metrology/README.md) adds 100 Power and two Control sites plus six aliases. No M1 site or route is approved. Do not reuse the exposed J566 and J567 departures. Keep R8210 and R8211 directly at R501.2 and .3, then branch independently through R98050 and R98054 on Control before J566 and J567 respectively. J580 and J579 feed R98051 and R98055 on Power. These two wires now carry SUM_PF and SUM_NF after the respective 1.50 kΩ source resistors. Preserve their existing endpoint positions for clearance study only. Both generated PCB copies still predate these source limiters. Do not wire or energize the review copies.
+
 
 **Keep Q01 on Power and Control.** The [physical comparison](../../../verification/metrology/Polarity.md) shows why the battery-side CSB input must be positive in boost. Both phase layouts keep their existing sense wiring. The Control variant moves R8210 and R8211 from force copper onto the two R501 Kelvin exits. Use the review copies generated below. Check both polarities on all three paths. The head uses a different 2 mΩ land.
 

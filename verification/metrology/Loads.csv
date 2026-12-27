@@ -1,0 +1,17 @@
+domain,load,mA,basis,available_mA,margin_mA,authorized_J,status
+tail,OPA2836 four amplifiers,6,1.5 mA each upper,30.940594059,,0,HOLD
+tail,TLV3511 six comparators,12,"2 mA each low output, characterize high",30.940594059,,0,HOLD
+tail,ISO7720F transmitting,4.2,DC high maximum,30.940594059,,0,HOLD
+tail,six input arms,4.6,Installed bound including local feedback and MID load,30.940594059,,0,HOLD
+tail,REF4 feed,1.959092706,562 ohm at low tolerance,30.940594059,,0,HOLD
+tail,divider,0.258258258,ATL431 reference legs,30.940594059,,0,HOLD
+tail,reset pull,0.521212121,"Only while held, conservative concurrent",30.940594059,,0,HOLD
+tail,logic and UV,0.2,Static includes input and pull loading,30.940594059,,0,HOLD
+tail,ATL431 minimum,0.035,"Excess returns through ATL431, qualify stability",30.940594059,,0,HOLD
+tail,sum,29.773563086,Validate peak and static loads,30.940594059,1.167030974,0,HOLD
+V5,isolation receiver,2.1,Default F grade and DC high,5.75,,0,HOLD
+V5,seven exposed pulls,1.703397612,Includes arm edge and bias request,5.75,,0,HOLD
+V5,two B1 veto pulls,1.070707071,Counted here once,5.75,,0,HOLD
+V5,logic,0.16,Includes four remote NAND inputs and two latches,5.75,,0,HOLD
+V5,dynamic,0.5,"Arming and transition allocation, no chatter",5.75,,0,HOLD
+V5,sum,5.534104683,Validate peak and static loads,5.75,0.215895317,0,HOLD

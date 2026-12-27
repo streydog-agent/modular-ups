@@ -1,0 +1,81 @@
+ref,failure,receiver,risk,residue,action,authorized_J,status
+R9670,open_AKP,U97000,false_safe_or_spurious,none before both takeoffs,inhibit_rechallenge_both_signs,0,HOLD
+R9670,open_AKN,U97000,false_safe_or_spurious,none before both takeoffs,inhibit_rechallenge_both_signs,0,HOLD
+R9670,open_both,U97000,false_safe_or_spurious,none before both takeoffs,inhibit_rechallenge_both_signs,0,HOLD
+R9670,pair_short,U97000,false_safe_or_spurious,none before both takeoffs,inhibit_rechallenge_both_signs,0,HOLD
+R9670,force_open,U97000,electrical_overstress,none before both takeoffs,inhibit_rechallenge_both_signs,0,HOLD
+R9670,reverse,U97000,false_safe_or_spurious,none before both takeoffs,inhibit_rechallenge_both_signs,0,HOLD
+R9670,tap_after_takeoff,U97000,false_safe_or_spurious,none before both takeoffs,inhibit_rechallenge_both_signs,0,HOLD
+R9670,stuck_midpoint,U97000,false_safe_or_spurious,none before both takeoffs,inhibit_rechallenge_both_signs,0,HOLD
+R9670,bias_lost,U97000,false_safe_or_spurious,none before both takeoffs,inhibit_rechallenge_both_signs,0,HOLD
+R9670,cross_to_other_pair,U97000,false_safe_or_spurious,none before both takeoffs,inhibit_rechallenge_both_signs,0,HOLD
+R9672,open_CKP,U97001,false_safe_or_spurious,R9670 covers total only,inhibit_rechallenge_both_signs,0,HOLD
+R9672,open_CKN,U97001,false_safe_or_spurious,R9670 covers total only,inhibit_rechallenge_both_signs,0,HOLD
+R9672,open_both,U97001,false_safe_or_spurious,R9670 covers total only,inhibit_rechallenge_both_signs,0,HOLD
+R9672,pair_short,U97001,false_safe_or_spurious,R9670 covers total only,inhibit_rechallenge_both_signs,0,HOLD
+R9672,force_open,U97001,electrical_overstress,R9670 covers total only,inhibit_rechallenge_both_signs,0,HOLD
+R9672,reverse,U97001,false_safe_or_spurious,R9670 covers total only,inhibit_rechallenge_both_signs,0,HOLD
+R9672,tap_after_takeoff,U97001,false_safe_or_spurious,R9670 covers total only,inhibit_rechallenge_both_signs,0,HOLD
+R9672,stuck_midpoint,U97001,false_safe_or_spurious,R9670 covers total only,inhibit_rechallenge_both_signs,0,HOLD
+R9672,bias_lost,U97001,false_safe_or_spurious,R9670 covers total only,inhibit_rechallenge_both_signs,0,HOLD
+R9672,cross_to_other_pair,U97001,false_safe_or_spurious,R9670 covers total only,inhibit_rechallenge_both_signs,0,HOLD
+R8400,open_POST_KP,U8401,false_safe_or_spurious,R9670 keyed ceiling only,inhibit_rechallenge_both_signs,0,HOLD
+R8400,open_POST_KN,U8401,false_safe_or_spurious,R9670 keyed ceiling only,inhibit_rechallenge_both_signs,0,HOLD
+R8400,open_both,U8401,false_safe_or_spurious,R9670 keyed ceiling only,inhibit_rechallenge_both_signs,0,HOLD
+R8400,pair_short,U8401,false_safe_or_spurious,R9670 keyed ceiling only,inhibit_rechallenge_both_signs,0,HOLD
+R8400,force_open,U8401,electrical_overstress,R9670 keyed ceiling only,inhibit_rechallenge_both_signs,0,HOLD
+R8400,reverse,U8401,false_safe_or_spurious,R9670 keyed ceiling only,inhibit_rechallenge_both_signs,0,HOLD
+R8400,tap_after_takeoff,U8401,false_safe_or_spurious,R9670 keyed ceiling only,inhibit_rechallenge_both_signs,0,HOLD
+R8400,stuck_midpoint,U8401,false_safe_or_spurious,R9670 keyed ceiling only,inhibit_rechallenge_both_signs,0,HOLD
+R8400,bias_lost,U8401,false_safe_or_spurious,R9670 keyed ceiling only,inhibit_rechallenge_both_signs,0,HOLD
+R8400,cross_to_other_pair,U8401,false_safe_or_spurious,R9670 keyed ceiling only,inhibit_rechallenge_both_signs,0,HOLD
+R501,open_CSB1,U98005 U8210,false_safe_or_spurious,P1 and P2 still allow 29.66 A,inhibit_rechallenge_both_signs,0,HOLD
+R501,open_CSA1,U98005 U8210,false_safe_or_spurious,P1 and P2 still allow 29.66 A,inhibit_rechallenge_both_signs,0,HOLD
+R501,open_both,U98005 U8210,false_safe_or_spurious,P1 and P2 still allow 29.66 A,inhibit_rechallenge_both_signs,0,HOLD
+R501,pair_short,U98005 U8210,false_safe_or_spurious,P1 and P2 still allow 29.66 A,inhibit_rechallenge_both_signs,0,HOLD
+R501,force_open,U98005 U8210,electrical_overstress,P1 and P2 still allow 29.66 A,inhibit_rechallenge_both_signs,0,HOLD
+R501,reverse,U98005 U8210,false_safe_or_spurious,P1 and P2 still allow 29.66 A,inhibit_rechallenge_both_signs,0,HOLD
+R501,tap_after_takeoff,U98005 U8210,false_safe_or_spurious,P1 and P2 still allow 29.66 A,inhibit_rechallenge_both_signs,0,HOLD
+R501,stuck_midpoint,U98005 U8210,false_safe_or_spurious,P1 and P2 still allow 29.66 A,inhibit_rechallenge_both_signs,0,HOLD
+R501,bias_lost,U98005 U8210,false_safe_or_spurious,P1 and P2 still allow 29.66 A,inhibit_rechallenge_both_signs,0,HOLD
+R501,cross_to_other_pair,U98005 U8210,false_safe_or_spurious,P1 and P2 still allow 29.66 A,inhibit_rechallenge_both_signs,0,HOLD
+R591,open_BR_B1_K,U98004.A U501,false_safe_or_spurious,aggregate cannot prove phase 1,inhibit_rechallenge_both_signs,0,HOLD
+R591,open_BR_A1_K,U98004.A U501,false_safe_or_spurious,aggregate cannot prove phase 1,inhibit_rechallenge_both_signs,0,HOLD
+R591,open_both,U98004.A U501,false_safe_or_spurious,aggregate cannot prove phase 1,inhibit_rechallenge_both_signs,0,HOLD
+R591,pair_short,U98004.A U501,false_safe_or_spurious,aggregate cannot prove phase 1,inhibit_rechallenge_both_signs,0,HOLD
+R591,force_open,U98004.A U501,electrical_overstress,aggregate cannot prove phase 1,inhibit_rechallenge_both_signs,0,HOLD
+R591,reverse,U98004.A U501,false_safe_or_spurious,aggregate cannot prove phase 1,inhibit_rechallenge_both_signs,0,HOLD
+R591,tap_after_takeoff,U98004.A U501,false_safe_or_spurious,aggregate cannot prove phase 1,inhibit_rechallenge_both_signs,0,HOLD
+R591,stuck_midpoint,U98004.A U501,false_safe_or_spurious,aggregate cannot prove phase 1,inhibit_rechallenge_both_signs,0,HOLD
+R591,bias_lost,U98004.A U501,false_safe_or_spurious,aggregate cannot prove phase 1,inhibit_rechallenge_both_signs,0,HOLD
+R591,cross_to_other_pair,U98004.A U501,false_safe_or_spurious,aggregate cannot prove phase 1,inhibit_rechallenge_both_signs,0,HOLD
+R592,open_BR_B2_K,U98004.B U501,false_safe_or_spurious,aggregate cannot prove phase 2,inhibit_rechallenge_both_signs,0,HOLD
+R592,open_BR_A2_K,U98004.B U501,false_safe_or_spurious,aggregate cannot prove phase 2,inhibit_rechallenge_both_signs,0,HOLD
+R592,open_both,U98004.B U501,false_safe_or_spurious,aggregate cannot prove phase 2,inhibit_rechallenge_both_signs,0,HOLD
+R592,pair_short,U98004.B U501,false_safe_or_spurious,aggregate cannot prove phase 2,inhibit_rechallenge_both_signs,0,HOLD
+R592,force_open,U98004.B U501,electrical_overstress,aggregate cannot prove phase 2,inhibit_rechallenge_both_signs,0,HOLD
+R592,reverse,U98004.B U501,false_safe_or_spurious,aggregate cannot prove phase 2,inhibit_rechallenge_both_signs,0,HOLD
+R592,tap_after_takeoff,U98004.B U501,false_safe_or_spurious,aggregate cannot prove phase 2,inhibit_rechallenge_both_signs,0,HOLD
+R592,stuck_midpoint,U98004.B U501,false_safe_or_spurious,aggregate cannot prove phase 2,inhibit_rechallenge_both_signs,0,HOLD
+R592,bias_lost,U98004.B U501,false_safe_or_spurious,aggregate cannot prove phase 2,inhibit_rechallenge_both_signs,0,HOLD
+R592,cross_to_other_pair,U98004.B U501,false_safe_or_spurious,aggregate cannot prove phase 2,inhibit_rechallenge_both_signs,0,HOLD
+R502,open_OUT_KP,U505,false_safe_or_spurious,independent export guard needed,inhibit_rechallenge_both_signs,0,HOLD
+R502,open_OUT_KN,U505,false_safe_or_spurious,independent export guard needed,inhibit_rechallenge_both_signs,0,HOLD
+R502,open_both,U505,false_safe_or_spurious,independent export guard needed,inhibit_rechallenge_both_signs,0,HOLD
+R502,pair_short,U505,false_safe_or_spurious,independent export guard needed,inhibit_rechallenge_both_signs,0,HOLD
+R502,force_open,U505,electrical_overstress,independent export guard needed,inhibit_rechallenge_both_signs,0,HOLD
+R502,reverse,U505,false_safe_or_spurious,independent export guard needed,inhibit_rechallenge_both_signs,0,HOLD
+R502,tap_after_takeoff,U505,false_safe_or_spurious,independent export guard needed,inhibit_rechallenge_both_signs,0,HOLD
+R502,stuck_midpoint,U505,false_safe_or_spurious,independent export guard needed,inhibit_rechallenge_both_signs,0,HOLD
+R502,bias_lost,U505,false_safe_or_spurious,independent export guard needed,inhibit_rechallenge_both_signs,0,HOLD
+R502,cross_to_other_pair,U505,false_safe_or_spurious,independent export guard needed,inhibit_rechallenge_both_signs,0,HOLD
+common,KLO_open,BR_PK1 BR_PK2,floating supply or false levels,separate physical veto required,inhibit_rechallenge_both_signs,0,HOLD
+common,ATL431_open,BR_PK1 BR_PK2,monitor differential overvoltage,separate physical veto required,inhibit_rechallenge_both_signs,0,HOLD
+common,Q98000_short,BR_PK1 BR_PK2,pilot bypass leakage,separate physical veto required,inhibit_rechallenge_both_signs,0,HOLD
+common,ISO7720_stale,BR_PK1 BR_PK2,both receives may remain high,separate physical veto required,inhibit_rechallenge_both_signs,0,HOLD
+common,ISO7720_dark,BR_PK1 BR_PK2,default delay to 300 ns,separate physical veto required,inhibit_rechallenge_both_signs,0,HOLD
+common,one_PK_held,BR_PK1 BR_PK2,other PK must reach both receivers,separate physical veto required,inhibit_rechallenge_both_signs,0,HOLD
+common,common_return_open,BR_PK1 BR_PK2,false levels and backfeed,separate physical veto required,inhibit_rechallenge_both_signs,0,HOLD
+common,missing_PER,BR_PK1 BR_PK2,fresh arm prohibited,separate physical veto required,inhibit_rechallenge_both_signs,0,HOLD
+common,repeated_EDGE,BR_PK1 BR_PK2,unsafe rearm after trip,separate physical veto required,inhibit_rechallenge_both_signs,0,HOLD
+common,shunt_bypass,BR_PK1 BR_PK2,no independent current evidence,separate physical veto required,inhibit_rechallenge_both_signs,0,HOLD

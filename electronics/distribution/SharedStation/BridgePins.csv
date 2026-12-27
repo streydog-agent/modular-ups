@@ -11,9 +11,9 @@ BridgeCore,C514,1=BR_SS 2=BR_AGND
 BridgeCore,C601,1=BR_ISETA 2=BR_AGND
 BridgeCore,D507,1=NC 2=/HV_LOCAL 3=/LEG_H
 BridgeCore,X99204,1=/LEG_H 2=/HV_LOCAL 3=/LEG_H
-BridgeCore,R591,1=/L_IN 2=/BridgeCore/B1_K 3=/BridgeCore/A1_K 4=/BridgeCore/L1_IN
-BridgeCore,R571,1=/BridgeCore/A1_K 2=/BridgeCore/CSA_PROT
-BridgeCore,R572,1=/BridgeCore/B1_K 2=/BridgeCore/CSB_PROT
+BridgeCore,R591,1=/L_IN 2=BR_B1_K 3=BR_A1_K 4=/BridgeCore/L1_IN
+BridgeCore,R571,1=BR_A1_K 2=/BridgeCore/CSA_PROT
+BridgeCore,R572,1=BR_B1_K 2=/BridgeCore/CSB_PROT
 BridgeCore,C521,1=/BridgeCore/CSA_PROT 2=/BridgeCore/CSB_PROT
 BridgeCore,L501,1=/BridgeCore/L1_IN 2=/BridgeCore/SW1
 BridgeCore,Q502,1=/STN_RET_HIGH_CURRENT 2=/STN_RET_HIGH_CURRENT 3=/STN_RET_HIGH_CURRENT 4=/BridgeCore/GL 5=/BridgeCore/SW1
@@ -31,11 +31,11 @@ BridgeCore,R99211,1=/BridgeCore/FALL1 2=/BridgeCore/GL
 BridgeCore,R514,1=/BridgeCore/GL 2=/STN_RET_HIGH_CURRENT
 BridgeCore,R513,1=/BridgeCore/HO1 2=/BridgeCore/GH
 BridgeCore,R515,1=/BridgeCore/GH 2=/BridgeCore/SW1
-BridgeCore,X99210,1=/BridgeCore/A1_K 2=/BridgeCore/B1_K 3=/STN_RET_HIGH_CURRENT 4=/BridgeCore/GL
+BridgeCore,X99210,1=BR_A1_K 2=BR_B1_K 3=/STN_RET_HIGH_CURRENT 4=/BridgeCore/GL
 BridgeCore,R99212,1=/BridgeCore/LO1 2=/STN_RET_HIGH_CURRENT
-BridgeCore,R592,1=/L_IN 2=/BridgeCore/B2_K 3=/BridgeCore/A2_K 4=/BridgeCore/L2_IN
-BridgeCore,R671,1=/BridgeCore/A2_K 2=/BridgeCore/CSA2_PROT
-BridgeCore,R672,1=/BridgeCore/B2_K 2=/BridgeCore/CSB2_PROT
+BridgeCore,R592,1=/L_IN 2=BR_B2_K 3=BR_A2_K 4=/BridgeCore/L2_IN
+BridgeCore,R671,1=BR_A2_K 2=/BridgeCore/CSA2_PROT
+BridgeCore,R672,1=BR_B2_K 2=/BridgeCore/CSB2_PROT
 BridgeCore,C621,1=/BridgeCore/CSA2_PROT 2=/BridgeCore/CSB2_PROT
 BridgeCore,L502,1=/BridgeCore/L2_IN 2=/BridgeCore/SW2
 BridgeCore,Q602,1=/STN_RET_HIGH_CURRENT 2=/STN_RET_HIGH_CURRENT 3=/STN_RET_HIGH_CURRENT 4=/BridgeCore/GL2 5=/BridgeCore/SW2
@@ -53,7 +53,7 @@ BridgeCore,R99221,1=/BridgeCore/FALL2 2=/BridgeCore/GL2
 BridgeCore,R614,1=/BridgeCore/GL2 2=/STN_RET_HIGH_CURRENT
 BridgeCore,R613,1=/BridgeCore/HO2 2=/BridgeCore/GH2
 BridgeCore,R615,1=/BridgeCore/GH2 2=/BridgeCore/SW2
-BridgeCore,X99220,1=/BridgeCore/A2_K 2=/BridgeCore/B2_K 3=/STN_RET_HIGH_CURRENT 4=/BridgeCore/GL2
+BridgeCore,X99220,1=BR_A2_K 2=BR_B2_K 3=/STN_RET_HIGH_CURRENT 4=/BridgeCore/GL2
 BridgeCore,R99222,1=/BridgeCore/LO2 2=/STN_RET_HIGH_CURRENT
 BridgeHalt,X99300,1=BR_PK1 2=BR_PK2 3=/STN_RET_HIGH_CURRENT
 BridgeHalt,R99301,1=BR_PK1 2=/STN_RET_HIGH_CURRENT

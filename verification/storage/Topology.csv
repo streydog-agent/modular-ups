@@ -872,6 +872,30 @@ SharedStation,C7822,3,4u7 25V,1=BridgeGuardA/VDR 2=STN_RET_HIGH_CURRENT,0,HOLD
 SharedStation,C7831,3,100n 50V,1=BridgeGuardB/VDR 2=STN_RET_HIGH_CURRENT,0,HOLD
 SharedStation,C7832,3,4u7 25V,1=BridgeGuardB/VDR 2=STN_RET_HIGH_CURRENT,0,HOLD
 SharedStation,C8223,3,100n 50V,1=BridgeCore/CMD_F 2=BR_AGND,0,HOLD
+SharedStation,C98001,3,10u 25V,1=L_IN 2=SensePeak/LOW5,0,HOLD
+SharedStation,C98002,3,100n 50V,1=L_IN 2=SensePeak/LOW5,0,HOLD
+SharedStation,C98004,3,100n 50V,1=L_IN 2=SensePeak/LOW5,0,HOLD
+SharedStation,C98005,3,100n 50V,1=L_IN 2=SensePeak/LOW5,0,HOLD
+SharedStation,C98010,3,10n C0G 100V,1=SensePeak/P1_PF 2=SensePeak/P1_NF,0,HOLD
+SharedStation,C98011,3,100n 50V,1=L_IN 2=SensePeak/LOW5,0,HOLD
+SharedStation,C98012,3,100n 50V,1=L_IN 2=SensePeak/LOW5,0,HOLD
+SharedStation,C98030,3,10n C0G 100V,1=SensePeak/P2_PF 2=SensePeak/P2_NF,0,HOLD
+SharedStation,C98031,3,100n 50V,1=L_IN 2=SensePeak/LOW5,0,HOLD
+SharedStation,C98032,3,100n 50V,1=L_IN 2=SensePeak/LOW5,0,HOLD
+SharedStation,C98050,3,100p C0G 100V,1=SensePeak/SUM_PF 2=SensePeak/SUM_NF,0,HOLD
+SharedStation,C98051,3,100n 50V,1=L_IN 2=SensePeak/LOW5,0,HOLD
+SharedStation,C98052,3,100n 50V,1=L_IN 2=SensePeak/LOW5,0,HOLD
+SharedStation,C98080,3,100n 50V,1=L_IN 2=SensePeak/LOW5,0,HOLD
+SharedStation,C98081,3,100n 50V,1=L_IN 2=SensePeak/LOW5,0,HOLD
+SharedStation,C98082,3,100n 50V,1=L_IN 2=SensePeak/LOW5,0,HOLD
+SharedStation,C98083,3,100n 50V,1=L_IN 2=SensePeak/LOW5,0,HOLD
+SharedStation,C98084,3,100n 50V,1=V5 2=STN_RET_HIGH_CURRENT,0,HOLD
+SharedStation,C98110,3,100n 50V,1=V5 2=STN_RET_HIGH_CURRENT,0,HOLD
+SharedStation,C98111,3,100n 50V,1=V5 2=STN_RET_HIGH_CURRENT,0,HOLD
+SharedStation,C98112,3,100n 50V,1=V5 2=STN_RET_HIGH_CURRENT,0,HOLD
+SharedStation,C98120,3,100n 50V,1=V5 2=STN_RET_HIGH_CURRENT,0,HOLD
+SharedStation,C98121,3,100n 50V,1=V5 2=STN_RET_HIGH_CURRENT,0,HOLD
+SharedStation,C98122,3,100n 50V,1=V5 2=STN_RET_HIGH_CURRENT,0,HOLD
 SharedStation,C99000,3,100n 50V,1=BridgeGuardA/RAMP 2=BridgeGuardA/RTN,0,HOLD
 SharedStation,C99001,3,1u 100V,1=F_OVP5_A 2=STN_RET_HIGH_CURRENT,0,HOLD
 SharedStation,C99002,3,1u 100V,1=OVP5_A 2=STN_RET_HIGH_CURRENT,0,HOLD
@@ -912,6 +936,11 @@ SharedStation,D502,3,SMCJ54A,1=BridgeCore/SW1 2=STN_RET_HIGH_CURRENT,0,HOLD
 SharedStation,D507,3,STTH8R04G,1=unconnected-(D507-NC-Pad1) 2=HV_LOCAL 3=LEG_H,0,HOLD
 SharedStation,D602,3,SMCJ54A,1=BridgeCore/SW2 2=STN_RET_HIGH_CURRENT,0,HOLD
 SharedStation,D9683,3,MURS120,1=StartTap/BIAS_R 2=StartTap/BIAS_IN,0,HOLD
+SharedStation,D98010,3,BAT54S,1=SensePeak/P1_PF 2=SensePeak/P1_PF 3=SensePeak/P1_NF,0,HOLD
+SharedStation,D98030,3,BAT54S,1=SensePeak/P2_PF 2=SensePeak/P2_PF 3=SensePeak/P2_NF,0,HOLD
+SharedStation,D98050,3,BAT54S,1=SensePeak/SUM_PF 2=SensePeak/SUM_PF 3=SensePeak/SUM_NF,0,HOLD
+SharedStation,D98051,3,BAT54S,1=SensePeak/LOW5 2=L_IN 3=SensePeak/SUM_PC,0,HOLD
+SharedStation,D98052,3,BAT54S,1=SensePeak/LOW5 2=L_IN 3=SensePeak/SUM_NC,0,HOLD
 SharedStation,D99000,3,DFLS1100Q,1=BridgeGuardA/BLOCK1 2=OVP5_A,0,HOLD
 SharedStation,D99001,3,DFLS1100Q,1=BridgeGuardA/BLOCK2 2=RET10,0,HOLD
 SharedStation,D99002,3,STPS5H100B,1=unconnected-(D99002-NC-Pad1) 2=HV_LOCAL 3=BridgeGuardA/DUMP_D_A,0,HOLD
@@ -964,6 +993,7 @@ SharedStation,Q9672,3,BSC035N10NS5,1=StartTap/TAP_OUT 2=StartTap/TAP_OUT 3=Start
 SharedStation,Q9673,3,BSC035N10NS5,1=PORT_P 2=PORT_P 3=PORT_P 4=StartTap/ADG 5=StartTap/DIR_P,0,HOLD
 SharedStation,Q9674,3,BSC035N10NS5,1=POST_P 2=POST_P 3=POST_P 4=StartTap/AHG 5=StartTap/PRE_P,0,HOLD
 SharedStation,Q9675,3,CSD18543Q3A,1=StartTap/PRESS_N 2=StartTap/PRESS_N 3=StartTap/PRESS_N 4=StartTap/ARM_TOUCH 5=StartTap/TapSense/T3 6=StartTap/TapSense/T3 7=StartTap/TapSense/T3 8=StartTap/TapSense/T3,0,HOLD
+SharedStation,Q98000,3,BSS138W,1=SensePeak/BIAS 2=STN_RET_HIGH_CURRENT 3=SensePeak/TAIL,0,HOLD
 SharedStation,Q99000,3,BSS138W,1=BR_GO_A 2=STN_RET_HIGH_CURRENT 3=OVP_A,0,HOLD
 SharedStation,Q99100,3,BSS138W,1=BR_GO_B 2=STN_RET_HIGH_CURRENT 3=OVP_B,0,HOLD
 SharedStation,Q99310,3,BSS138W,1=BR_GO_A 2=BridgeHalt/CHAIN_0 3=BridgeHalt/RUN_0,0,HOLD
@@ -990,19 +1020,19 @@ SharedStation,R514,3,10k,1=BridgeCore/GL 2=STN_RET_HIGH_CURRENT,0,HOLD
 SharedStation,R515,3,10k,1=BridgeCore/GH 2=BridgeCore/SW1,0,HOLD
 SharedStation,R528,3,196R,1=BR_COMP1 2=BridgeCore/COMP_X,0,HOLD
 SharedStation,R529,3,0R,1=BR_AGND 2=STN_RET_HIGH_CURRENT,0,HOLD
-SharedStation,R571,3,1R,1=BridgeCore/A1_K 2=BridgeCore/CSA_PROT,0,HOLD
-SharedStation,R572,3,1R,1=BridgeCore/B1_K 2=BridgeCore/CSB_PROT,0,HOLD
+SharedStation,R571,3,1R,1=BR_A1_K 2=BridgeCore/CSA_PROT,0,HOLD
+SharedStation,R572,3,1R,1=BR_B1_K 2=BridgeCore/CSB_PROT,0,HOLD
 SharedStation,R580,3,10m 3W,1=HV_LOCAL 2=BridgeStores/CAP_P,0,HOLD
 SharedStation,R581,3,10m 3W,1=HV_LOCAL 2=BridgeStores/CAP_P,0,HOLD
-SharedStation,R591,3,5m • 4T,1=L_IN 2=BridgeCore/B1_K 3=BridgeCore/A1_K 4=BridgeCore/L1_IN,0,HOLD
-SharedStation,R592,3,5m • 4T,1=L_IN 2=BridgeCore/B2_K 3=BridgeCore/A2_K 4=BridgeCore/L2_IN,0,HOLD
+SharedStation,R591,3,5m • 4T,1=L_IN 2=BR_B1_K 3=BR_A1_K 4=BridgeCore/L1_IN,0,HOLD
+SharedStation,R592,3,5m • 4T,1=L_IN 2=BR_B2_K 3=BR_A2_K 4=BridgeCore/L2_IN,0,HOLD
 SharedStation,R612,3,2R2,1=BridgeCore/RISE2 2=BridgeCore/GL2,0,HOLD
 SharedStation,R613,3,2R2,1=BridgeCore/HO2 2=BridgeCore/GH2,0,HOLD
 SharedStation,R614,3,10k,1=BridgeCore/GL2 2=STN_RET_HIGH_CURRENT,0,HOLD
 SharedStation,R615,3,10k,1=BridgeCore/GH2 2=BridgeCore/SW2,0,HOLD
 SharedStation,R628,3,196R,1=BR_COMP2 2=BridgeCore/COMP_X2,0,HOLD
-SharedStation,R671,3,1R,1=BridgeCore/A2_K 2=BridgeCore/CSA2_PROT,0,HOLD
-SharedStation,R672,3,1R,1=BridgeCore/B2_K 2=BridgeCore/CSB2_PROT,0,HOLD
+SharedStation,R671,3,1R,1=BR_A2_K 2=BridgeCore/CSA2_PROT,0,HOLD
+SharedStation,R672,3,1R,1=BR_B2_K 2=BridgeCore/CSB2_PROT,0,HOLD
 SharedStation,R7801,3,178k,1=HV_LOCAL 2=BridgeGuardA/MID,0,HOLD
 SharedStation,R7802,3,137k,1=BridgeGuardA/MID 2=BridgeGuardA/TAP,0,HOLD
 SharedStation,R7803,3,20k,1=BridgeGuardA/TAP 2=STN_RET_HIGH_CURRENT,0,HOLD
@@ -1037,6 +1067,56 @@ SharedStation,R9690,3,10k,1=StartTap/BREF 2=StartTap/REF_OK,0,HOLD
 SharedStation,R9691,3,4.7k,1=StartTap/BREF 2=PORT_N,0,HOLD
 SharedStation,R97700,0,OPEN • DNP,1=StartTap/TapPermit/POST_GATED 2=StartTap/POST_EN,0,HOLD
 SharedStation,R97701,0,OPEN • DNP,1=StartTap/TapPermit/COLD_REQ 2=StartTap/COLD_EN,0,HOLD
+SharedStation,R98000,3,39R2,1=SensePeak/SET 2=SensePeak/TAIL,0,HOLD
+SharedStation,R98001,3,22k,1=SensePeak/BIAS 2=STN_RET_HIGH_CURRENT,0,HOLD
+SharedStation,R98002,3,10k,1=L_IN 2=SensePeak/DIV,0,HOLD
+SharedStation,R98003,3,10k,1=SensePeak/DIV 2=SensePeak/LOW5,0,HOLD
+SharedStation,R98004,3,10k,1=SensePeak/RAIL_OK 2=L_IN,0,HOLD
+SharedStation,R98005,3,562R,1=L_IN 2=SensePeak/REF4,0,HOLD
+SharedStation,R98006,3,10k,1=SensePeak/REF4 2=SensePeak/HALF,0,HOLD
+SharedStation,R98007,3,10k,1=SensePeak/HALF 2=SensePeak/LOW5,0,HOLD
+SharedStation,R98008,3,10k,1=SensePeak/REF4 2=SensePeak/REV,0,HOLD
+SharedStation,R98009,3,9k76,1=SensePeak/REV 2=SensePeak/LOW5,0,HOLD
+SharedStation,R98010,3,10R,1=BR_B1_K 2=SensePeak/P1_PF,0,HOLD
+SharedStation,R98011,3,2k49,1=SensePeak/P1_PF 2=SensePeak/P1_P,0,HOLD
+SharedStation,R98012,3,4k99,1=SensePeak/P1_P 2=SensePeak/LOW5,0,HOLD
+SharedStation,R98013,3,24k9,1=SensePeak/P1_P 2=SensePeak/MID,0,HOLD
+SharedStation,R98014,3,10R,1=BR_A1_K 2=SensePeak/P1_NF,0,HOLD
+SharedStation,R98015,3,2k49,1=SensePeak/P1_NF 2=SensePeak/P1_N,0,HOLD
+SharedStation,R98016,3,4k99,1=SensePeak/P1_N 2=SensePeak/LOW5,0,HOLD
+SharedStation,R98017,3,24k9,1=SensePeak/P1_N 2=SensePeak/P1_I,0,HOLD
+SharedStation,R98018,3,4k99,1=SensePeak/REF4 2=SensePeak/P1_TRIP,0,HOLD
+SharedStation,R98019,3,10k,1=SensePeak/P1_TRIP 2=SensePeak/P1_ADJ,0,HOLD
+SharedStation,R98020,3,68R1,1=SensePeak/P1_ADJ 2=SensePeak/LOW5,0,HOLD
+SharedStation,R98030,3,10R,1=BR_B2_K 2=SensePeak/P2_PF,0,HOLD
+SharedStation,R98031,3,2k49,1=SensePeak/P2_PF 2=SensePeak/P2_P,0,HOLD
+SharedStation,R98032,3,4k99,1=SensePeak/P2_P 2=SensePeak/LOW5,0,HOLD
+SharedStation,R98033,3,24k9,1=SensePeak/P2_P 2=SensePeak/MID,0,HOLD
+SharedStation,R98034,3,10R,1=BR_A2_K 2=SensePeak/P2_NF,0,HOLD
+SharedStation,R98035,3,2k49,1=SensePeak/P2_NF 2=SensePeak/P2_N,0,HOLD
+SharedStation,R98036,3,4k99,1=SensePeak/P2_N 2=SensePeak/LOW5,0,HOLD
+SharedStation,R98037,3,24k9,1=SensePeak/P2_N 2=SensePeak/P2_I,0,HOLD
+SharedStation,R98038,3,4k99,1=SensePeak/REF4 2=SensePeak/P2_TRIP,0,HOLD
+SharedStation,R98039,3,10k,1=SensePeak/P2_TRIP 2=SensePeak/P2_ADJ,0,HOLD
+SharedStation,R98040,3,68R1,1=SensePeak/P2_ADJ 2=SensePeak/LOW5,0,HOLD
+SharedStation,R98050,3,1k50,1=CSB1 2=SensePeak/SUM_PF,0,HOLD
+SharedStation,R98051,3,1k50,1=SensePeak/SUM_PF 2=SensePeak/SUM_PC,0,HOLD
+SharedStation,R98052,3,6k04,1=SensePeak/SUM_P 2=SensePeak/LOW5,0,HOLD
+SharedStation,R98053,3,15k,1=SensePeak/SUM_P 2=SensePeak/MID,0,HOLD
+SharedStation,R98054,3,1k50,1=CSA1 2=SensePeak/SUM_NF,0,HOLD
+SharedStation,R98055,3,1k50,1=SensePeak/SUM_NF 2=SensePeak/SUM_NC,0,HOLD
+SharedStation,R98056,3,6k04,1=SensePeak/SUM_N 2=SensePeak/LOW5,0,HOLD
+SharedStation,R98057,3,15k,1=SensePeak/SUM_N 2=SensePeak/SUM_I,0,HOLD
+SharedStation,R98058,3,6k98,1=SensePeak/REF4 2=SensePeak/SUM_TRIP,0,HOLD
+SharedStation,R98059,3,10k,1=SensePeak/SUM_TRIP 2=SensePeak/LOW5,0,HOLD
+SharedStation,R98060,3,100R,1=SensePeak/SUM_PC 2=SensePeak/SUM_P,0,HOLD
+SharedStation,R98061,3,100R,1=SensePeak/SUM_NC 2=SensePeak/SUM_N,0,HOLD
+SharedStation,R98100,3,22k,1=M_UP 2=STN_RET_HIGH_CURRENT,0,HOLD
+SharedStation,R98101,3,22k,1=M_DN 2=STN_RET_HIGH_CURRENT,0,HOLD
+SharedStation,R98102,3,22k,1=SenseHalt/PER1 2=STN_RET_HIGH_CURRENT,0,HOLD
+SharedStation,R98103,3,22k,1=SenseHalt/PER2 2=STN_RET_HIGH_CURRENT,0,HOLD
+SharedStation,R98104,3,22k,1=SenseHalt/ARM1 2=STN_RET_HIGH_CURRENT,0,HOLD
+SharedStation,R98105,3,22k,1=SenseHalt/ARM2 2=STN_RET_HIGH_CURRENT,0,HOLD
 SharedStation,R99000,3,10k,1=F_OVP5_A 2=BridgeGuardA/UV,0,HOLD
 SharedStation,R99001,3,34k8,1=F_OVP5_A 2=BridgeGuardA/HIGH,0,HOLD
 SharedStation,R99002,3,10k,1=BridgeGuardA/HIGH 2=BridgeGuardA/RTN,0,HOLD
@@ -1177,6 +1257,28 @@ SharedStation,U97203,3,LTC6993HS6-1#TRPBF,1=StartTap/TapPermit/STARTED 2=PORT_N 
 SharedStation,U97204,3,SN74LVC2G08DCTR,1=StartTap/TapPermit/COLD_PRE 2=StartTap/PRESS 3=StartTap/TapPermit/POST_GATED 4=PORT_N 5=StartTap/TapPermit/POST_REQ 6=StartTap/TapPermit/READY 7=StartTap/TapPermit/COLD_REQ 8=StartTap/BREF,0,HOLD
 SharedStation,U97205,3,LTC6993HS6-2#TRPBF,1=StartTap/PILOT 2=PORT_N 3=StartTap/TapPermit/SET97205 4=StartTap/TapPermit/DIV97205 5=StartTap/BREF 6=StartTap/TapPermit/RECENT,0,HOLD
 SharedStation,U97320,3,ISO6742FDWR,1=StartTap/BREF 10=StartTap/TapPermit/STN_OK 11=StartTap/TapPermit/QUIET_OK 12=StartTap/TapPermit/LIVE_OK 13=COLD_CLEAR 14=POST_OK 15=STN_RET_HIGH_CURRENT 16=V5 2=PORT_N 3=StartTap/TapPermit/POST_REQ 4=StartTap/TapPermit/FRAMES 5=StartTap/TapPermit/ON_LIVE 6=StartTap/TapPermit/ON_ZERO 7=StartTap/BREF 8=PORT_N 9=STN_RET_HIGH_CURRENT,0,HOLD
+SharedStation,U98000,3,LM317A,1=SensePeak/TAIL 2=SensePeak/SET 3=SensePeak/LOW5 4=SensePeak/SET,0,HOLD
+SharedStation,U98001,3,ATL431B,1=L_IN 2=SensePeak/DIV 3=SensePeak/LOW5,0,HOLD
+SharedStation,U98002,3,TPS3808G50,1=SensePeak/RAIL_OK 2=SensePeak/LOW5 3=L_IN 4=unconnected-(U98002-CT-Pad4) 5=L_IN 6=L_IN,0,HOLD
+SharedStation,U98003,3,4.096 V,1=SensePeak/REF4 2=SensePeak/LOW5 3=SensePeak/LOW5,0,HOLD
+SharedStation,U98004,3,OPA2836,1=SensePeak/P1_I 10=L_IN 2=SensePeak/P1_N 3=SensePeak/P1_P 4=SensePeak/LOW5 5=L_IN 6=L_IN 7=SensePeak/P2_P 8=SensePeak/P2_N 9=SensePeak/P2_I,0,HOLD
+SharedStation,U98005,3,OPA2836,1=SensePeak/SUM_I 10=L_IN 2=SensePeak/SUM_N 3=SensePeak/SUM_P 4=SensePeak/LOW5 5=L_IN 6=L_IN 7=SensePeak/HALF 8=SensePeak/MID 9=SensePeak/MID,0,HOLD
+SharedStation,U98010,3,TLV3511,1=SensePeak/P1_UP 2=SensePeak/LOW5 3=SensePeak/P1_TRIP 4=SensePeak/P1_I 5=L_IN,0,HOLD
+SharedStation,U98011,3,TLV3511,1=SensePeak/P1_DN 2=SensePeak/LOW5 3=SensePeak/P1_I 4=SensePeak/REV 5=L_IN,0,HOLD
+SharedStation,U98030,3,TLV3511,1=SensePeak/P2_UP 2=SensePeak/LOW5 3=SensePeak/P2_TRIP 4=SensePeak/P2_I 5=L_IN,0,HOLD
+SharedStation,U98031,3,TLV3511,1=SensePeak/P2_DN 2=SensePeak/LOW5 3=SensePeak/P2_I 4=SensePeak/REV 5=L_IN,0,HOLD
+SharedStation,U98050,3,TLV3511,1=SensePeak/SUM_UP 2=SensePeak/LOW5 3=SensePeak/SUM_TRIP 4=SensePeak/SUM_I 5=L_IN,0,HOLD
+SharedStation,U98051,3,TLV3511,1=SensePeak/SUM_DN 2=SensePeak/LOW5 3=SensePeak/SUM_I 4=SensePeak/REV 5=L_IN,0,HOLD
+SharedStation,U98080,3,LVC1G11,1=SensePeak/P1_UP 2=SensePeak/LOW5 3=SensePeak/P2_UP 4=SensePeak/ALL_UP 5=L_IN 6=SensePeak/SUM_UP,0,HOLD
+SharedStation,U98081,3,LVC1G11,1=SensePeak/P1_DN 2=SensePeak/LOW5 3=SensePeak/P2_DN 4=SensePeak/ALL_DN 5=L_IN 6=SensePeak/SUM_DN,0,HOLD
+SharedStation,U98082,3,LVC2G08,1=SensePeak/ALL_UP 2=SensePeak/RAIL_OK 3=SensePeak/DN_OK 4=SensePeak/LOW5 5=SensePeak/ALL_DN 6=SensePeak/RAIL_OK 7=SensePeak/UP_OK 8=L_IN,0,HOLD
+SharedStation,U98083,3,ISO7720F,1=L_IN 2=SensePeak/UP_OK 3=SensePeak/DN_OK 4=SensePeak/LOW5 5=STN_RET_HIGH_CURRENT 6=M_DN 7=M_UP 8=V5,0,HOLD
+SharedStation,U98110,3,LVC1G11,1=M_UP 2=STN_RET_HIGH_CURRENT 3=M_DN 4=SenseHalt/CLR1 5=V5 6=SenseHalt/PER1,0,HOLD
+SharedStation,U98111,3,LVC1G74,1=SenseHalt/ARM1 2=V5 3=unconnected-(U98111-Q_N-Pad3) 4=STN_RET_HIGH_CURRENT 5=SenseHalt/LAT1 6=SenseHalt/CLR1 7=V5 8=V5,0,HOLD
+SharedStation,U98112,3,LVC1G11,1=M_UP 2=STN_RET_HIGH_CURRENT 3=M_DN 4=BR_PK1 5=V5 6=SenseHalt/LAT1,0,HOLD
+SharedStation,U98120,3,LVC1G11,1=M_UP 2=STN_RET_HIGH_CURRENT 3=M_DN 4=SenseHalt/CLR2 5=V5 6=SenseHalt/PER2,0,HOLD
+SharedStation,U98121,3,LVC1G74,1=SenseHalt/ARM2 2=V5 3=unconnected-(U98121-Q_N-Pad3) 4=STN_RET_HIGH_CURRENT 5=SenseHalt/LAT2 6=SenseHalt/CLR2 7=V5 8=V5,0,HOLD
+SharedStation,U98122,3,LVC1G11,1=M_UP 2=STN_RET_HIGH_CURRENT 3=M_DN 4=BR_PK2 5=V5 6=SenseHalt/LAT2,0,HOLD
 SharedStation,U99000,3,TPS26601,1=unconnected-(U99000-NC-Pad1) 10=BridgeGuardA/UV 11=unconnected-(U99000-NC-Pad11) 12=BridgeGuardA/HIGH 13=unconnected-(U99000-MODE-Pad13) 14=unconnected-(U99000-SHDN-Pad14) 15=BridgeGuardA/RTN 16=unconnected-(U99000-NC-Pad16) 17=STN_RET_HIGH_CURRENT 18=unconnected-(U99000-IMON-Pad18) 19=BridgeGuardA/ILIM 2=unconnected-(U99000-NC-Pad2) 20=BridgeGuardA/RAMP 21=unconnected-(U99000-NC-Pad21) 22=BridgeGuardA/EF_OK 23=OVP5_A 24=OVP5_A 25=BridgeGuardA/RTN 3=unconnected-(U99000-NC-Pad3) 4=unconnected-(U99000-NC-Pad4) 5=unconnected-(U99000-NC-Pad5) 6=unconnected-(U99000-NC-Pad6) 7=unconnected-(U99000-NC-Pad7) 8=F_OVP5_A 9=F_OVP5_A,0,HOLD
 SharedStation,U99001,3,LM4040-2.5,1=BridgeGuardA/HIGH 2=BridgeGuardA/RTN 3=unconnected-(U99001-STAR-Pad3),0,HOLD
 SharedStation,U99002,3,TLV3202A,1=BridgeGuardA/LOG_UP 2=BridgeGuardA/LO_REF 3=BridgeGuardA/LOG 4=STN_RET_HIGH_CURRENT 5=BridgeGuardA/HI_REF 6=BridgeGuardA/LOG 7=BridgeGuardA/LOG_DN 8=BridgeGuardA/VKEEP,0,HOLD

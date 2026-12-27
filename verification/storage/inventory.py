@@ -51,7 +51,8 @@ def parse(location,links=False):
     # Count each physical station store once. Preserve the old Power/Control
     # and I1 pins at zero copies as an explicit counterexample to substitution.
     bridge = {}
-    for row in rows(EL/'distribution/Assembly/BridgeDelta.csv'):
+    for row in (*rows(EL/'distribution/Assembly/BridgeDelta.csv'),
+                *rows(EL/'distribution/Assembly/SenseDelta.csv')):
         if row['Input'] and row['Action'] in ('SUPERSEDE','RETUNE','DNP','PORT'):
             pop[row['Input'],row['Ref']] = 0
         if row['Action'] not in ('ALIAS','DNP'):
@@ -132,6 +133,9 @@ def decode(part):
 def stress(pair):
     p,a,b = pair
     if p=='SharedStation':
+        if b == 'SensePeak/LOW5' or a.startswith('SensePeak/'):
+            # Open shunt, shorted tail or lost floating supply. No withstand credit.
+            return 52.5
         if a in ('F_OVP5_A','F_OVP5_B','OVP5_A','OVP5_B','BridgeStores/CAP_P',
                  'BridgeCore/CSA_PROT','BridgeCore/CSA2_PROT'):
             return 52.5  # rail cross-feed or an open Kelvin/shunt leg, no withstand credit

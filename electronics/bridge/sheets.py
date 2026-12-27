@@ -13,7 +13,9 @@ ROOT = 'a7b85311-23dd-5642-9afc-9fc2db7b91f5'
 G = 'STN_RET_HIGH_CURRENT'
 PORTS = {G, 'RET10', 'V10_AUX', 'V5', 'V3V3', 'L_IN', 'LEG_H', 'HV_LOCAL',
          'BOOST_IN', 'F_OVP5_A', 'F_OVP5_B', 'OVP5_A', 'OVP5_B', 'OVP_A', 'OVP_B'}
-SHARED = {'BR_GO_A', 'BR_GO_B', 'BR_EN', 'BR_ISETA', 'BR_SS',
+# Only these four bridge-local names have consumers on the M1 peak sheet.
+PICKUPS = {f'{a}{k}_K': f'BR_{a}{k}_K' for a in 'AB' for k in '12'}
+SHARED = {*PICKUPS.values(), 'BR_GO_A', 'BR_GO_B', 'BR_EN', 'BR_ISETA', 'BR_SS',
           'BR_COMP1', 'BR_COMP2', 'BR_AGND', 'BR_STOP_1', 'BR_STOP_2', 'BR_LOW_1', 'BR_LOW_2',
           'BR_PK1', 'BR_PK2', 'BR_BREAK_A', 'BR_BREAK_B'}
 TI = 'https://www.ti.com/lit/ds/symlink/{}.pdf'
@@ -64,6 +66,8 @@ class Page(Sheet):
         b = self.base+27+line*self.spacing+y
         assert b < (532 if self.page == 'A1' else 780), (ref,b)
         assert ' ' not in ref and ref not in self.side
+        if self.name=='BridgeCore':
+            nets = [PICKUPS.get(t,t) for t in (nets.split() if isinstance(nets,str) else nets)]
         o = Item(ref, value, mpn, package, role, pins(names,nets,ins,outs,ids),
                  url, layout=layout, kind=kind)
         self.position[ref] = (a,b)

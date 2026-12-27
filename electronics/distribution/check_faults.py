@@ -96,9 +96,9 @@ Q90008 LOCG LOCAL_SW LOCSS
 Q90009 TAPG TEE_F TAPSS
 Q90010 TAPG BUS48 TAPSS
 R414 PRE_R LV_IN
-R501 LV_FAST 4=L_IN
-R502 OUT_AN 3=OUT_K
-R8400 RAW_IN 3=BAT_RAW
+R501 LV_FAST CSB1 CSA1 L_IN
+R502 OUT_AN OUT_KP OUT_K OUT_KN
+R8400 RAW_IN POST_KP BAT_RAW POST_KN
 R90188 ISO_REQ ISO_EN
 R90190 ALLOW_A LOCEN
 R90198 ALLOW_B TAPEN
@@ -169,8 +169,8 @@ def transfer_contract():
                 yield row['Ref'] + '.' + (pad or str(pos)), (row['Sheet'] + '.kicad_sch', net)
 
 
-def bridge_contract():
-    source = Path(__file__).parent / 'SharedStation/BridgePins.csv'
+def station_contract(name):
+    source = Path(__file__).parent / 'SharedStation' / name
     with source.open(encoding='utf8', newline='') as stream:
         for row in csv.DictReader(stream):
             for entry in row['Pin_order'].split():
@@ -178,9 +178,12 @@ def bridge_contract():
                 yield row['Ref'] + '.' + pad, (row['Sheet'] + '.kicad_sch', signal)
 
 
-BRIDGE = dict(bridge_contract())
+BRIDGE = dict(station_contract('BridgePins.csv'))
+SENSE = dict(station_contract('SensePins.csv'))
+SENSE_PAGES = {'SensePeak','SenseHalt'}
+assert {Path(v[0]).stem for v in SENSE.values()} == SENSE_PAGES
 BRIDGE_PAGES = {'BridgeCore', 'BridgeHalt', 'BridgeGuardA', 'BridgeGuardB', 'BridgeStores'}
-STATION_PAGES = BRIDGE_PAGES | (TAP.keys() - {'TapWitness'})
+STATION_PAGES = BRIDGE_PAGES | SENSE_PAGES | (TAP.keys() - {'TapWitness'})
 assert {Path(v[0]).stem for v in BRIDGE.values()} == BRIDGE_PAGES
 TRANSFER = dict(transfer_contract())
 TRANSFER_IC = {key.split('.')[0] for key in TRANSFER if key.startswith('U')}
@@ -222,8 +225,10 @@ def verify(pins):
     for name in ('F90010', 'F90011'):
         assert pins[name + '.1'].value == '0451.375MRL'
     actual = {k: (p.sheet, 'NC' if p.kind.endswith('+no_connect') else p.net)
-              for k,p in pins.items() if p.project == 'SharedStation' and p.sheet.startswith('Bridge')}
-    assert actual == BRIDGE, sorted(actual.items() ^ BRIDGE.items())[:6]
+              for k,p in pins.items() if p.project == 'SharedStation' and p.sheet.startswith(('Bridge','Sense'))}
+    assert not (BRIDGE.keys() & SENSE.keys())
+    expected = BRIDGE | SENSE
+    assert actual == expected, sorted(actual.items() ^ expected.items())[:6]
     for link in ('F501', 'F1101'):
         assert pins[link + '.1'].value == '10 A  /  FH' + link[1:]
     check_sources(pins, nets)
