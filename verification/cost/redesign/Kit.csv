@@ -563,7 +563,7 @@ Cooling.D90012,Station guards,3,SS36,SS36-E3/57T,TVS,Allowance,0.84,3.75,12.00
 Cooling.F1401,Station guards,3,DC fuse,,FSIG,Allowance,1.50,7.83,24.00
 Cooling.Fan,Cooling,3,B1401 40 mm PWM fan with tachometer,9GA0412P6G001,,Counted,47.55,47.55,47.55
 Cooling.K90015,Station guards,3,Bias cutoff,,PROOF,Allowance,7.50,27.00,105.00
-Cooling.R90331,Station guards,3,78k7 0.1%,RT0603BRD0778K7L,PRECR,Allowance,0.24,0.66,2.70
+Cooling.R90331,Station guards,3,78k7 0.1%,RT0603BRD0778K7L,,Counted,0.51,0.51,0.51
 Cooling.R90332,Station guards,3,10k 0.1%,RT0603BRD0710KL,,Counted,0.24,0.24,0.24
 Cooling.R90333,Station guards,3,97k6 0.1%,RT0603BRD0797K6L,PRECR,Allowance,0.24,0.66,2.70
 Cooling.R90334,Station guards,3,10k 0.1%,RT0603BRD0710KL,,Counted,0.24,0.24,0.24
@@ -1769,8 +1769,8 @@ Supervisor.R2113,Supervisor,1,RC0603FR-07100KL,RC0603FR-07100KL,,Counted,0.02,0.
 Supervisor.R2150,Supervisor,1,TNPW08059532BEEA,TNPW08059532BEEA,PRECR,Allowance,0.08,0.22,0.90
 Supervisor.R2151,Supervisor,1,TNPW08059532BEEA,TNPW08059532BEEA,PRECR,Allowance,0.08,0.22,0.90
 Supervisor.R2152,Supervisor,1,TNPW08051002BEEA,TNPW08051002BEEA,PRECR,Allowance,0.08,0.22,0.90
-Supervisor.R2153,Supervisor,1,78k7 upper section of independent bus ceiling,RT0603BRD0778K7L,,Counted,0.43,0.43,0.43
-Supervisor.R2154,Supervisor,1,78k7 upper section of independent bus ceiling,RT0603BRD0778K7L,,Counted,0.42,0.42,0.42
+Supervisor.R2153,Supervisor,1,78k7 upper section of independent bus ceiling,RT0603BRD0778K7L,,Counted,0.17,0.17,0.17
+Supervisor.R2154,Supervisor,1,78k7 upper section of independent bus ceiling,RT0603BRD0778K7L,,Counted,0.17,0.17,0.17
 Supervisor.R2154b,Supervisor,1,Upper stack series trim 1k2,RT0603BRD071K2L,,Counted,0.11,0.11,0.11
 Supervisor.R2155,Supervisor,1,10k lower arm at U2104.2,RT0603BRD0710KL,,Counted,0.08,0.08,0.08
 Supervisor.R2162,Supervisor,1,TNPW08055052BEEA,TNPW08055052BEEA,PRECR,Allowance,0.08,0.22,0.90

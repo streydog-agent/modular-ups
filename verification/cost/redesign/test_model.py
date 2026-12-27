@@ -41,7 +41,7 @@ class Redesign(unittest.TestCase):
         for b in model.BANDS:
             self.assertEqual(sum(D(r['cash_' + b]) for r in table('Kit')), D(self.steps['Candidate'][b]))
         self.assertEqual(self.steps['Base']['low'], '4968.07')
-        self.assertEqual(self.steps['Candidate']['low'], '4858.32')
+        self.assertEqual(self.steps['Candidate']['low'], '4858.08')
         self.assertEqual(self.steps['Shop']['delta_plan'], '-16.72')
         self.assertTrue(all(D(s['low']) > 2000 for s in table('Stress')))
         for step in ['Lap', 'Hybrid', 'Crest', 'Lean']:
@@ -62,6 +62,16 @@ class Redesign(unittest.TestCase):
                 self.assertGreaterEqual(int(s['stock']), int(s['paid']))
         self.assertEqual(self.orders['WSK25122L000DEA']['basis'], 'Short')
         self.assertEqual(self.orders['LCMXO2-1200HC-6SG32I']['basis'], 'Counted')
+
+    def test_single_purchase_pool(self):
+        open_codes = {s['mpn'] for s in self.kit.values() if s['rate'] and s['mpn']}
+        self.assertFalse(open_codes.intersection(self.orders))
+        resistor = self.orders['RT0603BRD0778K7L']
+        self.assertEqual(set(resistor['sites'].split(' | ')),
+                         {'Cooling.R90331', 'Supervisor.R2153', 'Supervisor.R2154'})
+        self.assertEqual((resistor['fitted'], resistor['paid'], resistor['cash_USD']),
+                         ('5', '10', '0.85'))
+        self.assertEqual(self.orders['NTS-450-148US']['vendor'], 'TRC Electronics')
 
     def test_protection_and_assembly(self):
         self.assertEqual(sum(int(s['units']) for s in self.kit.values() if s['group'] == 'Bare PCBs'), 10)

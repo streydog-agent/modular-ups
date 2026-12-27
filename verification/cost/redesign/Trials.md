@@ -4,10 +4,10 @@
 
 | Independent fork | Material cash low | Planning | Change from candidate low / plan |
 |---|---:|---:|---:|
-| Lap | $4,844.07 | $12,290.84 | −$14.25 / +$93.75 |
-| Crest | $4,799.35 | $12,149.28 | −$58.97 / −$47.81 |
-| Hybrid | $4,760.68 | $11,579.82 | −$97.64 / −$617.27 |
-| Lean including same-lane scanner consolidation | $4,659.26 | $11,525.26 | −$199.06 / −$671.83 |
+| Lap | $4,843.83 | $12,290.18 | −$14.25 / +$93.75 |
+| Crest | $4,799.11 | $12,148.62 | −$58.97 / −$47.81 |
+| Hybrid | $4,760.44 | $11,579.16 | −$97.64 / −$617.27 |
+| Lean including same-lane scanner consolidation | $4,659.02 | $11,524.60 | −$199.06 / −$671.83 |
 
 ## Hybrid · #5 #14 #20 #78
 
@@ -33,4 +33,4 @@ At 240 W, a [3.3 µH SRP1265A-3R3M](https://www.bourns.com/docs/Product-Datashee
 
 Replace only the seven power faces and 18 through segments with insulated copper blades, six head ends, six through bars per station, and a blind tail. Keep independent locks, all pilots, protected wells and clock. Two columns of twelve 124 × 9 mm blanks including lap allowance fit [12 × 12 in C110-H02 stock 19856](https://www.onlinemetals.com/en/buy/copper-sheet-plate-110). At 0.635 mm thickness the 86 mm through section is about 0.326 mΩ at 85 °C, leaving 0.674 mΩ per seam for contact resistance and aging. Each seam needs six silver landing pairs, dielectric segregation, independent spring pressure and four insulated captive draw screws. No operating current goes through a screw. Verify torque retention, independent return proof, creepage, permanent tee welds, sequencing and guarded cold joint disassembly. The 9 mm blades conflict with the former 5 mm pitch and require a new stack even at #64's revised positions. The tooling and wear case is unproved. Planning cost increases.
 
-Lean adds same-lane scan consolidation to all three changes. Fold SourceZero.U90165 into Disconnect.U90140 only, U90169 into U90141 only. Old scan pins 1…4 bring each lane supply, return, threshold and test, 6…9 the four independent Q inputs. Pin 5 returns its own LZAVALID or LZBVALID to the corresponding .17, challenged independently. Preserve all 26 receiving functions, especially current, dead proof, NO_TEST, open-pole and discharge feedback. No cross-vote reuse or remembered state. Loss of either monitored supply or challenge inhibits release. Revalidate isolation and ownership even during a fully dark service state. This is an unquoted functional allocation. Combining these changes still leaves **$2,659.26 above target** at the optimistic material assumptions.
+Lean adds same-lane scan consolidation to all three changes. Fold SourceZero.U90165 into Disconnect.U90140 only, U90169 into U90141 only. Old scan pins 1…4 bring each lane supply, return, threshold and test, 6…9 the four independent Q inputs. Pin 5 returns its own LZAVALID or LZBVALID to the corresponding .17, challenged independently. Preserve all 26 receiving functions, especially current, dead proof, NO_TEST, open-pole and discharge feedback. No cross-vote reuse or remembered state. Loss of either monitored supply or challenge inhibits release. Revalidate isolation and ownership even during a fully dark service state. This is an unquoted functional allocation. Combining these changes still leaves **$2,659.02 above target** at the optimistic material assumptions.

@@ -414,10 +414,11 @@ Window,14 20 59,SharedHead.R91705,replace,1,PLT0603Z9421LST1,PLT,9k42,1,RT0603BR
 Window,14 20 59,SharedHead.R91706,replace,1,PLT0603Z1201LST1,PLT,1k20,1,RT0603BRD071K2L,,TPS552892 FB lower 1k20,Allowance,Counted,5.04,0.11,-2.89,-4.93,-9.89
 Window,14 20 59,SharedHead.R91708,add,0,,,,1,TNPW0603240RBEEA,,10.53 V nominal trim part B 240R,,Counted,0,0.26,0.26,0.26,0.26
 Ceiling,14 20 59,Control.R820Remote5b,reprice,3,RT0603BRD071K2L,,OV upper part B 1k2,3,RT0603BRD071K2L,,OV upper part B 1k2,Counted,Counted,0.32,0.33,0.01,0.01,0.01
+Ceiling,14 20 59,Cooling.R90331,replace,3,RT0603BRD0778K7L,PRECR,78k7 0.1%,3,RT0603BRD0778K7L,,78k7 0.1%,Allowance,Counted,0.66,0.51,0.27,-0.15,-2.19
 Ceiling,14 20 59,SharedHead.R91706,reprice,1,RT0603BRD071K2L,,TPS552892 FB lower 1k20,1,RT0603BRD071K2L,,TPS552892 FB lower 1k20,Counted,Counted,0.11,0.10,-0.01,-0.01,-0.01
 Ceiling,14 20 59,Supervisor.C2156ab,add,0,,,,2,,CAP,1 µF private reference bypass,,Allowance,0,0.32,0.06,0.32,1.30
-Ceiling,14 20 59,Supervisor.R2153,replace,1,PLT0805Z9532LST1,PLT,PLT0805Z9532LST1,1,RT0603BRD0778K7L,,78k7 upper section of independent bus ceiling,Allowance,Counted,5.04,0.43,-2.57,-4.61,-9.57
-Ceiling,14 20 59,Supervisor.R2154,replace,1,PLT0805Z9532LST1,PLT,PLT0805Z9532LST1,1,RT0603BRD0778K7L,,78k7 upper section of independent bus ceiling,Allowance,Counted,5.04,0.42,-2.58,-4.62,-9.58
+Ceiling,14 20 59,Supervisor.R2153,replace,1,PLT0805Z9532LST1,PLT,PLT0805Z9532LST1,1,RT0603BRD0778K7L,,78k7 upper section of independent bus ceiling,Allowance,Counted,5.04,0.17,-2.83,-4.87,-9.83
+Ceiling,14 20 59,Supervisor.R2154,replace,1,PLT0805Z9532LST1,PLT,PLT0805Z9532LST1,1,RT0603BRD0778K7L,,78k7 upper section of independent bus ceiling,Allowance,Counted,5.04,0.17,-2.83,-4.87,-9.83
 Ceiling,14 20 59,Supervisor.R2154b,add,0,,,,1,RT0603BRD071K2L,,Upper stack series trim 1k2,,Counted,0,0.11,0.11,0.11,0.11
 Ceiling,14 20 59,Supervisor.R2155,replace,1,PLT0805Z1002LST1,PLT,PLT0805Z1002LST1,1,RT0603BRD0710KL,,10k lower arm at U2104.2,Allowance,Counted,5.04,0.08,-2.92,-4.96,-9.92
 Ceiling,14 20 59,Supervisor.R2160,retire,1,TNPW08053322BEEA,PRECR,TNPW08053322BEEA,0,,,,Allowance,,0.22,0,-0.08,-0.22,-0.90

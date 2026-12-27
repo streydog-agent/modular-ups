@@ -411,9 +411,14 @@ def suffixes(kit):
 
 def supervisor(kit):
     """Separate the analog bus ceiling from the new logic-rail trim."""
+    # This exact code was still on the unpriced #84 allowance at all three stations.
+    common = 'RT0603BRD0778K7L'
+    cooling = kit['Cooling.R90331']
+    assert cooling.mpn == common and cooling.rate == 'PRECR' and cooling.n == 3
+    change(kit, 'Cooling.R90331', cooling.description, common)
     for n in ('3', '4'):
         change(kit, 'Supervisor.R215' + n, '78k7 upper section of independent bus ceiling',
-               'RT0603BRD0778K7L')
+               common)
     change(kit, 'Supervisor.R2155', '10k lower arm at U2104.2', 'RT0603BRD0710KL')
     put(kit, 'Supervisor.R2154b', 'Supervisor', 1, 'Upper stack series trim 1k2',
         'RT0603BRD071K2L')
