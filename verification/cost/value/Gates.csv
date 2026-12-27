@@ -1,0 +1,9 @@
+site,item,per_gate,function
+Cpx,CGA3E1X7R1E105K080AC,2,Two 1u primary slow decoupling retain 1u effective
+Cph,C0603C104K5RACTU,1,Primary HF
+Cdiv,CGA3E1X7R1E105K080AC,4,Two 1u per split cap equal age bias bin at least 0.8u each arm effective
+Rpx,RT0603BRD079K09L,1,9.09k transfer setting
+Ren,RC0603FR-0710KL,1,EN pull to off
+Rgs,RC0603FR-0747KL,2,One source pull each gate
+Rg,RC0603FR-0710RL,2,Separate damping per device
+Zg,BZT52C12-7-F,2,Gate clamps on same-source pair

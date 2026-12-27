@@ -1,0 +1,31 @@
+host,site,mpn,per,mm,usage
+J,WJ,Wire-RB-10-25,1,690,Force pair stock length each with jaw exit and jacket
+J,WJP,1881,10,730,Five per jaw paired signal with twist and independent plug
+S,STUB,Wire-RB-10-25,1,95,Guarded force mating tail
+S,STUBS,1881,10,110,Sense receptacle to raw terminals
+S,TAP,Wire-RB-10-25,1,105,Starter pair
+S,RAW,1881,10,100,Key and starter leads
+S,LOOP,1881,14,120,Four pilot switches start request vane and return
+S,PC,1881,50,95,Power to Control jumpers including protected isolated raw section
+S,THRU,1881,24,185,Rolled signal through harness and slot skip
+S,LOCAL,1881,8,90,Signal tap pigtails at board
+S,BRANCH,Wire-RB-10-25,1,110,P1 and P2 force branch
+H,START,Wire-RB-10-25,1,145,First key only
+H,PRIMARY,Wire-RB-10-25,1,155,Primary run feed
+H,INVDC,Wire-RB-10-25,1,175,Inverter DC dock
+D,INVDC,Wire-RB-10-25,1,185,Inverter local covered DC
+H,SIG,1881,24,150,Head signal plug
+T,SIG,1881,10,85,Passive returns and terminator
+H,BANK,1881,40,135,B and H sense and supervision
+H,AC,1881,12,195,AC governed signal
+D,AC,1881,12,170,AC dock signal
+R,LOCK,1881,30,210,Panel pilots and latch witnesses
+S,RAIL,Wire-RB-10-25,2,90,Four insulated rail takeoffs with durable recolor at both ends
+H,RAIL,Wire-RB-10-25,2,165,Four head injections with durable recolor at both ends
+H,LOAD,Wire-RB-10-25,2,160,Brake split and covered return
+H,BOND,Wire-RB-10-25,1,155,Head force and Kelvin-independent heavy return
+D,REMOTE,1881,2,110,Local normally closed remote tail
+S,STARTV,1881,12,125,Shrouded local pulse opto pilot and status wires
+H,STARTV,1881,12,165,Controller witness and transformer leads
+S,PC2,1881,30,105,Three permanent strain-relieved ten-wire looms soldered to both boards
+S,PRE,1881,2,125,Protected raw bias fuse tails on shielded fixed section

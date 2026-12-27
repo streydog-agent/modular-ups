@@ -1,0 +1,35 @@
+option,zone,site,replacement,per,reason
+Air,P,U402..04,TPSI3050QDWZRQ1,1,Keep A minus and active A plus remove B plus and minus
+Air,P,Q403..08,BSC035N10NS5ATMA1,2,Keep A minus opposed pair
+Reduced,P,U402..04,,0,No switched main negative relies on trapped two-pole mechanical air gap
+Reduced,P,Q403..08,,0,No A minus or B
+Reduced,P,U405,,0,Merge main precharge bypass with existing positive cut and backed LM74800
+Reduced,P,Q409/10,,0,Requires asserted bypass overlap exclusion
+Reduced,C,U303,,0,Independent monitor by counters only with feedback redevelopment
+Reduced,C,Khealth,LTV-817S-TA1,2,Semiconductor health indications replace actual contacts
+Reduced,C,Uphase,INA186A2IDCKR,2,Optimistic lower-cost phase feedback lacks bandwidth
+Reduced,H,U91201,TPSI3050QDWZRQ1,2,Remove active bypass cannot prove end state
+Reduced,H,Q91201..6,BSC035N10NS5ATMA1,4,Run resistor stays in series
+Reduced,B,K2111..6,,0,Direct always-on drain
+Reduced,P,KA,,0,Direct always-on drain
+Reduced,B,U2102,,0,Hardwire bank with only per-can fuses
+Reduced,B,Q21,,0,Eliminate two bank pairs
+Cold,P,U402..04,TPSI3050QDWZRQ1,1,Retain A minus and active A plus on top of aggregate directional pair
+Cold,P,Q403..08,BSC035N10NS5ATMA1,2,Keep A minus opposed pair after common directional
+Cold,P,UK501/A,TPSI3050QDWZRQ1,1,Close dead tee once before pilot
+Cold,P,QK501/A,BSC050N10NS5ATMA1,2,One opposed output pair following guarded OR
+Cold,P,RA,,0,No live mate or charged joining
+Cold,P,KA,,0,Separate passive bleed for small dead spur
+Cold,P,RB,RT0603BRD07100KL,1,100k drain for isolated sub-microfarad spur
+Cold,P,Uka,,0,No bleed driver
+Cold,B,U2102,TPSI3050QDWZRQ1,1,Permanent P2 with monitored opposed bank positive
+Cold,B,Q21,IPT015N10N5ATMA1,2,One bank positive and three AC feed pairs
+Cold,R,JINV,R5.5-4 (NJ),4,Cold captive four lugs and keyed protected bridge
+Cold,C,U303,STM32G031K8T6,1,Independent capture comparator with external edge watchdog
+Cold,C,Udat,REF3030AIDBZR,2,Retain tight raw reference only
+Cold,D,U909,REF3030AIDBZR,2,Secondary transfer calibration
+Cold,H,U92011,REF3030AIDBZR,2,Recalibrate nominal windows
+Cold,H,Q91201..6,BSC050N10NS5ATMA1,6,Only 3A steady secondary input budget
+Cold,H,Q91101/2,BSC050N10NS5ATMA1,2,Allow additional drop on cold precharge bypass
+Cold,B,C24,CGA5L1X7R1C106K160AC,8,Store count follows retained pairs
+Reduced,B,C24,CGA5L1X7R1C106K160AC,6,Store count follows retained pairs

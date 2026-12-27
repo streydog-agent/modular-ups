@@ -1,0 +1,568 @@
+zone,site,per,process,item,function,copies,quantity
+J,JAWP,1,manual,BU-111-2,Positive red 50 A Kelvin clip,3,3
+J,JAWN,1,manual,BU-111-0,Negative black 50 A Kelvin clip,3,3
+J,FPOST,1,manual,0314020.MXP,Cartridge at covered positive jaw before lead,3,3
+J,HPOST,2,manual,BK/1A1119-10-R,Clip pair in insulated crimp saddle off-board,3,6
+J,THP/N,2,manual,NTCLE413E2103F106A,Independent insulated jaw temperatures,3,6
+J,RJKT,12,manual,ERJP06F4991V,Two each J K per pole and one each thermal leg per pole,3,36
+J,RV,4,manual,ERJP06F1002V,Two per independent V lead per pole,3,12
+J,XJ,1,manual,43020-1000,Keyed jaw 10 circuit guarded sense plug,3,3
+J,YJ,1,manual,43025-1000,Crimp pigtail receptacle under keyed shroud,3,3
+J,CJ,10,crimp,43031-0005,Pins in 43020 plug,3,30
+J,CY,10,crimp,43030-0005,Sockets in 43025 receptacle,3,30
+P,F9671,1,manual,0324015.MXP,15 A positive START only,3,3
+P,R9670,1,smt,CSS4J-4026K-2L00F,Aggregate signed post force ahead of split,3,3
+P,R9672,1,smt,CSS4J-4026K-5L00F,Separate START signed current,3,3
+P,U9670/1,2,smt,LM74800QDRRRQ1,Aggregate directional pair then tap positive pair,3,6
+P,Q9670..73,4,smt,BSC035N10NS5ATMA1,Raw and tap active diode and series cuts,3,12
+P,U9672,1,smt,TPSI3050QDWZRQ1,Negative tap pair VDDP from protected raw threshold bias,3,3
+P,Q9674/5,2,smt,BSC035N10NS5ATMA1,Negative tap interruption,3,6
+P,R401,1,smt,WSL25121L000FEA,Main surge stopper sense,3,3
+P,U401,1,smt,LM74930QRGERQ1,Main A positive cut and ideal diode,3,3
+P,Q401/2,2,smt,BSC035N10NS5ATMA1,Common source A plus,3,6
+P,U402..04,1,smt,TPSI3050QDWZRQ1,A minus B plus B minus independent isolated gate outputs only,3,3
+P,Q403..08,2,smt,BSC035N10NS5ATMA1,A minus B plus and B minus for two-pole electronic isolation,3,6
+P,U405,1,smt,TPSI3050QDWZRQ1,Precharge local input bank after both main cuts,3,3
+P,Q409/10,2,smt,BSC035N10NS5ATMA1,Input bank precharge bypass,3,6
+P,R410,2,hole,LTO100F12R00JTE3,Local plus pilot precharge two 12 ohm pulse elements in series,3,6
+P,R411,1,smt,CSS4J-4026K-2L00F,Main-only signed current,3,3
+P,C410..13,4,hole,EEUFS1K181B,Local input hold and ripple,3,12
+P,D400..2,3,smt,SMCJ33CA,Beyond raw FETs polarity-protected local clamps,3,9
+P,D403..7,5,smt,MURS120T3G,Local freewheel bias and discharge branches,3,15
+P,C400,4,smt,C1206C224K1RACTU,LM74 charge pumps,3,12
+P,C401,4,smt,C0805C224K5RACTU,LM74 timer UV OV filters,3,12
+P,R400,16,smt,RC0603FR-0710KL,Bias gate and timer,3,48
+P,R402,10,smt,RC0603FR-0747KL,Cut pulls and discharge,3,30
+P,R403,6,smt,RC0603FR-0710RL,Cut gate damping,3,18
+P,R404,6,smt,RT0603BRD0710KL,LM74 lower arms,3,18
+P,R405,6,smt,RT0603BRD07100KL,LM74 upper arms trial,3,18
+P,U501,1,smt,LM5170QPHPRQ1,Synchronous two phases external clock,3,3
+P,L501/2,2,smt,SER2918H-103KL,10 uH output inductors one per phase,3,6
+P,Q502/3/602/3,4,smt,BSC035N10NS5ATMA1,Matched two phase bridge,3,12
+P,Q7801,1,smt,BSC035N10NS5ATMA1,Safety dump from HV_LOCAL through RD7801 and RD7802,3,3
+P,Q570,1,smt,BSS138-7-F,Enable pull,3,3
+P,D502/602,2,smt,SMCJ54CA,Phase clamps,3,6
+P,D503/4,2,hole,STPS30100ST,Series anti-backfeed diodes to branch,3,6
+P,D511/611,2,smt,STPS1H100U,Bootstrap,3,6
+P,D512/3/612/3,4,smt,BAT54HT1G,Phase clamps,3,12
+P,C502,1,hole,APL90A821LH080,820 uF HV reservoir APL90 off-edge,3,3
+P,C504..09,6,smt,C1210C225K1RACTU,2u2 100 V revalidate effective C,3,18
+P,C510/511/7822,3,smt,CGA5L1X7R1C106K160AC,Effective 4u7 2u2 2u2 gate domain only,3,9
+P,C512/612,2,smt,CGA3E1X7R1E105K080AC,470 nF effective each boot,3,6
+P,C513/9/7802/12,6,smt,GRM1885C1H102JA01D,1 nF each C0G single and paired veto RC retune,3,18
+P,C514/517/520,3,smt,C0603C223J5RACTU,22 nF including matched filters,3,9
+P,C515/615/524,3,smt,C0603C103J1RACTU,10 nF 100 V,3,9
+P,C516/616,2,smt,CGA5L1X7R1C106K160AC,10 uF gate,3,6
+P,C518/527/521/621/78,11,smt,C0603C104K5RACTU,Logic bypass,3,33
+P,C522/523/622/623/7801/11,6,smt,C0603C101J1GACTU,100 pF C0G 100 V,3,18
+P,C525/526,2,smt,C0603C220J5GACTU,22p C0G,3,6
+P,C7804/5/14/15,4,smt,CGA3E1X7R1E105K080AC,Reference bypass,3,12
+P,R514,12,smt,RC0603FR-0710KL,10k pulls,3,36
+P,R512,6,smt,RC0603FR-072R2L,2.2 ohm gates,3,18
+P,R527/627,2,smt,RT0603BRD079K09L,9k09,3,6
+P,R519,1,smt,RT0603BRD0768K1L,68k1,3,3
+P,R573,1,smt,RC0603FR-07100RL,100 ohm,3,3
+P,R574,1,smt,RC0603FR-0747KL,47k,3,3
+P,R610,1,smt,RT0603BRD0710KL,Precision 10k,3,3
+P,R510,1,smt,RC0603FR-0724R9L,24R9,3,3
+P,R5K,4,smt,RT0603BRD071RL,One ohm Kelvin 0.1%,3,12
+P,R7801..3/11..13,6,smt,?RVETO,Matched veto 4M080 3M548 400k two sets,3,18
+P,R580/1,2,smt,WSLP2512R0100FEA,Two parallel 10m damping paths to C502,3,6
+P,R591/2,2,smt,CSS4J-4026K-5L00F,Kelvin phase shunts,3,6
+P,U7801/11,2,smt,TLV3201AIDBVR,Two independent veto comparators,3,6
+P,U7802/12,2,smt,REF35250QDBVR,Independent references,3,6
+P,U7803/13,2,smt,SN74LVC1G32DCKR,Trip latch fan-in,3,6
+P,U7804/14,2,smt,SN74LVC1G08DCKR,Permit,3,6
+P,U7821,1,smt,UCC27511ADBVR,Q7801 driver,3,3
+P,L503,1,smt,SRP1265A-3R3M,Branch ripple trial before OR,3,3
+P,R502,1,smt,CSS4J-4026K-5L00F,Signed branch current,3,3
+P,F501/1101,2,manual,0314010.MXP,Two front links between local export and live through tap,3,6
+P,HF501,4,manual,BK/1A1119-10-R,Two independent accessible cartridge wells,3,12
+P,UK501/A,1,smt,TPSI3050QDWZRQ1,Series output and tee precharge bypass behind open series pair,3,3
+P,QK501/A,2,smt,BSC050N10NS5ATMA1,Output and precharge bypass pairs,3,6
+P,RB,1,hole,RT0603BRD07100KL,1k 5W NC dock dump,3,3
+P,RC,1,smt,ERJU1TF7501U,Direct C502 drain through NC KAUX,3,3
+P,RD,1,smt,MCPWR12FTEA3303,330k HV island drain,3,3
+P,Dka,2,smt,SMCJ54CA,Two tee clamps,3,6
+C,Uraw,1,smt,TPS7A1650DRBR,Local raw threshold bias BREF only,3,3
+C,Uref,2,smt,REF35300QDBVR,Raw separate DAT and CHK,3,6
+C,Urawi,2,smt,INA241A3IDGKR,Fast post and START signed independent taps,3,6
+C,Urawa,1,smt,ATTINY1627-MUR,Raw challenge timestamp and independent diagnostics,3,3
+C,Urawb,1,smt,ATTINY1616-MNR,Separate thermal challenge and START expiry checker,3,3
+C,Urawc,4,smt,TLV9024PWR,16 analog veto post tap signed UV OV NTC windows datum check,3,12
+C,Urawj,2,smt,INA186A2IDCKR,Raw-only differential jaw pair per pole,3,6
+C,Urawm,2,smt,CD74HC4051PWR,Slow diagnosis jaw and challenge only,3,6
+C,Urawq,1,smt,TLV9004IPWR,Raw voltage and NTC buffer,3,3
+C,Urawp,1,smt,TLV809EA46DBZR,Raw reset power valid,3,3
+C,Urawx,1,smt,ISO6742FDWR,Raw challenge status command digital barrier,3,3
+C,Urawy,2,smt,LTV-817S-TA1,Raw hardware permission and independent stop,3,6
+C,Urawg,2,smt,SN74HCS21PWR,Veto fan in,3,6
+C,Urawl,2,smt,SN74HCS74PWR,Raw trip start expiry latches,3,6
+C,Draw,8,smt,"BAV199,215",Reverse leakage clamps and steering,3,24
+C,Qraw,8,smt,BSS138-7-F,Independent switched challenge and bias disconnection,3,24
+C,RrawK,8,smt,ERJP06F4991V,Board side series K J and NTC single-short restraint,3,24
+C,RrawT,8,smt,RT0603BRD0710KL,NTC and ADC cross check,3,24
+C,RrawP,8,smt,RT0603BRD07100KL,Raw voltage and profile,3,24
+C,RrawV,2,smt,RT0603BRD07200KL,Raw UV and OV screening upper arm,3,6
+C,RrawA,8,smt,RT0603BRD071KL,Comparator and H key,3,24
+C,RrawI,2,smt,RT0603BRD0710KL,Post reference 10k upper ratio,3,6
+C,RrawL,2,smt,RT0603BRD07150KL,Post reference 150k bottom,3,6
+C,RrawD,4,smt,RT0603BRD07499KL,Challenge stimulus open-wire,3,12
+C,RrawU,14,smt,RC0603FR-0710KL,Logic,3,42
+C,RrawW,12,smt,RC0603FR-07100KL,Logic,3,36
+C,RrawB,6,smt,RC0603FR-07470RL,Opto and challenge drives,3,18
+C,Craw,26,smt,C0603C104K5RACTU,Raw bypass,3,78
+C,CrawF,8,smt,CGA3E1X7R1E105K080AC,Bias and references,3,24
+C,CrawG,4,smt,C0603C103J1RACTU,Jaw and challenge,3,12
+C,CrawH,2,smt,CGA5L1X7R1C106K160AC,Bias output,3,6
+C,Ufast,2,smt,INA241A3IDGKR,Main input and branch signed,3,6
+C,Uphase,2,smt,INA241A2IDGKR,Independent phase current,3,6
+C,Uguard,3,smt,TLV3202AIDGKR,Signed fast limits main phase X2 and branch,3,9
+C,Urail,3,smt,TLV9024PWR,Four local rail windows and load end 10V plus filtered average,3,9
+C,Utemp,3,smt,LM2901BQPWRQ1,Hard analog thermal and fan flow independent limits,3,9
+C,Udat,2,smt,REF3030AIDBZR,Independent lane references,3,6
+C,Ufilter,2,smt,TLV9054IPWR,Mean filters ISET clamp and continuity bridge,3,6
+C,Ufan,1,smt,TPS26600RHFR,Fan isolation and staged inrush,3,3
+C,Ffan,1,smt,0467002.NR,Fan spur,3,3
+C,Fctl,2,smt,0467001.NR,Local 3V and 5V,3,6
+C,Fdrv,1,smt,0467002.NR,Protected 10V spur,3,3
+C,U300,1,smt,STM32G431RBT6,Mean demand telemetry and RMS including two phase streams,3,3
+C,U301/2,2,smt,ATTINY1616-MNR,Independent A B slow proof and watchdog,3,6
+C,U303,1,smt,STM32G031K8T6,Independent edge phase occupancy veto,3,3
+C,U304,1,smt,SN65LVDS2DBVR,Differential receiver,3,3
+C,U305,1,smt,TCAN332DR,Non-isolated CAN on supervised paired return,3,3
+C,U306,1,smt,ASE-16.000MHZ-LC-T,Independent monitor timebase only,3,3
+C,U307,2,smt,TLV803EA29DBZR,3V supervisors A B,3,6
+C,U308,2,smt,TLV809EA46DBZR,5V supervisors A B,3,6
+C,U309,2,smt,SN74HCS21PWR,Lane permits,3,6
+C,U310,3,smt,SN74HCS74PWR,Hard kill latches,3,9
+C,U311,2,smt,SN74HCS32PWR,Trip OR,3,6
+C,U312,2,smt,SN74HCS11PWR,Watch permits and health,3,6
+C,U313,2,smt,SN74HCS08PWR,Qualified isolated EN,3,6
+C,U314,1,smt,SN74LVC2G17DBVT,Clock keeper,3,3
+C,U315,2,smt,SN74LVC1G3157DCKR,ISET disconnect and test select,3,6
+C,U316,4,smt,CD74HC4067PWR,32 slow nodes each lane including true disconnected-side proof,3,12
+C,U317,2,smt,TLV9004IPWR,Buffered scan and window,3,6
+C,U318,2,smt,LTV-817S-TA1,Two independent coded current loop readouts,3,6
+C,Khealth,2,hole,TX2-12V,Series energized-to-prove A B with actual contact challenge,3,6
+C,Qcoil,6,smt,MMBT3904-7-F,Two pilot drives fan and test,3,18
+C,Dcoil,4,smt,STPS1H100U,Flyback and local clamp,3,12
+C,Qctl,12,smt,BSS138-7-F,Diagnosis stimulus sense gating,3,36
+C,Dclamp,10,smt,"BAV99,215",Low voltage limit protection,3,30
+C,NTC,8,smt,NCU15XH103F6SRC,Six hotspots plus inlet and exhaust,3,24
+C,Rdiv,36,smt,RT0603BRD07100KL,Two series HV arms each side nine differential proof points,3,108
+C,RdivL,18,smt,RT0603BRD0710KL,Divider lower arms,3,54
+C,Rlim,16,smt,RT0603BRD0710KL,Limits and clamps,3,48
+C,Rratio,12,smt,RT0603BRD07100KL,Limit upper arms,3,36
+C,Rproof,8,smt,RT0603BRD07499KL,Independent limited off-state stimulus,3,24
+C,Rntc,10,smt,RT0603BRD0710KL,Window ratio,3,30
+C,Rgate,16,smt,RC0603FR-071KL,Gate and output,3,48
+C,Rzero,24,smt,RC0603FR-07100KL,Fault pulls,3,72
+C,Rlogic,38,smt,RC0603FR-0710KL,Reset and logic,3,114
+C,Rbus,8,smt,RC0603FR-0747KL,Default,3,24
+C,Rterm,1,smt,RC0603FR-07100RL,LVDS load,3,3
+C,Rloop,8,smt,RC0603FR-07470RL,Opto and wetting,3,24
+C,Cctl,64,smt,C0603C104K5RACTU,Bypass per IC,3,192
+C,Caq,16,smt,GRM1885C1H102JA01D,Anti-alias trial and protection filters,3,48
+C,Cfft,14,smt,GRM188R61C105KA12D,Windows and bulk,3,42
+C,Cload,6,smt,CGA5L1X7R1C106K160AC,Local support,3,18
+C,C10,1,hole,EEU-FS1E122,Protected local gate store separate from UWE output,3,3
+C,Dfan,2,smt,BZT52C15-7-F,Small signal clamp surge study,3,6
+C,LEV,1,smt,74VHCT244AMTCX,3V control to 5V gate enable translation hardware chains independent,3,3
+C,KEL,1,smt,SN74HCS08PWR,Independent veto after translation,3,3
+C,RDIV,16,smt,ERJP06F1002V,Limited service high voltage pad feeds,3,48
+C,DS,4,smt,"BAV199,215",Protected proof,3,12
+H,U91001,1,hole,UWE-12/10-Q48N-C,H-only 18..75 V to shared SYS12,1,1
+H,R86,2,smt,RT0603BRD07499KL,998k trim down,1,2
+H,FU86,1,hole,0324015.MXP,Independent positive UWE branch,1,1
+H,C91001,4,hole,EEUFS1K181B,Distributed 720u primary capacitor,1,4
+H,C91003,2,hole,EEU-FS1E122,2400u nominal SYS12,1,2
+H,C91004,2,smt,CGA5L1X7R1C106K160AC,Output HF,1,2
+H,R91001,1,smt,ERJU1TF7501U,Primary slow drain,1,1
+H,U91100,1,smt,LM74800QDRRRQ1,Cold positive ideal and precharge bypass autonomous,1,1
+H,Q91101/2,2,smt,BSC050N10NS5ATMA1,Bypass R91101 on S01 optical command,1,2
+H,R91101,1,hole,LTO100F12R00JTE3,Cold 12R precharge,1,1
+H,D91101,1,smt,SMCJ33CA,Cold terminal,1,1
+H,U91102,2,smt,LTV-817S-TA1,Remote sink and selector optical command,1,2
+H,U91103,2,hole,VO617A-4,Cold transfer witness both poles,1,2
+H,R91102,2,smt,RT0603BRD07100KL,S01 sense local precharge Kelvin,1,2
+H,R91103,2,smt,RT0603BRD0710KL,Lower sense,1,2
+H,U91201,3,smt,TPSI3050QDWZRQ1,Run positive negative and resistor bypass,1,3
+H,Q91201..6,6,smt,BSC050N10NS5ATMA1,K2501 two poles plus precharge bypass,1,6
+H,R91206,1,hole,LTO100F3R300FTE3,RUN pulse 3.3 ohm,1,1
+H,U91209,1,smt,LM5069MM-1/NOPB,Armed bus-side secondary inrush cutoff,1,1
+H,Q91209,1,smt,IPB020N10N5LFATMA1,Single linear element verify SOA,1,1
+H,R91209,1,smt,CSS4J-4026K-5L00F,Limiter current sense,1,1
+H,R2501,1,smt,CSS4J-4026K-2L00F,Signed run upstream draw,1,1
+H,U91241,1,smt,AMC3330DWER,Isolated running delta proof,1,1
+H,U91242,1,smt,INA241A3IDGKR,Signed run current,1,1
+H,U91243,1,smt,TLV9024PWR,Transfer trip and comparator,1,1
+H,U91244,1,smt,TLV9054IPWR,Transfer receiver,1,1
+H,U91245,1,smt,REF35300QDBVR,Transfer datum,1,1
+H,U91246,1,smt,ATTINY1627-MUR,Transfer challenge sequencer,1,1
+H,U91247,2,smt,SN74HCS74PWR,Transfer latches,1,2
+H,U91248,1,smt,SN74HCS21PWR,Hard permissive,1,1
+H,R91200,10,smt,RT0603BRD07100KL,Upper arms delta UV OV and residual,1,10
+H,R91201,8,smt,RT0603BRD0710KL,Delta UV OV and checks,1,8
+H,R91202,4,smt,RT0603BRD07499KL,Limited pole stimulus,1,4
+H,R91203,10,smt,RC0603FR-071KL,Optos active steps,1,10
+H,R91204,16,smt,RC0603FR-0710KL,Gate controls,1,16
+H,R91205,12,smt,RC0603FR-0747KL,Defined off,1,12
+H,C91200,16,smt,C0603C104K5RACTU,Logic bypass,1,16
+H,C91201,6,smt,CGA3E1X7R1E105K080AC,Bulk,1,6
+H,C91202,4,smt,C1206C224K1RACTU,LM74 filter and timer,1,4
+H,C91203,3,smt,GRM1885C1H102JA01D,Soft ramp and anti-alias,1,3
+H,D91200,3,smt,SMCJ54CA,Run pulse and input clamps,1,3
+H,D91201,4,smt,"BAV199,215",Steering,1,4
+H,Q91210,6,smt,BSS138-7-F,Limited stimulus interlocks,1,6
+H,U91002/3,2,smt,TPS56C215RNNR,5 and 3.354 V each once,1,2
+H,L915/916,2,smt,SRP1265A-1R5M,5 and 3.354 V buck,1,2
+H,R915/916A,2,smt,CRCW060351K0FKEA,Mode,1,2
+H,R915/916B,2,smt,CRCW0603200KFKEA,Mode,1,2
+H,R915/916C,2,smt,RT0603BRD071KL,Lower FB,1,2
+H,R91505,1,smt,RT0603BRD077K32L,5 upper,1,1
+H,R91605,1,smt,RT0603BRD074K53L,3V upper,1,1
+H,R91508/91609,2,smt,CRCW060313R0FKEA,Series trims,1,2
+H,R91608,1,smt,RT0603BRD0747RL,3V series trim,1,1
+H,C915/916A,2,smt,C0603C151J5GACTU,150p feedforward,1,2
+H,C915/916B,2,smt,C0603C223J5RACTU,Soft start,1,2
+H,C915/916C,10,smt,CGA5L1X7R1C106K160AC,Four inputs each and VREG5,1,10
+H,C915/916D,10,smt,C0603C104K5RACTU,Bootstrap and bypass,1,10
+H,C915/916E,16,smt,LMK316ABJ476ML-T,8 x 47u per rail,1,16
+H,U91004,1,smt,TPS552892RYQR,Single 10.53 V buck boost,1,1
+H,L91701,1,smt,SRP1245A-4R7M,4u7 12 A shielded trial,1,1
+H,R91705,1,smt,RT0603BRD079K09L,Gate rail trim,1,1
+H,R91708,1,smt,TNPW0603240RBEEA,Gate rail series,1,1
+H,R91706,1,smt,RT0603BRD071K2L,Gate lower FB,1,1
+H,R91703,1,smt,TNPW060349K9BEEA,Compensation,1,1
+H,R917,7,smt,RC0603FR-0710KL,EN and pulls,1,7
+H,C91701,1,smt,CGA5L1X7R1C106K160AC,VCC,1,1
+H,C91702,1,smt,C0603C103J1RACTU,Compensation,1,1
+H,C91703,1,smt,C0603C220J5GACTU,22p C0G,1,1
+H,C917A,4,smt,C0603C104K5RACTU,Bypass,1,4
+H,C917B,7,smt,C3225X7R1E226M250AB,22u 25 V power,1,7
+H,U92001/3,2,smt,TPS26600RHFR,Two reverse-isolated brake and guard reserves,1,2
+H,C92001/3,2,hole,EEU-FS1E122,1200u nominal each after inrush control,1,2
+H,R92001/3,2,smt,ERJU1TF7501U,Independent quiescent drain,1,2
+H,F920,4,smt,0467005.NR,Local 10V 5V 3V and critical 12 V branches,1,4
+H,Fpin,1,hole,0324015.MXP,12 V spur,1,1
+H,U92010,4,smt,TLV9024PWR,Two independent four-rail windows,1,4
+H,U92011,2,smt,REF3030AIDBZR,Window datum,1,2
+H,U92012,2,smt,TPS259470LRPWR,10V and 12V logic protected branches,1,2
+H,Q920,4,smt,BSC035N10NS5ATMA1,12 V independent cutoff and reverse isolation,1,4
+H,U92015,2,smt,TPSI3050QDWZRQ1,12 V trunk hardware cutoff drive,1,2
+H,U92016,4,smt,INA181A2IDBVR,Mean and overload feeder monitors,1,4
+H,R92016,4,smt,WSL25122L000FEA,Feeder shunts,1,4
+H,R920,20,smt,RT0603BRD0710KL,Window and current set,1,20
+H,R921,16,smt,RT0603BRD07100KL,Window ratios,1,16
+H,R922,12,smt,RC0603FR-0710KL,Default,1,12
+H,C920,22,smt,C0603C104K5RACTU,Bypass,1,22
+H,C921,8,smt,GRM188R61C105KA12D,Slew and decoupling,1,8
+H,U201,1,smt,STM32G431RBT6,Supervisor ADC load and bus regulation,1,1
+H,U202,2,smt,ATTINY1627-MUR,Independent guardian lanes A B,1,2
+H,U203,1,smt,LCMXO2-1200HC-6SG32I,Slot synthesis 1000 clocks per cycle,1,1
+H,U204,1,smt,ASE-100.000MHZ-LC-T,Sole edge reference,1,1
+H,U205,1,smt,ASE-16.000MHZ-LC-T,Independent monitor timebase,1,1
+H,U206,4,smt,SN65LVDS1DBVR,Four dedicated differential outputs,1,4
+H,U207,1,smt,TCAN332DR,CAN master physical,1,1
+H,U208,6,smt,CD74HC4067PWR,48 slow proofs per lane,1,6
+H,U209,2,smt,SN74HCS74PWR,Kill latches,1,2
+H,U210,4,smt,SN74HCS21PWR,Failsafe logic,1,4
+H,U211,2,smt,TLV803EA29DBZR,Supervisors,1,2
+H,U212,2,smt,TLV809EA46DBZR,Supervisors,1,2
+H,U213,2,hole,TX2-12V,Guard drive interrupt monitored,1,2
+H,U214,2,smt,TLV9004IPWR,Limit and actual scanner,1,2
+H,U215,2,smt,LM2901BQPWRQ1,Outlet authority and loop comparators,1,2
+H,U216,2,smt,LM4040A25IDBZR,Independent loop references,1,2
+H,U217,2,smt,LTV-817S-TA1,Health return,1,2
+H,U218,2,smt,TLV3202AIDGKR,Bus fast limits and signed trunk,1,2
+H,Q200,12,smt,MMBT3904-7-F,Loop sources LED and contact drive,1,12
+H,D200,6,smt,STPS1H100U,Flyback,1,6
+H,D201,10,smt,"BAV99,215",Limit and protect,1,10
+H,R200,40,smt,RC0603FR-0710KL,Bias,1,40
+H,R201,16,smt,RC0603FR-071KL,Current,1,16
+H,R202,12,smt,RC0603FR-07470RL,Wetting and indicator,1,12
+H,R203,16,smt,RT0603BRD07100KL,Dual proof,1,16
+H,R204,24,smt,RT0603BRD0710KL,Dual proof,1,24
+H,R205,4,smt,RT0603BRD071KL,Loop sense,1,4
+H,R206,4,smt,RT0603BRD07499KL,Limited stimulus,1,4
+H,R207,1,smt,RC0603FR-07120RL,CAN termination 120 ohm,1,1
+H,C200,42,smt,C0603C104K5RACTU,Per-device bypass,1,42
+H,C201,6,smt,GRM1885C1H102JA01D,Anti-alias,1,6
+H,C202,8,smt,GRM188R61C105KA12D,Logic support,1,8
+B,C2101..6,6,hole,LLS1K682MELB,Six parallel 6800u 80 V each independently fused,1,6
+B,F2111..6,6,hole,0324010.MXP,Cap element protection,1,6
+B,K2111..6,6,smt,AQY410EHAX,Normally closed bleeds energize to disconnect,1,6
+B,R2111..6,6,hole,MP006005,1k passive per isolated element,1,6
+B,R2121..6,6,smt,RC0603FR-0710ML,Witness,1,6
+B,Q2111..6,6,smt,MMBT3904-7-F,Isolate NC LEDs,1,6
+B,F2101/2401,2,hole,0324020.MXP,Trunk and AC branch,1,2
+B,F2501,1,hole,0324015.MXP,RUN feed after BUS,1,1
+B,F5010/1,2,hole,0324020.MXP,Brake left and right branch thermal pulse trial,1,2
+B,R2101/2401,2,smt,CSS4J-4026K-2L00F,Signed collector and inverter,1,2
+B,U2101/2401,2,smt,INA241A3IDGKR,Actual DC paths,1,2
+B,U2102,1,smt,TPSI3050QDWZRQ1,K2101 both poles bank only P2 through unbroken,1,1
+B,U2402,3,smt,TPSI3050QDWZRQ1,K2401 series safety K2402 pre K2403 main,1,3
+B,Q21,2,smt,IPT015N10N5ATMA1,Bank positive and negative opposed pairs,1,2
+B,R2402,1,hole,LTO100F12R00JTE3,Inverter precharge,1,1
+B,D21/24,2,smt,SMCJ54CA,Clamps,1,2
+B,U5010,1,smt,TLV3201AIDBVR,Fast brake,1,1
+B,U5011,1,smt,REF5025EIDR,Brake threshold,1,1
+B,U5012,1,smt,UCC27511ADBVR,Brake driver,1,1
+B,Q5010,1,smt,IPT015N10N5ATMA1,Dump brake SOA,1,1
+B,R5010..2,3,smt,?RBRK,92k 92k 10k matched 300 ppm,1,3
+B,R5014,1,smt,CRCW06034R70FKEA,4.7 ohm,1,1
+B,R5015,1,smt,RC0603FR-072R2L,Brake gate,1,1
+B,R5018,1,smt,?R732,732k,1,1
+B,R5020..3,4,manual,MCPDMT50F560KB00,Four 5.6 ohm legs 100J group hot pulse trial,1,4
+B,C501,16,smt,C0603C104K5RACTU,Bypass,1,16
+B,R501,12,smt,RC0603FR-07470RL,Drive,1,12
+B,RB502,16,smt,RC0603FR-0710KL,Pulls,1,16
+B,R503,48,smt,RT0603BRD07100KL,Double series proof upper 12 per lane,1,48
+B,R504,24,smt,RT0603BRD0710KL,Proof lower,1,24
+B,R505,12,smt,RT0603BRD07499KL,Limited challenge,1,12
+B,U505,2,smt,TLV9004IPWR,Voltage proofs,1,2
+B,U506,2,smt,TLV9024PWR,Store and brake guard,1,2
+B,NTCB,6,smt,NCU15XH103F6SRC,Heat veto,1,6
+H,UOV,2,smt,TPS259470LRPWR,Independent comparator-driven second series blocker on each low current branch,1,2
+H,ZONE,4,manual,?DRV12,Select ancillary windows and fuse coordination,1,4
+H,BANKS,1,manual,?STACK,Head-only interlock and cold residual routing,1,1
+H,PREC,1,manual,?SENSE,Fine ratios selection for analog proof,1,1
+H,DRVOPT,1,manual,?DRIVE,Gate trim selection,1,1
+H,Q5/3,8,smt,BSC010N04LS6ATMA1,Two independent opposed cuts for each 5 and 3.354 trunk,1,8
+H,U5/3,4,smt,UCC27511ADBVR,SYS12 powered gate drive 5 and 3.354,1,4
+H,U5/3OV,4,smt,TPS3700DDCR,Separate hard dual windows powered from SYS12,1,4
+H,R5/3,8,smt,RC0603FR-0710RL,Gate series,1,8
+H,R5/3G,8,smt,RC0603FR-0747KL,Gate source pull,1,8
+H,R5/3P,12,smt,RT0603BRD0710KL,Open drain and ratio,1,12
+H,R5/3L,8,smt,RT0603BRD071KL,Low windows,1,8
+H,C5/3,12,smt,C0603C104K5RACTU,Decoupling,1,12
+H,C5/3G,4,smt,CGA3E1X7R1E105K080AC,Local drive,1,4
+H,U5/3T,2,smt,74VHCT244AMTCX,5V EN level translation A and B,1,2
+H,D91102,1,hole,STPS30100ST,Additional cold positive series direction guard,1,1
+B,Q24,6,smt,IPT015N10N5ATMA1,Two independent series interruptions plus resistor bypass,1,6
+B,C24,8,smt,CGA5L1X7R1C106K160AC,One added per split arm at each higher charge power pair,1,8
+B,R24b,1,smt,CSS4J-4026K-2L00F,Second inverter signed actual near return,1,1
+B,U24b,1,smt,INA241A3IDGKR,Independent signed dock,1,1
+B,U24a,2,smt,TLV3202AIDGKR,Inverter current fast windows A B,1,2
+B,U24d,2,smt,TLV9024PWR,Dock signed mean and VDS proof,1,2
+B,U24r,2,smt,REF35300QDBVR,Separate dock thresholds,1,2
+B,K24z,1,smt,AQY410EHAX,De-energized inverter DC bleed,1,1
+B,R24z,1,hole,MP006005,1k dock rundown verify load loss,1,1
+B,Q24z,1,smt,MMBT3904-7-F,NC bleed bias,1,1
+B,R24l,12,smt,RT0603BRD0710KL,Dock trims and clamp thresholds,1,12
+B,R24p,8,smt,RT0603BRD07100KL,Dock two sided voltage proof,1,8
+B,C24c,10,smt,C0603C104K5RACTU,Decoupling,1,10
+B,C24f,2,smt,CGA3E1X7R1E105K080AC,Filtering,1,2
+B,UK9,1,hole,TX2-12V,Normally closed remote stop released only with permission,1,1
+B,DK9,1,smt,MURS120T3G,Flyback,1,1
+B,QK9,1,smt,MMBT3904-7-F,Remote drive,1,1
+D,A100,1,manual,NTS-450-148GFCI,Unmodified factory GFCI receptacle,1,1
+S,FAN,1,manual,9GA0412P6G001,Tach and PWM,3,3
+S,SK,4,manual,SK 694 75 AL,75 x 15 x 14 mm four roof sink sections,3,12
+S,FLOW,1,manual,D2F-01FL-D3,Exhaust vane proof trial,3,3
+S,JINPUT,2,crimp2,WP45-10,Shrouded calibrated break both wiring halves cold service only,3,6
+S,JSTART,1,crimp2,WP45-10,Station coded S01 tap,3,3
+S,XEND,1,manual,43020-2400,Downstream signal,3,3
+S,YEND,1,manual,43025-2400,Upstream signal,3,3
+S,XENDP,24,crimp,43031-0005,Output contacts,3,72
+S,YENDP,24,crimp,43030-0005,Input contacts,3,72
+S,JKEY,1,manual,XHP-10,Coded profile and launch optical,3,3
+S,JKEYH,1,hole,B10B-XH-A(LF)(SN),Key header on C,3,3
+S,JKEYP,10,crimp,SXH-001T-P0.6,Coded profile plug contacts,3,30
+S,JPC,5,hole,B10B-XH-A(LF)(SN),Five P-C links flying from P into C,3,15
+S,XPC,5,manual,XHP-10,P-C housings,3,15
+S,CPC,50,crimp,SXH-001T-P0.6,P-C one crimp end,3,150
+S,INTERLOCK,4,manual,D2F-01FL-D3,Two staged service and two harness pilots,3,12
+S,START,1,hole,B3F-1000,Spring request,3,3
+S,SHUT,1,manual,?SHUT,Key release slide catches and interlock,3,3
+S,JPROOF,2,manual,?PROOF,Two guarded wells dead access and scanner,3,6
+S,BOOT,2,manual,?BOOT,Positive and negative strain relief and coded shroud,3,6
+S,FPOSTG,1,manual,?POST,Insulated jaw saddle capture and two pressure crimps,3,3
+S,FLOWP,1,manual,?VANE,Flow witness vane spring and pivots,3,3
+S,LID,1,manual,?LID,Two-position front link dry bay captive lock and puller,3,3
+S,PAD,1,manual,?PAD,Seals insulating bases and sink straps,3,3
+T,JEND,1,manual,43025-2400,Coded passive tail,1,1
+T,CP,10,crimp,43030-0005,End chain returns and termination,1,10
+T,RT1,1,manual,RC0603FR-07120RL,120 ohm,1,1
+T,RT2,2,manual,RT0603BRD071KL,Return signatures in captive splices,1,2
+T,RT3,1,manual,RT0603BRD071K2L,Tail code,1,1
+T,TEND,1,manual,?TAIL,Blind cover plus six barriers two latch teeth,1,1
+R,JBEGIN,1,manual,43020-2400,Head signal,1,1
+R,CP,24,crimp,43031-0005,Clock slots health and CAN,1,24
+R,JSTART,1,crimp2,WP45-10,S01 mating tap only at head,1,1
+R,JINV,4,crimp2,R5.5-4 (NJ),Guarded inverter DC disconnect both halves,1,4
+R,JAC,1,manual,43020-1200,AC signal harness,1,1
+R,YAC,1,manual,43025-1200,AC signal harness,1,1
+R,JACP,12,crimp,43031-0005,AC signal plug,1,12
+R,YACP,12,crimp,43030-0005,AC signal receptacle,1,12
+R,XHB,4,hole,B10B-XH-A(LF)(SN),Forty signals from B to H,1,4
+R,YHB,4,manual,XHP-10,Board loom,1,4
+R,CHB,40,crimp,SXH-001T-P0.6,Direct solder B crimp H,1,40
+R,ESTOP,1,manual,CE3T-10R-02,Latching stop two NC,1,1
+R,PANEL,3,hole,B3F-1000,Acknowledge reset and enable,1,3
+R,RED,4,smt,150060RS75000,Headline and fault per station,1,4
+R,GREEN,4,smt,150060GS75000,Permission and station ready,1,4
+R,AMBER,4,smt,150060YS75000,Warning and occupancy,1,4
+R,PANELG,1,manual,?PANEL,Gloves and physical permission shutter,1,1
+R,ID,8,manual,D2F-01FL-D3,S01 homes AC setting and blank door and tail guards,1,8
+R,ACG,1,manual,?ACG,DC dock covers shutter plug lock and variant readback,1,1
+R,PKEY,1,manual,?KEY,S01 plunger and interlocked two-pole shroud,1,1
+R,PKEYD,4,manual,?JOINT,Separate keyed six-bar alignment housings and captive interference,1,4
+R,TAP,6,manual,?LINER,Interjoint insulating fences boots and flex ends,1,6
+R,TB,1,manual,?BLOCK,Finger barriers stop lap and short pressure fasteners,1,1
+R,CFAST,36,crimp,R5.5-4 (NJ),18 x two AWG10 heavy lugs,1,36
+K,STOCK,1,sheet,7126,5052-H32 36x48 in 0.040,1,1
+K,COPPER,1,sheet,19856,C110-H02 12x12 in 0.025,1,1
+K,GPO3,1,sheet,mp-00002188,GPO-3 12x12 in 1/8,1,1
+K,GAP,1,sheet,MPGCS-030-150-0.5A,150 square thermal sheet 0.5,1,1
+K,BOOTS,2,length,HS514-1.22M,3 to 1 shrink 9 mm guards,1,2
+K,SP10,24,manual,970100321,Standoffs six per P and six B,1,24
+K,SP15,18,manual,005.03.153,Four on each C plus D reserve and brackets,1,18
+K,SP20,8,manual,970200321,Head and duct,1,8
+K,SM3,2,pack,MP006582,Main stack and folded case,1,2
+K,SM3L,1,pack,MP006583,Closure rail and board,1,1
+K,SM4,1,pack,MP006598,Lap joint and force seats,1,1
+K,NM3,2,pack,MP007388,Case and retention,1,2
+K,NM4,1,pack,MP007390,Bus and force,1,1
+K,WM3,60,manual,16M03080080,Insulated signal standoffs,1,60
+K,SPR,1,manual,?WASH,Conical heavy current and retention washers,1,1
+K,LABEL,1,manual,?LABEL,Durable engraved service and polarity marking,1,1
+K,FIX,1,manual,?FIX,Sleeving adhesive solder stake insulation and crimps,1,1
+K,RES,3,manual,?RES,Clamp pocket pair and protected connector clips,1,3
+K,SEC,1,manual,?SEC,Retention web handles hinge latches feet and liners,1,1
+K,RAILS,1,manual,?RAILS,Common rack slides and stop guides,1,1
+K,BOND,1,manual,?BOND,Protective bonding and dedicated earth terminations,1,1
+K,EMI,1,manual,?EMI,Filter bond damping and surge provision,1,1
+D,REMOTE,1,manual,XHP-2,J402 verify keyed remote and allocation,1,1
+D,REMOTEP,2,crimp,SXH-001T-P0.6,Remote mate,1,2
+R,SPARE,2,spare,0314010.MXP,Two covered diagnostic replacements one pair only,1,2
+P,C601,1,smt,C0603C221J5GACTU,220p C0G,3,3
+P,R511/621,2,smt,RC0603FR-073R3L,3R3,3,6
+P,R516,1,smt,RT0603BRD0740K2L,40k2,3,3
+P,R517,1,smt,RC0603FR-0739K2L,39k2,3,3
+P,R518,1,smt,RT0603BRD0776K8L,76k8,3,3
+P,R520,1,smt,RT0603BRD0734K8L,34k8,3,3
+P,R522/524,2,smt,RC0603FR-0720KL,20k,3,6
+P,R525/570,2,smt,RC0603FR-0795K3L,95k3,3,6
+P,R528/628,2,smt,RC0603FR-0761R9L,61R9,3,6
+P,R529,1,smt,RC0603JR-070RL,Timing jumper,3,3
+P,R611,1,smt,RT0603BRD079K53L,9k53,3,3
+C,Ut960,2,smt,"74HC4060D,653",Two independent RC cold timers over entire admission and release,3,6
+C,Ct960,20,smt,GRM1885C1H102JA01D,10 n per timer C0G arrays,3,60
+C,Rt960,2,smt,RT0603BRD07100KL,Rt part 1,3,6
+C,Rt961,2,smt,RT0603BRD0722K6L,Rt part 2,3,6
+C,Rt962,2,smt,RT0603BRD07200KL,Rs part 1,3,6
+C,Rt963,2,smt,RC0603FR-0747KL,Rs part 2,3,6
+C,Ct961,4,smt,C0603C104K5RACTU,Reset and bypass,3,12
+C,Ut961,1,smt,SN74HCS74PWR,Independent sticky timeout reset on cold dead custody,3,3
+C,Urv,1,smt,TLV9024PWR,Two-datum crosscheck and signed current plausibility,3,3
+C,Rrv,4,smt,RT0603BRD071KL,2k per guard,3,12
+C,Rrvt,4,smt,RC0603FR-0710RL,20 ohm per guard opposing datum veto,3,12
+C,Csave,5,smt,CGA5L1X7R1C106K160AC,Raw bias decay bulk target effective 30u,3,15
+S,RkeyI,1,manual,RC0603JR-070RL,H source key 2 to 4 fixed zero,3,3
+S,RkeyID,1,manual,CRCW0603680RFKEA,H source key 1 to 7 nominal 680,3,3
+S,RkeyUV,1,manual,RT0603BRD0722K6L,H source key 5 to 3 nominal 22.6k,3,3
+S,RkeyOV,1,manual,RT0603BRD071KL,H source key 2 to 6 nominal 1k,3,3
+P,F9673,1,manual,0324.375VXP,375 mA PRE_P bias protection separate from START,3,3
+P,RtapB,1,smt,ERJU1TF7501U,Station side tap bleed verify voltage and dissipation,3,3
+P,RsignedN,1,smt,CSS4J-4026K-2L00F,Independent negative force witness,3,3
+C,Uforce,1,smt,INA241A3IDGKR,Raw negative actual check for mismatch,3,3
+H,T911,2,hole,78601/9C,Transformer pulse witnesses for unenergized RUN poles,1,2
+C,D911,4,smt,STPS1H100U,Pilot reset pulse steering,3,12
+C,R911,4,smt,RC0603FR-0710RL,Reflected pulse monitor at protected primary,3,12
+C,Q911,4,smt,BSS138-7-F,Pilot drivers and pulse test,3,12
+H,C911,4,smt,C1206C224K1RACTU,Series DC stop pulse probes test injected offset,1,4
+C,U911,1,smt,TLV3202AIDGKR,Preboot pulse min and max monitored on raw side,3,3
+H,U911p,2,hole,VO617A-4,Remote and STOP in addition to physical selector,1,2
+C,U911x,1,smt,ISO6742FDWR,Raw-domain cold open witnesses and arm handshake,3,3
+C,R911e,12,smt,RT0603BRD07100KL,Differential trims and original passive sets,3,36
+C,C911e,8,smt,C0603C104K5RACTU,Interlock bypass,3,24
+B,Utoff,2,smt,TLV3202AIDGKR,Open and loaded channels DC buttons on both paths,1,2
+B,Rtoff,8,smt,RT0603BRD07499KL,Current-limited VDS inactive challenge,1,8
+B,Qtoff,4,smt,BSS138-7-F,Independent pulse inserts at low ends,1,4
+S,JSTARTV,1,manual,43025-1200,Keyed first slot pulse and status mating,3,3
+S,JSTARTVC,12,crimp,43030-0005,Additional first-slot contact insert,3,36
+R,JSTARTV,1,manual,43020-1200,First slot pulse and status mating at controller,1,1
+R,JSTARTVC,12,crimp,43031-0005,First slot status and optical control pins,1,12
+C,Uclick,2,smt,TLV3202AIDGKR,Raw fast current thresholds aggregate and start,3,6
+C,Rcharge,2,smt,RC0603FR-0747KL,Station precharge ramp,3,6
+C,Ccharge,2,smt,C0603C223J5RACTU,Station current blanking retune as required,3,6
+P,RD7801/2,2,smt,PWR263S-35-3R00J,Local two independent 3 ohm dump legs in parallel,3,6
+P,KAUX,1,smt,AQY410EHAX,Disconnect C502 bleed only during permission,3,3
+P,Qaux,1,smt,MMBT3904-7-F,Enable NC LED,3,3
+P,Raux,1,smt,RC0603FR-07470RL,C502 bleed opto,3,3
+P,Upre,2,smt,INA186A2IDCKR,Unipolar precharge drop monitor each 12 ohm,3,6
+P,Rpre,4,smt,RC0603FR-0710KL,Readback and defined off,3,12
+P,Cpre,2,smt,C0603C104K5RACTU,Local bypasses,3,6
+P,Uprelimit,1,smt,TLV3202AIDGKR,Two physical bypass vetoes,3,3
+P,Rprek,2,smt,RT0603BRD0710KL,Threshold lower precision,3,6
+P,Rpret,2,smt,RT0603BRD071KL,Threshold upper trim first part,3,6
+P,Rpretb,2,smt,RT0603BRD071KL,Threshold upper trim second part,3,6
+P,Rpretc,2,smt,RT0603BRD071K2L,Series 1k2 for 3k2 upper against 10k lower,3,6
+P,U9672.Cpx,2,smt,CGA3E1X7R1E105K080AC,Two 1u primary slow decoupling retain 1u effective,3,6
+P,U9672.Cph,1,smt,C0603C104K5RACTU,Primary HF,3,3
+P,U9672.Cdiv,4,smt,CGA3E1X7R1E105K080AC,Two 1u per split cap equal age bias bin at least 0.8u each arm effective,3,12
+P,U9672.Rpx,1,smt,RT0603BRD079K09L,9.09k transfer setting,3,3
+P,U9672.Ren,1,smt,RC0603FR-0710KL,EN pull to off,3,3
+P,U9672.Rgs,2,smt,RC0603FR-0747KL,One source pull each gate,3,6
+P,U9672.Rg,2,smt,RC0603FR-0710RL,Separate damping per device,3,6
+P,U9672.Zg,2,smt,BZT52C12-7-F,Gate clamps on same-source pair,3,6
+P,U402..04.Cpx,2,smt,CGA3E1X7R1E105K080AC,Two 1u primary slow decoupling retain 1u effective,3,6
+P,U402..04.Cph,1,smt,C0603C104K5RACTU,Primary HF,3,3
+P,U402..04.Cdiv,4,smt,CGA3E1X7R1E105K080AC,Two 1u per split cap equal age bias bin at least 0.8u each arm effective,3,12
+P,U402..04.Rpx,1,smt,RT0603BRD079K09L,9.09k transfer setting,3,3
+P,U402..04.Ren,1,smt,RC0603FR-0710KL,EN pull to off,3,3
+P,U402..04.Rgs,2,smt,RC0603FR-0747KL,One source pull each gate,3,6
+P,U402..04.Rg,2,smt,RC0603FR-0710RL,Separate damping per device,3,6
+P,U402..04.Zg,2,smt,BZT52C12-7-F,Gate clamps on same-source pair,3,6
+P,U405.Cpx,2,smt,CGA3E1X7R1E105K080AC,Two 1u primary slow decoupling retain 1u effective,3,6
+P,U405.Cph,1,smt,C0603C104K5RACTU,Primary HF,3,3
+P,U405.Cdiv,4,smt,CGA3E1X7R1E105K080AC,Two 1u per split cap equal age bias bin at least 0.8u each arm effective,3,12
+P,U405.Rpx,1,smt,RT0603BRD079K09L,9.09k transfer setting,3,3
+P,U405.Ren,1,smt,RC0603FR-0710KL,EN pull to off,3,3
+P,U405.Rgs,2,smt,RC0603FR-0747KL,One source pull each gate,3,6
+P,U405.Rg,2,smt,RC0603FR-0710RL,Separate damping per device,3,6
+P,U405.Zg,2,smt,BZT52C12-7-F,Gate clamps on same-source pair,3,6
+P,UK501/A.Cpx,2,smt,CGA3E1X7R1E105K080AC,Two 1u primary slow decoupling retain 1u effective,3,6
+P,UK501/A.Cph,1,smt,C0603C104K5RACTU,Primary HF,3,3
+P,UK501/A.Cdiv,4,smt,CGA3E1X7R1E105K080AC,Two 1u per split cap equal age bias bin at least 0.8u each arm effective,3,12
+P,UK501/A.Rpx,1,smt,RT0603BRD079K09L,9.09k transfer setting,3,3
+P,UK501/A.Ren,1,smt,RC0603FR-0710KL,EN pull to off,3,3
+P,UK501/A.Rgs,2,smt,RC0603FR-0747KL,One source pull each gate,3,6
+P,UK501/A.Rg,2,smt,RC0603FR-0710RL,Separate damping per device,3,6
+P,UK501/A.Zg,2,smt,BZT52C12-7-F,Gate clamps on same-source pair,3,6
+H,U91201.Cpx,6,smt,CGA3E1X7R1E105K080AC,Two 1u primary slow decoupling retain 1u effective,1,6
+H,U91201.Cph,3,smt,C0603C104K5RACTU,Primary HF,1,3
+H,U91201.Cdiv,12,smt,CGA3E1X7R1E105K080AC,Two 1u per split cap equal age bias bin at least 0.8u each arm effective,1,12
+H,U91201.Rpx,3,smt,RT0603BRD079K09L,9.09k transfer setting,1,3
+H,U91201.Ren,3,smt,RC0603FR-0710KL,EN pull to off,1,3
+H,U91201.Rgs,6,smt,RC0603FR-0747KL,One source pull each gate,1,6
+H,U91201.Rg,6,smt,RC0603FR-0710RL,Separate damping per device,1,6
+H,U91201.Zg,6,smt,BZT52C12-7-F,Gate clamps on same-source pair,1,6
+H,U92015.Cpx,4,smt,CGA3E1X7R1E105K080AC,Two 1u primary slow decoupling retain 1u effective,1,4
+H,U92015.Cph,2,smt,C0603C104K5RACTU,Primary HF,1,2
+H,U92015.Cdiv,8,smt,CGA3E1X7R1E105K080AC,Two 1u per split cap equal age bias bin at least 0.8u each arm effective,1,8
+H,U92015.Rpx,2,smt,RT0603BRD079K09L,9.09k transfer setting,1,2
+H,U92015.Ren,2,smt,RC0603FR-0710KL,EN pull to off,1,2
+H,U92015.Rgs,4,smt,RC0603FR-0747KL,One source pull each gate,1,4
+H,U92015.Rg,4,smt,RC0603FR-0710RL,Separate damping per device,1,4
+H,U92015.Zg,4,smt,BZT52C12-7-F,Gate clamps on same-source pair,1,4
+B,U2102.Cpx,2,smt,CGA3E1X7R1E105K080AC,Two 1u primary slow decoupling retain 1u effective,1,2
+B,U2102.Cph,1,smt,C0603C104K5RACTU,Primary HF,1,1
+B,U2102.Cdiv,4,smt,CGA3E1X7R1E105K080AC,Two 1u per split cap equal age bias bin at least 0.8u each arm effective,1,4
+B,U2102.Rpx,1,smt,RT0603BRD079K09L,9.09k transfer setting,1,1
+B,U2102.Ren,1,smt,RC0603FR-0710KL,EN pull to off,1,1
+B,U2102.Rgs,2,smt,RC0603FR-0747KL,One source pull each gate,1,2
+B,U2102.Rg,2,smt,RC0603FR-0710RL,Separate damping per device,1,2
+B,U2102.Zg,2,smt,BZT52C12-7-F,Gate clamps on same-source pair,1,2
+B,U2402.Cpx,6,smt,CGA3E1X7R1E105K080AC,Two 1u primary slow decoupling retain 1u effective,1,6
+B,U2402.Cph,3,smt,C0603C104K5RACTU,Primary HF,1,3
+B,U2402.Cdiv,12,smt,CGA3E1X7R1E105K080AC,Two 1u per split cap equal age bias bin at least 0.8u each arm effective,1,12
+B,U2402.Rpx,3,smt,RT0603BRD079K09L,9.09k transfer setting,1,3
+B,U2402.Ren,3,smt,RC0603FR-0710KL,EN pull to off,1,3
+B,U2402.Rgs,6,smt,RC0603FR-0747KL,One source pull each gate,1,6
+B,U2402.Rg,6,smt,RC0603FR-0710RL,Separate damping per device,1,6
+B,U2402.Zg,6,smt,BZT52C12-7-F,Gate clamps on same-source pair,1,6
+K,CUT.1881,51,length,1881,Complete pieces per Wiring and Cuts,1,51
+K,CUT.Wire-RB-10-25,1,length,Wire-RB-10-25,Complete pieces per Wiring and Cuts,1,1

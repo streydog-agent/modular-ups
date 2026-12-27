@@ -1,0 +1,44 @@
+previous,positions,cash_low_9c9374a,value_sites,change
+AC,2,24.00,D.A100 B.U24b R.PANELG,Factory protected socket and cold lock. Remove external AC branch in direct variants pending safety decision
+B10,1,0.72,S.JPC P.R591/2,Five XH banks include true low-current Kelvin pairs
+Bank,46,102.13,B.C2101..6 B.F2111..6 B.Q21,Retain six fused stores and independent bleeds. Cold variant uses positive pole only
+Brake,23,43.73,B.Q5010 B.R5020..3,One local dump with fast hardware and two reverse-isolated logic stores
+C502,6,21.48,P.C502 P.RC,Short wide formed straps and protected witnesses on edge
+CAD,165,357.92,K.STOCK K.RAILS R.PKEYD,Common rack and folded partitions plus nested blanks. Custom insulators remain open
+Carrier,4,76.36,H.U91001 H.FU86,One UWE and trims on H. No carrier assembly
+Clip,12,197.17,J.JAWP J.JAWN J.RJKT,Stock Kelvin clips with limited sense elements and boots
+ClockHead,12,11.04,H.U203 H.U204 H.U206,Clock functions on H. Four point-to-point lanes
+Collector,42,153.03,B.R2101/2401 B.Q24,Bus protection on bank board with split switched inverter branch
+Control,241,405.08,C.U300 C.Uguard C.U316,Two protection lanes and a separate control loop. Scan slow proofs only
+Cooling,39,121.26,S.FAN S.FLOW C.Ufan,One tach fan per station and an independent vane
+Disconnect,46,322.97,P.U401 P.U402..04 P.Q403..08,Active opposed FETs and trapped physical cold break replace ideal mechanical blocks
+F9671_F9673,1,4.50,P.F9671 P.F9673 S.PAD,Axial 15 A starter and separate 375 mA PRE_P bias fault containment
+Fab,6,373.56,P.U501 C.U300 H.U201 B.R24b,Eight boards in four designs. External trial adds D
+Fold,2,76.72,K.STOCK K.SEC,One shared enclosure sheet and liners. Protected internal closure
+Front,41,396.60,P.F501/1101 P.HF501 S.LID,Two service positions with separate shutter and trapped screw
+Guardian,80,19.26,H.U202 H.U209,Two constraint lanes beside supervisor. Remove duplicated proof computers
+HKey,6,0.82,S.RkeyUV S.RkeyI S.RkeyID S.RkeyOV,H-only coded insert and two captive bridges
+Harness,63,365.46,S.XEND R.JBEGIN S.JPC J.XJ,All cuts in Wiring. Through path six metal poles plus keyed signal and head inserts
+Head,2,7.20,B.C2101..6 R.TB,Controller tray retention and keyed pod provisions
+HeadBias,10,2.17,H.U92001/3 H.C92001/3,Two independent hold stores behind controlled feeds of single SYS12
+HeadZero,92,29.61,H.U208 H.U214 B.R503,Separate slow banks probe divided local nodes and receive independent hardware vetoes
+Host,3,69.00,C.U300 H.U201,Two faces per board and deterministic loop. No host adapter or field laptop bundled
+Inverter,9,266.67,D.A100 R.JINV B.U2402,GFCI directly into approved load. Uptime and low-energy pilot stay at DC dock
+J91005,1,3.00,R.PKEY R.JSTART,One moving cold assembly and two actual home witnesses
+J9671,1,3.60,S.SHUT S.JSTART,Identical protected fixed contacts with no through path
+J9680,1,3.60,S.JKEY S.JKEYH,Passive code harness. No third board
+JawN,3,25.84,J.JAWN C.Urawj,Five limited sense conductors. Signed continuity and independent temperature required
+JawP,3,25.83,J.JAWP J.FPOST C.Urawj,Positive terminal fuse before force lead. Five limited sense conductors
+Loops,61,40.70,C.Khealth H.U213 C.U318,Two independently exercised wet contact loops. Common harness failure remains
+Mounted,2,21.47,P.R9670 P.R502 P.RsignedN,Signed four-terminal resistors on board lands
+Panel,17,56.83,R.PANEL R.ESTOP R.RED,Cold physical authorization and separate lamp readback
+Power,129,244.75,P.U501 P.L501/2 P.Q502/3/602/3,Two active phases retained. New K and HF filter
+Raw,49,79.70,C.Uraw C.Urawa C.Urawb,Local protected dissipative BREF only
+SharedHead,184,190.55,H.U91001 H.U91002/3 H.U91004,Four shared rails and selector on H. No duplicate master
+SharedStation,172,439.87,C.Urawi P.U9670/1 C.Ut960,Station raw trips plus two independent hardware timeouts
+SourceZero,50,64.43,C.U301/2 C.U316 S.JPROOF,Multiplexed proofs on C and passive protected access replace separate boards
+Station,63,53.39,C.Utemp C.Khealth S.INTERLOCK,Two independent fast vetoes and staged interlocks
+Supervisor,191,75.84,H.U201 H.U202,Host and watchdog logic on H
+Tail,4,0.18,T.JEND T.RT1 T.TEND,Passive crimped return and terminator in six-well insulated cover
+Tee,55,71.28,P.UK501/A P.QK501/A R.PKEYD,Permanent through bars separate from protected housing. Cold removes charged join
+Transfer,1,9.00,H.R91206 H.U91209 H.U91241,Positive and negative electronic selectors. No extra primary rail

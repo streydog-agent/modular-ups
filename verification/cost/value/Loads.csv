@@ -1,0 +1,13 @@
+node,group,SYS12_A,SYS5_A,SYS3V3_A,SYS10V5_A,basis
+head,Sequencer and clock,0,0.070,0.220,0,CPU programmed logic oscillator and LVDS
+head,Two proof channels,0.090,0.205,0.160,0,Independent decisions current and voltage
+head,Gate holds,0,0.150,0,0,Ten TPSI drives 15 mA each
+head,Transfer,0.050,0.130,0.040,0,Run sensing receiver and optical permission
+head,Dock pilots,0.090,0.115,0,0,Include release proof and normally closed remote relay
+head,Bank,0.090,0.082,0,0,Six bleed LEDs and trip
+head,Unassigned,0.130,0.248,0.080,0,Residual head reserve before measured census
+station,Drive,0,0.090,0,0.120,Six TPSI shared and LM5170 gate current cold TPSI at BREF
+station,Protection,0.050,0.250,0.060,0,Hardware windows latches challenge and independent analog paths
+station,Phase and control,0,0.030,0.280,0,Clock monitor MCU and CAN
+station,Health,0.070,0.050,0.080,0,Wet loops feedback bleeds and margin
+fan,Run,0.235,0,0,0,0.23 A fan plus 5 mA branch

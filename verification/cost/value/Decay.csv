@@ -1,0 +1,15 @@
+node,cap_uF,resistance,stored_J,recharge_uA,final,time_to_0p5_s,max_steady_injection_uA,release
+Each bank,9792.0,1050,13.4946,0.0,0.0,47.850159,476.190476,Never by timer
+Each bank,9792.0,1050,13.4946,50.0,0.0525,48.980426,476.190476,Never by timer
+C502,1131.6,7625,1.559486,0.0,0.0,40.156464,65.57377,Never by timer
+C502,1131.6,7625,1.559486,50.0,0.38125,52.49773,65.57377,Never by timer
+Dock DC,3000.0,1050,4.134375,0.0,0.0,14.659975,476.190476,Never by timer
+Dock DC,3000.0,1050,4.134375,50.0,0.0525,15.006258,476.190476,Never by timer
+Adverse dock DC,10000.0,1050,13.78125,0.0,0.0,48.866584,476.190476,Never by timer
+Adverse dock DC,10000.0,1050,13.78125,50.0,0.0525,50.02086,476.190476,Never by timer
+Primary,1000.0,7575,1.378125,0.0,0.0,35.25375,66.006601,Never by timer
+Primary,1000.0,7575,1.378125,50.0,0.37875,45.930812,66.006601,Never by timer
+Spur,1.0,101000,0.001378,0.0,0.0,0.47005,4.950495,Never by timer
+Spur,1.0,101000,0.001378,50.0,5.05,unreachable,4.950495,Never by timer
+HV island,18.23,333300,0.025123,0.0,0.0,28.277738,1.50015,Never by timer
+HV island,18.23,333300,0.025123,50.0,16.665,unreachable,1.50015,Never by timer

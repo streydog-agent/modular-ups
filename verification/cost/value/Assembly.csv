@@ -1,0 +1,16 @@
+id,low,plan,stress,unit,scope
+Paste,28,95,220,kit,Paste solder and cleaning self only
+Dress,20,65,135,kit,Loose bundling and incidental shop materials beyond fitted sleeves
+CAM,30,125,360,design,Contract engineering setup
+Stencil,45,275,715,design,Programs stencils feeders cost per design confirm all populated faces
+SMT,0.1,0.35,1.25,placement,Contract conversion includes solder
+Hand,4,12,38,placement,Per counted PTH placement
+Station,175,720,2550,station,Integration in addition to board conversion
+Head,220,900,3450,kit,Head and AC integration
+Wire,420,2700,9000,kit,Crimp strip dress assembly and inspection
+Join,700,3600,12000,kit,Folding cutting finishing and mechanical integration
+Inspect,140,900,3300,kit,Receiving inert continuity records
+Parcel,6,12,35,seller,Shipping sensitivity per separate listed seller
+BoardParcel,5,20,29,design,Pool schedule North America EMS DHL IP
+SheetFreight,25,75,220,kit,Additional oversize handling sensitivity
+tax,0,0.08,0.10,fraction,Applied to gross including delivery and conversion
