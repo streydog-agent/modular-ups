@@ -1,0 +1,21 @@
+step,item,treatment,low_USD,plan_USD,high_USD
+1,Catalog only incl shortages,Observation,1586.57,1586.57,1586.57
+1,Part gaps,Engineering allowance,257.93,583.58,1259.40
+1,Functions,Engineering allowance,1492.50,5166.13,17499.20
+1,Installation,Engineering allowance,603.44,2450.56,8418.31
+1,Mechanics,Engineering allowance,436.77,2636.76,11164.00
+1,Bare PCBs,Engineering allowance,560.52,1493.34,3685.00
+2,All material at fitted quantities,Model subtotal,4937.73,13916.94,43612.48
+3,Extra catalog pieces plus PCB lots and wire offcuts,Inventory delta,30.34,83.91,213.93
+4,One kit material cash,Model subtotal,4968.07,14000.85,43826.41
+4,Above 2000 material target,Margin consumed beyond target,2968.07,12000.85,41826.41
+5,Consumables,Process allowance,83.00,325.00,765.00
+6,Material and consumables,Model subtotal,5051.07,14325.85,44591.41
+7,CAM and assembly setup,Build NRE allowance,405.00,2125.00,5735.00
+7,Contract integration and inspection,Conversion allowance,2194.80,10892.30,37580.50
+8,First build before delivery,Model subtotal,7650.87,27343.15,87906.91
+9,Delivery,Separate freight allowance,70.00,270.00,950.00
+10,Delivered first build before tax,Model subtotal,7720.87,27613.15,88856.91
+Outside,Tools,Separate partial scenario,1529.97,4029.97,12150.00
+Outside,Fixture,Separate partial scenario,1350.00,3700.00,13000.00
+Outside,Lab,Separate partial scenario,2800.00,8300.00,24800.00

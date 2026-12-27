@@ -1,0 +1,49 @@
+key,group,qty,content,mpn,rate
+Clip.Red,Jaw harness,3,Red split jaws,BU-111-2,
+Clip.Black,Jaw harness,3,Black split jaws,BU-111-0,
+Clip.NTC,Jaw harness,6,One on each independent sense jaw,NTCLE413E2103F106A,
+Clip.KJ,Jaw harness,24,4.99k 1% pulse and flame rated two per K and J pickup,,KJ
+Clip.V,Jaw harness,12,10k 1% same duty two per V pickup,,KJ
+Clip.TH,Jaw harness,12,4.99k 0.1% pulse and flame rated one per TH and TL lead,,RT
+Clip.Guard,Jaw harness,6,Insulated pods hinge relief keeper brake and independent lock proof,,JGUARD
+Clip.FSRC,Jaw harness,3,Positive post high breaking capacity DC cartridge and shielded holder,,JFS
+Clip.Posts,Jaw harness,3,Guarded M8 x 1.25 post pair unless included in approved battery,,POST
+Clip.Force,Jaw harness,6,One force per clip incl positive jumper. 650 mm unverified each,,WIRE10
+Clip.Sense,Jaw harness,30,Five individual signal conductors per clip at trial 650 mm each,,WIRE24
+Clip.Bundle,Jaw harness,6,Hybrid jacket flex breakout splice and sealed ends. Ø6.5 trial,,JACKET
+Harness.BatteryPort,Jaw harness,3,J101 J102 J103 keyed mated set with two force and ten signals both ends plus lock excluding R01 R02,,BATPORT
+Harness.Fanout,Jaw harness,3,Dedicated tails to U90096 U90097 K90009 K90010,,FANOUT
+Harness.Branch,Internal wiring,3,J104 two-pole guarded mated set incl four contacts,,BRANCH
+Harness.StationFace,Dock,6,J9105 A and B keyed insulating bodies with six power and ten signal contacts plus two seals and separate clock insert,,FACE
+Harness.HeadFace,Dock,1,J9106 J93011 equivalent force and signal set incl clock insert,,FACE
+Harness.Tail,Tail and guards,1,J9107 six signal contacts and tails incl separate clock transition. Clock insert T08 keyed blind T09,,TAIL_LOOM
+Harness.Trunk,Dock,18,P1 through P6 straight conductors with J9601 tees incl end terminations except purchased face contacts,,TEE
+Harness.Signal,Dock,3,Ten through lines per station incl split S7 S9 series and separate clock pair path,,SIGNAL
+Harness.Fuse,Service bay,3,T14 to T17 set of four 16 AWG leads nominal combined 141.852414 mm per station. Joints W01 to W10 separate,,WIRE16
+Harness.Return,Internal wiring,6,T19 J554.1 to J104.2 and T21 from J104.2 to J90006.6. W9601 separate,,STRAP
+Harness.Boards,Internal wiring,39,B0001 to B0013 leads between Power and Control with ends,,LEAD
+Harness.Input,Internal wiring,12,M01 M02 M560 M561 formed conductors with dielectric and ends,,STRAP
+Harness.ForceFeet,Internal wiring,9,F560 F561 F563 trial. J552 through J554 board lands and revised L_IN counted separately,,FOOT
+Harness.Towers,Internal wiring,21,J1202 J1203 J8401 through J8405 insulated terminations,,FOOT
+Harness.Relief,Internal wiring,39,G01 to G06 reliefs and SR1 to SR7 stakes,,SPACER
+Harness.Local,Internal wiring,3,Station remainder incl W03 W04 A01 to A03 Kelvin pickup wires new starter and logic tails fan wiring and lead insulation,,LOCAL
+Harness.Crimps,Internal wiring,18,Temperature pickup allowance at six power joints per station beyond RT1401 to RT1405,,NTC
+Harness.Proof,Station guards,3,Closed-cover protected tab and split branch access plus CAP_P and return. Includes incremental independent release pickup channels,,PROOF_PORT
+Harness.Head,Internal wiring,1,Controller and panel wiring incl protected bank bars Kelvin and clock fanout to head face,,HEAD_LOOM
+Harness.HeadProof,Head guards,1,Guarded measurement points for bank cans rails selector and each head store. Excludes instruments,,PROOF_PORT
+Mounted.R502,Station guards,3,Loose output Kelvin element. Retained CAD.SH-LF-02 frame,WSK25122L000DEA,
+Mounted.R8400,Station guards,3,Loose post Kelvin element. Retained CAD.SH-LF-02 frame,WSK25122L000DEA,
+Cooling.Fan,Cooling,3,B1401 40 mm PWM fan with tachometer,9GA0412P6G001,
+Host.Station,Station guards,3,Station integrated protected interconnect and insulated supports for interface and distribution blocks. No extra station PCB assumed,,STATION_HOST
+Host.Head,Head guards,1,Shared rail and protection hosts including launch web and isolated supports outside Supervisor ClockHead and Carrier,,HEAD_HOST
+Host.AC,AC protection,1,Isolated control host supports and AC separation barriers inside lid. Excludes measurement electronics,,AC_HOST
+Head.Bank,Head shell,1,Notched can carrier H23 and six individual restraints beyond H17 H21 H22,,CAN
+Head.Blank,Head shell,1,M3501 compact-only pod key blank distinct from transit G07. Proof switches in Panel,,INSERT
+Transfer.Mechanics,Transfer,1,Revised cold leadframe and seat Cincon pad and spreader five Carrier leads and M2503 rear grip and vent guard,,COLD_HOST
+Harness.ACsignals,AC wiring,1,J404 24-way and J405 two-way mating sets with 52 contacts guarded boots and segregated tails,,AC_WIRE
+Harness.ACpower,AC wiring,1,J401 protected DC mating set both ends incl lugs boots and tails,,AC_DC
+Harness.Remote,AC wiring,1,J402 local inverter remote. Confirm header,XHP-2,
+Harness.Term,AC wiring,2,J402 candidate socket,SXH-001T-P0.6,
+Harness.AClocal,AC wiring,1,Captive inverter outlet pick-up dry branch cable remote and local lead ends. U90072 separate,,AC_LOCAL
+AC.Shock,AC protection,1,Downstream shock and branch overcurrent hardware with test function separate from electronic limiter and J90002,,AC_SAFE
+AC.Select,AC protection,1,Physical compact 450 W selector and independent actual setting readback beyond J404 isolated channels,,AC_SEL

@@ -1,0 +1,536 @@
+source,ref,treatment
+Bank,INT9703,"Integration pooled by physical host and labor, no extra board"
+Brake,INT9704,"Integration pooled by physical host and labor, no extra board"
+Brake,R5016,Existing open link
+Carrier,M2501,"See Transfer.Mechanics including new thermal stack, leadframe and M2503 restraint"
+Carrier,M2502,"See Transfer.Mechanics including new thermal stack, leadframe and M2503 restraint"
+Carrier,M2503,"See Transfer.Mechanics including new thermal stack, leadframe and M2503 restraint"
+Carrier,PCB2501,See Fab.Carrier
+Carrier,R2504,Existing open link
+Collector,INT9700,"Integration pooled by physical host and labor, no extra board"
+Collector,R90001,Existing open link
+Collector,R90006,Existing open link
+Control,C741,J7451 V5 wired directly
+Control,C751,J7453 V3V3 wired directly
+Control,C8202,J670 protected 10.5 V class tap
+Control,D8200,J670 protected 10.5 V class tap
+Control,JP602,Existing open link
+Control,L702,J7451 V5 wired directly
+Control,L703,J7453 V3V3 wired directly
+Control,L8200,J670 protected 10.5 V class tap
+Control,R535,Existing open link
+Control,R546,Existing open link
+Control,R740,J7451 V5 wired directly
+Control,R741,J7451 V5 wired directly
+Control,R742,J7453 V3V3 wired directly
+Control,R743,J7453 V3V3 wired directly
+Control,R8200,J670 protected 10.5 V class tap
+Control,R8201,J670 protected 10.5 V class tap
+Control,R8202,J670 protected 10.5 V class tap
+Control,R8405,Existing open link
+Control,R8408,Existing open link
+Control,U702,J7451 V5 wired directly
+Control,U703,J7453 V3V3 wired directly
+Control,U8103,J670 protected 10.5 V class tap
+Cooling,C90196,Unheld SYS12 via F1401 and K90015 directly to U90170
+Cooling,C90222,Unheld SYS12 via F1401 and K90015 directly to U90170
+Cooling,C90223,Unheld SYS12 via F1401 and K90015 directly to U90170
+Cooling,C90224,Unheld SYS12 via F1401 and K90015 directly to U90170
+Cooling,C90225,Unheld SYS12 via F1401 and K90015 directly to U90170
+Cooling,C90226,Unheld SYS12 via F1401 and K90015 directly to U90170
+Cooling,C90227,Unheld SYS12 via F1401 and K90015 directly to U90170
+Cooling,C90228,Unheld SYS12 via F1401 and K90015 directly to U90170
+Cooling,D90011,Unheld SYS12 via F1401 and K90015 directly to U90170
+Cooling,INT9718,"Integration pooled by physical host and labor, no extra board"
+Cooling,L90011,Unheld SYS12 via F1401 and K90015 directly to U90170
+Cooling,Q90011,Unheld SYS12 via F1401 and K90015 directly to U90170
+Cooling,Q90012,Unheld SYS12 via F1401 and K90015 directly to U90170
+Cooling,R90204,Unheld SYS12 via F1401 and K90015 directly to U90170
+Cooling,R90322,Unheld SYS12 via F1401 and K90015 directly to U90170
+Cooling,R90323,Unheld SYS12 via F1401 and K90015 directly to U90170
+Cooling,R90324,Unheld SYS12 via F1401 and K90015 directly to U90170
+Cooling,R90325,Unheld SYS12 via F1401 and K90015 directly to U90170
+Cooling,R90326,Unheld SYS12 via F1401 and K90015 directly to U90170
+Cooling,R90327,Unheld SYS12 via F1401 and K90015 directly to U90170
+Cooling,R90328,Unheld SYS12 via F1401 and K90015 directly to U90170
+Cooling,R90329,Unheld SYS12 via F1401 and K90015 directly to U90170
+Cooling,R90330,Unheld SYS12 via F1401 and K90015 directly to U90170
+Cooling,R90339,Unheld SYS12 via F1401 and K90015 directly to U90170
+Cooling,R90346,Existing open link
+Cooling,U90145,Unheld SYS12 via F1401 and K90015 directly to U90170
+Disconnect,C90176,Replace input isolator with floating drive X9650
+Disconnect,C90177,Replace input isolator with floating drive X9650
+Disconnect,C90179,Replace input isolator with floating drive X9650
+Disconnect,C90180,Replace input isolator with floating drive X9650
+Disconnect,C90181,Replace input isolator with floating drive X9650
+Disconnect,C90191,Replace isolated tee driver with floating drive X9652
+Disconnect,C90192,Replace isolated tee driver with floating drive X9652
+Disconnect,C90193,Replace isolated tee driver with floating drive X9652
+Disconnect,C90194,Replace isolated tee driver with floating drive X9652
+Disconnect,C90195,Replace isolated tee driver with floating drive X9652
+Disconnect,INT9717,"Integration pooled by physical host and labor, no extra board"
+Disconnect,K90011,Unswitched W9601 and T19 direct. Remove old command and feedback
+Disconnect,R90183,Replace input isolator with floating drive X9650
+Disconnect,R90186,Replace input isolator with floating drive X9650
+Disconnect,R90187,Replace input isolator with floating drive X9650
+Disconnect,R90188,Existing open link
+Disconnect,R90190,Existing open link
+Disconnect,R90196,Replace isolated tee driver with floating drive X9652
+Disconnect,R90198,Existing open link
+Disconnect,R90199,Replace isolated tee driver with floating drive X9652
+Disconnect,R90200,Replace isolated tee driver with floating drive X9652
+Disconnect,U90130,Replace input isolator with floating drive X9650
+Disconnect,U90131,Replace input isolator with floating drive X9650
+Disconnect,U90137,Replace isolated tee driver with floating drive X9652
+Disconnect,U90138,Replace isolated tee driver with floating drive X9652
+Front,INT9712,"Integration pooled by physical host and labor, no extra board"
+Front,JP401,Existing open link
+Front,R90170,Existing open link
+Guardian,C90067,Protected cut A pair
+Guardian,C90068,Protected cut A pair
+Guardian,C90069,Protected cut A pair
+Guardian,C90070,Protected cut A pair
+Guardian,C90071,Protected cut A pair
+Guardian,C90072,Protected cut A pair
+Guardian,C90086,Protected cut B pair
+Guardian,C90087,Protected cut B pair
+Guardian,C90088,Protected cut B pair
+Guardian,C90089,Protected cut B pair
+Guardian,C90090,Protected cut B pair
+Guardian,C90091,Protected cut B pair
+Guardian,INT9707,"Integration pooled by physical host and labor, no extra board"
+Guardian,L90005,Protected cut A pair
+Guardian,L90006,Protected cut B pair
+Guardian,R90086,Existing open link
+Guardian,R90087,Existing open link
+Guardian,R90090,Protected cut A pair
+Guardian,R90091,Protected cut A pair
+Guardian,R90092,Protected cut A pair
+Guardian,R90100,Existing open link
+Guardian,R90101,Existing open link
+Guardian,R90104,Protected cut B pair
+Guardian,R90105,Protected cut B pair
+Guardian,R90106,Protected cut B pair
+Guardian,U90042,Protected cut A pair
+Guardian,U90043,Protected cut A pair
+Guardian,U90060,Protected cut B pair
+Guardian,U90061,Protected cut B pair
+Hardware,C502,Counted on Power or Disconnect
+Hardware,F1101,Counted on Power or Disconnect
+Hardware,F501,Counted on Power or Disconnect
+Hardware,FC1101,Counted on Power or Disconnect
+Hardware,FC501,Counted on Power or Disconnect
+Hardware,FH1101,Counted on Power or Disconnect
+Hardware,FH501,Counted on Power or Disconnect
+Hardware,L501,Counted on Power or Disconnect
+Hardware,L502,Counted on Power or Disconnect
+Hardware,M07,K90011 removed. New T19 and T21 required
+Hardware,Power,Counted on Power or Disconnect
+HeadBias,C90007,Retire HOLD12 bank and old converter feed
+HeadBias,C90008,Retire HOLD12 bank and old converter feed
+HeadBias,C90009,Retire HOLD12 bank and old converter feed
+HeadBias,C90010,Retire HOLD12 bank and old converter feed
+HeadBias,C90011,Retire HOLD12 bank and old converter feed
+HeadBias,C90012,Retire HOLD12 bank and old converter feed
+HeadBias,C90013,Retire HOLD12 bank and old converter feed
+HeadBias,C90014,Retire HOLD12 bank and old converter feed
+HeadBias,C90015,Replace island primaries and preloads
+HeadBias,C90016,Replace island primaries and preloads
+HeadBias,C90017,Replace island primaries and preloads
+HeadBias,C90018,Replace island primaries and preloads
+HeadBias,C90019,Replace island primaries and preloads
+HeadBias,C90020,Replace island primaries and preloads
+HeadBias,C90021,Replace island primaries and preloads
+HeadBias,C90022,Replace island primaries and preloads
+HeadBias,C90023,Replace island primaries and preloads
+HeadBias,C90024,Replace island primaries and preloads
+HeadBias,C90025,Replace island primaries and preloads
+HeadBias,C90026,Replace island primaries and preloads
+HeadBias,C90030,Brake and monitor use protected direct feeds
+HeadBias,C90031,Brake and monitor use protected direct feeds
+HeadBias,C90032,Brake and monitor use protected direct feeds
+HeadBias,C90033,Brake and monitor use protected direct feeds
+HeadBias,C90034,Brake and monitor use protected direct feeds
+HeadBias,C90035,Brake and monitor use protected direct feeds
+HeadBias,C90036,Brake and monitor use protected direct feeds
+HeadBias,C90037,Brake and monitor use protected direct feeds
+HeadBias,D3801,Retain sidecar limiter after guarded clock feed
+HeadBias,D90003,Remove old service inlet switching and output OR. Two-pole selection ahead of U91001
+HeadBias,D90004,Remove old service inlet switching and output OR. Two-pole selection ahead of U91001
+HeadBias,F2502,Retire HOLD12 bank and old converter feed
+HeadBias,F2503,Remove old service inlet switching and output OR. Two-pole selection ahead of U91001
+HeadBias,F3801,Retain sidecar limiter after guarded clock feed
+HeadBias,INT9701,"Integration pooled by physical host and labor, no extra board"
+HeadBias,K2502,Remove old service inlet switching and output OR. Two-pole selection ahead of U91001
+HeadBias,L90001,Replace island primaries and preloads
+HeadBias,L90002,Brake and monitor use protected direct feeds
+HeadBias,R90011,Retire HOLD12 bank and old converter feed
+HeadBias,R90012,Retire HOLD12 bank and old converter feed
+HeadBias,R90013,Retire HOLD12 bank and old converter feed
+HeadBias,R90014,Retire HOLD12 bank and old converter feed
+HeadBias,R90015,Retire HOLD12 bank and old converter feed
+HeadBias,R90016,Retire HOLD12 bank and old converter feed
+HeadBias,R90017,Retire HOLD12 bank and old converter feed
+HeadBias,R90018,Retire HOLD12 bank and old converter feed
+HeadBias,R90019,Retire HOLD12 bank and old converter feed
+HeadBias,R90020,Retire HOLD12 bank and old converter feed
+HeadBias,R90021,Retire HOLD12 bank and old converter feed
+HeadBias,R90022,Retire HOLD12 bank and old converter feed
+HeadBias,R90023,Retire HOLD12 bank and old converter feed
+HeadBias,R90024,Replace island primaries and preloads
+HeadBias,R90025,Replace island primaries and preloads
+HeadBias,R90026,Replace island primaries and preloads
+HeadBias,R90027,Replace island primaries and preloads
+HeadBias,R90028,Replace island primaries and preloads
+HeadBias,R90029,Replace island primaries and preloads
+HeadBias,R90030,Retain sidecar limiter after guarded clock feed
+HeadBias,R90034,Brake and monitor use protected direct feeds
+HeadBias,R90035,Brake and monitor use protected direct feeds
+HeadBias,R90036,Brake and monitor use protected direct feeds
+HeadBias,R90037,Brake and monitor use protected direct feeds
+HeadBias,U2502,Remove old service inlet switching and output OR. Two-pole selection ahead of U91001
+HeadBias,U3802,Retain sidecar limiter after guarded clock feed
+HeadBias,U90003,Retire HOLD12 bank and old converter feed
+HeadBias,U90004,Replace island primaries and preloads
+HeadBias,U90005,Replace island primaries and preloads
+HeadBias,U90006,Replace island primaries and preloads
+HeadBias,U90007,Replace island primaries and preloads
+HeadBias,U90008,Replace island primaries and preloads
+HeadBias,U90010,Brake and monitor use protected direct feeds
+HeadBias,U90011,Brake and monitor use protected direct feeds
+HeadBias,U90012,Brake and monitor use protected direct feeds
+HeadZero,INT9719,"Integration pooled by physical host and labor, no extra board"
+Inverter,INT9708,"Integration pooled by physical host and labor, no extra board"
+Inverter,INV90002,Expansion only
+Inverter,K90003,Expansion only
+Inverter,K90005,Expansion only
+Inverter,U90067,Existing open link
+Inverter,U90071,Switched coil supply only via U94007 and U94008
+JawN,C901,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawN,C90148,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawN,C90149,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawN,C90150,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawN,C902,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawN,C903,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawN,C904,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawN,C905,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawN,C906,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawN,C907,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawN,C908,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawN,C909,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawN,C910,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawN,C911,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawN,C912,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawN,C913,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawN,C914,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawN,C915,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawN,C916,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawN,D901,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawN,D902,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawN,FB901,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawN,INT9714,"Integration pooled by physical host and labor, no extra board"
+JawN,R901,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawN,R902,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawN,R903,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawN,R904,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawN,R905,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawN,R906,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawN,R907,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawN,R908,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawN,R909,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawN,R910,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawN,R911,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawN,R912,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawN,U901,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawN,U902,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawN,U903,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawN,U904,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawN,U905,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawN,U906,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawN,U907,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawN,U908,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawN,U909,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawP,C201,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawP,C202,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawP,C203,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawP,C204,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawP,C205,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawP,C206,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawP,C207,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawP,C208,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawP,C209,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawP,C210,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawP,C211,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawP,C212,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawP,C213,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawP,C214,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawP,C215,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawP,C216,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawP,C90145,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawP,C90146,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawP,C90147,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawP,D201,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawP,D202,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawP,FB201,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawP,INT9713,"Integration pooled by physical host and labor, no extra board"
+JawP,R201,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawP,R202,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawP,R203,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawP,R204,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawP,R205,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawP,R206,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawP,R207,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawP,R208,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawP,R209,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawP,R210,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawP,R211,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawP,R212,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawP,U201,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawP,U202,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawP,U203,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawP,U204,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawP,U205,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawP,U206,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawP,U207,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawP,U208,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawP,U209,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+Loops,C90038,Protected dock pair
+Loops,C90039,Protected dock pair
+Loops,C90040,Protected dock pair
+Loops,C90041,Protected dock pair
+Loops,C90042,Protected dock pair
+Loops,C90043,Protected dock pair
+Loops,C90047,Protected health pair
+Loops,C90048,Protected health pair
+Loops,C90049,Protected health pair
+Loops,C90050,Protected health pair
+Loops,C90051,Protected health pair
+Loops,C90052,Protected health pair
+Loops,INT9705,"Integration pooled by physical host and labor, no extra board"
+Loops,L90003,Protected dock pair
+Loops,L90004,Protected health pair
+Loops,R90038,Protected dock pair
+Loops,R90039,Protected dock pair
+Loops,R90040,Protected dock pair
+Loops,R90060,Protected health pair
+Loops,R90061,Protected health pair
+Loops,R90062,Protected health pair
+Loops,U90015,Protected dock pair
+Loops,U90016,Protected dock pair
+Loops,U90021,Protected health pair
+Loops,U90022,Protected health pair
+Meter,C90094,AC side measurement removed pending isolated T94010 and current trip redesign
+Meter,C90095,AC side measurement removed pending isolated T94010 and current trip redesign
+Meter,C90096,AC side measurement removed pending isolated T94010 and current trip redesign
+Meter,C90097,AC side measurement removed pending isolated T94010 and current trip redesign
+Meter,C90098,AC side measurement removed pending isolated T94010 and current trip redesign
+Meter,C90099,AC side measurement removed pending isolated T94010 and current trip redesign
+Meter,C90100,AC side measurement removed pending isolated T94010 and current trip redesign
+Meter,C90101,AC side measurement removed pending isolated T94010 and current trip redesign
+Meter,C90102,AC side measurement removed pending isolated T94010 and current trip redesign
+Meter,C90103,AC side measurement removed pending isolated T94010 and current trip redesign
+Meter,C90104,AC side measurement removed pending isolated T94010 and current trip redesign
+Meter,C90105,AC side measurement removed pending isolated T94010 and current trip redesign
+Meter,C90106,AC side measurement removed pending isolated T94010 and current trip redesign
+Meter,C90107,AC side measurement removed pending isolated T94010 and current trip redesign
+Meter,C90108,AC side measurement removed pending isolated T94010 and current trip redesign
+Meter,C90109,AC side measurement removed pending isolated T94010 and current trip redesign
+Meter,C90110,AC side measurement removed pending isolated T94010 and current trip redesign
+Meter,C90111,AC side measurement removed pending isolated T94010 and current trip redesign
+Meter,F90008,AC side measurement removed pending isolated T94010 and current trip redesign
+Meter,INT9709,"Integration pooled by physical host and labor, no extra board"
+Meter,K90006,AC side measurement removed pending isolated T94010 and current trip redesign
+Meter,L90007,AC side measurement removed pending isolated T94010 and current trip redesign
+Meter,R90109,AC side measurement removed pending isolated T94010 and current trip redesign
+Meter,R90110,AC side measurement removed pending isolated T94010 and current trip redesign
+Meter,R90111,AC side measurement removed pending isolated T94010 and current trip redesign
+Meter,R90112,AC side measurement removed pending isolated T94010 and current trip redesign
+Meter,R90113,AC side measurement removed pending isolated T94010 and current trip redesign
+Meter,R90114,AC side measurement removed pending isolated T94010 and current trip redesign
+Meter,R90115,AC side measurement removed pending isolated T94010 and current trip redesign
+Meter,R90116,AC side measurement removed pending isolated T94010 and current trip redesign
+Meter,R90117,AC side measurement removed pending isolated T94010 and current trip redesign
+Meter,R90118,AC side measurement removed pending isolated T94010 and current trip redesign
+Meter,R90119,AC side measurement removed pending isolated T94010 and current trip redesign
+Meter,U90073,AC side measurement removed pending isolated T94010 and current trip redesign
+Meter,U90074,AC side measurement removed pending isolated T94010 and current trip redesign
+Meter,U90075,AC side measurement removed pending isolated T94010 and current trip redesign
+Meter,U90076,AC side measurement removed pending isolated T94010 and current trip redesign
+Meter,U90077,AC side measurement removed pending isolated T94010 and current trip redesign
+Meter,U90078,AC side measurement removed pending isolated T94010 and current trip redesign
+Meter,U90079,AC side measurement removed pending isolated T94010 and current trip redesign
+Meter,X90001,AC side measurement removed pending isolated T94010 and current trip redesign
+Panel,INT9706,"Integration pooled by physical host and labor, no extra board"
+Raw,INT9715,"Integration pooled by physical host and labor, no extra board"
+SharedHead,F2101,Covered by Collector.F2101
+SharedHead,F2501,Covered by Collector.F2501
+SharedHead,J9106,Head six-way in Harness.HeadFace
+SharedHead,J93011,Signals and clock in Harness.HeadFace
+SharedHead,J94009,Measurement boundary inside Harness.ACsignals
+SharedHead,K2501,Covered by Collector.K2501
+SharedHead,R2101,Covered by Collector.R2101
+SharedHead,R2501,Covered by Collector.R2501
+SharedHead,R2504,Inhibit remains open
+SharedHead,R91501,Inhibit remains open
+SharedHead,R91601,Inhibit remains open
+SharedHead,R91701,Inhibit remains open
+SharedHead,U91001,Covered by Carrier.U2501
+SharedHead,U92002,Existing Brake drive and comparison
+SharedHead,U92004,Existing Brake drive and comparison
+SharedHead,U92006,Guardian and HeadZero cut lanes
+SharedHead,U92008,Guardian and HeadZero cut lanes
+SharedHead,U92010,Supervisor DC acquisition plus Collector
+SharedHead,U93002,Supervisor Panel ClockHead and retained sidecar limiter
+SharedHead,U93004,Supervisor Panel ClockHead and retained sidecar limiter
+SharedHead,U93006,Supervisor Panel ClockHead and retained sidecar limiter
+SharedHead,U93008,Supervisor Panel ClockHead and retained sidecar limiter
+SharedHead,U93010,Supervisor Panel ClockHead and retained sidecar limiter
+SharedHead,U94002,Existing Loops challenges
+SharedHead,U94004,Existing Loops challenges
+SharedHead,U94006,Inverter.U90069 includes ADC. T94010 barriers separately
+SharedHead,U95003,Guardian release and restart plus AC permit logic in U90069
+SharedHead,U95004,Guardian release and restart plus AC permit logic in U90069
+SharedStation,B1401,Fan counted by Cooling.Fan
+SharedStation,D501,Covered by Control.D501
+SharedStation,D503,Covered by Power.D503
+SharedStation,D504,Covered by Power.D504
+SharedStation,D90008,Covered by Disconnect.D90008
+SharedStation,D90009,Covered by Disconnect.D90009
+SharedStation,D90012,Covered by Cooling.D90012
+SharedStation,F1101,Covered by Disconnect.F1101
+SharedStation,F1401,Covered by Cooling.F1401
+SharedStation,F501,Covered by Disconnect.F501
+SharedStation,F90009,Covered by Tee.F90009
+SharedStation,F90010,Covered by Tee.F90010
+SharedStation,F90011,Covered by Tee.F90011
+SharedStation,J101,Covered at Harness.BatteryPort
+SharedStation,J104,Covered at Harness.Branch
+SharedStation,J9601,Tee included at Harness.Trunk
+SharedStation,J9602,Pickup endpoints within Harness.Local
+SharedStation,J9603,Pickup endpoints within Harness.Local
+SharedStation,JP401,Existing inhibit
+SharedStation,K401,Covered by Front.K401
+SharedStation,K402,Covered by Front.K402
+SharedStation,K501,Covered by Disconnect.K501
+SharedStation,K8101,Covered by Front.K8101
+SharedStation,K90008,Covered by Front.K90008
+SharedStation,K90015,Covered by Cooling.K90015
+SharedStation,Q561,Covered by Control.Q561
+SharedStation,Q562,Covered by Control.Q562
+SharedStation,Q90007,Covered by Disconnect.Q90007
+SharedStation,Q90008,Covered by Disconnect.Q90008
+SharedStation,Q90009,Covered by Disconnect.Q90009
+SharedStation,Q90010,Covered by Disconnect.Q90010
+SharedStation,R414,Covered by Front.R414
+SharedStation,R501,Covered by Control.R501
+SharedStation,R502,Shunt frames and separate elements at Mounted.R502 and Mounted.R8400
+SharedStation,R8400,Shunt frames and separate elements at Mounted.R502 and Mounted.R8400
+SharedStation,R90188,Existing inhibit
+SharedStation,R90190,Existing inhibit
+SharedStation,R90198,Existing inhibit
+SharedStation,R90346,Existing inhibit
+SharedStation,R90347,Covered by Cooling.R90347
+SharedStation,R96510,Existing Disconnect R90189 R90193 R90201
+SharedStation,R96511,Existing Disconnect R90189 R90193 R90201
+SharedStation,R96512,Existing Disconnect R90189 R90193 R90201
+SharedStation,R96520,Control.R561 ISO_GATE to ISO_SRC. Confirm local drive placement
+SharedStation,R96521,Existing Disconnect R90194 R90202
+SharedStation,R96522,Existing Disconnect R90194 R90202
+SharedStation,U404,Covered by Front.U404
+SharedStation,X9611,Existing Power Control Tee and SourceZero loads and monitors
+SharedStation,X9612,Existing Power Control Tee and SourceZero loads and monitors
+SharedStation,X9613,Existing Power Control Tee and SourceZero loads and monitors
+SharedStation,X9614,Existing Power Control Tee and SourceZero loads and monitors
+SharedStation,X9615,Existing Power Control Tee and SourceZero loads and monitors
+SharedStation,X9616,Existing Power Control Tee and SourceZero loads and monitors
+SharedStation,X9617,Existing Power Control Tee and SourceZero loads and monitors
+SharedStation,X9620,Arm and veto logic within Station and Disconnect
+SharedStation,X9622,Cooling trip and flow monitors U90146 U90147
+SharedStation,X9630,Existing Front and Power functions
+SharedStation,X9631,Existing Front and Power functions
+SharedStation,X9632,Existing Front and Power functions
+SharedStation,X9633,Front U404 and U90098 plus physical contact feedback in DC2
+SharedStation,X9640,Cooling.U90170
+SharedStation,X9651,Disconnect.U90134
+SharedStation,X9660,K501 driver within U90139 branch proof
+SourceZero,INT9720,"Integration pooled by physical host and labor, no extra board"
+Station,INT9716,"Integration pooled by physical host and labor, no extra board"
+Station,R90177,Existing open link
+Station,R90179,Existing open link
+Station,R90181,Existing open link
+Station,R90182,Existing open link
+Supervisor,R2627,Existing open link
+Supervisor,R2628,Existing open link
+Supervisor,R3120,Existing open link
+Supervisor,R3121,Existing open link
+Supervisor,R3122,Existing open link
+Supervisor,R3123,Existing open link
+Supervisor,R3220,Existing open link
+Supervisor,R3221,Existing open link
+Supervisor,R3222,Existing open link
+Supervisor,R3223,Existing open link
+Supervisor,U2110,Separate direct 3.3 V inputs
+Supervisor,U2203,Separate direct 3.3 V inputs
+Tee,C90112,Retire 12 V eFuses and stores. X9601-X9603 required
+Tee,C90113,Retire 12 V eFuses and stores. X9601-X9603 required
+Tee,C90114,Retire 12 V eFuses and stores. X9601-X9603 required
+Tee,C90115,Retire 12 V eFuses and stores. X9601-X9603 required
+Tee,C90116,Retire 12 V eFuses and stores. X9601-X9603 required
+Tee,C90117,Retire 12 V eFuses and stores. X9601-X9603 required
+Tee,C90118,Retire 12 V eFuses and stores. X9601-X9603 required
+Tee,C90119,Retire 12 V eFuses and stores. X9601-X9603 required
+Tee,C90120,Retire 12 V eFuses and stores. X9601-X9603 required
+Tee,C90121,Retire 12 V eFuses and stores. X9601-X9603 required
+Tee,C90122,Retire 12 V eFuses and stores. X9601-X9603 required
+Tee,C90123,Keep load decoupling and RET10 windows
+Tee,C90125,Keep load decoupling and RET10 windows
+Tee,C90126,Keep load decoupling and RET10 windows
+Tee,C90129,Keep load decoupling and RET10 windows
+Tee,C90130,Keep load decoupling and RET10 windows
+Tee,C90133,Keep load decoupling and RET10 windows
+Tee,C90136,Remove OVP supplies and burdens. Keep local proof and capacitors
+Tee,C90140,Remove OVP supplies and burdens. Keep local proof and capacitors
+Tee,INT9711,"Integration pooled by physical host and labor, no extra board"
+Tee,L90008,Keep load decoupling and RET10 windows
+Tee,L90009,Keep load decoupling and RET10 windows
+Tee,R90120,Retire 12 V eFuses and stores. X9601-X9603 required
+Tee,R90121,Retire 12 V eFuses and stores. X9601-X9603 required
+Tee,R90122,Retire 12 V eFuses and stores. X9601-X9603 required
+Tee,R90123,Retire 12 V eFuses and stores. X9601-X9603 required
+Tee,R90124,Retire 12 V eFuses and stores. X9601-X9603 required
+Tee,R90125,Retire 12 V eFuses and stores. X9601-X9603 required
+Tee,R90126,Retire 12 V eFuses and stores. X9601-X9603 required
+Tee,R90127,Retire 12 V eFuses and stores. X9601-X9603 required
+Tee,R90128,Retire 12 V eFuses and stores. X9601-X9603 required
+Tee,R90129,Retire 12 V eFuses and stores. X9601-X9603 required
+Tee,R90130,Retire 12 V eFuses and stores. X9601-X9603 required
+Tee,R90131,Retire 12 V eFuses and stores. X9601-X9603 required
+Tee,R90132,Retire 12 V eFuses and stores. X9601-X9603 required
+Tee,R90133,Retire 12 V eFuses and stores. X9601-X9603 required
+Tee,R90134,Retire 12 V eFuses and stores. X9601-X9603 required
+Tee,R90135,Retire 12 V eFuses and stores. X9601-X9603 required
+Tee,R90136,Retire 12 V eFuses and stores. X9601-X9603 required
+Tee,R90137,Retire 12 V eFuses and stores. X9601-X9603 required
+Tee,R90138,Retire 12 V eFuses and stores. X9601-X9603 required
+Tee,R90139,Retire 12 V eFuses and stores. X9601-X9603 required
+Tee,R90140,Retire 12 V eFuses and stores. X9601-X9603 required
+Tee,R90141,Retire 12 V eFuses and stores. X9601-X9603 required
+Tee,R90142,Retire 12 V eFuses and stores. X9601-X9603 required
+Tee,R90143,Retire 12 V eFuses and stores. X9601-X9603 required
+Tee,R90144,Retire 12 V eFuses and stores. X9601-X9603 required
+Tee,R90145,Retire 12 V eFuses and stores. X9601-X9603 required
+Tee,R90146,Keep load decoupling and RET10 windows
+Tee,R90147,Keep load decoupling and RET10 windows
+Tee,R90148,Keep load decoupling and RET10 windows
+Tee,R90149,Keep load decoupling and RET10 windows
+Tee,R90155,Remove OVP supplies and burdens. Keep local proof and capacitors
+Tee,R90162,Remove OVP supplies and burdens. Keep local proof and capacitors
+Tee,U8107,Keep load decoupling and RET10 windows
+Tee,U90081,Retire 12 V eFuses and stores. X9601-X9603 required
+Tee,U90082,Retire 12 V eFuses and stores. X9601-X9603 required
+Tee,U90083,Retire 12 V eFuses and stores. X9601-X9603 required
+Tee,U90084,Keep load decoupling and RET10 windows
+Tee,U90085,Keep load decoupling and RET10 windows
+Tee,U90086,Keep load decoupling and RET10 windows
+Tee,U90088,Remove OVP supplies and burdens. Keep local proof and capacitors
+Tee,U90091,Remove OVP supplies and burdens. Keep local proof and capacitors
