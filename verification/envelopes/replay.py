@@ -178,7 +178,8 @@ def observed(base, actual_ma, current_sign, post_sign):
     """Cover independent measurement errors at both ends of the true interval.
 
     The voltage follows actual current. It does not follow reported current.
-    At the lower (upper) extreme round the voltage outward down (up).
+    The reported low endpoint is an integer in mV. Use the lowest and
+    highest such values whose full-width interval still contains truth.
     """
     assert current_sign in (-1, 1) and post_sign in (-1, 1)
     x = dict(base, pack=base["pack"].copy())
@@ -187,7 +188,8 @@ def observed(base, actual_ma, current_sign, post_sign):
     true_uv = (p["delivery_mv"]+(width+750)//2)*1000 - actual_ma*50
     ilow = max(0, actual_ma - (w["current_span_ma"] if current_sign < 0 else 0))
     ihigh = actual_ma + (w["current_span_ma"] if current_sign > 0 else 0)
-    vlo = true_uv//1000-w["post_span_mv"] if post_sign < 0 else (true_uv+999)//1000
+    vlo = (true_uv+999)//1000-w["post_span_mv"] if post_sign < 0 else true_uv//1000
+    assert vlo*1000 <= true_uv <= (vlo+w["post_span_mv"])*1000
     p.update(post_low_mv=vlo, current_low_ma=ilow, current_high_ma=ihigh)
     return x
 

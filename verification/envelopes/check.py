@@ -46,8 +46,8 @@ def tracking():
     # At every actual post mean test both signs of independent voltage
     # and current measurement errors. Do not stop at a command or its centre.
     for option, base, minimum in (
-            ("narrow", profile(), 3),
-            ("wide", profile(width=900, current_span=200, post_span=40), 16)):
+            ("narrow", profile(), 4),
+            ("wide", profile(width=900, current_span=200, post_span=40), 17)):
         p, h = base["pack"], base["path"]
         cap = limits(base)["sustained_ma"]
         stop = cap+h["tracking_ma"]+h["auxiliary_high_ma"]
@@ -69,7 +69,8 @@ def tracking():
             ("old_errors", profile(current_span=200, post_span=20), {}),
             ("old_voltage", profile(post_span=20), {}),
             ("high_fast_R", profile(), dict(fast_mohm=51)),
-            ("extra_skew", profile(), dict(sample_skew_us=4250)),
+            ("skew_boundary", profile(), dict(sample_skew_us=4250)),
+            ("extra_skew", profile(), dict(sample_skew_us=5250)),
             ("excess_drift", profile(), dict(unmodeled_slew_mv_s=3000))):
         base["window"].update(changes)
         fail = False
@@ -83,7 +84,7 @@ def tracking():
                        horizon_us=d["horizon_us"], drift_mv=d["drift_mv"],
                        low_margin_mV=d["low_mv"]-24000,
                        high_margin_mV=24800-d["high_mv"], result=b["result"])
-        assert fail, name
+        assert fail == (name != "skew_boundary"), name
 
 
 def results():
