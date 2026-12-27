@@ -49,8 +49,8 @@ void step(guard *g, sample s)
         g->sum_a += s.total_ma;
         g->sum_c += s.cold_ma;
         if (g->age == 64) {
-            g->a0 = g->sum_a / 64;
-            g->c0 = g->sum_c / 64;
+            g->a0 = (g->sum_a + (g->sum_a < 0 ? -32 : 32)) / 64;
+            g->c0 = (g->sum_c + (g->sum_c < 0 ? -32 : 32)) / 64;
             enter(g, TEST);
         }
         break;
@@ -61,6 +61,10 @@ void step(guard *g, sample s)
             break;
         }
         if (++g->stable > 10) {
+            /* An open or reversed pulse cannot hide behind a later mean. */
+            int16_t pulse = (s.cell_mv + 330) / 660;
+            if (!near(s.total_ma, g->a0+pulse, pulse/4+10) ||
+                !near(s.cold_ma, g->c0+pulse, pulse/4+6)) goto fail;
             g->sum_a += s.total_ma - g->a0;
             g->sum_c += s.cold_ma - g->c0;
         }

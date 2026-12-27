@@ -20,6 +20,7 @@ static void model_write(uint8_t *reg, uint8_t value)
 #define READ_NEG() (negative_bits | shared_via)
 #define READ_POS() (pos | shared_via)
 #include "mux.h"
+#include "acquisition.h"
 
 static void registers(void)
 {
@@ -37,6 +38,11 @@ static void registers(void)
             assert(negative_bits == ((mux == 4 || mux == 5) ? 48 : 3));
             assert(select_path(mux,false) && !shared_via);
         }
+    for (uint8_t i=1;i<=5;++i) {
+        assert(select_direction(i,true,true));
+        assert(READ_NEG()==(i|64) && READ_POS()==((i>=4 ? 48 : 3)|64));
+    }
+    assert(!select_direction(8,true,true) && !select_direction(2,false,true));
     broken = 1;
     assert(!select_path(1,true));
     broken = 0;
@@ -48,6 +54,80 @@ static void registers(void)
         assert(raw>0 && raw<2047 && recovered>mv-20 && recovered<mv+20);
     }
     puts("shared VIA register and 256 previous states,gain restored and readback fault denied");
+}
+
+static void diagnostic(void)
+{
+    for (uint32_t t=0;t<=UINT16_MAX;++t) {
+        uint16_t tick=t;
+        assert(poll_ok(tick,(uint16_t)(tick+10000u)));
+        assert(!poll_ok(tick,(uint16_t)(tick+20000u)));
+        assert(!poll_ok(tick,tick));
+    }
+    assert(elapsed_ok(540,255,false,1) && !elapsed_ok(530,255,false,1));
+    assert(elapsed_ok(620,15,true,8) && !elapsed_ok(305,15,true,8));
+    assert(!elapsed_ok(720,15,true,8) && !elapsed_ok(150,12,true,4));
+    for (int flags=0;flags<64;flags++) {
+        assert(fresh_result(1,false,flags,0x10,1234,1234)==(flags==3));
+        assert(fresh_result(8,true,flags,0xc0,-123,-984)==(flags==3 || flags==19));
+    }
+    assert(!fresh_result(8,true,19,0xc1,0,0));
+    assert(!fresh_result(8,true,19,0xc0,-2048,0));
+    assert(!fresh_result(8,true,19,0xc0,0,INT32_MAX));
+    assert(!fresh_result(8,true,19,0xc0,44,-352));
+    assert(!fresh_result(1,true,3,0x90,2,1));
+    puts("65536 timer phases and ADC faults,missed and repeated ticks stale results rail codes and overrun denied");
+    int16_t ma=0;
+    for (uint32_t ref=0;ref<=UINT16_MAX;++ref) {
+        uint16_t inv=reciprocal(ref);
+        if (ref<2353 || ref>2563) {
+            assert(!inv);
+            continue;
+        }
+        assert(inv==((1UL<<27)+ref/2)/ref);
+        for (int32_t code=0;code<4096;++code) {
+            if (code<2048) {
+                int32_t e=cell_voltage(code,inv)*(int32_t)ref-code*51450;
+                assert(e>=-2*(int32_t)ref && e<=2*(int32_t)ref);
+            }
+            for (int scale=12000;scale<=30000;scale+=18000) {
+                int32_t e=wide(code,ref,inv,scale)*(int32_t)ref-(code-(int32_t)(ref/2))*scale;
+                assert(e>=-3*(int32_t)ref && e<=3*(int32_t)ref);
+            }
+        }
+        for (int32_t sum=-30400;sum<=30400;++sum) {
+            int n=8;
+            assert(chopped(sum/2,sum/2-sum,n,inv,&ma));
+            int32_t e=ma*(int32_t)ref*2*n-sum*1500;
+            assert(e>=-2*(int32_t)ref*2*n && e<=2*(int32_t)ref*2*n);
+            if (sum>=-15200 && sum<=15200) {
+                n=4;
+                assert(chopped(sum/2,sum/2-sum,n,inv,&ma));
+                e=ma*(int32_t)ref*2*n-sum*3750;
+                assert(e>=-2*(int32_t)ref*2*n && e<=2*(int32_t)ref*2*n);
+            }
+            if ((sum>=-2400 && sum<=2400))
+                assert(e>=-0.55*(int32_t)ref*2*n && e<=0.55*(int32_t)ref*2*n);
+        }
+    }
+    puts("211 reference codes all cell wide and burst results,rounded reciprocal and bounded fixed-point conversions");
+    for (int offset=-28;offset<=28;++offset) {
+        for (int signal=-164;signal<=164;++signal) {
+            assert(chopped(8*(signal+offset),8*(-signal+offset),8,reciprocal(2458),&ma));
+            int32_t residual = (int32_t)ma*2458-1500L*signal;
+            assert(residual>=-1310 && residual<=1310);
+            assert(chopped(4*(signal+offset),4*(-signal+offset),4,reciprocal(2458),&ma));
+            residual = (int32_t)ma*2458-3750L*signal;
+            assert(residual>=-1310 && residual<=1310);
+        }
+        assert(restored(16+offset,-16+offset,&ma) && ma==16);
+        assert(restored(offset,offset,&ma) && ma==0);
+    }
+    assert(!chopped(300,300,8,reciprocal(2458),&ma));
+    assert(!chopped(0,0,8,0,&ma));
+    assert(!restored(120,120,&ma));
+    assert(!restored(-14,14,&ma));
+    puts("57 differential offsets and 329 signals per path,common offset removed only if stationary between opposed bursts");
 }
 
 static unsigned tests;
@@ -171,6 +251,8 @@ static void vectors(void)
     reset(H_HEAD); s.hn = false; tick(1); rejected("negative contact not parked");
     reset(H_HEAD); s.post_dead = false; tick(500); rejected("upstream FET short live post");
     reset(H_HEAD); s.live = true; tick(1); rejected("trunk already alive");
+    idle(H_HEAD); tick(34); s.cold_ma=0; tick(1); rejected("one missing ARM conversion");
+    idle(H_HEAD); tick(84); s.total_ma=40; tick(1); rejected("single frozen total during challenge");
     idle(H_HEAD); s.total_ma = 40; tick(138); rejected("bridged R9670 or frozen high-side ADC");
     idle(H_HEAD); s.cold_ma = 0; tick(138); rejected("bridged R9672 or frozen cold ADC");
     idle(H_HEAD); s.cold_ma = -36; tick(138); rejected("negative branch test");
@@ -506,6 +588,7 @@ int main(void)
 {
     puts("case,result");
     registers();
+    diagnostic();
     vectors();
     pulse_train();
     release_edges();

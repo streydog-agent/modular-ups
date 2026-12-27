@@ -10,6 +10,7 @@ import subprocess
 import tempfile
 
 import limits as model
+import acquisition
 
 HERE, DESIGN = model.HERE, model.DESIGN
 BASIC = ['cc', '-std=c11', '-Wall', '-Wextra', '-Werror', '-O2']
@@ -263,6 +264,7 @@ def check_limits():
 
 
 def results():
+    yield from acquisition.reports()
     yield 'Limits', 'key case class_A earliest_A latest_post_A rise_room_A max_A_per_us_12us UV_low_V UV_high_V OV_low_V OV_high_V', check_limits()
     yield 'Times', 'timer code div_min div_max nominal_s min_s max_s', model.gates()
     yield 'Paths', 'hot_factor current_A path resistance_mohm drop_V loss_W', model.paths()
@@ -297,7 +299,7 @@ def target(tmp):
     if not avr:
         raise SystemExit('Use AVR GCC with ATtiny1627 device support for --avr.')
     out = tmp/'target.elf'
-    subprocess.run([avr, '-mmcu=attiny1627', '-Os', *BASIC[1:-1], 'controller.c', 'sequence.c',
+    subprocess.run([avr, '-mmcu=attiny1627', *BASIC[1:], 'controller.c', 'sequence.c',
                     '-o',out],check=True,cwd=HERE)
     size = subprocess.check_output(['avr-size',out],text=True)
     text,data,bss = map(int,size.splitlines()[-1].split()[:3])

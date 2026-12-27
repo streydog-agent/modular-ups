@@ -1,6 +1,9 @@
 case,result
 positive-only VIA then direct negative write,old path loses PGA gain
 shared VIA register and 256 previous states,gain restored and readback fault denied
+65536 timer phases and ADC faults,missed and repeated ticks stale results rail codes and overrun denied
+211 reference codes all cell wide and burst results,rounded reciprocal and bounded fixed-point conversions
+57 differential offsets and 329 signals per path,common offset removed only if stationary between opposed bursts
 unrecognized key,latched refusal
 held at application,latched refusal
 ARM already pressed,latched refusal
@@ -8,6 +11,8 @@ positive contact not parked,latched refusal
 negative contact not parked,latched refusal
 upstream FET short live post,latched refusal
 trunk already alive,latched refusal
+one missing ARM conversion,latched refusal
+single frozen total during challenge,latched refusal
 bridged R9670 or frozen high-side ADC,latched refusal
 bridged R9672 or frozen cold ADC,latched refusal
 negative branch test,latched refusal
