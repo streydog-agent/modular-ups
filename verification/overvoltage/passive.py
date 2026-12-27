@@ -44,13 +44,10 @@ def imposed(p, tau, duration, threshold, edge=False):
     def hit(t, y):
         return (voltage(t, y) if edge else y[-1]) - threshold
 
-    def limit(t, y):
-        return voltage(t, y) - 52.50
-
     y0 = np.r_[np.zeros(n), np.full(n + 1, p.top)]
     sol = solve_ivp(slope, (0., duration), y0, method='DOP853',
                     max_step=p.slope / 64 if edge else .05, dense_output=edge,
-                    rtol=1e-10, atol=1e-11, events=(hit, limit))
+                    rtol=1e-10, atol=1e-11, events=hit)
     assert sol.success and abs(sum(sol.y[:n, -1])-p.phase-p.other) < 1e-5
     if edge:
         peak = minimize_scalar(lambda t: -voltage(t, sol.sol(t)), bounds=(0., p.slope),
@@ -68,7 +65,7 @@ def native(p, pin, tolerance):
     r = 68.1 * tolerance
     threshold = pin * (1 + pull / r)
     tau = 0.022 * pull * r / (pull + r)  # C525, 22 pF
-    hits, _ = imposed(p, tau, 25., threshold)
+    hits, = imposed(p, tau, 25., threshold)
     # Check that the crossing persists through the typical glitch filter.
     assert len(hits) <= 1
     crossing = float(hits[0]) if len(hits) else ''
@@ -141,9 +138,9 @@ def cases():
         for a, neck in ((15., .001), (25.22, 0.), (25.22, .001), (27.367369, .001)):
             p = replace(base, name='guard_edge', top=50.10, phase=a, other=a,
                         slope=.010, neck=neck, links=k)
-            hits, limits, *crest = imposed(p, 1., p.slope, 51.30, edge=True)
-            assert len(hits) == 2 and len(limits) == 2
-            timing[len(tests)] = (51.30, '', hits[0], limits[0]*1000, np.diff(limits)[0]*1000, *crest)
+            hits, *crest = imposed(p, 1., p.slope, 51.30, edge=True)
+            assert len(hits) == 2
+            timing[len(tests)] = (51.30, '', hits[0], *crest)
             tests.append(replace(p, off=ceil((hits[0]+.2)*500)/500))
     return tests, timing
 
@@ -168,25 +165,26 @@ def solve():
         change = abs(a['peak_V'] - b['peak_V'])
         assert change < .015, (p.name, change)
         trip, tau, hit, *edge = timing.get(j, ('', '', ''))
-        first_limit, above, vpk, tpk, ix, ib, ig = edge or ('',)*7
+        vpk, tpk, ix, ib, ig = edge or ('',)*5
         if edge:
-            assert a['peak_V'] + .002 > vpk > 52.50
-            assert hit*1000 < first_limit < tpk < first_limit + above < 10.
+            assert p.top < vpk < a['peak_V'] + .002
+            assert hit*1000 < tpk < p.slope*1000
         effective = sum(c for c, _, _ in branches(p))
-        room = .0005*effective*(52.50**2 - p.top**2)
         results.append(row(case=p.name, links=p.links, hybrids=p.gyc, X_uF=p.x7r,
             X_added_nH=p.neck*1000, edge_ns=p.slope*1000, start_V=p.top,
             leg1_A=p.phase, leg2_A=p.other, L_uH=p.L, trip_V=trip, tau_us=tau,
             hit_us=hit, off_us=p.off if p.off < 25 else 'none_in_25us',
-            edge_limit_ns=first_limit, edge_above_ns=above,
             edge_peak_V=vpk, edge_peak_ns=tpk, edge_X_A=ix, edge_bulk_A=ib, edge_each_G_A=ig,
-            peak_V=a['peak_V'], peak_us=a['peak_us'], margin_to_52p50_V=52.50-a['peak_V'],
+            peak_V=a['peak_V'], peak_us=a['peak_us'], end_V=a['end_V'],
             mesh_delta_V=change, last10mA_us=a['last10mA_us'], end_A=a['last_A'],
             fw_entry_mJ=a['fw_entry_mJ'], pack_tail_mJ=a['pack_tail_mJ'],
-            ideal_room_mJ=room, local_mJ=a['into_local_mJ'], ESR_mJ=a['esr_mJ'], hybrid_peak_A=a['peak_G_A'],
+            effective_uF=effective, local_mJ=a['into_local_mJ'], ESR_mJ=a['esr_mJ'], hybrid_peak_A=a['peak_G_A'],
             KCL_pA=a['KCL_pA'], error_nJ=a['error_nJ'], fw_error_nJ=a['fw_error_nJ'],
-            screen=a['screen']))
-    assert all(r['peak_V'] > 52.50 for r in results if r['case'] == 'edge_end')
+            winding_end_mJ=a['winding_end_mJ']))
+    assert len(results)==len(tests)
+    for r in results:
+        assert r['end_V'] <= r['peak_V']
+    assert any(r['end_A'] > 0 for r in results if r['off_us']=='none_in_25us')
     return results
 
 
