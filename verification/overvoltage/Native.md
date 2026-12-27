@@ -1,0 +1,73 @@
+# Is the LM5170-Q1's own overvoltage protection enough?
+
+**Recommendation for [#46](https://github.com/streydog-agent/modular-ups/issues/46)** — Use native OVPA for the next Power candidate. Keep R519 and C525 as drawn. The review found no credible single loss of an output capacitor that makes a second voltage detector necessary for load rejection. Preserve physical battery interruption, an effective response to loss of control power and deliberate restart after a fault. Resolve those functions before removing their shared circuitry. **No schematic change or hardware qualification in this study.**
+
+Applies to the [Power drawing and population](../../electronics/Power/README.md) at `27efa3a158aa91659ea12885886023a0c54851e9`. The routed PCB differs. See [pin connections](../../electronics/Power/Netlist.csv), [part numbers](../../electronics/Power/BOM.csv), [storage data](../ripple/README.md) and [the evidence rule](../../docs/requirements.md#evidence-for-decisions).
+
+## What the converter sees
+
+1. **The load disappears with the station still connected.** The earlier [450 W to zero study](../loss-timing/RejectDense.csv) with a 39 mF head reached 49.290 V at the head and 49.978 V locally. Its [104 removal cases](../loss-timing/Removal.csv) reached 48.858 V and 49.620 V respectively. These are earlier averaged plant results with different control assumptions. They say little about switching spikes.
+2. **The station's export path opens.** An open D504, fuse, contact or lead can strand HV_LOCAL. The head can keep asking for current. Both legs can charge the local capacitors until OVPA acts. The inverter and head bank do not see that isolated peak. This is the case modeled below. No credit for the head brake, CAN, the additional comparator, battery cutoff or a dump in the native results.
+3. **The boost path itself fails.** With D503 open and no usable D507, energy can be stranded at the switching nodes while HV_LOCAL stays low. Both voltage detectors watch the wrong node for this failure. A shorted low-side MOSFET can keep drawing battery current with PWM disabled. Check freewheel continuity, switch clamps and physical battery interruption separately.
+
+[TI SNVSAQ6D](https://www.ti.com/lit/ds/symlink/lm5170-q1.pdf) §§7.1, 7.3, 7.5, 8.3.10, 8.3.16 and 8.3.17 show that OVPA turns off both high and low drivers and discharges SS. OVPB is disabled in boost. R519 at 68.1 kΩ ±0.1% and the typical 3 MΩ internal pullup give **51.76 / 53.39 / 55.02 V** at the early, nominal and late divider corners, assuming VINX equals VIN. C525 at 22 pF gives about 1.465 µs RC. TI specifies the pin threshold at 1.15–1.22 V. The pullup, VINX switch resistance, 100 mV hysteresis and 5 µs glitch filter are typical. Unknown pullup spread, loading, pin capacitance and maximum delay prevent a guaranteed trip envelope.
+
+**Restart is a separate decision.** The nominal release level is about 48.88 V. After the alarm clears and SS falls below 0.23 V, soft start can resume if still enabled. A persistent open export can produce repeated charging. The drawing's external path also requests the nFAULT latch and blocks EN. Native OVPA does not replace those functions. Confirm which signal latches loss of export or a stale command, how it blocks re-enable through a rail dip, and how a fresh arm is required. nFAULT itself can reset with UVLO or VCC loss. Do not presume that the BRKG output opens a battery contactor on this assembly.
+
+## Estimated capacitor voltage after export opens
+
+The table shows the highest final capacitor voltage across 100 opening phases at 31.5 V input. The ideal capacitor voltage rises monotonically through winding extinction. The [full results](Native.csv) include 24 V, pickup time, residual transfer, a separate analytical bound and the paired comparator trial. These are conditional calculations. Actual terminal voltage includes additional ESR, ESL and ringing.
+
+| Available storage | Effective µF | Full command proxy, 11.16 A peak per leg | Extrapolated 25.22 A peak per leg | Combined stress, 27.37 A per leg and 5 µs extra delay |
+| --- | ---: | ---: | ---: | ---: |
+| All three large capacitors and ceramics | 626.32 | 55.12 V | 55.55 V | 55.83 V |
+| One hybrid open, C502 connected | 594.96 | 55.12 V | 55.57 V | 55.87 V |
+| C502 open, both hybrids connected | 68.72 | 55.92 V | 59.42 V | 61.58 V |
+| C502 and one hybrid open | 37.36 | 56.66 V | 62.57 V | 66.01 V |
+| C502 and both hybrids open | 6.00 | 63.94 V | 87.60 V | 97.31 V |
+
+For C502 open at the command proxy, the proposed 51.60 V recognition and 3 µs stop trial gives **52.30 V** versus **55.92 V** native. At 25.22 A per leg it gives **55.59 V** versus **59.42 V**. The additional comparator lowers voltage. The remaining hybrids are rated 80 V in both examples. There is no demonstrated voltage injury for it to prevent here.
+
+### What could actually fail?
+
+* **HV_LOCAL around 53–63 V.** The connected C554/C555 hybrids and C502 are rated 80 V. The direct ceramics are rated 100 V. U501 VIN has an 85 V recommended upper limit and VIN/VINX have a 95 V absolute limit. No direct overvoltage failure of these parts follows from these amplitudes. Check ripple heating and pulse current separately. An open C502 receives no subsequent injected charge. A charged, disconnected C502 can retain energy.
+* **SW1 and SW2.** The low-side switches Q502/Q602 and the U501 switch pins see commutation voltage, forward drops and overshoot. The [SMCJ54A devices](https://www.vishay.com/docs/88394/smcj.pdf) D502/D602 connect here. Breakdown is 60.0–66.3 V at 1 mA. They can start conducting on the higher trials. Their 87.1 V clamp is specified at 17.2 A on a 10/1000 µs test pulse. Winding current is not automatically TVS current. Check actual hot pulse energy, repeated conduction and any voltage above the U501 SW rating of 95 V (100 V for 20 ns) or the MOSFET 100 V rating. Also check HB minus SW, gate stress and reverse recovery. A microsecond-scale detector cannot catch the [first few nanoseconds](Passive.md) of an edge.
+* **Only ceramics remain.** The 87.60 V trial exceeds U501's recommended VIN range. The 97.31 V trial exceeds its 95 V absolute limit if sustained. The 100 V, 50 ns VIN exception cannot cover a charged node persisting at that level. Damage to U501 is plausible if that waveform actually reaches it. All three 80 V capacitors are absent from this path. These large voltages are **unclamped demands**, and actual TVS current, parasitics and commutation could change them substantially. Under the 27.37 A stress the earlier comparator trial gives 84.68 V. It may help if a common open is credible. No single common disconnect has been identified on the schematic. C554 and C555 connect directly to HV_LOCAL, independently of the two links to C502. Prevent a shared copper neck, return or carrier connection from defeating all three. Inspect the eventual layout and reopen this choice if one physical fault can remove them.
+* **Connected loads and battery.** The [inverter, selector and head limits](Passive.md#voltage-and-storage-handoff) apply at their own terminals. A connected inverter could shut down without damage. A local rise with an intact D503 does not establish a reverse charge path into the battery. The [reverse-current and switch-short review](../analysis/boost/README.md) still applies.
+
+## Why the earlier high numbers differ
+
+The [imposed-current study](Passive.csv) is useful for sensitivity to layout and early edges. Its `missed` row with two 25.22 A legs injects **77.09 mJ** into the local network in 25 µs. A 31.5 V source through those same current-bounded windings can supply at most **39.72 mJ** during that time. Initially the two 11 µH windings hold at most **7.00 mJ**. Even transferring it all gives only **46.72 mJ** before losses. The forced 70.36 V trace cannot represent sustained boost delivery under those assumptions. A higher current, extra feed or a different energy source changes this bound. Conversely, 25 µs was too short to see shutdown with C502 present. The 31.5 V full-command case with all storage reaches pickup after about 475 µs.
+
+### Reproduce and challenge the estimate
+
+Run `python3 -B verification/overvoltage/native.py --check` from the repository root. [The solver](native.py) follows each 11 µH leg at 100 kHz with 180° phase offset. It starts at the earlier 50.10 V trial voltage in continuous conduction. It freezes the peak request after export opens, integrates ideal inductor charge, simultaneous capacitor charging and filtered pickup, then follows positive current to zero. It checks source work plus initial winding energy against stored energy. The [nominal control scale](../outer-loop/Interface.md) gives 11.6797 A total mean before the opening. Use half the mean plus half the initial triangular ripple for each peak. This tests a continuing command. The actual current-loop trajectory may differ. The [25.22 and 27.37 A cases](../analysis/boost/README.md) are extrapolated stresses. They also assume the aggregate trip does not act.
+
+Native timing uses 55.018 V input-referred pickup, 1.464 µs RC, a 5 µs filter and a 120.35 ns gate example. The late trial adds 5 µs as a sensitivity. The comparator column assumes instantaneous recognition at the earlier 51.60 V trial and 3 µs through gate inhibition. It omits divider and overdrive uncertainty. Each column takes its own maximum over phases. In 30 combinations the largest change between 50 and 100 phase samples is 0.052 V. An independent reviewer reproduced the selected native examples within 0.02 V and the selected comparator examples within 0.008 V using a different, time-stepped solver. Neither method resolves hot inductance, parasitic networks, device clamps, actual per-cycle limiting, retry or failure of the controller itself.
+
+An independent energy check bounds the ideal voltage at pickup by `Vh = Vtrip + 2 Ipk τ / C`. The ideal capacitor voltage rises at most as fast as `2 Ipk / C`. Each phase remains bounded by Ipk. After PWM stops, each current falls at least as fast as `(Vtrip − Vin) / L` until extinction. Integrating that tail adds battery work even after both gate drives stop.
+
+```text
+Two-leg tail allowance  = L Ipk² × Vtrip / (Vtrip − Vin)
+Vfinal²                ≤ Vh² + 2 × (tail allowance + 2 Vin Ipk Δt) / C
+```
+
+At 31.5 V with C502 open and 25.22 A per phase this conditional upper bound is 62.12 V. It reaches the hybrids’ 80 V rating at about 60.06 µs after filtered pickup. This is a sensitivity to latency in a lossless model. The 60.06 µs value gives no allowable timer setting or switch-node guarantee.
+
+## Simpler external options if a real gap appears
+
+| Option | Evidence and disposition |
+| --- | --- |
+| Small Zener driving a shutdown transistor | [onsemi BZX84C51LT1G](https://www.onsemi.com/download/data-sheet/pdf/bzx84c2v4lt1-d.pdf), BZX84C2V4LT1/D rev 24, gives 48–54 V at 2 mA and 25 °C. The coefficient is +46.6 to +57.2 mV/K at that current. A 60 K rise alone can shift the Zener by about 2.8–3.4 V. Transistor bias, junction voltage, leakage, filtering and restart still need handling. The bare diode cannot pull nFAULT low on a positive overvoltage by itself. Poor precision for this job. |
+| Passive avalanche shunt on HV_LOCAL | [Vishay SMCJ51A](https://www.vishay.com/docs/88394/smcj.pdf), document 88394, has 51 V standoff, 56.7–62.7 V breakdown at 1 mA and 82.4 V clamp at 18.2 A under the data sheet test. It cannot guarantee the 80 V capacitor rating under arbitrary injected current. A sustained feed can destroy a pulse-rated shunt. Do not add one to absorb a continuing boost output. |
+| [TI TPS3701DDCR](https://www.ti.com/product/TPS3701/part-details/TPS3701DDCR) | **First candidate if shared-rail monitoring and a separate local shutdown are both justified.** INB watches HV_LOCAL. INA could watch SYS5 while the device runs from V10_AUX. Open-drain outputs can request shutdown. [SBVS240C §§6.5–6.6](https://www.ti.com/lit/ds/symlink/tps3701.pdf) gives 397–403 mV rising on INB, 9.9 µs typical high-to-low at 24 V supply, 10 mV overdrive and 100 kΩ pullup. Slower typical response than OVPA. No guaranteed fast rescue, startup interlock or automatic replacement for the TPS3808 delay. |
+| [TI TLV4051R5DBVR](https://www.ti.com/product/TLV4051/part-details/TLV4051R5DBVR) | **Fast detector if measured delay is the problem.** SOT-23-5 inverting comparator with internal reference. [SNVSB04C §§6.5–6.6](https://www.ti.com/lit/ds/symlink/tlv4051.pdf) gives 0.49–0.51 V rising and 360 ns typical at 100 mV input overdrive, 3.3 V supply and 15 pF load. A divider for about 53 V would need about 10.6 V bus overdrive for that test condition. Qualify slow ramps. Use appropriate logic for its push-pull output. Never tie it directly to the bidirectional nFAULT line. |
+| [TI TPS3760E012DYYR](https://www.ti.com/product/TPS3760/part-details/TPS3760E012DYYR) | Dedicated active-low, open-drain OV supervisor. The E012 version has no latch. [SBVS420A §§5, 7.5–7.6](https://www.ti.com/lit/ds/symlink/tps3760.pdf) gives a 0.792–0.808 V rising threshold, 8 µs typical and 17 µs maximum with CTS open at 20% overdrive under the specified slew and load. Check actual delay at low overdrive, pullup, sequencing and nFAULT reset. |
+
+TI listed all three ICs in stock during this review at USD 2.618, 1.008 and 2.204 respectively for the 1–99 piece tier. Prices are per IC, excluding passives, shipping and tax. Stock is a catalog snapshot. No orders or savings assumed.
+
+As an example only, matching the nominal native pickup with the TPS3701 takes two 330 kΩ upper resistors and a 4.99 kΩ lower resistor. This gives 53.31 V nominal. With ±0.1% resistors and an illustrative ±25 nA input allowance the range is 52.78–53.83 V before drift and dynamics. The purpose would be loss-of-command latching and independent bias monitoring. Its wider system role, restart behavior and response to loss of either supply would need verification. No new cutoff is proposed.
+
+## Decision that remains open
+
+For #6 and #7, establish actual hot winding current and the largest delay through gate cessation. For #47 and layout, show which capacitor connections can be lost together and verify local terminals, switch and TVS stress using real parasitics. For #14 and #98, trace the restart inhibit separately from the voltage comparator. A measured, repeatable stress above a specific rating or an uncontained retry path would justify revisiting the circuit. The evidence so far favors native OVPA for voltage protection and keeping the other functions distinct. [Release hold](../../docs/Signoff.csv) remains unchanged.

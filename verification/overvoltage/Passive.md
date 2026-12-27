@@ -1,6 +1,8 @@
 # No-dump load rejection · #46 → #47
 
-**HOLD · 0 J.** The [evidence rule](../../docs/requirements.md#evidence-for-decisions) withdraws the former scalar voltage comparison. Neither the necessity of the extra comparator nor the sufficiency of OVPA alone has been established. The drawing remains inhibited. Compare the initial edge, continued injection and post-trip freewheel separately for each exposed part.
+**[Follow-up with native OVPA](Native.md)** — Use the switched replay to assess sustained boost delivery. The independent current source here can exceed available energy. In particular, the 70.36 V missed-stop case injects 77.09 mJ against at most 46.72 mJ available under the same source and crest assumptions. Keep it as a forced waveform.
+
+**HOLD · 0 J.** The [evidence rule](../../docs/requirements.md#evidence-for-decisions) withdraws the former scalar voltage comparison. The imposed-current trial alone cannot establish the need for a separate voltage detector. The drawing remains inhibited. Compare the initial edge, continued injection and post-trip freewheel separately for each exposed part.
 
 This is an offline check of [#46](https://github.com/streydog-agent/modular-ups/issues/46) and [#90](https://github.com/streydog-agent/modular-ups/issues/90) on main base 537e14d2f69b433c8862e9e335ab8efb31d26cdd, branch design/power-simplification. It uses [B1 storage](../../electronics/distribution/Assembly/BridgeDelta.csv) and zero dump current. The routed single-link assembly differs. Reproduce [Passive.csv](Passive.csv) with NumPy and SciPy from the repository root.
 
