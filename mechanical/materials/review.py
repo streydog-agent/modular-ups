@@ -39,7 +39,7 @@ def bodies():
     a,here=sf.study(data)
     kits={tag:parts for tag,parts,_,_ in sf.views(a,here,data)}
     run,stored=kits['Deployed'],kits['Packed']
-    assert len(run)==len(stored)==7320
+    assert len(run)==len(stored)==7350
     # Individual #59 and #50 changes are optional, not independent releases.
     sensor={'Deployed':fx.sense(run),'Packed':fx.sense(run,.90)}
     buttons=consent.build(run)[0]

@@ -176,8 +176,10 @@ def coverage(a,record):
                 method='Guarded M8 interface unplaced'
         elif label=='C502':
             owner={'C110':'CR_Foil1 CR_Foil2','Guard':'CR_Shield CR_Cowl',
-                   'Leads':'CR_ExitLED1 CR_ExitLED2 CR_ExitMID','Lugs':'CR_LugPA CR_LugNA',
-                   'Pins':'CR_ProbePA CR_ProbeNA','R47K':'CR_LimitPA CR_LimitNA'}[ref]
+                   'Leads':'CR_ExitLED1 CR_ExitLED2 CR_ExitMID',
+                   'Lugs':'CR_LugPA CR_LugNA CR_LugPB CR_LugNB',
+                   'Pins':'CR_ProbePA CR_ProbeNA CR_ProbePB CR_ProbeNB',
+                   'R47K':'CR_LimitPA CR_LimitNA CR_LimitPB CR_LimitNB'}[ref]
             method='Direct clamped carrier. Both sense channels in Reservoir'
         elif label=='SharedStation' and ref not in {s.origin.split('.',1)[1] for s in a.sites.values()}:
             owner={'J9671.1327FP':'JA_Start1','J9671.1327G6FP':'JA_Start2',

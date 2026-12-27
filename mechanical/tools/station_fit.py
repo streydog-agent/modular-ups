@@ -106,6 +106,9 @@ def inspection(a):
                 'T19_Jaw T19_Upper T19_Lower T19_Throat MECH_Trunk004 MECH_Trunk010 '
                 'FS_T14 FS_T15 FS_T16 FS_T17 FS_Door FS_Lock FS_Relay FS_Fork '
                 'MP_M03 MP_M04 AX_TeeWeb AX_FanWeb W01_M560 W01_M561'.split())
+    # Include the complete local drain and post carrier, including four
+    # soldered eyes, both encapsulated barrels and all four relay toes.
+    keys.update(k for k in a.parts if k.startswith('CR_'))
     keys.update(k for k in a.parts if k.startswith(('JA_P','JB_P')) and k[4:5].isdigit())
     return [a.parts[k] for k in sorted(keys)]+list(station_port.plug().values())
 

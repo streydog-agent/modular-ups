@@ -97,41 +97,51 @@ CR_Bleed,Witness,R90169   /   8k2 NC bleed   /   CRCW25128K20FKEG,64.55,144.55,1
 CR_Boss1,Cell,Feedthrough 1,57.5,150.3,16.5,62.5,155.3,19.0,1,47.12389,,HOLD
 CR_Boss2,Cell,Feedthrough 2,58.8,141.6,16.5,61.2,144.0,19.0,1,9.34624,,HOLD
 CR_Can,Cell,C502   /   APL90A821LH080 maximal body,55.75,135.55,19.0,64.25,160.05,73.3,1,11307.82512,APL90A821LH080,HOLD
-CR_Cowl,Witness,"Dry probe block, encapsulated barrier and flange",58.4,141.0,13.65,70.65,167.0,28.75,1,834.06286,P40,HOLD
-CR_ExitLED1,Witness,LED1   /   control or witness exit,68.35,150.37,27.17,70.65,150.73,27.53,1,0.23411,P41,HOLD
-CR_ExitLED2,Witness,LED2   /   control or witness exit,68.35,152.91,27.17,70.65,153.27,27.53,1,0.23411,P41,HOLD
-CR_ExitMID,Witness,MID   /   control or witness exit,68.35,150.37,18.87,70.65,150.73,19.23,1,0.23411,P41,HOLD
+CR_Cast1,Witness,Compliant post encapsulation • no seal contact,58.95,151.75,10.7,61.05,153.85,16.0,4,10.751,P40,HOLD
+CR_Cast2,Witness,Compliant post encapsulation • no seal contact,58.95,141.75,10.7,61.05,143.85,16.0,4,11.37932,P40,HOLD
+CR_Cowl,Witness,"Dry probe block, encapsulated barrier and flange",58.4,141.0,13.65,70.65,167.0,28.75,1,822.73142,P40,HOLD
+CR_ExitLED1,Witness,LED1   /   control or witness exit,68.45,150.37,27.17,70.65,150.73,27.53,1,0.22393,P41,HOLD
+CR_ExitLED2,Witness,LED2   /   control or witness exit,68.45,152.91,27.17,70.65,153.27,27.53,1,0.22393,P41,HOLD
+CR_ExitMID,Witness,MID   /   control or witness exit,68.45,150.37,18.87,70.65,150.73,19.23,1,0.22393,P41,HOLD
+CR_FillNA,Witness,NA   /   annulus and two fillets,59.12,141.92,14.62,60.88,143.68,14.98,1,0.30523,P33,HOLD
+CR_FillNB,Witness,NB   /   annulus and two fillets,59.12,141.92,15.22,60.88,143.68,15.58,1,0.30523,P33,HOLD
+CR_FillPA,Witness,PA   /   annulus and two fillets,59.12,151.92,14.62,60.88,153.68,14.98,1,0.30523,P33,HOLD
+CR_FillPB,Witness,PB   /   annulus and two fillets,59.12,151.92,15.22,60.88,153.68,15.58,1,0.30523,P33,HOLD
 CR_Foil1,Pair,C502.1   /   CAP_P folded copper,49.4,139.8,12.0,63.0,155.8,86.4,1,559.69926,P31,HOLD
 CR_Foil2,Pair,C502.2   /   PGND folded copper,50.2,139.8,12.8,63.0,155.8,85.6,1,543.61431,P31,HOLD
 CR_Insulator,Pair,"Broadside dielectric, edges and interleaf",49.15,139.55,11.75,54.9,156.05,86.65,1,1240.73229,P36,HOLD
 CR_Joint1,Pair,CAP_P   /   lower fillet witness,58.8,151.0,11.55,61.2,154.6,12.4,1,4.38808,P33,HOLD
 CR_Joint2,Pair,PGND   /   lower fillet witness,58.8,141.0,12.35,61.2,144.6,13.2,1,4.38808,P33,HOLD
-CR_K90007,Witness,AQY410EHAX   /   NC drain clearance,64.95,149.28,18.1,68.15,154.36,28.3,1,115.869,K90007,HOLD
+CR_K90007,Witness,AQY410EHAX   /   max package and formed feet,65.0,149.28,18.39,68.15,154.36,28.01,1,95.0246,K90007,HOLD
 CR_Lead1,Cell,"C502.1 straight, trim to 7.90 mm",59.5,152.3,11.1,60.5,153.3,19.0,1,6.20465,,HOLD
 CR_Lead2,Cell,"C502.2 straight, trim to 7.10 mm",59.5,142.3,11.9,60.5,143.3,19.0,1,5.57633,,HOLD
 CR_LimitNA,Witness,NA   /   47k 1206 sense limit,68.4,156.6,15.45,70.2,160.0,16.35,1,5.508,P38,HOLD
 CR_LimitNB,Witness,NB   /   47k 1206 sense limit,62.1,156.6,16.05,63.9,160.0,16.95,1,5.508,P38,HOLD
 CR_LimitPA,Witness,PA   /   47k 1206 sense limit,65.1,156.6,15.45,66.9,160.0,16.35,1,5.508,P38,HOLD
 CR_LimitPB,Witness,PB   /   47k 1206 sense limit,59.1,156.6,16.05,60.9,160.0,16.95,1,5.508,P38,HOLD
-CR_LugNA,Witness,NA   /   PGND stamped sense lug,58.85,141.65,15.25,70.25,157.2,15.45,1,6.03265,P38,HOLD
-CR_LugNB,Witness,NB   /   PGND stamped sense lug,58.85,141.65,15.85,63.95,157.2,16.05,1,3.51965,P38,HOLD
-CR_LugPA,Witness,PA   /   CAP_P stamped sense lug,58.85,151.65,15.25,68.35,157.2,15.45,1,2.82865,P38,HOLD
-CR_LugPB,Witness,PB   /   CAP_P stamped sense lug,58.85,151.65,15.85,61.15,157.2,16.05,1,1.43965,P38,HOLD
+CR_LugNA,Witness,NA   /   PGND stamped sense lug,58.85,141.65,14.7,70.25,157.2,15.45,1,5.95698,P38,HOLD
+CR_LugNB,Witness,NB   /   PGND stamped sense lug,58.85,141.65,15.3,63.95,157.2,16.05,1,3.44398,P38,HOLD
+CR_LugPA,Witness,PA   /   CAP_P stamped sense lug,58.85,151.65,14.7,68.45,157.2,15.45,1,2.77498,P38,HOLD
+CR_LugPB,Witness,PB   /   CAP_P stamped sense lug,58.85,151.65,15.3,61.15,157.6,16.05,1,1.42798,P38,HOLD
 CR_Mark,Cell,Positive mark,55.75,151.3,21.0,55.8,154.3,24.0,1,0.14987,,HOLD
-CR_Mid,Witness,K90007 to R90169   /   CAN_BLEED,64.5,149.8,15.25,68.35,151.55,20.0,1,2.226,P38,HOLD
-CR_PadLED1,Witness,K90007   /   LED1 pad,68.15,149.8,26.4,68.35,151.3,28.3,1,0.57,P38,HOLD
-CR_PadLED2,Witness,K90007   /   LED2 pad,68.15,152.34,26.4,68.35,153.84,28.3,1,0.57,P38,HOLD
-CR_Post,Witness,K90007   /   CAP_P,68.15,152.34,15.45,68.35,153.84,20.0,1,0.994,P38,HOLD
+CR_Mid,Witness,K90007 to R90169   /   CAN_BLEED,64.5,149.8,15.25,68.45,151.55,20.0,1,2.258,P38,HOLD
+CR_PadLED1,Witness,K90007   /   LED1 pad,68.25,149.8,26.4,68.45,151.3,28.3,1,0.57,P38,HOLD
+CR_PadLED2,Witness,K90007   /   LED2 pad,68.25,152.34,26.4,68.45,153.84,28.3,1,0.57,P38,HOLD
+CR_Post,Witness,K90007   /   CAP_P,68.25,152.34,15.45,68.45,153.84,20.0,1,0.994,P38,HOLD
 CR_ProbeNA,Witness,NA   /   PGND recessed test pin,68.35,159.4,14.73,70.25,162.45,15.97,1,1.3062,P38,HOLD
 CR_ProbeNB,Witness,NB   /   PGND recessed test pin,62.05,159.4,15.33,63.95,162.45,16.57,1,1.3062,P38,HOLD
 CR_ProbePA,Witness,PA   /   CAP_P recessed test pin,65.05,159.4,14.73,66.95,162.45,15.97,1,1.3062,P38,HOLD
 CR_ProbePB,Witness,PB   /   CAP_P recessed test pin,59.05,159.4,15.33,60.95,162.45,16.57,1,1.3062,P38,HOLD
-CR_Seal1,Restraint,CAP_P   /   local dielectric boots,54.9,149.4,10.7,63.4,156.2,87.0,2,350.93008,P34,HOLD
-CR_Seal2,Restraint,PGND   /   local dielectric boots,54.9,139.4,10.7,63.4,146.2,87.0,2,350.93008,P34,HOLD
+CR_Seal1,Restraint,CAP_P   /   local dielectric boots,54.9,149.4,10.7,63.4,156.2,87.0,2,311.75891,P34,HOLD
+CR_Seal2,Restraint,PGND   /   local dielectric boots,54.9,139.4,10.7,63.4,146.2,87.0,2,311.13059,P34,HOLD
 CR_Shield,Exhaust,Dielectric deflector   /   rear exit +Y,53.75,140.0,76.4,66.25,167.0,83.1,1,543.1875,P37,HOLD
-CR_SkinLED1,Witness,LED1   /   insulated departure,68.35,150.03,26.83,70.65,151.07,27.87,1,1.71971,P41,HOLD
-CR_SkinLED2,Witness,LED2   /   insulated departure,68.35,152.57,26.83,70.65,153.61,27.87,1,1.71971,P41,HOLD
-CR_SkinMID,Witness,MID   /   insulated departure,68.35,150.03,18.53,70.65,151.07,19.57,1,1.71971,P41,HOLD
+CR_Shoe1,Witness,K90007.1   /   0.10 reflow seat,68.15,150.16,26.81,68.25,150.94,28.13,1,0.10296,P33,HOLD
+CR_Shoe2,Witness,K90007.2   /   0.10 reflow seat,68.15,152.7,26.81,68.25,153.48,28.13,1,0.10296,P33,HOLD
+CR_Shoe3,Witness,K90007.3   /   0.10 reflow seat,68.15,152.7,18.27,68.25,153.48,19.59,1,0.10296,P33,HOLD
+CR_Shoe4,Witness,K90007.4   /   0.10 reflow seat,68.15,150.16,18.27,68.25,150.94,19.59,1,0.10296,P33,HOLD
+CR_SkinLED1,Witness,LED1   /   insulated departure,68.45,150.03,26.83,70.65,151.07,27.87,1,1.64494,P41,HOLD
+CR_SkinLED2,Witness,LED2   /   insulated departure,68.45,152.57,26.83,70.65,153.61,27.87,1,1.64494,P41,HOLD
+CR_SkinMID,Witness,MID   /   insulated departure,68.45,150.03,18.53,70.65,151.07,19.57,1,1.64494,P41,HOLD
 CR_Stay1,Restraint,P7 stay 1   /   to S30,65.25,140.3,35.0,68.15,155.3,40.0,1,217.5,P7,HOLD
 CR_Stay2,Restraint,P7 stay 2   /   to S30,65.25,140.3,58.0,68.15,155.3,63.0,1,217.5,P7,HOLD
 CR_Stud1,Pair,CAP_P   /   brazed board pin,59.5,152.0,86.0,60.5,153.0,91.4,1,4.24115,P32,HOLD

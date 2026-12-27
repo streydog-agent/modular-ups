@@ -2,9 +2,9 @@ source,member,scope,handling,status
 C502.C110,CR_Foil1 CR_Foil2,Two formed C11000 100 x 16 x 0.40 mm straps per can,Direct clamped carrier. Both sense channels in Reservoir,HOLD
 C502.Guard,CR_Shield CR_Cowl,Lug cradle vent cowl shield ties and dry protected probe well,Direct clamped carrier. Both sense channels in Reservoir,HOLD
 C502.Leads,CR_ExitLED1 CR_ExitLED2 CR_ExitMID,LED control pair and independent midpoint witness,Direct clamped carrier. Both sense channels in Reservoir,HOLD
-C502.Lugs,CR_LugPA CR_LugNA,Individual protected sense stamping,Direct clamped carrier. Both sense channels in Reservoir,HOLD
-C502.Pins,CR_ProbePA CR_ProbeNA,Upper braze and insulated support,Direct clamped carrier. Both sense channels in Reservoir,HOLD
-C502.R47K,CR_LimitPA CR_LimitNA,Four 47 kΩ 1206 test protection sites per station,Direct clamped carrier. Both sense channels in Reservoir,HOLD
+C502.Lugs,CR_LugPA CR_LugNA CR_LugPB CR_LugNB,Individual protected sense stamping,Direct clamped carrier. Both sense channels in Reservoir,HOLD
+C502.Pins,CR_ProbePA CR_ProbeNA CR_ProbePB CR_ProbeNB,Upper braze and insulated support,Direct clamped carrier. Both sense channels in Reservoir,HOLD
+C502.R47K,CR_LimitPA CR_LimitNA CR_LimitPB CR_LimitNB,Four 47 kΩ 1206 test protection sites per station,Direct clamped carrier. Both sense channels in Reservoir,HOLD
 Clip.Black,Harness1/P and N,Black split jaws,Split jaw exterior only. Internal terminations unplaced,HOLD
 Clip.Bundle,Harness1/LeadP and LeadN,Hybrid jacket flex breakout splice and sealed ends. Ø6.5 trial,Composite OD only. Internal copper and signal stack RFQ,HOLD
 Clip.FSRC,Harness1/P and N,Positive post high breaking capacity DC cartridge and shielded holder,Split jaw exterior only. Internal terminations unplaced,HOLD

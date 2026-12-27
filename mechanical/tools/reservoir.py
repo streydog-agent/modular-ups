@@ -5,6 +5,7 @@ centres. Part dimensions, hot resistance and field approximations are in
 Reservoir.md. No procurement, manufacture, electrical or service release.
 """
 import argparse
+import postwitness as tap
 from dataclasses import replace
 import math
 from pathlib import Path
@@ -97,7 +98,7 @@ def regressions(stock,record):
     report(D/'ReservoirSupport.csv','feature value units',[r[:-1] for r in reservoir],record)
 
 
-def direct_taps(add):
+def direct_taps(add,parts):
     """P38 two separate low-force tabs per post on the can side of the fold.
 
     Real contacts and support envelopes on a stamped leadframe. The four
@@ -106,20 +107,23 @@ def direct_taps(add):
     copper=[]
     for i,net,side,color in NETS:
         y=Y+5*side
-        for j,depth in enumerate((15.25,15.85)):
+        for j,depth in enumerate(tap.LAYER):
             # Direct pass-through lugs around each straight terminal. Centre
             # the lug on the actual free lead, no bending of wire at the seal.
             x=(66.0 if i==1 else 69.30) if j==0 else (60 if i==1 else 63)
-            tab=Part.makeCylinder(1.15,.20,V(60,y,depth))
-            lug=[tab,box(x-.4,y-.4,depth,.8,157.2-y+.4,.2)]
-            if x>60:
-                lug.append(box(60,y-.4,depth,x-60,.8,.2))
+            lug=[tap.eye(y,depth,x==60)]
+            if x==60:
+                lug.append(box(x-.4,y+2.45,depth,.8,157.60-y-2.45,.20))
+            else:
+                lug.extend([box(62.45,y-.4,depth,x-62.45,.8,.20),
+                            box(x-.4,y-.4,depth,.8,157.60-y,.20)])
             if j==0 and i==2:
                 lug.append(box(64.5, Y-5.40, depth,3.5,2.95,.20))
             if j==0 and i==1:
-                lug.append(box(66,152.4,depth,2.35,1.10,.20))
+                lug.append(box(66,152.4,depth,2.45,1.10,.20))
             lug.append(box(x-.95,156.1,depth,1.90,1.10,.20))
-            tongue=join(*lug).cut(Part.makeCylinder(.5,2,V(60,y,15)))
+            tongue=join(*lug)
+            fill=tap.fillet(y,depth,parts['CR_Lead'+str(i)].shape)
             # Additional gold landing at the bottom of a dry well. 3.4 mm
             # body in Y, allow solder under end caps. No exposed metal lip.
             blade=join(box(x-.95,159.4,depth,1.90,1.10,.20),
@@ -127,6 +131,8 @@ def direct_taps(add):
                        Part.makeCylinder(.62,.55,V(x,161.9,depth+.10),V(0,1,0)))
             rlim=box(x-.9,156.6,depth+.20,1.8,3.40,.9)
             key=('P' if i==1 else 'N')+('A' if not j else 'B')
+            add('Fill'+key,'Witness',f'{key}   /   annulus and two fillets',fill,'B7C3CB','P33')
+            copper.append(fill)
             for label,s,description,tint in (
                 ('Lug',tongue,net+' stamped sense lug',color),
                 ('Probe',blade,net+' recessed test pin','CDA350'),
@@ -136,11 +142,11 @@ def direct_taps(add):
     # The NC element must be on the can side too. No PCB. A small folded
     # stamped carrier holds the SMD PhotoMOS at the right edge of the can.
     # Recommended pads 1.50 x 1.90, pitch 2.54, row offset 8.30.
-    bridge=join(box(64.5,149.95,15.25,3.85,1.6,.20),
-                box(68.15,150.15,15.45,.20,.8,2.65),
-                box(68.15,149.8,18.10,.20,1.5,1.9))
-    post=join(box(68.15,152.69,15.45,.20,.8,2.65),
-              box(68.15,152.34,18.10,.20,1.5,1.9))
+    bridge=join(box(64.5,149.95,15.25,3.95,1.6,.20),
+                box(68.25,150.15,15.45,.20,.8,2.65),
+                box(68.25,149.8,18.10,.20,1.5,1.9))
+    post=join(box(68.25,152.69,15.45,.20,.8,2.65),
+              box(68.25,152.34,18.10,.20,1.5,1.9))
     add('Mid','Witness','K90007 to R90169   /   CAN_BLEED',bridge,'CB9057','P38')
     add('Post','Witness','K90007   /   CAP_P',post,'C57153','P38')
     # Upper pads for LED. Lower mid-terminal and both LED terminations
@@ -148,22 +154,15 @@ def direct_taps(add):
     for i,(y,z,k) in enumerate(((150.55,19.05,'MID'),(150.55,27.35,'LED1'),
                                 (153.09,27.35,'LED2'))):
         if i:
-            pad=box(68.15,y-.75,z-.95,.20,1.5,1.90)
+            pad=box(68.25,y-.75,z-.95,.20,1.5,1.90)
             add('Pad'+k,'Witness','K90007   /   '+k+' pad',pad,'DDB05E','P38')
             copper.append(pad)
-        core=Part.makeCylinder(.18,2.3,V(68.35,y,z),V(1,0,0))
-        sleeved=Part.makeCylinder(.52,2.3,V(68.35,y,z),V(1,0,0)).cut(core)
+        core=Part.makeCylinder(.18,2.20,V(68.45,y,z),V(1,0,0))
+        sleeved=Part.makeCylinder(.52,2.20,V(68.45,y,z),V(1,0,0)).cut(core)
         add('Exit'+k,'Witness',k+'   /   control or witness exit',core,'F59833','P41')
         add('Skin'+k,'Witness',k+'   /   insulated departure',sleeved,'3E6568','P41')
         copper.extend((core,sleeved))
-    photomos=box(64.95,149.28,19.85,3.0,5.08,6.70)
-    for y in (150.55,153.09):
-        for z in (18.10,26.25):
-            toe=box(66.0,y-.45,z,2.15,.9,2.05)
-            photomos=photomos.fuse(toe)
-    photomos=photomos.removeSplitter()
-    add('K90007','Witness','AQY410EHAX   /   NC drain clearance',photomos,'202E3B','K90007')
-    copper.extend((post,bridge,photomos))
+    copper.extend((post,bridge,*tap.relay(add)))
     bleed=box(64.55,Y-3.25,15.45,3.4,6.5,1.0)
     add('Bleed','Witness','R90169   /   8k2 NC bleed   /   CRCW25128K20FKEG',bleed,'21B4AC','P39')
     # Encapsulate the sense tabs without covering either seal. Rear flange
@@ -172,17 +171,29 @@ def direct_taps(add):
               box(58.4,160.5,13.65,12.25,6.5,4.8),box(61.50,141,14.90,2.3,12.7,2.45))
     for i in (1,-1):
         y=Y+5*i
-        body=body.fuse(box(58.4,y-1.55,14.90,3.15,3.1,1.30))
-        body=body.cut(Part.makeCylinder(.5,3,V(60,y,14)))
+        body=body.fuse(box(58.4,y-1.55,14.35,5.40,4.75 if i==1 else 3.10,1.85))
+        body=body.cut(Part.makeCylinder(tap.DIE,3,V(60,y,14)))
         # Keep all material under a R3.35 boss relief, Z16.20.
         body=body.cut(Part.makeCylinder(3.35,3,V(60,y,16.20)))
     for x,z in [(60,15.95),(63,15.95),(66,15.35),(69.30,15.35)]:
         body=body.cut(Part.makeCylinder(.95,6,V(x,162.45,z),V(0,1,0)))
-    body=body.fuse(box(67.25,149.38,17.35,2.18,4.76,11.40))
+    body=body.fuse(box(68.25,149.38,17.35,1.18,4.76,11.40))
     for q in [*copper,bleed]:
         body=body.cut(q)
     add('Cowl','Witness','Dry probe block, encapsulated barrier and flange',
         body.removeSplitter(),'1C536F','P40')
+    # Encapsulant is cast around the measured wires after inspection.
+    # No premolded neck closes down onto a lead or its feedthrough.
+    for i,_,side,_ in NETS:
+        y=Y+side*5
+        cast=Part.makeCylinder(tap.DIE,tap.CAP-10.70,V(60,y,10.70))
+        for key in ('Lead','Joint','Foil'):
+            cast=cast.cut(parts['CR_'+key+str(i)].shape)
+        for j in (('PA','PB') if i==1 else ('NA','NB')):
+            for k in ('Lug','Fill'):
+                cast=cast.cut(parts['CR_'+k+j].shape)
+        add('Cast'+str(i),'Witness','Compliant post encapsulation • no seal contact',
+            cast.removeSplitter(),'486A78','P40')
     return box(58.40,160.50,13.65,12.25,7,4.80)
 
 
@@ -263,8 +274,8 @@ def build(stock):
         joint=join(capsule(60,cy,1.7,2.9,zb-T/2,T),
                    capsule(60,cy,2.4,3.6,zb-T/2-.45,.45)).cut(shank)
         add('Joint'+str(i),'Pair',f'{net}   /   lower fillet witness',joint,'B7C3CB','P33')
-        bottom=box(54.9,cy-3.4,10.70,8.5,6.8,4.20)
-        bottom=bottom.cut(foil).cut(shank).cut(joint)
+        bottom=box(54.9,cy-3.4,10.70,8.5,6.8,3.65)
+        bottom=bottom.cut(foil).cut(Part.makeCylinder(tap.DIE,5,V(60,cy,10))).cut(joint)
         top=box(54.9,cy-3.4,84.35,8.5,6.8,2.65).cut(foil).cut(stud)
         add('Seal'+str(i),'Restraint',f'{net}   /   local dielectric boots',
             Part.makeCompound([bottom,top]),'225677','P34')
@@ -285,7 +296,7 @@ def build(stock):
     scoop=outer.cut(inner)
     outlet=box(53.75,158.25,76.40,12.5,10,6.70)
     rail=stock['MECH_Frame001'].shape
-    socket=direct_taps(add)
+    socket=direct_taps(add,new)
     machined=rail.cut(outlet).cut(socket).removeSplitter()
     assert machined.isValid() and len(machined.Solids)==1 and machined.Volume<rail.Volume
     new['MECH_Frame001']=replace(stock['MECH_Frame001'],shape=machined,
@@ -441,7 +452,7 @@ def access(parts,new,scene,record):
     loose=set(parts)-keep
     test('Side entry before potting',box(54.75,134.55,15.10,60,32.45,64.8),.35,loose)
     test('Can descent full-height sweep',box(54.75,134.55,19,10.5,26.5,60.9),.35,loose)
-    test('Witness descent including cowl',box(58.4,141,14.9,12.25,19.5,17.85),.35,loose)
+    test('Witness descent including cowl',box(58.4,141,14.35,12.25,19.5,18.40),.35,loose)
     for i,net,side,_ in NETS:
         y=Y+5*side
         test(net+' lower shank descent',Part.makeCylinder(.525,12,V(60,y,11.10)),
@@ -450,7 +461,7 @@ def access(parts,new,scene,record):
         z=CZ1-R+(i-1)*(T+GAP)-T/2
         test(net+' underside solder tip',Part.makeCylinder(1.95,40,V(60,y,z-40)),.35,
              {k for k,p in parts.items() if p.family=='Base'} |
-             {f'CR_{name}{i}' for name in ('Lead','Seal','Joint')},[f'CR_Foil{i}'])
+             {f'CR_{name}{i}' for name in ('Lead','Seal','Joint','Cast')},[f'CR_Foil{i}'])
         # Axial selective solder / jig approach on populated Power before
         # T10, roof and fan. Keep D503/D504 and all installed winding bodies.
         above={k for k,p in parts.items() if p.family!='Power'} | {
@@ -469,15 +480,15 @@ def access(parts,new,scene,record):
     # Fixed direct contact chains. A shared terminal is still a single point
     # of failure. Neither these clearances nor this graph proves continuity.
     chains=[
-        ('CR_Foil1','CR_Insulator','CR_Foil2'),('CR_Post','CR_K90007','CR_Mid','CR_Bleed','CR_LugNA'),
-        ('CR_ExitMID','CR_Mid'), ('CR_ExitLED1','CR_PadLED1','CR_K90007'),
-        ('CR_ExitLED2','CR_PadLED2','CR_K90007'),('CR_LugPA','CR_Post')]
+        ('CR_Foil1','CR_Insulator','CR_Foil2'),('CR_Post','CR_Shoe3','CR_K90007','CR_Shoe4','CR_Mid','CR_Bleed','CR_LugNA'),
+        ('CR_ExitMID','CR_Mid'), ('CR_ExitLED1','CR_PadLED1','CR_Shoe1','CR_K90007'),
+        ('CR_ExitLED2','CR_PadLED2','CR_Shoe2','CR_K90007'),('CR_LugPA','CR_Post')]
     for i,net,_,_ in NETS:
         chains.append((f'CR_Lead{i}',f'CR_Joint{i}',f'CR_Foil{i}',f'CR_Stud{i}',
                        f'DP2_C502_{i}_Solder',f'DP2_C502_{i}_Wall'))
         for j in ('A','B'):
             key=('P' if i==1 else 'N')+j
-            chains.append((f'CR_Lead{i}','CR_Lug'+key,'CR_Limit'+key,'CR_Probe'+key))
+            chains.append((f'CR_Lead{i}','CR_Fill'+key,'CR_Lug'+key,'CR_Limit'+key,'CR_Probe'+key))
     for chain in chains:
         for a,b in zip(chain,chain[1:]):
             assert s[a].distToShape(s[b])[0]<1e-6,(a,b)
@@ -589,17 +600,21 @@ def run():
     items=detail(parts,new)
     if args.action=='export':
         save(MODEL,items,groups,{'Rear rail','Fixed neighbours','Direct windings'},
-             (58,147.5,49),108,(-22,78))
+             (58,147.5,49),108,(-22,78),tap.controls)
         return
     print('Upright C502 / physical interfaces',flush=True)
-    report(D/'ReservoirReopen.csv',REOPEN,readback(MODEL,items,groups),record)
+    report(D/'ReservoirReopen.csv',REOPEN,readback(MODEL,items,groups,tap.worksheet),record)
     electrical(parts,record)
     supports(parts,record)
     drawing(parts,record)
+    tap.drawing(parts,record)
     scene=Scene(parts)
     access(parts,new,scene,record)
+    tap.verify(scene,record)
     print('Upright C502 / assembly and adverse checks',flush=True)
-    report(D/'ReservoirAssembly.csv',FIT,scene.installed(new),record)
+    fit=scene.installed(new)
+    tap.seats(fit)
+    report(D/'ReservoirAssembly.csv',FIT,fit,record)
     report(D/'ReservoirAudit.csv','members changed probes_and_pairs common_tests distances hits',
            [[len(parts),len(new),scene.candidates,scene.booleans,scene.distances,0]],record)
     regressions(stock,record)

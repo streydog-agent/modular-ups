@@ -1,6 +1,6 @@
 # Optional hardware in the occupied assembly
 
-**Mechanical proposals for #50, #51 and #59 · HOLD.** The test includes these options together in the 7,679-member [occupied trial](reports/Kit.csv) to expose conflicts. No schematic, PCB, procurement choice, safety function or terminal assignment is released. The [native detail](Interfaces.FCStd) and [STEP](Interfaces.step) have 311 inspection members from the fitted controller and first station. Use the deployed coordinates below.
+**Mechanical proposals for #50, #51 and #59 · HOLD.** The test includes these options together in the 7,709-member [occupied trial](reports/Kit.csv) to expose conflicts. No schematic, PCB, procurement choice, safety function or terminal assignment is released. The [native detail](Interfaces.FCStd) and [STEP](Interfaces.step) have 311 inspection members from the fitted controller and first station. Use the deployed coordinates below.
 
 ![Guide positions, independent first-slot witness, separate consent keys and local reservoirs](Interfaces.svg)
 
