@@ -1,0 +1,40 @@
+feature,gap_mm,approach_mm,remaining_mm,screen,status
+CR_Band1 to MP_J589_Jacket,1.1,0.2,0.9,positive,HOLD
+CR_Band1 to MP_J589_Jacket,1.1,0.45,0.65,positive,HOLD
+CR_Wrap to MP_J589_Lower,0.75,0.2,0.55,positive,HOLD
+CR_Wrap to MP_J589_Lower,0.75,0.45,0.3,positive,HOLD
+CR_Wrap to MP_M04,1.35,0.2,1.15,positive,HOLD
+CR_Wrap to MP_M04,1.35,0.45,0.9,positive,HOLD
+CR_Insulator to DP2_L501,2.665,0.2,2.465,positive,HOLD
+CR_Insulator to DP2_L501,2.665,0.45,2.215,positive,HOLD
+CR_Insulator to DP2_L502,21.665,0.2,21.465,positive,HOLD
+CR_Insulator to DP2_L502,21.665,0.45,21.215,positive,HOLD
+CR_Cowl to W01_W04,0.85,0.2,0.65,positive,HOLD
+CR_Cowl to W01_W04,0.85,0.45,0.4,positive,HOLD
+CR_Seal1 to MECH_Base,1.7,0.2,1.5,positive,HOLD
+CR_Seal1 to MECH_Base,1.7,0.45,1.25,positive,HOLD
+CR_Cowl to CR_Boss1,0.3,0.2,0.1,positive,HOLD
+CR_Cowl to CR_Boss1,0.3,0.45,-0.15,reject,HOLD
+CR_K90007 to CR_Wrap,0.45,0.2,0.25,positive,HOLD
+CR_K90007 to CR_Wrap,0.45,0.45,0.0,reject,HOLD
+CR_Shield to CR_Seal2,1.25,0.2,1.05,positive,HOLD
+CR_Shield to CR_Seal2,1.25,0.45,0.8,positive,HOLD
+CR_Shield to MP_M04,6.05,0.2,5.85,positive,HOLD
+CR_Shield to MP_M04,6.05,0.45,5.6,positive,HOLD
+CR_Band2 to MECH_Frame001,3.45,0.2,3.25,positive,HOLD
+CR_Band2 to MECH_Frame001,3.45,0.45,3.0,positive,HOLD
+CR_K90007 to CR_Can,0.7,0.2,0.5,positive,HOLD
+CR_K90007 to CR_Can,0.7,0.45,0.25,positive,HOLD
+CR_Foil1 to CR_Foil2,0.4,0.2,0.2,positive,HOLD
+CR_Foil1 to CR_Foil2,0.4,0.45,-0.05,reject,HOLD
+CR_LugNB to CR_LugPA,0.4,0.2,0.2,positive,HOLD
+CR_LugNB to CR_LugPA,0.4,0.45,-0.05,reject,HOLD
+CR_Stud1 to DP2_D504,3.459538,0.2,3.259538,positive,HOLD
+CR_Stud1 to DP2_D504,3.459538,0.45,3.009538,positive,HOLD
+Max overall vent to exit roof,6.45,0.35,6.1,positive,HOLD
+PTH radial low hole plus high pin,0.15,0.1,0.05,positive,HOLD
+PTH radial unconstrained drift,0.15,0.45,-0.3,reject,HOLD
+Slot radial free pitch 9 to 11,0.3,0.138924,0.161076,positive,HOLD
+Slot radial maximum pitch and loose fixture,0.3,0.460977,-0.160977,reject,HOLD
+Board clamp pitch screening 10 plus or minus .08,0.1,0.07,0.03,positive,HOLD
+Rigid tab pitch 9 to 11 without sorting,0.1,0.5,-0.4,reject,HOLD

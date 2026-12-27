@@ -1,0 +1,18 @@
+check,x0,y0,z0,x1,y1,z1,nearest,gap_mm,allowance_mm,remaining_mm,seat,status
+Axial vent corridor,55.4,141.8,75.9,64.6,153.8,81.9,CR_Shield,0.45,0.3,0.15,CR_Vent,HOLD
+Rearward discharge corridor,55.4,141.8,76.95,64.6,211.8,81.9,CR_Shield,0.45,0.3,0.15,,HOLD
+Isolated pin PB,59.65,162.45,15.6,60.35,242.45,16.3,CR_Cowl,0.27,0.15,0.12,CR_ProbePB,HOLD
+Isolated pin NB,62.65,162.45,15.6,63.35,242.45,16.3,CR_Cowl,0.27,0.15,0.12,CR_ProbeNB,HOLD
+Isolated pin PA,65.65,162.45,15.0,66.35,242.45,15.7,CR_Cowl,0.27,0.15,0.12,CR_ProbePA,HOLD
+Isolated pin NA,68.95,162.45,15.0,69.65,242.45,15.7,CR_Cowl,0.27,0.15,0.12,CR_ProbeNA,HOLD
+Side entry before potting,54.75,134.55,15.1,114.75,167.0,79.9,CR_Insulator,1.65,0.35,1.3,,HOLD
+Can descent full-height sweep,54.75,134.55,19.0,65.25,161.05,79.9,CR_Insulator,3.9,0.35,3.55,,HOLD
+Witness descent including cowl,58.4,141.0,14.9,70.65,160.5,32.75,CR_Foil2,1.7,0.35,1.35,,HOLD
+CAP_P lower shank descent,59.475,152.275,11.1,60.525,153.325,23.1,CR_Foil1,0.325,0.15,0.175,,HOLD
+CAP_P underside solder tip,58.05,150.85,-28.0,61.95,154.75,12.0,CR_Cowl,2.9,0.35,2.55,CR_Foil1,HOLD
+CAP_P topside tool at PTH,58.75,151.25,90.49,61.25,153.75,130.49,DP2_D504,0.35,0.2,0.15,,HOLD
+CAP_P pin through board from below,59.475,151.975,76.4,60.525,153.025,91.4,DP2_C502_1_Wall,0.175,0.125,0.05,,HOLD
+PGND lower shank descent,59.475,142.275,11.1,60.525,143.325,23.1,CR_Foil2,0.325,0.15,0.175,,HOLD
+PGND underside solder tip,58.05,140.85,-27.2,61.95,144.75,12.8,CR_Cowl,2.1,0.35,1.75,CR_Foil2,HOLD
+PGND topside tool at PTH,58.75,141.25,90.49,61.25,143.75,130.49,DP2_D504,0.35,0.2,0.15,,HOLD
+PGND pin through board from below,59.475,141.975,76.4,60.525,143.025,91.4,DP2_C502_2_Wall,0.175,0.125,0.05,,HOLD

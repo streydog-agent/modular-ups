@@ -109,6 +109,8 @@ The fixtures represent locating and clearance geometry. Threads, compliant fitti
 
 ### C502 orientation and restraint
 
+**Compact redesign.** [Upright C502](Reservoir.md) replaces the inverted geometry below in the compact study. The [native detail](Reservoir.FCStd) includes both direct-mounted inductors, folded pair, can-side discharge, rear witnesses and exhaust deflector. The base Power files, nest and Source remain review inputs. Requalification is required.
+
 **Operating hold.** [KEMET A4121_APL90, page 5](https://content.kemet.com/datasheets/KEM_A4121_APL90.pdf#page=5) describes upright through horizontal mounting, requires body clamping for the vibration rating, calls for case insulation and requires an open vent. In the current board orientation the two leads exit upward and the vent faces the floor. This inverted pose needs explicit manufacturer acceptance or redesign for a documented orientation before any powered use.
 
 The [in-bay comparison](reports/ReservoirFit.csv) removes C502 and its local restraints, then checks only the case and vent against the rest of the station. Even this smaller prerequisite collides in **all 62 samples**.

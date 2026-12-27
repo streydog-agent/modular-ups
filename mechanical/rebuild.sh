@@ -26,7 +26,7 @@ if [ "$mode" = geometry ] || [ "$mode" = all ]; then
     cad auxview.py build "$tmp"
     cad nest.py build "$tmp"
     cad evidence.py
-    cad reservoir.py
+    cad reservoir.py record
     cad inventory.py
 fi
 if [ "$mode" = verify ] || [ "$mode" = geometry ] || [ "$mode" = all ]; then
@@ -38,6 +38,7 @@ if [ "$mode" = verify ] || [ "$mode" = geometry ] || [ "$mode" = all ]; then
     cad auxview.py "$readback" "$tmp"
     cad auxcheck.py "$readback"
     cad startup.py "$readback" "$tmp"
+    if [ "$mode" = verify ]; then cad reservoir.py verify; fi
 fi
 if [ "$mode" = views ] || [ "$mode" = all ]; then
     if [ "$mode" = views ]; then
