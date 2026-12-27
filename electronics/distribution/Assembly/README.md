@@ -13,6 +13,8 @@
 
 ## Changed copper and omissions
 
+[IO1](../../head/README.md) replaces R2150–52, C2150 and U2121 in the effective population. Keep C2121 beside its replacement amplifier. The legacy overlay marks the old components absent. The meter and panel ECO changes are captured on the separate HeadIO schematic only. In generated Supervisor copies U2103.13 still connects to BUS_3V3 and the MCU still reaches the three LED resistors. These traces must be replaced in the next layout. Inspect Host.csv and the HeadIO pins alongside the overlay. The six X986 aliases carry no additional hardware.
+
 Control J7451 and J7453 formerly shared RET10. The variant deletes the common B.Cu track and both input stubs. PARK_5 and PARK_3 each connect only pins 2 and 3 of the respective absent AP63200. The revised V5 and V3V3 paths go from separate lands through their former input vias to existing output vias. C740 and C750 become local decouplers. Keep the output capacitors, U704/U714 and their sense dividers. Both inductors, bootstrap capacitors and feedback networks are absent. No pad on an old switch node becomes a supply terminal.
 
 X9606 supplies one paired splice at J670/J671 with the existing B0001/B0002 link to J570/J571. Gate current bypasses the Control sense trace. D8200, L8200, U8103 and their control network remain absent. Keep C8201 and U8200. R8203–05 become 16.2 kΩ, 33.2 Ω and 619 Ω. Their total error limits are 0.05%, 0.40% and 0.05%. Require actual power-end sensing in addition to this local check. Verify the remote leads and gate pulses independently.

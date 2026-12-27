@@ -37,7 +37,7 @@ U92008 CUT12_B CUT5_B HEAD_RET_SHARED ARM_B EDM_B
 U92009 SYS3V3 HEAD_RET_SHARED METER_3V3 METER_OK
 U92010 METER_3V3 HEAD_RET_SHARED DC_VALID
 U93001 SYS3V3 HEAD_RET_SHARED CTRL_3V3 CTRL_OK
-U93002 CTRL_3V3 HEAD_RET_SHARED START_EDGE RESET_EDGE CTRL_PROOF XFER_REQ M1_CLEAR CAN_RX H_POST_RX H_CLEAR_RX N_PROOF COLD_OPEN LOCK_COLD RUN_VALID CLK_PROOF DC_VALID H_HEAD_TRAIN CUT_A_OK CUT_B_OK ARM_A ARM_B EDM_A EDM_B COLD_READY
+U93002 CTRL_3V3 HEAD_RET_SHARED START_EDGE RESET_EDGE CTRL_PROOF XFER_REQ M1_CLEAR CAN_RX H_POST_RX H_CLEAR_RX N_PROOF COLD_OPEN LOCK_COLD RUN_VALID CLK_PROOF DC_VALID H_HEAD_TRAIN CUT_A_OK CUT_B_OK ARM_A ARM_B EDM_A EDM_B COLD_READY CAN_TX
 U93003 SYS5 SYS3V3 HEAD_RET_SHARED CLOCK_5V CLOCK_3V3 CLK_OK
 U93004 CLOCK_5V CLOCK_3V3 HEAD_RET_SHARED CLK_PROOF
 U93005 SYS5 HEAD_RET_SHARED RUN5_A RUN_A_OK
@@ -45,7 +45,7 @@ U93006 RUN5_A HEAD_RET_SHARED ARM_A RUN_A_P RUN_A_N
 U93007 SYS5 HEAD_RET_SHARED RUN5_B RUN_B_OK
 U93008 RUN5_B HEAD_RET_SHARED ARM_B RUN_B_P RUN_B_N
 U93009 SYS5 HEAD_RET_SHARED CAN_HEAD CAN_OK
-U93010 CAN_HEAD HEAD_RET_SHARED CANH CANL CAN_RX
+U93010 CAN_HEAD HEAD_RET_SHARED CANH CANL CAN_RX CAN_TX CTRL_3V3
 U94001 SYS12 SYS5 HEAD_RET_SHARED DOCK12 DOCK5 DOCK_OK
 U94002 DOCK12 DOCK5 HEAD_RET_SHARED DOCK_F DOCK_R DOCK_VALID
 U94003 SYS12 SYS5 HEAD_RET_SHARED HEALTH12 HEALTH5 HEALTH_OK
@@ -216,6 +216,17 @@ def check_sources(pins, nets):
                   'U91003': 'TPSM843A26RDGR', 'U91004': 'TPS552892RYQR'}
     allowed = set(converters) | TRANSFER_IC | {'U91590', 'U91690', 'U91790'}
     children = {k: p for k, p in pins.items() if p.project == 'SharedHead' and p.sheet != 'SharedHead.kicad_sch'}
+    # Independent of the functional U93002 block, pin-authoritative adapter view.
+    expected_io = {}
+    with (Path(__file__).parent / 'SharedHead/HeadPins.csv').open(encoding='utf8') as stream:
+        for row in csv.DictReader(stream):
+            for assignment in row['Pin_order'].split():
+                pad, target = assignment.split('=')
+                expected_io[row['Ref'] + '.' + pad] = target
+    actual_io = {k: ('NC' if v.kind.endswith('+no_connect') else v.net)
+                 for k, v in children.items() if v.sheet == 'HeadIO.kicad_sch'}
+    assert actual_io == expected_io, sorted(actual_io.items() ^ expected_io.items())[:6]
+    allowed.update({'U98600','U98601','U98604','U98611','U98612','U98613'})
     allowed.update({'U97300', 'U97310', 'U97311', 'U97312', 'U97322', 'U97323', 'U97324', 'U97325'})
     assert {p.ref for p in children.values() if p.ref.startswith('U')} == allowed
     actual = {k for k, p in children.items() if p.sheet in ('ColdSwitch.kicad_sch', 'CarrierFeed.kicad_sch')}
@@ -328,6 +339,8 @@ def challenge(pins):
         ('J9671.2', S), ('J9671.1', 'PORT_P'), ('X9630.1', 'PORT_P'),
         ('U9670.7', S), ('U9671.6', 'SYS12'), ('J9671.2', 'PORT_N'), ('J97350.3', 'START_N'),
         ('J9672.1', 'PORT_N'), ('U97322.10', 'SYS5'), ('U97322.5', 'SYS5'),
+        ('U93002.25', 'CAN_RX'), ('U93010.6', H), ('U93010.7','CAN_HEAD'),
+        ('X98602.44', 'H_POST_RX'), ('U98600.16', H), ('U98611.7','METER_3V3'),
         ('U93002.9', 'HEAD_RET_SHARED'), ('U93002.10', 'CTRL_3V3'),
         ('U97202.7', 'BREF'), ('U97204.2', 'BREF'), ('U97203.6', 'BREF'),
         ('R9672.1', 'PORT_N'), ('U97300.2', S), ('U97320.8', S), ('U97211.1', 'BREF'),

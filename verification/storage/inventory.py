@@ -37,7 +37,7 @@ KEYS = {
     'Power': r'(?:R58[01]|[RCU]78\d+|J782[235678]|D50[34]|Q7801)',
     'Tee': r'(?:K90007|R90169|RD780[12])',
     'Disconnect': r'(?:K90012|R90203|F(?:H)?(?:501|1101)|K501|Q900(?:0[789]|10))',
-    'SharedHead': r'(?:[RKQDUXT]91[01234]\d+|[RU]920\d+|J91005|K2501|F2501|R250[14]|R2101|F2101|R9682|R9730[0-3]|U97300|J97350)',
+    'SharedHead': r'(?:[RKQDUXT]91[01234]\d+|[RU]920\d+|J91005|K2501|F2501|R250[14]|R2101|F2101|R9682|R9730[0-3]|U97300|J97350|[RUSX]986\d+)',
     'SharedStation': r'(?:[RKUQJF]967\d|[RD]968\d|R969[01]|U9720[1-5]|U97320|R9770[01])',
 }
 
@@ -106,13 +106,15 @@ def decode(part):
     if p in ('SharedHead','SharedStation') and ref in ('C9690','C9691','C97302'):
         assert 'C0G' in value
         return 'C0G_trial',1,v,v*.94,v*1.06
-    if p=='SharedHead' and ref.startswith('C91') and 'C0G' in value:
+    if p=='SharedHead' and ref.startswith(('C91','C986')) and 'C0G' in value:
         return 'C0G_trial',1,v,v*.90,v*1.10
     return 'ceramic_trial',1,v,0.,v*1.20*1.15
 
 
 def stress(pair):
     p,a,b = pair
+    if p=='SharedHead' and (a.startswith('HeadIO/') or a in ('METER_3V3','MON_5V')):
+        return 6.  # one failed-low reference, monitor or op amp. No overvoltage rating implied
     if p=='SharedHead' and a=='CarrierFeed/R_BYPASS':
         assert b=='VIN_PRI'
         return 18.

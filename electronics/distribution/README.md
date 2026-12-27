@@ -4,7 +4,7 @@
 
 ## Follow the four converters
 
-Open [SharedHead in KiCad 9](SharedHead/SharedHead.kicad_pro) or the [seven-page plot](../drawings/SharedHead-Schematic.pdf). One set supplies all three [SharedStation](SharedStation/SharedStation.kicad_pro) taps. The stages are inhibited in the proposed population. The [new six-way power interface](Assembly/Trunk.csv) runs from J9106 through J9105A/B at each station. J9601 is the tap. The coded tail leaves all power ways individually insulated. P4 is positive 5 V where the old cable had AUX_R. Require mechanical exclusion of old plugs at every joint including the tail. No adapter.
+Open [SharedHead in KiCad 9](SharedHead/SharedHead.kicad_pro) or the [eight-page plot](../drawings/SharedHead-Schematic.pdf). One set supplies all three [SharedStation](SharedStation/SharedStation.kicad_pro) taps. The stages are inhibited in the proposed population. The [new six-way power interface](Assembly/Trunk.csv) runs from J9106 through J9105A/B at each station. J9601 is the tap. The coded tail leaves all power ways individually insulated. P4 is positive 5 V where the old cable had AUX_R. Require mechanical exclusion of old plugs at every joint including the tail. No adapter.
 
 | Way | Through net | Source and proposed setpoint | Station use |
 | --- | --- | --- | --- |

@@ -68,6 +68,8 @@ At 31.5 V and 45 mA the U9672 upper power trial ignoring beneficial diode and se
 
 ## Diagnostic controller and head handoff
 
+[IO1](../../electronics/head/README.md) adds U93002 readback, the first-seat challenge and a separate USART timing check. The target now rejects any OSC20M selection other than 20 MHz before requesting divide by two. An 11-clock ADC TIMEBASE covers a full microsecond even at the +3.5% clock corner. Verify actual calibration, asynchronous sampling, worst-case execution time, frame age from byte zero and every P2-loss path. The ±5% polling sensitivity gives no UART acceptance credit.
+
 [controller.c](controller.c) targets the separate 16 KiB ATtiny1627 diagnostic device. [sequence.c](sequence.c) runs unchanged in the host tests. The hard comparator, charge-pump switches, physical stroke and timeout do not wait for a software decision. Missing flash or a held reset leaves no pilot and no permission. Require a reviewed immutable image identity and readback, lock configuration, inaccessible UPDI, reset-state checks, continuous level-7 BOD, a fuse-locked watchdog trial of 16 ms and an independently verified oscillator configuration. No fuse settings or programming procedure are authorized. A non-power-on reset is terminal in the candidate. Measure brownout, stacked flags, oscillator tolerance, ADC loading, sample freshness, execution time, stack, saturation recovery and boot delay.
 
 | I/O | ATtiny1627 assignment |

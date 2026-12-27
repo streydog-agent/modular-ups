@@ -73,3 +73,20 @@ H,X9672,PX_POST,J97350.1,S01.J9672.1,Station to head POST_OK. Buffered P2 refere
 H,X9672,PX_DATA,J97350.2,S01.J9672.2,Station to head framed COLD_CLEAR. Verify age and identity
 H,X9672,PX_LIVE,J97350.3,S01.J9672.3,Head to station live challenge. No tail route
 H,X9672,PX_ZERO,J97350.4,S01.J9672.4,Head to station lock train while live then active quiet
+H,new,MON_5V,U94005.5,U98613.2,Guarded monitor branch with METER_OK gating. Verify both power sequences.
+H,new,STATE,X98602.4,Supervisor.U2202.4,HeadIO replaces pad function. Refer to Host.csv before rerouting.
+H,new,SNAP_N,X98602.6,Supervisor.U2202.6,HeadIO replaces pad function. Refer to Host.csv before rerouting.
+H,new,XFER_REQ,X98602.42,Supervisor.U2202.42,HeadIO replaces pad function. Refer to Host.csv before rerouting.
+H,new,M1_CLEAR,X98602.43,Supervisor.U2202.43,HeadIO replaces pad function. Refer to Host.csv before rerouting.
+H,new,H_CLEAR_RX,X98602.44,Supervisor.U2202.44,HeadIO replaces pad function. Refer to Host.csv before rerouting.
+H,new,CAN_RX,X98602.45,Supervisor.U2202.45,HeadIO replaces pad function. Refer to Host.csv before rerouting.
+H,new,CAN_TX,X98602.46,Supervisor.U2202.46,HeadIO replaces pad function. Refer to Host.csv before rerouting.
+H,new,SHIFT,X98602.51,Supervisor.U2202.51,HeadIO replaces pad function. Refer to Host.csv before rerouting.
+H,new,UI_SCL,X98602.59,Supervisor.U2202.59,HeadIO replaces pad function. Refer to Host.csv before rerouting.
+H,new,UI_SDA,X98602.60,Supervisor.U2202.60,HeadIO replaces pad function. Refer to Host.csv before rerouting.
+H,new,FS0,X98614.1,Supervisor.U2103.1,Meter ECO replaces old trace. No route on the existing PCB.
+H,new,FS2,X98614.3,Supervisor.U2103.3,Meter ECO replaces old trace. No route on the existing PCB.
+H,new,REF3,X98614.13,Supervisor.U2103.13,Meter ECO replaces old trace. No route on the existing PCB.
+H,new,L_A,X98606.1,Supervisor.R2222.1,Panel only. Isolate previous direct PA wiring.
+H,new,L_B,X98606.2,Supervisor.R2223.1,Panel only. Isolate previous direct PA wiring.
+H,new,L_C,X98606.3,Supervisor.R2224.1,Panel only. Isolate previous direct PA wiring.

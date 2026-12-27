@@ -522,3 +522,76 @@ TapWitness,R97352,1k,CRCW06031K00FKEA,1%,HOLD,Series protection for the pressure
 TapWitness,R97353,1k,CRCW06031K00FKEA,1%,HOLD,Series protection for the pressure contact,1
 TapWitness,U97325,SN74LVC2G08DCTR,SN74LVC2G08DCTR,SSOP-8,HOLD,"5 V tolerant, power-off tolerant receiver for the 3.3 V host",1
 TapWitness,C97325,100n,C0603C104K5RACTU,0603,HOLD,Local bypass,1
+HeadIO,U98600,SN74LV165APWR,SN74LV165APWR,TSSOP-16,HOLD,Input-only witness register,1
+HeadIO,C98600,100n,C0603C104K5RACTU,0603,HOLD,Local bypass,1
+HeadIO,U98601,SN74LV165APWR,SN74LV165APWR,TSSOP-16,HOLD,Input-only witness register,1
+HeadIO,C98601,100n,C0603C104K5RACTU,0603,HOLD,Local bypass,1
+HeadIO,X98602,U2202  /  STM32G474RE,EXISTING,Pin view,HOLD,Reassigned pins. PA8 / PA9 default low via T4.,1
+HeadIO,X98605,U2201  /  ISO1042,EXISTING,Pin view,HOLD,"Logic-side view, pin 8 also at P2",1
+HeadIO,U98604,PCA9536DGKR,PCA9536DGKR,VSSOP-8,HOLD,Relocate only panel LED outputs. No safety state,1
+HeadIO,X98606,R2222 … R2224,EXISTING,Pin view,HOLD,"Keep panel series resistors, reconnect their inputs",1
+HeadIO,C98604,100n,C0603C104K5RACTU,0603,HOLD,Local bypass,1
+HeadIO,S98603,S01    /    NO,RFQ-S01,Head insert,HOLD,"Dry independent first-seat challenge, cam RFQ",1
+HeadIO,R98635,1k,RC0603FR-071KL,0603,HOLD,Branch protection at PA15,1
+HeadIO,R98632,10k,CRCW060310K0FKEA,0603,HOLD,Reset default,1
+HeadIO,R98633,10k,CRCW060310K0FKEA,0603,HOLD,Reset default,1
+HeadIO,R98634,47k,CRCW060347K0FKEA,0603,HOLD,Broken data reads low,1
+HeadIO,R98600,1k,RC0402FR-071KL,0402,HOLD,Probe series isolation only,1
+HeadIO,R98616,22k,RC0402FR-0722KL,0402,HOLD,Default low at input,1
+HeadIO,R98601,1k,RC0402FR-071KL,0402,HOLD,Probe series isolation only,1
+HeadIO,R98617,22k,RC0402FR-0722KL,0402,HOLD,Default low at input,1
+HeadIO,R98602,1k,RC0402FR-071KL,0402,HOLD,Probe series isolation only,1
+HeadIO,R98618,22k,RC0402FR-0722KL,0402,HOLD,Default low at input,1
+HeadIO,R98603,1k,RC0402FR-071KL,0402,HOLD,Probe series isolation only,1
+HeadIO,R98619,22k,RC0402FR-0722KL,0402,HOLD,Default low at input,1
+HeadIO,R98604,1k,RC0402FR-071KL,0402,HOLD,Probe series isolation only,1
+HeadIO,R98620,22k,RC0402FR-0722KL,0402,HOLD,Default low at input,1
+HeadIO,R98605,1k,RC0402FR-071KL,0402,HOLD,Probe series isolation only,1
+HeadIO,R98621,22k,RC0402FR-0722KL,0402,HOLD,Default low at input,1
+HeadIO,R98606,1k,RC0402FR-071KL,0402,HOLD,Probe series isolation only,1
+HeadIO,R98622,22k,RC0402FR-0722KL,0402,HOLD,Default low at input,1
+HeadIO,R98607,1k,RC0402FR-071KL,0402,HOLD,Probe series isolation only,1
+HeadIO,R98623,22k,RC0402FR-0722KL,0402,HOLD,Default low at input,1
+HeadIO,R98608,1k,RC0402FR-071KL,0402,HOLD,Probe series isolation only,1
+HeadIO,R98624,22k,RC0402FR-0722KL,0402,HOLD,Default low at input,1
+HeadIO,R98609,1k,RC0402FR-071KL,0402,HOLD,Probe series isolation only,1
+HeadIO,R98625,22k,RC0402FR-0722KL,0402,HOLD,Default low at input,1
+HeadIO,R98610,1k,RC0402FR-071KL,0402,HOLD,Probe series isolation only,1
+HeadIO,R98626,22k,RC0402FR-0722KL,0402,HOLD,Default low at input,1
+HeadIO,R98611,1k,RC0402FR-071KL,0402,HOLD,Probe series isolation only,1
+HeadIO,R98627,22k,RC0402FR-0722KL,0402,HOLD,Default low at input,1
+HeadIO,R98612,1k,RC0402FR-071KL,0402,HOLD,Probe series isolation only,1
+HeadIO,R98628,22k,RC0402FR-0722KL,0402,HOLD,Default low at input,1
+HeadIO,R98613,1k,RC0402FR-071KL,0402,HOLD,Probe series isolation only,1
+HeadIO,R98629,22k,RC0402FR-0722KL,0402,HOLD,Default low at input,1
+HeadIO,R98614,1k,RC0402FR-071KL,0402,HOLD,Probe series isolation only,1
+HeadIO,R98630,22k,RC0402FR-0722KL,0402,HOLD,Default low at input,1
+HeadIO,R98615,1k,RC0402FR-071KL,0402,HOLD,Probe series isolation only,1
+HeadIO,R98631,22k,RC0402FR-0722KL,0402,HOLD,Default low at input,1
+HeadIO,X98610,Fused input taps,EXISTING,Pin view,HOLD,J2104 and J2121 existing four-wire path,1
+HeadIO,R98640,95k3,PLT0805Z9532LST1,0805,HOLD,"Replace R2150, 0.01%",1
+HeadIO,R98641,95k3,PLT0805Z9532LST1,0805,HOLD,"Replace R2151, 0.01%",1
+HeadIO,R98642,10k,PLT0805Z1002LST1,0805,HOLD,"Replace R2152, 0.01%",1
+HeadIO,R98643,9k53,TNPW06039531BEEA,0603,HOLD,Sallen-Key second arm,1
+HeadIO,U98611,INA241A5IDGKR,INA241A5IDGKR,VSSOP-8,HOLD,Replace U2121. 200 V/V at 0.2 mΩ,1
+HeadIO,R98644,9k53,TNPW06039531BEEA,0603,HOLD,"Current arm, 9501.35 ohms nominal pair",1
+HeadIO,R98645,3M16,CRCW06033M16FKEA,0603,HOLD,Parallel trim,1
+HeadIO,R98646,9k53,TNPW06039531BEEA,0603,HOLD,Sallen-Key second arm,1
+HeadIO,U98612,OPA2388IDGKR,OPA2388IDGKR,VSSOP-8,HOLD,Unity gain CH0 and CH2,1
+HeadIO,C98612,100n,C0603C104K5RACTU,0603,HOLD,Local bypass,1
+HeadIO,C98613,12n C0G,C1206C123J5GACTU,1206,HOLD,Filter or reference stability,1
+HeadIO,C98614,5n6 C0G,C1206C562J5GACTU,1206,HOLD,Filter or reference stability,1
+HeadIO,C98615,12n C0G,C1206C123J5GACTU,1206,HOLD,Filter or reference stability,1
+HeadIO,C98616,5n6 C0G,C1206C562J5GACTU,1206,HOLD,Filter or reference stability,1
+HeadIO,R98650,47R,RC0603FR-0747RL,0603,HOLD,ADC charge reservoir,1
+HeadIO,C98619,1n C0G,C0603C102J5GACTU,0603,HOLD,Filter or reference stability,1
+HeadIO,R98651,47R,RC0603FR-0747RL,0603,HOLD,ADC charge reservoir,1
+HeadIO,C98620,1n C0G,C0603C102J5GACTU,0603,HOLD,Filter or reference stability,1
+HeadIO,X98614,U2103  /  MCP3204,EXISTING,Pin view,HOLD,Pin view. C2103 remains local. CH1 and 3 stay direct,1
+HeadIO,X98615,Existing paths,EXISTING,Pin view,HOLD,"U2101 SPI isolator, U2120 and U2122",1
+HeadIO,U98613,REF5030EIDR,REF5030EIDR,SOIC-8,HOLD,Three-volt load reference. Require sequenced good,1
+HeadIO,R98647,1k,RC0603FR-071KL,0603,HOLD,Isolate enable,1
+HeadIO,R98648,10k,CRCW060310K0FKEA,0603,HOLD,Fail low. Prove low despite EN source current,1
+HeadIO,R98649,3k3,CRCW06033K30FKEA,0603,HOLD,Reference discharge,1
+HeadIO,C98617,2u2,GRM21BR71C225KA12L,0805,HOLD,Local bypass,1
+HeadIO,C98618,4u7,GRM21BR71A475KA73L,0805,HOLD,Filter or reference stability,1

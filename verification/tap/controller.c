@@ -98,13 +98,15 @@ int main(void)
     PORTB.DIRSET = PIN2_bm;
     uint8_t reset = RSTCTRL.RSTFR;
     RSTCTRL.RSTFR = reset;
-    if (reset != RSTCTRL_PORF_bm) stop();
+    if (reset != RSTCTRL_PORF_bm || (FUSE.OSCCFG & FUSE_FREQSEL_gm) != FREQSEL_20MHZ_gc)
+        stop();
 
-    /* Review assumption OSC20M / 2 = 10 MHz. No role in bridge timekeeping. */
+    /* Table 33-12 allows ±3.5% at 5 V. Eleven clocks cover the ADC's
+     * minimum 1 us through 10.35 MHz. No role in bridge timekeeping. */
     _PROTECTED_WRITE(CLKCTRL.MCLKCTRLB, CLKCTRL_PEN_bm | CLKCTRL_PDIV_2X_gc);
     ADC0.CTRLA = ADC_ENABLE_bm | ADC_LOWLAT_bm;
     ADC0.CTRLB = ADC_PRESC_DIV4_gc;
-    ADC0.CTRLC = (10 << ADC_TIMEBASE_gp) | ADC_REFSEL_VDD_gc;
+    ADC0.CTRLC = (11 << ADC_TIMEBASE_gp) | ADC_REFSEL_VDD_gc;
     ADC0.PGACTRL = ADC_PGAEN_bm | ADC_GAIN_16X_gc | ADC_ADCPGASAMPDUR_20CLK_gc;
     /* Analog pads with digital receivers disabled, PA0 remains UPDI. */
     PORTA.PIN1CTRL = PORTA.PIN2CTRL = PORTA.PIN3CTRL = PORTA.PIN4CTRL =

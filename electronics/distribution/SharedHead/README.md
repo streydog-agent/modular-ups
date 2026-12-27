@@ -1,6 +1,10 @@
 # Shared head converter selection
 
-**Engineering HOLD · 0 units, 0 J.** Keep R91199, R91299, R2504, R91501, R91601 and R91701 absent along with all earlier inhibits. No purchase, fabrication, programming, connection or powered work. Open [SharedHead](SharedHead.kicad_pro) in KiCad 9 or inspect the [seven-page schematic](../../drawings/SharedHead-Schematic.pdf). The [parts register](Parts.csv) covers all six child sheets. Each row is one design position except the two grouped capacitor banks. The Units_per_head column counts four individual cans at C91001 and two at C91003. OPEN entries count a required function, which could take multiple components. DNP positions have zero installed quantity. OPEN denotes a specification or unresolved function. Part numbers are catalog candidates or manufacturer ordering codes. Stock, pricing and suitability remain unverified.
+**Engineering HOLD · 0 units, 0 J.** Keep R91199, R91299, R2504, R91501, R91601 and R91701 absent along with all earlier inhibits. No purchase, fabrication, programming, connection or powered work. Open [SharedHead](SharedHead.kicad_pro) in KiCad 9 or inspect the [eight-page schematic](../../drawings/SharedHead-Schematic.pdf). The [parts register](Parts.csv) covers all seven child sheets. Each row is one design position except the two grouped capacitor banks. The Units_per_head column counts four individual cans at C91001 and two at C91003. OPEN entries count a required function, which could take multiple components. DNP positions have zero installed quantity. OPEN denotes a specification or unresolved function. Part numbers are catalog candidates or manufacturer ordering codes. Stock, pricing and suitability remain unverified.
+
+## Controller inputs and meter
+
+[HeadIO](HeadIO.kicad_sch) expands U93002 and the load meter. The six X symbols in [HeadPins](HeadPins.csv) represent existing pads, with one occurrence per head and no extra installed device. [Wiring and validation](../../head/README.md) specify the next Supervisor revision, retained independent comparator and host challenge. The existing routed board lacks these connections.
 
 ## Four power stages
 

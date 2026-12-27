@@ -114,6 +114,12 @@ def review(tab):
                 'U91370','U91480','R91206','R91106','R91121','R91254'):
         assert links['SharedHead',ref]['copies']=='1'
     assert links['SharedHead','R91002']['value']=='7k5'
+    assert links['SharedHead','U98613']['pins'].startswith('1=HeadIO/REF_EN 2=MON_5V ')
+    assert links['SharedHead','R98649']['pins']=='1=HeadIO/REF3 2=HEAD_RET_SHARED'
+    assert links['SharedHead','U98611']['pins'].endswith('7=HeadIO/REF3 8=HeadIO/LOAD_KP')
+    for ref, count in [('C2150','0'),('C2121','1')]:
+        row, = [r for r in tab['Pins'] if r['project']=='Supervisor' and r['ref']==ref]
+        assert row['copies']==count
     hand = {r['case']:r['result'] for r in tab['T4']}
     assert hand['slow_H']==hand['nominal']==hand['low_C']=='inside_trial'
     assert hand['legacy_L']=='input window' and hand['cold_support']=='recovery reserve'
