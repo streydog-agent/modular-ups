@@ -1,6 +1,6 @@
 # DP2 · Power distribution and station design
 
-[Hardware](../README.md) · [Release status](requirements.md) · [Offline checks](workflow.md#offline-checks) · [Power diagram](PowerDomains.svg) · [Fuse schematic](../electronics/drawings/Fuse-Schematic.pdf)
+[Hardware](../README.md) · [Release status](requirements.md) · [Offline checks](workflow.md#offline-checks) · [Power diagram](PowerDomains.svg) · [Fuse schematic, p. 6](../electronics/drawings/StationInterfaces-Schematic.pdf#page=6)
 
 **Engineering HOLD · 0 units, 0 J.** No signed release applies to this branch. The [safety requirements](requirements.md#auxiliary-power) and hardware lockouts still apply.
 

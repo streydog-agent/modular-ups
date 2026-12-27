@@ -1,5 +1,9 @@
 # Electronics · DP2
 
+**Merged baseline** · [Schematic index and board map](drawings/README.md) · [Battery station](drawings/SharedStation-Schematic.pdf) · [Controller](drawings/SharedHead-Schematic.pdf) · [Six PCB designs](drawings/Boards-Schematic.pdf)
+
+[Latest compact design drawings](https://github.com/streydog-agent/modular-ups/tree/design/compact-450/electronics/drawings) are on the development branch. The PDFs here match the merged KiCad sources.
+
 **Engineering HOLD.** No procurement, fabrication, assembly, battery connection, clock admission or powered testing. Keep JP602, R535, R546, R8405 and R8408 open. KiCad DNP flags alone do not remove paste apertures.
 
 ## Shared auxiliary rails
@@ -29,13 +33,13 @@ The [prior interface study](interfaces/Auxiliary.md) documents the retired local
 
 ### Station fuses
 
-Open [Disconnect](interfaces/Disconnect/Disconnect.kicad_pro) and select **Fuses** in the hierarchy. The [A4 drawing](drawings/Fuse-Schematic.pdf) shows F501 at the source end and F1101 at the tee end of J104. Each panel holder takes a slotted cap and a 10 A ceramic link. All six items per station belong to the [interface BOM](interfaces/Parts.csv) and stay off the routed PCBs. See the [terminal map and service limits](interfaces/README.md#station-fuses) before reviewing the front panel. **Cold service only.** The cover has no interlock and the bus can backfeed a stopped station.
+Open [Disconnect](interfaces/Disconnect/Disconnect.kicad_pro) and select **Fuses** in the hierarchy. The [A4 drawing, p. 6](drawings/StationInterfaces-Schematic.pdf#page=6) shows F501 at the source end and F1101 at the tee end of J104. Each panel holder takes a slotted cap and a 10 A ceramic link. All six items per station belong to the [interface BOM](interfaces/Parts.csv) and stay off the routed PCBs. See the [terminal map and service limits](interfaces/README.md#station-fuses) before reviewing the front panel. **Cold service only.** The cover has no interlock and the bus can backfeed a stopped station.
 
 ### Controller and tail
 
 * Use the [Supervisor pins](Supervisor/Pins.csv), [parts](Supervisor/Parts.csv) and [faults](Supervisor/Faults.csv) to identify its 224 positions. Ten links must stay omitted. The project uses simplified package models.
 * The nine [front lands](ClockHead/FrontPads.csv) leave clearance for [ClockHead leads](ClockHead/Leads.csv). J3804 receives 3.3 V and reset. J3805 takes the separate floating 5 V feed. Keep their return domains isolated.
-* [Carrier pads](Carrier/Pads.csv) and [routes](Carrier/Routes.csv) locate five rear connections. The [updated carrier](drawings/Carrier-Schematic.pdf) uses the 9–75 V Cincon, with guarded negative enable and both force paths widened to 3 mm. Keep R2504 open. Refer to the [new FreeCAD study](../mechanical/Startup.md) for fit. The old Installed.step shows the earlier brick and bridge.
+* [Carrier pads](Carrier/Pads.csv) and [routes](Carrier/Routes.csv) locate five rear connections. The [updated carrier, p. 6](drawings/Boards-Schematic.pdf#page=6) uses the 9–75 V Cincon, with guarded negative enable and both force paths widened to 3 mm. Keep R2504 open. Refer to the [new FreeCAD study](../mechanical/Startup.md) for fit. The old Installed.step shows the earlier brick and bridge.
 * [Tail leads](Tail/Leads.csv) and [parts](Tail/parts.csv) cover the passive combined termination board. R1803 and R1301 each terminate one independent bus at 120 Ω. R1302 and R1303 code HEALTH and DOCK at 2.20 kΩ and 3.32 kΩ. Keep the returns separate.
 
 ### Offline checks
@@ -55,8 +59,8 @@ Keep the local libraries, STEP shapes and [symbol](Symbols-COPYRIGHT) and [footp
 
 | Project | Native schematic plot | All six copper layers | Footprints |
 |---|---|---|---:|
-| [Power DP2](Power/Power.kicad_pro) | [Power](drawings/Power-Schematic.pdf) | [Power](drawings/Power-Copper.pdf) | 166 |
-| [Control DP1](Control/Control.kicad_pro) | [Control](drawings/Control-Schematic.pdf) | [Control](drawings/Control-Copper.pdf) | 374 |
+| [Power DP2](Power/Power.kicad_pro) | [Power, p. 2](drawings/Boards-Schematic.pdf#page=2) | [Power](drawings/Power-Copper.pdf) | 166 |
+| [Control DP1](Control/Control.kicad_pro) | [Control, p. 3](drawings/Boards-Schematic.pdf#page=3) | [Control](drawings/Control-Copper.pdf) | 374 |
 
 ## What moved
 
@@ -98,4 +102,4 @@ Run from this directory on Linux with KiCad CLI and matching pcbnew 9.0.2, Pytho
 /usr/bin/python3 -B verify.py
 ```
 
-Use `--write` only to regenerate the tables. `python3 -B drawings.py` and `python3 -B mounting.py` replay the PDF plots using PyMuPDF. Power copper plotting translates a disposable copy so all negative-v geometry is printable. The native board retains the datum. [models.py](models.py) recreates the two new STEP envelopes with Debian FreeCAD 1.0. Regeneration changes STEP metadata and requires a fresh assembly extraction. Retain the original exports when replaying the supplied checks.
+Use `--write` only to regenerate the tables. `python3 -B drawings.py` and `python3 -B mounting.py` replay the copper and mounting plots using PyMuPDF. Use the [schematic exporter](drawings/README.md) for the full set. Power copper plotting translates a disposable copy so all negative-v geometry is printable. The native board retains the datum. [models.py](models.py) recreates the two new STEP envelopes with Debian FreeCAD 1.0. Regeneration changes STEP metadata and requires a fresh assembly extraction. Retain the original exports when replaying the supplied checks.
