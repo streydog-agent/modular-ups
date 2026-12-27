@@ -1,5 +1,7 @@
 # Modular UPS · Compact three-module system
 
+**Compact design review** · [Findings and recommendations](docs/architecture-review.md) · [Interface register](docs/interfaces.csv) · [Orchestration rules](AGENTS.md) · [Resume here](docs/handoff.md)
+
 [Roadmap to the prototype](docs/roadmap.md) · [Ready for offline work](https://github.com/streydog-agent/modular-ups/issues?q=is%3Aissue+is%3Aopen+label%3Aagent-ready) · [Current release decisions](docs/Signoff.csv)
 
 The head has **one converter each for 12 V, 5 V, 3.3 V and 10.5 V** for the entire three-station kit. All three stations keep their battery-specific 48 V boost stage and two boards. There are no separate safety supplies. The new P2 bus negative is permanent. **K90011 is removed.** Both battery contactors still switch both poles.

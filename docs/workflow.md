@@ -2,7 +2,9 @@
 
 [Hardware](../README.md) · [Roadmap](roadmap.md) · [Requirements](requirements.md) · [GitHub issues](https://github.com/streydog-agent/modular-ups/issues) · [Milestones](https://github.com/streydog-agent/modular-ups/milestones)
 
-The approved design branches through `design/module-one-start` are included in [the merge into main](https://github.com/streydog-agent/modular-ups/commit/e2383d4dfa187f7885ac43399f96b9e5738dad10). Start new work from `main`. The comparisons below use fixed Git revisions so they still work after a branch moves.
+Read [the orchestration rules](../AGENTS.md) and [current handoff](handoff.md) before assigning work. Use the specified base for this review. See the [architecture decisions](architecture-review.md) and [proposed boundaries](interfaces.csv).
+
+The approved design branches through `design/module-one-start` are included in [the merge into main](https://github.com/streydog-agent/modular-ups/commit/e2383d4dfa187f7885ac43399f96b9e5738dad10). The comparisons below use fixed Git revisions so they still work after a branch moves.
 
 ## Review the first-module start
 
