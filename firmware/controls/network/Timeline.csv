@@ -1,0 +1,14 @@
+where,allocation,start_us,end_us,slot_us,core_MHz,cycles,status
+head,"DMA, validity, snapshot, deglitch",0,10,10,120,1200,HOLD
+head,"estimator, constraints and prior reserves",10,48,38,120,4560,HOLD
+head,encode and CRC,48,68,20,120,2400,HOLD
+head,IRQ and clock gate,68,80,12,120,1440,HOLD
+wire,failed full command,80,219,139,,,HOLD
+wire,aggregate error and intermission,219,242,23,,,HOLD
+wire,command retry,242,381,139,,,HOLD
+wire,issue witness,381,447,66,,,HOLD
+station,IRQ and FIFO,447,453,6,160,960,HOLD
+station,"verify, cross-check limits and status",453,477,24,160,3840,HOLD
+station,"interlock, jitter, preload",477,491,14,160,2240,HOLD
+station,remaining before freeze,491,500,9,160,1440,HOLD
+station,guard and edge alignment,500,510,10,160,1600,HOLD

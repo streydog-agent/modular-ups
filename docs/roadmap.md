@@ -1,5 +1,7 @@
 # Roadmap to an orderable compact kit
 
+**For the compact development branch**, consult the [architecture review](architecture-review.md), [handoff](handoff.md) and [work rules](../AGENTS.md) first. The earlier work list below describes dependencies. It does not assign an active owner or resume paused work.
+
 [Ready for offline work](https://github.com/streydog-agent/modular-ups/issues?q=is%3Aissue+is%3Aopen+label%3Aagent-ready) · [Kit deliverables](https://github.com/streydog-agent/modular-ups/issues?q=is%3Aissue+is%3Aopen+label%3Akit-package) · [Review decisions](https://github.com/streydog-agent/modular-ups/issues?q=is%3Aissue+is%3Aopen+label%3Areview-gate) · [Milestones](https://github.com/streydog-agent/modular-ups/milestones)
 
 The deliverable is one revision that another builder can price, order, assemble and test. It covers three identical two-board stations, controller, tail, removable 450 W inverter, housing and case hardware, cables and clamps. Batteries are excluded. The targets are **under 20 L at tolerance** and **$1,500–$2,000 for the kit**. The 240 W per source and 450 W AC goals still need measured limits.

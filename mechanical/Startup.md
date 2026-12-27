@@ -6,6 +6,10 @@
 
 ![FreeCAD exploded inspection with the output and input capacitors and carrier at left, transfer insert above and keyed dock and START mechanism to the right](views/Startup.png)
 
+## Relationship to the fitted controller
+
+This is the early mechanical regression. Keep its ten opposed and bypass gauges and the single small Q91109 box for comparison. The [current selection](Selection.md) uses ten PG-TDSON-8 switch positions and two larger D2PAK-3 pass positions at Q91109 and Q91209. The latter had no early box. The check reads the [T4 pin register](../electronics/distribution/SharedHead/TransferPins.csv) for both switch banks. Use the [current dock](parts/dock/README.md) for the moving pair, independent home and seat proofs, and the six permanent ways.
+
 ## Inspection
 
 The two files show one occupied head-to-station interface with the button held. The [native and STEP readbacks](reports/StartupReopen.csv) match on 116 solids, volume and extents. In FreeCAD select a group and use Space. Turn on **Housing and context** under both assemblies to inspect the changed S01, S03 and H03 profiles, nearby pilot, clock pair housing and latch. Use Fit All after toggling. Set Review.B2 to 35 mm to separate the two faces or 0 mm to seat them. Separation is a diagram, with the held mechanism frozen. The rendering also turns over the transfer insert to expose its switches.

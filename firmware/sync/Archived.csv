@@ -1,0 +1,4 @@
+archive,shunt,pin1_to_2_mm,pin1_to_3_mm,physical_pair,boost_from,boost_to,positive_difference,witness,prior_receiver,reject,status
+Control,R501,4.05,9.01138,1+2 4+3,LV_FAST,L_IN,CSB1 - CSA1,V2 - V3,"force 1 - 4, Kelvin required",V3 - V2,HOLD
+Power,R591,4.05,9.01138,1+2 4+3,L_IN,L1_IN,B1_K - A1_K,V2 - V3,CSB - CSA,V3 - V2,HOLD
+Power,R592,4.05,9.01138,1+2 4+3,L_IN,L2_IN,B2_K - A2_K,V2 - V3,CSB - CSA,V3 - V2,HOLD

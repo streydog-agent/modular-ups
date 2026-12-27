@@ -1,0 +1,35 @@
+source,member,scope,handling,status
+C502.C110,CR_Foil1 CR_Foil2,Two formed C11000 100 x 16 x 0.40 mm straps per can,Direct clamped carrier. Both sense channels in Reservoir,HOLD
+C502.Guard,CR_Shield CR_Cowl,Lug cradle vent cowl shield ties and dry protected probe well,Direct clamped carrier. Both sense channels in Reservoir,HOLD
+C502.Leads,CR_ExitLED1 CR_ExitLED2 CR_ExitMID,LED control pair and independent midpoint witness,Direct clamped carrier. Both sense channels in Reservoir,HOLD
+C502.Lugs,CR_LugPA CR_LugNA CR_LugPB CR_LugNB,Individual protected sense stamping,Direct clamped carrier. Both sense channels in Reservoir,HOLD
+C502.Pins,CR_ProbePA CR_ProbeNA CR_ProbePB CR_ProbeNB,Upper braze and insulated support,Direct clamped carrier. Both sense channels in Reservoir,HOLD
+C502.R47K,CR_LimitPA CR_LimitNA CR_LimitPB CR_LimitNB,Four 47 kΩ 1206 test protection sites per station,Direct clamped carrier. Both sense channels in Reservoir,HOLD
+Clip.Black,Harness1/P and N,Black split jaws,Split jaw exterior only. Internal terminations unplaced,HOLD
+Clip.Bundle,Harness1/LeadP and LeadN,Hybrid jacket flex breakout splice and sealed ends. Ø6.5 trial,Composite OD only. Internal copper and signal stack RFQ,HOLD
+Clip.FSRC,Harness1/P and N,Positive post high breaking capacity DC cartridge and shielded holder,Split jaw exterior only. Internal terminations unplaced,HOLD
+Clip.Force,Harness1/LeadP and LeadN,One force per clip incl positive jumper. 650 mm unverified each,Composite OD only. Internal copper and signal stack RFQ,HOLD
+Clip.Guard,Harness1/P and N,Insulated pods hinge relief keeper brake and independent lock proof,Split jaw exterior only. Internal terminations unplaced,HOLD
+Clip.KJ,Harness1/P and N,4.99k 1% pulse and flame rated two per K and J pickup provisional rating,Split jaw exterior only. Internal terminations unplaced,HOLD
+Clip.NTC,Harness1/P and N,One on each independent sense jaw,Split jaw exterior only. Internal terminations unplaced,HOLD
+Clip.Posts,Outside kit,Guarded M8 x 1.25 post pair unless included in approved battery,Guarded M8 interface unplaced,HOLD
+Clip.Red,Harness1/P and N,Red split jaws,Split jaw exterior only. Internal terminations unplaced,HOLD
+Clip.Sense,Harness1/LeadP and LeadN,Five individual signal conductors per clip at trial 650 mm each,Composite OD only. Internal copper and signal stack RFQ,HOLD
+Clip.TH,Harness1/P and N,4.99k 0.1% pulse and flame rated one per TH and TL lead provisional rating,Split jaw exterior only. Internal terminations unplaced,HOLD
+Clip.V,Harness1/P and N,10k 1% same duty two per V pickup provisional rating,Split jaw exterior only. Internal terminations unplaced,HOLD
+HKey.Cold,Harness1/HCold,H key 1 to 10 link,"Encapsulated boot, pilot contact timing RFQ",HOLD
+HKey.I,Harness1/HI,H key 2 to 4 0,"Encapsulated boot, pilot contact timing RFQ",HOLD
+HKey.ID,Harness1/HID,H key 1 to 7 680,"Encapsulated boot, pilot contact timing RFQ",HOLD
+HKey.OV,Harness1/HOV,H key 2 to 6 1000,"Encapsulated boot, pilot contact timing RFQ",HOLD
+HKey.Pilot,Harness1/HPilot,H key 8 to 9 link,"Encapsulated boot, pilot contact timing RFQ",HOLD
+HKey.UV,Harness1/HUV,H key 5 to 3 22600,"Encapsulated boot, pilot contact timing RFQ",HOLD
+SharedStation.J9671.1327FP,JA_Start1,Fixed dock plus in bulk bag,S4 controls fitted assignment and quantity,HOLD
+SharedStation.J9671.1327G6FP,JA_Start2,Fixed dock minus in bulk bag,S4 controls fitted assignment and quantity,HOLD
+SharedStation.J9680.SXH-001T-P0.6,Harness1/Key,Ten terminals for H. Leave 10 empty for L. Include internal links and crimp verification.,S4 controls fitted assignment and quantity,HOLD
+SharedStation.J9680.XHP-10,Harness1/Key,Captive plug attached to the selected battery,S4 controls fitted assignment and quantity,HOLD
+SharedStation.J9680.tails,KeyBack,Offboard XH header to isolated key circuits,S4 controls fitted assignment and quantity,HOLD
+SharedStation.R97031,Removed,Post voltage proof,S4 controls fitted assignment and quantity,HOLD
+SharedStation.R97032,Removed,Post voltage proof,S4 controls fitted assignment and quantity,HOLD
+SharedStation.R97036,Removed,High impedance diagnostic sampler • one-way loading budget,S4 controls fitted assignment and quantity,HOLD
+SharedStation.S9674_5.cams,Head/JB_Home1 Head/JB_Home2,Insulated followers return from each moving pole,S4 controls fitted assignment and quantity,HOLD
+SharedStation.U97320.valid,Site_U97320,"Local V5 proof, freshness and returned validity",S4 controls fitted assignment and quantity,HOLD

@@ -8,6 +8,8 @@ import subprocess
 import uuid
 import xml.etree.ElementTree as ET
 
+import shunts
+
 BASE = Path(__file__).resolve().parents[2]
 with Path(__file__).with_name('Notes.csv').open() as stream:
     NOTES = [(r['Superseded'],r['Shared']) for r in csv.DictReader(stream)]
@@ -15,6 +17,16 @@ CONTROL = {'J7451': 'V5', 'J7453': 'V3V3'}
 SUPERVISOR = {'HEAD_5V': 'HEAD_3V3', 'BUS_5V': 'BUS_3V3'}
 VALUES = {'R8203': '16k2 0.01%', 'R8204': '33R2 0.1%', 'R8205': '619R 0.01%'}
 MPN = {'R8203': 'PLT0603Z1622LST1', 'R8204': 'TNPW060333R2BEEA', 'R8205': 'PLT0603Z6190LST1'}
+# B1 keeps these seven footprints and net endpoints. Larger routing changes,
+# including the independent R580/R581 launches, live on SharedStation.
+BRIDGE = {
+    'Power': {
+        **dict.fromkeys(('R528', 'R628'), ('196R', 'RC0603FR-07196RL')),
+        **dict.fromkeys(('C516', 'C616'), ('330n 50V', 'C1206C334K5RACTU')),
+        **dict.fromkeys(('C517', 'C520'), ('1n C0G', 'C0603C102J5GACTU')),
+    },
+    'Control': {'C8223': ('100n 50V', 'C0603C104K5RACTU')},
+}
 # (legacy display value, new value, candidate). Procurement and drift qualification open.
 LIMITS = {
     'R2153': ('95k3 0.1%', '95k3 0.01%', 'PLT0805Z9532LST1'),
@@ -46,6 +58,10 @@ def once(text, old, new):
 
 
 def revise_value(block, name, ref):
+    if ref in BRIDGE.get(name, {}):
+        value, _ = BRIDGE[name][ref]
+        block, n = re.subn(r'\(property "Value" "[^"]*"', f'(property "Value" "{value}"', block)
+        assert n == 1, ref
     if name == 'Control' and ref in CONTROL | VALUES:
         block, n = re.subn(r'\(property "Value" "[^"]*"', f'(property "Value" "{(CONTROL | VALUES)[ref]}"', block)
         assert n == 1, ref
@@ -92,9 +108,11 @@ def schematic(source, name, omitted, found):
     def change(match):
         block = match.group()
         ref = REF.search(block)[1]
-        if name == 'Control' and ref in MPN:
+        mpns = MPN if name == 'Control' else {}
+        if ref in mpns or ref in BRIDGE.get(name, {}):
+            mpn = mpns[ref] if ref in mpns else BRIDGE[name][ref][1]
             at = re.search(r'\(at ([\d.]+ [\d.]+) 0\)', block)[1]
-            field = f'(property "MPN" "{MPN[ref]}" (at {at} 0) (effects (font (size 1.27 1.27)) (hide yes)))'
+            field = f'(property "MPN" "{mpn}" (at {at} 0) (effects (font (size 1.27 1.27)) (hide yes)))'
             block = block.replace('(instances', field+'(instances')
         if ref in omitted:
             block = once(block, '(dnp no)', '(dnp yes)')
@@ -104,6 +122,7 @@ def schematic(source, name, omitted, found):
     source = interface(SYMBOL.sub(change, source), name)
     source = inactive_pins(source, name)
     if name == 'Control':
+        source = shunts.schematic(source)
         def retarget(match):
             return match[0].replace('RET10', PADS[CONTROL_LABELS[match[1]]])
         source, n = re.subn(r'\(global_label "RET10".*?\(at [\d.]+ ([\d.]+) ', retarget, source)
@@ -147,6 +166,9 @@ def layout(source, name, omitted):
         added += [segment(ids['/HEAD_3V3'], 'F', 0.4, '122.8625 73.05', '125.1375 73.05'),
                   segment(ids['/BUS_3V3'], 'F', 0.4, '147.8625 138.05', '150.1375 138.05')]
 
+    if name == "Control":
+        added.extend(shunts.routes(ids,segment))
+
     def feature(match):
         block = match.group()
         if match[1] == 'footprint':
@@ -178,6 +200,8 @@ def layout(source, name, omitted):
             else:
                 return ''
             block = block.replace(f'(net {ids["RET10"]})', f'(net {ids[rail]})')
+        if name == 'Control':
+            return shunts.modify(block,match[1],ids,ref if match[1]=='footprint' else '')
         return block
     source = FEATURE.sub(feature, source)
     source = re.sub(r'\(rev "[^"]*"', '(rev "SHARED / DNP / HOLD"', source, count=1)
@@ -185,7 +209,13 @@ def layout(source, name, omitted):
     source = source.replace('(gr_text "SUPERVISOR R0 ', '(gr_text "SUPERVISOR SR ')
     source = source.replace('(gr_text "R0  HOLD"', '(gr_text "SR  HOLD"')
     assert found == omitted, (name, found ^ omitted)
-    assert '"RET10"' not in source
+    if name == 'Power':
+        # J7821 retains this paired input. Power has /RET10, distinct from the
+        # removed unslashed Control net. This string occurs only as a pad value.
+        assert source.count('"RET10"') == 1 and '(property "Value" "RET10"' in source
+        assert '/RET10' in ids
+    else:
+        assert '"RET10"' not in source
     return source.rstrip()[:-1] + ''.join(added) + ')\n'
 
 
@@ -284,6 +314,8 @@ def verify(project, omitted, home):
     with (project / 'bom.csv').open() as f:
         bom = {r['Reference']: r for r in csv.DictReader(f)}
     assert not dnp.intersection(bom)
+    for ref, (value, mpn) in BRIDGE.get(name, {}).items():
+        assert (bom[ref]['Value'], bom[ref]['MPN']) == (value, mpn)
     if name == 'Control':
         assert all(bom[k]['Value'] == v and bom[k]['MPN'] == MPN[k] for k, v in VALUES.items())
         assert 'RET10' not in nodes.values()
@@ -291,7 +323,19 @@ def verify(project, omitted, home):
         for ref, (_, value, mpn) in LIMITS.items():
             assert (bom[ref]['Value'], bom[ref]['MPN']) == (value, mpn)
     expected = {
-        'Control': {'V5':'J7451.1 C740.1 L702.2', 'V3V3':'J7453.1 C750.1 L703.2',
+        'Power': {'L_IN':'R591.1 R592.1', 'L1_IN':'R591.4 L501.1', 'L2_IN':'R592.4 L502.1',
+                  'A1_K':'R591.3 R571.1','B1_K':'R591.2 R572.1',
+                  'CSA_PROT':'R571.2 C521.1 U501.36','CSB_PROT':'R572.2 C521.2 U501.35',
+                  'A2_K':'R592.3 R671.1','B2_K':'R592.2 R672.1',
+                  'CSA2_PROT':'R671.2 C621.1 U501.1','CSB2_PROT':'R672.2 C621.2 U501.2',
+                  'RET10':'J7821.1', 'COMP1':'R528.1 C517.1 U501.26',
+                  'COMP2':'R628.1 C520.1 U501.11', 'COMP_X':'R528.2 C516.1',
+                  'COMP_X2':'R628.2 C616.1', 'AGND':'C516.2 C616.2 C517.2 C520.2 U501.44',
+                  'CAP_P':'C502.1 R580.4', 'HV_LOCAL':'R580.1 D503.2 D504.1'},
+        'Control': {'LV_FAST':'R501.1 Q562.5','L_IN':'R501.4 J562.1',
+                    'CSA1':'R501.3 J567.1 R8211.1','CSB1':'R501.2 J566.1 R8210.1',
+                    'TRIP_P':'R8210.2 C8211.1 U8210.8','TRIP_N':'R8211.2 C8211.2 U8210.1',
+                    'CMD_F':'R8221.2 C8223.1 U618.3', 'AGND':'C8223.2', 'V5':'J7451.1 C740.1 L702.2', 'V3V3':'J7453.1 C750.1 L703.2',
                     'PARK_5':'U702.2 U702.3', 'PARK_3':'U703.2 U703.3',
                     'V10_AUX':'J670.1 C8201.1 R8203.1', 'ISO_SRC':'J565.1 Q561.2 Q562.2'},
         'Supervisor': {'BUS_3V3':'J2101.1 U2110.5 R2160.1 R2162.1 U2120.7 U2103.13',

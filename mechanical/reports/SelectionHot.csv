@@ -1,0 +1,39 @@
+member,nearest,trial,nominal_mm,each_part_mm,heat_wear_mm,remaining_mm,result,status
+Flex,C91370,General,0.25,0.1,0.1,-0.05,Interference possible,HOLD
+Flex,C91370,Matched fixture,0.25,0.05,0.06,0.09,Measure installed gap,HOLD
+Start1,MECH_Reserved006,General,0.45,0.1,0.1,0.15,Measure installed gap,HOLD
+Start1,MECH_Reserved006,Matched fixture,0.45,0.05,0.06,0.29,Measure installed gap,HOLD
+Seat1,JB_Braid1Fixed,General,0.4,0.1,0.1,0.1,Measure installed gap,HOLD
+Seat1,JB_Braid1Fixed,Matched fixture,0.4,0.05,0.06,0.24,Measure installed gap,HOLD
+Start2,MECH_Reserved006,General,0.45,0.1,0.1,0.15,Measure installed gap,HOLD
+Start2,MECH_Reserved006,Matched fixture,0.45,0.05,0.06,0.29,Measure installed gap,HOLD
+Seat2,JB_Braid2Fixed,General,0.4,0.1,0.1,0.1,Measure installed gap,HOLD
+Seat2,JB_Braid2Fixed,Matched fixture,0.4,0.05,0.06,0.24,Measure installed gap,HOLD
+FeedRUN_IN,U91461,General,0.225,0.1,0.1,-0.075,Interference possible,HOLD
+FeedRUN_IN,U91461,Matched fixture,0.225,0.05,0.06,0.065,Measure installed gap,HOLD
+FeedP2,U91286,General,0.225,0.1,0.1,-0.075,Interference possible,HOLD
+FeedP2,U91286,Matched fixture,0.225,0.05,0.06,0.065,Measure installed gap,HOLD
+PulseData,MECH_Supervisor,General,0.4,0.1,0.1,0.1,Measure installed gap,HOLD
+PulseData,MECH_Supervisor,Matched fixture,0.4,0.05,0.06,0.24,Measure installed gap,HOLD
+PulseBars,PulseData,General,0.62,0.1,0.1,0.32,Measure installed gap,HOLD
+PulseBars,PulseData,Matched fixture,0.62,0.05,0.06,0.46,Measure installed gap,HOLD
+Mirror21,Mirror22,General,0.370388,0.1,0.1,0.070388,Measure installed gap,HOLD
+Mirror21,Mirror22,Matched fixture,0.370388,0.05,0.06,0.210388,Measure installed gap,HOLD
+Mirror22,Mirror21,General,0.370388,0.1,0.1,0.070388,Measure installed gap,HOLD
+Mirror22,Mirror21,Matched fixture,0.370388,0.05,0.06,0.210388,Measure installed gap,HOLD
+P1jump,outside screen,General,0.7,0.1,0.1,0.4,Measure installed gap,HOLD
+P1jump,outside screen,Matched fixture,0.7,0.05,0.06,0.54,Measure installed gap,HOLD
+P2jump,MECH_Distribution001,General,0.27,0.1,0.1,-0.03,Interference possible,HOLD
+P2jump,MECH_Distribution001,Matched fixture,0.27,0.05,0.06,0.11,Measure installed gap,HOLD
+P2bond,outside screen,General,0.7,0.1,0.1,0.4,Measure installed gap,HOLD
+P2bond,outside screen,Matched fixture,0.7,0.05,0.06,0.54,Measure installed gap,HOLD
+Ffeed,MECH_Reserved006,General,0.55,0.1,0.1,0.25,Measure installed gap,HOLD
+Ffeed,MECH_Reserved006,Matched fixture,0.55,0.05,0.06,0.39,Measure installed gap,HOLD
+Krun,Flex,General,0.302258,0.1,0.1,0.002258,Measure installed gap,HOLD
+Krun,Flex,Matched fixture,0.302258,0.05,0.06,0.142258,Measure installed gap,HOLD
+Rfeed,Krun,General,0.33,0.1,0.1,0.03,Measure installed gap,HOLD
+Rfeed,Krun,Matched fixture,0.33,0.05,0.06,0.17,Measure installed gap,HOLD
+SenseP,MECH_Reserved002,General,0.32,0.1,0.1,0.02,Measure installed gap,HOLD
+SenseP,MECH_Reserved002,Matched fixture,0.32,0.05,0.06,0.16,Measure installed gap,HOLD
+SenseN,MECH_Reserved002,General,0.32,0.1,0.1,0.02,Measure installed gap,HOLD
+SenseN,MECH_Reserved002,Matched fixture,0.32,0.05,0.06,0.16,Measure installed gap,HOLD

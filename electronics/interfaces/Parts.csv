@@ -23,7 +23,7 @@ J2105,Collector,interface,Boundary / Supervisor solder lands,0,0,0,0,,,HOLD,PORT
 F2501,Collector,OPEN,"DC fuse / 48 V run converter including inrush / selectivity, breaking capacity, pulse test and holder unresolved",1,1,0,0,,,HOLD,RFQ
 K2501,Collector,RFQ-K2501,NO feed / Independent switched run feed and auxiliary mirror,1,1,0,0,,,HOLD,RFQ
 K2101,Collector,RFQ-K2101,"2 NO poles / Two force poles, separate mirror proofs",1,1,0,0,,,HOLD,RFQ
-F2401,Collector,OPEN,"DC fuse / Inverter branch DC / selectivity, breaking capacity, pulse test and holder unresolved",1,1,0,0,,,HOLD,RFQ
+F2401,Collector,0324020.MXP,"20A 324 / 3AB axial. Verify clearing, reverse prospective fault, case temperature and no gas path.",1,1,0,0,0.72,https://www.farnell.com/datasheets/4601088.pdf,HOLD,BUY
 K2401,Collector,RFQ-K2401,Safety NO / Independent second series DC disconnect,1,1,0,0,,,HOLD,RFQ
 Q90001,Collector,IPP023N10N5,"100 V N / Common-source back-to-back. Insulate drain tab. Verify SOA, TVS and static gate load.",1,1,0,0,4.2,https://www.infineon.com/part/IPP023N10N5,HOLD,BUY
 Q90002,Collector,IPP023N10N5,"100 V N / Common-source back-to-back. Insulate drain tab. Verify SOA, TVS and static gate load.",1,1,0,0,4.2,https://www.infineon.com/part/IPP023N10N5,HOLD,BUY
@@ -36,7 +36,7 @@ R90002,Collector,RC0603FR-072R2L,2R2 / 0603 signal unless explicit rating. Check
 R90003,Collector,RC0603FR-0710RL,10R / 0603 signal unless explicit rating. Check installed error.,1,1,0,0,0.02,,HOLD,BUY
 R90004,Collector,RC0603FR-0710KL,10k / 0603 signal unless explicit rating. Check installed error.,1,1,0,0,0.02,,HOLD,BUY
 R90005,Collector,RC0603FR-071ML,1M / 0603 signal unless explicit rating. Check installed error.,1,1,0,0,0.02,,HOLD,BUY
-D90001,Collector,OPEN,Bidirectional TVS / Size to parasitic L and peak current including fault clamp. Need <100 V worst case.,1,1,0,0,,,HOLD,RFQ
+D90001,Collector,RFQ-5KP54CA,54V bidir / Bidirectional. Verify exact 25 A pulse and hot clamp below 100 V with all overshoot.,1,1,0,0,,,HOLD,RFQ
 Q90003,Collector,IPP023N10N5,"100 V N / Common-source back-to-back. Insulate drain tab. Verify SOA, TVS and static gate load.",1,1,0,0,4.2,https://www.infineon.com/part/IPP023N10N5,HOLD,BUY
 Q90004,Collector,IPP023N10N5,"100 V N / Common-source back-to-back. Insulate drain tab. Verify SOA, TVS and static gate load.",1,1,0,0,4.2,https://www.infineon.com/part/IPP023N10N5,HOLD,BUY
 R90006,Collector,DNP,OPEN / Fast electronic interruption study. No gate permit.,0,0,0,0,,,HOLD,DNP
@@ -48,9 +48,10 @@ R90007,Collector,RC0603FR-072R2L,2R2 / 0603 signal unless explicit rating. Check
 R90008,Collector,RC0603FR-0710RL,10R / 0603 signal unless explicit rating. Check installed error.,1,1,0,0,0.02,,HOLD,BUY
 R90009,Collector,RC0603FR-0710KL,10k / 0603 signal unless explicit rating. Check installed error.,1,1,0,0,0.02,,HOLD,BUY
 R90010,Collector,RC0603FR-071ML,1M / 0603 signal unless explicit rating. Check installed error.,1,1,0,0,0.02,,HOLD,BUY
-D90002,Collector,OPEN,Bidirectional TVS / Size to parasitic L and peak current including fault clamp. Need <100 V worst case.,1,1,0,0,,,HOLD,RFQ
+D90002,Collector,RFQ-5KP54CA,54V bidir / Bidirectional. Verify exact 25 A pulse and hot clamp below 100 V with all overshoot.,1,1,0,0,,,HOLD,RFQ
 K2402,Collector,RFQ-K2402,Precharge NO / Precharge remains downstream of both fast cuts,1,1,0,0,,,HOLD,RFQ
-R2401,Collector,OPEN,100R pulse / Inverter only. Size from capacitance and continuous fault.,1,1,0,0,,,HOLD,RFQ
+R2401,Collector,LTO100F20R00FTE3,20R 100W / Paired series precharge on heatsink. Case limit and stall trip required.,1,1,0,0,,https://www.vishay.com/docs/50051/lto100.pdf,HOLD,BUY
+R2404,Collector,LTO100F20R00FTE3,20R 100W / Paired series precharge on heatsink. Case limit and stall trip required.,1,1,0,0,,https://www.vishay.com/docs/50051/lto100.pdf,HOLD,BUY
 K2403,Collector,RFQ-K2403,"Main NO / Positive open proof, interlock with K2402",1,1,0,0,,,HOLD,RFQ
 W2401,Collector,Harness,Paired return / Harness owner counts conductor and two lug ends,0,0,0,0,,,HOLD,BOUNDARY
 J401,Collector,interface,Boundary / Interlocked covered DC pair,0,0,0,0,,,HOLD,PORT
@@ -445,24 +446,126 @@ U90063,Guardian,LTV-817S,"AC request / Secondary monitored excitation required, 
 U90064,Guardian,RFQ-U,"Monitor B / Latch independent discrepancy to FIELD. Include dual-pole open, weld, DC line and fast path current measurements.",1,1,0,0,,,HOLD,RFQ
 U90065,Guardian,RFQ-U,"S04 drive / DC precharge residual and timer, two isolated commands, NO coil drivers and mirror feedback. No shared coil bypass.",1,1,0,0,,,HOLD,RFQ
 U90066,Guardian,RFQ-U,Dump monitor / Independent bank dump supervision. Retained hold must not feed release coils.,1,1,0,0,,,HOLD,RFQ
-INV90001,Inverter,NTS-450-148US,NTS-450-148US / Factory US outlet captive inside dry protected bay.,1,0,0,0,,https://www.meanwell.com/Upload/PDF/NTS-450/NTS-450-SPEC.PDF,HOLD,BUY
-INV90002,Inverter,NTS-1700-148US,NTS-1700-148US / Factory US outlet captive inside dry protected bay.,0,1,0,0,,https://www.meanwell.com/Upload/PDF/NTS-1700/NTS-1700-SPEC.PDF,HOLD,BUY
-J402,Inverter,interface,Boundary / Local operational inhibit at inverter,0,0,0,0,,,HOLD,PORT
-J403,Inverter,interface,Boundary / Expansion only. Compact has no assumed serial interface.,0,0,0,0,,,HOLD,PORT
-U90067,Inverter,DNP,RS232 option / Unqualified isolated expansion only,0,0,0,0,,,HOLD,DNP
-J90001,Inverter,interface,Boundary / Open local protective earth and case bonding connection,0,0,0,0,,,HOLD,PORT
-K90001,Inverter,RFQ-K,RC short NC / Remote contact at inverter. Severed leads can request run.,1,1,0,0,,,HOLD,RFQ
-J404,Inverter,interface,Boundary / 12 separate isolated signal and return pairs,0,0,0,0,,,HOLD,PORT
-U90068,Inverter,RFQ-U,Head codec / 10 independently isolated pairs including dual IDs and echo. Do not common the pair returns.,1,1,0,0,,,HOLD,RFQ
-U90069,Inverter,RFQ-U,"AC monitor / Independent W, VA, crest, frequency and line monitors, local reset and hardware trip. Coil energy segregated from retained monitor supply.",1,1,0,0,,,HOLD,RFQ
-U90070,Inverter,RFQ-U,"Current limit / Trip line and load independently, verify no backfeed or shock exposure",1,1,0,0,,,HOLD,RFQ
-K90002,Inverter,G7SA-3A1B DC12,"G7SA-3A1B DC12 / Functional pole view. Verify force-guided contact assignment, AC-1 duty, shock, continuous coil and release timing.",1,0,0,0,,https://components.omron.com/us-en/products/relays/G7SA,HOLD,BUY
-K90003,Inverter,LC1D18JD,"LC1D18JD / Functional pole view. Verify force-guided contact assignment, AC-1 duty, shock, continuous coil and release timing.",0,1,0,0,,https://www.se.com/us/en/product/LC1D18JD/,HOLD,BUY
-K90004,Inverter,G7SA-3A1B DC12,"G7SA-3A1B DC12 / Functional pole view. Verify force-guided contact assignment, AC-1 duty, shock, continuous coil and release timing.",1,0,0,0,,https://components.omron.com/us-en/products/relays/G7SA,HOLD,BUY
-K90005,Inverter,LC1D18JD,"LC1D18JD / Functional pole view. Verify force-guided contact assignment, AC-1 duty, shock, continuous coil and release timing.",0,1,0,0,,https://www.se.com/us/en/product/LC1D18JD/,HOLD,BUY
-U90071,Inverter,RFQ-U,Coil supply / Local isolated switched coil power and independent safety cutouts. J405 is not a coil source.,1,1,0,0,,,HOLD,RFQ
-J90002,Inverter,RFQ-J,Guarded outlet / Single dry 120 V outlet. No earth switching. Local shock protection and bonding open.,1,1,0,0,,,HOLD,RFQ
-U90072,Inverter,RFQ-U,"FG bond / Site-specific dedicated protective bond. No P2, P4, signal or shield tie.",1,1,0,0,,,HOLD,RFQ
+INV90001,Inverter,NTS-450-148GFCI,"NTS-450-148GFCI / Unmodified. 120 V 60 Hz DIP 1,2 ON, 3,4 OFF. Verify exact order, ground and face.",1,0,0,0,165.37,https://www.meanwell.com/Upload/PDF/NTS-450/NTS-450-SPEC.PDF,HOLD,BUY
+J90002,Inverter,interface,OEM face only / Integral factory GFCI face. Zero added copper. Blank second outlet.,0,0,0,0,,,HOLD,PORT
+J90001,Inverter,interface,Site bond / No switched PE. Resolve bond and neutral under exact installation.,0,0,0,0,,,HOLD,PORT
+U90072,Inverter,RFQ-BOND,"Frame stud / PE first and last. Do not connect signal, P2 or P4.",1,1,0,0,,,HOLD,RFQ
+J402,Inverter,interface,XHP-2 / Local remote. SXH-001T terminals. Fit both NO-POWER shorts at inlet.,0,0,0,0,,,HOLD,PORT
+J404,Inverter,interface,"12 dedicated pairs / P1/P2 switched on both poles. Isolated transfer of data, no RC or AC return.",0,0,0,0,,,HOLD,PORT
+U90068,Inverter,RFQ-U,Supervised decoder / Ten pair interfaces. Distinct floating stimuli. Challenge IDs and mirrors. No assertion with either proof open.,1,0,0,0,,,HOLD,RFQ
+F98701,Inverter,0467.125NRHF,"125mA fast / Source fuse trial. Check cold R, hot pickup, reverse feed, interruption and I²t.",1,0,0,0,,,HOLD,BUY
+R98701,Inverter,RC0603FR-0710KL,10K / Default high gate,1,0,0,0,,,HOLD,BUY
+R98702,Inverter,RC0603FR-0710KL,10K / Default low gate,1,0,0,0,,,HOLD,BUY
+Q98701,Inverter,BSS84-G,BSS84-G / High-side pole. Body diode toward fused feed.,1,0,0,0,,https://www.onsemi.com/pdf/datasheet/bss84-d.pdf,HOLD,BUY
+Q98702,Inverter,2N7002K-7,2N7002K-7 / Low-side pole. Body diode out from return.,1,0,0,0,,https://www.diodes.com/assets/Datasheets/2N7002K.pdf,HOLD,BUY
+D98701,Inverter,SMCJ15CA-E3/57T,"SMCJ15CA / Bidirectional clamp right at coil. Verify energy, release, temperature and dock transients.",1,0,0,0,,https://www.vishay.com/docs/88394/smcj.pdf,HOLD,BUY
+K90002,Inverter,SFS2-DC12V,"SFS2-DC12V / RC inhibit only. Pins 3/4 and 5/6 NC, 7/8 and 9/10 NO. No mains.",1,0,0,0,15.08,https://media.masterelectronics.com/productfiles/mf-ar/mech_eng_sfs.pdf,HOLD,BUY
+R98705,Inverter,RC0603FR-072K21L,2K21 / Released NC code,1,0,0,0,,,HOLD,BUY
+R98706,Inverter,RC0603FR-071KL,1K / Pulled NO code,1,0,0,0,,,HOLD,BUY
+F98702,Inverter,0467.125NRHF,"125mA fast / Source fuse trial. Check cold R, hot pickup, reverse feed, interruption and I²t.",1,0,0,0,,,HOLD,BUY
+R98703,Inverter,RC0603FR-0710KL,10K / Default high gate,1,0,0,0,,,HOLD,BUY
+R98704,Inverter,RC0603FR-0710KL,10K / Default low gate,1,0,0,0,,,HOLD,BUY
+Q98703,Inverter,BSS84-G,BSS84-G / High-side pole. Body diode toward fused feed.,1,0,0,0,,https://www.onsemi.com/pdf/datasheet/bss84-d.pdf,HOLD,BUY
+Q98704,Inverter,2N7002K-7,2N7002K-7 / Low-side pole. Body diode out from return.,1,0,0,0,,https://www.diodes.com/assets/Datasheets/2N7002K.pdf,HOLD,BUY
+D98702,Inverter,SMCJ15CA-E3/57T,"SMCJ15CA / Bidirectional clamp right at coil. Verify energy, release, temperature and dock transients.",1,0,0,0,,https://www.vishay.com/docs/88394/smcj.pdf,HOLD,BUY
+K90004,Inverter,SFS2-DC12V,"SFS2-DC12V / RC inhibit only. Pins 3/4 and 5/6 NC, 7/8 and 9/10 NO. No mains.",1,0,0,0,15.08,https://media.masterelectronics.com/productfiles/mf-ar/mech_eng_sfs.pdf,HOLD,BUY
+R98707,Inverter,RC0603FR-072K21L,2K21 / Released NC code,1,0,0,0,,,HOLD,BUY
+R98708,Inverter,RC0603FR-071KL,1K / Pulled NO code,1,0,0,0,,,HOLD,BUY
+R98709,Inverter,RC0603FR-073K32L,"3K32 / OEM-450 keyed ID, require selected challenge",1,0,0,0,,,HOLD,BUY
+R98710,Inverter,RC0603FR-076K81L,6K81 / Incompatible with strict AC switching. Forced rejection.,1,0,0,0,,,HOLD,BUY
+S98701,Inverter,RFQ-NO,Reset / Dry local manual reset. Cannot clear active trip.,1,0,0,0,,,HOLD,RFQ
+R98711,Inverter,RC0603FR-071K5L,1K5 / Reset loop current code,1,0,0,0,,,HOLD,BUY
+U98701,Inverter,TPS22919DCKR,TPS22919DCKR / Head-side post-transfer guarded monitor feed. No switched coil load permitted.,1,0,0,0,,https://www.ti.com/lit/ds/symlink/tps22919.pdf,HOLD,BUY
+R98712,Inverter,RC0603FR-0747KL,47K / Hold disabled at boot,1,0,0,0,,,HOLD,BUY
+C98701,Inverter,GRM21BR71E105KA99L,1u / Switch input,1,0,0,0,,,HOLD,BUY
+E98701,Inverter,RFQ-ELECTRODE,6 x 4 insulated / Insulated plate outside plug. No safety credit from field absence.,1,0,0,0,,,HOLD,RFQ
+R98713,Inverter,RFQ-1G,"1G / Clean, guarded high Z feedback",1,0,0,0,,,HOLD,RFQ
+C98702,Inverter,C0603C200J5GACTU,20p C0G / Charge feedback,1,0,0,0,,,HOLD,BUY
+U98704,Inverter,DRV5055A1QDBZR,DRV5055A1QDBZR / Current field probe at registered plug. Validate alignment and external cancellation.,1,0,0,0,,https://www.ti.com/lit/ds/symlink/drv5055.pdf,HOLD,BUY
+C98706,Inverter,GRM188R71H104KA93D,100n / Local HF bypass,1,0,0,0,,,HOLD,BUY
+R98717,Inverter,RC0603FR-0747RL,47R / Symmetric ADC isolation,1,0,0,0,,,HOLD,BUY
+R98719,Inverter,RC0603FR-0747RL,47R / Symmetric ADC isolation,1,0,0,0,,,HOLD,BUY
+E98702,Inverter,RFQ-ELECTRODE,6 x 4 insulated / Insulated plate outside plug. No safety credit from field absence.,1,0,0,0,,,HOLD,RFQ
+R98714,Inverter,RFQ-1G,"1G / Clean, guarded high Z feedback",1,0,0,0,,,HOLD,RFQ
+C98703,Inverter,C0603C200J5GACTU,20p C0G / Charge feedback,1,0,0,0,,,HOLD,BUY
+U98705,Inverter,DRV5055A1QDBZR,DRV5055A1QDBZR / Current field probe at registered plug. Validate alignment and external cancellation.,1,0,0,0,,https://www.ti.com/lit/ds/symlink/drv5055.pdf,HOLD,BUY
+C98707,Inverter,GRM188R71H104KA93D,100n / Local HF bypass,1,0,0,0,,,HOLD,BUY
+R98718,Inverter,RC0603FR-0747RL,47R / Symmetric ADC isolation,1,0,0,0,,,HOLD,BUY
+R98720,Inverter,RC0603FR-0747RL,47R / Symmetric ADC isolation,1,0,0,0,,,HOLD,BUY
+R98715,Inverter,RC0603FR-0710KL,10K / Midpoint upper,1,0,0,0,,,HOLD,BUY
+R98716,Inverter,RC0603FR-0710KL,10K / Midpoint lower,1,0,0,0,,,HOLD,BUY
+C98704,Inverter,GRM21BR71E105KA99L,1u / Midpoint bypass,1,0,0,0,,,HOLD,BUY
+U98703,Inverter,OPA2320AIDGKR,OPA2320AIDGKR / Twin inverting charge receivers.,1,0,0,0,,https://www.ti.com/lit/ds/symlink/opa320.pdf,HOLD,BUY
+C98705,Inverter,GRM188R71H104KA93D,100n / Local HF bypass,1,0,0,0,,,HOLD,BUY
+C98708,Inverter,C0603C102J5GACTU,1n C0G / Differential ADC filter,1,0,0,0,,,HOLD,BUY
+C98709,Inverter,C0603C102J5GACTU,1n C0G / Differential ADC filter,1,0,0,0,,,HOLD,BUY
+U98706,Inverter,ADS131M02IPWR,ADS131M02IPWR / Simultaneous V/I capture. Check internal reference and CRC.,1,0,0,0,,https://www.ti.com/lit/ds/symlink/ads131m02.pdf,HOLD,BUY
+C98710,Inverter,GRM21BR71E105KA99L,1u / ADS131M02 supply local,1,0,0,0,,,HOLD,BUY
+C98711,Inverter,GRM21BR71E105KA99L,1u / ADS131M02 supply local,1,0,0,0,,,HOLD,BUY
+C98712,Inverter,GRM188R71H224KA88D,220n / ADC internal regulator bypass,1,0,0,0,,,HOLD,BUY
+U90069,Inverter,ATTINY1627-MUR,ATTINY1627-MUR / Local observer. CLKOUT from divided 16 MHz. SPI mode 1. No grant output or serial control of RC.,1,0,0,0,,https://ww1.microchip.com/downloads/aemDocuments/documents/MCU08/ProductDocuments/DataSheets/ATtiny1624-26-27-DataSheet-DS40002234B.pdf,HOLD,BUY
+C98715,Inverter,GRM188R71H104KA93D,100n / Local HF bypass,1,0,0,0,,,HOLD,BUY
+C98713,Inverter,GRM21BR71A475KA73L,4u7 / Cartridge input bulk,1,0,0,0,,,HOLD,BUY
+R98721,Inverter,RC0603FR-0710KL,10K / Open J405 local decay,1,0,0,0,,,HOLD,BUY
+INV90002,Inverter,NTS-1700-148US,NTS-1700-148US / Expansion-only appliance. Strict AC external protection remains open.,0,1,0,0,,https://www.meanwell.com/Upload/PDF/NTS-1700/NTS-1700-SPEC.PDF,HOLD,BUY
+K90003,Inverter,LC1D18JD,"LC1D18JD / Pod functional view only. Resolve exact poles, coil, trip and readback.",0,1,0,0,,https://www.se.com/us/en/product/LC1D18JD/,HOLD,BUY
+K90005,Inverter,LC1D18JD,"LC1D18JD / Pod functional view only. Resolve exact poles, coil, trip and readback.",0,1,0,0,,https://www.se.com/us/en/product/LC1D18JD/,HOLD,BUY
+U90071,Inverter,RFQ-U,Old supply / OMIT / Base register only. Retired by Assembly overlay. Never part of AC1 compact.,1,1,0,0,,,HOLD,RFQ
+J403,Inverter,interface,Expansion only / Isolated RS232 on expansion if verified. No compact serial connection.,0,0,0,0,,,HOLD,PORT
+U90067,Inverter,DNP,DNP / Never a compact authority.,0,0,0,0,,,HOLD,DNP
+U98702,Inverter,SN74LVC1G11DCKR,SN74LVC1G11DCKR / Post-transfer observation remains requested during an AC trip. No control power via data.,1,0,0,0,,https://www.ti.com/lit/ds/symlink/sn74lvc1g11.pdf,HOLD,BUY
+R98722,Inverter,RC0603FR-0747KL,47K / Assert only with active source,1,0,0,0,,,HOLD,BUY
+R98723,Inverter,RC0603FR-0747KL,47K / Assert only with active source,1,0,0,0,,,HOLD,BUY
+R98724,Inverter,RC0603FR-0747KL,47K / Assert only with active source,1,0,0,0,,,HOLD,BUY
+C98714,Inverter,GRM188R71H104KA93D,100n / Local HF bypass,1,0,0,0,,,HOLD,BUY
+U98707,Inverter,TPS259470LRPWR,TPS259470LRPWR / Independent voltage window and reverse block. Reject the wrong supply. Prove pulse response.,1,0,0,0,,https://www.ti.com/lit/ds/symlink/tps25947.pdf,HOLD,BUY
+R98725,Inverter,RT0603BRD0714K7L,14K7 / Input window 0.1% ratio,1,0,0,0,,,HOLD,BUY
+R98726,Inverter,RT0603BRD0710KL,10K / Input window 0.1% ratio,1,0,0,0,,,HOLD,BUY
+R98727,Inverter,RT0603BRD0718K7L,18K7 / Input window 0.1% ratio,1,0,0,0,,,HOLD,BUY
+R98728,Inverter,RT0603BRD0710KL,10K / Input window 0.1% ratio,1,0,0,0,,,HOLD,BUY
+R98729,Inverter,RC0603FR-076K65L,6K65 / 0.5 A nominal secondary limit only,1,0,0,0,,,HOLD,BUY
+C98716,Inverter,C0603C102J5GACTU,1n C0G / Meter turn-on slew,1,0,0,0,,,HOLD,BUY
+C98717,Inverter,GRM21BR71E105KA99L,1u / Input surge study,1,0,0,0,,,HOLD,BUY
+R98730,Inverter,RC0603FR-0710KL,10K / Upstream discharge,1,0,0,0,,,HOLD,BUY
+R98731,Inverter,RC0603FR-0710KL,10K / Hold ADC deselected,1,0,0,0,,,HOLD,BUY
+R98732,Inverter,RC0603FR-0710KL,10K / Hold ADC reset until initialized,1,0,0,0,,,HOLD,BUY
+R98733,Inverter,RC0603FR-07270RL,270R / LED current screen,1,0,0,0,,,HOLD,BUY
+U98708,Inverter,LTV-817S,LTV-817S / Open-collector response to separate head challenge. Verify CTR and propagation.,1,0,0,0,,https://www.liteon.com/,HOLD,BUY
+R98734,Inverter,RC0603FR-0747KL,47K / Default off at high impedance,1,0,0,0,,,HOLD,BUY
+R98735,Inverter,RC0603FR-07270RL,270R / LED current screen,1,0,0,0,,,HOLD,BUY
+U98709,Inverter,LTV-817S,LTV-817S / Open-collector response to separate head challenge. Verify CTR and propagation.,1,0,0,0,,https://www.liteon.com/,HOLD,BUY
+R98736,Inverter,RC0603FR-0747KL,47K / Default off at high impedance,1,0,0,0,,,HOLD,BUY
+U98710,Inverter,LTV-817S,LTV-817S / Isolated zero-only challenge. No DC command authority.,1,0,0,0,,https://www.liteon.com/,HOLD,BUY
+R98737,Inverter,RC0603FR-0710KL,10K / Command defaults inactive,1,0,0,0,,,HOLD,BUY
+U98711,Inverter,SN74LVC1G123DCUR,"SN74LVC1G123DCUR / Falling edge challenge. Validate timing, static states and boot. Hardware timeout independent of MCU.",1,0,0,0,,https://www.ti.com/lit/ds/symlink/sn74lvc1g123.pdf,HOLD,BUY
+R98738,Inverter,RC0603FR-07100KL,100K / Monostable timing,1,0,0,0,,,HOLD,BUY
+C98718,Inverter,GRM188R71H104KA93D,100n / Monostable timing,1,0,0,0,,,HOLD,BUY
+C98719,Inverter,GRM188R71H104KA93D,100n / Local HF bypass,1,0,0,0,,,HOLD,BUY
+R98739,Inverter,RC0603FR-0747KL,47K / Drain B closed without intentional MCU assertion,1,0,0,0,,,HOLD,BUY
+R98740,Inverter,RC0603FR-07270RL,270R / PhotoMOS LED current,1,0,0,0,,,HOLD,BUY
+U98712,Inverter,AQY410EHAX,AQY410EHAX / Form B PhotoMOS closed with LED off. Prove independent discharge and open during full precharge.,1,0,0,0,3.59,https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/8522/semi_eng_ge1b_aqy41_e.pdf,HOLD,BUY
+R98742,Inverter,LTO100F910R0FTE3,910R / Guarded hot case and independent path,1,0,0,0,,,HOLD,BUY
+R98741,Inverter,RC0603FR-07270RL,270R / PhotoMOS LED current,1,0,0,0,,,HOLD,BUY
+U98713,Inverter,AQY410EHAX,AQY410EHAX / Form B PhotoMOS closed with LED off. Prove independent discharge and open during full precharge.,1,0,0,0,3.59,https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/8522/semi_eng_ge1b_aqy41_e.pdf,HOLD,BUY
+R98743,Inverter,LTO100F910R0FTE3,910R / Guarded hot case and independent path,1,0,0,0,,,HOLD,BUY
+Q98705,Inverter,IPT015N10N5ATMA1,"IPT015N10N5 / Tab terminal 9. Gates separately damped. Verify hot sharing, driver headroom and bidirectional SOA.",1,0,0,0,6.67,https://www.infineon.com/assets/row/public/documents/24/49/infineon-ipt015n10n5-datasheet-en.pdf,HOLD,BUY
+R98744,Inverter,RC0603FR-072R2L,"2R2 / Local gate damping, pulse rating open",1,0,0,0,,,HOLD,BUY
+Q98706,Inverter,IPT015N10N5ATMA1,"IPT015N10N5 / Tab terminal 9. Gates separately damped. Verify hot sharing, driver headroom and bidirectional SOA.",1,0,0,0,6.67,https://www.infineon.com/assets/row/public/documents/24/49/infineon-ipt015n10n5-datasheet-en.pdf,HOLD,BUY
+R98745,Inverter,RC0603FR-072R2L,"2R2 / Local gate damping, pulse rating open",1,0,0,0,,,HOLD,BUY
+Q98707,Inverter,IPT015N10N5ATMA1,"IPT015N10N5 / Tab terminal 9. Gates separately damped. Verify hot sharing, driver headroom and bidirectional SOA.",1,0,0,0,6.67,https://www.infineon.com/assets/row/public/documents/24/49/infineon-ipt015n10n5-datasheet-en.pdf,HOLD,BUY
+R98746,Inverter,RC0603FR-072R2L,"2R2 / Local gate damping, pulse rating open",1,0,0,0,,,HOLD,BUY
+Q98708,Inverter,IPT015N10N5ATMA1,"IPT015N10N5 / Tab terminal 9. Gates separately damped. Verify hot sharing, driver headroom and bidirectional SOA.",1,0,0,0,6.67,https://www.infineon.com/assets/row/public/documents/24/49/infineon-ipt015n10n5-datasheet-en.pdf,HOLD,BUY
+R98747,Inverter,RC0603FR-072R2L,"2R2 / Local gate damping, pulse rating open",1,0,0,0,,,HOLD,BUY
+Q98709,Inverter,IPT015N10N5ATMA1,"IPT015N10N5 / Tab terminal 9. Gates separately damped. Verify hot sharing, driver headroom and bidirectional SOA.",1,0,0,0,6.67,https://www.infineon.com/assets/row/public/documents/24/49/infineon-ipt015n10n5-datasheet-en.pdf,HOLD,BUY
+R98748,Inverter,RC0603FR-072R2L,"2R2 / Local gate damping, pulse rating open",1,0,0,0,,,HOLD,BUY
+Q98710,Inverter,IPT015N10N5ATMA1,"IPT015N10N5 / Tab terminal 9. Gates separately damped. Verify hot sharing, driver headroom and bidirectional SOA.",1,0,0,0,6.67,https://www.infineon.com/assets/row/public/documents/24/49/infineon-ipt015n10n5-datasheet-en.pdf,HOLD,BUY
+R98749,Inverter,RC0603FR-072R2L,"2R2 / Local gate damping, pulse rating open",1,0,0,0,,,HOLD,BUY
+Q98711,Inverter,IPT015N10N5ATMA1,"IPT015N10N5 / Tab terminal 9. Gates separately damped. Verify hot sharing, driver headroom and bidirectional SOA.",1,0,0,0,6.67,https://www.infineon.com/assets/row/public/documents/24/49/infineon-ipt015n10n5-datasheet-en.pdf,HOLD,BUY
+R98750,Inverter,RC0603FR-072R2L,"2R2 / Local gate damping, pulse rating open",1,0,0,0,,,HOLD,BUY
+Q98712,Inverter,IPT015N10N5ATMA1,"IPT015N10N5 / Tab terminal 9. Gates separately damped. Verify hot sharing, driver headroom and bidirectional SOA.",1,0,0,0,6.67,https://www.infineon.com/assets/row/public/documents/24/49/infineon-ipt015n10n5-datasheet-en.pdf,HOLD,BUY
+R98751,Inverter,RC0603FR-072R2L,"2R2 / Local gate damping, pulse rating open",1,0,0,0,,,HOLD,BUY
+C98720,Inverter,GRM31CR71E225KA88L,2u2 / Additional bootstrap. Require effective combined C.,1,0,0,0,,,HOLD,BUY
+C98721,Inverter,GRM31CR71E225KA88L,2u2 / Additional bootstrap. Require effective combined C.,1,0,0,0,,,HOLD,BUY
 U90073,Meter,TPS54302DDCR,5V buck / 5.00 V nominal. EN float uses internal pull-up.,1,1,0,0,1.12,https://www.ti.com/lit/ds/symlink/tps54302.pdf,HOLD,BUY
 C90094,Meter,GRM31CR71E106KA12L,10u / Effective capacitance and HF loop at installation required,1,1,0,0,0.12,,HOLD,BUY
 C90095,Meter,GRM188R71H104KA93D,100n / Effective capacitance and HF loop at installation required,1,1,0,0,0.12,,HOLD,BUY

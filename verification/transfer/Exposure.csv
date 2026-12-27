@@ -1,0 +1,16 @@
+case,run_A,drop_V,total_loss_W,VDS_7mohm_V,one_BSC_W,shunt_at_trip_W,one_Q91209_W,fuse_W,allowed_K_per_W_at_55C,type,authorized_J,status
+normal load,1.7,0.119,0.2023,0.0119,0.02023,0.47957,0.01156,0.0145945,346.020761246,thermal check required,0,HOLD
+normal load,2.31,0.1617,0.373527,0.01617,0.0373527,0.651651,0.0213444,0.026947305,187.402784805,thermal check required,0,HOLD
+normal load,2.75,0.1925,0.529375,0.01925,0.0529375,0.775775,0.03025,0.038190625,132.231404959,thermal check required,0,HOLD
+normal load,4,0.28,1.12,0.028,0.112,1.1284,0.064,0.0808,62.5,thermal check required,0,HOLD
+normal load,11,0.77,8.47,0.077,0.847,3.1031,0.484,0.61105,8.26446281,fault pulse only,0,HOLD
+hardware gross veto,1.7,0.6097,1.03649,0.0119,0.02023,0.47957,0.01156,0.0145945,67.535625042,thermal check required,0,HOLD
+hardware gross veto,2.31,0.6097,1.408407,0.01617,0.0373527,0.651651,0.0213444,0.026947305,49.701542239,thermal check required,0,HOLD
+hardware gross veto,2.75,0.6097,1.676675,0.01925,0.0529375,0.775775,0.03025,0.038190625,41.749295481,thermal check required,0,HOLD
+hardware gross veto,4,0.6097,2.4388,0.028,0.112,1.1284,0.064,0.0808,28.702640643,thermal check required,0,HOLD
+hardware gross veto,11,0.6097,6.7067,0.077,0.847,3.1031,0.484,0.61105,10.43732387,fault pulse only,0,HOLD
+untrimmed veto,1.7,1.24,2.108,0.0119,0.02023,0.47957,0.01156,0.0145945,33.20683112,thermal check required,0,HOLD
+untrimmed veto,2.31,1.24,2.8644,0.01617,0.0373527,0.651651,0.0213444,0.026947305,24.437927664,thermal check required,0,HOLD
+untrimmed veto,2.75,1.24,3.41,0.01925,0.0529375,0.775775,0.03025,0.038190625,20.527859238,thermal check required,0,HOLD
+untrimmed veto,4,1.24,4.96,0.028,0.112,1.1284,0.064,0.0808,14.112903226,thermal check required,0,HOLD
+untrimmed veto,11,1.24,13.64,0.077,0.847,3.1031,0.484,0.61105,5.131964809,fault pulse only,0,HOLD

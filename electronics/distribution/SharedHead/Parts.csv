@@ -1,29 +1,219 @@
 Sheet,Ref,Value,Candidate_MPN,Grade_or_task,Status,Role,Units_per_head
-CarrierFeed,F2101,Collector fuse,OPEN,Engineering requirement only,HOLD,"DC rating, breaking capacity and selectivity open.",1
-CarrierFeed,R2101,0.2 mΩ / 4T,OPEN,Engineering requirement only,HOLD,Measure across a four-terminal shunt. Protect each high-impedance Kelvin input at the pickup.,1
-CarrierFeed,F2501,Feed fuse,OPEN,Engineering requirement only,HOLD,DC fuse coordination and inrush open.,1
-CarrierFeed,K2501,NO feed and mirror,OPEN,Engineering requirement only,HOLD,"Close and verify before interrupting start feed, with both Q912 pairs held open. Independent interrupt and physical mirror required.",1
-CarrierFeed,R2501,WSK25125L000DEA,WSK25125L000DEA,Catalog candidate,HOLD,Measure across a four-terminal shunt. Protect each high-impedance Kelvin input at the pickup.,1
-CarrierFeed,Q91201,BSC035N10NS5,BSC035N10NS5ATMA1,SOA HOLD. Check VDS/I/t at maximum case temperature. Linear operation may require a different package.,HOLD,"Check hot linear SOA, avalanche and forced-off transient before selecting this switch. 100 V N channel. 1–3 source, 4 gate, 5 drain pad. Gate referenced to source. Independently verify bypass and pulse stresses.",1
-CarrierFeed,Q91202,BSC035N10NS5,BSC035N10NS5ATMA1,SOA HOLD. Check VDS/I/t at maximum case temperature. Linear operation may require a different package.,HOLD,"100 V N channel. 1–3 source, 4 gate, 5 drain pad. Gate referenced to source. Independently verify bypass and pulse stresses.",1
-CarrierFeed,Q91203,BSC035N10NS5,BSC035N10NS5ATMA1,100 V switch. Gate and hot SOA unqualified.,HOLD,"100 V N channel. 1–3 source, 4 gate, 5 drain pad. Gate referenced to source. Independently verify bypass and pulse stresses.",1
-CarrierFeed,Q91204,BSC035N10NS5,BSC035N10NS5ATMA1,100 V switch. Gate and hot SOA unqualified.,HOLD,"100 V N channel. 1–3 source, 4 gate, 5 drain pad. Gate referenced to source. Independently verify bypass and pulse stresses.",1
-CarrierFeed,Q91206,BSC035N10NS5,BSC035N10NS5ATMA1,100 V switch. Gate and hot SOA unqualified.,HOLD,"100 V N channel. 1–3 source, 4 gate, 5 drain pad. Gate referenced to source. Independently verify bypass and pulse stresses.",1
-CarrierFeed,R91206,3.3 Ω  ±5%,OPEN,"3.3 Ω ±5%, ≥2 J pulse target, check 420 W transient and fault interrupt",HOLD,"Bypass only after differential proof. Qualify pulse energy, fault loads, thermal rise and retry lockout.",1
-CarrierFeed,R91209,47k,OPEN,"0.1% total for window arms and PWR, 1% elsewhere. Check voltage stress.",HOLD,"Bias, timing or discharge",1
-CarrierFeed,R91210,47k,OPEN,"0.1% total for window arms and PWR, 1% elsewhere. Check voltage stress.",HOLD,"Bias, timing or discharge",1
-CarrierFeed,R91211,47k,OPEN,"0.1% total for window arms and PWR, 1% elsewhere. Check voltage stress.",HOLD,"Bias, timing or discharge",1
-CarrierFeed,U91011,Bus guard and 9–11 A limiter,OPEN,Engineering requirement only,HOLD,"Open implementation. Pre-arm from supervised bus. Require CLK_PROOF, current admission and stable BUS48. Lock cold, check both open in hardware before making either pole. Fast current limit remains in series during and after resistor bypass. Independently isolate all cross-domain proof and gate references.",1
-CarrierFeed,X91013,Off-state proof,OPEN,Engineering requirement only,HOLD,"Passive isolated witness interrogated from X91100 before either start switch closes. Require K2501 mirror, both run poles off and independent zero. May not require BUS48 or SYS12. Working-voltage and challenge design open.",1
-CarrierFeed,X91012,Primary enable and isolation,OPEN,Engineering requirement only,HOLD,Powered from the held primary. Latch isolated start proof after precharge. Maintain enable only across a bounded break and ramp. Require fresh run proof or release pin 2. Fail open and latch on supply fault. Sense and control isolators required.,1
-CarrierFeed,R2504,DNP / inhibit,DNP,Leave open,DNP,Keep absent. The active-low contact returns only to PRI_RET.,0
-CarrierFeed,U91001,CQB100W8-36S12N,CQB100W8-36S12N,Catalog candidate,HOLD,"9–75 V isolated quarter brick, 12 V 8.3 A. Negative remote. Pin 3 floats from pin 4. Both sense connections are local. Leave trim open.",1
-CarrierFeed,C91001,4 × 180u 80V,EEU-FS1K181,"Four cans A–D in parallel, 720 µF ±20% combined. Test total ESR ≤20 mΩ.",HOLD,Primary transfer bank,4
-CarrierFeed,C91002,100n 100V,OPEN,"100 nF X7R 100 V for raw, 25 V for RUN12. Verify actual stress.",HOLD,Local bypass,1
-CarrierFeed,C91003,2 × 1200u 25V,EEU-FS1E122,"Two cans A–B in parallel, 2400 µF ±20% combined. Test total ESR ≤20 mΩ.",HOLD,Secondary hold-up bank,2
-CarrierFeed,C91004,100n 25V,OPEN,"100 nF X7R 100 V for raw, 25 V for RUN12. Verify actual stress.",HOLD,Local bypass,1
-CarrierFeed,R91002,33k,OPEN,"33 kΩ, ≥0.25 W at temperature",HOLD,"Bias, timing or discharge",1
-CarrierFeed,R91003,3k3,OPEN,"3.3 kΩ, ≥0.25 W at temperature",HOLD,"Bias, timing or discharge",1
+CarrierFeed,F2101,Collector fuse,OPEN,#60 upstream,HOLD,Upstream main collector fuse. #60 coordinates the DC fault rating.,1
+CarrierFeed,R2101,0m2 / 4T,OPEN,#60 upstream,HOLD,Collector Kelvin ports to #60. Remain on P2 side.,1
+CarrierFeed,F2501,15 A / 125 Vdc,0324015.MXP,Axial 3AB,HOLD,"Supplementary branch fuse. Confirm module recommendation, let-through and selectivity.",1
+CarrierFeed,K2501,1 NO + 1 NC,50.12.9.012.5000,Finder 50.12 THT,HOLD,Force-guided. Only use 11–14 power and 21–22 pilot. Break DC only after electronic cut.,1
+CarrierFeed,R2501,2m / 4T,CSS4J-4026K-2L00F,4026-4T,HOLD,"Kelvin shunt. Local A and B force lands, two independent sense paths.",1
+CarrierFeed,Q91209,IPB020N10N5LF,IPB020N10N5LFATMA1,D2PAK-3,HOLD,Linear-rated pass FET. Tab is live drain. Verify pulsed SOA at measured case.,1
+CarrierFeed,Q91201,BSC035N10NS5,BSC035N10NS5ATMA1,PG-TDSON-8,HOLD,Opposed N-channel switch,1
+CarrierFeed,Q91202,BSC035N10NS5,BSC035N10NS5ATMA1,PG-TDSON-8,HOLD,Opposed N-channel switch,1
+CarrierFeed,Q91206,BSC035N10NS5,BSC035N10NS5ATMA1,PG-TDSON-8,HOLD,Timed precharge bypass,1
+CarrierFeed,Q91203,BSC035N10NS5,BSC035N10NS5ATMA1,PG-TDSON-8,HOLD,Opposed N-channel switch,1
+CarrierFeed,Q91204,BSC035N10NS5,BSC035N10NS5ATMA1,PG-TDSON-8,HOLD,Opposed N-channel switch,1
+CarrierFeed,R91209,220k,CRCW0603220KFKEA,0603 / 1%,HOLD,Source-referenced passive turnoff,1
+CarrierFeed,R91210,47k,CRCW040247K0FKED,0402 / 1%,HOLD,Source-referenced passive turnoff,1
+CarrierFeed,R91211,47k,CRCW040247K0FKED,0402 / 1%,HOLD,Source-referenced passive turnoff,1
+CarrierFeed,R91213,47k,CRCW040247K0FKED,0402 / 1%,HOLD,Source-referenced passive turnoff,1
+CarrierFeed,R91214,47k,CRCW040247K0FKED,0402 / 1%,HOLD,Source-referenced passive turnoff,1
+CarrierFeed,R91206,3.3 Ω / 1%,LTO100F3R300FTE3,TO-247,HOLD,Series energy absorption pending installed pulse and temperature proof,1
+CarrierFeed,R91216,100k,CRCW1206100KFKEA,1206 / 1% 0.25 W,HOLD,Output bleed and proof load,1
+CarrierFeed,R2504,DNP / inhibit,DNP,Open lands,DNP,Single existing open link on the Cincon carrier,0
+CarrierFeed,U91001,CQB100W8-36S12N,CQB100W8-36S12N,Quarter brick,HOLD,Single 9–75 V negative-enable SYS12 module. Alias of U2501.,1
+CarrierFeed,R91002,7k5,CRCW25127K50FKEG,2512 / 1% 1 W,HOLD,Primary bank bleed. Verify before service.,1
+CarrierFeed,R91003,3k3,CRCW12063K30FKEA,1206 / 1% 0.25 W,HOLD,Secondary bank bleed,1
+CarrierFeed,U91400,TPSI3123DVXR,TPSI3123DVXR,SO-MOD-16,HOLD,"Gate, local energy and returned measurements. VSSS goes only to the switch source.",1
+CarrierFeed,C91400,2u2 / 16V,C0805C225K4RACTU,0805,HOLD,Local decoupling,1
+CarrierFeed,C91401,1u / 50V,C1206C105K5RACTU,1206,HOLD,Floating upper drive reservoir,1
+CarrierFeed,C91402,4u7 / 25V,C1206C475K3RACTU,1206,HOLD,Floating lower drive reservoir,1
+CarrierFeed,R91400,499k,TNPW1206499KBEEA,1206 / 0.1% 25 ppm/K,HOLD,Set returned alarm timing,1
+CarrierFeed,R91401,4.7k,CRCW04024K70FKED,0402 / 1%,HOLD,Bias or logic level,1
+CarrierFeed,R91402,4.7k,CRCW04024K70FKED,0402 / 1%,HOLD,Bias or logic level,1
+CarrierFeed,R91403,4.7R,CRCW06034R70FKEA,0603 / 1%,HOLD,Gate isolation,1
+CarrierFeed,R91404,4.7R,CRCW06034R70FKEA,0603 / 1%,HOLD,Gate isolation,1
+CarrierFeed,Q91400,BSS84-G,BSS84-G,SOT-23,HOLD,Pulse reservoir only when driver returns low,1
+CarrierFeed,R91405,2.2k,CRCW04022K20FKED,0402 / 1%,HOLD,Limit VDDM auxiliary draw,1
+CarrierFeed,C91403,2u2 / 16V,C0805C225K4RACTU,0805,HOLD,Floating off-test reservoir,1
+CarrierFeed,R91406,22R,CRCW040222R0FKED,0402 / 1%,HOLD,Charge the drain above its own source to test the channel,1
+CarrierFeed,R91407,22k,CRCW040222K0FKED,0402 / 1%,HOLD,Maintain a test current in the conducting state,1
+CarrierFeed,D91400,BAV99,BAV99LT1G,SOT-23,HOLD,Unidirectional proof current,1
+CarrierFeed,R91408,22k,CRCW040222K0FKED,0402 / 1%,HOLD,Divide drain witness,1
+CarrierFeed,R91409,33k,CRCW040233K0FKED,0402 / 1%,HOLD,Return to midpoint,1
+CarrierFeed,R91410,22R,CRCW040222R0FKED,0402 / 1%,HOLD,Charge the drain above its own source to test the channel,1
+CarrierFeed,R91411,22k,CRCW040222K0FKED,0402 / 1%,HOLD,Maintain a test current in the conducting state,1
+CarrierFeed,D91401,BAV99,BAV99LT1G,SOT-23,HOLD,Unidirectional proof current,1
+CarrierFeed,R91412,22k,CRCW040222K0FKED,0402 / 1%,HOLD,Divide drain witness,1
+CarrierFeed,R91413,33k,CRCW040233K0FKED,0402 / 1%,HOLD,Return to midpoint,1
+CarrierFeed,U91420,TPSI3123DVXR,TPSI3123DVXR,SO-MOD-16,HOLD,"Gate, local energy and returned measurements. VSSS goes only to the switch source.",1
+CarrierFeed,C91420,2u2 / 16V,C0805C225K4RACTU,0805,HOLD,Local decoupling,1
+CarrierFeed,C91421,1u / 50V,C1206C105K5RACTU,1206,HOLD,Floating upper drive reservoir,1
+CarrierFeed,C91422,4u7 / 25V,C1206C475K3RACTU,1206,HOLD,Floating lower drive reservoir,1
+CarrierFeed,R91420,499k,TNPW1206499KBEEA,1206 / 0.1% 25 ppm/K,HOLD,Set returned alarm timing,1
+CarrierFeed,R91421,4.7k,CRCW04024K70FKED,0402 / 1%,HOLD,Bias or logic level,1
+CarrierFeed,R91422,4.7k,CRCW04024K70FKED,0402 / 1%,HOLD,Bias or logic level,1
+CarrierFeed,R91423,4.7R,CRCW06034R70FKEA,0603 / 1%,HOLD,Gate isolation,1
+CarrierFeed,R91424,4.7R,CRCW06034R70FKEA,0603 / 1%,HOLD,Gate isolation,1
+CarrierFeed,Q91420,BSS84-G,BSS84-G,SOT-23,HOLD,Pulse reservoir only when driver returns low,1
+CarrierFeed,R91425,2.2k,CRCW04022K20FKED,0402 / 1%,HOLD,Limit VDDM auxiliary draw,1
+CarrierFeed,C91423,2u2 / 16V,C0805C225K4RACTU,0805,HOLD,Floating off-test reservoir,1
+CarrierFeed,R91426,22R,CRCW040222R0FKED,0402 / 1%,HOLD,Charge the drain above its own source to test the channel,1
+CarrierFeed,R91427,22k,CRCW040222K0FKED,0402 / 1%,HOLD,Maintain a test current in the conducting state,1
+CarrierFeed,D91420,BAV99,BAV99LT1G,SOT-23,HOLD,Unidirectional proof current,1
+CarrierFeed,R91428,22k,CRCW040222K0FKED,0402 / 1%,HOLD,Divide drain witness,1
+CarrierFeed,R91429,33k,CRCW040233K0FKED,0402 / 1%,HOLD,Return to midpoint,1
+CarrierFeed,R91430,22R,CRCW040222R0FKED,0402 / 1%,HOLD,Charge the drain above its own source to test the channel,1
+CarrierFeed,R91431,22k,CRCW040222K0FKED,0402 / 1%,HOLD,Maintain a test current in the conducting state,1
+CarrierFeed,D91421,BAV99,BAV99LT1G,SOT-23,HOLD,Unidirectional proof current,1
+CarrierFeed,R91432,22k,CRCW040222K0FKED,0402 / 1%,HOLD,Divide drain witness,1
+CarrierFeed,R91433,33k,CRCW040233K0FKED,0402 / 1%,HOLD,Return to midpoint,1
+CarrierFeed,U91440,TPSI3120DVXR,TPSI3120DVXR,SO-MOD-16,HOLD,"Gate, local energy and returned measurements. VSSS goes only to the switch source.",1
+CarrierFeed,C91440,2u2 / 16V,C0805C225K4RACTU,0805,HOLD,Local decoupling,1
+CarrierFeed,C91441,2u2 / 50V,C1206C225K5RACTU,1206,HOLD,Floating upper drive reservoir,1
+CarrierFeed,C91442,10u / 16V,C1206C106K4RACTU,1206,HOLD,Floating lower drive reservoir,1
+CarrierFeed,R91440,499k,TNPW1206499KBEEA,1206 / 0.1% 25 ppm/K,HOLD,Set returned alarm timing,1
+CarrierFeed,R91441,4.7k,CRCW04024K70FKED,0402 / 1%,HOLD,Bias or logic level,1
+CarrierFeed,R91442,4.7k,CRCW04024K70FKED,0402 / 1%,HOLD,Bias or logic level,1
+CarrierFeed,R91443,27k,CRCW040227K0FKED,0402 / 1%,HOLD,Turn-on shaping. Measure current overshoot.,1
+CarrierFeed,R91444,330k,TNPW1206330KBEEA,1206 / 0.1% 25 ppm/K,HOLD,Gate measurement,1
+CarrierFeed,R91445,10k,TNPW060310K0BEEA,0603 / 0.1% 25 ppm/K,HOLD,Gate measurement,1
+CarrierFeed,R91446,4.02k,CRCW12064K02FKEA,1206 / 1% 0.25 W,HOLD,Limit high differential,1
+CarrierFeed,R91447,4.02k,CRCW12064K02FKEA,1206 / 1% 0.25 W,HOLD,Limit high differential,1
+CarrierFeed,R91448,1M,CRCW06031M00FKEA,0603 / 1%,HOLD,Advance 310 mV threshold,1
+CarrierFeed,D91440,BAV99,BAV99LT1G,SOT-23,HOLD,Four series junctions clamp bypass comparator,1
+CarrierFeed,D91441,BAV99,BAV99LT1G,SOT-23,HOLD,Four series junctions clamp bypass comparator,1
+CarrierFeed,R91449,4.7k,CRCW04024K70FKED,0402 / 1%,HOLD,Bias or logic level,1
+CarrierFeed,C91443,22n / C0G 50V,C1206C223J5GACTU,1206,HOLD,Gate ramp. Require measured current slope through limit acquisition.,1
+CarrierFeed,D91442,BAV99,BAV99LT1G,SOT-23,HOLD,Fast bypass gate discharge,1
+CarrierFeed,R91450,47R,CRCW120647R0FKEA,1206 / 1% 0.25 W,HOLD,Discharge current limit,1
+CarrierFeed,C91001,4 × 180u 80V,EEU-FS1K181,Ø10×20 radial,HOLD,Four A–D in parallel. 470–1000 µF installed envelope including module.,4
+CarrierFeed,C91003,2 × 1200u 25V,EEU-FS1E122,Ø10×20 radial,HOLD,Two A–B in parallel. Isolate other hold stores.,2
+CarrierFeed,C91002,100n / 100V,C1206C104K1RACTU,1206,HOLD,Local decoupling,1
+CarrierFeed,C91004,100n / 50V,C0603C104K5RACTU,0603,HOLD,Local decoupling,1
+CarrierFeed,R91230,510R,CRCW0402510RFKED,0402 / 1%,HOLD,Phototransistor bias,1
+CarrierFeed,Q91230,2N7002LT1G,2N7002LT1G,SOT-23,HOLD,Low-side LED switch,1
+CarrierFeed,U91230,VO617A-4,VO617A-4,DIP-4,HOLD,Isolated contact only. Keep both transistor leads inside destination.,1
+CarrierFeed,Q91231,2N7002LT1G,2N7002LT1G,SOT-23,HOLD,OR with the cold status contact,1
+CarrierFeed,R91231,22k,CRCW040222K0FKED,0402 / 1%,HOLD,Bias or logic level,1
+CarrierFeed,Q91232,BSS84-G,BSS84-G,SOT-23,HOLD,Cold bootstrap before SYS5,1
+CarrierFeed,R91232,27k,CRCW040227K0FKED,0402 / 1%,HOLD,Bias or logic level,1
+CarrierFeed,R91233,10k,CRCW040210K0FKED,0402 / 1%,HOLD,Bias or logic level,1
+CarrierFeed,U91011,LTC4286AUK#PBF,LTC4286AUK#PBF,QFN-39+EP,HOLD,20 mV current setting. No serial writes or retry link. Pre-arm before lock. Independent #60 guard remains required.,1
+CarrierFeed,C91201,100n / 100V,C1206C104K1RACTU,1206,HOLD,Local decoupling,1
+CarrierFeed,C91202,1u / 25V,CGA3E1X7R1E105K080AC,0603,HOLD,Local decoupling,1
+CarrierFeed,C91203,1u / 25V,CGA3E1X7R1E105K080AC,0603,HOLD,Local decoupling,1
+CarrierFeed,C91204,22n / C0G 50V,C1206C223J5GACTU,1206,HOLD,Current trip interval,1
+CarrierFeed,R91217,10R,CRCW040210R0FKED,0402 / 1%,HOLD,Gate stopper,1
+CarrierFeed,R91218,4700k,CRCW06034M70FKEA,0603 / 1%,HOLD,Backup gate return,1
+CarrierFeed,R91219,365k,TNPW1206365KBEEA,1206 / 0.1% 25 ppm/K,HOLD,LTC4286 48 V foldback,1
+CarrierFeed,R91220,154k,TNPW0603154KBEEA,0603 / 0.1% 25 ppm/K,HOLD,Power-good pickup threshold,1
+CarrierFeed,R91221,10k,TNPW060310K0BEEA,0603 / 0.1% 25 ppm/K,HOLD,Power-good pickup threshold,1
+CarrierFeed,R91222,4.7k,CRCW04024K70FKED,0402 / 1%,HOLD,Bias or logic level,1
+CarrierFeed,Q91221,2N7002LT1G,2N7002LT1G,SOT-23,HOLD,Independent relay low-side gate,1
+CarrierFeed,D91221,MURS120,MURS120T3G,SMB,HOLD,Relay flyback. Check release time under clamp.,1
+CarrierFeed,R91223,47k,CRCW040247K0FKED,0402 / 1%,HOLD,Bias or logic level,1
+CarrierFeed,R91224,4.7k,CRCW04024K70FKED,0402 / 1%,HOLD,Bias or logic level,1
+CarrierFeed,R91225,4.7R,TNPW12064R70BEEA,1206 / 0.1% 25 ppm/K,HOLD,Collector Kelvin protection at pickup. #60 shielded meter pad.,1
+CarrierFeed,D91225,MURS120,MURS120T3G,SMB,HOLD,Opposed pickup clamp. Meter lands at protected ends.,1
+CarrierFeed,R91226,4.7R,TNPW12064R70BEEA,1206 / 0.1% 25 ppm/K,HOLD,Collector Kelvin protection at pickup. #60 shielded meter pad.,1
+CarrierFeed,D91226,MURS120,MURS120T3G,SMB,HOLD,Opposed pickup clamp. Meter lands at protected ends.,1
+CarrierFeed,R91227,100k,CRCW1206100KFKEA,1206 / 1% 0.25 W,HOLD,Discharge contact output,1
+CarrierFeed,R91228,47k,CRCW040247K0FKED,0402 / 1%,HOLD,Bias or logic level,1
+CarrierFeed,U91222,TLV809EA46DBZR,TLV809EA46DBZR,SOT-23-3,HOLD,"4.63 V hardware veto, nominal 200 ms release delay",1
+CarrierFeed,C91222,100n / 50V,C0603C104K5RACTU,0603,HOLD,Local decoupling,1
+CarrierFeed,U91240,AMC3330DWER,AMC3330DWER,SOIC-16-WB,HOLD,Isolated primary voltage. No load on converter other than its own interface.,1
+CarrierFeed,C91240,1u / 25V,CGA3E1X7R1E105K080AC,0603,HOLD,Isolated sensor bypass. Keep both ends local.,1
+CarrierFeed,C91241,1n / C0G 100V,C0805C102J1GACTU,0805,HOLD,Isolated sensor bypass. Keep both ends local.,1
+CarrierFeed,C91242,100n / 50V,C0603C104K5RACTU,0603,HOLD,Isolated sensor bypass. Keep both ends local.,1
+CarrierFeed,C91243,1n / C0G 100V,C0805C102J1GACTU,0805,HOLD,Isolated sensor bypass. Keep both ends local.,1
+CarrierFeed,C91244,100n / 50V,C0603C104K5RACTU,0603,HOLD,Isolated sensor bypass. Keep both ends local.,1
+CarrierFeed,C91245,1n / C0G 100V,C0805C102J1GACTU,0805,HOLD,Isolated sensor bypass. Keep both ends local.,1
+CarrierFeed,C91246,1u / 25V,CGA3E1X7R1E105K080AC,0603,HOLD,Isolated sensor bypass. Keep both ends local.,1
+CarrierFeed,R91240,4.7k,CRCW04024K70FKED,0402 / 1%,HOLD,Bias or logic level,1
+CarrierFeed,R91241,200k,PLT0805Z2003LST1,0805 / 0.01% 5 ppm/K,HOLD,201 to 1 even when unpowered,1
+CarrierFeed,R91242,1k,PLT0603Z1001LST1,0603 / 0.01% 5 ppm/K,HOLD,Local reference,1
+CarrierFeed,R91243,200k,PLT0805Z2003LST1,0805 / 0.01% 5 ppm/K,HOLD,201 to 1 even when unpowered,1
+CarrierFeed,R91244,1k,PLT0603Z1001LST1,0603 / 0.01% 5 ppm/K,HOLD,Local reference,1
+CarrierFeed,U91241,OPA2388IDGKR,OPA2388IDGKR,VSSOP-8,HOLD,Scaled bus and isolated difference. Calibrate before use.,1
+CarrierFeed,C91247,100n / 50V,C0603C104K5RACTU,0603,HOLD,Local decoupling,1
+CarrierFeed,R91245,10k,PLT0603Z1002LST1,0603 / 0.01% 5 ppm/K,HOLD,Gain eight,1
+CarrierFeed,R91246,70k,PLT0603Z7002LST1,0603 / 0.01% 5 ppm/K,HOLD,Gain eight nominal. Select R91246 against equal voltage before the temperature sweep.,1
+CarrierFeed,R91247,2k,PLT0603Z2001LST1,0603 / 0.01% 5 ppm/K,HOLD,Precision summing bridge,1
+CarrierFeed,R91248,8k,PLT0603Z8001LST1,0603 / 0.01% 5 ppm/K,HOLD,Precision summing bridge,1
+CarrierFeed,R91249,480k,PLT1206Z4803LST1,1206 / 0.01% 5 ppm/K,HOLD,Precision summing bridge,1
+CarrierFeed,R91250,53.3k,PLT0603Z5332LST1,0603 / 0.01% 5 ppm/K,HOLD,Precision summing bridge,1
+CarrierFeed,R91251,2k,PLT0603Z2001LST1,0603 / 0.01% 5 ppm/K,HOLD,Precision summing bridge,1
+CarrierFeed,R91252,8k,PLT0603Z8001LST1,0603 / 0.01% 5 ppm/K,HOLD,Precision summing bridge,1
+CarrierFeed,R91253,48k,PLT0603Z4802LST1,0603 / 0.01% 5 ppm/K,HOLD,Precision summing bridge,1
+CarrierFeed,R91254,1k,TNPW06031K00BEEA,0603 / 0.1% 25 ppm/K,HOLD,Filter receiver noise and switching spikes before qualification,1
+CarrierFeed,C91248,100n / 50V,C0603C104K5RACTU,0603,HOLD,Verify 60 to 140 microseconds at all operating corners,1
+CarrierFeed,R91260,4.7R,TNPW12064R70BEEA,1206 / 0.1% 25 ppm/K,HOLD,Kelvin pickup at shunt,1
+CarrierFeed,R91261,4.7R,TNPW12064R70BEEA,1206 / 0.1% 25 ppm/K,HOLD,Kelvin pickup at shunt,1
+CarrierFeed,D91260,MURS120,MURS120T3G,SMB,HOLD,Opposed differential fault clamp,1
+CarrierFeed,D91261,MURS120,MURS120T3G,SMB,HOLD,Opposed differential fault clamp,1
+CarrierFeed,U91260,INA241A3IDDFR,INA241A3IDDFR,SOT-23-8,HOLD,"50 V/V signed current, midpoint at half supply. Pin 4 grounded.",1
+CarrierFeed,C91260,100n / 50V,C0603C104K5RACTU,0603,HOLD,Local decoupling,1
+CarrierFeed,U91261,TLV9024PWR,TLV9024PWR,TSSOP-14,HOLD,Reverse and excess current clear the arm latch. Coarse drop permits bypass. Fine drop qualifies final loaded proof.,1
+CarrierFeed,C91261,100n / 50V,C0603C104K5RACTU,0603,HOLD,Local decoupling,1
+CarrierFeed,R91262,10.4k,TNPW060310K4BEEA,0603 / 0.1% 25 ppm/K,HOLD,Ratio against live bias,1
+CarrierFeed,R91263,10k,TNPW060310K0BEEA,0603 / 0.1% 25 ppm/K,HOLD,Ratio against live bias,1
+CarrierFeed,R91264,3.57k,TNPW06033K57BEEA,0603 / 0.1% 25 ppm/K,HOLD,Ratio against live bias,1
+CarrierFeed,R91265,10k,TNPW060310K0BEEA,0603 / 0.1% 25 ppm/K,HOLD,Ratio against live bias,1
+CarrierFeed,R91266,10k,TNPW060310K0BEEA,0603 / 0.1% 25 ppm/K,HOLD,Ratio against live bias,1
+CarrierFeed,R91267,18.7k,TNPW060318K7BEEA,0603 / 0.1% 25 ppm/K,HOLD,Ratio against live bias,1
+CarrierFeed,R91268,73.2k,TNPW060373K2BEEA,0603 / 0.1% 25 ppm/K,HOLD,Ratio against live bias,1
+CarrierFeed,R91269,10k,TNPW060310K0BEEA,0603 / 0.1% 25 ppm/K,HOLD,Ratio against live bias,1
+CarrierFeed,R91270,10k,CRCW040210K0FKED,0402 / 1%,HOLD,Bias or logic level,1
+CarrierFeed,R91271,10k,CRCW040210K0FKED,0402 / 1%,HOLD,Bias or logic level,1
+CarrierFeed,U91280,LTC6993HS6-1#TRPBF,LTC6993HS6-1#TRPBF,TSOT-23-6,HOLD,Non-retriggerable limit from the locked break edge,1
+CarrierFeed,C91280,100n / 50V,C0603C104K5RACTU,0603,HOLD,Local decoupling,1
+CarrierFeed,R91280,210k,TNPW0603210KBEEA,0603 / 0.1% 25 ppm/K,HOLD,Program one-shot,1
+CarrierFeed,R91281,715k,TNPW1206715KBEEA,1206 / 0.1% 25 ppm/K,HOLD,DIV code 4,1
+CarrierFeed,R91282,280k,TNPW1206280KBEEA,1206 / 0.1% 25 ppm/K,HOLD,DIV code 4,1
+CarrierFeed,U91283,LTC6993HS6-1#TRPBF,LTC6993HS6-1#TRPBF,TSOT-23-6,HOLD,Non-retriggerable limit from the locked break edge,1
+CarrierFeed,C91283,100n / 50V,C0603C104K5RACTU,0603,HOLD,Local decoupling,1
+CarrierFeed,R91283,124k,TNPW0603124KBEEA,0603 / 0.1% 25 ppm/K,HOLD,Program one-shot,1
+CarrierFeed,R91284,715k,TNPW1206715KBEEA,1206 / 0.1% 25 ppm/K,HOLD,DIV code 4,1
+CarrierFeed,R91285,280k,TNPW1206280KBEEA,1206 / 0.1% 25 ppm/K,HOLD,DIV code 4,1
+CarrierFeed,U91286,SN74AHCT14PWR,SN74AHCT14PWR,TSSOP-14,HOLD,3.3 V host inputs to 5 V Schmitt logic. Default refusal.,1
+CarrierFeed,C91286,100n / 50V,C0603C104K5RACTU,0603,HOLD,Local decoupling,1
+CarrierFeed,R91286,47k,CRCW040247K0FKED,0402 / 1%,HOLD,Bias or logic level,1
+CarrierFeed,R91287,47k,CRCW040247K0FKED,0402 / 1%,HOLD,Bias or logic level,1
+CarrierFeed,R91288,47k,CRCW040247K0FKED,0402 / 1%,HOLD,Bias or logic level,1
+CarrierFeed,U91460,SN74HCS02BQAR,SN74HCS02BQAR,WQFN-14+EP,HOLD,Two live off proofs and stuck-high veto,1
+CarrierFeed,C91460,100n / 50V,C0603C104K5RACTU,0603,HOLD,Local decoupling,1
+CarrierFeed,U91461,SN74HCS21PWR,SN74HCS21PWR,TSSOP-14,HOLD,Make the relay and verify LTC power-good before break,1
+CarrierFeed,C91461,100n / 50V,C0603C104K5RACTU,0603,HOLD,Local decoupling,1
+CarrierFeed,U91462,SN74HCS21PWR,SN74HCS21PWR,TSSOP-14,HOLD,Asynchronous loss of run authority,1
+CarrierFeed,C91462,100n / 50V,C0603C104K5RACTU,0603,HOLD,Local decoupling,1
+CarrierFeed,U91463,SN74HCS74BQAR,SN74HCS74BQAR,WQFN-14+EP,HOLD,Arm edge and persistent cold lock. Only loss of SYS5 reset clears lock.,1
+CarrierFeed,C91463,100n / 50V,C0603C104K5RACTU,0603,HOLD,Local decoupling,1
+CarrierFeed,U91464,SN74HCS08BQAR,SN74HCS08BQAR,WQFN-14+EP,HOLD,Relay pilot and qualified witnesses,1
+CarrierFeed,C91464,100n / 50V,C0603C104K5RACTU,0603,HOLD,Local decoupling,1
+CarrierFeed,U91465,SN74HCS32BQAR,SN74HCS32BQAR,WQFN-14+EP,HOLD,Only the completed transfer substitutes for live pole proofs,1
+CarrierFeed,C91465,100n / 50V,C0603C104K5RACTU,0603,HOLD,Local decoupling,1
+CarrierFeed,U91466,SN74HCS21PWR,SN74HCS21PWR,TSSOP-14,HOLD,Hardwired make and timed bypass,1
+CarrierFeed,C91466,100n / 50V,C0603C104K5RACTU,0603,HOLD,Local decoupling,1
+CarrierFeed,U91467,SN74HCS21PWR,SN74HCS21PWR,TSSOP-14,HOLD,"Both conducting poles, low loaded drop and actual bypass",1
+CarrierFeed,C91467,100n / 50V,C0603C104K5RACTU,0603,HOLD,Local decoupling,1
+CarrierFeed,U91468,SN74HCS74BQAR,SN74HCS74BQAR,WQFN-14+EP,HOLD,"Fresh qualified front, loss of a required proof is final",1
+CarrierFeed,C91468,100n / 50V,C0603C104K5RACTU,0603,HOLD,Local decoupling,1
+CarrierFeed,U91469,SN74HCS08BQAR,SN74HCS08BQAR,WQFN-14+EP,HOLD,Veto re-entry and gate the station heartbeat,1
+CarrierFeed,C91469,100n / 50V,C0603C104K5RACTU,0603,HOLD,Local decoupling,1
+CarrierFeed,U91470,SN74HCS14BQAR,SN74HCS14BQAR,WQFN-14+EP,HOLD,Power-good sense and buffered 5 V validity. Ioff host receivers required.,1
+CarrierFeed,C91470,100n / 50V,C0603C104K5RACTU,0603,HOLD,Local decoupling,1
+CarrierFeed,R91299,DNP / inhibit,DNP,Open lands,DNP,Independent run-pair inhibit,0
+CarrierFeed,R91298,47k,CRCW040247K0FKED,0402 / 1%,HOLD,Bias or logic level,1
+CarrierFeed,U91480,ATTINY1627-MUR,ATTINY1627-MUR,VQFN-24+EP,HOLD,State supervision only. Hardware gates and timeouts act independently.,1
+CarrierFeed,C91480,100n / 50V,C0603C104K5RACTU,0603,HOLD,Local decoupling,1
+CarrierFeed,R91480,47k,CRCW040247K0FKED,0402 / 1%,HOLD,Bias or logic level,1
+CarrierFeed,R91481,47k,CRCW040247K0FKED,0402 / 1%,HOLD,Bias or logic level,1
+CarrierFeed,R91482,47k,CRCW040247K0FKED,0402 / 1%,HOLD,Bias or logic level,1
+CarrierFeed,R91483,47k,CRCW040247K0FKED,0402 / 1%,HOLD,Bias or logic level,1
+CarrierFeed,R91484,47k,CRCW040247K0FKED,0402 / 1%,HOLD,Bias or logic level,1
+CarrierFeed,R91485,47k,CRCW040247K0FKED,0402 / 1%,HOLD,Bias or logic level,1
+CarrierFeed,R91486,47k,CRCW040247K0FKED,0402 / 1%,HOLD,Bias or logic level,1
+CarrierFeed,R91487,47k,CRCW040247K0FKED,0402 / 1%,HOLD,Bias or logic level,1
+CarrierFeed,R91488,10k,CRCW040210K0FKED,0402 / 1%,HOLD,Limit residual C91248 current if the ADC supply collapses,1
+CarrierFeed,R91489,20k,CRCW040220K0FKED,0402 / 1%,HOLD,Bias or logic level,1
 Rail5,U91002,TPSM843A26RDGR,TPSM843A26RDGR,Catalog candidate,HOLD,"16 A integrated-inductor buck, RDG-25. Keep BP5, SW and BOOT open. Sense output at positive filter and Kelvin return.",1
 Rail5,R91501,68k1 DNP,DNP,Leave absent,DNP,Physical inhibit,0
 Rail5,R91502,10k0,TNPW060310K0BEEA,0.1% 25 ppm/K. Require 1% total.,HOLD,"Setpoint, control or bias",1
@@ -104,24 +294,569 @@ Rail10V5,C91711,22u,OPEN,"X7R 25 V, bias and RMS qualification open",HOLD,Local 
 Rail10V5,C91712,22u,OPEN,"X7R 25 V, bias and RMS qualification open",HOLD,Local capacitance,1
 Rail10V5,C91713,22u,OPEN,"X7R 25 V, bias and RMS qualification open",HOLD,Local capacitance,1
 Rail10V5,C91714,100n,OPEN,"X7R 25 V, bias and RMS qualification open",HOLD,Local capacitance,1
-ColdSwitch,R91101,5m6   1% total,OPEN,"5.6 mΩ Kelvin, ±1% total, ≥1 W hot",HOLD,Kelvin sense at lands 5.6 mΩ. Include TCR in 1%. ≥1 W hot. See LM5069 section 7.5.,1
-ColdSwitch,Q91109,BSC035N10NS5,BSC035N10NS5ATMA1,SOA HOLD. Check VDS/I/t at maximum case temperature. Linear operation may require a different package.,HOLD,"Check hot linear SOA, avalanche and forced-off transient before selecting this switch. 100 V N channel. 1–3 source, 4 gate, 5 drain pad. Gate referenced to source. Independently verify bypass and pulse stresses.",1
-ColdSwitch,U91101,LM5069MM-1/NOPB,LM5069MM-1/NOPB,Catalog candidate,HOLD,"9–80 V latch-off hot swap. This stage closes before precharge. It never regulates bus transfer current. Challenge insertion time, gate charge and short SOA.",1
-ColdSwitch,R91102,27k4,OPEN,"0.1% total for window arms and PWR, 1% elsewhere. Check voltage stress.",HOLD,"Bias, timing or discharge",1
-ColdSwitch,C91101,10n,OPEN,10 nF C0G ±10% total incl temperature and DC bias.,HOLD,Insertion and fault timer,1
-ColdSwitch,C91102,100n 100V,OPEN,"100 nF X7R 100 V for raw, 25 V for RUN12. Verify actual stress.",HOLD,Local bypass,1
-ColdSwitch,R91103,27k4,OPEN,"0.1% total for window arms and PWR, 1% elsewhere. Check voltage stress.",HOLD,"Bias, timing or discharge",1
-ColdSwitch,R91104,10k0,OPEN,"0.1% total for window arms and PWR, 1% elsewhere. Check voltage stress.",HOLD,"Bias, timing or discharge",1
-ColdSwitch,R91107,124k,OPEN,"0.1% total for window arms and PWR, 1% elsewhere. Check voltage stress.",HOLD,"Bias, timing or discharge",1
-ColdSwitch,R91108,10k0,OPEN,"0.1% total for window arms and PWR, 1% elsewhere. Check voltage stress.",HOLD,"Bias, timing or discharge",1
-ColdSwitch,R91105,100k,OPEN,"0.1% total for window arms and PWR, 1% elsewhere. Check voltage stress.",HOLD,"Bias, timing or discharge",1
-ColdSwitch,Q91101,BSC035N10NS5,BSC035N10NS5ATMA1,100 V switch. Gate and hot SOA unqualified.,HOLD,"100 V N channel. 1–3 source, 4 gate, 5 drain pad. Gate referenced to source. Independently verify bypass and pulse stresses.",1
-ColdSwitch,Q91102,BSC035N10NS5,BSC035N10NS5ATMA1,100 V switch. Gate and hot SOA unqualified.,HOLD,"100 V N channel. 1–3 source, 4 gate, 5 drain pad. Gate referenced to source. Independently verify bypass and pulse stresses.",1
-ColdSwitch,Q91103,BSC035N10NS5,BSC035N10NS5ATMA1,100 V switch. Gate and hot SOA unqualified.,HOLD,"100 V N channel. 1–3 source, 4 gate, 5 drain pad. Gate referenced to source. Independently verify bypass and pulse stresses.",1
-ColdSwitch,Q91104,BSC035N10NS5,BSC035N10NS5ATMA1,100 V switch. Gate and hot SOA unqualified.,HOLD,"100 V N channel. 1–3 source, 4 gate, 5 drain pad. Gate referenced to source. Independently verify bypass and pulse stresses.",1
-ColdSwitch,Q91106,BSC035N10NS5,BSC035N10NS5ATMA1,100 V switch. Gate and hot SOA unqualified.,HOLD,"100 V N channel. 1–3 source, 4 gate, 5 drain pad. Gate referenced to source. Independently verify bypass and pulse stresses.",1
-ColdSwitch,R91106,12 Ω   ±5%,OPEN,"12 Ω ±5%, pulse target ≥1 J, check stalled and short stress",HOLD,"Bypass only after differential proof. Qualify pulse energy, fault loads, thermal rise and retry lockout.",1
-ColdSwitch,R91109,47k,OPEN,"0.1% total for window arms and PWR, 1% elsewhere. Check voltage stress.",HOLD,"Bias, timing or discharge",1
-ColdSwitch,R91110,47k,OPEN,"0.1% total for window arms and PWR, 1% elsewhere. Check voltage stress.",HOLD,"Bias, timing or discharge",1
-ColdSwitch,R91111,47k,OPEN,"0.1% total for window arms and PWR, 1% elsewhere. Check voltage stress.",HOLD,"Bias, timing or discharge",1
-ColdSwitch,X91100,Timed cold gate and isolation,OPEN,Engineering requirement only,HOLD,Self-powered with galvanic interfaces to the primary guard and the secondary interlock. DC floating gate drives at each common source. Latch open on any transfer request until complete reset.,1
+ColdSwitch,R91101,5m6 / 0.5%,WSL25125L600DEA,2512,HOLD,5.6 mΩ at pads. Two independent Kelvin pickups. Require ±1% installed.,1
+ColdSwitch,C91102,220n / 100V,C1206C224K1RACTU,1206,HOLD,Only directly attached raw capacitor at the head,1
+ColdSwitch,D91101,SMCJ33A,SMCJ33A-E3/57T,SMC,HOLD,Interruption clamp. Key and upstream reverse barrier remain mandatory.,1
+ColdSwitch,Q91109,IPB020N10N5LF,IPB020N10N5LFATMA1,D2PAK-3,HOLD,Linear-rated pass FET. Tab is live drain. Verify pulsed SOA at measured case.,1
+ColdSwitch,R91112,4700k,CRCW06034M70FKEA,0603 / 1%,HOLD,Backup gate return after controller loss,1
+ColdSwitch,Q91101,BSC035N10NS5,BSC035N10NS5ATMA1,PG-TDSON-8,HOLD,Opposed N-channel switch,1
+ColdSwitch,Q91102,BSC035N10NS5,BSC035N10NS5ATMA1,PG-TDSON-8,HOLD,Opposed N-channel switch,1
+ColdSwitch,Q91106,BSC035N10NS5,BSC035N10NS5ATMA1,PG-TDSON-8,HOLD,Timed precharge bypass,1
+ColdSwitch,Q91103,BSC035N10NS5,BSC035N10NS5ATMA1,PG-TDSON-8,HOLD,Opposed N-channel switch,1
+ColdSwitch,Q91104,BSC035N10NS5,BSC035N10NS5ATMA1,PG-TDSON-8,HOLD,Opposed N-channel switch,1
+ColdSwitch,R91109,47k,CRCW040247K0FKED,0402 / 1%,HOLD,Source-referenced passive turnoff,1
+ColdSwitch,R91110,47k,CRCW040247K0FKED,0402 / 1%,HOLD,Source-referenced passive turnoff,1
+ColdSwitch,R91111,47k,CRCW040247K0FKED,0402 / 1%,HOLD,Source-referenced passive turnoff,1
+ColdSwitch,R91113,47k,CRCW040247K0FKED,0402 / 1%,HOLD,Source-referenced passive turnoff,1
+ColdSwitch,R91114,47k,CRCW040247K0FKED,0402 / 1%,HOLD,Source-referenced passive turnoff,1
+ColdSwitch,R91106,12 Ω / 5%,LTO100F12R00JTE3,TO-247,HOLD,Series energy absorption pending installed pulse and temperature proof,1
+ColdSwitch,U91101,LM5069MM-1/NOPB,LM5069MM-1/NOPB,VSSOP-10,HOLD,"Latched hot-swap protection, private to starter side",1
+ColdSwitch,R91102,27k4,TNPW060327K4BEEA,0603 / 0.1% 25 ppm/K,HOLD,Set pass power,1
+ColdSwitch,C91101,22n / C0G 50V,C1206C223J5GACTU,1206,HOLD,Insertion and fault time,1
+ColdSwitch,R91105,10k,CRCW040210K0FKED,0402 / 1%,HOLD,Bias or logic level,1
+ColdSwitch,U91300,TPSI3123DVXR,TPSI3123DVXR,SO-MOD-16,HOLD,"Gate, local energy and returned measurements. VSSS goes only to the switch source.",1
+ColdSwitch,C91300,2u2 / 16V,C0805C225K4RACTU,0805,HOLD,Local decoupling,1
+ColdSwitch,C91301,1u / 50V,C1206C105K5RACTU,1206,HOLD,Floating upper drive reservoir,1
+ColdSwitch,C91302,4u7 / 25V,C1206C475K3RACTU,1206,HOLD,Floating lower drive reservoir,1
+ColdSwitch,R91300,499k,TNPW1206499KBEEA,1206 / 0.1% 25 ppm/K,HOLD,Set returned alarm timing,1
+ColdSwitch,R91301,4.7k,CRCW04024K70FKED,0402 / 1%,HOLD,Bias or logic level,1
+ColdSwitch,R91302,4.7k,CRCW04024K70FKED,0402 / 1%,HOLD,Bias or logic level,1
+ColdSwitch,R91303,4.7R,CRCW06034R70FKEA,0603 / 1%,HOLD,Gate isolation,1
+ColdSwitch,R91304,4.7R,CRCW06034R70FKEA,0603 / 1%,HOLD,Gate isolation,1
+ColdSwitch,Q91300,BSS84-G,BSS84-G,SOT-23,HOLD,Pulse reservoir only when driver returns low,1
+ColdSwitch,R91305,2.2k,CRCW04022K20FKED,0402 / 1%,HOLD,Limit VDDM auxiliary draw,1
+ColdSwitch,C91303,2u2 / 16V,C0805C225K4RACTU,0805,HOLD,Floating off-test reservoir,1
+ColdSwitch,R91306,22R,CRCW040222R0FKED,0402 / 1%,HOLD,Charge the drain above its own source to test the channel,1
+ColdSwitch,R91307,22k,CRCW040222K0FKED,0402 / 1%,HOLD,Maintain a test current in the conducting state,1
+ColdSwitch,D91300,BAV99,BAV99LT1G,SOT-23,HOLD,Unidirectional proof current,1
+ColdSwitch,R91308,22k,CRCW040222K0FKED,0402 / 1%,HOLD,Divide drain witness,1
+ColdSwitch,R91309,33k,CRCW040233K0FKED,0402 / 1%,HOLD,Return to midpoint,1
+ColdSwitch,R91310,22R,CRCW040222R0FKED,0402 / 1%,HOLD,Charge the drain above its own source to test the channel,1
+ColdSwitch,R91311,22k,CRCW040222K0FKED,0402 / 1%,HOLD,Maintain a test current in the conducting state,1
+ColdSwitch,D91301,BAV99,BAV99LT1G,SOT-23,HOLD,Unidirectional proof current,1
+ColdSwitch,R91312,22k,CRCW040222K0FKED,0402 / 1%,HOLD,Divide drain witness,1
+ColdSwitch,R91313,33k,CRCW040233K0FKED,0402 / 1%,HOLD,Return to midpoint,1
+ColdSwitch,U91320,TPSI3123DVXR,TPSI3123DVXR,SO-MOD-16,HOLD,"Gate, local energy and returned measurements. VSSS goes only to the switch source.",1
+ColdSwitch,C91320,2u2 / 16V,C0805C225K4RACTU,0805,HOLD,Local decoupling,1
+ColdSwitch,C91321,1u / 50V,C1206C105K5RACTU,1206,HOLD,Floating upper drive reservoir,1
+ColdSwitch,C91322,4u7 / 25V,C1206C475K3RACTU,1206,HOLD,Floating lower drive reservoir,1
+ColdSwitch,R91320,499k,TNPW1206499KBEEA,1206 / 0.1% 25 ppm/K,HOLD,Set returned alarm timing,1
+ColdSwitch,R91321,4.7k,CRCW04024K70FKED,0402 / 1%,HOLD,Bias or logic level,1
+ColdSwitch,R91322,4.7k,CRCW04024K70FKED,0402 / 1%,HOLD,Bias or logic level,1
+ColdSwitch,R91323,4.7R,CRCW06034R70FKEA,0603 / 1%,HOLD,Gate isolation,1
+ColdSwitch,R91324,4.7R,CRCW06034R70FKEA,0603 / 1%,HOLD,Gate isolation,1
+ColdSwitch,Q91320,BSS84-G,BSS84-G,SOT-23,HOLD,Pulse reservoir only when driver returns low,1
+ColdSwitch,R91325,2.2k,CRCW04022K20FKED,0402 / 1%,HOLD,Limit VDDM auxiliary draw,1
+ColdSwitch,C91323,2u2 / 16V,C0805C225K4RACTU,0805,HOLD,Floating off-test reservoir,1
+ColdSwitch,R91326,22R,CRCW040222R0FKED,0402 / 1%,HOLD,Charge the drain above its own source to test the channel,1
+ColdSwitch,R91327,22k,CRCW040222K0FKED,0402 / 1%,HOLD,Maintain a test current in the conducting state,1
+ColdSwitch,D91320,BAV99,BAV99LT1G,SOT-23,HOLD,Unidirectional proof current,1
+ColdSwitch,R91328,22k,CRCW040222K0FKED,0402 / 1%,HOLD,Divide drain witness,1
+ColdSwitch,R91329,33k,CRCW040233K0FKED,0402 / 1%,HOLD,Return to midpoint,1
+ColdSwitch,R91330,22R,CRCW040222R0FKED,0402 / 1%,HOLD,Charge the drain above its own source to test the channel,1
+ColdSwitch,R91331,22k,CRCW040222K0FKED,0402 / 1%,HOLD,Maintain a test current in the conducting state,1
+ColdSwitch,D91321,BAV99,BAV99LT1G,SOT-23,HOLD,Unidirectional proof current,1
+ColdSwitch,R91332,22k,CRCW040222K0FKED,0402 / 1%,HOLD,Divide drain witness,1
+ColdSwitch,R91333,33k,CRCW040233K0FKED,0402 / 1%,HOLD,Return to midpoint,1
+ColdSwitch,U91340,TPSI3120DVXR,TPSI3120DVXR,SO-MOD-16,HOLD,"Gate, local energy and returned measurements. VSSS goes only to the switch source.",1
+ColdSwitch,C91340,2u2 / 16V,C0805C225K4RACTU,0805,HOLD,Local decoupling,1
+ColdSwitch,C91341,1u / 50V,C1206C105K5RACTU,1206,HOLD,Floating upper drive reservoir,1
+ColdSwitch,C91342,4u7 / 25V,C1206C475K3RACTU,1206,HOLD,Floating lower drive reservoir,1
+ColdSwitch,R91340,499k,TNPW1206499KBEEA,1206 / 0.1% 25 ppm/K,HOLD,Set returned alarm timing,1
+ColdSwitch,R91341,4.7k,CRCW04024K70FKED,0402 / 1%,HOLD,Bias or logic level,1
+ColdSwitch,R91342,4.7k,CRCW04024K70FKED,0402 / 1%,HOLD,Bias or logic level,1
+ColdSwitch,R91343,10R,CRCW040210R0FKED,0402 / 1%,HOLD,Gate stopper,1
+ColdSwitch,R91344,330k,TNPW1206330KBEEA,1206 / 0.1% 25 ppm/K,HOLD,Gate measurement,1
+ColdSwitch,R91345,10k,TNPW060310K0BEEA,0603 / 0.1% 25 ppm/K,HOLD,Gate measurement,1
+ColdSwitch,R91346,4.02k,CRCW12064K02FKEA,1206 / 1% 0.25 W,HOLD,Limit high differential,1
+ColdSwitch,R91347,4.02k,CRCW12064K02FKEA,1206 / 1% 0.25 W,HOLD,Limit high differential,1
+ColdSwitch,R91348,1M,CRCW06031M00FKEA,0603 / 1%,HOLD,Advance 310 mV threshold,1
+ColdSwitch,D91340,BAV99,BAV99LT1G,SOT-23,HOLD,Four series junctions clamp bypass comparator,1
+ColdSwitch,D91341,BAV99,BAV99LT1G,SOT-23,HOLD,Four series junctions clamp bypass comparator,1
+ColdSwitch,R91349,4.7k,CRCW04024K70FKED,0402 / 1%,HOLD,Bias or logic level,1
+ColdSwitch,R91103,27k4,TNPW060327K4BEEA,0603 / 0.1% 25 ppm/K,HOLD,Controller window,1
+ColdSwitch,R91104,10k0,TNPW060310K0BEEA,0603 / 0.1% 25 ppm/K,HOLD,Controller window,1
+ColdSwitch,R91107,124k,TNPW0603124KBEEA,0603 / 0.1% 25 ppm/K,HOLD,Controller window,1
+ColdSwitch,R91108,10k0,TNPW060310K0BEEA,0603 / 0.1% 25 ppm/K,HOLD,Controller window,1
+ColdSwitch,R91117,100R,CRCW2512100RFKEG,2512 / 1% 1 W,HOLD,Dissipation split and input charge limit,1
+ColdSwitch,C91117,1u / 100V,C1210C105K1RACTU,1210,HOLD,Local decoupling,1
+ColdSwitch,D91117,BAV99,BAV99LT1G,SOT-23,HOLD,Limit reverse LDO stress during drop,1
+ColdSwitch,U91102,TPS7A1650DRBR,TPS7A1650DRBR,VSON-8+EP,HOLD,Local linear protection bias only. Exports no supply.,1
+ColdSwitch,C91118,10u / 16V,CGA5L1X7R1C106K160AC,1206,HOLD,Local decoupling,1
+ColdSwitch,R91118,100k,CRCW0603100KFKEA,0603 / 1%,HOLD,Bias or logic level,1
+ColdSwitch,R91119,100k,CRCW0603100KFKEA,0603 / 1%,HOLD,Bias or logic level,1
+ColdSwitch,R91120,2.2k,CRCW04022K20FKED,0402 / 1%,HOLD,Bleed control bias,1
+ColdSwitch,U91103,TLV809EA46DBZR,TLV809EA46DBZR,SOT-23-3,HOLD,"4.63 V hardware veto, nominal 200 ms release delay",1
+ColdSwitch,C91103,100n / 50V,C0603C104K5RACTU,0603,HOLD,Local decoupling,1
+ColdSwitch,D91118,BAV199,BAV199LT1G,SOT-23,HOLD,Low leakage isolation of the held raw bias from the released dock.,1
+ColdSwitch,Q91120,DN2540,DN2540N8-G,SOT-89,HOLD,Self-biased discharge when the dock is open. A short must be contained.,1
+ColdSwitch,R91121,180R / fusible,NFR25H0001800JR500,Axial NFR25H,HOLD,Self-biased current feedback. Fusible grade for DN2540 short. Qualify complete failure waveform.,1
+ColdSwitch,R91380,4.7R,TNPW12064R70BEEA,1206 / 0.1% 25 ppm/K,HOLD,Kelvin pickup at shunt,1
+ColdSwitch,R91381,4.7R,TNPW12064R70BEEA,1206 / 0.1% 25 ppm/K,HOLD,Kelvin pickup at shunt,1
+ColdSwitch,D91380,MURS120,MURS120T3G,SMB,HOLD,Opposed differential fault clamp,1
+ColdSwitch,D91381,MURS120,MURS120T3G,SMB,HOLD,Opposed differential fault clamp,1
+ColdSwitch,U91380,INA241A3IDDFR,INA241A3IDDFR,SOT-23-8,HOLD,"50 V/V signed current, midpoint at half supply. Pin 4 grounded.",1
+ColdSwitch,C91380,100n / 50V,C0603C104K5RACTU,0603,HOLD,Local decoupling,1
+ColdSwitch,R91382,10k,PLT0603Z1002LST1,0603 / 0.01% 5 ppm/K,HOLD,Zero boundary,1
+ColdSwitch,R91383,432R,PLT0603Z4320LST1,0603 / 0.01% 5 ppm/K,HOLD,±52.9 mV window about half bias,1
+ColdSwitch,R91384,10k,PLT0603Z1002LST1,0603 / 0.01% 5 ppm/K,HOLD,Zero boundary,1
+ColdSwitch,U91381,TLV9022DDFR,TLV9022DDFR,SOT-23-8,HOLD,Independent current window. Includes live bias. Neither contact nor pole proof.,1
+ColdSwitch,C91381,100n / 50V,C0603C104K5RACTU,0603,HOLD,Local decoupling,1
+ColdSwitch,R91385,4.7k,CRCW06034K70FKEA,0603 / 1%,HOLD,Bias or logic level,1
+ColdSwitch,R91386,100k,TNPW0603100KBEEA,0603 / 0.1% 25 ppm/K,HOLD,"Input sample, high ratio for loss of bias",1
+ColdSwitch,R91387,750R,TNPW0603750RBEEA,0603 / 0.1% 25 ppm/K,HOLD,Limit unpowered pin,1
+ColdSwitch,R91388,1.5k,CRCW25121K50FKEG,2512 / 1% 1 W,HOLD,Wet K2501 NC only while cold,1
+ColdSwitch,R91389,680R,CRCW2512680RFKEG,2512 / 1% 1 W,HOLD,Pilot return to raw negative,1
+ColdSwitch,Q91380,2N7002LT1G,2N7002LT1G,SOT-23,HOLD,Low means NC link present,1
+ColdSwitch,R91390,10k,CRCW040210K0FKED,0402 / 1%,HOLD,Bias or logic level,1
+ColdSwitch,R91391,10R,CRCW120610R0FKEA,1206 / 1% 0.25 W,HOLD,Reflected current sample,1
+ColdSwitch,R91392,10R,CRCW120610R0FKEA,1206 / 1% 0.25 W,HOLD,Pulse feed impedance,1
+ColdSwitch,C91382,10u / 16V,CGA5L1X7R1C106K160AC,1206,HOLD,Short test pulse buffer,1
+ColdSwitch,Q91390,2N7002LT1G,2N7002LT1G,SOT-23,HOLD,Software-bounded excitation of one probe,1
+ColdSwitch,R91393,47k,CRCW040247K0FKED,0402 / 1%,HOLD,Bias or logic level,1
+ColdSwitch,T91390,78601/9C,78601/9C,DIL-4,HOLD,"One short pulse from raw bias only, no supply on the far side.",1
+ColdSwitch,D91390,BAV99,BAV99LT1G,SOT-23,HOLD,Magnetizing reset,1
+ColdSwitch,R91395,220R,CRCW0402220RFKED,0402 / 1%,HOLD,Witness burden,1
+ColdSwitch,D91394,BAV99,BAV99LT1G,SOT-23,HOLD,Report either short through the transformer,1
+ColdSwitch,D91395,BAV99,BAV99LT1G,SOT-23,HOLD,Report either short through the transformer,1
+ColdSwitch,Q91391,2N7002LT1G,2N7002LT1G,SOT-23,HOLD,Software-bounded excitation of one probe,1
+ColdSwitch,R91394,47k,CRCW040247K0FKED,0402 / 1%,HOLD,Bias or logic level,1
+ColdSwitch,T91391,78601/9C,78601/9C,DIL-4,HOLD,"One short pulse from raw bias only, no supply on the far side.",1
+ColdSwitch,D91391,BAV99,BAV99LT1G,SOT-23,HOLD,Magnetizing reset,1
+ColdSwitch,R91396,220R,CRCW0402220RFKED,0402 / 1%,HOLD,Witness burden,1
+ColdSwitch,D91396,BAV99,BAV99LT1G,SOT-23,HOLD,Report either short through the transformer,1
+ColdSwitch,D91397,BAV99,BAV99LT1G,SOT-23,HOLD,Report either short through the transformer,1
+ColdSwitch,U91360,SN74HCS02BQAR,SN74HCS02BQAR,WQFN-14+EP,HOLD,Both switches per pole tested separately. NC pilot admits only a first edge.,1
+ColdSwitch,C91360,100n / 50V,C0603C104K5RACTU,0603,HOLD,Local decoupling,1
+ColdSwitch,U91361,SN74HCS21PWR,SN74HCS21PWR,TSSOP-14,HOLD,Hardware loss clear and four returned on tests,1
+ColdSwitch,C91361,100n / 50V,C0603C104K5RACTU,0603,HOLD,Local decoupling,1
+ColdSwitch,U91362,SN74HCS74BQAR,SN74HCS74BQAR,WQFN-14+EP,HOLD,Edge admission and late bypass latch. Both clear on lock.,1
+ColdSwitch,C91362,100n / 50V,C0603C104K5RACTU,0603,HOLD,Local decoupling,1
+ColdSwitch,U91363,SN74HCS08BQAR,SN74HCS08BQAR,WQFN-14+EP,HOLD,No bypass without pair. Coupled loss clear.,1
+ColdSwitch,C91363,100n / 50V,C0603C104K5RACTU,0603,HOLD,Local decoupling,1
+ColdSwitch,U91364,SN74HCS14BQAR,SN74HCS14BQAR,WQFN-14+EP,HOLD,Invert lock and gate confirmation. Stagger cold-side wake-up only.,1
+ColdSwitch,C91364,100n / 50V,C0603C104K5RACTU,0603,HOLD,Local decoupling,1
+ColdSwitch,U91365,SN74HCS21PWR,SN74HCS21PWR,TSSOP-14,HOLD,Allow negative remote after proof only,1
+ColdSwitch,C91365,100n / 50V,C0603C104K5RACTU,0603,HOLD,Local decoupling,1
+ColdSwitch,U91366,SN74HCS21PWR,SN74HCS21PWR,TSSOP-14,HOLD,"Active locked witness from either pole, requires bias and cold zero",1
+ColdSwitch,C91366,100n / 50V,C0603C104K5RACTU,0603,HOLD,Local decoupling,1
+ColdSwitch,R91199,DNP / inhibit,DNP,Open lands,DNP,Physical inhibit before cold pole drivers,0
+ColdSwitch,R91198,47k,CRCW040247K0FKED,0402 / 1%,HOLD,Bias or logic level,1
+ColdSwitch,R91360,47k,CRCW040247K0FKED,0402 / 1%,HOLD,Bias or logic level,1
+ColdSwitch,R91361,47k,CRCW040247K0FKED,0402 / 1%,HOLD,Bias or logic level,1
+ColdSwitch,R91362,47k,CRCW040247K0FKED,0402 / 1%,HOLD,Bias or logic level,1
+ColdSwitch,R91363,47k,CRCW040247K0FKED,0402 / 1%,HOLD,Bias or logic level,1
+ColdSwitch,R91364,47k,CRCW040247K0FKED,0402 / 1%,HOLD,Bias or logic level,1
+ColdSwitch,U91367,SN74HCS32BQAR,SN74HCS32BQAR,WQFN-14+EP,HOLD,Cold stall expiry independent of CPU. After pickup require low current until bypass.,1
+ColdSwitch,C91367,100n / 50V,C0603C104K5RACTU,0603,HOLD,Local decoupling,1
+ColdSwitch,U91368,LTC6993HS6-1#TRPBF,LTC6993HS6-1#TRPBF,TSOT-23-6,HOLD,Only 65.536 ms to near-zero after the admission edge,1
+ColdSwitch,C91368,100n / 50V,C0603C104K5RACTU,0603,HOLD,Local decoupling,1
+ColdSwitch,R91350,100k,TNPW0603100KBEEA,0603 / 0.1% 25 ppm/K,HOLD,Set 2 µs base,1
+ColdSwitch,R91351,649k,TNPW1206649KBEEA,1206 / 0.1% 25 ppm/K,HOLD,DIV code 5,1
+ColdSwitch,R91352,340k,TNPW1206340KBEEA,1206 / 0.1% 25 ppm/K,HOLD,DIV code 5,1
+ColdSwitch,R91353,47k,CRCW040247K0FKED,0402 / 1%,HOLD,Stagger high-current driver power-up,1
+ColdSwitch,C91353,1u / 25V,CGA3E1X7R1E105K080AC,0603,HOLD,Delayed gate-bias wake. PGOOD still required for all three.,1
+ColdSwitch,R91354,47k,CRCW040247K0FKED,0402 / 1%,HOLD,Stagger high-current driver power-up,1
+ColdSwitch,C91354,1u / 25V,CGA3E1X7R1E105K080AC,0603,HOLD,Delayed gate-bias wake. PGOOD still required for all three.,1
+ColdSwitch,U91370,ATTINY1627-MUR,ATTINY1627-MUR,VQFN-24+EP,HOLD,Manual-cycle-only cold startup timing and live test pulses,1
+ColdSwitch,C91370,100n / 50V,C0603C104K5RACTU,0603,HOLD,Local decoupling,1
+ColdSwitch,R91371,510R,CRCW0402510RFKED,0402 / 1%,HOLD,Phototransistor bias,1
+ColdSwitch,Q91371,2N7002LT1G,2N7002LT1G,SOT-23,HOLD,Low-side LED switch,1
+ColdSwitch,U91371,VO617A-4,VO617A-4,DIP-4,HOLD,Isolated contact only. Keep both transistor leads inside destination.,1
+ColdSwitch,R91372,510R,CRCW0402510RFKED,0402 / 1%,HOLD,Phototransistor bias,1
+ColdSwitch,Q91372,2N7002LT1G,2N7002LT1G,SOT-23,HOLD,Low-side LED switch,1
+ColdSwitch,U91372,VO617A-4,VO617A-4,DIP-4,HOLD,Isolated contact only. Keep both transistor leads inside destination.,1
+ColdSwitch,U91373,ISO6741FDWR,ISO6741FDWR,SOIC-16-WB,HOLD,Default-low channels. No positive proof when either supply is absent. Lock is return channel D.,1
+ColdSwitch,C91373,100n / 50V,C0603C104K5RACTU,0603,HOLD,Local decoupling,1
+ColdSwitch,C91374,100n / 50V,C0603C104K5RACTU,0603,HOLD,Local decoupling,1
+ColdSwitch,R91375,22k,CRCW040222K0FKED,0402 / 1%,HOLD,Bias or logic level,1
+ColdSwitch,R91376,22k,CRCW040222K0FKED,0402 / 1%,HOLD,Bias or logic level,1
+ColdSwitch,R91377,22k,CRCW040222K0FKED,0402 / 1%,HOLD,Bias or logic level,1
+TapWitness,U97300,AMC3330DWER,AMC3330DWER,SOIC-16-WB,HOLD,Isolated differential voltage across the open starter pair. No external load on LDO.,1
+TapWitness,R9682,8.2k,CRCW12068K20FKEA,1% 0.25 W,HOLD,Bleed the actual head pins after withdrawal,1
+TapWitness,C97307,1n,C0603C102K5RACTU,0603,HOLD,Differential input filter,1
+TapWitness,R97300,68.1k,TNPW060368K1BEEA,0.1% 25 ppm/K,HOLD,Upper leg 1 of 2 • limited with one part short,1
+TapWitness,R97301,68.1k,TNPW060368K1BEEA,0.1% 25 ppm/K,HOLD,Upper leg 2 of 2,1
+TapWitness,R97302,2k,TNPW06032K00BEEA,0.1% 25 ppm/K,HOLD,Parallel lower legs • limited with one open,1
+TapWitness,R97303,2k,TNPW06032K00BEEA,0.1% 25 ppm/K,HOLD,Parallel lower legs • limited with one open,1
+TapWitness,C97300,1u,CGA3E1X7R1E105K080AC,0603,HOLD,Isolation bypass • keep each return local,1
+TapWitness,C97301,1n,C0603C102K5RACTU,0603,HOLD,Isolation bypass • keep each return local,1
+TapWitness,C97302,100n / C0G 50V,C3216NP01H104J160AA,1206,HOLD,HLDO output bypass • TI Table 7-3 C5,1
+TapWitness,C97303,1n,C0603C102K5RACTU,0603,HOLD,Isolation bypass • keep each return local,1
+TapWitness,C97304,100n,C0603C104K5RACTU,0603,HOLD,Isolation bypass • keep each return local,1
+TapWitness,C97305,1n,C0603C102K5RACTU,0603,HOLD,Isolation bypass • keep each return local,1
+TapWitness,C97306,1u,CGA3E1X7R1E105K080AC,0603,HOLD,Isolation bypass • keep each return local,1
+TapWitness,C97308,100n,C0603C104K5RACTU,0603,HOLD,HLDO input bypass • TI Table 7-3 C1 at pin 3,1
+TapWitness,U97312,OPA2333AIDGKR,OPA2333AIDGKR,VSSOP-8,HOLD,Gain 1 + (20k + 20k) / 1k near zero. Verify overload recovery.,1
+TapWitness,C97312,100n,C0603C104K5RACTU,0603,HOLD,Local bypass,1
+TapWitness,R97314,20k,TNPW060320K0BEEA,0.1% 25 ppm/K,HOLD,Differential gain with common mode unchanged,1
+TapWitness,R97315,1k,TNPW06031K00BEEA,0.1% 25 ppm/K,HOLD,Differential gain with common mode unchanged,1
+TapWitness,R97316,20k,TNPW060320K0BEEA,0.1% 25 ppm/K,HOLD,Differential gain with common mode unchanged,1
+TapWitness,U97310,TLV9024PWR,TLV9024PWR,TSSOP-14,HOLD,"Bipolar zero, direct live challenge, output plausibility",1
+TapWitness,C97310,100n,C0603C104K5RACTU,0603,HOLD,Local bypass,1
+TapWitness,R97317,10k,CRCW060310K0FKEA,1%,HOLD,Open drain pullup on the head,1
+TapWitness,R97318,10k,CRCW060310K0FKEA,1%,HOLD,Open drain pullup on the head,1
+TapWitness,R97319,10k,CRCW060310K0FKEA,1%,HOLD,Open drain pullup on the head,1
+TapWitness,R97306,10k,TNPW060310K0BEEA,0.1% 25 ppm/K,HOLD,Differential window or live challenge margin,1
+TapWitness,R97307,226k,TNPW0603226KBEEA,0.1% 25 ppm/K,HOLD,Differential window or live challenge margin,1
+TapWitness,R97308,10k,TNPW060310K0BEEA,0.1% 25 ppm/K,HOLD,Differential window or live challenge margin,1
+TapWitness,R97309,226k,TNPW0603226KBEEA,0.1% 25 ppm/K,HOLD,Differential window or live challenge margin,1
+TapWitness,R97310,10k,TNPW060310K0BEEA,0.1% 25 ppm/K,HOLD,Differential window or live challenge margin,1
+TapWitness,R97311,200k,TNPW0603200KBEEA,0.1% 25 ppm/K,HOLD,Differential window or live challenge margin,1
+TapWitness,R97312,10k,TNPW060310K0BEEA,0.1% 25 ppm/K,HOLD,Differential window or live challenge margin,1
+TapWitness,R97313,100k,TNPW0603100KBEEA,0.1% 25 ppm/K,HOLD,Differential window or live challenge margin,1
+TapWitness,U97311,TLV809EA46DBZR,TLV809EA46DBZR,SOT-23-3,HOLD,Inhibit both witnesses while SYS5 is marginal.,1
+TapWitness,C97311,100n,C0603C104K5RACTU,0603,HOLD,Local bypass,1
+TapWitness,U97322,SN74HCS08PWR,SN74HCS08PWR,TSSOP-14,HOLD,Independent veto from DIAG and SYS5. Train exists only with a physical live challenge.,1
+TapWitness,C97322,100n,C0603C104K5RACTU,0603,HOLD,Local bypass,1
+TapWitness,R97323,47k,CRCW060347K0FKEA,1%,HOLD,An absent transfer engine cannot send lock pulses,1
+TapWitness,R97324,47k,CRCW060347K0FKEA,1%,HOLD,An absent transfer engine prevents zero,1
+TapWitness,U97323,SN74LVC2G32DCTR,SN74LVC2G32DCTR,SSOP-8,HOLD,Code the lock train while live and the physical quiet state after release,1
+TapWitness,C97323,100n,C0603C104K5RACTU,0603,HOLD,Local bypass,1
+TapWitness,U97324,SN74LVC2G08DCTR,SN74LVC2G08DCTR,SSOP-8,HOLD,Power-off tolerant pressure outputs,1
+TapWitness,C97324,100n,C0603C104K5RACTU,0603,HOLD,Local bypass,1
+TapWitness,J97350,PX1 … PX4,P70-1020045R,Pressure pins,HOLD,Four spring contacts meet four stationary gold pads. Each needs a molded insulated insert.,4
+TapWitness,R97350,68k,CRCW060368K0FKEA,1%,HOLD,Unmated low,1
+TapWitness,R97351,68k,CRCW060368K0FKEA,1%,HOLD,Unmated low,1
+TapWitness,R97352,1k,CRCW06031K00FKEA,1%,HOLD,Series protection for the pressure contact,1
+TapWitness,R97353,1k,CRCW06031K00FKEA,1%,HOLD,Series protection for the pressure contact,1
+TapWitness,U97325,SN74LVC2G08DCTR,SN74LVC2G08DCTR,SSOP-8,HOLD,"5 V tolerant, power-off tolerant receiver for the 3.3 V host",1
+TapWitness,C97325,100n,C0603C104K5RACTU,0603,HOLD,Local bypass,1
+HeadOV,X98800,Collector    /    cold pins,EXISTING,Pin view,HOLD,See Assembly/Handoff.csv,1
+HeadOV,R98800,5k76,RC2512FR-075K76L,2512,HOLD,Protected lead at bank stud,1
+HeadOV,R98801,1M,TNPW12061M00BEEA,1206,HOLD,Board series leg. Ratio selection,1
+HeadOV,R98802,845k,TNPW12068453BEEA,1206,HOLD,Select final ratio after assembly,1
+HeadOV,R98803,100k,PLT0805Z1003LST1,0805,HOLD,Return at Kelvin star,1
+HeadOV,U98800,OPA388IDBVR,OPA388IDBVR,SOT23-5,HOLD,Bank error ×16,1
+HeadOV,C98800,100n,C0603C104K5RACTU,0603,HOLD,Local bypass or reference stability,1
+HeadOV,R98804,150k,TNPW08051503BEEA,0805,HOLD,Gain set,1
+HeadOV,R98805,10k,TNPW08051002BEEA,0805,HOLD,Gain return,1
+HeadOV,U98801,TLV3201AIDBVR,TLV3201AIDBVR,SOT23-5,HOLD,Assert low at ceiling,1
+HeadOV,C98801,100n,C0603C104K5RACTU,0603,HOLD,Local bypass or reference stability,1
+HeadOV,U98802,REF5025EIDR,REF5025EIDR,SOIC-8,HOLD,Local voltage reference,1
+HeadOV,C98802,100n,C0603C104K5RACTU,0603,HOLD,Local bypass or reference stability,1
+HeadOV,C98840,2u2,GRM21BR71C225KA12L,0805,HOLD,Local bypass or reference stability,1
+HeadOV,C98841,4u7,GRM21BR71A475KA73L,0805,HOLD,Local bypass or reference stability,1
+HeadOV,R98806,10k,CRCW060310K0FKEA,0603,HOLD,Reference discharge,1
+HeadOV,R98807,2k2,CRCW06032K20FKEA,0603,HOLD,Bias discharge. Verify off injection,1
+HeadOV,R98808,47k,CRCW060347K0FKEA,0603,HOLD,Fail low at input or driver,1
+HeadOV,R98809,10k,CRCW060310K0FKEA,0603,HOLD,Fail low at input or driver,1
+HeadOV,U98803,TPS3808G01DBVR,TPS3808G01DBVR,SOT23-6,HOLD,Active-low veto or positive dwell,1
+HeadOV,C98803,100n,C0603C104K5RACTU,0603,HOLD,Local bypass or reference stability,1
+HeadOV,U98804,TPS3808G01DBVR,TPS3808G01DBVR,SOT23-6,HOLD,Active-low veto or positive dwell,1
+HeadOV,C98804,100n,C0603C104K5RACTU,0603,HOLD,Local bypass or reference stability,1
+HeadOV,R98810,100k,TNPW06031003BEEA,0603,HOLD,Supervisor top,1
+HeadOV,R98811,10k,TNPW06031002BEEA,0603,HOLD,Supervisor bottom,1
+HeadOV,R98812,249k,TNPW06032493BEEA,0603,HOLD,Supervisor top,1
+HeadOV,R98813,10k,TNPW06031002BEEA,0603,HOLD,Supervisor bottom,1
+HeadOV,R98814,10k,CRCW060310K0FKEA,0603,HOLD,Wired veto pull-up,1
+HeadOV,R98815,47k,CRCW060347K0FKEA,0603,HOLD,Fail low at input or driver,1
+HeadOV,U98805,SN74LVC1G11DCKR,SN74LVC1G11DCKR,SC70-6,HOLD,All three inputs required,1
+HeadOV,C98805,100n,C0603C104K5RACTU,0603,HOLD,Local bypass or reference stability,1
+HeadOV,U98806,SN74LVC1G74DCUR,SN74LVC1G74DCUR,VSSOP-8,HOLD,Preset high. Accept reset only from all-open state,1
+HeadOV,C98806,100n,C0603C104K5RACTU,0603,HOLD,Local bypass or reference stability,1
+HeadOV,U98807,SN74LVC1G11DCKR,SN74LVC1G11DCKR,SC70-6,HOLD,All three inputs required,1
+HeadOV,C98807,100n,C0603C104K5RACTU,0603,HOLD,Local bypass or reference stability,1
+HeadOV,R98816,100R,RC0603FR-07100RL,0603,HOLD,Independent disable,1
+HeadOV,R98817,47k,CRCW060347K0FKEA,0603,HOLD,Fail low at input or driver,1
+HeadOV,Q98800,2N7002K-7,2N7002K-7,SOT23-3,HOLD,Clamp LTC7001 input. DNP feed,1
+HeadOV,U98838,LTV-817S,LTV-817S,Gullwing-4,HOLD,Shunt overvoltage veto. Verify CTR,1
+HeadOV,U98839,LTV-817S,LTV-817S,Gullwing-4,HOLD,Shunt overvoltage veto. Verify CTR,1
+HeadOV,R98818,1k5,RC1206FR-071K5L,1206,HOLD,Isolated LED limit,1
+HeadOV,R98819,1k5,RC1206FR-071K5L,1206,HOLD,Isolated LED limit,1
+HeadOV,R98820,12k4,TNPW120612K4BEEA,1206,HOLD,First limiter at contact. Match lead pairs,1
+HeadOV,R98821,12k4,TNPW120612K4BEEA,1206,HOLD,Second limiter at contact. Match lead pairs,1
+HeadOV,R98822,12k4,TNPW120612K4BEEA,1206,HOLD,First limiter at contact. Match lead pairs,1
+HeadOV,R98823,12k4,TNPW120612K4BEEA,1206,HOLD,Second limiter at contact. Match lead pairs,1
+HeadOV,U98808,INA149AIDR,INA149AIDR,SOIC-8,HOLD,High common mode differential. Screen installed pair,1
+HeadOV,C98808,100n,C0603C104K5RACTU,0603,HOLD,Local bypass or reference stability,1
+HeadOV,U98809,OPA191IDBVR,OPA191IDBVR,SOT23-5,HOLD,Local REFA and REFB follower. Same supply as INA149,1
+HeadOV,C98809,100n,C0603C104K5RACTU,0603,HOLD,Local bypass or reference stability,1
+HeadOV,R98824,22k,RC0603FR-0722KL,0603,HOLD,Limit injection into lost CUT12,1
+HeadOV,R98825,100k,PLT0805Z1003LST1,0805,HOLD,Inverting gain and surge limit,1
+HeadOV,R98826,1M,TNPW12061M00BEEA,1206,HOLD,Gain ×10 target,1
+HeadOV,R98827,1k,PLT0805Z1001LST1,0805,HOLD,Center 1.25 V,1
+HeadOV,R98828,21k,PLT0805Z2102LST1,0805,HOLD,Select within installed error,1
+HeadOV,R98903,22k,RC0603FR-0722KL,0603,HOLD,Suppress lost-supply backfeed,1
+HeadOV,U98810,OPA388IDBVR,OPA388IDBVR,SOT23-5,HOLD,1.25 V minus ten times scaled differential,1
+HeadOV,C98810,100n,C0603C104K5RACTU,0603,HOLD,Local bypass or reference stability,1
+HeadOV,R98829,20k,PLT0805Z2002LST1,0805,HOLD,Window top,1
+HeadOV,R98830,5k76,PLT0805Z5761LST1,0805,HOLD,Window bottom,1
+HeadOV,U98811,TLV3201AIDBVR,TLV3201AIDBVR,SOT23-5,HOLD,Inside residual window,1
+HeadOV,C98811,100n,C0603C104K5RACTU,0603,HOLD,Local bypass or reference stability,1
+HeadOV,R98831,5k76,PLT0805Z5761LST1,0805,HOLD,Window top,1
+HeadOV,R98832,20k,PLT0805Z2002LST1,0805,HOLD,Window bottom,1
+HeadOV,U98812,TLV3201AIDBVR,TLV3201AIDBVR,SOT23-5,HOLD,Inside residual window,1
+HeadOV,C98812,100n,C0603C104K5RACTU,0603,HOLD,Local bypass or reference stability,1
+HeadOV,U98813,SN74LVC1G11DCKR,SN74LVC1G11DCKR,SC70-6,HOLD,All three inputs required,1
+HeadOV,C98813,100n,C0603C104K5RACTU,0603,HOLD,Local bypass or reference stability,1
+HeadOV,U98814,TPS3808G01DBVR,TPS3808G01DBVR,SOT23-6,HOLD,Active-low veto or positive dwell,1
+HeadOV,C98814,100n,C0603C104K5RACTU,0603,HOLD,Local bypass or reference stability,1
+HeadOV,R98833,100k,CRCW0603100KFKEA,0603,HOLD,Select 180 to 420 ms,1
+HeadOV,R98834,10k,CRCW060310K0FKEA,0603,HOLD,Open drain readout,1
+HeadOV,U98815,LTC6993HS6-1#TRPBF,LTC6993HS6-1#TRPBF,TSOT23-6,HOLD,Non-retriggerable positive deadline,1
+HeadOV,C98815,100n,C0603C104K5RACTU,0603,HOLD,Local bypass or reference stability,1
+HeadOV,R98835,78k7,TNPW06037872BEEA,0603,HOLD,Timing resistor. Select installed value,1
+HeadOV,R98836,1M,TNPW12061M00BEEA,1206,HOLD,DIVCODE 7,1
+HeadOV,R98837,887k,TNPW12068873BEEA,1206,HOLD,DIVCODE 7,1
+HeadOV,U98842,TPS3808G33DBVR,TPS3808G33DBVR,SOT23-6,HOLD,Clear permissions on control brownout,1
+HeadOV,C98842,100n,C0603C104K5RACTU,0603,HOLD,Local bypass or reference stability,1
+HeadOV,R98900,3k3,RC0603FR-073K3L,0603,HOLD,Positive grant skew only,1
+HeadOV,C98904,1n C0G,C0603C102J5GACTU,0603,HOLD,Local bypass or reference stability,1
+HeadOV,R98901,3k3,RC0603FR-073K3L,0603,HOLD,Positive grant skew only,1
+HeadOV,C98905,1n C0G,C0603C102J5GACTU,0603,HOLD,Local bypass or reference stability,1
+HeadOV,U98843,SN74LVC2G17DCKR,SN74LVC2G17DCKR,SC70-6,HOLD,Schmitt clocks on two requests,1
+HeadOV,C98843,100n,C0603C104K5RACTU,0603,HOLD,Local bypass or reference stability,1
+HeadOV,U98845,SN74LVC2G04DCKR,SN74LVC2G04DCKR,SC70-6,HOLD,Mirror asserted before request,1
+HeadOV,C98845,100n,C0603C104K5RACTU,0603,HOLD,Local bypass or reference stability,1
+HeadOV,U98818,SN74LVC1G74DCUR,SN74LVC1G74DCUR,VSSOP-8,HOLD,Fresh K2403 only. Retain through loss for veto,1
+HeadOV,C98818,100n,C0603C104K5RACTU,0603,HOLD,Local bypass or reference stability,1
+HeadOV,U98816,SN74LVC74ABQAR,SN74LVC74ABQAR,BQA-14,HOLD,Consume one positive deadline and one main request,1
+HeadOV,C98816,100n,C0603C104K5RACTU,0603,HOLD,Local bypass or reference stability,1
+HeadOV,U98819,SN74LVC11ABQAR,SN74LVC11ABQAR,BQA-14,HOLD,Three independent AND functions on one die,1
+HeadOV,C98819,100n,C0603C104K5RACTU,0603,HOLD,Local bypass or reference stability,1
+HeadOV,U98822,SN74LVC11ABQAR,SN74LVC11ABQAR,BQA-14,HOLD,Three independent AND functions on one die,1
+HeadOV,C98822,100n,C0603C104K5RACTU,0603,HOLD,Local bypass or reference stability,1
+HeadOV,U98824,SN74LVC32ABQAR,SN74LVC32ABQAR,BQA-14,HOLD,Four independent OR functions on one die,1
+HeadOV,C98824,100n,C0603C104K5RACTU,0603,HOLD,Local bypass or reference stability,1
+HeadOV,U98829,SN74LVC11ABQAR,SN74LVC11ABQAR,BQA-14,HOLD,Three independent AND functions on one die,1
+HeadOV,C98829,100n,C0603C104K5RACTU,0603,HOLD,Local bypass or reference stability,1
+HeadOV,U98831,SN74LVC32ABQAR,SN74LVC32ABQAR,BQA-14,HOLD,Four independent OR functions on one die,1
+HeadOV,C98831,100n,C0603C104K5RACTU,0603,HOLD,Local bypass or reference stability,1
+HeadOV,U98833,SN74LVC32ABQAR,SN74LVC32ABQAR,BQA-14,HOLD,Four independent OR functions on one die,1
+HeadOV,C98833,100n,C0603C104K5RACTU,0603,HOLD,Local bypass or reference stability,1
+HeadOV,U98849,SN74LVC11ABQAR,SN74LVC11ABQAR,BQA-14,HOLD,Three independent AND functions on one die,1
+HeadOV,C98849,100n,C0603C104K5RACTU,0603,HOLD,Local bypass or reference stability,1
+HeadOV,U98827,SN74LVC32ABQAR,SN74LVC32ABQAR,BQA-14,HOLD,Four independent OR functions on one die,1
+HeadOV,C98827,100n,C0603C104K5RACTU,0603,HOLD,Local bypass or reference stability,1
+HeadOV,U98846,SN74LVC1G11DCKR,SN74LVC1G11DCKR,SC70-6,HOLD,All three inputs required,1
+HeadOV,C98846,100n,C0603C104K5RACTU,0603,HOLD,Local bypass or reference stability,1
+HeadOV,U98847,SN74LVC1G74DCUR,SN74LVC1G74DCUR,VSSOP-8,HOLD,A dropped raw grant consumes the reset edge,1
+HeadOV,C98847,100n,C0603C104K5RACTU,0603,HOLD,Local bypass or reference stability,1
+HeadOV,R98849,47k,CRCW060347K0FKEA,0603,HOLD,Detached host default,1
+HeadOV,R98902,47k,CRCW060347K0FKEA,0603,HOLD,Detached actuator default,1
+HeadOV,U98837,SN74LVC1G11DCKR,SN74LVC1G11DCKR,SC70-6,HOLD,All three inputs required,1
+HeadOV,C98837,100n,C0603C104K5RACTU,0603,HOLD,Local bypass or reference stability,1
+HeadOV,R98838,47k,CRCW060347K0FKEA,0603,HOLD,Fail low at input or driver,1
+HeadOV,R98839,47k,CRCW060347K0FKEA,0603,HOLD,Fail low at input or driver,1
+HeadOV,R98840,47k,CRCW060347K0FKEA,0603,HOLD,Fail low at input or driver,1
+HeadOV,R98841,47k,CRCW060347K0FKEA,0603,HOLD,Fail low at input or driver,1
+HeadOV,R98842,47k,CRCW060347K0FKEA,0603,HOLD,Fail low at input or driver,1
+HeadOV,R98843,47k,CRCW060347K0FKEA,0603,HOLD,Fail low at input or driver,1
+HeadOV,R98844,47k,CRCW060347K0FKEA,0603,HOLD,Fail low at input or driver,1
+HeadOV,R98845,47k,CRCW060347K0FKEA,0603,HOLD,Fail low at input or driver,1
+HeadOV,R98846,47k,CRCW060347K0FKEA,0603,HOLD,Fail low at input or driver,1
+HeadOV,R98847,47k,CRCW060347K0FKEA,0603,HOLD,Fail low at input or driver,1
+HeadOV,R98848,10k,CRCW060310K0FKEA,0603,HOLD,Fail low at input or driver,1
+HeadOV,U98828,SN74LVC1G11DCKR,SN74LVC1G11DCKR,SC70-6,HOLD,All three inputs required,1
+HeadOV,C98828,100n,C0603C104K5RACTU,0603,HOLD,Local bypass or reference stability,1
+HeadOV,X98803,Existing driver boundaries,EXISTING,Pin view,HOLD,See Assembly/Handoff.csv,1
+HeadOV,F98800,1 A,0451001.MRL,Nano2,HOLD,Separate unheld actuator branch. Verify DC clearing,1
+HeadOV,D98801,SS24-13-F,SS24-13-F,SMB,HOLD,Block actuator backfeed. Verify hot reverse,1
+HeadOV,X98801,Panel    /    J3112,EXISTING,Pin view,HOLD,See Assembly/Handoff.csv,1
+HeadOV,X98802,Guardian    /    U90065,EXISTING,Pin view,HOLD,See Assembly/Handoff.csv,1
+HeadOV,D98800,SMCJ10CA,SMCJ10CA-E3/57T,SMC,HOLD,Bidirectional clamp after F90003 and F90004,1
+HeadOV,X98850,Collector    /    cold pins,EXISTING,Pin view,HOLD,See Assembly/Handoff.csv,1
+HeadOV,R98850,5k76,RC2512FR-075K76L,2512,HOLD,Protected lead at bank stud,1
+HeadOV,R98851,1M,TNPW12061M00BEEA,1206,HOLD,Board series leg. Ratio selection,1
+HeadOV,R98852,845k,TNPW12068453BEEA,1206,HOLD,Select final ratio after assembly,1
+HeadOV,R98853,100k,PLT0805Z1003LST1,0805,HOLD,Return at Kelvin star,1
+HeadOV,U98850,OPA388IDBVR,OPA388IDBVR,SOT23-5,HOLD,Bank error ×16,1
+HeadOV,C98850,100n,C0603C104K5RACTU,0603,HOLD,Local bypass or reference stability,1
+HeadOV,R98854,150k,TNPW08051503BEEA,0805,HOLD,Gain set,1
+HeadOV,R98855,10k,TNPW08051002BEEA,0805,HOLD,Gain return,1
+HeadOV,U98851,TLV3201AIDBVR,TLV3201AIDBVR,SOT23-5,HOLD,Assert low at ceiling,1
+HeadOV,C98851,100n,C0603C104K5RACTU,0603,HOLD,Local bypass or reference stability,1
+HeadOV,U98852,REF5025EIDR,REF5025EIDR,SOIC-8,HOLD,Local voltage reference,1
+HeadOV,C98852,100n,C0603C104K5RACTU,0603,HOLD,Local bypass or reference stability,1
+HeadOV,C98890,2u2,GRM21BR71C225KA12L,0805,HOLD,Local bypass or reference stability,1
+HeadOV,C98891,4u7,GRM21BR71A475KA73L,0805,HOLD,Local bypass or reference stability,1
+HeadOV,R98856,10k,CRCW060310K0FKEA,0603,HOLD,Reference discharge,1
+HeadOV,R98857,2k2,CRCW06032K20FKEA,0603,HOLD,Bias discharge. Verify off injection,1
+HeadOV,R98858,47k,CRCW060347K0FKEA,0603,HOLD,Fail low at input or driver,1
+HeadOV,R98859,10k,CRCW060310K0FKEA,0603,HOLD,Fail low at input or driver,1
+HeadOV,U98853,TPS3808G01DBVR,TPS3808G01DBVR,SOT23-6,HOLD,Active-low veto or positive dwell,1
+HeadOV,C98853,100n,C0603C104K5RACTU,0603,HOLD,Local bypass or reference stability,1
+HeadOV,U98854,TPS3808G01DBVR,TPS3808G01DBVR,SOT23-6,HOLD,Active-low veto or positive dwell,1
+HeadOV,C98854,100n,C0603C104K5RACTU,0603,HOLD,Local bypass or reference stability,1
+HeadOV,R98860,100k,TNPW06031003BEEA,0603,HOLD,Supervisor top,1
+HeadOV,R98861,10k,TNPW06031002BEEA,0603,HOLD,Supervisor bottom,1
+HeadOV,R98862,249k,TNPW06032493BEEA,0603,HOLD,Supervisor top,1
+HeadOV,R98863,10k,TNPW06031002BEEA,0603,HOLD,Supervisor bottom,1
+HeadOV,R98864,10k,CRCW060310K0FKEA,0603,HOLD,Wired veto pull-up,1
+HeadOV,R98865,47k,CRCW060347K0FKEA,0603,HOLD,Fail low at input or driver,1
+HeadOV,U98855,SN74LVC1G11DCKR,SN74LVC1G11DCKR,SC70-6,HOLD,All three inputs required,1
+HeadOV,C98855,100n,C0603C104K5RACTU,0603,HOLD,Local bypass or reference stability,1
+HeadOV,U98856,SN74LVC1G74DCUR,SN74LVC1G74DCUR,VSSOP-8,HOLD,Preset high. Accept reset only from all-open state,1
+HeadOV,C98856,100n,C0603C104K5RACTU,0603,HOLD,Local bypass or reference stability,1
+HeadOV,U98857,SN74LVC1G11DCKR,SN74LVC1G11DCKR,SC70-6,HOLD,All three inputs required,1
+HeadOV,C98857,100n,C0603C104K5RACTU,0603,HOLD,Local bypass or reference stability,1
+HeadOV,R98866,100R,RC0603FR-07100RL,0603,HOLD,Independent disable,1
+HeadOV,R98867,47k,CRCW060347K0FKEA,0603,HOLD,Fail low at input or driver,1
+HeadOV,Q98850,2N7002K-7,2N7002K-7,SOT23-3,HOLD,Clamp LTC7001 input. DNP feed,1
+HeadOV,U98888,LTV-817S,LTV-817S,Gullwing-4,HOLD,Shunt overvoltage veto. Verify CTR,1
+HeadOV,U98889,LTV-817S,LTV-817S,Gullwing-4,HOLD,Shunt overvoltage veto. Verify CTR,1
+HeadOV,R98868,1k5,RC1206FR-071K5L,1206,HOLD,Isolated LED limit,1
+HeadOV,R98869,1k5,RC1206FR-071K5L,1206,HOLD,Isolated LED limit,1
+HeadOV,R98870,12k4,TNPW120612K4BEEA,1206,HOLD,First limiter at contact. Match lead pairs,1
+HeadOV,R98871,12k4,TNPW120612K4BEEA,1206,HOLD,Second limiter at contact. Match lead pairs,1
+HeadOV,R98872,12k4,TNPW120612K4BEEA,1206,HOLD,First limiter at contact. Match lead pairs,1
+HeadOV,R98873,12k4,TNPW120612K4BEEA,1206,HOLD,Second limiter at contact. Match lead pairs,1
+HeadOV,U98858,INA149AIDR,INA149AIDR,SOIC-8,HOLD,High common mode differential. Screen installed pair,1
+HeadOV,C98858,100n,C0603C104K5RACTU,0603,HOLD,Local bypass or reference stability,1
+HeadOV,U98859,OPA191IDBVR,OPA191IDBVR,SOT23-5,HOLD,Local REFA and REFB follower. Same supply as INA149,1
+HeadOV,C98859,100n,C0603C104K5RACTU,0603,HOLD,Local bypass or reference stability,1
+HeadOV,R98874,22k,RC0603FR-0722KL,0603,HOLD,Limit injection into lost CUT12,1
+HeadOV,R98875,100k,PLT0805Z1003LST1,0805,HOLD,Inverting gain and surge limit,1
+HeadOV,R98876,1M,TNPW12061M00BEEA,1206,HOLD,Gain ×10 target,1
+HeadOV,R98877,1k,PLT0805Z1001LST1,0805,HOLD,Center 1.25 V,1
+HeadOV,R98878,21k,PLT0805Z2102LST1,0805,HOLD,Select within installed error,1
+HeadOV,R98953,22k,RC0603FR-0722KL,0603,HOLD,Suppress lost-supply backfeed,1
+HeadOV,U98860,OPA388IDBVR,OPA388IDBVR,SOT23-5,HOLD,1.25 V minus ten times scaled differential,1
+HeadOV,C98860,100n,C0603C104K5RACTU,0603,HOLD,Local bypass or reference stability,1
+HeadOV,R98879,20k,PLT0805Z2002LST1,0805,HOLD,Window top,1
+HeadOV,R98880,5k76,PLT0805Z5761LST1,0805,HOLD,Window bottom,1
+HeadOV,U98861,TLV3201AIDBVR,TLV3201AIDBVR,SOT23-5,HOLD,Inside residual window,1
+HeadOV,C98861,100n,C0603C104K5RACTU,0603,HOLD,Local bypass or reference stability,1
+HeadOV,R98881,5k76,PLT0805Z5761LST1,0805,HOLD,Window top,1
+HeadOV,R98882,20k,PLT0805Z2002LST1,0805,HOLD,Window bottom,1
+HeadOV,U98862,TLV3201AIDBVR,TLV3201AIDBVR,SOT23-5,HOLD,Inside residual window,1
+HeadOV,C98862,100n,C0603C104K5RACTU,0603,HOLD,Local bypass or reference stability,1
+HeadOV,U98863,SN74LVC1G11DCKR,SN74LVC1G11DCKR,SC70-6,HOLD,All three inputs required,1
+HeadOV,C98863,100n,C0603C104K5RACTU,0603,HOLD,Local bypass or reference stability,1
+HeadOV,U98864,TPS3808G01DBVR,TPS3808G01DBVR,SOT23-6,HOLD,Active-low veto or positive dwell,1
+HeadOV,C98864,100n,C0603C104K5RACTU,0603,HOLD,Local bypass or reference stability,1
+HeadOV,R98883,100k,CRCW0603100KFKEA,0603,HOLD,Select 180 to 420 ms,1
+HeadOV,R98884,10k,CRCW060310K0FKEA,0603,HOLD,Open drain readout,1
+HeadOV,U98865,LTC6993HS6-1#TRPBF,LTC6993HS6-1#TRPBF,TSOT23-6,HOLD,Non-retriggerable positive deadline,1
+HeadOV,C98865,100n,C0603C104K5RACTU,0603,HOLD,Local bypass or reference stability,1
+HeadOV,R98885,78k7,TNPW06037872BEEA,0603,HOLD,Timing resistor. Select installed value,1
+HeadOV,R98886,1M,TNPW12061M00BEEA,1206,HOLD,DIVCODE 7,1
+HeadOV,R98887,887k,TNPW12068873BEEA,1206,HOLD,DIVCODE 7,1
+HeadOV,U98892,TPS3808G33DBVR,TPS3808G33DBVR,SOT23-6,HOLD,Clear permissions on control brownout,1
+HeadOV,C98892,100n,C0603C104K5RACTU,0603,HOLD,Local bypass or reference stability,1
+HeadOV,R98950,3k3,RC0603FR-073K3L,0603,HOLD,Positive grant skew only,1
+HeadOV,C98954,1n C0G,C0603C102J5GACTU,0603,HOLD,Local bypass or reference stability,1
+HeadOV,R98951,3k3,RC0603FR-073K3L,0603,HOLD,Positive grant skew only,1
+HeadOV,C98955,1n C0G,C0603C102J5GACTU,0603,HOLD,Local bypass or reference stability,1
+HeadOV,U98893,SN74LVC2G17DCKR,SN74LVC2G17DCKR,SC70-6,HOLD,Schmitt clocks on two requests,1
+HeadOV,C98893,100n,C0603C104K5RACTU,0603,HOLD,Local bypass or reference stability,1
+HeadOV,U98895,SN74LVC2G04DCKR,SN74LVC2G04DCKR,SC70-6,HOLD,Mirror asserted before request,1
+HeadOV,C98895,100n,C0603C104K5RACTU,0603,HOLD,Local bypass or reference stability,1
+HeadOV,U98868,SN74LVC1G74DCUR,SN74LVC1G74DCUR,VSSOP-8,HOLD,Fresh K2403 only. Retain through loss for veto,1
+HeadOV,C98868,100n,C0603C104K5RACTU,0603,HOLD,Local bypass or reference stability,1
+HeadOV,U98866,SN74LVC74ABQAR,SN74LVC74ABQAR,BQA-14,HOLD,Consume one positive deadline and one main request,1
+HeadOV,C98866,100n,C0603C104K5RACTU,0603,HOLD,Local bypass or reference stability,1
+HeadOV,U98869,SN74LVC11ABQAR,SN74LVC11ABQAR,BQA-14,HOLD,Three independent AND functions on one die,1
+HeadOV,C98869,100n,C0603C104K5RACTU,0603,HOLD,Local bypass or reference stability,1
+HeadOV,U98872,SN74LVC11ABQAR,SN74LVC11ABQAR,BQA-14,HOLD,Three independent AND functions on one die,1
+HeadOV,C98872,100n,C0603C104K5RACTU,0603,HOLD,Local bypass or reference stability,1
+HeadOV,U98874,SN74LVC32ABQAR,SN74LVC32ABQAR,BQA-14,HOLD,Four independent OR functions on one die,1
+HeadOV,C98874,100n,C0603C104K5RACTU,0603,HOLD,Local bypass or reference stability,1
+HeadOV,U98879,SN74LVC11ABQAR,SN74LVC11ABQAR,BQA-14,HOLD,Three independent AND functions on one die,1
+HeadOV,C98879,100n,C0603C104K5RACTU,0603,HOLD,Local bypass or reference stability,1
+HeadOV,U98881,SN74LVC32ABQAR,SN74LVC32ABQAR,BQA-14,HOLD,Four independent OR functions on one die,1
+HeadOV,C98881,100n,C0603C104K5RACTU,0603,HOLD,Local bypass or reference stability,1
+HeadOV,U98883,SN74LVC32ABQAR,SN74LVC32ABQAR,BQA-14,HOLD,Four independent OR functions on one die,1
+HeadOV,C98883,100n,C0603C104K5RACTU,0603,HOLD,Local bypass or reference stability,1
+HeadOV,U98899,SN74LVC11ABQAR,SN74LVC11ABQAR,BQA-14,HOLD,Three independent AND functions on one die,1
+HeadOV,C98899,100n,C0603C104K5RACTU,0603,HOLD,Local bypass or reference stability,1
+HeadOV,U98877,SN74LVC32ABQAR,SN74LVC32ABQAR,BQA-14,HOLD,Four independent OR functions on one die,1
+HeadOV,C98877,100n,C0603C104K5RACTU,0603,HOLD,Local bypass or reference stability,1
+HeadOV,U98896,SN74LVC1G11DCKR,SN74LVC1G11DCKR,SC70-6,HOLD,All three inputs required,1
+HeadOV,C98896,100n,C0603C104K5RACTU,0603,HOLD,Local bypass or reference stability,1
+HeadOV,U98897,SN74LVC1G74DCUR,SN74LVC1G74DCUR,VSSOP-8,HOLD,A dropped raw grant consumes the reset edge,1
+HeadOV,C98897,100n,C0603C104K5RACTU,0603,HOLD,Local bypass or reference stability,1
+HeadOV,R98899,47k,CRCW060347K0FKEA,0603,HOLD,Detached host default,1
+HeadOV,R98952,47k,CRCW060347K0FKEA,0603,HOLD,Detached actuator default,1
+HeadOV,U98887,SN74LVC1G11DCKR,SN74LVC1G11DCKR,SC70-6,HOLD,All three inputs required,1
+HeadOV,C98887,100n,C0603C104K5RACTU,0603,HOLD,Local bypass or reference stability,1
+HeadOV,R98888,47k,CRCW060347K0FKEA,0603,HOLD,Fail low at input or driver,1
+HeadOV,R98889,47k,CRCW060347K0FKEA,0603,HOLD,Fail low at input or driver,1
+HeadOV,R98890,47k,CRCW060347K0FKEA,0603,HOLD,Fail low at input or driver,1
+HeadOV,R98891,47k,CRCW060347K0FKEA,0603,HOLD,Fail low at input or driver,1
+HeadOV,R98892,47k,CRCW060347K0FKEA,0603,HOLD,Fail low at input or driver,1
+HeadOV,R98893,47k,CRCW060347K0FKEA,0603,HOLD,Fail low at input or driver,1
+HeadOV,R98894,47k,CRCW060347K0FKEA,0603,HOLD,Fail low at input or driver,1
+HeadOV,R98895,47k,CRCW060347K0FKEA,0603,HOLD,Fail low at input or driver,1
+HeadOV,R98896,47k,CRCW060347K0FKEA,0603,HOLD,Fail low at input or driver,1
+HeadOV,R98897,47k,CRCW060347K0FKEA,0603,HOLD,Fail low at input or driver,1
+HeadOV,R98898,10k,CRCW060310K0FKEA,0603,HOLD,Fail low at input or driver,1
+HeadOV,U98878,SN74LVC1G11DCKR,SN74LVC1G11DCKR,SC70-6,HOLD,All three inputs required,1
+HeadOV,C98878,100n,C0603C104K5RACTU,0603,HOLD,Local bypass or reference stability,1
+HeadOV,X98853,Existing driver boundaries,EXISTING,Pin view,HOLD,See Assembly/Handoff.csv,1
+HeadOV,F98850,1 A,0451001.MRL,Nano2,HOLD,Separate unheld actuator branch. Verify DC clearing,1
+HeadOV,D98851,SS24-13-F,SS24-13-F,SMB,HOLD,Block actuator backfeed. Verify hot reverse,1
+HeadIO,U98600,SN74LV165APWR,SN74LV165APWR,TSSOP-16,HOLD,Input-only witness register,1
+HeadIO,C98600,100n,C0603C104K5RACTU,0603,HOLD,Local bypass,1
+HeadIO,U98601,SN74LV165APWR,SN74LV165APWR,TSSOP-16,HOLD,Input-only witness register,1
+HeadIO,C98601,100n,C0603C104K5RACTU,0603,HOLD,Local bypass,1
+HeadIO,X98602,U2202  /  STM32G474RE,EXISTING,Pin view,HOLD,Reassigned pins. PA8 / PA9 default low via T4.,1
+HeadIO,X98605,U2201  /  ISO1042,EXISTING,Pin view,HOLD,"Logic-side view, pin 8 also at P2",1
+HeadIO,U98604,PCA9536DGKR,PCA9536DGKR,VSSOP-8,HOLD,Relocate only panel LED outputs. No safety state,1
+HeadIO,X98606,R2222 … R2224,EXISTING,Pin view,HOLD,"Keep panel series resistors, reconnect their inputs",1
+HeadIO,C98604,100n,C0603C104K5RACTU,0603,HOLD,Local bypass,1
+HeadIO,S98603,S01    /    NO,RFQ-S01,Head insert,HOLD,"Dry independent first-seat challenge, cam RFQ",1
+HeadIO,R98635,1k,RC0603FR-071KL,0603,HOLD,Branch protection at PA15,1
+HeadIO,R98632,10k,CRCW060310K0FKEA,0603,HOLD,Reset default,1
+HeadIO,R98633,10k,CRCW060310K0FKEA,0603,HOLD,Reset default,1
+HeadIO,R98634,47k,CRCW060347K0FKEA,0603,HOLD,Broken data reads low,1
+HeadIO,R98600,1k,RC0402FR-071KL,0402,HOLD,Probe series isolation only,1
+HeadIO,R98616,22k,RC0402FR-0722KL,0402,HOLD,Default low at input,1
+HeadIO,R98601,1k,RC0402FR-071KL,0402,HOLD,Probe series isolation only,1
+HeadIO,R98617,22k,RC0402FR-0722KL,0402,HOLD,Default low at input,1
+HeadIO,R98602,1k,RC0402FR-071KL,0402,HOLD,Probe series isolation only,1
+HeadIO,R98618,22k,RC0402FR-0722KL,0402,HOLD,Default low at input,1
+HeadIO,R98603,1k,RC0402FR-071KL,0402,HOLD,Probe series isolation only,1
+HeadIO,R98619,22k,RC0402FR-0722KL,0402,HOLD,Default low at input,1
+HeadIO,R98604,1k,RC0402FR-071KL,0402,HOLD,Probe series isolation only,1
+HeadIO,R98620,22k,RC0402FR-0722KL,0402,HOLD,Default low at input,1
+HeadIO,R98605,1k,RC0402FR-071KL,0402,HOLD,Probe series isolation only,1
+HeadIO,R98621,22k,RC0402FR-0722KL,0402,HOLD,Default low at input,1
+HeadIO,R98606,1k,RC0402FR-071KL,0402,HOLD,Probe series isolation only,1
+HeadIO,R98622,22k,RC0402FR-0722KL,0402,HOLD,Default low at input,1
+HeadIO,R98607,1k,RC0402FR-071KL,0402,HOLD,Probe series isolation only,1
+HeadIO,R98623,22k,RC0402FR-0722KL,0402,HOLD,Default low at input,1
+HeadIO,R98608,1k,RC0402FR-071KL,0402,HOLD,Probe series isolation only,1
+HeadIO,R98624,22k,RC0402FR-0722KL,0402,HOLD,Default low at input,1
+HeadIO,R98609,1k,RC0402FR-071KL,0402,HOLD,Probe series isolation only,1
+HeadIO,R98625,22k,RC0402FR-0722KL,0402,HOLD,Default low at input,1
+HeadIO,R98610,1k,RC0402FR-071KL,0402,HOLD,Probe series isolation only,1
+HeadIO,R98626,22k,RC0402FR-0722KL,0402,HOLD,Default low at input,1
+HeadIO,R98611,1k,RC0402FR-071KL,0402,HOLD,Probe series isolation only,1
+HeadIO,R98627,22k,RC0402FR-0722KL,0402,HOLD,Default low at input,1
+HeadIO,R98612,1k,RC0402FR-071KL,0402,HOLD,Probe series isolation only,1
+HeadIO,R98628,22k,RC0402FR-0722KL,0402,HOLD,Default low at input,1
+HeadIO,R98613,1k,RC0402FR-071KL,0402,HOLD,Probe series isolation only,1
+HeadIO,R98629,22k,RC0402FR-0722KL,0402,HOLD,Default low at input,1
+HeadIO,R98614,1k,RC0402FR-071KL,0402,HOLD,Probe series isolation only,1
+HeadIO,R98630,22k,RC0402FR-0722KL,0402,HOLD,Default low at input,1
+HeadIO,R98615,1k,RC0402FR-071KL,0402,HOLD,Probe series isolation only,1
+HeadIO,R98631,22k,RC0402FR-0722KL,0402,HOLD,Default low at input,1
+HeadIO,X98610,Fused input taps,EXISTING,Pin view,HOLD,J2104 and J2121 existing four-wire path,1
+HeadIO,R98640,95k3,PLT0805Z9532LST1,0805,HOLD,"Replace R2150, 0.01%",1
+HeadIO,R98641,95k3,PLT0805Z9532LST1,0805,HOLD,"Replace R2151, 0.01%",1
+HeadIO,R98642,10k,PLT0805Z1002LST1,0805,HOLD,"Replace R2152, 0.01%",1
+HeadIO,R98643,9k53,TNPW06039531BEEA,0603,HOLD,Sallen-Key second arm,1
+HeadIO,U98611,INA241A5IDGKR,INA241A5IDGKR,VSSOP-8,HOLD,Replace U2121. 200 V/V at 0.2 mΩ,1
+HeadIO,R98644,9k53,TNPW06039531BEEA,0603,HOLD,"Current arm, 9501.35 ohms nominal pair",1
+HeadIO,R98645,3M16,CRCW06033M16FKEA,0603,HOLD,Parallel trim,1
+HeadIO,R98646,9k53,TNPW06039531BEEA,0603,HOLD,Sallen-Key second arm,1
+HeadIO,U98612,OPA2388IDGKR,OPA2388IDGKR,VSSOP-8,HOLD,Unity gain CH0 and CH2,1
+HeadIO,C98612,100n,C0603C104K5RACTU,0603,HOLD,Local bypass,1
+HeadIO,C98613,12n C0G,C1206C123J5GACTU,1206,HOLD,Filter or reference stability,1
+HeadIO,C98614,5n6 C0G,C1206C562J5GACTU,1206,HOLD,Filter or reference stability,1
+HeadIO,C98615,12n C0G,C1206C123J5GACTU,1206,HOLD,Filter or reference stability,1
+HeadIO,C98616,5n6 C0G,C1206C562J5GACTU,1206,HOLD,Filter or reference stability,1
+HeadIO,R98650,47R,RC0603FR-0747RL,0603,HOLD,ADC charge reservoir,1
+HeadIO,C98619,1n C0G,C0603C102J5GACTU,0603,HOLD,Filter or reference stability,1
+HeadIO,R98651,47R,RC0603FR-0747RL,0603,HOLD,ADC charge reservoir,1
+HeadIO,C98620,1n C0G,C0603C102J5GACTU,0603,HOLD,Filter or reference stability,1
+HeadIO,X98614,U2103  /  MCP3204,EXISTING,Pin view,HOLD,Pin view. C2103 remains local. CH1 and 3 stay direct,1
+HeadIO,X98615,Existing paths,EXISTING,Pin view,HOLD,"U2101 SPI isolator, U2120 and U2122",1
+HeadIO,U98613,REF5030EIDR,REF5030EIDR,SOIC-8,HOLD,Three-volt load reference. Require sequenced good,1
+HeadIO,R98647,1k,RC0603FR-071KL,0603,HOLD,Isolate enable,1
+HeadIO,R98648,10k,CRCW060310K0FKEA,0603,HOLD,Fail low. Prove low despite EN source current,1
+HeadIO,R98649,3k3,CRCW06033K30FKEA,0603,HOLD,Reference discharge,1
+HeadIO,C98617,2u2,GRM21BR71C225KA12L,0805,HOLD,Local bypass,1
+HeadIO,C98618,4u7,GRM21BR71A475KA73L,0805,HOLD,Filter or reference stability,1

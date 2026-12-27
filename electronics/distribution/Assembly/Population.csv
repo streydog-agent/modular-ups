@@ -1,6 +1,10 @@
 Project,Ref,Type,Previous,Compact_old,Compact_new,Variant,Reason,Status
 Brake,R5016,DNP,DNP,0,0,DNP,Existing open link,HOLD
 Carrier,R2504,DNP,DNP,0,0,DNP,Existing open link,HOLD
+Collector,Q90001,BUY,IPP023N10N5,1,0,DNP,AC1 parallel IPT015 pairs Q98705-12 replace all four IPP devices. Do not co-populate.,HOLD
+Collector,Q90002,BUY,IPP023N10N5,1,0,DNP,AC1 parallel IPT015 pairs Q98705-12 replace all four IPP devices. Do not co-populate.,HOLD
+Collector,Q90003,BUY,IPP023N10N5,1,0,DNP,AC1 parallel IPT015 pairs Q98705-12 replace all four IPP devices. Do not co-populate.,HOLD
+Collector,Q90004,BUY,IPP023N10N5,1,0,DNP,AC1 parallel IPT015 pairs Q98705-12 replace all four IPP devices. Do not co-populate.,HOLD
 Collector,R90001,DNP,DNP,0,0,DNP,Existing open link,HOLD
 Collector,R90006,DNP,DNP,0,0,DNP,Existing open link,HOLD
 Control,C741,FIT,100n X7R,3,0,DNP,J7451 V5 wired directly,HOLD
@@ -338,6 +342,10 @@ Station,R90177,DNP,DNP,0,0,DNP,Existing open link,HOLD
 Station,R90179,DNP,DNP,0,0,DNP,Existing open link,HOLD
 Station,R90181,DNP,DNP,0,0,DNP,Existing open link,HOLD
 Station,R90182,DNP,DNP,0,0,DNP,Existing open link,HOLD
+Supervisor,C2150,FIT,GRM1885C1H102JA01D,1,0,DNP,IO1 replaces the CH0 divider and CH2 amplifier. Remove shunt capacitor. PCB changes required.,HOLD
+Supervisor,R2150,FIT,TNPW08059532BEEA,1,0,DNP,IO1 replaces the CH0 divider and CH2 amplifier. Remove shunt capacitor. PCB changes required.,HOLD
+Supervisor,R2151,FIT,TNPW08059532BEEA,1,0,DNP,IO1 replaces the CH0 divider and CH2 amplifier. Remove shunt capacitor. PCB changes required.,HOLD
+Supervisor,R2152,FIT,TNPW08051002BEEA,1,0,DNP,IO1 replaces the CH0 divider and CH2 amplifier. Remove shunt capacitor. PCB changes required.,HOLD
 Supervisor,R2153,FIT,TNPW08059532BEEA,1,1,95k3 0.01% PLT0805Z9532LST1,U2104 direct-feed limits,HOLD
 Supervisor,R2154,FIT,TNPW08059532BEEA,1,1,95k3 0.01% PLT0805Z9532LST1,U2104 direct-feed limits,HOLD
 Supervisor,R2155,FIT,TNPW08051002BEEA,1,1,10k 0.01% PLT0805Z1002LST1,U2104 direct-feed limits,HOLD
@@ -354,6 +362,7 @@ Supervisor,R3221,DNP,RC0603FR-07100RL,0,0,DNP,Existing open link,HOLD
 Supervisor,R3222,DNP,RC0603FR-07100RL,0,0,DNP,Existing open link,HOLD
 Supervisor,R3223,DNP,RC0603FR-07100RL,0,0,DNP,Existing open link,HOLD
 Supervisor,U2110,FIT,TPS7A2033PDBVR,1,0,DNP,Separate direct 3.3 V inputs,HOLD
+Supervisor,U2121,FIT,INA241A3DGKR,1,0,DNP,IO1 replaces the CH0 divider and CH2 amplifier. Remove shunt capacitor. PCB changes required.,HOLD
 Supervisor,U2203,FIT,TPS7A2033PDBVR,1,0,DNP,Separate direct 3.3 V inputs,HOLD
 Tee,C90112,BUY,GRM188R71H104KA93D,3,0,DNP,Retire 12 V eFuses and stores. X9601-X9603 required,HOLD
 Tee,C90113,BUY,GRM21BR71E105KA99L,3,0,DNP,Retire 12 V eFuses and stores. X9601-X9603 required,HOLD

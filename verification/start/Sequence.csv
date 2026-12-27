@@ -23,10 +23,12 @@ aux,missing primary_enabled,aux,HOLD
 aux,missing rail_windows,aux,HOLD
 aux,missing raw_window,aux,HOLD
 clock,missing before_timeout,clock,HOLD
+clock,missing both_legs_off,clock,HOLD
 clock,missing bus_open,clock,HOLD
 clock,missing clock_phase,clock,HOLD
 clock,missing held,clock,HOLD
 clock,missing p2_ok,clock,HOLD
+clock,missing p40_registered,clock,HOLD
 clock,missing ports_safe,clock,HOLD
 clock,missing primary_enabled,clock,HOLD
 clock,missing proof_A,clock,HOLD
@@ -35,11 +37,13 @@ clock,missing rail_windows,clock,HOLD
 clock,missing roster,clock,HOLD
 fan,missing airflow,fan,HOLD
 fan,missing before_timeout,fan,HOLD
+fan,missing both_legs_off,fan,HOLD
 fan,missing bus_open,fan,HOLD
 fan,missing clock_phase,fan,HOLD
 fan,missing fan_alone,fan,HOLD
 fan,missing held,fan,HOLD
 fan,missing p2_ok,fan,HOLD
+fan,missing p40_registered,fan,HOLD
 fan,missing primary_enabled,fan,HOLD
 fan,missing proof_A,fan,HOLD
 fan,missing proof_B,fan,HOLD
@@ -47,12 +51,14 @@ fan,missing rail_windows,fan,HOLD
 fan,missing roster,fan,HOLD
 precharge,missing airflow,precharge,HOLD
 precharge,missing before_timeout,precharge,HOLD
+precharge,missing both_legs_off,precharge,HOLD
 precharge,missing branch_profile,precharge,HOLD
 precharge,missing bus_open,precharge,HOLD
 precharge,missing clock_phase,precharge,HOLD
 precharge,missing convergence,precharge,HOLD
 precharge,missing held,precharge,HOLD
 precharge,missing p2_ok,precharge,HOLD
+precharge,missing p40_registered,precharge,HOLD
 precharge,missing precharge_current,precharge,HOLD
 precharge,missing primary_enabled,precharge,HOLD
 precharge,missing proof_A,precharge,HOLD
@@ -67,9 +73,11 @@ boost,missing bus_open,boost,HOLD
 boost,missing bypass_proof,boost,HOLD
 boost,missing clock_phase,boost,HOLD
 boost,missing duty_limits,boost,HOLD
+boost,missing first_cycle_guard,boost,HOLD
 boost,missing fresh_request,boost,HOLD
 boost,missing held,boost,HOLD
 boost,missing p2_ok,boost,HOLD
+boost,missing p40_registered,boost,HOLD
 boost,missing primary_enabled,boost,HOLD
 boost,missing proof_A,boost,HOLD
 boost,missing proof_B,boost,HOLD
@@ -83,30 +91,40 @@ stable,missing bus_48p2_to_48p4,stable,HOLD
 stable,missing bus_open,stable,HOLD
 stable,missing clock_phase,stable,HOLD
 stable,missing duty_limits,stable,HOLD
+stable,missing fresh_epoch,stable,HOLD
 stable,missing held,stable,HOLD
+stable,missing leg1_observed,stable,HOLD
+stable,missing leg2_observed,stable,HOLD
 stable,missing p2_ok,stable,HOLD
+stable,missing p40_registered,stable,HOLD
 stable,missing primary_enabled,stable,HOLD
 stable,missing proof_A,stable,HOLD
 stable,missing proof_B,stable,HOLD
 stable,missing rail_windows,stable,HOLD
 stable,missing roster,stable,HOLD
 stable,missing stable_100ms,stable,HOLD
+stable,missing sync_at_pin,stable,HOLD
 break,missing airflow,break,HOLD
 break,missing arms,break,HOLD
 break,missing before_timeout,break,HOLD
 break,missing bus_open,break,HOLD
 break,missing clock_phase,break,HOLD
 break,missing duty_limits,break,HOLD
+break,missing fresh_epoch,break,HOLD
 break,missing held,break,HOLD
+break,missing leg1_observed,break,HOLD
+break,missing leg2_observed,break,HOLD
 break,missing lock_cold,break,HOLD
 break,missing neg_off,break,HOLD
 break,missing p2_ok,break,HOLD
+break,missing p40_registered,break,HOLD
 break,missing pos_off,break,HOLD
 break,missing primary_enabled,break,HOLD
 break,missing proof_A,break,HOLD
 break,missing proof_B,break,HOLD
 break,missing rail_windows,break,HOLD
 break,missing roster,break,HOLD
+break,missing sync_at_pin,break,HOLD
 break,missing x91100_live,break,HOLD
 break,missing zero_current,break,HOLD
 bus,missing airflow,bus,HOLD
@@ -115,10 +133,14 @@ bus,missing before_timeout,bus,HOLD
 bus,missing clock_phase,bus,HOLD
 bus,missing dead_time,bus,HOLD
 bus,missing duty_limits,bus,HOLD
+bus,missing fresh_epoch,bus,HOLD
 bus,missing held,bus,HOLD
+bus,missing leg1_observed,bus,HOLD
+bus,missing leg2_observed,bus,HOLD
 bus,missing lock_cold,bus,HOLD
 bus,missing neg_off,bus,HOLD
 bus,missing p2_ok,bus,HOLD
+bus,missing p40_registered,bus,HOLD
 bus,missing path_slew,bus,HOLD
 bus,missing pos_off,bus,HOLD
 bus,missing primary_enabled,bus,HOLD
@@ -126,6 +148,7 @@ bus,missing proof_A,bus,HOLD
 bus,missing proof_B,bus,HOLD
 bus,missing rail_windows,bus,HOLD
 bus,missing roster,bus,HOLD
+bus,missing sync_at_pin,bus,HOLD
 bus,missing x91100_live,bus,HOLD
 prove,missing airflow,prove,HOLD
 prove,missing arms,prove,HOLD
@@ -134,10 +157,14 @@ prove,missing bus_loaded,prove,HOLD
 prove,missing clock_phase,prove,HOLD
 prove,missing current_proof,prove,HOLD
 prove,missing duty_limits,prove,HOLD
+prove,missing fresh_epoch,prove,HOLD
 prove,missing held,prove,HOLD
+prove,missing leg1_observed,prove,HOLD
+prove,missing leg2_observed,prove,HOLD
 prove,missing lock_cold,prove,HOLD
 prove,missing neg_off,prove,HOLD
 prove,missing p2_ok,prove,HOLD
+prove,missing p40_registered,prove,HOLD
 prove,missing path_window,prove,HOLD
 prove,missing pos_off,prove,HOLD
 prove,missing primary_enabled,prove,HOLD
@@ -145,6 +172,7 @@ prove,missing proof_A,prove,HOLD
 prove,missing proof_B,prove,HOLD
 prove,missing rail_windows,prove,HOLD
 prove,missing roster,prove,HOLD
+prove,missing sync_at_pin,prove,HOLD
 prove,missing x91100_live,prove,HOLD
 ready,missing airflow,ready,HOLD
 ready,missing arms,ready,HOLD
@@ -152,18 +180,29 @@ ready,missing bus_loaded,ready,HOLD
 ready,missing clock_phase,ready,HOLD
 ready,missing cold_discharged,ready,HOLD
 ready,missing duty_limits,ready,HOLD
+ready,missing fresh_epoch,ready,HOLD
 ready,missing key_released,ready,HOLD
+ready,missing leg1_observed,ready,HOLD
+ready,missing leg2_observed,ready,HOLD
 ready,missing lock_cold,ready,HOLD
 ready,missing mechanical_open,ready,HOLD
 ready,missing p2_ok,ready,HOLD
+ready,missing p40_registered,ready,HOLD
 ready,missing primary_enabled,ready,HOLD
 ready,missing proof_A,ready,HOLD
 ready,missing proof_B,ready,HOLD
 ready,missing rail_windows,ready,HOLD
 ready,missing recovery,ready,HOLD
 ready,missing roster,ready,HOLD
+ready,missing sync_at_pin,ready,HOLD
 ready,missing x9672_fresh,ready,HOLD
 ready,missing zero_current,ready,HOLD
+boost,forged return without first_cycle_guard,boost,HOLD
+stable,forged return without leg1_observed and leg2_observed,stable,HOLD
+break,forged return without leg1_observed,break,HOLD
+bus,forged return without leg2_observed,bus,HOLD
+prove,forged return without sync_at_pin,prove,HOLD
+ready,forged return without fresh_epoch,ready,HOLD
 ready,unpowered COLD_OPEN=0,ready,HOLD
 ready,unpowered COLD_OPEN=1,ready,HOLD
 bus,re-press,key,HOLD

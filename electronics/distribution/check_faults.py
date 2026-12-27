@@ -1,13 +1,15 @@
 """Physical boundary checks and loss-of-bias screens. No safety or timing credit."""
+import csv
 from collections import defaultdict
+from pathlib import Path
 from itertools import product
 from typing import NamedTuple
 
 H, S = 'HEAD_RET_SHARED', 'STN_RET_HIGH_CURRENT'
 RAILS = ('SYS12', 'SYS5', 'SYS3V3', 'SYS10V5')
 WAYS = ('BUS48', 'SYS_RET', *RAILS)
-OPEN_HEAD = {'R2504', 'R91501', 'R91601', 'R91701'}
-OPEN_STATION = {'R90188', 'R90190', 'R90198', 'R90346', 'JP401'}
+OPEN_HEAD = {'R2504', 'R91199', 'R91299', 'R91501', 'R91601', 'R91701'}
+OPEN_STATION = {'R90188', 'R90190', 'R90198', 'R90346', 'JP401', 'R97700', 'R97701'}
 
 # Required interfaces, in pin number order unless explicitly numbered.
 # These are fixed across receipt regeneration, including the proof polarities,
@@ -18,44 +20,44 @@ C92002 BR5_HOLD HEAD_RET_SHARED
 J9106 P1=BUS48 P2=SYS_RET P3=SYS12 P4=SYS5 P5=SYS3V3 P6=SYS10V5
 J91005 START_P START_N
 J93011 S1=CANH S2=CANL S3=RUN_A_P S4=RUN_A_N S5=RUN_B_P S6=RUN_B_N S7=HEALTH_F S8=HEALTH_R S9=DOCK_F S10=DOCK_R S11=unconnected-(J93011-PadS11) S12=unconnected-(J93011-PadS12)
-J94009 AC_LINE AC_NEUTRAL AC_PICKUP
+J94009 FIELD_RX LIMIT_RX DEAD_RX
 NT91001 HEAD_RET_SHARED SYS_RET
 R92001 BR12_HOLD HEAD_RET_SHARED
 R92002 BR5_HOLD HEAD_RET_SHARED
-T94010 AC_LINE AC_NEUTRAL AC_PICKUP AC_SENSE_V AC_SENSE_I PEAK_TRIP MON_5V HEAD_RET_SHARED
+T94010 FIELD_RX LIMIT_RX DEAD_RX AC_SENSE_V AC_SENSE_I PEAK_TRIP MON_5V HEAD_RET_SHARED
 U91000 RUN12 RUN_VALID SOURCE_OK HEAD_RET_SHARED M1_CLEAR SYS12 XFER_OK SUPPLY_OK
 U92001 SYS12 HEAD_RET_SHARED DRV_OK BR12_HOLD HEAD_RET_SHARED
 U92002 BR12_HOLD HEAD_RET_SHARED BRAKE_OV BRAKE_OK
 U92003 SYS5 HEAD_RET_SHARED CMP_OK BR5_HOLD HEAD_RET_SHARED
 U92004 BR5_HOLD HEAD_RET_SHARED BRAKE_OV
 U92005 SYS12 SYS5 HEAD_RET_SHARED CUT12_A CUT5_A CUT_A_OK
-U92006 CUT12_A CUT5_A HEAD_RET_SHARED ARM_A EDM_A
+U92006 CUT12_A CUT5_A HEAD_RET_SHARED SAFE_ARM_A EDM_A
 U92007 SYS12 SYS5 HEAD_RET_SHARED CUT12_B CUT5_B CUT_B_OK
-U92008 CUT12_B CUT5_B HEAD_RET_SHARED ARM_B EDM_B
+U92008 CUT12_B CUT5_B HEAD_RET_SHARED SAFE_ARM_B EDM_B
 U92009 SYS3V3 HEAD_RET_SHARED METER_3V3 METER_OK
 U92010 METER_3V3 HEAD_RET_SHARED DC_VALID
 U93001 SYS3V3 HEAD_RET_SHARED CTRL_3V3 CTRL_OK
-U93002 CTRL_3V3 HEAD_RET_SHARED START_EDGE RESET_EDGE CTRL_PROOF XFER_REQ M1_CLEAR CAN_RX
+U93002 CTRL_3V3 HEAD_RET_SHARED START_EDGE RESET_EDGE CTRL_PROOF XFER_REQ M1_CLEAR CAN_RX H_POST_RX H_CLEAR_RX N_PROOF COLD_OPEN LOCK_COLD RUN_VALID CLK_PROOF DC_VALID H_HEAD_TRAIN CUT_A_OK CUT_B_OK ARM_A ARM_B EDM_A EDM_B COLD_READY CAN_TX
 U93003 SYS5 SYS3V3 HEAD_RET_SHARED CLOCK_5V CLOCK_3V3 CLK_OK
 U93004 CLOCK_5V CLOCK_3V3 HEAD_RET_SHARED CLK_PROOF
 U93005 SYS5 HEAD_RET_SHARED RUN5_A RUN_A_OK
-U93006 RUN5_A HEAD_RET_SHARED ARM_A RUN_A_P RUN_A_N
+U93006 RUN5_A HEAD_RET_SHARED SAFE_ARM_A RUN_A_P RUN_A_N
 U93007 SYS5 HEAD_RET_SHARED RUN5_B RUN_B_OK
-U93008 RUN5_B HEAD_RET_SHARED ARM_B RUN_B_P RUN_B_N
+U93008 RUN5_B HEAD_RET_SHARED SAFE_ARM_B RUN_B_P RUN_B_N
 U93009 SYS5 HEAD_RET_SHARED CAN_HEAD CAN_OK
-U93010 CAN_HEAD HEAD_RET_SHARED CANH CANL CAN_RX
+U93010 CAN_HEAD HEAD_RET_SHARED CANH CANL CAN_RX CAN_TX CTRL_3V3
 U94001 SYS12 SYS5 HEAD_RET_SHARED DOCK12 DOCK5 DOCK_OK
 U94002 DOCK12 DOCK5 HEAD_RET_SHARED DOCK_F DOCK_R DOCK_VALID
 U94003 SYS12 SYS5 HEAD_RET_SHARED HEALTH12 HEALTH5 HEALTH_OK
 U94004 HEALTH12 HEALTH5 HEAD_RET_SHARED HEALTH_F HEALTH_R HEALTH_VALID
 U94005 SYS12 SYS5 HEAD_RET_SHARED MON_12V MON_5V MON_OK
-U94006 MON_12V MON_5V HEAD_RET_SHARED AC_SENSE_V AC_SENSE_I LINE_PROOF PEAK_TRIP
+U94006 MON_12V MON_5V HEAD_RET_SHARED AC_SENSE_V AC_SENSE_I STAGE_SAFE PEAK_TRIP
 U94007 SYS12 HEAD_RET_SHARED AC_ENABLE COIL12_SW COIL_OK
-U94008 COIL12_SW HEAD_RET_SHARED ARM_A ARM_B COIL_FB
+U94008 COIL12_SW HEAD_RET_SHARED SAFE_ARM_A SAFE_ARM_B COIL_FB
 U95001 DRV_OK CMP_OK CUT_A_OK CUT_B_OK METER_OK BRAKE_OK DC_VALID SUPPLY_OK SYS5_OK SYS3V3_OK SYS10V5_OK CLK_PROOF CTRL_3V3 HEAD_RET_SHARED HEAD_GOOD
 U95002 CTRL_OK CLK_OK RUN_A_OK RUN_B_OK CAN_OK DOCK_OK HEALTH_OK MON_OK DOCK_VALID HEALTH_VALID CTRL_PROOF CTRL_3V3 HEAD_RET_SHARED FIELD_GOOD
 U95003 HEAD_GOOD FIELD_GOOD EDM_A EDM_B RESET_EDGE START_EDGE CTRL_3V3 HEAD_RET_SHARED ARM_A ARM_B
-U95004 ARM_A ARM_B LINE_PROOF COIL_OK COIL_FB XFER_OK CTRL_3V3 HEAD_RET_SHARED AC_ENABLE
+U95004 SAFE_ARM_A SAFE_ARM_B STAGE_SAFE COIL_OK COIL_FB XFER_OK CTRL_3V3 HEAD_RET_SHARED AC_ENABLE
 """
 
 SHAREDSTATION = """
@@ -94,9 +96,9 @@ Q90008 LOCG LOCAL_SW LOCSS
 Q90009 TAPG TEE_F TAPSS
 Q90010 TAPG BUS48 TAPSS
 R414 PRE_R LV_IN
-R501 LV_FAST 4=L_IN
-R502 OUT_AN 3=OUT_K
-R8400 RAW_IN 3=BAT_RAW
+R501 LV_FAST CSB1 CSA1 L_IN
+R502 OUT_AN OUT_KP OUT_K OUT_KN
+R8400 RAW_IN POST_KP BAT_RAW POST_KN
 R90188 ISO_REQ ISO_EN
 R90190 ALLOW_A LOCEN
 R90198 ALLOW_B TAPEN
@@ -141,67 +143,50 @@ X9661 RET10 STN_RET_HIGH_CURRENT SYS_RET PATH_TEST P2_OK
 
 # Leading slash means sheet-local. No alias from a cold or selected
 # primary return to the common secondary. No raw pair on the trunk.
-TAP = """
-R9670 PORT_P /PACK_KP POST_P /PACK_KN
-F9671 POST_P /TAP_F
-K9671 /TAP_F /PRESS_P PORT_N /PRESS_N /KEY_OP /KEY_ON
-Q9671 /TAP_SS /TAP_SS /TAP_SS /TAP_GATE /PRESS_P
-Q9672 /TAP_SS /TAP_SS /TAP_SS /TAP_GATE /TAP_OUT
-R9671 /TAP_GATE /TAP_SS
-J9671 /TAP_OUT /PRESS_N
-X9671 /PRESS_P /PRESS_N /PACK_KP /PACK_KN /PROFILE_ID /TAP_GATE /TAP_SS /TAP_OUT
-S9671 /PROFILE_ID /PRESS_N
-X9672 /PACK_KP /PACK_KN /KEY_OP /KEY_ON /TAP_OUT /PRESS_N V5 STN_RET_HIGH_CURRENT POST_OK COLD_CLEAR
-"""
-COLD = """
-R91101 START_P /HOT_SENSE
-Q91109 /COLD_IN /COLD_IN /COLD_IN /HOT_GATE /HOT_SENSE
-U91101 /HOT_SENSE START_P /HOT_UV /HOT_OV START_N /HOT_TIME /HOT_PWR /HOT_PG /COLD_IN /HOT_GATE
-R91102 /HOT_PWR START_N
-C91101 /HOT_TIME START_N
-C91102 START_P START_N
-R91103 START_P /HOT_UV
-R91104 /HOT_UV START_N
-R91105 START_P /HOT_PG
-R91107 START_P /HOT_OV
-R91108 /HOT_OV START_N
-X91100 START_P START_N /HOT_PG /COLD_IN /C_PRE VIN_PRI PRI_RET LOCK_COLD /HOT_UV RUN_OPEN /CPLUS_G /CPLUS_SS /CMINUS_G /CMINUS_SS /C_BYPASS VIN_PRI COLD_READY COLD_OPEN
-"""
-CARRIER = """
-F2101 BUS48 /SUM_HI
-R2101 /SUM_HI /SUM_KP /BUS48_HEAD /SUM_KN
-F2501 /BUS48_HEAD /RUN_F
-K2501 /RUN_F /RUN_SW /FEED_DRIVE /FEED_MIRROR HEAD_RET_SHARED
-R2501 /RUN_SW /AUX_KP /RUN_IN /AUX_KN
-R2504 /EN_Q_N /EN_DRIVE_N
-U91001 VIN_PRI /EN_Q_N PRI_RET HEAD_RET_SHARED HEAD_RET_SHARED NC RUN12 RUN12
-U91011 /SUM_KP /SUM_KN /AUX_KP /AUX_KN /BUS48_HEAD HEAD_RET_SHARED RUN12 XFER_REQ CLK_PROOF /FEED_MIRROR COLD_OPEN VIN_PRI PRI_RET /R_PRE /RUN_IN /FEED_DRIVE /RPLUS_G /RPLUS_SS /RMINUS_G /RMINUS_SS /R_BYPASS VIN_PRI LOCK_COLD RUN_VALID /RUN_GATE_OK
-X91012 VIN_PRI PRI_RET COLD_READY LOCK_COLD /RUN_GATE_OK RUN_VALID /EN_DRIVE_N SOURCE_OK
-X91013 /RUN_IN HEAD_RET_SHARED /RPLUS_SS /RMINUS_SS /R_PRE VIN_PRI PRI_RET /FEED_MIRROR RUN_OPEN
-C91001 VIN_PRI PRI_RET
-C91002 VIN_PRI PRI_RET
-C91003 RUN12 HEAD_RET_SHARED
-C91004 RUN12 HEAD_RET_SHARED
-R91002 VIN_PRI PRI_RET
-R91003 RUN12 HEAD_RET_SHARED
-"""
+def tap_contract():
+    """Approved pin order, separate from CAD export. Keep full nested sheet names."""
+    result = {'StartTap': '', 'TapSense': '', 'TapPermit': '', 'TapWitness': ''}
+    for name in ('SharedStation/TapPins.csv', 'SharedHead/WitnessPins.csv'):
+        with (Path(__file__).parent / name).open(encoding='utf8', newline='') as f:
+            for row in csv.DictReader(f):
+                assert (row['Sheet'] == 'TapWitness') == name.startswith('SharedHead/')
+                result[row['Sheet']] += row['Ref'] + ' ' + row['Pin_order'] + '\n'
+    assert all(result.values())
+    return result
 
 
-def switches(num, side, positive, negative):
-    """Exact opposing-body diode orientation and source-referenced bleeds."""
-    pos, neg = '/' + side + 'PLUS_', '/' + side + 'MINUS_'
-    pre, bypass = '/' + side + '_PRE', '/' + side + '_BYPASS'
-    def fet(n, gate, source, drain):
-        return f'Q{num+n} {source} {source} {source} {gate} {drain}\n'
-    return (fet(1, pos + 'G', pos + 'SS', positive) + fet(2, pos + 'G', pos + 'SS', pre)
-            + fet(3, neg + 'G', neg + 'SS', negative) + fet(4, neg + 'G', neg + 'SS', 'PRI_RET')
-            + fet(6, bypass, 'VIN_PRI', pre) + f'R{num+6} {pre} VIN_PRI\n'
-            + f'R{num+9} {bypass} VIN_PRI\nR{num+10} {pos}G {pos}SS\nR{num+11} {neg}G {neg}SS\n')
+TAP = tap_contract()
+START_SHEETS = TAP
 
 
-START_SHEETS = {'StartTap': TAP,
-                'ColdSwitch': COLD + switches(91100, 'C', '/COLD_IN', 'START_N'),
-                'CarrierFeed': CARRIER + switches(91200, 'R', '/RUN_IN', H)}
+def transfer_contract():
+    """Preserve exact scoped names, unconnected pads and IEC contact numbers."""
+    path = Path(__file__).parent / 'SharedHead/TransferPins.csv'
+    with path.open(encoding='utf8', newline='') as f:
+        for row in csv.DictReader(f):
+            for pos, item in enumerate(row['Pin_order'].split(), 1):
+                pad, _, net = item.rpartition('=')
+                yield row['Ref'] + '.' + (pad or str(pos)), (row['Sheet'] + '.kicad_sch', net)
+
+
+def station_contract(name):
+    source = Path(__file__).parent / 'SharedStation' / name
+    with source.open(encoding='utf8', newline='') as stream:
+        for row in csv.DictReader(stream):
+            for entry in row['Pin_order'].split():
+                pad, signal = entry.split('=')
+                yield row['Ref'] + '.' + pad, (row['Sheet'] + '.kicad_sch', signal)
+
+
+BRIDGE = dict(station_contract('BridgePins.csv'))
+SENSE = dict(station_contract('SensePins.csv'))
+SENSE_PAGES = {'SensePeak','SenseHalt','SensePack','SenseProof'}
+assert {Path(v[0]).stem for v in SENSE.values()} == SENSE_PAGES
+BRIDGE_PAGES = {'BridgeCore', 'BridgeHalt', 'BridgeGuardA', 'BridgeGuardB', 'BridgeStores'}
+STATION_PAGES = BRIDGE_PAGES | SENSE_PAGES | (TAP.keys() - {'TapWitness'})
+assert {Path(v[0]).stem for v in BRIDGE.values()} == BRIDGE_PAGES
+TRANSFER = dict(transfer_contract())
+TRANSFER_IC = {key.split('.')[0] for key in TRANSFER if key.startswith('U')}
 
 
 def required(table):
@@ -233,9 +218,17 @@ def verify(pins):
     assert pins['NT91001.1'].value == 'Rated return bond'
     for k, p in pins.items():
         if p.project == 'SharedStation':
-            assert p.sheet in ('SharedStation.kicad_sch', 'StartTap.kicad_sch') and p.dnp == str(int(p.ref in OPEN_STATION)), k
+            assert p.sheet == 'SharedStation.kicad_sch' or p.sheet.removesuffix('.kicad_sch') in STATION_PAGES, k
+            assert p.dnp == str(int(p.ref in OPEN_STATION)), k
         elif p.sheet == 'SharedHead.kicad_sch':
             assert p.dnp == '0', k
+    for name in ('F90010', 'F90011'):
+        assert pins[name + '.1'].value == '0451.375MRL'
+    actual = {k: (p.sheet, 'NC' if p.kind.endswith('+no_connect') else p.net)
+              for k,p in pins.items() if p.project == 'SharedStation' and p.sheet.startswith(('Bridge','Sense'))}
+    assert not (BRIDGE.keys() & SENSE.keys())
+    expected = BRIDGE | SENSE
+    assert actual == expected, sorted(actual.items() ^ expected.items())[:6]
     for link in ('F501', 'F1101'):
         assert pins[link + '.1'].value == '10 A  /  FH' + link[1:]
     check_sources(pins, nets)
@@ -244,9 +237,29 @@ def verify(pins):
 def check_sources(pins, nets):
     converters = {'U91001': 'CQB100W8-36S12N', 'U91002': 'TPSM843A26RDGR',
                   'U91003': 'TPSM843A26RDGR', 'U91004': 'TPS552892RYQR'}
-    allowed = set(converters) | {'U91011', 'U91101', 'U91590', 'U91690', 'U91790'}
+    allowed = set(converters) | TRANSFER_IC | {'U91590', 'U91690', 'U91790'}
     children = {k: p for k, p in pins.items() if p.project == 'SharedHead' and p.sheet != 'SharedHead.kicad_sch'}
+    # Independent of the functional U93002 block, pin-authoritative adapter view.
+    for page, table in [('HeadIO', 'HeadPins'), ('HeadOV', 'OverPins')]:
+        expected_io = {}
+        with (Path(__file__).parent / f'SharedHead/{table}.csv').open(encoding='utf8') as stream:
+            for row in csv.DictReader(stream):
+                for assignment in row['Pin_order'].split():
+                    pad, target = assignment.split('=')
+                    expected_io[row['Ref'] + '.' + pad] = target
+        actual_io = {k: ('NC' if v.kind.endswith('+no_connect') else v.net)
+                     for k, v in children.items() if v.sheet == page + '.kicad_sch'}
+        assert actual_io == expected_io, sorted(actual_io.items() ^ expected_io.items())[:6]
+    for base in (98800, 98850):
+        allowed.update(f'U{base+i}' for i in (*range(17), 18, 19, 22, 24, 27, 28, 29, 31, 33, 37, 38, 39, 42, 43, 45, 46, 47, 49))
+    allowed.update({'U98600','U98601','U98604','U98611','U98612','U98613'})
+    allowed.update({'U97300', 'U97310', 'U97311', 'U97312', 'U97322', 'U97323', 'U97324', 'U97325'})
     assert {p.ref for p in children.values() if p.ref.startswith('U')} == allowed
+    actual = {k for k, p in children.items() if p.sheet in ('ColdSwitch.kicad_sch', 'CarrierFeed.kicad_sch')}
+    assert actual == TRANSFER.keys(), sorted(actual ^ TRANSFER.keys())[:6]
+    for key, (sheet, signal) in TRANSFER.items():
+        p = children[key]
+        assert p.sheet == sheet and ('NC' if p.kind.endswith('+no_connect') else p.net) == signal, key
     for key, pin in children.items():
         assert pin.project == 'SharedHead'
         if pin.ref in converters:
@@ -278,12 +291,27 @@ def check_sources(pins, nets):
             part(sheet, name, values)
     # Critical numerical and control choices do not silently move on --write.
     for name, value in {'C91001': '4 × 180u 80V', 'C91003': '2 × 1200u 25V',
-                        'R91101': '5m6   1% total', 'R91106': '12 Ω   ±5%',
-                        'R91206': '3.3 Ω  ±5%', 'C91101': '10n', 'R91102': '27k4',
-                        'U91101': 'LM5069MM-1/NOPB', 'F9671': '12 A / DC',
-                        'R9670': 'WSK25122L000DEA'}.items():
+                        'R91101': '5m6 / 0.5%', 'R91106': '12 Ω / 5%',
+                        'R91206': '3.3 Ω / 1%', 'C91101': '22n / C0G 50V', 'R91102': '27k4',
+                        'U91011': 'LTC4286AUK#PBF', 'R2501': '2m / 4T',
+                        'Q91109': 'IPB020N10N5LF', 'Q91209': 'IPB020N10N5LF',
+                        'U91373': 'ISO6741FDWR', 'U91240': 'AMC3330DWER',
+                        'R91002': '7k5', 'R91121': '180R / fusible',
+                        'U91101': 'LM5069MM-1/NOPB', 'F9671': '15 A • 125 Vdc',
+                        'R9670': '2m • 4T', 'R9672': '5m • 4T',
+                        'U9670': 'LM74800QDRRRQ1', 'U9671': 'LM74800QDRRRQ1',
+                        'U97000': 'INA241A3IDDFR', 'U97001': 'INA241A3IDDFR',
+                        'U97200': 'ATTINY1627-MUR', 'U97210': 'SN74HCS21PWR',
+                        'U97211': 'SN74HCS74PWR', 'U97300': 'AMC3330DWER',
+                        'U97320': 'ISO6742FDWR', 'R97020': '590R', 'R97021': '10k',
+                        'R97022': '10k', 'R97023': '10k', 'R97711': '604k',
+                        'R97715': '60.4k', 'R97723': '619k', 'U97202': 'TPS3435CAEBJDDFR',
+                        'U97312': 'OPA2333AIDGKR', 'R9682': '8.2k'}.items():
         assert pins[name + '.1'].value == value
-    assert pins['X91012.7'].kind == 'open_collector'
+    assert pins['K2501.11'].value == '1 NO + 1 NC'
+    assert pins['U91371.3'].net == pins['U91230.3'].net == '/PRI_RET'
+    assert pins['U91371.4'].net == pins['U91230.4'].net == 'EN_DRIVE_N'
+    assert pins['U91373.8'].net == '/START_N' and pins['U91373.9'].net == '/' + H
     assert pins['J91005.1'].value == 'M1 dock'
     for index, (sheet, rail) in enumerate(zip(('Rail5', 'Rail3V3', 'Rail10V5'), RAILS[1:]), 5):
         prefix = f'R91{index}0'
@@ -331,12 +359,27 @@ def challenge(pins):
             if not pins[key].kind.endswith('+no_connect'):
                 reject({key: pins[key]._replace(net='OPEN')})
     for key, other in [
+        ('U97200.25','/PRESS_N'), ('U91370.25','/'+H), ('U91480.25','/START_N'),
+        ('U501.6', 'CAP_P'), ('U501.39', 'PWM_DRV'), ('R580.1', 'CAP_P'), ('R581.2', '/HV_LOCAL'),
+        ('D507.3', '/HV_LOCAL'), ('D99002.2', '/BridgeGuardA/DUMP_D_A'),
+        ('C552.1', '/LV_FAST'), ('C553.2', '/BOOST_IN'), ('C554.1', '/BridgeStores/CAP_P'),
+        ('U99000.8', '/F_OVP5_B'), ('U99100.15', S), ('U7814.11', '/BridgeGuardA/FAST'),
+        ('K90007.3', '/HV_LOCAL'), ('K90012.3', '/BridgeStores/CAP_P'),
+        ('U99210.5', 'BR_STOP_2'), ('U99220.5', S), ('Q99310.1', 'BR_GO_B'), ('Q99343.3', 'BR_COMP2'),
         ('U91001.3', H), ('J91005.2', H), ('Q91104.5', H), ('Q91204.5', H),
-        ('R2504.2', 'PRI_RET'), ('X91012.1', 'RUN12'), ('X91100.1', 'SYS12'),
-        ('U91011.11', 'COLD_READY'), ('X91100.10', 'COLD_OPEN'), ('Q91102.4', 'LOCK_COLD'),
-        ('J9671.2', S), ('K9671.1', 'PORT_P'), ('X9630.1', 'PORT_P'),
-        ('X9671.1', 'SYS12'), ('R9670.3', 'PORT_P'), ('U91000.3', 'RUN_VALID'),
+        ('R2504.2', 'PRI_RET'), ('U91371.3', 'RUN12'), ('U91373.1', 'SYS12'),
+        ('U91011.11', 'COLD_READY'), ('U91373.12', '/COLD_OPEN'), ('Q91102.4', 'LOCK_COLD'),
+        ('J9671.2', S), ('J9671.1', 'PORT_P'), ('X9630.1', 'PORT_P'),
+        ('U9670.7', S), ('U9671.6', 'SYS12'), ('J9671.2', 'PORT_N'), ('J97350.3', 'START_N'),
+        ('J9672.1', 'PORT_N'), ('U97322.10', 'SYS5'), ('U97322.5', 'SYS5'),
+        ('U93002.25', 'CAN_RX'), ('U93010.6', H), ('U93010.7','CAN_HEAD'),
+        ('X98602.44', 'H_POST_RX'), ('U98600.16', H), ('U98611.7','METER_3V3'),
+        ('U93002.9', 'HEAD_RET_SHARED'), ('U93002.10', 'CTRL_3V3'),
+        ('U97202.7', 'BREF'), ('U97204.2', 'BREF'), ('U97203.6', 'BREF'),
+        ('R9672.1', 'PORT_N'), ('U97300.2', S), ('U97320.8', S), ('U97211.1', 'BREF'),
+        ('J9680.10', 'BREF'), ('U97002.2', 'SYS12'), ('R9670.3', 'PORT_P'), ('U91000.3', 'RUN_VALID'),
         ('U91000.5', 'XFER_REQ'), ('U93002.7', 'CTRL_PROOF'),
+        *((f'U93002.{i}', H) for i in range(11, 25)),
         ('J9601.P4', 'AUX_R'), ('J9106.P6', 'SYS3V3'), ('J9602.5', S),
         ('U91000.5', H), ('T94010.2', H), ('X9650.6', S), ('X9652.5', S),
         ('K90008.3', S), ('K8101.3', S), ('K90008.6', 'OPEN_P'),
@@ -348,7 +391,7 @@ def challenge(pins):
     ]:
         reject({key: pins[key]._replace(net=other)})
     for key, pin in pins.items():
-        if pin.ref.startswith('U91') and not pin.ref.startswith(('U91000', 'U91101', 'U91001', 'U91011')) and 'no_connect' not in pin.kind:
+        if (key in TRANSFER or pin.ref.startswith(('U915', 'U916', 'U917', 'U9100'))) and 'no_connect' not in pin.kind:
             reject({key: pin._replace(net='OPEN')})
     for ref in OPEN_STATION | OPEN_HEAD:
         reject({ref + '.1': pins[ref + '.1']._replace(dnp='0')})

@@ -1,0 +1,44 @@
+references,group,rate,scope
+C92001 C92002,Head guards,STORE,Independent brake reserve banks. Size and piece count open
+R92001 R92002,Head guards,POWER_R,Reserve bleeds
+J91005,Starter taps,HEAD_KEY,Head plug with two contacts bushings dog and gasket
+J9106,,,Head six-way in Harness.HeadFace
+J93011,,,Signals and clock in Harness.HeadFace
+J94009,,,Measurement boundary inside Harness.ACsignals
+NT91001,Head guards,BOND,Single rated permanent return bond
+T94010,AC protection,AC_BARRIER,Isolated voltage and current pickups plus independent crest path
+U91000,Aux rails,LAUNCH,Protected 12 V launch
+U92001 U92003 U92009 U93001 U93005 U93007 U93009 U94007,Head guards,PASS,Single protected nonconverting branch including local fuse where needed
+U92005 U92007 U93003 U94001 U94003 U94005,Head guards,DUAL_PASS,Protected two-channel branch
+U92002 U92004,,,Existing Brake drive and comparison
+U92006 U92008,,,Guardian and HeadZero cut lanes
+U92010,,,Supervisor DC acquisition plus Collector
+U93002 U93004 U93006 U93008 U93010,,,Supervisor Panel ClockHead and retained sidecar limiter
+U94002 U94004,,,Existing Loops challenges
+U94006,,,Inverter.U90069 includes ADC. T94010 barriers separately
+U94008,AC protection,COIL,Two independent fail-off coil cuts and suppression
+U95001 U95002,Head guards,EXT,Independent branch windows and votes beyond point protection
+U95003 U95004,,,Guardian release and restart plus AC permit logic in U90069
+B1401,,,Fan counted by Cooling.Fan
+F9601 F9602 F9603,Station guards,FSIG,New 5 V logic and 3.3 V and gate fuses
+J101,,,Covered at Harness.BatteryPort
+J104,,,Covered at Harness.Branch
+J9601,,,Tee included at Harness.Trunk
+J9602 J9603,,,Pickup endpoints within Harness.Local
+R502 R8400,,,Shunt frames and separate elements at Mounted.R502 and Mounted.R8400
+R96510 R96511 R96512,,,Existing Disconnect R90189 R90193 R90201
+R96520,,,Control.R561 ISO_GATE to ISO_SRC. Confirm local drive placement
+R96521 R96522,,,Existing Disconnect R90194 R90202
+W9601,Station guards,BOND,Permanent rated P2 bond distinct from T19 and T21
+X9601 X9602 X9603 X9604 X9605 X9606,Station guards,PASS,Protected nonconverting tap after separately counted fuse
+X9611 X9612 X9613 X9614 X9615 X9616 X9617,,,Existing Power Control Tee and SourceZero loads and monitors
+X9620,,,Arm and veto logic within Station and Disconnect
+X9621,Battery path,JAW_ADC,Two independent jaw barriers and sensing chains per station. Clock receiver already on Control
+X9622,,,Cooling trip and flow monitors U90146 U90147
+X9630 X9631 X9632,,,Existing Front and Power functions
+X9633,,,Front U404 and U90098 plus physical contact feedback in DC2
+X9640,,,Cooling.U90170
+X9650 X9652,Station guards,PUMP,Floating drive and isolated veto
+X9651,,,Disconnect.U90134
+X9660,,,K501 driver within U90139 branch proof
+X9661,Station guards,P2_PROOF,Direct continuity challenge under reverse or zero flow

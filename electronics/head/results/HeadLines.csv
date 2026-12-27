@@ -1,0 +1,918 @@
+Function,Project,Refs,Units,Part,Source,Evidence,Low_USD,Plan_USD,High_USD,T4_surplus_USD,authorized_J,status
+Brake,H1,C92001,1,Store,cost/Ledger SharedHead.C92001,allowance,4.00,16.00,70.00,0,0,HOLD
+Brake,H1,C92002,1,Store,cost/Ledger SharedHead.C92002,allowance,4.00,16.00,70.00,0,0,HOLD
+Startup,H1,J91005,1,M1 dock,cost/Ledger SharedHead.J91005,allowance,8.00,24.00,75.00,0,0,HOLD
+Central protection,H1,NT91001,1,Rated return bond,cost/Ledger SharedHead.NT91001,allowance,1.00,6.00,22.00,0,0,HOLD
+Brake,H1,R92001,1,Bleed,cost/Ledger SharedHead.R92001,allowance,0.45,1.60,5.00,0,0,HOLD
+Brake,H1,R92002,1,Bleed,cost/Ledger SharedHead.R92002,allowance,0.45,1.60,5.00,0,0,HOLD
+AC controls and proof,H1,T94010,1,Field proof receiver,cost/Ledger SharedHead.T94010,allowance,10.00,35.00,100.00,0,0,HOLD
+Four supplies,H1,U91000,1,Protected 12 V launch,cost/Ledger SharedHead.U91000,allowance,1.60,5.00,18.00,0,0,HOLD
+Central protection,H1,U92001,1,Limit and block,cost/Ledger SharedHead.U92001,allowance,1.30,4.00,12.00,0,0,HOLD
+Central protection,H1,U92003,1,Limit and block,cost/Ledger SharedHead.U92003,allowance,1.30,4.00,12.00,0,0,HOLD
+Central protection,H1,U92005,1,Dual pass switch,cost/Ledger SharedHead.U92005,allowance,2.60,8.00,24.00,0,0,HOLD
+Central protection,H1,U92007,1,Dual pass switch,cost/Ledger SharedHead.U92007,allowance,2.60,8.00,24.00,0,0,HOLD
+Central protection,H1,U92009,1,Pass switch,cost/Ledger SharedHead.U92009,allowance,1.30,4.00,12.00,0,0,HOLD
+Central protection,H1,U93001,1,Pass switch,cost/Ledger SharedHead.U93001,allowance,1.30,4.00,12.00,0,0,HOLD
+Central protection,H1,U93003,1,Dual pass switch,cost/Ledger SharedHead.U93003,allowance,2.60,8.00,24.00,0,0,HOLD
+Central protection,H1,U93005,1,Pass switch,cost/Ledger SharedHead.U93005,allowance,1.30,4.00,12.00,0,0,HOLD
+Central protection,H1,U93007,1,Pass switch,cost/Ledger SharedHead.U93007,allowance,1.30,4.00,12.00,0,0,HOLD
+Central protection,H1,U93009,1,Pass switch,cost/Ledger SharedHead.U93009,allowance,1.30,4.00,12.00,0,0,HOLD
+Central protection,H1,U94001,1,Dual pass switch,cost/Ledger SharedHead.U94001,allowance,2.60,8.00,24.00,0,0,HOLD
+Central protection,H1,U94003,1,Dual pass switch,cost/Ledger SharedHead.U94003,allowance,2.60,8.00,24.00,0,0,HOLD
+AC controls and proof,H1,U94005,1,Dual pass switch,cost/Ledger SharedHead.U94005,allowance,2.60,8.00,24.00,0,0,HOLD
+AC controls and proof,H1,U94006,1,AC phase guard,cost/Rates AC_CUT,allowance,8,24,90,0,0,HOLD
+AC controls and proof,H1,U94007,1,Switched 12 V,cost/Ledger SharedHead.U94007,allowance,1.30,4.00,12.00,0,0,HOLD
+Central protection,H1,U95001,1,Branch windows A,cost/Ledger SharedHead.U95001,allowance,2.50,10.00,40.00,0,0,HOLD
+Central protection,H1,U95002,1,Branch windows B,cost/Ledger SharedHead.U95002,allowance,2.50,10.00,40.00,0,0,HOLD
+Central protection,H1,U95003,1,Dual arm and restart,cost/Rates EXT,allowance,2.5,10,40,0,0,HOLD
+AC controls and proof,H1,U95004,1,AC interlock,cost/Rates EXT,allowance,2.5,10,40,0,0,HOLD
+Four supplies,Rail5,U91002,1,TPSM843A26RDGR,cost/Ledger SharedHead.U91002,short_or_unconfirmed,25.46,25.46,25.46,0,0,HOLD
+Four supplies,Rail5,R91502,1,TNPW060310K0BEEA,cost/Ledger SharedHead.R91502,counted,0.28,0.28,0.28,0,0,HOLD
+Four supplies,Rail5,R91503,1,TNPW060311K8BEEA,cost/Ledger SharedHead.R91503,counted,0.26,0.26,0.26,0,0,HOLD
+Four supplies,Rail5,R91504,1,TNPW060318K2BEEA,cost/Ledger SharedHead.R91504,counted,0.22,0.22,0.22,0,0,HOLD
+Four supplies,Rail5,U91590,1,OPEN,cost/Ledger SharedHead.U91590,allowance,1.60,5.00,18.00,0,0,HOLD
+Four supplies,Rail5,R91505,1,PLT0603Z9001LST1,cost/Ledger SharedHead.R91505,allowance,3.00,5.04,10.00,0,0,HOLD
+Four supplies,Rail5,R91506,1,PLT0603Z1001LST1,cost/Ledger SharedHead.R91506,allowance,3.00,5.04,10.00,0,0,HOLD
+Four supplies,Rail5,R91507,1,TNPW060310K0BEEA,cost/Ledger SharedHead.R91507,counted,0.28,0.28,0.28,0,0,HOLD
+Four supplies,Rail5,C91501,1,OPEN,cost/Ledger SharedHead.C91501,allowance,0.35,1.20,4.50,0,0,HOLD
+Four supplies,Rail5,C91502,1,OPEN,cost/Ledger SharedHead.C91502,allowance,0.35,1.20,4.50,0,0,HOLD
+Four supplies,Rail5,C91503,1,OPEN,cost/Ledger SharedHead.C91503,allowance,0.35,1.20,4.50,0,0,HOLD
+Four supplies,Rail5,C91504,1,OPEN,cost/Ledger SharedHead.C91504,allowance,0.35,1.20,4.50,0,0,HOLD
+Four supplies,Rail5,C91505,1,OPEN,cost/Ledger SharedHead.C91505,allowance,0.03,0.16,0.65,0,0,HOLD
+Four supplies,Rail5,C91506,1,OPEN,cost/Ledger SharedHead.C91506,allowance,0.03,0.16,0.65,0,0,HOLD
+Four supplies,Rail5,C91507,1,OPEN,cost/Ledger SharedHead.C91507,allowance,0.03,0.16,0.65,0,0,HOLD
+Four supplies,Rail5,C91508,1,OPEN,cost/Ledger SharedHead.C91508,allowance,0.03,0.16,0.65,0,0,HOLD
+Four supplies,Rail5,C91509,1,OPEN,cost/Ledger SharedHead.C91509,allowance,0.03,0.16,0.65,0,0,HOLD
+Four supplies,Rail5,C91510,1,OPEN,cost/Ledger SharedHead.C91510,allowance,0.03,0.16,0.65,0,0,HOLD
+Four supplies,Rail5,C91511,1,OPEN,cost/Ledger SharedHead.C91511,allowance,0.03,0.16,0.65,0,0,HOLD
+Four supplies,Rail5,C91512,1,OPEN,cost/Ledger SharedHead.C91512,allowance,0.35,1.20,4.50,0,0,HOLD
+Four supplies,Rail5,C91513,1,OPEN,cost/Ledger SharedHead.C91513,allowance,0.35,1.20,4.50,0,0,HOLD
+Four supplies,Rail5,C91514,1,OPEN,cost/Ledger SharedHead.C91514,allowance,0.35,1.20,4.50,0,0,HOLD
+Four supplies,Rail5,C91515,1,OPEN,cost/Ledger SharedHead.C91515,allowance,0.35,1.20,4.50,0,0,HOLD
+Four supplies,Rail5,C91516,1,OPEN,cost/Ledger SharedHead.C91516,allowance,0.35,1.20,4.50,0,0,HOLD
+Four supplies,Rail5,C91517,1,OPEN,cost/Ledger SharedHead.C91517,allowance,0.35,1.20,4.50,0,0,HOLD
+Four supplies,Rail5,C91518,1,OPEN,cost/Ledger SharedHead.C91518,allowance,0.35,1.20,4.50,0,0,HOLD
+Four supplies,Rail5,C91519,1,OPEN,cost/Ledger SharedHead.C91519,allowance,0.35,1.20,4.50,0,0,HOLD
+Four supplies,Rail3V3,U91003,1,TPSM843A26RDGR,cost/Ledger SharedHead.U91003,short_or_unconfirmed,25.46,25.46,25.46,0,0,HOLD
+Four supplies,Rail3V3,R91602,1,TNPW060310K0BEEA,cost/Ledger SharedHead.R91602,counted,0.28,0.28,0.28,0,0,HOLD
+Four supplies,Rail3V3,R91603,1,TNPW060311K8BEEA,cost/Ledger SharedHead.R91603,counted,0.26,0.26,0.26,0,0,HOLD
+Four supplies,Rail3V3,R91604,1,TNPW060318K2BEEA,cost/Ledger SharedHead.R91604,counted,0.22,0.22,0.22,0,0,HOLD
+Four supplies,Rail3V3,U91690,1,OPEN,cost/Ledger SharedHead.U91690,allowance,1.60,5.00,18.00,0,0,HOLD
+Four supplies,Rail3V3,R91605,1,PLT0603Z5691LST1,cost/Ledger SharedHead.R91605,allowance,3.00,5.04,10.00,0,0,HOLD
+Four supplies,Rail3V3,R91606,1,PLT0603Z1001LST1,cost/Ledger SharedHead.R91606,allowance,3.00,5.04,10.00,0,0,HOLD
+Four supplies,Rail3V3,R91607,1,TNPW060310K0BEEA,cost/Ledger SharedHead.R91607,counted,0.28,0.28,0.28,0,0,HOLD
+Four supplies,Rail3V3,C91601,1,OPEN,cost/Ledger SharedHead.C91601,allowance,0.35,1.20,4.50,0,0,HOLD
+Four supplies,Rail3V3,C91602,1,OPEN,cost/Ledger SharedHead.C91602,allowance,0.35,1.20,4.50,0,0,HOLD
+Four supplies,Rail3V3,C91603,1,OPEN,cost/Ledger SharedHead.C91603,allowance,0.35,1.20,4.50,0,0,HOLD
+Four supplies,Rail3V3,C91604,1,OPEN,cost/Ledger SharedHead.C91604,allowance,0.35,1.20,4.50,0,0,HOLD
+Four supplies,Rail3V3,C91605,1,OPEN,cost/Ledger SharedHead.C91605,allowance,0.03,0.16,0.65,0,0,HOLD
+Four supplies,Rail3V3,C91606,1,OPEN,cost/Ledger SharedHead.C91606,allowance,0.03,0.16,0.65,0,0,HOLD
+Four supplies,Rail3V3,C91607,1,OPEN,cost/Ledger SharedHead.C91607,allowance,0.03,0.16,0.65,0,0,HOLD
+Four supplies,Rail3V3,C91608,1,OPEN,cost/Ledger SharedHead.C91608,allowance,0.03,0.16,0.65,0,0,HOLD
+Four supplies,Rail3V3,C91609,1,OPEN,cost/Ledger SharedHead.C91609,allowance,0.03,0.16,0.65,0,0,HOLD
+Four supplies,Rail3V3,C91610,1,OPEN,cost/Ledger SharedHead.C91610,allowance,0.03,0.16,0.65,0,0,HOLD
+Four supplies,Rail3V3,C91611,1,OPEN,cost/Ledger SharedHead.C91611,allowance,0.03,0.16,0.65,0,0,HOLD
+Four supplies,Rail3V3,C91612,1,OPEN,cost/Ledger SharedHead.C91612,allowance,0.35,1.20,4.50,0,0,HOLD
+Four supplies,Rail3V3,C91613,1,OPEN,cost/Ledger SharedHead.C91613,allowance,0.35,1.20,4.50,0,0,HOLD
+Four supplies,Rail3V3,C91614,1,OPEN,cost/Ledger SharedHead.C91614,allowance,0.35,1.20,4.50,0,0,HOLD
+Four supplies,Rail3V3,C91615,1,OPEN,cost/Ledger SharedHead.C91615,allowance,0.35,1.20,4.50,0,0,HOLD
+Four supplies,Rail3V3,C91616,1,OPEN,cost/Ledger SharedHead.C91616,allowance,0.35,1.20,4.50,0,0,HOLD
+Four supplies,Rail3V3,C91617,1,OPEN,cost/Ledger SharedHead.C91617,allowance,0.35,1.20,4.50,0,0,HOLD
+Four supplies,Rail3V3,C91618,1,OPEN,cost/Ledger SharedHead.C91618,allowance,0.35,1.20,4.50,0,0,HOLD
+Four supplies,Rail3V3,C91619,1,OPEN,cost/Ledger SharedHead.C91619,allowance,0.35,1.20,4.50,0,0,HOLD
+Four supplies,Rail10V5,U91004,1,TPS552892RYQR,cost/Ledger SharedHead.U91004,short_or_unconfirmed,7.62,7.62,7.62,0,0,HOLD
+Four supplies,Rail10V5,R91702,1,TNPW060310K0BEEA,cost/Ledger SharedHead.R91702,counted,0.28,0.28,0.28,0,0,HOLD
+Four supplies,Rail10V5,R91703,1,TNPW060349K9BEEA,cost/Ledger SharedHead.R91703,counted,0.21,0.21,0.21,0,0,HOLD
+Four supplies,Rail10V5,C91701,1,OPEN,cost/Ledger SharedHead.C91701,allowance,0.35,1.20,4.50,0,0,HOLD
+Four supplies,Rail10V5,R91704,1,TNPW060310K0BEEA,cost/Ledger SharedHead.R91704,counted,0.28,0.28,0.28,0,0,HOLD
+Four supplies,Rail10V5,U91790,1,OPEN,cost/Ledger SharedHead.U91790,allowance,1.60,5.00,18.00,0,0,HOLD
+Four supplies,Rail10V5,R91705,1,PLT0603Z9421LST1,cost/Ledger SharedHead.R91705,allowance,3.00,5.04,10.00,0,0,HOLD
+Four supplies,Rail10V5,R91706,1,PLT0603Z1201LST1,cost/Ledger SharedHead.R91706,allowance,3.00,5.04,10.00,0,0,HOLD
+Four supplies,Rail10V5,R91707,1,TNPW060310K0BEEA,cost/Ledger SharedHead.R91707,counted,0.28,0.28,0.28,0,0,HOLD
+Four supplies,Rail10V5,C91702,1,OPEN,cost/Ledger SharedHead.C91702,allowance,0.03,0.16,0.65,0,0,HOLD
+Four supplies,Rail10V5,C91703,1,OPEN,cost/Ledger SharedHead.C91703,allowance,0.03,0.16,0.65,0,0,HOLD
+Four supplies,Rail10V5,C91704,1,OPEN,cost/Ledger SharedHead.C91704,allowance,0.03,0.16,0.65,0,0,HOLD
+Four supplies,Rail10V5,L91701,1,XAL7070-472ME,cost/Ledger SharedHead.L91701,allowance,1.50,5.00,12.00,0,0,HOLD
+Four supplies,Rail10V5,C91705,1,OPEN,cost/Ledger SharedHead.C91705,allowance,0.03,0.16,0.65,0,0,HOLD
+Four supplies,Rail10V5,C91706,1,OPEN,cost/Ledger SharedHead.C91706,allowance,0.35,1.20,4.50,0,0,HOLD
+Four supplies,Rail10V5,C91707,1,OPEN,cost/Ledger SharedHead.C91707,allowance,0.35,1.20,4.50,0,0,HOLD
+Four supplies,Rail10V5,C91708,1,OPEN,cost/Ledger SharedHead.C91708,allowance,0.35,1.20,4.50,0,0,HOLD
+Four supplies,Rail10V5,C91709,1,OPEN,cost/Ledger SharedHead.C91709,allowance,0.03,0.16,0.65,0,0,HOLD
+Four supplies,Rail10V5,C91710,1,OPEN,cost/Ledger SharedHead.C91710,allowance,0.35,1.20,4.50,0,0,HOLD
+Four supplies,Rail10V5,C91711,1,OPEN,cost/Ledger SharedHead.C91711,allowance,0.35,1.20,4.50,0,0,HOLD
+Four supplies,Rail10V5,C91712,1,OPEN,cost/Ledger SharedHead.C91712,allowance,0.35,1.20,4.50,0,0,HOLD
+Four supplies,Rail10V5,C91713,1,OPEN,cost/Ledger SharedHead.C91713,allowance,0.35,1.20,4.50,0,0,HOLD
+Four supplies,Rail10V5,C91714,1,OPEN,cost/Ledger SharedHead.C91714,allowance,0.03,0.16,0.65,0,0,HOLD
+Power interruption,Collector,F2101,1,OPEN,cost/Ledger Collector.F2101,allowance,5.00,24.00,70.00,0,0,HOLD
+Central protection,Collector,R2101,1,OPEN,cost/Ledger Collector.R2101,allowance,2.50,6.50,25.00,0,0,HOLD
+Central protection,Collector,F90001,1,OPEN,cost/Ledger Collector.F90001,allowance,0.50,2.61,8.00,0,0,HOLD
+Central protection,Collector,F90002,1,OPEN,cost/Ledger Collector.F90002,allowance,0.50,2.61,8.00,0,0,HOLD
+Central protection,Collector,R2102,1,OPEN,cost/Ledger Collector.R2102,allowance,2.50,6.50,25.00,0,0,HOLD
+Central protection,Collector,F90003,1,0324.375MXP trial,cost/Ledger Collector.F90003,allowance,0.50,2.61,8.00,0,0,HOLD
+Central protection,Collector,F90004,1,0324.375MXP trial,cost/Ledger Collector.F90004,allowance,0.50,2.61,8.00,0,0,HOLD
+Central protection,Collector,F90005,1,OPEN,cost/Ledger Collector.F90005,allowance,0.50,2.61,8.00,0,0,HOLD
+Central protection,Collector,F90006,1,OPEN,cost/Ledger Collector.F90006,allowance,0.50,2.61,8.00,0,0,HOLD
+Central protection,Collector,F5201,1,OPEN,cost/Ledger Collector.F5201,allowance,0.50,2.61,8.00,0,0,HOLD
+Central protection,Collector,F5202,1,OPEN,cost/Ledger Collector.F5202,allowance,0.50,2.61,8.00,0,0,HOLD
+Power interruption,Collector,K2101,1,RFQ-K2101,cost/Ledger Collector.K2101,allowance,35.00,105.00,370.00,0,0,HOLD
+Power interruption,Collector,F2401,1,0324020.MXP,OfferNotes,counted,0.72,0.72,0.72,0,0,HOLD
+Power interruption,Collector,K2401,1,RFQ-K2401,cost/Ledger Collector.K2401,allowance,15.00,58.00,185.00,0,0,HOLD
+Power interruption,Collector,U90001,1,LTC7001IMSE#PBF,cost/Ledger Collector.U90001,counted,9.38,9.38,9.38,0,0,HOLD
+Power interruption,Collector,C90001,1,GRM21BR71E105KA99L,cost/Ledger Collector.C90001,allowance,0.03,0.16,0.65,0,0,HOLD
+Power interruption,Collector,C90002,1,GRM188R71H104KA93D,cost/Ledger Collector.C90002,allowance,0.03,0.16,0.65,0,0,HOLD
+Power interruption,Collector,C90003,1,GRM21BR71E105KA99L,cost/Ledger Collector.C90003,allowance,0.03,0.16,0.65,0,0,HOLD
+Power interruption,Collector,R90002,1,RC0603FR-072R2L,cost/Ledger Collector.R90002,counted,0.02,0.02,0.02,0,0,HOLD
+Power interruption,Collector,R90003,1,RC0603FR-0710RL,cost/Ledger Collector.R90003,counted,0.02,0.02,0.02,0,0,HOLD
+Power interruption,Collector,R90004,1,RC0603FR-0710KL,cost/Ledger Collector.R90004,counted,0.02,0.02,0.02,0,0,HOLD
+Power interruption,Collector,R90005,1,RC0603FR-071ML,cost/Ledger Collector.R90005,counted,0.02,0.02,0.02,0,0,HOLD
+Power interruption,Collector,D90001,1,RFQ-5KP54CA,cost/Ledger Collector.D90001,allowance,0.28,1.25,4.00,0,0,HOLD
+Power interruption,Collector,U90002,1,LTC7001IMSE#PBF,cost/Ledger Collector.U90002,counted,9.38,9.38,9.38,0,0,HOLD
+Power interruption,Collector,C90004,1,GRM21BR71E105KA99L,cost/Ledger Collector.C90004,allowance,0.03,0.16,0.65,0,0,HOLD
+Power interruption,Collector,C90005,1,GRM188R71H104KA93D,cost/Ledger Collector.C90005,allowance,0.03,0.16,0.65,0,0,HOLD
+Power interruption,Collector,C90006,1,GRM21BR71E105KA99L,cost/Ledger Collector.C90006,allowance,0.03,0.16,0.65,0,0,HOLD
+Power interruption,Collector,R90007,1,RC0603FR-072R2L,cost/Ledger Collector.R90007,counted,0.02,0.02,0.02,0,0,HOLD
+Power interruption,Collector,R90008,1,RC0603FR-0710RL,cost/Ledger Collector.R90008,counted,0.02,0.02,0.02,0,0,HOLD
+Power interruption,Collector,R90009,1,RC0603FR-0710KL,cost/Ledger Collector.R90009,counted,0.02,0.02,0.02,0,0,HOLD
+Power interruption,Collector,R90010,1,RC0603FR-071ML,cost/Ledger Collector.R90010,counted,0.02,0.02,0.02,0,0,HOLD
+Power interruption,Collector,D90002,1,RFQ-5KP54CA,cost/Ledger Collector.D90002,allowance,0.28,1.25,4.00,0,0,HOLD
+Power interruption,Collector,K2402,1,RFQ-K2402,cost/Ledger Collector.K2402,allowance,8.00,39.02,100.00,0,0,HOLD
+Power interruption,Collector,R2401,1,LTO100F20R00FTE3,cost/Rates PULSE,allowance,2,7,21,0,0,HOLD
+Power interruption,Collector,R2404,1,LTO100F20R00FTE3,cost/Rates PULSE,allowance,2,7,21,0,0,HOLD
+Power interruption,Collector,K2403,1,RFQ-K2403,cost/Ledger Collector.K2403,allowance,15.00,58.00,185.00,0,0,HOLD
+Controller panel and clock,HeadBias,C90027,1,GRM21BR71E105KA99L,cost/Ledger HeadBias.C90027,allowance,0.03,0.16,0.65,0,0,HOLD
+Controller panel and clock,HeadBias,C90028,1,GRM21BR71E105KA99L,cost/Ledger HeadBias.C90028,allowance,0.03,0.16,0.65,0,0,HOLD
+Controller panel and clock,HeadBias,U3803,1,TPS2553DBVR,cost/Ledger HeadBias.U3803,short_or_unconfirmed,1.28,1.28,1.28,0,0,HOLD
+Controller panel and clock,HeadBias,R90031,1,RC0603FR-07100KL,cost/Ledger HeadBias.R90031,counted,0.02,0.02,0.02,0,0,HOLD
+Controller panel and clock,HeadBias,R3802,1,RC0603FR-0710KL,cost/Ledger HeadBias.R3802,counted,0.01,0.01,0.01,0,0,HOLD
+Controller panel and clock,HeadBias,C90029,1,GRM21BR71E105KA99L,cost/Ledger HeadBias.C90029,allowance,0.03,0.16,0.65,0,0,HOLD
+Controller panel and clock,HeadBias,R90032,1,RC0603FR-071KL,cost/Ledger HeadBias.R90032,counted,0.02,0.02,0.02,0,0,HOLD
+Controller panel and clock,HeadBias,U90009,1,LTV-817S,cost/Ledger HeadBias.U90009,allowance,0.20,0.65,1.50,0,0,HOLD
+Controller panel and clock,HeadBias,R90033,1,RC0603FR-0710KL,cost/Ledger HeadBias.R90033,counted,0.01,0.01,0.01,0,0,HOLD
+Controller panel and clock,HeadBias,F90007,1,OPEN,cost/Ledger HeadBias.F90007,allowance,0.50,2.61,8.00,0,0,HOLD
+Bank,Bank,F2111,1,OPEN,cost/Ledger Bank.F2111,allowance,3.00,8.00,30.00,0,0,HOLD
+Bank,Bank,C2101,1,LLS1K682MELB,cost/Ledger Bank.C2101,counted,7.99,7.99,7.99,0,0,HOLD
+Bank,Bank,R2111,1,RC0603FR-0710ML,cost/Ledger Bank.R2111,counted,0.02,0.02,0.02,0,0,HOLD
+Bank,Bank,R2131,1,OPEN,cost/Ledger Bank.R2131,allowance,0.45,1.60,5.00,0,0,HOLD
+Bank,Bank,K2111,1,RFQ-K2111,cost/Ledger Bank.K2111,allowance,3.00,15.00,60.00,0,0,HOLD
+Bank,Bank,F2112,1,OPEN,cost/Ledger Bank.F2112,allowance,3.00,8.00,30.00,0,0,HOLD
+Bank,Bank,C2102,1,LLS1K682MELB,cost/Ledger Bank.C2102,counted,7.99,7.99,7.99,0,0,HOLD
+Bank,Bank,R2112,1,RC0603FR-0710ML,cost/Ledger Bank.R2112,counted,0.02,0.02,0.02,0,0,HOLD
+Bank,Bank,R2132,1,OPEN,cost/Ledger Bank.R2132,allowance,0.45,1.60,5.00,0,0,HOLD
+Bank,Bank,K2112,1,RFQ-K2112,cost/Ledger Bank.K2112,allowance,3.00,15.00,60.00,0,0,HOLD
+Bank,Bank,F2113,1,OPEN,cost/Ledger Bank.F2113,allowance,3.00,8.00,30.00,0,0,HOLD
+Bank,Bank,C2103,1,LLS1K682MELB,cost/Ledger Bank.C2103,counted,7.99,7.99,7.99,0,0,HOLD
+Bank,Bank,R2113,1,RC0603FR-0710ML,cost/Ledger Bank.R2113,counted,0.02,0.02,0.02,0,0,HOLD
+Bank,Bank,R2133,1,OPEN,cost/Ledger Bank.R2133,allowance,0.45,1.60,5.00,0,0,HOLD
+Bank,Bank,K2113,1,RFQ-K2113,cost/Ledger Bank.K2113,allowance,3.00,15.00,60.00,0,0,HOLD
+Bank,Bank,F2114,1,OPEN,cost/Ledger Bank.F2114,allowance,3.00,8.00,30.00,0,0,HOLD
+Bank,Bank,C2104,1,LLS1K682MELB,cost/Ledger Bank.C2104,counted,7.99,7.99,7.99,0,0,HOLD
+Bank,Bank,R2114,1,RC0603FR-0710ML,cost/Ledger Bank.R2114,counted,0.01,0.01,0.01,0,0,HOLD
+Bank,Bank,R2134,1,OPEN,cost/Ledger Bank.R2134,allowance,0.45,1.60,5.00,0,0,HOLD
+Bank,Bank,K2114,1,RFQ-K2114,cost/Ledger Bank.K2114,allowance,3.00,15.00,60.00,0,0,HOLD
+Bank,Bank,F2115,1,OPEN,cost/Ledger Bank.F2115,allowance,3.00,8.00,30.00,0,0,HOLD
+Bank,Bank,C2105,1,LLS1K682MELB,cost/Ledger Bank.C2105,counted,7.99,7.99,7.99,0,0,HOLD
+Bank,Bank,R2115,1,RC0603FR-0710ML,cost/Ledger Bank.R2115,counted,0.01,0.01,0.01,0,0,HOLD
+Bank,Bank,R2135,1,OPEN,cost/Ledger Bank.R2135,allowance,0.45,1.60,5.00,0,0,HOLD
+Bank,Bank,K2115,1,RFQ-K2115,cost/Ledger Bank.K2115,allowance,3.00,15.00,60.00,0,0,HOLD
+Bank,Bank,F2116,1,OPEN,cost/Ledger Bank.F2116,allowance,3.00,8.00,30.00,0,0,HOLD
+Bank,Bank,C2106,1,LLS1K682MELB,cost/Ledger Bank.C2106,counted,7.99,7.99,7.99,0,0,HOLD
+Bank,Bank,R2116,1,RC0603FR-0710ML,cost/Ledger Bank.R2116,counted,0.01,0.01,0.01,0,0,HOLD
+Bank,Bank,R2136,1,OPEN,cost/Ledger Bank.R2136,allowance,0.45,1.60,5.00,0,0,HOLD
+Bank,Bank,K2116,1,RFQ-K2116,cost/Ledger Bank.K2116,allowance,3.00,15.00,60.00,0,0,HOLD
+Bank,Bank,R2103,1,LTO100F150R0FTE3 trial,cost/Ledger Bank.R2103,allowance,2.00,7.00,21.00,0,0,HOLD
+Bank,Bank,R2104,1,RC0603FR-071ML,cost/Ledger Bank.R2104,counted,0.02,0.02,0.02,0,0,HOLD
+Bank,Bank,K2102,1,RFQ-K2102,cost/Ledger Bank.K2102,allowance,3.00,15.00,60.00,0,0,HOLD
+Bank,Bank,U90013,1,RFQ-U,cost/Ledger Bank.U90013,allowance,2.50,10.00,40.00,0,0,HOLD
+Brake,Brake,F5010,1,OPEN,cost/Ledger Brake.F5010,allowance,5.00,24.00,70.00,0,0,HOLD
+Brake,Brake,F5011,1,OPEN,cost/Ledger Brake.F5011,allowance,5.00,24.00,70.00,0,0,HOLD
+Brake,Brake,R5010,1,OPEN,cost/Ledger Brake.R5010,allowance,0.08,0.22,0.90,0,0,HOLD
+Brake,Brake,R5011,1,OPEN,cost/Ledger Brake.R5011,allowance,0.08,0.22,0.90,0,0,HOLD
+Brake,Brake,R5012,1,RT0603BRD0710KL,cost/Ledger Brake.R5012,counted,0.08,0.08,0.08,0,0,HOLD
+Brake,Brake,R5013,1,RC0603FR-072K2L,cost/Ledger Brake.R5013,counted,0.02,0.02,0.02,0,0,HOLD
+Brake,Brake,U5010,1,LM4040A25IDBZR,cost/Ledger Brake.U5010,flag,2.08,2.08,2.08,0,0,HOLD
+Brake,Brake,U5011,1,TLV3201AIDBVR,cost/Ledger Brake.U5011,short_or_unconfirmed,1.24,1.24,1.24,0,0,HOLD
+Brake,Brake,C5011,1,GRM188R71H104KA93D,cost/Ledger Brake.C5011,allowance,0.03,0.16,0.65,0,0,HOLD
+Brake,Brake,U5012,1,UCC27511DBVR,cost/Ledger Brake.U5012,short_or_unconfirmed,0.80,0.80,0.80,0,0,HOLD
+Brake,Brake,C5012,1,GRM188R71H104KA93D,cost/Ledger Brake.C5012,allowance,0.03,0.16,0.65,0,0,HOLD
+Brake,Brake,C5013,1,GRM21BR71E105KA99L,cost/Ledger Brake.C5013,allowance,0.03,0.16,0.65,0,0,HOLD
+Brake,Brake,R5014,1,OPEN,cost/Ledger Brake.R5014,allowance,0.08,0.22,0.90,0,0,HOLD
+Brake,Brake,R5015,1,RC0603FR-072R2L,cost/Ledger Brake.R5015,counted,0.02,0.02,0.02,0,0,HOLD
+Brake,Brake,R5017,1,RC0603FR-0710KL,cost/Ledger Brake.R5017,counted,0.02,0.02,0.02,0,0,HOLD
+Brake,Brake,Q5010,1,IPP023N10N5,cost/Ledger Brake.Q5010,allowance,2.43,8.30,12.00,0,0,HOLD
+Brake,Brake,R5020,1,OPEN,cost/Ledger Brake.R5020,allowance,2.00,7.00,21.00,0,0,HOLD
+Brake,Brake,R5021,1,OPEN,cost/Ledger Brake.R5021,allowance,2.00,7.00,21.00,0,0,HOLD
+Brake,Brake,R5022,1,OPEN,cost/Ledger Brake.R5022,allowance,2.00,7.00,21.00,0,0,HOLD
+Brake,Brake,R5023,1,OPEN,cost/Ledger Brake.R5023,allowance,2.00,7.00,21.00,0,0,HOLD
+Brake,Brake,U90014,1,RFQ-U,cost/Ledger Brake.U90014,allowance,2.50,10.00,40.00,0,0,HOLD
+Central protection,Loops,U5100,1,LT3092IST#PBF,cost/Ledger Loops.U5100,short_or_unconfirmed,7.20,7.20,7.20,0,0,HOLD
+Central protection,Loops,R90041,1,RT0603BRD07200KL,cost/Ledger Loops.R90041,counted,0.11,0.11,0.11,0,0,HOLD
+Central protection,Loops,R90042,1,OPEN,cost/Ledger Loops.R90042,allowance,0.08,0.22,0.90,0,0,HOLD
+Central protection,Loops,R90043,1,OPEN,cost/Ledger Loops.R90043,allowance,0.08,0.22,0.90,0,0,HOLD
+Central protection,Loops,K5100,1,RFQ-K5100,cost/Ledger Loops.K5100,allowance,2.50,6.00,20.00,0,0,HOLD
+Central protection,Loops,R90044,1,RT0603BRD0782K5L,cost/Ledger Loops.R90044,allowance,0.08,0.22,0.90,0,0,HOLD
+Central protection,Loops,R90045,1,RT0603BRD07150KL,cost/Ledger Loops.R90045,counted,0.12,0.12,0.12,0,0,HOLD
+Central protection,Loops,R90046,1,RT0603BRD07150KL,cost/Ledger Loops.R90046,counted,0.12,0.12,0.12,0,0,HOLD
+Central protection,Loops,R90047,1,RT0603BRD07100KL,cost/Ledger Loops.R90047,counted,0.08,0.08,0.08,0,0,HOLD
+Central protection,Loops,R90048,1,RC0603FR-072K2L,cost/Ledger Loops.R90048,counted,0.02,0.02,0.02,0,0,HOLD
+Central protection,Loops,U90017,1,LM4040A25IDBZR,cost/Ledger Loops.U90017,flag,2.08,2.08,2.08,0,0,HOLD
+Central protection,Loops,R90049,1,RT0603BRD07221KL,cost/Ledger Loops.R90049,allowance,0.08,0.22,0.90,0,0,HOLD
+Central protection,Loops,R90050,1,RT0603BRD07100KL,cost/Ledger Loops.R90050,counted,0.08,0.08,0.08,0,0,HOLD
+Central protection,Loops,R90051,1,RT0603BRD07182KL,cost/Ledger Loops.R90051,allowance,0.08,0.22,0.90,0,0,HOLD
+Central protection,Loops,R90052,1,RT0603BRD07100KL,cost/Ledger Loops.R90052,counted,0.08,0.08,0.08,0,0,HOLD
+Central protection,Loops,U5101,1,TLV3202AIDGKR,cost/Ledger Loops.U5101,counted,1.86,1.86,1.86,0,0,HOLD
+Central protection,Loops,C90044,1,GRM188R71H104KA93D,cost/Ledger Loops.C90044,allowance,0.03,0.16,0.65,0,0,HOLD
+Central protection,Loops,R90053,1,OPEN,cost/Ledger Loops.R90053,allowance,0.08,0.22,0.90,0,0,HOLD
+Central protection,Loops,R90054,1,RT0603BRD0710KL,cost/Ledger Loops.R90054,counted,0.08,0.08,0.08,0,0,HOLD
+Central protection,Loops,R90055,1,OPEN,cost/Ledger Loops.R90055,allowance,0.08,0.22,0.90,0,0,HOLD
+Central protection,Loops,R90056,1,RT0603BRD0710KL,cost/Ledger Loops.R90056,counted,0.08,0.08,0.08,0,0,HOLD
+Central protection,Loops,U90018,1,TPS3700DDCR,cost/Ledger Loops.U90018,counted,1.59,1.59,1.59,0,0,HOLD
+Central protection,Loops,R90057,1,RC0603FR-0710KL,cost/Ledger Loops.R90057,counted,0.01,0.01,0.01,0,0,HOLD
+Central protection,Loops,C90045,1,GRM188R71H104KA93D,cost/Ledger Loops.C90045,allowance,0.03,0.16,0.65,0,0,HOLD
+Central protection,Loops,U90019,1,SN74LVC1G11DBVR,cost/Ledger Loops.U90019,flag,0.20,0.20,0.20,0,0,HOLD
+Central protection,Loops,C90046,1,GRM188R71H104KA93D,cost/Ledger Loops.C90046,allowance,0.03,0.16,0.65,0,0,HOLD
+Central protection,Loops,R90058,1,RC0603FR-07750RL,cost/Ledger Loops.R90058,counted,0.10,0.10,0.10,0,0,HOLD
+Central protection,Loops,U90020,1,LTV-817S,cost/Ledger Loops.U90020,allowance,0.20,0.65,1.50,0,0,HOLD
+Central protection,Loops,R90059,1,RC0603FR-0710KL,cost/Ledger Loops.R90059,counted,0.01,0.01,0.01,0,0,HOLD
+Central protection,Loops,S90001,1,RFQ-S,cost/Ledger Loops.S90001,allowance,1.50,4.00,15.00,0,0,HOLD
+Central protection,Loops,S90002,1,RFQ-S,cost/Ledger Loops.S90002,allowance,1.50,4.00,15.00,0,0,HOLD
+Central protection,Loops,U5120,1,LT3092IST#PBF,cost/Ledger Loops.U5120,short_or_unconfirmed,7.20,7.20,7.20,0,0,HOLD
+Central protection,Loops,R90063,1,RT0603BRD07200KL,cost/Ledger Loops.R90063,counted,0.10,0.10,0.10,0,0,HOLD
+Central protection,Loops,R90064,1,RT0603BRD071KL,cost/Ledger Loops.R90064,counted,0.07,0.07,0.07,0,0,HOLD
+Central protection,Loops,R90065,1,OPEN,cost/Ledger Loops.R90065,allowance,0.08,0.22,0.90,0,0,HOLD
+Central protection,Loops,K5120,1,RFQ-K5120,cost/Ledger Loops.K5120,allowance,2.50,6.00,20.00,0,0,HOLD
+Central protection,Loops,R90066,1,RT0603BRD07150KL,cost/Ledger Loops.R90066,counted,0.12,0.12,0.12,0,0,HOLD
+Central protection,Loops,R90067,1,RT0603BRD07150KL,cost/Ledger Loops.R90067,counted,0.11,0.11,0.11,0,0,HOLD
+Central protection,Loops,R90068,1,RT0603BRD07100KL,cost/Ledger Loops.R90068,counted,0.08,0.08,0.08,0,0,HOLD
+Central protection,Loops,R90069,1,RC0603FR-072K2L,cost/Ledger Loops.R90069,counted,0.02,0.02,0.02,0,0,HOLD
+Central protection,Loops,U90023,1,LM4040A25IDBZR,cost/Ledger Loops.U90023,flag,2.07,2.07,2.07,0,0,HOLD
+Central protection,Loops,R90070,1,RT0603BRD07143KL,cost/Ledger Loops.R90070,allowance,0.08,0.22,0.90,0,0,HOLD
+Central protection,Loops,R90071,1,RT0603BRD07100KL,cost/Ledger Loops.R90071,counted,0.08,0.08,0.08,0,0,HOLD
+Central protection,Loops,R90072,1,RT0603BRD07113KL,cost/Ledger Loops.R90072,allowance,0.08,0.22,0.90,0,0,HOLD
+Central protection,Loops,R90073,1,RT0603BRD07100KL,cost/Ledger Loops.R90073,counted,0.08,0.08,0.08,0,0,HOLD
+Central protection,Loops,U5121,1,TLV3202AIDGKR,cost/Ledger Loops.U5121,counted,1.86,1.86,1.86,0,0,HOLD
+Central protection,Loops,C90053,1,GRM188R71H104KA93D,cost/Ledger Loops.C90053,allowance,0.03,0.16,0.65,0,0,HOLD
+Central protection,Loops,R90074,1,OPEN,cost/Ledger Loops.R90074,allowance,0.08,0.22,0.90,0,0,HOLD
+Central protection,Loops,R90075,1,RT0603BRD0710KL,cost/Ledger Loops.R90075,counted,0.08,0.08,0.08,0,0,HOLD
+Central protection,Loops,R90076,1,OPEN,cost/Ledger Loops.R90076,allowance,0.08,0.22,0.90,0,0,HOLD
+Central protection,Loops,R90077,1,RT0603BRD0710KL,cost/Ledger Loops.R90077,counted,0.08,0.08,0.08,0,0,HOLD
+Central protection,Loops,U90024,1,TPS3700DDCR,cost/Ledger Loops.U90024,counted,1.59,1.59,1.59,0,0,HOLD
+Central protection,Loops,R90078,1,RC0603FR-0710KL,cost/Ledger Loops.R90078,counted,0.01,0.01,0.01,0,0,HOLD
+Central protection,Loops,C90054,1,GRM188R71H104KA93D,cost/Ledger Loops.C90054,allowance,0.03,0.16,0.65,0,0,HOLD
+Central protection,Loops,U90025,1,SN74LVC1G11DBVR,cost/Ledger Loops.U90025,flag,0.20,0.20,0.20,0,0,HOLD
+Central protection,Loops,C90055,1,GRM188R71H104KA93D,cost/Ledger Loops.C90055,allowance,0.03,0.16,0.65,0,0,HOLD
+Central protection,Loops,R90079,1,RC0603FR-07750RL,cost/Ledger Loops.R90079,counted,0.10,0.10,0.10,0,0,HOLD
+Central protection,Loops,U90026,1,LTV-817S,cost/Ledger Loops.U90026,allowance,0.20,0.65,1.50,0,0,HOLD
+Central protection,Loops,R90080,1,RC0603FR-0710KL,cost/Ledger Loops.R90080,counted,0.01,0.01,0.01,0,0,HOLD
+Central protection,Loops,S90003,1,RFQ-S,cost/Ledger Loops.S90003,allowance,1.50,4.00,15.00,0,0,HOLD
+Central protection,Loops,S90004,1,RFQ-S,cost/Ledger Loops.S90004,allowance,1.50,4.00,15.00,0,0,HOLD
+Controller panel and clock,Panel,DS90001,1,RFQ-DS,cost/Ledger Panel.DS90001,allowance,5.00,20.00,55.00,0,0,HOLD
+Controller panel and clock,Panel,D90005,1,OPEN,cost/Ledger Panel.D90005,allowance,0.15,0.50,2.00,0,0,HOLD
+Controller panel and clock,Panel,D90006,1,OPEN,cost/Ledger Panel.D90006,allowance,0.15,0.50,2.00,0,0,HOLD
+Controller panel and clock,Panel,D90007,1,OPEN,cost/Ledger Panel.D90007,allowance,0.15,0.50,2.00,0,0,HOLD
+Controller panel and clock,Panel,S90005,1,B3F-1000,cost/Ledger Panel.S90005,counted,0.19,0.19,0.19,0,0,HOLD
+Controller panel and clock,Panel,S90006,1,B3F-1000,cost/Ledger Panel.S90006,counted,0.19,0.19,0.19,0,0,HOLD
+Controller panel and clock,Panel,S2602,1,RFQ-S2602,cost/Ledger Panel.S2602,allowance,1.00,5.00,18.00,0,0,HOLD
+Controller panel and clock,Panel,S2603,1,RFQ-S2603,cost/Ledger Panel.S2603,allowance,1.00,5.00,18.00,0,0,HOLD
+Controller panel and clock,Panel,S2601,1,XA1E-BV3U02R,cost/Ledger Panel.S2601,allowance,35.00,77.49,155.00,0,0,HOLD
+Controller panel and clock,Panel,S90007,1,RFQ-S,cost/Ledger Panel.S90007,allowance,1.50,4.00,15.00,0,0,HOLD
+Controller panel and clock,Panel,S90008,1,RFQ-S,cost/Ledger Panel.S90008,allowance,1.50,4.00,15.00,0,0,HOLD
+Controller panel and clock,Panel,S90009,1,RFQ-S,cost/Ledger Panel.S90009,allowance,1.50,4.00,15.00,0,0,HOLD
+Controller panel and clock,Panel,S90010,1,RFQ-S,cost/Ledger Panel.S90010,allowance,1.50,4.00,15.00,0,0,HOLD
+Controller panel and clock,Panel,S90011,1,RFQ-S,cost/Ledger Panel.S90011,allowance,1.50,4.00,15.00,0,0,HOLD
+Controller panel and clock,Panel,S90012,1,RFQ-S,cost/Ledger Panel.S90012,allowance,1.50,4.00,15.00,0,0,HOLD
+Controller panel and clock,Panel,U90027,1,RFQ-U,cost/Ledger Panel.U90027,allowance,2.50,10.00,40.00,0,0,HOLD
+Controller panel and clock,Panel,U90028,1,RFQ-U,cost/Ledger Panel.U90028,allowance,2.50,10.00,40.00,0,0,HOLD
+Central protection,Guardian,U90029,1,RFQ-U,cost/Ledger Guardian.U90029,allowance,0.60,3.00,13.00,0,0,HOLD
+Central protection,Guardian,U90030,1,SN74LVC1G11DBVR,cost/Ledger Guardian.U90030,flag,0.21,0.21,0.21,0,0,HOLD
+Central protection,Guardian,C90056,1,GRM188R71H104KA93D,cost/Ledger Guardian.C90056,allowance,0.03,0.16,0.65,0,0,HOLD
+Central protection,Guardian,U90031,1,SN74LVC1G11DBVR,cost/Ledger Guardian.U90031,flag,0.21,0.21,0.21,0,0,HOLD
+Central protection,Guardian,C90057,1,GRM188R71H104KA93D,cost/Ledger Guardian.C90057,allowance,0.03,0.16,0.65,0,0,HOLD
+Central protection,Guardian,R90081,1,RC0603FR-0710KL,cost/Ledger Guardian.R90081,counted,0.02,0.02,0.02,0,0,HOLD
+Central protection,Guardian,R90082,1,RC0603FR-0710KL,cost/Ledger Guardian.R90082,counted,0.02,0.02,0.02,0,0,HOLD
+Central protection,Guardian,R90083,1,RC0603FR-0710KL,cost/Ledger Guardian.R90083,counted,0.02,0.02,0.02,0,0,HOLD
+Central protection,Guardian,R90084,1,RC0603FR-0710KL,cost/Ledger Guardian.R90084,counted,0.01,0.01,0.01,0,0,HOLD
+Central protection,Guardian,U90032,1,SN74LVC1G04DBVR,cost/Ledger Guardian.U90032,short_or_unconfirmed,0.13,0.13,0.13,0,0,HOLD
+Central protection,Guardian,C90058,1,GRM188R71H104KA93D,cost/Ledger Guardian.C90058,allowance,0.03,0.16,0.65,0,0,HOLD
+Central protection,Guardian,U90033,1,SN74LVC1G74DCUR,cost/Ledger Guardian.U90033,allowance,0.12,0.42,1.50,0,0,HOLD
+Central protection,Guardian,C90059,1,GRM188R71H104KA93D,cost/Ledger Guardian.C90059,allowance,0.03,0.16,0.65,0,0,HOLD
+Central protection,Guardian,U90034,1,SN74LVC1G32DBVR,cost/Ledger Guardian.U90034,counted,0.14,0.14,0.14,0,0,HOLD
+Central protection,Guardian,C90060,1,GRM188R71H104KA93D,cost/Ledger Guardian.C90060,allowance,0.03,0.16,0.65,0,0,HOLD
+Central protection,Guardian,U90035,1,SN74LVC1G11DBVR,cost/Ledger Guardian.U90035,flag,0.21,0.21,0.21,0,0,HOLD
+Central protection,Guardian,C90061,1,GRM188R71H104KA93D,cost/Ledger Guardian.C90061,allowance,0.03,0.16,0.65,0,0,HOLD
+Central protection,Guardian,U90036,1,RFQ-U,cost/Ledger Guardian.U90036,allowance,0.60,3.00,13.00,0,0,HOLD
+Central protection,Guardian,U90037,1,SN74LVC1G74DCUR,cost/Ledger Guardian.U90037,allowance,0.12,0.42,1.50,0,0,HOLD
+Central protection,Guardian,C90062,1,GRM188R71H104KA93D,cost/Ledger Guardian.C90062,allowance,0.03,0.16,0.65,0,0,HOLD
+Central protection,Guardian,U90038,1,SN74LVC1G74DCUR,cost/Ledger Guardian.U90038,allowance,0.12,0.42,1.50,0,0,HOLD
+Central protection,Guardian,C90063,1,GRM188R71H104KA93D,cost/Ledger Guardian.C90063,allowance,0.03,0.16,0.65,0,0,HOLD
+Central protection,Guardian,U90039,1,SN74LVC1G74DCUR,cost/Ledger Guardian.U90039,allowance,0.12,0.42,1.50,0,0,HOLD
+Central protection,Guardian,C90064,1,GRM188R71H104KA93D,cost/Ledger Guardian.C90064,allowance,0.03,0.16,0.65,0,0,HOLD
+Central protection,Guardian,U90040,1,SN74LVC1G11DBVR,cost/Ledger Guardian.U90040,flag,0.21,0.21,0.21,0,0,HOLD
+Central protection,Guardian,C90065,1,GRM188R71H104KA93D,cost/Ledger Guardian.C90065,allowance,0.03,0.16,0.65,0,0,HOLD
+Central protection,Guardian,U90041,1,SN74LVC1G11DBVR,cost/Ledger Guardian.U90041,flag,0.21,0.21,0.21,0,0,HOLD
+Central protection,Guardian,C90066,1,GRM188R71H104KA93D,cost/Ledger Guardian.C90066,allowance,0.03,0.16,0.65,0,0,HOLD
+Central protection,Guardian,S90013,1,RFQ-S,cost/Ledger Guardian.S90013,allowance,1.00,5.00,18.00,0,0,HOLD
+Central protection,Guardian,R90085,1,RC0603FR-0710KL,cost/Ledger Guardian.R90085,counted,0.01,0.01,0.01,0,0,HOLD
+Central protection,Guardian,R90088,1,RC0603FR-0710KL,cost/Ledger Guardian.R90088,counted,0.01,0.01,0.01,0,0,HOLD
+Central protection,Guardian,R90089,1,RC0603FR-0710KL,cost/Ledger Guardian.R90089,counted,0.01,0.01,0.01,0,0,HOLD
+Central protection,Guardian,U90044,1,ISO7710FDR,cost/Ledger Guardian.U90044,flag,1.60,1.60,1.60,0,0,HOLD
+Central protection,Guardian,R90093,1,RC0603FR-0710KL,cost/Ledger Guardian.R90093,counted,0.01,0.01,0.01,0,0,HOLD
+Central protection,Guardian,C90073,1,GRM188R71H104KA93D,cost/Ledger Guardian.C90073,allowance,0.03,0.16,0.65,0,0,HOLD
+Central protection,Guardian,C90074,1,GRM188R71H104KA93D,cost/Ledger Guardian.C90074,allowance,0.03,0.16,0.65,0,0,HOLD
+Central protection,Guardian,R90094,1,RC0603FR-07470RL,cost/Ledger Guardian.R90094,counted,0.02,0.02,0.02,0,0,HOLD
+Central protection,Guardian,U90045,1,LTV-817S,cost/Ledger Guardian.U90045,allowance,0.20,0.65,1.50,0,0,HOLD
+Central protection,Guardian,U90046,1,RFQ-U,cost/Ledger Guardian.U90046,allowance,0.60,3.00,13.00,0,0,HOLD
+Central protection,Guardian,U90047,1,RFQ-U,cost/Ledger Guardian.U90047,allowance,0.60,3.00,13.00,0,0,HOLD
+Central protection,Guardian,U90048,1,SN74LVC1G11DBVR,cost/Ledger Guardian.U90048,flag,0.21,0.21,0.21,0,0,HOLD
+Central protection,Guardian,C90075,1,GRM188R71H104KA93D,cost/Ledger Guardian.C90075,allowance,0.03,0.16,0.65,0,0,HOLD
+Central protection,Guardian,U90049,1,SN74LVC1G11DBVR,cost/Ledger Guardian.U90049,flag,0.21,0.21,0.21,0,0,HOLD
+Central protection,Guardian,C90076,1,GRM188R71H104KA93D,cost/Ledger Guardian.C90076,allowance,0.03,0.16,0.65,0,0,HOLD
+Central protection,Guardian,R90095,1,RC0603FR-0710KL,cost/Ledger Guardian.R90095,counted,0.01,0.01,0.01,0,0,HOLD
+Central protection,Guardian,R90096,1,RC0603FR-0710KL,cost/Ledger Guardian.R90096,counted,0.01,0.01,0.01,0,0,HOLD
+Central protection,Guardian,R90097,1,RC0603FR-0710KL,cost/Ledger Guardian.R90097,counted,0.01,0.01,0.01,0,0,HOLD
+Central protection,Guardian,R90098,1,RC0603FR-0710KL,cost/Ledger Guardian.R90098,counted,0.01,0.01,0.01,0,0,HOLD
+Central protection,Guardian,U90050,1,SN74LVC1G04DBVR,cost/Ledger Guardian.U90050,short_or_unconfirmed,0.13,0.13,0.13,0,0,HOLD
+Central protection,Guardian,C90077,1,GRM188R71H104KA93D,cost/Ledger Guardian.C90077,allowance,0.03,0.16,0.65,0,0,HOLD
+Central protection,Guardian,U90051,1,SN74LVC1G74DCUR,cost/Ledger Guardian.U90051,allowance,0.12,0.42,1.50,0,0,HOLD
+Central protection,Guardian,C90078,1,GRM188R71H104KA93D,cost/Ledger Guardian.C90078,allowance,0.03,0.16,0.65,0,0,HOLD
+Central protection,Guardian,U90052,1,SN74LVC1G32DBVR,cost/Ledger Guardian.U90052,counted,0.14,0.14,0.14,0,0,HOLD
+Central protection,Guardian,C90079,1,GRM188R71H104KA93D,cost/Ledger Guardian.C90079,allowance,0.03,0.16,0.65,0,0,HOLD
+Central protection,Guardian,U90053,1,SN74LVC1G11DBVR,cost/Ledger Guardian.U90053,flag,0.21,0.21,0.21,0,0,HOLD
+Central protection,Guardian,C90080,1,GRM188R71H104KA93D,cost/Ledger Guardian.C90080,allowance,0.03,0.16,0.65,0,0,HOLD
+Central protection,Guardian,U90054,1,RFQ-U,cost/Ledger Guardian.U90054,allowance,0.60,3.00,13.00,0,0,HOLD
+Central protection,Guardian,U90055,1,SN74LVC1G74DCUR,cost/Ledger Guardian.U90055,allowance,0.12,0.42,1.50,0,0,HOLD
+Central protection,Guardian,C90081,1,GRM188R71H104KA93D,cost/Ledger Guardian.C90081,allowance,0.03,0.16,0.65,0,0,HOLD
+Central protection,Guardian,U90056,1,SN74LVC1G74DCUR,cost/Ledger Guardian.U90056,allowance,0.12,0.42,1.50,0,0,HOLD
+Central protection,Guardian,C90082,1,GRM188R71H104KA93D,cost/Ledger Guardian.C90082,allowance,0.03,0.16,0.65,0,0,HOLD
+Central protection,Guardian,U90057,1,SN74LVC1G74DCUR,cost/Ledger Guardian.U90057,allowance,0.12,0.42,1.50,0,0,HOLD
+Central protection,Guardian,C90083,1,GRM188R71H104KA93D,cost/Ledger Guardian.C90083,allowance,0.03,0.16,0.65,0,0,HOLD
+Central protection,Guardian,U90058,1,SN74LVC1G11DBVR,cost/Ledger Guardian.U90058,flag,0.21,0.21,0.21,0,0,HOLD
+Central protection,Guardian,C90084,1,GRM188R71H104KA93D,cost/Ledger Guardian.C90084,allowance,0.03,0.16,0.65,0,0,HOLD
+Central protection,Guardian,U90059,1,SN74LVC1G11DBVR,cost/Ledger Guardian.U90059,flag,0.20,0.20,0.20,0,0,HOLD
+Central protection,Guardian,C90085,1,GRM188R71H104KA93D,cost/Ledger Guardian.C90085,allowance,0.03,0.16,0.65,0,0,HOLD
+Central protection,Guardian,S90014,1,RFQ-S,cost/Ledger Guardian.S90014,allowance,1.00,5.00,18.00,0,0,HOLD
+Central protection,Guardian,R90099,1,RC0603FR-0710KL,cost/Ledger Guardian.R90099,counted,0.01,0.01,0.01,0,0,HOLD
+Central protection,Guardian,R90102,1,RC0603FR-0710KL,cost/Ledger Guardian.R90102,counted,0.01,0.01,0.01,0,0,HOLD
+Central protection,Guardian,R90103,1,RC0603FR-0710KL,cost/Ledger Guardian.R90103,counted,0.01,0.01,0.01,0,0,HOLD
+Central protection,Guardian,U90062,1,ISO7710FDR,cost/Ledger Guardian.U90062,flag,1.59,1.59,1.59,0,0,HOLD
+Central protection,Guardian,R90107,1,RC0603FR-0710KL,cost/Ledger Guardian.R90107,counted,0.01,0.01,0.01,0,0,HOLD
+Central protection,Guardian,C90092,1,GRM188R71H104KA93D,cost/Ledger Guardian.C90092,allowance,0.03,0.16,0.65,0,0,HOLD
+Central protection,Guardian,C90093,1,GRM188R71H104KA93D,cost/Ledger Guardian.C90093,allowance,0.03,0.16,0.65,0,0,HOLD
+Central protection,Guardian,R90108,1,RC0603FR-07470RL,cost/Ledger Guardian.R90108,counted,0.02,0.02,0.02,0,0,HOLD
+Central protection,Guardian,U90063,1,LTV-817S,cost/Ledger Guardian.U90063,allowance,0.20,0.65,1.50,0,0,HOLD
+Central protection,Guardian,U90064,1,RFQ-U,cost/Ledger Guardian.U90064,allowance,0.60,3.00,13.00,0,0,HOLD
+Central protection,Guardian,U90065,1,RFQ-U,cost/Ledger Guardian.U90065,allowance,2.50,10.00,40.00,0,0,HOLD
+Central protection,Guardian,U90066,1,RFQ-U,cost/Ledger Guardian.U90066,allowance,2.50,10.00,40.00,0,0,HOLD
+Central protection,HeadZero,R90205,1,RC0603FR-072K2L,cost/Ledger HeadZero.R90205,counted,0.02,0.02,0.02,0,0,HOLD
+Central protection,HeadZero,U90148,1,LM4040A25IDBZR,cost/Ledger HeadZero.U90148,flag,2.08,2.08,2.08,0,0,HOLD
+Central protection,HeadZero,R90206,1,RT0603BRD07137KL,cost/Ledger HeadZero.R90206,allowance,0.08,0.22,0.90,0,0,HOLD
+Central protection,HeadZero,R90207,1,RT0603BRD071KL,cost/Ledger HeadZero.R90207,counted,0.08,0.08,0.08,0,0,HOLD
+Central protection,HeadZero,R90208,1,RT0603BRD07499KL,cost/Ledger HeadZero.R90208,counted,0.10,0.10,0.10,0,0,HOLD
+Central protection,HeadZero,R90209,1,RT0603BRD07499KL,cost/Ledger HeadZero.R90209,counted,0.10,0.10,0.10,0,0,HOLD
+Central protection,HeadZero,R90210,1,RT0603BRD0768K1L,cost/Ledger HeadZero.R90210,counted,0.09,0.09,0.09,0,0,HOLD
+Central protection,HeadZero,R90211,1,OPEN,cost/Ledger HeadZero.R90211,allowance,0.20,0.80,2.50,0,0,HOLD
+Central protection,HeadZero,R90212,1,RT0603BRD07499KL,cost/Ledger HeadZero.R90212,counted,0.10,0.10,0.10,0,0,HOLD
+Central protection,HeadZero,R90213,1,RT0603BRD07499KL,cost/Ledger HeadZero.R90213,counted,0.10,0.10,0.10,0,0,HOLD
+Central protection,HeadZero,R90214,1,RT0603BRD0768K1L,cost/Ledger HeadZero.R90214,counted,0.09,0.09,0.09,0,0,HOLD
+Central protection,HeadZero,R90215,1,OPEN,cost/Ledger HeadZero.R90215,allowance,0.20,0.80,2.50,0,0,HOLD
+Central protection,HeadZero,U90149,1,TLV3202AIDGKR,cost/Ledger HeadZero.U90149,counted,1.86,1.86,1.86,0,0,HOLD
+Central protection,HeadZero,C90198,1,GRM188R71H104KA93D,cost/Ledger HeadZero.C90198,allowance,0.03,0.16,0.65,0,0,HOLD
+Central protection,HeadZero,R90216,1,RT0603BRD07499KL,cost/Ledger HeadZero.R90216,counted,0.10,0.10,0.10,0,0,HOLD
+Central protection,HeadZero,R90217,1,RT0603BRD07499KL,cost/Ledger HeadZero.R90217,counted,0.10,0.10,0.10,0,0,HOLD
+Central protection,HeadZero,R90218,1,RT0603BRD0768K1L,cost/Ledger HeadZero.R90218,counted,0.09,0.09,0.09,0,0,HOLD
+Central protection,HeadZero,R90219,1,OPEN,cost/Ledger HeadZero.R90219,allowance,0.20,0.80,2.50,0,0,HOLD
+Central protection,HeadZero,R90220,1,RT0603BRD07499KL,cost/Ledger HeadZero.R90220,counted,0.10,0.10,0.10,0,0,HOLD
+Central protection,HeadZero,R90221,1,RT0603BRD07499KL,cost/Ledger HeadZero.R90221,counted,0.10,0.10,0.10,0,0,HOLD
+Central protection,HeadZero,R90222,1,RT0603BRD0768K1L,cost/Ledger HeadZero.R90222,counted,0.09,0.09,0.09,0,0,HOLD
+Central protection,HeadZero,R90223,1,OPEN,cost/Ledger HeadZero.R90223,allowance,0.20,0.80,2.50,0,0,HOLD
+Central protection,HeadZero,U90150,1,TLV3202AIDGKR,cost/Ledger HeadZero.U90150,counted,1.86,1.86,1.86,0,0,HOLD
+Central protection,HeadZero,C90199,1,GRM188R71H104KA93D,cost/Ledger HeadZero.C90199,allowance,0.03,0.16,0.65,0,0,HOLD
+Central protection,HeadZero,R90224,1,RT0603BRD07499KL,cost/Ledger HeadZero.R90224,counted,0.10,0.10,0.10,0,0,HOLD
+Central protection,HeadZero,R90225,1,RT0603BRD07499KL,cost/Ledger HeadZero.R90225,counted,0.10,0.10,0.10,0,0,HOLD
+Central protection,HeadZero,R90226,1,RT0603BRD0768K1L,cost/Ledger HeadZero.R90226,counted,0.08,0.08,0.08,0,0,HOLD
+Central protection,HeadZero,R90227,1,OPEN,cost/Ledger HeadZero.R90227,allowance,0.20,0.80,2.50,0,0,HOLD
+Central protection,HeadZero,R90228,1,RT0603BRD07499KL,cost/Ledger HeadZero.R90228,counted,0.10,0.10,0.10,0,0,HOLD
+Central protection,HeadZero,R90229,1,RT0603BRD07499KL,cost/Ledger HeadZero.R90229,counted,0.10,0.10,0.10,0,0,HOLD
+Central protection,HeadZero,R90230,1,RT0603BRD0768K1L,cost/Ledger HeadZero.R90230,counted,0.08,0.08,0.08,0,0,HOLD
+Central protection,HeadZero,R90231,1,OPEN,cost/Ledger HeadZero.R90231,allowance,0.20,0.80,2.50,0,0,HOLD
+Central protection,HeadZero,U90151,1,TLV3202AIDGKR,cost/Ledger HeadZero.U90151,counted,1.86,1.86,1.86,0,0,HOLD
+Central protection,HeadZero,C90200,1,GRM188R71H104KA93D,cost/Ledger HeadZero.C90200,allowance,0.03,0.16,0.65,0,0,HOLD
+Central protection,HeadZero,R90232,1,RT0603BRD07499KL,cost/Ledger HeadZero.R90232,counted,0.10,0.10,0.10,0,0,HOLD
+Central protection,HeadZero,R90233,1,RT0603BRD07499KL,cost/Ledger HeadZero.R90233,counted,0.10,0.10,0.10,0,0,HOLD
+Central protection,HeadZero,R90234,1,RT0603BRD0768K1L,cost/Ledger HeadZero.R90234,counted,0.08,0.08,0.08,0,0,HOLD
+Central protection,HeadZero,R90235,1,OPEN,cost/Ledger HeadZero.R90235,allowance,0.20,0.80,2.50,0,0,HOLD
+Central protection,HeadZero,R90236,1,RT0603BRD07499KL,cost/Ledger HeadZero.R90236,counted,0.10,0.10,0.10,0,0,HOLD
+Central protection,HeadZero,R90237,1,RT0603BRD07499KL,cost/Ledger HeadZero.R90237,counted,0.10,0.10,0.10,0,0,HOLD
+Central protection,HeadZero,R90238,1,RT0603BRD0768K1L,cost/Ledger HeadZero.R90238,counted,0.08,0.08,0.08,0,0,HOLD
+Central protection,HeadZero,R90239,1,OPEN,cost/Ledger HeadZero.R90239,allowance,0.20,0.80,2.50,0,0,HOLD
+Central protection,HeadZero,U90152,1,TLV3202AIDGKR,cost/Ledger HeadZero.U90152,counted,1.86,1.86,1.86,0,0,HOLD
+Central protection,HeadZero,C90201,1,GRM188R71H104KA93D,cost/Ledger HeadZero.C90201,allowance,0.03,0.16,0.65,0,0,HOLD
+Central protection,HeadZero,U90153,1,RFQ-U,cost/Ledger HeadZero.U90153,allowance,5.00,18.00,65.00,0,0,HOLD
+Central protection,HeadZero,U90154,1,RFQ-U,cost/Ledger HeadZero.U90154,allowance,0.60,3.00,13.00,0,0,HOLD
+Central protection,HeadZero,R90240,1,RC0603FR-072K2L,cost/Ledger HeadZero.R90240,counted,0.02,0.02,0.02,0,0,HOLD
+Central protection,HeadZero,U90155,1,LM4040A25IDBZR,cost/Ledger HeadZero.U90155,flag,2.08,2.08,2.08,0,0,HOLD
+Central protection,HeadZero,R90241,1,RT0603BRD07137KL,cost/Ledger HeadZero.R90241,allowance,0.08,0.22,0.90,0,0,HOLD
+Central protection,HeadZero,R90242,1,RT0603BRD071KL,cost/Ledger HeadZero.R90242,counted,0.07,0.07,0.07,0,0,HOLD
+Central protection,HeadZero,R90243,1,RT0603BRD07499KL,cost/Ledger HeadZero.R90243,counted,0.10,0.10,0.10,0,0,HOLD
+Central protection,HeadZero,R90244,1,RT0603BRD07499KL,cost/Ledger HeadZero.R90244,counted,0.10,0.10,0.10,0,0,HOLD
+Central protection,HeadZero,R90245,1,RT0603BRD0768K1L,cost/Ledger HeadZero.R90245,counted,0.08,0.08,0.08,0,0,HOLD
+Central protection,HeadZero,R90246,1,OPEN,cost/Ledger HeadZero.R90246,allowance,0.20,0.80,2.50,0,0,HOLD
+Central protection,HeadZero,R90247,1,RT0603BRD07499KL,cost/Ledger HeadZero.R90247,counted,0.10,0.10,0.10,0,0,HOLD
+Central protection,HeadZero,R90248,1,RT0603BRD07499KL,cost/Ledger HeadZero.R90248,counted,0.10,0.10,0.10,0,0,HOLD
+Central protection,HeadZero,R90249,1,RT0603BRD0768K1L,cost/Ledger HeadZero.R90249,counted,0.08,0.08,0.08,0,0,HOLD
+Central protection,HeadZero,R90250,1,OPEN,cost/Ledger HeadZero.R90250,allowance,0.20,0.80,2.50,0,0,HOLD
+Central protection,HeadZero,U90156,1,TLV3202AIDGKR,cost/Ledger HeadZero.U90156,counted,1.86,1.86,1.86,0,0,HOLD
+Central protection,HeadZero,C90202,1,GRM188R71H104KA93D,cost/Ledger HeadZero.C90202,allowance,0.03,0.16,0.65,0,0,HOLD
+Central protection,HeadZero,R90251,1,RT0603BRD07499KL,cost/Ledger HeadZero.R90251,counted,0.10,0.10,0.10,0,0,HOLD
+Central protection,HeadZero,R90252,1,RT0603BRD07499KL,cost/Ledger HeadZero.R90252,counted,0.10,0.10,0.10,0,0,HOLD
+Central protection,HeadZero,R90253,1,RT0603BRD0768K1L,cost/Ledger HeadZero.R90253,counted,0.08,0.08,0.08,0,0,HOLD
+Central protection,HeadZero,R90254,1,OPEN,cost/Ledger HeadZero.R90254,allowance,0.20,0.80,2.50,0,0,HOLD
+Central protection,HeadZero,R90255,1,RT0603BRD07499KL,cost/Ledger HeadZero.R90255,counted,0.10,0.10,0.10,0,0,HOLD
+Central protection,HeadZero,R90256,1,RT0603BRD07499KL,cost/Ledger HeadZero.R90256,counted,0.10,0.10,0.10,0,0,HOLD
+Central protection,HeadZero,R90257,1,RT0603BRD0768K1L,cost/Ledger HeadZero.R90257,counted,0.08,0.08,0.08,0,0,HOLD
+Central protection,HeadZero,R90258,1,OPEN,cost/Ledger HeadZero.R90258,allowance,0.20,0.80,2.50,0,0,HOLD
+Central protection,HeadZero,U90157,1,TLV3202AIDGKR,cost/Ledger HeadZero.U90157,counted,1.86,1.86,1.86,0,0,HOLD
+Central protection,HeadZero,C90203,1,GRM188R71H104KA93D,cost/Ledger HeadZero.C90203,allowance,0.03,0.16,0.65,0,0,HOLD
+Central protection,HeadZero,R90259,1,RT0603BRD07499KL,cost/Ledger HeadZero.R90259,counted,0.09,0.09,0.09,0,0,HOLD
+Central protection,HeadZero,R90260,1,RT0603BRD07499KL,cost/Ledger HeadZero.R90260,counted,0.09,0.09,0.09,0,0,HOLD
+Central protection,HeadZero,R90261,1,RT0603BRD0768K1L,cost/Ledger HeadZero.R90261,counted,0.08,0.08,0.08,0,0,HOLD
+Central protection,HeadZero,R90262,1,OPEN,cost/Ledger HeadZero.R90262,allowance,0.20,0.80,2.50,0,0,HOLD
+Central protection,HeadZero,R90263,1,RT0603BRD07499KL,cost/Ledger HeadZero.R90263,counted,0.09,0.09,0.09,0,0,HOLD
+Central protection,HeadZero,R90264,1,RT0603BRD07499KL,cost/Ledger HeadZero.R90264,counted,0.09,0.09,0.09,0,0,HOLD
+Central protection,HeadZero,R90265,1,RT0603BRD0768K1L,cost/Ledger HeadZero.R90265,counted,0.08,0.08,0.08,0,0,HOLD
+Central protection,HeadZero,R90266,1,OPEN,cost/Ledger HeadZero.R90266,allowance,0.20,0.80,2.50,0,0,HOLD
+Central protection,HeadZero,U90158,1,TLV3202AIDGKR,cost/Ledger HeadZero.U90158,counted,1.86,1.86,1.86,0,0,HOLD
+Central protection,HeadZero,C90204,1,GRM188R71H104KA93D,cost/Ledger HeadZero.C90204,allowance,0.03,0.16,0.65,0,0,HOLD
+Central protection,HeadZero,R90267,1,RT0603BRD07499KL,cost/Ledger HeadZero.R90267,counted,0.09,0.09,0.09,0,0,HOLD
+Central protection,HeadZero,R90268,1,RT0603BRD07499KL,cost/Ledger HeadZero.R90268,counted,0.09,0.09,0.09,0,0,HOLD
+Central protection,HeadZero,R90269,1,RT0603BRD0768K1L,cost/Ledger HeadZero.R90269,counted,0.08,0.08,0.08,0,0,HOLD
+Central protection,HeadZero,R90270,1,OPEN,cost/Ledger HeadZero.R90270,allowance,0.20,0.80,2.50,0,0,HOLD
+Central protection,HeadZero,R90271,1,RT0603BRD07499KL,cost/Ledger HeadZero.R90271,counted,0.09,0.09,0.09,0,0,HOLD
+Central protection,HeadZero,R90272,1,RT0603BRD07499KL,cost/Ledger HeadZero.R90272,counted,0.09,0.09,0.09,0,0,HOLD
+Central protection,HeadZero,R90273,1,RT0603BRD0768K1L,cost/Ledger HeadZero.R90273,counted,0.08,0.08,0.08,0,0,HOLD
+Central protection,HeadZero,R90274,1,OPEN,cost/Ledger HeadZero.R90274,allowance,0.20,0.80,2.50,0,0,HOLD
+Central protection,HeadZero,U90159,1,TLV3202AIDGKR,cost/Ledger HeadZero.U90159,counted,1.86,1.86,1.86,0,0,HOLD
+Central protection,HeadZero,C90205,1,GRM188R71H104KA93D,cost/Ledger HeadZero.C90205,allowance,0.03,0.16,0.65,0,0,HOLD
+Central protection,HeadZero,U90160,1,RFQ-U,cost/Ledger HeadZero.U90160,allowance,5.00,18.00,65.00,0,0,HOLD
+Central protection,HeadZero,U90161,1,RFQ-U,cost/Ledger HeadZero.U90161,allowance,0.60,3.00,13.00,0,0,HOLD
+Controller panel and clock,Supervisor,U2202,1,STM32G474RET6,cost/Ledger Supervisor.U2202,short_or_unconfirmed,10.70,10.70,10.70,0,0,HOLD
+Controller panel and clock,Supervisor,C2203,1,GRM21BR61C475KA73L,cost/Ledger Supervisor.C2203,allowance,0.35,1.20,4.50,0,0,HOLD
+Controller panel and clock,Supervisor,C2204,1,GRM21BR61C475KA73L,cost/Ledger Supervisor.C2204,allowance,0.35,1.20,4.50,0,0,HOLD
+Controller panel and clock,Supervisor,U2206,1,TPS3808G33DBVR,cost/Ledger Supervisor.U2206,allowance,0.80,1.70,5.00,0,0,HOLD
+Controller panel and clock,Supervisor,C2206,1,GRM188R71C104KA01D,cost/Ledger Supervisor.C2206,allowance,0.03,0.16,0.65,0,0,HOLD
+Controller panel and clock,Supervisor,R2206,1,RC0603FR-0710KL,cost/Ledger Supervisor.R2206,counted,0.01,0.01,0.01,0,0,HOLD
+Controller panel and clock,Supervisor,C2207,1,GRM188R71C104KA01D,cost/Ledger Supervisor.C2207,allowance,0.03,0.16,0.65,0,0,HOLD
+Controller panel and clock,Supervisor,U2207,1,SN74LVC1G04DBVR,cost/Ledger Supervisor.U2207,short_or_unconfirmed,0.13,0.13,0.13,0,0,HOLD
+Controller panel and clock,Supervisor,C2208,1,GRM188R71C104KA01D,cost/Ledger Supervisor.C2208,allowance,0.03,0.16,0.65,0,0,HOLD
+Controller panel and clock,Supervisor,X2201,1,ASE-8.000MHZ-LC-T,cost/Ledger Supervisor.X2201,allowance,0.95,2.00,5.00,0,0,HOLD
+Controller panel and clock,Supervisor,C2209,1,GRM188R71C104KA01D,cost/Ledger Supervisor.C2209,allowance,0.03,0.16,0.65,0,0,HOLD
+Controller panel and clock,Supervisor,R2209,1,RC0603FR-0733RL,cost/Ledger Supervisor.R2209,counted,0.10,0.10,0.10,0,0,HOLD
+Controller panel and clock,Supervisor,C2210,1,GRM188R71C104KA01D,cost/Ledger Supervisor.C2210,allowance,0.03,0.16,0.65,0,0,HOLD
+Controller panel and clock,Supervisor,C2211,1,GRM188R71C104KA01D,cost/Ledger Supervisor.C2211,allowance,0.03,0.16,0.65,0,0,HOLD
+Controller panel and clock,Supervisor,C2212,1,GRM188R71C104KA01D,cost/Ledger Supervisor.C2212,allowance,0.03,0.16,0.65,0,0,HOLD
+Controller panel and clock,Supervisor,C2213,1,GRM188R71C104KA01D,cost/Ledger Supervisor.C2213,allowance,0.03,0.16,0.65,0,0,HOLD
+Controller panel and clock,Supervisor,C2214,1,GRM188R71C104KA01D,cost/Ledger Supervisor.C2214,allowance,0.03,0.16,0.65,0,0,HOLD
+Controller panel and clock,Supervisor,C2215,1,GRM21BR61C475KA73L,cost/Ledger Supervisor.C2215,allowance,0.35,1.20,4.50,0,0,HOLD
+Controller panel and clock,Supervisor,R2215,1,RC0603JR-070RL,cost/Ledger Supervisor.R2215,allowance,0.01,0.05,0.20,0,0,HOLD
+Controller panel and clock,Supervisor,C2216,1,GRM188R71C104KA01D,cost/Ledger Supervisor.C2216,allowance,0.03,0.16,0.65,0,0,HOLD
+Controller panel and clock,Supervisor,C2217,1,GRM188R61C105KA12D,cost/Ledger Supervisor.C2217,counted,0.04,0.04,0.04,0,0,HOLD
+Controller panel and clock,Supervisor,R2216,1,RC0603FR-0710KL,cost/Ledger Supervisor.R2216,counted,0.01,0.01,0.01,0,0,HOLD
+Controller panel and clock,Supervisor,R2217,1,RC0603FR-0710KL,cost/Ledger Supervisor.R2217,counted,0.01,0.01,0.01,0,0,HOLD
+Controller panel and clock,Supervisor,R2218,1,RC0603FR-0710KL,cost/Ledger Supervisor.R2218,counted,0.01,0.01,0.01,0,0,HOLD
+Controller panel and clock,Supervisor,R2220,1,RC0603FR-074K7L,cost/Ledger Supervisor.R2220,counted,0.02,0.02,0.02,0,0,HOLD
+Controller panel and clock,Supervisor,R2221,1,RC0603FR-074K7L,cost/Ledger Supervisor.R2221,counted,0.02,0.02,0.02,0,0,HOLD
+Controller panel and clock,Supervisor,R2222,1,RC0603FR-071KL,cost/Ledger Supervisor.R2222,counted,0.02,0.02,0.02,0,0,HOLD
+Controller panel and clock,Supervisor,R2223,1,RC0603FR-071KL,cost/Ledger Supervisor.R2223,counted,0.02,0.02,0.02,0,0,HOLD
+Controller panel and clock,Supervisor,R2224,1,RC0603FR-071KL,cost/Ledger Supervisor.R2224,counted,0.02,0.02,0.02,0,0,HOLD
+Controller panel and clock,Supervisor,R2225,1,RC0603FR-0710KL,cost/Ledger Supervisor.R2225,counted,0.01,0.01,0.01,0,0,HOLD
+Controller panel and clock,Supervisor,R2226,1,RC0603FR-0710KL,cost/Ledger Supervisor.R2226,counted,0.01,0.01,0.01,0,0,HOLD
+Controller panel and clock,Supervisor,U2607,1,ISO1410DWR,cost/Ledger Supervisor.U2607,counted,7.04,7.04,7.04,0,0,HOLD
+Controller panel and clock,Supervisor,C2607,1,GRM188R71C104KA01D,cost/Ledger Supervisor.C2607,allowance,0.03,0.16,0.65,0,0,HOLD
+Controller panel and clock,Supervisor,C2617,1,GRM188R71C104KA01D,cost/Ledger Supervisor.C2617,allowance,0.03,0.16,0.65,0,0,HOLD
+Controller panel and clock,Supervisor,C2627,1,GRM188R61C105KA12D,cost/Ledger Supervisor.C2627,counted,0.04,0.04,0.04,0,0,HOLD
+Controller panel and clock,Supervisor,R2607,1,RC0603FR-0710KL,cost/Ledger Supervisor.R2607,counted,0.01,0.01,0.01,0,0,HOLD
+Controller panel and clock,Supervisor,R2617,1,RC0603FR-0710KL,cost/Ledger Supervisor.R2617,counted,0.01,0.01,0.01,0,0,HOLD
+Controller panel and clock,Supervisor,U2608,1,ISO1410DWR,cost/Ledger Supervisor.U2608,counted,7.04,7.04,7.04,0,0,HOLD
+Controller panel and clock,Supervisor,C2608,1,GRM188R71C104KA01D,cost/Ledger Supervisor.C2608,allowance,0.03,0.16,0.65,0,0,HOLD
+Controller panel and clock,Supervisor,C2618,1,GRM188R71C104KA01D,cost/Ledger Supervisor.C2618,allowance,0.03,0.16,0.65,0,0,HOLD
+Controller panel and clock,Supervisor,C2628,1,GRM188R61C105KA12D,cost/Ledger Supervisor.C2628,counted,0.04,0.04,0.04,0,0,HOLD
+Controller panel and clock,Supervisor,R2608,1,RC0603FR-0710KL,cost/Ledger Supervisor.R2608,counted,0.01,0.01,0.01,0,0,HOLD
+Controller panel and clock,Supervisor,R2618,1,RC0603FR-0710KL,cost/Ledger Supervisor.R2618,counted,0.01,0.01,0.01,0,0,HOLD
+Controller panel and clock,Supervisor,U2201,1,ISO1042DWR,cost/Ledger Supervisor.U2201,short_or_unconfirmed,5.27,5.27,5.27,0,0,HOLD
+Controller panel and clock,Supervisor,R1201,1,RC1206FR-07120RL,cost/Ledger Supervisor.R1201,allowance,0.01,0.06,0.20,0,0,HOLD
+Controller panel and clock,Supervisor,C1201,1,GRM188R71C104KA01D,cost/Ledger Supervisor.C1201,allowance,0.03,0.16,0.65,0,0,HOLD
+Controller panel and clock,Supervisor,C1202,1,GRM188R61C105KA12D,cost/Ledger Supervisor.C1202,counted,0.05,0.05,0.05,0,0,HOLD
+Controller panel and clock,Supervisor,C1203,1,GRM188R71C104KA01D,cost/Ledger Supervisor.C1203,allowance,0.03,0.16,0.65,0,0,HOLD
+Controller panel and clock,Supervisor,R2630,1,RC0603FR-0710KL,cost/Ledger Supervisor.R2630,counted,0.01,0.01,0.01,0,0,HOLD
+Controller panel and clock,Supervisor,R2631,1,RC0603FR-0710KL,cost/Ledger Supervisor.R2631,counted,0.01,0.01,0.01,0,0,HOLD
+Controller panel and clock,Supervisor,R2632,1,RC0603FR-0710KL,cost/Ledger Supervisor.R2632,counted,0.01,0.01,0.01,0,0,HOLD
+Controller panel and clock,Supervisor,R2633,1,RC0603FR-0710KL,cost/Ledger Supervisor.R2633,counted,0.01,0.01,0.01,0,0,HOLD
+Controller panel and clock,Supervisor,R2634,1,RC0603FR-0710KL,cost/Ledger Supervisor.R2634,counted,0.01,0.01,0.01,0,0,HOLD
+Controller panel and clock,Supervisor,R2635,1,RC0603FR-0710KL,cost/Ledger Supervisor.R2635,counted,0.01,0.01,0.01,0,0,HOLD
+Controller panel and clock,Supervisor,C2630,1,GRM188R71H103KA01D,cost/Ledger Supervisor.C2630,allowance,0.03,0.16,0.65,0,0,HOLD
+Controller panel and clock,Supervisor,C2631,1,GRM188R71H103KA01D,cost/Ledger Supervisor.C2631,allowance,0.03,0.16,0.65,0,0,HOLD
+Controller panel and clock,Supervisor,R3101,1,RC0603FR-07100RL,cost/Ledger Supervisor.R3101,counted,0.12,0.12,0.12,0,0,HOLD
+Controller panel and clock,Supervisor,R3110,1,RC0603FR-0710KL,cost/Ledger Supervisor.R3110,counted,0.01,0.01,0.01,0,0,HOLD
+Controller panel and clock,Supervisor,R3111,1,RC0603FR-0710KL,cost/Ledger Supervisor.R3111,counted,0.01,0.01,0.01,0,0,HOLD
+Controller panel and clock,Supervisor,R3112,1,RC0603FR-0710KL,cost/Ledger Supervisor.R3112,counted,0.01,0.01,0.01,0,0,HOLD
+Controller panel and clock,Supervisor,R3113,1,RC0603FR-0710KL,cost/Ledger Supervisor.R3113,counted,0.01,0.01,0.01,0,0,HOLD
+Controller panel and clock,Supervisor,R3114,1,RC0603FR-0710KL,cost/Ledger Supervisor.R3114,counted,0.01,0.01,0.01,0,0,HOLD
+Controller panel and clock,Supervisor,R3115,1,RC0603FR-0710KL,cost/Ledger Supervisor.R3115,counted,0.01,0.01,0.01,0,0,HOLD
+Controller panel and clock,Supervisor,R3116,1,RC0603FR-0710KL,cost/Ledger Supervisor.R3116,counted,0.01,0.01,0.01,0,0,HOLD
+Controller panel and clock,Supervisor,R3117,1,RC0603FR-0710KL,cost/Ledger Supervisor.R3117,counted,0.01,0.01,0.01,0,0,HOLD
+Controller panel and clock,Supervisor,U3101,1,SN74LVC1G123DCUR,cost/Ledger Supervisor.U3101,short_or_unconfirmed,1.55,1.55,1.55,0,0,HOLD
+Controller panel and clock,Supervisor,C3101,1,GRM188R71C104KA01D,cost/Ledger Supervisor.C3101,allowance,0.03,0.16,0.65,0,0,HOLD
+Controller panel and clock,Supervisor,C3112,1,GRM188R71H103KA01D,cost/Ledger Supervisor.C3112,allowance,0.03,0.16,0.65,0,0,HOLD
+Controller panel and clock,Supervisor,R3102,1,RC0603FR-0747KL,cost/Ledger Supervisor.R3102,counted,0.01,0.01,0.01,0,0,HOLD
+Controller panel and clock,Supervisor,U3115,1,SN74LVC1G11DBVR,cost/Ledger Supervisor.U3115,flag,0.20,0.20,0.20,0,0,HOLD
+Controller panel and clock,Supervisor,C3115,1,GRM188R71C104KA01D,cost/Ledger Supervisor.C3115,allowance,0.03,0.16,0.65,0,0,HOLD
+Controller panel and clock,Supervisor,U3116,1,SN74LVC1G97DBVR,cost/Ledger Supervisor.U3116,counted,0.11,0.11,0.11,0,0,HOLD
+Controller panel and clock,Supervisor,C3116,1,GRM188R71C104KA01D,cost/Ledger Supervisor.C3116,allowance,0.03,0.16,0.65,0,0,HOLD
+Controller panel and clock,Supervisor,U3117,1,SN74LVC1G11DBVR,cost/Ledger Supervisor.U3117,flag,0.20,0.20,0.20,0,0,HOLD
+Controller panel and clock,Supervisor,C3117,1,GRM188R71C104KA01D,cost/Ledger Supervisor.C3117,allowance,0.03,0.16,0.65,0,0,HOLD
+Controller panel and clock,Supervisor,U3118,1,SN74LVC2G74DCUR,cost/Ledger Supervisor.U3118,short_or_unconfirmed,0.40,0.40,0.40,0,0,HOLD
+Controller panel and clock,Supervisor,C3118,1,GRM188R71C104KA01D,cost/Ledger Supervisor.C3118,allowance,0.03,0.16,0.65,0,0,HOLD
+Controller panel and clock,Supervisor,U3102,1,SN74LVC1G11DBVR,cost/Ledger Supervisor.U3102,flag,0.20,0.20,0.20,0,0,HOLD
+Controller panel and clock,Supervisor,C3102,1,GRM188R71C104KA01D,cost/Ledger Supervisor.C3102,allowance,0.03,0.16,0.65,0,0,HOLD
+Controller panel and clock,Supervisor,U3103,1,SN74LVC1G11DBVR,cost/Ledger Supervisor.U3103,flag,0.20,0.20,0.20,0,0,HOLD
+Controller panel and clock,Supervisor,C3103,1,GRM188R71C104KA01D,cost/Ledger Supervisor.C3103,allowance,0.03,0.16,0.65,0,0,HOLD
+Controller panel and clock,Supervisor,U3104,1,SN74LVC1G11DBVR,cost/Ledger Supervisor.U3104,flag,0.20,0.20,0.20,0,0,HOLD
+Controller panel and clock,Supervisor,C3104,1,GRM188R71C104KA01D,cost/Ledger Supervisor.C3104,allowance,0.03,0.16,0.65,0,0,HOLD
+Controller panel and clock,Supervisor,U3105,1,SN74LVC1G11DBVR,cost/Ledger Supervisor.U3105,flag,0.20,0.20,0.20,0,0,HOLD
+Controller panel and clock,Supervisor,C3105,1,GRM188R71C104KA01D,cost/Ledger Supervisor.C3105,allowance,0.03,0.16,0.65,0,0,HOLD
+Controller panel and clock,Supervisor,U3106,1,SN74LVC2G74DCUR,cost/Ledger Supervisor.U3106,short_or_unconfirmed,0.40,0.40,0.40,0,0,HOLD
+Controller panel and clock,Supervisor,C3106,1,GRM188R71C104KA01D,cost/Ledger Supervisor.C3106,allowance,0.03,0.16,0.65,0,0,HOLD
+Controller panel and clock,Supervisor,U3107,1,SN74LVC2G74DCUR,cost/Ledger Supervisor.U3107,short_or_unconfirmed,0.40,0.40,0.40,0,0,HOLD
+Controller panel and clock,Supervisor,C3107,1,GRM188R71C104KA01D,cost/Ledger Supervisor.C3107,allowance,0.03,0.16,0.65,0,0,HOLD
+Controller panel and clock,Supervisor,U3108,1,SN74LVC1G11DBVR,cost/Ledger Supervisor.U3108,flag,0.20,0.20,0.20,0,0,HOLD
+Controller panel and clock,Supervisor,C3108,1,GRM188R71C104KA01D,cost/Ledger Supervisor.C3108,allowance,0.03,0.16,0.65,0,0,HOLD
+Controller panel and clock,Supervisor,U3109,1,SN74LVC1G11DBVR,cost/Ledger Supervisor.U3109,flag,0.20,0.20,0.20,0,0,HOLD
+Controller panel and clock,Supervisor,C3109,1,GRM188R71C104KA01D,cost/Ledger Supervisor.C3109,allowance,0.03,0.16,0.65,0,0,HOLD
+Controller panel and clock,Supervisor,U3110,1,SN74LVC1G11DBVR,cost/Ledger Supervisor.U3110,flag,0.20,0.20,0.20,0,0,HOLD
+Controller panel and clock,Supervisor,C3110,1,GRM188R71C104KA01D,cost/Ledger Supervisor.C3110,allowance,0.03,0.16,0.65,0,0,HOLD
+Controller panel and clock,Supervisor,U3113,1,SN74LVC1G11DBVR,cost/Ledger Supervisor.U3113,flag,0.20,0.20,0.20,0,0,HOLD
+Controller panel and clock,Supervisor,C3113,1,GRM188R71C104KA01D,cost/Ledger Supervisor.C3113,allowance,0.03,0.16,0.65,0,0,HOLD
+Controller panel and clock,Supervisor,U3114,1,SN74LVC1G11DBVR,cost/Ledger Supervisor.U3114,flag,0.20,0.20,0.20,0,0,HOLD
+Controller panel and clock,Supervisor,C3114,1,GRM188R71C104KA01D,cost/Ledger Supervisor.C3114,allowance,0.03,0.16,0.65,0,0,HOLD
+Controller panel and clock,Supervisor,R3130,1,RC0603FR-0710KL,cost/Ledger Supervisor.R3130,counted,0.01,0.01,0.01,0,0,HOLD
+Controller panel and clock,Supervisor,R3131,1,RC0603FR-0710KL,cost/Ledger Supervisor.R3131,counted,0.01,0.01,0.01,0,0,HOLD
+Controller panel and clock,Supervisor,R3132,1,RC0603FR-0710KL,cost/Ledger Supervisor.R3132,counted,0.01,0.01,0.01,0,0,HOLD
+Controller panel and clock,Supervisor,R3133,1,RC0603FR-0710KL,cost/Ledger Supervisor.R3133,counted,0.01,0.01,0.01,0,0,HOLD
+Controller panel and clock,Supervisor,R3140,1,RC0603FR-0710KL,cost/Ledger Supervisor.R3140,counted,0.01,0.01,0.01,0,0,HOLD
+Controller panel and clock,Supervisor,R3141,1,RC0603FR-0710KL,cost/Ledger Supervisor.R3141,counted,0.01,0.01,0.01,0,0,HOLD
+Controller panel and clock,Supervisor,R3142,1,RC0603FR-0710KL,cost/Ledger Supervisor.R3142,counted,0.01,0.01,0.01,0,0,HOLD
+Controller panel and clock,Supervisor,R3201,1,RC0603FR-07100RL,cost/Ledger Supervisor.R3201,counted,0.12,0.12,0.12,0,0,HOLD
+Controller panel and clock,Supervisor,R3210,1,RC0603FR-0710KL,cost/Ledger Supervisor.R3210,counted,0.01,0.01,0.01,0,0,HOLD
+Controller panel and clock,Supervisor,R3211,1,RC0603FR-0710KL,cost/Ledger Supervisor.R3211,counted,0.01,0.01,0.01,0,0,HOLD
+Controller panel and clock,Supervisor,R3212,1,RC0603FR-0710KL,cost/Ledger Supervisor.R3212,counted,0.01,0.01,0.01,0,0,HOLD
+Controller panel and clock,Supervisor,R3213,1,RC0603FR-0710KL,cost/Ledger Supervisor.R3213,counted,0.01,0.01,0.01,0,0,HOLD
+Controller panel and clock,Supervisor,R3214,1,RC0603FR-0710KL,cost/Ledger Supervisor.R3214,counted,0.01,0.01,0.01,0,0,HOLD
+Controller panel and clock,Supervisor,R3215,1,RC0603FR-0710KL,cost/Ledger Supervisor.R3215,counted,0.01,0.01,0.01,0,0,HOLD
+Controller panel and clock,Supervisor,R3216,1,RC0603FR-0710KL,cost/Ledger Supervisor.R3216,counted,0.01,0.01,0.01,0,0,HOLD
+Controller panel and clock,Supervisor,R3217,1,RC0603FR-0710KL,cost/Ledger Supervisor.R3217,counted,0.01,0.01,0.01,0,0,HOLD
+Controller panel and clock,Supervisor,U3201,1,SN74LVC1G123DCUR,cost/Ledger Supervisor.U3201,short_or_unconfirmed,1.55,1.55,1.55,0,0,HOLD
+Controller panel and clock,Supervisor,C3201,1,GRM188R71C104KA01D,cost/Ledger Supervisor.C3201,allowance,0.03,0.16,0.65,0,0,HOLD
+Controller panel and clock,Supervisor,C3212,1,GRM188R71H103KA01D,cost/Ledger Supervisor.C3212,allowance,0.03,0.16,0.65,0,0,HOLD
+Controller panel and clock,Supervisor,R3202,1,RC0603FR-0747KL,cost/Ledger Supervisor.R3202,counted,0.01,0.01,0.01,0,0,HOLD
+Controller panel and clock,Supervisor,U3215,1,SN74LVC1G11DBVR,cost/Ledger Supervisor.U3215,flag,0.20,0.20,0.20,0,0,HOLD
+Controller panel and clock,Supervisor,C3215,1,GRM188R71C104KA01D,cost/Ledger Supervisor.C3215,allowance,0.03,0.16,0.65,0,0,HOLD
+Controller panel and clock,Supervisor,U3216,1,SN74LVC1G97DBVR,cost/Ledger Supervisor.U3216,counted,0.11,0.11,0.11,0,0,HOLD
+Controller panel and clock,Supervisor,C3216,1,GRM188R71C104KA01D,cost/Ledger Supervisor.C3216,allowance,0.03,0.16,0.65,0,0,HOLD
+Controller panel and clock,Supervisor,U3217,1,SN74LVC1G11DBVR,cost/Ledger Supervisor.U3217,flag,0.20,0.20,0.20,0,0,HOLD
+Controller panel and clock,Supervisor,C3217,1,GRM188R71C104KA01D,cost/Ledger Supervisor.C3217,allowance,0.03,0.16,0.65,0,0,HOLD
+Controller panel and clock,Supervisor,U3218,1,SN74LVC2G74DCUR,cost/Ledger Supervisor.U3218,short_or_unconfirmed,0.39,0.39,0.39,0,0,HOLD
+Controller panel and clock,Supervisor,C3218,1,GRM188R71C104KA01D,cost/Ledger Supervisor.C3218,allowance,0.03,0.16,0.65,0,0,HOLD
+Controller panel and clock,Supervisor,U3202,1,SN74LVC1G11DBVR,cost/Ledger Supervisor.U3202,flag,0.20,0.20,0.20,0,0,HOLD
+Controller panel and clock,Supervisor,C3202,1,GRM188R71C104KA01D,cost/Ledger Supervisor.C3202,allowance,0.03,0.16,0.65,0,0,HOLD
+Controller panel and clock,Supervisor,U3203,1,SN74LVC1G11DBVR,cost/Ledger Supervisor.U3203,flag,0.20,0.20,0.20,0,0,HOLD
+Controller panel and clock,Supervisor,C3203,1,GRM188R71C104KA01D,cost/Ledger Supervisor.C3203,allowance,0.03,0.16,0.65,0,0,HOLD
+Controller panel and clock,Supervisor,U3204,1,SN74LVC1G11DBVR,cost/Ledger Supervisor.U3204,flag,0.20,0.20,0.20,0,0,HOLD
+Controller panel and clock,Supervisor,C3204,1,GRM188R71C104KA01D,cost/Ledger Supervisor.C3204,allowance,0.03,0.16,0.65,0,0,HOLD
+Controller panel and clock,Supervisor,U3205,1,SN74LVC1G11DBVR,cost/Ledger Supervisor.U3205,flag,0.20,0.20,0.20,0,0,HOLD
+Controller panel and clock,Supervisor,C3205,1,GRM188R71C104KA01D,cost/Ledger Supervisor.C3205,allowance,0.03,0.16,0.65,0,0,HOLD
+Controller panel and clock,Supervisor,U3206,1,SN74LVC2G74DCUR,cost/Ledger Supervisor.U3206,short_or_unconfirmed,0.39,0.39,0.39,0,0,HOLD
+Controller panel and clock,Supervisor,C3206,1,GRM188R71C104KA01D,cost/Ledger Supervisor.C3206,allowance,0.03,0.16,0.65,0,0,HOLD
+Controller panel and clock,Supervisor,U3207,1,SN74LVC2G74DCUR,cost/Ledger Supervisor.U3207,short_or_unconfirmed,0.39,0.39,0.39,0,0,HOLD
+Controller panel and clock,Supervisor,C3207,1,GRM188R71C104KA01D,cost/Ledger Supervisor.C3207,allowance,0.03,0.16,0.65,0,0,HOLD
+Controller panel and clock,Supervisor,U3208,1,SN74LVC1G11DBVR,cost/Ledger Supervisor.U3208,flag,0.20,0.20,0.20,0,0,HOLD
+Controller panel and clock,Supervisor,C3208,1,GRM188R71C104KA01D,cost/Ledger Supervisor.C3208,allowance,0.03,0.16,0.65,0,0,HOLD
+Controller panel and clock,Supervisor,U3209,1,SN74LVC1G11DBVR,cost/Ledger Supervisor.U3209,flag,0.20,0.20,0.20,0,0,HOLD
+Controller panel and clock,Supervisor,C3209,1,GRM188R71C104KA01D,cost/Ledger Supervisor.C3209,allowance,0.03,0.16,0.65,0,0,HOLD
+Controller panel and clock,Supervisor,U3210,1,SN74LVC1G11DBVR,cost/Ledger Supervisor.U3210,flag,0.20,0.20,0.20,0,0,HOLD
+Controller panel and clock,Supervisor,C3210,1,GRM188R71C104KA01D,cost/Ledger Supervisor.C3210,allowance,0.03,0.16,0.65,0,0,HOLD
+Controller panel and clock,Supervisor,U3213,1,SN74LVC1G11DBVR,cost/Ledger Supervisor.U3213,flag,0.20,0.20,0.20,0,0,HOLD
+Controller panel and clock,Supervisor,C3213,1,GRM188R71C104KA01D,cost/Ledger Supervisor.C3213,allowance,0.03,0.16,0.65,0,0,HOLD
+Controller panel and clock,Supervisor,U3214,1,SN74LVC1G11DBVR,cost/Ledger Supervisor.U3214,flag,0.20,0.20,0.20,0,0,HOLD
+Controller panel and clock,Supervisor,C3214,1,GRM188R71C104KA01D,cost/Ledger Supervisor.C3214,allowance,0.03,0.16,0.65,0,0,HOLD
+Controller panel and clock,Supervisor,R3230,1,RC0603FR-0710KL,cost/Ledger Supervisor.R3230,counted,0.01,0.01,0.01,0,0,HOLD
+Controller panel and clock,Supervisor,R3231,1,RC0603FR-0710KL,cost/Ledger Supervisor.R3231,counted,0.01,0.01,0.01,0,0,HOLD
+Controller panel and clock,Supervisor,R3232,1,RC0603FR-0710KL,cost/Ledger Supervisor.R3232,counted,0.01,0.01,0.01,0,0,HOLD
+Controller panel and clock,Supervisor,R3233,1,RC0603FR-0710KL,cost/Ledger Supervisor.R3233,counted,0.01,0.01,0.01,0,0,HOLD
+Controller panel and clock,Supervisor,R3240,1,RC0603FR-0710KL,cost/Ledger Supervisor.R3240,counted,0.01,0.01,0.01,0,0,HOLD
+Controller panel and clock,Supervisor,R3241,1,RC0603FR-0710KL,cost/Ledger Supervisor.R3241,counted,0.01,0.01,0.01,0,0,HOLD
+Controller panel and clock,Supervisor,R3242,1,RC0603FR-0710KL,cost/Ledger Supervisor.R3242,counted,0.01,0.01,0.01,0,0,HOLD
+Controller panel and clock,Supervisor,U2101,1,ISO7741DWR,cost/Ledger Supervisor.U2101,flag,3.95,3.95,3.95,0,0,HOLD
+Controller panel and clock,Supervisor,C2101,1,GRM188R71C104KA01D,cost/Ledger Supervisor.C2101,allowance,0.03,0.16,0.65,0,0,HOLD
+Controller panel and clock,Supervisor,C2102,1,GRM188R71C104KA01D,cost/Ledger Supervisor.C2102,allowance,0.03,0.16,0.65,0,0,HOLD
+Controller panel and clock,Supervisor,U2102,1,ISO7720FDWVR,cost/Ledger Supervisor.U2102,flag,2.49,2.49,2.49,0,0,HOLD
+Controller panel and clock,Supervisor,C2103,1,GRM188R71C104KA01D,cost/Ledger Supervisor.C2103,allowance,0.03,0.16,0.65,0,0,HOLD
+Controller panel and clock,Supervisor,C2104,1,GRM188R71C104KA01D,cost/Ledger Supervisor.C2104,allowance,0.03,0.16,0.65,0,0,HOLD
+Controller panel and clock,Supervisor,R2105,1,RC0603FR-0710KL,cost/Ledger Supervisor.R2105,counted,0.01,0.01,0.01,0,0,HOLD
+Controller panel and clock,Supervisor,R2106,1,RC0603FR-0710KL,cost/Ledger Supervisor.R2106,counted,0.01,0.01,0.01,0,0,HOLD
+Controller panel and clock,Supervisor,C2110,1,GRM21BR61C475KA73L,cost/Ledger Supervisor.C2110,allowance,0.35,1.20,4.50,0,0,HOLD
+Controller panel and clock,Supervisor,C2111,1,GRM21BR61C475KA73L,cost/Ledger Supervisor.C2111,allowance,0.35,1.20,4.50,0,0,HOLD
+Controller panel and clock,Supervisor,U2103,1,MCP3204-BI/SL,cost/Ledger Supervisor.U2103,allowance,4.00,7.50,14.00,0,0,HOLD
+Controller panel and clock,Supervisor,C2112,1,GRM188R71C104KA01D,cost/Ledger Supervisor.C2112,allowance,0.03,0.16,0.65,0,0,HOLD
+Controller panel and clock,Supervisor,C2113,1,GRM188R61C105KA12D,cost/Ledger Supervisor.C2113,counted,0.05,0.05,0.05,0,0,HOLD
+Controller panel and clock,Supervisor,R2113,1,RC0603FR-07100KL,cost/Ledger Supervisor.R2113,counted,0.02,0.02,0.02,0,0,HOLD
+Controller panel and clock,Supervisor,U2120,1,INA241A3DGKR,cost/Ledger Supervisor.U2120,allowance,2.80,3.50,6.50,0,0,HOLD
+Controller panel and clock,Supervisor,C2120,1,GRM188R71C104KA01D,cost/Ledger Supervisor.C2120,allowance,0.03,0.16,0.65,0,0,HOLD
+Controller panel and clock,Supervisor,C2121,1,GRM188R71C104KA01D,cost/Ledger Supervisor.C2121,allowance,0.03,0.16,0.65,0,0,HOLD
+Controller panel and clock,Supervisor,U2122,1,INA241A3DGKR,cost/Ledger Supervisor.U2122,allowance,2.80,3.50,6.50,0,0,HOLD
+Controller panel and clock,Supervisor,C2122,1,GRM188R71C104KA01D,cost/Ledger Supervisor.C2122,allowance,0.03,0.16,0.65,0,0,HOLD
+Controller panel and clock,Supervisor,R2153,1,PLT0805Z9532LST1,cost/Ledger Supervisor.R2153,allowance,3.00,5.04,10.00,0,0,HOLD
+Controller panel and clock,Supervisor,R2154,1,PLT0805Z9532LST1,cost/Ledger Supervisor.R2154,allowance,3.00,5.04,10.00,0,0,HOLD
+Controller panel and clock,Supervisor,R2155,1,PLT0805Z1002LST1,cost/Ledger Supervisor.R2155,allowance,3.00,5.04,10.00,0,0,HOLD
+Controller panel and clock,Supervisor,U2104,1,TLV3202AIDGKR,cost/Ledger Supervisor.U2104,counted,1.86,1.86,1.86,0,0,HOLD
+Controller panel and clock,Supervisor,C2151,1,GRM188R71C104KA01D,cost/Ledger Supervisor.C2151,allowance,0.03,0.16,0.65,0,0,HOLD
+Controller panel and clock,Supervisor,R2160,1,TNPW08053322BEEA,cost/Ledger Supervisor.R2160,allowance,0.08,0.22,0.90,0,0,HOLD
+Controller panel and clock,Supervisor,R2161,1,TNPW08051003BEEA,cost/Ledger Supervisor.R2161,allowance,0.08,0.22,0.90,0,0,HOLD
+Controller panel and clock,Supervisor,R2162,1,TNPW08055052BEEA,cost/Ledger Supervisor.R2162,allowance,0.08,0.22,0.90,0,0,HOLD
+Controller panel and clock,Supervisor,R2163,1,TNPW08051003BEEA,cost/Ledger Supervisor.R2163,allowance,0.08,0.22,0.90,0,0,HOLD
+Controller panel and clock,ClockHead,X3801,1,ASE 10MHz 3V3,cost/Ledger ClockHead.X3801,allowance,0.95,2.00,5.00,0,0,HOLD
+Controller panel and clock,ClockHead,C3805,1,100n X7R,cost/Ledger ClockHead.C3805,allowance,0.03,0.16,0.65,0,0,HOLD
+Controller panel and clock,ClockHead,C3807,1,4u7 X7R,cost/Ledger ClockHead.C3807,allowance,0.35,1.20,4.50,0,0,HOLD
+Controller panel and clock,ClockHead,U3805,1,74HC390D,cost/Ledger ClockHead.U3805,allowance,1.00,3.00,8.00,0,0,HOLD
+Controller panel and clock,ClockHead,R3803,1,10k 1%,cost/Ledger ClockHead.R3803,allowance,0.02,0.05,0.20,0,0,HOLD
+Controller panel and clock,ClockHead,C3804,1,100n X7R,cost/Ledger ClockHead.C3804,allowance,0.03,0.16,0.65,0,0,HOLD
+Controller panel and clock,ClockHead,U3801,1,ISO1450DW,cost/Ledger ClockHead.U3801,counted,8.15,8.15,8.15,0,0,HOLD
+Controller panel and clock,ClockHead,C3801,1,100n X7R,cost/Ledger ClockHead.C3801,allowance,0.03,0.16,0.65,0,0,HOLD
+Controller panel and clock,ClockHead,C3802,1,100n X7R,cost/Ledger ClockHead.C3802,allowance,0.03,0.16,0.65,0,0,HOLD
+Controller panel and clock,ClockHead,C3803,1,1u X7R,cost/Ledger ClockHead.C3803,allowance,0.03,0.16,0.65,0,0,HOLD
+Controller panel and clock,ClockHead,C3806,1,10u X7R,cost/Ledger ClockHead.C3806,allowance,0.35,1.20,4.50,0,0,HOLD
+Controller panel and clock,ClockHead,R3801,1,120R 1% 0.5W,cost/Ledger ClockHead.R3801,allowance,0.08,0.22,0.90,0,0,HOLD
+Head integration,Integration,Harness.HeadFace,1,J9106 J93011 equivalent force and signal set incl clock insert,cost/Ledger Harness.HeadFace,allowance,15.00,43.00,155.00,0,0,HOLD
+Head integration,Integration,Harness.Head,1,Controller and panel wiring incl protected bank bars Kelvin and clock fanout to head face,cost/Ledger Harness.Head,allowance,15.00,60.00,215.00,0,0,HOLD
+Head integration,Integration,Harness.HeadProof,1,Guarded measurement points for bank cans rails selector and each head store. Excludes instruments,cost/Ledger Harness.HeadProof,allowance,10.00,45.00,160.00,0,0,HOLD
+AC integration,Integration,Harness.ACsignals,1,J404 24-way and J405 two-way mating sets with 52 contacts guarded boots and segregated tails,cost/Ledger Harness.ACsignals,allowance,14.00,42.00,145.00,0,0,HOLD
+AC integration,Integration,Harness.ACpower,1,J401 protected DC mating set both ends incl lugs boots and tails,cost/Ledger Harness.ACpower,allowance,10.00,41.00,115.00,0,0,HOLD
+AC integration,Integration,Harness.AClocal,1,Captive inverter outlet pick-up dry branch cable remote and local lead ends. U90072 separate,cost/Ledger Harness.AClocal,allowance,8.00,27.00,98.00,0,0,HOLD
+Head integration,Integration,Host.Head,1,Shared rail and protection hosts including launch web and isolated supports outside Supervisor ClockHead and Carrier,cost/Ledger Host.Head,allowance,24.00,120.00,425.00,0,0,HOLD
+AC integration,Integration,Host.AC,1,Isolated control host supports and AC separation barriers inside lid. Excludes measurement electronics,cost/Ledger Host.AC,allowance,9.00,54.00,220.00,0,0,HOLD
+Bank,Integration,Head.Bank,1,Notched can carrier H23 and six individual restraints beyond H17 H21 H22,cost/Ledger Head.Bank,allowance,6.00,28.00,95.00,0,0,HOLD
+Head integration,Integration,Head.Blank,1,M3501 compact-only pod key blank distinct from transit G07. Proof switches in Panel,cost/Ledger Head.Blank,allowance,1.20,7.00,28.00,0,0,HOLD
+AC integration,Integration,AC.Select,1,Physical compact 450 W selector and independent actual setting readback beyond J404 isolated channels,cost/Ledger AC.Select,allowance,3.00,15.00,50.00,0,0,HOLD
+AC integration,Integration,AC.Shock,1,Downstream shock and branch overcurrent hardware with test function separate from electronic limiter and J90002,cost/Ledger AC.Shock,allowance,21.00,57.00,185.00,0,0,HOLD
+Startup,Integration,Transfer.Mechanics,1,Revised cold leadframe and seat Cincon pad and spreader five Carrier leads and M2503 rear grip and vent guard,cost/Ledger Transfer.Mechanics,allowance,9.00,50.00,175.00,0,0,HOLD
+AC controls and proof,AC1,F98701 F98702,2,0467.125NRHF,cost/Rates/FSIG,allowance,1.0,5.22,16,0,0,HOLD
+AC controls and proof,AC1,Q98702 Q98704,2,2N7002K-7,cost/Rates/LOGIC_IC,allowance,0.24,0.84,3.0,0,0,HOLD
+AC controls and proof,AC1,U98706,1,ADS131M02IPWR,cost/Benchmarks,short_or_unconfirmed,4.03,4.03,4.03,0,0,HOLD
+AC controls and proof,AC1,U98712 U98713,2,AQY410EHAX,OfferNotes,short_or_unconfirmed,7.18,7.18,7.18,0,0,HOLD
+AC controls and proof,AC1,U90069,1,ATTINY1627-MUR,transfer/Estimates/ATTINY,allowance,1.01,3,8,0,0,HOLD
+AC controls and proof,AC1,Q98701 Q98703,2,BSS84-G,transfer/Estimates/BSS84,allowance,0.24,0.84,3.00,0,0,HOLD
+AC controls and proof,AC1,C98708 C98709 C98716,3,C0603C102J5GACTU,cost/Rates/CAP,allowance,0.09,0.48,1.95,0,0,HOLD
+AC controls and proof,AC1,C98702 C98703,2,C0603C200J5GACTU,cost/Rates/CAP,allowance,0.06,0.32,1.30,0,0,HOLD
+AC controls and proof,AC1,U98704 U98705,2,DRV5055A1QDBZR,cost/Rates/AMP,allowance,1.2,5.50,16,0,0,HOLD
+AC controls and proof,AC1,C98705 C98706 C98707 C98714 C98715 C98718 C98719,7,GRM188R71H104KA93D,cost/Rates/BULK,allowance,2.45,8.40,31.50,0,0,HOLD
+AC controls and proof,AC1,C98712,1,GRM188R71H224KA88D,cost/Rates/BULK,allowance,0.35,1.20,4.50,0,0,HOLD
+AC controls and proof,AC1,C98713,1,GRM21BR71A475KA73L,cost/Rates/BULK,allowance,0.35,1.20,4.50,0,0,HOLD
+AC controls and proof,AC1,C98701 C98704 C98710 C98711 C98717,5,GRM21BR71E105KA99L,cost/Rates/BULK,allowance,1.75,6.00,22.50,0,0,HOLD
+AC controls and proof,AC1,C98720 C98721,2,GRM31CR71E225KA88L,cost/Rates/BULK,allowance,0.70,2.40,9.00,0,0,HOLD
+AC controls and proof,AC1,R98742 R98743,2,LTO100F910R0FTE3,cost/Rates/PULSE,allowance,4,14,42,0,0,HOLD
+AC controls and proof,AC1,U98708 U98709 U98710,3,LTV-817S,cost/Rates/OPTO,allowance,0.6,1.95,4.50,0,0,HOLD
+AC controls and proof,AC1,U98703,1,OPA2320AIDGKR,cost/Rates/AMP,allowance,0.6,2.75,8,0,0,HOLD
+AC controls and proof,AC1,R98738,1,RC0603FR-07100KL,cost/Offers,counted,0.12,0.12,0.12,0,0,HOLD
+AC controls and proof,AC1,R98701 R98702 R98703 R98704 R98715 R98716 R98721 R98730 R98731 R98732 R98737,11,RC0603FR-0710KL,cost/Offers,counted,0.187,0.187,0.187,0,0,HOLD
+AC controls and proof,AC1,R98711,1,RC0603FR-071K5L,cost/Rates/RES,allowance,0.012,0.055,0.20,0,0,HOLD
+AC controls and proof,AC1,R98706 R98708,2,RC0603FR-071KL,cost/Offers,counted,0.222,0.222,0.222,0,0,HOLD
+AC controls and proof,AC1,R98733 R98735 R98740 R98741,4,RC0603FR-07270RL,cost/Rates/RES,allowance,0.048,0.220,0.80,0,0,HOLD
+AC controls and proof,AC1,R98705 R98707,2,RC0603FR-072K21L,cost/Rates/RES,allowance,0.024,0.110,0.40,0,0,HOLD
+AC controls and proof,AC1,R98744 R98745 R98746 R98747 R98748 R98749 R98750 R98751,8,RC0603FR-072R2L,cost/Offers,counted,0.80,0.80,0.80,0,0,HOLD
+AC controls and proof,AC1,R98709,1,RC0603FR-073K32L,cost/Rates/RES,allowance,0.012,0.055,0.20,0,0,HOLD
+AC controls and proof,AC1,R98712 R98722 R98723 R98724 R98734 R98736 R98739,7,RC0603FR-0747KL,cost/Rates/RES,allowance,0.084,0.385,1.40,0,0,HOLD
+AC controls and proof,AC1,R98717 R98718 R98719 R98720,4,RC0603FR-0747RL,cost/Rates/RES,allowance,0.048,0.220,0.80,0,0,HOLD
+AC controls and proof,AC1,R98729,1,RC0603FR-076K65L,cost/Rates/RES,allowance,0.012,0.055,0.20,0,0,HOLD
+AC controls and proof,AC1,R98710,1,RC0603FR-076K81L,cost/Rates/RES,allowance,0.012,0.055,0.20,0,0,HOLD
+AC controls and proof,AC1,R98713 R98714,2,RFQ-1G,cost/Rates/HV,allowance,0.40,1.60,5.0,0,0,HOLD
+AC controls and proof,AC1,U90072,1,RFQ-BOND,cost/Rates/EARTH,allowance,4,12,35,0,0,HOLD
+AC controls and proof,AC1,E98701 E98702,2,RFQ-ELECTRODE,cost/Rates/CONTACT,allowance,3.0,8,30,0,0,HOLD
+AC controls and proof,AC1,S98701,1,RFQ-NO,cost/Rates/SWITCH,allowance,1,5,18,0,0,HOLD
+AC controls and proof,AC1,U90068,1,RFQ-U,cost/Rates/AC_ID,allowance,9,29,80,0,0,HOLD
+AC controls and proof,AC1,R98726 R98728,2,RT0603BRD0710KL,cost/Offers,counted,0.214,0.214,0.214,0,0,HOLD
+AC controls and proof,AC1,R98725,1,RT0603BRD0714K7L,cost/Rates/PRECR,allowance,0.08,0.22,0.90,0,0,HOLD
+AC controls and proof,AC1,R98727,1,RT0603BRD0718K7L,cost/Rates/PRECR,allowance,0.08,0.22,0.90,0,0,HOLD
+AC controls and proof,AC1,K90002 K90004,2,SFS2-DC12V,OfferNotes,counted,30.16,30.16,30.16,0,0,HOLD
+AC controls and proof,AC1,D98701 D98702,2,SMCJ15CA-E3/57T,cost/Rates/TVS,allowance,0.56,2.50,8,0,0,HOLD
+AC controls and proof,AC1,U98702,1,SN74LVC1G11DCKR,Offers,flag,0.161,0.161,0.161,0,0,HOLD
+AC controls and proof,AC1,U98711,1,SN74LVC1G123DCUR,cost/Offers,short_or_unconfirmed,1.548,1.548,1.548,0,0,HOLD
+AC controls and proof,AC1,U98701,1,TPS22919DCKR,cost/Rates/PASS,allowance,1.3,4,12,0,0,HOLD
+AC controls and proof,AC1,U98707,1,TPS259470LRPWR,cost/Benchmarks,short_or_unconfirmed,1.546,1.546,1.546,0,0,HOLD
+Factory AC,AC1,INV90001,1,NTS-450-148GFCI,OfferNotes,counted,165.37,165.37,165.37,0,0,HOLD
+Power interruption,AC1,Q98705 Q98706 Q98707 Q98708 Q98709 Q98710 Q98711 Q98712,8,IPT015N10N5ATMA1,OfferNotes,counted,53.36,53.36,53.36,0,0,HOLD
+Central protection,IO1,C98619 C98620,2,C0603C102J5GACTU,cost/Rates/CAP,allowance,0.06,0.32,1.30,0,0,HOLD
+Central protection,IO1,C98600 C98601 C98604 C98612,4,C0603C104K5RACTU,transfer/Catalog,short_or_unconfirmed,0.532,0.532,0.532,0,0,HOLD
+Central protection,IO1,C98613 C98615,2,C1206C123J5GACTU,cost/Rates/BULK,allowance,0.70,2.40,9.00,0,0,HOLD
+Central protection,IO1,C98614 C98616,2,C1206C562J5GACTU,cost/Rates/BULK,allowance,0.70,2.40,9.00,0,0,HOLD
+Central protection,IO1,R98632 R98633 R98648,3,CRCW060310K0FKEA,cost/Rates/RES,allowance,0.036,0.165,0.60,0,0,HOLD
+Central protection,IO1,R98649,1,CRCW06033K30FKEA,cost/Rates/RES,allowance,0.012,0.055,0.20,0,0,HOLD
+Central protection,IO1,R98645,1,CRCW06033M16FKEA,cost/Rates/RES,allowance,0.012,0.055,0.20,0,0,HOLD
+Central protection,IO1,R98634,1,CRCW060347K0FKEA,cost/Rates/RES,allowance,0.012,0.055,0.20,0,0,HOLD
+Central protection,IO1,C98618,1,GRM21BR71A475KA73L,cost/Rates/BULK,allowance,0.35,1.20,4.50,0,0,HOLD
+Central protection,IO1,C98617,1,GRM21BR71C225KA12L,cost/Rates/BULK,allowance,0.35,1.20,4.50,0,0,HOLD
+Central protection,IO1,U98611,1,INA241A5IDGKR,Offers,flag,3.495,3.495,3.495,0,0,HOLD
+Central protection,IO1,U98612,1,OPA2388IDGKR,Offers,flag,3.426,3.426,3.426,0,0,HOLD
+Central protection,IO1,U98604,1,PCA9536DGKR,Offers,short_or_unconfirmed,1.566,1.566,1.566,0,0,HOLD
+Central protection,IO1,R98642,1,PLT0805Z1002LST1,transfer/Estimates/PLT,allowance,5.6823,6.494,10,0,0,HOLD
+Central protection,IO1,R98640 R98641,2,PLT0805Z9532LST1,transfer/Estimates/PLT,allowance,11.3646,12.988,20,0,0,HOLD
+Central protection,IO1,R98600 R98601 R98602 R98603 R98604 R98605 R98606 R98607 R98608 R98609 R98610 R98611 R98612 R98613 R98614 R98615,16,RC0402FR-071KL,cost/Rates/RES,allowance,0.192,0.880,3.20,0,0,HOLD
+Central protection,IO1,R98616 R98617 R98618 R98619 R98620 R98621 R98622 R98623 R98624 R98625 R98626 R98627 R98628 R98629 R98630 R98631,16,RC0402FR-0722KL,cost/Rates/RES,allowance,0.192,0.880,3.20,0,0,HOLD
+Central protection,IO1,R98635 R98647,2,RC0603FR-071KL,cost/Offers,counted,0.222,0.222,0.222,0,0,HOLD
+Central protection,IO1,R98650 R98651,2,RC0603FR-0747RL,cost/Rates/RES,allowance,0.024,0.110,0.40,0,0,HOLD
+Central protection,IO1,U98613,1,REF5030EIDR,cost/Rates/REF,allowance,4,8.29,16,0,0,HOLD
+Central protection,IO1,S98603,1,RFQ-S01,cost/Rates/SWITCH,allowance,1,5,18,0,0,HOLD
+Central protection,IO1,U98600 U98601,2,SN74LV165APWR,cost/Rates/SUP,allowance,1.6,3.4,10,0,0,HOLD
+Central protection,IO1,R98643 R98644 R98646,3,TNPW06039531BEEA,transfer/Estimates/TNPW,allowance,0.69,1.5,3,0,0,HOLD
+Central protection,OV1,F98800 F98850,2,0451001.MRL,cost/Benchmarks,counted,5.22,5.22,5.22,0,0,HOLD
+Central protection,OV1,Q98800 Q98850,2,2N7002K-7,cost/Rates/LOGIC_IC,allowance,0.24,0.84,3.0,0,0,HOLD
+Central protection,OV1,C98904 C98905 C98954 C98955,4,C0603C102J5GACTU,cost/Rates/CAP,allowance,0.12,0.64,2.60,0,0,HOLD
+Central protection,OV1,C98800 C98801 C98802 C98803 C98804 C98805 C98806 C98807 C98808 C98809 C98810 C98811 C98812 C98813 C98814 C98815 C98816 C98818 C98819 C98822 C98824 C98827 C98828 C98829 C98831 C98833 C98837 C98842 C98843 C98845 C98846 C98847 C98849 C98850 C98851 C98852 C98853 C98854 C98855 C98856 C98857 C98858 C98859 C98860 C98861 C98862 C98863 C98864 C98865 C98866 C98868 C98869 C98872 C98874 C98877 C98878 C98879 C98881 C98883 C98887 C98892 C98893 C98895 C98896 C98897 C98899,66,C0603C104K5RACTU,transfer/Catalog,short_or_unconfirmed,3.366,3.366,3.366,0,0,HOLD
+Central protection,OV1,R98833 R98883,2,CRCW0603100KFKEA,transfer/Catalog,short_or_unconfirmed,0.2,0.2,0.2,0,0,HOLD
+Central protection,OV1,R98806 R98809 R98814 R98834 R98848 R98856 R98859 R98864 R98884 R98898,10,CRCW060310K0FKEA,cost/Rates/RES,allowance,0.120,0.550,2.00,0,0,HOLD
+Central protection,OV1,R98807 R98857,2,CRCW06032K20FKEA,cost/Rates/RES,allowance,0.024,0.110,0.40,0,0,HOLD
+Central protection,OV1,R98808 R98815 R98817 R98838 R98839 R98840 R98841 R98842 R98843 R98844 R98845 R98846 R98847 R98849 R98858 R98865 R98867 R98888 R98889 R98890 R98891 R98892 R98893 R98894 R98895 R98896 R98897 R98899 R98902 R98952,30,CRCW060347K0FKEA,cost/Rates/RES,allowance,0.360,1.650,6.00,0,0,HOLD
+Central protection,OV1,C98841 C98891,2,GRM21BR71A475KA73L,cost/Rates/BULK,allowance,0.70,2.40,9.00,0,0,HOLD
+Central protection,OV1,C98840 C98890,2,GRM21BR71C225KA12L,cost/Rates/BULK,allowance,0.70,2.40,9.00,0,0,HOLD
+Central protection,OV1,U98808 U98858,2,INA149AIDR,Offers,short_or_unconfirmed,15.058,15.058,15.058,0,0,HOLD
+Central protection,OV1,U98815 U98865,2,LTC6993HS6-1#TRPBF,transfer/Estimates/LTC6993,allowance,7.72,12,24,0,0,HOLD
+Central protection,OV1,U98838 U98839 U98888 U98889,4,LTV-817S,cost/Rates/OPTO,allowance,0.8,2.60,6.00,0,0,HOLD
+Central protection,OV1,U98809 U98859,2,OPA191IDBVR,Offers,flag,6.4,6.4,6.4,0,0,HOLD
+Central protection,OV1,U98800 U98810 U98850 U98860,4,OPA388IDBVR,Offers,flag,9.460,9.460,9.460,0,0,HOLD
+Central protection,OV1,R98827 R98877,2,PLT0805Z1001LST1,transfer/Estimates/PLT,allowance,11.3646,12.988,20,0,0,HOLD
+Central protection,OV1,R98803 R98825 R98853 R98875,4,PLT0805Z1003LST1,transfer/Estimates/PLT,allowance,22.7292,25.976,40,0,0,HOLD
+Central protection,OV1,R98829 R98832 R98879 R98882,4,PLT0805Z2002LST1,transfer/Estimates/PLT,allowance,22.7292,25.976,40,0,0,HOLD
+Central protection,OV1,R98828 R98878,2,PLT0805Z2102LST1,transfer/Estimates/PLT,allowance,11.3646,12.988,20,0,0,HOLD
+Central protection,OV1,R98830 R98831 R98880 R98881,4,PLT0805Z5761LST1,transfer/Estimates/PLT,allowance,22.7292,25.976,40,0,0,HOLD
+Central protection,OV1,R98816 R98866,2,RC0603FR-07100RL,cost/Offers,counted,0.242,0.242,0.242,0,0,HOLD
+Central protection,OV1,R98824 R98874 R98903 R98953,4,RC0603FR-0722KL,cost/Rates/RES,allowance,0.048,0.220,0.80,0,0,HOLD
+Central protection,OV1,R98900 R98901 R98950 R98951,4,RC0603FR-073K3L,cost/Rates/RES,allowance,0.048,0.220,0.80,0,0,HOLD
+Central protection,OV1,R98818 R98819 R98868 R98869,4,RC1206FR-071K5L,cost/Rates/RES,allowance,0.048,0.220,0.80,0,0,HOLD
+Central protection,OV1,R98800 R98850,2,RC2512FR-075K76L,cost/Rates/HV,allowance,0.40,1.60,5.0,0,0,HOLD
+Central protection,OV1,U98802 U98852,2,REF5025EIDR,cost/Benchmarks,counted,16.58,16.58,16.58,0,0,HOLD
+Central protection,OV1,D98800,1,SMCJ10CA-E3/57T,cost/Rates/TVS,allowance,0.28,1.25,4,0,0,HOLD
+Central protection,OV1,U98819 U98822 U98829 U98849 U98869 U98872 U98879 U98899,8,SN74LVC11ABQAR,Offers,flag,3.744,3.744,3.744,0,0,HOLD
+Central protection,OV1,U98805 U98807 U98813 U98828 U98837 U98846 U98855 U98857 U98863 U98878 U98887 U98896,12,SN74LVC1G11DCKR,Offers,flag,1.932,1.932,1.932,0,0,HOLD
+Central protection,OV1,U98806 U98818 U98847 U98856 U98868 U98897,6,SN74LVC1G74DCUR,cost/Rates/LOGIC_IC,allowance,0.72,2.52,9.0,0,0,HOLD
+Central protection,OV1,U98845 U98895,2,SN74LVC2G04DCKR,Offers,short_or_unconfirmed,0.370,0.370,0.370,0,0,HOLD
+Central protection,OV1,U98843 U98893,2,SN74LVC2G17DCKR,Offers,short_or_unconfirmed,0.4,0.4,0.4,0,0,HOLD
+Central protection,OV1,U98824 U98827 U98831 U98833 U98874 U98877 U98881 U98883,8,SN74LVC32ABQAR,Offers,flag,2.96,2.96,2.96,0,0,HOLD
+Central protection,OV1,U98816 U98866,2,SN74LVC74ABQAR,Offers,flag,0.78,0.78,0.78,0,0,HOLD
+Central protection,OV1,D98801 D98851,2,SS24-13-F,cost/Rates/TVS,allowance,0.56,2.50,8,0,0,HOLD
+Central protection,OV1,U98801 U98811 U98812 U98851 U98861 U98862,6,TLV3201AIDBVR,Offers,short_or_unconfirmed,7.434,7.434,7.434,0,0,HOLD
+Central protection,OV1,R98811 R98813 R98861 R98863,4,TNPW06031002BEEA,transfer/Estimates/TNPW,allowance,0.92,2.0,4,0,0,HOLD
+Central protection,OV1,R98810 R98860,2,TNPW06031003BEEA,transfer/Estimates/TNPW,allowance,0.46,1.0,2,0,0,HOLD
+Central protection,OV1,R98812 R98862,2,TNPW06032493BEEA,transfer/Estimates/TNPW,allowance,0.46,1.0,2,0,0,HOLD
+Central protection,OV1,R98835 R98885,2,TNPW06037872BEEA,transfer/Estimates/TNPW,allowance,0.46,1.0,2,0,0,HOLD
+Central protection,OV1,R98805 R98855,2,TNPW08051002BEEA,transfer/Estimates/TNPW,allowance,0.46,1.0,2,0,0,HOLD
+Central protection,OV1,R98804 R98854,2,TNPW08051503BEEA,transfer/Estimates/TNPW,allowance,0.46,1.0,2,0,0,HOLD
+Central protection,OV1,R98820 R98821 R98822 R98823 R98870 R98871 R98872 R98873,8,TNPW120612K4BEEA,transfer/Estimates/TNPW,allowance,1.84,4.0,8,0,0,HOLD
+Central protection,OV1,R98801 R98826 R98836 R98851 R98876 R98886,6,TNPW12061M00BEEA,transfer/Estimates/TNPW,allowance,1.38,3.0,6,0,0,HOLD
+Central protection,OV1,R98802 R98852,2,TNPW12068453BEEA,transfer/Estimates/TNPW,allowance,0.46,1.0,2,0,0,HOLD
+Central protection,OV1,R98837 R98887,2,TNPW12068873BEEA,transfer/Estimates/TNPW,allowance,0.46,1.0,2,0,0,HOLD
+Central protection,OV1,U98803 U98804 U98814 U98853 U98854 U98864,6,TPS3808G01DBVR,Offers,short_or_unconfirmed,11.346,11.346,11.346,0,0,HOLD
+Central protection,OV1,U98842 U98892,2,TPS3808G33DBVR,cost/Rates/SUP,allowance,1.6,3.4,10,0,0,HOLD
+Startup,TapWitness,U97300,1,AMC3330DWER,cost/Benchmarks,short_or_unconfirmed,5.82,5.82,5.82,0,0,HOLD
+Startup,TapWitness,C97301 C97303 C97305 C97307,4,C0603C102K5RACTU,cost/Rates/CAP,allowance,0.12,0.64,2.60,0,0,HOLD
+Startup,TapWitness,C97304 C97308 C97310 C97311 C97312 C97322 C97323 C97324 C97325,9,C0603C104K5RACTU,transfer/Catalog,short_or_unconfirmed,1.197,1.197,1.197,0,0,HOLD
+Startup,TapWitness,C97302,1,C3216NP01H104J160AA,cost/Rates/CAP,allowance,0.03,0.16,0.65,0,0,HOLD
+Startup,TapWitness,C97300 C97306,2,CGA3E1X7R1E105K080AC,transfer/Catalog,short_or_unconfirmed,0.346,0.346,0.346,0,0,HOLD
+Startup,TapWitness,R97317 R97318 R97319,3,CRCW060310K0FKEA,cost/Rates/RES,allowance,0.036,0.165,0.60,0,0,HOLD
+Startup,TapWitness,R97352 R97353,2,CRCW06031K00FKEA,cost/Rates/RES,allowance,0.024,0.110,0.40,0,0,HOLD
+Startup,TapWitness,R97323 R97324,2,CRCW060347K0FKEA,cost/Rates/RES,allowance,0.024,0.110,0.40,0,0,HOLD
+Startup,TapWitness,R97350 R97351,2,CRCW060368K0FKEA,cost/Rates/RES,allowance,0.024,0.110,0.40,0,0,HOLD
+Startup,TapWitness,R9682,1,CRCW12068K20FKEA,cost/Rates/RES,allowance,0.012,0.055,0.20,0,0,HOLD
+Startup,TapWitness,U97312,1,OPA2333AIDGKR,cost/Rates/AMP,allowance,0.6,2.75,8,0,0,HOLD
+Startup,TapWitness,J97350,4,P70-1020045R,cost/Rates/PILOT,allowance,1.80,8,28,0,0,HOLD
+Startup,TapWitness,U97322,1,SN74HCS08PWR,cost/Benchmarks,flag,0.339,0.339,0.339,0,0,HOLD
+Startup,TapWitness,U97324 U97325,2,SN74LVC2G08DCTR,cost/Rates/LOGIC_IC,allowance,0.24,0.84,3.0,0,0,HOLD
+Startup,TapWitness,U97323,1,SN74LVC2G32DCTR,cost/Rates/LOGIC_IC,allowance,0.12,0.42,1.5,0,0,HOLD
+Startup,TapWitness,U97311,1,TLV809EA46DBZR,transfer/Catalog,flag,0.364,0.364,0.364,0,0,HOLD
+Startup,TapWitness,U97310,1,TLV9024PWR,transfer/Catalog,flag,1.891,1.891,1.891,0,0,HOLD
+Startup,TapWitness,R97313,1,TNPW0603100KBEEA,transfer/Catalog,short_or_unconfirmed,0.26,0.26,0.26,0,0,HOLD
+Startup,TapWitness,R97306 R97308 R97310 R97312,4,TNPW060310K0BEEA,cost/Offers,counted,1.12,1.12,1.12,0,0,HOLD
+Startup,TapWitness,R97315,1,TNPW06031K00BEEA,transfer/Estimates/TNPW,allowance,0.23,0.5,1,0,0,HOLD
+Startup,TapWitness,R97311,1,TNPW0603200KBEEA,transfer/Estimates/TNPW,allowance,0.23,0.5,1,0,0,HOLD
+Startup,TapWitness,R97314 R97316,2,TNPW060320K0BEEA,transfer/Estimates/TNPW,allowance,0.46,1.0,2,0,0,HOLD
+Startup,TapWitness,R97307 R97309,2,TNPW0603226KBEEA,transfer/Estimates/TNPW,allowance,0.46,1.0,2,0,0,HOLD
+Startup,TapWitness,R97302 R97303,2,TNPW06032K00BEEA,transfer/Estimates/TNPW,allowance,0.46,1.0,2,0,0,HOLD
+Startup,TapWitness,R97300 R97301,2,TNPW060368K1BEEA,transfer/Estimates/TNPW,allowance,0.46,1.0,2,0,0,HOLD
+Startup,T4,F2501,1,0324015.MXP,transfer/Prices,short_or_unconfirmed,2.83,2.83,2.83,0.00,0,HOLD
+Startup,T4,Q91221 Q91230 Q91231 Q91371 Q91372 Q91380 Q91390 Q91391,8,2N7002LT1G,transfer/Prices,short_or_unconfirmed,2.08,2.08,2.08,0.00,0,HOLD
+Startup,T4,K2501,1,50.12.9.012.5000,transfer/Prices,counted,17.76,17.76,17.76,0.00,0,HOLD
+Startup,T4,T91390 T91391,2,78601/9C,transfer/Prices,short_or_unconfirmed,5.32,5.32,5.32,0.00,0,HOLD
+Startup,T4,U91240,1,AMC3330DWER,transfer/Prices,short_or_unconfirmed,5.82,5.82,5.82,0.00,0,HOLD
+Startup,T4,U91370 U91480,2,ATTINY1627-MUR,transfer/Prices,allowance,2.02,6,16,0,0,HOLD
+Startup,T4,D91118,1,BAV199LT1G,transfer/Prices,short_or_unconfirmed,0.167,0.167,0.167,0.000,0,HOLD
+Startup,T4,D91117 D91300 D91301 D91320 D91321 D91340 D91341 D91390 D91391 D91394 D91395 D91396 D91397 D91400 D91401 D91420 D91421 D91440 D91441 D91442,20,BAV99LT1G,transfer/Prices,short_or_unconfirmed,1.700,1.700,1.700,0.000,0,HOLD
+Startup,T4,Q91101 Q91102 Q91103 Q91104 Q91106 Q91201 Q91202 Q91203 Q91204 Q91206,10,BSC035N10NS5ATMA1,transfer/Prices,counted,20.8330,20.8330,20.8330,0.0000,0,HOLD
+Startup,T4,Q91232 Q91300 Q91320 Q91400 Q91420,5,BSS84-G,transfer/Prices,allowance,0.60,2.10,7.50,0,0,HOLD
+Startup,T4,C91004 C91103 C91222 C91242 C91244 C91247 C91248 C91260 C91261 C91280 C91283 C91286 C91360 C91361 C91362 C91363 C91364 C91365 C91366 C91367 C91368 C91370 C91373 C91374 C91380 C91381 C91460 C91461 C91462 C91463 C91464 C91465 C91466 C91467 C91468 C91469 C91470 C91480,38,C0603C104K5RACTU,transfer/Prices,short_or_unconfirmed,1.938,1.938,1.938,0.000,0,HOLD
+Startup,T4,C91241 C91243 C91245,3,C0805C102J1GACTU,transfer/Prices,short_or_unconfirmed,0.705,0.705,0.705,0.000,0,HOLD
+Startup,T4,C91300 C91303 C91320 C91323 C91340 C91400 C91403 C91420 C91423 C91440,10,C0805C225K4RACTU,transfer/Prices,short_or_unconfirmed,6.560,6.560,6.560,0.000,0,HOLD
+Startup,T4,C91002 C91201,2,C1206C104K1RACTU,transfer/Prices,short_or_unconfirmed,0.598,0.598,0.598,0.000,0,HOLD
+Startup,T4,C91301 C91321 C91341 C91401 C91421,5,C1206C105K5RACTU,transfer/Prices,short_or_unconfirmed,2.985,2.985,2.985,0.000,0,HOLD
+Startup,T4,C91442,1,C1206C106K4RACTU,transfer/Prices,short_or_unconfirmed,0.655,0.655,0.655,0.000,0,HOLD
+Startup,T4,C91101 C91204 C91443,3,C1206C223J5GACTU,transfer/Prices,short_or_unconfirmed,2.46,2.46,2.46,5.74,0,HOLD
+Startup,T4,C91102,1,C1206C224K1RACTU,transfer/Prices,short_or_unconfirmed,0.657,0.657,0.657,5.913,0,HOLD
+Startup,T4,C91441,1,C1206C225K5RACTU,transfer/Prices,short_or_unconfirmed,0.406,0.406,0.406,0.000,0,HOLD
+Startup,T4,C91302 C91322 C91342 C91402 C91422,5,C1206C475K3RACTU,transfer/Prices,short_or_unconfirmed,2.655,2.655,2.655,2.655,0,HOLD
+Startup,T4,C91117,1,C1210C105K1RACTU,transfer/Prices,short_or_unconfirmed,1.76,1.76,1.76,0.00,0,HOLD
+Startup,T4,C91202 C91203 C91240 C91246 C91353 C91354,6,CGA3E1X7R1E105K080AC,transfer/Prices,short_or_unconfirmed,1.038,1.038,1.038,0.000,0,HOLD
+Startup,T4,C91118 C91382,2,CGA5L1X7R1C106K160AC,transfer/Prices,short_or_unconfirmed,0.942,0.942,0.942,0.000,0,HOLD
+Four supplies,T4,U91001,1,CQB100W8-36S12N,transfer/Prices,counted,181.39,181.39,181.39,0.00,0,HOLD
+Startup,T4,R91105 R91233 R91270 R91271 R91390 R91488,6,CRCW040210K0FKED,transfer/Prices,short_or_unconfirmed,0.606,0.606,0.606,0.000,0,HOLD
+Startup,T4,R91217 R91343,2,CRCW040210R0FKED,transfer/Prices,short_or_unconfirmed,0.182,0.182,0.182,0.728,0,HOLD
+Startup,T4,R91489,1,CRCW040220K0FKED,transfer/Prices,short_or_unconfirmed,0.102,0.102,0.102,0.000,0,HOLD
+Startup,T4,R91395 R91396,2,CRCW0402220RFKED,transfer/Prices,short_or_unconfirmed,0.50,0.50,0.50,0.00,0,HOLD
+Startup,T4,R91231 R91307 R91308 R91311 R91312 R91327 R91328 R91331 R91332 R91375 R91376 R91377 R91407 R91408 R91411 R91412 R91427 R91428 R91431 R91432,20,CRCW040222K0FKED,transfer/Prices,short_or_unconfirmed,2.0,2.0,2.0,0.0,0,HOLD
+Startup,T4,R91306 R91310 R91326 R91330 R91406 R91410 R91426 R91430,8,CRCW040222R0FKED,transfer/Prices,short_or_unconfirmed,0.8,0.8,0.8,0.0,0,HOLD
+Startup,T4,R91232 R91443,2,CRCW040227K0FKED,transfer/Prices,short_or_unconfirmed,0.2,0.2,0.2,0.0,0,HOLD
+Startup,T4,R91120 R91305 R91325 R91405 R91425,5,CRCW04022K20FKED,transfer/Prices,short_or_unconfirmed,0.5,0.5,0.5,0.0,0,HOLD
+Startup,T4,R91309 R91313 R91329 R91333 R91409 R91413 R91429 R91433,8,CRCW040233K0FKED,transfer/Prices,short_or_unconfirmed,0.8,0.8,0.8,0.0,0,HOLD
+Startup,T4,R91109 R91110 R91111 R91113 R91114 R91198 R91210 R91211 R91213 R91214 R91223 R91228 R91286 R91287 R91288 R91298 R91353 R91354 R91360 R91361 R91362 R91363 R91364 R91393 R91394 R91480 R91481 R91482 R91483 R91484 R91485 R91486 R91487,33,CRCW040247K0FKED,transfer/Prices,short_or_unconfirmed,0.66,0.66,0.66,0.00,0,HOLD
+Startup,T4,R91222 R91224 R91240 R91301 R91302 R91321 R91322 R91341 R91342 R91349 R91401 R91402 R91421 R91422 R91441 R91442 R91449,17,CRCW04024K70FKED,transfer/Prices,short_or_unconfirmed,1.734,1.734,1.734,0.000,0,HOLD
+Startup,T4,R91230 R91371 R91372,3,CRCW0402510RFKED,transfer/Prices,short_or_unconfirmed,0.33,0.33,0.33,0.00,0,HOLD
+Startup,T4,R91118 R91119,2,CRCW0603100KFKEA,transfer/Prices,short_or_unconfirmed,0.2,0.2,0.2,0.0,0,HOLD
+Startup,T4,R91348 R91448,2,CRCW06031M00FKEA,transfer/Prices,short_or_unconfirmed,0.24,0.24,0.24,0.00,0,HOLD
+Startup,T4,R91209,1,CRCW0603220KFKEA,transfer/Prices,short_or_unconfirmed,0.1,0.1,0.1,0.0,0,HOLD
+Startup,T4,R91385,1,CRCW06034K70FKEA,transfer/Prices,short_or_unconfirmed,0.022,0.022,0.022,0.198,0,HOLD
+Startup,T4,R91112 R91218,2,CRCW06034M70FKEA,transfer/Prices,short_or_unconfirmed,0.50,0.50,0.50,0.00,0,HOLD
+Startup,T4,R91303 R91304 R91323 R91324 R91403 R91404 R91423 R91424,8,CRCW06034R70FKEA,transfer/Prices,short_or_unconfirmed,0.728,0.728,0.728,0.182,0,HOLD
+Startup,T4,R91216 R91227,2,CRCW1206100KFKEA,transfer/Prices,short_or_unconfirmed,0.226,0.226,0.226,0.000,0,HOLD
+Startup,T4,R91391 R91392,2,CRCW120610R0FKEA,transfer/Prices,allowance,0.024,0.110,0.40,0,0,HOLD
+Startup,T4,R91003,1,CRCW12063K30FKEA,transfer/Prices,short_or_unconfirmed,0.11,0.11,0.11,0.00,0,HOLD
+Startup,T4,R91450,1,CRCW120647R0FKEA,transfer/Prices,short_or_unconfirmed,0.113,0.113,0.113,0.000,0,HOLD
+Startup,T4,R91346 R91347 R91446 R91447,4,CRCW12064K02FKEA,transfer/Prices,short_or_unconfirmed,0.10996,0.10996,0.10996,0.00000,0,HOLD
+Startup,T4,R91117,1,CRCW2512100RFKEG,transfer/Prices,short_or_unconfirmed,0.31,0.31,0.31,0.00,0,HOLD
+Startup,T4,R91388,1,CRCW25121K50FKEG,transfer/Prices,short_or_unconfirmed,0.27,0.27,0.27,0.00,0,HOLD
+Startup,T4,R91389,1,CRCW2512680RFKEG,transfer/Prices,short_or_unconfirmed,0.867,0.867,0.867,0.000,0,HOLD
+Startup,T4,R91002,1,CRCW25127K50FKEG,transfer/Prices,short_or_unconfirmed,0.869,0.869,0.869,3.476,0,HOLD
+Startup,T4,R2501,1,CSS4J-4026K-2L00F,transfer/Prices,short_or_unconfirmed,2.3,2.3,2.3,0.0,0,HOLD
+Startup,T4,Q91120,1,DN2540N8-G,transfer/Prices,counted,1.06,1.06,1.06,0.00,0,HOLD
+Startup,T4,C91003×2,2,EEU-FS1E122,transfer/Prices,counted,2.50,2.50,2.50,0.00,0,HOLD
+Startup,T4,C91001×4,4,EEU-FS1K181,transfer/Prices,counted,6.48,6.48,6.48,0.00,0,HOLD
+Startup,T4,U91260 U91380,2,INA241A3IDDFR,transfer/Prices,short_or_unconfirmed,6.990,6.990,6.990,0.000,0,HOLD
+Startup,T4,Q91109 Q91209,2,IPB020N10N5LFATMA1,transfer/Prices,counted,19.24,19.24,19.24,0.00,0,HOLD
+Startup,T4,U91373,1,ISO6741FDWR,transfer/Prices,short_or_unconfirmed,2.874,2.874,2.874,0.000,0,HOLD
+Startup,T4,U91101,1,LM5069MM-1/NOPB,transfer/Prices,short_or_unconfirmed,6.15,6.15,6.15,0.00,0,HOLD
+Startup,T4,U91011,1,LTC4286AUK#PBF,transfer/Prices,counted,19.4,19.4,19.4,0.0,0,HOLD
+Startup,T4,U91280 U91283 U91368,3,LTC6993HS6-1#TRPBF,transfer/Prices,allowance,11.58,18,36,0,0,HOLD
+Startup,T4,R91106,1,LTO100F12R00JTE3,transfer/Prices,short_or_unconfirmed,7.28,7.28,7.28,0.00,0,HOLD
+Startup,T4,R91206,1,LTO100F3R300FTE3,transfer/Prices,short_or_unconfirmed,9.58,9.58,9.58,0.00,0,HOLD
+Startup,T4,D91221 D91225 D91226 D91260 D91261 D91380 D91381,7,MURS120T3G,transfer/Prices,short_or_unconfirmed,2.947,2.947,2.947,1.263,0,HOLD
+Startup,T4,R91121,1,NFR25H0001800JR500,transfer/Prices,allowance,0.2,0.8,2.5,0,0,HOLD
+Startup,T4,U91241,1,OPA2388IDGKR,transfer/Prices,flag,3.426,3.426,3.426,0.000,0,HOLD
+Startup,T4,R91242 R91244,2,PLT0603Z1001LST1,transfer/Prices,allowance,11.3646,12.988,20,0,0,HOLD
+Startup,T4,R91245 R91382 R91384,3,PLT0603Z1002LST1,transfer/Prices,allowance,17.0469,19.482,30,0,0,HOLD
+Startup,T4,R91247 R91251,2,PLT0603Z2001LST1,transfer/Prices,allowance,11.3646,12.988,20,0,0,HOLD
+Startup,T4,R91383,1,PLT0603Z4320LST1,transfer/Prices,allowance,5.6823,6.494,10,0,0,HOLD
+Startup,T4,R91253,1,PLT0603Z4802LST1,transfer/Prices,allowance,5.6823,6.494,10,0,0,HOLD
+Startup,T4,R91250,1,PLT0603Z5332LST1,transfer/Prices,allowance,5.6823,6.494,10,0,0,HOLD
+Startup,T4,R91246,1,PLT0603Z7002LST1,transfer/Prices,allowance,5.6823,6.494,10,0,0,HOLD
+Startup,T4,R91248 R91252,2,PLT0603Z8001LST1,transfer/Prices,allowance,11.3646,12.988,20,0,0,HOLD
+Startup,T4,R91241 R91243,2,PLT0805Z2003LST1,transfer/Prices,allowance,11.3646,12.988,20,0,0,HOLD
+Startup,T4,R91249,1,PLT1206Z4803LST1,transfer/Prices,allowance,5.6823,6.494,10,0,0,HOLD
+Startup,T4,D91101,1,SMCJ33A-E3/57T,transfer/Prices,short_or_unconfirmed,0.959,0.959,0.959,0.000,0,HOLD
+Startup,T4,U91286,1,SN74AHCT14PWR,transfer/Prices,short_or_unconfirmed,0.468,0.468,0.468,0.000,0,HOLD
+Startup,T4,U91360 U91460,2,SN74HCS02BQAR,transfer/Prices,short_or_unconfirmed,0.82,0.82,0.82,0.00,0,HOLD
+Startup,T4,U91363 U91464 U91469,3,SN74HCS08BQAR,transfer/Prices,flag,1.473,1.473,1.473,0.000,0,HOLD
+Startup,T4,U91364 U91470,2,SN74HCS14BQAR,transfer/Prices,flag,0.728,0.728,0.728,0.000,0,HOLD
+Startup,T4,U91361 U91365 U91366 U91461 U91462 U91466 U91467,7,SN74HCS21PWR,transfer/Prices,flag,2.541,2.541,2.541,0.000,0,HOLD
+Startup,T4,U91367 U91465,2,SN74HCS32BQAR,transfer/Prices,flag,1.034,1.034,1.034,0.000,0,HOLD
+Startup,T4,U91362 U91463 U91468,3,SN74HCS74BQAR,transfer/Prices,flag,1.128,1.128,1.128,0.000,0,HOLD
+Startup,T4,U91103 U91222,2,TLV809EA46DBZR,transfer/Prices,flag,0.728,0.728,0.728,0.000,0,HOLD
+Startup,T4,U91381,1,TLV9022DDFR,transfer/Prices,flag,2.224,2.224,2.224,0.000,0,HOLD
+Startup,T4,U91261,1,TLV9024PWR,transfer/Prices,flag,1.891,1.891,1.891,0.000,0,HOLD
+Startup,T4,R91350 R91386,2,TNPW0603100KBEEA,transfer/Prices,short_or_unconfirmed,0.52,0.52,0.52,0.00,0,HOLD
+Startup,T4,R91104 R91108 R91221 R91263 R91265 R91266 R91269 R91345 R91445,9,TNPW060310K0BEEA,transfer/Prices,counted,2.52,2.52,2.52,0.00,0,HOLD
+Startup,T4,R91262,1,TNPW060310K4BEEA,transfer/Prices,allowance,0.23,0.5,1,0,0,HOLD
+Startup,T4,R91107 R91283,2,TNPW0603124KBEEA,transfer/Prices,allowance,0.46,1.0,2,0,0,HOLD
+Startup,T4,R91220,1,TNPW0603154KBEEA,transfer/Prices,allowance,0.23,0.5,1,0,0,HOLD
+Startup,T4,R91267,1,TNPW060318K7BEEA,transfer/Prices,allowance,0.23,0.5,1,0,0,HOLD
+Startup,T4,R91254,1,TNPW06031K00BEEA,transfer/Prices,allowance,0.23,0.5,1,0,0,HOLD
+Startup,T4,R91280,1,TNPW0603210KBEEA,transfer/Prices,allowance,0.23,0.5,1,0,0,HOLD
+Startup,T4,R91102 R91103,2,TNPW060327K4BEEA,transfer/Prices,short_or_unconfirmed,0.56,0.56,0.56,2.24,0,HOLD
+Startup,T4,R91264,1,TNPW06033K57BEEA,transfer/Prices,allowance,0.23,0.5,1,0,0,HOLD
+Startup,T4,R91268,1,TNPW060373K2BEEA,transfer/Prices,allowance,0.23,0.5,1,0,0,HOLD
+Startup,T4,R91387,1,TNPW0603750RBEEA,transfer/Prices,short_or_unconfirmed,0.28,0.28,0.28,2.52,0,HOLD
+Startup,T4,R91282 R91285,2,TNPW1206280KBEEA,transfer/Prices,allowance,0.46,1.0,2,0,0,HOLD
+Startup,T4,R91344 R91444,2,TNPW1206330KBEEA,transfer/Prices,short_or_unconfirmed,1.016,1.016,1.016,0.000,0,HOLD
+Startup,T4,R91352,1,TNPW1206340KBEEA,transfer/Prices,allowance,0.23,0.5,1,0,0,HOLD
+Startup,T4,R91219,1,TNPW1206365KBEEA,transfer/Prices,allowance,0.23,0.5,1,0,0,HOLD
+Startup,T4,R91300 R91320 R91340 R91400 R91420 R91440,6,TNPW1206499KBEEA,transfer/Prices,short_or_unconfirmed,3.54,3.54,3.54,0.00,0,HOLD
+Startup,T4,R91225 R91226 R91260 R91261 R91380 R91381,6,TNPW12064R70BEEA,transfer/Prices,allowance,1.38,3.0,6,0,0,HOLD
+Startup,T4,R91351,1,TNPW1206649KBEEA,transfer/Prices,allowance,0.23,0.5,1,0,0,HOLD
+Startup,T4,R91281 R91284,2,TNPW1206715KBEEA,transfer/Prices,allowance,0.46,1.0,2,0,0,HOLD
+Startup,T4,U91102,1,TPS7A1650DRBR,transfer/Prices,flag,3.874,3.874,3.874,0.000,0,HOLD
+Startup,T4,U91340 U91440,2,TPSI3120DVXR,transfer/Prices,flag,8.846,8.846,8.846,0.000,0,HOLD
+Startup,T4,U91300 U91320 U91400 U91420,4,TPSI3123DVXR,transfer/Prices,flag,17.692,17.692,17.692,0.000,0,HOLD
+Startup,T4,U91230 U91371 U91372,3,VO617A-4,transfer/Prices,short_or_unconfirmed,1.326,1.326,1.326,0.884,0,HOLD
+Startup,T4,R91101,1,WSL25125L600DEA,transfer/Prices,allowance,0.45,1.6,5,0,0,HOLD

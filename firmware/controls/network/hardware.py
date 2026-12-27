@@ -1,0 +1,156 @@
+"""Bind to board exports and screen propagation at the trial sample point."""
+import csv
+from math import ceil
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[3]
+
+
+def read(file):
+    with (ROOT/file).open(newline='') as stream:
+        return list(csv.DictReader(stream))
+
+
+def bindings():
+    # Verify actual endpoint pairs rather than searching for net names.
+    def group(name,rows,ref,pin,net,pairs):
+        values = {}
+        for row in rows:
+            key = f'{row[ref]}.{row[pin]}'
+            values.setdefault(key,[]).append(row[net])
+        for expected,keys in pairs.items():
+            for key in keys.split():
+                assert values.get(key)==[expected],(name,key,expected,values.get(key))
+                yield dict(target=name,terminal=key,net=expected,status='HOLD')
+
+    base = 'electronics/'
+    mcu = read('firmware/mcu/Pins.csv')
+    for chip in ('U701','U2202'):
+        for i,j in ((45,'RX'),(46,'TX')):
+            row, = [r for r in mcu if r['device']==chip and r['pin']==str(i)]
+            assert (row['pad'],row['allocation'],row['firmware_writes'])==(
+                'PA'+str(i-34),'AF9 FDCAN1 '+j,'0')
+    h = read(base+'Supervisor/Pins.csv')
+    s = [r for r in read(base+'Pins.csv') if r['board']=='Control']
+    yield from group('Supervisor',h,'reference','pin','net',{
+        'HSE8':'U2202.5 R2209.2','XO8':'X2201.3 R2209.1',
+        'H_RX':'U2202.45 U2201.5','H_TX':'U2202.46 U2201.3 R2217.1',
+        'HEAD_3V3':'U2201.1 R2217.2','HEAD_RET':'U2201.2 U2201.8',
+        'CAN_HEAD':'J2209.1 U2201.11 U2201.16','AUX_R':'J2209.4 U2201.9 U2201.10 U2201.15',
+        'CANH':'J2209.2 U2201.13 R1201.1','CANL':'J2209.3 U2201.12 R1201.2',
+        'LIMIT_CMD':'U2202.35','LIMIT_ECHO':'U2202.36','INV_PROOF':'U2202.55',
+        'CS_N':'U2202.18 R2218.1 U2101.3','SCLK':'U2202.19 U2101.4',
+        'ADC_DO':'U2202.20 U2101.6','ADC_DI':'U2202.21 U2101.5',
+        'SEL_N':'U2101.14 U2103.8','CLK':'U2101.13 U2103.11',
+        'DIN':'U2101.12 U2103.9','DOUT':'U2101.11 U2103.10'})
+    yield from group('Control',s,'reference','pin','net',{
+        'OSC_IN':'X701.3 U701.5','V3V3':'R725.2 U707.1','PGND':'U707.4',
+        'FDCAN_RX':'U701.45 U707.3','FDCAN_TX':'U701.46 U707.2 R725.1',
+        'CANH':'U707.7 J7403.1','CANL':'U707.6 J7402.1','CAN_5V':'J7404.1 U707.8',
+        'AUX_R':'J7401.1 U707.5'})
+    b = {r['Reference']:r['MPN'] for r in read(base+'Supervisor/Parts.csv')}
+    c = {r['reference']:r['value'] for r in read(base+'Parts.csv') if r['board']=='Control'}
+    assert (b['U2201'],b['R1201'],b['X2201'])==('ISO1042DWR','RC1206FR-07120RL','ASE-8.000MHZ-LC-T')
+    assert (b['U2101'],b['U2103'])==('ISO7741DWR','MCP3204-BI/SL')
+    assert (c['U707'],c['X701'])==('ISO1042DWVR','ASE-16.000MHZ-LC-T')
+    paths = read(base+'distribution/Pins.csv')
+    yield from group('SharedHead',[r for r in paths if r['project']=='SharedHead'],'ref','pin','net',{
+        '/CAN_RX':'X98602.45 X98605.5 U93002.8 U93010.5',
+        '/CAN_TX':'X98602.46 X98605.3 U93002.25 U93010.6',
+        '/CAN_HEAD':'U93009.3 U93010.1','/HEAD_RET_SHARED':'U93010.2',
+        '/CANH':'U93010.3 J93011.S1','/CANL':'U93010.4 J93011.S2',
+        '/HeadIO/STATE':'X98602.4','/HeadIO/SNAP_N':'X98602.6','/HeadIO/SHIFT':'X98602.51',
+        '/XFER_REQ':'X98602.42','/M1_CLEAR':'X98602.43','/H_CLEAR_RX':'X98602.44',
+        '/HeadIO/FS0':'X98614.1','/HeadIO/FS2':'X98614.3','/HeadIO/REF3':'X98614.13',
+        '/HeadIO/SEL_N':'X98614.8','/HeadIO/DIN':'X98614.9',
+        '/HeadIO/DOUT':'X98614.10','/HeadIO/CLK':'X98614.11'})
+    yield from group('SharedStation',[r for r in paths if r['project']=='SharedStation'],'ref','pin','net',{
+        '/V5':'X9604.3','/STN_RET_HIGH_CURRENT':'X9604.2'})
+    host = {r['Pin']:(r['Pad'],r['Prior'],r['IO1']) for r in read(base+'head/Host.csv')}
+    for i,new in zip((4,6,42,43,44,45,46,51),
+        ('STATE','SNAP_N','XFER_REQ','M1_CLEAR','H_CLEAR_RX','CAN_RX','CAN_TX','SHIFT')):
+        row, = [r for r in h if r['reference']=='U2202' and r['pin']==str(i)]
+        assert host['U2202.'+str(i)]==(row['function'],row['net'],new)
+    handoff = {(r['Net'],r['From'],r['To']) for r in read(base+'distribution/Assembly/Handoff.csv')}
+    assert {('CAN_HEAD','U93009.3','Supervisor.J2209.1'),('V5','X9604.3','Control.J7404.1'),
+            ('CAN_RX','X98602.45','Supervisor.U2202.45'),('CAN_TX','X98602.46','Supervisor.U2202.46')}<=handoff
+    inv = [r for r in read(base+'interfaces/Pins.csv') if r['Assembly']=='Inverter']
+    yield from group('Inverter',inv,'Ref','Pin','Net',{
+        'INV_PROOF':'U90068.25','LIMIT_CMD':'U90068.23','LIMIT_ECHO':'U90068.24',
+        'AC_PROOF_P':'J404.9 U90068.5 U98708.4','AC_PROOF_R':'J404.10 U90068.6 U98708.3',
+        'LIMIT_OK_P':'J404.11 U90068.7','LIMIT_OK_R':'J404.12 U90068.8',
+        'LIMIT_CMD_P':'J404.17 U90068.13 U98710.1','LIMIT_CMD_R':'J404.18 U90068.14 U98710.2',
+        'LIMIT_ECHO_P':'J404.19 U90068.15 U98709.4','LIMIT_ECHO_R':'J404.20 U90068.16 U98709.3',
+        'DEAD_OUTPUT_P':'J404.21 U90068.17','DEAD_OUTPUT_R':'J404.22 U90068.18',
+        'CMD_N':'U90069.8 U98710.4','ECHO_LED':'U90069.16 U98709.2','FIELD_LED':'U90069.14 U98708.2'})
+    for name in ('LIMIT_OK','DEAD_OUTPUT'):
+        for suffix in ('_P','_R'):
+            assert {r['Ref'] for r in inv if r['Net']==name+suffix}=={'J404','U90068'}
+    tail = [r for r in read('verification/clock-interface/Pads.csv') if r['board']=='Tail']
+    assert {r['value'] for r in tail if r['ref']=='R1301'}=={'120R 1% 0.5W'}
+    yield from group('Tail',tail,'ref','pin','net',{
+        'CANH':'J1301.1 R1301.1','CANL':'J1301.2 R1301.2'})
+    contacts = {r['alias']:r for r in read('mechanical/reports/DockContacts.csv')}
+    cuts = {r['part']:r for r in read('mechanical/reports/DockCuts.csv')}
+    for i,net,mm in ((1,'CANH',53.18384),(2,'CANL',52.96376)):
+        name = 'S'+str(i)
+        joint,wire = contacts[name],cuts['Tail_'+name]
+        assert (joint['function'],joint['left'],joint['right'],joint['tail'])==(
+            net,'43020-1200','43025-1200','J1301.'+str(i))
+        assert wire['start']=='J9107.'+name and wire['end']==joint['tail']
+        assert (float(wire['y0']),float(wire['z0']))==(float(joint['Y']),float(joint['Z']))
+        assert float(wire['centreline_mm'])==mm
+        yield dict(target='Joint',terminal=name,net=net,status='HOLD')
+
+
+def physical():
+    # TI SLLSF09F §5.10–11, Fig 6-7. Mixed driver and receiver. A 200 ns
+    # recessive bit spans 155..210 ns at the bus plus -45..15 ns at RXD.
+    # Ideal successive falling edges are assumed phase-locked. Derive the
+    # most delayed rise and earliest possible end of a preceding dominant bit.
+    early,late = 155-45,210+15
+    setup,hold = 200-early,400-late
+    assert (setup,hold)==(90,175)
+    for n in (3,4,6):
+        path = .250+n*.160+.080+.120
+        total = .250+n*(.160+.120)+.080
+        propagation = path/.15
+        # One transmitter and n remote receivers. Compare remote CID plus
+        # cable and connector trial to the external test load, excluding TX.
+        load = n*15+40*total+5*(n+1)
+        resistance = 1/(2/118.8+(n+1)/30000)
+        for side,rate in (('head',60),('station',80)):
+            tq = 1000/rate
+            # Reserve the full inter-node sample-point difference at
+            # the nominal/data transition in addition to a receiver tq.
+            uncertainty = tq+200*10*(2*103e-6)+15+abs(11*12.5-8*1000/60)
+            nominal = 800-2*(120+130+propagation)-tq-15-1000*10*(2*103e-6)
+            assert nominal>0 and load>100
+            for sample in ((7,8,9,10) if side=='head' else (10,11,12,13)):
+                first = sample*tq-setup-uncertainty
+                last = hold-sample*tq-uncertainty
+                assert (min(first,last)>0)==(sample in ((8,) if side=='head' else (10,11)))
+                yield dict(count=n,receiver=side,kernel_MHz=rate,
+                    path_m=round(path,3),all_wire_m=round(total,3),
+                    one_way_ns=round(propagation,3),nominal_margin_ns=round(nominal,3),
+                    external_trial_pF=round(load,2),R_min_ohm=round(resistance,4),
+                    data_tq=sample,sample_ns=round(sample*tq,3),setup_margin_ns=round(first,3),
+                    hold_margin_ns=round(last,3),SSP_trial_max_mtq=sample+ceil(215/tq),
+                    limitation='load outside fixture' if min(first,last)>0 else 'timing and load',status='HOLD')
+
+
+def routes():
+    # The 100 pF test condition is a comparison point. Even a short
+    # build would need propagation and common-mode measurements.
+    for n in (3,4,6):
+        for layout,head,pitch,stub,pf,launch_pf in (
+            ('trial',250,160,120,40,5),('short',170,100,60,40,5),
+            ('low capacitance',170,100,60,25,2)):
+            total = head+80+n*(pitch+stub)
+            external = n*15+pf*total/1000+(n+1)*launch_pf
+            assert (external<=100)==((layout=='short' and n==3) or
+                                     (layout=='low capacitance' and n<=4))
+            yield dict(count=n,layout=layout,head_mm=head,per_pitch_mm=pitch,stub_mm=stub,
+                       tail_mm=80,wire_pF_m=pf,launch_pF=launch_pf,wire_mm=total,
+                       external_pF=round(external,3),headroom_to_fixture_pF=round(100-external,3),
+                       authority_W=0,status='HOLD')

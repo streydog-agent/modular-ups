@@ -1,0 +1,16 @@
+challenge,response,samples,authority_W,status
+current_history,reject,455,0,HOLD
+early K1,reject,1,0,HOLD
+early PRE,reject,1,0,HOLD
+high residual,reject,422,0,HOLD
+k1_fb,reject,455,0,HOLD
+"line, dead, field",consistent,44,0,HOLD
+"line, dead, field",reject,260,0,HOLD
+load_n_fb,reject,455,0,HOLD
+load_p_fb,reject,455,0,HOLD
+low residual,reject,422,0,HOLD
+missing dwell,reject,422,0,HOLD
+pre-existing voltage,reject,1532,0,HOLD
+pre_fb,reject,455,0,HOLD
+timer_a,reject,455,0,HOLD
+timer_b,reject,455,0,HOLD

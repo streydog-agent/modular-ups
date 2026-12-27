@@ -1,0 +1,23 @@
+fault,case,survivor,peak_V,final_current_us,condition,action,authorized_J,status
+both,14,A and B,50.5769203,10.1420000,waveform_only,isolate discharge and lock,0,HOLD
+fuse_A,15,B,52.0513211,9.2420000,waveform_only,"F90010 open, prove F90011 and common return",0,HOLD
+fuse_B,15,A,52.0513211,9.2420000,waveform_only,"F90011 open, prove F90010 and common return",0,HOLD
+R580,9,B,51.9201157,9.4880000,waveform_only,R581 single uninterrupted pair,0,HOLD
+R581,9,A,51.9201157,9.4880000,waveform_only,R580 single uninterrupted pair,0,HOLD
+posts,15,B,52.0513211,9.2420000,waveform_only,"no C502, both direct witnesses and terminal NC",0,HOLD
+SYS5_absent,15,held B,52.0513211,9.2420000,waveform_only,require prior charged VKEEP and valid edges,0,HOLD
+SYS5_high,17,none,52.8402036,8.4400000,refuse,common overvoltage may defeat both before eFuse,0,HOLD
+RET10_lost,15,held B,52.0513211,9.2420000,waveform_only,need independent VDR charge and shutdown,0,HOLD
+V10_AUX_open,15,held B,52.0513211,9.2420000,waveform_only,"UVLO, high-side bias and Miller shutdown",0,HOLD
+P2_open,17,none,52.8402036,8.4400000,refuse,reference loss invalidates gates and measurements,0,HOLD
+high_both,17,none,52.8402036,8.4400000,refuse,no second pulse after stale latched FIRED,0,HOLD
+stuck_gate,16,one,52.5554955,12.8965000,refuse,5 us is too late. Require independent input block,0,HOLD
+X7R_L,275,one,56.4704792,9.2400000,refuse,edge and common neck exceed local limit,0,HOLD
+isolated_G,19,one,52.1237769,9.1200000,waveform_only,prove terminal drainage and no continued service,0,HOLD
+all_G,31,one,52.8674654,9.1420000,refuse,both direct hybrids missing,0,HOLD
+D503,15,one,52.0513211,9.2420000,waveform_only,D507 copper and body diodes need independent proof,0,HOLD
+D503_and_D507,,none,,,unbounded,SW clamp duty only. No credit at HV_LOCAL,0,HOLD
+drain_open,,none,,,unbounded,unbounded hidden residual after post opens,0,HOLD
+dump_short,,none,,,unbounded,isolate replenishment and prove series clearing,0,HOLD
+OV_at_wake,,none,,,unbounded,"FAST high prevents edge, no fresh shot assumed",0,HOLD
+common_GATE,,none,,,unbounded,"both stored-arm paths lost, open both barriers",0,HOLD

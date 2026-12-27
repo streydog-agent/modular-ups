@@ -56,13 +56,20 @@ def projects(files):
             required.update([base/f'{name}.kicad_pcb', base/'fp-lib-table'])
     # The shared-rail study replaces auxiliary power distribution. Keep the
     # original projects registered as inputs to the population and fit checks.
-    distribution = {'SharedHead': ('ColdSwitch', 'CarrierFeed', 'Rail5', 'Rail3V3', 'Rail10V5'),
-                    'SharedStation': ('StartTap',)}
+    distribution = {'SharedHead': ('ColdSwitch', 'CarrierFeed', 'Rail5', 'Rail3V3', 'Rail10V5', 'TapWitness', 'HeadIO', 'HeadOV'),
+                    'SharedStation': ('StartTap', 'TapSense', 'TapPermit', 'BridgeCore', 'BridgeHalt',
+                                      'BridgeGuardA', 'BridgeGuardB', 'BridgeStores',
+                                      'SensePeak', 'SenseHalt', 'SensePack', 'SenseProof')}
     for name, children in distribution.items():
         base = DISTRIBUTION / name
         required.update([base/f'{name}.kicad_pro', base/'sym-lib-table'])
         required.update(base/f'{sheet}.kicad_sch' for sheet in (name, *children))
     required.add(DISTRIBUTION / "SharedHead/fp-lib-table")
+    required.add(DISTRIBUTION / "SharedStation/fp-lib-table")
+    metrology = DISTRIBUTION / "SharedStation/Metrology.pretty"
+    lands = {"CSS4J_4026_2m_Head_M1", "WSK2512_2m_M1", "WSK2512_5m_M1"}
+    if {p for p in files if p.parent == metrology} != {metrology / (land + ".kicad_mod") for land in lands}:
+        raise SystemExit("Unexpected or missing M1 metrology land")
     actual = {p for p in files if p.suffix in {'.kicad_pcb', '.kicad_pro', '.kicad_sch'}
               or p.name in {'sym-lib-table', 'fp-lib-table'}}
     if actual != required:

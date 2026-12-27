@@ -1,0 +1,91 @@
+channel,fault,input_V,abs_pin_V,ideal_short_mA,outcome
+PA4,normal,24,0.186648252,0.177096938,conditional
+PA4,normal,29.2,0.224927236,0.215467942,conditional
+PA4,normal,31.5,0.241858325,0.232439732,conditional
+PA4,normal,53.3,0.402335604,0.393302784,conditional
+PA4,normal,63,0.473740631,0.464879463,conditional
+PA4,normal,65,0.488463317,0.479637542,conditional
+PA4,top short,24,0.360665503,0.354193877,conditional
+PA4,top short,29.2,0.43666402,0.430935884,conditional
+PA4,top short,31.5,0.470278748,0.464879463,conditional
+PA4,top short,53.3,0.788887914,0.786605568,pin limit
+PA4,top short,63,0.930654378,0.929758927,pin limit
+PA4,top short,65,0.959884577,0.959275083,pin limit
+PA4,bottom open,24,0.370568621,0.177096938,conditional
+PA4,bottom open,29.2,0.446567138,0.215467942,conditional
+PA4,bottom open,31.5,0.480181866,0.232439732,conditional
+PA4,bottom open,53.3,0.798791032,0.393302784,pin limit
+PA4,bottom open,63,0.940557496,0.464879463,pin limit
+PA4,bottom open,65,0.969787695,0.479637542,pin limit
+PA4,top open,24,0.01005,0,stuck zero
+PA4,top open,29.2,0.01005,0,stuck zero
+PA4,top open,31.5,0.01005,0,stuck zero
+PA4,top open,53.3,0.01005,0,stuck zero
+PA4,top open,63,0.01005,0,stuck zero
+PA4,top open,65,0.01005,0,stuck zero
+PA4,bottom short,24,0,0.177096938,stuck zero
+PA4,bottom short,29.2,0,0.215467942,stuck zero
+PA4,bottom short,31.5,0,0.232439732,stuck zero
+PA4,bottom short,53.3,0,0.393302784,stuck zero
+PA4,bottom short,63,0,0.464879463,stuck zero
+PA4,bottom short,65,0,0.479637542,stuck zero
+PA5,normal,24,0.186648252,0.177096938,conditional
+PA5,normal,29.2,0.224927236,0.215467942,conditional
+PA5,normal,31.5,0.241858325,0.232439732,conditional
+PA5,normal,53.3,0.402335604,0.393302784,conditional
+PA5,normal,63,0.473740631,0.464879463,conditional
+PA5,normal,65,0.488463317,0.479637542,conditional
+PA5,top short,24,0.360665503,0.354193877,conditional
+PA5,top short,29.2,0.43666402,0.430935884,conditional
+PA5,top short,31.5,0.470278748,0.464879463,conditional
+PA5,top short,53.3,0.788887914,0.786605568,pin limit
+PA5,top short,63,0.930654378,0.929758927,pin limit
+PA5,top short,65,0.959884577,0.959275083,pin limit
+PA5,bottom open,24,0.370568621,0.177096938,conditional
+PA5,bottom open,29.2,0.446567138,0.215467942,conditional
+PA5,bottom open,31.5,0.480181866,0.232439732,conditional
+PA5,bottom open,53.3,0.798791032,0.393302784,pin limit
+PA5,bottom open,63,0.940557496,0.464879463,pin limit
+PA5,bottom open,65,0.969787695,0.479637542,pin limit
+PA5,top open,24,0.01005,0,stuck zero
+PA5,top open,29.2,0.01005,0,stuck zero
+PA5,top open,31.5,0.01005,0,stuck zero
+PA5,top open,53.3,0.01005,0,stuck zero
+PA5,top open,63,0.01005,0,stuck zero
+PA5,top open,65,0.01005,0,stuck zero
+PA5,bottom short,24,0,0.177096938,stuck zero
+PA5,bottom short,29.2,0,0.215467942,stuck zero
+PA5,bottom short,31.5,0,0.232439732,stuck zero
+PA5,bottom short,53.3,0,0.393302784,stuck zero
+PA5,bottom short,63,0,0.464879463,stuck zero
+PA5,bottom short,65,0,0.479637542,stuck zero
+AMC_INP,normal,24,0.186648252,0.177096938,conditional
+AMC_INP,normal,29.2,0.224927236,0.215467942,conditional
+AMC_INP,normal,31.5,0.241858325,0.232439732,conditional
+AMC_INP,normal,53.3,0.402335604,0.393302784,conditional
+AMC_INP,normal,63,0.473740631,0.464879463,conditional
+AMC_INP,normal,65,0.488463317,0.479637542,conditional
+AMC_INP,top short,24,0.360665503,0.354193877,conditional
+AMC_INP,top short,29.2,0.43666402,0.430935884,conditional
+AMC_INP,top short,31.5,0.470278748,0.464879463,conditional
+AMC_INP,top short,53.3,0.788887914,0.786605568,pin limit
+AMC_INP,top short,63,0.930654378,0.929758927,pin limit
+AMC_INP,top short,65,0.959884577,0.959275083,pin limit
+AMC_INP,bottom open,24,0.370568621,0.177096938,conditional
+AMC_INP,bottom open,29.2,0.446567138,0.215467942,conditional
+AMC_INP,bottom open,31.5,0.480181866,0.232439732,conditional
+AMC_INP,bottom open,53.3,0.798791032,0.393302784,pin limit
+AMC_INP,bottom open,63,0.940557496,0.464879463,pin limit
+AMC_INP,bottom open,65,0.969787695,0.479637542,pin limit
+AMC_INP,top open,24,0.01005,0,stuck zero
+AMC_INP,top open,29.2,0.01005,0,stuck zero
+AMC_INP,top open,31.5,0.01005,0,stuck zero
+AMC_INP,top open,53.3,0.01005,0,stuck zero
+AMC_INP,top open,63,0.01005,0,stuck zero
+AMC_INP,top open,65,0.01005,0,stuck zero
+AMC_INP,bottom short,24,0,0.177096938,stuck zero
+AMC_INP,bottom short,29.2,0,0.215467942,stuck zero
+AMC_INP,bottom short,31.5,0,0.232439732,stuck zero
+AMC_INP,bottom short,53.3,0,0.393302784,stuck zero
+AMC_INP,bottom short,63,0,0.464879463,stuck zero
+AMC_INP,bottom short,65,0,0.479637542,stuck zero

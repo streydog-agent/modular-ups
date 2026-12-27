@@ -1,0 +1,8 @@
+test,touch,x0,y0,z0,x1,y1,z1,gap_mm,nearest,seats,status
+S01 • latch release,Source1/JA_Release,8.315,167.0,51.315,9.685,207.0,52.685,0.295,Source1/JA_Sleeve,,HOLD
+S03 • latch release,Source3/JA_Release,180.315,167.0,51.315,181.685,207.0,52.685,0.295,Source3/JA_Sleeve,,HOLD
+H04 • latch release,Tail/JA_Release,266.315,167.0,51.315,267.685,207.0,52.685,0.295,Tail/JA_Sleeve,,HOLD
+J9106 • deployed key,Head/JB_Handle,-50.2,24.45,119.0,33.4,108.05,137.0,3.0,outside screen,,HOLD
+J9106 • rear latch drive,Head/JB_Lock2,-15.85,167.8,105.45,-10.75,172.9,141.45,0.85,Head/MECH_Lid009,,HOLD
+INV • first lock,Head/DC_Crown1,-79.68,40.32,107.5,-76.32,43.68,131.5,3.0,outside screen,,HOLD
+INV • second lock,Head/DC_Crown2,-79.68,116.32,107.5,-76.32,119.68,131.5,3.0,outside screen,,HOLD

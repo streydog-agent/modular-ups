@@ -1,0 +1,3 @@
+maker,model,cells_inferred,chemistry,V_nom,Ah,Wh,max_cont_A,peak_A,peak_min_s,peak_max_s,overcurrent_low_A,overcurrent_high_A,overcurrent_delay_ms,overcurrent_tolerance_ms,short_response_us_min,short_response_us_max,recommended_LVD_V,BMS_UV_V,BMS_reconnect_V,BMS_hot_C,BMS_reset_C,discharge_low_C,discharge_high_C,R_at_50pct_max_mohm,terminal,centers_mm,profile_id,qualified_post_mA,qualified_Wh,status
+RELiON,RB24V40,8,LFP,25.6,40,1024,30,70,5,10,105,135,9,,200,600,22,16,18.4,75,65,-20,60,40,M8x1.25,193,,,,UNAVAILABLE
+RELiON,RB100,4,LFP,12.8,100,1280,100,200,5,10,230,330,9,4,200,600,11,8,9.2,80,50,-20,60,30,M8x1.25,265,,,,UNAVAILABLE

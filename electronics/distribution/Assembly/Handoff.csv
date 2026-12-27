@@ -8,9 +8,15 @@ H,B0020,RUN12,Carrier.J9004.1,U91001.8,Output bank then guarded SYS12. U2501 is 
 H,new,EN_DRIVE_N,R2504.2,Carrier.J9005.1,Isolated enable sink referenced to J9002 through guard. Keep R2504 absent
 H,J2501,START_P,J91005.1,S01.J9671.1,Direct head mate only. Remove both external service contacts
 H,J2501,START_N,J91005.2,S01.J9671.2,No tail or inter-station mate. No bond to common return
-S,J101,PORT_P,J101.1,R9670.1,Total current includes cold load and boost. Kelvin contacts 2 and 4 stay separate
-S,J101,POST_P,R9670.3,F9671.1,Identical branch before both main battery disconnects
-S,J101,PORT_N,J101.2,K9671.3,Negative from same raw pack only
+S,J101,PORT_P,J101.1,Q9673.1,Raw positive after individual pack fuse. Allow separately for upstream takeoffs
+S,J101,DIR_P,Q9673.5,R9670.1,Common total current sense. Kelvin pads 2 and 4 stay separate
+S,J101,PRE_P,R9670.3,Q9674.5,Autonomous load interruption upstream of both takeoffs
+S,J101,POST_P,Q9674.1,F9671.1,Starter split before both main battery disconnects
+S,J101,TAP_F,F9671.2,Q9671.1,Supplementary starter link
+S,J101,CATH,Q9671.5,Q9672.5,Cold switch common drain
+S,J101,TAP_OUT,Q9672.1,J9671.1,The physical gap is J9671 to J91005. Full stroke before electrical start
+S,J101,PORT_N,J101.2,R9672.3,Same raw pack only. Keep main return on J101 side
+S,J101,PRESS_N,R9672.1,J9671.2,No P2 bond. Meter the separate starter return through R9672
 H,J2204,CTRL_3V3,U93001.3,Supervisor.J2204.1,HEAD_3V3 including panel U90028.2. No 5 V
 H,J2204,HEAD_RET_SHARED,NT91001.1,Supervisor.J2204.2,HEAD_RET
 H,J2101,METER_3V3,U92009.3,Supervisor.J2101.1,BUS_3V3. No 5 V
@@ -32,9 +38,9 @@ H,U90015,DOCK12,U94001.4,Loops.U5100.3,DOCK_R referenced at head only
 H,U90016,DOCK5,U94001.5,Loops.U5101.8,Dock proof
 H,U90021,HEALTH12,U94003.4,Loops.U5120.3,HEALTH_R referenced at head only
 H,U90022,HEALTH5,U94003.5,Loops.U5121.8,Health proof
-H,U90012,MON_12V,U94005.4,HeadBias.F90007.1,MON_RAW through fuse to MON_PLUS
-H,U90073,MON_5V,U94005.5,U94006.2,T94010.7 low side only. AC_RET isolated
-H,U90071,COIL12_SW,U94007.4,U94008.1,K1_DO and K2_DO to K90002.5 and K90004.5. Both .6 COIL_R to head only
+H,U90012,MON_12V,U94005.4,U94006.1,Head guard only. Never to AC1 J405
+H,U90073,MON_5V,U94005.5,U94006.2,T94010.7 low side only. No AC1 mains or RC connection
+H,U90071,COIL12_SW,U94007.4,U94008.1,AC1 F98701.1 and F98702.1 only. Separate COIL_RTN_A and B from Q98702.2 and Q98704.2 to U94008.2
 S,T05,BUS48,J9601.P1,Disconnect.J90006.5,TEE_P source branch via T18 to Q90010.2
 S,T06,SYS_RET,J9601.P2,W9601.1,One unswitched force bond per station
 S,T07,SYS12,J9601.P3,Disconnect.J90006.7,Direct to F90009.1 and F1401.1
@@ -63,3 +69,61 @@ S,RETURN_DRV,NC,Disconnect.U90139.12,NC,Remove command
 S,RETURN_FB,NC,Disconnect.U90139.13,NC,Require independent X9661.5 P2_OK at X9620.11
 S,RETURN_FB,NC,Disconnect.U90140.24,NC,Rework ZERO_A independently
 S,RETURN_FB,NC,Disconnect.U90141.24,NC,Rework ZERO_B independently
+H,X9672,PX_POST,J97350.1,S01.J9672.1,Station to head POST_OK. Buffered P2 reference
+H,X9672,PX_DATA,J97350.2,S01.J9672.2,Station to head framed COLD_CLEAR. Verify age and identity
+H,X9672,PX_LIVE,J97350.3,S01.J9672.3,Head to station live challenge. No tail route
+H,X9672,PX_ZERO,J97350.4,S01.J9672.4,Head to station lock train while live then active quiet
+H,new,MON_5V,U94005.5,U98613.2,Guarded monitor branch with METER_OK gating. Verify both power sequences.
+H,new,STATE,X98602.4,Supervisor.U2202.4,HeadIO replaces pad function. Refer to Host.csv before rerouting.
+H,new,SNAP_N,X98602.6,Supervisor.U2202.6,HeadIO replaces pad function. Refer to Host.csv before rerouting.
+H,new,XFER_REQ,X98602.42,Supervisor.U2202.42,HeadIO replaces pad function. Refer to Host.csv before rerouting.
+H,new,M1_CLEAR,X98602.43,Supervisor.U2202.43,HeadIO replaces pad function. Refer to Host.csv before rerouting.
+H,new,H_CLEAR_RX,X98602.44,Supervisor.U2202.44,HeadIO replaces pad function. Refer to Host.csv before rerouting.
+H,new,CAN_RX,X98602.45,Supervisor.U2202.45,HeadIO replaces pad function. Refer to Host.csv before rerouting.
+H,new,CAN_TX,X98602.46,Supervisor.U2202.46,HeadIO replaces pad function. Refer to Host.csv before rerouting.
+H,new,SHIFT,X98602.51,Supervisor.U2202.51,HeadIO replaces pad function. Refer to Host.csv before rerouting.
+H,new,UI_SCL,X98602.59,Supervisor.U2202.59,HeadIO replaces pad function. Refer to Host.csv before rerouting.
+H,new,UI_SDA,X98602.60,Supervisor.U2202.60,HeadIO replaces pad function. Refer to Host.csv before rerouting.
+H,new,FS0,X98614.1,Supervisor.U2103.1,Meter ECO replaces old trace. No route on the existing PCB.
+H,new,FS2,X98614.3,Supervisor.U2103.3,Meter ECO replaces old trace. No route on the existing PCB.
+H,new,REF3,X98614.13,Supervisor.U2103.13,Meter ECO replaces old trace. No route on the existing PCB.
+H,new,L_A,X98606.1,Supervisor.R2222.1,Panel only. Isolate previous direct PA wiring.
+H,new,L_B,X98606.2,Supervisor.R2223.1,Panel only. Isolate previous direct PA wiring.
+H,new,L_C,X98606.3,Supervisor.R2224.1,Panel only. Isolate previous direct PA wiring.
+H,new,MON_RAW,Inverter.U98701.6,HeadBias.F90007.1,AC1 switched CTRL_3V3. Through F90007 to J405.1. Never apply 12 V
+H,new,HEAD_RET_SHARED,HeadBias.J405.2,U94005.3,Only AC1 monitor MON_RET. Dedicated star to HEAD_RET_SHARED
+H,new,FIELD_RX,Inverter.U90068.28,J94009.1,No mains on head. AC1 observation pulse decoder
+H,new,LIMIT_RX,Inverter.U90068.29,J94009.2,Fail low. AC1 missing proof
+H,new,DEAD_RX,Inverter.U90068.30,J94009.3,Fail low. AC1 missing proof
+H,new,OBS_EN,Inverter.U98702.4,Inverter.U98701.3,XFER_OK and METER_OK and MON_OK qualified
+H,new,COIL_FB,Inverter.U90068.31,U95004.5,U94008.5 functional alias of U90068.31 only. Condition coded NC and NO states from U90068.1-4
+H,new,BANK_A,Collector.R2101.3,X98800.1,OV1 Kelvin A after F2101 and R2101 at storage bus. R98800 at bank stud. No unsleeved tap
+H,new,BANK_B,Collector.R2101.3,X98850.1,OV1 Kelvin B after F2101 and R2101. R98850 separate physical tap and star
+H,new,PRE_H_A,Collector.K2403.1,X98800.2,INV_C positive. Both series resistors at source
+H,new,PRE_L_A,Collector.K2403.2,X98800.3,INV48_P positive. Both series resistors at source
+H,new,PRE_H_B,Collector.K2403.1,X98850.2,Independent INV_C pair after bank B
+H,new,PRE_L_B,Collector.K2403.2,X98850.3,Independent INV48_P pair
+H,new,FAEN_A,X98800.4,Collector.U90001.4,Shunt veto only. Keep R90001 DNP and R90004 local
+H,new,FBEN_B,X98850.4,Collector.U90002.4,Shunt veto only. Keep R90006 DNP and R90009 local
+H,new,INV_PRE,Panel.J3112.5,X98801.1,Replace direct connection to Guardian.U90065.14
+H,new,INV_MAIN,Panel.J3112.6,X98801.2,Replace direct connection to Guardian.U90065.15
+H,new,INV_PRE_FB,Guardian.U90065.12,X98802.1,3.3 V qualified high only on actual closed mirror. Require isolation from coil
+H,new,INV_MAIN_FB,Guardian.U90065.13,X98802.2,Positive closed mirror with independent open proof required at driver
+H,INV_PRE,PRE_TO_H,X98802.3,Guardian.U90065.14,Only timed OV1 conjunction. Remove raw request copper
+H,INV_MAIN,MAIN_TO_H,X98802.4,Guardian.U90065.15,Only OV1 valid pickup or retained main. Remove raw request copper
+H,new,LOAD_KP,Collector.J2121.2,D98800.1,Differential clamp local to U98611.8 after F90003
+H,new,LOAD_KN,Collector.J2121.1,D98800.2,Differential clamp local to U98611.1 after F90004
+H,new,HOST_A,Supervisor.U3108.4,X98803.1,Sample raw HARD_A only. No direct positive outputs from this net
+H,new,HOST_B,Supervisor.U3208.4,X98853.1,Sample raw HARD_B only
+H,new,GUARDIAN_A,Guardian.U90038.5,X98803.2,Require guarded SAFE_A fresh START after reset. Do not alias Supervisor SAFE_A
+H,new,GUARDIAN_B,Guardian.U90056.5,X98853.2,Require independent Guardian SAFE_B
+H,BR12,ACT12_A,X98803.3,Guardian.U90065.3,Only fused unheld SYS12. Remove old brake feed. Independently disable all power coils
+H,BR12,ACT12_B,X98853.3,Guardian.U90066.5,Only fused unheld SYS12 for dump monitor. No retained brake feed
+H,HARD_A,SAFE_ARM_A,U98807.4,Supervisor.R2627.1,Remove raw HARD_A and keep R2627 DNP. Destination U2607.5 pulls low via R2607
+H,HARD_B,SAFE_ARM_B,U98857.4,Supervisor.R2628.1,Remove raw HARD_B and keep R2628 DNP. Destination U2608.5 pulls low via R2608
+H,HARD_A,SAFE_ARM_A,U98807.4,Supervisor.U3109.1,Keep R3120 and R3121 DNP
+H,HARD_B,SAFE_ARM_B,U98857.4,Supervisor.U3209.1,Keep R3220 and R3221 DNP
+H,HARD_A,SAFE_ARM_A,U98807.4,Supervisor.U3118.2,Retain latch clear on actual loss. Never authorize stale PICKED_A
+H,HARD_B,SAFE_ARM_B,U98857.4,Supervisor.U3218.2,Guardian consent required separately
+H,HARD_A,SAFE_ARM_A,U98807.4,Supervisor.U3113.1,Dump release demand. Keep R3122 DNP
+H,HARD_A,SAFE_ARM_A,U98807.4,Supervisor.U3114.1,Feed demand. Keep R3123 DNP. Never bypass T4

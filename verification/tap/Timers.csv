@@ -1,0 +1,34 @@
+device,fault,pilot_expiry_ms,hold_expiry_s,qualification
+U97201,SET open,5.14588672,27.00125143,other channel bound
+U97201,SET short,5.14588672,27.00125143,other channel bound
+U97201,DIV open,5.14588672,27.00125143,other channel bound
+U97201,DIV short low,5.14588672,27.00125143,other channel bound
+U97201,DIV short high,5.14588672,27.00125143,other channel bound
+U97201,OUT held high,5.14588672,27.00125143,other channel bound
+U97201,OUT held low,5.14588672,27.00125143,other channel bound
+U97202,SET0 or SET1 open,5.14588672,26.346940006,other channel bound
+U97202,SET link to supply,5.14588672,26.346940006,other channel bound
+U97202,WD-EN low,5.14588672,26.346940006,other channel bound
+U97202,WDO stuck open,5.14588672,26.346940006,other channel bound
+U97202,WDO low,5.14588672,26.346940006,other channel bound
+U97203,SET open,5.14588672,26.346940006,other channel bound
+U97203,SET short,5.14588672,26.346940006,other channel bound
+U97203,DIV open,5.14588672,26.346940006,other channel bound
+U97203,DIV short low,5.14588672,26.346940006,other channel bound
+U97203,DIV short high,5.14588672,26.346940006,other channel bound
+U97203,OUT held high,5.14588672,26.346940006,other channel bound
+U97203,OUT held low,5.14588672,26.346940006,other channel bound
+U97205,SET open,22,26.346940006,other channel bound
+U97205,SET short,22,26.346940006,other channel bound
+U97205,DIV open,22,26.346940006,other channel bound
+U97205,DIV short low,22,26.346940006,other channel bound
+U97205,DIV short high,22,26.346940006,other channel bound
+U97205,OUT held high,22,26.346940006,other channel bound
+U97205,OUT held low,22,26.346940006,other channel bound
+PILOT,pilot static low,5.14588672,26.346940006,last edge plus expiry
+PILOT,pilot static high,5.14588672,26.346940006,last edge plus expiry
+PILOT,key return open,5.14588672,26.346940006,last edge plus expiry
+PILOT,controller stopped,5.14588672,26.346940006,last edge plus expiry
+PILOT,pilot bridged to TICK,unbounded,26.346940006,independent veto required
+PILOT,false external pulse train,unbounded,26.346940006,independent veto required
+PILOT,both SET paths open,unbounded,unbounded,independent veto required

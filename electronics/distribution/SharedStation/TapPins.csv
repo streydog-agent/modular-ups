@@ -1,0 +1,170 @@
+Sheet,Ref,Pin_order
+StartTap,Q9673,PORT_P PORT_P PORT_P StartTap/ADG StartTap/DIR_P
+StartTap,R9670,StartTap/DIR_P StartTap/AKP StartTap/PRE_P StartTap/AKN
+StartTap,Q9674,POST_P POST_P POST_P StartTap/AHG StartTap/PRE_P
+StartTap,F9671,POST_P StartTap/TAP_F
+StartTap,Q9671,StartTap/TAP_F StartTap/TAP_F StartTap/TAP_F StartTap/CDG StartTap/CATH
+StartTap,Q9672,StartTap/TAP_OUT StartTap/TAP_OUT StartTap/TAP_OUT StartTap/CHG StartTap/CATH
+StartTap,J9671,StartTap/TAP_OUT StartTap/PRESS_N
+StartTap,R9672,StartTap/PRESS_N StartTap/CKP PORT_N StartTap/CKN
+StartTap,D9671,PORT_P PORT_N
+StartTap,R9678,POST_P StartTap/BLED0
+StartTap,R9679,StartTap/BLED0 PORT_N
+StartTap,R9680,StartTap/TAP_OUT StartTap/BLED1
+StartTap,R9681,StartTap/BLED1 StartTap/PRESS_N
+StartTap,U9670,StartTap/ADG PORT_P StartTap/DIR_P StartTap/DIR_P StartTap/BLOCK StartTap/POST_EN PORT_N StartTap/AHG POST_P StartTap/DIR_P StartTap/CAP9670 StartTap/DIR_P NC
+StartTap,C9670,StartTap/DIR_P PORT_N
+StartTap,C9678,PORT_P PORT_N
+StartTap,C9679,POST_P PORT_N
+StartTap,C9680,StartTap/CAP9670 StartTap/DIR_P
+StartTap,R10670,StartTap/ADG PORT_P
+StartTap,R10690,StartTap/AHG POST_P
+StartTap,R10710,StartTap/POST_EN PORT_N
+StartTap,R10730,StartTap/BLOCK StartTap/BREF
+StartTap,R10750,StartTap/AHG StartTap/RAMP9670
+StartTap,C9690,StartTap/RAMP9670 PORT_N
+StartTap,U9671,StartTap/CDG StartTap/TAP_F StartTap/CATH StartTap/CATH StartTap/C_BLOCK StartTap/COLD_EN PORT_N StartTap/CHG StartTap/TAP_OUT StartTap/CATH StartTap/CAP9671 StartTap/CATH NC
+StartTap,C9671,StartTap/CATH PORT_N
+StartTap,C9686,StartTap/TAP_F PORT_N
+StartTap,C9687,StartTap/TAP_OUT PORT_N
+StartTap,C9681,StartTap/CAP9671 StartTap/CATH
+StartTap,R10671,StartTap/CDG StartTap/TAP_F
+StartTap,R10691,StartTap/CHG StartTap/TAP_OUT
+StartTap,R10711,StartTap/COLD_EN PORT_N
+StartTap,R10731,StartTap/C_BLOCK StartTap/BREF
+StartTap,R10751,StartTap/CHG StartTap/RAMP9671
+StartTap,C9691,StartTap/RAMP9671 PORT_N
+StartTap,F9673,StartTap/PRE_P StartTap/BIAS_F
+StartTap,R9683,StartTap/BIAS_F StartTap/BIAS_R
+StartTap,D9683,StartTap/BIAS_R StartTap/BIAS_IN
+StartTap,C9683,StartTap/BIAS_IN PORT_N
+StartTap,U9672,StartTap/BREF NC NC PORT_N StartTap/BIAS_EN NC NC StartTap/BIAS_IN PORT_N
+StartTap,C9672,StartTap/BREF PORT_N
+StartTap,C9693,StartTap/BREF PORT_N
+StartTap,C9694,StartTap/BREF PORT_N
+StartTap,C9695,StartTap/BREF PORT_N
+StartTap,R9691,StartTap/BREF PORT_N
+StartTap,R9684,StartTap/BIAS_IN StartTap/BIAS_EN
+StartTap,R9685,StartTap/BIAS_EN PORT_N
+StartTap,U9673,PORT_N PORT_N StartTap/BGOOD StartTap/BREF NC StartTap/REF3
+StartTap,C9673,StartTap/BREF PORT_N
+StartTap,C9684,StartTap/REF3 PORT_N
+StartTap,U9674,PORT_N StartTap/BGOOD StartTap/BREF
+StartTap,C9674,StartTap/BREF PORT_N
+StartTap,U9675,StartTap/REF_OK StartTap/RL StartTap/REF3 PORT_N StartTap/W_REF StartTap/RH StartTap/REF_OK StartTap/BREF
+StartTap,C9675,StartTap/BREF PORT_N
+StartTap,U9676,PORT_N PORT_N StartTap/BGOOD StartTap/BREF NC StartTap/W_REF
+StartTap,C9676,StartTap/BREF PORT_N
+StartTap,C9692,StartTap/W_REF PORT_N
+StartTap,R9686,StartTap/W_REF StartTap/RL
+StartTap,R9687,StartTap/RL PORT_N
+StartTap,R9688,StartTap/REF3 StartTap/RH
+StartTap,R9689,StartTap/RH PORT_N
+StartTap,R9690,StartTap/BREF StartTap/REF_OK
+TapSense,R97000,StartTap/AKP StartTap/TapSense/AIP
+TapSense,R97001,StartTap/AKN StartTap/TapSense/AIN
+TapSense,D97000,StartTap/TapSense/AIP StartTap/TapSense/AIN
+TapSense,D97001,StartTap/TapSense/AIN StartTap/TapSense/AIP
+TapSense,U97000,StartTap/TapSense/AIN PORT_N PORT_N PORT_N StartTap/TapSense/AI StartTap/BREF StartTap/REF3 StartTap/TapSense/AIP
+TapSense,C97000,StartTap/BREF PORT_N
+TapSense,R97002,StartTap/TapSense/AIP StartTap/TapSense/V_CELL
+TapSense,R97003,StartTap/TapSense/V_CELL PORT_N
+TapSense,R97004,StartTap/TapSense/AIN PORT_N
+TapSense,R97010,StartTap/CKP StartTap/TapSense/CIP
+TapSense,R97011,StartTap/CKN StartTap/TapSense/CIN
+TapSense,D97010,StartTap/TapSense/CIP StartTap/TapSense/CIN
+TapSense,D97011,StartTap/TapSense/CIN StartTap/TapSense/CIP
+TapSense,U97001,StartTap/TapSense/CIN PORT_N PORT_N PORT_N StartTap/TapSense/CI StartTap/BREF StartTap/REF3 StartTap/TapSense/CIP
+TapSense,C97001,StartTap/BREF PORT_N
+TapSense,R97012,StartTap/REF3 StartTap/TapSense/CIP
+TapSense,R97013,StartTap/REF3 StartTap/TapSense/CIN
+TapSense,J9680,StartTap/BREF StartTap/REF3 PORT_N StartTap/TapSense/OC_K StartTap/TapSense/UV StartTap/TapSense/OV StartTap/ID StartTap/TICK StartTap/PILOT StartTap/TapSense/HEAD_K
+TapSense,R97020,StartTap/TapSense/OC_K StartTap/TapSense/I_SET
+TapSense,R97021,StartTap/TapSense/I_SET PORT_N
+TapSense,R97022,StartTap/REF3 StartTap/TapSense/UV
+TapSense,R97023,StartTap/TapSense/OV PORT_N
+TapSense,R97024,StartTap/REF3 StartTap/TapSense/NEG
+TapSense,R97025,StartTap/TapSense/NEG PORT_N
+TapSense,R97026,StartTap/ID PORT_N
+TapSense,R97027,StartTap/TapSense/DOG StartTap/ID
+TapSense,U97002,StartTap/HEALTH StartTap/HEALTH StartTap/BREF StartTap/TapSense/AI StartTap/TapSense/I_SET StartTap/TapSense/NEG StartTap/TapSense/AI StartTap/TapSense/UV StartTap/TapSense/V_CELL StartTap/TapSense/V_CELL StartTap/TapSense/OV PORT_N StartTap/HEALTH StartTap/HEALTH
+TapSense,C97002,StartTap/BREF PORT_N
+TapSense,R97028,StartTap/BREF StartTap/HEALTH
+TapSense,R97029,StartTap/REF3 StartTap/MID
+TapSense,R97030,StartTap/MID PORT_N
+TapSense,R97033,StartTap/TapSense/I_SET StartTap/M_I_SET
+TapSense,R97034,StartTap/TapSense/UV StartTap/M_UV
+TapSense,R97035,StartTap/TapSense/OV StartTap/M_OV
+TapSense,R97037,StartTap/REF3 StartTap/M_REF3
+TapSense,R97038,StartTap/TapSense/AI StartTap/M_AI
+TapSense,R97039,StartTap/TapSense/CI StartTap/M_CI
+TapSense,R97050,StartTap/PRE_P StartTap/TapSense/97050_DIV
+TapSense,R97051,StartTap/TapSense/97050_DIV StartTap/M_V_CELL
+TapSense,R97052,StartTap/M_V_CELL PORT_N
+TapSense,R97053,StartTap/M_V_CELL PORT_N
+TapSense,R97054,POST_P StartTap/TapSense/97054_DIV
+TapSense,R97055,StartTap/TapSense/97054_DIV StartTap/V_POST
+TapSense,R97056,StartTap/V_POST PORT_N
+TapSense,R97057,StartTap/V_POST PORT_N
+TapSense,C97050,StartTap/M_V_CELL PORT_N
+TapSense,C97054,StartTap/V_POST PORT_N
+TapSense,S9672,StartTap/BREF NC StartTap/ARM_TOUCH
+TapSense,R10282,StartTap/ARM_TOUCH PORT_N
+TapSense,R97040,StartTap/BIAS_F StartTap/TapSense/T1
+TapSense,R97041,StartTap/TapSense/T1 StartTap/TapSense/T2
+TapSense,R97042,StartTap/TapSense/T2 StartTap/TapSense/T3
+TapSense,Q9675,StartTap/PRESS_N StartTap/PRESS_N StartTap/PRESS_N StartTap/ARM_TOUCH StartTap/TapSense/T3 StartTap/TapSense/T3 StartTap/TapSense/T3 StartTap/TapSense/T3
+TapSense,S9673,StartTap/TapSense/DOG PORT_N StartTap/TapSense/HEAD_K
+TapSense,S9671,StartTap/TapSense/DOG NC StartTap/PRESS
+TapSense,R97043,StartTap/PRESS PORT_N
+TapSense,S9674,StartTap/BREF NC StartTap/HOME_P
+TapSense,R10284,StartTap/HOME_P PORT_N
+TapSense,S9675,StartTap/BREF NC StartTap/HOME_N
+TapSense,R10285,StartTap/HOME_N PORT_N
+TapPermit,U97200,StartTap/M_CI StartTap/MID PORT_N StartTap/BREF StartTap/M_V_CELL StartTap/V_POST StartTap/M_REF3 StartTap/M_I_SET StartTap/ARM_TOUCH StartTap/HOME_P StartTap/M_UV StartTap/M_OV StartTap/HOME_N StartTap/TapPermit/FRAMES StartTap/ID StartTap/TapPermit/P_SENSE StartTap/TapPermit/P_READ StartTap/TapPermit/ON_LIVE StartTap/TapPermit/ON_ZERO StartTap/TICK StartTap/TapPermit/ARM_EDGE StartTap/TapPermit/FIRE_EDGE NC StartTap/M_AI PORT_N
+TapPermit,C97200,StartTap/BREF PORT_N
+TapPermit,R97200,StartTap/PILOT PORT_N
+TapPermit,R97201,StartTap/TapPermit/ARM_EDGE PORT_N
+TapPermit,R97202,StartTap/TapPermit/FIRE_EDGE PORT_N
+TapPermit,R97203,StartTap/TapPermit/FRAMES PORT_N
+TapPermit,R97204,StartTap/PRESS StartTap/TapPermit/P_SENSE
+TapPermit,R97205,StartTap/TapPermit/POST_REQ StartTap/TapPermit/P_READ
+TapPermit,U97201,StartTap/TapPermit/STARTED PORT_N StartTap/TapPermit/SET97201 StartTap/TapPermit/DIV97201 StartTap/BREF StartTap/TapPermit/WINDOW
+TapPermit,C97201,StartTap/BREF PORT_N
+TapPermit,R97711,StartTap/TapPermit/SET97201 PORT_N
+TapPermit,R97712,StartTap/BREF StartTap/TapPermit/DIV97201
+TapPermit,R97713,StartTap/TapPermit/DIV97201 PORT_N
+TapPermit,U97205,StartTap/PILOT PORT_N StartTap/TapPermit/SET97205 StartTap/TapPermit/DIV97205 StartTap/BREF StartTap/TapPermit/RECENT
+TapPermit,C97205,StartTap/BREF PORT_N
+TapPermit,R97715,StartTap/TapPermit/SET97205 PORT_N
+TapPermit,R97716,StartTap/BREF StartTap/TapPermit/DIV97205
+TapPermit,R97717,StartTap/TapPermit/DIV97205 PORT_N
+TapPermit,U97210,StartTap/HEALTH StartTap/BGOOD NC StartTap/REF_OK StartTap/TapPermit/RECENT StartTap/TapPermit/READY PORT_N StartTap/TapPermit/COLD_PRE StartTap/TapPermit/WIN_2 StartTap/TapPermit/POST_REQ NC StartTap/TapPermit/WINDOW StartTap/TapPermit/STARTED StartTap/BREF
+TapPermit,C97210,StartTap/BREF PORT_N
+TapPermit,U97211,StartTap/TapPermit/READY StartTap/BREF StartTap/TapPermit/ARM_EDGE StartTap/BREF StartTap/TapPermit/POST_REQ StartTap/BLOCK PORT_N StartTap/C_BLOCK StartTap/TapPermit/STARTED StartTap/BREF StartTap/TapPermit/FIRE_EDGE StartTap/TapPermit/POST_REQ StartTap/PRESS StartTap/BREF
+TapPermit,C97211,StartTap/BREF PORT_N
+TapPermit,R97700,StartTap/TapPermit/POST_GATED StartTap/POST_EN
+TapPermit,R97701,StartTap/TapPermit/COLD_REQ StartTap/COLD_EN
+TapPermit,U97202,PORT_N StartTap/BREF StartTap/PILOT PORT_N PORT_N StartTap/BREF StartTap/REF_OK StartTap/BREF
+TapPermit,C97202,StartTap/BREF PORT_N
+TapPermit,U97203,StartTap/TapPermit/STARTED PORT_N StartTap/TapPermit/SET97203 StartTap/TapPermit/DIV97203 StartTap/BREF StartTap/TapPermit/WIN_2
+TapPermit,C97203,StartTap/BREF PORT_N
+TapPermit,R97723,StartTap/TapPermit/SET97203 PORT_N
+TapPermit,R97724,StartTap/BREF StartTap/TapPermit/DIV97203
+TapPermit,R97725,StartTap/TapPermit/DIV97203 PORT_N
+TapPermit,U97204,StartTap/TapPermit/COLD_PRE StartTap/PRESS StartTap/TapPermit/POST_GATED PORT_N StartTap/TapPermit/POST_REQ StartTap/TapPermit/READY StartTap/TapPermit/COLD_REQ StartTap/BREF
+TapPermit,C97204,StartTap/BREF PORT_N
+TapPermit,J9672,StartTap/TapPermit/PX_POST StartTap/TapPermit/PX_DATA StartTap/TapPermit/PX_LIVE StartTap/TapPermit/PX_ZERO
+TapPermit,R97340,POST_OK StartTap/TapPermit/PX_POST
+TapPermit,R97341,COLD_CLEAR StartTap/TapPermit/PX_DATA
+TapPermit,R97342,V5 StartTap/TapPermit/PX_LIVE
+TapPermit,R97343,STN_RET_HIGH_CURRENT StartTap/TapPermit/PX_ZERO
+TapPermit,U97327,STN_RET_HIGH_CURRENT StartTap/TapPermit/STN_OK V5
+TapPermit,C97327,V5 STN_RET_HIGH_CURRENT
+TapPermit,U97326,StartTap/TapPermit/PX_LIVE StartTap/TapPermit/STN_OK StartTap/TapPermit/QUIET_OK STN_RET_HIGH_CURRENT StartTap/TapPermit/PX_ZERO StartTap/TapPermit/STN_OK StartTap/TapPermit/LIVE_OK V5
+TapPermit,C97326,V5 STN_RET_HIGH_CURRENT
+TapPermit,U97320,StartTap/BREF PORT_N StartTap/TapPermit/POST_REQ StartTap/TapPermit/FRAMES StartTap/TapPermit/ON_LIVE StartTap/TapPermit/ON_ZERO StartTap/BREF PORT_N STN_RET_HIGH_CURRENT StartTap/TapPermit/STN_OK StartTap/TapPermit/QUIET_OK StartTap/TapPermit/LIVE_OK COLD_CLEAR POST_OK STN_RET_HIGH_CURRENT V5
+TapPermit,C97320,StartTap/BREF PORT_N
+TapPermit,C97321,V5 STN_RET_HIGH_CURRENT
+TapPermit,R97320,POST_OK STN_RET_HIGH_CURRENT
+TapPermit,R97321,COLD_CLEAR STN_RET_HIGH_CURRENT

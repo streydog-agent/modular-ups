@@ -1,6 +1,14 @@
 # DP2 · Direct-mounted power assembly
 
-**Current cold start.** See the [module 1 interface and Cincon carrier](Startup.md), [native assembly](Startup.FCStd) and [STEP](Startup.step). The startup model replaces the former carrier, bridge and leads and changes S01, S03 and H03. The geometry below supplies the remaining context and keepouts.
+**450 W enclosure and kit.** Start with the [material, process and transport study](materials/README.md), [closed section](materials/Closure.svg) and [occupied case](materials/Transport.FCStd). It replaces the travel restraints and skin dimensions for the current compact trial. The simultaneous adverse stack is 19.94870 L, conditional on the [loaded gauge and clearance assumptions](materials/Packing.md). The [interface study](materials/Options.md) checks the independent first-slot witness, two consent keys, keyed monitor and possible 80 V inserts. No handling or fabrication authorization follows.
+
+**450 W station layout.** Start with the [two-board station](Station.md), [FreeCAD cutaway](Station.FCStd), [STEP](Station.step), [outlines and placement](views/StationDecks.svg) and [installed sections](views/StationSections.svg). This study integrates the current joint, press circuit, controller and upright C502 with three identical sources, cables and packed hardware. It takes precedence over the older station, wiring, inverted reservoir and component count below. Package ceilings, unresolved interconnects, isolation and failed tolerance trials keep it on engineering hold.
+
+**450 W joint and starter study.** [J01 mechanical master](parts/dock/README.md) has the keyed six-way interface, captured press pair, latch and shutter travel, passive tail, 86 mm repeat and T19 candidate. It checks the occupied reference poses after the [upright reservoir](Reservoir.md) substitution. Its dimensions supersede the old four-pole insert and short switch gauge below. No fabrication or operating clearance follows.
+
+**Controller selection.** The [occupied selector](Selection.md) uses the physical interposer, horizontal RUN deck, current #79 population and actual moving joints. A common card carries the press witness on top and the low-voltage metering allowance below. The document identifies remaining terminal, motion and insulation requirements.
+
+**Earlier cold-start geometry.** See the [module 1 interface and Cincon carrier](Startup.md), [native assembly](Startup.FCStd) and [STEP](Startup.step). The startup model replaces the former carrier, bridge and leads and changes S01, S03 and H03. The geometry below supplies the remaining context and keepouts.
 
 **Shared auxiliary rails.** See the [packed gauge review and unresolved return path](Shared.md). The assemblies and wiring below are inputs to that study. Their auxiliary interfaces and M07 do not apply to the shared-rail variant.
 
@@ -108,6 +116,8 @@ The tooling in [nest.py](tools/nest.py) stays on the bench. It adds no board or 
 The fixtures represent locating and clearance geometry. Threads, compliant fitting, preload, release, metrology, tolerances and hot-process limits are open. The guide does not make out-of-tolerance parts fit.
 
 ### C502 orientation and restraint
+
+**Compact redesign.** [Upright C502](Reservoir.md) replaces the inverted geometry below in the compact study. The [native detail](Reservoir.FCStd) includes both direct-mounted inductors, folded pair, can-side discharge, rear witnesses and exhaust deflector. The base Power files, nest and Source remain review inputs. Requalification is required.
 
 **Operating hold.** [KEMET A4121_APL90, page 5](https://content.kemet.com/datasheets/KEM_A4121_APL90.pdf#page=5) describes upright through horizontal mounting, requires body clamping for the vibration rating, calls for case insulation and requires an open vent. In the current board orientation the two leads exit upward and the vent faces the floor. This inverted pose needs explicit manufacturer acceptance or redesign for a documented orientation before any powered use.
 

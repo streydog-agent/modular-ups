@@ -1,15 +1,15 @@
 # Schematic library
 
-**Merged baseline · Engineering hold**
+**Compact development design · Engineering hold**
 
-39 schematic sheets in 28 native projects. Five review volumes and one archived expansion study. All sheets appear once. Cover pages are extra. For the newer unmerged hardware, use the [compact development drawings](https://github.com/streydog-agent/modular-ups/tree/design/compact-450/electronics/drawings).
+53 schematic sheets in 28 native projects. Five review volumes and one archived expansion study. All sheets appear once. Cover pages are extra. Apply [BridgeDelta](../distribution/Assembly/BridgeDelta.csv) and [SenseDelta](../distribution/Assembly/SenseDelta.csv) after the base population. The existing routed files still lack new protection and measurement circuits. See the [architecture review](../../docs/architecture-review.md) and [head allocation](../head/Allocation.md).
 
 ## Start with the shared circuits
 
 | PDF | Purpose | Source |
 |---|---|---|
-| [Battery station](SharedStation-Schematic.pdf) · 2 sheets | Shared supply connections and first-position startup. Read alongside Power and Control. | [SharedStation](../distribution/SharedStation/SharedStation.kicad_pro) |
-| [Controller](SharedHead-Schematic.pdf) · 6 sheets | Head supply selection, converter and regulator circuitry. Read alongside the controller boards. | [SharedHead](../distribution/SharedHead/SharedHead.kicad_pro) |
+| [Battery station](SharedStation-Schematic.pdf) · 13 sheets | Shared supply connections and first-position startup. Read alongside Power and Control. | [SharedStation](../distribution/SharedStation/SharedStation.kicad_pro) |
+| [Controller](SharedHead-Schematic.pdf) · 9 sheets | Head supply selection, converter and regulator circuitry. Read alongside the controller boards. | [SharedHead](../distribution/SharedHead/SharedHead.kicad_pro) |
 
 These two hierarchies change connections and parts across existing hosts. They do not each add a board. For a physical design use the [assembly handoff](../distribution/Assembly/README.md), [population changes](../distribution/Assembly/Population.csv) and [terminal map](../distribution/Pins.csv). Count Carrier U2501 and head U91001 once. Older harnesses put a return on P4 where the new connector has +5 V. Never mate them.
 

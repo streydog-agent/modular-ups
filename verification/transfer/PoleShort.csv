@@ -1,0 +1,129 @@
+short,poles,short_pole_requested,opposite_source_same_pole,harmful_link_if_undetected,diode_direction,response,authorized_J,status
+Q91101,0000,0,0,0,input to primary,refuse entry or trip on low anode,0,HOLD
+Q91101,0001,0,0,0,input to primary,reject state,0,HOLD
+Q91101,0010,0,1,1,input to primary,reject state,0,HOLD
+Q91101,0011,0,1,1,input to primary,refuse entry or trip on low anode,0,HOLD
+Q91101,0100,0,0,0,input to primary,reject state,0,HOLD
+Q91101,0101,0,0,0,input to primary,reject state,0,HOLD
+Q91101,0110,0,1,1,input to primary,reject state,0,HOLD
+Q91101,0111,0,1,1,input to primary,reject state,0,HOLD
+Q91101,1000,1,0,0,input to primary,reject state,0,HOLD
+Q91101,1001,1,0,0,input to primary,reject state,0,HOLD
+Q91101,1010,1,1,1,input to primary,reject state,0,HOLD
+Q91101,1011,1,1,1,input to primary,reject state,0,HOLD
+Q91101,1100,1,0,0,input to primary,test at next opening,0,HOLD
+Q91101,1101,1,0,0,input to primary,reject state,0,HOLD
+Q91101,1110,1,1,1,input to primary,reject state,0,HOLD
+Q91101,1111,1,1,1,input to primary,reject state,0,HOLD
+Q91102,0000,0,0,0,primary to input,refuse entry or trip on low anode,0,HOLD
+Q91102,0001,0,0,0,primary to input,reject state,0,HOLD
+Q91102,0010,0,1,1,primary to input,reject state,0,HOLD
+Q91102,0011,0,1,1,primary to input,refuse entry or trip on low anode,0,HOLD
+Q91102,0100,0,0,0,primary to input,reject state,0,HOLD
+Q91102,0101,0,0,0,primary to input,reject state,0,HOLD
+Q91102,0110,0,1,1,primary to input,reject state,0,HOLD
+Q91102,0111,0,1,1,primary to input,reject state,0,HOLD
+Q91102,1000,1,0,0,primary to input,reject state,0,HOLD
+Q91102,1001,1,0,0,primary to input,reject state,0,HOLD
+Q91102,1010,1,1,1,primary to input,reject state,0,HOLD
+Q91102,1011,1,1,1,primary to input,reject state,0,HOLD
+Q91102,1100,1,0,0,primary to input,test at next opening,0,HOLD
+Q91102,1101,1,0,0,primary to input,reject state,0,HOLD
+Q91102,1110,1,1,1,primary to input,reject state,0,HOLD
+Q91102,1111,1,1,1,primary to input,reject state,0,HOLD
+Q91103,0000,0,0,0,input to primary,refuse entry or trip on low anode,0,HOLD
+Q91103,0001,0,1,1,input to primary,reject state,0,HOLD
+Q91103,0010,0,0,0,input to primary,reject state,0,HOLD
+Q91103,0011,0,1,1,input to primary,refuse entry or trip on low anode,0,HOLD
+Q91103,0100,1,0,0,input to primary,reject state,0,HOLD
+Q91103,0101,1,1,1,input to primary,reject state,0,HOLD
+Q91103,0110,1,0,0,input to primary,reject state,0,HOLD
+Q91103,0111,1,1,1,input to primary,reject state,0,HOLD
+Q91103,1000,0,0,0,input to primary,reject state,0,HOLD
+Q91103,1001,0,1,1,input to primary,reject state,0,HOLD
+Q91103,1010,0,0,0,input to primary,reject state,0,HOLD
+Q91103,1011,0,1,1,input to primary,reject state,0,HOLD
+Q91103,1100,1,0,0,input to primary,test at next opening,0,HOLD
+Q91103,1101,1,1,1,input to primary,reject state,0,HOLD
+Q91103,1110,1,0,0,input to primary,reject state,0,HOLD
+Q91103,1111,1,1,1,input to primary,reject state,0,HOLD
+Q91104,0000,0,0,0,primary to input,refuse entry or trip on low anode,0,HOLD
+Q91104,0001,0,1,1,primary to input,reject state,0,HOLD
+Q91104,0010,0,0,0,primary to input,reject state,0,HOLD
+Q91104,0011,0,1,1,primary to input,refuse entry or trip on low anode,0,HOLD
+Q91104,0100,1,0,0,primary to input,reject state,0,HOLD
+Q91104,0101,1,1,1,primary to input,reject state,0,HOLD
+Q91104,0110,1,0,0,primary to input,reject state,0,HOLD
+Q91104,0111,1,1,1,primary to input,reject state,0,HOLD
+Q91104,1000,0,0,0,primary to input,reject state,0,HOLD
+Q91104,1001,0,1,1,primary to input,reject state,0,HOLD
+Q91104,1010,0,0,0,primary to input,reject state,0,HOLD
+Q91104,1011,0,1,1,primary to input,reject state,0,HOLD
+Q91104,1100,1,0,0,primary to input,test at next opening,0,HOLD
+Q91104,1101,1,1,1,primary to input,reject state,0,HOLD
+Q91104,1110,1,0,0,primary to input,reject state,0,HOLD
+Q91104,1111,1,1,1,primary to input,reject state,0,HOLD
+Q91201,0000,0,0,0,input to primary,refuse entry or trip on low anode,0,HOLD
+Q91201,0001,0,0,0,input to primary,reject state,0,HOLD
+Q91201,0010,1,0,0,input to primary,reject state,0,HOLD
+Q91201,0011,1,0,0,input to primary,test at next opening,0,HOLD
+Q91201,0100,0,0,0,input to primary,reject state,0,HOLD
+Q91201,0101,0,0,0,input to primary,reject state,0,HOLD
+Q91201,0110,1,0,0,input to primary,reject state,0,HOLD
+Q91201,0111,1,0,0,input to primary,reject state,0,HOLD
+Q91201,1000,0,1,1,input to primary,reject state,0,HOLD
+Q91201,1001,0,1,1,input to primary,reject state,0,HOLD
+Q91201,1010,1,1,1,input to primary,reject state,0,HOLD
+Q91201,1011,1,1,1,input to primary,reject state,0,HOLD
+Q91201,1100,0,1,1,input to primary,refuse entry or trip on low anode,0,HOLD
+Q91201,1101,0,1,1,input to primary,reject state,0,HOLD
+Q91201,1110,1,1,1,input to primary,reject state,0,HOLD
+Q91201,1111,1,1,1,input to primary,reject state,0,HOLD
+Q91202,0000,0,0,0,primary to input,refuse entry or trip on low anode,0,HOLD
+Q91202,0001,0,0,0,primary to input,reject state,0,HOLD
+Q91202,0010,1,0,0,primary to input,reject state,0,HOLD
+Q91202,0011,1,0,0,primary to input,test at next opening,0,HOLD
+Q91202,0100,0,0,0,primary to input,reject state,0,HOLD
+Q91202,0101,0,0,0,primary to input,reject state,0,HOLD
+Q91202,0110,1,0,0,primary to input,reject state,0,HOLD
+Q91202,0111,1,0,0,primary to input,reject state,0,HOLD
+Q91202,1000,0,1,1,primary to input,reject state,0,HOLD
+Q91202,1001,0,1,1,primary to input,reject state,0,HOLD
+Q91202,1010,1,1,1,primary to input,reject state,0,HOLD
+Q91202,1011,1,1,1,primary to input,reject state,0,HOLD
+Q91202,1100,0,1,1,primary to input,refuse entry or trip on low anode,0,HOLD
+Q91202,1101,0,1,1,primary to input,reject state,0,HOLD
+Q91202,1110,1,1,1,primary to input,reject state,0,HOLD
+Q91202,1111,1,1,1,primary to input,reject state,0,HOLD
+Q91203,0000,0,0,0,input to primary,refuse entry or trip on low anode,0,HOLD
+Q91203,0001,1,0,0,input to primary,reject state,0,HOLD
+Q91203,0010,0,0,0,input to primary,reject state,0,HOLD
+Q91203,0011,1,0,0,input to primary,test at next opening,0,HOLD
+Q91203,0100,0,1,1,input to primary,reject state,0,HOLD
+Q91203,0101,1,1,1,input to primary,reject state,0,HOLD
+Q91203,0110,0,1,1,input to primary,reject state,0,HOLD
+Q91203,0111,1,1,1,input to primary,reject state,0,HOLD
+Q91203,1000,0,0,0,input to primary,reject state,0,HOLD
+Q91203,1001,1,0,0,input to primary,reject state,0,HOLD
+Q91203,1010,0,0,0,input to primary,reject state,0,HOLD
+Q91203,1011,1,0,0,input to primary,reject state,0,HOLD
+Q91203,1100,0,1,1,input to primary,refuse entry or trip on low anode,0,HOLD
+Q91203,1101,1,1,1,input to primary,reject state,0,HOLD
+Q91203,1110,0,1,1,input to primary,reject state,0,HOLD
+Q91203,1111,1,1,1,input to primary,reject state,0,HOLD
+Q91204,0000,0,0,0,primary to input,refuse entry or trip on low anode,0,HOLD
+Q91204,0001,1,0,0,primary to input,reject state,0,HOLD
+Q91204,0010,0,0,0,primary to input,reject state,0,HOLD
+Q91204,0011,1,0,0,primary to input,test at next opening,0,HOLD
+Q91204,0100,0,1,1,primary to input,reject state,0,HOLD
+Q91204,0101,1,1,1,primary to input,reject state,0,HOLD
+Q91204,0110,0,1,1,primary to input,reject state,0,HOLD
+Q91204,0111,1,1,1,primary to input,reject state,0,HOLD
+Q91204,1000,0,0,0,primary to input,reject state,0,HOLD
+Q91204,1001,1,0,0,primary to input,reject state,0,HOLD
+Q91204,1010,0,0,0,primary to input,reject state,0,HOLD
+Q91204,1011,1,0,0,primary to input,reject state,0,HOLD
+Q91204,1100,0,1,1,primary to input,refuse entry or trip on low anode,0,HOLD
+Q91204,1101,1,1,1,primary to input,reject state,0,HOLD
+Q91204,1110,0,1,1,primary to input,reject state,0,HOLD
+Q91204,1111,1,1,1,primary to input,reject state,0,HOLD

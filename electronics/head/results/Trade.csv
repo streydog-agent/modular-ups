@@ -1,0 +1,7 @@
+Scope,Sites,TierSites,Low_USD,Plan_USD,High_USD,Limit,authorized_J,status
+IO1,67,9,36.2179,56.633,122.541,"HeadIO, includes S98603. Credit U2121 removal only in a new integrated ledger",0,HOLD
+OV1,259,128,198.2568,240.516,377.892,Shared Guardian host. Fuses and lead-end limiters included,0,HOLD
+IO1 PLT,3,0,17.0469,19.482,30,"Subset. Verify suffix, drift, sorting loss and price",0,HOLD
+OV1 PLT,16,0,90.9168,103.904,160,"Subset. Verify suffix, drift, sorting loss and price",0,HOLD
+OV1 single gates,347,212,198.5208,241.9800,383.6760,"Electrical function count only. 44 more logic sites, 44 decouplers",0,HOLD
+OV1 network scale,251,128,122.2446,168.600,315.892,"Unselected 8 matched pairs, 16 MATCH elements. Prove tracking, leakage, package, polarity and 4 mV window",0,HOLD

@@ -1,0 +1,15 @@
+Rail,V,Contribution,mA_per_lane,Assumption,authorized_J,status
+SYS5,5.14,OPA388 ×2,5.2,2.6 mA upper per amplifier at 5.5 V,0,HOLD
+SYS5,5.14,TLV3201 ×3,0.195,65 µA at 5 V,0,HOLD
+SYS5,5.14,REF5025E,0.48,"Quiescent, excluding output",0,HOLD
+SYS5,5.14,Reference load,0.59562291,"Bleed, two windows, center and gain arms",0,HOLD
+SYS5,5.14,Bleed and monitor,2.40716253,"At hot rail, assumed 1% installed",0,HOLD
+SYS5,5.14,Three outputs,0.3713991,Pulls plus leakage allowance,0,HOLD
+SYS12,13.0,INA149,1.1,"18 V upper-temperature trial, verify at 12 V",0,HOLD
+SYS12,13.0,OPA191,0.25,"Quiescent, excluding output",0,HOLD
+SYS12,13.0,Bleed and monitor,0.64757792,No active actuator in this row,0,HOLD
+SYS12,13.0,Inputs and output,0.17807366,Saturated high through 100k and internal feedback plus buffer source,0,HOLD
+SYS3V3,3.43,LVC,1.985,Allowance per BQA and small package plus 5 µA per logic pin,0,HOLD
+SYS3V3,3.43,Supervisor ×4 and one-shot,0.29,Device table conditions at 3.3 V and wider timing budget,0,HOLD
+SYS3V3,3.43,"Pulls, status, timing",2.7278444,"Logic side plus input sources. Simultaneous, no deduction",0,HOLD
+SYS3V3,3.43,Dynamic and crossing allowance,1.5,"Verify edges, delta ICC and slow inputs",0,HOLD

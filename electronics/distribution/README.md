@@ -4,7 +4,7 @@
 
 ## Follow the four converters
 
-Open [SharedHead in KiCad 9](SharedHead/SharedHead.kicad_pro) or the [six-page plot](../drawings/SharedHead-Schematic.pdf). One set supplies all three [SharedStation](SharedStation/SharedStation.kicad_pro) taps. The stages are inhibited in the proposed population. The [new six-way power interface](Assembly/Trunk.csv) runs from J9106 through J9105A/B at each station. J9601 is the tap. The coded tail leaves all power ways individually insulated. P4 is positive 5 V where the old cable had AUX_R. Require mechanical exclusion of old plugs at every joint including the tail. No adapter.
+Open [SharedHead in KiCad 9](SharedHead/SharedHead.kicad_pro) or the [eight-page plot](../drawings/SharedHead-Schematic.pdf). One set supplies all three [SharedStation](SharedStation/SharedStation.kicad_pro) taps. The stages are inhibited in the proposed population. The [new six-way power interface](Assembly/Trunk.csv) runs from J9106 through J9105A/B at each station. J9601 is the tap. The coded tail leaves all power ways individually insulated. P4 is positive 5 V where the old cable had AUX_R. Require mechanical exclusion of old plugs at every joint including the tail. No adapter.
 
 | Way | Through net | Source and proposed setpoint | Station use |
 | --- | --- | --- | --- |
@@ -23,7 +23,7 @@ The [selected window calculation](SharedHead/Windows.csv) includes revised Contr
 
 ## What changes at a station
 
-The [station drawing](../drawings/SharedStation-Schematic.pdf) shows the functional pin assignments. X blocks require implementation. Each station keeps its two PCBs, Power and Control. The [population changes](Assembly/Population.csv) and [wiring changes](Assembly/Handoff.csv) apply to the earlier board and interface inputs. Old cable maps, auxiliary package gauges and M07 to K90011 no longer define the installation. The [derived FreeCAD review](../../mechanical/Shared.md) checks package envelopes and short P3–P6 conductor sections. Both [T19 return trials](../../mechanical/reports/SharedReturn.csv) hit obstructions in the retained geometry. The formed strip clears only after reducing two reserved volumes on a trial copy. The P2 bond, keyed connectors, wiring and distribution host still require design and qualification.
+The [station drawing](../drawings/SharedStation-Schematic.pdf) shows the functional pin assignments. The [B1 station protection](../bridge/README.md) expands X9632, X9602–3 and X9612–3. Other functional X blocks still need implementation. Each station keeps its two PCBs, Power and Control. The [population changes](Assembly/Population.csv) and [wiring changes](Assembly/Handoff.csv) apply to the earlier board and interface inputs. Old cable maps, auxiliary package gauges and M07 to K90011 no longer define the installation. The [derived FreeCAD review](../../mechanical/Shared.md) checks package envelopes and short P3–P6 conductor sections. Both [T19 return trials](../../mechanical/reports/SharedReturn.csv) hit obstructions in the retained geometry. The formed strip clears only after reducing two reserved volumes on a trial copy. The P2 bond, keyed connectors, wiring and distribution host still require design and qualification.
 
 * **Permanent negative.** J104.2 stays on STN_RET_HIGH_CURRENT. K90011, its command and its contact indication are removed. X9661.3 is a high-impedance P2 sense input. An independent end-to-end continuity witness remains unresolved. P2 current can reverse or cancel even with all three stations connected. Keep sensing, communication, shields, test equipment and mounting metal out of that return path.
 * **Battery boundary.** R9670 at J101 measures the combined current before the cold branch splits off. Both poles on the main path still pass through X9630, K8101 and K90008. Keep raw negatives separate. X9633 must prove all four contacts independently. K401 precharges and K402 bypasses. K501 and the local and tee switches still require independent proof and interruption. Keep [F501 and F1101](../interfaces/README.md#station-fuses) on either side of J104.1. A stopped station may still see bus energy.
@@ -32,18 +32,18 @@ The [station drawing](../drawings/SharedStation-Schematic.pdf) shows the functio
 
 ## Cold start and common faults
 
-The [station start tap](SharedStation/StartTap.kicad_sch) and its [parts register](SharedStation/Parts.csv) repeat at every position. Only the head provides the keyed actuator and J91005 mating pair. J9671 pin 1 and pin 2 meet corresponding pins on J91005 directly. There is no second plug on a station and no raw pair on the trunk. Keep the dock shrouded, contacts inaccessible and K9671 normally open when unmated. No battery at the first position means no start, even if another position is populated. Swapping the modules leaves this rule unchanged.
+The [station start tap](SharedStation/StartTap.kicad_sch) and its [parts register](SharedStation/Parts.csv) repeat at every position. Only the head provides the keyed actuator and J91005 mating pair. J9671 pin 1 and pin 2 meet corresponding pins on J91005 directly. There is no second plug on a station and no raw pair on the trunk. Keep the dock shrouded, contacts inaccessible and the moving pair retracted when unmated. No battery at the first position means no start, even if another position is populated. Swapping the modules leaves this rule unchanged.
 
 | State | Power path and guard |
 |---|---|
-| Held start | A fresh press closes the keyed two-pole K9671 after F9671. X9671 must check polarity, the 11–31.5 V start envelope, an approved pack profile, signed total current and the 30 s maximum timer using pack power alone. Invalid profile, a stuck actuator at entry or any latched fault blocks startup. |
-| Cold admission | [ColdSwitch](SharedHead/ColdSwitch.kicad_sch) powers itself from J91005. Challenge both run poles off via X91013 before closing the cold pair. Admit the LM5069-1 path first. Charge the floating input through R91106 with U91001 inhibited. Verify the dwell, low differential and bypass. |
-| Controller and clock | X91012 is powered by VIN_PRI and PRI_RET. It sinks the isolated converter enable on COLD_READY. U91000 can supply SYS12 on SOURCE_OK before BUS48 exists. Clock and logic qualification precede any boost. X9620 requires POST_OK when boosting. Both RUN permits and the other station proofs are still required. |
-| Handoff | The head regulates BUS48 with one qualified boost source. U91011 requires XFER_REQ, CLK_PROOF and the guarded bus. Prove K2501 closed first with both run switches blocked. Lock the cold switches off, prove both open, then admit the bus path with the input capacitor carrying the gap. Never switch the clock reference. |
-| Release | Verify RUN_VALID, prompt release of K9671 and require both release mirrors plus residual and current checks. X9672 supplies COLD_CLEAR through the station logic and CAN to the head. Require a fresh, slot-bound M1_CLEAR. U91000 can only assert XFER_OK after this event. XFER_OK gates U95004 for AC independently of the earlier SUPPLY_OK used during cold startup. |
-| Failed transition | Block AC and all converter permissions. Remove the input drives, verify interruption, discharge and all poles. No automatic fallback to the pack and no restart without a fresh authorized session. |
+| Held start | The J91005 and J9671 contact pair performs the former K9671 function. [S4](../../verification/tap/README.md) checks polarity, H profile, post current, both cutoffs, fresh press and timers before the first cold edge. |
+| Cold admission | [ColdSwitch](SharedHead/ColdSwitch.kicad_sch) starts from the two protected battery leads. U91101 then U91102 power local tests. Prove the K2501 mirror and both off poles using T91390/1. Time and verify the R91106 charge before bypass. |
+| Controller and clock | U91371 and U91372 request the isolated remote and RUN12 launch. U91000 can supply SYS12 before BUS48 exists. Require clock qualification, raw POST_OK and independent host permits before the first boost. |
+| Handoff | Hold the guarded bus at 48.2–48.4 V before XFER_REQ with CLK_PROOF. Pre-arm U91011 and K2501 behind open run poles. Overlap remote sinks, lock cold, sample both new open witnesses, then enable the bus pairs. Never switch the clock reference. |
+| Release | Require RUN_VALID, H_HEAD_TRAIN and fresh locked S4 reports before inviting release. Read both homes, dead terminal and low current through the direct J97350 challenge and ordered report protocol. Require a fresh M1_CLEAR before XFER_OK can gate U95004 for AC. |
+| Failed transition | Block AC and all converter permissions. Remove input drive and verify interruption, discharge and all poles. No automatic fallback to the pack or restart. |
 
-Read the [input switch design](SharedHead/README.md#input-transfer) and [dynamic screens](../../verification/start/README.md) together. The schematic captures the force paths, inhibits and proof interfaces. The grouped guards, isolation, fault timing, release message, load sequencer and driver circuits still need implementation and validation. The hardware remains deliberately inhibited.
+The [input switch design](SharedHead/README.md#input-transfer) and [transfer checks](../../verification/transfer/README.md) cover the discrete selector, physical inhibits, protection and gate-drive candidates. [Earlier startup models](../../verification/start/README.md) remain sensitivity tests. The common launch guards, load scheduling, U93002 integration and all physical validation remain open.
 
 [Loss cases](Failure.csv) trace steady feed dependencies after transfer. A failed head SYS12 disables all three lower supplies. A broken P3 wire leaves those supplies at the head intact. Losing SYS5 affects both station overvoltage channels and both head cuts. Losing SYS3V3 removes power from both monitor logic and commands. Neither separate fuses nor duplicated sensors establish independence. Require default-off contacts and passive gate discharge even when the logic cannot signal a fault. Test failed-high sources and shorts separately. A shared supply can overdrive multiple branches before any fuse clears.
 
@@ -53,6 +53,7 @@ Run from the repository root with Python 3.11+ and assertions enabled.
 
 ~~~sh
 python3 -B electronics/distribution/check.py
+python3 -B electronics/bridge/check.py
 python3 -B electronics/distribution/SharedHead/windows.py --check
 python3 -B electronics/distribution/Assembly/build.py --check
 make electronics

@@ -152,6 +152,12 @@ def terminals():
         if end != 'NC':
             assert shared[end.split('.', 1)[1]] == {'TAP_OUT':'START_P', 'PRESS_N':'START_N'}[rail]
             idx[origin] = rail
+    # These four pressure contacts exist only at the S01 moving head.
+    # Both ends are buffered and share the existing P2 reference.
+    px = ('PX_POST','PX_DATA','PX_LIVE','PX_ZERO')
+    for i, rail in enumerate(px,1):
+        assert shared[f'J97350.{i}'] == shared[f'J9672.{i}'] == rail
+        idx[f'S01.J9672.{i}'] = rail
     rows = read(HERE / 'Handoff.csv')
     for r in rows:
         assert r['Scope'] in ('H','S') and r['Requirement'] and None not in r
@@ -163,6 +169,9 @@ def terminals():
             if pin.count('.') == 2:
                 assert pin in idx, pin
                 if r['Net'] in ('SYS_RET','PGND','HEAD_RET_SHARED'):
+                    if pin=='HeadBias.J405.2':
+                        assert r['Net']=='HEAD_RET_SHARED' and idx[pin]=='MON_RET' and r['To']=='U94005.3'
+                        continue
                     assert idx[pin] in ('PGND','TEE_N','HEAD_RET','CLK_R_ISO','AUX_R','BUS_RET'), pin
     changed = {(row['From'],row['To']):row['Net'] for row in rows}
     expected = {
@@ -173,6 +182,8 @@ def terminals():
         pin = 'Carrier.'+ref+'.1'
         assert [v for (a,b),v in changed.items() if pin in (a,b)] == [net], ref
         assert idx[pin] == ('AUX_R' if ref == 'J9003' else net)
+    for i, rail in enumerate(px,1):
+        assert changed[f'J97350.{i}',f'S01.J9672.{i}'] == rail
     assert changed['J91005.1','S01.J9671.1'] == 'START_P'
     assert changed['J91005.2','S01.J9671.2'] == 'START_N'
     assert changed['Power.J554.1','Disconnect.J104.2'] == 'PGND'
@@ -225,6 +236,19 @@ def main():
     retired = changes(parts)
     record('Population.csv', 'Project Ref Type Previous Compact_old Compact_new Variant Reason Status',
            population(parts, retired), args.write)
+    # The as-seated mechanical population remains a separate review layer.
+    # Apply the B1 omissions on generated projects and verify each drop-in
+    # change against the independently emitted schematic position register.
+    checked = set()
+    for r in read(HERE / 'BridgeDelta.csv'):
+        board, ref = r['Board'], r['Ref']
+        if r['Action']=='DNP':
+            assert parts[board,ref][1] and ref not in retired[board]
+            retired[board][ref] = r['Role']
+        elif r['Action']=='RETUNE':
+            assert ref not in retired[board] and native.BRIDGE[board][ref][1] == r['MPN']
+            checked.add((board,ref))
+    assert checked == {(b,r) for b in native.BRIDGE for r in native.BRIDGE[b]}
     print('HOLD. Retired', sum(map(len, retired.values())), 'references including 63 known supplies and the coil RFQ')
     terminals()
     record('Limits.csv', 'Case Corner Vref_V Trip_V Trip_A Old_nom_V Old_nom_A Status', limits(), args.write)
@@ -243,6 +267,10 @@ def main():
                 project = native.generate(name, group, path)
                 if args.cad:
                     native.verify(project, group, home)
+                if name in ('Control','Power'):
+                    fp = project/'WireHands.pretty'/native.shunts.LAND
+                    assert fp.read_bytes() == native.shunts.AUTHORITY.read_bytes()
+                    yield fp.relative_to(path), sha256(fp.read_bytes()).hexdigest()
                 for file in sorted(project.glob('*.kicad_*')):
                     if file.suffix in ('.kicad_sch','.kicad_sym','.kicad_pcb'):
                         yield file.relative_to(path), sha256(file.read_bytes()).hexdigest()

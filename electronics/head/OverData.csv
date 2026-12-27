@@ -1,0 +1,20 @@
+Device,Source,URL,SHA256,Use
+tps3808,SBVS050N,https://www.ti.com/lit/ds/symlink/tps3808.pdf,b25476cfb25be6ec75733b5a468123cc01a57996e4d75981cef11523876b0c83,"SENSE G01 or G33 threshold, CT open or via 100k, MR timing and undervoltage behavior"
+opa191,SBOS701D,https://www.ti.com/lit/ds/symlink/opa191.pdf,68ba017409991d5ae012ae1a7b608f3e3d24084de870c65b4ea4fceec48f1bd8,"SOT23 single, input limits, capacitive stability and current"
+ina149,SBOS579B,https://www.ti.com/lit/ds/symlink/ina149.pdf,26d692964d08e4af1d374b0e6b029ddca147ad6abde812b0b7a233cf43865cd3,"SOIC pin map, REFA/B, internal resistor attenuation, single supply range and bipolar CMRR condition"
+ref50,SBOS410O,https://www.ti.com/lit/ds/symlink/ref50.pdf,8129285aa6967be0a96ad9f4528191049317d88966182355653b2f03cee477c2,"Enhanced grade SOIC only, EN, output capacitance, temperature and reflow"
+sn74lvc11a,SCLS993A,https://www.ti.com/lit/ds/symlink/sn74lvc11a.pdf,019b1b8ec7ce213a07d6231f619db3207b0fe324ca3d9a8fd264461602e737a4,BQA triple 3-input AND including EP land
+sn74lvc32a,SCAS286U,https://www.ti.com/lit/ds/symlink/sn74lvc32a.pdf,67988a754d94b6d0a959ec2905b1654f36663987f52fa316d4a78ebc5f8e2f86,BQA quad OR including EP land
+sn74lvc74a,SCAS287W,https://www.ti.com/lit/ds/symlink/sn74lvc74a.pdf,5ebad76badd3a17be3544fac926cdf3d78082a6b8b33aa9b824266fabe6d8eb3,BQA dual positive-edge D with active-low set and clear
+smc,Vishay 88394,https://www.vishay.com/docs/88394/smcj.pdf,d9b1dafa25c0fa45eeb22fc4258fbdee3cafffb0bd14741e3cd9e35ea98f8e4c,Vishay SMCJ10CA bidirectional 10/1000 pulse clamp
+fuse,Littelfuse 314/324,https://www.farnell.com/datasheets/4601088.pdf,4163656f63c13e6345d2220d5d085ea5419f8b98e4b4590db1db21e71758f0e0,Littelfuse 324 cold and melt sensitivity. No system interrupt approval
+opa388,SBOS777D,https://www.ti.com/lit/ds/symlink/opa388.pdf,6e572bcf93ca0e497692d33fa7d0917fa291e7c902689067816553b40364a108,"5 V error amplifier, 10 MHz bandwidth typical"
+tlv3201,SBOS561C,https://www.ti.com/lit/ds/symlink/tlv3201.pdf,c906e41a02f11b40b9b2f748623dda778bc170d94a3cac9a4d402ee7cb9bfaf2,55 ns only with 20 mV overdrive and 15 pF load
+sn74lvc2g04,SCES195O,https://www.ti.com/lit/ds/symlink/sn74lvc2g04.pdf,6eafa90cd5ec20afcd2dd92496581da3a0b684d47814cb73934daae71f29f6e7,DCK package drawing. Resolve pin 2 and 3 wording before order
+sn74lvc2g17,SCES381O,https://www.ti.com/lit/ds/symlink/sn74lvc2g17.pdf,84c73b7b93df5604133b04189d2e1a88b27508630be10daea51508ae2d438cc5,DCK package drawing and hysteresis. Resolve pin 2 and 3 wording
+sn74lvc1g74,SCES794G,https://www.ti.com/lit/ds/symlink/sn74lvc1g74.pdf,e46a5a867fec742290000dca5ed3b291535f3c4418ef2ae267acc4ab51b26d8a,DCU pin order and active-low controls
+sn74lvc1g11,SCES487J,https://www.ti.com/lit/ds/symlink/sn74lvc1g11.pdf,05464c6cc1df6867150f87b4ce274f41f34e1f7135fc81174f5b9cef70e3d561,DCK gate pin order and fail-off behavior
+iso1410,SLLSF22I,https://www.ti.com/lit/ds/symlink/iso1410.pdf,82abfbcca01cb38301afa22717bd25cf16a2a37b1e609bb66a75fde72b14b7eb,200 ns DE to high impedance condition distinct from 570 ns signal propagation
+LTC6993,ADI 69931234fc,https://www.analog.com/media/en/technical-documentation/data-sheets/69931234fc.pdf,ae8a9c5794ce0a0114e7196ff7059b76329d7afdc6a72c2163997e33499c163a,"TSOT package, positive nonretriggerable -1, DIV and programmed width"
+5.0SMDJ54CA,Littelfuse v.4,https://www.littelfuse.com/assetdocs/tvs-diodes-5?assetguid=2b2f4a8c-2e81-4894-8d41-3d748bb79e68,b6907da981341b12684e5aaab07cfb94d26437f225a913a195faec071988e2a9,"5 kW 10/1000 pulse at 25°C, 57.5 A, 87.1 V and DO-214AB drawing"
+G9EJH-1-P-E,Omron G9EJH-1-E,https://www.farnell.com/datasheets/4554027.pdf,4cb3748eadb1480aeecc93e5906a3145d35e22f306b8992cc29c846a67784d2e,"Capacitive inrush only, 15 A carry, 0.2 V at 15 A, 27 by 31 by 32.2 mm body"

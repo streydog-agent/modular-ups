@@ -23,7 +23,7 @@ J2105,Collector,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0
 F2501,Collector,RFQ,OPEN,protected takeoff and holder,estimate,32,10,12,3.84,1,1,0,"DC fuse / 48 V run converter including inrush / selectivity, breaking capacity, pulse test and holder unresolved",HOLD
 K2501,Collector,RFQ,RFQ-K2501,DC contactor incl witness,estimate,35,28,30,29.4,1,1,0,NO feed / Independent switched run feed and auxiliary mirror,HOLD
 K2101,Collector,RFQ,RFQ-K2101,DC contactor incl witness,estimate,35,28,30,29.4,1,1,0,"2 NO poles / Two force poles, separate mirror proofs",HOLD
-F2401,Collector,RFQ,OPEN,protected takeoff and holder,estimate,32,10,12,3.84,1,1,0,"DC fuse / Inverter branch DC / selectivity, breaking capacity, pulse test and holder unresolved",HOLD
+F2401,Collector,BUY,0324020.MXP,"Axial fuse, leads trimmed",estimate,45,8,9,3.24,1,1,0,"20A 324 / 3AB axial. Verify clearing, reverse prospective fault, case temperature and no gas path.",HOLD
 K2401,Collector,RFQ,RFQ-K2401,DC contactor incl witness,estimate,35,28,30,29.4,1,1,0,Safety NO / Independent second series DC disconnect,HOLD
 Q90001,Collector,BUY,IPP023N10N5,power switch tab,estimate,11,5,21,1.155,1,1,0,"100 V N / Common-source back-to-back. Insulate drain tab. Verify SOA, TVS and static gate load.",HOLD
 Q90002,Collector,BUY,IPP023N10N5,power switch tab,estimate,11,5,21,1.155,1,1,0,"100 V N / Common-source back-to-back. Insulate drain tab. Verify SOA, TVS and static gate load.",HOLD
@@ -36,7 +36,7 @@ R90002,Collector,BUY,RC0603FR-072R2L,resistor,estimate,2,1,1,0.002,1,1,0,2R2 / 0
 R90003,Collector,BUY,RC0603FR-0710RL,resistor,estimate,2,1,1,0.002,1,1,0,10R / 0603 signal unless explicit rating. Check installed error.,HOLD
 R90004,Collector,BUY,RC0603FR-0710KL,resistor,estimate,2,1,1,0.002,1,1,0,10k / 0603 signal unless explicit rating. Check installed error.,HOLD
 R90005,Collector,BUY,RC0603FR-071ML,resistor,estimate,2,1,1,0.002,1,1,0,1M / 0603 signal unless explicit rating. Check installed error.,HOLD
-D90001,Collector,RFQ,OPEN,power diode,estimate,11,5,21,1.155,1,1,0,Bidirectional TVS / Size to parasitic L and peak current including fault clamp. Need <100 V worst case.,HOLD
+D90001,Collector,RFQ,RFQ-5KP54CA,5 kW axial trial,estimate,23,10,10,2.3,1,1,0,54V bidir / Bidirectional. Verify exact 25 A pulse and hot clamp below 100 V with all overshoot.,HOLD
 Q90003,Collector,BUY,IPP023N10N5,power switch tab,estimate,11,5,21,1.155,1,1,0,"100 V N / Common-source back-to-back. Insulate drain tab. Verify SOA, TVS and static gate load.",HOLD
 Q90004,Collector,BUY,IPP023N10N5,power switch tab,estimate,11,5,21,1.155,1,1,0,"100 V N / Common-source back-to-back. Insulate drain tab. Verify SOA, TVS and static gate load.",HOLD
 R90006,Collector,DNP,DNP,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,OPEN / Fast electronic interruption study. No gate permit.,HOLD
@@ -48,9 +48,10 @@ R90007,Collector,BUY,RC0603FR-072R2L,resistor,estimate,2,1,1,0.002,1,1,0,2R2 / 0
 R90008,Collector,BUY,RC0603FR-0710RL,resistor,estimate,2,1,1,0.002,1,1,0,10R / 0603 signal unless explicit rating. Check installed error.,HOLD
 R90009,Collector,BUY,RC0603FR-0710KL,resistor,estimate,2,1,1,0.002,1,1,0,10k / 0603 signal unless explicit rating. Check installed error.,HOLD
 R90010,Collector,BUY,RC0603FR-071ML,resistor,estimate,2,1,1,0.002,1,1,0,1M / 0603 signal unless explicit rating. Check installed error.,HOLD
-D90002,Collector,RFQ,OPEN,power diode,estimate,11,5,21,1.155,1,1,0,Bidirectional TVS / Size to parasitic L and peak current including fault clamp. Need <100 V worst case.,HOLD
+D90002,Collector,RFQ,RFQ-5KP54CA,5 kW axial trial,estimate,23,10,10,2.3,1,1,0,54V bidir / Bidirectional. Verify exact 25 A pulse and hot clamp below 100 V with all overshoot.,HOLD
 K2402,Collector,RFQ,RFQ-K2402,relay and mirror,estimate,20,10,12,2.4,1,1,0,Precharge NO / Precharge remains downstream of both fast cuts,HOLD
-R2401,Collector,RFQ,OPEN,"pulse, no heatsink",estimate,50,20,16,16.0,1,1,0,100R pulse / Inverter only. Size from capacitance and continuous fault.,HOLD
+R2401,Collector,BUY,LTO100F20R00FTE3,TO247 without sink,estimate,21,16.5,5.7,1.97505,1,1,0,20R 100W / Paired series precharge on heatsink. Case limit and stall trip required.,HOLD
+R2404,Collector,BUY,LTO100F20R00FTE3,TO247 without sink,estimate,21,16.5,5.7,1.97505,1,1,0,20R 100W / Paired series precharge on heatsink. Case limit and stall trip required.,HOLD
 K2403,Collector,RFQ,RFQ-K2403,DC contactor incl witness,estimate,35,28,30,29.4,1,1,0,"Main NO / Positive open proof, interlock with K2402",HOLD
 W2401,Collector,BOUNDARY,Harness,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Paired return / Harness owner counts conductor and two lug ends,HOLD
 J401,Collector,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Interlocked covered DC pair,HOLD
@@ -445,24 +446,126 @@ U90063,Guardian,BUY,LTV-817S,small IC,estimate,5,5,2,0.05,1,1,0,"AC request / Se
 U90064,Guardian,RFQ,RFQ-U,independent proof block,estimate,26,20,7,3.64,1,1,0,"Monitor B / Latch independent discrepancy to FIELD. Include dual-pole open, weld, DC line and fast path current measurements.",HOLD
 U90065,Guardian,RFQ,RFQ-U,unresolved function,estimate,15,10,5,0.75,1,1,0,"S04 drive / DC precharge residual and timer, two isolated commands, NO coil drivers and mirror feedback. No shared coil bypass.",HOLD
 U90066,Guardian,RFQ,RFQ-U,unresolved function,estimate,15,10,5,0.75,1,1,0,Dump monitor / Independent bank dump supervision. Retained hold must not feed release coils.,HOLD
-INV90001,Inverter,BUY,NTS-450-148US,compact appliance,external,210,130,55,1501.5,1,0,0,NTS-450-148US / Factory US outlet captive inside dry protected bay.,HOLD
-INV90002,Inverter,BUY,NTS-1700-148US,expansion appliance,external,400,184,70,5152.0,0,1,0,NTS-1700-148US / Factory US outlet captive inside dry protected bay.,HOLD
-J402,Inverter,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Local operational inhibit at inverter,HOLD
-J403,Inverter,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Expansion only. Compact has no assumed serial interface.,HOLD
-U90067,Inverter,DNP,DNP,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,RS232 option / Unqualified isolated expansion only,HOLD
-J90001,Inverter,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Open local protective earth and case bonding connection,HOLD
-K90001,Inverter,RFQ,RFQ-K,relay and mirror,estimate,20,10,12,2.4,1,1,0,RC short NC / Remote contact at inverter. Severed leads can request run.,HOLD
-J404,Inverter,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / 12 separate isolated signal and return pairs,HOLD
-U90068,Inverter,RFQ,RFQ-U,hazardous isolation block,estimate,40,30,16,19.2,1,1,0,Head codec / 10 independently isolated pairs including dual IDs and echo. Do not common the pair returns.,HOLD
-U90069,Inverter,RFQ,RFQ-U,hazardous isolation block,estimate,40,30,16,19.2,1,1,0,"AC monitor / Independent W, VA, crest, frequency and line monitors, local reset and hardware trip. Coil energy segregated from retained monitor supply.",HOLD
-U90070,Inverter,RFQ,RFQ-U,hazardous isolation block,estimate,40,30,16,19.2,1,1,0,"Current limit / Trip line and load independently, verify no backfeed or shock exposure",HOLD
-K90002,Inverter,BUY,G7SA-3A1B DC12,relay allowance,estimate,42,14,25,14.7,1,0,0,"G7SA-3A1B DC12 / Functional pole view. Verify force-guided contact assignment, AC-1 duty, shock, continuous coil and release timing.",HOLD
-K90003,Inverter,BUY,LC1D18JD,contactor allowance,estimate,45,86,100,387.0,0,1,0,"LC1D18JD / Functional pole view. Verify force-guided contact assignment, AC-1 duty, shock, continuous coil and release timing.",HOLD
-K90004,Inverter,BUY,G7SA-3A1B DC12,relay allowance,estimate,42,14,25,14.7,1,0,0,"G7SA-3A1B DC12 / Functional pole view. Verify force-guided contact assignment, AC-1 duty, shock, continuous coil and release timing.",HOLD
-K90005,Inverter,BUY,LC1D18JD,contactor allowance,estimate,45,86,100,387.0,0,1,0,"LC1D18JD / Functional pole view. Verify force-guided contact assignment, AC-1 duty, shock, continuous coil and release timing.",HOLD
-U90071,Inverter,RFQ,RFQ-U,hazardous isolation block,estimate,40,30,16,19.2,1,1,0,Coil supply / Local isolated switched coil power and independent safety cutouts. J405 is not a coil source.,HOLD
-J90002,Inverter,RFQ,RFQ-J,outlet,estimate,40,40,30,48.0,1,1,0,Guarded outlet / Single dry 120 V outlet. No earth switching. Local shock protection and bonding open.,HOLD
-U90072,Inverter,RFQ,RFQ-U,unresolved function,estimate,15,10,5,0.75,1,1,0,"FG bond / Site-specific dedicated protective bond. No P2, P4, signal or shield tie.",HOLD
+INV90001,Inverter,BUY,NTS-450-148GFCI,OEM 450,external,210,130,55,1501.5,1,0,0,"Unmodified. 120 V 60 Hz DIP 1,2 ON, 3,4 OFF. Verify exact order, ground and face.",HOLD
+J90002,Inverter,PORT,interface,interface,excluded,0,0,0,0.0,0,0,0,Integral factory GFCI face. Zero added copper. Blank second outlet.,HOLD
+J90001,Inverter,PORT,interface,interface,excluded,0,0,0,0.0,0,0,0,No switched PE. Resolve bond and neutral under exact installation.,HOLD
+U90072,Inverter,RFQ,RFQ-BOND,bond,estimate,20,10,10,2.0,1,1,0,"PE first and last. Do not connect signal, P2 or P4.",HOLD
+J402,Inverter,PORT,interface,interface,excluded,0,0,0,0.0,0,0,0,Local remote. SXH-001T terminals. Fit both NO-POWER shorts at inlet.,HOLD
+J404,Inverter,PORT,interface,interface,excluded,0,0,0,0.0,0,0,0,"P1/P2 switched on both poles. Isolated transfer of data, no RC or AC return.",HOLD
+U90068,Inverter,RFQ,RFQ-U,head codec,estimate,22.2,18.45,4.1,1.679319,1,0,0,Ten pair interfaces. Distinct floating stimuli. Challenge IDs and mirrors. No assertion with either proof open.,HOLD
+F98701,Inverter,BUY,0467.125NRHF,0603,estimate,1.7,0.95,1,0.001615,1,0,0,"Source fuse trial. Check cold R, hot pickup, reverse feed, interruption and I²t.",HOLD
+R98701,Inverter,BUY,RC0603FR-0710KL,0603,estimate,1.7,0.95,1,0.001615,1,0,0,Default high gate,HOLD
+R98702,Inverter,BUY,RC0603FR-0710KL,0603,estimate,1.7,0.95,1,0.001615,1,0,0,Default low gate,HOLD
+Q98701,Inverter,BUY,BSS84-G,SOT23,estimate,3.1,3,1.3,0.01209,1,0,0,High-side pole. Body diode toward fused feed.,HOLD
+Q98702,Inverter,BUY,2N7002K-7,SOT23,estimate,3.1,3,1.3,0.01209,1,0,0,Low-side pole. Body diode out from return.,HOLD
+D98701,Inverter,BUY,SMCJ15CA-E3/57T,SMC,estimate,8.2,6.4,2.7,0.141696,1,0,0,"Bidirectional clamp right at coil. Verify energy, release, temperature and dock transients.",HOLD
+K90002,Inverter,BUY,SFS2-DC12V,SFS2,estimate,40,13,24,12.48,1,0,0,"RC inhibit only. Pins 3/4 and 5/6 NC, 7/8 and 9/10 NO. No mains.",HOLD
+R98705,Inverter,BUY,RC0603FR-072K21L,0603,estimate,1.7,0.95,1,0.001615,1,0,0,Released NC code,HOLD
+R98706,Inverter,BUY,RC0603FR-071KL,0603,estimate,1.7,0.95,1,0.001615,1,0,0,Pulled NO code,HOLD
+F98702,Inverter,BUY,0467.125NRHF,0603,estimate,1.7,0.95,1,0.001615,1,0,0,"Source fuse trial. Check cold R, hot pickup, reverse feed, interruption and I²t.",HOLD
+R98703,Inverter,BUY,RC0603FR-0710KL,0603,estimate,1.7,0.95,1,0.001615,1,0,0,Default high gate,HOLD
+R98704,Inverter,BUY,RC0603FR-0710KL,0603,estimate,1.7,0.95,1,0.001615,1,0,0,Default low gate,HOLD
+Q98703,Inverter,BUY,BSS84-G,SOT23,estimate,3.1,3,1.3,0.01209,1,0,0,High-side pole. Body diode toward fused feed.,HOLD
+Q98704,Inverter,BUY,2N7002K-7,SOT23,estimate,3.1,3,1.3,0.01209,1,0,0,Low-side pole. Body diode out from return.,HOLD
+D98702,Inverter,BUY,SMCJ15CA-E3/57T,SMC,estimate,8.2,6.4,2.7,0.141696,1,0,0,"Bidirectional clamp right at coil. Verify energy, release, temperature and dock transients.",HOLD
+K90004,Inverter,BUY,SFS2-DC12V,SFS2,estimate,40,13,24,12.48,1,0,0,"RC inhibit only. Pins 3/4 and 5/6 NC, 7/8 and 9/10 NO. No mains.",HOLD
+R98707,Inverter,BUY,RC0603FR-072K21L,0603,estimate,1.7,0.95,1,0.001615,1,0,0,Released NC code,HOLD
+R98708,Inverter,BUY,RC0603FR-071KL,0603,estimate,1.7,0.95,1,0.001615,1,0,0,Pulled NO code,HOLD
+R98709,Inverter,BUY,RC0603FR-073K32L,0603,estimate,1.7,0.95,1,0.001615,1,0,0,"OEM-450 keyed ID, require selected challenge",HOLD
+R98710,Inverter,BUY,RC0603FR-076K81L,0603,estimate,1.7,0.95,1,0.001615,1,0,0,Incompatible with strict AC switching. Forced rejection.,HOLD
+S98701,Inverter,RFQ,RFQ-NO,lever,estimate,14,6,8,0.672,1,0,0,Dry local manual reset. Cannot clear active trip.,HOLD
+R98711,Inverter,BUY,RC0603FR-071K5L,0603,estimate,1.7,0.95,1,0.001615,1,0,0,Reset loop current code,HOLD
+U98701,Inverter,BUY,TPS22919DCKR,SC70-6,estimate,2.3,2.5,1.2,0.0069,1,0,0,Head-side post-transfer guarded monitor feed. No switched coil load permitted.,HOLD
+R98712,Inverter,BUY,RC0603FR-0747KL,0603,estimate,1.7,0.95,1,0.001615,1,0,0,Hold disabled at boot,HOLD
+C98701,Inverter,BUY,GRM21BR71E105KA99L,0805,estimate,2.2,1.45,1.4,0.004466,1,0,0,Switch input,HOLD
+E98701,Inverter,RFQ,RFQ-ELECTRODE,electrode,estimate,6,4,0.2,0.0048,1,0,0,Insulated plate outside plug. No safety credit from field absence.,HOLD
+R98713,Inverter,RFQ,RFQ-1G,1206,estimate,3.4,1.8,1.2,0.007344,1,0,0,"Clean, guarded high Z feedback",HOLD
+C98702,Inverter,BUY,C0603C200J5GACTU,0603,estimate,1.7,0.95,1,0.001615,1,0,0,Charge feedback,HOLD
+U98704,Inverter,BUY,DRV5055A1QDBZR,SOT23,estimate,3.1,3,1.3,0.01209,1,0,0,Current field probe at registered plug. Validate alignment and external cancellation.,HOLD
+C98706,Inverter,BUY,GRM188R71H104KA93D,0603,estimate,1.7,0.95,1,0.001615,1,0,0,Local HF bypass,HOLD
+R98717,Inverter,BUY,RC0603FR-0747RL,0603,estimate,1.7,0.95,1,0.001615,1,0,0,Symmetric ADC isolation,HOLD
+R98719,Inverter,BUY,RC0603FR-0747RL,0603,estimate,1.7,0.95,1,0.001615,1,0,0,Symmetric ADC isolation,HOLD
+E98702,Inverter,RFQ,RFQ-ELECTRODE,electrode,estimate,6,4,0.2,0.0048,1,0,0,Insulated plate outside plug. No safety credit from field absence.,HOLD
+R98714,Inverter,RFQ,RFQ-1G,1206,estimate,3.4,1.8,1.2,0.007344,1,0,0,"Clean, guarded high Z feedback",HOLD
+C98703,Inverter,BUY,C0603C200J5GACTU,0603,estimate,1.7,0.95,1,0.001615,1,0,0,Charge feedback,HOLD
+U98705,Inverter,BUY,DRV5055A1QDBZR,SOT23,estimate,3.1,3,1.3,0.01209,1,0,0,Current field probe at registered plug. Validate alignment and external cancellation.,HOLD
+C98707,Inverter,BUY,GRM188R71H104KA93D,0603,estimate,1.7,0.95,1,0.001615,1,0,0,Local HF bypass,HOLD
+R98718,Inverter,BUY,RC0603FR-0747RL,0603,estimate,1.7,0.95,1,0.001615,1,0,0,Symmetric ADC isolation,HOLD
+R98720,Inverter,BUY,RC0603FR-0747RL,0603,estimate,1.7,0.95,1,0.001615,1,0,0,Symmetric ADC isolation,HOLD
+R98715,Inverter,BUY,RC0603FR-0710KL,0603,estimate,1.7,0.95,1,0.001615,1,0,0,Midpoint upper,HOLD
+R98716,Inverter,BUY,RC0603FR-0710KL,0603,estimate,1.7,0.95,1,0.001615,1,0,0,Midpoint lower,HOLD
+C98704,Inverter,BUY,GRM21BR71E105KA99L,0805,estimate,2.2,1.45,1.4,0.004466,1,0,0,Midpoint bypass,HOLD
+U98703,Inverter,BUY,OPA2320AIDGKR,VSSOP8,estimate,3.2,5.2,1.2,0.019968,1,0,0,Twin inverting charge receivers.,HOLD
+C98705,Inverter,BUY,GRM188R71H104KA93D,0603,estimate,1.7,0.95,1,0.001615,1,0,0,Local HF bypass,HOLD
+C98708,Inverter,BUY,C0603C102J5GACTU,0603,estimate,1.7,0.95,1,0.001615,1,0,0,Differential ADC filter,HOLD
+C98709,Inverter,BUY,C0603C102J5GACTU,0603,estimate,1.7,0.95,1,0.001615,1,0,0,Differential ADC filter,HOLD
+U98706,Inverter,BUY,ADS131M02IPWR,TSSOP20,estimate,6.6,6.6,1.2,0.052272,1,0,0,Simultaneous V/I capture. Check internal reference and CRC.,HOLD
+C98710,Inverter,BUY,GRM21BR71E105KA99L,0805,estimate,2.2,1.45,1.4,0.004466,1,0,0,ADS131M02 supply local,HOLD
+C98711,Inverter,BUY,GRM21BR71E105KA99L,0805,estimate,2.2,1.45,1.4,0.004466,1,0,0,ADS131M02 supply local,HOLD
+C98712,Inverter,BUY,GRM188R71H224KA88D,0603,estimate,1.7,0.95,1,0.001615,1,0,0,ADC internal regulator bypass,HOLD
+U90069,Inverter,BUY,ATTINY1627-MUR,VQFN24,estimate,4.2,4.2,1.1,0.019404,1,0,0,Local observer. CLKOUT from divided 16 MHz. SPI mode 1. No grant output or serial control of RC.,HOLD
+C98715,Inverter,BUY,GRM188R71H104KA93D,0603,estimate,1.7,0.95,1,0.001615,1,0,0,Local HF bypass,HOLD
+C98713,Inverter,BUY,GRM21BR71A475KA73L,0805,estimate,2.2,1.45,1.4,0.004466,1,0,0,Cartridge input bulk,HOLD
+R98721,Inverter,BUY,RC0603FR-0710KL,0603,estimate,1.7,0.95,1,0.001615,1,0,0,Open J405 local decay,HOLD
+INV90002,Inverter,BUY,NTS-1700-148US,Pod,external,400,184,70,5152.0,0,1,0,Expansion-only appliance. Strict AC external protection remains open.,HOLD
+K90003,Inverter,BUY,LC1D18JD,LC1D,estimate,45,86,100,387.0,0,1,0,"Pod functional view only. Resolve exact poles, coil, trip and readback.",HOLD
+K90005,Inverter,BUY,LC1D18JD,LC1D,estimate,45,86,100,387.0,0,1,0,"Pod functional view only. Resolve exact poles, coil, trip and readback.",HOLD
+U90071,Inverter,RFQ,RFQ-U,legacy,estimate,40,30,16,19.2,1,1,0,Base register only. Retired by Assembly overlay. Never part of AC1 compact.,HOLD
+J403,Inverter,PORT,interface,interface,excluded,0,0,0,0.0,0,0,0,Isolated RS232 on expansion if verified. No compact serial connection.,HOLD
+U90067,Inverter,DNP,DNP,interface,excluded,0,0,0,0.0,0,0,0,Never a compact authority.,HOLD
+U98702,Inverter,BUY,SN74LVC1G11DCKR,SC70-6,estimate,2.3,2.5,1.2,0.0069,1,0,0,Post-transfer observation remains requested during an AC trip. No control power via data.,HOLD
+R98722,Inverter,BUY,RC0603FR-0747KL,0603,estimate,1.7,0.95,1,0.001615,1,0,0,Assert only with active source,HOLD
+R98723,Inverter,BUY,RC0603FR-0747KL,0603,estimate,1.7,0.95,1,0.001615,1,0,0,Assert only with active source,HOLD
+R98724,Inverter,BUY,RC0603FR-0747KL,0603,estimate,1.7,0.95,1,0.001615,1,0,0,Assert only with active source,HOLD
+C98714,Inverter,BUY,GRM188R71H104KA93D,0603,estimate,1.7,0.95,1,0.001615,1,0,0,Local HF bypass,HOLD
+U98707,Inverter,BUY,TPS259470LRPWR,QFN10,estimate,2.2,2.2,1,0.00484,1,0,0,Independent voltage window and reverse block. Reject the wrong supply. Prove pulse response.,HOLD
+R98725,Inverter,BUY,RT0603BRD0714K7L,0603,estimate,1.7,0.95,1,0.001615,1,0,0,Input window 0.1% ratio,HOLD
+R98726,Inverter,BUY,RT0603BRD0710KL,0603,estimate,1.7,0.95,1,0.001615,1,0,0,Input window 0.1% ratio,HOLD
+R98727,Inverter,BUY,RT0603BRD0718K7L,0603,estimate,1.7,0.95,1,0.001615,1,0,0,Input window 0.1% ratio,HOLD
+R98728,Inverter,BUY,RT0603BRD0710KL,0603,estimate,1.7,0.95,1,0.001615,1,0,0,Input window 0.1% ratio,HOLD
+R98729,Inverter,BUY,RC0603FR-076K65L,0603,estimate,1.7,0.95,1,0.001615,1,0,0,0.5 A nominal secondary limit only,HOLD
+C98716,Inverter,BUY,C0603C102J5GACTU,0603,estimate,1.7,0.95,1,0.001615,1,0,0,Meter turn-on slew,HOLD
+C98717,Inverter,BUY,GRM21BR71E105KA99L,0805,estimate,2.2,1.45,1.4,0.004466,1,0,0,Input surge study,HOLD
+R98730,Inverter,BUY,RC0603FR-0710KL,0603,estimate,1.7,0.95,1,0.001615,1,0,0,Upstream discharge,HOLD
+R98731,Inverter,BUY,RC0603FR-0710KL,0603,estimate,1.7,0.95,1,0.001615,1,0,0,Hold ADC deselected,HOLD
+R98732,Inverter,BUY,RC0603FR-0710KL,0603,estimate,1.7,0.95,1,0.001615,1,0,0,Hold ADC reset until initialized,HOLD
+R98733,Inverter,BUY,RC0603FR-07270RL,0603,estimate,1.7,0.95,1,0.001615,1,0,0,LED current screen,HOLD
+U98708,Inverter,BUY,LTV-817S,Opto,estimate,7.6,10.2,4.8,0.372096,1,0,0,Open-collector response to separate head challenge. Verify CTR and propagation.,HOLD
+R98734,Inverter,BUY,RC0603FR-0747KL,0603,estimate,1.7,0.95,1,0.001615,1,0,0,Default off at high impedance,HOLD
+R98735,Inverter,BUY,RC0603FR-07270RL,0603,estimate,1.7,0.95,1,0.001615,1,0,0,LED current screen,HOLD
+U98709,Inverter,BUY,LTV-817S,Opto,estimate,7.6,10.2,4.8,0.372096,1,0,0,Open-collector response to separate head challenge. Verify CTR and propagation.,HOLD
+R98736,Inverter,BUY,RC0603FR-0747KL,0603,estimate,1.7,0.95,1,0.001615,1,0,0,Default off at high impedance,HOLD
+U98710,Inverter,BUY,LTV-817S,Opto,estimate,7.6,10.2,4.8,0.372096,1,0,0,Isolated zero-only challenge. No DC command authority.,HOLD
+R98737,Inverter,BUY,RC0603FR-0710KL,0603,estimate,1.7,0.95,1,0.001615,1,0,0,Command defaults inactive,HOLD
+U98711,Inverter,BUY,SN74LVC1G123DCUR,VSSOP-8,estimate,3.3,4.9,1.1,0.017787,1,0,0,"Falling edge challenge. Validate timing, static states and boot. Hardware timeout independent of MCU.",HOLD
+R98738,Inverter,BUY,RC0603FR-07100KL,0603,estimate,1.7,0.95,1,0.001615,1,0,0,Monostable timing,HOLD
+C98718,Inverter,BUY,GRM188R71H104KA93D,0603,estimate,1.7,0.95,1,0.001615,1,0,0,Monostable timing,HOLD
+C98719,Inverter,BUY,GRM188R71H104KA93D,0603,estimate,1.7,0.95,1,0.001615,1,0,0,Local HF bypass,HOLD
+R98739,Inverter,BUY,RC0603FR-0747KL,0603,estimate,1.7,0.95,1,0.001615,1,0,0,Drain B closed without intentional MCU assertion,HOLD
+R98740,Inverter,BUY,RC0603FR-07270RL,0603,estimate,1.7,0.95,1,0.001615,1,0,0,PhotoMOS LED current,HOLD
+U98712,Inverter,BUY,AQY410EHAX,Opto,estimate,7.6,10.2,4.8,0.372096,1,0,0,Form B PhotoMOS closed with LED off. Prove independent discharge and open during full precharge.,HOLD
+R98742,Inverter,BUY,LTO100F910R0FTE3,TO247,estimate,21,16.5,5.7,1.97505,1,0,0,Guarded hot case and independent path,HOLD
+R98741,Inverter,BUY,RC0603FR-07270RL,0603,estimate,1.7,0.95,1,0.001615,1,0,0,PhotoMOS LED current,HOLD
+U98713,Inverter,BUY,AQY410EHAX,Opto,estimate,7.6,10.2,4.8,0.372096,1,0,0,Form B PhotoMOS closed with LED off. Prove independent discharge and open during full precharge.,HOLD
+R98743,Inverter,BUY,LTO100F910R0FTE3,TO247,estimate,21,16.5,5.7,1.97505,1,0,0,Guarded hot case and independent path,HOLD
+Q98705,Inverter,BUY,IPT015N10N5ATMA1,TOLL,estimate,11.88,10.58,2.4,0.301657,1,0,0,"Tab terminal 9. Gates separately damped. Verify hot sharing, driver headroom and bidirectional SOA.",HOLD
+R98744,Inverter,BUY,RC0603FR-072R2L,0603,estimate,1.7,0.95,1,0.001615,1,0,0,"Local gate damping, pulse rating open",HOLD
+Q98706,Inverter,BUY,IPT015N10N5ATMA1,TOLL,estimate,11.88,10.58,2.4,0.301657,1,0,0,"Tab terminal 9. Gates separately damped. Verify hot sharing, driver headroom and bidirectional SOA.",HOLD
+R98745,Inverter,BUY,RC0603FR-072R2L,0603,estimate,1.7,0.95,1,0.001615,1,0,0,"Local gate damping, pulse rating open",HOLD
+Q98707,Inverter,BUY,IPT015N10N5ATMA1,TOLL,estimate,11.88,10.58,2.4,0.301657,1,0,0,"Tab terminal 9. Gates separately damped. Verify hot sharing, driver headroom and bidirectional SOA.",HOLD
+R98746,Inverter,BUY,RC0603FR-072R2L,0603,estimate,1.7,0.95,1,0.001615,1,0,0,"Local gate damping, pulse rating open",HOLD
+Q98708,Inverter,BUY,IPT015N10N5ATMA1,TOLL,estimate,11.88,10.58,2.4,0.301657,1,0,0,"Tab terminal 9. Gates separately damped. Verify hot sharing, driver headroom and bidirectional SOA.",HOLD
+R98747,Inverter,BUY,RC0603FR-072R2L,0603,estimate,1.7,0.95,1,0.001615,1,0,0,"Local gate damping, pulse rating open",HOLD
+Q98709,Inverter,BUY,IPT015N10N5ATMA1,TOLL,estimate,11.88,10.58,2.4,0.301657,1,0,0,"Tab terminal 9. Gates separately damped. Verify hot sharing, driver headroom and bidirectional SOA.",HOLD
+R98748,Inverter,BUY,RC0603FR-072R2L,0603,estimate,1.7,0.95,1,0.001615,1,0,0,"Local gate damping, pulse rating open",HOLD
+Q98710,Inverter,BUY,IPT015N10N5ATMA1,TOLL,estimate,11.88,10.58,2.4,0.301657,1,0,0,"Tab terminal 9. Gates separately damped. Verify hot sharing, driver headroom and bidirectional SOA.",HOLD
+R98749,Inverter,BUY,RC0603FR-072R2L,0603,estimate,1.7,0.95,1,0.001615,1,0,0,"Local gate damping, pulse rating open",HOLD
+Q98711,Inverter,BUY,IPT015N10N5ATMA1,TOLL,estimate,11.88,10.58,2.4,0.301657,1,0,0,"Tab terminal 9. Gates separately damped. Verify hot sharing, driver headroom and bidirectional SOA.",HOLD
+R98750,Inverter,BUY,RC0603FR-072R2L,0603,estimate,1.7,0.95,1,0.001615,1,0,0,"Local gate damping, pulse rating open",HOLD
+Q98712,Inverter,BUY,IPT015N10N5ATMA1,TOLL,estimate,11.88,10.58,2.4,0.301657,1,0,0,"Tab terminal 9. Gates separately damped. Verify hot sharing, driver headroom and bidirectional SOA.",HOLD
+R98751,Inverter,BUY,RC0603FR-072R2L,0603,estimate,1.7,0.95,1,0.001615,1,0,0,"Local gate damping, pulse rating open",HOLD
+C98720,Inverter,BUY,GRM31CR71E225KA88L,1206,estimate,3.4,1.8,1.2,0.007344,1,0,0,Additional bootstrap. Require effective combined C.,HOLD
+C98721,Inverter,BUY,GRM31CR71E225KA88L,1206,estimate,3.4,1.8,1.2,0.007344,1,0,0,Additional bootstrap. Require effective combined C.,HOLD
 U90073,Meter,BUY,TPS54302DDCR,small IC,estimate,5,5,2,0.05,1,1,0,5V buck / 5.00 V nominal. EN float uses internal pull-up.,HOLD
 C90094,Meter,BUY,GRM31CR71E106KA12L,MLCC,estimate,3.5,2.8,2.8,0.0274,1,1,0,10u / Effective capacitance and HF loop at installation required,HOLD
 C90095,Meter,BUY,GRM188R71H104KA93D,small capacitor,estimate,2.3,1.5,1.5,0.0052,1,1,0,100n / Effective capacitance and HF loop at installation required,HOLD

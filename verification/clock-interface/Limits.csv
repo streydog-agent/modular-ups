@@ -1,0 +1,12 @@
+case,unit,used,allowed,margin,status
+SYS3V3 before counter and reset,mW,41.846,20.0,-21.846,HOLD
+status CTR at low IF versus 50 percent sensitivity,percent,93.797678,50,-43.797678,HOLD
+one end across 5.5 V continuous,mW,254.62963,500,245.37037,HOLD
+"both end load at -1 percent, 6 taps",mS,16.897517,18.518519,1.621002,HOLD
+"duplicate end at -1 percent, 6 taps",mS,25.315025,18.518519,-6.796507,HOLD
+XO +53 ppm versus old LPF,MHz,100.0053,100.01,0.0047,HOLD
+P40 high at 53 ppm,ns,82.424022,200,117.575978,HOLD
+P40 period at 53 ppm,ns,41.060056,50,8.939944,HOLD
+XO +103 ppm versus old LPF,MHz,100.0103,100.01,-0.0003,HOLD
+P40 high at 103 ppm,ns,82.824085,200,117.175915,HOLD
+P40 period at 103 ppm,ns,42.060212,50,7.939788,HOLD

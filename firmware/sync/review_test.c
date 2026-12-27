@@ -26,7 +26,8 @@ static DPReview fixture(unsigned vacant) {
         fixed[i]=(DPBinding){i+1,11+i,50+i,253,3,i+1,hole};
         vote[i]=(DPProof){.measured=fixed[i],.session=2,.seq=1,.through_path=true,.isolated=hole,
             .clock=!hole,.standby=hole,.independent_veto=true,.leg1=!hole,.leg2=!hole,
-            .balance=!hole,.command_calibrated=!hole};
+            .balance=!hole,.command_calibrated=!hole,.head_p40=true,
+            .history_intact=true,.capture_ns=10099900};
         sample[i]=(Evidence){.serial=i+1,.pack_id=201+i,.profile_id=77,.session=2,.seq=1,.isolated=hole,
             .verified=true,.fresh=true,.characterized_ma=13500,.bms_ma=14000,
             .board_id=10,.policy_revision=1,.age_us=100,.valid_for_us=3000,
@@ -46,9 +47,12 @@ static DPReview fixture(unsigned vacant) {
 static bool frame(DPReview *r) {
     return dp_frame(r,vote,sample,3,packet,48,10000,10100,10,10,true,false,true);
 }
+static void capture(uint64_t ns) {
+    for(unsigned i=0;i<3;i++) vote[i].capture_ns=ns;
+}
 static void stopped(DPReview *r) {
     assert(r->rx.latched && !authorized_w());
-    for(unsigned i=0;i<3;i++) assert(!r->comparison_per_mille[i]);
+    for(unsigned i=0;i<3;i++) assert(!r->timer_compare[i]);
     assert(!dp_observe(r,vote,3,10150,true));
 }
 int main(void) {
@@ -56,16 +60,25 @@ int main(void) {
         DPReview r=fixture(m);
         assert(frame(&r));
         for(unsigned i=0;i<3;i++)
-            assert(r.comparison_per_mille[i]==((m&(1u<<i))?0:396) && r.rx.nodes[i].slot==i);
+            assert(r.timer_compare[i]==((m&(1u<<i))?0:634) && r.rx.nodes[i].slot==i);
         DPReview t=r;
-        assert(dp_observe(&t,vote,3,12999,true) && !dp_observe(&t,vote,3,13000,true));
+        assert(!dp_observe(&t,vote,3,10101,true)); /* no new independent proof */
+        t=r; capture(10105000);
+        assert(!dp_observe(&t,vote,3,10104,true)); /* future */
+        t=r; capture(10100500);
+        assert(!dp_observe(&t,vote,3,10111,true)); /* 10500 ns */
+        t=r; capture(12988501);
+        assert(dp_observe(&t,vote,3,12999,true));
+        capture(12999500);
+        assert(!dp_observe(&t,vote,3,13000,true));
         stopped(&t);
         t=r;
+        capture(10100500);
         assert(!dp_observe(&t,vote,3,10101,false)); stopped(&t);
         t=r;
         assert(!dp_observe(&t,vote,2,10101,true)); stopped(&t);
         for(unsigned i=0;i<3;i++) {
-            for(unsigned k=0;k<10;k++) {
+            for(unsigned k=0;k<13;k++) {
                 DPProof before=vote[i];
                 switch(k) {
                     case 0:vote[i].measured.position++;break;
@@ -78,6 +91,9 @@ int main(void) {
                     case 7:vote[i].measured.count--;break;
                     case 8:vote[i].seq--;break;
                     case 9:vote[i].isolated=!before.isolated;break;
+                    case 10:vote[i].head_p40=false;break;
+                    case 11:vote[i].history_intact=false;break;
+                    case 12:vote[i].capture_ns--;break;
                 }
                 t=r;
                 assert(!dp_observe(&t,vote,3,10101,true));
@@ -89,8 +105,9 @@ int main(void) {
     assert(frame(&r));
     for(unsigned i=0;i<3;i++) sample[i].seq=vote[i].seq=2;
     put(4,2,2);put(10,1000,2);seal();
+    capture(11099500);
     assert(dp_frame(&r,vote,sample,3,packet,48,11000,11100,10,10,true,false,true));
-    assert(r.rx.old_upper[0]==4730 && r.comparison_per_mille[0]==85);
+    assert(r.rx.old_upper[0]==4730 && r.timer_compare[0]==136);
     r=fixture(0);
     sample[2].pickup_proven=false;
     assert(!frame(&r)); stopped(&r);

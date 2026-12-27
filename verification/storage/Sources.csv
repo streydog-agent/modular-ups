@@ -1,0 +1,18 @@
+id,document,url_or_path,basis_and_limit,authorized_J,status
+N,Nichicon LLS,https://www.nichicon.co.jp/english/series_items/catalog_pdf/e-lls.pdf,"Table 80 V 6800 µF, DF, leakage, endurance, shelf, temperature and frequency factors. No installed ESR, fresh charge leakage or lifetime guarantee",0,HOLD
+K,KEMET A4121 APL90,https://content.kemet.com/datasheets/KEM_A4121_APL90.pdf,"820 µF 80 V table, life tests, orientation and mounting. Resolve page one rated ripple versus endurance table no ripple",0,HOLD
+P,Panasonic FS-A,https://industrial.panasonic.com/cdbs/www-data/pdf/RDF0000/ABA0000C1255.pdf,"10 × 20 cases 1K181 1K221 1E122. 100 kHz impedance, rated ripple, 120 Hz DF, 20°C leakage, shelf and endurance",0,HOLD
+C,Cincon CQB100W8,https://www.cincon.com/productdownload/Datasheet-CQB100W8-series.pdf,"36S12N application and electrical values. Measure actual input π, leakage, startup, efficiency, BBM and stability",0,HOLD
+T,TI LM5170-Q1,https://www.ti.com/lit/ds/symlink/lm5170-q1.pdf,"VIN shutdown and standby, UVLO, VINX source. Confirm power at HV_LOCAL",0,HOLD
+V,Vishay LTO 100,https://www.vishay.com/docs/50051/lto100.pdf,"P1 package and electrical, p2 thermal, pp3–5 cold single pulse only, p7 numbering. Require exact code quotation and installed hot tolerance",0,HOLD
+S,Vishay WSLP,https://www.vishay.com/docs/30122/wslp.pdf,"2512 10 mΩ 3 W P70 option, TCR, derating and 2-terminal geometry. No stock assumption",0,HOLD
+D,Vishay D/CRCW,https://www.vishay.com/docs/20035/dcrcwe3.pdf,"2512 1 W P70 thermal and part designation. Require installed drift, hot pads and voltage rating",0,HOLD
+A,Panasonic GE DIP4 1 Form B,https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/8522/semi_eng_ge1b_aqy41_e.pdf,"AQY410EHAX 25°C on resistance, timings and leakage. Hot and fail-safe application not established",0,HOLD
+R,TI REF50xx,https://www.ti.com/lit/ds/symlink/ref5025.pdf,"Enhanced EIDR accuracy, drift, pinout, output capacitor and startup. New symbol and proof required",0,HOLD
+O,TI TLV3201,https://www.ti.com/lit/ds/symlink/tlv3201.pdf,"5 V input offset, bias, output swing and intrinsic hysteresis. Unknown total crossing and actual delay",0,HOLD
+L,TI REF35,https://www.ti.com/lit/ds/symlink/ref35.pdf,REF35250QDBVR accuracy and temperature drift for existing local dividers,0,HOLD
+M,TI LM4040,https://www.ti.com/lit/ds/symlink/lm4040.pdf,Current shunt reference. Use nominal only and explicit sensitivities,0,HOLD
+B,Compact native project,electronics/distribution/Assembly/Population.csv,"Apply fitted quantities and DNP, preserve open gates. SharedHead and SharedStation supersede older supply boundaries",0,HOLD
+E,Corrected energy envelope,verification/envelopes/README.md,Repeatable budget adverse cases. Previous static reserve is superseded,0,HOLD
+Q,Existing startup integrator,verification/start/model.py,Reuse midpoint selector model. Assumes ideal reverse blocks. No plant or hardware claim,0,HOLD
+I,Assembly cost,verification/cost/Basket.csv,Historical pricing basis excluding open functions. Requote exact quantities. R580 shortage in snapshot,0,HOLD

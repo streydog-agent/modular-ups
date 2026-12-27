@@ -1,0 +1,196 @@
+Sheet,Ref,Pin_order
+SensePeak,U98000,1=/SensePeak/TAIL 2=/SensePeak/SET 3=/SensePeak/LOW5 4=/SensePeak/SET
+SensePeak,R98000,1=/SensePeak/SET 2=/SensePeak/TAIL
+SensePeak,Q98000,1=/SensePeak/BIAS 2=/STN_RET_HIGH_CURRENT 3=/SensePeak/TAIL
+SensePeak,R98001,1=/SensePeak/BIAS 2=/STN_RET_HIGH_CURRENT
+SensePeak,X98000,1=/V5 2=/SensePeak/BIAS 3=/STN_RET_HIGH_CURRENT
+SensePeak,U98001,1=/L_IN 2=/SensePeak/DIV 3=/SensePeak/LOW5
+SensePeak,R98002,1=/L_IN 2=/SensePeak/DIV
+SensePeak,R98003,1=/SensePeak/DIV 2=/SensePeak/LOW5
+SensePeak,C98001,1=/L_IN 2=/SensePeak/LOW5
+SensePeak,U98002,1=/SensePeak/RAIL_OK 2=/SensePeak/LOW5 3=/L_IN 4=NC 5=/L_IN 6=/L_IN
+SensePeak,R98004,1=/SensePeak/RAIL_OK 2=/L_IN
+SensePeak,U98003,1=/SensePeak/REF4 2=/SensePeak/LOW5 3=/SensePeak/LOW5
+SensePeak,R98005,1=/L_IN 2=/SensePeak/REF4
+SensePeak,R98006,1=/SensePeak/REF4 2=/SensePeak/HALF
+SensePeak,R98007,1=/SensePeak/HALF 2=/SensePeak/LOW5
+SensePeak,R98008,1=/SensePeak/REF4 2=/SensePeak/REV
+SensePeak,R98009,1=/SensePeak/REV 2=/SensePeak/LOW5
+SensePeak,U98004,1=/SensePeak/P1_I 2=/SensePeak/P1_N 3=/SensePeak/P1_P 4=/SensePeak/LOW5 5=/L_IN 6=/L_IN 7=/SensePeak/P2_P 8=/SensePeak/P2_N 9=/SensePeak/P2_I 10=/L_IN
+SensePeak,U98005,1=/SensePeak/SUM_I 2=/SensePeak/SUM_N 3=/SensePeak/SUM_P 4=/SensePeak/LOW5 5=/L_IN 6=/L_IN 7=/SensePeak/HALF 8=/SensePeak/MID 9=/SensePeak/MID 10=/L_IN
+SensePeak,C98002,1=/L_IN 2=/SensePeak/LOW5
+SensePeak,C98004,1=/L_IN 2=/SensePeak/LOW5
+SensePeak,C98005,1=/L_IN 2=/SensePeak/LOW5
+SensePeak,R98010,1=BR_B1_K 2=/SensePeak/P1_PF
+SensePeak,R98011,1=/SensePeak/P1_PF 2=/SensePeak/P1_P
+SensePeak,R98012,1=/SensePeak/P1_P 2=/SensePeak/LOW5
+SensePeak,R98013,1=/SensePeak/P1_P 2=/SensePeak/MID
+SensePeak,R98014,1=BR_A1_K 2=/SensePeak/P1_NF
+SensePeak,R98015,1=/SensePeak/P1_NF 2=/SensePeak/P1_N
+SensePeak,R98016,1=/SensePeak/P1_N 2=/SensePeak/LOW5
+SensePeak,R98017,1=/SensePeak/P1_N 2=/SensePeak/P1_I
+SensePeak,C98010,1=/SensePeak/P1_PF 2=/SensePeak/P1_NF
+SensePeak,D98010,1=/SensePeak/P1_PF 2=/SensePeak/P1_PF 3=/SensePeak/P1_NF
+SensePeak,R98018,1=/SensePeak/REF4 2=/SensePeak/P1_TRIP
+SensePeak,R98019,1=/SensePeak/P1_TRIP 2=/SensePeak/P1_ADJ
+SensePeak,R98020,1=/SensePeak/P1_ADJ 2=/SensePeak/LOW5
+SensePeak,U98010,1=/SensePeak/P1_UP 2=/SensePeak/LOW5 3=/SensePeak/P1_TRIP 4=/SensePeak/P1_I 5=/L_IN
+SensePeak,C98011,1=/L_IN 2=/SensePeak/LOW5
+SensePeak,U98011,1=/SensePeak/P1_DN 2=/SensePeak/LOW5 3=/SensePeak/P1_I 4=/SensePeak/REV 5=/L_IN
+SensePeak,C98012,1=/L_IN 2=/SensePeak/LOW5
+SensePeak,R98030,1=BR_B2_K 2=/SensePeak/P2_PF
+SensePeak,R98031,1=/SensePeak/P2_PF 2=/SensePeak/P2_P
+SensePeak,R98032,1=/SensePeak/P2_P 2=/SensePeak/LOW5
+SensePeak,R98033,1=/SensePeak/P2_P 2=/SensePeak/MID
+SensePeak,R98034,1=BR_A2_K 2=/SensePeak/P2_NF
+SensePeak,R98035,1=/SensePeak/P2_NF 2=/SensePeak/P2_N
+SensePeak,R98036,1=/SensePeak/P2_N 2=/SensePeak/LOW5
+SensePeak,R98037,1=/SensePeak/P2_N 2=/SensePeak/P2_I
+SensePeak,C98030,1=/SensePeak/P2_PF 2=/SensePeak/P2_NF
+SensePeak,D98030,1=/SensePeak/P2_PF 2=/SensePeak/P2_PF 3=/SensePeak/P2_NF
+SensePeak,R98038,1=/SensePeak/REF4 2=/SensePeak/P2_TRIP
+SensePeak,R98039,1=/SensePeak/P2_TRIP 2=/SensePeak/P2_ADJ
+SensePeak,R98040,1=/SensePeak/P2_ADJ 2=/SensePeak/LOW5
+SensePeak,U98030,1=/SensePeak/P2_UP 2=/SensePeak/LOW5 3=/SensePeak/P2_TRIP 4=/SensePeak/P2_I 5=/L_IN
+SensePeak,C98031,1=/L_IN 2=/SensePeak/LOW5
+SensePeak,U98031,1=/SensePeak/P2_DN 2=/SensePeak/LOW5 3=/SensePeak/P2_I 4=/SensePeak/REV 5=/L_IN
+SensePeak,C98032,1=/L_IN 2=/SensePeak/LOW5
+SensePeak,R98050,1=/CSB1 2=/SensePeak/SUM_PF
+SensePeak,R98051,1=/SensePeak/SUM_PF 2=/SensePeak/SUM_PC
+SensePeak,R98060,1=/SensePeak/SUM_PC 2=/SensePeak/SUM_P
+SensePeak,D98051,1=/SensePeak/LOW5 2=/L_IN 3=/SensePeak/SUM_PC
+SensePeak,R98052,1=/SensePeak/SUM_P 2=/SensePeak/LOW5
+SensePeak,R98053,1=/SensePeak/SUM_P 2=/SensePeak/MID
+SensePeak,R98054,1=/CSA1 2=/SensePeak/SUM_NF
+SensePeak,R98055,1=/SensePeak/SUM_NF 2=/SensePeak/SUM_NC
+SensePeak,R98061,1=/SensePeak/SUM_NC 2=/SensePeak/SUM_N
+SensePeak,D98052,1=/SensePeak/LOW5 2=/L_IN 3=/SensePeak/SUM_NC
+SensePeak,R98056,1=/SensePeak/SUM_N 2=/SensePeak/LOW5
+SensePeak,R98057,1=/SensePeak/SUM_N 2=/SensePeak/SUM_I
+SensePeak,C98050,1=/SensePeak/SUM_PF 2=/SensePeak/SUM_NF
+SensePeak,D98050,1=/SensePeak/SUM_PF 2=/SensePeak/SUM_PF 3=/SensePeak/SUM_NF
+SensePeak,R98058,1=/SensePeak/REF4 2=/SensePeak/SUM_TRIP
+SensePeak,R98059,1=/SensePeak/SUM_TRIP 2=/SensePeak/LOW5
+SensePeak,U98050,1=/SensePeak/SUM_UP 2=/SensePeak/LOW5 3=/SensePeak/SUM_TRIP 4=/SensePeak/SUM_I 5=/L_IN
+SensePeak,C98051,1=/L_IN 2=/SensePeak/LOW5
+SensePeak,U98051,1=/SensePeak/SUM_DN 2=/SensePeak/LOW5 3=/SensePeak/SUM_I 4=/SensePeak/REV 5=/L_IN
+SensePeak,C98052,1=/L_IN 2=/SensePeak/LOW5
+SensePeak,X98050,1=/SensePeak/SUM_PF 2=/SensePeak/SUM_NF
+SensePeak,X98051,1=/SensePeak/SUM_PF 2=/SensePeak/SUM_NF
+SensePeak,U98080,1=/SensePeak/P1_UP 2=/SensePeak/LOW5 3=/SensePeak/P2_UP 4=/SensePeak/ALL_UP 5=/L_IN 6=/SensePeak/SUM_UP
+SensePeak,C98080,1=/L_IN 2=/SensePeak/LOW5
+SensePeak,U98081,1=/SensePeak/P1_DN 2=/SensePeak/LOW5 3=/SensePeak/P2_DN 4=/SensePeak/ALL_DN 5=/L_IN 6=/SensePeak/SUM_DN
+SensePeak,C98081,1=/L_IN 2=/SensePeak/LOW5
+SensePeak,U98082,1=/SensePeak/ALL_UP 2=/SensePeak/RAIL_OK 3=/SensePeak/DN_OK 4=/SensePeak/LOW5 5=/SensePeak/ALL_DN 6=/SensePeak/RAIL_OK 7=/SensePeak/UP_OK 8=/L_IN
+SensePeak,C98082,1=/L_IN 2=/SensePeak/LOW5
+SensePeak,U98083,1=/L_IN 2=/SensePeak/UP_OK 3=/SensePeak/DN_OK 4=/SensePeak/LOW5 5=/STN_RET_HIGH_CURRENT 6=M_DN 7=M_UP 8=/V5
+SensePeak,C98083,1=/L_IN 2=/SensePeak/LOW5
+SensePeak,C98084,1=/V5 2=/STN_RET_HIGH_CURRENT
+SenseHalt,R98100,1=M_UP 2=/STN_RET_HIGH_CURRENT
+SenseHalt,R98101,1=M_DN 2=/STN_RET_HIGH_CURRENT
+SenseHalt,X98100,1=/V5 2=/SenseHalt/PER1 3=/SenseHalt/PER2 4=/SenseHalt/ARM1 5=/SenseHalt/ARM2 6=/STN_RET_HIGH_CURRENT
+SenseHalt,R98102,1=/SenseHalt/PER1 2=/STN_RET_HIGH_CURRENT
+SenseHalt,R98103,1=/SenseHalt/PER2 2=/STN_RET_HIGH_CURRENT
+SenseHalt,R98104,1=/SenseHalt/ARM1 2=/STN_RET_HIGH_CURRENT
+SenseHalt,R98105,1=/SenseHalt/ARM2 2=/STN_RET_HIGH_CURRENT
+SenseHalt,U98110,1=M_UP 2=/STN_RET_HIGH_CURRENT 3=M_DN 4=/SenseHalt/CLR1 5=/V5 6=/SenseHalt/PER1
+SenseHalt,C98110,1=/V5 2=/STN_RET_HIGH_CURRENT
+SenseHalt,U98111,1=/SenseHalt/ARM1 2=/V5 3=NC 4=/STN_RET_HIGH_CURRENT 5=/SenseHalt/LAT1 6=/SenseHalt/CLR1 7=/V5 8=/V5
+SenseHalt,C98111,1=/V5 2=/STN_RET_HIGH_CURRENT
+SenseHalt,U98112,1=M_UP 2=/STN_RET_HIGH_CURRENT 3=M_DN 4=BR_PK1 5=/V5 6=/SenseHalt/LAT1
+SenseHalt,C98112,1=/V5 2=/STN_RET_HIGH_CURRENT
+SenseHalt,U98120,1=M_UP 2=/STN_RET_HIGH_CURRENT 3=M_DN 4=/SenseHalt/CLR2 5=/V5 6=/SenseHalt/PER2
+SenseHalt,C98120,1=/V5 2=/STN_RET_HIGH_CURRENT
+SenseHalt,U98121,1=/SenseHalt/ARM2 2=/V5 3=NC 4=/STN_RET_HIGH_CURRENT 5=/SenseHalt/LAT2 6=/SenseHalt/CLR2 7=/V5 8=/V5
+SenseHalt,C98121,1=/V5 2=/STN_RET_HIGH_CURRENT
+SenseHalt,U98122,1=M_UP 2=/STN_RET_HIGH_CURRENT 3=M_DN 4=BR_PK2 5=/V5 6=/SenseHalt/LAT2
+SenseHalt,C98122,1=/V5 2=/STN_RET_HIGH_CURRENT
+SenseHalt,X98130,1=/POST_KP 2=/POST_KN
+SenseHalt,X98131,1=/OUT_KP 2=/OUT_KN
+SensePack,R8401,1=/POST_KP 2=/SensePack/POST_P
+SensePack,R8402,1=/POST_KN 2=/SensePack/POST_N
+SensePack,U8401,1=/SensePack/POST_N 2=/STN_RET_HIGH_CURRENT 3=/STN_RET_HIGH_CURRENT 4=/STN_RET_HIGH_CURRENT 5=POST_I 6=/V3V3 7=/STN_RET_HIGH_CURRENT 8=/SensePack/POST_P
+SensePack,R8404,1=POST_I 2=POST_AVG
+SensePack,C8404,1=POST_AVG 2=/STN_RET_HIGH_CURRENT
+SensePack,U531,1=PACK_OC 2=/STN_RET_HIGH_CURRENT 3=POST_AVG 4=PACK_SET 5=/V3V3
+SensePack,X98200,1=POST_AVG 2=PACK_SET 3=PACK_OC
+SensePack,X98201,1=/V3V3 2=K_SAFE3 3=/STN_RET_HIGH_CURRENT
+SensePack,X98202,1=PACK_PWM 2=BR_REF
+SensePack,R8403,1=PACK_PWM 2=/STN_RET_HIGH_CURRENT
+SensePack,U8402,1=BR_REF 2=/STN_RET_HIGH_CURRENT 3=/STN_RET_HIGH_CURRENT 4=/SensePack/PACK_CHOP 5=/V3V3 6=PACK_PWM
+SensePack,R541,1=/SensePack/PACK_CHOP 2=PACK_SET
+SensePack,C537,1=PACK_SET 2=/STN_RET_HIGH_CURRENT
+SensePack,U98200,1=K_REF3 2=/STN_RET_HIGH_CURRENT 3=NC 4=/SensePack/INJ 5=K_SAFE3 6=K_INJECT
+SensePack,C98200,1=K_SAFE3 2=/STN_RET_HIGH_CURRENT
+SensePack,R98200,1=/SensePack/INJ 2=POST_AVG
+SensePack,X98203,1=/SensePack/SH_C 2=/SensePack/SNS_HI 3=/SensePack/SNS_LO
+SensePack,R401,1=/SensePack/SH_C 2=/SensePack/SNS_HI 3=/SensePack/SNS_LO 4=/PROT
+SensePack,U307,1=/SensePack/SNS_LO 2=/STN_RET_HIGH_CURRENT 3=/STN_RET_HIGH_CURRENT 4=/STN_RET_HIGH_CURRENT 5=IBAT_FAST 6=K_SAFE3 7=K_REF3 8=/SensePack/SNS_HI
+SensePack,X98204,1=IBAT_FAST 2=I_TRIP
+SensePack,U98201,1=/STN_RET_HIGH_CURRENT 2=/STN_RET_HIGH_CURRENT 3=K_SAFE3 4=K_SAFE3 5=NC 6=K_REF3
+SensePack,C98201,1=K_SAFE3 2=/STN_RET_HIGH_CURRENT
+SensePack,C98202,1=K_REF3 2=/STN_RET_HIGH_CURRENT
+SensePack,C98203,1=K_SAFE3 2=/STN_RET_HIGH_CURRENT
+SensePack,R98210,1=K_REF3 2=K_HIGH
+SensePack,R98211,1=K_HIGH 2=/STN_RET_HIGH_CURRENT
+SensePack,R98212,1=K_REF3 2=/SensePack/K_PILOT
+SensePack,R98213,1=/SensePack/K_PILOT 2=/STN_RET_HIGH_CURRENT
+SensePack,U98204,1=K_HIGH 2=/STN_RET_HIGH_CURRENT 3=/SensePack/K_PILOT 4=/SensePack/K_SEL 5=K_SAFE3 6=K_OPEN_A
+SensePack,C98204,1=K_SAFE3 2=/STN_RET_HIGH_CURRENT
+SensePack,U98205,1=/SensePack/K_SEL 2=/STN_RET_HIGH_CURRENT 3=/SensePack/K_PILOT 4=PROFILE_LIM 5=K_SAFE3 6=K_OPEN_B
+SensePack,C98205,1=K_SAFE3 2=/STN_RET_HIGH_CURRENT
+SensePack,R98214,1=PROFILE_LIM 2=/STN_RET_HIGH_CURRENT
+SensePack,R98215,1=K_REF3 2=/SensePack/K_MIN
+SensePack,R98216,1=/SensePack/K_MIN 2=/STN_RET_HIGH_CURRENT
+SensePack,U98208,1=I_TRIP 2=PROFILE_LIM 3=IBAT_FAST 4=/STN_RET_HIGH_CURRENT 5=IBAT_FAST 6=/SensePack/K_MIN 7=K_REV_OK 8=K_SAFE3
+SensePack,C98208,1=K_SAFE3 2=/STN_RET_HIGH_CURRENT
+SensePack,R98217,1=PROFILE_LIM 2=/SensePack/K_SHUNT
+SensePack,Q98200,1=K_INJECT 2=/STN_RET_HIGH_CURRENT 3=/SensePack/K_SHUNT
+SensePack,R98218,1=K_INJECT 2=/STN_RET_HIGH_CURRENT
+SenseProof,R98300,1=PACK_SET 2=/SenseProof/S_SET
+SenseProof,R98301,1=POST_AVG 2=/SenseProof/S_AVG
+SenseProof,R98302,1=POST_I 2=/SenseProof/S_POST
+SenseProof,R98303,1=IBAT_FAST 2=/SenseProof/S_CURRENT
+SenseProof,R98304,1=K_REF3 2=/SenseProof/S_REF
+SenseProof,R98305,1=BR_REF 2=/SenseProof/S_BR
+SenseProof,R98306,1=PROFILE_LIM 2=/SenseProof/S_LIMIT
+SenseProof,R98307,1=K_HIGH 2=/SenseProof/S_KEY
+SenseProof,X98300,1=/SenseProof/LOCAL_ID_OK 2=/SenseProof/LOCAL_PROFILE
+SenseProof,X98301,1=K_SAFE3 2=K_OPEN_A 3=K_OPEN_B
+SenseProof,R98310,1=/SenseProof/LOCAL_ID_OK 2=/STN_RET_HIGH_CURRENT
+SenseProof,R98311,1=/SenseProof/LOCAL_PROFILE 2=/STN_RET_HIGH_CURRENT
+SenseProof,R98312,1=K_OPEN_A 2=/STN_RET_HIGH_CURRENT
+SenseProof,R98313,1=K_OPEN_B 2=/STN_RET_HIGH_CURRENT
+SenseProof,R98314,1=PACK_PWM 2=/SenseProof/K_SENSE
+SenseProof,R98315,1=/SenseProof/K_SENSE 2=/STN_RET_HIGH_CURRENT
+SenseProof,U98300,1=/SenseProof/S_AVG 2=/SenseProof/S_POST 3=/STN_RET_HIGH_CURRENT 4=K_SAFE3 5=/SenseProof/S_CURRENT 6=/SenseProof/S_REF 7=/SenseProof/S_BR 8=/SenseProof/S_LIMIT 9=/SenseProof/LOCAL_PROFILE 10=K_OPEN_B 11=/SenseProof/S_KEY 12=/SenseProof/LOCAL_ID_OK 13=PACK_OC 14=I_TRIP 15=K_OPEN_A 16=/SenseProof/K_ENABLE 17=/SenseProof/K_WATCH 18=/SenseProof/K_ARM 19=/SenseProof/K_SENSE 20=K_INJECT 21=/SenseProof/K_CHAL 22=/SenseProof/PACK_VALID 23=NC 24=/SenseProof/S_SET 25=/STN_RET_HIGH_CURRENT
+SenseProof,C98300,1=K_SAFE3 2=/STN_RET_HIGH_CURRENT
+SenseProof,U98301,1=/SenseProof/K_UV_OK 2=/STN_RET_HIGH_CURRENT 3=/SenseProof/K_ENABLE 4=NC 5=K_SAFE3 6=K_SAFE3
+SenseProof,C98301,1=K_SAFE3 2=/STN_RET_HIGH_CURRENT
+SenseProof,R98316,1=/SenseProof/K_UV_OK 2=K_SAFE3
+SenseProof,R98317,1=/SenseProof/K_CHAL 2=/SenseProof/PROBE
+SenseProof,R98318,1=/SenseProof/PROBE 2=/STN_RET_HIGH_CURRENT
+SenseProof,X98302,1=/SenseProof/PROBE 2=PACK_PWM
+SenseProof,U98302,1=/STN_RET_HIGH_CURRENT 2=/SenseProof/K_WATCH 3=/SenseProof/K_UV_OK 4=/STN_RET_HIGH_CURRENT 5=/SenseProof/K_ALIVE 6=/SenseProof/K_C 7=/SenseProof/K_RC 8=K_SAFE3
+SenseProof,C98302,1=K_SAFE3 2=/STN_RET_HIGH_CURRENT
+SenseProof,R98319,1=K_SAFE3 2=/SenseProof/K_RC
+SenseProof,C98303,1=/SenseProof/K_RC 2=/SenseProof/K_C
+SenseProof,R98320,1=/SenseProof/K_WATCH 2=/STN_RET_HIGH_CURRENT
+SenseProof,R98321,1=/SenseProof/K_ARM 2=/STN_RET_HIGH_CURRENT
+SenseProof,U98305,1=NC 2=K_INJECT 3=/STN_RET_HIGH_CURRENT 4=/SenseProof/K_IDLE 5=K_SAFE3
+SenseProof,C98305,1=K_SAFE3 2=/STN_RET_HIGH_CURRENT
+SenseProof,U98306,1=NC 2=I_TRIP 3=/STN_RET_HIGH_CURRENT 4=/SenseProof/K_FWD_OK 5=K_SAFE3
+SenseProof,C98306,1=K_SAFE3 2=/STN_RET_HIGH_CURRENT
+SenseProof,U98307,1=/SenseProof/K_FWD_OK 2=/STN_RET_HIGH_CURRENT 3=K_REV_OK 4=/SenseProof/K_WITHIN 5=K_SAFE3 6=/SenseProof/PACK_OC_N
+SenseProof,C98307,1=K_SAFE3 2=/STN_RET_HIGH_CURRENT
+SenseProof,U98308,1=/SenseProof/K_IDLE 2=/STN_RET_HIGH_CURRENT 3=/SenseProof/LOCAL_ID_OK 4=/SenseProof/K_PERMIT 5=K_SAFE3 6=/SenseProof/LOCAL_PROFILE
+SenseProof,C98308,1=K_SAFE3 2=/STN_RET_HIGH_CURRENT
+SenseProof,U98309,1=/SenseProof/K_ALIVE 2=/STN_RET_HIGH_CURRENT 3=/SenseProof/K_WITHIN 4=/SenseProof/K_CLR_N 5=K_SAFE3 6=/SenseProof/K_PERMIT
+SenseProof,C98309,1=K_SAFE3 2=/STN_RET_HIGH_CURRENT
+SenseProof,U98310,1=/SenseProof/K_ARM 2=K_SAFE3 3=NC 4=/STN_RET_HIGH_CURRENT 5=/SenseProof/PACK_VALID 6=/SenseProof/K_CLR_N 7=K_SAFE3 8=K_SAFE3
+SenseProof,C98310,1=K_SAFE3 2=/STN_RET_HIGH_CURRENT
+SenseProof,R98322,1=/SenseProof/PACK_VALID 2=/STN_RET_HIGH_CURRENT
+SenseProof,R98323,1=/SenseProof/PACK_OC_N 2=/STN_RET_HIGH_CURRENT
+SenseProof,X98303,1=PACK_OC 2=/SenseProof/PACK_OC_N 3=/SenseProof/PACK_VALID
+SenseProof,X98304,1=/SenseProof/PACK_VALID 2=/STN_RET_HIGH_CURRENT
+SenseProof,R98324,1=/SenseProof/K_ENABLE 2=/STN_RET_HIGH_CURRENT

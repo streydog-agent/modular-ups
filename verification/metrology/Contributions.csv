@@ -1,0 +1,25 @@
+branch,sign,post,R9670,R9672,R8400,R501,R591,R592,R502,direction,authorized_J,status
+battery-side TVS or bias,1,1,0,0,0,0,0,0,0,positive_test,0,HOLD
+battery-side TVS or bias,-1,-1,0,0,0,0,0,0,0,fault_only,0,HOLD
+BREF F9673,1,1,1,0,0,0,0,0,0,positive_test,0,HOLD
+BREF F9673,-1,-1,-1,0,0,0,0,0,0,fault_only,0,HOLD
+Q9674 POST bias,1,1,1,0,0,0,0,0,0,positive_test,0,HOLD
+Q9674 POST bias,-1,-1,-1,0,0,0,0,0,0,fault_only,0,HOLD
+starter or ARM load,1,1,1,1,0,0,0,0,0,positive_test,0,HOLD
+starter or ARM load,-1,-1,-1,-1,0,0,0,0,0,fault_only,0,HOLD
+PROT or BOOST_IN storage,1,1,1,0,1,0,0,0,0,positive_test,0,HOLD
+PROT or BOOST_IN storage,-1,-1,-1,0,-1,0,0,0,0,fault_only,0,HOLD
+L_IN floating bias,1,1,1,0,1,1,0,0,0,positive_test,0,HOLD
+L_IN floating bias,-1,-1,-1,0,-1,-1,0,0,0,fault_only,0,HOLD
+phase 1 source,1,1,1,0,1,1,1,0,0,positive_test,0,HOLD
+phase 1 source,-1,-1,-1,0,-1,-1,-1,0,0,fault_only,0,HOLD
+phase 2 source,1,1,1,0,1,1,0,1,0,positive_test,0,HOLD
+phase 2 source,-1,-1,-1,0,-1,-1,0,-1,0,fault_only,0,HOLD
+input capacitor to PH1,1,0,0,0,0,1,1,0,0,positive_test,0,HOLD
+input capacitor to PH1,-1,0,0,0,0,-1,-1,0,0,fault_only,0,HOLD
+interphase circulation,1,0,0,0,0,0,1,-1,0,positive_test,0,HOLD
+interphase circulation,-1,0,0,0,0,0,-1,1,0,fault_only,0,HOLD
+D504 output only,1,0,0,0,0,0,0,0,1,positive_test,0,HOLD
+D504 output only,-1,0,0,0,0,0,0,0,-1,fault_only,0,HOLD
+local dump or HV store,1,0,0,0,0,0,0,0,0,positive_test,0,HOLD
+local dump or HV store,-1,0,0,0,0,0,0,0,0,fault_only,0,HOLD

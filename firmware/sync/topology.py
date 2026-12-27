@@ -101,6 +101,7 @@ def audit(tmp,name,source):
           ('J7614',1,'RET_OK'),('J7608',1,'PROOF_OK'),('U707',2,'FDCAN_TX'),('U707',3,'FDCAN_RX')]:
             check(ref,i,x)
     elif name=='ClockHead':
+        sequence('U3805','XO_10M CLK_RST CLK_2 CLK_2 - - CLK_10 HEAD_RET - CLK_TX - CLK_20 CLK_20 CLK_RST CLK_10 CLK3_H'.split())
         sequence('U3801','CLK3_H HEAD_RET - CLK3_H CLK3_H CLK_TX - HEAD_RET CLK_R_ISO - - CLK_A CLK_B - CLK_R_ISO CLK5_ISO'.split())
         sequence('J3801','CLK5_ISO CLK_A CLK_B CLK_R_ISO'.split())
         sequence('J3804','CLK3_H HEAD_RET CLK_RST'.split())

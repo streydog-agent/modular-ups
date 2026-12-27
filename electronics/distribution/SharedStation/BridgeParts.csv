@@ -1,0 +1,350 @@
+Ref,Candidate_MPN,Units_per_station,Grade_or_task,Status,Role,Sheet,Value,Package,Source
+U501,LM5170QPHPRQ1,1,PHP-48 + EP,HOLD,Original two-phase controller,BridgeCore,LM5170-Q1,PHP-48 + EP,https://www.ti.com/lit/ds/symlink/lm5170-q1.pdf
+X99200,EXISTING,0,Interface,HOLD,U501 original ramp pickup and hardware protections,BridgeCore,Power • unchanged,Interface,
+X99201,EXISTING,0,Interface,HOLD,"Preserve bootstrap, decoupling and telemetry. One clock only",BridgeCore,Power • drives,Interface,
+X99202,EXISTING,0,Interface,HOLD,"Enable, soft-start and analog command interfaces. No jumper fitted",BridgeCore,Open JP602,Interface,
+X99203,EXISTING,0,Interface,HOLD,Keep U8221 selector and U618 amplifier. CMD_F to U618 input,BridgeCore,Control • U617,Interface,
+R8221,RT0603BRD073K92L,1,0603,HOLD,Retain on Control,BridgeCore,3k92,0603,
+C8223,C0603C104K5RACTU,1,0603,HOLD,Replace 470n. Require effective ±20%,BridgeCore,100n 50V,0603,https://content.kemet.com/datasheets/KEM_C1002_X7R_SMD.pdf
+R529,RC0603JR-070RL,1,0603,HOLD,Original single analog star,BridgeCore,0R,0603,
+C514,C0603C223K5RACTU,1,0603,HOLD,Fresh-low soft start,BridgeCore,22n 50V,0603,https://content.kemet.com/datasheets/KEM_C1002_X7R_SMD.pdf
+C601,C0603C221J5GACTU,1,0603,HOLD,Keep command bypass,BridgeCore,220p C0G,0603,https://content.kemet.com/datasheets/KEM_C1003_C0G_SMD.pdf
+D507,STTH8R04G-TR,1,D2PAK,HOLD,Emergency rectification at independent Q503/Q603 tap,BridgeCore,STTH8R04G,D2PAK,https://www.st.com/resource/en/datasheet/stth8r04.pdf
+X99204,EXISTING,0,Interface,HOLD,U501 high leg goes through D503 which stays on the root. A physical open needs its own test,BridgeCore,D503 • existing,Interface,
+R591,CSS4J-4026K-5L00F,1,4026 Kelvin,HOLD,Separate high-current lands from the current sense exits,BridgeCore,5m • 4T,4026 Kelvin,
+R571,RT0603BRD071RL,1,0603,HOLD,Retain Kelvin pair,BridgeCore,1R,0603,
+R572,RT0603BRD071RL,1,0603,HOLD,Retain Kelvin pair,BridgeCore,1R,0603,
+C521,C0603C104K5RACTU,1,0603,HOLD,Retain differential filter. Measure shunt ESL,BridgeCore,100n 50V,0603,https://content.kemet.com/datasheets/KEM_C1002_X7R_SMD.pdf
+L501,AGP2923-103KL,1,AGP2923,HOLD,"Blades solder to slots, four mechanical pins insulated",BridgeCore,10uH direct,AGP2923,https://www.coilcraft.com/getmedia/6fe93cdb-fea1-4ec7-9fa6-c6c063686989/agp2923.pdf
+Q502,BSC035N10NS5ATMA1,1,TDSON-8,HOLD,Low side,BridgeCore,BSC035N10NS5,TDSON-8,
+Q503,BSC035N10NS5ATMA1,1,TDSON-8,HOLD,Synchronous rectifier and freewheel,BridgeCore,BSC035N10NS5,TDSON-8,
+D502,SMCJ54A-E3/57T,1,SMC,HOLD,Replace SMB placeholder. Off-state clamp,BridgeCore,SMCJ54A,SMC,https://www.vishay.com/docs/88394/smcj.pdf
+R528,RC0603FR-07196RL,1,0603,HOLD,Loop retune,BridgeCore,196R,0603,
+C516,C1206C334K5RACTU,1,1206,HOLD,Loop retune. Screen actual biased capacitance,BridgeCore,330n 50V,1206,https://content.kemet.com/datasheets/KEM_C1002_X7R_SMD.pdf
+C517,C0603C102J5GACTU,1,0603,HOLD,Loop HF pole,BridgeCore,1n C0G,0603,https://content.kemet.com/datasheets/KEM_C1003_C0G_SMD.pdf
+U99210,UCC27511ADBVR,1,DBV-6,HOLD,Active veto downstream of LO1,BridgeCore,UCC27511A,DBV-6,https://www.ti.com/lit/ds/symlink/ucc27511a.pdf
+R99210,RC0805FR-072R2L,1,0805,HOLD,Local bias isolation,BridgeCore,2R2,0805,
+C99210,C0805C475K3RACTU,1,0805,HOLD,Local bypass,BridgeCore,4u7 25V,0805,https://content.kemet.com/datasheets/KEM_C1002_X7R_SMD.pdf
+C99211,C0603C104K5RACTU,1,0603,HOLD,Local bypass,BridgeCore,100n 50V,0603,https://content.kemet.com/datasheets/KEM_C1002_X7R_SMD.pdf
+R512,RC0805FR-072R2L,1,0805,HOLD,Move from direct U501 LO to UCC rise,BridgeCore,2R2,0805,
+R99211,RC0805JR-070RL,1,0805,HOLD,Fast sink. Prove ringing and overshoot,BridgeCore,0R,0805,
+R514,RC0805FR-0710KL,1,0805,HOLD,Retain low gate default,BridgeCore,10k,0805,
+R513,RC0805FR-072R2L,1,0805,HOLD,Keep direct high gate path,BridgeCore,2R2,0805,
+R515,RC0805FR-0710KL,1,0805,HOLD,Keep high gate default,BridgeCore,10k,0805,
+X99210,EXISTING,0,Interface,HOLD,#44 own Kelvin path and direct-edge witness,BridgeCore,HARD LIMIT 1,Interface,
+R99212,RC0603FR-0710KL,1,0603,HOLD,Hold driver input low on loss of U501,BridgeCore,10k,0603,
+R592,CSS4J-4026K-5L00F,1,4026 Kelvin,HOLD,Separate high-current lands from the current sense exits,BridgeCore,5m • 4T,4026 Kelvin,
+R671,RT0603BRD071RL,1,0603,HOLD,Retain Kelvin pair,BridgeCore,1R,0603,
+R672,RT0603BRD071RL,1,0603,HOLD,Retain Kelvin pair,BridgeCore,1R,0603,
+C621,C0603C104K5RACTU,1,0603,HOLD,Retain differential filter. Measure shunt ESL,BridgeCore,100n 50V,0603,https://content.kemet.com/datasheets/KEM_C1002_X7R_SMD.pdf
+L502,AGP2923-103KL,1,AGP2923,HOLD,"Blades solder to slots, four mechanical pins insulated",BridgeCore,10uH direct,AGP2923,https://www.coilcraft.com/getmedia/6fe93cdb-fea1-4ec7-9fa6-c6c063686989/agp2923.pdf
+Q602,BSC035N10NS5ATMA1,1,TDSON-8,HOLD,Low side,BridgeCore,BSC035N10NS5,TDSON-8,
+Q603,BSC035N10NS5ATMA1,1,TDSON-8,HOLD,Synchronous rectifier and freewheel,BridgeCore,BSC035N10NS5,TDSON-8,
+D602,SMCJ54A-E3/57T,1,SMC,HOLD,Replace SMB placeholder. Off-state clamp,BridgeCore,SMCJ54A,SMC,https://www.vishay.com/docs/88394/smcj.pdf
+R628,RC0603FR-07196RL,1,0603,HOLD,Loop retune,BridgeCore,196R,0603,
+C616,C1206C334K5RACTU,1,1206,HOLD,Loop retune. Screen actual biased capacitance,BridgeCore,330n 50V,1206,https://content.kemet.com/datasheets/KEM_C1002_X7R_SMD.pdf
+C520,C0603C102J5GACTU,1,0603,HOLD,Loop HF pole,BridgeCore,1n C0G,0603,https://content.kemet.com/datasheets/KEM_C1003_C0G_SMD.pdf
+U99220,UCC27511ADBVR,1,DBV-6,HOLD,Active veto downstream of LO2,BridgeCore,UCC27511A,DBV-6,https://www.ti.com/lit/ds/symlink/ucc27511a.pdf
+R99220,RC0805FR-072R2L,1,0805,HOLD,Local bias isolation,BridgeCore,2R2,0805,
+C99220,C0805C475K3RACTU,1,0805,HOLD,Local bypass,BridgeCore,4u7 25V,0805,https://content.kemet.com/datasheets/KEM_C1002_X7R_SMD.pdf
+C99221,C0603C104K5RACTU,1,0603,HOLD,Local bypass,BridgeCore,100n 50V,0603,https://content.kemet.com/datasheets/KEM_C1002_X7R_SMD.pdf
+R612,RC0805FR-072R2L,1,0805,HOLD,Move from direct U501 LO to UCC rise,BridgeCore,2R2,0805,
+R99221,RC0805JR-070RL,1,0805,HOLD,Fast sink. Prove ringing and overshoot,BridgeCore,0R,0805,
+R614,RC0805FR-0710KL,1,0805,HOLD,Retain low gate default,BridgeCore,10k,0805,
+R613,RC0805FR-072R2L,1,0805,HOLD,Keep direct high gate path,BridgeCore,2R2,0805,
+R615,RC0805FR-0710KL,1,0805,HOLD,Keep high gate default,BridgeCore,10k,0805,
+X99220,EXISTING,0,Interface,HOLD,#44 own Kelvin path and direct-edge witness,BridgeCore,HARD LIMIT 2,Interface,
+R99222,RC0603FR-0710KL,1,0603,HOLD,Hold driver input low on loss of U501,BridgeCore,10k,0603,
+X99300,EXISTING,0,Interface,HOLD,Fast default-low permits. Each depends on both phases and signed aggregate. No strap,BridgeHalt,#44 CURRENT,Interface,
+R99301,RC0603FR-0710KL,1,0603,HOLD,Missing source inhibits,BridgeHalt,10k,0603,
+R99302,RC0603FR-0710KL,1,0603,HOLD,Missing source inhibits,BridgeHalt,10k,0603,
+R99303,RC0603FR-0747KL,1,0603,HOLD,Local open defaults low,BridgeHalt,47k,0603,
+R99304,RC0603FR-0747KL,1,0603,HOLD,Local open defaults low,BridgeHalt,47k,0603,
+R99310,RC0603FR-0718KL,1,0603,HOLD,Passive inhibit,BridgeHalt,18k,0603,
+D99310,BAT54C-7-F,1,SOT-23,HOLD,"Direct fast veto at receiver, common cathode",BridgeHalt,BAT54C,SOT-23,https://www.diodes.com/assets/Datasheets/BAT54_A_C_S.pdf
+R99311,RC0603FR-07680RL,1,0603,HOLD,Diodes override the slow low-state path,BridgeHalt,680R,0603,
+Q99310,BSS138W-7-F,1,SOT-323,HOLD,Require permission A,BridgeHalt,BSS138W,SOT-323,https://www.diodes.com/assets/Datasheets/BSS138W.pdf
+Q99311,BSS138W-7-F,1,SOT-323,HOLD,Require permission B,BridgeHalt,BSS138W,SOT-323,https://www.diodes.com/assets/Datasheets/BSS138W.pdf
+R99320,RC0603FR-0718KL,1,0603,HOLD,Passive inhibit,BridgeHalt,18k,0603,
+D99320,BAT54C-7-F,1,SOT-23,HOLD,"Direct fast veto at receiver, common cathode",BridgeHalt,BAT54C,SOT-23,https://www.diodes.com/assets/Datasheets/BAT54_A_C_S.pdf
+R99321,RC0603FR-07680RL,1,0603,HOLD,Diodes override the slow low-state path,BridgeHalt,680R,0603,
+Q99320,BSS138W-7-F,1,SOT-323,HOLD,Require permission A,BridgeHalt,BSS138W,SOT-323,https://www.diodes.com/assets/Datasheets/BSS138W.pdf
+Q99321,BSS138W-7-F,1,SOT-323,HOLD,Require permission B,BridgeHalt,BSS138W,SOT-323,https://www.diodes.com/assets/Datasheets/BSS138W.pdf
+R99330,RC0603FR-074K7L,1,0603,HOLD,Passive inhibit,BridgeHalt,4k7,0603,
+Q99330,BSS138W-7-F,1,SOT-323,HOLD,Require permission A,BridgeHalt,BSS138W,SOT-323,https://www.diodes.com/assets/Datasheets/BSS138W.pdf
+Q99331,BSS138W-7-F,1,SOT-323,HOLD,Require permission B,BridgeHalt,BSS138W,SOT-323,https://www.diodes.com/assets/Datasheets/BSS138W.pdf
+Q99340,BSS138W-7-F,1,SOT-323,HOLD,Remove drive and suppress stale analog state,BridgeHalt,BSS138W,SOT-323,https://www.diodes.com/assets/Datasheets/BSS138W.pdf
+Q99341,BSS138W-7-F,1,SOT-323,HOLD,Remove drive and suppress stale analog state,BridgeHalt,BSS138W,SOT-323,https://www.diodes.com/assets/Datasheets/BSS138W.pdf
+Q99342,BSS138W-7-F,1,SOT-323,HOLD,Remove drive and suppress stale analog state,BridgeHalt,BSS138W,SOT-323,https://www.diodes.com/assets/Datasheets/BSS138W.pdf
+Q99343,BSS138W-7-F,1,SOT-323,HOLD,Remove drive and suppress stale analog state,BridgeHalt,BSS138W,SOT-323,https://www.diodes.com/assets/Datasheets/BSS138W.pdf
+Q99344,BSS138W-7-F,1,SOT-323,HOLD,Remove drive and suppress stale analog state,BridgeHalt,BSS138W,SOT-323,https://www.diodes.com/assets/Datasheets/BSS138W.pdf
+X99305,EXISTING,0,Interface,HOLD,Independent actual-off evidence,BridgeHalt,MONITOR,Interface,
+X99306,EXISTING,0,Interface,HOLD,Require both storage nodes discharged,BridgeHalt,MEMORY,Interface,
+X99307,EXISTING,0,Interface,HOLD,Actual IN− checks and reference,BridgeHalt,VETO,Interface,
+U99000,TPS26601RHFR,1,RHF-24,HOLD,X9602 guard. Open MODE for latched electronic breaker,BridgeGuardA,TPS26601,RHF-24,https://www.ti.com/lit/ds/symlink/tps2660.pdf
+R99000,RC0603FR-0710KL,1,0603,HOLD,High UVLO input. POR applies,BridgeGuardA,10k,0603,
+R99001,RT0603BRD0734K8L,1,0603,HOLD,OV arm,BridgeGuardA,34k8,0603,
+R99002,RT0603BRD0710KL,1,0603,HOLD,OV arm,BridgeGuardA,10k,0603,
+U99001,LM4040A25IDBZR,1,DBZ-3,HOLD,Protect OVP input above trip. Float star pin,BridgeGuardA,LM4040-2.5,DBZ-3,https://www.ti.com/lit/ds/symlink/lm4040.pdf
+R99003,RC0603FR-07118KL,1,0603,HOLD,Target 102 mA overload. Qualify tolerance,BridgeGuardA,118k,0603,
+C99000,C0603C104K5RACTU,1,0603,HOLD,Limit startup slew,BridgeGuardA,100n 50V,0603,https://content.kemet.com/datasheets/KEM_C1002_X7R_SMD.pdf
+C99001,C1206C105K1RACTU,1,1206,HOLD,Fused input,BridgeGuardA,1u 100V,1206,https://content.kemet.com/datasheets/KEM_C1002_X7R_SMD.pdf
+C99002,C1206C105K1RACTU,1,1206,HOLD,Output bypass before reverse block,BridgeGuardA,1u 100V,1206,https://content.kemet.com/datasheets/KEM_C1002_X7R_SMD.pdf
+R99004,RC0603FR-0747KL,1,0603,HOLD,"Retained pullup, open-drain eFuse flag",BridgeGuardA,47k,0603,
+R99005,RC0603FR-07100KL,1,0603,HOLD,Bleed only this feed,BridgeGuardA,100k,0603,
+D99000,DFLS1100Q-7,1,PowerDI-123,HOLD,Block return to a dead feeder,BridgeGuardA,DFLS1100Q,PowerDI-123,
+R99006,RC1206FR-07120RL,1,1206,HOLD,Limit high fault,BridgeGuardA,120R,1206,
+R99007,RC1206FR-07120RL,1,1206,HOLD,Limit high fault,BridgeGuardA,120R,1206,
+C99003,C1206C106K3RACTU,1,1206,HOLD,Local bypass,BridgeGuardA,10u 25V,1206,https://content.kemet.com/datasheets/KEM_C1002_X7R_SMD.pdf
+R99008,RC0603FR-07100KL,1,0603,HOLD,Passive drain after loss,BridgeGuardA,100k,0603,
+D99001,DFLS1100Q-7,1,PowerDI-123,HOLD,Block return to a dead feeder,BridgeGuardA,DFLS1100Q,PowerDI-123,
+R99009,RC1206FR-07120RL,1,1206,HOLD,Limit high fault,BridgeGuardA,120R,1206,
+R99010,RC1206FR-07120RL,1,1206,HOLD,Limit high fault,BridgeGuardA,120R,1206,
+C99004,C1206C106K3RACTU,1,1206,HOLD,Local bypass,BridgeGuardA,10u 25V,1206,https://content.kemet.com/datasheets/KEM_C1002_X7R_SMD.pdf
+R99011,RC0603FR-07100KL,1,0603,HOLD,Passive drain after loss,BridgeGuardA,100k,0603,
+C99005,C1206C106K3RACTU,1,1206,HOLD,Local bypass,BridgeGuardA,10u 25V,1206,https://content.kemet.com/datasheets/KEM_C1002_X7R_SMD.pdf
+R7801,RT0603BRD07178KL,1,0603,HOLD,First input arm,BridgeGuardA,178k,0603,
+R7802,RT0603BRD07137KL,1,0603,HOLD,Second input arm,BridgeGuardA,137k,0603,
+R7803,RT0603BRD0720KL,1,0603,HOLD,1:16.75 nominal,BridgeGuardA,20k,0603,
+C7801,C0603C101J1GACTU,1,0603,HOLD,Across both input arms,BridgeGuardA,100p C0G,0603,https://content.kemet.com/datasheets/KEM_C1003_C0G_SMD.pdf
+C7802,C0603C152J5GACTU,1,0603,HOLD,Local bypass,BridgeGuardA,1n5 C0G,0603,https://content.kemet.com/datasheets/KEM_C1003_C0G_SMD.pdf
+C99006,C0603C680J5GACTU,1,0603,HOLD,Trim to 1575 pF installed,BridgeGuardA,68p C0G,0603,https://content.kemet.com/datasheets/KEM_C1003_C0G_SMD.pdf
+U7802,REF35300QDBVR,1,DBV-6,HOLD,Independent datum,BridgeGuardA,REF35300,DBV-6,https://www.ti.com/lit/ds/symlink/ref35.pdf
+C7804,C0805C475K3RACTU,1,0805,HOLD,Local bypass,BridgeGuardA,4u7 25V,0805,https://content.kemet.com/datasheets/KEM_C1002_X7R_SMD.pdf
+C7805,C1206C105K1RACTU,1,1206,HOLD,Local bypass,BridgeGuardA,1u 100V,1206,https://content.kemet.com/datasheets/KEM_C1002_X7R_SMD.pdf
+U7801,TLV3201AIDBVR,1,DBV-5,HOLD,Set rising edge on local OV,BridgeGuardA,TLV3201A,DBV-5,https://www.ti.com/lit/ds/symlink/tlv3201.pdf
+C7803,C0603C104K5RACTU,1,0603,HOLD,Local bypass,BridgeGuardA,100n 50V,0603,https://content.kemet.com/datasheets/KEM_C1002_X7R_SMD.pdf
+R99012,RT0603BRD07133KL,1,0603,HOLD,Set operating point,BridgeGuardA,133k,0603,
+R99013,RT0603BRD0710KL,1,0603,HOLD,Set operating point,BridgeGuardA,10k,0603,
+R99014,RT0603BRD0797K6L,1,0603,HOLD,Set operating point,BridgeGuardA,97k6,0603,
+R99015,RT0603BRD0710KL,1,0603,HOLD,Set operating point,BridgeGuardA,10k,0603,
+R99016,RT0603BRD07200KL,1,0603,HOLD,Set operating point,BridgeGuardA,200k,0603,
+R99017,RT0603BRD0710KL,1,0603,HOLD,Set operating point,BridgeGuardA,10k,0603,
+U99002,TLV3202AIDGKR,1,VSSOP-8,HOLD,In-window only if both high,BridgeGuardA,TLV3202A,VSSOP-8,https://www.ti.com/lit/ds/symlink/tlv3202.pdf
+C99007,C0603C104K5RACTU,1,0603,HOLD,Local bypass,BridgeGuardA,100n 50V,0603,https://content.kemet.com/datasheets/KEM_C1002_X7R_SMD.pdf
+R99018,RT0603BRD07470KL,1,0603,HOLD,Set operating point,BridgeGuardA,470k,0603,
+R99019,RT0603BRD0710KL,1,0603,HOLD,Set operating point,BridgeGuardA,10k,0603,
+U99003,TLV3202AIDGKR,1,VSSOP-8,HOLD,In-window only if both high,BridgeGuardA,TLV3202A,VSSOP-8,https://www.ti.com/lit/ds/symlink/tlv3202.pdf
+C99008,C0603C104K5RACTU,1,0603,HOLD,Local bypass,BridgeGuardA,100n 50V,0603,https://content.kemet.com/datasheets/KEM_C1002_X7R_SMD.pdf
+U99004,TPS3840DL35DBVR,1,DBV-5,HOLD,Startup hold and local bias veto,BridgeGuardA,TPS3840DL35,DBV-5,https://www.ti.com/lit/ds/symlink/tps3840.pdf
+C99009,C0603C104K5RACTU,1,0603,HOLD,Local bypass,BridgeGuardA,100n 50V,0603,https://content.kemet.com/datasheets/KEM_C1002_X7R_SMD.pdf
+R99020,RC0603FR-0747KL,1,0603,HOLD,Local supervisor open drain,BridgeGuardA,47k,0603,
+C99010,C0603C104K5RACTU,1,0603,HOLD,Startup dwell,BridgeGuardA,100n 50V,0603,https://content.kemet.com/datasheets/KEM_C1002_X7R_SMD.pdf
+U7803,SN74HCS21PWR,1,TSSOP-14,HOLD,Independent supply checks and asynchronous disable,BridgeGuardA,SN74HCS21,TSSOP-14,https://www.ti.com/lit/ds/symlink/sn74hcs21.pdf
+C7806,C0603C104K5RACTU,1,0603,HOLD,Local bypass,BridgeGuardA,100n 50V,0603,https://content.kemet.com/datasheets/KEM_C1002_X7R_SMD.pdf
+U99005,SN74HCS21PWR,1,TSSOP-14,HOLD,"Held bias, electronic breaker and local VCC",BridgeGuardA,SN74HCS21,TSSOP-14,https://www.ti.com/lit/ds/symlink/sn74hcs21.pdf
+C99011,C0603C104K5RACTU,1,0603,HOLD,Local bypass,BridgeGuardA,100n 50V,0603,https://content.kemet.com/datasheets/KEM_C1002_X7R_SMD.pdf
+U7804,SN74HCS74PWR,1,TSSOP-14,HOLD,First arm then independent OV memory,BridgeGuardA,SN74HCS74,TSSOP-14,https://www.ti.com/lit/ds/symlink/sn74hcs74.pdf
+C7807,C0603C104K5RACTU,1,0603,HOLD,Local bypass,BridgeGuardA,100n 50V,0603,https://content.kemet.com/datasheets/KEM_C1002_X7R_SMD.pdf
+X99000,EXISTING,0,Interface,HOLD,"#44 physical release edge, hard health and independent test readback",BridgeGuardA,ARM A,Interface,
+R99021,RC0603FR-0710KL,1,0603,HOLD,Edge default low,BridgeGuardA,10k,0603,
+R99022,RC0603FR-0710KL,1,0603,HOLD,Health absent inhibits,BridgeGuardA,10k,0603,
+R99023,RC0603FR-0747KL,1,0603,HOLD,Local enable default low,BridgeGuardA,47k,0603,
+Q99000,BSS138W-7-F,1,SOT-323,HOLD,Pull down only after arm. Retire three legacy pullups,BridgeGuardA,BSS138W,SOT-323,https://www.diodes.com/assets/Datasheets/BSS138W.pdf
+R99024,RC0603FR-0710KL,1,0603,HOLD,"Positive trip at X9620, biased on receiver side",BridgeGuardA,10k,0603,
+U99006,LTC6993HS6-1#TRPBF,1,TSOT-23-6,HOLD,Non-retriggerable positive pulse. DIV code zero,BridgeGuardA,LTC6993-1,TSOT-23-6,https://www.analog.com/media/en/technical-documentation/data-sheets/69931234fc.pdf
+C99012,C0603C104K5RACTU,1,0603,HOLD,Local bypass,BridgeGuardA,100n 50V,0603,https://content.kemet.com/datasheets/KEM_C1002_X7R_SMD.pdf
+R99025,RC0603FR-07604KL,1,0603,HOLD,12.08 us nominal. Test actual interval,BridgeGuardA,604k,0603,
+R7824,RC0603FR-0710KL,1,0603,HOLD,No trigger on floating input,BridgeGuardA,10k,0603,
+U7821,UCC27511ADBVR,1,DBV-6,HOLD,Single timed dump,BridgeGuardA,UCC27511A,DBV-6,https://www.ti.com/lit/ds/symlink/ucc27511a.pdf
+C7821,C0603C104K5RACTU,1,0603,HOLD,Local bypass,BridgeGuardA,100n 50V,0603,https://content.kemet.com/datasheets/KEM_C1002_X7R_SMD.pdf
+C7822,C0805C475K3RACTU,1,0805,HOLD,Local bypass,BridgeGuardA,4u7 25V,0805,https://content.kemet.com/datasheets/KEM_C1002_X7R_SMD.pdf
+R7821,RC0805FR-072R2L,1,0805,HOLD,Pulse turn-on,BridgeGuardA,2R2,0805,
+R7822,CRCW080524R9FKEA,1,0805,HOLD,Turn-off 50–200 ns. Require ±1% installed,BridgeGuardA,24R9,0805,https://www.vishay.com/doc?20035
+R7823,RC0603FR-0710KL,1,0603,HOLD,Passive gate off,BridgeGuardA,10k,0603,
+Q7801,BSC035N10NS5ATMA1,1,TDSON-8,HOLD,Independent dump pass device,BridgeGuardA,BSC035N10NS5,TDSON-8,
+D99002,STPS5H100B-TR,1,DPAK,HOLD,Return dump loop energy on opening. Cathode tab at launch,BridgeGuardA,STPS5H100B,DPAK,https://www.st.com/resource/en/datasheet/stps5h100.pdf
+RD7801,D2TO035C3R300JTE3,1,TO-263,HOLD,Single pulse only. Isolate from sink,BridgeGuardA,3R3 35W,TO-263,https://www.vishay.com/docs/51058/d2to35.pdf
+J7801,COPPER,0,Insulated pad,HOLD,Fused logic pickup,BridgeGuardA,OVP5_A,Insulated pad,
+J7802,COPPER,0,Insulated pad,HOLD,Independent logic return,BridgeGuardA,COM,Insulated pad,
+J7803,COPPER,0,Insulated pad,HOLD,Trip at receiving bias,BridgeGuardA,OVP_A,Insulated pad,
+J7804,COPPER,0,Insulated pad,HOLD,Replace old negative clear with an independent positive edge,BridgeGuardA,EDGE A,Insulated pad,
+J7823,COPPER,0,Force tab,HOLD,Dedicated launch for the dump resistor,BridgeGuardA,HOT A,Force tab,
+J7824,COPPER,0,Force tab,HOLD,Dedicated return to this one MOSFET,BridgeGuardA,SW A,Force tab,
+J7821,COPPER,0,Insulated pad,HOLD,Feed two separate local hold branches,BridgeGuardA,RET10,Insulated pad,
+J7822,COPPER,0,Insulated pad,HOLD,Driver supply return,BridgeGuardA,COM,Insulated pad,
+X99005,EXISTING,0,Interface,HOLD,Guarded measurement planes. No live probe header,BridgeGuardA,VERIFY A,Interface,
+U99007,SN74LVC1G02DCKR,1,SC70-5,HOLD,Instant inhibit and retained OV memory,BridgeGuardA,SN74LVC1G02,SC70-5,https://www.ti.com/lit/ds/symlink/sn74lvc1g02.pdf
+C99013,C0603C104K5RACTU,1,0603,HOLD,Local bypass,BridgeGuardA,100n 50V,0603,https://content.kemet.com/datasheets/KEM_C1002_X7R_SMD.pdf
+R99026,RT0603BRD07412KL,1,0603,HOLD,Set operating point,BridgeGuardA,412k,0603,
+R99027,RT0603BRD0710KL,1,0603,HOLD,Set operating point,BridgeGuardA,10k,0603,
+U99008,TLV3202AIDGKR,1,VSSOP-8,HOLD,Compare V10_AUX at U501.19,BridgeGuardA,TLV3202A,VSSOP-8,https://www.ti.com/lit/ds/symlink/tlv3202.pdf
+C99014,C0603C104K5RACTU,1,0603,HOLD,Local bypass,BridgeGuardA,100n 50V,0603,https://content.kemet.com/datasheets/KEM_C1002_X7R_SMD.pdf
+U99009,SN74LVC2G00DCUR,1,VSSOP-8,HOLD,Either fast permit low directly trips both IN- inputs. Inverted result also cancels stored arm.,BridgeGuardA,SN74LVC2G00,VSSOP-8,https://www.ti.com/lit/ds/symlink/sn74lvc2g00.pdf
+C99015,C0603C104K5RACTU,1,0603,HOLD,Local bypass,BridgeGuardA,100n 50V,0603,https://content.kemet.com/datasheets/KEM_C1002_X7R_SMD.pdf
+U99100,TPS26601RHFR,1,RHF-24,HOLD,X9603 guard. Open MODE for latched electronic breaker,BridgeGuardB,TPS26601,RHF-24,https://www.ti.com/lit/ds/symlink/tps2660.pdf
+R99100,RC0603FR-0710KL,1,0603,HOLD,High UVLO input. POR applies,BridgeGuardB,10k,0603,
+R99101,RT0603BRD0734K8L,1,0603,HOLD,OV arm,BridgeGuardB,34k8,0603,
+R99102,RT0603BRD0710KL,1,0603,HOLD,OV arm,BridgeGuardB,10k,0603,
+U99101,LM4040A25IDBZR,1,DBZ-3,HOLD,Protect OVP input above trip. Float star pin,BridgeGuardB,LM4040-2.5,DBZ-3,https://www.ti.com/lit/ds/symlink/lm4040.pdf
+R99103,RC0603FR-07118KL,1,0603,HOLD,Target 102 mA overload. Qualify tolerance,BridgeGuardB,118k,0603,
+C99100,C0603C104K5RACTU,1,0603,HOLD,Limit startup slew,BridgeGuardB,100n 50V,0603,https://content.kemet.com/datasheets/KEM_C1002_X7R_SMD.pdf
+C99101,C1206C105K1RACTU,1,1206,HOLD,Fused input,BridgeGuardB,1u 100V,1206,https://content.kemet.com/datasheets/KEM_C1002_X7R_SMD.pdf
+C99102,C1206C105K1RACTU,1,1206,HOLD,Output bypass before reverse block,BridgeGuardB,1u 100V,1206,https://content.kemet.com/datasheets/KEM_C1002_X7R_SMD.pdf
+R99104,RC0603FR-0747KL,1,0603,HOLD,"Retained pullup, open-drain eFuse flag",BridgeGuardB,47k,0603,
+R99105,RC0603FR-07100KL,1,0603,HOLD,Bleed only this feed,BridgeGuardB,100k,0603,
+D99100,DFLS1100Q-7,1,PowerDI-123,HOLD,Block return to a dead feeder,BridgeGuardB,DFLS1100Q,PowerDI-123,
+R99106,RC1206FR-07120RL,1,1206,HOLD,Limit high fault,BridgeGuardB,120R,1206,
+R99107,RC1206FR-07120RL,1,1206,HOLD,Limit high fault,BridgeGuardB,120R,1206,
+C99103,C1206C106K3RACTU,1,1206,HOLD,Local bypass,BridgeGuardB,10u 25V,1206,https://content.kemet.com/datasheets/KEM_C1002_X7R_SMD.pdf
+R99108,RC0603FR-07100KL,1,0603,HOLD,Passive drain after loss,BridgeGuardB,100k,0603,
+D99101,DFLS1100Q-7,1,PowerDI-123,HOLD,Block return to a dead feeder,BridgeGuardB,DFLS1100Q,PowerDI-123,
+R99109,RC1206FR-07120RL,1,1206,HOLD,Limit high fault,BridgeGuardB,120R,1206,
+R99110,RC1206FR-07120RL,1,1206,HOLD,Limit high fault,BridgeGuardB,120R,1206,
+C99104,C1206C106K3RACTU,1,1206,HOLD,Local bypass,BridgeGuardB,10u 25V,1206,https://content.kemet.com/datasheets/KEM_C1002_X7R_SMD.pdf
+R99111,RC0603FR-07100KL,1,0603,HOLD,Passive drain after loss,BridgeGuardB,100k,0603,
+C99105,C1206C106K3RACTU,1,1206,HOLD,Local bypass,BridgeGuardB,10u 25V,1206,https://content.kemet.com/datasheets/KEM_C1002_X7R_SMD.pdf
+R7811,RT0603BRD07178KL,1,0603,HOLD,First input arm,BridgeGuardB,178k,0603,
+R7812,RT0603BRD07137KL,1,0603,HOLD,Second input arm,BridgeGuardB,137k,0603,
+R7813,RT0603BRD0720KL,1,0603,HOLD,1:16.75 nominal,BridgeGuardB,20k,0603,
+C7811,C0603C101J1GACTU,1,0603,HOLD,Across both input arms,BridgeGuardB,100p C0G,0603,https://content.kemet.com/datasheets/KEM_C1003_C0G_SMD.pdf
+C7812,C0603C152J5GACTU,1,0603,HOLD,Local bypass,BridgeGuardB,1n5 C0G,0603,https://content.kemet.com/datasheets/KEM_C1003_C0G_SMD.pdf
+C99106,C0603C680J5GACTU,1,0603,HOLD,Trim to 1575 pF installed,BridgeGuardB,68p C0G,0603,https://content.kemet.com/datasheets/KEM_C1003_C0G_SMD.pdf
+U7812,REF35300QDBVR,1,DBV-6,HOLD,Independent datum,BridgeGuardB,REF35300,DBV-6,https://www.ti.com/lit/ds/symlink/ref35.pdf
+C7814,C0805C475K3RACTU,1,0805,HOLD,Local bypass,BridgeGuardB,4u7 25V,0805,https://content.kemet.com/datasheets/KEM_C1002_X7R_SMD.pdf
+C7815,C1206C105K1RACTU,1,1206,HOLD,Local bypass,BridgeGuardB,1u 100V,1206,https://content.kemet.com/datasheets/KEM_C1002_X7R_SMD.pdf
+U7811,TLV3201AIDBVR,1,DBV-5,HOLD,Set rising edge on local OV,BridgeGuardB,TLV3201A,DBV-5,https://www.ti.com/lit/ds/symlink/tlv3201.pdf
+C7813,C0603C104K5RACTU,1,0603,HOLD,Local bypass,BridgeGuardB,100n 50V,0603,https://content.kemet.com/datasheets/KEM_C1002_X7R_SMD.pdf
+R99112,RT0603BRD07133KL,1,0603,HOLD,Set operating point,BridgeGuardB,133k,0603,
+R99113,RT0603BRD0710KL,1,0603,HOLD,Set operating point,BridgeGuardB,10k,0603,
+R99114,RT0603BRD0797K6L,1,0603,HOLD,Set operating point,BridgeGuardB,97k6,0603,
+R99115,RT0603BRD0710KL,1,0603,HOLD,Set operating point,BridgeGuardB,10k,0603,
+R99116,RT0603BRD07200KL,1,0603,HOLD,Set operating point,BridgeGuardB,200k,0603,
+R99117,RT0603BRD0710KL,1,0603,HOLD,Set operating point,BridgeGuardB,10k,0603,
+U99102,TLV3202AIDGKR,1,VSSOP-8,HOLD,In-window only if both high,BridgeGuardB,TLV3202A,VSSOP-8,https://www.ti.com/lit/ds/symlink/tlv3202.pdf
+C99107,C0603C104K5RACTU,1,0603,HOLD,Local bypass,BridgeGuardB,100n 50V,0603,https://content.kemet.com/datasheets/KEM_C1002_X7R_SMD.pdf
+R99118,RT0603BRD07470KL,1,0603,HOLD,Set operating point,BridgeGuardB,470k,0603,
+R99119,RT0603BRD0710KL,1,0603,HOLD,Set operating point,BridgeGuardB,10k,0603,
+U99103,TLV3202AIDGKR,1,VSSOP-8,HOLD,In-window only if both high,BridgeGuardB,TLV3202A,VSSOP-8,https://www.ti.com/lit/ds/symlink/tlv3202.pdf
+C99108,C0603C104K5RACTU,1,0603,HOLD,Local bypass,BridgeGuardB,100n 50V,0603,https://content.kemet.com/datasheets/KEM_C1002_X7R_SMD.pdf
+U99104,TPS3840DL35DBVR,1,DBV-5,HOLD,Startup hold and local bias veto,BridgeGuardB,TPS3840DL35,DBV-5,https://www.ti.com/lit/ds/symlink/tps3840.pdf
+C99109,C0603C104K5RACTU,1,0603,HOLD,Local bypass,BridgeGuardB,100n 50V,0603,https://content.kemet.com/datasheets/KEM_C1002_X7R_SMD.pdf
+R99120,RC0603FR-0747KL,1,0603,HOLD,Local supervisor open drain,BridgeGuardB,47k,0603,
+C99110,C0603C104K5RACTU,1,0603,HOLD,Startup dwell,BridgeGuardB,100n 50V,0603,https://content.kemet.com/datasheets/KEM_C1002_X7R_SMD.pdf
+U7813,SN74HCS21PWR,1,TSSOP-14,HOLD,Independent supply checks and asynchronous disable,BridgeGuardB,SN74HCS21,TSSOP-14,https://www.ti.com/lit/ds/symlink/sn74hcs21.pdf
+C7816,C0603C104K5RACTU,1,0603,HOLD,Local bypass,BridgeGuardB,100n 50V,0603,https://content.kemet.com/datasheets/KEM_C1002_X7R_SMD.pdf
+U99105,SN74HCS21PWR,1,TSSOP-14,HOLD,"Held bias, electronic breaker and local VCC",BridgeGuardB,SN74HCS21,TSSOP-14,https://www.ti.com/lit/ds/symlink/sn74hcs21.pdf
+C99111,C0603C104K5RACTU,1,0603,HOLD,Local bypass,BridgeGuardB,100n 50V,0603,https://content.kemet.com/datasheets/KEM_C1002_X7R_SMD.pdf
+U7814,SN74HCS74PWR,1,TSSOP-14,HOLD,First arm then independent OV memory,BridgeGuardB,SN74HCS74,TSSOP-14,https://www.ti.com/lit/ds/symlink/sn74hcs74.pdf
+C7817,C0603C104K5RACTU,1,0603,HOLD,Local bypass,BridgeGuardB,100n 50V,0603,https://content.kemet.com/datasheets/KEM_C1002_X7R_SMD.pdf
+X99100,EXISTING,0,Interface,HOLD,"#44 physical release edge, hard health and independent test readback",BridgeGuardB,ARM B,Interface,
+R99121,RC0603FR-0710KL,1,0603,HOLD,Edge default low,BridgeGuardB,10k,0603,
+R99122,RC0603FR-0710KL,1,0603,HOLD,Health absent inhibits,BridgeGuardB,10k,0603,
+R99123,RC0603FR-0747KL,1,0603,HOLD,Local enable default low,BridgeGuardB,47k,0603,
+Q99100,BSS138W-7-F,1,SOT-323,HOLD,Pull down only after arm. Retire three legacy pullups,BridgeGuardB,BSS138W,SOT-323,https://www.diodes.com/assets/Datasheets/BSS138W.pdf
+R99124,RC0603FR-0710KL,1,0603,HOLD,"Positive trip at X9620, biased on receiver side",BridgeGuardB,10k,0603,
+U99106,LTC6993HS6-1#TRPBF,1,TSOT-23-6,HOLD,Non-retriggerable positive pulse. DIV code zero,BridgeGuardB,LTC6993-1,TSOT-23-6,https://www.analog.com/media/en/technical-documentation/data-sheets/69931234fc.pdf
+C99112,C0603C104K5RACTU,1,0603,HOLD,Local bypass,BridgeGuardB,100n 50V,0603,https://content.kemet.com/datasheets/KEM_C1002_X7R_SMD.pdf
+R99125,RC0603FR-07604KL,1,0603,HOLD,12.08 us nominal. Test actual interval,BridgeGuardB,604k,0603,
+R7834,RC0603FR-0710KL,1,0603,HOLD,No trigger on floating input,BridgeGuardB,10k,0603,
+U7831,UCC27511ADBVR,1,DBV-6,HOLD,Single timed dump,BridgeGuardB,UCC27511A,DBV-6,https://www.ti.com/lit/ds/symlink/ucc27511a.pdf
+C7831,C0603C104K5RACTU,1,0603,HOLD,Local bypass,BridgeGuardB,100n 50V,0603,https://content.kemet.com/datasheets/KEM_C1002_X7R_SMD.pdf
+C7832,C0805C475K3RACTU,1,0805,HOLD,Local bypass,BridgeGuardB,4u7 25V,0805,https://content.kemet.com/datasheets/KEM_C1002_X7R_SMD.pdf
+R7831,RC0805FR-072R2L,1,0805,HOLD,Pulse turn-on,BridgeGuardB,2R2,0805,
+R7832,CRCW080524R9FKEA,1,0805,HOLD,Turn-off 50–200 ns. Require ±1% installed,BridgeGuardB,24R9,0805,https://www.vishay.com/doc?20035
+R7833,RC0603FR-0710KL,1,0603,HOLD,Passive gate off,BridgeGuardB,10k,0603,
+Q7802,BSC035N10NS5ATMA1,1,TDSON-8,HOLD,Independent dump pass device,BridgeGuardB,BSC035N10NS5,TDSON-8,
+D99102,STPS5H100B-TR,1,DPAK,HOLD,Return dump loop energy on opening. Cathode tab at launch,BridgeGuardB,STPS5H100B,DPAK,https://www.st.com/resource/en/datasheet/stps5h100.pdf
+RD7802,D2TO035C3R300JTE3,1,TO-263,HOLD,Single pulse only. Isolate from sink,BridgeGuardB,3R3 35W,TO-263,https://www.vishay.com/docs/51058/d2to35.pdf
+J7811,COPPER,0,Insulated pad,HOLD,Fused logic pickup,BridgeGuardB,OVP5_B,Insulated pad,
+J7812,COPPER,0,Insulated pad,HOLD,Independent logic return,BridgeGuardB,COM,Insulated pad,
+J7813,COPPER,0,Insulated pad,HOLD,Trip at receiving bias,BridgeGuardB,OVP_B,Insulated pad,
+J7814,COPPER,0,Insulated pad,HOLD,Replace old negative clear with an independent positive edge,BridgeGuardB,EDGE B,Insulated pad,
+J7833,COPPER,0,Force tab,HOLD,Dedicated launch for the dump resistor,BridgeGuardB,HOT B,Force tab,
+J7834,COPPER,0,Force tab,HOLD,Dedicated return to this one MOSFET,BridgeGuardB,SW B,Force tab,
+X99104,EXISTING,0,Interface,HOLD,Separate branch from the J7821/2 terminals,BridgeGuardB,J7821/2,Interface,
+X99105,EXISTING,0,Interface,HOLD,Guarded measurement planes. No live probe header,BridgeGuardB,VERIFY B,Interface,
+U99107,SN74LVC1G02DCKR,1,SC70-5,HOLD,Instant inhibit and retained OV memory,BridgeGuardB,SN74LVC1G02,SC70-5,https://www.ti.com/lit/ds/symlink/sn74lvc1g02.pdf
+C99113,C0603C104K5RACTU,1,0603,HOLD,Local bypass,BridgeGuardB,100n 50V,0603,https://content.kemet.com/datasheets/KEM_C1002_X7R_SMD.pdf
+R99126,RT0603BRD07412KL,1,0603,HOLD,Set operating point,BridgeGuardB,412k,0603,
+R99127,RT0603BRD0710KL,1,0603,HOLD,Set operating point,BridgeGuardB,10k,0603,
+U99108,TLV3202AIDGKR,1,VSSOP-8,HOLD,Compare V10_AUX at U501.19,BridgeGuardB,TLV3202A,VSSOP-8,https://www.ti.com/lit/ds/symlink/tlv3202.pdf
+C99114,C0603C104K5RACTU,1,0603,HOLD,Local bypass,BridgeGuardB,100n 50V,0603,https://content.kemet.com/datasheets/KEM_C1002_X7R_SMD.pdf
+U99109,SN74LVC2G00DCUR,1,VSSOP-8,HOLD,Either fast permit low directly trips both IN- inputs. Inverted result also cancels stored arm.,BridgeGuardB,SN74LVC2G00,VSSOP-8,https://www.ti.com/lit/ds/symlink/sn74lvc2g00.pdf
+C99115,C0603C104K5RACTU,1,0603,HOLD,Local bypass,BridgeGuardB,100n 50V,0603,https://content.kemet.com/datasheets/KEM_C1002_X7R_SMD.pdf
+R580,WSLP2512R0100FEA,1,2512,HOLD,Separate positive and return launches to APL90 posts,BridgeStores,10m 3W,2512,
+R581,WSLP2512R0100FEA,1,2512,HOLD,Separate positive and return launches to APL90 posts,BridgeStores,10m 3W,2512,
+C505,C1210C225K1RACTU,1,1210,HOLD,Power ceramic bank,BridgeStores,2u2 100V,1210,https://content.kemet.com/datasheets/KEM_C1002_X7R_SMD.pdf
+C506,C1210C225K1RACTU,1,1210,HOLD,Power ceramic bank,BridgeStores,2u2 100V,1210,https://content.kemet.com/datasheets/KEM_C1002_X7R_SMD.pdf
+C507,C1210C225K1RACTU,1,1210,HOLD,Power ceramic bank,BridgeStores,2u2 100V,1210,https://content.kemet.com/datasheets/KEM_C1002_X7R_SMD.pdf
+C508,C1210C225K1RACTU,1,1210,HOLD,Power ceramic bank,BridgeStores,2u2 100V,1210,https://content.kemet.com/datasheets/KEM_C1002_X7R_SMD.pdf
+C509,C1210C225K1RACTU,1,1210,HOLD,Power ceramic bank,BridgeStores,2u2 100V,1210,https://content.kemet.com/datasheets/KEM_C1002_X7R_SMD.pdf
+C524,C0603C103K1RACTU,1,0603,HOLD,Local ceramic,BridgeStores,10n 100V,0603,https://content.kemet.com/datasheets/KEM_C1002_X7R_SMD.pdf
+J7825,COPPER,0,Insulated pad,HOLD,Direct post sensing via R90278 in SourceZero,BridgeStores,PA,Insulated pad,
+J7826,COPPER,0,Insulated pad,HOLD,Direct post sensing return A,BridgeStores,NA,Insulated pad,
+J7827,COPPER,0,Insulated pad,HOLD,Direct post sensing via R90297 in SourceZero,BridgeStores,PB,Insulated pad,
+J7828,COPPER,0,Insulated pad,HOLD,Direct post sensing return B,BridgeStores,NB,Insulated pad,
+X99402,EXISTING,0,Interface,HOLD,Independent precharge release command. No external high until proof,BridgeStores,U90142 • 13,Interface,
+C502,APL90A821LH080,1,LH straight,HOLD,Upright with rear vent,BridgeStores,820u 80V,LH straight,https://content.kemet.com/datasheets/KEM_A4121_APL90.pdf
+K90007,AQY410EHAX,1,DIP4 SMD Form B,HOLD,LED off commands discharge,BridgeStores,AQY410EHAX,DIP4 SMD Form B,https://industry.panasonic.com/global/en/products/control/relay/photomos/number/aqy410ehax
+R90169,CRCW25128K20FKEG,1,2512,HOLD,Direct at the terminals,BridgeStores,8k2 1W,2512,
+R99402,RC0603FR-07560RL,1,0603,HOLD,Isolated LED feed with current limit at departure,BridgeStores,560R,0603,
+Q99400,BSS138W-7-F,1,SOT-323,HOLD,Open only on a proved external permit,BridgeStores,BSS138W,SOT-323,https://www.diodes.com/assets/Datasheets/BSS138W.pdf
+R99403,RC0603FR-07100KL,1,0603,HOLD,Open control line restores the drain,BridgeStores,100k,0603,
+R99404,RC1206FR-0747KL,1,1206,HOLD,Guarded terminal exit. Fit before any service lead,BridgeStores,47k,1206,
+R99405,RC1206FR-0747KL,1,1206,HOLD,Guarded terminal exit. Fit before any service lead,BridgeStores,47k,1206,
+R99406,RC1206FR-0747KL,1,1206,HOLD,Guarded midpoint exit. Fit before any service lead,BridgeStores,47k,1206,
+X99403,EXISTING,0,Interface,HOLD,Sealed guarded departures. No tie to logic or another test port,BridgeStores,TEST 502,Interface,
+C504,C1210C225K1RACTU,1,1210,HOLD,Direct ceramic,BridgeStores,2u2 100V,1210,https://content.kemet.com/datasheets/KEM_C1002_X7R_SMD.pdf
+K90012,AQY410EHAX,1,DIP4 SMD Form B,HOLD,LED off commands discharge,BridgeStores,AQY410EHAX,DIP4 SMD Form B,https://industry.panasonic.com/global/en/products/control/relay/photomos/number/aqy410ehax
+R90203,CRCW25128K20FKEG,1,2512,HOLD,Direct at the terminals,BridgeStores,8k2 1W,2512,
+R99412,RC0603FR-07560RL,1,0603,HOLD,Isolated LED feed with current limit at departure,BridgeStores,560R,0603,
+Q99410,BSS138W-7-F,1,SOT-323,HOLD,Open only on a proved external permit,BridgeStores,BSS138W,SOT-323,https://www.diodes.com/assets/Datasheets/BSS138W.pdf
+R99413,RC0603FR-07100KL,1,0603,HOLD,Open control line restores the drain,BridgeStores,100k,0603,
+R99414,RC1206FR-0747KL,1,1206,HOLD,Guarded terminal exit. Fit before any service lead,BridgeStores,47k,1206,
+R99415,RC1206FR-0747KL,1,1206,HOLD,Guarded terminal exit. Fit before any service lead,BridgeStores,47k,1206,
+R99416,RC1206FR-0747KL,1,1206,HOLD,Guarded midpoint exit. Fit before any service lead,BridgeStores,47k,1206,
+X99413,EXISTING,0,Interface,HOLD,Sealed guarded departures. No tie to logic or another test port,BridgeStores,TEST 504,Interface,
+C551,C1210C225K1RACTU,1,1210,HOLD,Direct ceramic,BridgeStores,2u2 100V,1210,https://content.kemet.com/datasheets/KEM_C1002_X7R_SMD.pdf
+K99420,AQY410EHAX,1,DIP4 SMD Form B,HOLD,LED off commands discharge,BridgeStores,AQY410EHAX,DIP4 SMD Form B,https://industry.panasonic.com/global/en/products/control/relay/photomos/number/aqy410ehax
+R99420,RC1206FR-073K3L,1,1206,HOLD,Discharge at the terminals,BridgeStores,3k3,1206,
+R99421,RC1206FR-073K3L,1,1206,HOLD,Terminal return,BridgeStores,3k3,1206,
+R99422,RC0603FR-07560RL,1,0603,HOLD,Isolated LED feed with current limit at departure,BridgeStores,560R,0603,
+Q99420,BSS138W-7-F,1,SOT-323,HOLD,Open only on a proved external permit,BridgeStores,BSS138W,SOT-323,https://www.diodes.com/assets/Datasheets/BSS138W.pdf
+R99423,RC0603FR-07100KL,1,0603,HOLD,Open control line restores the drain,BridgeStores,100k,0603,
+R99424,RC1206FR-0747KL,1,1206,HOLD,Guarded terminal exit. Fit before any service lead,BridgeStores,47k,1206,
+R99425,RC1206FR-0747KL,1,1206,HOLD,Guarded terminal exit. Fit before any service lead,BridgeStores,47k,1206,
+R99426,RC1206FR-0747KL,1,1206,HOLD,Guarded midpoint exit. Fit before any service lead,BridgeStores,47k,1206,
+X99423,EXISTING,0,Interface,HOLD,Sealed guarded departures. No tie to logic or another test port,BridgeStores,TEST 551,Interface,
+C552,GYC1K560MCW1GS,1,Vibration,HOLD,One of two direct hybrids,BridgeStores,56u 80V,Vibration,https://www.nichicon.co.jp/english/series_items/catalog_pdf/e-gyc.pdf
+K99430,AQY410EHAX,1,DIP4 SMD Form B,HOLD,LED off commands discharge,BridgeStores,AQY410EHAX,DIP4 SMD Form B,https://industry.panasonic.com/global/en/products/control/relay/photomos/number/aqy410ehax
+R99430,RC1206FR-073K3L,1,1206,HOLD,Discharge at the terminals,BridgeStores,3k3,1206,
+R99431,RC1206FR-073K3L,1,1206,HOLD,Terminal return,BridgeStores,3k3,1206,
+R99432,RC0603FR-07560RL,1,0603,HOLD,Isolated LED feed with current limit at departure,BridgeStores,560R,0603,
+Q99430,BSS138W-7-F,1,SOT-323,HOLD,Open only on a proved external permit,BridgeStores,BSS138W,SOT-323,https://www.diodes.com/assets/Datasheets/BSS138W.pdf
+R99433,RC0603FR-07100KL,1,0603,HOLD,Open control line restores the drain,BridgeStores,100k,0603,
+R99434,RC1206FR-0747KL,1,1206,HOLD,Guarded terminal exit. Fit before any service lead,BridgeStores,47k,1206,
+R99435,RC1206FR-0747KL,1,1206,HOLD,Guarded terminal exit. Fit before any service lead,BridgeStores,47k,1206,
+R99436,RC1206FR-0747KL,1,1206,HOLD,Guarded midpoint exit. Fit before any service lead,BridgeStores,47k,1206,
+X99433,EXISTING,0,Interface,HOLD,Sealed guarded departures. No tie to logic or another test port,BridgeStores,TEST 552,Interface,
+C553,GYC1K560MCW1GS,1,Vibration,HOLD,One of two direct hybrids,BridgeStores,56u 80V,Vibration,https://www.nichicon.co.jp/english/series_items/catalog_pdf/e-gyc.pdf
+K99440,AQY410EHAX,1,DIP4 SMD Form B,HOLD,LED off commands discharge,BridgeStores,AQY410EHAX,DIP4 SMD Form B,https://industry.panasonic.com/global/en/products/control/relay/photomos/number/aqy410ehax
+R99440,RC1206FR-073K3L,1,1206,HOLD,Discharge at the terminals,BridgeStores,3k3,1206,
+R99441,RC1206FR-073K3L,1,1206,HOLD,Terminal return,BridgeStores,3k3,1206,
+R99442,RC0603FR-07560RL,1,0603,HOLD,Isolated LED feed with current limit at departure,BridgeStores,560R,0603,
+Q99440,BSS138W-7-F,1,SOT-323,HOLD,Open only on a proved external permit,BridgeStores,BSS138W,SOT-323,https://www.diodes.com/assets/Datasheets/BSS138W.pdf
+R99443,RC0603FR-07100KL,1,0603,HOLD,Open control line restores the drain,BridgeStores,100k,0603,
+R99444,RC1206FR-0747KL,1,1206,HOLD,Guarded terminal exit. Fit before any service lead,BridgeStores,47k,1206,
+R99445,RC1206FR-0747KL,1,1206,HOLD,Guarded terminal exit. Fit before any service lead,BridgeStores,47k,1206,
+R99446,RC1206FR-0747KL,1,1206,HOLD,Guarded midpoint exit. Fit before any service lead,BridgeStores,47k,1206,
+X99443,EXISTING,0,Interface,HOLD,Sealed guarded departures. No tie to logic or another test port,BridgeStores,TEST 553,Interface,
+C554,GYC1K560MCW1GS,1,Vibration,HOLD,One of two direct hybrids,BridgeStores,56u 80V,Vibration,https://www.nichicon.co.jp/english/series_items/catalog_pdf/e-gyc.pdf
+K99450,AQY410EHAX,1,DIP4 SMD Form B,HOLD,LED off commands discharge,BridgeStores,AQY410EHAX,DIP4 SMD Form B,https://industry.panasonic.com/global/en/products/control/relay/photomos/number/aqy410ehax
+R99450,CRCW25128K20FKEG,1,2512,HOLD,Direct at the terminals,BridgeStores,8k2 1W,2512,
+R99452,RC0603FR-07560RL,1,0603,HOLD,Isolated LED feed with current limit at departure,BridgeStores,560R,0603,
+Q99450,BSS138W-7-F,1,SOT-323,HOLD,Open only on a proved external permit,BridgeStores,BSS138W,SOT-323,https://www.diodes.com/assets/Datasheets/BSS138W.pdf
+R99453,RC0603FR-07100KL,1,0603,HOLD,Open control line restores the drain,BridgeStores,100k,0603,
+R99454,RC1206FR-0747KL,1,1206,HOLD,Guarded terminal exit. Fit before any service lead,BridgeStores,47k,1206,
+R99455,RC1206FR-0747KL,1,1206,HOLD,Guarded terminal exit. Fit before any service lead,BridgeStores,47k,1206,
+R99456,RC1206FR-0747KL,1,1206,HOLD,Guarded midpoint exit. Fit before any service lead,BridgeStores,47k,1206,
+X99453,EXISTING,0,Interface,HOLD,Sealed guarded departures. No tie to logic or another test port,BridgeStores,TEST 554,Interface,
+C555,GYC1K560MCW1GS,1,Vibration,HOLD,One of two direct hybrids,BridgeStores,56u 80V,Vibration,https://www.nichicon.co.jp/english/series_items/catalog_pdf/e-gyc.pdf
+K99460,AQY410EHAX,1,DIP4 SMD Form B,HOLD,LED off commands discharge,BridgeStores,AQY410EHAX,DIP4 SMD Form B,https://industry.panasonic.com/global/en/products/control/relay/photomos/number/aqy410ehax
+R99460,CRCW25128K20FKEG,1,2512,HOLD,Direct at the terminals,BridgeStores,8k2 1W,2512,
+R99462,RC0603FR-07560RL,1,0603,HOLD,Isolated LED feed with current limit at departure,BridgeStores,560R,0603,
+Q99460,BSS138W-7-F,1,SOT-323,HOLD,Open only on a proved external permit,BridgeStores,BSS138W,SOT-323,https://www.diodes.com/assets/Datasheets/BSS138W.pdf
+R99463,RC0603FR-07100KL,1,0603,HOLD,Open control line restores the drain,BridgeStores,100k,0603,
+R99464,RC1206FR-0747KL,1,1206,HOLD,Guarded terminal exit. Fit before any service lead,BridgeStores,47k,1206,
+R99465,RC1206FR-0747KL,1,1206,HOLD,Guarded terminal exit. Fit before any service lead,BridgeStores,47k,1206,
+R99466,RC1206FR-0747KL,1,1206,HOLD,Guarded midpoint exit. Fit before any service lead,BridgeStores,47k,1206,
+X99463,EXISTING,0,Interface,HOLD,Sealed guarded departures. No tie to logic or another test port,BridgeStores,TEST 555,Interface,

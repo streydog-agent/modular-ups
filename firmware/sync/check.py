@@ -7,6 +7,8 @@ import subprocess
 import tempfile
 
 import boards
+import bridge
+import transfer
 import drawing
 import logic
 import schedule
@@ -27,8 +29,12 @@ def firmware(work, host):
         # Freestanding compile only, no firmware image.
         subprocess.run(['arm-none-eabi-gcc', '-std=c11', '-mcpu=cortex-m4', '-mthumb',
                         '-mfloat-abi=soft', '-Wall', '-Wextra', '-Werror', '-ffreestanding',
-                        '-Os', '-I', CONTROL, '-c', HERE/'review.c', '-o', work/'review.o'],
+                        '-Os', '-fstack-usage', '-I', CONTROL, '-c', HERE/'review.c', '-o', work/'review.o'],
                        check=True, cwd=work)
+        size = subprocess.check_output(['arm-none-eabi-size',work/'review.o'],text=True).splitlines()
+        text,data,bss = map(int,size[1].split()[:3])
+        stack = max(int(r.split()[1]) for r in (work/'review.su').read_text().splitlines())
+        print(f'Cortex-M4 review.o text {text} B, data {data+bss} B, largest single frame {stack} B')
     return list(schedule.comparison(rows))
 
 
@@ -41,6 +47,12 @@ def run(work, host, write):
             out.writerows(records)
 
     report('Comparison.csv', firmware(work, host))
+    report('ClockBudget.csv', bridge.timing())
+    report('Bridge.csv', bridge.bindings(None if host else work))
+    report('Archived.csv', bridge.archived())
+    plant = transfer.model(work)
+    report('Adverse.csv', transfer.challenges(plant))
+    report('Transfer.csv', transfer.runs(plant))
     report('Vacancies.csv', schedule.vacancies())
     report('Witness.csv', witness.cases())
     (work/'Timing.svg').write_text(drawing.timing_sheet())
@@ -60,14 +72,14 @@ def run(work, host, write):
     report('Phases.csv', profiles)
     report('Spacing.csv', margins)
     tables = sorted(work.glob('*.csv')) + [work/'Timing.svg']
-    assert len(tables) == (7 if host else 9)
+    assert len(tables) == (12 if host else 14)
     for file in tables:
         target = HERE / file.name
         if write:
             target.write_bytes(file.read_bytes())
         else:
             assert file.read_bytes() == target.read_bytes(), f'{target} differs'
-    print('PASS 136 profiles, 44 witness trials, all 65536 nominal requests. HOLD.')
+    print('PASS 136 profiles, 44 witness trials, 76 pulse faults, 48 transfers, all 65536 requests. HOLD.')
 
 
 if __name__ == '__main__':

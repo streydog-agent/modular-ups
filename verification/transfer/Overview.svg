@@ -1,0 +1,216 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1860" height="1280" viewBox="0 0 1860 1280" role="img">
+<title>T4 power and fault paths</title>
+<style>text {font-family:DejaVu Sans,Arial,sans-serif} path{stroke-linecap:round;stroke-linejoin:round}</style>
+<rect width="1860" height="1280" fill="white"/>
+<text x="42" y="51" font-size="32" fill="#132f49" font-weight="700" text-anchor="start">T4   |   One isolated 12 V converter, two selectable primary sources</text>
+<text x="42" y="83" font-size="19" fill="#425c70" font-weight="400" text-anchor="start">SharedHead  •  ColdSwitch and CarrierFeed  •  probe map for design review only</text>
+<rect x="1525" y="20" width="290" height="63" rx="6" fill="#fbeded" stroke="none" stroke-width="2"/>
+<text x="1670" y="58" font-size="20" fill="#9c263c" font-weight="700" text-anchor="middle">HOLD   /   0 units   /   0 J</text>
+<text x="42" y="135" font-size="22" fill="#9b3c19" font-weight="700" text-anchor="start">01   COLD     /     First keyed H post, 24–29.2 V</text>
+<text x="42" y="166" font-size="16" fill="#425c70" font-weight="400" text-anchor="start">Moving J91005 mates to J9671 only while held. S4 raw and manual cutoffs remain upstream.</text>
+<path d="M60 240 H1460" fill="none" stroke="#9b3c19" stroke-width="4"/>
+<path d="M60 411 H1460" fill="none" stroke="#234db0" stroke-width="4"/>
+<path d="M994 240 V152 H1220 V240" fill="none" stroke="#9b3c19" stroke-width="4"/>
+<circle cx="994" cy="240" r="5" fill="#9b3c19"/>
+<circle cx="1220" cy="240" r="5" fill="#9b3c19"/>
+<rect x="1027.0" y="122" width="160" height="60" rx="6" fill="white" stroke="#9b3c19" stroke-width="2"/>
+<text x="1107" y="148" font-size="17" fill="#132f49" font-weight="700" text-anchor="middle">Q91106</text>
+<text x="1107" y="170" font-size="15" fill="#9b3c19" font-weight="400" text-anchor="middle">cold bypass</text>
+<rect x="60.0" y="210" width="130" height="60" rx="6" fill="white" stroke="#9b3c19" stroke-width="2"/>
+<text x="125" y="236" font-size="17" fill="#132f49" font-weight="700" text-anchor="middle">J91005.1</text>
+<text x="125" y="258" font-size="15" fill="#9b3c19" font-weight="400" text-anchor="middle">START_P</text>
+<rect x="248.0" y="210" width="124" height="60" rx="6" fill="white" stroke="#9b3c19" stroke-width="2"/>
+<text x="310" y="236" font-size="17" fill="#132f49" font-weight="700" text-anchor="middle">R91101</text>
+<text x="310" y="258" font-size="15" fill="#9b3c19" font-weight="400" text-anchor="middle">5.6 mΩ</text>
+<rect x="420.0" y="210" width="144" height="60" rx="6" fill="white" stroke="#9b3c19" stroke-width="2"/>
+<text x="492" y="236" font-size="17" fill="#132f49" font-weight="700" text-anchor="middle">Q91109</text>
+<text x="492" y="258" font-size="15" fill="#9b3c19" font-weight="400" text-anchor="middle">LM5069 pass</text>
+<rect x="654.0" y="210" width="128" height="60" rx="6" fill="white" stroke="#9b3c19" stroke-width="2"/>
+<text x="718" y="236" font-size="17" fill="#132f49" font-weight="700" text-anchor="middle">Q91101</text>
+<text x="718" y="258" font-size="15" fill="#9b3c19" font-weight="400" text-anchor="middle">D → S</text>
+<rect x="841.0" y="210" width="128" height="60" rx="6" fill="white" stroke="#9b3c19" stroke-width="2"/>
+<text x="905" y="236" font-size="17" fill="#132f49" font-weight="700" text-anchor="middle">Q91102</text>
+<text x="905" y="258" font-size="15" fill="#9b3c19" font-weight="400" text-anchor="middle">S → D</text>
+<rect x="1028.0" y="210" width="158" height="60" rx="6" fill="white" stroke="#9b3c19" stroke-width="2"/>
+<text x="1107" y="236" font-size="17" fill="#132f49" font-weight="700" text-anchor="middle">R91106</text>
+<text x="1107" y="258" font-size="15" fill="#9b3c19" font-weight="400" text-anchor="middle">12 Ω</text>
+<text x="391" y="202" font-size="15" fill="#9b3c19" font-weight="700" text-anchor="middle">HOT_SENSE</text>
+<text x="619" y="201" font-size="15" fill="#9b3c19" font-weight="700" text-anchor="middle">COLD_IN</text>
+<text x="814" y="289" font-size="16" fill="#425c70" font-weight="700" text-anchor="middle">CPLUS_SS</text>
+<text x="991" y="284" font-size="15" fill="#9b3c19" font-weight="700" text-anchor="middle">C_PRE</text>
+<rect x="60.0" y="381" width="130" height="60" rx="6" fill="white" stroke="#234db0" stroke-width="2"/>
+<text x="125" y="407" font-size="17" fill="#132f49" font-weight="700" text-anchor="middle">J91005.2</text>
+<text x="125" y="429" font-size="15" fill="#234db0" font-weight="400" text-anchor="middle">START_N</text>
+<rect x="653.0" y="381" width="130" height="60" rx="6" fill="white" stroke="#234db0" stroke-width="2"/>
+<text x="718" y="407" font-size="17" fill="#132f49" font-weight="700" text-anchor="middle">Q91103</text>
+<text x="718" y="429" font-size="15" fill="#234db0" font-weight="400" text-anchor="middle">D → S</text>
+<rect x="840.0" y="381" width="130" height="60" rx="6" fill="white" stroke="#234db0" stroke-width="2"/>
+<text x="905" y="407" font-size="17" fill="#132f49" font-weight="700" text-anchor="middle">Q91104</text>
+<text x="905" y="429" font-size="15" fill="#234db0" font-weight="400" text-anchor="middle">S → D</text>
+<text x="824" y="462" font-size="16" fill="#425c70" font-weight="700" text-anchor="middle">CMINUS_SS</text>
+<path d="M220 240 V411" fill="none" stroke="#9b3c19" stroke-width="4"/>
+<rect x="160.0" y="300" width="120" height="60" rx="6" fill="white" stroke="#9b3c19" stroke-width="2"/>
+<text x="220" y="326" font-size="17" fill="#132f49" font-weight="700" text-anchor="middle">C91102</text>
+<text x="220" y="348" font-size="15" fill="#9b3c19" font-weight="400" text-anchor="middle">220 nF</text>
+<circle cx="220" cy="411" r="5" fill="#234db0"/>
+<path d="M410 285 V411" fill="none" stroke="#9b3c19" stroke-width="4"/>
+<rect x="338.5" y="300" width="143" height="60" rx="6" fill="white" stroke="#9b3c19" stroke-width="2"/>
+<text x="410" y="326" font-size="17" fill="#132f49" font-weight="700" text-anchor="middle">Q91120</text>
+<text x="410" y="348" font-size="15" fill="#9b3c19" font-weight="400" text-anchor="middle">R91121 tail</text>
+<path d="M410 298 V285 H220 V240" fill="none" stroke="#9b3c19" stroke-width="4"/>
+<circle cx="220" cy="240" r="5" fill="#9b3c19"/>
+<circle cx="410" cy="411" r="5" fill="#234db0"/>
+<text x="518" y="338" font-size="16" fill="#425c70" font-weight="700" text-anchor="start">No shared return</text>
+<path d="M1270 240 V411" fill="none" stroke="#132f49" stroke-width="4"/>
+<rect x="1211.5" y="295" width="117" height="60" rx="6" fill="white" stroke="#132f49" stroke-width="2"/>
+<text x="1270" y="321" font-size="17" fill="#132f49" font-weight="700" text-anchor="middle">C91001</text>
+<text x="1270" y="343" font-size="15" fill="#132f49" font-weight="400" text-anchor="middle">A–D + C91002</text>
+<circle cx="1270" cy="240" r="5" fill="#9b3c19"/>
+<circle cx="1270" cy="411" r="5" fill="#234db0"/>
+<path d="M1394 240 V411" fill="none" stroke="#132f49" stroke-width="4"/>
+<rect x="1335.5" y="295" width="117" height="60" rx="6" fill="white" stroke="#132f49" stroke-width="2"/>
+<text x="1394" y="321" font-size="17" fill="#132f49" font-weight="700" text-anchor="middle">R91002</text>
+<text x="1394" y="343" font-size="15" fill="#132f49" font-weight="400" text-anchor="middle">7.5 kΩ</text>
+<circle cx="1394" cy="240" r="5" fill="#9b3c19"/>
+<circle cx="1394" cy="411" r="5" fill="#234db0"/>
+<text x="1310" y="201" font-size="16" fill="#9b3c19" font-weight="700" text-anchor="middle">VIN_PRI</text>
+<text x="1242" y="457" font-size="16" fill="#234db0" font-weight="700" text-anchor="middle">PRI_RET</text>
+<rect x="1460" y="160" width="188" height="340" rx="6" fill="#edf4fb" stroke="#132f49" stroke-width="2"/>
+<text x="1554" y="201" font-size="22" fill="#132f49" font-weight="700" text-anchor="middle">U91001</text>
+<text x="1554" y="227" font-size="17" fill="#132f49" font-weight="400" text-anchor="middle">= U2501</text>
+<text x="1554" y="274" font-size="19" fill="#132f49" font-weight="700" text-anchor="middle">Cincon</text>
+<text x="1554" y="303" font-size="18" fill="#132f49" font-weight="400" text-anchor="middle">CQB100W8-</text>
+<text x="1554" y="325" font-size="18" fill="#132f49" font-weight="400" text-anchor="middle">36S12N</text>
+<text x="1554" y="369" font-size="16" fill="#132f49" font-weight="700" text-anchor="middle">pin 2 sink</text>
+<text x="1554" y="397" font-size="16" fill="#132f49" font-weight="700" text-anchor="middle">R2504 absent</text>
+<text x="1554" y="452" font-size="16" fill="#132f49" font-weight="400" text-anchor="middle">pin 6 open</text>
+<text x="1471" y="248" font-size="15" fill="#132f49" font-weight="700" text-anchor="start">1</text>
+<text x="1471" y="418" font-size="15" fill="#132f49" font-weight="700" text-anchor="start">3</text>
+<text x="1601" y="248" font-size="15" fill="#132f49" font-weight="700" text-anchor="start">7/8</text>
+<text x="1601" y="418" font-size="15" fill="#132f49" font-weight="700" text-anchor="start">4/5</text>
+<path d="M1648 240 H1812" fill="none" stroke="#006965" stroke-width="4"/>
+<path d="M1648 411 H1812" fill="none" stroke="#234db0" stroke-width="4"/>
+<path d="M1738 240 V411" fill="none" stroke="#132f49" stroke-width="4"/>
+<rect x="1657.0" y="295" width="162" height="60" rx="6" fill="white" stroke="#132f49" stroke-width="2"/>
+<text x="1738" y="321" font-size="17" fill="#132f49" font-weight="700" text-anchor="middle">C91003 A/B</text>
+<text x="1738" y="343" font-size="15" fill="#132f49" font-weight="400" text-anchor="middle">C91004 • R91003</text>
+<text x="1738" y="216" font-size="17" fill="#006965" font-weight="700" text-anchor="middle">RUN12</text>
+<text x="1738" y="440" font-size="16" fill="#234db0" font-weight="700" text-anchor="middle">HEAD_RET_SHARED</text>
+<text x="1738" y="472" font-size="16" fill="#425c70" font-weight="400" text-anchor="middle">to U91000</text>
+<circle cx="204" cy="240" r="13" fill="#132f49"/>
+<text x="204" y="245" font-size="14" fill="white" font-weight="700" text-anchor="middle">1</text>
+<circle cx="1169" cy="411" r="13" fill="#132f49"/>
+<text x="1169" y="416" font-size="14" fill="white" font-weight="700" text-anchor="middle">2</text>
+<text x="42" y="507" font-size="22" fill="#006965" font-weight="700" text-anchor="start">02   RUN     /     First synchronized pilot holds 48.2–48.4 V for 100 ms</text>
+<text x="42" y="537" font-size="16" fill="#425c70" font-weight="400" text-anchor="start">K2501 makes behind two off poles. Its normally closed pilot returns via 21–22 to the private cold side.</text>
+<path d="M1332 397 V425" fill="none" stroke="white" stroke-width="13"/>
+<path d="M60 635 H1332 V240" fill="none" stroke="#006965" stroke-width="4"/>
+<circle cx="1332" cy="240" r="5" fill="#9b3c19"/>
+<path d="M60 789 H1410 V411" fill="none" stroke="#234db0" stroke-width="4"/>
+<circle cx="1410" cy="411" r="5" fill="#234db0"/>
+<path d="M1131 635 V556 H1305 V635" fill="none" stroke="#006965" stroke-width="4"/>
+<circle cx="1131" cy="635" r="5" fill="#006965"/>
+<circle cx="1305" cy="635" r="5" fill="#006965"/>
+<rect x="1148.0" y="526" width="140" height="60" rx="6" fill="white" stroke="#006965" stroke-width="2"/>
+<text x="1218" y="552" font-size="17" fill="#132f49" font-weight="700" text-anchor="middle">Q91206</text>
+<text x="1218" y="574" font-size="15" fill="#006965" font-weight="400" text-anchor="middle">shaped gate</text>
+<rect x="61.0" y="605" width="98" height="60" rx="6" fill="white" stroke="#006965" stroke-width="2"/>
+<text x="110" y="631" font-size="17" fill="#132f49" font-weight="700" text-anchor="middle">P1</text>
+<text x="110" y="653" font-size="15" fill="#006965" font-weight="400" text-anchor="middle">BUS48</text>
+<rect x="173.0" y="605" width="154" height="60" rx="6" fill="white" stroke="#006965" stroke-width="2"/>
+<text x="250" y="631" font-size="17" fill="#132f49" font-weight="700" text-anchor="middle">F2101 • R2101</text>
+<text x="250" y="653" font-size="15" fill="#006965" font-weight="400" text-anchor="middle">#60 collector</text>
+<rect x="363.0" y="605" width="110" height="60" rx="6" fill="white" stroke="#006965" stroke-width="2"/>
+<text x="418" y="631" font-size="17" fill="#132f49" font-weight="700" text-anchor="middle">F2501</text>
+<text x="418" y="653" font-size="15" fill="#006965" font-weight="400" text-anchor="middle">15 A</text>
+<rect x="493.0" y="605" width="110" height="60" rx="6" fill="white" stroke="#006965" stroke-width="2"/>
+<text x="548" y="631" font-size="17" fill="#132f49" font-weight="700" text-anchor="middle">K2501</text>
+<text x="548" y="653" font-size="15" fill="#006965" font-weight="400" text-anchor="middle">11–14</text>
+<rect x="624.0" y="605" width="108" height="60" rx="6" fill="white" stroke="#006965" stroke-width="2"/>
+<text x="678" y="631" font-size="17" fill="#132f49" font-weight="700" text-anchor="middle">R2501</text>
+<text x="678" y="653" font-size="15" fill="#006965" font-weight="400" text-anchor="middle">2 mΩ</text>
+<rect x="750.0" y="605" width="114" height="60" rx="6" fill="white" stroke="#006965" stroke-width="2"/>
+<text x="807" y="631" font-size="17" fill="#132f49" font-weight="700" text-anchor="middle">Q91209</text>
+<text x="807" y="653" font-size="15" fill="#006965" font-weight="400" text-anchor="middle">LTC4286</text>
+<rect x="883.5" y="605" width="113" height="60" rx="6" fill="white" stroke="#006965" stroke-width="2"/>
+<text x="940" y="631" font-size="17" fill="#132f49" font-weight="700" text-anchor="middle">Q91201</text>
+<text x="940" y="653" font-size="15" fill="#006965" font-weight="400" text-anchor="middle">D → S</text>
+<rect x="1020.0" y="605" width="108" height="60" rx="6" fill="white" stroke="#006965" stroke-width="2"/>
+<text x="1074" y="631" font-size="17" fill="#132f49" font-weight="700" text-anchor="middle">Q91202</text>
+<text x="1074" y="653" font-size="15" fill="#006965" font-weight="400" text-anchor="middle">S → D</text>
+<rect x="1150.0" y="605" width="136" height="60" rx="6" fill="white" stroke="#006965" stroke-width="2"/>
+<text x="1218" y="631" font-size="17" fill="#132f49" font-weight="700" text-anchor="middle">R91206</text>
+<text x="1218" y="653" font-size="15" fill="#006965" font-weight="400" text-anchor="middle">3.3 Ω</text>
+<text x="328" y="587" font-size="15" fill="#006965" font-weight="700" text-anchor="middle">BUS48_HEAD</text>
+<text x="485" y="684" font-size="15" fill="#425c70" font-weight="700" text-anchor="middle">RUN_F</text>
+<text x="611" y="584" font-size="15" fill="#425c70" font-weight="700" text-anchor="middle">RUN_SW</text>
+<text x="745" y="684" font-size="15" fill="#425c70" font-weight="700" text-anchor="middle">RUN_DS</text>
+<text x="873" y="584" font-size="15" fill="#006965" font-weight="700" text-anchor="middle">RUN_IN</text>
+<text x="1008" y="684" font-size="16" fill="#425c70" font-weight="700" text-anchor="middle">RPLUS_SS</text>
+<text x="1130" y="702" font-size="15" fill="#425c70" font-weight="700" text-anchor="middle">R_PRE</text>
+<rect x="62.0" y="759" width="220" height="60" rx="6" fill="white" stroke="#234db0" stroke-width="2"/>
+<text x="172" y="785" font-size="17" fill="#132f49" font-weight="700" text-anchor="middle">P2 • NT91001</text>
+<text x="172" y="807" font-size="15" fill="#234db0" font-weight="400" text-anchor="middle">HEAD_RET_SHARED</text>
+<rect x="883.5" y="759" width="113" height="60" rx="6" fill="white" stroke="#234db0" stroke-width="2"/>
+<text x="940" y="785" font-size="17" fill="#132f49" font-weight="700" text-anchor="middle">Q91203</text>
+<text x="940" y="807" font-size="15" fill="#234db0" font-weight="400" text-anchor="middle">D → S</text>
+<rect x="1017.5" y="759" width="113" height="60" rx="6" fill="white" stroke="#234db0" stroke-width="2"/>
+<text x="1074" y="785" font-size="17" fill="#132f49" font-weight="700" text-anchor="middle">Q91204</text>
+<text x="1074" y="807" font-size="15" fill="#234db0" font-weight="400" text-anchor="middle">S → D</text>
+<text x="1008" y="842" font-size="16" fill="#425c70" font-weight="700" text-anchor="middle">RMINUS_SS</text>
+<text x="318" y="764" font-size="17" fill="#234db0" font-weight="700" text-anchor="start">Permanent P2 through the head and all taps.</text>
+<text x="318" y="818" font-size="16" fill="#425c70" font-weight="400" text-anchor="start">Only this input branch opens its local return pair.</text>
+<circle cx="344" cy="635" r="13" fill="#132f49"/>
+<text x="344" y="640" font-size="14" fill="white" font-weight="700" text-anchor="middle">3</text>
+<circle cx="680" cy="603" r="13" fill="#132f49"/>
+<text x="680" y="608" font-size="14" fill="white" font-weight="700" text-anchor="middle">4</text>
+<circle cx="1325" cy="635" r="13" fill="#132f49"/>
+<text x="1325" y="640" font-size="14" fill="white" font-weight="700" text-anchor="middle">5</text>
+<rect x="1454" y="546" width="362" height="302" rx="6" fill="#f1f5fa" stroke="none" stroke-width="2"/>
+<text x="1475" y="578" font-size="19" fill="#132f49" font-weight="700" text-anchor="start">Differential probes</text>
+<circle cx="1485" cy="613" r="13" fill="#132f49"/>
+<text x="1485" y="618" font-size="14" fill="white" font-weight="700" text-anchor="middle">1</text>
+<text x="1510" y="619" font-size="16" fill="#132f49" font-weight="400" text-anchor="start">J91005.1 to .2, dock current</text>
+<circle cx="1485" cy="655" r="13" fill="#132f49"/>
+<text x="1485" y="660" font-size="14" fill="white" font-weight="700" text-anchor="middle">2</text>
+<text x="1510" y="661" font-size="16" fill="#132f49" font-weight="400" text-anchor="start">U91001.1 to .3, C91001 energy</text>
+<circle cx="1485" cy="697" r="13" fill="#132f49"/>
+<text x="1485" y="702" font-size="14" fill="white" font-weight="700" text-anchor="middle">3</text>
+<text x="1510" y="703" font-size="16" fill="#132f49" font-weight="400" text-anchor="start">R2101.3 to P2, head voltage</text>
+<circle cx="1485" cy="739" r="13" fill="#132f49"/>
+<text x="1485" y="744" font-size="14" fill="white" font-weight="700" text-anchor="middle">4</text>
+<text x="1510" y="745" font-size="16" fill="#132f49" font-weight="400" text-anchor="start">R2501.2 to .4, branch current</text>
+<circle cx="1485" cy="781" r="13" fill="#132f49"/>
+<text x="1485" y="786" font-size="14" fill="white" font-weight="700" text-anchor="middle">5</text>
+<text x="1510" y="787" font-size="16" fill="#132f49" font-weight="400" text-anchor="start">Probe 3 minus probe 2, DELTA</text>
+<text x="1474" y="827" font-size="15" fill="#9c263c" font-weight="700" text-anchor="start">Use isolated channels at all times.</text>
+<rect x="42" y="882" width="566" height="292" rx="6" fill="#eff5f8" stroke="none" stroke-width="2"/>
+<text x="65" y="920" font-size="21" fill="#132f49" font-weight="700" text-anchor="start">Private START_N logic</text>
+<text x="65" y="955" font-size="17" fill="#425c70" font-weight="400" text-anchor="start">U91101 → Q91109 • opening fault latch</text>
+<text x="65" y="984" font-size="17" fill="#425c70" font-weight="400" text-anchor="start">U91102 → C_RAW5 • local linear bias</text>
+<text x="65" y="1013" font-size="17" fill="#425c70" font-weight="400" text-anchor="start">U91370 → U91362 • tested first edge</text>
+<text x="65" y="1042" font-size="17" fill="#425c70" font-weight="400" text-anchor="start">U91300 / 20 / 40 → cold P / N / bypass</text>
+<text x="65" y="1071" font-size="17" fill="#425c70" font-weight="400" text-anchor="start">U91371 → EN_DRIVE_N • remote sink</text>
+<text x="65" y="1100" font-size="17" fill="#425c70" font-weight="400" text-anchor="start">U91372 → SRC_N • launch request</text>
+<text x="65" y="1129" font-size="17" fill="#425c70" font-weight="400" text-anchor="start">C_ZERO from U91380 / U91381</text>
+<rect x="646" y="882" width="566" height="292" rx="6" fill="#eff5f8" stroke="none" stroke-width="2"/>
+<text x="669" y="920" font-size="21" fill="#132f49" font-weight="700" text-anchor="start">Interlock and isolation</text>
+<text x="669" y="955" font-size="17" fill="#425c70" font-weight="400" text-anchor="start">T91390 / 91 • pulse test before admission</text>
+<text x="669" y="984" font-size="17" fill="#425c70" font-weight="400" text-anchor="start">U91373 → COLD_OPEN and N_PROOF</text>
+<text x="669" y="1013" font-size="17" fill="#425c70" font-weight="400" text-anchor="start">U91373 ← LOCK_COLD • latched until reset</text>
+<text x="669" y="1042" font-size="17" fill="#425c70" font-weight="400" text-anchor="start">U91230 → EN_DRIVE_N • overlap only at pin 2</text>
+<text x="669" y="1071" font-size="17" fill="#425c70" font-weight="400" text-anchor="start">U91240 → U91241 • isolated voltage monitor</text>
+<text x="669" y="1100" font-size="17" fill="#425c70" font-weight="400" text-anchor="start">U91468 → R_VALID_INT • qualified latch</text>
+<text x="669" y="1129" font-size="17" fill="#425c70" font-weight="400" text-anchor="start">U91469 → H_HEAD_TRAIN • S4 release</text>
+<rect x="1250" y="882" width="566" height="292" rx="6" fill="#eff5f8" stroke="none" stroke-width="2"/>
+<text x="1273" y="920" font-size="21" fill="#132f49" font-weight="700" text-anchor="start">SYS5 logic on shared return</text>
+<text x="1273" y="955" font-size="17" fill="#425c70" font-weight="400" text-anchor="start">U91480 → U91463 • arm and break edge</text>
+<text x="1273" y="984" font-size="17" fill="#425c70" font-weight="400" text-anchor="start">U91280 / 83 • overlap and stall timers</text>
+<text x="1273" y="1013" font-size="17" fill="#425c70" font-weight="400" text-anchor="start">U91400 / 20 / 40 → run P / N / bypass</text>
+<text x="1273" y="1042" font-size="17" fill="#425c70" font-weight="400" text-anchor="start">U91011 drives Q91209 even at bypass</text>
+<text x="1273" y="1071" font-size="17" fill="#425c70" font-weight="400" text-anchor="start">U91260 / 61 • signed current and ΔV vetoes</text>
+<text x="1273" y="1100" font-size="17" fill="#425c70" font-weight="400" text-anchor="start">U93002 • clock, request and fresh M1_CLEAR</text>
+<text x="1273" y="1129" font-size="17" fill="#425c70" font-weight="400" text-anchor="start">No recovery to cold on loss of proof</text>
+<text x="42" y="1216" font-size="17" fill="#132f49" font-weight="700" text-anchor="start">D → S labels follow the lead from its source connector to the primary. Each isolated VSSS returns only to the local FET source.</text>
+<text x="42" y="1251" font-size="17" fill="#9c263c" font-weight="700" text-anchor="start">R91199, R91299 and R2504 remain absent. Open inputs and the stationary relay require independent verification. See TransferPins.csv for every terminal.</text>
+</svg>

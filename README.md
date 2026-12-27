@@ -1,6 +1,8 @@
 # Modular UPS · Compact three-module system
 
-**Merged baseline** · [Schematic index and board map](electronics/drawings/README.md) · [Battery station](electronics/drawings/SharedStation-Schematic.pdf) · [Controller](electronics/drawings/SharedHead-Schematic.pdf) · [Six PCB designs](electronics/drawings/Boards-Schematic.pdf)
+**Compact design review** · [Schematic index and board map](electronics/drawings/README.md) · [Battery station](electronics/drawings/SharedStation-Schematic.pdf) · [Controller](electronics/drawings/SharedHead-Schematic.pdf) · [Six PCB designs](electronics/drawings/Boards-Schematic.pdf)
+
+**Compact design review** · [Findings and recommendations](docs/architecture-review.md) · [Interface register](docs/interfaces.csv) · [Orchestration rules](AGENTS.md) · [Resume here](docs/handoff.md)
 
 [Roadmap to the prototype](docs/roadmap.md) · [Ready for offline work](https://github.com/streydog-agent/modular-ups/issues?q=is%3Aissue+is%3Aopen+label%3Aagent-ready) · [Current release decisions](docs/Signoff.csv)
 

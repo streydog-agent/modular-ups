@@ -1,9 +1,9 @@
 screen,minimum,maximum,unit,qualification
-UV rising,9.450686,10.401237,V,LM5069 at J91005 only. X9671 imposes the battery profile.
-UV falling,9.122215,9.578415,V,LM5069 at J91005 only. X9671 imposes the battery profile.
-OV rising,31.976663,35.028669,V,LM5069 at J91005 only. X9671 imposes the battery profile.
-OV falling,28.260383,33.539181,V,LM5069 at J91005 only. X9671 imposes the battery profile.
-Insertion,4.230000,15.253333,ms,Add gate ramp before the separate precharge dwell.
-Fault timer,0.282000,0.897255,ms,Time to comparator only. Add gate removal and current decay.
+UV rising,9.423338,10.430996,V,LM5069 at J91005 only. S4 key and independent guard impose the battery profile.
+UV falling,9.095525,9.606530,V,LM5069 at J91005 only. S4 key and independent guard impose the battery profile.
+OV rising,31.858346,35.158394,V,LM5069 at J91005 only. S4 key and independent guard impose the battery profile.
+OV falling,28.149506,33.665930,V,LM5069 at J91005 only. S4 key and independent guard impose the battery profile.
+Insertion,9.306000,33.557333,ms,Add gate ramp before the separate precharge dwell.
+Fault timer,0.620400,1.973961,ms,Time to comparator only. Add gate removal and current decay.
 DC current limit,8.574965,11.093074,A,Check response and current overshoot separately.
 Circuit breaker,14.144272,23.448773,A,Challenge the fuse and MOSFET. No assumed interruption time.

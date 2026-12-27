@@ -1,0 +1,22 @@
+path,scope,positive_direction,observation,include_or_challenge,windows,mean_mA,rms_mA,positive_peak_mA,reverse_peak_mA,authorized_mA,status
+post,each pack,red post out and black post in,independent signed probes on both poles plus R9670.2/.4,all takeoffs including jaw sensing and bias ahead of shunt,pack+dc+fast,,,,,0,UNAVAILABLE
+main,each station,RAW_IN to BAT_RAW,R8400.1/.3 force .2/.4 Kelvin,after two two-pole cuts misses starter,dc+fast,,,,,0,UNAVAILABLE
+cold,each station,POST_P through F9671 to J9671.1 with return J9671.2,independent outgoing and return plus R91101 at head,only position 1 can mate. Proposed R9672 return and all pre-switch bias,pack+dc+fast+start,,,,,0,UNAVAILABLE
+boost,each station,LV_FAST to L_IN,R501.1/.4 aggregate with independent upstream and downstream probes,check precharge feed separately and include displacement currents,dc+fast,,,,,0,UNAVAILABLE
+phase1,each station,L_IN to L1_IN,R591.1/.4 force and .3/.2 Kelvin,inductor plus separate low and high switch waveforms,dc+fast,,,,,0,UNAVAILABLE
+phase2,each station,L_IN to L2_IN,R592.1/.4 force and .3/.2 Kelvin,inductor plus separate low and high switch waveforms,dc+fast,,,,,0,UNAVAILABLE
+reservoir,each station,HV_LOCAL to CAP_P,R580.1/.4 and independent C502 current,damping path and individual ceramics in both directions. Loss of R580,dc+fast+ac,,,,,0,UNAVAILABLE
+branch,each station,OUT_AN to OUT_K,R502.1/.3 force .2/.4 Kelvin,positive branch before local cuts. No sight of all reverse tee energy,dc+fast+ac,,,,,0,UNAVAILABLE
+source_link,each station,K501 to J104.1,F501 both ends T14 and T15,sub-clearing faults and two-ended feed. Check hot link and holder,dc+fast+ac,,,,,0,UNAVAILABLE
+tee_link,each station,J104.1 to tee switch,F1101 both ends T16 and T17,can diverge from F501 if BUS_TAP faults,dc+fast+ac,,,,,0,UNAVAILABLE
+P1,each segment,through BUS48 toward head,each end plus head F2101 and R2101.1/.3,ordered exports. Circulating and split currents can miss head,dc+fast+ac,,,,,0,UNAVAILABLE
+P2,each segment,SYS_RET toward head,W9601 and NT91001 plus each segment end,return equals signed auxiliary outward sum less P1. Cancellation cannot prove continuity,dc+fast+ac,,,,,0,UNAVAILABLE
+P3,each segment,SYS12 outward,launch each joint and local protected tap,retained loads fan coils and pickup,dc+fast+start,,,,,0,UNAVAILABLE
+P4,each segment,SYS5 outward,launch each joint and local protected tap,both OVP branches and proposed guard,dc+fast+start,,,,,0,UNAVAILABLE
+P5,each segment,SYS3V3 outward,launch each joint and local protected tap,both monitors control and references,dc+fast+start,,,,,0,UNAVAILABLE
+P6,each segment,SYS10V5 outward,launch each joint and local protected tap,gate pulses and far-end rail window,dc+fast+start,,,,,0,UNAVAILABLE
+run_feed,head,BUS48_HEAD to VIN_PRI,R2501.1/.3 and independent PRI_RET,cold overlap prohibited. Check capacitor recharge and bypass,dc+fast+start,,,,,0,UNAVAILABLE
+bias,head,isolated secondary to SYS12,U91001 output plus converters and local branches,all four stages including reverse and failed-high supply,dc+fast+start,,,,,0,UNAVAILABLE
+bank,head,bus into each can,individual fuse and can plus bank current,each capacitor ripple and fault or brake duty,dc+fast+ac,,,,,0,UNAVAILABLE
+inverter_dc,head,bus to protected DC input,DC cut and inverter pins,precharge idle startup and load steps,dc+fast+ac+start,,,,,0,UNAVAILABLE
+outlet,head,line current toward appliance,isolated simultaneous voltage and current downstream,cycle real power VA RMS crest PF reverse power and actual isolation,ac+fast,,,,,0,UNAVAILABLE

@@ -29,9 +29,17 @@ def needs(stage):
     if i >= NAMES.index('aux'):
         base.update(('rail_windows', 'p2_ok', 'primary_enabled'))
     if i >= NAMES.index('clock'):
-        base.update(('clock_phase', 'proof_A', 'proof_B', 'roster'))
+        base.update(('clock_phase', 'proof_A', 'proof_B', 'roster', 'p40_registered'))
+    if NAMES.index('clock') <= i < NAMES.index('boost'):
+        base.add('both_legs_off')
+    if stage == 'boost':
+        # This is an external prerequisite. No timed permission or first
+        # pulse can be derived from a dry clock or from future waveforms.
+        base.add('first_cycle_guard')
     if i >= NAMES.index('boost'):
         base.update(('airflow', 'duty_limits', 'arms'))
+    if i >= NAMES.index('stable'):
+        base.update(('sync_at_pin', 'fresh_epoch', 'leg1_observed', 'leg2_observed'))
     if i >= NAMES.index('break'):
         base.add('lock_cold')
         # X91100 loses bias on release. Its output can never certify K9671.
@@ -61,6 +69,8 @@ def walk(events, remove=None, when=None):
         if event == when:
             proofs.discard(remove)
         state = advance(state, event, proofs)
+        if event == when:
+            assert state == TRIP
         if state == TRIP:
             # Restored proofs/new start may not exit a failed session.
             assert advance(state, 'key', needs('key')) == TRIP
@@ -81,6 +91,14 @@ def cases():
             stopped = walk(NAMES, proof, stage)
             assert stopped == stage
             yield dict(state=stage, challenge='missing ' + proof, stopped_at=stopped)
+    for stage,absent in (('boost',{'first_cycle_guard'}),
+                         ('stable',{'leg1_observed','leg2_observed'}),
+                         ('break',{'leg1_observed'}),('bus',{'leg2_observed'}),
+                         ('prove',{'sync_at_pin'}),('ready',{'fresh_epoch'})):
+        supplied = (needs(stage)-absent) | {'coherent_feedback', 'last_epoch', 'request_sent'}
+        assert advance((NAMES.index(stage)-1,False),stage,supplied)==TRIP
+        yield dict(state=stage,challenge='forged return without '+' and '.join(sorted(absent)),
+                   stopped_at=stage)
     # Neither default level on an unpowered COLD_OPEN replaces fresh
     # proof from the separately supplied monitor. Reject a second press.
     ready = (NAMES.index('prove'), False)
@@ -114,7 +132,7 @@ def positions():
                            hypothetical_starter=source)
 
 
-def clock(rails_mV=10., missing=False, drift=0):
+def clock(rails_mV=10., missing=False, drift=0, high_ticks=400):
     # Three asynchronous positions retain the same 10 ns offsets. Sweep
     # reference edges across the break and both changeover ramps. A missing
     # pulse, 6 ticks of displacement or an out-of-window rail rejects proof.
@@ -129,4 +147,4 @@ def clock(rails_mV=10., missing=False, drift=0):
                 if last is not None and not 995 <= t-last <= 1005:
                     return False
                 last = t
-    return volts
+    return volts and 380<=high_ticks<=420

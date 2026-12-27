@@ -1,0 +1,196 @@
+Ref,Candidate_MPN,Units_per_station,Grade_or_task,Status,Role,Sheet,Value,Package,Source
+U98000,LM317AEMP/NOPB,1,DCY-4,HOLD,Current sink with tab at OUT,SensePeak,LM317A,DCY-4,https://www.ti.com/lit/ds/symlink/lm317a.pdf
+R98000,RC0603FR-0739R2L,1,0603,HOLD,Constant sink. The tab is live,SensePeak,39R2,0603,
+Q98000,BSS138W-7-F,1,SOT-323,HOLD,Default off. Verify leakage at maximum temperature,SensePeak,BSS138W,SOT-323,https://www.diodes.com/assets/Datasheets/BSS138W.pdf
+R98001,RC0603FR-0722KL,1,0603,HOLD,Unconnected control inhibits bias,SensePeak,22k,0603,
+X98000,EXISTING,0,Interface,HOLD,Isolated normally open permission. Close only to own V5 after physical bypass evidence,SensePeak,#14 BIAS,Interface,
+U98001,ATL431BQDBZR,1,DBZ-3,HOLD,"V+ to LOW5 shunt, no exported bias",SensePeak,ATL431B,DBZ-3,https://www.ti.com/lit/ds/symlink/atl431.pdf
+R98002,RT0603BRD0710KL,1,0603,HOLD,Set shunt voltage,SensePeak,10k,0603,
+R98003,RT0603BRD0710KL,1,0603,HOLD,Set shunt voltage,SensePeak,10k,0603,
+C98001,C1206C106K3RACTU,1,1206,HOLD,Verify biased capacitance and shunt stability,SensePeak,10u 25V,1206,https://content.kemet.com/datasheets/KEM_C1002_X7R_SMD.pdf
+U98002,TPS3808G50DBVR,1,DBV-6,HOLD,Undervoltage holds both isolator inputs low,SensePeak,TPS3808G50,DBV-6,https://www.ti.com/lit/ds/symlink/tps3808.pdf
+R98004,RC0603FR-0710KL,1,0603,HOLD,Open drain. CT open selects fixed delay,SensePeak,10k,0603,
+U98003,LM4040A41IDBZR,1,DBZ-3,HOLD,Reference shunt. DBZ.3 to anode,SensePeak,4.096 V,DBZ-3,https://www.ti.com/lit/ds/symlink/lm4040.pdf
+R98005,RC0603FR-07562RL,1,0603,HOLD,Feed all five divider legs and reference,SensePeak,562R,0603,
+R98006,RT0603BRD0710KL,1,0603,HOLD,Amplifier midpoint divider,SensePeak,10k,0603,
+R98007,RT0603BRD0710KL,1,0603,HOLD,Amplifier midpoint divider,SensePeak,10k,0603,
+R98008,RT0603BRD0710KL,1,0603,HOLD,Common negative threshold,SensePeak,10k,0603,
+R98009,RT0603BRD079K76L,1,0603,HOLD,Common negative threshold,SensePeak,9k76,0603,
+U98004,OPA2836IDGSR,1,DGS-10,HOLD,"Independent phase inputs, common package",SensePeak,OPA2836,DGS-10,https://www.ti.com/lit/ds/symlink/opa836.pdf
+U98005,OPA2836IDGSR,1,DGS-10,HOLD,R501 and low-impedance midpoint,SensePeak,OPA2836,DGS-10,https://www.ti.com/lit/ds/symlink/opa836.pdf
+C98002,C0603C104K5RACTU,1,0603,HOLD,Differential local bypass,SensePeak,100n 50V,0603,https://content.kemet.com/datasheets/KEM_C1002_X7R_SMD.pdf
+C98004,C0603C104K5RACTU,1,0603,HOLD,Differential local bypass,SensePeak,100n 50V,0603,https://content.kemet.com/datasheets/KEM_C1002_X7R_SMD.pdf
+C98005,C0603C104K5RACTU,1,0603,HOLD,Differential local bypass,SensePeak,100n 50V,0603,https://content.kemet.com/datasheets/KEM_C1002_X7R_SMD.pdf
+R98010,RT0603BRD0710RL,1,0603,HOLD,Dedicated differential lead resistor at shunt,SensePeak,10R,0603,
+R98011,RT0603BRD072K49L,1,0603,HOLD,"Input arm, select matched pair",SensePeak,2k49,0603,
+R98012,RT0603BRD074K99L,1,0603,HOLD,"Common-mode arm, select matched pair",SensePeak,4k99,0603,
+R98013,RT0603BRD0724K9L,1,0603,HOLD,"Feedback pair, select for gain and rejection",SensePeak,24k9,0603,
+R98014,RT0603BRD0710RL,1,0603,HOLD,Dedicated differential lead resistor at shunt,SensePeak,10R,0603,
+R98015,RT0603BRD072K49L,1,0603,HOLD,"Input arm, select matched pair",SensePeak,2k49,0603,
+R98016,RT0603BRD074K99L,1,0603,HOLD,"Common-mode arm, select matched pair",SensePeak,4k99,0603,
+R98017,RT0603BRD0724K9L,1,0603,HOLD,"Feedback pair, select for gain and rejection",SensePeak,24k9,0603,
+C98010,C1206C103J1GACTU,1,1206,HOLD,"Target 1 nH shunt. Include all clamp, pad and cable capacitance",SensePeak,10n C0G 100V,1206,https://content.kemet.com/datasheets/KEM_C1003_C0G_SMD.pdf
+D98010,BAT54S-7-F,1,SOT-23,HOLD,Inverse parallel pair at receiver ahead of gain arms. Reject hot imbalance,SensePeak,BAT54S,SOT-23,https://www.diodes.com/assets/Datasheets/BAT54_A_C_S.pdf
+R98018,RT0603BRD074K99L,1,0603,HOLD,"High-side divider, installed trim",SensePeak,4k99,0603,
+R98019,RT0603BRD0710KL,1,0603,HOLD,"Low-side divider, installed trim",SensePeak,10k,0603,
+R98020,RT0603BRD0768R1L,1,0603,HOLD,Nominal series trim. Replacement selection requires recalculation,SensePeak,68R1,0603,
+U98010,TLV3511DCKR,1,DCK-5,HOLD,High while inside UP bound,SensePeak,TLV3511,DCK-5,https://www.ti.com/lit/ds/symlink/tlv3512.pdf
+C98011,C0603C104K5RACTU,1,0603,HOLD,Differential local bypass,SensePeak,100n 50V,0603,https://content.kemet.com/datasheets/KEM_C1002_X7R_SMD.pdf
+U98011,TLV3511DCKR,1,DCK-5,HOLD,High while inside DN bound,SensePeak,TLV3511,DCK-5,https://www.ti.com/lit/ds/symlink/tlv3512.pdf
+C98012,C0603C104K5RACTU,1,0603,HOLD,Differential local bypass,SensePeak,100n 50V,0603,https://content.kemet.com/datasheets/KEM_C1002_X7R_SMD.pdf
+R98030,RT0603BRD0710RL,1,0603,HOLD,Dedicated differential lead resistor at shunt,SensePeak,10R,0603,
+R98031,RT0603BRD072K49L,1,0603,HOLD,"Input arm, select matched pair",SensePeak,2k49,0603,
+R98032,RT0603BRD074K99L,1,0603,HOLD,"Common-mode arm, select matched pair",SensePeak,4k99,0603,
+R98033,RT0603BRD0724K9L,1,0603,HOLD,"Feedback pair, select for gain and rejection",SensePeak,24k9,0603,
+R98034,RT0603BRD0710RL,1,0603,HOLD,Dedicated differential lead resistor at shunt,SensePeak,10R,0603,
+R98035,RT0603BRD072K49L,1,0603,HOLD,"Input arm, select matched pair",SensePeak,2k49,0603,
+R98036,RT0603BRD074K99L,1,0603,HOLD,"Common-mode arm, select matched pair",SensePeak,4k99,0603,
+R98037,RT0603BRD0724K9L,1,0603,HOLD,"Feedback pair, select for gain and rejection",SensePeak,24k9,0603,
+C98030,C1206C103J1GACTU,1,1206,HOLD,"Target 1 nH shunt. Include all clamp, pad and cable capacitance",SensePeak,10n C0G 100V,1206,https://content.kemet.com/datasheets/KEM_C1003_C0G_SMD.pdf
+D98030,BAT54S-7-F,1,SOT-23,HOLD,Inverse parallel pair at receiver ahead of gain arms. Reject hot imbalance,SensePeak,BAT54S,SOT-23,https://www.diodes.com/assets/Datasheets/BAT54_A_C_S.pdf
+R98038,RT0603BRD074K99L,1,0603,HOLD,"High-side divider, installed trim",SensePeak,4k99,0603,
+R98039,RT0603BRD0710KL,1,0603,HOLD,"Low-side divider, installed trim",SensePeak,10k,0603,
+R98040,RT0603BRD0768R1L,1,0603,HOLD,Nominal series trim. Replacement selection requires recalculation,SensePeak,68R1,0603,
+U98030,TLV3511DCKR,1,DCK-5,HOLD,High while inside UP bound,SensePeak,TLV3511,DCK-5,https://www.ti.com/lit/ds/symlink/tlv3512.pdf
+C98031,C0603C104K5RACTU,1,0603,HOLD,Differential local bypass,SensePeak,100n 50V,0603,https://content.kemet.com/datasheets/KEM_C1002_X7R_SMD.pdf
+U98031,TLV3511DCKR,1,DCK-5,HOLD,High while inside DN bound,SensePeak,TLV3511,DCK-5,https://www.ti.com/lit/ds/symlink/tlv3512.pdf
+C98032,C0603C104K5RACTU,1,0603,HOLD,Differential local bypass,SensePeak,100n 50V,0603,https://content.kemet.com/datasheets/KEM_C1002_X7R_SMD.pdf
+R98050,CRCW25121K50FKEGHP,1,2512,HOLD,Select matched power pair at shunt and receiver,SensePeak,1k50,2512,https://www.vishay.com/docs/20043/crcwhpe3.pdf
+R98051,CRCW25121K50FKEGHP,1,2512,HOLD,Select matched power pair at shunt and receiver,SensePeak,1k50,2512,https://www.vishay.com/docs/20043/crcwhpe3.pdf
+R98060,RT0603BRD07100RL,1,0603,HOLD,Guard between cable clamp and summing junction,SensePeak,100R,0603,
+D98051,BAT54S-7-F,1,SOT-23,HOLD,"Steer either polarity at the receiver. Verify input current, leakage and rail injection",SensePeak,BAT54S,SOT-23,https://www.diodes.com/assets/Datasheets/BAT54_A_C_S.pdf
+R98052,RT0603BRD076K04L,1,0603,HOLD,"Common-mode arm, select matched pair",SensePeak,6k04,0603,
+R98053,RT0603BRD0715KL,1,0603,HOLD,"Feedback pair, select for gain and rejection",SensePeak,15k,0603,
+R98054,CRCW25121K50FKEGHP,1,2512,HOLD,Select matched power pair at shunt and receiver,SensePeak,1k50,2512,https://www.vishay.com/docs/20043/crcwhpe3.pdf
+R98055,CRCW25121K50FKEGHP,1,2512,HOLD,Select matched power pair at shunt and receiver,SensePeak,1k50,2512,https://www.vishay.com/docs/20043/crcwhpe3.pdf
+R98061,RT0603BRD07100RL,1,0603,HOLD,Guard between cable clamp and summing junction,SensePeak,100R,0603,
+D98052,BAT54S-7-F,1,SOT-23,HOLD,"Steer either polarity at the receiver. Verify input current, leakage and rail injection",SensePeak,BAT54S,SOT-23,https://www.diodes.com/assets/Datasheets/BAT54_A_C_S.pdf
+R98056,RT0603BRD076K04L,1,0603,HOLD,"Common-mode arm, select matched pair",SensePeak,6k04,0603,
+R98057,RT0603BRD0715KL,1,0603,HOLD,"Feedback pair, select for gain and rejection",SensePeak,15k,0603,
+C98050,C0603C101J1GACTU,1,0603,HOLD,"Target 1 nH shunt. Include all clamp, pad and cable capacitance",SensePeak,100p C0G 100V,0603,https://content.kemet.com/datasheets/KEM_C1003_C0G_SMD.pdf
+D98050,BAT54S-7-F,1,SOT-23,HOLD,Inverse parallel pair at receiver ahead of gain arms. Reject hot imbalance,SensePeak,BAT54S,SOT-23,https://www.diodes.com/assets/Datasheets/BAT54_A_C_S.pdf
+R98058,RT0603BRD076K98L,1,0603,HOLD,"High-side divider, installed trim",SensePeak,6k98,0603,
+R98059,RT0603BRD0710KL,1,0603,HOLD,"Low-side divider, installed trim",SensePeak,10k,0603,
+U98050,TLV3511DCKR,1,DCK-5,HOLD,High while inside UP bound,SensePeak,TLV3511,DCK-5,https://www.ti.com/lit/ds/symlink/tlv3512.pdf
+C98051,C0603C104K5RACTU,1,0603,HOLD,Differential local bypass,SensePeak,100n 50V,0603,https://content.kemet.com/datasheets/KEM_C1002_X7R_SMD.pdf
+U98051,TLV3511DCKR,1,DCK-5,HOLD,High while inside DN bound,SensePeak,TLV3511,DCK-5,https://www.ti.com/lit/ds/symlink/tlv3512.pdf
+C98052,C0603C104K5RACTU,1,0603,HOLD,Differential local bypass,SensePeak,100n 50V,0603,https://content.kemet.com/datasheets/KEM_C1002_X7R_SMD.pdf
+X98050,EXISTING,0,Interface,HOLD,Control departures after both 1k50 resistors,SensePeak,J566 and J567,Interface,
+X98051,EXISTING,0,Interface,HOLD,Power arrivals ahead of both 1k50 receiver resistors,SensePeak,J580 and J579,Interface,
+U98080,SN74LVC1G11DCKR,1,DCK-6,HOLD,AND the UP tests,SensePeak,LVC1G11,DCK-6,https://www.ti.com/lit/ds/symlink/sn74lvc1g11.pdf
+C98080,C0603C104K5RACTU,1,0603,HOLD,Differential local bypass,SensePeak,100n 50V,0603,https://content.kemet.com/datasheets/KEM_C1002_X7R_SMD.pdf
+U98081,SN74LVC1G11DCKR,1,DCK-6,HOLD,AND the DN tests,SensePeak,LVC1G11,DCK-6,https://www.ti.com/lit/ds/symlink/sn74lvc1g11.pdf
+C98081,C0603C104K5RACTU,1,0603,HOLD,Differential local bypass,SensePeak,100n 50V,0603,https://content.kemet.com/datasheets/KEM_C1002_X7R_SMD.pdf
+U98082,SN74LVC2G08DCUR,1,DCU-8,HOLD,Gate both signs on local supply,SensePeak,LVC2G08,DCU-8,https://www.ti.com/lit/ds/symlink/sn74lvc2g08.pdf
+C98082,C0603C104K5RACTU,1,0603,HOLD,Differential local bypass,SensePeak,100n 50V,0603,https://content.kemet.com/datasheets/KEM_C1002_X7R_SMD.pdf
+U98083,ISO7720FDR,1,SOIC-8,HOLD,Level transfer only. No safety isolation across P2,SensePeak,ISO7720F,SOIC-8,https://www.ti.com/lit/ds/symlink/iso7721.pdf
+C98083,C0603C104K5RACTU,1,0603,HOLD,Differential local bypass,SensePeak,100n 50V,0603,https://content.kemet.com/datasheets/KEM_C1002_X7R_SMD.pdf
+C98084,C0603C104K5RACTU,1,0603,HOLD,Local bypass,SensePeak,100n 50V,0603,https://content.kemet.com/datasheets/KEM_C1002_X7R_SMD.pdf
+R98100,RC0603FR-0722KL,1,0603,HOLD,Missing isolator disables both outputs,SenseHalt,22k,0603,
+R98101,RC0603FR-0722KL,1,0603,HOLD,Missing isolator disables both outputs,SenseHalt,22k,0603,
+X98100,EXISTING,0,Interface,HOLD,"Four separate dry inputs. OK maintains power, bias, limits, command, wiring and timing proof",SenseHalt,#14 PROOF,Interface,
+R98102,RC0603FR-0722KL,1,0603,HOLD,Unplugged disables. Independently prove both contacts,SenseHalt,22k,0603,
+R98103,RC0603FR-0722KL,1,0603,HOLD,Unplugged disables. Independently prove both contacts,SenseHalt,22k,0603,
+R98104,RC0603FR-0722KL,1,0603,HOLD,Unplugged disables. Independently prove both contacts,SenseHalt,22k,0603,
+R98105,RC0603FR-0722KL,1,0603,HOLD,Unplugged disables. Independently prove both contacts,SenseHalt,22k,0603,
+U98110,SN74LVC1G11DCKR,1,DCK-6,HOLD,Active-low clear,SenseHalt,LVC1G11,DCK-6,https://www.ti.com/lit/ds/symlink/sn74lvc1g11.pdf
+C98110,C0603C104K5RACTU,1,0603,HOLD,Local bypass,SenseHalt,100n 50V,0603,https://content.kemet.com/datasheets/KEM_C1002_X7R_SMD.pdf
+U98111,SN74LVC1G74DCUR,1,DCU-8,HOLD,New off-state physical test and fresh edge required,SenseHalt,LVC1G74,DCU-8,https://www.ti.com/lit/ds/symlink/sn74lvc1g74.pdf
+C98111,C0603C104K5RACTU,1,0603,HOLD,Local bypass,SenseHalt,100n 50V,0603,https://content.kemet.com/datasheets/KEM_C1002_X7R_SMD.pdf
+U98112,SN74LVC1G11DCKR,1,DCK-6,HOLD,Fast bypass of clear latency to both U99009 and U99109,SenseHalt,LVC1G11,DCK-6,https://www.ti.com/lit/ds/symlink/sn74lvc1g11.pdf
+C98112,C0603C104K5RACTU,1,0603,HOLD,Local bypass,SenseHalt,100n 50V,0603,https://content.kemet.com/datasheets/KEM_C1002_X7R_SMD.pdf
+U98120,SN74LVC1G11DCKR,1,DCK-6,HOLD,Active-low clear,SenseHalt,LVC1G11,DCK-6,https://www.ti.com/lit/ds/symlink/sn74lvc1g11.pdf
+C98120,C0603C104K5RACTU,1,0603,HOLD,Local bypass,SenseHalt,100n 50V,0603,https://content.kemet.com/datasheets/KEM_C1002_X7R_SMD.pdf
+U98121,SN74LVC1G74DCUR,1,DCU-8,HOLD,New off-state physical test and fresh edge required,SenseHalt,LVC1G74,DCU-8,https://www.ti.com/lit/ds/symlink/sn74lvc1g74.pdf
+C98121,C0603C104K5RACTU,1,0603,HOLD,Local bypass,SenseHalt,100n 50V,0603,https://content.kemet.com/datasheets/KEM_C1002_X7R_SMD.pdf
+U98122,SN74LVC1G11DCKR,1,DCK-6,HOLD,Fast bypass of clear latency to both U99009 and U99109,SenseHalt,LVC1G11,DCK-6,https://www.ti.com/lit/ds/symlink/sn74lvc1g11.pdf
+C98122,C0603C104K5RACTU,1,0603,HOLD,Local bypass,SenseHalt,100n 50V,0603,https://content.kemet.com/datasheets/KEM_C1002_X7R_SMD.pdf
+X98130,EXISTING,0,Interface,HOLD,TP8401 and TP8402 then R8401 and R8402 to U8401.8 and .1 respectively,SenseHalt,R8400 • WSK,Interface,
+X98131,EXISTING,0,Interface,HOLD,TP1203 and TP1202 then R530 and R531 to U505.8 and .1 respectively,SenseHalt,R502 • WSK,Interface,
+R8401,RT0603BRD071RL,1,0603,HOLD,Control. Retain shunt lead at TP8401,SensePack,1R,0603,
+R8402,RT0603BRD071RL,1,0603,HOLD,Control. Retain shunt lead at TP8402,SensePack,1R,0603,
+U8401,INA241A3IDDFR,1,DDF-8,HOLD,"Positive current, 100 mV/A",SensePack,INA241A3,DDF-8,https://www.ti.com/lit/ds/symlink/ina241a.pdf
+R8404,RT0603BRD0710KL,1,0603,HOLD,Retain one millisecond nominal,SensePack,10k,0603,
+C8404,C0603C104K5RACTU,1,0603,HOLD,Qualify effective capacitance against both loads,SensePack,100n 50V,0603,https://content.kemet.com/datasheets/KEM_C1002_X7R_SMD.pdf
+U531,TLV3201AIDBVR,1,DBV-5,HOLD,High to stop through U634.12 and U90103.2,SensePack,TLV3201,DBV-5,https://www.ti.com/lit/ds/symlink/tlv3201.pdf
+X98200,EXISTING,0,Interface,HOLD,R721/2 with C721/2 into U701.10 and .17. TP1216 also to U634.12 and U90103.2,SensePack,Control • ADC,Interface,
+X98201,EXISTING,0,Interface,HOLD,Copper from X9605.3. Separate retained SAFE3 spur with its own continuity proof,SensePack,SAFE3 • X9605,Interface,
+X98202,EXISTING,0,Interface,HOLD,Direct TP8403 actual switch input. U532 is the existing REF5025EID on V5,SensePack,Control • PWM,Interface,
+R8403,RT0603BRD0710KL,1,0603,HOLD,Zero duty on open PA9,SensePack,10k,0603,
+U8402,SN74LVC1G3157DCKR,1,DCK-6,HOLD,"Existing reference switch, high selects B2",SensePack,LVC1G3157,DCK-6,https://www.ti.com/lit/ds/symlink/sn74lvc1g3157.pdf
+R541,RT0603BRD0710KL,1,0603,HOLD,Retain one millisecond nominal,SensePack,10k,0603,
+C537,C0805C104K5RACTU,1,0805,HOLD,Retain 0805. Verify biased capacitance,SensePack,100n 50V,0805,https://content.kemet.com/datasheets/KEM_C1002_X7R_SMD.pdf
+U98200,SN74LVC1G3157DCKR,1,DCK-6,HOLD,Challenge only raises POST_AVG. B1 intentionally isolated,SensePack,LVC1G3157,DCK-6,https://www.ti.com/lit/ds/symlink/sn74lvc1g3157.pdf
+C98200,C0603C104K5RACTU,1,0603,HOLD,Local bypass,SensePack,100n 50V,0603,https://content.kemet.com/datasheets/KEM_C1002_X7R_SMD.pdf
+R98200,RT0603BRD074K99L,1,0603,HOLD,Force a real U531 crossing while cold and inhibited,SensePack,4k99,0603,
+X98203,EXISTING,0,Interface,HOLD,"SH_C from Front. Keep R402.1 and TP403.1 at E+, U401.19 and TP403.2 at E−",SensePack,Front • SH_C,Interface,
+R401,CSS4J-4026R-1L00F,1,4026,HOLD,Trial only. 75 ppm/K versus original 50 ppm/K ceiling,SensePack,1m • 4T,4026,https://www.bourns.com/docs/product-datasheets/css4j-4026.pdf
+U307,INA241A4IDDFR,1,DDF-8,HOLD,"New split reference, 1.5 V zero. Remove BOTH REF025 traces",SensePack,INA241A4,DDF-8,https://www.ti.com/lit/ds/symlink/ina241a.pdf
+X98204,EXISTING,0,Interface,HOLD,R311 input now centered at 1.5 V. U90147 fault is active high,SensePack,Raw and Cooling,Interface,
+U98201,REF35300QDBVR,1,DBV-6,HOLD,Independent 3 V datum on SAFE3,SensePack,REF35300,DBV-6,https://www.ti.com/lit/ds/symlink/ref35.pdf
+C98201,C0603C104K5RACTU,1,0603,HOLD,Local bypass,SensePack,100n 50V,0603,https://content.kemet.com/datasheets/KEM_C1002_X7R_SMD.pdf
+C98202,C0603C105K4RACTU,1,0603,HOLD,Verify 3 V datum stability with all sense departures,SensePack,1u 16V,0603,https://content.kemet.com/datasheets/KEM_C1002_X7R_SMD.pdf
+C98203,C0603C104K5RACTU,1,0603,HOLD,At U307.6,SensePack,100n 50V,0603,https://content.kemet.com/datasheets/KEM_C1002_X7R_SMD.pdf
+R98210,RT0603BRD07787RL,1,0603,HOLD,Illustrative H build only. Substitute the qualified pack resistor,SensePack,787R,0603,
+R98211,RT0603BRD0710KL,1,0603,HOLD,Missing programmed resistor pulls low,SensePack,10k,0603,
+R98212,RT0603BRD0710KL,1,0603,HOLD,"Fixed pilot ceiling, H startup only",SensePack,10k,0603,
+R98213,RT0603BRD0715KL,1,0603,HOLD,Pilot divider,SensePack,15k,0603,
+U98204,SN74LVC1G3157DCKR,1,DCK-6,HOLD,Select pilot unless the independent starter isolation proof is high,SensePack,LVC1G3157,DCK-6,https://www.ti.com/lit/ds/symlink/sn74lvc1g3157.pdf
+C98204,C0603C104K5RACTU,1,0603,HOLD,Local bypass,SensePack,100n 50V,0603,https://content.kemet.com/datasheets/KEM_C1002_X7R_SMD.pdf
+U98205,SN74LVC1G3157DCKR,1,DCK-6,HOLD,Select pilot unless the independent starter isolation proof is high,SensePack,LVC1G3157,DCK-6,https://www.ti.com/lit/ds/symlink/sn74lvc1g3157.pdf
+C98205,C0603C104K5RACTU,1,0603,HOLD,Local bypass,SensePack,100n 50V,0603,https://content.kemet.com/datasheets/KEM_C1002_X7R_SMD.pdf
+R98214,RC0603FR-071ML,1,0603,HOLD,Receiver pull-down. Include divider loading,SensePack,1M,0603,
+R98215,RT0603BRD0710KL,1,0603,HOLD,Independent reverse veto threshold,SensePack,10k,0603,
+R98216,RT0603BRD079K76L,1,0603,HOLD,Near −0.18 A. Characterize reversal elsewhere,SensePack,9k76,0603,
+U98208,TLV3202AIDGKR,1,VSSOP-8,HOLD,"Replaces U308. A trips high on excessive positive current, B low on reverse",SensePack,TLV3202,VSSOP-8,https://www.ti.com/lit/ds/symlink/tlv3202.pdf
+C98208,C0603C104K5RACTU,1,0603,HOLD,Local bypass,SensePack,100n 50V,0603,https://content.kemet.com/datasheets/KEM_C1002_X7R_SMD.pdf
+R98217,RC0603FR-07470RL,1,0603,HOLD,Cold challenge pulls the upper threshold only downward,SensePack,470R,0603,
+Q98200,BSS138W-7-F,1,SOT-323,HOLD,Verify low at Q98200.3 with 3 V drive before proof,SensePack,BSS138W,SOT-323,https://www.diodes.com/assets/Datasheets/BSS138W.pdf
+R98218,RC0603FR-0710KL,1,0603,HOLD,No injection without active drive,SensePack,10k,0603,
+R98300,RC0603FR-071KL,1,0603,HOLD,"Series ADC input. Check leakage, kicks and open lead at PACK_SET",SenseProof,1k,0603,
+R98301,RC0603FR-071KL,1,0603,HOLD,"Series ADC input. Check leakage, kicks and open lead at POST_AVG",SenseProof,1k,0603,
+R98302,RC0603FR-071KL,1,0603,HOLD,"Series ADC input. Check leakage, kicks and open lead at POST_I",SenseProof,1k,0603,
+R98303,RC0603FR-071KL,1,0603,HOLD,"Series ADC input. Check leakage, kicks and open lead at IBAT_FAST",SenseProof,1k,0603,
+R98304,RC0603FR-071KL,1,0603,HOLD,"Series ADC input. Check leakage, kicks and open lead at K_REF3",SenseProof,1k,0603,
+R98305,RC0603FR-071KL,1,0603,HOLD,"Series ADC input. Check leakage, kicks and open lead at BR_REF",SenseProof,1k,0603,
+R98306,RC0603FR-071KL,1,0603,HOLD,"Series ADC input. Check leakage, kicks and open lead at PROFILE_LIM",SenseProof,1k,0603,
+R98307,RC0603FR-071KL,1,0603,HOLD,"Series ADC input. Check leakage, kicks and open lead at K_HIGH",SenseProof,1k,0603,
+X98300,EXISTING,0,Interface,HOLD,"U309.4 and U90142.15. Active high only with current physical profile, identity and transfer state",SenseProof,I1 • Identity,Interface,
+X98301,EXISTING,0,Interface,HOLD,Two independent normally open dry proofs to own SAFE3. Confirm both starter poles and measured zero,SenseProof,T4 • Proof,Interface,
+R98310,RC0603FR-0710KL,1,0603,HOLD,Default low at local proof input,SenseProof,10k,0603,
+R98311,RC0603FR-0710KL,1,0603,HOLD,Default low at local proof input,SenseProof,10k,0603,
+R98312,RC0603FR-0710KL,1,0603,HOLD,Default low at local proof input,SenseProof,10k,0603,
+R98313,RC0603FR-0710KL,1,0603,HOLD,Default low at local proof input,SenseProof,10k,0603,
+R98314,RC0603FR-071KL,1,0603,HOLD,Actual TP8403 through passive tap to PC2,SenseProof,1k,0603,
+R98315,RC0603FR-07100KL,1,0603,HOLD,Open tap loses edges,SenseProof,100k,0603,
+U98300,ATTINY1627-MUR,1,VQFN-24+EP,HOLD,Local supervised setting check. No clock or permission until tested,SenseProof,ATtiny1627,VQFN-24+EP,https://ww1.microchip.com/downloads/aemDocuments/documents/MCU08/ProductDocuments/DataSheets/ATtiny1624-26-27-DataSheet-DS40002234B.pdf
+C98300,C0603C104K5RACTU,1,0603,HOLD,Local bypass,SenseProof,100n 50V,0603,https://content.kemet.com/datasheets/KEM_C1002_X7R_SMD.pdf
+U98301,TPS3808G33DBVR,1,DBV-6,HOLD,Supply veto clears hardware watchdog. Inspect CT time,SenseProof,TPS3808G33,DBV-6,https://www.ti.com/lit/ds/symlink/tps3808.pdf
+C98301,C0603C104K5RACTU,1,0603,HOLD,Local bypass,SenseProof,100n 50V,0603,https://content.kemet.com/datasheets/KEM_C1002_X7R_SMD.pdf
+R98316,RC0603FR-0710KL,1,0603,HOLD,Local open drain pull-up,SenseProof,10k,0603,
+R98317,RC0603FR-071KL,1,0603,HOLD,Independent challenge to station PF1. Verify partial power,SenseProof,1k,0603,
+R98318,RC0603FR-0710KL,1,0603,HOLD,Default low at PF1,SenseProof,10k,0603,
+X98302,EXISTING,0,Interface,HOLD,Remap PF1 from NC to high-impedance input. PA9 remains the measured PWM output,SenseProof,PF1 • PA9,Interface,
+U98302,SN74LVC1G123DCTR,1,DCT-8,HOLD,Retrigger from qualified positive PC0 edges only. Screen width,SenseProof,LVC1G123,DCT-8,https://www.ti.com/lit/ds/symlink/sn74lvc1g123.pdf
+C98302,C0603C104K5RACTU,1,0603,HOLD,Local bypass,SenseProof,100n 50V,0603,https://content.kemet.com/datasheets/KEM_C1002_X7R_SMD.pdf
+R98319,RC0603FR-0710KL,1,0603,HOLD,Retriggerable pulse timing,SenseProof,10k,0603,
+C98303,C0805C104K5RACTU,1,0805,HOLD,Qualify actual output pulse over voltage and temperature,SenseProof,100n 50V,0805,https://content.kemet.com/datasheets/KEM_C1002_X7R_SMD.pdf
+R98320,RC0603FR-0710KL,1,0603,HOLD,"No software, no pulses",SenseProof,10k,0603,
+R98321,RC0603FR-0710KL,1,0603,HOLD,One fresh rising edge required,SenseProof,10k,0603,
+U98305,SN74LVC1G04DCKR,1,DCK-5,HOLD,Direct hardware inhibit on any injection request,SenseProof,LVC1G04,DCK-5,https://www.ti.com/lit/ds/symlink/sn74lvc1g04.pdf
+C98305,C0603C104K5RACTU,1,0603,HOLD,Local bypass,SenseProof,100n 50V,0603,https://content.kemet.com/datasheets/KEM_C1002_X7R_SMD.pdf
+U98306,SN74LVC1G04DCKR,1,DCK-5,HOLD,Veto on U98208 forward pickup,SenseProof,LVC1G04,DCK-5,https://www.ti.com/lit/ds/symlink/sn74lvc1g04.pdf
+C98306,C0603C104K5RACTU,1,0603,HOLD,Local bypass,SenseProof,100n 50V,0603,https://content.kemet.com/datasheets/KEM_C1002_X7R_SMD.pdf
+U98307,SN74LVC1G11DCKR,1,DCK-6,HOLD,All current paths must be in range,SenseProof,LVC1G11,DCK-6,https://www.ti.com/lit/ds/symlink/sn74lvc1g11.pdf
+C98307,C0603C104K5RACTU,1,0603,HOLD,Local bypass,SenseProof,100n 50V,0603,https://content.kemet.com/datasheets/KEM_C1002_X7R_SMD.pdf
+U98308,SN74LVC1G11DCKR,1,DCK-6,HOLD,Independent pack and session permission,SenseProof,LVC1G11,DCK-6,https://www.ti.com/lit/ds/symlink/sn74lvc1g11.pdf
+C98308,C0603C104K5RACTU,1,0603,HOLD,Local bypass,SenseProof,100n 50V,0603,https://content.kemet.com/datasheets/KEM_C1002_X7R_SMD.pdf
+U98309,SN74LVC1G11DCKR,1,DCK-6,HOLD,Asynchronous latched cutoff,SenseProof,LVC1G11,DCK-6,https://www.ti.com/lit/ds/symlink/sn74lvc1g11.pdf
+C98309,C0603C104K5RACTU,1,0603,HOLD,Local bypass,SenseProof,100n 50V,0603,https://content.kemet.com/datasheets/KEM_C1002_X7R_SMD.pdf
+U98310,SN74LVC1G74DCUR,1,DCU-8,HOLD,Clear low dominates. Require new arm edge after a cold challenge,SenseProof,LVC1G74,DCU-8,https://www.ti.com/lit/ds/symlink/sn74lvc1g74.pdf
+C98310,C0603C104K5RACTU,1,0603,HOLD,Local bypass,SenseProof,100n 50V,0603,https://content.kemet.com/datasheets/KEM_C1002_X7R_SMD.pdf
+R98322,RC0603FR-0710KL,1,0603,HOLD,Default inhibit at U90109.6,SenseProof,10k,0603,
+R98323,RC0603FR-0710KL,1,0603,HOLD,Missing inverter holds the latch open,SenseProof,10k,0603,
+X98303,EXISTING,0,Interface,HOLD,Actual inverter and active high proof. Other stops and U90111.1 stay independent,SenseProof,Hard proof • I1,Interface,
+X98304,EXISTING,0,Interface,HOLD,Required independent #14 cut of both B1 witnesses and actual gate energy. No physical implementation claimed,SenseProof,Hard proof • B1,Interface,
+R98324,RC0603FR-0710KL,1,0603,HOLD,Hold manual reset asserted on guard reset or disconnect,SenseProof,10k,0603,

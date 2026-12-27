@@ -12,7 +12,7 @@ RTL = HERE/'station.v'
 
 def bench(work,top,source):
     opt = ['-B'+os.environ['IVL_PATH']] if os.environ.get('IVL_PATH') else []
-    subprocess.run(['iverilog',*opt,'-Wall','-g2012','-s',top,'-o',top,RTL,source],check=True,cwd=work)
+    subprocess.run(['iverilog',*opt,'-Wall','-g2012','-s',top,'-o',top,RTL,HERE/'observer.v',source],check=True,cwd=work)
     run = subprocess.run(['vvp',top],text=True,stdout=subprocess.PIPE,cwd=work)
     if run.returncode:
         print(run.stdout)
@@ -22,10 +22,19 @@ def bench(work,top,source):
 
 def discrete(work):
     bench(work,'station_tb',HERE/'station_tb.sv')
-    with (work/'Incidents.csv').open() as stream:
+    with (work/'P40Incidents.csv').open() as stream:
         cases=list(csv.DictReader(stream))
     assert len(cases)==18 and all(r['restoration_without_new_arms']=='held_off' for r in cases)
-    print('PASS 18 simulated interlock incidents against KiCad pad map')
+    # Preserve the older #51 input. Compare every field and explain each
+    # change due to the high/low widths on the revised head.
+    with (HERE/'Incidents.csv').open() as stream:
+        prior=list(csv.DictReader(stream))
+    assert len(prior)==len(cases)
+    for a,b in zip(prior,cases):
+        d={'lost_reference_high':-1000,'reference_lost_after_valid_high':1000}.get(a['incident'],0)
+        key='logic_only_to_PWM_DRV_low_ns'
+        assert dict(a,**{key:str(int(a[key])+d)})==b, (a,b)
+    print('PASS 18 P40 interlock incidents against KiCad pad map and previous trial')
 
 
 def offsets(work):
@@ -39,6 +48,8 @@ def offsets(work):
             launches[n,i]=t
     assert len(launches)==136
     print(bench(work,'faults',src).strip())
+    print(bench(work,'polarity',src).strip())
+    print(bench(work,'observer_tb',HERE/'observer_tb.sv').strip())
     return launches
 
 
@@ -48,9 +59,13 @@ def sizing(work):
     for top,n,p,fb,profile in [('phase_hold',0,0,0,0),('station_dp',0,0,0,0),
            ('station_dp',3,2,333,1),('station_dp',3,4,253,1),
            ('station_dp',1,1,253,1),('station_dp',3,1,253,1),('station_dp',3,2,253,1),
-           ('station_dp',3,3,253,1),('station_dp',14,4,253,1),('station_dp',16,16,253,1)]:
+           ('station_dp',3,3,253,1),('station_dp',4,2,253,1),('station_dp',6,2,253,1),
+           ('station_timing',3,3,253,1),('observer',3,3,0,0),('observer',4,4,0,0),
+           ('observer',6,6,0,0),('station_dp',14,4,253,1),('station_dp',16,16,253,1)]:
         if top=='phase_hold':
             script=f'read_verilog "{HERE}/phase_hold.v"; '
+        elif top=='observer':
+            script=(f'read_verilog "{HERE}/observer.v"; chparam -set COUNT {n} -set POS {p} observer; ')
         else:
             script=(f'read_verilog "{RTL}"; chparam -set COUNT {n} -set POS {p} '
                     f'-set FB {fb} -set PROFILE {profile} {top}; ')
@@ -58,12 +73,21 @@ def sizing(work):
         subprocess.run(['yosys','-q','-p',script],cwd=work,check=True)
         module=json.loads((work/'design.json').read_text())['modules'][top]
         cells=Counter(c['type'] for c in module['cells'].values())
-        low=all(module['ports'][k]['bits']==['0'] for k in ('CLK_TX_S','CK_PHASE_OK'))
-        if n not in (1,3) or p>n or fb==333:
-            assert low and set(cells).issubset({'$scopeinfo'}), (top,n,p,cells)
+        ports=module['ports']
+        if top=='observer':
+            low=False
+            assert type(ports['agree']['bits'][0]) is int
         else:
-            assert not low and all(type(module['ports'][k]['bits'][0]) is int
-                                  for k in ('CLK_TX_S','CK_PHASE_OK'))
+            proof='CLOCK_AGREES' if top=='station_timing' else 'CK_PHASE_OK'
+            low=all(ports[k]['bits']==['0'] for k in ('CLK_TX_S',proof))
+            if n not in (1,3) or p>n or fb==333:
+                assert low and set(cells).issubset({'$scopeinfo'}), (top,n,p,cells)
+            else:
+                assert type(ports['CLK_TX_S']['bits'][0]) is int
+                if top=='station_dp':
+                    assert ports[proof]['bits']==['0']
+                else:
+                    assert type(ports[proof]['bits'][0]) is int
         ff,lut,cc=[cells.pop(k,0) for k in ('TRELLIS_FF','LUT4','CCU2D')]
         assert ff<1280 and lut+2*cc<1280
         table.append([top,n,p,fb,profile,ff,lut,cc,lut+2*cc,

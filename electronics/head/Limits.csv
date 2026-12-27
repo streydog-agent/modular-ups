@@ -1,0 +1,41 @@
+Case,Value,Unit,Condition,Status
+CH0 R1,9501.495513460,ohm,nominal only,HOLD
+CH0 f0,2040.295449656,Hz,nominal only,HOLD
+CH0 Q,0.731924234,ratio,nominal only,HOLD
+CH0 delay,106.576374875,us,nominal only,HOLD
+CH2 R1,9501.345625377,ohm,nominal only,HOLD
+CH2 f0,2040.311542890,Hz,nominal only,HOLD
+CH2 Q,0.731924225,ratio,nominal only,HOLD
+CH2 delay,106.575535502,us,nominal only,HOLD
+CH0 input step,14.692382812,mV,exclude all errors,HOLD
+CH2 input step,18.310546875,mA,exclude all errors,HOLD
+SUM unsafe shared REF1 shift,17.250000000,A,reject,HOLD
+reference discharge 3 V to 0.4 V,44.420378709,ms,no replenishment only,HOLD
+reference at 1 ms rail loss,2.866960500,V,reject backfeed until proven,HOLD
+S4 -0.05 baud,36468.330134357,baud,measure end-to-end,HOLD
+S4 -0.05 ADC base,1.157894737,us,at least one,HOLD
+S4 -0.05 host -0.001,0.950646744,ratio,outside AVR screen,HOLD
+S4 -0.05 host +0.001,0.948747350,ratio,outside AVR screen,HOLD
+S4 -0.035 baud,37044.145873321,baud,measure end-to-end,HOLD
+S4 -0.035 ADC base,1.139896373,us,at least one,HOLD
+S4 -0.035 host -0.001,0.965656956,ratio,AVR screen only,HOLD
+S4 -0.035 host +0.001,0.963727571,ratio,AVR screen only,HOLD
+S4 +0.035 baud,39731.285988484,baud,measure end-to-end,HOLD
+S4 +0.035 ADC base,1.062801932,us,at least one,HOLD
+S4 +0.035 host -0.001,1.035704611,ratio,AVR screen only,HOLD
+S4 +0.035 host +0.001,1.033635271,ratio,AVR screen only,HOLD
+S4 +0.05 baud,40307.101727447,baud,measure end-to-end,HOLD
+S4 +0.05 ADC base,1.047619048,us,at least one,HOLD
+S4 +0.05 host -0.001,1.050714822,ratio,outside AVR screen,HOLD
+S4 +0.05 host +0.001,1.048615492,ratio,outside AVR screen,HOLD
+PX 5.25 V clamp current,5.303030303,mA,forced short stress,HOLD
+PX 5.25 V arm,0.027840909,W,forced short stress,HOLD
+PX 46.0 V clamp current,46.464646465,mA,forced short stress,HOLD
+PX 46.0 V arm,2.137373737,W,reject at open P2,HOLD
+PX 52.5 V clamp current,53.030303030,mA,forced short stress,HOLD
+PX 52.5 V arm,2.784090909,W,reject at open P2,HOLD
+serial frame slot use,0.768000000,ratio,verify chip select and DMA,HOLD
+seat contact upper,144.360269360,uA,exclude leakage,HOLD
+input high margin,0.269860487,V,2.8 V driven trial,HOLD
+seat high margin,0.151252941,V,2.8 V driven trial,HOLD
+input low margin,0.414250000,V,0.55 V driven trial,HOLD

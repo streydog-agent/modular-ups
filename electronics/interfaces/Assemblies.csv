@@ -1,5 +1,5 @@
 ID,Description,Population,Compact_units,Expansion_units,Instrument_units,Single_units,Compact_RFQ_units,Compact_unpriced,Implementation,Status
-Collector,H03 and S01 / metered distribution,head,43,43,0,0,22,23,electrical partition / package unresolved,HOLD
+Collector,H03 and S01 / metered distribution,head,44,44,0,0,20,23,electrical partition / package unresolved,HOLD
 HeadBias,S05 / isolated normal and protected service feeds,head,83,83,0,0,10,11,electrical partition / package unresolved,HOLD
 Carrier,S05 / isolated 9-75 V brick with guarded enable,head,5,5,0,0,2,3,routed,HOLD
 Bank,S09 / six individual discharges,head,35,35,0,0,22,22,electrical partition / package unresolved,HOLD
@@ -7,7 +7,7 @@ Brake,S01 / independent analog brake monitor,head,22,22,0,0,11,11,electrical par
 Loops,H03 / separate floating window channels,head,86,86,0,0,16,16,electrical partition / package unresolved,HOLD
 Panel,H03 / controls and positive cold proofs,head,18,16,0,0,15,15,electrical partition / package unresolved,HOLD
 Guardian,S06 / external reset and pickup memory,head,105,105,0,0,13,15,electrical partition / package unresolved,HOLD
-Inverter,S04 and S08 / removable guarded appliance,head,11,11,0,0,8,11,electrical partition / package unresolved,HOLD
+Inverter,S04 and S08 / AC1 integral GFCI trial,head,112,6,0,0,9,99,Base incl U90071. Apply compact overlay. See electronics/dock.,HOLD
 Meter,"S08 / simultaneous load meter, guarded mains side",head,41,41,0,0,15,15,electrical partition / package unresolved,HOLD
 Pod,S11 / fourteen extra cells,pod,0,80,0,0,0,0,electrical partition / package unresolved,HOLD
 Tee,M08 / three independent protected tees,station,348,1624,0,116,27,54,electrical partition / package unresolved,HOLD

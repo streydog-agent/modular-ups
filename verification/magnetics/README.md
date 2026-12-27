@@ -2,6 +2,8 @@
 
 **Use two Coilcraft AGP2923-103KL, 10 µH each, as the DP2 design basis.** Each of the three sources has one winding per 100 kHz phase. The six bodies cost **$57.30** in this US catalog sample. **HOLD** for engineering review. No orders, builds, substitutions or powered work authorized.
 
+[Installed pair and protection study](Station.md) · [Operating map](Envelope.csv) · [Thermal limits](Temperature.csv) · [Extinction](Arrest.csv)
+
 ## Why 10 µH
 
 Mouser via ECIA TrustedParts US, retrieved 26 December 2026 UTC. The table holds geometry, core family, tolerance and DC resistance constant. The listed currents correspond to **10%, 20% and 30% inductance reduction at 25 °C** relative to each part's zero-current value.

@@ -1,0 +1,77 @@
+fault,reject,installed_authority,status
+lost bias,health,0,HOLD
+lost isolated,epoch,0,HOLD
+lost latch,health,0,HOLD
+lost taps,health,0,HOLD
+lost signed,health,0,HOLD
+lost fresh,health,0,HOLD
+lost zeroed,health,0,HOLD
+position 1,order,0,HOLD
+serial 67,order,0,HOLD
+epoch 99,order,0,HOLD
+head 1110000,epoch,0,HOLD
+edges 2,epoch,0,HOLD
+rx_width 6000,head,0,HOLD
+rx_width 5000,head,0,HOLD
+rx 1104067,head,0,HOLD
+sync 1106921,SYNCIN,0,HOLD
+sync_width 100,SYNCIN,0,HOLD
+sync_width 500,SYNCIN,0,HOLD
+returned 1119321,SYNCOUT,0,HOLD
+fb_width 200,SYNCOUT,0,HOLD
+fb_width 420,SYNCOUT,0,HOLD
+total_A 4.155688227405476,sum,0,HOLD
+post_A -0.1,post,0,HOLD
+post_A 15.01,post,0,HOLD
+post_A nan,post,0,HOLD
+absent converter with coherent return,missing leg,0,HOLD
+delayed,age,0,HOLD
+incomplete,age,0,HOLD
+opposed errors at same sum,average,0,HOLD
+R501 reverse Kelvin,common Kelvin,0,HOLD
+leg 1 channel 2,identity,0,HOLD
+leg 1 pair_intact False,identity,0,HOLD
+leg 1 kelvin False,identity,0,HOLD
+leg 1 pulses 0,identity,0,HOLD
+leg 1 pulses 2,identity,0,HOLD
+leg 1 sw_down 1106931,switch or slope,0,HOLD
+leg 1 slope 1107331,switch or slope,0,HOLD
+leg 1 ho 1109812,dead time,0,HOLD
+leg 1 end 1116931,dead time,0,HOLD
+leg 1 end 1112729,zero,0,HOLD
+leg 1 reverse_A 0.12387500000000001,reverse,0,HOLD
+leg 1 final_A 0.4,zero,0,HOLD
+leg 1 start_A -0.1,reverse,0,HOLD
+leg 1 peak_A -7.004534141347651,reverse,0,HOLD
+leg 1 peak_A 7.154534141347652,volt seconds,0,HOLD
+leg 1 duration 0,pulse,0,HOLD
+leg 1 peak_A nan,unknown current,0,HOLD
+leg 1 displaced,phase,0,HOLD
+leg 1 stale,phase,0,HOLD
+leg 1 reverse Kelvin,winding Kelvin,0,HOLD
+leg 1 shorted Kelvin,winding Kelvin,0,HOLD
+leg 2 channel 1,identity,0,HOLD
+leg 2 pair_intact False,identity,0,HOLD
+leg 2 kelvin False,identity,0,HOLD
+leg 2 pulses 0,identity,0,HOLD
+leg 2 pulses 2,identity,0,HOLD
+leg 2 sw_down 1111931,switch or slope,0,HOLD
+leg 2 slope 1112331,switch or slope,0,HOLD
+leg 2 ho 1114812,dead time,0,HOLD
+leg 2 end 1121931,dead time,0,HOLD
+leg 2 end 1117729,zero,0,HOLD
+leg 2 reverse_A 0.12387500000000001,reverse,0,HOLD
+leg 2 final_A 0.4,zero,0,HOLD
+leg 2 start_A -0.1,reverse,0,HOLD
+leg 2 peak_A -7.004534141347651,reverse,0,HOLD
+leg 2 peak_A 7.154534141347652,volt seconds,0,HOLD
+leg 2 duration 0,pulse,0,HOLD
+leg 2 peak_A nan,unknown current,0,HOLD
+leg 2 displaced,phase,0,HOLD
+leg 2 stale,phase,0,HOLD
+leg 2 reverse Kelvin,winding Kelvin,0,HOLD
+leg 2 shorted Kelvin,winding Kelvin,0,HOLD
+5 nH transient at 50 ns,volt seconds,0,HOLD
+5 nH transient at 100 ns,volt seconds,0,HOLD
+5 nH transient at 200 ns,volt seconds,0,HOLD
+5 nH transient at 500 ns,volt seconds,0,HOLD

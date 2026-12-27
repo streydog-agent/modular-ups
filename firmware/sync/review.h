@@ -14,12 +14,14 @@ typedef struct {
     uint16_t seq;
     bool through_path, isolated, clock, standby, independent_veto;
     bool leg1, leg2, balance, command_calibrated;
+    bool head_p40, history_intact;
+    uint64_t capture_ns;  /* Time of independent common result, even for a vacancy. */
 } DPProof;
 typedef struct {
     Receiver rx;
     DPBinding fixed[3];
-    uint64_t latest_us, issue_us;
-    uint16_t comparison_per_mille[3];
+    uint64_t latest_us, issue_us, last_ns;
+    uint16_t timer_compare[3];
     bool seen;
 } DPReview;
 
@@ -29,5 +31,5 @@ bool dp_observe(DPReview *, const DPProof *, unsigned n, uint64_t now_us, bool g
 bool dp_frame(DPReview *, const DPProof *, const Evidence *, unsigned n, const uint8_t *, unsigned len,
               uint64_t issued_us, uint64_t now_us, unsigned status_ms, unsigned diag_ms,
               bool acknowledged, bool decay_measured, bool global_proof);
-bool dp_nominal(uint16_t sum_ma, uint16_t *per_mille);
+bool dp_nominal(uint16_t sum_ma, uint16_t *timer_compare);
 #endif
