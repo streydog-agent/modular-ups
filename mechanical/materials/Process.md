@@ -4,7 +4,7 @@
 
 ## Boundaries and material selection
 
-Use the [Rev D interface requirements](../../docs/specification.md#52-rugged-enclosure-and-sealed-interface) and [compact roster](../../docs/requirements.md). Start evaluation with unpowered parts and dry fixtures at 20–30 °C. The disconnected module targets −40…70 °C storage and derated −20…50 °C operation. Apply the more restrictive limits of parts, inverter, harness, controller and battery. The high and low assembly temperature screens include expansion mismatch. Condensation, battery gas, salt deposits, conductive dust, electrolyte and UV must stay outside the dry interface. Keep the inverter in a separate dry ventilated environment when in use. Neither the carrier nor its case extends an OEM rating.
+Use the [compact roster](../../docs/requirements.md). Start evaluation with unpowered parts and dry fixtures at 20–30 °C. The disconnected module targets −40…70 °C storage and derated −20…50 °C operation. Apply the more restrictive limits of parts, inverter, harness, controller and battery. The high and low assembly temperature screens include expansion mismatch. Condensation, battery gas, salt deposits, conductive dust, electrolyte and UV must stay outside the dry interface. Keep the inverter in a separate dry ventilated environment when in use. Neither the carrier nor its case extends an OEM rating.
 
 | Location | Prototype route | Repeated build route | Why and what to measure |
 | --- | --- | --- | --- |

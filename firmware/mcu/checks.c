@@ -1,5 +1,6 @@
 /* Cold self-tests with synthetic data in stack memory only.
    No acceptance of a real or persistent profile. */
+#include "replay_path.h"
 #include "monitor.h"
 
 static Shot token(unsigned i,unsigned side,enum mode mode) {
@@ -29,7 +30,7 @@ static uint32_t commands(void) {
     const Node x={.serial=1,.pack_id=201,.profile_id=77,.calibration=45,.firmware=12,
         .min_mv=10400,.max_mv=31500,.max_ma=15000,.policy_revision=1,
         .policy=USER_LIMIT,.programmed_ma=7000,
-        .board={.id=11,.post={14000,14500,16100},.boost={12000,12700,15000},
+        .path=REPLAY_PATH,.board={.id=11,.post={14000,14500,16100},.boost={12000,12700,15000},
                 .branch={7000,7200,8400},.power_mode=CURRENT_ONLY}};
     Node invalid=x;
     invalid.profile_id=0;

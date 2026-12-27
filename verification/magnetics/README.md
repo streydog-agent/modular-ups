@@ -1,5 +1,7 @@
 # Magnetics and component prices
 
+**Study scope.** Apply the [current evidence rule](../../docs/requirements.md#evidence-for-decisions). Historical thresholds, recommendations and pass/fail columns below reproduce the stated trials only. Re-establish limits for the actual parts and operating conditions before making a design decision.
+
 **Use two Coilcraft AGP2923-103KL, 10 µH each, as the DP2 design basis.** Each of the three sources has one winding per 100 kHz phase. The six bodies cost **$57.30** in this US catalog sample. **HOLD** for engineering review. No orders, builds, substitutions or powered work authorized.
 
 [Installed pair and protection study](Station.md) · [Operating map](Envelope.csv) · [Thermal limits](Temperature.csv) · [Extinction](Arrest.csv)

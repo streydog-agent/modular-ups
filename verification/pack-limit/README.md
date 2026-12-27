@@ -1,5 +1,7 @@
 # K1 · Programmed battery-current guard · #48
 
+**Study scope.** Apply the [current evidence rule](../../docs/requirements.md#evidence-for-decisions). Historical thresholds, recommendations and pass/fail columns below reproduce the stated trials only. Re-establish limits for the actual parts and operating conditions before making a design decision.
+
 **HOLD. Zero authorized joules.** This is an offline circuit and acceptance model. The original installation lacks important cuts, rails and proof wires. The model grants no test, programmer, closure, battery or manufacturing permission. Keep JP401, JP602, R535, R546, R8405, R8408, R97700 and R97701 absent. A DNP strap, diagnostic result or serial command cannot authorize a bypass.
 
 ## Result and decision

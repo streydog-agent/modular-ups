@@ -1,5 +1,7 @@
 # Switching currents at the station · #47
 
+**Study scope.** Apply the [current evidence rule](../../docs/requirements.md#evidence-for-decisions). Historical thresholds, recommendations and pass/fail columns below reproduce the stated trials only. Re-establish limits for the actual parts and operating conditions before making a design decision.
+
 **HOLD, no fitted population, 0 J.** Keep two directly mounted 10 µH windings, one 100 kHz master and the [#50 G pair at each node](../outer-loop/Interface.md). Fit, electrical qualification, routing, control, independent shutdown and thermal acceptance remain open. See [#45](../magnetics/Station.md), [#51](../loss-timing/README.md), [#54](../../mechanical/Reservoir.md), [#65](../../mechanical/materials/Options.md), [#9](../storage/README.md) and [fixture permissions](../../docs/fixture-permissions.md).
 
 Reproduce from the checkout with Python, NumPy and SciPy as in [#50](../outer-loop/README.md). The calculation checks native inputs and mechanical report bindings, solves each waveform and compares eleven CSV files byte for byte. Use `--write` only to regenerate after reviewed changes.

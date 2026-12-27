@@ -29,6 +29,10 @@ def inventory():
         for name in names:
             if not name.startswith(('~', '_autosave-')):
                 files.add(Path(base) / name)
+    if Path('docs/specification.md') in files:
+        raise SystemExit('The former design specification is retired. Use docs/requirements.md.')
+    if 'docs/requirements.md#evidence-for-decisions' not in Path('AGENTS.md').read_text():
+        raise SystemExit('Keep the decision evidence rule in the workspace entry point.')
     return files
 
 

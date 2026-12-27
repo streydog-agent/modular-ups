@@ -1,5 +1,7 @@
 # Physical loss, clearance and residual custody · #51
 
+**Study scope.** Apply the [current evidence rule](../../docs/requirements.md#evidence-for-decisions). Historical thresholds, recommendations and pass/fail columns below reproduce the stated trials only. Re-establish limits for the actual parts and operating conditions before making a design decision.
+
 **HOLD, 0 J.** Simulated voltages and timing allocations only. No demonstrated cutoff, switch SOA, residual limit, fuse coordination or AC safety. A forced current waveform is a specification for hardware to validate. The fitted circuit cannot claim it. Use this alongside the [regulator](../outer-loop/README.md), [electrical changes](../outer-loop/Interface.md), [storage](../storage/README.md), [clock](../../firmware/sync/README.md), [transfer](../transfer/README.md) and [fixture permissions](../../docs/fixture-permissions.md).
 
 ![Calculated transfer and 450 W responses compared with independent physical cutoff assumptions](Response.svg)
@@ -114,23 +116,23 @@ A 130 + 20 µs DC cut reaches 46.007 V at J104 for AAA, 45.990 V for CCC. An ear
 
 ## Isolated HV_LOCAL and R580 · #6, #46, #54
 
-[Local](Local.csv) applies ½LΣi² with 11 µH, up to 15 A per winding, and the 46/(46−31.5) tail multiplier. Add 31.5 × Σi × gate delay for continued switching. Compare with ½C[(52.4−RΣi)²−Vtrip²], using 100 mV voltage guard. A separate 17 A trial is valid only with its own enforced aggregate bound. Keep the 30 A case. D503 open, failure to remove drive or a conductive D504 backfeed invalidates this finite tail. Protect LEG_H separately.
+[Local](Local.csv) applies ½LΣi² with 11 µH, up to 15 A per winding, and the 46/(46−31.5) tail multiplier. Add 31.5 × Σi × gate delay for continued switching. Calculate the energy-only capacitor voltage √(Vtrip² + 2E/C) and a separate estimate including coincident IR rise. Neither includes parasitic ringing. A separate 17 A trial is valid only with its own enforced aggregate bound. Keep the 30 A case. D503 open, failure to remove drive or a conductive D504 backfeed invalidates this finite tail. Protect LEG_H separately.
 
 [LocalWave](LocalWave.csv) uses finite 50 ns edges, the installed RLC paths and a conservative current source held through gate loss then freewheeling at the minimum slope. Its matrix exponential retains the zero mode and checks charge balance at 2 ns and selected 1 ns observations. Starting at 50.810 V, 30 A, 5 µs to gate loss and 6 µF effective ceramic the results are as follows.
 
 | Accessible branches | Peak HV_LOCAL | Interpretation |
 |---|---:|---|
 | R580 open, ceramic only | 104.135 V | Mathematical demand beyond device limits, unsafe |
-| One C502 link, 60 nH, no G | 54.008 V | Overshoot before 1.1 µs, timing alone insufficient |
+| One C502 link, 60 nH, no G | 54.008 V | Overshoot before 1.1 µs, resolve the initial edge independently |
 | Both G, C502 unavailable | 55.502 V | Even 17 A gives 53.323 V |
-| G and one of two C502 links surviving | 51.929 V | Requires redundant wiring and actual installed parasitics |
+| G and one of two C502 links surviving | 51.929 V | Check whether the second path is needed using measured parasitics |
 | Both G alone, imposed 30 A sink from 1 through 20 µs | 52.053 V | 46.552 V minimum. A 3 µs sink onset fails |
 
 The name R581 in the case labels identifies the hypothetical second route, **no assignment of an existing reference**. See [native changes](../outer-loop/Interface.md). Verify individual continuity under load including the common can termination and return. A spare resistor across the same cracked pad cannot protect it. K90007 across CAP_P has no HV_LOCAL authority when R580 is open.
 
-[Absorber](Absorber.csv) goes beyond an imposed sink. [Tee.RD7801/2](../../electronics/interfaces/Pins.csv) are two PWR263S-35-3R00J 3 Ω ±5% trials from HV_LOCAL to DUMP_D, switched low by [Power.Q7801](../../electronics/Parts.csv) BSC035N10NS5ATMA1, gate .4. U7821 UCC27511ADBVR takes OVP_B at .6, RET10 at .1 and drives .2/.3. This is one common switch and trigger. [absorber.py](absorber.py) models its growing conductance over 0.2 µs, installed dump inductance, a 12–30 mΩ path, all capacitor legs, the changing freewheel voltage and unilateral release. Check KCL through 25 µs with 2 ns steps and selected 1 ns repeats. The ≤52.40 V upper and ≥46 V while current persists are waveform screens. Test residual and continuing discharge separately.
+[Absorber](Absorber.csv) goes beyond an imposed sink. [Tee.RD7801/2](../../electronics/interfaces/Pins.csv) are two PWR263S-35-3R00J 3 Ω ±5% trials from HV_LOCAL to DUMP_D, switched low by [Power.Q7801](../../electronics/Parts.csv) BSC035N10NS5ATMA1, gate .4. U7821 UCC27511ADBVR takes OVP_B at .6, RET10 at .1 and drives .2/.3. This is one common switch and trigger. [absorber.py](absorber.py) models its growing conductance over 0.2 µs, installed dump inductance, a 12–30 mΩ path, all capacitor legs, the changing freewheel voltage and unilateral release. Check KCL through 25 µs with 2 ns steps and selected 1 ns repeats. Compare peak, minimum, end voltage and residual current with actual exposed parts. Test residual and continuing discharge separately.
 
-With C502 inaccessible, both G, 30 A crest, 5 µs gate, 3.15 Ω each, 30 mΩ, 100 nH and **dump onset at 1 µs**, peak is 52.050 V and minimum before freewheel ends is 48.372 V. Current reaches 31.98 A. Each resistor sees 805 W peak and 17.09 mJ through 25 µs, the pass path 204 W peak and 0.673 mJ. One resistor open reaches 52.460 V and fails. Single 1.5 Ω can draw 1.61 kW and two 1.5 Ω in parallel pull below 39 V. Do not substitute them without a new circuit. The 35 W rating says nothing about these pulses. Require pulse and long-duration limits for a stuck latch, protected local energy, release and reset logic, thermal cut, pad and bus heating, gate-drive retention, on-fault behavior, absorber loop and hot linear SOA. Verify independent containment for a missing trigger or open resistor. Neither this circuit nor the 1 µs onset is proven.
+With C502 inaccessible, both G, 30 A crest, 5 µs gate, 3.15 Ω each, 30 mΩ, 100 nH and **dump onset at 1 µs**, peak is 52.050 V and minimum before freewheel ends is 48.372 V. Current reaches 31.98 A. Each resistor sees 805 W peak and 17.09 mJ through 25 µs, the pass path 204 W peak and 0.673 mJ. One resistor open reaches 52.460 V. Assess that peak at the connected parts. Single 1.5 Ω can draw 1.61 kW and two 1.5 Ω in parallel pull below 39 V. Do not substitute them without a new circuit. The 35 W rating says nothing about these pulses. Require pulse and long-duration limits for a stuck latch, protected local energy, release and reset logic, thermal cut, pad and bus heating, gate-drive retention, on-fault behavior, absorber loop and hot linear SOA. Verify independent containment for a missing trigger or open resistor. Neither this circuit nor the 1 µs onset is proven.
 
 ## Bank acceptance and protector handoff · #8, #9, #59
 

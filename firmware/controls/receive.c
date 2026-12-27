@@ -13,6 +13,13 @@ uint32_t crc32c(const uint8_t *p, unsigned n) {
     }
     return ~r;
 }
+static bool same_path(const PathSpec *a, const PathSpec *b) {
+    return a->post_min_mv==b->post_min_mv && a->post_max_mv==b->post_max_mv &&
+           a->bus_min_mv==b->bus_min_mv && a->bus_max_mv==b->bus_max_mv &&
+           a->loop_uohm==b->loop_uohm && a->export_mw==b->export_mw &&
+           a->rise_uv==b->rise_uv && a->command_us==b->command_us &&
+           a->status_ms==b->status_ms && a->diagnostic_ms==b->diagnostic_ms;
+}
 static bool reject(Receiver *r) { r->latched=true; return false; }
 bool cold(Receiver *r, const Node *order, const Node *scan, unsigned n, uint32_t session,
           uint32_t last_session, bool manual, bool proven_dead) {
@@ -23,7 +30,7 @@ bool cold(Receiver *r, const Node *order, const Node *scan, unsigned n, uint32_t
         if (!x.serial || !x.calibration || !x.firmware || x.serial!=y.serial ||
             x.firmware!=y.firmware || x.calibration!=y.calibration ||
             x.slot!=(i*(n==14?5:1))%n || x.slot!=y.slot ||
-            x.min_mv<10400 || x.max_mv>31500 || x.min_mv>x.max_mv ||
+            !same_path(&x.path,&y.path) || !same_path(&x.path,&order[0].path) ||
             !x.pack_id || !x.profile_id || x.pack_id!=y.pack_id || x.profile_id!=y.profile_id ||
             !valid_spec(&x) || !same_board(&x.board,&y.board) ||
             x.policy!=y.policy || x.policy_revision!=y.policy_revision ||
@@ -37,15 +44,17 @@ bool cold(Receiver *r, const Node *order, const Node *scan, unsigned n, uint32_t
 }
 bool inspect(Receiver *r, const Evidence *samples, unsigned count, const uint8_t *p, unsigned len, uint32_t age_us,
              uint32_t status_age_ms, uint32_t diag_age_ms, bool acknowledged, bool decayed) {
-    if (!r->initialized || r->latched || !samples || count!=r->n || !p || len!=48 || age_us>=3000 ||
-        status_age_ms>=60 || diag_age_ms>=300 || !acknowledged ||
+    const PathSpec *path=&r->nodes[0].path;
+    if (!r->initialized || r->latched || !samples || count!=r->n || !p || len!=48 || age_us>=path->command_us ||
+        status_age_ms>=path->status_ms || diag_age_ms>=path->diagnostic_ms || !acknowledged ||
         read32(p)!=r->session || read16(p+4)!=(uint16_t)(r->seq+1u) ||
         p[42]!=4 || p[43] || crc32c(p,44)!=read32(p+44)) return reject(r);
     unsigned en=read16(p+6), off=read16(p+8);
     if ((en|off)>>r->n) return reject(r);
     uint16_t pending[16]={0}, upper[16]={0}, volts[16]={0}, eta[16]={0}, floor_mv[16]={0};
     uint64_t sum_uw=0;
-    uint64_t drop=0;   /* microW times microohm divided by 46e6 gives microvolts */
+    uint64_t drop=0;   /* Sum of µW × µΩ. Divide by minimum bus µV to obtain µV.
+                          At most 17 loops × 16 sources × 65535² µW × 65535 µΩ fits uint64_t. */
     for (int i=15;i>=0;i--) {
         unsigned a=read16(p+10+2*i), mask=1u<<i;
         if (a && (i>=r->n || !(en&mask) || (off&mask))) return reject(r);
@@ -56,7 +65,7 @@ bool inspect(Receiver *r, const Evidence *samples, unsigned count, const uint8_t
         CurrentBudget b=budget(&node,e);
         if (b.isolated) {
             if ((en&mask) || r->old_upper[i] || r->old[i]) return reject(r);
-            drop+=sum_uw*400; /* Downstream power still traverses this tee. */
+            drop+=sum_uw*path->loop_uohm; /* Downstream power still traverses this tee. */
             continue;
         }
         /* A narrower interval can release the old voltage reservation only
@@ -91,11 +100,12 @@ bool inspect(Receiver *r, const Evidence *samples, unsigned count, const uint8_t
         /* Round contributions up. Worst 16-station sum exceeds 32 bits. */
         uint64_t uw=((uint64_t)hi*held.loaded_high_mv*held.efficiency_high_permille+999u)/1000u;
         sum_uw+=uw;
-        drop+=(uint64_t)sum_uw*400;
+        drop+=(uint64_t)sum_uw*path->loop_uohm;
         pending[i]=(uint16_t)(decayed?a:peak);
     }
-    drop+=(uint64_t)sum_uw*400; /* head */
-    if (sum_uw>2944000000u || drop>190000ULL*46000000) return reject(r);
+    drop+=(uint64_t)sum_uw*path->loop_uohm; /* head */
+    if (sum_uw>(uint64_t)path->export_mw*1000u ||
+        drop>(uint64_t)path->rise_uv*path->bus_min_mv*1000u) return reject(r);
     for (unsigned i=0;i<16;i++) {
         r->old[i]=pending[i];
         r->old_upper[i]=upper[i];

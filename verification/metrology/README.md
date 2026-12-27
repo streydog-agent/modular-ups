@@ -1,5 +1,7 @@
 # M1 · Where battery and winding current flow
 
+**Decision scope.** The [current evidence rule](../../docs/requirements.md#evidence-for-decisions) applies. Earlier trial values and verdicts below describe the modeled population. Derive operating limits and circuit choices from current evidence.
+
 **Design hold. No energized test, production routing, live probing, link population or release.** The new [station schematic](../../electronics/drawings/SharedStation-Schematic.pdf) assigns two separate fast decisions to the original shunts. The catalog-only pickup, the old R501 force taps, a single common measurement, the maximum 5 nH inductance assumption and unrestricted hot operation all fail. The narrow selected examples need measurements and independent shutdown. They grant no operating point.
 
 ## Reading one station

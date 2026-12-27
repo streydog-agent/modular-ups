@@ -1,5 +1,7 @@
 # Shared auxiliary supply sizing
 
+**Study scope.** Apply the [current evidence rule](../../docs/requirements.md#evidence-for-decisions). Historical thresholds, recommendations and pass/fail columns below reproduce the stated trials only. Re-establish limits for the actual parts and operating conditions before making a design decision.
+
 **Engineering HOLD · 0 units · 0 J.** Three installed stations, one head and one tail. This is a four-source design study. The existing board and interface registers describe the previous hardware. The proposed six power ways require **a new, incompatible key**. P4 changes from a return to positive 5 V. Keep every old inhibit open. No adaptation, wiring or operation is authorized.
 
 **Which settings apply.** The [head schematics](../../electronics/distribution/SharedHead/README.md) use **3.345 V and 10.62 V** for the nominal 3.3 V and 10.5 V rails. The [selected window calculation](../../electronics/distribution/SharedHead/Windows.csv) uses the revised R8203–R8205 ladder. The 3.33 V and 10.63 V cases below are preliminary trim trials. They retain the earlier voltage monitors. For local copper drop and the effect on Supervisor trip points, see the [board variant](../../electronics/distribution/Assembly/README.md) and [thresholds](../../electronics/distribution/Assembly/Limits.csv).

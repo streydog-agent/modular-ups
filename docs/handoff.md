@@ -22,6 +22,8 @@ The owner requested the Power simplification after the main handoff. This slice 
 
 ## How to restart if asked
 
+**Owner decision.** Rev D is retired in full. Apply [the evidence rule](requirements.md#evidence-for-decisions) before using any older issue or result. The prior voltage ceiling, response times, reserve, source windows and service criteria have no standing. Historical calculations remain reproducible. There is no new hardware setting, operating permission or release decision.
+
 1. Follow the [startup checks](../AGENTS.md#start-or-resume). Read the current issue brief and [interface register](interfaces.csv). Use one writer per path. Record the shared input revision and independent reviewer. The [architecture review](architecture-review.md) preserves the earlier engineering findings.
 2. Return the first bounded result or limiting data gap to the assigned issue. For a scoped interface decision record both endpoint revisions, units, tolerance, failure state, adverse example and reviewer. A draft is provisional. A conflict still lacks compatible evidence. A changed endpoint reopens the affected decision.
 3. The coordinator updates this handoff and issue labels when responsibility or scope changes. Keep the priority in AGENTS.md and the [roadmap](roadmap.md) consistent. Preserve the [engineering hold](Signoff.csv). No purchase, fabrication, programming, assembly or power authorization follows from the merge.

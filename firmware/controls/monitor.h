@@ -37,6 +37,13 @@ typedef struct {
     enum PowerMode power_mode;
     uint32_t power_mw;
 } BoardSpec;
+/* Inputs to the host replay. No built-in battery, bus or scheduling limits.
+   The path is uniform for all installed stations within one cold roster. */
+typedef struct {
+    uint16_t post_min_mv, post_max_mv, bus_min_mv, bus_max_mv;
+    uint16_t loop_uohm;
+    uint32_t export_mw, rise_uv, command_us, status_ms, diagnostic_ms;
+} PathSpec;
 enum PolicyMode { USE_QUALIFIED=1, USER_LIMIT=2 };
 typedef struct {
     uint32_t serial, calibration, firmware;
@@ -44,6 +51,7 @@ typedef struct {
     uint8_t slot;
     uint32_t pack_id, profile_id;
     BoardSpec board;
+    PathSpec path;
     uint32_t policy_revision;
     enum PolicyMode policy;
     uint16_t programmed_ma; /* USER_LIMIT with zero means isolate this pack. */
@@ -57,7 +65,7 @@ typedef struct {
     bool verified, fresh, revoked, isolated;
     /* Continuous discharge bounds at the current temperature, SoC and age. */
     uint16_t characterized_ma, bms_ma;
-    /* Conservative simultaneous post readings and sag model (§18). */
+    /* Conservative simultaneous post readings and sag model. */
     uint16_t post_low_mv, loaded_high_mv, current_low_ma, current_high_ma;
     uint16_t floor_mv, margin_mv, resistance_high_mohm;
     /* System evidence including temperature, waveform and protection limits. */

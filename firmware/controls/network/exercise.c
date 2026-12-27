@@ -1,5 +1,6 @@
 /* Adversarial fixtures only. All current, policy, measurement and clock
    inputs below are synthetic. Tables are generated in a temporary directory. */
+#include "replay_path.h"
 #include "receipt.h"
 #include "vectors.h"
 
@@ -16,7 +17,7 @@ static void inputs(Node *x, Evidence *e, unsigned n) {
     for(unsigned i=0;i<n;i++) {
         x[i]=(Node){.serial=i+1,.calibration=101+i,.firmware=3,.min_mv=20000,.max_mv=25000,
             .max_ma=15000,.slot=(uint8_t)i,.pack_id=11+i,.profile_id=8,.policy_revision=1,
-            .policy=USE_QUALIFIED,.board={.id=10,.post={12500,13000,16000},
+            .policy=USE_QUALIFIED,.path=REPLAY_PATH,.board={.id=10,.post={12500,13000,16000},
             .boost={11500,12700,15000},.branch={6500,7200,8400},.power_mode=CURRENT_ONLY}};
         e[i]=(Evidence){.serial=i+1,.pack_id=11+i,.profile_id=8,.session=9,.seq=1,
             .verified=true,.fresh=true,.characterized_ma=13500,.bms_ma=14000,

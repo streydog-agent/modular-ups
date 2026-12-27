@@ -67,16 +67,6 @@ def replay(model,label,order,packed,detail=False):
     withdrawal=dead(y['load_pin'])
     pack=dead(sum(np.abs(y['battery'+str(k)]) for k in range(3)))
     j104=stack('tap')+.030*stack('export')
-    low=min(np.min(bus),np.min(stack('tap')),np.min(j104))
-    fail=[]
-    if low<46.10: fail.append('undervoltage')
-    if first!='' and first<45.10: fail.append('pin')
-    if max(np.max(stack('tap')),np.max(j104))>49.535: fail.append('overvoltage')
-    if high>=52.40: fail.append('local')
-    if src=='' or src>35.: fail.append('slow_export')
-    if pack=='' or pack>8.: fail.append('slow_front')
-    if withdrawal=='' or withdrawal>150.: fail.append('slow_DC')
-    if np.min(stack('battery'))<-.01: fail.append('reverse')
     removed=''.join(q for i,q in enumerate(order) if p['lost']&(1<<i))
     result=row(case=label,order=order,removed_slots=p['lost'],removed=removed or 'none',
                battery_only=int(p['retained']),
@@ -93,7 +83,7 @@ def replay(model,label,order,packed,detail=False):
                drive_mJ=h*1e3*np.sum(drive*bus),load_mJ=h*1e3*np.sum(inputs*bus),
                bank_delta_mJ=trap*1e3,discrete_KCL_uJ=err*1e6,
                trapped_locals_J=.5*p['local_bulk']*1.e-6*np.sum(stack('down')[:,-1]**2),
-               screen=' '.join(fail) or 'averaged_only')
+               reverse_seen=int(np.min(stack('battery'))<0))
     return result,list(_trace(label,y,p)) if detail else []
 
 

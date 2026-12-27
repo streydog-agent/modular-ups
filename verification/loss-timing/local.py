@@ -57,14 +57,12 @@ def screening():
             # occurs at one 15 A phase, then the remaining current.
             magnetic=.5*11.*(15.**2+(aggregate-15.)**2)
             tail=magnetic*46./(46.-31.5)
-            upper=52.5-.10-aggregate*r
-            room=.5*c*(upper**2-high**2)
             need=tail+31.5*aggregate*delay
+            # µJ and µF. Combine the energy-only voltage with full coincident IR drop.
+            cap_v=(high**2+2*need/c)**.5
             yield row(case=label,cap_uF=c,path_mohm=1e3*r,trip_V=high,sum_A=aggregate,
                       gate_us=delay,magnetic_mJ=magnetic*.001,tail_mJ=tail*.001,
-                      need_mJ=need*.001,room_mJ=room*.001,
-                      margin_mJ=(room-need)*.001,ceiling_us=(room-tail)/(31.5*aggregate),
-                      screen='scalar_only' if room>=need else 'refuse')
+                      need_mJ=need*.001,energy_only_V=cap_v,with_IR_V=cap_v+aggregate*r)
 
 
 def local_waveform(label,gate,amps,edge,cer,trip=50.81,clamp=0.,h=.002,park=.50):
@@ -125,15 +123,13 @@ def local_waveform(label,gate,amps,edge,cer,trip=50.81,clamp=0.,h=.002,park=.50)
     charge=np.r_[0.,np.cumsum((total[:-1]+total[1:])*h*.5-np.diff(di)*(h*h/12.))]
     assert np.max(abs(qtarget-total))<1e-4 and abs(total[-1])<1.e-5
     assert np.max(abs(x[:,n:]@c-charge))<1e-5
-    saturated=bool(np.min(node)<46.)
     cp=np.sum(c)
     return row(case=label,Cer_uF=cer,all_uF=cp,trip_V=trip,peak_A=amps,edge_ns=edge*1e3,
                gate_us=gate,step_ns=h*1e3,dump_A=clamp,initial_dump_us=park if clamp else '',
                peak_HV_V=fast,occurs_us=t[np.argmax(node)],
                tail_error_A=abs(total[-1]),min_HV_V=min(node),
                max_ceramic_A=np.max(abs(x[:,0])),max_storage_A=np.max(abs(x[:,1:n])) if n>1 else '',
-               max_HV_at_100ns=max(node[t<=.10]),end_V=node[-1],
-               screen='waveform_only' if fast<52.40 and not saturated else 'refuse')
+               max_HV_at_100ns=max(node[t<=.10]),end_V=node[-1])
 
 
 def pulses():

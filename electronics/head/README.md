@@ -1,5 +1,7 @@
 # IO1 · Supervisor input revision
 
+**Decision scope.** The [current evidence rule](../../docs/requirements.md#evidence-for-decisions) applies. Earlier trial values and verdicts below describe the modeled population. Derive operating limits and circuit choices from current evidence.
+
 [Controller contract](../../docs/controller.md) · [Hardware veto](Protection.md) · [Allocation and pricing](Allocation.md)
 
 **Engineering HOLD · zero authorized energy.** For #59, #78, #79 and #50. The [native page](../distribution/SharedHead/HeadIO.kicad_sch) is the circuit proposal for the next Supervisor layout. [Page 59 in the plot](../drawings/SharedHead-Schematic.pdf#page=7) expands the U93002, U93010 and metering boundaries. [Pin order](../distribution/SharedHead/HeadPins.csv), [MPNs](../distribution/SharedHead/Parts.csv) and [device evidence](Data.csv) distinguish physical parts from references to existing pins. No power or programming authority.

@@ -98,16 +98,14 @@ def local_absorb():
             (17.,30.), (5.,10.), (50.175,50.81)):
         # Independent 15 A bound on each phase. Assign peak stored energy to
         # both even in the 17 A total case. No active dump credit here.
-        guard = 52.5-.1-r*i
-        space = .5*c*(guard**2-trip**2)
         source = 31.5*i
         work = b.LEG_TAIL + source*t*1e-6
+        cap_v = sqrt(trip**2+2*work/c) if c else None
         yield dict(case=name, C_uF=c*1e6, ESR_path_mohm=r*1e3, I_A=i,
-                   trip_V=trip, limit_X_V=guard, delay_us=t, magnetic_mJ=b.L_J*1e3,
-                   tail_mJ=b.LEG_TAIL*1e3, need_mJ=work*1e3, available_mJ=space*1e3,
-                   max_delay_us=(space-b.LEG_TAIL)/source*1e6,
-                   minimum_uF=2*work/(guard**2-trip**2)*1e6 if guard>trip else None,
-                   result='absorption_only' if space>=work else 'refuse')
+                   trip_V=trip, delay_us=t, magnetic_mJ=b.L_J*1e3,
+                   tail_mJ=b.LEG_TAIL*1e3, need_mJ=work*1e3,
+                   energy_only_V=cap_v, with_IR_V=cap_v+r*i if c else None,
+                   result='energy_estimate' if c else 'no_storage_bound')
 
 
 def local_dump():
@@ -140,10 +138,13 @@ def local_ripple():
 
 def tables():
     assert all(r['result']=='static_only' for r in brake_threshold() if r['case']=='new')
-    assert all(r['result']=='absorption_only' for r in local_absorb()
-               if r['case']=='single_survivor' and r['delay_us']==5)
-    assert all(r['result']=='refuse' for r in local_absorb()
-               if r['case']=='R580_open_ceramics_nominal')
+    for r in local_absorb():
+        if r['C_uF']:
+            energy = .0005*r['C_uF']*(r['energy_only_V']**2-r['trip_V']**2)
+            assert abs(energy-r['need_mJ']) < 1.e-8
+            assert r['with_IR_V'] >= r['energy_only_V']
+        else:
+            assert r['result']=='no_storage_bound' and r['with_IR_V'] is None
     return {'Brake':brake_threshold(), 'BrakePower':brake_power(), 'BrakeHold':brake_rails(),
             'LocalTrip':local_threshold(),'Local':local_absorb(), 'LocalDump':local_dump(),
             'LocalRipple':local_ripple()}

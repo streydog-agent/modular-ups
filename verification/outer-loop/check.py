@@ -22,6 +22,10 @@ def validate(data):
     assert loops['interleaved']['radius']<1.<loops['free_unstable_test']['radius']
     assert loops['wire_10mF']['PM_deg']<50.
     assert cases('Bootstrap')['cold06']['screen']=='passive_unbounded'
+    for table,source,load in [('Stack.csv','floor_W','need_W'),('Power.csv','available_W','load_W')]:
+        for r in data[table]:
+            assert r['gross_headroom_W']==r[source]-r[load] and r['recovery_margin_W']==''
+    # Older comparisons remain regression cases only.
     assert cases('Stack')['unity']['spare_W']<0.
     assert cases('Stack')['stronger_plus_stack']['spare_W']>0.
     assert cases('Stack')['stronger_weak_inverter']['spare_W']<0.

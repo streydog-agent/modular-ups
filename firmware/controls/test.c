@@ -1,3 +1,4 @@
+#include "replay_path.h"
 #include "monitor.h"
 #include <assert.h>
 #include <stdio.h>
@@ -80,7 +81,7 @@ static Node station(unsigned i) {
     return (Node){.serial=i+1,.calibration=45,.firmware=12,.min_mv=20000,.max_mv=24400,
                   .max_ma=15000,.slot=i,.pack_id=201+i,.profile_id=77,
                   .policy_revision=1,.policy=USE_QUALIFIED,
-                  .board={.id=10,.post={10000,11000,15000},.boost={11000,12000,15500},
+                  .path=REPLAY_PATH,.board={.id=10,.post={10000,11000,15000},.boost={11000,12000,15500},
                           .branch={7000,7200,8400},.power_mode=PHYSICAL_POWER,.power_mw=216000}};
 }
 static Evidence sample(Node n) {
@@ -482,10 +483,40 @@ static void pickup(void) {
     puts("PASS total pack pickup, readback loss, late arrest and early trip, one-mA boundary");
 }
 
+static void path_inputs(void) {
+    Node n[2]={station(0),station(1)}, scan=n[0];
+    Receiver r;
+    Evidence e=sample(n[0]);
+    scan.path=(PathSpec){0};
+    assert(!cold(&r,&scan,&scan,1,8,7,true,true));
+    assert(!budget(&scan,&e).command_ma);
+    scan=n[0]; scan.path.loop_uohm++;
+    assert(!cold(&r,n,&scan,1,8,7,true,true));
+    n[1].path.command_us--;
+    assert(!cold(&r,n,n,2,8,7,true,true));
+    /* An alternate verified window can straddle the former fixture bounds. */
+    n[0].max_mv=32000; e.branch_floor_mv=45000;
+    assert(!budget(n,&e).command_ma);
+    n[0].path.post_max_mv=32000;
+    assert(!budget(n,&e).command_ma);
+    n[0].path.bus_min_mv=45000;
+    assert(budget(n,&e).command_ma);
+    uint8_t p[48]={8,0,0,0,1,0,1};
+    p[42]=4; put(p+10,1000,2); seal(p);
+    for(unsigned i=0;i<4;i++) {
+        Node t=n[0];
+        if(i==1)t.path.export_mw=1;
+        if(i==2)t.path.rise_uv=1;
+        if(i==3)t.path.command_us=1;
+        assert(cold(&r,&t,&t,1,8,7,true,true));
+        snapshot(&r,&e);
+        assert(inspect(&r,&e,1,p,48,1,0,0,true,false)==(i==0));
+    }
+}
 uint32_t diagnostics(void);
 
 int main(void) {
     assert(diagnostics() == 0xffu && !authorized_w());
-    adc(); current(); pickup(); board_limits(); programmed_packs(); aggregate_overflow();
+    path_inputs(); adc(); current(); pickup(); board_limits(); programmed_packs(); aggregate_overflow();
     changing_limits(); can(); return 0;
 }

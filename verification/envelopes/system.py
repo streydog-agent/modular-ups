@@ -1,11 +1,11 @@
-"""Demand-side design requirements, BUS48 loss and runtime sensitivities. SI units."""
+"""BUS48 demand and loss sensitivities. Historical replay has no admission authority."""
 import math
 from limits import ROOT, limits, read_csv, trial
 from replay import changed, observed, profile, rolling, station
 
 STAGES = {r["stage"]: float(r["total_W"]) for r in read_csv(ROOT/"verification/start/Stages.csv")}
 FEEDS = [r for r in read_csv(ROOT/"verification/shared/Feeders.csv") if r["case"] == "run"]
-BUS = 46.0                  # minimum operating head voltage
+BUS = 46.0                  # historical head-voltage trial
 AC = 450.0
 PROBE_V5_A = 0.055          # #78 incremental monitor trial per station
 GUARD = PROBE_V5_A*5/.8     # at the 12 V stage
@@ -18,7 +18,7 @@ TAU = .002214
 HEAD = .0004                # assumed lumped common head loop
 C_MAX = .055
 C_MIN = .0408*.80
-V_INV = 45.0                # design floor at inverter pins for current calculations
+V_INV = 45.0                # historical pin-voltage trial
 
 
 def high_root(volts, ohm, watts):
@@ -70,13 +70,28 @@ def inverter(eta, idle, watts=AC, path=DC_OHM, pf=1.):
                 wire_W=path*rms*rms, inv_floor_V=BUS-path*peak)
 
 
-def reserve(watts):
-    # Restore from the bus floor to 48 V by the inherited 100 ms deadline.
+def headroom(available_w, demand_w, *, deficit_j=None, recovery_s=None):
+    """Return gross W and W after average recovery. Neither qualifies dynamics.
+    No implicit reserve or time limit. Missing transition data leave the second value open.
+    """
+    if any(not math.isfinite(x) or x < 0 for x in (available_w, demand_w)):
+        raise ValueError("Need finite nonnegative source and load bounds")
+    gross = available_w - demand_w
+    if deficit_j is None and recovery_s is None:
+        return gross, None
+    if (deficit_j is None or recovery_s is None or not math.isfinite(deficit_j)
+            or not math.isfinite(recovery_s) or deficit_j < 0 or recovery_s <= 0):
+        raise ValueError("Need a nonnegative energy deficit and positive net recovery time")
+    return gross, gross - deficit_j / recovery_s
+
+
+def historical_reserve(watts):
+    # Reproduce only the original sweep, including its assumed recovery time.
     recovery = .5*C_MAX*(48**2-BUS**2)/(.100-LAG-TAU)
     return max(45., .10*watts, recovery)
 
 
-def budget(xs, eta=.90, idle=0., external=20., mohm=1., path=DC_OHM, guard=GUARD,
+def historical_budget(xs, eta=.90, idle=0., external=20., mohm=1., path=DC_OHM, guard=GUARD,
            bias_eta=.8, thermal_compare=None, output=AC, static=False):
     b = [limits(x) for x in xs]
     assert all(t["accepted_ma"] for t in b)
@@ -90,10 +105,11 @@ def budget(xs, eta=.90, idle=0., external=20., mohm=1., path=DC_OHM, guard=GUARD
     if thermal_compare is not None:
         cap = sum(min(t[key]/1000, thermal_compare) for t in b)
     floor = cap-wires
-    headroom = reserve(floor)
+    allowance = historical_reserve(floor)
     demand = bias_bus+external+inv["inverter_W"]+inv["wire_W"]
-    spare = floor-headroom-demand
-    req = max(demand/.9, demand+reserve(0))
+    gross, _ = headroom(floor, demand)
+    spare = floor-allowance-demand
+    req = max(demand/.9, demand+historical_reserve(0))
     each = (req+wires)/len(xs)
     veto = []
     if spare < 0:
@@ -114,10 +130,11 @@ def budget(xs, eta=.90, idle=0., external=20., mohm=1., path=DC_OHM, guard=GUARD
                 basis="static_only" if static else "repeat_budget",
                 idle_added_W=idle, external_W=external,
                 SYS12_W=output12, bias_bus_W=bias_bus, **inv,
-                head_demand_W=demand, required_head_W=req, required_each_W=each,
+                head_demand_W=demand, gross_headroom_W=gross, recovery_margin_W="",
+                historical_required_head_W=req, historical_required_each_W=each,
                 branch_sum_floor_W=cap, transport_W=wires, rise_mV=rise*1000,
-                P3_P6_W=carried, head_floor_W=floor, reserve_W=headroom, spare_W=spare,
-                arithmetic="outside_"+"_".join(veto) if veto else "inside_trial")
+                P3_P6_W=carried, head_floor_W=floor, historical_reserve_W=allowance, historical_spare_W=spare,
+                historical_arithmetic="outside_"+"_".join(veto) if veto else "inside_trial")
 
 
 def budgets():
@@ -157,7 +174,7 @@ def budgets():
         ("24_no_new_guard", strong, dict(guard=0.)),
     )
     for name, xs, args in cases:
-        yield dict(case=name, **budget(xs, **args))
+        yield dict(case=name, **historical_budget(xs, **args))
 
 
 def voltage_bins():
@@ -170,10 +187,10 @@ def voltage_bins():
 
 
 def sweep(name, base, bias_eta):
-    record = budget([base]*3, bias_eta=bias_eta)
+    record = historical_budget([base]*3, bias_eta=bias_eta)
     # Bound common loss by the three branch upper limits, also at bin changes.
     worst_wires, _, _ = transport([base]*3, [dict(upper_mw=289800)]*3)
-    required = (record["required_head_W"]+worst_wires)/3
+    required = (record["historical_required_head_W"]+worst_wires)/3
     groups = {}
     p, h, w = base["pack"], base["path"], base["window"]
     width = p["loaded_high_mv"]-p["delivery_mv"]
@@ -227,7 +244,7 @@ def runtime():
             ("larger_50Ah", [25.6*50*.80]*3, "other_pack_review"),
             ("fourth_station", [1024*.80]*4, "excluded_new_chain")):
         n = len(usable)
-        base = budget([trial()]*n)
+        base = historical_budget([trial()]*n)
         station_w = (base["head_demand_W"]+base["transport_W"])/n
         # The battery-side contribution must include tracking spread as well as
         # the auxiliary load. This is an illustrative upper-power allowance.
