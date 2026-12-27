@@ -1,0 +1,22 @@
+family,source_or_product,reviewed_pdf_sha256,scope,authorized_J,status
+TLV3201,https://www.ti.com/lit/ds/symlink/tlv3201.pdf,c906e41a02f11b40b9b2f748623dda778bc170d94a3cac9a4d402ee7cb9bfaf2,"§§6.5–6.8. Offset, speed, bias, load and input clamps. TLV3201 and TLV3202",0,HOLD
+REF35,https://www.ti.com/lit/ds/symlink/ref35.pdf,a3ba3224bd4fb37a551b3f15aa492713af0734511488d930926c6727a2e31dd4,"§§6.5, 7.3.2. 3 V initial accuracy, box drift, startup and load",0,HOLD
+TPS2660,https://www.ti.com/lit/ds/symlink/tps2660.pdf,b781cbce51984715771bde540df2b36404b4fae4b41e27166c84c19b6598e1de,"§§6–9. RHF RTN and GND, OVP, short and breaker behavior on TPS26601",0,HOLD
+TPS3840,https://www.ti.com/lit/ds/symlink/tps3840.pdf,052f98de1256ff235b09499ae54008e1113a9f0bd55fe826165c6c0e628020c0,"§§6.5–6.6. Open drain DL35, hysteresis, CT and startup delay",0,HOLD
+LM4040,https://www.ti.com/lit/ds/symlink/lm4040.pdf,0a502243bdc01b8fe51f6952509226b5015b13fa2c61cc5a843a24318f489911,2.5 V limiting shunt only. Prebreakdown leakage unresolved,0,HOLD
+SN74HCS21,https://www.ti.com/lit/ds/symlink/sn74hcs21.pdf,74192b7ecb6dcbd673ba77039458582285ea40bf2faf37e46fbb9245d0156e49,§§5–6. AND voltage and timing endpoints,0,HOLD
+SN74HCS74,https://www.ti.com/lit/ds/symlink/sn74hcs74.pdf,539992c18c14f387758a93f4ee10a7b79ef5758119061df398aa9c502a54b0d0,Switching characteristics. Asynchronous reset and pulse setup,0,HOLD
+SN74LVC1G02,https://www.ti.com/lit/ds/symlink/sn74lvc1g02.pdf,38895735614b7fee3e6ccee1c02026dc1256ff83da5375cdcc4022ad84460d0f,NOR and Ioff load,0,HOLD
+SN74LVC2G00,https://www.ti.com/lit/ds/symlink/sn74lvc2g00.pdf,e15782a519f712eed3d794da178f8ca94af402b7960e71ae5ce192729a74a564,"§7. VIH gap, VOH and delta ICC at one input",0,HOLD
+UCC27511A,https://www.ti.com/lit/ds/symlink/ucc27511a.pdf,b9eb152ab1baf57cc0729a0c06776035450550da3070e18e8af98fa2c797ebca,"§§5.5–6.3. Thresholds, timing, sink and drive curves",0,HOLD
+LTC6993,https://www.analog.com/media/en/technical-documentation/data-sheets/69931234fc.pdf,ae8a9c5794ce0a0114e7196ff7059b76329d7afdc6a72c2163997e33499c163a,"pp4–6, 14–16. -1 transfer, accuracy, start and edge selection",0,HOLD
+SMCJ,https://www.vishay.com/docs/88394/smcj.pdf,d9b1dafa25c0fa45eeb22fc4258fbdee3cafffb0bd14741e3cd9e35ea98f8e4c,SMCJ54A. Stand-off and 10/1000 us curve only,0,HOLD
+BSS138W,https://www.diodes.com/part/view/BSS138W,fe35c9e874e30df7f3b72f618695015e043a643fdfc2bc43788f9f902eeb3222,"DS30206 rev 16-2 p2. Ciss, RDS at 10 V. Prove actual low drive",0,HOLD
+BAT54C,https://www.diodes.com/part/view/BAT54C,60fc13d1c6e1086759bfbb91871c1a4648db7464461d3904a539d5c52a668bfa,"DS11005 rev 35-2 p2. BAT54C common cathode capacitance, VF and leakage at 25 C",0,HOLD
+DFLS1100Q,https://www.diodes.com/part/view/DFLS1100Q,b74d2d0bff4eb731cadbb328ec5b536819726aa5787849bc14c1cede68c36883,DS30497 rev 15-2 pp1–2. DFLS1100 family curve only. Recheck exact Q suffix and small-current VF,0,HOLD
+STPS5H100,https://www.st.com/resource/en/datasheet/stps5h100.pdf,01256fefd2bf1c0d6d7a298fae0460780f8e5f9e58b49fe6fccb99d703e296d0,"pp2–3. Rectifier surge, leakage and forward drop. No forward-recovery bound",0,HOLD
+STTH8R04,https://www.st.com/resource/en/datasheet/stth8r04.pdf,e3847e083414781ff1ec72015d9430e4d531953ac9e5d6836eeb7b458d0b81b5,"pp2–3. Backup rectifier surge, recovery and package limits",0,HOLD
+0451.375MRL,https://www.littelfuse.com/products/fuses/surface-mount-fuses/nano-2-fuses/451.aspx#TechnicalResources,399d3cc9da991aa3192638f807fb568f137407d10a4b0d35d106a82b5c2bace2,451 and 453 series pp1–2. Interrupting conditions and melt integral. Link to product family,0,HOLD
+PWR263S-35,https://www.bourns.com/docs/product-datasheets/PWR263S-35.pdf,338200053f5b3979e2cd6f3057ddfec78deccb05bbbf4f5d7b8871f2dc35c7d0,p3. Overload voltage ambiguity. Prior part rejected,0,HOLD
+D2TO35,https://www.vishay.com/docs/51058/d2to35.pdf,beccb6d7862e5b7c57603e773d2f0bdb325c8e9a3d81b6be94c24997f6d7bdc4,"51058 10-Sep-2026 pp1–4. Inductance, voltage, cold single pulse and thermal curve",0,HOLD
+CRCW0805,https://www.vishay.com/doc?20035,2eaaa46fc30023d535c326880cd42c0513dd9ad633ac63532465bba9a711a20a,D/CRCW e3 14-Apr-2026 pp1–5. E96 ordering and single pulse. Exact SKU stock unresolved,0,HOLD
