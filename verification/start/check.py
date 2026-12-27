@@ -215,6 +215,7 @@ def replay():
     assert precharge(31.5, 12.6, CIN[-1], .025)['result'] == 'reject'
     assert ramp(11., leakage=.004) is None
     assert clock() and not any((clock(rails_mV=20), clock(missing=True), clock(drift=6)))
+    assert all(clock(high_ticks=k)==(380<=k<=420) for k in (379,380,400,420,421,500,600))
     split = list(split_role())
     assert 7.5 < max(s['S01_A'] for s in split) < 8.
     pos = list(positions())
@@ -249,6 +250,7 @@ def run_rtl():
     with tempfile.TemporaryDirectory(prefix='start-clock-') as tmp:
         subprocess.run(['iverilog', *opts, '-Wall', '-g2012', '-s', 'transfer_tb',
                         '-o', 'transfer', HERE.parents[1] / 'firmware/sync/station.v',
+                        HERE.parents[1] / 'firmware/sync/observer.v',
                         HERE / 'transfer_tb.sv'], cwd=tmp, check=True)
         subprocess.run(['vvp', 'transfer'], cwd=tmp, check=True)
 
