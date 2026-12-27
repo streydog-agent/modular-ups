@@ -2,6 +2,8 @@
 
 **450 W joint and starter study.** [J01 mechanical master](parts/dock/README.md) has the keyed six-way interface, captured press pair, latch and shutter travel, passive tail, 86 mm repeat and T19 candidate. It checks the occupied reference poses after the [upright reservoir](Reservoir.md) substitution. Its dimensions supersede the old four-pole insert and short switch gauge below. No fabrication or operating clearance follows.
 
+**Controller selection.** The [occupied selector](Selection.md) uses the physical interposer, horizontal RUN deck, current #79 population and actual moving joints. A common card carries the press witness on top and the low-voltage metering allowance below. The document identifies remaining terminal, motion and insulation requirements.
+
 **Earlier cold-start geometry.** See the [module 1 interface and Cincon carrier](Startup.md), [native assembly](Startup.FCStd) and [STEP](Startup.step). The startup model replaces the former carrier, bridge and leads and changes S01, S03 and H03. The geometry below supplies the remaining context and keepouts.
 
 **Shared auxiliary rails.** See the [packed gauge review and unresolved return path](Shared.md). The assemblies and wiring below are inputs to that study. Their auxiliary interfaces and M07 do not apply to the shared-rail variant.

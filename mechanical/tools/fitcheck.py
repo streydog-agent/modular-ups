@@ -193,7 +193,7 @@ def readback(path, items, groups, extra=None):
     native, objects = [], {}
     def centre(a):
         if a.ShapeType=='Solid':
-            return a.CenterOfMass
+            return a.Solids[0].CenterOfMass
         return sum((s.CenterOfMass*s.Volume for s in a.Solids),V())/a.Volume
     def same(a,b):
         return (max(abs(x-y) for x,y in zip(bounds(a),bounds(b))) < 2e-4
