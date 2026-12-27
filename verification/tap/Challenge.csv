@@ -1,0 +1,50 @@
+case,result
+unrecognized key,latched refusal
+held at application,latched refusal
+ARM already pressed,latched refusal
+positive contact not parked,latched refusal
+negative contact not parked,latched refusal
+upstream FET short live post,latched refusal
+trunk already alive,latched refusal
+bridged R9670 or frozen high-side ADC,latched refusal
+bridged R9672 or frozen cold ADC,latched refusal
+negative branch test,latched refusal
+open sense railed high,latched refusal
+open sense railed low,latched refusal
+ARM stuck on,latched refusal
+test FET stuck on,latched refusal
+no latch feedback,latched refusal
+lost head dog,latched refusal
+changed pack key,latched refusal
+expired arm,latched refusal
+10 A cold denied,latched refusal
+remote start denied,latched refusal
+positive home stuck high on travel,latched refusal
+negative home stuck high on travel,latched refusal
+release before monitored transfer,latched refusal
+no V5 witness,latched refusal
+voltage without load challenge,latched refusal
+cold load without post response,latched refusal
+aggregate reverse after boot,latched refusal
+branch above secondary limit,latched refusal
+reverse branch after boot,latched refusal
+button held beyond diagnostic deadline,latched refusal
+power lost during hold,latched refusal
+simultaneous live and zero,latched refusal
+hard trip observed,latched refusal
+weld positive,latched refusal
+weld negative,latched refusal
+backfed dock,latched refusal
+unpowered witness after release,latched refusal
+positive current at release,latched refusal
+negative current at release,latched refusal
+repeat start after handoff,latched refusal
+loss of V5 in operation,latched refusal
+invalid key in operation,latched refusal
+post loss with latch high,latched refusal
+repeat ARM,latched refusal
+H head challenge then stable release,conditional run report
+L run only with zero dock,conditional run report
+H remote with zero dock,conditional run report
+256 sequence numbers and 14336 bit flips,bad frames denied
+stale or static frames,denied

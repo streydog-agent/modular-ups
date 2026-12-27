@@ -1,11 +1,165 @@
-Ref,Candidate_MPN,Units_per_station,Grade_or_task,Status,Role
-R9670,WSK25122L000DEA,1,2 mΩ Kelvin. Verify insertion drop and hot limit.,HOLD,Sum all module 1 startup plus boost currents before the split.
-F9671,OPEN,1,"12 A trial, ≥60 V DC, interrupt and I²t qualification required.",HOLD,At J101 near the shunt. Coordinate with the jaw fuse and combined draw.
-K9671,OPEN,1,"Mechanical two-pole normally open, mirror indications, DC under-load release.",HOLD,Requires the head-only key. Hold to start. Release isolates the tap.
-Q9671,BSC035N10NS5ATMA1,1,"100 V, verify hot gate and surge stress.",HOLD,Common-source reverse and timeout cutoff.
-Q9672,BSC035N10NS5ATMA1,1,"100 V, verify hot gate and surge stress.",HOLD,Common-source reverse and timeout cutoff.
-R9671,OPEN,1,"47 kΩ ±1%, check discharging time.",HOLD,Bias off in addition to active gate discharge.
-J9671,OPEN,1,"Two-pole shrouded keyed blind mate, 1 positive, 2 negative.",HOLD,Only J91005 at head can enable. Preserve clearance under skew and partial insertion.
-S9671,OPEN,1,Passive keyed pack profile selection.,HOLD,"Reject missing, invalid or unknown current entitlement."
-X9671,OPEN,1,"Self-powered profile window, signed current cutoff, manual reset, 30 s maximum.",HOLD,Protect both shunt sense lines and guard both poles. Use a fresh edge and latch fault.
-X9672,OPEN,1,Isolated current and per-pole off-state proof.,HOLD,POST_OK gates the station. Transmit COLD_CLEAR to the head after release.
+Ref,Candidate_MPN,Units_per_station,Grade_or_task,Status,Role,Sheet,Value,Package,Source
+Q9673,BSC035N10NS5ATMA1,1,TDSON-8,HOLD,Reverse battery barrier. Body diode supplies the guard before ARM.,StartTap,BSC035N10NS5,TDSON-8,BSC
+R9670,WSK25122L000DEA,1,"0.5%, 250 ppm/K, 1 W P70",HOLD,Aggregate post sense BEFORE both takeoffs,StartTap,2m • 4T,2512-4T,WSK
+Q9674,BSC035N10NS5ATMA1,1,TDSON-8,HOLD,All load veto upstream of both takeoffs,StartTap,BSC035N10NS5,TDSON-8,BSC
+F9671,0324015.MXP,1,3AB axial,HOLD,Supplementary starter branch link • no profile credit,StartTap,15 A • 125 Vdc,3AB axial,fuse
+Q9671,BSC035N10NS5ATMA1,1,TDSON-8,HOLD,Cold reverse blocker,StartTap,BSC035N10NS5,TDSON-8,BSC
+Q9672,BSC035N10NS5ATMA1,1,TDSON-8,HOLD,Cold positive disconnect • remains off after release,StartTap,BSC035N10NS5,TDSON-8,BSC
+K9671,1331,4,See Hardware.csv for quantities and spring travel,HOLD,"Two spring-return PP15/45 paths, each two silver 1331 contacts",StartTap,2 × Ag pair,Carriage,PP
+J9671,1331,2,See Hardware.csv for the pair and its captive shroud,HOLD,Station coupler pins 1 and 2. Fixed • matching J91005 at head only.,StartTap,Head dock,Finger proof,PP
+R9672,WSK25125L000DEA,1,"0.5%, 35 ppm/K, 1 W P70",HOLD,Signed starter return including the proof load,StartTap,5m • 4T,2512-4T,WSK
+D9671,SMCJ33CA-E3/57T,1,SMC,HOLD,Bidirectional raw interruption clamp,StartTap,SMCJ33CA,SMC,SMCJ
+R9678,CRCW12062K20FKEA,1,1% 0.25 W,HOLD,Discharge disabled switch output,StartTap,2.2k,1206,CL
+R9679,CRCW12062K20FKEA,1,1% 0.25 W,HOLD,Series split for voltage and heat,StartTap,2.2k,1206,CL
+R9680,CRCW12062K20FKEA,1,1% 0.25 W,HOLD,Discharge disabled switch output,StartTap,2.2k,1206,CL
+R9681,CRCW12062K20FKEA,1,1% 0.25 W,HOLD,Series split for voltage and heat,StartTap,2.2k,1206,CL
+R9682,CRCW120622K0FKEA,1,1% 0.25 W,HOLD,Local dock discharge independent of electronics,StartTap,22k,1206,CL
+U9670,LM74800QDRRRQ1,1,WSON-12+EP,HOLD,Common drain • reverse and independent interruption,StartTap,LM74800QDRRRQ1,WSON-12+EP,lm7480-q1
+C9670,C1206C224K1RACTU,1,1206,HOLD,Local bypass,StartTap,220n / 100V,1206,c1
+C9680,C0805C224K5RACTU,1,0805,HOLD,Gate charge pump,StartTap,220n / 50V,0805,c1
+R10670,CRCW06031M00FKEA,1,1%,HOLD,Passive source-referenced gate bleed,StartTap,1M,0603,CL
+R10690,CRCW06031M00FKEA,1,1%,HOLD,Passive source-referenced gate bleed,StartTap,1M,0603,CL
+R10710,CRCW060310K0FKEA,1,1%,HOLD,Default blocked,StartTap,10k,0603,CL
+R10730,CRCW060347K0FKEA,1,1%,HOLD,High inhibits • default off when the latch floats,StartTap,47k,0603,CL
+R10750,CRCW06031K00FKEA,1,1%,HOLD,Gate fall isolation • TI Fig 9-3,StartTap,1k,0603,CL
+C9690,C0805C102J1GACTU,1,0805,HOLD,Controlled inrush • TI Fig 9-3,StartTap,1n / C0G 100V,0805,c0
+U9671,LM74800QDRRRQ1,1,WSON-12+EP,HOLD,Common drain • reverse and independent interruption,StartTap,LM74800QDRRRQ1,WSON-12+EP,lm7480-q1
+C9671,C1206C224K1RACTU,1,1206,HOLD,Local bypass,StartTap,220n / 100V,1206,c1
+C9681,C0805C224K5RACTU,1,0805,HOLD,Gate charge pump,StartTap,220n / 50V,0805,c1
+R10671,CRCW06031M00FKEA,1,1%,HOLD,Passive source-referenced gate bleed,StartTap,1M,0603,CL
+R10691,CRCW06031M00FKEA,1,1%,HOLD,Passive source-referenced gate bleed,StartTap,1M,0603,CL
+R10711,CRCW060310K0FKEA,1,1%,HOLD,Default blocked,StartTap,10k,0603,CL
+R10731,CRCW060347K0FKEA,1,1%,HOLD,High inhibits • default off when the latch floats,StartTap,47k,0603,CL
+R10751,CRCW06031K00FKEA,1,1%,HOLD,Gate fall isolation • TI Fig 9-3,StartTap,1k,0603,CL
+C9691,C0805C102J1GACTU,1,0805,HOLD,Controlled inrush • TI Fig 9-3,StartTap,1n / C0G 100V,0805,c0
+F9673,0324.375MXP,1,3AB axial,HOLD,Signal bias fault containment,StartTap,375 mA,3AB axial,fuse
+R9683,CRCW251210R0FKEA,1,1% 1 W,HOLD,Input surge resistance for comparator bias,StartTap,10R,2512,CL
+C9683,C1210C105K1RACTU,1,1210,HOLD,Local bypass,StartTap,1u / 100V,1210,c1
+U9672,TPS7A1650DRBR,1,VSON-8+EP,HOLD,"Local 5 V signal reference bias, protected gate control only",StartTap,TPS7A1650DRBR,VSON-8+EP,tps7a16
+C9672,CGA5L1X7R1C106K160AC,1,1206,HOLD,Local bypass,StartTap,10u,1206,c2
+R9684,CRCW0603100KFKEA,1,1%,HOLD,Limit EN voltage on an input transient,StartTap,100k,0603,CL
+R9685,CRCW0603100KFKEA,1,1%,HOLD,Limit EN voltage on an input transient,StartTap,100k,0603,CL
+U9673,REF35300QDBVR,1,SOT-23-6,HOLD,3.000 V datum. Local bridge and comparators only.,StartTap,REF35300QDBVR,SOT-23-6,ref35
+C9673,C0603C104K5RACTU,1,0603,HOLD,Local bypass,StartTap,100n,0603,c1
+C9684,CGA5L1X7R1C106K160AC,1,1206,HOLD,Local bypass,StartTap,10u,1206,c2
+U9674,TLV809EA46DBZR,1,SOT-23-3,HOLD,"4.63 V local POR, 200 ms nominal",StartTap,TLV809EA46DBZR,SOT-23-3,tlv809e
+C9674,C0603C104K5RACTU,1,0603,HOLD,Local bypass,StartTap,100n,0603,c1
+U9675,TLV9022DDFR,1,SOT-23-8,HOLD,Compare both 3 V datums with two one-percent windows,StartTap,TLV9022DDFR,SOT-23-8,tlv9024
+C9675,C0603C104K5RACTU,1,0603,HOLD,Local bypass,StartTap,100n,0603,c1
+U9676,REF35300QDBVR,1,SOT-23-6,HOLD,Independent 3 V datum for hard reference guard,StartTap,REF35300QDBVR,SOT-23-6,ref35
+C9676,C0603C104K5RACTU,1,0603,HOLD,Local bypass,StartTap,100n,0603,c1
+C9692,CGA5L1X7R1C106K160AC,1,1206,HOLD,Local bypass,StartTap,10u,1206,c2
+R9686,TNPW0603110RBEEA,1,0.1% 25 ppm/K,HOLD,Independent datum undervoltage,StartTap,110R,0603,TNPW
+R9687,TNPW060310K0BEEA,1,0.1% 25 ppm/K,HOLD,Independent datum undervoltage,StartTap,10k,0603,TNPW
+R9688,TNPW0603110RBEEA,1,0.1% 25 ppm/K,HOLD,Independent datum overvoltage,StartTap,110R,0603,TNPW
+R9689,TNPW060310K0BEEA,1,0.1% 25 ppm/K,HOLD,Independent datum overvoltage,StartTap,10k,0603,TNPW
+R9690,CRCW060310K0FKEA,1,1%,HOLD,Default reset release on valid reference,StartTap,10k,0603,CL
+R97000,TNPW12064R70BEEA,1,0.1% 25 ppm/K,HOLD,Kelvin series at shunt,TapSense,4.7R,1206,TNPW
+R97001,TNPW12064R70BEEA,1,0.1% 25 ppm/K,HOLD,Kelvin series at shunt,TapSense,4.7R,1206,TNPW
+D97000,MURS120T3G,1,SMB,HOLD,Opposed differential clamp • banded end is K,TapSense,MURS120,SMB,MURS
+D97001,MURS120T3G,1,SMB,HOLD,Opposed differential clamp • banded end is K,TapSense,MURS120,SMB,MURS
+U97000,INA241A3IDDFR,1,SOT-23-8,HOLD,"Signed current, 1.500 V center. Reserved pin 4 must be grounded.",TapSense,INA241A3IDDFR,SOT-23-8,ina241a
+C97000,C0603C104K5RACTU,1,0603,HOLD,Local bypass,TapSense,100n,0603,c1
+R97002,TNPW060349K9BEEA,1,0.1% 25 ppm/K,HOLD,Sense positive post after ideal diode,TapSense,49.9k,0603,TNPW
+R97003,TNPW06034K99BEEA,1,0.1% 25 ppm/K,HOLD,Sense positive post after ideal diode,TapSense,4.99k,0603,TNPW
+R97004,TNPW060354K9BEEA,1,0.1% 25 ppm/K,HOLD,Match Kelvin load and reveal open sense,TapSense,54.9k,0603,TNPW
+R97010,TNPW12064R70BEEA,1,0.1% 25 ppm/K,HOLD,Kelvin series at shunt,TapSense,4.7R,1206,TNPW
+R97011,TNPW12064R70BEEA,1,0.1% 25 ppm/K,HOLD,Kelvin series at shunt,TapSense,4.7R,1206,TNPW
+D97010,MURS120T3G,1,SMB,HOLD,Opposed differential clamp • banded end is K,TapSense,MURS120,SMB,MURS
+D97011,MURS120T3G,1,SMB,HOLD,Opposed differential clamp • banded end is K,TapSense,MURS120,SMB,MURS
+U97001,INA241A3IDDFR,1,SOT-23-8,HOLD,"Signed current, 1.500 V center. Reserved pin 4 must be grounded.",TapSense,INA241A3IDDFR,SOT-23-8,ina241a
+C97001,C0603C104K5RACTU,1,0603,HOLD,Local bypass,TapSense,100n,0603,c1
+R97012,TNPW060320K0BEEA,1,0.1% 25 ppm/K,HOLD,Open sense forces positive common mode,TapSense,20k,0603,TNPW
+R97013,TNPW060320K0BEEA,1,0.1% 25 ppm/K,HOLD,Open sense forces positive common mode,TapSense,20k,0603,TNPW
+J9680,B10B-XH-A(LF)(SN),1,XH-10,HOLD,Key belongs to locked battery harness. See Key.csv.,TapSense,Captive key,XH-10,JST
+R97020,TNPW0603590RBEEA,1,0.1% 25 ppm/K,HOLD,Maximum even with a shorted H link,TapSense,590R,0603,TNPW
+R97021,TNPW060310K0BEEA,1,0.1% 25 ppm/K,HOLD,Missing current code trips,TapSense,10k,0603,TNPW
+R97022,TNPW060310K0BEEA,1,0.1% 25 ppm/K,HOLD,Missing UV code trips,TapSense,10k,0603,TNPW
+R97023,TNPW060310K0BEEA,1,0.1% 25 ppm/K,HOLD,Missing OV code trips,TapSense,10k,0603,TNPW
+R97024,TNPW060310K0BEEA,1,0.1% 25 ppm/K,HOLD,Signed current reverse comparator,TapSense,10k,0603,TNPW
+R97025,TNPW06039K53BEEA,1,0.1% 25 ppm/K,HOLD,Signed current reverse comparator,TapSense,9.53k,0603,TNPW
+R97026,CRCW0603680RFKEA,1,1%,HOLD,Independent physical key confirmation,TapSense,680R,0603,CL
+R97027,CRCW0603680RFKEA,1,1%,HOLD,Distinguish seated head from other positions,TapSense,680R,0603,CL
+U97002,TLV9024PWR,1,TSSOP-14,HOLD,"Hardware low voltage, high voltage and bidirectional current veto",TapSense,TLV9024PWR,TSSOP-14,tlv9024
+C97002,C0603C104K5RACTU,1,0603,HOLD,Local bypass,TapSense,100n,0603,c1
+R97028,CRCW06033K30FKEA,1,1%,HOLD,Open drain wired trip,TapSense,3.3k,0603,CL
+R97029,TNPW060310K0BEEA,1,0.1% 25 ppm/K,HOLD,ADC differential zero check,TapSense,10k,0603,TNPW
+R97030,TNPW060310K0BEEA,1,0.1% 25 ppm/K,HOLD,ADC differential zero check,TapSense,10k,0603,TNPW
+R97031,CRCW060349K9FKEA,1,1%,HOLD,Post voltage proof,TapSense,49.9k,0603,CL
+R97032,CRCW06034K99FKEA,1,1%,HOLD,Post voltage proof,TapSense,4.99k,0603,CL
+R97033,CRCW0603470KFKEA,1,1%,HOLD,High impedance diagnostic sampler • one-way loading budget,TapSense,470k,0603,CL
+R97034,CRCW0603470KFKEA,1,1%,HOLD,High impedance diagnostic sampler • one-way loading budget,TapSense,470k,0603,CL
+R97035,CRCW0603470KFKEA,1,1%,HOLD,High impedance diagnostic sampler • one-way loading budget,TapSense,470k,0603,CL
+R97036,CRCW0603470KFKEA,1,1%,HOLD,High impedance diagnostic sampler • one-way loading budget,TapSense,470k,0603,CL
+R97037,CRCW0603470KFKEA,1,1%,HOLD,High impedance diagnostic sampler • one-way loading budget,TapSense,470k,0603,CL
+R97038,CRCW060310K0FKEA,1,1%,HOLD,High impedance diagnostic sampler • one-way loading budget,TapSense,10k,0603,CL
+R97039,CRCW060310K0FKEA,1,1%,HOLD,High impedance diagnostic sampler • one-way loading budget,TapSense,10k,0603,CL
+S9672,D2F-01F-D3,1,Solder SPDT,HOLD,Manual hold tests both shunts. Release clocks a verified arm.,TapSense,NO • ARM_TOUCH,Solder SPDT,D2F
+R10282,CRCW06034K32FKEA,1,1%,HOLD,Contact wetting and default low,TapSense,4.32k,0603,CL
+R97040,CRCW2512220RFKEA,1,1% 1 W,HOLD,Test load rated for a stuck arm button,TapSense,220R,2512,CL
+R97041,CRCW2512220RFKEA,1,1% 1 W,HOLD,Test load rated for a stuck arm button,TapSense,220R,2512,CL
+R97042,CRCW2512220RFKEA,1,1% 1 W,HOLD,Test load rated for a stuck arm button,TapSense,220R,2512,CL
+Q9675,CSD18543Q3A,1,SON-8,HOLD,Test current sink. Off in all force states.,TapSense,CSD18543Q3A,SON-8,csd18543q3a
+S9673,D2F-01F-D3,1,Solder SPDT,HOLD,Positive key in the head only,TapSense,Head seat,Solder SPDT,D2F
+S9671,D2F-01F-D3,1,Solder SPDT,HOLD,Last make and first break contact. Distinct from head seat.,TapSense,Full stroke,Solder SPDT,D2F
+R97043,CRCW06034K32FKEA,1,1%,HOLD,Defined off if the key or press is missing,TapSense,4.32k,0603,CL
+S9674,D2F-01F-D3,1,Solder SPDT,HOLD,Directly follows the positive metal terminal,TapSense,NO • HOME_P,Solder SPDT,D2F
+R10284,CRCW06034K32FKEA,1,1%,HOLD,Contact wetting and default low,TapSense,4.32k,0603,CL
+S9675,D2F-01F-D3,1,Solder SPDT,HOLD,Directly follows the negative metal terminal,TapSense,NO • HOME_N,Solder SPDT,D2F
+R10285,CRCW06034K32FKEA,1,1%,HOLD,Contact wetting and default low,TapSense,4.32k,0603,CL
+U97200,ATTINY1627-MUR,1,VQFN-24+EP,HOLD,Independent power-up tests and release frames. Sealed UPDI. No drive authority without U97211.,TapPermit,ATTINY1627-MUR,VQFN-24+EP,tiny
+C97200,C0603C104K5RACTU,1,0603,HOLD,Local bypass,TapPermit,100n,0603,c1
+R97200,CRCW060347K0FKEA,1,1%,HOLD,Reset and broken-wire default,TapPermit,47k,0603,CL
+R97201,CRCW060347K0FKEA,1,1%,HOLD,Reset and broken-wire default,TapPermit,47k,0603,CL
+R97202,CRCW060347K0FKEA,1,1%,HOLD,Reset and broken-wire default,TapPermit,47k,0603,CL
+R97203,CRCW060347K0FKEA,1,1%,HOLD,Reset and broken-wire default,TapPermit,47k,0603,CL
+R97204,CRCW060310K0FKEA,1,1%,HOLD,Protect direct asynchronous release,TapPermit,10k,0603,CL
+R97205,CRCW060310K0FKEA,1,1%,HOLD,Protect direct hardwired trip,TapPermit,10k,0603,CL
+U97201,LTC6993HS6-1#TRPBF,1,TSOT-23-6,HOLD,"Non-retriggerable START duration • code 7, nominal 25.33 s",TapPermit,LTC6993HS6-1#TRPBF,TSOT-23-6,LTC6993
+C97201,C0603C104K5RACTU,1,0603,HOLD,Local bypass,TapPermit,100n,0603,c1
+R97711,TNPW1206604KBEEA,1,0.1% 25 ppm/K,HOLD,Timer SET,TapPermit,604k,1206,TNPW
+R97712,TNPW0603100KBEEA,1,0.1% 25 ppm/K,HOLD,Timer DIV code,TapPermit,100k,0603,TNPW
+R97713,TNPW060388K7BEEA,1,0.1% 25 ppm/K,HOLD,Timer DIV code,TapPermit,88.7k,0603,TNPW
+U97205,LTC6993HS6-2#TRPBF,1,TSOT-23-6,HOLD,"Key pilot freshness • code 4, nominal 4.948 ms",TapPermit,LTC6993HS6-2#TRPBF,TSOT-23-6,LTC6993
+C97205,C0603C104K5RACTU,1,0603,HOLD,Local bypass,TapPermit,100n,0603,c1
+R97715,TNPW060360K4BEEA,1,0.1% 25 ppm/K,HOLD,Timer SET,TapPermit,60.4k,0603,TNPW
+R97716,TNPW0603100KBEEA,1,0.1% 25 ppm/K,HOLD,Timer DIV code,TapPermit,100k,0603,TNPW
+R97717,TNPW060339K2BEEA,1,0.1% 25 ppm/K,HOLD,Timer DIV code,TapPermit,39.2k,0603,TNPW
+U97210,SN74HCS21PWR,1,TSSOP-14,HOLD,Hardwired latch clear. Three independent limits on cold hold.,TapPermit,SN74HCS21PWR,TSSOP-14,sn74hcs21
+C97210,C0603C104K5RACTU,1,0603,HOLD,Local bypass,TapPermit,100n,0603,c1
+U97211,SN74HCS74PWR,1,TSSOP-14,HOLD,Edge latches. First loss clears POST. First release clears cold.,TapPermit,SN74HCS74PWR,TSSOP-14,sn74hcs74
+C97211,C0603C104K5RACTU,1,0603,HOLD,Local bypass,TapPermit,100n,0603,c1
+R97700,CRCW06030000Z0EA,0,DNP,DNP,Physical inhibit. Leave pad and paste absent.,TapPermit,OPEN • DNP,0603,CL
+R97701,CRCW06030000Z0EA,0,DNP,DNP,Physical inhibit. Leave pad and paste absent.,TapPermit,OPEN • DNP,0603,CL
+U97300,AMC3330DWER,1,SOIC-16-WB,HOLD,Isolated differential voltage across the open starter pair. No external load on LDO.,TapPermit,AMC3330DWER,SOIC-16-WB,amc3330
+R97300,CRCW060339K0FKEA,1,1%,HOLD,Signed dock 40 to 1 divider,TapPermit,39k,0603,CL
+R97301,CRCW06031K00FKEA,1,1%,HOLD,Signed dock 40 to 1 divider,TapPermit,1k,0603,CL
+C97300,CGA3E1X7R1E105K080AC,1,0603,HOLD,Isolation bypass • keep each return local,TapPermit,1u,0603,c2
+C97301,C0603C102K5RACTU,1,0603,HOLD,Isolation bypass • keep each return local,TapPermit,1n,0603,c1
+C97302,C0603C104K5RACTU,1,0603,HOLD,Isolation bypass • keep each return local,TapPermit,100n,0603,c1
+C97303,C0603C102K5RACTU,1,0603,HOLD,Isolation bypass • keep each return local,TapPermit,1n,0603,c1
+C97304,C0603C104K5RACTU,1,0603,HOLD,Isolation bypass • keep each return local,TapPermit,100n,0603,c1
+C97305,C0603C102K5RACTU,1,0603,HOLD,Isolation bypass • keep each return local,TapPermit,1n,0603,c1
+C97306,CGA3E1X7R1E105K080AC,1,0603,HOLD,Isolation bypass • keep each return local,TapPermit,1u,0603,c2
+U97310,TLV9024PWR,1,TSSOP-14,HOLD,"Bipolar zero, live challenge, output plausibility",TapPermit,TLV9024PWR,TSSOP-14,tlv9024
+C97310,C0603C104K5RACTU,1,0603,HOLD,Local bypass,TapPermit,100n,0603,c1
+U97311,TLV809EA46DBZR,1,SOT-23-3,HOLD,Inhibit both witnesses while V5 is marginal.,TapPermit,TLV809EA46DBZR,SOT-23-3,tlv809e
+C97311,C0603C104K5RACTU,1,0603,HOLD,Local bypass,TapPermit,100n,0603,c1
+R97303,CRCW060310K0FKEA,1,1%,HOLD,Both active levels require V5 and DIAG,TapPermit,10k,0603,CL
+R97304,CRCW060310K0FKEA,1,1%,HOLD,Both active levels require V5 and DIAG,TapPermit,10k,0603,CL
+R97305,CRCW060310K0FKEA,1,1%,HOLD,Both active levels require V5 and DIAG,TapPermit,10k,0603,CL
+R97306,CRCW060310K0FKEA,1,1%,HOLD,Differential window or live challenge margin,TapPermit,10k,0603,CL
+R97307,CRCW06032M74FKEA,1,1%,HOLD,Differential window or live challenge margin,TapPermit,2740k,0603,CL
+R97308,CRCW060310K0FKEA,1,1%,HOLD,Differential window or live challenge margin,TapPermit,10k,0603,CL
+R97309,CRCW06032M74FKEA,1,1%,HOLD,Differential window or live challenge margin,TapPermit,2740k,0603,CL
+R97310,CRCW060310K0FKEA,1,1%,HOLD,Differential window or live challenge margin,TapPermit,10k,0603,CL
+R97311,CRCW0603100KFKEA,1,1%,HOLD,Differential window or live challenge margin,TapPermit,100k,0603,CL
+R97312,CRCW060310K0FKEA,1,1%,HOLD,Differential window or live challenge margin,TapPermit,10k,0603,CL
+R97313,CRCW0603100KFKEA,1,1%,HOLD,Differential window or live challenge margin,TapPermit,100k,0603,CL
+U97320,ISO6742FDWR,1,SOIC-16-WB,HOLD,"Default low, two channels in each direction. FRAMES needs live host decoding.",TapPermit,ISO6742FDWR,SOIC-16-WB,iso6740
+C97320,C0603C104K5RACTU,1,0603,HOLD,Local bypass,TapPermit,100n,0603,c1
+C97321,C0603C104K5RACTU,1,0603,HOLD,Local bypass,TapPermit,100n,0603,c1
+R97320,CRCW060322K0FKEA,1,1%,HOLD,POST_OK defaults to refusal,TapPermit,22k,0603,CL
+R97321,CRCW060322K0FKEA,1,1%,HOLD,Framed return defaults to refusal,TapPermit,22k,0603,CL
+U97322,SN74HCS08PWR,1,TSSOP-14,HOLD,Independent veto from DIAG and V5 reset. Neither witness is valid without both.,TapPermit,SN74HCS08PWR,TSSOP-14,sn74hcs08
+C97322,C0603C104K5RACTU,1,0603,HOLD,Local bypass,TapPermit,100n,0603,c1

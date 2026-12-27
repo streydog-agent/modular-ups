@@ -214,8 +214,8 @@
 (symbol "SharedStation:S_J101"(pin_names (offset 0.85))(pin_numbers(hide yes))(exclude_from_sim no)(in_bom no)(on_board no)(property "Reference" "J"(at 0 7.747 0)(effects(font(size 1.45 1.45)(bold yes))))(property "Value" "Fused pack"(at 0 -7.747 0)(effects(font(size 1.32 1.32))))(property "Footprint" ""(at 0 0 0)(effects(font(size 1.32 1.32))(hide yes)))(property "Datasheet" ""(at 0 0 0)(effects(font(size 1.32 1.32))(hide yes)))
  (symbol "S_J101_0_1" (rectangle(start -7.62 5.08)(end 7.62 -5.08)(stroke(width 0.26)(type default))(fill(type background))))
  (symbol "S_J101_1_1"
- (pin passive line(at 11.43 2.54 180)(length 3.81)(name "P"(effects(font(size 1.26 1.26))))(number "1"(effects(font(size 1.08 1.08)))))
- (pin passive line(at 11.43 -2.54 180)(length 3.81)(name "N"(effects(font(size 1.26 1.26))))(number "2"(effects(font(size 1.08 1.08)))))))
+ (pin power_out line(at 11.43 2.54 180)(length 3.81)(name "P"(effects(font(size 1.26 1.26))))(number "1"(effects(font(size 1.08 1.08)))))
+ (pin power_out line(at 11.43 -2.54 180)(length 3.81)(name "N"(effects(font(size 1.26 1.26))))(number "2"(effects(font(size 1.08 1.08)))))))
 (symbol "SharedStation:S_X9630"(pin_names (offset 0.85))(pin_numbers(hide yes))(exclude_from_sim no)(in_bom no)(on_board no)(property "Reference" "X"(at 0 12.827 0)(effects(font(size 1.45 1.45)(bold yes))))(property "Value" "U90096 / U90097"(at 0 -12.827 0)(effects(font(size 1.32 1.32))))(property "Footprint" ""(at 0 0 0)(effects(font(size 1.32 1.32))(hide yes)))(property "Datasheet" ""(at 0 0 0)(effects(font(size 1.32 1.32))(hide yes)))
  (symbol "S_X9630_0_1" (rectangle(start -11.43 10.16)(end 11.43 -10.16)(stroke(width 0.26)(type default))(fill(type background))))
  (symbol "S_X9630_1_1"

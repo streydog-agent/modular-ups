@@ -8,9 +8,15 @@ H,B0020,RUN12,Carrier.J9004.1,U91001.8,Output bank then guarded SYS12. U2501 is 
 H,new,EN_DRIVE_N,R2504.2,Carrier.J9005.1,Isolated enable sink referenced to J9002 through guard. Keep R2504 absent
 H,J2501,START_P,J91005.1,S01.J9671.1,Direct head mate only. Remove both external service contacts
 H,J2501,START_N,J91005.2,S01.J9671.2,No tail or inter-station mate. No bond to common return
-S,J101,PORT_P,J101.1,R9670.1,Total current includes cold load and boost. Kelvin contacts 2 and 4 stay separate
-S,J101,POST_P,R9670.3,F9671.1,Identical branch before both main battery disconnects
-S,J101,PORT_N,J101.2,K9671.3,Negative from same raw pack only
+S,J101,PORT_P,J101.1,Q9673.1,Raw positive after individual pack fuse. Allow separately for upstream takeoffs
+S,J101,DIR_P,Q9673.5,R9670.1,Common total current sense. Kelvin pads 2 and 4 stay separate
+S,J101,PRE_P,R9670.3,Q9674.5,Autonomous load interruption upstream of both takeoffs
+S,J101,POST_P,Q9674.1,F9671.1,Starter split before both main battery disconnects
+S,J101,TAP_F,F9671.2,Q9671.1,Supplementary starter link
+S,J101,CATH,Q9671.5,Q9672.5,Cold switch common drain
+S,J101,COLD_P,Q9672.1,K9671.1,Head key and full stroke required
+S,J101,PORT_N,J101.2,R9672.3,Same raw pack only. Keep main return on J101 side
+S,J101,COLD_N,R9672.1,K9671.3,Measure starter return without sharing P2
 H,J2204,CTRL_3V3,U93001.3,Supervisor.J2204.1,HEAD_3V3 including panel U90028.2. No 5 V
 H,J2204,HEAD_RET_SHARED,NT91001.1,Supervisor.J2204.2,HEAD_RET
 H,J2101,METER_3V3,U92009.3,Supervisor.J2101.1,BUS_3V3. No 5 V

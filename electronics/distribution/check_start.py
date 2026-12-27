@@ -31,16 +31,16 @@ def map_paths(pins):
             if reverse:
                 arcs[nets[b]].add(nets[a])
 
-        # K9671 pressed, X9671 admitted, Q91109 on. All raw connections
+        # K9671 pressed, both tap enables admitted, Q91109 on. All raw connections
         # remain within one station and its own two isolated head leads.
-        for ref, a, b in [('R9670', 1, 3), ('F9671', 1, 2), ('K9671', 1, 2),
+        for ref, a, b in [('R9670', 1, 3), ('R9672', 1, 3), ('F9671', 1, 2), ('K9671', 1, 2),
                           ('K9671', 3, 4), ('R91101', 1, 2), ('R91106', 1, 2),
                           ('F2101', 1, 2), ('R2101', 1, 3), ('F2501', 1, 2),
                           ('K2501', 1, 2), ('R2501', 1, 3), ('R91206', 1, 2)]:
             add(f'{ref}.{a}', f'{ref}.{b}')
         for n in '12':
             add('J9671.' + n, 'J91005.' + n)
-        for n in (9671, 9672, 91109):
+        for n in (9671, 9672, 9673, 9674, 91109):
             add(f'Q{n}.1', f'Q{n}.5')
         for closed, pair in zip(enabled, [91101, 91103, 91201, 91203]):
             for n in (pair, pair + 1):

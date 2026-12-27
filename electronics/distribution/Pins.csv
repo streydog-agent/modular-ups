@@ -704,8 +704,8 @@ SharedStation,SharedStation.kicad_sch,F9602,1,1,power_in,/SYS3V3,TBD,0
 SharedStation,SharedStation.kicad_sch,F9602,2,2,power_out,/F_V3V3,TBD,0
 SharedStation,SharedStation.kicad_sch,F9603,1,1,power_in,/SYS10V5,TBD,0
 SharedStation,SharedStation.kicad_sch,F9603,2,2,power_out,/F_V10_AUX,TBD,0
-SharedStation,SharedStation.kicad_sch,J101,1,P,passive,/PORT_P,Fused pack,0
-SharedStation,SharedStation.kicad_sch,J101,2,N,passive,/PORT_N,Fused pack,0
+SharedStation,SharedStation.kicad_sch,J101,1,P,power_out,/PORT_P,Fused pack,0
+SharedStation,SharedStation.kicad_sch,J101,2,N,power_out,/PORT_N,Fused pack,0
 SharedStation,SharedStation.kicad_sch,J104,1,1,passive,/BUS_TAP,Branch joint,0
 SharedStation,SharedStation.kicad_sch,J104,2,2,passive,/STN_RET_HIGH_CURRENT,Branch joint,0
 SharedStation,SharedStation.kicad_sch,J9601,P1,P1,passive,/BUS48,New power interface,0
@@ -955,49 +955,544 @@ SharedStation,SharedStation.kicad_sch,X9661,2,RTN,power_in,/STN_RET_HIGH_CURRENT
 SharedStation,SharedStation.kicad_sch,X9661,3,P2_sense,input,/SYS_RET,P2 path monitor,0
 SharedStation,SharedStation.kicad_sch,X9661,4,Proof,input,/PATH_TEST,P2 path monitor,0
 SharedStation,SharedStation.kicad_sch,X9661,5,Valid,output,/P2_OK,P2 path monitor,0
-SharedStation,StartTap.kicad_sch,F9671,1,1,passive,/POST_P,12 A / DC,0
-SharedStation,StartTap.kicad_sch,F9671,2,2,passive,/StartTap/TAP_F,12 A / DC,0
-SharedStation,StartTap.kicad_sch,J9671,1,+,passive,/StartTap/TAP_OUT,To head J91005 only,0
-SharedStation,StartTap.kicad_sch,J9671,2,−,passive,/StartTap/PRESS_N,To head J91005 only,0
-SharedStation,StartTap.kicad_sch,K9671,1,P_in,passive,/StartTap/TAP_F,Keyed hold to start,0
-SharedStation,StartTap.kicad_sch,K9671,2,P_out,passive,/StartTap/PRESS_P,Keyed hold to start,0
-SharedStation,StartTap.kicad_sch,K9671,3,N_in,passive,/PORT_N,Keyed hold to start,0
-SharedStation,StartTap.kicad_sch,K9671,4,N_out,passive,/StartTap/PRESS_N,Keyed hold to start,0
-SharedStation,StartTap.kicad_sch,K9671,5,Open+,passive,/StartTap/KEY_OP,Keyed hold to start,0
-SharedStation,StartTap.kicad_sch,K9671,6,Open−,passive,/StartTap/KEY_ON,Keyed hold to start,0
-SharedStation,StartTap.kicad_sch,Q9671,1,S,passive,/StartTap/TAP_SS,BSC035N10NS5,0
-SharedStation,StartTap.kicad_sch,Q9671,2,S,passive,/StartTap/TAP_SS,BSC035N10NS5,0
-SharedStation,StartTap.kicad_sch,Q9671,3,S,passive,/StartTap/TAP_SS,BSC035N10NS5,0
-SharedStation,StartTap.kicad_sch,Q9671,4,G,input,/StartTap/TAP_GATE,BSC035N10NS5,0
-SharedStation,StartTap.kicad_sch,Q9671,5,D,passive,/StartTap/PRESS_P,BSC035N10NS5,0
-SharedStation,StartTap.kicad_sch,Q9672,1,S,passive,/StartTap/TAP_SS,BSC035N10NS5,0
-SharedStation,StartTap.kicad_sch,Q9672,2,S,passive,/StartTap/TAP_SS,BSC035N10NS5,0
-SharedStation,StartTap.kicad_sch,Q9672,3,S,passive,/StartTap/TAP_SS,BSC035N10NS5,0
-SharedStation,StartTap.kicad_sch,Q9672,4,G,input,/StartTap/TAP_GATE,BSC035N10NS5,0
-SharedStation,StartTap.kicad_sch,Q9672,5,D,passive,/StartTap/TAP_OUT,BSC035N10NS5,0
-SharedStation,StartTap.kicad_sch,R9670,1,IN,passive,/PORT_P,WSK25122L000DEA,0
-SharedStation,StartTap.kicad_sch,R9670,2,K+,passive,/StartTap/PACK_KP,WSK25122L000DEA,0
-SharedStation,StartTap.kicad_sch,R9670,3,OUT,passive,/POST_P,WSK25122L000DEA,0
-SharedStation,StartTap.kicad_sch,R9670,4,K−,passive,/StartTap/PACK_KN,WSK25122L000DEA,0
-SharedStation,StartTap.kicad_sch,R9671,1,1,passive,/StartTap/TAP_GATE,47 kΩ,0
-SharedStation,StartTap.kicad_sch,R9671,2,2,passive,/StartTap/TAP_SS,47 kΩ,0
-SharedStation,StartTap.kicad_sch,S9671,1,Code,passive,/StartTap/PROFILE_ID,Profile selector,0
-SharedStation,StartTap.kicad_sch,S9671,2,RTN,passive,/StartTap/PRESS_N,Profile selector,0
-SharedStation,StartTap.kicad_sch,X9671,1,IN,passive,/StartTap/PRESS_P,Pack-powered cut and timer,0
-SharedStation,StartTap.kicad_sch,X9671,2,RTN,passive,/StartTap/PRESS_N,Pack-powered cut and timer,0
-SharedStation,StartTap.kicad_sch,X9671,3,Total+,input,/StartTap/PACK_KP,Pack-powered cut and timer,0
-SharedStation,StartTap.kicad_sch,X9671,4,Total−,input,/StartTap/PACK_KN,Pack-powered cut and timer,0
-SharedStation,StartTap.kicad_sch,X9671,5,Profile,input,/StartTap/PROFILE_ID,Pack-powered cut and timer,0
-SharedStation,StartTap.kicad_sch,X9671,6,Gate,output,/StartTap/TAP_GATE,Pack-powered cut and timer,0
-SharedStation,StartTap.kicad_sch,X9671,7,Source,passive,/StartTap/TAP_SS,Pack-powered cut and timer,0
-SharedStation,StartTap.kicad_sch,X9671,8,Backfeed,input,/StartTap/TAP_OUT,Pack-powered cut and timer,0
-SharedStation,StartTap.kicad_sch,X9672,1,Total+,input,/StartTap/PACK_KP,Isolated post and pole monitor,0
-SharedStation,StartTap.kicad_sch,X9672,10,Both_open,output,/COLD_CLEAR,Isolated post and pole monitor,0
-SharedStation,StartTap.kicad_sch,X9672,2,Total−,input,/StartTap/PACK_KN,Isolated post and pole monitor,0
-SharedStation,StartTap.kicad_sch,X9672,3,Open+,input,/StartTap/KEY_OP,Isolated post and pole monitor,0
-SharedStation,StartTap.kicad_sch,X9672,4,Open−,input,/StartTap/KEY_ON,Isolated post and pole monitor,0
-SharedStation,StartTap.kicad_sch,X9672,5,Tap+,input,/StartTap/TAP_OUT,Isolated post and pole monitor,0
-SharedStation,StartTap.kicad_sch,X9672,6,Tap−,input,/StartTap/PRESS_N,Isolated post and pole monitor,0
-SharedStation,StartTap.kicad_sch,X9672,7,5_V,power_in,/V5,Isolated post and pole monitor,0
-SharedStation,StartTap.kicad_sch,X9672,8,RTN,power_in,/STN_RET_HIGH_CURRENT,Isolated post and pole monitor,0
-SharedStation,StartTap.kicad_sch,X9672,9,Signed_limit,output,/POST_OK,Isolated post and pole monitor,0
+SharedStation,StartTap.kicad_sch,C9670,1,1,passive,/StartTap/DIR_P,220n / 100V,0
+SharedStation,StartTap.kicad_sch,C9670,2,2,passive,/PORT_N,220n / 100V,0
+SharedStation,StartTap.kicad_sch,C9671,1,1,passive,/StartTap/CATH,220n / 100V,0
+SharedStation,StartTap.kicad_sch,C9671,2,2,passive,/PORT_N,220n / 100V,0
+SharedStation,StartTap.kicad_sch,C9672,1,1,passive,/StartTap/BREF,10u,0
+SharedStation,StartTap.kicad_sch,C9672,2,2,passive,/PORT_N,10u,0
+SharedStation,StartTap.kicad_sch,C9673,1,1,passive,/StartTap/BREF,100n,0
+SharedStation,StartTap.kicad_sch,C9673,2,2,passive,/PORT_N,100n,0
+SharedStation,StartTap.kicad_sch,C9674,1,1,passive,/StartTap/BREF,100n,0
+SharedStation,StartTap.kicad_sch,C9674,2,2,passive,/PORT_N,100n,0
+SharedStation,StartTap.kicad_sch,C9675,1,1,passive,/StartTap/BREF,100n,0
+SharedStation,StartTap.kicad_sch,C9675,2,2,passive,/PORT_N,100n,0
+SharedStation,StartTap.kicad_sch,C9676,1,1,passive,/StartTap/BREF,100n,0
+SharedStation,StartTap.kicad_sch,C9676,2,2,passive,/PORT_N,100n,0
+SharedStation,StartTap.kicad_sch,C9680,1,1,passive,/StartTap/CAP9670,220n / 50V,0
+SharedStation,StartTap.kicad_sch,C9680,2,2,passive,/StartTap/DIR_P,220n / 50V,0
+SharedStation,StartTap.kicad_sch,C9681,1,1,passive,/StartTap/CAP9671,220n / 50V,0
+SharedStation,StartTap.kicad_sch,C9681,2,2,passive,/StartTap/CATH,220n / 50V,0
+SharedStation,StartTap.kicad_sch,C9683,1,1,passive,/StartTap/BIAS_IN,1u / 100V,0
+SharedStation,StartTap.kicad_sch,C9683,2,2,passive,/PORT_N,1u / 100V,0
+SharedStation,StartTap.kicad_sch,C9684,1,1,passive,/StartTap/REF3,10u,0
+SharedStation,StartTap.kicad_sch,C9684,2,2,passive,/PORT_N,10u,0
+SharedStation,StartTap.kicad_sch,C9690,1,1,passive,/StartTap/RAMP9670,1n / C0G 100V,0
+SharedStation,StartTap.kicad_sch,C9690,2,2,passive,/PORT_N,1n / C0G 100V,0
+SharedStation,StartTap.kicad_sch,C9691,1,1,passive,/StartTap/RAMP9671,1n / C0G 100V,0
+SharedStation,StartTap.kicad_sch,C9691,2,2,passive,/PORT_N,1n / C0G 100V,0
+SharedStation,StartTap.kicad_sch,C9692,1,1,passive,/StartTap/W_REF,10u,0
+SharedStation,StartTap.kicad_sch,C9692,2,2,passive,/PORT_N,10u,0
+SharedStation,StartTap.kicad_sch,D9671,1,A,passive,/PORT_P,SMCJ33CA,0
+SharedStation,StartTap.kicad_sch,D9671,2,B,passive,/PORT_N,SMCJ33CA,0
+SharedStation,StartTap.kicad_sch,F9671,1,1,passive,/POST_P,15 A • 125 Vdc,0
+SharedStation,StartTap.kicad_sch,F9671,2,2,passive,/StartTap/TAP_F,15 A • 125 Vdc,0
+SharedStation,StartTap.kicad_sch,F9673,1,1,passive,/StartTap/PRE_P,375 mA,0
+SharedStation,StartTap.kicad_sch,F9673,2,2,passive,/StartTap/BIAS_F,375 mA,0
+SharedStation,StartTap.kicad_sch,J9671,1,P,passive,/StartTap/TAP_OUT,Head dock,0
+SharedStation,StartTap.kicad_sch,J9671,2,N,passive,/StartTap/PRESS_N,Head dock,0
+SharedStation,StartTap.kicad_sch,K9671,1,P1,passive,/StartTap/COLD_P,2 × Ag pair,0
+SharedStation,StartTap.kicad_sch,K9671,2,P2,passive,/StartTap/TAP_OUT,2 × Ag pair,0
+SharedStation,StartTap.kicad_sch,K9671,3,N1,passive,/StartTap/COLD_N,2 × Ag pair,0
+SharedStation,StartTap.kicad_sch,K9671,4,N2,passive,/StartTap/PRESS_N,2 × Ag pair,0
+SharedStation,StartTap.kicad_sch,Q9671,1,S,passive,/StartTap/TAP_F,BSC035N10NS5,0
+SharedStation,StartTap.kicad_sch,Q9671,2,S,passive,/StartTap/TAP_F,BSC035N10NS5,0
+SharedStation,StartTap.kicad_sch,Q9671,3,S,passive,/StartTap/TAP_F,BSC035N10NS5,0
+SharedStation,StartTap.kicad_sch,Q9671,4,G,input,/StartTap/CDG,BSC035N10NS5,0
+SharedStation,StartTap.kicad_sch,Q9671,5,D,passive,/StartTap/CATH,BSC035N10NS5,0
+SharedStation,StartTap.kicad_sch,Q9672,1,S,passive,/StartTap/COLD_P,BSC035N10NS5,0
+SharedStation,StartTap.kicad_sch,Q9672,2,S,passive,/StartTap/COLD_P,BSC035N10NS5,0
+SharedStation,StartTap.kicad_sch,Q9672,3,S,passive,/StartTap/COLD_P,BSC035N10NS5,0
+SharedStation,StartTap.kicad_sch,Q9672,4,G,input,/StartTap/CHG,BSC035N10NS5,0
+SharedStation,StartTap.kicad_sch,Q9672,5,D,passive,/StartTap/CATH,BSC035N10NS5,0
+SharedStation,StartTap.kicad_sch,Q9673,1,S,passive,/PORT_P,BSC035N10NS5,0
+SharedStation,StartTap.kicad_sch,Q9673,2,S,passive,/PORT_P,BSC035N10NS5,0
+SharedStation,StartTap.kicad_sch,Q9673,3,S,passive,/PORT_P,BSC035N10NS5,0
+SharedStation,StartTap.kicad_sch,Q9673,4,G,input,/StartTap/ADG,BSC035N10NS5,0
+SharedStation,StartTap.kicad_sch,Q9673,5,D,passive,/StartTap/DIR_P,BSC035N10NS5,0
+SharedStation,StartTap.kicad_sch,Q9674,1,S,passive,/POST_P,BSC035N10NS5,0
+SharedStation,StartTap.kicad_sch,Q9674,2,S,passive,/POST_P,BSC035N10NS5,0
+SharedStation,StartTap.kicad_sch,Q9674,3,S,passive,/POST_P,BSC035N10NS5,0
+SharedStation,StartTap.kicad_sch,Q9674,4,G,input,/StartTap/AHG,BSC035N10NS5,0
+SharedStation,StartTap.kicad_sch,Q9674,5,D,passive,/StartTap/PRE_P,BSC035N10NS5,0
+SharedStation,StartTap.kicad_sch,R10670,1,1,passive,/StartTap/ADG,1M,0
+SharedStation,StartTap.kicad_sch,R10670,2,2,passive,/PORT_P,1M,0
+SharedStation,StartTap.kicad_sch,R10671,1,1,passive,/StartTap/CDG,1M,0
+SharedStation,StartTap.kicad_sch,R10671,2,2,passive,/StartTap/TAP_F,1M,0
+SharedStation,StartTap.kicad_sch,R10690,1,1,passive,/StartTap/AHG,1M,0
+SharedStation,StartTap.kicad_sch,R10690,2,2,passive,/POST_P,1M,0
+SharedStation,StartTap.kicad_sch,R10691,1,1,passive,/StartTap/CHG,1M,0
+SharedStation,StartTap.kicad_sch,R10691,2,2,passive,/StartTap/COLD_P,1M,0
+SharedStation,StartTap.kicad_sch,R10710,1,1,passive,/StartTap/POST_EN,10k,0
+SharedStation,StartTap.kicad_sch,R10710,2,2,passive,/PORT_N,10k,0
+SharedStation,StartTap.kicad_sch,R10711,1,1,passive,/StartTap/COLD_EN,10k,0
+SharedStation,StartTap.kicad_sch,R10711,2,2,passive,/PORT_N,10k,0
+SharedStation,StartTap.kicad_sch,R10730,1,1,passive,/StartTap/BLOCK,47k,0
+SharedStation,StartTap.kicad_sch,R10730,2,2,passive,/StartTap/BREF,47k,0
+SharedStation,StartTap.kicad_sch,R10731,1,1,passive,/StartTap/C_BLOCK,47k,0
+SharedStation,StartTap.kicad_sch,R10731,2,2,passive,/StartTap/BREF,47k,0
+SharedStation,StartTap.kicad_sch,R10750,1,1,passive,/StartTap/AHG,1k,0
+SharedStation,StartTap.kicad_sch,R10750,2,2,passive,/StartTap/RAMP9670,1k,0
+SharedStation,StartTap.kicad_sch,R10751,1,1,passive,/StartTap/CHG,1k,0
+SharedStation,StartTap.kicad_sch,R10751,2,2,passive,/StartTap/RAMP9671,1k,0
+SharedStation,StartTap.kicad_sch,R9670,1,F+,passive,/StartTap/DIR_P,2m • 4T,0
+SharedStation,StartTap.kicad_sch,R9670,2,K+,passive,/StartTap/AKP,2m • 4T,0
+SharedStation,StartTap.kicad_sch,R9670,3,F-,passive,/StartTap/PRE_P,2m • 4T,0
+SharedStation,StartTap.kicad_sch,R9670,4,K-,passive,/StartTap/AKN,2m • 4T,0
+SharedStation,StartTap.kicad_sch,R9672,1,F+,passive,/StartTap/COLD_N,5m • 4T,0
+SharedStation,StartTap.kicad_sch,R9672,2,K+,passive,/StartTap/CKP,5m • 4T,0
+SharedStation,StartTap.kicad_sch,R9672,3,F-,passive,/PORT_N,5m • 4T,0
+SharedStation,StartTap.kicad_sch,R9672,4,K-,passive,/StartTap/CKN,5m • 4T,0
+SharedStation,StartTap.kicad_sch,R9678,1,1,passive,/POST_P,2.2k,0
+SharedStation,StartTap.kicad_sch,R9678,2,2,passive,/StartTap/BLED0,2.2k,0
+SharedStation,StartTap.kicad_sch,R9679,1,1,passive,/StartTap/BLED0,2.2k,0
+SharedStation,StartTap.kicad_sch,R9679,2,2,passive,/PORT_N,2.2k,0
+SharedStation,StartTap.kicad_sch,R9680,1,1,passive,/StartTap/COLD_P,2.2k,0
+SharedStation,StartTap.kicad_sch,R9680,2,2,passive,/StartTap/BLED1,2.2k,0
+SharedStation,StartTap.kicad_sch,R9681,1,1,passive,/StartTap/BLED1,2.2k,0
+SharedStation,StartTap.kicad_sch,R9681,2,2,passive,/StartTap/COLD_N,2.2k,0
+SharedStation,StartTap.kicad_sch,R9682,1,1,passive,/StartTap/TAP_OUT,22k,0
+SharedStation,StartTap.kicad_sch,R9682,2,2,passive,/StartTap/PRESS_N,22k,0
+SharedStation,StartTap.kicad_sch,R9683,1,1,passive,/StartTap/BIAS_F,10R,0
+SharedStation,StartTap.kicad_sch,R9683,2,2,passive,/StartTap/BIAS_IN,10R,0
+SharedStation,StartTap.kicad_sch,R9684,1,1,passive,/StartTap/BIAS_IN,100k,0
+SharedStation,StartTap.kicad_sch,R9684,2,2,passive,/StartTap/BIAS_EN,100k,0
+SharedStation,StartTap.kicad_sch,R9685,1,1,passive,/StartTap/BIAS_EN,100k,0
+SharedStation,StartTap.kicad_sch,R9685,2,2,passive,/PORT_N,100k,0
+SharedStation,StartTap.kicad_sch,R9686,1,1,passive,/StartTap/W_REF,110R,0
+SharedStation,StartTap.kicad_sch,R9686,2,2,passive,/StartTap/RL,110R,0
+SharedStation,StartTap.kicad_sch,R9687,1,1,passive,/StartTap/RL,10k,0
+SharedStation,StartTap.kicad_sch,R9687,2,2,passive,/PORT_N,10k,0
+SharedStation,StartTap.kicad_sch,R9688,1,1,passive,/StartTap/REF3,110R,0
+SharedStation,StartTap.kicad_sch,R9688,2,2,passive,/StartTap/RH,110R,0
+SharedStation,StartTap.kicad_sch,R9689,1,1,passive,/StartTap/RH,10k,0
+SharedStation,StartTap.kicad_sch,R9689,2,2,passive,/PORT_N,10k,0
+SharedStation,StartTap.kicad_sch,R9690,1,1,passive,/StartTap/BREF,10k,0
+SharedStation,StartTap.kicad_sch,R9690,2,2,passive,/StartTap/REF_OK,10k,0
+SharedStation,StartTap.kicad_sch,U9670,1,DGATE,output,/StartTap/ADG,LM74800QDRRRQ1,0
+SharedStation,StartTap.kicad_sch,U9670,10,VS,input,/StartTap/DIR_P,LM74800QDRRRQ1,0
+SharedStation,StartTap.kicad_sch,U9670,11,CAP,output,/StartTap/CAP9670,LM74800QDRRRQ1,0
+SharedStation,StartTap.kicad_sch,U9670,12,C,input,/StartTap/DIR_P,LM74800QDRRRQ1,0
+SharedStation,StartTap.kicad_sch,U9670,13,EP,passive+no_connect,unconnected-(U9670-EP-Pad13),LM74800QDRRRQ1,0
+SharedStation,StartTap.kicad_sch,U9670,2,A,input,/PORT_P,LM74800QDRRRQ1,0
+SharedStation,StartTap.kicad_sch,U9670,3,VSNS,input,/StartTap/DIR_P,LM74800QDRRRQ1,0
+SharedStation,StartTap.kicad_sch,U9670,4,SW,input,/StartTap/DIR_P,LM74800QDRRRQ1,0
+SharedStation,StartTap.kicad_sch,U9670,5,OV,input,/StartTap/BLOCK,LM74800QDRRRQ1,0
+SharedStation,StartTap.kicad_sch,U9670,6,EN,input,/StartTap/POST_EN,LM74800QDRRRQ1,0
+SharedStation,StartTap.kicad_sch,U9670,7,GND,power_in,/PORT_N,LM74800QDRRRQ1,0
+SharedStation,StartTap.kicad_sch,U9670,8,HGATE,output,/StartTap/AHG,LM74800QDRRRQ1,0
+SharedStation,StartTap.kicad_sch,U9670,9,OUT,input,/POST_P,LM74800QDRRRQ1,0
+SharedStation,StartTap.kicad_sch,U9671,1,DGATE,output,/StartTap/CDG,LM74800QDRRRQ1,0
+SharedStation,StartTap.kicad_sch,U9671,10,VS,input,/StartTap/CATH,LM74800QDRRRQ1,0
+SharedStation,StartTap.kicad_sch,U9671,11,CAP,output,/StartTap/CAP9671,LM74800QDRRRQ1,0
+SharedStation,StartTap.kicad_sch,U9671,12,C,input,/StartTap/CATH,LM74800QDRRRQ1,0
+SharedStation,StartTap.kicad_sch,U9671,13,EP,passive+no_connect,unconnected-(U9671-EP-Pad13),LM74800QDRRRQ1,0
+SharedStation,StartTap.kicad_sch,U9671,2,A,input,/StartTap/TAP_F,LM74800QDRRRQ1,0
+SharedStation,StartTap.kicad_sch,U9671,3,VSNS,input,/StartTap/CATH,LM74800QDRRRQ1,0
+SharedStation,StartTap.kicad_sch,U9671,4,SW,input,/StartTap/CATH,LM74800QDRRRQ1,0
+SharedStation,StartTap.kicad_sch,U9671,5,OV,input,/StartTap/C_BLOCK,LM74800QDRRRQ1,0
+SharedStation,StartTap.kicad_sch,U9671,6,EN,input,/StartTap/COLD_EN,LM74800QDRRRQ1,0
+SharedStation,StartTap.kicad_sch,U9671,7,GND,power_in,/PORT_N,LM74800QDRRRQ1,0
+SharedStation,StartTap.kicad_sch,U9671,8,HGATE,output,/StartTap/CHG,LM74800QDRRRQ1,0
+SharedStation,StartTap.kicad_sch,U9671,9,OUT,input,/StartTap/COLD_P,LM74800QDRRRQ1,0
+SharedStation,StartTap.kicad_sch,U9672,1,OUT,power_out,/StartTap/BREF,TPS7A1650DRBR,0
+SharedStation,StartTap.kicad_sch,U9672,2,DNC,passive+no_connect,unconnected-(U9672-DNC-Pad2),TPS7A1650DRBR,0
+SharedStation,StartTap.kicad_sch,U9672,3,PG,open_collector+no_connect,unconnected-(U9672-PG-Pad3),TPS7A1650DRBR,0
+SharedStation,StartTap.kicad_sch,U9672,4,GND,power_in,/PORT_N,TPS7A1650DRBR,0
+SharedStation,StartTap.kicad_sch,U9672,5,EN,input,/StartTap/BIAS_EN,TPS7A1650DRBR,0
+SharedStation,StartTap.kicad_sch,U9672,6,NC,passive+no_connect,unconnected-(U9672-NC-Pad6),TPS7A1650DRBR,0
+SharedStation,StartTap.kicad_sch,U9672,7,DELAY,passive+no_connect,unconnected-(U9672-DELAY-Pad7),TPS7A1650DRBR,0
+SharedStation,StartTap.kicad_sch,U9672,8,IN,input,/StartTap/BIAS_IN,TPS7A1650DRBR,0
+SharedStation,StartTap.kicad_sch,U9672,9,PAD,power_in,/PORT_N,TPS7A1650DRBR,0
+SharedStation,StartTap.kicad_sch,U9673,1,GND,power_in,/PORT_N,REF35300QDBVR,0
+SharedStation,StartTap.kicad_sch,U9673,2,GND,power_in,/PORT_N,REF35300QDBVR,0
+SharedStation,StartTap.kicad_sch,U9673,3,EN,input,/StartTap/BREF,REF35300QDBVR,0
+SharedStation,StartTap.kicad_sch,U9673,4,VIN,power_in,/StartTap/BREF,REF35300QDBVR,0
+SharedStation,StartTap.kicad_sch,U9673,5,NR,passive+no_connect,unconnected-(U9673-NR-Pad5),REF35300QDBVR,0
+SharedStation,StartTap.kicad_sch,U9673,6,VREF,power_out,/StartTap/REF3,REF35300QDBVR,0
+SharedStation,StartTap.kicad_sch,U9674,1,GND,power_in,/PORT_N,TLV809EA46DBZR,0
+SharedStation,StartTap.kicad_sch,U9674,2,RESETn,output,/StartTap/BGOOD,TLV809EA46DBZR,0
+SharedStation,StartTap.kicad_sch,U9674,3,VDD,power_in,/StartTap/BREF,TLV809EA46DBZR,0
+SharedStation,StartTap.kicad_sch,U9675,1,OUT1,open_collector,/StartTap/REF_OK,TLV9022DDFR,0
+SharedStation,StartTap.kicad_sch,U9675,2,IN1-,input,/StartTap/RL,TLV9022DDFR,0
+SharedStation,StartTap.kicad_sch,U9675,3,IN1+,input,/StartTap/REF3,TLV9022DDFR,0
+SharedStation,StartTap.kicad_sch,U9675,4,GND,power_in,/PORT_N,TLV9022DDFR,0
+SharedStation,StartTap.kicad_sch,U9675,5,IN2+,input,/StartTap/W_REF,TLV9022DDFR,0
+SharedStation,StartTap.kicad_sch,U9675,6,IN2-,input,/StartTap/RH,TLV9022DDFR,0
+SharedStation,StartTap.kicad_sch,U9675,7,OUT2,open_collector,/StartTap/REF_OK,TLV9022DDFR,0
+SharedStation,StartTap.kicad_sch,U9675,8,VCC,power_in,/StartTap/BREF,TLV9022DDFR,0
+SharedStation,StartTap.kicad_sch,U9676,1,GND,power_in,/PORT_N,REF35300QDBVR,0
+SharedStation,StartTap.kicad_sch,U9676,2,GND,power_in,/PORT_N,REF35300QDBVR,0
+SharedStation,StartTap.kicad_sch,U9676,3,EN,input,/StartTap/BREF,REF35300QDBVR,0
+SharedStation,StartTap.kicad_sch,U9676,4,VIN,power_in,/StartTap/BREF,REF35300QDBVR,0
+SharedStation,StartTap.kicad_sch,U9676,5,NR,passive+no_connect,unconnected-(U9676-NR-Pad5),REF35300QDBVR,0
+SharedStation,StartTap.kicad_sch,U9676,6,VREF,power_out,/StartTap/W_REF,REF35300QDBVR,0
+SharedStation,TapPermit.kicad_sch,C97200,1,1,passive,/StartTap/BREF,100n,0
+SharedStation,TapPermit.kicad_sch,C97200,2,2,passive,/PORT_N,100n,0
+SharedStation,TapPermit.kicad_sch,C97201,1,1,passive,/StartTap/BREF,100n,0
+SharedStation,TapPermit.kicad_sch,C97201,2,2,passive,/PORT_N,100n,0
+SharedStation,TapPermit.kicad_sch,C97205,1,1,passive,/StartTap/BREF,100n,0
+SharedStation,TapPermit.kicad_sch,C97205,2,2,passive,/PORT_N,100n,0
+SharedStation,TapPermit.kicad_sch,C97210,1,1,passive,/StartTap/BREF,100n,0
+SharedStation,TapPermit.kicad_sch,C97210,2,2,passive,/PORT_N,100n,0
+SharedStation,TapPermit.kicad_sch,C97211,1,1,passive,/StartTap/BREF,100n,0
+SharedStation,TapPermit.kicad_sch,C97211,2,2,passive,/PORT_N,100n,0
+SharedStation,TapPermit.kicad_sch,C97300,1,1,passive,/StartTap/TapPermit/DOCK_ISO,1u,0
+SharedStation,TapPermit.kicad_sch,C97300,2,2,passive,/StartTap/PRESS_N,1u,0
+SharedStation,TapPermit.kicad_sch,C97301,1,1,passive,/StartTap/TapPermit/DOCK_ISO,1n,0
+SharedStation,TapPermit.kicad_sch,C97301,2,2,passive,/StartTap/PRESS_N,1n,0
+SharedStation,TapPermit.kicad_sch,C97302,1,1,passive,/StartTap/TapPermit/DOCK_LDO,100n,0
+SharedStation,TapPermit.kicad_sch,C97302,2,2,passive,/StartTap/PRESS_N,100n,0
+SharedStation,TapPermit.kicad_sch,C97303,1,1,passive,/StartTap/TapPermit/DOCK_LDO,1n,0
+SharedStation,TapPermit.kicad_sch,C97303,2,2,passive,/StartTap/PRESS_N,1n,0
+SharedStation,TapPermit.kicad_sch,C97304,1,1,passive,/StartTap/TapPermit/LD,100n,0
+SharedStation,TapPermit.kicad_sch,C97304,2,2,passive,/STN_RET_HIGH_CURRENT,100n,0
+SharedStation,TapPermit.kicad_sch,C97305,1,1,passive,/V5,1n,0
+SharedStation,TapPermit.kicad_sch,C97305,2,2,passive,/STN_RET_HIGH_CURRENT,1n,0
+SharedStation,TapPermit.kicad_sch,C97306,1,1,passive,/V5,1u,0
+SharedStation,TapPermit.kicad_sch,C97306,2,2,passive,/STN_RET_HIGH_CURRENT,1u,0
+SharedStation,TapPermit.kicad_sch,C97310,1,1,passive,/V5,100n,0
+SharedStation,TapPermit.kicad_sch,C97310,2,2,passive,/STN_RET_HIGH_CURRENT,100n,0
+SharedStation,TapPermit.kicad_sch,C97311,1,1,passive,/V5,100n,0
+SharedStation,TapPermit.kicad_sch,C97311,2,2,passive,/STN_RET_HIGH_CURRENT,100n,0
+SharedStation,TapPermit.kicad_sch,C97320,1,1,passive,/StartTap/BREF,100n,0
+SharedStation,TapPermit.kicad_sch,C97320,2,2,passive,/PORT_N,100n,0
+SharedStation,TapPermit.kicad_sch,C97321,1,1,passive,/V5,100n,0
+SharedStation,TapPermit.kicad_sch,C97321,2,2,passive,/STN_RET_HIGH_CURRENT,100n,0
+SharedStation,TapPermit.kicad_sch,C97322,1,1,passive,/V5,100n,0
+SharedStation,TapPermit.kicad_sch,C97322,2,2,passive,/STN_RET_HIGH_CURRENT,100n,0
+SharedStation,TapPermit.kicad_sch,R97200,1,1,passive,/StartTap/PILOT,47k,0
+SharedStation,TapPermit.kicad_sch,R97200,2,2,passive,/PORT_N,47k,0
+SharedStation,TapPermit.kicad_sch,R97201,1,1,passive,/StartTap/TapPermit/ARM_EDGE,47k,0
+SharedStation,TapPermit.kicad_sch,R97201,2,2,passive,/PORT_N,47k,0
+SharedStation,TapPermit.kicad_sch,R97202,1,1,passive,/StartTap/TapPermit/FIRE_EDGE,47k,0
+SharedStation,TapPermit.kicad_sch,R97202,2,2,passive,/PORT_N,47k,0
+SharedStation,TapPermit.kicad_sch,R97203,1,1,passive,/StartTap/TapPermit/FRAMES,47k,0
+SharedStation,TapPermit.kicad_sch,R97203,2,2,passive,/PORT_N,47k,0
+SharedStation,TapPermit.kicad_sch,R97204,1,1,passive,/StartTap/PRESS,10k,0
+SharedStation,TapPermit.kicad_sch,R97204,2,2,passive,/StartTap/TapPermit/P_SENSE,10k,0
+SharedStation,TapPermit.kicad_sch,R97205,1,1,passive,/StartTap/TapPermit/POST_REQ,10k,0
+SharedStation,TapPermit.kicad_sch,R97205,2,2,passive,/StartTap/TapPermit/P_READ,10k,0
+SharedStation,TapPermit.kicad_sch,R97300,1,1,passive,/StartTap/TAP_OUT,39k,0
+SharedStation,TapPermit.kicad_sch,R97300,2,2,passive,/StartTap/TapPermit/VS_IN,39k,0
+SharedStation,TapPermit.kicad_sch,R97301,1,1,passive,/StartTap/TapPermit/VS_IN,1k,0
+SharedStation,TapPermit.kicad_sch,R97301,2,2,passive,/StartTap/PRESS_N,1k,0
+SharedStation,TapPermit.kicad_sch,R97303,1,1,passive,/V5,10k,0
+SharedStation,TapPermit.kicad_sch,R97303,2,2,passive,/StartTap/TapPermit/DIAG,10k,0
+SharedStation,TapPermit.kicad_sch,R97304,1,1,passive,/V5,10k,0
+SharedStation,TapPermit.kicad_sch,R97304,2,2,passive,/StartTap/TapPermit/QUIET,10k,0
+SharedStation,TapPermit.kicad_sch,R97305,1,1,passive,/V5,10k,0
+SharedStation,TapPermit.kicad_sch,R97305,2,2,passive,/StartTap/TapPermit/LIVE,10k,0
+SharedStation,TapPermit.kicad_sch,R97306,1,1,passive,/StartTap/TapPermit/V_N,10k,0
+SharedStation,TapPermit.kicad_sch,R97306,2,2,passive,/StartTap/TapPermit/Z_N,10k,0
+SharedStation,TapPermit.kicad_sch,R97307,1,1,passive,/StartTap/TapPermit/Z_N,2740k,0
+SharedStation,TapPermit.kicad_sch,R97307,2,2,passive,/V5,2740k,0
+SharedStation,TapPermit.kicad_sch,R97308,1,1,passive,/StartTap/TapPermit/V_P,10k,0
+SharedStation,TapPermit.kicad_sch,R97308,2,2,passive,/StartTap/TapPermit/Z_P,10k,0
+SharedStation,TapPermit.kicad_sch,R97309,1,1,passive,/StartTap/TapPermit/Z_P,2740k,0
+SharedStation,TapPermit.kicad_sch,R97309,2,2,passive,/V5,2740k,0
+SharedStation,TapPermit.kicad_sch,R97310,1,1,passive,/StartTap/TapPermit/V_N,10k,0
+SharedStation,TapPermit.kicad_sch,R97310,2,2,passive,/StartTap/TapPermit/H_N,10k,0
+SharedStation,TapPermit.kicad_sch,R97311,1,1,passive,/StartTap/TapPermit/H_N,100k,0
+SharedStation,TapPermit.kicad_sch,R97311,2,2,passive,/V5,100k,0
+SharedStation,TapPermit.kicad_sch,R97312,1,1,passive,/STN_RET_HIGH_CURRENT,10k,0
+SharedStation,TapPermit.kicad_sch,R97312,2,2,passive,/StartTap/TapPermit/VM,10k,0
+SharedStation,TapPermit.kicad_sch,R97313,1,1,passive,/StartTap/TapPermit/VM,100k,0
+SharedStation,TapPermit.kicad_sch,R97313,2,2,passive,/V5,100k,0
+SharedStation,TapPermit.kicad_sch,R97320,1,1,passive,/POST_OK,22k,0
+SharedStation,TapPermit.kicad_sch,R97320,2,2,passive,/STN_RET_HIGH_CURRENT,22k,0
+SharedStation,TapPermit.kicad_sch,R97321,1,1,passive,/COLD_CLEAR,22k,0
+SharedStation,TapPermit.kicad_sch,R97321,2,2,passive,/STN_RET_HIGH_CURRENT,22k,0
+SharedStation,TapPermit.kicad_sch,R97700,1,1,passive,/StartTap/TapPermit/POST_REQ,OPEN • DNP,1
+SharedStation,TapPermit.kicad_sch,R97700,2,2,passive,/StartTap/POST_EN,OPEN • DNP,1
+SharedStation,TapPermit.kicad_sch,R97701,1,1,passive,/StartTap/TapPermit/COLD_REQ,OPEN • DNP,1
+SharedStation,TapPermit.kicad_sch,R97701,2,2,passive,/StartTap/COLD_EN,OPEN • DNP,1
+SharedStation,TapPermit.kicad_sch,R97711,1,1,passive,/StartTap/TapPermit/SET97201,604k,0
+SharedStation,TapPermit.kicad_sch,R97711,2,2,passive,/PORT_N,604k,0
+SharedStation,TapPermit.kicad_sch,R97712,1,1,passive,/StartTap/BREF,100k,0
+SharedStation,TapPermit.kicad_sch,R97712,2,2,passive,/StartTap/TapPermit/DIV97201,100k,0
+SharedStation,TapPermit.kicad_sch,R97713,1,1,passive,/StartTap/TapPermit/DIV97201,88.7k,0
+SharedStation,TapPermit.kicad_sch,R97713,2,2,passive,/PORT_N,88.7k,0
+SharedStation,TapPermit.kicad_sch,R97715,1,1,passive,/StartTap/TapPermit/SET97205,60.4k,0
+SharedStation,TapPermit.kicad_sch,R97715,2,2,passive,/PORT_N,60.4k,0
+SharedStation,TapPermit.kicad_sch,R97716,1,1,passive,/StartTap/BREF,100k,0
+SharedStation,TapPermit.kicad_sch,R97716,2,2,passive,/StartTap/TapPermit/DIV97205,100k,0
+SharedStation,TapPermit.kicad_sch,R97717,1,1,passive,/StartTap/TapPermit/DIV97205,39.2k,0
+SharedStation,TapPermit.kicad_sch,R97717,2,2,passive,/PORT_N,39.2k,0
+SharedStation,TapPermit.kicad_sch,U97200,1,PA2,input,/StartTap/M_CI,ATTINY1627-MUR,0
+SharedStation,TapPermit.kicad_sch,U97200,10,PB6,input,/StartTap/HOME_P,ATTINY1627-MUR,0
+SharedStation,TapPermit.kicad_sch,U97200,11,PB5,input,/StartTap/M_UV,ATTINY1627-MUR,0
+SharedStation,TapPermit.kicad_sch,U97200,12,PB4,input,/StartTap/M_OV,ATTINY1627-MUR,0
+SharedStation,TapPermit.kicad_sch,U97200,13,PB3,input,/StartTap/HOME_N,ATTINY1627-MUR,0
+SharedStation,TapPermit.kicad_sch,U97200,14,PB2,output,/StartTap/TapPermit/FRAMES,ATTINY1627-MUR,0
+SharedStation,TapPermit.kicad_sch,U97200,15,PB1,input,/StartTap/ID,ATTINY1627-MUR,0
+SharedStation,TapPermit.kicad_sch,U97200,16,PB0,input,/StartTap/TapPermit/P_SENSE,ATTINY1627-MUR,0
+SharedStation,TapPermit.kicad_sch,U97200,17,PC0,input,/StartTap/TapPermit/P_READ,ATTINY1627-MUR,0
+SharedStation,TapPermit.kicad_sch,U97200,18,PC1,input,/StartTap/TapPermit/ON_LIVE,ATTINY1627-MUR,0
+SharedStation,TapPermit.kicad_sch,U97200,19,PC2,input,/StartTap/TapPermit/ON_ZERO,ATTINY1627-MUR,0
+SharedStation,TapPermit.kicad_sch,U97200,2,PA3,input,/StartTap/MID,ATTINY1627-MUR,0
+SharedStation,TapPermit.kicad_sch,U97200,20,PC3,output,/StartTap/TICK,ATTINY1627-MUR,0
+SharedStation,TapPermit.kicad_sch,U97200,21,PC4,output,/StartTap/TapPermit/ARM_EDGE,ATTINY1627-MUR,0
+SharedStation,TapPermit.kicad_sch,U97200,22,PC5,output,/StartTap/TapPermit/FIRE_EDGE,ATTINY1627-MUR,0
+SharedStation,TapPermit.kicad_sch,U97200,23,PA0_UPDI,passive+no_connect,unconnected-(U97200-PA0_UPDI-Pad23),ATTINY1627-MUR,0
+SharedStation,TapPermit.kicad_sch,U97200,24,PA1,input,/StartTap/M_AI,ATTINY1627-MUR,0
+SharedStation,TapPermit.kicad_sch,U97200,25,EP,passive+no_connect,unconnected-(U97200-EP-Pad25),ATTINY1627-MUR,0
+SharedStation,TapPermit.kicad_sch,U97200,3,GND,power_in,/PORT_N,ATTINY1627-MUR,0
+SharedStation,TapPermit.kicad_sch,U97200,4,VDD,power_in,/StartTap/BREF,ATTINY1627-MUR,0
+SharedStation,TapPermit.kicad_sch,U97200,5,PA4,input,/StartTap/M_V_CELL,ATTINY1627-MUR,0
+SharedStation,TapPermit.kicad_sch,U97200,6,PA5,input,/StartTap/V_POST,ATTINY1627-MUR,0
+SharedStation,TapPermit.kicad_sch,U97200,7,PA6,input,/StartTap/M_REF3,ATTINY1627-MUR,0
+SharedStation,TapPermit.kicad_sch,U97200,8,PA7,input,/StartTap/M_I_SET,ATTINY1627-MUR,0
+SharedStation,TapPermit.kicad_sch,U97200,9,PB7,input,/StartTap/ARM_TOUCH,ATTINY1627-MUR,0
+SharedStation,TapPermit.kicad_sch,U97201,1,TRIG,input,/StartTap/TapPermit/STARTED,LTC6993HS6-1#TRPBF,0
+SharedStation,TapPermit.kicad_sch,U97201,2,GND,power_in,/PORT_N,LTC6993HS6-1#TRPBF,0
+SharedStation,TapPermit.kicad_sch,U97201,3,SET,passive,/StartTap/TapPermit/SET97201,LTC6993HS6-1#TRPBF,0
+SharedStation,TapPermit.kicad_sch,U97201,4,DIV,input,/StartTap/TapPermit/DIV97201,LTC6993HS6-1#TRPBF,0
+SharedStation,TapPermit.kicad_sch,U97201,5,VCC,power_in,/StartTap/BREF,LTC6993HS6-1#TRPBF,0
+SharedStation,TapPermit.kicad_sch,U97201,6,OUT,output,/StartTap/TapPermit/WINDOW,LTC6993HS6-1#TRPBF,0
+SharedStation,TapPermit.kicad_sch,U97205,1,TRIG,input,/StartTap/PILOT,LTC6993HS6-2#TRPBF,0
+SharedStation,TapPermit.kicad_sch,U97205,2,GND,power_in,/PORT_N,LTC6993HS6-2#TRPBF,0
+SharedStation,TapPermit.kicad_sch,U97205,3,SET,passive,/StartTap/TapPermit/SET97205,LTC6993HS6-2#TRPBF,0
+SharedStation,TapPermit.kicad_sch,U97205,4,DIV,input,/StartTap/TapPermit/DIV97205,LTC6993HS6-2#TRPBF,0
+SharedStation,TapPermit.kicad_sch,U97205,5,VCC,power_in,/StartTap/BREF,LTC6993HS6-2#TRPBF,0
+SharedStation,TapPermit.kicad_sch,U97205,6,OUT,output,/StartTap/TapPermit/RECENT,LTC6993HS6-2#TRPBF,0
+SharedStation,TapPermit.kicad_sch,U97210,1,A1,input,/StartTap/HEALTH,SN74HCS21PWR,0
+SharedStation,TapPermit.kicad_sch,U97210,10,B2,input,/StartTap/TapPermit/POST_REQ,SN74HCS21PWR,0
+SharedStation,TapPermit.kicad_sch,U97210,11,NC,passive+no_connect,unconnected-(U97210-NC-Pad11),SN74HCS21PWR,0
+SharedStation,TapPermit.kicad_sch,U97210,12,C2,input,/StartTap/TapPermit/WINDOW,SN74HCS21PWR,0
+SharedStation,TapPermit.kicad_sch,U97210,13,D2,input,/StartTap/TapPermit/STARTED,SN74HCS21PWR,0
+SharedStation,TapPermit.kicad_sch,U97210,14,VCC,power_in,/StartTap/BREF,SN74HCS21PWR,0
+SharedStation,TapPermit.kicad_sch,U97210,2,B1,input,/StartTap/BGOOD,SN74HCS21PWR,0
+SharedStation,TapPermit.kicad_sch,U97210,3,NC,passive+no_connect,unconnected-(U97210-NC-Pad3),SN74HCS21PWR,0
+SharedStation,TapPermit.kicad_sch,U97210,4,C1,input,/StartTap/REF_OK,SN74HCS21PWR,0
+SharedStation,TapPermit.kicad_sch,U97210,5,D1,input,/StartTap/TapPermit/RECENT,SN74HCS21PWR,0
+SharedStation,TapPermit.kicad_sch,U97210,6,Y1,output,/StartTap/TapPermit/READY,SN74HCS21PWR,0
+SharedStation,TapPermit.kicad_sch,U97210,7,GND,power_in,/PORT_N,SN74HCS21PWR,0
+SharedStation,TapPermit.kicad_sch,U97210,8,Y2,output,/StartTap/TapPermit/COLD_REQ,SN74HCS21PWR,0
+SharedStation,TapPermit.kicad_sch,U97210,9,A2,input,/StartTap/PRESS,SN74HCS21PWR,0
+SharedStation,TapPermit.kicad_sch,U97211,1,CLRn1,input,/StartTap/TapPermit/READY,SN74HCS74PWR,0
+SharedStation,TapPermit.kicad_sch,U97211,10,PREn2,input,/StartTap/BREF,SN74HCS74PWR,0
+SharedStation,TapPermit.kicad_sch,U97211,11,CLK2,input,/StartTap/TapPermit/FIRE_EDGE,SN74HCS74PWR,0
+SharedStation,TapPermit.kicad_sch,U97211,12,D2,input,/StartTap/TapPermit/POST_REQ,SN74HCS74PWR,0
+SharedStation,TapPermit.kicad_sch,U97211,13,CLRn2,input,/StartTap/PRESS,SN74HCS74PWR,0
+SharedStation,TapPermit.kicad_sch,U97211,14,VCC,power_in,/StartTap/BREF,SN74HCS74PWR,0
+SharedStation,TapPermit.kicad_sch,U97211,2,D1,input,/StartTap/BREF,SN74HCS74PWR,0
+SharedStation,TapPermit.kicad_sch,U97211,3,CLK1,input,/StartTap/TapPermit/ARM_EDGE,SN74HCS74PWR,0
+SharedStation,TapPermit.kicad_sch,U97211,4,PREn1,input,/StartTap/BREF,SN74HCS74PWR,0
+SharedStation,TapPermit.kicad_sch,U97211,5,Q1,output,/StartTap/TapPermit/POST_REQ,SN74HCS74PWR,0
+SharedStation,TapPermit.kicad_sch,U97211,6,Qn1,output,/StartTap/BLOCK,SN74HCS74PWR,0
+SharedStation,TapPermit.kicad_sch,U97211,7,GND,power_in,/PORT_N,SN74HCS74PWR,0
+SharedStation,TapPermit.kicad_sch,U97211,8,Qn2,output,/StartTap/C_BLOCK,SN74HCS74PWR,0
+SharedStation,TapPermit.kicad_sch,U97211,9,Q2,output,/StartTap/TapPermit/STARTED,SN74HCS74PWR,0
+SharedStation,TapPermit.kicad_sch,U97300,1,DCDC_V,power_out,/StartTap/TapPermit/DOCK_ISO,AMC3330DWER,0
+SharedStation,TapPermit.kicad_sch,U97300,10,OUTN,output,/StartTap/TapPermit/V_N,AMC3330DWER,0
+SharedStation,TapPermit.kicad_sch,U97300,11,OUTP,output,/StartTap/TapPermit/V_P,AMC3330DWER,0
+SharedStation,TapPermit.kicad_sch,U97300,12,VDD,power_in,/V5,AMC3330DWER,0
+SharedStation,TapPermit.kicad_sch,U97300,13,LDO,power_out,/StartTap/TapPermit/LD,AMC3330DWER,0
+SharedStation,TapPermit.kicad_sch,U97300,14,DIAGn,open_collector,/StartTap/TapPermit/DIAG,AMC3330DWER,0
+SharedStation,TapPermit.kicad_sch,U97300,15,DGND,passive,/STN_RET_HIGH_CURRENT,AMC3330DWER,0
+SharedStation,TapPermit.kicad_sch,U97300,16,DCDC_IN,power_in,/StartTap/TapPermit/LD,AMC3330DWER,0
+SharedStation,TapPermit.kicad_sch,U97300,2,DCDC_G,passive,/StartTap/PRESS_N,AMC3330DWER,0
+SharedStation,TapPermit.kicad_sch,U97300,3,HLDO_IN,power_in,/StartTap/TapPermit/DOCK_ISO,AMC3330DWER,0
+SharedStation,TapPermit.kicad_sch,U97300,4,NC,passive+no_connect,unconnected-(U97300-NC-Pad4),AMC3330DWER,0
+SharedStation,TapPermit.kicad_sch,U97300,5,HLDO_OUT,power_out,/StartTap/TapPermit/DOCK_LDO,AMC3330DWER,0
+SharedStation,TapPermit.kicad_sch,U97300,6,INP,input,/StartTap/TapPermit/VS_IN,AMC3330DWER,0
+SharedStation,TapPermit.kicad_sch,U97300,7,INN,input,/StartTap/PRESS_N,AMC3330DWER,0
+SharedStation,TapPermit.kicad_sch,U97300,8,HGND,passive,/StartTap/PRESS_N,AMC3330DWER,0
+SharedStation,TapPermit.kicad_sch,U97300,9,GND,passive,/STN_RET_HIGH_CURRENT,AMC3330DWER,0
+SharedStation,TapPermit.kicad_sch,U97310,1,Y2,open_collector,/StartTap/TapPermit/QUIET,TLV9024PWR,0
+SharedStation,TapPermit.kicad_sch,U97310,10,D-,input,/StartTap/TapPermit/VM,TLV9024PWR,0
+SharedStation,TapPermit.kicad_sch,U97310,11,D+,input,/StartTap/TapPermit/V_N,TLV9024PWR,0
+SharedStation,TapPermit.kicad_sch,U97310,12,GND,power_in,/STN_RET_HIGH_CURRENT,TLV9024PWR,0
+SharedStation,TapPermit.kicad_sch,U97310,13,Y4,open_collector,/StartTap/TapPermit/QUIET,TLV9024PWR,0
+SharedStation,TapPermit.kicad_sch,U97310,14,Y3,open_collector,/StartTap/TapPermit/LIVE,TLV9024PWR,0
+SharedStation,TapPermit.kicad_sch,U97310,2,Y1,open_collector,/StartTap/TapPermit/QUIET,TLV9024PWR,0
+SharedStation,TapPermit.kicad_sch,U97310,3,VCC,power_in,/V5,TLV9024PWR,0
+SharedStation,TapPermit.kicad_sch,U97310,4,A-,input,/StartTap/TapPermit/V_P,TLV9024PWR,0
+SharedStation,TapPermit.kicad_sch,U97310,5,A+,input,/StartTap/TapPermit/Z_N,TLV9024PWR,0
+SharedStation,TapPermit.kicad_sch,U97310,6,B-,input,/StartTap/TapPermit/V_N,TLV9024PWR,0
+SharedStation,TapPermit.kicad_sch,U97310,7,B+,input,/StartTap/TapPermit/Z_P,TLV9024PWR,0
+SharedStation,TapPermit.kicad_sch,U97310,8,C-,input,/StartTap/TapPermit/H_N,TLV9024PWR,0
+SharedStation,TapPermit.kicad_sch,U97310,9,C+,input,/StartTap/TapPermit/V_P,TLV9024PWR,0
+SharedStation,TapPermit.kicad_sch,U97311,1,GND,power_in,/STN_RET_HIGH_CURRENT,TLV809EA46DBZR,0
+SharedStation,TapPermit.kicad_sch,U97311,2,RESETn,output,/StartTap/TapPermit/SYS_GOOD,TLV809EA46DBZR,0
+SharedStation,TapPermit.kicad_sch,U97311,3,VDD,power_in,/V5,TLV809EA46DBZR,0
+SharedStation,TapPermit.kicad_sch,U97320,1,VCC1,power_in,/StartTap/BREF,ISO6742FDWR,0
+SharedStation,TapPermit.kicad_sch,U97320,10,EN2,input,/StartTap/TapPermit/PROOF_OK,ISO6742FDWR,0
+SharedStation,TapPermit.kicad_sch,U97320,11,IND,input,/StartTap/TapPermit/QUIET_OK,ISO6742FDWR,0
+SharedStation,TapPermit.kicad_sch,U97320,12,INC,input,/StartTap/TapPermit/LIVE_OK,ISO6742FDWR,0
+SharedStation,TapPermit.kicad_sch,U97320,13,OUTB,output,/COLD_CLEAR,ISO6742FDWR,0
+SharedStation,TapPermit.kicad_sch,U97320,14,OUTA,output,/POST_OK,ISO6742FDWR,0
+SharedStation,TapPermit.kicad_sch,U97320,15,GND2,power_in,/STN_RET_HIGH_CURRENT,ISO6742FDWR,0
+SharedStation,TapPermit.kicad_sch,U97320,16,VCC2,power_in,/V5,ISO6742FDWR,0
+SharedStation,TapPermit.kicad_sch,U97320,2,GND1,power_in,/PORT_N,ISO6742FDWR,0
+SharedStation,TapPermit.kicad_sch,U97320,3,INA,input,/StartTap/TapPermit/POST_REQ,ISO6742FDWR,0
+SharedStation,TapPermit.kicad_sch,U97320,4,INB,input,/StartTap/TapPermit/FRAMES,ISO6742FDWR,0
+SharedStation,TapPermit.kicad_sch,U97320,5,OUTC,output,/StartTap/TapPermit/ON_LIVE,ISO6742FDWR,0
+SharedStation,TapPermit.kicad_sch,U97320,6,OUTD,output,/StartTap/TapPermit/ON_ZERO,ISO6742FDWR,0
+SharedStation,TapPermit.kicad_sch,U97320,7,EN1,input,/StartTap/BREF,ISO6742FDWR,0
+SharedStation,TapPermit.kicad_sch,U97320,8,GND1,power_in,/PORT_N,ISO6742FDWR,0
+SharedStation,TapPermit.kicad_sch,U97320,9,GND2,power_in,/STN_RET_HIGH_CURRENT,ISO6742FDWR,0
+SharedStation,TapPermit.kicad_sch,U97322,1,A1,input,/StartTap/TapPermit/DIAG,SN74HCS08PWR,0
+SharedStation,TapPermit.kicad_sch,U97322,10,B3,input,/StartTap/TapPermit/LIVE,SN74HCS08PWR,0
+SharedStation,TapPermit.kicad_sch,U97322,11,Y4,output+no_connect,unconnected-(U97322-Y4-Pad11),SN74HCS08PWR,0
+SharedStation,TapPermit.kicad_sch,U97322,12,A4,input,/STN_RET_HIGH_CURRENT,SN74HCS08PWR,0
+SharedStation,TapPermit.kicad_sch,U97322,13,B4,input,/STN_RET_HIGH_CURRENT,SN74HCS08PWR,0
+SharedStation,TapPermit.kicad_sch,U97322,14,VCC,power_in,/V5,SN74HCS08PWR,0
+SharedStation,TapPermit.kicad_sch,U97322,2,B1,input,/StartTap/TapPermit/SYS_GOOD,SN74HCS08PWR,0
+SharedStation,TapPermit.kicad_sch,U97322,3,Y1,output,/StartTap/TapPermit/PROOF_OK,SN74HCS08PWR,0
+SharedStation,TapPermit.kicad_sch,U97322,4,A2,input,/StartTap/TapPermit/PROOF_OK,SN74HCS08PWR,0
+SharedStation,TapPermit.kicad_sch,U97322,5,B2,input,/StartTap/TapPermit/QUIET,SN74HCS08PWR,0
+SharedStation,TapPermit.kicad_sch,U97322,6,Y2,output,/StartTap/TapPermit/QUIET_OK,SN74HCS08PWR,0
+SharedStation,TapPermit.kicad_sch,U97322,7,GND,power_in,/STN_RET_HIGH_CURRENT,SN74HCS08PWR,0
+SharedStation,TapPermit.kicad_sch,U97322,8,Y3,output,/StartTap/TapPermit/LIVE_OK,SN74HCS08PWR,0
+SharedStation,TapPermit.kicad_sch,U97322,9,A3,input,/StartTap/TapPermit/PROOF_OK,SN74HCS08PWR,0
+SharedStation,TapSense.kicad_sch,C97000,1,1,passive,/StartTap/BREF,100n,0
+SharedStation,TapSense.kicad_sch,C97000,2,2,passive,/PORT_N,100n,0
+SharedStation,TapSense.kicad_sch,C97001,1,1,passive,/StartTap/BREF,100n,0
+SharedStation,TapSense.kicad_sch,C97001,2,2,passive,/PORT_N,100n,0
+SharedStation,TapSense.kicad_sch,C97002,1,1,passive,/StartTap/BREF,100n,0
+SharedStation,TapSense.kicad_sch,C97002,2,2,passive,/PORT_N,100n,0
+SharedStation,TapSense.kicad_sch,D97000,1,A,passive,/StartTap/TapSense/AIP,MURS120,0
+SharedStation,TapSense.kicad_sch,D97000,2,K,passive,/StartTap/TapSense/AIN,MURS120,0
+SharedStation,TapSense.kicad_sch,D97001,1,A,passive,/StartTap/TapSense/AIN,MURS120,0
+SharedStation,TapSense.kicad_sch,D97001,2,K,passive,/StartTap/TapSense/AIP,MURS120,0
+SharedStation,TapSense.kicad_sch,D97010,1,A,passive,/StartTap/TapSense/CIP,MURS120,0
+SharedStation,TapSense.kicad_sch,D97010,2,K,passive,/StartTap/TapSense/CIN,MURS120,0
+SharedStation,TapSense.kicad_sch,D97011,1,A,passive,/StartTap/TapSense/CIN,MURS120,0
+SharedStation,TapSense.kicad_sch,D97011,2,K,passive,/StartTap/TapSense/CIP,MURS120,0
+SharedStation,TapSense.kicad_sch,J9680,1,BIAS,passive,/StartTap/BREF,Captive key,0
+SharedStation,TapSense.kicad_sch,J9680,10,COLD_H,passive,/StartTap/TapSense/HEAD_K,Captive key,0
+SharedStation,TapSense.kicad_sch,J9680,2,REF,passive,/StartTap/REF3,Captive key,0
+SharedStation,TapSense.kicad_sch,J9680,3,NEG,passive,/PORT_N,Captive key,0
+SharedStation,TapSense.kicad_sch,J9680,4,CURRENT,passive,/StartTap/TapSense/OC_K,Captive key,0
+SharedStation,TapSense.kicad_sch,J9680,5,LOW,passive,/StartTap/TapSense/UV,Captive key,0
+SharedStation,TapSense.kicad_sch,J9680,6,HIGH,passive,/StartTap/TapSense/OV,Captive key,0
+SharedStation,TapSense.kicad_sch,J9680,7,ID,passive,/StartTap/ID,Captive key,0
+SharedStation,TapSense.kicad_sch,J9680,8,DRIVE,passive,/StartTap/TICK,Captive key,0
+SharedStation,TapSense.kicad_sch,J9680,9,RETURN,passive,/StartTap/PILOT,Captive key,0
+SharedStation,TapSense.kicad_sch,Q9675,1,S,passive,/StartTap/COLD_N,CSD18543Q3A,0
+SharedStation,TapSense.kicad_sch,Q9675,2,S,passive,/StartTap/COLD_N,CSD18543Q3A,0
+SharedStation,TapSense.kicad_sch,Q9675,3,S,passive,/StartTap/COLD_N,CSD18543Q3A,0
+SharedStation,TapSense.kicad_sch,Q9675,4,G,input,/StartTap/ARM_TOUCH,CSD18543Q3A,0
+SharedStation,TapSense.kicad_sch,Q9675,5,D,passive,/StartTap/TapSense/T3,CSD18543Q3A,0
+SharedStation,TapSense.kicad_sch,Q9675,6,D,passive,/StartTap/TapSense/T3,CSD18543Q3A,0
+SharedStation,TapSense.kicad_sch,Q9675,7,D,passive,/StartTap/TapSense/T3,CSD18543Q3A,0
+SharedStation,TapSense.kicad_sch,Q9675,8,D,passive,/StartTap/TapSense/T3,CSD18543Q3A,0
+SharedStation,TapSense.kicad_sch,R10282,1,1,passive,/StartTap/ARM_TOUCH,4.32k,0
+SharedStation,TapSense.kicad_sch,R10282,2,2,passive,/PORT_N,4.32k,0
+SharedStation,TapSense.kicad_sch,R10284,1,1,passive,/StartTap/HOME_P,4.32k,0
+SharedStation,TapSense.kicad_sch,R10284,2,2,passive,/PORT_N,4.32k,0
+SharedStation,TapSense.kicad_sch,R10285,1,1,passive,/StartTap/HOME_N,4.32k,0
+SharedStation,TapSense.kicad_sch,R10285,2,2,passive,/PORT_N,4.32k,0
+SharedStation,TapSense.kicad_sch,R97000,1,1,passive,/StartTap/AKP,4.7R,0
+SharedStation,TapSense.kicad_sch,R97000,2,2,passive,/StartTap/TapSense/AIP,4.7R,0
+SharedStation,TapSense.kicad_sch,R97001,1,1,passive,/StartTap/AKN,4.7R,0
+SharedStation,TapSense.kicad_sch,R97001,2,2,passive,/StartTap/TapSense/AIN,4.7R,0
+SharedStation,TapSense.kicad_sch,R97002,1,1,passive,/StartTap/TapSense/AIP,49.9k,0
+SharedStation,TapSense.kicad_sch,R97002,2,2,passive,/StartTap/TapSense/V_CELL,49.9k,0
+SharedStation,TapSense.kicad_sch,R97003,1,1,passive,/StartTap/TapSense/V_CELL,4.99k,0
+SharedStation,TapSense.kicad_sch,R97003,2,2,passive,/PORT_N,4.99k,0
+SharedStation,TapSense.kicad_sch,R97004,1,1,passive,/StartTap/TapSense/AIN,54.9k,0
+SharedStation,TapSense.kicad_sch,R97004,2,2,passive,/PORT_N,54.9k,0
+SharedStation,TapSense.kicad_sch,R97010,1,1,passive,/StartTap/CKP,4.7R,0
+SharedStation,TapSense.kicad_sch,R97010,2,2,passive,/StartTap/TapSense/CIP,4.7R,0
+SharedStation,TapSense.kicad_sch,R97011,1,1,passive,/StartTap/CKN,4.7R,0
+SharedStation,TapSense.kicad_sch,R97011,2,2,passive,/StartTap/TapSense/CIN,4.7R,0
+SharedStation,TapSense.kicad_sch,R97012,1,1,passive,/StartTap/REF3,20k,0
+SharedStation,TapSense.kicad_sch,R97012,2,2,passive,/StartTap/TapSense/CIP,20k,0
+SharedStation,TapSense.kicad_sch,R97013,1,1,passive,/StartTap/REF3,20k,0
+SharedStation,TapSense.kicad_sch,R97013,2,2,passive,/StartTap/TapSense/CIN,20k,0
+SharedStation,TapSense.kicad_sch,R97020,1,1,passive,/StartTap/TapSense/OC_K,590R,0
+SharedStation,TapSense.kicad_sch,R97020,2,2,passive,/StartTap/TapSense/I_SET,590R,0
+SharedStation,TapSense.kicad_sch,R97021,1,1,passive,/StartTap/TapSense/I_SET,10k,0
+SharedStation,TapSense.kicad_sch,R97021,2,2,passive,/PORT_N,10k,0
+SharedStation,TapSense.kicad_sch,R97022,1,1,passive,/StartTap/REF3,10k,0
+SharedStation,TapSense.kicad_sch,R97022,2,2,passive,/StartTap/TapSense/UV,10k,0
+SharedStation,TapSense.kicad_sch,R97023,1,1,passive,/StartTap/TapSense/OV,10k,0
+SharedStation,TapSense.kicad_sch,R97023,2,2,passive,/PORT_N,10k,0
+SharedStation,TapSense.kicad_sch,R97024,1,1,passive,/StartTap/REF3,10k,0
+SharedStation,TapSense.kicad_sch,R97024,2,2,passive,/StartTap/TapSense/NEG,10k,0
+SharedStation,TapSense.kicad_sch,R97025,1,1,passive,/StartTap/TapSense/NEG,9.53k,0
+SharedStation,TapSense.kicad_sch,R97025,2,2,passive,/PORT_N,9.53k,0
+SharedStation,TapSense.kicad_sch,R97026,1,1,passive,/StartTap/ID,680R,0
+SharedStation,TapSense.kicad_sch,R97026,2,2,passive,/PORT_N,680R,0
+SharedStation,TapSense.kicad_sch,R97027,1,1,passive,/StartTap/TapSense/DOG,680R,0
+SharedStation,TapSense.kicad_sch,R97027,2,2,passive,/StartTap/ID,680R,0
+SharedStation,TapSense.kicad_sch,R97028,1,1,passive,/StartTap/BREF,3.3k,0
+SharedStation,TapSense.kicad_sch,R97028,2,2,passive,/StartTap/HEALTH,3.3k,0
+SharedStation,TapSense.kicad_sch,R97029,1,1,passive,/StartTap/REF3,10k,0
+SharedStation,TapSense.kicad_sch,R97029,2,2,passive,/StartTap/MID,10k,0
+SharedStation,TapSense.kicad_sch,R97030,1,1,passive,/StartTap/MID,10k,0
+SharedStation,TapSense.kicad_sch,R97030,2,2,passive,/PORT_N,10k,0
+SharedStation,TapSense.kicad_sch,R97031,1,1,passive,/POST_P,49.9k,0
+SharedStation,TapSense.kicad_sch,R97031,2,2,passive,/StartTap/V_POST,49.9k,0
+SharedStation,TapSense.kicad_sch,R97032,1,1,passive,/StartTap/V_POST,4.99k,0
+SharedStation,TapSense.kicad_sch,R97032,2,2,passive,/PORT_N,4.99k,0
+SharedStation,TapSense.kicad_sch,R97033,1,1,passive,/StartTap/TapSense/I_SET,470k,0
+SharedStation,TapSense.kicad_sch,R97033,2,2,passive,/StartTap/M_I_SET,470k,0
+SharedStation,TapSense.kicad_sch,R97034,1,1,passive,/StartTap/TapSense/UV,470k,0
+SharedStation,TapSense.kicad_sch,R97034,2,2,passive,/StartTap/M_UV,470k,0
+SharedStation,TapSense.kicad_sch,R97035,1,1,passive,/StartTap/TapSense/OV,470k,0
+SharedStation,TapSense.kicad_sch,R97035,2,2,passive,/StartTap/M_OV,470k,0
+SharedStation,TapSense.kicad_sch,R97036,1,1,passive,/StartTap/TapSense/V_CELL,470k,0
+SharedStation,TapSense.kicad_sch,R97036,2,2,passive,/StartTap/M_V_CELL,470k,0
+SharedStation,TapSense.kicad_sch,R97037,1,1,passive,/StartTap/REF3,470k,0
+SharedStation,TapSense.kicad_sch,R97037,2,2,passive,/StartTap/M_REF3,470k,0
+SharedStation,TapSense.kicad_sch,R97038,1,1,passive,/StartTap/TapSense/AI,10k,0
+SharedStation,TapSense.kicad_sch,R97038,2,2,passive,/StartTap/M_AI,10k,0
+SharedStation,TapSense.kicad_sch,R97039,1,1,passive,/StartTap/TapSense/CI,10k,0
+SharedStation,TapSense.kicad_sch,R97039,2,2,passive,/StartTap/M_CI,10k,0
+SharedStation,TapSense.kicad_sch,R97040,1,1,passive,/StartTap/BIAS_F,220R,0
+SharedStation,TapSense.kicad_sch,R97040,2,2,passive,/StartTap/TapSense/T1,220R,0
+SharedStation,TapSense.kicad_sch,R97041,1,1,passive,/StartTap/TapSense/T1,220R,0
+SharedStation,TapSense.kicad_sch,R97041,2,2,passive,/StartTap/TapSense/T2,220R,0
+SharedStation,TapSense.kicad_sch,R97042,1,1,passive,/StartTap/TapSense/T2,220R,0
+SharedStation,TapSense.kicad_sch,R97042,2,2,passive,/StartTap/TapSense/T3,220R,0
+SharedStation,TapSense.kicad_sch,R97043,1,1,passive,/StartTap/PRESS,4.32k,0
+SharedStation,TapSense.kicad_sch,R97043,2,2,passive,/PORT_N,4.32k,0
+SharedStation,TapSense.kicad_sch,S9671,1,COM,passive,/StartTap/TapSense/DOG,Full stroke,0
+SharedStation,TapSense.kicad_sch,S9671,2,NC,passive+no_connect,unconnected-(S9671-NC-Pad2),Full stroke,0
+SharedStation,TapSense.kicad_sch,S9671,3,NO,passive,/StartTap/PRESS,Full stroke,0
+SharedStation,TapSense.kicad_sch,S9672,1,COM,passive,/StartTap/BREF,NO • ARM_TOUCH,0
+SharedStation,TapSense.kicad_sch,S9672,2,NC,passive+no_connect,unconnected-(S9672-NC-Pad2),NO • ARM_TOUCH,0
+SharedStation,TapSense.kicad_sch,S9672,3,NO,passive,/StartTap/ARM_TOUCH,NO • ARM_TOUCH,0
+SharedStation,TapSense.kicad_sch,S9673,1,COM,passive,/StartTap/TapSense/DOG,Head seat,0
+SharedStation,TapSense.kicad_sch,S9673,2,NC,passive,/PORT_N,Head seat,0
+SharedStation,TapSense.kicad_sch,S9673,3,NO,passive,/StartTap/TapSense/HEAD_K,Head seat,0
+SharedStation,TapSense.kicad_sch,S9674,1,COM,passive,/StartTap/BREF,NO • HOME_P,0
+SharedStation,TapSense.kicad_sch,S9674,2,NC,passive+no_connect,unconnected-(S9674-NC-Pad2),NO • HOME_P,0
+SharedStation,TapSense.kicad_sch,S9674,3,NO,passive,/StartTap/HOME_P,NO • HOME_P,0
+SharedStation,TapSense.kicad_sch,S9675,1,COM,passive,/StartTap/BREF,NO • HOME_N,0
+SharedStation,TapSense.kicad_sch,S9675,2,NC,passive+no_connect,unconnected-(S9675-NC-Pad2),NO • HOME_N,0
+SharedStation,TapSense.kicad_sch,S9675,3,NO,passive,/StartTap/HOME_N,NO • HOME_N,0
+SharedStation,TapSense.kicad_sch,U97000,1,IN-,input,/StartTap/TapSense/AIN,INA241A3IDDFR,0
+SharedStation,TapSense.kicad_sch,U97000,2,GND,power_in,/PORT_N,INA241A3IDDFR,0
+SharedStation,TapSense.kicad_sch,U97000,3,REF2,input,/PORT_N,INA241A3IDDFR,0
+SharedStation,TapSense.kicad_sch,U97000,4,NC,power_in,/PORT_N,INA241A3IDDFR,0
+SharedStation,TapSense.kicad_sch,U97000,5,OUT,output,/StartTap/TapSense/AI,INA241A3IDDFR,0
+SharedStation,TapSense.kicad_sch,U97000,6,VS,power_in,/StartTap/BREF,INA241A3IDDFR,0
+SharedStation,TapSense.kicad_sch,U97000,7,REF1,input,/StartTap/REF3,INA241A3IDDFR,0
+SharedStation,TapSense.kicad_sch,U97000,8,IN+,input,/StartTap/TapSense/AIP,INA241A3IDDFR,0
+SharedStation,TapSense.kicad_sch,U97001,1,IN-,input,/StartTap/TapSense/CIN,INA241A3IDDFR,0
+SharedStation,TapSense.kicad_sch,U97001,2,GND,power_in,/PORT_N,INA241A3IDDFR,0
+SharedStation,TapSense.kicad_sch,U97001,3,REF2,input,/PORT_N,INA241A3IDDFR,0
+SharedStation,TapSense.kicad_sch,U97001,4,NC,power_in,/PORT_N,INA241A3IDDFR,0
+SharedStation,TapSense.kicad_sch,U97001,5,OUT,output,/StartTap/TapSense/CI,INA241A3IDDFR,0
+SharedStation,TapSense.kicad_sch,U97001,6,VS,power_in,/StartTap/BREF,INA241A3IDDFR,0
+SharedStation,TapSense.kicad_sch,U97001,7,REF1,input,/StartTap/REF3,INA241A3IDDFR,0
+SharedStation,TapSense.kicad_sch,U97001,8,IN+,input,/StartTap/TapSense/CIP,INA241A3IDDFR,0
+SharedStation,TapSense.kicad_sch,U97002,1,Y2,open_collector,/StartTap/HEALTH,TLV9024PWR,0
+SharedStation,TapSense.kicad_sch,U97002,10,D-,input,/StartTap/TapSense/V_CELL,TLV9024PWR,0
+SharedStation,TapSense.kicad_sch,U97002,11,D+,input,/StartTap/TapSense/OV,TLV9024PWR,0
+SharedStation,TapSense.kicad_sch,U97002,12,GND,power_in,/PORT_N,TLV9024PWR,0
+SharedStation,TapSense.kicad_sch,U97002,13,Y4,open_collector,/StartTap/HEALTH,TLV9024PWR,0
+SharedStation,TapSense.kicad_sch,U97002,14,Y3,open_collector,/StartTap/HEALTH,TLV9024PWR,0
+SharedStation,TapSense.kicad_sch,U97002,2,Y1,open_collector,/StartTap/HEALTH,TLV9024PWR,0
+SharedStation,TapSense.kicad_sch,U97002,3,VCC,power_in,/StartTap/BREF,TLV9024PWR,0
+SharedStation,TapSense.kicad_sch,U97002,4,A-,input,/StartTap/TapSense/AI,TLV9024PWR,0
+SharedStation,TapSense.kicad_sch,U97002,5,A+,input,/StartTap/TapSense/I_SET,TLV9024PWR,0
+SharedStation,TapSense.kicad_sch,U97002,6,B-,input,/StartTap/TapSense/NEG,TLV9024PWR,0
+SharedStation,TapSense.kicad_sch,U97002,7,B+,input,/StartTap/TapSense/AI,TLV9024PWR,0
+SharedStation,TapSense.kicad_sch,U97002,8,C-,input,/StartTap/TapSense/UV,TLV9024PWR,0
+SharedStation,TapSense.kicad_sch,U97002,9,C+,input,/StartTap/TapSense/V_CELL,TLV9024PWR,0

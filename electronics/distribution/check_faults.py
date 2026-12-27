@@ -1,5 +1,7 @@
 """Physical boundary checks and loss-of-bias screens. No safety or timing credit."""
+import csv
 from collections import defaultdict
+from pathlib import Path
 from itertools import product
 from typing import NamedTuple
 
@@ -7,7 +9,7 @@ H, S = 'HEAD_RET_SHARED', 'STN_RET_HIGH_CURRENT'
 RAILS = ('SYS12', 'SYS5', 'SYS3V3', 'SYS10V5')
 WAYS = ('BUS48', 'SYS_RET', *RAILS)
 OPEN_HEAD = {'R2504', 'R91501', 'R91601', 'R91701'}
-OPEN_STATION = {'R90188', 'R90190', 'R90198', 'R90346', 'JP401'}
+OPEN_STATION = {'R90188', 'R90190', 'R90198', 'R90346', 'JP401', 'R97700', 'R97701'}
 
 # Required interfaces, in pin number order unless explicitly numbered.
 # These are fixed across receipt regeneration, including the proof polarities,
@@ -141,18 +143,18 @@ X9661 RET10 STN_RET_HIGH_CURRENT SYS_RET PATH_TEST P2_OK
 
 # Leading slash means sheet-local. No alias from a cold or selected
 # primary return to the common secondary. No raw pair on the trunk.
-TAP = """
-R9670 PORT_P /PACK_KP POST_P /PACK_KN
-F9671 POST_P /TAP_F
-K9671 /TAP_F /PRESS_P PORT_N /PRESS_N /KEY_OP /KEY_ON
-Q9671 /TAP_SS /TAP_SS /TAP_SS /TAP_GATE /PRESS_P
-Q9672 /TAP_SS /TAP_SS /TAP_SS /TAP_GATE /TAP_OUT
-R9671 /TAP_GATE /TAP_SS
-J9671 /TAP_OUT /PRESS_N
-X9671 /PRESS_P /PRESS_N /PACK_KP /PACK_KN /PROFILE_ID /TAP_GATE /TAP_SS /TAP_OUT
-S9671 /PROFILE_ID /PRESS_N
-X9672 /PACK_KP /PACK_KN /KEY_OP /KEY_ON /TAP_OUT /PRESS_N V5 STN_RET_HIGH_CURRENT POST_OK COLD_CLEAR
-"""
+def tap_contract():
+    """Approved pin order, separate from CAD export. Keep full nested sheet names."""
+    result = {'StartTap': '', 'TapSense': '', 'TapPermit': ''}
+    path = Path(__file__).parent / 'SharedStation/TapPins.csv'
+    with path.open(encoding='utf8', newline='') as f:
+        for row in csv.DictReader(f):
+            result[row['Sheet']] += row['Ref'] + ' ' + row['Pin_order'] + '\n'
+    assert all(result.values())
+    return result
+
+
+TAP = tap_contract()
 COLD = """
 R91101 START_P /HOT_SENSE
 Q91109 /COLD_IN /COLD_IN /COLD_IN /HOT_GATE /HOT_SENSE
@@ -199,7 +201,7 @@ def switches(num, side, positive, negative):
             + f'R{num+9} {bypass} VIN_PRI\nR{num+10} {pos}G {pos}SS\nR{num+11} {neg}G {neg}SS\n')
 
 
-START_SHEETS = {'StartTap': TAP,
+START_SHEETS = {**TAP,
                 'ColdSwitch': COLD + switches(91100, 'C', '/COLD_IN', 'START_N'),
                 'CarrierFeed': CARRIER + switches(91200, 'R', '/RUN_IN', H)}
 
@@ -233,7 +235,8 @@ def verify(pins):
     assert pins['NT91001.1'].value == 'Rated return bond'
     for k, p in pins.items():
         if p.project == 'SharedStation':
-            assert p.sheet in ('SharedStation.kicad_sch', 'StartTap.kicad_sch') and p.dnp == str(int(p.ref in OPEN_STATION)), k
+            assert p.sheet == 'SharedStation.kicad_sch' or p.sheet.removesuffix('.kicad_sch') in TAP, k
+            assert p.dnp == str(int(p.ref in OPEN_STATION)), k
         elif p.sheet == 'SharedHead.kicad_sch':
             assert p.dnp == '0', k
     for link in ('F501', 'F1101'):
@@ -280,8 +283,15 @@ def check_sources(pins, nets):
     for name, value in {'C91001': '4 × 180u 80V', 'C91003': '2 × 1200u 25V',
                         'R91101': '5m6   1% total', 'R91106': '12 Ω   ±5%',
                         'R91206': '3.3 Ω  ±5%', 'C91101': '10n', 'R91102': '27k4',
-                        'U91101': 'LM5069MM-1/NOPB', 'F9671': '12 A / DC',
-                        'R9670': 'WSK25122L000DEA'}.items():
+                        'U91101': 'LM5069MM-1/NOPB', 'F9671': '15 A • 125 Vdc',
+                        'R9670': '2m • 4T', 'R9672': '5m • 4T',
+                        'U9670': 'LM74800QDRRRQ1', 'U9671': 'LM74800QDRRRQ1',
+                        'U97000': 'INA241A3IDDFR', 'U97001': 'INA241A3IDDFR',
+                        'U97200': 'ATTINY1627-MUR', 'U97210': 'SN74HCS21PWR',
+                        'U97211': 'SN74HCS74PWR', 'U97300': 'AMC3330DWER',
+                        'U97320': 'ISO6742FDWR', 'R97020': '590R', 'R97021': '10k',
+                        'R97022': '10k', 'R97023': '10k', 'R97711': '604k',
+                        'R97715': '60.4k'}.items():
         assert pins[name + '.1'].value == value
     assert pins['X91012.7'].kind == 'open_collector'
     assert pins['J91005.1'].value == 'M1 dock'
@@ -335,7 +345,9 @@ def challenge(pins):
         ('R2504.2', 'PRI_RET'), ('X91012.1', 'RUN12'), ('X91100.1', 'SYS12'),
         ('U91011.11', 'COLD_READY'), ('X91100.10', 'COLD_OPEN'), ('Q91102.4', 'LOCK_COLD'),
         ('J9671.2', S), ('K9671.1', 'PORT_P'), ('X9630.1', 'PORT_P'),
-        ('X9671.1', 'SYS12'), ('R9670.3', 'PORT_P'), ('U91000.3', 'RUN_VALID'),
+        ('U9670.7', S), ('U9671.6', 'SYS12'), ('K9671.3', 'PORT_N'),
+        ('R9672.1', 'PORT_N'), ('U97300.2', S), ('U97320.8', S), ('U97211.1', 'BREF'),
+        ('J9680.10', 'BREF'), ('U97002.2', 'SYS12'), ('R9670.3', 'PORT_P'), ('U91000.3', 'RUN_VALID'),
         ('U91000.5', 'XFER_REQ'), ('U93002.7', 'CTRL_PROOF'),
         ('J9601.P4', 'AUX_R'), ('J9106.P6', 'SYS3V3'), ('J9602.5', S),
         ('U91000.5', H), ('T94010.2', H), ('X9650.6', S), ('X9652.5', S),
