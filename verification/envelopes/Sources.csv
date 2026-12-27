@@ -1,0 +1,5 @@
+model,document_revision,pages,url,sha256,scope
+RB24V40,2021-09-22,1-2,https://relion-battery.s3.us-east-1.amazonaws.com/docs/product/RELiON-Data-Sheet_RB24V40.pdf,1af6b425caf889bfd14f3dfb5eb0eedc962df4303c8986a69fa32cf4d5a3a95e,Nameplate BMS terminals and curves only. Resolve inconsistent UV reconnect per-cell figure and unbounded cutoff delay tolerance
+RB100,2023-03-16,1,https://relion-battery.s3.us-east-1.amazonaws.com/docs/product/RELiON-Data-Sheet_RB100.pdf,57995e91235bc5b2f00e48ef1e9f97174a5f042a76d6c57943d3c007f0b884dd,12 V class comparator only. No series or common battery connection
+PSL-BT-24500,1.2 2026-12-09,1-2,https://www.power-sonic.com/wp-content/uploads/datasheets/psl-bt-24500.pdf,c0cc8727e07ead4ac4d1033a87d90c6020f3ef12c46af60044294809d2ed1169,Deferred. 25 A to 10 V capacity line conflicts with eight cells and 2.5 V per-cell protection. Require corrected data
+NTS-450-148US,2024-11-25,2-3,https://www.meanwell.com/Upload/PDF/NTS-450/NTS-450-SPEC.PDF,d7bc031b182fdb0c7b7b47fd3526e310635013271fcdfcea0d2c8e3afc88e5e8,Typical 91 percent at 450 W linear and 50 V DC only. 110 V default. Check 120 V operation and derating
