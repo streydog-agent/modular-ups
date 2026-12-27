@@ -131,7 +131,7 @@ class Review:
             # de-energized interval. Never resume an interrupted sequence.
             self.reset_since=None
             return self.move(State.DARK,t)
-        if (last is not None and t!=last.ms+1 or s.a_fault or s.b_fault or
+        if (last is not None and t!=last.ms+1 or s.a_fault or s.b_fault or s.v_before or
                 not self.oracle or not all(getattr(s,k) for k in CHECKS)):
             return self.trip(t)
         if st==State.DARK:st=self.move(State.OFF,t)
@@ -140,7 +140,7 @@ class Review:
         if st in (State.OFF,State.TRIPPED,State.READY):
             held=self.began is not None and t-self.began<MAX_WINDOW_MS
             if (not s.dead or s.contact!='released' or s.pre_fb or s.k1_fb or
-                    s.main_fb or s.load_p_fb or s.load_n_fb or s.field or s.actual_line or s.v_before or held or
+                    s.main_fb or s.load_p_fb or s.load_n_fb or s.field or s.actual_line or held or
                     s.pre_done or s.timer_a or s.timer_b):
                 return self.trip(t)
             if st!=State.READY:
@@ -160,13 +160,13 @@ class Review:
             return st
         if fresh_reset or fresh_arm:return self.trip(t)
         if (last.load_p_fb and not s.load_p_fb or last.load_n_fb and not s.load_n_fb or
-                s.k1_fb and not (s.load_p_fb and s.load_n_fb)):
+                s.k1_fb and not (s.load_p_fb and s.load_n_fb and last.load_p_fb and last.load_n_fb)):
             return self.trip(t)
         if st in (State.DRAIN_TEST,State.CHARGE,State.MAIN):
             if s.field or s.actual_line or not s.dead or s.contact!='released':
                 return self.trip(t)
             if st==State.DRAIN_TEST:
-                if (s.pre_fb or s.main_fb or s.k1_fb or s.load_p_fb or s.load_n_fb or s.v_before or
+                if (s.pre_fb or s.main_fb or s.k1_fb or s.load_p_fb or s.load_n_fb or
                         s.pre_done or s.timer_a or s.timer_b):
                     return self.trip(t)
                 self.began=t
@@ -183,7 +183,7 @@ class Review:
                 return self.trip(t)
             valid=s.current_history and max(abs(a),abs(b))<=RESIDUAL_MV
             if st==State.CHARGE:
-                if (s.main_fb or s.pre_fb and not s.k1_fb or
+                if (s.main_fb or s.pre_fb and not (s.k1_fb and last.k1_fb) or
                         last.k1_fb and not s.k1_fb or last.pre_fb and not s.pre_fb or
                         elapsed>MIN_WINDOW_MS-CLOSE_MS):
                     return self.trip(t)
@@ -216,7 +216,7 @@ class Review:
                 self.attempt=t
                 return self.move(State.ACQUIRE,t)
             return st
-        if not s.k1_fb or not s.main_fb or s.pre_fb or s.v_before:
+        if not s.k1_fb or not s.main_fb or s.pre_fb:
             return self.trip(t)
         if st==State.ACQUIRE:
             if self.attempt is None or t-self.attempt>10000:return self.trip(t)
@@ -256,10 +256,11 @@ def attempt():
     yield example(0,power=False)
     for t in range(1,START+1):
         yield example(t,reset=t==30,arm=t==32)
-    yield example(START+1,k1_fb=True,load_p_fb=True,load_n_fb=True,timer_a=True,timer_b=True)
-    for t in range(START+2,ACQUIRE+1):
+    yield example(START+1,load_p_fb=True,load_n_fb=True,timer_a=True,timer_b=True)
+    yield example(START+2,k1_fb=True,load_p_fb=True,load_n_fb=True,timer_a=True,timer_b=True)
+    for t in range(START+3,ACQUIRE+1):
         # An illustrative initial differential, never a claimed NTS waveform.
-        delta=45_000*exp(-(t-START-2)/5.)+20
+        delta=45_000*exp(-(t-START-3)/5.)+20
         yield example(t,k1_fb=True,load_p_fb=True,load_n_fb=True,pre_fb=t<ACQUIRE,pre_done=t>=BAND,
                       main_fb=t>MAIN,timer_a=True,timer_b=True,current_history=True,
                       residual_a_mV=delta,residual_b_mV=delta)
@@ -286,13 +287,13 @@ def challenges():
     assert states[ACQUIRE]==State.ACQUIRE and states[LIVE]==State.PROVE
     assert states[RUN-1]==State.PROVE and states[RUN]==states[-1]==State.RUN
     yield 'Synthetic complete oracle',len(scenario),'state_test_only'
-    for field in CHECKS+['power','a_fault','b_fault','stale']:
+    for field in CHECKS+['power','a_fault','b_fault','v_before','stale']:
         n=0
         m=Review(True)
         for s in scenario:
             if s.ms>=2:
                 clone=copy(m)
-                bad=replace(s,ms=s.ms+1) if field=='stale' else replace(s,**{field:field.endswith('_fault')})
+                bad=replace(s,ms=s.ms+1) if field=='stale' else replace(s,**{field:field.endswith('_fault') or field=='v_before'})
                 assert clone.step(bad) in (State.TRIPPED,State.DARK)
                 recovered=replace(s,ms=bad.ms+1,arm=False,reset=False)
                 assert clone.step(recovered) in (State.OFF,State.TRIPPED)
@@ -309,7 +310,10 @@ def challenges():
                         ('premature waveform',MAIN,dict(actual_line=True)),
                         ('premature K3',60,dict(main_fb=True)),
                         ('PRE closes before K1',START+1,dict(k1_fb=False,pre_fb=True)),
-                        ('initial stale zero',START+2,dict(residual_a_mV=0,residual_b_mV=0)),
+                        ('K1 with first load mirror',START+1,dict(k1_fb=True)),
+                        ('K1 and PRE simultaneous',START+2,dict(pre_fb=True,current_history=True,
+                               residual_a_mV=40000,residual_b_mV=40000)),
+                        ('initial stale zero',START+3,dict(residual_a_mV=0,residual_b_mV=0)),
                         ('stale done',START+1,dict(pre_done=True)),
                         ('late A despite current',MAIN,dict(timer_a=False)),
                         ('late B during main pickup',MAIN+1,dict(timer_b=False)),
@@ -333,10 +337,10 @@ def challenges():
                         ('early reset',28,dict(reset=True))]:
         assert before(t).step(replace(scenario[t],**over))==State.TRIPPED,name
         yield name,1,'forced_trip'
-    for field,lo,hi in [('k1_fb',START+2,RUN),('pre_fb',START+3,MAIN+1),
-                        ('load_p_fb',START+1,RUN),('load_n_fb',START+1,RUN),
+    for field,lo,hi in [('k1_fb',START+3,RUN),('pre_fb',START+4,MAIN+1),
+                        ('load_p_fb',START+2,RUN),('load_n_fb',START+2,RUN),
                         ('main_fb',ACQUIRE,RUN),('timer_a',START+1,ACQUIRE),
-                        ('timer_b',START+1,ACQUIRE),('current_history',START+2,ACQUIRE),
+                        ('timer_b',START+1,ACQUIRE),('current_history',START+3,ACQUIRE),
                         ('pre_done',BAND+1,ACQUIRE),('dead',START,LIVE-1)]:
         m=before(lo)
         for s in scenario[lo:hi+1]:

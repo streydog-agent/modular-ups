@@ -32,11 +32,14 @@ mux_good,1531,lost_and_no_automatic_restart,0,HOLD
 power,1531,lost_and_no_automatic_restart,0,HOLD
 a_fault,1531,lost_and_no_automatic_restart,0,HOLD
 b_fault,1531,lost_and_no_automatic_restart,0,HOLD
+v_before,1531,lost_and_no_automatic_restart,0,HOLD
 stale,1531,lost_and_no_automatic_restart,0,HOLD
 RC open before precharge,1,forced_trip,0,HOLD
 premature waveform,1,forced_trip,0,HOLD
 premature K3,1,forced_trip,0,HOLD
 PRE closes before K1,1,forced_trip,0,HOLD
+K1 with first load mirror,1,forced_trip,0,HOLD
+K1 and PRE simultaneous,1,forced_trip,0,HOLD
 initial stale zero,1,forced_trip,0,HOLD
 stale done,1,forced_trip,0,HOLD
 late A despite current,1,forced_trip,0,HOLD
@@ -59,14 +62,14 @@ spurious dead,1,forced_trip,0,HOLD
 missing verified reset,1,forced_trip,0,HOLD
 start too close to reset,1,forced_trip,0,HOLD
 early reset,1,forced_trip,0,HOLD
-continuous k1_fb,1496,single_missing_sample_locks,0,HOLD
-continuous pre_fb,456,single_missing_sample_locks,0,HOLD
-continuous load_p_fb,1497,single_missing_sample_locks,0,HOLD
-continuous load_n_fb,1497,single_missing_sample_locks,0,HOLD
+continuous k1_fb,1495,single_missing_sample_locks,0,HOLD
+continuous pre_fb,455,single_missing_sample_locks,0,HOLD
+continuous load_p_fb,1496,single_missing_sample_locks,0,HOLD
+continuous load_n_fb,1496,single_missing_sample_locks,0,HOLD
 continuous main_fb,1039,single_missing_sample_locks,0,HOLD
 continuous timer_a,459,single_missing_sample_locks,0,HOLD
 continuous timer_b,459,single_missing_sample_locks,0,HOLD
-continuous current_history,458,single_missing_sample_locks,0,HOLD
+continuous current_history,457,single_missing_sample_locks,0,HOLD
 continuous pre_done,422,single_missing_sample_locks,0,HOLD
 continuous dead,497,single_missing_sample_locks,0,HOLD
 continuous residual_a_mV,846,signed_late_lock,0,HOLD
