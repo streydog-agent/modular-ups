@@ -111,11 +111,12 @@ FIT = 'member x0 y0 z0 x1 y1 z1 solids volume_mm3 nearest_gap_mm other seats'
 REOPEN = 'members native_solids step_solids native_mm3 step_mm3 x0 y0 z0 x1 y1 z1'
 
 
-def save(path, items, groups, default_hidden, center, height, angles=(28,65), control=None):
+def save(path, items, groups, default_hidden, center, height, angles=(28,65), control=None, primitive=None):
     """Write labeled solids to STEP and a history-free native reference tree.
 
     groups(p) supplies a group title and translation per mm of Review.B2.
     control(doc, cells, objects) optionally adds other inspection expressions.
+    primitive(doc,p) can replace an inspection feature by a parametric primitive.
     """
     import Import
     import FreeCADGui as Gui
@@ -149,12 +150,14 @@ def save(path, items, groups, default_hidden, center, height, angles=(28,65), co
             for axis, factor in zip('xyz',scale,strict=True):
                 if factor:
                     group.setExpression('Placement.Base.'+axis,'Review.B2 * ('+str(factor)+')')
-        o = doc.addObject('Part::Feature','Member')
+        o = primitive(doc,p) if primitive else None
+        if o is None:
+            o = doc.addObject('Part::Feature','Member')
+            o.Shape = p.shape
         decks[name].addObject(o)
         assert p.uid not in objects
         objects[p.uid] = o
         o.Label = p.title+'    ['+p.uid+']'
-        o.Shape = p.shape
         for n, v in [('MemberID',p.uid), ('Status','HOLD'), ('Function',p.family), ('Stock',p.part)]:
             o.addProperty('App::PropertyString',n,'Inventory')
             setattr(o,n,v)

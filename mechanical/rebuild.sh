@@ -39,6 +39,7 @@ if [ "$mode" = verify ] || [ "$mode" = geometry ] || [ "$mode" = all ]; then
     cad auxcheck.py "$readback"
     cad startup.py "$readback" "$tmp"
     if [ "$mode" = verify ]; then cad reservoir.py verify; fi
+    cad joint.py "$readback"
 fi
 if [ "$mode" = views ] || [ "$mode" = all ]; then
     if [ "$mode" = views ]; then
