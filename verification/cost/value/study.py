@@ -14,7 +14,7 @@ GATE = 'TPSI3050QDWZRQ1'
 HOST = dict(J='Jaw harness', P='Power', C='Control', S='Station hardware',
             H='Controller', B='Bank', D='AC dock', T='Tail',
             R='Common interfaces', K='Case and stock')
-WIRE = {'1881': 2000, 'Wire-RB-10-25': 7620}
+WIRE = {'1881': 2000, 'Wire-RB-10-25': 7620, '3365/26': 304}
 DIRECT = ('Socket', 'Budget', 'Large', 'Guarded')
 OPTIONS = ('Socket', 'Budget', 'Guarded', 'Twin', 'Air', 'Cold', 'Reduced', 'Large')
 
@@ -77,10 +77,10 @@ def mult(zone, stations):
     return stations if zone in 'JPCS' else 1
 
 
-def wirecuts(stations):
+def wirecuts(stations, wiring=None):
     """Cut complete runs. No conductor splices to use up offcuts."""
     bundles = defaultdict(list)
-    for r in rows('Wiring'):
+    for r in rows('Wiring') if wiring is None else wiring:
         for ordinal in range(1, mult(r['host'], stations) + 1):
             key = r['host'] + str(ordinal) + '.' + r['site']
             bundles[r['mpn']].extend([(int(r['mm']), key)] * int(r['per']))
@@ -107,7 +107,7 @@ def wirecuts(stations):
     return stock, sites
 
 
-def expand(option, stations):
+def expand(option, stations, design=None):
     if option not in OPTIONS or stations not in (3, 4):
         raise ValueError('outside study')
     raw = rows('Sites')
@@ -135,14 +135,19 @@ def expand(option, stations):
                                 ('K','GPO3',1),('K','GAP',1),('K','STOCK',1)]:
             site=locations[zone,name]
             site['per']=int(site['per'])+extra
+    wiring = None
+    if design:
+        raw, wiring = design.population(raw, rows('Wiring'))
     gates = rows('Gates')
     for r in raw[:]:
-        if r['item'] == GATE:
+        if r['item'] == GATE or (design and r['item'] == design.GATE):
             for g in gates:
                 raw.append(dict(zone=r['zone'], site=r['site']+'.'+g['site'],
                                 item=g['item'], per=int(g['per_gate']) * int(r['per']),
                                 process='smt', function=g['function']))
-    cuts, wire = wirecuts(stations)
+    if design:
+        raw = design.components(raw)
+    cuts, wire = wirecuts(stations, wiring)
     combined = []
     for r in raw + wire:
         if int(r['per']) == 0 and not r['item']:
@@ -154,10 +159,13 @@ def expand(option, stations):
     return combined, cuts
 
 
-def total(option='Socket', stations=3):
-    demands, cuts = expand(option, stations)
+def total(option='Socket', stations=3, design=None):
+    demands, cuts = expand(option, stations, design)
     quotes = keylist(rows('Offers'), 'mpn')
     gaps = keylist(rows('Gaps'), 'id')
+    if design:
+        quotes.update(keylist(rows('AlternateOffers'), 'mpn'))
+        gaps.update(keylist(rows('AlternateGaps'), 'id'))
     needs = Counter()
     for r in demands:
         needs[r['item']] += r['quantity']
@@ -389,6 +397,8 @@ def reports():
     result['Major'] = major(fab)
     result.update(geometry())
     result.update(simulation())
+    import bench
+    result.update(bench.reports())
     return result
 
 

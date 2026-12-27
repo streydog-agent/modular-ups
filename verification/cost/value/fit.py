@@ -204,6 +204,10 @@ def occupation(option, sites, boards):
         smt,pth,count,shadow=totals[key]
         # Reserve a through lead field on both faces and add a pad row per wire.
         pad=dict(P=80,C=30,H=24,B=40,D=12)[key]*5.
+        if option == 'Bench':
+            # Move the input tap and its protected charge resistor to Control.
+            # All station and bank logic links terminate directly on paired lands.
+            pad = dict(P=92, C=124, H=64, B=40)[key]*5.
         area=b['w_mm']*b['d_mm']
         share=(smt+pth+shadow+2*pad)/(area*2)
         full=(smt+2*(pth+pad))/(area*2)

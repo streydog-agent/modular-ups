@@ -1,5 +1,7 @@
 # Three-battery 450 W kit · independent cost study #88
 
+**Latest separate personal-build screen** [Repriced hardware, cash, labor and electrical limits](Bench.md) gives **$2,599.40 materials**, **$2,789.40 low self-build delivered before tax**, **$4,211.77 plan self-build** and **$5,994.90 low contract**. K1 and R1 remain separate sensitivities. No variant meets the target or the safety gates. The earlier Guarded study below is retained for comparison.
+
 **27 December 2026 · HOLD · 0 units, 0 J. The $2,000 target remains out of reach.** Preserve two independent two-pole electronic interruptions at each battery. The preferred design to investigate, **Guarded**, needs **$2,530.56** in listed items alone, plus a $170 bare-board schedule and at least $221.28 of estimated parts in this model. That is **$2,921.84** before assembly and delivery. There is no complete purchasable basket or demonstrated 450 W rating.
 
 Removing one battery interrupter in favor of a cold mechanical gap saves just **$44.26 for all three stations**. A manual gap protects service once open. It cannot interrupt a running fault. Keep the second cut even if the pack has its own BMS. The stronger opportunity is replacing duplicated frames, control modules, separate circuit boards and elaborate field joints with a common frame, integrated boards, measured solid-state switching and sealed cold-only fittings.
@@ -61,7 +63,7 @@ From this directory with Python 3 and the standard library, no external checkout
 
 ```sh
 python3 -B study.py --check
-python3 -B -m unittest -v test_value.py
+python3 -B -m unittest -v test_value.py test_bench.py
 ```
 
-`python3 -B study.py --write` regenerates 54 CSV tables locally. The source inputs are Offers, Sites, Changes, Gaps, Gates, Wiring, Loads, Area, Boards, Blanks and Assembly. Inverters, Alternates, Crosswalk and Sources are reference observations. The tests independently enumerate legal buy quantities, check cost and equipment counts, layout and cuts, and exercise electrical rejection cases. All operating and manufacturing permissions remain at zero.
+`python3 -B study.py --write` regenerates 77 CSV tables locally. The source inputs are Offers, Sites, Changes, Gaps, Gates, Wiring, Loads, Area, Boards, Blanks, Assembly, AlternateOffers, AlternateGaps, BenchDelta, BenchMoves, BenchAliases and ImportTerms. Inverters, Alternates, Crosswalk, BenchSources and Sources are reference observations. The tests independently enumerate legal buy quantities, check cost and equipment counts, layout and cuts, and exercise electrical rejection cases. All operating and manufacturing permissions remain at zero.

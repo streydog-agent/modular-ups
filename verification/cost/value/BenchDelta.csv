@@ -1,0 +1,230 @@
+zone,site,old,item,per,process,group,function
+P,F9673,0324.375VXP,0314.375HXP,1,manual,Station switches,Same 375 mA cartridge bias function in a guarded pocket
+P,HF9673,,BK/1A1119-10-R,2,manual,Station switches,Internal bias holder contacts secured inside guarded pocket
+P,U402..04,TPSI3050QDWZRQ1,TPSI3050DWZR,2,smt,Station switches,A and B independent opposed negative cuts with isolated bias
+P,U403B,,LM74502DDFR,1,smt,Station switches,Main B positive independent common-source switch. U401 stays on A
+P,U405,TPSI3050QDWZRQ1,LM74502DDFR,1,smt,Station switches,K_MAIN matched bypass
+P,U406,,LM74502DDFR,1,smt,Station switches,K_PRE positive selection in series with R410
+P,Q415/6,,CRSM038N10N4,2,smt,Station switches,K_PRE opposed pair before resistor
+P,U561,,TPSI3050DWZR,1,smt,Station switches,Fail-off Q_ISO driver separate from both low gates
+P,Q561/2,,CRSM038N10N4,2,smt,Station switches,Interruption after all LV storage before R501
+P,D560,,STPS30100ST,1,smt,Station switches,D_FREE grounded anode on PGND and cathode at LV_FAST
+P,R501,,CSS4J-4026K-5L00F,1,smt,Station switches,HV bridge aggregate LV_FAST to L_IN. Independent of R411 main input
+P,Q502/3/602/3,BSC035N10NS5ATMA1,BSC035N10NS5,4,smt,Station switches,Infineon 100 V pair per phase. Verify exact ATMA1 suffix and trace
+P,QK501/A,BSC050N10NS5ATMA1,CRSM038N10N4,2,smt,Station switches,K_OUT one independent opposed pair behind D504 and shunt
+P,UK501/A,TPSI3050QDWZRQ1,TPSI3050DWZR,1,smt,Station switches,Cold matched-zero close only. No live bypass or tee precharge
+P,R401,WSL25121L000FEA,CSS4J-4026R-1L00F,1,smt,Station switches,Dedicated breaker shunt. 75 ppm per K needs review
+P,RsetU,,RT0603BRD07100RL,2,smt,Station switches,Matched 100 Ω parallel for 50 Ω RSET
+P,RilimA,,RC0603FR-0739K2L,1,smt,Station switches,39.2 kΩ part of 43.12 kΩ ILIM
+P,RilimB,,RC0603FR-073K92L,1,smt,Station switches,3.92 kΩ ILIM completion
+P,RB,RT0603BRD07100KL,RT0603BRD07100KL,1,hole,Station switches,100 kΩ for small spur only. No large store credit
+P,R410,LTO100F12R00JTE3,AC03000001009JAC00,2,hole,Station switches,Two 10 Ω local pulse elements. Bank has separate charge stage
+P,Upre,INA186A2IDCKR,INA186A1IDCKR,2,smt,Station switches,Opposite polarities directly across entire main switch. Protected 25 V/V @ 5 V
+P,Rpret,RT0603BRD071KL,RT0603BRD071KL,2,smt,Station switches,Re-select 5 V comparator thresholds from actual signed proof
+P,UpreArm,,SN74HCS74PWR,1,smt,Station switches,Slope timeout and independent lockout after a local mismatch
+P,UpreRise,,TLV3202AIDGKR,1,smt,Station switches,Abort on high residual at timed check or reversed local polarity
+P,RpreArm,,RC0603FR-0710KL,4,smt,Station switches,Retune slope and timeout
+P,CpreArm,,C0603C104K5RACTU,2,smt,Station switches,Retime during requalification
+P,D400..2,SMCJ33CA,SMCJ33CA,2,smt,Station switches,Main bank Beyond raw FETs polarity-protected local clamps
+C,Cold-D400..2,,SMCJ33CA,1,smt,Station switches,Raw section Beyond raw FETs polarity-protected local clamps
+P,D403..7,MURS120T3G,MURS120T3G,3,smt,Station switches,Main bank Local freewheel bias and discharge branches
+C,Cold-D403..7,,MURS120T3G,2,smt,Station switches,Raw section Local freewheel bias and discharge branches
+P,C400,C1206C224K1RACTU,C1206C224K1RACTU,2,smt,Station switches,Main bank LM74 charge pumps
+C,Cold-C400,,C1206C224K1RACTU,2,smt,Station switches,Raw section LM74 charge pumps
+P,C401,C0805C224K5RACTU,C0805C224K5RACTU,2,smt,Station switches,Main bank LM74 timer UV OV filters
+C,Cold-C401,,C0805C224K5RACTU,2,smt,Station switches,Raw section LM74 timer UV OV filters
+P,R400,RC0603FR-0710KL,RC0603FR-0710KL,8,smt,Station switches,Main bank Bias gate and timer
+C,Cold-R400,,RC0603FR-0710KL,8,smt,Station switches,Raw section Bias gate and timer
+P,R402,RC0603FR-0747KL,RC0603FR-0747KL,6,smt,Station switches,Main bank Cut pulls and discharge
+C,Cold-R402,,RC0603FR-0747KL,4,smt,Station switches,Raw section Cut pulls and discharge
+P,R403,RC0603FR-0710RL,RC0603FR-0710RL,2,smt,Station switches,Main bank Cut gate damping
+C,Cold-R403,,RC0603FR-0710RL,4,smt,Station switches,Raw section Cut gate damping
+P,R404,RT0603BRD0710KL,RT0603BRD0710KL,2,smt,Station switches,Main bank LM74 lower arms
+C,Cold-R404,,RT0603BRD0710KL,4,smt,Station switches,Raw section LM74 lower arms
+P,R405,RT0603BRD07100KL,RT0603BRD07100KL,2,smt,Station switches,Main bank LM74 upper arms trial
+C,Cold-R405,,RT0603BRD07100KL,4,smt,Station switches,Raw section LM74 upper arms trial
+P,Q7801,BSC035N10NS5ATMA1,,0,smt,Local energy,No C502 branch or local active dump. Keep both hard stops and separate downstream brake
+P,R580/1,WSLP2512R0100FEA,,0,smt,Local energy,No C502 branch or local active dump. Keep both hard stops and separate downstream brake
+P,U7821,UCC27511ADBVR,,0,smt,Local energy,No C502 branch or local active dump. Keep both hard stops and separate downstream brake
+P,RD7801/2,PWR263S-35-3R00J,,0,smt,Local energy,No C502 branch or local active dump. Keep both hard stops and separate downstream brake
+P,KAUX,AQY410EHAX,,0,smt,Local energy,No C502 branch or local active dump. Keep both hard stops and separate downstream brake
+P,Qaux,MMBT3904-7-F,,0,smt,Local energy,No C502 branch or local active dump. Keep both hard stops and separate downstream brake
+P,Raux,RC0603FR-07470RL,,0,smt,Local energy,No C502 branch or local active dump. Keep both hard stops and separate downstream brake
+P,RC,ERJU1TF7501U,,0,smt,Local energy,No C502 branch or local active dump. Keep both hard stops and separate downstream brake
+P,RD,MCPWR12FTEA3303,,0,smt,Local energy,No C502 branch or local active dump. Keep both hard stops and separate downstream brake
+P,C502,APL90A821LH080,GYC1K560MCW1GS,4,smt,Local energy,Four direct retained hybrids on HV_LOCAL behind D503
+P,C410..13,EEUFS1K181B,,0,hole,Local energy,No remote input electrolytics. Use two direct hybrids and C551 at BOOST_IN
+C,C552/3,,GYC1K560MCW1GS,2,smt,Local energy,Boost input pair on upstream side of Q_ISO
+C,C551,,FS32X225K101EGG,1,smt,Local energy,Direct input ceramic before Q_ISO
+P,C504..09,C1210C225K1RACTU,FS32X225K101EGG,96,smt,Local energy,48 independent series pairs after D503. No common midpoint
+P,R504pairs,,RC0603FR-072M2L,96,smt,Local energy,One local bleed per ceramic. Use entire voltage rating per member
+P,Qdn,,BSS126H6327,4,smt,Local energy,Unpowered conductive source follower per store
+P,Qmute,,MMBT5551LT1G,4,smt,Local energy,Gate pull low only during active permission
+P,Rdn,,RC1206FR-0727KL,4,smt,Local energy,27 kΩ from each positive tab to depletion drain
+P,Rsn,,RC1206FR-0739KL,4,smt,Local energy,39 kΩ from depletion source to matching return
+P,Rgs,,RC0603FR-07180KL,4,smt,Local energy,180 kΩ from each depletion gate to its own source
+P,Rmute,,RC0603FR-0710KL,4,smt,Local energy,Bias to mute. Check base drive
+P,Rmoff,,RC0603FR-0747KL,4,smt,Local energy,Positive default-off bias for gate clamp
+P,Zdn,,BZT52C12-7-F,4,smt,Local energy,Local VGS clamp. Verify orientation and no clamp during mute
+P,Rtab,,RC1206FR-0747KL,16,smt,Local energy,Two protected test escapes from each terminal for independent meter access
+C,Qdn,,BSS126H6327,3,smt,Local energy,Unpowered conductive source follower per store
+C,Qmute,,MMBT5551LT1G,3,smt,Local energy,Gate pull low only during active permission
+C,Rdn,,RC1206FR-0727KL,3,smt,Local energy,27 kΩ from each positive tab to depletion drain
+C,Rsn,,RC1206FR-0739KL,3,smt,Local energy,39 kΩ from depletion source to matching return
+C,Rgs,,RC0603FR-07180KL,3,smt,Local energy,180 kΩ from each depletion gate to its own source
+C,Rmute,,RC0603FR-0710KL,3,smt,Local energy,Bias to mute. Check base drive
+C,Rmoff,,RC0603FR-0747KL,3,smt,Local energy,Positive default-off bias for gate clamp
+C,Zdn,,BZT52C12-7-F,3,smt,Local energy,Local VGS clamp. Verify orientation and no clamp during mute
+C,Rtab,,RC1206FR-0747KL,12,smt,Local energy,Two protected test escapes from each terminal for independent meter access
+P,R7801..3/11..13,?RVETO,RT0603BRD07178KL,2,smt,Fast stops,178 kΩ upper A per independent 50.25 V pickup
+P,U7802/12,REF35250QDBVR,REF35300QDBVR,2,smt,Fast stops,Two REF35300 references for 335 kΩ windows. Common 5 V fault vetoed
+P,C516/616,CGA5L1X7R1C106K160AC,TCC1206X7R334K500DT,2,smt,Fast stops,0.33 µF compensation each. Screen effective
+P,R528/628,RC0603FR-0761R9L,RC0603FR-07196RL,2,smt,Fast stops,196 Ω compensation per channel
+P,C514/517/520,C0603C223J5RACTU,C0603C223J5RACTU,1,smt,Fast stops,Keep C514 soft start at 22 nF
+P,C513/9/7802/12,GRM1885C1H102JA01D,GRM1885C1H102JA01D,4,smt,Fast stops,1 nF for C513 C519 C517 and C520
+P,C510/511/7822,CGA5L1X7R1C106K160AC,CGA5L1X7R1C106K160AC,4,smt,Fast stops,U501 plus both UCC stages. Check effective bias
+P,D502/602,SMCJ54CA,SMCJ54A-E3/57T,2,smt,Fast stops,Separate unidirectional SW clamps
+P,R780b,,RT0603BRD07137KL,2,smt,Fast stops,137 kΩ upper B per fast pickup
+P,R780c,,RT0603BRD0720KL,2,smt,Fast stops,20 kΩ return per fast pickup
+P,C780b,,C0603C152J5GACTU,2,smt,Fast stops,Lower arm 1.50 nF per pickup
+P,C780c,,C0603C680J5GACTU,2,smt,Fast stops,Trim 68 pF per pickup to 1575 pF installed
+P,D507,,STTH8R04G-TR,1,smt,Fast stops,Independent upper rectification route if D503 opens
+P,U99210/20,,UCC27511ADBVR,2,smt,Fast stops,One active hardware veto at each low gate
+P,Q993,,BSS138-7-F,11,smt,Fast stops,Low gate inhibit plus analog discharge
+P,D993,,BAT54C-7-F,2,smt,Fast stops,Common cathode fast stops into IN-
+P,R993a,,RC0603FR-0710KL,2,smt,Fast stops,PK pulldowns
+P,R993b,,RC0603FR-0747KL,2,smt,Fast stops,Fail open inhibit
+P,R993c,,RC0603FR-0718KL,2,smt,Fast stops,Default stop into IN-
+P,R993d,,RC0603FR-07680RL,2,smt,Fast stops,Active low-side clamps
+P,R993e,,RC0603FR-074K7L,1,smt,Fast stops,Analog veto bias
+P,U99009,,SN74LVC2G00DCUR,2,smt,Fast stops,Independent fast veto on either missing PK
+P,U99007,,SN74LVC1G02DCKR,2,smt,Fast stops,Immediate inhibit and retained fault
+P,U99004,,TPS3840DL35DBVR,2,smt,Fast stops,Per retained side reset supervisor
+P,U99000,,TPS26601RHFR,2,smt,Fast stops,Separate retained eFuses on P4
+P,F90010/11,,0451.375MRL,2,smt,Fast stops,Private P4 sense spur fuses
+P,D99000,,DFLS1100Q-7,2,smt,Fast stops,Retain each logic stop on loss of common P4
+P,U99001,,LM4040A25IDBZR,2,smt,Fast stops,Protect eFuse OV pins
+P,U99002/3,,TLV3202AIDGKR,4,smt,Fast stops,Independent retained logic and V10 supply windows
+P,U99005,,SN74HCS21PWR,2,smt,Fast stops,Retained arm interlocks
+P,U9900l,,SN74HCS74PWR,2,smt,Fast stops,Independent retained trip latches
+P,C99000,,C1206C106K3RACTU,4,smt,Fast stops,Two per stop effective ≥8 µF
+P,C99001,,C0603C104K5RACTU,20,smt,Fast stops,Local bypasses
+P,R99000,,RC1206FR-07120RL,4,smt,Fast stops,120 Ω dual current-limited VKEEP feeds
+P,R99001,,RC0603FR-0710KL,16,smt,Fast stops,Stop bias defaults
+P,R99002,,RT0603BRD0710KL,12,smt,Fast stops,Supervision returns
+P,R99003,,RT0603BRD07100KL,12,smt,Fast stops,Window selections require installed values
+P,R99004,,RC0603FR-07118KL,2,smt,Fast stops,TPS26601 setting
+P,R99005,,RT0603BRD0734K8L,2,smt,Fast stops,OVP upper arms
+P,M1-ATL431BQDBZR,,ATL431BQDBZR,1,smt,Hard current,M1 fast winding and sum protection plus isolated permits. Count once
+P,M1-BAT54S-7-F,,BAT54S-7-F,5,smt,Hard current,M1 fast winding and sum protection plus isolated permits. Count once
+P,M1-BSS138W-7-F,,BSS138W-7-F,1,smt,Hard current,M1 fast winding and sum protection plus isolated permits. Count once
+P,M1-C0603C101J1GACTU,,C0603C101J1GACTU,1,smt,Hard current,M1 fast winding and sum protection plus isolated permits. Count once
+P,M1-C0603C104K5RACTU,,C0603C104K5RACTU,20,smt,Hard current,M1 fast winding and sum protection plus isolated permits. Count once
+P,M1-C1206C103J1GACTU,,C1206C103J1GACTU,2,smt,Hard current,M1 fast winding and sum protection plus isolated permits. Count once
+P,M1-C1206C106K3RACTU,,C1206C106K3RACTU,1,smt,Hard current,M1 fast winding and sum protection plus isolated permits. Count once
+C,M1tap,,CRCW25121K50FKEGHP,2,smt,Hard current,SUM first guard at R501.2/.3
+P,M1-CRCW25121K50FKEGHP,,CRCW25121K50FKEGHP,2,smt,Hard current,M1 fast winding and sum protection plus isolated permits. Count once
+P,M1-ISO7720FDR,,ISO7720FDR,1,smt,Hard current,M1 fast winding and sum protection plus isolated permits. Count once
+P,M1-LM317AEMP/NOPB,,LM317AEMP/NOPB,1,smt,Hard current,M1 fast winding and sum protection plus isolated permits. Count once
+P,M1-LM4040A41IDBZR,,LM4040A41IDBZR,1,smt,Hard current,M1 fast winding and sum protection plus isolated permits. Count once
+P,M1-OPA2836IDGSR,,OPA2836IDGSR,2,smt,Hard current,M1 fast winding and sum protection plus isolated permits. Count once
+P,M1-RC0603FR-0710KL,,RC0603FR-0710KL,1,smt,Hard current,M1 fast winding and sum protection plus isolated permits. Count once
+P,M1-RC0603FR-0722KL,,RC0603FR-0722KL,7,smt,Hard current,M1 fast winding and sum protection plus isolated permits. Count once
+P,M1-RC0603FR-0739R2L,,RC0603FR-0739R2L,1,smt,Hard current,M1 fast winding and sum protection plus isolated permits. Count once
+P,M1-RC0603FR-07562RL,,RC0603FR-07562RL,1,smt,Hard current,M1 fast winding and sum protection plus isolated permits. Count once
+P,M1-RT0603BRD07100RL,,RT0603BRD07100RL,2,smt,Hard current,M1 fast winding and sum protection plus isolated permits. Count once
+P,M1-RT0603BRD0710KL,,RT0603BRD0710KL,8,smt,Hard current,M1 fast winding and sum protection plus isolated permits. Count once
+P,M1-RT0603BRD0710RL,,RT0603BRD0710RL,4,smt,Hard current,M1 fast winding and sum protection plus isolated permits. Count once
+P,M1-RT0603BRD0715KL,,RT0603BRD0715KL,2,smt,Hard current,M1 fast winding and sum protection plus isolated permits. Count once
+P,M1-RT0603BRD0724K9L,,RT0603BRD0724K9L,4,smt,Hard current,M1 fast winding and sum protection plus isolated permits. Count once
+P,M1-RT0603BRD072K49L,,RT0603BRD072K49L,4,smt,Hard current,M1 fast winding and sum protection plus isolated permits. Count once
+P,M1-RT0603BRD074K99L,,RT0603BRD074K99L,6,smt,Hard current,M1 fast winding and sum protection plus isolated permits. Count once
+P,M1-RT0603BRD0768R1L,,RT0603BRD0768R1L,2,smt,Hard current,M1 fast winding and sum protection plus isolated permits. Count once
+P,M1-RT0603BRD076K04L,,RT0603BRD076K04L,2,smt,Hard current,M1 fast winding and sum protection plus isolated permits. Count once
+P,M1-RT0603BRD076K98L,,RT0603BRD076K98L,1,smt,Hard current,M1 fast winding and sum protection plus isolated permits. Count once
+P,M1-RT0603BRD079K76L,,RT0603BRD079K76L,1,smt,Hard current,M1 fast winding and sum protection plus isolated permits. Count once
+P,M1-SN74LVC1G11DCKR,,SN74LVC1G11DCKR,6,smt,Hard current,M1 fast winding and sum protection plus isolated permits. Count once
+P,M1-SN74LVC1G74DCUR,,SN74LVC1G74DCUR,2,smt,Hard current,M1 fast winding and sum protection plus isolated permits. Count once
+P,M1-SN74LVC2G08DCUR,,SN74LVC2G08DCUR,1,smt,Hard current,M1 fast winding and sum protection plus isolated permits. Count once
+P,M1-TLV3511DCKR,,TLV3511DCKR,6,smt,Hard current,M1 fast winding and sum protection plus isolated permits. Count once
+P,M1-TPS3808G50DBVR,,TPS3808G50DBVR,1,smt,Hard current,M1 fast winding and sum protection plus isolated permits. Count once
+C,Urawi,INA241A3IDGKR,INA241A3IDGKR,1,smt,Measurement,Aggregate 2 mΩ force at 50 V/V
+C,UrawStart,,INA241A2IDGKR,1,smt,Measurement,Independent START 5 mΩ at 20 V/V
+C,Ufast,INA241A3IDGKR,INA241A3IDGKR,1,smt,Measurement,Main-only 2 mΩ at 50 V/V
+C,UfastOut,,INA241A2IDGKR,1,smt,Measurement,Signed D504 branch 5 mΩ at 20 V/V
+C,Uguard,TLV3202AIDGKR,TLV3202AIDGKR,2,smt,Measurement,Retain main and branch hardware. M1 takes independent phase pickup
+C,Urawc,TLV9024PWR,LM2901BIPWR,4,smt,Measurement,Four open collector quads on raw 5 V for slow validity only
+C,Urail,TLV9024PWR,LM2901BIPWR,3,smt,Measurement,Separate slow window functions. U990 checks fastest supplies locally
+C,Roc,,RC0603FR-0710KL,28,smt,Measurement,Pull up each open collector before independent latch
+C,Utemp,LM2901BQPWRQ1,LM2901BIPWR,3,smt,Measurement,Retain hard NTC and flow vetoes
+C,RocT,,RC0603FR-0710KL,12,smt,Measurement,Temperature and flow pullups
+C,U316,CD74HC4067PWR,CD74HC4067PWR,2,smt,Measurement,One 16-way health scanner per sentinel plus direct critical inputs
+C,U301/2,ATTINY1616-MNR,,0,smt,Measurement,U300 and U303 each interrogate one slow lane. Both require healthy proof
+C,Urawb,ATTINY1616-MNR,,0,smt,Measurement,Retain raw challenge processor and independent hardware timer pair
+C,U303,STM32G031K8T6,STM32G031K8T6,1,smt,Measurement,Independent clock and loaded edge proof plus second health lane
+H,U202,ATTINY1627-MUR,ATTINY1627-MUR,1,smt,Measurement,Second proof processor beside U201. Both required
+H,U208,CD74HC4067PWR,CD74HC4067PWR,4,smt,Measurement,Two 16-way slow scans per independent owner
+H,U92010,TLV9024PWR,LM2901BIPWR,4,smt,Measurement,Two independent 5 V supply window lanes. Keep direct fastest vetoes
+H,Roc,,RC0603FR-0710KL,16,smt,Measurement,Window pull-ups
+B,U2101/2401,INA241A3IDGKR,INA241A2IDGKR,2,smt,Measurement,2 mΩ sum and load both 20 V/V. 40 mV/A
+B,U24b,INA241A3IDGKR,INA241A2IDGKR,1,smt,Measurement,Separate 2 mΩ return measurement. 40 mV/A
+B,U24d,TLV9024PWR,LM2901BIPWR,2,smt,Measurement,Dock DC slow threshold and gate proof only
+B,Roc,,RC0603FR-0710KL,8,smt,Measurement,Open collector status
+H,U2103,,MCP3204-BI/SL,1,smt,Measurement,Four channel 8 kHz meter with SPI scheduled at 937.5 kHz
+H,U2120,,OPA2388IDGKR,1,smt,Measurement,Meter pair anti-alias filter
+H,U2121,,REF5030EIDR,1,smt,Measurement,Meter-only reference
+H,C2103,,C0603C104K5RACTU,4,smt,Measurement,Meter bypasses
+H,R2120,,RT0603BRD079K53L,4,smt,Measurement,Two 9.53 kΩ per active filter
+H,C2120,,C0603C123J5RACTU,2,smt,Measurement,12 nF filter feedback
+H,C2122,,C0603C562J5RACTU,2,smt,Measurement,5.6 nF filter return
+C,Rcmd,,RC0603FR-073K92L,1,smt,Measurement,3.92 kΩ to command filter
+C,Ccmd,,C0603C104K5RACTU,1,smt,Measurement,100 nF command pole
+H,U92012,TPS259470LRPWR,TPS259472LRPWR,2,smt,Head DC,Latched current and fixed clamp. Independent external rail trips still required
+H,UOV,TPS259470LRPWR,TPS259472LRPWR,2,smt,Head DC,Series latched blockers on 10 and 12 V logic. Verify actual clamp selection
+H,U92015,TPSI3050QDWZRQ1,LM74502DDFR,2,smt,Head DC,Dual 12 V trunk cut controllers. No cold-start selector sharing
+B,U2102,TPSI3050QDWZRQ1,TPSI3050DWZR,1,smt,Head DC,K2101 load negative only. Permanent shared P2 elsewhere
+B,Q21,IPT015N10N5ATMA1,IPT015N10N5ATMA1,4,smt,Head DC,K2101 load positive and negative opposed pairs
+B,U2402,TPSI3050QDWZRQ1,LM74502DDFR,5,smt,Head DC,K2101 positive then K240 A and B then K240PRE and K240MAIN
+B,Q24,IPT015N10N5ATMA1,IPT015N10N5ATMA1,6,smt,Head DC,K240 A and B independent shutdowns plus K240MAIN
+B,Q240P,,CRSM038N10N4,2,smt,Head DC,Normally off branch precharge selector. Keep 12 Ω pulse resistor
+B,UBus,,LM74502DDFR,2,smt,Head DC,Head K_BP and K_B main after F2101 and R2101. No parallel source tap
+B,QBus,,CRSM038N10N4,4,smt,Head DC,Opposed pairs for head pulse path and bypass
+B,RBus,,LTO100F22R00JTE3,1,hole,Head DC,22 Ω head bank alone. Price excludes thermal qualification
+B,UbusV,,INA241A2IDGKR,1,smt,Head DC,Signed high common-mode 20 V/V residual. Midpoint 2.5 V local 5 V
+B,UbusC,,TLV3202AIDGKR,1,smt,Head DC,Two-sided residual window and 100 ms hardware permission
+B,UbusL,,SN74HCS74PWR,1,smt,Head DC,Cold timeout or slope fault latch before any bypass
+B,UbusT,,"74HC4060D,653",1,smt,Head DC,Bounded charge timer. No retrigger
+B,RbusC,,RT0603BRD0710KL,12,smt,Head DC,Residual and slope trims to actual limits
+B,CbusC,,C0603C104K5RACTU,6,smt,Head DC,Charge proof bypass and timing
+B,CbusT,,C0603C103J1RACTU,2,smt,Head DC,Timing selections
+B,RbusT,,RT0603BRD07100KL,4,smt,Head DC,Timing selections
+R,JINV,R5.5-4 (NJ),R5.5-4 (NJ),4,crimp,Head DC,Cold DC ring lugs counted once each
+B,C2101..6,LLS1K682MELB,LLS1K682MELB,6,hole,Head DC,Six individually fused 80 V cans. Screen effective installed 39 mF minimum
+K,BINB,,LLS1K682MELB,4,bench,Head DC,Bank sort pool for six installed. Qualified yield unknown
+K,BING,,GYC1K560MCW1GS,3,bench,Head DC,Three spares for hybrid screening. No yield credit
+B,Q5011,,IPT015N10N5ATMA1,1,smt,Head DC,Second independently gated brake cut in series with Q5010
+B,U5014,,LM74502DDFR,1,smt,Head DC,High-side stop on brake reservoir. Requires hot cutoff proof
+B,R5019,,RC0603FR-0710KL,4,smt,Head DC,Independent armed timer bias
+B,U5015,,"74HC4060D,653",1,smt,Head DC,One-shot timeout into second cut and shutdown. No retrigger
+B,C5019,,C0603C103J1RACTU,2,smt,Head DC,Timing and bypass parts
+S,JPC,B10B-XH-A(LF)(SN),,0,hole,Harness,Power to Control non-service looms soldered at both boards. Keep all 80 wires
+S,XPC,XHP-10,,0,manual,Harness,Power to Control non-service looms soldered at both boards. Keep all 80 wires
+S,CPC,SXH-001T-P0.6,,0,crimp,Harness,Power to Control non-service looms soldered at both boards. Keep all 80 wires
+R,XHB,B10B-XH-A(LF)(SN),,0,hole,Harness,Permanent 40-wire bank to controller solder termination
+R,YHB,XHP-10,,0,manual,Harness,Permanent 40-wire bank to controller solder termination
+R,CHB,SXH-001T-P0.6,,0,crimp,Harness,Permanent 40-wire bank to controller solder termination
+S,INTERLOCK,D2F-01FL-D3,K9-1267H-13-G,4,manual,Harness,Dual cold service and clamp witness switches. Keep hard latch
+R,ID,D2F-01FL-D3,K9-1267H-13-G,8,manual,Harness,Low-level code and home witnesses. Qualify minimum wetting and travel
+S,XEND,43020-2400,321026SG0ABK00A01,1,hole,Harness,Downstream keyed 26-way header on C
+S,YEND,43025-2400,531426YBS1BW01,1,manual,Harness,Incoming ribbon fixed at C and captive at sender. 24 signals plus two spares
+S,XENDP,43031-0005,,0,crimp,Harness,IDC replaces both loose contact banks
+S,YENDP,43030-0005,,0,crimp,Harness,IDC replaces both loose contact banks
+R,JBEGIN,43020-2400,321026SG0ABK00A01,1,hole,Harness,Head downstream keyed header
+R,CP,43031-0005,,0,crimp,Harness,Header replaces crimp contacts
+T,JEND,43025-2400,531426YBS1BW01,1,manual,Harness,Folded 26-way tail plug. Returns and termination at sealed ribbon end
+T,CP,43030-0005,,0,crimp,Harness,Tail IDC contact set included
+S,SK,SK 694 75 AL,,0,manual,Construction,Fourteen L fins folded per bay from the original Al purchase
+S,FIN,,?FOLD,1,manual,Construction,Folded sheets including compression and two reinforced press bars
+R,RELIEF,,?CLAMP,4,manual,Construction,Keyed low-level cable catch and ribbon exit support
+R,TEST,,?TEST,1,manual,Construction,Protected approach wells and dead-meter substitutions for eliminated scanning routes
+H,SenseRail,,?PICK,1,manual,Construction,Additional fitted references gate timing and waveform selection above listed material
