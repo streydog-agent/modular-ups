@@ -42,6 +42,7 @@ if [ "$mode" = verify ] || [ "$mode" = geometry ] || [ "$mode" = all ]; then
     cad joint.py "$readback"
     cad headloom.py "$readback"
     cad station_fit.py "$readback"
+    cad ../materials/review.py "$readback"
 fi
 if [ "$mode" = views ] || [ "$mode" = all ]; then
     if [ "$mode" = views ]; then

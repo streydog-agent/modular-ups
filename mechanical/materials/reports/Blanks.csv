@@ -1,0 +1,30 @@
+source,index,x,y,width_mm,height_mm,area_mm2,application,status
+L03,1,8,8,326,292,95192,Transport,HOLD
+C01,1,336,8,326,292,95192,Transport,HOLD
+P03,1,664,8,318,284,90312,Transport,HOLD
+P03,2,8,302,318,284,90312,Transport,HOLD
+C02 long,1,328,302,344,202,69488,Transport,HOLD
+C02 long,2,674,314,344,202,69488,Transport,HOLD
+C02 short,1,8,588,258,202,52116,Transport,HOLD
+C02 short,2,268,588,258,202,52116,Transport,HOLD
+Carrier straps,1,830,844,315,29,9135,Transport,HOLD
+Carrier straps,2,830,875,315,29,9135,Transport,HOLD
+S03,1,984,8,155.5,100,15550.0,Space only • thick rail retained,HOLD
+S03,2,984,110,155.5,100,15550.0,Space only • thick rail retained,HOLD
+S03,3,984,212,155.5,100,15550.0,Space only • thick rail retained,HOLD
+S03,4,1020,314,155.5,100,15550.0,Space only • thick rail retained,HOLD
+S03,5,1020,416,155.5,100,15550.0,Space only • thick rail retained,HOLD
+S03,6,1020,518,155.5,100,15550.0,Space only • thick rail retained,HOLD
+S01,1,528,518,90,100,9000,Space only • thick rail retained,HOLD
+S02,1,528,620,90,100,9000,Space only • thick rail retained,HOLD
+S01,2,620,518,90,100,9000,Space only • thick rail retained,HOLD
+S02,2,620,620,90,100,9000,Space only • thick rail retained,HOLD
+S01,3,712,518,90,100,9000,Space only • thick rail retained,HOLD
+S02,3,712,620,90,100,9000,Space only • thick rail retained,HOLD
+H01,1,804,518,84,102,8568,Space only • thick rail retained,HOLD
+H03,1,530,722,255,102,26010,Space only • thick rail retained,HOLD
+H04,1,787,722,255,102,26010,Space only • thick rail retained,HOLD
+H06,1,804,622,269,84,22596,Space only • thick rail retained,HOLD
+S04,1,8,792,172,90,15480,Space only • thick rail retained,HOLD
+S04,2,182,792,172,90,15480,Space only • thick rail retained,HOLD
+S04,3,356,792,172,90,15480,Space only • thick rail retained,HOLD
