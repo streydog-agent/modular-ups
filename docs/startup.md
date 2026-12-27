@@ -4,6 +4,8 @@
 
 **Engineering hold.** This design review covers startup without an external supply. It includes native schematics, the routed converter carrier and a mechanical fit study. Several circuits are still specified by function. The power selector and its controls have no released PCB or firmware. The electrical results are simulations. Keep R2504 and the [other inhibits](requirements.md#auxiliary-power) open. No fabrication, assembly or powered work.
 
+Apply [the evidence rule](requirements.md#evidence-for-decisions) to both ends of the transfer. Earlier simulated deadlines and voltage bands do not set acceptance criteria.
+
 ## How the first position works
 
 The head alone has the matching connector J91005 and actuator. All three battery stations have the same keyed J9671, spring-return START button, shunt, fuse and protected switch. The first position is defined by the joint with the head. Moving a station to that position requires no configuration change to its parts. A missing battery there prevents cold startup. There is no automatic selection or fallback to another raw battery.
@@ -17,11 +19,11 @@ The [two startup contacts](../electronics/distribution/Assembly/StartPair.csv) a
 | Step | Energy path and required evidence |
 | --- | --- |
 | Cold | Head key, held button, valid profile, correct polarity and independent proof of open run switches. S01 supplies J91005 through F9671, K9671 and the cutoff. |
-| Charge | Start the 100 ms input precharge dwell after the cold switching path has been admitted. Require ≤300 mV residual and bypass proof before enabling the primary. Bound the cold session to 30 s. |
+| Charge | Precharge after cold-path admission. Derive dwell, permissible residual and timeout from inrush, contact ratings, actual capacitance, thermal pulse capacity and battery draw. Verify bypass before enabling the primary. |
 | Bias and timing | One Cincon supplies 12 V. Sequence the 5 V, 3.345 V and 10.62 V stages. Establish the 100 kHz reference and verify the three clock slots before enabling a boost stage. Stage each fan before the contactor coils. |
-| Raise BUS48 | The supervisor picks one qualified boost stage and regulates the bus with AC off. That stage may draw from a different battery. Keep both its fixed phase slots. Prove bus voltage between 48.2 and 48.4 V for at least 100 ms. |
-| Transfer | Pre-arm the guarded bus path with the electronic selectors open. Interrupt both cold poles. Prove isolation and zero current before commanding either run pole. Limit the break to 50 µs. The same converter and oscillator continue throughout. |
-| Recover | Recharge through the 3.3 Ω pulse path with 9–11 A controlled total branch current, including during bypass. Require run proof within 20 ms. Release START and verify physical disconnection and discharge. Recover the 48 V regulated bus, then admit remaining modules one at a time. Only permit the inverter with adequate headroom and all proofs. |
+| Raise BUS48 | The supervisor picks one qualified boost stage and regulates the bus with AC off. That stage may draw from a different battery. Keep both its fixed phase slots. Prove the loaded handoff window and dwell using the actual source, converter and stored energy. |
+| Transfer | Pre-arm the guarded bus path with the electronic selectors open. Interrupt both cold poles. Prove isolation and zero current before commanding either run pole. Bound the allowable break by the weakest loaded hold-up path and switching uncertainty. The same converter and oscillator continue throughout. |
+| Recover | Recharge through the 3.3 Ω pulse path with current limited by the source, wiring, switch and resistor pulse capability, including bypass. Establish a deadline from measured recovery and thermal exposure. Release START and verify physical disconnection and discharge. Recover the 48 V regulated bus, then admit remaining modules one at a time. Only permit the inverter with adequate headroom and all proofs. |
 
 At transfer, the head must actively verify COLD_OPEN while the starter is powered. Releasing the button removes power from X91100. The head must then require fresh evidence from X9672 on the 5 V rail and keep LOCK_COLD asserted even if someone presses START again.
 
@@ -39,7 +41,7 @@ The input bank uses four Panasonic EEU-FS1K181 capacitors. At 720 µF nominal, t
 
 * **First battery only.** For a loaded 11 V first pack and 80 mΩ starter loop, cold operation and bus ramp overlap require up to 9.24 A at the posts. If the same source supports the transfer and starts the next fan, the budget reaches 11.07 A. The proposed admission logic rejects a 10 A profile in that case. Rates depend on the actual pack, boost stage and path. See [five source voltages](../verification/start/Source.csv).
 * **Heterogeneous kit.** With an 11 V S01 and an 18 V S02, both with 10 A profiles, S01 alone supplies startup. S02 brings up the 48 V bus. [The split trial](../verification/start/Split.csv) gives respective peaks of 7.68 A and 6.61 A through pickup of the next fan. AC remains off. Neither trial establishes available inverter power.
-* **Handoff.** The [timed model](../verification/start/Transfer.csv) holds the converter above 9 V and the bus above 46 V in the specified trials. The separate output-capacitor screen gives 11.04 V at the far 12 V tap for a 50 µs total interruption. These predictions require a timely boost response and a controlled line transition. A synthetic clock test checks digital timing with powered logic. It cannot establish that a real converter, PLL or supervisor will remain in range.
+* **Handoff.** The [timed model](../verification/start/Transfer.csv) holds the converter at or above 9.609 V and the bus at or above 46.386 V in the selected transfer trials, rounded to millivolts. The separate output-capacitor screen gives 11.04 V at the far 12 V tap for a 50 µs total interruption. These predictions require a timely boost response and a controlled line transition. A synthetic clock test checks digital timing with powered logic. It cannot establish that a real converter, PLL or supervisor will remain in range.
 * **Mechanical envelope.** The startup features fit the nominal 314 × 282 × 224 mm packed model at 19.835 L. The [upper dimensional stack](../mechanical/reports/Case.csv) still exceeds 20 L. The [mechanical review](../mechanical/Startup.md) identifies the remaining routing, thermal and connector qualifications.
 
 ## Qualification before hardware release
