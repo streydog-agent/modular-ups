@@ -1,5 +1,7 @@
 # B1 · local boost, independent stops and stored energy
 
+**Comparison study.** For the simplified Power candidate use the [native sheet and selections](../Power/README.md). The B1 sheets retain the earlier circuit for analysis.
+
 **Design HOLD. No fabrication, population, powered test, service or restart.** The [nine-sheet station](../distribution/SharedStation/SharedStation.kicad_pro) includes a component proposal for [#46](https://github.com/streydog-agent/modular-ups/issues/46) and the [#50 retune](../../verification/outer-loop/Interface.md). It preserves the two existing PCBs, one master clock and both directly mounted AGP2923-103KL windings. All four auxiliary rails still originate at the head. Independent measurements of the assembled current, timing, absorption, thermal and battery limits are missing. The [electrical analysis](../../verification/overvoltage/README.md) lists the resulting exclusions.
 
 ## Reading the design

@@ -14,6 +14,7 @@ layout:
 	python3 -B tools/check.py
 
 electronics:
+	python3 -B electronics/Power/check.py --check
 	cd electronics && "$(KICAD_PYTHON)" -B verify.py
 	"$(KICAD_PYTHON)" -B electronics/check_projects.py
 	"$(KICAD_PYTHON)" -B electronics/distribution/check.py --cad

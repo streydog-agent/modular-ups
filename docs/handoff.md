@@ -1,5 +1,15 @@
 # Compact system handoff
 
+## Branch exception · Power schematic
+
+The owner requested the Power simplification after the main handoff. This slice stops at the [#98 inhibited native candidate](../electronics/Power/README.md) on `design/power-simplification`, based on main `537e14d2f69b433c8862e9e335ab8efb31d26cdd`. No board or hardware authorization. Keep the previous campaign stopped. Unrelated local #80 material stays outside the branch.
+
+* The schematic owner changed Power and its local symbols. The integration owner reconciled [endpoints](../electronics/Power/Endpoints.csv), review exports and checks. The [hot-leg review](../verification/analysis/boost/README.md), [sensing audit](../verification/analysis/boost/Sensing.md) and [no-dump study](../verification/overvoltage/Passive.md) are the opening #6, #7, #44 and #46 outputs. The independent electrical review confirmed both phase pin maps and caught the U8210 sign note, repeated drawing ID, partial rail dip and 51.30 V pickup assumption. The drawing was corrected and a 51.60 V trial was added.
+* KiCad 9.0.2 ERC clean, 328 pins, ten rejected pin mutations. Three old signal pairs removed and protected V5 requested. No credited M1 replacement, proven latest shutdown, stable restart, signed aggregate receiver or hot IPK limit. Test a 4.4 V, 10 µs dip and an open C502 before crediting the guard. The 125 live PCB parity findings block manufacturing. [Reproduction instructions](../electronics/Power/README.md#replay) distinguish legacy copper from the live drawing.
+* If resumed here, Power should resolve the hot winding and peak timing gaps in #6/#7 with #47 using the same storage and pulse cases. #14/#49 own lost-bias and reset behavior. #92/#96 own the Control and harness edits. Leave #90, #98 and #89 open. Full layout remains #21.
+
+## Main baseline before this branch
+
 **[Start with the current priority in AGENTS.md](../AGENTS.md#current-priority).** Use `main`. The next engineering assignment is [#6](https://github.com/streydog-agent/modular-ups/issues/6), an offline component-limit table for one hot LM5170 leg. The [first batch](../AGENTS.md#first-batch) defines the three parallel checks. This handoff records state and does not assign a worker.
 
 ## What to recover

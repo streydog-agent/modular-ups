@@ -1,5 +1,7 @@
 # Shared power distribution
 
+**Power exception.** The [current Power endpoint table](../Power/Endpoints.csv) and [integration notes](../Power/README.md) replace the older guard and monitor connections on this branch. Keep the guards shown in SharedStation as comparison inputs only.
+
 **Engineering HOLD · 0 units · 0 J.** This is a circuit and interface study. Keep all inhibits open. No procurement, fabrication, assembly, programming, wiring, battery connection or powered tests. [Current requirements](../../docs/requirements.md) · [Review](../../docs/design.md#auxiliary-power) · [Power diagram](../../docs/PowerDomains.svg)
 
 ## Follow the four converters

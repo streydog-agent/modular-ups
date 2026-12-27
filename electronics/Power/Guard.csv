@@ -1,0 +1,13 @@
+Screen,Low,High,Unit,Assumption,State
+initial_ratio,50.273934,51.428067,V,"Static crossing, full reference and comparator screen",HOLD
+opposed_25ppm,50.120448,51.585620,V,"Static crossing, full reference and comparator screen",HOLD
+opposed_50ppm,49.967459,51.743687,V,"Static crossing, full reference and comparator screen",HOLD
+reference_bias,146.222723,229.611061,uA,"R7811, 4.50 to 5.25 V",HOLD
+fast_divider,0.053808,0.064957,V/V,Instantaneous capacitive division before R7808,HOLD
+tap_edge,5.163355,6.233263,mA,"95 V step, ideal dead clamp, 990 ohm",HOLD
+floating_5V,0.000000,0.301575,V,"Divider only, all DC current into R7810, no other injection",HOLD
+5V_fall,10.553613,18.554680,us,"Nominal RC to SENSE, excludes reset delay",HOLD
+enable,2.678571,2.946429,V,"Ideal Control driver, nominal two 100k sinks and R607",HOLD
+block_bias,51.265636,55.250284,mW,"R7806 enabled, neglect Q7803 voltage",HOLD
+gate_fall,0.503938,1.003307,us,"Q7803 gate RC only, ignore parallel supervisor",HOLD
+bank_energy,1.186243,1.302618,J,"Nominal nameplates, HV_LOCAL and linked C502",HOLD

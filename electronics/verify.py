@@ -4,6 +4,7 @@ from pathlib import Path
 from xml.etree import ElementTree as ET
 import re, csv, io, json, math, os, shutil, subprocess, sys, tempfile
 import pcbnew as k
+import routed
 
 root = Path(__file__).resolve().parent
 assert __debug__ and sys.argv[1:] in ([], ['--write'])
@@ -155,6 +156,8 @@ def check(name,dx,dy):
     with tempfile.TemporaryDirectory() as tmp:
         folder = Path(tmp)/name
         shutil.copytree(root/name,folder)
+        if name == 'Power':
+            routed.power_input(folder)
         pcb,sch = [folder/(name+'.kicad_'+end) for end in ('pcb','sch')]
         env = dict(os.environ, HOME=tmp)
         def run(args,out,f):
@@ -310,4 +313,4 @@ for name,rows in files.items():
     csv.writer(buf,lineterminator='\n').writerows(rows[:1]+sorted(rows[1:]))
     if '--write' in sys.argv:path.write_text(buf.getvalue())
     else:assert path.read_text()==buf.getvalue(),name
-print('DP2 review checks passed. HOLD.')
+print('DP2 legacy layout checks passed. See Power/check.py for the new schematic. HOLD.')

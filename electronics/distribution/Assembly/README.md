@@ -1,5 +1,7 @@
 # Compact shared-rail review variant
 
+**Power #98 supersedes the Power overlays in this directory.** Use the [native review population and connection changes](../../Power/README.md). Old Control, Tee, Disconnect and harness entries conflict with that selection. Leave them unconnected pending #96. Power is copied as a schematic-only project. The other generated projects still illustrate their earlier review state.
+
 > [AC1](../../dock/README.md) retires Collector Q90001–04 for the eight-device trial and shifts J405 to a physically incompatible guarded 3.3 V pair. The two RC relays are operational inhibits only. Apply the revised [handoff](Handoff.csv). No AC permission.
 
 **Engineering HOLD · 0 units · 0 J.** No purchasing, fabrication, assembly, wiring, programming, connection or power. Keep every physical inhibit open. The old P4 contact carried a return. It would short the new 5 V source. Mechanically exclude legacy plugs, boards and tails at every joint. No adapter or field modification.
@@ -13,11 +15,11 @@
 * [Start pair](StartPair.csv) connects S01.J9671 to J91005, keyed only on the controller face. Every identical station has R9670, F9671 and the same dead-front socket. Neither the return nor the positive starter conductor passes down the chain. The protected press circuit precedes K8101/K90008. Include its current when limiting pack draw.
 * [Trunk](Trunk.csv) replaces the compact N3 power rows. J9105A/B and J9107 designate **new** keyed incoming, through and insulated tail positions, replacing J105A/B and J107 power wells. No power reaches the Tail PCB. Keep S1–S10 functions via J93011 and separate signal contacts. S11/S12 remain unused. Keep clock receiver returns isolated at each station. Never use a signal, shield, fixture or mounting rail as P2.
 
-## B1 overlay on the reviewed seats
+## Prior B1 overlay for comparison
 
-Apply [BridgeDelta](BridgeDelta.csv) after [Population](Population.csv). The latter remains the seat inventory used by the earlier mechanical model. B1 retires five pull-ups, retunes seven passives on the original lands and records every new or superseded site. These changes cover the three-station kit. Each physical source reference, fuse, switch, resistor and contact counts once. COPPER and EXISTING are zero additional packages.
+The B1 study applied [BridgeDelta](BridgeDelta.csv) after [Population](Population.csv). The latter remains the seat inventory used by the earlier mechanical model. B1 retires five pull-ups, retunes seven passives on the original lands and records every new or superseded site. These changes cover the three-station kit. Each physical source reference, fuse, switch, resistor and contact counts once. COPPER and EXISTING are zero additional packages.
 
-The generated KiCad copies apply the five physical omissions and the seven same-footprint changes to both schematic and layout where applicable. The [B1 component sheets](../../bridge/README.md) govern the remaining changes, including the new R580 footprint, R581, the four hybrids, direct drains, guard feeds, independent launches and driver vetoes. The earlier routed copies cannot implement these connections. They retain the old copper and incompatible land patterns as a comparison. No mechanical allowance, placement, new routing or release follows from a clean check on these copies.
+The generated Control, Tee and Disconnect copies retain the applicable omissions and C8223 change. The native Power sheet now implements the six COMP retunes, new damping links, output storage and clamps. R7804 belongs to the new permissive circuit. The old pull-up is gone. [BridgeDelta](BridgeDelta.csv) still describes the two earlier guard branches. Do not apply them over the new drawing.
 
 ## Changed copper and omissions
 
@@ -47,7 +49,7 @@ The IO1 and OV1 rows in [Handoff](Handoff.csv) are required cuts and new conduct
 
 ## M1 shunt polarity and protected departures
 
-Apply [SenseDelta](SenseDelta.csv) after BridgeDelta. The [M1 review](../../../verification/metrology/README.md) adds 100 Power and two Control sites plus six aliases. No M1 site or route is approved. Do not reuse the exposed J566 and J567 departures. Keep R8210 and R8211 directly at R501.2 and .3, then branch independently through R98050 and R98054 on Control before J566 and J567 respectively. J580 and J579 feed R98051 and R98055 on Power. These two wires now carry SUM_PF and SUM_NF after the respective 1.50 kΩ source resistors. Preserve their existing endpoint positions for clearance study only. Both generated PCB copies still predate these source limiters. Do not wire or energize the review copies.
+The earlier [M1 review](../../../verification/metrology/README.md) used [SenseDelta](SenseDelta.csv) after BridgeDelta. It added 100 Power and two Control sites plus six aliases for SensePeak and SenseHalt. These are absent in the simplified trial. J579 and J580 have been removed on Power. Leave Control J566 and J567 unwired. R98050 and R98054 are omitted. See the [sensing audit](../../../verification/analysis/boost/Sensing.md) for the lost coverage. SensePack and SenseProof remain separate.
 
 
 **Keep Q01 on Power and Control.** The [physical comparison](../../../verification/metrology/Polarity.md) shows why the battery-side CSB input must be positive in boost. Both phase layouts keep their existing sense wiring. The Control variant moves R8210 and R8211 from force copper onto the two R501 Kelvin exits. Use the review copies generated below. Check both polarities on all three paths. The head uses a different 2 mΩ land.
@@ -65,4 +67,4 @@ The quick check regenerates native files in temporary storage and checks [hashes
 
 ## K1 physical setting overlay
 
-Apply [SenseDelta ordering](SenseDelta.csv) once after the base population and B1. The [SensePack](../SharedStation/SensePack.kicad_sch) and [SenseProof](../SharedStation/SenseProof.kicad_sch) sheets replace U308 and U90108 RFQ blocks and reissue twelve existing positions. The [K1 review](../../../verification/pack-limit/README.md) contains the signed pickup changes, challenge protocol, unassigned sites and inhibited guards. No generated assembly copy implements these connections. R401 changes the old .3 and .4 assignments. U307 must lose both REF025 connections. Station U701.6 is still NC until physically remapped. Do not mate or power either variant.
+For K1 use only SensePack and SenseProof from [SenseDelta](SenseDelta.csv). The [SensePack](../SharedStation/SensePack.kicad_sch) and [SenseProof](../SharedStation/SenseProof.kicad_sch) sheets replace U308 and U90108 RFQ blocks and reissue twelve existing positions. The [K1 review](../../../verification/pack-limit/README.md) contains the signed pickup changes, challenge protocol, unassigned sites and inhibited guards. No generated assembly copy implements these connections. R401 changes the old .3 and .4 assignments. U307 must lose both REF025 connections. Station U701.6 is still NC until physically remapped. Do not mate or power either variant.

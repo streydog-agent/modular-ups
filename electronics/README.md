@@ -1,5 +1,7 @@
 # Electronics · DP2
 
+**Power exception on this branch.** The [new schematic and BOM](Power/README.md) replace the Power population only. [DP2 routing](Power/Power.kicad_pcb), copper plots, Native.csv and the existing interface registers remain comparison inputs. The new schematic has [open PCB mismatches](Power/LayoutGap.csv).
+
 **[Review order on main](../AGENTS.md#current-priority)** · [Schematic index and board map](drawings/README.md) · [Battery station](drawings/SharedStation-Schematic.pdf) · [Controller](drawings/SharedHead-Schematic.pdf) · [Six PCB designs](drawings/Boards-Schematic.pdf)
 
 **Engineering HOLD.** No procurement, fabrication, assembly, battery connection, clock admission or powered testing. Keep JP602, R535, R546, R8405 and R8408 open. KiCad DNP flags alone do not remove paste apertures.
@@ -42,7 +44,7 @@ Open [Disconnect](interfaces/Disconnect/Disconnect.kicad_pro) and select **Fuses
 
 ### Offline checks
 
-Run `make electronics` at the repository root to include the shared projects and variant build. For the base inputs alone, run from this directory with assertions enabled and the matching KiCad CLI and Python bindings. The source verifier uses disposable copies of Power and Control. The second command checks the four other boards, the interface sheets, the terminal map against all six boards and the installed fuse assignments against the mechanical reports.
+Run `make electronics` at the repository root to include the shared projects and variant build. For the base inputs alone, run from this directory with assertions enabled and the matching KiCad CLI and Python bindings. The routed verifier uses disposable copies of Power and Control and needs Git history through 537e14d for the DP2 schematic. Run `python3 -B Power/check.py --check` here for the live Power drawing. The second command checks the four other boards, the interface sheets, the terminal map against all six boards and the installed fuse assignments against the mechanical reports.
 
 ~~~sh
 /usr/bin/python3 -B verify.py
@@ -57,10 +59,10 @@ Keep the local libraries, STEP shapes and [symbol](Symbols-COPYRIGHT) and [footp
 
 | Project | Native schematic plot | All six copper layers | Footprints |
 |---|---|---|---:|
-| [Power DP2](Power/Power.kicad_pro) | [Power, p. 2](drawings/Boards-Schematic.pdf#page=2) | [Power](drawings/Power-Copper.pdf) | 166 |
+| [Power candidate](Power/Power.kicad_pro) | [Power, p. 2](drawings/Boards-Schematic.pdf#page=2) | [Power](drawings/Power-Copper.pdf) | 166 legacy |
 | [Control DP1](Control/Control.kicad_pro) | [Control, p. 3](drawings/Boards-Schematic.pdf#page=3) | [Control](drawings/Control-Copper.pdf) | 374 |
 
-## What moved
+## What moved on the earlier DP2 board
 
 The original 68 × 56 mm Power card now has two 17 × 29 mm forward extensions. The inside corners have 0.8 mm radii. The bounding rectangle is **68 × 85 mm**. Nominal laminate area rises from 3,808 to 4,794.27 mm², about 25.9%. Use the unshifted board datum, with u from 0 to 68 and v from −29 to 56. The notch shoulder is at v = 0. Station coordinates are X = 77 − u and Y = 107 + v. Z is 90.5 at F.Cu and 88.9 at B.Cu. The Control coordinates in the tables subtract (100, 50) from native CAD positions.
 

@@ -20,8 +20,8 @@ def panel(all_pages):
                    eff(size,'left',bold,color) + f'(uuid "{uid("B1.note."+xy(x,y))}"))')
 
     teal, red = '10 105 112', '159 67 21'
-    note(609,21,'09     /     B1     •     Power and Control',3.1,True,teal)
-    note(609,33,'Guarded two-phase stage     /     One identical set per station',1.94)
+    note(609,21,'09     /     B1     •     Prior Power study',3.1,True,teal)
+    note(609,33,'Comparison only     /     Use the native Power sheet for #98',1.94)
     captions = [
         'U501, directly mounted L501/L502 and compensation',
         'Series current vetoes and analog reset',
@@ -52,7 +52,7 @@ def panel(all_pages):
     note(17,470,'HV_LOCAL is upstream of D504 and both damping paths. CAP_P is a separate energy island. BridgeStores implements the direct contacts and guards on the actual terminals.')
     note(17,484,'Keep the four shared rails and permanent P2. Both inductors stay on Power. Keep the same two PCB assignments. Connect no legacy P4 return or switched negative.',2.2,True)
     note(17,512,'DESIGN HOLD    /    0 J    /    Coordination and verification only',3.1,True,red)
-    note(17,528,'Use the B1 register over the old board inputs for every changed position. The new protection, discharge and clamp paths require routing and independent verification.')
+    note(17,528,'Power #98 supersedes these Bridge, SensePeak and SenseHalt proposals. Do not stack populations. Control and Tee reconciliation remains open.')
     note(17,540,'Keep every inhibit open. The absence of an alarm cannot prove isolation, an intact return, current arrest or the discharge of any individual capacitor.')
     return '\n'.join(out)+'\n'
 

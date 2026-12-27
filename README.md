@@ -1,5 +1,7 @@
 # Modular UPS · Compact three-module system
 
+**Power schematic review branch.** Open the [simplified Power drawing](electronics/drawings/Boards-Schematic.pdf#page=2) and [change report](electronics/Power/README.md). The drawing is ahead of the PCB and Control interface. Keep JP602 open. The following project overview describes the main baseline.
+
 **[Start here — AGENTS.md](AGENTS.md#current-priority)** · Use `main` for the compact design. Begin with [#6, bound one hot converter leg's peak current versus pulse duration](https://github.com/streydog-agent/modular-ups/issues/6). [Parallel assignments](AGENTS.md#first-batch) · [Handoff](docs/handoff.md) · [Power decisions](https://github.com/streydog-agent/modular-ups/issues/90)
 
 **Schematics** · [Schematic index and board map](electronics/drawings/README.md) · [Battery station](electronics/drawings/SharedStation-Schematic.pdf) · [Controller](electronics/drawings/SharedHead-Schematic.pdf) · [Six PCB designs](electronics/drawings/Boards-Schematic.pdf)

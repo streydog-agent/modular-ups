@@ -6,6 +6,7 @@ import math
 from pathlib import Path
 import re
 import sys
+import shutil
 import tempfile
 
 HERE = Path(__file__).resolve().parent
@@ -137,7 +138,15 @@ def replay(write=False):
     omitted=build.changes({(a,b):(c,d,e) for a,b,c,d,e in build.inventory()})
     with tempfile.TemporaryDirectory() as tmp:
         for name in ('Power','Control'):
-            dest=native.generate(name,set(omitted[name]),Path(tmp))
+            if name == 'Power':
+                # Recreate just the old M1 copper for the pad regression.
+                # The new schematic-only project must never include this PCB.
+                dest = Path(tmp)/name
+                shutil.copytree(EL/name/'WireHands.pretty', dest/'WireHands.pretty')
+                old = (EL/name/'Power.kicad_pcb').read_text()
+                (dest/'Power.kicad_pcb').write_text(native.layout(old, name, set(omitted[name])))
+            else:
+                dest = native.generate(name, set(omitted[name]), Path(tmp))
             for proj,status in ((EL/name,'input'),(dest,'M1')):
                 for title,row in board(proj,name,status,raw):
                     reports[title].append(row)

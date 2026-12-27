@@ -1,8 +1,8 @@
 # Schematic library
 
-**Merged compact baseline · Engineering hold** · [Review order](../../AGENTS.md#current-priority)
+**Simplified Power review · Engineering hold** · [Review order](../../AGENTS.md#current-priority)
 
-53 schematic sheets in 28 native projects. Five review volumes and one archived expansion study. All sheets appear once. Cover pages are extra. Apply [BridgeDelta](../distribution/Assembly/BridgeDelta.csv) and [SenseDelta](../distribution/Assembly/SenseDelta.csv) after the base population. The existing routed files still lack new protection and measurement circuits. See the [architecture review](../../docs/architecture-review.md) and [head allocation](../head/Allocation.md).
+53 schematic sheets in 28 native projects. Five review volumes and one archived expansion study. All sheets appear once. Cover pages are extra. Read [Power on page 2](Boards-Schematic.pdf#page=2) with the [branch selection](../Power/README.md). SharedStation Bridge sheets, SensePeak and SenseHalt document earlier alternatives. Never overlay them on this Power sheet. The existing routed files still lack new protection and measurement circuits. See the [architecture review](../../docs/architecture-review.md) and [head allocation](../head/Allocation.md).
 
 ## Start with the shared circuits
 
@@ -15,7 +15,7 @@ These two hierarchies change connections and parts across existing hosts. They d
 
 ## Six routed PCB designs
 
-The [board volume](Boards-Schematic.pdf) contains all six source layouts' **schematics**. The three-station baseline repeats two designs three times and uses four singletons, for **ten board instances**. This is a starting inventory. Unplaced controller, protection and interface electronics still need assignment. It is not a complete fabrication count.
+The [board volume](Boards-Schematic.pdf) contains six **schematics**. Power has advanced beyond the routed PCB. The three-station baseline repeats two designs three times and uses four singletons, for **ten board instances**. This is a starting inventory. Unplaced controller, protection and interface electronics still need assignment. It is not a complete fabrication count.
 
 | PDF page | KiCad | Location | Copies |
 |---|---|---|---:|

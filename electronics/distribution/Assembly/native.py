@@ -210,7 +210,7 @@ def layout(source, name, omitted):
     source = source.replace('(gr_text "R0  HOLD"', '(gr_text "SR  HOLD"')
     assert found == omitted, (name, found ^ omitted)
     if name == 'Power':
-        # J7821 retains this paired input. Power has /RET10, distinct from the
+        # Historical metrology fixture only. J7821 retained its paired input. Power has /RET10, distinct from the
         # removed unslashed Control net. This string occurs only as a pad value.
         assert source.count('"RET10"') == 1 and '(property "Value" "RET10"' in source
         assert '/RET10' in ids
@@ -224,6 +224,12 @@ def generate(name, omitted, out):
     if not src.exists():
         src = BASE / 'interfaces' / name
     dest = out / name
+    if name == 'Power':
+        # Native review sheet replaces the Power overlay. No matched PCB yet.
+        assert omitted == {'R7804', 'R7814'}, omitted
+        shutil.copytree(src, dest, ignore=shutil.ignore_patterns(
+            '*.csv', '*.md', '*.py', '*.kicad_pcb', '*.kicad_prl', '*-backups'))
+        return dest
     shutil.copytree(src, dest, ignore=shutil.ignore_patterns('*.csv', '*.kicad_prl', '*-backups'))
     found = set()
     for p in sorted(dest.glob('*.kicad_sch')):
@@ -302,7 +308,12 @@ def verify(project, omitted, home):
     run('sch', 'export', 'bom', '--exclude-dnp', '--fields', 'Reference,Value,MPN', '--labels', 'Reference,Value,MPN', '-o', 'bom.csv', sch)
     xml = ET.parse(project / 'nets.xml')
     dnp = {item.get('ref') for item in xml.findall('components/comp') if item.find("property[@name='dnp']") is not None}
-    assert omitted <= dnp, (name, omitted - dnp)
+    if name == 'Power':
+        # Former CLR_A_N pull-up reference now belongs to the local veto.
+        assert not dnp and not (project / 'Power.kicad_pcb').exists()
+        assert xml.find("components/comp[@ref='R7814']") is None
+    else:
+        assert omitted <= dnp, (name, omitted - dnp)
     nodes = {node.get('ref')+'.'+node.get('pin'): net.get('name').split('/')[-1]
              for net in xml.findall('nets/net') for node in net.findall('node')}
     print(name, len(dnp), 'DNP', len(nodes), 'pins', flush=True)
@@ -328,10 +339,10 @@ def verify(project, omitted, home):
                   'CSA_PROT':'R571.2 C521.1 U501.36','CSB_PROT':'R572.2 C521.2 U501.35',
                   'A2_K':'R592.3 R671.1','B2_K':'R592.2 R672.1',
                   'CSA2_PROT':'R671.2 C621.1 U501.1','CSB2_PROT':'R672.2 C621.2 U501.2',
-                  'RET10':'J7821.1', 'COMP1':'R528.1 C517.1 U501.26',
+                  'SYS5':'J7801.1 U7801.5 U7803.6', 'LOCAL_OK':'U7801.1 R7804.1 U7803.3', 'COMP1':'R528.1 C517.1 U501.26',
                   'COMP2':'R628.1 C520.1 U501.11', 'COMP_X':'R528.2 C516.1',
                   'COMP_X2':'R628.2 C616.1', 'AGND':'C516.2 C616.2 C517.2 C520.2 U501.44',
-                  'CAP_P':'C502.1 R580.4', 'HV_LOCAL':'R580.1 D503.2 D504.1'},
+                  'CAP_P':'C502.1 R580.2 R581.2', 'HV_LOCAL':'R580.1 R581.1 D503.2 D507.2 D504.1'},
         'Control': {'LV_FAST':'R501.1 Q562.5','L_IN':'R501.4 J562.1',
                     'CSA1':'R501.3 J567.1 R8211.1','CSB1':'R501.2 J566.1 R8210.1',
                     'TRIP_P':'R8210.2 C8211.1 U8210.8','TRIP_N':'R8211.2 C8211.2 U8210.1',

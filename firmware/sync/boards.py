@@ -3,6 +3,7 @@ import csv
 import os
 from pathlib import Path
 import subprocess
+import shutil
 import sys
 import xml.etree.ElementTree as ET
 
@@ -18,6 +19,13 @@ def read(work, name):
     import pcbnew
     src = PCB / name / name
     pcb = pcbnew.LoadBoard(str(src.with_suffix('.kicad_pcb')))
+    if name == 'Power':
+        # The existing timing fixture describes DP2 routing. Check its actual
+        # matched sheet, then exercise the live Power pins separately below.
+        sys.path.insert(0, str(PCB))
+        import routed
+        src = shutil.copytree(src.parent, work/name) / name
+        routed.power_input(src.parent)
     xml = work / (name+'.xml')
     if not xml.exists():
         subprocess.run(['kicad-cli','sch','export','netlist','--format','kicadxml','-o',xml,
@@ -47,7 +55,17 @@ def audit(work):
     probes += topology.audit(work,'Control',PCB/'Control')
     with (HERE.parent/'mcu/Access.csv').open() as f:
         assert [{k:str(v) for k,v in row.items()} for row in probes] == list(csv.DictReader(f))
-    check(work, read(work,'Control'), read(work,'Power'))
+    control = read(work, 'Control')
+    check(work, control, read(work, 'Power'))
+    # Check the same sync / lock pins on the schematic ahead of that PCB.
+    xml = work / 'Candidate.xml'
+    subprocess.run(['kicad-cli', 'sch', 'export', 'netlist', '--format', 'kicadxml',
+                    '-o', xml, PCB/'Power/Power.kicad_sch'], check=True)
+    live = {p.get('ref')+'.'+p.get('pin'):topology.norm(net.get('name'))
+            for net in ET.parse(xml).findall('./nets/net') for p in net}
+    interlock.validate(control[0], live)
+    assert live['J573.1'] == live['R7807.1'] == 'EN_REQ_IN'
+    assert live['R7807.2'] == live['Q7805.3'] == live['U501.43'] == 'EN_PWM'
 
 
 def exported(name):
