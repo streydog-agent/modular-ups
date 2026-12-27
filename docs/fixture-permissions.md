@@ -58,7 +58,7 @@ A separately keyed sensing coupon or omitted-drive assembly needs an inspected d
 
 ## What can stay live
 
-Use the [shared pins](../electronics/distribution/Pins.csv), [terminal changes](../electronics/distribution/Assembly/Handoff.csv), [power pads](../electronics/Pins.csv) and retained [interface contacts](../electronics/interfaces/Pins.csv). Reference numbers describe the proposed topology. They do not certify installed coverage. For every open below include both sides, their returns, intervening nodes and both directions of feed.
+The first diagram follows the **a4c3c45 baseline** [shared pins](../electronics/distribution/Pins.csv), [terminal changes](../electronics/distribution/Assembly/Handoff.csv), [power pads](../electronics/Pins.csv) and retained [interface contacts](../electronics/interfaces/Pins.csv). Reference numbers describe the proposed topology. They do not certify installed coverage. For every open below include both sides, their returns, intervening nodes and both directions of feed.
 
 ~~~text
 Each battery + → guarded harness and source fuse → J101.1 → R9670 → POST_P
@@ -77,6 +77,17 @@ FH501.1  ↔ F501  ↔ FH501.2 → T15 → J104.1 BUS_TAP
 J104.1 → T16 → FH1101.1 ↔ F1101 ↔ FH1101.2 TEE_F → T17 → Q90009/10 → P1
 J104.2 → W9601 → P2 → NT91001 → HEAD_RET_SHARED
 ~~~
+
+**Proposed #78 change, unvalidated.** Reconcile this alternative with the actual released-for-review drawing before using any fixture record. The common cutoff would precede both branches. The positive key contact would move downstream of the cold-only switches. Keep the high-side shunt and the raw negative isolated from P2.
+
+~~~text
+J101.1 PORT_P → Q9673 → R9670.1/.3 → Q9674 → POST_P → X9630.1
+                                              POST_P → F9671 → Q9671/2 → K9671 + → J9671.1
+J101.2 PORT_N → X9630.2
+       PORT_N → R9672 → K9671 − → J9671.2
+~~~
+
+With both keys open, include the Q9673 body diode, Q9674, the now upstream Q9671/2, all switched monitor feeds and their capacitors, shunt sense paths and every isolated store. Challenge each shunt or sense lead open, a bypass around either shunt, a failed gate, welded key and loss of monitor power. Account separately for bias or jaw current that can miss R9670. R9672 would cover the cold return only. A **zero** user setting requires actual disconnection from the pack, including every sensing and bias path. No gate command can prove zero. A changed topology needs its own coverage and energy bounds.
 
 | Hazard to challenge | Independent observations and refusal conditions |
 | --- | --- |
