@@ -5,7 +5,8 @@
 | Review | Evidence |
 | --- | --- |
 | Winding choice and cost | [Magnetics](magnetics/README.md) · [Terminal pattern](magnetics/Terminals.csv) · [Three priced lines](magnetics/Cost.csv) |
-| Shared rails | [Active load, transfer and signed return limits](shared/README.md) · [Supply changes](shared/Migration.csv) · [Loss of bias](../electronics/distribution/Failure.csv) |
+| First-position startup | [Input transfer, staged loads, mixed roles and clock tests](start/README.md) · [Independent numerical check](start/crosscheck.py) |
+| Shared rails | [Load and signed return limits](shared/README.md) · [Supply changes](shared/Migration.csv) · [Loss of bias](../electronics/distribution/Failure.csv) |
 | Retired auxiliary architecture | [Supply decisions and faults](domains/README.md) · [Retained loads](domains/Chain.csv) · [Brownout](domains/Stores.csv) · [Battery bias](domains/Cooling.csv) |
 | External branch fuses | [Holders, links and cold service](fuses/README.md) · [Heating](fuses/Heating.csv) · [Stored energy](fuses/Storage.csv) |
 | Temperature and useful airflow | [Cooling model](thermal/README.md) · [Floor temperatures](thermal/Heat.csv) · [Flow limits](thermal/AirLimits.csv) |

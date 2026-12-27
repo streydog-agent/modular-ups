@@ -1,17 +1,19 @@
 # Working on the design
 
-[Hardware](../README.md) · [Requirements](requirements.md) · [GitHub issues](https://github.com/streydog-agent/modular-ups/issues) · [Milestones](https://github.com/streydog-agent/modular-ups/milestones)
+[Hardware](../README.md) · [Roadmap](roadmap.md) · [Requirements](requirements.md) · [GitHub issues](https://github.com/streydog-agent/modular-ups/issues) · [Milestones](https://github.com/streydog-agent/modular-ups/milestones)
+
+The approved design branches through `design/module-one-start` are included in [the merge into main](https://github.com/streydog-agent/modular-ups/commit/e2383d4dfa187f7885ac43399f96b9e5738dad10). Start new work from `main`. The comparisons below use fixed Git revisions so they still work after a branch moves.
 
 ## Review the first-module start
 
-`design/module-one-start` builds on `design/shared-rails` at `755f37c`. Inspect [the sequence](startup.md), [the routed carrier](../electronics/Carrier/Carrier.kicad_pro), [the complete head and station schematics](../electronics/distribution/README.md), and [the FreeCAD assembly](../mechanical/Startup.FCStd). Use `git diff --stat 755f37c HEAD` to review this change alone. Run `make check` for the host checks, including the startup replay, or `make verify` for the CAD and firmware suite.
+`design/module-one-start` builds on `design/shared-rails` at `755f37c`. Inspect [the sequence](startup.md), [the routed carrier](../electronics/Carrier/Carrier.kicad_pro), [the head and station schematic studies](../electronics/distribution/README.md), and [the FreeCAD assembly](../mechanical/Startup.FCStd). Use `git diff --stat 755f37c 1f12386` to review this change alone. Run `make check` for the host checks, including the startup replay, or `make verify` for the CAD and firmware suite.
 
 ## Review the shared rails
 
 `design/shared-rails` starts at `b4948e2` on `design/aux-power`. Review its [new projects, terminal map and assembly changes](../electronics/distribution/README.md) first. The original board and interface projects remain inputs to the variant generator. The base mechanical assemblies and firmware cover the earlier geometry and controls. See the [packed envelope study](../mechanical/Shared.md) for the separate FreeCAD replay. An extracted checkout needs no Git history.
 
 ~~~sh
-git diff --stat b4948e2 HEAD
+git diff --stat b4948e2 755f37c
 make check
 make electronics
 make engineering
@@ -21,12 +23,12 @@ The [shared-rail checks](../electronics/distribution/check.py) compare registere
 
 ## Review the auxiliary power branch
 
-This earlier study is retained for comparison. Its diagram and supplies are superseded on the shared-rail branch.
+This earlier study is retained for comparison. The shared-rail design supersedes its diagram and supply population.
 
-`design/aux-power` starts at `f4137c8` on `design/field-fuses`. Both changes remain separate from `main`. From a clone with this branch available, compare the new design with that starting point.
+`design/aux-power` starts at `f4137c8` on `design/field-fuses`. Use the earlier commit to review the intermediate design in isolation.
 
 ~~~sh
-git worktree add --detach ../ups-aux design/aux-power
+git worktree add --detach ../ups-aux b4948e2
 cd ../ups-aux
 git diff --stat f4137c8 HEAD
 python3 -B verification/domains/check.py --check
@@ -39,10 +41,10 @@ python3 -B verification/domains/challenges.py
 
 ## Review the field-fuse branch
 
-`design/field-fuses` starts at `8a58681`, the DP2 merge on `main`. To review this branch from a clone that has the branch, use a separate worktree. An extracted archive already contains the project files and needs no Git commands.
+`design/field-fuses` starts at `8a58681`, the DP2 merge on `main`. To inspect that change alone, use a separate worktree. An extracted archive already contains the project files and needs no Git commands.
 
 ~~~sh
-git worktree add --detach ../ups-fuses design/field-fuses
+git worktree add --detach ../ups-fuses f4137c8
 cd ../ups-fuses
 git diff --stat 8a58681 HEAD
 ~~~

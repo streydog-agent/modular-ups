@@ -1,4 +1,6 @@
-# Modular UPS · Module 1 startup
+# Modular UPS · Compact three-module system
+
+[Roadmap to the prototype](docs/roadmap.md) · [Ready for offline work](https://github.com/streydog-agent/modular-ups/issues?q=is%3Aissue+is%3Aopen+label%3Aagent-ready) · [Current release decisions](docs/Signoff.csv)
 
 The head has **one converter each for 12 V, 5 V, 3.3 V and 10.5 V** for the entire three-station kit. All three stations keep their battery-specific 48 V boost stage and two boards. There are no separate safety supplies. The new P2 bus negative is permanent. **K90011 is removed.** Both battery contactors still switch both poles.
 
@@ -51,7 +53,7 @@ Carrier includes the routed wide-input replacement and its separate enable. The 
 | Carrier | 1 | [Carrier.kicad_pro](electronics/Carrier/Carrier.kicad_pro) | Auxiliary supply carrier |
 | Tail | 1 | [Tail.kicad_pro](electronics/Tail/Tail.kicad_pro) | End termination |
 
-[Packed kit](mechanical/Packed.FCStd) · [Deployed kit](mechanical/Deployed.FCStd) · [Station STEP](mechanical/Source.step) · [Assembly guide](mechanical/README.md) · [Housing models](mechanical/parts/)
+[Build the updated poses](mechanical/Startup.md) · [Packed base](mechanical/Packed.FCStd) · [Deployed base](mechanical/Deployed.FCStd) · [Station STEP](mechanical/Source.step) · [Assembly guide](mechanical/README.md) · [Housing models](mechanical/parts/)
 
 ## Review and change the design
 
@@ -60,4 +62,4 @@ Carrier includes the routed wide-input replacement and its separate enable. The 
 * **Controls** · [Firmware guide](firmware/README.md) · [Phase timing](firmware/sync/Timing.svg) · [Board connections](firmware/sync/Pairs.csv)
 * **Offline checks** · Run `make check` from the repository root. See [tool setup and verification](docs/workflow.md#offline-checks) for the full suite.
 
-This study is on `design/module-one-start`, based on `design/shared-rails` at `755f37c`. It is separate from `main`. [Branch workflow and earlier designs](docs/workflow.md) · [GitHub issues](https://github.com/streydog-agent/modular-ups/issues)
+The accepted design on `main` includes the fuse bay, four shared rails and first-position startup. [Branch workflow and earlier designs](docs/workflow.md) · [GitHub issues](https://github.com/streydog-agent/modular-ups/issues)
