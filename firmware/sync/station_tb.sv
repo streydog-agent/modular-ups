@@ -10,14 +10,16 @@ module station_tb;
     reg no_standby = 0, fb_pin = 0, CK_WD_OK = 0;
     always #5 osc = !osc;
     wire XO_100M = !freeze && osc;
-    always #5000 broadcast = !broadcast;
+    always begin #5000; broadcast=1; #4000; broadcast=0; #1000; end
     wire CLK_RX = ref_high || (!ref_low && broadcast);
     wire SYNCIN, CK_PHASE_OK, invalid_pulse, invalid_proof;
     wire SYNCOUT = fb_pin && !open_fb && !no_standby;
     wire NFAULT_D;
     `include "hard.svh"
     assign NFAULT_D = UVLO_D && !fault;
-    station_dp #(3,2,253,1) dut (XO_100M,CLK_RX,CLK_FB,UVLO_D,CLK_RST_N,SYNCIN,CK_PHASE_OK);
+    // Counterfactual replay of the unguarded clock path into the existing
+    // discrete gates. The real seven-pin station_dp forces CK_PHASE_OK low.
+    station_timing #(3,2,253,1) dut (XO_100M,CLK_RX,CLK_FB,UVLO_D,CLK_RST_N,SYNCIN,CK_PHASE_OK);
     station_dp invalid (XO_100M,CLK_RX,CLK_FB,UVLO_D,CLK_RST_N,invalid_pulse,invalid_proof);
 
     // Controller proxy. R521 assumed effective. Suppress all feedback until
@@ -97,7 +99,7 @@ module station_tb;
     string incident;
     always @(negedge PWM_DRV) latched_off=$time;
     initial begin
-        file=$fopen("Incidents.csv","w");
+        file=$fopen("P40Incidents.csv","w");
         $fdisplay(file,"incident,aux_to_proof_ns,logic_only_to_PWM_DRV_low_ns,UVLO_D_after_31us,PWM_PERMIT_after_31us,restoration_without_new_arms");
         #1; cold();
         no_standby=1; #2300000; pulse_run(); PWM_REQ=1; #100;
@@ -138,7 +140,7 @@ module station_tb;
                 end
                 18: begin
                     incident="reference_lost_after_valid_high";
-                    @(negedge CLK_RX); #10; inject=$time; ref_low=1; bound=5100;
+                    @(negedge CLK_RX); #10; inject=$time; ref_low=1; bound=6100;
                 end
             endcase
             #31000;

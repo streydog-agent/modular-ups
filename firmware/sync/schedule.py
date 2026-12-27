@@ -80,11 +80,11 @@ def comparison(lines):
     assert len(lines)==65536
     for i,row in enumerate(lines):
         ma,ok,code=map(int,row.split(','))
-        expected=(i*1000)//full
+        expected=(i*1600)//full
         valid=i==0 or (expected>0 and i<=full)
         assert i==ma and ok==valid and code==(expected if valid else 0)
         if i in selected:
-            nominal=float(full*code/1000)
+            nominal=float(full*code/1600)
             yield dict(request_sum_mA=i,nominally_representable=valid,
-                       comparison_per_mille=code,ISETA_mV=round(nominal/8,3),
+                       timer_compare=code,ISETA_mV=round(nominal/8,3),
                        per_leg_mA=round(nominal/2,3),sum_mA=round(nominal,3),authorized_W=0)

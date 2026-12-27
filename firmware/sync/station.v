@@ -47,8 +47,8 @@ module phase_dp #(
     reg [4:0] proofs;
     wire expired=started && age>=1004 && !rise;
     wire period_bad=started && rise && (age<994 || age>1004);
-    wire duty_bad=started && ((fall && (age<479 || age>519)) ||
-                            (rr[1] && !rise && age>=519));
+    wire duty_bad=started && ((fall && (age<379 || age>419)) ||
+                            (rr[1] && !rise && age>=419));
     wire launch=train && age==DELAY-1;
     // Discard 64 complete returns. Check cycles 65..80, qualify at 81.
     wire checking=settled>=65;
@@ -99,16 +99,17 @@ module phase_dp #(
     end
 endmodule
 
-// Seven user pins as defined in station.lpf.
+// Internal dry timing fixture. Its last output reports clock agreement
+// only. It is never a drive grant, even with a calibrated feedback wire.
 // Unknown feedback calibration or unreviewed chain lengths fail closed.
-module station_dp #(
+module station_timing #(
     parameter integer COUNT=0,
     parameter integer POS=0,
     parameter integer FB=0,
     parameter integer PROFILE=0
 )(
     input wire XO_100M, CLK_RX, CLK_FB, UVLO_D, CLK_RST_N,
-    output wire CLK_TX_S, CK_PHASE_OK
+    output wire CLK_TX_S, CLOCK_AGREES
 );
     // UVLO_D is from a separate, asynchronously cleared hardware latch.
     // Require a stable rising assertion, then allow the controller ~1.31 ms
@@ -154,5 +155,20 @@ module station_dp #(
     always @(posedge XO_100M or negedge active)
         if (!active) proven <= 0;
         else proven <= admit && ready && !failed;
-    assign CK_PHASE_OK = proven;
+    assign CLOCK_AGREES = proven;
+endmodule
+
+// Seven user pins in station.lpf. A coherent return is forgeable even with
+// U501 absent. There are no independent leg or head witnesses on this board.
+// The selected profile can test a dry clock only. Default inhibits both pins.
+module station_dp #(
+    parameter integer COUNT=0, POS=0, FB=0, PROFILE=0
+)(
+    input wire XO_100M, CLK_RX, CLK_FB, UVLO_D, CLK_RST_N,
+    output wire CLK_TX_S, CK_PHASE_OK
+);
+    wire clock_only;
+    station_timing #(COUNT,POS,FB,PROFILE) dry(
+        XO_100M,CLK_RX,CLK_FB,UVLO_D,CLK_RST_N,CLK_TX_S,clock_only);
+    assign CK_PHASE_OK = 1'b0;
 endmodule

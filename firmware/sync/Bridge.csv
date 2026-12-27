@@ -1,0 +1,25 @@
+channel,role,terminals,source,status
+1,LO,U501.20 U99210.6,BridgeCore,HOLD
+1,rise,U99210.2 R512.1,BridgeCore,HOLD
+1,fall,U99210.3 R99211.1,BridgeCore,HOLD
+1,low gate,R512.2 R99211.2 Q502.4,BridgeCore,HOLD
+1,low veto,U99210.5,BridgeCore,HOLD
+1,HO,U501.22 R513.1,BridgeCore,HOLD
+1,high gate,R513.2 Q503.4,BridgeCore,HOLD
+1,SW,U501.24 Q502.5 Q503.1,BridgeCore,HOLD
+1,K+,R591.3 R571.1,BridgeCore,HOLD
+1,K-,R591.2 R572.1,BridgeCore,HOLD
+1,CSA,R571.2 C521.1 U501.36,BridgeCore,HOLD
+1,CSB,R572.2 C521.2 U501.35,BridgeCore,HOLD
+2,LO,U501.17 U99220.6,BridgeCore,HOLD
+2,rise,U99220.2 R612.1,BridgeCore,HOLD
+2,fall,U99220.3 R99221.1,BridgeCore,HOLD
+2,low gate,R612.2 R99221.2 Q602.4,BridgeCore,HOLD
+2,low veto,U99220.5,BridgeCore,HOLD
+2,HO,U501.15 R613.1,BridgeCore,HOLD
+2,high gate,R613.2 Q603.4,BridgeCore,HOLD
+2,SW,U501.13 Q602.5 Q603.1,BridgeCore,HOLD
+2,K+,R592.3 R671.1,BridgeCore,HOLD
+2,K-,R592.2 R672.1,BridgeCore,HOLD
+2,CSA,R671.2 C621.1 U501.1,BridgeCore,HOLD
+2,CSB,R672.2 C621.2 U501.2,BridgeCore,HOLD

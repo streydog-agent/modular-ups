@@ -6,7 +6,10 @@ module launches;
     reg clk=0, rst=0, broadcast=0;
     always #5 clk=!clk;
     initial #119 rst=1;
-    initial begin #251; forever #5000 broadcast=!broadcast; end
+    initial begin
+        #5251;
+        forever begin broadcast=1; #4000; broadcast=0; #6000; end
+    end
     time t;
     always @(posedge broadcast) t=$time;
     genvar n,i;
@@ -37,7 +40,10 @@ module faults;
     reg clk=0, rst=0, broadcast=0;
     always #5 clk=!clk;
     initial #119 rst=1;
-    initial begin #251; forever #5000 broadcast=!broadcast; end
+    initial begin
+        #5251;
+        forever begin broadcast=1; #4000; broadcast=0; #6000; end
+    end
     reg slip=0, disarm=0, invert=0, open=0, extra=0;
     wire [15:0] tx,good,bad;
     genvar i;
@@ -60,19 +66,15 @@ module faults;
         phase_dp #(3,1,FB,1) core(clk,rst,rx,fb && !(i==0 && open),
             !(i==13 && disarm),tx[i],good[i],bad[i]);
     end endgenerate
-    time positive;
-    always @(posedge tx[0]) positive=$time;
-    always @(posedge tx[10]) if(good[0] && good[10] && $time-positive!=5000)
-        $fatal(1,"polarity offset");
-    // 0 and 1 at inclusive edges, 5 and 6 inclusive widths, 10 inverted,
+    // 0 and 1 at inclusive edges, 5 and 6 inclusive widths, 10 reversed and rejected,
     // 11..15 nominal including a receiver with a longer calibrated path.
-    localparam [15:0] PASS=16'hfc63;
-    localparam [15:0] REMAIN=16'h4462;
+    localparam [15:0] PASS=16'hf863;
+    localparam [15:0] REMAIN=16'h4062;
     initial begin
         #900000;
         if(good!==PASS || bad!==~PASS || tx[9]!==0) $fatal(1,"windows %h %h",good,bad);
-        $display("HAZARD coherent forged feedback passes with converter absent");
-        $display("HAZARD inverted broadcast passes 5000 ns late");
+        if(probe[10].pulses!=0) $fatal(1,"reversed P40 emitted SYNCIN");
+        $display("PASS P40 reversed before acquisition, no launch");
         @(posedge tx[0]); #10;
         // Trigger slip on the next launch. The current feedback is in flight.
         slip=1; open=1; extra=1; disarm=1; invert=1;
@@ -88,3 +90,40 @@ module faults;
     end
 endmodule
 `default_nettype wire
+
+// Distinct from the old polarity trap. Reject both obsolete 50:50 polarities,
+// bound inclusive P40 windows and simulate a coherent return with no converter.
+module polarity;
+    reg xo=0, rst=0;
+    always #5 xo=!xo;
+    initial #119 rst=1;
+    wire [11:0] tx,good,bad;
+    wire dry,proof;
+    genvar i;
+    generate for(i=0;i<12;i=i+1) begin: p
+        localparam HI = i==0 ? 5000 : i==1 ? 3800 : i==2 ? 4200 :
+                       i==3 ? 3790 : i==4 ? 4210 : i==5 ? 6000 :
+                       i==10 ? 5000 : 4000;
+        localparam PERIOD = i==6 ? 9950 : i==7 ? 10050 :
+                            i==8 ? 9940 : i==9 ? 10060 : 10000;
+        reg rx=0, fb=0;
+        initial begin
+            #(251+(i==10 ? 5000 : 0));
+            forever begin rx=1; #HI; rx=0; #(PERIOD-HI); end
+        end
+        always @(posedge tx[i]) begin #2501; fb=1; #300; fb=0; end
+        phase_dp #(3,1,253,1) dut(xo,rst,rx,fb,1'b1,tx[i],good[i],bad[i]);
+    end endgenerate
+    reg fake=0;
+    integer count=0;
+    always @(posedge dry) begin count=count+1; #2501; fake=1; #300; fake=0; end
+    station_dp #(3,1,253,1) seven(xo,p[11].rx,fake,1'b1,rst,dry,proof);
+    always @(posedge proof) $fatal(1,"forged return granted conversion");
+    initial begin
+        #2250000;
+        if(good!==12'h8c6 || bad!==12'h739) $fatal(1,"period or width boundary %h %h",good,bad);
+        if(count<81 || seven.clock_only!==1 || proof!==0) $fatal(1,"forgery test incomplete");
+        $display("PASS P40 widths/periods, both legacy polarities and coherent forged feedback denied");
+        $finish;
+    end
+endmodule

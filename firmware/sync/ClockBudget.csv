@@ -1,0 +1,18 @@
+quantity,available,allowance,residual,unit,status
+XO high/low,3.999788,0.5,3.499788,ns,HOLD
+internal maximum Q+route+setup,9.803922,1.268,8.535922,ns,HOLD
+internal minimum Q+route needed above hold,0,1.268,-1.268,ns,HOLD
+Schmitt high at 3.0 V test,2.5,2.0,0.5,V,HOLD
+Schmitt low at 3.0 V test,0.8,0.4,0.4,V,HOLD
+SYNCIN DC high,2.735,2.0,0.735,V,HOLD
+SYNCIN DC low,1.0,0.4,0.6,V,HOLD
+SYNCIN min before trace effects,242.546751,100,142.546751,ns,HOLD
+SYNCIN max before trace effects,500,257.4532507022872,242.546749,ns,HOLD
+FB min after logic and capture,216.3,200,16.3,ns,HOLD
+FB max after logic and capture,420,393.7,26.3,ns,HOLD
+programmable dead time high,200,174.36800000000002,25.632,ns,HOLD
+programmed gap less 70 ns error,171.232,85,86.232,ns,HOLD
+programmed gap less 170 ns error,171.232,185,-13.768,ns,HOLD
+free oscillator low edge at 100 kHz,99.9947,88.0,11.9947,kHz,HOLD
+free oscillator high edge at 100 kHz,108.0,100.00530028091488,7.9947,kHz,HOLD
+64 launch settling minimum,636.766251,500,136.766251,us,HOLD
