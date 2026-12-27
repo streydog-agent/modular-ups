@@ -236,6 +236,19 @@ def main():
     retired = changes(parts)
     record('Population.csv', 'Project Ref Type Previous Compact_old Compact_new Variant Reason Status',
            population(parts, retired), args.write)
+    # The as-seated mechanical population remains a separate review layer.
+    # Apply the B1 omissions on generated projects and verify each drop-in
+    # change against the independently emitted schematic position register.
+    checked = set()
+    for r in read(HERE / 'BridgeDelta.csv'):
+        board, ref = r['Board'], r['Ref']
+        if r['Action']=='DNP':
+            assert parts[board,ref][1] and ref not in retired[board]
+            retired[board][ref] = r['Role']
+        elif r['Action']=='RETUNE':
+            assert ref not in retired[board] and native.BRIDGE[board][ref][1] == r['MPN']
+            checked.add((board,ref))
+    assert checked == {(b,r) for b in native.BRIDGE for r in native.BRIDGE[b]}
     print('HOLD. Retired', sum(map(len, retired.values())), 'references including 63 known supplies and the coil RFQ')
     terminals()
     record('Limits.csv', 'Case Corner Vref_V Trip_V Trip_A Old_nom_V Old_nom_A Status', limits(), args.write)

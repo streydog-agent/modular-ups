@@ -23,7 +23,7 @@ The [selected window calculation](SharedHead/Windows.csv) includes revised Contr
 
 ## What changes at a station
 
-The [station drawing](../drawings/SharedStation-Schematic.pdf) shows the functional pin assignments. X blocks require implementation. Each station keeps its two PCBs, Power and Control. The [population changes](Assembly/Population.csv) and [wiring changes](Assembly/Handoff.csv) apply to the earlier board and interface inputs. Old cable maps, auxiliary package gauges and M07 to K90011 no longer define the installation. The [derived FreeCAD review](../../mechanical/Shared.md) checks package envelopes and short P3–P6 conductor sections. Both [T19 return trials](../../mechanical/reports/SharedReturn.csv) hit obstructions in the retained geometry. The formed strip clears only after reducing two reserved volumes on a trial copy. The P2 bond, keyed connectors, wiring and distribution host still require design and qualification.
+The [station drawing](../drawings/SharedStation-Schematic.pdf) shows the functional pin assignments. The [B1 station protection](../bridge/README.md) expands X9632, X9602–3 and X9612–3. Other functional X blocks still need implementation. Each station keeps its two PCBs, Power and Control. The [population changes](Assembly/Population.csv) and [wiring changes](Assembly/Handoff.csv) apply to the earlier board and interface inputs. Old cable maps, auxiliary package gauges and M07 to K90011 no longer define the installation. The [derived FreeCAD review](../../mechanical/Shared.md) checks package envelopes and short P3–P6 conductor sections. Both [T19 return trials](../../mechanical/reports/SharedReturn.csv) hit obstructions in the retained geometry. The formed strip clears only after reducing two reserved volumes on a trial copy. The P2 bond, keyed connectors, wiring and distribution host still require design and qualification.
 
 * **Permanent negative.** J104.2 stays on STN_RET_HIGH_CURRENT. K90011, its command and its contact indication are removed. X9661.3 is a high-impedance P2 sense input. An independent end-to-end continuity witness remains unresolved. P2 current can reverse or cancel even with all three stations connected. Keep sensing, communication, shields, test equipment and mounting metal out of that return path.
 * **Battery boundary.** R9670 at J101 measures the combined current before the cold branch splits off. Both poles on the main path still pass through X9630, K8101 and K90008. Keep raw negatives separate. X9633 must prove all four contacts independently. K401 precharges and K402 bypasses. K501 and the local and tee switches still require independent proof and interruption. Keep [F501 and F1101](../interfaces/README.md#station-fuses) on either side of J104.1. A stopped station may still see bus energy.
@@ -53,6 +53,7 @@ Run from the repository root with Python 3.11+ and assertions enabled.
 
 ~~~sh
 python3 -B electronics/distribution/check.py
+python3 -B electronics/bridge/check.py
 python3 -B electronics/distribution/SharedHead/windows.py --check
 python3 -B electronics/distribution/Assembly/build.py --check
 make electronics

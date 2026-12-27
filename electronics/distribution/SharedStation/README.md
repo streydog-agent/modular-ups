@@ -1,6 +1,10 @@
-# Battery tap S4 · #78
+# Shared station · B1 and S4
 
-**Design hold. Zero units, zero electrical energy.** The same three tap sheets appear in every station. They replace the S2 functional symbols X9671 and X9672. Open [SharedStation.kicad_pro](SharedStation.kicad_pro) or the [four-page print](../../drawings/SharedStation-Schematic.pdf). R97700 and R97701 are physical **DNP** breaks in the two positive switch enables. Keep their paste and population absent. Do not bridge either one. The drawing is a component-level review, with package selections but no qualified footprints, routing, harnesses, software image, contact tooling or safety release.
+**HOLD · no energized hardware.** [B1](../../bridge/README.md) expands the power stage and local inhibit functions on [BridgeCore](BridgeCore.kicad_sch), [BridgeHalt](BridgeHalt.kicad_sch), [BridgeGuardA](BridgeGuardA.kicad_sch), [BridgeGuardB](BridgeGuardB.kicad_sch) and [BridgeStores](BridgeStores.kicad_sch). Read the [position changes](../Assembly/BridgeDelta.csv) once per physical board, including all five omissions. [Bridge pins](BridgePins.csv) cover every numbered terminal. [Bridge parts](BridgeParts.csv) lists package quantities separately from the S4 tap below. Each station retains Power and Control only.
+
+## Battery tap S4 · #78
+
+**Design hold. Zero units, zero electrical energy.** The same three tap sheets appear in every station. They replace the S2 functional symbols X9671 and X9672. Open [SharedStation.kicad_pro](SharedStation.kicad_pro) or the [nine-sheet print](../../drawings/SharedStation-Schematic.pdf). R97700 and R97701 are physical **DNP** breaks in the two positive switch enables. Keep their paste and population absent. Do not bridge either one. The drawing is a component-level review, with package selections but no qualified footprints, routing, harnesses, software image, contact tooling or safety release.
 
 The [desk checks](../../../verification/tap/README.md) include adverse cases, failed margins and placement estimates. [Parts](Parts.csv) counts two silver contacts per station. The matching moving contacts and [TapWitness](../SharedHead/TapWitness.kicad_sch) belong to the head. K9671 is the two-pole mechanical function of the single J9671/J91005 joint. No second connector or separate K9671 hardware is fitted. Add the [housing and plug hardware](Hardware.csv) and exactly one [captive key](Key.csv) per eligible pack. No new board. The head still supplies all four shared rails. The pack-side interrupter needs its own private bias while those rails are absent.
 

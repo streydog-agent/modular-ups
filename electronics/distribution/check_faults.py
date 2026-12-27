@@ -169,6 +169,19 @@ def transfer_contract():
                 yield row['Ref'] + '.' + (pad or str(pos)), (row['Sheet'] + '.kicad_sch', net)
 
 
+def bridge_contract():
+    source = Path(__file__).parent / 'SharedStation/BridgePins.csv'
+    with source.open(encoding='utf8', newline='') as stream:
+        for row in csv.DictReader(stream):
+            for entry in row['Pin_order'].split():
+                pad, signal = entry.split('=')
+                yield row['Ref'] + '.' + pad, (row['Sheet'] + '.kicad_sch', signal)
+
+
+BRIDGE = dict(bridge_contract())
+BRIDGE_PAGES = {'BridgeCore', 'BridgeHalt', 'BridgeGuardA', 'BridgeGuardB', 'BridgeStores'}
+STATION_PAGES = BRIDGE_PAGES | (TAP.keys() - {'TapWitness'})
+assert {Path(v[0]).stem for v in BRIDGE.values()} == BRIDGE_PAGES
 TRANSFER = dict(transfer_contract())
 TRANSFER_IC = {key.split('.')[0] for key in TRANSFER if key.startswith('U')}
 
@@ -202,10 +215,15 @@ def verify(pins):
     assert pins['NT91001.1'].value == 'Rated return bond'
     for k, p in pins.items():
         if p.project == 'SharedStation':
-            assert p.sheet == 'SharedStation.kicad_sch' or p.sheet.removesuffix('.kicad_sch') in TAP.keys() - {'TapWitness'}, k
+            assert p.sheet == 'SharedStation.kicad_sch' or p.sheet.removesuffix('.kicad_sch') in STATION_PAGES, k
             assert p.dnp == str(int(p.ref in OPEN_STATION)), k
         elif p.sheet == 'SharedHead.kicad_sch':
             assert p.dnp == '0', k
+    for name in ('F90010', 'F90011'):
+        assert pins[name + '.1'].value == '0451.375MRL'
+    actual = {k: (p.sheet, 'NC' if p.kind.endswith('+no_connect') else p.net)
+              for k,p in pins.items() if p.project == 'SharedStation' and p.sheet.startswith('Bridge')}
+    assert actual == BRIDGE, sorted(actual.items() ^ BRIDGE.items())[:6]
     for link in ('F501', 'F1101'):
         assert pins[link + '.1'].value == '10 A  /  FH' + link[1:]
     check_sources(pins, nets)
@@ -336,6 +354,12 @@ def challenge(pins):
             if not pins[key].kind.endswith('+no_connect'):
                 reject({key: pins[key]._replace(net='OPEN')})
     for key, other in [
+        ('U501.6', 'CAP_P'), ('U501.39', 'PWM_DRV'), ('R580.1', 'CAP_P'), ('R581.2', '/HV_LOCAL'),
+        ('D507.3', '/HV_LOCAL'), ('D99002.2', '/BridgeGuardA/DUMP_D_A'),
+        ('C552.1', '/LV_FAST'), ('C553.2', '/BOOST_IN'), ('C554.1', '/BridgeStores/CAP_P'),
+        ('U99000.8', '/F_OVP5_B'), ('U99100.15', S), ('U7814.11', '/BridgeGuardA/FAST'),
+        ('K90007.3', '/HV_LOCAL'), ('K90012.3', '/BridgeStores/CAP_P'),
+        ('U99210.5', 'BR_STOP_2'), ('U99220.5', S), ('Q99310.1', 'BR_GO_B'), ('Q99343.3', 'BR_COMP2'),
         ('U91001.3', H), ('J91005.2', H), ('Q91104.5', H), ('Q91204.5', H),
         ('R2504.2', 'PRI_RET'), ('U91371.3', 'RUN12'), ('U91373.1', 'SYS12'),
         ('U91011.11', 'COLD_READY'), ('U91373.12', '/COLD_OPEN'), ('Q91102.4', 'LOCK_COLD'),

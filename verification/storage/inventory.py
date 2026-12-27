@@ -48,6 +48,16 @@ def parse(location,links=False):
              for p in rows(EL/'interfaces/Parts.csv')}
     pop = {(p['Project'],p['Ref']):int(p['Compact_new'])
            for p in rows(EL/'distribution/Assembly/Population.csv')}
+    # Count each physical station store once. Preserve the old Power/Control
+    # and I1 pins at zero copies as an explicit counterexample to substitution.
+    bridge = {}
+    for row in rows(EL/'distribution/Assembly/BridgeDelta.csv'):
+        if row['Input'] and row['Action'] in ('SUPERSEDE','RETUNE','DNP','PORT'):
+            pop[row['Input'],row['Ref']] = 0
+        if row['Action'] not in ('ALIAS','DNP'):
+            count = 3 if row['Action']=='PORT' else int(row['Compact_qty'])
+            bridge[row['Ref']] = count
+            pop['SharedStation',row['Ref']] = count
     for xml in sorted(location.glob('*.xml')):
         sch = ET.parse(xml).getroot()
         nets = defaultdict(dict)
@@ -58,7 +68,9 @@ def parse(location,links=False):
             ref = comp.get('ref')
             proj = xml.stem
             if links:
-                if proj not in KEYS or not re.fullmatch(KEYS[proj],ref):
+                if proj=='SharedStation' and ref in bridge:
+                    pass
+                elif proj not in KEYS or not re.fullmatch(KEYS[proj],ref):
                     continue
             elif not re.fullmatch(r'(C|L|FB)\d+',ref):
                 continue
@@ -91,7 +103,10 @@ def decode(part):
         nominal = {'L501':10.,'L502':10.,'L91701':4.7}.get(ref)
         upper = 11. if ref in ('L501','L502') else None
         return 'L',1,nominal,None,upper
-    if p == 'Power' and ref=='C502':
+    if p == 'SharedStation' and ref in ('C552','C553','C554','C555'):
+        assert value=='56u 80V'
+        return 'GYC',1,56.,56*.8*.70,56*1.2*1.30
+    if p in ('Power','SharedStation') and ref=='C502':
         return 'APL90',1,820.,820*.8*.85,820*1.2*1.15
     if p == 'Bank':
         assert value == '6800u 80V'
@@ -107,6 +122,8 @@ def decode(part):
     if p in ('SharedHead','SharedStation') and ref in ('C9690','C9691','C97302'):
         assert 'C0G' in value
         return 'C0G_trial',1,v,v*.94,v*1.06
+    if p=='SharedStation' and 'C0G' in value:
+        return 'C0G_trial',1,v,v*.90,v*1.10
     if p in ('SharedHead','Inverter') and ref.startswith(('C91','C986','C987','C988')) and 'C0G' in value:
         return 'C0G_trial',1,v,v*.90,v*1.10
     return 'ceramic_trial',1,v,0.,v*1.20*1.15
@@ -114,6 +131,12 @@ def decode(part):
 
 def stress(pair):
     p,a,b = pair
+    if p=='SharedStation':
+        if a in ('F_OVP5_A','F_OVP5_B','OVP5_A','OVP5_B','BridgeStores/CAP_P',
+                 'BridgeCore/CSA_PROT','BridgeCore/CSA2_PROT'):
+            return 52.5  # rail cross-feed or an open Kelvin/shunt leg, no withstand credit
+        if a.startswith(('BR_LOW_','BR_COMP','BridgeCore/COMP_X')) or a.endswith('/VDR'):
+            return 13.
     if p=='Inverter' and a not in ('FABST','FBBST'):
         return 13.0 if a=='MON_PLUS' else 5.5  # wrong legacy supply applied at J405, window not proved
     if p=='SharedHead' and (a.startswith('HeadIO/') or a in ('METER_3V3','MON_5V')):

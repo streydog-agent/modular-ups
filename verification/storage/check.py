@@ -93,6 +93,26 @@ def review(tab):
     assert links['Inverter','U98712']['pins'].endswith('3=INV48_N 4=DRAIN_A_R')
     assert links['Inverter','U98713']['pins'].endswith('3=INV48_N 4=DRAIN_B_R')
     assert links['Power','R580']['pins'].endswith('4=CAP_P')
+    assert links['Power','R580']['copies']=='0'
+    for r in ('R580','R581'):
+        cur = links['SharedStation',r]
+        assert cur['pins']=='1=HV_LOCAL 2=BridgeStores/CAP_P' and cur['copies']=='3'
+    assert links['SharedStation','K90007']['pins'].endswith('3=BridgeStores/CAP_P 4=BridgeStores/CAN_BLEED')
+    assert links['SharedStation','K90012']['pins'].endswith('3=HV_LOCAL 4=BridgeStores/LOCAL_BLEED')
+    for j,side in enumerate('AB'):
+        ef = links['SharedStation',f'U99{j}00']['pins'].split()
+        assert {f'8=F_OVP5_{side}', f'9=F_OVP5_{side}', f'23=OVP5_{side}', f'24=OVP5_{side}',
+                f'25=BridgeGuard{side}/RTN', '17=STN_RET_HIGH_CURRENT'} <= set(ef)
+    singles = ('C502','C551','C552','C553','C554','C555','C8223','C516','C616',
+               'C517','C520','L501','L502',*(f'C{i}' for i in range(504,510)))
+    for ref in singles:
+        part, = [r for r in tab['Pins'] if r['ref']==ref and int(r['copies'])]
+        assert part['project']=='SharedStation' and part['copies']=='3'
+    for net,items,volts in [('BridgeStores/CAP_P',{'C502'},52.5), ('BOOST_IN',{'C551','C552','C553'},31.5),
+                            ('HV_LOCAL',{'C554','C555','C504','C509'},52.5)]:
+        pair, = [r for r in tab['Islands'] if r['project']=='SharedStation' and
+                 r['pin1']==net and r['pin2']=='STN_RET_HIGH_CURRENT']
+        assert pair['trial_V']==volts and items<=set(pair['refs'].split()) and pair['copies']==3
     assert links['SharedStation','J9671']['pins']=='1=StartTap/TAP_OUT 2=StartTap/PRESS_N'
     assert links['SharedHead','R9682']['pins']=='1=START_P 2=START_N'
     assert links['SharedHead','Q91120']['pins']=='1=START_N 2=START_P 3=ColdSwitch/DEPL'

@@ -3257,6 +3257,1057 @@ SharedHead,TapWitness.kicad_sch,U97325,5,2A,input,/TapWitness/PX_DATA,SN74LVC2G0
 SharedHead,TapWitness.kicad_sch,U97325,6,2B,input,/CTRL_3V3,SN74LVC2G08DCTR,0
 SharedHead,TapWitness.kicad_sch,U97325,7,1Y,output,/H_POST_RX,SN74LVC2G08DCTR,0
 SharedHead,TapWitness.kicad_sch,U97325,8,VCC,power_in,/CTRL_3V3,SN74LVC2G08DCTR,0
+SharedStation,BridgeCore.kicad_sch,C514,1,1,passive,BR_SS,22n 50V,0
+SharedStation,BridgeCore.kicad_sch,C514,2,2,passive,BR_AGND,22n 50V,0
+SharedStation,BridgeCore.kicad_sch,C516,1,1,passive,/BridgeCore/COMP_X,330n 50V,0
+SharedStation,BridgeCore.kicad_sch,C516,2,2,passive,BR_AGND,330n 50V,0
+SharedStation,BridgeCore.kicad_sch,C517,1,1,passive,BR_COMP1,1n C0G,0
+SharedStation,BridgeCore.kicad_sch,C517,2,2,passive,BR_AGND,1n C0G,0
+SharedStation,BridgeCore.kicad_sch,C520,1,1,passive,BR_COMP2,1n C0G,0
+SharedStation,BridgeCore.kicad_sch,C520,2,2,passive,BR_AGND,1n C0G,0
+SharedStation,BridgeCore.kicad_sch,C521,1,1,passive,/BridgeCore/CSA_PROT,100n 50V,0
+SharedStation,BridgeCore.kicad_sch,C521,2,2,passive,/BridgeCore/CSB_PROT,100n 50V,0
+SharedStation,BridgeCore.kicad_sch,C601,1,1,passive,BR_ISETA,220p C0G,0
+SharedStation,BridgeCore.kicad_sch,C601,2,2,passive,BR_AGND,220p C0G,0
+SharedStation,BridgeCore.kicad_sch,C616,1,1,passive,/BridgeCore/COMP_X2,330n 50V,0
+SharedStation,BridgeCore.kicad_sch,C616,2,2,passive,BR_AGND,330n 50V,0
+SharedStation,BridgeCore.kicad_sch,C621,1,1,passive,/BridgeCore/CSA2_PROT,100n 50V,0
+SharedStation,BridgeCore.kicad_sch,C621,2,2,passive,/BridgeCore/CSB2_PROT,100n 50V,0
+SharedStation,BridgeCore.kicad_sch,C8223,1,1,passive,/BridgeCore/CMD_F,100n 50V,0
+SharedStation,BridgeCore.kicad_sch,C8223,2,2,passive,BR_AGND,100n 50V,0
+SharedStation,BridgeCore.kicad_sch,C99210,1,1,passive,BR_LOW_1,4u7 25V,0
+SharedStation,BridgeCore.kicad_sch,C99210,2,2,passive,/STN_RET_HIGH_CURRENT,4u7 25V,0
+SharedStation,BridgeCore.kicad_sch,C99211,1,1,passive,BR_LOW_1,100n 50V,0
+SharedStation,BridgeCore.kicad_sch,C99211,2,2,passive,/STN_RET_HIGH_CURRENT,100n 50V,0
+SharedStation,BridgeCore.kicad_sch,C99220,1,1,passive,BR_LOW_2,4u7 25V,0
+SharedStation,BridgeCore.kicad_sch,C99220,2,2,passive,/STN_RET_HIGH_CURRENT,4u7 25V,0
+SharedStation,BridgeCore.kicad_sch,C99221,1,1,passive,BR_LOW_2,100n 50V,0
+SharedStation,BridgeCore.kicad_sch,C99221,2,2,passive,/STN_RET_HIGH_CURRENT,100n 50V,0
+SharedStation,BridgeCore.kicad_sch,D502,1,K,passive,/BridgeCore/SW1,SMCJ54A,0
+SharedStation,BridgeCore.kicad_sch,D502,2,A,passive,/STN_RET_HIGH_CURRENT,SMCJ54A,0
+SharedStation,BridgeCore.kicad_sch,D507,1,NC,passive+no_connect,unconnected-(D507-NC-Pad1),STTH8R04G,0
+SharedStation,BridgeCore.kicad_sch,D507,2,K,passive,/HV_LOCAL,STTH8R04G,0
+SharedStation,BridgeCore.kicad_sch,D507,3,A,passive,/LEG_H,STTH8R04G,0
+SharedStation,BridgeCore.kicad_sch,D602,1,K,passive,/BridgeCore/SW2,SMCJ54A,0
+SharedStation,BridgeCore.kicad_sch,D602,2,A,passive,/STN_RET_HIGH_CURRENT,SMCJ54A,0
+SharedStation,BridgeCore.kicad_sch,L501,1,1,passive,/BridgeCore/L1_IN,10uH direct,0
+SharedStation,BridgeCore.kicad_sch,L501,2,2,passive,/BridgeCore/SW1,10uH direct,0
+SharedStation,BridgeCore.kicad_sch,L502,1,1,passive,/BridgeCore/L2_IN,10uH direct,0
+SharedStation,BridgeCore.kicad_sch,L502,2,2,passive,/BridgeCore/SW2,10uH direct,0
+SharedStation,BridgeCore.kicad_sch,Q502,1,S1,passive,/STN_RET_HIGH_CURRENT,BSC035N10NS5,0
+SharedStation,BridgeCore.kicad_sch,Q502,2,S2,passive,/STN_RET_HIGH_CURRENT,BSC035N10NS5,0
+SharedStation,BridgeCore.kicad_sch,Q502,3,S3,passive,/STN_RET_HIGH_CURRENT,BSC035N10NS5,0
+SharedStation,BridgeCore.kicad_sch,Q502,4,G,passive,/BridgeCore/GL,BSC035N10NS5,0
+SharedStation,BridgeCore.kicad_sch,Q502,5,D,passive,/BridgeCore/SW1,BSC035N10NS5,0
+SharedStation,BridgeCore.kicad_sch,Q503,1,S1,passive,/BridgeCore/SW1,BSC035N10NS5,0
+SharedStation,BridgeCore.kicad_sch,Q503,2,S2,passive,/BridgeCore/SW1,BSC035N10NS5,0
+SharedStation,BridgeCore.kicad_sch,Q503,3,S3,passive,/BridgeCore/SW1,BSC035N10NS5,0
+SharedStation,BridgeCore.kicad_sch,Q503,4,G,passive,/BridgeCore/GH,BSC035N10NS5,0
+SharedStation,BridgeCore.kicad_sch,Q503,5,D,passive,/LEG_H,BSC035N10NS5,0
+SharedStation,BridgeCore.kicad_sch,Q602,1,S1,passive,/STN_RET_HIGH_CURRENT,BSC035N10NS5,0
+SharedStation,BridgeCore.kicad_sch,Q602,2,S2,passive,/STN_RET_HIGH_CURRENT,BSC035N10NS5,0
+SharedStation,BridgeCore.kicad_sch,Q602,3,S3,passive,/STN_RET_HIGH_CURRENT,BSC035N10NS5,0
+SharedStation,BridgeCore.kicad_sch,Q602,4,G,passive,/BridgeCore/GL2,BSC035N10NS5,0
+SharedStation,BridgeCore.kicad_sch,Q602,5,D,passive,/BridgeCore/SW2,BSC035N10NS5,0
+SharedStation,BridgeCore.kicad_sch,Q603,1,S1,passive,/BridgeCore/SW2,BSC035N10NS5,0
+SharedStation,BridgeCore.kicad_sch,Q603,2,S2,passive,/BridgeCore/SW2,BSC035N10NS5,0
+SharedStation,BridgeCore.kicad_sch,Q603,3,S3,passive,/BridgeCore/SW2,BSC035N10NS5,0
+SharedStation,BridgeCore.kicad_sch,Q603,4,G,passive,/BridgeCore/GH2,BSC035N10NS5,0
+SharedStation,BridgeCore.kicad_sch,Q603,5,D,passive,/LEG_H,BSC035N10NS5,0
+SharedStation,BridgeCore.kicad_sch,R512,1,1,passive,/BridgeCore/RISE1,2R2,0
+SharedStation,BridgeCore.kicad_sch,R512,2,2,passive,/BridgeCore/GL,2R2,0
+SharedStation,BridgeCore.kicad_sch,R513,1,1,passive,/BridgeCore/HO1,2R2,0
+SharedStation,BridgeCore.kicad_sch,R513,2,2,passive,/BridgeCore/GH,2R2,0
+SharedStation,BridgeCore.kicad_sch,R514,1,1,passive,/BridgeCore/GL,10k,0
+SharedStation,BridgeCore.kicad_sch,R514,2,2,passive,/STN_RET_HIGH_CURRENT,10k,0
+SharedStation,BridgeCore.kicad_sch,R515,1,1,passive,/BridgeCore/GH,10k,0
+SharedStation,BridgeCore.kicad_sch,R515,2,2,passive,/BridgeCore/SW1,10k,0
+SharedStation,BridgeCore.kicad_sch,R528,1,1,passive,BR_COMP1,196R,0
+SharedStation,BridgeCore.kicad_sch,R528,2,2,passive,/BridgeCore/COMP_X,196R,0
+SharedStation,BridgeCore.kicad_sch,R529,1,1,passive,BR_AGND,0R,0
+SharedStation,BridgeCore.kicad_sch,R529,2,2,passive,/STN_RET_HIGH_CURRENT,0R,0
+SharedStation,BridgeCore.kicad_sch,R571,1,1,passive,/BridgeCore/A1_K,1R,0
+SharedStation,BridgeCore.kicad_sch,R571,2,2,passive,/BridgeCore/CSA_PROT,1R,0
+SharedStation,BridgeCore.kicad_sch,R572,1,1,passive,/BridgeCore/B1_K,1R,0
+SharedStation,BridgeCore.kicad_sch,R572,2,2,passive,/BridgeCore/CSB_PROT,1R,0
+SharedStation,BridgeCore.kicad_sch,R591,1,I1,passive,/L_IN,5m • 4T,0
+SharedStation,BridgeCore.kicad_sch,R591,2,E2,passive,/BridgeCore/B1_K,5m • 4T,0
+SharedStation,BridgeCore.kicad_sch,R591,3,E1,passive,/BridgeCore/A1_K,5m • 4T,0
+SharedStation,BridgeCore.kicad_sch,R591,4,I2,passive,/BridgeCore/L1_IN,5m • 4T,0
+SharedStation,BridgeCore.kicad_sch,R592,1,I1,passive,/L_IN,5m • 4T,0
+SharedStation,BridgeCore.kicad_sch,R592,2,E2,passive,/BridgeCore/B2_K,5m • 4T,0
+SharedStation,BridgeCore.kicad_sch,R592,3,E1,passive,/BridgeCore/A2_K,5m • 4T,0
+SharedStation,BridgeCore.kicad_sch,R592,4,I2,passive,/BridgeCore/L2_IN,5m • 4T,0
+SharedStation,BridgeCore.kicad_sch,R612,1,1,passive,/BridgeCore/RISE2,2R2,0
+SharedStation,BridgeCore.kicad_sch,R612,2,2,passive,/BridgeCore/GL2,2R2,0
+SharedStation,BridgeCore.kicad_sch,R613,1,1,passive,/BridgeCore/HO2,2R2,0
+SharedStation,BridgeCore.kicad_sch,R613,2,2,passive,/BridgeCore/GH2,2R2,0
+SharedStation,BridgeCore.kicad_sch,R614,1,1,passive,/BridgeCore/GL2,10k,0
+SharedStation,BridgeCore.kicad_sch,R614,2,2,passive,/STN_RET_HIGH_CURRENT,10k,0
+SharedStation,BridgeCore.kicad_sch,R615,1,1,passive,/BridgeCore/GH2,10k,0
+SharedStation,BridgeCore.kicad_sch,R615,2,2,passive,/BridgeCore/SW2,10k,0
+SharedStation,BridgeCore.kicad_sch,R628,1,1,passive,BR_COMP2,196R,0
+SharedStation,BridgeCore.kicad_sch,R628,2,2,passive,/BridgeCore/COMP_X2,196R,0
+SharedStation,BridgeCore.kicad_sch,R671,1,1,passive,/BridgeCore/A2_K,1R,0
+SharedStation,BridgeCore.kicad_sch,R671,2,2,passive,/BridgeCore/CSA2_PROT,1R,0
+SharedStation,BridgeCore.kicad_sch,R672,1,1,passive,/BridgeCore/B2_K,1R,0
+SharedStation,BridgeCore.kicad_sch,R672,2,2,passive,/BridgeCore/CSB2_PROT,1R,0
+SharedStation,BridgeCore.kicad_sch,R8221,1,1,passive,/BridgeCore/CMD_CHOP,3k92,0
+SharedStation,BridgeCore.kicad_sch,R8221,2,2,passive,/BridgeCore/CMD_F,3k92,0
+SharedStation,BridgeCore.kicad_sch,R99210,1,1,passive,/V10_AUX,2R2,0
+SharedStation,BridgeCore.kicad_sch,R99210,2,2,passive,BR_LOW_1,2R2,0
+SharedStation,BridgeCore.kicad_sch,R99211,1,1,passive,/BridgeCore/FALL1,0R,0
+SharedStation,BridgeCore.kicad_sch,R99211,2,2,passive,/BridgeCore/GL,0R,0
+SharedStation,BridgeCore.kicad_sch,R99212,1,1,passive,/BridgeCore/LO1,10k,0
+SharedStation,BridgeCore.kicad_sch,R99212,2,2,passive,/STN_RET_HIGH_CURRENT,10k,0
+SharedStation,BridgeCore.kicad_sch,R99220,1,1,passive,/V10_AUX,2R2,0
+SharedStation,BridgeCore.kicad_sch,R99220,2,2,passive,BR_LOW_2,2R2,0
+SharedStation,BridgeCore.kicad_sch,R99221,1,1,passive,/BridgeCore/FALL2,0R,0
+SharedStation,BridgeCore.kicad_sch,R99221,2,2,passive,/BridgeCore/GL2,0R,0
+SharedStation,BridgeCore.kicad_sch,R99222,1,1,passive,/BridgeCore/LO2,10k,0
+SharedStation,BridgeCore.kicad_sch,R99222,2,2,passive,/STN_RET_HIGH_CURRENT,10k,0
+SharedStation,BridgeCore.kicad_sch,U501,1,CSA2,passive,/BridgeCore/CSA2_PROT,LM5170-Q1,0
+SharedStation,BridgeCore.kicad_sch,U501,10,UVLO,passive,/BridgeCore/UVLO_D,LM5170-Q1,0
+SharedStation,BridgeCore.kicad_sch,U501,11,COMP2,passive,BR_COMP2,LM5170-Q1,0
+SharedStation,BridgeCore.kicad_sch,U501,12,SS,passive,BR_SS,LM5170-Q1,0
+SharedStation,BridgeCore.kicad_sch,U501,13,SW2,passive,/BridgeCore/SW2,LM5170-Q1,0
+SharedStation,BridgeCore.kicad_sch,U501,14,HB2,passive,/BridgeCore/HB2,LM5170-Q1,0
+SharedStation,BridgeCore.kicad_sch,U501,15,HO2,passive,/BridgeCore/HO2,LM5170-Q1,0
+SharedStation,BridgeCore.kicad_sch,U501,16,NC,passive+no_connect,unconnected-(U501-NC-Pad16),LM5170-Q1,0
+SharedStation,BridgeCore.kicad_sch,U501,17,LO2,passive,/BridgeCore/LO2,LM5170-Q1,0
+SharedStation,BridgeCore.kicad_sch,U501,18,PGND,passive,/STN_RET_HIGH_CURRENT,LM5170-Q1,0
+SharedStation,BridgeCore.kicad_sch,U501,19,VCC,passive,/V10_AUX,LM5170-Q1,0
+SharedStation,BridgeCore.kicad_sch,U501,2,CSB2,passive,/BridgeCore/CSB2_PROT,LM5170-Q1,0
+SharedStation,BridgeCore.kicad_sch,U501,20,LO1,passive,/BridgeCore/LO1,LM5170-Q1,0
+SharedStation,BridgeCore.kicad_sch,U501,21,NC,passive+no_connect,unconnected-(U501-NC-Pad21),LM5170-Q1,0
+SharedStation,BridgeCore.kicad_sch,U501,22,HO1,passive,/BridgeCore/HO1,LM5170-Q1,0
+SharedStation,BridgeCore.kicad_sch,U501,23,HB1,passive,/BridgeCore/HB1,LM5170-Q1,0
+SharedStation,BridgeCore.kicad_sch,U501,24,SW1,passive,/BridgeCore/SW1,LM5170-Q1,0
+SharedStation,BridgeCore.kicad_sch,U501,25,OVPB,passive,/BridgeCore/OVPB,LM5170-Q1,0
+SharedStation,BridgeCore.kicad_sch,U501,26,COMP1,passive,BR_COMP1,LM5170-Q1,0
+SharedStation,BridgeCore.kicad_sch,U501,27,nFAULT,passive,/BridgeCore/NFAULT_D,LM5170-Q1,0
+SharedStation,BridgeCore.kicad_sch,U501,28,RAMP1,passive,/BridgeCore/RAMP1,LM5170-Q1,0
+SharedStation,BridgeCore.kicad_sch,U501,29,OPT,passive,/BridgeCore/VCCA_D,LM5170-Q1,0
+SharedStation,BridgeCore.kicad_sch,U501,3,NC,passive+no_connect,unconnected-(U501-NC-Pad3),LM5170-Q1,0
+SharedStation,BridgeCore.kicad_sch,U501,30,IPK,passive,/BridgeCore/IPK,LM5170-Q1,0
+SharedStation,BridgeCore.kicad_sch,U501,31,VCCA,passive,/BridgeCore/VCCA_D,LM5170-Q1,0
+SharedStation,BridgeCore.kicad_sch,U501,32,NC,passive+no_connect,unconnected-(U501-NC-Pad32),LM5170-Q1,0
+SharedStation,BridgeCore.kicad_sch,U501,33,BRKS,passive,/BridgeCore/BRKS,LM5170-Q1,0
+SharedStation,BridgeCore.kicad_sch,U501,34,BRKG,passive,/BridgeCore/BRKG,LM5170-Q1,0
+SharedStation,BridgeCore.kicad_sch,U501,35,CSB1,passive,/BridgeCore/CSB_PROT,LM5170-Q1,0
+SharedStation,BridgeCore.kicad_sch,U501,36,CSA1,passive,/BridgeCore/CSA_PROT,LM5170-Q1,0
+SharedStation,BridgeCore.kicad_sch,U501,37,IOUT1,passive,/BridgeCore/IOUT1,LM5170-Q1,0
+SharedStation,BridgeCore.kicad_sch,U501,38,IOUT2,passive,/BridgeCore/IOUT2,LM5170-Q1,0
+SharedStation,BridgeCore.kicad_sch,U501,39,EN1,passive,BR_EN,LM5170-Q1,0
+SharedStation,BridgeCore.kicad_sch,U501,4,VINX,passive,/BridgeCore/VINX,LM5170-Q1,0
+SharedStation,BridgeCore.kicad_sch,U501,40,SYNCIN,passive,/BridgeCore/SYNCIN,LM5170-Q1,0
+SharedStation,BridgeCore.kicad_sch,U501,41,SYNCOUT,passive,/BridgeCore/SYNCOUT,LM5170-Q1,0
+SharedStation,BridgeCore.kicad_sch,U501,42,ISETD,passive,BR_AGND,LM5170-Q1,0
+SharedStation,BridgeCore.kicad_sch,U501,43,EN2,passive,BR_EN,LM5170-Q1,0
+SharedStation,BridgeCore.kicad_sch,U501,44,DIR,passive,BR_AGND,LM5170-Q1,0
+SharedStation,BridgeCore.kicad_sch,U501,45,ISETA,passive,BR_ISETA,LM5170-Q1,0
+SharedStation,BridgeCore.kicad_sch,U501,46,AGND,passive,BR_AGND,LM5170-Q1,0
+SharedStation,BridgeCore.kicad_sch,U501,47,OSC,passive,/BridgeCore/OSC_D,LM5170-Q1,0
+SharedStation,BridgeCore.kicad_sch,U501,48,DT,passive,/BridgeCore/DT_D,LM5170-Q1,0
+SharedStation,BridgeCore.kicad_sch,U501,49,EP,passive,/STN_RET_HIGH_CURRENT,LM5170-Q1,0
+SharedStation,BridgeCore.kicad_sch,U501,5,NC,passive+no_connect,unconnected-(U501-NC-Pad5),LM5170-Q1,0
+SharedStation,BridgeCore.kicad_sch,U501,6,HV,passive,/HV_LOCAL,LM5170-Q1,0
+SharedStation,BridgeCore.kicad_sch,U501,7,NC,passive+no_connect,unconnected-(U501-NC-Pad7),LM5170-Q1,0
+SharedStation,BridgeCore.kicad_sch,U501,8,RAMP2,passive,/BridgeCore/RAMP2,LM5170-Q1,0
+SharedStation,BridgeCore.kicad_sch,U501,9,OVPA,passive,/BridgeCore/OVPA,LM5170-Q1,0
+SharedStation,BridgeCore.kicad_sch,U99210,1,VDD,passive,BR_LOW_1,UCC27511A,0
+SharedStation,BridgeCore.kicad_sch,U99210,2,OUTH,output,/BridgeCore/RISE1,UCC27511A,0
+SharedStation,BridgeCore.kicad_sch,U99210,3,OUTL,output,/BridgeCore/FALL1,UCC27511A,0
+SharedStation,BridgeCore.kicad_sch,U99210,4,GND,passive,/STN_RET_HIGH_CURRENT,UCC27511A,0
+SharedStation,BridgeCore.kicad_sch,U99210,5,IN-,input,BR_STOP_1,UCC27511A,0
+SharedStation,BridgeCore.kicad_sch,U99210,6,IN+,input,/BridgeCore/LO1,UCC27511A,0
+SharedStation,BridgeCore.kicad_sch,U99220,1,VDD,passive,BR_LOW_2,UCC27511A,0
+SharedStation,BridgeCore.kicad_sch,U99220,2,OUTH,output,/BridgeCore/RISE2,UCC27511A,0
+SharedStation,BridgeCore.kicad_sch,U99220,3,OUTL,output,/BridgeCore/FALL2,UCC27511A,0
+SharedStation,BridgeCore.kicad_sch,U99220,4,GND,passive,/STN_RET_HIGH_CURRENT,UCC27511A,0
+SharedStation,BridgeCore.kicad_sch,U99220,5,IN-,input,BR_STOP_2,UCC27511A,0
+SharedStation,BridgeCore.kicad_sch,U99220,6,IN+,input,/BridgeCore/LO2,UCC27511A,0
+SharedStation,BridgeCore.kicad_sch,X99200,1,VINX,passive,/BridgeCore/VINX,Power • unchanged,0
+SharedStation,BridgeCore.kicad_sch,X99200,10,DT,passive,/BridgeCore/DT_D,Power • unchanged,0
+SharedStation,BridgeCore.kicad_sch,X99200,2,RAMP1,passive,/BridgeCore/RAMP1,Power • unchanged,0
+SharedStation,BridgeCore.kicad_sch,X99200,3,RAMP2,passive,/BridgeCore/RAMP2,Power • unchanged,0
+SharedStation,BridgeCore.kicad_sch,X99200,4,OVPA,passive,/BridgeCore/OVPA,Power • unchanged,0
+SharedStation,BridgeCore.kicad_sch,X99200,5,OVPB,passive,/BridgeCore/OVPB,Power • unchanged,0
+SharedStation,BridgeCore.kicad_sch,X99200,6,UVLO,passive,/BridgeCore/UVLO_D,Power • unchanged,0
+SharedStation,BridgeCore.kicad_sch,X99200,7,nFAULT,passive,/BridgeCore/NFAULT_D,Power • unchanged,0
+SharedStation,BridgeCore.kicad_sch,X99200,8,IPK,passive,/BridgeCore/IPK,Power • unchanged,0
+SharedStation,BridgeCore.kicad_sch,X99200,9,OSC,passive,/BridgeCore/OSC_D,Power • unchanged,0
+SharedStation,BridgeCore.kicad_sch,X99201,1,HB1,passive,/BridgeCore/HB1,Power • drives,0
+SharedStation,BridgeCore.kicad_sch,X99201,2,HB2,passive,/BridgeCore/HB2,Power • drives,0
+SharedStation,BridgeCore.kicad_sch,X99201,3,VCCA,passive,/BridgeCore/VCCA_D,Power • drives,0
+SharedStation,BridgeCore.kicad_sch,X99201,4,BRKS,passive,/BridgeCore/BRKS,Power • drives,0
+SharedStation,BridgeCore.kicad_sch,X99201,5,BRKG,passive,/BridgeCore/BRKG,Power • drives,0
+SharedStation,BridgeCore.kicad_sch,X99201,6,IN,passive,/BridgeCore/SYNCIN,Power • drives,0
+SharedStation,BridgeCore.kicad_sch,X99201,7,OUT,passive,/BridgeCore/SYNCOUT,Power • drives,0
+SharedStation,BridgeCore.kicad_sch,X99201,8,A,passive,/BridgeCore/IOUT1,Power • drives,0
+SharedStation,BridgeCore.kicad_sch,X99201,9,B,passive,/BridgeCore/IOUT2,Power • drives,0
+SharedStation,BridgeCore.kicad_sch,X99202,1,PWM,passive,/BridgeCore/PWM_DRV,Open JP602,0
+SharedStation,BridgeCore.kicad_sch,X99202,2,EN,passive,BR_EN,Open JP602,0
+SharedStation,BridgeCore.kicad_sch,X99202,3,SS,passive,BR_SS,Open JP602,0
+SharedStation,BridgeCore.kicad_sch,X99202,4,ISETA,passive,BR_ISETA,Open JP602,0
+SharedStation,BridgeCore.kicad_sch,X99203,1,PWM,passive,/BridgeCore/PWM_DRV,Control • U617,0
+SharedStation,BridgeCore.kicad_sch,X99203,2,CMD,passive,/BridgeCore/CMD_CHOP,Control • U617,0
+SharedStation,BridgeCore.kicad_sch,X99203,3,SENSE,passive,/BridgeCore/CMD_F,Control • U617,0
+SharedStation,BridgeCore.kicad_sch,X99204,1,A,passive,/LEG_H,D503 • existing,0
+SharedStation,BridgeCore.kicad_sch,X99204,2,K,passive,/HV_LOCAL,D503 • existing,0
+SharedStation,BridgeCore.kicad_sch,X99204,3,A,passive,/LEG_H,D503 • existing,0
+SharedStation,BridgeCore.kicad_sch,X99210,1,E1,passive,/BridgeCore/A1_K,HARD LIMIT 1,0
+SharedStation,BridgeCore.kicad_sch,X99210,2,E2,passive,/BridgeCore/B1_K,HARD LIMIT 1,0
+SharedStation,BridgeCore.kicad_sch,X99210,3,S,passive,/STN_RET_HIGH_CURRENT,HARD LIMIT 1,0
+SharedStation,BridgeCore.kicad_sch,X99210,4,G,passive,/BridgeCore/GL,HARD LIMIT 1,0
+SharedStation,BridgeCore.kicad_sch,X99220,1,E1,passive,/BridgeCore/A2_K,HARD LIMIT 2,0
+SharedStation,BridgeCore.kicad_sch,X99220,2,E2,passive,/BridgeCore/B2_K,HARD LIMIT 2,0
+SharedStation,BridgeCore.kicad_sch,X99220,3,S,passive,/STN_RET_HIGH_CURRENT,HARD LIMIT 2,0
+SharedStation,BridgeCore.kicad_sch,X99220,4,G,passive,/BridgeCore/GL2,HARD LIMIT 2,0
+SharedStation,BridgeGuardA.kicad_sch,C7801,1,1,passive,/HV_LOCAL,100p C0G,0
+SharedStation,BridgeGuardA.kicad_sch,C7801,2,2,passive,/BridgeGuardA/TAP,100p C0G,0
+SharedStation,BridgeGuardA.kicad_sch,C7802,1,1,passive,/BridgeGuardA/TAP,1n5 C0G,0
+SharedStation,BridgeGuardA.kicad_sch,C7802,2,2,passive,/STN_RET_HIGH_CURRENT,1n5 C0G,0
+SharedStation,BridgeGuardA.kicad_sch,C7803,1,1,passive,/BridgeGuardA/VKEEP,100n 50V,0
+SharedStation,BridgeGuardA.kicad_sch,C7803,2,2,passive,/STN_RET_HIGH_CURRENT,100n 50V,0
+SharedStation,BridgeGuardA.kicad_sch,C7804,1,1,passive,/BridgeGuardA/VKEEP,4u7 25V,0
+SharedStation,BridgeGuardA.kicad_sch,C7804,2,2,passive,/STN_RET_HIGH_CURRENT,4u7 25V,0
+SharedStation,BridgeGuardA.kicad_sch,C7805,1,1,passive,/BridgeGuardA/REF,1u 100V,0
+SharedStation,BridgeGuardA.kicad_sch,C7805,2,2,passive,/STN_RET_HIGH_CURRENT,1u 100V,0
+SharedStation,BridgeGuardA.kicad_sch,C7806,1,1,passive,/BridgeGuardA/VKEEP,100n 50V,0
+SharedStation,BridgeGuardA.kicad_sch,C7806,2,2,passive,/STN_RET_HIGH_CURRENT,100n 50V,0
+SharedStation,BridgeGuardA.kicad_sch,C7807,1,1,passive,/BridgeGuardA/VKEEP,100n 50V,0
+SharedStation,BridgeGuardA.kicad_sch,C7807,2,2,passive,/STN_RET_HIGH_CURRENT,100n 50V,0
+SharedStation,BridgeGuardA.kicad_sch,C7821,1,1,passive,/BridgeGuardA/VDR,100n 50V,0
+SharedStation,BridgeGuardA.kicad_sch,C7821,2,2,passive,/STN_RET_HIGH_CURRENT,100n 50V,0
+SharedStation,BridgeGuardA.kicad_sch,C7822,1,1,passive,/BridgeGuardA/VDR,4u7 25V,0
+SharedStation,BridgeGuardA.kicad_sch,C7822,2,2,passive,/STN_RET_HIGH_CURRENT,4u7 25V,0
+SharedStation,BridgeGuardA.kicad_sch,C99000,1,1,passive,/BridgeGuardA/RAMP,100n 50V,0
+SharedStation,BridgeGuardA.kicad_sch,C99000,2,2,passive,/BridgeGuardA/RTN,100n 50V,0
+SharedStation,BridgeGuardA.kicad_sch,C99001,1,1,passive,/F_OVP5_A,1u 100V,0
+SharedStation,BridgeGuardA.kicad_sch,C99001,2,2,passive,/STN_RET_HIGH_CURRENT,1u 100V,0
+SharedStation,BridgeGuardA.kicad_sch,C99002,1,1,passive,/OVP5_A,1u 100V,0
+SharedStation,BridgeGuardA.kicad_sch,C99002,2,2,passive,/STN_RET_HIGH_CURRENT,1u 100V,0
+SharedStation,BridgeGuardA.kicad_sch,C99003,1,1,passive,/BridgeGuardA/VKEEP,10u 25V,0
+SharedStation,BridgeGuardA.kicad_sch,C99003,2,2,passive,/STN_RET_HIGH_CURRENT,10u 25V,0
+SharedStation,BridgeGuardA.kicad_sch,C99004,1,1,passive,/BridgeGuardA/VDR,10u 25V,0
+SharedStation,BridgeGuardA.kicad_sch,C99004,2,2,passive,/STN_RET_HIGH_CURRENT,10u 25V,0
+SharedStation,BridgeGuardA.kicad_sch,C99005,1,1,passive,/BridgeGuardA/VKEEP,10u 25V,0
+SharedStation,BridgeGuardA.kicad_sch,C99005,2,2,passive,/STN_RET_HIGH_CURRENT,10u 25V,0
+SharedStation,BridgeGuardA.kicad_sch,C99006,1,1,passive,/BridgeGuardA/TAP,68p C0G,0
+SharedStation,BridgeGuardA.kicad_sch,C99006,2,2,passive,/STN_RET_HIGH_CURRENT,68p C0G,0
+SharedStation,BridgeGuardA.kicad_sch,C99007,1,1,passive,/BridgeGuardA/VKEEP,100n 50V,0
+SharedStation,BridgeGuardA.kicad_sch,C99007,2,2,passive,/STN_RET_HIGH_CURRENT,100n 50V,0
+SharedStation,BridgeGuardA.kicad_sch,C99008,1,1,passive,/BridgeGuardA/VKEEP,100n 50V,0
+SharedStation,BridgeGuardA.kicad_sch,C99008,2,2,passive,/STN_RET_HIGH_CURRENT,100n 50V,0
+SharedStation,BridgeGuardA.kicad_sch,C99009,1,1,passive,/BridgeGuardA/VKEEP,100n 50V,0
+SharedStation,BridgeGuardA.kicad_sch,C99009,2,2,passive,/STN_RET_HIGH_CURRENT,100n 50V,0
+SharedStation,BridgeGuardA.kicad_sch,C99010,1,1,passive,/BridgeGuardA/QUAL,100n 50V,0
+SharedStation,BridgeGuardA.kicad_sch,C99010,2,2,passive,/STN_RET_HIGH_CURRENT,100n 50V,0
+SharedStation,BridgeGuardA.kicad_sch,C99011,1,1,passive,/BridgeGuardA/VKEEP,100n 50V,0
+SharedStation,BridgeGuardA.kicad_sch,C99011,2,2,passive,/STN_RET_HIGH_CURRENT,100n 50V,0
+SharedStation,BridgeGuardA.kicad_sch,C99012,1,1,passive,/BridgeGuardA/VKEEP,100n 50V,0
+SharedStation,BridgeGuardA.kicad_sch,C99012,2,2,passive,/STN_RET_HIGH_CURRENT,100n 50V,0
+SharedStation,BridgeGuardA.kicad_sch,C99013,1,1,passive,/BridgeGuardA/VKEEP,100n 50V,0
+SharedStation,BridgeGuardA.kicad_sch,C99013,2,2,passive,/STN_RET_HIGH_CURRENT,100n 50V,0
+SharedStation,BridgeGuardA.kicad_sch,C99014,1,1,passive,/BridgeGuardA/VKEEP,100n 50V,0
+SharedStation,BridgeGuardA.kicad_sch,C99014,2,2,passive,/STN_RET_HIGH_CURRENT,100n 50V,0
+SharedStation,BridgeGuardA.kicad_sch,C99015,1,1,passive,/BridgeGuardA/VKEEP,100n 50V,0
+SharedStation,BridgeGuardA.kicad_sch,C99015,2,2,passive,/STN_RET_HIGH_CURRENT,100n 50V,0
+SharedStation,BridgeGuardA.kicad_sch,D99000,1,K,passive,/BridgeGuardA/BLOCK1,DFLS1100Q,0
+SharedStation,BridgeGuardA.kicad_sch,D99000,2,A,passive,/OVP5_A,DFLS1100Q,0
+SharedStation,BridgeGuardA.kicad_sch,D99001,1,K,passive,/BridgeGuardA/BLOCK2,DFLS1100Q,0
+SharedStation,BridgeGuardA.kicad_sch,D99001,2,A,passive,/RET10,DFLS1100Q,0
+SharedStation,BridgeGuardA.kicad_sch,D99002,1,NC,passive+no_connect,unconnected-(D99002-NC-Pad1),STPS5H100B,0
+SharedStation,BridgeGuardA.kicad_sch,D99002,2,K,passive,/HV_LOCAL,STPS5H100B,0
+SharedStation,BridgeGuardA.kicad_sch,D99002,3,A,passive,/BridgeGuardA/DUMP_D_A,STPS5H100B,0
+SharedStation,BridgeGuardA.kicad_sch,J7801,1,1,passive,/OVP5_A,OVP5_A,0
+SharedStation,BridgeGuardA.kicad_sch,J7802,1,1,passive,/STN_RET_HIGH_CURRENT,COM,0
+SharedStation,BridgeGuardA.kicad_sch,J7803,1,1,passive,/OVP_A,OVP_A,0
+SharedStation,BridgeGuardA.kicad_sch,J7804,1,1,passive,/BridgeGuardA/EDGE,EDGE A,0
+SharedStation,BridgeGuardA.kicad_sch,J7821,1,1,passive,/RET10,RET10,0
+SharedStation,BridgeGuardA.kicad_sch,J7822,1,1,passive,/STN_RET_HIGH_CURRENT,COM,0
+SharedStation,BridgeGuardA.kicad_sch,J7823,1,1,passive,/HV_LOCAL,HOT A,0
+SharedStation,BridgeGuardA.kicad_sch,J7824,1,1,passive,/BridgeGuardA/DUMP_D_A,SW A,0
+SharedStation,BridgeGuardA.kicad_sch,Q7801,1,S1,passive,/STN_RET_HIGH_CURRENT,BSC035N10NS5,0
+SharedStation,BridgeGuardA.kicad_sch,Q7801,2,S2,passive,/STN_RET_HIGH_CURRENT,BSC035N10NS5,0
+SharedStation,BridgeGuardA.kicad_sch,Q7801,3,S3,passive,/STN_RET_HIGH_CURRENT,BSC035N10NS5,0
+SharedStation,BridgeGuardA.kicad_sch,Q7801,4,G,passive,/BridgeGuardA/GATE,BSC035N10NS5,0
+SharedStation,BridgeGuardA.kicad_sch,Q7801,5,D,passive,/BridgeGuardA/DUMP_D_A,BSC035N10NS5,0
+SharedStation,BridgeGuardA.kicad_sch,Q99000,1,G,passive,BR_GO_A,BSS138W,0
+SharedStation,BridgeGuardA.kicad_sch,Q99000,2,S,passive,/STN_RET_HIGH_CURRENT,BSS138W,0
+SharedStation,BridgeGuardA.kicad_sch,Q99000,3,D,passive,/OVP_A,BSS138W,0
+SharedStation,BridgeGuardA.kicad_sch,R7801,1,1,passive,/HV_LOCAL,178k,0
+SharedStation,BridgeGuardA.kicad_sch,R7801,2,2,passive,/BridgeGuardA/MID,178k,0
+SharedStation,BridgeGuardA.kicad_sch,R7802,1,1,passive,/BridgeGuardA/MID,137k,0
+SharedStation,BridgeGuardA.kicad_sch,R7802,2,2,passive,/BridgeGuardA/TAP,137k,0
+SharedStation,BridgeGuardA.kicad_sch,R7803,1,1,passive,/BridgeGuardA/TAP,20k,0
+SharedStation,BridgeGuardA.kicad_sch,R7803,2,2,passive,/STN_RET_HIGH_CURRENT,20k,0
+SharedStation,BridgeGuardA.kicad_sch,R7821,1,1,passive,/BridgeGuardA/G_H,2R2,0
+SharedStation,BridgeGuardA.kicad_sch,R7821,2,2,passive,/BridgeGuardA/GATE,2R2,0
+SharedStation,BridgeGuardA.kicad_sch,R7822,1,1,passive,/BridgeGuardA/G_L,2R2,0
+SharedStation,BridgeGuardA.kicad_sch,R7822,2,2,passive,/BridgeGuardA/GATE,2R2,0
+SharedStation,BridgeGuardA.kicad_sch,R7823,1,1,passive,/BridgeGuardA/GATE,10k,0
+SharedStation,BridgeGuardA.kicad_sch,R7823,2,2,passive,/STN_RET_HIGH_CURRENT,10k,0
+SharedStation,BridgeGuardA.kicad_sch,R7824,1,1,passive,/BridgeGuardA/PULSE,10k,0
+SharedStation,BridgeGuardA.kicad_sch,R7824,2,2,passive,/STN_RET_HIGH_CURRENT,10k,0
+SharedStation,BridgeGuardA.kicad_sch,R99000,1,1,passive,/F_OVP5_A,10k,0
+SharedStation,BridgeGuardA.kicad_sch,R99000,2,2,passive,/BridgeGuardA/UV,10k,0
+SharedStation,BridgeGuardA.kicad_sch,R99001,1,1,passive,/F_OVP5_A,34k8,0
+SharedStation,BridgeGuardA.kicad_sch,R99001,2,2,passive,/BridgeGuardA/HIGH,34k8,0
+SharedStation,BridgeGuardA.kicad_sch,R99002,1,1,passive,/BridgeGuardA/HIGH,10k,0
+SharedStation,BridgeGuardA.kicad_sch,R99002,2,2,passive,/BridgeGuardA/RTN,10k,0
+SharedStation,BridgeGuardA.kicad_sch,R99003,1,1,passive,/BridgeGuardA/ILIM,118k,0
+SharedStation,BridgeGuardA.kicad_sch,R99003,2,2,passive,/BridgeGuardA/RTN,118k,0
+SharedStation,BridgeGuardA.kicad_sch,R99004,1,1,passive,/BridgeGuardA/VKEEP,47k,0
+SharedStation,BridgeGuardA.kicad_sch,R99004,2,2,passive,/BridgeGuardA/EF_OK,47k,0
+SharedStation,BridgeGuardA.kicad_sch,R99005,1,1,passive,/OVP5_A,100k,0
+SharedStation,BridgeGuardA.kicad_sch,R99005,2,2,passive,/STN_RET_HIGH_CURRENT,100k,0
+SharedStation,BridgeGuardA.kicad_sch,R99006,1,1,passive,/BridgeGuardA/BLOCK1,120R,0
+SharedStation,BridgeGuardA.kicad_sch,R99006,2,2,passive,/BridgeGuardA/IMID1,120R,0
+SharedStation,BridgeGuardA.kicad_sch,R99007,1,1,passive,/BridgeGuardA/IMID1,120R,0
+SharedStation,BridgeGuardA.kicad_sch,R99007,2,2,passive,/BridgeGuardA/VKEEP,120R,0
+SharedStation,BridgeGuardA.kicad_sch,R99008,1,1,passive,/BridgeGuardA/VKEEP,100k,0
+SharedStation,BridgeGuardA.kicad_sch,R99008,2,2,passive,/STN_RET_HIGH_CURRENT,100k,0
+SharedStation,BridgeGuardA.kicad_sch,R99009,1,1,passive,/BridgeGuardA/BLOCK2,120R,0
+SharedStation,BridgeGuardA.kicad_sch,R99009,2,2,passive,/BridgeGuardA/IMID2,120R,0
+SharedStation,BridgeGuardA.kicad_sch,R99010,1,1,passive,/BridgeGuardA/IMID2,120R,0
+SharedStation,BridgeGuardA.kicad_sch,R99010,2,2,passive,/BridgeGuardA/VDR,120R,0
+SharedStation,BridgeGuardA.kicad_sch,R99011,1,1,passive,/BridgeGuardA/VDR,100k,0
+SharedStation,BridgeGuardA.kicad_sch,R99011,2,2,passive,/STN_RET_HIGH_CURRENT,100k,0
+SharedStation,BridgeGuardA.kicad_sch,R99012,1,1,passive,/BridgeGuardA/REF,133k,0
+SharedStation,BridgeGuardA.kicad_sch,R99012,2,2,passive,/BridgeGuardA/LO_REF,133k,0
+SharedStation,BridgeGuardA.kicad_sch,R99013,1,1,passive,/BridgeGuardA/LO_REF,10k,0
+SharedStation,BridgeGuardA.kicad_sch,R99013,2,2,passive,/STN_RET_HIGH_CURRENT,10k,0
+SharedStation,BridgeGuardA.kicad_sch,R99014,1,1,passive,/BridgeGuardA/REF,97k6,0
+SharedStation,BridgeGuardA.kicad_sch,R99014,2,2,passive,/BridgeGuardA/HI_REF,97k6,0
+SharedStation,BridgeGuardA.kicad_sch,R99015,1,1,passive,/BridgeGuardA/HI_REF,10k,0
+SharedStation,BridgeGuardA.kicad_sch,R99015,2,2,passive,/STN_RET_HIGH_CURRENT,10k,0
+SharedStation,BridgeGuardA.kicad_sch,R99016,1,1,passive,/OVP5_A,200k,0
+SharedStation,BridgeGuardA.kicad_sch,R99016,2,2,passive,/BridgeGuardA/LOG,200k,0
+SharedStation,BridgeGuardA.kicad_sch,R99017,1,1,passive,/BridgeGuardA/LOG,10k,0
+SharedStation,BridgeGuardA.kicad_sch,R99017,2,2,passive,/STN_RET_HIGH_CURRENT,10k,0
+SharedStation,BridgeGuardA.kicad_sch,R99018,1,1,passive,/RET10,470k,0
+SharedStation,BridgeGuardA.kicad_sch,R99018,2,2,passive,/BridgeGuardA/DRV,470k,0
+SharedStation,BridgeGuardA.kicad_sch,R99019,1,1,passive,/BridgeGuardA/DRV,10k,0
+SharedStation,BridgeGuardA.kicad_sch,R99019,2,2,passive,/STN_RET_HIGH_CURRENT,10k,0
+SharedStation,BridgeGuardA.kicad_sch,R99020,1,1,passive,/BridgeGuardA/VKEEP,47k,0
+SharedStation,BridgeGuardA.kicad_sch,R99020,2,2,passive,/BridgeGuardA/SELF_OK,47k,0
+SharedStation,BridgeGuardA.kicad_sch,R99021,1,1,passive,/BridgeGuardA/EDGE,10k,0
+SharedStation,BridgeGuardA.kicad_sch,R99021,2,2,passive,/STN_RET_HIGH_CURRENT,10k,0
+SharedStation,BridgeGuardA.kicad_sch,R99022,1,1,passive,/BridgeGuardA/WITNESS,10k,0
+SharedStation,BridgeGuardA.kicad_sch,R99022,2,2,passive,/STN_RET_HIGH_CURRENT,10k,0
+SharedStation,BridgeGuardA.kicad_sch,R99023,1,1,passive,BR_GO_A,47k,0
+SharedStation,BridgeGuardA.kicad_sch,R99023,2,2,passive,/STN_RET_HIGH_CURRENT,47k,0
+SharedStation,BridgeGuardA.kicad_sch,R99024,1,1,passive,/V3V3,10k,0
+SharedStation,BridgeGuardA.kicad_sch,R99024,2,2,passive,/OVP_A,10k,0
+SharedStation,BridgeGuardA.kicad_sch,R99025,1,1,passive,/BridgeGuardA/SET,604k,0
+SharedStation,BridgeGuardA.kicad_sch,R99025,2,2,passive,/STN_RET_HIGH_CURRENT,604k,0
+SharedStation,BridgeGuardA.kicad_sch,R99026,1,1,passive,/V10_AUX,412k,0
+SharedStation,BridgeGuardA.kicad_sch,R99026,2,2,passive,/BridgeGuardA/AUX,412k,0
+SharedStation,BridgeGuardA.kicad_sch,R99027,1,1,passive,/BridgeGuardA/AUX,10k,0
+SharedStation,BridgeGuardA.kicad_sch,R99027,2,2,passive,/STN_RET_HIGH_CURRENT,10k,0
+SharedStation,BridgeGuardA.kicad_sch,RD7801,1,1,passive,/HV_LOCAL,3R3 35W,0
+SharedStation,BridgeGuardA.kicad_sch,RD7801,2,2,passive,/BridgeGuardA/DUMP_D_A,3R3 35W,0
+SharedStation,BridgeGuardA.kicad_sch,U7801,1,OUT,output,/BridgeGuardA/FAST,TLV3201A,0
+SharedStation,BridgeGuardA.kicad_sch,U7801,2,GND,passive,/STN_RET_HIGH_CURRENT,TLV3201A,0
+SharedStation,BridgeGuardA.kicad_sch,U7801,3,IN+,input,/BridgeGuardA/TAP,TLV3201A,0
+SharedStation,BridgeGuardA.kicad_sch,U7801,4,IN-,input,/BridgeGuardA/REF,TLV3201A,0
+SharedStation,BridgeGuardA.kicad_sch,U7801,5,VCC,passive,/BridgeGuardA/VKEEP,TLV3201A,0
+SharedStation,BridgeGuardA.kicad_sch,U7802,1,GND,passive,/STN_RET_HIGH_CURRENT,REF35300,0
+SharedStation,BridgeGuardA.kicad_sch,U7802,2,GND,passive,/STN_RET_HIGH_CURRENT,REF35300,0
+SharedStation,BridgeGuardA.kicad_sch,U7802,3,EN,passive,/BridgeGuardA/VKEEP,REF35300,0
+SharedStation,BridgeGuardA.kicad_sch,U7802,4,VIN,passive,/BridgeGuardA/VKEEP,REF35300,0
+SharedStation,BridgeGuardA.kicad_sch,U7802,5,NR,passive+no_connect,unconnected-(U7802-NR-Pad5),REF35300,0
+SharedStation,BridgeGuardA.kicad_sch,U7802,6,OUT,output,/BridgeGuardA/REF,REF35300,0
+SharedStation,BridgeGuardA.kicad_sch,U7803,1,1A,input,/BridgeGuardA/LOG_UP,SN74HCS21,0
+SharedStation,BridgeGuardA.kicad_sch,U7803,10,2B,input,/BridgeGuardA/GOOD,SN74HCS21,0
+SharedStation,BridgeGuardA.kicad_sch,U7803,11,NC,passive+no_connect,unconnected-(U7803-NC-Pad11),SN74HCS21,0
+SharedStation,BridgeGuardA.kicad_sch,U7803,12,2C,input,/BridgeGuardA/PRESENT,SN74HCS21,0
+SharedStation,BridgeGuardA.kicad_sch,U7803,13,2D,input,/BridgeGuardA/FRESH,SN74HCS21,0
+SharedStation,BridgeGuardA.kicad_sch,U7803,14,VCC,passive,/BridgeGuardA/VKEEP,SN74HCS21,0
+SharedStation,BridgeGuardA.kicad_sch,U7803,2,1B,input,/BridgeGuardA/LOG_DN,SN74HCS21,0
+SharedStation,BridgeGuardA.kicad_sch,U7803,3,NC,passive+no_connect,unconnected-(U7803-NC-Pad3),SN74HCS21,0
+SharedStation,BridgeGuardA.kicad_sch,U7803,4,1C,input,/BridgeGuardA/DRV_UP,SN74HCS21,0
+SharedStation,BridgeGuardA.kicad_sch,U7803,5,1D,input,/BridgeGuardA/DRV_DN,SN74HCS21,0
+SharedStation,BridgeGuardA.kicad_sch,U7803,6,1Y,output,/BridgeGuardA/BOTH,SN74HCS21,0
+SharedStation,BridgeGuardA.kicad_sch,U7803,7,GND,passive,/STN_RET_HIGH_CURRENT,SN74HCS21,0
+SharedStation,BridgeGuardA.kicad_sch,U7803,8,2Y,output,/BridgeGuardA/SAFE,SN74HCS21,0
+SharedStation,BridgeGuardA.kicad_sch,U7803,9,2A,input,/BridgeGuardA/BOTH,SN74HCS21,0
+SharedStation,BridgeGuardA.kicad_sch,U7804,1,1CLR,input,/BridgeGuardA/SAFE,SN74HCS74,0
+SharedStation,BridgeGuardA.kicad_sch,U7804,10,2PRE,input,/BridgeGuardA/VKEEP,SN74HCS74,0
+SharedStation,BridgeGuardA.kicad_sch,U7804,11,2CLK,input,/BridgeGuardA/FAST,SN74HCS74,0
+SharedStation,BridgeGuardA.kicad_sch,U7804,12,2D,input,/BridgeGuardA/VKEEP,SN74HCS74,0
+SharedStation,BridgeGuardA.kicad_sch,U7804,13,2CLR,input,/BridgeGuardA/SELF_OK,SN74HCS74,0
+SharedStation,BridgeGuardA.kicad_sch,U7804,14,VCC,passive,/BridgeGuardA/VKEEP,SN74HCS74,0
+SharedStation,BridgeGuardA.kicad_sch,U7804,2,1D,input,/BridgeGuardA/VKEEP,SN74HCS74,0
+SharedStation,BridgeGuardA.kicad_sch,U7804,3,1CLK,input,/BridgeGuardA/EDGE,SN74HCS74,0
+SharedStation,BridgeGuardA.kicad_sch,U7804,4,1PRE,input,/BridgeGuardA/VKEEP,SN74HCS74,0
+SharedStation,BridgeGuardA.kicad_sch,U7804,5,1Q,output,BR_GO_A,SN74HCS74,0
+SharedStation,BridgeGuardA.kicad_sch,U7804,6,1nQ,output+no_connect,unconnected-(U7804-1nQ-Pad6),SN74HCS74,0
+SharedStation,BridgeGuardA.kicad_sch,U7804,7,GND,passive,/STN_RET_HIGH_CURRENT,SN74HCS74,0
+SharedStation,BridgeGuardA.kicad_sch,U7804,8,2nQ,output+no_connect,unconnected-(U7804-2nQ-Pad8),SN74HCS74,0
+SharedStation,BridgeGuardA.kicad_sch,U7804,9,2Q,output,/BridgeGuardA/FIRED,SN74HCS74,0
+SharedStation,BridgeGuardA.kicad_sch,U7821,1,VDD,passive,/BridgeGuardA/VDR,UCC27511A,0
+SharedStation,BridgeGuardA.kicad_sch,U7821,2,OUTH,output,/BridgeGuardA/G_H,UCC27511A,0
+SharedStation,BridgeGuardA.kicad_sch,U7821,3,OUTL,output,/BridgeGuardA/G_L,UCC27511A,0
+SharedStation,BridgeGuardA.kicad_sch,U7821,4,GND,passive,/STN_RET_HIGH_CURRENT,UCC27511A,0
+SharedStation,BridgeGuardA.kicad_sch,U7821,5,IN-,input,/STN_RET_HIGH_CURRENT,UCC27511A,0
+SharedStation,BridgeGuardA.kicad_sch,U7821,6,IN+,input,/BridgeGuardA/PULSE,UCC27511A,0
+SharedStation,BridgeGuardA.kicad_sch,U99000,1,NC,passive+no_connect,unconnected-(U99000-NC-Pad1),TPS26601,0
+SharedStation,BridgeGuardA.kicad_sch,U99000,10,UVLO,passive,/BridgeGuardA/UV,TPS26601,0
+SharedStation,BridgeGuardA.kicad_sch,U99000,11,NC,passive+no_connect,unconnected-(U99000-NC-Pad11),TPS26601,0
+SharedStation,BridgeGuardA.kicad_sch,U99000,12,OVP,passive,/BridgeGuardA/HIGH,TPS26601,0
+SharedStation,BridgeGuardA.kicad_sch,U99000,13,MODE,passive+no_connect,unconnected-(U99000-MODE-Pad13),TPS26601,0
+SharedStation,BridgeGuardA.kicad_sch,U99000,14,SHDN,passive+no_connect,unconnected-(U99000-SHDN-Pad14),TPS26601,0
+SharedStation,BridgeGuardA.kicad_sch,U99000,15,RTN,passive,/BridgeGuardA/RTN,TPS26601,0
+SharedStation,BridgeGuardA.kicad_sch,U99000,16,NC,passive+no_connect,unconnected-(U99000-NC-Pad16),TPS26601,0
+SharedStation,BridgeGuardA.kicad_sch,U99000,17,GND,passive,/STN_RET_HIGH_CURRENT,TPS26601,0
+SharedStation,BridgeGuardA.kicad_sch,U99000,18,IMON,passive+no_connect,unconnected-(U99000-IMON-Pad18),TPS26601,0
+SharedStation,BridgeGuardA.kicad_sch,U99000,19,ILIM,passive,/BridgeGuardA/ILIM,TPS26601,0
+SharedStation,BridgeGuardA.kicad_sch,U99000,2,NC,passive+no_connect,unconnected-(U99000-NC-Pad2),TPS26601,0
+SharedStation,BridgeGuardA.kicad_sch,U99000,20,dVdT,passive,/BridgeGuardA/RAMP,TPS26601,0
+SharedStation,BridgeGuardA.kicad_sch,U99000,21,NC,passive+no_connect,unconnected-(U99000-NC-Pad21),TPS26601,0
+SharedStation,BridgeGuardA.kicad_sch,U99000,22,FLT,passive,/BridgeGuardA/EF_OK,TPS26601,0
+SharedStation,BridgeGuardA.kicad_sch,U99000,23,OUT,passive,/OVP5_A,TPS26601,0
+SharedStation,BridgeGuardA.kicad_sch,U99000,24,OUT,passive,/OVP5_A,TPS26601,0
+SharedStation,BridgeGuardA.kicad_sch,U99000,25,EP,passive,/BridgeGuardA/RTN,TPS26601,0
+SharedStation,BridgeGuardA.kicad_sch,U99000,3,NC,passive+no_connect,unconnected-(U99000-NC-Pad3),TPS26601,0
+SharedStation,BridgeGuardA.kicad_sch,U99000,4,NC,passive+no_connect,unconnected-(U99000-NC-Pad4),TPS26601,0
+SharedStation,BridgeGuardA.kicad_sch,U99000,5,NC,passive+no_connect,unconnected-(U99000-NC-Pad5),TPS26601,0
+SharedStation,BridgeGuardA.kicad_sch,U99000,6,NC,passive+no_connect,unconnected-(U99000-NC-Pad6),TPS26601,0
+SharedStation,BridgeGuardA.kicad_sch,U99000,7,NC,passive+no_connect,unconnected-(U99000-NC-Pad7),TPS26601,0
+SharedStation,BridgeGuardA.kicad_sch,U99000,8,IN,passive,/F_OVP5_A,TPS26601,0
+SharedStation,BridgeGuardA.kicad_sch,U99000,9,IN,passive,/F_OVP5_A,TPS26601,0
+SharedStation,BridgeGuardA.kicad_sch,U99001,1,K,passive,/BridgeGuardA/HIGH,LM4040-2.5,0
+SharedStation,BridgeGuardA.kicad_sch,U99001,2,A,passive,/BridgeGuardA/RTN,LM4040-2.5,0
+SharedStation,BridgeGuardA.kicad_sch,U99001,3,STAR,passive+no_connect,unconnected-(U99001-STAR-Pad3),LM4040-2.5,0
+SharedStation,BridgeGuardA.kicad_sch,U99002,1,1Y,output,/BridgeGuardA/LOG_UP,TLV3202A,0
+SharedStation,BridgeGuardA.kicad_sch,U99002,2,1-,input,/BridgeGuardA/LO_REF,TLV3202A,0
+SharedStation,BridgeGuardA.kicad_sch,U99002,3,1+,input,/BridgeGuardA/LOG,TLV3202A,0
+SharedStation,BridgeGuardA.kicad_sch,U99002,4,GND,passive,/STN_RET_HIGH_CURRENT,TLV3202A,0
+SharedStation,BridgeGuardA.kicad_sch,U99002,5,2+,input,/BridgeGuardA/HI_REF,TLV3202A,0
+SharedStation,BridgeGuardA.kicad_sch,U99002,6,2-,input,/BridgeGuardA/LOG,TLV3202A,0
+SharedStation,BridgeGuardA.kicad_sch,U99002,7,2Y,output,/BridgeGuardA/LOG_DN,TLV3202A,0
+SharedStation,BridgeGuardA.kicad_sch,U99002,8,VCC,passive,/BridgeGuardA/VKEEP,TLV3202A,0
+SharedStation,BridgeGuardA.kicad_sch,U99003,1,1Y,output,/BridgeGuardA/DRV_UP,TLV3202A,0
+SharedStation,BridgeGuardA.kicad_sch,U99003,2,1-,input,/BridgeGuardA/LO_REF,TLV3202A,0
+SharedStation,BridgeGuardA.kicad_sch,U99003,3,1+,input,/BridgeGuardA/DRV,TLV3202A,0
+SharedStation,BridgeGuardA.kicad_sch,U99003,4,GND,passive,/STN_RET_HIGH_CURRENT,TLV3202A,0
+SharedStation,BridgeGuardA.kicad_sch,U99003,5,2+,input,/BridgeGuardA/HI_REF,TLV3202A,0
+SharedStation,BridgeGuardA.kicad_sch,U99003,6,2-,input,/BridgeGuardA/DRV,TLV3202A,0
+SharedStation,BridgeGuardA.kicad_sch,U99003,7,2Y,output,/BridgeGuardA/DRV_DN,TLV3202A,0
+SharedStation,BridgeGuardA.kicad_sch,U99003,8,VCC,passive,/BridgeGuardA/VKEEP,TLV3202A,0
+SharedStation,BridgeGuardA.kicad_sch,U99004,1,RESET,output,/BridgeGuardA/SELF_OK,TPS3840DL35,0
+SharedStation,BridgeGuardA.kicad_sch,U99004,2,VDD,passive,/BridgeGuardA/VKEEP,TPS3840DL35,0
+SharedStation,BridgeGuardA.kicad_sch,U99004,3,GND,passive,/STN_RET_HIGH_CURRENT,TPS3840DL35,0
+SharedStation,BridgeGuardA.kicad_sch,U99004,4,MR,passive,/BridgeGuardA/VKEEP,TPS3840DL35,0
+SharedStation,BridgeGuardA.kicad_sch,U99004,5,CT,passive,/BridgeGuardA/QUAL,TPS3840DL35,0
+SharedStation,BridgeGuardA.kicad_sch,U99005,1,1A,input,/BridgeGuardA/EF_OK,SN74HCS21,0
+SharedStation,BridgeGuardA.kicad_sch,U99005,10,2B,input,/BridgeGuardA/BOTH,SN74HCS21,0
+SharedStation,BridgeGuardA.kicad_sch,U99005,11,NC,passive+no_connect,unconnected-(U99005-NC-Pad11),SN74HCS21,0
+SharedStation,BridgeGuardA.kicad_sch,U99005,12,2C,input,/BridgeGuardA/WITNESS,SN74HCS21,0
+SharedStation,BridgeGuardA.kicad_sch,U99005,13,2D,input,/BridgeGuardA/FRESH,SN74HCS21,0
+SharedStation,BridgeGuardA.kicad_sch,U99005,14,VCC,passive,/BridgeGuardA/VKEEP,SN74HCS21,0
+SharedStation,BridgeGuardA.kicad_sch,U99005,2,1B,input,/BridgeGuardA/SELF_OK,SN74HCS21,0
+SharedStation,BridgeGuardA.kicad_sch,U99005,3,NC,passive+no_connect,unconnected-(U99005-NC-Pad3),SN74HCS21,0
+SharedStation,BridgeGuardA.kicad_sch,U99005,4,1C,input,/BridgeGuardA/AUX_UP,SN74HCS21,0
+SharedStation,BridgeGuardA.kicad_sch,U99005,5,1D,input,/BridgeGuardA/AUX_DN,SN74HCS21,0
+SharedStation,BridgeGuardA.kicad_sch,U99005,6,1Y,output,/BridgeGuardA/GOOD,SN74HCS21,0
+SharedStation,BridgeGuardA.kicad_sch,U99005,7,GND,passive,/STN_RET_HIGH_CURRENT,SN74HCS21,0
+SharedStation,BridgeGuardA.kicad_sch,U99005,8,2Y,output,/BridgeGuardA/PRESENT,SN74HCS21,0
+SharedStation,BridgeGuardA.kicad_sch,U99005,9,2A,input,/BridgeGuardA/PK_OK,SN74HCS21,0
+SharedStation,BridgeGuardA.kicad_sch,U99006,1,TRIG,input,/BridgeGuardA/FIRED,LTC6993-1,0
+SharedStation,BridgeGuardA.kicad_sch,U99006,2,GND,passive,/STN_RET_HIGH_CURRENT,LTC6993-1,0
+SharedStation,BridgeGuardA.kicad_sch,U99006,3,SET,passive,/BridgeGuardA/SET,LTC6993-1,0
+SharedStation,BridgeGuardA.kicad_sch,U99006,4,DIV,passive,/STN_RET_HIGH_CURRENT,LTC6993-1,0
+SharedStation,BridgeGuardA.kicad_sch,U99006,5,V+,passive,/BridgeGuardA/VKEEP,LTC6993-1,0
+SharedStation,BridgeGuardA.kicad_sch,U99006,6,OUT,output,/BridgeGuardA/PULSE,LTC6993-1,0
+SharedStation,BridgeGuardA.kicad_sch,U99007,1,A,input,/BridgeGuardA/FAST,SN74LVC1G02,0
+SharedStation,BridgeGuardA.kicad_sch,U99007,2,B,input,/BridgeGuardA/FIRED,SN74LVC1G02,0
+SharedStation,BridgeGuardA.kicad_sch,U99007,3,GND,passive,/STN_RET_HIGH_CURRENT,SN74LVC1G02,0
+SharedStation,BridgeGuardA.kicad_sch,U99007,4,Y,output,/BridgeGuardA/FRESH,SN74LVC1G02,0
+SharedStation,BridgeGuardA.kicad_sch,U99007,5,VCC,passive,/BridgeGuardA/VKEEP,SN74LVC1G02,0
+SharedStation,BridgeGuardA.kicad_sch,U99008,1,1Y,output,/BridgeGuardA/AUX_UP,TLV3202A,0
+SharedStation,BridgeGuardA.kicad_sch,U99008,2,1-,input,/BridgeGuardA/LO_REF,TLV3202A,0
+SharedStation,BridgeGuardA.kicad_sch,U99008,3,1+,input,/BridgeGuardA/AUX,TLV3202A,0
+SharedStation,BridgeGuardA.kicad_sch,U99008,4,GND,passive,/STN_RET_HIGH_CURRENT,TLV3202A,0
+SharedStation,BridgeGuardA.kicad_sch,U99008,5,2+,input,/BridgeGuardA/HI_REF,TLV3202A,0
+SharedStation,BridgeGuardA.kicad_sch,U99008,6,2-,input,/BridgeGuardA/AUX,TLV3202A,0
+SharedStation,BridgeGuardA.kicad_sch,U99008,7,2Y,output,/BridgeGuardA/AUX_DN,TLV3202A,0
+SharedStation,BridgeGuardA.kicad_sch,U99008,8,VCC,passive,/BridgeGuardA/VKEEP,TLV3202A,0
+SharedStation,BridgeGuardA.kicad_sch,U99009,1,1A,input,BR_PK1,SN74LVC2G00,0
+SharedStation,BridgeGuardA.kicad_sch,U99009,2,1B,input,BR_PK2,SN74LVC2G00,0
+SharedStation,BridgeGuardA.kicad_sch,U99009,3,2Y,output,/BridgeGuardA/PK_OK,SN74LVC2G00,0
+SharedStation,BridgeGuardA.kicad_sch,U99009,4,GND,passive,/STN_RET_HIGH_CURRENT,SN74LVC2G00,0
+SharedStation,BridgeGuardA.kicad_sch,U99009,5,2A,input,BR_BREAK_A,SN74LVC2G00,0
+SharedStation,BridgeGuardA.kicad_sch,U99009,6,2B,input,BR_BREAK_A,SN74LVC2G00,0
+SharedStation,BridgeGuardA.kicad_sch,U99009,7,1Y,output,BR_BREAK_A,SN74LVC2G00,0
+SharedStation,BridgeGuardA.kicad_sch,U99009,8,VCC,passive,/BridgeGuardA/VKEEP,SN74LVC2G00,0
+SharedStation,BridgeGuardA.kicad_sch,X99000,1,EDGE,passive,/BridgeGuardA/EDGE,ARM A,0
+SharedStation,BridgeGuardA.kicad_sch,X99000,2,OK,passive,/BridgeGuardA/WITNESS,ARM A,0
+SharedStation,BridgeGuardA.kicad_sch,X99000,3,TEST,passive,/BridgeGuardA/FIRED,ARM A,0
+SharedStation,BridgeGuardA.kicad_sch,X99000,4,READY,passive,/BridgeGuardA/SAFE,ARM A,0
+SharedStation,BridgeGuardA.kicad_sch,X99000,5,VDD,passive,/BridgeGuardA/VKEEP,ARM A,0
+SharedStation,BridgeGuardA.kicad_sch,X99000,6,COM,passive,/STN_RET_HIGH_CURRENT,ARM A,0
+SharedStation,BridgeGuardA.kicad_sch,X99005,1,SELF,passive,/BridgeGuardA/SELF_OK,VERIFY A,0
+SharedStation,BridgeGuardA.kicad_sch,X99005,2,REF,passive,/BridgeGuardA/REF,VERIFY A,0
+SharedStation,BridgeGuardA.kicad_sch,X99005,3,HV,passive,/HV_LOCAL,VERIFY A,0
+SharedStation,BridgeGuardA.kicad_sch,X99005,4,SENSE,passive,/BridgeGuardA/TAP,VERIFY A,0
+SharedStation,BridgeGuardB.kicad_sch,C7811,1,1,passive,/HV_LOCAL,100p C0G,0
+SharedStation,BridgeGuardB.kicad_sch,C7811,2,2,passive,/BridgeGuardB/TAP,100p C0G,0
+SharedStation,BridgeGuardB.kicad_sch,C7812,1,1,passive,/BridgeGuardB/TAP,1n5 C0G,0
+SharedStation,BridgeGuardB.kicad_sch,C7812,2,2,passive,/STN_RET_HIGH_CURRENT,1n5 C0G,0
+SharedStation,BridgeGuardB.kicad_sch,C7813,1,1,passive,/BridgeGuardB/VKEEP,100n 50V,0
+SharedStation,BridgeGuardB.kicad_sch,C7813,2,2,passive,/STN_RET_HIGH_CURRENT,100n 50V,0
+SharedStation,BridgeGuardB.kicad_sch,C7814,1,1,passive,/BridgeGuardB/VKEEP,4u7 25V,0
+SharedStation,BridgeGuardB.kicad_sch,C7814,2,2,passive,/STN_RET_HIGH_CURRENT,4u7 25V,0
+SharedStation,BridgeGuardB.kicad_sch,C7815,1,1,passive,/BridgeGuardB/REF,1u 100V,0
+SharedStation,BridgeGuardB.kicad_sch,C7815,2,2,passive,/STN_RET_HIGH_CURRENT,1u 100V,0
+SharedStation,BridgeGuardB.kicad_sch,C7816,1,1,passive,/BridgeGuardB/VKEEP,100n 50V,0
+SharedStation,BridgeGuardB.kicad_sch,C7816,2,2,passive,/STN_RET_HIGH_CURRENT,100n 50V,0
+SharedStation,BridgeGuardB.kicad_sch,C7817,1,1,passive,/BridgeGuardB/VKEEP,100n 50V,0
+SharedStation,BridgeGuardB.kicad_sch,C7817,2,2,passive,/STN_RET_HIGH_CURRENT,100n 50V,0
+SharedStation,BridgeGuardB.kicad_sch,C7831,1,1,passive,/BridgeGuardB/VDR,100n 50V,0
+SharedStation,BridgeGuardB.kicad_sch,C7831,2,2,passive,/STN_RET_HIGH_CURRENT,100n 50V,0
+SharedStation,BridgeGuardB.kicad_sch,C7832,1,1,passive,/BridgeGuardB/VDR,4u7 25V,0
+SharedStation,BridgeGuardB.kicad_sch,C7832,2,2,passive,/STN_RET_HIGH_CURRENT,4u7 25V,0
+SharedStation,BridgeGuardB.kicad_sch,C99100,1,1,passive,/BridgeGuardB/RAMP,100n 50V,0
+SharedStation,BridgeGuardB.kicad_sch,C99100,2,2,passive,/BridgeGuardB/RTN,100n 50V,0
+SharedStation,BridgeGuardB.kicad_sch,C99101,1,1,passive,/F_OVP5_B,1u 100V,0
+SharedStation,BridgeGuardB.kicad_sch,C99101,2,2,passive,/STN_RET_HIGH_CURRENT,1u 100V,0
+SharedStation,BridgeGuardB.kicad_sch,C99102,1,1,passive,/OVP5_B,1u 100V,0
+SharedStation,BridgeGuardB.kicad_sch,C99102,2,2,passive,/STN_RET_HIGH_CURRENT,1u 100V,0
+SharedStation,BridgeGuardB.kicad_sch,C99103,1,1,passive,/BridgeGuardB/VKEEP,10u 25V,0
+SharedStation,BridgeGuardB.kicad_sch,C99103,2,2,passive,/STN_RET_HIGH_CURRENT,10u 25V,0
+SharedStation,BridgeGuardB.kicad_sch,C99104,1,1,passive,/BridgeGuardB/VDR,10u 25V,0
+SharedStation,BridgeGuardB.kicad_sch,C99104,2,2,passive,/STN_RET_HIGH_CURRENT,10u 25V,0
+SharedStation,BridgeGuardB.kicad_sch,C99105,1,1,passive,/BridgeGuardB/VKEEP,10u 25V,0
+SharedStation,BridgeGuardB.kicad_sch,C99105,2,2,passive,/STN_RET_HIGH_CURRENT,10u 25V,0
+SharedStation,BridgeGuardB.kicad_sch,C99106,1,1,passive,/BridgeGuardB/TAP,68p C0G,0
+SharedStation,BridgeGuardB.kicad_sch,C99106,2,2,passive,/STN_RET_HIGH_CURRENT,68p C0G,0
+SharedStation,BridgeGuardB.kicad_sch,C99107,1,1,passive,/BridgeGuardB/VKEEP,100n 50V,0
+SharedStation,BridgeGuardB.kicad_sch,C99107,2,2,passive,/STN_RET_HIGH_CURRENT,100n 50V,0
+SharedStation,BridgeGuardB.kicad_sch,C99108,1,1,passive,/BridgeGuardB/VKEEP,100n 50V,0
+SharedStation,BridgeGuardB.kicad_sch,C99108,2,2,passive,/STN_RET_HIGH_CURRENT,100n 50V,0
+SharedStation,BridgeGuardB.kicad_sch,C99109,1,1,passive,/BridgeGuardB/VKEEP,100n 50V,0
+SharedStation,BridgeGuardB.kicad_sch,C99109,2,2,passive,/STN_RET_HIGH_CURRENT,100n 50V,0
+SharedStation,BridgeGuardB.kicad_sch,C99110,1,1,passive,/BridgeGuardB/QUAL,100n 50V,0
+SharedStation,BridgeGuardB.kicad_sch,C99110,2,2,passive,/STN_RET_HIGH_CURRENT,100n 50V,0
+SharedStation,BridgeGuardB.kicad_sch,C99111,1,1,passive,/BridgeGuardB/VKEEP,100n 50V,0
+SharedStation,BridgeGuardB.kicad_sch,C99111,2,2,passive,/STN_RET_HIGH_CURRENT,100n 50V,0
+SharedStation,BridgeGuardB.kicad_sch,C99112,1,1,passive,/BridgeGuardB/VKEEP,100n 50V,0
+SharedStation,BridgeGuardB.kicad_sch,C99112,2,2,passive,/STN_RET_HIGH_CURRENT,100n 50V,0
+SharedStation,BridgeGuardB.kicad_sch,C99113,1,1,passive,/BridgeGuardB/VKEEP,100n 50V,0
+SharedStation,BridgeGuardB.kicad_sch,C99113,2,2,passive,/STN_RET_HIGH_CURRENT,100n 50V,0
+SharedStation,BridgeGuardB.kicad_sch,C99114,1,1,passive,/BridgeGuardB/VKEEP,100n 50V,0
+SharedStation,BridgeGuardB.kicad_sch,C99114,2,2,passive,/STN_RET_HIGH_CURRENT,100n 50V,0
+SharedStation,BridgeGuardB.kicad_sch,C99115,1,1,passive,/BridgeGuardB/VKEEP,100n 50V,0
+SharedStation,BridgeGuardB.kicad_sch,C99115,2,2,passive,/STN_RET_HIGH_CURRENT,100n 50V,0
+SharedStation,BridgeGuardB.kicad_sch,D99100,1,K,passive,/BridgeGuardB/BLOCK1,DFLS1100Q,0
+SharedStation,BridgeGuardB.kicad_sch,D99100,2,A,passive,/OVP5_B,DFLS1100Q,0
+SharedStation,BridgeGuardB.kicad_sch,D99101,1,K,passive,/BridgeGuardB/BLOCK2,DFLS1100Q,0
+SharedStation,BridgeGuardB.kicad_sch,D99101,2,A,passive,/RET10,DFLS1100Q,0
+SharedStation,BridgeGuardB.kicad_sch,D99102,1,NC,passive+no_connect,unconnected-(D99102-NC-Pad1),STPS5H100B,0
+SharedStation,BridgeGuardB.kicad_sch,D99102,2,K,passive,/HV_LOCAL,STPS5H100B,0
+SharedStation,BridgeGuardB.kicad_sch,D99102,3,A,passive,/BridgeGuardB/DUMP_D_B,STPS5H100B,0
+SharedStation,BridgeGuardB.kicad_sch,J7811,1,1,passive,/OVP5_B,OVP5_B,0
+SharedStation,BridgeGuardB.kicad_sch,J7812,1,1,passive,/STN_RET_HIGH_CURRENT,COM,0
+SharedStation,BridgeGuardB.kicad_sch,J7813,1,1,passive,/OVP_B,OVP_B,0
+SharedStation,BridgeGuardB.kicad_sch,J7814,1,1,passive,/BridgeGuardB/EDGE,EDGE B,0
+SharedStation,BridgeGuardB.kicad_sch,J7833,1,1,passive,/HV_LOCAL,HOT B,0
+SharedStation,BridgeGuardB.kicad_sch,J7834,1,1,passive,/BridgeGuardB/DUMP_D_B,SW B,0
+SharedStation,BridgeGuardB.kicad_sch,Q7802,1,S1,passive,/STN_RET_HIGH_CURRENT,BSC035N10NS5,0
+SharedStation,BridgeGuardB.kicad_sch,Q7802,2,S2,passive,/STN_RET_HIGH_CURRENT,BSC035N10NS5,0
+SharedStation,BridgeGuardB.kicad_sch,Q7802,3,S3,passive,/STN_RET_HIGH_CURRENT,BSC035N10NS5,0
+SharedStation,BridgeGuardB.kicad_sch,Q7802,4,G,passive,/BridgeGuardB/GATE,BSC035N10NS5,0
+SharedStation,BridgeGuardB.kicad_sch,Q7802,5,D,passive,/BridgeGuardB/DUMP_D_B,BSC035N10NS5,0
+SharedStation,BridgeGuardB.kicad_sch,Q99100,1,G,passive,BR_GO_B,BSS138W,0
+SharedStation,BridgeGuardB.kicad_sch,Q99100,2,S,passive,/STN_RET_HIGH_CURRENT,BSS138W,0
+SharedStation,BridgeGuardB.kicad_sch,Q99100,3,D,passive,/OVP_B,BSS138W,0
+SharedStation,BridgeGuardB.kicad_sch,R7811,1,1,passive,/HV_LOCAL,178k,0
+SharedStation,BridgeGuardB.kicad_sch,R7811,2,2,passive,/BridgeGuardB/MID,178k,0
+SharedStation,BridgeGuardB.kicad_sch,R7812,1,1,passive,/BridgeGuardB/MID,137k,0
+SharedStation,BridgeGuardB.kicad_sch,R7812,2,2,passive,/BridgeGuardB/TAP,137k,0
+SharedStation,BridgeGuardB.kicad_sch,R7813,1,1,passive,/BridgeGuardB/TAP,20k,0
+SharedStation,BridgeGuardB.kicad_sch,R7813,2,2,passive,/STN_RET_HIGH_CURRENT,20k,0
+SharedStation,BridgeGuardB.kicad_sch,R7831,1,1,passive,/BridgeGuardB/G_H,2R2,0
+SharedStation,BridgeGuardB.kicad_sch,R7831,2,2,passive,/BridgeGuardB/GATE,2R2,0
+SharedStation,BridgeGuardB.kicad_sch,R7832,1,1,passive,/BridgeGuardB/G_L,2R2,0
+SharedStation,BridgeGuardB.kicad_sch,R7832,2,2,passive,/BridgeGuardB/GATE,2R2,0
+SharedStation,BridgeGuardB.kicad_sch,R7833,1,1,passive,/BridgeGuardB/GATE,10k,0
+SharedStation,BridgeGuardB.kicad_sch,R7833,2,2,passive,/STN_RET_HIGH_CURRENT,10k,0
+SharedStation,BridgeGuardB.kicad_sch,R7834,1,1,passive,/BridgeGuardB/PULSE,10k,0
+SharedStation,BridgeGuardB.kicad_sch,R7834,2,2,passive,/STN_RET_HIGH_CURRENT,10k,0
+SharedStation,BridgeGuardB.kicad_sch,R99100,1,1,passive,/F_OVP5_B,10k,0
+SharedStation,BridgeGuardB.kicad_sch,R99100,2,2,passive,/BridgeGuardB/UV,10k,0
+SharedStation,BridgeGuardB.kicad_sch,R99101,1,1,passive,/F_OVP5_B,34k8,0
+SharedStation,BridgeGuardB.kicad_sch,R99101,2,2,passive,/BridgeGuardB/HIGH,34k8,0
+SharedStation,BridgeGuardB.kicad_sch,R99102,1,1,passive,/BridgeGuardB/HIGH,10k,0
+SharedStation,BridgeGuardB.kicad_sch,R99102,2,2,passive,/BridgeGuardB/RTN,10k,0
+SharedStation,BridgeGuardB.kicad_sch,R99103,1,1,passive,/BridgeGuardB/ILIM,118k,0
+SharedStation,BridgeGuardB.kicad_sch,R99103,2,2,passive,/BridgeGuardB/RTN,118k,0
+SharedStation,BridgeGuardB.kicad_sch,R99104,1,1,passive,/BridgeGuardB/VKEEP,47k,0
+SharedStation,BridgeGuardB.kicad_sch,R99104,2,2,passive,/BridgeGuardB/EF_OK,47k,0
+SharedStation,BridgeGuardB.kicad_sch,R99105,1,1,passive,/OVP5_B,100k,0
+SharedStation,BridgeGuardB.kicad_sch,R99105,2,2,passive,/STN_RET_HIGH_CURRENT,100k,0
+SharedStation,BridgeGuardB.kicad_sch,R99106,1,1,passive,/BridgeGuardB/BLOCK1,120R,0
+SharedStation,BridgeGuardB.kicad_sch,R99106,2,2,passive,/BridgeGuardB/IMID1,120R,0
+SharedStation,BridgeGuardB.kicad_sch,R99107,1,1,passive,/BridgeGuardB/IMID1,120R,0
+SharedStation,BridgeGuardB.kicad_sch,R99107,2,2,passive,/BridgeGuardB/VKEEP,120R,0
+SharedStation,BridgeGuardB.kicad_sch,R99108,1,1,passive,/BridgeGuardB/VKEEP,100k,0
+SharedStation,BridgeGuardB.kicad_sch,R99108,2,2,passive,/STN_RET_HIGH_CURRENT,100k,0
+SharedStation,BridgeGuardB.kicad_sch,R99109,1,1,passive,/BridgeGuardB/BLOCK2,120R,0
+SharedStation,BridgeGuardB.kicad_sch,R99109,2,2,passive,/BridgeGuardB/IMID2,120R,0
+SharedStation,BridgeGuardB.kicad_sch,R99110,1,1,passive,/BridgeGuardB/IMID2,120R,0
+SharedStation,BridgeGuardB.kicad_sch,R99110,2,2,passive,/BridgeGuardB/VDR,120R,0
+SharedStation,BridgeGuardB.kicad_sch,R99111,1,1,passive,/BridgeGuardB/VDR,100k,0
+SharedStation,BridgeGuardB.kicad_sch,R99111,2,2,passive,/STN_RET_HIGH_CURRENT,100k,0
+SharedStation,BridgeGuardB.kicad_sch,R99112,1,1,passive,/BridgeGuardB/REF,133k,0
+SharedStation,BridgeGuardB.kicad_sch,R99112,2,2,passive,/BridgeGuardB/LO_REF,133k,0
+SharedStation,BridgeGuardB.kicad_sch,R99113,1,1,passive,/BridgeGuardB/LO_REF,10k,0
+SharedStation,BridgeGuardB.kicad_sch,R99113,2,2,passive,/STN_RET_HIGH_CURRENT,10k,0
+SharedStation,BridgeGuardB.kicad_sch,R99114,1,1,passive,/BridgeGuardB/REF,97k6,0
+SharedStation,BridgeGuardB.kicad_sch,R99114,2,2,passive,/BridgeGuardB/HI_REF,97k6,0
+SharedStation,BridgeGuardB.kicad_sch,R99115,1,1,passive,/BridgeGuardB/HI_REF,10k,0
+SharedStation,BridgeGuardB.kicad_sch,R99115,2,2,passive,/STN_RET_HIGH_CURRENT,10k,0
+SharedStation,BridgeGuardB.kicad_sch,R99116,1,1,passive,/OVP5_B,200k,0
+SharedStation,BridgeGuardB.kicad_sch,R99116,2,2,passive,/BridgeGuardB/LOG,200k,0
+SharedStation,BridgeGuardB.kicad_sch,R99117,1,1,passive,/BridgeGuardB/LOG,10k,0
+SharedStation,BridgeGuardB.kicad_sch,R99117,2,2,passive,/STN_RET_HIGH_CURRENT,10k,0
+SharedStation,BridgeGuardB.kicad_sch,R99118,1,1,passive,/RET10,470k,0
+SharedStation,BridgeGuardB.kicad_sch,R99118,2,2,passive,/BridgeGuardB/DRV,470k,0
+SharedStation,BridgeGuardB.kicad_sch,R99119,1,1,passive,/BridgeGuardB/DRV,10k,0
+SharedStation,BridgeGuardB.kicad_sch,R99119,2,2,passive,/STN_RET_HIGH_CURRENT,10k,0
+SharedStation,BridgeGuardB.kicad_sch,R99120,1,1,passive,/BridgeGuardB/VKEEP,47k,0
+SharedStation,BridgeGuardB.kicad_sch,R99120,2,2,passive,/BridgeGuardB/SELF_OK,47k,0
+SharedStation,BridgeGuardB.kicad_sch,R99121,1,1,passive,/BridgeGuardB/EDGE,10k,0
+SharedStation,BridgeGuardB.kicad_sch,R99121,2,2,passive,/STN_RET_HIGH_CURRENT,10k,0
+SharedStation,BridgeGuardB.kicad_sch,R99122,1,1,passive,/BridgeGuardB/WITNESS,10k,0
+SharedStation,BridgeGuardB.kicad_sch,R99122,2,2,passive,/STN_RET_HIGH_CURRENT,10k,0
+SharedStation,BridgeGuardB.kicad_sch,R99123,1,1,passive,BR_GO_B,47k,0
+SharedStation,BridgeGuardB.kicad_sch,R99123,2,2,passive,/STN_RET_HIGH_CURRENT,47k,0
+SharedStation,BridgeGuardB.kicad_sch,R99124,1,1,passive,/V3V3,10k,0
+SharedStation,BridgeGuardB.kicad_sch,R99124,2,2,passive,/OVP_B,10k,0
+SharedStation,BridgeGuardB.kicad_sch,R99125,1,1,passive,/BridgeGuardB/SET,604k,0
+SharedStation,BridgeGuardB.kicad_sch,R99125,2,2,passive,/STN_RET_HIGH_CURRENT,604k,0
+SharedStation,BridgeGuardB.kicad_sch,R99126,1,1,passive,/V10_AUX,412k,0
+SharedStation,BridgeGuardB.kicad_sch,R99126,2,2,passive,/BridgeGuardB/AUX,412k,0
+SharedStation,BridgeGuardB.kicad_sch,R99127,1,1,passive,/BridgeGuardB/AUX,10k,0
+SharedStation,BridgeGuardB.kicad_sch,R99127,2,2,passive,/STN_RET_HIGH_CURRENT,10k,0
+SharedStation,BridgeGuardB.kicad_sch,RD7802,1,1,passive,/HV_LOCAL,3R3 35W,0
+SharedStation,BridgeGuardB.kicad_sch,RD7802,2,2,passive,/BridgeGuardB/DUMP_D_B,3R3 35W,0
+SharedStation,BridgeGuardB.kicad_sch,U7811,1,OUT,output,/BridgeGuardB/FAST,TLV3201A,0
+SharedStation,BridgeGuardB.kicad_sch,U7811,2,GND,passive,/STN_RET_HIGH_CURRENT,TLV3201A,0
+SharedStation,BridgeGuardB.kicad_sch,U7811,3,IN+,input,/BridgeGuardB/TAP,TLV3201A,0
+SharedStation,BridgeGuardB.kicad_sch,U7811,4,IN-,input,/BridgeGuardB/REF,TLV3201A,0
+SharedStation,BridgeGuardB.kicad_sch,U7811,5,VCC,passive,/BridgeGuardB/VKEEP,TLV3201A,0
+SharedStation,BridgeGuardB.kicad_sch,U7812,1,GND,passive,/STN_RET_HIGH_CURRENT,REF35300,0
+SharedStation,BridgeGuardB.kicad_sch,U7812,2,GND,passive,/STN_RET_HIGH_CURRENT,REF35300,0
+SharedStation,BridgeGuardB.kicad_sch,U7812,3,EN,passive,/BridgeGuardB/VKEEP,REF35300,0
+SharedStation,BridgeGuardB.kicad_sch,U7812,4,VIN,passive,/BridgeGuardB/VKEEP,REF35300,0
+SharedStation,BridgeGuardB.kicad_sch,U7812,5,NR,passive+no_connect,unconnected-(U7812-NR-Pad5),REF35300,0
+SharedStation,BridgeGuardB.kicad_sch,U7812,6,OUT,output,/BridgeGuardB/REF,REF35300,0
+SharedStation,BridgeGuardB.kicad_sch,U7813,1,1A,input,/BridgeGuardB/LOG_UP,SN74HCS21,0
+SharedStation,BridgeGuardB.kicad_sch,U7813,10,2B,input,/BridgeGuardB/GOOD,SN74HCS21,0
+SharedStation,BridgeGuardB.kicad_sch,U7813,11,NC,passive+no_connect,unconnected-(U7813-NC-Pad11),SN74HCS21,0
+SharedStation,BridgeGuardB.kicad_sch,U7813,12,2C,input,/BridgeGuardB/PRESENT,SN74HCS21,0
+SharedStation,BridgeGuardB.kicad_sch,U7813,13,2D,input,/BridgeGuardB/FRESH,SN74HCS21,0
+SharedStation,BridgeGuardB.kicad_sch,U7813,14,VCC,passive,/BridgeGuardB/VKEEP,SN74HCS21,0
+SharedStation,BridgeGuardB.kicad_sch,U7813,2,1B,input,/BridgeGuardB/LOG_DN,SN74HCS21,0
+SharedStation,BridgeGuardB.kicad_sch,U7813,3,NC,passive+no_connect,unconnected-(U7813-NC-Pad3),SN74HCS21,0
+SharedStation,BridgeGuardB.kicad_sch,U7813,4,1C,input,/BridgeGuardB/DRV_UP,SN74HCS21,0
+SharedStation,BridgeGuardB.kicad_sch,U7813,5,1D,input,/BridgeGuardB/DRV_DN,SN74HCS21,0
+SharedStation,BridgeGuardB.kicad_sch,U7813,6,1Y,output,/BridgeGuardB/BOTH,SN74HCS21,0
+SharedStation,BridgeGuardB.kicad_sch,U7813,7,GND,passive,/STN_RET_HIGH_CURRENT,SN74HCS21,0
+SharedStation,BridgeGuardB.kicad_sch,U7813,8,2Y,output,/BridgeGuardB/SAFE,SN74HCS21,0
+SharedStation,BridgeGuardB.kicad_sch,U7813,9,2A,input,/BridgeGuardB/BOTH,SN74HCS21,0
+SharedStation,BridgeGuardB.kicad_sch,U7814,1,1CLR,input,/BridgeGuardB/SAFE,SN74HCS74,0
+SharedStation,BridgeGuardB.kicad_sch,U7814,10,2PRE,input,/BridgeGuardB/VKEEP,SN74HCS74,0
+SharedStation,BridgeGuardB.kicad_sch,U7814,11,2CLK,input,/BridgeGuardB/FAST,SN74HCS74,0
+SharedStation,BridgeGuardB.kicad_sch,U7814,12,2D,input,/BridgeGuardB/VKEEP,SN74HCS74,0
+SharedStation,BridgeGuardB.kicad_sch,U7814,13,2CLR,input,/BridgeGuardB/SELF_OK,SN74HCS74,0
+SharedStation,BridgeGuardB.kicad_sch,U7814,14,VCC,passive,/BridgeGuardB/VKEEP,SN74HCS74,0
+SharedStation,BridgeGuardB.kicad_sch,U7814,2,1D,input,/BridgeGuardB/VKEEP,SN74HCS74,0
+SharedStation,BridgeGuardB.kicad_sch,U7814,3,1CLK,input,/BridgeGuardB/EDGE,SN74HCS74,0
+SharedStation,BridgeGuardB.kicad_sch,U7814,4,1PRE,input,/BridgeGuardB/VKEEP,SN74HCS74,0
+SharedStation,BridgeGuardB.kicad_sch,U7814,5,1Q,output,BR_GO_B,SN74HCS74,0
+SharedStation,BridgeGuardB.kicad_sch,U7814,6,1nQ,output+no_connect,unconnected-(U7814-1nQ-Pad6),SN74HCS74,0
+SharedStation,BridgeGuardB.kicad_sch,U7814,7,GND,passive,/STN_RET_HIGH_CURRENT,SN74HCS74,0
+SharedStation,BridgeGuardB.kicad_sch,U7814,8,2nQ,output+no_connect,unconnected-(U7814-2nQ-Pad8),SN74HCS74,0
+SharedStation,BridgeGuardB.kicad_sch,U7814,9,2Q,output,/BridgeGuardB/FIRED,SN74HCS74,0
+SharedStation,BridgeGuardB.kicad_sch,U7831,1,VDD,passive,/BridgeGuardB/VDR,UCC27511A,0
+SharedStation,BridgeGuardB.kicad_sch,U7831,2,OUTH,output,/BridgeGuardB/G_H,UCC27511A,0
+SharedStation,BridgeGuardB.kicad_sch,U7831,3,OUTL,output,/BridgeGuardB/G_L,UCC27511A,0
+SharedStation,BridgeGuardB.kicad_sch,U7831,4,GND,passive,/STN_RET_HIGH_CURRENT,UCC27511A,0
+SharedStation,BridgeGuardB.kicad_sch,U7831,5,IN-,input,/STN_RET_HIGH_CURRENT,UCC27511A,0
+SharedStation,BridgeGuardB.kicad_sch,U7831,6,IN+,input,/BridgeGuardB/PULSE,UCC27511A,0
+SharedStation,BridgeGuardB.kicad_sch,U99100,1,NC,passive+no_connect,unconnected-(U99100-NC-Pad1),TPS26601,0
+SharedStation,BridgeGuardB.kicad_sch,U99100,10,UVLO,passive,/BridgeGuardB/UV,TPS26601,0
+SharedStation,BridgeGuardB.kicad_sch,U99100,11,NC,passive+no_connect,unconnected-(U99100-NC-Pad11),TPS26601,0
+SharedStation,BridgeGuardB.kicad_sch,U99100,12,OVP,passive,/BridgeGuardB/HIGH,TPS26601,0
+SharedStation,BridgeGuardB.kicad_sch,U99100,13,MODE,passive+no_connect,unconnected-(U99100-MODE-Pad13),TPS26601,0
+SharedStation,BridgeGuardB.kicad_sch,U99100,14,SHDN,passive+no_connect,unconnected-(U99100-SHDN-Pad14),TPS26601,0
+SharedStation,BridgeGuardB.kicad_sch,U99100,15,RTN,passive,/BridgeGuardB/RTN,TPS26601,0
+SharedStation,BridgeGuardB.kicad_sch,U99100,16,NC,passive+no_connect,unconnected-(U99100-NC-Pad16),TPS26601,0
+SharedStation,BridgeGuardB.kicad_sch,U99100,17,GND,passive,/STN_RET_HIGH_CURRENT,TPS26601,0
+SharedStation,BridgeGuardB.kicad_sch,U99100,18,IMON,passive+no_connect,unconnected-(U99100-IMON-Pad18),TPS26601,0
+SharedStation,BridgeGuardB.kicad_sch,U99100,19,ILIM,passive,/BridgeGuardB/ILIM,TPS26601,0
+SharedStation,BridgeGuardB.kicad_sch,U99100,2,NC,passive+no_connect,unconnected-(U99100-NC-Pad2),TPS26601,0
+SharedStation,BridgeGuardB.kicad_sch,U99100,20,dVdT,passive,/BridgeGuardB/RAMP,TPS26601,0
+SharedStation,BridgeGuardB.kicad_sch,U99100,21,NC,passive+no_connect,unconnected-(U99100-NC-Pad21),TPS26601,0
+SharedStation,BridgeGuardB.kicad_sch,U99100,22,FLT,passive,/BridgeGuardB/EF_OK,TPS26601,0
+SharedStation,BridgeGuardB.kicad_sch,U99100,23,OUT,passive,/OVP5_B,TPS26601,0
+SharedStation,BridgeGuardB.kicad_sch,U99100,24,OUT,passive,/OVP5_B,TPS26601,0
+SharedStation,BridgeGuardB.kicad_sch,U99100,25,EP,passive,/BridgeGuardB/RTN,TPS26601,0
+SharedStation,BridgeGuardB.kicad_sch,U99100,3,NC,passive+no_connect,unconnected-(U99100-NC-Pad3),TPS26601,0
+SharedStation,BridgeGuardB.kicad_sch,U99100,4,NC,passive+no_connect,unconnected-(U99100-NC-Pad4),TPS26601,0
+SharedStation,BridgeGuardB.kicad_sch,U99100,5,NC,passive+no_connect,unconnected-(U99100-NC-Pad5),TPS26601,0
+SharedStation,BridgeGuardB.kicad_sch,U99100,6,NC,passive+no_connect,unconnected-(U99100-NC-Pad6),TPS26601,0
+SharedStation,BridgeGuardB.kicad_sch,U99100,7,NC,passive+no_connect,unconnected-(U99100-NC-Pad7),TPS26601,0
+SharedStation,BridgeGuardB.kicad_sch,U99100,8,IN,passive,/F_OVP5_B,TPS26601,0
+SharedStation,BridgeGuardB.kicad_sch,U99100,9,IN,passive,/F_OVP5_B,TPS26601,0
+SharedStation,BridgeGuardB.kicad_sch,U99101,1,K,passive,/BridgeGuardB/HIGH,LM4040-2.5,0
+SharedStation,BridgeGuardB.kicad_sch,U99101,2,A,passive,/BridgeGuardB/RTN,LM4040-2.5,0
+SharedStation,BridgeGuardB.kicad_sch,U99101,3,STAR,passive+no_connect,unconnected-(U99101-STAR-Pad3),LM4040-2.5,0
+SharedStation,BridgeGuardB.kicad_sch,U99102,1,1Y,output,/BridgeGuardB/LOG_UP,TLV3202A,0
+SharedStation,BridgeGuardB.kicad_sch,U99102,2,1-,input,/BridgeGuardB/LO_REF,TLV3202A,0
+SharedStation,BridgeGuardB.kicad_sch,U99102,3,1+,input,/BridgeGuardB/LOG,TLV3202A,0
+SharedStation,BridgeGuardB.kicad_sch,U99102,4,GND,passive,/STN_RET_HIGH_CURRENT,TLV3202A,0
+SharedStation,BridgeGuardB.kicad_sch,U99102,5,2+,input,/BridgeGuardB/HI_REF,TLV3202A,0
+SharedStation,BridgeGuardB.kicad_sch,U99102,6,2-,input,/BridgeGuardB/LOG,TLV3202A,0
+SharedStation,BridgeGuardB.kicad_sch,U99102,7,2Y,output,/BridgeGuardB/LOG_DN,TLV3202A,0
+SharedStation,BridgeGuardB.kicad_sch,U99102,8,VCC,passive,/BridgeGuardB/VKEEP,TLV3202A,0
+SharedStation,BridgeGuardB.kicad_sch,U99103,1,1Y,output,/BridgeGuardB/DRV_UP,TLV3202A,0
+SharedStation,BridgeGuardB.kicad_sch,U99103,2,1-,input,/BridgeGuardB/LO_REF,TLV3202A,0
+SharedStation,BridgeGuardB.kicad_sch,U99103,3,1+,input,/BridgeGuardB/DRV,TLV3202A,0
+SharedStation,BridgeGuardB.kicad_sch,U99103,4,GND,passive,/STN_RET_HIGH_CURRENT,TLV3202A,0
+SharedStation,BridgeGuardB.kicad_sch,U99103,5,2+,input,/BridgeGuardB/HI_REF,TLV3202A,0
+SharedStation,BridgeGuardB.kicad_sch,U99103,6,2-,input,/BridgeGuardB/DRV,TLV3202A,0
+SharedStation,BridgeGuardB.kicad_sch,U99103,7,2Y,output,/BridgeGuardB/DRV_DN,TLV3202A,0
+SharedStation,BridgeGuardB.kicad_sch,U99103,8,VCC,passive,/BridgeGuardB/VKEEP,TLV3202A,0
+SharedStation,BridgeGuardB.kicad_sch,U99104,1,RESET,output,/BridgeGuardB/SELF_OK,TPS3840DL35,0
+SharedStation,BridgeGuardB.kicad_sch,U99104,2,VDD,passive,/BridgeGuardB/VKEEP,TPS3840DL35,0
+SharedStation,BridgeGuardB.kicad_sch,U99104,3,GND,passive,/STN_RET_HIGH_CURRENT,TPS3840DL35,0
+SharedStation,BridgeGuardB.kicad_sch,U99104,4,MR,passive,/BridgeGuardB/VKEEP,TPS3840DL35,0
+SharedStation,BridgeGuardB.kicad_sch,U99104,5,CT,passive,/BridgeGuardB/QUAL,TPS3840DL35,0
+SharedStation,BridgeGuardB.kicad_sch,U99105,1,1A,input,/BridgeGuardB/EF_OK,SN74HCS21,0
+SharedStation,BridgeGuardB.kicad_sch,U99105,10,2B,input,/BridgeGuardB/BOTH,SN74HCS21,0
+SharedStation,BridgeGuardB.kicad_sch,U99105,11,NC,passive+no_connect,unconnected-(U99105-NC-Pad11),SN74HCS21,0
+SharedStation,BridgeGuardB.kicad_sch,U99105,12,2C,input,/BridgeGuardB/WITNESS,SN74HCS21,0
+SharedStation,BridgeGuardB.kicad_sch,U99105,13,2D,input,/BridgeGuardB/FRESH,SN74HCS21,0
+SharedStation,BridgeGuardB.kicad_sch,U99105,14,VCC,passive,/BridgeGuardB/VKEEP,SN74HCS21,0
+SharedStation,BridgeGuardB.kicad_sch,U99105,2,1B,input,/BridgeGuardB/SELF_OK,SN74HCS21,0
+SharedStation,BridgeGuardB.kicad_sch,U99105,3,NC,passive+no_connect,unconnected-(U99105-NC-Pad3),SN74HCS21,0
+SharedStation,BridgeGuardB.kicad_sch,U99105,4,1C,input,/BridgeGuardB/AUX_UP,SN74HCS21,0
+SharedStation,BridgeGuardB.kicad_sch,U99105,5,1D,input,/BridgeGuardB/AUX_DN,SN74HCS21,0
+SharedStation,BridgeGuardB.kicad_sch,U99105,6,1Y,output,/BridgeGuardB/GOOD,SN74HCS21,0
+SharedStation,BridgeGuardB.kicad_sch,U99105,7,GND,passive,/STN_RET_HIGH_CURRENT,SN74HCS21,0
+SharedStation,BridgeGuardB.kicad_sch,U99105,8,2Y,output,/BridgeGuardB/PRESENT,SN74HCS21,0
+SharedStation,BridgeGuardB.kicad_sch,U99105,9,2A,input,/BridgeGuardB/PK_OK,SN74HCS21,0
+SharedStation,BridgeGuardB.kicad_sch,U99106,1,TRIG,input,/BridgeGuardB/FIRED,LTC6993-1,0
+SharedStation,BridgeGuardB.kicad_sch,U99106,2,GND,passive,/STN_RET_HIGH_CURRENT,LTC6993-1,0
+SharedStation,BridgeGuardB.kicad_sch,U99106,3,SET,passive,/BridgeGuardB/SET,LTC6993-1,0
+SharedStation,BridgeGuardB.kicad_sch,U99106,4,DIV,passive,/STN_RET_HIGH_CURRENT,LTC6993-1,0
+SharedStation,BridgeGuardB.kicad_sch,U99106,5,V+,passive,/BridgeGuardB/VKEEP,LTC6993-1,0
+SharedStation,BridgeGuardB.kicad_sch,U99106,6,OUT,output,/BridgeGuardB/PULSE,LTC6993-1,0
+SharedStation,BridgeGuardB.kicad_sch,U99107,1,A,input,/BridgeGuardB/FAST,SN74LVC1G02,0
+SharedStation,BridgeGuardB.kicad_sch,U99107,2,B,input,/BridgeGuardB/FIRED,SN74LVC1G02,0
+SharedStation,BridgeGuardB.kicad_sch,U99107,3,GND,passive,/STN_RET_HIGH_CURRENT,SN74LVC1G02,0
+SharedStation,BridgeGuardB.kicad_sch,U99107,4,Y,output,/BridgeGuardB/FRESH,SN74LVC1G02,0
+SharedStation,BridgeGuardB.kicad_sch,U99107,5,VCC,passive,/BridgeGuardB/VKEEP,SN74LVC1G02,0
+SharedStation,BridgeGuardB.kicad_sch,U99108,1,1Y,output,/BridgeGuardB/AUX_UP,TLV3202A,0
+SharedStation,BridgeGuardB.kicad_sch,U99108,2,1-,input,/BridgeGuardB/LO_REF,TLV3202A,0
+SharedStation,BridgeGuardB.kicad_sch,U99108,3,1+,input,/BridgeGuardB/AUX,TLV3202A,0
+SharedStation,BridgeGuardB.kicad_sch,U99108,4,GND,passive,/STN_RET_HIGH_CURRENT,TLV3202A,0
+SharedStation,BridgeGuardB.kicad_sch,U99108,5,2+,input,/BridgeGuardB/HI_REF,TLV3202A,0
+SharedStation,BridgeGuardB.kicad_sch,U99108,6,2-,input,/BridgeGuardB/AUX,TLV3202A,0
+SharedStation,BridgeGuardB.kicad_sch,U99108,7,2Y,output,/BridgeGuardB/AUX_DN,TLV3202A,0
+SharedStation,BridgeGuardB.kicad_sch,U99108,8,VCC,passive,/BridgeGuardB/VKEEP,TLV3202A,0
+SharedStation,BridgeGuardB.kicad_sch,U99109,1,1A,input,BR_PK1,SN74LVC2G00,0
+SharedStation,BridgeGuardB.kicad_sch,U99109,2,1B,input,BR_PK2,SN74LVC2G00,0
+SharedStation,BridgeGuardB.kicad_sch,U99109,3,2Y,output,/BridgeGuardB/PK_OK,SN74LVC2G00,0
+SharedStation,BridgeGuardB.kicad_sch,U99109,4,GND,passive,/STN_RET_HIGH_CURRENT,SN74LVC2G00,0
+SharedStation,BridgeGuardB.kicad_sch,U99109,5,2A,input,BR_BREAK_B,SN74LVC2G00,0
+SharedStation,BridgeGuardB.kicad_sch,U99109,6,2B,input,BR_BREAK_B,SN74LVC2G00,0
+SharedStation,BridgeGuardB.kicad_sch,U99109,7,1Y,output,BR_BREAK_B,SN74LVC2G00,0
+SharedStation,BridgeGuardB.kicad_sch,U99109,8,VCC,passive,/BridgeGuardB/VKEEP,SN74LVC2G00,0
+SharedStation,BridgeGuardB.kicad_sch,X99100,1,EDGE,passive,/BridgeGuardB/EDGE,ARM B,0
+SharedStation,BridgeGuardB.kicad_sch,X99100,2,OK,passive,/BridgeGuardB/WITNESS,ARM B,0
+SharedStation,BridgeGuardB.kicad_sch,X99100,3,TEST,passive,/BridgeGuardB/FIRED,ARM B,0
+SharedStation,BridgeGuardB.kicad_sch,X99100,4,READY,passive,/BridgeGuardB/SAFE,ARM B,0
+SharedStation,BridgeGuardB.kicad_sch,X99100,5,VDD,passive,/BridgeGuardB/VKEEP,ARM B,0
+SharedStation,BridgeGuardB.kicad_sch,X99100,6,COM,passive,/STN_RET_HIGH_CURRENT,ARM B,0
+SharedStation,BridgeGuardB.kicad_sch,X99104,1,RET,passive,/RET10,J7821/2,0
+SharedStation,BridgeGuardB.kicad_sch,X99104,2,GND,passive,/STN_RET_HIGH_CURRENT,J7821/2,0
+SharedStation,BridgeGuardB.kicad_sch,X99105,1,SELF,passive,/BridgeGuardB/SELF_OK,VERIFY B,0
+SharedStation,BridgeGuardB.kicad_sch,X99105,2,REF,passive,/BridgeGuardB/REF,VERIFY B,0
+SharedStation,BridgeGuardB.kicad_sch,X99105,3,HV,passive,/HV_LOCAL,VERIFY B,0
+SharedStation,BridgeGuardB.kicad_sch,X99105,4,SENSE,passive,/BridgeGuardB/TAP,VERIFY B,0
+SharedStation,BridgeHalt.kicad_sch,D99310,1,A1,passive,BR_BREAK_A,BAT54C,0
+SharedStation,BridgeHalt.kicad_sch,D99310,2,A2,passive,BR_BREAK_B,BAT54C,0
+SharedStation,BridgeHalt.kicad_sch,D99310,3,K,passive,BR_STOP_1,BAT54C,0
+SharedStation,BridgeHalt.kicad_sch,D99320,1,A1,passive,BR_BREAK_A,BAT54C,0
+SharedStation,BridgeHalt.kicad_sch,D99320,2,A2,passive,BR_BREAK_B,BAT54C,0
+SharedStation,BridgeHalt.kicad_sch,D99320,3,K,passive,BR_STOP_2,BAT54C,0
+SharedStation,BridgeHalt.kicad_sch,Q99310,1,G,passive,BR_GO_A,BSS138W,0
+SharedStation,BridgeHalt.kicad_sch,Q99310,2,S,passive,/BridgeHalt/CHAIN_0,BSS138W,0
+SharedStation,BridgeHalt.kicad_sch,Q99310,3,D,passive,/BridgeHalt/RUN_0,BSS138W,0
+SharedStation,BridgeHalt.kicad_sch,Q99311,1,G,passive,BR_GO_B,BSS138W,0
+SharedStation,BridgeHalt.kicad_sch,Q99311,2,S,passive,/STN_RET_HIGH_CURRENT,BSS138W,0
+SharedStation,BridgeHalt.kicad_sch,Q99311,3,D,passive,/BridgeHalt/CHAIN_0,BSS138W,0
+SharedStation,BridgeHalt.kicad_sch,Q99320,1,G,passive,BR_GO_A,BSS138W,0
+SharedStation,BridgeHalt.kicad_sch,Q99320,2,S,passive,/BridgeHalt/CHAIN_1,BSS138W,0
+SharedStation,BridgeHalt.kicad_sch,Q99320,3,D,passive,/BridgeHalt/RUN_1,BSS138W,0
+SharedStation,BridgeHalt.kicad_sch,Q99321,1,G,passive,BR_GO_B,BSS138W,0
+SharedStation,BridgeHalt.kicad_sch,Q99321,2,S,passive,/STN_RET_HIGH_CURRENT,BSS138W,0
+SharedStation,BridgeHalt.kicad_sch,Q99321,3,D,passive,/BridgeHalt/CHAIN_1,BSS138W,0
+SharedStation,BridgeHalt.kicad_sch,Q99330,1,G,passive,BR_GO_A,BSS138W,0
+SharedStation,BridgeHalt.kicad_sch,Q99330,2,S,passive,/BridgeHalt/CHAIN_2,BSS138W,0
+SharedStation,BridgeHalt.kicad_sch,Q99330,3,D,passive,/BridgeHalt/BLOCK,BSS138W,0
+SharedStation,BridgeHalt.kicad_sch,Q99331,1,G,passive,BR_GO_B,BSS138W,0
+SharedStation,BridgeHalt.kicad_sch,Q99331,2,S,passive,/STN_RET_HIGH_CURRENT,BSS138W,0
+SharedStation,BridgeHalt.kicad_sch,Q99331,3,D,passive,/BridgeHalt/CHAIN_2,BSS138W,0
+SharedStation,BridgeHalt.kicad_sch,Q99340,1,G,passive,/BridgeHalt/BLOCK,BSS138W,0
+SharedStation,BridgeHalt.kicad_sch,Q99340,2,S,passive,BR_AGND,BSS138W,0
+SharedStation,BridgeHalt.kicad_sch,Q99340,3,D,passive,BR_EN,BSS138W,0
+SharedStation,BridgeHalt.kicad_sch,Q99341,1,G,passive,/BridgeHalt/BLOCK,BSS138W,0
+SharedStation,BridgeHalt.kicad_sch,Q99341,2,S,passive,BR_AGND,BSS138W,0
+SharedStation,BridgeHalt.kicad_sch,Q99341,3,D,passive,BR_ISETA,BSS138W,0
+SharedStation,BridgeHalt.kicad_sch,Q99342,1,G,passive,/BridgeHalt/BLOCK,BSS138W,0
+SharedStation,BridgeHalt.kicad_sch,Q99342,2,S,passive,BR_AGND,BSS138W,0
+SharedStation,BridgeHalt.kicad_sch,Q99342,3,D,passive,BR_SS,BSS138W,0
+SharedStation,BridgeHalt.kicad_sch,Q99343,1,G,passive,/BridgeHalt/BLOCK,BSS138W,0
+SharedStation,BridgeHalt.kicad_sch,Q99343,2,S,passive,BR_AGND,BSS138W,0
+SharedStation,BridgeHalt.kicad_sch,Q99343,3,D,passive,BR_COMP1,BSS138W,0
+SharedStation,BridgeHalt.kicad_sch,Q99344,1,G,passive,/BridgeHalt/BLOCK,BSS138W,0
+SharedStation,BridgeHalt.kicad_sch,Q99344,2,S,passive,BR_AGND,BSS138W,0
+SharedStation,BridgeHalt.kicad_sch,Q99344,3,D,passive,BR_COMP2,BSS138W,0
+SharedStation,BridgeHalt.kicad_sch,R99301,1,1,passive,BR_PK1,10k,0
+SharedStation,BridgeHalt.kicad_sch,R99301,2,2,passive,/STN_RET_HIGH_CURRENT,10k,0
+SharedStation,BridgeHalt.kicad_sch,R99302,1,1,passive,BR_PK2,10k,0
+SharedStation,BridgeHalt.kicad_sch,R99302,2,2,passive,/STN_RET_HIGH_CURRENT,10k,0
+SharedStation,BridgeHalt.kicad_sch,R99303,1,1,passive,BR_GO_A,47k,0
+SharedStation,BridgeHalt.kicad_sch,R99303,2,2,passive,/STN_RET_HIGH_CURRENT,47k,0
+SharedStation,BridgeHalt.kicad_sch,R99304,1,1,passive,BR_GO_B,47k,0
+SharedStation,BridgeHalt.kicad_sch,R99304,2,2,passive,/STN_RET_HIGH_CURRENT,47k,0
+SharedStation,BridgeHalt.kicad_sch,R99310,1,1,passive,BR_LOW_1,18k,0
+SharedStation,BridgeHalt.kicad_sch,R99310,2,2,passive,BR_STOP_1,18k,0
+SharedStation,BridgeHalt.kicad_sch,R99311,1,1,passive,BR_STOP_1,680R,0
+SharedStation,BridgeHalt.kicad_sch,R99311,2,2,passive,/BridgeHalt/RUN_0,680R,0
+SharedStation,BridgeHalt.kicad_sch,R99320,1,1,passive,BR_LOW_2,18k,0
+SharedStation,BridgeHalt.kicad_sch,R99320,2,2,passive,BR_STOP_2,18k,0
+SharedStation,BridgeHalt.kicad_sch,R99321,1,1,passive,BR_STOP_2,680R,0
+SharedStation,BridgeHalt.kicad_sch,R99321,2,2,passive,/BridgeHalt/RUN_1,680R,0
+SharedStation,BridgeHalt.kicad_sch,R99330,1,1,passive,/V10_AUX,4k7,0
+SharedStation,BridgeHalt.kicad_sch,R99330,2,2,passive,/BridgeHalt/BLOCK,4k7,0
+SharedStation,BridgeHalt.kicad_sch,X99300,1,OK1,passive,BR_PK1,#44 CURRENT,0
+SharedStation,BridgeHalt.kicad_sch,X99300,2,OK2,passive,BR_PK2,#44 CURRENT,0
+SharedStation,BridgeHalt.kicad_sch,X99300,3,COM,passive,/STN_RET_HIGH_CURRENT,#44 CURRENT,0
+SharedStation,BridgeHalt.kicad_sch,X99305,1,EN,passive,BR_EN,MONITOR,0
+SharedStation,BridgeHalt.kicad_sch,X99305,2,ZERO,passive,BR_ISETA,MONITOR,0
+SharedStation,BridgeHalt.kicad_sch,X99305,3,SS,passive,BR_SS,MONITOR,0
+SharedStation,BridgeHalt.kicad_sch,X99306,1,COMP1,passive,BR_COMP1,MEMORY,0
+SharedStation,BridgeHalt.kicad_sch,X99306,2,COMP2,passive,BR_COMP2,MEMORY,0
+SharedStation,BridgeHalt.kicad_sch,X99307,1,A,passive,BR_STOP_1,VETO,0
+SharedStation,BridgeHalt.kicad_sch,X99307,2,B,passive,BR_STOP_2,VETO,0
+SharedStation,BridgeHalt.kicad_sch,X99307,3,AGND,passive,BR_AGND,VETO,0
+SharedStation,BridgeStores.kicad_sch,C502,1,+,passive,/BridgeStores/CAP_P,820u 80V,0
+SharedStation,BridgeStores.kicad_sch,C502,2,-,passive,/STN_RET_HIGH_CURRENT,820u 80V,0
+SharedStation,BridgeStores.kicad_sch,C504,1,1,passive,/HV_LOCAL,2u2 100V,0
+SharedStation,BridgeStores.kicad_sch,C504,2,2,passive,/STN_RET_HIGH_CURRENT,2u2 100V,0
+SharedStation,BridgeStores.kicad_sch,C505,1,1,passive,/HV_LOCAL,2u2 100V,0
+SharedStation,BridgeStores.kicad_sch,C505,2,2,passive,/STN_RET_HIGH_CURRENT,2u2 100V,0
+SharedStation,BridgeStores.kicad_sch,C506,1,1,passive,/HV_LOCAL,2u2 100V,0
+SharedStation,BridgeStores.kicad_sch,C506,2,2,passive,/STN_RET_HIGH_CURRENT,2u2 100V,0
+SharedStation,BridgeStores.kicad_sch,C507,1,1,passive,/HV_LOCAL,2u2 100V,0
+SharedStation,BridgeStores.kicad_sch,C507,2,2,passive,/STN_RET_HIGH_CURRENT,2u2 100V,0
+SharedStation,BridgeStores.kicad_sch,C508,1,1,passive,/HV_LOCAL,2u2 100V,0
+SharedStation,BridgeStores.kicad_sch,C508,2,2,passive,/STN_RET_HIGH_CURRENT,2u2 100V,0
+SharedStation,BridgeStores.kicad_sch,C509,1,1,passive,/HV_LOCAL,2u2 100V,0
+SharedStation,BridgeStores.kicad_sch,C509,2,2,passive,/STN_RET_HIGH_CURRENT,2u2 100V,0
+SharedStation,BridgeStores.kicad_sch,C524,1,1,passive,/HV_LOCAL,10n 100V,0
+SharedStation,BridgeStores.kicad_sch,C524,2,2,passive,/STN_RET_HIGH_CURRENT,10n 100V,0
+SharedStation,BridgeStores.kicad_sch,C551,1,1,passive,/BOOST_IN,2u2 100V,0
+SharedStation,BridgeStores.kicad_sch,C551,2,2,passive,/STN_RET_HIGH_CURRENT,2u2 100V,0
+SharedStation,BridgeStores.kicad_sch,C552,1,+,passive,/BOOST_IN,56u 80V,0
+SharedStation,BridgeStores.kicad_sch,C552,2,-,passive,/STN_RET_HIGH_CURRENT,56u 80V,0
+SharedStation,BridgeStores.kicad_sch,C553,1,+,passive,/BOOST_IN,56u 80V,0
+SharedStation,BridgeStores.kicad_sch,C553,2,-,passive,/STN_RET_HIGH_CURRENT,56u 80V,0
+SharedStation,BridgeStores.kicad_sch,C554,1,+,passive,/HV_LOCAL,56u 80V,0
+SharedStation,BridgeStores.kicad_sch,C554,2,-,passive,/STN_RET_HIGH_CURRENT,56u 80V,0
+SharedStation,BridgeStores.kicad_sch,C555,1,+,passive,/HV_LOCAL,56u 80V,0
+SharedStation,BridgeStores.kicad_sch,C555,2,-,passive,/STN_RET_HIGH_CURRENT,56u 80V,0
+SharedStation,BridgeStores.kicad_sch,J7825,1,1,passive,/BridgeStores/CAP_P,PA,0
+SharedStation,BridgeStores.kicad_sch,J7826,1,1,passive,/STN_RET_HIGH_CURRENT,NA,0
+SharedStation,BridgeStores.kicad_sch,J7827,1,1,passive,/BridgeStores/CAP_P,PB,0
+SharedStation,BridgeStores.kicad_sch,J7828,1,1,passive,/STN_RET_HIGH_CURRENT,NB,0
+SharedStation,BridgeStores.kicad_sch,K90007,1,A,passive,/BridgeStores/AN502,AQY410EHAX,0
+SharedStation,BridgeStores.kicad_sch,K90007,2,K,passive,/BridgeStores/KA502,AQY410EHAX,0
+SharedStation,BridgeStores.kicad_sch,K90007,3,LOAD,passive,/BridgeStores/CAP_P,AQY410EHAX,0
+SharedStation,BridgeStores.kicad_sch,K90007,4,LOAD,passive,/BridgeStores/CAN_BLEED,AQY410EHAX,0
+SharedStation,BridgeStores.kicad_sch,K90012,1,A,passive,/BridgeStores/AN504,AQY410EHAX,0
+SharedStation,BridgeStores.kicad_sch,K90012,2,K,passive,/BridgeStores/KA504,AQY410EHAX,0
+SharedStation,BridgeStores.kicad_sch,K90012,3,LOAD,passive,/HV_LOCAL,AQY410EHAX,0
+SharedStation,BridgeStores.kicad_sch,K90012,4,LOAD,passive,/BridgeStores/LOCAL_BLEED,AQY410EHAX,0
+SharedStation,BridgeStores.kicad_sch,K99420,1,A,passive,/BridgeStores/AN551,AQY410EHAX,0
+SharedStation,BridgeStores.kicad_sch,K99420,2,K,passive,/BridgeStores/KA551,AQY410EHAX,0
+SharedStation,BridgeStores.kicad_sch,K99420,3,LOAD,passive,/BOOST_IN,AQY410EHAX,0
+SharedStation,BridgeStores.kicad_sch,K99420,4,LOAD,passive,/BridgeStores/MID551,AQY410EHAX,0
+SharedStation,BridgeStores.kicad_sch,K99430,1,A,passive,/BridgeStores/AN552,AQY410EHAX,0
+SharedStation,BridgeStores.kicad_sch,K99430,2,K,passive,/BridgeStores/KA552,AQY410EHAX,0
+SharedStation,BridgeStores.kicad_sch,K99430,3,LOAD,passive,/BOOST_IN,AQY410EHAX,0
+SharedStation,BridgeStores.kicad_sch,K99430,4,LOAD,passive,/BridgeStores/MID552,AQY410EHAX,0
+SharedStation,BridgeStores.kicad_sch,K99440,1,A,passive,/BridgeStores/AN553,AQY410EHAX,0
+SharedStation,BridgeStores.kicad_sch,K99440,2,K,passive,/BridgeStores/KA553,AQY410EHAX,0
+SharedStation,BridgeStores.kicad_sch,K99440,3,LOAD,passive,/BOOST_IN,AQY410EHAX,0
+SharedStation,BridgeStores.kicad_sch,K99440,4,LOAD,passive,/BridgeStores/MID553,AQY410EHAX,0
+SharedStation,BridgeStores.kicad_sch,K99450,1,A,passive,/BridgeStores/AN554,AQY410EHAX,0
+SharedStation,BridgeStores.kicad_sch,K99450,2,K,passive,/BridgeStores/KA554,AQY410EHAX,0
+SharedStation,BridgeStores.kicad_sch,K99450,3,LOAD,passive,/HV_LOCAL,AQY410EHAX,0
+SharedStation,BridgeStores.kicad_sch,K99450,4,LOAD,passive,/BridgeStores/MID554,AQY410EHAX,0
+SharedStation,BridgeStores.kicad_sch,K99460,1,A,passive,/BridgeStores/AN555,AQY410EHAX,0
+SharedStation,BridgeStores.kicad_sch,K99460,2,K,passive,/BridgeStores/KA555,AQY410EHAX,0
+SharedStation,BridgeStores.kicad_sch,K99460,3,LOAD,passive,/HV_LOCAL,AQY410EHAX,0
+SharedStation,BridgeStores.kicad_sch,K99460,4,LOAD,passive,/BridgeStores/MID555,AQY410EHAX,0
+SharedStation,BridgeStores.kicad_sch,Q99400,1,G,passive,/BridgeStores/DISCHG_CTRL,BSS138W,0
+SharedStation,BridgeStores.kicad_sch,Q99400,2,S,passive,/STN_RET_HIGH_CURRENT,BSS138W,0
+SharedStation,BridgeStores.kicad_sch,Q99400,3,D,passive,/BridgeStores/KA502,BSS138W,0
+SharedStation,BridgeStores.kicad_sch,Q99410,1,G,passive,/BridgeStores/DISCHG_CTRL,BSS138W,0
+SharedStation,BridgeStores.kicad_sch,Q99410,2,S,passive,/STN_RET_HIGH_CURRENT,BSS138W,0
+SharedStation,BridgeStores.kicad_sch,Q99410,3,D,passive,/BridgeStores/KA504,BSS138W,0
+SharedStation,BridgeStores.kicad_sch,Q99420,1,G,passive,/BridgeStores/DISCHG_CTRL,BSS138W,0
+SharedStation,BridgeStores.kicad_sch,Q99420,2,S,passive,/STN_RET_HIGH_CURRENT,BSS138W,0
+SharedStation,BridgeStores.kicad_sch,Q99420,3,D,passive,/BridgeStores/KA551,BSS138W,0
+SharedStation,BridgeStores.kicad_sch,Q99430,1,G,passive,/BridgeStores/DISCHG_CTRL,BSS138W,0
+SharedStation,BridgeStores.kicad_sch,Q99430,2,S,passive,/STN_RET_HIGH_CURRENT,BSS138W,0
+SharedStation,BridgeStores.kicad_sch,Q99430,3,D,passive,/BridgeStores/KA552,BSS138W,0
+SharedStation,BridgeStores.kicad_sch,Q99440,1,G,passive,/BridgeStores/DISCHG_CTRL,BSS138W,0
+SharedStation,BridgeStores.kicad_sch,Q99440,2,S,passive,/STN_RET_HIGH_CURRENT,BSS138W,0
+SharedStation,BridgeStores.kicad_sch,Q99440,3,D,passive,/BridgeStores/KA553,BSS138W,0
+SharedStation,BridgeStores.kicad_sch,Q99450,1,G,passive,/BridgeStores/DISCHG_CTRL,BSS138W,0
+SharedStation,BridgeStores.kicad_sch,Q99450,2,S,passive,/STN_RET_HIGH_CURRENT,BSS138W,0
+SharedStation,BridgeStores.kicad_sch,Q99450,3,D,passive,/BridgeStores/KA554,BSS138W,0
+SharedStation,BridgeStores.kicad_sch,Q99460,1,G,passive,/BridgeStores/DISCHG_CTRL,BSS138W,0
+SharedStation,BridgeStores.kicad_sch,Q99460,2,S,passive,/STN_RET_HIGH_CURRENT,BSS138W,0
+SharedStation,BridgeStores.kicad_sch,Q99460,3,D,passive,/BridgeStores/KA555,BSS138W,0
+SharedStation,BridgeStores.kicad_sch,R580,1,1,passive,/HV_LOCAL,10m 3W,0
+SharedStation,BridgeStores.kicad_sch,R580,2,2,passive,/BridgeStores/CAP_P,10m 3W,0
+SharedStation,BridgeStores.kicad_sch,R581,1,1,passive,/HV_LOCAL,10m 3W,0
+SharedStation,BridgeStores.kicad_sch,R581,2,2,passive,/BridgeStores/CAP_P,10m 3W,0
+SharedStation,BridgeStores.kicad_sch,R90169,1,1,passive,/BridgeStores/CAN_BLEED,8k2 1W,0
+SharedStation,BridgeStores.kicad_sch,R90169,2,2,passive,/STN_RET_HIGH_CURRENT,8k2 1W,0
+SharedStation,BridgeStores.kicad_sch,R90203,1,1,passive,/BridgeStores/LOCAL_BLEED,8k2 1W,0
+SharedStation,BridgeStores.kicad_sch,R90203,2,2,passive,/STN_RET_HIGH_CURRENT,8k2 1W,0
+SharedStation,BridgeStores.kicad_sch,R99402,1,1,passive,/V5,560R,0
+SharedStation,BridgeStores.kicad_sch,R99402,2,2,passive,/BridgeStores/AN502,560R,0
+SharedStation,BridgeStores.kicad_sch,R99403,1,1,passive,/BridgeStores/DISCHG_CTRL,100k,0
+SharedStation,BridgeStores.kicad_sch,R99403,2,2,passive,/STN_RET_HIGH_CURRENT,100k,0
+SharedStation,BridgeStores.kicad_sch,R99404,1,1,passive,/BridgeStores/CAP_P,47k,0
+SharedStation,BridgeStores.kicad_sch,R99404,2,2,passive,/BridgeStores/P502,47k,0
+SharedStation,BridgeStores.kicad_sch,R99405,1,1,passive,/STN_RET_HIGH_CURRENT,47k,0
+SharedStation,BridgeStores.kicad_sch,R99405,2,2,passive,/BridgeStores/N502,47k,0
+SharedStation,BridgeStores.kicad_sch,R99406,1,1,passive,/BridgeStores/CAN_BLEED,47k,0
+SharedStation,BridgeStores.kicad_sch,R99406,2,2,passive,/BridgeStores/M502,47k,0
+SharedStation,BridgeStores.kicad_sch,R99412,1,1,passive,/V5,560R,0
+SharedStation,BridgeStores.kicad_sch,R99412,2,2,passive,/BridgeStores/AN504,560R,0
+SharedStation,BridgeStores.kicad_sch,R99413,1,1,passive,/BridgeStores/DISCHG_CTRL,100k,0
+SharedStation,BridgeStores.kicad_sch,R99413,2,2,passive,/STN_RET_HIGH_CURRENT,100k,0
+SharedStation,BridgeStores.kicad_sch,R99414,1,1,passive,/HV_LOCAL,47k,0
+SharedStation,BridgeStores.kicad_sch,R99414,2,2,passive,/BridgeStores/P504,47k,0
+SharedStation,BridgeStores.kicad_sch,R99415,1,1,passive,/STN_RET_HIGH_CURRENT,47k,0
+SharedStation,BridgeStores.kicad_sch,R99415,2,2,passive,/BridgeStores/N504,47k,0
+SharedStation,BridgeStores.kicad_sch,R99416,1,1,passive,/BridgeStores/LOCAL_BLEED,47k,0
+SharedStation,BridgeStores.kicad_sch,R99416,2,2,passive,/BridgeStores/M504,47k,0
+SharedStation,BridgeStores.kicad_sch,R99420,1,1,passive,/BridgeStores/MID551,3k3,0
+SharedStation,BridgeStores.kicad_sch,R99420,2,2,passive,/BridgeStores/LOW551,3k3,0
+SharedStation,BridgeStores.kicad_sch,R99421,1,1,passive,/BridgeStores/LOW551,3k3,0
+SharedStation,BridgeStores.kicad_sch,R99421,2,2,passive,/STN_RET_HIGH_CURRENT,3k3,0
+SharedStation,BridgeStores.kicad_sch,R99422,1,1,passive,/V5,560R,0
+SharedStation,BridgeStores.kicad_sch,R99422,2,2,passive,/BridgeStores/AN551,560R,0
+SharedStation,BridgeStores.kicad_sch,R99423,1,1,passive,/BridgeStores/DISCHG_CTRL,100k,0
+SharedStation,BridgeStores.kicad_sch,R99423,2,2,passive,/STN_RET_HIGH_CURRENT,100k,0
+SharedStation,BridgeStores.kicad_sch,R99424,1,1,passive,/BOOST_IN,47k,0
+SharedStation,BridgeStores.kicad_sch,R99424,2,2,passive,/BridgeStores/P551,47k,0
+SharedStation,BridgeStores.kicad_sch,R99425,1,1,passive,/STN_RET_HIGH_CURRENT,47k,0
+SharedStation,BridgeStores.kicad_sch,R99425,2,2,passive,/BridgeStores/N551,47k,0
+SharedStation,BridgeStores.kicad_sch,R99426,1,1,passive,/BridgeStores/MID551,47k,0
+SharedStation,BridgeStores.kicad_sch,R99426,2,2,passive,/BridgeStores/M551,47k,0
+SharedStation,BridgeStores.kicad_sch,R99430,1,1,passive,/BridgeStores/MID552,3k3,0
+SharedStation,BridgeStores.kicad_sch,R99430,2,2,passive,/BridgeStores/LOW552,3k3,0
+SharedStation,BridgeStores.kicad_sch,R99431,1,1,passive,/BridgeStores/LOW552,3k3,0
+SharedStation,BridgeStores.kicad_sch,R99431,2,2,passive,/STN_RET_HIGH_CURRENT,3k3,0
+SharedStation,BridgeStores.kicad_sch,R99432,1,1,passive,/V5,560R,0
+SharedStation,BridgeStores.kicad_sch,R99432,2,2,passive,/BridgeStores/AN552,560R,0
+SharedStation,BridgeStores.kicad_sch,R99433,1,1,passive,/BridgeStores/DISCHG_CTRL,100k,0
+SharedStation,BridgeStores.kicad_sch,R99433,2,2,passive,/STN_RET_HIGH_CURRENT,100k,0
+SharedStation,BridgeStores.kicad_sch,R99434,1,1,passive,/BOOST_IN,47k,0
+SharedStation,BridgeStores.kicad_sch,R99434,2,2,passive,/BridgeStores/P552,47k,0
+SharedStation,BridgeStores.kicad_sch,R99435,1,1,passive,/STN_RET_HIGH_CURRENT,47k,0
+SharedStation,BridgeStores.kicad_sch,R99435,2,2,passive,/BridgeStores/N552,47k,0
+SharedStation,BridgeStores.kicad_sch,R99436,1,1,passive,/BridgeStores/MID552,47k,0
+SharedStation,BridgeStores.kicad_sch,R99436,2,2,passive,/BridgeStores/M552,47k,0
+SharedStation,BridgeStores.kicad_sch,R99440,1,1,passive,/BridgeStores/MID553,3k3,0
+SharedStation,BridgeStores.kicad_sch,R99440,2,2,passive,/BridgeStores/LOW553,3k3,0
+SharedStation,BridgeStores.kicad_sch,R99441,1,1,passive,/BridgeStores/LOW553,3k3,0
+SharedStation,BridgeStores.kicad_sch,R99441,2,2,passive,/STN_RET_HIGH_CURRENT,3k3,0
+SharedStation,BridgeStores.kicad_sch,R99442,1,1,passive,/V5,560R,0
+SharedStation,BridgeStores.kicad_sch,R99442,2,2,passive,/BridgeStores/AN553,560R,0
+SharedStation,BridgeStores.kicad_sch,R99443,1,1,passive,/BridgeStores/DISCHG_CTRL,100k,0
+SharedStation,BridgeStores.kicad_sch,R99443,2,2,passive,/STN_RET_HIGH_CURRENT,100k,0
+SharedStation,BridgeStores.kicad_sch,R99444,1,1,passive,/BOOST_IN,47k,0
+SharedStation,BridgeStores.kicad_sch,R99444,2,2,passive,/BridgeStores/P553,47k,0
+SharedStation,BridgeStores.kicad_sch,R99445,1,1,passive,/STN_RET_HIGH_CURRENT,47k,0
+SharedStation,BridgeStores.kicad_sch,R99445,2,2,passive,/BridgeStores/N553,47k,0
+SharedStation,BridgeStores.kicad_sch,R99446,1,1,passive,/BridgeStores/MID553,47k,0
+SharedStation,BridgeStores.kicad_sch,R99446,2,2,passive,/BridgeStores/M553,47k,0
+SharedStation,BridgeStores.kicad_sch,R99450,1,1,passive,/BridgeStores/MID554,8k2 1W,0
+SharedStation,BridgeStores.kicad_sch,R99450,2,2,passive,/STN_RET_HIGH_CURRENT,8k2 1W,0
+SharedStation,BridgeStores.kicad_sch,R99452,1,1,passive,/V5,560R,0
+SharedStation,BridgeStores.kicad_sch,R99452,2,2,passive,/BridgeStores/AN554,560R,0
+SharedStation,BridgeStores.kicad_sch,R99453,1,1,passive,/BridgeStores/DISCHG_CTRL,100k,0
+SharedStation,BridgeStores.kicad_sch,R99453,2,2,passive,/STN_RET_HIGH_CURRENT,100k,0
+SharedStation,BridgeStores.kicad_sch,R99454,1,1,passive,/HV_LOCAL,47k,0
+SharedStation,BridgeStores.kicad_sch,R99454,2,2,passive,/BridgeStores/P554,47k,0
+SharedStation,BridgeStores.kicad_sch,R99455,1,1,passive,/STN_RET_HIGH_CURRENT,47k,0
+SharedStation,BridgeStores.kicad_sch,R99455,2,2,passive,/BridgeStores/N554,47k,0
+SharedStation,BridgeStores.kicad_sch,R99456,1,1,passive,/BridgeStores/MID554,47k,0
+SharedStation,BridgeStores.kicad_sch,R99456,2,2,passive,/BridgeStores/M554,47k,0
+SharedStation,BridgeStores.kicad_sch,R99460,1,1,passive,/BridgeStores/MID555,8k2 1W,0
+SharedStation,BridgeStores.kicad_sch,R99460,2,2,passive,/STN_RET_HIGH_CURRENT,8k2 1W,0
+SharedStation,BridgeStores.kicad_sch,R99462,1,1,passive,/V5,560R,0
+SharedStation,BridgeStores.kicad_sch,R99462,2,2,passive,/BridgeStores/AN555,560R,0
+SharedStation,BridgeStores.kicad_sch,R99463,1,1,passive,/BridgeStores/DISCHG_CTRL,100k,0
+SharedStation,BridgeStores.kicad_sch,R99463,2,2,passive,/STN_RET_HIGH_CURRENT,100k,0
+SharedStation,BridgeStores.kicad_sch,R99464,1,1,passive,/HV_LOCAL,47k,0
+SharedStation,BridgeStores.kicad_sch,R99464,2,2,passive,/BridgeStores/P555,47k,0
+SharedStation,BridgeStores.kicad_sch,R99465,1,1,passive,/STN_RET_HIGH_CURRENT,47k,0
+SharedStation,BridgeStores.kicad_sch,R99465,2,2,passive,/BridgeStores/N555,47k,0
+SharedStation,BridgeStores.kicad_sch,R99466,1,1,passive,/BridgeStores/MID555,47k,0
+SharedStation,BridgeStores.kicad_sch,R99466,2,2,passive,/BridgeStores/M555,47k,0
+SharedStation,BridgeStores.kicad_sch,X99402,1,OPEN,passive,/BridgeStores/DISCHG_CTRL,U90142 • 13,0
+SharedStation,BridgeStores.kicad_sch,X99402,2,RTN,passive,/STN_RET_HIGH_CURRENT,U90142 • 13,0
+SharedStation,BridgeStores.kicad_sch,X99403,1,POS,passive,/BridgeStores/P502,TEST 502,0
+SharedStation,BridgeStores.kicad_sch,X99403,2,NEG,passive,/BridgeStores/N502,TEST 502,0
+SharedStation,BridgeStores.kicad_sch,X99403,3,MID,passive,/BridgeStores/M502,TEST 502,0
+SharedStation,BridgeStores.kicad_sch,X99413,1,POS,passive,/BridgeStores/P504,TEST 504,0
+SharedStation,BridgeStores.kicad_sch,X99413,2,NEG,passive,/BridgeStores/N504,TEST 504,0
+SharedStation,BridgeStores.kicad_sch,X99413,3,MID,passive,/BridgeStores/M504,TEST 504,0
+SharedStation,BridgeStores.kicad_sch,X99423,1,POS,passive,/BridgeStores/P551,TEST 551,0
+SharedStation,BridgeStores.kicad_sch,X99423,2,NEG,passive,/BridgeStores/N551,TEST 551,0
+SharedStation,BridgeStores.kicad_sch,X99423,3,MID,passive,/BridgeStores/M551,TEST 551,0
+SharedStation,BridgeStores.kicad_sch,X99433,1,POS,passive,/BridgeStores/P552,TEST 552,0
+SharedStation,BridgeStores.kicad_sch,X99433,2,NEG,passive,/BridgeStores/N552,TEST 552,0
+SharedStation,BridgeStores.kicad_sch,X99433,3,MID,passive,/BridgeStores/M552,TEST 552,0
+SharedStation,BridgeStores.kicad_sch,X99443,1,POS,passive,/BridgeStores/P553,TEST 553,0
+SharedStation,BridgeStores.kicad_sch,X99443,2,NEG,passive,/BridgeStores/N553,TEST 553,0
+SharedStation,BridgeStores.kicad_sch,X99443,3,MID,passive,/BridgeStores/M553,TEST 553,0
+SharedStation,BridgeStores.kicad_sch,X99453,1,POS,passive,/BridgeStores/P554,TEST 554,0
+SharedStation,BridgeStores.kicad_sch,X99453,2,NEG,passive,/BridgeStores/N554,TEST 554,0
+SharedStation,BridgeStores.kicad_sch,X99453,3,MID,passive,/BridgeStores/M554,TEST 554,0
+SharedStation,BridgeStores.kicad_sch,X99463,1,POS,passive,/BridgeStores/P555,TEST 555,0
+SharedStation,BridgeStores.kicad_sch,X99463,2,NEG,passive,/BridgeStores/N555,TEST 555,0
+SharedStation,BridgeStores.kicad_sch,X99463,3,MID,passive,/BridgeStores/M555,TEST 555,0
 SharedStation,SharedStation.kicad_sch,B1401,1,+,power_in,/COIL12,Fan,0
 SharedStation,SharedStation.kicad_sch,B1401,2,−,power_in,/STN_RET_HIGH_CURRENT,Fan,0
 SharedStation,SharedStation.kicad_sch,B1401,3,Tach,output,/FAN_RPM,Fan,0
@@ -3281,10 +4332,10 @@ SharedStation,SharedStation.kicad_sch,F501,1,1,passive,/OUT_F,10 A  /  FH501,0
 SharedStation,SharedStation.kicad_sch,F501,2,2,passive,/BUS_TAP,10 A  /  FH501,0
 SharedStation,SharedStation.kicad_sch,F90009,1,1,power_in,/SYS12,TBD,0
 SharedStation,SharedStation.kicad_sch,F90009,2,2,power_out,/F_RET10,TBD,0
-SharedStation,SharedStation.kicad_sch,F90010,1,1,power_in,/SYS5,TBD,0
-SharedStation,SharedStation.kicad_sch,F90010,2,2,power_out,/F_OVP5_A,TBD,0
-SharedStation,SharedStation.kicad_sch,F90011,1,1,power_in,/SYS5,TBD,0
-SharedStation,SharedStation.kicad_sch,F90011,2,2,power_out,/F_OVP5_B,TBD,0
+SharedStation,SharedStation.kicad_sch,F90010,1,1,power_in,/SYS5,0451.375MRL,0
+SharedStation,SharedStation.kicad_sch,F90010,2,2,power_out,/F_OVP5_A,0451.375MRL,0
+SharedStation,SharedStation.kicad_sch,F90011,1,1,power_in,/SYS5,0451.375MRL,0
+SharedStation,SharedStation.kicad_sch,F90011,2,2,power_out,/F_OVP5_B,0451.375MRL,0
 SharedStation,SharedStation.kicad_sch,F9601,1,1,power_in,/SYS5,TBD,0
 SharedStation,SharedStation.kicad_sch,F9601,2,2,power_out,/F_V5,TBD,0
 SharedStation,SharedStation.kicad_sch,F9602,1,1,power_in,/SYS3V3,TBD,0

@@ -1,0 +1,350 @@
+Sheet,Ref,Pin_order
+BridgeCore,U501,1=/BridgeCore/CSA2_PROT 2=/BridgeCore/CSB2_PROT 3=NC 4=/BridgeCore/VINX 5=NC 6=/HV_LOCAL 7=NC 8=/BridgeCore/RAMP2 9=/BridgeCore/OVPA 10=/BridgeCore/UVLO_D 11=BR_COMP2 12=BR_SS 13=/BridgeCore/SW2 14=/BridgeCore/HB2 15=/BridgeCore/HO2 16=NC 17=/BridgeCore/LO2 18=/STN_RET_HIGH_CURRENT 19=/V10_AUX 20=/BridgeCore/LO1 21=NC 22=/BridgeCore/HO1 23=/BridgeCore/HB1 24=/BridgeCore/SW1 25=/BridgeCore/OVPB 26=BR_COMP1 27=/BridgeCore/NFAULT_D 28=/BridgeCore/RAMP1 29=/BridgeCore/VCCA_D 30=/BridgeCore/IPK 31=/BridgeCore/VCCA_D 32=NC 33=/BridgeCore/BRKS 34=/BridgeCore/BRKG 35=/BridgeCore/CSB_PROT 36=/BridgeCore/CSA_PROT 37=/BridgeCore/IOUT1 38=/BridgeCore/IOUT2 39=BR_EN 40=/BridgeCore/SYNCIN 41=/BridgeCore/SYNCOUT 42=BR_AGND 43=BR_EN 44=BR_AGND 45=BR_ISETA 46=BR_AGND 47=/BridgeCore/OSC_D 48=/BridgeCore/DT_D 49=/STN_RET_HIGH_CURRENT
+BridgeCore,X99200,1=/BridgeCore/VINX 2=/BridgeCore/RAMP1 3=/BridgeCore/RAMP2 4=/BridgeCore/OVPA 5=/BridgeCore/OVPB 6=/BridgeCore/UVLO_D 7=/BridgeCore/NFAULT_D 8=/BridgeCore/IPK 9=/BridgeCore/OSC_D 10=/BridgeCore/DT_D
+BridgeCore,X99201,1=/BridgeCore/HB1 2=/BridgeCore/HB2 3=/BridgeCore/VCCA_D 4=/BridgeCore/BRKS 5=/BridgeCore/BRKG 6=/BridgeCore/SYNCIN 7=/BridgeCore/SYNCOUT 8=/BridgeCore/IOUT1 9=/BridgeCore/IOUT2
+BridgeCore,X99202,1=/BridgeCore/PWM_DRV 2=BR_EN 3=BR_SS 4=BR_ISETA
+BridgeCore,X99203,1=/BridgeCore/PWM_DRV 2=/BridgeCore/CMD_CHOP 3=/BridgeCore/CMD_F
+BridgeCore,R8221,1=/BridgeCore/CMD_CHOP 2=/BridgeCore/CMD_F
+BridgeCore,C8223,1=/BridgeCore/CMD_F 2=BR_AGND
+BridgeCore,R529,1=BR_AGND 2=/STN_RET_HIGH_CURRENT
+BridgeCore,C514,1=BR_SS 2=BR_AGND
+BridgeCore,C601,1=BR_ISETA 2=BR_AGND
+BridgeCore,D507,1=NC 2=/HV_LOCAL 3=/LEG_H
+BridgeCore,X99204,1=/LEG_H 2=/HV_LOCAL 3=/LEG_H
+BridgeCore,R591,1=/L_IN 2=/BridgeCore/B1_K 3=/BridgeCore/A1_K 4=/BridgeCore/L1_IN
+BridgeCore,R571,1=/BridgeCore/A1_K 2=/BridgeCore/CSA_PROT
+BridgeCore,R572,1=/BridgeCore/B1_K 2=/BridgeCore/CSB_PROT
+BridgeCore,C521,1=/BridgeCore/CSA_PROT 2=/BridgeCore/CSB_PROT
+BridgeCore,L501,1=/BridgeCore/L1_IN 2=/BridgeCore/SW1
+BridgeCore,Q502,1=/STN_RET_HIGH_CURRENT 2=/STN_RET_HIGH_CURRENT 3=/STN_RET_HIGH_CURRENT 4=/BridgeCore/GL 5=/BridgeCore/SW1
+BridgeCore,Q503,1=/BridgeCore/SW1 2=/BridgeCore/SW1 3=/BridgeCore/SW1 4=/BridgeCore/GH 5=/LEG_H
+BridgeCore,D502,1=/BridgeCore/SW1 2=/STN_RET_HIGH_CURRENT
+BridgeCore,R528,1=BR_COMP1 2=/BridgeCore/COMP_X
+BridgeCore,C516,1=/BridgeCore/COMP_X 2=BR_AGND
+BridgeCore,C517,1=BR_COMP1 2=BR_AGND
+BridgeCore,U99210,1=BR_LOW_1 2=/BridgeCore/RISE1 3=/BridgeCore/FALL1 4=/STN_RET_HIGH_CURRENT 5=BR_STOP_1 6=/BridgeCore/LO1
+BridgeCore,R99210,1=/V10_AUX 2=BR_LOW_1
+BridgeCore,C99210,1=BR_LOW_1 2=/STN_RET_HIGH_CURRENT
+BridgeCore,C99211,1=BR_LOW_1 2=/STN_RET_HIGH_CURRENT
+BridgeCore,R512,1=/BridgeCore/RISE1 2=/BridgeCore/GL
+BridgeCore,R99211,1=/BridgeCore/FALL1 2=/BridgeCore/GL
+BridgeCore,R514,1=/BridgeCore/GL 2=/STN_RET_HIGH_CURRENT
+BridgeCore,R513,1=/BridgeCore/HO1 2=/BridgeCore/GH
+BridgeCore,R515,1=/BridgeCore/GH 2=/BridgeCore/SW1
+BridgeCore,X99210,1=/BridgeCore/A1_K 2=/BridgeCore/B1_K 3=/STN_RET_HIGH_CURRENT 4=/BridgeCore/GL
+BridgeCore,R99212,1=/BridgeCore/LO1 2=/STN_RET_HIGH_CURRENT
+BridgeCore,R592,1=/L_IN 2=/BridgeCore/B2_K 3=/BridgeCore/A2_K 4=/BridgeCore/L2_IN
+BridgeCore,R671,1=/BridgeCore/A2_K 2=/BridgeCore/CSA2_PROT
+BridgeCore,R672,1=/BridgeCore/B2_K 2=/BridgeCore/CSB2_PROT
+BridgeCore,C621,1=/BridgeCore/CSA2_PROT 2=/BridgeCore/CSB2_PROT
+BridgeCore,L502,1=/BridgeCore/L2_IN 2=/BridgeCore/SW2
+BridgeCore,Q602,1=/STN_RET_HIGH_CURRENT 2=/STN_RET_HIGH_CURRENT 3=/STN_RET_HIGH_CURRENT 4=/BridgeCore/GL2 5=/BridgeCore/SW2
+BridgeCore,Q603,1=/BridgeCore/SW2 2=/BridgeCore/SW2 3=/BridgeCore/SW2 4=/BridgeCore/GH2 5=/LEG_H
+BridgeCore,D602,1=/BridgeCore/SW2 2=/STN_RET_HIGH_CURRENT
+BridgeCore,R628,1=BR_COMP2 2=/BridgeCore/COMP_X2
+BridgeCore,C616,1=/BridgeCore/COMP_X2 2=BR_AGND
+BridgeCore,C520,1=BR_COMP2 2=BR_AGND
+BridgeCore,U99220,1=BR_LOW_2 2=/BridgeCore/RISE2 3=/BridgeCore/FALL2 4=/STN_RET_HIGH_CURRENT 5=BR_STOP_2 6=/BridgeCore/LO2
+BridgeCore,R99220,1=/V10_AUX 2=BR_LOW_2
+BridgeCore,C99220,1=BR_LOW_2 2=/STN_RET_HIGH_CURRENT
+BridgeCore,C99221,1=BR_LOW_2 2=/STN_RET_HIGH_CURRENT
+BridgeCore,R612,1=/BridgeCore/RISE2 2=/BridgeCore/GL2
+BridgeCore,R99221,1=/BridgeCore/FALL2 2=/BridgeCore/GL2
+BridgeCore,R614,1=/BridgeCore/GL2 2=/STN_RET_HIGH_CURRENT
+BridgeCore,R613,1=/BridgeCore/HO2 2=/BridgeCore/GH2
+BridgeCore,R615,1=/BridgeCore/GH2 2=/BridgeCore/SW2
+BridgeCore,X99220,1=/BridgeCore/A2_K 2=/BridgeCore/B2_K 3=/STN_RET_HIGH_CURRENT 4=/BridgeCore/GL2
+BridgeCore,R99222,1=/BridgeCore/LO2 2=/STN_RET_HIGH_CURRENT
+BridgeHalt,X99300,1=BR_PK1 2=BR_PK2 3=/STN_RET_HIGH_CURRENT
+BridgeHalt,R99301,1=BR_PK1 2=/STN_RET_HIGH_CURRENT
+BridgeHalt,R99302,1=BR_PK2 2=/STN_RET_HIGH_CURRENT
+BridgeHalt,R99303,1=BR_GO_A 2=/STN_RET_HIGH_CURRENT
+BridgeHalt,R99304,1=BR_GO_B 2=/STN_RET_HIGH_CURRENT
+BridgeHalt,R99310,1=BR_LOW_1 2=BR_STOP_1
+BridgeHalt,D99310,1=BR_BREAK_A 2=BR_BREAK_B 3=BR_STOP_1
+BridgeHalt,R99311,1=BR_STOP_1 2=/BridgeHalt/RUN_0
+BridgeHalt,Q99310,1=BR_GO_A 2=/BridgeHalt/CHAIN_0 3=/BridgeHalt/RUN_0
+BridgeHalt,Q99311,1=BR_GO_B 2=/STN_RET_HIGH_CURRENT 3=/BridgeHalt/CHAIN_0
+BridgeHalt,R99320,1=BR_LOW_2 2=BR_STOP_2
+BridgeHalt,D99320,1=BR_BREAK_A 2=BR_BREAK_B 3=BR_STOP_2
+BridgeHalt,R99321,1=BR_STOP_2 2=/BridgeHalt/RUN_1
+BridgeHalt,Q99320,1=BR_GO_A 2=/BridgeHalt/CHAIN_1 3=/BridgeHalt/RUN_1
+BridgeHalt,Q99321,1=BR_GO_B 2=/STN_RET_HIGH_CURRENT 3=/BridgeHalt/CHAIN_1
+BridgeHalt,R99330,1=/V10_AUX 2=/BridgeHalt/BLOCK
+BridgeHalt,Q99330,1=BR_GO_A 2=/BridgeHalt/CHAIN_2 3=/BridgeHalt/BLOCK
+BridgeHalt,Q99331,1=BR_GO_B 2=/STN_RET_HIGH_CURRENT 3=/BridgeHalt/CHAIN_2
+BridgeHalt,Q99340,1=/BridgeHalt/BLOCK 2=BR_AGND 3=BR_EN
+BridgeHalt,Q99341,1=/BridgeHalt/BLOCK 2=BR_AGND 3=BR_ISETA
+BridgeHalt,Q99342,1=/BridgeHalt/BLOCK 2=BR_AGND 3=BR_SS
+BridgeHalt,Q99343,1=/BridgeHalt/BLOCK 2=BR_AGND 3=BR_COMP1
+BridgeHalt,Q99344,1=/BridgeHalt/BLOCK 2=BR_AGND 3=BR_COMP2
+BridgeHalt,X99305,1=BR_EN 2=BR_ISETA 3=BR_SS
+BridgeHalt,X99306,1=BR_COMP1 2=BR_COMP2
+BridgeHalt,X99307,1=BR_STOP_1 2=BR_STOP_2 3=BR_AGND
+BridgeGuardA,U99000,1=NC 2=NC 3=NC 4=NC 5=NC 6=NC 7=NC 8=/F_OVP5_A 9=/F_OVP5_A 10=/BridgeGuardA/UV 11=NC 12=/BridgeGuardA/HIGH 13=NC 14=NC 15=/BridgeGuardA/RTN 16=NC 17=/STN_RET_HIGH_CURRENT 18=NC 19=/BridgeGuardA/ILIM 20=/BridgeGuardA/RAMP 21=NC 22=/BridgeGuardA/EF_OK 23=/OVP5_A 24=/OVP5_A 25=/BridgeGuardA/RTN
+BridgeGuardA,R99000,1=/F_OVP5_A 2=/BridgeGuardA/UV
+BridgeGuardA,R99001,1=/F_OVP5_A 2=/BridgeGuardA/HIGH
+BridgeGuardA,R99002,1=/BridgeGuardA/HIGH 2=/BridgeGuardA/RTN
+BridgeGuardA,U99001,1=/BridgeGuardA/HIGH 2=/BridgeGuardA/RTN 3=NC
+BridgeGuardA,R99003,1=/BridgeGuardA/ILIM 2=/BridgeGuardA/RTN
+BridgeGuardA,C99000,1=/BridgeGuardA/RAMP 2=/BridgeGuardA/RTN
+BridgeGuardA,C99001,1=/F_OVP5_A 2=/STN_RET_HIGH_CURRENT
+BridgeGuardA,C99002,1=/OVP5_A 2=/STN_RET_HIGH_CURRENT
+BridgeGuardA,R99004,1=/BridgeGuardA/VKEEP 2=/BridgeGuardA/EF_OK
+BridgeGuardA,R99005,1=/OVP5_A 2=/STN_RET_HIGH_CURRENT
+BridgeGuardA,D99000,1=/BridgeGuardA/BLOCK1 2=/OVP5_A
+BridgeGuardA,R99006,1=/BridgeGuardA/BLOCK1 2=/BridgeGuardA/IMID1
+BridgeGuardA,R99007,1=/BridgeGuardA/IMID1 2=/BridgeGuardA/VKEEP
+BridgeGuardA,C99003,1=/BridgeGuardA/VKEEP 2=/STN_RET_HIGH_CURRENT
+BridgeGuardA,R99008,1=/BridgeGuardA/VKEEP 2=/STN_RET_HIGH_CURRENT
+BridgeGuardA,D99001,1=/BridgeGuardA/BLOCK2 2=/RET10
+BridgeGuardA,R99009,1=/BridgeGuardA/BLOCK2 2=/BridgeGuardA/IMID2
+BridgeGuardA,R99010,1=/BridgeGuardA/IMID2 2=/BridgeGuardA/VDR
+BridgeGuardA,C99004,1=/BridgeGuardA/VDR 2=/STN_RET_HIGH_CURRENT
+BridgeGuardA,R99011,1=/BridgeGuardA/VDR 2=/STN_RET_HIGH_CURRENT
+BridgeGuardA,C99005,1=/BridgeGuardA/VKEEP 2=/STN_RET_HIGH_CURRENT
+BridgeGuardA,R7801,1=/HV_LOCAL 2=/BridgeGuardA/MID
+BridgeGuardA,R7802,1=/BridgeGuardA/MID 2=/BridgeGuardA/TAP
+BridgeGuardA,R7803,1=/BridgeGuardA/TAP 2=/STN_RET_HIGH_CURRENT
+BridgeGuardA,C7801,1=/HV_LOCAL 2=/BridgeGuardA/TAP
+BridgeGuardA,C7802,1=/BridgeGuardA/TAP 2=/STN_RET_HIGH_CURRENT
+BridgeGuardA,C99006,1=/BridgeGuardA/TAP 2=/STN_RET_HIGH_CURRENT
+BridgeGuardA,U7802,1=/STN_RET_HIGH_CURRENT 2=/STN_RET_HIGH_CURRENT 3=/BridgeGuardA/VKEEP 4=/BridgeGuardA/VKEEP 5=NC 6=/BridgeGuardA/REF
+BridgeGuardA,C7804,1=/BridgeGuardA/VKEEP 2=/STN_RET_HIGH_CURRENT
+BridgeGuardA,C7805,1=/BridgeGuardA/REF 2=/STN_RET_HIGH_CURRENT
+BridgeGuardA,U7801,1=/BridgeGuardA/FAST 2=/STN_RET_HIGH_CURRENT 3=/BridgeGuardA/TAP 4=/BridgeGuardA/REF 5=/BridgeGuardA/VKEEP
+BridgeGuardA,C7803,1=/BridgeGuardA/VKEEP 2=/STN_RET_HIGH_CURRENT
+BridgeGuardA,R99012,1=/BridgeGuardA/REF 2=/BridgeGuardA/LO_REF
+BridgeGuardA,R99013,1=/BridgeGuardA/LO_REF 2=/STN_RET_HIGH_CURRENT
+BridgeGuardA,R99014,1=/BridgeGuardA/REF 2=/BridgeGuardA/HI_REF
+BridgeGuardA,R99015,1=/BridgeGuardA/HI_REF 2=/STN_RET_HIGH_CURRENT
+BridgeGuardA,R99016,1=/OVP5_A 2=/BridgeGuardA/LOG
+BridgeGuardA,R99017,1=/BridgeGuardA/LOG 2=/STN_RET_HIGH_CURRENT
+BridgeGuardA,U99002,1=/BridgeGuardA/LOG_UP 2=/BridgeGuardA/LO_REF 3=/BridgeGuardA/LOG 4=/STN_RET_HIGH_CURRENT 5=/BridgeGuardA/HI_REF 6=/BridgeGuardA/LOG 7=/BridgeGuardA/LOG_DN 8=/BridgeGuardA/VKEEP
+BridgeGuardA,C99007,1=/BridgeGuardA/VKEEP 2=/STN_RET_HIGH_CURRENT
+BridgeGuardA,R99018,1=/RET10 2=/BridgeGuardA/DRV
+BridgeGuardA,R99019,1=/BridgeGuardA/DRV 2=/STN_RET_HIGH_CURRENT
+BridgeGuardA,U99003,1=/BridgeGuardA/DRV_UP 2=/BridgeGuardA/LO_REF 3=/BridgeGuardA/DRV 4=/STN_RET_HIGH_CURRENT 5=/BridgeGuardA/HI_REF 6=/BridgeGuardA/DRV 7=/BridgeGuardA/DRV_DN 8=/BridgeGuardA/VKEEP
+BridgeGuardA,C99008,1=/BridgeGuardA/VKEEP 2=/STN_RET_HIGH_CURRENT
+BridgeGuardA,U99004,1=/BridgeGuardA/SELF_OK 2=/BridgeGuardA/VKEEP 3=/STN_RET_HIGH_CURRENT 4=/BridgeGuardA/VKEEP 5=/BridgeGuardA/QUAL
+BridgeGuardA,C99009,1=/BridgeGuardA/VKEEP 2=/STN_RET_HIGH_CURRENT
+BridgeGuardA,R99020,1=/BridgeGuardA/VKEEP 2=/BridgeGuardA/SELF_OK
+BridgeGuardA,C99010,1=/BridgeGuardA/QUAL 2=/STN_RET_HIGH_CURRENT
+BridgeGuardA,U7803,1=/BridgeGuardA/LOG_UP 2=/BridgeGuardA/LOG_DN 3=NC 4=/BridgeGuardA/DRV_UP 5=/BridgeGuardA/DRV_DN 6=/BridgeGuardA/BOTH 7=/STN_RET_HIGH_CURRENT 8=/BridgeGuardA/SAFE 9=/BridgeGuardA/BOTH 10=/BridgeGuardA/GOOD 11=NC 12=/BridgeGuardA/PRESENT 13=/BridgeGuardA/FRESH 14=/BridgeGuardA/VKEEP
+BridgeGuardA,C7806,1=/BridgeGuardA/VKEEP 2=/STN_RET_HIGH_CURRENT
+BridgeGuardA,U99005,1=/BridgeGuardA/EF_OK 2=/BridgeGuardA/SELF_OK 3=NC 4=/BridgeGuardA/AUX_UP 5=/BridgeGuardA/AUX_DN 6=/BridgeGuardA/GOOD 7=/STN_RET_HIGH_CURRENT 8=/BridgeGuardA/PRESENT 9=/BridgeGuardA/PK_OK 10=/BridgeGuardA/BOTH 11=NC 12=/BridgeGuardA/WITNESS 13=/BridgeGuardA/FRESH 14=/BridgeGuardA/VKEEP
+BridgeGuardA,C99011,1=/BridgeGuardA/VKEEP 2=/STN_RET_HIGH_CURRENT
+BridgeGuardA,U7804,1=/BridgeGuardA/SAFE 2=/BridgeGuardA/VKEEP 3=/BridgeGuardA/EDGE 4=/BridgeGuardA/VKEEP 5=BR_GO_A 6=NC 7=/STN_RET_HIGH_CURRENT 8=NC 9=/BridgeGuardA/FIRED 10=/BridgeGuardA/VKEEP 11=/BridgeGuardA/FAST 12=/BridgeGuardA/VKEEP 13=/BridgeGuardA/SELF_OK 14=/BridgeGuardA/VKEEP
+BridgeGuardA,C7807,1=/BridgeGuardA/VKEEP 2=/STN_RET_HIGH_CURRENT
+BridgeGuardA,X99000,1=/BridgeGuardA/EDGE 2=/BridgeGuardA/WITNESS 3=/BridgeGuardA/FIRED 4=/BridgeGuardA/SAFE 5=/BridgeGuardA/VKEEP 6=/STN_RET_HIGH_CURRENT
+BridgeGuardA,R99021,1=/BridgeGuardA/EDGE 2=/STN_RET_HIGH_CURRENT
+BridgeGuardA,R99022,1=/BridgeGuardA/WITNESS 2=/STN_RET_HIGH_CURRENT
+BridgeGuardA,R99023,1=BR_GO_A 2=/STN_RET_HIGH_CURRENT
+BridgeGuardA,Q99000,1=BR_GO_A 2=/STN_RET_HIGH_CURRENT 3=/OVP_A
+BridgeGuardA,R99024,1=/V3V3 2=/OVP_A
+BridgeGuardA,U99006,1=/BridgeGuardA/FIRED 2=/STN_RET_HIGH_CURRENT 3=/BridgeGuardA/SET 4=/STN_RET_HIGH_CURRENT 5=/BridgeGuardA/VKEEP 6=/BridgeGuardA/PULSE
+BridgeGuardA,C99012,1=/BridgeGuardA/VKEEP 2=/STN_RET_HIGH_CURRENT
+BridgeGuardA,R99025,1=/BridgeGuardA/SET 2=/STN_RET_HIGH_CURRENT
+BridgeGuardA,R7824,1=/BridgeGuardA/PULSE 2=/STN_RET_HIGH_CURRENT
+BridgeGuardA,U7821,1=/BridgeGuardA/VDR 2=/BridgeGuardA/G_H 3=/BridgeGuardA/G_L 4=/STN_RET_HIGH_CURRENT 5=/STN_RET_HIGH_CURRENT 6=/BridgeGuardA/PULSE
+BridgeGuardA,C7821,1=/BridgeGuardA/VDR 2=/STN_RET_HIGH_CURRENT
+BridgeGuardA,C7822,1=/BridgeGuardA/VDR 2=/STN_RET_HIGH_CURRENT
+BridgeGuardA,R7821,1=/BridgeGuardA/G_H 2=/BridgeGuardA/GATE
+BridgeGuardA,R7822,1=/BridgeGuardA/G_L 2=/BridgeGuardA/GATE
+BridgeGuardA,R7823,1=/BridgeGuardA/GATE 2=/STN_RET_HIGH_CURRENT
+BridgeGuardA,Q7801,1=/STN_RET_HIGH_CURRENT 2=/STN_RET_HIGH_CURRENT 3=/STN_RET_HIGH_CURRENT 4=/BridgeGuardA/GATE 5=/BridgeGuardA/DUMP_D_A
+BridgeGuardA,D99002,1=NC 2=/HV_LOCAL 3=/BridgeGuardA/DUMP_D_A
+BridgeGuardA,RD7801,1=/HV_LOCAL 2=/BridgeGuardA/DUMP_D_A
+BridgeGuardA,J7801,1=/OVP5_A
+BridgeGuardA,J7802,1=/STN_RET_HIGH_CURRENT
+BridgeGuardA,J7803,1=/OVP_A
+BridgeGuardA,J7804,1=/BridgeGuardA/EDGE
+BridgeGuardA,J7823,1=/HV_LOCAL
+BridgeGuardA,J7824,1=/BridgeGuardA/DUMP_D_A
+BridgeGuardA,J7821,1=/RET10
+BridgeGuardA,J7822,1=/STN_RET_HIGH_CURRENT
+BridgeGuardA,X99005,1=/BridgeGuardA/SELF_OK 2=/BridgeGuardA/REF 3=/HV_LOCAL 4=/BridgeGuardA/TAP
+BridgeGuardA,U99007,1=/BridgeGuardA/FAST 2=/BridgeGuardA/FIRED 3=/STN_RET_HIGH_CURRENT 4=/BridgeGuardA/FRESH 5=/BridgeGuardA/VKEEP
+BridgeGuardA,C99013,1=/BridgeGuardA/VKEEP 2=/STN_RET_HIGH_CURRENT
+BridgeGuardA,R99026,1=/V10_AUX 2=/BridgeGuardA/AUX
+BridgeGuardA,R99027,1=/BridgeGuardA/AUX 2=/STN_RET_HIGH_CURRENT
+BridgeGuardA,U99008,1=/BridgeGuardA/AUX_UP 2=/BridgeGuardA/LO_REF 3=/BridgeGuardA/AUX 4=/STN_RET_HIGH_CURRENT 5=/BridgeGuardA/HI_REF 6=/BridgeGuardA/AUX 7=/BridgeGuardA/AUX_DN 8=/BridgeGuardA/VKEEP
+BridgeGuardA,C99014,1=/BridgeGuardA/VKEEP 2=/STN_RET_HIGH_CURRENT
+BridgeGuardA,U99009,1=BR_PK1 2=BR_PK2 3=/BridgeGuardA/PK_OK 4=/STN_RET_HIGH_CURRENT 5=BR_BREAK_A 6=BR_BREAK_A 7=BR_BREAK_A 8=/BridgeGuardA/VKEEP
+BridgeGuardA,C99015,1=/BridgeGuardA/VKEEP 2=/STN_RET_HIGH_CURRENT
+BridgeGuardB,U99100,1=NC 2=NC 3=NC 4=NC 5=NC 6=NC 7=NC 8=/F_OVP5_B 9=/F_OVP5_B 10=/BridgeGuardB/UV 11=NC 12=/BridgeGuardB/HIGH 13=NC 14=NC 15=/BridgeGuardB/RTN 16=NC 17=/STN_RET_HIGH_CURRENT 18=NC 19=/BridgeGuardB/ILIM 20=/BridgeGuardB/RAMP 21=NC 22=/BridgeGuardB/EF_OK 23=/OVP5_B 24=/OVP5_B 25=/BridgeGuardB/RTN
+BridgeGuardB,R99100,1=/F_OVP5_B 2=/BridgeGuardB/UV
+BridgeGuardB,R99101,1=/F_OVP5_B 2=/BridgeGuardB/HIGH
+BridgeGuardB,R99102,1=/BridgeGuardB/HIGH 2=/BridgeGuardB/RTN
+BridgeGuardB,U99101,1=/BridgeGuardB/HIGH 2=/BridgeGuardB/RTN 3=NC
+BridgeGuardB,R99103,1=/BridgeGuardB/ILIM 2=/BridgeGuardB/RTN
+BridgeGuardB,C99100,1=/BridgeGuardB/RAMP 2=/BridgeGuardB/RTN
+BridgeGuardB,C99101,1=/F_OVP5_B 2=/STN_RET_HIGH_CURRENT
+BridgeGuardB,C99102,1=/OVP5_B 2=/STN_RET_HIGH_CURRENT
+BridgeGuardB,R99104,1=/BridgeGuardB/VKEEP 2=/BridgeGuardB/EF_OK
+BridgeGuardB,R99105,1=/OVP5_B 2=/STN_RET_HIGH_CURRENT
+BridgeGuardB,D99100,1=/BridgeGuardB/BLOCK1 2=/OVP5_B
+BridgeGuardB,R99106,1=/BridgeGuardB/BLOCK1 2=/BridgeGuardB/IMID1
+BridgeGuardB,R99107,1=/BridgeGuardB/IMID1 2=/BridgeGuardB/VKEEP
+BridgeGuardB,C99103,1=/BridgeGuardB/VKEEP 2=/STN_RET_HIGH_CURRENT
+BridgeGuardB,R99108,1=/BridgeGuardB/VKEEP 2=/STN_RET_HIGH_CURRENT
+BridgeGuardB,D99101,1=/BridgeGuardB/BLOCK2 2=/RET10
+BridgeGuardB,R99109,1=/BridgeGuardB/BLOCK2 2=/BridgeGuardB/IMID2
+BridgeGuardB,R99110,1=/BridgeGuardB/IMID2 2=/BridgeGuardB/VDR
+BridgeGuardB,C99104,1=/BridgeGuardB/VDR 2=/STN_RET_HIGH_CURRENT
+BridgeGuardB,R99111,1=/BridgeGuardB/VDR 2=/STN_RET_HIGH_CURRENT
+BridgeGuardB,C99105,1=/BridgeGuardB/VKEEP 2=/STN_RET_HIGH_CURRENT
+BridgeGuardB,R7811,1=/HV_LOCAL 2=/BridgeGuardB/MID
+BridgeGuardB,R7812,1=/BridgeGuardB/MID 2=/BridgeGuardB/TAP
+BridgeGuardB,R7813,1=/BridgeGuardB/TAP 2=/STN_RET_HIGH_CURRENT
+BridgeGuardB,C7811,1=/HV_LOCAL 2=/BridgeGuardB/TAP
+BridgeGuardB,C7812,1=/BridgeGuardB/TAP 2=/STN_RET_HIGH_CURRENT
+BridgeGuardB,C99106,1=/BridgeGuardB/TAP 2=/STN_RET_HIGH_CURRENT
+BridgeGuardB,U7812,1=/STN_RET_HIGH_CURRENT 2=/STN_RET_HIGH_CURRENT 3=/BridgeGuardB/VKEEP 4=/BridgeGuardB/VKEEP 5=NC 6=/BridgeGuardB/REF
+BridgeGuardB,C7814,1=/BridgeGuardB/VKEEP 2=/STN_RET_HIGH_CURRENT
+BridgeGuardB,C7815,1=/BridgeGuardB/REF 2=/STN_RET_HIGH_CURRENT
+BridgeGuardB,U7811,1=/BridgeGuardB/FAST 2=/STN_RET_HIGH_CURRENT 3=/BridgeGuardB/TAP 4=/BridgeGuardB/REF 5=/BridgeGuardB/VKEEP
+BridgeGuardB,C7813,1=/BridgeGuardB/VKEEP 2=/STN_RET_HIGH_CURRENT
+BridgeGuardB,R99112,1=/BridgeGuardB/REF 2=/BridgeGuardB/LO_REF
+BridgeGuardB,R99113,1=/BridgeGuardB/LO_REF 2=/STN_RET_HIGH_CURRENT
+BridgeGuardB,R99114,1=/BridgeGuardB/REF 2=/BridgeGuardB/HI_REF
+BridgeGuardB,R99115,1=/BridgeGuardB/HI_REF 2=/STN_RET_HIGH_CURRENT
+BridgeGuardB,R99116,1=/OVP5_B 2=/BridgeGuardB/LOG
+BridgeGuardB,R99117,1=/BridgeGuardB/LOG 2=/STN_RET_HIGH_CURRENT
+BridgeGuardB,U99102,1=/BridgeGuardB/LOG_UP 2=/BridgeGuardB/LO_REF 3=/BridgeGuardB/LOG 4=/STN_RET_HIGH_CURRENT 5=/BridgeGuardB/HI_REF 6=/BridgeGuardB/LOG 7=/BridgeGuardB/LOG_DN 8=/BridgeGuardB/VKEEP
+BridgeGuardB,C99107,1=/BridgeGuardB/VKEEP 2=/STN_RET_HIGH_CURRENT
+BridgeGuardB,R99118,1=/RET10 2=/BridgeGuardB/DRV
+BridgeGuardB,R99119,1=/BridgeGuardB/DRV 2=/STN_RET_HIGH_CURRENT
+BridgeGuardB,U99103,1=/BridgeGuardB/DRV_UP 2=/BridgeGuardB/LO_REF 3=/BridgeGuardB/DRV 4=/STN_RET_HIGH_CURRENT 5=/BridgeGuardB/HI_REF 6=/BridgeGuardB/DRV 7=/BridgeGuardB/DRV_DN 8=/BridgeGuardB/VKEEP
+BridgeGuardB,C99108,1=/BridgeGuardB/VKEEP 2=/STN_RET_HIGH_CURRENT
+BridgeGuardB,U99104,1=/BridgeGuardB/SELF_OK 2=/BridgeGuardB/VKEEP 3=/STN_RET_HIGH_CURRENT 4=/BridgeGuardB/VKEEP 5=/BridgeGuardB/QUAL
+BridgeGuardB,C99109,1=/BridgeGuardB/VKEEP 2=/STN_RET_HIGH_CURRENT
+BridgeGuardB,R99120,1=/BridgeGuardB/VKEEP 2=/BridgeGuardB/SELF_OK
+BridgeGuardB,C99110,1=/BridgeGuardB/QUAL 2=/STN_RET_HIGH_CURRENT
+BridgeGuardB,U7813,1=/BridgeGuardB/LOG_UP 2=/BridgeGuardB/LOG_DN 3=NC 4=/BridgeGuardB/DRV_UP 5=/BridgeGuardB/DRV_DN 6=/BridgeGuardB/BOTH 7=/STN_RET_HIGH_CURRENT 8=/BridgeGuardB/SAFE 9=/BridgeGuardB/BOTH 10=/BridgeGuardB/GOOD 11=NC 12=/BridgeGuardB/PRESENT 13=/BridgeGuardB/FRESH 14=/BridgeGuardB/VKEEP
+BridgeGuardB,C7816,1=/BridgeGuardB/VKEEP 2=/STN_RET_HIGH_CURRENT
+BridgeGuardB,U99105,1=/BridgeGuardB/EF_OK 2=/BridgeGuardB/SELF_OK 3=NC 4=/BridgeGuardB/AUX_UP 5=/BridgeGuardB/AUX_DN 6=/BridgeGuardB/GOOD 7=/STN_RET_HIGH_CURRENT 8=/BridgeGuardB/PRESENT 9=/BridgeGuardB/PK_OK 10=/BridgeGuardB/BOTH 11=NC 12=/BridgeGuardB/WITNESS 13=/BridgeGuardB/FRESH 14=/BridgeGuardB/VKEEP
+BridgeGuardB,C99111,1=/BridgeGuardB/VKEEP 2=/STN_RET_HIGH_CURRENT
+BridgeGuardB,U7814,1=/BridgeGuardB/SAFE 2=/BridgeGuardB/VKEEP 3=/BridgeGuardB/EDGE 4=/BridgeGuardB/VKEEP 5=BR_GO_B 6=NC 7=/STN_RET_HIGH_CURRENT 8=NC 9=/BridgeGuardB/FIRED 10=/BridgeGuardB/VKEEP 11=/BridgeGuardB/FAST 12=/BridgeGuardB/VKEEP 13=/BridgeGuardB/SELF_OK 14=/BridgeGuardB/VKEEP
+BridgeGuardB,C7817,1=/BridgeGuardB/VKEEP 2=/STN_RET_HIGH_CURRENT
+BridgeGuardB,X99100,1=/BridgeGuardB/EDGE 2=/BridgeGuardB/WITNESS 3=/BridgeGuardB/FIRED 4=/BridgeGuardB/SAFE 5=/BridgeGuardB/VKEEP 6=/STN_RET_HIGH_CURRENT
+BridgeGuardB,R99121,1=/BridgeGuardB/EDGE 2=/STN_RET_HIGH_CURRENT
+BridgeGuardB,R99122,1=/BridgeGuardB/WITNESS 2=/STN_RET_HIGH_CURRENT
+BridgeGuardB,R99123,1=BR_GO_B 2=/STN_RET_HIGH_CURRENT
+BridgeGuardB,Q99100,1=BR_GO_B 2=/STN_RET_HIGH_CURRENT 3=/OVP_B
+BridgeGuardB,R99124,1=/V3V3 2=/OVP_B
+BridgeGuardB,U99106,1=/BridgeGuardB/FIRED 2=/STN_RET_HIGH_CURRENT 3=/BridgeGuardB/SET 4=/STN_RET_HIGH_CURRENT 5=/BridgeGuardB/VKEEP 6=/BridgeGuardB/PULSE
+BridgeGuardB,C99112,1=/BridgeGuardB/VKEEP 2=/STN_RET_HIGH_CURRENT
+BridgeGuardB,R99125,1=/BridgeGuardB/SET 2=/STN_RET_HIGH_CURRENT
+BridgeGuardB,R7834,1=/BridgeGuardB/PULSE 2=/STN_RET_HIGH_CURRENT
+BridgeGuardB,U7831,1=/BridgeGuardB/VDR 2=/BridgeGuardB/G_H 3=/BridgeGuardB/G_L 4=/STN_RET_HIGH_CURRENT 5=/STN_RET_HIGH_CURRENT 6=/BridgeGuardB/PULSE
+BridgeGuardB,C7831,1=/BridgeGuardB/VDR 2=/STN_RET_HIGH_CURRENT
+BridgeGuardB,C7832,1=/BridgeGuardB/VDR 2=/STN_RET_HIGH_CURRENT
+BridgeGuardB,R7831,1=/BridgeGuardB/G_H 2=/BridgeGuardB/GATE
+BridgeGuardB,R7832,1=/BridgeGuardB/G_L 2=/BridgeGuardB/GATE
+BridgeGuardB,R7833,1=/BridgeGuardB/GATE 2=/STN_RET_HIGH_CURRENT
+BridgeGuardB,Q7802,1=/STN_RET_HIGH_CURRENT 2=/STN_RET_HIGH_CURRENT 3=/STN_RET_HIGH_CURRENT 4=/BridgeGuardB/GATE 5=/BridgeGuardB/DUMP_D_B
+BridgeGuardB,D99102,1=NC 2=/HV_LOCAL 3=/BridgeGuardB/DUMP_D_B
+BridgeGuardB,RD7802,1=/HV_LOCAL 2=/BridgeGuardB/DUMP_D_B
+BridgeGuardB,J7811,1=/OVP5_B
+BridgeGuardB,J7812,1=/STN_RET_HIGH_CURRENT
+BridgeGuardB,J7813,1=/OVP_B
+BridgeGuardB,J7814,1=/BridgeGuardB/EDGE
+BridgeGuardB,J7833,1=/HV_LOCAL
+BridgeGuardB,J7834,1=/BridgeGuardB/DUMP_D_B
+BridgeGuardB,X99104,1=/RET10 2=/STN_RET_HIGH_CURRENT
+BridgeGuardB,X99105,1=/BridgeGuardB/SELF_OK 2=/BridgeGuardB/REF 3=/HV_LOCAL 4=/BridgeGuardB/TAP
+BridgeGuardB,U99107,1=/BridgeGuardB/FAST 2=/BridgeGuardB/FIRED 3=/STN_RET_HIGH_CURRENT 4=/BridgeGuardB/FRESH 5=/BridgeGuardB/VKEEP
+BridgeGuardB,C99113,1=/BridgeGuardB/VKEEP 2=/STN_RET_HIGH_CURRENT
+BridgeGuardB,R99126,1=/V10_AUX 2=/BridgeGuardB/AUX
+BridgeGuardB,R99127,1=/BridgeGuardB/AUX 2=/STN_RET_HIGH_CURRENT
+BridgeGuardB,U99108,1=/BridgeGuardB/AUX_UP 2=/BridgeGuardB/LO_REF 3=/BridgeGuardB/AUX 4=/STN_RET_HIGH_CURRENT 5=/BridgeGuardB/HI_REF 6=/BridgeGuardB/AUX 7=/BridgeGuardB/AUX_DN 8=/BridgeGuardB/VKEEP
+BridgeGuardB,C99114,1=/BridgeGuardB/VKEEP 2=/STN_RET_HIGH_CURRENT
+BridgeGuardB,U99109,1=BR_PK1 2=BR_PK2 3=/BridgeGuardB/PK_OK 4=/STN_RET_HIGH_CURRENT 5=BR_BREAK_B 6=BR_BREAK_B 7=BR_BREAK_B 8=/BridgeGuardB/VKEEP
+BridgeGuardB,C99115,1=/BridgeGuardB/VKEEP 2=/STN_RET_HIGH_CURRENT
+BridgeStores,R580,1=/HV_LOCAL 2=/BridgeStores/CAP_P
+BridgeStores,R581,1=/HV_LOCAL 2=/BridgeStores/CAP_P
+BridgeStores,C505,1=/HV_LOCAL 2=/STN_RET_HIGH_CURRENT
+BridgeStores,C506,1=/HV_LOCAL 2=/STN_RET_HIGH_CURRENT
+BridgeStores,C507,1=/HV_LOCAL 2=/STN_RET_HIGH_CURRENT
+BridgeStores,C508,1=/HV_LOCAL 2=/STN_RET_HIGH_CURRENT
+BridgeStores,C509,1=/HV_LOCAL 2=/STN_RET_HIGH_CURRENT
+BridgeStores,C524,1=/HV_LOCAL 2=/STN_RET_HIGH_CURRENT
+BridgeStores,J7825,1=/BridgeStores/CAP_P
+BridgeStores,J7826,1=/STN_RET_HIGH_CURRENT
+BridgeStores,J7827,1=/BridgeStores/CAP_P
+BridgeStores,J7828,1=/STN_RET_HIGH_CURRENT
+BridgeStores,X99402,1=/BridgeStores/DISCHG_CTRL 2=/STN_RET_HIGH_CURRENT
+BridgeStores,C502,1=/BridgeStores/CAP_P 2=/STN_RET_HIGH_CURRENT
+BridgeStores,K90007,1=/BridgeStores/AN502 2=/BridgeStores/KA502 3=/BridgeStores/CAP_P 4=/BridgeStores/CAN_BLEED
+BridgeStores,R90169,1=/BridgeStores/CAN_BLEED 2=/STN_RET_HIGH_CURRENT
+BridgeStores,R99402,1=/V5 2=/BridgeStores/AN502
+BridgeStores,Q99400,1=/BridgeStores/DISCHG_CTRL 2=/STN_RET_HIGH_CURRENT 3=/BridgeStores/KA502
+BridgeStores,R99403,1=/BridgeStores/DISCHG_CTRL 2=/STN_RET_HIGH_CURRENT
+BridgeStores,R99404,1=/BridgeStores/CAP_P 2=/BridgeStores/P502
+BridgeStores,R99405,1=/STN_RET_HIGH_CURRENT 2=/BridgeStores/N502
+BridgeStores,R99406,1=/BridgeStores/CAN_BLEED 2=/BridgeStores/M502
+BridgeStores,X99403,1=/BridgeStores/P502 2=/BridgeStores/N502 3=/BridgeStores/M502
+BridgeStores,C504,1=/HV_LOCAL 2=/STN_RET_HIGH_CURRENT
+BridgeStores,K90012,1=/BridgeStores/AN504 2=/BridgeStores/KA504 3=/HV_LOCAL 4=/BridgeStores/LOCAL_BLEED
+BridgeStores,R90203,1=/BridgeStores/LOCAL_BLEED 2=/STN_RET_HIGH_CURRENT
+BridgeStores,R99412,1=/V5 2=/BridgeStores/AN504
+BridgeStores,Q99410,1=/BridgeStores/DISCHG_CTRL 2=/STN_RET_HIGH_CURRENT 3=/BridgeStores/KA504
+BridgeStores,R99413,1=/BridgeStores/DISCHG_CTRL 2=/STN_RET_HIGH_CURRENT
+BridgeStores,R99414,1=/HV_LOCAL 2=/BridgeStores/P504
+BridgeStores,R99415,1=/STN_RET_HIGH_CURRENT 2=/BridgeStores/N504
+BridgeStores,R99416,1=/BridgeStores/LOCAL_BLEED 2=/BridgeStores/M504
+BridgeStores,X99413,1=/BridgeStores/P504 2=/BridgeStores/N504 3=/BridgeStores/M504
+BridgeStores,C551,1=/BOOST_IN 2=/STN_RET_HIGH_CURRENT
+BridgeStores,K99420,1=/BridgeStores/AN551 2=/BridgeStores/KA551 3=/BOOST_IN 4=/BridgeStores/MID551
+BridgeStores,R99420,1=/BridgeStores/MID551 2=/BridgeStores/LOW551
+BridgeStores,R99421,1=/BridgeStores/LOW551 2=/STN_RET_HIGH_CURRENT
+BridgeStores,R99422,1=/V5 2=/BridgeStores/AN551
+BridgeStores,Q99420,1=/BridgeStores/DISCHG_CTRL 2=/STN_RET_HIGH_CURRENT 3=/BridgeStores/KA551
+BridgeStores,R99423,1=/BridgeStores/DISCHG_CTRL 2=/STN_RET_HIGH_CURRENT
+BridgeStores,R99424,1=/BOOST_IN 2=/BridgeStores/P551
+BridgeStores,R99425,1=/STN_RET_HIGH_CURRENT 2=/BridgeStores/N551
+BridgeStores,R99426,1=/BridgeStores/MID551 2=/BridgeStores/M551
+BridgeStores,X99423,1=/BridgeStores/P551 2=/BridgeStores/N551 3=/BridgeStores/M551
+BridgeStores,C552,1=/BOOST_IN 2=/STN_RET_HIGH_CURRENT
+BridgeStores,K99430,1=/BridgeStores/AN552 2=/BridgeStores/KA552 3=/BOOST_IN 4=/BridgeStores/MID552
+BridgeStores,R99430,1=/BridgeStores/MID552 2=/BridgeStores/LOW552
+BridgeStores,R99431,1=/BridgeStores/LOW552 2=/STN_RET_HIGH_CURRENT
+BridgeStores,R99432,1=/V5 2=/BridgeStores/AN552
+BridgeStores,Q99430,1=/BridgeStores/DISCHG_CTRL 2=/STN_RET_HIGH_CURRENT 3=/BridgeStores/KA552
+BridgeStores,R99433,1=/BridgeStores/DISCHG_CTRL 2=/STN_RET_HIGH_CURRENT
+BridgeStores,R99434,1=/BOOST_IN 2=/BridgeStores/P552
+BridgeStores,R99435,1=/STN_RET_HIGH_CURRENT 2=/BridgeStores/N552
+BridgeStores,R99436,1=/BridgeStores/MID552 2=/BridgeStores/M552
+BridgeStores,X99433,1=/BridgeStores/P552 2=/BridgeStores/N552 3=/BridgeStores/M552
+BridgeStores,C553,1=/BOOST_IN 2=/STN_RET_HIGH_CURRENT
+BridgeStores,K99440,1=/BridgeStores/AN553 2=/BridgeStores/KA553 3=/BOOST_IN 4=/BridgeStores/MID553
+BridgeStores,R99440,1=/BridgeStores/MID553 2=/BridgeStores/LOW553
+BridgeStores,R99441,1=/BridgeStores/LOW553 2=/STN_RET_HIGH_CURRENT
+BridgeStores,R99442,1=/V5 2=/BridgeStores/AN553
+BridgeStores,Q99440,1=/BridgeStores/DISCHG_CTRL 2=/STN_RET_HIGH_CURRENT 3=/BridgeStores/KA553
+BridgeStores,R99443,1=/BridgeStores/DISCHG_CTRL 2=/STN_RET_HIGH_CURRENT
+BridgeStores,R99444,1=/BOOST_IN 2=/BridgeStores/P553
+BridgeStores,R99445,1=/STN_RET_HIGH_CURRENT 2=/BridgeStores/N553
+BridgeStores,R99446,1=/BridgeStores/MID553 2=/BridgeStores/M553
+BridgeStores,X99443,1=/BridgeStores/P553 2=/BridgeStores/N553 3=/BridgeStores/M553
+BridgeStores,C554,1=/HV_LOCAL 2=/STN_RET_HIGH_CURRENT
+BridgeStores,K99450,1=/BridgeStores/AN554 2=/BridgeStores/KA554 3=/HV_LOCAL 4=/BridgeStores/MID554
+BridgeStores,R99450,1=/BridgeStores/MID554 2=/STN_RET_HIGH_CURRENT
+BridgeStores,R99452,1=/V5 2=/BridgeStores/AN554
+BridgeStores,Q99450,1=/BridgeStores/DISCHG_CTRL 2=/STN_RET_HIGH_CURRENT 3=/BridgeStores/KA554
+BridgeStores,R99453,1=/BridgeStores/DISCHG_CTRL 2=/STN_RET_HIGH_CURRENT
+BridgeStores,R99454,1=/HV_LOCAL 2=/BridgeStores/P554
+BridgeStores,R99455,1=/STN_RET_HIGH_CURRENT 2=/BridgeStores/N554
+BridgeStores,R99456,1=/BridgeStores/MID554 2=/BridgeStores/M554
+BridgeStores,X99453,1=/BridgeStores/P554 2=/BridgeStores/N554 3=/BridgeStores/M554
+BridgeStores,C555,1=/HV_LOCAL 2=/STN_RET_HIGH_CURRENT
+BridgeStores,K99460,1=/BridgeStores/AN555 2=/BridgeStores/KA555 3=/HV_LOCAL 4=/BridgeStores/MID555
+BridgeStores,R99460,1=/BridgeStores/MID555 2=/STN_RET_HIGH_CURRENT
+BridgeStores,R99462,1=/V5 2=/BridgeStores/AN555
+BridgeStores,Q99460,1=/BridgeStores/DISCHG_CTRL 2=/STN_RET_HIGH_CURRENT 3=/BridgeStores/KA555
+BridgeStores,R99463,1=/BridgeStores/DISCHG_CTRL 2=/STN_RET_HIGH_CURRENT
+BridgeStores,R99464,1=/HV_LOCAL 2=/BridgeStores/P555
+BridgeStores,R99465,1=/STN_RET_HIGH_CURRENT 2=/BridgeStores/N555
+BridgeStores,R99466,1=/BridgeStores/MID555 2=/BridgeStores/M555
+BridgeStores,X99463,1=/BridgeStores/P555 2=/BridgeStores/N555 3=/BridgeStores/M555

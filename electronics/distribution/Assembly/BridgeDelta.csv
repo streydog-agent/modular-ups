@@ -1,0 +1,357 @@
+Board,Ref,Input,Old_value,Action,MPN,Compact_qty,Sheet,Role,Status
+Control,C551,Control,2u2 100V,SUPERSEDE,C1210C225K1RACTU,3,BridgeStores,Direct ceramic,HOLD
+Control,C552,,,ADD,GYC1K560MCW1GS,3,BridgeStores,One of two direct hybrids,HOLD
+Control,C553,,,ADD,GYC1K560MCW1GS,3,BridgeStores,One of two direct hybrids,HOLD
+Control,C8223,Control,470n 16V X7R,RETUNE,C0603C104K5RACTU,3,BridgeCore,Replace 470n. Require effective ±20%,HOLD
+Control,K99420,,,ADD,AQY410EHAX,3,BridgeStores,LED off commands discharge,HOLD
+Control,K99430,,,ADD,AQY410EHAX,3,BridgeStores,LED off commands discharge,HOLD
+Control,K99440,,,ADD,AQY410EHAX,3,BridgeStores,LED off commands discharge,HOLD
+Control,Q99420,,,ADD,BSS138W-7-F,3,BridgeStores,Open only on a proved external permit,HOLD
+Control,Q99430,,,ADD,BSS138W-7-F,3,BridgeStores,Open only on a proved external permit,HOLD
+Control,Q99440,,,ADD,BSS138W-7-F,3,BridgeStores,Open only on a proved external permit,HOLD
+Control,R8221,Control,3k92 0.1%,SUPERSEDE,RT0603BRD073K92L,3,BridgeCore,Retain on Control,HOLD
+Control,R99420,,,ADD,RC1206FR-073K3L,3,BridgeStores,Discharge at the terminals,HOLD
+Control,R99421,,,ADD,RC1206FR-073K3L,3,BridgeStores,Terminal return,HOLD
+Control,R99422,,,ADD,RC0603FR-07560RL,3,BridgeStores,Isolated LED feed with current limit at departure,HOLD
+Control,R99423,,,ADD,RC0603FR-07100KL,3,BridgeStores,Open control line restores the drain,HOLD
+Control,R99424,,,ADD,RC1206FR-0747KL,3,BridgeStores,Guarded terminal exit. Fit before any service lead,HOLD
+Control,R99425,,,ADD,RC1206FR-0747KL,3,BridgeStores,Guarded terminal exit. Fit before any service lead,HOLD
+Control,R99426,,,ADD,RC1206FR-0747KL,3,BridgeStores,Guarded midpoint exit. Fit before any service lead,HOLD
+Control,R99430,,,ADD,RC1206FR-073K3L,3,BridgeStores,Discharge at the terminals,HOLD
+Control,R99431,,,ADD,RC1206FR-073K3L,3,BridgeStores,Terminal return,HOLD
+Control,R99432,,,ADD,RC0603FR-07560RL,3,BridgeStores,Isolated LED feed with current limit at departure,HOLD
+Control,R99433,,,ADD,RC0603FR-07100KL,3,BridgeStores,Open control line restores the drain,HOLD
+Control,R99434,,,ADD,RC1206FR-0747KL,3,BridgeStores,Guarded terminal exit. Fit before any service lead,HOLD
+Control,R99435,,,ADD,RC1206FR-0747KL,3,BridgeStores,Guarded terminal exit. Fit before any service lead,HOLD
+Control,R99436,,,ADD,RC1206FR-0747KL,3,BridgeStores,Guarded midpoint exit. Fit before any service lead,HOLD
+Control,R99440,,,ADD,RC1206FR-073K3L,3,BridgeStores,Discharge at the terminals,HOLD
+Control,R99441,,,ADD,RC1206FR-073K3L,3,BridgeStores,Terminal return,HOLD
+Control,R99442,,,ADD,RC0603FR-07560RL,3,BridgeStores,Isolated LED feed with current limit at departure,HOLD
+Control,R99443,,,ADD,RC0603FR-07100KL,3,BridgeStores,Open control line restores the drain,HOLD
+Control,R99444,,,ADD,RC1206FR-0747KL,3,BridgeStores,Guarded terminal exit. Fit before any service lead,HOLD
+Control,R99445,,,ADD,RC1206FR-0747KL,3,BridgeStores,Guarded terminal exit. Fit before any service lead,HOLD
+Control,R99446,,,ADD,RC1206FR-0747KL,3,BridgeStores,Guarded midpoint exit. Fit before any service lead,HOLD
+Control,X99203,,,ALIAS,EXISTING,0,BridgeCore,Keep U8221 selector and U618 amplifier. CMD_F to U618 input,HOLD
+Control,X99423,,,ALIAS,EXISTING,0,BridgeStores,Sealed guarded departures. No tie to logic or another test port,HOLD
+Control,X99433,,,ALIAS,EXISTING,0,BridgeStores,Sealed guarded departures. No tie to logic or another test port,HOLD
+Control,X99443,,,ALIAS,EXISTING,0,BridgeStores,Sealed guarded departures. No tie to logic or another test port,HOLD
+Disconnect,K90012,Disconnect,RFQ-K,SUPERSEDE,AQY410EHAX,3,BridgeStores,LED off commands discharge,HOLD
+Disconnect,R90184,Disconnect,RC0603FR-0710KL,DNP,,0,Assembly,Remove pull-up from five volts. Trips now use separate V3V3 receiver bias,HOLD
+Disconnect,R90203,Disconnect,OPEN,SUPERSEDE,CRCW25128K20FKEG,3,BridgeStores,Direct at the terminals,HOLD
+Power,C502,Power,APL90A821LH080,SUPERSEDE,APL90A821LH080,3,BridgeStores,Upright with rear vent,HOLD
+Power,C504,Power,2u2 100V,SUPERSEDE,C1210C225K1RACTU,3,BridgeStores,Direct ceramic,HOLD
+Power,C505,Power,2u2 100V,SUPERSEDE,C1210C225K1RACTU,3,BridgeStores,Power ceramic bank,HOLD
+Power,C506,Power,2u2 100V,SUPERSEDE,C1210C225K1RACTU,3,BridgeStores,Power ceramic bank,HOLD
+Power,C507,Power,2u2 100V,SUPERSEDE,C1210C225K1RACTU,3,BridgeStores,Power ceramic bank,HOLD
+Power,C508,Power,2u2 100V,SUPERSEDE,C1210C225K1RACTU,3,BridgeStores,Power ceramic bank,HOLD
+Power,C509,Power,2u2 100V,SUPERSEDE,C1210C225K1RACTU,3,BridgeStores,Power ceramic bank,HOLD
+Power,C514,Power,22n X7R,SUPERSEDE,C0603C223K5RACTU,3,BridgeCore,Fresh-low soft start,HOLD
+Power,C516,Power,10u X7R 16V,RETUNE,C1206C334K5RACTU,3,BridgeCore,Loop retune. Screen actual biased capacitance,HOLD
+Power,C517,Power,22n 5%,RETUNE,C0603C102J5GACTU,3,BridgeCore,Loop HF pole,HOLD
+Power,C520,Power,22n 5%,RETUNE,C0603C102J5GACTU,3,BridgeCore,Loop HF pole,HOLD
+Power,C521,Power,100n X7R,SUPERSEDE,C0603C104K5RACTU,3,BridgeCore,Retain differential filter. Measure shunt ESL,HOLD
+Power,C524,Power,10n X7R 100V,SUPERSEDE,C0603C103K1RACTU,3,BridgeStores,Local ceramic,HOLD
+Power,C554,,,ADD,GYC1K560MCW1GS,3,BridgeStores,One of two direct hybrids,HOLD
+Power,C555,,,ADD,GYC1K560MCW1GS,3,BridgeStores,One of two direct hybrids,HOLD
+Power,C601,Power,220p C0G,SUPERSEDE,C0603C221J5GACTU,3,BridgeCore,Keep command bypass,HOLD
+Power,C616,Power,10u X7R 16V,RETUNE,C1206C334K5RACTU,3,BridgeCore,Loop retune. Screen actual biased capacitance,HOLD
+Power,C621,Power,100n X7R,SUPERSEDE,C0603C104K5RACTU,3,BridgeCore,Retain differential filter. Measure shunt ESL,HOLD
+Power,C7801,Power,100p 100V C0G,SUPERSEDE,C0603C101J1GACTU,3,BridgeGuardA,Across both input arms,HOLD
+Power,C7802,Power,1907p eff C0G,SUPERSEDE,C0603C152J5GACTU,3,BridgeGuardA,Local bypass,HOLD
+Power,C7803,Power,100n X7R,SUPERSEDE,C0603C104K5RACTU,3,BridgeGuardA,Local bypass,HOLD
+Power,C7804,Power,1u 10V,SUPERSEDE,C0805C475K3RACTU,3,BridgeGuardA,Local bypass,HOLD
+Power,C7805,Power,1u 10V,SUPERSEDE,C1206C105K1RACTU,3,BridgeGuardA,Local bypass,HOLD
+Power,C7806,Power,100n X7R,SUPERSEDE,C0603C104K5RACTU,3,BridgeGuardA,Local bypass,HOLD
+Power,C7807,Power,100n X7R,SUPERSEDE,C0603C104K5RACTU,3,BridgeGuardA,Local bypass,HOLD
+Power,C7811,Power,100p 100V C0G,SUPERSEDE,C0603C101J1GACTU,3,BridgeGuardB,Across both input arms,HOLD
+Power,C7812,Power,1907p eff C0G,SUPERSEDE,C0603C152J5GACTU,3,BridgeGuardB,Local bypass,HOLD
+Power,C7813,Power,100n X7R,SUPERSEDE,C0603C104K5RACTU,3,BridgeGuardB,Local bypass,HOLD
+Power,C7814,Power,1u 10V,SUPERSEDE,C0805C475K3RACTU,3,BridgeGuardB,Local bypass,HOLD
+Power,C7815,Power,1u 10V,SUPERSEDE,C1206C105K1RACTU,3,BridgeGuardB,Local bypass,HOLD
+Power,C7816,Power,100n X7R,SUPERSEDE,C0603C104K5RACTU,3,BridgeGuardB,Local bypass,HOLD
+Power,C7817,Power,100n X7R,SUPERSEDE,C0603C104K5RACTU,3,BridgeGuardB,Local bypass,HOLD
+Power,C7821,Power,100n X7R,SUPERSEDE,C0603C104K5RACTU,3,BridgeGuardA,Local bypass,HOLD
+Power,C7822,Power,2u2 25V,SUPERSEDE,C0805C475K3RACTU,3,BridgeGuardA,Local bypass,HOLD
+Power,C7831,,,ADD,C0603C104K5RACTU,3,BridgeGuardB,Local bypass,HOLD
+Power,C7832,,,ADD,C0805C475K3RACTU,3,BridgeGuardB,Local bypass,HOLD
+Power,C99000,,,ADD,C0603C104K5RACTU,3,BridgeGuardA,Limit startup slew,HOLD
+Power,C99001,,,ADD,C1206C105K1RACTU,3,BridgeGuardA,Fused input,HOLD
+Power,C99002,,,ADD,C1206C105K1RACTU,3,BridgeGuardA,Output bypass before reverse block,HOLD
+Power,C99003,,,ADD,C1206C106K3RACTU,3,BridgeGuardA,Local bypass,HOLD
+Power,C99004,,,ADD,C1206C106K3RACTU,3,BridgeGuardA,Local bypass,HOLD
+Power,C99005,,,ADD,C1206C106K3RACTU,3,BridgeGuardA,Local bypass,HOLD
+Power,C99006,,,ADD,C0603C680J5GACTU,3,BridgeGuardA,Trim to 1575 pF installed,HOLD
+Power,C99007,,,ADD,C0603C104K5RACTU,3,BridgeGuardA,Local bypass,HOLD
+Power,C99008,,,ADD,C0603C104K5RACTU,3,BridgeGuardA,Local bypass,HOLD
+Power,C99009,,,ADD,C0603C104K5RACTU,3,BridgeGuardA,Local bypass,HOLD
+Power,C99010,,,ADD,C0603C104K5RACTU,3,BridgeGuardA,Startup dwell,HOLD
+Power,C99011,,,ADD,C0603C104K5RACTU,3,BridgeGuardA,Local bypass,HOLD
+Power,C99012,,,ADD,C0603C104K5RACTU,3,BridgeGuardA,Local bypass,HOLD
+Power,C99013,,,ADD,C0603C104K5RACTU,3,BridgeGuardA,Local bypass,HOLD
+Power,C99014,,,ADD,C0603C104K5RACTU,3,BridgeGuardA,Local bypass,HOLD
+Power,C99015,,,ADD,C0603C104K5RACTU,3,BridgeGuardA,Local bypass,HOLD
+Power,C99100,,,ADD,C0603C104K5RACTU,3,BridgeGuardB,Limit startup slew,HOLD
+Power,C99101,,,ADD,C1206C105K1RACTU,3,BridgeGuardB,Fused input,HOLD
+Power,C99102,,,ADD,C1206C105K1RACTU,3,BridgeGuardB,Output bypass before reverse block,HOLD
+Power,C99103,,,ADD,C1206C106K3RACTU,3,BridgeGuardB,Local bypass,HOLD
+Power,C99104,,,ADD,C1206C106K3RACTU,3,BridgeGuardB,Local bypass,HOLD
+Power,C99105,,,ADD,C1206C106K3RACTU,3,BridgeGuardB,Local bypass,HOLD
+Power,C99106,,,ADD,C0603C680J5GACTU,3,BridgeGuardB,Trim to 1575 pF installed,HOLD
+Power,C99107,,,ADD,C0603C104K5RACTU,3,BridgeGuardB,Local bypass,HOLD
+Power,C99108,,,ADD,C0603C104K5RACTU,3,BridgeGuardB,Local bypass,HOLD
+Power,C99109,,,ADD,C0603C104K5RACTU,3,BridgeGuardB,Local bypass,HOLD
+Power,C99110,,,ADD,C0603C104K5RACTU,3,BridgeGuardB,Startup dwell,HOLD
+Power,C99111,,,ADD,C0603C104K5RACTU,3,BridgeGuardB,Local bypass,HOLD
+Power,C99112,,,ADD,C0603C104K5RACTU,3,BridgeGuardB,Local bypass,HOLD
+Power,C99113,,,ADD,C0603C104K5RACTU,3,BridgeGuardB,Local bypass,HOLD
+Power,C99114,,,ADD,C0603C104K5RACTU,3,BridgeGuardB,Local bypass,HOLD
+Power,C99115,,,ADD,C0603C104K5RACTU,3,BridgeGuardB,Local bypass,HOLD
+Power,C99210,,,ADD,C0805C475K3RACTU,3,BridgeCore,Local bypass,HOLD
+Power,C99211,,,ADD,C0603C104K5RACTU,3,BridgeCore,Local bypass,HOLD
+Power,C99220,,,ADD,C0805C475K3RACTU,3,BridgeCore,Local bypass,HOLD
+Power,C99221,,,ADD,C0603C104K5RACTU,3,BridgeCore,Local bypass,HOLD
+Power,D502,Power,100 V clamp / HOLD,SUPERSEDE,SMCJ54A-E3/57T,3,BridgeCore,Replace SMB placeholder. Off-state clamp,HOLD
+Power,D507,,,ADD,STTH8R04G-TR,3,BridgeCore,Emergency rectification at independent Q503/Q603 tap,HOLD
+Power,D602,Power,100 V clamp / HOLD,SUPERSEDE,SMCJ54A-E3/57T,3,BridgeCore,Replace SMB placeholder. Off-state clamp,HOLD
+Power,D99000,,,ADD,DFLS1100Q-7,3,BridgeGuardA,Block return to a dead feeder,HOLD
+Power,D99001,,,ADD,DFLS1100Q-7,3,BridgeGuardA,Block return to a dead feeder,HOLD
+Power,D99002,,,ADD,STPS5H100B-TR,3,BridgeGuardA,Return dump loop energy on opening. Cathode tab at launch,HOLD
+Power,D99100,,,ADD,DFLS1100Q-7,3,BridgeGuardB,Block return to a dead feeder,HOLD
+Power,D99101,,,ADD,DFLS1100Q-7,3,BridgeGuardB,Block return to a dead feeder,HOLD
+Power,D99102,,,ADD,STPS5H100B-TR,3,BridgeGuardB,Return dump loop energy on opening. Cathode tab at launch,HOLD
+Power,D99310,,,ADD,BAT54C-7-F,3,BridgeHalt,"Direct fast veto at receiver, common cathode",HOLD
+Power,D99320,,,ADD,BAT54C-7-F,3,BridgeHalt,"Direct fast veto at receiver, common cathode",HOLD
+Power,J7801,Power,OVP5_A,PORT,COPPER,0,BridgeGuardA,Fused logic pickup,HOLD
+Power,J7802,Power,PGND,PORT,COPPER,0,BridgeGuardA,Independent logic return,HOLD
+Power,J7803,Power,OVP_A,PORT,COPPER,0,BridgeGuardA,Trip at receiving bias,HOLD
+Power,J7804,Power,CLR_A_N,PORT,COPPER,0,BridgeGuardA,Replace old negative clear with an independent positive edge,HOLD
+Power,J7811,Power,OVP5_B,PORT,COPPER,0,BridgeGuardB,Fused logic pickup,HOLD
+Power,J7812,Power,PGND,PORT,COPPER,0,BridgeGuardB,Independent logic return,HOLD
+Power,J7813,Power,OVP_B,PORT,COPPER,0,BridgeGuardB,Trip at receiving bias,HOLD
+Power,J7814,Power,CLR_B_N,PORT,COPPER,0,BridgeGuardB,Replace old negative clear with an independent positive edge,HOLD
+Power,J7821,Power,RET10,PORT,COPPER,0,BridgeGuardA,Feed two separate local hold branches,HOLD
+Power,J7822,Power,PGND,PORT,COPPER,0,BridgeGuardA,Driver supply return,HOLD
+Power,J7823,Power,HV_LOCAL,PORT,COPPER,0,BridgeGuardA,Dedicated launch for the dump resistor,HOLD
+Power,J7824,Power,DUMP_D,PORT,COPPER,0,BridgeGuardA,Dedicated return to this one MOSFET,HOLD
+Power,J7825,Power,CAP_P,PORT,COPPER,0,BridgeStores,Direct post sensing via R90278 in SourceZero,HOLD
+Power,J7826,Power,PGND,PORT,COPPER,0,BridgeStores,Direct post sensing return A,HOLD
+Power,J7827,Power,CAP_P,PORT,COPPER,0,BridgeStores,Direct post sensing via R90297 in SourceZero,HOLD
+Power,J7828,Power,PGND,PORT,COPPER,0,BridgeStores,Direct post sensing return B,HOLD
+Power,J7833,,,PORT,COPPER,0,BridgeGuardB,Dedicated launch for the dump resistor,HOLD
+Power,J7834,,,PORT,COPPER,0,BridgeGuardB,Dedicated return to this one MOSFET,HOLD
+Power,K99450,,,ADD,AQY410EHAX,3,BridgeStores,LED off commands discharge,HOLD
+Power,K99460,,,ADD,AQY410EHAX,3,BridgeStores,LED off commands discharge,HOLD
+Power,L501,Power,AGP2923-103KL 10uH,SUPERSEDE,AGP2923-103KL,3,BridgeCore,"Blades solder to slots, four mechanical pins insulated",HOLD
+Power,L502,Power,AGP2923-103KL 10uH,SUPERSEDE,AGP2923-103KL,3,BridgeCore,"Blades solder to slots, four mechanical pins insulated",HOLD
+Power,Q502,Power,BSC035N10NS5ATMA1,SUPERSEDE,BSC035N10NS5ATMA1,3,BridgeCore,Low side,HOLD
+Power,Q503,Power,BSC035N10NS5ATMA1,SUPERSEDE,BSC035N10NS5ATMA1,3,BridgeCore,Synchronous rectifier and freewheel,HOLD
+Power,Q602,Power,BSC035N10NS5ATMA1,SUPERSEDE,BSC035N10NS5ATMA1,3,BridgeCore,Low side,HOLD
+Power,Q603,Power,BSC035N10NS5ATMA1,SUPERSEDE,BSC035N10NS5ATMA1,3,BridgeCore,Synchronous rectifier and freewheel,HOLD
+Power,Q7801,Power,BSC035N10NS5ATMA1,SUPERSEDE,BSC035N10NS5ATMA1,3,BridgeGuardA,Independent dump pass device,HOLD
+Power,Q7802,,,ADD,BSC035N10NS5ATMA1,3,BridgeGuardB,Independent dump pass device,HOLD
+Power,Q99000,,,ADD,BSS138W-7-F,3,BridgeGuardA,Pull down only after arm. Retire three legacy pullups,HOLD
+Power,Q99100,,,ADD,BSS138W-7-F,3,BridgeGuardB,Pull down only after arm. Retire three legacy pullups,HOLD
+Power,Q99310,,,ADD,BSS138W-7-F,3,BridgeHalt,Require permission A,HOLD
+Power,Q99311,,,ADD,BSS138W-7-F,3,BridgeHalt,Require permission B,HOLD
+Power,Q99320,,,ADD,BSS138W-7-F,3,BridgeHalt,Require permission A,HOLD
+Power,Q99321,,,ADD,BSS138W-7-F,3,BridgeHalt,Require permission B,HOLD
+Power,Q99330,,,ADD,BSS138W-7-F,3,BridgeHalt,Require permission A,HOLD
+Power,Q99331,,,ADD,BSS138W-7-F,3,BridgeHalt,Require permission B,HOLD
+Power,Q99340,,,ADD,BSS138W-7-F,3,BridgeHalt,Remove drive and suppress stale analog state,HOLD
+Power,Q99341,,,ADD,BSS138W-7-F,3,BridgeHalt,Remove drive and suppress stale analog state,HOLD
+Power,Q99342,,,ADD,BSS138W-7-F,3,BridgeHalt,Remove drive and suppress stale analog state,HOLD
+Power,Q99343,,,ADD,BSS138W-7-F,3,BridgeHalt,Remove drive and suppress stale analog state,HOLD
+Power,Q99344,,,ADD,BSS138W-7-F,3,BridgeHalt,Remove drive and suppress stale analog state,HOLD
+Power,Q99400,,,ADD,BSS138W-7-F,3,BridgeStores,Open only on a proved external permit,HOLD
+Power,Q99410,,,ADD,BSS138W-7-F,3,BridgeStores,Open only on a proved external permit,HOLD
+Power,Q99450,,,ADD,BSS138W-7-F,3,BridgeStores,Open only on a proved external permit,HOLD
+Power,Q99460,,,ADD,BSS138W-7-F,3,BridgeStores,Open only on a proved external permit,HOLD
+Power,R512,Power,2R2,SUPERSEDE,RC0805FR-072R2L,3,BridgeCore,Move from direct U501 LO to UCC rise,HOLD
+Power,R513,Power,2R2,SUPERSEDE,RC0805FR-072R2L,3,BridgeCore,Keep direct high gate path,HOLD
+Power,R514,Power,10k,SUPERSEDE,RC0805FR-0710KL,3,BridgeCore,Retain low gate default,HOLD
+Power,R515,Power,10k,SUPERSEDE,RC0805FR-0710KL,3,BridgeCore,Keep high gate default,HOLD
+Power,R528,Power,61R9 1%,RETUNE,RC0603FR-07196RL,3,BridgeCore,Loop retune,HOLD
+Power,R529,Power,0R,SUPERSEDE,RC0603JR-070RL,3,BridgeCore,Original single analog star,HOLD
+Power,R571,Power,1R 0.1%,SUPERSEDE,RT0603BRD071RL,3,BridgeCore,Retain Kelvin pair,HOLD
+Power,R572,Power,1R 0.1%,SUPERSEDE,RT0603BRD071RL,3,BridgeCore,Retain Kelvin pair,HOLD
+Power,R580,Power,WSK2512R0100DEA,SUPERSEDE,WSLP2512R0100FEA,3,BridgeStores,Separate positive and return launches to APL90 posts,HOLD
+Power,R581,,,ADD,WSLP2512R0100FEA,3,BridgeStores,Separate positive and return launches to APL90 posts,HOLD
+Power,R591,Power,CSS4J-4026K-5L00F,SUPERSEDE,CSS4J-4026K-5L00F,3,BridgeCore,Separate high-current lands from the current sense exits,HOLD
+Power,R592,Power,CSS4J-4026K-5L00F,SUPERSEDE,CSS4J-4026K-5L00F,3,BridgeCore,Separate high-current lands from the current sense exits,HOLD
+Power,R612,Power,2R2,SUPERSEDE,RC0805FR-072R2L,3,BridgeCore,Move from direct U501 LO to UCC rise,HOLD
+Power,R613,Power,2R2,SUPERSEDE,RC0805FR-072R2L,3,BridgeCore,Keep direct high gate path,HOLD
+Power,R614,Power,10k,SUPERSEDE,RC0805FR-0710KL,3,BridgeCore,Retain low gate default,HOLD
+Power,R615,Power,10k,SUPERSEDE,RC0805FR-0710KL,3,BridgeCore,Keep high gate default,HOLD
+Power,R628,Power,61R9 1%,RETUNE,RC0603FR-07196RL,3,BridgeCore,Loop retune,HOLD
+Power,R671,Power,1R 0.1%,SUPERSEDE,RT0603BRD071RL,3,BridgeCore,Retain Kelvin pair,HOLD
+Power,R672,Power,1R 0.1%,SUPERSEDE,RT0603BRD071RL,3,BridgeCore,Retain Kelvin pair,HOLD
+Power,R7801,Power,4M080 matched,SUPERSEDE,RT0603BRD07178KL,3,BridgeGuardA,First input arm,HOLD
+Power,R7802,Power,3M548 matched,SUPERSEDE,RT0603BRD07137KL,3,BridgeGuardA,Second input arm,HOLD
+Power,R7803,Power,400k matched,SUPERSEDE,RT0603BRD0720KL,3,BridgeGuardA,1:16.75 nominal,HOLD
+Power,R7804,Power,10k,DNP,,0,Assembly,No legacy clear pull-up to either external release edge,HOLD
+Power,R7811,Power,4M080 matched,SUPERSEDE,RT0603BRD07178KL,3,BridgeGuardB,First input arm,HOLD
+Power,R7812,Power,3M548 matched,SUPERSEDE,RT0603BRD07137KL,3,BridgeGuardB,Second input arm,HOLD
+Power,R7813,Power,400k matched,SUPERSEDE,RT0603BRD0720KL,3,BridgeGuardB,1:16.75 nominal,HOLD
+Power,R7814,Power,10k,DNP,,0,Assembly,No legacy clear pull-up to either external release edge,HOLD
+Power,R7821,Power,2R2,SUPERSEDE,RC0805FR-072R2L,3,BridgeGuardA,Pulse turn-on,HOLD
+Power,R7822,Power,2R2,SUPERSEDE,RC0805FR-072R2L,3,BridgeGuardA,Pulse turn-off,HOLD
+Power,R7823,Power,10k,SUPERSEDE,RC0603FR-0710KL,3,BridgeGuardA,Passive gate off,HOLD
+Power,R7824,Power,10k,SUPERSEDE,RC0603FR-0710KL,3,BridgeGuardA,No trigger on floating input,HOLD
+Power,R7831,,,ADD,RC0805FR-072R2L,3,BridgeGuardB,Pulse turn-on,HOLD
+Power,R7832,,,ADD,RC0805FR-072R2L,3,BridgeGuardB,Pulse turn-off,HOLD
+Power,R7833,,,ADD,RC0603FR-0710KL,3,BridgeGuardB,Passive gate off,HOLD
+Power,R7834,,,ADD,RC0603FR-0710KL,3,BridgeGuardB,No trigger on floating input,HOLD
+Power,R99000,,,ADD,RC0603FR-0710KL,3,BridgeGuardA,High UVLO input. POR applies,HOLD
+Power,R99001,,,ADD,RT0603BRD0734K8L,3,BridgeGuardA,OV arm,HOLD
+Power,R99002,,,ADD,RT0603BRD0710KL,3,BridgeGuardA,OV arm,HOLD
+Power,R99003,,,ADD,RC0603FR-07118KL,3,BridgeGuardA,Target 102 mA overload. Qualify tolerance,HOLD
+Power,R99004,,,ADD,RC0603FR-0747KL,3,BridgeGuardA,"Retained pullup, open-drain eFuse flag",HOLD
+Power,R99005,,,ADD,RC0603FR-07100KL,3,BridgeGuardA,Bleed only this feed,HOLD
+Power,R99006,,,ADD,RC1206FR-07120RL,3,BridgeGuardA,Limit high fault,HOLD
+Power,R99007,,,ADD,RC1206FR-07120RL,3,BridgeGuardA,Limit high fault,HOLD
+Power,R99008,,,ADD,RC0603FR-07100KL,3,BridgeGuardA,Passive drain after loss,HOLD
+Power,R99009,,,ADD,RC1206FR-07120RL,3,BridgeGuardA,Limit high fault,HOLD
+Power,R99010,,,ADD,RC1206FR-07120RL,3,BridgeGuardA,Limit high fault,HOLD
+Power,R99011,,,ADD,RC0603FR-07100KL,3,BridgeGuardA,Passive drain after loss,HOLD
+Power,R99012,,,ADD,RT0603BRD07133KL,3,BridgeGuardA,Set operating point,HOLD
+Power,R99013,,,ADD,RT0603BRD0710KL,3,BridgeGuardA,Set operating point,HOLD
+Power,R99014,,,ADD,RT0603BRD0797K6L,3,BridgeGuardA,Set operating point,HOLD
+Power,R99015,,,ADD,RT0603BRD0710KL,3,BridgeGuardA,Set operating point,HOLD
+Power,R99016,,,ADD,RT0603BRD07200KL,3,BridgeGuardA,Set operating point,HOLD
+Power,R99017,,,ADD,RT0603BRD0710KL,3,BridgeGuardA,Set operating point,HOLD
+Power,R99018,,,ADD,RT0603BRD07470KL,3,BridgeGuardA,Set operating point,HOLD
+Power,R99019,,,ADD,RT0603BRD0710KL,3,BridgeGuardA,Set operating point,HOLD
+Power,R99020,,,ADD,RC0603FR-0747KL,3,BridgeGuardA,Local supervisor open drain,HOLD
+Power,R99021,,,ADD,RC0603FR-0710KL,3,BridgeGuardA,Edge default low,HOLD
+Power,R99022,,,ADD,RC0603FR-0710KL,3,BridgeGuardA,Health absent inhibits,HOLD
+Power,R99023,,,ADD,RC0603FR-0747KL,3,BridgeGuardA,Local enable default low,HOLD
+Power,R99024,,,ADD,RC0603FR-0710KL,3,BridgeGuardA,"Positive trip at X9620, biased on receiver side",HOLD
+Power,R99025,,,ADD,RC0603FR-07604KL,3,BridgeGuardA,12.08 us nominal. Test actual interval,HOLD
+Power,R99026,,,ADD,RT0603BRD07412KL,3,BridgeGuardA,Set operating point,HOLD
+Power,R99027,,,ADD,RT0603BRD0710KL,3,BridgeGuardA,Set operating point,HOLD
+Power,R99100,,,ADD,RC0603FR-0710KL,3,BridgeGuardB,High UVLO input. POR applies,HOLD
+Power,R99101,,,ADD,RT0603BRD0734K8L,3,BridgeGuardB,OV arm,HOLD
+Power,R99102,,,ADD,RT0603BRD0710KL,3,BridgeGuardB,OV arm,HOLD
+Power,R99103,,,ADD,RC0603FR-07118KL,3,BridgeGuardB,Target 102 mA overload. Qualify tolerance,HOLD
+Power,R99104,,,ADD,RC0603FR-0747KL,3,BridgeGuardB,"Retained pullup, open-drain eFuse flag",HOLD
+Power,R99105,,,ADD,RC0603FR-07100KL,3,BridgeGuardB,Bleed only this feed,HOLD
+Power,R99106,,,ADD,RC1206FR-07120RL,3,BridgeGuardB,Limit high fault,HOLD
+Power,R99107,,,ADD,RC1206FR-07120RL,3,BridgeGuardB,Limit high fault,HOLD
+Power,R99108,,,ADD,RC0603FR-07100KL,3,BridgeGuardB,Passive drain after loss,HOLD
+Power,R99109,,,ADD,RC1206FR-07120RL,3,BridgeGuardB,Limit high fault,HOLD
+Power,R99110,,,ADD,RC1206FR-07120RL,3,BridgeGuardB,Limit high fault,HOLD
+Power,R99111,,,ADD,RC0603FR-07100KL,3,BridgeGuardB,Passive drain after loss,HOLD
+Power,R99112,,,ADD,RT0603BRD07133KL,3,BridgeGuardB,Set operating point,HOLD
+Power,R99113,,,ADD,RT0603BRD0710KL,3,BridgeGuardB,Set operating point,HOLD
+Power,R99114,,,ADD,RT0603BRD0797K6L,3,BridgeGuardB,Set operating point,HOLD
+Power,R99115,,,ADD,RT0603BRD0710KL,3,BridgeGuardB,Set operating point,HOLD
+Power,R99116,,,ADD,RT0603BRD07200KL,3,BridgeGuardB,Set operating point,HOLD
+Power,R99117,,,ADD,RT0603BRD0710KL,3,BridgeGuardB,Set operating point,HOLD
+Power,R99118,,,ADD,RT0603BRD07470KL,3,BridgeGuardB,Set operating point,HOLD
+Power,R99119,,,ADD,RT0603BRD0710KL,3,BridgeGuardB,Set operating point,HOLD
+Power,R99120,,,ADD,RC0603FR-0747KL,3,BridgeGuardB,Local supervisor open drain,HOLD
+Power,R99121,,,ADD,RC0603FR-0710KL,3,BridgeGuardB,Edge default low,HOLD
+Power,R99122,,,ADD,RC0603FR-0710KL,3,BridgeGuardB,Health absent inhibits,HOLD
+Power,R99123,,,ADD,RC0603FR-0747KL,3,BridgeGuardB,Local enable default low,HOLD
+Power,R99124,,,ADD,RC0603FR-0710KL,3,BridgeGuardB,"Positive trip at X9620, biased on receiver side",HOLD
+Power,R99125,,,ADD,RC0603FR-07604KL,3,BridgeGuardB,12.08 us nominal. Test actual interval,HOLD
+Power,R99126,,,ADD,RT0603BRD07412KL,3,BridgeGuardB,Set operating point,HOLD
+Power,R99127,,,ADD,RT0603BRD0710KL,3,BridgeGuardB,Set operating point,HOLD
+Power,R99210,,,ADD,RC0805FR-072R2L,3,BridgeCore,Local bias isolation,HOLD
+Power,R99211,,,ADD,RC0805JR-070RL,3,BridgeCore,Fast sink. Prove ringing and overshoot,HOLD
+Power,R99212,,,ADD,RC0603FR-0710KL,3,BridgeCore,Hold driver input low on loss of U501,HOLD
+Power,R99220,,,ADD,RC0805FR-072R2L,3,BridgeCore,Local bias isolation,HOLD
+Power,R99221,,,ADD,RC0805JR-070RL,3,BridgeCore,Fast sink. Prove ringing and overshoot,HOLD
+Power,R99222,,,ADD,RC0603FR-0710KL,3,BridgeCore,Hold driver input low on loss of U501,HOLD
+Power,R99301,,,ADD,RC0603FR-0710KL,3,BridgeHalt,Missing source inhibits,HOLD
+Power,R99302,,,ADD,RC0603FR-0710KL,3,BridgeHalt,Missing source inhibits,HOLD
+Power,R99303,,,ADD,RC0603FR-0747KL,3,BridgeHalt,Local open defaults low,HOLD
+Power,R99304,,,ADD,RC0603FR-0747KL,3,BridgeHalt,Local open defaults low,HOLD
+Power,R99310,,,ADD,RC0603FR-0718KL,3,BridgeHalt,Passive inhibit,HOLD
+Power,R99311,,,ADD,RC0603FR-07680RL,3,BridgeHalt,Diodes override the slow low-state path,HOLD
+Power,R99320,,,ADD,RC0603FR-0718KL,3,BridgeHalt,Passive inhibit,HOLD
+Power,R99321,,,ADD,RC0603FR-07680RL,3,BridgeHalt,Diodes override the slow low-state path,HOLD
+Power,R99330,,,ADD,RC0603FR-074K7L,3,BridgeHalt,Passive inhibit,HOLD
+Power,R99402,,,ADD,RC0603FR-07560RL,3,BridgeStores,Isolated LED feed with current limit at departure,HOLD
+Power,R99403,,,ADD,RC0603FR-07100KL,3,BridgeStores,Open control line restores the drain,HOLD
+Power,R99404,,,ADD,RC1206FR-0747KL,3,BridgeStores,Guarded terminal exit. Fit before any service lead,HOLD
+Power,R99405,,,ADD,RC1206FR-0747KL,3,BridgeStores,Guarded terminal exit. Fit before any service lead,HOLD
+Power,R99406,,,ADD,RC1206FR-0747KL,3,BridgeStores,Guarded midpoint exit. Fit before any service lead,HOLD
+Power,R99412,,,ADD,RC0603FR-07560RL,3,BridgeStores,Isolated LED feed with current limit at departure,HOLD
+Power,R99413,,,ADD,RC0603FR-07100KL,3,BridgeStores,Open control line restores the drain,HOLD
+Power,R99414,,,ADD,RC1206FR-0747KL,3,BridgeStores,Guarded terminal exit. Fit before any service lead,HOLD
+Power,R99415,,,ADD,RC1206FR-0747KL,3,BridgeStores,Guarded terminal exit. Fit before any service lead,HOLD
+Power,R99416,,,ADD,RC1206FR-0747KL,3,BridgeStores,Guarded midpoint exit. Fit before any service lead,HOLD
+Power,R99450,,,ADD,CRCW25128K20FKEG,3,BridgeStores,Direct at the terminals,HOLD
+Power,R99452,,,ADD,RC0603FR-07560RL,3,BridgeStores,Isolated LED feed with current limit at departure,HOLD
+Power,R99453,,,ADD,RC0603FR-07100KL,3,BridgeStores,Open control line restores the drain,HOLD
+Power,R99454,,,ADD,RC1206FR-0747KL,3,BridgeStores,Guarded terminal exit. Fit before any service lead,HOLD
+Power,R99455,,,ADD,RC1206FR-0747KL,3,BridgeStores,Guarded terminal exit. Fit before any service lead,HOLD
+Power,R99456,,,ADD,RC1206FR-0747KL,3,BridgeStores,Guarded midpoint exit. Fit before any service lead,HOLD
+Power,R99460,,,ADD,CRCW25128K20FKEG,3,BridgeStores,Direct at the terminals,HOLD
+Power,R99462,,,ADD,RC0603FR-07560RL,3,BridgeStores,Isolated LED feed with current limit at departure,HOLD
+Power,R99463,,,ADD,RC0603FR-07100KL,3,BridgeStores,Open control line restores the drain,HOLD
+Power,R99464,,,ADD,RC1206FR-0747KL,3,BridgeStores,Guarded terminal exit. Fit before any service lead,HOLD
+Power,R99465,,,ADD,RC1206FR-0747KL,3,BridgeStores,Guarded terminal exit. Fit before any service lead,HOLD
+Power,R99466,,,ADD,RC1206FR-0747KL,3,BridgeStores,Guarded midpoint exit. Fit before any service lead,HOLD
+Power,U501,Power,LM5170QPHPRQ1,SUPERSEDE,LM5170QPHPRQ1,3,BridgeCore,Original two-phase controller,HOLD
+Power,U7801,Power,TLV3201DBVR,SUPERSEDE,TLV3201AIDBVR,3,BridgeGuardA,Set rising edge on local OV,HOLD
+Power,U7802,Power,REF35250QDBVR,SUPERSEDE,REF35300QDBVR,3,BridgeGuardA,Independent datum,HOLD
+Power,U7803,Power,SN74LVC1G32DCKR,SUPERSEDE,SN74HCS21PWR,3,BridgeGuardA,Independent supply checks and asynchronous disable,HOLD
+Power,U7804,Power,SN74LVC1G08DCKR,SUPERSEDE,SN74HCS74PWR,3,BridgeGuardA,First arm then independent OV memory,HOLD
+Power,U7811,Power,TLV3201DBVR,SUPERSEDE,TLV3201AIDBVR,3,BridgeGuardB,Set rising edge on local OV,HOLD
+Power,U7812,Power,REF35250QDBVR,SUPERSEDE,REF35300QDBVR,3,BridgeGuardB,Independent datum,HOLD
+Power,U7813,Power,SN74LVC1G32DCKR,SUPERSEDE,SN74HCS21PWR,3,BridgeGuardB,Independent supply checks and asynchronous disable,HOLD
+Power,U7814,Power,SN74LVC1G08DCKR,SUPERSEDE,SN74HCS74PWR,3,BridgeGuardB,First arm then independent OV memory,HOLD
+Power,U7821,Power,UCC27511ADBVR,SUPERSEDE,UCC27511ADBVR,3,BridgeGuardA,Single timed dump,HOLD
+Power,U7831,,,ADD,UCC27511ADBVR,3,BridgeGuardB,Single timed dump,HOLD
+Power,U99000,,,ADD,TPS26601RHFR,3,BridgeGuardA,X9602 guard. Open MODE for latched electronic breaker,HOLD
+Power,U99001,,,ADD,LM4040A25IDBZR,3,BridgeGuardA,Protect OVP input above trip. Float star pin,HOLD
+Power,U99002,,,ADD,TLV3202AIDGKR,3,BridgeGuardA,In-window only if both high,HOLD
+Power,U99003,,,ADD,TLV3202AIDGKR,3,BridgeGuardA,In-window only if both high,HOLD
+Power,U99004,,,ADD,TPS3840DL35DBVR,3,BridgeGuardA,Startup hold and local bias veto,HOLD
+Power,U99005,,,ADD,SN74HCS21PWR,3,BridgeGuardA,"Held bias, electronic breaker and local VCC",HOLD
+Power,U99006,,,ADD,LTC6993HS6-1#TRPBF,3,BridgeGuardA,Non-retriggerable positive pulse. DIV code zero,HOLD
+Power,U99007,,,ADD,SN74LVC1G02DCKR,3,BridgeGuardA,Instant inhibit and retained OV memory,HOLD
+Power,U99008,,,ADD,TLV3202AIDGKR,3,BridgeGuardA,Compare V10_AUX at U501.19,HOLD
+Power,U99009,,,ADD,SN74LVC2G00DCUR,3,BridgeGuardA,Either fast permit low directly trips both IN- inputs. Inverted result also cancels stored arm.,HOLD
+Power,U99100,,,ADD,TPS26601RHFR,3,BridgeGuardB,X9603 guard. Open MODE for latched electronic breaker,HOLD
+Power,U99101,,,ADD,LM4040A25IDBZR,3,BridgeGuardB,Protect OVP input above trip. Float star pin,HOLD
+Power,U99102,,,ADD,TLV3202AIDGKR,3,BridgeGuardB,In-window only if both high,HOLD
+Power,U99103,,,ADD,TLV3202AIDGKR,3,BridgeGuardB,In-window only if both high,HOLD
+Power,U99104,,,ADD,TPS3840DL35DBVR,3,BridgeGuardB,Startup hold and local bias veto,HOLD
+Power,U99105,,,ADD,SN74HCS21PWR,3,BridgeGuardB,"Held bias, electronic breaker and local VCC",HOLD
+Power,U99106,,,ADD,LTC6993HS6-1#TRPBF,3,BridgeGuardB,Non-retriggerable positive pulse. DIV code zero,HOLD
+Power,U99107,,,ADD,SN74LVC1G02DCKR,3,BridgeGuardB,Instant inhibit and retained OV memory,HOLD
+Power,U99108,,,ADD,TLV3202AIDGKR,3,BridgeGuardB,Compare V10_AUX at U501.19,HOLD
+Power,U99109,,,ADD,SN74LVC2G00DCUR,3,BridgeGuardB,Either fast permit low directly trips both IN- inputs. Inverted result also cancels stored arm.,HOLD
+Power,U99210,,,ADD,UCC27511ADBVR,3,BridgeCore,Active veto downstream of LO1,HOLD
+Power,U99220,,,ADD,UCC27511ADBVR,3,BridgeCore,Active veto downstream of LO2,HOLD
+Power,X99000,,,ALIAS,EXISTING,0,BridgeGuardA,"#44 physical release edge, hard health and independent test readback",HOLD
+Power,X99005,,,ALIAS,EXISTING,0,BridgeGuardA,Guarded measurement planes. No live probe header,HOLD
+Power,X99100,,,ALIAS,EXISTING,0,BridgeGuardB,"#44 physical release edge, hard health and independent test readback",HOLD
+Power,X99104,,,ALIAS,EXISTING,0,BridgeGuardB,Separate branch from the J7821/2 terminals,HOLD
+Power,X99105,,,ALIAS,EXISTING,0,BridgeGuardB,Guarded measurement planes. No live probe header,HOLD
+Power,X99200,,,ALIAS,EXISTING,0,BridgeCore,U501 original ramp pickup and hardware protections,HOLD
+Power,X99201,,,ALIAS,EXISTING,0,BridgeCore,"Preserve bootstrap, decoupling and telemetry. One clock only",HOLD
+Power,X99202,,,ALIAS,EXISTING,0,BridgeCore,"Enable, soft-start and analog command interfaces. No jumper fitted",HOLD
+Power,X99204,,,ALIAS,EXISTING,0,BridgeCore,U501 high leg goes through D503 which stays on the root. A physical open needs its own test,HOLD
+Power,X99210,,,ALIAS,EXISTING,0,BridgeCore,#44 own Kelvin path and direct-edge witness,HOLD
+Power,X99220,,,ALIAS,EXISTING,0,BridgeCore,#44 own Kelvin path and direct-edge witness,HOLD
+Power,X99300,,,ALIAS,EXISTING,0,BridgeHalt,Fast default-low permits. Each depends on both phases and signed aggregate. No strap,HOLD
+Power,X99305,,,ALIAS,EXISTING,0,BridgeHalt,Independent actual-off evidence,HOLD
+Power,X99306,,,ALIAS,EXISTING,0,BridgeHalt,Require both storage nodes discharged,HOLD
+Power,X99307,,,ALIAS,EXISTING,0,BridgeHalt,Actual IN− checks and reference,HOLD
+Power,X99402,,,ALIAS,EXISTING,0,BridgeStores,Independent precharge release command. No external high until proof,HOLD
+Power,X99403,,,ALIAS,EXISTING,0,BridgeStores,Sealed guarded departures. No tie to logic or another test port,HOLD
+Power,X99413,,,ALIAS,EXISTING,0,BridgeStores,Sealed guarded departures. No tie to logic or another test port,HOLD
+Power,X99453,,,ALIAS,EXISTING,0,BridgeStores,Sealed guarded departures. No tie to logic or another test port,HOLD
+Power,X99463,,,ALIAS,EXISTING,0,BridgeStores,Sealed guarded departures. No tie to logic or another test port,HOLD
+Tee,F90010,Tee,OPEN,SUPERSEDE,0451.375MRL,3,SharedStation,"SYS5 takeoff, verify selectivity",HOLD
+Tee,F90011,Tee,OPEN,SUPERSEDE,0451.375MRL,3,SharedStation,"SYS5 takeoff, verify selectivity",HOLD
+Tee,K90007,Tee,RFQ-K,SUPERSEDE,AQY410EHAX,3,BridgeStores,LED off commands discharge,HOLD
+Tee,R90161,Tee,RC0603FR-074K7L,DNP,,0,Assembly,Remove pull-up from five volts. Trips now use separate V3V3 receiver bias,HOLD
+Tee,R90168,Tee,RC0603FR-074K7L,DNP,,0,Assembly,Remove pull-up from five volts. Trips now use separate V3V3 receiver bias,HOLD
+Tee,R90169,Tee,OPEN,SUPERSEDE,CRCW25128K20FKEG,3,BridgeStores,Direct at the terminals,HOLD
+Tee,RD7801,Tee,PWR263S-35-3R00J,SUPERSEDE,D2TO035C3R300JTE3,3,BridgeGuardA,Single pulse only. Isolate from sink,HOLD
+Tee,RD7802,Tee,PWR263S-35-3R00J,SUPERSEDE,D2TO035C3R300JTE3,3,BridgeGuardB,Single pulse only. Isolate from sink,HOLD
