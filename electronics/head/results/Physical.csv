@@ -1,0 +1,33 @@
+Test,Value,Unit,Meaning,authorized_J,status
+new nominal,48.769,V,5.76k lead plus 1M and 845k over 100k,0,HOLD
+old nominal,48.79125,V,Old 6.65k trial retained for comparison,0,HOLD
+new allocation low,48.73517633,V,Required minimum 48.730 V,0,HOLD
+new allocation high,48.80282367,V,Required maximum 48.810 V,0,HOLD
+unnulled low,48.71264505,V,Required minimum 48.730 V,0,HOLD
+unnulled high,48.82535495,V,Required maximum 48.810 V,0,HOLD
+overdrive,24.46094044,mV,Comparator timing requires 20 mV at pin,0,HOLD
+time to overdrive,43.56057886,us,From actual static threshold at 21.9 A and 39 mF,0,HOLD
+qualified crossing,48.83446094,V,Separate qualified event from static trip,0,HOLD
+headroom at 35 us,16.84615385,mV,Before ESR steps and actual overshoot,0,HOLD
+precharge gain,0.93873518,V/V,Nominal equal 24.8 k legs on 380 k internal,0,HOLD
+window,73.60902256,mV,Both signs at K2403,0,HOLD
+worst accepting,77.60902256,mV,Total installed error allocation 4 mV,0,HOLD
+leg selection,6.43280632,mV,Unsorted 0.1 percent pair mismatch alone,0,HOLD
+2 ohm match,0.25938735,mV,Require paired matching after assembly,0,HOLD
+DC rejection,1.66019577,mV,"INA149 90 dB at specified dual rail, not 12 V credit",0,HOLD
+stale INA offset,2.225,mV,"Table initial and drift across 75 K, before system errors",0,HOLD
+reference load per live pole,0.25938735,mA,"Two live INA inputs, part of permissive leakage ceiling",0,HOLD
+reverse from two buffers,12.40118577,uA,Nominal equal arm trial toward INV48_P at zero,0,HOLD
+half-dark 12V,8.32429403,V,All input currents to dark CUT12 at upper bus and live REF,0,HOLD
+half-dark 5V,0.35191975,V,All input currents to dark CUT5 at upper bank and residual drive,0,HOLD
+Kelvin bias,90,uA,INA241 open-all supply trial. Verify off state,0,HOLD
+Kelvin mismatch,0.041,A,10 uA imbalance with two nominally equal 0.82 ohm fuses,0,HOLD
+Kelvin hot pair,0.22222222,ohm,0.05 A allowance with equal 45 uA. Test imbalance separately,0,HOLD
+single fuse static sense rise,0.1845,A,One-sided equivalent offset,0,HOLD
+clamp impulse current,25.24390244,A,"Nominal cold fuse pair, ignores supply and wiring",0,HOLD
+typical melt sensitivity,329.53861234,us,"Nominal I2t only, not a clearing time",0,HOLD
+17 V clamp minimum series,0.46938776,ohm,Do not assume rated pulse shape,0,HOLD
+local overshoot budget,52.0,nH,25 A in 100 ns to 30 V absolute maximum,0,HOLD
+main limit 0.96,0.0015175,V,Overdrive margin impact of gain and divider,0,HOLD
+main limit 1.0,0.00053906,V,Overdrive margin impact of gain and divider,0,HOLD
+main limit 1.04,-0.00043938,V,Overdrive margin impact of gain and divider,0,HOLD

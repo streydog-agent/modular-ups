@@ -1,0 +1,82 @@
+Stage,Prerequisite,Challenge,Action,authorized_J,status
+logic,"cold isolation and bias, valid profiles, S4 and T4 live",fresh,model_only,0,HOLD
+logic,"cold isolation and bias, valid profiles, S4 and T4 live",missing_A,lockout,0,HOLD
+logic,"cold isolation and bias, valid profiles, S4 and T4 live",missing_B,lockout,0,HOLD
+logic,"cold isolation and bias, valid profiles, S4 and T4 live",stale_A,lockout,0,HOLD
+logic,"cold isolation and bias, valid profiles, S4 and T4 live",stale_B,lockout,0,HOLD
+logic,"cold isolation and bias, valid profiles, S4 and T4 live",automatic,lockout,0,HOLD
+logic,"cold isolation and bias, valid profiles, S4 and T4 live",overlap,lockout,0,HOLD
+logic,"cold isolation and bias, valid profiles, S4 and T4 live",skip,lockout,0,HOLD
+logic,"cold isolation and bias, valid profiles, S4 and T4 live",loss_of_prior,lockout,0,HOLD
+fan1,"all secondary windows, master clock and fixed slots",fresh,model_only,0,HOLD
+fan1,"all secondary windows, master clock and fixed slots",missing_A,lockout,0,HOLD
+fan1,"all secondary windows, master clock and fixed slots",missing_B,lockout,0,HOLD
+fan1,"all secondary windows, master clock and fixed slots",stale_A,lockout,0,HOLD
+fan1,"all secondary windows, master clock and fixed slots",stale_B,lockout,0,HOLD
+fan1,"all secondary windows, master clock and fixed slots",automatic,lockout,0,HOLD
+fan1,"all secondary windows, master clock and fixed slots",overlap,lockout,0,HOLD
+fan1,"all secondary windows, master clock and fixed slots",skip,lockout,0,HOLD
+fan1,"all secondary windows, master clock and fixed slots",loss_of_prior,lockout,0,HOLD
+coil1,"S01 tach, flow and pickup current settled",fresh,model_only,0,HOLD
+coil1,"S01 tach, flow and pickup current settled",missing_A,lockout,0,HOLD
+coil1,"S01 tach, flow and pickup current settled",missing_B,lockout,0,HOLD
+coil1,"S01 tach, flow and pickup current settled",stale_A,lockout,0,HOLD
+coil1,"S01 tach, flow and pickup current settled",stale_B,lockout,0,HOLD
+coil1,"S01 tach, flow and pickup current settled",automatic,lockout,0,HOLD
+coil1,"S01 tach, flow and pickup current settled",overlap,lockout,0,HOLD
+coil1,"S01 tach, flow and pickup current settled",skip,lockout,0,HOLD
+coil1,"S01 tach, flow and pickup current settled",loss_of_prior,lockout,0,HOLD
+transfer,"S01 poles, convergence and 48.2–48.4 V transfer window",fresh,model_only,0,HOLD
+transfer,"S01 poles, convergence and 48.2–48.4 V transfer window",missing_A,lockout,0,HOLD
+transfer,"S01 poles, convergence and 48.2–48.4 V transfer window",missing_B,lockout,0,HOLD
+transfer,"S01 poles, convergence and 48.2–48.4 V transfer window",stale_A,lockout,0,HOLD
+transfer,"S01 poles, convergence and 48.2–48.4 V transfer window",stale_B,lockout,0,HOLD
+transfer,"S01 poles, convergence and 48.2–48.4 V transfer window",automatic,lockout,0,HOLD
+transfer,"S01 poles, convergence and 48.2–48.4 V transfer window",overlap,lockout,0,HOLD
+transfer,"S01 poles, convergence and 48.2–48.4 V transfer window",skip,lockout,0,HOLD
+transfer,"S01 poles, convergence and 48.2–48.4 V transfer window",loss_of_prior,lockout,0,HOLD
+fan2,"two-pole cold break, both RUN claims, transfer complete",fresh,model_only,0,HOLD
+fan2,"two-pole cold break, both RUN claims, transfer complete",missing_A,lockout,0,HOLD
+fan2,"two-pole cold break, both RUN claims, transfer complete",missing_B,lockout,0,HOLD
+fan2,"two-pole cold break, both RUN claims, transfer complete",stale_A,lockout,0,HOLD
+fan2,"two-pole cold break, both RUN claims, transfer complete",stale_B,lockout,0,HOLD
+fan2,"two-pole cold break, both RUN claims, transfer complete",automatic,lockout,0,HOLD
+fan2,"two-pole cold break, both RUN claims, transfer complete",overlap,lockout,0,HOLD
+fan2,"two-pole cold break, both RUN claims, transfer complete",skip,lockout,0,HOLD
+fan2,"two-pole cold break, both RUN claims, transfer complete",loss_of_prior,lockout,0,HOLD
+coil2,"S02 tach, flow and pickup current settled",fresh,model_only,0,HOLD
+coil2,"S02 tach, flow and pickup current settled",missing_A,lockout,0,HOLD
+coil2,"S02 tach, flow and pickup current settled",missing_B,lockout,0,HOLD
+coil2,"S02 tach, flow and pickup current settled",stale_A,lockout,0,HOLD
+coil2,"S02 tach, flow and pickup current settled",stale_B,lockout,0,HOLD
+coil2,"S02 tach, flow and pickup current settled",automatic,lockout,0,HOLD
+coil2,"S02 tach, flow and pickup current settled",overlap,lockout,0,HOLD
+coil2,"S02 tach, flow and pickup current settled",skip,lockout,0,HOLD
+coil2,"S02 tach, flow and pickup current settled",loss_of_prior,lockout,0,HOLD
+fan3,"S02 poles, command agreement and current settled",fresh,model_only,0,HOLD
+fan3,"S02 poles, command agreement and current settled",missing_A,lockout,0,HOLD
+fan3,"S02 poles, command agreement and current settled",missing_B,lockout,0,HOLD
+fan3,"S02 poles, command agreement and current settled",stale_A,lockout,0,HOLD
+fan3,"S02 poles, command agreement and current settled",stale_B,lockout,0,HOLD
+fan3,"S02 poles, command agreement and current settled",automatic,lockout,0,HOLD
+fan3,"S02 poles, command agreement and current settled",overlap,lockout,0,HOLD
+fan3,"S02 poles, command agreement and current settled",skip,lockout,0,HOLD
+fan3,"S02 poles, command agreement and current settled",loss_of_prior,lockout,0,HOLD
+coil3,"S03 tach, flow and pickup current settled",fresh,model_only,0,HOLD
+coil3,"S03 tach, flow and pickup current settled",missing_A,lockout,0,HOLD
+coil3,"S03 tach, flow and pickup current settled",missing_B,lockout,0,HOLD
+coil3,"S03 tach, flow and pickup current settled",stale_A,lockout,0,HOLD
+coil3,"S03 tach, flow and pickup current settled",stale_B,lockout,0,HOLD
+coil3,"S03 tach, flow and pickup current settled",automatic,lockout,0,HOLD
+coil3,"S03 tach, flow and pickup current settled",overlap,lockout,0,HOLD
+coil3,"S03 tach, flow and pickup current settled",skip,lockout,0,HOLD
+coil3,"S03 tach, flow and pickup current settled",loss_of_prior,lockout,0,HOLD
+run,"S03 poles, command agreement and current settled",fresh,model_only,0,HOLD
+run,"S03 poles, command agreement and current settled",missing_A,lockout,0,HOLD
+run,"S03 poles, command agreement and current settled",missing_B,lockout,0,HOLD
+run,"S03 poles, command agreement and current settled",stale_A,lockout,0,HOLD
+run,"S03 poles, command agreement and current settled",stale_B,lockout,0,HOLD
+run,"S03 poles, command agreement and current settled",automatic,lockout,0,HOLD
+run,"S03 poles, command agreement and current settled",overlap,lockout,0,HOLD
+run,"S03 poles, command agreement and current settled",skip,lockout,0,HOLD
+run,"S03 poles, command agreement and current settled",loss_of_prior,lockout,0,HOLD

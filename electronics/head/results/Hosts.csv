@@ -1,0 +1,1580 @@
+Project,Ref,Units,Host,Candidate_or_function,Basis,Allocation,authorized_J,status
+H1,C92001,1,MECH_Bank020,Store,SharedHead.C92001,function RFQ,0,HOLD
+H1,C92002,1,MECH_Bank020,Store,SharedHead.C92002,function RFQ,0,HOLD
+H1,J91005,1,starter key,M1 dock,SharedHead.J91005,function RFQ,0,HOLD
+H1,J9106,0,Harness.HeadFace,New keyed trunk,alias,delegated,0,HOLD
+H1,J93011,0,Harness.HeadFace,Signals only,alias,delegated,0,HOLD
+H1,J94009,0,Harness.ACsignals,Measurement boundary,alias,delegated,0,HOLD
+H1,NT91001,1,P2 stud,Rated return bond,SharedHead.NT91001,function RFQ,0,HOLD
+H1,R92001,1,MECH_Bank020,Bleed,SharedHead.R92001,function RFQ,0,HOLD
+H1,R92002,1,MECH_Bank020,Bleed,SharedHead.R92002,function RFQ,0,HOLD
+H1,T94010,1,head LV receiver unresolved,Field proof receiver,SharedHead.T94010,function RFQ,0,HOLD
+H1,U91000,1,R2,Protected 12 V launch,SharedHead.U91000,function RFQ,0,HOLD
+H1,U92001,1,R2,Limit and block,SharedHead.U92001,function RFQ,0,HOLD
+H1,U92002,0,Brake.U5012,Brake driver,alias,delegated,0,HOLD
+H1,U92003,1,R2,Limit and block,SharedHead.U92003,function RFQ,0,HOLD
+H1,U92004,0,Brake.U5010 + U5011,Brake comparator,alias,delegated,0,HOLD
+H1,U92005,1,R1,Dual pass switch,SharedHead.U92005,function RFQ,0,HOLD
+H1,U92006,0,Guardian + HeadZero A,Fast cut A and zero sense,alias,delegated,0,HOLD
+H1,U92007,1,R1,Dual pass switch,SharedHead.U92007,function RFQ,0,HOLD
+H1,U92008,0,Guardian + HeadZero B,Fast cut B and zero sense,alias,delegated,0,HOLD
+H1,U92009,1,R2,Pass switch,SharedHead.U92009,function RFQ,0,HOLD
+H1,U92010,0,Supervisor+IO1,DC meter and limits,alias,delegated,0,HOLD
+H1,U93001,1,R2,Pass switch,SharedHead.U93001,function RFQ,0,HOLD
+H1,U93002,0,Supervisor+Panel+IO1,Supervisor and panel,alias,delegated,0,HOLD
+H1,U93003,1,R1,Dual pass switch,SharedHead.U93003,function RFQ,0,HOLD
+H1,U93004,0,ClockHead+HeadBias,Clock and sidecar,alias,delegated,0,HOLD
+H1,U93005,1,R2,Pass switch,SharedHead.U93005,function RFQ,0,HOLD
+H1,U93006,0,Supervisor.U2607,RUN A transmitter,alias,delegated,0,HOLD
+H1,U93007,1,R2,Pass switch,SharedHead.U93007,function RFQ,0,HOLD
+H1,U93008,0,Supervisor.U2608,RUN B transmitter,alias,delegated,0,HOLD
+H1,U93009,1,R2,Pass switch,SharedHead.U93009,function RFQ,0,HOLD
+H1,U93010,0,Supervisor.U2201,CAN transceiver,alias,delegated,0,HOLD
+H1,U94001,1,R1,Dual pass switch,SharedHead.U94001,function RFQ,0,HOLD
+H1,U94002,0,Loops A,Dock • 1 mA,alias,delegated,0,HOLD
+H1,U94003,1,R1,Dual pass switch,SharedHead.U94003,function RFQ,0,HOLD
+H1,U94004,0,Loops B,Health • 2 mA,alias,delegated,0,HOLD
+H1,U94005,1,R1,Dual pass switch,SharedHead.U94005,function RFQ,0,HOLD
+H1,U94006,1,head stage veto unresolved,AC phase guard,AC_CUT,function RFQ,0,HOLD
+H1,U94007,1,R2,Switched 12 V,SharedHead.U94007,function RFQ,0,HOLD
+H1,U94008,0,AC1.Q98701..04,Dual coil cutout,alias,delegated,0,HOLD
+H1,U95001,1,R1,Branch windows A,SharedHead.U95001,function RFQ,0,HOLD
+H1,U95002,1,R1,Branch windows B,SharedHead.U95002,function RFQ,0,HOLD
+H1,U95003,1,R2,Dual arm and restart,EXT,function RFQ,0,HOLD
+H1,U95004,1,R2,AC interlock,EXT,function RFQ,0,HOLD
+CarrierFeed,F2101,0,Collector.F2101,OPEN,alias or DNP,excluded,0,HOLD
+CarrierFeed,R2101,0,Collector.R2101,OPEN,alias or DNP,excluded,0,HOLD
+CarrierFeed,F2501,1,Sleeve,0324015.MXP,T4,candidate,0,HOLD
+CarrierFeed,K2501,1,Guided,50.12.9.012.5000,T4,candidate,0,HOLD
+CarrierFeed,R2501,1,RiserTop,CSS4J-4026K-2L00F,T4,candidate,0,HOLD
+CarrierFeed,Q91209,1,RiserTop,IPB020N10N5LFATMA1,T4,candidate,0,HOLD
+CarrierFeed,Q91201,1,BeamRear,BSC035N10NS5ATMA1,T4,candidate,0,HOLD
+CarrierFeed,Q91202,1,BeamRear,BSC035N10NS5ATMA1,T4,candidate,0,HOLD
+CarrierFeed,Q91206,1,BeamRear,BSC035N10NS5ATMA1,T4,candidate,0,HOLD
+CarrierFeed,Q91203,1,BeamRear,BSC035N10NS5ATMA1,T4,candidate,0,HOLD
+CarrierFeed,Q91204,1,BeamRear,BSC035N10NS5ATMA1,T4,candidate,0,HOLD
+CarrierFeed,R91209,1,BeamRear,CRCW0603220KFKEA,T4,candidate,0,HOLD
+CarrierFeed,R91210,1,BeamFront,CRCW040247K0FKED,T4,candidate,0,HOLD
+CarrierFeed,R91211,1,BeamFront,CRCW040247K0FKED,T4,candidate,0,HOLD
+CarrierFeed,R91213,1,BeamFront,CRCW040247K0FKED,T4,candidate,0,HOLD
+CarrierFeed,R91214,1,BeamFront,CRCW040247K0FKED,T4,candidate,0,HOLD
+CarrierFeed,R91206,1,Upper,LTO100F3R300FTE3,T4,candidate,0,HOLD
+CarrierFeed,R91216,1,RiserTop,CRCW1206100KFKEA,T4,candidate,0,HOLD
+CarrierFeed,R2504,0,BeamRear,DNP,alias or DNP,excluded,0,HOLD
+CarrierFeed,U91001,1,Occupied input,CQB100W8-36S12N,T4,candidate,0,HOLD
+CarrierFeed,R91002,1,BeamFront,CRCW25127K50FKEG,T4,candidate,0,HOLD
+CarrierFeed,R91003,1,BeamRear,CRCW12063K30FKEA,T4,candidate,0,HOLD
+CarrierFeed,U91400,1,BeamFront,TPSI3123DVXR,T4,candidate,0,HOLD
+CarrierFeed,C91400,1,BeamRear,C0805C225K4RACTU,T4,candidate,0,HOLD
+CarrierFeed,C91401,1,BeamFront,C1206C105K5RACTU,T4,candidate,0,HOLD
+CarrierFeed,C91402,1,BeamFront,C1206C475K3RACTU,T4,candidate,0,HOLD
+CarrierFeed,R91400,1,BeamRear,TNPW1206499KBEEA,T4,candidate,0,HOLD
+CarrierFeed,R91401,1,BeamFront,CRCW04024K70FKED,T4,candidate,0,HOLD
+CarrierFeed,R91402,1,BeamFront,CRCW04024K70FKED,T4,candidate,0,HOLD
+CarrierFeed,R91403,1,BeamFront,CRCW06034R70FKEA,T4,candidate,0,HOLD
+CarrierFeed,R91404,1,BeamFront,CRCW06034R70FKEA,T4,candidate,0,HOLD
+CarrierFeed,Q91400,1,BeamFront,BSS84-G,T4,candidate,0,HOLD
+CarrierFeed,R91405,1,BeamFront,CRCW04022K20FKED,T4,candidate,0,HOLD
+CarrierFeed,C91403,1,BeamRear,C0805C225K4RACTU,T4,candidate,0,HOLD
+CarrierFeed,R91406,1,BeamFront,CRCW040222R0FKED,T4,candidate,0,HOLD
+CarrierFeed,R91407,1,BeamFront,CRCW040222K0FKED,T4,candidate,0,HOLD
+CarrierFeed,D91400,1,BeamRear,BAV99LT1G,T4,candidate,0,HOLD
+CarrierFeed,R91408,1,BeamFront,CRCW040222K0FKED,T4,candidate,0,HOLD
+CarrierFeed,R91409,1,BeamFront,CRCW040233K0FKED,T4,candidate,0,HOLD
+CarrierFeed,R91410,1,BeamFront,CRCW040222R0FKED,T4,candidate,0,HOLD
+CarrierFeed,R91411,1,BeamFront,CRCW040222K0FKED,T4,candidate,0,HOLD
+CarrierFeed,D91401,1,BeamFront,BAV99LT1G,T4,candidate,0,HOLD
+CarrierFeed,R91412,1,BeamFront,CRCW040222K0FKED,T4,candidate,0,HOLD
+CarrierFeed,R91413,1,BeamFront,CRCW040233K0FKED,T4,candidate,0,HOLD
+CarrierFeed,U91420,1,BeamFront,TPSI3123DVXR,T4,candidate,0,HOLD
+CarrierFeed,C91420,1,BeamRear,C0805C225K4RACTU,T4,candidate,0,HOLD
+CarrierFeed,C91421,1,BeamFront,C1206C105K5RACTU,T4,candidate,0,HOLD
+CarrierFeed,C91422,1,BeamFront,C1206C475K3RACTU,T4,candidate,0,HOLD
+CarrierFeed,R91420,1,BeamFront,TNPW1206499KBEEA,T4,candidate,0,HOLD
+CarrierFeed,R91421,1,BeamFront,CRCW04024K70FKED,T4,candidate,0,HOLD
+CarrierFeed,R91422,1,BeamFront,CRCW04024K70FKED,T4,candidate,0,HOLD
+CarrierFeed,R91423,1,BeamRear,CRCW06034R70FKEA,T4,candidate,0,HOLD
+CarrierFeed,R91424,1,BeamRear,CRCW06034R70FKEA,T4,candidate,0,HOLD
+CarrierFeed,Q91420,1,BeamRear,BSS84-G,T4,candidate,0,HOLD
+CarrierFeed,R91425,1,BeamFront,CRCW04022K20FKED,T4,candidate,0,HOLD
+CarrierFeed,C91423,1,BeamRear,C0805C225K4RACTU,T4,candidate,0,HOLD
+CarrierFeed,R91426,1,BeamFront,CRCW040222R0FKED,T4,candidate,0,HOLD
+CarrierFeed,R91427,1,BeamFront,CRCW040222K0FKED,T4,candidate,0,HOLD
+CarrierFeed,D91420,1,BeamFront,BAV99LT1G,T4,candidate,0,HOLD
+CarrierFeed,R91428,1,BeamFront,CRCW040222K0FKED,T4,candidate,0,HOLD
+CarrierFeed,R91429,1,BeamFront,CRCW040233K0FKED,T4,candidate,0,HOLD
+CarrierFeed,R91430,1,BeamFront,CRCW040222R0FKED,T4,candidate,0,HOLD
+CarrierFeed,R91431,1,BeamFront,CRCW040222K0FKED,T4,candidate,0,HOLD
+CarrierFeed,D91421,1,BeamFront,BAV99LT1G,T4,candidate,0,HOLD
+CarrierFeed,R91432,1,BeamFront,CRCW040222K0FKED,T4,candidate,0,HOLD
+CarrierFeed,R91433,1,BeamFront,CRCW040233K0FKED,T4,candidate,0,HOLD
+CarrierFeed,U91440,1,BeamFront,TPSI3120DVXR,T4,candidate,0,HOLD
+CarrierFeed,C91440,1,BeamRear,C0805C225K4RACTU,T4,candidate,0,HOLD
+CarrierFeed,C91441,1,BeamFront,C1206C225K5RACTU,T4,candidate,0,HOLD
+CarrierFeed,C91442,1,BeamFront,C1206C106K4RACTU,T4,candidate,0,HOLD
+CarrierFeed,R91440,1,BeamFront,TNPW1206499KBEEA,T4,candidate,0,HOLD
+CarrierFeed,R91441,1,BeamFront,CRCW04024K70FKED,T4,candidate,0,HOLD
+CarrierFeed,R91442,1,BeamFront,CRCW04024K70FKED,T4,candidate,0,HOLD
+CarrierFeed,R91443,1,BeamRear,CRCW040227K0FKED,T4,candidate,0,HOLD
+CarrierFeed,R91444,1,BeamRear,TNPW1206330KBEEA,T4,candidate,0,HOLD
+CarrierFeed,R91445,1,BeamRear,TNPW060310K0BEEA,T4,candidate,0,HOLD
+CarrierFeed,R91446,1,BeamFront,CRCW12064K02FKEA,T4,candidate,0,HOLD
+CarrierFeed,R91447,1,BeamFront,CRCW12064K02FKEA,T4,candidate,0,HOLD
+CarrierFeed,R91448,1,BeamFront,CRCW06031M00FKEA,T4,candidate,0,HOLD
+CarrierFeed,D91440,1,BeamFront,BAV99LT1G,T4,candidate,0,HOLD
+CarrierFeed,D91441,1,BeamFront,BAV99LT1G,T4,candidate,0,HOLD
+CarrierFeed,R91449,1,BeamFront,CRCW04024K70FKED,T4,candidate,0,HOLD
+CarrierFeed,C91443,1,BeamRear,C1206C223J5GACTU,T4,candidate,0,HOLD
+CarrierFeed,D91442,1,BeamRear,BAV99LT1G,T4,candidate,0,HOLD
+CarrierFeed,R91450,1,BeamRear,CRCW120647R0FKEA,T4,candidate,0,HOLD
+CarrierFeed,C91001,4,Occupied input,EEU-FS1K181,T4,candidate,0,HOLD
+CarrierFeed,C91003,2,Occupied input,EEU-FS1E122,T4,candidate,0,HOLD
+CarrierFeed,C91002,1,BeamFront,C1206C104K1RACTU,T4,candidate,0,HOLD
+CarrierFeed,C91004,1,BeamFront,C0603C104K5RACTU,T4,candidate,0,HOLD
+CarrierFeed,R91230,1,BeamFront,CRCW0402510RFKED,T4,candidate,0,HOLD
+CarrierFeed,Q91230,1,BeamFront,2N7002LT1G,T4,candidate,0,HOLD
+CarrierFeed,U91230,1,BeamRear,VO617A-4,T4,candidate,0,HOLD
+CarrierFeed,Q91231,1,BeamFront,2N7002LT1G,T4,candidate,0,HOLD
+CarrierFeed,R91231,1,BeamFront,CRCW040222K0FKED,T4,candidate,0,HOLD
+CarrierFeed,Q91232,1,BeamFront,BSS84-G,T4,candidate,0,HOLD
+CarrierFeed,R91232,1,BeamFront,CRCW040227K0FKED,T4,candidate,0,HOLD
+CarrierFeed,R91233,1,BeamFront,CRCW040210K0FKED,T4,candidate,0,HOLD
+CarrierFeed,U91011,1,RiserTop,LTC4286AUK#PBF,T4,candidate,0,HOLD
+CarrierFeed,C91201,1,RiserTop,C1206C104K1RACTU,T4,candidate,0,HOLD
+CarrierFeed,C91202,1,RiserBase,CGA3E1X7R1E105K080AC,T4,candidate,0,HOLD
+CarrierFeed,C91203,1,RiserBase,CGA3E1X7R1E105K080AC,T4,candidate,0,HOLD
+CarrierFeed,C91204,1,RiserTop,C1206C223J5GACTU,T4,candidate,0,HOLD
+CarrierFeed,R91217,1,RiserBase,CRCW040210R0FKED,T4,candidate,0,HOLD
+CarrierFeed,R91218,1,RiserBase,CRCW06034M70FKEA,T4,candidate,0,HOLD
+CarrierFeed,R91219,1,RiserTop,TNPW1206365KBEEA,T4,candidate,0,HOLD
+CarrierFeed,R91220,1,RiserBase,TNPW0603154KBEEA,T4,candidate,0,HOLD
+CarrierFeed,R91221,1,RiserBase,TNPW060310K0BEEA,T4,candidate,0,HOLD
+CarrierFeed,R91222,1,RiserBase,CRCW04024K70FKED,T4,candidate,0,HOLD
+CarrierFeed,Q91221,1,RiserBase,2N7002LT1G,T4,candidate,0,HOLD
+CarrierFeed,D91221,1,RiserTop,MURS120T3G,T4,candidate,0,HOLD
+CarrierFeed,R91223,1,RiserBase,CRCW040247K0FKED,T4,candidate,0,HOLD
+CarrierFeed,R91224,1,RiserTop,CRCW04024K70FKED,T4,candidate,0,HOLD
+CarrierFeed,R91225,1,RiserTop,TNPW12064R70BEEA,T4,candidate,0,HOLD
+CarrierFeed,D91225,1,RiserTop,MURS120T3G,T4,candidate,0,HOLD
+CarrierFeed,R91226,1,RiserTop,TNPW12064R70BEEA,T4,candidate,0,HOLD
+CarrierFeed,D91226,1,RiserTop,MURS120T3G,T4,candidate,0,HOLD
+CarrierFeed,R91227,1,RiserTop,CRCW1206100KFKEA,T4,candidate,0,HOLD
+CarrierFeed,R91228,1,RiserBase,CRCW040247K0FKED,T4,candidate,0,HOLD
+CarrierFeed,U91222,1,RiserBase,TLV809EA46DBZR,T4,candidate,0,HOLD
+CarrierFeed,C91222,1,RiserBase,C0603C104K5RACTU,T4,candidate,0,HOLD
+CarrierFeed,U91240,1,BeamRear,AMC3330DWER,T4,candidate,0,HOLD
+CarrierFeed,C91240,1,BeamRear,CGA3E1X7R1E105K080AC,T4,candidate,0,HOLD
+CarrierFeed,C91241,1,BeamRear,C0805C102J1GACTU,T4,candidate,0,HOLD
+CarrierFeed,C91242,1,BeamRear,C0603C104K5RACTU,T4,candidate,0,HOLD
+CarrierFeed,C91243,1,BeamRear,C0805C102J1GACTU,T4,candidate,0,HOLD
+CarrierFeed,C91244,1,BeamFront,C0603C104K5RACTU,T4,candidate,0,HOLD
+CarrierFeed,C91245,1,BeamRear,C0805C102J1GACTU,T4,candidate,0,HOLD
+CarrierFeed,C91246,1,BeamFront,CGA3E1X7R1E105K080AC,T4,candidate,0,HOLD
+CarrierFeed,R91240,1,BeamFront,CRCW04024K70FKED,T4,candidate,0,HOLD
+CarrierFeed,R91241,1,BeamRear,PLT0805Z2003LST1,T4,candidate,0,HOLD
+CarrierFeed,R91242,1,BeamRear,PLT0603Z1001LST1,T4,candidate,0,HOLD
+CarrierFeed,R91243,1,RiserTop,PLT0805Z2003LST1,T4,candidate,0,HOLD
+CarrierFeed,R91244,1,RiserBase,PLT0603Z1001LST1,T4,candidate,0,HOLD
+CarrierFeed,U91241,1,RiserBase,OPA2388IDGKR,T4,candidate,0,HOLD
+CarrierFeed,C91247,1,RiserTop,C0603C104K5RACTU,T4,candidate,0,HOLD
+CarrierFeed,R91245,1,RiserBase,PLT0603Z1002LST1,T4,candidate,0,HOLD
+CarrierFeed,R91246,1,RiserBase,PLT0603Z7002LST1,T4,candidate,0,HOLD
+CarrierFeed,R91247,1,RiserBase,PLT0603Z2001LST1,T4,candidate,0,HOLD
+CarrierFeed,R91248,1,RiserBase,PLT0603Z8001LST1,T4,candidate,0,HOLD
+CarrierFeed,R91249,1,RiserTop,PLT1206Z4803LST1,T4,candidate,0,HOLD
+CarrierFeed,R91250,1,RiserBase,PLT0603Z5332LST1,T4,candidate,0,HOLD
+CarrierFeed,R91251,1,RiserBase,PLT0603Z2001LST1,T4,candidate,0,HOLD
+CarrierFeed,R91252,1,RiserBase,PLT0603Z8001LST1,T4,candidate,0,HOLD
+CarrierFeed,R91253,1,RiserBase,PLT0603Z4802LST1,T4,candidate,0,HOLD
+CarrierFeed,R91254,1,RiserBase,TNPW06031K00BEEA,T4,candidate,0,HOLD
+CarrierFeed,C91248,1,RiserBase,C0603C104K5RACTU,T4,candidate,0,HOLD
+CarrierFeed,R91260,1,RiserTop,TNPW12064R70BEEA,T4,candidate,0,HOLD
+CarrierFeed,R91261,1,RiserTop,TNPW12064R70BEEA,T4,candidate,0,HOLD
+CarrierFeed,D91260,1,RiserTop,MURS120T3G,T4,candidate,0,HOLD
+CarrierFeed,D91261,1,RiserTop,MURS120T3G,T4,candidate,0,HOLD
+CarrierFeed,U91260,1,RiserBase,INA241A3IDDFR,T4,candidate,0,HOLD
+CarrierFeed,C91260,1,RiserTop,C0603C104K5RACTU,T4,candidate,0,HOLD
+CarrierFeed,U91261,1,RiserTop,TLV9024PWR,T4,candidate,0,HOLD
+CarrierFeed,C91261,1,RiserTop,C0603C104K5RACTU,T4,candidate,0,HOLD
+CarrierFeed,R91262,1,RiserBase,TNPW060310K4BEEA,T4,candidate,0,HOLD
+CarrierFeed,R91263,1,RiserBase,TNPW060310K0BEEA,T4,candidate,0,HOLD
+CarrierFeed,R91264,1,RiserBase,TNPW06033K57BEEA,T4,candidate,0,HOLD
+CarrierFeed,R91265,1,RiserBase,TNPW060310K0BEEA,T4,candidate,0,HOLD
+CarrierFeed,R91266,1,RiserTop,TNPW060310K0BEEA,T4,candidate,0,HOLD
+CarrierFeed,R91267,1,RiserTop,TNPW060318K7BEEA,T4,candidate,0,HOLD
+CarrierFeed,R91268,1,RiserBase,TNPW060373K2BEEA,T4,candidate,0,HOLD
+CarrierFeed,R91269,1,RiserBase,TNPW060310K0BEEA,T4,candidate,0,HOLD
+CarrierFeed,R91270,1,RiserTop,CRCW040210K0FKED,T4,candidate,0,HOLD
+CarrierFeed,R91271,1,RiserTop,CRCW040210K0FKED,T4,candidate,0,HOLD
+CarrierFeed,U91280,1,RiserBase,LTC6993HS6-1#TRPBF,T4,candidate,0,HOLD
+CarrierFeed,C91280,1,RiserBase,C0603C104K5RACTU,T4,candidate,0,HOLD
+CarrierFeed,R91280,1,RiserBase,TNPW0603210KBEEA,T4,candidate,0,HOLD
+CarrierFeed,R91281,1,RiserTop,TNPW1206715KBEEA,T4,candidate,0,HOLD
+CarrierFeed,R91282,1,RiserTop,TNPW1206280KBEEA,T4,candidate,0,HOLD
+CarrierFeed,U91283,1,RiserBase,LTC6993HS6-1#TRPBF,T4,candidate,0,HOLD
+CarrierFeed,C91283,1,RiserBase,C0603C104K5RACTU,T4,candidate,0,HOLD
+CarrierFeed,R91283,1,RiserBase,TNPW0603124KBEEA,T4,candidate,0,HOLD
+CarrierFeed,R91284,1,RiserTop,TNPW1206715KBEEA,T4,candidate,0,HOLD
+CarrierFeed,R91285,1,RiserTop,TNPW1206280KBEEA,T4,candidate,0,HOLD
+CarrierFeed,U91286,1,RiserBase,SN74AHCT14PWR,T4,candidate,0,HOLD
+CarrierFeed,C91286,1,RiserTop,C0603C104K5RACTU,T4,candidate,0,HOLD
+CarrierFeed,R91286,1,RiserTop,CRCW040247K0FKED,T4,candidate,0,HOLD
+CarrierFeed,R91287,1,RiserBase,CRCW040247K0FKED,T4,candidate,0,HOLD
+CarrierFeed,R91288,1,RiserBase,CRCW040247K0FKED,T4,candidate,0,HOLD
+CarrierFeed,U91460,1,RiserBase,SN74HCS02BQAR,T4,candidate,0,HOLD
+CarrierFeed,C91460,1,RiserBase,C0603C104K5RACTU,T4,candidate,0,HOLD
+CarrierFeed,U91461,1,RiserBase,SN74HCS21PWR,T4,candidate,0,HOLD
+CarrierFeed,C91461,1,RiserBase,C0603C104K5RACTU,T4,candidate,0,HOLD
+CarrierFeed,U91462,1,RiserBase,SN74HCS21PWR,T4,candidate,0,HOLD
+CarrierFeed,C91462,1,RiserBase,C0603C104K5RACTU,T4,candidate,0,HOLD
+CarrierFeed,U91463,1,RiserBase,SN74HCS74BQAR,T4,candidate,0,HOLD
+CarrierFeed,C91463,1,RiserBase,C0603C104K5RACTU,T4,candidate,0,HOLD
+CarrierFeed,U91464,1,RiserBase,SN74HCS08BQAR,T4,candidate,0,HOLD
+CarrierFeed,C91464,1,RiserBase,C0603C104K5RACTU,T4,candidate,0,HOLD
+CarrierFeed,U91465,1,RiserBase,SN74HCS32BQAR,T4,candidate,0,HOLD
+CarrierFeed,C91465,1,RiserBase,C0603C104K5RACTU,T4,candidate,0,HOLD
+CarrierFeed,U91466,1,RiserBase,SN74HCS21PWR,T4,candidate,0,HOLD
+CarrierFeed,C91466,1,RiserBase,C0603C104K5RACTU,T4,candidate,0,HOLD
+CarrierFeed,U91467,1,RiserBase,SN74HCS21PWR,T4,candidate,0,HOLD
+CarrierFeed,C91467,1,RiserBase,C0603C104K5RACTU,T4,candidate,0,HOLD
+CarrierFeed,U91468,1,RiserBase,SN74HCS74BQAR,T4,candidate,0,HOLD
+CarrierFeed,C91468,1,RiserBase,C0603C104K5RACTU,T4,candidate,0,HOLD
+CarrierFeed,U91469,1,RiserBase,SN74HCS08BQAR,T4,candidate,0,HOLD
+CarrierFeed,C91469,1,RiserBase,C0603C104K5RACTU,T4,candidate,0,HOLD
+CarrierFeed,U91470,1,RiserBase,SN74HCS14BQAR,T4,candidate,0,HOLD
+CarrierFeed,C91470,1,RiserBase,C0603C104K5RACTU,T4,candidate,0,HOLD
+CarrierFeed,R91299,0,BeamRear,DNP,alias or DNP,excluded,0,HOLD
+CarrierFeed,R91298,1,BeamFront,CRCW040247K0FKED,T4,candidate,0,HOLD
+CarrierFeed,U91480,1,RiserBase,ATTINY1627-MUR,T4,candidate,0,HOLD
+CarrierFeed,C91480,1,RiserBase,C0603C104K5RACTU,T4,candidate,0,HOLD
+CarrierFeed,R91480,1,RiserBase,CRCW040247K0FKED,T4,candidate,0,HOLD
+CarrierFeed,R91481,1,RiserBase,CRCW040247K0FKED,T4,candidate,0,HOLD
+CarrierFeed,R91482,1,RiserBase,CRCW040247K0FKED,T4,candidate,0,HOLD
+CarrierFeed,R91483,1,RiserBase,CRCW040247K0FKED,T4,candidate,0,HOLD
+CarrierFeed,R91484,1,RiserBase,CRCW040247K0FKED,T4,candidate,0,HOLD
+CarrierFeed,R91485,1,RiserBase,CRCW040247K0FKED,T4,candidate,0,HOLD
+CarrierFeed,R91486,1,RiserBase,CRCW040247K0FKED,T4,candidate,0,HOLD
+CarrierFeed,R91487,1,RiserBase,CRCW040247K0FKED,T4,candidate,0,HOLD
+CarrierFeed,R91488,1,RiserBase,CRCW040210K0FKED,T4,candidate,0,HOLD
+CarrierFeed,R91489,1,RiserBase,CRCW040220K0FKED,T4,candidate,0,HOLD
+Rail5,U91002,1,R1,TPSM843A26RDGR,SharedHead.U91002,candidate,0,HOLD
+Rail5,R91501,0,R1,DNP,alias or DNP,excluded,0,HOLD
+Rail5,R91502,1,R1,TNPW060310K0BEEA,SharedHead.R91502,candidate,0,HOLD
+Rail5,R91503,1,R1,TNPW060311K8BEEA,SharedHead.R91503,candidate,0,HOLD
+Rail5,R91504,1,R1,TNPW060318K2BEEA,SharedHead.R91504,candidate,0,HOLD
+Rail5,U91590,1,R1,OPEN,SharedHead.U91590,candidate,0,HOLD
+Rail5,R91505,1,R1,PLT0603Z9001LST1,SharedHead.R91505,candidate,0,HOLD
+Rail5,R91506,1,R1,PLT0603Z1001LST1,SharedHead.R91506,candidate,0,HOLD
+Rail5,R91507,1,R1,TNPW060310K0BEEA,SharedHead.R91507,candidate,0,HOLD
+Rail5,C91501,1,R1,OPEN,SharedHead.C91501,candidate,0,HOLD
+Rail5,C91502,1,R1,OPEN,SharedHead.C91502,candidate,0,HOLD
+Rail5,C91503,1,R1,OPEN,SharedHead.C91503,candidate,0,HOLD
+Rail5,C91504,1,R1,OPEN,SharedHead.C91504,candidate,0,HOLD
+Rail5,C91505,1,R1,OPEN,SharedHead.C91505,candidate,0,HOLD
+Rail5,C91506,1,R1,OPEN,SharedHead.C91506,candidate,0,HOLD
+Rail5,C91507,1,R1,OPEN,SharedHead.C91507,candidate,0,HOLD
+Rail5,C91508,1,R1,OPEN,SharedHead.C91508,candidate,0,HOLD
+Rail5,C91509,1,R1,OPEN,SharedHead.C91509,candidate,0,HOLD
+Rail5,C91510,1,R1,OPEN,SharedHead.C91510,candidate,0,HOLD
+Rail5,C91511,1,R1,OPEN,SharedHead.C91511,candidate,0,HOLD
+Rail5,C91512,1,R1,OPEN,SharedHead.C91512,candidate,0,HOLD
+Rail5,C91513,1,R1,OPEN,SharedHead.C91513,candidate,0,HOLD
+Rail5,C91514,1,R1,OPEN,SharedHead.C91514,candidate,0,HOLD
+Rail5,C91515,1,R1,OPEN,SharedHead.C91515,candidate,0,HOLD
+Rail5,C91516,1,R1,OPEN,SharedHead.C91516,candidate,0,HOLD
+Rail5,C91517,1,R1,OPEN,SharedHead.C91517,candidate,0,HOLD
+Rail5,C91518,1,R1,OPEN,SharedHead.C91518,candidate,0,HOLD
+Rail5,C91519,1,R1,OPEN,SharedHead.C91519,candidate,0,HOLD
+Rail3V3,U91003,1,R1,TPSM843A26RDGR,SharedHead.U91003,candidate,0,HOLD
+Rail3V3,R91601,0,R1,DNP,alias or DNP,excluded,0,HOLD
+Rail3V3,R91602,1,R1,TNPW060310K0BEEA,SharedHead.R91602,candidate,0,HOLD
+Rail3V3,R91603,1,R1,TNPW060311K8BEEA,SharedHead.R91603,candidate,0,HOLD
+Rail3V3,R91604,1,R1,TNPW060318K2BEEA,SharedHead.R91604,candidate,0,HOLD
+Rail3V3,U91690,1,R1,OPEN,SharedHead.U91690,candidate,0,HOLD
+Rail3V3,R91605,1,R1,PLT0603Z5691LST1,SharedHead.R91605,candidate,0,HOLD
+Rail3V3,R91606,1,R1,PLT0603Z1001LST1,SharedHead.R91606,candidate,0,HOLD
+Rail3V3,R91607,1,R1,TNPW060310K0BEEA,SharedHead.R91607,candidate,0,HOLD
+Rail3V3,C91601,1,R1,OPEN,SharedHead.C91601,candidate,0,HOLD
+Rail3V3,C91602,1,R1,OPEN,SharedHead.C91602,candidate,0,HOLD
+Rail3V3,C91603,1,R1,OPEN,SharedHead.C91603,candidate,0,HOLD
+Rail3V3,C91604,1,R1,OPEN,SharedHead.C91604,candidate,0,HOLD
+Rail3V3,C91605,1,R1,OPEN,SharedHead.C91605,candidate,0,HOLD
+Rail3V3,C91606,1,R1,OPEN,SharedHead.C91606,candidate,0,HOLD
+Rail3V3,C91607,1,R1,OPEN,SharedHead.C91607,candidate,0,HOLD
+Rail3V3,C91608,1,R1,OPEN,SharedHead.C91608,candidate,0,HOLD
+Rail3V3,C91609,1,R1,OPEN,SharedHead.C91609,candidate,0,HOLD
+Rail3V3,C91610,1,R1,OPEN,SharedHead.C91610,candidate,0,HOLD
+Rail3V3,C91611,1,R1,OPEN,SharedHead.C91611,candidate,0,HOLD
+Rail3V3,C91612,1,R1,OPEN,SharedHead.C91612,candidate,0,HOLD
+Rail3V3,C91613,1,R1,OPEN,SharedHead.C91613,candidate,0,HOLD
+Rail3V3,C91614,1,R1,OPEN,SharedHead.C91614,candidate,0,HOLD
+Rail3V3,C91615,1,R1,OPEN,SharedHead.C91615,candidate,0,HOLD
+Rail3V3,C91616,1,R1,OPEN,SharedHead.C91616,candidate,0,HOLD
+Rail3V3,C91617,1,R1,OPEN,SharedHead.C91617,candidate,0,HOLD
+Rail3V3,C91618,1,R1,OPEN,SharedHead.C91618,candidate,0,HOLD
+Rail3V3,C91619,1,R1,OPEN,SharedHead.C91619,candidate,0,HOLD
+Rail10V5,U91004,1,R2,TPS552892RYQR,SharedHead.U91004,candidate,0,HOLD
+Rail10V5,R91701,0,R2,DNP,alias or DNP,excluded,0,HOLD
+Rail10V5,R91702,1,R2,TNPW060310K0BEEA,SharedHead.R91702,candidate,0,HOLD
+Rail10V5,R91703,1,R2,TNPW060349K9BEEA,SharedHead.R91703,candidate,0,HOLD
+Rail10V5,C91701,1,R2,OPEN,SharedHead.C91701,candidate,0,HOLD
+Rail10V5,R91704,1,R2,TNPW060310K0BEEA,SharedHead.R91704,candidate,0,HOLD
+Rail10V5,U91790,1,R2,OPEN,SharedHead.U91790,candidate,0,HOLD
+Rail10V5,R91705,1,R2,PLT0603Z9421LST1,SharedHead.R91705,candidate,0,HOLD
+Rail10V5,R91706,1,R2,PLT0603Z1201LST1,SharedHead.R91706,candidate,0,HOLD
+Rail10V5,R91707,1,R2,TNPW060310K0BEEA,SharedHead.R91707,candidate,0,HOLD
+Rail10V5,C91702,1,R2,OPEN,SharedHead.C91702,candidate,0,HOLD
+Rail10V5,C91703,1,R2,OPEN,SharedHead.C91703,candidate,0,HOLD
+Rail10V5,C91704,1,R2,OPEN,SharedHead.C91704,candidate,0,HOLD
+Rail10V5,L91701,1,R2,XAL7070-472ME,SharedHead.L91701,candidate,0,HOLD
+Rail10V5,C91705,1,R2,OPEN,SharedHead.C91705,candidate,0,HOLD
+Rail10V5,C91706,1,R2,OPEN,SharedHead.C91706,candidate,0,HOLD
+Rail10V5,C91707,1,R2,OPEN,SharedHead.C91707,candidate,0,HOLD
+Rail10V5,C91708,1,R2,OPEN,SharedHead.C91708,candidate,0,HOLD
+Rail10V5,C91709,1,R2,OPEN,SharedHead.C91709,candidate,0,HOLD
+Rail10V5,C91710,1,R2,OPEN,SharedHead.C91710,candidate,0,HOLD
+Rail10V5,C91711,1,R2,OPEN,SharedHead.C91711,candidate,0,HOLD
+Rail10V5,C91712,1,R2,OPEN,SharedHead.C91712,candidate,0,HOLD
+Rail10V5,C91713,1,R2,OPEN,SharedHead.C91713,candidate,0,HOLD
+Rail10V5,C91714,1,R2,OPEN,SharedHead.C91714,candidate,0,HOLD
+ColdSwitch,R91101,1,BeamRear,WSL25125L600DEA,T4,candidate,0,HOLD
+ColdSwitch,C91102,1,BeamRear,C1206C224K1RACTU,T4,candidate,0,HOLD
+ColdSwitch,D91101,1,BeamFront,SMCJ33A-E3/57T,T4,candidate,0,HOLD
+ColdSwitch,Q91109,1,BeamRear,IPB020N10N5LFATMA1,T4,candidate,0,HOLD
+ColdSwitch,R91112,1,BeamFront,CRCW06034M70FKEA,T4,candidate,0,HOLD
+ColdSwitch,Q91101,1,BeamRear,BSC035N10NS5ATMA1,T4,candidate,0,HOLD
+ColdSwitch,Q91102,1,BeamRear,BSC035N10NS5ATMA1,T4,candidate,0,HOLD
+ColdSwitch,Q91106,1,BeamRear,BSC035N10NS5ATMA1,T4,candidate,0,HOLD
+ColdSwitch,Q91103,1,BeamRear,BSC035N10NS5ATMA1,T4,candidate,0,HOLD
+ColdSwitch,Q91104,1,BeamRear,BSC035N10NS5ATMA1,T4,candidate,0,HOLD
+ColdSwitch,R91109,1,BeamRear,CRCW040247K0FKED,T4,candidate,0,HOLD
+ColdSwitch,R91110,1,BeamFront,CRCW040247K0FKED,T4,candidate,0,HOLD
+ColdSwitch,R91111,1,BeamFront,CRCW040247K0FKED,T4,candidate,0,HOLD
+ColdSwitch,R91113,1,BeamFront,CRCW040247K0FKED,T4,candidate,0,HOLD
+ColdSwitch,R91114,1,BeamFront,CRCW040247K0FKED,T4,candidate,0,HOLD
+ColdSwitch,R91106,1,Upper,LTO100F12R00JTE3,T4,candidate,0,HOLD
+ColdSwitch,U91101,1,BeamRear,LM5069MM-1/NOPB,T4,candidate,0,HOLD
+ColdSwitch,R91102,1,BeamRear,TNPW060327K4BEEA,T4,candidate,0,HOLD
+ColdSwitch,C91101,1,BeamFront,C1206C223J5GACTU,T4,candidate,0,HOLD
+ColdSwitch,R91105,1,BeamFront,CRCW040210K0FKED,T4,candidate,0,HOLD
+ColdSwitch,U91300,1,BeamFront,TPSI3123DVXR,T4,candidate,0,HOLD
+ColdSwitch,C91300,1,BeamRear,C0805C225K4RACTU,T4,candidate,0,HOLD
+ColdSwitch,C91301,1,BeamFront,C1206C105K5RACTU,T4,candidate,0,HOLD
+ColdSwitch,C91302,1,BeamFront,C1206C475K3RACTU,T4,candidate,0,HOLD
+ColdSwitch,R91300,1,BeamFront,TNPW1206499KBEEA,T4,candidate,0,HOLD
+ColdSwitch,R91301,1,BeamFront,CRCW04024K70FKED,T4,candidate,0,HOLD
+ColdSwitch,R91302,1,BeamFront,CRCW04024K70FKED,T4,candidate,0,HOLD
+ColdSwitch,R91303,1,BeamFront,CRCW06034R70FKEA,T4,candidate,0,HOLD
+ColdSwitch,R91304,1,BeamRear,CRCW06034R70FKEA,T4,candidate,0,HOLD
+ColdSwitch,Q91300,1,BeamFront,BSS84-G,T4,candidate,0,HOLD
+ColdSwitch,R91305,1,BeamFront,CRCW04022K20FKED,T4,candidate,0,HOLD
+ColdSwitch,C91303,1,BeamRear,C0805C225K4RACTU,T4,candidate,0,HOLD
+ColdSwitch,R91306,1,BeamFront,CRCW040222R0FKED,T4,candidate,0,HOLD
+ColdSwitch,R91307,1,BeamFront,CRCW040222K0FKED,T4,candidate,0,HOLD
+ColdSwitch,D91300,1,BeamRear,BAV99LT1G,T4,candidate,0,HOLD
+ColdSwitch,R91308,1,BeamFront,CRCW040222K0FKED,T4,candidate,0,HOLD
+ColdSwitch,R91309,1,BeamFront,CRCW040233K0FKED,T4,candidate,0,HOLD
+ColdSwitch,R91310,1,BeamRear,CRCW040222R0FKED,T4,candidate,0,HOLD
+ColdSwitch,R91311,1,BeamFront,CRCW040222K0FKED,T4,candidate,0,HOLD
+ColdSwitch,D91301,1,BeamRear,BAV99LT1G,T4,candidate,0,HOLD
+ColdSwitch,R91312,1,BeamRear,CRCW040222K0FKED,T4,candidate,0,HOLD
+ColdSwitch,R91313,1,BeamFront,CRCW040233K0FKED,T4,candidate,0,HOLD
+ColdSwitch,U91320,1,BeamFront,TPSI3123DVXR,T4,candidate,0,HOLD
+ColdSwitch,C91320,1,BeamRear,C0805C225K4RACTU,T4,candidate,0,HOLD
+ColdSwitch,C91321,1,BeamFront,C1206C105K5RACTU,T4,candidate,0,HOLD
+ColdSwitch,C91322,1,BeamFront,C1206C475K3RACTU,T4,candidate,0,HOLD
+ColdSwitch,R91320,1,BeamFront,TNPW1206499KBEEA,T4,candidate,0,HOLD
+ColdSwitch,R91321,1,BeamFront,CRCW04024K70FKED,T4,candidate,0,HOLD
+ColdSwitch,R91322,1,BeamFront,CRCW04024K70FKED,T4,candidate,0,HOLD
+ColdSwitch,R91323,1,BeamRear,CRCW06034R70FKEA,T4,candidate,0,HOLD
+ColdSwitch,R91324,1,BeamRear,CRCW06034R70FKEA,T4,candidate,0,HOLD
+ColdSwitch,Q91320,1,BeamFront,BSS84-G,T4,candidate,0,HOLD
+ColdSwitch,R91325,1,BeamFront,CRCW04022K20FKED,T4,candidate,0,HOLD
+ColdSwitch,C91323,1,BeamRear,C0805C225K4RACTU,T4,candidate,0,HOLD
+ColdSwitch,R91326,1,BeamFront,CRCW040222R0FKED,T4,candidate,0,HOLD
+ColdSwitch,R91327,1,BeamFront,CRCW040222K0FKED,T4,candidate,0,HOLD
+ColdSwitch,D91320,1,BeamFront,BAV99LT1G,T4,candidate,0,HOLD
+ColdSwitch,R91328,1,BeamFront,CRCW040222K0FKED,T4,candidate,0,HOLD
+ColdSwitch,R91329,1,BeamFront,CRCW040233K0FKED,T4,candidate,0,HOLD
+ColdSwitch,R91330,1,BeamFront,CRCW040222R0FKED,T4,candidate,0,HOLD
+ColdSwitch,R91331,1,BeamFront,CRCW040222K0FKED,T4,candidate,0,HOLD
+ColdSwitch,D91321,1,BeamFront,BAV99LT1G,T4,candidate,0,HOLD
+ColdSwitch,R91332,1,BeamFront,CRCW040222K0FKED,T4,candidate,0,HOLD
+ColdSwitch,R91333,1,BeamFront,CRCW040233K0FKED,T4,candidate,0,HOLD
+ColdSwitch,U91340,1,BeamFront,TPSI3120DVXR,T4,candidate,0,HOLD
+ColdSwitch,C91340,1,BeamRear,C0805C225K4RACTU,T4,candidate,0,HOLD
+ColdSwitch,C91341,1,BeamFront,C1206C105K5RACTU,T4,candidate,0,HOLD
+ColdSwitch,C91342,1,BeamFront,C1206C475K3RACTU,T4,candidate,0,HOLD
+ColdSwitch,R91340,1,BeamFront,TNPW1206499KBEEA,T4,candidate,0,HOLD
+ColdSwitch,R91341,1,BeamFront,CRCW04024K70FKED,T4,candidate,0,HOLD
+ColdSwitch,R91342,1,BeamFront,CRCW04024K70FKED,T4,candidate,0,HOLD
+ColdSwitch,R91343,1,BeamFront,CRCW040210R0FKED,T4,candidate,0,HOLD
+ColdSwitch,R91344,1,BeamRear,TNPW1206330KBEEA,T4,candidate,0,HOLD
+ColdSwitch,R91345,1,BeamRear,TNPW060310K0BEEA,T4,candidate,0,HOLD
+ColdSwitch,R91346,1,BeamRear,CRCW12064K02FKEA,T4,candidate,0,HOLD
+ColdSwitch,R91347,1,BeamRear,CRCW12064K02FKEA,T4,candidate,0,HOLD
+ColdSwitch,R91348,1,BeamRear,CRCW06031M00FKEA,T4,candidate,0,HOLD
+ColdSwitch,D91340,1,BeamRear,BAV99LT1G,T4,candidate,0,HOLD
+ColdSwitch,D91341,1,BeamRear,BAV99LT1G,T4,candidate,0,HOLD
+ColdSwitch,R91349,1,BeamFront,CRCW04024K70FKED,T4,candidate,0,HOLD
+ColdSwitch,R91103,1,BeamFront,TNPW060327K4BEEA,T4,candidate,0,HOLD
+ColdSwitch,R91104,1,BeamRear,TNPW060310K0BEEA,T4,candidate,0,HOLD
+ColdSwitch,R91107,1,BeamFront,TNPW0603124KBEEA,T4,candidate,0,HOLD
+ColdSwitch,R91108,1,BeamFront,TNPW060310K0BEEA,T4,candidate,0,HOLD
+ColdSwitch,R91117,1,BeamFront,CRCW2512100RFKEG,T4,candidate,0,HOLD
+ColdSwitch,C91117,1,BeamFront,C1210C105K1RACTU,T4,candidate,0,HOLD
+ColdSwitch,D91117,1,BeamFront,BAV99LT1G,T4,candidate,0,HOLD
+ColdSwitch,U91102,1,BeamRear,TPS7A1650DRBR,T4,candidate,0,HOLD
+ColdSwitch,C91118,1,BeamFront,CGA5L1X7R1C106K160AC,T4,candidate,0,HOLD
+ColdSwitch,R91118,1,BeamRear,CRCW0603100KFKEA,T4,candidate,0,HOLD
+ColdSwitch,R91119,1,BeamRear,CRCW0603100KFKEA,T4,candidate,0,HOLD
+ColdSwitch,R91120,1,BeamFront,CRCW04022K20FKED,T4,candidate,0,HOLD
+ColdSwitch,U91103,1,BeamRear,TLV809EA46DBZR,T4,candidate,0,HOLD
+ColdSwitch,C91103,1,BeamFront,C0603C104K5RACTU,T4,candidate,0,HOLD
+ColdSwitch,D91118,1,BeamRear,BAV199LT1G,T4,candidate,0,HOLD
+ColdSwitch,Q91120,1,BeamFront,DN2540N8-G,T4,candidate,0,HOLD
+ColdSwitch,R91121,1,Upper,NFR25H0001800JR500,T4,candidate,0,HOLD
+ColdSwitch,R91380,1,BeamFront,TNPW12064R70BEEA,T4,candidate,0,HOLD
+ColdSwitch,R91381,1,BeamFront,TNPW12064R70BEEA,T4,candidate,0,HOLD
+ColdSwitch,D91380,1,BeamRear,MURS120T3G,T4,candidate,0,HOLD
+ColdSwitch,D91381,1,BeamFront,MURS120T3G,T4,candidate,0,HOLD
+ColdSwitch,U91380,1,BeamFront,INA241A3IDDFR,T4,candidate,0,HOLD
+ColdSwitch,C91380,1,BeamRear,C0603C104K5RACTU,T4,candidate,0,HOLD
+ColdSwitch,R91382,1,BeamRear,PLT0603Z1002LST1,T4,candidate,0,HOLD
+ColdSwitch,R91383,1,BeamRear,PLT0603Z4320LST1,T4,candidate,0,HOLD
+ColdSwitch,R91384,1,BeamRear,PLT0603Z1002LST1,T4,candidate,0,HOLD
+ColdSwitch,U91381,1,BeamFront,TLV9022DDFR,T4,candidate,0,HOLD
+ColdSwitch,C91381,1,BeamFront,C0603C104K5RACTU,T4,candidate,0,HOLD
+ColdSwitch,R91385,1,BeamFront,CRCW06034K70FKEA,T4,candidate,0,HOLD
+ColdSwitch,R91386,1,BeamFront,TNPW0603100KBEEA,T4,candidate,0,HOLD
+ColdSwitch,R91387,1,BeamFront,TNPW0603750RBEEA,T4,candidate,0,HOLD
+ColdSwitch,R91388,1,BeamFront,CRCW25121K50FKEG,T4,candidate,0,HOLD
+ColdSwitch,R91389,1,BeamRear,CRCW2512680RFKEG,T4,candidate,0,HOLD
+ColdSwitch,Q91380,1,BeamRear,2N7002LT1G,T4,candidate,0,HOLD
+ColdSwitch,R91390,1,BeamRear,CRCW040210K0FKED,T4,candidate,0,HOLD
+ColdSwitch,R91391,1,BeamRear,CRCW120610R0FKEA,T4,candidate,0,HOLD
+ColdSwitch,R91392,1,BeamRear,CRCW120610R0FKEA,T4,candidate,0,HOLD
+ColdSwitch,C91382,1,BeamRear,CGA5L1X7R1C106K160AC,T4,candidate,0,HOLD
+ColdSwitch,Q91390,1,BeamRear,2N7002LT1G,T4,candidate,0,HOLD
+ColdSwitch,R91393,1,BeamFront,CRCW040247K0FKED,T4,candidate,0,HOLD
+ColdSwitch,T91390,1,Upper,78601/9C,T4,candidate,0,HOLD
+ColdSwitch,D91390,1,BeamRear,BAV99LT1G,T4,candidate,0,HOLD
+ColdSwitch,R91395,1,BeamFront,CRCW0402220RFKED,T4,candidate,0,HOLD
+ColdSwitch,D91394,1,BeamRear,BAV99LT1G,T4,candidate,0,HOLD
+ColdSwitch,D91395,1,BeamRear,BAV99LT1G,T4,candidate,0,HOLD
+ColdSwitch,Q91391,1,BeamRear,2N7002LT1G,T4,candidate,0,HOLD
+ColdSwitch,R91394,1,BeamFront,CRCW040247K0FKED,T4,candidate,0,HOLD
+ColdSwitch,T91391,1,Upper,78601/9C,T4,candidate,0,HOLD
+ColdSwitch,D91391,1,BeamRear,BAV99LT1G,T4,candidate,0,HOLD
+ColdSwitch,R91396,1,BeamFront,CRCW0402220RFKED,T4,candidate,0,HOLD
+ColdSwitch,D91396,1,BeamFront,BAV99LT1G,T4,candidate,0,HOLD
+ColdSwitch,D91397,1,BeamFront,BAV99LT1G,T4,candidate,0,HOLD
+ColdSwitch,U91360,1,BeamRear,SN74HCS02BQAR,T4,candidate,0,HOLD
+ColdSwitch,C91360,1,BeamRear,C0603C104K5RACTU,T4,candidate,0,HOLD
+ColdSwitch,U91361,1,BeamFront,SN74HCS21PWR,T4,candidate,0,HOLD
+ColdSwitch,C91361,1,BeamFront,C0603C104K5RACTU,T4,candidate,0,HOLD
+ColdSwitch,U91362,1,BeamFront,SN74HCS74BQAR,T4,candidate,0,HOLD
+ColdSwitch,C91362,1,BeamFront,C0603C104K5RACTU,T4,candidate,0,HOLD
+ColdSwitch,U91363,1,BeamFront,SN74HCS08BQAR,T4,candidate,0,HOLD
+ColdSwitch,C91363,1,BeamFront,C0603C104K5RACTU,T4,candidate,0,HOLD
+ColdSwitch,U91364,1,BeamRear,SN74HCS14BQAR,T4,candidate,0,HOLD
+ColdSwitch,C91364,1,BeamFront,C0603C104K5RACTU,T4,candidate,0,HOLD
+ColdSwitch,U91365,1,BeamFront,SN74HCS21PWR,T4,candidate,0,HOLD
+ColdSwitch,C91365,1,BeamRear,C0603C104K5RACTU,T4,candidate,0,HOLD
+ColdSwitch,U91366,1,BeamFront,SN74HCS21PWR,T4,candidate,0,HOLD
+ColdSwitch,C91366,1,BeamRear,C0603C104K5RACTU,T4,candidate,0,HOLD
+ColdSwitch,R91199,0,BeamRear,DNP,alias or DNP,excluded,0,HOLD
+ColdSwitch,R91198,1,BeamFront,CRCW040247K0FKED,T4,candidate,0,HOLD
+ColdSwitch,R91360,1,BeamRear,CRCW040247K0FKED,T4,candidate,0,HOLD
+ColdSwitch,R91361,1,BeamRear,CRCW040247K0FKED,T4,candidate,0,HOLD
+ColdSwitch,R91362,1,BeamFront,CRCW040247K0FKED,T4,candidate,0,HOLD
+ColdSwitch,R91363,1,BeamFront,CRCW040247K0FKED,T4,candidate,0,HOLD
+ColdSwitch,R91364,1,BeamFront,CRCW040247K0FKED,T4,candidate,0,HOLD
+ColdSwitch,U91367,1,BeamRear,SN74HCS32BQAR,T4,candidate,0,HOLD
+ColdSwitch,C91367,1,BeamRear,C0603C104K5RACTU,T4,candidate,0,HOLD
+ColdSwitch,U91368,1,BeamRear,LTC6993HS6-1#TRPBF,T4,candidate,0,HOLD
+ColdSwitch,C91368,1,BeamFront,C0603C104K5RACTU,T4,candidate,0,HOLD
+ColdSwitch,R91350,1,BeamRear,TNPW0603100KBEEA,T4,candidate,0,HOLD
+ColdSwitch,R91351,1,BeamRear,TNPW1206649KBEEA,T4,candidate,0,HOLD
+ColdSwitch,R91352,1,BeamFront,TNPW1206340KBEEA,T4,candidate,0,HOLD
+ColdSwitch,R91353,1,BeamFront,CRCW040247K0FKED,T4,candidate,0,HOLD
+ColdSwitch,C91353,1,BeamRear,CGA3E1X7R1E105K080AC,T4,candidate,0,HOLD
+ColdSwitch,R91354,1,BeamFront,CRCW040247K0FKED,T4,candidate,0,HOLD
+ColdSwitch,C91354,1,BeamRear,CGA3E1X7R1E105K080AC,T4,candidate,0,HOLD
+ColdSwitch,U91370,1,BeamFront,ATTINY1627-MUR,T4,candidate,0,HOLD
+ColdSwitch,C91370,1,BeamRear,C0603C104K5RACTU,T4,candidate,0,HOLD
+ColdSwitch,R91371,1,BeamFront,CRCW0402510RFKED,T4,candidate,0,HOLD
+ColdSwitch,Q91371,1,BeamFront,2N7002LT1G,T4,candidate,0,HOLD
+ColdSwitch,U91371,1,BeamRear,VO617A-4,T4,candidate,0,HOLD
+ColdSwitch,R91372,1,BeamFront,CRCW0402510RFKED,T4,candidate,0,HOLD
+ColdSwitch,Q91372,1,BeamFront,2N7002LT1G,T4,candidate,0,HOLD
+ColdSwitch,U91372,1,BeamRear,VO617A-4,T4,candidate,0,HOLD
+ColdSwitch,U91373,1,BeamRear,ISO6741FDWR,T4,candidate,0,HOLD
+ColdSwitch,C91373,1,BeamRear,C0603C104K5RACTU,T4,candidate,0,HOLD
+ColdSwitch,C91374,1,BeamFront,C0603C104K5RACTU,T4,candidate,0,HOLD
+ColdSwitch,R91375,1,BeamFront,CRCW040222K0FKED,T4,candidate,0,HOLD
+ColdSwitch,R91376,1,BeamFront,CRCW040222K0FKED,T4,candidate,0,HOLD
+ColdSwitch,R91377,1,BeamFront,CRCW040222K0FKED,T4,candidate,0,HOLD
+TapWitness,U97300,1,Isolation,AMC3330DWER,S4,candidate,0,HOLD
+TapWitness,R9682,1,Raw,CRCW12068K20FKEA,S4,candidate,0,HOLD
+TapWitness,C97307,1,Raw,C0603C102K5RACTU,S4,candidate,0,HOLD
+TapWitness,R97300,1,Raw,TNPW060368K1BEEA,S4,candidate,0,HOLD
+TapWitness,R97301,1,Raw,TNPW060368K1BEEA,S4,candidate,0,HOLD
+TapWitness,R97302,1,Raw,TNPW06032K00BEEA,S4,candidate,0,HOLD
+TapWitness,R97303,1,Raw,TNPW06032K00BEEA,S4,candidate,0,HOLD
+TapWitness,C97300,1,Raw,CGA3E1X7R1E105K080AC,S4,candidate,0,HOLD
+TapWitness,C97301,1,Raw,C0603C102K5RACTU,S4,candidate,0,HOLD
+TapWitness,C97302,1,Raw,C3216NP01H104J160AA,S4,candidate,0,HOLD
+TapWitness,C97303,1,Raw,C0603C102K5RACTU,S4,candidate,0,HOLD
+TapWitness,C97304,1,P2,C0603C104K5RACTU,S4,candidate,0,HOLD
+TapWitness,C97305,1,P2,C0603C102K5RACTU,S4,candidate,0,HOLD
+TapWitness,C97306,1,P2,CGA3E1X7R1E105K080AC,S4,candidate,0,HOLD
+TapWitness,C97308,1,Raw,C0603C104K5RACTU,S4,candidate,0,HOLD
+TapWitness,U97312,1,P2,OPA2333AIDGKR,S4,candidate,0,HOLD
+TapWitness,C97312,1,P2,C0603C104K5RACTU,S4,candidate,0,HOLD
+TapWitness,R97314,1,P2,TNPW060320K0BEEA,S4,candidate,0,HOLD
+TapWitness,R97315,1,P2,TNPW06031K00BEEA,S4,candidate,0,HOLD
+TapWitness,R97316,1,P2,TNPW060320K0BEEA,S4,candidate,0,HOLD
+TapWitness,U97310,1,P2,TLV9024PWR,S4,candidate,0,HOLD
+TapWitness,C97310,1,P2,C0603C104K5RACTU,S4,candidate,0,HOLD
+TapWitness,R97317,1,P2,CRCW060310K0FKEA,S4,candidate,0,HOLD
+TapWitness,R97318,1,P2,CRCW060310K0FKEA,S4,candidate,0,HOLD
+TapWitness,R97319,1,P2,CRCW060310K0FKEA,S4,candidate,0,HOLD
+TapWitness,R97306,1,P2,TNPW060310K0BEEA,S4,candidate,0,HOLD
+TapWitness,R97307,1,P2,TNPW0603226KBEEA,S4,candidate,0,HOLD
+TapWitness,R97308,1,P2,TNPW060310K0BEEA,S4,candidate,0,HOLD
+TapWitness,R97309,1,P2,TNPW0603226KBEEA,S4,candidate,0,HOLD
+TapWitness,R97310,1,P2,TNPW060310K0BEEA,S4,candidate,0,HOLD
+TapWitness,R97311,1,P2,TNPW0603200KBEEA,S4,candidate,0,HOLD
+TapWitness,R97312,1,P2,TNPW060310K0BEEA,S4,candidate,0,HOLD
+TapWitness,R97313,1,P2,TNPW0603100KBEEA,S4,candidate,0,HOLD
+TapWitness,U97311,1,P2,TLV809EA46DBZR,S4,candidate,0,HOLD
+TapWitness,C97311,1,P2,C0603C104K5RACTU,S4,candidate,0,HOLD
+TapWitness,U97322,1,P2,SN74HCS08PWR,S4,candidate,0,HOLD
+TapWitness,C97322,1,P2,C0603C104K5RACTU,S4,candidate,0,HOLD
+TapWitness,R97323,1,P2,CRCW060347K0FKEA,S4,candidate,0,HOLD
+TapWitness,R97324,1,P2,CRCW060347K0FKEA,S4,candidate,0,HOLD
+TapWitness,U97323,1,P2,SN74LVC2G32DCTR,S4,candidate,0,HOLD
+TapWitness,C97323,1,P2,C0603C104K5RACTU,S4,candidate,0,HOLD
+TapWitness,U97324,1,P2,SN74LVC2G08DCTR,S4,candidate,0,HOLD
+TapWitness,C97324,1,P2,C0603C104K5RACTU,S4,candidate,0,HOLD
+TapWitness,J97350,4,press insert,P70-1020045R,S4,candidate,0,HOLD
+TapWitness,R97350,1,P2,CRCW060368K0FKEA,S4,candidate,0,HOLD
+TapWitness,R97351,1,P2,CRCW060368K0FKEA,S4,candidate,0,HOLD
+TapWitness,R97352,1,P2,CRCW06031K00FKEA,S4,candidate,0,HOLD
+TapWitness,R97353,1,P2,CRCW06031K00FKEA,S4,candidate,0,HOLD
+TapWitness,U97325,1,P2,SN74LVC2G08DCTR,S4,candidate,0,HOLD
+TapWitness,C97325,1,P2,C0603C104K5RACTU,S4,candidate,0,HOLD
+HeadOV,X98800,0,harness pin view,EXISTING,alias or DNP,excluded,0,HOLD
+HeadOV,R98800,1,MECH_Bank019,RC2512FR-075K76L,OV1,candidate,0,HOLD
+HeadOV,R98801,1,S06-A,TNPW12061M00BEEA,OV1,candidate,0,HOLD
+HeadOV,R98802,1,S06-A,TNPW12068453BEEA,OV1,candidate,0,HOLD
+HeadOV,R98803,1,S06-A,PLT0805Z1003LST1,OV1,candidate,0,HOLD
+HeadOV,U98800,1,S06-A,OPA388IDBVR,OV1,candidate,0,HOLD
+HeadOV,C98800,1,S06-A,C0603C104K5RACTU,OV1,candidate,0,HOLD
+HeadOV,R98804,1,S06-A,TNPW08051503BEEA,OV1,candidate,0,HOLD
+HeadOV,R98805,1,S06-A,TNPW08051002BEEA,OV1,candidate,0,HOLD
+HeadOV,U98801,1,S06-A,TLV3201AIDBVR,OV1,candidate,0,HOLD
+HeadOV,C98801,1,S06-A,C0603C104K5RACTU,OV1,candidate,0,HOLD
+HeadOV,U98802,1,S06-A,REF5025EIDR,OV1,candidate,0,HOLD
+HeadOV,C98802,1,S06-A,C0603C104K5RACTU,OV1,candidate,0,HOLD
+HeadOV,C98840,1,S06-A,GRM21BR71C225KA12L,OV1,candidate,0,HOLD
+HeadOV,C98841,1,S06-A,GRM21BR71A475KA73L,OV1,candidate,0,HOLD
+HeadOV,R98806,1,S06-A,CRCW060310K0FKEA,OV1,candidate,0,HOLD
+HeadOV,R98807,1,S06-A,CRCW06032K20FKEA,OV1,candidate,0,HOLD
+HeadOV,R98808,1,S06-A,CRCW060347K0FKEA,OV1,candidate,0,HOLD
+HeadOV,R98809,1,S06-A,CRCW060310K0FKEA,OV1,candidate,0,HOLD
+HeadOV,U98803,1,S06-A,TPS3808G01DBVR,OV1,candidate,0,HOLD
+HeadOV,C98803,1,S06-A,C0603C104K5RACTU,OV1,candidate,0,HOLD
+HeadOV,U98804,1,S06-A,TPS3808G01DBVR,OV1,candidate,0,HOLD
+HeadOV,C98804,1,S06-A,C0603C104K5RACTU,OV1,candidate,0,HOLD
+HeadOV,R98810,1,S06-A,TNPW06031003BEEA,OV1,candidate,0,HOLD
+HeadOV,R98811,1,S06-A,TNPW06031002BEEA,OV1,candidate,0,HOLD
+HeadOV,R98812,1,S06-A,TNPW06032493BEEA,OV1,candidate,0,HOLD
+HeadOV,R98813,1,S06-A,TNPW06031002BEEA,OV1,candidate,0,HOLD
+HeadOV,R98814,1,S06-A,CRCW060310K0FKEA,OV1,candidate,0,HOLD
+HeadOV,R98815,1,S06-A,CRCW060347K0FKEA,OV1,candidate,0,HOLD
+HeadOV,U98805,1,S06-A,SN74LVC1G11DCKR,OV1,candidate,0,HOLD
+HeadOV,C98805,1,S06-A,C0603C104K5RACTU,OV1,candidate,0,HOLD
+HeadOV,U98806,1,S06-A,SN74LVC1G74DCUR,OV1,candidate,0,HOLD
+HeadOV,C98806,1,S06-A,C0603C104K5RACTU,OV1,candidate,0,HOLD
+HeadOV,U98807,1,S06-A,SN74LVC1G11DCKR,OV1,candidate,0,HOLD
+HeadOV,C98807,1,S06-A,C0603C104K5RACTU,OV1,candidate,0,HOLD
+HeadOV,R98816,1,S06-A,RC0603FR-07100RL,OV1,candidate,0,HOLD
+HeadOV,R98817,1,S06-A,CRCW060347K0FKEA,OV1,candidate,0,HOLD
+HeadOV,Q98800,1,S06-A,2N7002K-7,OV1,candidate,0,HOLD
+HeadOV,U98838,1,S06-A,LTV-817S,OV1,candidate,0,HOLD
+HeadOV,U98839,1,S06-A,LTV-817S,OV1,candidate,0,HOLD
+HeadOV,R98818,1,S06-A,RC1206FR-071K5L,OV1,candidate,0,HOLD
+HeadOV,R98819,1,S06-A,RC1206FR-071K5L,OV1,candidate,0,HOLD
+HeadOV,R98820,1,MECH_Distribution003,TNPW120612K4BEEA,OV1,candidate,0,HOLD
+HeadOV,R98821,1,MECH_Distribution003,TNPW120612K4BEEA,OV1,candidate,0,HOLD
+HeadOV,R98822,1,MECH_Distribution003,TNPW120612K4BEEA,OV1,candidate,0,HOLD
+HeadOV,R98823,1,MECH_Distribution003,TNPW120612K4BEEA,OV1,candidate,0,HOLD
+HeadOV,U98808,1,S06-A,INA149AIDR,OV1,candidate,0,HOLD
+HeadOV,C98808,1,S06-A,C0603C104K5RACTU,OV1,candidate,0,HOLD
+HeadOV,U98809,1,S06-A,OPA191IDBVR,OV1,candidate,0,HOLD
+HeadOV,C98809,1,S06-A,C0603C104K5RACTU,OV1,candidate,0,HOLD
+HeadOV,R98824,1,S06-A,RC0603FR-0722KL,OV1,candidate,0,HOLD
+HeadOV,R98825,1,S06-A,PLT0805Z1003LST1,OV1,candidate,0,HOLD
+HeadOV,R98826,1,S06-A,TNPW12061M00BEEA,OV1,candidate,0,HOLD
+HeadOV,R98827,1,S06-A,PLT0805Z1001LST1,OV1,candidate,0,HOLD
+HeadOV,R98828,1,S06-A,PLT0805Z2102LST1,OV1,candidate,0,HOLD
+HeadOV,R98903,1,S06-A,RC0603FR-0722KL,OV1,candidate,0,HOLD
+HeadOV,U98810,1,S06-A,OPA388IDBVR,OV1,candidate,0,HOLD
+HeadOV,C98810,1,S06-A,C0603C104K5RACTU,OV1,candidate,0,HOLD
+HeadOV,R98829,1,S06-A,PLT0805Z2002LST1,OV1,candidate,0,HOLD
+HeadOV,R98830,1,S06-A,PLT0805Z5761LST1,OV1,candidate,0,HOLD
+HeadOV,U98811,1,S06-A,TLV3201AIDBVR,OV1,candidate,0,HOLD
+HeadOV,C98811,1,S06-A,C0603C104K5RACTU,OV1,candidate,0,HOLD
+HeadOV,R98831,1,S06-A,PLT0805Z5761LST1,OV1,candidate,0,HOLD
+HeadOV,R98832,1,S06-A,PLT0805Z2002LST1,OV1,candidate,0,HOLD
+HeadOV,U98812,1,S06-A,TLV3201AIDBVR,OV1,candidate,0,HOLD
+HeadOV,C98812,1,S06-A,C0603C104K5RACTU,OV1,candidate,0,HOLD
+HeadOV,U98813,1,S06-A,SN74LVC1G11DCKR,OV1,candidate,0,HOLD
+HeadOV,C98813,1,S06-A,C0603C104K5RACTU,OV1,candidate,0,HOLD
+HeadOV,U98814,1,S06-A,TPS3808G01DBVR,OV1,candidate,0,HOLD
+HeadOV,C98814,1,S06-A,C0603C104K5RACTU,OV1,candidate,0,HOLD
+HeadOV,R98833,1,S06-A,CRCW0603100KFKEA,OV1,candidate,0,HOLD
+HeadOV,R98834,1,S06-A,CRCW060310K0FKEA,OV1,candidate,0,HOLD
+HeadOV,U98815,1,S06-A,LTC6993HS6-1#TRPBF,OV1,candidate,0,HOLD
+HeadOV,C98815,1,S06-A,C0603C104K5RACTU,OV1,candidate,0,HOLD
+HeadOV,R98835,1,S06-A,TNPW06037872BEEA,OV1,candidate,0,HOLD
+HeadOV,R98836,1,S06-A,TNPW12061M00BEEA,OV1,candidate,0,HOLD
+HeadOV,R98837,1,S06-A,TNPW12068873BEEA,OV1,candidate,0,HOLD
+HeadOV,U98842,1,S06-A,TPS3808G33DBVR,OV1,candidate,0,HOLD
+HeadOV,C98842,1,S06-A,C0603C104K5RACTU,OV1,candidate,0,HOLD
+HeadOV,R98900,1,S06-A,RC0603FR-073K3L,OV1,candidate,0,HOLD
+HeadOV,C98904,1,S06-A,C0603C102J5GACTU,OV1,candidate,0,HOLD
+HeadOV,R98901,1,S06-A,RC0603FR-073K3L,OV1,candidate,0,HOLD
+HeadOV,C98905,1,S06-A,C0603C102J5GACTU,OV1,candidate,0,HOLD
+HeadOV,U98843,1,S06-A,SN74LVC2G17DCKR,OV1,candidate,0,HOLD
+HeadOV,C98843,1,S06-A,C0603C104K5RACTU,OV1,candidate,0,HOLD
+HeadOV,U98845,1,S06-A,SN74LVC2G04DCKR,OV1,candidate,0,HOLD
+HeadOV,C98845,1,S06-A,C0603C104K5RACTU,OV1,candidate,0,HOLD
+HeadOV,U98818,1,S06-A,SN74LVC1G74DCUR,OV1,candidate,0,HOLD
+HeadOV,C98818,1,S06-A,C0603C104K5RACTU,OV1,candidate,0,HOLD
+HeadOV,U98816,1,S06-A,SN74LVC74ABQAR,OV1,candidate,0,HOLD
+HeadOV,C98816,1,S06-A,C0603C104K5RACTU,OV1,candidate,0,HOLD
+HeadOV,U98819,1,S06-A,SN74LVC11ABQAR,OV1,candidate,0,HOLD
+HeadOV,C98819,1,S06-A,C0603C104K5RACTU,OV1,candidate,0,HOLD
+HeadOV,U98822,1,S06-A,SN74LVC11ABQAR,OV1,candidate,0,HOLD
+HeadOV,C98822,1,S06-A,C0603C104K5RACTU,OV1,candidate,0,HOLD
+HeadOV,U98824,1,S06-A,SN74LVC32ABQAR,OV1,candidate,0,HOLD
+HeadOV,C98824,1,S06-A,C0603C104K5RACTU,OV1,candidate,0,HOLD
+HeadOV,U98829,1,S06-A,SN74LVC11ABQAR,OV1,candidate,0,HOLD
+HeadOV,C98829,1,S06-A,C0603C104K5RACTU,OV1,candidate,0,HOLD
+HeadOV,U98831,1,S06-A,SN74LVC32ABQAR,OV1,candidate,0,HOLD
+HeadOV,C98831,1,S06-A,C0603C104K5RACTU,OV1,candidate,0,HOLD
+HeadOV,U98833,1,S06-A,SN74LVC32ABQAR,OV1,candidate,0,HOLD
+HeadOV,C98833,1,S06-A,C0603C104K5RACTU,OV1,candidate,0,HOLD
+HeadOV,U98849,1,S06-A,SN74LVC11ABQAR,OV1,candidate,0,HOLD
+HeadOV,C98849,1,S06-A,C0603C104K5RACTU,OV1,candidate,0,HOLD
+HeadOV,U98827,1,S06-A,SN74LVC32ABQAR,OV1,candidate,0,HOLD
+HeadOV,C98827,1,S06-A,C0603C104K5RACTU,OV1,candidate,0,HOLD
+HeadOV,U98846,1,S06-A,SN74LVC1G11DCKR,OV1,candidate,0,HOLD
+HeadOV,C98846,1,S06-A,C0603C104K5RACTU,OV1,candidate,0,HOLD
+HeadOV,U98847,1,S06-A,SN74LVC1G74DCUR,OV1,candidate,0,HOLD
+HeadOV,C98847,1,S06-A,C0603C104K5RACTU,OV1,candidate,0,HOLD
+HeadOV,R98849,1,S06-A,CRCW060347K0FKEA,OV1,candidate,0,HOLD
+HeadOV,R98902,1,S06-A,CRCW060347K0FKEA,OV1,candidate,0,HOLD
+HeadOV,U98837,1,S06-A,SN74LVC1G11DCKR,OV1,candidate,0,HOLD
+HeadOV,C98837,1,S06-A,C0603C104K5RACTU,OV1,candidate,0,HOLD
+HeadOV,R98838,1,S06-A,CRCW060347K0FKEA,OV1,candidate,0,HOLD
+HeadOV,R98839,1,S06-A,CRCW060347K0FKEA,OV1,candidate,0,HOLD
+HeadOV,R98840,1,S06-A,CRCW060347K0FKEA,OV1,candidate,0,HOLD
+HeadOV,R98841,1,S06-A,CRCW060347K0FKEA,OV1,candidate,0,HOLD
+HeadOV,R98842,1,S06-A,CRCW060347K0FKEA,OV1,candidate,0,HOLD
+HeadOV,R98843,1,S06-A,CRCW060347K0FKEA,OV1,candidate,0,HOLD
+HeadOV,R98844,1,S06-A,CRCW060347K0FKEA,OV1,candidate,0,HOLD
+HeadOV,R98845,1,S06-A,CRCW060347K0FKEA,OV1,candidate,0,HOLD
+HeadOV,R98846,1,S06-A,CRCW060347K0FKEA,OV1,candidate,0,HOLD
+HeadOV,R98847,1,S06-A,CRCW060347K0FKEA,OV1,candidate,0,HOLD
+HeadOV,R98848,1,S06-A,CRCW060310K0FKEA,OV1,candidate,0,HOLD
+HeadOV,U98828,1,S06-A,SN74LVC1G11DCKR,OV1,candidate,0,HOLD
+HeadOV,C98828,1,S06-A,C0603C104K5RACTU,OV1,candidate,0,HOLD
+HeadOV,X98803,0,harness pin view,EXISTING,alias or DNP,excluded,0,HOLD
+HeadOV,F98800,1,S06-A,0451001.MRL,OV1,candidate,0,HOLD
+HeadOV,D98801,1,S06-A,SS24-13-F,OV1,candidate,0,HOLD
+HeadOV,X98801,0,harness pin view,EXISTING,alias or DNP,excluded,0,HOLD
+HeadOV,X98802,0,harness pin view,EXISTING,alias or DNP,excluded,0,HOLD
+HeadOV,D98800,1,Supervisor,SMCJ10CA-E3/57T,OV1,candidate,0,HOLD
+HeadOV,X98850,0,harness pin view,EXISTING,alias or DNP,excluded,0,HOLD
+HeadOV,R98850,1,MECH_Bank019,RC2512FR-075K76L,OV1,candidate,0,HOLD
+HeadOV,R98851,1,S06-B,TNPW12061M00BEEA,OV1,candidate,0,HOLD
+HeadOV,R98852,1,S06-B,TNPW12068453BEEA,OV1,candidate,0,HOLD
+HeadOV,R98853,1,S06-B,PLT0805Z1003LST1,OV1,candidate,0,HOLD
+HeadOV,U98850,1,S06-B,OPA388IDBVR,OV1,candidate,0,HOLD
+HeadOV,C98850,1,S06-B,C0603C104K5RACTU,OV1,candidate,0,HOLD
+HeadOV,R98854,1,S06-B,TNPW08051503BEEA,OV1,candidate,0,HOLD
+HeadOV,R98855,1,S06-B,TNPW08051002BEEA,OV1,candidate,0,HOLD
+HeadOV,U98851,1,S06-B,TLV3201AIDBVR,OV1,candidate,0,HOLD
+HeadOV,C98851,1,S06-B,C0603C104K5RACTU,OV1,candidate,0,HOLD
+HeadOV,U98852,1,S06-B,REF5025EIDR,OV1,candidate,0,HOLD
+HeadOV,C98852,1,S06-B,C0603C104K5RACTU,OV1,candidate,0,HOLD
+HeadOV,C98890,1,S06-B,GRM21BR71C225KA12L,OV1,candidate,0,HOLD
+HeadOV,C98891,1,S06-B,GRM21BR71A475KA73L,OV1,candidate,0,HOLD
+HeadOV,R98856,1,S06-B,CRCW060310K0FKEA,OV1,candidate,0,HOLD
+HeadOV,R98857,1,S06-B,CRCW06032K20FKEA,OV1,candidate,0,HOLD
+HeadOV,R98858,1,S06-B,CRCW060347K0FKEA,OV1,candidate,0,HOLD
+HeadOV,R98859,1,S06-B,CRCW060310K0FKEA,OV1,candidate,0,HOLD
+HeadOV,U98853,1,S06-B,TPS3808G01DBVR,OV1,candidate,0,HOLD
+HeadOV,C98853,1,S06-B,C0603C104K5RACTU,OV1,candidate,0,HOLD
+HeadOV,U98854,1,S06-B,TPS3808G01DBVR,OV1,candidate,0,HOLD
+HeadOV,C98854,1,S06-B,C0603C104K5RACTU,OV1,candidate,0,HOLD
+HeadOV,R98860,1,S06-B,TNPW06031003BEEA,OV1,candidate,0,HOLD
+HeadOV,R98861,1,S06-B,TNPW06031002BEEA,OV1,candidate,0,HOLD
+HeadOV,R98862,1,S06-B,TNPW06032493BEEA,OV1,candidate,0,HOLD
+HeadOV,R98863,1,S06-B,TNPW06031002BEEA,OV1,candidate,0,HOLD
+HeadOV,R98864,1,S06-B,CRCW060310K0FKEA,OV1,candidate,0,HOLD
+HeadOV,R98865,1,S06-B,CRCW060347K0FKEA,OV1,candidate,0,HOLD
+HeadOV,U98855,1,S06-B,SN74LVC1G11DCKR,OV1,candidate,0,HOLD
+HeadOV,C98855,1,S06-B,C0603C104K5RACTU,OV1,candidate,0,HOLD
+HeadOV,U98856,1,S06-B,SN74LVC1G74DCUR,OV1,candidate,0,HOLD
+HeadOV,C98856,1,S06-B,C0603C104K5RACTU,OV1,candidate,0,HOLD
+HeadOV,U98857,1,S06-B,SN74LVC1G11DCKR,OV1,candidate,0,HOLD
+HeadOV,C98857,1,S06-B,C0603C104K5RACTU,OV1,candidate,0,HOLD
+HeadOV,R98866,1,S06-B,RC0603FR-07100RL,OV1,candidate,0,HOLD
+HeadOV,R98867,1,S06-B,CRCW060347K0FKEA,OV1,candidate,0,HOLD
+HeadOV,Q98850,1,S06-B,2N7002K-7,OV1,candidate,0,HOLD
+HeadOV,U98888,1,S06-B,LTV-817S,OV1,candidate,0,HOLD
+HeadOV,U98889,1,S06-B,LTV-817S,OV1,candidate,0,HOLD
+HeadOV,R98868,1,S06-B,RC1206FR-071K5L,OV1,candidate,0,HOLD
+HeadOV,R98869,1,S06-B,RC1206FR-071K5L,OV1,candidate,0,HOLD
+HeadOV,R98870,1,MECH_Distribution003,TNPW120612K4BEEA,OV1,candidate,0,HOLD
+HeadOV,R98871,1,MECH_Distribution003,TNPW120612K4BEEA,OV1,candidate,0,HOLD
+HeadOV,R98872,1,MECH_Distribution003,TNPW120612K4BEEA,OV1,candidate,0,HOLD
+HeadOV,R98873,1,MECH_Distribution003,TNPW120612K4BEEA,OV1,candidate,0,HOLD
+HeadOV,U98858,1,S06-B,INA149AIDR,OV1,candidate,0,HOLD
+HeadOV,C98858,1,S06-B,C0603C104K5RACTU,OV1,candidate,0,HOLD
+HeadOV,U98859,1,S06-B,OPA191IDBVR,OV1,candidate,0,HOLD
+HeadOV,C98859,1,S06-B,C0603C104K5RACTU,OV1,candidate,0,HOLD
+HeadOV,R98874,1,S06-B,RC0603FR-0722KL,OV1,candidate,0,HOLD
+HeadOV,R98875,1,S06-B,PLT0805Z1003LST1,OV1,candidate,0,HOLD
+HeadOV,R98876,1,S06-B,TNPW12061M00BEEA,OV1,candidate,0,HOLD
+HeadOV,R98877,1,S06-B,PLT0805Z1001LST1,OV1,candidate,0,HOLD
+HeadOV,R98878,1,S06-B,PLT0805Z2102LST1,OV1,candidate,0,HOLD
+HeadOV,R98953,1,S06-B,RC0603FR-0722KL,OV1,candidate,0,HOLD
+HeadOV,U98860,1,S06-B,OPA388IDBVR,OV1,candidate,0,HOLD
+HeadOV,C98860,1,S06-B,C0603C104K5RACTU,OV1,candidate,0,HOLD
+HeadOV,R98879,1,S06-B,PLT0805Z2002LST1,OV1,candidate,0,HOLD
+HeadOV,R98880,1,S06-B,PLT0805Z5761LST1,OV1,candidate,0,HOLD
+HeadOV,U98861,1,S06-B,TLV3201AIDBVR,OV1,candidate,0,HOLD
+HeadOV,C98861,1,S06-B,C0603C104K5RACTU,OV1,candidate,0,HOLD
+HeadOV,R98881,1,S06-B,PLT0805Z5761LST1,OV1,candidate,0,HOLD
+HeadOV,R98882,1,S06-B,PLT0805Z2002LST1,OV1,candidate,0,HOLD
+HeadOV,U98862,1,S06-B,TLV3201AIDBVR,OV1,candidate,0,HOLD
+HeadOV,C98862,1,S06-B,C0603C104K5RACTU,OV1,candidate,0,HOLD
+HeadOV,U98863,1,S06-B,SN74LVC1G11DCKR,OV1,candidate,0,HOLD
+HeadOV,C98863,1,S06-B,C0603C104K5RACTU,OV1,candidate,0,HOLD
+HeadOV,U98864,1,S06-B,TPS3808G01DBVR,OV1,candidate,0,HOLD
+HeadOV,C98864,1,S06-B,C0603C104K5RACTU,OV1,candidate,0,HOLD
+HeadOV,R98883,1,S06-B,CRCW0603100KFKEA,OV1,candidate,0,HOLD
+HeadOV,R98884,1,S06-B,CRCW060310K0FKEA,OV1,candidate,0,HOLD
+HeadOV,U98865,1,S06-B,LTC6993HS6-1#TRPBF,OV1,candidate,0,HOLD
+HeadOV,C98865,1,S06-B,C0603C104K5RACTU,OV1,candidate,0,HOLD
+HeadOV,R98885,1,S06-B,TNPW06037872BEEA,OV1,candidate,0,HOLD
+HeadOV,R98886,1,S06-B,TNPW12061M00BEEA,OV1,candidate,0,HOLD
+HeadOV,R98887,1,S06-B,TNPW12068873BEEA,OV1,candidate,0,HOLD
+HeadOV,U98892,1,S06-B,TPS3808G33DBVR,OV1,candidate,0,HOLD
+HeadOV,C98892,1,S06-B,C0603C104K5RACTU,OV1,candidate,0,HOLD
+HeadOV,R98950,1,S06-B,RC0603FR-073K3L,OV1,candidate,0,HOLD
+HeadOV,C98954,1,S06-B,C0603C102J5GACTU,OV1,candidate,0,HOLD
+HeadOV,R98951,1,S06-B,RC0603FR-073K3L,OV1,candidate,0,HOLD
+HeadOV,C98955,1,S06-B,C0603C102J5GACTU,OV1,candidate,0,HOLD
+HeadOV,U98893,1,S06-B,SN74LVC2G17DCKR,OV1,candidate,0,HOLD
+HeadOV,C98893,1,S06-B,C0603C104K5RACTU,OV1,candidate,0,HOLD
+HeadOV,U98895,1,S06-B,SN74LVC2G04DCKR,OV1,candidate,0,HOLD
+HeadOV,C98895,1,S06-B,C0603C104K5RACTU,OV1,candidate,0,HOLD
+HeadOV,U98868,1,S06-B,SN74LVC1G74DCUR,OV1,candidate,0,HOLD
+HeadOV,C98868,1,S06-B,C0603C104K5RACTU,OV1,candidate,0,HOLD
+HeadOV,U98866,1,S06-B,SN74LVC74ABQAR,OV1,candidate,0,HOLD
+HeadOV,C98866,1,S06-B,C0603C104K5RACTU,OV1,candidate,0,HOLD
+HeadOV,U98869,1,S06-B,SN74LVC11ABQAR,OV1,candidate,0,HOLD
+HeadOV,C98869,1,S06-B,C0603C104K5RACTU,OV1,candidate,0,HOLD
+HeadOV,U98872,1,S06-B,SN74LVC11ABQAR,OV1,candidate,0,HOLD
+HeadOV,C98872,1,S06-B,C0603C104K5RACTU,OV1,candidate,0,HOLD
+HeadOV,U98874,1,S06-B,SN74LVC32ABQAR,OV1,candidate,0,HOLD
+HeadOV,C98874,1,S06-B,C0603C104K5RACTU,OV1,candidate,0,HOLD
+HeadOV,U98879,1,S06-B,SN74LVC11ABQAR,OV1,candidate,0,HOLD
+HeadOV,C98879,1,S06-B,C0603C104K5RACTU,OV1,candidate,0,HOLD
+HeadOV,U98881,1,S06-B,SN74LVC32ABQAR,OV1,candidate,0,HOLD
+HeadOV,C98881,1,S06-B,C0603C104K5RACTU,OV1,candidate,0,HOLD
+HeadOV,U98883,1,S06-B,SN74LVC32ABQAR,OV1,candidate,0,HOLD
+HeadOV,C98883,1,S06-B,C0603C104K5RACTU,OV1,candidate,0,HOLD
+HeadOV,U98899,1,S06-B,SN74LVC11ABQAR,OV1,candidate,0,HOLD
+HeadOV,C98899,1,S06-B,C0603C104K5RACTU,OV1,candidate,0,HOLD
+HeadOV,U98877,1,S06-B,SN74LVC32ABQAR,OV1,candidate,0,HOLD
+HeadOV,C98877,1,S06-B,C0603C104K5RACTU,OV1,candidate,0,HOLD
+HeadOV,U98896,1,S06-B,SN74LVC1G11DCKR,OV1,candidate,0,HOLD
+HeadOV,C98896,1,S06-B,C0603C104K5RACTU,OV1,candidate,0,HOLD
+HeadOV,U98897,1,S06-B,SN74LVC1G74DCUR,OV1,candidate,0,HOLD
+HeadOV,C98897,1,S06-B,C0603C104K5RACTU,OV1,candidate,0,HOLD
+HeadOV,R98899,1,S06-B,CRCW060347K0FKEA,OV1,candidate,0,HOLD
+HeadOV,R98952,1,S06-B,CRCW060347K0FKEA,OV1,candidate,0,HOLD
+HeadOV,U98887,1,S06-B,SN74LVC1G11DCKR,OV1,candidate,0,HOLD
+HeadOV,C98887,1,S06-B,C0603C104K5RACTU,OV1,candidate,0,HOLD
+HeadOV,R98888,1,S06-B,CRCW060347K0FKEA,OV1,candidate,0,HOLD
+HeadOV,R98889,1,S06-B,CRCW060347K0FKEA,OV1,candidate,0,HOLD
+HeadOV,R98890,1,S06-B,CRCW060347K0FKEA,OV1,candidate,0,HOLD
+HeadOV,R98891,1,S06-B,CRCW060347K0FKEA,OV1,candidate,0,HOLD
+HeadOV,R98892,1,S06-B,CRCW060347K0FKEA,OV1,candidate,0,HOLD
+HeadOV,R98893,1,S06-B,CRCW060347K0FKEA,OV1,candidate,0,HOLD
+HeadOV,R98894,1,S06-B,CRCW060347K0FKEA,OV1,candidate,0,HOLD
+HeadOV,R98895,1,S06-B,CRCW060347K0FKEA,OV1,candidate,0,HOLD
+HeadOV,R98896,1,S06-B,CRCW060347K0FKEA,OV1,candidate,0,HOLD
+HeadOV,R98897,1,S06-B,CRCW060347K0FKEA,OV1,candidate,0,HOLD
+HeadOV,R98898,1,S06-B,CRCW060310K0FKEA,OV1,candidate,0,HOLD
+HeadOV,U98878,1,S06-B,SN74LVC1G11DCKR,OV1,candidate,0,HOLD
+HeadOV,C98878,1,S06-B,C0603C104K5RACTU,OV1,candidate,0,HOLD
+HeadOV,X98853,0,harness pin view,EXISTING,alias or DNP,excluded,0,HOLD
+HeadOV,F98850,1,S06-B,0451001.MRL,OV1,candidate,0,HOLD
+HeadOV,D98851,1,S06-B,SS24-13-F,OV1,candidate,0,HOLD
+HeadIO,U98600,1,Supervisor IO1,SN74LV165APWR,IO1,candidate,0,HOLD
+HeadIO,C98600,1,Supervisor IO1,C0603C104K5RACTU,IO1,candidate,0,HOLD
+HeadIO,U98601,1,Supervisor IO1,SN74LV165APWR,IO1,candidate,0,HOLD
+HeadIO,C98601,1,Supervisor IO1,C0603C104K5RACTU,IO1,candidate,0,HOLD
+HeadIO,X98602,0,harness pin view,EXISTING,alias or DNP,excluded,0,HOLD
+HeadIO,X98605,0,harness pin view,EXISTING,alias or DNP,excluded,0,HOLD
+HeadIO,U98604,1,Supervisor IO1,PCA9536DGKR,IO1,candidate,0,HOLD
+HeadIO,X98606,0,harness pin view,EXISTING,alias or DNP,excluded,0,HOLD
+HeadIO,C98604,1,Supervisor IO1,C0603C104K5RACTU,IO1,candidate,0,HOLD
+HeadIO,S98603,1,head seat,RFQ-S01,IO1,candidate,0,HOLD
+HeadIO,R98635,1,Supervisor IO1,RC0603FR-071KL,IO1,candidate,0,HOLD
+HeadIO,R98632,1,Supervisor IO1,CRCW060310K0FKEA,IO1,candidate,0,HOLD
+HeadIO,R98633,1,Supervisor IO1,CRCW060310K0FKEA,IO1,candidate,0,HOLD
+HeadIO,R98634,1,Supervisor IO1,CRCW060347K0FKEA,IO1,candidate,0,HOLD
+HeadIO,R98600,1,Supervisor IO1,RC0402FR-071KL,IO1,candidate,0,HOLD
+HeadIO,R98616,1,Supervisor IO1,RC0402FR-0722KL,IO1,candidate,0,HOLD
+HeadIO,R98601,1,Supervisor IO1,RC0402FR-071KL,IO1,candidate,0,HOLD
+HeadIO,R98617,1,Supervisor IO1,RC0402FR-0722KL,IO1,candidate,0,HOLD
+HeadIO,R98602,1,Supervisor IO1,RC0402FR-071KL,IO1,candidate,0,HOLD
+HeadIO,R98618,1,Supervisor IO1,RC0402FR-0722KL,IO1,candidate,0,HOLD
+HeadIO,R98603,1,Supervisor IO1,RC0402FR-071KL,IO1,candidate,0,HOLD
+HeadIO,R98619,1,Supervisor IO1,RC0402FR-0722KL,IO1,candidate,0,HOLD
+HeadIO,R98604,1,Supervisor IO1,RC0402FR-071KL,IO1,candidate,0,HOLD
+HeadIO,R98620,1,Supervisor IO1,RC0402FR-0722KL,IO1,candidate,0,HOLD
+HeadIO,R98605,1,Supervisor IO1,RC0402FR-071KL,IO1,candidate,0,HOLD
+HeadIO,R98621,1,Supervisor IO1,RC0402FR-0722KL,IO1,candidate,0,HOLD
+HeadIO,R98606,1,Supervisor IO1,RC0402FR-071KL,IO1,candidate,0,HOLD
+HeadIO,R98622,1,Supervisor IO1,RC0402FR-0722KL,IO1,candidate,0,HOLD
+HeadIO,R98607,1,Supervisor IO1,RC0402FR-071KL,IO1,candidate,0,HOLD
+HeadIO,R98623,1,Supervisor IO1,RC0402FR-0722KL,IO1,candidate,0,HOLD
+HeadIO,R98608,1,Supervisor IO1,RC0402FR-071KL,IO1,candidate,0,HOLD
+HeadIO,R98624,1,Supervisor IO1,RC0402FR-0722KL,IO1,candidate,0,HOLD
+HeadIO,R98609,1,Supervisor IO1,RC0402FR-071KL,IO1,candidate,0,HOLD
+HeadIO,R98625,1,Supervisor IO1,RC0402FR-0722KL,IO1,candidate,0,HOLD
+HeadIO,R98610,1,Supervisor IO1,RC0402FR-071KL,IO1,candidate,0,HOLD
+HeadIO,R98626,1,Supervisor IO1,RC0402FR-0722KL,IO1,candidate,0,HOLD
+HeadIO,R98611,1,Supervisor IO1,RC0402FR-071KL,IO1,candidate,0,HOLD
+HeadIO,R98627,1,Supervisor IO1,RC0402FR-0722KL,IO1,candidate,0,HOLD
+HeadIO,R98612,1,Supervisor IO1,RC0402FR-071KL,IO1,candidate,0,HOLD
+HeadIO,R98628,1,Supervisor IO1,RC0402FR-0722KL,IO1,candidate,0,HOLD
+HeadIO,R98613,1,Supervisor IO1,RC0402FR-071KL,IO1,candidate,0,HOLD
+HeadIO,R98629,1,Supervisor IO1,RC0402FR-0722KL,IO1,candidate,0,HOLD
+HeadIO,R98614,1,Supervisor IO1,RC0402FR-071KL,IO1,candidate,0,HOLD
+HeadIO,R98630,1,Supervisor IO1,RC0402FR-0722KL,IO1,candidate,0,HOLD
+HeadIO,R98615,1,Supervisor IO1,RC0402FR-071KL,IO1,candidate,0,HOLD
+HeadIO,R98631,1,Supervisor IO1,RC0402FR-0722KL,IO1,candidate,0,HOLD
+HeadIO,X98610,0,harness pin view,EXISTING,alias or DNP,excluded,0,HOLD
+HeadIO,R98640,1,Supervisor IO1,PLT0805Z9532LST1,IO1,candidate,0,HOLD
+HeadIO,R98641,1,Supervisor IO1,PLT0805Z9532LST1,IO1,candidate,0,HOLD
+HeadIO,R98642,1,Supervisor IO1,PLT0805Z1002LST1,IO1,candidate,0,HOLD
+HeadIO,R98643,1,Supervisor IO1,TNPW06039531BEEA,IO1,candidate,0,HOLD
+HeadIO,U98611,1,Supervisor IO1,INA241A5IDGKR,IO1,candidate,0,HOLD
+HeadIO,R98644,1,Supervisor IO1,TNPW06039531BEEA,IO1,candidate,0,HOLD
+HeadIO,R98645,1,Supervisor IO1,CRCW06033M16FKEA,IO1,candidate,0,HOLD
+HeadIO,R98646,1,Supervisor IO1,TNPW06039531BEEA,IO1,candidate,0,HOLD
+HeadIO,U98612,1,Supervisor IO1,OPA2388IDGKR,IO1,candidate,0,HOLD
+HeadIO,C98612,1,Supervisor IO1,C0603C104K5RACTU,IO1,candidate,0,HOLD
+HeadIO,C98613,1,Supervisor IO1,C1206C123J5GACTU,IO1,candidate,0,HOLD
+HeadIO,C98614,1,Supervisor IO1,C1206C562J5GACTU,IO1,candidate,0,HOLD
+HeadIO,C98615,1,Supervisor IO1,C1206C123J5GACTU,IO1,candidate,0,HOLD
+HeadIO,C98616,1,Supervisor IO1,C1206C562J5GACTU,IO1,candidate,0,HOLD
+HeadIO,R98650,1,Supervisor IO1,RC0603FR-0747RL,IO1,candidate,0,HOLD
+HeadIO,C98619,1,Supervisor IO1,C0603C102J5GACTU,IO1,candidate,0,HOLD
+HeadIO,R98651,1,Supervisor IO1,RC0603FR-0747RL,IO1,candidate,0,HOLD
+HeadIO,C98620,1,Supervisor IO1,C0603C102J5GACTU,IO1,candidate,0,HOLD
+HeadIO,X98614,0,harness pin view,EXISTING,alias or DNP,excluded,0,HOLD
+HeadIO,X98615,0,harness pin view,EXISTING,alias or DNP,excluded,0,HOLD
+HeadIO,U98613,1,Supervisor IO1,REF5030EIDR,IO1,candidate,0,HOLD
+HeadIO,R98647,1,Supervisor IO1,RC0603FR-071KL,IO1,candidate,0,HOLD
+HeadIO,R98648,1,Supervisor IO1,CRCW060310K0FKEA,IO1,candidate,0,HOLD
+HeadIO,R98649,1,Supervisor IO1,CRCW06033K30FKEA,IO1,candidate,0,HOLD
+HeadIO,C98617,1,Supervisor IO1,GRM21BR71C225KA12L,IO1,candidate,0,HOLD
+HeadIO,C98618,1,Supervisor IO1,GRM21BR71A475KA73L,IO1,candidate,0,HOLD
+Collector,F2101,1,MECH_Distribution,OPEN,Collector.F2101,allocated only,0,HOLD
+Collector,R2101,1,MECH_Distribution001,OPEN,Collector.R2101,allocated only,0,HOLD
+Collector,F90001,1,MECH_Reserved006,OPEN,Collector.F90001,allocated only,0,HOLD
+Collector,F90002,1,MECH_Reserved006,OPEN,Collector.F90002,allocated only,0,HOLD
+Collector,R2102,1,MECH_Distribution002,OPEN,Collector.R2102,allocated only,0,HOLD
+Collector,F90003,1,MECH_Reserved006,0324.375MXP trial,Collector.F90003,allocated only,0,HOLD
+Collector,F90004,1,MECH_Reserved006,0324.375MXP trial,Collector.F90004,allocated only,0,HOLD
+Collector,R2501,0,T4.R2501,WSK25125L000DEA,alias,delegated,0,HOLD
+Collector,F90005,1,MECH_Reserved006,OPEN,Collector.F90005,allocated only,0,HOLD
+Collector,F90006,1,MECH_Reserved006,OPEN,Collector.F90006,allocated only,0,HOLD
+Collector,F5201,1,MECH_Reserved006,OPEN,Collector.F5201,allocated only,0,HOLD
+Collector,F5202,1,MECH_Reserved006,OPEN,Collector.F5202,allocated only,0,HOLD
+Collector,F2501,0,T4.F2501,OPEN,alias,delegated,0,HOLD
+Collector,K2501,0,T4.K2501,RFQ-K2501,alias,delegated,0,HOLD
+Collector,K2101,1,MECH_Reserved001,RFQ-K2101,Collector.K2101,allocated only,0,HOLD
+Collector,F2401,1,MECH_Reserved001,0324020.MXP,OfferNotes,allocated only,0,HOLD
+Collector,K2401,1,MECH_Reserved001,RFQ-K2401,Collector.K2401,allocated only,0,HOLD
+Collector,U90001,1,MECH_Reserved001,LTC7001IMSE#PBF,Collector.U90001,allocated only,0,HOLD
+Collector,C90001,1,MECH_Reserved001,GRM21BR71E105KA99L,Collector.C90001,allocated only,0,HOLD
+Collector,C90002,1,MECH_Reserved001,GRM188R71H104KA93D,Collector.C90002,allocated only,0,HOLD
+Collector,C90003,1,MECH_Reserved001,GRM21BR71E105KA99L,Collector.C90003,allocated only,0,HOLD
+Collector,R90002,1,MECH_Reserved001,RC0603FR-072R2L,Collector.R90002,allocated only,0,HOLD
+Collector,R90003,1,MECH_Reserved001,RC0603FR-0710RL,Collector.R90003,allocated only,0,HOLD
+Collector,R90004,1,MECH_Reserved001,RC0603FR-0710KL,Collector.R90004,allocated only,0,HOLD
+Collector,R90005,1,MECH_Reserved001,RC0603FR-071ML,Collector.R90005,allocated only,0,HOLD
+Collector,D90001,1,MECH_Reserved001,RFQ-5KP54CA,Collector.D90001,allocated only,0,HOLD
+Collector,U90002,1,MECH_Reserved001,LTC7001IMSE#PBF,Collector.U90002,allocated only,0,HOLD
+Collector,C90004,1,MECH_Reserved001,GRM21BR71E105KA99L,Collector.C90004,allocated only,0,HOLD
+Collector,C90005,1,MECH_Reserved001,GRM188R71H104KA93D,Collector.C90005,allocated only,0,HOLD
+Collector,C90006,1,MECH_Reserved001,GRM21BR71E105KA99L,Collector.C90006,allocated only,0,HOLD
+Collector,R90007,1,MECH_Reserved001,RC0603FR-072R2L,Collector.R90007,allocated only,0,HOLD
+Collector,R90008,1,MECH_Reserved001,RC0603FR-0710RL,Collector.R90008,allocated only,0,HOLD
+Collector,R90009,1,MECH_Reserved001,RC0603FR-0710KL,Collector.R90009,allocated only,0,HOLD
+Collector,R90010,1,MECH_Reserved001,RC0603FR-071ML,Collector.R90010,allocated only,0,HOLD
+Collector,D90002,1,MECH_Reserved001,RFQ-5KP54CA,Collector.D90002,allocated only,0,HOLD
+Collector,K2402,1,MECH_Distribution003,RFQ-K2402,Collector.K2402,allocated only,0,HOLD
+Collector,R2401,1,MECH_Distribution003,LTO100F20R00FTE3,PULSE,allocated only,0,HOLD
+Collector,R2404,1,MECH_Distribution003,LTO100F20R00FTE3,PULSE,allocated only,0,HOLD
+Collector,K2403,1,MECH_Distribution003,RFQ-K2403,Collector.K2403,allocated only,0,HOLD
+HeadBias,C90027,1,J4,GRM21BR71E105KA99L,HeadBias.C90027,gauge,0,HOLD
+HeadBias,C90028,1,J4,GRM21BR71E105KA99L,HeadBias.C90028,gauge,0,HOLD
+HeadBias,U3803,1,J4,TPS2553DBVR,HeadBias.U3803,gauge,0,HOLD
+HeadBias,R90031,1,J4,RC0603FR-07100KL,HeadBias.R90031,gauge,0,HOLD
+HeadBias,R3802,1,J4,RC0603FR-0710KL,HeadBias.R3802,gauge,0,HOLD
+HeadBias,C90029,1,J4,GRM21BR71E105KA99L,HeadBias.C90029,gauge,0,HOLD
+HeadBias,R90032,1,J4,RC0603FR-071KL,HeadBias.R90032,gauge,0,HOLD
+HeadBias,U90009,1,J4,LTV-817S,HeadBias.U90009,gauge,0,HOLD
+HeadBias,R90033,1,J4,RC0603FR-0710KL,HeadBias.R90033,gauge,0,HOLD
+HeadBias,F90007,1,J4,OPEN,HeadBias.F90007,gauge,0,HOLD
+Bank,F2111,1,MECH_Bank019,OPEN,Bank.F2111,allocated only,0,HOLD
+Bank,C2101,1,can rack,LLS1K682MELB,Bank.C2101,allocated only,0,HOLD
+Bank,R2111,1,MECH_Bank021,RC0603FR-0710ML,Bank.R2111,allocated only,0,HOLD
+Bank,R2131,1,MECH_Bank021,OPEN,Bank.R2131,allocated only,0,HOLD
+Bank,K2111,1,MECH_Bank021,RFQ-K2111,Bank.K2111,allocated only,0,HOLD
+Bank,F2112,1,MECH_Bank019,OPEN,Bank.F2112,allocated only,0,HOLD
+Bank,C2102,1,can rack,LLS1K682MELB,Bank.C2102,allocated only,0,HOLD
+Bank,R2112,1,MECH_Bank021,RC0603FR-0710ML,Bank.R2112,allocated only,0,HOLD
+Bank,R2132,1,MECH_Bank021,OPEN,Bank.R2132,allocated only,0,HOLD
+Bank,K2112,1,MECH_Bank021,RFQ-K2112,Bank.K2112,allocated only,0,HOLD
+Bank,F2113,1,MECH_Bank019,OPEN,Bank.F2113,allocated only,0,HOLD
+Bank,C2103,1,can rack,LLS1K682MELB,Bank.C2103,allocated only,0,HOLD
+Bank,R2113,1,MECH_Bank021,RC0603FR-0710ML,Bank.R2113,allocated only,0,HOLD
+Bank,R2133,1,MECH_Bank021,OPEN,Bank.R2133,allocated only,0,HOLD
+Bank,K2113,1,MECH_Bank021,RFQ-K2113,Bank.K2113,allocated only,0,HOLD
+Bank,F2114,1,MECH_Bank019,OPEN,Bank.F2114,allocated only,0,HOLD
+Bank,C2104,1,can rack,LLS1K682MELB,Bank.C2104,allocated only,0,HOLD
+Bank,R2114,1,MECH_Bank021,RC0603FR-0710ML,Bank.R2114,allocated only,0,HOLD
+Bank,R2134,1,MECH_Bank021,OPEN,Bank.R2134,allocated only,0,HOLD
+Bank,K2114,1,MECH_Bank021,RFQ-K2114,Bank.K2114,allocated only,0,HOLD
+Bank,F2115,1,MECH_Bank019,OPEN,Bank.F2115,allocated only,0,HOLD
+Bank,C2105,1,can rack,LLS1K682MELB,Bank.C2105,allocated only,0,HOLD
+Bank,R2115,1,MECH_Bank021,RC0603FR-0710ML,Bank.R2115,allocated only,0,HOLD
+Bank,R2135,1,MECH_Bank021,OPEN,Bank.R2135,allocated only,0,HOLD
+Bank,K2115,1,MECH_Bank021,RFQ-K2115,Bank.K2115,allocated only,0,HOLD
+Bank,F2116,1,MECH_Bank019,OPEN,Bank.F2116,allocated only,0,HOLD
+Bank,C2106,1,can rack,LLS1K682MELB,Bank.C2106,allocated only,0,HOLD
+Bank,R2116,1,MECH_Bank021,RC0603FR-0710ML,Bank.R2116,allocated only,0,HOLD
+Bank,R2136,1,MECH_Bank021,OPEN,Bank.R2136,allocated only,0,HOLD
+Bank,K2116,1,MECH_Bank021,RFQ-K2116,Bank.K2116,allocated only,0,HOLD
+Bank,R2103,1,MECH_Bank021,LTO100F150R0FTE3 trial,Bank.R2103,allocated only,0,HOLD
+Bank,R2104,1,MECH_Bank021,RC0603FR-071ML,Bank.R2104,allocated only,0,HOLD
+Bank,K2102,1,MECH_Bank021,RFQ-K2102,Bank.K2102,allocated only,0,HOLD
+Bank,U90013,1,MECH_Bank021,RFQ-U,Bank.U90013,allocated only,0,HOLD
+Brake,F5010,1,MECH_Bank020,OPEN,Brake.F5010,allocated only,0,HOLD
+Brake,F5011,1,MECH_Bank020,OPEN,Brake.F5011,allocated only,0,HOLD
+Brake,R5010,1,MECH_Bank020,OPEN,Brake.R5010,allocated only,0,HOLD
+Brake,R5011,1,MECH_Bank020,OPEN,Brake.R5011,allocated only,0,HOLD
+Brake,R5012,1,MECH_Bank020,RT0603BRD0710KL,Brake.R5012,allocated only,0,HOLD
+Brake,R5013,1,MECH_Bank020,RC0603FR-072K2L,Brake.R5013,allocated only,0,HOLD
+Brake,U5010,1,MECH_Bank020,LM4040A25IDBZR,Brake.U5010,allocated only,0,HOLD
+Brake,U5011,1,MECH_Bank020,TLV3201AIDBVR,Brake.U5011,allocated only,0,HOLD
+Brake,C5011,1,MECH_Bank020,GRM188R71H104KA93D,Brake.C5011,allocated only,0,HOLD
+Brake,U5012,1,MECH_Bank020,UCC27511DBVR,Brake.U5012,allocated only,0,HOLD
+Brake,C5012,1,MECH_Bank020,GRM188R71H104KA93D,Brake.C5012,allocated only,0,HOLD
+Brake,C5013,1,MECH_Bank020,GRM21BR71E105KA99L,Brake.C5013,allocated only,0,HOLD
+Brake,R5014,1,MECH_Bank020,OPEN,Brake.R5014,allocated only,0,HOLD
+Brake,R5015,1,MECH_Bank020,RC0603FR-072R2L,Brake.R5015,allocated only,0,HOLD
+Brake,R5017,1,MECH_Bank020,RC0603FR-0710KL,Brake.R5017,allocated only,0,HOLD
+Brake,Q5010,1,MECH_Bank020,IPP023N10N5,Brake.Q5010,allocated only,0,HOLD
+Brake,R5020,1,MECH_Bank020,OPEN,Brake.R5020,allocated only,0,HOLD
+Brake,R5021,1,MECH_Bank020,OPEN,Brake.R5021,allocated only,0,HOLD
+Brake,R5022,1,MECH_Bank020,OPEN,Brake.R5022,allocated only,0,HOLD
+Brake,R5023,1,MECH_Bank020,OPEN,Brake.R5023,allocated only,0,HOLD
+Brake,U90014,1,MECH_Bank020,RFQ-U,Brake.U90014,allocated only,0,HOLD
+Loops,U5100,1,MECH_Reserved007,LT3092IST#PBF,Loops.U5100,allocated only,0,HOLD
+Loops,R90041,1,MECH_Reserved007,RT0603BRD07200KL,Loops.R90041,allocated only,0,HOLD
+Loops,R90042,1,MECH_Reserved007,OPEN,Loops.R90042,allocated only,0,HOLD
+Loops,R90043,1,MECH_Reserved007,OPEN,Loops.R90043,allocated only,0,HOLD
+Loops,K5100,1,MECH_Reserved007,RFQ-K5100,Loops.K5100,allocated only,0,HOLD
+Loops,R90044,1,MECH_Reserved007,RT0603BRD0782K5L,Loops.R90044,allocated only,0,HOLD
+Loops,R90045,1,MECH_Reserved007,RT0603BRD07150KL,Loops.R90045,allocated only,0,HOLD
+Loops,R90046,1,MECH_Reserved007,RT0603BRD07150KL,Loops.R90046,allocated only,0,HOLD
+Loops,R90047,1,MECH_Reserved007,RT0603BRD07100KL,Loops.R90047,allocated only,0,HOLD
+Loops,R90048,1,MECH_Reserved007,RC0603FR-072K2L,Loops.R90048,allocated only,0,HOLD
+Loops,U90017,1,MECH_Reserved007,LM4040A25IDBZR,Loops.U90017,allocated only,0,HOLD
+Loops,R90049,1,MECH_Reserved007,RT0603BRD07221KL,Loops.R90049,allocated only,0,HOLD
+Loops,R90050,1,MECH_Reserved007,RT0603BRD07100KL,Loops.R90050,allocated only,0,HOLD
+Loops,R90051,1,MECH_Reserved007,RT0603BRD07182KL,Loops.R90051,allocated only,0,HOLD
+Loops,R90052,1,MECH_Reserved007,RT0603BRD07100KL,Loops.R90052,allocated only,0,HOLD
+Loops,U5101,1,MECH_Reserved007,TLV3202AIDGKR,Loops.U5101,allocated only,0,HOLD
+Loops,C90044,1,MECH_Reserved007,GRM188R71H104KA93D,Loops.C90044,allocated only,0,HOLD
+Loops,R90053,1,MECH_Reserved007,OPEN,Loops.R90053,allocated only,0,HOLD
+Loops,R90054,1,MECH_Reserved007,RT0603BRD0710KL,Loops.R90054,allocated only,0,HOLD
+Loops,R90055,1,MECH_Reserved007,OPEN,Loops.R90055,allocated only,0,HOLD
+Loops,R90056,1,MECH_Reserved007,RT0603BRD0710KL,Loops.R90056,allocated only,0,HOLD
+Loops,U90018,1,MECH_Reserved007,TPS3700DDCR,Loops.U90018,allocated only,0,HOLD
+Loops,R90057,1,MECH_Reserved007,RC0603FR-0710KL,Loops.R90057,allocated only,0,HOLD
+Loops,C90045,1,MECH_Reserved007,GRM188R71H104KA93D,Loops.C90045,allocated only,0,HOLD
+Loops,U90019,1,MECH_Reserved007,SN74LVC1G11DBVR,Loops.U90019,allocated only,0,HOLD
+Loops,C90046,1,MECH_Reserved007,GRM188R71H104KA93D,Loops.C90046,allocated only,0,HOLD
+Loops,R90058,1,MECH_Reserved007,RC0603FR-07750RL,Loops.R90058,allocated only,0,HOLD
+Loops,U90020,1,MECH_Reserved007,LTV-817S,Loops.U90020,allocated only,0,HOLD
+Loops,R90059,1,MECH_Reserved007,RC0603FR-0710KL,Loops.R90059,allocated only,0,HOLD
+Loops,S90001,1,dock or tail,RFQ-S,Loops.S90001,allocated only,0,HOLD
+Loops,S90002,1,dock or tail,RFQ-S,Loops.S90002,allocated only,0,HOLD
+Loops,U5120,1,MECH_Reserved007,LT3092IST#PBF,Loops.U5120,allocated only,0,HOLD
+Loops,R90063,1,MECH_Reserved007,RT0603BRD07200KL,Loops.R90063,allocated only,0,HOLD
+Loops,R90064,1,MECH_Reserved007,RT0603BRD071KL,Loops.R90064,allocated only,0,HOLD
+Loops,R90065,1,MECH_Reserved007,OPEN,Loops.R90065,allocated only,0,HOLD
+Loops,K5120,1,MECH_Reserved007,RFQ-K5120,Loops.K5120,allocated only,0,HOLD
+Loops,R90066,1,MECH_Reserved007,RT0603BRD07150KL,Loops.R90066,allocated only,0,HOLD
+Loops,R90067,1,MECH_Reserved007,RT0603BRD07150KL,Loops.R90067,allocated only,0,HOLD
+Loops,R90068,1,MECH_Reserved007,RT0603BRD07100KL,Loops.R90068,allocated only,0,HOLD
+Loops,R90069,1,MECH_Reserved007,RC0603FR-072K2L,Loops.R90069,allocated only,0,HOLD
+Loops,U90023,1,MECH_Reserved007,LM4040A25IDBZR,Loops.U90023,allocated only,0,HOLD
+Loops,R90070,1,MECH_Reserved007,RT0603BRD07143KL,Loops.R90070,allocated only,0,HOLD
+Loops,R90071,1,MECH_Reserved007,RT0603BRD07100KL,Loops.R90071,allocated only,0,HOLD
+Loops,R90072,1,MECH_Reserved007,RT0603BRD07113KL,Loops.R90072,allocated only,0,HOLD
+Loops,R90073,1,MECH_Reserved007,RT0603BRD07100KL,Loops.R90073,allocated only,0,HOLD
+Loops,U5121,1,MECH_Reserved007,TLV3202AIDGKR,Loops.U5121,allocated only,0,HOLD
+Loops,C90053,1,MECH_Reserved007,GRM188R71H104KA93D,Loops.C90053,allocated only,0,HOLD
+Loops,R90074,1,MECH_Reserved007,OPEN,Loops.R90074,allocated only,0,HOLD
+Loops,R90075,1,MECH_Reserved007,RT0603BRD0710KL,Loops.R90075,allocated only,0,HOLD
+Loops,R90076,1,MECH_Reserved007,OPEN,Loops.R90076,allocated only,0,HOLD
+Loops,R90077,1,MECH_Reserved007,RT0603BRD0710KL,Loops.R90077,allocated only,0,HOLD
+Loops,U90024,1,MECH_Reserved007,TPS3700DDCR,Loops.U90024,allocated only,0,HOLD
+Loops,R90078,1,MECH_Reserved007,RC0603FR-0710KL,Loops.R90078,allocated only,0,HOLD
+Loops,C90054,1,MECH_Reserved007,GRM188R71H104KA93D,Loops.C90054,allocated only,0,HOLD
+Loops,U90025,1,MECH_Reserved007,SN74LVC1G11DBVR,Loops.U90025,allocated only,0,HOLD
+Loops,C90055,1,MECH_Reserved007,GRM188R71H104KA93D,Loops.C90055,allocated only,0,HOLD
+Loops,R90079,1,MECH_Reserved007,RC0603FR-07750RL,Loops.R90079,allocated only,0,HOLD
+Loops,U90026,1,MECH_Reserved007,LTV-817S,Loops.U90026,allocated only,0,HOLD
+Loops,R90080,1,MECH_Reserved007,RC0603FR-0710KL,Loops.R90080,allocated only,0,HOLD
+Loops,S90003,1,dock or tail,RFQ-S,Loops.S90003,allocated only,0,HOLD
+Loops,S90004,1,dock or tail,RFQ-S,Loops.S90004,allocated only,0,HOLD
+Panel,DS90001,1,lid and panel,RFQ-DS,Panel.DS90001,allocated only,0,HOLD
+Panel,D90005,1,lid and panel,OPEN,Panel.D90005,allocated only,0,HOLD
+Panel,D90006,1,lid and panel,OPEN,Panel.D90006,allocated only,0,HOLD
+Panel,D90007,1,lid and panel,OPEN,Panel.D90007,allocated only,0,HOLD
+Panel,S90005,1,lid and panel,B3F-1000,Panel.S90005,allocated only,0,HOLD
+Panel,S90006,1,lid and panel,B3F-1000,Panel.S90006,allocated only,0,HOLD
+Panel,S2602,1,lid and panel,RFQ-S2602,Panel.S2602,allocated only,0,HOLD
+Panel,S2603,1,lid and panel,RFQ-S2603,Panel.S2603,allocated only,0,HOLD
+Panel,S2601,1,lid and panel,XA1E-BV3U02R,Panel.S2601,allocated only,0,HOLD
+Panel,S90007,1,lid and panel,RFQ-S,Panel.S90007,allocated only,0,HOLD
+Panel,S90008,1,lid and panel,RFQ-S,Panel.S90008,allocated only,0,HOLD
+Panel,S90009,1,lid and panel,RFQ-S,Panel.S90009,allocated only,0,HOLD
+Panel,S90010,1,lid and panel,RFQ-S,Panel.S90010,allocated only,0,HOLD
+Panel,S90011,1,lid and panel,RFQ-S,Panel.S90011,allocated only,0,HOLD
+Panel,S90012,1,lid and panel,RFQ-S,Panel.S90012,allocated only,0,HOLD
+Panel,U90027,1,lid and panel,RFQ-U,Panel.U90027,allocated only,0,HOLD
+Panel,U90028,1,lid and panel,RFQ-U,Panel.U90028,allocated only,0,HOLD
+Guardian,U90029,1,S06-A,RFQ-U,Guardian.U90029,gauge,0,HOLD
+Guardian,U90030,1,S06-A,SN74LVC1G11DBVR,Guardian.U90030,gauge,0,HOLD
+Guardian,C90056,1,S06-A,GRM188R71H104KA93D,Guardian.C90056,gauge,0,HOLD
+Guardian,U90031,1,S06-A,SN74LVC1G11DBVR,Guardian.U90031,gauge,0,HOLD
+Guardian,C90057,1,S06-A,GRM188R71H104KA93D,Guardian.C90057,gauge,0,HOLD
+Guardian,R90081,1,S06-A,RC0603FR-0710KL,Guardian.R90081,gauge,0,HOLD
+Guardian,R90082,1,S06-A,RC0603FR-0710KL,Guardian.R90082,gauge,0,HOLD
+Guardian,R90083,1,S06-A,RC0603FR-0710KL,Guardian.R90083,gauge,0,HOLD
+Guardian,R90084,1,S06-A,RC0603FR-0710KL,Guardian.R90084,gauge,0,HOLD
+Guardian,U90032,1,S06-A,SN74LVC1G04DBVR,Guardian.U90032,gauge,0,HOLD
+Guardian,C90058,1,S06-A,GRM188R71H104KA93D,Guardian.C90058,gauge,0,HOLD
+Guardian,U90033,1,S06-A,SN74LVC1G74DCUR,Guardian.U90033,gauge,0,HOLD
+Guardian,C90059,1,S06-A,GRM188R71H104KA93D,Guardian.C90059,gauge,0,HOLD
+Guardian,U90034,1,S06-A,SN74LVC1G32DBVR,Guardian.U90034,gauge,0,HOLD
+Guardian,C90060,1,S06-A,GRM188R71H104KA93D,Guardian.C90060,gauge,0,HOLD
+Guardian,U90035,1,S06-A,SN74LVC1G11DBVR,Guardian.U90035,gauge,0,HOLD
+Guardian,C90061,1,S06-A,GRM188R71H104KA93D,Guardian.C90061,gauge,0,HOLD
+Guardian,U90036,1,S06-A,RFQ-U,Guardian.U90036,gauge,0,HOLD
+Guardian,U90037,1,S06-A,SN74LVC1G74DCUR,Guardian.U90037,gauge,0,HOLD
+Guardian,C90062,1,S06-A,GRM188R71H104KA93D,Guardian.C90062,gauge,0,HOLD
+Guardian,U90038,1,S06-A,SN74LVC1G74DCUR,Guardian.U90038,gauge,0,HOLD
+Guardian,C90063,1,S06-A,GRM188R71H104KA93D,Guardian.C90063,gauge,0,HOLD
+Guardian,U90039,1,S06-A,SN74LVC1G74DCUR,Guardian.U90039,gauge,0,HOLD
+Guardian,C90064,1,S06-A,GRM188R71H104KA93D,Guardian.C90064,gauge,0,HOLD
+Guardian,U90040,1,S06-A,SN74LVC1G11DBVR,Guardian.U90040,gauge,0,HOLD
+Guardian,C90065,1,S06-A,GRM188R71H104KA93D,Guardian.C90065,gauge,0,HOLD
+Guardian,U90041,1,S06-A,SN74LVC1G11DBVR,Guardian.U90041,gauge,0,HOLD
+Guardian,C90066,1,S06-A,GRM188R71H104KA93D,Guardian.C90066,gauge,0,HOLD
+Guardian,S90013,1,lid,RFQ-S,Guardian.S90013,gauge,0,HOLD
+Guardian,R90085,1,S06-A,RC0603FR-0710KL,Guardian.R90085,gauge,0,HOLD
+Guardian,R90088,1,S06-A,RC0603FR-0710KL,Guardian.R90088,gauge,0,HOLD
+Guardian,R90089,1,S06-A,RC0603FR-0710KL,Guardian.R90089,gauge,0,HOLD
+Guardian,U90044,1,S06-A,ISO7710FDR,Guardian.U90044,gauge,0,HOLD
+Guardian,R90093,1,S06-A,RC0603FR-0710KL,Guardian.R90093,gauge,0,HOLD
+Guardian,C90073,1,S06-A,GRM188R71H104KA93D,Guardian.C90073,gauge,0,HOLD
+Guardian,C90074,1,S06-A,GRM188R71H104KA93D,Guardian.C90074,gauge,0,HOLD
+Guardian,R90094,1,S06-A,RC0603FR-07470RL,Guardian.R90094,gauge,0,HOLD
+Guardian,U90045,1,S06-A,LTV-817S,Guardian.U90045,gauge,0,HOLD
+Guardian,U90046,1,S06-A,RFQ-U,Guardian.U90046,gauge,0,HOLD
+Guardian,U90047,1,S06-B,RFQ-U,Guardian.U90047,gauge,0,HOLD
+Guardian,U90048,1,S06-B,SN74LVC1G11DBVR,Guardian.U90048,gauge,0,HOLD
+Guardian,C90075,1,S06-B,GRM188R71H104KA93D,Guardian.C90075,gauge,0,HOLD
+Guardian,U90049,1,S06-B,SN74LVC1G11DBVR,Guardian.U90049,gauge,0,HOLD
+Guardian,C90076,1,S06-B,GRM188R71H104KA93D,Guardian.C90076,gauge,0,HOLD
+Guardian,R90095,1,S06-B,RC0603FR-0710KL,Guardian.R90095,gauge,0,HOLD
+Guardian,R90096,1,S06-B,RC0603FR-0710KL,Guardian.R90096,gauge,0,HOLD
+Guardian,R90097,1,S06-B,RC0603FR-0710KL,Guardian.R90097,gauge,0,HOLD
+Guardian,R90098,1,S06-B,RC0603FR-0710KL,Guardian.R90098,gauge,0,HOLD
+Guardian,U90050,1,S06-B,SN74LVC1G04DBVR,Guardian.U90050,gauge,0,HOLD
+Guardian,C90077,1,S06-B,GRM188R71H104KA93D,Guardian.C90077,gauge,0,HOLD
+Guardian,U90051,1,S06-B,SN74LVC1G74DCUR,Guardian.U90051,gauge,0,HOLD
+Guardian,C90078,1,S06-B,GRM188R71H104KA93D,Guardian.C90078,gauge,0,HOLD
+Guardian,U90052,1,S06-B,SN74LVC1G32DBVR,Guardian.U90052,gauge,0,HOLD
+Guardian,C90079,1,S06-B,GRM188R71H104KA93D,Guardian.C90079,gauge,0,HOLD
+Guardian,U90053,1,S06-B,SN74LVC1G11DBVR,Guardian.U90053,gauge,0,HOLD
+Guardian,C90080,1,S06-B,GRM188R71H104KA93D,Guardian.C90080,gauge,0,HOLD
+Guardian,U90054,1,S06-B,RFQ-U,Guardian.U90054,gauge,0,HOLD
+Guardian,U90055,1,S06-B,SN74LVC1G74DCUR,Guardian.U90055,gauge,0,HOLD
+Guardian,C90081,1,S06-B,GRM188R71H104KA93D,Guardian.C90081,gauge,0,HOLD
+Guardian,U90056,1,S06-B,SN74LVC1G74DCUR,Guardian.U90056,gauge,0,HOLD
+Guardian,C90082,1,S06-B,GRM188R71H104KA93D,Guardian.C90082,gauge,0,HOLD
+Guardian,U90057,1,S06-B,SN74LVC1G74DCUR,Guardian.U90057,gauge,0,HOLD
+Guardian,C90083,1,S06-B,GRM188R71H104KA93D,Guardian.C90083,gauge,0,HOLD
+Guardian,U90058,1,S06-B,SN74LVC1G11DBVR,Guardian.U90058,gauge,0,HOLD
+Guardian,C90084,1,S06-B,GRM188R71H104KA93D,Guardian.C90084,gauge,0,HOLD
+Guardian,U90059,1,S06-B,SN74LVC1G11DBVR,Guardian.U90059,gauge,0,HOLD
+Guardian,C90085,1,S06-B,GRM188R71H104KA93D,Guardian.C90085,gauge,0,HOLD
+Guardian,S90014,1,lid,RFQ-S,Guardian.S90014,gauge,0,HOLD
+Guardian,R90099,1,S06-B,RC0603FR-0710KL,Guardian.R90099,gauge,0,HOLD
+Guardian,R90102,1,S06-B,RC0603FR-0710KL,Guardian.R90102,gauge,0,HOLD
+Guardian,R90103,1,S06-B,RC0603FR-0710KL,Guardian.R90103,gauge,0,HOLD
+Guardian,U90062,1,S06-B,ISO7710FDR,Guardian.U90062,gauge,0,HOLD
+Guardian,R90107,1,S06-B,RC0603FR-0710KL,Guardian.R90107,gauge,0,HOLD
+Guardian,C90092,1,S06-B,GRM188R71H104KA93D,Guardian.C90092,gauge,0,HOLD
+Guardian,C90093,1,S06-B,GRM188R71H104KA93D,Guardian.C90093,gauge,0,HOLD
+Guardian,R90108,1,S06-B,RC0603FR-07470RL,Guardian.R90108,gauge,0,HOLD
+Guardian,U90063,1,S06-B,LTV-817S,Guardian.U90063,gauge,0,HOLD
+Guardian,U90064,1,S06-B,RFQ-U,Guardian.U90064,gauge,0,HOLD
+Guardian,U90065,1,S06-A,RFQ-U,Guardian.U90065,gauge,0,HOLD
+Guardian,U90066,1,S06-B,RFQ-U,Guardian.U90066,gauge,0,HOLD
+HeadZero,R90205,1,MECH_Reserved006,RC0603FR-072K2L,HeadZero.R90205,allocated only,0,HOLD
+HeadZero,U90148,1,MECH_Reserved006,LM4040A25IDBZR,HeadZero.U90148,allocated only,0,HOLD
+HeadZero,R90206,1,MECH_Reserved006,RT0603BRD07137KL,HeadZero.R90206,allocated only,0,HOLD
+HeadZero,R90207,1,MECH_Reserved006,RT0603BRD071KL,HeadZero.R90207,allocated only,0,HOLD
+HeadZero,R90208,1,MECH_Reserved006,RT0603BRD07499KL,HeadZero.R90208,allocated only,0,HOLD
+HeadZero,R90209,1,MECH_Reserved006,RT0603BRD07499KL,HeadZero.R90209,allocated only,0,HOLD
+HeadZero,R90210,1,MECH_Reserved006,RT0603BRD0768K1L,HeadZero.R90210,allocated only,0,HOLD
+HeadZero,R90211,1,MECH_Reserved006,OPEN,HeadZero.R90211,allocated only,0,HOLD
+HeadZero,R90212,1,MECH_Reserved006,RT0603BRD07499KL,HeadZero.R90212,allocated only,0,HOLD
+HeadZero,R90213,1,MECH_Reserved006,RT0603BRD07499KL,HeadZero.R90213,allocated only,0,HOLD
+HeadZero,R90214,1,MECH_Reserved006,RT0603BRD0768K1L,HeadZero.R90214,allocated only,0,HOLD
+HeadZero,R90215,1,MECH_Reserved006,OPEN,HeadZero.R90215,allocated only,0,HOLD
+HeadZero,U90149,1,MECH_Reserved006,TLV3202AIDGKR,HeadZero.U90149,allocated only,0,HOLD
+HeadZero,C90198,1,MECH_Reserved006,GRM188R71H104KA93D,HeadZero.C90198,allocated only,0,HOLD
+HeadZero,R90216,1,MECH_Reserved006,RT0603BRD07499KL,HeadZero.R90216,allocated only,0,HOLD
+HeadZero,R90217,1,MECH_Reserved006,RT0603BRD07499KL,HeadZero.R90217,allocated only,0,HOLD
+HeadZero,R90218,1,MECH_Reserved006,RT0603BRD0768K1L,HeadZero.R90218,allocated only,0,HOLD
+HeadZero,R90219,1,MECH_Reserved006,OPEN,HeadZero.R90219,allocated only,0,HOLD
+HeadZero,R90220,1,MECH_Reserved006,RT0603BRD07499KL,HeadZero.R90220,allocated only,0,HOLD
+HeadZero,R90221,1,MECH_Reserved006,RT0603BRD07499KL,HeadZero.R90221,allocated only,0,HOLD
+HeadZero,R90222,1,MECH_Reserved006,RT0603BRD0768K1L,HeadZero.R90222,allocated only,0,HOLD
+HeadZero,R90223,1,MECH_Reserved006,OPEN,HeadZero.R90223,allocated only,0,HOLD
+HeadZero,U90150,1,MECH_Reserved006,TLV3202AIDGKR,HeadZero.U90150,allocated only,0,HOLD
+HeadZero,C90199,1,MECH_Reserved006,GRM188R71H104KA93D,HeadZero.C90199,allocated only,0,HOLD
+HeadZero,R90224,1,MECH_Reserved006,RT0603BRD07499KL,HeadZero.R90224,allocated only,0,HOLD
+HeadZero,R90225,1,MECH_Reserved006,RT0603BRD07499KL,HeadZero.R90225,allocated only,0,HOLD
+HeadZero,R90226,1,MECH_Reserved006,RT0603BRD0768K1L,HeadZero.R90226,allocated only,0,HOLD
+HeadZero,R90227,1,MECH_Reserved006,OPEN,HeadZero.R90227,allocated only,0,HOLD
+HeadZero,R90228,1,MECH_Reserved006,RT0603BRD07499KL,HeadZero.R90228,allocated only,0,HOLD
+HeadZero,R90229,1,MECH_Reserved006,RT0603BRD07499KL,HeadZero.R90229,allocated only,0,HOLD
+HeadZero,R90230,1,MECH_Reserved006,RT0603BRD0768K1L,HeadZero.R90230,allocated only,0,HOLD
+HeadZero,R90231,1,MECH_Reserved006,OPEN,HeadZero.R90231,allocated only,0,HOLD
+HeadZero,U90151,1,MECH_Reserved006,TLV3202AIDGKR,HeadZero.U90151,allocated only,0,HOLD
+HeadZero,C90200,1,MECH_Reserved006,GRM188R71H104KA93D,HeadZero.C90200,allocated only,0,HOLD
+HeadZero,R90232,1,MECH_Reserved006,RT0603BRD07499KL,HeadZero.R90232,allocated only,0,HOLD
+HeadZero,R90233,1,MECH_Reserved006,RT0603BRD07499KL,HeadZero.R90233,allocated only,0,HOLD
+HeadZero,R90234,1,MECH_Reserved006,RT0603BRD0768K1L,HeadZero.R90234,allocated only,0,HOLD
+HeadZero,R90235,1,MECH_Reserved006,OPEN,HeadZero.R90235,allocated only,0,HOLD
+HeadZero,R90236,1,MECH_Reserved006,RT0603BRD07499KL,HeadZero.R90236,allocated only,0,HOLD
+HeadZero,R90237,1,MECH_Reserved006,RT0603BRD07499KL,HeadZero.R90237,allocated only,0,HOLD
+HeadZero,R90238,1,MECH_Reserved006,RT0603BRD0768K1L,HeadZero.R90238,allocated only,0,HOLD
+HeadZero,R90239,1,MECH_Reserved006,OPEN,HeadZero.R90239,allocated only,0,HOLD
+HeadZero,U90152,1,MECH_Reserved006,TLV3202AIDGKR,HeadZero.U90152,allocated only,0,HOLD
+HeadZero,C90201,1,MECH_Reserved006,GRM188R71H104KA93D,HeadZero.C90201,allocated only,0,HOLD
+HeadZero,U90153,1,MECH_Reserved006,RFQ-U,HeadZero.U90153,allocated only,0,HOLD
+HeadZero,U90154,1,MECH_Reserved006,RFQ-U,HeadZero.U90154,allocated only,0,HOLD
+HeadZero,R90240,1,MECH_Reserved006,RC0603FR-072K2L,HeadZero.R90240,allocated only,0,HOLD
+HeadZero,U90155,1,MECH_Reserved006,LM4040A25IDBZR,HeadZero.U90155,allocated only,0,HOLD
+HeadZero,R90241,1,MECH_Reserved006,RT0603BRD07137KL,HeadZero.R90241,allocated only,0,HOLD
+HeadZero,R90242,1,MECH_Reserved006,RT0603BRD071KL,HeadZero.R90242,allocated only,0,HOLD
+HeadZero,R90243,1,MECH_Reserved006,RT0603BRD07499KL,HeadZero.R90243,allocated only,0,HOLD
+HeadZero,R90244,1,MECH_Reserved006,RT0603BRD07499KL,HeadZero.R90244,allocated only,0,HOLD
+HeadZero,R90245,1,MECH_Reserved006,RT0603BRD0768K1L,HeadZero.R90245,allocated only,0,HOLD
+HeadZero,R90246,1,MECH_Reserved006,OPEN,HeadZero.R90246,allocated only,0,HOLD
+HeadZero,R90247,1,MECH_Reserved006,RT0603BRD07499KL,HeadZero.R90247,allocated only,0,HOLD
+HeadZero,R90248,1,MECH_Reserved006,RT0603BRD07499KL,HeadZero.R90248,allocated only,0,HOLD
+HeadZero,R90249,1,MECH_Reserved006,RT0603BRD0768K1L,HeadZero.R90249,allocated only,0,HOLD
+HeadZero,R90250,1,MECH_Reserved006,OPEN,HeadZero.R90250,allocated only,0,HOLD
+HeadZero,U90156,1,MECH_Reserved006,TLV3202AIDGKR,HeadZero.U90156,allocated only,0,HOLD
+HeadZero,C90202,1,MECH_Reserved006,GRM188R71H104KA93D,HeadZero.C90202,allocated only,0,HOLD
+HeadZero,R90251,1,MECH_Reserved006,RT0603BRD07499KL,HeadZero.R90251,allocated only,0,HOLD
+HeadZero,R90252,1,MECH_Reserved006,RT0603BRD07499KL,HeadZero.R90252,allocated only,0,HOLD
+HeadZero,R90253,1,MECH_Reserved006,RT0603BRD0768K1L,HeadZero.R90253,allocated only,0,HOLD
+HeadZero,R90254,1,MECH_Reserved006,OPEN,HeadZero.R90254,allocated only,0,HOLD
+HeadZero,R90255,1,MECH_Reserved006,RT0603BRD07499KL,HeadZero.R90255,allocated only,0,HOLD
+HeadZero,R90256,1,MECH_Reserved006,RT0603BRD07499KL,HeadZero.R90256,allocated only,0,HOLD
+HeadZero,R90257,1,MECH_Reserved006,RT0603BRD0768K1L,HeadZero.R90257,allocated only,0,HOLD
+HeadZero,R90258,1,MECH_Reserved006,OPEN,HeadZero.R90258,allocated only,0,HOLD
+HeadZero,U90157,1,MECH_Reserved006,TLV3202AIDGKR,HeadZero.U90157,allocated only,0,HOLD
+HeadZero,C90203,1,MECH_Reserved006,GRM188R71H104KA93D,HeadZero.C90203,allocated only,0,HOLD
+HeadZero,R90259,1,MECH_Reserved006,RT0603BRD07499KL,HeadZero.R90259,allocated only,0,HOLD
+HeadZero,R90260,1,MECH_Reserved006,RT0603BRD07499KL,HeadZero.R90260,allocated only,0,HOLD
+HeadZero,R90261,1,MECH_Reserved006,RT0603BRD0768K1L,HeadZero.R90261,allocated only,0,HOLD
+HeadZero,R90262,1,MECH_Reserved006,OPEN,HeadZero.R90262,allocated only,0,HOLD
+HeadZero,R90263,1,MECH_Reserved006,RT0603BRD07499KL,HeadZero.R90263,allocated only,0,HOLD
+HeadZero,R90264,1,MECH_Reserved006,RT0603BRD07499KL,HeadZero.R90264,allocated only,0,HOLD
+HeadZero,R90265,1,MECH_Reserved006,RT0603BRD0768K1L,HeadZero.R90265,allocated only,0,HOLD
+HeadZero,R90266,1,MECH_Reserved006,OPEN,HeadZero.R90266,allocated only,0,HOLD
+HeadZero,U90158,1,MECH_Reserved006,TLV3202AIDGKR,HeadZero.U90158,allocated only,0,HOLD
+HeadZero,C90204,1,MECH_Reserved006,GRM188R71H104KA93D,HeadZero.C90204,allocated only,0,HOLD
+HeadZero,R90267,1,MECH_Reserved006,RT0603BRD07499KL,HeadZero.R90267,allocated only,0,HOLD
+HeadZero,R90268,1,MECH_Reserved006,RT0603BRD07499KL,HeadZero.R90268,allocated only,0,HOLD
+HeadZero,R90269,1,MECH_Reserved006,RT0603BRD0768K1L,HeadZero.R90269,allocated only,0,HOLD
+HeadZero,R90270,1,MECH_Reserved006,OPEN,HeadZero.R90270,allocated only,0,HOLD
+HeadZero,R90271,1,MECH_Reserved006,RT0603BRD07499KL,HeadZero.R90271,allocated only,0,HOLD
+HeadZero,R90272,1,MECH_Reserved006,RT0603BRD07499KL,HeadZero.R90272,allocated only,0,HOLD
+HeadZero,R90273,1,MECH_Reserved006,RT0603BRD0768K1L,HeadZero.R90273,allocated only,0,HOLD
+HeadZero,R90274,1,MECH_Reserved006,OPEN,HeadZero.R90274,allocated only,0,HOLD
+HeadZero,U90159,1,MECH_Reserved006,TLV3202AIDGKR,HeadZero.U90159,allocated only,0,HOLD
+HeadZero,C90205,1,MECH_Reserved006,GRM188R71H104KA93D,HeadZero.C90205,allocated only,0,HOLD
+HeadZero,U90160,1,MECH_Reserved006,RFQ-U,HeadZero.U90160,allocated only,0,HOLD
+HeadZero,U90161,1,MECH_Reserved006,RFQ-U,HeadZero.U90161,allocated only,0,HOLD
+AC1,INV90001,1,cartridge AC,NTS-450-148GFCI,AC1,allocated only,0,HOLD
+AC1,U90072,1,cartridge AC,RFQ-BOND,AC1,allocated only,0,HOLD
+AC1,U90068,1,Meter,RFQ-U,AC1,gauge,0,HOLD
+AC1,F98701,1,J4,0467.125NRHF,AC1,gauge,0,HOLD
+AC1,R98701,1,J4,RC0603FR-0710KL,AC1,gauge,0,HOLD
+AC1,R98702,1,J4,RC0603FR-0710KL,AC1,gauge,0,HOLD
+AC1,Q98701,1,J4,BSS84-G,AC1,gauge,0,HOLD
+AC1,Q98702,1,J4,2N7002K-7,AC1,gauge,0,HOLD
+AC1,D98701,1,cartridge AC,SMCJ15CA-E3/57T,AC1,allocated only,0,HOLD
+AC1,K90002,1,cartridge AC,SFS2-DC12V,AC1,allocated only,0,HOLD
+AC1,R98705,1,cartridge AC,RC0603FR-072K21L,AC1,allocated only,0,HOLD
+AC1,R98706,1,cartridge AC,RC0603FR-071KL,AC1,allocated only,0,HOLD
+AC1,F98702,1,J4,0467.125NRHF,AC1,gauge,0,HOLD
+AC1,R98703,1,J4,RC0603FR-0710KL,AC1,gauge,0,HOLD
+AC1,R98704,1,J4,RC0603FR-0710KL,AC1,gauge,0,HOLD
+AC1,Q98703,1,J4,BSS84-G,AC1,gauge,0,HOLD
+AC1,Q98704,1,J4,2N7002K-7,AC1,gauge,0,HOLD
+AC1,D98702,1,cartridge AC,SMCJ15CA-E3/57T,AC1,allocated only,0,HOLD
+AC1,K90004,1,cartridge AC,SFS2-DC12V,AC1,allocated only,0,HOLD
+AC1,R98707,1,cartridge AC,RC0603FR-072K21L,AC1,allocated only,0,HOLD
+AC1,R98708,1,cartridge AC,RC0603FR-071KL,AC1,allocated only,0,HOLD
+AC1,R98709,1,cartridge AC,RC0603FR-073K32L,AC1,allocated only,0,HOLD
+AC1,R98710,1,cartridge AC,RC0603FR-076K81L,AC1,allocated only,0,HOLD
+AC1,S98701,1,cartridge AC,RFQ-NO,AC1,allocated only,0,HOLD
+AC1,R98711,1,cartridge AC,RC0603FR-071K5L,AC1,allocated only,0,HOLD
+AC1,U98701,1,J4,TPS22919DCKR,AC1,gauge,0,HOLD
+AC1,R98712,1,J4,RC0603FR-0747KL,AC1,gauge,0,HOLD
+AC1,C98701,1,J4,GRM21BR71E105KA99L,AC1,gauge,0,HOLD
+AC1,E98701,1,cartridge AC,RFQ-ELECTRODE,AC1,allocated only,0,HOLD
+AC1,R98713,1,cartridge AC,RFQ-1G,AC1,allocated only,0,HOLD
+AC1,C98702,1,cartridge AC,C0603C200J5GACTU,AC1,allocated only,0,HOLD
+AC1,U98704,1,cartridge AC,DRV5055A1QDBZR,AC1,allocated only,0,HOLD
+AC1,C98706,1,cartridge AC,GRM188R71H104KA93D,AC1,allocated only,0,HOLD
+AC1,R98717,1,cartridge AC,RC0603FR-0747RL,AC1,allocated only,0,HOLD
+AC1,R98719,1,cartridge AC,RC0603FR-0747RL,AC1,allocated only,0,HOLD
+AC1,E98702,1,cartridge AC,RFQ-ELECTRODE,AC1,allocated only,0,HOLD
+AC1,R98714,1,cartridge AC,RFQ-1G,AC1,allocated only,0,HOLD
+AC1,C98703,1,cartridge AC,C0603C200J5GACTU,AC1,allocated only,0,HOLD
+AC1,U98705,1,cartridge AC,DRV5055A1QDBZR,AC1,allocated only,0,HOLD
+AC1,C98707,1,cartridge AC,GRM188R71H104KA93D,AC1,allocated only,0,HOLD
+AC1,R98718,1,cartridge AC,RC0603FR-0747RL,AC1,allocated only,0,HOLD
+AC1,R98720,1,cartridge AC,RC0603FR-0747RL,AC1,allocated only,0,HOLD
+AC1,R98715,1,cartridge AC,RC0603FR-0710KL,AC1,allocated only,0,HOLD
+AC1,R98716,1,cartridge AC,RC0603FR-0710KL,AC1,allocated only,0,HOLD
+AC1,C98704,1,cartridge AC,GRM21BR71E105KA99L,AC1,allocated only,0,HOLD
+AC1,U98703,1,cartridge AC,OPA2320AIDGKR,AC1,allocated only,0,HOLD
+AC1,C98705,1,cartridge AC,GRM188R71H104KA93D,AC1,allocated only,0,HOLD
+AC1,C98708,1,cartridge AC,C0603C102J5GACTU,AC1,allocated only,0,HOLD
+AC1,C98709,1,cartridge AC,C0603C102J5GACTU,AC1,allocated only,0,HOLD
+AC1,U98706,1,cartridge AC,ADS131M02IPWR,AC1,allocated only,0,HOLD
+AC1,C98710,1,cartridge AC,GRM21BR71E105KA99L,AC1,allocated only,0,HOLD
+AC1,C98711,1,cartridge AC,GRM21BR71E105KA99L,AC1,allocated only,0,HOLD
+AC1,C98712,1,cartridge AC,GRM188R71H224KA88D,AC1,allocated only,0,HOLD
+AC1,U90069,1,cartridge AC,ATTINY1627-MUR,AC1,allocated only,0,HOLD
+AC1,C98715,1,cartridge AC,GRM188R71H104KA93D,AC1,allocated only,0,HOLD
+AC1,C98713,1,cartridge AC,GRM21BR71A475KA73L,AC1,allocated only,0,HOLD
+AC1,R98721,1,cartridge AC,RC0603FR-0710KL,AC1,allocated only,0,HOLD
+AC1,U98702,1,J4,SN74LVC1G11DCKR,AC1,gauge,0,HOLD
+AC1,R98722,1,J4,RC0603FR-0747KL,AC1,gauge,0,HOLD
+AC1,R98723,1,J4,RC0603FR-0747KL,AC1,gauge,0,HOLD
+AC1,R98724,1,J4,RC0603FR-0747KL,AC1,gauge,0,HOLD
+AC1,C98714,1,J4,GRM188R71H104KA93D,AC1,gauge,0,HOLD
+AC1,U98707,1,cartridge AC,TPS259470LRPWR,AC1,allocated only,0,HOLD
+AC1,R98725,1,cartridge AC,RT0603BRD0714K7L,AC1,allocated only,0,HOLD
+AC1,R98726,1,cartridge AC,RT0603BRD0710KL,AC1,allocated only,0,HOLD
+AC1,R98727,1,cartridge AC,RT0603BRD0718K7L,AC1,allocated only,0,HOLD
+AC1,R98728,1,cartridge AC,RT0603BRD0710KL,AC1,allocated only,0,HOLD
+AC1,R98729,1,cartridge AC,RC0603FR-076K65L,AC1,allocated only,0,HOLD
+AC1,C98716,1,cartridge AC,C0603C102J5GACTU,AC1,allocated only,0,HOLD
+AC1,C98717,1,cartridge AC,GRM21BR71E105KA99L,AC1,allocated only,0,HOLD
+AC1,R98730,1,cartridge AC,RC0603FR-0710KL,AC1,allocated only,0,HOLD
+AC1,R98731,1,cartridge AC,RC0603FR-0710KL,AC1,allocated only,0,HOLD
+AC1,R98732,1,cartridge AC,RC0603FR-0710KL,AC1,allocated only,0,HOLD
+AC1,R98733,1,cartridge AC,RC0603FR-07270RL,AC1,allocated only,0,HOLD
+AC1,U98708,1,cartridge AC,LTV-817S,AC1,allocated only,0,HOLD
+AC1,R98734,1,cartridge AC,RC0603FR-0747KL,AC1,allocated only,0,HOLD
+AC1,R98735,1,cartridge AC,RC0603FR-07270RL,AC1,allocated only,0,HOLD
+AC1,U98709,1,cartridge AC,LTV-817S,AC1,allocated only,0,HOLD
+AC1,R98736,1,cartridge AC,RC0603FR-0747KL,AC1,allocated only,0,HOLD
+AC1,U98710,1,cartridge AC,LTV-817S,AC1,allocated only,0,HOLD
+AC1,R98737,1,cartridge AC,RC0603FR-0710KL,AC1,allocated only,0,HOLD
+AC1,U98711,1,cartridge AC,SN74LVC1G123DCUR,AC1,allocated only,0,HOLD
+AC1,R98738,1,cartridge AC,RC0603FR-07100KL,AC1,allocated only,0,HOLD
+AC1,C98718,1,cartridge AC,GRM188R71H104KA93D,AC1,allocated only,0,HOLD
+AC1,C98719,1,cartridge AC,GRM188R71H104KA93D,AC1,allocated only,0,HOLD
+AC1,R98739,1,cartridge AC,RC0603FR-0747KL,AC1,allocated only,0,HOLD
+AC1,R98740,1,cartridge AC,RC0603FR-07270RL,AC1,allocated only,0,HOLD
+AC1,U98712,1,cartridge DC,AQY410EHAX,AC1,allocated only,0,HOLD
+AC1,R98742,1,cartridge DC,LTO100F910R0FTE3,AC1,allocated only,0,HOLD
+AC1,R98741,1,cartridge AC,RC0603FR-07270RL,AC1,allocated only,0,HOLD
+AC1,U98713,1,cartridge DC,AQY410EHAX,AC1,allocated only,0,HOLD
+AC1,R98743,1,cartridge DC,LTO100F910R0FTE3,AC1,allocated only,0,HOLD
+AC1,Q98705,1,MECH_Reserved001,IPT015N10N5ATMA1,AC1,allocated only,0,HOLD
+AC1,R98744,1,MECH_Reserved001,RC0603FR-072R2L,AC1,allocated only,0,HOLD
+AC1,Q98706,1,MECH_Reserved001,IPT015N10N5ATMA1,AC1,allocated only,0,HOLD
+AC1,R98745,1,MECH_Reserved001,RC0603FR-072R2L,AC1,allocated only,0,HOLD
+AC1,Q98707,1,MECH_Reserved001,IPT015N10N5ATMA1,AC1,allocated only,0,HOLD
+AC1,R98746,1,MECH_Reserved001,RC0603FR-072R2L,AC1,allocated only,0,HOLD
+AC1,Q98708,1,MECH_Reserved001,IPT015N10N5ATMA1,AC1,allocated only,0,HOLD
+AC1,R98747,1,MECH_Reserved001,RC0603FR-072R2L,AC1,allocated only,0,HOLD
+AC1,Q98709,1,MECH_Reserved001,IPT015N10N5ATMA1,AC1,allocated only,0,HOLD
+AC1,R98748,1,MECH_Reserved001,RC0603FR-072R2L,AC1,allocated only,0,HOLD
+AC1,Q98710,1,MECH_Reserved001,IPT015N10N5ATMA1,AC1,allocated only,0,HOLD
+AC1,R98749,1,MECH_Reserved001,RC0603FR-072R2L,AC1,allocated only,0,HOLD
+AC1,Q98711,1,MECH_Reserved001,IPT015N10N5ATMA1,AC1,allocated only,0,HOLD
+AC1,R98750,1,MECH_Reserved001,RC0603FR-072R2L,AC1,allocated only,0,HOLD
+AC1,Q98712,1,MECH_Reserved001,IPT015N10N5ATMA1,AC1,allocated only,0,HOLD
+AC1,R98751,1,MECH_Reserved001,RC0603FR-072R2L,AC1,allocated only,0,HOLD
+AC1,C98720,1,MECH_Reserved001,GRM31CR71E225KA88L,AC1,allocated only,0,HOLD
+AC1,C98721,1,MECH_Reserved001,GRM31CR71E225KA88L,AC1,allocated only,0,HOLD
+Supervisor,U2202,1,Supervisor,STM32G474RET6,Supervisor.U2202,reroute,0,HOLD
+Supervisor,C2203,1,Supervisor,GRM21BR61C475KA73L,Supervisor.C2203,reroute,0,HOLD
+Supervisor,C2204,1,Supervisor,GRM21BR61C475KA73L,Supervisor.C2204,reroute,0,HOLD
+Supervisor,U2206,1,Supervisor,TPS3808G33DBVR,Supervisor.U2206,reroute,0,HOLD
+Supervisor,C2206,1,Supervisor,GRM188R71C104KA01D,Supervisor.C2206,reroute,0,HOLD
+Supervisor,R2206,1,Supervisor,RC0603FR-0710KL,Supervisor.R2206,reroute,0,HOLD
+Supervisor,C2207,1,Supervisor,GRM188R71C104KA01D,Supervisor.C2207,reroute,0,HOLD
+Supervisor,U2207,1,Supervisor,SN74LVC1G04DBVR,Supervisor.U2207,reroute,0,HOLD
+Supervisor,C2208,1,Supervisor,GRM188R71C104KA01D,Supervisor.C2208,reroute,0,HOLD
+Supervisor,X2201,1,Supervisor,ASE-8.000MHZ-LC-T,Supervisor.X2201,reroute,0,HOLD
+Supervisor,C2209,1,Supervisor,GRM188R71C104KA01D,Supervisor.C2209,reroute,0,HOLD
+Supervisor,R2209,1,Supervisor,RC0603FR-0733RL,Supervisor.R2209,reroute,0,HOLD
+Supervisor,C2210,1,Supervisor,GRM188R71C104KA01D,Supervisor.C2210,reroute,0,HOLD
+Supervisor,C2211,1,Supervisor,GRM188R71C104KA01D,Supervisor.C2211,reroute,0,HOLD
+Supervisor,C2212,1,Supervisor,GRM188R71C104KA01D,Supervisor.C2212,reroute,0,HOLD
+Supervisor,C2213,1,Supervisor,GRM188R71C104KA01D,Supervisor.C2213,reroute,0,HOLD
+Supervisor,C2214,1,Supervisor,GRM188R71C104KA01D,Supervisor.C2214,reroute,0,HOLD
+Supervisor,C2215,1,Supervisor,GRM21BR61C475KA73L,Supervisor.C2215,reroute,0,HOLD
+Supervisor,R2215,1,Supervisor,RC0603JR-070RL,Supervisor.R2215,reroute,0,HOLD
+Supervisor,C2216,1,Supervisor,GRM188R71C104KA01D,Supervisor.C2216,reroute,0,HOLD
+Supervisor,C2217,1,Supervisor,GRM188R61C105KA12D,Supervisor.C2217,reroute,0,HOLD
+Supervisor,R2216,1,Supervisor,RC0603FR-0710KL,Supervisor.R2216,reroute,0,HOLD
+Supervisor,R2217,1,Supervisor,RC0603FR-0710KL,Supervisor.R2217,reroute,0,HOLD
+Supervisor,R2218,1,Supervisor,RC0603FR-0710KL,Supervisor.R2218,reroute,0,HOLD
+Supervisor,R2220,1,Supervisor,RC0603FR-074K7L,Supervisor.R2220,reroute,0,HOLD
+Supervisor,R2221,1,Supervisor,RC0603FR-074K7L,Supervisor.R2221,reroute,0,HOLD
+Supervisor,R2222,1,Supervisor,RC0603FR-071KL,Supervisor.R2222,reroute,0,HOLD
+Supervisor,R2223,1,Supervisor,RC0603FR-071KL,Supervisor.R2223,reroute,0,HOLD
+Supervisor,R2224,1,Supervisor,RC0603FR-071KL,Supervisor.R2224,reroute,0,HOLD
+Supervisor,R2225,1,Supervisor,RC0603FR-0710KL,Supervisor.R2225,reroute,0,HOLD
+Supervisor,R2226,1,Supervisor,RC0603FR-0710KL,Supervisor.R2226,reroute,0,HOLD
+Supervisor,U2607,1,Supervisor,ISO1410DWR,Supervisor.U2607,reroute,0,HOLD
+Supervisor,C2607,1,Supervisor,GRM188R71C104KA01D,Supervisor.C2607,reroute,0,HOLD
+Supervisor,C2617,1,Supervisor,GRM188R71C104KA01D,Supervisor.C2617,reroute,0,HOLD
+Supervisor,C2627,1,Supervisor,GRM188R61C105KA12D,Supervisor.C2627,reroute,0,HOLD
+Supervisor,R2607,1,Supervisor,RC0603FR-0710KL,Supervisor.R2607,reroute,0,HOLD
+Supervisor,R2617,1,Supervisor,RC0603FR-0710KL,Supervisor.R2617,reroute,0,HOLD
+Supervisor,U2608,1,Supervisor,ISO1410DWR,Supervisor.U2608,reroute,0,HOLD
+Supervisor,C2608,1,Supervisor,GRM188R71C104KA01D,Supervisor.C2608,reroute,0,HOLD
+Supervisor,C2618,1,Supervisor,GRM188R71C104KA01D,Supervisor.C2618,reroute,0,HOLD
+Supervisor,C2628,1,Supervisor,GRM188R61C105KA12D,Supervisor.C2628,reroute,0,HOLD
+Supervisor,R2608,1,Supervisor,RC0603FR-0710KL,Supervisor.R2608,reroute,0,HOLD
+Supervisor,R2618,1,Supervisor,RC0603FR-0710KL,Supervisor.R2618,reroute,0,HOLD
+Supervisor,U2201,1,Supervisor,ISO1042DWR,Supervisor.U2201,reroute,0,HOLD
+Supervisor,R1201,1,Supervisor,RC1206FR-07120RL,Supervisor.R1201,reroute,0,HOLD
+Supervisor,C1201,1,Supervisor,GRM188R71C104KA01D,Supervisor.C1201,reroute,0,HOLD
+Supervisor,C1202,1,Supervisor,GRM188R61C105KA12D,Supervisor.C1202,reroute,0,HOLD
+Supervisor,C1203,1,Supervisor,GRM188R71C104KA01D,Supervisor.C1203,reroute,0,HOLD
+Supervisor,R2630,1,Supervisor,RC0603FR-0710KL,Supervisor.R2630,reroute,0,HOLD
+Supervisor,R2631,1,Supervisor,RC0603FR-0710KL,Supervisor.R2631,reroute,0,HOLD
+Supervisor,R2632,1,Supervisor,RC0603FR-0710KL,Supervisor.R2632,reroute,0,HOLD
+Supervisor,R2633,1,Supervisor,RC0603FR-0710KL,Supervisor.R2633,reroute,0,HOLD
+Supervisor,R2634,1,Supervisor,RC0603FR-0710KL,Supervisor.R2634,reroute,0,HOLD
+Supervisor,R2635,1,Supervisor,RC0603FR-0710KL,Supervisor.R2635,reroute,0,HOLD
+Supervisor,C2630,1,Supervisor,GRM188R71H103KA01D,Supervisor.C2630,reroute,0,HOLD
+Supervisor,C2631,1,Supervisor,GRM188R71H103KA01D,Supervisor.C2631,reroute,0,HOLD
+Supervisor,R3101,1,Supervisor,RC0603FR-07100RL,Supervisor.R3101,reroute,0,HOLD
+Supervisor,R3110,1,Supervisor,RC0603FR-0710KL,Supervisor.R3110,reroute,0,HOLD
+Supervisor,R3111,1,Supervisor,RC0603FR-0710KL,Supervisor.R3111,reroute,0,HOLD
+Supervisor,R3112,1,Supervisor,RC0603FR-0710KL,Supervisor.R3112,reroute,0,HOLD
+Supervisor,R3113,1,Supervisor,RC0603FR-0710KL,Supervisor.R3113,reroute,0,HOLD
+Supervisor,R3114,1,Supervisor,RC0603FR-0710KL,Supervisor.R3114,reroute,0,HOLD
+Supervisor,R3115,1,Supervisor,RC0603FR-0710KL,Supervisor.R3115,reroute,0,HOLD
+Supervisor,R3116,1,Supervisor,RC0603FR-0710KL,Supervisor.R3116,reroute,0,HOLD
+Supervisor,R3117,1,Supervisor,RC0603FR-0710KL,Supervisor.R3117,reroute,0,HOLD
+Supervisor,U3101,1,Supervisor,SN74LVC1G123DCUR,Supervisor.U3101,reroute,0,HOLD
+Supervisor,C3101,1,Supervisor,GRM188R71C104KA01D,Supervisor.C3101,reroute,0,HOLD
+Supervisor,C3112,1,Supervisor,GRM188R71H103KA01D,Supervisor.C3112,reroute,0,HOLD
+Supervisor,R3102,1,Supervisor,RC0603FR-0747KL,Supervisor.R3102,reroute,0,HOLD
+Supervisor,U3115,1,Supervisor,SN74LVC1G11DBVR,Supervisor.U3115,reroute,0,HOLD
+Supervisor,C3115,1,Supervisor,GRM188R71C104KA01D,Supervisor.C3115,reroute,0,HOLD
+Supervisor,U3116,1,Supervisor,SN74LVC1G97DBVR,Supervisor.U3116,reroute,0,HOLD
+Supervisor,C3116,1,Supervisor,GRM188R71C104KA01D,Supervisor.C3116,reroute,0,HOLD
+Supervisor,U3117,1,Supervisor,SN74LVC1G11DBVR,Supervisor.U3117,reroute,0,HOLD
+Supervisor,C3117,1,Supervisor,GRM188R71C104KA01D,Supervisor.C3117,reroute,0,HOLD
+Supervisor,U3118,1,Supervisor,SN74LVC2G74DCUR,Supervisor.U3118,reroute,0,HOLD
+Supervisor,C3118,1,Supervisor,GRM188R71C104KA01D,Supervisor.C3118,reroute,0,HOLD
+Supervisor,U3102,1,Supervisor,SN74LVC1G11DBVR,Supervisor.U3102,reroute,0,HOLD
+Supervisor,C3102,1,Supervisor,GRM188R71C104KA01D,Supervisor.C3102,reroute,0,HOLD
+Supervisor,U3103,1,Supervisor,SN74LVC1G11DBVR,Supervisor.U3103,reroute,0,HOLD
+Supervisor,C3103,1,Supervisor,GRM188R71C104KA01D,Supervisor.C3103,reroute,0,HOLD
+Supervisor,U3104,1,Supervisor,SN74LVC1G11DBVR,Supervisor.U3104,reroute,0,HOLD
+Supervisor,C3104,1,Supervisor,GRM188R71C104KA01D,Supervisor.C3104,reroute,0,HOLD
+Supervisor,U3105,1,Supervisor,SN74LVC1G11DBVR,Supervisor.U3105,reroute,0,HOLD
+Supervisor,C3105,1,Supervisor,GRM188R71C104KA01D,Supervisor.C3105,reroute,0,HOLD
+Supervisor,U3106,1,Supervisor,SN74LVC2G74DCUR,Supervisor.U3106,reroute,0,HOLD
+Supervisor,C3106,1,Supervisor,GRM188R71C104KA01D,Supervisor.C3106,reroute,0,HOLD
+Supervisor,U3107,1,Supervisor,SN74LVC2G74DCUR,Supervisor.U3107,reroute,0,HOLD
+Supervisor,C3107,1,Supervisor,GRM188R71C104KA01D,Supervisor.C3107,reroute,0,HOLD
+Supervisor,U3108,1,Supervisor,SN74LVC1G11DBVR,Supervisor.U3108,reroute,0,HOLD
+Supervisor,C3108,1,Supervisor,GRM188R71C104KA01D,Supervisor.C3108,reroute,0,HOLD
+Supervisor,U3109,1,Supervisor,SN74LVC1G11DBVR,Supervisor.U3109,reroute,0,HOLD
+Supervisor,C3109,1,Supervisor,GRM188R71C104KA01D,Supervisor.C3109,reroute,0,HOLD
+Supervisor,U3110,1,Supervisor,SN74LVC1G11DBVR,Supervisor.U3110,reroute,0,HOLD
+Supervisor,C3110,1,Supervisor,GRM188R71C104KA01D,Supervisor.C3110,reroute,0,HOLD
+Supervisor,U3113,1,Supervisor,SN74LVC1G11DBVR,Supervisor.U3113,reroute,0,HOLD
+Supervisor,C3113,1,Supervisor,GRM188R71C104KA01D,Supervisor.C3113,reroute,0,HOLD
+Supervisor,U3114,1,Supervisor,SN74LVC1G11DBVR,Supervisor.U3114,reroute,0,HOLD
+Supervisor,C3114,1,Supervisor,GRM188R71C104KA01D,Supervisor.C3114,reroute,0,HOLD
+Supervisor,R3130,1,Supervisor,RC0603FR-0710KL,Supervisor.R3130,reroute,0,HOLD
+Supervisor,R3131,1,Supervisor,RC0603FR-0710KL,Supervisor.R3131,reroute,0,HOLD
+Supervisor,R3132,1,Supervisor,RC0603FR-0710KL,Supervisor.R3132,reroute,0,HOLD
+Supervisor,R3133,1,Supervisor,RC0603FR-0710KL,Supervisor.R3133,reroute,0,HOLD
+Supervisor,R3140,1,Supervisor,RC0603FR-0710KL,Supervisor.R3140,reroute,0,HOLD
+Supervisor,R3141,1,Supervisor,RC0603FR-0710KL,Supervisor.R3141,reroute,0,HOLD
+Supervisor,R3142,1,Supervisor,RC0603FR-0710KL,Supervisor.R3142,reroute,0,HOLD
+Supervisor,R3201,1,Supervisor,RC0603FR-07100RL,Supervisor.R3201,reroute,0,HOLD
+Supervisor,R3210,1,Supervisor,RC0603FR-0710KL,Supervisor.R3210,reroute,0,HOLD
+Supervisor,R3211,1,Supervisor,RC0603FR-0710KL,Supervisor.R3211,reroute,0,HOLD
+Supervisor,R3212,1,Supervisor,RC0603FR-0710KL,Supervisor.R3212,reroute,0,HOLD
+Supervisor,R3213,1,Supervisor,RC0603FR-0710KL,Supervisor.R3213,reroute,0,HOLD
+Supervisor,R3214,1,Supervisor,RC0603FR-0710KL,Supervisor.R3214,reroute,0,HOLD
+Supervisor,R3215,1,Supervisor,RC0603FR-0710KL,Supervisor.R3215,reroute,0,HOLD
+Supervisor,R3216,1,Supervisor,RC0603FR-0710KL,Supervisor.R3216,reroute,0,HOLD
+Supervisor,R3217,1,Supervisor,RC0603FR-0710KL,Supervisor.R3217,reroute,0,HOLD
+Supervisor,U3201,1,Supervisor,SN74LVC1G123DCUR,Supervisor.U3201,reroute,0,HOLD
+Supervisor,C3201,1,Supervisor,GRM188R71C104KA01D,Supervisor.C3201,reroute,0,HOLD
+Supervisor,C3212,1,Supervisor,GRM188R71H103KA01D,Supervisor.C3212,reroute,0,HOLD
+Supervisor,R3202,1,Supervisor,RC0603FR-0747KL,Supervisor.R3202,reroute,0,HOLD
+Supervisor,U3215,1,Supervisor,SN74LVC1G11DBVR,Supervisor.U3215,reroute,0,HOLD
+Supervisor,C3215,1,Supervisor,GRM188R71C104KA01D,Supervisor.C3215,reroute,0,HOLD
+Supervisor,U3216,1,Supervisor,SN74LVC1G97DBVR,Supervisor.U3216,reroute,0,HOLD
+Supervisor,C3216,1,Supervisor,GRM188R71C104KA01D,Supervisor.C3216,reroute,0,HOLD
+Supervisor,U3217,1,Supervisor,SN74LVC1G11DBVR,Supervisor.U3217,reroute,0,HOLD
+Supervisor,C3217,1,Supervisor,GRM188R71C104KA01D,Supervisor.C3217,reroute,0,HOLD
+Supervisor,U3218,1,Supervisor,SN74LVC2G74DCUR,Supervisor.U3218,reroute,0,HOLD
+Supervisor,C3218,1,Supervisor,GRM188R71C104KA01D,Supervisor.C3218,reroute,0,HOLD
+Supervisor,U3202,1,Supervisor,SN74LVC1G11DBVR,Supervisor.U3202,reroute,0,HOLD
+Supervisor,C3202,1,Supervisor,GRM188R71C104KA01D,Supervisor.C3202,reroute,0,HOLD
+Supervisor,U3203,1,Supervisor,SN74LVC1G11DBVR,Supervisor.U3203,reroute,0,HOLD
+Supervisor,C3203,1,Supervisor,GRM188R71C104KA01D,Supervisor.C3203,reroute,0,HOLD
+Supervisor,U3204,1,Supervisor,SN74LVC1G11DBVR,Supervisor.U3204,reroute,0,HOLD
+Supervisor,C3204,1,Supervisor,GRM188R71C104KA01D,Supervisor.C3204,reroute,0,HOLD
+Supervisor,U3205,1,Supervisor,SN74LVC1G11DBVR,Supervisor.U3205,reroute,0,HOLD
+Supervisor,C3205,1,Supervisor,GRM188R71C104KA01D,Supervisor.C3205,reroute,0,HOLD
+Supervisor,U3206,1,Supervisor,SN74LVC2G74DCUR,Supervisor.U3206,reroute,0,HOLD
+Supervisor,C3206,1,Supervisor,GRM188R71C104KA01D,Supervisor.C3206,reroute,0,HOLD
+Supervisor,U3207,1,Supervisor,SN74LVC2G74DCUR,Supervisor.U3207,reroute,0,HOLD
+Supervisor,C3207,1,Supervisor,GRM188R71C104KA01D,Supervisor.C3207,reroute,0,HOLD
+Supervisor,U3208,1,Supervisor,SN74LVC1G11DBVR,Supervisor.U3208,reroute,0,HOLD
+Supervisor,C3208,1,Supervisor,GRM188R71C104KA01D,Supervisor.C3208,reroute,0,HOLD
+Supervisor,U3209,1,Supervisor,SN74LVC1G11DBVR,Supervisor.U3209,reroute,0,HOLD
+Supervisor,C3209,1,Supervisor,GRM188R71C104KA01D,Supervisor.C3209,reroute,0,HOLD
+Supervisor,U3210,1,Supervisor,SN74LVC1G11DBVR,Supervisor.U3210,reroute,0,HOLD
+Supervisor,C3210,1,Supervisor,GRM188R71C104KA01D,Supervisor.C3210,reroute,0,HOLD
+Supervisor,U3213,1,Supervisor,SN74LVC1G11DBVR,Supervisor.U3213,reroute,0,HOLD
+Supervisor,C3213,1,Supervisor,GRM188R71C104KA01D,Supervisor.C3213,reroute,0,HOLD
+Supervisor,U3214,1,Supervisor,SN74LVC1G11DBVR,Supervisor.U3214,reroute,0,HOLD
+Supervisor,C3214,1,Supervisor,GRM188R71C104KA01D,Supervisor.C3214,reroute,0,HOLD
+Supervisor,R3230,1,Supervisor,RC0603FR-0710KL,Supervisor.R3230,reroute,0,HOLD
+Supervisor,R3231,1,Supervisor,RC0603FR-0710KL,Supervisor.R3231,reroute,0,HOLD
+Supervisor,R3232,1,Supervisor,RC0603FR-0710KL,Supervisor.R3232,reroute,0,HOLD
+Supervisor,R3233,1,Supervisor,RC0603FR-0710KL,Supervisor.R3233,reroute,0,HOLD
+Supervisor,R3240,1,Supervisor,RC0603FR-0710KL,Supervisor.R3240,reroute,0,HOLD
+Supervisor,R3241,1,Supervisor,RC0603FR-0710KL,Supervisor.R3241,reroute,0,HOLD
+Supervisor,R3242,1,Supervisor,RC0603FR-0710KL,Supervisor.R3242,reroute,0,HOLD
+Supervisor,U2101,1,Supervisor,ISO7741DWR,Supervisor.U2101,reroute,0,HOLD
+Supervisor,C2101,1,Supervisor,GRM188R71C104KA01D,Supervisor.C2101,reroute,0,HOLD
+Supervisor,C2102,1,Supervisor,GRM188R71C104KA01D,Supervisor.C2102,reroute,0,HOLD
+Supervisor,U2102,1,Supervisor,ISO7720FDWVR,Supervisor.U2102,reroute,0,HOLD
+Supervisor,C2103,1,Supervisor,GRM188R71C104KA01D,Supervisor.C2103,reroute,0,HOLD
+Supervisor,C2104,1,Supervisor,GRM188R71C104KA01D,Supervisor.C2104,reroute,0,HOLD
+Supervisor,R2105,1,Supervisor,RC0603FR-0710KL,Supervisor.R2105,reroute,0,HOLD
+Supervisor,R2106,1,Supervisor,RC0603FR-0710KL,Supervisor.R2106,reroute,0,HOLD
+Supervisor,C2110,1,Supervisor,GRM21BR61C475KA73L,Supervisor.C2110,reroute,0,HOLD
+Supervisor,C2111,1,Supervisor,GRM21BR61C475KA73L,Supervisor.C2111,reroute,0,HOLD
+Supervisor,U2103,1,Supervisor,MCP3204-BI/SL,Supervisor.U2103,reroute,0,HOLD
+Supervisor,C2112,1,Supervisor,GRM188R71C104KA01D,Supervisor.C2112,reroute,0,HOLD
+Supervisor,C2113,1,Supervisor,GRM188R61C105KA12D,Supervisor.C2113,reroute,0,HOLD
+Supervisor,R2113,1,Supervisor,RC0603FR-07100KL,Supervisor.R2113,reroute,0,HOLD
+Supervisor,U2120,1,Supervisor,INA241A3DGKR,Supervisor.U2120,reroute,0,HOLD
+Supervisor,C2120,1,Supervisor,GRM188R71C104KA01D,Supervisor.C2120,reroute,0,HOLD
+Supervisor,C2121,1,Supervisor,GRM188R71C104KA01D,Supervisor.C2121,reroute,0,HOLD
+Supervisor,U2122,1,Supervisor,INA241A3DGKR,Supervisor.U2122,reroute,0,HOLD
+Supervisor,C2122,1,Supervisor,GRM188R71C104KA01D,Supervisor.C2122,reroute,0,HOLD
+Supervisor,R2153,1,Supervisor,PLT0805Z9532LST1,Supervisor.R2153,reroute,0,HOLD
+Supervisor,R2154,1,Supervisor,PLT0805Z9532LST1,Supervisor.R2154,reroute,0,HOLD
+Supervisor,R2155,1,Supervisor,PLT0805Z1002LST1,Supervisor.R2155,reroute,0,HOLD
+Supervisor,U2104,1,Supervisor,TLV3202AIDGKR,Supervisor.U2104,reroute,0,HOLD
+Supervisor,C2151,1,Supervisor,GRM188R71C104KA01D,Supervisor.C2151,reroute,0,HOLD
+Supervisor,R2160,1,Supervisor,TNPW08053322BEEA,Supervisor.R2160,reroute,0,HOLD
+Supervisor,R2161,1,Supervisor,TNPW08051003BEEA,Supervisor.R2161,reroute,0,HOLD
+Supervisor,R2162,1,Supervisor,TNPW08055052BEEA,Supervisor.R2162,reroute,0,HOLD
+Supervisor,R2163,1,Supervisor,TNPW08051003BEEA,Supervisor.R2163,reroute,0,HOLD
+ClockHead,X3801,1,S18,ASE 10MHz 3V3,ClockHead.X3801,verify launches,0,HOLD
+ClockHead,C3805,1,S18,100n X7R,ClockHead.C3805,verify launches,0,HOLD
+ClockHead,C3807,1,S18,4u7 X7R,ClockHead.C3807,verify launches,0,HOLD
+ClockHead,U3805,1,S18,74HC390D,ClockHead.U3805,verify launches,0,HOLD
+ClockHead,R3803,1,S18,10k 1%,ClockHead.R3803,verify launches,0,HOLD
+ClockHead,C3804,1,S18,100n X7R,ClockHead.C3804,verify launches,0,HOLD
+ClockHead,U3801,1,S18,ISO1450DW,ClockHead.U3801,verify launches,0,HOLD
+ClockHead,C3801,1,S18,100n X7R,ClockHead.C3801,verify launches,0,HOLD
+ClockHead,C3802,1,S18,100n X7R,ClockHead.C3802,verify launches,0,HOLD
+ClockHead,C3803,1,S18,1u X7R,ClockHead.C3803,verify launches,0,HOLD
+ClockHead,C3806,1,S18,10u X7R,ClockHead.C3806,verify launches,0,HOLD
+ClockHead,R3801,1,S18,120R 1% 0.5W,ClockHead.R3801,verify launches,0,HOLD
+Access,WIT-A,0,R2,RFQ,Harness.HeadProof,included in service ports,0,HOLD
+Access,WIT-B,0,R2,RFQ,Harness.HeadProof,included in service ports,0,HOLD
+Integration,Harness.HeadFace,1,RFQ,J9106 J93011 equivalent force and signal set incl clock insert,Harness.HeadFace,allowance,0,HOLD
+Integration,Harness.Head,1,RFQ,Controller and panel wiring incl protected bank bars Kelvin and clock fanout to head face,Harness.Head,allowance,0,HOLD
+Integration,Harness.HeadProof,1,RFQ,Guarded measurement points for bank cans rails selector and each head store. Excludes instruments,Harness.HeadProof,allowance,0,HOLD
+Integration,Harness.ACsignals,1,RFQ,J404 24-way and J405 two-way mating sets with 52 contacts guarded boots and segregated tails,Harness.ACsignals,allowance,0,HOLD
+Integration,Harness.ACpower,1,RFQ,J401 protected DC mating set both ends incl lugs boots and tails,Harness.ACpower,allowance,0,HOLD
+Integration,Harness.AClocal,1,RFQ,Captive inverter outlet pick-up dry branch cable remote and local lead ends. U90072 separate,Harness.AClocal,allowance,0,HOLD
+Integration,Host.Head,1,RFQ,Shared rail and protection hosts including launch web and isolated supports outside Supervisor ClockHead and Carrier,Host.Head,allowance,0,HOLD
+Integration,Host.AC,1,RFQ,Isolated control host supports and AC separation barriers inside lid. Excludes measurement electronics,Host.AC,allowance,0,HOLD
+Integration,Head.Bank,1,RFQ,Notched can carrier H23 and six individual restraints beyond H17 H21 H22,Head.Bank,allowance,0,HOLD
+Integration,Head.Blank,1,RFQ,M3501 compact-only pod key blank distinct from transit G07. Proof switches in Panel,Head.Blank,allowance,0,HOLD
+Integration,AC.Select,1,RFQ,Physical compact 450 W selector and independent actual setting readback beyond J404 isolated channels,AC.Select,allowance,0,HOLD
+Integration,AC.Shock,1,RFQ,Downstream shock and branch overcurrent hardware with test function separate from electronic limiter and J90002,AC.Shock,allowance,0,HOLD
+Integration,Transfer.Mechanics,1,RFQ,Revised cold leadframe and seat Cincon pad and spreader five Carrier leads and M2503 rear grip and vent guard,Transfer.Mechanics,allowance,0,HOLD
