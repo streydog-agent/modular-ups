@@ -1010,11 +1010,11 @@ SharedStation,R7811,3,178k,1=HV_LOCAL 2=BridgeGuardB/MID,0,HOLD
 SharedStation,R7812,3,137k,1=BridgeGuardB/MID 2=BridgeGuardB/TAP,0,HOLD
 SharedStation,R7813,3,20k,1=BridgeGuardB/TAP 2=STN_RET_HIGH_CURRENT,0,HOLD
 SharedStation,R7821,3,2R2,1=BridgeGuardA/G_H 2=BridgeGuardA/GATE,0,HOLD
-SharedStation,R7822,3,2R2,1=BridgeGuardA/G_L 2=BridgeGuardA/GATE,0,HOLD
+SharedStation,R7822,3,24R9,1=BridgeGuardA/G_L 2=BridgeGuardA/GATE,0,HOLD
 SharedStation,R7823,3,10k,1=BridgeGuardA/GATE 2=STN_RET_HIGH_CURRENT,0,HOLD
 SharedStation,R7824,3,10k,1=BridgeGuardA/PULSE 2=STN_RET_HIGH_CURRENT,0,HOLD
 SharedStation,R7831,3,2R2,1=BridgeGuardB/G_H 2=BridgeGuardB/GATE,0,HOLD
-SharedStation,R7832,3,2R2,1=BridgeGuardB/G_L 2=BridgeGuardB/GATE,0,HOLD
+SharedStation,R7832,3,24R9,1=BridgeGuardB/G_L 2=BridgeGuardB/GATE,0,HOLD
 SharedStation,R7833,3,10k,1=BridgeGuardB/GATE 2=STN_RET_HIGH_CURRENT,0,HOLD
 SharedStation,R7834,3,10k,1=BridgeGuardB/PULSE 2=STN_RET_HIGH_CURRENT,0,HOLD
 SharedStation,R8221,3,3k92,1=BridgeCore/CMD_CHOP 2=BridgeCore/CMD_F,0,HOLD

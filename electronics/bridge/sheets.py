@@ -216,7 +216,7 @@ def guard(side):
     s.nfet(9,n,go,fault,G,'Pull down only after arm. Retire three legacy pullups')
     s.r(10,n+24,'10k','V3V3',fault,'Positive trip at X9620, biased on receiver side')
 
-    s.section(393,'06    /    One 12.08 µs pulse for a first hard overvoltage only. Distinct driver, MOSFET, lands and clamped recirculation on this side.')
+    s.section(393,f'06    /    One 12.08 µs pulse on a first hard overvoltage. R{d+1} 2R2 turn-on, R{d+2} 24R9 turn-off. Require measured 50–200 ns fall at the isolated launch.')
     s.put(0,'U'+str(n+6),'LTC6993-1','LTC6993HS6-1#TRPBF','TSOT-23-6',
           'Non-retriggerable positive pulse. DIV code zero',
           'TRIG GND SET DIV V+ OUT',['FIRED',G,'SET',G,'VKEEP','PULSE'],url=ADI,ins=(1,),outs=(6,))
@@ -227,7 +227,8 @@ def guard(side):
     s.bypass(3,d+1,'VDR',y=22)
     s.c(4,d+2,'4u7 25V','C0805C475K3RACTU','VDR')
     s.r(5,d+1,'2R2','G_H','GATE','Pulse turn-on','0805')
-    s.r(6,d+2,'2R2','G_L','GATE','Pulse turn-off','0805')
+    s.r(6,d+2,'24R9','G_L','GATE','Turn-off 50–200 ns. Require ±1% installed','0805',
+        mpn='CRCW080524R9FKEA',url='https://www.vishay.com/doc?20035')
     s.r(7,d+3,'10k','GATE',G,'Passive gate off')
     s.power(8,7801+ch,'GATE','DUMP_D_'+side,G,'Independent dump pass device')
     s.put(9,'D'+str(n+2),'STPS5H100B','STPS5H100B-TR','DPAK',

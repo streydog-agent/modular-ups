@@ -81,6 +81,7 @@ def mechanical(index):
             f'U{a+7}':f'FAST FIRED {G} FRESH VKEEP',
             f'U{a+9}':f'BR_PK1 BR_PK2 PK_OK {G} BR_BREAK_{h} BR_BREAK_{h} BR_BREAK_{h} VKEEP',
             f'U{d+1}':f'VDR G_H G_L {G} {G} PULSE',
+            f'R{d+1}':'G_H GATE',f'R{d+2}':'G_L GATE',
             f'D{a+2}':f'NC HV_LOCAL DUMP_D_{h}',f'J{d+3}':'HV_LOCAL',f'J{d+4}':'DUMP_D_'+h,
             f'Q{7801+col}':f'{G} {G} {G} GATE DUMP_D_{h}',f'RD{7801+col}':'HV_LOCAL DUMP_D_'+h,
             f'D{99310+10*col}':'BR_BREAK_A BR_BREAK_B BR_STOP_'+str(1+col),
@@ -114,6 +115,11 @@ def package():
     assert {r for r,x in data.items() if x['Action']=='DNP'}=={'R7804','R7814','R90161','R90168','R90184'}
     counts=Counter(x['Action'] for x in data.values())
     assert counts['RETUNE']==7 and counts['PORT']==18
+    for d in (7820,7830):
+        rise,fall = (bom['R'+str(d+k)] for k in (1,2))
+        assert (rise['Value'],rise['Candidate_MPN'])==('2R2','RC0805FR-072R2L')
+        assert (fall['Value'],fall['Candidate_MPN'])==('24R9','CRCW080524R9FKEA')
+        assert rise['Package']==fall['Package']=='0805'
     seats = {r['ref'] for r in read(EL.parent/'mechanical/reports/StationCoverage.csv')}
     trial = {r['member'] for r in read(EL.parent/'mechanical/materials/reports/Damping.csv')
              if r['stock']=='GYC1K560MCW1GS'}

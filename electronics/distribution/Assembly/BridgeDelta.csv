@@ -194,11 +194,11 @@ Power,R7812,Power,3M548 matched,SUPERSEDE,RT0603BRD07137KL,3,BridgeGuardB,Second
 Power,R7813,Power,400k matched,SUPERSEDE,RT0603BRD0720KL,3,BridgeGuardB,1:16.75 nominal,HOLD
 Power,R7814,Power,10k,DNP,,0,Assembly,No legacy clear pull-up to either external release edge,HOLD
 Power,R7821,Power,2R2,SUPERSEDE,RC0805FR-072R2L,3,BridgeGuardA,Pulse turn-on,HOLD
-Power,R7822,Power,2R2,SUPERSEDE,RC0805FR-072R2L,3,BridgeGuardA,Pulse turn-off,HOLD
+Power,R7822,Power,2R2,SUPERSEDE,CRCW080524R9FKEA,3,BridgeGuardA,Turn-off 50–200 ns. Require ±1% installed,HOLD
 Power,R7823,Power,10k,SUPERSEDE,RC0603FR-0710KL,3,BridgeGuardA,Passive gate off,HOLD
 Power,R7824,Power,10k,SUPERSEDE,RC0603FR-0710KL,3,BridgeGuardA,No trigger on floating input,HOLD
 Power,R7831,,,ADD,RC0805FR-072R2L,3,BridgeGuardB,Pulse turn-on,HOLD
-Power,R7832,,,ADD,RC0805FR-072R2L,3,BridgeGuardB,Pulse turn-off,HOLD
+Power,R7832,,,ADD,CRCW080524R9FKEA,3,BridgeGuardB,Turn-off 50–200 ns. Require ±1% installed,HOLD
 Power,R7833,,,ADD,RC0603FR-0710KL,3,BridgeGuardB,Passive gate off,HOLD
 Power,R7834,,,ADD,RC0603FR-0710KL,3,BridgeGuardB,No trigger on floating input,HOLD
 Power,R99000,,,ADD,RC0603FR-0710KL,3,BridgeGuardA,High UVLO input. POR applies,HOLD
