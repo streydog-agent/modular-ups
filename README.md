@@ -1,10 +1,10 @@
 # Modular UPS · Compact three-module system
 
-**Compact design review** · [Schematic index and board map](electronics/drawings/README.md) · [Battery station](electronics/drawings/SharedStation-Schematic.pdf) · [Controller](electronics/drawings/SharedHead-Schematic.pdf) · [Six PCB designs](electronics/drawings/Boards-Schematic.pdf)
+**[Start here — AGENTS.md](AGENTS.md#current-priority)** · Use `main` for the compact design. Begin with [#6, bound one hot converter leg's peak current versus pulse duration](https://github.com/streydog-agent/modular-ups/issues/6). [Parallel assignments](AGENTS.md#first-batch) · [Handoff](docs/handoff.md) · [Power decisions](https://github.com/streydog-agent/modular-ups/issues/90)
 
-**Compact design review** · [Findings and recommendations](docs/architecture-review.md) · [Interface register](docs/interfaces.csv) · [Orchestration rules](AGENTS.md) · [Resume here](docs/handoff.md)
+**Schematics** · [Schematic index and board map](electronics/drawings/README.md) · [Battery station](electronics/drawings/SharedStation-Schematic.pdf) · [Controller](electronics/drawings/SharedHead-Schematic.pdf) · [Six PCB designs](electronics/drawings/Boards-Schematic.pdf)
 
-[Roadmap to the prototype](docs/roadmap.md) · [Ready for offline work](https://github.com/streydog-agent/modular-ups/issues?q=is%3Aissue+is%3Aopen+label%3Aagent-ready) · [Current release decisions](docs/Signoff.csv)
+[Roadmap](docs/roadmap.md) · [Schematic freeze](https://github.com/streydog-agent/modular-ups/issues/89) · [Architecture review](docs/architecture-review.md) · [Interfaces](docs/interfaces.csv) · [Release decisions](docs/Signoff.csv)
 
 The head has **one converter each for 12 V, 5 V, 3.3 V and 10.5 V** for the entire three-station kit. All three stations keep their battery-specific 48 V boost stage and two boards. There are no separate safety supplies. The new P2 bus negative is permanent. **K90011 is removed.** Both battery contactors still switch both poles.
 
@@ -66,4 +66,4 @@ Carrier includes the routed wide-input replacement and its separate enable. The 
 * **Controls** · [Firmware guide](firmware/README.md) · [Phase timing](firmware/sync/Timing.svg) · [Board connections](firmware/sync/Pairs.csv)
 * **Offline checks** · Run `make check` from the repository root. See [tool setup and verification](docs/workflow.md#offline-checks) for the full suite.
 
-The accepted design on `main` includes the fuse bay, four shared rails and first-position startup. [Branch workflow and earlier designs](docs/workflow.md) · [GitHub issues](https://github.com/streydog-agent/modular-ups/issues)
+The merged design on `main` is the engineering baseline. The Power simplifications are still under review. [Branch workflow and earlier designs](docs/workflow.md) · [GitHub issues](https://github.com/streydog-agent/modular-ups/issues)

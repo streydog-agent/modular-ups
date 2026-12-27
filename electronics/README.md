@@ -1,6 +1,6 @@
 # Electronics · DP2
 
-**Compact design review** · [Schematic index and board map](drawings/README.md) · [Battery station](drawings/SharedStation-Schematic.pdf) · [Controller](drawings/SharedHead-Schematic.pdf) · [Six PCB designs](drawings/Boards-Schematic.pdf)
+**[Review order on main](../AGENTS.md#current-priority)** · [Schematic index and board map](drawings/README.md) · [Battery station](drawings/SharedStation-Schematic.pdf) · [Controller](drawings/SharedHead-Schematic.pdf) · [Six PCB designs](drawings/Boards-Schematic.pdf)
 
 **Engineering HOLD.** No procurement, fabrication, assembly, battery connection, clock admission or powered testing. Keep JP602, R535, R546, R8405 and R8408 open. KiCad DNP flags alone do not remove paste apertures.
 

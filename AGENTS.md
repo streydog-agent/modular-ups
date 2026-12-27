@@ -2,12 +2,33 @@
 
 Apply to this checkout and all subdirectories. The user's current instructions control scope. This file survives a context reset. Follow it even if earlier chat, temporary scripts and agent sessions have disappeared.
 
+## Current priority
+
+**Start from `main`. If asked to continue engineering, take [#6](https://github.com/streydog-agent/modular-ups/issues/6) first.** Determine the allowable peak current versus pulse duration for **one hot LM5170 boost leg**. Report the first limiting component or the exact missing rating. This offline task can start now from the existing design. The prerequisites for closing #6 apply to integration, not to this first calculation.
+
+This section sets the work order. Use [#90](https://github.com/streydog-agent/modular-ups/issues/90) for the owner's Power decisions, the assigned issue for acceptance criteria and [#89](https://github.com/streydog-agent/modular-ups/issues/89) for the schematic freeze. The [handoff](docs/handoff.md) records state. Historical study order, issue numbers and the sort order of GitHub results do not assign work. A specific user request or pause takes precedence.
+
+### First batch
+
+A single agent starts with #6. With authorized parallel work, launch #6 first and assign the other three independent checks against the **same main SHA**. These are the four `agent-ready` issues. Start with the evidence already in Git. Record assumptions explicitly where another result is pending.
+
+| Issue and owner | First offline output | Where it goes |
+|---|---|---|
+| [#6](https://github.com/streydog-agent/modular-ups/issues/6) · Power | Trace [U501](electronics/Power/Power.kicad_sch) and the [station changes](electronics/distribution/Assembly/README.md). Bound each leg's permissible current vs time over temperature using the [winding study](verification/magnetics/Station.md), switches, shunt, diode, clamp and copper. | Send provisional limits, temperatures and unknowns to #7 and #46 immediately. Then integrate the other results. |
+| [#44](https://github.com/streydog-agent/modular-ups/issues/44) · Metrology | Map shunts, sense polarity and fault coverage with and without M1, the proposed extra peak monitor. Identify blind or cancelling current paths. | Give #7 and #92 the measurement map and a failing example. |
+| [#7](https://github.com/streydog-agent/modular-ups/issues/7) · Analog | Audit the [IPK calculation](verification/outer-loop/Peak.csv) against TI conditions. Bound detection, gate delay and current rise. State where extrapolation prevents a guarantee. | Compare actual peak to #6 after #44. Give #46 the credible waveform and timing range. |
+| [#46](https://github.com/streydog-agent/modular-ups/issues/46) · Protection | Trace voltage limits by node and duration. Replay load rejection without active dumps using the issue's provisional cases, including loss of C502. | Rerun with #6 and #7 results and pass the cases to #47 for ripple and storage checks. |
+
+**First decision.** Compare permissible and actual stress on one population. Keep the 15 A phase, 17 A sum, 180 ns arrest, 1 µs OV response and 52.50 V ceiling as prior test assumptions. Do not raise limits or delete protection on that evidence alone. Preserve independent lower battery limits, signed reverse protection and fault containment. Station discharge bleeders are optional under [#5](https://github.com/streydog-agent/modular-ups/issues/5).
+
+**Handoff.** Report a reproducible table, sources and SHA, one adverse case, uncertainty and next owner. A failed bound or named data gap is useful. Return it before expanding scope. After the first batch reconcile #47 and the dependent checks in [the roadmap](docs/roadmap.md). Keep changes to circuitry, layout, manufacturing and powered work outside this opening batch. The previous broad campaign remains stopped.
+
 ## Start or resume
 
-1. Read [the handoff](docs/handoff.md), then the relevant decision in [the architecture review](docs/architecture-review.md) and the affected rows of [the interface register](docs/interfaces.csv). Check [requirements](docs/requirements.md) and [release decisions](docs/Signoff.csv) before interpreting a result.
+1. After reading the current priority above, read [the handoff](docs/handoff.md), then the relevant decision in [the architecture review](docs/architecture-review.md) and the affected rows of [the interface register](docs/interfaces.csv). Check [requirements](docs/requirements.md) and [release decisions](docs/Signoff.csv) before interpreting a result.
 2. Run `git status --short --branch`, `git rev-parse HEAD`, `git log -3 --oneline` and `git worktree list`. Compare to the handoff. Inspect changed and untracked paths before writing. Preserve interrupted work. Verify running jobs and current issue state from live evidence. A remembered session ID or open issue is insufficient.
 3. Restate the active user objective, scope, stop condition, branch, owner and next observable output. A pause survives compaction. Never restart a paused build campaign from the backlog. Resolve contradictory documents against the actual revision and flag discrepancies.
-4. The implementation baseline and cost study are different branches. Use the assigned base SHA. Put competing architectures on separate branches. Keep one current design per branch. Do not merge alternatives, publish a release or discard work without authority.
+4. Use `main` as the integration baseline. Keep `design/value-450` separate. Record the assigned base SHA. Put competing architectures on separate branches. Keep one current design per branch. Do not merge alternatives, publish a release or discard work without authority.
 
 ## Work in small slices
 

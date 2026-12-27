@@ -2,13 +2,13 @@
 
 [Hardware](../README.md) · [Roadmap](roadmap.md) · [Requirements](requirements.md) · [GitHub issues](https://github.com/streydog-agent/modular-ups/issues) · [Milestones](https://github.com/streydog-agent/modular-ups/milestones)
 
-Read [the orchestration rules](../AGENTS.md) and [current handoff](handoff.md) before assigning work. Use the specified base for this review. See the [architecture decisions](architecture-review.md) and [proposed boundaries](interfaces.csv).
+Start with the [current priority](../AGENTS.md#current-priority), then check the [handoff](handoff.md) and [interface register](interfaces.csv). Use [#89](https://github.com/streydog-agent/modular-ups/issues/89) for the review sequence and [#90](https://github.com/streydog-agent/modular-ups/issues/90) for the owner's Power decisions.
 
-The approved designs through `archive/module-one-start` are included in [the merge into main](https://github.com/streydog-agent/modular-ups/commit/e2383d4dfa187f7885ac43399f96b9e5738dad10). The comparisons below use fixed Git revisions so they still work after a branch moves.
+[Compact merge 90d8a96](https://github.com/streydog-agent/modular-ups/commit/90d8a960a001c3503e1e2a86bed97703c5ea5644) brought the working design, engineering studies, instructions and indexed schematics together on `main`. The comparisons below refer to specific earlier revisions.
 
 ## Active branches and archived designs
 
-Use `main` for the merged baseline, `design/compact-450` for ongoing design review and `design/value-450` for the separate cost experiment. Open the [drawing index](../electronics/drawings/README.md) on the same branch as the KiCad source. Each branch exports its own hierarchy. Do not copy a PDF across revisions.
+Use `main` for ongoing design review and integration. Record the exact tip for each assignment and branch from that revision for changes. `design/compact-450` has been merged. Its tip at [f7a4de0](https://github.com/streydog-agent/modular-ups/commit/f7a4de07226eeb312359a7489935e7971adab9f0) remains a reference. Keep `design/value-450` separate for cost experiments. Open the [drawing index](../electronics/drawings/README.md) at the same revision as the KiCad source. Do not copy PDFs across revisions.
 
 Merged experiments are preserved at the tags `archive/dp1`, `archive/dp2`, `archive/field-fuses`, `archive/aux-power`, `archive/shared-rails` and `archive/module-one-start`. Fetch with `git fetch origin --tags --prune`. For an isolated copy use `git worktree add --detach ../ups-history archive/dp1`. For future work, archive a merged branch only after confirming its ancestry, open reviews, and matching remote tag. Retain unique investigations separately.
 

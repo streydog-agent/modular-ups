@@ -1,6 +1,6 @@
 # Schematic library
 
-**Compact development design · Engineering hold**
+**Merged compact baseline · Engineering hold** · [Review order](../../AGENTS.md#current-priority)
 
 53 schematic sheets in 28 native projects. Five review volumes and one archived expansion study. All sheets appear once. Cover pages are extra. Apply [BridgeDelta](../distribution/Assembly/BridgeDelta.csv) and [SenseDelta](../distribution/Assembly/SenseDelta.csv) after the base population. The existing routed files still lack new protection and measurement circuits. See the [architecture review](../../docs/architecture-review.md) and [head allocation](../head/Allocation.md).
 
