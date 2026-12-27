@@ -1,0 +1,78 @@
+ref,intent,assignments,location,members,basis,status
+B1401,Fan,Fan,Mounted,MECH_Fan,Decomposition,HOLD
+D501,Freewheel,D501,Control F.Cu,DP2_D501,Existing model,HOLD
+D503,Guard,D503,Power F.Cu,DP2_D503,Existing model,HOLD
+D504,OR,D504,Power F.Cu,DP2_D504,Existing model,HOLD
+D90008,TVS,D90008,Mounted,D90008,RFQ ceiling,HOLD
+D90009,TVS,D90009,Mounted,D90009,RFQ ceiling,HOLD
+D90012,Clamp,D90012,Mounted,AX_D90012,Package trial,HOLD
+F1101,10 A  /  FH1101,F1101,Mounted,FS_F1101_Link,Package trial,HOLD
+F1401,TBD,F1401,Mounted,F1401,RFQ ceiling,HOLD
+F501,10 A  /  FH501,F501,Mounted,FS_F501_Link,Package trial,HOLD
+F90009,TBD,F90009,Mounted,F90009,RFQ ceiling,HOLD
+F90010,TBD,F90010,Mounted,F90010,RFQ ceiling,HOLD
+F90011,TBD,F90011,Mounted,F90011,RFQ ceiling,HOLD
+F9601,TBD,F9601,Mounted,F9601,RFQ ceiling,HOLD
+F9602,TBD,F9602,Mounted,F9602,RFQ ceiling,HOLD
+F9603,TBD,F9603,Mounted,F9603,RFQ ceiling,HOLD
+J101,Fused pack,J101,Mounted,J101_1 J101_2,Interface,HOLD
+J104,Branch joint,J104,Mounted,MECH_Interfaces007 T19_Jaw T21,Interface,HOLD
+J9601,New power interface,J9601,Mounted,JA_P1 JA_P2 JA_P3 JA_P4 JA_P5 JA_P6 JB_P1 JB_P2 JB_P3 JB_P4 JB_P5 JB_P6,Interface,HOLD
+J9602,Differential and Kelvin,J9602,Mounted,JA_Clock JB_Clock J102_103,Interface,HOLD
+J9603,High Z,J9603,Mounted,J9603 J9603Well,Interface,HOLD
+JP401,OPEN,JP401,Physical omission,JP401,Empty barrier. No metal or paste,HOLD
+K401,Precharge,K401,Mounted,K401,RFQ ceiling,HOLD
+K402,Main,K402,Mounted,K402,RFQ ceiling,HOLD
+K501,Source contact,K501,Mounted,MECH_Interfaces008 MECH_Interfaces009,RFQ ceiling,HOLD
+K8101,Two poles,K8101,Mounted,K8101,RFQ ceiling,HOLD
+K90008,Two poles,K90008,Mounted,K90008,RFQ ceiling,HOLD
+K90015,Normally open,K90015,Mounted,K90015,RFQ ceiling,HOLD
+Q561,N,Q561,Control F.Cu,DP2_Q561,Existing model,HOLD
+Q562,N,Q562,Control F.Cu,DP2_Q562,Existing model,HOLD
+Q90007,N,Q90007,Mounted,Q90007,Package trial,HOLD
+Q90008,N,Q90008,Mounted,Q90008,Package trial,HOLD
+Q90009,N,Q90009,Mounted,Q90009,Package trial,HOLD
+Q90010,N,Q90010,Mounted,Q90010,Package trial,HOLD
+R414,22 Ω pulse,R414,Mounted,R414,Package trial,HOLD
+R501,5 mΩ,R501,Control F.Cu,DP2_R501,Existing model,HOLD
+R502,2 mΩ,R502,Mounted,MECH_Boards001,Package trial,HOLD
+R8400,2 mΩ,R8400,Mounted,MECH_Boards,Package trial,HOLD
+R90188,OPEN,R90188,Physical omission,,No footprint assigned. Keep absent,HOLD
+R90190,OPEN,R90190,Physical omission,,No footprint assigned. Keep absent,HOLD
+R90198,OPEN,R90198,Physical omission,,No footprint assigned. Keep absent,HOLD
+R90346,OPEN,R90346,Physical omission,,No footprint assigned. Keep absent,HOLD
+R90347,10 kΩ,R90347,PB,Site_R90347,Package trial,HOLD
+R96510,Pull-down,X9650.Rdown,CB,Site_X9650.Rdown,Decomposition,HOLD
+R96511,Pull-down,R96511,PB,Site_R96511,RFQ ceiling,HOLD
+R96512,Pull-down,X9652.Rdown,Tee stamping,X9652.Rdown,Decomposition,HOLD
+R96520,Bleed,X9650.Rgs.1 X9650.Rgs.2,CB,Site_X9650.Rgs.1 Site_X9650.Rgs.2,Decomposition,HOLD
+R96521,Bleed,R96521,PB,Site_R96521,RFQ ceiling,HOLD
+R96522,Bleed,X9652.Rgs.1 X9652.Rgs.2,Tee stamping,X9652.Rgs.1 X9652.Rgs.2,Decomposition,HOLD
+U404,Relay drivers,U404,CT,Site_U404,RFQ ceiling,HOLD
+W9601,Rated bond,W9601,Mounted,W9601,RFQ ceiling,HOLD
+X9601,Limit + block,X9601,Mounted,X9601,RFQ ceiling,HOLD
+X9602,Limit + block,X9602,Mounted,X9602,RFQ ceiling,HOLD
+X9603,Limit + block,X9603,Mounted,X9603,RFQ ceiling,HOLD
+X9604,Limit + block,X9604,Mounted,X9604,RFQ ceiling,HOLD
+X9605,Limit + block,X9605,Mounted,X9605,RFQ ceiling,HOLD
+X9606,Limit + block,X9606,Mounted,X9606,RFQ ceiling,HOLD
+X9611,J7821 and monitors,J7821,Power F.Cu,DP2_Power_Lands,Decomposition,HOLD
+X9612,J7801 and ZERO A,J7801 U90163,PT / Power F.Cu,DP2_Power_Lands Site_U90163,Decomposition,HOLD
+X9613,J7811 and ZERO B,J7811 U90167,CB / Power F.Cu,DP2_Power_Lands Site_U90167,Decomposition,HOLD
+X9614,"Control, SAFE5 and CAN",J7451 J7404,Control F.Cu,DP2_Control_Lands,Decomposition,HOLD
+X9615,MCU and SAFE3,J7453,Control F.Cu,DP2_Control_Lands,Decomposition,HOLD
+X9616,J670 to J570 and U501,J670 J570 U501,Control B.Cu / Power B.Cu,DP2_Control_Lands DP2_Power_Lands DP2_U501,Decomposition,HOLD
+X9617,U90089 / U90092 windows,U90089 U90092,CT / PT,Site_U90089 Site_U90092,Decomposition,HOLD
+X9620,"Arm, veto and drive requests",U90098 U90108,CT,Site_U90098 Site_U90108,Decomposition,HOLD
+X9621,Clock and jaw inputs,X9621 X9621.N X9621.IsolationP X9621.IsolationN K90009 K90010 U1801,CT / Control F.Cu / Mounted,Site_X9621 Site_X9621.N Site_X9621.IsolationP Site_X9621.IsolationN K90009 K90010 DP2_U1801,Decomposition,HOLD
+X9622,Cooling monitor,U90146 U90146.logic U90147 RT1401 RT1402 RT1403 RT1404 RT1405,Mounted / PT,MECH_Fan004 MECH_Fan005 Site_U90146.logic Site_U90147 RT1401 RT1402 RT1403 RT1404 RT1405,Decomposition,HOLD
+X9630,U90096 / U90097,U90096 U90097,PB,Site_U90096 Site_U90097,Decomposition,HOLD
+X9631,U401 and Q401/402,U401 Q401 Q402 R401,CB / Mounted,Site_U401 Q401 Q402 R401,Decomposition,HOLD
+X9632,"U501, L501, L502 and switch pairs",U501 L501 L502 Q502 Q503 Q602 Q603,Power B.Cu / Power F.Cu,DP2_U501 DP2_L501 DP2_L502 DP2_Q502 DP2_Q503 DP2_Q602 DP2_Q603,Decomposition,HOLD
+X9633,Pole commands and proof,U90098 U404,CT,Site_U90098 Site_U404,Decomposition,HOLD
+X9640,U90170 function,U90170,Mounted,AX_U90170,Decomposition,HOLD
+X9650,Input cutoff pump,X9650,CB,Site_X9650,Package trial,HOLD
+X9651,Local cutoff pump,U90134,PT,Site_U90134,Decomposition,HOLD
+X9652,Tee cutoff pump,X9652,Tee stamping,X9652,Package trial,HOLD
+X9660,K501 contact driver,U90139,CT,Site_U90139,Decomposition,HOLD
+X9661,P2 path monitor,X9661,CT,Site_X9661,RFQ ceiling,HOLD

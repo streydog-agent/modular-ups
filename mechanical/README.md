@@ -1,5 +1,7 @@
 # DP2 · Direct-mounted power assembly
 
+**450 W station layout.** Start with the [two-board station](Station.md), [FreeCAD cutaway](Station.FCStd), [STEP](Station.step), [outlines and placement](views/StationDecks.svg) and [installed sections](views/StationSections.svg). This study integrates the current joint, press circuit, controller and upright C502 with three identical sources, cables and packed hardware. It takes precedence over the older station, wiring, inverted reservoir and component count below. Package ceilings, unresolved interconnects, isolation and failed tolerance trials keep it on engineering hold.
+
 **450 W joint and starter study.** [J01 mechanical master](parts/dock/README.md) has the keyed six-way interface, captured press pair, latch and shutter travel, passive tail, 86 mm repeat and T19 candidate. It checks the occupied reference poses after the [upright reservoir](Reservoir.md) substitution. Its dimensions supersede the old four-pole insert and short switch gauge below. No fabrication or operating clearance follows.
 
 **Controller selection.** The [occupied selector](Selection.md) uses the physical interposer, horizontal RUN deck, current #79 population and actual moving joints. A common card carries the press witness on top and the low-voltage metering allowance below. The document identifies remaining terminal, motion and insulation requirements.
