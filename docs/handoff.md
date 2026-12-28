@@ -1,6 +1,10 @@
 # Handoff for the distributed UPS
 
-## C4 schematic frozen · Power recommendations await owner review
+## Active assignment · two-relay station schematic
+
+**[Architecture and interface decisions](relay-450.md)** · `study/relay-450` from `b539b03`. The owner authorized the architecture, issue updates and inhibited KiCad redesign only. Power and Control each have one writer. The coordinator owns wiring, current calculations and integrated checks. The previous station review below is historical. Keep the direct inverter frozen, leave physical work paused and stop at schematic review.
+
+## Earlier review · C4 schematic frozen
 
 The owner accepted the [one-sheet inverter](../electronics/Inverter/README.md#schematic-freeze) at `7079565bcc480f53f5778c374be95e0b4432938f` on `study/inverter-simplification`. The tag `freeze/c4-direct-schematic` identifies the schematic baseline. [#114](https://github.com/streydog-agent/modular-ups/issues/114) is complete for schematic scope. Verification continues in #138–141, #144 and #145 before #116. Preserve all [release holds](Signoff.csv). The coordinator reran KiCad 9.0.2 C4 generation, ERC, 17 wrong wires, 32 command cases, 16 loop states and the independent native cross-board check successfully.
 

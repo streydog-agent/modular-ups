@@ -1,8 +1,12 @@
 # Modular UPS · Three-battery 450 W kit
 
+## Two-relay study
+
+**[Architecture and interface decisions](docs/relay-450.md)** · `study/relay-450` from `b539b03`. The owner authorized the architecture, issue updates and inhibited KiCad redesign only. Power and Control each have one writer. The coordinator owns wiring, current calculations and integrated checks. The previous station review below is historical. Keep the direct inverter frozen, leave physical work paused and stop at schematic review.
+
 **[Inverter simplification](electronics/Inverter/Simplification.md) · [Schematics](electronics/drawings/README.md) · [Review #137](https://github.com/streydog-agent/modular-ups/issues/137) · [Roadmap](docs/roadmap.md) · [Handoff](docs/handoff.md) · [Engineering rules](AGENTS.md#current-priority)**
 
-**[Inverter schematic frozen](electronics/Inverter/README.md#schematic-freeze) at `7079565`.** [Power feature review](electronics/Power/Review.md) awaits owner decisions on [#142](https://github.com/streydog-agent/modular-ups/issues/142). System validation and PCB layout remain open.
+**[Inverter schematic frozen](electronics/Inverter/README.md#schematic-freeze) at `7079565`.** [Power feature review](electronics/Power/Review.md) is superseded by the relay study on [#142](https://github.com/streydog-agent/modular-ups/issues/142). System validation and PCB layout remain open.
 
 The [direct inverter](electronics/Inverter/README.md) takes fused DC from the chain. The farthest station drives the factory remote over S3/S4. S7/S8 carry one passive loop through every latch, the inverter seat, lock and stop. [Trace the circuit](verification/distributed/review/LoadEnable.md) or [review startup](verification/distributed/review/Master.md). The [firmware](https://github.com/streydog-agent/modular-ups/issues/115), pilot timing, contact behavior, fuse selection and load response need verification. [Cost review](https://github.com/streydog-agent/modular-ups/issues/102) follows [full schematic validation](https://github.com/streydog-agent/modular-ups/issues/116).
 
