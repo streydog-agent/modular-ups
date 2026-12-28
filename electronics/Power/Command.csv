@@ -1,17 +1,24 @@
 Screen,Low,High,Unit,Assumption,State
-high,2.956743,3.252417,V,"PA8 at 3.0–3.3 V, no ground error or cable loss",HOLD
-low,0.000000,0.394232,V,PA8 at 0–0.4 V under same assumptions,HOLD
-source,0.000000,0.687766,mA,"High-state DC including 10 kΩ at PA8, neglect monitor loading",HOLD
-duty_step,15.625000,15.625000,mA,"160 MHz / 100 kHz, ideal one-tick resolution",HOLD
+high,2.956743,3.252417,V,"Gate at 3.0–3.3 V, no ground error or cable loss",HOLD
+low,0.000000,0.394232,V,Gate at 0–0.4 V under same assumptions,HOLD
+source,0.000000,0.687766,mA,Total gate plus PA8 10k DC. Neglect monitor loading,HOLD
+duty_step,15.625000,15.625000,mA,"160 MHz / 20 kHz, ideal one-tick resolution",HOLD
 duty_distortion,-0.025000,0.025000,A,±10 ns duty distortion example,HOLD
-decoder_pole,842.089646,930.730661,Hz,"C601 ±5%, no resistance spread or probe",HOLD
-four_tau,684.000000,756.000000,us,"TI Eq 1 nominal decoder R, residual exp(-4), excludes loop",HOLD
-first_harmonic,40.623896,41.493141,dB,"Attenuation at 100 kHz, same filter assumptions",HOLD
-ISETA_pp,41.333568,45.683880,mV,"Worst duty 50%, not winding ripple",HOLD
-ISETA_after_idle,0.009018,0.015740,V,After 1 ms low from 100% under decoder model,HOLD
+decoder_pole,166.567183,184.100570,Hz,"C601 ±5%, no resistance spread or probe",HOLD
+four_tau,3458.000000,3822.000000,us,"TI Eq 1 nominal decoder R, residual exp(-4), excludes loop",HOLD
+first_harmonic,40.719865,41.589112,dB,"Attenuation at 20 kHz, same filter assumptions",HOLD
+ISETA_pp,40.879405,45.181929,mV,"Worst duty 50%, not winding ripple",HOLD
+ISETA_after_idle,0.982845,1.097310,V,After 1 ms low from 100% under decoder model,HOLD
 same_request,11.437500,24.500000,A,11.452 A example. New CCR 732 versus stale CCR 1568,HOLD
-high_10us,10.773020,10.852037,A,"High stuck after 10 A average. Decoder equivalent, no shutdown or plant",HOLD
-high_100us,16.162980,16.641701,A,"High stuck after 10 A average. Decoder equivalent, no shutdown or plant",HOLD
-high_500us,23.935455,24.194205,A,"High stuck after 10 A average. Decoder equivalent, no shutdown or plant",HOLD
-held_high_nominal,25.000000,25.000000,A,At 100% duty. EN low inhibits gates even with a stored command,HOLD
-gain_sensitivity,23.490453,26.618571,A,"Full-scale arithmetic using noncoincident GISETD, GISETA and shunt corners",HOLD
+stale_1568,24.500000,122.500000,A,Same count on new period vs stale complete waveform. Reject both,HOLD
+high_rearm_12ms,124.999561,124.999883,A,"Initial zero, pin 42 held high. Decoder only, EN low, injection survives a false rearm",HOLD
+high_rearm_28ms,125.000000,125.000000,A,"Initial zero, pin 42 held high. Decoder only, EN low, injection survives a false rearm",HOLD
+high_crossing,60.416557,66.776195,us,Decoder equivalent reaches ceiling from zero at stuck high. No plant or detector credit,HOLD
+old_decay,2.330370,2.575672,ms,"After held high removed, time to ceiling only. Insufficient for zero proof",HOLD
+ceiling,8.437500,8.437500,A,High-profile study only. No operation below measured minimum pulse or without proof,HOLD
+equal_leg,0.000000,4.218750,mV,Entire equal-leg sweep below TI 10 mV DC transfer test,HOLD
+high_10us,11.197282,11.322585,A,"High stuck after 10 A average. Decoder equivalent, no shutdown or plant",HOLD
+high_100us,21.427186,22.561939,A,"High stuck after 10 A average. Decoder equivalent, no shutdown or plant",HOLD
+high_500us,56.854448,60.506585,A,"High stuck after 10 A average. Decoder equivalent, no shutdown or plant",HOLD
+held_high_nominal,125.000000,125.000000,A,At 100% duty. EN low inhibits gates even with a stored command,HOLD
+gain_sensitivity,117.452263,133.092853,A,"Full-scale arithmetic using noncoincident GISETD, GISETA and shunt corners",HOLD

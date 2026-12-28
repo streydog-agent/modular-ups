@@ -1,0 +1,44 @@
+Screen,Low,High,Unit,Assumption,State
+PC0 delta -0.280 V,0.164544,0.164560,V,"1 Mohm Control to unloaded, linear neighbourhood only",HOLD
+PC0 delta +0.000 V,0.499950,0.500000,V,"1 Mohm Control to unloaded, linear neighbourhood only",HOLD
+PC0 delta +0.280 V,0.835356,0.835440,V,"1 Mohm Control to unloaded, linear neighbourhood only",HOLD
+PC0 one percent 1 nF,0.460517,0.460517,us,"RC alone. Excludes amplifier settling, cable and ADC.",HOLD
+PC0 overdrive,0.000000,2.653200,V,Illustrative output rails 0 to 13.2 V into attenuator only. Any overload invalid.,HOLD
+PC0 unpowered injection,0.000000,0.330330,mA,"Forced 13.2 V, 39.96k, pessimistic all through U5923. No rail-off claim.",HOLD
+K402 A nominal,-152.867965,152.867965,mV,"Through U5903, U5902B and U5905A/B",HOLD
+K501 A nominal,-279.471545,279.471545,mV,Inverted transfer at contact,HOLD
+K501 B nominal,-279.029530,279.219857,mV,Inverted transfer at contact,HOLD
+Rejected unity A,15.052700,15.052700,mV,"TLV1704, 2 x 2.5 mV divider, 100 K and split-supply transfer assumptions",HOLD
+"K501 A new 50 K, 0.075% arms",-6.059263,6.059263,mV,"Ref ±0.05%. Before pickup imbalance, settling, slew, CM transients and ADC.",HOLD
+"K501 B new 50 K, 0.045% arms",-7.945163,7.945163,mV,"Ref ±0.05%. Before pickup imbalance, settling, slew, CM transients and ADC.",HOLD
+"K501 A new 100 K, 0.100% arms",-7.336625,7.336625,mV,"Ref ±0.05%. Before pickup imbalance, settling, slew, CM transients and ADC.",HOLD
+"K501 B new 100 K, 0.070% arms",-9.466585,9.466585,mV,"Ref ±0.05%. Before pickup imbalance, settling, slew, CM transients and ADC.",HOLD
+"K501 A installed 100 K, 0.100% arms",-7.336625,7.336625,mV,"Ref ±0.05%. Before pickup imbalance, settling, slew, CM transients and ADC.",HOLD
+"K501 B installed 100 K, 0.100% arms",-10.225390,10.225390,mV,"Ref ±0.05%. Before pickup imbalance, settling, slew, CM transients and ADC.",HOLD
+"K501 A aged 100 K, 0.150% arms",-8.252872,8.252872,mV,"Ref ±0.10%. Before pickup imbalance, settling, slew, CM transients and ADC.",HOLD
+"K501 B aged 100 K, 0.120% arms",-11.291243,11.291243,mV,"Ref ±0.10%. Before pickup imbalance, settling, slew, CM transients and ADC.",HOLD
+"K501 A former grades 100 K, 0.350% arms",-11.364230,11.364230,mV,"Ref ±0.10%. Before pickup imbalance, settling, slew, CM transients and ADC.",HOLD
+"K501 B former grades 100 K, 0.350% arms",-17.159462,17.159462,mV,"Ref ±0.10%. Before pickup imbalance, settling, slew, CM transients and ADC.",HOLD
+PC0 low C1 only,-5.328810,5.328810,mV,"100 K, loaded PC0, no additional wire or settling error",HOLD
+PC0 low C1+C2 60 dB,-7.563126,7.563126,mV,"100 K, loaded PC0, no additional wire or settling error",HOLD
+PC0 low C1+C2 50 dB,-7.862253,7.862253,mV,"100 K, loaded PC0, no additional wire or settling error",HOLD
+PC0 high C1 only,-5.955657,5.955657,mV,"100 K, loaded PC0, no additional wire or settling error",HOLD
+PC0 high C1+C2 60 dB,-9.303147,9.303147,mV,"100 K, loaded PC0, no additional wire or settling error",HOLD
+PC0 high C1+C2 50 dB,-10.812798,10.812798,mV,"100 K, loaded PC0, no additional wire or settling error",HOLD
+Extra P1 load,0.380626,0.873207,mA,"Three bus dividers and one pair of OUT_F pickups through all three synchronized stations, sensitivity only",HOLD
+B6 earlier gap,271.850160,271.850160,mV,"5.40 s conducting, 30.000 mA",HOLD
+B6 earlier guard,-32.820629,-32.820629,mV,Smaller nominal absolute window less gap and 40 mV error,HOLD
+B8 inclusive gap,265.354353,265.354353,mV,"5.75 s conducting, 30.000 mA",HOLD
+B8 inclusive guard,3.675177,3.675177,mV,Smaller nominal absolute window less gap and 10 mV error,HOLD
+Uncounted pickups gap,268.584569,268.584569,mV,"5.75 s conducting, 30.381 mA",HOLD
+Uncounted pickups guard,0.444961,0.444961,mV,Smaller nominal absolute window less gap and 10 mV error,HOLD
+Uncounted all gap,272.764903,272.764903,mV,"5.75 s conducting, 30.873 mA",HOLD
+Uncounted all guard,-3.735373,-3.735373,mV,Smaller nominal absolute window less gap and 10 mV error,HOLD
+Higher standby gap,290.814131,290.814131,mV,"5.75 s conducting, 33.000 mA",HOLD
+Higher standby guard,-21.784600,-21.784600,mV,Smaller nominal absolute window less gap and 10 mV error,HOLD
+"All non-station loads, 5.40 s",28.467556,28.467556,mA,"After 1.20 mA station reserve, true ceiling before other uncertainty.",HOLD
+"All non-station loads, 5.55 s",28.840593,28.840593,mA,"After 1.20 mA station reserve, true ceiling before other uncertainty.",HOLD
+"All non-station loads, 5.75 s",29.233057,29.233057,mA,"After 1.20 mA station reserve, true ceiling before other uncertainty.",HOLD
+B8 non-station budget,28.800000,28.800000,mA,30 mA less 1.2 mA for three stations. See #114.,HOLD
+Make loop current,3.625000,14.500000,A,"290 mV true differential at 80 and 20 milliohm, omits bounce and L",HOLD
+Latest timed handover,26.362789,26.362789,ms,"DIV7 minimum less 5.75 s, 100 ms and pessimistic 94 ms x 1.052 first make",HOLD

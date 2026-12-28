@@ -6,7 +6,9 @@ decay_intact,28.217509,2821.750943,ms,"100 to 1 mA net drain, typical hysteresis
 decay_C502_open,3.096033,309.603278,ms,"100 to 1 mA net drain, typical hysteresis only",HOLD
 SS_to_PWM,609.840000,745.360000,us,"0.23 to 1 V with 25 µA, 22 nF ±10%, after release",HOLD
 SENSE_fall,4.557000,4.743000,V,TPS3808G50 full-temperature threshold,HOLD
-5V_fall,5.276807,9.277340,us,"R7810 and C7807 alone, excludes reset delay",HOLD
+5V_fall,5.276807,9.277340,us,Historical R7810 and C7807 only. C1 has other loads and caps,HOLD
+C1_5V_fall,94.982518,166.992120,us,"R7810 and 1.8 uF nominal direct. No load, tolerance, peer rail or backfeed",HOLD
+MR_open,0.000000,0.661985,V,"R5812 +1%, MR 70k typical, before leakage. No cable-break qualification",HOLD
 RESET_release,12.000000,28.000000,ms,"CT open, after SENSE and MR recover",HOLD
 PERMIT_gate,4.093207,4.739029,V,"Before falling trip to 5.25 V trial, 1% arms, 0.4 to 0 µA sink",HOLD
 reset_sink,0.000000,0.482094,mA,"Pullup contribution only, 5.25 V trial, RESET at ground",HOLD

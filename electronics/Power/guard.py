@@ -22,10 +22,12 @@ def screen():
     # C514 initial tolerance, ISS and SS thresholds typical only.
     ss = 22 * (1 - .23) / .025
     yield 'SS_to_PWM', .9 * ss, 1.1 * ss, 'us', '0.23 to 1 V with 25 µA, 22 nF ±10%, after release'
-    # TPS3808G50 SBVS050N §§6.5–6.6, 7.3.4. One 100 nF cap remains.
+    # TPS3808G50 SBVS050N §§6.5–6.6, 7.3.4. Retain the historical single-cap discharge as a counterexample.
     sense = (4.65 * .98, 4.65 * 1.02)
     yield 'SENSE_fall', *sense, 'V', 'TPS3808G50 full-temperature threshold'
-    yield '5V_fall', *(100 * log(5/v) for v in reversed(sense)), 'us', 'R7810 and C7807 alone, excludes reset delay'
+    yield '5V_fall', *(100 * log(5/v) for v in reversed(sense)), 'us', 'Historical R7810 and C7807 only. C1 has other loads and caps'
+    yield 'C1_5V_fall', *(1800 * log(5/v) for v in reversed(sense)), 'us', 'R7810 and 1.8 uF nominal direct. No load, tolerance, peer rail or backfeed'
+    yield 'MR_open', 0, 5.25*10.1/(70+10.1), 'V', 'R5812 +1%, MR 70k typical, before leakage. No cable-break qualification'
     yield 'RESET_release', 12, 28, 'ms', 'CT open, after SENSE and MR recover'
     assert 11 * .99 > 10  # Minimum pullup in §7.3.4
     permit = [v * d / (u+d) - i * u*d / (u+d) for v,u,d,i in
