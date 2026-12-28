@@ -1,5 +1,7 @@
 # Inhibited input to Phase C
 
+**Scope on this study branch.** The following B8 inputs describe the earlier guarded inverter. For the manual trial, the [C4 change record](../../../electronics/Inverter/Simplification.md) and [interface register](../../../docs/interfaces.csv) supersede the external AC switch, AC measurement, pulse decoder, endpoint load and associated fit assumptions. The [independent check](inverter.py) reads native KiCad nets and compares the RUN timers to this directory’s N3 timing allowances. Re-run the physical and timing reviews before using any earlier margin.
+
 [B8 decision and adverse cases](README.md) · [Interface register](../../../docs/interfaces.csv) · [Package and signal routes](Routes.csv) · [Power to Control reservations](Pairs.csv)
 
 One engineering trial for three **identical** stations. S01 nearest the inverter, S02 fixed pilot, S03 farthest with the sole physical key, clock and outer loop. Keep the full [A1 allocation](../systems/Allocation.csv) and [dependencies](../systems/Dependencies.csv) as the retirement checklist. No central starter, new station MCU, auxiliary backplane rails, shared 12 V, extra return card or second regulator. No hot re-election or fourth participant. A different roster, mixed packs or one weak source needs new evidence before use. No decision to drop modular expansion from the goal.

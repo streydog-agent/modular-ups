@@ -1,6 +1,6 @@
 # Distributed 450 W roadmap
 
-**Offline engineering through phase C uses `design/distributed-450`.** The [implementation plan](implementation-plan.md) describes the goal. The [schematic index](../electronics/drawings/README.md) links the paused C1–C4 drafts and the centralized archive. See the [handoff](handoff.md) for status. Layout and physical work remain on hold.
+**Inverter study on `study/inverter-simplification`.** See the [handoff](handoff.md) and [drawing index](../electronics/drawings/README.md). The parent `design/distributed-450` remains paused. Layout and physical work remain on hold.
 
 [Ready for offline work](https://github.com/streydog-agent/modular-ups/issues?q=is%3Aissue+is%3Aopen+label%3Aagent-ready) · [Open milestones](https://github.com/streydog-agent/modular-ups/milestones) · [Interfaces](interfaces.csv) · [Handoff](handoff.md) · [Release decisions](Signoff.csv)
 
@@ -40,7 +40,7 @@ Bound pack and converter stress. Demonstrate dead-bus startup, one regulator, lo
 
 ## [C · Finalize every schematic before layout](https://github.com/streydog-agent/modular-ups/milestone/11)
 
-Consolidate Power, Control, distributed auxiliary circuits, trunk and inverter electronics. Publish the populated kit, endpoint contracts and independent schematic review.
+The [simplification review #137](https://github.com/streydog-agent/modular-ups/issues/137) precedes firmware binding and layout. Check the [C4 changes](../electronics/Inverter/Simplification.md) for [MCU capture](https://github.com/streydog-agent/modular-ups/issues/138) and [manual AC output](https://github.com/streydog-agent/modular-ups/issues/139). Carry [DC switching](https://github.com/streydog-agent/modular-ups/issues/140) and [storage](https://github.com/streydog-agent/modular-ups/issues/141) as open decisions. Reconcile [Power](https://github.com/streydog-agent/modular-ups/issues/142), [Control](https://github.com/streydog-agent/modular-ups/issues/143), [wiring](https://github.com/streydog-agent/modular-ups/issues/144) and [size](https://github.com/streydog-agent/modular-ups/issues/145) when those workstreams resume.
 
 | Issue | Outcome | Requires |
 |---|---|---|

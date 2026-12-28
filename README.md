@@ -1,8 +1,8 @@
 # Modular UPS · Three-battery 450 W kit
 
-**[Implementation plan](docs/implementation-plan.md) · [Roadmap](docs/roadmap.md) · [First task #99](https://github.com/streydog-agent/modular-ups/issues/99) · [Milestones](https://github.com/streydog-agent/modular-ups/milestones) · [Handoff](docs/handoff.md) · [Engineering rules](AGENTS.md#current-priority)**
+**[Inverter simplification](electronics/Inverter/Simplification.md) · [Schematics](electronics/drawings/README.md) · [Review #137](https://github.com/streydog-agent/modular-ups/issues/137) · [Roadmap](docs/roadmap.md) · [Handoff](docs/handoff.md) · [Engineering rules](AGENTS.md#current-priority)**
 
-[Initial offline assignments](AGENTS.md#first-batch) cover function ownership, battery wake and clock leadership. [Architecture review](https://github.com/streydog-agent/modular-ups/issues/110) precedes [schematic review](https://github.com/streydog-agent/modular-ups/issues/116). [Cost review](https://github.com/streydog-agent/modular-ups/issues/102) comes last, after full schematic validation. Layout remains on hold. The [complete build package](https://github.com/streydog-agent/modular-ups/issues/127) will include purchasing, fabrication, housing, wiring, assembly and test records.
+This branch studies the [manual inverter output](https://github.com/streydog-agent/modular-ups/issues/139). The OEM inverter supplies a protected cord outlet. The [keyed master](verification/distributed/review/Master.md) waits for the bank to settle before allowing the local MCU to start the DC sequence. Separate hardware timers withdraw DC permission if the pulse stream or processor progress stops. The [firmware](https://github.com/streydog-agent/modular-ups/issues/115) still needs to validate pulse shape, order and age. [Cost review](https://github.com/streydog-agent/modular-ups/issues/102) follows [full schematic validation](https://github.com/streydog-agent/modular-ups/issues/116).
 
 The next design uses three identical two-board stations and a removable inverter module. Each station makes its own auxiliary power. A keyed cap designates the station farthest from the inverter as the clock source and coordinator. The inverter module retains load-end sensing, energy storage and AC protection. Add stations while shut down to extend runtime.
 
@@ -16,9 +16,9 @@ The next design uses three identical two-board stations and a removable inverter
 
 ## Distributed schematics
 
-[**Browse all 118 sheets**](electronics/drawings/README.md) · [Power](electronics/drawings/Power-Schematic.pdf) · [Control](electronics/drawings/Control-Schematic.pdf) · [Interconnect](electronics/drawings/Interconnect-Schematic.pdf) · [Inverter](electronics/drawings/Inverter-Schematic.pdf)
+[**Browse all 104 sheets**](electronics/drawings/README.md) · [Power](electronics/drawings/Power-Schematic.pdf) · [Control](electronics/drawings/Control-Schematic.pdf) · [Interconnect](electronics/drawings/Interconnect-Schematic.pdf) · [Inverter](electronics/drawings/Inverter-Schematic.pdf)
 
-These are the paused C1–C4 review drafts. Each PDF starts with a linked sheet map. Earlier PCB layouts and firmware are incompatible. Leave all inhibits open.
+The [inverter drawing](electronics/drawings/Inverter-Schematic.pdf#page=29) shows the proposed output on page 29. The other three drawings come from the paused distributed draft. Each starts with a linked map. Earlier layouts and firmware are incompatible. Leave all inhibits open.
 
 <details>
 <summary>Earlier centralized power, startup and board references</summary>
