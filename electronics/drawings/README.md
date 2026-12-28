@@ -1,52 +1,36 @@
-# Schematic library
+# Distributed 450 W schematics
 
-**Control and Power review · Engineering hold** · [Review order](../../AGENTS.md#current-priority)
+**118 sheets in four searchable KiCad PDFs.** Open page 1 of each PDF for its clickable sheet map. Download the file to use the sheet links and component bookmarks if the GitHub preview does not support them.
 
-44 schematic sheets in 28 native projects. Five review volumes and one archived expansion study. All sheets appear once. Cover pages are extra. Read [Power on page 2](Boards-Schematic.pdf#page=2) with the [branch selection](../Power/README.md). Compare [Control on page 3](Boards-Schematic.pdf#page=3) with [its endpoint register](../Control/Endpoints.csv). Prior Bridge and Sense variants remain in Git at d6ce2fb. The Station interface still has unimplemented permissions. The existing routed files still lack new protection and measurement circuits. See the [architecture review](../../docs/architecture-review.md) and [head allocation](../head/Allocation.md).
+| Review set | Sheets | Inside | KiCad source |
+|---|---:|---|---|
+| [C1 · Power](Power-Schematic.pdf) | 24 | Battery input, startup, dual-phase boost, disconnects and bus export | [Power](../Power/Power.kicad_sch) |
+| [C2 · Control](Control-Schematic.pdf) | 33 | MCU, FPGA, local supplies, current sensing and shutdown | [Control](../Control/Control.kicad_sch) |
+| [C3 · Interconnect](Interconnect-Schematic.pdf) | 17 | Board wiring, battery clamps, fuses, station chain and passive key | [Interconnect](../Interconnect/Interconnect.kicad_sch) |
+| [C4 · Inverter](Inverter-Schematic.pdf) | 44 | DC storage, precharge, load-end controller, inverter and protected AC outlet | [Inverter](../Inverter/Inverter.kicad_sch) |
 
-## Start with the shared circuits
+Power and Control repeat in each of the three stations. Interconnect describes wiring and the end cap. The inverter module serves the chain. The [centralized drawings and previous PCB plots](archive/README.md) are historical references.
 
-| PDF | Purpose | Source |
-|---|---|---|
-| [Battery station](SharedStation-Schematic.pdf) · 4 sheets | Shared supply connections and first-position startup. Read alongside Power and Control. | [SharedStation](../distribution/SharedStation/SharedStation.kicad_pro) |
-| [Controller](SharedHead-Schematic.pdf) · 9 sheets | Head supply selection, converter and regulator circuitry. Read alongside the controller boards. | [SharedHead](../distribution/SharedHead/SharedHead.kicad_pro) |
+## Follow a circuit
 
-These two hierarchies change connections and parts across existing hosts. They do not each add a board. For a physical design use the [assembly handoff](../distribution/Assembly/README.md), [population changes](../distribution/Assembly/Population.csv) and [terminal map](../distribution/Pins.csv). Count Carrier U2501 and head U91001 once. Older harnesses put a return on P4 where the new connector has +5 V. Never mate them.
-
-## Six routed PCB designs
-
-The [board volume](Boards-Schematic.pdf) contains six **schematics**. Power and Control have advanced beyond the routed PCB. The three-station baseline repeats two designs three times and uses four singletons, for **ten board instances**. This is a starting inventory. Unplaced controller, protection and interface electronics still need assignment. It is not a complete fabrication count.
-
-| PDF page | KiCad | Location | Copies |
-|---|---|---|---:|
-| [2](Boards-Schematic.pdf#page=2) | [Power](../Power/Power.kicad_pro) | Dual-phase boost and energy storage | 3 |
-| [3](Boards-Schematic.pdf#page=3) | [Control](../Control/Control.kicad_pro) | Battery isolation, monitoring and control | 3 |
-| [4](Boards-Schematic.pdf#page=4) | [Supervisor](../Supervisor/Supervisor.kicad_pro) | Head processor and control | 1 |
-| [5](Boards-Schematic.pdf#page=5) | [ClockHead](../ClockHead/ClockHead.kicad_pro) | Head synchronization | 1 |
-| [6](Boards-Schematic.pdf#page=6) | [Carrier](../Carrier/Carrier.kicad_pro) | Head auxiliary power module | 1 |
-| [7](Boards-Schematic.pdf#page=7) | [Tail](../Tail/Tail.kicad_pro) | Far-end terminations and identification | 1 |
-
-**Consolidation priority.** Maintain two boards in each identical station. Before creating new controller cards, try placing ClockHead on Supervisor while preserving isolated drive, timing, termination and launch geometry. Evaluate the Carrier on the head power substrate against heat, insulation and current paths. The Tail terminates the far end and stays there. These are layout decisions still to prove. No copper was changed by publishing these books.
-
-## Interface references
-
-The [interface projects](../interfaces/README.md) separate functional responsibilities such as a relay, a cable or an analog monitor. They have no board files. Individual sheet identity, pins and hierarchy stay with their parent project. Download the PDF for bookmarks and clickable contents when the web preview cannot jump to a page.
-
-| Volume | Pages in PDF order |
+| Question | Pages to open in order |
 |---|---|
-| [Station and clamps](StationInterfaces-Schematic.pdf) | 2 Front · 3 Raw · 4 Station · 5 Disconnect · [6 Fuses](StationInterfaces-Schematic.pdf#page=6) · 7 Auxiliary · 8 Tee · 9 Cooling · 10 FanBias · 11 Cutoff · 12 SourceZero · 13 JawP · 14 JawN |
-| [Head and inverter](HeadInterfaces-Schematic.pdf) | 2 Collector · 3 HeadBias · 4 BusBias · 5 Bank · 6 Brake · 7 Loops · 8 Panel · 9 Guardian · 10 Inverter · 11 Meter · 12 HeadZero |
+| How does power reach the bus? | [Battery leads · C3 p. 4](Interconnect-Schematic.pdf#page=4) → [disconnects · C1 p. 10](Power-Schematic.pdf#page=10) → [LM5170-Q1 · C1 p. 11](Power-Schematic.pdf#page=11) → [export · C1 p. 14](Power-Schematic.pdf#page=14) → [bus trunk · C3 p. 10](Interconnect-Schematic.pdf#page=10) |
+| How does a station start? | [Wake circuit · C1 p. 3](Power-Schematic.pdf#page=3) → [auxiliary input · C1 p. 9](Power-Schematic.pdf#page=9) → [local conversion · C2 p. 5](Control-Schematic.pdf#page=5) → [start sequence · C2 p. 19](Control-Schematic.pdf#page=19) |
+| Who generates and distributes the clock? | [MCU · C2 p. 2](Control-Schematic.pdf#page=2) → [FPGA · C2 p. 3](Control-Schematic.pdf#page=3) → [role detection · C2 p. 11](Control-Schematic.pdf#page=11) → [clock wiring · C3 p. 11](Interconnect-Schematic.pdf#page=11) → [passive key · C3 p. 17](Interconnect-Schematic.pdf#page=17) |
+| Where are the current limits and fuses? | [Battery sensing · C1 p. 5](Power-Schematic.pdf#page=5) → [current shunts · C2 p. 8](Control-Schematic.pdf#page=8) → [trip circuit · C2 p. 9](Control-Schematic.pdf#page=9) → [external fuses · C3 p. 9](Interconnect-Schematic.pdf#page=9) |
+| Where does the inverter connect? | [Capacitor bank · C4 p. 3](Inverter-Schematic.pdf#page=3) → [DC dock · p. 19](Inverter-Schematic.pdf#page=19) → [precharge · p. 27](Inverter-Schematic.pdf#page=27) → [inverter and breaker · p. 29](Inverter-Schematic.pdf#page=29) → [outlet · p. 42](Inverter-Schematic.pdf#page=42) |
 
-## Archive and reproduction
+## Drawing status
 
-The [archive](archive/README.md) identifies the unused Pod and superseded supply drawings. The three other plots in this folder show [Power copper](Power-Copper.pdf), [Control copper](Control-Copper.pdf) and [mounting](Power-Mounting.pdf).
+These are **review drafts** on `design/distributed-450`. The [paused checkpoint](../../docs/handoff.md) lists the source revisions and open questions. Power and Control include the final C3 additions. Earlier PCB layouts do not match these schematics. [Engineering hold](../../docs/Signoff.csv) remains in effect.
 
-Use KiCad CLI 9.0.2 and Python with PyMuPDF 1.26.6, from the repository root. The [exporter](../../tools/schematics.py) works on disposable copies. It checks every project, title-block filename and child sheet. A fresh comparison checks ordered text, page geometry, rendered content, links and bookmarks, ignoring timestamps. Inspect new project assignments before updating the volume list.
+## Reproduce the PDFs
+
+From the repository root with KiCad CLI 9.0.2 and PyMuPDF 1.26.6, run the [exporter](../../tools/schematics.py) on the four registered projects. It plots disposable copies and preserves KiCad navigation. The check compares page identities, text, geometry, rendered wiring, links and bookmarks with fresh plots. Historical PDFs stay in the archive.
 
 ~~~sh
 python3 -B tools/schematics.py --write
 python3 -B tools/schematics.py --check
 make layout
 ~~~
-
-The exports describe exactly this checkout. They establish drawing coverage only. No fabrication, programming or power permission follows.

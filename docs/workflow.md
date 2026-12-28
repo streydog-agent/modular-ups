@@ -63,7 +63,7 @@ git diff --stat 8a58681 HEAD
 ~~~
 
 1. In FreeCAD 1.0 compare [Source](../mechanical/Source.FCStd) with [Service](../mechanical/Service.FCStd). Review the [access trials](../mechanical/reports/FuseAccess.csv) for both cartridges and the [fit margins](../mechanical/reports/FuseFit.csv).
-2. In KiCad 9 open [Disconnect](../electronics/interfaces/Disconnect/Disconnect.kicad_pro) and choose **Fuses** in the schematic hierarchy. Match the [sheet, p. 6](../electronics/drawings/StationInterfaces-Schematic.pdf#page=6) to [T14 through T17](../mechanical/reports/FuseRuns.csv) and the [interface parts](../electronics/interfaces/Parts.csv).
+2. In KiCad 9 open [Disconnect](../electronics/interfaces/Disconnect/Disconnect.kicad_pro) and choose **Fuses** in the schematic hierarchy. Match the [sheet, p. 6](../electronics/drawings/archive/StationInterfaces-Schematic.pdf#page=6) to [T14 through T17](../mechanical/reports/FuseRuns.csv) and the [interface parts](../electronics/interfaces/Parts.csv).
 3. Run `python3 -B verification/fuses/check.py --check` from the repository root for the [cost, heat and energy checks](../verification/fuses/README.md). Review the [service hold](requirements.md#fuse-service) alongside the results.
 
 ## One checkout, one design

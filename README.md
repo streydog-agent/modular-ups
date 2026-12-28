@@ -14,20 +14,24 @@ The next design uses three identical two-board stations and a removable inverter
 
 **Engineering hold.** No order, fabrication, programming, assembly or energized operation is approved. [Requirements](docs/requirements.md) · [Proposed interfaces](docs/interfaces.csv) · [Stage decisions](docs/Signoff.csv)
 
-## Existing hardware reference
+## Distributed schematics
 
-The KiCad and FreeCAD files below still describe the centralized system. [Power](electronics/Power/README.md) and [Control](electronics/Control/README.md) include the simplified schematics. Each battery station has one STM32G474 and one MachXO2. Earlier PCB layouts and firmware are incompatible. Leave all inhibits open. The six-way shared-rail interface must never mate with the older harness. P4 carries +5 V in place of a return.
+[**Browse all 118 sheets**](electronics/drawings/README.md) · [Power](electronics/drawings/Power-Schematic.pdf) · [Control](electronics/drawings/Control-Schematic.pdf) · [Interconnect](electronics/drawings/Interconnect-Schematic.pdf) · [Inverter](electronics/drawings/Inverter-Schematic.pdf)
 
-[Schematic index and board map](electronics/drawings/README.md) · [Battery station](electronics/drawings/SharedStation-Schematic.pdf) · [Central head](electronics/drawings/SharedHead-Schematic.pdf) · [Board schematics](electronics/drawings/Boards-Schematic.pdf) · [Assembly changes](electronics/distribution/Assembly/README.md)
+These are the paused C1–C4 review drafts. Each PDF starts with a linked sheet map. Earlier PCB layouts and firmware are incompatible. Leave all inhibits open.
 
 <details>
 <summary>Earlier centralized power, startup and board references</summary>
+
+[Archived drawing index](electronics/drawings/archive/README.md) · [Battery station](electronics/drawings/archive/SharedStation-Schematic.pdf) · [Central head](electronics/drawings/archive/SharedHead-Schematic.pdf) · [Board schematics](electronics/drawings/archive/Boards-Schematic.pdf) · [Assembly changes](electronics/distribution/Assembly/README.md)
+
+The six-way shared-rail interface must never mate with the older harness. P4 carries +5 V in place of a return.
 
 ### Central startup reference
 
 The first battery powers the controller through the head-only keyed contact. The supervisor establishes the 100 kHz clock and selects a qualified boost stage. The same [Cincon 9–75 V converter](electronics/Carrier/Carrier.kicad_pro) then transfers to the regulated 48 V bus. A second pack can supply the first boost while the first pack remains the sole startup source.
 
-[Sequence and limits](docs/startup.md) · [Handoff plot](verification/start/Transfer.svg) · [Source and fault checks](verification/start/README.md) · [Routed carrier schematic, p. 6](electronics/drawings/Boards-Schematic.pdf#page=6) · [FreeCAD dock](mechanical/Startup.FCStd) · [STEP](mechanical/Startup.step)
+[Sequence and limits](docs/startup.md) · [Handoff plot](verification/start/Transfer.svg) · [Source and fault checks](verification/start/README.md) · [Routed carrier schematic, p. 6](electronics/drawings/archive/Boards-Schematic.pdf#page=6) · [FreeCAD dock](mechanical/Startup.FCStd) · [STEP](mechanical/Startup.step)
 
 [![Controller, carrier and repeatable battery contact](mechanical/views/Startup.png)](mechanical/Startup.md)
 
@@ -39,8 +43,8 @@ The first battery powers the controller through the head-only keyed contact. The
 
 | Reference design | Open in KiCad 9 | Inspect |
 | --- | --- | --- |
-| One head | [SharedHead](electronics/distribution/SharedHead/SharedHead.kicad_pro) | [Schematic](electronics/drawings/SharedHead-Schematic.pdf) · [Rail selection and limits](electronics/distribution/SharedHead/README.md) |
-| Repeat at each station | [SharedStation](electronics/distribution/SharedStation/SharedStation.kicad_pro) | [Schematic](electronics/drawings/SharedStation-Schematic.pdf) · [Terminal map](electronics/distribution/Pins.csv) |
+| One head | [SharedHead](electronics/distribution/SharedHead/SharedHead.kicad_pro) | [Schematic](electronics/drawings/archive/SharedHead-Schematic.pdf) · [Rail selection and limits](electronics/distribution/SharedHead/README.md) |
+| Repeat at each station | [SharedStation](electronics/distribution/SharedStation/SharedStation.kicad_pro) | [Schematic](electronics/drawings/archive/SharedStation-Schematic.pdf) · [Terminal map](electronics/distribution/Pins.csv) |
 | Board and interface changes | [Generate the review variant](electronics/distribution/Assembly/) | [Population changes](electronics/distribution/Assembly/Population.csv) · [Supply disposition](verification/shared/Migration.csv) |
 
 The four stages share a failure path. A sustained loss of the head’s 12 V feed can disable every rail, including both protection channels and their monitors. Startup, interruption without control power, isolation, voltage margins, cooling and installation remain open. The new distribution has no routed host.
@@ -53,7 +57,7 @@ Each DP2 station has two front-panel fuseholders under a hinged cover. **F501** 
 | --- | --- |
 | ![Front of the station with the captive cover below J101](mechanical/views/Front.png) | ![Open cover, left carrier and ceramic cartridge withdrawn, right carrier seated](mechanical/views/Service.png) |
 
-Open [Disconnect.kicad_pro](electronics/interfaces/Disconnect/Disconnect.kicad_pro) in KiCad 9 and select **Fuses** in the sheet tree. The [schematic PDF, p. 6](electronics/drawings/StationInterfaces-Schematic.pdf#page=6) follows the same left-to-right path through J104.1. See the [terminal map](electronics/interfaces/README.md#station-fuses), [access checks](mechanical/reports/FuseAccess.csv) and [selection, cost and fault study](verification/fuses/README.md).
+Open [Disconnect.kicad_pro](electronics/interfaces/Disconnect/Disconnect.kicad_pro) in KiCad 9 and select **Fuses** in the sheet tree. The [schematic PDF, p. 6](electronics/drawings/archive/StationInterfaces-Schematic.pdf#page=6) follows the same left-to-right path through J104.1. See the [terminal map](electronics/interfaces/README.md#station-fuses), [access checks](mechanical/reports/FuseAccess.csv) and [selection, cost and fault study](verification/fuses/README.md).
 
 **Cold service only.** The captive screw holds the cover shut. There is no cover interlock. A stopped station can still receive power from the bus, and ZERO_A and ZERO_B miss both outer fuse nodes. [Independent proof of isolation](docs/requirements.md#fuse-service) remains unresolved. Never remove a live fuse.
 
@@ -63,8 +67,8 @@ Carrier includes the routed wide-input replacement and its separate enable. The 
 
 | Board | Copies | Open in KiCad | Purpose |
 | --- | ---: | --- | --- |
-| Power | 3 | [Power.kicad_pro](electronics/Power/Power.kicad_pro) | [Two-phase boost stage, p. 2](electronics/drawings/Boards-Schematic.pdf#page=2) |
-| Control | 3 | [Control.kicad_pro](electronics/Control/Control.kicad_pro) | [Battery sensing and protection, p. 3](electronics/drawings/Boards-Schematic.pdf#page=3) |
+| Power | 3 | [Power.kicad_pro](electronics/Power/Power.kicad_pro) | [Two-phase boost stage, p. 2](electronics/drawings/archive/Boards-Schematic.pdf#page=2) |
+| Control | 3 | [Control.kicad_pro](electronics/Control/Control.kicad_pro) | [Battery sensing and protection, p. 3](electronics/drawings/archive/Boards-Schematic.pdf#page=3) |
 | Supervisor | 1 | [Supervisor.kicad_pro](electronics/Supervisor/Supervisor.kicad_pro) | System supervision |
 | ClockHead | 1 | [ClockHead.kicad_pro](electronics/ClockHead/ClockHead.kicad_pro) | Master timing reference |
 | Carrier | 1 | [Carrier.kicad_pro](electronics/Carrier/Carrier.kicad_pro) | Auxiliary supply carrier |
@@ -76,7 +80,7 @@ Carrier includes the routed wide-input replacement and its separate enable. The 
 
 ## Review and change the design
 
-* **Design review** · [Findings and open risks](docs/design.md) · [Cooling](verification/thermal/) · [Mounting drawing](electronics/drawings/Power-Mounting.pdf) · [Insertion gauge](verification/review/Gauge.FCStd)
+* **Design review** · [Findings and open risks](docs/design.md) · [Cooling](verification/thermal/) · [Mounting drawing](electronics/drawings/archive/Power-Mounting.pdf) · [Insertion gauge](verification/review/Gauge.FCStd)
 * **Electronics** · [Board guide](electronics/README.md) · [Base board parts](electronics/Parts.csv) · [Base interface parts](electronics/interfaces/Parts.csv) · [Pad map](electronics/Pins.csv) · [Interface schematics](electronics/interfaces/) · [Magnetics pricing](verification/magnetics/)
 * **Controls** · [Firmware guide](firmware/README.md) · [Phase timing](firmware/sync/Timing.svg) · [Board connections](firmware/sync/Pairs.csv)
 * **Offline checks** · Run `make check` from the repository root. See [tool setup and verification](docs/workflow.md#offline-checks) for the full suite.

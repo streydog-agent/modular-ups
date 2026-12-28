@@ -2,7 +2,7 @@
 
 **Decision scope.** The [current evidence rule](../../docs/requirements.md#evidence-for-decisions) applies. Earlier trial values and verdicts below describe the modeled population. Derive operating limits and circuit choices from current evidence.
 
-**Engineering HOLD · 0 J.** The [controller contract](../../docs/controller.md) uses the [HeadOV page](../distribution/SharedHead/HeadOV.kicad_sch) on [sheet 8 of the plot](../drawings/SharedHead-Schematic.pdf#page=8). [Device data](OverData.csv), [pin order](../distribution/SharedHead/OverPins.csv), [terminal changes](../distribution/Assembly/Handoff.csv) and [component boxes](Cards.csv) are linked to the [review](review.py). All durations below are requirements or calculations. The RFQ logic, unresolved mirrors, board layout and uninstalled cuts prevent any operating authority.
+**Engineering HOLD · 0 J.** The [controller contract](../../docs/controller.md) uses the [HeadOV page](../distribution/SharedHead/HeadOV.kicad_sch) on [sheet 8 of the plot](../drawings/archive/SharedHead-Schematic.pdf#page=8). [Device data](OverData.csv), [pin order](../distribution/SharedHead/OverPins.csv), [terminal changes](../distribution/Assembly/Handoff.csv) and [component boxes](Cards.csv) are linked to the [review](review.py). All durations below are requirements or calculations. The RFQ logic, unresolved mirrors, board layout and uninstalled cuts prevent any operating authority.
 
 ## State and return domains
 

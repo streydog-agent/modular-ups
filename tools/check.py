@@ -12,6 +12,9 @@ ROOT = Path(__file__).resolve().parents[1]
 ELECTRONICS = Path('electronics')
 INTERFACES = ELECTRONICS / 'interfaces'
 DISTRIBUTION = ELECTRONICS / 'distribution'
+# Distributed review roots live directly under electronics. The old
+# interfaces/Inverter project has the same basename as the load-end project.
+DISTRIBUTED = ('Power', 'Control', 'Interconnect', 'Inverter')
 
 
 def inventory():
@@ -58,6 +61,19 @@ def projects(files):
         required.update([base/f'{name}.kicad_pro', base/f'{name}.kicad_sch', base/'sym-lib-table'])
         if name in boards:
             required.update([base/f'{name}.kicad_pcb', base/'fp-lib-table'])
+    # Only register the child files actually linked by the four distributed
+    # roots. A stray schematic, a missing child or an extra PCB still fails.
+    for name in DISTRIBUTED:
+        base = ELECTRONICS / name
+        root = base / f'{name}.kicad_sch'
+        required.update([root, base/f'{name}.kicad_pro', base/'sym-lib-table'])
+        if name == 'Inverter':
+            required.add(base/'fp-lib-table')
+        if root in files:
+            children = re.findall(r'\(property\s+"Sheetfile"\s+"([\w-]+\.kicad_sch)"', root.read_text())
+            if not children or len(children) != len(set(children)):
+                raise SystemExit(f'Check missing or duplicate child references in {root}')
+            required.update(base/child for child in children)
     # The shared-rail study replaces auxiliary power distribution. Keep the
     # original projects registered as inputs to the population and fit checks.
     distribution = {'SharedHead': ('ColdSwitch', 'CarrierFeed', 'Rail5', 'Rail3V3', 'Rail10V5', 'TapWitness', 'HeadIO', 'HeadOV'),
@@ -97,7 +113,9 @@ def projects(files):
             if digest in seen:
                 raise SystemExit(f'{path} duplicates {seen[digest]}. Use Git for design history.')
             seen[digest] = path
-    print(f'Checked {len(boards)} routed board projects, {len(sheets)} interface projects plus {len(distribution)} shared-rail projects and {len(models)} FreeCAD models.')
+    print(f'Checked {len(DISTRIBUTED)} distributed schematic hierarchies, '
+          f'{len(boards)} routed board references, {len(sheets)} interface projects, '
+          f'{len(distribution)} shared-rail projects and {len(models)} FreeCAD models.')
 
 
 def assets(files):

@@ -1,6 +1,6 @@
 # Distributed 450 W roadmap
 
-**Offline engineering through phase C uses `design/distributed-450`.** The [implementation plan](implementation-plan.md) describes the goal. The existing [schematics](../electronics/drawings/README.md) describe the inhibited central design. See the [handoff](handoff.md) for status. Layout and physical work remain on hold.
+**Offline engineering through phase C uses `design/distributed-450`.** The [implementation plan](implementation-plan.md) describes the goal. The [schematic index](../electronics/drawings/README.md) links the paused C1–C4 drafts and the centralized archive. See the [handoff](handoff.md) for status. Layout and physical work remain on hold.
 
 [Ready for offline work](https://github.com/streydog-agent/modular-ups/issues?q=is%3Aissue+is%3Aopen+label%3Aagent-ready) · [Open milestones](https://github.com/streydog-agent/modular-ups/milestones) · [Interfaces](interfaces.csv) · [Handoff](handoff.md) · [Release decisions](Signoff.csv)
 

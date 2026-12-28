@@ -4,7 +4,7 @@
 
 **Design contract for #59 · HOLD · 0 units · 0 J.** The head uses one 12 V converter, three converters fed directly from it and one 100 kHz master. The 450 W target is at the user's protected receptacle. No positive power profile is established. The current contactors, brake and discharge hardware exceed their allotted spaces. The present control paths cannot independently establish AC limit and dead state. The head and inverter alone reach approximately **$3,424** at fitted planning rates before the three stations and case. These are separate reasons to withhold release.
 
-[SharedHead schematic](../electronics/drawings/SharedHead-Schematic.pdf) · [Assembly deltas](../electronics/distribution/Assembly/Population.csv) · [terminal changes](../electronics/distribution/Assembly/Handoff.csv) · [function and part assignments](../electronics/head/results/Hosts.csv) · [protection](../electronics/head/Protection.md) · [fit, cost and replay](../electronics/head/Allocation.md)
+[SharedHead schematic](../electronics/drawings/archive/SharedHead-Schematic.pdf) · [Assembly deltas](../electronics/distribution/Assembly/Population.csv) · [terminal changes](../electronics/distribution/Assembly/Handoff.csv) · [function and part assignments](../electronics/head/results/Hosts.csv) · [protection](../electronics/head/Protection.md) · [fit, cost and replay](../electronics/head/Allocation.md)
 
 ## Boundaries
 

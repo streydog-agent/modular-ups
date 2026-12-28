@@ -1,6 +1,6 @@
 # Shared station · Control consolidation
 
-**Inhibited KiCad candidate, no hardware release.** Open [SharedStation.kicad_pro](SharedStation.kicad_pro) or the [drawing](../../drawings/SharedStation-Schematic.pdf). The root shows the shared rails and force paths. Its three child sheets describe the raw battery tap. Use [Control](../../Control/Control.kicad_sch) and [Power](../../Power/Power.kicad_sch) for the two boards. Former B1, M1 and K1 schematic populations are superseded. Keep JP401, R97700 and R97701 open. An interlock or telemetry signal cannot establish conduction through an omitted link.
+**Inhibited KiCad candidate, no hardware release.** Open [SharedStation.kicad_pro](SharedStation.kicad_pro) or the [drawing](../../drawings/archive/SharedStation-Schematic.pdf). The root shows the shared rails and force paths. Its three child sheets describe the raw battery tap. Use [Control](../../Control/Control.kicad_sch) and [Power](../../Power/Power.kicad_sch) for the two boards. Former B1, M1 and K1 schematic populations are superseded. Keep JP401, R97700 and R97701 open. An interlock or telemetry signal cannot establish conduction through an omitted link.
 
 Each battery module has the same tap. The only local processor and FPGA belong to Control. The battery side can make a timed starter request with every shared rail down. There is no ATtiny firmware or host command in this path. [Parts](Parts.csv), [ordered pins](TapPins.csv), [key trials](Key.csv) and the [new replay](../../../verification/cold-tap/README.md) describe this population.
 

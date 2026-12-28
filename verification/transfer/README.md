@@ -6,7 +6,7 @@
 
 U91370.25 bonds only to START_N and U91480.25 only to HEAD_RET_SHARED, each at its own .3. Crossing those returns would defeat the transfer isolation. The VQFN exposed pad requires ground under [Microchip DS40002234B §4.1.1](https://ww1.microchip.com/downloads/aemDocuments/documents/MCU08/ProductDocuments/DataSheets/ATtiny1624-26-27-DataSheet-DS40002234B.pdf). The [pin check](../tap/check.py) compares all three KiCad passive EP pins to the corresponding ground pins and checks AC1 U90069.25 on MON_RET. Verify the center copper, paste, vias and local return independently before layout approval.
 
-[Wiring overview](Overview.svg) · [KiCad pages](../../electronics/drawings/SharedHead-Schematic.pdf) · [package pins](../../electronics/distribution/SharedHead/TransferPins.csv) · [device sources](Data.csv) · [fault dispositions](Faults.csv) · [time histories](Transient.svg) · [placement study](Packages.svg)
+[Wiring overview](Overview.svg) · [KiCad pages](../../electronics/drawings/archive/SharedHead-Schematic.pdf) · [package pins](../../electronics/distribution/SharedHead/TransferPins.csv) · [device sources](Data.csv) · [fault dispositions](Faults.csv) · [time histories](Transient.svg) · [placement study](Packages.svg)
 
 ![Two isolated poles, one bank, independent release witnesses and control domains](Overview.svg)
 
@@ -124,5 +124,5 @@ python3 -B verification/transfer/capture.py --write
 python3 -B electronics/distribution/check.py --write
 python3 -B verification/transfer/check.py --write --avr
 python3 -B verification/storage/check.py --write --native
-kicad-cli sch export pdf -o electronics/drawings/SharedHead-Schematic.pdf electronics/distribution/SharedHead/SharedHead.kicad_sch
+kicad-cli sch export pdf -o electronics/drawings/archive/SharedHead-Schematic.pdf electronics/distribution/SharedHead/SharedHead.kicad_sch
 ```

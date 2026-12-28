@@ -4,7 +4,7 @@
 
 [Controller contract](../../docs/controller.md) · [Hardware veto](Protection.md) · [Allocation and pricing](Allocation.md)
 
-**Engineering HOLD · zero authorized energy.** For #59, #78, #79 and #50. The [native page](../distribution/SharedHead/HeadIO.kicad_sch) is the circuit proposal for the next Supervisor layout. [Page 59 in the plot](../drawings/SharedHead-Schematic.pdf#page=7) expands the U93002, U93010 and metering boundaries. [Pin order](../distribution/SharedHead/HeadPins.csv), [MPNs](../distribution/SharedHead/Parts.csv) and [device evidence](Data.csv) distinguish physical parts from references to existing pins. No power or programming authority.
+**Engineering HOLD · zero authorized energy.** For #59, #78, #79 and #50. The [native page](../distribution/SharedHead/HeadIO.kicad_sch) is the circuit proposal for the next Supervisor layout. [Page 59 in the plot](../drawings/archive/SharedHead-Schematic.pdf#page=7) expands the U93002, U93010 and metering boundaries. [Pin order](../distribution/SharedHead/HeadPins.csv), [MPNs](../distribution/SharedHead/Parts.csv) and [device evidence](Data.csv) distinguish physical parts from references to existing pins. No power or programming authority.
 
 The [compact overlay](../distribution/Assembly/Population.csv) omits the old measurement components. Its extracted Supervisor copper still has the old VREF connection and direct LEDs. **Do not combine this PCB with the new sheet.** The [handoff](../distribution/Assembly/Handoff.csv) requires rerouted controller, indicator, divider, reference and ADC connections. The six X986 symbols are aliases. Count each legacy pad once. The new sheet has 66 physical component sites and one seat RFQ. No additional always-on rail or controller.
 

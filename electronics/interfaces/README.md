@@ -23,7 +23,7 @@ See the [four native child sheets, review plots and electrical handoff](Auxiliar
 
 ## Station fuses
 
-Open [Disconnect](Disconnect/Disconnect.kicad_pro) in KiCad 9 and enter [Fuses](Disconnect/Fuses.kicad_sch), sheet 2. The [A4 plot, p. 6](../drawings/StationInterfaces-Schematic.pdf#page=6) follows one station from K501.2 through J104.1 to Q90009.2. Each dashed outline is a panel holder. Its contacts share the numbered ends of the removable link. Only the link conducts between them. FC501 and FC1101 are separate mechanical BOM symbols with no extra pins.
+Open [Disconnect](Disconnect/Disconnect.kicad_pro) in KiCad 9 and enter [Fuses](Disconnect/Fuses.kicad_sch), sheet 2. The [A4 plot, p. 6](../drawings/archive/StationInterfaces-Schematic.pdf#page=6) follows one station from K501.2 through J104.1 to Q90009.2. Each dashed outline is a panel holder. Its contacts share the numbered ends of the removable link. Only the link conducts between them. FC501 and FC1101 are separate mechanical BOM symbols with no extra pins.
 
 | Front view | Link | Solder holder | Slotted cap | Axis X / Z, mm |
 |---|---|---|---|---|

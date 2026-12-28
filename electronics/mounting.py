@@ -116,4 +116,4 @@ for j,t in enumerate(['The polymer capacitor stands below the board on straight 
 p.draw_line((36,682),(964,682),color=edge,width=.7)
 note(36,705,'ENGINEERING REVIEW     /     All dimensions in mm     /     Not to scale',11,slate,True)
 note(825,705,'DP2     /     POWER',11,navy,True)
-pdf.save(ROOT/'drawings/Power-Mounting.pdf',garbage=4,deflate=True)
+pdf.save(ROOT/'drawings/archive/Power-Mounting.pdf',garbage=4,deflate=True)

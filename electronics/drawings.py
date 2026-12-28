@@ -2,7 +2,7 @@
 from pathlib import Path
 import fitz,tempfile,subprocess,shutil,os
 ROOT=Path(__file__).resolve().parent
-OUT=ROOT/'drawings';OUT.mkdir(exist_ok=True)
+OUT=ROOT/'drawings'/'archive';OUT.mkdir(parents=True,exist_ok=True)
 mm=72/25.4
 for name,x,y,w,h in [('Power',45,40,68,85),('Control',100,50,70,106)]:
     pdf=fitz.open();toc=[]

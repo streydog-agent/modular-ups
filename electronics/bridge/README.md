@@ -8,7 +8,7 @@
 
 ## Reading the design
 
-Use native sheet IDs or names in the [print](../drawings/SharedStation-Schematic.pdf). KiCad can plot the nested S4 pages after the five B1 pages.
+Use native sheet IDs or names in the [print](../drawings/archive/SharedStation-Schematic.pdf). KiCad can plot the nested S4 pages after the five B1 pages.
 
 | ID | Function | Primary checks |
 |---|---|---|
@@ -51,4 +51,4 @@ python3 -B electronics/distribution/Assembly/build.py --check --cad "$(mktemp -d
 python3 -B verification/storage/check.py --check --native --grid
 ```
 
-[check.py](check.py) compares every generated item to its stored source, challenges every exported child terminal and independently compares critical pins and physical references against both original boards. Review future edits in [sheets.py](sheets.py), regenerate only the B1 subset with `python3 -B electronics/bridge/build.py --write`, then explicitly regenerate distribution evidence, assembly, storage and the print. [build.py](build.py) owns the root block from “09 / B1” to the sheet instances, BR1_ library entries and five child files. Keep other sheets outside that generated block. Use `kicad-cli sch export pdf -o electronics/drawings/SharedStation-Schematic.pdf electronics/distribution/SharedStation/SharedStation.kicad_sch`. Cross-check [storage](../../verification/storage/README.md), #44 and the timing and price registers after every integration.
+[check.py](check.py) compares every generated item to its stored source, challenges every exported child terminal and independently compares critical pins and physical references against both original boards. Review future edits in [sheets.py](sheets.py), regenerate only the B1 subset with `python3 -B electronics/bridge/build.py --write`, then explicitly regenerate distribution evidence, assembly, storage and the print. [build.py](build.py) owns the root block from “09 / B1” to the sheet instances, BR1_ library entries and five child files. Keep other sheets outside that generated block. Use `kicad-cli sch export pdf -o electronics/drawings/archive/SharedStation-Schematic.pdf electronics/distribution/SharedStation/SharedStation.kicad_sch`. Cross-check [storage](../../verification/storage/README.md), #44 and the timing and price registers after every integration.

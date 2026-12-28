@@ -1,8 +1,12 @@
-# Electronics · DP2
+# Electronics · Distributed 450 W
 
-**Power exception on this branch.** The [new schematic and BOM](Power/README.md) replace the Power population only. [DP2 routing](Power/Power.kicad_pcb), copper plots, Native.csv and the existing interface registers remain comparison inputs. The new schematic has [open PCB mismatches](Power/LayoutGap.csv).
+**[Schematic index and page guide](drawings/README.md)** · [Power](drawings/Power-Schematic.pdf) · [Control](drawings/Control-Schematic.pdf) · [Interconnect](drawings/Interconnect-Schematic.pdf) · [Inverter](drawings/Inverter-Schematic.pdf)
 
-**[Review order on main](../AGENTS.md#current-priority)** · [Schematic index and board map](drawings/README.md) · [Battery station](drawings/SharedStation-Schematic.pdf) · [Controller](drawings/SharedHead-Schematic.pdf) · [Six PCB designs](drawings/Boards-Schematic.pdf)
+The [paused C1–C4 drafts](../docs/handoff.md) cover the two station boards, their wiring and the removable inverter module. See the project notes for [Power](Power/README.md), [Control](Control/README.md), [Interconnect](Interconnect/README.md) and [Inverter](Inverter/README.md). Layout, fabrication and operation remain on hold.
+
+## Historical DP2 reference
+
+The sections below describe the previous centralized architecture. Its [archived drawings](drawings/archive/README.md), routed boards, copper plots and interface registers are comparison inputs only. The current Power and Control schematics supersede the earlier plots.
 
 **Engineering HOLD.** No procurement, fabrication, assembly, battery connection, clock admission or powered testing. Keep JP602, R535, R546, R8405 and R8408 open. KiCad DNP flags alone do not remove paste apertures.
 
@@ -21,7 +25,7 @@ Open the project in KiCad 9 with the stock symbol, footprint and 3D libraries. K
 | Each source | [Power](Power/Power.kicad_pro) | 3 | Two-phase converter, current sensing and reservoir |
 | Each source | [Control](Control/Control.kicad_pro) | 3 | Isolation, aggregate current sensing and inhibition |
 | Controller | [Supervisor](Supervisor/Supervisor.kicad_pro) | 1 | Monitoring, metering and independent control interfaces |
-| Controller | [ClockHead](ClockHead/ClockHead.kicad_pro) | 1 | [P40 distributor, p. 5](drawings/Boards-Schematic.pdf#page=5) with isolated station receivers |
+| Controller | [ClockHead](ClockHead/ClockHead.kicad_pro) | 1 | [P40 distributor, p. 5](drawings/archive/Boards-Schematic.pdf#page=5) with isolated station receivers |
 | Controller | [Carrier](Carrier/Carrier.kicad_pro) | 1 | Auxiliary supply with its enable held open |
 | End cap | [Tail](Tail/Tail.kicad_pro) | 1 | Separate CAN and clock terminations and two loop codes |
 
@@ -33,13 +37,13 @@ The [prior interface study](interfaces/Auxiliary.md) documents the retired local
 
 ### Station fuses
 
-Open [Disconnect](interfaces/Disconnect/Disconnect.kicad_pro) and select **Fuses** in the hierarchy. The [A4 drawing, p. 6](drawings/StationInterfaces-Schematic.pdf#page=6) shows F501 at the source end and F1101 at the tee end of J104. Each panel holder takes a slotted cap and a 10 A ceramic link. All six items per station belong to the [interface BOM](interfaces/Parts.csv) and stay off the routed PCBs. See the [terminal map and service limits](interfaces/README.md#station-fuses) before reviewing the front panel. **Cold service only.** The cover has no interlock and the bus can backfeed a stopped station.
+Open [Disconnect](interfaces/Disconnect/Disconnect.kicad_pro) and select **Fuses** in the hierarchy. The [A4 drawing, p. 6](drawings/archive/StationInterfaces-Schematic.pdf#page=6) shows F501 at the source end and F1101 at the tee end of J104. Each panel holder takes a slotted cap and a 10 A ceramic link. All six items per station belong to the [interface BOM](interfaces/Parts.csv) and stay off the routed PCBs. See the [terminal map and service limits](interfaces/README.md#station-fuses) before reviewing the front panel. **Cold service only.** The cover has no interlock and the bus can backfeed a stopped station.
 
 ### Controller and tail
 
 * Use the [Supervisor pins](Supervisor/Pins.csv), [parts](Supervisor/Parts.csv) and [faults](Supervisor/Faults.csv) to identify its 224 positions. Ten links must stay omitted. The project uses simplified package models.
 * The nine [front lands](ClockHead/FrontPads.csv) leave clearance for [ClockHead leads](ClockHead/Leads.csv). J3804 receives 3.3 V and reset. J3805 takes guarded 5 V with a dedicated return bonded to P2 at the head only per [Handoff](distribution/Assembly/Handoff.csv). Keep station logic off that return. The [P40 wiring](../verification/clock-interface/README.md) requires matching receivers and rejects the old 50% clock.
-* [Carrier pads](Carrier/Pads.csv) and [routes](Carrier/Routes.csv) locate five rear connections. The [updated carrier, p. 6](drawings/Boards-Schematic.pdf#page=6) uses the 9–75 V Cincon, with guarded negative enable and both force paths widened to 3 mm. Keep R2504 open. Refer to the [new FreeCAD study](../mechanical/Startup.md) for fit. The old Installed.step shows the earlier brick and bridge.
+* [Carrier pads](Carrier/Pads.csv) and [routes](Carrier/Routes.csv) locate five rear connections. The [updated carrier, p. 6](drawings/archive/Boards-Schematic.pdf#page=6) uses the 9–75 V Cincon, with guarded negative enable and both force paths widened to 3 mm. Keep R2504 open. Refer to the [new FreeCAD study](../mechanical/Startup.md) for fit. The old Installed.step shows the earlier brick and bridge.
 * [Tail leads](Tail/Leads.csv) and [parts](Tail/parts.csv) cover the passive combined termination board. R1803 and R1301 each terminate one independent bus at 120 Ω. R1302 and R1303 code HEALTH and DOCK at 2.20 kΩ and 3.32 kΩ. Keep the returns separate.
 
 ### Offline checks
@@ -55,12 +59,12 @@ Run `make electronics` at the repository root to include the shared projects and
 
 ## Source board details
 
-Keep the local libraries, STEP shapes and [symbol](Symbols-COPYRIGHT) and [footprint](Footprints-COPYRIGHT) notices beside the projects. The unchanged DP1 Control card and the new Power card form one source. The [mounting drawing](drawings/Power-Mounting.pdf) shows the rear components in **front projection**.
+Keep the local libraries, STEP shapes and [symbol](Symbols-COPYRIGHT) and [footprint](Footprints-COPYRIGHT) notices beside the projects. The unchanged DP1 Control card and the new Power card form one source. The [mounting drawing](drawings/archive/Power-Mounting.pdf) shows the rear components in **front projection**.
 
 | Project | Native schematic plot | All six copper layers | Footprints |
 |---|---|---|---:|
-| [Power candidate](Power/Power.kicad_pro) | [Power, p. 2](drawings/Boards-Schematic.pdf#page=2) | [Power](drawings/Power-Copper.pdf) | 166 legacy |
-| [Control DP1](Control/Control.kicad_pro) | [Control, p. 3](drawings/Boards-Schematic.pdf#page=3) | [Control](drawings/Control-Copper.pdf) | 374 |
+| [Power candidate](Power/Power.kicad_pro) | [Power, p. 2](drawings/archive/Boards-Schematic.pdf#page=2) | [Power](drawings/archive/Power-Copper.pdf) | 166 legacy |
+| [Control DP1](Control/Control.kicad_pro) | [Control, p. 3](drawings/archive/Boards-Schematic.pdf#page=3) | [Control](drawings/archive/Control-Copper.pdf) | 374 |
 
 ## What moved on the earlier DP2 board
 

@@ -8,10 +8,10 @@ Open the parent project in KiCad 9, then select the child in the hierarchy. Thes
 
 | Project | Child sheet | Review plot | Electrical change |
 |---|---|---|---|
-| [HeadBias](HeadBias/HeadBias.kicad_pro) | [BusBias](HeadBias/BusBias.kicad_sch), 2 | [Meter and brake, p. 4](../drawings/HeadInterfaces-Schematic.pdf#page=4) | Separate converters and return paths to BUS_RET |
-| [Disconnect](Disconnect/Disconnect.kicad_pro) | [Auxiliary](Disconnect/Auxiliary.kicad_sch), 3 | [Floating drive, p. 7](../drawings/StationInterfaces-Schematic.pdf#page=7) | U90138 transfers energy and command to the tee gates |
-| [Cooling](Cooling/Cooling.kicad_pro) | [FanBias](Cooling/FanBias.kicad_sch), 2 | [Fan and coils, p. 10](../drawings/StationInterfaces-Schematic.pdf#page=10) | Local buck-boost with separate output cutoff |
-| [Cooling](Cooling/Cooling.kicad_pro) | [Cutoff](Cooling/Cutoff.kicad_sch), 3 | [Independent inhibit, p. 11](../drawings/StationInterfaces-Schematic.pdf#page=11) | Active-pack authorization, asynchronous clear and physical omission |
+| [HeadBias](HeadBias/HeadBias.kicad_pro) | [BusBias](HeadBias/BusBias.kicad_sch), 2 | [Meter and brake, p. 4](../drawings/archive/HeadInterfaces-Schematic.pdf#page=4) | Separate converters and return paths to BUS_RET |
+| [Disconnect](Disconnect/Disconnect.kicad_pro) | [Auxiliary](Disconnect/Auxiliary.kicad_sch), 3 | [Floating drive, p. 7](../drawings/archive/StationInterfaces-Schematic.pdf#page=7) | U90138 transfers energy and command to the tee gates |
+| [Cooling](Cooling/Cooling.kicad_pro) | [FanBias](Cooling/FanBias.kicad_sch), 2 | [Fan and coils, p. 10](../drawings/archive/StationInterfaces-Schematic.pdf#page=10) | Local buck-boost with separate output cutoff |
+| [Cooling](Cooling/Cooling.kicad_pro) | [Cutoff](Cooling/Cutoff.kicad_sch), 3 | [Independent inhibit, p. 11](../drawings/archive/StationInterfaces-Schematic.pdf#page=11) | Active-pack authorization, asynchronous clear and physical omission |
 
 ## What changes in the count
 
