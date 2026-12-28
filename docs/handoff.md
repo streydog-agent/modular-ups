@@ -1,5 +1,22 @@
 # Handoff for the distributed UPS
 
+## PAUSED AFTER C1–C4 DRAFTS · 2026-12-28
+
+**The owner requested this pause. Resume only on explicit owner request.** Preserve `design/distributed-450` and all physical inhibits. No positive grant, AC operation, programming, purchasing, construction, layout, release or merge to `main`. C5 [#115](https://github.com/streydog-agent/modular-ups/issues/115), C6 [#116](https://github.com/streydog-agent/modular-ups/issues/116) and pricing [#102](https://github.com/streydog-agent/modular-ups/issues/102) have not started. Pricing stays last.
+
+| Inhibited draft | Commit | Open review |
+|---|---|---|
+| C1 Power | [b4b2777](https://github.com/streydog-agent/modular-ups/commit/b4b277771a2b9e6f06bc2886db7dcf4fe598d527) | [#111](https://github.com/streydog-agent/modular-ups/issues/111) |
+| C2 Control | [26ff907](https://github.com/streydog-agent/modular-ups/commit/26ff907d7e974af9644b4cc4329030b4eadf2da3) | [#112](https://github.com/streydog-agent/modular-ups/issues/112) |
+| C4 Inverter | [43e09b9](https://github.com/streydog-agent/modular-ups/commit/43e09b920e6f4d3fb10c1de7c0b6ee9abee89d21) | [#114](https://github.com/streydog-agent/modular-ups/issues/114#issuecomment-8151609903) |
+| C3 Interconnect and final Power / Control additions | [44c4690](https://github.com/streydog-agent/modular-ups/commit/44c469084ed89f4934803ae2d183ef1bc4042fb2) | [#113](https://github.com/streydog-agent/modular-ups/issues/113#issuecomment-8151677403) |
+
+The four scoped author checks passed with KiCad 9.0.2 ERC. C3 reran [Power, Control and Interconnect](../electronics/Interconnect/README.md#reproduction), including the 55 board pairs and live exports from all four roots. C4 checked 44 sheets. Whole-project validation remains open. `make layout` still encounters the legacy child registry. Keep the [inherited failures](https://github.com/streydog-agent/modular-ups/issues/116#issuecomment-8144678010) including U90108, placement, pin mapping, firmware resource counts and MCU comparisons.
+
+Battery interruption and hidden single-pole welds [#104](https://github.com/streydog-agent/modular-ups/issues/104), command timing [#107](https://github.com/streydog-agent/modular-ups/issues/107), loaded sharing [#108](https://github.com/streydog-agent/modular-ups/issues/108) and [fit](https://github.com/streydog-agent/modular-ups/issues/109#issuecomment-8151686654) remain unresolved. Keep R31319 absent. The pilot dwell misses by 6.5 mV under 150 mV drift. K2403 has a 138 ms case against 180 ms minimum. F2101 remains unresolved. The 450 W OEM trial supplies 441.762 W downstream. No goals changed.
+
+## Previous assignment, superseded by the pause
+
 **Offline phases A–C resumed on `design/distributed-450`.** Base `main` at `26fc20b35c18c2f14d08493c9752dbcb4cdce60b`. Read the [implementation plan](implementation-plan.md), [current priority](../AGENTS.md#current-priority) and [roadmap](roadmap.md). The [study index](../verification/distributed/README.md) links committed revisions, electrical assumptions, tests and unresolved comparisons. A1–B7 have been reviewed together. [B8](../verification/distributed/review/README.md) authorizes **inhibited C schematic and host work only**. The coordinator sequences two specialist writers at a time. Preserve untracked specialist work and keep one writer per path. No layout, physical work, release or merge to `main`.
 
 **Owner sequencing change.** Complete technical review at [B8 · #110](https://github.com/streydog-agent/modular-ups/issues/110) without pricing. Move all cost work, including the A2 cost column and independent B8 assembly reprice, to [A4 · #102](https://github.com/streydog-agent/modular-ups/issues/102) after full schematic validation and review at [C6 · #116](https://github.com/streydog-agent/modular-ups/issues/116), even if the decision is hold or revise. Preserve quantities, raw inputs and qualifications.

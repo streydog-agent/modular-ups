@@ -4,6 +4,8 @@ Apply to this checkout and all subdirectories. The user's current instructions c
 
 ## Current priority
 
+**PAUSED AFTER C1–C4 DRAFTS at the owner's request.** Preserve the [checkpoint](docs/handoff.md) and all inhibits. Resume only on explicit owner request. The assignments and sequence below are historical.
+
 **Every decision requires [current evidence](docs/requirements.md#evidence-for-decisions). The owner retired Rev D in full.** Never infer a requirement from an old target, issue, fixture, pass/fail label or as-drawn setting. Separate user goals from physical limits. Cite the source and conditions, quantify margin and uncertainty, and name the missing evidence. Before adding, retaining or removing complexity, trace the credible failure and consequence, check existing coverage and evaluate the simplest alternative. A numerical crossing alone cannot justify a protection circuit.
 
 **Offline phases A–C use `design/distributed-450` from `main` at `26fc20b`.** Begin with [A1 · #99](https://github.com/streydog-agent/modular-ups/issues/99). Map every central-controller function to an identical battery station, the keyed upstream leader, the removable inverter module, the end cap or a justified deletion. Draw the dependencies from an unpowered bus. Keep physical work, layout, release and merge to `main` on hold.
