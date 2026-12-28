@@ -40,7 +40,7 @@ Bound pack and converter stress. Demonstrate dead-bus startup, one regulator, lo
 
 ## [C · Finalize every schematic before layout](https://github.com/streydog-agent/modular-ups/milestone/11)
 
-The [simplification review #137](https://github.com/streydog-agent/modular-ups/issues/137) precedes firmware binding and layout. Start with the [Power feature review #142](https://github.com/streydog-agent/modular-ups/issues/142). Keep the [direct adapter](../electronics/Inverter/README.md#schematic-freeze) fixed while validating the [new chain](../verification/distributed/review/LoadEnable.md). Resolve the pilot timing, return faults, load transients and contact ratings. Reconcile area, complete inventory and fit in #145 before #116.
+The [simplification review #137](https://github.com/streydog-agent/modular-ups/issues/137) precedes firmware binding and layout. The [Power recommendations](../electronics/Power/Review.md) await owner decisions in [#142](https://github.com/streydog-agent/modular-ups/issues/142). Keep the [direct adapter](../electronics/Inverter/README.md#schematic-freeze) fixed while validating the [new chain](../verification/distributed/review/LoadEnable.md). Resolve the pilot timing, return faults, load transients and contact ratings. Reconcile area, complete inventory and fit in #145 before #116.
 
 | Issue | Outcome | Requires |
 |---|---|---|

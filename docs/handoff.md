@@ -1,10 +1,12 @@
 # Handoff for the distributed UPS
 
-## C4 schematic frozen · Power review only
+## C4 schematic frozen · Power recommendations await owner review
 
 The owner accepted the [one-sheet inverter](../electronics/Inverter/README.md#schematic-freeze) at `7079565bcc480f53f5778c374be95e0b4432938f` on `study/inverter-simplification`. The tag `freeze/c4-direct-schematic` identifies the schematic baseline. [#114](https://github.com/streydog-agent/modular-ups/issues/114) is complete for schematic scope. Verification continues in #138–141, #144 and #145 before #116. Preserve all [release holds](Signoff.csv). The coordinator reran KiCad 9.0.2 C4 generation, ERC, 17 wrong wires, 32 command cases, 16 loop states and the independent native cross-board check successfully.
 
-The owner requested an independent feature review of [Power · #142](https://github.com/streydog-agent/modular-ups/issues/142) for #111. Assess all 677 fitted positions including the pilot timer against the direct input. Stop at recommendations for owner review. No electrical edits, firmware campaign, layout or physical release.
+The Power specialist reviewed [every feature](../electronics/Power/Review.md) at `c6fc462` for [#142](https://github.com/streydog-agent/modular-ups/issues/142) and #111. The coordinator independently compared the 23 populated sheets against the KiCad XML and BOM, checked two alternative spare gates and challenged the pilot timing. Stop at recommendations. Record owner decisions before implementing any cut. The Power, Control, Interconnect and Inverter electrical sources remain identical to the freeze revision.
+
+Reproduce the native export with `python3 -B electronics/Power/check.py --check` and run the [review replay](../verification/distributed/review/power.py) with `python3 -B verification/distributed/review/power.py`. KiCad 9.0.2 ERC, 71 rewiring checks and 48 nominal logic cases passed. Both candidate gate assignments preserved those cases. Removing the slope input let an early, falsely matched request through in the model. The separate [pilot sensitivity sweep](../electronics/Interconnect/Pilot.csv) includes 21 cases that fail the fixed upper sample yet meet the final gap. Retain no-rise and premature closure tests. These are offline results only. Old Power copper has 496 reported parity differences. The repository-wide host test still stops at the inherited U707 mismatch recorded below.
 
 ## Direct inverter and common station interface · implementation evidence
 

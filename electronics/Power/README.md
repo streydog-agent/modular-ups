@@ -4,6 +4,8 @@
 
 **Keep JP401, R97700, R97701, R90188, R90190 and R90198 physically open.** JP401 interrupts LV_IN → L_IN. R97700 denies raw post authorization. R97701 denies both active paths to the S0 release. R90188 prevents K501 and K502 commands. R90190 and R90198 separately inhibit each export driver. No fitted link, bypass copper or test lead may close these gaps. Retain [Control's](../Control/README.md) eight listed inhibits, including JP602 and R31319 and every [system inhibit](../../verification/distributed/review/Contracts.md). Preserve [Signoff](../../docs/Signoff.csv) through review.
 
+[Feature-by-feature recommendations](Review.md) · [Schematic PDF](../drawings/Power-Schematic.pdf) · [Decision issue #142](https://github.com/streydog-agent/modular-ups/issues/142)
+
 ## Follow the energy path
 
 | Native pages | Decision and consequence |
