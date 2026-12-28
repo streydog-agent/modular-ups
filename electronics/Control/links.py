@@ -1,7 +1,6 @@
-"""One electrically keyed clock, isolated CAN, dark end tests, two RUN paths on a shared floating rail."""
+"""Keyed clock, CAN, one passive interlock and one maintained load command."""
 from circuit import *
 from bias import fuse
-from measure import reference
 
 
 def capacitor(n, value, mpn, a, b):
@@ -49,7 +48,7 @@ def key_and_clock():
     and3(1873,"K1_NO","K2_NO","SOURCE_OK","KEY_HW")
     res(1875,"4K7","KEY_HW",G)
     tp(1873,"KEY_HW")
-    block("02    Reference TX and loopback", "Clock never originates from a RUN receiver.",
+    block("02    Reference TX and loopback", "Keep phase timing independent of load enable.",
           "RX always active. Cap folds Y / Z to A / B.", "Missing key or DE limit leaves transmitter off.")
     and3(1874,"KEY_HW","DE_REQ","CHAIN_HW","CLK_DE")
     chip(1801,"ISO1452DWR",DW,"VCC1 GND1 R RE_N DE D NC GND1 GND2 NC Y Z B A GND2 VCC2",
@@ -59,8 +58,8 @@ def key_and_clock():
     cap(1803,"1u",I,F)
     for j,sig in enumerate(("DE_REQ","CLK_D","CLK_DE")):
         res(1876+j,"4K7",sig,G)
-    tee(7411,"TX_Y","J9105B.S11","out","B only. No A-side mate")
-    tee(7412,"TX_Z","J9105B.S12","out","B only. No A-side mate")
+    tee(7411,"TX_Y","JB9105.S11","out","B only. No A-side mate")
+    tee(7412,"TX_Z","JB9105.S12","out","B only. No A-side mate")
     tp(1805,"CLK_RX")
     tp(1806,"CLK_DE")
     tp(1807,"CLK_D")
@@ -155,136 +154,43 @@ def probes():
     tp(1848,"PROBE_NOK")
 
 
-def pulse(j):
-    name = "A" if j==0 else "B"
-    def sig(s):
-        return "P"+name+"_"+s
-    post = "S"+str(3+2*j)
-    ret = "S"+str(4+2*j)
-    base = 2600+100*j
-    supply,ground,control = "RUN15","RUN_RET","RUN_OFF"
-    sheet("Run"+name, "RUN "+name+"   /   "+post+" forward and "+ret+" return",
-          "Series LED receives on every station    •    Keyed injection only    •    Both logic and 15 V domains must fail dark")
-    if j==0:
-        block("01    Shared floating RUN supply", "Open CTRL is on. Hard key pulls it low.",
-              "One source feeds separately gated S3 and S5.", "Check both dark returns and forbidden overlap.")
-        ec2(base,"15",control,supply,ground)
-        res(base,"10K","LINK12",control)
-        fet(base,"KEY_HW",G,control)
-        res(base+1,"1K",supply,ground,size="2512")
-        capacitor(base+2,"47u 25V","EEE-FK1E470P",supply,ground)
-    else:
-        block("01    Separate launch", "U2600 also supplies channel A.",
-              "Distinct sinks and series arms. No PGND tie.", "A return bridge can cause coincident receipts.")
-        tp(2704,"RUN15")
-        tp(2705,"RUN_RET")
-    and3(base+1,"KEY_HW","REQUEST_"+name,"RUN_CHAIN",sig("FIRE"))
-    res(base+2,"4K7","REQUEST_"+name,G)
-    res(base+3,"4K7",sig("FIRE"),G)
-    block("02    Keyed driver", "Off means no low-side drive even with 15 V live.",
-          "Require actual 14.22 to 15.78 V during pulses.", "1.82 kΩ needs ±0.2% including temperature.")
-    chip(2607+j,"UCC5350SBDR",S8,"VCC1 IN+ IN- GND1 VCC2 OUTH OUTL VEE2",
-         [V,sig("FIRE"),G,G,supply,sig("HI"),sig("LO"),ground],inputs=(2,3),
-         out=(6,7),supplies=(1,4,5,8))
-    dec(base+4,supply,ground,f"U{2607+j}")
-    cap(base+5,"1u",supply,ground)
-    res(base+4,"10R",sig("HI"),sig("G"))
-    res(base+5,"10R",sig("LO"),sig("G"))
-    res(base+6,"100K",sig("G"),ground)
-    fet(base+1,sig("G"),ground,ret+"_T","2N7002-7-F")
-    diode(base,sig("BLOCK"),supply)
-    res(base+7,"1K82",sig("BLOCK"),post+"_B",precision=True,size="0805")
-    block("03    Series receipt", "Do not bridge a dark LED. High or low DC expires.",
-          "Separate hardware expiry backs the pair decoder.", "The external witness is slower than the FPGA lease.")
-    tee(base+11,post+"_B","J9105B."+post,"in","Upstream series LED",name+" loop",
-        remote="RUN_"+name+"_P")
-    tee(base+12,post+"_A","J9105A."+post,"out","Downstream series LED",name+" loop",
-        remote="RUN_"+name+"_P")
-    tee(base+13,ret+"_T","Tee."+ret,"in","Continuous return to isolated sink",name+" loop",
-        remote="RUN_"+name+"_N")
-    optical(90112+6*j,post+"_B",post+"_A","RUN_"+name+"_NRX")
-    timer(base+9,"RUN_"+name+"_NRX","RECENT_"+name,3,"169K")
-    tp(base+1,"RUN_"+name+"_NRX")
-    tp(base+2,"RECENT_"+name)
-    tp(base+3,sig("FIRE"))
-
-
-def health():
-    sheet("Ends","Series stop and two-pole excitation",
-          "Both poles disconnected when unkeyed    •    Health S7 has two local normally open stops    •    S9 mechanical contacts belong to C3")
-    block("01    Two independent stops", "Each isolated switch must interrupt S7 by itself.",
-          "Before enrollment, challenge via PRE then BANK.", "Read the actual outage and return at the key.")
-    tee(90061,"HEALTH_IN","Latch.S7_A","out","Downstream to second panel latch","S7 floating")
-    tee(90062,"HEALTH_OUT","Latch.S7_B","in","Upstream from first panel latch","S7 floating")
-    for j in range(2):
-        n=90013+j
-        en = "HEALTH_A" if not j else "HEALTH_B"
-        res(n,"820R",S,"LED_"+en)
-        res(n+10,"4K7",en,G)
-        fet(n,en,G,"SINK_"+en)
-        relay(n,"LED_"+en,"SINK_"+en,"HEALTH_IN" if not j else "HEALTH_M","HEALTH_M" if not j else "HEALTH_OUT")
-    tp(90013,"HEALTH_A")
-    tp(90014,"HEALTH_B")
-    block("02    Keyed injector contacts", "S7 and S9 connect before the local latch contacts.",
-          "Return legs reach C4 only through selected poles.", "Four independent LED resistors. No tie to PGND.")
+def load_and_interlock():
+    sheet("Load","Keyed load request and passive interlock",
+          "Followers pass both pairs through C3    •    All four station taps float when unkeyed    •    Never hot-mate the chain")
+    block("01    Maintained 5 V request", "K2601 and K2602 open together on disable.",
+          "R2607 limits a short even if both contacts stick.", "S4 returns only to the keyed source.")
+    res(2602,"4K7","LOAD_REQUEST",G)
+    res(2603,"4K7","LOAD_DRIVE",G)
+    fet(2601,"LOAD_DRIVE",G,"LOAD_K")
+    res(2607,"510R",S,"LOAD_LIMIT",size="1206")
+    for n,pin,net,src,pad in [(2601,"S3","LOAD_EN","LOAD_LIMIT",2611),(2602,"S4","LOAD_RET",G,2613)]:
+        res(n+10,"560R",S,"LIGHT_"+pin)
+        relay(n,"LIGHT_"+pin,"LOAD_K",src,pin+"_T")
+        tee(pad,pin+"_T","Tee."+pin,"return" if src==G else "out","Floating inverter LED pair",
+            "Keyed load",remote=net)
+    tp(2601,"LOAD_REQUEST")
+    tp(2602,"LOAD_DRIVE")
+    block("02    Passive chain continuity", "Key enables both sense poles before enrollment.",
+          "Series contacts in C3. Remote 2.20 kΩ end code.", "S8 has no local return at an unkeyed station.")
     fet(90059,"KEY_HW",G,"ENDS_K")
-    for j,(pin,a,b,net) in enumerate([("S7","HEALTH_V","S7_T","HEALTH_F_B"),("S8",F,"S8_T","HEALTH_R"),
-                                       ("S9","DOCK_V","S9_T","DOCK_F_B"),("S10",F,"S10_T","DOCK_R")]):
-        n=90070+j
-        res(n,"820R",S,"LIGHT_"+pin)
-        relay(n,"LIGHT_"+pin,"ENDS_K",a,b)
-        tee(n,b,"Tee."+pin,"out" if not j%2 else "return","Key-side sense before latch",
-            "Floating field",remote=net)
-    block("03    Two 1 mA test sources", "D9010 subtracts 2.5 V from ISO5.",
-          "1 to 4 divider sets a 500 mV source drop.", "Validate PMOS compliance and loop stability.")
-    add("D9010","LM4040B25IDBZR","LM4040B25IDBZR",SOT+"SOT-23","LM4040",
-        "K A NC",[I,"END_LOW",X])
-    res(90100,"3K3","END_LOW",F)
-    div(90101,I,"END_SET","10K","40K","END_LOW")
-    chip(9010,"OPA2333AIDGKR",DGK,"OUT1 IN1- IN1+ V- IN2+ IN2- OUT2 V+",
-         ["H_SERVO","H_FB","END_SET",F,"END_SET","D_FB","D_SERVO",I],
-         supply=I,ground=F,inputs=(2,3,5,6),out=(1,7),supplies=(4,8))
-    for j,(tag,sig) in enumerate([("H","HEALTH_V"),("D","DOCK_V")]):
-        n=90103+j*4
-        res(n,"500R",I,tag+"_S",precision=True)
-        res(n+1,"1K",tag+"_SERVO",tag+"_G")
-        res(n+2,"10K",tag+"_S",tag+"_FB")
-        cap(n,"1n",tag+"_SERVO",tag+"_FB")
-        fet(n,tag+"_G",tag+"_S",sig,"BSS84-7-F")
-
-    sheet("Witness","Independent dark and powered codes",
-          "Open, short and out-of-band results veto    •    S7 transfer is timed and one way    •    S9 remains required throughout")
-    block("01    Local 2.5 V field reference", "No window output crosses the isolation barrier.",
-          "S9 sensed through 1 MΩ total.", "Thresholds apply only with verified excitation.")
-    reference(9011,I,F,"END_REF")
-    res(90120,"1R1","END_REF","END_ESR")
-    cap(90120,"4u7","END_ESR",F)
-    div(90121,"DOCK_V","DOCK_HALF","499K","499K",F)
-    for j,(name,val) in enumerate([("H_LO","2K5"),("H_HI","417R"),("D_LO","6K39"),
-                                   ("D_HI","3K89"),("A_LO","101K"),("A_HI","23K3")]):
-        div(90123+2*j,"END_REF",name,val,"10K",F)
-    block("02    Four physical windows", "Dark 2.0 to 2.4 V. Active 0.225 to 0.750 V.",
-          "Span is valid only during timed acquisition.", "Dock 3.05 to 3.60 V without interruption.")
-    for j,(pos,neg) in enumerate([(("H_LO","H_HI"),("A_LO","A_HI")),
-                                    (("D_LO","D_HI"),("A_LO","H_HI"))]):
-        u,v = ("DARK","POWERED") if j==0 else ("SEAT","SPAN")
-        a,b = ("HEALTH_V","HEALTH_V") if j==0 else ("DOCK_HALF","HEALTH_V")
-        cmp4(9012+j,I,F,[pos[0],a,a,pos[1],neg[0],b,b,neg[1]], [u,u,v,v])
-    for j,wire in enumerate(("DARK","POWERED","SEAT","SPAN")):
-        res(90140+j,"10K",I,wire)
-        fet(90140+j,wire,F,wire+"_K")
-    block("03    Isolated observations", "Require separate low and high challenges.",
-          "Confirm thermal LED current and dark defaults.", "A substituted code can still look plausible.")
-    for j,wire in enumerate(("DARK","POWERED","SEAT","SPAN")):
-        res(90150+j,"1K3",I,wire+"_A")
-        optical(90200+j,wire+"_A",wire+"_K",wire+"_N")
-    res(90160,"1K","ACTIVE_RAW","S7_ACTIVE",role="Limit SI/SISPI contention during configuration")
-    tp(90160,"S7_ACTIVE")
+    for n,pin,src,net in [(90070,"S7","END_SENSE","INTERLOCK_B"),(90071,"S8",G,"INTERLOCK_R")]:
+        res(n,"560R",S,"LIGHT_"+pin)
+        relay(n,"LIGHT_"+pin,"ENDS_K",src,pin+"_T")
+        tee(n,pin+"_T","Tee."+pin,"return" if src==G else "out","Before passive latch contacts",
+            "Keyed interlock",remote=net)
+    block("03    Open or short inhibits", "45 to 55% of 5 V. Pull up to 3V3 only.",
+          "2.20 kΩ loop gives 2.5 V, about 1.14 mA.", "This reports continuity, never AC state.")
+    res(90100,"2K2",S,"END_SENSE")
+    res(90101,"10K",S,"END_HI")
+    res(90102,"2K2","END_HI","END_LO")
+    res(90103,"10K","END_LO",G)
+    cmp2(9012,S,G,"END_LO","END_SENSE","END_SENSE","END_HI","INTERLOCK_OK","INTERLOCK_OK")
+    res(90104,"4K7",V,"INTERLOCK_OK")
+    tp(90101,"END_SENSE")
+    tp(90102,"INTERLOCK_OK")
 
 
 def links():
     key_and_clock()
     probes()
-    pulse(0)
-    pulse(1)
-    health()
+    load_and_interlock()

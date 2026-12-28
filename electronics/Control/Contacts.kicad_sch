@@ -36,7 +36,7 @@
 (pin passive line (at -5.08 0 0)(length 3.81)(name "P"(effects(font(size 1.22 1.22))))(number "1"(effects(font(size 1.02 1.02)))))
 ))
 )
-(text "18    /    C3 hardware evidence and service lock"(exclude_from_sim no)(at 18 19 0)(effects(font(size 3.3 3.3)(bold yes)(color 19 55 80 1))(justify left))(uuid "2dbc18ca-9860-5d85-ba05-602a3f347c17"))
+(text "15    /    C3 hardware evidence and service lock"(exclude_from_sim no)(at 18 19 0)(effects(font(size 3.3 3.3)(bold yes)(color 19 55 80 1))(justify left))(uuid "2dbc18ca-9860-5d85-ba05-602a3f347c17"))
 (text "Dry contact pairs belong to C3    •    Request lines cannot serve as feedback    •    A missing channel is an inhibit"(exclude_from_sim no)(at 18 27 0)(effects(font(size 1.65 1.65)(color 19 55 80 1))(justify left))(uuid "a28841aa-ed2d-53c9-935b-763fb0b5ca1a"))
 (text "CONTROL   /   C2      HOLD"(exclude_from_sim no)(at 482 19 0)(effects(font(size 1.8 1.8)(bold yes)(color 13 112 106 1))(justify left))(uuid "2418bab6-b5ac-5b2e-bbf5-5f0b6d947145"))
 (polyline(pts(xy 18 33)(xy 575 33))(stroke(width 0.28)(type default)(color 77 143 156 1))(fill(type none))(uuid "ef134be6-62e9-5d01-9993-7b5e476039b9"))

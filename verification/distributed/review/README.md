@@ -1,6 +1,6 @@
 # B8 · Independent systems decision
 
-**Proceed with inhibited C1–C5 drawings and host integration. Revise the circuits below. Hold physical work and all performance claims.** [Issue 110](https://github.com/streydog-agent/modular-ups/issues/110) · [Phase C circuit and sequence](Contracts.md) · [Routes](Routes.csv) · [Wire pairs](Pairs.csv) · [Signoff](../../../docs/Signoff.csv)
+**Historical B8 decision.** For the current branch see the [chain contract](LoadEnable.md) and [master timing](Master.md). The earlier RUN, load feedback and bank results below are retained as historical evidence. Physical work and performance claims remain on hold.
 
 Independent systems reviewer for the A/B specialists, self-review of this integration. Reviewed A1–B7 together at [60944f2f46b3f429b5e21f65aa07cc6d0dd127b7](https://github.com/streydog-agent/modular-ups/commit/60944f2f46b3f429b5e21f65aa07cc6d0dd127b7). The only addition to that tree at [04778d34456c7e76fd32084f1b3f5d3a0ad82639](https://github.com/streydog-agent/modular-ups/commit/04778d34456c7e76fd32084f1b3f5d3a0ad82639) is the independent [B2 correction](../phase/README.md) incorporated here. All values are analytical trials. Retired Rev D thresholds have no authority.
 

@@ -1,6 +1,6 @@
 # Inhibited input to Phase C
 
-**Scope on this study branch.** The following B8 inputs describe the earlier guarded inverter. For the manual trial, the [C4 change record](../../../electronics/Inverter/Simplification.md) and [interface register](../../../docs/interfaces.csv) supersede the external AC switch, AC measurement, pulse decoder, endpoint load and associated fit assumptions. The [independent check](inverter.py) reads native KiCad nets and compares the RUN timers to this directory’s N3 timing allowances. Re-run the physical and timing reviews before using any earlier margin.
+**Historical B8 study.** The [current contact map](LoadEnable.md), [master contract](Master.md) and [register](../../../docs/interfaces.csv) supersede the RUN channels, separate dock check, powered load code, MCU, ADC feedback, capacitor bank and external AC controls below. [Independent native check](inverter.py) · [Direct adapter](../../../electronics/Inverter/Simplification.md). Recheck timing, regulator, returns, physical fit and outlet before claiming any margin.
 
 [B8 decision and adverse cases](README.md) · [Interface register](../../../docs/interfaces.csv) · [Package and signal routes](Routes.csv) · [Power to Control reservations](Pairs.csv)
 

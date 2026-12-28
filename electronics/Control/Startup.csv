@@ -51,12 +51,12 @@ U701,49,PA13,SWDIO,Local 3V3,bidirectional,-,-,"Debug mux, isolate before releas
 U701,50,PA14,SWCLK,Local 3V3,input,-,-,"Debug mux, isolate before release",HOLD
 U701,51,PA15,MON_K_OUT_FB,Local 3V3,input,-,U711.7,"Debug mux, isolate before release",HOLD
 U701,52,PC10,AUX_ARM,Local 3V3,output,R8307 10K to PGND,-,"Low request, no autonomous restart",HOLD
-U701,53,PC11,RUN_ARM,Local 3V3,output,R8308 10K to PGND,-,"Low request, no autonomous restart",HOLD
+U701,53,PC11,CLOCK_ARM,Local 3V3,output,R8308 10K to PGND,-,"Low request, no autonomous restart",HOLD
 U701,54,PC12,PWM_REQ,Local 3V3,output,R704 10K to PGND,-,"Low request, no autonomous restart",HOLD
 U701,55,PD2,ENROLLED,Local 3V3,output,R706 10K to PGND,-,"Low request, no autonomous restart",HOLD
 U701,56,PB3,MON_FRONT_OK,Local 3V3,input,-,U712.18,"Debug mux, isolate before release",HOLD
 U701,57,PB4,MON_PROOF_OK,Local 3V3,input,-,U712.16,"Debug mux, isolate before release",HOLD
-U701,58,PB5,MON_RUN_OK,Local 3V3,input,-,U712.14,"Reset mux, no authorization",HOLD
+U701,58,PB5,MON_CMD_OK,Local 3V3,input,-,U712.14,"Reset mux, no authorization",HOLD
 U701,59,PB6,MON_PERMIT,Local 3V3,input,-,U712.12,"Reset mux, no authorization",HOLD
 U701,60,PB7,MON_HARD_OK,Local 3V3,input,-,U712.9,"Reset mux, no authorization",HOLD
 U701,61,PB8_BOOT0,COMP_OK,Local 3V3,output,R701 10K to PGND,-,"Low inhibits, independent flash selection required",HOLD
@@ -74,16 +74,16 @@ U1802,8,PL3D,CLK_FB,Local 3V3,input,-,U1807.6,"High impedance with weak bias dur
 U1802,9,PL4A,CLK_RST_N,Local 3V3,input,-,U1806.2,"High impedance with weak bias during blank, verify startup",HOLD
 U1802,10,PL4B,CK_WD_OK,Local 3V3,input,-,U1803.5,"High impedance with weak bias during blank, verify startup",HOLD
 U1802,11,VCCIO3,V3V3_LOCAL,V3V3_LOCAL,power_in,-,-,Supply must be valid,HOLD
-U1802,12,PL5A,RUN_A_NRX,Local 3V3,input,R90112 10K to V3V3_LOCAL,U90112.5,"High impedance with weak bias during blank, verify startup",HOLD
-U1802,13,PL5B,RUN_B_NRX,Local 3V3,input,R90118 10K to V3V3_LOCAL,U90118.5,"High impedance with weak bias during blank, verify startup",HOLD
+U1802,12,PL5A,INTERLOCK_OK,Local 3V3,input,R90104 4K7 to V3V3_LOCAL,U9012.1 U9012.7,"High impedance with weak bias during blank, verify startup",HOLD
+U1802,13,PL5B,NC,NC,no_connect,-,-,No connection,HOLD
 U1802,14,PL5C,DRIVE_OK,Local 3V3,input,-,U1807.4,"High impedance with weak bias during blank, verify startup",HOLD
 U1802,15,PL5D,FAST_TRIP,Local 3V3,input,-,J682.1 U531.1,"High impedance with weak bias during blank, verify startup",HOLD
 U1802,16,PL8A,EXT_OK,Local 3V3,input,R769 10K to PGND,J7613.1,"High impedance with weak bias during blank, verify startup",HOLD
 U1802,17,PL8B,RET_OK,Local 3V3,input,R770 10K to PGND,J7614.1 U31304.12,"High impedance with weak bias during blank, verify startup",HOLD
 U1802,18,PL8C,INPUT_LOSS,Local 3V3,input,R7616 10K to V3V3_LOCAL,J7616.1,"High impedance with weak bias during blank, verify startup",HOLD
 U1802,19,PL8D,BR_CLEAR,Local 3V3,input,R7617 10K to PGND,J7617.1,"High impedance with weak bias during blank, verify startup",HOLD
-U1802,20,PL9A,REQUEST_A,Local 3V3,output,R2602 4K7 to PGND,-,"High impedance with weak bias during blank, verify startup",HOLD
-U1802,21,PL9B,REQUEST_B,Local 3V3,output,R2702 4K7 to PGND,-,"High impedance with weak bias during blank, verify startup",HOLD
+U1802,20,PL9A,LOAD_REQUEST,Local 3V3,output,R2602 4K7 to PGND,-,"High impedance with weak bias during blank, verify startup",HOLD
+U1802,21,PL9B,NC,NC,no_connect,-,-,No connection,HOLD
 U1802,22,GND,PGND,PGND,power_in,-,-,Supply must be valid,HOLD
 U1802,23,VCCIO3,V3V3_LOCAL,V3V3_LOCAL,power_in,-,-,Supply must be valid,HOLD
 U1802,24,PL10C,PWM_REQ,Local 3V3,input,R704 10K to PGND,U701.54,"High impedance with weak bias during blank, verify startup",HOLD
@@ -102,7 +102,7 @@ U1802,36,PB11C,BIAS_OK,Local 3V3,input,R8206 4K7 to V3V3_LOCAL,U8200.1 U8200.6 U
 U1802,37,PB11D,AUX_ARM,Local 3V3,input,R8307 10K to PGND,U701.52,"High impedance with weak bias during blank, verify startup",HOLD
 U1802,38,PB11A,PROBE_NOK,Local 3V3,input,R1848 10K to V3V3_LOCAL,U1848.5,"High impedance with weak bias during blank, verify startup",HOLD
 U1802,39,PB11B,FPGA_SAFE_KICK,Local 3V3,output,R1850 4K7 to PGND,-,"High impedance with weak bias during blank, verify startup",HOLD
-U1802,40,PB15A,RUN_ARM,Local 3V3,input,R8308 10K to PGND,U701.53,"High impedance with weak bias during blank, verify startup",HOLD
+U1802,40,PB15A,CLOCK_ARM,Local 3V3,input,R8308 10K to PGND,U701.53,"High impedance with weak bias during blank, verify startup",HOLD
 U1802,41,PB15B,BR_HOT,Local 3V3,input,R5511 3K3 to V3V3_LOCAL,U530.1,"High impedance with weak bias during blank, verify startup",HOLD
 U1802,42,PB18A,BR_PEAK,Local 3V3,input,R5510 3K3 to V3V3_LOCAL,U530.2,"High impedance with weak bias during blank, verify startup",HOLD
 U1802,43,PB18B,BR_REVERSE,Local 3V3,input,R5512 3K3 to V3V3_LOCAL,U530.14,"High impedance with weak bias during blank, verify startup",HOLD
@@ -111,7 +111,7 @@ U1802,45,PB18C,POST_VALID,Local 3V3,input,-,U1808.6,"High impedance with weak bi
 U1802,46,VCCIO2,V3V3_LOCAL,V3V3_LOCAL,power_in,-,-,Supply must be valid,HOLD
 U1802,47,PB18D,WAKE_EDGE,Local 3V3,input,-,U1808.4,"High impedance with weak bias during blank, verify startup",HOLD
 U1802,48,PB20C,CK_SN_N,Local 3V3,input,R8304 4K7 to V3V3_LOCAL,-,"Dual use, check contention, physical cut until configured",HOLD
-U1802,49,PB20D,S7_ACTIVE,Local 3V3,input,-,-,"Dual use, check contention, physical cut until configured",HOLD
+U1802,49,PB20D,NC,NC,no_connect,-,-,No connection,HOLD
 U1802,50,VCC,V3V3_LOCAL,V3V3_LOCAL,power_in,-,-,Supply must be valid,HOLD
 U1802,51,PR10D,CLK_TX_S,Local 3V3,output,R1936 4K7 to PGND,-,"High impedance with weak bias during blank, verify startup",HOLD
 U1802,52,PR10C,UVLO_CMD,Local 3V3,output,R1935 4K7 to PGND,-,"High impedance with weak bias during blank, verify startup",HOLD
@@ -120,7 +120,7 @@ U1802,54,PR9C,SEQUENCE_OK,Local 3V3,output,R1805 4K7 to PGND,-,"High impedance w
 U1802,55,VCCIO1,V3V3_LOCAL,V3V3_LOCAL,power_in,-,-,Supply must be valid,HOLD
 U1802,56,GND,PGND,PGND,power_in,-,-,Supply must be valid,HOLD
 U1802,57,PR9B,HARD_OK,Local 3V3,output,R1808 4K7 to PGND,-,"High impedance with weak bias during blank, verify startup",HOLD
-U1802,58,PR9A,RUN_OK,Local 3V3,output,R1810 4K7 to PGND,-,"High impedance with weak bias during blank, verify startup",HOLD
+U1802,58,PR9A,CMD_OK,Local 3V3,output,R1810 4K7 to PGND,-,"High impedance with weak bias during blank, verify startup",HOLD
 U1802,59,PR8D,MAIN_FB,Local 3V3,input,R7604 10K to PGND,J7604.1 U31714.5,"High impedance with weak bias during blank, verify startup",HOLD
 U1802,60,PR8C,CLK_OK,Local 3V3,output,R1806 4K7 to PGND,-,"High impedance with weak bias during blank, verify startup",HOLD
 U1802,61,PR8A,RX_VALID,Local 3V3,output,R1807 4K7 to PGND,-,"High impedance with weak bias during blank, verify startup",HOLD
@@ -140,17 +140,17 @@ U1802,74,PR2B,K2_NC,Local 3V3,input,-,U1872.6,"High impedance with weak bias dur
 U1802,75,PR2A,K2_NO,Local 3V3,input,-,U1872.4,"High impedance with weak bias during blank, verify startup",HOLD
 U1802,76,PT17D,CK_DONE,Local 3V3,open_collector,R8303 4K7 to V3V3_LOCAL,-,"Dedicated open drain, require both plus progress",HOLD
 U1802,77,PT17C,CK_INIT_N,Local 3V3,open_collector,R8326 4K7 to V3V3_LOCAL,-,"Dedicated open drain, require both plus progress",HOLD
-U1802,78,PT16C,DOCK_OK,Local 3V3,input,-,U1905.6,"High impedance with weak bias during blank, verify startup",HOLD
+U1802,78,PT16C,NC,NC,no_connect,-,-,No connection,HOLD
 U1802,79,GND,PGND,PGND,power_in,-,-,Supply must be valid,HOLD
 U1802,80,VCCIO0,V3V3_LOCAL,V3V3_LOCAL,power_in,-,-,Supply must be valid,HOLD
 U1802,81,PT15D,CK_PROGRAM_N,Local 3V3,input,R8302 4K7 to V3V3_LOCAL,-,"Configuration or JTAG only, isolated cold fixture",HOLD
 U1802,82,PT15C,CK_JTAGEN,Local 3V3,input,R8301 1K to V3V3_LOCAL,-,"Configuration or JTAG only, isolated cold fixture",HOLD
-U1802,83,PT15B,HEALTH_OK,Local 3V3,input,-,U1905.2,"High impedance with weak bias during blank, verify startup",HOLD
+U1802,83,PT15B,NC,NC,no_connect,-,-,No connection,HOLD
 U1802,84,PT15A,LINK_OK,Local 3V3,input,R1830 4K7 to PGND,-,"High impedance with weak bias during blank, verify startup",HOLD
 U1802,85,PT12D,RAW_SDA,Local 3V3,open_collector,3K9 on Power to protected V3V3,J685.1,"Release line, soft open drain after configuration",HOLD
 U1802,86,PT12C,RAW_SCL,Local 3V3,open_collector,3K9 on Power to protected V3V3,J686.1,"Release line, soft open drain after configuration",HOLD
 U1802,87,PT12B,CMD_PWM,Local 3V3,input,R8220 10K to PGND,U701.42,"High impedance with weak bias during blank, verify startup",HOLD
-U1802,88,PT12A,XFER_ARM,Local 3V3,output,R1905 4K7 to PGND,-,"High impedance with weak bias during blank, verify startup",HOLD
+U1802,88,PT12A,NC,NC,no_connect,-,-,No connection,HOLD
 U1802,89,NC,NC,NC,no_connect,-,-,No connection,HOLD
 U1802,90,PT11D,CK_TMS,Local 3V3,input,R8327 4K7 to V3V3_LOCAL,-,"Configuration or JTAG only, isolated cold fixture",HOLD
 U1802,91,PT11C,CK_TCK,Local 3V3,input,R8300 4K7 to PGND,-,"Configuration or JTAG only, isolated cold fixture",HOLD

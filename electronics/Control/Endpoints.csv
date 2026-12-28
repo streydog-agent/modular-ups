@@ -18,12 +18,8 @@ J1873.1,K1_NO5,S9671.3,K1_NO5,C2-J1873,HOLD,5V / PGND,in,low,Cap plunger NO,C3
 J1874.1,K2_WET,S9673.1,K2_WET,C2-J1874,HOLD,5V / PGND,out,absent,220Ω limited cap contact common,C3
 J1875.1,K2_NC5,S9673.2,K2_NC5,C2-J1875,HOLD,5V / PGND,in,low,Cap plunger NC,C3
 J1876.1,K2_NO5,S9673.3,K2_NO5,C2-J1876,HOLD,5V / PGND,in,low,Cap plunger NO,C3
-J2611.1,S3_B,J9105B.S3,RUN_A_P,C2-J2611,HOLD,A loop,in,open invalid,Upstream series LED,C3
-J2612.1,S3_A,J9105A.S3,RUN_A_P,C2-J2612,HOLD,A loop,out,open invalid,Downstream series LED,C3
-J2613.1,S4_T,Tee.S4,RUN_A_N,C2-J2613,HOLD,A loop,in,open invalid,Continuous return to isolated sink,C3
-J2711.1,S5_B,J9105B.S5,RUN_B_P,C2-J2711,HOLD,B loop,in,open invalid,Upstream series LED,C3
-J2712.1,S5_A,J9105A.S5,RUN_B_P,C2-J2712,HOLD,B loop,out,open invalid,Downstream series LED,C3
-J2713.1,S6_T,Tee.S6,RUN_B_N,C2-J2713,HOLD,B loop,in,open invalid,Continuous return to isolated sink,C3
+J2611.1,S3_T,Tee.S3,LOAD_EN,C2-J2611,HOLD,Keyed load,out,open invalid,Floating inverter LED pair,C3
+J2613.1,S4_T,Tee.S4,LOAD_RET,C2-J2613,HOLD,Keyed load,return,open invalid,Floating inverter LED pair,C3
 J31000.1,P_K,J102.1,P_K,C2-J31000,HOLD,P jaw / floating,both,open invalid,Isolated K lead,C3
 J31001.1,P_J,J102.2,P_J,C2-J31001,HOLD,P jaw / floating,both,open invalid,Isolated J lead,C3
 J31002.1,P_V,J102.3,P_V,C2-J31002,HOLD,P jaw / floating,both,open invalid,Isolated V lead,C3
@@ -85,8 +81,8 @@ J687.1,BANK_PRE_REQ,Power.J587.1,BANK_PRE_REQ,C1-J587,HOLD,3V3 / PGND,out,low,qu
 J688.1,BANK_PRE_OK,Power.J588.1,BANK_PRE_OK,C1-J588,HOLD,3V3 / PGND,in,low,U1802.31,C1
 J7402.1,CANL,Tee.S2,CANL,C2-J7402,HOLD,ISO5 / C4,both,open invalid,Continuous CAN L trunk,C3
 J7403.1,CANH,Tee.S1,CANH,C2-J7403,HOLD,ISO5 / C4,both,open invalid,Continuous CAN H trunk,C3
-J7411.1,TX_Y,J9105B.S11,TX_Y,C2-J7411,HOLD,ISO5 / C4,out,open invalid,B only. No A-side mate,C3
-J7412.1,TX_Z,J9105B.S12,TX_Z,C2-J7412,HOLD,ISO5 / C4,out,open invalid,B only. No A-side mate,C3
+J7411.1,TX_Y,JB9105.S11,TX_Y,C2-J7411,HOLD,ISO5 / C4,out,open invalid,B only. No A-side mate,C3
+J7412.1,TX_Z,JB9105.S12,TX_Z,C2-J7412,HOLD,ISO5 / C4,out,open invalid,B only. No A-side mate,C3
 J7501.1,SCLK_P,Control.U31000.3,SCLK_P,Copper-J7501,HOLD,3V3 / PGND,out,low,Local jaw SPI and challenge observation,C3
 J7502.1,JAW_DOUT_P,Control.U31000.5,JAW_DOUT_P,Copper-J7502,HOLD,3V3 / PGND,in,invalid,Local jaw SPI and challenge observation,C3
 J7503.1,DIN_P,Control.U31000.4,DIN_P,Copper-J7503,HOLD,3V3 / PGND,out,low,Local jaw SPI and challenge observation,C3
@@ -151,12 +147,8 @@ J7647.1,K_OUT_OPEN,Control.U31701.8,K_OUT_OPEN,Copper-J7647,HOLD,3V3 / PGND,in,l
 J7648.1,BANK_OPEN,Control.U31702.6,BANK_OPEN,Copper-J7648,HOLD,3V3 / PGND,in,low,K502 cold or follower qualification or loaded release,C3
 J7649.1,D504_OK,Control.U31706.12,D504_OK,Copper-J7649,HOLD,3V3 / PGND,in,low,Direct D504 reverse under actual limited follower equalisation,C3
 J7650.1,PILOT_OK,Local.Pilot,PILOT_OK,C2-J7650,HOLD,3V3 / PGND,in,low,"Independent physical proof, unavailable means low",C3
-J90061.1,HEALTH_IN,Latch.S7_A,HEALTH_IN,C2-J90061,HOLD,S7 floating,out,open invalid,Downstream to second panel latch,C3
-J90062.1,HEALTH_OUT,Latch.S7_B,HEALTH_OUT,C2-J90062,HOLD,S7 floating,in,open invalid,Upstream from first panel latch,C3
-J90070.1,S7_T,Tee.S7,HEALTH_F_B,C2-J90070,HOLD,Floating field,out,open invalid,Key-side sense before latch,C3
-J90071.1,S8_T,Tee.S8,HEALTH_R,C2-J90071,HOLD,Floating field,return,open invalid,Key-side sense before latch,C3
-J90072.1,S9_T,Tee.S9,DOCK_F_B,C2-J90072,HOLD,Floating field,out,open invalid,Key-side sense before latch,C3
-J90073.1,S10_T,Tee.S10,DOCK_R,C2-J90073,HOLD,Floating field,return,open invalid,Key-side sense before latch,C3
+J90070.1,S7_T,Tee.S7,INTERLOCK_B,C2-J90070,HOLD,Keyed interlock,out,open invalid,Before passive latch contacts,C3
+J90071.1,S8_T,Tee.S8,INTERLOCK_R,C2-J90071,HOLD,Keyed interlock,return,open invalid,Before passive latch contacts,C3
 TP1202.1,OUT_KN,Power.J7822.1,OUT_KN,C1-J7822,HOLD,Kelvin / analog,in,invalid,U505.1,C1
 TP1203.1,OUT_KP,Power.J7821.1,OUT_KP,C1-J7821,HOLD,Kelvin / analog,in,invalid,U505.8,C1
 TP8401.1,SNS_HI,Power.J7819.1,SNS_HI,C1-J7819,HOLD,Kelvin / analog,in,invalid,U8401.8,C1

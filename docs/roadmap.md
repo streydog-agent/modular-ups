@@ -40,7 +40,7 @@ Bound pack and converter stress. Demonstrate dead-bus startup, one regulator, lo
 
 ## [C · Finalize every schematic before layout](https://github.com/streydog-agent/modular-ups/milestone/11)
 
-The [simplification review #137](https://github.com/streydog-agent/modular-ups/issues/137) precedes firmware binding and layout. Check the [C4 changes](../electronics/Inverter/Simplification.md) for [MCU capture](https://github.com/streydog-agent/modular-ups/issues/138) and [manual AC output](https://github.com/streydog-agent/modular-ups/issues/139). Carry [DC switching](https://github.com/streydog-agent/modular-ups/issues/140) and [storage](https://github.com/streydog-agent/modular-ups/issues/141) as open decisions. Reconcile [Power](https://github.com/streydog-agent/modular-ups/issues/142), [Control](https://github.com/streydog-agent/modular-ups/issues/143), [wiring](https://github.com/streydog-agent/modular-ups/issues/144) and [size](https://github.com/streydog-agent/modular-ups/issues/145) when those workstreams resume.
+The [simplification review #137](https://github.com/streydog-agent/modular-ups/issues/137) precedes firmware binding and layout. Review the [new chain](../verification/distributed/review/LoadEnable.md) and [direct adapter](../electronics/Inverter/Simplification.md) across #138–144. Resolve the pilot timing, return faults, load transients and contact ratings. Reconcile area, complete inventory and fit in #145 before #116.
 
 | Issue | Outcome | Requires |
 |---|---|---|
@@ -48,7 +48,7 @@ The [simplification review #137](https://github.com/streydog-agent/modular-ups/i
 | [C2 · #112](https://github.com/streydog-agent/modular-ups/issues/112) | Finalize Control and local bias with one STM32 and one FPGA | B8 |
 | [C3 · #113](https://github.com/streydog-agent/modular-ups/issues/113) | Finalize identical station wiring, clock seam, end key and return proof | B8 |
 | [C4 · #114](https://github.com/streydog-agent/modular-ups/issues/114) | Consolidate the inverter module and retire obsolete central circuits | B8 |
-| [C5 · #115](https://github.com/streydog-agent/modular-ups/issues/115) | Bind MCU, FPGA and inverter firmware contracts to the new pins | C1, C2, C3, C4 |
+| [C5 · #115](https://github.com/streydog-agent/modular-ups/issues/115) | Bind station CAN, SPI grants and FPGA expiry to the new pins | C1, C2, C3, C4 |
 | [C6 · #116](https://github.com/streydog-agent/modular-ups/issues/116) | Freeze the reviewed schematic set and release a single layout input | C5 |
 
 ## [D · Route and fit the complete kit](https://github.com/streydog-agent/modular-ups/milestone/12)
@@ -59,8 +59,8 @@ Route the approved hardware. Integrate controls, housings, harnesses, cooling an
 |---|---|---|
 | [D1 · #117](https://github.com/streydog-agent/modular-ups/issues/117) | Route Power and verify both high-current phase paths | C6 |
 | [D2 · #118](https://github.com/streydog-agent/modular-ups/issues/118) | Route Control, local power, metrology and the clock driver | C6 |
-| [D3 · #119](https://github.com/streydog-agent/modular-ups/issues/119) | Route the inverter endpoint and any required end hardware | C6 |
-| [D4 · #120](https://github.com/streydog-agent/modular-ups/issues/120) | Implement leader, follower and inverter controls and test fault recovery | C6 |
+| [D3 · #119](https://github.com/streydog-agent/modular-ups/issues/119) | Detail the direct adapter and any required end hardware | C6 |
+| [D4 · #120](https://github.com/streydog-agent/modular-ups/issues/120) | Implement station firmware, load command and fault recovery | C6 |
 | [D5 · #121](https://github.com/streydog-agent/modular-ups/issues/121) | Finish both housings, end cap, complete harness and both FreeCAD poses | D1, D2, D3 |
 | [D6 · #122](https://github.com/streydog-agent/modular-ups/issues/122) | Independently reconcile routed hardware, installed limits, fit and price | D4, D5 |
 

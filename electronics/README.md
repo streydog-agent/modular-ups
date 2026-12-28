@@ -2,7 +2,7 @@
 
 **[Schematic index and page guide](drawings/README.md)** · [Power](drawings/Power-Schematic.pdf) · [Control](drawings/Control-Schematic.pdf) · [Interconnect](drawings/Interconnect-Schematic.pdf) · [Inverter](drawings/Inverter-Schematic.pdf)
 
-The [paused C1–C4 drafts](../docs/handoff.md) cover the two station boards, their wiring and the removable inverter module. See the project notes for [Power](Power/README.md), [Control](Control/README.md), [Interconnect](Interconnect/README.md) and [Inverter](Inverter/README.md). Layout, fabrication and operation remain on hold.
+The [C1–C4 review drafts](../docs/handoff.md) cover the two station boards, their wiring and the removable inverter module. See the project notes for [Power](Power/README.md), [Control](Control/README.md), [Interconnect](Interconnect/README.md) and [Inverter](Inverter/README.md). Layout, fabrication and operation remain on hold.
 
 ## Historical DP2 reference
 

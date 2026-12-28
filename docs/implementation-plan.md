@@ -8,11 +8,11 @@ Three interchangeable battery stations, one removable 450 W inverter module with
 
 ~~~text
   keyed end       upstream station       station            station        inverter module
-  role + term  ── Power + Control ───── Power + Control ── Power + Control ── bank / DC dock / AC
-                   ↑ battery A            ↑ battery B        ↑ battery C       ↑ BUS48 local bias
+  role + term  ── Power + Control ───── Power + Control ── Power + Control ── fuse / RC / AC
+                   ↑ battery A            ↑ battery B        ↑ battery C       ↑ passive end
                    ↑ local bias           ↑ local bias       ↑ local bias
                   FPGA reference ───────────────► through clock pair ─────────► termination
-                  MCU dispatch ◄──────────────── CAN FD ─────────────────────► DC telemetry
+                  MCU dispatch ◄──────────────── CAN FD ─────────────────────► termination
                   protected export ═══════════ BUS48 + rated P2 return ══════► load
 ~~~
 
@@ -22,10 +22,10 @@ Three interchangeable battery stations, one removable 450 W inverter module with
 
 | Function in the baseline | Intended owner | Evidence before retiring hardware |
 |---|---|---|
-| Startup contact, selector, carrier and shared rails | Each station derives protected local bias from its own battery. The inverter end boots from BUS48. | Cold start and shutdown with either end dark. Include reverse connection, quiescent draw, a disabled pack and a welded switch. No feed through signal returns or around a disconnect. |
+| Startup contact, selector, carrier and shared rails | Each station derives protected local bias from its own battery. No separate inverter controller starts. | Cold start and shutdown with either end dark. Include reverse connection, quiescent draw, a disabled pack and a welded switch. No feed through signal returns or around a disconnect. |
 | ClockHead and phase index | Keyed station FPGA sources a single differential reference. Every station qualifies reception including the source. | Prove one driver electrically including resets, conflicting keys, interrupted links and stuck drive. Confirm line bias, isolation, terminations, feedback and timing at both ends. |
 | Supervisor, enrollment and sharing | The same station's MCU runs the sole outer bus regulator and coordinates atomic current commands. Each local controller enforces its own battery and hardware limits. | Prove unique authority before the inverter can respond. Expire stale or partial rounds, handle reset and reject split rosters. Check MCU and FPGA resources and timing. |
-| Load measurement, stored energy, user controls and AC protection | The removable inverter module keeps DC sensing, precharge, discharge, temperature, hardware interruption and U2202. Its manual NTS-450-148GFCI feeds a protected cord assembly. | Prove DC withdrawal on bias, MCU and communications loss. Qualify the GFCI, unswitched PE, breaker, fault clearing and restart behavior. Use external AC measurements. |
+| Load control, storage and AC | S01 reports PA2 and each station reports branch current. The master drives the load-end PhotoMOS. Keep the factory GFCI, permanent PE and protected cord. No added bank in this study. | Verify actual off-state input, transient energy, DC duty, open remote lead, breaker and unexpected restart. Use external AC measurements. |
 | Common wiring and service | Keep the rated P2 return and protected positive trunk. Reassign or eliminate the former P3–P6 rail positions only after review. Key out old connectors. | Trace each live and dark segment including shields. Preserve external cold access to both fuses and isolation of both battery poles. Do not connect raw pack negatives through control wiring. |
 
 Reconcile the [head inventory](../electronics/head/results/HeadUses.csv), [assembly](../electronics/distribution/Assembly/README.md) and [Control endpoints](../electronics/Control/Endpoints.csv) line by line. Record retain, move or remove, new connector and power state, fitted quantity and the failure test for each. Defer prices to A4. A smaller enclosure or cheaper BOM requires actual deletions.
@@ -36,9 +36,9 @@ The [A1 allocation and dependency graph](../verification/distributed/systems/REA
 
 1. **Off and wake.** Show which hardware can start with zero BUS48 and unprogrammed logic. Prove bounded draw through a protected takeoff ahead of the main path, real off isolation and a hardware shutdown path even if the local supply fails. Count bias exactly once at the pack. Compare isolation and return options with actual current paths. Check 12 V, 5 V, 3.3 V and gate-bias needs against measured windows and power-up order.
 2. **Validate the chain.** Steady local rails allow role detection, clock driver selection, termination, cold enumeration, pack identification and phase assignment. Prove how the unpowered inverter end is identified passively. Avoid requiring an inverter frame, active return from a dark endpoint or the obsolete TAP_PARK sequence here. Ineligible or ambiguous chains stay inhibited.
-3. **Establish timing.** Trial X1801 at 100 MHz divided by 1,000 for 100 kHz at 40% high. Check U1801 driver pins currently strapped for receive, isolated driver bias and loopback. Trial three offsets of 0°, 120°, 240° with each second leg 180° later. Measure actual LM5170 switching edges, quantization and skew. Separate pre-arm CLK_RX from post-enable CLK_OK and keep the independent pulse veto. Bound missing first lock.
-4. **Start one qualified pilot.** S02 is the three-station study pilot. Limit precharge, use local bus sensing for initial regulation and keep the inverter load disconnected. The [six 10 mF capacitors](../electronics/Inverter/Power.md) store 69.12 J nominal at 48 V. Derive inrush, timeout and retry behavior from actual capacitance, resistance, switch limits and bias demand. Handle a shorted bus and a failed endpoint.
-5. **Acquire remote feedback.** Prove local bias starts and stays up during precharge. Verify timestamped bank voltage and signed current samples. Transfer regulation to fresh load-end feedback without a current jump. Keep one clock throughout. Bring in synchronized followers at bounded slew. The [master startup study](../verification/distributed/review/Master.md) requires a steady charged bank, a fresh permit and local arm before U2670 enables the DC path. The inverter switch must remain OFF at entry and precharge. Manual ON follows DC_READY. A faulty mechanical follower can miss an early start. Test that case with a load already attached.
+3. **Establish timing.** Trial X1801 at 100 MHz divided by 1,000 for 100 kHz at 40% high. Check U1801 driver pins currently strapped for receive, isolated driver bias and loopback. Trial three offsets of 0°, 120°, 240° with each second leg 180° later. Measure actual LM5170 switching edges, quantization and skew. Separate pre-arm CLK_RX from post-enable CLK_OK and check local authority expiration. Bound missing first lock.
+4. **Start the pilot.** S02 precharges with S3 inactive. The [appliance input](../electronics/Inverter/Power.md) is physically present. Verify the [C1 fixed sample](../electronics/Interconnect/Pilot.csv) against measured ramp and leakage before asserting compatibility.
+5. **Verify readiness.** The [master](../verification/distributed/review/Master.md) checks fresh station reports, pilot transfer, roster, available current and a steady commanded bus. Release RC using S3/S4 only after export. Recheck the regulator with no load-end ADC. Keep the same clock throughout.
 6. **Run and stop.** Validate CAN FD scheduling, delay, loss, clock drift and watchdogs against plant stability and available energy. Test leader, follower, battery and phase loss, stale measurements, removal at maximum load and simultaneous load rejection. Require local autonomous inhibition, energy containment through extinction, latched stop and deliberate rearm. Measure residual energy and prove interlocks even with the MCU stalled. Do not depend on a final message from a failed leader.
 
 ## Decide viability before routing

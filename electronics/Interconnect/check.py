@@ -39,6 +39,8 @@ def main(write):
         def run(*args):
             proc=subprocess.run(["kicad-cli","sch",*map(str,args)],env=dict(os.environ,HOME=d),
                                 capture_output=True,text=True)
+            if "annotation errors" in (proc.stdout+proc.stderr).lower():
+                raise AssertionError(f"KiCad annotation warning on {args[-1]}")
             if proc.returncode:
                 print(proc.stdout,proc.stderr)
                 erc=Path(d)/"erc.txt"
@@ -57,7 +59,7 @@ def main(write):
     links(f,native,report)
     mat=mates(f,native,report)
     counts=inventory(f,report)
-    print("55 board pairs, 36 local, 110 other wire ends,",len(mat),"installed encounters,",len(counts),"kit lines.")
+    print("55 board pairs, 36 local, 102 other wire ends,",len(mat),"installed encounters,",len(counts),"kit lines.")
     checks=topology.audit(f,native,mat,report)
     tests=handshake.exercise(docs["Control"],report)
     print(checks,"whole-chain assertions and",tests,"Control states on actual pins.")
@@ -67,7 +69,10 @@ def main(write):
             ("Power","U8101.9","COIL12"),("Power","D504.2","HV_LOCAL"),("Power","U31706.4","P1"),
             ("Power","R31753.1","TEE_F"),("Power","J554.1","PORT_N"),("Power","R502.4","OUT_KP"),
             ("Control","U31200.4","BR_I"),("Control","U31205.3","BR_CLEAR"),("Control","U1801.9","PGND"),
-            ("Inverter","U2201.9","P2"),("Inverter","R2207.2","P2"),
+            ("Control","J2611.1","S4_T"),("Control","J90071.1","PGND"),
+            ("Inverter","J9106.S9","INTERLOCK"),("Inverter","R9115.2","P2"),
+            ("Inverter","U9122.1","LOAD_RET"),("Inverter","U9122.3","P2"),
+            ("Inverter","S90008.12","STOP"),("Inverter","R2207.2","P2"),
             ("Control","R31319.2","RAW_CHECK"),("Control","U31000.11","PGND"),
             ("Control","U31100.11","P_COM")]:
         trial={**native,unit:{**native[unit],pin:wrong}}

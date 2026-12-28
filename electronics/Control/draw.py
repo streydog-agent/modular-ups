@@ -386,7 +386,7 @@ def index():
             root.text(x+5,y+13+4.7*j,name[6:],1.18)
     root.line(18,331,575,331)
     root.text(18,341,"Inhibited path",2.1,True,TEAL)
-    root.text(18,350,"C1 protected 12 V   →   logic, cooling and key checks   →   one cold stroke   →   line tests   →   actual phase lock   →   RUN pair   →   contact evidence",1.6)
+    root.text(18,350,"C1 protected 12 V   →   logic, cooling and key checks   →   one cold stroke   →   line tests   →   actual phase lock   →   CAN grant   →   contact evidence",1.6)
     root.text(18,359,"PB8   →   asynchronous clear. PA8   →   U1854.4   →   33 Ω   →   CMD_DIG. JP602 physically interrupts EN. All hard loss paths must also revoke the raw hold.",1.6)
     root.line(18,370,575,370)
     root.text(18,379,"HOLD     /     No positive grant. No physical or commercial release.",1.8,True)

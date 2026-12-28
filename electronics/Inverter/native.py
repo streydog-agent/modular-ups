@@ -67,7 +67,7 @@ def parse(xml):
         board.pin_types[r]={p.get("num"):p.get("type") for p in pins}
         board.values[r]=c.findtext("value")
         board.footprints[r]=c.findtext("footprint") or ""
-        board.sheets[r]=c.find("sheetpath").get("names").strip("/")
+        board.sheets[r]=c.find("sheetpath").get("names").strip("/") or "Inverter"
         board.models[r]=c.findtext("fields/field[@name='MPN']")
         board.purposes[r]=c.findtext("fields/field[@name='Function']")
         board.bypass[r]=c.findtext("fields/field[@name='Bypass']")
@@ -96,7 +96,7 @@ def parse(xml):
 @lru_cache(None)
 def library_file(name):
     lib,footprint=name.split(":")
-    base={"C1":HERE.parent/"Power","C2":HERE.parent/"Control","WireHands":HERE.parent/"Control","C4":HERE}.get(lib,Path(os.getenv("KICAD9_FOOTPRINT_DIR","/usr/share/kicad/footprints")))
+    base={"C4":HERE}.get(lib,Path(os.getenv("KICAD9_FOOTPRINT_DIR","/usr/share/kicad/footprints")))
     p=base/(lib+".pretty")/(footprint+".kicad_mod")
     assert p.is_file(),p
     return p

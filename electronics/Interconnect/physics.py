@@ -116,10 +116,11 @@ def loads(out):
     rows=[]
     for name,v,r,c,time_ms,tol,drop in [
             ("K402",20,22,.001503,40.96,.175,.030),
-            ("K501 pilot short test",20,7.8,.0866,2193.621,.290,.15),
-            ("K501 pilot 50 mV drift",20,7.8,.0866,3460.301,.290,.05),
-            ("K501 pilot 150 mV drift",20,7.8,.0866,3460.301,.290,.15),
+            ("legacy K501 pilot short test",20,7.8,.0866,2193.621,.290,.15),
+            ("legacy K501 pilot 50 mV drift",20,7.8,.0866,3460.301,.290,.05),
+            ("legacy K501 pilot 150 mV drift",20,7.8,.0866,3460.301,.290,.15),
             ("K501 excessive C",20,7.8,.145,3460.301,.290,.15),
+            *[(f"direct K501 {mf} mF",20,7.8,mf/1000,3460.301,.290,.15) for mf in (1,10,20,40,80,100)],
             ("K501 follower",35,7.8,1e-6,16.466,.290,.15),
             ("K501 follower excess C",35,7.8,10e-6,16.466,.290,.15)]:
         follower="follower" in name
@@ -132,8 +133,8 @@ def loads(out):
         room=change-2*tol-drop
         rows.append([name,*map(fmt,(v,c*1e6,arm_current*1000,sense*arm_current*1000,earliest,change*1000,room*1000)),
                      "distinguishable trial" if room>0 else "reject",HOLD])
-    assert all(rows[i][-2]=="distinguishable trial" for i in (0,2,5))
-    assert all(rows[i][-2]=="reject" for i in (1,3,4,6))
+    assert all(rows[i][-2]=="distinguishable trial" for i in (0,2,5,11))
+    assert all(rows[i][-2]=="reject" for i in (1,3,4,10,12))
     out("Loaded","Trial Initial_V C_uF Pull_mA Arm_mV Available_ms Droop_mV Room_mV Screen State",rows)
 
 
@@ -158,22 +159,38 @@ def equalizer(out):
                      "conditional" if eligible else "reject",HOLD])
     assert all(r[-2]=="reject" for r in rows[2:])
     out("Follower","Case P1_V Initial_A_V Ohm C_uF Leakage_mA Time_ms I0_A Gap_mV Source_J Worst_arm_J Screen State",rows)
-    trial=next(e for e in read(EL/"Inverter"/"Launch.csv")
-               if e["Trial"]=="C3 trial" and float(e["Start_V"])==26.8 and float(e["Wait_s"])==5.75)
-    c4=float(trial["C4_mA"])
-    assert abs(float(trial["All_mA"])-c4-1.85)<.0001
-    assert abs(c4-27.085632)<.0001
+    # NTS input capacitance and RC-off input current versus voltage are
+    # unknown. Do not inherit the retired bulk bank or its auxiliary budget.
+    # Keep that fixture in separate rows to reproduce the old failure.
     loads=[]
-    for role,endpoint,station in [("pilot",c4,1.85),("budget",28.15,1.85),("former",28.8,1.85),
-                                 ("three connected",c4,1.2+3*.65),("hot",31.8,1.85)]:
+    def trial(role,mf,endpoint,station=1.85,delay=5.75,r=8.49):
+        current=(endpoint+station)/1e3
+        asym=26.8-current*r
+        tau=r*mf/1000
+        voltage=lambda ms:asym*(1-exp(-ms/1000/tau))
+        gap=26.8-voltage(delay*1000)
+        margin=.279030-.010-gap
+        # U8186 samples at the end of U8184. This trial assumes the
+        # FIRST_FLOW edge coincides with physical make. See C1 Limits.md.
+        v90,v114=voltage(90),voltage(114.03)
+        slope=2.027<=v114<=13.884 and v90>=2
+        outcome="reject slope" if not slope else "reject gap" if margin<=0 else "conditional"
+        loads.append([role,*map(fmt,(mf,r,endpoint,station,current*1000,delay,v90,v114,gap*1000,margin*1000)),
+                      outcome,HOLD])
+        return outcome
+    direct={}
+    for r in (7.41,8.49):
+        for mf in (1,5,10,20,40,80,100,145):
+            for ma in (0,1,10,40):
+                direct[r,mf,ma]=trial("direct sensitivity",mf,ma,r=r)
+    for role,endpoint,station in [("pilot",27.085632,1.85),("budget",28.15,1.85),("former",28.8,1.85),
+                                 ("three connected",27.085632,1.2+3*.65),("hot",31.8,1.85)]:
         for delay in (5.40,5.75):
-            current=(endpoint+station)/1e3
-            gap=current*8.49+(26.8-current*8.49)*exp(-delay/(8.49*.0866))
-            margin=.279030-.010-gap
-            loads.append([role,*map(fmt,(endpoint,station,current*1000,delay,gap*1000,margin*1000)),
-                          "conditional" if current<=.030000001 and margin>0 else "reject",HOLD])
-    assert loads[1][-2]=="conditional" and loads[5][-2]=="reject"
-    out("Pilot","Scenario C4_mA Station_mA Total_mA Time_s Gap_mV Room_mV Screen State",loads)
+            trial("legacy "+role,86.6,endpoint,station,delay)
+    assert loads[-9][-2]=="conditional" and loads[-5][-2]=="reject gap"
+    assert direct[7.41,20,1]=="reject slope" and direct[8.49,20,1]=="conditional"
+    assert direct[8.49,10,1]=="reject slope" and direct[8.49,40,40]=="reject gap"
+    out("Pilot","Scenario Total_mF Path_ohm C4_mA Station_mA Total_mA Time_s V90_V V114_V Gap_mV Room_mV Screen State",loads)
 
 
 def clearing(out):

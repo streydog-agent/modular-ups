@@ -1,44 +1,22 @@
-# Master-controlled inverter startup
+# Keyed S03 load command
 
-**Offline C4 proposal for three stations.** [Schematic](../../../electronics/drawings/Inverter-Schematic.pdf#page=17) · [Change summary](../../../electronics/Inverter/Simplification.md) · [Master replay](master.py) · [Independent net check](inverter.py)
+[Station interface](LoadEnable.md) · [Control timing](../../../electronics/Control/Sequence.md) · [Offline replay](master.py) · [Native net check](inverter.py)
 
-The upstream keyed station S03 decides when the bank is ready to supply the removable inverter. There is no readiness lamp. S03 controls permission for DC power. The appliance still has its own physical power switch. The native circuit has no remote control of the AC outlet.
+**Proposed contract for the three-station study.** The keyed station owns the reference and bus command. The inverter has no processor or communication session. The local logic witness defaults to TRIAL=0. No target firmware, positive power setting or operating permission is supplied.
 
-1. S02 precharges the BUS48 bank. C4 starts its bias and sends voltage and signed current measurements. The existing powered S7 response and execution checks can run before any DC demand. Requiring the master's DC grant to boot these measurements would create a circular dependency.
-2. A fresh local START arms the two DC paths while the appliance switch is OFF. R22030 holds PB10 low by default. U2670 requires both local arms and U2202.30 LOAD_REQ. Waiting for S03 leaves the dock coils off.
-3. S03 checks fresh, calibrated inverter-end observations, the live source ramp, the enrolled roster and pack headroom. It withholds the permit on a low plateau, an unfinished rise, excess charging current or an existing load. Once the bank settles, a complete valid exchange allows U2202 to assert LOAD_REQ.
-4. Only then can the dock check its poles, precharge the appliance input and test the bypass. The 60 mF nominal bank and the input capacitors inside the inverter are on opposite sides of the open DC switches. A stable bank alone cannot establish the state of the appliance or the health of each bank capacitor. The manual switch must remain OFF through local DC_READY.
-5. Once admitted, demand may vary. The unloaded admission test ends. Renew permission each epoch while sources and local evidence remain valid. Withdraw on lost permission, reset, missing telemetry, missing RUN or loss of a required station. Require a fresh cold session after withdrawal. No surviving pack may exceed its own envelope. The switch follower cannot prove that AC is dead.
+1. Verify a single key, the passive interlock, clock feedback, three compatible stations and fresh local source checks. Reject unknown or repeated participants. S01 is nearest the load. Verify the roster and CAN command at each MCU. A CAN ACK alone cannot prove a station was ready.
+2. Send a station-only D2 grant before export. The reply's permitted flag means pre-grant eligibility, independent of downstream PERMIT. S02 exercises the pilot precharge with S3 off. The inverter DC terminals are already connected. Verify first flow, residual, transfer and actual ramp before joining followers.
+3. Check S01 U701 PA2 against the commanded plateau, each node's export evidence and the sum of absolute PC4 branch currents. A flat low bus, opposing currents, one stale reply or a changed target must not count as a steady bus. Bound cable drops, ADC errors, unmeasured appliance draw, useful source capacity and response age before setting real thresholds.
+4. Only S03 may receive a D3 local grant. U1802 requests S3 only with valid export and permission. Followers continue with D2. The startup idle test ends when the load is applied. Validate continuous regulation separately. Withdraw on loss and require a cold restart.
+5. The C2 [FPGA witness](../../../electronics/Control/history.v) expects PA10 CMD_FRESH framing a local SPI1 command with the jaw deselected. Send D2 or D3 followed by the next big-endian 32-bit ordinal from one and the bitwise inverse of those 40 bits. Send MSB first. This is local to each station. The MCU must validate CAN integrity, session and response age separately. A replayed SPI word or stuck strobe cannot refresh the timer. The FPGA cannot authenticate what the MCU observed on CAN.
+6. At nominal 100 MHz the 160,000-cycle trial expires after 1.6 ms. With the provisional 1.5 ms cadence only 100 µs of nominal spacing margin remains. The 80-clock transfer at 5 MHz takes 16 µs. Confirm arbitration, MCU processing, clock tolerance, jitter, synchronization, worst stale output and time to actual current extinction. A missing final message must be safe.
 
-## What counts as settled in the trial
-
-The [model](master.py) uses eight consecutive 1.5 ms observations, matching the existing B8 transfer history length as a trial. It follows the **current commanded reference**. In this replay the reference changes from 47.6 to 48.85 V. A 47.6 V plateau before the live ramp is insufficient even though its slope is small.
-
-* The calibrated [bank error estimate](../../../electronics/Inverter/BankError.csv) uses 45.09 mV of a 75 mV trial budget, leaving 29.91 mV for indicated mismatch. The eight sample span is limited to two bank ADC steps, about 29.38 mV. The untrimmed 206.97 mV case cannot support this decision.
-* The [current screen](../../../electronics/Inverter/Current.csv) allows one LOAD code about zero and one SUM code around expected idle bias plus leakage and bleeders. At 48.85 V that idle prediction is about 0.23 A. C4 observes AUX locally. The existing observation frame carries SUM and LOAD only. Untrimmed current errors exceed a code. Model accuracy, installed calibration, missing or leaky capacitors and sensor bias need independent checks. High current with a flat bus must not count as charged.
-* These are sensitivity inputs for a startup test. They set no pack, thermal or power limit. The model assumes valid sensors and an independent source entitlement. It cannot qualify the hardware or infer pack headroom from bus voltage.
-
-## Proposed message change
-
-Use the existing 32-byte CAN FD OFFER at ID 0x040. In **zero-based byte 24** reserve bit 7 for one epoch of DC permission. The low seven bits retain station count. N3 waits with 0x03 and provisionally allows with 0x83. The marker is covered by the existing frame CRC and the offer token echoed by COMMIT. Unused station slots remain zero. No new message, pin, supply or clock wire is needed.
-
-The [old B5 decoder](../network/round.c) checks the whole count byte and rejects 0x83. All participants must agree on the new protocol before use. C5 must validate sender, current session, roster, observation binding, sequence, CRC, complete votes and commit, both pulse shapes and expiry before applying the marker. A CRC cannot authenticate the master. A missed renewal must fail closed even if no further frame arrives. The host fixture uses fixed test identities and duties and supplies completion and health as test inputs. It exercises the proposed encoding, altered frames and the C4 pin model, not target code, bus scheduling or station actuation.
-
-Raw RUN recency expires at 1,730.56 µs nominal, while execution must advance inside each nominal 256 µs timeout. A valid 1,500 µs pair cannot renew the execution watchdog on its own. A wider negative pulse ending at the correct time can renew a raw timer. The [64-corner comparison](inverter.py) exercises both facts. Do not apply these settings to the earlier four-station 2,000 µs frame schedule.
-
-## What the delayed pickup changed
-
-The [earlier schedule](../../../electronics/Inverter/Pickup.csv) connects a 450 W appliance load while the model is still using the small startup increments. In two cases the appliance input reaches the 45 V upper alarm boundary within 7.95 and 10.85 ms. This is a functional alarm screen, not a battery damage threshold.
-
-The delayed replay shifts only the dock and appliance sequence. The station controller still runs the same B6 schedule. With the live ramp available at epoch 11499 the eighth accepted observation arrives at 11506. DC starts at 11507 and the load step at 14074. Those numbers describe one simulation, never a programmed wait. In the 70 mΩ, 91% efficiency, 10 mF assumed appliance input trial, the two 120 Hz phases give **45.29 and 45.63 V** minimum at the appliance, sampled every 50 µs over 270 ms. This is 450 W at the appliance. The [breaker and cord loss estimate](../../../electronics/Inverter/Outlet.csv) leaves 447.89 W at the outlet at 116.4 V and 30 mΩ wiring.
-
-**The bypass remains conditional.** The shifted replay assumes K2403 makes. Its sampled match lasts about 311 ms nominally and 217 ms including the ±10 mV challenge, below the 420 ms slow dwell case. The local circuit must refuse an unproved bypass. Validate the actual timing, switch behavior, input capacitance and source transient before crediting startup or battery removal. Keep all commissioning holds open.
-
-Run from the repository root with the KiCad 9 and B6 build dependencies.
+The [host replay](master.py) uses synthetic values including 48 V, 0.1 V error, 30 mV spread, 50 mA summed idle current and eight samples. These test ordering only. Capacity and live regulation are inputs. The old load ADC, separate RUN timing tests and inverter bank qualification no longer apply. Re-run mixed-source stability, load rejection, reverse flow and battery loss on the revised plant. The physical inhibits remain open.
 
 ~~~sh
+python3 -B electronics/Control/check.py --check --full
+python3 -B electronics/Interconnect/check.py --check
+python3 -B electronics/Inverter/check.py --check
 python3 -B verification/distributed/review/master.py
 python3 -B verification/distributed/review/inverter.py
-python3 -B electronics/Inverter/check.py --check
-python3 -B electronics/Interconnect/check.py --check
 ~~~

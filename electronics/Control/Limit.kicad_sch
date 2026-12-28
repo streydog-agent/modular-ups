@@ -211,7 +211,7 @@
 (pin output line (at 19.05 0 180)(length 5.08)(name "Y"(effects(font(size 1.22 1.22))))(number "4"(effects(font(size 1.02 1.02)))))
 ))
 )
-(text "27    /    Launch current and cold state"(exclude_from_sim no)(at 18 19 0)(effects(font(size 3.3 3.3)(bold yes)(color 19 55 80 1))(justify left))(uuid "efcb7959-2895-5d6b-b6b0-b6350be7bcd2"))
+(text "24    /    Launch current and cold state"(exclude_from_sim no)(at 18 19 0)(effects(font(size 3.3 3.3)(bold yes)(color 19 55 80 1))(justify left))(uuid "efcb7959-2895-5d6b-b6b0-b6350be7bcd2"))
 (text "Independent of the normal current veto    •    Opening PRE_LIMIT directly clears the captured stroke    •    No unqualified bypass"(exclude_from_sim no)(at 18 27 0)(effects(font(size 1.65 1.65)(color 19 55 80 1))(justify left))(uuid "c9043b31-afd6-5389-9d23-7dfdc52b2315"))
 (text "CONTROL   /   C2      HOLD"(exclude_from_sim no)(at 482 19 0)(effects(font(size 1.8 1.8)(bold yes)(color 13 112 106 1))(justify left))(uuid "a295f5eb-c072-5007-873a-fa83ed5d7982"))
 (polyline(pts(xy 18 33)(xy 575 33))(stroke(width 0.28)(type default)(color 77 143 156 1))(fill(type none))(uuid "22bf4f1b-af5d-5a0b-9d9f-2db418e7d52b"))

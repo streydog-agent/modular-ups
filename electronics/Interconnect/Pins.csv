@@ -398,66 +398,52 @@ Station,Branches,R9514.1,1,CHG_TN,MRS25000C3303FCT00,"At terminal, two series pr
 Station,Branches,R9514.2,2,DEAD7,MRS25000C3303FCT00,"At terminal, two series protected service resistors",HOLD
 Station,Branches,R9515.1,1,DEAD7,MRS25000C3303FCT00,"At terminal, two series protected service resistors",HOLD
 Station,Branches,R9515.2,2,TAB7,MRS25000C3303FCT00,"At terminal, two series protected service resistors",HOLD
-Station,Trunk,J9105A.P1,BUS48,P1,43025-1200,J9105A   /   face A,HOLD
-Station,Trunk,J9105A.P2,P2,AP2_METAL,43025-1200,J9105A   /   face A,HOLD
-Station,Trunk,J9105A.S1,CANH,CANH,43025-1200,J9105A   /   face A,HOLD
-Station,Trunk,J9105A.S2,CANL,CANL,43025-1200,J9105A   /   face A,HOLD
-Station,Trunk,J9105A.S3,RUN1,RUN_A_A,43025-1200,J9105A   /   face A,HOLD
-Station,Trunk,J9105A.S4,RET1,RUN_A_N,43025-1200,J9105A   /   face A,HOLD
-Station,Trunk,J9105A.S5,RUN2,RUN_B_A,43025-1200,J9105A   /   face A,HOLD
-Station,Trunk,J9105A.S6,RET2,RUN_B_N,43025-1200,J9105A   /   face A,HOLD
-Station,Trunk,J9105A.S7,HEALTH,HEALTH_A,43025-1200,J9105A   /   face A,HOLD
-Station,Trunk,J9105A.S8,RET3,HEALTH_R,43025-1200,J9105A   /   face A,HOLD
-Station,Trunk,J9105A.S9,DOCK,DOCK_A,43025-1200,J9105A   /   face A,HOLD
-Station,Trunk,J9105A.S10,RET4,DOCK_R,43025-1200,J9105A   /   face A,HOLD
-Station,Trunk,J9105A.S11,Y,NC,43025-1200,J9105A   /   face A,HOLD
-Station,Trunk,J9105A.S12,Z,NC,43025-1200,J9105A   /   face A,HOLD
-Station,Trunk,J9193.1,Q,AC_P2,P70-1000045R,J9105A   /   face A,HOLD
-Station,Trunk,J9194.1,Q,AC_REF,P70-1000045R,J9105A   /   face A,HOLD
-Station,Trunk,J9105B.P1,BUS48,P1,43020-1200,J9105B   /   face B,HOLD
-Station,Trunk,J9105B.P2,P2,P2,43020-1200,J9105B   /   face B,HOLD
-Station,Trunk,J9105B.S1,CANH,CANH,43020-1200,J9105B   /   face B,HOLD
-Station,Trunk,J9105B.S2,CANL,CANL,43020-1200,J9105B   /   face B,HOLD
-Station,Trunk,J9105B.S3,RUN1,RUN_A_B,43020-1200,J9105B   /   face B,HOLD
-Station,Trunk,J9105B.S4,RET1,RUN_A_N,43020-1200,J9105B   /   face B,HOLD
-Station,Trunk,J9105B.S5,RUN2,RUN_B_B,43020-1200,J9105B   /   face B,HOLD
-Station,Trunk,J9105B.S6,RET2,RUN_B_N,43020-1200,J9105B   /   face B,HOLD
-Station,Trunk,J9105B.S7,HEALTH,HEALTH_B,43020-1200,J9105B   /   face B,HOLD
-Station,Trunk,J9105B.S8,RET3,HEALTH_R,43020-1200,J9105B   /   face B,HOLD
-Station,Trunk,J9105B.S9,DOCK,DOCK_B,43020-1200,J9105B   /   face B,HOLD
-Station,Trunk,J9105B.S10,RET4,DOCK_R,43020-1200,J9105B   /   face B,HOLD
-Station,Trunk,J9105B.S11,Y,TX_Y,43020-1200,J9105B   /   face B,HOLD
-Station,Trunk,J9105B.S12,Z,TX_Z,43020-1200,J9105B   /   face B,HOLD
-Station,Trunk,J9191.1,Q,P2,C3-LAND23,J9105B   /   face B,HOLD
-Station,Trunk,J9192.1,Q,CLK_R_B,C3-LAND23,J9105B   /   face B,HOLD
+Station,Trunk,JA9105.P1,BUS48,P1,43025-1200,JA9105   /   face A,HOLD
+Station,Trunk,JA9105.P2,P2,AP2_METAL,43025-1200,JA9105   /   face A,HOLD
+Station,Trunk,JA9105.S1,CANH,CANH,43025-1200,JA9105   /   face A,HOLD
+Station,Trunk,JA9105.S2,CANL,CANL,43025-1200,JA9105   /   face A,HOLD
+Station,Trunk,JA9105.S3,ENABLE,LOAD_EN,43025-1200,JA9105   /   face A,HOLD
+Station,Trunk,JA9105.S4,RETURN,LOAD_RET,43025-1200,JA9105   /   face A,HOLD
+Station,Trunk,JA9105.S5,-,NC,43025-1200,JA9105   /   face A,HOLD
+Station,Trunk,JA9105.S6,-,NC,43025-1200,JA9105   /   face A,HOLD
+Station,Trunk,JA9105.S7,LOOP,INTERLOCK_A,43025-1200,JA9105   /   face A,HOLD
+Station,Trunk,JA9105.S8,RET,INTERLOCK_R,43025-1200,JA9105   /   face A,HOLD
+Station,Trunk,JA9105.S9,-,NC,43025-1200,JA9105   /   face A,HOLD
+Station,Trunk,JA9105.S10,-,NC,43025-1200,JA9105   /   face A,HOLD
+Station,Trunk,JA9105.S11,Y,NC,43025-1200,JA9105   /   face A,HOLD
+Station,Trunk,JA9105.S12,Z,NC,43025-1200,JA9105   /   face A,HOLD
+Station,Trunk,J9193.1,Q,AC_P2,P70-1000045R,JA9105   /   face A,HOLD
+Station,Trunk,J9194.1,Q,AC_REF,P70-1000045R,JA9105   /   face A,HOLD
+Station,Trunk,JB9105.P1,BUS48,P1,43020-1200,JB9105   /   face B,HOLD
+Station,Trunk,JB9105.P2,P2,P2,43020-1200,JB9105   /   face B,HOLD
+Station,Trunk,JB9105.S1,CANH,CANH,43020-1200,JB9105   /   face B,HOLD
+Station,Trunk,JB9105.S2,CANL,CANL,43020-1200,JB9105   /   face B,HOLD
+Station,Trunk,JB9105.S3,ENABLE,LOAD_EN,43020-1200,JB9105   /   face B,HOLD
+Station,Trunk,JB9105.S4,RETURN,LOAD_RET,43020-1200,JB9105   /   face B,HOLD
+Station,Trunk,JB9105.S5,-,NC,43020-1200,JB9105   /   face B,HOLD
+Station,Trunk,JB9105.S6,-,NC,43020-1200,JB9105   /   face B,HOLD
+Station,Trunk,JB9105.S7,LOOP,INTERLOCK_B,43020-1200,JB9105   /   face B,HOLD
+Station,Trunk,JB9105.S8,RET,INTERLOCK_R,43020-1200,JB9105   /   face B,HOLD
+Station,Trunk,JB9105.S9,-,NC,43020-1200,JB9105   /   face B,HOLD
+Station,Trunk,JB9105.S10,-,NC,43020-1200,JB9105   /   face B,HOLD
+Station,Trunk,JB9105.S11,Y,TX_Y,43020-1200,JB9105   /   face B,HOLD
+Station,Trunk,JB9105.S12,Z,TX_Z,43020-1200,JB9105   /   face B,HOLD
+Station,Trunk,J9191.1,Q,P2,C3-LAND23,JB9105   /   face B,HOLD
+Station,Trunk,J9192.1,Q,CLK_R_B,C3-LAND23,JB9105   /   face B,HOLD
 Station,Trunk,XCJ7403P1.1,L,CANH,Boundary,CANH / Tee.S1,HOLD
 Station,Trunk,XCJ7402P1.1,L,CANL,Boundary,CANL / Tee.S2,HOLD
-Station,Trunk,XCJ2611P1.1,L,RUN_A_B,Boundary,S3_B / J9105B.S3,HOLD
-Station,Trunk,XCJ2612P1.1,L,RUN_A_A,Boundary,S3_A / J9105A.S3,HOLD
-Station,Trunk,XCJ2613P1.1,L,RUN_A_N,Boundary,S4_T / Tee.S4,HOLD
-Station,Trunk,XCJ2711P1.1,L,RUN_B_B,Boundary,S5_B / J9105B.S5,HOLD
-Station,Trunk,XCJ2712P1.1,L,RUN_B_A,Boundary,S5_A / J9105A.S5,HOLD
-Station,Trunk,XCJ2713P1.1,L,RUN_B_N,Boundary,S6_T / Tee.S6,HOLD
-Station,Trunk,XCJ7411P1.1,L,TX_Y,Boundary,TX_Y / J9105B.S11,HOLD
-Station,Trunk,XCJ7412P1.1,L,TX_Z,Boundary,TX_Z / J9105B.S12,HOLD
-Station,Trunk,XCJ90070P1.1,L,HEALTH_B,Boundary,S7_T / Tee.S7,HOLD
-Station,Trunk,XCJ90071P1.1,L,HEALTH_R,Boundary,S8_T / Tee.S8,HOLD
-Station,Trunk,XCJ90072P1.1,L,DOCK_B,Boundary,S9_T / Tee.S9,HOLD
-Station,Trunk,XCJ90073P1.1,L,DOCK_R,Boundary,S10_T / Tee.S10,HOLD
-Station,Trunk,S90071.1,COM,HEALTH_B,D2F-01L-D3,Health and dock   /   withdrawal,HOLD
-Station,Trunk,S90071.2,NC,NC,D2F-01L-D3,Health and dock   /   withdrawal,HOLD
-Station,Trunk,S90071.3,NO,HEALTH_OUT,D2F-01L-D3,Health and dock   /   withdrawal,HOLD
-Station,Trunk,S90072.1,COM,HEALTH_IN,D2F-01L-D3,Health and dock   /   withdrawal,HOLD
-Station,Trunk,S90072.2,NC,NC,D2F-01L-D3,Health and dock   /   withdrawal,HOLD
-Station,Trunk,S90072.3,NO,HEALTH_A,D2F-01L-D3,Health and dock   /   withdrawal,HOLD
-Station,Trunk,S90073.1,COM,DOCK_B,D2F-01L-D3,Health and dock   /   withdrawal,HOLD
-Station,Trunk,S90073.2,NC,NC,D2F-01L-D3,Health and dock   /   withdrawal,HOLD
-Station,Trunk,S90073.3,NO,DOCK_L,D2F-01L-D3,Health and dock   /   withdrawal,HOLD
-Station,Trunk,S90074.1,COM,DOCK_L,D2F-01L-D3,Health and dock   /   withdrawal,HOLD
-Station,Trunk,S90074.2,NC,NC,D2F-01L-D3,Health and dock   /   withdrawal,HOLD
-Station,Trunk,S90074.3,NO,DOCK_A,D2F-01L-D3,Health and dock   /   withdrawal,HOLD
-Station,Trunk,XCJ90062P1.1,L,HEALTH_OUT,Boundary,HEALTH_OUT / S90071.3,HOLD
-Station,Trunk,XCJ90061P1.1,L,HEALTH_IN,Boundary,HEALTH_IN / S90072.1,HOLD
+Station,Trunk,XCJ2611P1.1,L,LOAD_EN,Boundary,S3_T / Tee.S3,HOLD
+Station,Trunk,XCJ2613P1.1,L,LOAD_RET,Boundary,S4_T / Tee.S4,HOLD
+Station,Trunk,XCJ7411P1.1,L,TX_Y,Boundary,TX_Y / JB9105.S11,HOLD
+Station,Trunk,XCJ7412P1.1,L,TX_Z,Boundary,TX_Z / JB9105.S12,HOLD
+Station,Trunk,XCJ90070P1.1,L,INTERLOCK_B,Boundary,S7_T / Tee.S7,HOLD
+Station,Trunk,XCJ90071P1.1,L,INTERLOCK_R,Boundary,S8_T / Tee.S8,HOLD
+Station,Trunk,S90071.1,COM,INTERLOCK_B,D2F-01L-D3,Passive interlock,HOLD
+Station,Trunk,S90071.2,NC,NC,D2F-01L-D3,Passive interlock,HOLD
+Station,Trunk,S90071.3,NO,INTERLOCK_MID,D2F-01L-D3,Passive interlock,HOLD
+Station,Trunk,S90072.1,COM,INTERLOCK_MID,D2F-01L-D3,Passive interlock,HOLD
+Station,Trunk,S90072.2,NC,NC,D2F-01L-D3,Passive interlock,HOLD
+Station,Trunk,S90072.3,NO,INTERLOCK_A,D2F-01L-D3,Passive interlock,HOLD
 Station,Clock,J1801.C1,REF,TEST_A,C3-CUP-A,J1801   /   face A,HOLD
 Station,Clock,J1801.C2,A,CLK_P_A,C3-CUP-A,J1801   /   face A,HOLD
 Station,Clock,J1801.C3,B,CLK_N_A,C3-CUP-A,J1801   /   face A,HOLD

@@ -167,7 +167,7 @@
 (pin open_collector line (at 19.05 -6.35 180)(length 5.08)(name "Y2"(effects(font(size 1.22 1.22))))(number "1"(effects(font(size 1.02 1.02)))))
 ))
 )
-(text "31    /    C4 reference integrity"(exclude_from_sim no)(at 18 19 0)(effects(font(size 3.3 3.3)(bold yes)(color 19 55 80 1))(justify left))(uuid "5e17d5a5-a999-50be-8ef0-6b89f9170078"))
+(text "28    /    C4 reference integrity"(exclude_from_sim no)(at 18 19 0)(effects(font(size 3.3 3.3)(bold yes)(color 19 55 80 1))(justify left))(uuid "5e17d5a5-a999-50be-8ef0-6b89f9170078"))
 (text "Positive response requires current in the actual conductor    •    Negative response sees calibration only    •    A missing response denies"(exclude_from_sim no)(at 18 27 0)(effects(font(size 1.65 1.65)(color 19 55 80 1))(justify left))(uuid "5dbe8267-1a11-5cff-a0dc-6e2dbd53853c"))
 (text "CONTROL   /   C2      HOLD"(exclude_from_sim no)(at 482 19 0)(effects(font(size 1.8 1.8)(bold yes)(color 13 112 106 1))(justify left))(uuid "b4d7fdf1-3473-50c2-b2d0-2a1cec58770d"))
 (polyline(pts(xy 18 33)(xy 575 33))(stroke(width 0.28)(type default)(color 77 143 156 1))(fill(type none))(uuid "3d1cc66b-b714-54f0-96b2-67908b24cd7a"))

@@ -16,11 +16,11 @@ def capacitor_uF(v):
 
 def direct_caps(b):
     uF=defaultdict(float)
-    returns={G,F,"RUN_RET"}
+    returns={G,F}
     for r,p in b.wires.items():
         if r.startswith("C") and p[2] in returns:
             uF[p[1]]+=capacitor_uF(b.values[r])
-    assert 300<uF[I]<400/1.2 and 47<uF["RUN15"]<134/1.2
+    assert 300<uF[I]<400/1.2
     return uF
 
 
@@ -65,8 +65,11 @@ def costed_rails(b):
     add(S,"ISOW7741 2 x 169 mA at 70 mA each",338)
     add(S,"Panel excitation including J7643 short",40)
     add(S,"Sensors and references",50)
-    add(S,"Key contacts and S7 stops",20)
-    add(S,"Four keyed injector LEDs",28,0)
+    add(S,"Key contacts",20)
+    add(S,"Four 560 ohm keyed switch drives, even with LED short",39,0)
+    add(S,"S3 short through R2607",11,0)
+    add(S,"Interlock including shorted loop, divider and comparator",3)
+    add(V,"Interlock open drain pull",1)
     add(S,"AHCT and unassigned losses",40)
     add(V,"C1 shared 3V3 feed",110)
     add(V,"Jaw logic and ISO channels 2 x 50 mA trial",100)
@@ -82,16 +85,13 @@ def costed_rails(b):
     add(I,"CAN dominant trial",73.4)
     add(I,"Clock active trial",162,4.5)
     add(I,"C1 proof, voltage windows and optocoupler",30,13)
-    add(I,"S7 and S9 field current, references and optical receipts",28)
     add(I,"Open probes",.5)
-    add("RUN15","Shared 1 kΩ preload",15780/990,0)
-    add("RUN15","Both drivers plus both pulses and switching stress",2*(1.8+6+.5),0)
     budget=[[a,z,f"{i:.3f}",f"{j:.3f}","HOLD"] for a,z,i,j in items]
     ledger=[]
-    v={S:5.061708,V:3.380588,"V10_AUX":10.739489,I:5.29,"RUN15":15.78}
+    v={S:5.061708,V:3.380588,"V10_AUX":10.739489,I:5.29}
     for slot,role in ((2,"key"),(3,"member")):
         amps={k:sum(e[slot] for e in items if e[0]==k)/1000 for k in v}
-        assert amps[S]<.686 and amps[V]<2 and amps[I]<.400 and amps["RUN15"]<.134
+        assert amps[S]<.686 and amps[V]<2 and amps[I]<.400
         # Carry A2's logic stress where larger. No reclamation of legacy power.
         amps[S]=max(amps[S],.686+.238)
         amps[V]=max(amps[V],1.263473+.075)
@@ -112,9 +112,8 @@ def costed_rails(b):
                 a[I]+=.03965
             assert a[I]<.4 and a[I]*v[I]<2
             # The 12 V converter debit includes 30 mA no-load as an upper screen
-            # plus 70% incremental conversion. Follower RUN is held off.
+            # plus 70% incremental conversion.
             links=.36+v[I]*a[I]/.70
-            run=.36+v["RUN15"]*a["RUN15"]/.70 if role=="key" else .012
             low=(v[S]*a[S]+v[V]*a[V])/0.80
             gate=v["V10_AUX"]*a["V10_AUX"]/.80
             fan=(8.28 if stage in ("fan_start","overlap_fault") else 2.76)+.06+12.51*(.015+(.012 if stage=="run_trial" else .060))
@@ -125,12 +124,12 @@ def costed_rails(b):
                    "cold":c1_draw("C1 direct 12V -25 C"),
                    "overlap_fault":c1_draw("C1 direct 12V -25 C","High")}[stage]
             extra=1.1
-            total=links+run+low+gate+fan+power+extra
-            assert low/10.84<2 and (links+run)/10.84<1
-            ledger.append([role,stage,*[f"{n:.4f}" for n in [*a.values(),low,gate,links,run,fan,power,
+            total=links+low+gate+fan+power+extra
+            assert low/10.84<2 and links/10.84<1
+            ledger.append([role,stage,*[f"{n:.4f}" for n in [*a.values(),low,gate,links,fan,power,
                                                                extra,total,total/12,total*.25]],"HOLD"])
     capitals=[]
-    for k in (W,"BUCK_12","LINK12",V,"VDDA",S,"V3V3","V5","V10_STAGE","V10_AUX","FAN12","AC12","COM_CLAMP","COIL12",I,"RUN15"):
+    for k in (W,"BUCK_12","LINK12",V,"VDDA",S,"V3V3","V5","V10_STAGE","V10_AUX","FAN12","AC12","COM_CLAMP","COIL12",I):
         peer=("SYS5" if k=="V5" else k)+" direct capacitors"
         c1=c1_draw(peer) if peer in power_data else 0
         capitals.append([k,f"{cap[k]:.4f}",f"{c1:.4f}",f"{cap[k]+c1:.4f}","HOLD"])
@@ -164,35 +163,62 @@ def pickup(b):
     return result
 
 
-def shared_run(b):
-    # Positive current trial, isolated series LEDs, separate returns. Equivalent
-    # open-branch calculation deliberately gives no credit for reverse clamps.
-    assert b["U2607.5"]==b["U2608.5"]=="RUN15"
-    assert b["U2607.8"]==b["U2608.8"]=="RUN_RET"
-    assert b["Q2601.3"]=="S4_T" and b["Q2701.3"]=="S6_T"
-    assert b["R2607.2"]=="S3_B" and b["R2707.2"]=="S5_B"
-    assert ohms(b.values["R2607"])==ohms(b.values["R2707"])==1820
-    for a,d in (("U90112","S3"),("U90118","S5")):
-        assert b[a+".1"]==d+"_B" and b[a+".3"]==d+"_A"
-    low=(14.22-.90-4*1.90-.10)/1820/1.002
-    high=(15.78-.30-4*1.15)/1820/.998
-    short=(15.78-.30-3*1.15)/1820/.998
-    assert low>.003 and high<.006 and short>.006
-    shared_drop=(28e-6*.012+2*200e-9)/(47e-6*.8)
-    assert shared_drop<.06
-    led=[]
-    for name,power,a,b0,bridge,opens,expected in [
-            ("quiet",1,0,0,0,"",0),("A only",1,1,0,0,"",1),("B only",1,0,1,0,"",2),
-            ("supply missing",0,1,1,0,"",0),("S3 open",1,1,0,0,"A",0),
-            ("S5 open",1,0,1,0,"B",0),("S4 to S6 short on A",1,1,0,1,"",3),
-            ("S4 to S6 short on B",1,0,1,1,"",3),("two outputs",1,1,1,0,"",3)]:
-        aa=power and (a or bridge and b0) and "A" not in opens
-        bb=power and (b0 or bridge and a) and "B" not in opens
-        assert int(aa)+2*int(bb)==expected
-        led.append([name,power,a,b0,bridge,opens or "-",int(aa),int(bb),"HOLD"])
-    print(f"RUN direct arms {1000*low:.3f}…{1000*high:.3f} mA before shunts, "
-          f"one short {1000*short:.3f} mA, simultaneous droop {1000*shared_drop:.2f} mV")
-    return led
+def line_trials(b):
+    # Wire voltage and temperature allocations are test hypotheses, not guarantees.
+    r=ohms(b.values["R2607"])
+    low=(4.71-1.50-.30)/(r*1.01)
+    short=5.29/(r*.99)
+    contact=(4.71-1.50-.20)/(ohms(b.values["R2611"])*1.01)
+    assert low>.005 and short<.011 and contact>.005 and 5.29*short<.056
+    assert all(b.models[k]=="VO14642AABTR" for k in ("K2601","K2602","K90070","K90071"))
+    # C3 topology.py tests alternate return paths across the complete chain.
+    for pos,neg in (("K2601","K2602"),("K90070","K90071")):
+        assert b[pos+".2"]==b[neg+".2"] and b[neg+".4"]==G
+        assert b[pos+".4"]!=G and b[pos+".6"]!=b[neg+".6"]
+    print(f"S3 LED lower screen {low*1000:.3f} mA, short {short*1000:.3f} mA, "
+          f"keyed switch LED lower screen {contact*1000:.3f} mA")
+    # TLV9022 SNOSDA3H sections 5.3 and 6.4.1.1. Only R90104 pulls to 3V3.
+    assert b.models["U9012"]=="TLV9022DGKR" and b.models["U704"]=="TPS3700DDCR"
+    v5_min,v5_max=4.71,5.29
+    assert 1.65 < v5_min < v5_max < 5.5
+    pull=ohms(b.values["R90104"])
+    assert .0001 < (3.15-.175)/(pull*1.01) < 3.45/(pull*.99) < .001
+    # MachXO2 LVCMOS33 input, no internal pulls. 100 uA combined leakage
+    # is a sensitivity, pending the actual gates, board, bias and temperature.
+    assert .175<.85 and 3.15-.0001*pull*1.01>2 and 3.45<3.6
+    # The 400 mV U704 window is a separate qualification, independent
+    # of comparator behavior. Stress extremes are not authorized setpoints.
+    uv,ov=[.4*(1+ohms(b.values[f"R{i}"])/ohms(b.values[f"R{i+1}"])) for i in (760,762)]
+    assert v5_min < uv < 5 < ov < v5_max
+    # Derive the source and window from exported values. Include a +/-10 mV
+    # input error per comparator and full rail sensitivity. A series resistance
+    # below 100 ohms is a stress point, not a contact quality requirement.
+    values=[ohms(b.values[f"R{n}"]) for n in range(90100,90104)]
+    # Stress shorted end plus reference and 100 uA reserved for comparator.
+    assert 5.29/(.99*values[0])+5.29/(.99*sum(values[1:]))+.0001 < .003
+    result=[]
+    for name,end,wire,expect in [("chain",2200,100,True),("open",None,0,False),
+              ("short",0,100,False),("substituted code",2200,0,True),
+              ("extra 3k",2200,3000,False),("old 3k32",3320,0,False)]:
+        levels,currents,margins=[],[],[]
+        for corners in product((.99,1.01),repeat=5):
+            feed,hi,mid,lo=[a*z for a,z in zip(values,corners)]
+            for vcc,delta,line in product((v5_min,v5_max),(-.010,.010),(0 if wire==100 else wire,wire)):
+                r=None if end is None else end*corners[-1]+line
+                level=vcc if r is None else vcc*r/(feed+r)
+                bound=vcc*lo/(hi+mid+lo),vcc*(lo+mid)/(hi+mid+lo)
+                assert (bound[0]+delta<level<bound[1]-delta)==expect
+                levels.append(level/vcc)
+                currents.append(0 if r is None else 1000*vcc/(feed+r))
+                margins.append(min(level-bound[0]-delta,bound[1]-delta-level))
+        if name=="chain":
+            assert abs(min(currents)-4710/4544)<1e-9 and abs(max(currents)-5290/4356)<1e-9
+            assert min(margins)>.12
+            print(f"S7 {min(currents):.4f} to {max(currents):.4f} mA, "
+                  f"minimum window margin {min(margins)*1000:.2f} mV")
+        result.append([name,end if end is not None else "open",wire,f"{min(levels):.5f}",
+                       f"{max(levels):.5f}",f"{min(currents):.5f}",f"{max(currents):.5f}",int(expect),"HOLD"])
+    return result
 
 
 def tables(b,record,write):
@@ -200,7 +226,7 @@ def tables(b,record,write):
     budget,ledger,capacitors=costed_rails(b)
     raw=next(float(r["High"]) for r in rows(HERE.parent/"Power/PowerLoads.csv") if r["Screen"]=="U9672 with release")
     record("Allowances","Rail Load Key_mA Member_mA State",budget,write)
-    record("Supply","Role Stage V5_A V3V3_A V10_A ISO5_A RUN15_A Bucks_W Gate_W ISO_W RUN_W Fan_W Power_W "
+    record("Supply","Role Stage V5_A V3V3_A V10_A ISO5_A Bucks_W Gate_W ISO_W Fan_W Power_W "
            "Reserve_W Brick_output_W At_12V_A Brick_loss_80pct_W State",ledger,write)
     # Compare station-only 12 V inputs, never the separate inverter overhead.
     deltas=[]
@@ -215,8 +241,8 @@ def tables(b,record,write):
     record("DirectCaps","Net Control_uF Power_uF Combined_uF State",capacitors,write)
     record("Pickup","Channel CMRR_dB Nominal_V Differential_mV C2_stress_mV Left_for_C1_and_wire_mV State",
            pickup(b),write)
-    record("RunFaults","Trial Powered Gate_A Gate_B Return_bridge Open_leg Conduct_A Conduct_B State",
-           shared_run(b),write)
+    record("Interlock","Trial End_ohm Wire_ohm_max Min_fraction Max_fraction Min_mA Max_mA Accepted State",
+           line_trials(b),write)
     record("Size","Library_land Count Courtyard_X_mm Courtyard_Y_mm Sum_mm2 State",footprint_screen(b),write)
 
 
