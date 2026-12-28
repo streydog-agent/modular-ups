@@ -1,0 +1,19 @@
+stages,event,source_LN,foreign,source_or_foreign_at_outlet,service,decision
+0,ordinary trip,0,0,0,locked,HOLD
+0,open RC and stored charge,1,0,1,locked,HOLD
+0,first cut stuck,1,0,1,locked,HOLD
+0,second cut stuck,1,0,1,locked,HOLD
+0,both welded,1,0,1,locked,HOLD
+0,foreign load backfeed,0,1,1,locked,HOLD
+1,ordinary trip,0,0,0,locked,HOLD
+1,open RC and stored charge,1,0,0,locked,HOLD
+1,first cut stuck,1,0,1,locked,HOLD
+1,second cut stuck,1,0,0,locked,HOLD
+1,both welded,1,0,1,locked,HOLD
+1,foreign load backfeed,0,1,1,locked,HOLD
+2,ordinary trip,0,0,0,locked,HOLD
+2,open RC and stored charge,1,0,0,locked,HOLD
+2,first cut stuck,1,0,0,locked,HOLD
+2,second cut stuck,1,0,0,locked,HOLD
+2,both welded,1,0,1,locked,HOLD
+2,foreign load backfeed,0,1,1,locked,HOLD

@@ -1,0 +1,47 @@
+fault,phase,reason,time_s,epoch,bank_V,brick_in_V,NTS_V,remote,paired,decision
+bad pack,charge3,unknown or reversed source,0,0,0,0.000000,0,0,0,HOLD
+held charge,charge3,selector gap,4.500000,0,0,0.000000,0,0,0,HOLD
+held fire,fire3,selector return,4.580000,0,0,0.000000,0,0,0,HOLD
+blank logic,wake3,no independent progress,4.991000,0,0,0.000000,0,0,0,HOLD
+P2 open,return and passive codes,invalid topology,15.073000,0,0,0.000000,0,0,0,HOLD
+duplicate key,return and passive codes,invalid topology,15.073000,0,0,0.000000,0,0,0,HOLD
+vacant middle,return and passive codes,invalid topology,15.073000,0,0,0.000000,0,0,0,HOLD
+live bus,return and passive codes,invalid topology,15.073000,0,0,0.000000,0,0,0,HOLD
+RX absent,CLK_RX,no pre-arm reference,15.098661,0,0,0.000000,0,0,0,HOLD
+welded K402,front2,front gap,15.098661,0,0,0.000000,0,0,0,HOLD
+R414 short,front2,front slope invalid,15.138661,0,0,0.000000,0,0,0,HOLD
+first lock,UVLO and CLK_OK2,SYNCOUT absent,15.399661,0,0,0.000000,0,0,0,HOLD
+welded K501,K502 proof,output gap,15.399661,0,0,0.000000,0,0,0,HOLD
+five at high tolerance,K502 charge,missing per-can continuity,19.034661,0,23.344547,0.000000,0,0,0,HOLD
+shorted bank,K502 slope,wrong P1 slope,15.524661,0,0,0.000000,0,0,0,HOLD
+lost resistor,K502 slope,wrong P1 slope,15.524661,0,5.318819,0.000000,0,0,0,HOLD
+leak,K502 charge,K501 differential,19.034661,0,23.174753,0.000000,0,0,0,HOLD
+low path R,K502 charge,K501 closure crest,19.034661,0,23.344547,0.000000,0,0,0,HOLD
+K502 stuck,K501 bypass,K501/502 proof,19.104661,0,23.344547,0.000000,0,0,0,HOLD
+welded S7,return and passive codes,invalid topology,15.073000,0,0,0.000000,0,0,0,HOLD
+lost S7,front1,wrong endpoint return,21.356161,1501,47.597254,47.597155,0,1,8,HOLD
+missing shadow,observe both ends,missing shadow,21.342661,1492,47.596365,47.596266,0,0,0,HOLD
+lost pilot,pilot voltage loop,no local observation,19.148161,29,24.808725,0.000000,0,0,0,HOLD
+late endpoint,active return,wrong endpoint return,21.336661,1488,47.595968,47.596078,0,0,0,HOLD
+dark inverter,active return,wrong endpoint return,21.336661,1488,47.597922,0.000000,0,0,0,HOLD
+stalled fan,pilot voltage loop,airflow,19.656661,368,39.351462,39.351462,0,0,0,HOLD
+sense mismatch,observe both ends,handoff mismatch,21.342661,1492,47.596365,47.596266,0,0,0,HOLD
+stale remote,front1,no fresh remote,21.356161,1501,47.597254,47.597155,0,1,8,HOLD
+D504 failed,reverse held diode1,no follower reverse block,21.656161,1701,47.599988,47.600098,0,1,8,HOLD
+held reset,reset released,no reset release,23.630161,3017,47.605290,47.605400,0,1,8,HOLD
+stuck start,new start edge,no start release,23.730661,3084,47.599385,47.599494,0,1,8,HOLD
+wrong inverter,new start edge,guarded AC path invalid,23.730661,3084,47.599385,47.599494,0,1,8,HOLD
+dock empty,new start edge,guarded AC path invalid,23.730661,3084,47.599385,47.599494,0,1,8,HOLD
+PE open,new start edge,guarded AC path invalid,23.730661,3084,47.599385,47.599494,0,1,8,HOLD
+AC backfeed,new start edge,guarded AC path invalid,23.730661,3084,47.599385,47.599494,0,1,8,HOLD
+AC welded,new start edge,guarded AC path invalid,23.730661,3084,47.599385,47.599494,0,1,8,HOLD
+welded main,new start edge,dock gap,23.730661,3084,47.599385,47.599494,0,1,8,HOLD
+blind LOAD,K2402 limited,source deficit,23.904661,3200,46.499952,46.515209,4.602584,1,8,HOLD
+open RC pre,K2402 limited,early appliance draw,24.603661,3666,47.641431,47.641603,39.018426,1,8,HOLD
+PRE stuck,K2402 release,PRE still carrying,27.039661,5290,47.590091,47.589688,47.590001,1,8,HOLD
+open RC,manual OEM switch,uncommanded OEM start,27.290161,5457,47.604868,47.604880,47.604778,1,8,HOLD
+AC absent,remote and validate AC,no valid source field,35.289661,10790,47.600058,47.600169,47.584932,1,8,HOLD
+early outlet,separate AC consent,dead proof lost,35.540161,10957,47.599873,47.599983,47.584747,1,8,HOLD
+line missing,AC cut B,outlet readback,35.600161,10997,47.579342,47.579641,47.564210,1,8,HOLD
+missing final proof,new start edge,"missing field, slew, cut and admission proof",23.730661,3084,47.599385,47.599494,0,1,8,HOLD
+as installed,charge3,"source, selector and independent cut unqualified",0,0,0,0.000000,0,0,0,HOLD

@@ -1,0 +1,50 @@
+phase,start_s,limit_s,loss_latch_s,timeout_latch_s,access,decision
+charge3,0,6.000000,0,6.000000,no service permission,HOLD
+fire3,4.500000,0.900000,4.500000,5.400000,no service permission,HOLD
+wake3,4.580000,0.900000,4.580000,5.480000,no service permission,HOLD
+charge2,4.991000,6.000000,4.991000,10.991000,no service permission,HOLD
+fire2,9.491000,0.900000,9.491000,10.391000,no service permission,HOLD
+wake2,9.571000,0.900000,9.571000,10.471000,no service permission,HOLD
+charge1,9.982000,6.000000,9.982000,15.982000,no service permission,HOLD
+fire1,14.482000,0.900000,14.482000,15.382000,no service permission,HOLD
+wake1,14.562000,0.900000,14.562000,15.462000,no service permission,HOLD
+return and passive codes,14.973000,0.250000,14.973000,15.223000,no service permission,HOLD
+probe and cold roster,15.073000,0.040000,15.073000,15.113000,no service permission,HOLD
+CLK_RX,15.098080,0.002000,15.098080,15.100080,no service permission,HOLD
+front2,15.098661,0.400000,15.098661,15.498661,no service permission,HOLD
+clear and MR2,15.363661,0.060000,15.363661,15.423661,no service permission,HOLD
+zero permits2,15.393661,0.005000,15.393661,15.398661,no service permission,HOLD
+UVLO and CLK_OK2,15.396661,0.010000,15.396661,15.406661,no service permission,HOLD
+K502 proof,15.399661,0.070000,15.399661,15.469661,no service permission,HOLD
+K502 slope,15.434661,0.120000,15.434661,15.554661,no service permission,HOLD
+K502 charge,15.524661,3.700000,15.524661,19.224661,no service permission,HOLD
+K501 bypass,19.034661,0.090000,19.034661,19.124661,no service permission,HOLD
+pilot voltage loop,19.104661,2.500000,19.104661,21.604661,no service permission,HOLD
+active return,21.335161,0.008000,21.335161,21.343161,no service permission,HOLD
+observe both ends,21.341161,0.015000,21.341161,21.356161,no service permission,HOLD
+handoff,21.353161,0.003000,21.353161,21.356161,no service permission,HOLD
+front1,21.354661,0.400000,21.354661,21.754661,no service permission,HOLD
+clear and MR1,21.620161,0.060000,21.620161,21.680161,no service permission,HOLD
+zero permits1,21.650161,0.005000,21.650161,21.655161,no service permission,HOLD
+UVLO and CLK_OK1,21.653161,0.010000,21.653161,21.663161,no service permission,HOLD
+reverse held diode1,21.656161,0.050000,21.656161,21.706161,no service permission,HOLD
+share1,21.692161,1.000000,21.692161,22.692161,no service permission,HOLD
+front3,22.442161,0.400000,22.442161,22.842161,no service permission,HOLD
+clear and MR3,22.707661,0.060000,22.707661,22.767661,no service permission,HOLD
+zero permits3,22.737661,0.005000,22.737661,22.742661,no service permission,HOLD
+UVLO and CLK_OK3,22.740661,0.010000,22.740661,22.750661,no service permission,HOLD
+reverse held diode3,22.743661,0.050000,22.743661,22.793661,no service permission,HOLD
+share3,22.779661,1.000000,22.779661,23.779661,no service permission,HOLD
+reset released,23.529661,2.000000,23.529661,25.529661,no service permission,HOLD
+new start edge,23.630161,2.000000,23.630161,25.630161,no service permission,HOLD
+K2101 both,23.730661,0.060000,23.730661,23.790661,no service permission,HOLD
+K2401 and hard banks,23.771161,0.070000,23.771161,23.841161,no service permission,HOLD
+K2402 limited,23.820661,3.800000,23.820661,27.620661,no service permission,HOLD
+K2403 overlap,26.967661,0.050000,26.967661,27.017661,no service permission,HOLD
+K2402 release,27.003661,0.050000,27.003661,27.053661,no service permission,HOLD
+manual OEM switch,27.039661,2.000000,27.039661,29.039661,no service permission,HOLD
+remote and validate AC,27.290161,10.000000,27.290161,37.290161,no service permission,HOLD
+separate AC consent,35.289661,2.000000,35.289661,37.289661,no service permission,HOLD
+AC cut A,35.540161,0.040000,35.540161,35.580161,no service permission,HOLD
+AC cut B,35.570161,0.040000,35.570161,35.610161,no service permission,HOLD
+run,35.600161,0.003000,35.600161,35.603161,no service permission,HOLD
