@@ -1,0 +1,13 @@
+Contributor,Count,mA_each,mA_sum,Basis,Decision
+Bank DCL,6,2.683282,16.099689,Five minutes at 20 C only,HOLD
+Permanent bleeds,6,1.230487,7.382920,One 22k per can,HOLD
+Can pickups,6,0.086538,0.519229,Nominal tap with 0.1 percent low series,HOLD
+Fuses lower,1,0.083834,0.083834,Nominal tap with 0.1 percent low series,HOLD
+Fuses upper,1,0.089423,0.089423,Nominal tap with 0.1 percent low series,HOLD
+ADC,1,0.133733,0.133733,Nominal tap with 0.1 percent low series,HOLD
+Veto,1,0.149871,0.149871,Nominal tap with 0.1 percent low series,HOLD
+UV,1,0.098992,0.098992,Nominal tap with 0.1 percent low series,HOLD
+OV,1,0.057941,0.057941,Nominal tap with 0.1 percent low series,HOLD
+eFuse,1,1.700000,1.700000,"Trial maximum supply, recovery and reverse mode unproved",HOLD
+Current pickups,6,0.045000,0.270000,INA241 operating current used for unpowered sensitivity,HOLD
+Other leakage,1,0.500000,0.500000,"Stray, early dielectric, blocking and clamp sensitivity only",HOLD

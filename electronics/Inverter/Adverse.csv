@@ -1,0 +1,85 @@
+Case,Stage,Stimulus,Electrical_response,Qualification,Decision
+"As built, external valid bias deliberately forced",start,R90086 R90100 R90087 R90101 R90001 R90006,Actuator and FET enables stay low,Three additional open supply links normally prevent logic power,HOLD
+Rising DC alone,cold,Both consent contacts open,No demand or outlet,No load or service permission,HOLD
+OEM switch not off,cold,Y_OFF,Reject powered S7,Miswiring and false proof still require challenge,HOLD
+Wrong coded appliance,cold,PROFILE_OK,Reject powered S7,Miswiring and false proof still require challenge,HOLD
+Missing appliance tongue,cold,KEY_RAW,Reject powered S7,Miswiring and false proof still require challenge,HOLD
+Negative pole welded,cold,N_ISOLATED,Reject powered S7,Miswiring and false proof still require challenge,HOLD
+Positive pole welded,cold,POS_OPEN,Reject powered S7,Miswiring and false proof still require challenge,HOLD
+Feed welded,cold,FEED_OPEN,Reject powered S7,Miswiring and false proof still require challenge,HOLD
+Prior charge,cold,PIN_DEAD,Reject powered S7,Miswiring and false proof still require challenge,HOLD
+Held start,cold,START_REQ_KEY,No cold grant,"Contact parting, arc and stored energy unknown",HOLD
+Held AC request,cold,AC_CONSENT_KEY,No cold grant,"Contact parting, arc and stored energy unknown",HOLD
+K90005 welded or mirror lost,cold,AC_A_N,No cold grant,"Contact parting, arc and stored energy unknown",HOLD
+K90006 welded or mirror lost,cold,AC_B_N,No cold grant,"Contact parting, arc and stored energy unknown",HOLD
+Both switch witnesses active,cold,Y_ON,No cold grant,"Contact parting, arc and stored energy unknown",HOLD
+Early bypass,cold,MAIN_REQ,No cold grant,"Contact parting, arc and stored energy unknown",HOLD
+Remote software high at startup,cold,INV_REQ,No cold grant,"Contact parting, arc and stored energy unknown",HOLD
+Prior biased END_REQ,cold,RST,No cold grant,"Contact parting, arc and stored energy unknown",HOLD
+Negative or contact probe never settles,start,POLE_START expiry,Drop both commands,"Contact parting, arc and stored energy unknown",HOLD
+K2402 or K2403 welded,start,Cold probe clamped by a drain,No FEED then timeout,"Assumes actual path, negative contact, at least one drain and adequate sensitivity",HOLD
+Late charge,poles,No match before timer,Drop both commands,"Contact parting, arc and stored energy unknown",HOLD
+Missing residual A,charge,MATCH_A,No bypass then expiry,"Contact parting, arc and stored energy unknown",HOLD
+Missing residual B,charge,MATCH_B,No bypass then expiry,"Contact parting, arc and stored energy unknown",HOLD
+Open K2403 or missing drain current,charge,BLEED_DARK high,Drop both commands,"Contact parting, arc and stored energy unknown",HOLD
+Open common J402 lead starts guarded OEM,transfer,Source field before INV_REQ,"Withdraw DC, outlet stays separated","OEM receptacles can be live, RC continuity unproven",HOLD
+Second AC stage requested first,source,No prior AC edge or mirror release,No B drive,"Contact parting, arc and stored energy unknown",HOLD
+K90005 failed to pick,source,A_SETTLE expired with mirror closed,Drop both commands,"Contact parting, arc and stored energy unknown",HOLD
+Second cut already conducting or backfeed,stage_a,Field before B,Drop both commands,"Contact parting, arc and stored energy unknown",HOLD
+Stalled fan,load,RECENT_RPM expired nominal +12616 us,Drop both commands,"Contact parting, arc and stored energy unknown",HOLD
+"No telemetry, execution A withheld",load,PROGRESS_A expired nominal +257 us,Drop both commands,"Contact parting, arc and stored energy unknown",HOLD
+"No telemetry, execution B withheld",load,PROGRESS_B expired nominal +257 us,Drop both commands,"Contact parting, arc and stored energy unknown",HOLD
+Lost RUN A,load,RECENT_A expired nominal +1731 us,Drop both commands,"Contact parting, arc and stored energy unknown",HOLD
+Lost RUN B,load,RECENT_B expired nominal +1731 us,Drop both commands,"Contact parting, arc and stored energy unknown",HOLD
+Upstream AC disappears,load,SOURCE_A expired nominal +19006 us,Drop both commands,"Contact parting, arc and stored energy unknown",HOLD
+Lost outlet voltage,load,OUTPUT_B expired nominal +19006 us,Drop both commands,"Contact parting, arc and stored energy unknown",HOLD
+Loss then restoration,load,STOP_N_W,Drop both commands,"Contact parting, arc and stored energy unknown",HOLD
+Loss then restoration,load,LOCK_OK_W,Drop both commands,"Contact parting, arc and stored energy unknown",HOLD
+Loss then restoration,load,SEAT_OK_W,Drop both commands,"Contact parting, arc and stored energy unknown",HOLD
+Loss then restoration,load,HOT_OK,Drop both commands,"Contact parting, arc and stored energy unknown",HOLD
+Loss then restoration,load,PROFILE_OK,Drop both commands,"Contact parting, arc and stored energy unknown",HOLD
+Loss then restoration,load,EARTH_OK,Drop both commands,"Contact parting, arc and stored energy unknown",HOLD
+Loss then restoration,load,V_OK,Drop both commands,"Contact parting, arc and stored energy unknown",HOLD
+Loss then restoration,load,I_OK,Drop both commands,"Contact parting, arc and stored energy unknown",HOLD
+Loss then restoration,load,OUTLET_RAW,Drop both commands,"Contact parting, arc and stored energy unknown",HOLD
+Loss then restoration,load,B0_PG,Drop both commands,"Contact parting, arc and stored energy unknown",HOLD
+Loss then restoration,load,LOCAL_OK,Drop both commands,"Contact parting, arc and stored energy unknown",HOLD
+Loss then restoration,load,FUSES_OK,Drop both commands,"Contact parting, arc and stored energy unknown",HOLD
+Loss then restoration,load,BANK_RANGE,Drop both commands,"Contact parting, arc and stored energy unknown",HOLD
+Loss then restoration,load,AC_DIAG,Drop both commands,"Contact parting, arc and stored energy unknown",HOLD
+Loss then restoration,load,GAP_DIAG,Drop both commands,"Contact parting, arc and stored energy unknown",HOLD
+Loss then restoration,load,FLOW_OK,Drop both commands,"Contact parting, arc and stored energy unknown",HOLD
+Loss then restoration,load,FAN_GUARD,Drop both commands,"Contact parting, arc and stored energy unknown",HOLD
+Loss then restoration,load,HALL_A_OC,Drop both commands,"Contact parting, arc and stored energy unknown",HOLD
+Loss then restoration,load,HALL_B_ALERT,Drop both commands,"Contact parting, arc and stored energy unknown",HOLD
+Loss then restoration,load,LIMIT_A,Drop both commands,"Contact parting, arc and stored energy unknown",HOLD
+Loss then restoration,load,LIMIT_B,Drop both commands,"Contact parting, arc and stored energy unknown",HOLD
+Loss then restoration,load,BALANCED,Drop both commands,"Contact parting, arc and stored energy unknown",HOLD
+Loss then restoration,load,COILS_OK,Drop both commands,"Contact parting, arc and stored energy unknown",HOLD
+Loss then restoration,load,RESIDUAL_OK,Drop both commands,"Contact parting, arc and stored energy unknown",HOLD
+Loss then restoration,load,PIN_LIVE,Drop both commands,"Contact parting, arc and stored energy unknown",HOLD
+Loss then restoration,load,PAIR_PROOF,Drop both commands,"Contact parting, arc and stored energy unknown",HOLD
+Loss then restoration,load,FEED_WINDOW,Drop both commands,"Contact parting, arc and stored energy unknown",HOLD
+Loss then restoration,load,POS_HIGH,Drop both commands,"Contact parting, arc and stored energy unknown",HOLD
+Loss then restoration,load,END_REQ,Drop both commands,"Contact parting, arc and stored energy unknown",HOLD
+Loss then restoration,load,LOAD_REQ,Drop both commands,"Contact parting, arc and stored energy unknown",HOLD
+Loss then restoration,load,MAIN_REQ,Drop both commands,"Contact parting, arc and stored energy unknown",HOLD
+Loss then restoration,load,FEED_REQ,Drop both commands,"Contact parting, arc and stored energy unknown",HOLD
+Loss then restoration,load,INV_REQ,Drop both commands,"Contact parting, arc and stored energy unknown",HOLD
+Loss then restoration,load,AC_REQ_A,Drop both commands,"Contact parting, arc and stored energy unknown",HOLD
+Loss then restoration,load,AC_REQ_B,Drop both commands,"Contact parting, arc and stored energy unknown",HOLD
+Loss then restoration,load,Y_ON,Drop both commands,"Contact parting, arc and stored energy unknown",HOLD
+Unexpected contact or reset,load,FIELD_FAIL,Drop both commands,"Contact parting, arc and stored energy unknown",HOLD
+Unexpected contact or reset,load,RESET_REQ_KEY,Drop both commands,"Contact parting, arc and stored energy unknown",HOLD
+Unexpected contact or reset,load,AC_A_N,Drop both commands,"Contact parting, arc and stored energy unknown",HOLD
+Unexpected contact or reset,load,AC_B_N,Drop both commands,"Contact parting, arc and stored energy unknown",HOLD
+Unexpected contact or reset,load,RC_A_N,Drop both commands,"Contact parting, arc and stored energy unknown",HOLD
+Unexpected contact or reset,load,RC_B_N,Drop both commands,"Contact parting, arc and stored energy unknown",HOLD
+Malformed RUN,load,"A width 6 us, gap 20 us",Drop both commands,"Contact parting, arc and stored energy unknown",HOLD
+Malformed RUN,load,"A width 16 us, gap 20 us",Drop both commands,"Contact parting, arc and stored energy unknown",HOLD
+Malformed RUN,load,"A width 10 us, gap 4 us",Drop both commands,"Contact parting, arc and stored energy unknown",HOLD
+Malformed RUN,load,"A width 10 us, gap 40 us",Drop both commands,"Contact parting, arc and stored energy unknown",HOLD
+Valid pulses despite stale telemetry,load,All observed electrical levels and streams unchanged,"Cannot distinguish, commands persist",Firmware proof generation must stop,HOLD
+Coded bracket transplanted onto wrong inverter,load,All observed electrical levels and streams unchanged,"Cannot distinguish, commands persist","Inspection, serial and waveform checks",HOLD
+Open can link with trapped matching voltage,load,All observed electrical levels and streams unchanged,"Cannot distinguish, commands persist",Cold impedance and in-service branch proof,HOLD
+False S7 shunt after receipt,load,All observed electrical levels and streams unchanged,"Cannot distinguish, commands persist",Station deadlines and independent local cuts,HOLD

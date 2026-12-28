@@ -1,0 +1,65 @@
+Device,Pin,Pad,Net,Mode,Default,Function,State
+U2202,1,VBAT,V3V3,power_in,none,V3V3,HOLD
+U2202,2,PC13,AC_CONSENT,input,absent invalid,Fresh operator edge after AC_VALID and both physical gap tests,HOLD
+U2202,3,PC14,LINE_OK,input,absent invalid,LINE_OK,HOLD
+U2202,4,PC15,INV_D,input,absent invalid,"Manual yoke, fresh field and DC preconditions for INV_REQ",HOLD
+U2202,5,PF0,HSE8,input,absent invalid,"8 MHz bypass to 120 MHz CPU, APB2 120 MHz",HOLD
+U2202,6,PF1,NC,passive,none,NC,HOLD
+U2202,7,NRST,NRST,bidirectional,absent invalid,"Wired reset. Hard clear, no refresh of retained start history",HOLD
+U2202,8,PC0,WATCH_A,output,command low,"Watch A execution renewal, external 256 us nominal",HOLD
+U2202,9,PC1,WATCH_B,output,command low,"Watch B separate progress, external 256 us nominal",HOLD
+U2202,10,PC2,RESET_REQ,input,absent invalid,"Reset input, hardware also asserts NRST",HOLD
+U2202,11,PC3,START_REQ,input,absent invalid,Fresh hand action after powered S7 and cold proof,HOLD
+U2202,12,PA0,PULSE_A,input,absent invalid,Active-low RUN A raw. EXTI0 timestamp,HOLD
+U2202,13,PA1,PULSE_B,input,absent invalid,Active-low RUN B raw. EXTI1 timestamp,HOLD
+U2202,14,PA2,HEALTH_OK,input,absent invalid,HEALTH_OK,HOLD
+U2202,15,VSS,P2,power_in,none,P2,HOLD
+U2202,16,VDD,V3V3,power_in,none,V3V3,HOLD
+U2202,17,PA3,DOCK_OK,input,absent invalid,DOCK_OK,HOLD
+U2202,18,PA4,CS_N,output,high,"PA4 GPIO active-low CS, MCP3204",HOLD
+U2202,19,PA5,SCLK,output,command low,AF5 SPI1 SCK at 937.5 kHz,HOLD
+U2202,20,PA6,ADC_DO,input,absent invalid,AF5 SPI1 MISO,HOLD
+U2202,21,PA7,ADC_DI,output,command low,AF5 SPI1 MOSI,HOLD
+U2202,22,PC4,V_OK,input,absent invalid,TLV9020 hard high veto,HOLD
+U2202,23,PC5,OUT_V_ADC,input,absent invalid,"ADC2_IN11 signed post-cut L-N, 1/222 V/V plus 1.5 V",HOLD
+U2202,24,PB0,COLD_OK,input,absent invalid,Cold contact and quiet proofs after valid LIMIT test,HOLD
+U2202,25,PB1,OUT_I_ADC,input,absent invalid,"ADC1_IN12 signed average line current, 0.100 V/A plus 1.5 V",HOLD
+U2202,26,PB2,FEED_OK,input,absent invalid,FEED_OK,HOLD
+U2202,27,VSSA,P2,power_in,none,P2,HOLD
+U2202,28,VREF+,AVDD,power_in,none,AVDD,HOLD
+U2202,29,VDDA,AVDD,power_in,none,AVDD,HOLD
+U2202,30,PB10,LOAD_REQ,output,command low,LOAD_REQ,HOLD
+U2202,31,VSS,P2,power_in,none,P2,HOLD
+U2202,32,VDD,V3V3,power_in,none,V3V3,HOLD
+U2202,33,PB11,INV_REQ,output,command low,INV_REQ,HOLD
+U2202,34,PB12,END_REQ,output,command low,"Replaces retired dump NC. S7 one-way code, before 1988",HOLD
+U2202,35,PB13,LIMIT_CMD,output,command low,"Dual hardware burden challenge only, disarmed",HOLD
+U2202,36,PB14,LIMIT_ECHO,input,absent invalid,Both independent limits. Never authority alone,HOLD
+U2202,37,PB15,INV_OK,input,absent invalid,INV_OK,HOLD
+U2202,38,PC6,GAPS_VALID,input,absent invalid,Require qualified probe before FEED_REQ,HOLD
+U2202,39,PC7,PAIR_PROOF,input,absent invalid,Require actual barrier output before PRE_REQ,HOLD
+U2202,40,PC8,TRANSFER_D,input,absent invalid,Both residual and dwell conditions before MAIN_REQ,HOLD
+U2202,41,PC9,DC_READY,input,absent invalid,Require actual loaded bypass after PRE_REQ release,HOLD
+U2202,42,PA8,AC_REQ_A,output,command low,"Guard first stage, requires new AC consent",HOLD
+U2202,43,PA9,AC_REQ_B,output,command low,Guard second stage only after prior stage proof,HOLD
+U2202,44,PA10,AC_VALID,input,absent invalid,AC_VALID,HOLD
+U2202,45,PA11,H_RX,input,absent invalid,"AF9 FDCAN1_RX, 60 MHz kernel",HOLD
+U2202,46,PA12,H_TX,output,high,"AF9 FDCAN1_TX, ISO CAN FD 1/5 Mbit/s",HOLD
+U2202,47,VSS,P2,power_in,none,P2,HOLD
+U2202,48,VDD,V3V3,power_in,none,V3V3,HOLD
+U2202,49,PA13,SWDIO,bidirectional,absent invalid,"SWD only, isolated cold fixture",HOLD
+U2202,50,PA14,SWCLK,input,absent invalid,"SWD only, isolated cold fixture",HOLD
+U2202,51,PA15,FAN_TACH,input,absent invalid,Release JTAG and confirm tach edges,HOLD
+U2202,52,PC10,FEED_REQ,output,command low,FEED_REQ,HOLD
+U2202,53,PC11,MAIN_REQ,output,command low,MAIN_REQ,HOLD
+U2202,54,PC12,PRE_REQ,output,command low,PRE_REQ,HOLD
+U2202,55,PD2,LOAD_FIELD,input,absent invalid,Both AC stages released witnesses and actual outlet voltage,HOLD
+U2202,56,PB3,ARMED_A,input,absent invalid,Release debug function and measure actual receipt,HOLD
+U2202,57,PB4,ARMED_B,input,absent invalid,Release debug function and measure actual receipt,HOLD
+U2202,58,PB5,RUN_FB_A,input,absent invalid,RUN_FB_A,HOLD
+U2202,59,PB6,AC_D,input,absent invalid,Outlet guard and initial gap proofs before AC consent,HOLD
+U2202,60,PB7,A_PROVED,input,absent invalid,Require first NC mirror release with outlet quiet before B,HOLD
+U2202,61,PB8_BOOT0,BOOT0,input,absent invalid,"BOOT0 10k down, no grant role",HOLD
+U2202,62,PB9,RUN_FB_B,input,absent invalid,RUN_FB_B,HOLD
+U2202,63,VSS,P2,power_in,none,P2,HOLD
+U2202,64,VDD,V3V3,power_in,none,V3V3,HOLD

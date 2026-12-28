@@ -1,0 +1,18 @@
+Pin,Native,Substituted,Fault,Result
+U2201.10,CLK_R_ISO,P2,CAN return bridge,Rejected
+U2744.4,INV48_N,P2,Negative challenge bypass,Rejected
+R21303.1,SUM_TH_HI,SUM_HI,Comparator reference shorted to collector,Rejected
+R30010.2,VS_A_SUM_M,VS_A_M,Differential summing junction alias,Rejected
+J9106.S11,NC,CLK_A,Clock injection,Rejected
+U9121.4,END_SHUNT,HC_IN,Active code bypass,Rejected
+K90005.8,LB,L_OUT,Bypassed second line cut,Rejected
+K90006.9,NB,NA,Cut neutral bypass,Rejected
+W90001.2,PE,P2,Earth tied to P2,Rejected
+K2403.2,INV48_P,FEED_P,Direct uncontrolled bypass,Rejected
+U2202.40,TRANSFER_D,LOCK_OK,Stale precharge map,Rejected
+U2707.3,DWELL_A,V3V3,False dwell,Rejected
+U2451.9,COM_B,ACT12,Reduced release clamp,Rejected
+Q98711.1,B_G2,A_G1,Shared driver,Rejected
+U2775.7,INV48_N,P2,Meter bridges return,Rejected
+F2111.2,CAN_1,BUS48,Fuse bypass,Rejected
+U2103.3,I_LOAD,I_AUX,Meter sign and order,Rejected
