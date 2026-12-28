@@ -12,7 +12,9 @@ The [NTS-450 specification](https://www.meanwell.com/Upload/PDF/NTS-450/NTS-450-
 
 P1 enters F2101 and goes directly to the inverter. The OEM input is present during station precharge even with RC shorted. No external DC capacitor, auxiliary converter or load contactor remains here. The listed OFF draw of at most 1 mA and 8 s setup give no bound on inrush, partial-voltage current or input capacitance during the ramp. Check those properties with the physical unit. Verify sustained operation on removal of one source only if the remaining batteries and converters can actually supply the load.
 
-The [C1 slope circuit](../Power/timing.py) samples the rising bus around 114 ms after detected flow. Its nominal window is 2.027–13.884 V. The [C3 trial](../Interconnect/Pilot.csv) uses illustrative input capacitances. For a constant 2.85 mA total draw and a 26.8 V step, the ideal response is
+For the relay station use the [new charge model](../Interconnect/Charge.csv) and [pickup requirements](../Control/Sequence.md). The following two paragraphs and formula preserve the earlier C1 comparison only.
+
+The historical [C1 slope circuit](https://github.com/streydog-agent/modular-ups/blob/b539b03/electronics/Power/timing.py) samples the rising bus around 114 ms after detected flow. Its nominal window is 2.027–13.884 V. The [C3 trial](https://github.com/streydog-agent/modular-ups/blob/b539b03/electronics/Interconnect/Pilot.csv) uses illustrative input capacitances. For a constant 2.85 mA total draw and a 26.8 V step, the ideal response is
 
 ~~~text
 Vbus(t) = (26.8 − 0.00285 R) × (1 − exp(−t / (R C)))

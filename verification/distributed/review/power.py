@@ -1,128 +1,83 @@
-"""Read-only C1 review. Run electronics/Power/check.py --check before replay.
-Use the exported pin map and the existing settled-logic model. No CAD writes.
+"""Read-only two-relay station audit following native C1, C2 and C3 checks.
+
+The prior P01–P53 review script remains in Git at b539b03. These checks are
+independent of the drawing generators. Never interpret ADC resolution or
+agreement with a modeled circuit as permission to close a contact.
 """
-from collections import Counter
-from copy import deepcopy
 import csv
+from math import exp, isclose
 from pathlib import Path
-import sys
 
-POWER = Path(__file__).resolve().parents[3] / "electronics" / "Power"
-sys.path.insert(0, str(POWER))
-from sequencing import DeviceGraph, scenarios
+ROOT = Path(__file__).resolve().parents[3]
 
 
-def read(path):
-    with path.open(encoding="utf-8") as f:
-        return list(csv.DictReader(f))
+def read(name):
+    with (ROOT / name).open(newline="") as stream:
+        return list(csv.DictReader(stream))
 
 
-def sensing_review(pins, mpn, fitted):
-    # P10. Check both divider nodes for other loads before counting five parts.
-    def terminals(net):
-        return {(ref, pin) for ref, values in pins.items()
-                for pin, name in values.items() if name == net}
-
-    assert terminals("PT97054") == {("R97054", "2"), ("R97055", "1")}
-    assert terminals("V_POST") == {
-        ("R97055", "2"), ("R97056", "1"), ("R97057", "1"),
-        ("C97054", "1"), ("U97330", "6")}
-    assert pins["U9650"]["1"] == "POST_HIGH" and pins["U9650"]["3"] == "POST_DIV"
-    # P38. Two singles operate from the same supply and share a reference.
-    assert mpn["U301"] == mpn["U303"] == "TLV9061IDBVR"
-    for ref in ("U301", "U303"):
-        assert (pins[ref]["5"], pins[ref]["2"]) == ("V3V3", "PGND")
-    assert pins["C301"] == pins["C303"] == {"1": "V3V3", "2": "PGND"}
-    assert pins["U301"]["1"] == pins["R307"]["2"] == "REF165"
-    assert pins["U303"]["3"] == pins["R307"]["1"] == "RAW_P"
-    targets = set("R97054 R97055 R97056 R97057 C97054 U301 U303 C301 C303 U8188 C8188".split())
-    assert targets <= set(fitted)
-    assert len(set(fitted) - targets) + 2 == 668  # one dual amplifier and bypass
-    print("P10, P38, P47 combined trial: 677 to 668 if all three qualify without extra parts.")
-
-
-def bank_test(pins, mpn, omitted):
-    # Artificially apply the same analog witnesses as C1's positive replay.
-    # A device held in the actual inhibited population cannot reach this state.
-    trial = DeviceGraph(pins, mpn, omitted, hypothetical=True)
-    trial.fire().transfer().acquire().front().bypass().bank()
-    trial.after(20000, train=True).settle(FLOW=True)
-    early = deepcopy(trial).settle(BANK_PRE_OK=True, K_OUT_REQ=True)
-    trial.after(115000, train=True)
-    trial.need(low="K_OUT_DRV BANK_DRV TIMERS_OK")  # flat bus after apparent first flow
-    return early.state["K_OUT_DRV"]  # trial of a prematurely valid gap plus a close request
-
-
-def pilot_test(pins):
-    # U8170's two paralleled comparator outputs report FLOW if RES_DIV
-    # exceeds both VBUS_A and SLOPE_HI. RISING uses the other two outputs.
-    assert [pins["U8170"][str(k)] for k in range(1, 15)] == [
-        "FLOW","FLOW","SYS5","VBUS_A","RES_DIV","SLOPE_HI","RES_DIV",
-        "SLOPE_LO","VBUS_A","VBUS_A","SLOPE_HI","PGND","RISING","RISING"]
-    field = POWER.parent / "Interconnect"
-    cases = [r for r in read(field / "Pilot.csv") if r["Scenario"] == "direct sensitivity"]
-    hi = 2.5 * 10 / (48.7 + 10)
-    above = [r for r in cases if float(r["V114_V"]) > hi * 32.6]
-    gap_ok = [r for r in above if float(r["Room_mV"]) > 0]
-    assert (len(cases),len(above),len(gap_ok)) == (64,28,21)
-    # Ideal sustained pilot-side voltage, bus clamped to zero, both
-    # precharge arms intact at -5%. No time or heating guarantee implied.
-    low = next(float(r["Value"]) for r in read(field / "Screens.csv")
-               if r["Group"] == "trip" and r["Check"] == "low pickup")
-    bus = 0.0
-    flow = 26.8 / 35.8 > max(bus / 32.6, hi)
-    rising = 2.5 * 10 / (392 + 10) < bus / 32.6 < hi
-    current = 26.8 / (2 * 3.9 * .95)
-    assert flow and not rising and current < low
-    print(f"{len(above)}/{len(cases)} illustrative ramps exceed the late upper bound. "
-          f"{len(gap_ok)} of those also reach the final gap criterion.")
-    print(f"Clamped bus gives FLOW without RISING, {current:.3f} A below {low:.3f} A trial trip.")
-
-
-def main():
-    rows = read(POWER / "Population.csv")
-    pins = {r["Ref"]: dict(pair.split("=") for pair in r["Pin_nets"].split())
-            for r in read(POWER / "Netlist.csv") if r["Population"] != "REMOVED"}
-    mpn = {r["Ref"]: r["Candidate_MPN"] for r in rows}
-    omitted = {r["Ref"] for r in rows if r["Population"] == "DNP"}
-    fitted = {r["Ref"]: r["Sheet"] for r in rows if r["Fit_per_station"] == "1"}
-    assert len(fitted) == 677 and len(omitted) == 6 and set(mpn) == set(pins)
-    assert fitted == {r["Ref"]: r["Sheet"] for r in read(POWER / "BOM.csv")}
-    page = Counter(fitted.values())
-    assert len(page) == 23 and page["Boost"] == 105
-    assert page["Permission"] + page["Timeout"] + page["Slope"] == 90
-    assert page["PoleTest"] + page["ExportTest"] + page["DeadTests"] == 82
-    sensing_review(pins, mpn, fitted)
-    pilot_test(pins)
-    print(f"{len(fitted)} fitted, {len(fitted)-page['Boost']} outside Boost, {len(page)} circuit sheets.")
-
-    # U8188 has one active AND. Its other outputs are unconnected.
-    assert mpn["U8188"] == "SN74LVC08APWR"
-    assert [pins["U8188"][str(k)] for k in (1,2,3,6,8,11,7,14)] == [
-        "BANK_PRE_OK","SLOPE_OR_SKIP","BANK_AT_MAKE","NC","NC","NC","PGND","V3V3"]
-    assert pins["C8188"] == {"1":"V3V3","2":"PGND"}
-    expected = scenarios(pins, mpn, omitted)
-    assert len(expected) == 48
-    assert not bank_test(pins, mpn, omitted)
-    for spare in ("U8190","U8162"):
-        assert mpn[spare] == "SN74LVC11APWR"
-        assert [pins[spare][str(k)] for k in (9,10,11,8,7,14)] == [
-            "PGND","PGND","PGND","NC","PGND","V3V3"]
-        model, parts = deepcopy(pins), mpn.copy()
-        for ref in ("U8188","C8188"):
-            del model[ref], parts[ref]
-        model[spare].update({"9":"BANK_PRE_OK","10":"SLOPE_OR_SKIP","11":"V3V3","8":"BANK_AT_MAKE"})
-        assert scenarios(model, parts, omitted) == expected
-        assert not bank_test(model, parts, omitted)
-        # Negative control. If the slope input is accidentally tied high,
-        # premature closure must be detected, even though gap reads valid.
-        model[spare]["10"] = "V3V3"
-        assert bank_test(model, parts, omitted), "uncovered early closure"
-        print(f"{spare} alternative matches 48 cases plus early and flat bus denials. Bypass caught.")
-    print("Same two positions in either alternative. Delays, common failures and physical contacts untested.")
+def audit():
+    if not __debug__:
+        raise SystemExit("Run with assertions enabled")
+    power, control, wires = ("electronics/" + board + "/" for board in
+                             ("Power", "Control", "Interconnect"))
+    pins = {(r["Ref"], int(r["Pin"])): r["Net"] for r in read(power+"Pins.csv")
+            if r["Pin"].isdigit()}
+    parts = {r["Ref"]: r for r in read(power+"BOM.csv")}
+    assert not parts.keys() & {"D503", "D504", "D507", "K502"}
+    assert {k for k in parts if k.startswith("K")} == {"K402", "K501"}
+    assert {r["Ref"] for r in read(power+"Population.csv") if r["Population"] == "DNP"} == {
+        "JP401", "R97700", "R97701", "R90188", "R90190", "R90198"}
+    # Follow both contact bypasses using the drain and source pins, not labels
+    # on a symbol body. The second pair shares the export current shunt.
+    for ref, terminals, nodes in (
+        ("R9670", (1,3), ("PORT_P","BAT_F")),
+        ("K402", (3,4), ("BAT_F","LV_IN")),
+        ("Q90007", (5,1), ("BAT_F","A_SRC")),
+        ("Q90008", (1,5), ("A_SRC","PRE_R")),
+        ("R414", (1,2), ("PRE_R","LV_IN")),
+        ("K501", (1,2), ("HV_LOCAL","OUT_AN")),
+        ("Q90009", (5,1), ("HV_LOCAL","B_SRC")),
+        ("Q90010", (1,5), ("B_SRC","RES_HI")),
+        ("R503", (1,2), ("RES_HI","RES_MID")),
+        ("R504", (1,2), ("RES_MID","OUT_AN")),
+        ("R502", (1,3), ("OUT_AN","OUT_F")),
+        ("F9671", (1,2), ("BAT_F","AUX_B")),
+        ("D9671", (2,1), ("AUX_B","BRICK_IN")),
+        ("F9673", (1,2), ("P1","AUX_P")),
+        ("D9673", (2,1), ("AUX_P","BRICK_IN")),
+    ):
+        assert tuple(pins[ref,p] for p in terminals) == nodes, ref
+    expected = read("docs/relay-pairs.csv")
+    actual = read(wires+"Pairs.csv")
+    assert len(expected) == len(actual) == 30
+    assert [{k:r[k] for k in expected[0]} for r in actual] == expected
+    c = {r["pad"]:r["net"] for r in read(control+"MCU.csv")}
+    for pad, name in dict(PA0="VLV_A", PA1="VHV_A", PA2="VBUS_A", PC1="VRAW_A_IN",
+                          PC2="POST_ADC", PC4="BR_ADC", PB9="AUX_HOLD").items():
+        assert c[pad] == name
+    amp = {r["Ref"]:r["Candidate_MPN"] for r in read(control+"BOM.csv")}
+    assert (amp["U505"],amp["U8401"]) == ("INA241A2IDDFR","INA241A3IDDFR")
+    assert parts["R502"]["Value"] == "WSK25125L000DEA"
+    assert parts["R9670"]["Value"] == "WSK25122L000DEA"
+    res = sum(float(parts[k]["Value"].split("R")[0]) for k in ("R503","R504"))
+    assert res == 164
+    trials = [r for r in read(wires+"Charge.csv") if r["Mode"]=="join"]
+    assert {float(r["Sink_mA"]) for r in trials} >= {0,1,5}
+    for r in trials:
+        floor = res*float(r["Sink_mA"])/1000
+        tau = res*float(r["Total_uF"])*1e-6
+        gap = floor + (float(r["Initial_gap_V"])-floor)*exp(-float(r["Time_s"])/tau)
+        assert isclose(float(r["Gap_mV"]),gap*1000,rel_tol=1e-6,abs_tol=1e-8)
+    # One counterexample to using the shunt as a precision match detector.
+    # 250 mV is only an illustration. No accepted closing criterion exists.
+    lsb = 3.3/4096/(20*0.005)
+    counts = 0.250/res/lsb
+    assert 0 < counts < 0.2 and 0.005*res > 0.250
+    print(f"Contact bypasses, supply legs, 30 pairs and {len(trials)} RC cases agree.")
+    print(f"250 mV across {res:g} ohms gives {counts:.3f} ideal ADC count. "
+          "Current alone cannot demonstrate match. HOLD.")
 
 
 if __name__ == "__main__":
-    if not __debug__:
-        raise SystemExit("Enable assertions")
-    main()
+    audit()

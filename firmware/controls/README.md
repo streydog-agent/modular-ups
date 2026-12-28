@@ -1,5 +1,7 @@
 # Inhibited controller implementation
 
+[Relay study · signed current and AC RMS](ripple/README.md) covers the new two-shunt math. Older pad, current transfer and command assumptions below remain comparison material only.
+
 This is host-tested C11 with no drive, flash, relay, access release or CAN transmit path. The only power API returns zero. Use [test.sh](test.sh) with GCC and UBSan. [monitor.h](monitor.h) defines the sample, calibration and receipt records. Never treat these structures as on-wire packets. There is no deployable MCU or FPGA image.
 
 ## Clamp sampling

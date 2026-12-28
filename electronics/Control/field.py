@@ -103,33 +103,10 @@ def jaw(i):
 
 
 def safeguards():
-    sheet("Limit","Launch current and cold state",
-          "Independent of the normal current veto    •    Opening PRE_LIMIT directly clears the captured stroke    •    No unqualified bypass")
-    block("01    Precharge overcurrent", "Challenge by pulling the threshold low.",
-          "A high trip resets the test latch through handover.", "No dependency on CPU interrupt or CAN.")
-    div(31200,"BR_REF","PRE_REF","9K09","10K")
-    # No shared new load on the fast current wire. R31202 terminates the new receiver.
-    res(31202,"1K","BR_I","PRE_SENSE")
-    res(31203,"1M","PRE_SENSE",S)
-    fet(31200,"DIAG_N",G,"PRE_REF")
-    chip(31200,"TLV3201AIDBVR",DBV,"OUT GND IN+ IN- VCC",
-         ["PRE_TRIP",G,"PRE_SENSE","PRE_REF",S],supply=S,
-         inputs=(3,4),out=(1,),supplies=(2,5),left=(3,4))
-    res(31204,"10K","PRE_TRIP",S)
-    invert(31201,("PRE_TRIP","LIMIT_LOW"),("DIAG_N","QUIET_N"),("BANK_FB","NO_K502"),
-           ("P_BAD","P_TEMP_OK"),("N_BAD","N_TEMP_OK"),("DIAG_P","QUIET_P"))
-    block("02    Positive test before clear","Apply DIAG_N then re-establish a low trip.", "No timer can substitute for the measured edge.")
-    triples(31202,("NO_K502","EXPORT_MADE","NO_BANK","HANDOVER"),
-            ("QUIET_N","QUIET_P","LIMIT_LOW","TEST_END"),
-            ("TEST_END","TEST_START","POST_VALID","TEST_VALID"))
-    two(31203,("HANDOVER","LIMIT_LOW","BELOW_OR_DONE"),op="32")
-    two(31204,("BELOW_OR_DONE","CLK_RST_N","KEEP_LIMIT"),("ROLE_UNIQUE","CLIP_OK","SOURCES_OK"))
-    dual(31205,("CLK_RST_N","DIAG_N","PRE_TRIP","TEST_START",X),
-         ("KEEP_LIMIT","TEST_VALID","BR_CLEAR","PRE_LIMIT",X))
-    tp(31200,"PRE_TRIP")
-    tp(31201,"PRE_LIMIT")
-    block("03    Local cold consent", "Pilot and member are opposite throws.",
-          "An open pilot lead cannot become a follower.", "Test one independent jaw at a time.")
+    sheet("Consent","Pilot assignment and battery monitoring",
+          "One physical pilot token    •    Both jaw streams must advance    •    P2 and station thermal chain stay independent")
+    block("01    Complementary roles","Both pilot contacts are sampled on BR_CLEAR.",
+          "A missing or duplicate role denies permission.", "Leader and pilot are independent assignments.")
     external(31200,"MEMBER_OK","Pilot.NC","in","Physical member code, pilot must be low")
     res(31205,"10K","MEMBER_OK",G)
     chip(31206,"SN74LVC1G86DCKR",DCK5,"A B GND Y VCC",
@@ -143,29 +120,18 @@ def safeguards():
     two(31209,("PILOT_HELD","MEMBER_HELD","ROLE_HELD_2"),op="32")
     external(31201,"CHECK_SEAT","Seat.NO","in","Both boot locks and source profile retention")
     res(31206,"10K","CHECK_SEAT",G)
-    sheet("Consent","Source and cold energy proof","Both jaws require data and challenge edges    •    Cold voltage is independent of mechanical gaps")
-    block("01    Physical custody","Local retention and expiration combine before PROOF.", "Latch a failure after the initial cold stroke.")
+    block("02    Physical custody","Local retention and expiration combine before PROOF.", "Latch a failure after the initial cold stroke.")
+    invert(31201,("P_BAD","P_TEMP_OK"),("N_BAD","N_TEMP_OK"),("LOAD_REQUEST","LOAD_IDLE"))
+    two(31204,("ROLE_UNIQUE","CLIP_OK","SOURCES_OK"))
     triples(31210,("P_TEMP_OK","P_RECENT","P_WIT","P_VALID"),
             ("N_TEMP_OK","N_RECENT","N_WIT","N_VALID"),("P_VALID","N_VALID","CHECK_SEAT","CLIP_OK"))
-    triples(31211,("FIELD_OK","PRE_LIMIT","RET_OK","PROOF_OK"),
-            ("STORES_LOW","PADS_LOW","RAILS_OK","SAFE_OFF"))
-    local(7608,"U31211.12","Both jaws, profile, return, precharge and challenge proof")
-    local(7603,"U31211.6","Cold analog veto only. Service requires separate dead tests")
-    block("02    Jaw sample expiry", "PULSE must advance after an actual jaw check.",
+    triples(31211,("FIELD_OK","RAILS_OK","RET_OK","PROOF_OK"))
+    local(7608,"U31211.12","Both jaws, retained role, return and challenge")
+    block("03    Jaw sample expiry", "PULSE must advance after an actual jaw check.",
           "Independent DRDY watchdog expires on either level.", "49.5 ms nominal is a trial, verify latency.")
     for j,tag in enumerate("PN"):
         timer(31212+2*j,"DRDY_"+tag,tag+"_RECENT",4,"604K")
         timer(31213+2*j,"PULSE_"+tag,tag+"_WIT",4,"604K")
-    block("03    Voltage before first stroke", "Threshold 10 mV after the 32.6 divider.",
-          "No indication here proves a safe service bay.", "Reject saturation, open pickups and rebounding nodes.")
-    div(31210,"BR_REF","V_COLD","249K","1K")
-    div(31214,"BR_REF","V_PROBE","17K4","1K")
-    # A wired pair per group, open collector outputs go low when any measured voltage is high.
-    cmp4(31218,V,G,["VHV_A","V_COLD","VBUS_A","V_COLD","VLV_A","V_COLD","VPROT_A","V_PROBE"],
-         ["STORES_LOW","STORES_LOW","PADS_LOW","PADS_LOW"])
-    for j,s in enumerate(["STORES_LOW","PADS_LOW"]):
-        res(31212+j,"10K",V,s)
-    tp(31202,"V_COLD")
 
 
 def field():
@@ -175,13 +141,11 @@ def field():
     air_and_clock()
     for i in range(3):
         probe(i)
-    fronts()
-    gaps()
 
 
 def air_and_clock():
     sheet("Challenge","C3 line and contact challenge",
-          "Arm after a live post and the first jaw update    •    Sample both quiescent and driven states    •    A missing cycle expires")
+          "Arm after AUX_HOLD and the first jaw update    •    Sample both quiescent and driven states    •    A missing cycle expires")
     block("01    Duct velocity and supply", "Measure actual branch velocity independently.",
           "10 kΩ over 15 kΩ attenuates the 5 V signal.", "FAN12 supplies motor and D6F sensor.")
     external(31300,"FAN12","B1402.1","out","W04 sensor after fan eFuse","off","12V / PGND")
@@ -205,8 +169,8 @@ def air_and_clock():
         "1 2",["PICK_DLY",G])
     cap(31309,"1n","RESET_DLY")
     invert(31301,("OSC_C","OSC_O"),("RESET_DLY","DRIVE_END"),("PICK_DLY","SAMPLE_N"),
-           ("SAMPLE_N","SAMPLE"),("RAW_CHECK_N","RAW_CHECK"),("EQ_REQ","EQ_IDLE"))
-    triples(31302,("POST_VALID","P_WIT","P_RECENT","START_SCAN"),
+           ("SAMPLE_N","SAMPLE"),("RAW_CHECK_N","RAW_CHECK"))
+    triples(31302,("AUX_HOLD","P_WIT","P_RECENT","START_SCAN"),
             ("START_SCAN","CLK_RST_N","OSC_O","CYCLE"),("CYCLE","DRIVE_END","CLK_RST_N","STRIKE"))
     timer(31303,"SAMPLE","CH_ACTIVE",2,"392K")
     tp(31300,"SAMPLE")
@@ -228,8 +192,8 @@ def air_and_clock():
           "No gap result from equal terminal voltages.", "R31319 stays absent pending physical evidence.")
     triples(31304,("AP2_Y","ARF_Y","BOND_Y","RET_OK"))
     local(7614,"U31304.12","Independent A seam, local bond and reference")
-    veto(31306,"N_WIT START_SCAN POST_VALID CH_ACTIVE RAILS_OK RET_OK CLK_RST_N NRST","RAW_CHECK_N")
-    res(31319,"0R","RAW_CHECK","PROBE_OK",omit=True,role="No permission without qualified pole / seam proof")
+    veto(31306,"N_WIT START_SCAN AUX_HOLD CH_ACTIVE RAILS_OK RET_OK CLK_RST_N NRST","RAW_CHECK_N")
+    res(31319,"0R","RAW_CHECK","PROBE_OK",omit=True,role="No permission without qualified return evidence")
     res(31320,"10K","PROBE_OK",G)
     tp(31307,"RAW_CHECK")
     tp(31308,"PROBE_OK")
@@ -271,89 +235,3 @@ def probe(i):
             (t("D1"),t("Z2"),"CH_ACTIVE",t("Y")),(t("D2"),t("Z1"),"CH_ACTIVE",t("N")))
     tp(n,t("S"))
     tp(n+1,t("N"))
-
-def fronts():
-    block("03    Main energy path","The pair is tested as an energy barrier.",
-          "A welded single pole can escape this check.", "Require both independent gaps at service.")
-    div(31400,V,"BAT_LO","10K5","10K")
-    div(31402,V,"BAT_HI","10K","10K5")
-    div(31404,V,"BAT_RUN","10K","30K")
-    div(31406,"BR_REF","PROT_RUN","40K","10K")
-    cmp4(31400,V,G,["BAT_LO","VRAW_A_IN","VRAW_A_IN","BAT_HI","BAT_RUN","VRAW_A_IN","PROT_RUN","VPROT_A"],
-         ["BOTH_COLD","BOTH_COLD","BOTH_MADE","BOTH_MADE"])
-    res(31408,"4K7",V,"BOTH_COLD")
-    res(31409,"4K7",V,"BOTH_MADE")
-    triples(31401,("BOTH_COLD","PADS_LOW","STORES_LOW","FRONT_OPEN"),
-            ("BOTH_MADE","RAILS_OK","POST_VALID","FRONT_FB"))
-    local(7640,"U31401.6","Positive BAT_RAW and PROT under load")
-    local(7644,"U31401.12","Cold switched BAT_RAW within window and PROT low, pair only")
-    tp(31400,"BOTH_COLD")
-    tp(31401,"BOTH_MADE")
-
-
-def gaps():
-    sheet("TestWinding","Limited contact evidence   /   cold and initial current",
-          "Both positive gaps required before BR_CLEAR    •    Positive arm currents precede match    •    Negative test currents follow arm release")
-    block("01    Power measurements","Live 3V3 assertions only.",
-          "A >0.625 V residual with a limited cold bias.", "Loss or missing proof cannot command a pole.")
-    tags="L_BIAS B_BIAS L_PLUS B_PLUS L_MINUS B_MINUS D_REVERSE B_REVERSE L_LOAD B_LOAD EQ_REQ".split()
-    for i,net in enumerate(tags[:8]):
-        n=31700+i
-        external(n,net,f"Power.J{n}.1","in","C3 measured "+net,route=f"C1-J{n}")
-        res(n,"22K",net,G)
-    block("02    Arm current history","A request never clocks a positive result.",
-          "Only the actual positive arm pulse clocks it.", "A cancelled request clears its evidence.")
-    dual(31700,("PRE_REQ",V,"L_PLUS","PRE_FB",X),("BANK_PRE_REQ",V,"B_PLUS","BANK_FB",X))
-    local(7605,"U31700.5","Actual K401 arm current retained until PRE_REQ drops")
-    local(7641,"U31700.9","Actual K502 arm current retained until BANK_PRE_REQ drops")
-    two(31701,("L_BIAS","PRE_FB","MAIN_OPEN"),("B_BIAS","BANK_FB","PILOT_GAP"),
-        ("PILOT_GAP","D504_OK","K_OUT_OPEN"),("B_BIAS","D504_OK","B_BEFORE"),op="32")
-    two(31702,("L_BIAS","MAIN_FB","PRE_OPEN"),("B_BEFORE","K_OUT_FB","BANK_OPEN"),op="32")
-    for n,end,purpose in [(7645,"U31701.3","K402 cold gap or prior positive K401 current"),
-                          (7646,"U31702.3","K401 cold gap or loaded release and retained match"),
-                          (7647,"U31701.8","K501 cold gap or tested pilot / follower handover"),
-                          (7648,"U31702.6","K502 cold or follower qualification or loaded release")]:
-        local(n,end,purpose)
-    block("03    Follower equalisation","Require actual reverse gap then D504 reverse.",
-          "One limited pulse from a higher running P1.", "Both normal FET drives remain mandatory.")
-    div(31710,"BR_REF","EQ_LOW","13K3","10K")
-    cmp2(31703,V,G,"EQ_LOW","VBUS_A","EQ_LOW","VBUS_A","EQ_V","EQ_V")
-    res(31712,"10K",V,"EQ_V")
-    triples(31704,("IDLE_LOW","BOTH_PAIRS","NOT_PILOT","EQ_FOLLOW"),
-            ("EQ_FOLLOW","NOT_PILOT","B_GAP_SEEN","EQ_START"),
-            ("EQ_PULSE","EQ_FOLLOW","EQ_V","EQ_REQ"))
-    timer(31705,"EQ_START","EQ_PULSE",4,"604K",once=True)
-    dual(31719,("EQ_REQ",V,"D_REVERSE","D_SEEN",X),("EQ_FOLLOW","EQ_V","B_REVERSE","B_GAP_SEEN",X))
-    triples(31706,("EQ_REQ","D_REVERSE","D_SEEN","D504_OK"))
-    local(7649,"U31706.12","Direct D504 reverse under actual limited follower equalisation")
-    tp(31700,"EQ_PULSE")
-    tp(31701,"EQ_START")
-    sheet("TestExport","Loaded bypass test and retention",
-          "K401 and K502 open under shunt test    •    Dwell with both residuals retained    •    Clear with command or match, even after handover")
-    block("01    Guarded diagnostic loads","No extra path across either electronic pair.",
-          "Pull down only the internal arm node.", "Q clears the burden after measured dwell.")
-    two(31707,("MAIN_REQ","LOCAL_PRE_OK","L_KEEP"),("K_OUT_REQ","BANK_MATCH","B_KEEP"),
-        ("MAIN_REQ","L_WAIT","L_LOAD"),("K_OUT_REQ","B_WAIT","B_LOAD"))
-    dual(31718,("L_LOAD",V,"L_MINUS","L_NEG_EDGE",X),("B_LOAD",V,"B_MINUS","B_NEG_EDGE",X))
-    two(31720,("L_NEG_EDGE","NO_PRE","L_RELEASED"),("B_NEG_EDGE","B_LOAD","B_RELEASED"))
-    triples(31708,("L_KEEP","L_MINUS","L_RELEASED","L_CHECK"),("B_KEEP","B_MINUS","B_RELEASED","B_TEST"),
-            ("B_TEST","EQ_IDLE","NO_BANK","B_CHECK"))
-    for i,net in enumerate(tags[8:],8):
-        n=31700+i
-        external(n,net,f"Power.J{n}.1","out","C3 limited "+net,route=f"C1-J{n}")
-    block("02    Continuous loaded dwell","40.96 ms winding, 3.46 s pilot or 16.5 ms follower.",
-          "A returning step retriggers the whole dwell.", "No early removal or simple coil echo.")
-    timer(31711,"L_CHECK","L_HOLD",4,"500K")
-    timer(31712,"B_CHECK","B_LONG",7,"82K5")
-    timer(31715,"B_CHECK","B_SHORT",4,"201K")
-    two(31716,("B_LONG","PILOT_OK","B_PILOT"),("B_SHORT","NOT_PILOT","B_FOLLOW"))
-    two(31717,("B_PILOT","B_FOLLOW","B_HOLD"),op="32")
-    block("03    Measured make","Falling timer edge clocks the live sign.",
-          "Agreement required throughout the dwell.", "C5 must hard-stop on lost retained evidence.")
-    invert(31713,("L_HOLD","L_EDGE"),("B_HOLD","B_EDGE"),("LOAD_REQUEST","LOAD_IDLE"))
-    dual(31714,("L_KEEP","L_CHECK","L_EDGE","MAIN_FB","L_WAIT"),
-         ("B_KEEP","B_CHECK","B_EDGE","K_OUT_FB","B_WAIT"))
-    local(7604,"U31714.5","Actual local match retained through K401 negative arm-load dwell")
-    local(7606,"U31714.9","Both bank matches retained through K502 negative arm-load dwell")
-    tp(31712,"L_CHECK")
-    tp(31713,"B_CHECK")

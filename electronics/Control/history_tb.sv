@@ -3,20 +3,23 @@
 module c2_history_tb;
     reg XO_100M=0, CLK_RST_N;
     reg K1_NC,K1_NO,K2_NC,K2_NO;
-    reg RAILS_OK,EXT_OK,RET_OK,POST_VALID,WAKE_EDGE;
-    reg BR_HOT,BR_PEAK,BR_REVERSE,FAST_TRIP,INPUT_LOSS;
+    reg RAILS_OK,EXT_OK,RET_OK,AUX_HOLD,LIVE;
+    reg MAIN_PEAK,BR_PEAK,BR_REVERSE,FAST_TRIP,INPUT_LOSS;
     reg WD_KICK,AUX_ARM,ENROLLED,CLOCK_ARM,PWM_REQ;
     reg LINK_OK,INTERLOCK_OK,CMD_FRESH,BIAS_OK,DRIVE_OK;
-    reg FRONT_MADE,MAIN_FB,K_OUT_FB,CMD_PWM,CMD_DIG;
+    reg LV_MATCH,MAIN_VERIFIED,OUT_VERIFIED,CMD_PWM,CMD_DIG;
     reg POWER_OK,RX_VALID,CLK_OK,HARD_OK,STEP_TOGGLE;
+    reg OUT_MATCH,PILOT_OK,MEMBER_OK;
+    wire PRE_CMD, MAIN_CMD, JOIN_CMD, K_OUT_CMD;
+    wire [3:0] parked_cmd;
     reg CS_N_P, SCLK_P, DIN_P;
     wire CMD_OK, LOAD_REQUEST, no_grant, no_load;
     wire SEQUENCE_OK,FPGA_SAFE_KICK,parked,no_kick;
-    c2_history #(.TRIAL(1)) dry (.*);
-    c2_history inhibited (.CMD_OK(no_grant),.LOAD_REQUEST(no_load),.SEQUENCE_OK(parked),.FPGA_SAFE_KICK(no_kick),.*);
+    c2_history #(.TRIAL(1),.TRANSFER_TICKS(2000),.PILOT_DWELL_BIT(4)) dry (.*);
+    c2_history inhibited (.PRE_CMD(parked_cmd[0]),.MAIN_CMD(parked_cmd[1]),.JOIN_CMD(parked_cmd[2]),.K_OUT_CMD(parked_cmd[3]),.CMD_OK(no_grant),.LOAD_REQUEST(no_load),.SEQUENCE_OK(parked),.FPGA_SAFE_KICK(no_kick),.*);
     always #5 XO_100M=~XO_100M;
     always @(negedge XO_100M)
-        if (parked!==0 || no_kick!==0 || no_grant!==0 || no_load!==0) $fatal(1,"Default must stay low");
+        if (parked_cmd!==0 || parked!==0 || no_kick!==0 || no_grant!==0 || no_load!==0) $fatal(1,"Default must stay low");
 
     task automatic tick;
         repeat(5) @(negedge XO_100M);
@@ -29,11 +32,12 @@ module c2_history_tb;
     task automatic reset(input [3:0] role);
         CLK_RST_N=0;
         {K1_NC,K1_NO,K2_NC,K2_NO}=role;
-        RAILS_OK=1; EXT_OK=1; RET_OK=1; POST_VALID=1; WAKE_EDGE=0;
-        BR_HOT=0; BR_PEAK=0; BR_REVERSE=0; FAST_TRIP=0; INPUT_LOSS=0;
+        RAILS_OK=1; EXT_OK=1; RET_OK=1; AUX_HOLD=1; LIVE=0;
+        MAIN_PEAK=0; BR_PEAK=0; BR_REVERSE=0; FAST_TRIP=0; INPUT_LOSS=0;
         WD_KICK=0; AUX_ARM=0; ENROLLED=0; CLOCK_ARM=0; PWM_REQ=0;
         LINK_OK=0; INTERLOCK_OK=0; CMD_FRESH=0; BIAS_OK=0; DRIVE_OK=0;
-        FRONT_MADE=0; MAIN_FB=0; K_OUT_FB=0; CMD_PWM=0; CMD_DIG=0;
+        OUT_MATCH=0; PILOT_OK=(role==5); MEMBER_OK=(role!=5);
+        LV_MATCH=0; MAIN_VERIFIED=0; OUT_VERIFIED=0; CMD_PWM=0; CMD_DIG=0;
         CS_N_P=1; SCLK_P=0; DIN_P=0;
         POWER_OK=0; RX_VALID=0; CLK_OK=0; HARD_OK=0; STEP_TOGGLE=0;
         expect_level(0);
@@ -72,7 +76,7 @@ module c2_history_tb;
         STEP_TOGGLE=0; tick();
         if (FPGA_SAFE_KICK) $fatal(1,"Held high CPU");
         AUX_ARM=1; expect_level(1);
-        WAKE_EDGE=1; LINK_OK=1; INTERLOCK_OK=(role==5); BIAS_OK=1; expect_level(1);
+        LIVE=1; LINK_OK=1; INTERLOCK_OK=(role==5); BIAS_OK=1; expect_level(1);
         POWER_OK=1; expect_level(1);
         ENROLLED=1; expect_level(1);
         CLOCK_ARM=1; expect_level(1);
@@ -84,9 +88,25 @@ module c2_history_tb;
         powered(role);
         write_word(8'hd2,1,80,0); expect_level(1);
         if (!CMD_OK || LOAD_REQUEST) $fatal(1,"First grant invalid");
-        FRONT_MADE=1; expect_level(1);
-        MAIN_FB=1; expect_level(1);
-        K_OUT_FB=1; expect_level(1);
+        if (PILOT_OK) begin
+            if (PRE_CMD || MAIN_CMD || K_OUT_CMD || JOIN_CMD) $fatal(1,"Early pickup");
+            OUT_MATCH=1; expect_level(1);
+            if (!K_OUT_CMD || PRE_CMD || MAIN_CMD || JOIN_CMD) $fatal(1,"Pilot first");
+            repeat(6) tick();
+            if (!PRE_CMD || !K_OUT_CMD || MAIN_CMD || JOIN_CMD) $fatal(1,"Pilot resistor proof");
+            OUT_VERIFIED=1; expect_level(1);
+        end
+        if (!PRE_CMD || JOIN_CMD || MAIN_CMD) $fatal(1,"Input only");
+        LV_MATCH=1; expect_level(1);
+        if (!MAIN_CMD || !PRE_CMD) $fatal(1,"Input overlap");
+        MAIN_VERIFIED=1; expect_level(1);
+        if (MEMBER_OK) begin
+            if (!JOIN_CMD || PRE_CMD || K_OUT_CMD) $fatal(1,"Follower join");
+            OUT_MATCH=1; expect_level(1);
+            if (!K_OUT_CMD || !JOIN_CMD) $fatal(1,"Output overlap");
+            OUT_VERIFIED=1; expect_level(1);
+        end
+        if (!MAIN_CMD || !K_OUT_CMD || JOIN_CMD || PRE_CMD) $fatal(1,"Final transfer");
         PWM_REQ=1; expect_level(1);
         CMD_PWM=1; CMD_DIG=1; expect_level(1);
         if (LOAD_REQUEST) $fatal(1,"Export alone enabled load");
@@ -100,35 +120,42 @@ module c2_history_tb;
             expect_level(i==5||i==10);
         end
         reset(5); CMD_PWM=1; expect_level(0);
-        reset(5); WAKE_EDGE=1; expect_level(0);
+        reset(5); LIVE=1; expect_level(0);
         reset(5); expect_level(1); CLOCK_ARM=1; expect_level(0);
-        reset(5); expect_level(1); K_OUT_FB=1; expect_level(0);
+        reset(5); expect_level(1); OUT_VERIFIED=1; expect_level(0);
         // Dark sense stuck high cannot qualify. An arbitrary turn-on delay
         // before POWER_OK is harmless, but early enrollment cannot recover.
         reset(5); INTERLOCK_OK=1; expect_level(0);
         reset(5); expect_level(1); AUX_ARM=1; expect_level(1);
-        WAKE_EDGE=1; LINK_OK=1; BIAS_OK=1; repeat(200) tick();
+        LIVE=1; LINK_OK=1; BIAS_OK=1; repeat(200) tick();
         if (CMD_OK || LOAD_REQUEST || !SEQUENCE_OK) $fatal(1,"Slow sensor");
         INTERLOCK_OK=1; expect_level(1); POWER_OK=1; expect_level(1);
         reset(5); expect_level(1); AUX_ARM=1; expect_level(1);
-        WAKE_EDGE=1; LINK_OK=1; BIAS_OK=1; tick();
+        LIVE=1; LINK_OK=1; BIAS_OK=1; tick();
         POWER_OK=1; expect_level(0); INTERLOCK_OK=1; expect_level(0);
-        for (i=0;i<23;i=i+1) begin
+        powered(5); write_word(8'hd2,1,80,0); OUT_MATCH=1; expect_level(1);
+        OUT_VERIFIED=1; expect_level(0);
+        powered(10); write_word(8'hd2,1,80,0); repeat(2100) @(negedge XO_100M);
+        expect_level(0);
+        if (PRE_CMD || MAIN_CMD || JOIN_CMD || K_OUT_CMD) $fatal(1,"Transfer timeout");
+        powered(10); write_word(8'hd2,1,80,0); OUT_MATCH=1; expect_level(0);
+        powered(5); write_word(8'hd2,1,80,0); LV_MATCH=1; expect_level(0);
+        for (i=0;i<25;i=i+1) begin
             acquired(5);
             case(i)
                 0: K2_NO=0;
                 1: RET_OK=0;
                 2: INPUT_LOSS=1;
-                3: BR_HOT=1;
+                3: MAIN_PEAK=1;
                 4: BR_REVERSE=1;
-                5: WAKE_EDGE=0;
+                5: LIVE=0;
                 6: LINK_OK=0;
                 7: BIAS_OK=0;
                 8: CLK_OK=0;
                 9: ENROLLED=0;
-                10: FRONT_MADE=0;
-                11: MAIN_FB=0;
-                12: K_OUT_FB=0;
+                10: LV_MATCH=0;
+                11: MAIN_VERIFIED=0;
+                12: OUT_VERIFIED=0;
                 13: RAILS_OK=0;
                 14: HARD_OK=0;
                 15: INTERLOCK_OK=0;
@@ -138,13 +165,15 @@ module c2_history_tb;
                 19: EXT_OK=0;
                 20: DRIVE_OK=0;
                 21: RX_VALID=0;
-                22: POST_VALID=0;
+                22: AUX_HOLD=0;
+                23: OUT_MATCH=0;
+                24: PILOT_OK=0;
             endcase
             expect_level(0);
-            K2_NO=1; RET_OK=1; INPUT_LOSS=0; BR_HOT=0; BR_REVERSE=0; WAKE_EDGE=1;
-            LINK_OK=1; BIAS_OK=1; CLK_OK=1; ENROLLED=1; FRONT_MADE=1; MAIN_FB=1;
-            K_OUT_FB=1; RAILS_OK=1; HARD_OK=1; INTERLOCK_OK=1; POWER_OK=1; PWM_REQ=1;
-            FAST_TRIP=0; EXT_OK=1; DRIVE_OK=1; RX_VALID=1; POST_VALID=1;
+            K2_NO=1; RET_OK=1; INPUT_LOSS=0; MAIN_PEAK=0; BR_REVERSE=0; LIVE=1;
+            LINK_OK=1; BIAS_OK=1; CLK_OK=1; ENROLLED=1; LV_MATCH=1; MAIN_VERIFIED=1;
+            OUT_VERIFIED=1; RAILS_OK=1; HARD_OK=1; INTERLOCK_OK=1; POWER_OK=1; PWM_REQ=1;
+            PILOT_OK=1; OUT_MATCH=1; FAST_TRIP=0; EXT_OK=1; DRIVE_OK=1; RX_VALID=1; AUX_HOLD=1;
             expect_level(0);
         end
         powered(5); write_word(8'hd3,1,80,0); expect_level(0); // load before export
@@ -189,7 +218,7 @@ module c2_history_tb;
         if (dry.left!==1608) $fatal(1,"Expiry collision timing");
         write_word(8'hd3,3,80,0);
         expect_level(0);
-        $display("16 roles, dark and delayed interlock, 4 bad starts, 23 retained losses, framing, replay, exact expiry passed");
+        $display("16 roles, dark and delayed interlock, 4 bad starts, 25 retained losses, framing, replay, exact expiry passed");
         $finish;
     end
 endmodule

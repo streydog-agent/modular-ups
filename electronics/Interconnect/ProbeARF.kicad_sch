@@ -148,7 +148,7 @@
 (pin passive line (at 21.59 -7.62 180)(length 5.08)(name "OUT"(effects(font(size 1.16 1.16))))(number "6"(effects(font(size 1.04 1.04)))))
 ))
 )
-(text "15    /    Direct continuity   /   A to far C4"(exclude_from_sim no)(at 18 19 0)(effects(font(size 3.3 3.3)(bold yes)(color 19 55 80 1))(justify left))(uuid "1db89d30-4e2f-52e2-afff-a41678261d94"))
+(text "13    /    Direct continuity   /   A to far C4"(exclude_from_sim no)(at 18 19 0)(effects(font(size 3.3 3.3)(bold yes)(color 19 55 80 1))(justify left))(uuid "1db89d30-4e2f-52e2-afff-a41678261d94"))
 (text "Coreless winding around one continuous conductor    •    Calibration threads the opposite way    •    Never bridge a DC return"(exclude_from_sim no)(at 18 27 0)(effects(font(size 1.65 1.65)(color 19 55 80 1))(justify left))(uuid "893ffc03-aef4-578b-abf0-19a215a36ded"))
 (text "FIELD   /   C3      HOLD"(exclude_from_sim no)(at 480 19 0)(effects(font(size 1.8 1.8)(bold yes)(color 13 112 106 1))(justify left))(uuid "ee7c34ba-232e-56ad-82a7-0c72286d0fff"))
 (polyline(pts(xy 18 33)(xy 575 33))(stroke(width 0.28)(type default)(color 77 143 156 1))(fill(type none))(uuid "0b2ca96b-f51b-5705-b283-9e4eea084066"))

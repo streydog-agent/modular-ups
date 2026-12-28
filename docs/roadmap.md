@@ -1,6 +1,6 @@
 # Distributed 450 W roadmap
 
-**Inverter study on `study/inverter-simplification`.** See the [handoff](handoff.md) and [drawing index](../electronics/drawings/README.md). The parent `design/distributed-450` remains paused. Layout and physical work remain on hold.
+**Station review on `study/relay-450`.** See the [handoff](handoff.md), [inhibited schematic package](../electronics/drawings/README.md) and [active architecture](relay-450.md). Both parent designs remain paused. Earlier milestones describe dependencies, with remaining scope tracked on the linked issues.
 
 [Ready for offline work](https://github.com/streydog-agent/modular-ups/issues?q=is%3Aissue+is%3Aopen+label%3Aagent-ready) · [Open milestones](https://github.com/streydog-agent/modular-ups/milestones) · [Interfaces](interfaces.csv) · [Handoff](handoff.md) · [Release decisions](Signoff.csv)
 
@@ -40,7 +40,7 @@ Bound pack and converter stress. Demonstrate dead-bus startup, one regulator, lo
 
 ## [C · Finalize every schematic before layout](https://github.com/streydog-agent/modular-ups/milestone/11)
 
-The [simplification review #137](https://github.com/streydog-agent/modular-ups/issues/137) precedes firmware binding and layout. The [Power recommendations](../electronics/Power/Review.md) await owner decisions in [#142](https://github.com/streydog-agent/modular-ups/issues/142). Keep the [direct adapter](../electronics/Inverter/README.md#schematic-freeze) fixed while validating the [new chain](../verification/distributed/review/LoadEnable.md). Resolve the pilot timing, return faults, load transients and contact ratings. Reconcile area, complete inventory and fit in #145 before #116.
+[Review #137](https://github.com/streydog-agent/modular-ups/issues/137) coordinates the [Power redesign #142](https://github.com/streydog-agent/modular-ups/issues/142), Control and wiring. Before firmware binding or layout, show the two precharge transitions with error and leakage, account for reverse paths and verify the actual inverter load. Keep C4 frozen. The [prior feature list](../electronics/Power/Review.md) is historical.
 
 | Issue | Outcome | Requires |
 |---|---|---|

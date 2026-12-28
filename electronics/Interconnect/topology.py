@@ -24,7 +24,7 @@ class Graph:
         return self.root(a)==self.root(b)
 
 
-def base(f,boards,mat,*,missing=(),force=True,stops=True,boot=True,grounded=False):
+def base(f,boards,mat,*,missing=(),force=True,stops=True,boot=True,grounded=False,start=False):
     g=Graph()
     skip=set(missing)
     def add(scope,wires):
@@ -45,7 +45,7 @@ def base(f,boards,mat,*,missing=(),force=True,stops=True,boot=True,grounded=Fals
             key=site+"."+r
             if key not in skip:
                 g.join(key+"."+str(a),key+"."+str(b))
-        for ref in ("W101","W102","W9515","W9516","X1011","X1012","W9680","F101","F9672","F501","F1101"):
+        for ref in ("W101","W102","W9515","W9516","X1011","X1012","F101","F501","F1101"):
             through(ref)
         for j,r in enumerate(("FH501","FH1101")):
             through(r,1+j,"D")
@@ -72,12 +72,17 @@ def base(f,boards,mat,*,missing=(),force=True,stops=True,boot=True,grounded=Fals
             if force:
                 for n in (2601,2602):
                     through("Control.K"+str(n),4,6)
+        # Low-resistance shunts conduct without firmware or auxiliary power.
+        # 1/3 are the force terminals on both WSK2512 packages. Never use
+        # the sense terminals as an artificial return in the continuity model.
+        through("Power.R9670",1,3)
+        through("Power.R502",1,3)
         if force:
-            for leg in (11,21):
-                through("S0",leg,leg+1)
-            for n in (8101,8102):
-                through("Power.K"+str(n),3,4)
-            through("Power.R9670",1,4)
+            through("Power.K402",3,4)
+            through("Power.K501",1,2)
+        # The normally open switch can only request control power.
+        if start:
+            through("S9672",1,3)
         if grounded:
             g.join(site+".BT101.2","external")
     if stops:
@@ -104,32 +109,32 @@ def coverage(native):
     q=lambda r,e:require(native,"Control",r,e)
     i=lambda r,e:require(native,"Inverter",r,e)
     p("J554",{1:"PGND"})
-    p("K8101",{3:"RAW_POST_PWR",4:"BAT_RAW"})
-    p("K8102",{3:"PORT_N",4:"PGND"})
-    p("R401",{1:"SH_C",2:"SNS_HI",3:"SNS_LO",4:"PROT"})
-    p("R502",{1:"OUT_AN",2:"OUT_KP",3:"OUT_K",4:"OUT_KN"})
-    p("D504",{1:"HV_LOCAL",2:"OUT_AN",3:"HV_LOCAL"})
-    for n,node in [(501,"OUT_F"),(502,"RES_HI")]:
-        p("K"+str(n),{1:"LOCAL_SW",2:node,3:"COIL12"})
-    p("R503",{1:"RES_HI",2:"RES_MID"})
-    p("R504",{1:"RES_MID",2:"OUT_F"})
-    p("D8102",{1:"COM_CLAMP",2:"COIL12"})
-    p("U8101",{9:"COM_CLAMP",11:"BANK_K",12:"OUT_K_LOW",13:"BYP_K",14:"PRE_K"})
-    p("U31706",{1:"EQ_LED",2:"EQ_K",4:"EQ_IN",6:"EQ_OUT"})
-    p("R31753",{1:"OUT_F",2:"EQ_IN"})
-    p("R31754",{1:"EQ_OUT",2:"LOCAL_SW"})
-    for j,(a,b) in enumerate([("PRE_R","LV_IN"),("RES_HI","OUT_F"),("OUT_AN","HV_LOCAL")]):
-        p(f"U{31700+j}",{1:"GAP_BIAS",2:b,3:a,5:"GAP_BIAS"})
-    for j,s in enumerate(("L","B")):
-        p(f"Q{31730+j*10}",{1:s+"_LOAD",2:"PGND",3:s+"_LOAD4"})
-    p("U31705",{1:"EQ_REQ",2:"ALLOW_A",13:"ALLOW_B",12:"EQ_DRIVE"})
+    for r,e in {
+        "J7840":{1:"PORT_P"}, "J7841":{1:"PGND"}, "J7842":{1:"OUT_F"},
+        "J7843":{1:"P1"}, "J7844":{1:"P1"}, "J7845":{1:"START_N"}, "J7846":{1:"PGND"},
+        "R9670":{1:"PORT_P",2:"SNS_HI",3:"BAT_F",4:"SNS_LO"},
+        "R502":{1:"OUT_AN",2:"OUT_KP",3:"OUT_F",4:"OUT_KN"},
+        "K402":{3:"BAT_F",6:"BAT_F",4:"LV_IN",5:"LV_IN"},
+        "JP401":{1:"LV_IN",2:"L_IN"}, "K501":{1:"HV_LOCAL",2:"OUT_AN"},
+        "Q90007":{1:"A_SRC",5:"BAT_F"}, "Q90008":{1:"A_SRC",5:"PRE_R"},
+        "Q90009":{1:"B_SRC",5:"HV_LOCAL"}, "Q90010":{1:"B_SRC",5:"RES_HI"},
+        "R414":{1:"PRE_R",2:"LV_IN"}, "R503":{1:"RES_HI",2:"RES_MID"},
+        "R504":{1:"RES_MID",2:"OUT_AN"}, "F9671":{1:"BAT_F",2:"AUX_B"},
+        "F9673":{1:"P1",2:"AUX_P"}, "D9671":{1:"BRICK_IN",2:"AUX_B"},
+        "D9673":{1:"BRICK_IN",2:"AUX_P"}
+    }.items():
+        p(r,e)
+    for pair in read(ROOT/"docs"/"relay-pairs.csv"):
+        for which,label in [("Power","Net_P"),("Control","Net_C")]:
+            pin=pair[which]
+            assert native[which][pin]==pair[label],(which,pin,native[which][pin],pair[label])
+    assert not any(pin.partition(".")[0] in {"D503","D504","D507","K401","K502","U9670","U401"}
+                   for pin in native["Power"])
     for j,tag in enumerate("PN"):
         n=31000+j*100
         q(f"U{n}",{1:"V3V3",6:"PGND",9:"V5",10:"PGND",11:tag+"_COM",13:tag+"_COM",15:tag+"_COM"})
         q(f"U{n+2}",{6:tag+"_V",7:tag+"_T",10:tag+"_J",11:tag+"_K"})
     q("R31319",{1:"RAW_CHECK",2:"PROBE_OK"})
-    q("U31200",{1:"PRE_TRIP",2:"PGND",3:"PRE_SENSE",4:"PRE_REF",5:"V5_LOCAL"})
-    q("U31205",{2:"DIAG_N",3:"PRE_TRIP",5:"TEST_START",9:"PRE_LIMIT",11:"BR_CLEAR",12:"TEST_VALID"})
     q("U1801",{2:"PGND",9:"CLK_R_ISO",11:"TX_Y",12:"TX_Z",13:"CLK_B",14:"CLK_A"})
     for n,k,contact,source in [(2611,3,2601,"LOAD_LIMIT"),(2613,4,2602,"PGND"),
                                (90070,7,90070,"END_SENSE"),(90071,8,90071,"PGND")]:
@@ -239,13 +244,26 @@ def audit(f,native,mat,out):
                 check_signals(bad)
                 test(s,"line short with "+lost,bad.same(lower,far),False,"All S and C contacts cross-shorted, no PGND bypass")
     dark=base(f,native,mat,force=False,stops=True)
+    wake=base(f,native,mat,force=False,start=True)
     for s in SITES:
-        test(s,"live neighbor P1",dark.same("INV.J9106.P1",s+".Power.J7844.1"),True,"Dark tap remains hot up to pair B")
-        test(s,"dark cell",dark.same("INV.J9106.P1",s+".Power.J7843.1"),False,"No permanent P1 tie around opposed B")
-        test(s,"negative cold",dark.same("INV.J9106.P2",s+".BT101.2"),False,"Raw side isolated at both cuts")
+        test(s,"live neighbor P1",dark.same("INV.J9106.P1",s+".Power.J7844.1"),True,"P1 is live up to K501 and branch fuse")
+        test(s,"open output",dark.same("INV.J9106.P1",s+".Power.K501.1"),False,"No permanent copper bypass around K501")
+        test(s,"closed output",g.same("INV.J9106.P1",s+".Power.K501.1"),True,"K501 through R502 and both fuses")
+        test(s,"open input",dark.same(s+".BT101.1",s+".Power.K402.4"),False,"No permanent copper bypass around K402")
+        test(s,"closed input",g.same(s+".BT101.1",s+".Power.K402.4"),True,"K402 downstream of battery shunt")
+        test(s,"DNP block",g.same(s+".BT101.1",s+".Power.JP401.2"),False,"Physical inhibit stays open")
+        test(s,"start released",dark.same(s+".Power.J7845.1",s+".Power.J7846.1"),False,"Control power request released")
+        test(s,"start pressed",wake.same(s+".Power.J7845.1",s+".Power.J7846.1"),True,"Momentary START to PGND")
+        test(s,"wake alone",wake.same(s+".BT101.1",s+".Power.K402.4"),False,"Actuating START cannot directly close K402")
+        cut=base(f,native,mat,missing=[s+".F101"])
+        test(s,"jaw fuse",cut.same(s+".BT101.1",s+".Power.F9671.1"),False,"No direct takeoff around F101")
+        for missing,pin,source in [("R9670","F9671.1",s+".BT101.1"),("R502","K501.1","INV.J9106.P1")]:
+            broken=base(f,native,mat,missing=[s+".Power."+missing])
+            test(s,"loss of "+missing,broken.same(source,s+".Power."+pin),False,"No parallel copper or sense bypass")
+        test(s,"negative cold",dark.same("INV.J9106.P2",s+".BT101.2"),True,"Intentional common negative while attached")
         test(s,"cold loop",dark.same(s+".JA9105.S7",s+".JB9105.S7"),True,"Seated latches are passive")
     off=base(f,native,mat,boot=False)
-    test("zero","boots absent",off.same("S01.BT101.2","INV.J9106.P2"),False,"Even if S0 and both mains remain closed")
+    test("zero","boots absent",off.same("S01.BT101.2","INV.J9106.P2"),False,"Even with both relays modeled closed")
     test("zero","fused positive absent",off.same("S01.BT101.1","S01.Power.J7840.1"),False,"Physical absence of all twelve wires")
     # A second unintended ground bond is consequential. Keep this adverse
     # result separate from the single-open checks with intact insulation.

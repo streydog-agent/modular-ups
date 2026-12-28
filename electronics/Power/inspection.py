@@ -10,43 +10,50 @@ DNP = {"JP401", "R97700", "R97701", "R90188", "R90190", "R90198"}
 RETIRED = {"J552", "J553", "J589", "J578", "J579", "J580", "Q9671", "Q9672", "U9671", "J9671",
            "U307", "U308", "U409", "R501", "Q561", "Q562", "K90008", "U90095", "U90134"}
 
-# Independent expected terminal sequences. X denotes an explicit no-connect.
+RETIRED |= set("D503 D504 D507 K401 K502 K8101 K8102 U401 U9670 U9640 U9660 R401 U31706".split())
+
+# Independent full pad order from the interface and component pinouts.
 CRITICAL = """
-R9670 DIR_P AKP PRE_P AKN
-Q9673 PORT_P PORT_P PORT_P ADG DIR_P
-Q9674 RAW_POST_PWR RAW_POST_PWR RAW_POST_PWR AHG PRE_P
-U9670 ADG PORT_P DIR_P DIR_P RAW_BLOCK POST_EN PORT_N AHG RAW_POST_PWR DIR_P CAP9670 DIR_P X
-R97700 POST_GATED POST_EN
-R97701 REL_DRIVE REL_EN
-R10710 POST_EN PORT_N
-R10730 BREF RAW_BLOCK
-R9662 REL_EN PORT_N
-R9664 REL_SINK PORT_N
-U9672 BREF X PG_RAW PORT_N BIAS_EN X DELAY_RAW BIAS_IN PORT_N
-U97000 AIN PORT_N PORT_N PORT_N AI BREF REF3 AIP
-U97002 HEALTH HEALTH BREF AI I_SET NEG AI RAW_UV V_CELL V_CELL RAW_OV PORT_N HEALTH HEALTH
-F9673 PRE_P BIAS_F
-R9683 BIAS_F BIAS_R
-D9683 BIAS_IN BIAS_R
-D9667 CHARGE_D CHARGE_F
-D9668 BIAS_IN FIRE_R
-D9660 RELEASE_24 RELEASE_K
-Q9660 REL_SINK PORT_N RELEASE_K
-U97320 BREF PORT_N POWER_LIVE WAKE_RAW EDGE_RAW PERMIT_RAW BREF PORT_N PGND SYS5 LOCAL_PERMIT EDGE_KEEP WAKE_PROVED ISO_POST_OK PGND SYS5
-U97330 PORT_N X PORT_N M_AI M_V_CELL V_POST M_REF3 BREF RAW_D RAW_C
-U97331 BREF RAW_D RAW_C PORT_N PGND RAW_SCL RAW_SDA V3V3
-F9671 RAW_POST_PWR TAP_F
-Q9661 TAP_F TAP_F TAP_F EF_BG EF_IN
-Q9662 EF_DRV TAP_F EF_BG
-U9640 EF_IN EF_IN EF_BG EF_DRV TAP_F EF_UV PORT_N PORT_N EF_DV EF_LIM X EF_SHDN X EF_FLT_N EF_PGTH EF_PG BRICK_IN BRICK_IN X X X X X X PORT_N
-U9652 BRICK_IN REMOTE_N PORT_N PGND PGND X V12_LOCAL V12_LOCAL
-Q9650 BRICK_GO PORT_N REMOTE_N
-Q401 HG BAT_RAW MID
-Q402 DG SH_C MID
-R401 SH_C SNS_HI SNS_LO PROT
-U401 DG MID X UV OV EN_FRONT VS X TMR X ILIM FRONT_OK PGND HG_DRV MID PGND X SH_C SNS_LO CS_P X VS CAP SH_C X
+R9670 PORT_P SNS_HI BAT_F SNS_LO
+F9671 BAT_F AUX_B
+F9673 P1 AUX_P
+D9671 BRICK_IN AUX_B
+D9673 BRICK_IN AUX_P
+C9652 BRICK_IN PGND
+C9653 BRICK_IN PGND
+U9652 BRICK_IN REMOTE_N PGND PGND PGND X V12_LOCAL V12_LOCAL
+R97700 START_N REMOTE_N
+R9655 AUX_HOLD HOLD_G
+R9656 HOLD_G PGND
+Q9650 HOLD_G PGND START_N
+K501 HV_LOCAL OUT_AN V12_LOCAL OUT_K_LOW
+R502 OUT_AN OUT_KP OUT_F OUT_KN
+R97701 MAIN_REQ COIL_G0
+R90188 K_OUT_REQ COIL_G1
+R8110 COIL_G0 PGND
+R8111 COIL_G1 PGND
+Q8101 COIL_G0 PGND BYP_K
+Q8102 COIL_G1 PGND OUT_K_LOW
+D8101 V12_LOCAL BYP_K
+D8102 V12_LOCAL OUT_K_LOW
 JP401 LV_IN L_IN
 R414 PRE_R LV_IN
+R503 RES_HI RES_MID
+R504 RES_MID OUT_AN
+R90190 PRE_REQ A_EN
+R90198 JOIN_REQ B_EN
+R90200 A_EN PGND
+R90210 B_EN PGND
+U90137 A_EN PXA V3V3 PGND A_SRC A_MID A_HIGH A_DRV
+U90138 B_EN PXB V3V3 PGND B_SRC B_MID B_HIGH B_DRV
+Q90007 A_SRC A_SRC A_SRC A_G1 BAT_F
+Q90008 A_SRC A_SRC A_SRC A_G2 PRE_R
+Q90009 B_SRC B_SRC B_SRC B_G1 HV_LOCAL
+Q90010 B_SRC B_SRC B_SRC B_G2 RES_HI
+Q503 SW1 SW1 SW1 GH HV_LOCAL
+Q603 SW2 SW2 SW2 GH2 HV_LOCAL
+U310 BUF_0 PGND DIV_0 BUF_0 V3V3
+R312 BAT_F MID_0
 D501 PGND L_IN PGND
 D506 PGND L_IN PGND
 R591 L_IN B1_K A1_K L1_IN
@@ -71,39 +78,6 @@ U313 BUF_3 PGND DIV_3 BUF_3 V3V3
 R315 L_IN MID_1
 R318 HV_LOCAL MID_2
 R321 P1 MID_3
-R502 OUT_AN OUT_KP OUT_K OUT_KN
-Q90007 A_G1 OUT_K A_SRC
-Q90008 A_G2 LOCAL_SW A_SRC
-Q90009 B_G1 TEE_F B_SRC
-Q90010 B_G2 P1 B_SRC
-D8102 COM_CLAMP COIL12
-C8103 COM_CLAMP PGND
-C8104 COM_CLAMP PGND
-K501 LOCAL_SW OUT_F COIL12 OUT_K_LOW
-K502 LOCAL_SW RES_HI COIL12 BANK_K
-R503 RES_HI RES_MID
-R504 RES_MID OUT_F
-U90137 A_EN PXA V3V3 PGND A_SRC A_MID A_HIGH A_DRV
-U90138 B_EN PXB V3V3 PGND B_SRC B_MID B_HIGH B_DRV
-R90188 EXPORT_ARM ISO_EN
-R90189 ISO_EN PGND
-R90190 DRIVE_A A_EN
-R90198 DRIVE_B B_EN
-R90200 A_EN PGND
-R90210 B_EN PGND
-U8101 P_DRIVE N_DRIVE PRE_DRIVE MAIN_DRIVE K_OUT_DRV BANK_DRV PGND PGND COM_CLAMP X BANK_K OUT_K_LOW BYP_K PRE_K MAIN_N_K MAIN_P_K
-U5903 GAP_BIAS LV_IN PROT PGND GAP_BIAS LOCAL_GAP V12_LOCAL X
-U5904 GAP_BIAS OUT_F LOCAL_SW PGND GAP_BIAS BANK_GAP V12_LOCAL X
-U5922 GAP_REF_B OUT_F LOCAL_SW PGND GAP_REF_B GAP_B V12_LOCAL X
-U5902 GAP_BIAS GAP_BIAS GAP_MID V12_LOCAL LOCAL_GAP LOC_FB LOC_G4 BANK_G4 BANK_FB BANK_GAP PGND PGND GAP_SPARE GAP_SPARE
-U5905 LOCAL_PRE_OK LOCAL_PRE_OK V12_LOCAL LOC_G4 LOC_HI LOC_LO LOC_G4 BANK_G4 BANK_HI BANK_LO BANK_G4 PGND BANK_PRE_OK BANK_PRE_OK
-U5923 B_BUF PGND B2_ATTN B_BUF V3V3
-U5924 B_G4 PGND GAP_B B_FB V12_LOCAL
-R5925 B_FB GAP_REF_B
-R5928 BANK_G4 BANK_FB
-R5929 BANK_FB GAP_BIAS
-R5930 LOC_G4 LOC_FB
-R5931 LOC_FB GAP_BIAS
 """
 
 
@@ -113,12 +87,15 @@ def critical(pins):
         ref, *names = spec.split()
         expect = {str(i): name if name!="X" else "NC" for i, name in enumerate(names, 1)}
         assert pins.get(ref) == expect, (ref, pins.get(ref), expect)
-    for ref, a, b, sink in [("K8101", "RAW_POST_PWR", "BAT_RAW", "MAIN_P_K"),
-                            ("K8102", "PORT_N", "PGND", "MAIN_N_K"),
-                            ("K401", "PROT", "PRE_R", "PRE_K"),
-                            ("K402", "PROT", "LV_IN", "BYP_K")]:
-        assert pins[ref] == dict(zip("134568", ["COIL12", a, b, b, a, sink])), ref
-    assert pins["U9660"] == dict(A1="BREF", A2="PORT_N", B1="REL_FB", B2="REL_SW", C1="REL_EN", C2="RELEASE_24")
+    assert pins["K402"] == dict(zip("134568", "V12_LOCAL BAT_F LV_IN LV_IN BAT_F BYP_K".split()))
+    for i in range(4):
+        stem = "A" if i < 2 else "B"
+        node = f"{stem}_G{1 + i%2}"
+        n = 90202 + (10 if i >= 2 else 0) + 2*(i%2)
+        assert pins[f"R{n}"] == {"1": stem+"_DRV", "2": node}
+        assert pins[f"R{n+1}"] == {"1": node, "2": stem+"_SRC"}
+    for terminal, expected in (("PORT_P",{"R9670","J7840"}), ("OUT_F",{"R502","J7842"})):
+        assert {ref for ref,p in pins.items() if terminal in p.values()} == expected
     for ref in ["C551", "C552", "C553"]:
         assert pins[ref] == {"1":"L_IN", "2":"PGND"}
     for pin, net in [("1", "CSA2_PROT"), ("2", "CSB2_PROT"), ("35", "CSB_PROT"), ("36", "CSA_PROT")]:
@@ -126,37 +103,30 @@ def critical(pins):
     for ref, row in ports.items():
         assert pins[ref] == {"1": row["Net"]}, ref
     assert set(ports) == {k for k in pins if re.fullmatch(r"J\d+", k)}
-    for i in range(8110, 8116):
-        assert pins[f"R{i}"] == {"1": pins["U8101"][str(i-8109)], "2":"PGND"}
-    for i in range(8130, 8138):
-        assert pins[f"R{i}"]["2"] == "PGND"
 
 
 def mutations(pins):
-    adverse = [
-        ("U7803", "3", "SYS5"), ("R5812", "2", "SYS5"), ("U9670", "13", "PORT_N"),
-        ("U401", "25", "PGND"), ("U9670", "7", "PGND"), ("D9683", "1", "PRE_P"),
-        ("R9670", "3", "AKN"), ("R502", "4", "OUT_K"), ("R401", "2", "SNS_LO"),
-        ("U97320", "10", "BREF"), ("U97331", "5", "PORT_N"), ("U97330", "4", "M_REF3"),
-        ("U9660", "B1", "RELEASE_24"), ("Q9660", "2", "PGND"), ("U9640", "11", "PORT_N"),
-        ("U9652", "3", "PGND"), ("U9652", "7", "PGND"), ("K8102", "3", "PGND"),
-        ("K401", "5", "PROT"), ("K402", "6", "LV_IN"), ("C552", "1", "LV_IN"),
-        ("D506", "3", "NC"), ("D501", "1", "L_IN"), ("R591", "2", "A1_K"),
-        ("R672", "2", "CSA2_PROT"), ("U5802", "7", "PGND"), ("U5804", "4", "NC"),
-        ("R318", "1", "P1"), ("R321", "1", "OUT_F"), ("U312", "4", "PGND"),
-        ("Q90009", "3", "A_SRC"), ("U90138", "5", "PGND"), ("U90137", "1", "ALLOW_A"),
-        ("K501", "4", "K_OUT_FB"), ("K502", "2", "OUT_F"), ("R503", "1", "LOCAL_SW"),
-        ("R504", "2", "TEE_F"), ("U8101", "6", "BANK_PRE_REQ"), ("U8101", "11", "PRE_K"),
-        ("U5924", "4", "GAP_B"), ("R5929", "2", "PGND"), ("U5905", "8", "BANK_GAP"),
-        ("U5904", "2", "LOCAL_SW"), ("U5922", "3", "OUT_F"), ("J7809", "1", "SYS5"),
-        ("J584", "1", "V3V3"), ("J7811", "1", "WAKE_PROVED"), ("J554", "1", "PORT_N"),
+    # Perturb one pad at a time, including MOSFET gates, Kelvin polarity and landing points.
+    adverse = []
+    for spec in CRITICAL.strip().splitlines():
+        ref = spec.split()[0]
+        for pin, net in pins[ref].items():
+            adverse.append((ref, pin, "PGND" if net != "PGND" else "V3V3"))
+    adverse.extend((r,"1","BROKEN") for r in sorted(ports))
+    adverse += [
+        ("K402","3","LV_IN"),("K501","2","HV_LOCAL"),("Q90008","5","LV_IN"),
+        ("Q90010","5","OUT_AN"),("R502","2","OUT_KN"),("R9670","4","SNS_HI"),
+        ("R90190","1","JOIN_REQ"),("R90198","1","PRE_REQ"),("U312","3","DIV_3"),
+        ("D9673","1","AUX_P"),("F9673","1","OUT_F"),("U9652","2","START_N"),
+        ("Q503","5","LEG_H"),("R90203","2","B_SRC"),("Q90009","4","A_G1"),
     ]
     for ref, pin, net in adverse:
+        assert pins[ref][pin] != net
         try:
-            critical({**pins, ref:{**pins[ref], pin:net}})
+            critical({**pins, ref: {**pins[ref], pin:net}})
         except AssertionError:
             continue
-        raise AssertionError((ref, pin, net))
+        raise AssertionError((ref,pin,net))
     return len(adverse)
 
 
@@ -178,8 +148,8 @@ def package_checks(actual, components):
             checked[fp] = (Counter(ids), body)
         ids, text = checked[fp]
         assert set(ids) == set(actual[ref]), (ref, ids, actual[ref])
-        if ref in {"F9671","F9673","F8101"}:
-            assert fp == "C1:Littelfuse_324_Axial" and sum(ids.values()) == 2
+        if ref in {"F9671","F9673"}:
+            assert fp == "Fuse:Fuse_Littelfuse-NANO2-451_453" and sum(ids.values()) == 2
         if ref in {"R9670", "R502", "R401", "R591", "R592"}:
             areas = {i:float(a)*float(b) for i,a,b in re.findall(
                 r'\(pad "(\d+)" smd rect \(at [^)]+\) \(size ([.\d]+) ([.\d]+)\)', text)}

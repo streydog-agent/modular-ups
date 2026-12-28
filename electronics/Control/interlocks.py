@@ -61,7 +61,6 @@ def witnesses():
     for n,sig,target,duty in [
             (7601,"FAULT_N","Local.Healthy","Local E-stop and thermal chain healthy"),
             (7602,"PORT_LOCKED","Local.Lock","Key, cover and seam mechanically retained"),
-            (7603,"SAFE_OFF","Local.Dead","Cold physical energy and gap evidence"),
             (7608,"PROOF_OK","Local.Proof","Jaw, profile, isolation and terminal custody"),
             (7613,"EXT_OK","Local.External","Independent external safety interlock"),
             (7614,"RET_OK","Return.Proof","Actual P2 and W9601 exclusion and challenge"),
@@ -73,73 +72,48 @@ def witnesses():
     external(7618,G,"Local.Return","return","Local panel only","open inhibits")
     tp(1205,"BR_CLEAR")
     tp(1311,"INPUT_LOSS")
-    block("02    Contact closure challenges", "Measured gaps and arm tests on TestWinding.",
-          "No inferred auxiliary contacts on K401 or K501.", "Never cross the raw or export disconnect.")
-    for n,sig,target in [(7604,"MAIN_FB","K402.Closed"),(7605,"PRE_FB","K401.Closed"),
-                         (7606,"K_OUT_FB","K501.Closed"),(7640,"FRONT_FB","K8101.BothClosed"),
-                         (7641,"BANK_FB","K502.Closed")]:
-        external(n,sig,target,"in","Actual closed and challenge valid")
-        res(n,"10K",sig,G)
-    power(7607)
-    res(7607,"22K","FRONT_OK",G)
+    block("02    Panel and appointment", "S9685 selects member or pilot.",
+          "The start switch at C1 gives no permission.", "The MCU must sustain AUX_HOLD after boot.")
     external(7642,"WITNESS_V","Local.Wet","out","Limited wetting for positive contacts")
     # A single 1 k common source would collapse into several 10 k returns.
     res(7642,"120R",V,"WITNESS_V",size="1206")
     external(7643,"WITNESS_5","Local.Power","out","Panel excitation only, limited to 150Ω","absent","5V / PGND")
     res(7643,"150R",S,"WITNESS_5",size="2512")
-    block("03    Open gaps and pilot custody", "Require both poles cold, and both relay gaps.",
-          "Weak bias must identify both cold gaps.", "S02 is a cold appointment, never a board strap.")
-    for n,sig,target in [(7644,"FRONT_OPEN","K8101.BothOpen"),(7645,"MAIN_OPEN","K402.Open"),
-                         (7646,"PRE_OPEN","K401.Open"),(7647,"K_OUT_OPEN","K501.Open"),
-                         (7648,"BANK_OPEN","K502.Open"),(7649,"D504_OK","D504.Reverse"),
-                         (7650,"PILOT_OK","Local.Pilot")]:
-        external(n,sig,target,"in","Independent physical proof, unavailable means low")
-        res(n,"10K",sig,G)
+    external(7650,"PILOT_OK","Local.Pilot","in","Pilot pole, other pole is MEMBER_OK")
+    res(7650,"10K","PILOT_OK",G)
     tp(7651,"RET_OK")
-    tp(7652,"FRONT_OK")
 
 
 def acquisition():
-    sheet("Cold","Cold stroke and raw-side handoff",
-          "ISO_POST_OK precedes logic    •    Arm only on a fresh WAKE_PROVED edge    •    Loss must clear independently of both processors")
-    block("01    Independent progress", "CPU pulses cross to the raw timer.",
-          "FPGA pulses expire here, SET = 200 kΩ.", "Neither progress proof is a free-running clock.")
-    power(7620,7621,7622,7623,683)
-    res(8320,"22K","ISO_POST_OK",G)
-    res(8321,"22K","WAKE_PROVED",G)
-    schmitt(1808,"ISO_POST_OK","WAKE_PROVED","POST_VALID","WAKE_EDGE")
+    sheet("Cold","Hardware arm and independent progress",
+          "PB9 holds the local converter    •    The MCU and FPGA must advance    •    No power command follows from START alone")
+    block("01    Progress and gate bias","A qualified step pulses FPGA_SAFE_KICK.",
+          "Stalled high and low expire in hardware.", "MR_OK reaches the Power supervisor before DRIVE_OK.")
+    power(683)
     res(1850,"4K7","FPGA_SAFE_KICK",G)
     timer(1859,"FPGA_SAFE_KICK","PROGRESS_OK",2,"200K")
-    chip(1850,"SN74AHCT125PWR",PW,"OE1_N A1 Y1 OE2_N A2 Y2 GND Y3 A3 OE3_N Y4 A4 OE4_N VCC",
-         [G,"WD_KICK","EDGE_KEEP",G,"LOCAL_GO","LOCAL_PERMIT",G,"MR_OK","AUX_EN",G,X,G,S,S],
-         inputs=(1,2,4,5,9,10,12,13),out=(3,6,8,11),supplies=(7,14),supply=S,left=(1,2,4,5,10,9,13,12))
-    res(1851,"10K","LOCAL_GO",G)
-    block("02    Fresh low before rising WAKE", "AUX_ARM must be low at startup.",
-          "Sample PA8 low, WAKE low, role, dead and gaps.", "A prior post receipt cannot manufacture WAKE.")
-    invert(1860,("WAKE_EDGE","WAKE_LOW"),("CMD_PWM","PA8_LOW"),("EN_PWM","EN_LOW"),
-           ("PWM_GATE","NO_GATE"),("PWM_REQ","NO_REQUEST"),("BANK_PRE_CMD","NO_BANK"))
-    veto(1861,"FRONT_OPEN MAIN_OPEN PRE_OPEN BANK_OPEN K_OUT_OPEN SAFE_OFF BR_CLEAR LOAD_IDLE","COLD_N")
-    triples(1862,("WAKE_LOW","PA8_LOW","NO_GATE","LOW_SAMPLE"),
-            ("COLD_PROOF","LOW_SAMPLE","NO_REQUEST","COLD_D"),
-            ("PRIMED","LOCAL_ARM","CONTINUE","LOCAL_GO"))
-    dual(1852,("EARLY_PB8","COLD_D","AUX_ARM","PRIMED",X),
-         ("CLK_RST_N","K1_NO","AUX_ARM","WAS_KEY","WAS_MEMBER"))
+    chip(1850,"SN74AHCT1G125DBVR",DBV,"OE_N A GND Y VCC",
+         [G,"AUX_EN",G,"MR_OK",S],inputs=(1,2),out=(4,),supplies=(3,5),supply=S)
+    timer(1865,"BR_CLEAR","START_TIME",7,"499K",once=True)
+    block("02    Fresh idle before arming","AUX_ARM requires fresh BR_CLEAR and idle pins.",
+          "The FPGA separately checks both role wires.", "Role changes require a new cold start.")
+    invert(1860,("JOIN_CMD","NO_JOIN"),("CMD_PWM","PA8_LOW"),("EN_PWM","EN_LOW"),
+           ("PWM_GATE","NO_GATE"),("PWM_REQ","NO_REQUEST"),("PRE_CMD","NO_PRE"))
+    veto(1861,"NO_JOIN NO_PRE PA8_LOW NO_GATE EN_LOW NO_REQUEST BR_CLEAR LOAD_IDLE","COLD_N")
+    two(1862,("COLD_PROOF","UNUSED_STROKE","COLD_D"),("LIVE","AUX_ARM","AUX_EN"),
+        ("RX_DUE","DRIVE_HELD","LOCK_DUE_OK"),("CLK_TX_S","UVLO_D","SYNC_GATE"))
+    dual(1852,("CLR_OK","COLD_D","AUX_ARM","ARMED",X),
+         ("CLK_RST_N","K1_NO","BR_CLEAR","WAS_KEY","WAS_MEMBER"))
     dual(1853,stage("ARMED","UNUSED_STROKE"),stage("COMMAND_GOOD","BEFORE_CMD"))
-    block("03    Direct and stored veto", "U1851.1 sees only the positive WAKE receiver.",
-          "U1854.3 is asynchronous. PB8 low dominates.", "After ARMED rises, no fall returns to cold mode.")
-    chip(1851,"SN74LVC1G74DCUR",DCU,"CLK D Q_N GND Q CLR_N PRE_N VCC",
-         ["WAKE_EDGE","FRESH_D",X,G,"ARMED","CLR_OK",V,V],inputs=(1,2,6,7),out=(3,5),supplies=(4,8))
+    block("03    Direct and stored veto","PB8 low asynchronously clears the arm latch.",
+          "A spent edge cannot rearm through firmware.", "Startup timing is a trial only.")
     two(1854,("COMP_OK","QUALIFIED","CLR_OK"),("CMD_PWM","EN_PWM","PWM_AND"),
         ("COMP_OK","EARLY_HW","EARLY_PB8"),("CLR_OK","ARMED","LIVE"))
     res(701,"10K","COMP_OK",G,role="PB8 fail low. No external boot drive")
-    triples(1863,("EARLY_HW","POST_VALID","STATE_OK","QUALIFIED"),
-            ("POST_VALID","ROLE_HELD","AUX_ARM","LOCAL_ARM"),
-            ("LIVE","WAKE_EDGE","AUX_ARM","AUX_EN"))
-    two(1864,("UNUSED_STROKE","ARMED","CONTINUE"),("UNUSED_STROKE","WAKE_EDGE","WAKE_HELD"),
+    triples(1863,("GO_OK","ROLE_HELD","ORDER_OK","QUALIFIED"),
+            ("STEP_OK","AUX_HOLD","EARLY_PB8","GO_OK"))
+    two(1864,("UNUSED_STROKE","AUX_ARM","STEP_OK"),
         ("START_TIME","COMMAND_GOOD","IN_TIME"),("BEFORE_CMD","COMMAND_GOOD","CMD_HELD"),op="32")
-    timer(1865,"AUX_ARM","START_TIME",7,"499K",once=True)
-    tp(1220,"POST_VALID")
-    tp(1221,"WAKE_EDGE")
     tp(1854,"CLR_OK")
     tp(1855,"ARMED")
 
@@ -150,9 +124,9 @@ def acquisition():
     veto(1880,"CLK_RST_N NRST CK_PROGRAM_N CK_DONE CK_INIT_N STOP_N PROGRESS_OK SEQUENCE_OK","CONFIG_N")
     veto(1881,"RAILS_OK PORT_LOCKED PROOF_OK FLOW_OK FAN_ALIVE FAULT_N EXT_OK RET_OK","SUPPLY_N")
     invert(1882,("CONFIG_N","CONFIG_OK"),("SUPPLY_N","SUPPLY_OK"),("COLD_N","COLD_PROOF"),
-           ("ORDER_N","ORDER_OK"),("PRE_CMD","NO_PRE"),("PILOT_OK","NOT_PILOT"))
+           ("ORDER_N","ORDER_OK"))
     triples(1883,("CONFIG_OK","SUPPLY_OK","LEG_VALID","EARLY_HW"),
-            ("PERMIT","INTERLOCK_OK","EXPORT_MADE","LOAD_SAFE"),
+            ("PERMIT","INTERLOCK_OK","FIRST_OK","LOAD_SAFE"),
             ("LOAD_SAFE","KEY_HW","LOAD_REQUEST","LOAD_DRIVE"))
     tp(1883,"EARLY_HW")
     block("02    Role cannot change live", "Retain the role sampled at the cold edge.",
@@ -164,14 +138,13 @@ def acquisition():
         ("BEFORE_COMM","FRAMES_OK","COMM_HELD"),("BEFORE_LOCK","CLOCK_LOCK","LOCK_HELD"),op="32")
     dual(1888,stage("CHAIN_HW","BEFORE_COMM"),stage("CLOCK_LOCK","BEFORE_LOCK"))
     block("03    One-way late checks", "Acquire command before start timeout.",
-          "Role, WAKE, clock and receipts remain required.", "A restored wire cannot re-clock U1851.")
-    veto(1889,"ROLE_HELD WAKE_HELD IN_TIME CMD_HELD COMM_HELD LOCK_HELD NO_STALE LOCK_DUE_OK","ORDER_N")
+          "Role, clock and receipts remain required.", "A restored wire cannot re-clock U1852.")
+    veto(1889,"ROLE_HELD_2 AUX_HOLD IN_TIME CMD_HELD COMM_HELD LOCK_HELD NO_STALE LOCK_DUE_OK","ORDER_N")
     triples(1890,("CMD_OK","ENROLLED","CLOCK_LOCK","COMMAND_GOOD"),
-            ("ORDER_OK","AUX_ARM","PRIMED","STATE_OK"),
             ("FEEDBACK_OK","BIAS_OK","PHASE_VALID","CLOCK_LOCK"))
     tp(1888,"PROGRESS_OK")
     tp(1889,"COMMAND_GOOD")
-    tp(1890,"STATE_OK")
+    tp(1890,"ORDER_OK")
     tp(1891,"LIVE")
     tp(1892,"START_TIME")
 
@@ -201,7 +174,7 @@ def timing():
     triples(1914,("RX_STAGE","BIAS_OK","UVLO_CMD","UVLO_D"),
             ("CLOCK_LOCK","CHAIN_HW","UVLO_D","CLOCK_READY"),
             ("LOCK_DELAY","CLOCK_ARM","ENROLLED","RX_AUTH"))
-    triples(1916,("PERMIT","FRONT_CMD","FRONT_MADE","FRONT_GO"),
+    triples(1916,("PERMIT","NO_PRE","NO_JOIN","NO_RAMP"),
             ("COMMAND_GOOD","CLOCK_READY","HARD_OK","OPERATING"),
             ("STOP_N","LIVE","OPERATING","PERMIT"))
     tp(1911,"CHAIN_HW")
@@ -218,60 +191,47 @@ def interlocks():
 
 
 def actuator():
-    sheet("Sequence","Front and export sequence",
-          "Contact requests are 3V3 active high    •    Every external witness fails low    •    A live gap window cannot replace physical challenge")
-    block("01    Front veto and K401", "No FRONT_OK path feeds its own request.",
-          "Prove both poles before precharge.", "K401 precedes K402. Reject both timers together.")
-    power(7611,7612,7632)
-    res(1920,"4K7","PRE_CMD",G)
-    res(1921,"4K7","MAIN_CMD",G)
-    res(1922,"4K7","K_OUT_CMD",G)
-    res(1923,"4K7","BANK_PRE_CMD",G)
-    two(1920,("PERMIT","FRONT_CMD","FRONT_REQ"),("FRONT_OK","FRONT_FB","FRONT_MADE"),
-        ("ALLOW_A","ALLOW_B","BOTH_PAIRS"),("RX_DUE","DRIVE_HELD","LOCK_DUE_OK"))
+    sheet("Sequence","Input relay and independent live-bus join",
+          "Power commands default low    •    Match and transfer evidence comes from the MCU, never the coil request    •    No timeout credit without mapped FPGA")
+    block("01    Requests and overlap veto","PRE charges input. JOIN equalizes output.",
+          "Only the follower may use JOIN.", "Neither resistor path may conduct during PWM.")
+    power(7612,7632,7633,7634)
+    for j,sig in enumerate(("PRE_CMD","MAIN_CMD","K_OUT_CMD","JOIN_CMD"),1920):
+        res(j,"4K7",sig,G)
     triples(1921,("NO_GATE","NO_REQUEST","PA8_LOW","IDLE_LOW"),
-            ("IDLE_LOW","PRE_ONLY","FRONT_GO","PRE_REQ"),
-            ("LOCAL_PRE_OK","PRE_FB","MAIN_OPEN","MAIN_D"))
-    triples(1922,("MAIN_ARM","MAIN_CONT","MAIN_CMD","MAIN_REQ"),
-            ("MAIN_REQ","MAIN_FB","PRE_OPEN","MAIN_MADE"),
-            ("OUT_ARM","OUT_CONT","K_OUT_CMD","K_OUT_REQ"))
-    block("02    Bypass and opposed pairs","Capture residual while K401 is actually made.",
-          "Use separate AND gates after the SPISO pad.", "K401 gap must return before both export pairs.")
-    power(7633,7635,7636)
-    res(1924,"4K7","ALLOW_A_CMD",G)
-    res(1925,"4K7","ALLOW_B_CMD",G)
-    dual(1923,("FRONT_GO","MAIN_D","MAIN_CMD","MAIN_ARM",X),
-         ("BOTH_PAIRS","OUT_D","K_OUT_CMD","OUT_ARM",X))
-    two(1924,("LOCAL_PRE_OK","MAIN_FB","MAIN_CONT"),("BANK_MATCH","K_OUT_FB","OUT_CONT"),
-        ("PILOT_MADE","PASSIVE_MATCH","BANK_SOURCE"),("K_OUT_OPEN","BANK_FB","PRE_PHASE"),op="32")
-    triples(1925,("MAIN_MADE","ALLOW_A_CMD","PERMIT","ALLOW_A"),
-            ("MAIN_MADE","ALLOW_B_CMD","PERMIT","ALLOW_B"),
-            ("K_OUT_REQ","K_OUT_FB","BANK_OPEN","EXPORT_MADE"))
-    two(1926,("PRE_CMD","NO_BANK","PRE_ONLY"),("BANK_PRE_OK","GAP_B_OK","BANK_MATCH"),
-        ("BANK_SOURCE","BANK_MATCH","MATCHED_SOURCE"),("CLK_TX_S","UVLO_D","SYNC_GATE"))
-    block("03    K502 pilot and K501 make", "K502 permitted only for the assigned pilot.",
-          "Require both residuals on every K501 request.", "PA2 supervises slope and 5.75 s deadline.")
-    power(687,7634)
-    triples(1928,("PILOT_OK","BOTH_PAIRS","PRE_PHASE","BANK_READY"),
-            ("BANK_READY","IDLE_LOW","NO_PRE","BANK_GO"),
-            ("BANK_PRE_CMD","BANK_GO","PERMIT","BANK_PRE_REQ"))
-    triples(1929,("BANK_FB","PILOT_OK","BANK_PRE_REQ","PILOT_MADE"),
-            ("NOT_PILOT","D504_OK","BANK_OPEN","PASSIVE_MATCH"),
-            ("MATCHED_SOURCE","K_OUT_OPEN","IDLE_LOW","OUT_D"))
-    tp(1930,"PERMIT")
-    tp(1931,"EXPORT_MADE")
-
+            ("IDLE_LOW","NO_JOIN","PRE_CMD","PRE_ONLY"),
+            ("PRE_ONLY","EN_LOW","PERMIT","PRE_REQ"))
+    triples(1922,("MAIN_CMD","LV_MATCH","MAIN_SAFE","MAIN_REQ"),
+            ("MAIN_REQ","MAIN_VERIFIED","PERMIT","MAIN_READY"),
+            ("MEMBER_HELD","MAIN_READY","NO_PRE","JOIN_ARM"))
+    triples(1923,("JOIN_ARM","JOIN_CMD","IDLE_OK","JOIN_REQ"),
+            ("K_OUT_CMD","OUT_MATCH","OUT_SAFE","K_OUT_REQ"),
+            ("K_OUT_REQ","OUT_VERIFIED","MAIN_READY","BOTH_READY"))
+    block("02    ADC evidence","MCU maintains LV_MATCH and OUT_MATCH.",
+          "Sample through actual pickup and bounce.", "Verify signs, open sensors and stale readings.")
+    for n,sig in enumerate(("LV_MATCH","OUT_MATCH","MAIN_VERIFIED","OUT_VERIFIED"),1926):
+        res(n,"10K",sig,G)
+    two(1924,("PRE_REQ","MAIN_VERIFIED","PRE_OR_HELD"),("JOIN_REQ","OUT_VERIFIED","JOIN_OR_HELD"),
+        ("PILOT_HELD","FOLLOW_PATH","OUTPUT_PATH"),op="32")
+    two(1925,("PRE_OR_HELD","PERMIT","MAIN_SAFE"),("JOIN_OR_HELD","JOIN_ARM","FOLLOW_PATH"),
+        ("PERMIT","OUTPUT_PATH","OUT_SAFE"),("NO_RAMP","BOTH_READY","RUN_RAW"))
+    block("03    Physical inhibits","No PWM or load before both transfers.",
+          "R8619 is absent pending measured pickup,", "reverse feed and demagnetization checks.")
+    res(8619,"0R","RUN_RAW","FIRST_OK",omit=True,role="No gate or load permission")
+    res(8620,"10K","FIRST_OK",G)
+    for n,sig in enumerate(("PERMIT","PRE_REQ","MAIN_REQ","JOIN_REQ","K_OUT_REQ","FIRST_OK"),1952):
+        tp(n,sig)
 
 def final_stage():
-    sheet("Lock","Retained contact and clock evidence",
-          "Start window begins at cold authorization    •    A distinct, shorter receive deadline starts on CLOCK_ARM    •    No autonomous re-entry")
-    block("01    Retained feedback", "U1802 captures the three actual make proofs.",
-          "Dropping one cancels SEQUENCE_OK and progress.", "The physical proofs also gate downstream.")
+    sheet("Lock","Clock capture and deadline",
+          "Start window begins at BR_CLEAR    •    A distinct, shorter receive deadline starts on CLOCK_ARM    •    No autonomous re-entry")
+    block("01    Retained clock", "U1802 captures the monitored transitions.",
+          "Dropping one cancels SEQUENCE_OK and progress.", "The clock watchdog also gates downstream.")
     dual(1932,stage("RX_TIME","NO_CLOCK_TRY"),stage("DRIVE_OK","BEFORE_DRIVE"))
     two(1933,("NO_CLOCK_TRY","LOCK_DELAY","RX_DUE"),("BEFORE_DRIVE","DRIVE_OK","DRIVE_HELD"),op="32")
-    tp(1932,"FRONT_MADE")
-    tp(1933,"MAIN_FB")
-    tp(1934,"K_OUT_FB")
+    tp(1932,"LIVE")
+    tp(1933,"MAIN_VERIFIED")
+    tp(1934,"OUT_VERIFIED")
     block("02    Missing initial lock", "CLOCK_ARM follows the 12 to 28 ms MR delay.",
           "SET 604 kΩ gives a 49.48 ms window.", "The initial cold window is 20.93 s nominal.")
     timer(1935,"CLOCK_ARM","RX_TIME",4,"604K",once=True)
@@ -303,9 +263,9 @@ def final_stage():
     res(8323,"2K2","PWM_GATE",G)
     dual(1940,("CLK_RST_N","EN_LOW","CMD_PWM",X,"NO_STALE"),
          ("LATE_OK_HW","PA8_LOW","PWM_GATE","PRIOR_LOW",X))
-    triples(1941,("PRIMED","UNUSED_STROKE","POST_VALID","FRESH_D"),
-            ("EXPORT_MADE","FIRST_OK","PWM_REQ","LATE_OK_HW"),
-            ("LATE_OK_HW","PRIOR_LOW","PERMIT","DRIVE_AUTH"))
+    triples(1941,("NO_RAMP","FIRST_OK","PWM_REQ","LATE_OK_HW"),
+            ("LATE_OK_HW","PRIOR_LOW","PERMIT","DRIVE_AUTH"),
+            ("IDLE_LOW","EN_LOW","PERMIT","IDLE_OK"))
     tp(1942,"CMD_PWM")
     tp(1943,"NO_STALE")
     tp(1944,"PRIOR_LOW")

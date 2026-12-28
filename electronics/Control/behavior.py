@@ -53,9 +53,9 @@ def parse_logic(board, include_field=False):
         if a[-1]!=X:
             gates.append((kind,tuple(a[:-1]),a[-1]))
     for r,pins in board.wires.items():
-        if not include_field and board.sheets[r] in ("ClipP","ClipN","Limit","Consent","Challenge","TestWinding","TestExport","Reference","Return","Source"):
+        if not include_field and board.sheets[r] in ("ClipP","ClipN","Consent","Challenge","Reference","Return") and r not in ("U31206","U31207","U31208","U31209"):
             # One spare inverter on the field challenge package also guards cold load idle.
-            if r=="U31713":
+            if r=="U31201":
                 assert board.models[r]=="SN74LVC14APWR"
                 comb("not",5,6)
             continue
@@ -80,6 +80,9 @@ def parse_logic(board, include_field=False):
             comb("and",3,4)
         elif x=="SN74LVC1G17DCKR":
             comb("and",2,4)
+        elif x=="SN74AHCT1G125DBVR":
+            assert pins[1]==G
+            comb("and",5,2,4)
         elif x=="SN74AHCT125PWR":
             for oe,i,o in ((1,2,3),(4,5,6),(10,9,8)):
                 assert pins[oe]==G
@@ -99,15 +102,19 @@ def parse_logic(board, include_field=False):
             comb("and",1,2)
     gates.append(("nor",tuple(stops),"STOP_N"))
     assert all(pre==V for _,_,_,pre,_,_ in ff)
-    assert len(stops)==6 and len(ff)==(37 if include_field else 13)
+    assert len(stops)==6 and len(ff)==(24 if include_field else 12)
     assert len({out for _,_,out in gates})==len(gates)
     return gates,ff
 
 
 class Trial:
     """Boolean settled-state model. Integrated timers only. Analog and controller results are stimuli."""
-    def __init__(self,board,leader,*,bridge,field=False,proof=False):
+    def __init__(self,board,leader,*,bridge,field=False,proof=False,pilot=False,run=False):
+        self.pilot=pilot
+        self.stuck_en=False
         self.gates,self.ff=parse_logic(board,include_field=field)
+        a=board.wires["R8619"]
+        self.gates.append(("and",(a[1],V if run else G),a[2]))
         if field:
             a=board.wires["R31319"]
             assert board.assembly["R31319"]=="DNP"
@@ -173,7 +180,7 @@ class Trial:
                         n[out]=next_level
                         change=True
                 out=self.controls[2]
-                level=self.bridge and n[self.controls[1]]
+                level=self.stuck_en or (self.bridge and n[self.controls[1]])
                 if n[out]!=level:
                     n[out]=level
                     change=True
@@ -199,20 +206,18 @@ class Trial:
 
     def early(self):
         signals="""NRST CK_PROGRAM_N CK_DONE CK_INIT_N RAILS_OK LEG_OK FAN_TACH FLOW_OK
-                   FAULT_N PORT_LOCKED PROOF_OK RET_OK EXT_OK SAFE_OFF BR_CLEAR
-                   FRONT_OPEN MAIN_OPEN PRE_OPEN BANK_OPEN K_OUT_OPEN ISO_POST_OK
+                   FAULT_N PORT_LOCKED PROOF_OK RET_OK EXT_OK AUX_HOLD
                    SEQUENCE_OK WD_KICK FPGA_SAFE_KICK PROBE_NOK FDCAN_TX"""
-        self.step(**dict.fromkeys(signals.split(),True))
-        self.check("PROGRESS_OK FAN_ALIVE POST_VALID EARLY_HW", "LOCAL_PERMIT CLR_OK ARMED")
+        self.step(PILOT_OK=self.pilot,MEMBER_OK=not self.pilot,**dict.fromkeys(signals.split(),True))
+        self.step(BR_CLEAR=True)
+        self.check("PROGRESS_OK FAN_ALIVE EARLY_HW ROLE_HELD_2", "CLR_OK ARMED")
         self.step(COMP_OK=True)
         return self
 
     def cold(self):
         self.early().step(AUX_ARM=True)
-        self.check("FRESH_D LOCAL_PERMIT CLR_OK EDGE_KEEP","ARMED MR_OK PWM_DRV UVLO_D PERMIT")
-        self.step(WAKE_PROVED=True)
-        self.check("ARMED LIVE MR_OK LOCAL_PERMIT", "PERMIT PWM_DRV FRESH_D LOAD_DRIVE")
-        self.step(BIAS_OK=True,BR_CLEAR=False,LINK_OK=True,SAFE_OFF=False)
+        self.check("ARMED LIVE MR_OK", "PERMIT PWM_DRV LOAD_DRIVE")
+        self.step(BIAS_OK=True,BR_CLEAR=False,LINK_OK=True)
         if self.leader:
             self.check("KEY_HW","INTERLOCK_OK ENDS_VALID")
             self.step(INTERLOCK_OK=True)
@@ -241,97 +246,74 @@ class Trial:
         self.phase().step(CMD_FRESH=True,HARD_OK=True)
         self.check("CLOCK_READY","COMMAND_GOOD PERMIT LOAD_DRIVE")
         self.step(CMD_FRESH=False,CMD_OK=True)
-        self.check("PERMIT COMMAND_GOOD","FRONT_REQ PRE_REQ MAIN_REQ BANK_PRE_REQ K_OUT_REQ LOAD_DRIVE")
+        self.check("PERMIT COMMAND_GOOD","PRE_REQ MAIN_REQ JOIN_REQ K_OUT_REQ LOAD_DRIVE")
         return self
 
-    def contact(self,pilot,*,failed=None):
-        self.pair().step(FRONT_CMD=True)
-        self.check("FRONT_REQ","FRONT_GO")
-        self.step(FRONT_OPEN=False,FRONT_OK=True,FRONT_FB=True,PRE_CMD=True)
-        self.check("FRONT_GO PRE_REQ","MAIN_REQ")
-        self.step(PRE_OPEN=False,PRE_FB=True,LOCAL_PRE_OK=True)
-        if failed in ("PRE_FB","LOCAL_PRE_OK","MAIN_OPEN"):
-            self.step(**{failed:False})
-            self.step(MAIN_CMD=True)
-            self.check(low="MAIN_REQ ALLOW_A ALLOW_B K_OUT_REQ")
-            self.step(**{failed:True})
-            self.check(low="MAIN_REQ ALLOW_A ALLOW_B K_OUT_REQ")
-            return self
-        self.step(MAIN_CMD=True)
-        self.check("MAIN_REQ","ALLOW_A ALLOW_B")
-        self.step(MAIN_FB=True,MAIN_OPEN=False,LOCAL_PRE_OK=False,PRE_CMD=False)
-        self.step(PRE_FB=False,PRE_OPEN=True,ALLOW_A_CMD=True,ALLOW_B_CMD=True)
-        self.check("MAIN_REQ ALLOW_A ALLOW_B","PRE_REQ K_OUT_REQ")
-        self.step(PILOT_OK=pilot,D504_OK=not pilot,BANK_PRE_CMD=pilot)
-        assert self["BANK_PRE_REQ"]==pilot
-        if pilot:
-            self.step(BANK_FB=True,BANK_OPEN=False)
-        self.step(BANK_PRE_OK=True,GAP_B_OK=True)
-        if failed:
-            self.step(**{failed:False}).step(K_OUT_CMD=True)
-            self.check(low="K_OUT_REQ EXPORT_MADE")
-            self.step(**{failed:True})
-            self.check(low="K_OUT_REQ EXPORT_MADE")
-            return self
-        self.step(K_OUT_CMD=True)
-        self.check("K_OUT_REQ","EXPORT_MADE")
-        self.step(K_OUT_OPEN=False,K_OUT_FB=True,BANK_PRE_OK=False,GAP_B_OK=False)
-        self.step(BANK_PRE_CMD=False,BANK_OPEN=True,BANK_FB=False)
-        self.check("EXPORT_MADE","PWM_DRV EN_PWM CMD_DIG")
+    def contact(self):
+        self.pair()
+        if self.pilot:
+            self.step(K_OUT_CMD=True).check(low="K_OUT_REQ")
+            self.step(OUT_MATCH=True).check("K_OUT_REQ","MAIN_REQ PRE_REQ JOIN_REQ")
+        self.step(PRE_CMD=True).check("PRE_REQ","JOIN_REQ")
+        if self.pilot:
+            self.check("K_OUT_REQ","MAIN_REQ OUT_VERIFIED")
+            self.step(OUT_VERIFIED=True)
+        self.step(MAIN_CMD=True).check(low="MAIN_REQ")
+        self.step(LV_MATCH=True).check("MAIN_REQ PRE_REQ","BOTH_READY")
+        self.step(MAIN_VERIFIED=True).step(PRE_CMD=False)
+        self.check("MAIN_READY","PRE_REQ")
+        if not self.pilot:
+            self.step(JOIN_CMD=True).check("JOIN_REQ","K_OUT_REQ")
+            self.step(K_OUT_CMD=True).check(low="K_OUT_REQ")
+            self.step(OUT_MATCH=True).check("K_OUT_REQ JOIN_REQ","RUN_RAW")
+            self.step(OUT_VERIFIED=True).check("BOTH_READY JOIN_REQ","RUN_RAW")
+            self.step(JOIN_CMD=False)
+        self.check("BOTH_READY RUN_RAW","PRE_REQ JOIN_REQ PWM_DRV EN_PWM CMD_DIG")
         return self
 
-    def ready(self,pilot=False):
-        self.contact(pilot)
-        self.step(FIRST_OK=True,PWM_REQ=True)
-        self.step(PWM_GATE=True)
+    def ready(self):
+        self.contact().step(PWM_REQ=True).step(PWM_GATE=True)
         self.check("PWM_DRV PRIOR_LOW PERMIT","CMD_DIG")
         assert self["EN_PWM"]==self.bridge
         return self
 
 
-off="LOCAL_PERMIT ARMED LIVE MR_OK KEY_HW CLK_DE UVLO_D LOAD_DRIVE PERMIT " \
-    "PRE_REQ MAIN_REQ FRONT_REQ K_OUT_REQ BANK_PRE_REQ ALLOW_A ALLOW_B PWM_DRV EN_PWM CMD_DIG"
+off="ARMED LIVE MR_OK KEY_HW CLK_DE UVLO_D LOAD_DRIVE PERMIT " \
+    "PRE_REQ MAIN_REQ JOIN_REQ K_OUT_REQ PWM_DRV EN_PWM CMD_DIG"
 
 
 def exercise(board):
     count=0
-    dry=lambda key=True,link=True: Trial(board,key,bridge=link)
-    for key,pilot in [(True,False),(False,False),(False,True)]:
-        trial=dry(key).ready(pilot)
-        trial.step(CMD_PWM=True)
-        trial.check("CMD_DIG EN_PWM PWM_DRV")
-        trial.step(CMD_PWM=False)
-        trial.check("EN_PWM","CMD_DIG")
+    dry=lambda key=True,link=True,pilot=False,run=True: Trial(board,key,bridge=link,pilot=pilot,run=run)
+    for key,pilot in [(a,b) for a in (True,False) for b in (True,False)]:
+        trial=dry(key,pilot=pilot).ready()
+        trial.step(CMD_PWM=True).check("CMD_DIG EN_PWM PWM_DRV MAIN_REQ K_OUT_REQ","PRE_REQ JOIN_REQ")
+        trial.step(CMD_PWM=False).check("EN_PWM","CMD_DIG")
+        trial.step(MEMBER_OK=False,PILOT_OK=False).check(low=off)
         count+=1
-    # A placed circuit has further physical cuts. For this test only the native JP602
-    # remains open and every other successful observation is an explicit forcing input.
-    s=dry(True,False).ready()
-    s.step(CMD_PWM=True)
-    s.check(low=off)
-    count+=1
-    for attr in ("WAKE_PROVED","CMD_PWM","PWM_GATE","LOAD_REQUEST"):
-        s=dry().early().step(**{attr:True})
-        s.step(AUX_ARM=True).step(WAKE_PROVED=True)
-        s.check(low=off)
+    dry(run=False).contact().step(PWM_REQ=True,PWM_GATE=True,LOAD_REQUEST=True).check(low="PWM_DRV EN_PWM LOAD_DRIVE")
+    dry(True,False).ready().step(CMD_PWM=True).check(low=off)
+    count+=2
+    for attr in ("JOIN_CMD","PRE_CMD","CMD_PWM","PWM_GATE","LOAD_REQUEST","PWM_REQ"):
+        dry().early().step(**{attr:True}).step(AUX_ARM=True).check(low=off)
         count+=1
-    for attr in ("RET_OK","SAFE_OFF","MAIN_OPEN","BANK_OPEN","K_OUT_OPEN","FRONT_OPEN","PRE_OPEN","BR_CLEAR"):
-        s=dry().early().step(**{attr:False}).step(AUX_ARM=True).step(WAKE_PROVED=True)
-        s.check(low=off)
+    for attr in ("RET_OK","AUX_HOLD","MEMBER_OK","BR_CLEAR"):
+        dry().early().step(**{attr:False}).step(AUX_ARM=True).check(low=off)
         count+=1
     active=dry().ready().step(CMD_PWM=True,LOAD_REQUEST=True,DE_REQ=True)
     active.check("LOAD_DRIVE CLK_DE CMD_DIG")
     adverse="""COMP_OK RAILS_OK BIAS_OK LEG_OK FAULT_N PORT_LOCKED FLOW_OK PROOF_OK EXT_OK RET_OK
-               CK_DONE CK_INIT_N CK_PROGRAM_N CLK_RST_N NRST SEQUENCE_OK AUX_ARM WAKE_PROVED
-               ISO_POST_OK LINK_OK CMD_OK NFAULT_D CLK_OK CLOCK_ARM RX_VALID ENROLLED K1_NO5 K2_NO5
+               CK_DONE CK_INIT_N CK_PROGRAM_N CLK_RST_N NRST SEQUENCE_OK AUX_ARM AUX_HOLD
+               MEMBER_OK LINK_OK CMD_OK NFAULT_D CLK_OK CLOCK_ARM RX_VALID ENROLLED K1_NO5 K2_NO5
                POWER_OK INTERLOCK_OK""".split()
-    trips="FAST_TRIP BR_REVERSE BR_PEAK BR_HOT MAIN_REVERSE INPUT_LOSS".split()
+    trips="FAST_TRIP BR_REVERSE BR_PEAK MAIN_PEAK MAIN_REVERSE INPUT_LOSS".split()
     for signal in adverse+trips:
         f=deepcopy(active)
         f.step(**{signal:signal in trips})
         f.check(low=off)
         f.step(**{signal:signal not in trips})
         f.check(low=off)
-        f.step(WAKE_PROVED=False).step(WAKE_PROVED=True)
+        f.step(AUX_ARM=False).step(AUX_ARM=True)
         f.check(low=off)
         count+=1
     # No comparator state is credited with 5 V missing. U704 runs on 3V3.
@@ -341,7 +323,7 @@ def exercise(board):
         f.check("BIAS_OK",off)
         f.step(V5_LOCAL=True,RAILS_OK=True,INTERLOCK_OK=True).check(low=off)
         f=dry().early().step(V5_LOCAL=False,RAILS_OK=False,INTERLOCK_OK=code)
-        f.step(AUX_ARM=True).step(WAKE_PROVED=True).check(low=off)
+        f.step(AUX_ARM=True).check(low=off)
         count+=2
     f=deepcopy(active).step(CLK_FB=False,SYNCOUT=False)
     f.check(low=off)
@@ -353,48 +335,35 @@ def exercise(board):
         f.step(100,FPGA_SAFE_KICK=False).step(100,FPGA_SAFE_KICK=True)
     f.check("PROGRESS_OK",off)
     count+=3
-    for sig in ("MAIN_FB","FRONT_FB","K_OUT_FB","FRONT_OK","FIRST_OK","PWM_REQ"):
-        f=deepcopy(active).step(**{sig:False})
-        f.check(low="PWM_DRV CMD_DIG EN_PWM")
+    for sig in ("MAIN_VERIFIED","LV_MATCH","OUT_VERIFIED","OUT_MATCH","PWM_REQ"):
+        deepcopy(active).step(**{sig:False}).check(low="PWM_DRV CMD_DIG EN_PWM")
         count+=1
-    # Combined withdrawal. Restore every wire with PA8 held and try the two
-    # configuration-sensitive outputs. No second stroke may appear.
-    f=deepcopy(active).step(V5_LOCAL=False,RAILS_OK=False,CK_DONE=False,RET_OK=False,
-                            BANK_PRE_CMD=True,ALLOW_A_CMD=True)
-    f.check("BIAS_OK CMD_PWM",off)
-    f.step(V5_LOCAL=True,RAILS_OK=True,CK_DONE=True,RET_OK=True)
-    f.check("CMD_PWM",off)
-    count+=1
-    # Test a physical low POST independently of the assumed firmware veto.
-    f=dry().early().step(ISO_POST_OK=False).step(AUX_ARM=True).step(WAKE_PROVED=True)
-    f.check(low=off)
-    count+=1
-    for pilot,missing in ((True,"PRE_FB"),(True,"LOCAL_PRE_OK"),(True,"MAIN_OPEN"),
-                          (True,"BANK_FB"),(False,"D504_OK"),(False,"BANK_OPEN"),
-                          (True,"BANK_PRE_OK"),(False,"GAP_B_OK"),(False,"K_OUT_OPEN")):
-        dry().contact(pilot,failed=missing)
-        count+=1
-    s=dry().phase()
-    s.step(CMD_PWM=True)
-    s.check(low=off)
-    s.step(CMD_PWM=False)
-    s.check(low=off)
-    f=dry().pair()
-    f.step(FRONT_CMD=True,FRONT_OPEN=False,FRONT_OK=True,FRONT_FB=True,PRE_CMD=True,BANK_PRE_CMD=True)
-    f.check(low="PRE_REQ BANK_PRE_REQ MAIN_REQ")
-    f.step(PRE_CMD=False,BANK_PRE_CMD=False,MAIN_CMD=True,ALLOW_A_CMD=True,ALLOW_B_CMD=True)
-    f.check(low="MAIN_REQ K_OUT_REQ ALLOW_A ALLOW_B")
-    count+=2
+    dry().phase().step(CMD_PWM=True).step(CMD_PWM=False).check(low=off)
+    f=dry().pair().step(PRE_CMD=True,JOIN_CMD=True)
+    f.check(low="PRE_REQ JOIN_REQ MAIN_REQ")
+    f.step(PRE_CMD=False,JOIN_CMD=False,MAIN_CMD=True,K_OUT_CMD=True)
+    f.check(low="MAIN_REQ K_OUT_REQ")
+    dry(pilot=True).contact().step(JOIN_CMD=True).check(low="JOIN_REQ")
+    f=dry().contact().step(K_OUT_CMD=False,OUT_VERIFIED=False,OUT_MATCH=False)
+    for signal in ("PWM_REQ","PWM_GATE"):
+        deepcopy(f).step(JOIN_CMD=True,**{signal:True}).check(low="JOIN_REQ")
+    f.stuck_en=True
+    f.step(JOIN_CMD=True).check("EN_PWM","JOIN_REQ")
+    f.stuck_en=False
+    f.step().check("JOIN_REQ")
+    f.stuck_en=True
+    f.step().check("EN_PWM","JOIN_REQ")
+    count+=8
     # A request cannot energize either pole on a follower, before K501 or
     # without local authority. Local trips still remove export on every role.
     f=dry(False).ready().step(LOAD_REQUEST=True,INTERLOCK_OK=True)
-    f.check("PERMIT EXPORT_MADE","KEY_HW LOAD_DRIVE")
+    f.check("PERMIT BOTH_READY","KEY_HW LOAD_DRIVE")
     for loss in ("CMD_OK","COMP_OK","CLOCK_ARM","ENROLLED"):
         deepcopy(f).step(**{loss:False}).check(low=off)
         count+=1
     dry().pair().step(LOAD_REQUEST=True).check("KEY_HW PERMIT","LOAD_DRIVE")
-    deepcopy(active).step(K_OUT_FB=False).check(low="LOAD_DRIVE")
-    deepcopy(active).step(LOAD_REQUEST=False).check("PERMIT EXPORT_MADE","LOAD_DRIVE")
+    deepcopy(active).step(OUT_VERIFIED=False).check(low="LOAD_DRIVE")
+    deepcopy(active).step(LOAD_REQUEST=False).check("PERMIT BOTH_READY","LOAD_DRIVE")
     count+=3
     # Hold the command grant and progress high to isolate tach expiry.
     f=deepcopy(active)

@@ -1,6 +1,7 @@
 #!/bin/sh
 set -eu
 cd "$(dirname "$0")"
+sh ripple/check.sh
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 cc -std=c11 -Wall -Wextra -Werror -pedantic -Wconversion -Wsign-conversion -fsyntax-only current.c receive.c examples.c

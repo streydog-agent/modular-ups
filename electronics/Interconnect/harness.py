@@ -99,7 +99,7 @@ def pair(ref,a,b,kind="Wire",value="Permanent",code=LAND,note="",qty=0,pins="1 2
 
 def button(n,a,b,role,*,nc=False,code=D2):
     ref="S"+str(n)
-    if code in (D2,D2B):
+    if code in (D2,D2B,"D2F-01"):
         add(ref,"Cam",role,code,"COM NC NO",[a,b if nc else NC,NC if nc else b])
     else:
         pair(ref,a,b,"NC" if nc else "NO",role,code,qty=1,pins="NC1 NC2" if nc else "NO1 NO2")
@@ -145,7 +145,7 @@ def cable(net,gauge,mm,group="paired",count=1,note=""):
 
 def board_pairs():
     pairs=[(pad,t) for pad,t in tables["Power"].items() if t["Owner"]=="C2"]
-    assert len(pairs)==44
+    assert len(pairs)==30
     for i,(pad,t) in enumerate(pairs):
         if not i%24:
             sheet("Bridge"+str(i//24+1),"Power and Control   /   dedicated wire pairs",
@@ -160,7 +160,7 @@ def board_pairs():
         n=int(pad[1:-2])
         gauge=18 if n in (7815,7816) else 22 if n in (570,571,7801,7802,7809) else 26
         style={570:"gate",571:"gate",577:"PA8",576:"PA8",7801:"5 V",7802:"5 V",7815:"12 V",
-               7816:"12 V",7819:"R401",7820:"R401",7821:"R502",7822:"R502"}.get(n,"local")
+               7816:"12 V",7819:"R9670",7820:"R9670",7821:"R502",7822:"R502"}.get(n,"local")
         cable(net,gauge,80,style,note="Dedicated pair" if style!="local" else "Guarded board pair")
     for which,rows in tables.items():
         for pad,t in rows.items():
@@ -169,15 +169,15 @@ def board_pairs():
 
 
 def battery():
-    sheet("Battery","Guarded posts and double disconnect",
-          "Battery is external    •    JBAT moving and fixed are captive    •    S0 opens both raw poles    •    Only the separately fused launch branch precedes S0")
+    sheet("Battery","Guarded battery posts and common return",
+          "Battery is external    •    JBAT moving and fixed are captive    •    F101 precedes all draws    •    Battery negative is bonded to P2 inside Power")
     block("Protected positive jaw","K and V are independent teeth.", "J is taken at the moving force tooth.", "Source cartridge ahead of the cable.")
     add("BT101","Battery","Qualified floating pack",LAND,"PLUS MINUS",["POST_P","POST_N"],
         "External, no pack entitlement",qty=0)
     for i,tag in enumerate("PN"):
         if i:
-            block("Negative jaw","No raw link to another station.",
-                  "K and V must close on the post.", "Actual zero removes both jaws and the boot.")
+            block("Negative jaw","Shared power negative.",
+                  "K and V must close on the post.", "Only floating, compatible packs.")
         add("JAW"+str(i+1),"Jaw",tag+" split clamp","C3-CLIP-"+tag,"POST FORCE K V",
             ["POST_"+tag,"TOOTH_"+tag,"TOOTH_K_"+tag,"TOOTH_V_"+tag],
             "Three independent contacts on one physical post")
@@ -194,25 +194,13 @@ def battery():
     add("JBAT2","Plug","Fixed   /   PP",PLUG,"RED BLACK","JBAT_P JBAT_N",qty=0)
     for j in (1,2):
         joints.append(("JBAT1."+str(j),"JBAT2."+str(j),"boot"))
-    pair("F9672","JBAT_P","CHARGE_F","Fuse","F_START   /   0.5 A","0324.500MXP",
-         "Axial cartridge in insulated sleeve before D9667",1)
-    p(7861,"CHARGE_F","F9672.2")
-    p(7862,"CHARGE_D","R9671.1")
-    cable("CHARGE_F",22,95,"charge")
-    block("S0 and release","Thermal trip plus separate undervoltage coil.",
-          "The release has no mechanical mirror.", "J101 is internal and downstream of both poles.")
-    add("S0","Breaker","3120   /   20 A DP","3120-N524-H7T1-W01D-20A","LINE+ SW+ LINE- SW-",
-        ["JBAT_P","S0_P","JBAT_N","S0_N"],ids=[11,12,21,22])
-    add("X3120","Coil","S0 release 24 V","X3120-U0203M","COIL+ COIL-","RELEASE_24 RELEASE_K",ids=["A1","A2"])
+    block("Board feed","No switched return or starter bypass.",
+          "J101 is an internal termination.", "Verify polarity before insertion.")
     for i,tag in enumerate("PN"):
-        pair("X101"+str(i+1),"S0_"+tag,"PORT_"+tag,value="J101."+str(i+1)+" captive")
+        pair("X101"+str(i+1),"JBAT_"+tag,"PORT_"+tag,value="J101."+str(i+1)+" captive")
         p(7840+i,"PORT_"+tag,"J101."+str(i+1))
-        cable("S0_"+tag,10,35,"breaker")
-        cable("PORT_"+tag,10,65,"breaker")
-        cable("JBAT_"+tag,10,85,"boot",note="Protected force with 22 AWG branch takeoff")
-    p(7847,"RELEASE_24","X3120.A1")
-    p(7848,"RELEASE_K","X3120.A2")
-    item("S0 terminals","C3-3120-TABS","Four insulated power and two release terminations for exact T1 variant")
+        cable("PORT_"+tag,10,65,"battery")
+        cable("JBAT_"+tag,10,85,"boot",note="No takeoff before R9670")
     item("JBAT lock","C3-BOOT-12","One shrouded slide, indexed post adapter, twelve-way withdrawal and interlock")
 
 
@@ -258,74 +246,27 @@ def clips():
     item("Breakout","C3-CLIP-SLEEVE","Sleeve, sealed split and strain relief for one force plus five sense",2)
 
 
-def launch():
-    sheet("Launch","Detached wake bank and mechanical witnesses",
-          "S9672 spring-centres    •    CHARGE 2–3 and 5–6    •    FIRE 2–1 and 5–4    •    Prove zero and actual break before transferring")
-    block("Fused charge   /   maximum 28 V switch","Two independent hot-body cutouts.",
-          "Power D9667 precedes R9671.", "The charge return never touches PORT_N here.")
-    for j,(src,nxt,dest) in enumerate([("CHARGE_D","CHG_TP","CHG_P"),("JBAT_N","CHG_TN","CHG_N")]):
-        r=9671+j
-        resist(r,"68R   /   25 W",src,nxt,"RH02568R00FE02","Chassis charge limit")
-        cutoff(r,nxt,dest,"Charge body "+str(r))
-        cable(dest,22,90,"charge")
-    add("S9672","Selector","(ON)   OFF   (ON)","7205SYZQE","FIRE+ COM+ CHG+ FIRE- COM- CHG-",
-        ["FIRE_P","STORE_P","CHG_P","FIRE_N","STORE_N","CHG_N"])
-    p(7845,"FIRE_P","S9672.1")
-    p(7846,"FIRE_N","S9672.4")
-    cable("FIRE_P",20,90,"fire")
-    cable("FIRE_N",20,90,"fire")
-    block("Independent floating bank","Both positives go only to the centre pole.",
-          "Bleed remains in every selector position.", "R9668, D9668 and D9683 are on Power.")
-    for j in range(2):
-        cap(9671+j,"2700 µF   /   35 V","STORE_P","STORE_N","EEU-FS1V272",positive=True)
-    resist(9673,"22k   /   bleed","STORE_P","STORE_N","MRS25000C2202FCT00")
-    # Removing the key mechanically isolates the selector and closes the dump.
-    button(9674,"STORE_P","DUMP","Key out",nc=True)
-    resist(9674,"330R   /   5 W","DUMP","STORE_N","AC05000003300JAC00")
-    block("Four actuators on the raw reference","A key alone cannot prove polarity.",
-          "S0 position and both contact gaps differ.", "Permit STROKE only after PG_RAW is high.")
-    add("S9681","Cam","Correct key",D2,"COM NC NO","ARM_FEED NC KEYED")
-    add("S9682","Cam","S0 travel",D2,"COM NC NO","ARM_FEED LEVER_OFF LEVER_ON")
-    add("S9683","Cam","True centre",D2,"COM NC NO","ARM_FEED NC CENTER")
-    add("S9684","Cam","Late stroke",D2,"COM NC NO","ARM_FEED NC STROKE")
-    for j,s in enumerate(["ARM_FEED","KEYED","LEVER_OFF","LEVER_ON","CENTER","STROKE"]):
-        p(7849+j,s,["S9681.1","S9681.3","S9682.2","S9682.3","S9683.3","S9684.3"][j])
-    item("Launch latch","C3-BREAK-2","Captive selector gate, spring, four cam followers, dump and S0 interlock")
-    item("Start bank","C3-FS-PAIR","Insulating two-can holder and strain-free solder sleeves")
-    item("Chassis RH","C3-RH025-MOUNT","One cooled body clamp, insulated posts and pair of fasteners",5)
-
-
-def profile():
-    sheet("Profile","Physical current limit, pilot role and thermal cut",
-          "One high profile trial only    •    A zero setting mechanically removes the battery boot and excludes the selector    •    S02 pilot custody independent of cap")
-    block("B7 key   /   raw side","Only five electrical codes remain.",
-          "Captive key on a dedicated keyed shell.", "No retained BIAS, drive or legacy cold start.")
-    for j,signal in enumerate(["REF3","KEY_RETURN","OC_K","RAW_UV","RAW_OV"]):
-        p(7856+j,signal,"J9680."+str(j+1))
-    add("J9680","Plug","Profile   /   fixed","SMR-06V-B","REF3 N OC UV OV BLOCK","REF3 KEY_RETURN OC_K RAW_UV RAW_OV NC")
-    add("J9681","Plug","Profile   /   key","SMP-06V-BC","REF3 N OC UV OV BLOCK","KEY_REF KEY_N KEY_OC KEY_UV KEY_OV NC")
-    for j in range(1,6):
-        joints.append(("J9680."+str(j),"J9681."+str(j),"profile"))
-    item("Profile contact M","SYM-001T-P0.6","Fixed SM series crimp",5)
-    item("Profile contact F","SYF-001T-P0.6","Captive current key crimp",5)
-    block("High trial code","0 Ω is maximum trial, never zero energy.",
-          "An open code must deny the raw release.", "The H key profile and battery remain unapproved.")
-    pair("W9680","KEY_REF","KEY_OC",value="0R   /   high code")
-    resist(9681,"21k5 0.1%","KEY_UV","KEY_N","PTF5621K500BYEK")
-    resist(9682,"2k 0.1%","KEY_OV","KEY_REF","PTF562K0000BYEK")
+def start():
+    sheet("Start","Momentary power and pilot selection",
+          "Press START to energize control power only    •    PB9 maintains AUX_HOLD    •    No automatic close on boot or restart")
+    block("Local START","Normally open momentary contact.",
+          "Switches the remote input to PGND.", "Verify actual contact load and leakage.")
+    button(9672,"START_N","START_RETURN","Momentary START",code="D2F-01")
+    p(7845,"START_N","S9672.1")
+    p(7846,"START_RETURN","S9672.3")
+    item("Start actuator","C3-START-PLUNGER","Insulated return-spring operator, position and overtravel pending")
+    block("Pilot appointment","The pilot alone precharges a dark bus.",
+          "The physical key selects the clock master.", "No grant from a key on its own.")
     add("S9685","Cam","Pilot appoint",D2,"COM NC NO","WET MEMBER_OK PILOT_OK")
     c(31200,"MEMBER_OK","S9685.2")
     c(7650,"PILOT_OK","S9685.3")
-    item("Captive raw key","C3-H-KEY","Polarized key carrier, insulation and mechanical zero shoulder")
     item("Pilot token","C3-PILOT","One physical S02 token in the assembled kit",group="Kit")
-    block("Three independent thermal elements","NC contacts drop PRE_COOL directly.",
-          "R414, R503 and R504 are already counted.", "A slow case sensor cannot stop a short pulse.")
-    p(7863,"THERM_FEED","TS414.1")
-    for n,a,b in [(414,"THERM_FEED","COOL_A"),(503,"COOL_A","COOL_B"),(504,"COOL_B","PRE_COOL")]:
+    block("Resistor thermal loop","Normally closed switches in series.",
+          "Loss of the loop drops FAULT_N.", "A slow case switch cannot clear a short.")
+    for n,a,b in [(414,"TH2","COOL_A"),(503,"COOL_A","COOL_B"),(504,"COOL_B","TH3")]:
         cutoff(n,a,b,"R"+str(n)+"   /   NC")
-    p(7864,"PRE_COOL","TS504.2")
-    for n,where in [(9668,"FIRE"),(9683,"Bias"),(414,"Local")]:
-        item("Pair R"+str(n),"C3-RH025-PAIR",where+" chassis pair to both numbered Power lands, two 20 AWG leads, 90 mm each")
+    for n in (414,503,504):
+        item(f"Pair R{n}","C3-RH025-PAIR","Chassis resistor lead pair to Power, two 20 AWG leads, 90 mm each")
 
 
 def controls():
@@ -370,16 +311,18 @@ def controls():
     block("Heat withdrawal","Monitor fuse holders separately.",
           "Trips open the hard veto, never auto-rearm.", "Release temperature and location are provisional.")
     nodes=["LOCAL_NC","TH1","TH2","TH3","TH4","TH5","FAULT_N"]
-    for j,s in enumerate(["F501","F1101","S0","Spreader","C502","P2 socket"]):
+    for j,s in enumerate(["F501","F1101",None,"Spreader","C502","P2 socket"]):
+        if s is None:
+            continue  # TH2 to TH3 is the three-resistor thermal chain.
         cutoff(9410+j,nodes[j],nodes[j+1],s+"   /   NC")
     c(7601,"FAULT_N","TS9415.2")
-    item("Thermal clips","C3-THERM-FIX","Independent dielectric case clamp, steel keeper and insulation",11)
+    item("Thermal clips","C3-THERM-FIX","Independent dielectric case clamp, steel keeper and insulation",8)
     item("Panel restraint","C3-PANEL-GUARD","Service-key capture, separate E-stop ring, hinge and captive screw")
 
 
 def fuses():
     sheet("Branches","Two external cartridges and permanent tee",
-          "Power OUT_F → FH501 deep → BUS_TAP → FH1101 deep at TEE_F → Power pair B → P1    •    No circuit may bypass either link")
+          "Power OUT_F → FH501 deep → BUS_TAP → FH1101 deep at TEE_F → J7843 → J7844 → P1    •    No circuit may bypass either link")
     for j,(n,port,wire) in enumerate([(501,7842,"OUT_F"),(1101,7843,"TEE_F")]):
         block("FH"+str(n)+"   /   external bay","0031.1631 socket and 0031.1613 carrier.",
               "Tabbed ends require captive insulation.", "Use guarded access for both terminal checks.")
@@ -403,12 +346,7 @@ def fuses():
     cable("BUS_TAP_2",14,65,"export")
     cable("P1",14,120,"export",1,"Branch to permanent hot tee")
     cable("J104_N",14,120,"export",note="W9601 passes through L32010, no added contact")
-    block("Front checks and guarded socket","Separate limited departures from all four tabs.",
-          "Check case, P2 and each actual island.", "Require open-lead test and rebound observation.")
-    for j,node in enumerate(["OUT_F","BUS_TAP_1","BUS_TAP_2","TEE_F","STORE_P","STORE_N","JBAT_N","CHG_TN"]):
-        for k in range(2):
-            resist(9500+2*j+k,"330k 1%",[node,f"DEAD{j}"][k],[f"DEAD{j}",f"TAB{j}"][k],
-                   "MRS25000C3303FCT00","At terminal, two series protected service resistors")
+
 
 def pp(name):
     item(name+" red","1327FP","PP finger-proof housing for red high side")
@@ -504,17 +442,6 @@ def tail():
 
 
 def transfers():
-    sheet("Evidence","Limited test and handover conductors",
-          "Eleven supplementary direct links    •    Only 3V3/PGND signals    •    Returns on the signed Control grounds    •    No force current")
-    for i,net in enumerate("L_BIAS B_BIAS L_PLUS B_PLUS L_MINUS B_MINUS D_REVERSE B_REVERSE L_LOAD B_LOAD EQ_REQ".split()):
-        n=31700+i
-        if i in (0,4,8):
-            block(["Cold and positive signs","Release and reverse signs","Burden and equalization outputs"][i//4],
-                  "C1 Power and C2 Control pads on one wire.",
-                  "Proof inputs pull down at the receiver.", "Use the two native child drawings for logic.")
-        p(n,net,f"Control.J{n}.1")
-        c(n,net,f"Power.J{n}.1")
-        cable(net,26,80,"arm evidence")
     for i,(tag,high,low,through) in enumerate([("AP2","AC_P2","P2","AP2_METAL"),
                                             ("BOND","J104_N","P2","J104_N"),
                                             ("ARF","AC_REF","CLK_R_A","ARF_METAL")]):
@@ -544,36 +471,16 @@ def transfers():
     item("Pulse installation","C3-T-BOOT","Individual insulating compartment and pair restraint",3)
 
 
-def service():
-    sheet("Checks","Protected dead tests   /   closed covers",
-          "No common or fitted meter    •    Contacts have separate limited leads    •    Check case and all energy sources independently")
-    for j in range(22):
-        if j in (0,7,14):
-            block(["Power   /   1 to 7","Power   /   8 to 14","External tabs and launch bank"][j//7],
-                  "Live-dead-live and positive lead proving.","Read against each relevant return and case.","A low reading alone proves no isolation.")
-        ref="J"+str(31850+j)
-        if j<14:
-            net=tables["Power"][f"J{31800+j}.1"]["Net"]
-            p(31800+j,net,ref+".1")
-        else:
-            net="TAB"+str(j-14)
-        add(ref,"Jack",net,"C3-CHECK-2","TEST",net,"Single insulated 2 mm test well with recessed contact")
-        cable(net,26,120,"service")
-    item("Test block","C3-CHECK-DOOR","Keyed insulating shutter and separate legends, no common return")
-
-
 def build():
     board_pairs()
     battery()
     clips()
-    launch()
-    profile()
+    start()
     controls()
     fuses()
     trunk()
     clocks()
     transfers()
-    service()
     tail()
     for which,rows in tables.items():
         missing={(which,pad) for pad in rows}-set(board)-set(locally)
