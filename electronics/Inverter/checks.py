@@ -40,18 +40,18 @@ def verify(b):
         "HEALTH_R":"J9106.S8 R9115.2 U9121.3 J9209.1",
         "END_SHUNT":"R9117.2 U9121.4",
         "DC_IN":"S9151.12 R9116.1 J9223.1","DOCK_R":"J9106.S10 R9116.2 J9211.1",
-        "RC1":"INV90001.R1 J402.1 K90002.3 K90002.5 K90004.3 K90004.5 J9253.1",
-        "RC2":"INV90001.R2 J402.2 K90002.4 K90002.6 K90004.4 K90004.6 J9254.1",
-        "OEM_L":"INV90001.L J90002.1 QF90001.1","OEM_N":"INV90001.N J90002.2 QF90001.3",
-        "SRC_L":"QF90001.2 R30000.1 R30100.1 U3100.1 J9255.1",
-        "LA":"K90005.7 U3100.2","NA":"K90005.9 U3110.2","LB":"K90005.8 K90006.7","NB":"K90005.10 K90006.9",
-        "L_OUT":"K90006.8 J90001.1 R30200.1 R30300.1 R30400.1 J9257.1",
-        "PE_HEAD":"INV90001.PE INV90001.FG J90002.3 W90001.1 PE90001.1 R3301.2 J9259.1"}
-    def amplifier(n):
-        return f"R{10*n+5}.2 C{10*n+8}.2 U{n}.2 U{n}.7 U{n}.8 "+" ".join(f"C{10*n+i}.2" for i in range(4,8))
-    exact["PE"]="W90001.2 J90001.3 R3302.1 J9260.1 "+amplifier(3040)+" "+amplifier(3050)
-    exact["SRC_N"]="QF90001.4 U3110.1 J9256.1 "+amplifier(3000)+" "+amplifier(3010)
-    exact["N_OUT"]="K90006.10 J90001.2 R30500.1 J9258.1 "+amplifier(3020)+" "+amplifier(3030)
+        "OEM_L":"INV90001.L J9301.1 QF90001.1","OEM_N":"INV90001.N J9301.2 QF90001.3",
+        "LOAD_L":"QF90001.2 J9302.1","LOAD_N":"QF90001.4 J9302.2",
+        "PE_HEAD":"INV90001.PE INV90001.FG J9301.3 W90001.1 PE90001.1",
+        "PE_LOAD":"W90001.2 J9302.3",
+        "Y_OFF":"S90010.NC J9237.1 R3247.1 U3255.1",
+        "Y_ON":"S90010.NO J9238.1 R3248.1 U3255.3"}
+    assert b["INV90001.R1"]==b["INV90001.R2"]==X
+    assert not set(b.wires)&{"J402","K90002","K90004","K90005","K90006","U2602","U2612","U2623","S2632"}
+    assert b.models["J9301"]=="HBL5266C" and b.models["J9302"]=="HBL5269C"
+    # AC and PE are field-only. Reject any hidden PCB sensing or return wire.
+    for net in ("OEM_L","OEM_N","LOAD_L","LOAD_N","PE_HEAD","PE_LOAD"):
+        assert all(not b.footprints[x.split(".")[0]] for x in b.points(net))
     for name,points in exact.items():
         b.require(name,points,only=True)
     b.require(G,"K2102.2 J9106.P2 J9191.1 NT91001.1 U2501.3")
@@ -70,24 +70,32 @@ def verify(b):
     pins(b,"U2502","AUX_REV AUX_REV B_GATE EF_DRV AUX_F UVLO OVP P2 DVDT ILIM NC NC NC BRICK_GO PGTH BRICK_GO AUX_OUT AUX_OUT NC NC NC NC NC NC P2")
     pins(b,"Q2502","EF_DRV AUX_F B_GATE")
     pins(b,"Q2503","BRICK_GO P2 EN_Q_N")
-    # The folded gates retain channel separation and both service polarities.
+    # Both raw deadlines are in both hard clears, with separate execution inhibits.
     for j,key in enumerate("AB"):
-        for r in [2602+10*j,2802+10*j]:
-            assert b.models[f"U{r}"]=="SN74LVC2G14DCKR"
-        pins(b,f"U{2602+10*j}",f"PULSE_{key} P2 MIN_{key} LONG_{key} V3V3 FALL_{key}")
-        pins(b,f"U{2802+10*j}",f"AC_{key}_N P2 RC_{key}_N REMOTE_{key} V3V3 OPEN_{key}")
-    assert b.models["U3074"]=="SN74LVC1G02DCKR" and b.models["U3131"]=="SN74LVC00APWR"
-    pins(b,"U3074","LIMIT_A LIMIT_B P2 TEST_BOTH V3V3")
-    pins(b,"U3131","VO_A_UP LOAD_MINUS REV_POS_N VO_B_DN LOAD_PLUS REV_NEG_N P2 "
-         "BACKFEED REV_POS_N REV_NEG_N POLARITY_OK BACKFEED BACKFEED V3V3")
-    pins(b,"TP3130","BACKFEED")
-    assert b["U2640.3"]=="INV_REQ" and b.points("NO_INV")=={"U2640.4","U2642.2","U2822.6"}
-    pins(b,"U2822","MATCHED P2 BLEED_LIT LOAD_TEST V3V3 NO_INV")
+        n=2600+10*j
+        assert b.models[f"U{n}"]==b.models[f"U{n+1}"]=="LTC6993IS6-2#TRMPBF"
+        pins(b,f"U{n}",f"WATCH_{key} P2 T{n}_SET T{n}_DIV V3V3 PROGRESS_{key}")
+        pins(b,f"U{n+1}",f"PULSE_{key} P2 T{n+1}_SET T{n+1}_DIV V3V3 RECENT_{key}")
+        pins(b,f"R{90087+14*j}",f"PROGRESS_{key} EXEC_{key}")
+        pins(b,f"R{90086+14*j}",f"ARMED_{key} DC_ARM_{key}")
+        pins(b,f"U{2651+10*j}",f"HEALTH_OK LINE_OK DOCK_OK EXEC_{key} RECENT_A RECENT_B P2 - NC NC V_OK NRST NC V3V3")
+    assert b["U2202.42"]==X and b.pin_types["U2202"]["30"]=="output"
+    pins(b,"U2670","DC_ARM_A P2 DC_ARM_B DC_DEMAND V3V3 LOAD_REQ")
+    assert b.models["U2670"]=="SN74LVC1G11DCKR"
+    b.require("LOAD_REQ","U2202.30 R22030.1 U2640.1 U2670.6",only=True)
+    assert b["R22030.2"]==G and ohms(b.values["R22030"])==10000
+    pins(b,"U2822","MATCHED P2 BLEED_LIT LOAD_TEST V3V3 OFF_ONLY")
+    pins(b,"U3256","OEM_ON NOT_OFF ON_ONLY OEM_OFF NOT_ON OFF_ONLY P2 NO_CONTACT NOT_OFF NOT_ON ON_LIVE ON_ONLY DC_READY V3V3")
+    pins(b,"U3258","MISSING P2 NO_CONTACT NC V3V3 V3V3")
+    pins(b,"U2777","PIN_DEAD PIN_DEAD V5 DEAD_LO PIN_V PIN_V DEAD_HI OEM_MIN PIN_V PIN_V CLIP_HI P2 PIN_LIVE PIN_LIVE")
+    for n,name in [(3060,"BASE_HALF"),(3062,"DEAD_LO"),(3064,"DEAD_HI"),(3068,"CLIP_HI")]:
+        pins(b,f"R{n}",f"REF3 {name}")
+        pins(b,f"R{n+1}",f"{name} P2")
     pins(b,"U2103","V_BUS I_SRC I_LOAD I_AUX NC NC P2 CS_N ADC_DI ADC_DO SCLK P2 REF3 V3V3")
     pins(b,"U2130","REF3 P2 VETO_DIV V_OK V5")
     pins(b,"U2201","V3V3 P2 H_TX NC H_RX NC NC P2 CLK_R_ISO CLK_R_ISO ISO5 CANL CANH NC CLK_R_ISO ISO5")
-    pins(b,"U2450","POS_GO PRE_GO RC_A_BOT AC_A_BOT P2 P2 P2 P2 COM_A NC NC NC AC_A_K RC_A_K PRE_K POS_K")
-    pins(b,"U2451","NEG_GO MAIN_GO RC_B_BOT AC_B_BOT P2 P2 P2 P2 COM_B NC NC NC AC_B_K RC_B_K MAIN_K NEG_K")
+    pins(b,"U2450","POS_GO PRE_GO P2 P2 P2 P2 P2 P2 COM_A NC NC NC NC NC PRE_K POS_K")
+    pins(b,"U2451","NEG_GO MAIN_GO P2 P2 P2 P2 P2 P2 COM_B NC NC NC NC NC MAIN_K NEG_K")
     for j,key in enumerate("AB"):
         pins(b,f"D{2450+j}",f"COM_{key} ACT12")
         pins(b,f"U{2430+j}",f"{key}_EN {key}_PX V3V3 P2 {key}_SRC {key}_MID {key}_HIGH {key}_DRV")
@@ -95,8 +103,6 @@ def verify(b):
             ref=f"Q{98705+4*j+k}"
             assert b.models[ref]=="IPT015N10N5ATMA1"
             pins(b,ref,f"{key}_G{k} "+(f"{key}_SRC "*7))
-        pins(b,f"K{90002+2*j}",f"RC_{key}_H RC_{key}_K RC1 RC2 RC1 RC2 FLOAT_{key} RC_{key}_MID RC_{key}_MID RC_{key}_LAST")
-        pins(b,f"K{90005+j}",f"AC_{key}_H AC_{key}_K FLOAT_{key} AC_{key}_MID AC_{key}_MID AC_{key}_LAST")
         n=2700+20*j
         pins(b,f"U{n}",f"LED{n} LED{n}_K INV_C GAP_{key}_PICK")
         assert b[f"U{n+1}.7"]=="INV48_P"
@@ -123,16 +129,6 @@ def verify(b):
             guard=2150+2*j+i
             b.require(wire,f"R{n}.{2+i} F{guard}.1",only=True)
             assert b.models[f"F{guard}"]=="0324001.MXP" and b[f"F{guard}.2"]==wire+"_F"
-    for i,base in enumerate(("VS_A","VS_B","VO_A","VO_B","V_LE","V_NE")):
-        n=3000+10*i
-        source,ret=[("SRC_L","SRC_N"),("SRC_L","SRC_N"),("L_OUT","N_OUT"),("L_OUT","N_OUT"),
-                    ("L_OUT","PE"),("N_OUT","PE")][i]
-        for k in range(5):
-            ref=f"R{10*n+k}"
-            assert ohms(b.values[ref])==442000 and b[ref+".1"]==source
-            source=b[ref+".2"]
-        assert b[f"U{n}.6"]==source==b[f"R{10*n+5}.1"]
-        assert b[f"U{n}.7"]==ret and b[f"U{n}.14"]=="AC_DIAG"
     # Explicit test for placing a summing junction on the upstream amplifier output.
     for ref,mpn in b.models.items():
         if mpn!="OPA388IDBVR":
@@ -147,8 +143,9 @@ def verify(b):
         assert len(set(nodes))==4 and b[ref+".1"] in nodes,(ref,nodes)
     assert b.models["INV90001"]=="NTS-450-148GFCI" and b.models["QF90001"]=="2CDS272337R0064"
     assert b.models["U2202"]=="STM32G474RET6" and "U2101" not in b.wires
-    revised={4:"INV_D",23:"OUT_V_ADC",24:"COLD_OK",25:"OUT_I_ADC",34:"END_REQ",
-             38:"GAPS_VALID",39:"PAIR_PROOF",40:"TRANSFER_D",41:"DC_READY",55:"LOAD_FIELD",59:"AC_D",60:"A_PROVED"}
+    revised={2:"OFF_ONLY",4:"ON_ONLY",24:"COLD_OK",34:"END_REQ",
+             38:"GAPS_VALID",39:"PAIR_PROOF",40:"TRANSFER_D",41:"DC_READY",58:"RECENT_A",62:"RECENT_B",
+             **dict.fromkeys([23,25,33,35,36,37,42,43,44,55,59,60],X)}
     b4={int(k):n for row in rows(ROOT/"verification/distributed/startup/Pins.csv") if row["device"]=="U2202"
         for k,n in zip(row["pins"].split(),row["nets"].split())}
     assert len(b4)==64 and b.wires["U2202"]=={str(k):revised.get(k,n) for k,n in b4.items()}
@@ -165,19 +162,22 @@ def mutation_test(b):
     for point,net,label in [
             ("U2201.10",G,"CAN return bridge"),("U2744.4",G,"Negative challenge bypass"),
             ("R21303.1","SUM_HI","Comparator reference shorted to collector"),
-            ("R30010.2","VS_A_M","Differential summing junction alias"),
+            ("R3068.2","PIN_V","DC clipping reference lost"),
             ("J9106.S11","CLK_A","Clock injection"),("U9121.4","HC_IN","Active code bypass"),
-            ("K90005.8","L_OUT","Bypassed second line cut"),("K90006.9","NA","Cut neutral bypass"),
+            ("J9302.1","OEM_L","Bypass breaker line"),("J9302.2","OEM_N","Bypass breaker neutral"),
             ("W90001.2",G,"Earth tied to P2"),("K2403.2","FEED_P","Direct uncontrolled bypass"),
             ("U2202.40","LOCK_OK","Stale precharge map"),("U2707.3",V,"False dwell"),
             ("U2451.9","ACT12","Reduced release clamp"),("Q98711.1","A_G1","Shared driver"),
             ("U2775.7",G,"Meter bridges return"),("F2111.2","BUS48","Fuse bypass"),
             ("U2103.3","I_AUX","Meter sign and order"),
-            ("U2602.3","MIN_B","Crossed pulse timers"),("U2612.1","PULSE_A","Lost RUN B"),
-            ("U2802.1","RC_A_N","False AC mirror"),("U2812.3","RC_A_N","Shared remote witness"),
-            ("U2822.6",V,"Inverter request ignored during bypass proof"),
-            ("U3074.2","LIMIT_A","Single comparator proves both"),
-            ("U3131.10","REV_POS_N","Reverse quadrant bypass"),("U3131.13",G,"Stuck polarity grant")]:
+            ("U2601.1","PULSE_B","Crossed RUN timers"),("U2611.1","PULSE_A","Lost RUN B"),
+            ("U2651.6","RECENT_A","Missing B expiry on arm A"),("U2661.5","RECENT_B","Missing A expiry on arm B"),
+            ("R90101.1","PROGRESS_A","Shared execution renewal"),("U2202.12","PULSE_B","Wrong raw capture pin"),
+            ("U2822.6",V,"OFF ignored during bypass proof"),("U3258.3",G,"No travel timeout"),
+            ("J9302.3","LOAD_N","Earth tied to neutral"),("INV90001.R1",G,"Remote tied to return"),
+            ("U2670.6",V,"Bypass master request"),("R22030.2",V,"Load request defaults high"),
+            ("U2670.1","DC_ARM_B","Single local arm"),("U2202.30","END_REQ","S7 used as DC grant"),
+            ("U3256.13",V,"Early manual switch acceptance"),("U3255.1","Y_ON","Reversed yoke")]:
         r,i=point.split(".")
         old=b.wires[r][i]
         assert old!=net

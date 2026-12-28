@@ -1,13 +1,12 @@
-Time_ms,Event,END_A,END_B,ARMED_A,ARMED_B,NEG_GO,POS_GO,FEED_GO,A_EN,B_EN,PRE_GO,MAIN_GO,DC_READY,INV_OK,AC_ARM_A,AC_ARM_B,AC_A_BOT,AC_B_BOT,LOAD_FIELD
-301.000,Power and quiet input only,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
-301.152,Monitor challenge and ordered pair,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
-301.172,One powered receipt before epoch 1988,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
-422.172,Attended negative command,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0
-512.172,Probe withdrawn and decayed,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0
-555.172,Both electronic barriers energized,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0
-556.172,Temporary resistance only,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0
-3677.172,Two residual dwells,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0
-4042.172,"Loaded bypass accepted, OEM switch off",1,1,1,1,1,1,1,1,1,0,1,1,0,0,0,0,0,0
-13590.171,"Isolated source and mirrors, no outlet",1,1,1,1,1,1,1,1,1,0,1,1,1,0,0,0,0,0
-13663.171,"First mirror released, outlet quiet",1,1,1,1,1,1,1,1,1,0,1,1,1,1,1,1,0,0
-13794.504,Hypothetical admitted resistive load,1,1,1,1,1,1,1,1,1,0,1,1,1,1,1,1,1,1
+Time_ms,Event,END_A,END_B,ARMED_A,ARMED_B,LOAD_REQ,DC_DEMAND,NEG_GO,POS_GO,FEED_GO,A_EN,B_EN,PRE_GO,MAIN_GO,DC_READY,OFF_ONLY,ON_ONLY,ON_LIVE
+301.000,Manual OFF and passive state only,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0
+301.160,Raw RUN edges and assumed valid execution,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0
+301.180,One powered receipt before epoch 1988,1,1,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0
+421.180,START arms local path only. Wait for S03,1,1,1,1,0,0,0,0,0,0,0,0,0,0,1,0,0
+422.682,Fresh S03 permission. Negative command only,1,1,1,1,1,1,1,0,0,0,0,0,0,0,1,0,0
+512.682,Probe withdrawn and decayed,1,1,1,1,1,1,1,1,0,0,0,0,0,0,1,0,0
+555.682,Both electronic barriers energized,1,1,1,1,1,1,1,1,1,1,1,0,0,0,1,0,0
+556.682,Temporary resistance only,1,1,1,1,1,1,1,1,1,1,1,1,0,0,1,0,0
+3677.682,Two residual dwells,1,1,1,1,1,1,1,1,1,1,1,1,0,0,1,0,0
+4042.682,"Loaded bypass accepted, OEM switch off",1,1,1,1,1,1,1,1,1,1,1,0,1,1,1,0,0
+5047.682,Manual ON after a 5 ms break. No AC or load proof,1,1,1,1,1,1,1,1,1,1,1,0,1,1,0,1,1

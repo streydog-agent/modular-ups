@@ -1,5 +1,5 @@
 Baseline_table,Assembly,Refs,In_H_by_name,Other_refs,Disposition,State
-head/results/Hosts,AC1,110,110,,"INV90001 guarded GFCI, QF90001, K90005 K90006 and six voltage channels",HOLD
+head/results/Hosts,AC1,110,110,,"INV90001 GFCI plus QF90001, no AC control overlay",HOLD
 head/results/Hosts,Access,2,0,WIT-A WIT-B,No remote release. Retain independent physical custody through loss,HOLD
 head/results/Hosts,Bank,34,34,,Six individually protected 10 mF stores on inverter only,HOLD
 head/results/Hosts,Brake,21,21,,"Delete head dump. Verify local OVPA, withdrawal and containment",HOLD
@@ -12,7 +12,7 @@ head/results/Hosts,H1,43,27,J9106 J93011 J94009 U92002 U92004 U92006 U92008 U920
 head/results/Hosts,HeadBias,10,10,,F2501 U2502 U2501 U2530 from protected BUS48 before appliance,HOLD
 head/results/Hosts,HeadIO,73,67,X98602 X98605 X98606 X98610 X98614 X98615,Direct U2202 and analog witnesses without status hubs,HOLD
 head/results/Hosts,HeadOV,265,259,X98800 X98801 X98802 X98803 X98850 X98853,U2130 plus independent local station protection. No remote trip cards,HOLD
-head/results/Hosts,HeadZero,92,92,,"Individual capacitor access, U2775 appliance and isolated AC channels. No unlock token",HOLD
+head/results/Hosts,HeadZero,92,92,,Keep individual capacitor access and U2775 DC measurement. No AC extinction proof,HOLD
 head/results/Hosts,Integration,13,13,,Replace complete mechanical set. No release or reuse of old placement,HOLD
 head/results/Hosts,Loops,61,61,,"J9106 S3 to S10 only. C2 drives. S7 powered shunt, S9 passive",HOLD
 head/results/Hosts,Panel,17,17,,"Guarded manual demands, stop, seat and lock contacts. Remove shared display",HOLD
@@ -27,19 +27,19 @@ interfaces/Pins,Carrier,7,0,J9001 J9002 J9003 J9004 J9005 R2504 U2501,"Retire co
 interfaces/Pins,Collector,56,36,F2501 J106 J2104 J2105 J2120 J2121 J2122 J401 K2501 Q90001 Q90002 Q90003 Q90004 R2501 R90001 R90006 TP90001 TP90002 TP90003 W2401,R2101 R2102 R2501 F2101 F2401 F2501. Remove obsolete K2501 input selection,HOLD
 interfaces/Pins,Guardian,108,80,C90067 C90068 C90069 C90070 C90071 C90072 C90086 C90087 C90088 C90089 C90090 C90091 L90005 L90006 R90086 R90087 R90090 R90091 R90092 R90100 R90101 R90104 R90105 R90106 U90042 U90043 U90060 U90061,"Dual physical RUN receipts, renewal and retained local permissions",HOLD
 interfaces/Pins,HeadBias,101,10,C90007 C90008 C90009 C90010 C90011 C90012 C90013 C90014 C90015 C90016 C90017 C90018 C90019 C90020 C90021 C90022 C90023 C90024 C90025 C90026 C90030 C90031 C90032 C90033 C90034 C90035 C90036 C90037 D3801 D90003 D90004 F2502 F2503 F3801 J2101 J2204 J2205 J2209 J2500 J2501 J2607 J2608 J3801 J3804 J3805 J405 K2502 L90001 L90002 R90011 R90012 R90013 R90014 R90015 R90016 R90017 R90018 R90019 R90020 R90021 R90022 R90023 R90024 R90025 R90026 R90027 R90028 R90029 R90030 R90034 R90035 R90036 R90037 TP90004 TP90005 TP90006 TP90007 TP90008 TP90009 TP90010 U2502 U3802 U90003 U90004 U90005 U90006 U90007 U90008 U90010 U90011 U90012,F2501 U2502 U2501 U2530 from protected BUS48 before appliance,HOLD
-interfaces/Pins,HeadZero,92,92,,"Individual capacitor access, U2775 appliance and isolated AC channels. No unlock token",HOLD
-interfaces/Pins,Inverter,3,0,J90001 U90071 U90072,"INV90001, J402, K90002 K90004 and external DC and outlet stages",HOLD
+interfaces/Pins,HeadZero,92,92,,Keep individual capacitor access and U2775 DC measurement. No AC extinction proof,HOLD
+interfaces/Pins,Inverter,3,0,J90001 U90071 U90072,INV90001 S90010 and external DC cuts. No remote or AC staging,HOLD
 interfaces/Pins,Loops,87,61,C90038 C90039 C90040 C90041 C90042 C90043 C90047 C90048 C90049 C90050 C90051 C90052 L90003 L90004 R90038 R90039 R90040 R90060 R90061 R90062 TP90019 TP90020 U90015 U90016 U90021 U90022,"J9106 S3 to S10 only. C2 drives. S7 powered shunt, S9 passive",HOLD
-interfaces/Pins,Meter,40,0,C90094 C90095 C90096 C90097 C90098 C90099 C90100 C90101 C90102 C90103 C90104 C90105 C90106 C90107 C90108 C90109 C90110 C90111 F90008 K90006 L90007 R90109 R90110 R90111 R90112 R90113 R90114 R90115 R90116 R90117 R90118 R90119 U90073 U90074 U90075 U90076 U90077 U90078 U90079 X90001,"Direct U2103 SPI, three signed shunts and two output waveform channels",HOLD
+interfaces/Pins,Meter,40,0,C90094 C90095 C90096 C90097 C90098 C90099 C90100 C90101 C90102 C90103 C90104 C90105 C90106 C90107 C90108 C90109 C90110 C90111 F90008 K90006 L90007 R90109 R90110 R90111 R90112 R90113 R90114 R90115 R90116 R90117 R90118 R90119 U90073 U90074 U90075 U90076 U90077 U90078 U90079 X90001,"Direct U2103 SPI, three signed shunts and bank voltage. Remove outlet waveform channels",HOLD
 interfaces/Pins,Panel,22,15,J2208 J2401 J2601 J3101 J3102 J3111 J3112,"Guarded manual demands, stop, seat and lock contacts. Remove shared display",HOLD
 Carrier/Pads,Carrier,7,0,J9001 J9002 J9003 J9004 J9005 R2504 U2501,"Retire common U2501, front leads and old R2504. New local supply at F2501",HOLD
 Supervisor/Parts,Supervisor,224,184,C2150 H2201 H2202 H2203 H2204 J2101 J2104 J2105 J2120 J2121 J2122 J2201 J2204 J2205 J2208 J2209 J2401 J2601 J2607 J2608 J3101 J3102 J3111 J3112 R2150 R2151 R2152 R2627 R2628 R3120 R3121 R3122 R3123 R3220 R3221 R3222 R3223 U2110 U2121 U2203,"U2202 endpoint only. Timing, election, sharing and local veto belong to C2",HOLD
 Supervisor/Parts detail,Supervisor,1,0,J2201,Isolated cold SWD lands only,HOLD
 Supervisor/Parts detail,Supervisor,3,0,J2204 J2205 U2203,No carrier supply. Local Input and Rails pages,HOLD
-Supervisor/Parts detail,Supervisor,2,0,J2208 J2601,S2630 S2631 S2632 manual demands,HOLD
+Supervisor/Parts detail,Supervisor,2,0,J2208 J2601,S2630 S2631 manual demands,HOLD
 Supervisor/Parts detail,Supervisor,4,0,J2607 J2608 R2627 R2628,U2600 U2610 independent execution deadlines,HOLD
 Supervisor/Parts detail,Supervisor,1,0,J2209,"U2201 on J9106 S1 S2, no debug trunk",HOLD
-Supervisor/Parts detail,Supervisor,12,0,J3101 J3102 J3111 J3112 R3120 R3121 R3122 R3123 R3220 R3221 R3222 R3223,Remove guard harness. Local GuardA GuardB and actuator returns,HOLD
+Supervisor/Parts detail,Supervisor,12,0,J3101 J3102 J3111 J3112 R3120 R3121 R3122 R3123 R3220 R3221 R3222 R3223,Retire custom AC harness. Keep protected field cord and permanent PE,HOLD
 Supervisor/Parts detail,Supervisor,1,0,J2401,K2101 K2102 K2401 and U2430 U2431,HOLD
 Supervisor/Parts detail,Supervisor,2,0,J2101 U2110,U2103 local SPI. Retire board handoff,HOLD
 Supervisor/Parts detail,Supervisor,4,0,J2120 J2121 J2122 U2121,Local R2101 R2102 R2501,HOLD

@@ -101,13 +101,12 @@ def cooling():
     pull(2584,"HOT_OK",val="3K3")
     tp(2584,"HOT_OK")
     for i,role in enumerate(["Opposed A","Opposed B","Bank vent area","F2101 lead","Precharge arms",
-                             "K2401 lug","AC contact group","Breaker ambient","OEM air intake"]):
+                             "K2401 lug"]):
         n=2585+i
         if i%3==0:
-            block(f"0{2+i//3}    "+["DC sinks and bank","Input and dock","Guarded AC"][i//3],
+            block(f"0{2+i//3}    "+["DC sinks and bank","Input and dock"][i//3],
                   *[f"TH{n+j}   "+r for j,r in enumerate(
-                      [["Opposed A","Opposed B","Bank vent area"],["Collector link","Precharge arms","K2401 lug"],
-                       ["AC relays","Breaker","OEM intake"]][i//3])])
+                      [["Opposed A","Opposed B","Bank vent area"],["Collector link","Precharge arms","K2401 lug"]][i//3])])
         v="TEMP"+str(n)
         res(n,"10K",V,v,precision=True)
         add("TH"+str(n),"10K NTC","NCP18XH103F03RB","Resistor_SMD:R_0603_1608Metric",
@@ -116,52 +115,26 @@ def cooling():
         if i%2:
             prev="TEMP"+str(n-1)
             cmp4(n,S,G,["HOT_LIMIT",prev,prev,"LOSS_LIMIT","HOT_LIMIT",v,v,"LOSS_LIMIT"],["HOT_OK"]*4)
-        elif i==8:
-            cmp2(n,S,G,"HOT_LIMIT",v,v,"LOSS_LIMIT","HOT_OK","HOT_OK")
-        tp(n,v)
 
 
 def run_channels():
-    sheet("Watch","Two progress strobes and pulse receivers",
-          "External limits are fallback timeouts only    •    U2202 must also verify width, phase, sequence, CAN freshness and watchdog service on actual execution")
+    sheet("Watch","Execution and raw RUN expiry",
+          "Capture both pulse edges at U2202 PA0 and PA1    •    Width, overlap, order, timing and freshness are firmware obligations    •    No programmable timer feed")
     for j,key in enumerate("AB"):
         n=2600+10*j
-        block(f"0{1+j}    Channel {key}","WATCH expiry 256 µs nominal.",
-              "RUN expiry 1730.56 µs nominal.",
-              "End of optical pulse is a positive edge.")
-        inv2(n+2,"PULSE_"+key,"MIN_"+key,"FALL_"+key,"LONG_"+key)
-        # Non-retriggerable wide outer pulse envelope. Time the end at the rising edge.
-        timer(n+3,"FALL_"+key,"MIN_"+key,0,"402K" if j==0 else "487K",once=True)
-        timer(n+4,"FALL_"+key,"MAX_"+key,0,"649K" if j==0 else "750K",once=True)
-        and3(n+6,"MAX_"+key,"LONG_"+key,"PULSE_"+"BA"[j],"WIDTH_"+key)
-        dff(n+7,"WIDTH_"+key,"PULSE_"+key,"NRST","SHAPE_"+key)
-        tp(n,"PROGRESS_"+key)
-    block("03    External expiry limits","Four separate timers outside U2202.",
-          "No periodic output from a peripheral may",
-          "substitute for a renewed execution witness.")
-    for j,key in enumerate("AB"):
-        n=2600+10*j
+        block(f"0{1+j}    Channel {key}","Execution expires after 256 µs nominal.",
+              "Rising RUN edge renews 1730.56 µs.",
+              "Recency alone cannot prove shape.")
         timer(n,"WATCH_"+key,"PROGRESS_"+key,2,"200K")
         timer(n+1,"PULSE_"+key,"RECENT_"+key,3,"169K")
-    sheet("Appointment","Ordering and local actions",
-          "Keep AC consent separate from cold reset, DC request and keyed RUN    •    Prior operator state cannot re-arm an occupied module")
-    block("01    Order and non-overlap","B starts within the A post-pulse window.",
-          "Hold an error until power-up qualification.",
-          "The CPU must check exact 10 and 12 µs widths.")
-    timer(2620,"PULSE_A","B_EARLY",1,"95K3",once=True)
-    timer(2621,"PULSE_A","B_LATE",1,"178K",once=True)
-    inv(2622,"B_EARLY","B_OPEN")
-    triples(2623,("B_OPEN","B_LATE","PULSE_A","ORDER_D"),
-            ("ORDERED","RECENT_B","SHAPE_B","RUN_FB_B"),
-            ("RECENT_A","SHAPE_A","SEPARATE","RUN_FB_A"))
-    dff(2624,"ORDER_D","FALL_B","NRST","ORDERED")
-    gate(2625,"PULSE_A","PULSE_B","SEPARATE",either=True)
-    tp(2620,"RUN_FB_A")
-    tp(2621,"RUN_FB_B")
-    block("02    Operator switches","Independent NO contacts and low defaults.",
-          "Reset is a veto, never a re-arm.",
-          "AC consent needs its own new edge.")
-    for j,name in enumerate(["START_REQ","RESET_REQ","AC_CONSENT"]):
+        tp(n,"PROGRESS_"+key)
+        tp(n+1,"RECENT_"+key)
+    sheet("Appointment","Attended DC and independent appliance switch",
+          "Physical OFF required at cold entry and throughout precharge    •    Manual ON only after DC_READY    •    A yoke is position feedback, never AC evidence")
+    block("01    Local controls","Both inputs default low. Reset vetoes.",
+          "Reset never clears consumed history.",
+          "Fresh DC edge only after powered S7.")
+    for j,name in enumerate(["START_REQ","RESET_REQ"]):
         n=2630+j
         signal(n,"ZBE101","W_"+name,name+"_KEY",ids=(13,14),pads="NO1 NO2",role=name)
         res(n*10,"1K",S,"W_"+name)
@@ -169,7 +142,7 @@ def run_channels():
         cap(n,"100n",name+"_KEY")
         chip(n,"SN74LVC1G17DCKR",DCK5,"NC A GND Y VCC",[X,name+"_KEY",G,name,V],
              inputs=(2,),out=(4,),supplies=(3,5))
-    block("03    Captive appliance and identity","Dedicated two-terminal coded bracket.",
+    block("02    Captive appliance and identity","Dedicated two-terminal coded bracket.",
           "No inferred DIP or serial identity.",
           "Use separate hands-on inspection before service.")
     add("S90009","D2F-01F-D3","D2F-01F-D3","","CradleKey","COM NC NO",["KEY_W",X,"KEY_RAW"],
@@ -188,30 +161,50 @@ def run_channels():
     tp(2635,"TAG_V")
 
 
+    block("03    Local appliance switch","External follower on intact OEM switch.",
+          "Break-before-make gap after DC_READY.",
+          "Test contact overlap, bounce and mismatch.")
+    add("S90010","D2F-01F-D3","D2F-01F-D3","","EquipmentKey","COM NC NO",
+        ["YOKE_SUPPLY","Y_OFF","Y_ON"],"Mechanical follower on the OEM switch. No electrical connection",
+        ids=("COM","NC","NO"))
+    res(3246,"1K",S,"YOKE_SUPPLY")
+    down(3247,"Y_OFF","2K2")
+    down(3248,"Y_ON","2K2")
+    invert(3255,("Y_OFF","NOT_OFF"),("Y_ON","NOT_ON"),("NOT_OFF","OEM_OFF"),
+           ("NOT_ON","OEM_ON"),("MISSING","TRAVEL_OK"))
+    two(3256,("OEM_ON","NOT_OFF","ON_ONLY"),("OEM_OFF","NOT_ON","OFF_ONLY"),
+        ("NOT_OFF","NOT_ON","NO_CONTACT"),("ON_ONLY","DC_READY","ON_LIVE"))
+    two(3257,("NOT_OFF","NOT_ON","NO_OVERLAP"),("OFF_ONLY","DC_READY","CAN_MOVE"),op="32")
+    # MR_N low resets immediately. Open CT gives 20 ms nominal travel tolerance.
+    chip(3258,"TPS3808G33DBVR",SOT+"SOT-23-6","RESET_N GND MR_N CT SENSE VDD",
+         ["MISSING",G,"NO_CONTACT",X,V,V],inputs=(3,5),supplies=(2,6),drain=(1,))
+    pull(3258,"MISSING")
+    tp(3258,"OFF_ONLY")
+    tp(3259,"ON_ONLY")
+
+
 def permission():
     sheet("Consent","Dominant veto and first powered receipt",
-          "Re-arm needs a fresh cold cycle    •    The S7 receipt never authorizes DC contactors    •    Each channel retains history across controller reset")
-    block("01    Positive inputs","No command or burden output may be above idle",
-          "at S7 entry. The final outlet has separate",
-          "load-specific permission and AC consent.")
-    invert(2640,("LOAD_REQ","NO_LOAD"),("INV_REQ","NO_INV"),("FEED_REQ","NO_FEED"),
-           ("PRE_REQ","NO_PRE"),("MAIN_REQ","NO_MAIN"),("LIMIT_CMD","NO_LIMIT"))
-    invert(2641,("AC_REQ_A","NO_AC_A"),("AC_REQ_B","NO_AC_B"),("START_REQ","START_N"),
-           ("AC_CONSENT","CONSENT_N"),("END_REQ","END_N"))
-    allof(2642,"NO_LOAD NO_INV NO_FEED NO_PRE NO_MAIN NO_AC_A NO_AC_B NO_LIMIT","QUIET")
+          "Re-arm needs a fresh cold cycle    •    S7 never authorizes DC contactors alone    •    Each channel retains history across controller reset")
+    block("01    Command idle","No outstanding load or feed request.",
+          "Both switch witnesses belong to the yoke.",
+          "They cannot prove actual AC state.")
+    invert(2640,("LOAD_REQ","NO_LOAD"),("START_REQ","START_N"),("FEED_REQ","NO_FEED"),
+           ("PRE_REQ","NO_PRE"),("MAIN_REQ","NO_MAIN"),("END_REQ","END_N"))
+    allof(2642,"NO_LOAD NO_FEED NO_PRE NO_MAIN","QUIET")
     block("02    Input groups","Verify each direct fault and missing proof.",
           "Physical return cannot depend on software.",
           "Coils require their own supply check.")
     allof(2644,"RAILS_OK V_OK I_OK BANK_OK AIR_OK HOT_OK STOP_N","HEALTH_OK")
-    allof(2646,"SEAT_OK LOCK_OK PROFILE_OK EARTH_OK KEY_OK","LINE_OK")
-    allof(2648,"AC_GUARD DC_SAFE COILS_OK GAP_DIAG","DOCK_OK")
-    block("03    Physical cut links","A new edge cannot recover an expired receipt.",
-          "Drive supplies use separate default-low links.",
+    allof(2646,"SEAT_OK LOCK_OK PROFILE_OK KEY_OK","LINE_OK")
+    allof(2648,"DC_SAFE COILS_OK GAP_DIAG CAN_MOVE NO_OVERLAP TRAVEL_OK","DOCK_OK")
+    block("03    Physical cut links","START arms only. Wait for a charged bank.",
+          "PB10 requires fresh S03 DC permission.",
           "Omitted links keep all downstream gates off.")
     for n,sig,sink in [(90086,"ARMED_A","DC_ARM_A"),(90100,"ARMED_B","DC_ARM_B"),
-                       (90087,"AC_AUTH_A","AC_ARM_A"),(90101,"AC_AUTH_B","AC_ARM_B")]:
-        res(n,"1K",sig,sink,omit=True,role="Open actuator permission, do not bridge")
-    for j,wire in enumerate(["DC_ARM_A","DC_ARM_B","AC_ARM_A","AC_ARM_B"]):
+                       (90087,"PROGRESS_A","EXEC_A"),(90101,"PROGRESS_B","EXEC_B")]:
+        res(n,"1K",sig,sink,omit=True,role="Open execution or actuator permission. Do not bridge")
+    for j,wire in enumerate(["DC_ARM_A","DC_ARM_B","EXEC_A","EXEC_B"]):
         down(2670+j,wire)
     and3(2670,"DC_ARM_A","DC_ARM_B","LOAD_REQ","DC_DEMAND")
     tp(2670,"HEALTH_OK")
@@ -230,10 +223,10 @@ def permission():
         # on the accepted Q edge, never from an autonomous clock.
         dual(n,("POR_"+key,"END_N","NRST","WAS_LOW_"+key,X),
              ("POR_"+key,V,"LIVE_"+key,X,"UNUSED_"+key))
-        allof(n+1,"HEALTH_OK LINE_OK DOCK_OK PROGRESS_"+key+" RUN_FB_A RUN_FB_B V_OK NRST","CLEAR_"+key)
+        allof(n+1,"HEALTH_OK LINE_OK DOCK_OK EXEC_"+key+" RECENT_A RECENT_B V_OK NRST","CLEAR_"+key)
         dff(n+5,"ENTRY_"+key,"END_REQ","CLEAR_"+key,"LIVE_"+key)
         triples(n+6,("LIVE_"+key,"END_REQ","CLEAR_"+key,"END_"+key),
-                ("QUIET","CONSENT_N","COLD_OK","DC_IDLE_"+key),
+                ("QUIET","COLD_OK","STOP_N","DC_IDLE_"+key),
                 ("END_"+key,"V_OK","CLEAR_"+key,"ARM_CLR_"+key))
         dff(n+7,"DC_IDLE_"+key,"START_REQ","ARM_CLR_"+key,"ARMED_"+key)
         tp(n,"END_"+key)
@@ -242,4 +235,4 @@ def permission():
           "Verify actual contact state before each action.")
     for j,key in enumerate("AB"):
         n=2650+j*10
-        allof(n+3,"UNUSED_"+key+" WAS_LOW_"+key+" QUIET START_N CONSENT_N COLD_OK","ENTRY_"+key)
+        allof(n+3,"UNUSED_"+key+" WAS_LOW_"+key+" QUIET START_N COLD_OK","ENTRY_"+key)

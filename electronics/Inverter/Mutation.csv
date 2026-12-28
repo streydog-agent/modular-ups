@@ -2,12 +2,12 @@ Pin,Native,Substituted,Fault,Result
 U2201.10,CLK_R_ISO,P2,CAN return bridge,Rejected
 U2744.4,INV48_N,P2,Negative challenge bypass,Rejected
 R21303.1,SUM_TH_HI,SUM_HI,Comparator reference shorted to collector,Rejected
-R30010.2,VS_A_SUM_M,VS_A_M,Differential summing junction alias,Rejected
+R3068.2,CLIP_HI,PIN_V,DC clipping reference lost,Rejected
 J9106.S11,NC,CLK_A,Clock injection,Rejected
 U9121.4,END_SHUNT,HC_IN,Active code bypass,Rejected
-K90005.8,LB,L_OUT,Bypassed second line cut,Rejected
-K90006.9,NB,NA,Cut neutral bypass,Rejected
-W90001.2,PE,P2,Earth tied to P2,Rejected
+J9302.1,LOAD_L,OEM_L,Bypass breaker line,Rejected
+J9302.2,LOAD_N,OEM_N,Bypass breaker neutral,Rejected
+W90001.2,PE_LOAD,P2,Earth tied to P2,Rejected
 K2403.2,INV48_P,FEED_P,Direct uncontrolled bypass,Rejected
 U2202.40,TRANSFER_D,LOCK_OK,Stale precharge map,Rejected
 U2707.3,DWELL_A,V3V3,False dwell,Rejected
@@ -16,11 +16,19 @@ Q98711.1,B_G2,A_G1,Shared driver,Rejected
 U2775.7,INV48_N,P2,Meter bridges return,Rejected
 F2111.2,CAN_1,BUS48,Fuse bypass,Rejected
 U2103.3,I_LOAD,I_AUX,Meter sign and order,Rejected
-U2602.3,MIN_A,MIN_B,Crossed pulse timers,Rejected
-U2612.1,PULSE_B,PULSE_A,Lost RUN B,Rejected
-U2802.1,AC_A_N,RC_A_N,False AC mirror,Rejected
-U2812.3,RC_B_N,RC_A_N,Shared remote witness,Rejected
-U2822.6,NO_INV,V3V3,Inverter request ignored during bypass proof,Rejected
-U3074.2,LIMIT_B,LIMIT_A,Single comparator proves both,Rejected
-U3131.10,REV_NEG_N,REV_POS_N,Reverse quadrant bypass,Rejected
-U3131.13,BACKFEED,P2,Stuck polarity grant,Rejected
+U2601.1,PULSE_A,PULSE_B,Crossed RUN timers,Rejected
+U2611.1,PULSE_B,PULSE_A,Lost RUN B,Rejected
+U2651.6,RECENT_B,RECENT_A,Missing B expiry on arm A,Rejected
+U2661.5,RECENT_A,RECENT_B,Missing A expiry on arm B,Rejected
+R90101.1,PROGRESS_B,PROGRESS_A,Shared execution renewal,Rejected
+U2202.12,PULSE_A,PULSE_B,Wrong raw capture pin,Rejected
+U2822.6,OFF_ONLY,V3V3,OFF ignored during bypass proof,Rejected
+U3258.3,NO_CONTACT,P2,No travel timeout,Rejected
+J9302.3,PE_LOAD,LOAD_N,Earth tied to neutral,Rejected
+INV90001.R1,NC,P2,Remote tied to return,Rejected
+U2670.6,LOAD_REQ,V3V3,Bypass master request,Rejected
+R22030.2,P2,V3V3,Load request defaults high,Rejected
+U2670.1,DC_ARM_A,DC_ARM_B,Single local arm,Rejected
+U2202.30,LOAD_REQ,END_REQ,S7 used as DC grant,Rejected
+U3256.13,DC_READY,V3V3,Early manual switch acceptance,Rejected
+U3255.1,Y_OFF,Y_ON,Reversed yoke,Rejected

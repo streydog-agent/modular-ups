@@ -447,7 +447,7 @@
 (wire(pts(xy 316.23 260.35)(xy 330.2 260.35))(stroke(width 0)(type default))(uuid "9c0887f1-baf3-5583-ac7a-aed2634ac168"))
 (global_label "MATCHED"(shape bidirectional)(at 330.2 260.35 0)(effects(font(size 1.32 1.32))(justify left))(uuid "aa8b4780-582c-5390-b12a-ea30703f3902"))
 (wire(pts(xy 316.23 309.88)(xy 337.82 309.88))(stroke(width 0)(type default))(uuid "c79582ad-bcda-5e94-a600-9547796a19ed"))
-(global_label "NO_INV"(shape bidirectional)(at 337.82 309.88 0)(effects(font(size 1.32 1.32))(justify left))(uuid "3527c957-f6fb-5e0d-a82c-34149cd75e99"))
+(global_label "OFF_ONLY"(shape bidirectional)(at 337.82 309.88 0)(effects(font(size 1.32 1.32))(justify left))(uuid "3527c957-f6fb-5e0d-a82c-34149cd75e99"))
 (wire(pts(xy 316.23 317.5)(xy 337.82 317.5))(stroke(width 0)(type default))(uuid "05c18a13-c7c4-5093-8da7-14bc435b4408"))
 (label "LOAD_TEST"(at 337.82 317.5 0)(effects(font(size 1.32 1.32))(justify left bottom))(uuid "9d2c619d-80c6-5bf6-a0ba-8135a4d3d5ae"))
 (text "03    Dwell and timeout"(exclude_from_sim no)(at 394 41 0)(effects(font(size 2.0 2.0)(bold yes)(color 13 112 106 1))(justify left))(uuid "7b640d4e-37dd-508f-b5ba-47281206fffa"))

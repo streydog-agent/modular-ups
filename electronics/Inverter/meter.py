@@ -5,20 +5,20 @@ cpu_pads="""VBAT PC13 PC14 PC15 PF0 PF1 NRST PC0 PC1 PC2 PC3 PA0 PA1 PA2 VSS VDD
 PA3 PA4 PA5 PA6 PA7 PC4 PC5 PB0 PB1 PB2 VSSA VREF+ VDDA PB10 VSS VDD
 PB11 PB12 PB13 PB14 PB15 PC6 PC7 PC8 PC9 PA8 PA9 PA10 PA11 PA12 VSS VDD
 PA13 PA14 PA15 PC10 PC11 PC12 PD2 PB3 PB4 PB5 PB6 PB7 PB8_BOOT0 PB9 VSS VDD""".split()
-cpu_nets="""V3V3 AC_CONSENT LINE_OK INV_D HSE8 NC NRST WATCH_A WATCH_B RESET_REQ START_REQ PULSE_A PULSE_B HEALTH_OK P2 V3V3
-DOCK_OK CS_N SCLK ADC_DO ADC_DI V_OK OUT_V_ADC COLD_OK OUT_I_ADC FEED_OK P2 AVDD AVDD LOAD_REQ P2 V3V3
-INV_REQ END_REQ LIMIT_CMD LIMIT_ECHO INV_OK GAPS_VALID PAIR_PROOF TRANSFER_D DC_READY AC_REQ_A AC_REQ_B AC_VALID H_RX H_TX P2 V3V3
-SWDIO SWCLK FAN_TACH FEED_REQ MAIN_REQ PRE_REQ LOAD_FIELD ARMED_A ARMED_B RUN_FB_A AC_D A_PROVED BOOT0 RUN_FB_B P2 V3V3""".split()
-outputs={8,9,18,19,21,30,33,34,35,42,43,46,52,53,54}
+cpu_nets="""V3V3 OFF_ONLY LINE_OK ON_ONLY HSE8 NC NRST WATCH_A WATCH_B RESET_REQ START_REQ PULSE_A PULSE_B HEALTH_OK P2 V3V3
+DOCK_OK CS_N SCLK ADC_DO ADC_DI V_OK NC COLD_OK NC FEED_OK P2 AVDD AVDD LOAD_REQ P2 V3V3
+NC END_REQ NC NC NC GAPS_VALID PAIR_PROOF TRANSFER_D DC_READY NC NC NC H_RX H_TX P2 V3V3
+SWDIO SWCLK FAN_TACH FEED_REQ MAIN_REQ PRE_REQ NC ARMED_A ARMED_B RECENT_A NC NC BOOT0 RECENT_B P2 V3V3""".split()
+outputs={8,9,18,19,21,30,34,46,52,53,54}
 supplies={1,15,16,27,28,29,31,32,47,48,63,64}
-inputs=set(range(1,65))-outputs-supplies-{6,7,49}
+inputs={k for k,n in enumerate(cpu_nets,1) if n!=X}-outputs-supplies-{7,49}
 
 
 def endpoint():
     sheet("Processor","Local appointment endpoint",
           "One STM32G474 at the DC star    •    8 MHz bypass reference    •    Direct SPI1 to U2103    •    No programmable safety enable or common return through a debugger")
     block("01    Control pins","PB12 is the new S7 transition request only.",
-          "PB6 / PB7 receive AC_D and A_PROVED.",
+          "PA0/1 raw pulses. PB5/9 expiry feedback.",
           "Independent hardware vetoes remain active.")
     chip(2202,"STM32G474RET6","Package_QFP:LQFP-64_10x10mm_P0.5mm",cpu_pads,cpu_nets,
          inputs=inputs,out=outputs,io=(7,49),supplies=supplies,bypass=False)
@@ -40,14 +40,14 @@ def endpoint():
     down(2202,"BOOT0")
     for i,net in enumerate(["SWDIO","SWCLK","NRST",V,G,"HSE8"]):
         tp(2201+i,net)
-    block("03    Commands default low","The logic cannot issue autonomous strobes.",
+    block("03    Commands default low","No LOAD_REQ until bank settles and S03 grants.",
           "Use renewed progress with independent tests.",
-          "AC actions need an attended physical edge.")
+          "PB10 follows S03 readiness each epoch.")
     for i in sorted(outputs):
         net=cpu_nets[i-1]
         if net not in ["H_TX","ADC_DI","SCLK","CS_N"]:
             down(22000+i,net)
-    for i,k in enumerate(["WATCH_A","WATCH_B","END_REQ","LIMIT_CMD"]):
+    for i,k in enumerate(["WATCH_A","WATCH_B","END_REQ"]):
         tp(2230+i,k)
 
     sheet("Telemetry","CAN FD and direct sequential ADC",

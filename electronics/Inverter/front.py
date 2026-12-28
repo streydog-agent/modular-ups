@@ -214,6 +214,8 @@ def wire_ends():
           "Names identify the exact remote terminal    •    No board in the protective-earth current path    •    All entry points are guarded    •    Check routing, strain relief and spacing")
     def end(part,pin,kind):
         num=9200+len(terminals)
+        if num>=9230:  # retired AC key and guard, keep existing DC land IDs
+            num+=4
         remote=f"{part}.{pin}"
         sig=products[part].nets[str(pin)]
         assert sig!=X and not products[part].land
@@ -244,11 +246,9 @@ def wire_ends():
         end(f"S{9150+n-90007}",12,"s")
     for i in (11,12):
         end("S9152",i,"s")
-    for n in range(2630,2633):
+    for n in range(2630,2632):
         for i in (13,14):
             end(f"S{n}",i,"s")
-    for i in (11,22):
-        end("S90012",i,"s")
     for i in ("COM","NO"):
         end("S90009",i,"s")
     for i in ("COM","NC","NO"):
@@ -266,13 +266,3 @@ def wire_ends():
         end("K2401",i,"m" if i<7 else "s")
     for i in ("DCP","DCN"):
         end("INV90001",i,"p")
-    for i in (1,2):
-        end("J402",i,"c")
-    block("04    Guarded AC","Line and neutral to the Hall sensors.",
-          "The PE pilot is sense only.",
-          "Put the high impedance taps at the terminals.")
-    for ref,port in (("QF90001",(2,4)),("J90001",(1,2))):
-        for i in port:
-            end(ref,i,"p")
-    for i in (1,2):
-        end("W90001",i,"s")

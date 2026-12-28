@@ -394,9 +394,9 @@ class Sheet:
 
 
 def index():
-    root=Sheet("Root","Inverter, storage and guarded load")
-    root.text(20,21,"Inverter     /     bank and guarded load",4.2,True)
-    root.text(20,32,"One end unit     •     Single P2 star     •     Isolated communications     •     Factory GFCI upstream of the guarded outlet",2.1)
+    root=Sheet("Root","Inverter, storage and manual appliance")
+    root.text(20,21,"Inverter     /     bank and manual appliance",4.2,True)
+    root.text(20,32,"One end unit     •     Single P2 star     •     Isolated communications     •     Factory GFCI and protected output cord",2.1)
     root.text(688,21,"INVERTER   /   C4      HOLD",2.2,True,TEAL)
     root.line(20,39,820,39)
     assert len(diagrams)<=45
@@ -413,8 +413,8 @@ def index():
             root.text(x+5,y+14+5*j,name[6:],1.4)
     root.line(20,510,820,510)
     root.text(20,520,"Permission sequence",2.4,True,TEAL)
-    root.text(20,530,"P1   →   bank and bias   →   independent checks   →   fresh RUN pair   →   powered S7   →   two-pole precharge   →   source checks   →   attended outlet",1.8)
-    root.text(20,539,"Rising DC gives no load authority. Open J402 requests operation. Keep the OEM switch OFF and inaccessible. Fixed PE is never a current return.",1.8)
+    root.text(20,530,"P1   →   bank and bias   →   independent checks   →   fresh RUN pair   →   powered S7   →   manual arm   →   S03 steady-bank grant   →   DC precharge and proof   →   manual OEM ON",1.8)
+    root.text(20,539,"Rising DC gives no load authority. J402 unused. Keep OEM OFF until DC_READY. Start unloaded. AC may persist after DC loss. Fixed PE is never a current return.",1.8)
     root.line(20,547,820,547)
     root.text(20,557,"HOLD     /     Open links interrupt supplies and actuators. No physical release.",1.8,True)
     root.text(20,566,"See Endpoints.csv for the keyed connector and Safety.md for the missing independent proofs.",1.5)

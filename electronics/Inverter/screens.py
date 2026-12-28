@@ -6,7 +6,7 @@ from behavior import ohms
 from schedule import csvfile
 
 D=ROOT/"verification/distributed"
-HI={V:3.43,S:5.13,I:5.29,W:12.51,"FLOAT":12.6}
+HI={V:3.43,S:5.13,I:5.29,W:12.51}
 OLD=27.923746
 
 
@@ -32,15 +32,11 @@ def loads(b):
     devices(V,"STM32",110,"U2202 at 120 MHz with peripherals")
     charge(V,1,15,"X2202 8 MHz plus output load","trial allocation")
     devices(V,"SN74",.15,"Discrete logic including dynamic switching")
-    # Do not take a load credit before measuring new transitions and fan-out.
-    charge(V,8,.15,"Switching reserve","Retain the allowance of eight retired gates/packages")
     devices(V,"LTC6993",.25,"Monostables","LTC6993 electrical table plus margin")
     devices(V,"TPS3808",.02,"Supply reset and dwell")
     devices(V,"TPS3700",.05,"Local windows",excepting=("U2544",))
     devices(I,"TPS3700",.05,"Field window",excepting=tuple(f"U{x}" for x in (2540,2541,2542,2441)))
-    devices(V,"TMCS1123",14.5,"Hall sensors","B4 SBOSA24D")
     devices(V,"AMC3330",41,"Isolated voltage channels","SBASA34B §5.9 no external load")
-    charge(V,1,2,"U3300 additional pilot supply allowance","SBASA34B §5.9 at 1 mA")
     devices(V,"INA241",3.2,"Shunt amplifiers","INA241 electrical table")
     devices(V,"MCP3204",1,"U2103 sequential converter")
     devices(V,"TLP2361",1,"RUN receiver output sides","B5 Table 8")
@@ -53,7 +49,6 @@ def loads(b):
     devices(S,"OPA388",3,"Difference amplifiers including output load")
     for family,n in (("TLV9020",1),("TLV9022",2),("TLV9024",4)):
         devices(S,family,.035*n,family+" comparator packages","35 uA per channel")
-    devices(S,"LTC1968",3.0,"True RMS channels","B4 plus margin")
     devices(S,"REF50",1.5,"Reference quiescent")
     for sig,volts in (("REF3",3.),("REF25",2.5)):
         total=0
@@ -89,14 +84,12 @@ def loads(b):
     charge(S,1,10,"Miscellaneous amplifier loads and diagnostic currents","trial allocation")
     charge(I,1,1000*HI[I]/(110*.99),"Isolated 110 ohm preload","R2535")
     charge(I,1,10,"Field monitor and LED","U2545 and dividers")
-    charge("FLOAT",2,1000*HI["FLOAT"]/.99*(1/560+2/1500),"Mirror converter outputs",
-           "Both floating preloads, both optocouplers on each")
-    devices(W,"EC2SA",30,"CAN and two mirror modules, primary overhead","Additional to transformed load")
+    devices(W,"EC2SA",30,"CAN isolator supply overhead","Additional to transformed load")
     devices(W,"D6F",15.6,"Return duct velocity at 10 k load","15 mA at 25 C plus load")
     devices(W,"TPL7407",.1,"COM feed and logic inputs")
     devices(W,"UCC27511",5,"Dedicated G9EN sink driver")
     devices(W,"TPS26600",2,"Motor switch")
-    charge(W,5,1000*HI[W]/(5700*.99),"Actuator positive gates","All PFET controls on")
+    charge(W,1,1000*HI[W]/(5700*.99),"Actuator positive gates","All PFET controls on")
     charge(W,1,5,"V12 supervision and pull networks","trial allocation")
     devices(W,"TPS62147",0,"Local bucks","80 percent below includes both converters")
     devices(W,"CQB50",0,"12 V converter","80 percent below and loss separate")
@@ -107,18 +100,17 @@ def loads(b):
     result={"RailLoads.csv":table("Rail,Contributor,Count,mA_each,mA_sum,Output_W,Basis",accounts)}
     watts={rail:sum(a[5] for a in accounts if a[0]==rail) for rail in HI}
     assert all(watts[key]/HI[key]<2 for key in (S,V))
-    assert watts[I]<2 and watts["FLOAT"]/2<2
-    g9,g9en,sfs=[12.51**2/(r*.90) for r in (120.,28.8,400.)]
+    assert watts[I]<2
+    g9,g9en=[12.51**2/(r*.90) for r in (120.,28.8)]
     report=[]
     demand={}
-    for name,n,k,h,motor in [
-            ("logic",0,0,0,0),("spin",0,0,0,3),("ready",0,0,0,1),("poles",2,0,0,1),
-            ("feed",2,1,0,1),("pre",3,1,0,1),("overlap",4,1,0,1),("main",3,1,0,1),
-            ("remote",3,1,2,1),("one cut",3,1,3,1),("AC",3,1,4,1),("stall",3,1,4,3)]:
-        coils=n*g9+k*g9en+h*sfs
+    for name,n,k,motor in [
+            ("logic",0,0,0),("spin",0,0,3),("ready",0,0,1),("poles",2,0,1),
+            ("feed",2,1,1),("pre",3,1,1),("overlap",4,1,1),("main",3,1,1),("stall",3,1,3)]:
+        coils=n*g9+k*g9en
         fan=12.51*.230*motor
         buck=(watts[V]+watts[S])/.8
-        floating=(watts[I]+watts["FLOAT"])/.70
+        floating=watts[I]/.70
         total12=watts[W]+coils+fan+buck+floating
         brick=total12/.80
         peak=brick/31.77
@@ -204,23 +196,25 @@ def energy(b,demand):
     assert dock[0][-1]>0 and dock[3][-1]<0
     result["Dock.csv"]=table("Feed_V,Cap_mF,Off_mA,Series_ohm,Peak_A,Pulse_W,Minimum_heat_J,Final_mV,Error_mV,Dwell_s,Make_requested_s,Room_to_early_timeout_s",dock)
     ac=[]
+    # ABB 4 W at 6 A equivalent plus explicit L+N cord and termination trial.
+    # No Hall elements, AC contactor stages or parallel acquisition load remain.
     for volts in (116.4,120.,123.6):
-        for count,rcontact in ((0,0.),(1,.1),(2,.01),(2,.10),(2,.20)):
-            r=4/36+count*2*rcontact+.0036+.030
-            current=(450-.100)/volts
+        for wire in (0.,.030,.060):
+            r=4/36+wire
+            current=450/volts
             protected=(volts-current*r)*current
-            needed=.1+volts*(volts-math.sqrt(volts**2-4*r*450))/(2*r)
-            ac.append([volts,count,rcontact,r,current,protected,needed,450-protected])
-    assert abs(ac[3][5]-441.762)<.001
-    result["Outlet.csv"]=table("Source_V,Stages,Contact_ohm,Series_ohm,OEM_A,Outlet_from_450_W,OEM_for_450_W,Loss_W",ac)
+            needed=volts*(volts-math.sqrt(volts**2-4*r*450))/(2*r)
+            ac.append([volts,wire,r,current,protected,needed,450-protected])
+    assert abs(ac[0][4]-448.339356)<.00001 and all(row[4]<450<row[5] for row in ac)
+    result["Outlet.csv"]=table("Source_V,Cord_ohm,Series_ohm,OEM_A,Outlet_from_450_W,OEM_for_450_W,Loss_W",ac)
     from kit import balance_kit
-    result.update(balance_kit(demand,ac[3][6]))
+    result.update(balance_kit(demand,ac[1][5]))
     heat=[]
-    for supply,eta in [(demand["AC"],.91),(demand["AC"],.85),(demand["stall"],.85)]:
+    for supply,eta in [(demand["main"],.91),(demand["main"],.85),(demand["stall"],.85)]:
         converter=450*(1/eta-1)
         fixed=2.46+15.003124**2*.011307+13.106025**2*.070
-        outlet=450-ac[3][5]
-        for name,watts in [("Inverter DC and guard",supply+fixed+outlet),("OEM duct",converter),
+        outlet=450-ac[1][4]
+        for name,watts in [("Inverter DC and cord assembly",supply+fixed+outlet),("OEM duct",converter),
                            ("Combined heat only",converter+supply+fixed+outlet)]:
             cfm=watts/(1.2*1005*15)*2118.88
             heat.append([name,supply,eta,watts,cfm])
@@ -262,10 +256,6 @@ def measurements(b):
             ("GAP_A",(3*ratio(2706)-1.5)*.61,(3*ratio(2708)-1.5)*.61,"contact V"),
             ("GAP_B",(3*ratio(2726)-1.5)*.61,(3*ratio(2728)-1.5)*.61,"contact V"),
             ("POST",(3*ratio(2808)-1.5)*.61,(3*ratio(2815)-1.5)*.61,"contact V"),
-            ("Dead AC",(3*ratio(3062)-1.5)*222,(3*ratio(3064)-1.5)*222,"instant V"),
-            ("AC clipping",(3*ratio(3066)-1.5)*222,(3*ratio(3068)-1.5)*222,"instant V"),
-            ("Supply",2.5*222*ratio(3240),2.5*222*ratio(3242),"RMS V"),
-            ("EARTH_OK",3*ratio(3305),3*ratio(3307),"detector V"),
             ("Return flow",6*ratio(2571),6*ratio(2573),"sensor V"),
             ("Cradle tag",3*ratio(2637),3*ratio(2639),"tag V")]:
         ratios.append([label,v1,v2,span])
@@ -285,18 +275,6 @@ def measurements(b):
             data.append([ppm,ratio_error*1e6,offset_mv,counts,1000*error,75-1000*error])
     assert lo<20.06<hi and data[0][-1]<0<data[-1][-1]
     result["BankError.csv"]=table("Reference_ppm,Gain_ppm,Offset_mV,ADC_counts,Worst_mV,Room_to_75_mV",data)
-    burden=[]
-    t=2.5*10/(47.5+.412+10)
-    a=(120/222)*10/24.4
-    c=.375*14.4/24.4
-    for drift,margin in [(0.,0.),(.015,.004),(.03,.010)]:
-        worst=(t+margin)/(1-drift)
-        early=(t-margin)/(1+drift)
-        current=(early-a*123.6/120)/c*3.75
-        burden.append([drift,margin,t,450*worst**2/(4*a*c)+.1,current*123.6,
-                       current*(123.6-current*(4/36+.4+.0036+.03))])
-    assert burden[1][3]<450<burden[2][3]
-    result["Burden.csv"]=table("Gain_error,Offset_V,Threshold_V,Late_max_VA,Early_source_at_123V6_W,Early_outlet_at_123V6_W",burden)
     return result
 
 
@@ -328,12 +306,10 @@ def savings(d):
             ("One G9EN",12.51**2/(28.8*.9),0.,"Not allowed, dedicated DC interruption"),
             ("PWM economizer illustration",12.51**2/(28.8*.9),12.51**2*.50/(28.8*.9),
              "No holding, dropout or suppression approval"),
-            ("Remove both witness supplies",2*12.51*.03+2*12.6**2/.99*(1/560+2/1500)/.70,0.,
-             "Not allowed, field isolation and mirror fault separation"),
             ("One G9EJH",12.51**2/(120*.9),0.,"No alternate isolation evidence"),
             ("Motor from nominal power",12.51*.23,2.76,"Check motor curve and stall detection")]:
         save=(remove-replace)/.8
-        out.append([name,remove,replace,save,d['AC']-save,proof])
+        out.append([name,remove,replace,save,d['main']-save,proof])
     return {"Trade.csv":table("Comparison,From12_W,To12_W,Ideal_bank_reduction_W,Before_feed_recalc_W,Condition",out)}
 
 

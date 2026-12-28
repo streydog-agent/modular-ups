@@ -12,7 +12,7 @@ def load(tag,file):
     return module
 
 
-def balance_kit(demand,guarded):
+def balance_kit(demand,required_oem):
     b2=load("baseline2","protection/check.py")
     bank=load("endpoint_bank","storage/bank.py")
     b2.apply_b2()
@@ -49,7 +49,7 @@ def balance_kit(demand,guarded):
             source.append([stage,"key" if leader else "member",qty,b.PRIMARY[leader],b.PRIMARY[leader]/.8,
                            extra_mA,hv,max(r["total"] for r in all_cases),max(r["aux"] for r in all_cases),
                            max(r["v"]*r["total"] for r in all_cases),hot["loss"]+hv,net])
-        overhead=OLD if stage=="B6" else demand["AC"]
+        overhead=OLD if stage=="B6" else demand["main"]
         def solve(dock,eta,oem,aux=overhead):
             bank.AUX=aux
             q=bank.steady([(.0064/.0068,.4)]*6,dock,1.,eta,oem)
@@ -57,8 +57,8 @@ def balance_kit(demand,guarded):
         for name,dock,eta,oem in [("BUILT",.070,.91,450.),("Power stage",.070,.90,450.),
                                   ("Efficiency loss",.070,.88,450.),("Low transfer",.070,.85,450.),
                                   ("Resistance trial",.060,.90,450.),
-                                  ("450 useful blocked",.070,.91,guarded),
-                                  ("Shorter path still blocked",.040,.91,guarded)]:
+                                  ("450 useful above OEM rating",.070,.91,required_oem),
+                                  ("Shorter path above OEM rating",.040,.91,required_oem)]:
             if stage=="B6" and name!="BUILT":
                 continue
             q,room=solve(dock,eta,oem)
@@ -71,7 +71,7 @@ def balance_kit(demand,guarded):
                               q["bleed"],q["heat"],overhead,q["P"],room,float(q["pin"].min()),
                               rms(q["src"]),rms(q["load"]),seam])
         if stage=="run":
-            assert delivered[-7][13]>0 and delivered[-2][13]<0
+            assert delivered[-7][13]>0 and delivered[-2][2]>450
     baseline=next(row for row in delivered if row[:2]==["run","BUILT"])
     return {"BankOptions.csv":bank_options(bank,baseline),
             "Sources.csv":table("Station_case,Role,Count,Out12_W,Brick_input_W,Raw_mA,Branch_direct_W,Post_max_A,Brick_max_A,Post_max_W,Loss_max_W,Net_min_W",source),

@@ -47,7 +47,7 @@ def array(n,key,names):
     gates=[command for command,name in names]
     ends=[name+"_K" for command,name in names]
     rail="COM_"+key
-    nodes=[*gates,G,G,G,G,rail,X,X,X,*ends[::-1]]
+    nodes=[*gates,*([G]*(8-len(gates))),rail,*([X]*(7-len(gates))),*ends[::-1]]
     chip(n,"TPL7407LPWR",SO+"TSSOP-16_4.4x5mm_P0.65mm",
          "IN1 IN2 IN3 IN4 IN5 IN6 IN7 GND COM OUT7 OUT6 OUT5 OUT4 OUT3 OUT2 OUT1",
          nodes,"Low-side array "+key+". Verify COM below 0.5 V per µs",
@@ -161,9 +161,9 @@ def dock():
     for j,(key,ports) in enumerate([("A",[("POS_GO","POS"),("PRE_GO","PRE")]),
                                      ("B",[("NEG_GO","NEG"),("MAIN_GO","MAIN")])]):
         block(f"0{j+2}    Small windings "+key,"No common sink for A and B.",
-              "Flyback at each winding. OUT7 is unused.",
+              "Flyback on each coil. OUT3 to OUT7 unused.",
               "Verify real release under load.")
-        array(2450+j,key,ports+[(k+"_"+key+"_BOT",k+"_"+key) for k in ("RC","AC")])
+        array(2450+j,key,ports)
     block("04    Interrupt","Dedicated drive and Zener clamp.",
           "Confirm actual parting after release.",
           "Positive pole follows negative challenge.")
@@ -227,7 +227,7 @@ def matched():
     block("01    Zero demand before entry","Check both load poles and every DC gap.",
           "No output from an existing high PRE_REQ.",
           "Hold feed proof through operation.")
-    allof(2780,"OFF_ONLY POLES_OPEN PIN_DEAD W_PROVED AC_OPEN FIELD_DEAD","COLD_OK")
+    allof(2780,"OFF_ONLY POLES_OPEN PIN_DEAD","COLD_OK")
     triples(2782,("DC_DEMAND","FEED_OK","CLEAR_A","Q_ARM_A"),
             ("DC_DEMAND","FEED_OK","CLEAR_B","Q_ARM_B"),
             ("FEED_OK","PAIR_PROOF","NO_MAIN","PRE_CLEAR"))
@@ -255,17 +255,17 @@ def matched():
     tp(2795,"DC_READY")
     sheet("Retention","No reconnection after a lost proof",
           "Once a monitored stage has become true it must remain true    •    Loss withdraws both paths    •    Positive reset only at cold POR")
-    keep=["DC_DEMAND","FEED_OK","PAIR_PROOF","MAIN_GO","DC_READY","INV_ACCEPT","INV_OK","AC_VALID"]
+    keep=["DC_DEMAND","FEED_OK","PAIR_PROOF","MAIN_GO","DC_READY","ON_LIVE"]
     for j in range(2):
         names=keep[4*j:4*j+4]
-        block("0"+str(j+1)+"    "+["DC sequence","Remote sequence"][j],"Before the first edge the state is unused.",
+        block("0"+str(j+1)+"    "+["DC sequence","Manual switch"][j],"Before the first edge the state is unused.",
               "After the edge the real input must persist.",
               "Verify asynchronous clear and timing hazards.")
-        for k in range(2):
+        for k in range(len(names)//2):
             dual(2900+10*j+k,*[("POR_"+"AB"[k],V,src,X,src+"_NEW") for src in names[2*k:2*k+2]])
         two(2902+10*j,*[(src,src+"_NEW",src+"_HELD") for src in names],op="32")
     block("03    Loss latch","Also disconnect when an operator restarts,",
-          "the remote expires or an observed feed falls.",
+          "the switch opens or an observed feed falls.",
           "A new successful cold start is compulsory.")
     allof(2920," ".join(v+"_HELD" for v in keep),"RETAINED")
     tp(2920,"RETAINED")
@@ -337,6 +337,13 @@ def contact_tests():
     block("01    Local references","1.58 V near-zero screen.",
           "43.4 V running threshold trial.",
           "Independent detection of both states.")
+    # Retain only the former shared references used by U2776/U2777 and the gap channels.
+    div(3060,"REF3","BASE_HALF","10K","10K")
+    buffer(3060,"BASE_HALF","HALF_REF")
+    div(3062,"REF3","DEAD_LO","10K4","10K")
+    div(3064,"REF3","DEAD_HI","10K","10K4")
+    div(3068,"REF3","CLIP_HI","10K","40K")
+    tp(3143,"HALF_REF")
     div(2761,"REF3","CONTACT_HIGH","4K53","10K")
     div(2763,"REF3","CONTACT_LOW","390K","10K")
     for j,(name,node,low,high) in enumerate([("POS","LOAD_P","POS_OPEN","POS_HIGH"),
@@ -401,8 +408,7 @@ def bypass():
          ["RESIDUAL_OK"]*4)
     pull(2817,"RESIDUAL_OK",val="3K3")
     allof(2821,"NO_PRE MAIN_GO PIN_LIVE RESIDUAL_OK SENSE_A SENSE_B","MATCHED")
-    # U2640.4 already makes !INV_REQ for quiet entry on the same rail.
-    and3(2822,"MATCHED","BLEED_LIT","NO_INV","LOAD_TEST")
+    and3(2822,"MATCHED","BLEED_LIT","OFF_ONLY","LOAD_TEST")
     block("03    Dwell and timeout","TP must remain valid through 180 to 420 ms.",
           "If the load test never finishes, release all",
           "contacts and require another cold cycle.")

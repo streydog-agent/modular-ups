@@ -1,48 +1,43 @@
 Rail,Contributor,Count,mA_each,mA_sum,Output_W,Basis,Decision
 V3V3,U2202 at 120 MHz with peripherals,1,110,110,0.377300,trial allocation,HOLD
 V3V3,X2202 8 MHz plus output load,1,15,15,0.051450,trial allocation,HOLD
-V3V3,Discrete logic including dynamic switching,133,0.150000,19.950000,0.068429,trial allocation,HOLD
-V3V3,Switching reserve,8,0.150000,1.200000,0.004116,Retain the allowance of eight retired gates/packages,HOLD
-V3V3,Monostables,23,0.250000,5.750000,0.019723,LTC6993 electrical table plus margin,HOLD
-V3V3,Supply reset and dwell,11,0.020000,0.220000,0.000755,trial allocation,HOLD
+V3V3,Discrete logic including dynamic switching,78,0.150000,11.700000,0.040131,trial allocation,HOLD
+V3V3,Monostables,9,0.250000,2.250000,0.007718,LTC6993 electrical table plus margin,HOLD
+V3V3,Supply reset and dwell,9,0.020000,0.180000,0.000617,trial allocation,HOLD
 V3V3,Local windows,4,0.050000,0.200000,0.000686,trial allocation,HOLD
 ISO5,Field window,1,0.050000,0.050000,0.000265,trial allocation,HOLD
-V3V3,Hall sensors,2,14.500000,29.000000,0.099470,B4 SBOSA24D,HOLD
-V3V3,Isolated voltage channels,10,41,410,1.406300,SBASA34B §5.9 no external load,HOLD
-V3V3,U3300 additional pilot supply allowance,1,2,2,0.006860,SBASA34B §5.9 at 1 mA,HOLD
+V3V3,Isolated voltage channels,3,41,123,0.421890,SBASA34B §5.9 no external load,HOLD
 V3V3,Shunt amplifiers,3,3.200000,9.600000,0.032928,INA241 electrical table,HOLD
 V3V3,U2103 sequential converter,1,1,1,0.003430,trial allocation,HOLD
 V3V3,RUN receiver output sides,2,1,2,0.006860,B5 Table 8,HOLD
 V3V3,Gate bias including transformer drive,2,40,80,0.274400,26 mA typical trial raised to 40,HOLD
 V3V3,CAN logic side,1,3.500000,3.500000,0.012005,ISO1042 supply at dominant,HOLD
 ISO5,CAN secondary at 60 ohm burden,1,73.400000,73.400000,0.388286,ISO1042 dominant incl termination,HOLD
-V5,TLV9061 buffers,8,1.200000,9.600000,0.049248,trial including output load,HOLD
-V3V3,TLV9061 buffers,8,1.200000,9.600000,0.032928,trial including output load,HOLD
-V5,Difference amplifiers including output load,11,3,33,0.169290,trial allocation,HOLD
+V5,TLV9061 buffers,4,1.200000,4.800000,0.024624,trial including output load,HOLD
+V3V3,TLV9061 buffers,4,1.200000,4.800000,0.016464,trial including output load,HOLD
+V5,Difference amplifiers including output load,3,3,9,0.046170,trial allocation,HOLD
 V5,TLV9020 comparator packages,1,0.035000,0.035000,0.000180,35 uA per channel,HOLD
-V5,TLV9022 comparator packages,25,0.070000,1.750000,0.008978,35 uA per channel,HOLD
-V5,TLV9024 comparator packages,15,0.140000,2.100000,0.010773,35 uA per channel,HOLD
-V5,True RMS channels,4,3.000000,12.000000,0.061560,B4 plus margin,HOLD
+V5,TLV9022 comparator packages,14,0.070000,0.980000,0.005027,35 uA per channel,HOLD
+V5,TLV9024 comparator packages,8,0.140000,1.120000,0.005746,35 uA per channel,HOLD
 V5,Reference quiescent,2,1.500000,3.000000,0.015390,trial allocation,HOLD
-V5,REF3 from REF50,1,7.150708,7.150708,0.036683,"Ladders at adverse ratio plus ADC, input and dynamic allowance",HOLD
-V5,REF25 from REF50,1,0.359091,0.359091,0.001842,"Ladders at adverse ratio plus ADC, input and dynamic allowance",HOLD
-V3V3,"All direct feeds, pull-ups, bleeds and LED resistors",1,83.504835,83.504835,0.286422,"Conservative short of each receiving node, simultaneous",HOLD
-V5,"All direct feeds, pull-ups, bleeds and LED resistors",1,131.755916,131.755916,0.675908,"Conservative short of each receiving node, simultaneous",HOLD
-V3V3,MCU-loaded pull downs,15,0.350000,5.250000,0.018007,"10 k at 3.43 V, excludes switch wetting above",HOLD
+V5,REF3 from REF50,1,5.871546,5.871546,0.030121,"Ladders at adverse ratio plus ADC, input and dynamic allowance",HOLD
+V5,REF25 from REF50,1,0.100000,0.100000,0.000513,"Ladders at adverse ratio plus ADC, input and dynamic allowance",HOLD
+V3V3,"All direct feeds, pull-ups, bleeds and LED resistors",1,53.522338,53.522338,0.183582,"Conservative short of each receiving node, simultaneous",HOLD
+V5,"All direct feeds, pull-ups, bleeds and LED resistors",1,121.392280,121.392280,0.622742,"Conservative short of each receiving node, simultaneous",HOLD
+V3V3,MCU-loaded pull downs,11,0.350000,3.850000,0.013205,"10 k at 3.43 V, excludes switch wetting above",HOLD
 V3V3,"Other logic loads, drive pull downs and sampling",1,25,25,0.085750,trial allocation,HOLD
 V5,Miscellaneous amplifier loads and diagnostic currents,1,10,10,0.051300,trial allocation,HOLD
 ISO5,Isolated 110 ohm preload,1,48.576676,48.576676,0.256971,R2535,HOLD
 ISO5,Field monitor and LED,1,10,10,0.052900,U2545 and dividers,HOLD
-FLOAT,Mirror converter outputs,2,39.696970,79.393939,1.000364,"Both floating preloads, both optocouplers on each",HOLD
-V12,"CAN and two mirror modules, primary overhead",3,30,90,1.125900,Additional to transformed load,HOLD
+V12,CAN isolator supply overhead,1,30,30,0.375300,Additional to transformed load,HOLD
 V12,Return duct velocity at 10 k load,1,15.600000,15.600000,0.195156,15 mA at 25 C plus load,HOLD
 V12,COM feed and logic inputs,2,0.100000,0.200000,0.002502,trial allocation,HOLD
 V12,Dedicated G9EN sink driver,1,5,5,0.062550,trial allocation,HOLD
 V12,Motor switch,1,2,2,0.025020,trial allocation,HOLD
-V12,Actuator positive gates,5,2.216906,11.084530,0.138667,All PFET controls on,HOLD
+V12,Actuator positive gates,1,2.216906,2.216906,0.027733,All PFET controls on,HOLD
 V12,V12 supervision and pull networks,1,5,5,0.062550,trial allocation,HOLD
 V12,Local bucks,2,0,0,0.000000,80 percent below includes both converters,HOLD
 V12,12 V converter,1,0,0,0.000000,80 percent below and loss separate,HOLD
 V12,Bias control,1,0,0,0.000000,Included in 55 V parasitic below,HOLD
 V5,Probe and bleed emitters,7,0,0,0.000000,V5 feed sum above,HOLD
-V5,Proof emitters,7,0,0,0.000000,"Local, floating, DRAIN or ISO5 source counted separately",HOLD
+V5,Proof emitters,3,0,0,0.000000,"Local, floating, DRAIN or ISO5 source counted separately",HOLD

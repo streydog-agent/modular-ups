@@ -138,40 +138,16 @@ C25880,FIT,10n 25V C0G,Capacitor_SMD:C_0805_2012Metric,1=TEMP2588 2=P2,HOLD,Temp
 C25890,FIT,10n 25V C0G,Capacitor_SMD:C_0805_2012Metric,1=TEMP2589 2=P2,HOLD,Temperature,03    Input and dock,
 C2590,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V5 2=P2,HOLD,Temperature,Pin bypass,U2590
 C25900,FIT,10n 25V C0G,Capacitor_SMD:C_0805_2012Metric,1=TEMP2590 2=P2,HOLD,Temperature,03    Input and dock,
-C25910,FIT,10n 25V C0G,Capacitor_SMD:C_0805_2012Metric,1=TEMP2591 2=P2,HOLD,Temperature,04    Guarded AC,
-C2592,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V5 2=P2,HOLD,Temperature,Pin bypass,U2592
-C25920,FIT,10n 25V C0G,Capacitor_SMD:C_0805_2012Metric,1=TEMP2592 2=P2,HOLD,Temperature,04    Guarded AC,
-C2593,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V5 2=P2,HOLD,Temperature,Pin bypass,U2593
-C25930,FIT,10n 25V C0G,Capacitor_SMD:C_0805_2012Metric,1=TEMP2593 2=P2,HOLD,Temperature,04    Guarded AC,
 C2600,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V3V3 2=P2,HOLD,Watch,Pin bypass,U2600
 C2601,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V3V3 2=P2,HOLD,Watch,Pin bypass,U2601
-C2602,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V3V3 2=P2,HOLD,Watch,Pin bypass,U2602
-C2603,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V3V3 2=P2,HOLD,Watch,Pin bypass,U2603
-C2604,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V3V3 2=P2,HOLD,Watch,Pin bypass,U2604
-C2606,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V3V3 2=P2,HOLD,Watch,Pin bypass,U2606
-C2607,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V3V3 2=P2,HOLD,Watch,Pin bypass,U2607
 C2610,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V3V3 2=P2,HOLD,Watch,Pin bypass,U2610
 C2611,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V3V3 2=P2,HOLD,Watch,Pin bypass,U2611
-C2612,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V3V3 2=P2,HOLD,Watch,Pin bypass,U2612
-C2613,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V3V3 2=P2,HOLD,Watch,Pin bypass,U2613
-C2614,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V3V3 2=P2,HOLD,Watch,Pin bypass,U2614
-C2616,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V3V3 2=P2,HOLD,Watch,Pin bypass,U2616
-C2617,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V3V3 2=P2,HOLD,Watch,Pin bypass,U2617
-C2620,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V3V3 2=P2,HOLD,Appointment,Pin bypass,U2620
-C2621,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V3V3 2=P2,HOLD,Appointment,Pin bypass,U2621
-C2622,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V3V3 2=P2,HOLD,Appointment,Pin bypass,U2622
-C2623,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V3V3 2=P2,HOLD,Appointment,Pin bypass,U2623
-C2624,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V3V3 2=P2,HOLD,Appointment,Pin bypass,U2624
-C2625,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V3V3 2=P2,HOLD,Appointment,Pin bypass,U2625
-C2630,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=START_REQ_KEY 2=P2,HOLD,Appointment,02    Operator switches,
-C2631,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=RESET_REQ_KEY 2=P2,HOLD,Appointment,02    Operator switches,
-C2632,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=AC_CONSENT_KEY 2=P2,HOLD,Appointment,02    Operator switches,
+C2630,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=START_REQ_KEY 2=P2,HOLD,Appointment,01    Local controls,
+C2631,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=RESET_REQ_KEY 2=P2,HOLD,Appointment,01    Local controls,
 C2633,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V3V3 2=P2,HOLD,Appointment,Pin bypass,U2633
 C2635,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V5 2=P2,HOLD,Appointment,Pin bypass,U2635
 C2640,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V3V3 2=P2,HOLD,Consent,Pin bypass,U2640
-C2641,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V3V3 2=P2,HOLD,Consent,Pin bypass,U2641
 C2642,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V3V3 2=P2,HOLD,Consent,Pin bypass,U2642
-C2643,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V3V3 2=P2,HOLD,Consent,Pin bypass,U2643
 C2644,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V3V3 2=P2,HOLD,Consent,Pin bypass,U2644
 C2646,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V3V3 2=P2,HOLD,Consent,Pin bypass,U2646
 C2648,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V3V3 2=P2,HOLD,Consent,Pin bypass,U2648
@@ -264,13 +240,6 @@ C2795,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V3V3 2=P2,HOLD,Transfer
 C2797,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V3V3 2=P2,HOLD,Bypass,Pin bypass,U2797
 C2798,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V3V3 2=P2,HOLD,Bypass,Pin bypass,U2798
 C2799,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V5 2=P2,HOLD,Bypass,Pin bypass,U2799
-C2800,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=MIRROR12 2=P2,HOLD,Mirrors,Pin bypass,U2800
-C2801,FIT,10u 25V X7R,Capacitor_SMD:C_1206_3216Metric,1=MIRROR12 2=P2,HOLD,Mirrors,01    Stimulus A,
-C2802,FIT,1u 25V X7R,Capacitor_SMD:C_0805_2012Metric,1=FLOAT_A 2=FRET_A,HOLD,Mirrors,01    Stimulus A,U2800
-C2810,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=MIRROR12 2=P2,HOLD,Mirrors,Pin bypass,U2810
-C2811,FIT,10u 25V X7R,Capacitor_SMD:C_1206_3216Metric,1=MIRROR12 2=P2,HOLD,Mirrors,02    Stimulus B,
-C2812,FIT,1u 25V X7R,Capacitor_SMD:C_0805_2012Metric,1=FLOAT_B 2=FRET_B,HOLD,Mirrors,02    Stimulus B,U2810
-C2820,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V3V3 2=P2,HOLD,Mirrors,Pin bypass,U2820
 C2821,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V3V3 2=P2,HOLD,Bypass,Pin bypass,U2821
 C2822,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V3V3 2=P2,HOLD,Bypass,Pin bypass,U2822
 C2824,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V3V3 2=P2,HOLD,Bypass,Pin bypass,U2824
@@ -278,179 +247,20 @@ C2825,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V3V3 2=P2,HOLD,Bypass,P
 C2826,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V3V3 2=P2,HOLD,Bypass,Pin bypass,U2826
 C2827,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V3V3 2=P2,HOLD,Bypass,Pin bypass,U2827
 C2828,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V3V3 2=P2,HOLD,Bypass,Pin bypass,U2828
-C2840,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V3V3 2=P2,HOLD,GuardA,Pin bypass,U2840
-C2841,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V3V3 2=P2,HOLD,GuardA,Pin bypass,U2841
-C2860,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V3V3 2=P2,HOLD,GuardB,Pin bypass,U2860
-C2861,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V3V3 2=P2,HOLD,GuardB,Pin bypass,U2861
 C2900,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V3V3 2=P2,HOLD,Retention,Pin bypass,U2900
 C2901,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V3V3 2=P2,HOLD,Retention,Pin bypass,U2901
 C2902,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V3V3 2=P2,HOLD,Retention,Pin bypass,U2902
 C2910,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V3V3 2=P2,HOLD,Retention,Pin bypass,U2910
-C2911,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V3V3 2=P2,HOLD,Retention,Pin bypass,U2911
 C2912,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V3V3 2=P2,HOLD,Retention,Pin bypass,U2912
 C2920,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V3V3 2=P2,HOLD,Retention,Pin bypass,U2920
-C2921,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V3V3 2=P2,HOLD,Retention,Pin bypass,U2921
-C30000,FIT,1n 50V C0G,Capacitor_SMD:C_0603_1608Metric,1=V3V3 2=P2,HOLD,Source,01    VS_A pickup,U3000
-C30001,FIT,1u 25V X7R,Capacitor_SMD:C_0805_2012Metric,1=V3V3 2=P2,HOLD,Source,01    VS_A pickup,U3000
-C30002,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=VS_A_REG 2=P2,HOLD,Source,01    VS_A pickup,U3000
-C30004,FIT,1n 50V C0G,Capacitor_SMD:C_0603_1608Metric,1=VS_A_DC 2=SRC_N,HOLD,Source,01    VS_A pickup,U3000
-C30005,FIT,1u 25V X7R,Capacitor_SMD:C_0805_2012Metric,1=VS_A_DC 2=SRC_N,HOLD,Source,01    VS_A pickup,U3000
-C30006,FIT,1n 50V C0G,Capacitor_SMD:C_0603_1608Metric,1=VS_A_LDO 2=SRC_N,HOLD,Source,01    VS_A pickup,U3000
-C30007,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=VS_A_LDO 2=SRC_N,HOLD,Source,01    VS_A pickup,U3000
-C30008,FIT,22p 50V C0G,Capacitor_SMD:C_0603_1608Metric,1=VS_A_R4 2=SRC_N,HOLD,Source,01    VS_A pickup,
-C3001,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V5 2=P2,HOLD,Source,Pin bypass,U3001
-C3002,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V5 2=P2,HOLD,Source,Pin bypass,U3002
-C3003,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V5 2=P2,HOLD,Source,Pin bypass,U3003
-C30100,FIT,1n 50V C0G,Capacitor_SMD:C_0603_1608Metric,1=V3V3 2=P2,HOLD,Source,03    VS_B pickup,U3010
-C30101,FIT,1u 25V X7R,Capacitor_SMD:C_0805_2012Metric,1=V3V3 2=P2,HOLD,Source,03    VS_B pickup,U3010
-C30102,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=VS_B_REG 2=P2,HOLD,Source,03    VS_B pickup,U3010
-C30104,FIT,1n 50V C0G,Capacitor_SMD:C_0603_1608Metric,1=VS_B_DC 2=SRC_N,HOLD,Source,03    VS_B pickup,U3010
-C30105,FIT,1u 25V X7R,Capacitor_SMD:C_0805_2012Metric,1=VS_B_DC 2=SRC_N,HOLD,Source,03    VS_B pickup,U3010
-C30106,FIT,1n 50V C0G,Capacitor_SMD:C_0603_1608Metric,1=VS_B_LDO 2=SRC_N,HOLD,Source,03    VS_B pickup,U3010
-C30107,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=VS_B_LDO 2=SRC_N,HOLD,Source,03    VS_B pickup,U3010
-C30108,FIT,22p 50V C0G,Capacitor_SMD:C_0603_1608Metric,1=VS_B_R4 2=SRC_N,HOLD,Source,03    VS_B pickup,
-C3011,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V5 2=P2,HOLD,Source,Pin bypass,U3011
-C3012,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V5 2=P2,HOLD,Source,Pin bypass,U3012
-C3013,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V5 2=P2,HOLD,Source,Pin bypass,U3013
-C30200,FIT,1n 50V C0G,Capacitor_SMD:C_0603_1608Metric,1=V3V3 2=P2,HOLD,Output,01    VO_A pickup,U3020
-C30201,FIT,1u 25V X7R,Capacitor_SMD:C_0805_2012Metric,1=V3V3 2=P2,HOLD,Output,01    VO_A pickup,U3020
-C30202,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=VO_A_REG 2=P2,HOLD,Output,01    VO_A pickup,U3020
-C30204,FIT,1n 50V C0G,Capacitor_SMD:C_0603_1608Metric,1=VO_A_DC 2=N_OUT,HOLD,Output,01    VO_A pickup,U3020
-C30205,FIT,1u 25V X7R,Capacitor_SMD:C_0805_2012Metric,1=VO_A_DC 2=N_OUT,HOLD,Output,01    VO_A pickup,U3020
-C30206,FIT,1n 50V C0G,Capacitor_SMD:C_0603_1608Metric,1=VO_A_LDO 2=N_OUT,HOLD,Output,01    VO_A pickup,U3020
-C30207,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=VO_A_LDO 2=N_OUT,HOLD,Output,01    VO_A pickup,U3020
-C30208,FIT,22p 50V C0G,Capacitor_SMD:C_0603_1608Metric,1=VO_A_R4 2=N_OUT,HOLD,Output,01    VO_A pickup,
-C3021,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V5 2=P2,HOLD,Output,Pin bypass,U3021
-C3022,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V5 2=P2,HOLD,Output,Pin bypass,U3022
-C3023,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V5 2=P2,HOLD,Output,Pin bypass,U3023
-C30300,FIT,1n 50V C0G,Capacitor_SMD:C_0603_1608Metric,1=V3V3 2=P2,HOLD,Output,03    VO_B pickup,U3030
-C30301,FIT,1u 25V X7R,Capacitor_SMD:C_0805_2012Metric,1=V3V3 2=P2,HOLD,Output,03    VO_B pickup,U3030
-C30302,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=VO_B_REG 2=P2,HOLD,Output,03    VO_B pickup,U3030
-C30304,FIT,1n 50V C0G,Capacitor_SMD:C_0603_1608Metric,1=VO_B_DC 2=N_OUT,HOLD,Output,03    VO_B pickup,U3030
-C30305,FIT,1u 25V X7R,Capacitor_SMD:C_0805_2012Metric,1=VO_B_DC 2=N_OUT,HOLD,Output,03    VO_B pickup,U3030
-C30306,FIT,1n 50V C0G,Capacitor_SMD:C_0603_1608Metric,1=VO_B_LDO 2=N_OUT,HOLD,Output,03    VO_B pickup,U3030
-C30307,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=VO_B_LDO 2=N_OUT,HOLD,Output,03    VO_B pickup,U3030
-C30308,FIT,22p 50V C0G,Capacitor_SMD:C_0603_1608Metric,1=VO_B_R4 2=N_OUT,HOLD,Output,03    VO_B pickup,
-C3031,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V5 2=P2,HOLD,Output,Pin bypass,U3031
-C3032,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V5 2=P2,HOLD,Output,Pin bypass,U3032
-C3033,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V5 2=P2,HOLD,Output,Pin bypass,U3033
-C30400,FIT,1n 50V C0G,Capacitor_SMD:C_0603_1608Metric,1=V3V3 2=P2,HOLD,Earth,01    V_LE pickup,U3040
-C30401,FIT,1u 25V X7R,Capacitor_SMD:C_0805_2012Metric,1=V3V3 2=P2,HOLD,Earth,01    V_LE pickup,U3040
-C30402,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V_LE_REG 2=P2,HOLD,Earth,01    V_LE pickup,U3040
-C30404,FIT,1n 50V C0G,Capacitor_SMD:C_0603_1608Metric,1=V_LE_DC 2=PE,HOLD,Earth,01    V_LE pickup,U3040
-C30405,FIT,1u 25V X7R,Capacitor_SMD:C_0805_2012Metric,1=V_LE_DC 2=PE,HOLD,Earth,01    V_LE pickup,U3040
-C30406,FIT,1n 50V C0G,Capacitor_SMD:C_0603_1608Metric,1=V_LE_LDO 2=PE,HOLD,Earth,01    V_LE pickup,U3040
-C30407,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V_LE_LDO 2=PE,HOLD,Earth,01    V_LE pickup,U3040
-C30408,FIT,22p 50V C0G,Capacitor_SMD:C_0603_1608Metric,1=V_LE_R4 2=PE,HOLD,Earth,01    V_LE pickup,
-C3041,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V5 2=P2,HOLD,Earth,Pin bypass,U3041
-C3042,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V5 2=P2,HOLD,Earth,Pin bypass,U3042
-C30500,FIT,1n 50V C0G,Capacitor_SMD:C_0603_1608Metric,1=V3V3 2=P2,HOLD,Earth,03    V_NE pickup,U3050
-C30501,FIT,1u 25V X7R,Capacitor_SMD:C_0805_2012Metric,1=V3V3 2=P2,HOLD,Earth,03    V_NE pickup,U3050
-C30502,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V_NE_REG 2=P2,HOLD,Earth,03    V_NE pickup,U3050
-C30504,FIT,1n 50V C0G,Capacitor_SMD:C_0603_1608Metric,1=V_NE_DC 2=PE,HOLD,Earth,03    V_NE pickup,U3050
-C30505,FIT,1u 25V X7R,Capacitor_SMD:C_0805_2012Metric,1=V_NE_DC 2=PE,HOLD,Earth,03    V_NE pickup,U3050
-C30506,FIT,1n 50V C0G,Capacitor_SMD:C_0603_1608Metric,1=V_NE_LDO 2=PE,HOLD,Earth,03    V_NE pickup,U3050
-C30507,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V_NE_LDO 2=PE,HOLD,Earth,03    V_NE pickup,U3050
-C30508,FIT,22p 50V C0G,Capacitor_SMD:C_0603_1608Metric,1=V_NE_R4 2=PE,HOLD,Earth,03    V_NE pickup,
-C3051,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V5 2=P2,HOLD,Earth,Pin bypass,U3051
-C3052,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V5 2=P2,HOLD,Earth,Pin bypass,U3052
-C3060,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V5 2=P2,HOLD,Witness,Pin bypass,U3060
-C3070,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V3V3 2=P2,HOLD,Witness,Pin bypass,U3070
-C3071,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V3V3 2=P2,HOLD,Witness,Pin bypass,U3071
-C3072,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V3V3 2=P2,HOLD,Witness,Pin bypass,U3072
-C3074,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V3V3 2=P2,HOLD,Witness,Pin bypass,U3074
-C3076,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V3V3 2=P2,HOLD,Witness,Pin bypass,U3076
-C3077,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V3V3 2=P2,HOLD,Witness,Pin bypass,U3077
-C3100,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V3V3 2=P2,HOLD,Hall,Pin bypass,U3100
-C3101,FIT,1u 25V X7R,Capacitor_SMD:C_0805_2012Metric,1=V3V3 2=P2,HOLD,Hall,01    L current,U3100
-C3102,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V3V3 2=P2,HOLD,Hall,Pin bypass,U3102
-C3103,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V3V3 2=P2,HOLD,Hall,Pin bypass,U3103
-C3110,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V3V3 2=P2,HOLD,Hall,Pin bypass,U3110
-C3111,FIT,1u 25V X7R,Capacitor_SMD:C_0805_2012Metric,1=V3V3 2=P2,HOLD,Hall,02    N current,U3110
-C3112,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V3V3 2=P2,HOLD,Hall,Pin bypass,U3112
-C3113,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V3V3 2=P2,HOLD,Hall,Pin bypass,U3113
-C3120,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V5 2=P2,HOLD,Hall,Pin bypass,U3120
-C3121,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V5 2=P2,HOLD,Hall,Pin bypass,U3121
-C3130,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V5 2=P2,HOLD,Hall,Pin bypass,U3130
-C3131,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V3V3 2=P2,HOLD,Hall,Pin bypass,U3131
-C3140,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V3V3 2=P2,HOLD,PowerRead,Pin bypass,U3140
-C31400,FIT,10n 25V C0G,Capacitor_SMD:C_0805_2012Metric,1=VO_A_A1 2=VO_A_BUF,HOLD,PowerRead,01    OUT_V_ADC,
-C31401,FIT,68p 50V C0G,Capacitor_SMD:C_0603_1608Metric,1=VO_A_A1 2=VO_A_BUF,HOLD,PowerRead,01    OUT_V_ADC,
-C31402,FIT,4n7 25V C0G,Capacitor_SMD:C_0805_2012Metric,1=VO_A_A2 2=P2,HOLD,PowerRead,01    OUT_V_ADC,
-C31403,FIT,1n 50V C0G,Capacitor_SMD:C_0603_1608Metric,1=OUT_V_ADC 2=P2,HOLD,PowerRead,01    OUT_V_ADC,
-C3141,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V3V3 2=P2,HOLD,PowerRead,Pin bypass,U3141
-C31410,FIT,10n 25V C0G,Capacitor_SMD:C_0805_2012Metric,1=OUT_I_A1 2=OUT_I_BUF,HOLD,PowerRead,02    OUT_I_ADC,
-C31411,FIT,68p 50V C0G,Capacitor_SMD:C_0603_1608Metric,1=OUT_I_A1 2=OUT_I_BUF,HOLD,PowerRead,02    OUT_I_ADC,
-C31412,FIT,4n7 25V C0G,Capacitor_SMD:C_0805_2012Metric,1=OUT_I_A2 2=P2,HOLD,PowerRead,02    OUT_I_ADC,
-C31413,FIT,1n 50V C0G,Capacitor_SMD:C_0603_1608Metric,1=OUT_I_ADC 2=P2,HOLD,PowerRead,02    OUT_I_ADC,
-C3142,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V3V3 2=P2,HOLD,PowerRead,Pin bypass,U3142
-C3200,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V5 2=P2,HOLD,BurdenA,Pin bypass,U3200
-C32000,FIT,1u 25V X7R,Capacitor_SMD:C_0805_2012Metric,1=VRMS_A_R 2=P2,HOLD,BurdenA,01    True RMS channels,
-C3201,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V5 2=P2,HOLD,BurdenA,Pin bypass,U3201
-C3202,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V5 2=P2,HOLD,BurdenA,Pin bypass,U3202
-C32020,FIT,1u 25V X7R,Capacitor_SMD:C_0805_2012Metric,1=IRMS_A_R 2=P2,HOLD,BurdenA,01    True RMS channels,
-C3203,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V5 2=P2,HOLD,BurdenA,Pin bypass,U3203
-C3204,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V5 2=P2,HOLD,BurdenA,Pin bypass,U3204
-C3205,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V3V3 2=P2,HOLD,BurdenA,Pin bypass,U3205
-C3206,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V3V3 2=P2,HOLD,BurdenA,Pin bypass,U3206
-C3207,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V3V3 2=P2,HOLD,BurdenA,Pin bypass,U3207
-C3208,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V3V3 2=P2,HOLD,BurdenA,Pin bypass,U3208
-C3209,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V3V3 2=P2,HOLD,BurdenA,Pin bypass,U3209
-C3220,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V5 2=P2,HOLD,BurdenB,Pin bypass,U3220
-C32200,FIT,1u 25V X7R,Capacitor_SMD:C_0805_2012Metric,1=VRMS_B_R 2=P2,HOLD,BurdenB,01    True RMS channels,
-C3221,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V5 2=P2,HOLD,BurdenB,Pin bypass,U3221
-C3222,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V5 2=P2,HOLD,BurdenB,Pin bypass,U3222
-C32220,FIT,1u 25V X7R,Capacitor_SMD:C_0805_2012Metric,1=IRMS_B_R 2=P2,HOLD,BurdenB,01    True RMS channels,
-C3223,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V5 2=P2,HOLD,BurdenB,Pin bypass,U3223
-C3224,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V5 2=P2,HOLD,BurdenB,Pin bypass,U3224
-C3225,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V3V3 2=P2,HOLD,BurdenB,Pin bypass,U3225
-C3226,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V3V3 2=P2,HOLD,BurdenB,Pin bypass,U3226
-C3227,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V3V3 2=P2,HOLD,BurdenB,Pin bypass,U3227
-C3228,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V3V3 2=P2,HOLD,BurdenB,Pin bypass,U3228
-C3229,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V3V3 2=P2,HOLD,BurdenB,Pin bypass,U3229
-C3240,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V5 2=P2,HOLD,Field,Pin bypass,U3240
-C3241,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V3V3 2=P2,HOLD,Field,Pin bypass,U3241
-C3242,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V3V3 2=P2,HOLD,Field,Pin bypass,U3242
-C3245,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V3V3 2=P2,HOLD,Field,Pin bypass,U3245
-C3247,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V3V3 2=P2,HOLD,Field,Pin bypass,U3247
-C3248,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V3V3 2=P2,HOLD,Field,Pin bypass,U3248
-C3250,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V3V3 2=P2,HOLD,Field,Pin bypass,U3250
-C3251,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V3V3 2=P2,HOLD,Field,Pin bypass,U3251
-C3252,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V3V3 2=P2,HOLD,Field,Pin bypass,U3252
-C3253,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V3V3 2=P2,HOLD,Field,Pin bypass,U3253
-C3255,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V3V3 2=P2,HOLD,Field,Pin bypass,U3255
-C3256,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V3V3 2=P2,HOLD,Field,Pin bypass,U3256
-C3260,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V3V3 2=P2,HOLD,Outlet,Pin bypass,U3260
-C3262,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V3V3 2=P2,HOLD,Outlet,Pin bypass,U3262
-C3263,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V3V3 2=P2,HOLD,Outlet,Pin bypass,U3263
-C3264,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V3V3 2=P2,HOLD,Outlet,Pin bypass,U3264
-C3265,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V3V3 2=P2,HOLD,Outlet,Pin bypass,U3265
-C3267,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V3V3 2=P2,HOLD,Outlet,Pin bypass,U3267
-C3268,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V3V3 2=P2,HOLD,Outlet,Pin bypass,U3268
-C3270,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V3V3 2=P2,HOLD,Outlet,Pin bypass,U3270
-C3271,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V3V3 2=P2,HOLD,Outlet,Pin bypass,U3271
-C3272,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V3V3 2=P2,HOLD,Outlet,Pin bypass,U3272
-C3273,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V3V3 2=P2,HOLD,Outlet,Pin bypass,U3273
-C3274,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V3V3 2=P2,HOLD,Outlet,Pin bypass,U3274
-C3275,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V3V3 2=P2,HOLD,Outlet,Pin bypass,U3275
-C3276,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V3V3 2=P2,HOLD,Outlet,Pin bypass,U3276
-C3277,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V3V3 2=P2,HOLD,Outlet,Pin bypass,U3277
-C3278,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V3V3 2=P2,HOLD,Outlet,Pin bypass,U3278
-C33000,FIT,1n 50V C0G,Capacitor_SMD:C_0603_1608Metric,1=V3V3 2=P2,HOLD,Bond,02    Floating detector,U3300
-C33001,FIT,1u 25V X7R,Capacitor_SMD:C_0805_2012Metric,1=V3V3 2=P2,HOLD,Bond,02    Floating detector,U3300
-C33002,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=PE_TEST_REG 2=P2,HOLD,Bond,02    Floating detector,U3300
-C33004,FIT,1n 50V C0G,Capacitor_SMD:C_0603_1608Metric,1=PE_TEST_DC 2=PE_ISO,HOLD,Bond,02    Floating detector,U3300
-C33005,FIT,1u 25V X7R,Capacitor_SMD:C_0805_2012Metric,1=PE_TEST_DC 2=PE_ISO,HOLD,Bond,02    Floating detector,U3300
-C33006,FIT,1n 50V C0G,Capacitor_SMD:C_0603_1608Metric,1=PE_TEST_LDO 2=PE_ISO,HOLD,Bond,02    Floating detector,U3300
-C33007,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=PE_TEST_LDO 2=PE_ISO,HOLD,Bond,02    Floating detector,U3300
-C3301,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V5 2=P2,HOLD,Bond,Pin bypass,U3301
-C3302,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V5 2=P2,HOLD,Bond,Pin bypass,U3302
+C3060,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V5 2=P2,HOLD,Pickups,Pin bypass,U3060
+C3255,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V3V3 2=P2,HOLD,Appointment,Pin bypass,U3255
+C3256,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V3V3 2=P2,HOLD,Appointment,Pin bypass,U3256
+C3257,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V3V3 2=P2,HOLD,Appointment,Pin bypass,U3257
+C3258,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V3V3 2=P2,HOLD,Appointment,Pin bypass,U3258
 C82553,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V3V3 2=P2,HOLD,Supervision,Pin bypass,U2553
 C82630,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V3V3 2=P2,HOLD,Appointment,Pin bypass,U2630
 C82631,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V3V3 2=P2,HOLD,Appointment,Pin bypass,U2631
-C82632,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V3V3 2=P2,HOLD,Appointment,Pin bypass,U2632
-C82802,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V3V3 2=P2,HOLD,Mirrors,Pin bypass,U2802
-C82812,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V3V3 2=P2,HOLD,Mirrors,Pin bypass,U2812
 C9122,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V3V3 2=P2,HOLD,Front,Pin bypass,U9122
 C9123,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V3V3 2=P2,HOLD,Front,Pin bypass,U9123
 C9125,FIT,100n 50V X7R,Capacitor_SMD:C_0603_1608Metric,1=V3V3 2=P2,HOLD,Front,Pin bypass,U9125
@@ -463,13 +273,9 @@ D2431,FIT,SMCJ54CA,Diode_SMD:D_SMC,1=BETWEEN 2=INV_C,HOLD,Opposed,Trial clamp. V
 D2450,FIT,SMBJ8.0A,Diode_SMD:D_SMB,1=COM_A 2=ACT12,HOLD,Actuators,Series COM reverse-voltage limit. NOT a rail shunt,
 D24500,FIT,S1M,Diode_SMD:D_SMA,1=FLY_A 2=POS_K,HOLD,Actuators,Diode at winding. Release and minimum parting require new tests,
 D24501,FIT,S1M,Diode_SMD:D_SMA,1=FLY_A 2=PRE_K,HOLD,Actuators,Diode at winding. Release and minimum parting require new tests,
-D24502,FIT,S1M,Diode_SMD:D_SMA,1=RC_A_H 2=RC_A_K,HOLD,Actuators,Diode at winding. Release and minimum parting require new tests,
-D24503,FIT,S1M,Diode_SMD:D_SMA,1=AC_A_H 2=AC_A_K,HOLD,Actuators,Diode at winding. Release and minimum parting require new tests,
 D2451,FIT,SMBJ8.0A,Diode_SMD:D_SMB,1=COM_B 2=ACT12,HOLD,Actuators,Series COM reverse-voltage limit. NOT a rail shunt,
 D24510,FIT,S1M,Diode_SMD:D_SMA,1=FLY_B 2=NEG_K,HOLD,Actuators,Diode at winding. Release and minimum parting require new tests,
 D24511,FIT,S1M,Diode_SMD:D_SMA,1=FLY_B 2=MAIN_K,HOLD,Actuators,Diode at winding. Release and minimum parting require new tests,
-D24512,FIT,S1M,Diode_SMD:D_SMA,1=RC_B_H 2=RC_B_K,HOLD,Actuators,Diode at winding. Release and minimum parting require new tests,
-D24513,FIT,S1M,Diode_SMD:D_SMA,1=AC_B_H 2=AC_B_K,HOLD,Actuators,Diode at winding. Release and minimum parting require new tests,
 D24520,FIT,S1M,Diode_SMD:D_SMA,1=CLAMP24520 2=FEED_K,HOLD,Actuators,04    Interrupt,
 D24521,FIT,SMAJ15A,Diode_SMD:D_SMA,1=CLAMP24520 2=DC_COIL,HOLD,Actuators,Reverse coil clamp. Verify stored energy and release at temperature,
 D2455,FIT,SMBJ8.0A,Diode_SMD:D_SMB,1=FLY_A 2=DC_COIL,HOLD,Actuators,Local return with positive supply off,
@@ -479,9 +285,6 @@ D2700,FIT,BAV199,Package_TO_SOT_SMD:SOT-23,1=INV48_P 2=INV48_P 3=GAP_A_DIV,HOLD,
 D2720,FIT,BAV199,Package_TO_SOT_SMD:SOT-23,1=INV48_P 2=INV48_P 3=GAP_B_DIV,HOLD,MatchB,Antiparallel pair in one package,
 D2740,FIT,BAV199,Package_TO_SOT_SMD:SOT-23,1=P2 2=V5 3=N_FORCE,HOLD,ContactTests,Limit exceptional pickup current at the logic boundary,
 D2751,FIT,BAV21W-7-F,Diode_SMD:D_SOD-123,1=C_BLOCK 2=V5,HOLD,ContactTests,03    Positive gap witness,
-D3200,FIT,BAV21W-7-F,Diode_SMD:D_SOD-123,1=VA_A 2=VA_A_TEST,HOLD,BurdenA,02    Weighted sum and test,
-D3220,FIT,BAV21W-7-F,Diode_SMD:D_SOD-123,1=VA_B 2=VA_B_TEST,HOLD,BurdenB,02    Weighted sum and test,
-D3300,FIT,BAV199,Package_TO_SOT_SMD:SOT-23,1=PE_ISO 2=PE_ISO 3=PE_SENSE,HOLD,Bond,Bipolar clamp at independent isolated receiver,
 F2101,FIT,20A   324,C4:LF324_20A,1=P1 2=SUM_HI,HOLD,Storage,Trial link only. DC clearing and thermal coordination required,
 F2111,FIT,10A   324,C1:Littelfuse_324_Axial,1=BUS48 2=CAN_1,HOLD,Storage,Trial link only. DC clearing and thermal coordination required,
 F2112,FIT,10A   324,C1:Littelfuse_324_Axial,1=BUS48 2=CAN_2,HOLD,Storage,Trial link only. DC clearing and thermal coordination required,
@@ -501,12 +304,8 @@ F2501,FIT,3A   324,C1:Littelfuse_324_Axial,1=BUS48 2=AUX_IN,HOLD,Storage,Trial l
 F2502,FIT,2A,Fuse:Fuse_1206_3216Metric,1=V12 2=BUCK_12,HOLD,Rails,"Conditional local protection, check available current",
 F2503,FIT,1A,Fuse:Fuse_1206_3216Metric,1=V12 2=FIELD12,HOLD,Rails,"Conditional local protection, check available current",
 F2561,FIT,1A,Fuse:Fuse_1206_3216Metric,1=V12 2=FLOW12,HOLD,Cooling,"Conditional local protection, check available current",
-F2800,FIT,1A,Fuse:Fuse_1206_3216Metric,1=V12 2=MIRROR12,HOLD,Mirrors,"Conditional local protection, check available current",
 FB2202,FIT,600R @ 100MHz,Inductor_SMD:L_0603_1608Metric,1=V3V3 2=AVDD,HOLD,Processor,02    Local bypass and reset,
-INV90001,FIT,NTS-450-148GFCI,,DCP=INV48_P DCN=INV48_N R1=RC1 R2=RC2 L=OEM_L N=OEM_N PE=PE_HEAD FG=PE_HEAD,HOLD,Appliance,"Unmodified, horizontal with factory GFCI. Second outlet physically blank",
-J402,FIT,JST XH   dry,,1=RC1 2=RC2,HOLD,Appliance,Captive OEM dry-contact plug. Do not inject power,
-J90001,FIT,NEMA 5-15R,,1=L_OUT 2=N_OUT 3=PE,HOLD,Appliance,"Sole external outlet, fixed PE, independent shutter and lock",
-J90002,FIT,NEMA 5-15P,,1=OEM_L 2=OEM_N 3=PE_HEAD,HOLD,Appliance,Captive approved connection inside the guarded enclosure,
+INV90001,FIT,NTS-450-148GFCI,,DCP=INV48_P DCN=INV48_N R1=NC R2=NC L=OEM_L N=OEM_N PE=PE_HEAD FG=PE_HEAD,HOLD,Appliance,Factory GFCI and local switch. No internal alterations. Confirm FG bond and suffix,
 J9106,FIT,INV   power and signal,,P1=P1 P2=P2 S1=CANH S2=CANL S3=RUN_A_P S4=RUN_A_N S5=RUN_B_P S6=RUN_B_N S7=HEALTH_F_A S8=HEALTH_R S9=DOCK_F_A S10=DOCK_R S11=NC S12=NC,HOLD,Front,01    Trunk and local star,
 J9191,LAND,P2,C4:ReturnProbe,1=P2,HOLD,Front,C3 separate low-energy matched return challenge only,
 J9192,LAND,CLK_R_ISO,C4:ReturnProbe,1=CLK_R_ISO,HOLD,Front,C3 separate low-energy matched return challenge only,
@@ -540,10 +339,6 @@ J9226,LAND,S2630.13,Connector_Wire:SolderWire-0.5sqmm_1x01_D0.9mm_OD2.3mm,1=W_ST
 J9227,LAND,S2630.14,Connector_Wire:SolderWire-0.5sqmm_1x01_D0.9mm_OD2.3mm,1=START_REQ_KEY,HOLD,WireEnds,0.5 mm2 to S2630.14,
 J9228,LAND,S2631.13,Connector_Wire:SolderWire-0.5sqmm_1x01_D0.9mm_OD2.3mm,1=W_RESET_REQ,HOLD,WireEnds,0.5 mm2 to S2631.13,
 J9229,LAND,S2631.14,Connector_Wire:SolderWire-0.5sqmm_1x01_D0.9mm_OD2.3mm,1=RESET_REQ_KEY,HOLD,WireEnds,0.5 mm2 to S2631.14,
-J9230,LAND,S2632.13,Connector_Wire:SolderWire-0.5sqmm_1x01_D0.9mm_OD2.3mm,1=W_AC_CONSENT,HOLD,WireEnds,0.5 mm2 to S2632.13,
-J9231,LAND,S2632.14,Connector_Wire:SolderWire-0.5sqmm_1x01_D0.9mm_OD2.3mm,1=AC_CONSENT_KEY,HOLD,WireEnds,0.5 mm2 to S2632.14,
-J9232,LAND,S90012.11,Connector_Wire:SolderWire-0.5sqmm_1x01_D0.9mm_OD2.3mm,1=GUARD_WET,HOLD,WireEnds,0.5 mm2 to S90012.11,
-J9233,LAND,S90012.22,Connector_Wire:SolderWire-0.5sqmm_1x01_D0.9mm_OD2.3mm,1=OUTLET_RAW,HOLD,WireEnds,0.5 mm2 to S90012.22,
 J9234,LAND,S90009.COM,Connector_Wire:SolderWire-0.5sqmm_1x01_D0.9mm_OD2.3mm,1=KEY_W,HOLD,WireEnds,0.5 mm2 to S90009.COM,
 J9235,LAND,S90009.NO,Connector_Wire:SolderWire-0.5sqmm_1x01_D0.9mm_OD2.3mm,1=KEY_RAW,HOLD,WireEnds,0.5 mm2 to S90009.NO,
 J9236,LAND,S90010.COM,Connector_Wire:SolderWire-0.5sqmm_1x01_D0.9mm_OD2.3mm,1=YOKE_SUPPLY,HOLD,WireEnds,0.5 mm2 to S90010.COM,
@@ -563,28 +358,18 @@ J9249,LAND,K2401.7,Connector_Wire:SolderWire-0.5sqmm_1x01_D0.9mm_OD2.3mm,1=DC_CO
 J9250,LAND,K2401.8,Connector_Wire:SolderWire-0.5sqmm_1x01_D0.9mm_OD2.3mm,1=FEED_K,HOLD,WireEnds,0.5 mm2 to K2401.8,
 J9251,LAND,INV90001.DCP,Connector_Wire:SolderWire-4sqmm_1x01_D3mm_OD6mm,1=INV48_P,HOLD,WireEnds,12 AWG to INV90001.DCP,
 J9252,LAND,INV90001.DCN,Connector_Wire:SolderWire-4sqmm_1x01_D3mm_OD6mm,1=INV48_N,HOLD,WireEnds,12 AWG to INV90001.DCN,
-J9253,LAND,J402.1,Connector_Wire:SolderWire-0.25sqmm_1x01_D0.65mm_OD2mm,1=RC1,HOLD,WireEnds,24 AWG to J402.1,
-J9254,LAND,J402.2,Connector_Wire:SolderWire-0.25sqmm_1x01_D0.65mm_OD2mm,1=RC2,HOLD,WireEnds,24 AWG to J402.2,
-J9255,LAND,QF90001.2,Connector_Wire:SolderWire-4sqmm_1x01_D3mm_OD6mm,1=SRC_L,HOLD,WireEnds,12 AWG to QF90001.2,
-J9256,LAND,QF90001.4,Connector_Wire:SolderWire-4sqmm_1x01_D3mm_OD6mm,1=SRC_N,HOLD,WireEnds,12 AWG to QF90001.4,
-J9257,LAND,J90001.1,Connector_Wire:SolderWire-4sqmm_1x01_D3mm_OD6mm,1=L_OUT,HOLD,WireEnds,12 AWG to J90001.1,
-J9258,LAND,J90001.2,Connector_Wire:SolderWire-4sqmm_1x01_D3mm_OD6mm,1=N_OUT,HOLD,WireEnds,12 AWG to J90001.2,
-J9259,LAND,W90001.1,Connector_Wire:SolderWire-0.5sqmm_1x01_D0.9mm_OD2.3mm,1=PE_HEAD,HOLD,WireEnds,0.5 mm2 to W90001.1,
-J9260,LAND,W90001.2,Connector_Wire:SolderWire-0.5sqmm_1x01_D0.9mm_OD2.3mm,1=PE,HOLD,WireEnds,0.5 mm2 to W90001.2,
+J9301,FIT,NEMA 5-15P,,1=OEM_L 2=OEM_N 3=PE_HEAD,HOLD,Appliance,Captive mating plug. Verify complete output assembly before use,
+J9302,FIT,NEMA 5-15R,,1=LOAD_L 2=LOAD_N 3=PE_LOAD,HOLD,Appliance,Single protected cord outlet. No parallel sources. Verify cord OD and ratings,
 JINV1,FIT,INV   four springs,,C1=REF_TEST C2=CLK_A C3=CLK_B C4=CLK_R_ISO,HOLD,Front,01    Trunk and local star,
 K2101,FIT,G9EJH-1-P-E DC12,C1:G9EJH_1_P_E,1=LOAD_F 2=LOAD_P 3=DC_COIL 4=POS_K,HOLD,Dock,"POS contact, no mirror",
 K2102,FIT,G9EJH-1-P-E DC12,C1:G9EJH_1_P_E,1=INV48_N 2=P2 3=DC_COIL 4=NEG_K,HOLD,Dock,"NEG contact, no mirror",
 K2401,FIT,G9EN-1-UVD DC12,,1=LOAD_P 2=FEED_P 7=DC_COIL 8=FEED_K,HOLD,Dock,"Dedicated DC interrupt, no auxiliary contact",
 K2402,FIT,G9EJH-1-P-E DC12,C1:G9EJH_1_P_E,1=INV_C 2=PRE_P_INV 3=DC_COIL 4=PRE_K,HOLD,Dock,"PRE contact, no mirror",
 K2403,FIT,G9EJH-1-P-E DC12,C1:G9EJH_1_P_E,1=INV_C 2=INV48_P 3=DC_COIL 4=MAIN_K,HOLD,Dock,"MAIN contact, no mirror",
-K90002,FIT,SFS2-DC12V,C4:SFS2,1=RC_A_H 2=RC_A_K 3=RC1 4=RC2 5=RC1 6=RC2 7=FLOAT_A 8=RC_A_MID 9=RC_A_MID 10=RC_A_LAST,HOLD,Appliance,RC_A separate drive and witness,
-K90004,FIT,SFS2-DC12V,C4:SFS2,1=RC_B_H 2=RC_B_K 3=RC1 4=RC2 5=RC1 6=RC2 7=FLOAT_B 8=RC_B_MID 9=RC_B_MID 10=RC_B_LAST,HOLD,Appliance,RC_B separate drive and witness,
-K90005,FIT,SFS2-DC12V,C4:SFS2,1=AC_A_H 2=AC_A_K 3=FLOAT_A 4=AC_A_MID 5=AC_A_MID 6=AC_A_LAST 7=LA 8=LB 9=NA 10=NB,HOLD,Appliance,AC_A separate drive and witness,
-K90006,FIT,SFS2-DC12V,C4:SFS2,1=AC_B_H 2=AC_B_K 3=FLOAT_B 4=AC_B_MID 5=AC_B_MID 6=AC_B_LAST 7=LB 8=L_OUT 9=NB 10=N_OUT,HOLD,Appliance,AC_B separate drive and witness,
 L2510,FIT,1u5,Inductor_SMD:L_Coilcraft_XAL5030-XXX,1=B0_SW 2=V5,HOLD,Rails,01    V5,
 L2520,FIT,1u5,Inductor_SMD:L_Coilcraft_XAL5030-XXX,1=B1_SW 2=V3V3,HOLD,Rails,02    V3V3,
 NT91001,LAND,ONE STAR,NetTie:NetTie-2_SMD_Pad2.0mm,1=P2 2=INV_RET,HOLD,Front,Secondary and primary at P2 only,
-PE90001,FIT,PE bonding point,,1=PE_HEAD,HOLD,Appliance,"Case and fixed earth bond. First make, last break",
+PE90001,FIT,PE bonding point,,1=PE_HEAD,HOLD,Appliance,OEM case bond point. Confirm approved terminal and first-make last-break,
 Q102700,FIT,BSS138LT1G,Package_TO_SOT_SMD:SOT-23,1=SENSE_A 2=P2 3=LED2700_K,HOLD,MatchA,01    Normally open sense,
 Q102720,FIT,BSS138LT1G,Package_TO_SOT_SMD:SOT-23,1=SENSE_B 2=P2 3=LED2720_K,HOLD,MatchB,01    Normally open sense,
 Q102743,FIT,BSS138LT1G,Package_TO_SOT_SMD:SOT-23,1=N_INSERT_1 2=P2 3=LED2743_K,HOLD,ContactTests,01    Low-energy challenge,
@@ -600,14 +385,6 @@ Q2502,FIT,2N7002-7-F,Package_TO_SOT_SMD:SOT-23,1=EF_DRV 2=AUX_F 3=B_GATE,HOLD,In
 Q2503,FIT,2N7002-7-F,Package_TO_SOT_SMD:SOT-23,1=BRICK_GO 2=P2 3=EN_Q_N,HOLD,Input,02    Current limit and slew,
 Q2544,FIT,BSS138LT1G,Package_TO_SOT_SMD:SOT-23,1=FIELD_ENABLE 2=CLK_R_ISO 3=FIELD_K,HOLD,Supervision,02    Floating field window,
 Q2550,FIT,BSS138LT1G,Package_TO_SOT_SMD:SOT-23,1=RESET_REQ 2=P2 3=NRST,HOLD,Supervision,03    Independent histories,
-Q2830,FIT,DMP6023LE,Package_TO_SOT_SMD:SOT-223-3_TabPin2,1=RC_A_H_G 2=RC_A_H 3=ACT12,HOLD,GuardA,01    RC drive A,
-Q2831,FIT,2N7002-7-F,Package_TO_SOT_SMD:SOT-23,1=RC_A_TOP 2=P2 3=RC_A_H_D,HOLD,GuardA,01    RC drive A,
-Q2835,FIT,DMP6023LE,Package_TO_SOT_SMD:SOT-223-3_TabPin2,1=AC_A_H_G 2=AC_A_H 3=ACT12,HOLD,GuardA,02    AC drive A,
-Q2836,FIT,2N7002-7-F,Package_TO_SOT_SMD:SOT-23,1=AC_A_TOP 2=P2 3=AC_A_H_D,HOLD,GuardA,02    AC drive A,
-Q2850,FIT,DMP6023LE,Package_TO_SOT_SMD:SOT-223-3_TabPin2,1=RC_B_H_G 2=RC_B_H 3=ACT12,HOLD,GuardB,01    RC drive B,
-Q2851,FIT,2N7002-7-F,Package_TO_SOT_SMD:SOT-23,1=RC_B_TOP 2=P2 3=RC_B_H_D,HOLD,GuardB,01    RC drive B,
-Q2855,FIT,DMP6023LE,Package_TO_SOT_SMD:SOT-223-3_TabPin2,1=AC_B_H_G 2=AC_B_H 3=ACT12,HOLD,GuardB,02    AC drive B,
-Q2856,FIT,2N7002-7-F,Package_TO_SOT_SMD:SOT-23,1=AC_B_TOP 2=P2 3=AC_B_H_D,HOLD,GuardB,02    AC drive B,
 Q9118,FIT,BSS138LT1G,Package_TO_SOT_SMD:SOT-23,1=END_B 2=P2 3=END_MID,HOLD,Front,02    Independent passive stops,
 Q9119,FIT,BSS138LT1G,Package_TO_SOT_SMD:SOT-23,1=END_A 2=END_MID 3=END_SINK,HOLD,Front,02    Independent passive stops,
 Q98705,FIT,IPT015N10N5,C4:PG_HSOF8,1=A_G0 2=A_SRC 3=A_SRC 4=A_SRC 5=A_SRC 6=A_SRC 7=A_SRC 8=A_SRC 9=FEED_P,HOLD,Opposed,02    Bank A,
@@ -618,7 +395,7 @@ Q98709,FIT,IPT015N10N5,C4:PG_HSOF8,1=B_G0 2=B_SRC 3=B_SRC 4=B_SRC 5=B_SRC 6=B_SR
 Q98710,FIT,IPT015N10N5,C4:PG_HSOF8,1=B_G1 2=B_SRC 3=B_SRC 4=B_SRC 5=B_SRC 6=B_SRC 7=B_SRC 8=B_SRC 9=BETWEEN,HOLD,Opposed,04    Bank B,
 Q98711,FIT,IPT015N10N5,C4:PG_HSOF8,1=B_G2 2=B_SRC 3=B_SRC 4=B_SRC 5=B_SRC 6=B_SRC 7=B_SRC 8=B_SRC 9=INV_C,HOLD,Opposed,04    Bank B,
 Q98712,FIT,IPT015N10N5,C4:PG_HSOF8,1=B_G3 2=B_SRC 3=B_SRC 4=B_SRC 5=B_SRC 6=B_SRC 7=B_SRC 8=B_SRC 9=INV_C,HOLD,Opposed,04    Bank B,
-QF90001,FIT,SU202M-C6,,1=OEM_L 2=SRC_L 3=OEM_N 4=SRC_N,HOLD,Appliance,ABB branch-rated two-pole breaker. Verify installation and clearing,
+QF90001,FIT,SU202M-C6,,1=OEM_L 2=LOAD_L 3=OEM_N 4=LOAD_N,HOLD,Appliance,Branch-rated two-pole breaker in retained enclosure. Installation approval pending,
 R2101,FIT,CSS4J-4026R-L200F,C1:CSS4J_4026R,1=SUM_HI 2=SUM_KP 3=SUM_KN 4=BUS48,HOLD,Storage,Separate Kelvin pickups at inner lands,
 R2102,FIT,CSS4J-4026R-L200F,C1:CSS4J_4026R,1=BUS48 2=LOAD_KP 3=LOAD_KN 4=LOAD_BUS,HOLD,Storage,Separate Kelvin pickups at inner lands,
 R2103,FIT,10K 1%,Resistor_SMD:R_0603_1608Metric,1=V3V3 2=CS_N,HOLD,Telemetry,02    SPI1 from 120 MHz,
@@ -710,12 +487,8 @@ R2201,FIT,10K 1%,Resistor_SMD:R_0603_1608Metric,1=V3V3 2=NRST,HOLD,Processor,02 
 R2202,FIT,10K 1%,Resistor_SMD:R_0603_1608Metric,1=BOOT0 2=P2,HOLD,Processor,02    Local bypass and reset,
 R2203,FIT,10K 1%,Resistor_SMD:R_0603_1608Metric,1=V3V3 2=H_TX,HOLD,Telemetry,01    Isolated CAN FD,
 R22030,FIT,10K 1%,Resistor_SMD:R_0603_1608Metric,1=LOAD_REQ 2=P2,HOLD,Processor,03    Commands default low,
-R22033,FIT,10K 1%,Resistor_SMD:R_0603_1608Metric,1=INV_REQ 2=P2,HOLD,Processor,03    Commands default low,
 R22034,FIT,10K 1%,Resistor_SMD:R_0603_1608Metric,1=END_REQ 2=P2,HOLD,Processor,03    Commands default low,
-R22035,FIT,10K 1%,Resistor_SMD:R_0603_1608Metric,1=LIMIT_CMD 2=P2,HOLD,Processor,03    Commands default low,
 R2204,FIT,10K 1%,Resistor_SMD:R_0603_1608Metric,1=V3V3 2=H_RX,HOLD,Telemetry,01    Isolated CAN FD,
-R22042,FIT,10K 1%,Resistor_SMD:R_0603_1608Metric,1=AC_REQ_A 2=P2,HOLD,Processor,03    Commands default low,
-R22043,FIT,10K 1%,Resistor_SMD:R_0603_1608Metric,1=AC_REQ_B 2=P2,HOLD,Processor,03    Commands default low,
 R2205,FIT,120R 1%,Resistor_SMD:R_2512_6332Metric,1=CANH 2=CANL,HOLD,Front,01    Trunk and local star,
 R22052,FIT,10K 1%,Resistor_SMD:R_0603_1608Metric,1=FEED_REQ 2=P2,HOLD,Processor,03    Commands default low,
 R22053,FIT,10K 1%,Resistor_SMD:R_0603_1608Metric,1=MAIN_REQ 2=P2,HOLD,Processor,03    Commands default low,
@@ -754,12 +527,8 @@ R2443,FIT,10K 0.1%,Resistor_SMD:R_0603_1608Metric,1=COIL_O 2=P2,HOLD,Actuators,0
 R2444,FIT,3K3 1%,Resistor_SMD:R_0603_1608Metric,1=V3V3 2=COILS_OK,HOLD,Actuators,01    Positive disconnect,
 R24500,FIT,10K 1%,Resistor_SMD:R_0603_1608Metric,1=POS_GO 2=P2,HOLD,Actuators,02    Small windings A,
 R24501,FIT,10K 1%,Resistor_SMD:R_0603_1608Metric,1=PRE_GO 2=P2,HOLD,Actuators,02    Small windings A,
-R24502,FIT,10K 1%,Resistor_SMD:R_0603_1608Metric,1=RC_A_BOT 2=P2,HOLD,Actuators,02    Small windings A,
-R24503,FIT,10K 1%,Resistor_SMD:R_0603_1608Metric,1=AC_A_BOT 2=P2,HOLD,Actuators,02    Small windings A,
 R24510,FIT,10K 1%,Resistor_SMD:R_0603_1608Metric,1=NEG_GO 2=P2,HOLD,Actuators,03    Small windings B,
 R24511,FIT,10K 1%,Resistor_SMD:R_0603_1608Metric,1=MAIN_GO 2=P2,HOLD,Actuators,03    Small windings B,
-R24512,FIT,10K 1%,Resistor_SMD:R_0603_1608Metric,1=RC_B_BOT 2=P2,HOLD,Actuators,03    Small windings B,
-R24513,FIT,10K 1%,Resistor_SMD:R_0603_1608Metric,1=AC_B_BOT 2=P2,HOLD,Actuators,03    Small windings B,
 R24520,FIT,47R 1%,Resistor_SMD:R_0603_1608Metric,1=HIGH2452 2=GATE2452,HOLD,Actuators,04    Interrupt,
 R24521,FIT,47R 1%,Resistor_SMD:R_0603_1608Metric,1=LOW2452 2=GATE2452,HOLD,Actuators,04    Interrupt,
 R24522,FIT,100K 1%,Resistor_SMD:R_0603_1608Metric,1=GATE2452 2=P2,HOLD,Actuators,04    Interrupt,
@@ -838,50 +607,35 @@ R2587,FIT,10K 0.1%,Resistor_SMD:R_0603_1608Metric,1=V3V3 2=TEMP2587,HOLD,Tempera
 R2588,FIT,10K 0.1%,Resistor_SMD:R_0603_1608Metric,1=V3V3 2=TEMP2588,HOLD,Temperature,03    Input and dock,
 R2589,FIT,10K 0.1%,Resistor_SMD:R_0603_1608Metric,1=V3V3 2=TEMP2589,HOLD,Temperature,03    Input and dock,
 R2590,FIT,10K 0.1%,Resistor_SMD:R_0603_1608Metric,1=V3V3 2=TEMP2590,HOLD,Temperature,03    Input and dock,
-R2591,FIT,10K 0.1%,Resistor_SMD:R_0603_1608Metric,1=V3V3 2=TEMP2591,HOLD,Temperature,04    Guarded AC,
-R2592,FIT,10K 0.1%,Resistor_SMD:R_0603_1608Metric,1=V3V3 2=TEMP2592,HOLD,Temperature,04    Guarded AC,
-R2593,FIT,10K 0.1%,Resistor_SMD:R_0603_1608Metric,1=V3V3 2=TEMP2593,HOLD,Temperature,04    Guarded AC,
-R26000,FIT,200K 1%,Resistor_SMD:R_0603_1608Metric,1=T2600_SET 2=P2,HOLD,Watch,03    External expiry limits,
-R26001,FIT,976K 1%,Resistor_SMD:R_0603_1608Metric,1=V3V3 2=T2600_DIV,HOLD,Watch,03    External expiry limits,
-R26002,FIT,182K 1%,Resistor_SMD:R_0603_1608Metric,1=T2600_DIV 2=P2,HOLD,Watch,03    External expiry limits,
-R26010,FIT,169K 1%,Resistor_SMD:R_0603_1608Metric,1=T2601_SET 2=P2,HOLD,Watch,03    External expiry limits,
-R26011,FIT,1M 1%,Resistor_SMD:R_0603_1608Metric,1=V3V3 2=T2601_DIV,HOLD,Watch,03    External expiry limits,
-R26012,FIT,280K 1%,Resistor_SMD:R_0603_1608Metric,1=T2601_DIV 2=P2,HOLD,Watch,03    External expiry limits,
-R26030,FIT,402K 1%,Resistor_SMD:R_0603_1608Metric,1=T2603_SET 2=P2,HOLD,Watch,01    Channel A,
-R26040,FIT,649K 1%,Resistor_SMD:R_0603_1608Metric,1=T2604_SET 2=P2,HOLD,Watch,01    Channel A,
-R26100,FIT,200K 1%,Resistor_SMD:R_0603_1608Metric,1=T2610_SET 2=P2,HOLD,Watch,03    External expiry limits,
-R26101,FIT,976K 1%,Resistor_SMD:R_0603_1608Metric,1=V3V3 2=T2610_DIV,HOLD,Watch,03    External expiry limits,
-R26102,FIT,182K 1%,Resistor_SMD:R_0603_1608Metric,1=T2610_DIV 2=P2,HOLD,Watch,03    External expiry limits,
-R26110,FIT,169K 1%,Resistor_SMD:R_0603_1608Metric,1=T2611_SET 2=P2,HOLD,Watch,03    External expiry limits,
-R26111,FIT,1M 1%,Resistor_SMD:R_0603_1608Metric,1=V3V3 2=T2611_DIV,HOLD,Watch,03    External expiry limits,
-R26112,FIT,280K 1%,Resistor_SMD:R_0603_1608Metric,1=T2611_DIV 2=P2,HOLD,Watch,03    External expiry limits,
-R26130,FIT,487K 1%,Resistor_SMD:R_0603_1608Metric,1=T2613_SET 2=P2,HOLD,Watch,02    Channel B,
-R26140,FIT,750K 1%,Resistor_SMD:R_0603_1608Metric,1=T2614_SET 2=P2,HOLD,Watch,02    Channel B,
-R26200,FIT,95K3 1%,Resistor_SMD:R_0603_1608Metric,1=T2620_SET 2=P2,HOLD,Appointment,01    Order and non-overlap,
-R26201,FIT,976K 1%,Resistor_SMD:R_0603_1608Metric,1=V3V3 2=T2620_DIV,HOLD,Appointment,01    Order and non-overlap,
-R26202,FIT,102K 1%,Resistor_SMD:R_0603_1608Metric,1=T2620_DIV 2=P2,HOLD,Appointment,01    Order and non-overlap,
-R26210,FIT,178K 1%,Resistor_SMD:R_0603_1608Metric,1=T2621_SET 2=P2,HOLD,Appointment,01    Order and non-overlap,
-R26211,FIT,976K 1%,Resistor_SMD:R_0603_1608Metric,1=V3V3 2=T2621_DIV,HOLD,Appointment,01    Order and non-overlap,
-R26212,FIT,102K 1%,Resistor_SMD:R_0603_1608Metric,1=T2621_DIV 2=P2,HOLD,Appointment,01    Order and non-overlap,
-R26300,FIT,1K 1%,Resistor_SMD:R_0603_1608Metric,1=V5 2=W_START_REQ,HOLD,Appointment,02    Operator switches,
-R26301,FIT,2K2 1%,Resistor_SMD:R_0603_1608Metric,1=START_REQ_KEY 2=P2,HOLD,Appointment,02    Operator switches,
-R26310,FIT,1K 1%,Resistor_SMD:R_0603_1608Metric,1=V5 2=W_RESET_REQ,HOLD,Appointment,02    Operator switches,
-R26311,FIT,2K2 1%,Resistor_SMD:R_0603_1608Metric,1=RESET_REQ_KEY 2=P2,HOLD,Appointment,02    Operator switches,
-R26320,FIT,1K 1%,Resistor_SMD:R_0603_1608Metric,1=V5 2=W_AC_CONSENT,HOLD,Appointment,02    Operator switches,
-R26321,FIT,2K2 1%,Resistor_SMD:R_0603_1608Metric,1=AC_CONSENT_KEY 2=P2,HOLD,Appointment,02    Operator switches,
-R2633,FIT,1K 1%,Resistor_SMD:R_0603_1608Metric,1=V5 2=KEY_W,HOLD,Appointment,03    Captive appliance and identity,
-R2634,FIT,2K2 1%,Resistor_SMD:R_0603_1608Metric,1=KEY_RAW 2=P2,HOLD,Appointment,03    Captive appliance and identity,
-R2635,FIT,10K 0.1%,Resistor_SMD:R_0603_1608Metric,1=REF3 2=TAG_V,HOLD,Appointment,03    Captive appliance and identity,
+R26000,FIT,200K 1%,Resistor_SMD:R_0603_1608Metric,1=T2600_SET 2=P2,HOLD,Watch,01    Channel A,
+R26001,FIT,976K 1%,Resistor_SMD:R_0603_1608Metric,1=V3V3 2=T2600_DIV,HOLD,Watch,01    Channel A,
+R26002,FIT,182K 1%,Resistor_SMD:R_0603_1608Metric,1=T2600_DIV 2=P2,HOLD,Watch,01    Channel A,
+R26010,FIT,169K 1%,Resistor_SMD:R_0603_1608Metric,1=T2601_SET 2=P2,HOLD,Watch,01    Channel A,
+R26011,FIT,1M 1%,Resistor_SMD:R_0603_1608Metric,1=V3V3 2=T2601_DIV,HOLD,Watch,01    Channel A,
+R26012,FIT,280K 1%,Resistor_SMD:R_0603_1608Metric,1=T2601_DIV 2=P2,HOLD,Watch,01    Channel A,
+R26100,FIT,200K 1%,Resistor_SMD:R_0603_1608Metric,1=T2610_SET 2=P2,HOLD,Watch,02    Channel B,
+R26101,FIT,976K 1%,Resistor_SMD:R_0603_1608Metric,1=V3V3 2=T2610_DIV,HOLD,Watch,02    Channel B,
+R26102,FIT,182K 1%,Resistor_SMD:R_0603_1608Metric,1=T2610_DIV 2=P2,HOLD,Watch,02    Channel B,
+R26110,FIT,169K 1%,Resistor_SMD:R_0603_1608Metric,1=T2611_SET 2=P2,HOLD,Watch,02    Channel B,
+R26111,FIT,1M 1%,Resistor_SMD:R_0603_1608Metric,1=V3V3 2=T2611_DIV,HOLD,Watch,02    Channel B,
+R26112,FIT,280K 1%,Resistor_SMD:R_0603_1608Metric,1=T2611_DIV 2=P2,HOLD,Watch,02    Channel B,
+R26300,FIT,1K 1%,Resistor_SMD:R_0603_1608Metric,1=V5 2=W_START_REQ,HOLD,Appointment,01    Local controls,
+R26301,FIT,2K2 1%,Resistor_SMD:R_0603_1608Metric,1=START_REQ_KEY 2=P2,HOLD,Appointment,01    Local controls,
+R26310,FIT,1K 1%,Resistor_SMD:R_0603_1608Metric,1=V5 2=W_RESET_REQ,HOLD,Appointment,01    Local controls,
+R26311,FIT,2K2 1%,Resistor_SMD:R_0603_1608Metric,1=RESET_REQ_KEY 2=P2,HOLD,Appointment,01    Local controls,
+R2633,FIT,1K 1%,Resistor_SMD:R_0603_1608Metric,1=V5 2=KEY_W,HOLD,Appointment,02    Captive appliance and identity,
+R2634,FIT,2K2 1%,Resistor_SMD:R_0603_1608Metric,1=KEY_RAW 2=P2,HOLD,Appointment,02    Captive appliance and identity,
+R2635,FIT,10K 0.1%,Resistor_SMD:R_0603_1608Metric,1=REF3 2=TAG_V,HOLD,Appointment,02    Captive appliance and identity,
 R2636,FIT,6K81 0.1%,,1=TAG_V 2=P2,HOLD,Appointment,Fixed to mechanically coded appliance cradle. No OEM modification,
-R2637,FIT,15K4 0.1%,Resistor_SMD:R_0603_1608Metric,1=REF3 2=TAG_LO,HOLD,Appointment,03    Captive appliance and identity,
-R2638,FIT,10K 0.1%,Resistor_SMD:R_0603_1608Metric,1=TAG_LO 2=P2,HOLD,Appointment,03    Captive appliance and identity,
-R2639,FIT,14K 0.1%,Resistor_SMD:R_0603_1608Metric,1=REF3 2=TAG_HI,HOLD,Appointment,03    Captive appliance and identity,
-R2640,FIT,10K 0.1%,Resistor_SMD:R_0603_1608Metric,1=TAG_HI 2=P2,HOLD,Appointment,03    Captive appliance and identity,
-R2641,FIT,3K3 1%,Resistor_SMD:R_0603_1608Metric,1=V3V3 2=PROFILE_OK,HOLD,Appointment,03    Captive appliance and identity,
+R2637,FIT,15K4 0.1%,Resistor_SMD:R_0603_1608Metric,1=REF3 2=TAG_LO,HOLD,Appointment,02    Captive appliance and identity,
+R2638,FIT,10K 0.1%,Resistor_SMD:R_0603_1608Metric,1=TAG_LO 2=P2,HOLD,Appointment,02    Captive appliance and identity,
+R2639,FIT,14K 0.1%,Resistor_SMD:R_0603_1608Metric,1=REF3 2=TAG_HI,HOLD,Appointment,02    Captive appliance and identity,
+R2640,FIT,10K 0.1%,Resistor_SMD:R_0603_1608Metric,1=TAG_HI 2=P2,HOLD,Appointment,02    Captive appliance and identity,
+R2641,FIT,3K3 1%,Resistor_SMD:R_0603_1608Metric,1=V3V3 2=PROFILE_OK,HOLD,Appointment,02    Captive appliance and identity,
 R2670,FIT,10K 1%,Resistor_SMD:R_0603_1608Metric,1=DC_ARM_A 2=P2,HOLD,Consent,03    Physical cut links,
 R2671,FIT,10K 1%,Resistor_SMD:R_0603_1608Metric,1=DC_ARM_B 2=P2,HOLD,Consent,03    Physical cut links,
-R2672,FIT,10K 1%,Resistor_SMD:R_0603_1608Metric,1=AC_ARM_A 2=P2,HOLD,Consent,03    Physical cut links,
-R2673,FIT,10K 1%,Resistor_SMD:R_0603_1608Metric,1=AC_ARM_B 2=P2,HOLD,Consent,03    Physical cut links,
+R2672,FIT,10K 1%,Resistor_SMD:R_0603_1608Metric,1=EXEC_A 2=P2,HOLD,Consent,03    Physical cut links,
+R2673,FIT,10K 1%,Resistor_SMD:R_0603_1608Metric,1=EXEC_B 2=P2,HOLD,Consent,03    Physical cut links,
 R2700,FIT,560R 1%,Resistor_SMD:R_0603_1608Metric,1=V5 2=LED2700,HOLD,MatchA,01    Normally open sense,
 R27000,FIT,10K 1%,Resistor_SMD:R_0603_1608Metric,1=SENSE_A 2=P2,HOLD,MatchA,01    Normally open sense,
 R2701,FIT,110K 0.1%,Resistor_SMD:R_0805_2012Metric,1=GAP_A_PICK 2=GAP_A_MID,HOLD,MatchA,01    Normally open sense,
@@ -978,21 +732,11 @@ R2778,FIT,3K83 0.1%,Resistor_SMD:R_0603_1608Metric,1=REF3 2=OEM_MIN,HOLD,Pickups
 R2779,FIT,10K 0.1%,Resistor_SMD:R_0603_1608Metric,1=OEM_MIN 2=P2,HOLD,Pickups,04    Actual pole and voltage logic,
 R2780,FIT,3K3 1%,Resistor_SMD:R_0603_1608Metric,1=V3V3 2=PIN_DEAD,HOLD,Pickups,04    Actual pole and voltage logic,
 R2781,FIT,3K3 1%,Resistor_SMD:R_0603_1608Metric,1=V3V3 2=PIN_LIVE,HOLD,Pickups,04    Actual pole and voltage logic,
-R2800,FIT,560R 1%,Resistor_SMD:R_2512_6332Metric,1=FLOAT_A 2=FRET_A,HOLD,Mirrors,01    Stimulus A,
-R2801,FIT,1K5 1%,Resistor_SMD:R_0603_1608Metric,1=AC_A_LAST 2=AC_A_AN,HOLD,Mirrors,01    Stimulus A,
-R2802,FIT,4K7 1%,Resistor_SMD:R_0603_1608Metric,1=V3V3 2=AC_A_N,HOLD,Mirrors,01    Stimulus A,
-R2803,FIT,1K5 1%,Resistor_SMD:R_0603_1608Metric,1=RC_A_LAST 2=RC_A_AN,HOLD,Mirrors,01    Stimulus A,
-R2804,FIT,4K7 1%,Resistor_SMD:R_0603_1608Metric,1=V3V3 2=RC_A_N,HOLD,Mirrors,01    Stimulus A,
 R2805,FIT,68R1 1%,Resistor_SMD:R_2512_6332Metric,1=BLEED_TEST 2=INV48_N,HOLD,Bypass,01    Witness the test load,
 R2806,FIT,150R 1%,Resistor_SMD:R_1206_3216Metric,1=BLEED_TEST 2=BLEED_LED,HOLD,Bypass,01    Witness the test load,
 R2807,FIT,10K 1%,Resistor_SMD:R_0603_1608Metric,1=V3V3 2=BLEED_DARK,HOLD,Bypass,01    Witness the test load,
 R2808,FIT,27K4 0.1%,Resistor_SMD:R_0603_1608Metric,1=REF3 2=POST_MIN,HOLD,Bypass,02    Both polarities,
 R2809,FIT,10K 0.1%,Resistor_SMD:R_0603_1608Metric,1=POST_MIN 2=P2,HOLD,Bypass,02    Both polarities,
-R2810,FIT,560R 1%,Resistor_SMD:R_2512_6332Metric,1=FLOAT_B 2=FRET_B,HOLD,Mirrors,02    Stimulus B,
-R2811,FIT,1K5 1%,Resistor_SMD:R_0603_1608Metric,1=AC_B_LAST 2=AC_B_AN,HOLD,Mirrors,02    Stimulus B,
-R2812,FIT,4K7 1%,Resistor_SMD:R_0603_1608Metric,1=V3V3 2=AC_B_N,HOLD,Mirrors,02    Stimulus B,
-R2813,FIT,1K5 1%,Resistor_SMD:R_0603_1608Metric,1=RC_B_LAST 2=RC_B_AN,HOLD,Mirrors,02    Stimulus B,
-R2814,FIT,4K7 1%,Resistor_SMD:R_0603_1608Metric,1=V3V3 2=RC_B_N,HOLD,Mirrors,02    Stimulus B,
 R2815,FIT,10K 0.1%,Resistor_SMD:R_0603_1608Metric,1=REF3 2=POST_MAX,HOLD,Bypass,02    Both polarities,
 R2816,FIT,27K4 0.1%,Resistor_SMD:R_0603_1608Metric,1=POST_MAX 2=P2,HOLD,Bypass,02    Both polarities,
 R2817,FIT,3K3 1%,Resistor_SMD:R_0603_1608Metric,1=V3V3 2=RESIDUAL_OK,HOLD,Bypass,02    Both polarities,
@@ -1001,223 +745,26 @@ R28241,FIT,100K 1%,Resistor_SMD:R_0603_1608Metric,1=V3V3 2=LOAD_TESTED_CT,HOLD,B
 R28260,FIT,121K 1%,Resistor_SMD:R_0603_1608Metric,1=T2826_SET 2=P2,HOLD,Bypass,03    Dwell and timeout,
 R28261,FIT,1M 1%,Resistor_SMD:R_0603_1608Metric,1=V3V3 2=T2826_DIV,HOLD,Bypass,03    Dwell and timeout,
 R28262,FIT,681K 1%,Resistor_SMD:R_0603_1608Metric,1=T2826_DIV 2=P2,HOLD,Bypass,03    Dwell and timeout,
-R28300,FIT,4K7 1%,Resistor_SMD:R_0603_1608Metric,1=ACT12 2=RC_A_H_G,HOLD,GuardA,01    RC drive A,
-R28301,FIT,1K 1%,Resistor_SMD:R_0603_1608Metric,1=RC_A_H_G 2=RC_A_H_D,HOLD,GuardA,01    RC drive A,
-R28302,FIT,10K 1%,Resistor_SMD:R_0603_1608Metric,1=RC_A_TOP 2=P2,HOLD,GuardA,01    RC drive A,
-R28350,FIT,4K7 1%,Resistor_SMD:R_0603_1608Metric,1=ACT12 2=AC_A_H_G,HOLD,GuardA,02    AC drive A,
-R28351,FIT,1K 1%,Resistor_SMD:R_0603_1608Metric,1=AC_A_H_G 2=AC_A_H_D,HOLD,GuardA,02    AC drive A,
-R28352,FIT,10K 1%,Resistor_SMD:R_0603_1608Metric,1=AC_A_TOP 2=P2,HOLD,GuardA,02    AC drive A,
-R28500,FIT,4K7 1%,Resistor_SMD:R_0603_1608Metric,1=ACT12 2=RC_B_H_G,HOLD,GuardB,01    RC drive B,
-R28501,FIT,1K 1%,Resistor_SMD:R_0603_1608Metric,1=RC_B_H_G 2=RC_B_H_D,HOLD,GuardB,01    RC drive B,
-R28502,FIT,10K 1%,Resistor_SMD:R_0603_1608Metric,1=RC_B_TOP 2=P2,HOLD,GuardB,01    RC drive B,
-R28550,FIT,4K7 1%,Resistor_SMD:R_0603_1608Metric,1=ACT12 2=AC_B_H_G,HOLD,GuardB,02    AC drive B,
-R28551,FIT,1K 1%,Resistor_SMD:R_0603_1608Metric,1=AC_B_H_G 2=AC_B_H_D,HOLD,GuardB,02    AC drive B,
-R28552,FIT,10K 1%,Resistor_SMD:R_0603_1608Metric,1=AC_B_TOP 2=P2,HOLD,GuardB,02    AC drive B,
-R30000,FIT,442K 0.1%,Resistor_SMD:R_1206_3216Metric,1=SRC_L 2=VS_A_R0,HOLD,Source,01    VS_A pickup,
-R30001,FIT,442K 0.1%,Resistor_SMD:R_1206_3216Metric,1=VS_A_R0 2=VS_A_R1,HOLD,Source,01    VS_A pickup,
-R30002,FIT,442K 0.1%,Resistor_SMD:R_1206_3216Metric,1=VS_A_R1 2=VS_A_R2,HOLD,Source,01    VS_A pickup,
-R30003,FIT,442K 0.1%,Resistor_SMD:R_1206_3216Metric,1=VS_A_R2 2=VS_A_R3,HOLD,Source,01    VS_A pickup,
-R30004,FIT,442K 0.1%,Resistor_SMD:R_1206_3216Metric,1=VS_A_R3 2=VS_A_R4,HOLD,Source,01    VS_A pickup,
-R30005,FIT,10K 0.1%,Resistor_SMD:R_1206_3216Metric,1=VS_A_R4 2=SRC_N,HOLD,Source,01    VS_A pickup,
-R30010,FIT,20K 0.1%,Resistor_SMD:R_0603_1608Metric,1=VS_A_M 2=VS_A_SUM_M,HOLD,Source,02    VS_A analog,
-R30011,FIT,10K 0.1%,Resistor_SMD:R_0603_1608Metric,1=VS_A 2=VS_A_SUM_M,HOLD,Source,02    VS_A analog,
-R30012,FIT,20K 0.1%,Resistor_SMD:R_0603_1608Metric,1=VS_A_P 2=VS_A_SUM_P,HOLD,Source,02    VS_A analog,
-R30013,FIT,10K 0.1%,Resistor_SMD:R_0603_1608Metric,1=HALF_REF 2=VS_A_SUM_P,HOLD,Source,02    VS_A analog,
-R3006,FIT,3K3 1%,Resistor_SMD:R_0603_1608Metric,1=V3V3 2=VS_A_UP,HOLD,Source,02    VS_A analog,
-R3007,FIT,3K3 1%,Resistor_SMD:R_0603_1608Metric,1=V3V3 2=VS_A_DN,HOLD,Source,02    VS_A analog,
-R30100,FIT,442K 0.1%,Resistor_SMD:R_1206_3216Metric,1=SRC_L 2=VS_B_R0,HOLD,Source,03    VS_B pickup,
-R30101,FIT,442K 0.1%,Resistor_SMD:R_1206_3216Metric,1=VS_B_R0 2=VS_B_R1,HOLD,Source,03    VS_B pickup,
-R30102,FIT,442K 0.1%,Resistor_SMD:R_1206_3216Metric,1=VS_B_R1 2=VS_B_R2,HOLD,Source,03    VS_B pickup,
-R30103,FIT,442K 0.1%,Resistor_SMD:R_1206_3216Metric,1=VS_B_R2 2=VS_B_R3,HOLD,Source,03    VS_B pickup,
-R30104,FIT,442K 0.1%,Resistor_SMD:R_1206_3216Metric,1=VS_B_R3 2=VS_B_R4,HOLD,Source,03    VS_B pickup,
-R30105,FIT,10K 0.1%,Resistor_SMD:R_1206_3216Metric,1=VS_B_R4 2=SRC_N,HOLD,Source,03    VS_B pickup,
-R30110,FIT,20K 0.1%,Resistor_SMD:R_0603_1608Metric,1=VS_B_M 2=VS_B_SUM_M,HOLD,Source,04    VS_B analog,
-R30111,FIT,10K 0.1%,Resistor_SMD:R_0603_1608Metric,1=VS_B 2=VS_B_SUM_M,HOLD,Source,04    VS_B analog,
-R30112,FIT,20K 0.1%,Resistor_SMD:R_0603_1608Metric,1=VS_B_P 2=VS_B_SUM_P,HOLD,Source,04    VS_B analog,
-R30113,FIT,10K 0.1%,Resistor_SMD:R_0603_1608Metric,1=HALF_REF 2=VS_B_SUM_P,HOLD,Source,04    VS_B analog,
-R3016,FIT,3K3 1%,Resistor_SMD:R_0603_1608Metric,1=V3V3 2=VS_B_UP,HOLD,Source,04    VS_B analog,
-R3017,FIT,3K3 1%,Resistor_SMD:R_0603_1608Metric,1=V3V3 2=VS_B_DN,HOLD,Source,04    VS_B analog,
-R30200,FIT,442K 0.1%,Resistor_SMD:R_1206_3216Metric,1=L_OUT 2=VO_A_R0,HOLD,Output,01    VO_A pickup,
-R30201,FIT,442K 0.1%,Resistor_SMD:R_1206_3216Metric,1=VO_A_R0 2=VO_A_R1,HOLD,Output,01    VO_A pickup,
-R30202,FIT,442K 0.1%,Resistor_SMD:R_1206_3216Metric,1=VO_A_R1 2=VO_A_R2,HOLD,Output,01    VO_A pickup,
-R30203,FIT,442K 0.1%,Resistor_SMD:R_1206_3216Metric,1=VO_A_R2 2=VO_A_R3,HOLD,Output,01    VO_A pickup,
-R30204,FIT,442K 0.1%,Resistor_SMD:R_1206_3216Metric,1=VO_A_R3 2=VO_A_R4,HOLD,Output,01    VO_A pickup,
-R30205,FIT,10K 0.1%,Resistor_SMD:R_1206_3216Metric,1=VO_A_R4 2=N_OUT,HOLD,Output,01    VO_A pickup,
-R30210,FIT,20K 0.1%,Resistor_SMD:R_0603_1608Metric,1=VO_A_M 2=VO_A_SUM_M,HOLD,Output,02    VO_A analog,
-R30211,FIT,10K 0.1%,Resistor_SMD:R_0603_1608Metric,1=VO_A 2=VO_A_SUM_M,HOLD,Output,02    VO_A analog,
-R30212,FIT,20K 0.1%,Resistor_SMD:R_0603_1608Metric,1=VO_A_P 2=VO_A_SUM_P,HOLD,Output,02    VO_A analog,
-R30213,FIT,10K 0.1%,Resistor_SMD:R_0603_1608Metric,1=HALF_REF 2=VO_A_SUM_P,HOLD,Output,02    VO_A analog,
-R3026,FIT,3K3 1%,Resistor_SMD:R_0603_1608Metric,1=V3V3 2=VO_A_UP,HOLD,Output,02    VO_A analog,
-R3027,FIT,3K3 1%,Resistor_SMD:R_0603_1608Metric,1=V3V3 2=VO_A_DN,HOLD,Output,02    VO_A analog,
-R30300,FIT,442K 0.1%,Resistor_SMD:R_1206_3216Metric,1=L_OUT 2=VO_B_R0,HOLD,Output,03    VO_B pickup,
-R30301,FIT,442K 0.1%,Resistor_SMD:R_1206_3216Metric,1=VO_B_R0 2=VO_B_R1,HOLD,Output,03    VO_B pickup,
-R30302,FIT,442K 0.1%,Resistor_SMD:R_1206_3216Metric,1=VO_B_R1 2=VO_B_R2,HOLD,Output,03    VO_B pickup,
-R30303,FIT,442K 0.1%,Resistor_SMD:R_1206_3216Metric,1=VO_B_R2 2=VO_B_R3,HOLD,Output,03    VO_B pickup,
-R30304,FIT,442K 0.1%,Resistor_SMD:R_1206_3216Metric,1=VO_B_R3 2=VO_B_R4,HOLD,Output,03    VO_B pickup,
-R30305,FIT,10K 0.1%,Resistor_SMD:R_1206_3216Metric,1=VO_B_R4 2=N_OUT,HOLD,Output,03    VO_B pickup,
-R30310,FIT,20K 0.1%,Resistor_SMD:R_0603_1608Metric,1=VO_B_M 2=VO_B_SUM_M,HOLD,Output,04    VO_B analog,
-R30311,FIT,10K 0.1%,Resistor_SMD:R_0603_1608Metric,1=VO_B 2=VO_B_SUM_M,HOLD,Output,04    VO_B analog,
-R30312,FIT,20K 0.1%,Resistor_SMD:R_0603_1608Metric,1=VO_B_P 2=VO_B_SUM_P,HOLD,Output,04    VO_B analog,
-R30313,FIT,10K 0.1%,Resistor_SMD:R_0603_1608Metric,1=HALF_REF 2=VO_B_SUM_P,HOLD,Output,04    VO_B analog,
-R3036,FIT,3K3 1%,Resistor_SMD:R_0603_1608Metric,1=V3V3 2=VO_B_UP,HOLD,Output,04    VO_B analog,
-R3037,FIT,3K3 1%,Resistor_SMD:R_0603_1608Metric,1=V3V3 2=VO_B_DN,HOLD,Output,04    VO_B analog,
-R30400,FIT,442K 0.1%,Resistor_SMD:R_1206_3216Metric,1=L_OUT 2=V_LE_R0,HOLD,Earth,01    V_LE pickup,
-R30401,FIT,442K 0.1%,Resistor_SMD:R_1206_3216Metric,1=V_LE_R0 2=V_LE_R1,HOLD,Earth,01    V_LE pickup,
-R30402,FIT,442K 0.1%,Resistor_SMD:R_1206_3216Metric,1=V_LE_R1 2=V_LE_R2,HOLD,Earth,01    V_LE pickup,
-R30403,FIT,442K 0.1%,Resistor_SMD:R_1206_3216Metric,1=V_LE_R2 2=V_LE_R3,HOLD,Earth,01    V_LE pickup,
-R30404,FIT,442K 0.1%,Resistor_SMD:R_1206_3216Metric,1=V_LE_R3 2=V_LE_R4,HOLD,Earth,01    V_LE pickup,
-R30405,FIT,10K 0.1%,Resistor_SMD:R_1206_3216Metric,1=V_LE_R4 2=PE,HOLD,Earth,01    V_LE pickup,
-R30410,FIT,20K 0.1%,Resistor_SMD:R_0603_1608Metric,1=V_LE_M 2=V_LE_SUM_M,HOLD,Earth,02    V_LE analog,
-R30411,FIT,10K 0.1%,Resistor_SMD:R_0603_1608Metric,1=V_LE 2=V_LE_SUM_M,HOLD,Earth,02    V_LE analog,
-R30412,FIT,20K 0.1%,Resistor_SMD:R_0603_1608Metric,1=V_LE_P 2=V_LE_SUM_P,HOLD,Earth,02    V_LE analog,
-R30413,FIT,10K 0.1%,Resistor_SMD:R_0603_1608Metric,1=HALF_REF 2=V_LE_SUM_P,HOLD,Earth,02    V_LE analog,
-R30500,FIT,442K 0.1%,Resistor_SMD:R_1206_3216Metric,1=N_OUT 2=V_NE_R0,HOLD,Earth,03    V_NE pickup,
-R30501,FIT,442K 0.1%,Resistor_SMD:R_1206_3216Metric,1=V_NE_R0 2=V_NE_R1,HOLD,Earth,03    V_NE pickup,
-R30502,FIT,442K 0.1%,Resistor_SMD:R_1206_3216Metric,1=V_NE_R1 2=V_NE_R2,HOLD,Earth,03    V_NE pickup,
-R30503,FIT,442K 0.1%,Resistor_SMD:R_1206_3216Metric,1=V_NE_R2 2=V_NE_R3,HOLD,Earth,03    V_NE pickup,
-R30504,FIT,442K 0.1%,Resistor_SMD:R_1206_3216Metric,1=V_NE_R3 2=V_NE_R4,HOLD,Earth,03    V_NE pickup,
-R30505,FIT,10K 0.1%,Resistor_SMD:R_1206_3216Metric,1=V_NE_R4 2=PE,HOLD,Earth,03    V_NE pickup,
-R30510,FIT,20K 0.1%,Resistor_SMD:R_0603_1608Metric,1=V_NE_M 2=V_NE_SUM_M,HOLD,Earth,04    V_NE analog,
-R30511,FIT,10K 0.1%,Resistor_SMD:R_0603_1608Metric,1=V_NE 2=V_NE_SUM_M,HOLD,Earth,04    V_NE analog,
-R30512,FIT,20K 0.1%,Resistor_SMD:R_0603_1608Metric,1=V_NE_P 2=V_NE_SUM_P,HOLD,Earth,04    V_NE analog,
-R30513,FIT,10K 0.1%,Resistor_SMD:R_0603_1608Metric,1=HALF_REF 2=V_NE_SUM_P,HOLD,Earth,04    V_NE analog,
-R3060,FIT,10K 0.1%,Resistor_SMD:R_0603_1608Metric,1=REF3 2=BASE_HALF,HOLD,Witness,01    Window references,
-R3061,FIT,10K 0.1%,Resistor_SMD:R_0603_1608Metric,1=BASE_HALF 2=P2,HOLD,Witness,01    Window references,
-R3062,FIT,10K4 0.1%,Resistor_SMD:R_0603_1608Metric,1=REF3 2=DEAD_LO,HOLD,Witness,01    Window references,
-R3063,FIT,10K 0.1%,Resistor_SMD:R_0603_1608Metric,1=DEAD_LO 2=P2,HOLD,Witness,01    Window references,
-R3064,FIT,10K 0.1%,Resistor_SMD:R_0603_1608Metric,1=REF3 2=DEAD_HI,HOLD,Witness,01    Window references,
-R3065,FIT,10K4 0.1%,Resistor_SMD:R_0603_1608Metric,1=DEAD_HI 2=P2,HOLD,Witness,01    Window references,
-R3066,FIT,40K 0.1%,Resistor_SMD:R_0603_1608Metric,1=REF3 2=CLIP_LO,HOLD,Witness,01    Window references,
-R3067,FIT,10K 0.1%,Resistor_SMD:R_0603_1608Metric,1=CLIP_LO 2=P2,HOLD,Witness,01    Window references,
-R3068,FIT,10K 0.1%,Resistor_SMD:R_0603_1608Metric,1=REF3 2=CLIP_HI,HOLD,Witness,01    Window references,
-R3069,FIT,40K 0.1%,Resistor_SMD:R_0603_1608Metric,1=CLIP_HI 2=P2,HOLD,Witness,01    Window references,
-R3070,FIT,10K 0.1%,Resistor_SMD:R_0603_1608Metric,1=REF3 2=POS_CROSS,HOLD,Witness,01    Window references,
-R30700,FIT,100K 1%,Resistor_SMD:R_0603_1608Metric,1=V3V3 2=CT_SRC_DEAD,HOLD,Witness,02    Absence dwell,
-R30701,FIT,10K 1%,Resistor_SMD:R_0603_1608Metric,1=V3V3 2=SRC_DEAD,HOLD,Witness,02    Absence dwell,
-R3071,FIT,15K8 0.1%,Resistor_SMD:R_0603_1608Metric,1=POS_CROSS 2=P2,HOLD,Witness,01    Window references,
-R30710,FIT,100K 1%,Resistor_SMD:R_0603_1608Metric,1=V3V3 2=CT_OUT_DEAD,HOLD,Witness,02    Absence dwell,
-R30711,FIT,10K 1%,Resistor_SMD:R_0603_1608Metric,1=V3V3 2=OUT_DEAD,HOLD,Witness,02    Absence dwell,
-R3072,FIT,15K8 0.1%,Resistor_SMD:R_0603_1608Metric,1=REF3 2=NEG_CROSS,HOLD,Witness,01    Window references,
-R3073,FIT,10K 0.1%,Resistor_SMD:R_0603_1608Metric,1=NEG_CROSS 2=P2,HOLD,Witness,01    Window references,
-R3074,FIT,3K3 1%,Resistor_SMD:R_0603_1608Metric,1=V3V3 2=SOURCE_QUIET,HOLD,Witness,01    Window references,
-R3075,FIT,3K3 1%,Resistor_SMD:R_0603_1608Metric,1=V3V3 2=OUTPUT_QUIET,HOLD,Witness,01    Window references,
-R3076,FIT,3K3 1%,Resistor_SMD:R_0603_1608Metric,1=V3V3 2=CLIP_OK,HOLD,Witness,01    Window references,
-R3077,FIT,3K3 1%,Resistor_SMD:R_0603_1608Metric,1=V3V3 2=AC_DIAG,HOLD,Witness,01    Window references,
-R3078,FIT,1K 1%,Resistor_SMD:R_0603_1608Metric,1=V5 2=GUARD_WET,HOLD,Witness,03    Captive guard and burden,
-R3079,FIT,2K2 1%,Resistor_SMD:R_0603_1608Metric,1=OUTLET_RAW 2=P2,HOLD,Witness,03    Captive guard and burden,
-R3100,FIT,68K1 0.1%,Resistor_SMD:R_0603_1608Metric,1=REF25 2=HALL_A_TH,HOLD,Hall,01    L current,
-R3101,FIT,10K 0.1%,Resistor_SMD:R_0603_1608Metric,1=HALL_A_TH 2=P2,HOLD,Hall,01    L current,
-R3102,FIT,3K3 1%,Resistor_SMD:R_0603_1608Metric,1=V3V3 2=HALL_A_OC,HOLD,Hall,01    L current,
-R3103,FIT,3K3 1%,Resistor_SMD:R_0603_1608Metric,1=V3V3 2=HALL_A_ALERT,HOLD,Hall,01    L current,
-R3110,FIT,68K1 0.1%,Resistor_SMD:R_0603_1608Metric,1=REF25 2=HALL_B_TH,HOLD,Hall,02    N current,
-R3111,FIT,10K 0.1%,Resistor_SMD:R_0603_1608Metric,1=HALL_B_TH 2=P2,HOLD,Hall,02    N current,
-R3112,FIT,3K3 1%,Resistor_SMD:R_0603_1608Metric,1=V3V3 2=HALL_B_OC,HOLD,Hall,02    N current,
-R3113,FIT,3K3 1%,Resistor_SMD:R_0603_1608Metric,1=V3V3 2=HALL_B_ALERT,HOLD,Hall,02    N current,
-R3120,FIT,10K 0.1%,Resistor_SMD:R_0603_1608Metric,1=HALL_A 2=HA_MEAN,HOLD,Hall,03    Equal and opposite,
-R3121,FIT,10K 0.1%,Resistor_SMD:R_0603_1608Metric,1=HALL_B 2=HA_MEAN,HOLD,Hall,03    Equal and opposite,
-R31210,FIT,20K 0.1%,Resistor_SMD:R_0603_1608Metric,1=HALL_B 2=OUT_I_SUM_M,HOLD,Hall,03    Equal and opposite,
-R31211,FIT,10K 0.1%,Resistor_SMD:R_0603_1608Metric,1=OUT_I 2=OUT_I_SUM_M,HOLD,Hall,03    Equal and opposite,
-R31212,FIT,20K 0.1%,Resistor_SMD:R_0603_1608Metric,1=HALL_A 2=OUT_I_SUM_P,HOLD,Hall,03    Equal and opposite,
-R31213,FIT,10K 0.1%,Resistor_SMD:R_0603_1608Metric,1=HALF_REF 2=OUT_I_SUM_P,HOLD,Hall,03    Equal and opposite,
-R3122,FIT,8K47 0.1%,Resistor_SMD:R_0603_1608Metric,1=REF3 2=MEAN_LO,HOLD,Hall,03    Equal and opposite,
-R3123,FIT,10K 0.1%,Resistor_SMD:R_0603_1608Metric,1=MEAN_LO 2=P2,HOLD,Hall,03    Equal and opposite,
-R3124,FIT,7K87 0.1%,Resistor_SMD:R_0603_1608Metric,1=REF3 2=MEAN_HI,HOLD,Hall,03    Equal and opposite,
-R3125,FIT,10K 0.1%,Resistor_SMD:R_0603_1608Metric,1=MEAN_HI 2=P2,HOLD,Hall,03    Equal and opposite,
-R3126,FIT,3K3 1%,Resistor_SMD:R_0603_1608Metric,1=V3V3 2=BALANCED,HOLD,Hall,03    Equal and opposite,
-R3130,FIT,8K66 0.1%,Resistor_SMD:R_0603_1608Metric,1=REF3 2=I_POS,HOLD,Hall,04    Gross reverse quadrant,
-R3131,FIT,10K 0.1%,Resistor_SMD:R_0603_1608Metric,1=I_POS 2=P2,HOLD,Hall,04    Gross reverse quadrant,
-R3132,FIT,10K 0.1%,Resistor_SMD:R_0603_1608Metric,1=REF3 2=I_NEG,HOLD,Hall,04    Gross reverse quadrant,
-R3133,FIT,8K66 0.1%,Resistor_SMD:R_0603_1608Metric,1=I_NEG 2=P2,HOLD,Hall,04    Gross reverse quadrant,
-R3134,FIT,3K3 1%,Resistor_SMD:R_0603_1608Metric,1=V3V3 2=LOAD_PLUS,HOLD,Hall,04    Gross reverse quadrant,
-R3135,FIT,3K3 1%,Resistor_SMD:R_0603_1608Metric,1=V3V3 2=LOAD_MINUS,HOLD,Hall,04    Gross reverse quadrant,
-R31400,FIT,11K3 0.1%,Resistor_SMD:R_0603_1608Metric,1=VO_A 2=VO_A_R,HOLD,PowerRead,01    OUT_V_ADC,
-R31401,FIT,40R2 0.1%,Resistor_SMD:R_0603_1608Metric,1=VO_A_R 2=VO_A_A1,HOLD,PowerRead,01    OUT_V_ADC,
-R31402,FIT,11K3 0.1%,Resistor_SMD:R_0603_1608Metric,1=VO_A_A1 2=VO_A_A1_R,HOLD,PowerRead,01    OUT_V_ADC,
-R31403,FIT,40R2 0.1%,Resistor_SMD:R_0603_1608Metric,1=VO_A_A1_R 2=VO_A_A2,HOLD,PowerRead,01    OUT_V_ADC,
-R31404,FIT,47R 1%,Resistor_SMD:R_0603_1608Metric,1=VO_A_BUF 2=OUT_V_ADC,HOLD,PowerRead,01    OUT_V_ADC,
-R31410,FIT,11K3 0.1%,Resistor_SMD:R_0603_1608Metric,1=OUT_I 2=OUT_I_R,HOLD,PowerRead,02    OUT_I_ADC,
-R31411,FIT,40R2 0.1%,Resistor_SMD:R_0603_1608Metric,1=OUT_I_R 2=OUT_I_A1,HOLD,PowerRead,02    OUT_I_ADC,
-R31412,FIT,11K3 0.1%,Resistor_SMD:R_0603_1608Metric,1=OUT_I_A1 2=OUT_I_A1_R,HOLD,PowerRead,02    OUT_I_ADC,
-R31413,FIT,40R2 0.1%,Resistor_SMD:R_0603_1608Metric,1=OUT_I_A1_R 2=OUT_I_A2,HOLD,PowerRead,02    OUT_I_ADC,
-R31414,FIT,47R 1%,Resistor_SMD:R_0603_1608Metric,1=OUT_I_BUF 2=OUT_I_ADC,HOLD,PowerRead,02    OUT_I_ADC,
-R32000,FIT,2K 0.1%,Resistor_SMD:R_0603_1608Metric,1=VS_A_P 2=VS_A_P_H,HOLD,BurdenA,01    True RMS channels,
-R32001,FIT,2K 0.1%,Resistor_SMD:R_0603_1608Metric,1=VS_A_P_H 2=P2,HOLD,BurdenA,01    True RMS channels,
-R32002,FIT,2K 0.1%,Resistor_SMD:R_0603_1608Metric,1=VS_A_M 2=VS_A_M_H,HOLD,BurdenA,01    True RMS channels,
-R32003,FIT,2K 0.1%,Resistor_SMD:R_0603_1608Metric,1=VS_A_M_H 2=P2,HOLD,BurdenA,01    True RMS channels,
-R3204,FIT,14K4 0.1%,Resistor_SMD:R_0603_1608Metric,1=VRMS_A 2=VA_A,HOLD,BurdenA,02    Weighted sum and test,
-R3205,FIT,10K 0.1%,Resistor_SMD:R_0603_1608Metric,1=IRMS_A 2=VA_A,HOLD,BurdenA,02    Weighted sum and test,
-R32050,FIT,232K 1%,Resistor_SMD:R_0603_1608Metric,1=T3205_SET 2=P2,HOLD,BurdenA,03    Source and load cycles,
-R32051,FIT,1M 1%,Resistor_SMD:R_0603_1608Metric,1=V3V3 2=T3205_DIV,HOLD,BurdenA,03    Source and load cycles,
-R32052,FIT,392K 1%,Resistor_SMD:R_0603_1608Metric,1=T3205_DIV 2=P2,HOLD,BurdenA,03    Source and load cycles,
-R3206,FIT,47K5 0.1%,Resistor_SMD:R_0603_1608Metric,1=REF25 2=VA_A_R,HOLD,BurdenA,02    Weighted sum and test,
-R32060,FIT,232K 1%,Resistor_SMD:R_0603_1608Metric,1=T3206_SET 2=P2,HOLD,BurdenA,03    Source and load cycles,
-R32061,FIT,1M 1%,Resistor_SMD:R_0603_1608Metric,1=V3V3 2=T3206_DIV,HOLD,BurdenA,03    Source and load cycles,
-R32062,FIT,392K 1%,Resistor_SMD:R_0603_1608Metric,1=T3206_DIV 2=P2,HOLD,BurdenA,03    Source and load cycles,
-R3207,FIT,412R 0.1%,Resistor_SMD:R_0603_1608Metric,1=VA_A_R 2=VA_A_MAX,HOLD,BurdenA,02    Weighted sum and test,
-R32070,FIT,174K 1%,Resistor_SMD:R_0603_1608Metric,1=T3207_SET 2=P2,HOLD,BurdenA,03    Source and load cycles,
-R32071,FIT,1M 1%,Resistor_SMD:R_0603_1608Metric,1=V3V3 2=T3207_DIV,HOLD,BurdenA,03    Source and load cycles,
-R32072,FIT,392K 1%,Resistor_SMD:R_0603_1608Metric,1=T3207_DIV 2=P2,HOLD,BurdenA,03    Source and load cycles,
-R3208,FIT,10K 0.1%,Resistor_SMD:R_0603_1608Metric,1=VA_A_MAX 2=P2,HOLD,BurdenA,02    Weighted sum and test,
-R3209,FIT,10K 1%,Resistor_SMD:R_0603_1608Metric,1=LIMIT_CMD 2=VA_A_TEST,HOLD,BurdenA,02    Weighted sum and test,
-R3210,FIT,3K3 1%,Resistor_SMD:R_0603_1608Metric,1=V3V3 2=LIMIT_A,HOLD,BurdenA,02    Weighted sum and test,
-R32200,FIT,2K 0.1%,Resistor_SMD:R_0603_1608Metric,1=VS_B_P 2=VS_B_P_H,HOLD,BurdenB,01    True RMS channels,
-R32201,FIT,2K 0.1%,Resistor_SMD:R_0603_1608Metric,1=VS_B_P_H 2=P2,HOLD,BurdenB,01    True RMS channels,
-R32202,FIT,2K 0.1%,Resistor_SMD:R_0603_1608Metric,1=VS_B_M 2=VS_B_M_H,HOLD,BurdenB,01    True RMS channels,
-R32203,FIT,2K 0.1%,Resistor_SMD:R_0603_1608Metric,1=VS_B_M_H 2=P2,HOLD,BurdenB,01    True RMS channels,
-R3224,FIT,14K4 0.1%,Resistor_SMD:R_0603_1608Metric,1=VRMS_B 2=VA_B,HOLD,BurdenB,02    Weighted sum and test,
-R3225,FIT,10K 0.1%,Resistor_SMD:R_0603_1608Metric,1=IRMS_B 2=VA_B,HOLD,BurdenB,02    Weighted sum and test,
-R32250,FIT,232K 1%,Resistor_SMD:R_0603_1608Metric,1=T3225_SET 2=P2,HOLD,BurdenB,03    Source and load cycles,
-R32251,FIT,1M 1%,Resistor_SMD:R_0603_1608Metric,1=V3V3 2=T3225_DIV,HOLD,BurdenB,03    Source and load cycles,
-R32252,FIT,392K 1%,Resistor_SMD:R_0603_1608Metric,1=T3225_DIV 2=P2,HOLD,BurdenB,03    Source and load cycles,
-R3226,FIT,47K5 0.1%,Resistor_SMD:R_0603_1608Metric,1=REF25 2=VA_B_R,HOLD,BurdenB,02    Weighted sum and test,
-R32260,FIT,232K 1%,Resistor_SMD:R_0603_1608Metric,1=T3226_SET 2=P2,HOLD,BurdenB,03    Source and load cycles,
-R32261,FIT,1M 1%,Resistor_SMD:R_0603_1608Metric,1=V3V3 2=T3226_DIV,HOLD,BurdenB,03    Source and load cycles,
-R32262,FIT,392K 1%,Resistor_SMD:R_0603_1608Metric,1=T3226_DIV 2=P2,HOLD,BurdenB,03    Source and load cycles,
-R3227,FIT,412R 0.1%,Resistor_SMD:R_0603_1608Metric,1=VA_B_R 2=VA_B_MAX,HOLD,BurdenB,02    Weighted sum and test,
-R32270,FIT,174K 1%,Resistor_SMD:R_0603_1608Metric,1=T3227_SET 2=P2,HOLD,BurdenB,03    Source and load cycles,
-R32271,FIT,1M 1%,Resistor_SMD:R_0603_1608Metric,1=V3V3 2=T3227_DIV,HOLD,BurdenB,03    Source and load cycles,
-R32272,FIT,392K 1%,Resistor_SMD:R_0603_1608Metric,1=T3227_DIV 2=P2,HOLD,BurdenB,03    Source and load cycles,
-R3228,FIT,10K 0.1%,Resistor_SMD:R_0603_1608Metric,1=VA_B_MAX 2=P2,HOLD,BurdenB,02    Weighted sum and test,
-R3229,FIT,10K 1%,Resistor_SMD:R_0603_1608Metric,1=LIMIT_CMD 2=VA_B_TEST,HOLD,BurdenB,02    Weighted sum and test,
-R3230,FIT,3K3 1%,Resistor_SMD:R_0603_1608Metric,1=V3V3 2=LIMIT_B,HOLD,BurdenB,02    Weighted sum and test,
-R3240,FIT,37K7 0.1%,Resistor_SMD:R_0603_1608Metric,1=REF25 2=VRMS_MIN,HOLD,Field,01    Voltage and burden,
-R3241,FIT,10K 0.1%,Resistor_SMD:R_0603_1608Metric,1=VRMS_MIN 2=P2,HOLD,Field,01    Voltage and burden,
-R3242,FIT,34K8 0.1%,Resistor_SMD:R_0603_1608Metric,1=REF25 2=VRMS_MAX,HOLD,Field,01    Voltage and burden,
-R3243,FIT,10K 0.1%,Resistor_SMD:R_0603_1608Metric,1=VRMS_MAX 2=P2,HOLD,Field,01    Voltage and burden,
-R3244,FIT,3K3 1%,Resistor_SMD:R_0603_1608Metric,1=V3V3 2=VR_LOW_OK,HOLD,Field,01    Voltage and burden,
-R3245,FIT,3K3 1%,Resistor_SMD:R_0603_1608Metric,1=V3V3 2=VR_HIGH_OK,HOLD,Field,01    Voltage and burden,
-R3246,FIT,1K 1%,Resistor_SMD:R_0603_1608Metric,1=V5 2=YOKE_SUPPLY,HOLD,Field,02    Remote acceptance,
-R3247,FIT,2K2 1%,Resistor_SMD:R_0603_1608Metric,1=Y_OFF 2=P2,HOLD,Field,02    Remote acceptance,
-R3248,FIT,2K2 1%,Resistor_SMD:R_0603_1608Metric,1=Y_ON 2=P2,HOLD,Field,02    Remote acceptance,
-R3270,FIT,10K 1%,Resistor_SMD:R_0603_1608Metric,1=V3V3 2=A_PROVED,HOLD,Outlet,02    First contact challenge,
-R32750,FIT,150K 1%,Resistor_SMD:R_0603_1608Metric,1=T3275_SET 2=P2,HOLD,Outlet,04    Physical response deadlines,
-R32751,FIT,1M 1%,Resistor_SMD:R_0603_1608Metric,1=V3V3 2=T3275_DIV,HOLD,Outlet,04    Physical response deadlines,
-R32752,FIT,523K 1%,Resistor_SMD:R_0603_1608Metric,1=T3275_DIV 2=P2,HOLD,Outlet,04    Physical response deadlines,
-R32760,FIT,150K 1%,Resistor_SMD:R_0603_1608Metric,1=T3276_SET 2=P2,HOLD,Outlet,04    Physical response deadlines,
-R32761,FIT,1M 1%,Resistor_SMD:R_0603_1608Metric,1=V3V3 2=T3276_DIV,HOLD,Outlet,04    Physical response deadlines,
-R32762,FIT,523K 1%,Resistor_SMD:R_0603_1608Metric,1=T3276_DIV 2=P2,HOLD,Outlet,04    Physical response deadlines,
-R3300,FIT,220K 0.1%,Resistor_SMD:R_1206_3216Metric,1=PE_TEST_LDO 2=EARTH_R0,HOLD,Bond,01    Separate terminal returns,
-R3301,FIT,220K 0.1%,Resistor_SMD:R_1206_3216Metric,1=EARTH_R0 2=PE_HEAD,HOLD,Bond,01    Separate terminal returns,
-R33010,FIT,20K 0.1%,Resistor_SMD:R_0603_1608Metric,1=PE_TEST_M 2=PE_EVIDENCE_SUM_M,HOLD,Bond,03    Mechanical and electrical check,
-R33011,FIT,10K 0.1%,Resistor_SMD:R_0603_1608Metric,1=PE_EVIDENCE 2=PE_EVIDENCE_SUM_M,HOLD,Bond,03    Mechanical and electrical check,
-R33012,FIT,20K 0.1%,Resistor_SMD:R_0603_1608Metric,1=PE_TEST_P 2=PE_EVIDENCE_SUM_P,HOLD,Bond,03    Mechanical and electrical check,
-R33013,FIT,10K 0.1%,Resistor_SMD:R_0603_1608Metric,1=HALF_REF 2=PE_EVIDENCE_SUM_P,HOLD,Bond,03    Mechanical and electrical check,
-R3302,FIT,220K 0.1%,Resistor_SMD:R_1206_3216Metric,1=PE 2=EARTH_R1,HOLD,Bond,01    Separate terminal returns,
-R3303,FIT,220K 0.1%,Resistor_SMD:R_1206_3216Metric,1=EARTH_R1 2=PE_SENSE,HOLD,Bond,01    Separate terminal returns,
-R3304,FIT,47K 0.1%,Resistor_SMD:R_0603_1608Metric,1=PE_SENSE 2=PE_ISO,HOLD,Bond,01    Separate terminal returns,
-R3305,FIT,8K66 0.1%,Resistor_SMD:R_0603_1608Metric,1=REF3 2=PE_MIN,HOLD,Bond,03    Mechanical and electrical check,
-R3306,FIT,10K 0.1%,Resistor_SMD:R_0603_1608Metric,1=PE_MIN 2=P2,HOLD,Bond,03    Mechanical and electrical check,
-R3307,FIT,7K5 0.1%,Resistor_SMD:R_0603_1608Metric,1=REF3 2=PE_MAX,HOLD,Bond,03    Mechanical and electrical check,
-R3308,FIT,10K 0.1%,Resistor_SMD:R_0603_1608Metric,1=PE_MAX 2=P2,HOLD,Bond,03    Mechanical and electrical check,
-R3309,FIT,3K3 1%,Resistor_SMD:R_0603_1608Metric,1=V3V3 2=EARTH_OK,HOLD,Bond,03    Mechanical and electrical check,
+R3060,FIT,10K 0.1%,Resistor_SMD:R_0603_1608Metric,1=REF3 2=BASE_HALF,HOLD,Pickups,01    Local references,
+R3061,FIT,10K 0.1%,Resistor_SMD:R_0603_1608Metric,1=BASE_HALF 2=P2,HOLD,Pickups,01    Local references,
+R3062,FIT,10K4 0.1%,Resistor_SMD:R_0603_1608Metric,1=REF3 2=DEAD_LO,HOLD,Pickups,01    Local references,
+R3063,FIT,10K 0.1%,Resistor_SMD:R_0603_1608Metric,1=DEAD_LO 2=P2,HOLD,Pickups,01    Local references,
+R3064,FIT,10K 0.1%,Resistor_SMD:R_0603_1608Metric,1=REF3 2=DEAD_HI,HOLD,Pickups,01    Local references,
+R3065,FIT,10K4 0.1%,Resistor_SMD:R_0603_1608Metric,1=DEAD_HI 2=P2,HOLD,Pickups,01    Local references,
+R3068,FIT,10K 0.1%,Resistor_SMD:R_0603_1608Metric,1=REF3 2=CLIP_HI,HOLD,Pickups,01    Local references,
+R3069,FIT,40K 0.1%,Resistor_SMD:R_0603_1608Metric,1=CLIP_HI 2=P2,HOLD,Pickups,01    Local references,
+R3246,FIT,1K 1%,Resistor_SMD:R_0603_1608Metric,1=V5 2=YOKE_SUPPLY,HOLD,Appointment,03    Local appliance switch,
+R3247,FIT,2K2 1%,Resistor_SMD:R_0603_1608Metric,1=Y_OFF 2=P2,HOLD,Appointment,03    Local appliance switch,
+R3248,FIT,2K2 1%,Resistor_SMD:R_0603_1608Metric,1=Y_ON 2=P2,HOLD,Appointment,03    Local appliance switch,
+R3258,FIT,10K 1%,Resistor_SMD:R_0603_1608Metric,1=V3V3 2=MISSING,HOLD,Appointment,03    Local appliance switch,
 R90001,DNP,OPEN 1K,Resistor_SMD:R_0603_1608Metric,1=Q_ARM_A 2=A_EN,HOLD,Opposed,"Open hard enable, no powered barrier",
 R90002,FIT,10K 1%,Resistor_SMD:R_0603_1608Metric,1=A_EN 2=P2,HOLD,Opposed,01    Isolated driver A,
 R90006,DNP,OPEN 1K,Resistor_SMD:R_0603_1608Metric,1=Q_ARM_B 2=B_EN,HOLD,Opposed,"Open hard enable, no powered barrier",
 R90007,FIT,10K 1%,Resistor_SMD:R_0603_1608Metric,1=B_EN 2=P2,HOLD,Opposed,03    Isolated driver B,
-R90086,DNP,OPEN 1K,Resistor_SMD:R_0603_1608Metric,1=ARMED_A 2=DC_ARM_A,HOLD,Consent,"Open actuator permission, do not bridge",
-R90087,DNP,OPEN 1K,Resistor_SMD:R_0603_1608Metric,1=AC_AUTH_A 2=AC_ARM_A,HOLD,Consent,"Open actuator permission, do not bridge",
-R90100,DNP,OPEN 1K,Resistor_SMD:R_0603_1608Metric,1=ARMED_B 2=DC_ARM_B,HOLD,Consent,"Open actuator permission, do not bridge",
-R90101,DNP,OPEN 1K,Resistor_SMD:R_0603_1608Metric,1=AC_AUTH_B 2=AC_ARM_B,HOLD,Consent,"Open actuator permission, do not bridge",
+R90086,DNP,OPEN 1K,Resistor_SMD:R_0603_1608Metric,1=ARMED_A 2=DC_ARM_A,HOLD,Consent,Open execution or actuator permission. Do not bridge,
+R90087,DNP,OPEN 1K,Resistor_SMD:R_0603_1608Metric,1=PROGRESS_A 2=EXEC_A,HOLD,Consent,Open execution or actuator permission. Do not bridge,
+R90100,DNP,OPEN 1K,Resistor_SMD:R_0603_1608Metric,1=ARMED_B 2=DC_ARM_B,HOLD,Consent,Open execution or actuator permission. Do not bridge,
+R90101,DNP,OPEN 1K,Resistor_SMD:R_0603_1608Metric,1=PROGRESS_B 2=EXEC_B,HOLD,Consent,Open execution or actuator permission. Do not bridge,
 R9110,FIT,1K 1%,Resistor_SMD:R_0603_1608Metric,1=V5 2=WET_SEATED,HOLD,Front,02    Independent passive stops,
 R9111,FIT,1K 1%,Resistor_SMD:R_0603_1608Metric,1=V5 2=WET_LOCKED,HOLD,Front,02    Independent passive stops,
 R9115,FIT,2K2 1%,Resistor_SMD:R_0603_1608Metric,1=HC_IN 2=HEALTH_R,HOLD,Front,02    Independent passive stops,
@@ -1238,12 +785,10 @@ R98713,FIT,560R 1%,Resistor_SMD:R_0603_1608Metric,1=V5 2=LED98713,HOLD,Dock,03  
 R987130,FIT,10K 1%,Resistor_SMD:R_0603_1608Metric,1=DRAIN_OFF_B 2=P2,HOLD,Dock,03    Normally closed drains,
 S2630,FIT,ZBE101,,13=W_START_REQ 14=START_REQ_KEY,HOLD,Appointment,START_REQ,
 S2631,FIT,ZBE101,,13=W_RESET_REQ 14=RESET_REQ_KEY,HOLD,Appointment,RESET_REQ,
-S2632,FIT,ZBE101,,13=W_AC_CONSENT 14=AC_CONSENT_KEY,HOLD,Appointment,AC_CONSENT,
 S90007,FIT,D4NS-1BF,,11=HEALTH_F_A 12=SEATED 21=WET_SEATED 22=SEAT_OK_W,HOLD,Front,Independent seat / lock cam,
 S90008,FIT,D4NS-1BF,,11=DOCK_F_A 12=LOCKED 21=WET_LOCKED 22=LOCK_OK_W,HOLD,Front,Independent seat / lock cam,
 S90009,FIT,D2F-01F-D3,,COM=KEY_W NC=NC NO=KEY_RAW,HOLD,Appointment,Local retained appliance tongue. Terminal identity by function,
-S90010,FIT,D2F-01F-D3,,COM=YOKE_SUPPLY NC=Y_OFF NO=Y_ON,HOLD,Field,Guarded external yoke follows OEM power switch,
-S90012,FIT,D4NS-1BF,,11=GUARD_WET 12=GUARD_1 21=GUARD_1 22=OUTLET_RAW,HOLD,Witness,Captive single receptacle cover,
+S90010,FIT,D2F-01F-D3,,COM=YOKE_SUPPLY NC=Y_OFF NO=Y_ON,HOLD,Appointment,Mechanical follower on the OEM switch. No electrical connection,
 S9150,FIT,ZBE102,,11=SEATED 12=HC_IN,HOLD,Front,"Red mushroom, independent NC block",
 S9151,FIT,ZBE102,,11=LOCKED 12=DC_IN,HOLD,Front,"Red mushroom, independent NC block",
 S9152,FIT,ZBE102,,11=STOP_WET 12=STOP_N_W,HOLD,Front,Interlock loss independent of line test,
@@ -1253,9 +798,6 @@ TH2587,FIT,10K NTC,Resistor_SMD:R_0603_1608Metric,1=TEMP2587 2=P2,HOLD,Temperatu
 TH2588,FIT,10K NTC,Resistor_SMD:R_0603_1608Metric,1=TEMP2588 2=P2,HOLD,Temperature,F2101 lead,
 TH2589,FIT,10K NTC,Resistor_SMD:R_0603_1608Metric,1=TEMP2589 2=P2,HOLD,Temperature,Precharge arms,
 TH2590,FIT,10K NTC,Resistor_SMD:R_0603_1608Metric,1=TEMP2590 2=P2,HOLD,Temperature,K2401 lug,
-TH2591,FIT,10K NTC,Resistor_SMD:R_0603_1608Metric,1=TEMP2591 2=P2,HOLD,Temperature,AC contact group,
-TH2592,FIT,10K NTC,Resistor_SMD:R_0603_1608Metric,1=TEMP2592 2=P2,HOLD,Temperature,Breaker ambient,
-TH2593,FIT,10K NTC,Resistor_SMD:R_0603_1608Metric,1=TEMP2593 2=P2,HOLD,Temperature,OEM air intake,
 TP12111,LAND,P2,TestPoint:TestPoint_Pad_D1.5mm,1=P2,HOLD,Storage,Guarded cold service,
 TP12112,LAND,P2,TestPoint:TestPoint_Pad_D1.5mm,1=P2,HOLD,Storage,Guarded cold service,
 TP12113,LAND,P2,TestPoint:TestPoint_Pad_D1.5mm,1=P2,HOLD,Storage,Guarded cold service,
@@ -1313,7 +855,6 @@ TP2225,LAND,REF25,TestPoint:TestPoint_Pad_D1.5mm,1=REF25,HOLD,Telemetry,Guarded 
 TP2230,LAND,WATCH_A,TestPoint:TestPoint_Pad_D1.5mm,1=WATCH_A,HOLD,Processor,Guarded cold service,
 TP2231,LAND,WATCH_B,TestPoint:TestPoint_Pad_D1.5mm,1=WATCH_B,HOLD,Processor,Guarded cold service,
 TP2232,LAND,END_REQ,TestPoint:TestPoint_Pad_D1.5mm,1=END_REQ,HOLD,Processor,Guarded cold service,
-TP2233,LAND,LIMIT_CMD,TestPoint:TestPoint_Pad_D1.5mm,1=LIMIT_CMD,HOLD,Processor,Guarded cold service,
 TP2401,LAND,LOAD_P,TestPoint:TestPoint_Pad_D1.5mm,1=LOAD_P,HOLD,Dock,Guarded cold service,
 TP2402,LAND,FEED_P,TestPoint:TestPoint_Pad_D1.5mm,1=FEED_P,HOLD,Dock,Guarded cold service,
 TP2403,LAND,INV_C,TestPoint:TestPoint_Pad_D1.5mm,1=INV_C,HOLD,Dock,Guarded cold service,
@@ -1339,19 +880,10 @@ TP2567,LAND,RPM,TestPoint:TestPoint_Pad_D1.5mm,1=RPM,HOLD,Cooling,Guarded cold s
 TP2568,LAND,RECENT_RPM,TestPoint:TestPoint_Pad_D1.5mm,1=RECENT_RPM,HOLD,Cooling,Guarded cold service,
 TP2572,LAND,RETURN_V,TestPoint:TestPoint_Pad_D1.5mm,1=RETURN_V,HOLD,Cooling,Guarded cold service,
 TP2584,LAND,HOT_OK,TestPoint:TestPoint_Pad_D1.5mm,1=HOT_OK,HOLD,Temperature,Guarded cold service,
-TP2585,LAND,TEMP2585,TestPoint:TestPoint_Pad_D1.5mm,1=TEMP2585,HOLD,Temperature,Guarded cold service,
-TP2586,LAND,TEMP2586,TestPoint:TestPoint_Pad_D1.5mm,1=TEMP2586,HOLD,Temperature,Guarded cold service,
-TP2587,LAND,TEMP2587,TestPoint:TestPoint_Pad_D1.5mm,1=TEMP2587,HOLD,Temperature,Guarded cold service,
-TP2588,LAND,TEMP2588,TestPoint:TestPoint_Pad_D1.5mm,1=TEMP2588,HOLD,Temperature,Guarded cold service,
-TP2589,LAND,TEMP2589,TestPoint:TestPoint_Pad_D1.5mm,1=TEMP2589,HOLD,Temperature,Guarded cold service,
-TP2590,LAND,TEMP2590,TestPoint:TestPoint_Pad_D1.5mm,1=TEMP2590,HOLD,Temperature,Guarded cold service,
-TP2591,LAND,TEMP2591,TestPoint:TestPoint_Pad_D1.5mm,1=TEMP2591,HOLD,Temperature,Guarded cold service,
-TP2592,LAND,TEMP2592,TestPoint:TestPoint_Pad_D1.5mm,1=TEMP2592,HOLD,Temperature,Guarded cold service,
-TP2593,LAND,TEMP2593,TestPoint:TestPoint_Pad_D1.5mm,1=TEMP2593,HOLD,Temperature,Guarded cold service,
 TP2600,LAND,PROGRESS_A,TestPoint:TestPoint_Pad_D1.5mm,1=PROGRESS_A,HOLD,Watch,Guarded cold service,
+TP2601,LAND,RECENT_A,TestPoint:TestPoint_Pad_D1.5mm,1=RECENT_A,HOLD,Watch,Guarded cold service,
 TP2610,LAND,PROGRESS_B,TestPoint:TestPoint_Pad_D1.5mm,1=PROGRESS_B,HOLD,Watch,Guarded cold service,
-TP2620,LAND,RUN_FB_A,TestPoint:TestPoint_Pad_D1.5mm,1=RUN_FB_A,HOLD,Appointment,Guarded cold service,
-TP2621,LAND,RUN_FB_B,TestPoint:TestPoint_Pad_D1.5mm,1=RUN_FB_B,HOLD,Appointment,Guarded cold service,
+TP2611,LAND,RECENT_B,TestPoint:TestPoint_Pad_D1.5mm,1=RECENT_B,HOLD,Watch,Guarded cold service,
 TP2635,LAND,TAG_V,TestPoint:TestPoint_Pad_D1.5mm,1=TAG_V,HOLD,Appointment,Guarded cold service,
 TP2650,LAND,END_A,TestPoint:TestPoint_Pad_D1.5mm,1=END_A,HOLD,Receipts,Guarded cold service,
 TP2660,LAND,END_B,TestPoint:TestPoint_Pad_D1.5mm,1=END_B,HOLD,Receipts,Guarded cold service,
@@ -1380,75 +912,10 @@ TP2793,LAND,TRANSFER_D,TestPoint:TestPoint_Pad_D1.5mm,1=TRANSFER_D,HOLD,Transfer
 TP2794,LAND,PRE_TOKEN,TestPoint:TestPoint_Pad_D1.5mm,1=PRE_TOKEN,HOLD,Transfer,Guarded cold service,
 TP2795,LAND,DC_READY,TestPoint:TestPoint_Pad_D1.5mm,1=DC_READY,HOLD,Transfer,Guarded cold service,
 TP2796,LAND,BLEED_LIT,TestPoint:TestPoint_Pad_D1.5mm,1=BLEED_LIT,HOLD,Bypass,Guarded cold service,
-TP2820,LAND,OPEN_A,TestPoint:TestPoint_Pad_D1.5mm,1=OPEN_A,HOLD,Mirrors,Guarded cold service,
-TP2821,LAND,OPEN_B,TestPoint:TestPoint_Pad_D1.5mm,1=OPEN_B,HOLD,Mirrors,Guarded cold service,
-TP2822,LAND,REMOTE_A,TestPoint:TestPoint_Pad_D1.5mm,1=REMOTE_A,HOLD,Mirrors,Guarded cold service,
-TP2823,LAND,REMOTE_B,TestPoint:TestPoint_Pad_D1.5mm,1=REMOTE_B,HOLD,Mirrors,Guarded cold service,
-TP2824,LAND,AC_OPEN,TestPoint:TestPoint_Pad_D1.5mm,1=AC_OPEN,HOLD,Mirrors,Guarded cold service,
-TP2825,LAND,INV_PROOF,TestPoint:TestPoint_Pad_D1.5mm,1=INV_PROOF,HOLD,Mirrors,Guarded cold service,
-TP2832,LAND,RC_A_K,TestPoint:TestPoint_Pad_D1.5mm,1=RC_A_K,HOLD,GuardA,Guarded cold service,
-TP2837,LAND,AC_A_K,TestPoint:TestPoint_Pad_D1.5mm,1=AC_A_K,HOLD,GuardA,Guarded cold service,
-TP2840,LAND,AC_A_TOP,TestPoint:TestPoint_Pad_D1.5mm,1=AC_A_TOP,HOLD,GuardA,Guarded cold service,
-TP2841,LAND,AC_A_BOT,TestPoint:TestPoint_Pad_D1.5mm,1=AC_A_BOT,HOLD,GuardA,Guarded cold service,
-TP2852,LAND,RC_B_K,TestPoint:TestPoint_Pad_D1.5mm,1=RC_B_K,HOLD,GuardB,Guarded cold service,
-TP2857,LAND,AC_B_K,TestPoint:TestPoint_Pad_D1.5mm,1=AC_B_K,HOLD,GuardB,Guarded cold service,
-TP2860,LAND,AC_B_TOP,TestPoint:TestPoint_Pad_D1.5mm,1=AC_B_TOP,HOLD,GuardB,Guarded cold service,
-TP2861,LAND,AC_B_BOT,TestPoint:TestPoint_Pad_D1.5mm,1=AC_B_BOT,HOLD,GuardB,Guarded cold service,
 TP2920,LAND,RETAINED,TestPoint:TestPoint_Pad_D1.5mm,1=RETAINED,HOLD,Retention,Guarded cold service,
-TP3000,LAND,VS_A,TestPoint:TestPoint_Pad_D1.5mm,1=VS_A,HOLD,Source,Guarded cold service,
-TP3010,LAND,VS_B,TestPoint:TestPoint_Pad_D1.5mm,1=VS_B,HOLD,Source,Guarded cold service,
-TP3020,LAND,VO_A,TestPoint:TestPoint_Pad_D1.5mm,1=VO_A,HOLD,Output,Guarded cold service,
-TP3030,LAND,VO_B,TestPoint:TestPoint_Pad_D1.5mm,1=VO_B,HOLD,Output,Guarded cold service,
-TP3040,LAND,V_LE,TestPoint:TestPoint_Pad_D1.5mm,1=V_LE,HOLD,Earth,Guarded cold service,
-TP3041,LAND,V_LE_P,TestPoint:TestPoint_Pad_D1.5mm,1=V_LE_P,HOLD,Earth,Guarded cold service,
-TP3042,LAND,V_LE_M,TestPoint:TestPoint_Pad_D1.5mm,1=V_LE_M,HOLD,Earth,Guarded cold service,
-TP3050,LAND,V_NE,TestPoint:TestPoint_Pad_D1.5mm,1=V_NE,HOLD,Earth,Guarded cold service,
-TP3051,LAND,V_NE_P,TestPoint:TestPoint_Pad_D1.5mm,1=V_NE_P,HOLD,Earth,Guarded cold service,
-TP3052,LAND,V_NE_M,TestPoint:TestPoint_Pad_D1.5mm,1=V_NE_M,HOLD,Earth,Guarded cold service,
-TP3070,LAND,SOURCE_QUIET,TestPoint:TestPoint_Pad_D1.5mm,1=SOURCE_QUIET,HOLD,Witness,Guarded cold service,
-TP3071,LAND,OUTPUT_QUIET,TestPoint:TestPoint_Pad_D1.5mm,1=OUTPUT_QUIET,HOLD,Witness,Guarded cold service,
-TP3072,LAND,CLIP_OK,TestPoint:TestPoint_Pad_D1.5mm,1=CLIP_OK,HOLD,Witness,Guarded cold service,
-TP3073,LAND,AC_DIAG,TestPoint:TestPoint_Pad_D1.5mm,1=AC_DIAG,HOLD,Witness,Guarded cold service,
-TP3074,LAND,FIELD_DEAD,TestPoint:TestPoint_Pad_D1.5mm,1=FIELD_DEAD,HOLD,Witness,Guarded cold service,
-TP3100,LAND,HALL_A,TestPoint:TestPoint_Pad_D1.5mm,1=HALL_A,HOLD,Hall,Guarded cold service,
-TP3101,LAND,HALL_A_Z,TestPoint:TestPoint_Pad_D1.5mm,1=HALL_A_Z,HOLD,Hall,Guarded cold service,
-TP3102,LAND,HALL_A_SET,TestPoint:TestPoint_Pad_D1.5mm,1=HALL_A_SET,HOLD,Hall,Guarded cold service,
-TP3110,LAND,HALL_B,TestPoint:TestPoint_Pad_D1.5mm,1=HALL_B,HOLD,Hall,Guarded cold service,
-TP3111,LAND,HALL_B_Z,TestPoint:TestPoint_Pad_D1.5mm,1=HALL_B_Z,HOLD,Hall,Guarded cold service,
-TP3112,LAND,HALL_B_SET,TestPoint:TestPoint_Pad_D1.5mm,1=HALL_B_SET,HOLD,Hall,Guarded cold service,
-TP3120,LAND,HA_MEAN,TestPoint:TestPoint_Pad_D1.5mm,1=HA_MEAN,HOLD,Hall,Guarded cold service,
-TP3121,LAND,OUT_I,TestPoint:TestPoint_Pad_D1.5mm,1=OUT_I,HOLD,Hall,Guarded cold service,
-TP3130,LAND,BACKFEED,TestPoint:TestPoint_Pad_D1.5mm,1=BACKFEED,HOLD,Hall,Guarded cold service,
-TP3140,LAND,OUT_V_ADC,TestPoint:TestPoint_Pad_D1.5mm,1=OUT_V_ADC,HOLD,PowerRead,Guarded cold service,
-TP3141,LAND,OUT_I_ADC,TestPoint:TestPoint_Pad_D1.5mm,1=OUT_I_ADC,HOLD,PowerRead,Guarded cold service,
-TP3142,LAND,ANALOG_OK,TestPoint:TestPoint_Pad_D1.5mm,1=ANALOG_OK,HOLD,PowerRead,Guarded cold service,
-TP3143,LAND,HALF_REF,TestPoint:TestPoint_Pad_D1.5mm,1=HALF_REF,HOLD,PowerRead,Guarded cold service,
-TP3144,LAND,VO_B,TestPoint:TestPoint_Pad_D1.5mm,1=VO_B,HOLD,PowerRead,Guarded cold service,
-TP3200,LAND,VRMS_A,TestPoint:TestPoint_Pad_D1.5mm,1=VRMS_A,HOLD,BurdenA,Guarded cold service,
-TP3201,LAND,IRMS_A,TestPoint:TestPoint_Pad_D1.5mm,1=IRMS_A,HOLD,BurdenA,Guarded cold service,
-TP3204,LAND,VA_A,TestPoint:TestPoint_Pad_D1.5mm,1=VA_A,HOLD,BurdenA,Guarded cold service,
-TP3205,LAND,VA_A_MAX,TestPoint:TestPoint_Pad_D1.5mm,1=VA_A_MAX,HOLD,BurdenA,Guarded cold service,
-TP3206,LAND,VS_A_DN,TestPoint:TestPoint_Pad_D1.5mm,1=VS_A_DN,HOLD,BurdenA,Guarded cold service,
-TP3207,LAND,VO_A_DN,TestPoint:TestPoint_Pad_D1.5mm,1=VO_A_DN,HOLD,BurdenA,Guarded cold service,
-TP3220,LAND,VRMS_B,TestPoint:TestPoint_Pad_D1.5mm,1=VRMS_B,HOLD,BurdenB,Guarded cold service,
-TP3221,LAND,IRMS_B,TestPoint:TestPoint_Pad_D1.5mm,1=IRMS_B,HOLD,BurdenB,Guarded cold service,
-TP3224,LAND,VA_B,TestPoint:TestPoint_Pad_D1.5mm,1=VA_B,HOLD,BurdenB,Guarded cold service,
-TP3225,LAND,VA_B_MAX,TestPoint:TestPoint_Pad_D1.5mm,1=VA_B_MAX,HOLD,BurdenB,Guarded cold service,
-TP3226,LAND,VS_B_UP,TestPoint:TestPoint_Pad_D1.5mm,1=VS_B_UP,HOLD,BurdenB,Guarded cold service,
-TP3227,LAND,VO_B_UP,TestPoint:TestPoint_Pad_D1.5mm,1=VO_B_UP,HOLD,BurdenB,Guarded cold service,
-TP3242,LAND,LIMIT_ECHO,TestPoint:TestPoint_Pad_D1.5mm,1=LIMIT_ECHO,HOLD,Field,Guarded cold service,
-TP3250,LAND,AC_VALID,TestPoint:TestPoint_Pad_D1.5mm,1=AC_VALID,HOLD,Field,Guarded cold service,
-TP3253,LAND,AC_GUARD,TestPoint:TestPoint_Pad_D1.5mm,1=AC_GUARD,HOLD,Field,Guarded cold service,
-TP3254,LAND,SRC_EXPECT,TestPoint:TestPoint_Pad_D1.5mm,1=SRC_EXPECT,HOLD,Field,Guarded cold service,
-TP3255,LAND,OUT_EXPECT,TestPoint:TestPoint_Pad_D1.5mm,1=OUT_EXPECT,HOLD,Field,Guarded cold service,
-TP3263,LAND,AC_AUTH_A,TestPoint:TestPoint_Pad_D1.5mm,1=AC_AUTH_A,HOLD,Outlet,Guarded cold service,
-TP3264,LAND,AC_AUTH_B,TestPoint:TestPoint_Pad_D1.5mm,1=AC_AUTH_B,HOLD,Outlet,Guarded cold service,
-TP3270,LAND,A_PROVED,TestPoint:TestPoint_Pad_D1.5mm,1=A_PROVED,HOLD,Outlet,Guarded cold service,
-TP3271,LAND,A_HELD,TestPoint:TestPoint_Pad_D1.5mm,1=A_HELD,HOLD,Outlet,Guarded cold service,
-TP3272,LAND,B_HELD,TestPoint:TestPoint_Pad_D1.5mm,1=B_HELD,HOLD,Outlet,Guarded cold service,
-TP3278,LAND,LOAD_FIELD,TestPoint:TestPoint_Pad_D1.5mm,1=LOAD_FIELD,HOLD,Outlet,Guarded cold service,
-TP3300,LAND,PE_EVIDENCE,TestPoint:TestPoint_Pad_D1.5mm,1=PE_EVIDENCE,HOLD,Bond,Guarded cold service,
-TP3301,LAND,EARTH_OK,TestPoint:TestPoint_Pad_D1.5mm,1=EARTH_OK,HOLD,Bond,Guarded cold service,
+TP3143,LAND,HALF_REF,TestPoint:TestPoint_Pad_D1.5mm,1=HALF_REF,HOLD,Pickups,Guarded cold service,
+TP3258,LAND,OFF_ONLY,TestPoint:TestPoint_Pad_D1.5mm,1=OFF_ONLY,HOLD,Appointment,Guarded cold service,
+TP3259,LAND,ON_ONLY,TestPoint:TestPoint_Pad_D1.5mm,1=ON_ONLY,HOLD,Appointment,Guarded cold service,
 TP8824,LAND,LOAD_TEST,TestPoint:TestPoint_Pad_D1.5mm,1=LOAD_TEST,HOLD,Bypass,Guarded cold service,
 TP8825,LAND,BYPASS_OK,TestPoint:TestPoint_Pad_D1.5mm,1=BYPASS_OK,HOLD,Bypass,Guarded cold service,
 TP8826,LAND,MAIN_START,TestPoint:TestPoint_Pad_D1.5mm,1=MAIN_START,HOLD,Bypass,Guarded cold service,
@@ -1477,14 +944,14 @@ U2171,FIT,TLV9061IDBVR,Package_TO_SOT_SMD:SOT-23-5,1=SUM_BUF 2=P2 3=SUM_T2 4=SUM
 U2172,FIT,TLV9061IDBVR,Package_TO_SOT_SMD:SOT-23-5,1=LOAD_BUF 2=P2 3=LOAD_T2 4=LOAD_BUF 5=V3V3,HOLD,Filters,03    LOAD to CH2,
 U2173,FIT,TLV9061IDBVR,Package_TO_SOT_SMD:SOT-23-5,1=AUX_BUF 2=P2 3=AUX_T2 4=AUX_BUF 5=V3V3,HOLD,Filters,04    AUX to CH3,
 U2201,FIT,ISO1042DWR,Package_SO:SOIC-16W_7.5x10.3mm_P1.27mm,1=V3V3 2=P2 3=H_TX 4=NC 5=H_RX 6=NC 7=NC 8=P2 9=CLK_R_ISO 10=CLK_R_ISO 11=ISO5 12=CANL 13=CANH 14=NC 15=CLK_R_ISO 16=ISO5,HOLD,Telemetry,01    Isolated CAN FD,
-U2202,FIT,STM32G474RET6,Package_QFP:LQFP-64_10x10mm_P0.5mm,1=V3V3 2=AC_CONSENT 3=LINE_OK 4=INV_D 5=HSE8 6=NC 7=NRST 8=WATCH_A 9=WATCH_B 10=RESET_REQ 11=START_REQ 12=PULSE_A 13=PULSE_B 14=HEALTH_OK 15=P2 16=V3V3 17=DOCK_OK 18=CS_N 19=SCLK 20=ADC_DO 21=ADC_DI 22=V_OK 23=OUT_V_ADC 24=COLD_OK 25=OUT_I_ADC 26=FEED_OK 27=P2 28=AVDD 29=AVDD 30=LOAD_REQ 31=P2 32=V3V3 33=INV_REQ 34=END_REQ 35=LIMIT_CMD 36=LIMIT_ECHO 37=INV_OK 38=GAPS_VALID 39=PAIR_PROOF 40=TRANSFER_D 41=DC_READY 42=AC_REQ_A 43=AC_REQ_B 44=AC_VALID 45=H_RX 46=H_TX 47=P2 48=V3V3 49=SWDIO 50=SWCLK 51=FAN_TACH 52=FEED_REQ 53=MAIN_REQ 54=PRE_REQ 55=LOAD_FIELD 56=ARMED_A 57=ARMED_B 58=RUN_FB_A 59=AC_D 60=A_PROVED 61=BOOT0 62=RUN_FB_B 63=P2 64=V3V3,HOLD,Processor,01    Control pins,
+U2202,FIT,STM32G474RET6,Package_QFP:LQFP-64_10x10mm_P0.5mm,1=V3V3 2=OFF_ONLY 3=LINE_OK 4=ON_ONLY 5=HSE8 6=NC 7=NRST 8=WATCH_A 9=WATCH_B 10=RESET_REQ 11=START_REQ 12=PULSE_A 13=PULSE_B 14=HEALTH_OK 15=P2 16=V3V3 17=DOCK_OK 18=CS_N 19=SCLK 20=ADC_DO 21=ADC_DI 22=V_OK 23=NC 24=COLD_OK 25=NC 26=FEED_OK 27=P2 28=AVDD 29=AVDD 30=LOAD_REQ 31=P2 32=V3V3 33=NC 34=END_REQ 35=NC 36=NC 37=NC 38=GAPS_VALID 39=PAIR_PROOF 40=TRANSFER_D 41=DC_READY 42=NC 43=NC 44=NC 45=H_RX 46=H_TX 47=P2 48=V3V3 49=SWDIO 50=SWCLK 51=FAN_TACH 52=FEED_REQ 53=MAIN_REQ 54=PRE_REQ 55=NC 56=ARMED_A 57=ARMED_B 58=RECENT_A 59=NC 60=NC 61=BOOT0 62=RECENT_B 63=P2 64=V3V3,HOLD,Processor,01    Control pins,
 U2420,FIT,SN74LVC1G11DCKR,Package_TO_SOT_SMD:SOT-363_SC-70-6,1=DC_ARM_A 2=P2 3=RELEASE_A 4=DRAIN_OFF_A 5=V3V3 6=CLEAR_A,HOLD,Dock,03    Normally closed drains,
 U2421,FIT,SN74LVC1G11DCKR,Package_TO_SOT_SMD:SOT-363_SC-70-6,1=DC_ARM_B 2=P2 3=RELEASE_B 4=DRAIN_OFF_B 5=V3V3 6=CLEAR_B,HOLD,Dock,03    Normally closed drains,
 U2430,FIT,TPSI3052QDWZRQ1,C1:DWZ0008A,1=A_EN 2=A_PX 3=V3V3 4=P2 5=A_SRC 6=A_MID 7=A_HIGH 8=A_DRV,HOLD,Opposed,01    Isolated driver A,
 U2431,FIT,TPSI3052QDWZRQ1,C1:DWZ0008A,1=B_EN 2=B_PX 3=V3V3 4=P2 5=B_SRC 6=B_MID 7=B_HIGH 8=B_DRV,HOLD,Opposed,03    Isolated driver B,
 U2441,FIT,TPS3700DDCR,Package_TO_SOT_SMD:SOT-23-6,1=COILS_OK 2=P2 3=COIL_U 4=COIL_O 5=V3V3 6=COILS_OK,HOLD,Actuators,01    Positive disconnect,
-U2450,FIT,TPL7407LPWR,Package_SO:TSSOP-16_4.4x5mm_P0.65mm,1=POS_GO 2=PRE_GO 3=RC_A_BOT 4=AC_A_BOT 5=P2 6=P2 7=P2 8=P2 9=COM_A 10=NC 11=NC 12=NC 13=AC_A_K 14=RC_A_K 15=PRE_K 16=POS_K,HOLD,Actuators,Low-side array A. Verify COM below 0.5 V per µs,
-U2451,FIT,TPL7407LPWR,Package_SO:TSSOP-16_4.4x5mm_P0.65mm,1=NEG_GO 2=MAIN_GO 3=RC_B_BOT 4=AC_B_BOT 5=P2 6=P2 7=P2 8=P2 9=COM_B 10=NC 11=NC 12=NC 13=AC_B_K 14=RC_B_K 15=MAIN_K 16=NEG_K,HOLD,Actuators,Low-side array B. Verify COM below 0.5 V per µs,
+U2450,FIT,TPL7407LPWR,Package_SO:TSSOP-16_4.4x5mm_P0.65mm,1=POS_GO 2=PRE_GO 3=P2 4=P2 5=P2 6=P2 7=P2 8=P2 9=COM_A 10=NC 11=NC 12=NC 13=NC 14=NC 15=PRE_K 16=POS_K,HOLD,Actuators,Low-side array A. Verify COM below 0.5 V per µs,
+U2451,FIT,TPL7407LPWR,Package_SO:TSSOP-16_4.4x5mm_P0.65mm,1=NEG_GO 2=MAIN_GO 3=P2 4=P2 5=P2 6=P2 7=P2 8=P2 9=COM_B 10=NC 11=NC 12=NC 13=NC 14=NC 15=MAIN_K 16=NEG_K,HOLD,Actuators,Low-side array B. Verify COM below 0.5 V per µs,
 U2452,FIT,UCC27511DBVR,Package_TO_SOT_SMD:SOT-23-6,1=ACT12 2=HIGH2452 3=LOW2452 4=P2 5=P2 6=FEED_GO,HOLD,Actuators,04    Interrupt,
 U2455,FIT,SN74HCS11PWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,1=DC_DEMAND 2=N_ISOLATED 3=DC_DEMAND 4=END_B 5=CLEAR_B 6=NEG_GO 7=P2 8=FEED_GO 9=DC_DEMAND 10=GAPS_HELD 11=FEED_REQ 12=POS_GO 13=NEG_TESTED 14=V3V3,HOLD,Actuators,04    Interrupt,
 U2501,FIT,CQB50W8-36S12N,C1:CQB50W8,1=AUX_OUT 2=BRICK_N 3=P2 4=INV_RET 5=INV_RET 6=NC 7=V12 8=V12,HOLD,Input,03    12 V conversion,
@@ -1513,53 +980,32 @@ U2574,FIT,TLV9022DGKR,Package_SO:VSSOP-8_3x3mm_P0.65mm,1=FLOW_OK 2=VEL_LO 3=RETU
 U2586,FIT,TLV9024PWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,1=HOT_OK 2=HOT_OK 3=V5 4=HOT_LIMIT 5=TEMP2585 6=TEMP2585 7=LOSS_LIMIT 8=HOT_LIMIT 9=TEMP2586 10=TEMP2586 11=LOSS_LIMIT 12=P2 13=HOT_OK 14=HOT_OK,HOLD,Temperature,02    DC sinks and bank,
 U2588,FIT,TLV9024PWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,1=HOT_OK 2=HOT_OK 3=V5 4=HOT_LIMIT 5=TEMP2587 6=TEMP2587 7=LOSS_LIMIT 8=HOT_LIMIT 9=TEMP2588 10=TEMP2588 11=LOSS_LIMIT 12=P2 13=HOT_OK 14=HOT_OK,HOLD,Temperature,03    Input and dock,
 U2590,FIT,TLV9024PWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,1=HOT_OK 2=HOT_OK 3=V5 4=HOT_LIMIT 5=TEMP2589 6=TEMP2589 7=LOSS_LIMIT 8=HOT_LIMIT 9=TEMP2590 10=TEMP2590 11=LOSS_LIMIT 12=P2 13=HOT_OK 14=HOT_OK,HOLD,Temperature,03    Input and dock,
-U2592,FIT,TLV9024PWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,1=HOT_OK 2=HOT_OK 3=V5 4=HOT_LIMIT 5=TEMP2591 6=TEMP2591 7=LOSS_LIMIT 8=HOT_LIMIT 9=TEMP2592 10=TEMP2592 11=LOSS_LIMIT 12=P2 13=HOT_OK 14=HOT_OK,HOLD,Temperature,04    Guarded AC,
-U2593,FIT,TLV9022DGKR,Package_SO:VSSOP-8_3x3mm_P0.65mm,1=HOT_OK 2=HOT_LIMIT 3=TEMP2593 4=P2 5=LOSS_LIMIT 6=TEMP2593 7=HOT_OK 8=V5,HOLD,Temperature,04    Guarded AC,
-U2600,FIT,LTC6993IS6-2#TRMPBF,Package_TO_SOT_SMD:TSOT-23-6,1=WATCH_A 2=P2 3=T2600_SET 4=T2600_DIV 5=V3V3 6=PROGRESS_A,HOLD,Watch,03    External expiry limits,
-U2601,FIT,LTC6993IS6-2#TRMPBF,Package_TO_SOT_SMD:TSOT-23-6,1=PULSE_A 2=P2 3=T2601_SET 4=T2601_DIV 5=V3V3 6=RECENT_A,HOLD,Watch,03    External expiry limits,
-U2602,FIT,SN74LVC2G14DCKR,Package_TO_SOT_SMD:SOT-363_SC-70-6,1=PULSE_A 2=P2 3=MIN_A 4=LONG_A 5=V3V3 6=FALL_A,HOLD,Watch,01    Channel A,
-U2603,FIT,LTC6993IS6-1#TRMPBF,Package_TO_SOT_SMD:TSOT-23-6,1=FALL_A 2=P2 3=T2603_SET 4=P2 5=V3V3 6=MIN_A,HOLD,Watch,01    Channel A,
-U2604,FIT,LTC6993IS6-1#TRMPBF,Package_TO_SOT_SMD:TSOT-23-6,1=FALL_A 2=P2 3=T2604_SET 4=P2 5=V3V3 6=MAX_A,HOLD,Watch,01    Channel A,
-U2606,FIT,SN74LVC1G11DCKR,Package_TO_SOT_SMD:SOT-363_SC-70-6,1=MAX_A 2=P2 3=LONG_A 4=WIDTH_A 5=V3V3 6=PULSE_B,HOLD,Watch,01    Channel A,
-U2607,FIT,SN74LVC1G74DCUR,WireHands:DCU0008,1=PULSE_A 2=WIDTH_A 3=NC 4=P2 5=SHAPE_A 6=NRST 7=V3V3 8=V3V3,HOLD,Watch,01    Channel A,
-U2610,FIT,LTC6993IS6-2#TRMPBF,Package_TO_SOT_SMD:TSOT-23-6,1=WATCH_B 2=P2 3=T2610_SET 4=T2610_DIV 5=V3V3 6=PROGRESS_B,HOLD,Watch,03    External expiry limits,
-U2611,FIT,LTC6993IS6-2#TRMPBF,Package_TO_SOT_SMD:TSOT-23-6,1=PULSE_B 2=P2 3=T2611_SET 4=T2611_DIV 5=V3V3 6=RECENT_B,HOLD,Watch,03    External expiry limits,
-U2612,FIT,SN74LVC2G14DCKR,Package_TO_SOT_SMD:SOT-363_SC-70-6,1=PULSE_B 2=P2 3=MIN_B 4=LONG_B 5=V3V3 6=FALL_B,HOLD,Watch,02    Channel B,
-U2613,FIT,LTC6993IS6-1#TRMPBF,Package_TO_SOT_SMD:TSOT-23-6,1=FALL_B 2=P2 3=T2613_SET 4=P2 5=V3V3 6=MIN_B,HOLD,Watch,02    Channel B,
-U2614,FIT,LTC6993IS6-1#TRMPBF,Package_TO_SOT_SMD:TSOT-23-6,1=FALL_B 2=P2 3=T2614_SET 4=P2 5=V3V3 6=MAX_B,HOLD,Watch,02    Channel B,
-U2616,FIT,SN74LVC1G11DCKR,Package_TO_SOT_SMD:SOT-363_SC-70-6,1=MAX_B 2=P2 3=LONG_B 4=WIDTH_B 5=V3V3 6=PULSE_A,HOLD,Watch,02    Channel B,
-U2617,FIT,SN74LVC1G74DCUR,WireHands:DCU0008,1=PULSE_B 2=WIDTH_B 3=NC 4=P2 5=SHAPE_B 6=NRST 7=V3V3 8=V3V3,HOLD,Watch,02    Channel B,
-U2620,FIT,LTC6993IS6-1#TRMPBF,Package_TO_SOT_SMD:TSOT-23-6,1=PULSE_A 2=P2 3=T2620_SET 4=T2620_DIV 5=V3V3 6=B_EARLY,HOLD,Appointment,01    Order and non-overlap,
-U2621,FIT,LTC6993IS6-1#TRMPBF,Package_TO_SOT_SMD:TSOT-23-6,1=PULSE_A 2=P2 3=T2621_SET 4=T2621_DIV 5=V3V3 6=B_LATE,HOLD,Appointment,01    Order and non-overlap,
-U2622,FIT,SN74LVC1G14DCKR,Package_TO_SOT_SMD:SOT-353_SC-70-5,1=NC 2=B_EARLY 3=P2 4=B_OPEN 5=V3V3,HOLD,Appointment,01    Order and non-overlap,
-U2623,FIT,SN74HCS11PWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,1=B_OPEN 2=B_LATE 3=ORDERED 4=RECENT_B 5=SHAPE_B 6=RUN_FB_B 7=P2 8=RUN_FB_A 9=RECENT_A 10=SHAPE_A 11=SEPARATE 12=ORDER_D 13=PULSE_A 14=V3V3,HOLD,Appointment,01    Order and non-overlap,
-U2624,FIT,SN74LVC1G74DCUR,WireHands:DCU0008,1=FALL_B 2=ORDER_D 3=NC 4=P2 5=ORDERED 6=NRST 7=V3V3 8=V3V3,HOLD,Appointment,01    Order and non-overlap,
-U2625,FIT,SN74LVC1G32DCKR,Package_TO_SOT_SMD:SOT-353_SC-70-5,1=PULSE_A 2=PULSE_B 3=P2 4=SEPARATE 5=V3V3,HOLD,Appointment,01    Order and non-overlap,
-U2630,FIT,SN74LVC1G17DCKR,Package_TO_SOT_SMD:SOT-353_SC-70-5,1=NC 2=START_REQ_KEY 3=P2 4=START_REQ 5=V3V3,HOLD,Appointment,02    Operator switches,
-U2631,FIT,SN74LVC1G17DCKR,Package_TO_SOT_SMD:SOT-353_SC-70-5,1=NC 2=RESET_REQ_KEY 3=P2 4=RESET_REQ 5=V3V3,HOLD,Appointment,02    Operator switches,
-U2632,FIT,SN74LVC1G17DCKR,Package_TO_SOT_SMD:SOT-353_SC-70-5,1=NC 2=AC_CONSENT_KEY 3=P2 4=AC_CONSENT 5=V3V3,HOLD,Appointment,02    Operator switches,
-U2633,FIT,SN74LVC1G17DCKR,Package_TO_SOT_SMD:SOT-353_SC-70-5,1=NC 2=KEY_RAW 3=P2 4=KEY_OK 5=V3V3,HOLD,Appointment,03    Captive appliance and identity,
-U2635,FIT,TLV9022DGKR,Package_SO:VSSOP-8_3x3mm_P0.65mm,1=PROFILE_OK 2=TAG_LO 3=TAG_V 4=P2 5=TAG_HI 6=TAG_V 7=PROFILE_OK 8=V5,HOLD,Appointment,03    Captive appliance and identity,
-U2640,FIT,SN74LVC14APWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,1=LOAD_REQ 2=NO_LOAD 3=INV_REQ 4=NO_INV 5=FEED_REQ 6=NO_FEED 7=P2 8=NO_PRE 9=PRE_REQ 10=NO_MAIN 11=MAIN_REQ 12=NO_LIMIT 13=LIMIT_CMD 14=V3V3,HOLD,Consent,01    Positive inputs,
-U2641,FIT,SN74LVC14APWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,1=AC_REQ_A 2=NO_AC_A 3=AC_REQ_B 4=NO_AC_B 5=START_REQ 6=START_N 7=P2 8=CONSENT_N 9=AC_CONSENT 10=END_N 11=END_REQ 12=NC 13=P2 14=V3V3,HOLD,Consent,01    Positive inputs,
-U2642,FIT,SN74HCS30PWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,1=NO_LOAD 2=NO_INV 3=NO_FEED 4=NO_PRE 5=NO_MAIN 6=NO_AC_A 7=P2 8=NG2642 9=NC 10=NC 11=NO_AC_B 12=NO_LIMIT 13=NC 14=V3V3,HOLD,Consent,01    Positive inputs,
-U2643,FIT,SN74LVC1G14DCKR,Package_TO_SOT_SMD:SOT-353_SC-70-5,1=NC 2=NG2642 3=P2 4=QUIET 5=V3V3,HOLD,Consent,01    Positive inputs,
+U2600,FIT,LTC6993IS6-2#TRMPBF,Package_TO_SOT_SMD:TSOT-23-6,1=WATCH_A 2=P2 3=T2600_SET 4=T2600_DIV 5=V3V3 6=PROGRESS_A,HOLD,Watch,01    Channel A,
+U2601,FIT,LTC6993IS6-2#TRMPBF,Package_TO_SOT_SMD:TSOT-23-6,1=PULSE_A 2=P2 3=T2601_SET 4=T2601_DIV 5=V3V3 6=RECENT_A,HOLD,Watch,01    Channel A,
+U2610,FIT,LTC6993IS6-2#TRMPBF,Package_TO_SOT_SMD:TSOT-23-6,1=WATCH_B 2=P2 3=T2610_SET 4=T2610_DIV 5=V3V3 6=PROGRESS_B,HOLD,Watch,02    Channel B,
+U2611,FIT,LTC6993IS6-2#TRMPBF,Package_TO_SOT_SMD:TSOT-23-6,1=PULSE_B 2=P2 3=T2611_SET 4=T2611_DIV 5=V3V3 6=RECENT_B,HOLD,Watch,02    Channel B,
+U2630,FIT,SN74LVC1G17DCKR,Package_TO_SOT_SMD:SOT-353_SC-70-5,1=NC 2=START_REQ_KEY 3=P2 4=START_REQ 5=V3V3,HOLD,Appointment,01    Local controls,
+U2631,FIT,SN74LVC1G17DCKR,Package_TO_SOT_SMD:SOT-353_SC-70-5,1=NC 2=RESET_REQ_KEY 3=P2 4=RESET_REQ 5=V3V3,HOLD,Appointment,01    Local controls,
+U2633,FIT,SN74LVC1G17DCKR,Package_TO_SOT_SMD:SOT-353_SC-70-5,1=NC 2=KEY_RAW 3=P2 4=KEY_OK 5=V3V3,HOLD,Appointment,02    Captive appliance and identity,
+U2635,FIT,TLV9022DGKR,Package_SO:VSSOP-8_3x3mm_P0.65mm,1=PROFILE_OK 2=TAG_LO 3=TAG_V 4=P2 5=TAG_HI 6=TAG_V 7=PROFILE_OK 8=V5,HOLD,Appointment,02    Captive appliance and identity,
+U2640,FIT,SN74LVC14APWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,1=LOAD_REQ 2=NO_LOAD 3=START_REQ 4=START_N 5=FEED_REQ 6=NO_FEED 7=P2 8=NO_PRE 9=PRE_REQ 10=NO_MAIN 11=MAIN_REQ 12=END_N 13=END_REQ 14=V3V3,HOLD,Consent,01    Command idle,
+U2642,FIT,SN74HCS11PWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,1=NO_LOAD 2=NO_FEED 3=NO_MAIN 4=V3V3 5=V3V3 6=GB2642 7=P2 8=QUIET 9=GA2642 10=GB2642 11=V3V3 12=GA2642 13=NO_PRE 14=V3V3,HOLD,Consent,01    Command idle,
 U2644,FIT,SN74HCS11PWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,1=RAILS_OK 2=V_OK 3=BANK_OK 4=AIR_OK 5=HOT_OK 6=GB2644 7=P2 8=HEALTH_OK 9=GA2644 10=GB2644 11=STOP_N 12=GA2644 13=I_OK 14=V3V3,HOLD,Consent,02    Input groups,
-U2646,FIT,SN74HCS11PWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,1=SEAT_OK 2=LOCK_OK 3=EARTH_OK 4=KEY_OK 5=V3V3 6=GB2646 7=P2 8=LINE_OK 9=GA2646 10=GB2646 11=V3V3 12=GA2646 13=PROFILE_OK 14=V3V3,HOLD,Consent,02    Input groups,
-U2648,FIT,SN74HCS11PWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,1=AC_GUARD 2=DC_SAFE 3=GAP_DIAG 4=V3V3 5=V3V3 6=GB2648 7=P2 8=DOCK_OK 9=GA2648 10=GB2648 11=V3V3 12=GA2648 13=COILS_OK 14=V3V3,HOLD,Consent,02    Input groups,
+U2646,FIT,SN74HCS11PWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,1=SEAT_OK 2=LOCK_OK 3=KEY_OK 4=V3V3 5=V3V3 6=GB2646 7=P2 8=LINE_OK 9=GA2646 10=GB2646 11=V3V3 12=GA2646 13=PROFILE_OK 14=V3V3,HOLD,Consent,02    Input groups,
+U2648,FIT,SN74HCS11PWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,1=DC_SAFE 2=COILS_OK 3=CAN_MOVE 4=NO_OVERLAP 5=TRAVEL_OK 6=GB2648 7=P2 8=DOCK_OK 9=GA2648 10=GB2648 11=V3V3 12=GA2648 13=GAP_DIAG 14=V3V3,HOLD,Consent,02    Input groups,
 U2650,FIT,SN74LVC74APWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,1=POR_A 2=END_N 3=NRST 4=V3V3 5=WAS_LOW_A 6=NC 7=P2 8=UNUSED_A 9=NC 10=V3V3 11=LIVE_A 12=V3V3 13=POR_A 14=V3V3,HOLD,Receipts,01    S7 and DC history A,
-U2651,FIT,SN74HCS30PWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,1=HEALTH_OK 2=LINE_OK 3=DOCK_OK 4=PROGRESS_A 5=RUN_FB_A 6=RUN_FB_B 7=P2 8=NG2651 9=NC 10=NC 11=V_OK 12=NRST 13=NC 14=V3V3,HOLD,Receipts,01    S7 and DC history A,
+U2651,FIT,SN74HCS30PWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,1=HEALTH_OK 2=LINE_OK 3=DOCK_OK 4=EXEC_A 5=RECENT_A 6=RECENT_B 7=P2 8=NG2651 9=NC 10=NC 11=V_OK 12=NRST 13=NC 14=V3V3,HOLD,Receipts,01    S7 and DC history A,
 U2652,FIT,SN74LVC1G14DCKR,Package_TO_SOT_SMD:SOT-353_SC-70-5,1=NC 2=NG2651 3=P2 4=CLEAR_A 5=V3V3,HOLD,Receipts,01    S7 and DC history A,
-U2653,FIT,SN74HCS11PWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,1=UNUSED_A 2=WAS_LOW_A 3=START_N 4=CONSENT_N 5=COLD_OK 6=GB2653 7=P2 8=ENTRY_A 9=GA2653 10=GB2653 11=V3V3 12=GA2653 13=QUIET 14=V3V3,HOLD,Receipts,03    Entry conditions,
+U2653,FIT,SN74HCS11PWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,1=UNUSED_A 2=WAS_LOW_A 3=START_N 4=COLD_OK 5=V3V3 6=GB2653 7=P2 8=ENTRY_A 9=GA2653 10=GB2653 11=V3V3 12=GA2653 13=QUIET 14=V3V3,HOLD,Receipts,03    Entry conditions,
 U2655,FIT,SN74LVC1G74DCUR,WireHands:DCU0008,1=END_REQ 2=ENTRY_A 3=NC 4=P2 5=LIVE_A 6=CLEAR_A 7=V3V3 8=V3V3,HOLD,Receipts,01    S7 and DC history A,
-U2656,FIT,SN74HCS11PWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,1=LIVE_A 2=END_REQ 3=QUIET 4=CONSENT_N 5=COLD_OK 6=DC_IDLE_A 7=P2 8=ARM_CLR_A 9=END_A 10=V_OK 11=CLEAR_A 12=END_A 13=CLEAR_A 14=V3V3,HOLD,Receipts,01    S7 and DC history A,
+U2656,FIT,SN74HCS11PWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,1=LIVE_A 2=END_REQ 3=QUIET 4=COLD_OK 5=STOP_N 6=DC_IDLE_A 7=P2 8=ARM_CLR_A 9=END_A 10=V_OK 11=CLEAR_A 12=END_A 13=CLEAR_A 14=V3V3,HOLD,Receipts,01    S7 and DC history A,
 U2657,FIT,SN74LVC1G74DCUR,WireHands:DCU0008,1=START_REQ 2=DC_IDLE_A 3=NC 4=P2 5=ARMED_A 6=ARM_CLR_A 7=V3V3 8=V3V3,HOLD,Receipts,01    S7 and DC history A,
 U2660,FIT,SN74LVC74APWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,1=POR_B 2=END_N 3=NRST 4=V3V3 5=WAS_LOW_B 6=NC 7=P2 8=UNUSED_B 9=NC 10=V3V3 11=LIVE_B 12=V3V3 13=POR_B 14=V3V3,HOLD,Receipts,02    S7 and DC history B,
-U2661,FIT,SN74HCS30PWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,1=HEALTH_OK 2=LINE_OK 3=DOCK_OK 4=PROGRESS_B 5=RUN_FB_A 6=RUN_FB_B 7=P2 8=NG2661 9=NC 10=NC 11=V_OK 12=NRST 13=NC 14=V3V3,HOLD,Receipts,02    S7 and DC history B,
+U2661,FIT,SN74HCS30PWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,1=HEALTH_OK 2=LINE_OK 3=DOCK_OK 4=EXEC_B 5=RECENT_A 6=RECENT_B 7=P2 8=NG2661 9=NC 10=NC 11=V_OK 12=NRST 13=NC 14=V3V3,HOLD,Receipts,02    S7 and DC history B,
 U2662,FIT,SN74LVC1G14DCKR,Package_TO_SOT_SMD:SOT-353_SC-70-5,1=NC 2=NG2661 3=P2 4=CLEAR_B 5=V3V3,HOLD,Receipts,02    S7 and DC history B,
-U2663,FIT,SN74HCS11PWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,1=UNUSED_B 2=WAS_LOW_B 3=START_N 4=CONSENT_N 5=COLD_OK 6=GB2663 7=P2 8=ENTRY_B 9=GA2663 10=GB2663 11=V3V3 12=GA2663 13=QUIET 14=V3V3,HOLD,Receipts,03    Entry conditions,
+U2663,FIT,SN74HCS11PWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,1=UNUSED_B 2=WAS_LOW_B 3=START_N 4=COLD_OK 5=V3V3 6=GB2663 7=P2 8=ENTRY_B 9=GA2663 10=GB2663 11=V3V3 12=GA2663 13=QUIET 14=V3V3,HOLD,Receipts,03    Entry conditions,
 U2665,FIT,SN74LVC1G74DCUR,WireHands:DCU0008,1=END_REQ 2=ENTRY_B 3=NC 4=P2 5=LIVE_B 6=CLEAR_B 7=V3V3 8=V3V3,HOLD,Receipts,02    S7 and DC history B,
-U2666,FIT,SN74HCS11PWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,1=LIVE_B 2=END_REQ 3=QUIET 4=CONSENT_N 5=COLD_OK 6=DC_IDLE_B 7=P2 8=ARM_CLR_B 9=END_B 10=V_OK 11=CLEAR_B 12=END_B 13=CLEAR_B 14=V3V3,HOLD,Receipts,02    S7 and DC history B,
+U2666,FIT,SN74HCS11PWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,1=LIVE_B 2=END_REQ 3=QUIET 4=COLD_OK 5=STOP_N 6=DC_IDLE_B 7=P2 8=ARM_CLR_B 9=END_B 10=V_OK 11=CLEAR_B 12=END_B 13=CLEAR_B 14=V3V3,HOLD,Receipts,02    S7 and DC history B,
 U2667,FIT,SN74LVC1G74DCUR,WireHands:DCU0008,1=START_REQ 2=DC_IDLE_B 3=NC 4=P2 5=ARMED_B 6=ARM_CLR_B 7=V3V3 8=V3V3,HOLD,Receipts,02    S7 and DC history B,
 U2670,FIT,SN74LVC1G11DCKR,Package_TO_SOT_SMD:SOT-363_SC-70-6,1=DC_ARM_A 2=P2 3=DC_ARM_B 4=DC_DEMAND 5=V3V3 6=LOAD_REQ,HOLD,Consent,03    Physical cut links,
 U2700,FIT,AQY210EHAX,Package_DIP:SMDIP-4_W9.53mm,1=LED2700 2=LED2700_K 3=INV_C 4=GAP_A_PICK,HOLD,MatchA,NO sense lead only,
@@ -1606,7 +1052,7 @@ U2776,FIT,OPA388IDBVR,Package_TO_SOT_SMD:SOT-23-5,1=PIN_V 2=P2 3=PIN_V_SUM_P 4=P
 U2777,FIT,TLV9024PWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,1=PIN_DEAD 2=PIN_DEAD 3=V5 4=DEAD_LO 5=PIN_V 6=PIN_V 7=DEAD_HI 8=OEM_MIN 9=PIN_V 10=PIN_V 11=CLIP_HI 12=P2 13=PIN_LIVE 14=PIN_LIVE,HOLD,Pickups,04    Actual pole and voltage logic,
 U2778,FIT,SN74HCS11PWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,1=POS_OPEN 2=FEED_OPEN 3=N_ISOLATED 4=N_INSERT_1 5=N_INSERT_2 6=GB2778 7=P2 8=POLES_OPEN 9=GA2778 10=GB2778 11=V3V3 12=GA2778 13=C_LOW 14=V3V3,HOLD,Pickups,04    Actual pole and voltage logic,
 U2779,FIT,SN74LVC1G11DCKR,Package_TO_SOT_SMD:SOT-363_SC-70-6,1=POS_HIGH 2=P2 3=FEED_WINDOW 4=FEED_OK 5=V3V3 6=FEED_GO,HOLD,Pickups,04    Actual pole and voltage logic,
-U2780,FIT,SN74HCS11PWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,1=OFF_ONLY 2=POLES_OPEN 3=W_PROVED 4=AC_OPEN 5=FIELD_DEAD 6=GB2780 7=P2 8=COLD_OK 9=GA2780 10=GB2780 11=V3V3 12=GA2780 13=PIN_DEAD 14=V3V3,HOLD,Transfer,01    Zero demand before entry,
+U2780,FIT,SN74LVC1G11DCKR,Package_TO_SOT_SMD:SOT-363_SC-70-6,1=OFF_ONLY 2=P2 3=POLES_OPEN 4=COLD_OK 5=V3V3 6=PIN_DEAD,HOLD,Transfer,01    Zero demand before entry,
 U2782,FIT,SN74HCS11PWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,1=DC_DEMAND 2=FEED_OK 3=DC_DEMAND 4=FEED_OK 5=CLEAR_B 6=Q_ARM_B 7=P2 8=PRE_CLEAR 9=FEED_OK 10=PAIR_PROOF 11=NO_MAIN 12=Q_ARM_A 13=CLEAR_A 14=V3V3,HOLD,Transfer,01    Zero demand before entry,
 U2783,FIT,SN74HCS11PWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,1=PRE_CLEAR 2=GAPS_HELD 3=PRE_UNUSED 4=V3V3 5=V3V3 6=GB2783 7=P2 8=PRE_D 9=GA2783 10=GB2783 11=V3V3 12=GA2783 13=PIN_DEAD 14=V3V3,HOLD,Transfer,01    Zero demand before entry,
 U2785,FIT,SN74LVC74APWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,1=POR_A 2=V3V3 3=PRE_TOKEN 4=V3V3 5=NC 6=PRE_UNUSED 7=P2 8=NC 9=PRE_TOKEN 10=V3V3 11=PRE_REQ 12=PRE_D 13=FEED_OK 14=V3V3,HOLD,Transfer,01    Zero demand before entry,
@@ -1622,127 +1068,24 @@ U2796,FIT,VO617A-4,Package_DIP:DIP-4_W7.62mm,1=BLEED_LED 2=INV48_N 3=P2 4=BLEED_
 U2797,FIT,SN74LVC1G14DCKR,Package_TO_SOT_SMD:SOT-353_SC-70-5,1=NC 2=BLEED_DARK 3=P2 4=BLEED_LIT 5=V3V3,HOLD,Bypass,01    Witness the test load,
 U2798,FIT,SN74LVC32APWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,1=PRE_REQ 2=BYPASS_OK 3=RELEASE_A 4=PRE_REQ 5=MAIN_GO 6=RELEASE_B 7=P2 8=SENSE_ENABLE 9=PRE_GO 10=MAIN_GO 11=NC 12=P2 13=P2 14=V3V3,HOLD,Bypass,01    Witness the test load,
 U2799,FIT,TLV9024PWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,1=RESIDUAL_OK 2=RESIDUAL_OK 3=V5 4=POST_MIN 5=GAP_A_V 6=GAP_A_V 7=POST_MAX 8=POST_MIN 9=GAP_B_V 10=GAP_B_V 11=POST_MAX 12=P2 13=RESIDUAL_OK 14=RESIDUAL_OK,HOLD,Bypass,02    Both polarities,
-U2800,FIT,EC2SA-12S12N,C2:EC2SA,1=P2 2=MIRROR12 3=P2 5=NC 6=FLOAT_A 7=FRET_A 8=NC,HOLD,Mirrors,01    Stimulus A,
-U2801,FIT,VO617A-4,Package_DIP:DIP-4_W7.62mm,1=AC_A_AN 2=FRET_A 3=P2 4=AC_A_N,HOLD,Mirrors,Independent floating contact receiver,
-U2802,FIT,SN74LVC2G14DCKR,Package_TO_SOT_SMD:SOT-363_SC-70-6,1=AC_A_N 2=P2 3=RC_A_N 4=REMOTE_A 5=V3V3 6=OPEN_A,HOLD,Mirrors,01    Stimulus A,
-U2803,FIT,VO617A-4,Package_DIP:DIP-4_W7.62mm,1=RC_A_AN 2=FRET_A 3=P2 4=RC_A_N,HOLD,Mirrors,Independent floating contact receiver,
-U2810,FIT,EC2SA-12S12N,C2:EC2SA,1=P2 2=MIRROR12 3=P2 5=NC 6=FLOAT_B 7=FRET_B 8=NC,HOLD,Mirrors,02    Stimulus B,
-U2811,FIT,VO617A-4,Package_DIP:DIP-4_W7.62mm,1=AC_B_AN 2=FRET_B 3=P2 4=AC_B_N,HOLD,Mirrors,Independent floating contact receiver,
-U2812,FIT,SN74LVC2G14DCKR,Package_TO_SOT_SMD:SOT-363_SC-70-6,1=AC_B_N 2=P2 3=RC_B_N 4=REMOTE_B 5=V3V3 6=OPEN_B,HOLD,Mirrors,02    Stimulus B,
-U2813,FIT,VO617A-4,Package_DIP:DIP-4_W7.62mm,1=RC_B_AN 2=FRET_B 3=P2 4=RC_B_N,HOLD,Mirrors,Independent floating contact receiver,
-U2820,FIT,SN74LVC08APWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,1=OPEN_A 2=OPEN_B 3=AC_OPEN 4=REMOTE_A 5=REMOTE_B 6=INV_PROOF 7=P2 8=RC_IDLE 9=RC_A_N 10=RC_B_N 11=MIRROR_RUN 12=AC_A_N 13=AC_B_N 14=V3V3,HOLD,Mirrors,03    Cold and made witnesses,
 U2821,FIT,SN74HCS11PWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,1=NO_PRE 2=MAIN_GO 3=RESIDUAL_OK 4=SENSE_A 5=SENSE_B 6=GB2821 7=P2 8=MATCHED 9=GA2821 10=GB2821 11=V3V3 12=GA2821 13=PIN_LIVE 14=V3V3,HOLD,Bypass,02    Both polarities,
-U2822,FIT,SN74LVC1G11DCKR,Package_TO_SOT_SMD:SOT-363_SC-70-6,1=MATCHED 2=P2 3=BLEED_LIT 4=LOAD_TEST 5=V3V3 6=NO_INV,HOLD,Bypass,02    Both polarities,
+U2822,FIT,SN74LVC1G11DCKR,Package_TO_SOT_SMD:SOT-363_SC-70-6,1=MATCHED 2=P2 3=BLEED_LIT 4=LOAD_TEST 5=V3V3 6=OFF_ONLY,HOLD,Bypass,02    Both polarities,
 U2824,FIT,TPS3808G33DBVR,Package_TO_SOT_SMD:SOT-23-6,1=LOAD_TESTED 2=P2 3=LOAD_TEST 4=LOAD_TESTED_CT 5=V3V3 6=V3V3,HOLD,Bypass,03    Dwell and timeout,
 U2825,FIT,SN74LVC1G74DCUR,WireHands:DCU0008,1=LOAD_TESTED 2=V3V3 3=NC 4=P2 5=BYPASS_OK 6=MAIN_GO 7=V3V3 8=V3V3,HOLD,Bypass,03    Dwell and timeout,
 U2826,FIT,LTC6993IS6-1#TRMPBF,Package_TO_SOT_SMD:TSOT-23-6,1=MAIN_GO 2=P2 3=T2826_SET 4=T2826_DIV 5=V3V3 6=MAIN_START,HOLD,Bypass,03    Dwell and timeout,
 U2827,FIT,SN74LVC1G74DCUR,WireHands:DCU0008,1=MAIN_START 2=V3V3 3=BEFORE_MAIN 4=P2 5=NC 6=POR_B 7=V3V3 8=V3V3,HOLD,Bypass,03    Dwell and timeout,
 U2828,FIT,SN74LVC32APWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,1=MAIN_START 2=BEFORE_MAIN 3=MAIN_TIME 4=MAIN_TIME 5=DC_READY 6=BYPASS_TIME 7=P2 8=NC 9=P2 10=P2 11=NC 12=P2 13=P2 14=V3V3,HOLD,Bypass,03    Dwell and timeout,
-U2840,FIT,SN74HCS11PWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,1=DC_ARM_A 2=DC_READY 3=INV_ACCEPT 4=INV_REQ 5=CLEAR_A 6=RC_A_BOT 7=P2 8=AC_A_TOP 9=AC_ARM_A 10=AC_VALID 11=CLEAR_A 12=RC_A_TOP 13=CLEAR_A 14=V3V3,HOLD,GuardA,03    Hardware actions,
-U2841,FIT,SN74LVC1G11DCKR,Package_TO_SOT_SMD:SOT-363_SC-70-6,1=STAGE_A 2=P2 3=AC_REQ_A 4=AC_A_BOT 5=V3V3 6=CLEAR_A,HOLD,GuardA,03    Hardware actions,
-U2860,FIT,SN74HCS11PWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,1=DC_ARM_B 2=DC_READY 3=INV_ACCEPT 4=INV_REQ 5=CLEAR_B 6=RC_B_BOT 7=P2 8=AC_B_TOP 9=AC_ARM_B 10=AC_VALID 11=CLEAR_B 12=RC_B_TOP 13=CLEAR_B 14=V3V3,HOLD,GuardB,03    Hardware actions,
-U2861,FIT,SN74LVC1G11DCKR,Package_TO_SOT_SMD:SOT-363_SC-70-6,1=STAGE_B 2=P2 3=AC_REQ_B 4=AC_B_BOT 5=V3V3 6=CLEAR_B,HOLD,GuardB,03    Hardware actions,
 U2900,FIT,SN74LVC74APWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,1=POR_A 2=V3V3 3=DC_DEMAND 4=V3V3 5=NC 6=DC_DEMAND_NEW 7=P2 8=FEED_OK_NEW 9=NC 10=V3V3 11=FEED_OK 12=V3V3 13=POR_A 14=V3V3,HOLD,Retention,01    DC sequence,
 U2901,FIT,SN74LVC74APWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,1=POR_B 2=V3V3 3=PAIR_PROOF 4=V3V3 5=NC 6=PAIR_PROOF_NEW 7=P2 8=MAIN_GO_NEW 9=NC 10=V3V3 11=MAIN_GO 12=V3V3 13=POR_B 14=V3V3,HOLD,Retention,01    DC sequence,
 U2902,FIT,SN74LVC32APWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,1=DC_DEMAND 2=DC_DEMAND_NEW 3=DC_DEMAND_HELD 4=FEED_OK 5=FEED_OK_NEW 6=FEED_OK_HELD 7=P2 8=PAIR_PROOF_HELD 9=PAIR_PROOF 10=PAIR_PROOF_NEW 11=MAIN_GO_HELD 12=MAIN_GO 13=MAIN_GO_NEW 14=V3V3,HOLD,Retention,01    DC sequence,
-U2910,FIT,SN74LVC74APWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,1=POR_A 2=V3V3 3=DC_READY 4=V3V3 5=NC 6=DC_READY_NEW 7=P2 8=INV_ACCEPT_NEW 9=NC 10=V3V3 11=INV_ACCEPT 12=V3V3 13=POR_A 14=V3V3,HOLD,Retention,02    Remote sequence,
-U2911,FIT,SN74LVC74APWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,1=POR_B 2=V3V3 3=INV_OK 4=V3V3 5=NC 6=INV_OK_NEW 7=P2 8=AC_VALID_NEW 9=NC 10=V3V3 11=AC_VALID 12=V3V3 13=POR_B 14=V3V3,HOLD,Retention,02    Remote sequence,
-U2912,FIT,SN74LVC32APWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,1=DC_READY 2=DC_READY_NEW 3=DC_READY_HELD 4=INV_ACCEPT 5=INV_ACCEPT_NEW 6=INV_ACCEPT_HELD 7=P2 8=INV_OK_HELD 9=INV_OK 10=INV_OK_NEW 11=AC_VALID_HELD 12=AC_VALID 13=AC_VALID_NEW 14=V3V3,HOLD,Retention,02    Remote sequence,
-U2920,FIT,SN74HCS30PWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,1=DC_DEMAND_HELD 2=FEED_OK_HELD 3=PAIR_PROOF_HELD 4=MAIN_GO_HELD 5=DC_READY_HELD 6=INV_ACCEPT_HELD 7=P2 8=NG2920 9=NC 10=NC 11=INV_OK_HELD 12=AC_VALID_HELD 13=NC 14=V3V3,HOLD,Retention,03    Loss latch,
-U2921,FIT,SN74LVC1G14DCKR,Package_TO_SOT_SMD:SOT-353_SC-70-5,1=NC 2=NG2920 3=P2 4=RETAINED 5=V3V3,HOLD,Retention,03    Loss latch,
-U3000,FIT,AMC3330DWER,C4:DWE0016A,1=VS_A_DC 2=SRC_N 3=VS_A_DC 4=NC 5=VS_A_LDO 6=VS_A_R4 7=SRC_N 8=SRC_N 9=P2 10=VS_A_M 11=VS_A_P 12=V3V3 13=VS_A_REG 14=AC_DIAG 15=P2 16=VS_A_REG,HOLD,Source,01    VS_A pickup,
-U3001,FIT,OPA388IDBVR,Package_TO_SOT_SMD:SOT-23-5,1=VS_A 2=P2 3=VS_A_SUM_P 4=VS_A_SUM_M 5=V5,HOLD,Source,02    VS_A analog,
-U3002,FIT,TLV9024PWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,1=SOURCE_QUIET 2=SOURCE_QUIET 3=V5 4=DEAD_LO 5=VS_A 6=VS_A 7=DEAD_HI 8=CLIP_LO 9=VS_A 10=VS_A 11=CLIP_HI 12=P2 13=CLIP_OK 14=CLIP_OK,HOLD,Source,02    VS_A analog,
-U3003,FIT,TLV9022DGKR,Package_SO:VSSOP-8_3x3mm_P0.65mm,1=VS_A_UP 2=POS_CROSS 3=VS_A 4=P2 5=NEG_CROSS 6=VS_A 7=VS_A_DN 8=V5,HOLD,Source,02    VS_A analog,
-U3010,FIT,AMC3330DWER,C4:DWE0016A,1=VS_B_DC 2=SRC_N 3=VS_B_DC 4=NC 5=VS_B_LDO 6=VS_B_R4 7=SRC_N 8=SRC_N 9=P2 10=VS_B_M 11=VS_B_P 12=V3V3 13=VS_B_REG 14=AC_DIAG 15=P2 16=VS_B_REG,HOLD,Source,03    VS_B pickup,
-U3011,FIT,OPA388IDBVR,Package_TO_SOT_SMD:SOT-23-5,1=VS_B 2=P2 3=VS_B_SUM_P 4=VS_B_SUM_M 5=V5,HOLD,Source,04    VS_B analog,
-U3012,FIT,TLV9024PWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,1=SOURCE_QUIET 2=SOURCE_QUIET 3=V5 4=DEAD_LO 5=VS_B 6=VS_B 7=DEAD_HI 8=CLIP_LO 9=VS_B 10=VS_B 11=CLIP_HI 12=P2 13=CLIP_OK 14=CLIP_OK,HOLD,Source,04    VS_B analog,
-U3013,FIT,TLV9022DGKR,Package_SO:VSSOP-8_3x3mm_P0.65mm,1=VS_B_UP 2=POS_CROSS 3=VS_B 4=P2 5=NEG_CROSS 6=VS_B 7=VS_B_DN 8=V5,HOLD,Source,04    VS_B analog,
-U3020,FIT,AMC3330DWER,C4:DWE0016A,1=VO_A_DC 2=N_OUT 3=VO_A_DC 4=NC 5=VO_A_LDO 6=VO_A_R4 7=N_OUT 8=N_OUT 9=P2 10=VO_A_M 11=VO_A_P 12=V3V3 13=VO_A_REG 14=AC_DIAG 15=P2 16=VO_A_REG,HOLD,Output,01    VO_A pickup,
-U3021,FIT,OPA388IDBVR,Package_TO_SOT_SMD:SOT-23-5,1=VO_A 2=P2 3=VO_A_SUM_P 4=VO_A_SUM_M 5=V5,HOLD,Output,02    VO_A analog,
-U3022,FIT,TLV9024PWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,1=OUTPUT_QUIET 2=OUTPUT_QUIET 3=V5 4=DEAD_LO 5=VO_A 6=VO_A 7=DEAD_HI 8=CLIP_LO 9=VO_A 10=VO_A 11=CLIP_HI 12=P2 13=CLIP_OK 14=CLIP_OK,HOLD,Output,02    VO_A analog,
-U3023,FIT,TLV9022DGKR,Package_SO:VSSOP-8_3x3mm_P0.65mm,1=VO_A_UP 2=POS_CROSS 3=VO_A 4=P2 5=NEG_CROSS 6=VO_A 7=VO_A_DN 8=V5,HOLD,Output,02    VO_A analog,
-U3030,FIT,AMC3330DWER,C4:DWE0016A,1=VO_B_DC 2=N_OUT 3=VO_B_DC 4=NC 5=VO_B_LDO 6=VO_B_R4 7=N_OUT 8=N_OUT 9=P2 10=VO_B_M 11=VO_B_P 12=V3V3 13=VO_B_REG 14=AC_DIAG 15=P2 16=VO_B_REG,HOLD,Output,03    VO_B pickup,
-U3031,FIT,OPA388IDBVR,Package_TO_SOT_SMD:SOT-23-5,1=VO_B 2=P2 3=VO_B_SUM_P 4=VO_B_SUM_M 5=V5,HOLD,Output,04    VO_B analog,
-U3032,FIT,TLV9024PWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,1=OUTPUT_QUIET 2=OUTPUT_QUIET 3=V5 4=DEAD_LO 5=VO_B 6=VO_B 7=DEAD_HI 8=CLIP_LO 9=VO_B 10=VO_B 11=CLIP_HI 12=P2 13=CLIP_OK 14=CLIP_OK,HOLD,Output,04    VO_B analog,
-U3033,FIT,TLV9022DGKR,Package_SO:VSSOP-8_3x3mm_P0.65mm,1=VO_B_UP 2=POS_CROSS 3=VO_B 4=P2 5=NEG_CROSS 6=VO_B 7=VO_B_DN 8=V5,HOLD,Output,04    VO_B analog,
-U3040,FIT,AMC3330DWER,C4:DWE0016A,1=V_LE_DC 2=PE 3=V_LE_DC 4=NC 5=V_LE_LDO 6=V_LE_R4 7=PE 8=PE 9=P2 10=V_LE_M 11=V_LE_P 12=V3V3 13=V_LE_REG 14=AC_DIAG 15=P2 16=V_LE_REG,HOLD,Earth,01    V_LE pickup,
-U3041,FIT,OPA388IDBVR,Package_TO_SOT_SMD:SOT-23-5,1=V_LE 2=P2 3=V_LE_SUM_P 4=V_LE_SUM_M 5=V5,HOLD,Earth,02    V_LE analog,
-U3042,FIT,TLV9024PWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,1=OUTPUT_QUIET 2=OUTPUT_QUIET 3=V5 4=DEAD_LO 5=V_LE 6=V_LE 7=DEAD_HI 8=CLIP_LO 9=V_LE 10=V_LE 11=CLIP_HI 12=P2 13=CLIP_OK 14=CLIP_OK,HOLD,Earth,02    V_LE analog,
-U3050,FIT,AMC3330DWER,C4:DWE0016A,1=V_NE_DC 2=PE 3=V_NE_DC 4=NC 5=V_NE_LDO 6=V_NE_R4 7=PE 8=PE 9=P2 10=V_NE_M 11=V_NE_P 12=V3V3 13=V_NE_REG 14=AC_DIAG 15=P2 16=V_NE_REG,HOLD,Earth,03    V_NE pickup,
-U3051,FIT,OPA388IDBVR,Package_TO_SOT_SMD:SOT-23-5,1=V_NE 2=P2 3=V_NE_SUM_P 4=V_NE_SUM_M 5=V5,HOLD,Earth,04    V_NE analog,
-U3052,FIT,TLV9024PWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,1=OUTPUT_QUIET 2=OUTPUT_QUIET 3=V5 4=DEAD_LO 5=V_NE 6=V_NE 7=DEAD_HI 8=CLIP_LO 9=V_NE 10=V_NE 11=CLIP_HI 12=P2 13=CLIP_OK 14=CLIP_OK,HOLD,Earth,04    V_NE analog,
-U3060,FIT,TLV9061IDBVR,Package_TO_SOT_SMD:SOT-23-5,1=HALF_REF 2=P2 3=BASE_HALF 4=HALF_REF 5=V5,HOLD,Witness,01    Window references,
-U3070,FIT,TPS3808G33DBVR,Package_TO_SOT_SMD:SOT-23-6,1=SRC_DEAD 2=P2 3=SOURCE_QUIET 4=CT_SRC_DEAD 5=V3V3 6=V3V3,HOLD,Witness,02    Absence dwell,
-U3071,FIT,TPS3808G33DBVR,Package_TO_SOT_SMD:SOT-23-6,1=OUT_DEAD 2=P2 3=OUTPUT_QUIET 4=CT_OUT_DEAD 5=V3V3 6=V3V3,HOLD,Witness,02    Absence dwell,
-U3072,FIT,SN74LVC1G11DCKR,Package_TO_SOT_SMD:SOT-363_SC-70-6,1=SRC_DEAD 2=P2 3=OUT_DEAD 4=FIELD_DEAD 5=V3V3 6=RC_IDLE,HOLD,Witness,02    Absence dwell,
-U3074,FIT,SN74LVC1G02DCKR,Package_TO_SOT_SMD:SOT-353_SC-70-5,1=LIMIT_A 2=LIMIT_B 3=P2 4=TEST_BOTH 5=V3V3,HOLD,Witness,03    Captive guard and burden,
-U3076,FIT,SN74LVC1G11DCKR,Package_TO_SOT_SMD:SOT-363_SC-70-6,1=TEST_BOTH 2=P2 3=LIMIT_CMD 4=BURDEN_TEST 5=V3V3 6=NO_LOAD,HOLD,Witness,03    Captive guard and burden,
-U3077,FIT,SN74LVC1G74DCUR,WireHands:DCU0008,1=BURDEN_TEST 2=V3V3 3=NC 4=P2 5=W_PROVED 6=NRST 7=V3V3 8=V3V3,HOLD,Witness,03    Captive guard and burden,
-U3100,FIT,TMCS1123B4AQDVGR,C4:DVG0010A,1=SRC_L 2=LA 3=P2 4=HALL_A_ALERT 5=HALL_A_Z 6=HALL_A 7=HALL_A_OC 8=V3V3 9=HALL_A_SET 10=NC,HOLD,Hall,01    L current,
-U3102,FIT,TLV9061IDBVR,Package_TO_SOT_SMD:SOT-23-5,1=HALL_A_SET 2=P2 3=HALL_A_TH 4=HALL_A_SET 5=V3V3,HOLD,Hall,01    L current,
-U3103,FIT,SN74LVC1G08DCKR,Package_TO_SOT_SMD:SOT-353_SC-70-5,1=HALL_A_OC 2=HALL_A_ALERT 3=P2 4=HALL_A_OK 5=V3V3,HOLD,Hall,01    L current,
-U3110,FIT,TMCS1123B4AQDVGR,C4:DVG0010A,1=SRC_N 2=NA 3=P2 4=HALL_B_ALERT 5=HALL_B_Z 6=HALL_B 7=HALL_B_OC 8=V3V3 9=HALL_B_SET 10=NC,HOLD,Hall,02    N current,
-U3112,FIT,TLV9061IDBVR,Package_TO_SOT_SMD:SOT-23-5,1=HALL_B_SET 2=P2 3=HALL_B_TH 4=HALL_B_SET 5=V3V3,HOLD,Hall,02    N current,
-U3113,FIT,SN74LVC1G08DCKR,Package_TO_SOT_SMD:SOT-353_SC-70-5,1=HALL_B_OC 2=HALL_B_ALERT 3=P2 4=HALL_B_OK 5=V3V3,HOLD,Hall,02    N current,
-U3120,FIT,TLV9022DGKR,Package_SO:VSSOP-8_3x3mm_P0.65mm,1=BALANCED 2=MEAN_LO 3=HA_MEAN 4=P2 5=MEAN_HI 6=HA_MEAN 7=BALANCED 8=V5,HOLD,Hall,03    Equal and opposite,
-U3121,FIT,OPA388IDBVR,Package_TO_SOT_SMD:SOT-23-5,1=OUT_I 2=P2 3=OUT_I_SUM_P 4=OUT_I_SUM_M 5=V5,HOLD,Hall,03    Equal and opposite,
-U3130,FIT,TLV9022DGKR,Package_SO:VSSOP-8_3x3mm_P0.65mm,1=LOAD_PLUS 2=I_POS 3=OUT_I 4=P2 5=I_NEG 6=OUT_I 7=LOAD_MINUS 8=V5,HOLD,Hall,04    Gross reverse quadrant,
-U3131,FIT,SN74LVC00APWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,1=VO_A_UP 2=LOAD_MINUS 3=REV_POS_N 4=VO_B_DN 5=LOAD_PLUS 6=REV_NEG_N 7=P2 8=BACKFEED 9=REV_POS_N 10=REV_NEG_N 11=POLARITY_OK 12=BACKFEED 13=BACKFEED 14=V3V3,HOLD,Hall,04    Gross reverse quadrant,
-U3140,FIT,TLV9061IDBVR,Package_TO_SOT_SMD:SOT-23-5,1=VO_A_BUF 2=P2 3=VO_A_A2 4=VO_A_BUF 5=V3V3,HOLD,PowerRead,01    OUT_V_ADC,
-U3141,FIT,TLV9061IDBVR,Package_TO_SOT_SMD:SOT-23-5,1=OUT_I_BUF 2=P2 3=OUT_I_A2 4=OUT_I_BUF 5=V3V3,HOLD,PowerRead,02    OUT_I_ADC,
-U3142,FIT,SN74HCS11PWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,1=HALL_A_OK 2=HALL_B_OK 3=POLARITY_OK 4=CLIP_OK 5=AC_DIAG 6=GB3142 7=P2 8=ANALOG_OK 9=GA3142 10=GB3142 11=V3V3 12=GA3142 13=BALANCED 14=V3V3,HOLD,PowerRead,03    Independent hard path,
-U3200,FIT,LTC1968IMS8#PBF,Package_SO:MSOP-8_3x3mm_P0.65mm,1=P2 2=VS_A_P_H 3=VS_A_M_H 4=NC 5=VRMS_A_R 6=P2 7=V5 8=P2,HOLD,BurdenA,01    True RMS channels,
-U3201,FIT,TLV9061IDBVR,Package_TO_SOT_SMD:SOT-23-5,1=VRMS_A 2=P2 3=VRMS_A_R 4=VRMS_A 5=V5,HOLD,BurdenA,01    True RMS channels,
-U3202,FIT,LTC1968IMS8#PBF,Package_SO:MSOP-8_3x3mm_P0.65mm,1=P2 2=HALL_A 3=HALL_A_Z 4=NC 5=IRMS_A_R 6=P2 7=V5 8=P2,HOLD,BurdenA,01    True RMS channels,
-U3203,FIT,TLV9061IDBVR,Package_TO_SOT_SMD:SOT-23-5,1=IRMS_A 2=P2 3=IRMS_A_R 4=IRMS_A 5=V5,HOLD,BurdenA,01    True RMS channels,
-U3204,FIT,TLV9022DGKR,Package_SO:VSSOP-8_3x3mm_P0.65mm,1=LIMIT_A 2=VA_A 3=VA_A_MAX 4=P2 5=VRMS_MAX 6=VRMS_A 7=VR_HIGH_OK 8=V5,HOLD,BurdenA,02    Weighted sum and test,
-U3205,FIT,LTC6993IS6-2#TRMPBF,Package_TO_SOT_SMD:TSOT-23-6,1=VS_A_UP 2=P2 3=T3205_SET 4=T3205_DIV 5=V3V3 6=SOURCE_A,HOLD,BurdenA,03    Source and load cycles,
-U3206,FIT,LTC6993IS6-2#TRMPBF,Package_TO_SOT_SMD:TSOT-23-6,1=VO_A_UP 2=P2 3=T3206_SET 4=T3206_DIV 5=V3V3 6=OUTPUT_A,HOLD,BurdenA,03    Source and load cycles,
-U3207,FIT,LTC6993IS6-1#TRMPBF,Package_TO_SOT_SMD:TSOT-23-6,1=VS_A_UP 2=P2 3=T3207_SET 4=T3207_DIV 5=V3V3 6=FAST_A,HOLD,BurdenA,03    Source and load cycles,
-U3208,FIT,SN74LVC1G14DCKR,Package_TO_SOT_SMD:SOT-353_SC-70-5,1=NC 2=FAST_A 3=P2 4=PERIOD_A 5=V3V3,HOLD,BurdenA,03    Source and load cycles,
-U3209,FIT,SN74LVC1G74DCUR,WireHands:DCU0008,1=VS_A_UP 2=PERIOD_A 3=NC 4=P2 5=RATE_A 6=NRST 7=V3V3 8=V3V3,HOLD,BurdenA,03    Source and load cycles,
-U3220,FIT,LTC1968IMS8#PBF,Package_SO:MSOP-8_3x3mm_P0.65mm,1=P2 2=VS_B_P_H 3=VS_B_M_H 4=NC 5=VRMS_B_R 6=P2 7=V5 8=P2,HOLD,BurdenB,01    True RMS channels,
-U3221,FIT,TLV9061IDBVR,Package_TO_SOT_SMD:SOT-23-5,1=VRMS_B 2=P2 3=VRMS_B_R 4=VRMS_B 5=V5,HOLD,BurdenB,01    True RMS channels,
-U3222,FIT,LTC1968IMS8#PBF,Package_SO:MSOP-8_3x3mm_P0.65mm,1=P2 2=HALL_B 3=HALL_B_Z 4=NC 5=IRMS_B_R 6=P2 7=V5 8=P2,HOLD,BurdenB,01    True RMS channels,
-U3223,FIT,TLV9061IDBVR,Package_TO_SOT_SMD:SOT-23-5,1=IRMS_B 2=P2 3=IRMS_B_R 4=IRMS_B 5=V5,HOLD,BurdenB,01    True RMS channels,
-U3224,FIT,TLV9022DGKR,Package_SO:VSSOP-8_3x3mm_P0.65mm,1=LIMIT_B 2=VA_B 3=VA_B_MAX 4=P2 5=VRMS_MAX 6=VRMS_B 7=VR_HIGH_OK 8=V5,HOLD,BurdenB,02    Weighted sum and test,
-U3225,FIT,LTC6993IS6-2#TRMPBF,Package_TO_SOT_SMD:TSOT-23-6,1=VS_B_DN 2=P2 3=T3225_SET 4=T3225_DIV 5=V3V3 6=SOURCE_B,HOLD,BurdenB,03    Source and load cycles,
-U3226,FIT,LTC6993IS6-2#TRMPBF,Package_TO_SOT_SMD:TSOT-23-6,1=VO_B_DN 2=P2 3=T3226_SET 4=T3226_DIV 5=V3V3 6=OUTPUT_B,HOLD,BurdenB,03    Source and load cycles,
-U3227,FIT,LTC6993IS6-1#TRMPBF,Package_TO_SOT_SMD:TSOT-23-6,1=VS_B_DN 2=P2 3=T3227_SET 4=T3227_DIV 5=V3V3 6=FAST_B,HOLD,BurdenB,03    Source and load cycles,
-U3228,FIT,SN74LVC1G14DCKR,Package_TO_SOT_SMD:SOT-353_SC-70-5,1=NC 2=FAST_B 3=P2 4=PERIOD_B 5=V3V3,HOLD,BurdenB,03    Source and load cycles,
-U3229,FIT,SN74LVC1G74DCUR,WireHands:DCU0008,1=VS_B_DN 2=PERIOD_B 3=NC 4=P2 5=RATE_B 6=NRST 7=V3V3 8=V3V3,HOLD,BurdenB,03    Source and load cycles,
-U3240,FIT,TLV9022DGKR,Package_SO:VSSOP-8_3x3mm_P0.65mm,1=VR_LOW_OK 2=VRMS_MIN 3=VRMS_A 4=P2 5=VRMS_B 6=VRMS_MIN 7=VR_LOW_OK 8=V5,HOLD,Field,01    Voltage and burden,
-U3241,FIT,SN74LVC1G08DCKR,Package_TO_SOT_SMD:SOT-353_SC-70-5,1=LIMIT_A 2=LIMIT_B 3=P2 4=LIMIT_ECHO 5=V3V3,HOLD,Field,01    Voltage and burden,
-U3242,FIT,SN74HCS11PWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,1=VR_LOW_OK 2=VR_HIGH_OK 3=RATE_B 4=SOURCE_A 5=SOURCE_B 6=GB3242 7=P2 8=SOURCE_OK 9=GA3242 10=GB3242 11=V3V3 12=GA3242 13=RATE_A 14=V3V3,HOLD,Field,01    Voltage and burden,
-U3245,FIT,SN74HCS11PWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,1=DC_READY 2=AC_OPEN 3=ON_ONLY 4=NO_AC_A 5=NO_AC_B 6=GB3245 7=P2 8=INV_D 9=GA3245 10=GB3245 11=CONSENT_N 12=GA3245 13=FIELD_DEAD 14=V3V3,HOLD,Field,02    Remote acceptance,
-U3247,FIT,SN74LVC1G74DCUR,WireHands:DCU0008,1=INV_REQ 2=INV_D 3=NC 4=P2 5=INV_ACCEPT 6=DC_READY 7=V3V3 8=V3V3,HOLD,Field,02    Remote acceptance,
-U3248,FIT,SN74HCS11PWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,1=INV_ACCEPT 2=INV_REQ 3=DC_READY 4=ON_ONLY 5=V3V3 6=GB3248 7=P2 8=INV_OK 9=GA3248 10=GB3248 11=V3V3 12=GA3248 13=INV_PROOF 14=V3V3,HOLD,Field,02    Remote acceptance,
-U3250,FIT,SN74LVC1G11DCKR,Package_TO_SOT_SMD:SOT-363_SC-70-6,1=INV_OK 2=P2 3=SOURCE_OK 4=AC_VALID 5=V3V3 6=LIMIT_ECHO,HOLD,Field,02    Remote acceptance,
-U3251,FIT,SN74HCS11PWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,1=STAGE_B 2=AC_REQ_B 3=INV_ACCEPT 4=INV_REQ 5=DC_READY 6=SRC_EXPECT 7=P2 8=LOAD_FIELD 9=OUTPUT_A 10=OUTPUT_B 11=MIRROR_RUN 12=OUT_EXPECT 13=AC_ARM_B 14=V3V3,HOLD,Field,03    Forbid foreign fields,
-U3252,FIT,SN74LVC32APWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,1=SRC_EXPECT 2=SOURCE_QUIET 3=SRC_SAFE 4=OUT_EXPECT 5=OUTPUT_QUIET 6=OUT_SAFE 7=P2 8=NC 9=P2 10=P2 11=NC 12=P2 13=P2 14=V3V3,HOLD,Field,03    Forbid foreign fields,
-U3253,FIT,SN74HCS11PWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,1=ANALOG_OK 2=LIMIT_ECHO 3=OUT_SAFE 4=CONTACT_OK 5=V3V3 6=GB3253 7=P2 8=AC_GUARD 9=GA3253 10=GB3253 11=V3V3 12=GA3253 13=SRC_SAFE 14=V3V3,HOLD,Field,03    Forbid foreign fields,
-U3255,FIT,SN74LVC14APWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,1=Y_OFF 2=NOT_OFF 3=Y_ON 4=NOT_ON 5=NOT_OFF 6=OEM_OFF 7=P2 8=OEM_ON 9=NOT_ON 10=COVER_OPEN 11=OUTLET_RAW 12=OUTLET_OK 13=COVER_OPEN 14=V3V3,HOLD,Field,03    Forbid foreign fields,
-U3256,FIT,SN74LVC08APWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,1=OEM_ON 2=NOT_OFF 3=ON_ONLY 4=OEM_OFF 5=NOT_ON 6=OFF_ONLY 7=P2 8=NC 9=P2 10=P2 11=NC 12=P2 13=P2 14=V3V3,HOLD,Field,03    Forbid foreign fields,
-U3260,FIT,SN74HCS11PWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,1=OUTLET_OK 2=W_PROVED 3=NO_AC_A 4=NO_AC_B 5=OUT_DEAD 6=GB3260 7=P2 8=AC_D 9=GA3260 10=GB3260 11=V3V3 12=GA3260 13=AC_OPEN 14=V3V3,HOLD,Outlet,01    Consent only after source,
-U3262,FIT,SN74LVC1G11DCKR,Package_TO_SOT_SMD:SOT-363_SC-70-6,1=AC_VALID 2=P2 3=AC_GUARD 4=AC_CLEAR 5=V3V3 6=OUTLET_OK,HOLD,Outlet,01    Consent only after source,
-U3263,FIT,SN74LVC1G74DCUR,WireHands:DCU0008,1=AC_CONSENT 2=AC_D 3=NC 4=P2 5=AC_AUTH_A 6=AC_CLEAR 7=V3V3 8=V3V3,HOLD,Outlet,01    Consent only after source,
-U3264,FIT,SN74LVC1G74DCUR,WireHands:DCU0008,1=AC_CONSENT 2=AC_D 3=NC 4=P2 5=AC_AUTH_B 6=AC_CLEAR 7=V3V3 8=V3V3,HOLD,Outlet,01    Consent only after source,
-U3265,FIT,SN74HCS11PWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,1=AC_ARM_A 2=AC_OPEN 3=OUT_DEAD 4=V3V3 5=V3V3 6=GB3265 7=P2 8=A_D 9=GA3265 10=GB3265 11=V3V3 12=GA3265 13=NO_AC_B 14=V3V3,HOLD,Outlet,02    First contact challenge,
-U3267,FIT,SN74LVC1G74DCUR,WireHands:DCU0008,1=AC_REQ_A 2=A_D 3=NC 4=P2 5=STAGE_A 6=AC_CLEAR 7=V3V3 8=V3V3,HOLD,Outlet,02    First contact challenge,
-U3268,FIT,SN74HCS11PWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,1=STAGE_A 2=AC_REQ_A 3=OPEN_B 4=OUT_DEAD 5=V3V3 6=GB3268 7=P2 8=A_PROBE 9=GA3268 10=GB3268 11=V3V3 12=GA3268 13=AC_A_N 14=V3V3,HOLD,Outlet,02    First contact challenge,
-U3270,FIT,TPS3808G33DBVR,Package_TO_SOT_SMD:SOT-23-6,1=A_PROVED 2=P2 3=A_PROBE 4=NC 5=V3V3 6=V3V3,HOLD,Outlet,02    First contact challenge,
-U3271,FIT,SN74LVC1G11DCKR,Package_TO_SOT_SMD:SOT-363_SC-70-6,1=AC_ARM_B 2=P2 3=A_PROVED 4=B_D 5=V3V3 6=OUT_DEAD,HOLD,Outlet,03    B pickup and retained state,
-U3272,FIT,SN74LVC1G74DCUR,WireHands:DCU0008,1=AC_REQ_B 2=B_D 3=NC 4=P2 5=STAGE_B 6=AC_CLEAR 7=V3V3 8=V3V3,HOLD,Outlet,03    B pickup and retained state,
-U3273,FIT,SN74LVC74APWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,1=POR_A 2=V3V3 3=A_SETTLE 4=V3V3 5=NC 6=BEFORE_AC_A 7=P2 8=BEFORE_AC_B 9=NC 10=V3V3 11=B_SETTLE 12=V3V3 13=POR_B 14=V3V3,HOLD,Outlet,03    B pickup and retained state,
-U3274,FIT,SN74HCS11PWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,1=STAGE_A 2=AC_REQ_A 3=STAGE_B 4=AC_REQ_B 5=AC_ARM_B 6=B_HELD 7=P2 8=NC 9=P2 10=P2 11=P2 12=A_HELD 13=AC_ARM_A 14=V3V3,HOLD,Outlet,03    B pickup and retained state,
-U3275,FIT,LTC6993IS6-1#TRMPBF,Package_TO_SOT_SMD:TSOT-23-6,1=STAGE_A 2=P2 3=T3275_SET 4=T3275_DIV 5=V3V3 6=A_SETTLE,HOLD,Outlet,04    Physical response deadlines,
-U3276,FIT,LTC6993IS6-1#TRMPBF,Package_TO_SOT_SMD:TSOT-23-6,1=STAGE_B 2=P2 3=T3276_SET 4=T3276_DIV 5=V3V3 6=B_SETTLE,HOLD,Outlet,04    Physical response deadlines,
-U3277,FIT,SN74LVC32APWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,1=A_SETTLE 2=AC_A_N 3=A_FB 4=B_SETTLE 5=LOAD_FIELD 6=B_FB 7=P2 8=A_STATE 9=BEFORE_AC_A 10=A_VALID 11=B_STATE 12=BEFORE_AC_B 13=B_VALID 14=V3V3,HOLD,Outlet,04    Physical response deadlines,
-U3278,FIT,SN74LVC08APWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,1=A_HELD 2=A_FB 3=A_VALID 4=B_HELD 5=B_FB 6=B_VALID 7=P2 8=CONTACT_OK 9=A_STATE 10=B_STATE 11=NC 12=P2 13=P2 14=V3V3,HOLD,Outlet,04    Physical response deadlines,
-U3300,FIT,AMC3330DWER,C4:DWE0016A,1=PE_TEST_DC 2=PE_ISO 3=PE_TEST_DC 4=NC 5=PE_TEST_LDO 6=PE_SENSE 7=PE_ISO 8=PE_ISO 9=P2 10=PE_TEST_M 11=PE_TEST_P 12=V3V3 13=PE_TEST_REG 14=AC_DIAG 15=P2 16=PE_TEST_REG,HOLD,Bond,02    Floating detector,
-U3301,FIT,OPA388IDBVR,Package_TO_SOT_SMD:SOT-23-5,1=PE_EVIDENCE 2=P2 3=PE_EVIDENCE_SUM_P 4=PE_EVIDENCE_SUM_M 5=V5,HOLD,Bond,03    Mechanical and electrical check,
-U3302,FIT,TLV9022DGKR,Package_SO:VSSOP-8_3x3mm_P0.65mm,1=EARTH_OK 2=PE_MIN 3=PE_EVIDENCE 4=P2 5=PE_MAX 6=PE_EVIDENCE 7=EARTH_OK 8=V5,HOLD,Bond,03    Mechanical and electrical check,
+U2910,FIT,SN74LVC74APWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,1=POR_A 2=V3V3 3=DC_READY 4=V3V3 5=NC 6=DC_READY_NEW 7=P2 8=ON_LIVE_NEW 9=NC 10=V3V3 11=ON_LIVE 12=V3V3 13=POR_A 14=V3V3,HOLD,Retention,02    Manual switch,
+U2912,FIT,SN74LVC32APWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,1=DC_READY 2=DC_READY_NEW 3=DC_READY_HELD 4=ON_LIVE 5=ON_LIVE_NEW 6=ON_LIVE_HELD 7=P2 8=NC 9=P2 10=P2 11=NC 12=P2 13=P2 14=V3V3,HOLD,Retention,02    Manual switch,
+U2920,FIT,SN74HCS11PWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,1=DC_DEMAND_HELD 2=FEED_OK_HELD 3=MAIN_GO_HELD 4=DC_READY_HELD 5=ON_LIVE_HELD 6=GB2920 7=P2 8=RETAINED 9=GA2920 10=GB2920 11=V3V3 12=GA2920 13=PAIR_PROOF_HELD 14=V3V3,HOLD,Retention,03    Loss latch,
+U3060,FIT,TLV9061IDBVR,Package_TO_SOT_SMD:SOT-23-5,1=HALF_REF 2=P2 3=BASE_HALF 4=HALF_REF 5=V5,HOLD,Pickups,01    Local references,
+U3255,FIT,SN74LVC14APWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,1=Y_OFF 2=NOT_OFF 3=Y_ON 4=NOT_ON 5=NOT_OFF 6=OEM_OFF 7=P2 8=OEM_ON 9=NOT_ON 10=TRAVEL_OK 11=MISSING 12=NC 13=P2 14=V3V3,HOLD,Appointment,03    Local appliance switch,
+U3256,FIT,SN74LVC08APWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,1=OEM_ON 2=NOT_OFF 3=ON_ONLY 4=OEM_OFF 5=NOT_ON 6=OFF_ONLY 7=P2 8=NO_CONTACT 9=NOT_OFF 10=NOT_ON 11=ON_LIVE 12=ON_ONLY 13=DC_READY 14=V3V3,HOLD,Appointment,03    Local appliance switch,
+U3257,FIT,SN74LVC32APWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,1=NOT_OFF 2=NOT_ON 3=NO_OVERLAP 4=OFF_ONLY 5=DC_READY 6=CAN_MOVE 7=P2 8=NC 9=P2 10=P2 11=NC 12=P2 13=P2 14=V3V3,HOLD,Appointment,03    Local appliance switch,
+U3258,FIT,TPS3808G33DBVR,Package_TO_SOT_SMD:SOT-23-6,1=MISSING 2=P2 3=NO_CONTACT 4=NC 5=V3V3 6=V3V3,HOLD,Appointment,03    Local appliance switch,
 U9121,FIT,VO617A-4,Package_DIP:DIP-4_W7.62mm,1=END_LED 2=END_SINK 3=HEALTH_R 4=END_SHUNT,HOLD,Front,Only across 2k2 through 330 ohms,
 U9122,FIT,"TLP2361(TPL,E",Package_SO:SO-5_4.4x3.6mm_P1.27mm,1=RUN_A_P 3=RUN_A_N 4=P2 5=PULSE_A 6=V3V3,HOLD,Front,03    Isolated series receivers,
 U9123,FIT,"TLP2361(TPL,E",Package_SO:SO-5_4.4x3.6mm_P1.27mm,1=RUN_B_P 3=RUN_B_N 4=P2 5=PULSE_B 6=V3V3,HOLD,Front,03    Isolated series receivers,
@@ -1750,5 +1093,5 @@ U9125,FIT,SN74LVC14APWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,1=SEAT_OK_W 2=SEAT_N
 U98611,FIT,INA241A5IDDFR,Package_TO_SOT_SMD:Texas_DDF0008A_SOT-8_1.6x2.9mm_P0.65mm,1=LOAD_KN_F 2=P2 3=P2 4=P2 5=LOAD_RAW 6=V3V3 7=REF3 8=LOAD_KP_F,HOLD,Acquisition,01    Signed current,
 U98712,FIT,AQY410EHAX,Package_DIP:SMDIP-4_W9.53mm,1=LED98712 2=LED98712_K 3=DRAIN1 4=BLEED_TEST,HOLD,Dock,NC appliance drain,
 U98713,FIT,AQY410EHAX,Package_DIP:SMDIP-4_W9.53mm,1=LED98713 2=LED98713_K 3=DRAIN2 4=INV48_N,HOLD,Dock,NC appliance drain,
-W90001,FIT,Permanent PE,,1=PE_HEAD 2=PE,HOLD,Appliance,"Permanent low-impedance conductor, never insert a switch",
+W90001,FIT,Permanent PE,,1=PE_HEAD 2=PE_LOAD,HOLD,Appliance,Continuous cord earth including breaker enclosure bonding,
 X2202,FIT,8 MHz,Oscillator:Oscillator_SMD_Abracon_ASE-4Pin_3.2x2.5mm,1=V3V3 2=P2 3=HSE8 4=V3V3,HOLD,Processor,01    Control pins,

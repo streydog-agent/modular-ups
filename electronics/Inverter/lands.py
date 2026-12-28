@@ -25,25 +25,10 @@ def package(name,body,area,note,pads,thru=False):
 
 def generate():
     files=[]
-    # DWE and DVG isolation options, example land spacing 9.75, toe clearance 8.10.
-    for hall in (True,False):
-        count=10 if hall else 16
-        body=(7.5,10.3)
-        pads=[pad(count-j,4.875,(j-3.5)*1.27,1.65,.60) for j in range(8)]
-        if hall:
-            name="DVG0010A"
-            pads += [pad(1,-4.875,-2.54,1.65,4.41),pad(2,-4.875,2.54,1.65,4.41)]
-        else:
-            name="DWE0016A"
-            pads += [pad(j+1,-4.875,(j-3.5)*1.27,1.65,.60) for j in range(8)]
-        files.append(package(name,body,(12.6,11.5),f"TI {name} high-voltage example, verify barrier",pads))
-    # SFS2 2a2b ASCTB119E p5. Bottom-view rows flipped vertically to component side.
-    posts=[(1,2),(3,5),(4,6),(7,9),(8,10)]
-    pads=[]
-    for (a,b),x in zip(posts,[-18.17,-4.20,.88,12.31,17.39]):
-        pads.append(pad(a,x,5.08,2.6,2.6,hole=1.4,shape="rect" if a==1 else "circle"))
-        pads.append(pad(b,x,-5.08,2.6,2.6,hole=1.4,shape="circle"))
-    files.append(package("SFS2",(40,13),(42,15),"Panasonic SFS2. Recheck terminal fit and isolation",pads,True))
+    # DWE isolated DC sensing. Example land spacing 9.75, toe clearance 8.10.
+    pads=[pad(16-j,4.875,(j-3.5)*1.27,1.65,.60) for j in range(8)]
+    pads += [pad(j+1,-4.875,(j-3.5)*1.27,1.65,.60) for j in range(8)]
+    files.append(package("DWE0016A",(7.5,10.3),(12.6,11.5),"TI DWE0016A high-voltage example, verify barrier",pads))
     # Littelfuse 324 20 A lead 1.02 +/-0.06. Do not reuse C1's smaller hole.
     pads=[pad(1,-21.25,0,3.2,3.2,hole=1.4),pad(2,21.25,0,3.2,3.2,hole=1.4,shape="circle")]
     files.append(package("LF324_20A",(33.84,7.285),(47,9),"0324020 axial. Trial lead bends",pads,True))

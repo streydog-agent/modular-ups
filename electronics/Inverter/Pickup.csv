@@ -1,0 +1,4 @@
+Trial,Load_epoch,Assumed_pin_uF,OEM_W,Efficiency,Angle_rad,Before_V,First_at_or_below_45_ms,Pin_min_through_event_V,Bus_min_through_event_V,Peak_through_event_A,Decision
+Immediate crest,6101,10000.000000,450.000000,0.910000,1.570796,47.596225,7.950000,44.967925,45.981822,14.456384,HOLD
+Immediate zero,6101,10000.000000,450.000000,0.910000,-1.570796,47.596225,10.850000,44.988659,45.563766,16.058307,HOLD
+After nominal setup,11499,10000.000000,450.000000,0.910000,0.000000,48.833000,none,45.664778,46.799583,18.221899,HOLD

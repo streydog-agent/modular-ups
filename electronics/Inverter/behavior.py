@@ -109,12 +109,11 @@ def logic(board):
     return gates,ff
 
 
-OUTPUTS="END_A END_B ARMED_A ARMED_B NEG_GO POS_GO FEED_GO A_EN B_EN PRE_GO MAIN_GO DC_READY INV_OK AC_ARM_A AC_ARM_B AC_A_BOT AC_B_BOT LOAD_FIELD"
-DANGER="A_EN B_EN NEG_GO POS_GO FEED_GO PRE_GO MAIN_GO RC_A_TOP RC_A_BOT RC_B_TOP RC_B_BOT AC_A_TOP AC_A_BOT AC_B_TOP AC_B_BOT"
+OUTPUTS="END_A END_B ARMED_A ARMED_B LOAD_REQ DC_DEMAND NEG_GO POS_GO FEED_GO A_EN B_EN PRE_GO MAIN_GO DC_READY OFF_ONLY ON_ONLY ON_LIVE"
+DANGER="A_EN B_EN NEG_GO POS_GO FEED_GO PRE_GO MAIN_GO DC_DEMAND DC_READY ON_LIVE"
 WITNESSES="""B0_PG B1_PG LOCAL_OK REF_OK V_OK I_OK FUSES_OK BANK_RANGE FAN_GUARD FLOW_OK HOT_OK STOP_N_W
-SEAT_OK_W LOCK_OK_W PROFILE_OK EARTH_OK KEY_RAW GAP_DIAG COILS_OK CLIP_OK AC_DIAG HALL_A_OC HALL_A_ALERT HALL_B_OC HALL_B_ALERT
-BALANCED LIMIT_A LIMIT_B OUTPUT_QUIET SOURCE_QUIET Y_OFF POS_OPEN FEED_OPEN C_LOW N_ISOLATED PIN_DEAD
-RC_A_N RC_B_N PULSE_A PULSE_B OUTLET_RAW VR_HIGH_OK BLEED_DARK RESIDUAL_OK"""
+SEAT_OK_W LOCK_OK_W PROFILE_OK KEY_RAW GAP_DIAG COILS_OK Y_OFF POS_OPEN FEED_OPEN C_LOW N_ISOLATED PIN_DEAD
+PULSE_A PULSE_B BLEED_DARK RESIDUAL_OK"""
 
 
 class Trial:
@@ -126,6 +125,7 @@ class Trial:
     """
     def __init__(self,b,*,future=True):
         self.gates,self.ff=logic(b)
+        self.nodes={net for w in b.wires.values() for net in w.values()}
         self.timers=timers(b)
         self.now=0
         self.n=defaultdict(bool)
@@ -133,15 +133,17 @@ class Trial:
         self.q=[False]*len(self.ff)
         self.stream=set()
         self.future=future
+        self.permit="waiting"
         self.driven={out for _,_,out in self.gates}|{t.output for t in self.timers}
         self.driven|={i for block in self.ff for i in block[-2:]}
         self.trace=[]
         self.n.update({x:True for x in WITNESSES.split()})
-        assert not (set(self.n)&self.driven)
+        assert not (set(self.n)&self.driven) and set(self.n)<=self.nodes
         self.n[V]=self.n[S]=True
         self.step()
 
     def check(self,high="",low=""):
+        assert set(high.split()+low.split())<=self.nodes,(high,low)
         wrong={k:v for s,v in ((high,True),(low,False)) for k in s.split() if self.n[k]!=v}
         assert not wrong,(self.now,wrong,[x for x in self.trace[-2:]])
 
@@ -155,7 +157,7 @@ class Trial:
             self.stream.add(out)
 
     def step(self,dt=0,**events):
-        assert dt>=0 and not set(events)&self.driven,events
+        assert dt>=0 and not set(events)&self.driven and set(events)<=self.nodes,events
         self.now+=dt
         n=self.n
         n.update(events)
@@ -224,19 +226,17 @@ class Trial:
         self.step(40000)
         self.check("POR_A POR_B NRST WAS_LOW_A WAS_LOW_B",DANGER)
         self.step(241000)
-        self.check("FIELD_DEAD",DANGER)
-        self.record("Power and quiet input only")
-        self.step(1,LIMIT_CMD=True)
-        self.step(1,LIMIT_A=False,LIMIT_B=False)
-        self.check("W_PROVED","LIMIT_ECHO")
-        self.step(1,LIMIT_CMD=False)
-        self.step(1,LIMIT_A=True,LIMIT_B=True)
-        self.step(100,TACH_IN=True,WATCH_A=True,WATCH_B=True)
-        self.step(2,TACH_IN=False,WATCH_A=False,WATCH_B=False)
-        self.renew("RECENT_RPM","PROGRESS_A","PROGRESS_B")
+        self.check("OFF_ONLY COLD_OK",DANGER)
+        self.record("Manual OFF and passive state only")
+        self.step(100,TACH_IN=True)
+        self.step(2,TACH_IN=False)
+        self.renew("RECENT_RPM")
         self.pair()
         self.renew("RECENT_A","RECENT_B")
-        self.record("Monitor challenge and ordered pair")
+        self.step(10,WATCH_A=True,WATCH_B=True)
+        self.step(2,WATCH_A=False,WATCH_B=False)
+        self.renew("PROGRESS_A","PROGRESS_B")
+        self.record("Raw RUN edges and assumed valid execution")
 
     def pair(self,width=10,second=12,gap=20):
         self.step(1,PULSE_A=False)
@@ -251,12 +251,41 @@ class Trial:
         self.check("END_A END_B",DANGER)
         self.record("One powered receipt before epoch 1988")
 
-    def start(self):
+    def attend(self):
         self.step(100000,START_REQ_KEY=True)
         self.check("ARMED_A ARMED_B",DANGER)
         self.step(20000,START_REQ_KEY=False)
-        self.step(1000,LOAD_REQ=True)
-        self.record("Attended negative command")
+        self.record("START arms local path only. Wait for S03")
+
+    def offer(self,byte24,*,current=True,exchanged=True,telemetry=True,timing=True):
+        """Host-only receiver for one evaluated epoch. No CAN parsing or target firmware.
+
+        Caller provides S03 session, roster and epoch validation, complete exchange
+        including commit, fresh measurements and ordered RUN. Absence or timeout
+        must be presented as an explicit failed epoch. Long event steps in replay
+        assume continuous renewal in the same way as recurring timer witnesses.
+        """
+        qualified=(byte24==0x83 and current and exchanged and telemetry and timing)
+        local=all(self.n[k] for k in ("ARMED_A","ARMED_B","HEALTH_OK","DOCK_OK","LINE_OK","V_OK"))
+        if self.permit=="waiting":
+            # The unloaded window is an entry test only. Charging removes COLD_OK.
+            if local and qualified and self.n["COLD_OK"] and self.n["OFF_ONLY"]:
+                self.permit="active"
+        elif self.permit=="active" and not (qualified and local):
+            self.permit="lost"
+        self.step(1,LOAD_REQ=self.permit=="active")
+        if self.permit=="lost":
+            self.stream.difference_update(("PROGRESS_A","PROGRESS_B"))
+        return self.n["DC_DEMAND"]
+
+    def start(self):
+        self.attend()
+        assert not self.offer(0x03)
+        self.check("ARMED_A ARMED_B","LOAD_REQ "+DANGER)
+        self.step(1500)
+        assert self.offer(0x83)
+        self.check("DC_DEMAND NEG_GO","PRE_GO MAIN_GO DC_READY")
+        self.record("Fresh S03 permission. Negative command only")
 
     def poles(self):
         self.check("NEG_GO N_INSERT_1 N_INSERT_2","POS_GO")
@@ -302,56 +331,21 @@ class Trial:
         self.check("MAIN_GO DRAIN_OFF_B","PRE_GO DRAIN_OFF_A")
         self.step(20000,BLEED_DARK=False)
         self.step(301000)
-        self.check("BYPASS_OK DC_READY DRAIN_OFF_A DRAIN_OFF_B","INV_D")
+        self.check("BYPASS_OK DC_READY DRAIN_OFF_A DRAIN_OFF_B OFF_ONLY","ON_LIVE")
         self.step(2000,BLEED_DARK=True)
         self.record("Loaded bypass accepted, OEM switch off")
 
-    def source(self):
-        self.step(1000000,Y_OFF=False,Y_ON=True)
-        self.check("INV_D","INV_OK")
-        self.step(1000,INV_REQ=True)
-        self.check("RC_A_TOP RC_B_TOP RC_A_BOT RC_B_BOT SRC_EXPECT","AC_VALID")
-        self.step(21000,RC_A_N=False,RC_B_N=False)
-        self.check("INV_OK","AC_VALID")
-        self.step(8000000,SOURCE_QUIET=False)
-        self.step(1000,VS_A_UP=True)
-        self.step(8333,VS_A_UP=False,VS_B_DN=True)
-        self.renew("SOURCE_A","SOURCE_B")
-        self.step(8333,VS_B_DN=False,VS_A_UP=True)
-        self.step(8333,VS_A_UP=False,VS_B_DN=True)
-        self.step(500000,VS_B_DN=False,VR_LOW_OK=True)
-        self.check("AC_VALID AC_D","AC_ARM_A AC_ARM_B")
-        self.record("Isolated source and mirrors, no outlet")
-
-    def stage_a(self):
-        self.step(10000,AC_CONSENT_KEY=True)
-        self.check("AC_ARM_A AC_ARM_B","STAGE_A STAGE_B")
-        self.step(20000,AC_CONSENT_KEY=False)
-        self.step(1000,AC_REQ_A=True)
-        self.check("AC_A_TOP AC_A_BOT","AC_B_BOT")
-        self.step(21000,AC_A_N=True)
-        self.step(21000)
-        self.check("A_PROVED B_D OUT_DEAD","AC_B_BOT")
-        self.record("First mirror released, outlet quiet")
-
-    def stage_b(self):
-        self.step(1000,AC_REQ_B=True)
-        self.check("AC_B_TOP AC_B_BOT OUT_EXPECT","LOAD_FIELD")
-        self.step(21000,AC_B_N=True,OUTPUT_QUIET=False)
-        self.step(1000,VO_A_UP=True)
-        self.step(8333,VO_A_UP=False,VO_B_DN=True)
-        self.renew("OUTPUT_A","OUTPUT_B")
-        self.step(100000,VO_B_DN=False)
-        self.check("LOAD_FIELD CONTACT_OK AC_ARM_A AC_ARM_B END_A END_B")
-        self.record("Hypothetical admitted resistive load")
+    def manual(self):
+        self.check("DC_READY OFF_ONLY")
+        self.step(1000000,Y_OFF=False)
+        self.check("DC_READY NO_CONTACT","ON_LIVE")
+        self.step(5000,Y_ON=True)
+        self.check("END_A END_B DC_READY ON_LIVE","OFF_ONLY")
+        self.record("Manual ON after a 5 ms break. No AC or load proof")
 
 
-def folded_logic(b):
-    """Exhaust the changed logic cones with the old equations as the oracle.
-
-    Clamp the boundaries for this static test only. The system replays below
-    use the full extracted network, including all delays and state witnesses.
-    """
+def switch_logic(b):
+    """Clamp only the external boundaries for a static truth-table test."""
     def compare(inputs,outputs,oracle):
         inputs,outputs=inputs.split(),outputs.split()
         t=Trial(b)
@@ -364,35 +358,50 @@ def folded_logic(b):
             t.step(**dict(zip(inputs,values)))
             assert tuple(t.n[k] for k in outputs)==oracle(*values),(outputs,values)
 
-    for key in "AB":
-        compare(f"PULSE_{key} MIN_{key}",f"FALL_{key} LONG_{key}",lambda a,b:(not a,not b))
-        compare(f"AC_{key}_N RC_{key}_N",f"OPEN_{key} REMOTE_{key}",lambda a,b:(not a,not b))
-    compare("INV_REQ MATCHED BLEED_LIT","NO_INV LOAD_TEST",lambda r,m,d:(not r,m and d and not r))
-    compare("LIMIT_A LIMIT_B","TEST_BOTH",lambda a,b:(not (a or b),))
-    def reverse(a,b,c,d):
-        rejected=(a and b) or (c and d)
-        return not (a and b),not (c and d),rejected,not rejected
-    compare("VO_A_UP LOAD_MINUS VO_B_DN LOAD_PLUS","REV_POS_N REV_NEG_N BACKFEED POLARITY_OK",reverse)
+    def switch(off,on,ready):
+        return (not off,not on,off,on,on and not off,off and not on,not (off or on),
+                on and not off and ready,not (on and off),ready or (off and not on))
+    compare("Y_OFF Y_ON DC_READY",
+            "NOT_OFF NOT_ON OEM_OFF OEM_ON ON_ONLY OFF_ONLY NO_CONTACT ON_LIVE NO_OVERLAP CAN_MOVE",switch)
+    compare("DC_ARM_A DC_ARM_B LOAD_REQ","DC_DEMAND",lambda a,b,r:(a and b and r,))
+    compare("OFF_ONLY MATCHED BLEED_LIT","LOAD_TEST",lambda r,m,d:(m and d and r,))
+
+
+def captures():
+    """Host acceptance examples only. No embedded implementation or timing credit."""
+    cases=[]
+    for label,a,aw,b,bw,age,expected in [
+            ("Nominal",960,10,990,12,1500,True),("Short A",960,6,990,12,1500,False),
+            ("Long A",960,16,990,12,1500,False),("Short B",960,10,990,6,1500,False),
+            ("Long B",960,10,990,16,1500,False),("Early B",960,10,974,12,1500,False),
+            ("Late B",960,10,1010,12,1500,False),("Overlap",960,10,965,12,1500,False),
+            ("Reversed",990,10,960,12,1500,False),("Stale",960,10,990,12,1601,False)]:
+        accept=(abs(a-960)<=1 and abs(aw-10)<=.7 and abs(b-990)<=1 and abs(bw-12)<=.7
+                and a+aw<b and b+bw<1013 and 0<=age<1600)
+        assert accept==expected
+        cases.append([label,a,aw,b,bw,age,"eligible" if accept else "withhold watches","HOLD"])
+    return csvfile("Host_trial,A_start_us,A_width_us,B_start_us,B_width_us,Age_us,Proposed_action,Decision",cases)
 
 
 def replay(b):
-    folded_logic(b)
+    switch_logic(b)
     scores=[]
     def outcome(case,stage,signal,response="Drop both commands",residual="Contact parting, arc and stored energy unknown"):
         scores.append([case,stage,signal,response,residual,"HOLD"])
     t=Trial(b,future=False)
     t.cold()
-    t.end()
-    t.start()
-    t.check("ARMED_A ARMED_B",DANGER)
+    t.step(10,END_REQ=True)
+    t.step(1000,START_REQ_KEY=True)
+    t.step(1000,LOAD_REQ=True)
+    t.check("PROGRESS_A PROGRESS_B","EXEC_A EXEC_B END_A END_B ARMED_A ARMED_B "+DANGER)
     outcome("As built, external valid bias deliberately forced","start","R90086 R90100 R90087 R90101 R90001 R90006",
             "Actuator and FET enables stay low","Three additional open supply links normally prevent logic power")
     t=Trial(b)
     snapshots={}
-    for step in "cold end start poles charge transfer source stage_a stage_b".split():
+    for step in "cold end start poles charge transfer manual".split():
         getattr(t,step)()
         snapshots[step]=deepcopy(t)
-    outcome("Rising DC alone","cold","Both consent contacts open","No demand or outlet","No load or service permission")
+    outcome("Rising DC alone","cold","No DC start","No load request","No load or service permission")
     # Each adverse event starts from a separately captured history, including all timer states.
     for signal,label in [("Y_OFF","OEM switch not off"),("PROFILE_OK","Wrong coded appliance"),
                          ("KEY_RAW","Missing appliance tongue"),("N_ISOLATED","Negative pole welded"),
@@ -404,10 +413,9 @@ def replay(b):
         trial.step(10,LOAD_REQ=True)
         trial.check(low="END_A END_B "+DANGER)
         outcome(label,"cold",signal,"Reject powered S7","Miswiring and false proof still require challenge")
-    for signal,label in [("START_REQ_KEY","Held start"),("AC_CONSENT_KEY","Held AC request"),
-                         ("AC_A_N","K90005 welded or mirror lost"),("AC_B_N","K90006 welded or mirror lost"),
-                         ("Y_ON","Both switch witnesses active"),("MAIN_REQ","Early bypass"),
-                         ("INV_REQ","Remote software high at startup"),("RST","Prior biased END_REQ")]:
+    for signal,label in [("START_REQ_KEY","Held start"),("Y_ON","Both switch witnesses active"),
+                         ("MAIN_REQ","Early bypass"),("PRE_REQ","Early precharge"),("FEED_REQ","Early feed"),
+                         ("LOAD_REQ","Early load"),("RST","Prior biased END_REQ")]:
         trial=deepcopy(snapshots["cold"])
         if signal=="RST":
             trial=Trial(b)
@@ -457,83 +465,125 @@ def replay(b):
     trial.step(700000)
     trial.check(low="END_A END_B "+DANGER)
     outcome("Open K2403 or missing drain current","charge","BLEED_DARK high")
-    trial=deepcopy(snapshots["transfer"])
-    trial.step(1000,Y_OFF=False,Y_ON=True)
-    trial.step(1,SOURCE_QUIET=False)
-    trial.check(low="END_A END_B "+DANGER)
-    outcome("Open common J402 lead starts guarded OEM","transfer","Source field before INV_REQ",
-            "Withdraw DC, outlet stays separated","OEM receptacles can be live, RC continuity unproven")
-    trial=deepcopy(snapshots["source"])
-    trial.step(100,AC_REQ_B=True)
-    trial.check(low="STAGE_B AC_B_BOT")
-    outcome("Second AC stage requested first","source","No prior AC edge or mirror release","No B drive")
-    trial=deepcopy(snapshots["source"])
-    trial.step(10,AC_CONSENT_KEY=True)
-    trial.step(1000,AC_REQ_A=True)
-    trial.step(110000)
-    trial.check(low="END_A END_B "+DANGER)
-    outcome("K90005 failed to pick","source","A_SETTLE expired with mirror closed")
-    trial=deepcopy(snapshots["stage_a"])
-    trial.step(10,OUTPUT_QUIET=False)
-    trial.check(low="END_A END_B "+DANGER)
-    outcome("Second cut already conducting or backfeed","stage_a","Field before B")
-    live=snapshots["stage_b"]
+    # PB10 follows an evaluated OFFER, never raw voltage alone. The master
+    # owns bank history and pack admission. Here 0x03 denotes an explicit wait.
+    trial=deepcopy(snapshots["end"])
+    assert not trial.offer(0x83)
+    trial.check(low="LOAD_REQ "+DANGER)
+    outcome("Valid grant without manual start","end","0x83","No DC command")
+    waiting=deepcopy(snapshots["end"])
+    waiting.attend()
+    for label,byte,args in [
+            ("Bank rising",0x03,{}),("Bank flat but below target",0x03,{}),("No live ramp capacity",0x03,{}),
+            ("Wrong roster byte",0x84,{}),("Stale grant",0x83,{"current":False}),
+            ("Invalid telemetry",0x83,{"telemetry":False}),("Missing commit",0x83,{"exchanged":False}),
+            ("Bad RUN timing",0x83,{"timing":False})]:
+        trial=deepcopy(waiting)
+        assert not trial.offer(byte,**args)
+        trial.check("ARMED_A ARMED_B","LOAD_REQ "+DANGER)
+        outcome(label,"attended",hex(byte),"Wait without DC demand","Conditional S03 and C5 contract")
+    for state in ("start","charge","transfer","manual"):
+        for label,byte,args in [
+                ("Grant withdrawn",0x03,{}),("Epoch expired",None,{"current":False}),
+                ("Measurement invalid",0x83,{"telemetry":False}),("Bad pair",0x83,{"timing":False})]:
+            trial=deepcopy(snapshots[state])
+            assert trial.offer(0x83)  # COLD_OK need not remain true in operation.
+            assert not trial.offer(byte,**args)
+            trial.check(low="LOAD_REQ "+DANGER)
+            trial.step(257)
+            assert not trial.offer(0x83)
+            trial.check(low="END_A END_B LOAD_REQ "+DANGER)
+            outcome(label,state,str(byte),"Drop PB10 and inhibit re-entry",
+                    "Conditional host policy. Hardware backs up with progress expiry")
+    for state in ("end","start","poles","charge"):
+        trial=deepcopy(snapshots[state])
+        trial.step(100,Y_OFF=False,Y_ON=True)
+        trial.check(low="END_A END_B "+DANGER)
+        outcome("Manual ON before verified DC",state,"OFF witness lost before DC_READY")
+    for name,off,on,dt in [("Contact overlap",True,True,10),("Travel timeout",False,False,20001)]:
+        trial=deepcopy(snapshots["transfer"])
+        trial.step(1,Y_OFF=off,Y_ON=on)
+        trial.step(dt)
+        trial.check(low="END_A END_B "+DANGER)
+        outcome(name,"transfer","Manual switch follower invalid")
+    live=snapshots["manual"]
+    for name,off,on in [("Manual OFF",True,False),("Overlap during run",True,True),("Broken yoke lead",False,False)]:
+        trial=deepcopy(live)
+        trial.step(1,Y_OFF=off,Y_ON=on)
+        trial.check(low="END_A END_B "+DANGER)
+        trial.step(50,Y_OFF=False,Y_ON=True)
+        trial.check(low="END_A END_B "+DANGER)
+        outcome(name,"manual","Switch moved after ON","Withdraw DC and require cold start","Residual AC unknown")
     for signal,trigger,case in [
             ("RECENT_RPM",12616,"Stalled fan"),("PROGRESS_A",257,"No telemetry, execution A withheld"),
             ("PROGRESS_B",257,"No telemetry, execution B withheld"),("RECENT_A",1731,"Lost RUN A"),
-            ("RECENT_B",1731,"Lost RUN B"),("SOURCE_A",19006,"Upstream AC disappears"),
-            ("OUTPUT_B",19006,"Lost outlet voltage")]:
+            ("RECENT_B",1731,"Lost RUN B")]:
         trial=deepcopy(live)
         trial.stream.remove(signal)
         trial.step(trigger)
         trial.check(low="END_A END_B "+DANGER)
-        outcome(case,"load",signal+" expired nominal +"+str(trigger)+" us")
-    for signal in ("STOP_N_W","LOCK_OK_W","SEAT_OK_W","HOT_OK","PROFILE_OK","EARTH_OK","V_OK","I_OK",
-                   "OUTLET_RAW","B0_PG","LOCAL_OK","FUSES_OK","BANK_RANGE","AC_DIAG","GAP_DIAG","FLOW_OK",
-                   "FAN_GUARD","HALL_A_OC","HALL_B_ALERT","LIMIT_A","LIMIT_B","BALANCED","COILS_OK",
-                   "RESIDUAL_OK","PIN_LIVE","PAIR_PROOF","FEED_WINDOW","POS_HIGH","END_REQ",
-                   "LOAD_REQ","MAIN_REQ","FEED_REQ","INV_REQ","AC_REQ_A","AC_REQ_B","Y_ON"):
+        outcome(case,"manual",signal+" expired nominal +"+str(trigger)+" us")
+    for key in "AB":
+        for stuck in (True,False):
+            for expired,signal,us in [("PROGRESS_","WATCH_",257),("RECENT_","PULSE_",1731)]:
+                trial=deepcopy(live)
+                trial.stream.remove(expired+key)
+                trial.step(1,**{signal+key:stuck})
+                trial.step(us)
+                trial.check(low="END_A END_B "+DANGER)
+                outcome("Stuck input","manual",f"{signal+key} held {int(stuck)} for {us} us")
+    trial=deepcopy(live)
+    trial.step(1,B0_PG=False)
+    trial.step(1000,B0_PG=True,LOAD_REQ=False,END_REQ=False)
+    trial.step(1,END_REQ=True)
+    trial.step(1,START_REQ_KEY=True)
+    trial.step(1,LOAD_REQ=True)
+    trial.check(low="END_A END_B "+DANGER)
+    outcome("Bias recovered with switch ON","manual","B0_PG loss then start sequence",
+            "No DC re-entry","Full loss also requires physical OFF and fresh START")
+    for signal in ("STOP_N_W","LOCK_OK_W","SEAT_OK_W","HOT_OK","PROFILE_OK","V_OK","I_OK",
+                   "B0_PG","B1_PG","LOCAL_OK","REF_OK","FUSES_OK","BANK_RANGE","GAP_DIAG","FLOW_OK",
+                   "FAN_GUARD","COILS_OK","RESIDUAL_OK","PIN_LIVE","PAIR_PROOF","FEED_WINDOW","POS_HIGH",
+                   "END_REQ","LOAD_REQ","MAIN_REQ","FEED_REQ","KEY_RAW"):
         trial=deepcopy(live)
         trial.step(1,**{signal:False})
         trial.check(low="END_A END_B "+DANGER)
         trial.step(100,**{signal:True})
         trial.check(low="END_A END_B "+DANGER)
-        outcome("Loss then restoration","load",signal)
-    for signal in ("FIELD_FAIL","RESET_REQ_KEY","AC_A_N","AC_B_N","RC_A_N","RC_B_N"):
+        outcome("Loss then restoration","manual",signal)
+    for signal in ("FIELD_FAIL","RESET_REQ_KEY"):
         trial=deepcopy(live)
-        # A and B AC mirrors indicate an energized contact with logic high.
-        trial.step(1,**{signal:False if signal.startswith("AC_") else True})
+        trial.step(1,**{signal:True})
         trial.check(low="END_A END_B "+DANGER)
-        outcome("Unexpected contact or reset","load",signal)
+        outcome("Lost CAN power or physical reset","manual",signal)
     for width,gap in [(6,20),(16,20),(10,4),(10,40)]:
         trial=deepcopy(live)
+        trial.stream.difference_update(("RECENT_A","RECENT_B"))
         trial.pair(width=width,gap=gap)
+        trial.step(1500-1-width-gap-12-3)
+        trial.pair(width=width,gap=gap)
+        trial.check("RECENT_A RECENT_B END_A END_B DC_READY ON_LIVE")
+        trial.stream.difference_update(("PROGRESS_A","PROGRESS_B"))
+        trial.step(257)
         trial.check(low="END_A END_B "+DANGER)
-        outcome("Malformed RUN","load",f"A width {width} us, gap {gap} us")
-    # Explicit non-detectable cases prevent confusing status checks with physical proof.
+        outcome("Malformed recurring RUN","manual",f"A width {width} us, gap {gap} us",
+                "No raw shape rejection. DC drops only after modeled watch withdrawal",
+                "U2202 must reject malformed pairs and stop refreshing. Firmware unimplemented")
+    # Stuck valid observations are explicitly unresolved.
     trial=deepcopy(live)
     trial.step(1000000)
-    trial.check("AC_B_TOP AC_B_BOT END_A END_B")
+    trial.check("END_A END_B DC_READY ON_LIVE")
     for problem,effect in [("Valid pulses despite stale telemetry","Firmware proof generation must stop"),
                            ("Coded bracket transplanted onto wrong inverter","Inspection, serial and waveform checks"),
                            ("Open can link with trapped matching voltage","Cold impedance and in-service branch proof"),
-                           ("False S7 shunt after receipt","Station deadlines and independent local cuts")]:
-        outcome(problem,"load","All observed electrical levels and streams unchanged",
-                "Cannot distinguish, commands persist",effect)
-    cuts=[]
-    for cable in (0,1):
-        for stuck in range(4):
-            for welded in range(4):
-                # RC1/RC2 common lead may request normal operation regardless of all local logic.
-                remote=bool(cable or stuck==3)
-                # A welded pair corresponds to both conductors of that entire stage being closed.
-                conduct=bool(remote and welded==3)
-                cuts.append([cable,stuck,welded,int(remote),int(conduct),"HOLD"])
-                if welded!=3:
-                    assert not conduct
-    assert any(r[4] for r in cuts)
+                           ("False S7 shunt after receipt","Station deadlines and independent local cuts"),
+                           ("False PB10 and renewed watches","U2670 does not independently decode S03"),
+                           ("OEM switch differs from yoke","Check mechanics and actual electrical behavior"),
+                           ("AC remains after DC disconnect","Verify independently, no dead indication"),
+                           ("GFCI or protective earth unavailable","Installation and pre-use checks required")]:
+        outcome(problem,"manual","All observed inputs remain valid","No direct detection",effect)
     return {"Sequence.csv":csvfile("Time_ms,Event,"+OUTPUTS.replace(" ",","),t.trace),
             "Adverse.csv":csvfile("Case,Stage,Stimulus,Electrical_response,Qualification,Decision",scores),
-            "Cuts.csv":csvfile("RC_common_open,RC_stuck_mask,AC_stuck_mask,OEM_can_run,Outlet_can_be_live,Decision",cuts),
+            "Capture.csv":captures(),
             "Timers.csv":csvfile("Ref,Trigger,Output,Mode,Nominal_us,Decision",
                 [[v.ref,v.trigger,v.output,v.mode,f"{v.us:.3f}","HOLD"] for v in t.timers])}
