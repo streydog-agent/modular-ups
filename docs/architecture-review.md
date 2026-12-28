@@ -1,8 +1,10 @@
 # Compact 450 W architecture and complexity review
 
+> **Centralized reference.** This document records an earlier design. Use the [distributed plan](implementation-plan.md) and [current roadmap](roadmap.md) for new work. Earlier issue numbers, circuit settings and action lists are historical.
+
 **[Current work order](../AGENTS.md#current-priority) · [Handoff](handoff.md) · [Interface register](interfaces.csv) · [Release authority](Signoff.csv)**
 
-This review describes [7954445](https://github.com/streydog-agent/modular-ups/tree/7954445482cbd800814aea29120d05c0d4443a6f) before the compact design merged into `main`. The owner subsequently reviewed [Power in #90](https://github.com/streydog-agent/modular-ups/issues/90). Start with [#6](https://github.com/streydog-agent/modular-ups/issues/6) to establish the physical current envelope. The numbered sections below organize findings by subject.
+This review describes [7954445](https://github.com/streydog-agent/modular-ups/tree/7954445482cbd800814aea29120d05c0d4443a6f) before the compact design merged into `main`. The owner subsequently reviewed [Power in #90](https://github.com/streydog-agent/modular-ups/issues/90). Current-envelope work continues in [B1 · #103](https://github.com/streydog-agent/modular-ups/issues/103). The numbered sections below organize findings by subject.
 
 **Resolve the converter, startup and controller allocation before layout.** The fastest way to learn is to answer three questions on the *same* configuration. Can it start within the battery limits? Can it deliver 450 W on the actual auxiliary and inverter loads? Can its complete controller and three stations fit the money and space left? The existing studies answer pieces of those questions under different assumptions.
 

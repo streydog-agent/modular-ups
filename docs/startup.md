@@ -1,5 +1,7 @@
 # Starting from the first battery
 
+> **Centralized reference.** This document records an earlier design. Use the [distributed plan](implementation-plan.md) and [current roadmap](roadmap.md) for new work. Earlier issue numbers, circuit settings and action lists are historical.
+
 [Carrier PCB](../electronics/Carrier/Carrier.kicad_pro) · [Controller](../electronics/distribution/SharedHead/SharedHead.kicad_pro) · [Repeatable station](../electronics/distribution/SharedStation/SharedStation.kicad_pro) · [Dock in FreeCAD](../mechanical/Startup.FCStd) · [Test results](../verification/start/README.md)
 
 **Engineering hold.** This design review covers startup without an external supply. It includes native schematics, the routed converter carrier and a mechanical fit study. Several circuits are still specified by function. The power selector and its controls have no released PCB or firmware. The electrical results are simulations. Keep R2504 and the [other inhibits](requirements.md#auxiliary-power) open. No fabrication, assembly or powered work.

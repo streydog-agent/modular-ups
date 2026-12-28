@@ -2,15 +2,20 @@
 
 [Hardware](../README.md) · [Roadmap](roadmap.md) · [Requirements](requirements.md) · [GitHub issues](https://github.com/streydog-agent/modular-ups/issues) · [Milestones](https://github.com/streydog-agent/modular-ups/milestones)
 
-Start with the [current priority](../AGENTS.md#current-priority), then check the [handoff](handoff.md) and [interface register](interfaces.csv). Use [#89](https://github.com/streydog-agent/modular-ups/issues/89) for the review sequence and [#90](https://github.com/streydog-agent/modular-ups/issues/90) for the owner's Power decisions.
-
-[Compact merge 90d8a96](https://github.com/streydog-agent/modular-ups/commit/90d8a960a001c3503e1e2a86bed97703c5ea5644) brought the working design, engineering studies, instructions and indexed schematics together on `main`. The comparisons below refer to specific earlier revisions.
+Read the [current priority](../AGENTS.md#current-priority), [handoff](handoff.md) and [plan](implementation-plan.md). Start with [A1 · #99](https://github.com/streydog-agent/modular-ups/issues/99) when assigned. Use [the roadmap](roadmap.md) for prerequisites, [B8 · #110](https://github.com/streydog-agent/modular-ups/issues/110) for the architecture decision and [C6 · #116](https://github.com/streydog-agent/modular-ups/issues/116) for schematic freeze.
 
 ## Active branches and archived designs
 
-Use `main` for ongoing design review and integration. Record the exact tip for each assignment and branch from that revision for changes. `design/compact-450` has been merged. Its tip at [f7a4de0](https://github.com/streydog-agent/modular-ups/commit/f7a4de07226eeb312359a7489935e7971adab9f0) remains a reference. Keep `design/value-450` separate for cost experiments. Open the [drawing index](../electronics/drawings/README.md) at the same revision as the KiCad source. Do not copy PDFs across revisions.
+`main` is the only ongoing branch. Record its exact SHA with every assignment. The electrical reference is [69b63e5](https://github.com/streydog-agent/modular-ups/commit/69b63e56a6d6212de240b9b2148ab60a67953a89). Keep the [drawing index](../electronics/drawings/README.md) and KiCad source on the same revision. Follow the [workflow below](#one-checkout-one-design) for future major investigations.
 
-Merged experiments are preserved at the tags `archive/dp1`, `archive/dp2`, `archive/field-fuses`, `archive/aux-power`, `archive/shared-rails` and `archive/module-one-start`. Fetch with `git fetch origin --tags --prune`. For an isolated copy use `git worktree add --detach ../ups-history archive/dp1`. For future work, archive a merged branch only after confirming its ancestry, open reviews, and matching remote tag. Retain unique investigations separately.
+| Preserved tip | Relation to main |
+|---|---|
+| [archive/compact-450](https://github.com/streydog-agent/modular-ups/tree/archive/compact-450) | Integrated compact design and drawing publication |
+| [archive/power-simplification](https://github.com/streydog-agent/modular-ups/tree/archive/power-simplification) | Integrated Power and OVPA review |
+| [archive/control-consolidation](https://github.com/streydog-agent/modular-ups/tree/archive/control-consolidation) | Integrated one MCU and one FPGA per station |
+| [archive/value-450](https://github.com/streydog-agent/modular-ups/tree/archive/value-450) | Separate cost experiment with three unique commits. Compare on equal scope before reusing any result. |
+
+Earlier references remain at `archive/dp1`, `archive/dp2`, `archive/field-fuses`, `archive/aux-power`, `archive/shared-rails` and `archive/module-one-start`. Fetch with `git fetch origin --tags --prune`. Inspect a tag with `git show archive/value-450` or a detached worktree. Before retiring an investigation, verify ancestry, open reviews, uncommitted work and the exact published tag. Never silently merge a competing architecture.
 
 ## Review the first-module start
 
@@ -86,7 +91,7 @@ git pull --ff-only
 git switch -c design/cooling-study
 ~~~
 
-Edit the existing files in place. Commit changes and their evidence together. Keep backups, generated ZIPs and alternate copies of projects outside the tracked tree. If an investigation stays experimental, leave it on its branch. For an accepted design, review its differences and verification results, then merge from a clean, up-to-date `main` with a merge commit.
+Edit the existing files in place. Commit changes and their evidence together. Keep backups, generated ZIPs and alternate copies of projects outside the tracked tree. Keep an investigation on its temporary branch during active evaluation. After a decision, preserve any unique work with a published tag before retiring the branch. For an accepted design, review differences and verification results, then integrate from a clean, up-to-date `main`.
 
 ~~~sh
 git switch main

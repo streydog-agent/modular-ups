@@ -1,5 +1,7 @@
 # DP2 · Power distribution and station design
 
+> **Centralized reference.** This document records an earlier design. Use the [distributed plan](implementation-plan.md) and [current roadmap](roadmap.md) for new work. Earlier issue numbers, circuit settings and action lists are historical.
+
 [Hardware](../README.md) · [Release status](requirements.md) · [Offline checks](workflow.md#offline-checks) · [Power diagram](PowerDomains.svg) · [Fuse schematic, p. 6](../electronics/drawings/StationInterfaces-Schematic.pdf#page=6)
 
 **Engineering HOLD · 0 units, 0 J.** No signed release applies to this branch. The [safety requirements](requirements.md#auxiliary-power) and hardware lockouts still apply.

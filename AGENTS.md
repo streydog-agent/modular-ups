@@ -6,31 +6,29 @@ Apply to this checkout and all subdirectories. The user's current instructions c
 
 **Every decision requires [current evidence](docs/requirements.md#evidence-for-decisions). The owner retired Rev D in full.** Never infer a requirement from an old target, issue, fixture, pass/fail label or as-drawn setting. Separate user goals from physical limits. Cite the source and conditions, quantify margin and uncertainty, and name the missing evidence. Before adding, retaining or removing complexity, trace the credible failure and consequence, check existing coverage and evaluate the simplest alternative. A numerical crossing alone cannot justify a protection circuit.
 
-**Start from `main`. If asked to continue engineering, take [#6](https://github.com/streydog-agent/modular-ups/issues/6) first.** Determine the allowable peak current versus pulse duration for **one hot LM5170 boost leg**. Report the first limiting component or the exact missing rating. This offline task can start now from the existing design. The prerequisites for closing #6 apply to integration, not to this first calculation.
+**Work from `main`. The next engineering assignment, when requested, is [A1 · #99](https://github.com/streydog-agent/modular-ups/issues/99).** Map every central-controller function to an identical battery station, the keyed upstream leader, the removable inverter module, the end cap or a justified deletion. Draw the dependencies from an unpowered bus. No ongoing build campaign is authorized.
 
-This section sets the work order. Use [#90](https://github.com/streydog-agent/modular-ups/issues/90) for the owner's Power decisions, the assigned issue for acceptance criteria and [#89](https://github.com/streydog-agent/modular-ups/issues/89) for the schematic freeze. The [handoff](docs/handoff.md) records state. Historical study order, issue numbers and the sort order of GitHub results do not assign work. A specific user request or pause takes precedence.
+Read the [implementation plan](docs/implementation-plan.md) and [handoff](docs/handoff.md) first. Use the [roadmap](docs/roadmap.md) for dependencies and the individual issue for scope. Older issue numbers in engineering studies refer to prior evidence. The physical reference still uses central supplies and timing. The distributed system is a plan.
 
 ### First batch
 
-A single agent starts with #6. With authorized parallel work, launch #6 first and assign the other three independent checks against the **same main SHA**. These are the four `agent-ready` issues. Start with the evidence already in Git. Record assumptions explicitly where another result is pending.
+A single agent starts with A1. With authorized parallel work, use the same `main` SHA for all four. Only the coordinator edits shared contracts. Each specialist returns a table or executable case to its issue. No schematic, layout or manufacturing edits in these four assignments.
 
-| Issue and owner | First offline output | Where it goes |
+| Issue | Owner | First result |
 |---|---|---|
-| [#6](https://github.com/streydog-agent/modular-ups/issues/6) · Power | Trace [U501](electronics/Power/Power.kicad_sch) and the [station changes](electronics/distribution/Assembly/README.md). Bound each leg's permissible current vs time over temperature using the [winding study](verification/magnetics/Station.md), switches, shunt, diode, clamp and copper. | Send provisional limits, temperatures and unknowns to #7 and #46 immediately. Then integrate the other results. |
-| [#44](https://github.com/streydog-agent/modular-ups/issues/44) · Metrology | Map shunts, sense polarity and fault coverage with and without M1, the proposed extra peak monitor. Identify blind or cancelling current paths. | Give #7 and #92 the measurement map and a failing example. |
-| [#7](https://github.com/streydog-agent/modular-ups/issues/7) · Analog | Audit the [IPK calculation](verification/outer-loop/Peak.csv) against TI conditions. Bound detection, gate delay and current rise. State where extrapolation prevents a guarantee. | Compare actual peak to #6 after #44. Give #46 the credible waveform and timing range. |
-| [#46](https://github.com/streydog-agent/modular-ups/issues/46) · Protection | Trace voltage limits by node and duration. Replay load rejection without active dumps using the issue's provisional cases, including loss of C502. | Rerun with #6 and #7 results and pass the cases to #47 for ripple and storage checks. |
+| [A1 · #99](https://github.com/streydog-agent/modular-ups/issues/99) | Systems | Account for every head circuit and both ends of every interface. Draw wake, pilot, transfer and shutdown dependencies. |
+| [A2 · #100](https://github.com/streydog-agent/modular-ups/issues/100) | Bias and protection | Trace battery wake, independent off and local bias for each role. Challenge bypass current with a dark station and broken P2. |
+| [A3 · #101](https://github.com/streydog-agent/modular-ups/issues/101) | Timing | Show how the station farthest from the inverter alone drives the reference. Try a missing or duplicate key and a split chain. |
+| [A4 · #102](https://github.com/streydog-agent/modular-ups/issues/102) | Cost | Reprice the complete 450 W kit. Distinguish one-kit cash from fitted cost and quantify the gap to USD 2,000. |
 
-**First decision.** Compare permissible and actual stress on one population. Derive current and timing limits for each path from its components and actual fault waveforms. Replay old cases for comparison only. Preserve independent lower battery limits, signed reverse protection and fault containment. Station discharge bleeders are optional under [#5](https://github.com/streydog-agent/modular-ups/issues/5).
-
-**Handoff.** Report a reproducible table, sources and SHA, one adverse case, uncertainty and next owner. A failed bound or named data gap is useful. Return it before expanding scope. After the first batch reconcile #47 and the dependent checks in [the roadmap](docs/roadmap.md). Keep changes to circuitry, layout, manufacturing and powered work outside this opening batch. The previous broad campaign remains stopped.
+Return a traceable result, one failed case, uncertainty and next owner. Review feasibility and cost at [B8 · #110](https://github.com/streydog-agent/modular-ups/issues/110). Finalize all schematics at [C6 · #116](https://github.com/streydog-agent/modular-ups/issues/116) before layout. The earlier hot-leg calculation continues in [B1 · #103](https://github.com/streydog-agent/modular-ups/issues/103).
 
 ## Start or resume
 
-1. After reading the current priority above, read [the handoff](docs/handoff.md), then the relevant decision in [the architecture review](docs/architecture-review.md) and the affected rows of [the interface register](docs/interfaces.csv). Check [requirements](docs/requirements.md) and [release decisions](docs/Signoff.csv) before interpreting a result.
+1. After reading the current priority above, read [the handoff](docs/handoff.md), then the [implementation plan](docs/implementation-plan.md) and the affected rows of [the interface register](docs/interfaces.csv). Check [requirements](docs/requirements.md) and [release decisions](docs/Signoff.csv) before interpreting a result.
 2. Run `git status --short --branch`, `git rev-parse HEAD`, `git log -3 --oneline` and `git worktree list`. Compare to the handoff. Inspect changed and untracked paths before writing. Preserve interrupted work. Verify running jobs and current issue state from live evidence. A remembered session ID or open issue is insufficient.
 3. Restate the active user objective, scope, stop condition, branch, owner and next observable output. A pause survives compaction. Never restart a paused build campaign from the backlog. Resolve contradictory documents against the actual revision and flag discrepancies.
-4. Use `main` as the integration baseline. Keep `design/value-450` separate. Record the assigned base SHA. Put competing architectures on separate branches. Keep one current design per branch. Do not merge alternatives, publish a release or discard work without authority.
+4. Use `main` as the integration baseline. The unmerged cost experiment is preserved at tag `archive/value-450`. Record the assigned base SHA. Use temporary branches for authorized competing architectures and retire them after a recorded decision and preservation of unique history. Keep one current design per branch. Do not merge alternatives, publish a release or discard work without authority.
 
 ## Work in small slices
 

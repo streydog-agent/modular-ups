@@ -1,18 +1,29 @@
-# Modular UPS · Compact three-module system
+# Modular UPS · Three-battery 450 W kit
 
-**Control consolidation branch.** Review [Control on page 3](electronics/drawings/Boards-Schematic.pdf#page=3) with [Power on page 2](electronics/drawings/Boards-Schematic.pdf#page=2), the [58 circuit decisions](electronics/Control/README.md), [starter](electronics/distribution/SharedStation/README.md) and [assembly changes](electronics/distribution/Assembly/README.md). Each battery module has one STM32G474 and one MachXO2. Both PCB layouts and old firmware are incompatible. Return permission, automatic transfer and actual battery interruption remain unproven. Keep all commissioning links open. The following overview describes the main baseline.
+**[Implementation plan](docs/implementation-plan.md) · [Roadmap](docs/roadmap.md) · [First task #99](https://github.com/streydog-agent/modular-ups/issues/99) · [Milestones](https://github.com/streydog-agent/modular-ups/milestones) · [Handoff](docs/handoff.md) · [Engineering rules](AGENTS.md#current-priority)**
 
-**[Start here — AGENTS.md](AGENTS.md#current-priority)** · Use `main` for the compact design. Begin with [#6, bound one hot converter leg's peak current versus pulse duration](https://github.com/streydog-agent/modular-ups/issues/6). [Parallel assignments](AGENTS.md#first-batch) · [Handoff](docs/handoff.md) · [Power decisions](https://github.com/streydog-agent/modular-ups/issues/90)
+[Four offline assignments](AGENTS.md#first-batch) cover function ownership, battery wake, clock leadership and cost. [Architecture review](https://github.com/streydog-agent/modular-ups/issues/110) precedes [schematic freeze](https://github.com/streydog-agent/modular-ups/issues/116) and layout. The [complete build package](https://github.com/streydog-agent/modular-ups/issues/127) will include purchasing, fabrication, housing, wiring, assembly and test records.
 
-**Schematics** · [Schematic index and board map](electronics/drawings/README.md) · [Battery station](electronics/drawings/SharedStation-Schematic.pdf) · [Controller](electronics/drawings/SharedHead-Schematic.pdf) · [Six PCB designs](electronics/drawings/Boards-Schematic.pdf)
+The next design uses three identical two-board stations and a removable inverter module. Each station makes its own auxiliary power. A keyed cap designates the station farthest from the inverter as the clock source and coordinator. The inverter module retains load-end sensing, energy storage and AC protection. Add stations while shut down to extend runtime.
 
-[Current objectives and evidence](docs/requirements.md#evidence-for-decisions) · [Roadmap](docs/roadmap.md) · [Schematic freeze](https://github.com/streydog-agent/modular-ups/issues/89) · [Architecture review](docs/architecture-review.md) · [Interfaces](docs/interfaces.csv) · [Release decisions](docs/Signoff.csv)
+| Goal | What still needs proof |
+|---|---|
+| 450 W continuous AC from three suitable batteries | Pilot startup from a dead bus, one stable regulator, synchronized phases, pack protection and removal under load |
+| Below 20 L packed, excluding batteries | Fit the inverter, clamps, cables and case at maximum tolerances |
+| USD 1,500–2,000 for one kit | Reprice the complete order including PCB fabrication. The preliminary estimate remains well above target. |
 
-The head has **one converter each for 12 V, 5 V, 3.3 V and 10.5 V** for the entire three-station kit. All three stations keep their battery-specific 48 V boost stage and two boards. There are no separate safety supplies. The new P2 bus negative is permanent. **K90011 is removed.** Both battery contactors still switch both poles.
+**Engineering hold.** No order, fabrication, programming, assembly or energized operation is approved. [Requirements](docs/requirements.md) · [Proposed interfaces](docs/interfaces.csv) · [Stage decisions](docs/Signoff.csv)
 
-**Engineering HOLD · 0 units, 0 J.** No procurement, fabrication, assembly, programming, battery connection or power. Keep every inhibit open. The proposed six-way power interface must **never mate with the old harness**. P4 now carries +5 V where the old interface had a return. [Requirements and release status](docs/requirements.md)
+## Existing hardware reference
 
-## Review the startup design
+The KiCad and FreeCAD files below still describe the centralized system. [Power](electronics/Power/README.md) and [Control](electronics/Control/README.md) include the simplified schematics. Each battery station has one STM32G474 and one MachXO2. Earlier PCB layouts and firmware are incompatible. Leave all inhibits open. The six-way shared-rail interface must never mate with the older harness. P4 carries +5 V in place of a return.
+
+[Schematic index and board map](electronics/drawings/README.md) · [Battery station](electronics/drawings/SharedStation-Schematic.pdf) · [Central head](electronics/drawings/SharedHead-Schematic.pdf) · [Board schematics](electronics/drawings/Boards-Schematic.pdf) · [Assembly changes](electronics/distribution/Assembly/README.md)
+
+<details>
+<summary>Earlier centralized power, startup and board references</summary>
+
+### Central startup reference
 
 The first battery powers the controller through the head-only keyed contact. The supervisor establishes the 100 kHz clock and selects a qualified boost stage. The same [Cincon 9–75 V converter](electronics/Carrier/Carrier.kicad_pro) then transfers to the regulated 48 V bus. A second pack can supply the first boost while the first pack remains the sole startup source.
 
@@ -20,13 +31,13 @@ The first battery powers the controller through the head-only keyed contact. The
 
 [![Controller, carrier and repeatable battery contact](mechanical/views/Startup.png)](mechanical/Startup.md)
 
-## Trace the power domains
+### Central power domains
 
 [![Four shared auxiliary rails on a six-way trunk with one common high-current bus return](docs/PowerDomains.svg)](docs/PowerDomains.svg)
 
 [Electrical handoff](electronics/distribution/README.md) · [Design review](docs/design.md#auxiliary-power) · [Sizing and fault limits](verification/shared/README.md) · [Loss cases](electronics/distribution/Failure.csv) · [FreeCAD package review](mechanical/Shared.md)
 
-| Current proposal | Open in KiCad 9 | Inspect |
+| Reference design | Open in KiCad 9 | Inspect |
 | --- | --- | --- |
 | One head | [SharedHead](electronics/distribution/SharedHead/SharedHead.kicad_pro) | [Schematic](electronics/drawings/SharedHead-Schematic.pdf) · [Rail selection and limits](electronics/distribution/SharedHead/README.md) |
 | Repeat at each station | [SharedStation](electronics/distribution/SharedStation/SharedStation.kicad_pro) | [Schematic](electronics/drawings/SharedStation-Schematic.pdf) · [Terminal map](electronics/distribution/Pins.csv) |
@@ -34,7 +45,7 @@ The first battery powers the controller through the head-only keyed contact. The
 
 The four stages share a failure path. A sustained loss of the head’s 12 V feed can disable every rail, including both protection channels and their monitors. Startup, interruption without control power, isolation, voltage margins, cooling and installation remain open. The new distribution has no routed host.
 
-## Inspect the fuse bay
+### Inspect the fuse bay
 
 Each DP2 station has two front-panel fuseholders under a hinged cover. **F501** is on the left at the source end. **F1101** is on the right at the bus tee. A slotted carrier brings each 10 A cartridge out through the front while both boards and the cooler stay in place.
 
@@ -46,7 +57,7 @@ Open [Disconnect.kicad_pro](electronics/interfaces/Disconnect/Disconnect.kicad_p
 
 **Cold service only.** The captive screw holds the cover shut. There is no cover interlock. A stopped station can still receive power from the bus, and ZERO_A and ZERO_B miss both outer fuse nodes. [Independent proof of isolation](docs/requirements.md#fuse-service) remains unresolved. Never remove a live fuse.
 
-## Base hardware and mechanical references
+### Base hardware and mechanical references
 
 Carrier includes the routed wide-input replacement and its separate enable. The other five routed projects remain **inputs** to the review variant. Their original population and the old interface pinouts are superseded for shared power. The base FreeCAD 1.0 assemblies retain earlier cables, K90011 space and regulator allowances. The [shared-rail envelope study](mechanical/Shared.md) derives separate head package and lead gauges from the packed assembly. The return route, connectors and complete harness still need space.
 
@@ -61,6 +72,8 @@ Carrier includes the routed wide-input replacement and its separate enable. The 
 
 [Build the updated poses](mechanical/Startup.md) · [Packed base](mechanical/Packed.FCStd) · [Deployed base](mechanical/Deployed.FCStd) · [Station STEP](mechanical/Source.step) · [Assembly guide](mechanical/README.md) · [Housing models](mechanical/parts/)
 
+</details>
+
 ## Review and change the design
 
 * **Design review** · [Findings and open risks](docs/design.md) · [Cooling](verification/thermal/) · [Mounting drawing](electronics/drawings/Power-Mounting.pdf) · [Insertion gauge](verification/review/Gauge.FCStd)
@@ -68,4 +81,4 @@ Carrier includes the routed wide-input replacement and its separate enable. The 
 * **Controls** · [Firmware guide](firmware/README.md) · [Phase timing](firmware/sync/Timing.svg) · [Board connections](firmware/sync/Pairs.csv)
 * **Offline checks** · Run `make check` from the repository root. See [tool setup and verification](docs/workflow.md#offline-checks) for the full suite.
 
-The merged design on `main` is the engineering baseline. The Power simplifications are still under review. [Branch workflow and earlier designs](docs/workflow.md) · [GitHub issues](https://github.com/streydog-agent/modular-ups/issues)
+Use `main` for integration. The distributed design remains in planning. [Branch workflow and earlier designs](docs/workflow.md) · [GitHub issues](https://github.com/streydog-agent/modular-ups/issues)
