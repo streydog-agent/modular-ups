@@ -23,7 +23,7 @@ Power and Control repeat in each of the three stations. Interconnect describes w
 
 ## Drawing status
 
-These are **review drafts** on `design/distributed-450`. The [paused checkpoint](../../docs/handoff.md) lists the source revisions and open questions. Power and Control include the final C3 additions. Earlier PCB layouts do not match these schematics. [Engineering hold](../../docs/Signoff.csv) remains in effect.
+These are **review drafts** on `study/inverter-simplification`. The [inverter study](../Inverter/Simplification.md) changes pages 15, 17, 26, 30, 36 and 37. The guarded AC branch and six capacitors remain in the drawing. The other three PDFs match the [paused checkpoint](../../docs/handoff.md) on `design/distributed-450` at `4054632`. Earlier PCB layouts do not match these schematics. [Engineering hold](../../docs/Signoff.csv) remains in effect.
 
 ## Reproduce the PDFs
 

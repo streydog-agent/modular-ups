@@ -1,5 +1,13 @@
 # Handoff for the distributed UPS
 
+## Inverter simplification study ready for review
+
+The owner resumed inverter simplification and issue tracking only. This local study on `study/inverter-simplification` starts at `design/distributed-450` revision `4054632`. The original checkpoint below remains paused. See [the findings](https://github.com/streydog-agent/modular-ups/issues/137), [the inverter task](https://github.com/streydog-agent/modular-ups/issues/138), [the page review](../electronics/Inverter/Simplification.md) and [the study drawing](../electronics/drawings/Inverter-Schematic.pdf).
+
+The inverter specialist changed C4 alone in `00f305e`. Fitted positions dropped from 1,496 to 1,480. All 44 sheets, nine commissioning inhibits and interface assignments remain. KiCad 9.0.2 ERC, 84 adverse replays, 44 static combinations and 25 rejected wiring changes passed. The coordinator reconciled every page against both BOMs and verified all four PDF exports against fresh plots. A separate logic comparison matched 214 shared outputs and 163 downstream pins at fixed state, with feedback cut at CLEAR_A and DOCK_OK. Inverting the test permission produced a mismatch at BURDEN_TEST. Timing, shared-package faults and the shared NO_INV logic output still require review. The bank comparison covers steady operation only.
+
+The next decision for systems and inverter engineering is [the AC interface](https://github.com/streydog-agent/modular-ups/issues/139). Prefer a manually switched intact appliance with an approved protected output and local pack limits. Verify the installation, remote-open behavior, restart and source withdrawal before redesigning the DC interface. The 556 positions identified for possible replacement are still fitted. No change to the draft interface, no cost or fit credit and no physical authorization follow from the study.
+
 ## PAUSED AFTER C1–C4 DRAFTS · 2026-12-28
 
 **The owner requested this pause. Resume only on explicit owner request.** Preserve `design/distributed-450` and all physical inhibits. No positive grant, AC operation, programming, purchasing, construction, layout, release or merge to `main`. C5 [#115](https://github.com/streydog-agent/modular-ups/issues/115), C6 [#116](https://github.com/streydog-agent/modular-ups/issues/116) and pricing [#102](https://github.com/streydog-agent/modular-ups/issues/102) have not started. Pricing stays last.
