@@ -1,0 +1,17 @@
+section,case,test_low_mV,test_high_mV,at_15A_W,indication,authority
+INV to S01,intact,0.175000,0.225000,0.450000,intact trial,HOLD
+INV to S01,open,249.975000,250.025000,,deny,HOLD
+INV to S01,open plus two grounds,0.175000,0.225000,0.450000,false intact,HOLD
+INV to S01,open plus C4 bonds,11.975000,12.025000,27.000000,deny,HOLD
+S01 to S02,intact,0.175000,0.225000,0.450000,intact trial,HOLD
+S01 to S02,open,249.975000,250.025000,,deny,HOLD
+S01 to S02,open plus two grounds,0.175000,0.225000,0.450000,false intact,HOLD
+S01 to S02,open plus C4 bonds,11.975000,12.025000,27.000000,deny,HOLD
+S02 to S03,intact,0.175000,0.225000,0.450000,intact trial,HOLD
+S02 to S03,open,249.975000,250.025000,,deny,HOLD
+S02 to S03,open plus two grounds,0.175000,0.225000,0.450000,false intact,HOLD
+S02 to S03,open plus C4 bonds,11.975000,12.025000,27.000000,deny,HOLD
+W9601,intact,0.175000,0.225000,0.450000,intact trial,HOLD
+W9601,open,249.975000,250.025000,,deny,HOLD
+W9601,open plus two grounds,0.175000,0.225000,0.450000,false intact,HOLD
+W9601,open plus C4 bonds,11.975000,12.025000,27.000000,deny,HOLD

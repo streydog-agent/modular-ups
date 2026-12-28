@@ -1,0 +1,59 @@
+id,owner,peer,producer,route,consumer,loss_action,source,authority
+POST,C3,C1,Fused positive jaw and guarded negative,JBAT.1/2 S0.11/21 to S0.12/22 J101.1/2 J7840/41,PORT_P PORT_N,Open both poles including independent release,fit/Battery.csv,HOLD
+CHARGE,C3,C1,JBAT.1/2,Separate F_START and two 68R arms through center-off selector,Detached bank and FIRE transfer,Require neutral and isolated stroke before every launch,bias/README.md,HOLD
+POST_SENSE,C1,C2,Q9673.5 DIR_P,R9670 force 1 to 3 PRE_P and Kelvin 2/4,U97000.8/1 and U97002 raw HEALTH,Revoke Q9674 and eFuse and release,protection/Circuit.md,HOLD
+POST_LEASE,C1,C2,U97320.3 to .14,J7620.1 to U1808.1 to .6,U1802.45 ISO_POST_OK plus hard chain,Open wire denies and clears stored enable,protection/Circuit.md,HOLD
+WAKE,C1,C2,U97320.4 to .13,J7621.1 to U1808.3 to .4,U1802.47 and U1851.1 WAKE_PROVED,New edge only after low and qualified cold state,protection/Circuit.md,HOLD
+EDGE_KEEP,C2,C1,U701.43 PA9,U1850.2 to .3 then U97320.12 to .5,BREF timer TRIG.1,No autonomous pulses expiry drops raw release,protection/Circuit.md,HOLD
+LOCAL_PERMIT,C2,C1,Hard local validity and supervised U1802.39,U1850.5 to .6 then U97320.11 to .6,Raw selector and hold logic,Loss drops all post and main permissions,protection/Circuit.md,HOLD
+V12_LOCAL,C1,C2,TPS26630 plus CQB50W8-36S12N,Isolated 12V secondary with local PGND,Control bucks and fan and protected coil feed,Kill on bias dropout fan fail or restart,bias/README.md,HOLD
+SYS5,C2,C1,V5 TPS62147 protected local branch,J7801.1 with J7802.1 paired PGND,U5801 U5802 U5803 U5804 U7803 and local 5V loads,Drop LEG_OK and rail monitors even if gate rail survives,bias/Rails.csv,HOLD
+V3V3,C2,C1,TPS62147 supervised branch,J6809.1 to J7809.1,U311 U312 U313 and ISO1540.8,No grant on loss or reverse injection,storage/Restart.md,HOLD
+V10_AUX,C2,C1,TPS552892 qualified gate supply,J670.1 to J570.1 and J671.1 to J571.1 PGND,U501.19,Remove gate drive and keep hard clamps through rail collapse,bias/Rails.csv,HOLD
+AGND,C1,C2,U501.44/46,J577.1 to J677.1,Signal return only,Reject alternate P2 force or raw bridge,protection/Circuit.md,HOLD
+RAW_ADC,C1,C2,ADS1015.9/10 to ISO1540.2/3,ISO1540.7/6 to J585/586 to J685/686,U1802.85/86 SDA/SCL,Revoke stale telemetry no fast protection credit,protection/Circuit.md,HOLD
+MAIN,C1,C2,R401 force 1 to 4 Kelvin 2/3,Independent pairs to U401.20/19 and U8401.8/1,U8401.5 to U531.3 and U701.10 PC2,Open or clipped inhibits positive current and restart,protection/Circuit.md,HOLD
+SET,C2,C1,U701.18 PA4 DAC1_OUT1,R541 C537 and R722 C722,U531.4 and U701.17 PA3,Zero code or failed calibration inhibits,protection/Circuit.md,HOLD
+FAST_TRIP,C2,C1,U531.1 high veto,U1802.15 and J682.1 to J582.1 then R573,Q570 to U501.27 and local latch,Require real comparator challenge and wire checks,protection/Circuit.md,HOLD
+LEG_1,C1,C2,R591 force 1 to 4 L501,Kelvin 2 to U501.35 and 3 to .36 plus separate filtered 2/3,U5801.8/1 to U5803.4/7,Local nFAULT and direct latched stop,phase/README.md,HOLD
+LEG_2,C1,C2,R592 force 1 to 4 L502,Kelvin 2 to U501.2 and 3 to .1 plus separate filtered 2/3,U5802.8/1 to U5803.8/11,Local nFAULT and direct latched stop,phase/README.md,HOLD
+LEG_OK,C1,C2,U5803.2/1/14/13 to U5804.2 and J584.1,U5804.4 to U501.27 and J684.1 via 5V tolerant receiver,Control direct veto with 22k receiver pulldown,Low dominant even on short pulses before U501 reacts,protection/Circuit.md,HOLD
+VLV_A,C1,C2,L_IN to U311.3,U311.1 via J7807.1 to J7524.1,U701.12 PA0 and TP302.2,Reject unknown first stroke polarity,phase/Launch.csv,HOLD
+VHV_A,C1,C2,HV_LOCAL via R318 R319 R320 to U312.3,U312.1 via J7808.1 to J7525.1,U701.13 PA1 COMP1 plus ADC and TP302.3,Lost sensor denies and native OVPA stays independent,storage/Restart.md,HOLD
+VBUS_A,C1,C2,P1 after both fuses and export pairs to U313.3,U313.1 via J7810.1 to J7526.1,U701.14 PA2 and TP302.4,Reject stale or untrusted pilot and transfer,startup/Circuit.md,HOLD
+BREAK,C2,C5,COMP1 plus PA1 minus DAC3_CH1 inverted,TIM1 break and U701.61 PB8 with R701 10k down,SN74LVC08A.1 AND .2 clear to .3 then U1851.6,Asynchronous clear and no automatic enable,storage/Restart.md,HOLD
+MR_OK,C2,C1,Qualified early authorization,U1850.9 to .8 then J683.1 to J583.1,U7803.3 MR with 10k down,Force Q7804 and Q7805 veto even if PWM high,protection/Circuit.md,HOLD
+UVLO_D,C2,C1,U1802.52 and independent hard gate,J672.1 to J572.1 with R526 down,U501.10,Withdraw on fault never rely on native latch,storage/Restart.md,HOLD
+NFAULT_D,C1,C2,U501.27 and local clamps,J574.1 to J674.1 via U1807.3 to .4,U1802.14 and U617.13 DRIVE_OK,Low veto latch before retry after dry release,protection/Circuit.md,HOLD
+SYNCIN,C2,C1,U1802.51 CLK_TX_S,J675.1 to J575.1,U501.40,250ns phase launches only after receiver proof,timing/Pins.csv,HOLD
+SYNCOUT,C1,C2,U501.41,J581.1 to J681.1 via U1807.1 to .6,U1802.8 CLK_FB,Phase mismatch prevents PWM and latches stop,timing/Pins.csv,HOLD
+EN_PWM,C2,C1,U1802.53 via U617.1 qualified to .8,JP602 OPEN then J673.1 to J573.1 via R7807,U501.39/43 plus R607 down,Local veto on either side of harness and Q7805 clamp,protection/Circuit.md,HOLD
+CMD_DIG,C2,C1,U701.42 PA8 with R8220 to U1802.87 and SN74LVC08A.4 AND .5 EN_PWM,.6 then R8223 to U1802.67 and J676.1 to J576.1 via R611,U501.42 with R610 down,Downstream of open enable inhibit and sticky clear on loss,phase/Command.csv,HOLD
+EXPORT,C1,C2,D504 to OUT_AN R502 force 1 to 3 OUT_K,Kelvin 2/4 to U505.8/1 to U530 and U535,U701.22 PC4 and U1802.41/42/43 plus direct stop,Open reverse clipped hot or stale inhibits both pairs,protection/Circuit.md,HOLD
+CONTACTS,C1,C2,Locally qualified contact requests,TPL7407.1/2/3/4/5 to .16/15/14/13/12,K8101P K8101N K401 K402 K501 sinks,Low defaults with independent series supply veto and gap test,protection/Circuit.md,HOLD
+BANK_PRE_REQ,C2,C1,U1802.27,J687.1 to J587.1 then hard gate to TPL7407.6 to .11,K502.4,10k down require fresh ramp and dual timing,startup/Circuit.md,HOLD
+BANK_PRE_OK,C1,C2,Positive local proof of voltage current slope gaps and dwell,J588.1 to J688.1 with 10k down,U1802.31 and direct interlock,Abort on failure no timer renewal,startup/Circuit.md,HOLD
+P1,C1,C3,OUT_K via Q90007/8 through K501 or K502 plus two 3R9,J7842 F501 J104.1 F1101 J7843 then Q90009/10 J7844,BUS48 at P1,No export around either pair or either link,fit/Joints.md,HOLD
+P2,C3,C1,Continuous through P2,J104.2 W9601 J554.1 permanent,Local PGND and inverter P2,Reject foreign return or open segment at cancellation,fit/Joints.md,HOLD
+RET_OK,C3,C2,Independent local return and exclusion evidence,J7614.1 fail low,U1802.17 and U617.5,No P2 credit from C4 continuity or terminal voltage,fit/Return.csv,HOLD
+KEY,C3,C2,S9671 S9673 isolated from raw and powered locally,UK1 UK2 both throws with 3k9 returns,U1802.70/71/74/75 and UKEN,0101 unique upstream and 1010 follower only,timing/Pins.csv,HOLD
+JAW,C3,C2,Two isolated jaw channels,J7501..8 J7511..8 rename J7502.1 JAW_DOUT_P,UMUX.1 or .2 to .5 to U701.20,No live post sense through PGND or shared drive,timing/Pins.csv,HOLD
+ROLE_SPI,C2,C5,U701.24/19/21 CS_N_P SCLK_P DIN_P,U1802.96/97/98 sample and .99 to UMUX.2,UMUX.5 to U701.20,CS high for status low for jaw inhibit on ambiguity,timing/Pins.csv,HOLD
+CLOCK,C2,C3,U1802.68/69 via UDE to U1801.5 and D.6,U1801.11/12 to B S11/12 cap folds to C2/3,U1801.14/13 to .3 to U1802.7,TX off on loss external DE clamp even if oscillator freezes,timing/Pins.csv,HOLD
+CAN,C2,C4,U701.46/45 via U707.3/5,U707.13/12 to J7403/2 S1/2 via C3 to U2201.13/12,U2201.3/5 to U2202.46/45,Local isolated ISO5 C4 signal reference no bias feed,timing/Pins.csv,HOLD
+END_TEST,C2,C3,U1802.34/35 requests,Separate gated KCAN and KCLK floating probe windows,UTEST.5 to U1802.38,No concurrent test no transmission until proved,network/Pins.csv,HOLD
+RUN,C2,C4,U1802.20/21 via keyed drivers,U90112 U90118 series at S3/4 S5/6 via C3 to UIA UIB,U1802.12/13 and U2202.12/13,Two independent timed pulses and latched loss,network/Lines.md,HOLD
+HEALTH,C3,C4,J9106 S7/8 and S9/10 passive returns,Two independent hardware contacts plus UEND across S7 resistor only,U1802.83/78 and .49 active code at keyed end,No permanent OR of dark and powered codes,startup/Circuit.md,HOLD
+SUM,C4,C3,J9106.P1 via F2101,R2101 force 1 to 4 Kelvin 2/3 to U2120.8/1,BUS48 and U2103.2,Reject unknown bank or reverse fault,startup/Pins.csv,HOLD
+BANK,C4,C5,Each of six LLS1K103MELC stores,F2111..16 with individual permanent 22k bleed on can side,Local BUS48 and P2 star,One missing can invalidates proof,storage/Limits.md,HOLD
+END_BIAS,C4,C5,BUS48 to F2501 RAUX U25F U2501,Unswitched bias before either load contact,Local V12 V5 V3V3 and U25I isolated ISO5,No authority on power restoration,startup/Pins.csv,HOLD
+INVERTER_SPI,C4,C5,U2103.1/2/3/4 bank SUM LOAD AUX,MCP3204.8/11/10/9 direct SPI1 at NT91001 P2 star,U2202.18/19/20/21,Any second reference reopens U2101 deletion,startup/Pins.csv,HOLD
+LOAD,C4,C5,R2102 force 1 to 4 Kelvin 2/3 to U98611.8/1,F2401 K2101P K2401 opposed banks K2402 with two 20R or K2403,INV48_P and INV48_N to K2101N to P2,Abort on missing matched gap or either pole proof,startup/Circuit.md,HOLD
+AC,C4,C5,U2202.33 inverter request via independent K90002 and K90004,U2202.42/43 through independent safety gates to KAC1 KAC2,Guarded L and N with continuous PE,Independent DC cuts on open remote or welded contact,startup/Outlet.md,HOLD
+FRONT_REQ,C2,C1,U701.62 PB9 qualified,J7612 to J7831,Main two poles then U401 with proof,Low drop both poles,protection/Circuit.md,HOLD
+PRE_REQ,C2,C1,U1802.1 qualified,J7632 to J7832,K401 timer,Stop on late bypass or timeout,phase/Timers.csv,HOLD
+MAIN_REQ,C2,C1,U1802.2 qualified,J7633 to J7833,K402 with actual match,Stop and release K401 on invalid transfer,startup/Circuit.md,HOLD
+K_OUT_REQ,C2,C1,U1802.4 qualified,J7634 to J7834,K501 after match,No closure on residual or proof failure,startup/Circuit.md,HOLD
+ALLOW_A,C2,C1,U1802.32 qualified,J7635 to J7835,Q90007 and Q90008,Drop local pair independently,protection/Circuit.md,HOLD
+ALLOW_B,C2,C1,U1802.62 qualified,J7636 to J7836,Q90009 and Q90010,Drop trunk pair independently,protection/Circuit.md,HOLD
+LOCAL_PRE_OK,C1,C2,K402 independent residual check,J7838 to J7638,U1802.63 and direct interlock,Open wire inhibits,startup/Circuit.md,HOLD
