@@ -1,8 +1,14 @@
 # Handoff for the distributed UPS
 
-**Offline phases A–C resumed on `design/distributed-450`.** Base `main` at `26fc20b35c18c2f14d08493c9752dbcb4cdce60b`. Read the [implementation plan](implementation-plan.md), [current priority](../AGENTS.md#current-priority) and [roadmap](roadmap.md). Systems owns integration, the interface register and [A1 · #99](https://github.com/streydog-agent/modular-ups/issues/99). Station power owns [A2 · #100](https://github.com/streydog-agent/modular-ups/issues/100). Record adverse cases and unresolved assumptions before handing off. No layout, physical work, release or merge to `main`.
+**Offline phases A–C resumed on `design/distributed-450`.** Base `main` at `26fc20b35c18c2f14d08493c9752dbcb4cdce60b`. Read the [implementation plan](implementation-plan.md), [current priority](../AGENTS.md#current-priority) and [roadmap](roadmap.md). Systems owns integration and the interface register. Station power owns [A2 · #100](https://github.com/streydog-agent/modular-ups/issues/100) in `verification/distributed/bias/`. Timing owns [A3 · #101](https://github.com/streydog-agent/modular-ups/issues/101) in `verification/distributed/timing/`. Test the upstream key, unique driver and split chain for three stations and one extension. No layout, physical work, release or merge to `main`.
 
 **Owner sequencing change.** Complete technical review at [B8 · #110](https://github.com/streydog-agent/modular-ups/issues/110) without pricing. Move all cost work, including the A2 cost column and independent B8 assembly reprice, to [A4 · #102](https://github.com/streydog-agent/modular-ups/issues/102) after full schematic validation and review at [C6 · #116](https://github.com/streydog-agent/modular-ups/issues/116), even if the decision is hold or revise. Preserve quantities, raw inputs and qualifications.
+
+## Current evidence
+
+[A1 · #99](https://github.com/streydog-agent/modular-ups/issues/99#issuecomment-8143203904) is open for independent review. Systems published the [allocation and dead-bus graph](../verification/distributed/systems/README.md) at [d134ef7](https://github.com/streydog-agent/modular-ups/commit/d134ef70ae074e452ed9f5f272c9cc122d502503). The reset case allows a bounded hardware wake only. A maintained wake bypass can power a short before R9670. A2 is evaluating a detached launch capacitor. Neither true off nor any pilot permit is established.
+
+On that revision Python 3.12.14 returned zero for `python3 -B verification/distributed/systems/check.py` (0.17 s), `make layout` (0.51 s) and `python3 -B electronics/distribution/Assembly/build.py --check` (0.72 s). The original `make control` passed in 23.6 s with all inhibits. Three deliberate map errors were rejected. These are local checks and self-review. Run the combined review on a single revision after A2 and A3.
 
 ## What is in Git
 
