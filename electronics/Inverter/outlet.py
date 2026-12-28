@@ -3,13 +3,12 @@ from circuit import *
 from dock import positive
 
 
-def mirror(n,label,source,ret):
+def mirror(n,label,ret):
     # Each proof returns through two force-guided contacts in series.
     add("U"+str(n),"VO617A-4","VO617A-4","Package_DIP:DIP-4_W7.62mm","VO617A","A K E C",
         [label+"_AN",ret,G,label+"_N"],"Independent floating contact receiver")
     res(n,"1K5",label+"_LAST",label+"_AN")
     pull(n+1,label+"_N",val="4K7")
-    inv(n+1,label+"_N",source)
 
 
 def sfs(n,key,ac):
@@ -79,8 +78,9 @@ def appliance():
         cap(n+1,"10u","MIRROR12")
         cap(n+2,"1u",rail,ret,link=f"U{n}")
         res(n,"560R",rail,ret,size="2512")
-        mirror(n+1,"AC_"+key,"OPEN_"+key,ret)
-        mirror(n+3,"RC_"+key,"REMOTE_"+key,ret)
+        mirror(n+1,"AC_"+key,ret)
+        mirror(n+3,"RC_"+key,ret)
+        inv2(n+2,"AC_"+key+"_N","RC_"+key+"_N","OPEN_"+key,"REMOTE_"+key)
     block("03    Cold and made witnesses","Open indicator cannot verify released NO contacts.",
           "A field, backfeed or bad ground vetoes directly.",
           "Demand and proof have different conductors.")
@@ -182,8 +182,7 @@ def ac_voltage():
         ids=(11,12,21,22),left=(11,21))
     res(3078,"1K",S,"GUARD_WET")
     down(3079,"OUTLET_RAW","2K2")
-    gate(3074,"LIMIT_A","LIMIT_B","ANY_CLEAR",either=True)
-    inv(3075,"ANY_CLEAR","TEST_BOTH")
+    nor2(3074,"LIMIT_A","LIMIT_B","TEST_BOTH")
     and3(3076,"TEST_BOTH","LIMIT_CMD","NO_LOAD","BURDEN_TEST")
     dff(3077,V,"BURDEN_TEST","NRST","W_PROVED")
     for i,net in enumerate(["SOURCE_QUIET","OUTPUT_QUIET","CLIP_OK","AC_DIAG","FIELD_DEAD"]):
@@ -231,9 +230,9 @@ def currents():
     cmp2(3130,S,G,"I_POS","OUT_I","OUT_I","I_NEG","LOAD_PLUS","LOAD_MINUS")
     pull(3134,"LOAD_PLUS",val="3K3")
     pull(3135,"LOAD_MINUS",val="3K3")
-    two(3131,("VO_A_UP","LOAD_MINUS","REV_POS"),("VO_B_DN","LOAD_PLUS","REV_NEG"))
-    gate(3132,"REV_POS","REV_NEG","BACKFEED",either=True)
-    inv(3133,"BACKFEED","POLARITY_OK")
+    # Keep TP3130 active high. The last NAND inverts the combined rejection.
+    two(3131,("VO_A_UP","LOAD_MINUS","REV_POS_N"),("VO_B_DN","LOAD_PLUS","REV_NEG_N"),
+        ("REV_POS_N","REV_NEG_N","BACKFEED"),("BACKFEED","BACKFEED","POLARITY_OK"),op="00")
     tp(3130,"BACKFEED")
 
     sheet("PowerRead","Actual protected-outlet voltage and current",

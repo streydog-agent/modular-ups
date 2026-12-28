@@ -2,6 +2,7 @@
 from collections import defaultdict
 from copy import deepcopy
 from dataclasses import dataclass
+from itertools import product
 from circuit import G,V,S,X
 from schedule import csvfile
 
@@ -75,9 +76,9 @@ def logic(board):
                 comb("and",*group)
         elif x=="SN74HCS30PWR":
             comb("nand",1,2,3,4,5,6,11,12,8)
-        elif x in ("SN74LVC08APWR","SN74LVC32APWR"):
+        elif x in ("SN74LVC08APWR","SN74LVC32APWR","SN74LVC00APWR"):
             for group in ((1,2,3),(4,5,6),(9,10,8),(12,13,11)):
-                comb("or" if "32" in x else "and",*group)
+                comb("nand" if "00" in x else "or" if "32" in x else "and",*group)
         elif x=="SN74LVC14APWR":
             for group in ((1,2),(3,4),(5,6),(9,8),(11,10),(13,12)):
                 comb("not",*group)
@@ -85,6 +86,11 @@ def logic(board):
             comb("and",1,3,6,4)
         elif x=="SN74LVC1G17DCKR":
             comb("and",2,4)
+        elif x=="SN74LVC2G14DCKR":
+            comb("not",1,6)
+            comb("not",3,4)
+        elif x=="SN74LVC1G02DCKR":
+            comb("nor",1,2,4)
         elif x=="SN74LVC1G14DCKR":
             comb("not",2,4)
         elif x in ("SN74LVC1G08DCKR","SN74LVC1G32DCKR"):
@@ -179,6 +185,8 @@ class Trial:
                         level=not all(n[k] for k in inputs)
                     elif kind=="or":
                         level=any(n[k] for k in inputs)
+                    elif kind=="nor":
+                        level=not any(n[k] for k in inputs)
                     else:
                         level=self.future and n[inputs[0]]
                     if n[out]!=level:
@@ -338,7 +346,37 @@ class Trial:
         self.record("Hypothetical admitted resistive load")
 
 
+def folded_logic(b):
+    """Exhaust the changed logic cones with the old equations as the oracle.
+
+    Clamp the boundaries for this static test only. The system replays below
+    use the full extracted network, including all delays and state witnesses.
+    """
+    def compare(inputs,outputs,oracle):
+        inputs,outputs=inputs.split(),outputs.split()
+        t=Trial(b)
+        t.timers,t.ff=[],[]
+        t.gates=[g for g in t.gates if g[2] in outputs]
+        t.driven={g[2] for g in t.gates}
+        assert t.driven==set(outputs)
+        assert all(set(nodes)<=set(inputs+outputs) for _,nodes,_ in t.gates)
+        for values in product((False,True),repeat=len(inputs)):
+            t.step(**dict(zip(inputs,values)))
+            assert tuple(t.n[k] for k in outputs)==oracle(*values),(outputs,values)
+
+    for key in "AB":
+        compare(f"PULSE_{key} MIN_{key}",f"FALL_{key} LONG_{key}",lambda a,b:(not a,not b))
+        compare(f"AC_{key}_N RC_{key}_N",f"OPEN_{key} REMOTE_{key}",lambda a,b:(not a,not b))
+    compare("INV_REQ MATCHED BLEED_LIT","NO_INV LOAD_TEST",lambda r,m,d:(not r,m and d and not r))
+    compare("LIMIT_A LIMIT_B","TEST_BOTH",lambda a,b:(not (a or b),))
+    def reverse(a,b,c,d):
+        rejected=(a and b) or (c and d)
+        return not (a and b),not (c and d),rejected,not rejected
+    compare("VO_A_UP LOAD_MINUS VO_B_DN LOAD_PLUS","REV_POS_N REV_NEG_N BACKFEED POLARITY_OK",reverse)
+
+
 def replay(b):
+    folded_logic(b)
     scores=[]
     def outcome(case,stage,signal,response="Drop both commands",residual="Contact parting, arc and stored energy unknown"):
         scores.append([case,stage,signal,response,residual,"HOLD"])

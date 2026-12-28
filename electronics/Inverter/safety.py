@@ -129,11 +129,10 @@ def run_channels():
         block(f"0{1+j}    Channel {key}","WATCH expiry 256 µs nominal.",
               "RUN expiry 1730.56 µs nominal.",
               "End of optical pulse is a positive edge.")
-        inv(n+2,"PULSE_"+key,"FALL_"+key)
+        inv2(n+2,"PULSE_"+key,"MIN_"+key,"FALL_"+key,"LONG_"+key)
         # Non-retriggerable wide outer pulse envelope. Time the end at the rising edge.
         timer(n+3,"FALL_"+key,"MIN_"+key,0,"402K" if j==0 else "487K",once=True)
         timer(n+4,"FALL_"+key,"MAX_"+key,0,"649K" if j==0 else "750K",once=True)
-        inv(n+5,"MIN_"+key,"LONG_"+key)
         and3(n+6,"MAX_"+key,"LONG_"+key,"PULSE_"+"BA"[j],"WIDTH_"+key)
         dff(n+7,"WIDTH_"+key,"PULSE_"+key,"NRST","SHAPE_"+key)
         tp(n,"PROGRESS_"+key)

@@ -401,8 +401,8 @@ def bypass():
          ["RESIDUAL_OK"]*4)
     pull(2817,"RESIDUAL_OK",val="3K3")
     allof(2821,"NO_PRE MAIN_GO PIN_LIVE RESIDUAL_OK SENSE_A SENSE_B","MATCHED")
-    and3(2822,"MATCHED","BLEED_LIT","INV_IDLE","LOAD_TEST")
-    inv(2823,"INV_REQ","INV_IDLE")
+    # U2640.4 already makes !INV_REQ for quiet entry on the same rail.
+    and3(2822,"MATCHED","BLEED_LIT","NO_INV","LOAD_TEST")
     block("03    Dwell and timeout","TP must remain valid through 180 to 420 ms.",
           "If the load test never finishes, release all",
           "contacts and require another cold cycle.")

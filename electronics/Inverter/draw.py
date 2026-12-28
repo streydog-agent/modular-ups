@@ -138,7 +138,8 @@ class Symbol:
                 right.reverse()
             n=max(len(left),len(right))
             dy=3.81
-            logic={"SN74HCS11PWR":("&",3,[12,6,8]),"SN74LVC08APWR":("&",2,[3,6,8,11]),
+            logic={"SN74LVC00APWR":("NAND",2,[3,6,8,11]),
+                   "SN74HCS11PWR":("&",3,[12,6,8]),"SN74LVC08APWR":("&",2,[3,6,8,11]),
                    "SN74LVC32APWR":("≥1",2,[3,6,8,11]),"SN74LVC14APWR":("INV",1,[2,4,6,8,10,12])}
             if kind in logic:
                 n+=1
@@ -173,6 +174,10 @@ class Symbol:
                             for x in (-2.1,2.1):
                                 put(f"(circle(center {point(x,y)})(radius .28){STROKE}{OUTLINE})")
                             put(segment((-2.1,y),(2.1,y+(1.35 if row=="NO" else 0))))
+                if kind=="SN74LVC1G02DCKR":
+                    put(glyph("NOR",0,0,1.25))
+                if kind=="SN74LVC2G14DCKR":
+                    put(glyph("2×INV",0,0,1.25))
                 if kind=="SN74HCS30PWR":
                     put(glyph("NAND",0,0,1.25))
                 if kind.startswith(("ISO","UCC5350","EC4SA","TLP2361","VO14642","VO617")):
@@ -198,7 +203,10 @@ class Symbol:
             mode="line"
             if p.name in ("SN74LVC74APWR","SN74LVC1G74DCUR") and p.pads[num].endswith("CLK"):
                 mode="clock"
-            if p.name=="SN74HCS30PWR" and num=="8":
+            if ((p.name=="SN74HCS30PWR" and num=="8") or
+                (p.name=="SN74LVC00APWR" and num in ("3","6","8","11")) or
+                (p.name=="SN74LVC1G02DCKR" and num=="4") or
+                (p.name=="SN74LVC2G14DCKR" and num in ("4","6"))):
                 mode="inverted"
             output.append(f'(pin {p.types[num]} {mode} {pos(x,y,0 if x<0 else 180)}(length {length})'
                           f'(name {q(p.pads[num])}{fx(1.22)})(number {q(num)}{fx(1.02)}))')

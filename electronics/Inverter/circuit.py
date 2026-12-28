@@ -181,6 +181,17 @@ def schmitt(n, a, b, ya, yb):
          [a,G,b,yb,V,ya],inputs=(1,3),out=(4,6),supplies=(2,5))
 
 
+def inv2(n, a, b, ya, yb):
+    # DCK6. Pair sections only within one function and one A/B channel.
+    chip(n,"SN74LVC2G14DCKR",DCK6,"A1 GND A2 Y2 VCC Y1",
+         [a,G,b,yb,V,ya],inputs=(1,3),out=(4,6),supplies=(2,5))
+
+
+def nor2(n,a,b,y):
+    chip(n,"SN74LVC1G02DCKR",DCK5,"A B GND Y VCC",[a,b,G,y,V],
+         inputs=(1,2),supplies=(3,5),out=(4,))
+
+
 def and3(n, a, b, c, y):
     chip(n,"SN74LVC1G11DCKR",DCK6,"A GND B Y VCC C",[a,G,b,y,V,c],
          inputs=(1,3,6),out=(4,),supplies=(2,5))

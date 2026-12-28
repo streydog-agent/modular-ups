@@ -72,5 +72,32 @@ def balance_kit(demand,guarded):
                               rms(q["src"]),rms(q["load"]),seam])
         if stage=="run":
             assert delivered[-7][13]>0 and delivered[-2][13]<0
-    return {"Sources.csv":table("Station_case,Role,Count,Out12_W,Brick_input_W,Raw_mA,Branch_direct_W,Post_max_A,Brick_max_A,Post_max_W,Loss_max_W,Net_min_W",source),
+    baseline=next(row for row in delivered if row[:2]==["run","BUILT"])
+    return {"BankOptions.csv":bank_options(bank,baseline),
+            "Sources.csv":table("Station_case,Role,Count,Out12_W,Brick_input_W,Raw_mA,Branch_direct_W,Post_max_A,Brick_max_A,Post_max_W,Loss_max_W,Net_min_W",source),
             "Delivery.csv":table("Station_case,Trial,OEM_W,Efficiency,Dock_mohm,Source_min_W,Trunk_W,Dock_W,Collector_W,Bleed_DCL_W,Bank_heat_W,C4_W,After_trunk_W,DC_room_W,OEM_pin_min_V,F2101_rms_A,F2401_rms_A,SUM_upper_A",delivered)}
+
+def bank_options(bank,baseline):
+    """Challenge the six-can choice under C4 loads. No transient or rating credit."""
+    supply,trunk,bank.AUX=baseline[5],baseline[6],baseline[11]
+    options=[]
+    for n in range(6,0,-1):
+        for path in (.070,.035):
+            for eta in (.91,.90):
+                for mixed in range(2 if n>1 else 1):
+                    # B3 expresses each element as a fraction of its older 6.8 mF.
+                    # Use C4 limits here. The mixed trial stresses one low-Z branch.
+                    parts=[(.0064/.0068,.40)]*n
+                    if mixed:
+                        parts[0]=(.0144/.0068,.05)
+                    q=bank.steady(parts,path,1.,eta,450.)
+                    pin=float(q["pin"].min())
+                    crest=max(sqrt(float((i*i).mean())) for i in q["current"])
+                    room=supply-trunk-q["P"]
+                    options.append([n,"one low Z" if mixed else "endurance",path*1000,eta,
+                                    float(q["c"].sum())*1000,1000*float(q["bus"].max()-q["bus"].min()),
+                                    pin,crest,q["heat"],room])
+    assert abs(options[0][6]-baseline[14])<1e-8 and abs(options[0][-1]-baseline[13])<1e-8
+    assert all(row[6]<45 for row in options if row[0]==1)
+    return table("Cans,Case,Dock_mohm,Efficiency,Effective_mF,Bus_pp_mV,Pin_min_V,"
+                 "Worst_can_rms_A,Bank_heat_W,DC_room_W",options)

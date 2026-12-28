@@ -70,6 +70,19 @@ def verify(b):
     pins(b,"U2502","AUX_REV AUX_REV B_GATE EF_DRV AUX_F UVLO OVP P2 DVDT ILIM NC NC NC BRICK_GO PGTH BRICK_GO AUX_OUT AUX_OUT NC NC NC NC NC NC P2")
     pins(b,"Q2502","EF_DRV AUX_F B_GATE")
     pins(b,"Q2503","BRICK_GO P2 EN_Q_N")
+    # The folded gates retain channel separation and both service polarities.
+    for j,key in enumerate("AB"):
+        for r in [2602+10*j,2802+10*j]:
+            assert b.models[f"U{r}"]=="SN74LVC2G14DCKR"
+        pins(b,f"U{2602+10*j}",f"PULSE_{key} P2 MIN_{key} LONG_{key} V3V3 FALL_{key}")
+        pins(b,f"U{2802+10*j}",f"AC_{key}_N P2 RC_{key}_N REMOTE_{key} V3V3 OPEN_{key}")
+    assert b.models["U3074"]=="SN74LVC1G02DCKR" and b.models["U3131"]=="SN74LVC00APWR"
+    pins(b,"U3074","LIMIT_A LIMIT_B P2 TEST_BOTH V3V3")
+    pins(b,"U3131","VO_A_UP LOAD_MINUS REV_POS_N VO_B_DN LOAD_PLUS REV_NEG_N P2 "
+         "BACKFEED REV_POS_N REV_NEG_N POLARITY_OK BACKFEED BACKFEED V3V3")
+    pins(b,"TP3130","BACKFEED")
+    assert b["U2640.3"]=="INV_REQ" and b.points("NO_INV")=={"U2640.4","U2642.2","U2822.6"}
+    pins(b,"U2822","MATCHED P2 BLEED_LIT LOAD_TEST V3V3 NO_INV")
     pins(b,"U2103","V_BUS I_SRC I_LOAD I_AUX NC NC P2 CS_N ADC_DI ADC_DO SCLK P2 REF3 V3V3")
     pins(b,"U2130","REF3 P2 VETO_DIV V_OK V5")
     pins(b,"U2201","V3V3 P2 H_TX NC H_RX NC NC P2 CLK_R_ISO CLK_R_ISO ISO5 CANL CANH NC CLK_R_ISO ISO5")
@@ -159,7 +172,12 @@ def mutation_test(b):
             ("U2202.40","LOCK_OK","Stale precharge map"),("U2707.3",V,"False dwell"),
             ("U2451.9","ACT12","Reduced release clamp"),("Q98711.1","A_G1","Shared driver"),
             ("U2775.7",G,"Meter bridges return"),("F2111.2","BUS48","Fuse bypass"),
-            ("U2103.3","I_AUX","Meter sign and order")]:
+            ("U2103.3","I_AUX","Meter sign and order"),
+            ("U2602.3","MIN_B","Crossed pulse timers"),("U2612.1","PULSE_A","Lost RUN B"),
+            ("U2802.1","RC_A_N","False AC mirror"),("U2812.3","RC_A_N","Shared remote witness"),
+            ("U2822.6",V,"Inverter request ignored during bypass proof"),
+            ("U3074.2","LIMIT_A","Single comparator proves both"),
+            ("U3131.10","REV_POS_N","Reverse quadrant bypass"),("U3131.13",G,"Stuck polarity grant")]:
         r,i=point.split(".")
         old=b.wires[r][i]
         assert old!=net

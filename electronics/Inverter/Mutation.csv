@@ -16,3 +16,11 @@ Q98711.1,B_G2,A_G1,Shared driver,Rejected
 U2775.7,INV48_N,P2,Meter bridges return,Rejected
 F2111.2,CAN_1,BUS48,Fuse bypass,Rejected
 U2103.3,I_LOAD,I_AUX,Meter sign and order,Rejected
+U2602.3,MIN_A,MIN_B,Crossed pulse timers,Rejected
+U2612.1,PULSE_B,PULSE_A,Lost RUN B,Rejected
+U2802.1,AC_A_N,RC_A_N,False AC mirror,Rejected
+U2812.3,RC_B_N,RC_A_N,Shared remote witness,Rejected
+U2822.6,NO_INV,V3V3,Inverter request ignored during bypass proof,Rejected
+U3074.2,LIMIT_B,LIMIT_A,Single comparator proves both,Rejected
+U3131.10,REV_NEG_N,REV_POS_N,Reverse quadrant bypass,Rejected
+U3131.13,BACKFEED,P2,Stuck polarity grant,Rejected

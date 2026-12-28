@@ -32,6 +32,8 @@ def loads(b):
     devices(V,"STM32",110,"U2202 at 120 MHz with peripherals")
     charge(V,1,15,"X2202 8 MHz plus output load","trial allocation")
     devices(V,"SN74",.15,"Discrete logic including dynamic switching")
+    # Do not take a load credit before measuring new transitions and fan-out.
+    charge(V,8,.15,"Switching reserve","Retain the allowance of eight retired gates/packages")
     devices(V,"LTC6993",.25,"Monostables","LTC6993 electrical table plus margin")
     devices(V,"TPS3808",.02,"Supply reset and dwell")
     devices(V,"TPS3700",.05,"Local windows",excepting=("U2544",))

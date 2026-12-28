@@ -4,6 +4,8 @@
 
 [Open Inverter.kicad_pro](Inverter.kicad_pro) in KiCad 9. The [root](Inverter.kicad_sch) indexes 43 functional sheets. [Safety](Safety.md) follows the controls and adverse cases. [Power](Power.md) follows energy, accuracy, timing, heat and dependencies. All three must be read together. B4's smaller bank and auxiliary estimate are superseded here.
 
+[Inverter simplification study · #138](Simplification.md) lists every page, the implemented changes and the proposed smaller endpoint. The schematic still contains the guarded branch. [BankOptions](BankOptions.csv) compares periodic operation with fewer cans. No reduced bank or outlet change is approved.
+
 ## Review and regeneration
 
 From the project root, with KiCad CLI 9 and its footprint collection, Python 3 with the repository's scientific dependencies, GCC, G++ and Git history through 26fc20b available, run
@@ -12,7 +14,7 @@ From the project root, with KiCad CLI 9 and its footprint collection, Python 3 w
 python3 -B electronics/Inverter/check.py --check
 ```
 
-Use `--write` only to refresh this hierarchy and its own tables after reviewing inputs. The checker exports a real KiCad XML netlist and all-severity ERC in a temporary directory. It compares the native fields, net names, pin functions, numbers, population and exact available footprint pad sets. It also checks physical cut paths separately, mutates 17 points, replays the native logic, recalculates measurements and repeats B6 source and load trials. The [mutation register](Mutation.csv) includes unauthorized return ties, an AC bypass, wrong COM and scrambled acquisition. Identical generator and drawing errors, nominal sensor truth, forced zero-delay logic or a library pad set can still miss a wrong part, orientation, timing race or unsafe assembly.
+Use `--write` only to refresh this hierarchy and its own tables after reviewing inputs. The checker exports a real KiCad XML netlist and all-severity ERC in a temporary directory. It compares the native fields, net names, pin functions, numbers, population and exact available footprint pad sets. It also checks physical cut paths separately, mutates 25 points and exhausts 44 input combinations on the changed gates, replays the native logic, recalculates measurements and repeats B6 source and load trials. The [mutation register](Mutation.csv) includes unauthorized return ties, an AC bypass, wrong COM and scrambled acquisition. Identical generator and drawing errors, nominal sensor truth, forced zero-delay logic or a library pad set can still miss a wrong part, orientation, timing race or unsafe assembly.
 
 | Read or edit | Scope |
 |---|---|
@@ -24,19 +26,19 @@ Use `--write` only to refresh this hierarchy and its own tables after reviewing 
 
 ## Installation and simplification
 
-The [installed register](Installation.csv) is the sole C4 **quantity** input to C6 and later A4. Sum `Kit` per candidate and class except `Mechanical gap`, which identifies required unselected work separately. The register expands the two multi-contact interface symbols and adds housings, crimp terminals, control operators, lugs and mounting items. It records 1,536 units before unselected mechanical gaps for one module. Some entries are material specifications or sets and still require exact terminations and lengths. [BOM](BOM.csv) is an overlapping symbol inventory. Never add it again. [Netlist](Netlist.csv) includes the 5,550 terminal assignments, fields and named bypass targets.
+The [installed register](Installation.csv) is the sole C4 **quantity** input to C6 and later A4. Sum `Kit` per candidate and class except `Mechanical gap`, which identifies required unselected work separately. The register expands the two multi-contact interface symbols and adds housings, crimp terminals, control operators, lugs and mounting items. It records 1,520 units before unselected mechanical gaps for one module. Some entries are material specifications or sets and still require exact terminations and lengths. [BOM](BOM.csv) is an overlapping symbol inventory. Never add it again. [Netlist](Netlist.csv) includes the 5,498 terminal assignments, fields and named bypass targets.
 
 | Native population | Count | Included |
 |---|---:|---|
-| Active | 362 | U, Q, D and X board parts including modules and discrete protection |
-| Passive | 1,082 | Resistors, capacitors, inductors, ferrite and thermistors |
+| Active | 354 | U, Q, D and X board parts including modules and discrete protection |
+| Passive | 1,074 | Resistors, capacitors, inductors, ferrite and thermistors |
 | Relays and links | 28 | Board-mounted K and F |
 | Wired | 24 | External equipment, relay, connectors and field contacts represented by native symbols |
-| Fitted total | 1,496 | One load-end only |
+| Fitted total | 1,480 | One load-end only |
 | Land only | 264 | 200 cold test pads, 61 wire terminations, two C3 challenge targets and one net tie |
 | DNP | 9 | Physical commissioning holds, zero kit quantity |
 
-The 43,820.5 mm² sum of [library rectangles](Size.csv) includes cold probes and omissions, with pad extents where courtyard data are missing. This is an occupancy warning, not a fit result. No routing, live spacing, thermal gaps, vent clearance, joinery, service reach, harness bends, switch travel or enclosure depth has been certified. Keep [B7's unresolved fit](../../verification/distributed/fit/README.md), add the actual field parts and segregate clean electronics, DC force conductors, appliance and mains compartments.
+The 43,714.2 mm² sum of [library rectangles](Size.csv) includes cold probes and omissions, with pad extents where courtyard data are missing. This is an occupancy warning, not a fit result. No routing, live spacing, thermal gaps, vent clearance, joinery, service reach, harness bends, switch travel or enclosure depth has been certified. Keep [B7's unresolved fit](../../verification/distributed/fit/README.md), add the actual field parts and segregate clean electronics, DC force conductors, appliance and mains compartments.
 
 The earlier working draft had 1,443 fitted symbols and depended on 19 assumed challenge responses. Replacing those assumptions increased the physical count. There is no external challenge connector or invisible safety input. The remaining uncertainties are named in [Safety](Safety.md). Reuse U2202 for control, dual output ADC and serial measurement, remove the old shared converters, head clock, display, expanders, duplicate isolated ADC bus and active brake. Replace eight low-current driver chains with U2450 and U2451, keeping the higher-current dedicated interrupt driver. One velocity probe plus tach tests blocked flow and rotation. The meter, hard thresholds and physical contacts have distinct jobs. Potential reductions need the open-lead, stuck-on and missing-rail regressions before credit.
 

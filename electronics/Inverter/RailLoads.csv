@@ -1,7 +1,8 @@
 Rail,Contributor,Count,mA_each,mA_sum,Output_W,Basis,Decision
 V3V3,U2202 at 120 MHz with peripherals,1,110,110,0.377300,trial allocation,HOLD
 V3V3,X2202 8 MHz plus output load,1,15,15,0.051450,trial allocation,HOLD
-V3V3,Discrete logic including dynamic switching,141,0.150000,21.150000,0.072544,trial allocation,HOLD
+V3V3,Discrete logic including dynamic switching,133,0.150000,19.950000,0.068429,trial allocation,HOLD
+V3V3,Switching reserve,8,0.150000,1.200000,0.004116,Retain the allowance of eight retired gates/packages,HOLD
 V3V3,Monostables,23,0.250000,5.750000,0.019723,LTC6993 electrical table plus margin,HOLD
 V3V3,Supply reset and dwell,11,0.020000,0.220000,0.000755,trial allocation,HOLD
 V3V3,Local windows,4,0.050000,0.200000,0.000686,trial allocation,HOLD
