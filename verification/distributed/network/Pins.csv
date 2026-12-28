@@ -1,0 +1,22 @@
+device,candidate,pins,nets,condition
+U1802,LCMXO2-1200HC-6TG100I,12 13 20 21,RUN_A_NRX RUN_B_NRX REQUEST_A REQUEST_B,RX pulled high and TX pulled down externally
+U1802,LCMXO2-1200HC-6TG100I,34 35 38 39,PROBE_CAN PROBE_CLOCK PROBE_NOK FPGA_SAFE_KICK,Two low-default requests. Pin 38 pulled high. Pin 39 B2 hardware timer input
+U701,STM32G474RET6,13 14 42 43 44,VHV_A VBUS_A CMD_PWM WD_KICK CMD_FRESH,VBUS pilot only. PA8 TIM1. PA9 monitors progress. PA10 accepted epoch
+U2202,STM32G474RET6,5 18 19 20 21 45 46,HSE8 CS_N SCLK ADC_DO ADC_DI H_RX H_TX,Endpoint AF9. ISO1042DW wiring like A3 U707 with isolated local rail
+U2101,ISO7741DWR,3 4 5 6 11 12 13 14,CS_N SCLK ADC_DI ADC_DO DOUT DIN CLK SEL_N,Guard both isolated rails and ADC clock skew
+U2103,MCP3204-BI/SL,1 2 3 4 8 9 10 11 13,V_BUS I_SRC I_LOAD I_AUX SEL_N DIN DOUT CLK REF3,Existing U2101 isolation and measured chain required
+KCAN,G6K-2F-Y DC5,1 2 3 4 5 6 7 8,V5 NC P_PLUS CANH CANL P_MINUS NC KCAN_SINK,NO probes through 75R each. 1 positive coil
+KCLK,G6K-2F-Y DC5,1 2 3 4 5 6 7 8,V5 NC P_PLUS CLK_A CLK_B P_MINUS NC KCLK_SINK,NO. Never conduct both selections
+UTCAN UTCLK,SN74LVC1G11DCKR,1 2 3 4 5 6,KEY_HW PGND PROBE_REQUEST TEST_KEYED V3V3 OTHER_RELEASED,Two separate stages. Independent hardware interlock during cold test only
+QCAN QCLK,BSS138,1 2 3,TEST_KEYED PGND COIL_SINK,Per relay use low pulldown and local flyback clamp
+UPROBE,TLV1702DGKR,1 2 3 4 5 6 7 8,P_WINDOW P_LOW_NEG P_LOW_POS CLK_R_ISO P_HIGH_POS P_HIGH_NEG P_WINDOW ISO5,Open collector wired positive window with 47k to ISO5
+QTEST,BSS138,1 2 3,P_WINDOW CLK_R_ISO TEST_SINK,No connection to local logic ground
+UTEST,TLP2361,1 3 4 5 6,TEST_LED TEST_SINK PGND PROBE_NOK V3V3,1k30 LED feed from ISO5 and high when open
+URUN_A URUN_B,EC2SA-12S15N,1 2 3 6 7,PGND V12_LOCAL DISABLE RUN15 RUN_RET,Separate pair per station. Repeat with no link between A and B domains
+QKEY_A QKEY_B,BSS138,1 2 3,KEY_HW PGND DISABLE,Inhibit pulled up from V12_LOCAL. Pin open is on. Additional keyed gating required
+UGATE_A UGATE_B,SN74LVC1G11DCKR,1 2 3 4 5 6,KEY_HW PGND REQUEST FIRE V3V3 RUN_CHAIN_HW,Two independent permissions. Avoid prearm dependency on phase lock
+U2607 U2608,UCC5350SBDR,1 2 3 4 5 6 7 8,V3V3 FIRE PGND PGND RUN15 OUT_H OUT_L RUN_RET,One per A and B driver. Controller-side pull down
+QTX_A QTX_B,2N7002,1 2 3,GATE RUN_RET RETURN_WIRE,10R series from each output to gate and 100k to source
+U90112,TLP2361,1 3 4 5 6,S3_B S3_A PGND RUN_A_NRX V3V3,S3 through LED only. S4 continuous return to QTX_A drain
+U90118,TLP2361,1 3 4 5 6,S5_B S5_A PGND RUN_B_NRX V3V3,S5 through LED only. S6 continuous return to QTX_B drain
+UIA UIB,TLP2361,1 3 4 5 6,S_ODD S_EVEN INV_RET RUN_NRX INV_3V3,Inverter terminal LED turns S3 to S4 and S5 to S6 with dark output side permitted before transfer
