@@ -1,0 +1,80 @@
+case,us,challenge_event,rails,old_demand,authorization,TIM1_MOE,main_path_trial,retry_possible,new_stroke,clearance
+native only,0.000000,contact degrades,1,1,1,1,1,0,0,HOLD
+native only,53.993904,VHV witness,1,1,1,1,1,0,0,HOLD
+native only,237.995689,OVPA begins if drive persisted,1,1,1,1,1,0,0,HOLD
+native only,240.027904,SS discharged,1,1,1,1,1,0,0,HOLD
+native only,387.281756,OVPA clear,1,1,1,1,1,0,0,HOLD
+native only,823.088492,feedback restored,1,1,1,1,1,0,0,HOLD
+native only,1267.281756,SS retry opportunity,1,1,1,1,1,1,0,HOLD
+native only,2997.309000,lease timeout,1,1,0,0,1,0,0,HOLD
+bare break automatic MOE,0.000000,contact degrades,1,1,1,1,1,0,0,HOLD
+bare break automatic MOE,53.993904,VHV witness,1,1,1,1,1,0,0,HOLD
+bare break automatic MOE,55.993904,break latched,1,1,1,0,1,0,0,HOLD
+bare break automatic MOE,237.995689,OVPA begins if drive persisted,1,1,1,0,1,0,0,HOLD
+bare break automatic MOE,240.027904,SS discharged,1,1,1,0,1,0,0,HOLD
+bare break automatic MOE,387.281756,OVPA clear,1,1,1,0,1,0,0,HOLD
+bare break automatic MOE,823.088492,feedback restored,1,1,1,0,1,0,0,HOLD
+bare break automatic MOE,833.088492,automatic timer update,1,1,1,1,1,0,0,HOLD
+bare break automatic MOE,1267.281756,SS retry opportunity,1,1,1,1,1,1,0,HOLD
+bare break automatic MOE,2997.309000,lease timeout,1,1,0,0,1,0,0,HOLD
+sticky break plus B2,0.000000,contact degrades,1,1,1,1,1,0,0,HOLD
+sticky break plus B2,53.993904,VHV witness,1,1,1,1,1,0,0,HOLD
+sticky break plus B2,55.993904,break latched,1,1,1,0,1,0,0,HOLD
+sticky break plus B2,198.993904,stop propagated,1,1,0,0,1,0,0,HOLD
+sticky break plus B2,210.993904,battery cut trial,1,1,0,0,0,0,0,HOLD
+sticky break plus B2,237.995689,OVPA begins if drive persisted,1,1,0,0,0,0,0,HOLD
+sticky break plus B2,240.027904,SS discharged,1,1,0,0,0,0,0,HOLD
+sticky break plus B2,387.281756,OVPA clear,1,1,0,0,0,0,0,HOLD
+sticky break plus B2,823.088492,feedback restored,1,1,0,0,0,0,0,HOLD
+sticky break plus B2,1267.281756,SS retry opportunity,1,1,0,0,0,0,0,HOLD
+sticky break plus B2,2997.309000,lease timeout,1,1,0,0,0,0,0,HOLD
+PB8 direct clear,0.000000,contact degrades,1,1,1,1,1,0,0,HOLD
+PB8 direct clear,53.993904,VHV witness,1,1,1,1,1,0,0,HOLD
+PB8 direct clear,55.993904,break latched,1,1,1,0,1,0,0,HOLD
+PB8 direct clear,55.993904,stop propagated,1,1,0,0,1,0,0,HOLD
+PB8 direct clear,67.993904,battery cut trial,1,1,0,0,0,0,0,HOLD
+PB8 direct clear,237.995689,OVPA begins if drive persisted,1,1,0,0,0,0,0,HOLD
+PB8 direct clear,240.027904,SS discharged,1,1,0,0,0,0,0,HOLD
+PB8 direct clear,387.281756,OVPA clear,1,1,0,0,0,0,0,HOLD
+PB8 direct clear,823.088492,feedback restored,1,1,0,0,0,0,0,HOLD
+PB8 direct clear,1267.281756,SS retry opportunity,1,1,0,0,0,0,0,HOLD
+PB8 direct clear,2997.309000,lease timeout,1,1,0,0,0,0,0,HOLD
+stopped CPU and sticky break,0.000000,contact degrades,1,1,1,1,1,0,0,HOLD
+stopped CPU and sticky break,53.993904,VHV witness,1,1,1,1,1,0,0,HOLD
+stopped CPU and sticky break,55.993904,break latched,1,1,1,0,1,0,0,HOLD
+stopped CPU and sticky break,237.995689,OVPA begins if drive persisted,1,1,1,0,1,0,0,HOLD
+stopped CPU and sticky break,240.027904,SS discharged,1,1,1,0,1,0,0,HOLD
+stopped CPU and sticky break,326.899904,stop propagated,1,1,0,0,1,0,0,HOLD
+stopped CPU and sticky break,338.899904,battery cut trial,1,1,0,0,0,0,0,HOLD
+stopped CPU and sticky break,387.281756,OVPA clear,1,1,0,0,0,0,0,HOLD
+stopped CPU and sticky break,823.088492,feedback restored,1,1,0,0,0,0,0,HOLD
+stopped CPU and sticky break,1267.281756,SS retry opportunity,1,1,0,0,0,0,0,HOLD
+stopped CPU and sticky break,2997.309000,lease timeout,1,1,0,0,0,0,0,HOLD
+bias returns request held,0.000000,contact degrades,1,1,1,1,1,0,0,HOLD
+bias returns request held,53.993904,VHV witness,1,1,1,1,1,0,0,HOLD
+bias returns request held,55.993904,break latched,1,1,1,0,1,0,0,HOLD
+bias returns request held,198.993904,stop propagated,1,1,0,0,1,0,0,HOLD
+bias returns request held,210.993904,battery cut trial,1,1,0,0,0,0,0,HOLD
+bias returns request held,237.995689,OVPA begins if drive persisted,1,1,0,0,0,0,0,HOLD
+bias returns request held,240.027904,SS discharged,1,1,0,0,0,0,0,HOLD
+bias returns request held,354.993904,gate and logic rails lost,0,1,0,0,0,0,0,HOLD
+bias returns request held,374.993904,rails recover,1,1,0,0,0,0,0,HOLD
+bias returns request held,387.281756,OVPA clear,1,1,0,0,0,0,0,HOLD
+bias returns request held,823.088492,feedback restored,1,1,0,0,0,0,0,HOLD
+bias returns request held,1267.281756,SS retry opportunity,1,1,0,0,0,0,0,HOLD
+bias returns request held,2997.309000,lease timeout,1,1,0,0,0,0,0,HOLD
+bias returns fresh cold stroke,0.000000,contact degrades,1,1,1,1,1,0,0,HOLD
+bias returns fresh cold stroke,53.993904,VHV witness,1,1,1,1,1,0,0,HOLD
+bias returns fresh cold stroke,55.993904,break latched,1,1,1,0,1,0,0,HOLD
+bias returns fresh cold stroke,198.993904,stop propagated,1,1,0,0,1,0,0,HOLD
+bias returns fresh cold stroke,210.993904,battery cut trial,1,1,0,0,0,0,0,HOLD
+bias returns fresh cold stroke,237.995689,OVPA begins if drive persisted,1,1,0,0,0,0,0,HOLD
+bias returns fresh cold stroke,240.027904,SS discharged,1,1,0,0,0,0,0,HOLD
+bias returns fresh cold stroke,354.993904,gate and logic rails lost,0,1,0,0,0,0,0,HOLD
+bias returns fresh cold stroke,374.993904,rails recover,1,1,0,0,0,0,0,HOLD
+bias returns fresh cold stroke,387.281756,OVPA clear,1,1,0,0,0,0,0,HOLD
+bias returns fresh cold stroke,823.088492,feedback restored,1,1,0,0,0,0,0,HOLD
+bias returns fresh cold stroke,1267.281756,SS retry opportunity,1,1,0,0,0,0,0,HOLD
+bias returns fresh cold stroke,2997.309000,lease timeout,1,1,0,0,0,0,0,HOLD
+bias returns fresh cold stroke,5000000.000000,verified cold and released,1,0,0,0,0,0,1,HOLD
+bias returns fresh cold stroke,5100000.000000,new physical stroke,1,0,1,0,0,0,1,HOLD
