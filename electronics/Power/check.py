@@ -84,24 +84,16 @@ def contract(previous):
     TP8201 IOUT_PROBE
     J7801 SYS5
     J7802 PGND
-    R7801 HV_LOCAL MID
-    R7802 MID TAP
-    R7803 TAP PGND
-    C7801 HV_LOCAL TAP
-    C7802 TAP PGND
-    C7806 TAP PGND
-    C7803 SYS5 PGND
+    R519 OVPA AGND
+    C525 OVPA AGND
+    C514 SS_D AGND
     C7807 SYS5 PGND
-    U7801 LOCAL_OK PGND REF TAP_IN SYS5
-    U7802 REF PGND NC
-    U7803 PERMIT PGND LOCAL_OK NC SYS5 SYS5
-    R7804 LOCAL_OK PERMIT
+    U7803 PERMIT PGND SYS5 NC SYS5 SYS5
+    R7804 SYS5 PERMIT
     R7805 PERMIT PGND
     R7806 V10_AUX BLOCK
     R7807 EN_REQ_IN EN_PWM
-    R7808 TAP TAP_IN
     R7810 SYS5 PGND
-    R7811 SYS5 REF
     Q7803 PERMIT PGND BLOCK
     Q7804 BLOCK AGND NFAULT_D
     Q7805 BLOCK PGND EN_PWM
@@ -109,6 +101,10 @@ def contract(previous):
     for line in additions.strip().splitlines():
         ref, *nets = line.split()
         expected[ref] = {str(n): net for n, net in enumerate(nets, 1)}
+    # Explicit native protection contract, independent of the archived board.
+    for pin, net in [(4,'VINX'),(6,'HV_LOCAL'),(9,'OVPA'),(10,'UVLO_D'),(12,'SS_D'),
+                     (19,'V10_AUX'),(27,'NFAULT_D'),(39,'EN_PWM'),(43,'EN_PWM')]:
+        assert expected['U501'][str(pin)] == net
     return expected
 
 
@@ -127,6 +123,12 @@ def negatives(actual, expected):
         dict(actual, Q7804={**actual['Q7804'], '3':'NC'}),
         dict(actual, U501={**actual['U501'], '43':'EN_REQ_IN'}),
         dict(actual, J7801={'1':'OVP5_A'}), dict(actual, J580={'1':'CSB1'}),
+        dict(actual, U501={**actual['U501'], '9':'AGND'}),
+        dict(actual, C525={'1':'HV_LOCAL', '2':'AGND'}),
+        dict(actual, C514={'1':'NFAULT_D', '2':'AGND'}),
+        dict(actual, U7803={**actual['U7803'], '3':'SS_D'}),
+        dict(actual, R7804={'1':'LOCAL_OK', '2':'PERMIT'}),
+        dict(actual, Q7805={**actual['Q7805'], '3':'EN_REQ_IN'}),
         dict(actual, R581={'1':'CAP_P', '2':'CAP_P'})]
     for altered in bad:
         try:
@@ -201,14 +203,15 @@ def main(write):
     critical = {r['Ref']:r['MPN'] for r in read(ASM/'BridgeDelta.csv')
                 if r['Ref'] in catalog and r['Board']=='Power'
                 and r['Sheet'] in ('BridgeCore','BridgeStores')}
-    critical.update(U7801='TLV3201AIDBVR', U7802='LM4040A30IDBZR', U7803='TPS3808G50DBVR',
-                    R7801='RT0603BRD07182KL', R7802='RT0603BRD07137KL', R7803='RT0603BRD0720KL')
+    critical.update(U501='LM5170QPHPRQ1', R519='RT0603BRD0768K1L', C525='C0603C220J5GACTU',
+                    C514='C0603C223K5RACTU', U7803='TPS3808G50DBVR', R7804='RC0603FR-0711KL')
     for ref,mpn in critical.items():
         assert catalog[ref]['MPN']==mpn, ref
-    for ref, value in dict(R518='76k8', R519='68k1', R7804='10k', R7805='100k', R7806='2k2',
-                           R7807='1k', R7808='1k', R7810='1k', R7811='10k',
-                           C7801='100p', C7802='1n5', C7806='91p').items():
+    for ref, value in dict(R518='76k8', R519='68k1', C525='22p', C514='22n', R607='10k',
+                           R7804='11k', R7805='100k', R7806='2k2', R7807='1k',
+                           R7810='1k', C7807='100n').items():
         assert catalog[ref]['Value'].split()[0]==value, ref
+    assert catalog['R519']['Value'] == '68k1 0.1%' and catalog['C525']['Value']=='22p C0G'
     record('Guard', 'Screen Low High Unit Assumption State',
            [(label, f'{lo:.6f}', f'{hi:.6f}', unit, note, 'HOLD')
             for label, lo, hi, unit, note in screen()], write)

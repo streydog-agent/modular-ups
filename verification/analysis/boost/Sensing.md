@@ -12,6 +12,10 @@
 
 **Control discrepancy.** The original schematic takes R8210.1 from LV_FAST at R501.1 and R8211.1 from L_IN at R501.4. This includes force-path error. The generated [Q01 correction](../../../electronics/distribution/Assembly/shunts.py) takes .2 and .3 respectively. Both versions still hard-wire J566/J567 to those sense pads without the proposed source guards. Retire these departures, J678 and all three harness entries together under #96. Unwired pads remain connected locally. Do not swap the sense pair. [Pad geometry](../../metrology/Polarity.md) places .2 beside .1 and .3 beside .4 for positive 1→4 flow. Reversing gives −5 mV at +1 A.
 
+## Restart inputs after the OVPA change
+
+[Updated pin checks](sensing.py) cover both versions of Control and the current Power sheet. Only U501 and C514 touch SS_D. A low at J574 can clear U612B through J674, U1807 and U617. Native overvoltage does not guarantee that low. The [restart cases](../../../electronics/Power/README.md#restart-behavior) reproduce an unobserved retry and a stale PWM request after re-arming. R502 measures export after D504. Loss of measured current can be useful under established load, but it does not identify OVPA uniquely.
+
 ## Observations and omissions
 
 | Positive direction and receiver | Retain without M1 | What M1 adds |

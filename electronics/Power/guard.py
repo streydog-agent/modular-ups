@@ -1,43 +1,40 @@
-"""Conditional local protection calculations for the #98 drawing. No release limits."""
-import math
+"""Conditional native OVPA and shared-bias checks for #46 / #98. No release limits."""
+from math import log
 
 
 def screen():
-    # SI units. Three excursions are sensitivities, not part qualifications.
-    # TI LM4040A30I §6.11. Input bias includes the divider and R7808.
-    top, bottom, series = 319e3, 20e3, 1e3
-    nom = 3*(1 + top/bottom)
-    assert math.isclose(nom, 50.85)
-    def pickup(direction, drift):
-        a = top * (1 + direction*drift)
-        b = bottom * (1 - direction*drift)
-        error = .022 + .0011 + .004 + .0012 + 5e-9 * (series*1.01 + a*b/(a+b))
-        return (3 + direction*error) * (1 + a/b)
-    for label, ppm in [('initial_ratio', 0), ('opposed_25ppm', 25), ('opposed_50ppm', 50)]:
-        drift = .001 + 65*ppm*1e-6
-        low, high = [pickup(d, drift) for d in (-1,1)]
-        yield label, low, high, 'V', 'Static crossing, full reference and comparator screen'
-    # Reject the previous 51.30 V late assumption even before adding offset.
-    assert 3.022 * (1 + top*1.001/(bottom*.999)) > 51.30
-    assert pickup(-1,.002625) > 50.10 and 51.58 < pickup(1,.002625) < 51.60
-    assert pickup(-1,.00425) < 50.10
-    # Shunt bias at a provisional 4.50–5.25 V, not an admission window.
-    iz_lo = (4.50-3.0231)/10100 - 5e-9
-    iz_hi = (5.25-2.9769)/9900 + 5e-9
-    assert 82e-6 < iz_lo < iz_hi < 1e-3
-    yield 'reference_bias', iz_lo*1e6, iz_hi*1e6, 'uA', 'R7811, 4.50 to 5.25 V'
-    # Ignore parasitics. Compensate a 100 pF top arm with 1595 pF low.
-    fractions = [100*(1+s*.05)/(100*(1+s*.05)+1591*(1-s*.05)) for s in (-1,1)]
-    yield 'fast_divider', *fractions, 'V/V', 'Instantaneous capacitive division before R7808'
-    yield 'tap_edge', *(v*95/.99 for v in fractions), 'mA', '95 V step, ideal dead clamp, 990 ohm'
-    inj = 95/(top*(1-.002625))
-    yield 'floating_5V', 0., inj*1010, 'V', 'Divider only, all DC current into R7810, no other injection'
-    # An open local feed with only R7810 drawing current.
-    yield '5V_fall', *(1e6*1000*200e-9*math.log(5/v) for v in (4.65*1.02,4.65*.98)), 'us', 'Nominal RC to SENSE, excludes reset delay'
-    yield 'enable', *(v/(1+1e3*(1/10e3+2/100e3)) for v in (3.,3.3)), 'V', 'Ideal Control driver, nominal two 100k sinks and R607'
-    yield 'block_bias', *(1e3*v*v/2200 for v in (10.62,11.025)), 'mW', 'R7806 enabled, neglect Q7803 voltage'
-    yield 'gate_fall', *(1e6*(10e3/1.1)*50e-12*math.log((5/1.1)/v) for v in (1.5,.5)), 'us', 'Q7803 gate RC only, ignore parallel supervisor'
-    yield 'bank_energy', *(.5*(820+112+6*2.2+.01)*1e-6*v*v for v in (50.1,52.5)), 'J', 'Nominal nameplates, HV_LOCAL and linked C502'
+    # TI SNVSAQ6D §§7.5, 8.3.10 and 8.3.17. Units kΩ, pF, µs.
+    # No limits published for the internal pullup, VINX loss or hysteresis.
+    arms = (68.1 * .999, 68.1 * 1.001)
+    ratios = [1 + 3000 / r for r in reversed(arms)]
+    typ = 1 + 3000 / 68.1
+    pickup = (1.15 * ratios[0], 1.22 * ratios[1])
+    assert 51.75 < pickup[0] < 51.77 and 55.01 < pickup[1] < 55.03
+    yield 'OVPA_pickup', *pickup, 'V', '1.15–1.22 V pin, R519 ±0.1%, 3 MΩ typical, VINX = VIN'
+    yield 'OVPA_release', 1.05 * ratios[0], 1.12 * ratios[1], 'V', 'Same corners with typical 100 mV hysteresis'
+    rc = [r * 3000 / (r + 3000) * .022 * tol for r, tol in zip(arms, (.95, 1.05))]
+    yield 'OVPA_RC', *rc, 'us', 'C525 ±5%, no parasitics, excludes typical 5 µs glitch filter'
+    # Constant net discharge down through the hysteresis window. No residual
+    # injection, phase current, ESR jump or sudden reconnection in this trial.
+    for name, cap in [('intact', 626.32), ('C502_open', 68.72)]:
+        charge = cap * .1 * typ  # µC
+        yield 'decay_' + name, charge / 100, charge / 1, 'ms', '100 to 1 mA net drain, typical hysteresis only'
+    # C514 initial tolerance, ISS and SS thresholds typical only.
+    ss = 22 * (1 - .23) / .025
+    yield 'SS_to_PWM', .9 * ss, 1.1 * ss, 'us', '0.23 to 1 V with 25 µA, 22 nF ±10%, after release'
+    # TPS3808G50 SBVS050N §§6.5–6.6, 7.3.4. One 100 nF cap remains.
+    sense = (4.65 * .98, 4.65 * 1.02)
+    yield 'SENSE_fall', *sense, 'V', 'TPS3808G50 full-temperature threshold'
+    yield '5V_fall', *(100 * log(5/v) for v in reversed(sense)), 'us', 'R7810 and C7807 alone, excludes reset delay'
+    yield 'RESET_release', 12, 28, 'ms', 'CT open, after SENSE and MR recover'
+    assert 11 * .99 > 10  # Minimum pullup in §7.3.4
+    permit = [v * d / (u+d) - i * u*d / (u+d) for v,u,d,i in
+              [(sense[0], 11.11, 99, .0004), (5.25, 10.89, 101, 0)]]
+    yield 'PERMIT_gate', *permit, 'V', 'Before falling trip to 5.25 V trial, 1% arms, 0.4 to 0 µA sink'
+    yield 'reset_sink', 0, 5.25/10.89, 'mA', 'Pullup contribution only, 5.25 V trial, RESET at ground'
+    yield 'enable', *(v/1.12 for v in (3.,3.3)), 'V', 'At U501 for given J573 levels, two 100k sinks and R607'
+    yield 'block_bias', *(v*v/2.2 for v in (10.62,11.025)), 'mW', 'R7806 enabled, neglect Q7803 voltage'
+    yield 'bank_energy', *(.5*(820+112+6*2.2+.01)*1e-6*v*v for v in (48.,1.185*typ)), 'J', 'Nameplates at 48 V and nominal OVPA, linked C502'
 
 
 if __name__ == '__main__':

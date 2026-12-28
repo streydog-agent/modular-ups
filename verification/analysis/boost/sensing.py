@@ -48,6 +48,28 @@ def check_sheets():
             require(control, 'TRIP_N', 'R8211.2 C8211.2 U8210.1')
             require(control, 'IOUT1', 'J678.1 R8224.1')
             require(control, 'IOUT_PROBE', 'R8224.2 TP8201.1')
+            # #14 / #98: a real nFAULT clears U612B in both Control drawings.
+            require(control, 'NFAULT_D', 'J674.1 U1807.3 R8305.1')
+            require(control, 'DRIVE_OK', 'U1807.4 U617.5')
+            require(control, 'RUN_OK', 'U617.6 U612.13 U712.6')
+            require(control, 'MON_RUN_OK', 'U712.14 U701.58')
+            require(control, 'ENROLLED', 'U701.55 R706.1 TP8314.1 U507.12')
+            require(control, 'PRE_OK', 'U507.8 U612.1')
+            require(control, 'AUX_ARM', 'U701.52 R8307.1 TP8315.1 U612.3')
+            require(control, 'HELD_CLR_N', 'U632.3 U631.1 TP1316.1')
+            require(control, 'CK_READY', 'U632.6 U631.2 TP1315.1')
+            require(control, 'RUN_ARM', 'U612.11 U701.53 R8308.1 TP8316.1')
+            require(control, 'PWM_PERMIT', 'U612.9 U617.9')
+            require(control, 'PWM_REQ', 'U701.54 U617.11 U631.3 TP1351.1 R704.1')
+            require(control, 'PWM_DRV', 'U617.8 JP602.1')
+            require(control, 'EN_PWM', 'JP602.2 J673.1 U619.6 R8309.1')
+            require(control, 'BR_ADC', 'R723.2 R724.1 C723.1 U701.22')
+            assert {'U701.42','U8221.6'} <= control['CMD_PWM']
+            assert {'U617.4','U632.4'} <= control['CLK_OK']
+            assert {'U612.2','U612.4','U612.10','U612.12','U631.4'} <= control['V3V3']
+            assert {'U617.3', 'U612.5', 'J672.1'} <= control['UVLO_D']
+            assert {'U617.10', 'U631.5'} <= control['CLK_HELD']
+            assert {'R723.1', 'U505.5'} <= control['BR_I']
         power, values = netlist(EL/'Power', out/'draft.xml')
         print('Power draft')
         assert not set(values).intersection('J578 J579 J580 U99210 U99220 U99009 U99109'.split())
@@ -55,6 +77,12 @@ def check_sheets():
         require(power, 'IOUT1', 'U501.37 R527.1 C515.1 R8224.1')
         require(power, 'IOUT_PROBE', 'R8224.2 TP8201.1')
         require(power, 'IOUT2', 'U501.38 R627.1 C615.1 TP638.1')
+        assert not {'U7801','U7802','R7801','R7802','R7803'} & values.keys()
+        require(power, 'OVPA', 'U501.9 R519.1 C525.1')
+        require(power, 'SS_D', 'U501.12 C514.1')
+        require(power, 'PERMIT', 'U7803.1 R7804.2 R7805.1 Q7803.1')
+        require(power, 'SYS5', 'J7801.1 R7804.1 R7810.1 C7807.1 U7803.3 U7803.5 U7803.6')
+        require(power, 'EN_REQ_IN', 'J573.1 R7807.1')
         require(power, 'BLOCK', 'R7806.2 Q7803.3 Q7804.1 Q7805.1')
         require(power, 'NFAULT_D', 'Q570.3 Q7804.3 J574.1 U501.27')
         require(power, 'EN_PWM', 'Q7805.3 R607.1 R7807.2 U501.39 U501.43')
@@ -88,6 +116,55 @@ def check_permits():
         require(nets, f'/BridgeGuard{arm}/PK_OK', f'U99{n}09.3 U99{n}05.9')
 
 
+def restart():
+    """Settled logic only, with Control powered, healthy clock and nonzero demand.
+
+    Model U612 A/B, U631 A and U617 after the pin checks. 'drive' is the
+    actual nFAULT level received, not a guess about a short dip or OVPA.
+    No timing simulation. A true result means a possible start after SS.
+    """
+    aux = run = held = False
+    previous = (False, False, False)
+
+    def step(*, enrolled=True, drive=True, ovpa=False, block=False, aux_arm=False,
+             run_arm=False, request=True, linked=True):
+        nonlocal aux, run, held, previous
+        a, r, q = previous
+        previous = aux_arm, run_arm, request
+        aux = enrolled and (aux or (aux_arm and not a))  # PRE_OK clears U612A
+        run = aux and drive and (run or (run_arm and not r))  # RUN_OK clears B
+        # Assume POWER_OK and CLOCK_CLEAR_N stay high, CK_READY valid.
+        if request and not q:
+            held = True
+        pwm_drv = run and held and request
+        return linked and pwm_drv and not block and not ovpa
+
+    # Every trace except the explicit open link assumes future JP602 fitted.
+    assert not step(request=False, aux_arm=True)
+    assert not step(request=False, run_arm=True)
+    assert not step(linked=False) and step()
+    # Open export with stale request. No nFAULT pulse on native OVPA.
+    for _ in range(2):
+        assert not step(ovpa=True) and run and step()
+    # A brief block that never registers on Control leaves the same hazard.
+    assert not step(block=True) and step()
+    # A captured low asynchronously clears RUN even if RUN_ARM stays high.
+    assert not step(drive=False, run_arm=True) and not run
+    assert not step(run_arm=True)
+    assert not step() and step(run_arm=True)
+    # PWM_REQ alone is reversible. Withdrawal of enrollment clears BOTH
+    # permits but can leave CLK_HELD set, so don't re-arm into a stale request.
+    assert not step(request=False) and step()
+    assert not step(enrolled=False) and not aux and not run and held
+    assert not step() and not step(aux_arm=True)
+    assert step(run_arm=True)  # adverse: no fresh PWM_REQ edge required
+    assert not step(enrolled=False, request=False)
+    assert not step(request=False, aux_arm=True)
+    assert not step(request=False, run_arm=True)
+    assert step()
+    print('Restart: captured fault needs RUN_ARM. OVPA alone permits retry. JP602 open inhibits.')
+
+
 def adverse():
     print('A per phase, A sum before bias, mV on Q01 pads 2-3 under injected fault')
     for case, a, b, sign in [('cancel', 12., -12., 1), ('aggregate', 9., 9., 1),
@@ -106,5 +183,6 @@ if __name__ == '__main__':
         raise SystemExit('Assertions required')
     check_sheets()
     check_permits()
+    restart()
     adverse()
     print('HOLD | no credited fast signed or sum protection')

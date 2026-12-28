@@ -32,9 +32,9 @@ An open D504, K501, lead or branch fuse strands HV_LOCAL while a head controller
 
 For OVPA rows start at 50.10 V in equilibrium. Solve pre-veto branch KCL and a first-order divider with τ = (3 MΩ ∥ R519) C525 ≈ 1.465 µs. At the sustained crossing add 5 µs plus the [87 nC gate example](Gate.csv) of 120.35 ns rounded together up to the 2 ns grid. This excludes unknown internal propagation. At 25.22 A each, C502 absent, crossings at 2.200 / 4.445 / 6.670 µs give veto at 7.322 / 9.566 / 11.792 µs and peaks **59.351 / 60.793 / 62.243 V**. With both links the typical and high cases still inject 50.44 A at 25 µs. A short excursion may be ignored entirely. At 27.3674 A and the high corner, zero links gives 63.083 V at 19.525 µs.
 
-## Single local comparator trial
+## Historical single local comparator trial
 
-The [earlier 315 kΩ / 20 kΩ pickup](Pickup.csv) at 50.25 V needed selected parts to achieve 50.161–50.339 V. Ordinary drift corners failed. The proposed single latched guard uses **319 kΩ / 20 kΩ with 3.000 V**, nominally 50.85 V. For the `guard` rows, impose that start or an intermediate recognition trial at 51.30 V with 50 ns current rise and no other prebias. The latter is a test point pending actual overdrive, divider dynamics, supply, drift, latch and driver proof. The old 50.81 V recognition assumption does not apply.
+The [earlier 315 kΩ / 20 kΩ pickup](Pickup.csv) at 50.25 V needed selected parts to achieve 50.161–50.339 V. Ordinary drift corners failed. The previous single latched guard used **319 kΩ / 20 kΩ with 3.000 V**, nominally 50.85 V. For the `guard` rows, impose that start or an intermediate recognition trial at 51.30 V with 50 ns current rise and no other prebias. The latter is a test point pending actual overdrive, divider dynamics, supply, drift, latch and driver proof. The old 50.81 V recognition assumption does not apply.
 
 | Winding currents A | At 50.85 V, 1 µs, links 2 / 0 | At 51.30 V, 1 µs, links 2 / 0 | At 51.30 V, no bulk, 0.2 / 5 µs |
 |---|---|---|---|
@@ -45,7 +45,7 @@ The [earlier 315 kΩ / 20 kΩ pickup](Pickup.csv) at 50.25 V needed selected par
 
 The 17 A total case without C502 reaches 52.452 V in the middle column and 53.403 V in the last column. Compare the duration and voltage with exposed part ratings. At 25.22 A each with both links the peak at 450 ns precedes a 1 µs veto. A comparator can limit continued injection. Its propagation delay prevents it from suppressing the first nanosecond-scale peak.
 
-**Native guard late case.** The [static screen](../../electronics/Power/Guard.csv) reaches 51.586 V for the ±25 ppm/K trial. The 16 additional `guard_late` cases start at 51.60 V. Both EN and nFAULT have typical 2 µs filtering. Impose total 3 and 5 µs cessation times for sensitivity only. With both links, the early peak at 450 ns precedes either stop.
+**Former comparator late case.** The [original static screen](https://github.com/streydog-agent/modular-ups/blob/173caf6ef2cdda0e37f24725698e86c03b77c464/electronics/Power/Guard.csv) reaches 51.586 V for the ±25 ppm/K trial. The 16 additional `guard_late` cases start at 51.60 V. Both EN and nFAULT have typical 2 µs filtering. Impose total 3 and 5 µs cessation times for sensitivity only. With both links, the early peak at 450 ns precedes either stop.
 
 | Leg currents A | Both links, either delay | C502 absent, 3 µs | C502 absent, 5 µs |
 |---|---:|---:|---:|

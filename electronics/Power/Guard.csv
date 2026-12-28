@@ -1,13 +1,15 @@
 Screen,Low,High,Unit,Assumption,State
-initial_ratio,50.273934,51.428067,V,"Static crossing, full reference and comparator screen",HOLD
-opposed_25ppm,50.120448,51.585620,V,"Static crossing, full reference and comparator screen",HOLD
-opposed_50ppm,49.967459,51.743687,V,"Static crossing, full reference and comparator screen",HOLD
-reference_bias,146.222723,229.611061,uA,"R7811, 4.50 to 5.25 V",HOLD
-fast_divider,0.053808,0.064957,V/V,Instantaneous capacitive division before R7808,HOLD
-tap_edge,5.163355,6.233263,mA,"95 V step, ideal dead clamp, 990 ohm",HOLD
-floating_5V,0.000000,0.301575,V,"Divider only, all DC current into R7810, no other injection",HOLD
-5V_fall,10.553613,18.554680,us,"Nominal RC to SENSE, excludes reset delay",HOLD
-enable,2.678571,2.946429,V,"Ideal Control driver, nominal two 100k sinks and R607",HOLD
+OVPA_pickup,51.760183,55.018292,V,"1.15–1.22 V pin, R519 ±0.1%, 3 MΩ typical, VINX = VIN",HOLD
+OVPA_release,47.259297,50.508596,V,Same corners with typical 100 mV hysteresis,HOLD
+OVPA_RC,1.390338,1.539697,us,"C525 ±5%, no parasitics, excludes typical 5 µs glitch filter",HOLD
+decay_intact,28.217509,2821.750943,ms,"100 to 1 mA net drain, typical hysteresis only",HOLD
+decay_C502_open,3.096033,309.603278,ms,"100 to 1 mA net drain, typical hysteresis only",HOLD
+SS_to_PWM,609.840000,745.360000,us,"0.23 to 1 V with 25 µA, 22 nF ±10%, after release",HOLD
+SENSE_fall,4.557000,4.743000,V,TPS3808G50 full-temperature threshold,HOLD
+5V_fall,5.276807,9.277340,us,"R7810 and C7807 alone, excludes reset delay",HOLD
+RESET_release,12.000000,28.000000,ms,"CT open, after SENSE and MR recover",HOLD
+PERMIT_gate,4.093207,4.739029,V,"Before falling trip to 5.25 V trial, 1% arms, 0.4 to 0 µA sink",HOLD
+reset_sink,0.000000,0.482094,mA,"Pullup contribution only, 5.25 V trial, RESET at ground",HOLD
+enable,2.678571,2.946429,V,"At U501 for given J573 levels, two 100k sinks and R607",HOLD
 block_bias,51.265636,55.250284,mW,"R7806 enabled, neglect Q7803 voltage",HOLD
-gate_fall,0.503938,1.003307,us,"Q7803 gate RC only, ignore parallel supervisor",HOLD
-bank_energy,1.186243,1.302618,J,"Nominal nameplates, HV_LOCAL and linked C502",HOLD
+bank_energy,1.088882,1.347038,J,"Nameplates at 48 V and nominal OVPA, linked C502",HOLD
