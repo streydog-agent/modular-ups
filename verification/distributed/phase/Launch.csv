@@ -1,0 +1,10 @@
+case,skip_V,raw_A,export_A,delta_HV_LV_V,error_V,diode_min_V,demag_V,slope_A_us,refuse_if_nonpositive,clearance
+B6 0.750000,0.000000,3.362303,1.727112,,,,,,unknown,HOLD
+B6 0.750000,0.850000,3.362303,1.727112,,,,,,unknown,HOLD
+B6 2.255453,0.000000,16.257285,8.659875,,,,,,unknown,HOLD
+B6 2.255453,0.850000,7.900981,3.724609,,,,,,unknown,HOLD
+local launch,,,,-0.750000,0.000000,0.250000,-0.500000,0.061728,1,HOLD
+local launch,,,,-0.100000,0.160000,0.250000,-0.010000,0.001235,1,HOLD
+local launch,,,,0.100000,0.160000,0.000000,-0.060000,0.007407,1,HOLD
+local launch,,,,0.200000,0.160000,0.000000,0.040000,-0.004938,0,HOLD
+local launch,,,,0.200000,0.250000,0.000000,-0.050000,0.006173,1,HOLD

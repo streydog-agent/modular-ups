@@ -1,0 +1,37 @@
+case,event,fault_us,native_trial,local_trial,drive_if_other_proofs_true,clearance
+short pulse,cold low,0.400000,0,0,0,HOLD
+short pulse,stroke,0.400000,1,1,1,HOLD
+short pulse,trip,0.400000,1,0,0,HOLD
+short pulse,restored,0.400000,1,0,0,HOLD
+short pulse,UVLO loss,0.400000,0,0,0,HOLD
+short pulse,old demand,0.400000,1,0,0,HOLD
+short pulse,manual lockout,0.400000,0,0,0,HOLD
+short pulse,proved reset,0.400000,0,0,0,HOLD
+short pulse,new stroke,0.400000,1,1,1,HOLD
+long pulse,cold low,4.000000,0,0,0,HOLD
+long pulse,stroke,4.000000,1,1,1,HOLD
+long pulse,trip,4.000000,0,0,0,HOLD
+long pulse,restored,4.000000,0,0,0,HOLD
+long pulse,UVLO loss,4.000000,0,0,0,HOLD
+long pulse,old demand,4.000000,1,0,0,HOLD
+long pulse,manual lockout,4.000000,0,0,0,HOLD
+long pulse,proved reset,4.000000,0,0,0,HOLD
+long pulse,new stroke,4.000000,1,1,1,HOLD
+missed transient,cold low,0.400000,0,0,0,HOLD
+missed transient,stroke,0.400000,1,1,1,HOLD
+missed transient,trip,0.400000,1,1,1,HOLD
+missed transient,restored,0.400000,1,1,1,HOLD
+missed transient,UVLO loss,0.400000,0,1,0,HOLD
+missed transient,old demand,0.400000,1,1,1,HOLD
+missed transient,manual lockout,0.400000,0,1,0,HOLD
+missed transient,proved reset,0.400000,0,1,0,HOLD
+missed transient,new stroke,0.400000,1,1,1,HOLD
+level rearm,cold low,4.000000,0,0,0,HOLD
+level rearm,stroke,4.000000,1,1,1,HOLD
+level rearm,trip,4.000000,0,0,0,HOLD
+level rearm,restored,4.000000,0,1,0,HOLD
+level rearm,UVLO loss,4.000000,0,1,0,HOLD
+level rearm,old demand,4.000000,1,1,1,HOLD
+level rearm,manual lockout,4.000000,0,0,0,HOLD
+level rearm,proved reset,4.000000,0,0,0,HOLD
+level rearm,new stroke,4.000000,1,1,1,HOLD
