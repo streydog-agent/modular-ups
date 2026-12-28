@@ -1,5 +1,5 @@
 # Read-only offline checks. No hardware access or programming.
-.PHONY: check verify layout electronics mechanical firmware engineering
+.PHONY: check verify layout control electronics mechanical firmware engineering
 export PYTHONDONTWRITEBYTECODE := 1
 export OPENBLAS_NUM_THREADS := 1
 KICAD_PYTHON ?= /usr/bin/python3
@@ -13,8 +13,13 @@ verify: layout electronics mechanical firmware engineering
 layout:
 	python3 -B tools/check.py
 
-electronics:
+control:
 	python3 -B electronics/Power/check.py --check
+	python3 -B electronics/Control/check.py --check
+	python3 -B verification/control-removals/check.py --check
+	python3 -B verification/cold-tap/check.py
+
+electronics: control
 	cd electronics && "$(KICAD_PYTHON)" -B verify.py
 	"$(KICAD_PYTHON)" -B electronics/check_projects.py
 	"$(KICAD_PYTHON)" -B electronics/distribution/check.py --cad

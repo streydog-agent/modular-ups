@@ -44,7 +44,7 @@ H,U90071,COIL12_SW,U94007.4,U94008.1,AC1 F98701.1 and F98702.1 only. Separate CO
 S,T05,BUS48,J9601.P1,Disconnect.J90006.5,TEE_P source branch via T18 to Q90010.2
 S,T06,SYS_RET,J9601.P2,W9601.1,One unswitched force bond per station
 S,T07,SYS12,J9601.P3,Disconnect.J90006.7,Direct to F90009.1 and F1401.1
-S,T08,SYS5,J9601.P4,Tee.F90010.1,Also F90011.1 and F9601.1. Insulate old J90006.8. P4 became positive
+S,T08,SYS5,J9601.P4,F9601.1,Positive P4 to V5 branch. Insulate legacy J90006.8. Omit F90010 and F90011
 S,new,SYS3V3,J9601.P5,F9602.1,Station electronics
 S,new,SYS10V5,J9601.P6,F9603.1,Gate bias with local authorization
 S,T11,SYS12,J9601.P3,Cooling.F1401.1,Delete R8400.3 takeoff. F1401.2 to K90015.1
@@ -52,17 +52,12 @@ S,T19 B0022,PGND,Power.J554.1,Disconnect.J104.2,Direct. Remove K_R.in and K90011
 S,T20,NC,Disconnect.K90011.2,NC,Remove former leg to J104.2
 S,T21,PGND,Disconnect.J104.2,Disconnect.J90006.6,STN_RET_HIGH_CURRENT no switched return
 S,new,PGND,Disconnect.J90006.6,W9601.2,Single star to P2. No raw battery or sidecar bypass
-S,U8107,RET10,X9601.3,Power.J7821.1,PGND via J7822.1
-S,U90088,OVP5_A,X9602.3,Power.J7801.1,PGND via J7802.1. Independent ZERO_A and U90089 proof
-S,U90091,OVP5_B,X9603.3,Power.J7811.1,PGND via J7812.1. Independent ZERO_B and U90092 proof
 S,U702,V5,X9604.3,Control.J7451.1,PGND via J7452.1. Separate SAFE5 takeoff
-S,U90084,V5,X9604.3,Control.J7404.1,CAN_5V via J7401.1 AUX_R to local PGND only
 S,U703,V3V3,X9605.3,Control.J7453.1,PGND via J7454.1. Separate SAFE3 takeoff
 S,U8103,V10_AUX,X9606.3,Control.J670.1,One protected splice at B0001. Dedicated onward lead to Power.J570.1
 S,B0002,PGND,Control.J671.1,Power.J571.1,Paired PGND splice to local star. Never AGND
 S,U90145,FAN_SW,Cooling.K90015.2,Cooling.U90170.8,Also .9. No D90011. COIL12 at .23 and .24 to B1401.1 and U404.1
 S,K90015,PGND,Disconnect.J104.2,Cooling.U90170.17,B1401.2 and U404.2 local. Never short RTN_LOCAL .15 or .25
-S,U90130,RET10,X9601.3,X9650.1,Floating output .5 to Control.J564.1. .6 to Control.J565.1 only
 S,U90138,RET10,X9601.3,X9652.1,Floating output .4 TAPG. .5 to TAPSS only
 S,U90139,RET10,X9601.3,X9660.1,K501 driver .5 to K501.3 and .6 to K501.4. Preserve K_OUT feedback
 S,RETURN_DRV,NC,Disconnect.U90139.12,NC,Remove command
@@ -127,3 +122,20 @@ H,HARD_A,SAFE_ARM_A,U98807.4,Supervisor.U3118.2,Retain latch clear on actual los
 H,HARD_B,SAFE_ARM_B,U98857.4,Supervisor.U3218.2,Guardian consent required separately
 H,HARD_A,SAFE_ARM_A,U98807.4,Supervisor.U3113.1,Dump release demand. Keep R3122 DNP
 H,HARD_A,SAFE_ARM_A,U98807.4,Supervisor.U3114.1,Feed demand. Keep R3123 DNP. Never bypass T4
+S,Power bias,V5,X9604.3,Power.J7801.1,Protected split to SYS5. No independent OVP supplies
+S,Power reference,PGND,X9604.2,Power.J7802.1,Paired return for local supervisor
+S,Tap post,POST_OK,U97320.14,Control.J7620.1,5 V isolated status to U1808.1 only
+S,Tap park,COLD_CLEAR,U97320.13,Control.J7621.1,5 V isolated status to U1808.3 only
+S,B0023,SNS_HI,Front.R401.2,Control.TP8401.1,Positive Kelvin also used by front protection
+S,B0024,SNS_LO,Front.R401.3,Control.TP8402.1,Negative Kelvin. Force exit is R401.4
+S,Input,L_IN,Front.J560.1,Control.J560.1,Precharge reaches C551-553 and the two boost legs
+S,B0007,CMD_DIG,Control.J676.1,Power.J576.1,3.3 V PWM via R8223. Return through AGND J677 to J577 only
+S,Proof,TAP_OK,Control.TP1220.1,Station.TP1220.1,Translated 3.3 V indication to U90109.6 and U90110.3
+S,DAC,PACK_DAC,Control.TP8403.1,Station.TP8403.1,STM32 DAC readback only
+S,Pack trip,FAST_TRIP,Control.TP1309.1,Station.TP1309.1,Only U90102.2 receives U531 event. U90102.4 fans to U90110.1 and U90111.1
+S,Cooling monitor,CLK_OK,Control.TP1305.1,Station.TP1305.1,Qualified running clock status only
+S,Cooling monitor,CLK_OK,Station.TP1305.1,Cooling.U90147.18,Do not gate prearm on this RFQ input
+S,Prearm,CLK_RX,Control.TP1805.1,Station.TP1805.1,Received reference to U90117.3 and U90123.3. Prove buffering and timing
+S,Rail check,POWER_OK,Control.TP1207.1,Station.TP1207.1,U90113.6 and U90119.6. Derived from RET_OK and local rail status
+S,Return veto,RET_OK,Tee.U90094.4,Station.J7614.1,Inhibited. Former OVP5_A and OVP5_B absent. No substitute proof installed
+S,Return veto,RET_OK,Station.J7614.1,Control.J7614.1,Open or inactive must hold drive off. Never use POWER_OK to create RET_OK

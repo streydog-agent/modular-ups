@@ -22,7 +22,7 @@ BOOKS = {
     'archive/Pod': ['Pod'],
 }
 CAPTIONS = {
-    'Boards': ('Board schematics', 'Page 2 is the new Power schematic. Its PCB and the other boards still need integration.'),
+    'Boards': ('Board schematics', 'Review Power on page 2 and Control on page 3 together. Both PCB layouts are obsolete.'),
     'StationInterfaces': ('Station interfaces', 'Station and clamp functions. These are circuit partitions, not extra PCB orders.'),
     'HeadInterfaces': ('Head interfaces', 'Controller and inverter functions. Use the population changes for this branch.'),
     'archive/Pod': ('Expansion pod', 'ARCHIVED   /   Zero copies in the compact kit. Expansion reference only.'),

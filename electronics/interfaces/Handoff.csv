@@ -323,7 +323,7 @@ TP90044.1,Tee,internal,TAP12,Check local rails across both conductors,test acces
 TP90044.2,Tee,internal,OVA12,Check local rails across both conductors,test access RFQ,HOLD
 TP90044.3,Tee,internal,OVB12,Check local rails across both conductors,test access RFQ,HOLD
 TP90044.4,Tee,internal,AUX_R,Check local rails across both conductors,test access RFQ,HOLD
-J568.1,Front,Control,LV_FAST,Control R1,harness RFQ,HOLD
+J568.1,Front,Control,L_IN,Control R1,harness RFQ,HOLD
 J90003.1,Front,internal,LEG_H,Power copper only. Requires guarded tap ECO. No unprotected access.,assembly integration RFQ,HOLD
 TP401.1,Front,internal,BAT_RAW,Guarded independent test points,test access RFQ,HOLD
 TP401.2,Front,internal,PROT,Guarded independent test points,test access RFQ,HOLD
@@ -341,11 +341,11 @@ J101.1,Front,internal,PORT_P,To harness red fused and black force poles,harness 
 J101.2,Front,internal,PORT_N,To harness red fused and black force poles,harness RFQ,HOLD
 TP1202.1,Front,Control,OUT_KN,Control R1 Kelvin wire,harness RFQ,HOLD
 TP1203.1,Front,Control,OUT_KP,Control R1 Kelvin wire,harness RFQ,HOLD
-TP8401.1,Front,Control,POST_KP,Control R1 Kelvin wire,harness RFQ,HOLD
-TP8402.1,Front,Control,POST_KN,Control R1 Kelvin wire,harness RFQ,HOLD
+TP8401.1,Front,Control,SNS_HI,Control R1 Kelvin wire,harness RFQ,HOLD
+TP8402.1,Front,Control,SNS_LO,Control R1 Kelvin wire,harness RFQ,HOLD
 J553.1,Front,Power,OUT_AN,Power R1,harness RFQ,HOLD
 J554.1,Front,Power,PGND,Power R1,harness RFQ,HOLD
-J560.1,Front,Control,BOOST_IN,Control R1,harness RFQ,HOLD
+J560.1,Front,Control,L_IN,Control R1,harness RFQ,HOLD
 J561.1,Front,Control,PGND,Control R1,harness RFQ,HOLD
 TP201.1,JawP,internal,K_P,Guarded independent test points,test access RFQ,HOLD
 TP201.2,JawP,internal,J_P,Guarded independent test points,test access RFQ,HOLD
@@ -419,14 +419,14 @@ J7615.1,Station,Control,BRANCH_TRIP,Control R1,harness RFQ,HOLD
 J7616.1,Station,Control,INPUT_LOSS,Control R1 / Q90013 open drain. Use R8311 on V3V3. Do not connect to INPUT_LOSS_LOCAL.,harness RFQ,HOLD
 J7617.1,Station,Control,BR_CLEAR,Control R1,harness RFQ,HOLD
 J7618.1,Station,Control,PGND,Control R1,harness RFQ,HOLD
-TP8403.1,Station,Control,PACK_PWM,Control R1. Probe needs dedicated wire/strain review.,harness RFQ,HOLD
+TP1220.1,Station,Control,TAP_OK,Control R1. Probe needs dedicated wire/strain review.,harness RFQ,HOLD
+TP8403.1,Station,Control,PACK_DAC,Control R1. Probe needs dedicated wire/strain review.,harness RFQ,HOLD
 TP8404.1,Station,Control,POST_AVG,Control R1. Probe needs dedicated wire/strain review.,harness RFQ,HOLD
 TP8405.1,Station,Control,PACK_SET,Control R1. Probe needs dedicated wire/strain review.,harness RFQ,HOLD
-TP1216.1,Station,Control,PACK_OC,Control R1. Probe needs dedicated wire/strain review.,harness RFQ,HOLD
+TP1805.1,Station,Control,CLK_RX,Control R1. Probe needs dedicated wire/strain review.,harness RFQ,HOLD
 TP1304.1,Station,Control,HARD_OK,Control R1. Probe needs dedicated wire/strain review.,harness RFQ,HOLD
 TP1305.1,Station,Control,CLK_OK,Control R1. Probe needs dedicated wire/strain review.,harness RFQ,HOLD
 TP1309.1,Station,Control,FAST_TRIP,Control R1. Probe needs dedicated wire/strain review.,harness RFQ,HOLD
-TP1312.1,Station,Control,FAST_PLUS,Control R1. Probe needs dedicated wire/strain review.,harness RFQ,HOLD
 TP1351.1,Station,Control,PWM_REQ,Control R1. Probe needs dedicated wire/strain review.,harness RFQ,HOLD
 TP1207.1,Station,Control,POWER_OK,Control R1. Probe needs dedicated wire/strain review.,harness RFQ,HOLD
 TP90045.1,Station,internal,LOCAL_ARM_A,Independent reset timing test,test access RFQ,HOLD

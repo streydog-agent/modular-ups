@@ -1,5 +1,7 @@
 # S4 battery protection evidence · #78
 
+> Historical evidence where the circuit or pin allocation changed. Use the [Control consolidation](../cold-tap/README.md) for this branch. No former capture or image qualifies the new design.
+
 **Study scope.** Apply the [current evidence rule](../../docs/requirements.md#evidence-for-decisions). Historical thresholds, recommendations and pass/fail columns below reproduce the stated trials only. Re-establish limits for the actual parts and operating conditions before making a design decision.
 
 **HOLD.** The [station circuit and pin audit](../../electronics/distribution/SharedStation/README.md) describe a candidate split across the two existing station boards and the central head. Both enable links remain absent. All nonzero values here are desk cases. No hardware, fixture, contact exercise, firmware loading or manufacturing permission. The [instrument boundary](../../docs/fixture-permissions.md) applies even to a programmer or continuity meter.

@@ -847,7 +847,7 @@ J90003,Front,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,
 U90095,Front,RFQ,RFQ-U,unresolved function,estimate,15,10,5,0.75,3,14,1,"Diagnostics / Negative and positive voltage-lead tests, return verification and off-state injection veto",HOLD
 Q401,Front,BUY,CSD19536KCS,power switch tab,estimate,11,5,21,1.155,3,14,1,100V N / TO220 package mapping replaces functional D/S/G,HOLD
 Q402,Front,BUY,CSD19536KCS,power switch tab,estimate,11,5,21,1.155,3,14,1,100V N / TO220 package mapping replaces functional D/S/G,HOLD
-R401,Front,RFQ,OPEN,shunt and taps,estimate,20,12,6,1.44,3,14,1,"1m 4T / At least 1W, <=50ppm/K. Verify element-only contacts.",HOLD
+R401,Front,RFQ,CSS4J-4026R-1L00F,shunt and taps,estimate,20,12,6,1.44,3,14,1,1m 4T / Kelvin 2 and 3 to U401 and U8401. Check hot gain and open leads.,HOLD
 R402,Front,RFQ,OPEN,resistor,estimate,2,1,1,0.002,3,14,1,50R / 50R / verify rating and drift,HOLD
 U401,Front,BUY,LM74930QRGERQ1,precision or power IC,estimate,13,11,3,0.429,3,14,1,"Breaker / RGE. Verify pad 25 RTN isolation, timer and fault behavior.",HOLD
 R403,Front,RFQ,OPEN,resistor,estimate,2,1,1,0.002,3,14,1,100R seed / 100R seed / verify rating and drift,HOLD
@@ -889,7 +889,6 @@ U90096,Front,RFQ,RFQ-U,unresolved function,estimate,15,10,5,0.75,3,14,1,"Zero ch
 U90097,Front,RFQ,RFQ-U,unresolved function,estimate,15,10,5,0.75,3,14,1,"Zero channel / Both poles, independent bidirectional DC low range, no return over signal leads",HOLD
 K8101,Front,RFQ,RFQ-K8101,DC contactor incl witness,estimate,35,28,30,29.4,3,14,1,K_PORT / Two poles with independent actual feedback,HOLD
 K90008,Front,RFQ,RFQ-K,DC contactor incl witness,estimate,35,28,30,29.4,3,14,1,Backup 2P / Secondary disconnect upstream of every battery tap,HOLD
-R8400,Front,BOUNDARY,SH-LF-02,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,2m 4T / Counted mounted WSK25122L000DEA in ../../mechanical/parts/source/Parts.csv. Do not order twice.,HOLD
 R502,Front,BOUNDARY,SH-LF-02,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,2m 4T / Counted mounted WSK25122L000DEA in ../../mechanical/parts/source/Parts.csv. Do not order twice.,HOLD
 TP1202,Front,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Control R1 Kelvin wire,HOLD
 TP1203,Front,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Control R1 Kelvin wire,HOLD
@@ -1090,35 +1089,28 @@ J7615,Station,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0
 J7616,Station,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Control R1,HOLD
 J7617,Station,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Control R1,HOLD
 J7618,Station,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Control R1,HOLD
+TP1220,Station,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Control R1. Probe needs dedicated wire/strain review.,HOLD
 TP8403,Station,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Control R1. Probe needs dedicated wire/strain review.,HOLD
 TP8404,Station,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Control R1. Probe needs dedicated wire/strain review.,HOLD
 TP8405,Station,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Control R1. Probe needs dedicated wire/strain review.,HOLD
-TP1216,Station,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Control R1. Probe needs dedicated wire/strain review.,HOLD
+TP1805,Station,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Control R1. Probe needs dedicated wire/strain review.,HOLD
 TP1304,Station,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Control R1. Probe needs dedicated wire/strain review.,HOLD
 TP1305,Station,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Control R1. Probe needs dedicated wire/strain review.,HOLD
 TP1309,Station,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Control R1. Probe needs dedicated wire/strain review.,HOLD
-TP1312,Station,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Control R1. Probe needs dedicated wire/strain review.,HOLD
 TP1351,Station,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Control R1. Probe needs dedicated wire/strain review.,HOLD
 TP1207,Station,PORT,interface,"other owner, land or DNP",excluded,0,0,0,0.0,0,0,0,Boundary / Control R1. Probe needs dedicated wire/strain review.,HOLD
 R90171,Station,BUY,RC0603FR-0710KL,resistor,estimate,2,1,1,0.002,3,14,1,10k / 0603 signal unless explicit rating. Check installed error.,HOLD
 U90102,Station,BUY,SN74LVC1G04DBVR,small IC,estimate,5,5,2,0.05,3,14,1,Invert / 5 V tolerant. Trip output falls on high fault.,HOLD
 C90153,Station,BUY,GRM188R71H104KA93D,small capacitor,estimate,2.3,1.5,1.5,0.0052,3,14,1,100n / Effective capacitance and HF loop at installation required,HOLD
-R90172,Station,BUY,RC0603FR-0710KL,resistor,estimate,2,1,1,0.002,3,14,1,10k / 0603 signal unless explicit rating. Check installed error.,HOLD
-U90103,Station,BUY,SN74LVC1G04DBVR,small IC,estimate,5,5,2,0.05,3,14,1,Invert / 5 V tolerant. Trip output falls on high fault.,HOLD
-C90154,Station,BUY,GRM188R71H104KA93D,small capacitor,estimate,2.3,1.5,1.5,0.0052,3,14,1,100n / Effective capacitance and HF loop at installation required,HOLD
 R90173,Station,BUY,RC0603FR-0710KL,resistor,estimate,2,1,1,0.002,3,14,1,10k / 0603 signal unless explicit rating. Check installed error.,HOLD
 U90104,Station,BUY,SN74LVC1G04DBVR,small IC,estimate,5,5,2,0.05,3,14,1,Invert / 5 V tolerant. Trip output falls on high fault.,HOLD
 C90155,Station,BUY,GRM188R71H104KA93D,small capacitor,estimate,2.3,1.5,1.5,0.0052,3,14,1,100n / Effective capacitance and HF loop at installation required,HOLD
 R90174,Station,BUY,RC0603FR-0710KL,resistor,estimate,2,1,1,0.002,3,14,1,10k / 0603 signal unless explicit rating. Check installed error.,HOLD
 U90105,Station,BUY,SN74LVC1G14DBVR,Schmitt inverter,estimate,5,5,2,0.05,3,14,1,Invert ST / 5 V tolerant Schmitt input. Trip output falls on high fault.,HOLD
 C90156,Station,BUY,GRM188R71H104KA93D,small capacitor,estimate,2.3,1.5,1.5,0.0052,3,14,1,100n / Effective capacitance and HF loop at installation required,HOLD
-R90175,Station,BUY,RC0603FR-0710KL,resistor,estimate,2,1,1,0.002,3,14,1,10k / 0603 signal unless explicit rating. Check installed error.,HOLD
-U90106,Station,BUY,SN74LVC1G04DBVR,small IC,estimate,5,5,2,0.05,3,14,1,Invert / 5 V tolerant. Trip output falls on high fault.,HOLD
-C90157,Station,BUY,GRM188R71H104KA93D,small capacitor,estimate,2.3,1.5,1.5,0.0052,3,14,1,100n / Effective capacitance and HF loop at installation required,HOLD
 R90176,Station,BUY,RC0603FR-0710KL,resistor,estimate,2,1,1,0.002,3,14,1,10k / 0603 signal unless explicit rating. Check installed error.,HOLD
 U90107,Station,BUY,SN74LVC1G04DBVR,small IC,estimate,5,5,2,0.05,3,14,1,Invert / 5 V tolerant. Trip output falls on high fault.,HOLD
 C90158,Station,BUY,GRM188R71H104KA93D,small capacitor,estimate,2.3,1.5,1.5,0.0052,3,14,1,100n / Effective capacitance and HF loop at installation required,HOLD
-U90108,Station,RFQ,RFQ-U,independent proof block,estimate,26,20,7,3.64,3,14,1,"Settings proof / Independent physical profile, signed hardware setting, session, age and peak supervision. Never software-only.",HOLD
 U90109,Station,BUY,SN74LVC1G11DBVR,small IC,estimate,5,5,2,0.05,3,14,1,AND3 / positive proofs,HOLD
 C90159,Station,BUY,GRM188R71H104KA93D,small capacitor,estimate,2.3,1.5,1.5,0.0052,3,14,1,100n / Effective capacitance and HF loop at installation required,HOLD
 U90110,Station,BUY,SN74LVC1G11DBVR,small IC,estimate,5,5,2,0.05,3,14,1,AND3 / positive proofs,HOLD

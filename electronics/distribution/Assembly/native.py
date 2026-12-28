@@ -13,20 +13,9 @@ import shunts
 BASE = Path(__file__).resolve().parents[2]
 with Path(__file__).with_name('Notes.csv').open() as stream:
     NOTES = [(r['Superseded'],r['Shared']) for r in csv.DictReader(stream)]
-CONTROL = {'J7451': 'V5', 'J7453': 'V3V3'}
+BOARDS = ('Control', 'Power')
 SUPERVISOR = {'HEAD_5V': 'HEAD_3V3', 'BUS_5V': 'BUS_3V3'}
-VALUES = {'R8203': '16k2 0.01%', 'R8204': '33R2 0.1%', 'R8205': '619R 0.01%'}
-MPN = {'R8203': 'PLT0603Z1622LST1', 'R8204': 'TNPW060333R2BEEA', 'R8205': 'PLT0603Z6190LST1'}
-# B1 keeps these seven footprints and net endpoints. Larger routing changes,
-# including the independent R580/R581 launches, live on SharedStation.
-BRIDGE = {
-    'Power': {
-        **dict.fromkeys(('R528', 'R628'), ('196R', 'RC0603FR-07196RL')),
-        **dict.fromkeys(('C516', 'C616'), ('330n 50V', 'C1206C334K5RACTU')),
-        **dict.fromkeys(('C517', 'C520'), ('1n C0G', 'C0603C102J5GACTU')),
-    },
-    'Control': {'C8223': ('100n 50V', 'C0603C104K5RACTU')},
-}
+
 # (legacy display value, new value, candidate). Procurement and drift qualification open.
 LIMITS = {
     'R2153': ('95k3 0.1%', '95k3 0.01%', 'PLT0805Z9532LST1'),
@@ -35,16 +24,11 @@ LIMITS = {
     'R2160': ('29k4 0.1%', '33k2 0.1%', 'TNPW08053322BEEA'),
     'R2162': ('48k7 0.1%', '50k5 0.1%', 'TNPW08055052BEEA'),
 }
-PADS = {'U702': 'PARK_5', 'U703': 'PARK_3', 'C740': 'V5', 'C750': 'V3V3', **CONTROL}
 # DP1 label positions. KiCad XML and layout parity check the resulting individual pins.
 WIDTH = (0.6, 0.9)
 ROUTES = {
     'V5': ('154.4 57.4', '155.6 58.6', '155.7 58.7', '165.9 58.7'),
     'V3V3': ('154.4 68.7', '155.6 69.9', '162.1 69.9', '165.9 66.1'),
-}
-CONTROL_LABELS = {
-    '867.41': 'U702', '872.49': 'U702', '887.73': 'C740', '986.79': 'J7451',
-    '1021.08': 'U703', '1026.16': 'U703', '1041.4': 'C750', '944.88': 'J7453',
 }
 SYMBOL = re.compile(r'\(symbol\s*\(lib_id\s+.*?\(instances\b', re.S)
 FEATURE = re.compile(r'^\t\((footprint|segment|via)\b.*?^\t\)', re.S | re.M)
@@ -58,13 +42,6 @@ def once(text, old, new):
 
 
 def revise_value(block, name, ref):
-    if ref in BRIDGE.get(name, {}):
-        value, _ = BRIDGE[name][ref]
-        block, n = re.subn(r'\(property "Value" "[^"]*"', f'(property "Value" "{value}"', block)
-        assert n == 1, ref
-    if name == 'Control' and ref in CONTROL | VALUES:
-        block, n = re.subn(r'\(property "Value" "[^"]*"', f'(property "Value" "{(CONTROL | VALUES)[ref]}"', block)
-        assert n == 1, ref
     if name == 'Supervisor' and ref in LIMITS:
         old, new, mpn = LIMITS[ref]
         block = once(block, f'"Value" "{old}"', f'"Value" "{new}"')
@@ -91,16 +68,6 @@ def inactive_pins(source, name):
         for ref in ('U2110', 'U2203'):
             source, n = re.subn(r'(\(symbol "Part_'+ref+r'_1_1".*?\(pin )power_out ', r'\1passive ', source)
             assert n == 1, ref
-    if name == 'Control':
-        for ref in ('L702', 'L703', 'J7453', 'J670'):
-            old, new = ('power_out', 'passive') if ref.startswith('L') else ('passive', 'power_out')
-            source, n = re.subn(r'(\(symbol "Unit_'+ref+r'_1_1".*?\(pin )'+old+' ', r'\1'+new+' ',
-                                source, count=1, flags=re.S)
-            assert n == 1, ref
-        for ref in ('U702', 'U703'):
-            source, n = re.subn(r'(\(symbol "Unit_'+ref+r'_1_1".*?)\(pin power_in line ([^\n]*\(name "IN")',
-                                r'\1(pin passive line \2', source, count=1, flags=re.S)
-            assert n == 1, ref
     return source
 
 
@@ -108,12 +75,6 @@ def schematic(source, name, omitted, found):
     def change(match):
         block = match.group()
         ref = REF.search(block)[1]
-        mpns = MPN if name == 'Control' else {}
-        if ref in mpns or ref in BRIDGE.get(name, {}):
-            mpn = mpns[ref] if ref in mpns else BRIDGE[name][ref][1]
-            at = re.search(r'\(at ([\d.]+ [\d.]+) 0\)', block)[1]
-            field = f'(property "MPN" "{mpn}" (at {at} 0) (effects (font (size 1.27 1.27)) (hide yes)))'
-            block = block.replace('(instances', field+'(instances')
         if ref in omitted:
             block = once(block, '(dnp no)', '(dnp yes)')
             found.add(ref)
@@ -121,12 +82,6 @@ def schematic(source, name, omitted, found):
 
     source = interface(SYMBOL.sub(change, source), name)
     source = inactive_pins(source, name)
-    if name == 'Control':
-        source = shunts.schematic(source)
-        def retarget(match):
-            return match[0].replace('RET10', PADS[CONTROL_LABELS[match[1]]])
-        source, n = re.subn(r'\(global_label "RET10".*?\(at [\d.]+ ([\d.]+) ', retarget, source)
-        assert n == 8
     if name == 'Supervisor':
         for old, new in SUPERVISOR.items():
             source = source.replace(f'(label "{old}"', f'(label "{new}"')
@@ -151,23 +106,13 @@ def layout(source, name, omitted):
     original = re.findall(r'^\t\(net (\d+) "(.*?)"\)$', source, re.M)
     ids = {net: int(code) for code, net in original}
     added, found = [], set()
-    if name == 'Control':
-        ids.update(PARK_5=ids['RET10'], PARK_3=max(ids.values())+1)
-        source = once(source, f'\n\t(net {ids["RET10"]} "RET10")',
-                      f'\n\t(net {ids["PARK_5"]} "PARK_5")\n\t(net {ids["PARK_3"]} "PARK_3")')
-        for rail, points in ROUTES.items():
-            for i, (a, b) in enumerate(zip(points, points[1:])):
-                added.append(segment(ids[rail], 'B' if i else 'F', WIDTH[bool(i)], a, b))
-    elif name == 'Supervisor':
+    if name == 'Supervisor':
         for old, new in SUPERVISOR.items():
             a, b = ids['/'+old], ids['/'+new]
             source = once(source, f'\n\t(net {a} "/{old}")', '')
             source = source.replace(f'(net {a} "/{old}")', f'(net {b} "/{new}")').replace(f'(net {a})', f'(net {b})')
         added += [segment(ids['/HEAD_3V3'], 'F', 0.4, '122.8625 73.05', '125.1375 73.05'),
                   segment(ids['/BUS_3V3'], 'F', 0.4, '147.8625 138.05', '150.1375 138.05')]
-
-    if name == "Control":
-        added.extend(shunts.routes(ids,segment))
 
     def feature(match):
         block = match.group()
@@ -177,35 +122,11 @@ def layout(source, name, omitted):
             if ref in omitted:
                 block = once(block, '(attr smd)', '(attr smd dnp)')
                 found.add(ref)
-            if name == 'Control' and ref in PADS:
-                rail = PADS[ref]
-                block = block.replace(f'(net {ids["RET10"]} "RET10")', f'(net {ids[rail]} "{rail}")')
-                if ref in ('U702', 'U703'):
-                    block = block.replace('(pinfunction "IN")\n\t\t\t(pintype "power_in")',
-                                          '(pinfunction "IN")\n\t\t\t(pintype "passive")')
-            if name == 'Control' and ref in ('J7453', 'J670'):
-                block = block.replace('(pintype "passive")', '(pintype "power_out")')
             if ref in ('U2203', 'U2110', 'L702', 'L703'):
                 block = block.replace('(pintype "power_out")', '(pintype "passive")')
-        elif name == 'Control' and f'(net {ids["RET10"]})' in block:
-            # Delete common B.Cu and disconnect both IN/EN pairs.
-            if '"B.Cu"' in block and match[1] == 'segment':
-                return ''
-            x, y = re.search(r'\((?:start|at) ([\d.]+) ([\d.]+)\)', block).groups()
-            upper = float(y) < 64
-            if match[1] == 'via' or (x == '156.95' and y in ('58.6', '69.9')):
-                rail = 'V5' if upper else 'V3V3'
-            elif x == '156.8625' and '(end 156.8625 ' in block:
-                rail = 'PARK_5' if upper else 'PARK_3'
-            else:
-                return ''
-            block = block.replace(f'(net {ids["RET10"]})', f'(net {ids[rail]})')
-        if name == 'Control':
-            return shunts.modify(block,match[1],ids,ref if match[1]=='footprint' else '')
         return block
     source = FEATURE.sub(feature, source)
     source = re.sub(r'\(rev "[^"]*"', '(rev "SHARED / DNP / HOLD"', source, count=1)
-    source = source.replace('(gr_text "CONTROL DP1 ', '(gr_text "CONTROL SR1 ')
     source = source.replace('(gr_text "SUPERVISOR R0 ', '(gr_text "SUPERVISOR SR ')
     source = source.replace('(gr_text "R0  HOLD"', '(gr_text "SR  HOLD"')
     assert found == omitted, (name, found ^ omitted)
@@ -224,9 +145,10 @@ def generate(name, omitted, out):
     if not src.exists():
         src = BASE / 'interfaces' / name
     dest = out / name
-    if name == 'Power':
-        # Native review sheet replaces the Power overlay. No matched PCB yet.
-        assert omitted == {'R7804', 'R7814'}, omitted
+    if name in BOARDS:
+        # Exact native copies. Their current schematics supersede both
+        # legacy layouts and any later substitutions in historical deltas.
+        assert not omitted, (name,omitted)
         shutil.copytree(src, dest, ignore=shutil.ignore_patterns(
             '*.csv', '*.md', '*.py', '*.kicad_pcb', '*.kicad_prl', '*-backups'))
         return dest
@@ -268,6 +190,8 @@ def interface(source, name):
                    '367.03 154.94', '367.03 160.02']:
             source = nc(source, at)
     if name == 'Tee':
+        for at in ('367.03 292.1','43.18 294.64'):
+            source = nc(source,at)  # retired CAN power and return
         source = source.replace('(label "AUX12"(at 582.93 312.42 ', '(label "SYS12"(at 582.93 312.42 ')
         for old, xy, net in [
             ('AUX12','43.18 38.1','SYS12'), ('AUX12','905.51 69.85','SYS5'),
@@ -281,6 +205,9 @@ def interface(source, name):
         source = source.replace('(label "CLK_DC"(at 167.64 168.91 ', '(label "CLOCK_3V3"(at 167.64 168.91 ')
         source = source.replace('(label "AUX_R"(at 185.42 168.91 ', '(label "HEAD_RET"(at 185.42 168.91 ')
     if name == 'Disconnect':
+        if '(lib_id "Disconnect:I1_J564")' in source:
+            for at in ('367.03 69.85','582.93 69.85'):
+                source = nc(source,at)  # removed Q561/562 gate and source
         if '(label "AUX_R"(at 525.78 205.74 ' in source:
             source = nc(source, '525.78 205.74')
         # Remove all six obsolete control / feedback terminals including
@@ -308,6 +235,10 @@ def verify(project, omitted, home):
     run('sch', 'export', 'bom', '--exclude-dnp', '--fields', 'Reference,Value,MPN', '--labels', 'Reference,Value,MPN', '-o', 'bom.csv', sch)
     xml = ET.parse(project / 'nets.xml')
     dnp = {item.get('ref') for item in xml.findall('components/comp') if item.find("property[@name='dnp']") is not None}
+    if name in BOARDS:
+        assert not (project / (name + '.kicad_pcb')).exists()
+        assert dnp == ({'JP602','R535','R546'} if name=='Control' else set())
+        assert (project/sch).read_bytes() == (BASE/name/sch).read_bytes()
     if name == 'Power':
         # Former CLR_A_N pull-up reference now belongs to the local veto.
         assert not dnp and not (project / 'Power.kicad_pcb').exists()
@@ -325,16 +256,25 @@ def verify(project, omitted, home):
     with (project / 'bom.csv').open() as f:
         bom = {r['Reference']: r for r in csv.DictReader(f)}
     assert not dnp.intersection(bom)
-    for ref, (value, mpn) in BRIDGE.get(name, {}).items():
-        assert (bom[ref]['Value'], bom[ref]['MPN']) == (value, mpn)
+    if name in BOARDS:
+        with (BASE/name/'BOM.csv').open() as f:
+            fitted = {r['Ref']:r['Value'] for r in csv.DictReader(f)}
+        assert {k:r['Value'] for k,r in bom.items()} == fitted
+        with (BASE/name/'Netlist.csv').open() as f:
+            registers = {r['Ref']+'.'+k:v for r in csv.DictReader(f)
+                         for k,v in (t.split('=',1) for t in r['Pin_nets'].split())}
+        nets = {k:'NC' if name=='Power' and v.startswith('unconnected-') else v
+                for k,v in nodes.items()}
+        assert registers == nets, (name, sorted(registers.items() ^ nets.items())[:5])
     if name == 'Control':
-        assert all(bom[k]['Value'] == v and bom[k]['MPN'] == MPN[k] for k, v in VALUES.items())
-        assert 'RET10' not in nodes.values()
+        assert not {'RET10','LV_FAST','BOOST_IN','CMD_A','PACK_PWM'} & set(nodes.values())
     if name == 'Supervisor':
         for ref, (_, value, mpn) in LIMITS.items():
             assert (bom[ref]['Value'], bom[ref]['MPN']) == (value, mpn)
     expected = {
-        'Power': {'L_IN':'R591.1 R592.1', 'L1_IN':'R591.4 L501.1', 'L2_IN':'R592.4 L502.1',
+        'Power': {'ISETD':'U501.42 R610.1 R611.2', 'CMD_DIG':'J576.1 R611.1',
+                  'ISETA':'U501.45 C601.1', 'FAST_TRIP':'J582.1 R573.1',
+                  'L_IN':'R591.1 R592.1', 'L1_IN':'R591.4 L501.1', 'L2_IN':'R592.4 L502.1',
                   'A1_K':'R591.3 R571.1','B1_K':'R591.2 R572.1',
                   'CSA_PROT':'R571.2 C521.1 U501.36','CSB_PROT':'R572.2 C521.2 U501.35',
                   'A2_K':'R592.3 R671.1','B2_K':'R592.2 R672.1',
@@ -346,12 +286,22 @@ def verify(project, omitted, home):
                   'COMP2':'R628.1 C520.1 U501.11', 'COMP_X':'R528.2 C516.1',
                   'COMP_X2':'R628.2 C616.1', 'AGND':'C516.2 C616.2 C517.2 C520.2 U501.44',
                   'CAP_P':'C502.1 R580.2 R581.2', 'HV_LOCAL':'R580.1 R581.1 D503.2 D507.2 D504.1'},
-        'Control': {'LV_FAST':'R501.1 Q562.5','L_IN':'R501.4 J562.1',
-                    'CSA1':'R501.3 J567.1 R8211.1','CSB1':'R501.2 J566.1 R8210.1',
-                    'TRIP_P':'R8210.2 C8211.1 U8210.8','TRIP_N':'R8211.2 C8211.2 U8210.1',
-                    'CMD_F':'R8221.2 C8223.1 U618.3', 'AGND':'C8223.2', 'V5':'J7451.1 C740.1 L702.2', 'V3V3':'J7453.1 C750.1 L703.2',
-                    'PARK_5':'U702.2 U702.3', 'PARK_3':'U703.2 U703.3',
-                    'V10_AUX':'J670.1 C8201.1 R8203.1', 'ISO_SRC':'J565.1 Q561.2 Q562.2'},
+        'Control': {'L_IN':'J560.1 J562.1 C551.1 C552.1 C553.1 D501.1',
+                    'V5':'J7451.1 C740.1 U707.3', 'V3V3':'J7453.1 C750.1 U707.5',
+                    'V10_AUX':'J670.1 C8201.1 R8203.1', 'CMD_DIG':'J676.1 U1802.67 R8223.2',
+                    'POST_OK':'J7620.1 U1808.1', 'COLD_CLEAR':'J7621.1 U1808.3',
+                    'TAP_OK':'U1808.6 U1802.45 TP1220.1', 'TAP_PARK':'U1808.4 U1802.47',
+                    'SNS_HI':'TP8401.1 R8401.1', 'SNS_LO':'TP8402.1 R8402.1',
+                    'FAST_TRIP':'J682.1 U531.1 U1802.15 TP1216.1',
+                    'PACK_DAC':'TP8403.1 U701.18 R541.1'},
+        'Front': {'BAT_RAW':'K90008.2 Q401.2','SNS_HI':'R401.2 TP8401.1',
+                  'SNS_LO':'R401.3 TP8402.1 U401.19','PROT':'R401.4 K401.1 K402.1',
+                  'L_IN':'JP401.2 J560.1 J568.1'},
+        'Station': {'FAST_TRIP':'TP1309.1 U90102.2',
+                    'FAST_TRIP_N':'U90102.4 U90110.1 U90111.1',
+                    'CLK_RX':'TP1805.1 U90117.3 U90123.3',
+                    'POWER_OK':'TP1207.1 U90113.6 U90119.6',
+                    'TAP_OK':'TP1220.1 U90109.6 U90110.3', 'PACK_DAC':'TP8403.1'},
         'Supervisor': {'BUS_3V3':'J2101.1 U2110.5 R2160.1 R2162.1 U2120.7 U2103.13',
                        'HEAD_3V3':'J2204.1 U2203.5', 'BUS_T':'R2153.1', 'DIV_1':'R2153.2 R2154.1',
                        'V_CMP':'R2154.2 R2155.1 U2104.2', 'V_CEIL':'R2160.2 R2161.1 U2104.3',
@@ -362,12 +312,14 @@ def verify(project, omitted, home):
         'HeadBias': {'BUS_3V3':'J2101.1', 'HEAD_3V3':'J2204.1 J2205.1', 'CLOCK_3V3':'J3804.1 C90027.1'},
         'Panel': {'HEAD_3V3':'U90028.2'},
         'Disconnect': {'PGND':'J104.2 J90006.6 U90139.2 U90140.9 U90141.9', 'TAPSS':'Q90009.3 Q90010.3',
-                       'NC':'K90011.3 K90011.4 U90139.12 U90139.13 U90140.24 U90141.24 J90006.8',
-                       'BUS_TAP':'J104.1 FH501.2 FH1101.1', 'ISO_SRC':'J565.1'},
+                       'NC':'J564.1 J565.1 K90011.3 K90011.4 U90139.12 U90139.13 U90140.24 U90141.24 J90006.8',
+                       'BUS_TAP':'J104.1 FH501.2 FH1101.1'},
         'Cooling': {'SYS12':'F1401.1', 'FAN_F':'F1401.2 K90015.1', 'FAN_SW':'K90015.2 U90170.8 U90170.9',
                     'RTN_LOCAL':'U90170.15 U90170.25', 'PGND':'U90170.17', 'COIL12':'U90170.23 U90170.24 B1401.1'},
-        'Tee': {'V5':'J7451.1 J7404.1', 'V3V3':'J7453.1 U90089.5 U90092.5',
-                'PGND':'J7401.1 J7452.1 J7454.1', 'SYS5':'F90010.1 F90011.1','SYS12':'F90009.1'},
+        'Tee': {'RET_OK':'U90094.4','RET_PG':'U90171.4 U90094.1',
+                'OVPG_A':'U90172.4 U90094.3','OVPG_B':'U90173.4 U90094.6',
+                'NC':'J7401.1 J7404.1', 'V5':'J7451.1', 'V3V3':'J7453.1 U90089.5 U90092.5',
+                'PGND':'J7452.1 J7454.1', 'SYS5':'F90010.1 F90011.1','SYS12':'F90009.1'},
     }
     for net, refs in expected.get(name, {}).items():
         for ref in refs.split():

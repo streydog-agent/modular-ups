@@ -23,8 +23,9 @@ def read(path):
 def inventory():
     for r in read(BASE / 'interfaces/Parts.csv'):
         yield r['Assembly'], r['Ref'], r['MPN'], int(r['Compact_qty']), r['Kind']
+    # Preserve the physical comparison population, independent of current CAD.
     for r in read(BASE / 'Parts.csv'):
-        feature = bool(re.match(r'(TP|J)\d', r['reference']))
+        feature = bool(re.match(r'(TP|J|H)\d', r['reference']))
         qty = 0 if r['dnp'] == '1' or feature else 3
         yield r['board'], r['reference'], r['value'], qty, 'PCB' if feature else 'DNP' if not qty else 'FIT'
     for r in read(BASE / 'Supervisor/Parts.csv'):
@@ -53,21 +54,48 @@ def changes(parts):
     return retired
 
 
+def board_population(parts):
+    """Diff the inhibited native BOMs against the two archived layout seats."""
+    for board in native.BOARDS:
+        drawing = {r['Ref']:r for r in read(BASE/board/'Netlist.csv') if r['Pin_nets']}
+        bom = {r['Ref']:r for r in read(BASE/board/'BOM.csv')}
+        old = {ref:item for (p,ref),item in parts.items() if p==board and item[2]!='PCB'}
+        assert all(r['Kit']=='3' and r['Per_station']=='1' and r['State']=='HOLD' and
+                   r['Value']==drawing[k]['Value'] for k,r in bom.items())
+        if board=='Control':
+            assert {k for k,r in drawing.items() if r['Population']=='FIT'}==set(bom)
+            assert {k for k,r in drawing.items() if r['Population']=='DNP'}=={'JP602','R535','R546'}
+        for k in sorted(old.keys() | bom.keys()):
+            prior,old_qty,kind=old.get(k,('-',0,'ADD'))
+            if k not in bom:
+                reason='Existing open link' if k in drawing else 'Removed from native schematic'
+                yield board,k,kind,prior,old_qty,0,'DNP',reason,'HOLD'
+            elif not old_qty or prior!=bom[k]['Value']:
+                item=bom[k]
+                reason='Native addition' if not old_qty else 'Native value change'
+                choice=' '.join(dict.fromkeys((item['Value'],item['Candidate_MPN'])))
+                yield board,k,kind,prior,old_qty,item['Kit'],choice,reason,'HOLD'
+        print(board, len(bom), 'fitted per station, native schematic only')
+
+
 def population(parts, retired):
     migration = read(BASE.parent / 'verification/shared/Migration.csv')
     for row in migration:
         p, ref = row['location'], row['ref']
-        assert (ref in retired.get(p, {})) == (ref != 'U2501')
+        if p in native.BOARDS:
+            assert ref not in {x['Ref'] for x in read(BASE/p/'BOM.csv')}, (p,ref)
+        else:
+            assert (ref in retired.get(p, {})) == (ref != 'U2501')
         assert parts[p, ref][:2] == (row['old_MPN'], int(row['compact'])), (p, ref)
     assert sum(int(row['known_devices']) for row in migration if row['ref'] != 'U2501') == 63
+    yield from board_population(parts)
     for (p, ref), (value, qty, kind) in sorted(parts.items()):
+        if p in native.BOARDS:
+            continue
         reason = retired.get(p, {}).get(ref)
-        new = native.VALUES.get(ref, value) if p == 'Control' else value
         if p == 'Supervisor' and ref in native.LIMITS:
             _, revised, candidate = native.LIMITS[ref]
             yield p, ref, kind, value, qty, qty, revised+' '+candidate, 'U2104 direct-feed limits', 'HOLD'
-        elif new != value:
-            yield p, ref, kind, value, qty, qty, new + ' ' + native.MPN[ref], 'U8200 total error ' + ('0.40%' if ref == 'R8204' else '0.05%'), 'HOLD'
         elif reason or kind == 'DNP' or (kind in ('RFQ','BUY') and qty == 0 and p != 'Pod'):
             yield p, ref, kind, value, qty, 0, 'DNP', reason or ('Existing open link' if kind == 'DNP' else 'Expansion only'), 'HOLD'
     for ref, voltage in [('U91002','SYS5'), ('U91003','SYS3V3'), ('U91004','SYS10V5')]:
@@ -111,8 +139,7 @@ def cold_mates():
 
 
 def screen():
-    # Whole protected tap through each land as a sensitivity. Actual station
-    # electronics and CAN split off locally before these short board routes.
+    # Retain only as a legacy placement sensitivity for prior copper studies.
     taps = read(BASE.parent / 'verification/shared/Feeders.csv')
     rho = 17.2e-9 * (1 + 0.00393 * (85 - 20))
     for rail, points in native.ROUTES.items():
@@ -136,10 +163,26 @@ def terminals():
         idx['.'.join([r['Assembly'], r['Ref'], r['Pin']])] = r['Net']
     for name in ('', 'Supervisor'):
         for r in read(BASE / name / 'Pins.csv'):
+            if r.get('board') in native.BOARDS:
+                continue
             idx['.'.join([r.get('board',name), r['reference'], r['pin']])] = r['net'].lstrip('/')
+    for board in native.BOARDS:
+        for r in read(BASE/board/'Netlist.csv'):
+            for token in r['Pin_nets'].split():
+                pin,net=token.split('=',1)
+                idx[f"{board}.{r['Ref']}.{pin}"]=net
     for r in read(BASE / 'ClockHead/Leads.csv'):
         idx['ClockHead.'+r['lead']] = r['net']
     shared = {r['ref']+'.'+r['pin']: r['net'].split('/')[-1] for r in read(HERE.parent / 'Pins.csv')}
+    for r in read(BASE/'Power/Endpoints.csv'):
+        assert idx['Power.'+r['Power']]==r['Net'],r
+        other=r['Mate']
+        if other=='Disconnect.J104.2':
+            assert idx[other]=='TEE_N' and r['Remote_net']=='PGND'
+        elif other.startswith('SharedStation.'):
+            assert shared[other.split('.',1)[1]]==r['Remote_net'],r
+        else:
+            assert idx[other]==r['Remote_net'],r
     for rail, a, b, _, _ in trunk():
         for pin in (a,b):
             if '.J9106.' in pin or '.J9601.' in pin:
@@ -187,12 +230,42 @@ def terminals():
     assert changed['J91005.1','S01.J9671.1'] == 'START_P'
     assert changed['J91005.2','S01.J9671.2'] == 'START_N'
     assert changed['Power.J554.1','Disconnect.J104.2'] == 'PGND'
-    assert changed['J9601.P4','Tee.F90010.1'] == 'SYS5'
+    assert changed['J9601.P4','F9601.1'] == 'SYS5'
     assert changed['J9601.P3','Cooling.F1401.1'] == 'SYS12'
     assert changed['U93003.5','ClockHead.J3804.1'] == 'CLOCK_3V3'
     assert changed['X9604.3','Control.J7451.1'] == 'V5'
     assert changed['X9605.3','Control.J7453.1'] == 'V3V3'
     assert changed['X9606.3','Control.J670.1'] == 'V10_AUX'
+    for a,b,rail in (
+        ('X9604.3','Power.J7801.1','V5'),('X9604.2','Power.J7802.1','PGND'),
+        ('U97320.14','Control.J7620.1','POST_OK'),('U97320.13','Control.J7621.1','COLD_CLEAR'),
+        ('Front.R401.2','Control.TP8401.1','SNS_HI'),('Front.R401.3','Control.TP8402.1','SNS_LO'),
+        ('Front.J560.1','Control.J560.1','L_IN'),('Control.J676.1','Power.J576.1','CMD_DIG'),
+        ('Control.TP1220.1','Station.TP1220.1','TAP_OK'),
+        ('Control.TP1805.1','Station.TP1805.1','CLK_RX'),
+        ('Control.TP1305.1','Station.TP1305.1','CLK_OK'),
+        ('Station.TP1305.1','Cooling.U90147.18','CLK_OK'),
+        ('Control.TP1207.1','Station.TP1207.1','POWER_OK'),
+        ('Tee.U90094.4','Station.J7614.1','RET_OK'),
+        ('Station.J7614.1','Control.J7614.1','RET_OK'),
+        ('Control.TP1309.1','Station.TP1309.1','FAST_TRIP'),
+        ('Control.TP8403.1','Station.TP8403.1','PACK_DAC')):
+        assert changed[a,b]==rail, (a,b)
+        if a in idx:
+            assert idx[a]==rail, a
+        assert idx[b]=={'Power.J7801.1':'SYS5'}.get(b,rail),b
+    assert idx['Front.R401.4']=='PROT' and idx['Front.K90008.2']=='BAT_RAW'
+    assert idx['Station.U90109.6']==idx['Station.U90110.3']=='TAP_OK'
+    assert idx['Station.U90102.4']==idx['Station.U90110.1']==idx['Station.U90111.1']=='FAST_TRIP_N'
+    assert idx['Station.U90113.6']==idx['Station.U90119.6']=='POWER_OK'
+    assert idx['Station.U90117.3']==idx['Station.U90123.3']=='CLK_RX'
+    # Inherited Tee AND requires two unavailable signals. No forced clear.
+    assert [idx['Tee.U90094.'+p] for p in ('1','3','6')]==['RET_PG','OVPG_A','OVPG_B']
+    assert idx['Station.U90102.2']=='FAST_TRIP'
+    assert not any(k.startswith(('Control.J7401.', 'Control.J7404.', 'Front.R8400.',
+                                 'Station.U90108.', 'Station.U90103.', 'Station.U90106.',
+                                 'Station.TP1312.', 'Station.TP1216.', 'Control.R501.')) for k in idx)
+    assert not any(k.startswith(('X9650.', 'U97200.', 'U98300.')) for k in shared)
     assert all('K90011' not in (a+b) for (a,b), net in changed.items() if net != 'NC')
     assert idx['Collector.J106.P4'] == 'AUX_R'
     for key in ('U90139.12','U90139.13','U90140.24','U90141.24'):
@@ -236,20 +309,9 @@ def main():
     retired = changes(parts)
     record('Population.csv', 'Project Ref Type Previous Compact_old Compact_new Variant Reason Status',
            population(parts, retired), args.write)
-    # The as-seated mechanical population remains a separate review layer.
-    # Apply the B1 omissions on generated projects and verify each drop-in
-    # change against the independently emitted schematic position register.
-    checked = set()
-    for r in read(HERE / 'BridgeDelta.csv'):
-        board, ref = r['Board'], r['Ref']
-        if r['Action']=='DNP':
-            assert parts[board,ref][1] and ref not in retired[board]
-            retired[board][ref] = r['Role']
-        elif r['Action']=='RETUNE':
-            assert ref not in retired[board] and native.BRIDGE[board][ref][1] == r['MPN']
-            checked.add((board,ref))
-    assert checked == {(b,r) for b in native.BRIDGE for r in native.BRIDGE[b]}
-    print('HOLD. Retired', sum(map(len, retired.values())), 'references including 63 known supplies and the coil RFQ')
+    # Obsolete station overlays must never alter either native board.
+    assert not retired.keys() & set(native.BOARDS)
+    print('HOLD. Legacy interface and supervisor retirements', sum(map(len,retired.values())))
     terminals()
     record('Limits.csv', 'Case Corner Vref_V Trip_V Trip_A Old_nom_V Old_nom_A Status', limits(), args.write)
     record('StartPair.csv', 'Local_net From To Connection Status', cold_mates(), args.write)
@@ -260,14 +322,14 @@ def main():
         path = args.cad.resolve() if args.cad else Path(home) / 'scratch'
         path.mkdir(parents=True)
         def projects():
-            for name in sorted(set(retired) | {'Panel', 'Raw', 'Collector'}):
+            for name in sorted(set(retired) | set(native.BOARDS) | {'Panel','Raw','Collector','Station','Front'}):
                 group = set(retired.get(name, {}))
                 group.update(ref for (p,ref), (_,qty,kind) in parts.items()
                              if p == name and not qty and kind in ('RFQ','BUY'))
                 project = native.generate(name, group, path)
                 if args.cad:
                     native.verify(project, group, home)
-                if name in ('Control','Power'):
+                if name=='Power':
                     fp = project/'WireHands.pretty'/native.shunts.LAND
                     assert fp.read_bytes() == native.shunts.AUTHORITY.read_bytes()
                     yield fp.relative_to(path), sha256(fp.read_bytes()).hexdigest()

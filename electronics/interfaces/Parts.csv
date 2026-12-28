@@ -847,7 +847,7 @@ J90003,Front,interface,Boundary / Power copper only. Requires guarded tap ECO. N
 U90095,Front,RFQ-U,"Diagnostics / Negative and positive voltage-lead tests, return verification and off-state injection veto",3,14,0,1,,,HOLD,RFQ
 Q401,Front,CSD19536KCS,100V N / TO220 package mapping replaces functional D/S/G,3,14,0,1,4,https://www.ti.com/lit/ds/symlink/csd19536kcs.pdf,HOLD,BUY
 Q402,Front,CSD19536KCS,100V N / TO220 package mapping replaces functional D/S/G,3,14,0,1,4,https://www.ti.com/lit/ds/symlink/csd19536kcs.pdf,HOLD,BUY
-R401,Front,OPEN,"1m 4T / At least 1W, <=50ppm/K. Verify element-only contacts.",3,14,0,1,,,HOLD,RFQ
+R401,Front,CSS4J-4026R-1L00F,1m 4T / Kelvin 2 and 3 to U401 and U8401. Check hot gain and open leads.,3,14,0,1,,,HOLD,RFQ
 R402,Front,OPEN,50R / 50R / verify rating and drift,3,14,0,1,,,HOLD,RFQ
 U401,Front,LM74930QRGERQ1,"Breaker / RGE. Verify pad 25 RTN isolation, timer and fault behavior.",3,14,0,1,4.1,https://www.ti.com/lit/ds/symlink/lm74930-q1.pdf,HOLD,BUY
 R403,Front,OPEN,100R seed / 100R seed / verify rating and drift,3,14,0,1,,,HOLD,RFQ
@@ -889,7 +889,6 @@ U90096,Front,RFQ-U,"Zero channel / Both poles, independent bidirectional DC low 
 U90097,Front,RFQ-U,"Zero channel / Both poles, independent bidirectional DC low range, no return over signal leads",3,14,0,1,,,HOLD,RFQ
 K8101,Front,RFQ-K8101,K_PORT / Two poles with independent actual feedback,3,14,0,1,,,HOLD,RFQ
 K90008,Front,RFQ-K,Backup 2P / Secondary disconnect upstream of every battery tap,3,14,0,1,,,HOLD,RFQ
-R8400,Front,SH-LF-02,2m 4T / Counted mounted WSK25122L000DEA in ../../mechanical/parts/source/Parts.csv. Do not order twice.,0,0,0,0,,,HOLD,BOUNDARY
 R502,Front,SH-LF-02,2m 4T / Counted mounted WSK25122L000DEA in ../../mechanical/parts/source/Parts.csv. Do not order twice.,0,0,0,0,,,HOLD,BOUNDARY
 TP1202,Front,interface,Boundary / Control R1 Kelvin wire,0,0,0,0,,,HOLD,PORT
 TP1203,Front,interface,Boundary / Control R1 Kelvin wire,0,0,0,0,,,HOLD,PORT
@@ -1090,35 +1089,28 @@ J7615,Station,interface,Boundary / Control R1,0,0,0,0,,,HOLD,PORT
 J7616,Station,interface,Boundary / Control R1,0,0,0,0,,,HOLD,PORT
 J7617,Station,interface,Boundary / Control R1,0,0,0,0,,,HOLD,PORT
 J7618,Station,interface,Boundary / Control R1,0,0,0,0,,,HOLD,PORT
+TP1220,Station,interface,Boundary / Control R1. Probe needs dedicated wire/strain review.,0,0,0,0,,,HOLD,PORT
 TP8403,Station,interface,Boundary / Control R1. Probe needs dedicated wire/strain review.,0,0,0,0,,,HOLD,PORT
 TP8404,Station,interface,Boundary / Control R1. Probe needs dedicated wire/strain review.,0,0,0,0,,,HOLD,PORT
 TP8405,Station,interface,Boundary / Control R1. Probe needs dedicated wire/strain review.,0,0,0,0,,,HOLD,PORT
-TP1216,Station,interface,Boundary / Control R1. Probe needs dedicated wire/strain review.,0,0,0,0,,,HOLD,PORT
+TP1805,Station,interface,Boundary / Control R1. Probe needs dedicated wire/strain review.,0,0,0,0,,,HOLD,PORT
 TP1304,Station,interface,Boundary / Control R1. Probe needs dedicated wire/strain review.,0,0,0,0,,,HOLD,PORT
 TP1305,Station,interface,Boundary / Control R1. Probe needs dedicated wire/strain review.,0,0,0,0,,,HOLD,PORT
 TP1309,Station,interface,Boundary / Control R1. Probe needs dedicated wire/strain review.,0,0,0,0,,,HOLD,PORT
-TP1312,Station,interface,Boundary / Control R1. Probe needs dedicated wire/strain review.,0,0,0,0,,,HOLD,PORT
 TP1351,Station,interface,Boundary / Control R1. Probe needs dedicated wire/strain review.,0,0,0,0,,,HOLD,PORT
 TP1207,Station,interface,Boundary / Control R1. Probe needs dedicated wire/strain review.,0,0,0,0,,,HOLD,PORT
 R90171,Station,RC0603FR-0710KL,10k / 0603 signal unless explicit rating. Check installed error.,3,14,0,1,0.02,,HOLD,BUY
 U90102,Station,SN74LVC1G04DBVR,Invert / 5 V tolerant. Trip output falls on high fault.,3,14,0,1,0.16,https://www.ti.com/lit/ds/symlink/sn74lvc1g04.pdf,HOLD,BUY
 C90153,Station,GRM188R71H104KA93D,100n / Effective capacitance and HF loop at installation required,3,14,0,1,0.12,,HOLD,BUY
-R90172,Station,RC0603FR-0710KL,10k / 0603 signal unless explicit rating. Check installed error.,3,14,0,1,0.02,,HOLD,BUY
-U90103,Station,SN74LVC1G04DBVR,Invert / 5 V tolerant. Trip output falls on high fault.,3,14,0,1,0.16,https://www.ti.com/lit/ds/symlink/sn74lvc1g04.pdf,HOLD,BUY
-C90154,Station,GRM188R71H104KA93D,100n / Effective capacitance and HF loop at installation required,3,14,0,1,0.12,,HOLD,BUY
 R90173,Station,RC0603FR-0710KL,10k / 0603 signal unless explicit rating. Check installed error.,3,14,0,1,0.02,,HOLD,BUY
 U90104,Station,SN74LVC1G04DBVR,Invert / 5 V tolerant. Trip output falls on high fault.,3,14,0,1,0.16,https://www.ti.com/lit/ds/symlink/sn74lvc1g04.pdf,HOLD,BUY
 C90155,Station,GRM188R71H104KA93D,100n / Effective capacitance and HF loop at installation required,3,14,0,1,0.12,,HOLD,BUY
 R90174,Station,RC0603FR-0710KL,10k / 0603 signal unless explicit rating. Check installed error.,3,14,0,1,0.02,,HOLD,BUY
 U90105,Station,SN74LVC1G14DBVR,Invert ST / 5 V tolerant Schmitt input. Trip output falls on high fault.,3,14,0,1,,https://www.ti.com/lit/ds/symlink/sn74lvc1g14.pdf,HOLD,BUY
 C90156,Station,GRM188R71H104KA93D,100n / Effective capacitance and HF loop at installation required,3,14,0,1,0.12,,HOLD,BUY
-R90175,Station,RC0603FR-0710KL,10k / 0603 signal unless explicit rating. Check installed error.,3,14,0,1,0.02,,HOLD,BUY
-U90106,Station,SN74LVC1G04DBVR,Invert / 5 V tolerant. Trip output falls on high fault.,3,14,0,1,0.16,https://www.ti.com/lit/ds/symlink/sn74lvc1g04.pdf,HOLD,BUY
-C90157,Station,GRM188R71H104KA93D,100n / Effective capacitance and HF loop at installation required,3,14,0,1,0.12,,HOLD,BUY
 R90176,Station,RC0603FR-0710KL,10k / 0603 signal unless explicit rating. Check installed error.,3,14,0,1,0.02,,HOLD,BUY
 U90107,Station,SN74LVC1G04DBVR,Invert / 5 V tolerant. Trip output falls on high fault.,3,14,0,1,0.16,https://www.ti.com/lit/ds/symlink/sn74lvc1g04.pdf,HOLD,BUY
 C90158,Station,GRM188R71H104KA93D,100n / Effective capacitance and HF loop at installation required,3,14,0,1,0.12,,HOLD,BUY
-U90108,Station,RFQ-U,"Settings proof / Independent physical profile, signed hardware setting, session, age and peak supervision. Never software-only.",3,14,0,1,,,HOLD,RFQ
 U90109,Station,SN74LVC1G11DBVR,AND3 / positive proofs,3,14,0,1,0.24,https://www.ti.com/lit/ds/symlink/sn74lvc1g11.pdf,HOLD,BUY
 C90159,Station,GRM188R71H104KA93D,100n / Effective capacitance and HF loop at installation required,3,14,0,1,0.12,,HOLD,BUY
 U90110,Station,SN74LVC1G11DBVR,AND3 / positive proofs,3,14,0,1,0.24,https://www.ti.com/lit/ds/symlink/sn74lvc1g11.pdf,HOLD,BUY

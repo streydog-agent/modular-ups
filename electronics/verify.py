@@ -156,8 +156,7 @@ def check(name,dx,dy):
     with tempfile.TemporaryDirectory() as tmp:
         folder = Path(tmp)/name
         shutil.copytree(root/name,folder)
-        if name == 'Power':
-            routed.power_input(folder)
+        routed.layout_input(folder)
         pcb,sch = [folder/(name+'.kicad_'+end) for end in ('pcb','sch')]
         env = dict(os.environ, HOME=tmp)
         def run(args,out,f):
@@ -313,4 +312,4 @@ for name,rows in files.items():
     csv.writer(buf,lineterminator='\n').writerows(rows[:1]+sorted(rows[1:]))
     if '--write' in sys.argv:path.write_text(buf.getvalue())
     else:assert path.read_text()==buf.getvalue(),name
-print('DP2 legacy layout checks passed. See Power/check.py for the new schematic. HOLD.')
+print('DP2 legacy layout checks passed. Run Control/check.py and Power/check.py for the new schematics. HOLD.')

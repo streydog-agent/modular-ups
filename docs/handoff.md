@@ -1,6 +1,15 @@
 # Compact system handoff
 
-## Branch exception · Power schematic
+## Branch exception · Control consolidation
+
+The owner authorized the Control schematic consolidation after #92. Branch `design/control-consolidation` starts at Power `d6ce2fb3622350455bbe7709ee9eb83b5bb525a4`. The scope ends at an inhibited native schematic, dry checks and issue updates. No merge or layout authority. The broader campaign remains paused.
+
+* Use the [Control decisions and endpoints](../electronics/Control/README.md), [Power digital command](../electronics/Power/README.md#digital-current-command), [starter hardware](../electronics/distribution/SharedStation/README.md), [FPGA supervisor](../firmware/consolidated/README.md) and [assembly selection](../electronics/distribution/Assembly/README.md) together. Run `make control`. KiCad 9 plus Icarus and Yosys support the extended dry test. Do not program the old firmware. It can request over twice the intended current.
+* The Power and sensing reviewer analyzed tank discharge, a stuck low switch and lost shunt coverage. The tap reviewer found a stale fault input, a pre-arm clock loop and failure before first lock. The integration writer removed the obsolete Station paths. The logic writer added a failed-acquisition abort. The CAN reviewer identified the G speed grade required for the 5 Mbit/s trial. Old MCU, DP2 copper and B1 fixture checks are historical only.
+* #96 and #14 need a physical RET_OK proof. Tee U90094 still reads two retired supplies. Prove Front releases INPUT_LOSS before BR_CLEAR without awaiting EXT_OK. #49, #78 and #83 must reconcile static tap status and the head frame decoder. With the startup contact engaged S01 cannot satisfy TAP_PARK. Only an eligible parked pilot, for example S02, can establish the main bus in the draft sequence. Do not silently switch the phase clock. #7, #44 and #48 own remaining sensing and current-limit gaps. Keep #89 open.
+* The current implementation supersedes the earlier U612, U631, analog command, extra station controllers, R8400, R501 and overlay studies below. Exclude the untracked return investigation. Failure evidence and hot component data gaps still apply.
+
+## Earlier Power branch · historical context
 
 The owner authorized native overvoltage protection on the Power schematic, a restart review, issue updates and a branch push. The slice starts at `173caf6ef2cdda0e37f24725698e86c03b77c464` on `design/power-simplification` and stops at the [#98 inhibited candidate](../electronics/Power/README.md). Main, layout and hardware remain outside this slice. The previous campaign stays stopped. Preserve unrelated #80 work under `verification/shared/return/`.
 

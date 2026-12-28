@@ -222,6 +222,10 @@ def check_terminals(boards, pins):
             key = row['Ref'], row['Pin']
             assert pads[key] == row['PCB_net'], (name, key, row['PCB_net'], pads[key])
             assert pins[row['Partition']][key] == row['Net'], row
+            if name == 'Control' and row['Mapping'] == 'REPLACED':
+                assert (key[0],row['Net']) in {('J560','L_IN'),('J568','L_IN'),
+                       ('TP8401','SNS_HI'),('TP8402','SNS_LO'),('TP8403','PACK_DAC')}
+                continue
             if row['Net'] != row['PCB_net']:
                 assert (name, *key, row['PCB_net'], row['Net']) == (
                     'ClockHead', 'J3804', '1', 'CLK3_H', 'HEAD_3V3'), row

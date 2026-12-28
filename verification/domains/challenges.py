@@ -159,7 +159,7 @@ def passive(links):
     # Remove returns before considering rail-to-rail shorts. Bleeders share returns by design.
     for name in SUPPLIES:
         assert reachable(links, name, RETURNS) & SUPPLIES == {name}, name
-    for a, b in [('PORT_S_P', 'PORT_G_P'), ('PORT_S_N', 'PORT_G_N'), ('PORT_G_P', 'RAW_IN'),
+    for a, b in [('PORT_S_P', 'PORT_G_P'), ('PORT_S_N', 'PORT_G_N'), ('PORT_G_P', 'BAT_RAW'),
                  ('PORT_G_N', 'PGND'), ('HEALTH_IN', 'HEALTH_M'), ('HEALTH_M', 'HEALTH_OUT'),
                  ('HEALTH_IN', 'HEALTH_OUT'), ('DOCK_IN', 'DOCK_OUT'), ('LOCAL_SW', 'OUT_F'),
                  ('PORT_S_P', 'BAT_RAW'), ('FAN_F', 'FAN_SW'), ('ALLOW_B', 'TAPEN'),
@@ -187,11 +187,12 @@ def contacts(pins):
     for lane, decoder in [('A', 'U90112'), ('B', 'U90118')]:
         pinmap(pins, decoder, f'RUN_{lane}_P RUN_{lane}_N SAFE3 PGND RUN_{lane}_OK PLL_{lane}')
     pinmap(pins, 'K8101', 'PORT_S_P PORT_G_P PORT_S_N PORT_G_N PORT_REQ OPEN_P OPEN_N')
-    pinmap(pins, 'K90008', 'PORT_G_P RAW_IN PORT_G_N PGND PORT2_REQ OPEN_P2 OPEN_N2')
+    pinmap(pins, 'K90008', 'PORT_G_P BAT_RAW PORT_G_N PGND PORT2_REQ OPEN_P2 OPEN_N2')
     for side, ref in [('P', 'K90009'), ('N', 'K90010')]:
         leads = [f'{signal}_{side}' for signal in ('K', 'J', 'V', 'TH', 'TL')]
         pinmap(pins, ref, ' '.join(['SEN_' + n for n in leads] + leads + ['SEN_REQ', 'SEN_OPEN_' + side]))
-    pinmap(pins, 'R8400', 'RAW_IN POST_KP BAT_RAW POST_KN')
+    assert 'R8400' not in pins
+    pinmap(pins, 'R401', 'SH_C SNS_HI SNS_LO PROT')
     pinmap(pins, 'F1401', 'BAT_RAW FAN_F')
     pinmap(pins, 'D90011', 'FAN_IN FAN_SW')
     pinmap(pins, 'D90012', 'COIL12 PGND')
@@ -247,7 +248,7 @@ def isolation_logic(pins, parts, control):
 
 def arm_logic(pins, parts):
     """Ideal powered logic at the pin numbers. Start with both latches set, no new arm edges."""
-    gates = [90094, 90111, 90113, 90114, 90115, 90119, 90120, 90121, 90124, 90125, 90126, 90127]
+    gates = [90094, 90110, 90111, 90113, 90114, 90115, 90119, 90120, 90121, 90124, 90125, 90126, 90127]
     for ref in gates:
         assert parts[f'U{ref}']['MPN'] == 'SN74LVC1G11DBVR'
     pinmap(pins, 'U90124', 'HELD_A PGND VETO_A ALLOW_A SAFE3 PROOF_OK')
@@ -255,11 +256,14 @@ def arm_logic(pins, parts):
     for ref, lane in [('U90116', 'A'), ('U90122', 'B')]:
         assert parts[ref]['MPN'] == 'SN74LVC1G74DCUR'
         pinmap(pins, ref, f'LOCAL_ARM_{lane} TESTED_{lane} - PGND HELD_{lane} LATCH_OK_{lane} SAFE3 SAFE3')
-    for ret, va, vb, a, b, lost, wa, wb in product((False, True), repeat=8):
+    # Inspect the legacy Tee and current Station endpoints together. In the shared
+    # population both legacy window proofs are absent, so no arm can be credited.
+    for ret, va, vb, a, b, lost, wa, wb, power, fast, branch, tap in product((False, True), repeat=12):
         level = dict(RET_PG_RAW=ret, OVPG_A_RAW=va, OVPG_B_RAW=vb, OVP_A=a, OVP_B=b,
-                     INPUT_LOSS_LOCAL=lost, CLOCK_WD_A=wa, CLOCK_WD_B=wb, SAFE3=True, PGND=False)
-        level.update(dict.fromkeys(('PACK_OC_N PRE_FAIL_N RUN_A_OK RUN_B_OK PLL_A PLL_B STOP_PASS '
-                                    'VETO_A VETO_B PROOF_OK POWER_OK PATH_PROOF HARD_OK').split(), True))
+                     INPUT_LOSS_LOCAL=lost, CLOCK_WD_A=wa, CLOCK_WD_B=wb, SAFE3=True, PGND=False,
+                     POWER_OK=power, FAST_TRIP_N=fast, BRANCH_TRIP_N=branch, TAP_OK=tap)
+        level.update(dict.fromkeys(('PRE_FAIL_N RUN_A_OK RUN_B_OK PLL_A PLL_B '
+                                    'VETO_A VETO_B PROOF_OK PATH_PROOF HARD_OK').split(), True))
         for ref in (90171, 90172, 90173, 90174, 90090, 90093, 90105):
             p = pins[f'U{ref}']
             level[p['4']] = level[p['2']] ^ (ref in (90090, 90093, 90105))
@@ -272,10 +276,12 @@ def arm_logic(pins, parts):
             if ref in (90115, 90121):
                 latch = pins[f'U{ref+1}']
                 level[latch['5']] = level[latch['6']]  # clear dominates prior true Q
-        common = ret and va and vb and not lost
-        assert level['ALLOW_A'] == (common and wa and not a)
-        assert level['ALLOW_B'] == (common and wb and not b)
-        assert level['EXT_OK'] == level['PERMIT'] == (common and wa and wb and not a and not b)
+        assert level['STOP_PASS'] == (fast and branch and tap)
+        assert level['SOURCE_PASS'] == (fast and not lost)
+        common = ret and va and vb and not lost and power and fast and branch and tap
+        assert level['ALLOW_A'] == (common and wa)
+        assert level['ALLOW_B'] == (common and wb)
+        assert level['EXT_OK'] == level['PERMIT'] == (common and wa and wb)
 
 
 def bias_logic(pins, parts):
@@ -360,6 +366,8 @@ def challenge_wiring(pins, parts, control):
     reject(isolation_logic, changed('U90147', '17', 'BIAS_CLOSE'), parts, control)
     reject(isolation_logic, changed('U90132', '2', 'OVP_A'), parts, control)
     for ref, pin, net in [('U90174', '2', 'OVP_B'), ('U90094', '6', 'OVPG_A'),
+                          ('U90110', '3', 'SAFE3'), ('U90111', '1', 'SAFE3'),
+                          ('U90113', '6', 'OVN_A'), ('U90119', '6', 'OVN_B'),
                           ('U90111', '3', 'SAFE3'), ('U90121', '6', 'CLOCK_WD_A')]:
         reject(arm_logic, changed(ref, pin, net), parts)
     for ref, pin, net in [('U90180', '5', 'PORT_REQ'), ('U90180', '13', 'SAFE3'),
@@ -390,7 +398,7 @@ def main():
     compact = edges['N3']
     for i in range(len(compact)):
         reject(chain, compact[:i] + compact[i+1:], 3)
-    reject(chain, compact + [('BAT_RAW', 'S01.R8400.3', 'S02.R8400.3')], 3)
+    reject(chain, compact + [('BAT_RAW', 'S01.K90008.2', 'S02.K90008.2')], 3)
     reject(chain, compact + [('CLK_A', 'S01.Control.J1802.2', 'S02.Control.J1801.3')], 3)
     records = rows(SYNC / 'Vacancies.csv')
     vacancies(records)
@@ -411,7 +419,7 @@ def main():
         reject(fuse_gap, links, pins[fuse])  # installed link simulates a permanent bridge
     challenge_wiring(pins, parts, control)
     limits()
-    print(f'Rejected {REJECTED.total()} injected defects. Checked six PCB files, 256 arm cases '
+    print(f'Rejected {REJECTED.total()} injected defects. Checked six PCB files, 4096 arm cases '
           'and 2048 bias transitions. Ideal logic only. HOLD.')
 
 

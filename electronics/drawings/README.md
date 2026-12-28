@@ -1,21 +1,21 @@
 # Schematic library
 
-**Simplified Power review · Engineering hold** · [Review order](../../AGENTS.md#current-priority)
+**Control and Power review · Engineering hold** · [Review order](../../AGENTS.md#current-priority)
 
-53 schematic sheets in 28 native projects. Five review volumes and one archived expansion study. All sheets appear once. Cover pages are extra. Read [Power on page 2](Boards-Schematic.pdf#page=2) with the [branch selection](../Power/README.md). SharedStation Bridge sheets, SensePeak and SenseHalt document earlier alternatives. Never overlay them on this Power sheet. The existing routed files still lack new protection and measurement circuits. See the [architecture review](../../docs/architecture-review.md) and [head allocation](../head/Allocation.md).
+44 schematic sheets in 28 native projects. Five review volumes and one archived expansion study. All sheets appear once. Cover pages are extra. Read [Power on page 2](Boards-Schematic.pdf#page=2) with the [branch selection](../Power/README.md). Compare [Control on page 3](Boards-Schematic.pdf#page=3) with [its endpoint register](../Control/Endpoints.csv). Prior Bridge and Sense variants remain in Git at d6ce2fb. The Station interface still has unimplemented permissions. The existing routed files still lack new protection and measurement circuits. See the [architecture review](../../docs/architecture-review.md) and [head allocation](../head/Allocation.md).
 
 ## Start with the shared circuits
 
 | PDF | Purpose | Source |
 |---|---|---|
-| [Battery station](SharedStation-Schematic.pdf) · 13 sheets | Shared supply connections and first-position startup. Read alongside Power and Control. | [SharedStation](../distribution/SharedStation/SharedStation.kicad_pro) |
+| [Battery station](SharedStation-Schematic.pdf) · 4 sheets | Shared supply connections and first-position startup. Read alongside Power and Control. | [SharedStation](../distribution/SharedStation/SharedStation.kicad_pro) |
 | [Controller](SharedHead-Schematic.pdf) · 9 sheets | Head supply selection, converter and regulator circuitry. Read alongside the controller boards. | [SharedHead](../distribution/SharedHead/SharedHead.kicad_pro) |
 
 These two hierarchies change connections and parts across existing hosts. They do not each add a board. For a physical design use the [assembly handoff](../distribution/Assembly/README.md), [population changes](../distribution/Assembly/Population.csv) and [terminal map](../distribution/Pins.csv). Count Carrier U2501 and head U91001 once. Older harnesses put a return on P4 where the new connector has +5 V. Never mate them.
 
 ## Six routed PCB designs
 
-The [board volume](Boards-Schematic.pdf) contains six **schematics**. Power has advanced beyond the routed PCB. The three-station baseline repeats two designs three times and uses four singletons, for **ten board instances**. This is a starting inventory. Unplaced controller, protection and interface electronics still need assignment. It is not a complete fabrication count.
+The [board volume](Boards-Schematic.pdf) contains six **schematics**. Power and Control have advanced beyond the routed PCB. The three-station baseline repeats two designs three times and uses four singletons, for **ten board instances**. This is a starting inventory. Unplaced controller, protection and interface electronics still need assignment. It is not a complete fabrication count.
 
 | PDF page | KiCad | Location | Copies |
 |---|---|---|---:|

@@ -24,8 +24,9 @@ def bindings():
                 yield dict(target=name,terminal=key,net=expected,status='HOLD')
 
     base = 'electronics/'
-    mcu = read('firmware/mcu/Pins.csv')
-    for chip in ('U701','U2202'):
+    archived_mcu = read('firmware/mcu/Pins.csv')
+    control_mcu = read(base+'Control/MCU.csv')
+    for chip,mcu in (('U701',control_mcu),('U701',archived_mcu),('U2202',archived_mcu)):
         for i,j in ((45,'RX'),(46,'TX')):
             row, = [r for r in mcu if r['device']==chip and r['pin']==str(i)]
             assert (row['pad'],row['allocation'],row['firmware_writes'])==(
@@ -43,7 +44,9 @@ def bindings():
         'ADC_DO':'U2202.20 U2101.6','ADC_DI':'U2202.21 U2101.5',
         'SEL_N':'U2101.14 U2103.8','CLK':'U2101.13 U2103.11',
         'DIN':'U2101.12 U2103.9','DOUT':'U2101.11 U2103.10'})
-    yield from group('Control',s,'reference','pin','net',{
+    # The routed board has a different SOIC and pinout. Keep the historical
+    # fixture identifiable without asserting it is fitted to this candidate.
+    yield from group('RoutedControlLegacy',s,'reference','pin','net',{
         'OSC_IN':'X701.3 U701.5','V3V3':'R725.2 U707.1','PGND':'U707.4',
         'FDCAN_RX':'U701.45 U707.3','FDCAN_TX':'U701.46 U707.2 R725.1',
         'CANH':'U707.7 J7403.1','CANL':'U707.6 J7402.1','CAN_5V':'J7404.1 U707.8',
@@ -53,6 +56,37 @@ def bindings():
     assert (b['U2201'],b['R1201'],b['X2201'])==('ISO1042DWR','RC1206FR-07120RL','ASE-8.000MHZ-LC-T')
     assert (b['U2101'],b['U2103'])==('ISO7741DWR','MCP3204-BI/SL')
     assert (c['U707'],c['X701'])==('ISO1042DWVR','ASE-16.000MHZ-LC-T')
+    current = read(base+'Control/Netlist.csv')
+    bom = {r['Ref']:r for r in read(base+'Control/BOM.csv')}
+    devices = {r['Ref']:r for r in current}
+    retired = {'J7401','J7404'}
+    assert not retired.intersection(devices) and not retired.intersection(bom)
+    for ref,mpn in (('U707','TCAN1042HGVDRQ1'),('X701','ASE-16.000MHZ-LC-T')):
+        assert devices[ref]['Population']=='FIT'
+        assert devices[ref]['Value']==bom[ref]['Candidate_MPN']==mpn
+    assert devices['U707']['Footprint']==bom['U707']['Footprint']=='Package_SO:SOIC-8_3.9x4.9mm_P1.27mm'
+    pins = [dict(ref=r['Ref'],pin=pin,net=net) for r in current
+            for pin,net in (item.split('=',1) for item in r['Pin_nets'].split())]
+    yield from group('Control',pins,'ref','pin','net',{
+        'OSC_IN':'X701.3 U701.5',
+        'V3V3':'R725.2 U707.5 C732.1 J7453.1','V5':'U707.3 C733.1 J7451.1',
+        'PGND':'U707.2 U707.8 C732.2 C733.2 J7452.1 J7454.1',
+        'FDCAN_RX':'U701.45 U707.4','FDCAN_TX':'U701.46 U707.1 R725.1',
+        'CANH':'U707.7 J7403.1','CANL':'U707.6 J7402.1'})
+    mates = read(base+'Control/Endpoints.csv')
+    assert not retired.intersection(r['Control'].split('.')[0] for r in mates)
+    for port,net,mate,remote in (
+        ('J7403.1','CANH','Tee.J7403.1','CANH'),
+        ('J7402.1','CANL','Tee.J7402.1','CANL'),
+        ('J7451.1','V5','SharedStation.X9604.3','V5'),
+        ('J7452.1','PGND','SharedStation.X9604.2','STN_RET_HIGH_CURRENT'),
+        ('J7453.1','V3V3','SharedStation.X9605.3','V3V3'),
+        ('J7454.1','PGND','SharedStation.X9605.2','STN_RET_HIGH_CURRENT')):
+        row, = [r for r in mates if r['Control']==port]
+        assert (row['Net'],row['Mate'],row['Remote_net'])==(net,mate,remote)
+    interfaces = read(base+'interfaces/Pins.csv')
+    yield from group('Tee',[r for r in interfaces if r['Assembly']=='Tee'],'Ref','Pin','Net',{
+        'CANH':'J7403.1','CANL':'J7402.1'})
     paths = read(base+'distribution/Pins.csv')
     yield from group('SharedHead',[r for r in paths if r['project']=='SharedHead'],'ref','pin','net',{
         '/CAN_RX':'X98602.45 X98605.5 U93002.8 U93010.5',
@@ -65,16 +99,19 @@ def bindings():
         '/HeadIO/SEL_N':'X98614.8','/HeadIO/DIN':'X98614.9',
         '/HeadIO/DOUT':'X98614.10','/HeadIO/CLK':'X98614.11'})
     yield from group('SharedStation',[r for r in paths if r['project']=='SharedStation'],'ref','pin','net',{
-        '/V5':'X9604.3','/STN_RET_HIGH_CURRENT':'X9604.2'})
+        '/V5':'X9604.3','/V3V3':'X9605.3','/STN_RET_HIGH_CURRENT':'X9604.2 X9605.2'})
     host = {r['Pin']:(r['Pad'],r['Prior'],r['IO1']) for r in read(base+'head/Host.csv')}
     for i,new in zip((4,6,42,43,44,45,46,51),
         ('STATE','SNAP_N','XFER_REQ','M1_CLEAR','H_CLEAR_RX','CAN_RX','CAN_TX','SHIFT')):
         row, = [r for r in h if r['reference']=='U2202' and r['pin']==str(i)]
         assert host['U2202.'+str(i)]==(row['function'],row['net'],new)
     handoff = {(r['Net'],r['From'],r['To']) for r in read(base+'distribution/Assembly/Handoff.csv')}
-    assert {('CAN_HEAD','U93009.3','Supervisor.J2209.1'),('V5','X9604.3','Control.J7404.1'),
+    assert {('CAN_HEAD','U93009.3','Supervisor.J2209.1'),
+            ('V5','X9604.3','Control.J7451.1'),('V3V3','X9605.3','Control.J7453.1'),
             ('CAN_RX','X98602.45','Supervisor.U2202.45'),('CAN_TX','X98602.46','Supervisor.U2202.46')}<=handoff
-    inv = [r for r in read(base+'interfaces/Pins.csv') if r['Assembly']=='Inverter']
+    assert not any(end in ('Control.J7401.1','Control.J7404.1')
+                   for _,src,dst in handoff for end in (src,dst))
+    inv = [r for r in interfaces if r['Assembly']=='Inverter']
     yield from group('Inverter',inv,'Ref','Pin','Net',{
         'INV_PROOF':'U90068.25','LIMIT_CMD':'U90068.23','LIMIT_ECHO':'U90068.24',
         'AC_PROOF_P':'J404.9 U90068.5 U98708.4','AC_PROOF_R':'J404.10 U90068.6 U98708.3',
@@ -104,6 +141,7 @@ def bindings():
 
 
 def physical():
+    # Preserve the former all-ISO1042 trial. Not mixed-TCAN bus qualification.
     # TI SLLSF09F §5.10–11, Fig 6-7. Mixed driver and receiver. A 200 ns
     # recessive bit spans 155..210 ns at the bus plus -45..15 ns at RXD.
     # Ideal successive falling edges are assumed phase-locked. Derive the

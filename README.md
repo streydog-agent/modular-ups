@@ -1,6 +1,6 @@
 # Modular UPS · Compact three-module system
 
-**Power schematic review branch.** Open the [simplified Power drawing](electronics/drawings/Boards-Schematic.pdf#page=2) and [change report](electronics/Power/README.md). The drawing is ahead of the PCB and Control interface. Keep JP602 open. The following project overview describes the main baseline.
+**Control consolidation branch.** Review [Control on page 3](electronics/drawings/Boards-Schematic.pdf#page=3) with [Power on page 2](electronics/drawings/Boards-Schematic.pdf#page=2), the [58 circuit decisions](electronics/Control/README.md), [starter](electronics/distribution/SharedStation/README.md) and [assembly changes](electronics/distribution/Assembly/README.md). Each battery module has one STM32G474 and one MachXO2. Both PCB layouts and old firmware are incompatible. Return permission, automatic transfer and actual battery interruption remain unproven. Keep all commissioning links open. The following overview describes the main baseline.
 
 **[Start here — AGENTS.md](AGENTS.md#current-priority)** · Use `main` for the compact design. Begin with [#6, bound one hot converter leg's peak current versus pulse duration](https://github.com/streydog-agent/modular-ups/issues/6). [Parallel assignments](AGENTS.md#first-batch) · [Handoff](docs/handoff.md) · [Power decisions](https://github.com/streydog-agent/modular-ups/issues/90)
 

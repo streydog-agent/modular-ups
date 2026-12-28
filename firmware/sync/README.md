@@ -1,5 +1,7 @@
 # Synchronization and command review
 
+> Historical evidence where the circuit or pin allocation changed. Use the [Control consolidation](../consolidated/README.md) for this branch. No former capture or image qualifies the new design.
+
 **HOLD · 0 W authorized.** Each source still has one Control board, one Power board and one fixed slot on the isolated clock line. U501 now uses both channels. Keep JP602, R535, R546, R8405 and R8408 open. The default logic outputs are constant low. The C comparison has no pin, timer, bus, flash or actuator interface. No configuration image or power test is provided.
 
 ![The three sources and their nominal phase and clock-return positions](Timing.svg)

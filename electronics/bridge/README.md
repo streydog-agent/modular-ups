@@ -1,5 +1,7 @@
 # B1 · local boost, independent stops and stored energy
 
+> Historical circuit study. The [active Control connections](../Control/README.md) supersede this population. Use the linked Git revision for historical subpages.
+
 **Comparison study.** For the simplified Power candidate use the [native sheet and selections](../Power/README.md). The B1 sheets retain the earlier circuit for analysis.
 
 **Design HOLD. No fabrication, population, powered test, service or restart.** The [nine-sheet station](../distribution/SharedStation/SharedStation.kicad_pro) includes a component proposal for [#46](https://github.com/streydog-agent/modular-ups/issues/46) and the [#50 retune](../../verification/outer-loop/Interface.md). It preserves the two existing PCBs, one master clock and both directly mounted AGP2923-103KL windings. All four auxiliary rails still originate at the head. Independent measurements of the assembled current, timing, absorption, thermal and battery limits are missing. The [electrical analysis](../../verification/overvoltage/README.md) lists the resulting exclusions.
@@ -10,11 +12,11 @@ Use native sheet IDs or names in the [print](../drawings/SharedStation-Schematic
 
 | ID | Function | Primary checks |
 |---|---|---|
-| 5 [BridgeCore](../distribution/SharedStation/BridgeCore.kicad_sch) | X9632, both controller channels, compensation, Kelvin pairs and separate low-side drivers | U501 pin order and enables, both direct 10 µH windings, correct HO source, D507 independent route, UCC propagation and dead time |
-| 6 [BridgeHalt](../distribution/SharedStation/BridgeHalt.kicad_sch) | Active high veto at each UCC27511A IN− and independent analog discharge | Either hard-current fault inhibits both low gates. Loss of either arm interrupts both permission paths. Check negative and positive gate excursions and both switch pairs |
-| 7 [BridgeGuardA](../distribution/SharedStation/BridgeGuardA.kicad_sch) | X9602 and X9612 from F90010 | First retained detector, pulse gate and launch pair |
-| 8 [BridgeGuardB](../distribution/SharedStation/BridgeGuardB.kicad_sch) | X9603 and X9613 from F90011 | Second retained detector, pulse gate and launch pair |
-| 9 [BridgeStores](../distribution/SharedStation/BridgeStores.kicad_sch) | C502, the two damping links, both ceramics groups, four hybrids and seven terminal drains | Each physical tab, both direct post paths, off-state leakage and independent dead proof |
+| 5 [BridgeCore](https://github.com/streydog-agent/modular-ups/blob/d6ce2fb3622350455bbe7709ee9eb83b5bb525a4/electronics/distribution/SharedStation/BridgeCore.kicad_sch) | X9632, both controller channels, compensation, Kelvin pairs and separate low-side drivers | U501 pin order and enables, both direct 10 µH windings, correct HO source, D507 independent route, UCC propagation and dead time |
+| 6 [BridgeHalt](https://github.com/streydog-agent/modular-ups/blob/d6ce2fb3622350455bbe7709ee9eb83b5bb525a4/electronics/distribution/SharedStation/BridgeHalt.kicad_sch) | Active high veto at each UCC27511A IN− and independent analog discharge | Either hard-current fault inhibits both low gates. Loss of either arm interrupts both permission paths. Check negative and positive gate excursions and both switch pairs |
+| 7 [BridgeGuardA](https://github.com/streydog-agent/modular-ups/blob/d6ce2fb3622350455bbe7709ee9eb83b5bb525a4/electronics/distribution/SharedStation/BridgeGuardA.kicad_sch) | X9602 and X9612 from F90010 | First retained detector, pulse gate and launch pair |
+| 8 [BridgeGuardB](https://github.com/streydog-agent/modular-ups/blob/d6ce2fb3622350455bbe7709ee9eb83b5bb525a4/electronics/distribution/SharedStation/BridgeGuardB.kicad_sch) | X9603 and X9613 from F90011 | Second retained detector, pulse gate and launch pair |
+| 9 [BridgeStores](https://github.com/streydog-agent/modular-ups/blob/d6ce2fb3622350455bbe7709ee9eb83b5bb525a4/electronics/distribution/SharedStation/BridgeStores.kicad_sch) | C502, the two damping links, both ceramics groups, four hybrids and seven terminal drains | Each physical tab, both direct post paths, off-state leakage and independent dead proof |
 
 [BridgePins](../distribution/SharedStation/BridgePins.csv) specifies every pin, including explicit NC. A leading slash denotes a root net or a scoped local net. BR_ signals shared between pages use KiCad global labels inside SharedStation only. STN_RET_HIGH_CURRENT is the local power reference through the sole rated W9601 bond. Map this to Power and Control PGND. Keep AGND separate except at R529. Do not join external returns by instrumentation. Expanded root blocks and X aliases describe the same functions once. An alias symbol makes **no internal connection** between its pins.
 

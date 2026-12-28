@@ -61,9 +61,7 @@ def projects(files):
     # The shared-rail study replaces auxiliary power distribution. Keep the
     # original projects registered as inputs to the population and fit checks.
     distribution = {'SharedHead': ('ColdSwitch', 'CarrierFeed', 'Rail5', 'Rail3V3', 'Rail10V5', 'TapWitness', 'HeadIO', 'HeadOV'),
-                    'SharedStation': ('StartTap', 'TapSense', 'TapPermit', 'BridgeCore', 'BridgeHalt',
-                                      'BridgeGuardA', 'BridgeGuardB', 'BridgeStores',
-                                      'SensePeak', 'SenseHalt', 'SensePack', 'SenseProof')}
+                    'SharedStation': ('StartTap', 'TapSense', 'TapPermit')}
     for name, children in distribution.items():
         base = DISTRIBUTION / name
         required.update([base/f'{name}.kicad_pro', base/'sym-lib-table'])

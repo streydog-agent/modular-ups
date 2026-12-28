@@ -1,12 +1,14 @@
 # K1 · Programmed battery-current guard · #48
 
+> Historical circuit study. The [active Control connections](../../electronics/Control/README.md) supersede this population. Use the linked Git revision for historical subpages.
+
 **Study scope.** Apply the [current evidence rule](../../docs/requirements.md#evidence-for-decisions). Historical thresholds, recommendations and pass/fail columns below reproduce the stated trials only. Re-establish limits for the actual parts and operating conditions before making a design decision.
 
 **HOLD. Zero authorized joules.** This is an offline circuit and acceptance model. The original installation lacks important cuts, rails and proof wires. The model grants no test, programmer, closure, battery or manufacturing permission. Keep JP401, JP602, R535, R546, R8405, R8408, R97700 and R97701 absent. A DNP strap, diagnostic result or serial command cannot authorize a bypass.
 
 ## Result and decision
 
-A hardware ceiling independent of the PWM and a fresh measurement of the actual programmed threshold are both necessary. [SensePack](../../electronics/distribution/SharedStation/SensePack.kicad_sch) carries the two current paths. [SenseProof](../../electronics/distribution/SharedStation/SenseProof.kicad_sch) contains the independent reader and latched STOP. Open the [13-sheet review](../../electronics/drawings/SharedStation-Schematic.pdf) or the [KiCad project](../../electronics/distribution/SharedStation/SharedStation.kicad_pro). These are unrouted revisions of two existing boards.
+A hardware ceiling independent of the PWM and a fresh measurement of the actual programmed threshold are both necessary. [SensePack](https://github.com/streydog-agent/modular-ups/blob/d6ce2fb3622350455bbe7709ee9eb83b5bb525a4/electronics/distribution/SharedStation/SensePack.kicad_sch) carries the two current paths. [SenseProof](https://github.com/streydog-agent/modular-ups/blob/d6ce2fb3622350455bbe7709ee9eb83b5bb525a4/electronics/distribution/SharedStation/SenseProof.kicad_sch) contains the independent reader and latched STOP. Open the [13-sheet review](../../electronics/drawings/SharedStation-Schematic.pdf) or the [KiCad project](../../electronics/distribution/SharedStation/SharedStation.kicad_pro). These are unrouted revisions of two existing boards.
 
 The [programs](Programs.csv) are illustrative, calibrated acceptance targets. H and L identify the physical [S4 keys](../../electronics/distribution/SharedStation/Key.csv). Only H at S01 can supply the starter. All numerical caps need independent pack, BMS, conductor, contact, thermal, calibration, history and loaded sag evidence. There are **no enrolled packs**. Use the lowest admitted value from [#2](../envelopes/README.md). Never infer capability from a key, fuse, nominal voltage or the inverter demand.
 

@@ -1,0 +1,42 @@
+Case,Value,Unit,Assumption,State
+C01_nameplate,48.6857440,mJ,Initial capacitor energy only,HOLD
+C01_peak_nameplate,99.1824017,A,"Fixed L extrapolation, one stuck low, source open",HOLD
+C01_model_exit_nameplate,6.8283750,us,Time to 29.6 A under fixed L only,HOLD
+C02_reversal_nameplate,-29.3495582,V,"Unclamped internal minimum, no parallel conduction",HOLD
+C01_damped,48.6857440,mJ,Initial capacitor energy only,HOLD
+C01_peak_damped,89.5843519,A,"Fixed L extrapolation, one stuck low, source open",HOLD
+C01_model_exit_damped,7.0273466,us,Time to 29.6 A under fixed L only,HOLD
+C02_reversal_damped,-23.7244675,V,"Unclamped internal minimum, no parallel conduction",HOLD
+C01_low_C,18.3513600,mJ,Initial capacitor energy only,HOLD
+C01_peak_low_C,52.9102296,A,"Fixed L extrapolation, one stuck low, source open",HOLD
+C01_model_exit_low_C,9.2620038,us,Time to 29.6 A under fixed L only,HOLD
+C02_reversal_low_C,-17.6892104,V,"Unclamped internal minimum, no parallel conduction",HOLD
+C01_residual,1.4275000,mJ,Initial capacitor energy only,HOLD
+C01_peak_residual,16.9510795,A,"Fixed L extrapolation, one stuck low, source open",HOLD
+C02_reversal_residual,-4.4891248,V,"Unclamped internal minimum, no parallel conduction",HOLD
+C01_one_ceramic,0.2880000,mJ,Initial capacitor energy only,HOLD
+C01_peak_one_ceramic,7.5147405,A,"Fixed L extrapolation, one stuck low, source open",HOLD
+C02_reversal_one_ceramic,-23.5278366,V,"Unclamped internal minimum, no parallel conduction",HOLD
+C01_fed_rise,2.9200000,A/us,"At zero resistive drop, one low short",HOLD
+C01_precharge,1.3272727,A,"22 ohm trial, ideal start, no bypass",HOLD
+C01_continuing_feed,292.0000000,mJ,"1 ms at 10 A imposed, excludes stored charge",HOLD
+C20A_previous,15.7142857,A,Legacy nominal aggregate comparator,HOLD
+C20A_both,18.0000000,A,"Each phase below nominal IPK, sum above legacy trip",HOLD
+C20A_opposing,0.0000000,A,Opposing currents cancel at sum sensor,HOLD
+C31_after_10us,0.1791030,A,"18 A step at R401 from zero, 1 ms post filter",HOLD
+C31_local,0.0000000,A,"Source opened, bank discharges locally, R401 reads zero",HOLD
+C02_loss,0.5000000,W,Removed R501 at 10 A RMS,HOLD
+C30_loss,0.2000000,W,Removed R8400 at 10 A RMS,HOLD
+C30_starter,3.7331630,A,"Prior 24 V pilot, main path reads zero",HOLD
+C30_gain,0.1000000,V/A,"1 milliohm R401 with A4, main only",HOLD
+C30_blind,0.0000000,V,"Shared Kelvin short hides nonzero current, zero offsets assumed",HOLD
+C30_pin_error,2.0000000,V,10 A with old 2 milliohm shunt and new A4,HOLD
+C30_wrong_sign,-1.0000000,V,"Ideal result for reversed pair, grounded amplifier clips",HOLD
+C20B_stuck_DAC,31.0000000,A,"3.1 V held at PACK_SET, no independent DAC ceiling",HOLD
+C07_reverse,-0.7500000,A,Signed pickup with 2 milliohm R502,HOLD
+C07_reverse_signal,0.0500000,V,"1 A reverse, compare with 0.10 V",HOLD
+C07_forward,30.0000000,A,"3 V net forward step after diode, 100 milliohm path",HOLD
+C07_forward_i2t,0.0425345,A2 s,Ideal isolated bank RC pulse,HOLD
+C07_shunt_energy,0.0850689,mJ,R502 energy in that pulse,HOLD
+C09_mean,5.0000000,A,0 and 10 A for equal intervals,HOLD
+C09_rms,7.0710678,A,"Same mean as constant 5 A, double resistive heat",HOLD

@@ -1,7 +1,4 @@
 Project,Retire,Reason
-Control,U702 L702 C741 R740 R741,J7451 V5 wired directly
-Control,U703 L703 C751 R742 R743,J7453 V3V3 wired directly
-Control,U8103 L8200 D8200 R8200 R8201 R8202 C8202,J670 protected 10.5 V class tap
 Supervisor,U2110 U2203,Separate direct 3.3 V inputs
 HeadBias,F2503 K2502 D90003 D90004 U2502,Remove old service inlet switching and output OR. Two-pole selection ahead of U91001
 HeadBias,F2502 U90003 R90011-90023 C90007-90014,Retire HOLD12 bank and old converter feed
@@ -19,9 +16,11 @@ JawN,* !K90010 !R913 !U90100,New sensing barrier required at X9621. Keep sense i
 Tee,U90081-90083 C90112-90122 R90120-90145,Retire 12 V eFuses and stores. X9601-X9603 required
 Tee,U8107 U90084-90086 L90008-90009 R90146-90149 C90123 C90125-90126 C90129-90130 C90133,Keep load decoupling and RET10 windows
 Tee,U90088 U90091 C90136 C90140 R90155 R90162,Remove OVP supplies and burdens. Keep local proof and capacitors
-Disconnect,U90130-90131 R90183 R90186-90187 C90176-90177 C90179-90181,Replace input isolator with floating drive X9650
+Disconnect,U90130-90131 R90183 R90186-90187 C90176-90177 C90179-90181,Retire secondary input cutoff and its floating drive
 Disconnect,U90137-90138 R90196 R90199 R90200 C90191-90195,Replace isolated tee driver with floating drive X9652
 Disconnect,K90011,Unswitched W9601 and T19 direct. Remove old command and feedback
 Cooling,U90145 Q90011 Q90012 R90204 C90196 L90011 D90011 C90222-90228 R90322-90330 R90339,Unheld SYS12 via F1401 and K90015 directly to U90170
 Supervisor,R2150-2152 U2121 C2150,IO1 replaces the CH0 divider and CH2 amplifier. Remove shunt capacitor. PCB changes required.
 Collector,Q90001-90004,AC1 parallel IPT015 pairs Q98705-12 replace all four IPP devices. Do not co-populate.
+Tee,F90010-90011 R90161 R90168,Retire former dual OVP feeds and pullups. No mating Power inputs
+Disconnect,R90184,Retire old OVP_A receiver pullup. No mating Power output

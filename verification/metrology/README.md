@@ -1,5 +1,7 @@
 # M1 · Where battery and winding current flow
 
+> Historical circuit study. The [active Control connections](../../electronics/Control/README.md) supersede this population. Use the linked Git revision for historical subpages.
+
 **Decision scope.** The [current evidence rule](../../docs/requirements.md#evidence-for-decisions) applies. Earlier trial values and verdicts below describe the modeled population. Derive operating limits and circuit choices from current evidence.
 
 **Design hold. No energized test, production routing, live probing, link population or release.** The new [station schematic](../../electronics/drawings/SharedStation-Schematic.pdf) assigns two separate fast decisions to the original shunts. The catalog-only pickup, the old R501 force taps, a single common measurement, the maximum 5 nH inductance assumption and unrestricted hot operation all fail. The narrow selected examples need measurements and independent shutdown. They grant no operating point.
@@ -38,7 +40,7 @@ For intact returns, clamp current equals R9670 current plus the bypassed current
 
 ## M1 hard window
 
-Read [SensePeak](../../electronics/distribution/SharedStation/SensePeak.kicad_sch), [SenseHalt](../../electronics/distribution/SharedStation/SenseHalt.kicad_sch) and the [ordered pins](../../electronics/distribution/SharedStation/SensePins.csv). No command, ADC or firmware appears in the opening path.
+Read [SensePeak](https://github.com/streydog-agent/modular-ups/blob/d6ce2fb3622350455bbe7709ee9eb83b5bb525a4/electronics/distribution/SharedStation/SensePeak.kicad_sch), [SenseHalt](https://github.com/streydog-agent/modular-ups/blob/d6ce2fb3622350455bbe7709ee9eb83b5bb525a4/electronics/distribution/SharedStation/SenseHalt.kicad_sch) and the [ordered pins](../../electronics/distribution/SharedStation/SensePins.csv). No command, ADC or firmware appears in the opening path.
 
 1. U98000, R98000 and Q98000 sink 30.94–32.83 mA only after bypass evidence. U98001 clamps the monitor at about 5 V **below L_IN**. LOW5 must float. U98002 monitors this differential and directly gates both isolator inputs. Bias comes from one measured battery branch. There is no additional converter or shared rail. An LM337 requires a minimum load and specific stabilization. A TPS7A30 trial would add at least 2.2 µF directly after R501, which could supply a fast fault around the aggregate pickup. Both were rejected here.
 2. R98010/14 and R98030/34 leave the two physical phase pairs independently of U501. R98050/54, each Vishay 2512-HP 1.50 kΩ, must be first at R501.2 and .3 on Control. J566→J580 carries SUM_PF and J567→J579 SUM_NF. R98051/55 on Power are the same type. D98050 limits differential excursion. D98051/52 steer either polarity at the 100 Ω guards R98060/61. No clamp constitutes a safe short proof.

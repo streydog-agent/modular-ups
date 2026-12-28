@@ -1,4 +1,187 @@
 Project,Ref,Type,Previous,Compact_old,Compact_new,Variant,Reason,Status
+Control,C1809,FIT,100n X7R 10V,3,0,DNP,Removed from native schematic,HOLD
+Control,C1810,ADD,-,0,3,100n X7R OPEN,Native addition,HOLD
+Control,C542,FIT,100n U537,3,0,DNP,Removed from native schematic,HOLD
+Control,C543,FIT,100n U538,3,0,DNP,Removed from native schematic,HOLD
+Control,C544,FIT,100n U534,3,0,DNP,Removed from native schematic,HOLD
+Control,C552,ADD,-,0,3,56u 80V | carrier GYC1K560MCW1GS,Native addition,HOLD
+Control,C553,ADD,-,0,3,56u 80V | carrier GYC1K560MCW1GS,Native addition,HOLD
+Control,C631,FIT,100n,3,0,DNP,Removed from native schematic,HOLD
+Control,C632,FIT,100n,3,0,DNP,Removed from native schematic,HOLD
+Control,C633,FIT,100n,3,0,DNP,Removed from native schematic,HOLD
+Control,C634,FIT,100n,3,0,DNP,Removed from native schematic,HOLD
+Control,C741,FIT,100n X7R,3,0,DNP,Removed from native schematic,HOLD
+Control,C751,FIT,100n X7R,3,0,DNP,Removed from native schematic,HOLD
+Control,C762,FIT,100n X7R,3,0,DNP,Removed from native schematic,HOLD
+Control,C770,FIT,100n X7R,3,0,DNP,Removed from native schematic,HOLD
+Control,C771,FIT,100n stable,3,0,DNP,Removed from native schematic,HOLD
+Control,C773,FIT,100n X7R,3,0,DNP,Removed from native schematic,HOLD
+Control,C774,FIT,100n stable,3,0,DNP,Removed from native schematic,HOLD
+Control,C8202,FIT,220p 50V C0G,3,0,DNP,Removed from native schematic,HOLD
+Control,C8210,FIT,100n 16V X7R,3,0,DNP,Removed from native schematic,HOLD
+Control,C8211,FIT,1n 100V C0G,3,0,DNP,Removed from native schematic,HOLD
+Control,C8212,FIT,100n 16V X7R,3,0,DNP,Removed from native schematic,HOLD
+Control,C8213,FIT,1n 50V C0G,3,0,DNP,Removed from native schematic,HOLD
+Control,C8220,FIT,220n 16V X7R,3,0,DNP,Removed from native schematic,HOLD
+Control,C8221,FIT,1u 16V X7R,3,0,DNP,Removed from native schematic,HOLD
+Control,C8222,FIT,100n 16V X7R,3,0,DNP,Removed from native schematic,HOLD
+Control,C8223,FIT,470n 16V X7R,3,0,DNP,Removed from native schematic,HOLD
+Control,C8224,FIT,100n 16V X7R,3,0,DNP,Removed from native schematic,HOLD
+Control,C8225,FIT,100n 16V X7R,3,0,DNP,Removed from native schematic,HOLD
+Control,C8310,FIT,100n X7R 10V,3,0,DNP,Removed from native schematic,HOLD
+Control,C8311,FIT,100n X7R 10V,3,0,DNP,Removed from native schematic,HOLD
+Control,C8313,ADD,-,0,3,100n X7R OPEN,Native addition,HOLD
+Control,C8314,ADD,-,0,3,100n X7R OPEN,Native addition,HOLD
+Control,C8315,ADD,-,0,3,100n X7R OPEN,Native addition,HOLD
+Control,C8402,FIT,100n X7R,3,0,DNP,Removed from native schematic,HOLD
+Control,C8403,FIT,100n X7R,3,0,DNP,Removed from native schematic,HOLD
+Control,C8407,FIT,100n X7R,3,0,DNP,Removed from native schematic,HOLD
+Control,D501,FIT,100 V SMC / HOLD,3,3,Clamp | pulse TBD OPEN,Native value change,HOLD
+Control,D8200,FIT,DFLS1100Q-7,3,0,DNP,Removed from native schematic,HOLD
+Control,JP602,DNP,DNP OPEN PWM lock,0,0,DNP,Existing open link,HOLD
+Control,L702,FIT,10u SRN4018,3,0,DNP,Removed from native schematic,HOLD
+Control,L703,FIT,6u8 SRN4018,3,0,DNP,Removed from native schematic,HOLD
+Control,L8200,FIT,SRN4018-4R7M,3,0,DNP,Removed from native schematic,HOLD
+Control,Q561,FIT,SQJQ112E,3,0,DNP,Removed from native schematic,HOLD
+Control,Q562,FIT,SQJQ112E,3,0,DNP,Removed from native schematic,HOLD
+Control,R501,FIT,CSS4J-4026K-5L00F 4W HOLD,3,0,DNP,Removed from native schematic,HOLD
+Control,R535,DNP,SELECT CREST,0,0,DNP,Existing open link,HOLD
+Control,R546,DNP,SELECT RMS,0,0,DNP,Existing open link,HOLD
+Control,R548,FIT,47k fail low,3,0,DNP,Removed from native schematic,HOLD
+Control,R561,FIT,10k,3,0,DNP,Removed from native schematic,HOLD
+Control,R609,FIT,100R 0.1%,3,0,DNP,Removed from native schematic,HOLD
+Control,R634,FIT,47k,3,0,DNP,Removed from native schematic,HOLD
+Control,R740,FIT,52k3 0.1%,3,0,DNP,Removed from native schematic,HOLD
+Control,R741,FIT,10k0 0.1%,3,0,DNP,Removed from native schematic,HOLD
+Control,R742,FIT,31k2 0.1%,3,0,DNP,Removed from native schematic,HOLD
+Control,R743,FIT,10k0 0.1%,3,0,DNP,Removed from native schematic,HOLD
+Control,R771,FIT,30k1 0.1%,3,0,DNP,Removed from native schematic,HOLD
+Control,R774,FIT,18k2 0.1%,3,0,DNP,Removed from native schematic,HOLD
+Control,R8200,FIT,47k,3,0,DNP,Removed from native schematic,HOLD
+Control,R8201,FIT,90k9 0.1%,3,0,DNP,Removed from native schematic,HOLD
+Control,R8202,FIT,12k 0.1%,3,0,DNP,Removed from native schematic,HOLD
+Control,R8203,FIT,249k 0.1%,3,3,16k2 0.01% PLT0603Z1622LST1,Native value change,HOLD
+Control,R8204,FIT,442R 0.1%,3,3,33R2 0.1% TNPW060333R2BEEA,Native value change,HOLD
+Control,R8205,FIT,9k53 0.1%,3,3,619R 0.01% PLT0603Z6190LST1,Native value change,HOLD
+Control,R8210,FIT,1R 0.1%,3,0,DNP,Removed from native schematic,HOLD
+Control,R8211,FIT,1R 0.1%,3,0,DNP,Removed from native schematic,HOLD
+Control,R8212,FIT,11k 0.1%,3,0,DNP,Removed from native schematic,HOLD
+Control,R8213,FIT,10k 0.1%,3,0,DNP,Removed from native schematic,HOLD
+Control,R8221,FIT,3k92 0.1%,3,0,DNP,Removed from native schematic,HOLD
+Control,R8222,FIT,10k0 0.1%,3,0,DNP,Removed from native schematic,HOLD
+Control,R8223,ADD,-,0,3,33R OPEN,Native addition,HOLD
+Control,R8224,FIT,100k,3,0,DNP,Removed from native schematic,HOLD
+Control,R8320,ADD,-,0,3,47k OPEN,Native addition,HOLD
+Control,R8321,ADD,-,0,3,47k OPEN,Native addition,HOLD
+Control,R8322,ADD,-,0,3,2k2 OPEN,Native addition,HOLD
+Control,R8323,ADD,-,0,3,2k2 OPEN,Native addition,HOLD
+Control,R8324,ADD,-,0,3,2k2 OPEN,Native addition,HOLD
+Control,R8325,ADD,-,0,3,2k2 OPEN,Native addition,HOLD
+Control,R8326,ADD,-,0,3,4k7 OPEN,Native addition,HOLD
+Control,R8403,FIT,10k0 0.1%,3,3,22k 0.1% OPEN,Native value change,HOLD
+Control,R8405,DNP,SELECT POST,0,0,DNP,Removed from native schematic,HOLD
+Control,R8406,FIT,10k0 0.1%,3,0,DNP,Removed from native schematic,HOLD
+Control,R8407,FIT,10k0 0.1%,3,0,DNP,Removed from native schematic,HOLD
+Control,R8408,DNP,SELECT BOOST,0,0,DNP,Removed from native schematic,HOLD
+Control,R8409,FIT,10k0 0.1%,3,0,DNP,Removed from native schematic,HOLD
+Control,R8420,FIT,1k80 0.1%,3,0,DNP,Removed from native schematic,HOLD
+Control,U1802,FIT,LCMXO2-1200HC-6SG32I,3,3,LCMXO2-1200HC-6TG100I,Native value change,HOLD
+Control,U1805,FIT,SN74LVC2G04DCKR,3,0,DNP,Removed from native schematic,HOLD
+Control,U1808,ADD,-,0,3,SN74LVC2G17DCKR,Native addition,HOLD
+Control,U505,FIT,INA241A4DDFR,3,3,INA241A4IDDFR,Native value change,HOLD
+Control,U507,FIT,SN74HCS21PWR,3,0,DNP,Removed from native schematic,HOLD
+Control,U530,FIT,TLV3201DBVR,3,3,TLV3201AIDBVR,Native value change,HOLD
+Control,U531,FIT,TLV3201DBVR,3,3,TLV3201AIDBVR,Native value change,HOLD
+Control,U534,FIT,SN74HCS74PW,3,0,DNP,Removed from native schematic,HOLD
+Control,U535,FIT,LTC1968IMS8,3,3,LTC1968IMS8#PBF,Native value change,HOLD
+Control,U536,FIT,TLV3201DBVR,3,3,TLV3201AIDBVR,Native value change,HOLD
+Control,U537,FIT,SN74HCS32PW,3,0,DNP,Removed from native schematic,HOLD
+Control,U538,FIT,SN74HCS02PW,3,0,DNP,Removed from native schematic,HOLD
+Control,U539,FIT,TLV3201DBVR,3,3,TLV3201AIDBVR,Native value change,HOLD
+Control,U604,FIT,SN74LVC1G123DCUR,3,0,DNP,Removed from native schematic,HOLD
+Control,U605,FIT,SN74LVC1G123DCUR,3,0,DNP,Removed from native schematic,HOLD
+Control,U611,FIT,SN74HCS21PWR,3,0,DNP,Removed from native schematic,HOLD
+Control,U612,FIT,SN74HCS74PWR,3,0,DNP,Removed from native schematic,HOLD
+Control,U618,FIT,TLV9001IDBVR,3,0,DNP,Removed from native schematic,HOLD
+Control,U619,FIT,SN74LVC1G3157DCKR,3,0,DNP,Removed from native schematic,HOLD
+Control,U631,FIT,SN74HCS74PW,3,0,DNP,Removed from native schematic,HOLD
+Control,U632,FIT,SN74HCS08PW,3,0,DNP,Removed from native schematic,HOLD
+Control,U633,FIT,SN74LVC1G04,3,0,DNP,Removed from native schematic,HOLD
+Control,U634,FIT,SN74HCS32PW,3,0,DNP,Removed from native schematic,HOLD
+Control,U702,FIT,AP63200WU-7,3,0,DNP,Removed from native schematic,HOLD
+Control,U703,FIT,AP63200WU-7,3,0,DNP,Removed from native schematic,HOLD
+Control,U707,FIT,ISO1042DWVR,3,3,TCAN1042HGVDRQ1,Native value change,HOLD
+Control,U8103,FIT,LM2733XMF/NOPB,3,0,DNP,Removed from native schematic,HOLD
+Control,U8210,FIT,INA241A2IDDFR,3,0,DNP,Removed from native schematic,HOLD
+Control,U8211,FIT,TLV9032DGKR,3,0,DNP,Removed from native schematic,HOLD
+Control,U8220,FIT,REF35250QDBVR,3,0,DNP,Removed from native schematic,HOLD
+Control,U8221,FIT,SN74LVC1G3157DCKR,3,0,DNP,Removed from native schematic,HOLD
+Control,U8401,FIT,INA241A3IDDFR,3,3,INA241A4IDDFR,Native value change,HOLD
+Control,U8402,FIT,SN74LVC1G3157DCKR,3,0,DNP,Removed from native schematic,HOLD
+Control,U8403,FIT,TLV3201DBVR,3,0,DNP,Removed from native schematic,HOLD
+Power,C502,FIT,APL90A821LH080,3,3,820u 80V APL90A821LH080,Native value change,HOLD
+Power,C516,FIT,10u X7R 16V,3,3,330n 50V C1206C334K5RACTU,Native value change,HOLD
+Power,C517,FIT,22n 5%,3,3,1n C0G C0603C102J5GACTU,Native value change,HOLD
+Power,C520,FIT,22n 5%,3,3,1n C0G C0603C102J5GACTU,Native value change,HOLD
+Power,C554,ADD,-,0,3,56u 80V GYC1K560MCW1GS,Native addition,HOLD
+Power,C555,ADD,-,0,3,56u 80V GYC1K560MCW1GS,Native addition,HOLD
+Power,C601,FIT,220p C0G,3,3,1n8 C0G C0603C182J5GACTU,Native value change,HOLD
+Power,C616,FIT,10u X7R 16V,3,3,330n 50V C1206C334K5RACTU,Native value change,HOLD
+Power,C7801,FIT,100p 100V C0G,3,0,DNP,Removed from native schematic,HOLD
+Power,C7802,FIT,1907p eff C0G,3,0,DNP,Removed from native schematic,HOLD
+Power,C7803,FIT,100n X7R,3,0,DNP,Removed from native schematic,HOLD
+Power,C7804,FIT,1u 10V,3,0,DNP,Removed from native schematic,HOLD
+Power,C7805,FIT,1u 10V,3,0,DNP,Removed from native schematic,HOLD
+Power,C7806,FIT,100n X7R,3,0,DNP,Removed from native schematic,HOLD
+Power,C7807,FIT,100n X7R,3,3,100n 50V C0603C104K5RACTU,Native value change,HOLD
+Power,C7811,FIT,100p 100V C0G,3,0,DNP,Removed from native schematic,HOLD
+Power,C7812,FIT,1907p eff C0G,3,0,DNP,Removed from native schematic,HOLD
+Power,C7813,FIT,100n X7R,3,0,DNP,Removed from native schematic,HOLD
+Power,C7814,FIT,1u 10V,3,0,DNP,Removed from native schematic,HOLD
+Power,C7815,FIT,1u 10V,3,0,DNP,Removed from native schematic,HOLD
+Power,C7816,FIT,100n X7R,3,0,DNP,Removed from native schematic,HOLD
+Power,C7817,FIT,100n X7R,3,0,DNP,Removed from native schematic,HOLD
+Power,C7821,FIT,100n X7R,3,0,DNP,Removed from native schematic,HOLD
+Power,C7822,FIT,2u2 25V,3,0,DNP,Removed from native schematic,HOLD
+Power,D502,FIT,100 V clamp / HOLD,3,3,SMCJ54A SMCJ54A-E3/57T,Native value change,HOLD
+Power,D507,ADD,-,0,3,STTH8R04G-TR,Native addition,HOLD
+Power,D602,FIT,100 V clamp / HOLD,3,3,SMCJ54A SMCJ54A-E3/57T,Native value change,HOLD
+Power,Q7801,FIT,BSC035N10NS5ATMA1,3,0,DNP,Removed from native schematic,HOLD
+Power,Q7803,ADD,-,0,3,BSS138W BSS138W-7-F,Native addition,HOLD
+Power,Q7804,ADD,-,0,3,BSS138W BSS138W-7-F,Native addition,HOLD
+Power,Q7805,ADD,-,0,3,BSS138W BSS138W-7-F,Native addition,HOLD
+Power,R528,FIT,61R9 1%,3,3,196R RC0603FR-07196RL,Native value change,HOLD
+Power,R580,FIT,WSK2512R0100DEA,3,3,10m 3W WSLP2512R0100FEA,Native value change,HOLD
+Power,R581,ADD,-,0,3,10m 3W WSLP2512R0100FEA,Native addition,HOLD
+Power,R610,FIT,10k 0.1%,3,3,10k RC0603FR-0710KL,Native value change,HOLD
+Power,R611,FIT,9k53 0.1%,3,3,100R RC0603FR-07100RL,Native value change,HOLD
+Power,R628,FIT,61R9 1%,3,3,196R RC0603FR-07196RL,Native value change,HOLD
+Power,R7801,FIT,4M080 matched,3,0,DNP,Removed from native schematic,HOLD
+Power,R7802,FIT,3M548 matched,3,0,DNP,Removed from native schematic,HOLD
+Power,R7803,FIT,400k matched,3,0,DNP,Removed from native schematic,HOLD
+Power,R7804,FIT,10k,3,3,11k RC0603FR-0711KL,Native value change,HOLD
+Power,R7805,ADD,-,0,3,100k RC0603FR-07100KL,Native addition,HOLD
+Power,R7806,ADD,-,0,3,2k2 RC0603FR-072K2L,Native addition,HOLD
+Power,R7807,ADD,-,0,3,1k RC0603FR-071KL,Native addition,HOLD
+Power,R7810,ADD,-,0,3,1k RC0603FR-071KL,Native addition,HOLD
+Power,R7811,FIT,4M080 matched,3,0,DNP,Removed from native schematic,HOLD
+Power,R7812,FIT,3M548 matched,3,0,DNP,Removed from native schematic,HOLD
+Power,R7813,FIT,400k matched,3,0,DNP,Removed from native schematic,HOLD
+Power,R7814,FIT,10k,3,0,DNP,Removed from native schematic,HOLD
+Power,R7821,FIT,2R2,3,0,DNP,Removed from native schematic,HOLD
+Power,R7822,FIT,2R2,3,0,DNP,Removed from native schematic,HOLD
+Power,R7823,FIT,10k,3,0,DNP,Removed from native schematic,HOLD
+Power,R7824,FIT,10k,3,0,DNP,Removed from native schematic,HOLD
+Power,R8224,ADD,-,0,3,100k RC0603FR-07100KL,Native addition,HOLD
+Power,U7801,FIT,TLV3201DBVR,3,0,DNP,Removed from native schematic,HOLD
+Power,U7802,FIT,REF35250QDBVR,3,0,DNP,Removed from native schematic,HOLD
+Power,U7803,FIT,SN74LVC1G32DCKR,3,3,TPS3808G50 TPS3808G50DBVR,Native value change,HOLD
+Power,U7804,FIT,SN74LVC1G08DCKR,3,0,DNP,Removed from native schematic,HOLD
+Power,U7811,FIT,TLV3201DBVR,3,0,DNP,Removed from native schematic,HOLD
+Power,U7812,FIT,REF35250QDBVR,3,0,DNP,Removed from native schematic,HOLD
+Power,U7813,FIT,SN74LVC1G32DCKR,3,0,DNP,Removed from native schematic,HOLD
+Power,U7814,FIT,SN74LVC1G08DCKR,3,0,DNP,Removed from native schematic,HOLD
+Power,U7821,FIT,UCC27511ADBVR,3,0,DNP,Removed from native schematic,HOLD
 Brake,R5016,DNP,DNP,0,0,DNP,Existing open link,HOLD
 Carrier,R2504,DNP,DNP,0,0,DNP,Existing open link,HOLD
 Collector,Q90001,BUY,IPP023N10N5,1,0,DNP,AC1 parallel IPT015 pairs Q98705-12 replace all four IPP devices. Do not co-populate.,HOLD
@@ -7,31 +190,6 @@ Collector,Q90003,BUY,IPP023N10N5,1,0,DNP,AC1 parallel IPT015 pairs Q98705-12 rep
 Collector,Q90004,BUY,IPP023N10N5,1,0,DNP,AC1 parallel IPT015 pairs Q98705-12 replace all four IPP devices. Do not co-populate.,HOLD
 Collector,R90001,DNP,DNP,0,0,DNP,Existing open link,HOLD
 Collector,R90006,DNP,DNP,0,0,DNP,Existing open link,HOLD
-Control,C741,FIT,100n X7R,3,0,DNP,J7451 V5 wired directly,HOLD
-Control,C751,FIT,100n X7R,3,0,DNP,J7453 V3V3 wired directly,HOLD
-Control,C8202,FIT,220p 50V C0G,3,0,DNP,J670 protected 10.5 V class tap,HOLD
-Control,D8200,FIT,DFLS1100Q-7,3,0,DNP,J670 protected 10.5 V class tap,HOLD
-Control,JP602,DNP,DNP OPEN PWM lock,0,0,DNP,Existing open link,HOLD
-Control,L702,FIT,10u SRN4018,3,0,DNP,J7451 V5 wired directly,HOLD
-Control,L703,FIT,6u8 SRN4018,3,0,DNP,J7453 V3V3 wired directly,HOLD
-Control,L8200,FIT,SRN4018-4R7M,3,0,DNP,J670 protected 10.5 V class tap,HOLD
-Control,R535,DNP,SELECT CREST,0,0,DNP,Existing open link,HOLD
-Control,R546,DNP,SELECT RMS,0,0,DNP,Existing open link,HOLD
-Control,R740,FIT,52k3 0.1%,3,0,DNP,J7451 V5 wired directly,HOLD
-Control,R741,FIT,10k0 0.1%,3,0,DNP,J7451 V5 wired directly,HOLD
-Control,R742,FIT,31k2 0.1%,3,0,DNP,J7453 V3V3 wired directly,HOLD
-Control,R743,FIT,10k0 0.1%,3,0,DNP,J7453 V3V3 wired directly,HOLD
-Control,R8200,FIT,47k,3,0,DNP,J670 protected 10.5 V class tap,HOLD
-Control,R8201,FIT,90k9 0.1%,3,0,DNP,J670 protected 10.5 V class tap,HOLD
-Control,R8202,FIT,12k 0.1%,3,0,DNP,J670 protected 10.5 V class tap,HOLD
-Control,R8203,FIT,249k 0.1%,3,3,16k2 0.01% PLT0603Z1622LST1,U8200 total error 0.05%,HOLD
-Control,R8204,FIT,442R 0.1%,3,3,33R2 0.1% TNPW060333R2BEEA,U8200 total error 0.40%,HOLD
-Control,R8205,FIT,9k53 0.1%,3,3,619R 0.01% PLT0603Z6190LST1,U8200 total error 0.05%,HOLD
-Control,R8405,DNP,SELECT POST,0,0,DNP,Existing open link,HOLD
-Control,R8408,DNP,SELECT BOOST,0,0,DNP,Existing open link,HOLD
-Control,U702,FIT,AP63200WU-7,3,0,DNP,J7451 V5 wired directly,HOLD
-Control,U703,FIT,AP63200WU-7,3,0,DNP,J7453 V3V3 wired directly,HOLD
-Control,U8103,FIT,LM2733XMF/NOPB,3,0,DNP,J670 protected 10.5 V class tap,HOLD
 Cooling,C90196,BUY,C5750X7R1H106K230KB,3,0,DNP,Unheld SYS12 via F1401 and K90015 directly to U90170,HOLD
 Cooling,C90222,BUY,GRM31CR71E106KA12L,3,0,DNP,Unheld SYS12 via F1401 and K90015 directly to U90170,HOLD
 Cooling,C90223,BUY,GRM188R71H104KA93D,3,0,DNP,Unheld SYS12 via F1401 and K90015 directly to U90170,HOLD
@@ -57,28 +215,29 @@ Cooling,R90330,BUY,RC0603FR-0740K2L,3,0,DNP,Unheld SYS12 via F1401 and K90015 di
 Cooling,R90339,BUY,RC1210FR-0710KL,3,0,DNP,Unheld SYS12 via F1401 and K90015 directly to U90170,HOLD
 Cooling,R90346,DNP,DNP,0,0,DNP,Existing open link,HOLD
 Cooling,U90145,BUY,LTC3115IDHD-1#PBF,3,0,DNP,Unheld SYS12 via F1401 and K90015 directly to U90170,HOLD
-Disconnect,C90176,BUY,GRM21BR71E105KA99L,3,0,DNP,Replace input isolator with floating drive X9650,HOLD
-Disconnect,C90177,BUY,GRM21BR71E105KA99L,3,0,DNP,Replace input isolator with floating drive X9650,HOLD
-Disconnect,C90179,BUY,GRM188R71H104KA93D,3,0,DNP,Replace input isolator with floating drive X9650,HOLD
-Disconnect,C90180,BUY,GRM21BR71E105KA99L,3,0,DNP,Replace input isolator with floating drive X9650,HOLD
-Disconnect,C90181,BUY,GRM188R71H104KA93D,3,0,DNP,Replace input isolator with floating drive X9650,HOLD
+Disconnect,C90176,BUY,GRM21BR71E105KA99L,3,0,DNP,Retire secondary input cutoff and its floating drive,HOLD
+Disconnect,C90177,BUY,GRM21BR71E105KA99L,3,0,DNP,Retire secondary input cutoff and its floating drive,HOLD
+Disconnect,C90179,BUY,GRM188R71H104KA93D,3,0,DNP,Retire secondary input cutoff and its floating drive,HOLD
+Disconnect,C90180,BUY,GRM21BR71E105KA99L,3,0,DNP,Retire secondary input cutoff and its floating drive,HOLD
+Disconnect,C90181,BUY,GRM188R71H104KA93D,3,0,DNP,Retire secondary input cutoff and its floating drive,HOLD
 Disconnect,C90191,BUY,GRM188R71H104KA93D,3,0,DNP,Replace isolated tee driver with floating drive X9652,HOLD
 Disconnect,C90192,BUY,GRM21BR71E105KA99L,3,0,DNP,Replace isolated tee driver with floating drive X9652,HOLD
 Disconnect,C90193,BUY,CKG57KX7R2A225M335JH,3,0,DNP,Replace isolated tee driver with floating drive X9652,HOLD
 Disconnect,C90194,BUY,CKG57KX7R1C156M335JH,3,0,DNP,Replace isolated tee driver with floating drive X9652,HOLD
 Disconnect,C90195,BUY,CKG57NC0G2E304J500JH,3,0,DNP,Replace isolated tee driver with floating drive X9652,HOLD
 Disconnect,K90011,RFQ,RFQ-K,3,0,DNP,Unswitched W9601 and T19 direct. Remove old command and feedback,HOLD
-Disconnect,R90183,BUY,RC2512FR-07412RL,3,0,DNP,Replace input isolator with floating drive X9650,HOLD
-Disconnect,R90186,BUY,RC0603FR-072R2L,3,0,DNP,Replace input isolator with floating drive X9650,HOLD
-Disconnect,R90187,BUY,RC0603FR-072R2L,3,0,DNP,Replace input isolator with floating drive X9650,HOLD
+Disconnect,R90183,BUY,RC2512FR-07412RL,3,0,DNP,Retire secondary input cutoff and its floating drive,HOLD
+Disconnect,R90184,BUY,RC0603FR-0710KL,3,0,DNP,Retire old OVP_A receiver pullup. No mating Power output,HOLD
+Disconnect,R90186,BUY,RC0603FR-072R2L,3,0,DNP,Retire secondary input cutoff and its floating drive,HOLD
+Disconnect,R90187,BUY,RC0603FR-072R2L,3,0,DNP,Retire secondary input cutoff and its floating drive,HOLD
 Disconnect,R90188,DNP,DNP,0,0,DNP,Existing open link,HOLD
 Disconnect,R90190,DNP,DNP,0,0,DNP,Existing open link,HOLD
 Disconnect,R90196,BUY,RC0603FR-0720KL,3,0,DNP,Replace isolated tee driver with floating drive X9652,HOLD
 Disconnect,R90198,DNP,DNP,0,0,DNP,Existing open link,HOLD
 Disconnect,R90199,BUY,RC0603FR-072R2L,3,0,DNP,Replace isolated tee driver with floating drive X9652,HOLD
 Disconnect,R90200,BUY,RC2010FR-071KL,3,0,DNP,Replace isolated tee driver with floating drive X9652,HOLD
-Disconnect,U90130,BUY,SCWN03A-12,3,0,DNP,Replace input isolator with floating drive X9650,HOLD
-Disconnect,U90131,BUY,UCC5350SBDR,3,0,DNP,Replace input isolator with floating drive X9650,HOLD
+Disconnect,U90130,BUY,SCWN03A-12,3,0,DNP,Retire secondary input cutoff and its floating drive,HOLD
+Disconnect,U90131,BUY,UCC5350SBDR,3,0,DNP,Retire secondary input cutoff and its floating drive,HOLD
 Disconnect,U90137,BUY,UCC27511DBVR,3,0,DNP,Replace isolated tee driver with floating drive X9652,HOLD
 Disconnect,U90138,BUY,TPSI3052QDWZRQ1,3,0,DNP,Replace isolated tee driver with floating drive X9652,HOLD
 Front,JP401,DNP,DNP,0,0,DNP,Existing open link,HOLD
@@ -383,6 +542,8 @@ Tee,C90130,BUY,GRM188R71H104KA93D,3,0,DNP,Keep load decoupling and RET10 windows
 Tee,C90133,BUY,GRM21BR71E105KA99L,3,0,DNP,Keep load decoupling and RET10 windows,HOLD
 Tee,C90136,BUY,GRM21BR71E105KA99L,3,0,DNP,Remove OVP supplies and burdens. Keep local proof and capacitors,HOLD
 Tee,C90140,BUY,GRM21BR71E105KA99L,3,0,DNP,Remove OVP supplies and burdens. Keep local proof and capacitors,HOLD
+Tee,F90010,RFQ,OPEN,3,0,DNP,Retire former dual OVP feeds and pullups. No mating Power inputs,HOLD
+Tee,F90011,RFQ,OPEN,3,0,DNP,Retire former dual OVP feeds and pullups. No mating Power inputs,HOLD
 Tee,L90008,BUY,SRN6045-100M,3,0,DNP,Keep load decoupling and RET10 windows,HOLD
 Tee,L90009,BUY,SRN6045-100M,3,0,DNP,Keep load decoupling and RET10 windows,HOLD
 Tee,R90120,BUY,RT0603BRD07750KL,3,0,DNP,Retire 12 V eFuses and stores. X9601-X9603 required,HOLD
@@ -416,7 +577,9 @@ Tee,R90147,BUY,RT0603BRD0710KL,3,0,DNP,Keep load decoupling and RET10 windows,HO
 Tee,R90148,RFQ,OPEN,3,0,DNP,Keep load decoupling and RET10 windows,HOLD
 Tee,R90149,BUY,RT0603BRD0710KL,3,0,DNP,Keep load decoupling and RET10 windows,HOLD
 Tee,R90155,BUY,RC2512FR-0775RL,3,0,DNP,Remove OVP supplies and burdens. Keep local proof and capacitors,HOLD
+Tee,R90161,BUY,RC0603FR-074K7L,3,0,DNP,Retire former dual OVP feeds and pullups. No mating Power inputs,HOLD
 Tee,R90162,BUY,RC2512FR-0775RL,3,0,DNP,Remove OVP supplies and burdens. Keep local proof and capacitors,HOLD
+Tee,R90168,BUY,RC0603FR-074K7L,3,0,DNP,Retire former dual OVP feeds and pullups. No mating Power inputs,HOLD
 Tee,U8107,BUY,UWS-12/4.5-Q12N-C,3,0,DNP,Keep load decoupling and RET10 windows,HOLD
 Tee,U90081,BUY,TPS259470LRPWR,3,0,DNP,Retire 12 V eFuses and stores. X9601-X9603 required,HOLD
 Tee,U90082,BUY,TPS259470LRPWR,3,0,DNP,Retire 12 V eFuses and stores. X9601-X9603 required,HOLD

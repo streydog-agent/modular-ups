@@ -1,0 +1,17 @@
+Screen,Low,High,Unit,Assumption,State
+high,2.956743,3.252417,V,"PA8 at 3.0–3.3 V, no ground error or cable loss",HOLD
+low,0.000000,0.394232,V,PA8 at 0–0.4 V under same assumptions,HOLD
+source,0.000000,0.687766,mA,"High-state DC including 10 kΩ at PA8, neglect monitor loading",HOLD
+duty_step,15.625000,15.625000,mA,"160 MHz / 100 kHz, ideal one-tick resolution",HOLD
+duty_distortion,-0.025000,0.025000,A,±10 ns duty distortion example,HOLD
+decoder_pole,842.089646,930.730661,Hz,"C601 ±5%, no resistance spread or probe",HOLD
+four_tau,684.000000,756.000000,us,"TI Eq 1 nominal decoder R, residual exp(-4), excludes loop",HOLD
+first_harmonic,40.623896,41.493141,dB,"Attenuation at 100 kHz, same filter assumptions",HOLD
+ISETA_pp,41.333568,45.683880,mV,"Worst duty 50%, not winding ripple",HOLD
+ISETA_after_idle,0.009018,0.015740,V,After 1 ms low from 100% under decoder model,HOLD
+same_request,11.437500,24.500000,A,11.452 A example. New CCR 732 versus stale CCR 1568,HOLD
+high_10us,10.773020,10.852037,A,"High stuck after 10 A average. Decoder equivalent, no shutdown or plant",HOLD
+high_100us,16.162980,16.641701,A,"High stuck after 10 A average. Decoder equivalent, no shutdown or plant",HOLD
+high_500us,23.935455,24.194205,A,"High stuck after 10 A average. Decoder equivalent, no shutdown or plant",HOLD
+held_high_nominal,25.000000,25.000000,A,At 100% duty. EN low inhibits gates even with a stored command,HOLD
+gain_sensitivity,23.490453,26.618571,A,"Full-scale arithmetic using noncoincident GISETD, GISETA and shunt corners",HOLD

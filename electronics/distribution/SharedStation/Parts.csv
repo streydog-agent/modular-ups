@@ -90,14 +90,14 @@ R97027,CRCW0603680RFKEA,1,1%,HOLD,Distinguish seated head from other positions,T
 U97002,TLV9024PWR,1,TSSOP-14,HOLD,"Hardware low voltage, high voltage and bidirectional current veto",TapSense,TLV9024PWR,TSSOP-14,tlv9024
 C97002,C0603C104K5RACTU,1,0603,HOLD,Local bypass,TapSense,100n,0603,c1
 R97028,CRCW06033K30FKEA,1,1%,HOLD,Open drain wired trip,TapSense,3.3k,0603,CL
-R97029,TNPW060310K0BEEA,1,0.1% 25 ppm/K,HOLD,ADC differential zero check,TapSense,10k,0603,TNPW
-R97030,TNPW060310K0BEEA,1,0.1% 25 ppm/K,HOLD,ADC differential zero check,TapSense,10k,0603,TNPW
-R97033,CRCW0603470KFKEA,1,1%,HOLD,High impedance diagnostic sampler • one-way loading budget,TapSense,470k,0603,CL
-R97034,CRCW0603470KFKEA,1,1%,HOLD,High impedance diagnostic sampler • one-way loading budget,TapSense,470k,0603,CL
-R97035,CRCW0603470KFKEA,1,1%,HOLD,High impedance diagnostic sampler • one-way loading budget,TapSense,470k,0603,CL
-R97037,CRCW0603470KFKEA,1,1%,HOLD,High impedance diagnostic sampler • one-way loading budget,TapSense,470k,0603,CL
-R97038,CRCW060310K0FKEA,1,1%,HOLD,High impedance diagnostic sampler • one-way loading budget,TapSense,10k,0603,CL
-R97039,CRCW060310K0FKEA,1,1%,HOLD,High impedance diagnostic sampler • one-way loading budget,TapSense,10k,0603,CL
+R97029,TNPW060310K0BEEA,1,0.1% 25 ppm/K,HOLD,Half-reference for physical release detection,TapSense,10k,0603,TNPW
+R97030,TNPW060310K0BEEA,1,0.1% 25 ppm/K,HOLD,Half-reference for physical release detection,TapSense,10k,0603,TNPW
+R97033,CRCW0603470KFKEA,1,1%,HOLD,Passive fixture observation,TapSense,470k,0603,CL
+R97034,CRCW0603470KFKEA,1,1%,HOLD,Passive fixture observation,TapSense,470k,0603,CL
+R97035,CRCW0603470KFKEA,1,1%,HOLD,Passive fixture observation,TapSense,470k,0603,CL
+R97037,TNPW060320K0BEEA,1,0.1% 25 ppm/K,HOLD,Upper arm of signed starter park window,TapSense,20k,0603,TNPW
+R97038,CRCW060310K0FKEA,1,1%,HOLD,Passive fixture observation,TapSense,10k,0603,CL
+R97039,CRCW06031K00FKEA,1,1%,HOLD,Starter window input protection,TapSense,1k,0603,CL
 R97050,TNPW060368K1BEEA,1,0.1% 25 ppm/K,HOLD,Upper leg 1 of 2 • limited with one part short,TapSense,68.1k,0603,TNPW
 R97051,TNPW060368K1BEEA,1,0.1% 25 ppm/K,HOLD,Upper leg 2 of 2,TapSense,68.1k,0603,TNPW
 R97052,TNPW06032K00BEEA,1,0.1% 25 ppm/K,HOLD,Parallel lower legs • limited with one open,TapSense,2k,0603,TNPW
@@ -108,12 +108,12 @@ R97056,TNPW06032K00BEEA,1,0.1% 25 ppm/K,HOLD,Parallel lower legs • limited wit
 R97057,TNPW06032K00BEEA,1,0.1% 25 ppm/K,HOLD,Parallel lower legs • limited with one open,TapSense,2k,0603,TNPW
 C97050,C0603C102K5RACTU,1,0603,HOLD,Unpowered input dv/dt and ADC acquisition reserve,TapSense,1n,0603,c1
 C97054,C0603C102K5RACTU,1,0603,HOLD,Unpowered input dv/dt and ADC acquisition reserve,TapSense,1n,0603,c1
-S9672,D2F-01F-D3,1,Solder SPDT,HOLD,Manual hold tests both shunts. Release clocks a verified arm.,TapSense,NO • ARM_TOUCH,Solder SPDT,D2F
+S9672,D2F-01F-D3,1,Solder SPDT,HOLD,Momentary arm. Stroke sampled only with home and healthy inputs.,TapSense,NO • ARM_TOUCH,Solder SPDT,D2F
 R10282,CRCW06034K32FKEA,1,1%,HOLD,Contact wetting and default low,TapSense,4.32k,0603,CL
-R97040,CRCW2512220RFKEA,1,1% 1 W,HOLD,Test load rated for a stuck arm button,TapSense,220R,2512,CL
-R97041,CRCW2512220RFKEA,1,1% 1 W,HOLD,Test load rated for a stuck arm button,TapSense,220R,2512,CL
-R97042,CRCW2512220RFKEA,1,1% 1 W,HOLD,Test load rated for a stuck arm button,TapSense,220R,2512,CL
-Q9675,CSD18543Q3A,1,SON-8,HOLD,Test current sink. Off in all force states.,TapSense,CSD18543Q3A,SON-8,csd18543q3a
+R97040,CRCW2512220RFKEA,0,DNP,DNP,Fixture only. No automatic pulse test.,TapSense,220R,2512,CL
+R97041,CRCW2512220RFKEA,0,DNP,DNP,Fixture only. No automatic pulse test.,TapSense,220R,2512,CL
+R97042,CRCW2512220RFKEA,0,DNP,DNP,Fixture only. No automatic pulse test.,TapSense,220R,2512,CL
+Q9675,CSD18543Q3A,0,DNP,DNP,Fixture only. No automatic pulse test.,TapSense,CSD18543Q3A,SON-8,csd18543q3a
 S9673,D2F-01F-D3,1,Solder SPDT,HOLD,Positive key in the head only,TapSense,Head seat,Solder SPDT,D2F
 S9671,D2F-01F-D3,1,Solder SPDT,HOLD,Last make and first break contact. Distinct from head seat.,TapSense,Full stroke,Solder SPDT,D2F
 R97043,CRCW06034K32FKEA,1,1%,HOLD,Defined off if the key or press is missing,TapSense,4.32k,0603,CL
@@ -121,39 +121,39 @@ S9674,D2F-01F-D3,1,Solder SPDT,HOLD,Directly follows the positive metal terminal
 R10284,CRCW06034K32FKEA,1,1%,HOLD,Contact wetting and default low,TapSense,4.32k,0603,CL
 S9675,D2F-01F-D3,1,Solder SPDT,HOLD,Directly follows the negative metal terminal,TapSense,NO • HOME_N,Solder SPDT,D2F
 R10285,CRCW06034K32FKEA,1,1%,HOLD,Contact wetting and default low,TapSense,4.32k,0603,CL
-U97200,ATTINY1627-MUR,1,VQFN-24+EP,HOLD,Independent power-up tests and release frames. Sealed UPDI. No drive authority without U97211.,TapPermit,ATTINY1627-MUR,VQFN-24+EP,tiny
-C97200,C0603C104K5RACTU,1,0603,HOLD,Local bypass,TapPermit,100n,0603,c1
-R97200,CRCW060347K0FKEA,1,1%,HOLD,Reset and broken-wire default,TapPermit,47k,0603,CL
-R97201,CRCW060347K0FKEA,1,1%,HOLD,Reset and broken-wire default,TapPermit,47k,0603,CL
-R97202,CRCW060347K0FKEA,1,1%,HOLD,Reset and broken-wire default,TapPermit,47k,0603,CL
-R97203,CRCW060347K0FKEA,1,1%,HOLD,Reset and broken-wire default,TapPermit,47k,0603,CL
-R97204,CRCW060310K0FKEA,1,1%,HOLD,Protect direct asynchronous release,TapPermit,10k,0603,CL
-R97205,CRCW060310K0FKEA,1,1%,HOLD,Protect direct hardwired trip,TapPermit,10k,0603,CL
+U97214,TLV9024PWR,1,TSSOP-14,HOLD,Starter window and pressure veto. Release edge comparator.,TapPermit,TLV9024PWR,TSSOP-14,tlv9024
+C97214,C0603C104K5RACTU,1,0603,HOLD,Local bypass,TapPermit,100n,0603,c1
+R97200,CRCW060310K0FKEA,1,1%,HOLD,Open key drops READY,TapPermit,10k,0603,CL
+R97206,CRCW06031K00FKEA,1,1%,HOLD,Limit physical key-loop current,TapPermit,1k,0603,CL
+R97207,TNPW0603590RBEEA,1,0.1% 25 ppm/K,HOLD,R97037 and R97208 form equal outer legs,TapPermit,590R,0603,TNPW
+R97208,TNPW060320K0BEEA,1,0.1% 25 ppm/K,HOLD,Lower arm of signed starter park window,TapPermit,20k,0603,TNPW
+R97209,CRCW06031M00FKEA,1,1%,HOLD,Open sense output defaults low,TapPermit,1M,0603,CL
+R97210,CRCW060310K0FKEA,1,1%,HOLD,Open drain pull-up,TapPermit,10k,0603,CL
+R97211,CRCW060310K0FKEA,1,1%,HOLD,Open drain pull-up,TapPermit,10k,0603,CL
+U97213,SN74HCS21PWR,1,TSSOP-14,HOLD,Qualify both parked contacts with signed current and released state,TapPermit,SN74HCS21PWR,TSSOP-14,sn74hcs21
+U97212,SN74HCS74PWR,1,TSSOP-14,HOLD,Sample a valid arm stroke. Consume starter token on first STARTED.,TapPermit,SN74HCS74PWR,TSSOP-14,sn74hcs74
+C97213,C0603C104K5RACTU,1,0603,HOLD,Local bypass,TapPermit,100n,0603,c1
+C97212,C0603C104K5RACTU,1,0603,HOLD,Local bypass,TapPermit,100n,0603,c1
+R97204,CRCW060310K0FKEA,1,1%,HOLD,Delayed clock into Schmitt input,TapPermit,10k,0603,CL
+C97206,C0603C104K5RACTU,1,0603,HOLD,Debounce trial. Release clears independently.,TapPermit,100n,0603,c1
+U97210,SN74HCS21PWR,1,TSSOP-14,HOLD,"Health, supply, reference and key dominate. Two cold deadlines.",TapPermit,SN74HCS21PWR,TSSOP-14,sn74hcs21
+U97211,SN74HCS74PWR,1,TSSOP-14,HOLD,Dominant post clear. Pressure and post clear the cold state.,TapPermit,SN74HCS74PWR,TSSOP-14,sn74hcs74
+C97210,C0603C104K5RACTU,1,0603,HOLD,Local bypass,TapPermit,100n,0603,c1
+C97211,C0603C104K5RACTU,1,0603,HOLD,Local bypass,TapPermit,100n,0603,c1
+U97204,SN74LVC2G08DCTR,1,SSOP-8,HOLD,Release veto. Gate raw post request with live health.,TapPermit,SN74LVC2G08DCTR,SSOP-8,sn74lvc2g08
+C97204,C0603C104K5RACTU,1,0603,HOLD,Local bypass,TapPermit,100n,0603,c1
+R97700,CRCW06030000Z0EA,0,DNP,DNP,Physical inhibit. Leave pad and paste absent.,TapPermit,OPEN • DNP,0603,CL
+R97701,CRCW06030000Z0EA,0,DNP,DNP,Physical inhibit. Leave pad and paste absent.,TapPermit,OPEN • DNP,0603,CL
 U97201,LTC6993HS6-1#TRPBF,1,TSOT-23-6,HOLD,"Non-retriggerable START duration • code 7, nominal 25.33 s",TapPermit,LTC6993HS6-1#TRPBF,TSOT-23-6,LTC6993
 C97201,C0603C104K5RACTU,1,0603,HOLD,Local bypass,TapPermit,100n,0603,c1
 R97711,TNPW1206604KBEEA,1,0.1% 25 ppm/K,HOLD,Timer SET,TapPermit,604k,1206,TNPW
 R97712,TNPW0603100KBEEA,1,0.1% 25 ppm/K,HOLD,Timer DIV code,TapPermit,100k,0603,TNPW
 R97713,TNPW060388K7BEEA,1,0.1% 25 ppm/K,HOLD,Timer DIV code,TapPermit,88.7k,0603,TNPW
-U97205,LTC6993HS6-2#TRPBF,1,TSOT-23-6,HOLD,"Key pilot freshness • code 4, nominal 4.948 ms",TapPermit,LTC6993HS6-2#TRPBF,TSOT-23-6,LTC6993
-C97205,C0603C104K5RACTU,1,0603,HOLD,Local bypass,TapPermit,100n,0603,c1
-R97715,TNPW060360K4BEEA,1,0.1% 25 ppm/K,HOLD,Timer SET,TapPermit,60.4k,0603,TNPW
-R97716,TNPW0603100KBEEA,1,0.1% 25 ppm/K,HOLD,Timer DIV code,TapPermit,100k,0603,TNPW
-R97717,TNPW060339K2BEEA,1,0.1% 25 ppm/K,HOLD,Timer DIV code,TapPermit,39.2k,0603,TNPW
-U97210,SN74HCS21PWR,1,TSSOP-14,HOLD,Hardwired latch clear. Three independent limits on cold hold.,TapPermit,SN74HCS21PWR,TSSOP-14,sn74hcs21
-C97210,C0603C104K5RACTU,1,0603,HOLD,Local bypass,TapPermit,100n,0603,c1
-U97211,SN74HCS74PWR,1,TSSOP-14,HOLD,Edge latches. First loss clears POST. First release clears cold.,TapPermit,SN74HCS74PWR,TSSOP-14,sn74hcs74
-C97211,C0603C104K5RACTU,1,0603,HOLD,Local bypass,TapPermit,100n,0603,c1
-R97700,CRCW06030000Z0EA,0,DNP,DNP,Physical inhibit. Leave pad and paste absent.,TapPermit,OPEN • DNP,0603,CL
-R97701,CRCW06030000Z0EA,0,DNP,DNP,Physical inhibit. Leave pad and paste absent.,TapPermit,OPEN • DNP,0603,CL
-U97202,TPS3435CAEBJDDFR,1,SOT-23-8,HOLD,Falling-edge watchdog • fixed 20 ms. Latched until next falling edge.,TapPermit,TPS3435CAEBJDDFR,SOT-23-8,tps3435
-C97202,C0603C104K5RACTU,1,0603,HOLD,Local bypass,TapPermit,100n,0603,c1
 U97203,LTC6993HS6-1#TRPBF,1,TSOT-23-6,HOLD,Independent final hardware deadline • positive edge • nominal 25.96 s,TapPermit,LTC6993HS6-1#TRPBF,TSOT-23-6,LTC6993
 C97203,C0603C104K5RACTU,1,0603,HOLD,Local bypass,TapPermit,100n,0603,c1
 R97723,TNPW1206619KBEEA,1,0.1% 25 ppm/K,HOLD,Timer SET,TapPermit,619k,1206,TNPW
 R97724,TNPW0603100KBEEA,1,0.1% 25 ppm/K,HOLD,Timer DIV code,TapPermit,100k,0603,TNPW
 R97725,TNPW060388K7BEEA,1,0.1% 25 ppm/K,HOLD,Timer DIV code,TapPermit,88.7k,0603,TNPW
-U97204,SN74LVC2G08DCTR,1,SSOP-8,HOLD,Direct pressure and ready vetoes downstream of the timeout gates,TapPermit,SN74LVC2G08DCTR,SSOP-8,sn74lvc2g08
-C97204,C0603C104K5RACTU,1,0603,HOLD,Local bypass,TapPermit,100n,0603,c1
 J9672,CUSTOM-PX-AU4,1,Potted pads,HOLD,Station insert • four gold pads face the head. P2 return only.,TapPermit,PX1 … PX4,Potted pads,P70
 R97340,CRCW06031K00FKEA,1,1%,HOLD,Source protection,TapPermit,1k,0603,CL
 R97341,CRCW06031K00FKEA,1,1%,HOLD,Source protection,TapPermit,1k,0603,CL
@@ -163,8 +163,20 @@ U97327,TLV809EA46DBZR,1,SOT-23-3,HOLD,Local V5 qualified for the PX receiver and
 C97327,C0603C104K5RACTU,1,0603,HOLD,Local bypass,TapPermit,100n,0603,c1
 U97326,SN74LVC2G08DCTR,1,SSOP-8,HOLD,Power-off tolerant receiver. Qualify both return channels locally.,TapPermit,SN74LVC2G08DCTR,SSOP-8,sn74lvc2g08
 C97326,C0603C104K5RACTU,1,0603,HOLD,Local bypass,TapPermit,100n,0603,c1
-U97320,ISO6742FDWR,1,SOIC-16-WB,HOLD,"Default low, two channels in each direction. FRAMES needs live host decoding.",TapPermit,ISO6742FDWR,SOIC-16-WB,iso6740
+U97320,ISO6742FDWR,1,SOIC-16-WB,HOLD,"POST and PARK separated from V5, contact returns to raw test pads",TapPermit,ISO6742FDWR,SOIC-16-WB,iso6740
 C97320,C0603C104K5RACTU,1,0603,HOLD,Local bypass,TapPermit,100n,0603,c1
 C97321,C0603C104K5RACTU,1,0603,HOLD,Local bypass,TapPermit,100n,0603,c1
 R97320,CRCW060322K0FKEA,1,1%,HOLD,POST_OK defaults to refusal,TapPermit,22k,0603,CL
-R97321,CRCW060322K0FKEA,1,1%,HOLD,Framed return defaults to refusal,TapPermit,22k,0603,CL
+R97321,CRCW060322K0FKEA,1,1%,HOLD,Park status defaults low,TapPermit,22k,0603,CL
+TP97240,COPPER,0,Copper,HOLD,Passive diagnostic access,TapPermit,M_AI,Pad 1 mm,test
+TP97241,COPPER,0,Copper,HOLD,Passive diagnostic access,TapPermit,M_CI,Pad 1 mm,test
+TP97242,COPPER,0,Copper,HOLD,Passive diagnostic access,TapPermit,MID,Pad 1 mm,test
+TP97243,COPPER,0,Copper,HOLD,Passive diagnostic access,TapPermit,M_V_CELL,Pad 1 mm,test
+TP97244,COPPER,0,Copper,HOLD,Passive diagnostic access,TapPermit,V_POST,Pad 1 mm,test
+TP97245,COPPER,0,Copper,HOLD,Passive diagnostic access,TapPermit,M_UV,Pad 1 mm,test
+TP97246,COPPER,0,Copper,HOLD,Passive diagnostic access,TapPermit,M_OV,Pad 1 mm,test
+TP97247,COPPER,0,Copper,HOLD,Passive diagnostic access,TapPermit,M_I_SET,Pad 1 mm,test
+TP97248,COPPER,0,Copper,HOLD,Passive diagnostic access,TapPermit,ID,Pad 1 mm,test
+TP97249,COPPER,0,Copper,HOLD,Passive diagnostic access,TapPermit,ON_LIVE,Pad 1 mm,test
+TP97250,COPPER,0,Copper,HOLD,Passive diagnostic access,TapPermit,ON_ZERO,Pad 1 mm,test
+TP97251,COPPER,0,Copper,HOLD,Passive diagnostic access,TapPermit,PORT_N,Pad 1 mm,test

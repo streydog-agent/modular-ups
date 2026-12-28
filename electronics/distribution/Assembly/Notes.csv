@@ -1,9 +1,4 @@
 Superseded,Shared
-CONTROL DP1,CONTROL SR1
-DP1    /     HOLD,SR1    /     HOLD
-Dedicated gate bias,Shared gate bias via J670
-Retained 10.5 V input,Shared V5 and V3V3
-V5 and V3V3 conversion,J7451 5 V   /   J7453 3.345 V
 SUPERVISOR R0,SUPERVISOR SR
 RUN_EN links open. Separate 5 V islands. One CAN termination.,RUN_EN links open. Guarded 5 V taps. One CAN termination.
 06  Isolated bus metering and overlimit,06  Bus metering and overlimit
@@ -27,7 +22,7 @@ C90195 must stay within 220–330 nF.,Retain R90201 at TAPEN.
 Use matched dielectric and tolerance.,Use a source-referenced drive.
 Require effective C90194 ≥ 3 × C90193.,Retain R90202 at the gates.
 K90011 still breaks TEE_N.,K90011 DNP. P2 permanent.
-The input cutoff keeps its own U90130 and U90131.,Input cutoff via X9650. U90130 and U90131 DNP.
+The input cutoff keeps its own U90130 and U90131.,Input cutoff removed. U90130 and U90131 DNP.
 M08 and M13 / both supplies and both poles,M08 and M13 / protected positive and permanent P2
 J104.2 returns on TEE_N,J104.2 returns to P2
 via K90011. See sheet 1.,via W9601. K90011 DNP.

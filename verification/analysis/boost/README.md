@@ -1,5 +1,7 @@
 # One hot boost leg · #6 and #7
 
+> Historical evidence where the circuit or pin allocation changed. Use the [Control consolidation](../../../electronics/Control/README.md) for this branch. No former capture or image qualifies the new design.
+
 **HOLD · 0 units, 0 J.** No supported hot pulse ceiling or guaranteed current arrest time. Keep D503, D504 and the independently routed D507 function. A drawing without M1 remains inhibited. Neither native IPK nor the unqualified M1 proposal establishes signed, aggregate and sustained protection.
 
 Power and Analog, self-review at main `537e14d2f69b433c8862e9e335ab8efb31d26cdd`. This slice uses the [base](../../../electronics/Parts.csv) and [Population → BridgeDelta → SenseDelta](../../../electronics/distribution/Assembly/README.md) on that revision. [BridgePins](../../../electronics/distribution/SharedStation/BridgePins.csv) defines proposed wiring. The [sensing audit](Sensing.md) separates B1/M1 from the direct LO drive on the simplified drawing. No new hardware, settings or budget credit. BAT, GUARD and BOOST remain open.

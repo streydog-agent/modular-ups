@@ -17,17 +17,10 @@ PCB = ROOT/'electronics'
 
 def read(work, name):
     import pcbnew
-    src = PCB / name / name
+    src = work / name / name
     pcb = pcbnew.LoadBoard(str(src.with_suffix('.kicad_pcb')))
-    if name == 'Power':
-        # The existing timing fixture describes DP2 routing. Check its actual
-        # matched sheet, then exercise the live Power pins separately below.
-        sys.path.insert(0, str(PCB))
-        import routed
-        src = shutil.copytree(src.parent, work/name) / name
-        routed.power_input(src.parent)
     xml = work / (name+'.xml')
-    if not xml.exists():
+    if name == "Power":  # topology.audit already exported the routed Control capture
         subprocess.run(['kicad-cli','sch','export','netlist','--format','kicadxml','-o',xml,
                         src.with_suffix('.kicad_sch')], check=True)
     doc = ET.parse(xml)
@@ -49,15 +42,19 @@ def read(work, name):
 
 
 def audit(work):
+    sys.path.insert(0, str(PCB))
+    import routed
+    for name in ('Control', 'Power'):
+        routed.layout_input(shutil.copytree(PCB/name, work/name))
     # Verify the MCU, all 33 U1802 pads, five DNP barriers, A/B geometry and clock head.
     probes = topology.audit(work,'Supervisor',PCB/'Supervisor')
     topology.audit(work,'ClockHead',PCB/'ClockHead')
-    probes += topology.audit(work,'Control',PCB/'Control')
+    probes += topology.audit(work,'Control',work/'Control')
     with (HERE.parent/'mcu/Access.csv').open() as f:
         assert [{k:str(v) for k,v in row.items()} for row in probes] == list(csv.DictReader(f))
     control = read(work, 'Control')
     check(work, control, read(work, 'Power'))
-    # Check the same sync / lock pins on the schematic ahead of that PCB.
+    # Recheck the Power clock and enable pins against the same DP2 contract.
     xml = work / 'Candidate.xml'
     subprocess.run(['kicad-cli', 'sch', 'export', 'netlist', '--format', 'kicadxml',
                     '-o', xml, PCB/'Power/Power.kicad_sch'], check=True)
@@ -66,6 +63,27 @@ def audit(work):
     interlock.validate(control[0], live)
     assert live['J573.1'] == live['R7807.1'] == 'EN_REQ_IN'
     assert live['R7807.2'] == live['Q7805.3'] == live['U501.43'] == 'EN_PWM'
+
+    # The new TQFP100 pinout has no DP2 gate chain. Check actual endpoints
+    # between today's two sheets separately from the archived logic replay.
+    xml = work / 'CandidateControl.xml'
+    subprocess.run(['kicad-cli', 'sch', 'export', 'netlist', '--format', 'kicadxml',
+                    '-o', xml, PCB/'Control/Control.kicad_sch'], check=True)
+    doc = ET.parse(xml)
+    ctrl = {p.get('ref')+'.'+p.get('pin'):topology.norm(net.get('name'))
+            for net in doc.findall('./nets/net') for p in net}
+    assert doc.find("components/comp[@ref='JP602']/property[@name='dnp']") is not None
+    assert ctrl['JP602.1'] == 'PWM_DRV'
+    assert ctrl['JP602.2'] == ctrl['J673.1'] == 'EN_PWM'
+    assert ctrl['U1801.3'] == ctrl['U1802.7'] == 'CLK_RX'
+    assert ctrl['U1802.51'] == ctrl['R1801.1'] == 'CLK_TX_S'
+    assert ctrl['R1801.2'] == ctrl['J675.1'] == live['U501.40'] == 'SYNCIN'
+    assert ctrl['U1807.1'] == ctrl['J681.1'] == live['U501.41'] == 'SYNCOUT'
+    assert ctrl['U1807.6'] == ctrl['U1802.8'] == 'CLK_FB'
+    for jack, net in [(672,'UVLO_D'), (674,'NFAULT_D'), (675,'SYNCIN'), (676,'CMD_DIG'),
+                      (677,'AGND'), (681,'SYNCOUT'), (682,'FAST_TRIP')]:
+        assert ctrl[f'J{jack}.1'] == live[f'J{jack-100}.1'] == net
+    print('Live schematic pair clock, command and open inhibit endpoints agree. HOLD.')
 
 
 def exported(name):

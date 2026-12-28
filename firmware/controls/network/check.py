@@ -32,7 +32,7 @@ def run(work,host,write):
             assert file.read_bytes()==target.read_bytes(),f'{target} differs'
         return data
 
-    report('Terminals',hardware.bindings(),135)
+    report('Terminals',hardware.bindings(),163)
     report('Physical',hardware.physical(),24)
     report('Routes',hardware.routes(),9)
     report('Frames',wire.fixtures(),15)

@@ -80,7 +80,7 @@ def inputs():
     # Link quick-mode data to the exact CAD inputs last exported with KiCad.
     for project in PROJECTS:
         for path in sorted((HERE / project).iterdir()):
-            if path.suffix in ('.kicad_sch', '.kicad_sym', '.kicad_pro') or path.name in ('sym-lib-table', 'fp-lib-table', 'Parts.csv', 'TapPins.csv', 'TransferPins.csv', 'Hardware.csv', 'Key.csv', 'WitnessPins.csv', 'HeadPins.csv', 'OverPins.csv', 'BridgeParts.csv', 'BridgePins.csv', 'SenseParts.csv', 'SensePins.csv'):
+            if path.suffix in ('.kicad_sch', '.kicad_sym', '.kicad_pro') or path.name in ('sym-lib-table', 'fp-lib-table', 'Parts.csv', 'TapPins.csv', 'TransferPins.csv', 'Hardware.csv', 'Key.csv', 'WitnessPins.csv', 'HeadPins.csv', 'OverPins.csv'):
                 yield path
 
 
@@ -112,15 +112,12 @@ def main():
     assert actual == expected and len(expected) == len(parts), sorted(actual ^ expected)[:6]
     with (HERE / 'SharedStation/Parts.csv').open(encoding='utf8', newline='') as f:
         taps = list(csv.DictReader(f))
-    for ledger in ('BridgeParts.csv','SenseParts.csv'):
-        with (HERE / 'SharedStation' / ledger).open(encoding='utf8', newline='') as f:
-            taps.extend(csv.DictReader(f))
     expected = {(r['Ref'], r['Sheet'], r['Value'], r['Status']) for r in taps}
     actual = {(p.ref, Path(p.sheet).stem, p.value, 'DNP' if p.dnp == '1' else 'HOLD')
               for p in pins if p.project == 'SharedStation' and p.sheet != 'SharedStation.kicad_sch'}
     assert actual == expected and len(expected) == len(taps), sorted(actual ^ expected)[:6]
     for row in taps:
-        alias = row['Sheet'].startswith(('Bridge','Sense')) and row['Candidate_MPN'] in ('EXISTING', 'COPPER')
+        alias = row['Ref'].startswith('TP') and row['Candidate_MPN'] == 'COPPER'
         qty = 0 if row['Status'] == 'DNP' or alias else {'J9671': 2}.get(row['Ref'], 1)
         assert int(row['Units_per_station']) == qty and row['Candidate_MPN'] not in ('', 'OPEN'), row
     # Tie the selected voltage screen back to the actual paired feedback arms.

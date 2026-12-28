@@ -5,11 +5,8 @@ station,UVLO_D,Control.J672.1,Power.J572.1,"Active high 3.3 V only with bias, cu
 station,EN_PWM,Control.J673.1,Power.J573.1,"Active high 3.3 V switching permit, default low",HOLD,B0004,harness / termination RFQ
 station,NFAULT_D,Control.J674.1,Power.J574.1,Raw 5 V only. High impedance 5 V tolerant input with power-off isolation,HOLD,B0005,harness / termination RFQ
 station,SYNCIN,Control.J675.1,Power.J575.1,"Local 100 kHz 250 ns pulse, never connect the rail raw",HOLD,B0006,harness / termination RFQ
-station,CMD_A,Control.J676.1,Power.J576.1,Analog ISETA. R610 and C601 at receiver. Force low on fault,HOLD,B0007,harness / termination RFQ
+station,CMD_DIG,Control.J676.1,Power.J576.1,3.3 V TIM1 PWM to U501.42 via R611. Use new digital gain.,HOLD,B0007,harness / termination RFQ
 station,AGND,Control.J677.1,Power.J577.1,Kelvin reference only. Remove duplicate M03 NT301 tie,HOLD,B0008,harness / termination RFQ
-station,IOUT1,Control.J678.1,Power.J578.1,"High impedance, clamp off board, no unpowered injection",HOLD,B0009,harness / termination RFQ
-station,CSA1,Control.J567.1,Power.J579.1,Inductor side Kelvin pair with J580,HOLD,B0010,harness / termination RFQ
-station,CSB1,Control.J566.1,Power.J580.1,LV_FAST side Kelvin pair with J579,HOLD,B0011,harness / termination RFQ
 station,SYNCOUT,Control.J681.1,Power.J581.1,"Proof return. 5 V tolerant, preserve R521 signature",HOLD,B0012,harness / termination RFQ
 station,FAST_TRIP,Control.J682.1,Power.J582.1,Active high drives Q570 open drain to pull NFAULT_D low. Prove propagation and sensor faults,HOLD,B0013,harness / termination RFQ
 head,HEAD_3V3,Supervisor.J2205.1,ClockHead.J3804.1,isolated per domain,HOLD,B0014,harness / termination RFQ
@@ -20,9 +17,9 @@ head,PRI_RET,Carrier.J9002.1,SharedHead.U91001.3,"rear 3.2 x 6 mm land, dedicate
 head,AUX_R,Carrier.J9003.1,SharedHead.NT91001.1,"rear 3.2 x 6 mm land, dedicated pair",HOLD,B0019,harness / termination RFQ
 head,RUN12,Carrier.J9004.1,SharedHead.U91001.8,"rear 3.2 x 6 mm land, dedicated pair",HOLD,B0020,harness / termination RFQ
 station,OUT_AN,Power.J553.1,SH-LF-02.R502.1,force,HOLD,B0021,harness / termination RFQ
-station,PGND,Power.J554.1,K_R.in,force,HOLD,B0022,harness / termination RFQ
-station,POST_KP,SH-LF-02.R8400.2,Control TP8401,separate Kelvin finger,HOLD,B0023,harness / termination RFQ
-station,POST_KN,SH-LF-02.R8400.4,Control TP8402,separate Kelvin finger,HOLD,B0024,harness / termination RFQ
+station,PGND,Power.J554.1,Disconnect.J104.2,force,HOLD,B0022,harness / termination RFQ
+station,SNS_HI,Front.R401.2,Control TP8401,separate Kelvin finger,HOLD,B0023,harness / termination RFQ
+station,SNS_LO,Front.R401.3,Control TP8402,separate Kelvin finger,HOLD,B0024,harness / termination RFQ
 station,OUT_KP,SH-LF-02.R502.2,Control TP1203,separate Kelvin finger,HOLD,B0025,harness / termination RFQ
 station,OUT_KN,SH-LF-02.R502.4,Control TP1202,separate Kelvin finger,HOLD,B0026,harness / termination RFQ
 expansion,POD_DOCK_P,Head.J406.1,Pod.J406.1,functional ID only. No cavity release,HOLD,B0027,harness / termination RFQ

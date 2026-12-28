@@ -9,7 +9,7 @@ H, S = 'HEAD_RET_SHARED', 'STN_RET_HIGH_CURRENT'
 RAILS = ('SYS12', 'SYS5', 'SYS3V3', 'SYS10V5')
 WAYS = ('BUS48', 'SYS_RET', *RAILS)
 OPEN_HEAD = {'R2504', 'R91199', 'R91299', 'R91501', 'R91601', 'R91701'}
-OPEN_STATION = {'R90188', 'R90190', 'R90198', 'R90346', 'JP401', 'R97700', 'R97701'}
+OPEN_STATION = {'R97040', 'R97041', 'R97042', 'Q9675', 'R90190', 'R90198', 'R90346', 'JP401', 'R97700', 'R97701'}
 
 # Required interfaces, in pin number order unless explicitly numbered.
 # These are fixed across receipt regeneration, including the proof polarities,
@@ -62,7 +62,7 @@ U95004 SAFE_ARM_A SAFE_ARM_B STAGE_SAFE COIL_OK COIL_FB XFER_OK CTRL_3V3 HEAD_RE
 
 SHAREDSTATION = """
 B1401 COIL12 STN_RET_HIGH_CURRENT FAN_RPM FAN_PWM
-D501 LV_FAST STN_RET_HIGH_CURRENT
+D501 L_IN STN_RET_HIGH_CURRENT
 D503 LEG_H HV_LOCAL
 D504 HV_LOCAL OUT_AN
 D90008 OUT_K LOCAL_SW
@@ -75,57 +75,45 @@ F9601 SYS5 F_V5
 F9602 SYS3V3 F_V3V3
 F9603 SYS10V5 F_V10_AUX
 F90009 SYS12 F_RET10
-F90010 SYS5 F_OVP5_A
-F90011 SYS5 F_OVP5_B
 J101 PORT_P PORT_N
 J104 BUS_TAP STN_RET_HIGH_CURRENT
 J9601 P1=BUS48 P2=SYS_RET P3=SYS12 P4=SYS5 P5=SYS3V3 P6=SYS10V5
 J9602 CLK_A CLK_B K_P J_P K_N J_N
 J9603 PATH_TEST
-JP401 LV_IN BOOST_IN
+JP401 LV_IN L_IN
 K401 PROT PRE_R PRE_DRIVE PRE_FB
 K402 PROT LV_IN MAIN_DRIVE MAIN_FB
 K501 LOCAL_SW OUT_F K_OUT_COIL K_OUT_SENSE
 K8101 PORT_S_P PORT_G_P PORT_S_N PORT_G_N PORT_REQ OPEN_P OPEN_N
-K90008 PORT_G_P RAW_IN PORT_G_N STN_RET_HIGH_CURRENT PORT2_REQ OPEN_P2 OPEN_N2
+K90008 PORT_G_P BAT_RAW PORT_G_N STN_RET_HIGH_CURRENT PORT2_REQ OPEN_P2 OPEN_N2
 K90015 FAN_F FAN_SW BIAS_CLOSE BIAS_OPEN
-Q561 ISO_GATE ISO_SRC 5=BOOST_IN
-Q562 ISO_GATE ISO_SRC 5=LV_FAST
 Q90007 LOCG OUT_K LOCSS
 Q90008 LOCG LOCAL_SW LOCSS
 Q90009 TAPG TEE_F TAPSS
 Q90010 TAPG BUS48 TAPSS
 R414 PRE_R LV_IN
-R501 LV_FAST CSB1 CSA1 L_IN
 R502 OUT_AN OUT_KP OUT_K OUT_KN
-R8400 RAW_IN POST_KP BAT_RAW POST_KN
-R90188 ISO_REQ ISO_EN
+TP1202 OUT_KN
+TP1203 OUT_KP
 R90190 ALLOW_A LOCEN
 R90198 ALLOW_B TAPEN
 R90346 BIAS_Q BIAS_CLOSE
 R90347 BIAS_CLOSE STN_RET_HIGH_CURRENT
-R96510 ISO_EN STN_RET_HIGH_CURRENT
 R96511 LOCEN STN_RET_HIGH_CURRENT
 R96512 TAPEN STN_RET_HIGH_CURRENT
-R96520 ISO_GATE ISO_SRC
 R96521 LOCG LOCSS
 R96522 TAPG TAPSS
 U404 COIL12 STN_RET_HIGH_CURRENT PRE_REQ MAIN_REQ PRE_DRIVE MAIN_DRIVE RELAY_CUT
 W9601 SYS_RET STN_RET_HIGH_CURRENT
 X9601 F_RET10 STN_RET_HIGH_CURRENT RET10
-X9602 F_OVP5_A STN_RET_HIGH_CURRENT OVP5_A
-X9603 F_OVP5_B STN_RET_HIGH_CURRENT OVP5_B
 X9604 F_V5 STN_RET_HIGH_CURRENT V5
 X9605 F_V3V3 STN_RET_HIGH_CURRENT V3V3
 X9606 F_V10_AUX STN_RET_HIGH_CURRENT V10_AUX
 X9611 RET10 STN_RET_HIGH_CURRENT RET_PG
-X9612 OVP5_A HV_LOCAL OVP_A STN_RET_HIGH_CURRENT
-X9613 OVP5_B HV_LOCAL OVP_B STN_RET_HIGH_CURRENT
 X9614 V5 STN_RET_HIGH_CURRENT
 X9615 V3V3 STN_RET_HIGH_CURRENT
 X9616 V10_AUX STN_RET_HIGH_CURRENT BIAS_OK
-X9617 OVP5_A OVP5_B V3V3 OVPG_A OVPG_B STN_RET_HIGH_CURRENT
-X9620 V3V3 V5 STN_RET_HIGH_CURRENT RET_PG OVP_A OVP_B BIAS_OK JAW_OK CLK_OK AIR_OK P2_OK OVPG_A OVPG_B ISO_REQ VETO_ISO ALLOW_A ALLOW_B BIAS_Q PRE_REQ MAIN_REQ RELAY_CUT BIAS_OPEN COIL_FLT_N K_OUT_DRV K_OUT_FB PACK_CMD PORT_PROOF POST_OK COLD_CLEAR
+X9620 1=V3V3 2=V5 3=STN_RET_HIGH_CURRENT 4=RET_PG 7=BIAS_OK 8=JAW_OK 9=CLK_OK 10=AIR_OK 11=P2_OK 16=ALLOW_A 17=ALLOW_B 18=BIAS_Q 19=PRE_REQ 20=MAIN_REQ 21=RELAY_CUT 22=BIAS_OPEN 23=COIL_FLT_N 24=K_OUT_DRV 25=K_OUT_FB 26=PACK_CMD 27=PORT_PROOF 28=POST_OK 29=COLD_CLEAR
 X9621 CLK_A CLK_B K_P J_P K_N J_N V5 V3V3 STN_RET_HIGH_CURRENT CLK_OK JAW_OK
 X9622 V3V3 STN_RET_HIGH_CURRENT COIL12 FAN_RPM FAN_PWM AIR_OK
 X9630 POST_P PORT_N RET10 STN_RET_HIGH_CURRENT PORT_S_P PORT_S_N
@@ -133,7 +121,6 @@ X9631 BAT_RAW STN_RET_HIGH_CURRENT V3V3 PROT PRE_FB MAIN_FB
 X9632 L_IN V10_AUX STN_RET_HIGH_CURRENT LEG_H
 X9633 RET10 STN_RET_HIGH_CURRENT PACK_CMD OPEN_P OPEN_N PORT_REQ PORT2_REQ OPEN_P2 OPEN_N2 PORT_PROOF
 X9640 FAN_SW STN_RET_HIGH_CURRENT COIL12 COIL_FLT_N
-X9650 RET10 ISO_EN STN_RET_HIGH_CURRENT VETO_ISO ISO_GATE ISO_SRC
 X9651 RET10 LOCEN STN_RET_HIGH_CURRENT LOCG LOCSS
 X9652 RET10 TAPEN STN_RET_HIGH_CURRENT TAPG TAPSS
 X9660 RET10 STN_RET_HIGH_CURRENT K_OUT_DRV K_OUT_FB K_OUT_COIL K_OUT_SENSE
@@ -169,22 +156,7 @@ def transfer_contract():
                 yield row['Ref'] + '.' + (pad or str(pos)), (row['Sheet'] + '.kicad_sch', net)
 
 
-def station_contract(name):
-    source = Path(__file__).parent / 'SharedStation' / name
-    with source.open(encoding='utf8', newline='') as stream:
-        for row in csv.DictReader(stream):
-            for entry in row['Pin_order'].split():
-                pad, signal = entry.split('=')
-                yield row['Ref'] + '.' + pad, (row['Sheet'] + '.kicad_sch', signal)
-
-
-BRIDGE = dict(station_contract('BridgePins.csv'))
-SENSE = dict(station_contract('SensePins.csv'))
-SENSE_PAGES = {'SensePeak','SenseHalt','SensePack','SenseProof'}
-assert {Path(v[0]).stem for v in SENSE.values()} == SENSE_PAGES
-BRIDGE_PAGES = {'BridgeCore', 'BridgeHalt', 'BridgeGuardA', 'BridgeGuardB', 'BridgeStores'}
-STATION_PAGES = BRIDGE_PAGES | SENSE_PAGES | (TAP.keys() - {'TapWitness'})
-assert {Path(v[0]).stem for v in BRIDGE.values()} == BRIDGE_PAGES
+STATION_PAGES = TAP.keys() - {'TapWitness'}
 TRANSFER = dict(transfer_contract())
 TRANSFER_IC = {key.split('.')[0] for key in TRANSFER if key.startswith('U')}
 
@@ -222,13 +194,9 @@ def verify(pins):
             assert p.dnp == str(int(p.ref in OPEN_STATION)), k
         elif p.sheet == 'SharedHead.kicad_sch':
             assert p.dnp == '0', k
-    for name in ('F90010', 'F90011'):
-        assert pins[name + '.1'].value == '0451.375MRL'
-    actual = {k: (p.sheet, 'NC' if p.kind.endswith('+no_connect') else p.net)
-              for k,p in pins.items() if p.project == 'SharedStation' and p.sheet.startswith(('Bridge','Sense'))}
-    assert not (BRIDGE.keys() & SENSE.keys())
-    expected = BRIDGE | SENSE
-    assert actual == expected, sorted(actual.items() ^ expected.items())[:6]
+    # These proposals were retired. A second processor cannot qualify the pack.
+    assert not any(p.ref in {'U97200', 'U98300'} or 'ATTINY' in p.value.upper()
+                   for p in pins.values() if p.project == 'SharedStation')
     for link in ('F501', 'F1101'):
         assert pins[link + '.1'].value == '10 A  /  FH' + link[1:]
     check_sources(pins, nets)
@@ -301,11 +269,16 @@ def check_sources(pins, nets):
                         'R9670': '2m • 4T', 'R9672': '5m • 4T',
                         'U9670': 'LM74800QDRRRQ1', 'U9671': 'LM74800QDRRRQ1',
                         'U97000': 'INA241A3IDDFR', 'U97001': 'INA241A3IDDFR',
-                        'U97200': 'ATTINY1627-MUR', 'U97210': 'SN74HCS21PWR',
+                        'U97210': 'SN74HCS21PWR', 'U97213': 'SN74HCS21PWR',
+                        'U97212': 'SN74HCS74PWR', 'U97214': 'TLV9024PWR',
+                        'U97002': 'TLV9024PWR', 'U97204': 'SN74LVC2G08DCTR',
+                        'R97037': '20k', 'R97208': '20k', 'R97207': '590R',
+                        'R97039': '1k', 'R97209': '1M', 'R97204': '10k', 'C97206': '100n',
+                        'U97201': 'LTC6993HS6-1#TRPBF', 'U97203': 'LTC6993HS6-1#TRPBF',
                         'U97211': 'SN74HCS74PWR', 'U97300': 'AMC3330DWER',
                         'U97320': 'ISO6742FDWR', 'R97020': '590R', 'R97021': '10k',
                         'R97022': '10k', 'R97023': '10k', 'R97711': '604k',
-                        'R97715': '60.4k', 'R97723': '619k', 'U97202': 'TPS3435CAEBJDDFR',
+                        'R97723': '619k', 'R97200': '10k', 'R97206': '1k',
                         'U97312': 'OPA2333AIDGKR', 'R9682': '8.2k'}.items():
         assert pins[name + '.1'].value == value
     assert pins['K2501.11'].value == '1 NO + 1 NC'
@@ -359,13 +332,14 @@ def challenge(pins):
             if not pins[key].kind.endswith('+no_connect'):
                 reject({key: pins[key]._replace(net='OPEN')})
     for key, other in [
-        ('U97200.25','/PRESS_N'), ('U91370.25','/'+H), ('U91480.25','/START_N'),
-        ('U501.6', 'CAP_P'), ('U501.39', 'PWM_DRV'), ('R580.1', 'CAP_P'), ('R581.2', '/HV_LOCAL'),
-        ('D507.3', '/HV_LOCAL'), ('D99002.2', '/BridgeGuardA/DUMP_D_A'),
-        ('C552.1', '/LV_FAST'), ('C553.2', '/BOOST_IN'), ('C554.1', '/BridgeStores/CAP_P'),
-        ('U99000.8', '/F_OVP5_B'), ('U99100.15', S), ('U7814.11', '/BridgeGuardA/FAST'),
-        ('K90007.3', '/HV_LOCAL'), ('K90012.3', '/BridgeStores/CAP_P'),
-        ('U99210.5', 'BR_STOP_2'), ('U99220.5', S), ('Q99310.1', 'BR_GO_B'), ('Q99343.3', 'BR_COMP2'),
+        ('U97214.12','/PRESS_N'), ('U91370.25','/'+H), ('U91480.25','/START_N'),
+        ('U97210.1', '/StartTap/BREF'), ('U97211.12', '/StartTap/BREF'),
+        ('U97212.3', '/StartTap/PRESS'), ('U97212.13', '/StartTap/BREF'),
+        ('U97213.2', '/StartTap/HOME_P'), ('U97213.5', '/StartTap/BREF'),
+        ('U97214.4', '/StartTap/MID'), ('U97214.9', '/StartTap/BREF'),
+        ('U97320.3', '/StartTap/BREF'), ('U97320.4', '/StartTap/BREF'),
+        ('U97204.6', '/StartTap/BREF'), ('U97210.5', '/StartTap/BREF'),
+        ('R97700.2', '/StartTap/COLD_EN'), ('R97701.2', '/StartTap/POST_EN'),
         ('U91001.3', H), ('J91005.2', H), ('Q91104.5', H), ('Q91204.5', H),
         ('R2504.2', 'PRI_RET'), ('U91371.3', 'RUN12'), ('U91373.1', 'SYS12'),
         ('U91011.11', 'COLD_READY'), ('U91373.12', '/COLD_OPEN'), ('Q91102.4', 'LOCK_COLD'),
@@ -375,16 +349,16 @@ def challenge(pins):
         ('U93002.25', 'CAN_RX'), ('U93010.6', H), ('U93010.7','CAN_HEAD'),
         ('X98602.44', 'H_POST_RX'), ('U98600.16', H), ('U98611.7','METER_3V3'),
         ('U93002.9', 'HEAD_RET_SHARED'), ('U93002.10', 'CTRL_3V3'),
-        ('U97202.7', 'BREF'), ('U97204.2', 'BREF'), ('U97203.6', 'BREF'),
+        ('U97211.11', '/StartTap/PRESS'), ('U97204.2', 'BREF'), ('U97203.6', 'BREF'),
         ('R9672.1', 'PORT_N'), ('U97300.2', S), ('U97320.8', S), ('U97211.1', 'BREF'),
         ('J9680.10', 'BREF'), ('U97002.2', 'SYS12'), ('R9670.3', 'PORT_P'), ('U91000.3', 'RUN_VALID'),
         ('U91000.5', 'XFER_REQ'), ('U93002.7', 'CTRL_PROOF'),
         *((f'U93002.{i}', H) for i in range(11, 25)),
         ('J9601.P4', 'AUX_R'), ('J9106.P6', 'SYS3V3'), ('J9602.5', S),
-        ('U91000.5', H), ('T94010.2', H), ('X9650.6', S), ('X9652.5', S),
+        ('U91000.5', H), ('T94010.2', H), ('X9632.1', 'BAT_RAW'), ('X9652.5', S),
         ('K90008.3', S), ('K8101.3', S), ('K90008.6', 'OPEN_P'),
         ('K90015.1', 'RET10'), ('U94007.1', 'BR12_HOLD'),
-        ('X9613.1', 'OVP5_A'), ('X9620.13', 'OVPG_A'), ('R96512.1', 'LOCEN'),
+        ('D501.1', 'LV_FAST'), ('JP401.2', 'BOOST_IN'), ('R96512.1', 'LOCEN'),
         ('U95003.6', 'RESET_EDGE'), ('U95004.6', 'SUPPLY_OK'),
         ('F501.1', 'BUS_TAP'), ('F1101.2', 'BUS_TAP'),
         ('U95001.4', 'CUT_A_OK'), ('U92008.4', 'ARM_A'),
@@ -427,7 +401,7 @@ def battery_poles(net):
                 paths[b].add(a)
         pos = connected(paths, 'PORT_S_P')
         neg = connected(paths, 'PORT_S_N')
-        assert ('RAW_IN' in pos) == (states[0] and states[2])
+        assert ('BAT_RAW' in pos) == (states[0] and states[2])
         assert (S in neg) == (states[1] and states[3])
         assert pos.isdisjoint(neg)
 
@@ -465,9 +439,9 @@ def failures(pins):
     # regulators remain upstream. Save a separate station-only graph.
     head_edges = edges
     edges = defaultdict(set)
-    for ref in ('F90009', 'F90010', 'F90011', 'F9601', 'F9602', 'F9603', 'F1401', 'K90015'):
+    for ref in ('F90009', 'F9601', 'F9602', 'F9603', 'F1401', 'K90015'):
         path(ref, 1, 2)
-    for ref in ('X9601', 'X9602', 'X9603', 'X9604', 'X9605', 'X9606', 'X9640'):
+    for ref in ('X9601', 'X9604', 'X9605', 'X9606', 'X9640'):
         path(ref, 1, 3)
 
     tap_edges = edges
@@ -476,11 +450,11 @@ def failures(pins):
     for source, loads in tap_edges.items():
         edges[source].update(loads)
     station = {dest for dest in net.values() if dest.startswith('F_')} | {
-        'RET10', 'OVP5_A', 'OVP5_B', 'V5', 'V3V3', 'V10_AUX', 'FAN_F', 'FAN_SW', 'COIL12'}
+        'RET10', 'V5', 'V3V3', 'V10_AUX', 'FAN_F', 'FAN_SW', 'COIL12'}
     all_station = station | set(RAILS)
     assert all_station <= connected(edges, 'SYS12')
-    assert {'OVP5_A', 'OVP5_B', 'V5', 'BR5_HOLD', 'CUT5_A', 'CUT5_B'} <= connected(edges, 'SYS5')
-    assert 'OVP5_A' not in connected(edges, 'F_OVP5_B')
+    assert {'V5', 'BR5_HOLD', 'CUT5_A', 'CUT5_B'} <= connected(edges, 'SYS5')
+    assert connected(tap_edges, 'SYS5') == {'SYS5', 'F_V5', 'V5'}
     assert 'COIL12' not in connected(edges, 'RET10')
     assert 'COIL12_SW' not in connected(edges, 'BR12_HOLD')
 
@@ -501,5 +475,5 @@ def failures(pins):
         yield row(f'P2 open segment {section}', which, set(), all_station)
         for i, rail in enumerate(RAILS, 3):
             yield row(f'P{i} open segment {section}', which, set(), connected(tap_edges, rail))
-    for ref in ('F90009', 'F90010', 'F90011', 'F9601', 'F9602', 'F9603', 'F1401', 'K90015'):
+    for ref in ('F90009', 'F9601', 'F9602', 'F9603', 'F1401', 'K90015'):
         yield row(ref + ' open', 'one tap', set(), connected(edges, net[ref + '.2']))

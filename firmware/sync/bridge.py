@@ -1,5 +1,6 @@
 """B1 overlay checks. Compare terminals rather than assuming unchanged net names."""
 import csv
+import os
 from pathlib import Path
 import subprocess
 import xml.etree.ElementTree as ET
@@ -14,6 +15,23 @@ def read(path):
         return list(csv.DictReader(f))
 
 
+def bridge_fixture(work):
+    """Export the retired B1 overlay from the last pre-consolidation hierarchy."""
+    revision = 'd6ce2fb3622350455bbe7709ee9eb83b5bb525a4'
+    source = f'{revision}:{CAD.relative_to(ROOT)}'
+    target = work/'SharedStation'
+    target.mkdir()
+    result = subprocess.run(['git','ls-tree','--name-only',source],cwd=ROOT,
+                            capture_output=True,text=True)
+    if result.returncode:
+        raise SystemExit(f'B1 regression needs Git history through {revision}')
+    for name in result.stdout.splitlines():
+        if name.endswith(('.kicad_sch', '.kicad_sym', '.kicad_pro')) or name=='sym-lib-table':
+            (target/name).write_bytes(subprocess.check_output(['git','show',source+'/'+name],cwd=ROOT))
+    print('B1 fixture only at',revision[:10], '– no live BridgeCore.')
+    return target/'SharedStation.kicad_sch'
+
+
 def bindings(work=None):
     pads = {r['Ref']+'.'+p.split('=')[0]:p.split('=')[1]
             for r in read(CAD/'BridgePins.csv') if r['Sheet']=='BridgeCore'
@@ -23,7 +41,7 @@ def bindings(work=None):
     if work is not None:
         out = work/'SharedStation.xml'
         subprocess.run(['kicad-cli','sch','export','netlist','--format','kicadxml','-o',out,
-                        CAD/'SharedStation.kicad_sch'],check=True)
+                        bridge_fixture(work)],env=dict(os.environ, HOME=str(work)),check=True)
         native = {p.get('ref')+'.'+p.get('pin'):net.get('name')
                   for net in ET.parse(out).findall('./nets/net') for p in net}
         for key,net in pads.items():

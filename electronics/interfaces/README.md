@@ -1,5 +1,7 @@
 # Electrical interfaces
 
+> Use the [Control endpoint map](../Control/Endpoints.csv) and [assembly changes](../distribution/Assembly/README.md) for the current candidate. Terminals.csv compares to the old PCB. Never use its Tee RET10 connections to supply J7451 or J7453. They now require protected V5 and V3V3 respectively.
+
 > [AC1 cold dock](../dock/README.md) updates Collector, Guardian, Inverter and the compact overlay. The integral factory GFCI trial has **no active AC permission**, no monitored external AC separation and no qualified dead proof. J405 has changed voltage and keying. Keep the old contactor and meter assumptions out of the AC1 population.
 
 **Earlier circuit study at `b4948e2`.** The [shared-rail handoff](../distribution/README.md) supersedes these supply, return and harness assignments. The original files support regression checks and the review variant. Carrier is updated in place. For its five rear lands use the [current handoff table](../distribution/Assembly/Handoff.csv). Do not use J2500, J2501 or the old HeadBias input circuitry.
