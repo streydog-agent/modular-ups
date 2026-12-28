@@ -1,0 +1,25 @@
+connector,position,from,to,candidate,release
+JBAT,1,positive jaw fuse,S0.11 and F_START,1327FP / 261G3-LPBK,HOLD
+JBAT,2,negative jaw,S0.21 and R9672,1327G6FP / 261G3-LPBK,HOLD
+J101,1,S0.12,PORT_P,captive wired lug,HOLD
+J101,2,S0.22,PORT_N,captive wired lug,HOLD
+J102,1,positive clip,K_POS,43020-1000 to 43025-1000,HOLD
+J102,2,positive clip,J_POS,43020-1000 to 43025-1000,HOLD
+J102,3,positive clip,V_POS,43020-1000 to 43025-1000,HOLD
+J102,4,positive clip,TH_POS,43020-1000 to 43025-1000,HOLD
+J102,5,positive clip,TL_POS,43020-1000 to 43025-1000,HOLD
+J103,6,negative clip,K_NEG,43020-1000 to 43025-1000,HOLD
+J103,7,negative clip,J_NEG,43020-1000 to 43025-1000,HOLD
+J103,8,negative clip,V_NEG,43020-1000 to 43025-1000,HOLD
+J103,9,negative clip,TH_NEG,43020-1000 to 43025-1000,HOLD
+J103,10,negative clip,TL_NEG,43020-1000 to 43025-1000,HOLD
+J9680,1,captive profile,BIAS,XHP-10 to B10B-XH-A,HOLD
+J9680,2,captive profile,REF,XHP-10 to B10B-XH-A,HOLD
+J9680,3,captive profile,NEG,XHP-10 to B10B-XH-A,HOLD
+J9680,4,captive profile,CURRENT,XHP-10 to B10B-XH-A,HOLD
+J9680,5,captive profile,LOW,XHP-10 to B10B-XH-A,HOLD
+J9680,6,captive profile,HIGH,XHP-10 to B10B-XH-A,HOLD
+J9680,7,captive profile,ID,XHP-10 to B10B-XH-A,HOLD
+J9680,8,captive profile,DRIVE,XHP-10 to B10B-XH-A,HOLD
+J9680,9,captive profile,RETURN,XHP-10 to B10B-XH-A,HOLD
+J9680,10,profile H only,COLD_H,XHP-10 to B10B-XH-A,HOLD

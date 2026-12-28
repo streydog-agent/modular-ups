@@ -1,0 +1,170 @@
+Ref,Package,Units_per_station,Candidate_MPN,Role
+Q9673,TDSON-8,1,BSC035N10NS5ATMA1,Reverse battery barrier. Body diode supplies the guard before ARM.
+R9670,2512-4T,1,WSK25122L000DEA,Aggregate post sense BEFORE both takeoffs
+Q9674,TDSON-8,1,BSC035N10NS5ATMA1,All load veto upstream of both takeoffs
+F9671,3AB axial,1,0324015.MXP,Supplementary starter branch link • no profile credit
+Q9671,TDSON-8,1,BSC035N10NS5ATMA1,Cold reverse blocker
+Q9672,TDSON-8,1,BSC035N10NS5ATMA1,Cold positive disconnect • remains off after release
+J9671,Finger proof,2,1331,Station coupler pins 1 and 2. Fixed • matching J91005 at head only.
+R9672,2512-4T,1,WSK25125L000DEA,Signed starter return including the proof load
+D9671,SMC,1,SMCJ33CA-E3/57T,Bidirectional raw interruption clamp
+R9678,1206,1,CRCW12062K20FKEA,Discharge disabled switch output
+R9679,1206,1,CRCW12062K20FKEA,Series split for voltage and heat
+R9680,1206,1,CRCW12062K20FKEA,Discharge disabled switch output
+R9681,1206,1,CRCW12062K20FKEA,Series split for voltage and heat
+U9670,WSON-12+EP,1,LM74800QDRRRQ1,Common drain • reverse and independent interruption
+C9670,1206,1,C1206C224K1RACTU,Cathode and VS bypass
+C9678,1206,1,C1206C154K1RACTU,Local A pin bypass
+C9679,1206,1,C1206C154K1RACTU,Local output pin bypass
+C9680,0805,1,C0805C224K5RACTU,Gate charge pump
+R10670,0603,1,CRCW06031M00FKEA,Passive source-referenced gate bleed
+R10690,0603,1,CRCW06031M00FKEA,Passive source-referenced gate bleed
+R10710,0603,1,CRCW060310K0FKEA,Default blocked
+R10730,0603,1,CRCW060347K0FKEA,High inhibits • default off when the latch floats
+R10750,0603,1,CRCW06031K00FKEA,Gate fall isolation • TI Fig 9-3
+C9690,0805,1,C0805C102J1GACTU,Controlled inrush • TI Fig 9-3
+U9671,WSON-12+EP,1,LM74800QDRRRQ1,Common drain • reverse and independent interruption
+C9671,1206,1,C1206C224K1RACTU,Cathode and VS bypass
+C9686,1206,1,C1206C154K1RACTU,Local A pin bypass
+C9687,1206,1,C1206C154K1RACTU,Local output pin bypass
+C9681,0805,1,C0805C224K5RACTU,Gate charge pump
+R10671,0603,1,CRCW06031M00FKEA,Passive source-referenced gate bleed
+R10691,0603,1,CRCW06031M00FKEA,Passive source-referenced gate bleed
+R10711,0603,1,CRCW060310K0FKEA,Default blocked
+R10731,0603,1,CRCW060347K0FKEA,High inhibits • default off when the latch floats
+R10751,0603,1,CRCW06031K00FKEA,Gate fall isolation • TI Fig 9-3
+C9691,0805,1,C0805C102J1GACTU,Controlled inrush • TI Fig 9-3
+F9673,3AB axial,1,0324.375MXP,Signal bias fault containment
+R9683,2512,1,CRCW251210R0FKEA,Input surge resistance for comparator bias
+D9683,SMB,1,MURS120T3G,Block bias reservoir discharge through a collapsed upstream supply
+C9683,1210,1,C1210C105K1RACTU,Local bypass
+U9672,VSON-8+EP,1,TPS7A1650DRBR,"Local 5 V signal reference bias, protected gate control only"
+C9672,1206,1,CGA5L1X7R1C106K160AC,Local bypass
+C9693,1206,1,CGA5L1X7R1C106K160AC,Shutdown slew reserve
+C9694,1206,1,CGA5L1X7R1C106K160AC,Shutdown slew reserve
+C9695,1206,1,CGA5L1X7R1C106K160AC,Shutdown slew reserve
+R9691,0603,1,CRCW06034K70FKEA,Discharge BREF against bounded injection
+R9684,0603,1,CRCW0603100KFKEA,Limit EN voltage on an input transient
+R9685,0603,1,CRCW0603100KFKEA,Limit EN voltage on an input transient
+U9673,SOT-23-6,1,REF35300QDBVR,3.000 V datum. Local bridge and comparators only.
+C9673,0805,1,C0805C224K5RACTU,Local bypass
+C9684,0805,1,C0805C224K5RACTU,Local bypass
+U9674,SOT-23-3,1,TLV809EA46DBZR,"4.63 V local POR, 200 ms nominal"
+C9674,0603,1,C0603C104K5RACTU,Local bypass
+U9675,SOT-23-8,1,TLV9022DDFR,Compare both 3 V datums with two one-percent windows
+C9675,0603,1,C0603C104K5RACTU,Local bypass
+U9676,SOT-23-6,1,REF35300QDBVR,Independent 3 V datum for hard reference guard
+C9676,0805,1,C0805C224K5RACTU,Local bypass
+C9692,0805,1,C0805C224K5RACTU,Local bypass
+R9686,0603,1,TNPW060322R0BEEA,Independent datum undervoltage
+R9687,0603,1,TNPW06032K00BEEA,Independent datum undervoltage
+R9688,0603,1,TNPW060322R0BEEA,Independent datum overvoltage
+R9689,0603,1,TNPW06032K00BEEA,Independent datum overvoltage
+R9690,0603,1,CRCW060310K0FKEA,Default reset release on valid reference
+R97000,1206,1,TNPW12064R70BEEA,Kelvin series at shunt
+R97001,1206,1,TNPW12064R70BEEA,Kelvin series at shunt
+D97000,SMB,1,MURS120T3G,Opposed differential clamp • banded end is K
+D97001,SMB,1,MURS120T3G,Opposed differential clamp • banded end is K
+U97000,SOT-23-8,1,INA241A3IDDFR,"Signed current, 1.500 V center. Reserved pin 4 must be grounded."
+C97000,0603,1,C0603C104K5RACTU,Local bypass
+R97002,0603,1,TNPW060349K9BEEA,Sense positive post after ideal diode
+R97003,0603,1,TNPW06034K99BEEA,Sense positive post after ideal diode
+R97004,0603,1,TNPW060354K9BEEA,Match Kelvin load and reveal open sense
+R97010,1206,1,TNPW12064R70BEEA,Kelvin series at shunt
+R97011,1206,1,TNPW12064R70BEEA,Kelvin series at shunt
+D97010,SMB,1,MURS120T3G,Opposed differential clamp • banded end is K
+D97011,SMB,1,MURS120T3G,Opposed differential clamp • banded end is K
+U97001,SOT-23-8,1,INA241A3IDDFR,"Signed current, 1.500 V center. Reserved pin 4 must be grounded."
+C97001,0603,1,C0603C104K5RACTU,Local bypass
+R97012,0603,1,TNPW060320K0BEEA,Open sense forces positive common mode
+R97013,0603,1,TNPW060320K0BEEA,Open sense forces positive common mode
+J9680,XH-10,1,B10B-XH-A(LF)(SN),Key belongs to locked battery harness. See Key.csv.
+R97020,0603,1,TNPW0603590RBEEA,Maximum even with a shorted H link
+R97021,0603,1,TNPW060310K0BEEA,Missing current code trips
+R97022,0603,1,TNPW060310K0BEEA,Missing UV code trips
+R97023,0603,1,TNPW060310K0BEEA,Missing OV code trips
+R97024,0603,1,TNPW060310K0BEEA,Signed current reverse comparator
+R97025,0603,1,TNPW06039K53BEEA,Signed current reverse comparator
+R97026,0603,1,CRCW0603680RFKEA,Independent physical key confirmation
+R97027,0603,1,CRCW0603680RFKEA,Distinguish seated head from other positions
+U97002,TSSOP-14,1,TLV9024PWR,"Hardware low voltage, high voltage and bidirectional current veto"
+C97002,0603,1,C0603C104K5RACTU,Local bypass
+R97028,0603,1,CRCW06033K30FKEA,Open drain wired trip
+R97029,0603,1,TNPW060310K0BEEA,ADC differential zero check
+R97030,0603,1,TNPW060310K0BEEA,ADC differential zero check
+R97033,0603,1,CRCW0603470KFKEA,High impedance diagnostic sampler • one-way loading budget
+R97034,0603,1,CRCW0603470KFKEA,High impedance diagnostic sampler • one-way loading budget
+R97035,0603,1,CRCW0603470KFKEA,High impedance diagnostic sampler • one-way loading budget
+R97037,0603,1,CRCW0603470KFKEA,High impedance diagnostic sampler • one-way loading budget
+R97038,0603,1,CRCW060310K0FKEA,High impedance diagnostic sampler • one-way loading budget
+R97039,0603,1,CRCW060310K0FKEA,High impedance diagnostic sampler • one-way loading budget
+R97050,0603,1,TNPW060368K1BEEA,Upper leg 1 of 2 • limited with one part short
+R97051,0603,1,TNPW060368K1BEEA,Upper leg 2 of 2
+R97052,0603,1,TNPW06032K00BEEA,Parallel lower legs • limited with one open
+R97053,0603,1,TNPW06032K00BEEA,Parallel lower legs • limited with one open
+R97054,0603,1,TNPW060368K1BEEA,Upper leg 1 of 2 • limited with one part short
+R97055,0603,1,TNPW060368K1BEEA,Upper leg 2 of 2
+R97056,0603,1,TNPW06032K00BEEA,Parallel lower legs • limited with one open
+R97057,0603,1,TNPW06032K00BEEA,Parallel lower legs • limited with one open
+C97050,0603,1,C0603C102K5RACTU,Unpowered input dv/dt and ADC acquisition reserve
+C97054,0603,1,C0603C102K5RACTU,Unpowered input dv/dt and ADC acquisition reserve
+S9672,Solder SPDT,1,D2F-01F-D3,Manual hold tests both shunts. Release clocks a verified arm.
+R10282,0603,1,CRCW06034K32FKEA,Contact wetting and default low
+R97040,2512,1,CRCW2512220RFKEA,Test load rated for a stuck arm button
+R97041,2512,1,CRCW2512220RFKEA,Test load rated for a stuck arm button
+R97042,2512,1,CRCW2512220RFKEA,Test load rated for a stuck arm button
+Q9675,SON-8,1,CSD18543Q3A,Test current sink. Off in all force states.
+S9673,Solder SPDT,1,D2F-01F-D3,Positive key in the head only
+S9671,Solder SPDT,1,D2F-01F-D3,Last make and first break contact. Distinct from head seat.
+R97043,0603,1,CRCW06034K32FKEA,Defined off if the key or press is missing
+S9674,Solder SPDT,1,D2F-01F-D3,Directly follows the positive metal terminal
+R10284,0603,1,CRCW06034K32FKEA,Contact wetting and default low
+S9675,Solder SPDT,1,D2F-01F-D3,Directly follows the negative metal terminal
+R10285,0603,1,CRCW06034K32FKEA,Contact wetting and default low
+U97200,VQFN-24+EP,1,ATTINY1627-MUR,Independent power-up tests and release frames. Sealed UPDI. No drive authority without U97211.
+C97200,0603,1,C0603C104K5RACTU,Local bypass
+R97200,0603,1,CRCW060347K0FKEA,Reset and broken-wire default
+R97201,0603,1,CRCW060347K0FKEA,Reset and broken-wire default
+R97202,0603,1,CRCW060347K0FKEA,Reset and broken-wire default
+R97203,0603,1,CRCW060347K0FKEA,Reset and broken-wire default
+R97204,0603,1,CRCW060310K0FKEA,Protect direct asynchronous release
+R97205,0603,1,CRCW060310K0FKEA,Protect direct hardwired trip
+U97201,TSOT-23-6,1,LTC6993HS6-1#TRPBF,"Non-retriggerable START duration • code 7, nominal 25.33 s"
+C97201,0603,1,C0603C104K5RACTU,Local bypass
+R97711,1206,1,TNPW1206604KBEEA,Timer SET
+R97712,0603,1,TNPW0603100KBEEA,Timer DIV code
+R97713,0603,1,TNPW060388K7BEEA,Timer DIV code
+U97205,TSOT-23-6,1,LTC6993HS6-2#TRPBF,"Key pilot freshness • code 4, nominal 4.948 ms"
+C97205,0603,1,C0603C104K5RACTU,Local bypass
+R97715,0603,1,TNPW060360K4BEEA,Timer SET
+R97716,0603,1,TNPW0603100KBEEA,Timer DIV code
+R97717,0603,1,TNPW060339K2BEEA,Timer DIV code
+U97210,TSSOP-14,1,SN74HCS21PWR,Hardwired latch clear. Three independent limits on cold hold.
+C97210,0603,1,C0603C104K5RACTU,Local bypass
+U97211,TSSOP-14,1,SN74HCS74PWR,Edge latches. First loss clears POST. First release clears cold.
+C97211,0603,1,C0603C104K5RACTU,Local bypass
+R97700,0603,0,CRCW06030000Z0EA,Physical inhibit. Leave pad and paste absent.
+R97701,0603,0,CRCW06030000Z0EA,Physical inhibit. Leave pad and paste absent.
+U97202,SOT-23-8,1,TPS3435CAEBJDDFR,Falling-edge watchdog • fixed 20 ms. Latched until next falling edge.
+C97202,0603,1,C0603C104K5RACTU,Local bypass
+U97203,TSOT-23-6,1,LTC6993HS6-1#TRPBF,Independent final hardware deadline • positive edge • nominal 25.96 s
+C97203,0603,1,C0603C104K5RACTU,Local bypass
+R97723,1206,1,TNPW1206619KBEEA,Timer SET
+R97724,0603,1,TNPW0603100KBEEA,Timer DIV code
+R97725,0603,1,TNPW060388K7BEEA,Timer DIV code
+U97204,SSOP-8,1,SN74LVC2G08DCTR,Direct pressure and ready vetoes downstream of the timeout gates
+C97204,0603,1,C0603C104K5RACTU,Local bypass
+J9672,Potted pads,1,CUSTOM-PX-AU4,Station insert • four gold pads face the head. P2 return only.
+R97340,0603,1,CRCW06031K00FKEA,Source protection
+R97341,0603,1,CRCW06031K00FKEA,Source protection
+R97342,0603,1,CRCW060368K0FKEA,Unmated word LIVE=1 ZERO=0 only with local V5
+R97343,0603,1,CRCW060368K0FKEA,Unmated word LIVE=1 ZERO=0 only with local V5
+U97327,SOT-23-3,1,TLV809EA46DBZR,Local V5 qualified for the PX receiver and status transmission
+C97327,0603,1,C0603C104K5RACTU,Local bypass
+U97326,SSOP-8,1,SN74LVC2G08DCTR,Power-off tolerant receiver. Qualify both return channels locally.
+C97326,0603,1,C0603C104K5RACTU,Local bypass
+U97320,SOIC-16-WB,1,ISO6742FDWR,"Default low, two channels in each direction. FRAMES needs live host decoding."
+C97320,0603,1,C0603C104K5RACTU,Local bypass
+C97321,0603,1,C0603C104K5RACTU,Local bypass
+R97320,0603,1,CRCW060322K0FKEA,POST_OK defaults to refusal
+R97321,0603,1,CRCW060322K0FKEA,Framed return defaults to refusal

@@ -1,0 +1,980 @@
+pose,module,item,family,x_mm,y_mm,z_mm,dx_mm,dy_mm,dz_mm,release
+Packed,Case,side 0,shell,0,0,3,3,312,246,HOLD
+Packed,Case,side 387,shell,387,0,3,3,312,246,HOLD
+Packed,Case,end 0,shell,3,0,3,384,3,246,HOLD
+Packed,Case,end 309,shell,3,309,3,384,3,246,HOLD
+Packed,Case,skin 0,shell,0,0,0,390,312,3,HOLD
+Packed,Case,skin 249,shell,0,0,249,390,312,3,HOLD
+Packed,Case,rub rail 3,guard,3,3,3,5,306,246,HOLD
+Packed,Case,rub rail 382,guard,382,3,3,5,306,246,HOLD
+Packed,Case,crush strip 3,guard,8,3,3,374,5,246,HOLD
+Packed,Case,crush strip 304,guard,8,304,3,374,5,246,HOLD
+Packed,Case,pad 3,guard,8,8,3,374,296,5,HOLD
+Packed,Case,pad 244,guard,8,8,244,374,296,5,HOLD
+Packed,Case,deck and liners,metal,8,8,138,374,296,4,HOLD
+Packed,Case,A travel blank,guard,8,8,8,12,194,130,HOLD
+Packed,Case,DC travel blank,guard,8,202,8,370,12,130,HOLD
+Packed,Case,tray fasteners and lock,lock,370,162,142,12,134,102,HOLD
+Packed,Case,transverse rib,metal,8,156,142,374,6,102,HOLD
+Packed,Case,tray end clamp,guard,8,296,142,362,8,102,HOLD
+Packed,Case,draw catch 24,lock,24,-8,159,30,8,69,HOLD
+Packed,Case,hinge 24,metal,24,312,191,30,6,16,HOLD
+Packed,Case,foot 24 24,guard,24,24,-4,30,30,4,HOLD
+Packed,Case,foot 24 258,guard,24,258,-4,30,30,4,HOLD
+Packed,Case,draw catch 336,lock,336,-8,159,30,8,69,HOLD
+Packed,Case,hinge 336,metal,336,312,191,30,6,16,HOLD
+Packed,Case,foot 336 24,guard,336,24,-4,30,30,4,HOLD
+Packed,Case,foot 336 258,guard,336,258,-4,30,30,4,HOLD
+Packed,Case,folded strap and anchors,lock,112.000000,0,252,166,38,10,HOLD
+Packed,Case,lock hasp,lock,179.000000,-10,170,32,10,69,HOLD
+Packed,Case,end protector -2,guard,-2,0,0,2,312,252,HOLD
+Packed,Case,end protector 390,guard,390,0,0,2,312,252,HOLD
+Packed,S01,base and feet,shell,21,10,8,110,190,2,HOLD
+Packed,S01,roof guard,shell,21,10,136,110,190,2,HOLD
+Packed,S01,Control,pcb,24,12,15,104,186,2,HOLD
+Packed,S01,logic ADC and jaw isolation,logic,26,14,10.500000,100,180,4.500000,HOLD
+Packed,S01,coil gate guard and monitors,logic,26,14,17,100,90,6,HOLD
+Packed,S01,vetoes isolation and clock,logic,26,113,17,100,79,6,HOLD
+Packed,S01,Power,pcb,45,12,88,83,186,2,HOLD
+Packed,S01,Power front ear,pcb,24,12,88,21,94,2,HOLD
+Packed,S01,Power rear ear,pcb,24,119,88,21,79,2,HOLD
+Packed,S01,Power low profile drive,logic,25,18,86,102,86,2,HOLD
+Packed,S01,S0 bezel and travel,guard,23,9,26,32,18,59,HOLD
+Packed,S01,S0 3120 H7,relay,26,27,31,25,34,46,HOLD
+Packed,S01,X3120-U J101 wired lugs,relay,25,61,28,27,45,51,HOLD
+Packed,S01,selector travel plus solder,guard,57,9,58,20,45,27,HOLD
+Packed,S01,guarded JBAT J102 J103 J9680,force,79,9,58,49,45,27,HOLD
+Packed,S01,gasketed door hinge and screw,guard,55,9,24,57,7,33,HOLD
+Packed,S01,F501 FEC and boot,fuse,58,16,28,24,59,25,HOLD
+Packed,S01,F1101 FEC and boot,fuse,86,16,28,24,59,25,HOLD
+Packed,S01,J104 tabs and closed-door proofs,wire,57,75,26,54,12,29,HOLD
+Packed,S01,F9671 covered 3AB,fuse,114,13,28,13,55,12,HOLD
+Packed,S01,F9673 covered 3AB,fuse,114,13,42,13,40,12,HOLD
+Packed,S01,aux two-wire fanout,wire,113,68,27,10,45,27,HOLD
+Packed,S01,charge + and spreader,hot,57,56,55,54,29,16,HOLD
+Packed,S01,charge - and spreader,hot,57,56,71,54,29,15,HOLD
+Packed,S01,R414 and spreader,hot,57,88,26,54,29,16,HOLD
+Packed,S01,R9683 and spreader,hot,57,88,42,54,29,16,HOLD
+Packed,S01,FIRE and spreader,hot,57,88,58,54,29,16,HOLD
+Packed,S01,fused charge,fuse,57,89,74,53,13,12,HOLD
+Packed,S01,raw fire and reverse harness,wire,112,55,56,15,61,29,HOLD
+Packed,S01,A P1,force,20,122,32,22,10,11,HOLD
+Packed,S01,A P2,force,20,137,32,22,10,11,HOLD
+Packed,S01,A S1-12,signal,20,150,25,16,14,25,HOLD
+Packed,S01,A C1-4,signal,20,166,27,7,15,21,HOLD
+Packed,S01,A health latch,lock,20,106,34,8,7,9,HOLD
+Packed,S01,A end latch,lock,20,195,34,14,6,9,HOLD
+Packed,S01,A role 1,lock,20,182,27,6,12,9,HOLD
+Packed,S01,A role 2,lock,20,182,40,6,12,9,HOLD
+Packed,S01,A key and guide,lock,20,113,33,12,9,12,HOLD
+Packed,S01,A anti-legacy wall,shell,20,86,66,1,41,20,HOLD
+Packed,S01,B P1,force,110,122,32,22,10,11,HOLD
+Packed,S01,B P2,force,110,137,32,22,10,11,HOLD
+Packed,S01,B S1-12,signal,116,150,25,16,14,25,HOLD
+Packed,S01,B C1-4,signal,125,166,27,7,15,21,HOLD
+Packed,S01,B health latch,lock,124,106,34,8,7,9,HOLD
+Packed,S01,B end latch,lock,118,195,34,14,6,9,HOLD
+Packed,S01,B role 1,lock,117,182,27,15,12,9,HOLD
+Packed,S01,B role 2,lock,117,182,40,15,12,9,HOLD
+Packed,S01,B key and guide,lock,124,113,33,8,9,12,HOLD
+Packed,S01,B anti-legacy wall,shell,131,86,66,1,41,20,HOLD
+Packed,S01,P1 through and tee,force,42,123,32,68,8,11,HOLD
+Packed,S01,P2 through and tee,force,42,138,32,68,8,11,HOLD
+Packed,S01,series LEDs and paired through,signal,36,151,36,80,12,10,HOLD
+Packed,S01,C-pair and floating reference,signal,27,170,36,98,7,10,HOLD
+Packed,S01,ISO5 EC2SA,bias,40,180,23,24,11,13,HOLD
+Packed,S01,RUN A EC2SA,bias,65,180,23,24,11,13,HOLD
+Packed,S01,RUN B EC2SA,bias,90,180,23,24,11,13,HOLD
+Packed,S01,CAN test G6K,relay,43,165,23,12,8,7,HOLD
+Packed,S01,clock test G6K,relay,57,165,23,12,8,7,HOLD
+Packed,S01,U707 U1801 taps and arm,logic,40,148,23,70,16,6,HOLD
+Packed,S01,P2 and C4 cold test reserve,sense,45,118,23,61,25,7,HOLD
+Packed,S01,K501 G9EJH,relay,25,120,51,30,34,37,HOLD
+Packed,S01,K502 G9EJH,relay,56,120,51,30,34,37,HOLD
+Packed,S01,K8101 P G2R,relay,25,157,57,15,32,31,HOLD
+Packed,S01,K8101 N G2R,relay,40,157,57,15,32,31,HOLD
+Packed,S01,K401 G2R,relay,55,157,57,15,32,31,HOLD
+Packed,S01,K402 G2R,relay,70,157,57,15,32,31,HOLD
+Packed,S01,launch 2700 uF 1,can,89,119,56,18,18,32,HOLD
+Packed,S01,launch 2700 uF 2,can,109,119,56,18,18,32,HOLD
+Packed,S01,CQB50W8-36S12N,bias,88,139,69,40,59,19,HOLD
+Packed,S01,brick air and thermal seat,air,88,139,52,40,59,17,HOLD
+Packed,S01,S0 inlet,air,20,9,28,3,18,55,HOLD
+Packed,S01,S0 wash,air,20,27,28,5,59,55,HOLD
+Packed,S01,S0 wash rear,air,21,86,28,4,20,55,HOLD
+Packed,S01,S0 transfer,air,21,106,47,8,13,36,HOLD
+Packed,S01,fuse inlet,air,55,9,58,2,18,26,HOLD
+Packed,S01,fuse wash,air,53,27,28,4,79,56,HOLD
+Packed,S01,fuse transfer,air,45,106,47,12,11,28,HOLD
+Packed,S01,S0 intake bypass,air,29,106,47,16,13,71,HOLD
+Packed,S01,interboard lands and separation,wire,57,104,75,54,14,11,HOLD
+Packed,S01,L501 AGP2923,mag,25,76,90,20,30,28,HOLD
+Packed,S01,L502 AGP2923,mag,46,76,90,20,30,28,HOLD
+Packed,S01,C502 + collar + vent,can,69,56,90,28,65,17,HOLD
+Packed,S01,C502 open exhaust,air,69,121,90,28,10,17,HOLD
+Packed,S01,Q401 TO220,switch,25,13,90,12,10,27,HOLD
+Packed,S01,Q402 TO220,switch,38,13,90,12,10,27,HOLD
+Packed,S01,Q90007 TO220,switch,51,13,90,12,10,27,HOLD
+Packed,S01,Q90008 TO220,switch,64,13,90,12,10,27,HOLD
+Packed,S01,Q90009 TO220,switch,77,13,90,12,10,27,HOLD
+Packed,S01,Q90010 TO220,switch,25,25,90,12,10,27,HOLD
+Packed,S01,D501 TO220,switch,38,25,90,12,10,27,HOLD
+Packed,S01,D503 TO220,switch,51,25,90,12,10,27,HOLD
+Packed,S01,D504 TO220,switch,64,25,90,12,10,27,HOLD
+Packed,S01,launch LTO 1,hot,93,14,90,21,10,28,HOLD
+Packed,S01,launch LTO 2,hot,93,26,90,21,10,28,HOLD
+Packed,S01,C552,can,99,44,90,13,14,25,HOLD
+Packed,S01,C553,can,113,44,90,13,14,25,HOLD
+Packed,S01,C554,can,99,70,90,13,14,25,HOLD
+Packed,S01,C555,can,113,70,90,13,14,25,HOLD
+Packed,S01,primary 1,can,99,96,90,13,14,25,HOLD
+Packed,S01,primary 2,can,113,96,90,13,14,25,HOLD
+Packed,S01,front gate and snubbers,logic,25,38,90,63,16,7,HOLD
+Packed,S01,phase bridge Kelvin and C chips,switch,25,56,90,40,19,7,HOLD
+Packed,S01,auxiliary power and raw veto,logic,25,134,90,102,41,12,HOLD
+Packed,S01,lower return to suction,air,25,119,104,40,13,14,HOLD
+Packed,S01,gate bucks and fan proof,logic,99,112,90,28,20,12,HOLD
+Packed,S01,isolated transfer plate,metal,25,13,118,102,118,3,HOLD
+Packed,S01,fin field,fins,25,13,121,102,118,15,HOLD
+Packed,S01,suction manifold,air,25,132,104,102,46,32,HOLD
+Packed,S01,9GA0412P6G001,fan,55,178,93,42,22,42,HOLD
+Packed,S02,base and feet,shell,133,10,8,110,190,2,HOLD
+Packed,S02,roof guard,shell,133,10,136,110,190,2,HOLD
+Packed,S02,Control,pcb,136,12,15,104,186,2,HOLD
+Packed,S02,logic ADC and jaw isolation,logic,138,14,10.500000,100,180,4.500000,HOLD
+Packed,S02,coil gate guard and monitors,logic,138,14,17,100,90,6,HOLD
+Packed,S02,vetoes isolation and clock,logic,138,113,17,100,79,6,HOLD
+Packed,S02,Power,pcb,157,12,88,83,186,2,HOLD
+Packed,S02,Power front ear,pcb,136,12,88,21,94,2,HOLD
+Packed,S02,Power rear ear,pcb,136,119,88,21,79,2,HOLD
+Packed,S02,Power low profile drive,logic,137,18,86,102,86,2,HOLD
+Packed,S02,S0 bezel and travel,guard,135,9,26,32,18,59,HOLD
+Packed,S02,S0 3120 H7,relay,138,27,31,25,34,46,HOLD
+Packed,S02,X3120-U J101 wired lugs,relay,137,61,28,27,45,51,HOLD
+Packed,S02,selector travel plus solder,guard,169,9,58,20,45,27,HOLD
+Packed,S02,guarded JBAT J102 J103 J9680,force,191,9,58,49,45,27,HOLD
+Packed,S02,gasketed door hinge and screw,guard,167,9,24,57,7,33,HOLD
+Packed,S02,F501 FEC and boot,fuse,170,16,28,24,59,25,HOLD
+Packed,S02,F1101 FEC and boot,fuse,198,16,28,24,59,25,HOLD
+Packed,S02,J104 tabs and closed-door proofs,wire,169,75,26,54,12,29,HOLD
+Packed,S02,F9671 covered 3AB,fuse,226,13,28,13,55,12,HOLD
+Packed,S02,F9673 covered 3AB,fuse,226,13,42,13,40,12,HOLD
+Packed,S02,aux two-wire fanout,wire,225,68,27,10,45,27,HOLD
+Packed,S02,charge + and spreader,hot,169,56,55,54,29,16,HOLD
+Packed,S02,charge - and spreader,hot,169,56,71,54,29,15,HOLD
+Packed,S02,R414 and spreader,hot,169,88,26,54,29,16,HOLD
+Packed,S02,R9683 and spreader,hot,169,88,42,54,29,16,HOLD
+Packed,S02,FIRE and spreader,hot,169,88,58,54,29,16,HOLD
+Packed,S02,fused charge,fuse,169,89,74,53,13,12,HOLD
+Packed,S02,raw fire and reverse harness,wire,224,55,56,15,61,29,HOLD
+Packed,S02,A P1,force,132,122,32,22,10,11,HOLD
+Packed,S02,A P2,force,132,137,32,22,10,11,HOLD
+Packed,S02,A S1-12,signal,132,150,25,16,14,25,HOLD
+Packed,S02,A C1-4,signal,132,166,27,7,15,21,HOLD
+Packed,S02,A health latch,lock,132,106,34,8,7,9,HOLD
+Packed,S02,A end latch,lock,132,195,34,14,6,9,HOLD
+Packed,S02,A role 1,lock,132,182,27,6,12,9,HOLD
+Packed,S02,A role 2,lock,132,182,40,6,12,9,HOLD
+Packed,S02,A key and guide,lock,132,113,33,12,9,12,HOLD
+Packed,S02,A anti-legacy wall,shell,132,86,66,1,41,20,HOLD
+Packed,S02,B P1,force,222,122,32,22,10,11,HOLD
+Packed,S02,B P2,force,222,137,32,22,10,11,HOLD
+Packed,S02,B S1-12,signal,228,150,25,16,14,25,HOLD
+Packed,S02,B C1-4,signal,237,166,27,7,15,21,HOLD
+Packed,S02,B health latch,lock,236,106,34,8,7,9,HOLD
+Packed,S02,B end latch,lock,230,195,34,14,6,9,HOLD
+Packed,S02,B role 1,lock,229,182,27,15,12,9,HOLD
+Packed,S02,B role 2,lock,229,182,40,15,12,9,HOLD
+Packed,S02,B key and guide,lock,236,113,33,8,9,12,HOLD
+Packed,S02,B anti-legacy wall,shell,243,86,66,1,41,20,HOLD
+Packed,S02,P1 through and tee,force,154,123,32,68,8,11,HOLD
+Packed,S02,P2 through and tee,force,154,138,32,68,8,11,HOLD
+Packed,S02,series LEDs and paired through,signal,148,151,36,80,12,10,HOLD
+Packed,S02,C-pair and floating reference,signal,139,170,36,98,7,10,HOLD
+Packed,S02,ISO5 EC2SA,bias,152,180,23,24,11,13,HOLD
+Packed,S02,RUN A EC2SA,bias,177,180,23,24,11,13,HOLD
+Packed,S02,RUN B EC2SA,bias,202,180,23,24,11,13,HOLD
+Packed,S02,CAN test G6K,relay,155,165,23,12,8,7,HOLD
+Packed,S02,clock test G6K,relay,169,165,23,12,8,7,HOLD
+Packed,S02,U707 U1801 taps and arm,logic,152,148,23,70,16,6,HOLD
+Packed,S02,P2 and C4 cold test reserve,sense,157,118,23,61,25,7,HOLD
+Packed,S02,K501 G9EJH,relay,137,120,51,30,34,37,HOLD
+Packed,S02,K502 G9EJH,relay,168,120,51,30,34,37,HOLD
+Packed,S02,K8101 P G2R,relay,137,157,57,15,32,31,HOLD
+Packed,S02,K8101 N G2R,relay,152,157,57,15,32,31,HOLD
+Packed,S02,K401 G2R,relay,167,157,57,15,32,31,HOLD
+Packed,S02,K402 G2R,relay,182,157,57,15,32,31,HOLD
+Packed,S02,launch 2700 uF 1,can,201,119,56,18,18,32,HOLD
+Packed,S02,launch 2700 uF 2,can,221,119,56,18,18,32,HOLD
+Packed,S02,CQB50W8-36S12N,bias,200,139,69,40,59,19,HOLD
+Packed,S02,brick air and thermal seat,air,200,139,52,40,59,17,HOLD
+Packed,S02,S0 inlet,air,132,9,28,3,18,55,HOLD
+Packed,S02,S0 wash,air,132,27,28,5,59,55,HOLD
+Packed,S02,S0 wash rear,air,133,86,28,4,20,55,HOLD
+Packed,S02,S0 transfer,air,133,106,47,8,13,36,HOLD
+Packed,S02,fuse inlet,air,167,9,58,2,18,26,HOLD
+Packed,S02,fuse wash,air,165,27,28,4,79,56,HOLD
+Packed,S02,fuse transfer,air,157,106,47,12,11,28,HOLD
+Packed,S02,S0 intake bypass,air,141,106,47,16,13,71,HOLD
+Packed,S02,interboard lands and separation,wire,169,104,75,54,14,11,HOLD
+Packed,S02,L501 AGP2923,mag,137,76,90,20,30,28,HOLD
+Packed,S02,L502 AGP2923,mag,158,76,90,20,30,28,HOLD
+Packed,S02,C502 + collar + vent,can,181,56,90,28,65,17,HOLD
+Packed,S02,C502 open exhaust,air,181,121,90,28,10,17,HOLD
+Packed,S02,Q401 TO220,switch,137,13,90,12,10,27,HOLD
+Packed,S02,Q402 TO220,switch,150,13,90,12,10,27,HOLD
+Packed,S02,Q90007 TO220,switch,163,13,90,12,10,27,HOLD
+Packed,S02,Q90008 TO220,switch,176,13,90,12,10,27,HOLD
+Packed,S02,Q90009 TO220,switch,189,13,90,12,10,27,HOLD
+Packed,S02,Q90010 TO220,switch,137,25,90,12,10,27,HOLD
+Packed,S02,D501 TO220,switch,150,25,90,12,10,27,HOLD
+Packed,S02,D503 TO220,switch,163,25,90,12,10,27,HOLD
+Packed,S02,D504 TO220,switch,176,25,90,12,10,27,HOLD
+Packed,S02,launch LTO 1,hot,205,14,90,21,10,28,HOLD
+Packed,S02,launch LTO 2,hot,205,26,90,21,10,28,HOLD
+Packed,S02,C552,can,211,44,90,13,14,25,HOLD
+Packed,S02,C553,can,225,44,90,13,14,25,HOLD
+Packed,S02,C554,can,211,70,90,13,14,25,HOLD
+Packed,S02,C555,can,225,70,90,13,14,25,HOLD
+Packed,S02,primary 1,can,211,96,90,13,14,25,HOLD
+Packed,S02,primary 2,can,225,96,90,13,14,25,HOLD
+Packed,S02,front gate and snubbers,logic,137,38,90,63,16,7,HOLD
+Packed,S02,phase bridge Kelvin and C chips,switch,137,56,90,40,19,7,HOLD
+Packed,S02,auxiliary power and raw veto,logic,137,134,90,102,41,12,HOLD
+Packed,S02,lower return to suction,air,137,119,104,40,13,14,HOLD
+Packed,S02,gate bucks and fan proof,logic,211,112,90,28,20,12,HOLD
+Packed,S02,isolated transfer plate,metal,137,13,118,102,118,3,HOLD
+Packed,S02,fin field,fins,137,13,121,102,118,15,HOLD
+Packed,S02,suction manifold,air,137,132,104,102,46,32,HOLD
+Packed,S02,9GA0412P6G001,fan,167,178,93,42,22,42,HOLD
+Packed,S03,base and feet,shell,245,10,8,110,190,2,HOLD
+Packed,S03,roof guard,shell,245,10,136,110,190,2,HOLD
+Packed,S03,Control,pcb,248,12,15,104,186,2,HOLD
+Packed,S03,logic ADC and jaw isolation,logic,250,14,10.500000,100,180,4.500000,HOLD
+Packed,S03,coil gate guard and monitors,logic,250,14,17,100,90,6,HOLD
+Packed,S03,vetoes isolation and clock,logic,250,113,17,100,79,6,HOLD
+Packed,S03,Power,pcb,269,12,88,83,186,2,HOLD
+Packed,S03,Power front ear,pcb,248,12,88,21,94,2,HOLD
+Packed,S03,Power rear ear,pcb,248,119,88,21,79,2,HOLD
+Packed,S03,Power low profile drive,logic,249,18,86,102,86,2,HOLD
+Packed,S03,S0 bezel and travel,guard,247,9,26,32,18,59,HOLD
+Packed,S03,S0 3120 H7,relay,250,27,31,25,34,46,HOLD
+Packed,S03,X3120-U J101 wired lugs,relay,249,61,28,27,45,51,HOLD
+Packed,S03,selector travel plus solder,guard,281,9,58,20,45,27,HOLD
+Packed,S03,guarded JBAT J102 J103 J9680,force,303,9,58,49,45,27,HOLD
+Packed,S03,gasketed door hinge and screw,guard,279,9,24,57,7,33,HOLD
+Packed,S03,F501 FEC and boot,fuse,282,16,28,24,59,25,HOLD
+Packed,S03,F1101 FEC and boot,fuse,310,16,28,24,59,25,HOLD
+Packed,S03,J104 tabs and closed-door proofs,wire,281,75,26,54,12,29,HOLD
+Packed,S03,F9671 covered 3AB,fuse,338,13,28,13,55,12,HOLD
+Packed,S03,F9673 covered 3AB,fuse,338,13,42,13,40,12,HOLD
+Packed,S03,aux two-wire fanout,wire,337,68,27,10,45,27,HOLD
+Packed,S03,charge + and spreader,hot,281,56,55,54,29,16,HOLD
+Packed,S03,charge - and spreader,hot,281,56,71,54,29,15,HOLD
+Packed,S03,R414 and spreader,hot,281,88,26,54,29,16,HOLD
+Packed,S03,R9683 and spreader,hot,281,88,42,54,29,16,HOLD
+Packed,S03,FIRE and spreader,hot,281,88,58,54,29,16,HOLD
+Packed,S03,fused charge,fuse,281,89,74,53,13,12,HOLD
+Packed,S03,raw fire and reverse harness,wire,336,55,56,15,61,29,HOLD
+Packed,S03,A P1,force,244,122,32,22,10,11,HOLD
+Packed,S03,A P2,force,244,137,32,22,10,11,HOLD
+Packed,S03,A S1-12,signal,244,150,25,16,14,25,HOLD
+Packed,S03,A C1-4,signal,244,166,27,7,15,21,HOLD
+Packed,S03,A health latch,lock,244,106,34,8,7,9,HOLD
+Packed,S03,A end latch,lock,244,195,34,14,6,9,HOLD
+Packed,S03,A role 1,lock,244,182,27,6,12,9,HOLD
+Packed,S03,A role 2,lock,244,182,40,6,12,9,HOLD
+Packed,S03,A key and guide,lock,244,113,33,12,9,12,HOLD
+Packed,S03,A anti-legacy wall,shell,244,86,66,1,41,20,HOLD
+Packed,S03,B P1,force,334,122,32,22,10,11,HOLD
+Packed,S03,B P2,force,334,137,32,22,10,11,HOLD
+Packed,S03,B S1-12,signal,340,150,25,16,14,25,HOLD
+Packed,S03,B C1-4,signal,349,166,27,7,15,21,HOLD
+Packed,S03,B health latch,lock,348,106,34,8,7,9,HOLD
+Packed,S03,B end latch,lock,342,195,34,14,6,9,HOLD
+Packed,S03,B role 1,lock,341,182,27,15,12,9,HOLD
+Packed,S03,B role 2,lock,341,182,40,15,12,9,HOLD
+Packed,S03,B key and guide,lock,348,113,33,8,9,12,HOLD
+Packed,S03,B anti-legacy wall,shell,355,86,66,1,41,20,HOLD
+Packed,S03,P1 through and tee,force,266,123,32,68,8,11,HOLD
+Packed,S03,P2 through and tee,force,266,138,32,68,8,11,HOLD
+Packed,S03,series LEDs and paired through,signal,260,151,36,80,12,10,HOLD
+Packed,S03,C-pair and floating reference,signal,251,170,36,98,7,10,HOLD
+Packed,S03,ISO5 EC2SA,bias,264,180,23,24,11,13,HOLD
+Packed,S03,RUN A EC2SA,bias,289,180,23,24,11,13,HOLD
+Packed,S03,RUN B EC2SA,bias,314,180,23,24,11,13,HOLD
+Packed,S03,CAN test G6K,relay,267,165,23,12,8,7,HOLD
+Packed,S03,clock test G6K,relay,281,165,23,12,8,7,HOLD
+Packed,S03,U707 U1801 taps and arm,logic,264,148,23,70,16,6,HOLD
+Packed,S03,P2 and C4 cold test reserve,sense,269,118,23,61,25,7,HOLD
+Packed,S03,K501 G9EJH,relay,249,120,51,30,34,37,HOLD
+Packed,S03,K502 G9EJH,relay,280,120,51,30,34,37,HOLD
+Packed,S03,K8101 P G2R,relay,249,157,57,15,32,31,HOLD
+Packed,S03,K8101 N G2R,relay,264,157,57,15,32,31,HOLD
+Packed,S03,K401 G2R,relay,279,157,57,15,32,31,HOLD
+Packed,S03,K402 G2R,relay,294,157,57,15,32,31,HOLD
+Packed,S03,launch 2700 uF 1,can,313,119,56,18,18,32,HOLD
+Packed,S03,launch 2700 uF 2,can,333,119,56,18,18,32,HOLD
+Packed,S03,CQB50W8-36S12N,bias,312,139,69,40,59,19,HOLD
+Packed,S03,brick air and thermal seat,air,312,139,52,40,59,17,HOLD
+Packed,S03,S0 inlet,air,244,9,28,3,18,55,HOLD
+Packed,S03,S0 wash,air,244,27,28,5,59,55,HOLD
+Packed,S03,S0 wash rear,air,245,86,28,4,20,55,HOLD
+Packed,S03,S0 transfer,air,245,106,47,8,13,36,HOLD
+Packed,S03,fuse inlet,air,279,9,58,2,18,26,HOLD
+Packed,S03,fuse wash,air,277,27,28,4,79,56,HOLD
+Packed,S03,fuse transfer,air,269,106,47,12,11,28,HOLD
+Packed,S03,S0 intake bypass,air,253,106,47,16,13,71,HOLD
+Packed,S03,interboard lands and separation,wire,281,104,75,54,14,11,HOLD
+Packed,S03,L501 AGP2923,mag,249,76,90,20,30,28,HOLD
+Packed,S03,L502 AGP2923,mag,270,76,90,20,30,28,HOLD
+Packed,S03,C502 + collar + vent,can,293,56,90,28,65,17,HOLD
+Packed,S03,C502 open exhaust,air,293,121,90,28,10,17,HOLD
+Packed,S03,Q401 TO220,switch,249,13,90,12,10,27,HOLD
+Packed,S03,Q402 TO220,switch,262,13,90,12,10,27,HOLD
+Packed,S03,Q90007 TO220,switch,275,13,90,12,10,27,HOLD
+Packed,S03,Q90008 TO220,switch,288,13,90,12,10,27,HOLD
+Packed,S03,Q90009 TO220,switch,301,13,90,12,10,27,HOLD
+Packed,S03,Q90010 TO220,switch,249,25,90,12,10,27,HOLD
+Packed,S03,D501 TO220,switch,262,25,90,12,10,27,HOLD
+Packed,S03,D503 TO220,switch,275,25,90,12,10,27,HOLD
+Packed,S03,D504 TO220,switch,288,25,90,12,10,27,HOLD
+Packed,S03,launch LTO 1,hot,317,14,90,21,10,28,HOLD
+Packed,S03,launch LTO 2,hot,317,26,90,21,10,28,HOLD
+Packed,S03,C552,can,323,44,90,13,14,25,HOLD
+Packed,S03,C553,can,337,44,90,13,14,25,HOLD
+Packed,S03,C554,can,323,70,90,13,14,25,HOLD
+Packed,S03,C555,can,337,70,90,13,14,25,HOLD
+Packed,S03,primary 1,can,323,96,90,13,14,25,HOLD
+Packed,S03,primary 2,can,337,96,90,13,14,25,HOLD
+Packed,S03,front gate and snubbers,logic,249,38,90,63,16,7,HOLD
+Packed,S03,phase bridge Kelvin and C chips,switch,249,56,90,40,19,7,HOLD
+Packed,S03,auxiliary power and raw veto,logic,249,134,90,102,41,12,HOLD
+Packed,S03,lower return to suction,air,249,119,104,40,13,14,HOLD
+Packed,S03,gate bucks and fan proof,logic,323,112,90,28,20,12,HOLD
+Packed,S03,isolated transfer plate,metal,249,13,118,102,118,3,HOLD
+Packed,S03,fin field,fins,249,13,121,102,118,15,HOLD
+Packed,S03,suction manifold,air,249,132,104,102,46,32,HOLD
+Packed,S03,9GA0412P6G001,fan,279,178,93,42,22,42,HOLD
+Packed,Key,Cap P1 blind,shell,356,122,32,8,10,11,HOLD
+Packed,Key,Cap P2 blind,shell,356,137,32,8,10,11,HOLD
+Packed,Key,Cap S1-12,signal,356,150,25,16,14,25,HOLD
+Packed,Key,Cap C1-4,signal,356,166,27,7,15,21,HOLD
+Packed,Key,Cap health latch,lock,356,106,34,8,7,9,HOLD
+Packed,Key,Cap end latch,lock,356,195,34,14,6,9,HOLD
+Packed,Key,Cap role 1,lock,356,182,27,6,12,9,HOLD
+Packed,Key,Cap role 2,lock,356,182,40,6,12,9,HOLD
+Packed,Key,Cap key and guide,lock,356,113,33,12,9,12,HOLD
+Packed,Key,Cap anti-legacy wall,shell,356,86,66,1,41,20,HOLD
+Packed,Key,termination and TX fold,signal,372,146,23,9,44,32,HOLD
+Packed,Key,trapped key mechanism,lock,358,25,60,21,157,21,HOLD
+Packed,Key,guarded handle,shell,358,20,92,21,167,26,HOLD
+Packed,DC,guarded chassis,shell,10,215,8,362,88,3,HOLD
+Packed,DC,bank and shunt carrier,pcb,12,218,14,173,82,2,HOLD
+Packed,DC,C2101 LLS1K103,can,12,262,16,38,38,54,HOLD
+Packed,DC,vent and restraint 1,air,12,262,70,38,38,10,HOLD
+Packed,DC,"F2111, bleed and test",fuse,130,290,16,54,10,13,HOLD
+Packed,DC,C2102 LLS1K103,can,12,223,16,38,38,54,HOLD
+Packed,DC,vent and restraint 2,air,12,223,70,38,38,10,HOLD
+Packed,DC,"F2112, bleed and test",fuse,130,280,16,54,10,13,HOLD
+Packed,DC,C2103 LLS1K103,can,51,262,16,38,38,54,HOLD
+Packed,DC,vent and restraint 3,air,51,262,70,38,38,10,HOLD
+Packed,DC,"F2113, bleed and test",fuse,130,270,16,54,10,13,HOLD
+Packed,DC,C2104 LLS1K103,can,51,223,16,38,38,54,HOLD
+Packed,DC,vent and restraint 4,air,51,223,70,38,38,10,HOLD
+Packed,DC,"F2114, bleed and test",fuse,130,260,16,54,10,13,HOLD
+Packed,DC,C2105 LLS1K103,can,90,262,16,38,38,54,HOLD
+Packed,DC,vent and restraint 5,air,90,262,70,38,38,10,HOLD
+Packed,DC,"F2115, bleed and test",fuse,130,250,16,54,10,13,HOLD
+Packed,DC,C2106 LLS1K103,can,90,223,16,38,38,54,HOLD
+Packed,DC,vent and restraint 6,air,90,223,70,38,38,10,HOLD
+Packed,DC,"F2116, bleed and test",fuse,130,240,16,54,10,13,HOLD
+Packed,DC,INV P1,force,130,214,32,10,22,11,HOLD
+Packed,DC,INV P2,force,145,214,32,10,22,11,HOLD
+Packed,DC,INV S1-12,signal,158,214,25,14,16,25,HOLD
+Packed,DC,INV C1-4,signal,174,214,27,15,7,21,HOLD
+Packed,DC,INV health latch,lock,114,214,34,7,8,9,HOLD
+Packed,DC,INV end latch,lock,203,214,34,6,14,9,HOLD
+Packed,DC,INV role 1,lock,190,214,27,12,6,9,HOLD
+Packed,DC,INV role 2,lock,190,214,40,12,6,9,HOLD
+Packed,DC,INV key and guide,lock,121,214,33,9,8,12,HOLD
+Packed,DC,INV anti-legacy wall,shell,94,214,66,41,1,20,HOLD
+Packed,DC,F2101 sense taps and cover,fuse,131,231,51,24,67,27,HOLD
+Packed,DC,F2401 sense taps and cover,fuse,158,231,51,24,67,27,HOLD
+Packed,DC,shunts and copper,force,130,241,31,56,57,16,HOLD
+Packed,DC,auxiliary converter,bias,190,257,19,61,41,18,HOLD
+Packed,DC,lower rails and remote sense,logic,190,232,19,61,23,17,HOLD
+Packed,DC,primary can 1,can,193,283,39,14,14,26,HOLD
+Packed,DC,primary can 2,can,193,267,39,14,14,26,HOLD
+Packed,DC,isolated CAN supply,bias,193,235,39,12,25,14,HOLD
+Packed,DC,F2501 and eFuse,fuse,210,237,39,15,60,15,HOLD
+Packed,DC,G9EN including lugs,relay,255,232,12,47,67,68,HOLD
+Packed,DC,strain relief and 130 mm leads,wire,236,218,12,132,13,68,HOLD
+Packed,DC,DC BLANK PE variants and lock,guard,307,234,13,63,65,65,HOLD
+Packed,DC,control and isolation,pcb,12,218,81,353,82,2,HOLD
+Packed,DC,endpoint ADC MCU CAN and strobes,logic,14,220,83,96,78,13,HOLD
+Packed,DC,driver banks and pickups,logic,113,220,83,46,78,6,HOLD
+Packed,DC,Q bank 1,switch,117,281,89,15,15,5,HOLD
+Packed,DC,Q bank 2,switch,117,263,89,15,15,5,HOLD
+Packed,DC,Q bank 3,switch,117,245,89,15,15,5,HOLD
+Packed,DC,Q bank 4,switch,117,227,89,15,15,5,HOLD
+Packed,DC,Q bank 5,switch,134,281,89,15,15,5,HOLD
+Packed,DC,Q bank 6,switch,134,263,89,15,15,5,HOLD
+Packed,DC,Q bank 7,switch,134,245,89,15,15,5,HOLD
+Packed,DC,Q bank 8,switch,134,227,89,15,15,5,HOLD
+Packed,DC,split MOS sinks,metal,116,222,94,41,75,23,HOLD
+Packed,DC,R2401,hot,162,279,83,14,19,32,HOLD
+Packed,DC,K2101 P,relay,181,263,83,32,34,36,HOLD
+Packed,DC,R2404,hot,162,259,83,14,19,32,HOLD
+Packed,DC,K2101 N,relay,181,226,83,32,34,36,HOLD
+Packed,DC,drain A,hot,162,239,83,14,19,32,HOLD
+Packed,DC,K2402 pre,relay,215,263,83,32,34,36,HOLD
+Packed,DC,drain B,hot,162,219,83,14,19,32,HOLD
+Packed,DC,K2403 bypass,relay,215,226,83,32,34,36,HOLD
+Packed,DC,terminal paths and probe guards,wire,253,220,83,63,79,30,HOLD
+Packed,DC,heated plenum,air,317,220,83,29,79,35,HOLD
+Packed,DC,fin and exhaust channel,fins,14,220,120,333,79,15,HOLD
+Packed,DC,9GA0412P6G001,fan,349,239,93,22,42,42,HOLD
+Packed,OEM,locked cradle and feet,shell,8,10,142,264,144,4,HOLD
+Packed,OEM,NTS-450-148GFCI,oem,23,16,147,212,132,58,HOLD
+Packed,OEM,DC right angle boots,wire,8,19,147,15,120,58,HOLD
+Packed,OEM,guarded plug and PE,force,235,17,147,37,67,55,HOLD
+Packed,OEM,GFCI access blank and switch,guard,235,86,147,37,62,55,HOLD
+Packed,OEM,lock and registration,lock,16,12,206,246,12,9,HOLD
+Packed,OEM,remote witness and strain relief,sense,18,138,206,236,13,10,HOLD
+Packed,AC,insulated AC guard,shell,275,9,142,102,146,3,HOLD
+Packed,AC,DIN rail and end stops,metal,277,17,146,41,132,7,HOLD
+Packed,AC,ABB SU202M-C6,relay,279,25,153,37,114,71,HOLD
+Packed,AC,trip handle and lock,guard,278,37,224,39,85,16,HOLD
+Packed,AC,wire and lug barrier,guard,318,11,146,3,142,94,HOLD
+Packed,AC,isolated AC metering,pcb,322,12,151,53,140,2,HOLD
+Packed,AC,KAC1 SFS2,relay,326,14,153,44,15,28,HOLD
+Packed,AC,KAC2 SFS2,relay,326,30,153,44,15,28,HOLD
+Packed,AC,K90002 SFS2,relay,326,46,153,44,15,28,HOLD
+Packed,AC,K90004 SFS2,relay,326,62,153,44,15,28,HOLD
+Packed,AC,AMC3330 1,sense,323,83,153,23,14,7,HOLD
+Packed,AC,AMC3330 2,sense,348,83,153,23,14,7,HOLD
+Packed,AC,AMC3330 3,sense,323,99,153,23,14,7,HOLD
+Packed,AC,AMC3330 4,sense,348,99,153,23,14,7,HOLD
+Packed,AC,AMC3330 5,sense,323,115,153,23,14,7,HOLD
+Packed,AC,AMC3330 6,sense,348,115,153,23,14,7,HOLD
+Packed,AC,Hall 1,sense,323,134,153,23,16,7,HOLD
+Packed,AC,Hall 2,sense,348,134,153,23,16,7,HOLD
+Packed,AC,RMS comparators and low side,logic,323,13,146,50,138,5,HOLD
+Packed,AC,guarded outlet,guard,323,12,186,52,52,53,HOLD
+Packed,AC,PE stud and permanent bond,force,324,67,189,49,32,23,HOLD
+Packed,AC,emergency stop and dead tests,lock,323,103,182,52,49,55,HOLD
+Packed,AC,U-bends and support,wire,323,78,162,51,74,16,HOLD
+Packed,T01,lead divider and restraint,shell,8,162,142,362,134,1,HOLD
+Packed,T01,positive jaw and keeper,pos,12,165,144,116,54,30,HOLD
+Packed,T01,negative jaw and keeper,neg,12,239,144,116,54,30,HOLD
+Packed,T01,0314020 and covered holder,fuse,59,220,149,54,15,17,HOLD
+Packed,T01,locked plug key boot and gland,guard,323,204,144,46,50,31,HOLD
+Packed,T02,lead divider and restraint,shell,8,162,176,362,134,1,HOLD
+Packed,T02,positive jaw and keeper,pos,12,165,178,116,54,30,HOLD
+Packed,T02,negative jaw and keeper,neg,12,239,178,116,54,30,HOLD
+Packed,T02,0314020 and covered holder,fuse,59,220,183,54,15,17,HOLD
+Packed,T02,locked plug key boot and gland,guard,323,204,178,46,50,31,HOLD
+Packed,T03,lead divider and restraint,shell,8,162,210,362,134,1,HOLD
+Packed,T03,positive jaw and keeper,pos,12,165,212,116,54,30,HOLD
+Packed,T03,negative jaw and keeper,neg,12,239,212,116,54,30,HOLD
+Packed,T03,0314020 and covered holder,fuse,59,220,217,54,15,17,HOLD
+Packed,T03,locked plug key boot and gland,guard,323,204,212,46,50,31,HOLD
+Packed,Case,AC duct separator,guard,8,8,226,238,148,2,HOLD
+Packed,Case,cord keeper,guard,8,8,240,238,148,4,HOLD
+Packed,Case,outlet and appliance cable turn,wire,251,8,218,21,148,26,HOLD
+Deployed,Case,side 0,shell,-1600,0,3,3,312,246,HOLD
+Deployed,Case,side 387,shell,-1213,0,3,3,312,246,HOLD
+Deployed,Case,end 0,shell,-1597,0,3,384,3,246,HOLD
+Deployed,Case,end 309,shell,-1597,309,3,384,3,246,HOLD
+Deployed,Case,skin 0,shell,-1600,0,0,390,312,3,HOLD
+Deployed,Case,skin 249,shell,-1600,0,249,390,312,3,HOLD
+Deployed,Case,rub rail 3,guard,-1597,3,3,5,306,246,HOLD
+Deployed,Case,rub rail 382,guard,-1218,3,3,5,306,246,HOLD
+Deployed,Case,crush strip 3,guard,-1592,3,3,374,5,246,HOLD
+Deployed,Case,crush strip 304,guard,-1592,304,3,374,5,246,HOLD
+Deployed,Case,pad 3,guard,-1592,8,3,374,296,5,HOLD
+Deployed,Case,pad 244,guard,-1592,8,244,374,296,5,HOLD
+Deployed,Case,deck and liners,metal,-1592,8,138,374,296,4,HOLD
+Deployed,Case,A travel blank,guard,-1592,8,8,12,194,130,HOLD
+Deployed,Case,DC travel blank,guard,-1592,202,8,370,12,130,HOLD
+Deployed,Case,tray fasteners and lock,lock,-1230,162,142,12,134,102,HOLD
+Deployed,Case,transverse rib,metal,-1592,156,142,374,6,102,HOLD
+Deployed,Case,tray end clamp,guard,-1592,296,142,362,8,102,HOLD
+Deployed,Case,draw catch 24,lock,-1576,-8,159,30,8,69,HOLD
+Deployed,Case,hinge 24,metal,-1576,312,191,30,6,16,HOLD
+Deployed,Case,foot 24 24,guard,-1576,24,-4,30,30,4,HOLD
+Deployed,Case,foot 24 258,guard,-1576,258,-4,30,30,4,HOLD
+Deployed,Case,draw catch 336,lock,-1264,-8,159,30,8,69,HOLD
+Deployed,Case,hinge 336,metal,-1264,312,191,30,6,16,HOLD
+Deployed,Case,foot 336 24,guard,-1264,24,-4,30,30,4,HOLD
+Deployed,Case,foot 336 258,guard,-1264,258,-4,30,30,4,HOLD
+Deployed,Case,folded strap and anchors,lock,-1488.000000,0,252,166,38,10,HOLD
+Deployed,Case,lock hasp,lock,-1421.000000,-10,170,32,10,69,HOLD
+Deployed,Case,end protector -2,guard,-1602,0,0,2,312,252,HOLD
+Deployed,Case,end protector 390,guard,-1210,0,0,2,312,252,HOLD
+Deployed,T01,lead divider and restraint,shell,-1592,162,142,362,134,1,HOLD
+Deployed,S01,base and feet,shell,91,2,0,110,190,2,HOLD
+Deployed,S01,roof guard,shell,91,2,128,110,190,2,HOLD
+Deployed,S01,Control,pcb,94,4,7,104,186,2,HOLD
+Deployed,S01,logic ADC and jaw isolation,logic,96,6,2.500000,100,180,4.500000,HOLD
+Deployed,S01,coil gate guard and monitors,logic,96,6,9,100,90,6,HOLD
+Deployed,S01,vetoes isolation and clock,logic,96,105,9,100,79,6,HOLD
+Deployed,S01,Power,pcb,115,4,80,83,186,2,HOLD
+Deployed,S01,Power front ear,pcb,94,4,80,21,94,2,HOLD
+Deployed,S01,Power rear ear,pcb,94,111,80,21,79,2,HOLD
+Deployed,S01,Power low profile drive,logic,95,10,78,102,86,2,HOLD
+Deployed,S01,S0 bezel and travel,guard,93,1,18,32,18,59,HOLD
+Deployed,S01,S0 3120 H7,relay,96,19,23,25,34,46,HOLD
+Deployed,S01,X3120-U J101 wired lugs,relay,95,53,20,27,45,51,HOLD
+Deployed,S01,selector travel plus solder,guard,127,1,50,20,45,27,HOLD
+Deployed,S01,guarded JBAT J102 J103 J9680,force,149,1,50,49,45,27,HOLD
+Deployed,S01,gasketed door hinge and screw,guard,125,1,16,57,7,33,HOLD
+Deployed,S01,F501 FEC and boot,fuse,128,8,20,24,59,25,HOLD
+Deployed,S01,F1101 FEC and boot,fuse,156,8,20,24,59,25,HOLD
+Deployed,S01,J104 tabs and closed-door proofs,wire,127,67,18,54,12,29,HOLD
+Deployed,S01,F9671 covered 3AB,fuse,184,5,20,13,55,12,HOLD
+Deployed,S01,F9673 covered 3AB,fuse,184,5,34,13,40,12,HOLD
+Deployed,S01,aux two-wire fanout,wire,183,60,19,10,45,27,HOLD
+Deployed,S01,charge + and spreader,hot,127,48,47,54,29,16,HOLD
+Deployed,S01,charge - and spreader,hot,127,48,63,54,29,15,HOLD
+Deployed,S01,R414 and spreader,hot,127,80,18,54,29,16,HOLD
+Deployed,S01,R9683 and spreader,hot,127,80,34,54,29,16,HOLD
+Deployed,S01,FIRE and spreader,hot,127,80,50,54,29,16,HOLD
+Deployed,S01,fused charge,fuse,127,81,66,53,13,12,HOLD
+Deployed,S01,raw fire and reverse harness,wire,182,47,48,15,61,29,HOLD
+Deployed,S01,A P1,force,90,114,24,22,10,11,HOLD
+Deployed,S01,A P2,force,90,129,24,22,10,11,HOLD
+Deployed,S01,A S1-12,signal,90,142,17,16,14,25,HOLD
+Deployed,S01,A C1-4,signal,90,158,19,7,15,21,HOLD
+Deployed,S01,A health latch,lock,90,98,26,8,7,9,HOLD
+Deployed,S01,A end latch,lock,90,187,26,14,6,9,HOLD
+Deployed,S01,A role 1,lock,90,174,19,6,12,9,HOLD
+Deployed,S01,A role 2,lock,90,174,32,6,12,9,HOLD
+Deployed,S01,A key and guide,lock,90,105,25,12,9,12,HOLD
+Deployed,S01,A anti-legacy wall,shell,90,78,58,1,41,20,HOLD
+Deployed,S01,B P1,force,180,114,24,22,10,11,HOLD
+Deployed,S01,B P2,force,180,129,24,22,10,11,HOLD
+Deployed,S01,B S1-12,signal,186,142,17,16,14,25,HOLD
+Deployed,S01,B C1-4,signal,195,158,19,7,15,21,HOLD
+Deployed,S01,B health latch,lock,194,98,26,8,7,9,HOLD
+Deployed,S01,B end latch,lock,188,187,26,14,6,9,HOLD
+Deployed,S01,B role 1,lock,187,174,19,15,12,9,HOLD
+Deployed,S01,B role 2,lock,187,174,32,15,12,9,HOLD
+Deployed,S01,B key and guide,lock,194,105,25,8,9,12,HOLD
+Deployed,S01,B anti-legacy wall,shell,201,78,58,1,41,20,HOLD
+Deployed,S01,P1 through and tee,force,112,115,24,68,8,11,HOLD
+Deployed,S01,P2 through and tee,force,112,130,24,68,8,11,HOLD
+Deployed,S01,series LEDs and paired through,signal,106,143,28,80,12,10,HOLD
+Deployed,S01,C-pair and floating reference,signal,97,162,28,98,7,10,HOLD
+Deployed,S01,ISO5 EC2SA,bias,110,172,15,24,11,13,HOLD
+Deployed,S01,RUN A EC2SA,bias,135,172,15,24,11,13,HOLD
+Deployed,S01,RUN B EC2SA,bias,160,172,15,24,11,13,HOLD
+Deployed,S01,CAN test G6K,relay,113,157,15,12,8,7,HOLD
+Deployed,S01,clock test G6K,relay,127,157,15,12,8,7,HOLD
+Deployed,S01,U707 U1801 taps and arm,logic,110,140,15,70,16,6,HOLD
+Deployed,S01,P2 and C4 cold test reserve,sense,115,110,15,61,25,7,HOLD
+Deployed,S01,K501 G9EJH,relay,95,112,43,30,34,37,HOLD
+Deployed,S01,K502 G9EJH,relay,126,112,43,30,34,37,HOLD
+Deployed,S01,K8101 P G2R,relay,95,149,49,15,32,31,HOLD
+Deployed,S01,K8101 N G2R,relay,110,149,49,15,32,31,HOLD
+Deployed,S01,K401 G2R,relay,125,149,49,15,32,31,HOLD
+Deployed,S01,K402 G2R,relay,140,149,49,15,32,31,HOLD
+Deployed,S01,launch 2700 uF 1,can,159,111,48,18,18,32,HOLD
+Deployed,S01,launch 2700 uF 2,can,179,111,48,18,18,32,HOLD
+Deployed,S01,CQB50W8-36S12N,bias,158,131,61,40,59,19,HOLD
+Deployed,S01,brick air and thermal seat,air,158,131,44,40,59,17,HOLD
+Deployed,S01,S0 inlet,air,90,1,20,3,18,55,HOLD
+Deployed,S01,S0 wash,air,90,19,20,5,59,55,HOLD
+Deployed,S01,S0 wash rear,air,91,78,20,4,20,55,HOLD
+Deployed,S01,S0 transfer,air,91,98,39,8,13,36,HOLD
+Deployed,S01,fuse inlet,air,125,1,50,2,18,26,HOLD
+Deployed,S01,fuse wash,air,123,19,20,4,79,56,HOLD
+Deployed,S01,fuse transfer,air,115,98,39,12,11,28,HOLD
+Deployed,S01,S0 intake bypass,air,99,98,39,16,13,71,HOLD
+Deployed,S01,interboard lands and separation,wire,127,96,67,54,14,11,HOLD
+Deployed,S01,L501 AGP2923,mag,95,68,82,20,30,28,HOLD
+Deployed,S01,L502 AGP2923,mag,116,68,82,20,30,28,HOLD
+Deployed,S01,C502 + collar + vent,can,139,48,82,28,65,17,HOLD
+Deployed,S01,C502 open exhaust,air,139,113,82,28,10,17,HOLD
+Deployed,S01,Q401 TO220,switch,95,5,82,12,10,27,HOLD
+Deployed,S01,Q402 TO220,switch,108,5,82,12,10,27,HOLD
+Deployed,S01,Q90007 TO220,switch,121,5,82,12,10,27,HOLD
+Deployed,S01,Q90008 TO220,switch,134,5,82,12,10,27,HOLD
+Deployed,S01,Q90009 TO220,switch,147,5,82,12,10,27,HOLD
+Deployed,S01,Q90010 TO220,switch,95,17,82,12,10,27,HOLD
+Deployed,S01,D501 TO220,switch,108,17,82,12,10,27,HOLD
+Deployed,S01,D503 TO220,switch,121,17,82,12,10,27,HOLD
+Deployed,S01,D504 TO220,switch,134,17,82,12,10,27,HOLD
+Deployed,S01,launch LTO 1,hot,163,6,82,21,10,28,HOLD
+Deployed,S01,launch LTO 2,hot,163,18,82,21,10,28,HOLD
+Deployed,S01,C552,can,169,36,82,13,14,25,HOLD
+Deployed,S01,C553,can,183,36,82,13,14,25,HOLD
+Deployed,S01,C554,can,169,62,82,13,14,25,HOLD
+Deployed,S01,C555,can,183,62,82,13,14,25,HOLD
+Deployed,S01,primary 1,can,169,88,82,13,14,25,HOLD
+Deployed,S01,primary 2,can,183,88,82,13,14,25,HOLD
+Deployed,S01,front gate and snubbers,logic,95,30,82,63,16,7,HOLD
+Deployed,S01,phase bridge Kelvin and C chips,switch,95,48,82,40,19,7,HOLD
+Deployed,S01,auxiliary power and raw veto,logic,95,126,82,102,41,12,HOLD
+Deployed,S01,lower return to suction,air,95,111,96,40,13,14,HOLD
+Deployed,S01,gate bucks and fan proof,logic,169,104,82,28,20,12,HOLD
+Deployed,S01,isolated transfer plate,metal,95,5,110,102,118,3,HOLD
+Deployed,S01,fin field,fins,95,5,113,102,118,15,HOLD
+Deployed,S01,suction manifold,air,95,124,96,102,46,32,HOLD
+Deployed,S01,9GA0412P6G001,fan,125,170,85,42,22,42,HOLD
+Deployed,T01,locked plug key boot and gland,guard,148,-45,50,50,46,31,HOLD
+Deployed,T01,positive jaw and keeper,pos,-29.000000,-567.690324,2,54,116,30,HOLD
+Deployed,T01,0314020 and covered holder,fuse,-45.000000,-520.690324,7,15,54,17,HOLD
+Deployed,T01,negative jaw and keeper,neg,91.000000,-635.798813,2,54,116,30,HOLD
+Deployed,T02,lead divider and restraint,shell,-1592,162,176,362,134,1,HOLD
+Deployed,S02,base and feet,shell,203,2,0,110,190,2,HOLD
+Deployed,S02,roof guard,shell,203,2,128,110,190,2,HOLD
+Deployed,S02,Control,pcb,206,4,7,104,186,2,HOLD
+Deployed,S02,logic ADC and jaw isolation,logic,208,6,2.500000,100,180,4.500000,HOLD
+Deployed,S02,coil gate guard and monitors,logic,208,6,9,100,90,6,HOLD
+Deployed,S02,vetoes isolation and clock,logic,208,105,9,100,79,6,HOLD
+Deployed,S02,Power,pcb,227,4,80,83,186,2,HOLD
+Deployed,S02,Power front ear,pcb,206,4,80,21,94,2,HOLD
+Deployed,S02,Power rear ear,pcb,206,111,80,21,79,2,HOLD
+Deployed,S02,Power low profile drive,logic,207,10,78,102,86,2,HOLD
+Deployed,S02,S0 bezel and travel,guard,205,1,18,32,18,59,HOLD
+Deployed,S02,S0 3120 H7,relay,208,19,23,25,34,46,HOLD
+Deployed,S02,X3120-U J101 wired lugs,relay,207,53,20,27,45,51,HOLD
+Deployed,S02,selector travel plus solder,guard,239,1,50,20,45,27,HOLD
+Deployed,S02,guarded JBAT J102 J103 J9680,force,261,1,50,49,45,27,HOLD
+Deployed,S02,gasketed door hinge and screw,guard,237,1,16,57,7,33,HOLD
+Deployed,S02,F501 FEC and boot,fuse,240,8,20,24,59,25,HOLD
+Deployed,S02,F1101 FEC and boot,fuse,268,8,20,24,59,25,HOLD
+Deployed,S02,J104 tabs and closed-door proofs,wire,239,67,18,54,12,29,HOLD
+Deployed,S02,F9671 covered 3AB,fuse,296,5,20,13,55,12,HOLD
+Deployed,S02,F9673 covered 3AB,fuse,296,5,34,13,40,12,HOLD
+Deployed,S02,aux two-wire fanout,wire,295,60,19,10,45,27,HOLD
+Deployed,S02,charge + and spreader,hot,239,48,47,54,29,16,HOLD
+Deployed,S02,charge - and spreader,hot,239,48,63,54,29,15,HOLD
+Deployed,S02,R414 and spreader,hot,239,80,18,54,29,16,HOLD
+Deployed,S02,R9683 and spreader,hot,239,80,34,54,29,16,HOLD
+Deployed,S02,FIRE and spreader,hot,239,80,50,54,29,16,HOLD
+Deployed,S02,fused charge,fuse,239,81,66,53,13,12,HOLD
+Deployed,S02,raw fire and reverse harness,wire,294,47,48,15,61,29,HOLD
+Deployed,S02,A P1,force,202,114,24,22,10,11,HOLD
+Deployed,S02,A P2,force,202,129,24,22,10,11,HOLD
+Deployed,S02,A S1-12,signal,202,142,17,16,14,25,HOLD
+Deployed,S02,A C1-4,signal,202,158,19,7,15,21,HOLD
+Deployed,S02,A health latch,lock,202,98,26,8,7,9,HOLD
+Deployed,S02,A end latch,lock,202,187,26,14,6,9,HOLD
+Deployed,S02,A role 1,lock,202,174,19,6,12,9,HOLD
+Deployed,S02,A role 2,lock,202,174,32,6,12,9,HOLD
+Deployed,S02,A key and guide,lock,202,105,25,12,9,12,HOLD
+Deployed,S02,A anti-legacy wall,shell,202,78,58,1,41,20,HOLD
+Deployed,S02,B P1,force,292,114,24,22,10,11,HOLD
+Deployed,S02,B P2,force,292,129,24,22,10,11,HOLD
+Deployed,S02,B S1-12,signal,298,142,17,16,14,25,HOLD
+Deployed,S02,B C1-4,signal,307,158,19,7,15,21,HOLD
+Deployed,S02,B health latch,lock,306,98,26,8,7,9,HOLD
+Deployed,S02,B end latch,lock,300,187,26,14,6,9,HOLD
+Deployed,S02,B role 1,lock,299,174,19,15,12,9,HOLD
+Deployed,S02,B role 2,lock,299,174,32,15,12,9,HOLD
+Deployed,S02,B key and guide,lock,306,105,25,8,9,12,HOLD
+Deployed,S02,B anti-legacy wall,shell,313,78,58,1,41,20,HOLD
+Deployed,S02,P1 through and tee,force,224,115,24,68,8,11,HOLD
+Deployed,S02,P2 through and tee,force,224,130,24,68,8,11,HOLD
+Deployed,S02,series LEDs and paired through,signal,218,143,28,80,12,10,HOLD
+Deployed,S02,C-pair and floating reference,signal,209,162,28,98,7,10,HOLD
+Deployed,S02,ISO5 EC2SA,bias,222,172,15,24,11,13,HOLD
+Deployed,S02,RUN A EC2SA,bias,247,172,15,24,11,13,HOLD
+Deployed,S02,RUN B EC2SA,bias,272,172,15,24,11,13,HOLD
+Deployed,S02,CAN test G6K,relay,225,157,15,12,8,7,HOLD
+Deployed,S02,clock test G6K,relay,239,157,15,12,8,7,HOLD
+Deployed,S02,U707 U1801 taps and arm,logic,222,140,15,70,16,6,HOLD
+Deployed,S02,P2 and C4 cold test reserve,sense,227,110,15,61,25,7,HOLD
+Deployed,S02,K501 G9EJH,relay,207,112,43,30,34,37,HOLD
+Deployed,S02,K502 G9EJH,relay,238,112,43,30,34,37,HOLD
+Deployed,S02,K8101 P G2R,relay,207,149,49,15,32,31,HOLD
+Deployed,S02,K8101 N G2R,relay,222,149,49,15,32,31,HOLD
+Deployed,S02,K401 G2R,relay,237,149,49,15,32,31,HOLD
+Deployed,S02,K402 G2R,relay,252,149,49,15,32,31,HOLD
+Deployed,S02,launch 2700 uF 1,can,271,111,48,18,18,32,HOLD
+Deployed,S02,launch 2700 uF 2,can,291,111,48,18,18,32,HOLD
+Deployed,S02,CQB50W8-36S12N,bias,270,131,61,40,59,19,HOLD
+Deployed,S02,brick air and thermal seat,air,270,131,44,40,59,17,HOLD
+Deployed,S02,S0 inlet,air,202,1,20,3,18,55,HOLD
+Deployed,S02,S0 wash,air,202,19,20,5,59,55,HOLD
+Deployed,S02,S0 wash rear,air,203,78,20,4,20,55,HOLD
+Deployed,S02,S0 transfer,air,203,98,39,8,13,36,HOLD
+Deployed,S02,fuse inlet,air,237,1,50,2,18,26,HOLD
+Deployed,S02,fuse wash,air,235,19,20,4,79,56,HOLD
+Deployed,S02,fuse transfer,air,227,98,39,12,11,28,HOLD
+Deployed,S02,S0 intake bypass,air,211,98,39,16,13,71,HOLD
+Deployed,S02,interboard lands and separation,wire,239,96,67,54,14,11,HOLD
+Deployed,S02,L501 AGP2923,mag,207,68,82,20,30,28,HOLD
+Deployed,S02,L502 AGP2923,mag,228,68,82,20,30,28,HOLD
+Deployed,S02,C502 + collar + vent,can,251,48,82,28,65,17,HOLD
+Deployed,S02,C502 open exhaust,air,251,113,82,28,10,17,HOLD
+Deployed,S02,Q401 TO220,switch,207,5,82,12,10,27,HOLD
+Deployed,S02,Q402 TO220,switch,220,5,82,12,10,27,HOLD
+Deployed,S02,Q90007 TO220,switch,233,5,82,12,10,27,HOLD
+Deployed,S02,Q90008 TO220,switch,246,5,82,12,10,27,HOLD
+Deployed,S02,Q90009 TO220,switch,259,5,82,12,10,27,HOLD
+Deployed,S02,Q90010 TO220,switch,207,17,82,12,10,27,HOLD
+Deployed,S02,D501 TO220,switch,220,17,82,12,10,27,HOLD
+Deployed,S02,D503 TO220,switch,233,17,82,12,10,27,HOLD
+Deployed,S02,D504 TO220,switch,246,17,82,12,10,27,HOLD
+Deployed,S02,launch LTO 1,hot,275,6,82,21,10,28,HOLD
+Deployed,S02,launch LTO 2,hot,275,18,82,21,10,28,HOLD
+Deployed,S02,C552,can,281,36,82,13,14,25,HOLD
+Deployed,S02,C553,can,295,36,82,13,14,25,HOLD
+Deployed,S02,C554,can,281,62,82,13,14,25,HOLD
+Deployed,S02,C555,can,295,62,82,13,14,25,HOLD
+Deployed,S02,primary 1,can,281,88,82,13,14,25,HOLD
+Deployed,S02,primary 2,can,295,88,82,13,14,25,HOLD
+Deployed,S02,front gate and snubbers,logic,207,30,82,63,16,7,HOLD
+Deployed,S02,phase bridge Kelvin and C chips,switch,207,48,82,40,19,7,HOLD
+Deployed,S02,auxiliary power and raw veto,logic,207,126,82,102,41,12,HOLD
+Deployed,S02,lower return to suction,air,207,111,96,40,13,14,HOLD
+Deployed,S02,gate bucks and fan proof,logic,281,104,82,28,20,12,HOLD
+Deployed,S02,isolated transfer plate,metal,207,5,110,102,118,3,HOLD
+Deployed,S02,fin field,fins,207,5,113,102,118,15,HOLD
+Deployed,S02,suction manifold,air,207,124,96,102,46,32,HOLD
+Deployed,S02,9GA0412P6G001,fan,237,170,85,42,22,42,HOLD
+Deployed,T02,locked plug key boot and gland,guard,260,-45,50,50,46,31,HOLD
+Deployed,T02,positive jaw and keeper,pos,198.000000,-636.149087,2,54,116,30,HOLD
+Deployed,T02,0314020 and covered holder,fuse,182.000000,-589.149087,7,15,54,17,HOLD
+Deployed,T02,negative jaw and keeper,neg,318.000000,-636.149087,2,54,116,30,HOLD
+Deployed,T03,lead divider and restraint,shell,-1592,162,210,362,134,1,HOLD
+Deployed,S03,base and feet,shell,315,2,0,110,190,2,HOLD
+Deployed,S03,roof guard,shell,315,2,128,110,190,2,HOLD
+Deployed,S03,Control,pcb,318,4,7,104,186,2,HOLD
+Deployed,S03,logic ADC and jaw isolation,logic,320,6,2.500000,100,180,4.500000,HOLD
+Deployed,S03,coil gate guard and monitors,logic,320,6,9,100,90,6,HOLD
+Deployed,S03,vetoes isolation and clock,logic,320,105,9,100,79,6,HOLD
+Deployed,S03,Power,pcb,339,4,80,83,186,2,HOLD
+Deployed,S03,Power front ear,pcb,318,4,80,21,94,2,HOLD
+Deployed,S03,Power rear ear,pcb,318,111,80,21,79,2,HOLD
+Deployed,S03,Power low profile drive,logic,319,10,78,102,86,2,HOLD
+Deployed,S03,S0 bezel and travel,guard,317,1,18,32,18,59,HOLD
+Deployed,S03,S0 3120 H7,relay,320,19,23,25,34,46,HOLD
+Deployed,S03,X3120-U J101 wired lugs,relay,319,53,20,27,45,51,HOLD
+Deployed,S03,selector travel plus solder,guard,351,1,50,20,45,27,HOLD
+Deployed,S03,guarded JBAT J102 J103 J9680,force,373,1,50,49,45,27,HOLD
+Deployed,S03,gasketed door hinge and screw,guard,349,1,16,57,7,33,HOLD
+Deployed,S03,F501 FEC and boot,fuse,352,8,20,24,59,25,HOLD
+Deployed,S03,F1101 FEC and boot,fuse,380,8,20,24,59,25,HOLD
+Deployed,S03,J104 tabs and closed-door proofs,wire,351,67,18,54,12,29,HOLD
+Deployed,S03,F9671 covered 3AB,fuse,408,5,20,13,55,12,HOLD
+Deployed,S03,F9673 covered 3AB,fuse,408,5,34,13,40,12,HOLD
+Deployed,S03,aux two-wire fanout,wire,407,60,19,10,45,27,HOLD
+Deployed,S03,charge + and spreader,hot,351,48,47,54,29,16,HOLD
+Deployed,S03,charge - and spreader,hot,351,48,63,54,29,15,HOLD
+Deployed,S03,R414 and spreader,hot,351,80,18,54,29,16,HOLD
+Deployed,S03,R9683 and spreader,hot,351,80,34,54,29,16,HOLD
+Deployed,S03,FIRE and spreader,hot,351,80,50,54,29,16,HOLD
+Deployed,S03,fused charge,fuse,351,81,66,53,13,12,HOLD
+Deployed,S03,raw fire and reverse harness,wire,406,47,48,15,61,29,HOLD
+Deployed,S03,A P1,force,314,114,24,22,10,11,HOLD
+Deployed,S03,A P2,force,314,129,24,22,10,11,HOLD
+Deployed,S03,A S1-12,signal,314,142,17,16,14,25,HOLD
+Deployed,S03,A C1-4,signal,314,158,19,7,15,21,HOLD
+Deployed,S03,A health latch,lock,314,98,26,8,7,9,HOLD
+Deployed,S03,A end latch,lock,314,187,26,14,6,9,HOLD
+Deployed,S03,A role 1,lock,314,174,19,6,12,9,HOLD
+Deployed,S03,A role 2,lock,314,174,32,6,12,9,HOLD
+Deployed,S03,A key and guide,lock,314,105,25,12,9,12,HOLD
+Deployed,S03,A anti-legacy wall,shell,314,78,58,1,41,20,HOLD
+Deployed,S03,B P1,force,404,114,24,22,10,11,HOLD
+Deployed,S03,B P2,force,404,129,24,22,10,11,HOLD
+Deployed,S03,B S1-12,signal,410,142,17,16,14,25,HOLD
+Deployed,S03,B C1-4,signal,419,158,19,7,15,21,HOLD
+Deployed,S03,B health latch,lock,418,98,26,8,7,9,HOLD
+Deployed,S03,B end latch,lock,412,187,26,14,6,9,HOLD
+Deployed,S03,B role 1,lock,411,174,19,15,12,9,HOLD
+Deployed,S03,B role 2,lock,411,174,32,15,12,9,HOLD
+Deployed,S03,B key and guide,lock,418,105,25,8,9,12,HOLD
+Deployed,S03,B anti-legacy wall,shell,425,78,58,1,41,20,HOLD
+Deployed,S03,P1 through and tee,force,336,115,24,68,8,11,HOLD
+Deployed,S03,P2 through and tee,force,336,130,24,68,8,11,HOLD
+Deployed,S03,series LEDs and paired through,signal,330,143,28,80,12,10,HOLD
+Deployed,S03,C-pair and floating reference,signal,321,162,28,98,7,10,HOLD
+Deployed,S03,ISO5 EC2SA,bias,334,172,15,24,11,13,HOLD
+Deployed,S03,RUN A EC2SA,bias,359,172,15,24,11,13,HOLD
+Deployed,S03,RUN B EC2SA,bias,384,172,15,24,11,13,HOLD
+Deployed,S03,CAN test G6K,relay,337,157,15,12,8,7,HOLD
+Deployed,S03,clock test G6K,relay,351,157,15,12,8,7,HOLD
+Deployed,S03,U707 U1801 taps and arm,logic,334,140,15,70,16,6,HOLD
+Deployed,S03,P2 and C4 cold test reserve,sense,339,110,15,61,25,7,HOLD
+Deployed,S03,K501 G9EJH,relay,319,112,43,30,34,37,HOLD
+Deployed,S03,K502 G9EJH,relay,350,112,43,30,34,37,HOLD
+Deployed,S03,K8101 P G2R,relay,319,149,49,15,32,31,HOLD
+Deployed,S03,K8101 N G2R,relay,334,149,49,15,32,31,HOLD
+Deployed,S03,K401 G2R,relay,349,149,49,15,32,31,HOLD
+Deployed,S03,K402 G2R,relay,364,149,49,15,32,31,HOLD
+Deployed,S03,launch 2700 uF 1,can,383,111,48,18,18,32,HOLD
+Deployed,S03,launch 2700 uF 2,can,403,111,48,18,18,32,HOLD
+Deployed,S03,CQB50W8-36S12N,bias,382,131,61,40,59,19,HOLD
+Deployed,S03,brick air and thermal seat,air,382,131,44,40,59,17,HOLD
+Deployed,S03,S0 inlet,air,314,1,20,3,18,55,HOLD
+Deployed,S03,S0 wash,air,314,19,20,5,59,55,HOLD
+Deployed,S03,S0 wash rear,air,315,78,20,4,20,55,HOLD
+Deployed,S03,S0 transfer,air,315,98,39,8,13,36,HOLD
+Deployed,S03,fuse inlet,air,349,1,50,2,18,26,HOLD
+Deployed,S03,fuse wash,air,347,19,20,4,79,56,HOLD
+Deployed,S03,fuse transfer,air,339,98,39,12,11,28,HOLD
+Deployed,S03,S0 intake bypass,air,323,98,39,16,13,71,HOLD
+Deployed,S03,interboard lands and separation,wire,351,96,67,54,14,11,HOLD
+Deployed,S03,L501 AGP2923,mag,319,68,82,20,30,28,HOLD
+Deployed,S03,L502 AGP2923,mag,340,68,82,20,30,28,HOLD
+Deployed,S03,C502 + collar + vent,can,363,48,82,28,65,17,HOLD
+Deployed,S03,C502 open exhaust,air,363,113,82,28,10,17,HOLD
+Deployed,S03,Q401 TO220,switch,319,5,82,12,10,27,HOLD
+Deployed,S03,Q402 TO220,switch,332,5,82,12,10,27,HOLD
+Deployed,S03,Q90007 TO220,switch,345,5,82,12,10,27,HOLD
+Deployed,S03,Q90008 TO220,switch,358,5,82,12,10,27,HOLD
+Deployed,S03,Q90009 TO220,switch,371,5,82,12,10,27,HOLD
+Deployed,S03,Q90010 TO220,switch,319,17,82,12,10,27,HOLD
+Deployed,S03,D501 TO220,switch,332,17,82,12,10,27,HOLD
+Deployed,S03,D503 TO220,switch,345,17,82,12,10,27,HOLD
+Deployed,S03,D504 TO220,switch,358,17,82,12,10,27,HOLD
+Deployed,S03,launch LTO 1,hot,387,6,82,21,10,28,HOLD
+Deployed,S03,launch LTO 2,hot,387,18,82,21,10,28,HOLD
+Deployed,S03,C552,can,393,36,82,13,14,25,HOLD
+Deployed,S03,C553,can,407,36,82,13,14,25,HOLD
+Deployed,S03,C554,can,393,62,82,13,14,25,HOLD
+Deployed,S03,C555,can,407,62,82,13,14,25,HOLD
+Deployed,S03,primary 1,can,393,88,82,13,14,25,HOLD
+Deployed,S03,primary 2,can,407,88,82,13,14,25,HOLD
+Deployed,S03,front gate and snubbers,logic,319,30,82,63,16,7,HOLD
+Deployed,S03,phase bridge Kelvin and C chips,switch,319,48,82,40,19,7,HOLD
+Deployed,S03,auxiliary power and raw veto,logic,319,126,82,102,41,12,HOLD
+Deployed,S03,lower return to suction,air,319,111,96,40,13,14,HOLD
+Deployed,S03,gate bucks and fan proof,logic,393,104,82,28,20,12,HOLD
+Deployed,S03,isolated transfer plate,metal,319,5,110,102,118,3,HOLD
+Deployed,S03,fin field,fins,319,5,113,102,118,15,HOLD
+Deployed,S03,suction manifold,air,319,124,96,102,46,32,HOLD
+Deployed,S03,9GA0412P6G001,fan,349,170,85,42,22,42,HOLD
+Deployed,T03,locked plug key boot and gland,guard,372,-45,50,50,46,31,HOLD
+Deployed,T03,positive jaw and keeper,pos,425.000000,-635.798813,2,54,116,30,HOLD
+Deployed,T03,0314020 and covered holder,fuse,409.000000,-588.798813,7,15,54,17,HOLD
+Deployed,T03,negative jaw and keeper,neg,545.000000,-567.690324,2,54,116,30,HOLD
+Deployed,Key,Cap P1 blind,shell,426,114,24,8,10,11,HOLD
+Deployed,Key,Cap P2 blind,shell,426,129,24,8,10,11,HOLD
+Deployed,Key,Cap S1-12,signal,426,142,17,16,14,25,HOLD
+Deployed,Key,Cap C1-4,signal,426,158,19,7,15,21,HOLD
+Deployed,Key,Cap health latch,lock,426,98,26,8,7,9,HOLD
+Deployed,Key,Cap end latch,lock,426,187,26,14,6,9,HOLD
+Deployed,Key,Cap role 1,lock,426,174,19,6,12,9,HOLD
+Deployed,Key,Cap role 2,lock,426,174,32,6,12,9,HOLD
+Deployed,Key,Cap key and guide,lock,426,105,25,12,9,12,HOLD
+Deployed,Key,Cap anti-legacy wall,shell,426,78,58,1,41,20,HOLD
+Deployed,Key,termination and TX fold,signal,442,138,15,9,44,32,HOLD
+Deployed,Key,trapped key mechanism,lock,428,17,52,21,157,21,HOLD
+Deployed,Key,guarded handle,shell,428,12,84,21,167,26,HOLD
+Deployed,DC,guarded chassis,shell,1,-6,0,88,362,3,HOLD
+Deployed,DC,bank and shunt carrier,pcb,4,-4,6,82,173,2,HOLD
+Deployed,DC,C2101 LLS1K103,can,4,-4,8,38,38,54,HOLD
+Deployed,DC,vent and restraint 1,air,4,-4,62,38,38,10,HOLD
+Deployed,DC,"F2111, bleed and test",fuse,4,114,8,10,54,13,HOLD
+Deployed,DC,C2102 LLS1K103,can,43,-4,8,38,38,54,HOLD
+Deployed,DC,vent and restraint 2,air,43,-4,62,38,38,10,HOLD
+Deployed,DC,"F2112, bleed and test",fuse,14,114,8,10,54,13,HOLD
+Deployed,DC,C2103 LLS1K103,can,4,35,8,38,38,54,HOLD
+Deployed,DC,vent and restraint 3,air,4,35,62,38,38,10,HOLD
+Deployed,DC,"F2113, bleed and test",fuse,24,114,8,10,54,13,HOLD
+Deployed,DC,C2104 LLS1K103,can,43,35,8,38,38,54,HOLD
+Deployed,DC,vent and restraint 4,air,43,35,62,38,38,10,HOLD
+Deployed,DC,"F2114, bleed and test",fuse,34,114,8,10,54,13,HOLD
+Deployed,DC,C2105 LLS1K103,can,4,74,8,38,38,54,HOLD
+Deployed,DC,vent and restraint 5,air,4,74,62,38,38,10,HOLD
+Deployed,DC,"F2115, bleed and test",fuse,44,114,8,10,54,13,HOLD
+Deployed,DC,C2106 LLS1K103,can,43,74,8,38,38,54,HOLD
+Deployed,DC,vent and restraint 6,air,43,74,62,38,38,10,HOLD
+Deployed,DC,"F2116, bleed and test",fuse,54,114,8,10,54,13,HOLD
+Deployed,DC,INV P1,force,68,114,24,22,10,11,HOLD
+Deployed,DC,INV P2,force,68,129,24,22,10,11,HOLD
+Deployed,DC,INV S1-12,signal,74,142,17,16,14,25,HOLD
+Deployed,DC,INV C1-4,signal,83,158,19,7,15,21,HOLD
+Deployed,DC,INV health latch,lock,82,98,26,8,7,9,HOLD
+Deployed,DC,INV end latch,lock,76,187,26,14,6,9,HOLD
+Deployed,DC,INV role 1,lock,84,174,19,6,12,9,HOLD
+Deployed,DC,INV role 2,lock,84,174,32,6,12,9,HOLD
+Deployed,DC,INV key and guide,lock,82,105,25,8,9,12,HOLD
+Deployed,DC,INV anti-legacy wall,shell,89,78,58,1,41,20,HOLD
+Deployed,DC,F2101 sense taps and cover,fuse,6,115,43,67,24,27,HOLD
+Deployed,DC,F2401 sense taps and cover,fuse,6,142,43,67,24,27,HOLD
+Deployed,DC,shunts and copper,force,6,114,23,57,56,16,HOLD
+Deployed,DC,auxiliary converter,bias,6,174,11,41,61,18,HOLD
+Deployed,DC,lower rails and remote sense,logic,49,174,11,23,61,17,HOLD
+Deployed,DC,primary can 1,can,7,177,31,14,14,26,HOLD
+Deployed,DC,primary can 2,can,23,177,31,14,14,26,HOLD
+Deployed,DC,isolated CAN supply,bias,44,177,31,25,12,14,HOLD
+Deployed,DC,F2501 and eFuse,fuse,7,194,31,60,15,15,HOLD
+Deployed,DC,G9EN including lugs,relay,5,239,4,67,47,68,HOLD
+Deployed,DC,strain relief and 130 mm leads,wire,73,220,4,13,132,68,HOLD
+Deployed,DC,DC BLANK PE variants and lock,guard,5,291,5,65,63,65,HOLD
+Deployed,DC,control and isolation,pcb,4,-4,73,82,353,2,HOLD
+Deployed,DC,endpoint ADC MCU CAN and strobes,logic,6,-2,75,78,96,13,HOLD
+Deployed,DC,driver banks and pickups,logic,6,97,75,78,46,6,HOLD
+Deployed,DC,Q bank 1,switch,8,101,81,15,15,5,HOLD
+Deployed,DC,Q bank 2,switch,26,101,81,15,15,5,HOLD
+Deployed,DC,Q bank 3,switch,44,101,81,15,15,5,HOLD
+Deployed,DC,Q bank 4,switch,62,101,81,15,15,5,HOLD
+Deployed,DC,Q bank 5,switch,8,118,81,15,15,5,HOLD
+Deployed,DC,Q bank 6,switch,26,118,81,15,15,5,HOLD
+Deployed,DC,Q bank 7,switch,44,118,81,15,15,5,HOLD
+Deployed,DC,Q bank 8,switch,62,118,81,15,15,5,HOLD
+Deployed,DC,split MOS sinks,metal,7,100,86,75,41,23,HOLD
+Deployed,DC,R2401,hot,6,146,75,19,14,32,HOLD
+Deployed,DC,K2101 P,relay,7,165,75,34,32,36,HOLD
+Deployed,DC,R2404,hot,26,146,75,19,14,32,HOLD
+Deployed,DC,K2101 N,relay,44,165,75,34,32,36,HOLD
+Deployed,DC,drain A,hot,46,146,75,19,14,32,HOLD
+Deployed,DC,K2402 pre,relay,7,199,75,34,32,36,HOLD
+Deployed,DC,drain B,hot,66,146,75,19,14,32,HOLD
+Deployed,DC,K2403 bypass,relay,44,199,75,34,32,36,HOLD
+Deployed,DC,terminal paths and probe guards,wire,5,237,75,79,63,30,HOLD
+Deployed,DC,heated plenum,air,5,301,75,79,29,35,HOLD
+Deployed,DC,fin and exhaust channel,fins,5,-2,112,79,333,15,HOLD
+Deployed,DC,9GA0412P6G001,fan,23,333,85,42,22,42,HOLD
+Deployed,OEM,locked cradle and feet,shell,-626,0,0,144,264,4,HOLD
+Deployed,OEM,NTS-450-148GFCI,oem,-620,37,5,132,212,58,HOLD
+Deployed,OEM,DC right angle boots,wire,-617,249,5,120,15,58,HOLD
+Deployed,OEM,guarded plug and PE,force,-619,0,5,67,37,55,HOLD
+Deployed,OEM,GFCI access blank and switch,guard,-550,0,5,62,37,55,HOLD
+Deployed,OEM,lock and registration,lock,-624,10,64,12,246,9,HOLD
+Deployed,OEM,remote witness and strain relief,sense,-498,18,64,13,236,10,HOLD
+Deployed,AC,insulated AC guard,shell,-1131,1,0,102,146,3,HOLD
+Deployed,AC,DIN rail and end stops,metal,-1129,9,4,41,132,7,HOLD
+Deployed,AC,ABB SU202M-C6,relay,-1127,17,11,37,114,71,HOLD
+Deployed,AC,trip handle and lock,guard,-1128,29,82,39,85,16,HOLD
+Deployed,AC,wire and lug barrier,guard,-1088,3,4,3,142,94,HOLD
+Deployed,AC,isolated AC metering,pcb,-1084,4,9,53,140,2,HOLD
+Deployed,AC,KAC1 SFS2,relay,-1080,6,11,44,15,28,HOLD
+Deployed,AC,KAC2 SFS2,relay,-1080,22,11,44,15,28,HOLD
+Deployed,AC,K90002 SFS2,relay,-1080,38,11,44,15,28,HOLD
+Deployed,AC,K90004 SFS2,relay,-1080,54,11,44,15,28,HOLD
+Deployed,AC,AMC3330 1,sense,-1083,75,11,23,14,7,HOLD
+Deployed,AC,AMC3330 2,sense,-1058,75,11,23,14,7,HOLD
+Deployed,AC,AMC3330 3,sense,-1083,91,11,23,14,7,HOLD
+Deployed,AC,AMC3330 4,sense,-1058,91,11,23,14,7,HOLD
+Deployed,AC,AMC3330 5,sense,-1083,107,11,23,14,7,HOLD
+Deployed,AC,AMC3330 6,sense,-1058,107,11,23,14,7,HOLD
+Deployed,AC,Hall 1,sense,-1083,126,11,23,16,7,HOLD
+Deployed,AC,Hall 2,sense,-1058,126,11,23,16,7,HOLD
+Deployed,AC,RMS comparators and low side,logic,-1083,5,4,50,138,5,HOLD
+Deployed,AC,guarded outlet,guard,-1083,4,44,52,52,53,HOLD
+Deployed,AC,PE stud and permanent bond,force,-1082,59,47,49,32,23,HOLD
+Deployed,AC,emergency stop and dead tests,lock,-1083,95,40,52,49,55,HOLD
+Deployed,AC,U-bends and support,wire,-1083,70,20,51,74,16,HOLD
+Deployed,Clear,NTS -150,air,-628,-150,0,148,150,130,HOLD
+Deployed,Clear,NTS 264,air,-628,264,0,148,150,130,HOLD
+Deployed,Clear,S01 discharge,air,90,194,0,112,150,130,HOLD
+Deployed,Clear,S02 discharge,air,202,194,0,112,150,130,HOLD
+Deployed,Clear,S03 discharge,air,314,194,0,112,150,130,HOLD
+Deployed,Clear,endpoint discharge,air,0,362,0,90,150,130,HOLD
+Deployed,Case,AC duct separator,guard,-1592,8,226,238,148,2,HOLD
+Deployed,Case,cord keeper,guard,-1592,8,240,238,148,4,HOLD
+Deployed,Case,outlet and appliance cable turn,wire,-1349,8,218,21,148,26,HOLD
+Nested,Fold,restraint,shell,0,0,0,208,164,1,HOLD
+Nested,Fold,positive jaw and keeper,pos,90.836026,2,2,116,54,30,HOLD
+Nested,Fold,negative jaw and keeper,neg,90.836026,108,2,116,54,30,HOLD
+Nested,Fold,pack boot,guard,105.166074,57,7,46,50,31,HOLD
+Nested,Fold,post fuse,fuse,152,57,6,54,15,17,HOLD

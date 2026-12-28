@@ -1,0 +1,229 @@
+Project,Ref,Compact_new,Reason
+Control,C741,0,J7451 V5 wired directly
+Control,C751,0,J7453 V3V3 wired directly
+Control,C8202,0,J670 protected 10.5 V class tap
+Control,D8200,0,J670 protected 10.5 V class tap
+Control,JP602,0,Existing open link
+Control,L702,0,J7451 V5 wired directly
+Control,L703,0,J7453 V3V3 wired directly
+Control,L8200,0,J670 protected 10.5 V class tap
+Control,R535,0,Existing open link
+Control,R546,0,Existing open link
+Control,R740,0,J7451 V5 wired directly
+Control,R741,0,J7451 V5 wired directly
+Control,R742,0,J7453 V3V3 wired directly
+Control,R743,0,J7453 V3V3 wired directly
+Control,R8200,0,J670 protected 10.5 V class tap
+Control,R8201,0,J670 protected 10.5 V class tap
+Control,R8202,0,J670 protected 10.5 V class tap
+Control,R8203,3,U8200 total error 0.05%
+Control,R8204,3,U8200 total error 0.40%
+Control,R8205,3,U8200 total error 0.05%
+Control,R8405,0,Existing open link
+Control,R8408,0,Existing open link
+Control,U702,0,J7451 V5 wired directly
+Control,U703,0,J7453 V3V3 wired directly
+Control,U8103,0,J670 protected 10.5 V class tap
+Cooling,C90196,0,Unheld SYS12 via F1401 and K90015 directly to U90170
+Cooling,C90222,0,Unheld SYS12 via F1401 and K90015 directly to U90170
+Cooling,C90223,0,Unheld SYS12 via F1401 and K90015 directly to U90170
+Cooling,C90224,0,Unheld SYS12 via F1401 and K90015 directly to U90170
+Cooling,C90225,0,Unheld SYS12 via F1401 and K90015 directly to U90170
+Cooling,C90226,0,Unheld SYS12 via F1401 and K90015 directly to U90170
+Cooling,C90227,0,Unheld SYS12 via F1401 and K90015 directly to U90170
+Cooling,C90228,0,Unheld SYS12 via F1401 and K90015 directly to U90170
+Cooling,D90011,0,Unheld SYS12 via F1401 and K90015 directly to U90170
+Cooling,L90011,0,Unheld SYS12 via F1401 and K90015 directly to U90170
+Cooling,Q90011,0,Unheld SYS12 via F1401 and K90015 directly to U90170
+Cooling,Q90012,0,Unheld SYS12 via F1401 and K90015 directly to U90170
+Cooling,R90204,0,Unheld SYS12 via F1401 and K90015 directly to U90170
+Cooling,R90322,0,Unheld SYS12 via F1401 and K90015 directly to U90170
+Cooling,R90323,0,Unheld SYS12 via F1401 and K90015 directly to U90170
+Cooling,R90324,0,Unheld SYS12 via F1401 and K90015 directly to U90170
+Cooling,R90325,0,Unheld SYS12 via F1401 and K90015 directly to U90170
+Cooling,R90326,0,Unheld SYS12 via F1401 and K90015 directly to U90170
+Cooling,R90327,0,Unheld SYS12 via F1401 and K90015 directly to U90170
+Cooling,R90328,0,Unheld SYS12 via F1401 and K90015 directly to U90170
+Cooling,R90329,0,Unheld SYS12 via F1401 and K90015 directly to U90170
+Cooling,R90330,0,Unheld SYS12 via F1401 and K90015 directly to U90170
+Cooling,R90339,0,Unheld SYS12 via F1401 and K90015 directly to U90170
+Cooling,R90346,0,Existing open link
+Cooling,U90145,0,Unheld SYS12 via F1401 and K90015 directly to U90170
+Disconnect,C90176,0,Replace input isolator with floating drive X9650
+Disconnect,C90177,0,Replace input isolator with floating drive X9650
+Disconnect,C90179,0,Replace input isolator with floating drive X9650
+Disconnect,C90180,0,Replace input isolator with floating drive X9650
+Disconnect,C90181,0,Replace input isolator with floating drive X9650
+Disconnect,C90191,0,Replace isolated tee driver with floating drive X9652
+Disconnect,C90192,0,Replace isolated tee driver with floating drive X9652
+Disconnect,C90193,0,Replace isolated tee driver with floating drive X9652
+Disconnect,C90194,0,Replace isolated tee driver with floating drive X9652
+Disconnect,C90195,0,Replace isolated tee driver with floating drive X9652
+Disconnect,K90011,0,Unswitched W9601 and T19 direct. Remove old command and feedback
+Disconnect,R90183,0,Replace input isolator with floating drive X9650
+Disconnect,R90186,0,Replace input isolator with floating drive X9650
+Disconnect,R90187,0,Replace input isolator with floating drive X9650
+Disconnect,R90188,0,Existing open link
+Disconnect,R90190,0,Existing open link
+Disconnect,R90196,0,Replace isolated tee driver with floating drive X9652
+Disconnect,R90198,0,Existing open link
+Disconnect,R90199,0,Replace isolated tee driver with floating drive X9652
+Disconnect,R90200,0,Replace isolated tee driver with floating drive X9652
+Disconnect,U90130,0,Replace input isolator with floating drive X9650
+Disconnect,U90131,0,Replace input isolator with floating drive X9650
+Disconnect,U90137,0,Replace isolated tee driver with floating drive X9652
+Disconnect,U90138,0,Replace isolated tee driver with floating drive X9652
+Front,JP401,0,Existing open link
+Front,R90170,0,Existing open link
+JawN,C901,0,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawN,C90148,0,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawN,C90149,0,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawN,C90150,0,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawN,C902,0,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawN,C903,0,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawN,C904,0,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawN,C905,0,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawN,C906,0,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawN,C907,0,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawN,C908,0,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawN,C909,0,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawN,C910,0,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawN,C911,0,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawN,C912,0,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawN,C913,0,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawN,C914,0,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawN,C915,0,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawN,C916,0,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawN,D901,0,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawN,D902,0,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawN,FB901,0,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawN,R901,0,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawN,R902,0,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawN,R903,0,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawN,R904,0,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawN,R905,0,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawN,R906,0,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawN,R907,0,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawN,R908,0,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawN,R909,0,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawN,R910,0,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawN,R911,0,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawN,R912,0,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawN,U901,0,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawN,U902,0,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawN,U903,0,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawN,U904,0,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawN,U905,0,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawN,U906,0,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawN,U907,0,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawN,U908,0,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawN,U909,0,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawP,C201,0,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawP,C202,0,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawP,C203,0,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawP,C204,0,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawP,C205,0,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawP,C206,0,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawP,C207,0,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawP,C208,0,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawP,C209,0,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawP,C210,0,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawP,C211,0,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawP,C212,0,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawP,C213,0,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawP,C214,0,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawP,C215,0,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawP,C216,0,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawP,C90145,0,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawP,C90146,0,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawP,C90147,0,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawP,D201,0,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawP,D202,0,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawP,FB201,0,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawP,R201,0,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawP,R202,0,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawP,R203,0,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawP,R204,0,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawP,R205,0,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawP,R206,0,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawP,R207,0,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawP,R208,0,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawP,R209,0,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawP,R210,0,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawP,R211,0,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawP,R212,0,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawP,U201,0,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawP,U202,0,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawP,U203,0,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawP,U204,0,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawP,U205,0,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawP,U206,0,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawP,U207,0,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawP,U208,0,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+JawP,U209,0,New sensing barrier required at X9621. Keep sense isolation contacts and fail-low timer
+Station,R90177,0,Existing open link
+Station,R90179,0,Existing open link
+Station,R90181,0,Existing open link
+Station,R90182,0,Existing open link
+Tee,C90112,0,Retire 12 V eFuses and stores. X9601-X9603 required
+Tee,C90113,0,Retire 12 V eFuses and stores. X9601-X9603 required
+Tee,C90114,0,Retire 12 V eFuses and stores. X9601-X9603 required
+Tee,C90115,0,Retire 12 V eFuses and stores. X9601-X9603 required
+Tee,C90116,0,Retire 12 V eFuses and stores. X9601-X9603 required
+Tee,C90117,0,Retire 12 V eFuses and stores. X9601-X9603 required
+Tee,C90118,0,Retire 12 V eFuses and stores. X9601-X9603 required
+Tee,C90119,0,Retire 12 V eFuses and stores. X9601-X9603 required
+Tee,C90120,0,Retire 12 V eFuses and stores. X9601-X9603 required
+Tee,C90121,0,Retire 12 V eFuses and stores. X9601-X9603 required
+Tee,C90122,0,Retire 12 V eFuses and stores. X9601-X9603 required
+Tee,C90123,0,Keep load decoupling and RET10 windows
+Tee,C90125,0,Keep load decoupling and RET10 windows
+Tee,C90126,0,Keep load decoupling and RET10 windows
+Tee,C90129,0,Keep load decoupling and RET10 windows
+Tee,C90130,0,Keep load decoupling and RET10 windows
+Tee,C90133,0,Keep load decoupling and RET10 windows
+Tee,C90136,0,Remove OVP supplies and burdens. Keep local proof and capacitors
+Tee,C90140,0,Remove OVP supplies and burdens. Keep local proof and capacitors
+Tee,L90008,0,Keep load decoupling and RET10 windows
+Tee,L90009,0,Keep load decoupling and RET10 windows
+Tee,R90120,0,Retire 12 V eFuses and stores. X9601-X9603 required
+Tee,R90121,0,Retire 12 V eFuses and stores. X9601-X9603 required
+Tee,R90122,0,Retire 12 V eFuses and stores. X9601-X9603 required
+Tee,R90123,0,Retire 12 V eFuses and stores. X9601-X9603 required
+Tee,R90124,0,Retire 12 V eFuses and stores. X9601-X9603 required
+Tee,R90125,0,Retire 12 V eFuses and stores. X9601-X9603 required
+Tee,R90126,0,Retire 12 V eFuses and stores. X9601-X9603 required
+Tee,R90127,0,Retire 12 V eFuses and stores. X9601-X9603 required
+Tee,R90128,0,Retire 12 V eFuses and stores. X9601-X9603 required
+Tee,R90129,0,Retire 12 V eFuses and stores. X9601-X9603 required
+Tee,R90130,0,Retire 12 V eFuses and stores. X9601-X9603 required
+Tee,R90131,0,Retire 12 V eFuses and stores. X9601-X9603 required
+Tee,R90132,0,Retire 12 V eFuses and stores. X9601-X9603 required
+Tee,R90133,0,Retire 12 V eFuses and stores. X9601-X9603 required
+Tee,R90134,0,Retire 12 V eFuses and stores. X9601-X9603 required
+Tee,R90135,0,Retire 12 V eFuses and stores. X9601-X9603 required
+Tee,R90136,0,Retire 12 V eFuses and stores. X9601-X9603 required
+Tee,R90137,0,Retire 12 V eFuses and stores. X9601-X9603 required
+Tee,R90138,0,Retire 12 V eFuses and stores. X9601-X9603 required
+Tee,R90139,0,Retire 12 V eFuses and stores. X9601-X9603 required
+Tee,R90140,0,Retire 12 V eFuses and stores. X9601-X9603 required
+Tee,R90141,0,Retire 12 V eFuses and stores. X9601-X9603 required
+Tee,R90142,0,Retire 12 V eFuses and stores. X9601-X9603 required
+Tee,R90143,0,Retire 12 V eFuses and stores. X9601-X9603 required
+Tee,R90144,0,Retire 12 V eFuses and stores. X9601-X9603 required
+Tee,R90145,0,Retire 12 V eFuses and stores. X9601-X9603 required
+Tee,R90146,0,Keep load decoupling and RET10 windows
+Tee,R90147,0,Keep load decoupling and RET10 windows
+Tee,R90148,0,Keep load decoupling and RET10 windows
+Tee,R90149,0,Keep load decoupling and RET10 windows
+Tee,R90155,0,Remove OVP supplies and burdens. Keep local proof and capacitors
+Tee,R90162,0,Remove OVP supplies and burdens. Keep local proof and capacitors
+Tee,U8107,0,Keep load decoupling and RET10 windows
+Tee,U90081,0,Retire 12 V eFuses and stores. X9601-X9603 required
+Tee,U90082,0,Retire 12 V eFuses and stores. X9601-X9603 required
+Tee,U90083,0,Retire 12 V eFuses and stores. X9601-X9603 required
+Tee,U90084,0,Keep load decoupling and RET10 windows
+Tee,U90085,0,Keep load decoupling and RET10 windows
+Tee,U90086,0,Keep load decoupling and RET10 windows
+Tee,U90088,0,Remove OVP supplies and burdens. Keep local proof and capacitors
+Tee,U90091,0,Remove OVP supplies and burdens. Keep local proof and capacitors

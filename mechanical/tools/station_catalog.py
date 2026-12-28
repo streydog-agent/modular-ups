@@ -5,6 +5,7 @@ rows. An RFQ rectangle is a maximum requirement, never evidence of a device.
 This module and its sources can be reviewed without importing FreeCAD.
 """
 import csv
+from hashlib import sha256
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -17,6 +18,21 @@ REPORT=MECH/'reports'
 TAP=ROOT/'verification/tap'
 WALK=ROOT/'verification/cost/redesign'
 PLAN=MECH/'parts/source/Allocation.csv'
+# Historical S4/R1 occupancy. A later schematic has no matching physical
+# placements. Never place a new reference at a retired part's coordinates.
+FIXTURE=MECH/'fixtures'/'station'
+DIGEST={
+    'Parts': '777ca2235e7b786cd035f9dd0eb0bc12c87881ea4958c1dd3aaef56b926e1049',
+    'Population': 'cbd8c647dc5d0de5c9d8c1605aedfbf2f11cdd80017fac69d2e775759e8ff9ff',
+    'Pins': '83867ac868a2e5ab7dca5ca1cbaf8bb51663afd1a9c008457853f1fb47508d23',
+    'Envelopes': 'bc6eacf243d9081aa28ed897c7f9ed8d93e396f0557de10faf0e859276230467',
+}
+
+
+def historical(name):
+    path=FIXTURE/(name+'.csv')
+    assert sha256(path.read_bytes()).hexdigest()==DIGEST[name],path
+    return records(path)
 
 
 def records(path):
@@ -143,12 +159,15 @@ def catalog():
     def append(key,*properties):
         assert key not in result,key
         result[key]=Site(key,*properties)
-    tap={r['Ref']:r for r in records(SS/'Parts.csv')}
+    tap={r['Ref']:r for r in historical('Parts')}
     assignments={ref:r['group'] for r in records(TAP/'Placement.csv')
                  if not r['group'].startswith('Head') for ref in r['refs'].split()}
     area={r['package']:(float(r['x_mm']),float(r['y_mm'])) for
           r in records(TAP/'Area.csv') if r['scope']=='Station'}
     assert tap.keys()==assignments.keys()
+    live={r['Ref'] for r in records(SS/'Parts.csv')}
+    print('Historical S4/R1 d6ce2fb only. Current station unplaced:',len(live-assignments.keys()),
+          'retired:',len(assignments.keys()-live),'HOLD. See verification/distributed/fit/',flush=True)
     for ref,r in tap.items():
         style=r['Package']
         host=assignments[ref]

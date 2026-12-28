@@ -1,0 +1,14 @@
+configuration,X_mm,Y_mm,Z_mm,litre,room_L,model,decision,release
+historical Nominal CAD,314.000000,282.000000,224.000000,19.834752,0.165248,obsolete configuration,nominal only,HOLD
+historical Independent outer stack,314.800000,282.900000,225.350000,20.068977,-0.068977,obsolete configuration,reject,HOLD
+B7 bare shell,390,312,252,30.663360,-10.663360,excludes protrusions,reject,HOLD
+B7 hardware,394,328,266,34.375712,-14.375712,all case fittings,reject,HOLD
+B7 upper,399.903200,333.518400,271.244800,36.177296,-16.177296,maximum simultaneous trial,reject,HOLD
+mated drawers,247,309,386,29.460678,-9.460678,thin rim and flush fittings,reject,HOLD
+mated drawers upper,251.591600,313.565200,390.680800,30.820953,-10.820953,optimistic maximum trial,reject,HOLD
+mated nested,206,351,422,30.513132,-10.513132,thin rim and flush fittings,reject,HOLD
+mated nested upper,210.476800,355.682800,426.781600,31.950141,-11.950141,optimistic maximum trial,reject,HOLD
+separate nested,206,357,431,31.696602,-11.696602,thin rim and flush fittings,reject,HOLD
+separate nested upper,210.476800,361.699600,435.806800,33.177699,-13.177699,optimistic maximum trial,reject,HOLD
+compressed drawing,344,250,228,19.608000,0.392000,dimensional trial fails rigid fit,nominal only,HOLD
+compressed upper,348.863200,254.400000,232.238400,20.611343,-0.611343,fails size and rigid fit,reject,HOLD

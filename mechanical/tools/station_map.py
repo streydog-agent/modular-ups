@@ -2,7 +2,7 @@
 from collections import Counter,defaultdict
 from assemble import D, bounds, rows, V, Part, apply
 from fitcheck import report
-from station_catalog import EC,DIST,EXTERNAL,FAMILIES,WALK,SS,TAP
+from station_catalog import EXTERNAL,FAMILIES,WALK,historical
 from station_front import TEE_DRIVE
 from station_deck import DECK,GAPS
 from jointparts import block
@@ -25,7 +25,7 @@ def coverage(a,record):
         register[ref]=(location,basis,members,note)
     absent={r['key']:r['reason'] for r in rows(D/'SharedOmissions.csv') if r['unit']=='Source1'}
     assert not absent.keys()&a.parts.keys()
-    active=rows(DIST/'Assembly'/'Population.csv')
+    active=historical('Population')
     pop={(r['Project'],r['Ref']):r for r in active if r['Project'] in FAMILIES}
     omitted={k:v['Reason'] for k,v in pop.items() if int(v['Compact_new'])==0}
     old=rows(D/'Components.csv')
@@ -78,10 +78,9 @@ def coverage(a,record):
       'J9601':' '.join('J'+side+'_P'+str(i) for side in 'AB' for i in range(1,7)),
       'J9602':'JA_Clock JB_Clock J102_103','J9603':'J9603 J9603Well'}
     root={}
-    for r in rows(DIST/'Pins.csv'):
-        if r['project']=='SharedStation' and r['sheet']=='SharedStation.kicad_sch':
-            key=r['ref']
-            assert root.setdefault(key,(r['value'],r['dnp']))==(r['value'],r['dnp'])
+    for r in historical('Pins'):
+        assert r['ref'] not in root
+        root[r['ref']]=(r['value'],r['dnp'])
     pins=[]
     for key,(purpose,open_) in sorted(root.items()):
         ids=aliases.get(key,key)
@@ -112,10 +111,9 @@ def coverage(a,record):
     # estimate that is now too large for its replacement package limit.
     replacements={'U90164':'U90163','U90168':'U90167','K90012':'R90203 R90203.sense'}
     old_allowances=[]
-    for r in rows(EC/'interfaces'/'Envelopes.csv'):
+    for r in historical('Envelopes'):
         project,ref=r['Assembly'],r['Ref']
-        if project not in FAMILIES or float(r['Compact_qty'])<=0:
-            continue
+        assert project in FAMILIES
         p=tuple(float(r[k+'_mm']) for k in 'LWH')
         target=''
         if (project,ref) in omitted:
