@@ -1,0 +1,161 @@
+Site,Challenge,Copper,Observation,State
+S01,positive,joined,BT101.1 to Power.J7840.1,HOLD
+S01,negative,joined,BT101.2 to Power.J7841.1,HOLD
+S01,PGND,joined,Power.J554.1 to J9105B.P2,HOLD
+S01,return,joined,Power.J554.1 to J9105A.P2,HOLD
+S01,P1,joined,Power.J7844.1 to J9105B.P1,HOLD
+S01,fuses,joined,Power.J7842.1 to Power.J7843.1,HOLD
+S01,TP1202.1,joined,"Remote Kelvin, never the power pad",HOLD
+S01,TP1203.1,joined,"Remote Kelvin, never the power pad",HOLD
+S01,TP8401.1,joined,"Remote Kelvin, never the power pad",HOLD
+S01,TP8402.1,joined,"Remote Kelvin, never the power pad",HOLD
+S01,passive CAN 1,joined,Even dark tap,HOLD
+S01,passive CAN 2,joined,Even dark tap,HOLD
+S01,clock 1,joined,Control copper or unsplit pickup,HOLD
+S01,clock 2,joined,Control copper or unsplit pickup,HOLD
+S01,clock 3,joined,Control copper or unsplit pickup,HOLD
+S01,clock 4,joined,Control copper or unsplit pickup,HOLD
+S01,no RUN bypass 3,separate,One real series LED per station,HOLD
+S01,straight return 4,joined,No case tie,HOLD
+S01,no RUN bypass 5,separate,One real series LED per station,HOLD
+S01,straight return 6,joined,No case tie,HOLD
+S01,health and dock 7,joined,Both latches seated,HOLD
+S01,health and dock 8,joined,Both latches seated,HOLD
+S01,health and dock 9,joined,Both latches seated,HOLD
+S01,health and dock 10,joined,Both latches seated,HOLD
+S01,fold TX11,separate,Physical cap only,HOLD
+S01,fold TX12,separate,Physical cap only,HOLD
+S01,isolated Control.J1801.4,separate,"C4, jaw or CAN does not use P2",HOLD
+S01,isolated Control.J31004.1,separate,"C4, jaw or CAN does not use P2",HOLD
+S01,isolated Control.J31104.1,separate,"C4, jaw or CAN does not use P2",HOLD
+S01,isolated Control.J7402.1,separate,"C4, jaw or CAN does not use P2",HOLD
+S01,missing F501,separate,No route around either FEC,HOLD
+S01,missing F1101,separate,No route around either FEC,HOLD
+S01,stop Control.K90013,separate,S7 drops even when keyed,HOLD
+S01,stop Control.K90014,separate,S7 drops even when keyed,HOLD
+S01,stop S90071,separate,S7 drops even when keyed,HOLD
+S01,stop S90072,separate,S7 drops even when keyed,HOLD
+S01,dock S90073,separate,S9 drops separately,HOLD
+S01,dock S90074,separate,S9 drops separately,HOLD
+S01,sever J9105A.P2,separate,Physical open even at zero instantaneous current,HOLD
+S01,line short with J9105A.P2,separate,"All S and C contacts cross-shorted, no PGND bypass",HOLD
+S01,sever L32000,separate,Physical open even at zero instantaneous current,HOLD
+S01,line short with L32000,separate,"All S and C contacts cross-shorted, no PGND bypass",HOLD
+S01,sever L32010,separate,Physical open even at zero instantaneous current,HOLD
+S01,line short with L32010,separate,"All S and C contacts cross-shorted, no PGND bypass",HOLD
+S01,sever J1801.C4,separate,Physical open even at zero instantaneous current,HOLD
+S01,sever L32020,separate,Physical open even at zero instantaneous current,HOLD
+S02,positive,joined,BT101.1 to Power.J7840.1,HOLD
+S02,negative,joined,BT101.2 to Power.J7841.1,HOLD
+S02,PGND,joined,Power.J554.1 to J9105B.P2,HOLD
+S02,return,joined,Power.J554.1 to J9105A.P2,HOLD
+S02,P1,joined,Power.J7844.1 to J9105B.P1,HOLD
+S02,fuses,joined,Power.J7842.1 to Power.J7843.1,HOLD
+S02,TP1202.1,joined,"Remote Kelvin, never the power pad",HOLD
+S02,TP1203.1,joined,"Remote Kelvin, never the power pad",HOLD
+S02,TP8401.1,joined,"Remote Kelvin, never the power pad",HOLD
+S02,TP8402.1,joined,"Remote Kelvin, never the power pad",HOLD
+S02,passive CAN 1,joined,Even dark tap,HOLD
+S02,passive CAN 2,joined,Even dark tap,HOLD
+S02,clock 1,joined,Control copper or unsplit pickup,HOLD
+S02,clock 2,joined,Control copper or unsplit pickup,HOLD
+S02,clock 3,joined,Control copper or unsplit pickup,HOLD
+S02,clock 4,joined,Control copper or unsplit pickup,HOLD
+S02,no RUN bypass 3,separate,One real series LED per station,HOLD
+S02,straight return 4,joined,No case tie,HOLD
+S02,no RUN bypass 5,separate,One real series LED per station,HOLD
+S02,straight return 6,joined,No case tie,HOLD
+S02,health and dock 7,joined,Both latches seated,HOLD
+S02,health and dock 8,joined,Both latches seated,HOLD
+S02,health and dock 9,joined,Both latches seated,HOLD
+S02,health and dock 10,joined,Both latches seated,HOLD
+S02,fold TX11,separate,Physical cap only,HOLD
+S02,fold TX12,separate,Physical cap only,HOLD
+S02,isolated Control.J1801.4,separate,"C4, jaw or CAN does not use P2",HOLD
+S02,isolated Control.J31004.1,separate,"C4, jaw or CAN does not use P2",HOLD
+S02,isolated Control.J31104.1,separate,"C4, jaw or CAN does not use P2",HOLD
+S02,isolated Control.J7402.1,separate,"C4, jaw or CAN does not use P2",HOLD
+S02,missing F501,separate,No route around either FEC,HOLD
+S02,missing F1101,separate,No route around either FEC,HOLD
+S02,stop Control.K90013,separate,S7 drops even when keyed,HOLD
+S02,stop Control.K90014,separate,S7 drops even when keyed,HOLD
+S02,stop S90071,separate,S7 drops even when keyed,HOLD
+S02,stop S90072,separate,S7 drops even when keyed,HOLD
+S02,dock S90073,separate,S9 drops separately,HOLD
+S02,dock S90074,separate,S9 drops separately,HOLD
+S02,sever J9105A.P2,separate,Physical open even at zero instantaneous current,HOLD
+S02,line short with J9105A.P2,separate,"All S and C contacts cross-shorted, no PGND bypass",HOLD
+S02,sever L32000,separate,Physical open even at zero instantaneous current,HOLD
+S02,line short with L32000,separate,"All S and C contacts cross-shorted, no PGND bypass",HOLD
+S02,sever L32010,separate,Physical open even at zero instantaneous current,HOLD
+S02,line short with L32010,separate,"All S and C contacts cross-shorted, no PGND bypass",HOLD
+S02,sever J1801.C4,separate,Physical open even at zero instantaneous current,HOLD
+S02,sever L32020,separate,Physical open even at zero instantaneous current,HOLD
+S03,positive,joined,BT101.1 to Power.J7840.1,HOLD
+S03,negative,joined,BT101.2 to Power.J7841.1,HOLD
+S03,PGND,joined,Power.J554.1 to J9105B.P2,HOLD
+S03,return,joined,Power.J554.1 to J9105A.P2,HOLD
+S03,P1,joined,Power.J7844.1 to J9105B.P1,HOLD
+S03,fuses,joined,Power.J7842.1 to Power.J7843.1,HOLD
+S03,TP1202.1,joined,"Remote Kelvin, never the power pad",HOLD
+S03,TP1203.1,joined,"Remote Kelvin, never the power pad",HOLD
+S03,TP8401.1,joined,"Remote Kelvin, never the power pad",HOLD
+S03,TP8402.1,joined,"Remote Kelvin, never the power pad",HOLD
+S03,passive CAN 1,joined,Even dark tap,HOLD
+S03,passive CAN 2,joined,Even dark tap,HOLD
+S03,clock 1,joined,Control copper or unsplit pickup,HOLD
+S03,clock 2,joined,Control copper or unsplit pickup,HOLD
+S03,clock 3,joined,Control copper or unsplit pickup,HOLD
+S03,clock 4,joined,Control copper or unsplit pickup,HOLD
+S03,no RUN bypass 3,separate,One real series LED per station,HOLD
+S03,straight return 4,joined,No case tie,HOLD
+S03,no RUN bypass 5,separate,One real series LED per station,HOLD
+S03,straight return 6,joined,No case tie,HOLD
+S03,health and dock 7,joined,Both latches seated,HOLD
+S03,health and dock 8,joined,Both latches seated,HOLD
+S03,health and dock 9,joined,Both latches seated,HOLD
+S03,health and dock 10,joined,Both latches seated,HOLD
+S03,fold TX11,joined,Physical cap only,HOLD
+S03,fold TX12,joined,Physical cap only,HOLD
+S03,isolated Control.J1801.4,separate,"C4, jaw or CAN does not use P2",HOLD
+S03,isolated Control.J31004.1,separate,"C4, jaw or CAN does not use P2",HOLD
+S03,isolated Control.J31104.1,separate,"C4, jaw or CAN does not use P2",HOLD
+S03,isolated Control.J7402.1,separate,"C4, jaw or CAN does not use P2",HOLD
+S03,missing F501,separate,No route around either FEC,HOLD
+S03,missing F1101,separate,No route around either FEC,HOLD
+S03,stop Control.K90013,separate,S7 drops even when keyed,HOLD
+S03,stop Control.K90014,separate,S7 drops even when keyed,HOLD
+S03,stop S90071,separate,S7 drops even when keyed,HOLD
+S03,stop S90072,separate,S7 drops even when keyed,HOLD
+S03,dock S90073,separate,S9 drops separately,HOLD
+S03,dock S90074,separate,S9 drops separately,HOLD
+S03,sever J9105A.P2,separate,Physical open even at zero instantaneous current,HOLD
+S03,line short with J9105A.P2,separate,"All S and C contacts cross-shorted, no PGND bypass",HOLD
+S03,sever L32000,separate,Physical open even at zero instantaneous current,HOLD
+S03,line short with L32000,separate,"All S and C contacts cross-shorted, no PGND bypass",HOLD
+S03,sever L32010,separate,Physical open even at zero instantaneous current,HOLD
+S03,line short with L32010,separate,"All S and C contacts cross-shorted, no PGND bypass",HOLD
+S03,sever J1801.C4,separate,Physical open even at zero instantaneous current,HOLD
+S03,sever L32020,separate,Physical open even at zero instantaneous current,HOLD
+S01,live neighbor P1,joined,Dark tap remains hot up to pair B,HOLD
+S01,dark cell,separate,No permanent P1 tie around opposed B,HOLD
+S01,negative cold,separate,Raw side isolated at both cuts,HOLD
+S01,cold optics,separate,Health stops open,HOLD
+S02,live neighbor P1,joined,Dark tap remains hot up to pair B,HOLD
+S02,dark cell,separate,No permanent P1 tie around opposed B,HOLD
+S02,negative cold,separate,Raw side isolated at both cuts,HOLD
+S02,cold optics,separate,Health stops open,HOLD
+S03,live neighbor P1,joined,Dark tap remains hot up to pair B,HOLD
+S03,dark cell,separate,No permanent P1 tie around opposed B,HOLD
+S03,negative cold,separate,Raw side isolated at both cuts,HOLD
+S03,cold optics,separate,Health stops open,HOLD
+zero,boots absent,separate,Even if S0 and both mains remain closed,HOLD
+zero,fused positive absent,separate,Physical absence of all twelve wires,HOLD
+excluded,no outside bonds,separate,Separated P2 at site 2,HOLD
+excluded,two charger returns,joined,"Unsafe bypass, isolation is a mandatory premise",HOLD
+excluded,one probe reference,separate,One foreign ground alone,HOLD
+excluded,two probe references,joined,C4 becomes the unsafe return through two bonds,HOLD
+legacy,JA_Key registered,separate,Registered stop trial only. Bare inserts remain hazardous,HOLD
+legacy,JA_Key rotated,separate,Registered stop trial only. Bare inserts remain hazardous,HOLD
+legacy,JB_Key registered,separate,Registered stop trial only. Bare inserts remain hazardous,HOLD
+legacy,JB_Key rotated,separate,Registered stop trial only. Bare inserts remain hazardous,HOLD

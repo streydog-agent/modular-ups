@@ -4,8 +4,9 @@ from bias import bias
 from measure import measure
 from links import links
 from interlocks import interlocks
+from field import field
 
 
 def build():
-    for fn in (processors, bias, measure, links, interlocks):
+    for fn in (processors, bias, measure, links, interlocks, field):
         fn()

@@ -2,7 +2,7 @@
 
 **C2 · schematic review only · [engineering HOLD](../../docs/Signoff.csv).** This is the same station design at S01, S02 and S03. A key at S03 selects the only physical clock and RUN source. S02 is the fixed cold pilot. A different order, a fourth station, unknown calibration or an unavailable proof grants zero. No board build, programming, electrical test, purchase or release follows from these files.
 
-Open [Control.kicad_sch](Control.kicad_sch) in KiCad 9. The index leads to 23 circuit sheets. [Control.kicad_sym](Control.kicad_sym), [C2.pretty](C2.pretty) and [WireHands.pretty](WireHands.pretty) accompany the project. The former PCB and [placement inventory](../Parts.csv) have deliberately not changed. [LayoutGap.csv](LayoutGap.csv) records 1,283 differences. That board cannot implement this circuit.
+Open [Control.kicad_sch](Control.kicad_sch) in KiCad 9. The index leads to 32 circuit sheets. [Control.kicad_sym](Control.kicad_sym), [C2.pretty](C2.pretty) and [WireHands.pretty](WireHands.pretty) accompany the project. The former PCB and [placement inventory](../Parts.csv) have deliberately not changed. [LayoutGap.csv](LayoutGap.csv) records 1,693 differences. That board cannot implement this circuit.
 
 | Review | Evidence |
 |---|---|
@@ -11,9 +11,11 @@ Open [Control.kicad_sch](Control.kicad_sch) in KiCad 9. The index leads to 23 ci
 | Current, fault energy and physical allowance | [Budget](Budget.md) · [Supply](Supply.csv) · [C6 changes](Reconcile.csv) · [Package boxes](Size.csv) |
 | Native projection | [Pinout](Pinout.csv) · [Netlist](Netlist.csv) · [BOM](BOM.csv) · [B8 basis](../../verification/distributed/review/Contracts.md) |
 
-The native export contains **959 symbols, 2,845 pins, 685 fitted positions, 267 lands and seven physical inhibits** per station. Of the lands, 149 are cold test pads. They include every high-consequence timing and enable observation. Four Kelvin departures with TP numbers instead use wire lands. Every BOM row has the same population at all three stations. Reference numbers are local to the board. A candidate ordering string is a package and electrical proposal. Confirm availability, grade, dielectric, temperature, isolation, orientation and the exact manufacturer land drawing before reliance.
+The native export contains **1,347 symbols, 4,237 pins, 1,004 fitted positions, 335 lands and eight physical inhibits** per station. Of the lands, 183 use TP references. They include every high-consequence timing and enable observation. Four Kelvin departures with TP numbers instead use wire lands. Every BOM row has the same population at all three stations. Reference numbers are local to the board. A candidate ordering string is a package and electrical proposal. Confirm availability, grade, dielectric, temperature, isolation, orientation and the exact manufacturer land drawing before reliance.
 
 ## Physical state
+
+* [C3](../Interconnect/README.md) adds two isolated jaw domains, current and return tests, the 11 direct evidence wires and loaded contact logic on this same board. R31319 is absent. R31320 holds PROBE_OK low. The [C3 state replay](../Interconnect/Stroke.csv) treats this bridge hypothetically, never as fitted.
 
 * R91501 and R91601 are missing. Each logic buck EN has only a 100 kΩ pull to PGND. R91701 leaves the gate regulator disabled by R91702. B5_PG can only sequence the second buck across the absent R91601.
 * R535 and R546 are absent. The branch threshold lower arms R536/R547 remain grounded. The positive branch bias drives the peak cut in the hypothetical powered state. R8405 and R8408 have **no lands or substitute drives**. Do not confuse their numbers with TP8405 and TP8408.

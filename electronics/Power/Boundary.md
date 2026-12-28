@@ -1,6 +1,6 @@
 # Power interfaces and physical proof
 
-[Endpoints](Endpoints.csv) is the machine handoff. Each row represents one direct wire land with physical mate, direction as seen by Power, domain, default and owner. Local and remote net names are deliberately separate. C3's field names are proposed mating points until reconciled with the field schematic. Every station uses only Power and Control as the station boards. The raw sensing, boost, post logic, eFuse, isolated 12 V module, receiver networks, voltage dividers, timers and coil sinks all land on Power.
+[Endpoints](Endpoints.csv) is the machine handoff. Each row represents one direct wire land with physical mate, direction as seen by Power, domain, default and owner. Local and remote net names are deliberately separate. Use the [C3 field map](../Interconnect/Links.csv) for actual land and field aliases. J31700–10 carry eight measured signs and three requested tests on the additional [C3 pairs](../Interconnect/Pairs.csv). J31800–13 terminate at the shuttered test positions. Every station uses only Power and Control as the station boards. The raw sensing, boost, post logic, eFuse, isolated 12 V module, receiver networks, voltage dividers, timers and coil sinks all land on Power.
 
 ## C2 board pairs
 
@@ -37,7 +37,7 @@ R9668, R9683 and R414 are chassis RH025s. Power owns the resistor part and both 
 
 ## What the logical proofs cannot establish
 
-For K8101/2 use both isolated raw voltages, downstream PC1 and two independent pole tests with a known return. A floating differential can look dead with the other pole welded. K401/402 require a cold blocked state, measured charge trajectory, live L_IN, residual and branch interruption. K501/502 require the two independent residuals, known direction, measured slope, current and verified transfer. The follower must prove D504 reverse and K502 open. The tests must demonstrate distinguishability for single faults and stored prebias. An equalized gap or commanded coil is insufficient.
+The [C3 trial](../Interconnect/README.md) uses a pair check at PC1 and PC3. It cannot individually certify K8101 and K8102. Separate service proof remains mandatory. A floating differential can look dead with the other pole welded. K401/402 require a cold blocked state, measured charge trajectory, live L_IN, residual and branch interruption. K501/502 require the two independent residuals, known direction, measured slope, current and verified transfer. The follower must prove D504 reverse and K502 open. The tests must demonstrate distinguishability for single faults and stored prebias. An equalized gap or commanded coil is insufficient.
 
 G2R-1A-E and G9EJH-1-P-E have no mirror contacts. The current candidate does **not** return independent mechanical state for the six poles. If cold voltage and current challenges cannot distinguish a weld, add a qualified test stimulus with isolated observation of that pole, or select a contactor with verified auxiliary feedback and reopen C1/C2/C3. An external lever cam alone cannot resolve internal welding. No unassigned proof signal, undocumented board or inferred actuator closes this gap.
 

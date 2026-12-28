@@ -6,6 +6,12 @@ C310,Capacitor_SMD:C_0603_1608Metric,2,2,KiCad 9,HOLD
 C311,Capacitor_SMD:C_0603_1608Metric,2,2,KiCad 9,HOLD
 C312,Capacitor_SMD:C_0603_1608Metric,2,2,KiCad 9,HOLD
 C313,Capacitor_SMD:C_0603_1608Metric,2,2,KiCad 9,HOLD
+C31700,Capacitor_SMD:C_0603_1608Metric,2,2,KiCad 9,HOLD
+C31701,Capacitor_SMD:C_0603_1608Metric,2,2,KiCad 9,HOLD
+C31702,Capacitor_SMD:C_0603_1608Metric,2,2,KiCad 9,HOLD
+C31703,Capacitor_SMD:C_0603_1608Metric,2,2,KiCad 9,HOLD
+C31704,Capacitor_SMD:C_0603_1608Metric,2,2,KiCad 9,HOLD
+C31705,Capacitor_SMD:C_0603_1608Metric,2,2,KiCad 9,HOLD
 C320,Capacitor_SMD:C_0603_1608Metric,2,2,KiCad 9,HOLD
 C321,Capacitor_SMD:C_0603_1608Metric,2,2,KiCad 9,HOLD
 C322,Capacitor_SMD:C_0603_1608Metric,2,2,KiCad 9,HOLD
@@ -74,6 +80,9 @@ C623,Capacitor_SMD:C_0603_1608Metric,2,2,KiCad 9,HOLD
 C7807,Capacitor_SMD:C_0603_1608Metric,2,2,KiCad 9,HOLD
 C8101,Capacitor_SMD:C_1206_3216Metric,2,2,KiCad 9,HOLD
 C8102,Capacitor_SMD:C_0603_1608Metric,2,2,KiCad 9,HOLD
+C8103,Capacitor_SMD:C_1210_3225Metric,2,2,KiCad 9,HOLD
+C8104,Capacitor_SMD:C_1210_3225Metric,2,2,KiCad 9,HOLD
+C8105,Capacitor_SMD:C_0603_1608Metric,2,2,KiCad 9,HOLD
 C8140,Capacitor_SMD:C_0603_1608Metric,2,2,KiCad 9,HOLD
 C8141,Capacitor_SMD:C_0603_1608Metric,2,2,KiCad 9,HOLD
 C8142,Capacitor_SMD:C_0603_1608Metric,2,2,KiCad 9,HOLD
@@ -168,6 +177,8 @@ C97321,Capacitor_SMD:C_0603_1608Metric,2,2,KiCad 9,HOLD
 C97330,Capacitor_SMD:C_0603_1608Metric,2,2,KiCad 9,HOLD
 C97331,Capacitor_SMD:C_0603_1608Metric,2,2,KiCad 9,HOLD
 C97332,Capacitor_SMD:C_0603_1608Metric,2,2,KiCad 9,HOLD
+D31700,Diode_SMD:D_SMB,2,2,KiCad 9,HOLD
+D31705,Diode_SMD:D_SMB,2,2,KiCad 9,HOLD
 D401,Diode_SMD:D_SMB,2,2,KiCad 9,HOLD
 D501,PowerCard:TO-220-3_Horizontal_Bonded,3,3,local,HOLD
 D502,Diode_SMD:D_SMC,2,2,KiCad 9,HOLD
@@ -183,6 +194,7 @@ D611,Diode_SMD:D_PowerDI-123,2,2,KiCad 9,HOLD
 D612,Boost:SOD-323_477L,2,2,local,HOLD
 D613,Boost:SOD-323_477L,2,2,local,HOLD
 D8101,Diode_SMD:D_SMB,2,2,KiCad 9,HOLD
+D8102,Diode_SMD:D_SMB,2,2,KiCad 9,HOLD
 D90008,Diode_SMD:D_SMC,2,2,KiCad 9,HOLD
 D90009,Diode_SMD:D_SMC,2,2,KiCad 9,HOLD
 D9660,Diode_SMD:D_SMB,2,2,KiCad 9,HOLD
@@ -197,6 +209,31 @@ F9671,C1:Littelfuse_324_Axial,2,2,local,HOLD
 F9673,C1:Littelfuse_324_Axial,2,2,local,HOLD
 H551,MountingHole:MountingHole_2.7mm_M2.5,0,0,KiCad 9,HOLD
 H552,MountingHole:MountingHole_2.7mm_M2.5,0,0,KiCad 9,HOLD
+J31700,WireHands:SolderWirePad_1x01_SMD_1x2mm,1,1,local,HOLD
+J31701,WireHands:SolderWirePad_1x01_SMD_1x2mm,1,1,local,HOLD
+J31702,WireHands:SolderWirePad_1x01_SMD_1x2mm,1,1,local,HOLD
+J31703,WireHands:SolderWirePad_1x01_SMD_1x2mm,1,1,local,HOLD
+J31704,WireHands:SolderWirePad_1x01_SMD_1x2mm,1,1,local,HOLD
+J31705,WireHands:SolderWirePad_1x01_SMD_1x2mm,1,1,local,HOLD
+J31706,WireHands:SolderWirePad_1x01_SMD_1x2mm,1,1,local,HOLD
+J31707,WireHands:SolderWirePad_1x01_SMD_1x2mm,1,1,local,HOLD
+J31708,WireHands:SolderWirePad_1x01_SMD_1x2mm,1,1,local,HOLD
+J31709,WireHands:SolderWirePad_1x01_SMD_1x2mm,1,1,local,HOLD
+J31710,WireHands:SolderWirePad_1x01_SMD_1x2mm,1,1,local,HOLD
+J31800,WireHands:SolderWirePad_1x01_SMD_1x2mm,1,1,local,HOLD
+J31801,WireHands:SolderWirePad_1x01_SMD_1x2mm,1,1,local,HOLD
+J31802,WireHands:SolderWirePad_1x01_SMD_1x2mm,1,1,local,HOLD
+J31803,WireHands:SolderWirePad_1x01_SMD_1x2mm,1,1,local,HOLD
+J31804,WireHands:SolderWirePad_1x01_SMD_1x2mm,1,1,local,HOLD
+J31805,WireHands:SolderWirePad_1x01_SMD_1x2mm,1,1,local,HOLD
+J31806,WireHands:SolderWirePad_1x01_SMD_1x2mm,1,1,local,HOLD
+J31807,WireHands:SolderWirePad_1x01_SMD_1x2mm,1,1,local,HOLD
+J31808,WireHands:SolderWirePad_1x01_SMD_1x2mm,1,1,local,HOLD
+J31809,WireHands:SolderWirePad_1x01_SMD_1x2mm,1,1,local,HOLD
+J31810,WireHands:SolderWirePad_1x01_SMD_1x2mm,1,1,local,HOLD
+J31811,WireHands:SolderWirePad_1x01_SMD_1x2mm,1,1,local,HOLD
+J31812,WireHands:SolderWirePad_1x01_SMD_1x2mm,1,1,local,HOLD
+J31813,WireHands:SolderWirePad_1x01_SMD_1x2mm,1,1,local,HOLD
 J554,PowerCard:Power_5x8,1,1,local,HOLD
 J570,WireHands:SolderWirePad_1x01_SMD_1x2mm,1,1,local,HOLD
 J571,WireHands:SolderWirePad_1x01_SMD_1x2mm,1,1,local,HOLD
@@ -276,6 +313,9 @@ K8102,C1:G2R_1A_E,6,6,local,HOLD
 L501,PowerCard:L_Coilcraft_AGP2923,2,2,local,HOLD
 L502,PowerCard:L_Coilcraft_AGP2923,2,2,local,HOLD
 L9660,Inductor_SMD:L_Coilcraft_XAL4030-XXX,2,2,KiCad 9,HOLD
+Q31730,Package_TO_SOT_SMD:SOT-23,3,3,KiCad 9,HOLD
+Q31740,Package_TO_SOT_SMD:SOT-23,3,3,KiCad 9,HOLD
+Q31750,Package_TO_SOT_SMD:SOT-23,3,3,KiCad 9,HOLD
 Q401,Package_TO_SOT_THT:TO-220-3_Vertical,3,3,KiCad 9,HOLD
 Q402,Package_TO_SOT_THT:TO-220-3_Vertical,3,3,KiCad 9,HOLD
 Q502,Package_SON:Infineon_PG-TDSON-8_6.15x5.15mm,5,9,KiCad 9,HOLD
@@ -313,7 +353,71 @@ R314,Resistor_SMD:R_0805_2012Metric,2,2,KiCad 9,HOLD
 R315,Resistor_SMD:R_0805_2012Metric,2,2,KiCad 9,HOLD
 R316,Resistor_SMD:R_0805_2012Metric,2,2,KiCad 9,HOLD
 R317,Resistor_SMD:R_0805_2012Metric,2,2,KiCad 9,HOLD
+R31700,Resistor_SMD:R_1206_3216Metric,2,2,KiCad 9,HOLD
+R31701,Resistor_SMD:R_1206_3216Metric,2,2,KiCad 9,HOLD
+R31702,Resistor_SMD:R_1206_3216Metric,2,2,KiCad 9,HOLD
+R31705,Resistor_SMD:R_1206_3216Metric,2,2,KiCad 9,HOLD
+R31706,Resistor_SMD:R_1206_3216Metric,2,2,KiCad 9,HOLD
+R31707,Resistor_SMD:R_1206_3216Metric,2,2,KiCad 9,HOLD
+R31710,Resistor_SMD:R_1206_3216Metric,2,2,KiCad 9,HOLD
+R31711,Resistor_SMD:R_0603_1608Metric,2,2,KiCad 9,HOLD
+R31712,Resistor_SMD:R_0603_1608Metric,2,2,KiCad 9,HOLD
+R31713,Resistor_SMD:R_0603_1608Metric,2,2,KiCad 9,HOLD
+R31714,Resistor_SMD:R_0603_1608Metric,2,2,KiCad 9,HOLD
+R31715,Resistor_SMD:R_0603_1608Metric,2,2,KiCad 9,HOLD
+R31716,Resistor_SMD:R_0603_1608Metric,2,2,KiCad 9,HOLD
+R31720,Resistor_SMD:R_0603_1608Metric,2,2,KiCad 9,HOLD
+R31721,Resistor_SMD:R_0603_1608Metric,2,2,KiCad 9,HOLD
+R31722,Resistor_SMD:R_0603_1608Metric,2,2,KiCad 9,HOLD
+R31723,Resistor_SMD:R_0603_1608Metric,2,2,KiCad 9,HOLD
+R31724,Resistor_SMD:R_0603_1608Metric,2,2,KiCad 9,HOLD
+R31725,Resistor_SMD:R_0603_1608Metric,2,2,KiCad 9,HOLD
+R31726,Resistor_SMD:R_0603_1608Metric,2,2,KiCad 9,HOLD
+R31727,Resistor_SMD:R_0603_1608Metric,2,2,KiCad 9,HOLD
+R31730,Resistor_SMD:R_0603_1608Metric,2,2,KiCad 9,HOLD
+R31731,Resistor_SMD:R_2512_6332Metric,2,2,KiCad 9,HOLD
+R31732,Resistor_SMD:R_2512_6332Metric,2,2,KiCad 9,HOLD
+R31733,Resistor_SMD:R_2512_6332Metric,2,2,KiCad 9,HOLD
+R31734,Resistor_SMD:R_2512_6332Metric,2,2,KiCad 9,HOLD
+R31740,Resistor_SMD:R_0603_1608Metric,2,2,KiCad 9,HOLD
+R31741,Resistor_SMD:R_2512_6332Metric,2,2,KiCad 9,HOLD
+R31742,Resistor_SMD:R_2512_6332Metric,2,2,KiCad 9,HOLD
+R31743,Resistor_SMD:R_2512_6332Metric,2,2,KiCad 9,HOLD
+R31744,Resistor_SMD:R_2512_6332Metric,2,2,KiCad 9,HOLD
+R31750,Resistor_SMD:R_0603_1608Metric,2,2,KiCad 9,HOLD
+R31751,Resistor_SMD:R_0603_1608Metric,2,2,KiCad 9,HOLD
+R31752,Resistor_SMD:R_1206_3216Metric,2,2,KiCad 9,HOLD
+R31753,Resistor_SMD:R_2512_6332Metric,2,2,KiCad 9,HOLD
+R31754,Resistor_SMD:R_2512_6332Metric,2,2,KiCad 9,HOLD
 R318,Resistor_SMD:R_0805_2012Metric,2,2,KiCad 9,HOLD
+R31800,Resistor_SMD:R_1206_3216Metric,2,2,KiCad 9,HOLD
+R31801,Resistor_SMD:R_1206_3216Metric,2,2,KiCad 9,HOLD
+R31802,Resistor_SMD:R_1206_3216Metric,2,2,KiCad 9,HOLD
+R31803,Resistor_SMD:R_1206_3216Metric,2,2,KiCad 9,HOLD
+R31804,Resistor_SMD:R_1206_3216Metric,2,2,KiCad 9,HOLD
+R31805,Resistor_SMD:R_1206_3216Metric,2,2,KiCad 9,HOLD
+R31806,Resistor_SMD:R_1206_3216Metric,2,2,KiCad 9,HOLD
+R31807,Resistor_SMD:R_1206_3216Metric,2,2,KiCad 9,HOLD
+R31808,Resistor_SMD:R_1206_3216Metric,2,2,KiCad 9,HOLD
+R31809,Resistor_SMD:R_1206_3216Metric,2,2,KiCad 9,HOLD
+R31810,Resistor_SMD:R_1206_3216Metric,2,2,KiCad 9,HOLD
+R31811,Resistor_SMD:R_1206_3216Metric,2,2,KiCad 9,HOLD
+R31812,Resistor_SMD:R_1206_3216Metric,2,2,KiCad 9,HOLD
+R31813,Resistor_SMD:R_1206_3216Metric,2,2,KiCad 9,HOLD
+R31814,Resistor_SMD:R_1206_3216Metric,2,2,KiCad 9,HOLD
+R31815,Resistor_SMD:R_1206_3216Metric,2,2,KiCad 9,HOLD
+R31816,Resistor_SMD:R_1206_3216Metric,2,2,KiCad 9,HOLD
+R31817,Resistor_SMD:R_1206_3216Metric,2,2,KiCad 9,HOLD
+R31818,Resistor_SMD:R_1206_3216Metric,2,2,KiCad 9,HOLD
+R31819,Resistor_SMD:R_1206_3216Metric,2,2,KiCad 9,HOLD
+R31820,Resistor_SMD:R_1206_3216Metric,2,2,KiCad 9,HOLD
+R31821,Resistor_SMD:R_1206_3216Metric,2,2,KiCad 9,HOLD
+R31822,Resistor_SMD:R_1206_3216Metric,2,2,KiCad 9,HOLD
+R31823,Resistor_SMD:R_1206_3216Metric,2,2,KiCad 9,HOLD
+R31824,Resistor_SMD:R_1206_3216Metric,2,2,KiCad 9,HOLD
+R31825,Resistor_SMD:R_1206_3216Metric,2,2,KiCad 9,HOLD
+R31826,Resistor_SMD:R_1206_3216Metric,2,2,KiCad 9,HOLD
+R31827,Resistor_SMD:R_1206_3216Metric,2,2,KiCad 9,HOLD
 R319,Resistor_SMD:R_0805_2012Metric,2,2,KiCad 9,HOLD
 R320,Resistor_SMD:R_0805_2012Metric,2,2,KiCad 9,HOLD
 R321,Resistor_SMD:R_0805_2012Metric,2,2,KiCad 9,HOLD
@@ -579,6 +683,14 @@ R97333,Resistor_SMD:R_0603_1608Metric,2,2,KiCad 9,HOLD
 R97700,Resistor_SMD:R_0603_1608Metric,2,2,KiCad 9,HOLD
 R97701,Resistor_SMD:R_0603_1608Metric,2,2,KiCad 9,HOLD
 TP302,C1:Probe6,6,6,local,HOLD
+TP31700,TestPoint:TestPoint_Pad_D1.5mm,1,1,KiCad 9,HOLD
+TP31701,TestPoint:TestPoint_Pad_D1.5mm,1,1,KiCad 9,HOLD
+TP31702,TestPoint:TestPoint_Pad_D1.5mm,1,1,KiCad 9,HOLD
+TP31703,TestPoint:TestPoint_Pad_D1.5mm,1,1,KiCad 9,HOLD
+TP31704,TestPoint:TestPoint_Pad_D1.5mm,1,1,KiCad 9,HOLD
+TP31705,TestPoint:TestPoint_Pad_D1.5mm,1,1,KiCad 9,HOLD
+TP31706,TestPoint:TestPoint_Pad_D1.5mm,1,1,KiCad 9,HOLD
+TP31707,TestPoint:TestPoint_Pad_D1.5mm,1,1,KiCad 9,HOLD
 TP5801,TestPoint:TestPoint_Pad_D1.5mm,1,1,KiCad 9,HOLD
 TP5802,TestPoint:TestPoint_Pad_D1.5mm,1,1,KiCad 9,HOLD
 TP5805,TestPoint:TestPoint_Pad_D1.5mm,1,1,KiCad 9,HOLD
@@ -594,6 +706,13 @@ U310,Package_TO_SOT_SMD:SOT-23-5,5,5,KiCad 9,HOLD
 U311,Package_TO_SOT_SMD:SOT-23-5,5,5,KiCad 9,HOLD
 U312,Package_TO_SOT_SMD:SOT-23-5,5,5,KiCad 9,HOLD
 U313,Package_TO_SOT_SMD:SOT-23-5,5,5,KiCad 9,HOLD
+U31700,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,8,8,KiCad 9,HOLD
+U31701,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,8,8,KiCad 9,HOLD
+U31702,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,8,8,KiCad 9,HOLD
+U31703,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,14,14,KiCad 9,HOLD
+U31704,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,14,14,KiCad 9,HOLD
+U31705,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,14,14,KiCad 9,HOLD
+U31706,Package_DIP:SMDIP-6_W7.62mm,6,6,KiCad 9,HOLD
 U401,C1:RGE0024T,25,25,local,HOLD
 U402,Diode_SMD:D_SMC,2,2,KiCad 9,HOLD
 U501,Boost:PHP0048C,49,49,local,HOLD

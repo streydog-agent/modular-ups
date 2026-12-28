@@ -1,13 +1,14 @@
 Rail,Load,Key_mA,Member_mA,State
 V5_LOCAL,C1 shared 5 V feed,40.000,40.000,HOLD
-V5_LOCAL,C3 jaws 2 x 50 mA provisional,100.000,100.000,HOLD
+V5_LOCAL,ISOW7741 2 x 169 mA at 70 mA each,338.000,338.000,HOLD
 V5_LOCAL,Panel excitation including J7643 short,40.000,40.000,HOLD
 V5_LOCAL,Sensors and references,50.000,50.000,HOLD
 V5_LOCAL,Key contacts and S7 stops,20.000,20.000,HOLD
 V5_LOCAL,Four keyed injector LEDs,28.000,0.000,HOLD
 V5_LOCAL,AHCT and unassigned losses,40.000,40.000,HOLD
 V3V3_LOCAL,C1 shared 3V3 feed,110.000,110.000,HOLD
-V3V3_LOCAL,C3 jaws 2 x 50 mA provisional,100.000,100.000,HOLD
+V3V3_LOCAL,Jaw logic and ISO channels 2 x 50 mA trial,100.000,100.000,HOLD
+V3V3_LOCAL,"C3 steps, timers, wetting loads and midpoint",75.000,75.000,HOLD
 V3V3_LOCAL,CPU and 16 MHz,175.000,175.000,HOLD
 V3V3_LOCAL,MachXO2 and 100 MHz,500.000,500.000,HOLD
 V3V3_LOCAL,Local optics and serial interfaces,40.000,40.000,HOLD

@@ -51,4 +51,10 @@ def generate():
     packages.append(body("EC2SA","Cincon EC2SA SIP-8 single output",21.8,9.2,(-10.15,-1.1),pads,thru=True))
     pads=[rectangular(j+1,(j-1.5)*2.54,0,1.0,2.0,"wire") for j in range(4)]
     packages.append(body("Clock4","C3 four-wire departure, no power",9,2.5,(-4.0,-1.62),pads))
+    # Texas Instruments DFM0020A. Centre spacing 9.7, pads 2.1 x 0.6.
+    pads=[]
+    for i in range(10):
+        y=1.27*(i-4.5)
+        pads += [rectangular(i+1,-4.85,y,2.1,.60),rectangular(20-i,4.85,y,2.1,.60)]
+    packages.append(body("DFM0020A","TI 20-pin isolated supply, verify barrier",11.8,13.1,(-6.4,-6.1),pads))
     return dict(packages)

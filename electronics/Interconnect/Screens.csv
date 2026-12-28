@@ -1,0 +1,75 @@
+Group,Check,Value,Unit,Conditions,State
+charge,worst initial,0.207430,A,No diode or wire drop,HOLD
+charge,one resistor short,0.414861,A,Below 0.5 A source cartridge,HOLD
+charge,one short surviving body,11.118266,W,Held into a short. See TS9671/2,HOLD
+charge,both healthy shorted store,2.779567,W/body,Both thermal elements necessary,HOLD
+charge,upper energy,2.327098,J,"Maximum capacitance, no diode credit",HOLD
+charge,99 percent,4.261367,s,"RC only, plus contact travel",HOLD
+charge,key-out discharge,10.086819,s,"Healthy dump only, verify rebound separately",HOLD
+charge,dump open,646.837265,s,"Only R9673, neglect leakage",HOLD
+charge,dump initial,2.291037,W,Only under intact key-out NC,HOLD
+charge,meter attenuation,0.883392,V/V,Differential measurement with both protected leads,HOLD
+charge,one resistor short on one 66 V test lead,202.020202,uA,Contact-to-case fault trial,HOLD
+launch,25.9 V specified proxy,728.651339,ms,"4.5 s charge, 1 V per diode, 10.1 ohm, 5.5 V stop, excludes ramp and ESR",HOLD
+launch,25.9 V hot,589.440875,ms,"4.5 s charge, 1 V per diode, 10.1 ohm, 5.5 V stop, excludes ramp and ESR",HOLD
+launch,25.9 V high draw,441.392839,ms,"4.5 s charge, 1 V per diode, 10.1 ohm, 5.5 V stop, excludes ramp and ESR",HOLD
+launch,26.8 V specified proxy,766.378049,ms,"4.5 s charge, 1 V per diode, 10.1 ohm, 5.5 V stop, excludes ramp and ESR",HOLD
+launch,26.8 V hot,622.774416,ms,"4.5 s charge, 1 V per diode, 10.1 ohm, 5.5 V stop, excludes ramp and ESR",HOLD
+launch,26.8 V high draw,466.822407,ms,"4.5 s charge, 1 V per diode, 10.1 ohm, 5.5 V stop, excludes ramp and ESR",HOLD
+launch,11 V specified proxy,101.115711,ms,"4.5 s charge, 1 V per diode, 10.1 ohm, 5.5 V stop, excludes ramp and ESR",HOLD
+launch,11 V hot,35.285065,ms,"4.5 s charge, 1 V per diode, 10.1 ohm, 5.5 V stop, excludes ramp and ESR",HOLD
+launch,11 V high draw,19.055043,ms,"4.5 s charge, 1 V per diode, 10.1 ohm, 5.5 V stop, excludes ramp and ESR",HOLD
+charge,remembered positive during FIRE,0.359732,A,"CHG+ welded, both S0 poles closed. At S0 release the negative return must open",HOLD
+charge,floating closed idle,0.083299,W,Held charge example. Zero requires physical boot withdrawal,HOLD
+charge,source switch static room,1.200000,V,Reject 29.2 V and any excursion past 28 V,HOLD
+air,flow lower,2.083333,V,"D6F after 10 k / 15 k, 2.5 V reference and local 5 V",HOLD
+air,flow upper,4.553734,V,"D6F after 10 k / 15 k, 2.5 V reference and local 5 V",HOLD
+jaw,hot threshold,3353.333333,ohm,Two 4.99 k thermal arms included,HOLD
+jaw,hot proxy,51.601331,degC,"B25/85 3977 K, no thermal lag or production spread",HOLD
+jaw,cold threshold,50020.000000,ohm,Two 4.99 k thermal arms included,HOLD
+jaw,cold proxy,-7.107888,degC,"B25/85 3977 K, no thermal lag or production spread",HOLD
+jaw,wire short,0.000000,V/V,Nominal accepted ratio 0.4 to 0.75,HOLD
+jaw,NTC short,0.332889,V/V,Nominal accepted ratio 0.4 to 0.75,HOLD
+jaw,25 C,0.499750,V/V,Nominal accepted ratio 0.4 to 0.75,HOLD
+jaw,DIAG hot,0.124045,V/V,Nominal accepted ratio 0.4 to 0.75,HOLD
+jaw,open,1.000000,V/V,Nominal accepted ratio 0.4 to 0.75,HOLD
+local,maximum cold weld signal,0.017930,V,"Vs 0.625 V threshold, one welded precharge",HOLD
+local,one bias resistor failed short,0.035859,V,Open challenge diode cannot prove positive,HOLD
+local,A gap current needed,0.000006,A,Minimum A bleed only. Also debit the front and sense loads,HOLD
+bank,maximum cold weld signal,0.006357,V,"Vs 0.625 V threshold, one welded precharge",HOLD
+bank,one bias resistor failed short,0.012714,V,Open challenge diode cannot prove positive,HOLD
+bank,A gap current needed,0.000006,A,Minimum A bleed only. Also debit the front and sense loads,HOLD
+contact,positive arm threshold,0.625000,V,Cold bias or initial actual arm current,HOLD
+contact,negative arm threshold,0.084541,V,Resistor-only threshold before error,HOLD
+contact,positive weak stimulus,1.740000,V,"At A, 150 uA aggregate drain, 0.9 V steering",HOLD
+contact,excess weak loading,0.200000,V,"At A, 500 uA aggregate drain denies positive gap",HOLD
+contact,adverse sign,0.016250,V,"Assumed threshold, reference, comparator, INA error",HOLD
+trip,low pickup,4.056062,A,"U31200, +/-1% R, 0.05% BR_REF, 5 mV comparator, 12 mV and 1.15% U505 path",HOLD
+trip,high pickup,4.394996,A,Test above both limits. Not a speed or clipping result,HOLD
+trip,cold pilot maximum,3.616734,A,"Two arms -5%, no other impedance",HOLD
+trip,one short at 5 ms,5.279252,A,"23.9 V effective, 4.395 ohm, C=38.4 mF, no loads",HOLD
+trip,weak source misses,4.095563,A,"Low net source, high single arm",HOLD
+trip,one arm 26.8 V 0.0005 s,0.096928,J,"Persistent short in other arm, before any opening delay",HOLD
+trip,one arm 26.8 V 0.005 s,0.969285,J,"Persistent short in other arm, before any opening delay",HOLD
+trip,one arm 26.8 V 0.12 s,23.262834,J,"Persistent short in other arm, before any opening delay",HOLD
+trip,one arm 26.8 V 6.61 s,1281.394440,J,"Persistent short in other arm, before any opening delay",HOLD
+trip,one arm 52.5 V 0.0005 s,0.371964,J,"Persistent short in other arm, before any opening delay",HOLD
+trip,one arm 52.5 V 0.005 s,3.719636,J,"Persistent short in other arm, before any opening delay",HOLD
+trip,one arm 52.5 V 0.12 s,89.271255,J,"Persistent short in other arm, before any opening delay",HOLD
+trip,one arm 52.5 V 6.61 s,4917.358300,J,"Persistent short in other arm, before any opening delay",HOLD
+release,COM at normal upper,26.110000,V,8 V SMBJ worst clamp comparison,HOLD
+release,output high,27.510000,V,Plus internal diode,HOLD
+release,pulse high,36.500000,V,"D8101 also clamping, before overshoot, compare 40 V",HOLD
+release,COM slew,0.433333,V/us,"1.5 uF minimum effective, compare 0.5 V/us",HOLD
+release,derated COM,0.650000,V/us,1.0 uF falsifies slew,HOLD
+release,magnetic energy 0.1 H,0.002620,J,"3 G2R and 2 G9EJH simultaneously, -25 C copper trial",HOLD
+release,one G9 0.1 H,0.871732,ms,"Fixed 8 V reverse approximation, before mechanical travel and capacitor",HOLD
+release,magnetic energy 1 H,0.026203,J,"3 G2R and 2 G9EJH simultaneously, -25 C copper trial",HOLD
+release,one G9 1 H,8.717324,ms,"Fixed 8 V reverse approximation, before mechanical travel and capacitor",HOLD
+release,magnetic energy 5 H,0.131015,J,"3 G2R and 2 G9EJH simultaneously, -25 C copper trial",HOLD
+release,one G9 5 H,43.586622,ms,"Fixed 8 V reverse approximation, before mechanical travel and capacitor",HOLD
+thermal,weak bias direct run,0.125327,W,"Two A bleeds, one B bleed and six new INA input proxies. Carry 0.15 W per station",HOLD
+thermal,retained current refs,0.005659,W,"1 k, 10, 10, 1 k. No duty discount",HOLD
+thermal,driver charge step,0.002371,J,"AC12 entry via 10 ohm, first pulse, check 2512 rating",HOLD
+thermal,additional charge at fan edge,1.251000,A,Above even 0.95 A fan low trip without motor. Check actual controlled dV/dt,HOLD
+thermal,fan pulse ramp,2.105850,ms,Minimum additional linear AC12 slew interval at simultaneous stress,HOLD

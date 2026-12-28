@@ -8,7 +8,7 @@ from behavior import ohms
 
 
 def guard(b):
-    blocked={"R91501","R91601","R91701","JP602","R535","R546","R8619"}
+    blocked={"R91501","R91601","R91701","JP602","R535","R546","R8619","R31319"}
     assert {r for r,v in b.assembly.items() if v=="DNP"}==blocked
     retired="R8405 R8408 U8210 U8211 U8220 U8221 Q561 Q562 R8400 U507 U534 U537 U538 J7615"
     retired+=" J560 J561 J562 J563 J564 J565 J566 J567 J568 J678 J7451 J7452 J7453 J7454 D501 C551 C552 C553"
@@ -108,8 +108,10 @@ def domains(b):
         if ref.startswith("J") or b.assembly[ref]!="FIT":
             continue
         cut=None
-        if ref in ("U1801","U707"):
+        if ref in ("U1801","U707","U31001","U31101"):
             cut=range(1,9)
+        elif ref in ("U31000","U31100"):
+            cut=range(1,11)
         elif ref in ("U2607","U2608"):
             cut=range(1,5)
         elif ref in ("U1811","U2600"):
@@ -125,7 +127,7 @@ def domains(b):
             group=set().union(*(nets[q] for q in subset))
             for wire in group:
                 nets[wire]=group
-    ids={G:"Station",F:"C4", "RUN_RET":"RUN floating","AGND":"AGND departure"}
+    ids={G:"Station",F:"C4", "RUN_RET":"RUN floating","AGND":"AGND departure","P_COM":"Jaw P","N_COM":"Jaw N"}
     for net in ids:
         assert set(ids)&nets[net]=={net},(net,set(ids)&nets[net])
     for ret,test in ((G,"V5_LOCAL V3V3_LOCAL V12_LOCAL RET_OK COMP_OK CLK_FB PWM_DRV"),
@@ -172,7 +174,10 @@ def peers(b,tmp):
            for t in xml.findall("nets/net") for n in t.findall("node")}
     owners={a["Mate"][8:]:a for a in rows(c1/"Endpoints.csv") if a["Mate"].startswith("Control.")}
     signed={r["control"]+".1" for r in rows(REVIEW/"Pairs.csv")}
-    assert set(owners)==signed=={q for q,d in terminals.items() if d[-1]=="C1"}
+    extra={f"J{i}.1" for i in range(31700,31711)}
+    assert set(owners)==signed|extra and signed.isdisjoint(extra)
+    assert signed=={q for q,d in terminals.items() if d[-1]=="C1"}
+    assert {q for q in extra if terminals[q][-1]=="C3"}==extra
     assert len(signed)==44
     assert {f"{r}.{i}" for r,p in b.wires.items() for i in p if re.fullmatch("J[0-9]+",r)}=={
         p for p in terminals if p.startswith("J")}
@@ -184,4 +189,4 @@ def peers(b,tmp):
     for p,s in {"U97320.14":"ISO_POST_OK","U97320.13":"WAKE_PROVED","U501.42":"ISETD",
                 "J7808.1":"VHV_A","J7839.1":"BANK_GAP_A","J7830.1":"CONTACT_ARM"}.items():
         assert power[p]==s,(p,s,power[p])
-    print(f"{len(signed)} live mating pairs verified, {len(terminals)-len(signed)} C3 reservations")
+    print(f"{len(signed)} B8 and {len(extra)} C3 pairs verified, {len(terminals)-len(signed)-len(extra)} other C3 endpoints")

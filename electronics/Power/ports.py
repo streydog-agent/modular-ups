@@ -119,3 +119,14 @@ external(7861, "CHARGE_F", "F_START.2", "in", "floating charge", "after source f
 external(7862, "CHARGE_D", "R_START_P.1", "out", "floating charge", "to 68 ohm plus arm then SW.3")
 external(7863, "THERM_FEED", "Thermal.Start", "out", "3V3 / PGND", "series thermal trips on all precharge bodies")
 external(7864, "PRE_COOL", "Thermal.End", "in", "3V3 / PGND", "latched upstream on loss", "low")
+
+# C3 limited diagnostic stimulation only. All active parts on the existing PCBs.
+witness = "L_BIAS B_BIAS L_PLUS B_PLUS L_MINUS B_MINUS D_REVERSE B_REVERSE L_LOAD B_LOAD EQ_REQ".split()
+for i,net in enumerate(witness):
+    external(31700+i,net,f"Control.J{31700+i}.1","in" if i>=8 else "out","3V3 / PGND",
+             "C3 arm test "+net,"low")
+dead = ("CAP_P","HV_LOCAL","L_IN","LV_IN","BAT_RAW","PROT","PGND","PORT_N","RAW_POST_PWR",
+        "LOCAL_SW","P1","RES_HI","RES_MID","RELEASE_24")
+for i,net in enumerate(dead):
+    external(31800+i,"CHECK_"+net,"JSRV."+str(1+i),"out","isolated meter",
+             "Limited closed-cover test of "+net,"open invalid")

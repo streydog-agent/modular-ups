@@ -187,6 +187,232 @@ C2705,1,1,RUN15,passive,RUN floating,RunB,FIT,Capacitor_SMD:C_0805_2012Metric,GR
 C2705,2,2,RUN_RET,passive,RUN floating,RunB,FIT,Capacitor_SMD:C_0805_2012Metric,GRM21BR71E105KA99L,HOLD
 C2709,1,1,V3V3_LOCAL,passive,Station,RunB,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
 C2709,2,2,PGND,passive,Station,RunB,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C31001,1,1,V3V3,passive,Station,ClipP,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C31001,2,2,PGND,passive,Station,ClipP,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C31002,1,1,P_3V3,passive,Jaw P,ClipP,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C31002,2,2,P_COM,passive,Jaw P,ClipP,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C31003,1,1,P_3V3,passive,Jaw P,ClipP,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C31003,2,2,P_COM,passive,Jaw P,ClipP,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C31004,1,1,P_3V3,passive,Jaw P,ClipP,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C31004,2,2,P_COM,passive,Jaw P,ClipP,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C31010,1,1,V3V3,passive,Station,ClipP,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C31010,2,2,PGND,passive,Station,ClipP,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C31011,1,1,V5,passive,Station,ClipP,FIT,Capacitor_SMD:C_1206_3216Metric,GRM31CR71E106KA12L,HOLD
+C31011,2,2,PGND,passive,Station,ClipP,FIT,Capacitor_SMD:C_1206_3216Metric,GRM31CR71E106KA12L,HOLD
+C31012,1,1,V5,passive,Station,ClipP,FIT,Capacitor_SMD:C_0805_2012Metric,GRM21BR71E105KA99L,HOLD
+C31012,2,2,PGND,passive,Station,ClipP,FIT,Capacitor_SMD:C_0805_2012Metric,GRM21BR71E105KA99L,HOLD
+C31013,1,1,V5,passive,Station,ClipP,FIT,Capacitor_SMD:C_0805_2012Metric,C0805C103J3GACTU,HOLD
+C31013,2,2,PGND,passive,Station,ClipP,FIT,Capacitor_SMD:C_0805_2012Metric,C0805C103J3GACTU,HOLD
+C31014,1,1,P_ISO,passive,Jaw P,ClipP,FIT,Capacitor_SMD:C_1206_3216Metric,GRM31CR71E106KA12L,HOLD
+C31014,2,2,P_COM,passive,Jaw P,ClipP,FIT,Capacitor_SMD:C_1206_3216Metric,GRM31CR71E106KA12L,HOLD
+C31015,1,1,P_ISO,passive,Jaw P,ClipP,FIT,Capacitor_SMD:C_0805_2012Metric,GRM21BR71E105KA99L,HOLD
+C31015,2,2,P_COM,passive,Jaw P,ClipP,FIT,Capacitor_SMD:C_0805_2012Metric,GRM21BR71E105KA99L,HOLD
+C31016,1,1,P_ISO,passive,Jaw P,ClipP,FIT,Capacitor_SMD:C_0805_2012Metric,C0805C103J3GACTU,HOLD
+C31016,2,2,P_COM,passive,Jaw P,ClipP,FIT,Capacitor_SMD:C_0805_2012Metric,C0805C103J3GACTU,HOLD
+C31017,1,1,P_3V3,passive,Jaw P,ClipP,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C31017,2,2,P_COM,passive,Jaw P,ClipP,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C31018,1,1,P_3V3,passive,Jaw P,ClipP,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C31018,2,2,P_COM,passive,Jaw P,ClipP,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C31019,1,1,P_3V3,passive,Jaw P,ClipP,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C31019,2,2,P_COM,passive,Jaw P,ClipP,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C31020,1,1,P_3V3,passive,Jaw P,ClipP,FIT,Capacitor_SMD:C_0805_2012Metric,GRM21BR71E105KA99L,HOLD
+C31020,2,2,P_COM,passive,Jaw P,ClipP,FIT,Capacitor_SMD:C_0805_2012Metric,GRM21BR71E105KA99L,HOLD
+C31021,1,1,P_MID,passive,Jaw P,ClipP,FIT,Capacitor_SMD:C_0805_2012Metric,GRM21BR71E105KA99L,HOLD
+C31021,2,2,P_COM,passive,Jaw P,ClipP,FIT,Capacitor_SMD:C_0805_2012Metric,GRM21BR71E105KA99L,HOLD
+C31022,1,1,P_K,passive,Jaw P,ClipP,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C102J5GACTU,HOLD
+C31022,2,2,P_COM,passive,Jaw P,ClipP,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C102J5GACTU,HOLD
+C31023,1,1,P_J,passive,Jaw P,ClipP,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C102J5GACTU,HOLD
+C31023,2,2,P_COM,passive,Jaw P,ClipP,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C102J5GACTU,HOLD
+C31024,1,1,P_V,passive,Jaw P,ClipP,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C102J5GACTU,HOLD
+C31024,2,2,P_COM,passive,Jaw P,ClipP,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C102J5GACTU,HOLD
+C31025,1,1,P_K,passive,Jaw P,ClipP,FIT,Capacitor_SMD:C_0805_2012Metric,C0805C103J3GACTU,HOLD
+C31025,2,2,P_J,passive,Jaw P,ClipP,FIT,Capacitor_SMD:C_0805_2012Metric,C0805C103J3GACTU,HOLD
+C31026,1,1,P_T,passive,Jaw P,ClipP,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C31026,2,2,P_COM,passive,Jaw P,ClipP,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C31101,1,1,V3V3,passive,Station,ClipN,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C31101,2,2,PGND,passive,Station,ClipN,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C31102,1,1,N_3V3,passive,Jaw N,ClipN,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C31102,2,2,N_COM,passive,Jaw N,ClipN,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C31103,1,1,N_3V3,passive,Jaw N,ClipN,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C31103,2,2,N_COM,passive,Jaw N,ClipN,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C31104,1,1,N_3V3,passive,Jaw N,ClipN,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C31104,2,2,N_COM,passive,Jaw N,ClipN,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C31110,1,1,V3V3,passive,Station,ClipN,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C31110,2,2,PGND,passive,Station,ClipN,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C31111,1,1,V5,passive,Station,ClipN,FIT,Capacitor_SMD:C_1206_3216Metric,GRM31CR71E106KA12L,HOLD
+C31111,2,2,PGND,passive,Station,ClipN,FIT,Capacitor_SMD:C_1206_3216Metric,GRM31CR71E106KA12L,HOLD
+C31112,1,1,V5,passive,Station,ClipN,FIT,Capacitor_SMD:C_0805_2012Metric,GRM21BR71E105KA99L,HOLD
+C31112,2,2,PGND,passive,Station,ClipN,FIT,Capacitor_SMD:C_0805_2012Metric,GRM21BR71E105KA99L,HOLD
+C31113,1,1,V5,passive,Station,ClipN,FIT,Capacitor_SMD:C_0805_2012Metric,C0805C103J3GACTU,HOLD
+C31113,2,2,PGND,passive,Station,ClipN,FIT,Capacitor_SMD:C_0805_2012Metric,C0805C103J3GACTU,HOLD
+C31114,1,1,N_ISO,passive,Jaw N,ClipN,FIT,Capacitor_SMD:C_1206_3216Metric,GRM31CR71E106KA12L,HOLD
+C31114,2,2,N_COM,passive,Jaw N,ClipN,FIT,Capacitor_SMD:C_1206_3216Metric,GRM31CR71E106KA12L,HOLD
+C31115,1,1,N_ISO,passive,Jaw N,ClipN,FIT,Capacitor_SMD:C_0805_2012Metric,GRM21BR71E105KA99L,HOLD
+C31115,2,2,N_COM,passive,Jaw N,ClipN,FIT,Capacitor_SMD:C_0805_2012Metric,GRM21BR71E105KA99L,HOLD
+C31116,1,1,N_ISO,passive,Jaw N,ClipN,FIT,Capacitor_SMD:C_0805_2012Metric,C0805C103J3GACTU,HOLD
+C31116,2,2,N_COM,passive,Jaw N,ClipN,FIT,Capacitor_SMD:C_0805_2012Metric,C0805C103J3GACTU,HOLD
+C31117,1,1,N_3V3,passive,Jaw N,ClipN,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C31117,2,2,N_COM,passive,Jaw N,ClipN,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C31118,1,1,N_3V3,passive,Jaw N,ClipN,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C31118,2,2,N_COM,passive,Jaw N,ClipN,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C31119,1,1,N_3V3,passive,Jaw N,ClipN,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C31119,2,2,N_COM,passive,Jaw N,ClipN,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C31120,1,1,N_3V3,passive,Jaw N,ClipN,FIT,Capacitor_SMD:C_0805_2012Metric,GRM21BR71E105KA99L,HOLD
+C31120,2,2,N_COM,passive,Jaw N,ClipN,FIT,Capacitor_SMD:C_0805_2012Metric,GRM21BR71E105KA99L,HOLD
+C31121,1,1,N_MID,passive,Jaw N,ClipN,FIT,Capacitor_SMD:C_0805_2012Metric,GRM21BR71E105KA99L,HOLD
+C31121,2,2,N_COM,passive,Jaw N,ClipN,FIT,Capacitor_SMD:C_0805_2012Metric,GRM21BR71E105KA99L,HOLD
+C31122,1,1,N_K,passive,Jaw N,ClipN,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C102J5GACTU,HOLD
+C31122,2,2,N_COM,passive,Jaw N,ClipN,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C102J5GACTU,HOLD
+C31123,1,1,N_J,passive,Jaw N,ClipN,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C102J5GACTU,HOLD
+C31123,2,2,N_COM,passive,Jaw N,ClipN,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C102J5GACTU,HOLD
+C31124,1,1,N_V,passive,Jaw N,ClipN,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C102J5GACTU,HOLD
+C31124,2,2,N_COM,passive,Jaw N,ClipN,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C102J5GACTU,HOLD
+C31125,1,1,N_K,passive,Jaw N,ClipN,FIT,Capacitor_SMD:C_0805_2012Metric,C0805C103J3GACTU,HOLD
+C31125,2,2,N_J,passive,Jaw N,ClipN,FIT,Capacitor_SMD:C_0805_2012Metric,C0805C103J3GACTU,HOLD
+C31126,1,1,N_T,passive,Jaw N,ClipN,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C31126,2,2,N_COM,passive,Jaw N,ClipN,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C31200,1,1,V5_LOCAL,passive,Station,Limit,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C31200,2,2,PGND,passive,Station,Limit,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C31201,1,1,V3V3_LOCAL,passive,Station,Limit,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C31201,2,2,PGND,passive,Station,Limit,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C31202,1,1,V3V3_LOCAL,passive,Station,Limit,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C31202,2,2,PGND,passive,Station,Limit,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C31203,1,1,V3V3_LOCAL,passive,Station,Limit,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C31203,2,2,PGND,passive,Station,Limit,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C31204,1,1,V3V3_LOCAL,passive,Station,Limit,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C31204,2,2,PGND,passive,Station,Limit,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C31205,1,1,V3V3_LOCAL,passive,Station,Limit,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C31205,2,2,PGND,passive,Station,Limit,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C31206,1,1,V3V3_LOCAL,passive,Station,Limit,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C31206,2,2,PGND,passive,Station,Limit,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C31207,1,1,V3V3_LOCAL,passive,Station,Limit,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C31207,2,2,PGND,passive,Station,Limit,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C31208,1,1,V3V3_LOCAL,passive,Station,Limit,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C31208,2,2,PGND,passive,Station,Limit,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C31209,1,1,V3V3_LOCAL,passive,Station,Limit,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C31209,2,2,PGND,passive,Station,Limit,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C31210,1,1,V3V3_LOCAL,passive,Station,Consent,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C31210,2,2,PGND,passive,Station,Consent,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C31211,1,1,V3V3_LOCAL,passive,Station,Consent,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C31211,2,2,PGND,passive,Station,Consent,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C31212,1,1,V3V3_LOCAL,passive,Station,Consent,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C31212,2,2,PGND,passive,Station,Consent,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C31213,1,1,V3V3_LOCAL,passive,Station,Consent,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C31213,2,2,PGND,passive,Station,Consent,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C31214,1,1,V3V3_LOCAL,passive,Station,Consent,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C31214,2,2,PGND,passive,Station,Consent,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C31215,1,1,V3V3_LOCAL,passive,Station,Consent,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C31215,2,2,PGND,passive,Station,Consent,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C31218,1,1,V3V3_LOCAL,passive,Station,Consent,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C31218,2,2,PGND,passive,Station,Consent,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C31300,1,1,FLOW_DIV,passive,Station,Challenge,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C102J5GACTU,HOLD
+C31300,2,2,PGND,passive,Station,Challenge,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C102J5GACTU,HOLD
+C31301,1,1,V3V3_LOCAL,passive,Station,Challenge,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C31301,2,2,PGND,passive,Station,Challenge,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C31302,1,1,V3V3_LOCAL,passive,Station,Challenge,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C31302,2,2,PGND,passive,Station,Challenge,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C31303,1,1,V3V3_LOCAL,passive,Station,Challenge,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C31303,2,2,PGND,passive,Station,Challenge,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C31304,1,1,V3V3_LOCAL,passive,Station,Challenge,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C31304,2,2,PGND,passive,Station,Challenge,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C31306,1,1,V3V3_LOCAL,passive,Station,Challenge,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C31306,2,2,PGND,passive,Station,Challenge,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C31307,1,1,OSC_C,passive,Station,Challenge,FIT,Capacitor_SMD:C_0805_2012Metric,C0805C103J3GACTU,HOLD
+C31307,2,2,PGND,passive,Station,Challenge,FIT,Capacitor_SMD:C_0805_2012Metric,C0805C103J3GACTU,HOLD
+C31308,1,1,PICK_DLY,passive,Station,Challenge,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C221J5GACTU,HOLD
+C31308,2,2,PGND,passive,Station,Challenge,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C221J5GACTU,HOLD
+C31309,1,1,RESET_DLY,passive,Station,Challenge,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C102J5GACTU,HOLD
+C31309,2,2,PGND,passive,Station,Challenge,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C102J5GACTU,HOLD
+C31311,1,1,PICK_HI,passive,Station,Challenge,FIT,Capacitor_SMD:C_0805_2012Metric,GRM21BR71E105KA99L,HOLD
+C31311,2,2,PGND,passive,Station,Challenge,FIT,Capacitor_SMD:C_0805_2012Metric,GRM21BR71E105KA99L,HOLD
+C31312,1,1,PICK_M,passive,Station,Challenge,FIT,Capacitor_SMD:C_0805_2012Metric,GRM21BR71E105KA99L,HOLD
+C31312,2,2,PGND,passive,Station,Challenge,FIT,Capacitor_SMD:C_0805_2012Metric,GRM21BR71E105KA99L,HOLD
+C31313,1,1,PICK_LO,passive,Station,Challenge,FIT,Capacitor_SMD:C_0805_2012Metric,GRM21BR71E105KA99L,HOLD
+C31313,2,2,PGND,passive,Station,Challenge,FIT,Capacitor_SMD:C_0805_2012Metric,GRM21BR71E105KA99L,HOLD
+C31400,1,1,V3V3_LOCAL,passive,Station,Reference,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C31400,2,2,PGND,passive,Station,Reference,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C31401,1,1,V3V3_LOCAL,passive,Station,Reference,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C31401,2,2,PGND,passive,Station,Reference,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C31700,1,1,V3V3_LOCAL,passive,Station,TestWinding,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C31700,2,2,PGND,passive,Station,TestWinding,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C31701,1,1,V3V3_LOCAL,passive,Station,TestWinding,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C31701,2,2,PGND,passive,Station,TestWinding,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C31702,1,1,V3V3_LOCAL,passive,Station,TestWinding,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C31702,2,2,PGND,passive,Station,TestWinding,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C31703,1,1,V3V3_LOCAL,passive,Station,TestWinding,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C31703,2,2,PGND,passive,Station,TestWinding,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C31704,1,1,V3V3_LOCAL,passive,Station,TestWinding,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C31704,2,2,PGND,passive,Station,TestWinding,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C31705,1,1,V3V3_LOCAL,passive,Station,TestWinding,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C31705,2,2,PGND,passive,Station,TestWinding,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C31706,1,1,V3V3_LOCAL,passive,Station,TestWinding,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C31706,2,2,PGND,passive,Station,TestWinding,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C31707,1,1,V3V3_LOCAL,passive,Station,TestExport,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C31707,2,2,PGND,passive,Station,TestExport,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C31708,1,1,V3V3_LOCAL,passive,Station,TestExport,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C31708,2,2,PGND,passive,Station,TestExport,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C31711,1,1,V3V3_LOCAL,passive,Station,TestExport,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C31711,2,2,PGND,passive,Station,TestExport,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C31712,1,1,V3V3_LOCAL,passive,Station,TestExport,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C31712,2,2,PGND,passive,Station,TestExport,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C31713,1,1,V3V3_LOCAL,passive,Station,TestExport,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C31713,2,2,PGND,passive,Station,TestExport,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C31714,1,1,V3V3_LOCAL,passive,Station,TestExport,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C31714,2,2,PGND,passive,Station,TestExport,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C31715,1,1,V3V3_LOCAL,passive,Station,TestExport,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C31715,2,2,PGND,passive,Station,TestExport,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C31716,1,1,V3V3_LOCAL,passive,Station,TestExport,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C31716,2,2,PGND,passive,Station,TestExport,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C31717,1,1,V3V3_LOCAL,passive,Station,TestExport,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C31717,2,2,PGND,passive,Station,TestExport,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C31718,1,1,V3V3_LOCAL,passive,Station,TestExport,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C31718,2,2,PGND,passive,Station,TestExport,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C31719,1,1,V3V3_LOCAL,passive,Station,TestWinding,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C31719,2,2,PGND,passive,Station,TestWinding,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C31720,1,1,V3V3_LOCAL,passive,Station,TestExport,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C31720,2,2,PGND,passive,Station,TestExport,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C32000,1,1,AC12,passive,Station,Return,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C32000,2,2,PGND,passive,Station,Return,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C32001,1,1,V3V3_LOCAL,passive,Station,Return,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C32001,2,2,PGND,passive,Station,Return,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C32002,1,1,V3V3_LOCAL,passive,Station,Return,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C32002,2,2,PGND,passive,Station,Return,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C32003,1,1,V3V3_LOCAL,passive,Station,Return,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C32003,2,2,PGND,passive,Station,Return,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C32004,1,1,V3V3_LOCAL,passive,Station,Return,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C32004,2,2,PGND,passive,Station,Return,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C32005,1,1,AC12,passive,Station,Return,FIT,Capacitor_SMD:C_1206_3216Metric,GRM31CR71E106KA12L,HOLD
+C32005,2,2,PGND,passive,Station,Return,FIT,Capacitor_SMD:C_1206_3216Metric,GRM31CR71E106KA12L,HOLD
+C32006,1,1,AP2_S,passive,Station,Return,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C331J5GACTU,HOLD
+C32006,2,2,PICK_M,passive,Station,Return,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C331J5GACTU,HOLD
+C32010,1,1,AC12,passive,Station,Return,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C32010,2,2,PGND,passive,Station,Return,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C32011,1,1,V3V3_LOCAL,passive,Station,Return,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C32011,2,2,PGND,passive,Station,Return,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C32012,1,1,V3V3_LOCAL,passive,Station,Return,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C32012,2,2,PGND,passive,Station,Return,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C32013,1,1,V3V3_LOCAL,passive,Station,Return,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C32013,2,2,PGND,passive,Station,Return,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C32014,1,1,V3V3_LOCAL,passive,Station,Return,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C32014,2,2,PGND,passive,Station,Return,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C32015,1,1,AC12,passive,Station,Return,FIT,Capacitor_SMD:C_1206_3216Metric,GRM31CR71E106KA12L,HOLD
+C32015,2,2,PGND,passive,Station,Return,FIT,Capacitor_SMD:C_1206_3216Metric,GRM31CR71E106KA12L,HOLD
+C32016,1,1,BOND_S,passive,Station,Return,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C331J5GACTU,HOLD
+C32016,2,2,PICK_M,passive,Station,Return,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C331J5GACTU,HOLD
+C32020,1,1,AC12,passive,Station,Reference,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C32020,2,2,PGND,passive,Station,Reference,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C32021,1,1,V3V3_LOCAL,passive,Station,Reference,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C32021,2,2,PGND,passive,Station,Reference,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C32022,1,1,V3V3_LOCAL,passive,Station,Reference,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C32022,2,2,PGND,passive,Station,Reference,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C32023,1,1,V3V3_LOCAL,passive,Station,Reference,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C32023,2,2,PGND,passive,Station,Reference,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C32024,1,1,V3V3_LOCAL,passive,Station,Reference,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C32024,2,2,PGND,passive,Station,Reference,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C32025,1,1,AC12,passive,Station,Reference,FIT,Capacitor_SMD:C_1206_3216Metric,GRM31CR71E106KA12L,HOLD
+C32025,2,2,PGND,passive,Station,Reference,FIT,Capacitor_SMD:C_1206_3216Metric,GRM31CR71E106KA12L,HOLD
+C32026,1,1,ARF_S,passive,Station,Reference,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C331J5GACTU,HOLD
+C32026,2,2,PICK_M,passive,Station,Reference,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C331J5GACTU,HOLD
 C505,1,1,V5_LOCAL,passive,Station,Shunts,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
 C505,2,2,PGND,passive,Station,Shunts,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
 C530,1,1,BR_IN_P,passive,Station,Shunts,FIT,Capacitor_SMD:C_0805_2012Metric,GRM21BR71E105KA99L,HOLD
@@ -339,6 +565,8 @@ C8311,1,1,V3V3_LOCAL,passive,Station,Sequencer,FIT,Capacitor_SMD:C_0603_1608Metr
 C8311,2,2,PGND,passive,Station,Sequencer,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
 C8312,1,1,V3V3_LOCAL,passive,Station,Sequencer,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
 C8312,2,2,PGND,passive,Station,Sequencer,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C831300,1,1,V5_LOCAL,passive,Station,Challenge,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
+C831300,2,2,PGND,passive,Station,Challenge,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
 C8400,1,1,MAIN_P,passive,Station,Shunts,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C102J5GACTU,HOLD
 C8400,2,2,MAIN_N,passive,Station,Shunts,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C102J5GACTU,HOLD
 C8401,1,1,V3V3_LOCAL,passive,Station,Shunts,FIT,Capacitor_SMD:C_0603_1608Metric,C0603C104K5RACTU,HOLD
@@ -425,6 +653,27 @@ D2600,1,K,PA_BLOCK,passive,RUN floating,RunA,FIT,Diode_SMD:D_SOD-123,BAV21W-7-F,
 D2600,2,A,RUN15,passive,RUN floating,RunA,FIT,Diode_SMD:D_SOD-123,BAV21W-7-F,HOLD
 D2700,1,K,PB_BLOCK,passive,RUN floating,RunB,FIT,Diode_SMD:D_SOD-123,BAV21W-7-F,HOLD
 D2700,2,A,RUN15,passive,RUN floating,RunB,FIT,Diode_SMD:D_SOD-123,BAV21W-7-F,HOLD
+D31000,1,A,P_K,passive,Jaw P,ClipP,FIT,Package_TO_SOT_SMD:SOT-23,"BAV199,215",HOLD
+D31000,2,K,P_J,passive,Jaw P,ClipP,FIT,Package_TO_SOT_SMD:SOT-23,"BAV199,215",HOLD
+D31000,3,MID,NC,no_connect,NC,ClipP,FIT,Package_TO_SOT_SMD:SOT-23,"BAV199,215",HOLD
+D31001,1,A,P_J,passive,Jaw P,ClipP,FIT,Package_TO_SOT_SMD:SOT-23,"BAV199,215",HOLD
+D31001,2,K,P_K,passive,Jaw P,ClipP,FIT,Package_TO_SOT_SMD:SOT-23,"BAV199,215",HOLD
+D31001,3,MID,NC,no_connect,NC,ClipP,FIT,Package_TO_SOT_SMD:SOT-23,"BAV199,215",HOLD
+D31100,1,A,N_K,passive,Jaw N,ClipN,FIT,Package_TO_SOT_SMD:SOT-23,"BAV199,215",HOLD
+D31100,2,K,N_J,passive,Jaw N,ClipN,FIT,Package_TO_SOT_SMD:SOT-23,"BAV199,215",HOLD
+D31100,3,MID,NC,no_connect,NC,ClipN,FIT,Package_TO_SOT_SMD:SOT-23,"BAV199,215",HOLD
+D31101,1,A,N_J,passive,Jaw N,ClipN,FIT,Package_TO_SOT_SMD:SOT-23,"BAV199,215",HOLD
+D31101,2,K,N_K,passive,Jaw N,ClipN,FIT,Package_TO_SOT_SMD:SOT-23,"BAV199,215",HOLD
+D31101,3,MID,NC,no_connect,NC,ClipN,FIT,Package_TO_SOT_SMD:SOT-23,"BAV199,215",HOLD
+D32000,1,A,PGND,passive,Station,Return,FIT,Package_TO_SOT_SMD:SOT-23,"BAT54S,215",HOLD
+D32000,2,K,V3V3_LOCAL,passive,Station,Return,FIT,Package_TO_SOT_SMD:SOT-23,"BAT54S,215",HOLD
+D32000,3,MID,AP2_S,passive,Station,Return,FIT,Package_TO_SOT_SMD:SOT-23,"BAT54S,215",HOLD
+D32010,1,A,PGND,passive,Station,Return,FIT,Package_TO_SOT_SMD:SOT-23,"BAT54S,215",HOLD
+D32010,2,K,V3V3_LOCAL,passive,Station,Return,FIT,Package_TO_SOT_SMD:SOT-23,"BAT54S,215",HOLD
+D32010,3,MID,BOND_S,passive,Station,Return,FIT,Package_TO_SOT_SMD:SOT-23,"BAT54S,215",HOLD
+D32020,1,A,PGND,passive,Station,Reference,FIT,Package_TO_SOT_SMD:SOT-23,"BAT54S,215",HOLD
+D32020,2,K,V3V3_LOCAL,passive,Station,Reference,FIT,Package_TO_SOT_SMD:SOT-23,"BAT54S,215",HOLD
+D32020,3,MID,ARF_S,passive,Station,Reference,FIT,Package_TO_SOT_SMD:SOT-23,"BAT54S,215",HOLD
 D9010,1,K,ISO5,passive,C4,Ends,FIT,Package_TO_SOT_SMD:SOT-23,LM4040B25IDBZR,HOLD
 D9010,2,A,END_LOW,passive,C4,Ends,FIT,Package_TO_SOT_SMD:SOT-23,LM4040B25IDBZR,HOLD
 D9010,3,NC,NC,no_connect,NC,Ends,FIT,Package_TO_SOT_SMD:SOT-23,LM4040B25IDBZR,HOLD
@@ -432,13 +681,17 @@ F1801,1,1,V12_LOCAL,passive,Station,Floating,FIT,Fuse:Fuse_1206_3216Metric,04670
 F1801,2,2,LINK12,passive,Station,Floating,FIT,Fuse:Fuse_1206_3216Metric,0467001.NR,HOLD
 F740,1,1,V12_LOCAL,passive,Station,Secondary,FIT,Fuse:Fuse_1206_3216Metric,0467002.NR,HOLD
 F740,2,2,BUCK_12,passive,Station,Secondary,FIT,Fuse:Fuse_1206_3216Metric,0467002.NR,HOLD
+FB31000,1,1,P_ISO,passive,Jaw P,ClipP,FIT,Inductor_SMD:L_0603_1608Metric,BLM18AG601SN1D,HOLD
+FB31000,2,2,P_3V3,passive,Jaw P,ClipP,FIT,Inductor_SMD:L_0603_1608Metric,BLM18AG601SN1D,HOLD
+FB31100,1,1,N_ISO,passive,Jaw N,ClipN,FIT,Inductor_SMD:L_0603_1608Metric,BLM18AG601SN1D,HOLD
+FB31100,2,2,N_3V3,passive,Jaw N,ClipN,FIT,Inductor_SMD:L_0603_1608Metric,BLM18AG601SN1D,HOLD
 FB701,1,1,V3V3_LOCAL,passive,Station,Processor,FIT,Inductor_SMD:L_0603_1608Metric,BLM18AG601SN1D,HOLD
 FB701,2,2,VDDA,passive,Station,Processor,FIT,Inductor_SMD:L_0603_1608Metric,BLM18AG601SN1D,HOLD
 J1401,1,P,FAN12,passive,Station,GateSupply,LAND,WireHands:SolderWirePad_1x01_SMD_1x2mm,Wire land,HOLD
 J1402,1,P,PGND,passive,Station,GateSupply,LAND,WireHands:SolderWirePad_1x01_SMD_1x2mm,Wire land,HOLD
 J1403,1,P,FAN_TACH,passive,Station,GateSupply,LAND,WireHands:SolderWirePad_1x01_SMD_1x2mm,Wire land,HOLD
-J1405,1,P,FLOW_WET,passive,Station,GateSupply,LAND,WireHands:SolderWirePad_1x01_SMD_1x2mm,Wire land,HOLD
-J1406,1,P,FLOW_OK,passive,Station,GateSupply,LAND,WireHands:SolderWirePad_1x01_SMD_1x2mm,Wire land,HOLD
+J1405,1,P,FLOW_WET,passive,Station,GateSupply,LAND,TestPoint:TestPoint_Pad_D1.5mm,Probe land,HOLD
+J1406,1,P,FLOW_OK,passive,Station,GateSupply,LAND,TestPoint:TestPoint_Pad_D1.5mm,Probe land,HOLD
 J1801,1,C1,REF_TEST,passive,C4,Floating,LAND,C2:Clock4,Four wire lands,HOLD
 J1801,2,C2,CLK_A,passive,C4,Floating,LAND,C2:Clock4,Four wire lands,HOLD
 J1801,3,C3,CLK_B,passive,C4,Floating,LAND,C2:Clock4,Four wire lands,HOLD
@@ -459,6 +712,44 @@ J2613,1,P,S4_T,passive,RUN floating,RunA,LAND,WireHands:SolderWirePad_1x01_SMD_1
 J2711,1,P,S5_B,passive,RUN floating,RunB,LAND,WireHands:SolderWirePad_1x01_SMD_1x2mm,Wire land,HOLD
 J2712,1,P,S5_A,passive,RUN floating,RunB,LAND,WireHands:SolderWirePad_1x01_SMD_1x2mm,Wire land,HOLD
 J2713,1,P,S6_T,passive,RUN floating,RunB,LAND,WireHands:SolderWirePad_1x01_SMD_1x2mm,Wire land,HOLD
+J31000,1,P,P_K,passive,Jaw P,ClipP,LAND,WireHands:SolderWirePad_1x01_SMD_1x2mm,Wire land,HOLD
+J31001,1,P,P_J,passive,Jaw P,ClipP,LAND,WireHands:SolderWirePad_1x01_SMD_1x2mm,Wire land,HOLD
+J31002,1,P,P_V,passive,Jaw P,ClipP,LAND,WireHands:SolderWirePad_1x01_SMD_1x2mm,Wire land,HOLD
+J31003,1,P,P_T,passive,Jaw P,ClipP,LAND,WireHands:SolderWirePad_1x01_SMD_1x2mm,Wire land,HOLD
+J31004,1,P,P_COM,passive,Jaw P,ClipP,LAND,WireHands:SolderWirePad_1x01_SMD_1x2mm,Wire land,HOLD
+J31100,1,P,N_K,passive,Jaw N,ClipN,LAND,WireHands:SolderWirePad_1x01_SMD_1x2mm,Wire land,HOLD
+J31101,1,P,N_J,passive,Jaw N,ClipN,LAND,WireHands:SolderWirePad_1x01_SMD_1x2mm,Wire land,HOLD
+J31102,1,P,N_V,passive,Jaw N,ClipN,LAND,WireHands:SolderWirePad_1x01_SMD_1x2mm,Wire land,HOLD
+J31103,1,P,N_T,passive,Jaw N,ClipN,LAND,WireHands:SolderWirePad_1x01_SMD_1x2mm,Wire land,HOLD
+J31104,1,P,N_COM,passive,Jaw N,ClipN,LAND,WireHands:SolderWirePad_1x01_SMD_1x2mm,Wire land,HOLD
+J31200,1,P,MEMBER_OK,passive,Station,Limit,LAND,WireHands:SolderWirePad_1x01_SMD_1x2mm,Wire land,HOLD
+J31201,1,P,CHECK_SEAT,passive,Station,Limit,LAND,WireHands:SolderWirePad_1x01_SMD_1x2mm,Wire land,HOLD
+J31300,1,P,FAN12,passive,Station,Challenge,LAND,WireHands:SolderWirePad_1x01_SMD_1x2mm,Wire land,HOLD
+J31301,1,P,LOCAL_FLOW,passive,Station,Challenge,LAND,WireHands:SolderWirePad_1x01_SMD_1x2mm,Wire land,HOLD
+J31302,1,P,PGND,passive,Station,Challenge,LAND,WireHands:SolderWirePad_1x01_SMD_1x2mm,Wire land,HOLD
+J31700,1,P,L_BIAS,passive,Station,TestWinding,LAND,WireHands:SolderWirePad_1x01_SMD_1x2mm,Wire land,HOLD
+J31701,1,P,B_BIAS,passive,Station,TestWinding,LAND,WireHands:SolderWirePad_1x01_SMD_1x2mm,Wire land,HOLD
+J31702,1,P,L_PLUS,passive,Station,TestWinding,LAND,WireHands:SolderWirePad_1x01_SMD_1x2mm,Wire land,HOLD
+J31703,1,P,B_PLUS,passive,Station,TestWinding,LAND,WireHands:SolderWirePad_1x01_SMD_1x2mm,Wire land,HOLD
+J31704,1,P,L_MINUS,passive,Station,TestWinding,LAND,WireHands:SolderWirePad_1x01_SMD_1x2mm,Wire land,HOLD
+J31705,1,P,B_MINUS,passive,Station,TestWinding,LAND,WireHands:SolderWirePad_1x01_SMD_1x2mm,Wire land,HOLD
+J31706,1,P,D_REVERSE,passive,Station,TestWinding,LAND,WireHands:SolderWirePad_1x01_SMD_1x2mm,Wire land,HOLD
+J31707,1,P,B_REVERSE,passive,Station,TestWinding,LAND,WireHands:SolderWirePad_1x01_SMD_1x2mm,Wire land,HOLD
+J31708,1,P,L_LOAD,passive,Station,TestExport,LAND,WireHands:SolderWirePad_1x01_SMD_1x2mm,Wire land,HOLD
+J31709,1,P,B_LOAD,passive,Station,TestExport,LAND,WireHands:SolderWirePad_1x01_SMD_1x2mm,Wire land,HOLD
+J31710,1,P,EQ_REQ,passive,Station,TestExport,LAND,WireHands:SolderWirePad_1x01_SMD_1x2mm,Wire land,HOLD
+J32000,1,P,AP2_TX,passive,Station,Return,LAND,WireHands:SolderWirePad_1x01_SMD_1x2mm,Wire land,HOLD
+J32001,1,P,PGND,passive,Station,Return,LAND,WireHands:SolderWirePad_1x01_SMD_1x2mm,Wire land,HOLD
+J32002,1,P,AP2_RX,passive,Station,Return,LAND,WireHands:SolderWirePad_1x01_SMD_1x2mm,Wire land,HOLD
+J32003,1,P,PICK_M,passive,Station,Return,LAND,WireHands:SolderWirePad_1x01_SMD_1x2mm,Wire land,HOLD
+J32010,1,P,BOND_TX,passive,Station,Return,LAND,WireHands:SolderWirePad_1x01_SMD_1x2mm,Wire land,HOLD
+J32011,1,P,PGND,passive,Station,Return,LAND,WireHands:SolderWirePad_1x01_SMD_1x2mm,Wire land,HOLD
+J32012,1,P,BOND_RX,passive,Station,Return,LAND,WireHands:SolderWirePad_1x01_SMD_1x2mm,Wire land,HOLD
+J32013,1,P,PICK_M,passive,Station,Return,LAND,WireHands:SolderWirePad_1x01_SMD_1x2mm,Wire land,HOLD
+J32020,1,P,ARF_TX,passive,Station,Reference,LAND,WireHands:SolderWirePad_1x01_SMD_1x2mm,Wire land,HOLD
+J32021,1,P,PGND,passive,Station,Reference,LAND,WireHands:SolderWirePad_1x01_SMD_1x2mm,Wire land,HOLD
+J32022,1,P,ARF_RX,passive,Station,Reference,LAND,WireHands:SolderWirePad_1x01_SMD_1x2mm,Wire land,HOLD
+J32023,1,P,PICK_M,passive,Station,Reference,LAND,WireHands:SolderWirePad_1x01_SMD_1x2mm,Wire land,HOLD
 J670,1,P,V10_AUX,passive,Station,GateSupply,LAND,WireHands:SolderWirePad_1x01_SMD_1x2mm,Wire land,HOLD
 J671,1,P,PGND,passive,Station,GateSupply,LAND,WireHands:SolderWirePad_1x01_SMD_1x2mm,Wire land,HOLD
 J672,1,P,UVLO_D,passive,Station,Lock,LAND,WireHands:SolderWirePad_1x01_SMD_1x2mm,Wire land,HOLD
@@ -484,22 +775,22 @@ J7402,1,P,CANL,passive,C4,Role,LAND,WireHands:SolderWirePad_1x01_SMD_1x2mm,Wire 
 J7403,1,P,CANH,passive,C4,Role,LAND,WireHands:SolderWirePad_1x01_SMD_1x2mm,Wire land,HOLD
 J7411,1,P,TX_Y,passive,C4,Role,LAND,WireHands:SolderWirePad_1x01_SMD_1x2mm,Wire land,HOLD
 J7412,1,P,TX_Z,passive,C4,Role,LAND,WireHands:SolderWirePad_1x01_SMD_1x2mm,Wire land,HOLD
-J7501,1,P,SCLK_P,passive,Station,Jaws,LAND,WireHands:SolderWirePad_1x01_SMD_1x2mm,Wire land,HOLD
-J7502,1,P,JAW_DOUT_P,passive,Station,Jaws,LAND,WireHands:SolderWirePad_1x01_SMD_1x2mm,Wire land,HOLD
-J7503,1,P,DIN_P,passive,Station,Jaws,LAND,WireHands:SolderWirePad_1x01_SMD_1x2mm,Wire land,HOLD
-J7504,1,P,CS_N_P,passive,Station,Jaws,LAND,WireHands:SolderWirePad_1x01_SMD_1x2mm,Wire land,HOLD
-J7505,1,P,DRDY_P,passive,Station,Jaws,LAND,WireHands:SolderWirePad_1x01_SMD_1x2mm,Wire land,HOLD
-J7506,1,P,DIAG_P,passive,Station,Jaws,LAND,WireHands:SolderWirePad_1x01_SMD_1x2mm,Wire land,HOLD
-J7507,1,P,PULSE_P,passive,Station,Jaws,LAND,WireHands:SolderWirePad_1x01_SMD_1x2mm,Wire land,HOLD
-J7508,1,P,PGND,passive,Station,Jaws,LAND,WireHands:SolderWirePad_1x01_SMD_1x2mm,Wire land,HOLD
-J7511,1,P,SCLK_N,passive,Station,Jaws,LAND,WireHands:SolderWirePad_1x01_SMD_1x2mm,Wire land,HOLD
-J7512,1,P,DOUT_N,passive,Station,Jaws,LAND,WireHands:SolderWirePad_1x01_SMD_1x2mm,Wire land,HOLD
-J7513,1,P,DIN_N,passive,Station,Jaws,LAND,WireHands:SolderWirePad_1x01_SMD_1x2mm,Wire land,HOLD
-J7514,1,P,CS_N_N,passive,Station,Jaws,LAND,WireHands:SolderWirePad_1x01_SMD_1x2mm,Wire land,HOLD
-J7515,1,P,DRDY_N,passive,Station,Jaws,LAND,WireHands:SolderWirePad_1x01_SMD_1x2mm,Wire land,HOLD
-J7516,1,P,DIAG_N,passive,Station,Jaws,LAND,WireHands:SolderWirePad_1x01_SMD_1x2mm,Wire land,HOLD
-J7517,1,P,PULSE_N,passive,Station,Jaws,LAND,WireHands:SolderWirePad_1x01_SMD_1x2mm,Wire land,HOLD
-J7518,1,P,PGND,passive,Station,Jaws,LAND,WireHands:SolderWirePad_1x01_SMD_1x2mm,Wire land,HOLD
+J7501,1,P,SCLK_P,passive,Station,Jaws,LAND,TestPoint:TestPoint_Pad_D1.5mm,Probe land,HOLD
+J7502,1,P,JAW_DOUT_P,passive,Station,Jaws,LAND,TestPoint:TestPoint_Pad_D1.5mm,Probe land,HOLD
+J7503,1,P,DIN_P,passive,Station,Jaws,LAND,TestPoint:TestPoint_Pad_D1.5mm,Probe land,HOLD
+J7504,1,P,CS_N_P,passive,Station,Jaws,LAND,TestPoint:TestPoint_Pad_D1.5mm,Probe land,HOLD
+J7505,1,P,DRDY_P,passive,Station,Jaws,LAND,TestPoint:TestPoint_Pad_D1.5mm,Probe land,HOLD
+J7506,1,P,DIAG_P,passive,Station,Jaws,LAND,TestPoint:TestPoint_Pad_D1.5mm,Probe land,HOLD
+J7507,1,P,PULSE_P,passive,Station,Jaws,LAND,TestPoint:TestPoint_Pad_D1.5mm,Probe land,HOLD
+J7508,1,P,PGND,passive,Station,Jaws,LAND,TestPoint:TestPoint_Pad_D1.5mm,Probe land,HOLD
+J7511,1,P,SCLK_N,passive,Station,Jaws,LAND,TestPoint:TestPoint_Pad_D1.5mm,Probe land,HOLD
+J7512,1,P,DOUT_N,passive,Station,Jaws,LAND,TestPoint:TestPoint_Pad_D1.5mm,Probe land,HOLD
+J7513,1,P,DIN_N,passive,Station,Jaws,LAND,TestPoint:TestPoint_Pad_D1.5mm,Probe land,HOLD
+J7514,1,P,CS_N_N,passive,Station,Jaws,LAND,TestPoint:TestPoint_Pad_D1.5mm,Probe land,HOLD
+J7515,1,P,DRDY_N,passive,Station,Jaws,LAND,TestPoint:TestPoint_Pad_D1.5mm,Probe land,HOLD
+J7516,1,P,DIAG_N,passive,Station,Jaws,LAND,TestPoint:TestPoint_Pad_D1.5mm,Probe land,HOLD
+J7517,1,P,PULSE_N,passive,Station,Jaws,LAND,TestPoint:TestPoint_Pad_D1.5mm,Probe land,HOLD
+J7518,1,P,PGND,passive,Station,Jaws,LAND,TestPoint:TestPoint_Pad_D1.5mm,Probe land,HOLD
 J7521,1,P,BANK_GAP_A,passive,Station,Voltage,LAND,WireHands:SolderWirePad_1x01_SMD_1x2mm,Wire land,HOLD
 J7522,1,P,VRAW_A_IN,passive,Station,Voltage,LAND,WireHands:SolderWirePad_1x01_SMD_1x2mm,Wire land,HOLD
 J7523,1,P,VPROT_A,passive,Station,Voltage,LAND,WireHands:SolderWirePad_1x01_SMD_1x2mm,Wire land,HOLD
@@ -508,22 +799,22 @@ J7525,1,P,VHV_A,passive,Station,Voltage,LAND,WireHands:SolderWirePad_1x01_SMD_1x
 J7526,1,P,VBUS_A,passive,Station,Voltage,LAND,WireHands:SolderWirePad_1x01_SMD_1x2mm,Wire land,HOLD
 J7527,1,P,T_AMB,passive,Station,Voltage,LAND,WireHands:SolderWirePad_1x01_SMD_1x2mm,Wire land,HOLD
 J7528,1,P,PGND,passive,Station,Voltage,LAND,WireHands:SolderWirePad_1x01_SMD_1x2mm,Wire land,HOLD
-J7541,1,P,V3V3,passive,Station,Jaws,LAND,WireHands:SolderWirePad_1x01_SMD_1x2mm,Wire land,HOLD
-J7542,1,P,V5,passive,Station,Jaws,LAND,WireHands:SolderWirePad_1x01_SMD_1x2mm,Wire land,HOLD
-J7543,1,P,V3V3,passive,Station,Jaws,LAND,WireHands:SolderWirePad_1x01_SMD_1x2mm,Wire land,HOLD
-J7544,1,P,V5,passive,Station,Jaws,LAND,WireHands:SolderWirePad_1x01_SMD_1x2mm,Wire land,HOLD
+J7541,1,P,V3V3,passive,Station,Jaws,LAND,TestPoint:TestPoint_Pad_D1.5mm,Probe land,HOLD
+J7542,1,P,V5,passive,Station,Jaws,LAND,TestPoint:TestPoint_Pad_D1.5mm,Probe land,HOLD
+J7543,1,P,V3V3,passive,Station,Jaws,LAND,TestPoint:TestPoint_Pad_D1.5mm,Probe land,HOLD
+J7544,1,P,V5,passive,Station,Jaws,LAND,TestPoint:TestPoint_Pad_D1.5mm,Probe land,HOLD
 J7601,1,P,FAULT_N,passive,Station,Contacts,LAND,WireHands:SolderWirePad_1x01_SMD_1x2mm,Wire land,HOLD
 J7602,1,P,PORT_LOCKED,passive,Station,Contacts,LAND,WireHands:SolderWirePad_1x01_SMD_1x2mm,Wire land,HOLD
-J7603,1,P,SAFE_OFF,passive,Station,Contacts,LAND,WireHands:SolderWirePad_1x01_SMD_1x2mm,Wire land,HOLD
-J7604,1,P,MAIN_FB,passive,Station,Contacts,LAND,WireHands:SolderWirePad_1x01_SMD_1x2mm,Wire land,HOLD
-J7605,1,P,PRE_FB,passive,Station,Contacts,LAND,WireHands:SolderWirePad_1x01_SMD_1x2mm,Wire land,HOLD
-J7606,1,P,K_OUT_FB,passive,Station,Contacts,LAND,WireHands:SolderWirePad_1x01_SMD_1x2mm,Wire land,HOLD
+J7603,1,P,SAFE_OFF,passive,Station,Contacts,LAND,TestPoint:TestPoint_Pad_D1.5mm,Probe land,HOLD
+J7604,1,P,MAIN_FB,passive,Station,Contacts,LAND,TestPoint:TestPoint_Pad_D1.5mm,Probe land,HOLD
+J7605,1,P,PRE_FB,passive,Station,Contacts,LAND,TestPoint:TestPoint_Pad_D1.5mm,Probe land,HOLD
+J7606,1,P,K_OUT_FB,passive,Station,Contacts,LAND,TestPoint:TestPoint_Pad_D1.5mm,Probe land,HOLD
 J7607,1,P,FRONT_OK,passive,Station,Contacts,LAND,WireHands:SolderWirePad_1x01_SMD_1x2mm,Wire land,HOLD
-J7608,1,P,PROOF_OK,passive,Station,Contacts,LAND,WireHands:SolderWirePad_1x01_SMD_1x2mm,Wire land,HOLD
+J7608,1,P,PROOF_OK,passive,Station,Contacts,LAND,TestPoint:TestPoint_Pad_D1.5mm,Probe land,HOLD
 J7611,1,P,PERMIT,passive,Station,Sequence,LAND,WireHands:SolderWirePad_1x01_SMD_1x2mm,Wire land,HOLD
 J7612,1,P,FRONT_REQ,passive,Station,Sequence,LAND,WireHands:SolderWirePad_1x01_SMD_1x2mm,Wire land,HOLD
 J7613,1,P,EXT_OK,passive,Station,Contacts,LAND,WireHands:SolderWirePad_1x01_SMD_1x2mm,Wire land,HOLD
-J7614,1,P,RET_OK,passive,Station,Contacts,LAND,WireHands:SolderWirePad_1x01_SMD_1x2mm,Wire land,HOLD
+J7614,1,P,RET_OK,passive,Station,Contacts,LAND,TestPoint:TestPoint_Pad_D1.5mm,Probe land,HOLD
 J7616,1,P,INPUT_LOSS,passive,Station,Contacts,LAND,WireHands:SolderWirePad_1x01_SMD_1x2mm,Wire land,HOLD
 J7617,1,P,BR_CLEAR,passive,Station,Contacts,LAND,WireHands:SolderWirePad_1x01_SMD_1x2mm,Wire land,HOLD
 J7618,1,P,PGND,passive,Station,Contacts,LAND,WireHands:SolderWirePad_1x01_SMD_1x2mm,Wire land,HOLD
@@ -537,16 +828,16 @@ J7634,1,P,K_OUT_REQ,passive,Station,Sequence,LAND,WireHands:SolderWirePad_1x01_S
 J7635,1,P,ALLOW_A,passive,Station,Sequence,LAND,WireHands:SolderWirePad_1x01_SMD_1x2mm,Wire land,HOLD
 J7636,1,P,ALLOW_B,passive,Station,Sequence,LAND,WireHands:SolderWirePad_1x01_SMD_1x2mm,Wire land,HOLD
 J7638,1,P,LOCAL_PRE_OK,passive,Station,Voltage,LAND,WireHands:SolderWirePad_1x01_SMD_1x2mm,Wire land,HOLD
-J7640,1,P,FRONT_FB,passive,Station,Contacts,LAND,WireHands:SolderWirePad_1x01_SMD_1x2mm,Wire land,HOLD
-J7641,1,P,BANK_FB,passive,Station,Contacts,LAND,WireHands:SolderWirePad_1x01_SMD_1x2mm,Wire land,HOLD
+J7640,1,P,FRONT_FB,passive,Station,Contacts,LAND,TestPoint:TestPoint_Pad_D1.5mm,Probe land,HOLD
+J7641,1,P,BANK_FB,passive,Station,Contacts,LAND,TestPoint:TestPoint_Pad_D1.5mm,Probe land,HOLD
 J7642,1,P,WITNESS_V,passive,Station,Contacts,LAND,WireHands:SolderWirePad_1x01_SMD_1x2mm,Wire land,HOLD
 J7643,1,P,WITNESS_5,passive,Station,Contacts,LAND,WireHands:SolderWirePad_1x01_SMD_1x2mm,Wire land,HOLD
-J7644,1,P,FRONT_OPEN,passive,Station,Contacts,LAND,WireHands:SolderWirePad_1x01_SMD_1x2mm,Wire land,HOLD
-J7645,1,P,MAIN_OPEN,passive,Station,Contacts,LAND,WireHands:SolderWirePad_1x01_SMD_1x2mm,Wire land,HOLD
-J7646,1,P,PRE_OPEN,passive,Station,Contacts,LAND,WireHands:SolderWirePad_1x01_SMD_1x2mm,Wire land,HOLD
-J7647,1,P,K_OUT_OPEN,passive,Station,Contacts,LAND,WireHands:SolderWirePad_1x01_SMD_1x2mm,Wire land,HOLD
-J7648,1,P,BANK_OPEN,passive,Station,Contacts,LAND,WireHands:SolderWirePad_1x01_SMD_1x2mm,Wire land,HOLD
-J7649,1,P,D504_OK,passive,Station,Contacts,LAND,WireHands:SolderWirePad_1x01_SMD_1x2mm,Wire land,HOLD
+J7644,1,P,FRONT_OPEN,passive,Station,Contacts,LAND,TestPoint:TestPoint_Pad_D1.5mm,Probe land,HOLD
+J7645,1,P,MAIN_OPEN,passive,Station,Contacts,LAND,TestPoint:TestPoint_Pad_D1.5mm,Probe land,HOLD
+J7646,1,P,PRE_OPEN,passive,Station,Contacts,LAND,TestPoint:TestPoint_Pad_D1.5mm,Probe land,HOLD
+J7647,1,P,K_OUT_OPEN,passive,Station,Contacts,LAND,TestPoint:TestPoint_Pad_D1.5mm,Probe land,HOLD
+J7648,1,P,BANK_OPEN,passive,Station,Contacts,LAND,TestPoint:TestPoint_Pad_D1.5mm,Probe land,HOLD
+J7649,1,P,D504_OK,passive,Station,Contacts,LAND,TestPoint:TestPoint_Pad_D1.5mm,Probe land,HOLD
 J7650,1,P,PILOT_OK,passive,Station,Contacts,LAND,WireHands:SolderWirePad_1x01_SMD_1x2mm,Wire land,HOLD
 J90061,1,P,HEALTH_IN,passive,Dry contact,Ends,LAND,WireHands:SolderWirePad_1x01_SMD_1x2mm,Wire land,HOLD
 J90062,1,P,HEALTH_OUT,passive,Dry contact,Ends,LAND,WireHands:SolderWirePad_1x01_SMD_1x2mm,Wire land,HOLD
@@ -641,6 +932,15 @@ Q2601,3,D,S4_T,passive,RUN floating,RunA,FIT,Package_TO_SOT_SMD:SOT-23,2N7002-7-
 Q2701,1,G,PB_G,input,RUN floating,RunB,FIT,Package_TO_SOT_SMD:SOT-23,2N7002-7-F,HOLD
 Q2701,2,S,RUN_RET,passive,RUN floating,RunB,FIT,Package_TO_SOT_SMD:SOT-23,2N7002-7-F,HOLD
 Q2701,3,D,S6_T,passive,RUN floating,RunB,FIT,Package_TO_SOT_SMD:SOT-23,2N7002-7-F,HOLD
+Q31000,1,G,P_DIAG,input,Jaw P,ClipP,FIT,Package_TO_SOT_SMD:SOT-23,BSS138LT1G,HOLD
+Q31000,2,S,P_COM,passive,Jaw P,ClipP,FIT,Package_TO_SOT_SMD:SOT-23,BSS138LT1G,HOLD
+Q31000,3,D,P_TEST,passive,Jaw P,ClipP,FIT,Package_TO_SOT_SMD:SOT-23,BSS138LT1G,HOLD
+Q31100,1,G,N_DIAG,input,Jaw N,ClipN,FIT,Package_TO_SOT_SMD:SOT-23,BSS138LT1G,HOLD
+Q31100,2,S,N_COM,passive,Jaw N,ClipN,FIT,Package_TO_SOT_SMD:SOT-23,BSS138LT1G,HOLD
+Q31100,3,D,N_TEST,passive,Jaw N,ClipN,FIT,Package_TO_SOT_SMD:SOT-23,BSS138LT1G,HOLD
+Q31200,1,G,DIAG_N,input,Station,Limit,FIT,Package_TO_SOT_SMD:SOT-23,BSS138LT1G,HOLD
+Q31200,2,S,PGND,passive,Station,Limit,FIT,Package_TO_SOT_SMD:SOT-23,BSS138LT1G,HOLD
+Q31200,3,D,PRE_REF,passive,Station,Limit,FIT,Package_TO_SOT_SMD:SOT-23,BSS138LT1G,HOLD
 Q90013,1,G,HEALTH_A,input,Station,Ends,FIT,Package_TO_SOT_SMD:SOT-23,BSS138LT1G,HOLD
 Q90013,2,S,PGND,passive,Station,Ends,FIT,Package_TO_SOT_SMD:SOT-23,BSS138LT1G,HOLD
 Q90013,3,D,SINK_HEALTH_A,passive,Station,Ends,FIT,Package_TO_SOT_SMD:SOT-23,BSS138LT1G,HOLD
@@ -878,6 +1178,256 @@ R27091,1,1,V3V3_LOCAL,passive,Station,RunB,FIT,Resistor_SMD:R_0603_1608Metric,RC
 R27091,2,2,T2709_DIV,passive,Station,RunB,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-071ML,HOLD
 R27092,1,1,T2709_DIV,passive,Station,RunB,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-07280KL,HOLD
 R27092,2,2,PGND,passive,Station,RunB,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-07280KL,HOLD
+R31000,1,1,V3V3,passive,Station,ClipP,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-0710KL,HOLD
+R31000,2,2,P_FLT,passive,Station,ClipP,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-0710KL,HOLD
+R31001,1,1,P_BAD,passive,Station,ClipP,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-0710KL,HOLD
+R31001,2,2,V3V3_LOCAL,passive,Station,ClipP,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-0710KL,HOLD
+R31002,1,1,P_CS_N,passive,Jaw P,ClipP,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-0710KL,HOLD
+R31002,2,2,P_3V3,passive,Jaw P,ClipP,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-0710KL,HOLD
+R31003,1,1,P_MISO,passive,Jaw P,ClipP,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-0710KL,HOLD
+R31003,2,2,P_3V3,passive,Jaw P,ClipP,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-0710KL,HOLD
+R31004,1,1,P_RDY,passive,Jaw P,ClipP,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-0710KL,HOLD
+R31004,2,2,P_3V3,passive,Jaw P,ClipP,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-0710KL,HOLD
+R31005,1,1,P_3V3,passive,Jaw P,ClipP,FIT,Resistor_SMD:R_0603_1608Metric,RT0603BRD0710KL,HOLD
+R31005,2,2,P_MID,passive,Jaw P,ClipP,FIT,Resistor_SMD:R_0603_1608Metric,RT0603BRD0710KL,HOLD
+R31006,1,1,P_MID,passive,Jaw P,ClipP,FIT,Resistor_SMD:R_0603_1608Metric,RT0603BRD0710KL,HOLD
+R31006,2,2,P_COM,passive,Jaw P,ClipP,FIT,Resistor_SMD:R_0603_1608Metric,RT0603BRD0710KL,HOLD
+R31007,1,1,P_MID,passive,Jaw P,ClipP,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-071ML,HOLD
+R31007,2,2,P_K,passive,Jaw P,ClipP,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-071ML,HOLD
+R31008,1,1,P_MID,passive,Jaw P,ClipP,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-071ML,HOLD
+R31008,2,2,P_J,passive,Jaw P,ClipP,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-071ML,HOLD
+R31009,1,1,P_MID,passive,Jaw P,ClipP,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-071ML,HOLD
+R31009,2,2,P_V,passive,Jaw P,ClipP,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-071ML,HOLD
+R31010,1,1,P_STEP,passive,Jaw P,ClipP,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-07330KL,HOLD
+R31010,2,2,P_K,passive,Jaw P,ClipP,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-07330KL,HOLD
+R31011,1,1,P_V,passive,Jaw P,ClipP,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-07330KL,HOLD
+R31011,2,2,P_MID,passive,Jaw P,ClipP,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-07330KL,HOLD
+R31012,1,1,P_3V3,passive,Jaw P,ClipP,FIT,Resistor_SMD:R_0603_1608Metric,RT0603BRD0720KL,HOLD
+R31012,2,2,P_T,passive,Jaw P,ClipP,FIT,Resistor_SMD:R_0603_1608Metric,RT0603BRD0720KL,HOLD
+R31013,1,1,P_T,passive,Jaw P,ClipP,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-073K3L,HOLD
+R31013,2,2,P_TEST,passive,Jaw P,ClipP,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-073K3L,HOLD
+R31014,1,1,P_3V3,passive,Jaw P,ClipP,FIT,Resistor_SMD:R_0603_1608Metric,RT0603BRD0715KL,HOLD
+R31014,2,2,P_LOW,passive,Jaw P,ClipP,FIT,Resistor_SMD:R_0603_1608Metric,RT0603BRD0715KL,HOLD
+R31015,1,1,P_LOW,passive,Jaw P,ClipP,FIT,Resistor_SMD:R_0603_1608Metric,RT0603BRD0710KL,HOLD
+R31015,2,2,P_COM,passive,Jaw P,ClipP,FIT,Resistor_SMD:R_0603_1608Metric,RT0603BRD0710KL,HOLD
+R31016,1,1,P_3V3,passive,Jaw P,ClipP,FIT,Resistor_SMD:R_0603_1608Metric,RT0603BRD0710KL,HOLD
+R31016,2,2,P_HIGH,passive,Jaw P,ClipP,FIT,Resistor_SMD:R_0603_1608Metric,RT0603BRD0710KL,HOLD
+R31017,1,1,P_HIGH,passive,Jaw P,ClipP,FIT,Resistor_SMD:R_0603_1608Metric,RT0603BRD0730KL,HOLD
+R31017,2,2,P_COM,passive,Jaw P,ClipP,FIT,Resistor_SMD:R_0603_1608Metric,RT0603BRD0730KL,HOLD
+R31018,1,1,P_3V3,passive,Jaw P,ClipP,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-0710KL,HOLD
+R31018,2,2,P_TEMP,passive,Jaw P,ClipP,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-0710KL,HOLD
+R31100,1,1,V3V3,passive,Station,ClipN,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-0710KL,HOLD
+R31100,2,2,N_FLT,passive,Station,ClipN,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-0710KL,HOLD
+R31101,1,1,N_BAD,passive,Station,ClipN,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-0710KL,HOLD
+R31101,2,2,V3V3_LOCAL,passive,Station,ClipN,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-0710KL,HOLD
+R31102,1,1,N_CS_N,passive,Jaw N,ClipN,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-0710KL,HOLD
+R31102,2,2,N_3V3,passive,Jaw N,ClipN,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-0710KL,HOLD
+R31103,1,1,N_MISO,passive,Jaw N,ClipN,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-0710KL,HOLD
+R31103,2,2,N_3V3,passive,Jaw N,ClipN,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-0710KL,HOLD
+R31104,1,1,N_RDY,passive,Jaw N,ClipN,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-0710KL,HOLD
+R31104,2,2,N_3V3,passive,Jaw N,ClipN,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-0710KL,HOLD
+R31105,1,1,N_3V3,passive,Jaw N,ClipN,FIT,Resistor_SMD:R_0603_1608Metric,RT0603BRD0710KL,HOLD
+R31105,2,2,N_MID,passive,Jaw N,ClipN,FIT,Resistor_SMD:R_0603_1608Metric,RT0603BRD0710KL,HOLD
+R31106,1,1,N_MID,passive,Jaw N,ClipN,FIT,Resistor_SMD:R_0603_1608Metric,RT0603BRD0710KL,HOLD
+R31106,2,2,N_COM,passive,Jaw N,ClipN,FIT,Resistor_SMD:R_0603_1608Metric,RT0603BRD0710KL,HOLD
+R31107,1,1,N_MID,passive,Jaw N,ClipN,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-071ML,HOLD
+R31107,2,2,N_K,passive,Jaw N,ClipN,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-071ML,HOLD
+R31108,1,1,N_MID,passive,Jaw N,ClipN,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-071ML,HOLD
+R31108,2,2,N_J,passive,Jaw N,ClipN,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-071ML,HOLD
+R31109,1,1,N_MID,passive,Jaw N,ClipN,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-071ML,HOLD
+R31109,2,2,N_V,passive,Jaw N,ClipN,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-071ML,HOLD
+R31110,1,1,N_STEP,passive,Jaw N,ClipN,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-07330KL,HOLD
+R31110,2,2,N_K,passive,Jaw N,ClipN,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-07330KL,HOLD
+R31111,1,1,N_V,passive,Jaw N,ClipN,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-07330KL,HOLD
+R31111,2,2,N_MID,passive,Jaw N,ClipN,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-07330KL,HOLD
+R31112,1,1,N_3V3,passive,Jaw N,ClipN,FIT,Resistor_SMD:R_0603_1608Metric,RT0603BRD0720KL,HOLD
+R31112,2,2,N_T,passive,Jaw N,ClipN,FIT,Resistor_SMD:R_0603_1608Metric,RT0603BRD0720KL,HOLD
+R31113,1,1,N_T,passive,Jaw N,ClipN,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-073K3L,HOLD
+R31113,2,2,N_TEST,passive,Jaw N,ClipN,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-073K3L,HOLD
+R31114,1,1,N_3V3,passive,Jaw N,ClipN,FIT,Resistor_SMD:R_0603_1608Metric,RT0603BRD0715KL,HOLD
+R31114,2,2,N_LOW,passive,Jaw N,ClipN,FIT,Resistor_SMD:R_0603_1608Metric,RT0603BRD0715KL,HOLD
+R31115,1,1,N_LOW,passive,Jaw N,ClipN,FIT,Resistor_SMD:R_0603_1608Metric,RT0603BRD0710KL,HOLD
+R31115,2,2,N_COM,passive,Jaw N,ClipN,FIT,Resistor_SMD:R_0603_1608Metric,RT0603BRD0710KL,HOLD
+R31116,1,1,N_3V3,passive,Jaw N,ClipN,FIT,Resistor_SMD:R_0603_1608Metric,RT0603BRD0710KL,HOLD
+R31116,2,2,N_HIGH,passive,Jaw N,ClipN,FIT,Resistor_SMD:R_0603_1608Metric,RT0603BRD0710KL,HOLD
+R31117,1,1,N_HIGH,passive,Jaw N,ClipN,FIT,Resistor_SMD:R_0603_1608Metric,RT0603BRD0730KL,HOLD
+R31117,2,2,N_COM,passive,Jaw N,ClipN,FIT,Resistor_SMD:R_0603_1608Metric,RT0603BRD0730KL,HOLD
+R31118,1,1,N_3V3,passive,Jaw N,ClipN,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-0710KL,HOLD
+R31118,2,2,N_TEMP,passive,Jaw N,ClipN,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-0710KL,HOLD
+R31200,1,1,BR_REF,passive,Station,Limit,FIT,Resistor_SMD:R_0603_1608Metric,RT0603BRD079K09L,HOLD
+R31200,2,2,PRE_REF,passive,Station,Limit,FIT,Resistor_SMD:R_0603_1608Metric,RT0603BRD079K09L,HOLD
+R31201,1,1,PRE_REF,passive,Station,Limit,FIT,Resistor_SMD:R_0603_1608Metric,RT0603BRD0710KL,HOLD
+R31201,2,2,PGND,passive,Station,Limit,FIT,Resistor_SMD:R_0603_1608Metric,RT0603BRD0710KL,HOLD
+R31202,1,1,BR_I,passive,Station,Limit,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-071KL,HOLD
+R31202,2,2,PRE_SENSE,passive,Station,Limit,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-071KL,HOLD
+R31203,1,1,PRE_SENSE,passive,Station,Limit,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-071ML,HOLD
+R31203,2,2,V5_LOCAL,passive,Station,Limit,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-071ML,HOLD
+R31204,1,1,PRE_TRIP,passive,Station,Limit,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-0710KL,HOLD
+R31204,2,2,V5_LOCAL,passive,Station,Limit,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-0710KL,HOLD
+R31205,1,1,MEMBER_OK,passive,Station,Limit,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-0710KL,HOLD
+R31205,2,2,PGND,passive,Station,Limit,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-0710KL,HOLD
+R31206,1,1,CHECK_SEAT,passive,Station,Limit,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-0710KL,HOLD
+R31206,2,2,PGND,passive,Station,Limit,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-0710KL,HOLD
+R31210,1,1,BR_REF,passive,Station,Consent,FIT,Resistor_SMD:R_0603_1608Metric,RT0603BRD07249KL,HOLD
+R31210,2,2,V_COLD,passive,Station,Consent,FIT,Resistor_SMD:R_0603_1608Metric,RT0603BRD07249KL,HOLD
+R31211,1,1,V_COLD,passive,Station,Consent,FIT,Resistor_SMD:R_0603_1608Metric,RT0603BRD071KL,HOLD
+R31211,2,2,PGND,passive,Station,Consent,FIT,Resistor_SMD:R_0603_1608Metric,RT0603BRD071KL,HOLD
+R31212,1,1,V3V3_LOCAL,passive,Station,Consent,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-0710KL,HOLD
+R31212,2,2,STORES_LOW,passive,Station,Consent,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-0710KL,HOLD
+R312120,1,1,T31212_SET,passive,Station,Consent,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-07604KL,HOLD
+R312120,2,2,PGND,passive,Station,Consent,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-07604KL,HOLD
+R312121,1,1,V3V3_LOCAL,passive,Station,Consent,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-071ML,HOLD
+R312121,2,2,T31212_DIV,passive,Station,Consent,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-071ML,HOLD
+R312122,1,1,T31212_DIV,passive,Station,Consent,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-07392KL,HOLD
+R312122,2,2,PGND,passive,Station,Consent,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-07392KL,HOLD
+R31213,1,1,V3V3_LOCAL,passive,Station,Consent,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-0710KL,HOLD
+R31213,2,2,PADS_LOW,passive,Station,Consent,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-0710KL,HOLD
+R312130,1,1,T31213_SET,passive,Station,Consent,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-07604KL,HOLD
+R312130,2,2,PGND,passive,Station,Consent,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-07604KL,HOLD
+R312131,1,1,V3V3_LOCAL,passive,Station,Consent,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-071ML,HOLD
+R312131,2,2,T31213_DIV,passive,Station,Consent,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-071ML,HOLD
+R312132,1,1,T31213_DIV,passive,Station,Consent,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-07392KL,HOLD
+R312132,2,2,PGND,passive,Station,Consent,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-07392KL,HOLD
+R31214,1,1,BR_REF,passive,Station,Consent,FIT,Resistor_SMD:R_0603_1608Metric,RT0603BRD0717K4L,HOLD
+R31214,2,2,V_PROBE,passive,Station,Consent,FIT,Resistor_SMD:R_0603_1608Metric,RT0603BRD0717K4L,HOLD
+R312140,1,1,T31214_SET,passive,Station,Consent,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-07604KL,HOLD
+R312140,2,2,PGND,passive,Station,Consent,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-07604KL,HOLD
+R312141,1,1,V3V3_LOCAL,passive,Station,Consent,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-071ML,HOLD
+R312141,2,2,T31214_DIV,passive,Station,Consent,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-071ML,HOLD
+R312142,1,1,T31214_DIV,passive,Station,Consent,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-07392KL,HOLD
+R312142,2,2,PGND,passive,Station,Consent,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-07392KL,HOLD
+R31215,1,1,V_PROBE,passive,Station,Consent,FIT,Resistor_SMD:R_0603_1608Metric,RT0603BRD071KL,HOLD
+R31215,2,2,PGND,passive,Station,Consent,FIT,Resistor_SMD:R_0603_1608Metric,RT0603BRD071KL,HOLD
+R312150,1,1,T31215_SET,passive,Station,Consent,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-07604KL,HOLD
+R312150,2,2,PGND,passive,Station,Consent,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-07604KL,HOLD
+R312151,1,1,V3V3_LOCAL,passive,Station,Consent,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-071ML,HOLD
+R312151,2,2,T31215_DIV,passive,Station,Consent,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-071ML,HOLD
+R312152,1,1,T31215_DIV,passive,Station,Consent,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-07392KL,HOLD
+R312152,2,2,PGND,passive,Station,Consent,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-07392KL,HOLD
+R31300,1,1,LOCAL_FLOW,passive,Station,Challenge,FIT,Resistor_SMD:R_0603_1608Metric,RT0603BRD0710KL,HOLD
+R31300,2,2,FLOW_DIV,passive,Station,Challenge,FIT,Resistor_SMD:R_0603_1608Metric,RT0603BRD0710KL,HOLD
+R31301,1,1,FLOW_DIV,passive,Station,Challenge,FIT,Resistor_SMD:R_0603_1608Metric,RT0603BRD0715KL,HOLD
+R31301,2,2,PGND,passive,Station,Challenge,FIT,Resistor_SMD:R_0603_1608Metric,RT0603BRD0715KL,HOLD
+R31302,1,1,BR_REF,passive,Station,Challenge,FIT,Resistor_SMD:R_0603_1608Metric,RT0603BRD0710KL,HOLD
+R31302,2,2,FLOW_MIN,passive,Station,Challenge,FIT,Resistor_SMD:R_0603_1608Metric,RT0603BRD0710KL,HOLD
+R31303,1,1,FLOW_MIN,passive,Station,Challenge,FIT,Resistor_SMD:R_0603_1608Metric,RT0603BRD0710KL,HOLD
+R31303,2,2,PGND,passive,Station,Challenge,FIT,Resistor_SMD:R_0603_1608Metric,RT0603BRD0710KL,HOLD
+R313030,1,1,T31303_SET,passive,Station,Challenge,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-07392KL,HOLD
+R313030,2,2,PGND,passive,Station,Challenge,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-07392KL,HOLD
+R313031,1,1,V3V3_LOCAL,passive,Station,Challenge,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-07976KL,HOLD
+R313031,2,2,T31303_DIV,passive,Station,Challenge,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-07976KL,HOLD
+R313032,1,1,T31303_DIV,passive,Station,Challenge,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-07182KL,HOLD
+R313032,2,2,PGND,passive,Station,Challenge,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-07182KL,HOLD
+R31304,1,1,V5_LOCAL,passive,Station,Challenge,FIT,Resistor_SMD:R_0603_1608Metric,RT0603BRD0724K9L,HOLD
+R31304,2,2,FLOW_MAX,passive,Station,Challenge,FIT,Resistor_SMD:R_0603_1608Metric,RT0603BRD0724K9L,HOLD
+R31305,1,1,FLOW_MAX,passive,Station,Challenge,FIT,Resistor_SMD:R_0603_1608Metric,RT0603BRD0730KL,HOLD
+R31305,2,2,PGND,passive,Station,Challenge,FIT,Resistor_SMD:R_0603_1608Metric,RT0603BRD0730KL,HOLD
+R31306,1,1,FLOW_WET,passive,Station,Challenge,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-071KL,HOLD
+R31306,2,2,FLOW_OK,passive,Station,Challenge,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-071KL,HOLD
+R31307,1,1,OSC_O,passive,Station,Challenge,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-0710KL,HOLD
+R31307,2,2,OSC_C,passive,Station,Challenge,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-0710KL,HOLD
+R31308,1,1,CYCLE,passive,Station,Challenge,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-071KL,HOLD
+R31308,2,2,PICK_DLY,passive,Station,Challenge,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-071KL,HOLD
+R31309,1,1,CYCLE,passive,Station,Challenge,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-071K5L,HOLD
+R31309,2,2,RESET_DLY,passive,Station,Challenge,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-071K5L,HOLD
+R31310,1,1,FAN12,passive,Station,Challenge,FIT,Resistor_SMD:R_2512_6332Metric,RC2512FR-0710RL,HOLD
+R31310,2,2,AC12,passive,Station,Challenge,FIT,Resistor_SMD:R_2512_6332Metric,RC2512FR-0710RL,HOLD
+R31311,1,1,V3V3_LOCAL,passive,Station,Challenge,FIT,Resistor_SMD:R_0805_2012Metric,RC0805FR-071KL,HOLD
+R31311,2,2,PICK_HI,passive,Station,Challenge,FIT,Resistor_SMD:R_0805_2012Metric,RC0805FR-071KL,HOLD
+R31312,1,1,PICK_HI,passive,Station,Challenge,FIT,Resistor_SMD:R_0805_2012Metric,RC0805FR-0710RL,HOLD
+R31312,2,2,PICK_M,passive,Station,Challenge,FIT,Resistor_SMD:R_0805_2012Metric,RC0805FR-0710RL,HOLD
+R31313,1,1,PICK_M,passive,Station,Challenge,FIT,Resistor_SMD:R_0805_2012Metric,RC0805FR-0710RL,HOLD
+R31313,2,2,PICK_LO,passive,Station,Challenge,FIT,Resistor_SMD:R_0805_2012Metric,RC0805FR-0710RL,HOLD
+R31314,1,1,PICK_LO,passive,Station,Challenge,FIT,Resistor_SMD:R_0805_2012Metric,RC0805FR-071KL,HOLD
+R31314,2,2,PGND,passive,Station,Challenge,FIT,Resistor_SMD:R_0805_2012Metric,RC0805FR-071KL,HOLD
+R31319,1,1,RAW_CHECK,passive,Station,Challenge,DNP,Resistor_SMD:R_0603_1608Metric,RC0603FR-070RL,HOLD
+R31319,2,2,PROBE_OK,passive,Station,Challenge,DNP,Resistor_SMD:R_0603_1608Metric,RC0603FR-070RL,HOLD
+R31320,1,1,PROBE_OK,passive,Station,Challenge,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-0710KL,HOLD
+R31320,2,2,PGND,passive,Station,Challenge,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-0710KL,HOLD
+R31400,1,1,V3V3_LOCAL,passive,Station,Reference,FIT,Resistor_SMD:R_0603_1608Metric,RT0603BRD0710K5L,HOLD
+R31400,2,2,BAT_LO,passive,Station,Reference,FIT,Resistor_SMD:R_0603_1608Metric,RT0603BRD0710K5L,HOLD
+R31401,1,1,BAT_LO,passive,Station,Reference,FIT,Resistor_SMD:R_0603_1608Metric,RT0603BRD0710KL,HOLD
+R31401,2,2,PGND,passive,Station,Reference,FIT,Resistor_SMD:R_0603_1608Metric,RT0603BRD0710KL,HOLD
+R31402,1,1,V3V3_LOCAL,passive,Station,Reference,FIT,Resistor_SMD:R_0603_1608Metric,RT0603BRD0710KL,HOLD
+R31402,2,2,BAT_HI,passive,Station,Reference,FIT,Resistor_SMD:R_0603_1608Metric,RT0603BRD0710KL,HOLD
+R31403,1,1,BAT_HI,passive,Station,Reference,FIT,Resistor_SMD:R_0603_1608Metric,RT0603BRD0710K5L,HOLD
+R31403,2,2,PGND,passive,Station,Reference,FIT,Resistor_SMD:R_0603_1608Metric,RT0603BRD0710K5L,HOLD
+R31404,1,1,V3V3_LOCAL,passive,Station,Reference,FIT,Resistor_SMD:R_0603_1608Metric,RT0603BRD0710KL,HOLD
+R31404,2,2,BAT_RUN,passive,Station,Reference,FIT,Resistor_SMD:R_0603_1608Metric,RT0603BRD0710KL,HOLD
+R31405,1,1,BAT_RUN,passive,Station,Reference,FIT,Resistor_SMD:R_0603_1608Metric,RT0603BRD0730KL,HOLD
+R31405,2,2,PGND,passive,Station,Reference,FIT,Resistor_SMD:R_0603_1608Metric,RT0603BRD0730KL,HOLD
+R31406,1,1,BR_REF,passive,Station,Reference,FIT,Resistor_SMD:R_0603_1608Metric,RT0603BRD0740KL,HOLD
+R31406,2,2,PROT_RUN,passive,Station,Reference,FIT,Resistor_SMD:R_0603_1608Metric,RT0603BRD0740KL,HOLD
+R31407,1,1,PROT_RUN,passive,Station,Reference,FIT,Resistor_SMD:R_0603_1608Metric,RT0603BRD0710KL,HOLD
+R31407,2,2,PGND,passive,Station,Reference,FIT,Resistor_SMD:R_0603_1608Metric,RT0603BRD0710KL,HOLD
+R31408,1,1,V3V3_LOCAL,passive,Station,Reference,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-074K7L,HOLD
+R31408,2,2,BOTH_COLD,passive,Station,Reference,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-074K7L,HOLD
+R31409,1,1,V3V3_LOCAL,passive,Station,Reference,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-074K7L,HOLD
+R31409,2,2,BOTH_MADE,passive,Station,Reference,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-074K7L,HOLD
+R31700,1,1,L_BIAS,passive,Station,TestWinding,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-0722KL,HOLD
+R31700,2,2,PGND,passive,Station,TestWinding,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-0722KL,HOLD
+R31701,1,1,B_BIAS,passive,Station,TestWinding,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-0722KL,HOLD
+R31701,2,2,PGND,passive,Station,TestWinding,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-0722KL,HOLD
+R31702,1,1,L_PLUS,passive,Station,TestWinding,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-0722KL,HOLD
+R31702,2,2,PGND,passive,Station,TestWinding,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-0722KL,HOLD
+R31703,1,1,B_PLUS,passive,Station,TestWinding,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-0722KL,HOLD
+R31703,2,2,PGND,passive,Station,TestWinding,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-0722KL,HOLD
+R31704,1,1,L_MINUS,passive,Station,TestWinding,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-0722KL,HOLD
+R31704,2,2,PGND,passive,Station,TestWinding,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-0722KL,HOLD
+R31705,1,1,B_MINUS,passive,Station,TestWinding,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-0722KL,HOLD
+R31705,2,2,PGND,passive,Station,TestWinding,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-0722KL,HOLD
+R317050,1,1,T31705_SET,passive,Station,TestWinding,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-07604KL,HOLD
+R317050,2,2,PGND,passive,Station,TestWinding,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-07604KL,HOLD
+R317051,1,1,V3V3_LOCAL,passive,Station,TestWinding,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-071ML,HOLD
+R317051,2,2,T31705_DIV,passive,Station,TestWinding,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-071ML,HOLD
+R317052,1,1,T31705_DIV,passive,Station,TestWinding,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-07392KL,HOLD
+R317052,2,2,PGND,passive,Station,TestWinding,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-07392KL,HOLD
+R31706,1,1,D_REVERSE,passive,Station,TestWinding,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-0722KL,HOLD
+R31706,2,2,PGND,passive,Station,TestWinding,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-0722KL,HOLD
+R31707,1,1,B_REVERSE,passive,Station,TestWinding,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-0722KL,HOLD
+R31707,2,2,PGND,passive,Station,TestWinding,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-0722KL,HOLD
+R31710,1,1,BR_REF,passive,Station,TestWinding,FIT,Resistor_SMD:R_0603_1608Metric,RT0603BRD0713K3L,HOLD
+R31710,2,2,EQ_LOW,passive,Station,TestWinding,FIT,Resistor_SMD:R_0603_1608Metric,RT0603BRD0713K3L,HOLD
+R31711,1,1,EQ_LOW,passive,Station,TestWinding,FIT,Resistor_SMD:R_0603_1608Metric,RT0603BRD0710KL,HOLD
+R31711,2,2,PGND,passive,Station,TestWinding,FIT,Resistor_SMD:R_0603_1608Metric,RT0603BRD0710KL,HOLD
+R317110,1,1,T31711_SET,passive,Station,TestExport,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-07500KL,HOLD
+R317110,2,2,PGND,passive,Station,TestExport,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-07500KL,HOLD
+R317111,1,1,V3V3_LOCAL,passive,Station,TestExport,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-071ML,HOLD
+R317111,2,2,T31711_DIV,passive,Station,TestExport,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-071ML,HOLD
+R317112,1,1,T31711_DIV,passive,Station,TestExport,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-07392KL,HOLD
+R317112,2,2,PGND,passive,Station,TestExport,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-07392KL,HOLD
+R31712,1,1,V3V3_LOCAL,passive,Station,TestWinding,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-0710KL,HOLD
+R31712,2,2,EQ_V,passive,Station,TestWinding,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-0710KL,HOLD
+R317120,1,1,T31712_SET,passive,Station,TestExport,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-0782K5L,HOLD
+R317120,2,2,PGND,passive,Station,TestExport,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-0782K5L,HOLD
+R317121,1,1,V3V3_LOCAL,passive,Station,TestExport,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-071ML,HOLD
+R317121,2,2,T31712_DIV,passive,Station,TestExport,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-071ML,HOLD
+R317122,1,1,T31712_DIV,passive,Station,TestExport,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-07887KL,HOLD
+R317122,2,2,PGND,passive,Station,TestExport,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-07887KL,HOLD
+R317150,1,1,T31715_SET,passive,Station,TestExport,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-07201KL,HOLD
+R317150,2,2,PGND,passive,Station,TestExport,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-07201KL,HOLD
+R317151,1,1,V3V3_LOCAL,passive,Station,TestExport,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-071ML,HOLD
+R317151,2,2,T31715_DIV,passive,Station,TestExport,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-071ML,HOLD
+R317152,1,1,T31715_DIV,passive,Station,TestExport,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-07392KL,HOLD
+R317152,2,2,PGND,passive,Station,TestExport,FIT,Resistor_SMD:R_0603_1608Metric,RC0603FR-07392KL,HOLD
+R32000,1,1,AP2_HI,passive,Station,Return,FIT,Resistor_SMD:R_1206_3216Metric,RC1206FR-074R7L,HOLD
+R32000,2,2,AP2_TX,passive,Station,Return,FIT,Resistor_SMD:R_1206_3216Metric,RC1206FR-074R7L,HOLD
+R32001,1,1,AP2_LO,passive,Station,Return,FIT,Resistor_SMD:R_1206_3216Metric,RC1206FR-0710RL,HOLD
+R32001,2,2,AP2_TX,passive,Station,Return,FIT,Resistor_SMD:R_1206_3216Metric,RC1206FR-0710RL,HOLD
+R32002,1,1,AP2_RX,passive,Station,Return,FIT,Resistor_SMD:R_1206_3216Metric,RC1206FR-071KL,HOLD
+R32002,2,2,AP2_S,passive,Station,Return,FIT,Resistor_SMD:R_1206_3216Metric,RC1206FR-071KL,HOLD
+R32010,1,1,BOND_HI,passive,Station,Return,FIT,Resistor_SMD:R_1206_3216Metric,RC1206FR-074R7L,HOLD
+R32010,2,2,BOND_TX,passive,Station,Return,FIT,Resistor_SMD:R_1206_3216Metric,RC1206FR-074R7L,HOLD
+R32011,1,1,BOND_LO,passive,Station,Return,FIT,Resistor_SMD:R_1206_3216Metric,RC1206FR-0710RL,HOLD
+R32011,2,2,BOND_TX,passive,Station,Return,FIT,Resistor_SMD:R_1206_3216Metric,RC1206FR-0710RL,HOLD
+R32012,1,1,BOND_RX,passive,Station,Return,FIT,Resistor_SMD:R_1206_3216Metric,RC1206FR-071KL,HOLD
+R32012,2,2,BOND_S,passive,Station,Return,FIT,Resistor_SMD:R_1206_3216Metric,RC1206FR-071KL,HOLD
+R32020,1,1,ARF_HI,passive,Station,Reference,FIT,Resistor_SMD:R_1206_3216Metric,RC1206FR-074R7L,HOLD
+R32020,2,2,ARF_TX,passive,Station,Reference,FIT,Resistor_SMD:R_1206_3216Metric,RC1206FR-074R7L,HOLD
+R32021,1,1,ARF_LO,passive,Station,Reference,FIT,Resistor_SMD:R_1206_3216Metric,RC1206FR-0710RL,HOLD
+R32021,2,2,ARF_TX,passive,Station,Reference,FIT,Resistor_SMD:R_1206_3216Metric,RC1206FR-0710RL,HOLD
+R32022,1,1,ARF_RX,passive,Station,Reference,FIT,Resistor_SMD:R_1206_3216Metric,RC1206FR-071KL,HOLD
+R32022,2,2,ARF_S,passive,Station,Reference,FIT,Resistor_SMD:R_1206_3216Metric,RC1206FR-071KL,HOLD
 R530,1,1,OUT_KP,passive,Station,Shunts,FIT,Resistor_SMD:R_1206_3216Metric,RL1206FR-070R5L,HOLD
 R530,2,2,BR_IN_P,passive,Station,Shunts,FIT,Resistor_SMD:R_1206_3216Metric,RL1206FR-070R5L,HOLD
 R531,1,1,OUT_KN,passive,Station,Shunts,FIT,Resistor_SMD:R_1206_3216Metric,RL1206FR-070R5L,HOLD
@@ -1400,6 +1950,36 @@ TP2702,1,P,RECENT_B,passive,Station,RunB,LAND,TestPoint:TestPoint_Pad_D1.5mm,Pro
 TP2703,1,P,PB_FIRE,passive,Station,RunB,LAND,TestPoint:TestPoint_Pad_D1.5mm,Probe land,HOLD
 TP2704,1,P,RUN15,passive,RUN floating,RunB,LAND,TestPoint:TestPoint_Pad_D1.5mm,Probe land,HOLD
 TP2705,1,P,RUN_RET,passive,RUN floating,RunB,LAND,TestPoint:TestPoint_Pad_D1.5mm,Probe land,HOLD
+TP31000,1,P,P_FLT,passive,Station,ClipP,LAND,TestPoint:TestPoint_Pad_D1.5mm,Probe land,HOLD
+TP31001,1,P,P_T,passive,Jaw P,ClipP,LAND,TestPoint:TestPoint_Pad_D1.5mm,Probe land,HOLD
+TP31002,1,P,P_TEMP,passive,Jaw P,ClipP,LAND,TestPoint:TestPoint_Pad_D1.5mm,Probe land,HOLD
+TP31100,1,P,N_FLT,passive,Station,ClipN,LAND,TestPoint:TestPoint_Pad_D1.5mm,Probe land,HOLD
+TP31101,1,P,N_T,passive,Jaw N,ClipN,LAND,TestPoint:TestPoint_Pad_D1.5mm,Probe land,HOLD
+TP31102,1,P,N_TEMP,passive,Jaw N,ClipN,LAND,TestPoint:TestPoint_Pad_D1.5mm,Probe land,HOLD
+TP31200,1,P,PRE_TRIP,passive,Station,Limit,LAND,TestPoint:TestPoint_Pad_D1.5mm,Probe land,HOLD
+TP31201,1,P,PRE_LIMIT,passive,Station,Limit,LAND,TestPoint:TestPoint_Pad_D1.5mm,Probe land,HOLD
+TP31202,1,P,V_COLD,passive,Station,Consent,LAND,TestPoint:TestPoint_Pad_D1.5mm,Probe land,HOLD
+TP31300,1,P,SAMPLE,passive,Station,Challenge,LAND,TestPoint:TestPoint_Pad_D1.5mm,Probe land,HOLD
+TP31301,1,P,STRIKE,passive,Station,Challenge,LAND,TestPoint:TestPoint_Pad_D1.5mm,Probe land,HOLD
+TP31302,1,P,CYCLE,passive,Station,Challenge,LAND,TestPoint:TestPoint_Pad_D1.5mm,Probe land,HOLD
+TP31303,1,P,PICK_M,passive,Station,Challenge,LAND,TestPoint:TestPoint_Pad_D1.5mm,Probe land,HOLD
+TP31304,1,P,AC12,passive,Station,Challenge,LAND,TestPoint:TestPoint_Pad_D1.5mm,Probe land,HOLD
+TP31305,1,P,PICK_HI,passive,Station,Challenge,LAND,TestPoint:TestPoint_Pad_D1.5mm,Probe land,HOLD
+TP31306,1,P,PICK_LO,passive,Station,Challenge,LAND,TestPoint:TestPoint_Pad_D1.5mm,Probe land,HOLD
+TP31307,1,P,RAW_CHECK,passive,Station,Challenge,LAND,TestPoint:TestPoint_Pad_D1.5mm,Probe land,HOLD
+TP31308,1,P,PROBE_OK,passive,Station,Challenge,LAND,TestPoint:TestPoint_Pad_D1.5mm,Probe land,HOLD
+TP31400,1,P,BOTH_COLD,passive,Station,Reference,LAND,TestPoint:TestPoint_Pad_D1.5mm,Probe land,HOLD
+TP31401,1,P,BOTH_MADE,passive,Station,Reference,LAND,TestPoint:TestPoint_Pad_D1.5mm,Probe land,HOLD
+TP31700,1,P,EQ_PULSE,passive,Station,TestWinding,LAND,TestPoint:TestPoint_Pad_D1.5mm,Probe land,HOLD
+TP31701,1,P,EQ_START,passive,Station,TestWinding,LAND,TestPoint:TestPoint_Pad_D1.5mm,Probe land,HOLD
+TP31712,1,P,L_CHECK,passive,Station,TestExport,LAND,TestPoint:TestPoint_Pad_D1.5mm,Probe land,HOLD
+TP31713,1,P,B_CHECK,passive,Station,TestExport,LAND,TestPoint:TestPoint_Pad_D1.5mm,Probe land,HOLD
+TP32000,1,P,AP2_S,passive,Station,Return,LAND,TestPoint:TestPoint_Pad_D1.5mm,Probe land,HOLD
+TP32001,1,P,AP2_N,passive,Station,Return,LAND,TestPoint:TestPoint_Pad_D1.5mm,Probe land,HOLD
+TP32010,1,P,BOND_S,passive,Station,Return,LAND,TestPoint:TestPoint_Pad_D1.5mm,Probe land,HOLD
+TP32011,1,P,BOND_N,passive,Station,Return,LAND,TestPoint:TestPoint_Pad_D1.5mm,Probe land,HOLD
+TP32020,1,P,ARF_S,passive,Station,Reference,LAND,TestPoint:TestPoint_Pad_D1.5mm,Probe land,HOLD
+TP32021,1,P,ARF_N,passive,Station,Reference,LAND,TestPoint:TestPoint_Pad_D1.5mm,Probe land,HOLD
 TP7301,1,P,SWDIO,passive,Station,Processor,LAND,TestPoint:TestPoint_Pad_D1.5mm,Probe land,HOLD
 TP7302,1,P,SWCLK,passive,Station,Processor,LAND,TestPoint:TestPoint_Pad_D1.5mm,Probe land,HOLD
 TP7303,1,P,NRST,passive,Station,Processor,LAND,TestPoint:TestPoint_Pad_D1.5mm,Probe land,HOLD
@@ -2410,6 +2990,818 @@ U2709,3,SET,T2709_SET,passive,Station,RunB,FIT,Package_TO_SOT_SMD:TSOT-23-6,LTC6
 U2709,4,DIV,T2709_DIV,input,Station,RunB,FIT,Package_TO_SOT_SMD:TSOT-23-6,LTC6993IS6-2#TRMPBF,HOLD
 U2709,5,VCC,V3V3_LOCAL,power_in,Station,RunB,FIT,Package_TO_SOT_SMD:TSOT-23-6,LTC6993IS6-2#TRMPBF,HOLD
 U2709,6,OUT,RECENT_B,output,Station,RunB,FIT,Package_TO_SOT_SMD:TSOT-23-6,LTC6993IS6-2#TRMPBF,HOLD
+U31000,1,VIO,V3V3,power_in,Station,ClipP,FIT,C2:DFM0020A,ISOW7741DFMR,HOLD
+U31000,2,A,CS_N_P,input,Station,ClipP,FIT,C2:DFM0020A,ISOW7741DFMR,HOLD
+U31000,3,B,SCLK_P,input,Station,ClipP,FIT,C2:DFM0020A,ISOW7741DFMR,HOLD
+U31000,4,C,DIN_P,input,Station,ClipP,FIT,C2:DFM0020A,ISOW7741DFMR,HOLD
+U31000,5,D,JAW_DOUT_P,output,Station,ClipP,FIT,C2:DFM0020A,ISOW7741DFMR,HOLD
+U31000,6,GNDIO,PGND,power_in,Station,ClipP,FIT,C2:DFM0020A,ISOW7741DFMR,HOLD
+U31000,7,EN1,V3V3,input,Station,ClipP,FIT,C2:DFM0020A,ISOW7741DFMR,HOLD
+U31000,8,EN_FLT,P_FLT,bidirectional,Station,ClipP,FIT,C2:DFM0020A,ISOW7741DFMR,HOLD
+U31000,9,VDD,V5,power_in,Station,ClipP,FIT,C2:DFM0020A,ISOW7741DFMR,HOLD
+U31000,10,GND1,PGND,power_in,Station,ClipP,FIT,C2:DFM0020A,ISOW7741DFMR,HOLD
+U31000,11,GND2,P_COM,power_out,Jaw P,ClipP,FIT,C2:DFM0020A,ISOW7741DFMR,HOLD
+U31000,12,VISOOUT,P_ISO,power_out,Jaw P,ClipP,FIT,C2:DFM0020A,ISOW7741DFMR,HOLD
+U31000,13,VSEL,P_COM,input,Jaw P,ClipP,FIT,C2:DFM0020A,ISOW7741DFMR,HOLD
+U31000,14,EN2,P_3V3,input,Jaw P,ClipP,FIT,C2:DFM0020A,ISOW7741DFMR,HOLD
+U31000,15,GISOIN,P_COM,power_in,Jaw P,ClipP,FIT,C2:DFM0020A,ISOW7741DFMR,HOLD
+U31000,16,D,P_MISO,input,Jaw P,ClipP,FIT,C2:DFM0020A,ISOW7741DFMR,HOLD
+U31000,17,C,P_MOSI,output,Jaw P,ClipP,FIT,C2:DFM0020A,ISOW7741DFMR,HOLD
+U31000,18,B,P_SCK,output,Jaw P,ClipP,FIT,C2:DFM0020A,ISOW7741DFMR,HOLD
+U31000,19,A,P_CS_N,output,Jaw P,ClipP,FIT,C2:DFM0020A,ISOW7741DFMR,HOLD
+U31000,20,VISOIN,P_3V3,power_in,Jaw P,ClipP,FIT,C2:DFM0020A,ISOW7741DFMR,HOLD
+U31001,1,VCC1,V3V3,power_in,Station,ClipP,FIT,Package_SO:SOIC-16W_7.5x10.3mm_P1.27mm,ISO7742DWR,HOLD
+U31001,2,GND1,PGND,power_in,Station,ClipP,FIT,Package_SO:SOIC-16W_7.5x10.3mm_P1.27mm,ISO7742DWR,HOLD
+U31001,3,A,DIAG_P,input,Station,ClipP,FIT,Package_SO:SOIC-16W_7.5x10.3mm_P1.27mm,ISO7742DWR,HOLD
+U31001,4,B,PULSE_P,input,Station,ClipP,FIT,Package_SO:SOIC-16W_7.5x10.3mm_P1.27mm,ISO7742DWR,HOLD
+U31001,5,C,DRDY_P,output,Station,ClipP,FIT,Package_SO:SOIC-16W_7.5x10.3mm_P1.27mm,ISO7742DWR,HOLD
+U31001,6,D,P_BAD,output,Station,ClipP,FIT,Package_SO:SOIC-16W_7.5x10.3mm_P1.27mm,ISO7742DWR,HOLD
+U31001,7,EN1,V3V3,input,Station,ClipP,FIT,Package_SO:SOIC-16W_7.5x10.3mm_P1.27mm,ISO7742DWR,HOLD
+U31001,8,GND1,PGND,power_in,Station,ClipP,FIT,Package_SO:SOIC-16W_7.5x10.3mm_P1.27mm,ISO7742DWR,HOLD
+U31001,9,GND2,P_COM,power_in,Jaw P,ClipP,FIT,Package_SO:SOIC-16W_7.5x10.3mm_P1.27mm,ISO7742DWR,HOLD
+U31001,10,EN2,P_3V3,input,Jaw P,ClipP,FIT,Package_SO:SOIC-16W_7.5x10.3mm_P1.27mm,ISO7742DWR,HOLD
+U31001,11,D,P_ALARM,input,Jaw P,ClipP,FIT,Package_SO:SOIC-16W_7.5x10.3mm_P1.27mm,ISO7742DWR,HOLD
+U31001,12,C,P_RDY,input,Jaw P,ClipP,FIT,Package_SO:SOIC-16W_7.5x10.3mm_P1.27mm,ISO7742DWR,HOLD
+U31001,13,B,P_STEP,output,Jaw P,ClipP,FIT,Package_SO:SOIC-16W_7.5x10.3mm_P1.27mm,ISO7742DWR,HOLD
+U31001,14,A,P_DIAG,output,Jaw P,ClipP,FIT,Package_SO:SOIC-16W_7.5x10.3mm_P1.27mm,ISO7742DWR,HOLD
+U31001,15,GND2,P_COM,power_in,Jaw P,ClipP,FIT,Package_SO:SOIC-16W_7.5x10.3mm_P1.27mm,ISO7742DWR,HOLD
+U31001,16,VCC2,P_3V3,power_in,Jaw P,ClipP,FIT,Package_SO:SOIC-16W_7.5x10.3mm_P1.27mm,ISO7742DWR,HOLD
+U31002,1,SCLK,P_SCK,input,Jaw P,ClipP,FIT,Package_SO:TSSOP-16_4.4x5mm_P0.65mm,ADS1220IPWR,HOLD
+U31002,2,CS_N,P_CS_N,input,Jaw P,ClipP,FIT,Package_SO:TSSOP-16_4.4x5mm_P0.65mm,ADS1220IPWR,HOLD
+U31002,3,CLK,P_COM,input,Jaw P,ClipP,FIT,Package_SO:TSSOP-16_4.4x5mm_P0.65mm,ADS1220IPWR,HOLD
+U31002,4,DGND,P_COM,power_in,Jaw P,ClipP,FIT,Package_SO:TSSOP-16_4.4x5mm_P0.65mm,ADS1220IPWR,HOLD
+U31002,5,AVSS,P_COM,power_in,Jaw P,ClipP,FIT,Package_SO:TSSOP-16_4.4x5mm_P0.65mm,ADS1220IPWR,HOLD
+U31002,6,AIN3,P_V,input,Jaw P,ClipP,FIT,Package_SO:TSSOP-16_4.4x5mm_P0.65mm,ADS1220IPWR,HOLD
+U31002,7,AIN2,P_T,input,Jaw P,ClipP,FIT,Package_SO:TSSOP-16_4.4x5mm_P0.65mm,ADS1220IPWR,HOLD
+U31002,8,REFN0,NC,no_connect,NC,ClipP,FIT,Package_SO:TSSOP-16_4.4x5mm_P0.65mm,ADS1220IPWR,HOLD
+U31002,9,REFP0,NC,no_connect,NC,ClipP,FIT,Package_SO:TSSOP-16_4.4x5mm_P0.65mm,ADS1220IPWR,HOLD
+U31002,10,AIN1,P_J,input,Jaw P,ClipP,FIT,Package_SO:TSSOP-16_4.4x5mm_P0.65mm,ADS1220IPWR,HOLD
+U31002,11,AIN0,P_K,input,Jaw P,ClipP,FIT,Package_SO:TSSOP-16_4.4x5mm_P0.65mm,ADS1220IPWR,HOLD
+U31002,12,AVDD,P_3V3,power_in,Jaw P,ClipP,FIT,Package_SO:TSSOP-16_4.4x5mm_P0.65mm,ADS1220IPWR,HOLD
+U31002,13,DVDD,P_3V3,power_in,Jaw P,ClipP,FIT,Package_SO:TSSOP-16_4.4x5mm_P0.65mm,ADS1220IPWR,HOLD
+U31002,14,DRDY,P_RDY,output,Jaw P,ClipP,FIT,Package_SO:TSSOP-16_4.4x5mm_P0.65mm,ADS1220IPWR,HOLD
+U31002,15,DOUT,P_MISO,output,Jaw P,ClipP,FIT,Package_SO:TSSOP-16_4.4x5mm_P0.65mm,ADS1220IPWR,HOLD
+U31002,16,DIN,P_MOSI,input,Jaw P,ClipP,FIT,Package_SO:TSSOP-16_4.4x5mm_P0.65mm,ADS1220IPWR,HOLD
+U31003,1,Y1,P_TEMP,open_collector,Jaw P,ClipP,FIT,Package_SO:VSSOP-8_3x3mm_P0.65mm,TLV9022DGKR,HOLD
+U31003,2,IN1-,P_LOW,input,Jaw P,ClipP,FIT,Package_SO:VSSOP-8_3x3mm_P0.65mm,TLV9022DGKR,HOLD
+U31003,3,IN1+,P_T,input,Jaw P,ClipP,FIT,Package_SO:VSSOP-8_3x3mm_P0.65mm,TLV9022DGKR,HOLD
+U31003,4,GND,P_COM,power_in,Jaw P,ClipP,FIT,Package_SO:VSSOP-8_3x3mm_P0.65mm,TLV9022DGKR,HOLD
+U31003,5,IN2+,P_HIGH,input,Jaw P,ClipP,FIT,Package_SO:VSSOP-8_3x3mm_P0.65mm,TLV9022DGKR,HOLD
+U31003,6,IN2-,P_T,input,Jaw P,ClipP,FIT,Package_SO:VSSOP-8_3x3mm_P0.65mm,TLV9022DGKR,HOLD
+U31003,7,Y2,P_TEMP,open_collector,Jaw P,ClipP,FIT,Package_SO:VSSOP-8_3x3mm_P0.65mm,TLV9022DGKR,HOLD
+U31003,8,VCC,P_3V3,power_in,Jaw P,ClipP,FIT,Package_SO:VSSOP-8_3x3mm_P0.65mm,TLV9022DGKR,HOLD
+U31004,1,NC,NC,no_connect,NC,ClipP,FIT,Package_TO_SOT_SMD:SOT-353_SC-70-5,SN74LVC1G14DCKR,HOLD
+U31004,2,A,P_TEMP,input,Jaw P,ClipP,FIT,Package_TO_SOT_SMD:SOT-353_SC-70-5,SN74LVC1G14DCKR,HOLD
+U31004,3,GND,P_COM,power_in,Jaw P,ClipP,FIT,Package_TO_SOT_SMD:SOT-353_SC-70-5,SN74LVC1G14DCKR,HOLD
+U31004,4,Y,P_ALARM,output,Jaw P,ClipP,FIT,Package_TO_SOT_SMD:SOT-353_SC-70-5,SN74LVC1G14DCKR,HOLD
+U31004,5,VCC,P_3V3,power_in,Jaw P,ClipP,FIT,Package_TO_SOT_SMD:SOT-353_SC-70-5,SN74LVC1G14DCKR,HOLD
+U31100,1,VIO,V3V3,power_in,Station,ClipN,FIT,C2:DFM0020A,ISOW7741DFMR,HOLD
+U31100,2,A,CS_N_N,input,Station,ClipN,FIT,C2:DFM0020A,ISOW7741DFMR,HOLD
+U31100,3,B,SCLK_N,input,Station,ClipN,FIT,C2:DFM0020A,ISOW7741DFMR,HOLD
+U31100,4,C,DIN_N,input,Station,ClipN,FIT,C2:DFM0020A,ISOW7741DFMR,HOLD
+U31100,5,D,DOUT_N,output,Station,ClipN,FIT,C2:DFM0020A,ISOW7741DFMR,HOLD
+U31100,6,GNDIO,PGND,power_in,Station,ClipN,FIT,C2:DFM0020A,ISOW7741DFMR,HOLD
+U31100,7,EN1,V3V3,input,Station,ClipN,FIT,C2:DFM0020A,ISOW7741DFMR,HOLD
+U31100,8,EN_FLT,N_FLT,bidirectional,Station,ClipN,FIT,C2:DFM0020A,ISOW7741DFMR,HOLD
+U31100,9,VDD,V5,power_in,Station,ClipN,FIT,C2:DFM0020A,ISOW7741DFMR,HOLD
+U31100,10,GND1,PGND,power_in,Station,ClipN,FIT,C2:DFM0020A,ISOW7741DFMR,HOLD
+U31100,11,GND2,N_COM,power_out,Jaw N,ClipN,FIT,C2:DFM0020A,ISOW7741DFMR,HOLD
+U31100,12,VISOOUT,N_ISO,power_out,Jaw N,ClipN,FIT,C2:DFM0020A,ISOW7741DFMR,HOLD
+U31100,13,VSEL,N_COM,input,Jaw N,ClipN,FIT,C2:DFM0020A,ISOW7741DFMR,HOLD
+U31100,14,EN2,N_3V3,input,Jaw N,ClipN,FIT,C2:DFM0020A,ISOW7741DFMR,HOLD
+U31100,15,GISOIN,N_COM,power_in,Jaw N,ClipN,FIT,C2:DFM0020A,ISOW7741DFMR,HOLD
+U31100,16,D,N_MISO,input,Jaw N,ClipN,FIT,C2:DFM0020A,ISOW7741DFMR,HOLD
+U31100,17,C,N_MOSI,output,Jaw N,ClipN,FIT,C2:DFM0020A,ISOW7741DFMR,HOLD
+U31100,18,B,N_SCK,output,Jaw N,ClipN,FIT,C2:DFM0020A,ISOW7741DFMR,HOLD
+U31100,19,A,N_CS_N,output,Jaw N,ClipN,FIT,C2:DFM0020A,ISOW7741DFMR,HOLD
+U31100,20,VISOIN,N_3V3,power_in,Jaw N,ClipN,FIT,C2:DFM0020A,ISOW7741DFMR,HOLD
+U31101,1,VCC1,V3V3,power_in,Station,ClipN,FIT,Package_SO:SOIC-16W_7.5x10.3mm_P1.27mm,ISO7742DWR,HOLD
+U31101,2,GND1,PGND,power_in,Station,ClipN,FIT,Package_SO:SOIC-16W_7.5x10.3mm_P1.27mm,ISO7742DWR,HOLD
+U31101,3,A,DIAG_N,input,Station,ClipN,FIT,Package_SO:SOIC-16W_7.5x10.3mm_P1.27mm,ISO7742DWR,HOLD
+U31101,4,B,PULSE_N,input,Station,ClipN,FIT,Package_SO:SOIC-16W_7.5x10.3mm_P1.27mm,ISO7742DWR,HOLD
+U31101,5,C,DRDY_N,output,Station,ClipN,FIT,Package_SO:SOIC-16W_7.5x10.3mm_P1.27mm,ISO7742DWR,HOLD
+U31101,6,D,N_BAD,output,Station,ClipN,FIT,Package_SO:SOIC-16W_7.5x10.3mm_P1.27mm,ISO7742DWR,HOLD
+U31101,7,EN1,V3V3,input,Station,ClipN,FIT,Package_SO:SOIC-16W_7.5x10.3mm_P1.27mm,ISO7742DWR,HOLD
+U31101,8,GND1,PGND,power_in,Station,ClipN,FIT,Package_SO:SOIC-16W_7.5x10.3mm_P1.27mm,ISO7742DWR,HOLD
+U31101,9,GND2,N_COM,power_in,Jaw N,ClipN,FIT,Package_SO:SOIC-16W_7.5x10.3mm_P1.27mm,ISO7742DWR,HOLD
+U31101,10,EN2,N_3V3,input,Jaw N,ClipN,FIT,Package_SO:SOIC-16W_7.5x10.3mm_P1.27mm,ISO7742DWR,HOLD
+U31101,11,D,N_ALARM,input,Jaw N,ClipN,FIT,Package_SO:SOIC-16W_7.5x10.3mm_P1.27mm,ISO7742DWR,HOLD
+U31101,12,C,N_RDY,input,Jaw N,ClipN,FIT,Package_SO:SOIC-16W_7.5x10.3mm_P1.27mm,ISO7742DWR,HOLD
+U31101,13,B,N_STEP,output,Jaw N,ClipN,FIT,Package_SO:SOIC-16W_7.5x10.3mm_P1.27mm,ISO7742DWR,HOLD
+U31101,14,A,N_DIAG,output,Jaw N,ClipN,FIT,Package_SO:SOIC-16W_7.5x10.3mm_P1.27mm,ISO7742DWR,HOLD
+U31101,15,GND2,N_COM,power_in,Jaw N,ClipN,FIT,Package_SO:SOIC-16W_7.5x10.3mm_P1.27mm,ISO7742DWR,HOLD
+U31101,16,VCC2,N_3V3,power_in,Jaw N,ClipN,FIT,Package_SO:SOIC-16W_7.5x10.3mm_P1.27mm,ISO7742DWR,HOLD
+U31102,1,SCLK,N_SCK,input,Jaw N,ClipN,FIT,Package_SO:TSSOP-16_4.4x5mm_P0.65mm,ADS1220IPWR,HOLD
+U31102,2,CS_N,N_CS_N,input,Jaw N,ClipN,FIT,Package_SO:TSSOP-16_4.4x5mm_P0.65mm,ADS1220IPWR,HOLD
+U31102,3,CLK,N_COM,input,Jaw N,ClipN,FIT,Package_SO:TSSOP-16_4.4x5mm_P0.65mm,ADS1220IPWR,HOLD
+U31102,4,DGND,N_COM,power_in,Jaw N,ClipN,FIT,Package_SO:TSSOP-16_4.4x5mm_P0.65mm,ADS1220IPWR,HOLD
+U31102,5,AVSS,N_COM,power_in,Jaw N,ClipN,FIT,Package_SO:TSSOP-16_4.4x5mm_P0.65mm,ADS1220IPWR,HOLD
+U31102,6,AIN3,N_V,input,Jaw N,ClipN,FIT,Package_SO:TSSOP-16_4.4x5mm_P0.65mm,ADS1220IPWR,HOLD
+U31102,7,AIN2,N_T,input,Jaw N,ClipN,FIT,Package_SO:TSSOP-16_4.4x5mm_P0.65mm,ADS1220IPWR,HOLD
+U31102,8,REFN0,NC,no_connect,NC,ClipN,FIT,Package_SO:TSSOP-16_4.4x5mm_P0.65mm,ADS1220IPWR,HOLD
+U31102,9,REFP0,NC,no_connect,NC,ClipN,FIT,Package_SO:TSSOP-16_4.4x5mm_P0.65mm,ADS1220IPWR,HOLD
+U31102,10,AIN1,N_J,input,Jaw N,ClipN,FIT,Package_SO:TSSOP-16_4.4x5mm_P0.65mm,ADS1220IPWR,HOLD
+U31102,11,AIN0,N_K,input,Jaw N,ClipN,FIT,Package_SO:TSSOP-16_4.4x5mm_P0.65mm,ADS1220IPWR,HOLD
+U31102,12,AVDD,N_3V3,power_in,Jaw N,ClipN,FIT,Package_SO:TSSOP-16_4.4x5mm_P0.65mm,ADS1220IPWR,HOLD
+U31102,13,DVDD,N_3V3,power_in,Jaw N,ClipN,FIT,Package_SO:TSSOP-16_4.4x5mm_P0.65mm,ADS1220IPWR,HOLD
+U31102,14,DRDY,N_RDY,output,Jaw N,ClipN,FIT,Package_SO:TSSOP-16_4.4x5mm_P0.65mm,ADS1220IPWR,HOLD
+U31102,15,DOUT,N_MISO,output,Jaw N,ClipN,FIT,Package_SO:TSSOP-16_4.4x5mm_P0.65mm,ADS1220IPWR,HOLD
+U31102,16,DIN,N_MOSI,input,Jaw N,ClipN,FIT,Package_SO:TSSOP-16_4.4x5mm_P0.65mm,ADS1220IPWR,HOLD
+U31103,1,Y1,N_TEMP,open_collector,Jaw N,ClipN,FIT,Package_SO:VSSOP-8_3x3mm_P0.65mm,TLV9022DGKR,HOLD
+U31103,2,IN1-,N_LOW,input,Jaw N,ClipN,FIT,Package_SO:VSSOP-8_3x3mm_P0.65mm,TLV9022DGKR,HOLD
+U31103,3,IN1+,N_T,input,Jaw N,ClipN,FIT,Package_SO:VSSOP-8_3x3mm_P0.65mm,TLV9022DGKR,HOLD
+U31103,4,GND,N_COM,power_in,Jaw N,ClipN,FIT,Package_SO:VSSOP-8_3x3mm_P0.65mm,TLV9022DGKR,HOLD
+U31103,5,IN2+,N_HIGH,input,Jaw N,ClipN,FIT,Package_SO:VSSOP-8_3x3mm_P0.65mm,TLV9022DGKR,HOLD
+U31103,6,IN2-,N_T,input,Jaw N,ClipN,FIT,Package_SO:VSSOP-8_3x3mm_P0.65mm,TLV9022DGKR,HOLD
+U31103,7,Y2,N_TEMP,open_collector,Jaw N,ClipN,FIT,Package_SO:VSSOP-8_3x3mm_P0.65mm,TLV9022DGKR,HOLD
+U31103,8,VCC,N_3V3,power_in,Jaw N,ClipN,FIT,Package_SO:VSSOP-8_3x3mm_P0.65mm,TLV9022DGKR,HOLD
+U31104,1,NC,NC,no_connect,NC,ClipN,FIT,Package_TO_SOT_SMD:SOT-353_SC-70-5,SN74LVC1G14DCKR,HOLD
+U31104,2,A,N_TEMP,input,Jaw N,ClipN,FIT,Package_TO_SOT_SMD:SOT-353_SC-70-5,SN74LVC1G14DCKR,HOLD
+U31104,3,GND,N_COM,power_in,Jaw N,ClipN,FIT,Package_TO_SOT_SMD:SOT-353_SC-70-5,SN74LVC1G14DCKR,HOLD
+U31104,4,Y,N_ALARM,output,Jaw N,ClipN,FIT,Package_TO_SOT_SMD:SOT-353_SC-70-5,SN74LVC1G14DCKR,HOLD
+U31104,5,VCC,N_3V3,power_in,Jaw N,ClipN,FIT,Package_TO_SOT_SMD:SOT-353_SC-70-5,SN74LVC1G14DCKR,HOLD
+U31200,1,OUT,PRE_TRIP,output,Station,Limit,FIT,Package_TO_SOT_SMD:SOT-23-5,TLV3201AIDBVR,HOLD
+U31200,2,GND,PGND,power_in,Station,Limit,FIT,Package_TO_SOT_SMD:SOT-23-5,TLV3201AIDBVR,HOLD
+U31200,3,IN+,PRE_SENSE,input,Station,Limit,FIT,Package_TO_SOT_SMD:SOT-23-5,TLV3201AIDBVR,HOLD
+U31200,4,IN-,PRE_REF,input,Station,Limit,FIT,Package_TO_SOT_SMD:SOT-23-5,TLV3201AIDBVR,HOLD
+U31200,5,VCC,V5_LOCAL,power_in,Station,Limit,FIT,Package_TO_SOT_SMD:SOT-23-5,TLV3201AIDBVR,HOLD
+U31201,1,1A,PRE_TRIP,input,Station,Limit,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC14APWR,HOLD
+U31201,2,1Y,LIMIT_LOW,output,Station,Limit,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC14APWR,HOLD
+U31201,3,2A,DIAG_N,input,Station,Limit,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC14APWR,HOLD
+U31201,4,2Y,QUIET_N,output,Station,Limit,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC14APWR,HOLD
+U31201,5,3A,BANK_FB,input,Station,Limit,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC14APWR,HOLD
+U31201,6,3Y,NO_K502,output,Station,Limit,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC14APWR,HOLD
+U31201,7,GND,PGND,power_in,Station,Limit,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC14APWR,HOLD
+U31201,8,4Y,P_TEMP_OK,output,Station,Limit,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC14APWR,HOLD
+U31201,9,4A,P_BAD,input,Station,Limit,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC14APWR,HOLD
+U31201,10,5Y,N_TEMP_OK,output,Station,Limit,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC14APWR,HOLD
+U31201,11,5A,N_BAD,input,Station,Limit,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC14APWR,HOLD
+U31201,12,6Y,QUIET_P,output,Station,Limit,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC14APWR,HOLD
+U31201,13,6A,DIAG_P,input,Station,Limit,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC14APWR,HOLD
+U31201,14,VCC,V3V3_LOCAL,power_in,Station,Limit,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC14APWR,HOLD
+U31202,1,1A,NO_K502,input,Station,Limit,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U31202,2,1B,EXPORT_MADE,input,Station,Limit,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U31202,3,2A,QUIET_N,input,Station,Limit,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U31202,4,2B,QUIET_P,input,Station,Limit,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U31202,5,2C,LIMIT_LOW,input,Station,Limit,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U31202,6,2Y,TEST_END,output,Station,Limit,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U31202,7,GND,PGND,power_in,Station,Limit,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U31202,8,3Y,TEST_VALID,output,Station,Limit,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U31202,9,3A,TEST_END,input,Station,Limit,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U31202,10,3B,TEST_START,input,Station,Limit,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U31202,11,3C,POST_VALID,input,Station,Limit,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U31202,12,1Y,HANDOVER,output,Station,Limit,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U31202,13,1C,NO_BANK,input,Station,Limit,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U31202,14,VCC,V3V3_LOCAL,power_in,Station,Limit,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U31203,1,1A,HANDOVER,input,Station,Limit,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC32APWR,HOLD
+U31203,2,1B,LIMIT_LOW,input,Station,Limit,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC32APWR,HOLD
+U31203,3,1Y,BELOW_OR_DONE,output,Station,Limit,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC32APWR,HOLD
+U31203,4,2A,PGND,input,Station,Limit,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC32APWR,HOLD
+U31203,5,2B,PGND,input,Station,Limit,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC32APWR,HOLD
+U31203,6,2Y,NC,output,NC,Limit,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC32APWR,HOLD
+U31203,7,GND,PGND,power_in,Station,Limit,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC32APWR,HOLD
+U31203,8,3Y,NC,output,NC,Limit,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC32APWR,HOLD
+U31203,9,3A,PGND,input,Station,Limit,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC32APWR,HOLD
+U31203,10,3B,PGND,input,Station,Limit,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC32APWR,HOLD
+U31203,11,4Y,NC,output,NC,Limit,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC32APWR,HOLD
+U31203,12,4A,PGND,input,Station,Limit,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC32APWR,HOLD
+U31203,13,4B,PGND,input,Station,Limit,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC32APWR,HOLD
+U31203,14,VCC,V3V3_LOCAL,power_in,Station,Limit,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC32APWR,HOLD
+U31204,1,1A,BELOW_OR_DONE,input,Station,Limit,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC08APWR,HOLD
+U31204,2,1B,CLK_RST_N,input,Station,Limit,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC08APWR,HOLD
+U31204,3,1Y,KEEP_LIMIT,output,Station,Limit,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC08APWR,HOLD
+U31204,4,2A,ROLE_UNIQUE,input,Station,Limit,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC08APWR,HOLD
+U31204,5,2B,CLIP_OK,input,Station,Limit,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC08APWR,HOLD
+U31204,6,2Y,SOURCES_OK,output,Station,Limit,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC08APWR,HOLD
+U31204,7,GND,PGND,power_in,Station,Limit,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC08APWR,HOLD
+U31204,8,3Y,NC,output,NC,Limit,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC08APWR,HOLD
+U31204,9,3A,PGND,input,Station,Limit,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC08APWR,HOLD
+U31204,10,3B,PGND,input,Station,Limit,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC08APWR,HOLD
+U31204,11,4Y,NC,output,NC,Limit,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC08APWR,HOLD
+U31204,12,4A,PGND,input,Station,Limit,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC08APWR,HOLD
+U31204,13,4B,PGND,input,Station,Limit,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC08APWR,HOLD
+U31204,14,VCC,V3V3_LOCAL,power_in,Station,Limit,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC08APWR,HOLD
+U31205,1,1CLR_N,CLK_RST_N,input,Station,Limit,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U31205,2,1D,DIAG_N,input,Station,Limit,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U31205,3,1CLK,PRE_TRIP,input,Station,Limit,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U31205,4,1PRE_N,V3V3_LOCAL,input,Station,Limit,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U31205,5,1Q,TEST_START,output,Station,Limit,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U31205,6,1Q_N,NC,output,NC,Limit,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U31205,7,GND,PGND,power_in,Station,Limit,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U31205,8,2Q_N,NC,output,NC,Limit,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U31205,9,2Q,PRE_LIMIT,output,Station,Limit,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U31205,10,2PRE_N,V3V3_LOCAL,input,Station,Limit,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U31205,11,2CLK,BR_CLEAR,input,Station,Limit,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U31205,12,2D,TEST_VALID,input,Station,Limit,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U31205,13,2CLR_N,KEEP_LIMIT,input,Station,Limit,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U31205,14,VCC,V3V3_LOCAL,power_in,Station,Limit,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U31206,1,A,MEMBER_OK,input,Station,Limit,FIT,Package_TO_SOT_SMD:SOT-353_SC-70-5,SN74LVC1G86DCKR,HOLD
+U31206,2,B,PILOT_OK,input,Station,Limit,FIT,Package_TO_SOT_SMD:SOT-353_SC-70-5,SN74LVC1G86DCKR,HOLD
+U31206,3,GND,PGND,power_in,Station,Limit,FIT,Package_TO_SOT_SMD:SOT-353_SC-70-5,SN74LVC1G86DCKR,HOLD
+U31206,4,Y,ROLE_UNIQUE,output,Station,Limit,FIT,Package_TO_SOT_SMD:SOT-353_SC-70-5,SN74LVC1G86DCKR,HOLD
+U31206,5,VCC,V3V3_LOCAL,power_in,Station,Limit,FIT,Package_TO_SOT_SMD:SOT-353_SC-70-5,SN74LVC1G86DCKR,HOLD
+U31207,1,1CLR_N,CLK_RST_N,input,Station,Limit,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U31207,2,1D,PILOT_OK,input,Station,Limit,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U31207,3,1CLK,BR_CLEAR,input,Station,Limit,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U31207,4,1PRE_N,V3V3_LOCAL,input,Station,Limit,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U31207,5,1Q,WAS_PILOT,output,Station,Limit,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U31207,6,1Q_N,WAS_OTHER,output,Station,Limit,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U31207,7,GND,PGND,power_in,Station,Limit,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U31207,8,2Q_N,WAS_STANDBY,output,Station,Limit,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U31207,9,2Q,WAS_NORMAL,output,Station,Limit,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U31207,10,2PRE_N,V3V3_LOCAL,input,Station,Limit,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U31207,11,2CLK,BR_CLEAR,input,Station,Limit,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U31207,12,2D,MEMBER_OK,input,Station,Limit,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U31207,13,2CLR_N,CLK_RST_N,input,Station,Limit,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U31207,14,VCC,V3V3_LOCAL,power_in,Station,Limit,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U31208,1,1A,PILOT_OK,input,Station,Limit,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U31208,2,1B,WAS_PILOT,input,Station,Limit,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U31208,3,2A,MEMBER_OK,input,Station,Limit,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U31208,4,2B,WAS_OTHER,input,Station,Limit,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U31208,5,2C,WAS_NORMAL,input,Station,Limit,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U31208,6,2Y,MEMBER_HELD,output,Station,Limit,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U31208,7,GND,PGND,power_in,Station,Limit,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U31208,8,3Y,FIELD_OK,output,Station,Limit,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U31208,9,3A,ROLE_HELD_2,input,Station,Limit,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U31208,10,3B,SOURCES_OK,input,Station,Limit,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U31208,11,3C,PROBE_OK,input,Station,Limit,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U31208,12,1Y,PILOT_HELD,output,Station,Limit,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U31208,13,1C,WAS_STANDBY,input,Station,Limit,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U31208,14,VCC,V3V3_LOCAL,power_in,Station,Limit,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U31209,1,1A,PILOT_HELD,input,Station,Limit,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC32APWR,HOLD
+U31209,2,1B,MEMBER_HELD,input,Station,Limit,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC32APWR,HOLD
+U31209,3,1Y,ROLE_HELD_2,output,Station,Limit,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC32APWR,HOLD
+U31209,4,2A,PGND,input,Station,Limit,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC32APWR,HOLD
+U31209,5,2B,PGND,input,Station,Limit,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC32APWR,HOLD
+U31209,6,2Y,NC,output,NC,Limit,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC32APWR,HOLD
+U31209,7,GND,PGND,power_in,Station,Limit,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC32APWR,HOLD
+U31209,8,3Y,NC,output,NC,Limit,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC32APWR,HOLD
+U31209,9,3A,PGND,input,Station,Limit,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC32APWR,HOLD
+U31209,10,3B,PGND,input,Station,Limit,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC32APWR,HOLD
+U31209,11,4Y,NC,output,NC,Limit,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC32APWR,HOLD
+U31209,12,4A,PGND,input,Station,Limit,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC32APWR,HOLD
+U31209,13,4B,PGND,input,Station,Limit,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC32APWR,HOLD
+U31209,14,VCC,V3V3_LOCAL,power_in,Station,Limit,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC32APWR,HOLD
+U31210,1,1A,P_TEMP_OK,input,Station,Consent,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U31210,2,1B,P_RECENT,input,Station,Consent,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U31210,3,2A,N_TEMP_OK,input,Station,Consent,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U31210,4,2B,N_RECENT,input,Station,Consent,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U31210,5,2C,N_WIT,input,Station,Consent,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U31210,6,2Y,N_VALID,output,Station,Consent,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U31210,7,GND,PGND,power_in,Station,Consent,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U31210,8,3Y,CLIP_OK,output,Station,Consent,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U31210,9,3A,P_VALID,input,Station,Consent,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U31210,10,3B,N_VALID,input,Station,Consent,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U31210,11,3C,CHECK_SEAT,input,Station,Consent,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U31210,12,1Y,P_VALID,output,Station,Consent,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U31210,13,1C,P_WIT,input,Station,Consent,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U31210,14,VCC,V3V3_LOCAL,power_in,Station,Consent,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U31211,1,1A,FIELD_OK,input,Station,Consent,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U31211,2,1B,PRE_LIMIT,input,Station,Consent,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U31211,3,2A,STORES_LOW,input,Station,Consent,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U31211,4,2B,PADS_LOW,input,Station,Consent,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U31211,5,2C,RAILS_OK,input,Station,Consent,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U31211,6,2Y,SAFE_OFF,output,Station,Consent,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U31211,7,GND,PGND,power_in,Station,Consent,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U31211,8,3Y,NC,output,NC,Consent,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U31211,9,3A,PGND,input,Station,Consent,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U31211,10,3B,PGND,input,Station,Consent,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U31211,11,3C,PGND,input,Station,Consent,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U31211,12,1Y,PROOF_OK,output,Station,Consent,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U31211,13,1C,RET_OK,input,Station,Consent,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U31211,14,VCC,V3V3_LOCAL,power_in,Station,Consent,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U31212,1,TRIG,DRDY_P,input,Station,Consent,FIT,Package_TO_SOT_SMD:TSOT-23-6,LTC6993IS6-2#TRMPBF,HOLD
+U31212,2,GND,PGND,power_in,Station,Consent,FIT,Package_TO_SOT_SMD:TSOT-23-6,LTC6993IS6-2#TRMPBF,HOLD
+U31212,3,SET,T31212_SET,passive,Station,Consent,FIT,Package_TO_SOT_SMD:TSOT-23-6,LTC6993IS6-2#TRMPBF,HOLD
+U31212,4,DIV,T31212_DIV,input,Station,Consent,FIT,Package_TO_SOT_SMD:TSOT-23-6,LTC6993IS6-2#TRMPBF,HOLD
+U31212,5,VCC,V3V3_LOCAL,power_in,Station,Consent,FIT,Package_TO_SOT_SMD:TSOT-23-6,LTC6993IS6-2#TRMPBF,HOLD
+U31212,6,OUT,P_RECENT,output,Station,Consent,FIT,Package_TO_SOT_SMD:TSOT-23-6,LTC6993IS6-2#TRMPBF,HOLD
+U31213,1,TRIG,PULSE_P,input,Station,Consent,FIT,Package_TO_SOT_SMD:TSOT-23-6,LTC6993IS6-2#TRMPBF,HOLD
+U31213,2,GND,PGND,power_in,Station,Consent,FIT,Package_TO_SOT_SMD:TSOT-23-6,LTC6993IS6-2#TRMPBF,HOLD
+U31213,3,SET,T31213_SET,passive,Station,Consent,FIT,Package_TO_SOT_SMD:TSOT-23-6,LTC6993IS6-2#TRMPBF,HOLD
+U31213,4,DIV,T31213_DIV,input,Station,Consent,FIT,Package_TO_SOT_SMD:TSOT-23-6,LTC6993IS6-2#TRMPBF,HOLD
+U31213,5,VCC,V3V3_LOCAL,power_in,Station,Consent,FIT,Package_TO_SOT_SMD:TSOT-23-6,LTC6993IS6-2#TRMPBF,HOLD
+U31213,6,OUT,P_WIT,output,Station,Consent,FIT,Package_TO_SOT_SMD:TSOT-23-6,LTC6993IS6-2#TRMPBF,HOLD
+U31214,1,TRIG,DRDY_N,input,Station,Consent,FIT,Package_TO_SOT_SMD:TSOT-23-6,LTC6993IS6-2#TRMPBF,HOLD
+U31214,2,GND,PGND,power_in,Station,Consent,FIT,Package_TO_SOT_SMD:TSOT-23-6,LTC6993IS6-2#TRMPBF,HOLD
+U31214,3,SET,T31214_SET,passive,Station,Consent,FIT,Package_TO_SOT_SMD:TSOT-23-6,LTC6993IS6-2#TRMPBF,HOLD
+U31214,4,DIV,T31214_DIV,input,Station,Consent,FIT,Package_TO_SOT_SMD:TSOT-23-6,LTC6993IS6-2#TRMPBF,HOLD
+U31214,5,VCC,V3V3_LOCAL,power_in,Station,Consent,FIT,Package_TO_SOT_SMD:TSOT-23-6,LTC6993IS6-2#TRMPBF,HOLD
+U31214,6,OUT,N_RECENT,output,Station,Consent,FIT,Package_TO_SOT_SMD:TSOT-23-6,LTC6993IS6-2#TRMPBF,HOLD
+U31215,1,TRIG,PULSE_N,input,Station,Consent,FIT,Package_TO_SOT_SMD:TSOT-23-6,LTC6993IS6-2#TRMPBF,HOLD
+U31215,2,GND,PGND,power_in,Station,Consent,FIT,Package_TO_SOT_SMD:TSOT-23-6,LTC6993IS6-2#TRMPBF,HOLD
+U31215,3,SET,T31215_SET,passive,Station,Consent,FIT,Package_TO_SOT_SMD:TSOT-23-6,LTC6993IS6-2#TRMPBF,HOLD
+U31215,4,DIV,T31215_DIV,input,Station,Consent,FIT,Package_TO_SOT_SMD:TSOT-23-6,LTC6993IS6-2#TRMPBF,HOLD
+U31215,5,VCC,V3V3_LOCAL,power_in,Station,Consent,FIT,Package_TO_SOT_SMD:TSOT-23-6,LTC6993IS6-2#TRMPBF,HOLD
+U31215,6,OUT,N_WIT,output,Station,Consent,FIT,Package_TO_SOT_SMD:TSOT-23-6,LTC6993IS6-2#TRMPBF,HOLD
+U31218,1,Y2,STORES_LOW,open_collector,Station,Consent,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,TLV9024PWR,HOLD
+U31218,2,Y1,STORES_LOW,open_collector,Station,Consent,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,TLV9024PWR,HOLD
+U31218,3,VCC,V3V3_LOCAL,power_in,Station,Consent,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,TLV9024PWR,HOLD
+U31218,4,I1-,VHV_A,input,Station,Consent,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,TLV9024PWR,HOLD
+U31218,5,I1+,V_COLD,input,Station,Consent,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,TLV9024PWR,HOLD
+U31218,6,I2-,VBUS_A,input,Station,Consent,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,TLV9024PWR,HOLD
+U31218,7,I2+,V_COLD,input,Station,Consent,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,TLV9024PWR,HOLD
+U31218,8,I3-,VLV_A,input,Station,Consent,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,TLV9024PWR,HOLD
+U31218,9,I3+,V_COLD,input,Station,Consent,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,TLV9024PWR,HOLD
+U31218,10,I4-,VPROT_A,input,Station,Consent,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,TLV9024PWR,HOLD
+U31218,11,I4+,V_PROBE,input,Station,Consent,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,TLV9024PWR,HOLD
+U31218,12,GND,PGND,power_in,Station,Consent,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,TLV9024PWR,HOLD
+U31218,13,Y4,PADS_LOW,open_collector,Station,Consent,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,TLV9024PWR,HOLD
+U31218,14,Y3,PADS_LOW,open_collector,Station,Consent,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,TLV9024PWR,HOLD
+U31300,1,Y1,FLOW_OK,open_collector,Station,Challenge,FIT,Package_SO:VSSOP-8_3x3mm_P0.65mm,TLV9022DGKR,HOLD
+U31300,2,IN1-,FLOW_MIN,input,Station,Challenge,FIT,Package_SO:VSSOP-8_3x3mm_P0.65mm,TLV9022DGKR,HOLD
+U31300,3,IN1+,FLOW_DIV,input,Station,Challenge,FIT,Package_SO:VSSOP-8_3x3mm_P0.65mm,TLV9022DGKR,HOLD
+U31300,4,GND,PGND,power_in,Station,Challenge,FIT,Package_SO:VSSOP-8_3x3mm_P0.65mm,TLV9022DGKR,HOLD
+U31300,5,IN2+,FLOW_MAX,input,Station,Challenge,FIT,Package_SO:VSSOP-8_3x3mm_P0.65mm,TLV9022DGKR,HOLD
+U31300,6,IN2-,FLOW_DIV,input,Station,Challenge,FIT,Package_SO:VSSOP-8_3x3mm_P0.65mm,TLV9022DGKR,HOLD
+U31300,7,Y2,FLOW_OK,open_collector,Station,Challenge,FIT,Package_SO:VSSOP-8_3x3mm_P0.65mm,TLV9022DGKR,HOLD
+U31300,8,VCC,V5_LOCAL,power_in,Station,Challenge,FIT,Package_SO:VSSOP-8_3x3mm_P0.65mm,TLV9022DGKR,HOLD
+U31301,1,1A,OSC_C,input,Station,Challenge,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC14APWR,HOLD
+U31301,2,1Y,OSC_O,output,Station,Challenge,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC14APWR,HOLD
+U31301,3,2A,RESET_DLY,input,Station,Challenge,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC14APWR,HOLD
+U31301,4,2Y,DRIVE_END,output,Station,Challenge,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC14APWR,HOLD
+U31301,5,3A,PICK_DLY,input,Station,Challenge,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC14APWR,HOLD
+U31301,6,3Y,SAMPLE_N,output,Station,Challenge,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC14APWR,HOLD
+U31301,7,GND,PGND,power_in,Station,Challenge,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC14APWR,HOLD
+U31301,8,4Y,SAMPLE,output,Station,Challenge,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC14APWR,HOLD
+U31301,9,4A,SAMPLE_N,input,Station,Challenge,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC14APWR,HOLD
+U31301,10,5Y,RAW_CHECK,output,Station,Challenge,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC14APWR,HOLD
+U31301,11,5A,RAW_CHECK_N,input,Station,Challenge,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC14APWR,HOLD
+U31301,12,6Y,EQ_IDLE,output,Station,Challenge,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC14APWR,HOLD
+U31301,13,6A,EQ_REQ,input,Station,Challenge,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC14APWR,HOLD
+U31301,14,VCC,V3V3_LOCAL,power_in,Station,Challenge,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC14APWR,HOLD
+U31302,1,1A,POST_VALID,input,Station,Challenge,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U31302,2,1B,P_WIT,input,Station,Challenge,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U31302,3,2A,START_SCAN,input,Station,Challenge,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U31302,4,2B,CLK_RST_N,input,Station,Challenge,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U31302,5,2C,OSC_O,input,Station,Challenge,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U31302,6,2Y,CYCLE,output,Station,Challenge,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U31302,7,GND,PGND,power_in,Station,Challenge,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U31302,8,3Y,STRIKE,output,Station,Challenge,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U31302,9,3A,CYCLE,input,Station,Challenge,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U31302,10,3B,DRIVE_END,input,Station,Challenge,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U31302,11,3C,CLK_RST_N,input,Station,Challenge,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U31302,12,1Y,START_SCAN,output,Station,Challenge,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U31302,13,1C,P_RECENT,input,Station,Challenge,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U31302,14,VCC,V3V3_LOCAL,power_in,Station,Challenge,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U31303,1,TRIG,SAMPLE,input,Station,Challenge,FIT,Package_TO_SOT_SMD:TSOT-23-6,LTC6993IS6-2#TRMPBF,HOLD
+U31303,2,GND,PGND,power_in,Station,Challenge,FIT,Package_TO_SOT_SMD:TSOT-23-6,LTC6993IS6-2#TRMPBF,HOLD
+U31303,3,SET,T31303_SET,passive,Station,Challenge,FIT,Package_TO_SOT_SMD:TSOT-23-6,LTC6993IS6-2#TRMPBF,HOLD
+U31303,4,DIV,T31303_DIV,input,Station,Challenge,FIT,Package_TO_SOT_SMD:TSOT-23-6,LTC6993IS6-2#TRMPBF,HOLD
+U31303,5,VCC,V3V3_LOCAL,power_in,Station,Challenge,FIT,Package_TO_SOT_SMD:TSOT-23-6,LTC6993IS6-2#TRMPBF,HOLD
+U31303,6,OUT,CH_ACTIVE,output,Station,Challenge,FIT,Package_TO_SOT_SMD:TSOT-23-6,LTC6993IS6-2#TRMPBF,HOLD
+U31304,1,1A,AP2_Y,input,Station,Challenge,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U31304,2,1B,ARF_Y,input,Station,Challenge,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U31304,3,2A,PGND,input,Station,Challenge,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U31304,4,2B,PGND,input,Station,Challenge,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U31304,5,2C,PGND,input,Station,Challenge,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U31304,6,2Y,NC,output,NC,Challenge,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U31304,7,GND,PGND,power_in,Station,Challenge,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U31304,8,3Y,NC,output,NC,Challenge,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U31304,9,3A,PGND,input,Station,Challenge,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U31304,10,3B,PGND,input,Station,Challenge,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U31304,11,3C,PGND,input,Station,Challenge,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U31304,12,1Y,RET_OK,output,Station,Challenge,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U31304,13,1C,BOND_Y,input,Station,Challenge,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U31304,14,VCC,V3V3_LOCAL,power_in,Station,Challenge,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U31306,1,A,N_WIT,input,Station,Challenge,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS30PWR,HOLD
+U31306,2,B,START_SCAN,input,Station,Challenge,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS30PWR,HOLD
+U31306,3,C,POST_VALID,input,Station,Challenge,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS30PWR,HOLD
+U31306,4,D,CH_ACTIVE,input,Station,Challenge,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS30PWR,HOLD
+U31306,5,E,RAILS_OK,input,Station,Challenge,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS30PWR,HOLD
+U31306,6,F,RET_OK,input,Station,Challenge,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS30PWR,HOLD
+U31306,7,GND,PGND,power_in,Station,Challenge,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS30PWR,HOLD
+U31306,8,Y,RAW_CHECK_N,output,Station,Challenge,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS30PWR,HOLD
+U31306,9,NC,NC,no_connect,NC,Challenge,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS30PWR,HOLD
+U31306,10,NC,NC,no_connect,NC,Challenge,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS30PWR,HOLD
+U31306,11,G,CLK_RST_N,input,Station,Challenge,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS30PWR,HOLD
+U31306,12,H,NRST,input,Station,Challenge,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS30PWR,HOLD
+U31306,13,NC,NC,no_connect,NC,Challenge,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS30PWR,HOLD
+U31306,14,VCC,V3V3_LOCAL,power_in,Station,Challenge,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS30PWR,HOLD
+U31400,1,Y2,BOTH_COLD,open_collector,Station,Reference,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,TLV9024PWR,HOLD
+U31400,2,Y1,BOTH_COLD,open_collector,Station,Reference,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,TLV9024PWR,HOLD
+U31400,3,VCC,V3V3_LOCAL,power_in,Station,Reference,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,TLV9024PWR,HOLD
+U31400,4,I1-,BAT_LO,input,Station,Reference,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,TLV9024PWR,HOLD
+U31400,5,I1+,VRAW_A_IN,input,Station,Reference,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,TLV9024PWR,HOLD
+U31400,6,I2-,VRAW_A_IN,input,Station,Reference,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,TLV9024PWR,HOLD
+U31400,7,I2+,BAT_HI,input,Station,Reference,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,TLV9024PWR,HOLD
+U31400,8,I3-,BAT_RUN,input,Station,Reference,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,TLV9024PWR,HOLD
+U31400,9,I3+,VRAW_A_IN,input,Station,Reference,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,TLV9024PWR,HOLD
+U31400,10,I4-,PROT_RUN,input,Station,Reference,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,TLV9024PWR,HOLD
+U31400,11,I4+,VPROT_A,input,Station,Reference,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,TLV9024PWR,HOLD
+U31400,12,GND,PGND,power_in,Station,Reference,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,TLV9024PWR,HOLD
+U31400,13,Y4,BOTH_MADE,open_collector,Station,Reference,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,TLV9024PWR,HOLD
+U31400,14,Y3,BOTH_MADE,open_collector,Station,Reference,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,TLV9024PWR,HOLD
+U31401,1,1A,BOTH_COLD,input,Station,Reference,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U31401,2,1B,PADS_LOW,input,Station,Reference,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U31401,3,2A,BOTH_MADE,input,Station,Reference,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U31401,4,2B,RAILS_OK,input,Station,Reference,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U31401,5,2C,POST_VALID,input,Station,Reference,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U31401,6,2Y,FRONT_FB,output,Station,Reference,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U31401,7,GND,PGND,power_in,Station,Reference,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U31401,8,3Y,NC,output,NC,Reference,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U31401,9,3A,PGND,input,Station,Reference,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U31401,10,3B,PGND,input,Station,Reference,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U31401,11,3C,PGND,input,Station,Reference,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U31401,12,1Y,FRONT_OPEN,output,Station,Reference,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U31401,13,1C,STORES_LOW,input,Station,Reference,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U31401,14,VCC,V3V3_LOCAL,power_in,Station,Reference,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U31700,1,1CLR_N,PRE_REQ,input,Station,TestWinding,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U31700,2,1D,V3V3_LOCAL,input,Station,TestWinding,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U31700,3,1CLK,L_PLUS,input,Station,TestWinding,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U31700,4,1PRE_N,V3V3_LOCAL,input,Station,TestWinding,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U31700,5,1Q,PRE_FB,output,Station,TestWinding,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U31700,6,1Q_N,NC,output,NC,TestWinding,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U31700,7,GND,PGND,power_in,Station,TestWinding,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U31700,8,2Q_N,NC,output,NC,TestWinding,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U31700,9,2Q,BANK_FB,output,Station,TestWinding,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U31700,10,2PRE_N,V3V3_LOCAL,input,Station,TestWinding,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U31700,11,2CLK,B_PLUS,input,Station,TestWinding,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U31700,12,2D,V3V3_LOCAL,input,Station,TestWinding,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U31700,13,2CLR_N,BANK_PRE_REQ,input,Station,TestWinding,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U31700,14,VCC,V3V3_LOCAL,power_in,Station,TestWinding,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U31701,1,1A,L_BIAS,input,Station,TestWinding,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC32APWR,HOLD
+U31701,2,1B,PRE_FB,input,Station,TestWinding,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC32APWR,HOLD
+U31701,3,1Y,MAIN_OPEN,output,Station,TestWinding,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC32APWR,HOLD
+U31701,4,2A,B_BIAS,input,Station,TestWinding,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC32APWR,HOLD
+U31701,5,2B,BANK_FB,input,Station,TestWinding,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC32APWR,HOLD
+U31701,6,2Y,PILOT_GAP,output,Station,TestWinding,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC32APWR,HOLD
+U31701,7,GND,PGND,power_in,Station,TestWinding,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC32APWR,HOLD
+U31701,8,3Y,K_OUT_OPEN,output,Station,TestWinding,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC32APWR,HOLD
+U31701,9,3A,PILOT_GAP,input,Station,TestWinding,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC32APWR,HOLD
+U31701,10,3B,D504_OK,input,Station,TestWinding,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC32APWR,HOLD
+U31701,11,4Y,B_BEFORE,output,Station,TestWinding,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC32APWR,HOLD
+U31701,12,4A,B_BIAS,input,Station,TestWinding,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC32APWR,HOLD
+U31701,13,4B,D504_OK,input,Station,TestWinding,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC32APWR,HOLD
+U31701,14,VCC,V3V3_LOCAL,power_in,Station,TestWinding,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC32APWR,HOLD
+U31702,1,1A,L_BIAS,input,Station,TestWinding,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC32APWR,HOLD
+U31702,2,1B,MAIN_FB,input,Station,TestWinding,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC32APWR,HOLD
+U31702,3,1Y,PRE_OPEN,output,Station,TestWinding,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC32APWR,HOLD
+U31702,4,2A,B_BEFORE,input,Station,TestWinding,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC32APWR,HOLD
+U31702,5,2B,K_OUT_FB,input,Station,TestWinding,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC32APWR,HOLD
+U31702,6,2Y,BANK_OPEN,output,Station,TestWinding,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC32APWR,HOLD
+U31702,7,GND,PGND,power_in,Station,TestWinding,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC32APWR,HOLD
+U31702,8,3Y,NC,output,NC,TestWinding,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC32APWR,HOLD
+U31702,9,3A,PGND,input,Station,TestWinding,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC32APWR,HOLD
+U31702,10,3B,PGND,input,Station,TestWinding,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC32APWR,HOLD
+U31702,11,4Y,NC,output,NC,TestWinding,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC32APWR,HOLD
+U31702,12,4A,PGND,input,Station,TestWinding,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC32APWR,HOLD
+U31702,13,4B,PGND,input,Station,TestWinding,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC32APWR,HOLD
+U31702,14,VCC,V3V3_LOCAL,power_in,Station,TestWinding,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC32APWR,HOLD
+U31703,1,Y1,EQ_V,open_collector,Station,TestWinding,FIT,Package_SO:VSSOP-8_3x3mm_P0.65mm,TLV9022DGKR,HOLD
+U31703,2,IN1-,EQ_LOW,input,Station,TestWinding,FIT,Package_SO:VSSOP-8_3x3mm_P0.65mm,TLV9022DGKR,HOLD
+U31703,3,IN1+,VBUS_A,input,Station,TestWinding,FIT,Package_SO:VSSOP-8_3x3mm_P0.65mm,TLV9022DGKR,HOLD
+U31703,4,GND,PGND,power_in,Station,TestWinding,FIT,Package_SO:VSSOP-8_3x3mm_P0.65mm,TLV9022DGKR,HOLD
+U31703,5,IN2+,VBUS_A,input,Station,TestWinding,FIT,Package_SO:VSSOP-8_3x3mm_P0.65mm,TLV9022DGKR,HOLD
+U31703,6,IN2-,EQ_LOW,input,Station,TestWinding,FIT,Package_SO:VSSOP-8_3x3mm_P0.65mm,TLV9022DGKR,HOLD
+U31703,7,Y2,EQ_V,open_collector,Station,TestWinding,FIT,Package_SO:VSSOP-8_3x3mm_P0.65mm,TLV9022DGKR,HOLD
+U31703,8,VCC,V3V3_LOCAL,power_in,Station,TestWinding,FIT,Package_SO:VSSOP-8_3x3mm_P0.65mm,TLV9022DGKR,HOLD
+U31704,1,1A,IDLE_LOW,input,Station,TestWinding,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U31704,2,1B,BOTH_PAIRS,input,Station,TestWinding,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U31704,3,2A,EQ_FOLLOW,input,Station,TestWinding,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U31704,4,2B,NOT_PILOT,input,Station,TestWinding,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U31704,5,2C,B_GAP_SEEN,input,Station,TestWinding,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U31704,6,2Y,EQ_START,output,Station,TestWinding,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U31704,7,GND,PGND,power_in,Station,TestWinding,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U31704,8,3Y,EQ_REQ,output,Station,TestWinding,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U31704,9,3A,EQ_PULSE,input,Station,TestWinding,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U31704,10,3B,EQ_FOLLOW,input,Station,TestWinding,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U31704,11,3C,EQ_V,input,Station,TestWinding,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U31704,12,1Y,EQ_FOLLOW,output,Station,TestWinding,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U31704,13,1C,NOT_PILOT,input,Station,TestWinding,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U31704,14,VCC,V3V3_LOCAL,power_in,Station,TestWinding,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U31705,1,TRIG,EQ_START,input,Station,TestWinding,FIT,Package_TO_SOT_SMD:TSOT-23-6,LTC6993IS6-1#TRMPBF,HOLD
+U31705,2,GND,PGND,power_in,Station,TestWinding,FIT,Package_TO_SOT_SMD:TSOT-23-6,LTC6993IS6-1#TRMPBF,HOLD
+U31705,3,SET,T31705_SET,passive,Station,TestWinding,FIT,Package_TO_SOT_SMD:TSOT-23-6,LTC6993IS6-1#TRMPBF,HOLD
+U31705,4,DIV,T31705_DIV,input,Station,TestWinding,FIT,Package_TO_SOT_SMD:TSOT-23-6,LTC6993IS6-1#TRMPBF,HOLD
+U31705,5,VCC,V3V3_LOCAL,power_in,Station,TestWinding,FIT,Package_TO_SOT_SMD:TSOT-23-6,LTC6993IS6-1#TRMPBF,HOLD
+U31705,6,OUT,EQ_PULSE,output,Station,TestWinding,FIT,Package_TO_SOT_SMD:TSOT-23-6,LTC6993IS6-1#TRMPBF,HOLD
+U31706,1,1A,EQ_REQ,input,Station,TestWinding,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U31706,2,1B,D_REVERSE,input,Station,TestWinding,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U31706,3,2A,PGND,input,Station,TestWinding,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U31706,4,2B,PGND,input,Station,TestWinding,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U31706,5,2C,PGND,input,Station,TestWinding,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U31706,6,2Y,NC,output,NC,TestWinding,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U31706,7,GND,PGND,power_in,Station,TestWinding,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U31706,8,3Y,NC,output,NC,TestWinding,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U31706,9,3A,PGND,input,Station,TestWinding,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U31706,10,3B,PGND,input,Station,TestWinding,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U31706,11,3C,PGND,input,Station,TestWinding,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U31706,12,1Y,D504_OK,output,Station,TestWinding,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U31706,13,1C,D_SEEN,input,Station,TestWinding,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U31706,14,VCC,V3V3_LOCAL,power_in,Station,TestWinding,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U31707,1,1A,MAIN_REQ,input,Station,TestExport,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC08APWR,HOLD
+U31707,2,1B,LOCAL_PRE_OK,input,Station,TestExport,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC08APWR,HOLD
+U31707,3,1Y,L_KEEP,output,Station,TestExport,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC08APWR,HOLD
+U31707,4,2A,K_OUT_REQ,input,Station,TestExport,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC08APWR,HOLD
+U31707,5,2B,BANK_MATCH,input,Station,TestExport,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC08APWR,HOLD
+U31707,6,2Y,B_KEEP,output,Station,TestExport,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC08APWR,HOLD
+U31707,7,GND,PGND,power_in,Station,TestExport,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC08APWR,HOLD
+U31707,8,3Y,L_LOAD,output,Station,TestExport,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC08APWR,HOLD
+U31707,9,3A,MAIN_REQ,input,Station,TestExport,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC08APWR,HOLD
+U31707,10,3B,L_WAIT,input,Station,TestExport,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC08APWR,HOLD
+U31707,11,4Y,B_LOAD,output,Station,TestExport,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC08APWR,HOLD
+U31707,12,4A,K_OUT_REQ,input,Station,TestExport,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC08APWR,HOLD
+U31707,13,4B,B_WAIT,input,Station,TestExport,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC08APWR,HOLD
+U31707,14,VCC,V3V3_LOCAL,power_in,Station,TestExport,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC08APWR,HOLD
+U31708,1,1A,L_KEEP,input,Station,TestExport,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U31708,2,1B,L_MINUS,input,Station,TestExport,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U31708,3,2A,B_KEEP,input,Station,TestExport,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U31708,4,2B,B_MINUS,input,Station,TestExport,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U31708,5,2C,B_RELEASED,input,Station,TestExport,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U31708,6,2Y,B_TEST,output,Station,TestExport,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U31708,7,GND,PGND,power_in,Station,TestExport,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U31708,8,3Y,B_CHECK,output,Station,TestExport,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U31708,9,3A,B_TEST,input,Station,TestExport,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U31708,10,3B,EQ_IDLE,input,Station,TestExport,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U31708,11,3C,NO_BANK,input,Station,TestExport,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U31708,12,1Y,L_CHECK,output,Station,TestExport,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U31708,13,1C,L_RELEASED,input,Station,TestExport,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U31708,14,VCC,V3V3_LOCAL,power_in,Station,TestExport,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U31711,1,TRIG,L_CHECK,input,Station,TestExport,FIT,Package_TO_SOT_SMD:TSOT-23-6,LTC6993IS6-2#TRMPBF,HOLD
+U31711,2,GND,PGND,power_in,Station,TestExport,FIT,Package_TO_SOT_SMD:TSOT-23-6,LTC6993IS6-2#TRMPBF,HOLD
+U31711,3,SET,T31711_SET,passive,Station,TestExport,FIT,Package_TO_SOT_SMD:TSOT-23-6,LTC6993IS6-2#TRMPBF,HOLD
+U31711,4,DIV,T31711_DIV,input,Station,TestExport,FIT,Package_TO_SOT_SMD:TSOT-23-6,LTC6993IS6-2#TRMPBF,HOLD
+U31711,5,VCC,V3V3_LOCAL,power_in,Station,TestExport,FIT,Package_TO_SOT_SMD:TSOT-23-6,LTC6993IS6-2#TRMPBF,HOLD
+U31711,6,OUT,L_HOLD,output,Station,TestExport,FIT,Package_TO_SOT_SMD:TSOT-23-6,LTC6993IS6-2#TRMPBF,HOLD
+U31712,1,TRIG,B_CHECK,input,Station,TestExport,FIT,Package_TO_SOT_SMD:TSOT-23-6,LTC6993IS6-2#TRMPBF,HOLD
+U31712,2,GND,PGND,power_in,Station,TestExport,FIT,Package_TO_SOT_SMD:TSOT-23-6,LTC6993IS6-2#TRMPBF,HOLD
+U31712,3,SET,T31712_SET,passive,Station,TestExport,FIT,Package_TO_SOT_SMD:TSOT-23-6,LTC6993IS6-2#TRMPBF,HOLD
+U31712,4,DIV,T31712_DIV,input,Station,TestExport,FIT,Package_TO_SOT_SMD:TSOT-23-6,LTC6993IS6-2#TRMPBF,HOLD
+U31712,5,VCC,V3V3_LOCAL,power_in,Station,TestExport,FIT,Package_TO_SOT_SMD:TSOT-23-6,LTC6993IS6-2#TRMPBF,HOLD
+U31712,6,OUT,B_LONG,output,Station,TestExport,FIT,Package_TO_SOT_SMD:TSOT-23-6,LTC6993IS6-2#TRMPBF,HOLD
+U31713,1,1A,L_HOLD,input,Station,TestExport,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC14APWR,HOLD
+U31713,2,1Y,L_EDGE,output,Station,TestExport,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC14APWR,HOLD
+U31713,3,2A,B_HOLD,input,Station,TestExport,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC14APWR,HOLD
+U31713,4,2Y,B_EDGE,output,Station,TestExport,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC14APWR,HOLD
+U31713,5,3A,PGND,input,Station,TestExport,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC14APWR,HOLD
+U31713,6,3Y,NC,output,NC,TestExport,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC14APWR,HOLD
+U31713,7,GND,PGND,power_in,Station,TestExport,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC14APWR,HOLD
+U31713,8,4Y,NC,output,NC,TestExport,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC14APWR,HOLD
+U31713,9,4A,PGND,input,Station,TestExport,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC14APWR,HOLD
+U31713,10,5Y,NC,output,NC,TestExport,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC14APWR,HOLD
+U31713,11,5A,PGND,input,Station,TestExport,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC14APWR,HOLD
+U31713,12,6Y,NC,output,NC,TestExport,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC14APWR,HOLD
+U31713,13,6A,PGND,input,Station,TestExport,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC14APWR,HOLD
+U31713,14,VCC,V3V3_LOCAL,power_in,Station,TestExport,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC14APWR,HOLD
+U31714,1,1CLR_N,L_KEEP,input,Station,TestExport,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U31714,2,1D,L_CHECK,input,Station,TestExport,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U31714,3,1CLK,L_EDGE,input,Station,TestExport,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U31714,4,1PRE_N,V3V3_LOCAL,input,Station,TestExport,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U31714,5,1Q,MAIN_FB,output,Station,TestExport,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U31714,6,1Q_N,L_WAIT,output,Station,TestExport,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U31714,7,GND,PGND,power_in,Station,TestExport,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U31714,8,2Q_N,B_WAIT,output,Station,TestExport,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U31714,9,2Q,K_OUT_FB,output,Station,TestExport,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U31714,10,2PRE_N,V3V3_LOCAL,input,Station,TestExport,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U31714,11,2CLK,B_EDGE,input,Station,TestExport,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U31714,12,2D,B_CHECK,input,Station,TestExport,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U31714,13,2CLR_N,B_KEEP,input,Station,TestExport,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U31714,14,VCC,V3V3_LOCAL,power_in,Station,TestExport,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U31715,1,TRIG,B_CHECK,input,Station,TestExport,FIT,Package_TO_SOT_SMD:TSOT-23-6,LTC6993IS6-2#TRMPBF,HOLD
+U31715,2,GND,PGND,power_in,Station,TestExport,FIT,Package_TO_SOT_SMD:TSOT-23-6,LTC6993IS6-2#TRMPBF,HOLD
+U31715,3,SET,T31715_SET,passive,Station,TestExport,FIT,Package_TO_SOT_SMD:TSOT-23-6,LTC6993IS6-2#TRMPBF,HOLD
+U31715,4,DIV,T31715_DIV,input,Station,TestExport,FIT,Package_TO_SOT_SMD:TSOT-23-6,LTC6993IS6-2#TRMPBF,HOLD
+U31715,5,VCC,V3V3_LOCAL,power_in,Station,TestExport,FIT,Package_TO_SOT_SMD:TSOT-23-6,LTC6993IS6-2#TRMPBF,HOLD
+U31715,6,OUT,B_SHORT,output,Station,TestExport,FIT,Package_TO_SOT_SMD:TSOT-23-6,LTC6993IS6-2#TRMPBF,HOLD
+U31716,1,1A,B_LONG,input,Station,TestExport,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC08APWR,HOLD
+U31716,2,1B,PILOT_OK,input,Station,TestExport,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC08APWR,HOLD
+U31716,3,1Y,B_PILOT,output,Station,TestExport,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC08APWR,HOLD
+U31716,4,2A,B_SHORT,input,Station,TestExport,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC08APWR,HOLD
+U31716,5,2B,NOT_PILOT,input,Station,TestExport,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC08APWR,HOLD
+U31716,6,2Y,B_FOLLOW,output,Station,TestExport,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC08APWR,HOLD
+U31716,7,GND,PGND,power_in,Station,TestExport,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC08APWR,HOLD
+U31716,8,3Y,NC,output,NC,TestExport,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC08APWR,HOLD
+U31716,9,3A,PGND,input,Station,TestExport,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC08APWR,HOLD
+U31716,10,3B,PGND,input,Station,TestExport,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC08APWR,HOLD
+U31716,11,4Y,NC,output,NC,TestExport,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC08APWR,HOLD
+U31716,12,4A,PGND,input,Station,TestExport,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC08APWR,HOLD
+U31716,13,4B,PGND,input,Station,TestExport,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC08APWR,HOLD
+U31716,14,VCC,V3V3_LOCAL,power_in,Station,TestExport,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC08APWR,HOLD
+U31717,1,1A,B_PILOT,input,Station,TestExport,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC32APWR,HOLD
+U31717,2,1B,B_FOLLOW,input,Station,TestExport,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC32APWR,HOLD
+U31717,3,1Y,B_HOLD,output,Station,TestExport,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC32APWR,HOLD
+U31717,4,2A,PGND,input,Station,TestExport,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC32APWR,HOLD
+U31717,5,2B,PGND,input,Station,TestExport,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC32APWR,HOLD
+U31717,6,2Y,NC,output,NC,TestExport,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC32APWR,HOLD
+U31717,7,GND,PGND,power_in,Station,TestExport,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC32APWR,HOLD
+U31717,8,3Y,NC,output,NC,TestExport,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC32APWR,HOLD
+U31717,9,3A,PGND,input,Station,TestExport,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC32APWR,HOLD
+U31717,10,3B,PGND,input,Station,TestExport,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC32APWR,HOLD
+U31717,11,4Y,NC,output,NC,TestExport,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC32APWR,HOLD
+U31717,12,4A,PGND,input,Station,TestExport,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC32APWR,HOLD
+U31717,13,4B,PGND,input,Station,TestExport,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC32APWR,HOLD
+U31717,14,VCC,V3V3_LOCAL,power_in,Station,TestExport,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC32APWR,HOLD
+U31718,1,1CLR_N,L_LOAD,input,Station,TestExport,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U31718,2,1D,V3V3_LOCAL,input,Station,TestExport,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U31718,3,1CLK,L_MINUS,input,Station,TestExport,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U31718,4,1PRE_N,V3V3_LOCAL,input,Station,TestExport,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U31718,5,1Q,L_NEG_EDGE,output,Station,TestExport,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U31718,6,1Q_N,NC,output,NC,TestExport,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U31718,7,GND,PGND,power_in,Station,TestExport,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U31718,8,2Q_N,NC,output,NC,TestExport,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U31718,9,2Q,B_NEG_EDGE,output,Station,TestExport,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U31718,10,2PRE_N,V3V3_LOCAL,input,Station,TestExport,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U31718,11,2CLK,B_MINUS,input,Station,TestExport,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U31718,12,2D,V3V3_LOCAL,input,Station,TestExport,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U31718,13,2CLR_N,B_LOAD,input,Station,TestExport,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U31718,14,VCC,V3V3_LOCAL,power_in,Station,TestExport,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U31719,1,1CLR_N,EQ_REQ,input,Station,TestWinding,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U31719,2,1D,V3V3_LOCAL,input,Station,TestWinding,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U31719,3,1CLK,D_REVERSE,input,Station,TestWinding,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U31719,4,1PRE_N,V3V3_LOCAL,input,Station,TestWinding,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U31719,5,1Q,D_SEEN,output,Station,TestWinding,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U31719,6,1Q_N,NC,output,NC,TestWinding,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U31719,7,GND,PGND,power_in,Station,TestWinding,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U31719,8,2Q_N,NC,output,NC,TestWinding,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U31719,9,2Q,B_GAP_SEEN,output,Station,TestWinding,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U31719,10,2PRE_N,V3V3_LOCAL,input,Station,TestWinding,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U31719,11,2CLK,B_REVERSE,input,Station,TestWinding,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U31719,12,2D,EQ_V,input,Station,TestWinding,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U31719,13,2CLR_N,EQ_FOLLOW,input,Station,TestWinding,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U31719,14,VCC,V3V3_LOCAL,power_in,Station,TestWinding,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U31720,1,1A,L_NEG_EDGE,input,Station,TestExport,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC08APWR,HOLD
+U31720,2,1B,NO_PRE,input,Station,TestExport,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC08APWR,HOLD
+U31720,3,1Y,L_RELEASED,output,Station,TestExport,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC08APWR,HOLD
+U31720,4,2A,B_NEG_EDGE,input,Station,TestExport,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC08APWR,HOLD
+U31720,5,2B,B_LOAD,input,Station,TestExport,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC08APWR,HOLD
+U31720,6,2Y,B_RELEASED,output,Station,TestExport,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC08APWR,HOLD
+U31720,7,GND,PGND,power_in,Station,TestExport,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC08APWR,HOLD
+U31720,8,3Y,NC,output,NC,TestExport,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC08APWR,HOLD
+U31720,9,3A,PGND,input,Station,TestExport,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC08APWR,HOLD
+U31720,10,3B,PGND,input,Station,TestExport,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC08APWR,HOLD
+U31720,11,4Y,NC,output,NC,TestExport,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC08APWR,HOLD
+U31720,12,4A,PGND,input,Station,TestExport,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC08APWR,HOLD
+U31720,13,4B,PGND,input,Station,TestExport,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC08APWR,HOLD
+U31720,14,VCC,V3V3_LOCAL,power_in,Station,TestExport,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC08APWR,HOLD
+U32000,1,VDD,AC12,power_in,Station,Return,FIT,Package_TO_SOT_SMD:SOT-23-6,UCC27511DBVR,HOLD
+U32000,2,OUTH,AP2_HI,output,Station,Return,FIT,Package_TO_SOT_SMD:SOT-23-6,UCC27511DBVR,HOLD
+U32000,3,OUTL,AP2_LO,output,Station,Return,FIT,Package_TO_SOT_SMD:SOT-23-6,UCC27511DBVR,HOLD
+U32000,4,GND,PGND,power_in,Station,Return,FIT,Package_TO_SOT_SMD:SOT-23-6,UCC27511DBVR,HOLD
+U32000,5,IN-,PGND,input,Station,Return,FIT,Package_TO_SOT_SMD:SOT-23-6,UCC27511DBVR,HOLD
+U32000,6,IN+,STRIKE,input,Station,Return,FIT,Package_TO_SOT_SMD:SOT-23-6,UCC27511DBVR,HOLD
+U32001,1,Y1,AP2_UP,output,Station,Return,FIT,Package_SO:VSSOP-8_3x3mm_P0.65mm,TLV3202AIDGKR,HOLD
+U32001,2,IN1-,PICK_HI,input,Station,Return,FIT,Package_SO:VSSOP-8_3x3mm_P0.65mm,TLV3202AIDGKR,HOLD
+U32001,3,IN1+,AP2_S,input,Station,Return,FIT,Package_SO:VSSOP-8_3x3mm_P0.65mm,TLV3202AIDGKR,HOLD
+U32001,4,GND,PGND,power_in,Station,Return,FIT,Package_SO:VSSOP-8_3x3mm_P0.65mm,TLV3202AIDGKR,HOLD
+U32001,5,IN2+,PICK_LO,input,Station,Return,FIT,Package_SO:VSSOP-8_3x3mm_P0.65mm,TLV3202AIDGKR,HOLD
+U32001,6,IN2-,AP2_S,input,Station,Return,FIT,Package_SO:VSSOP-8_3x3mm_P0.65mm,TLV3202AIDGKR,HOLD
+U32001,7,Y2,AP2_DN,output,Station,Return,FIT,Package_SO:VSSOP-8_3x3mm_P0.65mm,TLV3202AIDGKR,HOLD
+U32001,8,VCC,V3V3_LOCAL,power_in,Station,Return,FIT,Package_SO:VSSOP-8_3x3mm_P0.65mm,TLV3202AIDGKR,HOLD
+U32002,1,1CLR_N,CLK_RST_N,input,Station,Return,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U32002,2,1D,AP2_UP,input,Station,Return,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U32002,3,1CLK,CYCLE,input,Station,Return,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U32002,4,1PRE_N,V3V3_LOCAL,input,Station,Return,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U32002,5,1Q,NC,output,NC,Return,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U32002,6,1Q_N,AP2_Q1,output,Station,Return,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U32002,7,GND,PGND,power_in,Station,Return,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U32002,8,2Q_N,AP2_Q2,output,Station,Return,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U32002,9,2Q,NC,output,NC,Return,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U32002,10,2PRE_N,V3V3_LOCAL,input,Station,Return,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U32002,11,2CLK,CYCLE,input,Station,Return,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U32002,12,2D,AP2_DN,input,Station,Return,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U32002,13,2CLR_N,CLK_RST_N,input,Station,Return,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U32002,14,VCC,V3V3_LOCAL,power_in,Station,Return,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U32003,1,1CLR_N,AP2_QUIET,input,Station,Return,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U32003,2,1D,AP2_UP,input,Station,Return,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U32003,3,1CLK,SAMPLE,input,Station,Return,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U32003,4,1PRE_N,V3V3_LOCAL,input,Station,Return,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U32003,5,1Q,AP2_D1,output,Station,Return,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U32003,6,1Q_N,AP2_Z1,output,Station,Return,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U32003,7,GND,PGND,power_in,Station,Return,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U32003,8,2Q_N,AP2_Z2,output,Station,Return,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U32003,9,2Q,AP2_D2,output,Station,Return,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U32003,10,2PRE_N,V3V3_LOCAL,input,Station,Return,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U32003,11,2CLK,SAMPLE,input,Station,Return,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U32003,12,2D,AP2_DN,input,Station,Return,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U32003,13,2CLR_N,AP2_QUIET,input,Station,Return,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U32003,14,VCC,V3V3_LOCAL,power_in,Station,Return,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U32004,1,1A,AP2_Q1,input,Station,Return,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U32004,2,1B,AP2_Q2,input,Station,Return,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U32004,3,2A,AP2_D1,input,Station,Return,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U32004,4,2B,AP2_Z2,input,Station,Return,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U32004,5,2C,CH_ACTIVE,input,Station,Return,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U32004,6,2Y,AP2_Y,output,Station,Return,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U32004,7,GND,PGND,power_in,Station,Return,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U32004,8,3Y,AP2_N,output,Station,Return,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U32004,9,3A,AP2_D2,input,Station,Return,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U32004,10,3B,AP2_Z1,input,Station,Return,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U32004,11,3C,CH_ACTIVE,input,Station,Return,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U32004,12,1Y,AP2_QUIET,output,Station,Return,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U32004,13,1C,CLK_RST_N,input,Station,Return,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U32004,14,VCC,V3V3_LOCAL,power_in,Station,Return,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U32010,1,VDD,AC12,power_in,Station,Return,FIT,Package_TO_SOT_SMD:SOT-23-6,UCC27511DBVR,HOLD
+U32010,2,OUTH,BOND_HI,output,Station,Return,FIT,Package_TO_SOT_SMD:SOT-23-6,UCC27511DBVR,HOLD
+U32010,3,OUTL,BOND_LO,output,Station,Return,FIT,Package_TO_SOT_SMD:SOT-23-6,UCC27511DBVR,HOLD
+U32010,4,GND,PGND,power_in,Station,Return,FIT,Package_TO_SOT_SMD:SOT-23-6,UCC27511DBVR,HOLD
+U32010,5,IN-,PGND,input,Station,Return,FIT,Package_TO_SOT_SMD:SOT-23-6,UCC27511DBVR,HOLD
+U32010,6,IN+,STRIKE,input,Station,Return,FIT,Package_TO_SOT_SMD:SOT-23-6,UCC27511DBVR,HOLD
+U32011,1,Y1,BOND_UP,output,Station,Return,FIT,Package_SO:VSSOP-8_3x3mm_P0.65mm,TLV3202AIDGKR,HOLD
+U32011,2,IN1-,PICK_HI,input,Station,Return,FIT,Package_SO:VSSOP-8_3x3mm_P0.65mm,TLV3202AIDGKR,HOLD
+U32011,3,IN1+,BOND_S,input,Station,Return,FIT,Package_SO:VSSOP-8_3x3mm_P0.65mm,TLV3202AIDGKR,HOLD
+U32011,4,GND,PGND,power_in,Station,Return,FIT,Package_SO:VSSOP-8_3x3mm_P0.65mm,TLV3202AIDGKR,HOLD
+U32011,5,IN2+,PICK_LO,input,Station,Return,FIT,Package_SO:VSSOP-8_3x3mm_P0.65mm,TLV3202AIDGKR,HOLD
+U32011,6,IN2-,BOND_S,input,Station,Return,FIT,Package_SO:VSSOP-8_3x3mm_P0.65mm,TLV3202AIDGKR,HOLD
+U32011,7,Y2,BOND_DN,output,Station,Return,FIT,Package_SO:VSSOP-8_3x3mm_P0.65mm,TLV3202AIDGKR,HOLD
+U32011,8,VCC,V3V3_LOCAL,power_in,Station,Return,FIT,Package_SO:VSSOP-8_3x3mm_P0.65mm,TLV3202AIDGKR,HOLD
+U32012,1,1CLR_N,CLK_RST_N,input,Station,Return,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U32012,2,1D,BOND_UP,input,Station,Return,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U32012,3,1CLK,CYCLE,input,Station,Return,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U32012,4,1PRE_N,V3V3_LOCAL,input,Station,Return,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U32012,5,1Q,NC,output,NC,Return,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U32012,6,1Q_N,BOND_Q1,output,Station,Return,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U32012,7,GND,PGND,power_in,Station,Return,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U32012,8,2Q_N,BOND_Q2,output,Station,Return,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U32012,9,2Q,NC,output,NC,Return,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U32012,10,2PRE_N,V3V3_LOCAL,input,Station,Return,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U32012,11,2CLK,CYCLE,input,Station,Return,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U32012,12,2D,BOND_DN,input,Station,Return,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U32012,13,2CLR_N,CLK_RST_N,input,Station,Return,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U32012,14,VCC,V3V3_LOCAL,power_in,Station,Return,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U32013,1,1CLR_N,BOND_QUIET,input,Station,Return,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U32013,2,1D,BOND_UP,input,Station,Return,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U32013,3,1CLK,SAMPLE,input,Station,Return,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U32013,4,1PRE_N,V3V3_LOCAL,input,Station,Return,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U32013,5,1Q,BOND_D1,output,Station,Return,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U32013,6,1Q_N,BOND_Z1,output,Station,Return,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U32013,7,GND,PGND,power_in,Station,Return,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U32013,8,2Q_N,BOND_Z2,output,Station,Return,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U32013,9,2Q,BOND_D2,output,Station,Return,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U32013,10,2PRE_N,V3V3_LOCAL,input,Station,Return,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U32013,11,2CLK,SAMPLE,input,Station,Return,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U32013,12,2D,BOND_DN,input,Station,Return,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U32013,13,2CLR_N,BOND_QUIET,input,Station,Return,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U32013,14,VCC,V3V3_LOCAL,power_in,Station,Return,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U32014,1,1A,BOND_Q1,input,Station,Return,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U32014,2,1B,BOND_Q2,input,Station,Return,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U32014,3,2A,BOND_D1,input,Station,Return,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U32014,4,2B,BOND_Z2,input,Station,Return,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U32014,5,2C,CH_ACTIVE,input,Station,Return,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U32014,6,2Y,BOND_Y,output,Station,Return,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U32014,7,GND,PGND,power_in,Station,Return,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U32014,8,3Y,BOND_N,output,Station,Return,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U32014,9,3A,BOND_D2,input,Station,Return,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U32014,10,3B,BOND_Z1,input,Station,Return,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U32014,11,3C,CH_ACTIVE,input,Station,Return,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U32014,12,1Y,BOND_QUIET,output,Station,Return,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U32014,13,1C,CLK_RST_N,input,Station,Return,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U32014,14,VCC,V3V3_LOCAL,power_in,Station,Return,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U32020,1,VDD,AC12,power_in,Station,Reference,FIT,Package_TO_SOT_SMD:SOT-23-6,UCC27511DBVR,HOLD
+U32020,2,OUTH,ARF_HI,output,Station,Reference,FIT,Package_TO_SOT_SMD:SOT-23-6,UCC27511DBVR,HOLD
+U32020,3,OUTL,ARF_LO,output,Station,Reference,FIT,Package_TO_SOT_SMD:SOT-23-6,UCC27511DBVR,HOLD
+U32020,4,GND,PGND,power_in,Station,Reference,FIT,Package_TO_SOT_SMD:SOT-23-6,UCC27511DBVR,HOLD
+U32020,5,IN-,PGND,input,Station,Reference,FIT,Package_TO_SOT_SMD:SOT-23-6,UCC27511DBVR,HOLD
+U32020,6,IN+,STRIKE,input,Station,Reference,FIT,Package_TO_SOT_SMD:SOT-23-6,UCC27511DBVR,HOLD
+U32021,1,Y1,ARF_UP,output,Station,Reference,FIT,Package_SO:VSSOP-8_3x3mm_P0.65mm,TLV3202AIDGKR,HOLD
+U32021,2,IN1-,PICK_HI,input,Station,Reference,FIT,Package_SO:VSSOP-8_3x3mm_P0.65mm,TLV3202AIDGKR,HOLD
+U32021,3,IN1+,ARF_S,input,Station,Reference,FIT,Package_SO:VSSOP-8_3x3mm_P0.65mm,TLV3202AIDGKR,HOLD
+U32021,4,GND,PGND,power_in,Station,Reference,FIT,Package_SO:VSSOP-8_3x3mm_P0.65mm,TLV3202AIDGKR,HOLD
+U32021,5,IN2+,PICK_LO,input,Station,Reference,FIT,Package_SO:VSSOP-8_3x3mm_P0.65mm,TLV3202AIDGKR,HOLD
+U32021,6,IN2-,ARF_S,input,Station,Reference,FIT,Package_SO:VSSOP-8_3x3mm_P0.65mm,TLV3202AIDGKR,HOLD
+U32021,7,Y2,ARF_DN,output,Station,Reference,FIT,Package_SO:VSSOP-8_3x3mm_P0.65mm,TLV3202AIDGKR,HOLD
+U32021,8,VCC,V3V3_LOCAL,power_in,Station,Reference,FIT,Package_SO:VSSOP-8_3x3mm_P0.65mm,TLV3202AIDGKR,HOLD
+U32022,1,1CLR_N,CLK_RST_N,input,Station,Reference,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U32022,2,1D,ARF_UP,input,Station,Reference,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U32022,3,1CLK,CYCLE,input,Station,Reference,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U32022,4,1PRE_N,V3V3_LOCAL,input,Station,Reference,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U32022,5,1Q,NC,output,NC,Reference,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U32022,6,1Q_N,ARF_Q1,output,Station,Reference,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U32022,7,GND,PGND,power_in,Station,Reference,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U32022,8,2Q_N,ARF_Q2,output,Station,Reference,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U32022,9,2Q,NC,output,NC,Reference,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U32022,10,2PRE_N,V3V3_LOCAL,input,Station,Reference,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U32022,11,2CLK,CYCLE,input,Station,Reference,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U32022,12,2D,ARF_DN,input,Station,Reference,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U32022,13,2CLR_N,CLK_RST_N,input,Station,Reference,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U32022,14,VCC,V3V3_LOCAL,power_in,Station,Reference,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U32023,1,1CLR_N,ARF_QUIET,input,Station,Reference,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U32023,2,1D,ARF_UP,input,Station,Reference,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U32023,3,1CLK,SAMPLE,input,Station,Reference,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U32023,4,1PRE_N,V3V3_LOCAL,input,Station,Reference,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U32023,5,1Q,ARF_D1,output,Station,Reference,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U32023,6,1Q_N,ARF_Z1,output,Station,Reference,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U32023,7,GND,PGND,power_in,Station,Reference,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U32023,8,2Q_N,ARF_Z2,output,Station,Reference,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U32023,9,2Q,ARF_D2,output,Station,Reference,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U32023,10,2PRE_N,V3V3_LOCAL,input,Station,Reference,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U32023,11,2CLK,SAMPLE,input,Station,Reference,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U32023,12,2D,ARF_DN,input,Station,Reference,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U32023,13,2CLR_N,ARF_QUIET,input,Station,Reference,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U32023,14,VCC,V3V3_LOCAL,power_in,Station,Reference,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74LVC74APWR,HOLD
+U32024,1,1A,ARF_Q1,input,Station,Reference,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U32024,2,1B,ARF_Q2,input,Station,Reference,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U32024,3,2A,ARF_D1,input,Station,Reference,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U32024,4,2B,ARF_Z2,input,Station,Reference,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U32024,5,2C,CH_ACTIVE,input,Station,Reference,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U32024,6,2Y,ARF_Y,output,Station,Reference,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U32024,7,GND,PGND,power_in,Station,Reference,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U32024,8,3Y,ARF_N,output,Station,Reference,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U32024,9,3A,ARF_D2,input,Station,Reference,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U32024,10,3B,ARF_Z1,input,Station,Reference,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U32024,11,3C,CH_ACTIVE,input,Station,Reference,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U32024,12,1Y,ARF_QUIET,output,Station,Reference,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U32024,13,1C,CLK_RST_N,input,Station,Reference,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
+U32024,14,VCC,V3V3_LOCAL,power_in,Station,Reference,FIT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,SN74HCS11PWR,HOLD
 U505,1,IN-,BR_IN_N,input,Station,Shunts,FIT,Package_TO_SOT_SMD:Texas_DDF0008A_SOT-8_1.6x2.9mm_P0.65mm,INA241A3IDDFR,HOLD
 U505,2,GND,PGND,power_in,Station,Shunts,FIT,Package_TO_SOT_SMD:Texas_DDF0008A_SOT-8_1.6x2.9mm_P0.65mm,INA241A3IDDFR,HOLD
 U505,3,REF2,BR_BIAS,input,Station,Shunts,FIT,Package_TO_SOT_SMD:Texas_DDF0008A_SOT-8_1.6x2.9mm_P0.65mm,INA241A3IDDFR,HOLD

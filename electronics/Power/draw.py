@@ -23,6 +23,7 @@ SUPPLIES = {
     "BIAS_IN": ("D9683", "steered guard supply"),
     "VS": ("D401", "steered front VS"),
     "COIL12": ("F8101", "fused V12"),
+    "COM_CLAMP": ("D8102", "forward charged before turn-off"),
     "EF_IN": ("Q9661", "reverse-blocked eFuse input"),
     "TAP_F": ("F9671", "fused primary"),
     "A_SRC": ("Q90007", "local floating driver return"),
@@ -53,7 +54,8 @@ def populate():
     timing.permission()
     timing.timed()
     timing.slope()
-    assert len(pages) == 19
+    force.pickups()
+    assert len(pages) == 22
     for net in ON_BOOST:
         crossings[net].add("Boost")
 
@@ -440,8 +442,8 @@ def index():
     p.text(18, 61, "Follow matching outlined labels between sheets.  Select a child below to navigate.  Terminal directions and field mating assignments are in Endpoints.csv.", 1.5)
     order = sheet_order()
     for i, (name, desc, domain) in enumerate(order):
-        col, row = divmod(i, 5)
-        x, y = 20 + col * 140, 80 + row * 52
+        col, row = divmod(i, 6)
+        x, y = 20 + col * 140, 76 + row * 44
         sheet_id = uid("sheet/" + name)
         page = str(i+2)
         top = prop("Sheetname", name, x, y-2.54, True, "left", True, 1.55)

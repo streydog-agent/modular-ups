@@ -6,6 +6,12 @@ C310,100n 50V,C0603C104K5RACTU,Voltage,FIT,1,3,Local supply bypass,HOLD
 C311,100n 50V,C0603C104K5RACTU,Voltage,FIT,1,3,Local supply bypass,HOLD
 C312,100n 50V,C0603C104K5RACTU,Voltage,FIT,1,3,Local supply bypass,HOLD
 C313,100n 50V,C0603C104K5RACTU,Voltage,FIT,1,3,Local supply bypass,HOLD
+C31700,100n 50V,C0603C104K5RACTU,PoleTest,FIT,1,3,Local supply bypass,HOLD
+C31701,100n 50V,C0603C104K5RACTU,PoleTest,FIT,1,3,Local supply bypass,HOLD
+C31702,100n 50V,C0603C104K5RACTU,PoleTest,FIT,1,3,Local supply bypass,HOLD
+C31703,100n 50V,C0603C104K5RACTU,PoleTest,FIT,1,3,Local supply bypass,HOLD
+C31704,100n 50V,C0603C104K5RACTU,PoleTest,FIT,1,3,Local supply bypass,HOLD
+C31705,100n 50V,C0603C104K5RACTU,ExportTest,FIT,1,3,Local supply bypass,HOLD
 C320,22p C0G,C0603C220J5GACTU,Voltage,FIT,1,3,02    Front and winding,HOLD
 C321,22p C0G,C0603C220J5GACTU,Voltage,FIT,1,3,02    Front and winding,HOLD
 C322,22p C0G,C0603C220J5GACTU,Voltage,FIT,1,3,03    Local HV and P1,HOLD
@@ -74,6 +80,9 @@ C623,100p C0G 100V,C0603C101J1GACTU,Boost,FIT,1,3,Native boost / see Boost sheet
 C7807,100n 50V,C0603C104K5RACTU,Boost,FIT,1,3,Native boost / see Boost sheet,HOLD
 C8101,1u 50V,C1206C105K5RACTU,Coils,FIT,1,3,01    Unheld coil feed,HOLD
 C8102,100n 50V,C0603C104K5RACTU,Coils,FIT,1,3,Local supply bypass,HOLD
+C8103,2u2 100V,C1210C225K1RACTU,Coils,FIT,1,3,01    Unheld coil feed,HOLD
+C8104,2u2 100V,C1210C225K1RACTU,Coils,FIT,1,3,01    Unheld coil feed,HOLD
+C8105,100n 50V,C0603C104K5RACTU,Coils,FIT,1,3,Local supply bypass,HOLD
 C8140,100n 50V,C0603C104K5RACTU,Permission,FIT,1,3,Local supply bypass,HOLD
 C8141,100n 50V,C0603C104K5RACTU,Permission,FIT,1,3,Local supply bypass,HOLD
 C8142,100n 50V,C0603C104K5RACTU,Permission,FIT,1,3,Local supply bypass,HOLD
@@ -168,6 +177,8 @@ C97321,100n 50V,C0603C104K5RACTU,Barrier,FIT,1,3,Local supply bypass,HOLD
 C97330,100n 50V,C0603C104K5RACTU,Barrier,FIT,1,3,Local supply bypass,HOLD
 C97331,100n 50V,C0603C104K5RACTU,Barrier,FIT,1,3,Local supply bypass,HOLD
 C97332,100n 50V,C0603C104K5RACTU,Barrier,FIT,1,3,Local supply bypass,HOLD
+D31700,MURS120,MURS120T3G,PoleTest,FIT,1,3,Cold bias. Two limits and a steering diode,HOLD
+D31705,MURS120,MURS120T3G,PoleTest,FIT,1,3,Cold bias. Two limits and a steering diode,HOLD
 D401,MURS120,MURS120T3G,Front,FIT,1,3,LM74930 VS steering and reverse protection trial,HOLD
 D501,STPS30100ST,STPS30100ST,Input,FIT,1,3,04    Bidirectional stress,HOLD
 D502,SMCJ54A,SMCJ54A-E3/57T,Boost,FIT,1,3,Native boost / see Boost sheet,HOLD
@@ -183,6 +194,7 @@ D611,DFLS1100Q-7,DFLS1100Q-7,Boost,FIT,1,3,Native boost / see Boost sheet,HOLD
 D612,BAT54HT1G,BAT54HT1G,Boost,FIT,1,3,Native boost / see Boost sheet,HOLD
 D613,BAT54HT1G,BAT54HT1G,Boost,FIT,1,3,Native boost / see Boost sheet,HOLD
 D8101,SMBJ13A,SMBJ13A-E3/52,Coils,FIT,1,3,01    Unheld coil feed,HOLD
+D8102,SMBJ8.0A,SMBJ8.0A-E3/52,Coils,FIT,1,3,TPL7407 common diode return via series Zener,HOLD
 D90008,SMCJ54CA,SMCJ54CA-E3/57T,Export,FIT,1,3,01    Signed current and local pair,HOLD
 D90009,SMCJ54CA,SMCJ54CA-E3/57T,Export,FIT,1,3,03    Trunk pair,HOLD
 D9660,MURS120,MURS120T3G,Launch,FIT,1,3,04    Return isolation,HOLD
@@ -197,6 +209,31 @@ F9671,6A,0324006.MXP,Auxiliary,FIT,1,3,3AB 324 soldered axial. No clips or holde
 F9673,375mA,0324.375MXP,RawIn,FIT,1,3,3AB 324 soldered axial. No clips or holder. Verify DC clearing and local heating.,HOLD
 H551,M2.5 insulated,,Boost,LAND,0,0,Native boost / see Boost sheet,HOLD
 H552,M2.5 insulated,,Boost,LAND,0,0,Native boost / see Boost sheet,HOLD
+J31700,Control.J31700.1,wire termination,PoleTest,LAND,0,0,C3 arm test L_BIAS,HOLD
+J31701,Control.J31701.1,wire termination,PoleTest,LAND,0,0,C3 arm test B_BIAS,HOLD
+J31702,Control.J31702.1,wire termination,PoleTest,LAND,0,0,C3 arm test L_PLUS,HOLD
+J31703,Control.J31703.1,wire termination,PoleTest,LAND,0,0,C3 arm test B_PLUS,HOLD
+J31704,Control.J31704.1,wire termination,PoleTest,LAND,0,0,C3 arm test L_MINUS,HOLD
+J31705,Control.J31705.1,wire termination,PoleTest,LAND,0,0,C3 arm test B_MINUS,HOLD
+J31706,Control.J31706.1,wire termination,PoleTest,LAND,0,0,C3 arm test D_REVERSE,HOLD
+J31707,Control.J31707.1,wire termination,PoleTest,LAND,0,0,C3 arm test B_REVERSE,HOLD
+J31708,Control.J31708.1,wire termination,PoleTest,LAND,0,0,C3 arm test L_LOAD,HOLD
+J31709,Control.J31709.1,wire termination,PoleTest,LAND,0,0,C3 arm test B_LOAD,HOLD
+J31710,Control.J31710.1,wire termination,PoleTest,LAND,0,0,C3 arm test EQ_REQ,HOLD
+J31800,JSRV.1,wire termination,DeadTests,LAND,0,0,Limited closed-cover test of CAP_P,HOLD
+J31801,JSRV.2,wire termination,DeadTests,LAND,0,0,Limited closed-cover test of HV_LOCAL,HOLD
+J31802,JSRV.3,wire termination,DeadTests,LAND,0,0,Limited closed-cover test of L_IN,HOLD
+J31803,JSRV.4,wire termination,DeadTests,LAND,0,0,Limited closed-cover test of LV_IN,HOLD
+J31804,JSRV.5,wire termination,DeadTests,LAND,0,0,Limited closed-cover test of BAT_RAW,HOLD
+J31805,JSRV.6,wire termination,DeadTests,LAND,0,0,Limited closed-cover test of PROT,HOLD
+J31806,JSRV.7,wire termination,DeadTests,LAND,0,0,Limited closed-cover test of PGND,HOLD
+J31807,JSRV.8,wire termination,DeadTests,LAND,0,0,Limited closed-cover test of PORT_N,HOLD
+J31808,JSRV.9,wire termination,DeadTests,LAND,0,0,Limited closed-cover test of RAW_POST_PWR,HOLD
+J31809,JSRV.10,wire termination,DeadTests,LAND,0,0,Limited closed-cover test of LOCAL_SW,HOLD
+J31810,JSRV.11,wire termination,DeadTests,LAND,0,0,Limited closed-cover test of P1,HOLD
+J31811,JSRV.12,wire termination,DeadTests,LAND,0,0,Limited closed-cover test of RES_HI,HOLD
+J31812,JSRV.13,wire termination,DeadTests,LAND,0,0,Limited closed-cover test of RES_MID,HOLD
+J31813,JSRV.14,wire termination,DeadTests,LAND,0,0,Limited closed-cover test of RELEASE_24,HOLD
 J554,PGND,,Boost,LAND,0,0,Native boost / see Boost sheet,HOLD
 J570,V10_AUX,,Boost,LAND,0,0,Native boost / see Boost sheet,HOLD
 J571,PGND,,Boost,LAND,0,0,Native boost / see Boost sheet,HOLD
@@ -276,6 +313,9 @@ K8102,G2R-1A-E DC12,G2R-1A-E DC12,Front,FIT,1,3,01    Two normally open poles,HO
 L501,AGP2923-103KL 10uH,AGP2923-103KL,Boost,FIT,1,3,Native boost / see Boost sheet,HOLD
 L502,AGP2923-103KL 10uH,AGP2923-103KL,Boost,FIT,1,3,Native boost / see Boost sheet,HOLD
 L9660,10uH,XAL4030-103MEC,Launch,FIT,1,3,03    Release supply,HOLD
+Q31730,"BSS123,215","BSS123,215",ExportTest,FIT,1,3,01    Switched arm load,HOLD
+Q31740,"BSS123,215","BSS123,215",ExportTest,FIT,1,3,01    Switched arm load,HOLD
+Q31750,2N7002-7-F,2N7002-7-F,ExportTest,FIT,1,3,02    Timed follower only,HOLD
 Q401,CSD19536KCS,CSD19536KCS,Front,FIT,1,3,02    Opposing front FETs,HOLD
 Q402,CSD19536KCS,CSD19536KCS,Front,FIT,1,3,02    Opposing front FETs,HOLD
 Q502,BSC035N10NS5ATMA1,BSC035N10NS5ATMA1,Boost,FIT,1,3,Native boost / see Boost sheet,HOLD
@@ -313,7 +353,71 @@ R314,10k 0.1%,RT0805BRD0710KL,Voltage,FIT,1,3,02    Front and winding,HOLD
 R315,158k 0.1%,RT0805BRD07158KL,Voltage,FIT,1,3,02    Front and winding,HOLD
 R316,158k 0.1%,RT0805BRD07158KL,Voltage,FIT,1,3,02    Front and winding,HOLD
 R317,10k 0.1%,RT0805BRD0710KL,Voltage,FIT,1,3,02    Front and winding,HOLD
+R31700,2k2,RC1206FR-072K2L,PoleTest,FIT,1,3,01    Weak positive challenge,HOLD
+R31701,2k2,RC1206FR-072K2L,PoleTest,FIT,1,3,01    Weak positive challenge,HOLD
+R31702,150k,RC1206FR-07150KL,PoleTest,FIT,1,3,01    Weak positive challenge,HOLD
+R31705,2k2,RC1206FR-072K2L,PoleTest,FIT,1,3,01    Weak positive challenge,HOLD
+R31706,2k2,RC1206FR-072K2L,PoleTest,FIT,1,3,01    Weak positive challenge,HOLD
+R31707,150k,RC1206FR-07150KL,PoleTest,FIT,1,3,01    Weak positive challenge,HOLD
+R31710,47k,RC1206FR-0747KL,PoleTest,FIT,1,3,01    Weak positive challenge,HOLD
+R31711,6k 0.1%,RT0603BRD076KL,PoleTest,FIT,1,3,01    Weak positive challenge,HOLD
+R31712,10k 0.1%,RT0603BRD0710KL,PoleTest,FIT,1,3,01    Weak positive challenge,HOLD
+R31713,10k7 0.1%,RT0603BRD0710K7L,PoleTest,FIT,1,3,01    Weak positive challenge,HOLD
+R31714,10k 0.1%,RT0603BRD0710KL,PoleTest,FIT,1,3,01    Weak positive challenge,HOLD
+R31715,10k 0.1%,RT0603BRD0710KL,PoleTest,FIT,1,3,01    Weak positive challenge,HOLD
+R31716,6k 0.1%,RT0603BRD076KL,PoleTest,FIT,1,3,01    Weak positive challenge,HOLD
+R31720,2k2,RC0603FR-072K2L,PoleTest,FIT,1,3,03    Physical sign comparators,HOLD
+R31721,2k2,RC0603FR-072K2L,PoleTest,FIT,1,3,03    Physical sign comparators,HOLD
+R31722,2k2,RC0603FR-072K2L,PoleTest,FIT,1,3,03    Physical sign comparators,HOLD
+R31723,2k2,RC0603FR-072K2L,PoleTest,FIT,1,3,03    Physical sign comparators,HOLD
+R31724,2k2,RC0603FR-072K2L,PoleTest,FIT,1,3,03    Physical sign comparators,HOLD
+R31725,2k2,RC0603FR-072K2L,PoleTest,FIT,1,3,03    Physical sign comparators,HOLD
+R31726,2k2,RC0603FR-072K2L,PoleTest,FIT,1,3,03    Physical sign comparators,HOLD
+R31727,2k2,RC0603FR-072K2L,PoleTest,FIT,1,3,03    Physical sign comparators,HOLD
+R31730,22k,RC0603FR-0722KL,ExportTest,FIT,1,3,01    Switched arm load,HOLD
+R31731,249R,RC2512FR-07249RL,ExportTest,FIT,1,3,01    Switched arm load,HOLD
+R31732,249R,RC2512FR-07249RL,ExportTest,FIT,1,3,01    Switched arm load,HOLD
+R31733,249R,RC2512FR-07249RL,ExportTest,FIT,1,3,01    Switched arm load,HOLD
+R31734,249R,RC2512FR-07249RL,ExportTest,FIT,1,3,01    Switched arm load,HOLD
+R31740,22k,RC0603FR-0722KL,ExportTest,FIT,1,3,01    Switched arm load,HOLD
+R31741,249R,RC2512FR-07249RL,ExportTest,FIT,1,3,01    Switched arm load,HOLD
+R31742,249R,RC2512FR-07249RL,ExportTest,FIT,1,3,01    Switched arm load,HOLD
+R31743,249R,RC2512FR-07249RL,ExportTest,FIT,1,3,01    Switched arm load,HOLD
+R31744,249R,RC2512FR-07249RL,ExportTest,FIT,1,3,01    Switched arm load,HOLD
+R31750,22k,RC0603FR-0722KL,ExportTest,FIT,1,3,02    Timed follower only,HOLD
+R31751,10k,RC0603FR-0710KL,ExportTest,FIT,1,3,02    Timed follower only,HOLD
+R31752,470R,RC1206FR-07470RL,ExportTest,FIT,1,3,02    Timed follower only,HOLD
+R31753,82R,RC2512FR-0782RL,ExportTest,FIT,1,3,"Timing, hot pulse and fault endurance unqualified",HOLD
+R31754,82R,RC2512FR-0782RL,ExportTest,FIT,1,3,Second independent limit,HOLD
 R318,158k 0.1%,RT0805BRD07158KL,Voltage,FIT,1,3,03    Local HV and P1,HOLD
+R31800,330K 0.1%,RT1206BRD07330KL,DeadTests,FIT,1,3,01    Protected points 1 to 4,HOLD
+R31801,330K 0.1%,RT1206BRD07330KL,DeadTests,FIT,1,3,01    Protected points 1 to 4,HOLD
+R31802,330K 0.1%,RT1206BRD07330KL,DeadTests,FIT,1,3,01    Protected points 1 to 4,HOLD
+R31803,330K 0.1%,RT1206BRD07330KL,DeadTests,FIT,1,3,01    Protected points 1 to 4,HOLD
+R31804,330K 0.1%,RT1206BRD07330KL,DeadTests,FIT,1,3,01    Protected points 1 to 4,HOLD
+R31805,330K 0.1%,RT1206BRD07330KL,DeadTests,FIT,1,3,01    Protected points 1 to 4,HOLD
+R31806,330K 0.1%,RT1206BRD07330KL,DeadTests,FIT,1,3,01    Protected points 1 to 4,HOLD
+R31807,330K 0.1%,RT1206BRD07330KL,DeadTests,FIT,1,3,01    Protected points 1 to 4,HOLD
+R31808,330K 0.1%,RT1206BRD07330KL,DeadTests,FIT,1,3,02    Protected points 5 to 8,HOLD
+R31809,330K 0.1%,RT1206BRD07330KL,DeadTests,FIT,1,3,02    Protected points 5 to 8,HOLD
+R31810,330K 0.1%,RT1206BRD07330KL,DeadTests,FIT,1,3,02    Protected points 5 to 8,HOLD
+R31811,330K 0.1%,RT1206BRD07330KL,DeadTests,FIT,1,3,02    Protected points 5 to 8,HOLD
+R31812,330K 0.1%,RT1206BRD07330KL,DeadTests,FIT,1,3,02    Protected points 5 to 8,HOLD
+R31813,330K 0.1%,RT1206BRD07330KL,DeadTests,FIT,1,3,02    Protected points 5 to 8,HOLD
+R31814,330K 0.1%,RT1206BRD07330KL,DeadTests,FIT,1,3,02    Protected points 5 to 8,HOLD
+R31815,330K 0.1%,RT1206BRD07330KL,DeadTests,FIT,1,3,02    Protected points 5 to 8,HOLD
+R31816,330K 0.1%,RT1206BRD07330KL,DeadTests,FIT,1,3,03    Protected points 9 to 12,HOLD
+R31817,330K 0.1%,RT1206BRD07330KL,DeadTests,FIT,1,3,03    Protected points 9 to 12,HOLD
+R31818,330K 0.1%,RT1206BRD07330KL,DeadTests,FIT,1,3,03    Protected points 9 to 12,HOLD
+R31819,330K 0.1%,RT1206BRD07330KL,DeadTests,FIT,1,3,03    Protected points 9 to 12,HOLD
+R31820,330K 0.1%,RT1206BRD07330KL,DeadTests,FIT,1,3,03    Protected points 9 to 12,HOLD
+R31821,330K 0.1%,RT1206BRD07330KL,DeadTests,FIT,1,3,03    Protected points 9 to 12,HOLD
+R31822,330K 0.1%,RT1206BRD07330KL,DeadTests,FIT,1,3,03    Protected points 9 to 12,HOLD
+R31823,330K 0.1%,RT1206BRD07330KL,DeadTests,FIT,1,3,03    Protected points 9 to 12,HOLD
+R31824,330K 0.1%,RT1206BRD07330KL,DeadTests,FIT,1,3,04    Protected points 13 to 14,HOLD
+R31825,330K 0.1%,RT1206BRD07330KL,DeadTests,FIT,1,3,04    Protected points 13 to 14,HOLD
+R31826,330K 0.1%,RT1206BRD07330KL,DeadTests,FIT,1,3,04    Protected points 13 to 14,HOLD
+R31827,330K 0.1%,RT1206BRD07330KL,DeadTests,FIT,1,3,04    Protected points 13 to 14,HOLD
 R319,158k 0.1%,RT0805BRD07158KL,Voltage,FIT,1,3,03    Local HV and P1,HOLD
 R320,10k 0.1%,RT0805BRD0710KL,Voltage,FIT,1,3,03    Local HV and P1,HOLD
 R321,158k 0.1%,RT0805BRD07158KL,Voltage,FIT,1,3,03    Local HV and P1,HOLD
@@ -579,6 +683,14 @@ R97333,3k9,RC0603FR-073K9L,Barrier,FIT,1,3,04    Isolated I²C,HOLD
 R97700,0R,RC0603JR-070RL,RawIn,DNP,0,0,Cold post barrier. No paste or bridge.,HOLD
 R97701,0R,RC0603JR-070RL,Launch,DNP,0,0,Cold release barrier. No paste or bridge.,HOLD
 TP302,Analog probes,probe land,Voltage,LAND,0,0,Isolated instrumentation only,HOLD
+TP31700,RES_HI,probe land,ExportTest,LAND,0,0,Isolated probe access only,HOLD
+TP31701,RES_HI,probe land,ExportTest,LAND,0,0,Isolated probe access only,HOLD
+TP31702,RES_MID,probe land,ExportTest,LAND,0,0,Isolated probe access only,HOLD
+TP31703,RES_MID,probe land,ExportTest,LAND,0,0,Isolated probe access only,HOLD
+TP31704,RES_MID,probe land,ExportTest,LAND,0,0,Isolated probe access only,HOLD
+TP31705,RES_MID,probe land,ExportTest,LAND,0,0,Isolated probe access only,HOLD
+TP31706,OUT_F,probe land,ExportTest,LAND,0,0,Isolated probe access only,HOLD
+TP31707,OUT_F,probe land,ExportTest,LAND,0,0,Isolated probe access only,HOLD
 TP5801,LEG1_I,probe land,Legs,LAND,0,0,Isolated probe access only,HOLD
 TP5802,LEG2_I,probe land,Legs,LAND,0,0,Isolated probe access only,HOLD
 TP5805,LEG_2V5,probe land,Legs,LAND,0,0,Isolated probe access only,HOLD
@@ -594,6 +706,13 @@ U310,TLV9061IDBVR,TLV9061IDBVR,Voltage,FIT,1,3,02    Front and winding,HOLD
 U311,TLV9061IDBVR,TLV9061IDBVR,Voltage,FIT,1,3,02    Front and winding,HOLD
 U312,TLV9061IDBVR,TLV9061IDBVR,Voltage,FIT,1,3,03    Local HV and P1,HOLD
 U313,TLV9061IDBVR,TLV9061IDBVR,Voltage,FIT,1,3,03    Local HV and P1,HOLD
+U31700,INA149AID,INA149AID,PoleTest,FIT,1,3,02    Signed steps,HOLD
+U31701,INA149AID,INA149AID,PoleTest,FIT,1,3,02    Signed steps,HOLD
+U31702,INA149AID,INA149AID,PoleTest,FIT,1,3,02    Signed steps,HOLD
+U31703,TLV1824PWR,TLV1824PWR,PoleTest,FIT,1,3,03    Physical sign comparators,HOLD
+U31704,TLV1824PWR,TLV1824PWR,PoleTest,FIT,1,3,03    Physical sign comparators,HOLD
+U31705,SN74LVC11APWR,SN74LVC11APWR,ExportTest,FIT,1,3,02    Timed follower only,HOLD
+U31706,VO14642AABTR,VO14642AABTR,ExportTest,FIT,1,3,"Follower equalization, test 60 V rating",HOLD
 U401,LM74930QRGERQ1,LM74930QRGERQ1,Front,FIT,1,3,03    Breaker  /  fast short,HOLD
 U402,SM30T39CAY,SM30T39CAY,Front,FIT,1,3,01    Two normally open poles,HOLD
 U501,LM5170QPHPRQ1,LM5170QPHPRQ1,Boost,FIT,1,3,Native boost / see Boost sheet,HOLD

@@ -143,17 +143,22 @@ def coils():
           "Fan must already be moving.  Logic returns use PGND.  Raw battery negative must stay physically isolated from these coil returns.",
           "V12_LOCAL  /  PGND")
     group("01    Unheld coil feed", "Only the coils and their clamp share F8101.",
-          "Verify fuse clearing and release timing.", "The internal freewheel path delays dropout.")
+          "Verify fuse clearing and release timing.", "COM uses a separate series Zener.")
     axial_fuse(8101, "0324.750MXP", "V12_LOCAL", "COIL12", "750mA")
     add("D8101", "SMBJ13A", "SMBJ13A-E3/52", DIO + "D_SMB", "TVS", "K A", ["COIL12", G])
     c(8101, "1u 50V", "COIL12", G, "C1206C105K5RACTU", "1206")
     bypass(8102, "COIL12")
+    add("D8102", "SMBJ8.0A", "SMBJ8.0A-E3/52", DIO + "D_SMB", "TVS", "K A", ["COM_CLAMP", "COIL12"],
+        "TPL7407 common diode return via series Zener")
+    for n in (8103,8104):
+        c(n, "2u2 100V", "COM_CLAMP", G, "C1210C225K1RACTU", "1210")
+    bypass(8105, "COM_CLAMP")
     group("02    TPL7407 sinks", "1 and 2 control independent main poles.",
           "3 and 4 drive K401 and K402.", "5 and 6 drive K501 and K502. Leave 7 low.")
     inputs = "P_DRIVE N_DRIVE PRE_DRIVE MAIN_DRIVE K_OUT_DRV BANK_DRV".split()
     ic(8101, "TPL7407LPWR", PW16,
        "IN1 IN2 IN3 IN4 IN5 IN6 IN7 *GND *COM =OUT7 =OUT6 =OUT5 =OUT4 =OUT3 =OUT2 =OUT1",
-       [*inputs, G, G, "COIL12", NC, "BANK_K", "OUT_K_LOW", "BYP_K", "PRE_K", "MAIN_N_K", "MAIN_P_K"])
+       [*inputs, G, G, "COM_CLAMP", NC, "BANK_K", "OUT_K_LOW", "BYP_K", "PRE_K", "MAIN_N_K", "MAIN_P_K"])
     for i, net in enumerate(inputs):
         r(8110 + i, "10k", net, G)
     group("03    Physical output inhibit", "The common link also blocks K502.",
@@ -170,3 +175,83 @@ def coils():
     port(7863)
     port(7864)
     r(8139, "3k9", "PRE_COOL", G)
+
+def pickups():
+    from ports import witness, dead
+    from measure import differential
+    sheet("PoleTest","Current-limited cold gap and loaded arm tests",
+          "Only behind K8101 and the two export barriers.  Separate signs across R414 and the two LTOs.  No new main joints.",
+          "PGND only")
+    group("01    Weak positive challenge","Cold A − B must exceed 0.625 V.",
+          "An open diode or measured short inhibits.", "Never treat equality as an open gap.")
+    for j,a in enumerate(["PROT","LOCAL_SW"]):
+        n=31700+5*j
+        r(n,"2k2",V,a+"_D1",size="1206")
+        r(n+1,"2k2",a+"_D1",a+"_D2",size="1206")
+        gate_diode(n,a,a+"_D2","Cold bias. Two limits and a steering diode")
+        r(n+2,"150k",a,G,size="1206")
+    r(31710,"47k","OUT_F",G,size="1206")
+    divider(31711,"6k","10k","GAP_5","ARM_H")
+    divider(31713,"10k7","10k","GAP_5","ARM_L")
+    divider(31715,"10k","6k","GAP_5","ARM_REV")
+    group("02    Signed steps","Positive at initial arm current.",
+          "Negative while sinking after arm release.", "D504 must block under real reverse voltage.")
+    for i,(a,b,net) in enumerate([("PRE_R","LV_IN","L_ARM"),("RES_HI","OUT_F","B_ARM"),
+                                 ("OUT_AN","HV_LOCAL","D_ARM")]):
+        differential(31700+i,a,b,"GAP_BIAS",net)
+    group("03    Physical sign comparators","Local and bank pickups are independent.",
+          "All positive wires default low at Control.", "Measure actual signs and overdrive recovery.")
+    for j,channels in enumerate([
+          [("ARM_H","LOCAL_GAP"),("ARM_H","BANK_GAP"),("ARM_H","L_ARM"),("ARM_H","B_ARM")],
+          [("L_ARM","ARM_L"),("B_ARM","ARM_L"),("ARM_H","D_ARM"),("BANK_GAP","ARM_REV")]]):
+        signals=witness[4*j:4*j+4]
+        n=31703+j
+        a,b,c1,d=channels
+        ic(n,"TLV1824PWR",PW14,"=B =A *V+ A- A+ B- B+ C- C+ D- D+ *GND =D =C",
+           [signals[1],signals[0],"V12_LOCAL",*a,*b,*c1,*d,G,signals[3],signals[2]])
+        bypass(n,"V12_LOCAL")
+        for k,tag in enumerate(signals):
+            r(31720+j*4+k,"2k2",V,tag)
+    group("04    Control harness","Low-voltage field proof only.",
+          "Join by the 11 additional C3 conductors.", "No change to any of the 44 existing pairs.")
+    for i in range(len(witness)):
+        port(31700+i)
+    sheet("ExportTest","Proof burden and follower equalisation",
+          "The only extra export path is a timed, limited branch across K501. Both opposed pairs, R502 and both field links stay in series.",
+          "LOCAL_SW  /  OUT_F")
+    group("01    Switched arm load","Apply only for post-release proof.",
+          "Positive actual step must precede each pilot.", "Prove hot pulse and stuck-on limits.")
+    for j,(cmd,node) in enumerate([("L_LOAD","PRE_R"),("B_LOAD","RES_HI")]):
+        n=31730+j*10
+        r(n,"22k",cmd,G)
+        points=[node]+[cmd+str(i) for i in range(1,5)]
+        for k in range(4):
+            r(n+k+1,"249R",points[k],points[k+1],size="2512")
+        nfet(n,"BSS123,215",cmd,points[-1],G,True)
+    group("02    Timed follower only","Independent 3V3 permission, both pairs.",
+          "A stuck SSR must still be current limited.", "Do not use at unproved terminal voltage.")
+    r(31750,"22k","EQ_REQ",G)
+    logic3(31705,[("EQ_REQ","ALLOW_A","ALLOW_B","EQ_DRIVE")])
+    r(31751,"10k","EQ_DRIVE",G)
+    nfet(31750,"2N7002-7-F","EQ_DRIVE","EQ_K",G,True)
+    r(31752,"470R",S,"EQ_LED",size="1206")
+    ic(31706,"VO14642AABTR","Package_DIP:SMDIP-6_W7.62mm","A K NC S1 NC S2",
+        ["EQ_LED","EQ_K",NC,"EQ_IN",NC,"EQ_OUT"],"Follower equalization, test 60 V rating")
+    r(31753,"82R","OUT_F","EQ_IN",size="2512",role="Timing, hot pulse and fault endurance unqualified")
+    r(31754,"82R","EQ_OUT","LOCAL_SW",size="2512",role="Second independent limit")
+    group("03    Cold four-wire points", "Separate force and sense points on both arms.",
+          "No connected instrument in normal use.", "Access only after independent isolation.")
+    for j,net in enumerate(("RES_HI","RES_MID","RES_MID","OUT_F")):
+        for k in range(2):
+            test(31700+2*j+k,net)
+    sheet("DeadTests","Guarded high-impedance points  /  independent service access",
+          "No common instrument return. Require live-dead-live, open lead checks, uncertainty and rebound. No automatic dead claim.",
+          "Separate energy islands")
+    for i,net in enumerate(dead):
+        if not i%4:
+            group(f"0{1+i//4}    Protected points {1+i} to {min(len(dead),i+4)}",
+                  "Two 330 kΩ elements at each source.",
+                  "A reading only covers its own conductor.", "Also check every field fuse tab and case.")
+        r(31800+2*i,"330K",net,"LIMIT_"+net,True,"1206")
+        r(31801+2*i,"330K","LIMIT_"+net,"CHECK_"+net,True,"1206")
+        port(31800+i)

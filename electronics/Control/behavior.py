@@ -44,13 +44,17 @@ def timers(board):
     return items
 
 
-def parse_logic(board):
+def parse_logic(board, include_field=False):
+    # Keep the original C2 replay at its external witness boundary. The C3 replay
+    # also extracts the field gates, clocks and DNP proof from the live export.
     gates,ff,stops=[],[],[]
     def comb(kind,*nums):
         a=[pins[i] for i in nums]
         if a[-1]!=X:
             gates.append((kind,tuple(a[:-1]),a[-1]))
     for r,pins in board.wires.items():
+        if not include_field and board.sheets[r] in ("ClipP","ClipN","Limit","Consent","Challenge","TestWinding","TestExport","Reference","Return","Source"):
+            continue
         x=board.models[r]
         if x=="SN74HCS11PWR":
             for group in ((1,2,13,12),(3,4,5,6),(9,10,11,8)):
@@ -63,6 +67,8 @@ def parse_logic(board):
         elif x=="SN74LVC14APWR":
             for group in ((1,2),(3,4),(5,6),(9,8),(11,10),(13,12)):
                 comb("not",*group)
+        elif x=="SN74LVC1G86DCKR":
+            comb("xor",1,2,4)
         elif x=="SN74LVC1G11DCKR":
             comb("and",1,3,6,4)
         elif x=="SN74LVC2G17DCKR":
@@ -89,15 +95,19 @@ def parse_logic(board):
             comb("and",1,2)
     gates.append(("nor",tuple(stops),"STOP_N"))
     assert all(pre==V for _,_,_,pre,_,_ in ff)
-    assert len(stops)==6 and len(ff)==15
+    assert len(stops)==6 and len(ff)==(39 if include_field else 15)
     assert len({out for _,_,out in gates})==len(gates)
     return gates,ff
 
 
 class Trial:
     """Boolean settled-state model. Integrated timers only. Analog and controller results are stimuli."""
-    def __init__(self,board,leader,*,bridge):
-        self.gates,self.ff=parse_logic(board)
+    def __init__(self,board,leader,*,bridge,field=False,proof=False):
+        self.gates,self.ff=parse_logic(board,include_field=field)
+        if field:
+            a=board.wires["R31319"]
+            assert board.assembly["R31319"]=="DNP"
+            self.gates.append(("and",(a[1],V if proof else G),a[2]))
         self.inputs=defaultdict(bool)
         self.timer=timers(board)
         self.last=[False]*len(self.ff)
@@ -135,6 +145,8 @@ class Trial:
                 return not n[ins[0]]
             if kind=="and":
                 return all(n[i] for i in ins)
+            if kind=="xor":
+                return n[ins[0]]!=n[ins[1]]
             if kind=="nand":
                 return not all(n[i] for i in ins)
             if kind=="nor":

@@ -62,14 +62,15 @@ def costed_rails(b):
     def add(net,description,leader,member=None):
         items.append([net,description,leader,leader if member is None else member])
     add(S,"C1 shared 5 V feed",40)
-    add(S,"C3 jaws 2 x 50 mA provisional",100)
+    add(S,"ISOW7741 2 x 169 mA at 70 mA each",338)
     add(S,"Panel excitation including J7643 short",40)
     add(S,"Sensors and references",50)
     add(S,"Key contacts and S7 stops",20)
     add(S,"Four keyed injector LEDs",28,0)
     add(S,"AHCT and unassigned losses",40)
     add(V,"C1 shared 3V3 feed",110)
-    add(V,"C3 jaws 2 x 50 mA provisional",100)
+    add(V,"Jaw logic and ISO channels 2 x 50 mA trial",100)
+    add(V,"C3 steps, timers, wetting loads and midpoint",75)
     add(V,"CPU and 16 MHz",175)
     add(V,"MachXO2 and 100 MHz",500)
     add(V,"Local optics and serial interfaces",40)
@@ -92,10 +93,14 @@ def costed_rails(b):
         amps={k:sum(e[slot] for e in items if e[0]==k)/1000 for k in v}
         assert amps[S]<.686 and amps[V]<2 and amps[I]<.400 and amps["RUN15"]<.134
         # Carry A2's logic stress where larger. No reclamation of legacy power.
-        amps[S]=max(amps[S],.686)
-        amps[V]=max(amps[V],1.263473)
-        for stage in ("probe","fan_start","warm","cold","overlap_fault"):
+        amps[S]=max(amps[S],.686+.238)
+        amps[V]=max(amps[V],1.263473+.075)
+        for stage in ("probe","fan_start","run_trial","run","warm","cold","overlap_fault"):
             a=amps.copy()
+            if stage=="run_trial":
+                # Sensitivity only. Conditions in Budget.md, not release limits.
+                a[S]=.686
+                a[V]=1.263473+.025
             # AUX_EN has risen before either line challenge. Retain the
             # full gate-rail allowance during both even with PWM denied.
             if stage=="fan_start":
@@ -112,8 +117,11 @@ def costed_rails(b):
             run=.36+v["RUN15"]*a["RUN15"]/.70 if role=="key" else .012
             low=(v[S]*a[S]+v[V]*a[V])/0.80
             gate=v["V10_AUX"]*a["V10_AUX"]/.80
-            fan=(8.28 if stage in ("fan_start","overlap_fault") else 2.76)+.06
-            power={"fan_start":.2,"probe":.2,"warm":c1_draw("C1 direct 12V 23 C"),
+            fan=(8.28 if stage in ("fan_start","overlap_fault") else 2.76)+.06+12.51*(.015+(.012 if stage=="run_trial" else .060))
+            # The loaded release test must precede entry to run. K502 must
+            # be off. All diagnostic rail allowances otherwise remain.
+            main_only=c1_draw("C1 direct 12V 23 C")-12.51**2/(120*.9)
+            power={"run":main_only,"run_trial":main_only,"fan_start":.24,"probe":.24,"warm":c1_draw("C1 direct 12V 23 C"),
                    "cold":c1_draw("C1 direct 12V -25 C"),
                    "overlap_fault":c1_draw("C1 direct 12V -25 C","High")}[stage]
             extra=1.1
@@ -122,7 +130,7 @@ def costed_rails(b):
             ledger.append([role,stage,*[f"{n:.4f}" for n in [*a.values(),low,gate,links,run,fan,power,
                                                                extra,total,total/12,total*.25]],"HOLD"])
     capitals=[]
-    for k in (W,"BUCK_12","LINK12",V,"VDDA",S,"V3V3","V5","V10_STAGE","V10_AUX","FAN12","COIL12",I,"RUN15"):
+    for k in (W,"BUCK_12","LINK12",V,"VDDA",S,"V3V3","V5","V10_STAGE","V10_AUX","FAN12","AC12","COM_CLAMP","COIL12",I,"RUN15"):
         peer=("SYS5" if k=="V5" else k)+" direct capacitors"
         c1=c1_draw(peer) if peer in power_data else 0
         capitals.append([k,f"{cap[k]:.4f}",f"{c1:.4f}",f"{cap[k]+c1:.4f}","HOLD"])
@@ -197,7 +205,7 @@ def tables(b,record,write):
     # Compare station-only 12 V inputs, never the separate inverter overhead.
     deltas=[]
     for case,k,m,p0 in [("B6",23.716795,19.503974,.065),("B8",23.800795,19.503974,.062)]:
-        for stage in ("warm","cold","overlap_fault"):
+        for stage in ("run_trial","run","warm","cold","overlap_fault"):
             key,member=[float(r[-4]) for r in ledger if r[1]==stage]
             gain=(key-k)+2*(member-m)
             deltas.append([case,stage,*[f"{x:.6f}" for x in

@@ -1,4 +1,29 @@
 Power,Net,Mate,Remote_net,Link,Change,State,Domain,Direction,Default,Owner
+J31700.1,L_BIAS,Control.J31700.1,L_BIAS,C1-J31700,C3 arm test L_BIAS,HOLD,3V3 / PGND,out,low,C3
+J31701.1,B_BIAS,Control.J31701.1,B_BIAS,C1-J31701,C3 arm test B_BIAS,HOLD,3V3 / PGND,out,low,C3
+J31702.1,L_PLUS,Control.J31702.1,L_PLUS,C1-J31702,C3 arm test L_PLUS,HOLD,3V3 / PGND,out,low,C3
+J31703.1,B_PLUS,Control.J31703.1,B_PLUS,C1-J31703,C3 arm test B_PLUS,HOLD,3V3 / PGND,out,low,C3
+J31704.1,L_MINUS,Control.J31704.1,L_MINUS,C1-J31704,C3 arm test L_MINUS,HOLD,3V3 / PGND,out,low,C3
+J31705.1,B_MINUS,Control.J31705.1,B_MINUS,C1-J31705,C3 arm test B_MINUS,HOLD,3V3 / PGND,out,low,C3
+J31706.1,D_REVERSE,Control.J31706.1,D_REVERSE,C1-J31706,C3 arm test D_REVERSE,HOLD,3V3 / PGND,out,low,C3
+J31707.1,B_REVERSE,Control.J31707.1,B_REVERSE,C1-J31707,C3 arm test B_REVERSE,HOLD,3V3 / PGND,out,low,C3
+J31708.1,L_LOAD,Control.J31708.1,L_LOAD,C1-J31708,C3 arm test L_LOAD,HOLD,3V3 / PGND,in,low,C3
+J31709.1,B_LOAD,Control.J31709.1,B_LOAD,C1-J31709,C3 arm test B_LOAD,HOLD,3V3 / PGND,in,low,C3
+J31710.1,EQ_REQ,Control.J31710.1,EQ_REQ,C1-J31710,C3 arm test EQ_REQ,HOLD,3V3 / PGND,in,low,C3
+J31800.1,CHECK_CAP_P,JSRV.1,CHECK_CAP_P,C1-J31800,Limited closed-cover test of CAP_P,HOLD,isolated meter,out,open invalid,C3
+J31801.1,CHECK_HV_LOCAL,JSRV.2,CHECK_HV_LOCAL,C1-J31801,Limited closed-cover test of HV_LOCAL,HOLD,isolated meter,out,open invalid,C3
+J31802.1,CHECK_L_IN,JSRV.3,CHECK_L_IN,C1-J31802,Limited closed-cover test of L_IN,HOLD,isolated meter,out,open invalid,C3
+J31803.1,CHECK_LV_IN,JSRV.4,CHECK_LV_IN,C1-J31803,Limited closed-cover test of LV_IN,HOLD,isolated meter,out,open invalid,C3
+J31804.1,CHECK_BAT_RAW,JSRV.5,CHECK_BAT_RAW,C1-J31804,Limited closed-cover test of BAT_RAW,HOLD,isolated meter,out,open invalid,C3
+J31805.1,CHECK_PROT,JSRV.6,CHECK_PROT,C1-J31805,Limited closed-cover test of PROT,HOLD,isolated meter,out,open invalid,C3
+J31806.1,CHECK_PGND,JSRV.7,CHECK_PGND,C1-J31806,Limited closed-cover test of PGND,HOLD,isolated meter,out,open invalid,C3
+J31807.1,CHECK_PORT_N,JSRV.8,CHECK_PORT_N,C1-J31807,Limited closed-cover test of PORT_N,HOLD,isolated meter,out,open invalid,C3
+J31808.1,CHECK_RAW_POST_PWR,JSRV.9,CHECK_RAW_POST_PWR,C1-J31808,Limited closed-cover test of RAW_POST_PWR,HOLD,isolated meter,out,open invalid,C3
+J31809.1,CHECK_LOCAL_SW,JSRV.10,CHECK_LOCAL_SW,C1-J31809,Limited closed-cover test of LOCAL_SW,HOLD,isolated meter,out,open invalid,C3
+J31810.1,CHECK_P1,JSRV.11,CHECK_P1,C1-J31810,Limited closed-cover test of P1,HOLD,isolated meter,out,open invalid,C3
+J31811.1,CHECK_RES_HI,JSRV.12,CHECK_RES_HI,C1-J31811,Limited closed-cover test of RES_HI,HOLD,isolated meter,out,open invalid,C3
+J31812.1,CHECK_RES_MID,JSRV.13,CHECK_RES_MID,C1-J31812,Limited closed-cover test of RES_MID,HOLD,isolated meter,out,open invalid,C3
+J31813.1,CHECK_RELEASE_24,JSRV.14,CHECK_RELEASE_24,C1-J31813,Limited closed-cover test of RELEASE_24,HOLD,isolated meter,out,open invalid,C3
 J554.1,PGND,Disconnect.J104.2,PGND,C1-J554,permanent P2 via W9601,HOLD,force,return,open inhibits,C3
 J570.1,V10_AUX,Control.J670.1,V10_AUX,B0001,gate bias,HOLD,10V62,in,absent,C2
 J571.1,PGND,Control.J671.1,PGND,B0002,bias pair,HOLD,10V62,return,open inhibits,C2

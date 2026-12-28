@@ -45,7 +45,7 @@ def record(name, header, rows, write):
 def capture(tmp):
     ids = []
     sheets = sorted(HERE.glob('*.kicad_sch'))
-    assert len(sheets) == 21
+    assert len(sheets) == 24
     boost = (HERE/"Boost.kicad_sch").read_text()
     assert "125 A × duty" in boost and "20 kHz   /   ISETD" in boost
     assert " = 25 A × duty" not in boost and "10.5 V nominal" not in boost
@@ -291,7 +291,7 @@ def main(write, peers):
     draw.write_or_check(draw.outputs(), True)
     with tempfile.TemporaryDirectory() as folder:
         doc, bom, gap = capture(Path(folder))
-    assert len(doc.findall("design/sheet")) == 21
+    assert len(doc.findall("design/sheet")) == 24
     old = {r['reference']:r for r in read(EL/'Parts.csv') if r['board']=='Power'}
     components = {c.get('ref'):c for c in doc.findall('components/comp')}
     actual, probes = cross_probe(doc, components)

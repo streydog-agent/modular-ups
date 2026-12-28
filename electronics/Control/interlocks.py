@@ -73,8 +73,8 @@ def witnesses():
     external(7618,G,"Local.Return","return","Local panel only","open inhibits")
     tp(1205,"BR_CLEAR")
     tp(1311,"INPUT_LOSS")
-    block("02    Contact closure challenges", "Require separate isolated challenge per pole.",
-          "No inferred auxiliary contacts on K401 or K501.", "Keep proof leads isolated on both sides of cuts.")
+    block("02    Contact closure challenges", "Measured gaps and arm tests on TestWinding.",
+          "No inferred auxiliary contacts on K401 or K501.", "Never cross the raw or export disconnect.")
     for n,sig,target in [(7604,"MAIN_FB","K402.Closed"),(7605,"PRE_FB","K401.Closed"),
                          (7606,"K_OUT_FB","K501.Closed"),(7640,"FRONT_FB","K8101.BothClosed"),
                          (7641,"BANK_FB","K502.Closed")]:
@@ -88,7 +88,7 @@ def witnesses():
     external(7643,"WITNESS_5","Local.Power","out","Panel excitation only, limited to 150Ω","absent","5V / PGND")
     res(7643,"150R",S,"WITNESS_5",size="2512")
     block("03    Open gaps and pilot custody", "Require both poles cold, and both relay gaps.",
-          "A pulsed test must reject stuck and open probes.", "S02 is a cold appointment, never a board strap.")
+          "Weak bias must identify both cold gaps.", "S02 is a cold appointment, never a board strap.")
     for n,sig,target in [(7644,"FRONT_OPEN","K8101.BothOpen"),(7645,"MAIN_OPEN","K402.Open"),
                          (7646,"PRE_OPEN","K401.Open"),(7647,"K_OUT_OPEN","K501.Open"),
                          (7648,"BANK_OPEN","K502.Open"),(7649,"D504_OK","D504.Reverse"),

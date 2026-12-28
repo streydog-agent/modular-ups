@@ -14,7 +14,7 @@ SKY = "(stroke(width 0.28)(type default)(color 77 143 156 1))"
 STROKE = "(stroke(width 0.23)(type default))"
 OUTLINE = "(fill(type none))"
 ALL = {}
-SUPPLY = {"J6815":"1","J6816":"1","F1801":"2","F740":"2","L740":"2","L750":"2","FB701":"2"}
+SUPPLY = {"J6815":"1","J6816":"1","F1801":"2","F740":"2","L740":"2","L750":"2","FB701":"2","FB31000":"2","FB31100":"2","R31310":"2"}
 
 
 def uid(text):
@@ -372,17 +372,18 @@ def index():
     root.text(18,32,"Three identical stations     •     One STM32G474 and one MachXO2 each     •     Keyed upstream source only",1.9)
     root.text(477,21,"CONTROL   /   C2      HOLD",1.8,True,TEAL)
     root.line(18,39,575,39)
+    assert len(diagrams)<=35
     for i,(key,d) in enumerate(diagrams.items()):
-        x,y=18+141*(i%4),52+46*(i//4)
-        sheet=(f'(sheet(at {x} {y})(size 132 30)(exclude_from_sim no)(in_bom yes)(on_board yes)(dnp no)'
+        x,y=18+112*(i%5),49+40*(i//5)
+        sheet=(f'(sheet(at {x} {y})(size 108 30)(exclude_from_sim no)(in_bom yes)(on_board yes)(dnp no)'
                f'{SKY}(fill(color 0 0 0 0))(uuid "{sheet_id(key)}")'+
                prop("Sheetname",key,x,y-2.54,True,"left",1.45,True)+
                prop("Sheetfile",key+".kicad_sch",x,y+32.54,True,"left",1.14)+
                f'(instances(project "Control"(path "/{ROOT_ID}"(page "{i+2}")))))')
         root.contents.append(sheet)
-        root.text(x+5,y+7,f"{i+2:02}     /     "+d.heading,1.5,True)
+        root.text(x+5,y+7,f"{i+2:02}     /     "+d.heading,1.38,True)
         for j,(name,notes,refs) in enumerate(d.columns):
-            root.text(x+5,y+14+5*j,name[6:],1.2)
+            root.text(x+5,y+13+4.7*j,name[6:],1.18)
     root.line(18,331,575,331)
     root.text(18,341,"Inhibited path",2.1,True,TEAL)
     root.text(18,350,"C1 protected 12 V   →   logic, cooling and key checks   →   one cold stroke   →   line tests   →   actual phase lock   →   RUN pair   →   contact evidence",1.6)

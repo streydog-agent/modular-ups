@@ -166,24 +166,24 @@ def power(bom, nets):
         uf = sum(magnitude(bom[r]["Value"]) for r in bypass)*1e6
         yield rail+" direct capacitors",uf,uf,"uF","Nameplate only. Excludes boot, switched nodes and remote loads"
         yield rail+" direct charge",uf*volts/10,uf*volts,"mA","Linear ramp in 10 ms vs 1 ms, excludes DC"
-    for rail,volts in [("SYS5",5.),("V3V3",3.3),("V10_AUX",10.62),("V12_LOCAL",12.),("COIL12",12.),("BREF",5.)]:
+    for rail,volts in [("SYS5",5.),("V3V3",3.3),("V10_AUX",10.62),("V12_LOCAL",12.),("COIL12",12.),("COM_CLAMP",35.1),("BREF",5.)]:
         yield from par(rail,volts,"PORT_N" if rail=="BREF" else "PGND")
 
     # Accounting in mA with kOhms. Low/high describes the named experiment,
     # not min/max supply current across switch states.
     sys = (chips("INA241","SYS5",2,3.2)+chips("TLV9024","SYS5",2,.14)+chips("TLV9022","SYS5",1,.070)
            +chips("REF50","SYS5",1,1.2)+chips("ISO6742","SYS5",1,6.3)+.05
-           +5.25*(1+1/3.3+1/11)+2.5*(1/12.05+1/22.7+1/37.4+1/402+1/58.7))
-    yield "J7801 SYS5 tally",sys,sys,"mA","High pull loads, 10 comparator channels, 2 legs, references, ISO, 50 uA logic/supervisor"
+           +5.25*(1+1/3.3+1/11+1/.470)+2.5*(1/12.05+1/22.7+1/37.4+1/402+1/58.7))
+    yield "J7801 SYS5 tally",sys,sys,"mA","High pull loads, 10 comparator channels, 2 legs, references, ISO, 50 uA logic and shorted equaliser LED"
     v3 = (chips("TLV9061","V3V3",6,.80)+chips("OPA388","V3V3",1,2.6)+chips("ISO1540","V3V3",1,6.7)
-          +chips("LTC6993","V3V3",4,.20)+chips("SN74LVC","V3V3",22,.04)
-          +3.381*(1/20+6/3.3+2/3.9+1/4.12+4/1000+9/10))
+          +chips("LTC6993","V3V3",4,.20)+chips("SN74LVC","V3V3",23,.04)
+          +3.381*(8/2.2+2/4.4+1/10+1/20+6/3.3+2/3.9+1/4.12+4/1000+9/10))
     on = v3+chips("TPSI3052","V3V3",2,26.)
     yield "J7809 V3V3 tally",v3,on,"mA","Omit both drivers vs 2 x 26 mA example. Not a startup or guaranteed max"
     yield "J570 V10_AUX stimulus",99,99,"mA","Retain A2 gate-bias stimulus incl bleeds. Gate charge and peak demand need test"
-    aux = (chips("INA149","V12_LOCAL",3,1.10)+chips("REF50","V12_LOCAL",2,1.20)
+    aux = (chips("INA149","V12_LOCAL",6,1.10)+chips("REF50","V12_LOCAL",2,1.20)
            +chips("OPA4192","V12_LOCAL",1,6.)+chips("OPA192","V12_LOCAL",1,1.50)
-           +chips("TLV1824","V12_LOCAL",1,.04)+5*(1/20+2/18.48+2/36.9)+.50)
+           +chips("TLV1824","V12_LOCAL",3,.04)+5*(2/16+1/20.7+1/20+2/18.48+2/36.9)+.50)
     yield "V12_LOCAL added analog",aux,aux,"mA","Residual references, amplifiers, dividers and 0.5 mA output-load trial"
     assert len(at("G2R","COIL12"))==4 and len(at("G9EJH","COIL12"))==2
     for temp in [23,-25,85]:
