@@ -30,6 +30,8 @@ Three interchangeable battery stations, one removable 450 W inverter module with
 
 Reconcile the [head inventory](../electronics/head/results/HeadUses.csv), [assembly](../electronics/distribution/Assembly/README.md) and [Control endpoints](../electronics/Control/Endpoints.csv) line by line. Record retain, move or remove, new connector and power state, fitted quantity and the failure test for each. Defer prices to A4. A smaller enclosure or cheaper BOM requires actual deletions.
 
+The [A1 allocation and dependency graph](../verification/distributed/systems/README.md) map the inhibited reference to provisional endpoints. Each proposed change remains conditional on review at both ends.
+
 ## First proof from a dead bus
 
 1. **Off and wake.** Show which hardware can start with zero BUS48 and unprogrammed logic. Prove bounded draw through a protected takeoff ahead of the main path, real off isolation and a hardware shutdown path even if the local supply fails. Count bias exactly once at the pack. Compare isolation and return options with actual current paths. Check 12 V, 5 V, 3.3 V and gate-bias needs against measured windows and power-up order.

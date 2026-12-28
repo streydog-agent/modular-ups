@@ -1,0 +1,33 @@
+Effect,Requires,Observation,Owner
+raw,?manual ?release_start ?pack,Two upstream poles close by local action only with all raw burdens counted,A2 #100
+post,raw ?raw_guard ?impulse_open ?cold_timeout,Correct polarity and R9670 guard active before both takeoffs,B2 #104
+logic,post ?wake_gaps ?isolated_bias,Station 12 V then protected local 5 V and 3.3 V in window independently of logic,A2 #100
+proof,logic ?actual_hold ?keepalive,ISO_POST_OK and WAKE_PROVED reflect hardware across isolation,C2 #112
+return,logic ?p2_continuity ?rail_windows,Inject independent segment test including cancellation before RET_OK,C3 #113
+power_ok,logic return ?fpga,Local reset and RET_OK gate POWER_OK in that order,C2 #112
+end_id,logic ?one_key ?passive_end ?cold_contact,Local key with distinct passive end evidence and both stop contacts before enabling a driver,A3 #101
+leader,power_ok proof end_id ?station_code ?all_stations ?isolated_bus,Powered far station uniquely identified and roster and slots frozen with no end frame,A3 #101
+clk_rx,leader ?one_driver ?loopback,One launch and active receivers including source before phase enable,B5 #107
+pilot_grant,leader clk_rx ?pilot ?local_start ?cold_open ?limited_energy ?branch_zero,One eligible pilot only with independent time and energy limit and no external input,B4 #106
+front,pilot_grant ?input_path ?post_limit,Limited input charge with upstream trip and no uncontrolled passive diode export,B2 #104
+clear,front power_ok ?input_present ?new_clear,PA4 and PA3 valid with INPUT_LOSS clear before deliberate clear while disarmed,C2 #112
+permits,clear clk_rx proof ?a_and_b ?zero_round,Independent bounded pilot pulses and fresh zero command after clear and local enrolment,C5 #115
+uvlo,permits ?gate_ok ?fresh_arm,AUX_ARM after local proof with no PWM,C2 #112
+clk_ok,uvlo ?feedback ?pulse_watchdog,Actual SYNCOUT and independent clock watchdog before RUN_OK,B5 #107
+pilot,clk_ok ?drive_ok ?pilot_bus_sample ?fresh_run,Fresh RUN_ARM then PWM_REQ at zero demand and pilot sensed voltage to sole leader loop,B4 #106
+bank,pilot ?charge_margin,Limited P1 current into all attached stores and cold bias burdens up to bus boot threshold,B4 #106
+end_bias,bank ?end_supply,Protected feed taken before both load poles with endpoint held off until valid,B4 #106
+measurement,end_bias ?end_code ?fresh_end,Receive calibrated timestamped bank voltage plus signed SUM and LOAD before deadline,C5 #115
+transfer,measurement pilot ?aligned ?stable,Same leader and reference with zero command step at feedback handover,B6 #108
+followers,transfer ?phase_ok ?atomic ?delivery,Admit individually proven synchronized stations with bounded slew and fixed roster,B6 #108
+guard,end_bias ?local_guard ?cold_test ?reset_start,Local independent reset and fresh consent with all sources isolated from appliance,C4 #114
+dc_pre,guard followers ?dc_mirrors ?ac_open ?variant ?remote_off,Close both DC poles then K2401 and fast banks then limited PRE with outlet isolated,C4 #114
+dc_main,dc_pre ?pre_history ?main_mirror,Confirm terminal voltage and time history and MAIN before PRE release,C4 #114
+outlet,dc_main ?field ?limit ?bond ?dead_proof ?ac_mirrors ?deliberate_close,Only hypothetical with independent monitored outlet protection and positive control,C4 #114
+stop,?fault_or_loss,Local hazard or any expired independent permission starts latched shutdown,B8 #110
+station_trip,stop ?local_veto,Revoke duty and both drive enables without CPU or leader message,B2 #104
+battery_open,stop ?all_source_cuts,Trip main and wake paths including upstream release with actual current and both pole verification,B2 #104
+load_trip,stop ?local_cuts,Independent remote inhibit and DC and AC cuts with no CAN or last frame,C4 #114
+contain,stop ?stored_margin,Capacitance and available brake or passive containment through current decay,B3 #105
+extinct,station_trip battery_open load_trip contain ?actual_zero,Bound actual current zero at every isolated port and retain mechanical custody,B3 #105
+cold_locked,extinct ?island_discharge ?rebound,Independent cold proof on every separated island with restart still latched,C3 #113
