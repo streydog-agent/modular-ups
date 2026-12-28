@@ -40,14 +40,14 @@ Bound pack and converter stress. Demonstrate dead-bus startup, one regulator, lo
 
 ## [C · Finalize every schematic before layout](https://github.com/streydog-agent/modular-ups/milestone/11)
 
-The [simplification review #137](https://github.com/streydog-agent/modular-ups/issues/137) precedes firmware binding and layout. Review the [new chain](../verification/distributed/review/LoadEnable.md) and [direct adapter](../electronics/Inverter/Simplification.md) across #138–144. Resolve the pilot timing, return faults, load transients and contact ratings. Reconcile area, complete inventory and fit in #145 before #116.
+The [simplification review #137](https://github.com/streydog-agent/modular-ups/issues/137) precedes firmware binding and layout. Start with the [Power feature review #142](https://github.com/streydog-agent/modular-ups/issues/142). Keep the [direct adapter](../electronics/Inverter/README.md#schematic-freeze) fixed while validating the [new chain](../verification/distributed/review/LoadEnable.md). Resolve the pilot timing, return faults, load transients and contact ratings. Reconcile area, complete inventory and fit in #145 before #116.
 
 | Issue | Outcome | Requires |
 |---|---|---|
 | [C1 · #111](https://github.com/streydog-agent/modular-ups/issues/111) | Finalize the Power schematic and phase protection | B8 |
 | [C2 · #112](https://github.com/streydog-agent/modular-ups/issues/112) | Finalize Control and local bias with one STM32 and one FPGA | B8 |
 | [C3 · #113](https://github.com/streydog-agent/modular-ups/issues/113) | Finalize identical station wiring, clock seam, end key and return proof | B8 |
-| [C4 · #114](https://github.com/streydog-agent/modular-ups/issues/114) | Consolidate the inverter module and retire obsolete central circuits | B8 |
+| [C4 · #114](https://github.com/streydog-agent/modular-ups/issues/114) | [One-sheet inverter frozen at 7079565](../electronics/Inverter/README.md#schematic-freeze). Track verification in #138–141, #144 and #145 | B8 |
 | [C5 · #115](https://github.com/streydog-agent/modular-ups/issues/115) | Bind station CAN, SPI grants and FPGA expiry to the new pins | C1, C2, C3, C4 |
 | [C6 · #116](https://github.com/streydog-agent/modular-ups/issues/116) | Freeze the reviewed schematic set and release a single layout input | C5 |
 

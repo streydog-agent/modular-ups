@@ -1,8 +1,32 @@
 # Direct inverter harness
 
-[Open the one-sheet KiCad drawing](Inverter.kicad_sch) or [the project](Inverter.kicad_pro). **Schematic review only.** The [release record](../../docs/Signoff.csv) remains on hold.
+[Open the one-sheet KiCad drawing](Inverter.kicad_sch) or [the project](Inverter.kicad_pro). **[Schematic frozen at 7079565](#schematic-freeze).** The [release record](../../docs/Signoff.csv) remains on hold.
 
 The MEAN WELL NTS-450-148GFCI plugs into the chain at the load end. The keyed battery station controls the factory remote. Five small electronic parts remain at the inverter end, one normally closed PhotoMOS and four resistors. The DC pair and AC assembly stay in field wiring. No inverter processor, firmware, high-current board or added capacitor bank is specified.
+
+## Schematic freeze
+
+The owner accepted the one-sheet circuit at [7079565](https://github.com/streydog-agent/modular-ups/tree/7079565bcc480f53f5778c374be95e0b4432938f/electronics/Inverter) for [C4 · #114](https://github.com/streydog-agent/modular-ups/issues/114). The Git tag `freeze/c4-direct-schematic` identifies that revision. The freeze covers the inverter schematic and its mating contract only. Keep the current [drawing](../drawings/Inverter-Schematic.pdf), [native pin map](Netlist.csv) and [20 mating positions](Endpoints.csv) together. A comparison against the baseline can be run from the repository root.
+
+~~~sh
+git diff --exit-code 7079565bcc480f53f5778c374be95e0b4432938f -- electronics/Inverter/{Inverter.kicad_sch,Netlist.csv,Endpoints.csv}
+python3 -B electronics/Inverter/check.py --check
+python3 -B verification/distributed/review/inverter.py
+~~~
+
+Keep the fused DC pair, factory RC dry contact, S3/S4 enable, S7/S8 single passive loop, end terminations and protected OEM outlet. The appliance input is connected during precharge. No external capacitor bank or programmable load node is assumed. Preserve the empty signal cavities and end geometry in [Seats](../Interconnect/Seats.csv).
+
+Reopen #114 for a circuit or interface change only with evidence identifying the failure, its consequence and the smallest correction. A healthy ramp missing the existing pilot timer goes to Power first. Selecting a compatible fuse and holder and detailing the harness remain installation work. A change to connectivity requires a new reviewed baseline.
+
+| Still open | Owner |
+|---|---|
+| RC resistance, leakage, release and broken lead that can permit operation | [#138](https://github.com/streydog-agent/modular-ups/issues/138) |
+| OEM switch, GFCI, breaker, PE, cooling, accessible output and delivered power | [#139](https://github.com/streydog-agent/modular-ups/issues/139) |
+| F2101, holder, cable duty and real first-flow timing | [#140](https://github.com/streydog-agent/modular-ups/issues/140) |
+| Input charge, ripple, source withdrawal, energy deficit and stability | [#141](https://github.com/streydog-agent/modular-ups/issues/141) and [#108](https://github.com/streydog-agent/modular-ups/issues/108) |
+| Mating, complete installation inventory and fit before the system review | [#144](https://github.com/streydog-agent/modular-ups/issues/144), [#145](https://github.com/streydog-agent/modular-ups/issues/145) and [#116](https://github.com/streydog-agent/modular-ups/issues/116) |
+
+## Source and checks
 
 | Find | Source |
 |---|---|

@@ -7,7 +7,7 @@
 | [C1 · Power](Power-Schematic.pdf) | 24 | Battery input, startup, dual-phase boost, disconnects and bus export | [Power](../Power/Power.kicad_sch) |
 | [C2 · Control](Control-Schematic.pdf) | 30 | MCU, FPGA, local supplies, current sensing and shutdown | [Control](../Control/Control.kicad_sch) |
 | [C3 · Interconnect](Interconnect-Schematic.pdf) | 17 | Board wiring, battery clamps, fuses, station chain and passive key | [Interconnect](../Interconnect/Interconnect.kicad_sch) |
-| [C4 · Inverter](Inverter-Schematic.pdf) | 1 | Fused DC feed, factory remote, end resistors, interlock and protected cord | [Inverter](../Inverter/Inverter.kicad_sch) |
+| [C4 · Inverter](Inverter-Schematic.pdf) · [Frozen](../Inverter/README.md#schematic-freeze) | 1 | Fused DC feed, factory remote, end resistors, interlock and protected cord | [Inverter](../Inverter/Inverter.kicad_sch) |
 
 Power and Control repeat in each of the three stations. Interconnect describes wiring and the end cap. The inverter module serves the chain. The [centralized drawings and previous PCB plots](archive/README.md) are historical references.
 

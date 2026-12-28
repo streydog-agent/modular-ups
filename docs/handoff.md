@@ -1,6 +1,12 @@
 # Handoff for the distributed UPS
 
-## Direct inverter and common station interface · schematic review
+## C4 schematic frozen · Power review only
+
+The owner accepted the [one-sheet inverter](../electronics/Inverter/README.md#schematic-freeze) at `7079565bcc480f53f5778c374be95e0b4432938f` on `study/inverter-simplification`. The tag `freeze/c4-direct-schematic` identifies the schematic baseline. [#114](https://github.com/streydog-agent/modular-ups/issues/114) is complete for schematic scope. Verification continues in #138–141, #144 and #145 before #116. Preserve all [release holds](Signoff.csv). The coordinator reran KiCad 9.0.2 C4 generation, ERC, 17 wrong wires, 32 command cases, 16 loop states and the independent native cross-board check successfully.
+
+The owner requested an independent feature review of [Power · #142](https://github.com/streydog-agent/modular-ups/issues/142) for #111. Assess all 677 fitted positions including the pilot timer against the direct input. Stop at recommendations for owner review. No electrical edits, firmware campaign, layout or physical release.
+
+## Direct inverter and common station interface · implementation evidence
 
 The owner resumed the identical station interface, passive stop loop, inverter replacement and issue update on `study/inverter-simplification` from `9cc5985`. The parent `design/distributed-450` at `4054632` and all other work stay paused. Do not mate the earlier wiring, program, order, lay out or energize this candidate. Earlier C1–C4 descriptions below are historical.
 

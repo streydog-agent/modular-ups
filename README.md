@@ -2,6 +2,8 @@
 
 **[Inverter simplification](electronics/Inverter/Simplification.md) · [Schematics](electronics/drawings/README.md) · [Review #137](https://github.com/streydog-agent/modular-ups/issues/137) · [Roadmap](docs/roadmap.md) · [Handoff](docs/handoff.md) · [Engineering rules](AGENTS.md#current-priority)**
 
+**[Inverter schematic frozen](electronics/Inverter/README.md#schematic-freeze) at `7079565`.** [Power simplification review · #142](https://github.com/streydog-agent/modular-ups/issues/142) follows. System validation and PCB layout remain open.
+
 The [direct inverter](electronics/Inverter/README.md) takes fused DC from the chain. The farthest station drives the factory remote over S3/S4. S7/S8 carry one passive loop through every latch, the inverter seat, lock and stop. [Trace the circuit](verification/distributed/review/LoadEnable.md) or [review startup](verification/distributed/review/Master.md). The [firmware](https://github.com/streydog-agent/modular-ups/issues/115), pilot timing, contact behavior, fuse selection and load response need verification. [Cost review](https://github.com/streydog-agent/modular-ups/issues/102) follows [full schematic validation](https://github.com/streydog-agent/modular-ups/issues/116).
 
 Three identical stations each contain Power and Control, one MCU and one FPGA. Each station makes its own auxiliary power. A keyed cap selects the clock source and coordinator. The load end provides passive CAN and clock terminations. Add stations only while shut down and with a qualified roster.
