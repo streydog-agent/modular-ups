@@ -1,6 +1,6 @@
 # Distributed 450 W roadmap
 
-**Start with [A1 · #99](https://github.com/streydog-agent/modular-ups/issues/99) when engineering resumes.** The [implementation plan](implementation-plan.md) describes the goal. The existing [schematics](../electronics/drawings/README.md) describe the inhibited central design. No engineering campaign is running.
+**Offline engineering through phase C uses `design/distributed-450`.** The [implementation plan](implementation-plan.md) describes the goal. The existing [schematics](../electronics/drawings/README.md) describe the inhibited central design. See the [handoff](handoff.md) for status. Layout and physical work remain on hold.
 
 [Ready for offline work](https://github.com/streydog-agent/modular-ups/issues?q=is%3Aissue+is%3Aopen+label%3Aagent-ready) · [Open milestones](https://github.com/streydog-agent/modular-ups/milestones) · [Interfaces](interfaces.csv) · [Handoff](handoff.md) · [Release decisions](Signoff.csv)
 
@@ -10,22 +10,22 @@ Read each issue for its owner, evidence, adverse case and acceptance criteria. T
 
 The coordinator promotes a task from `needs-input` to `agent-ready` after reviewing its inputs. Use `in-progress` only for an active assignment. Keep `review-gate` decisions separate from physical permissions. A hold or unresolved test stays visible. Only stage-specific approvals in the release register can authorize hardware work.
 
-**Decisions.** [B8 · #110](https://github.com/streydog-agent/modular-ups/issues/110) reconciles cost and feasibility. [C6 · #116](https://github.com/streydog-agent/modular-ups/issues/116) freezes every schematic before layout. [D6 · #122](https://github.com/streydog-agent/modular-ups/issues/122) checks the routed, packed system. [E5 · #127](https://github.com/streydog-agent/modular-ups/issues/127) audits the complete order, assembly and test package. [F6 · #133](https://github.com/streydog-agent/modular-ups/issues/133) records configuration-specific release. Qualify longer chains through [F5 · #132](https://github.com/streydog-agent/modular-ups/issues/132) before advertising them.
+**Decisions.** [B8 · #110](https://github.com/streydog-agent/modular-ups/issues/110) decides technical feasibility. [C6 · #116](https://github.com/streydog-agent/modular-ups/issues/116) reviews the complete schematic set before any layout decision. [A4 · #102](https://github.com/streydog-agent/modular-ups/issues/102) follows that full review, including a hold or revise decision. [D6 · #122](https://github.com/streydog-agent/modular-ups/issues/122) checks the routed, packed system. [E5 · #127](https://github.com/streydog-agent/modular-ups/issues/127) audits the complete order, assembly and test package. [F6 · #133](https://github.com/streydog-agent/modular-ups/issues/133) records configuration-specific release. Qualify longer chains through [F5 · #132](https://github.com/streydog-agent/modular-ups/issues/132) before advertising them.
 
 ## [A · Distributed architecture and cost](https://github.com/streydog-agent/modular-ups/milestone/9)
 
-Map head functions to identical stations and the removable inverter. Compare cold bias, clock authority and full-kit cash at the same revision. Start with A1.
+Map head functions to identical stations and the removable inverter. Compare cold bias and clock authority on a common revision. Start with A1. Keep A4 in its original milestone for traceability. The owner moved all pricing to the end of phase C.
 
 | Issue | Outcome | Requires |
 |---|---|---|
 | [A1 · #99](https://github.com/streydog-agent/modular-ups/issues/99) | Map the central controller to its new owners and define the chain | Ready |
 | [A2 · #100](https://github.com/streydog-agent/modular-ups/issues/100) | Trace local battery wake, auxiliary loads and both-pole isolation | Ready |
 | [A3 · #101](https://github.com/streydog-agent/modular-ups/issues/101) | Prove one upstream clock driver and unambiguous cold leadership | Ready |
-| [A4 · #102](https://github.com/streydog-agent/modular-ups/issues/102) | Reprice the complete distributed kit and expose the gap to $2,000 | Ready |
+| [A4 · #102](https://github.com/streydog-agent/modular-ups/issues/102) | Reprice the complete distributed kit including A2 supplies and B8 independent check | C6 |
 
 ## [B · Prove feasibility before committing circuits](https://github.com/streydog-agent/modular-ups/milestone/10)
 
-Bound pack and converter stress. Demonstrate dead-bus startup, one regulator, local shutdown, timing, protection and packaging offline. Record the architecture and cost decision.
+Bound pack and converter stress. Demonstrate dead-bus startup, one regulator, local shutdown, timing, protection and packaging offline. Record the technical decision and preserve quantities for A4.
 
 | Issue | Outcome | Requires |
 |---|---|---|
@@ -36,7 +36,7 @@ Bound pack and converter stress. Demonstrate dead-bus startup, one regulator, lo
 | [B5 · #107](https://github.com/streydog-agent/modular-ups/issues/107) | Demonstrate synchronized phases and atomic commands on a cold roster | A1, A3 |
 | [B6 · #108](https://github.com/streydog-agent/modular-ups/issues/108) | Verify one bus regulator with mixed batteries and worst-case removal | B1, B2, B3, B4, B5 |
 | [B7 · #109](https://github.com/streydog-agent/modular-ups/issues/109) | Fit the new trunk, protected dock and cooling within 20 L | A1, A2, A3 |
-| [B8 · #110](https://github.com/streydog-agent/modular-ups/issues/110) | Review architecture viability, real costs and unresolved hazards | A4, B2, B3, B6, B7 |
+| [B8 · #110](https://github.com/streydog-agent/modular-ups/issues/110) | Review architecture viability and unresolved hazards | B2, B3, B6, B7 |
 
 ## [C · Finalize every schematic before layout](https://github.com/streydog-agent/modular-ups/milestone/11)
 

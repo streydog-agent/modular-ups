@@ -2,7 +2,7 @@
 
 **[Implementation plan](docs/implementation-plan.md) · [Roadmap](docs/roadmap.md) · [First task #99](https://github.com/streydog-agent/modular-ups/issues/99) · [Milestones](https://github.com/streydog-agent/modular-ups/milestones) · [Handoff](docs/handoff.md) · [Engineering rules](AGENTS.md#current-priority)**
 
-[Four offline assignments](AGENTS.md#first-batch) cover function ownership, battery wake, clock leadership and cost. [Architecture review](https://github.com/streydog-agent/modular-ups/issues/110) precedes [schematic freeze](https://github.com/streydog-agent/modular-ups/issues/116) and layout. The [complete build package](https://github.com/streydog-agent/modular-ups/issues/127) will include purchasing, fabrication, housing, wiring, assembly and test records.
+[Initial offline assignments](AGENTS.md#first-batch) cover function ownership, battery wake and clock leadership. [Architecture review](https://github.com/streydog-agent/modular-ups/issues/110) precedes [schematic review](https://github.com/streydog-agent/modular-ups/issues/116). [Cost review](https://github.com/streydog-agent/modular-ups/issues/102) comes last, after full schematic validation. Layout remains on hold. The [complete build package](https://github.com/streydog-agent/modular-ups/issues/127) will include purchasing, fabrication, housing, wiring, assembly and test records.
 
 The next design uses three identical two-board stations and a removable inverter module. Each station makes its own auxiliary power. A keyed cap designates the station farthest from the inverter as the clock source and coordinator. The inverter module retains load-end sensing, energy storage and AC protection. Add stations while shut down to extend runtime.
 

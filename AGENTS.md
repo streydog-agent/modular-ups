@@ -6,22 +6,21 @@ Apply to this checkout and all subdirectories. The user's current instructions c
 
 **Every decision requires [current evidence](docs/requirements.md#evidence-for-decisions). The owner retired Rev D in full.** Never infer a requirement from an old target, issue, fixture, pass/fail label or as-drawn setting. Separate user goals from physical limits. Cite the source and conditions, quantify margin and uncertainty, and name the missing evidence. Before adding, retaining or removing complexity, trace the credible failure and consequence, check existing coverage and evaluate the simplest alternative. A numerical crossing alone cannot justify a protection circuit.
 
-**Work from `main`. The next engineering assignment, when requested, is [A1 · #99](https://github.com/streydog-agent/modular-ups/issues/99).** Map every central-controller function to an identical battery station, the keyed upstream leader, the removable inverter module, the end cap or a justified deletion. Draw the dependencies from an unpowered bus. No ongoing build campaign is authorized.
+**Offline phases A–C use `design/distributed-450` from `main` at `26fc20b`.** Begin with [A1 · #99](https://github.com/streydog-agent/modular-ups/issues/99). Map every central-controller function to an identical battery station, the keyed upstream leader, the removable inverter module, the end cap or a justified deletion. Draw the dependencies from an unpowered bus. Keep physical work, layout, release and merge to `main` on hold.
 
 Read the [implementation plan](docs/implementation-plan.md) and [handoff](docs/handoff.md) first. Use the [roadmap](docs/roadmap.md) for dependencies and the individual issue for scope. Older issue numbers in engineering studies refer to prior evidence. The physical reference still uses central supplies and timing. The distributed system is a plan.
 
 ### First batch
 
-A single agent starts with A1. With authorized parallel work, use the same `main` SHA for all four. Only the coordinator edits shared contracts. Each specialist returns a table or executable case to its issue. No schematic, layout or manufacturing edits in these four assignments.
+A1–A3 share the same base SHA. Follow the [handoff](docs/handoff.md) for active assignments. Only the coordinator edits shared contracts. Each specialist returns a table or executable case to its issue. No schematic, layout or manufacturing edits in these assignments. Record quantities and missing functions for the later review. Defer all pricing, including A2 supply comparisons and the B8 independent assembly reprice, to A4.
 
 | Issue | Owner | First result |
 |---|---|---|
 | [A1 · #99](https://github.com/streydog-agent/modular-ups/issues/99) | Systems | Account for every head circuit and both ends of every interface. Draw wake, pilot, transfer and shutdown dependencies. |
 | [A2 · #100](https://github.com/streydog-agent/modular-ups/issues/100) | Bias and protection | Trace battery wake, independent off and local bias for each role. Challenge bypass current with a dark station and broken P2. |
 | [A3 · #101](https://github.com/streydog-agent/modular-ups/issues/101) | Timing | Show how the station farthest from the inverter alone drives the reference. Try a missing or duplicate key and a split chain. |
-| [A4 · #102](https://github.com/streydog-agent/modular-ups/issues/102) | Cost | Reprice the complete 450 W kit. Distinguish one-kit cash from fitted cost and quantify the gap to USD 2,000. |
 
-Return a traceable result, one failed case, uncertainty and next owner. Review feasibility and cost at [B8 · #110](https://github.com/streydog-agent/modular-ups/issues/110). Finalize all schematics at [C6 · #116](https://github.com/streydog-agent/modular-ups/issues/116) before layout. The earlier hot-leg calculation continues in [B1 · #103](https://github.com/streydog-agent/modular-ups/issues/103).
+Return a traceable result, one failed case, uncertainty and next owner. Review technical feasibility at [B8 · #110](https://github.com/streydog-agent/modular-ups/issues/110). Complete full schematic validation at [C6 · #116](https://github.com/streydog-agent/modular-ups/issues/116). Only then perform [A4 · #102](https://github.com/streydog-agent/modular-ups/issues/102), even if C6 records a hold or revision. The earlier hot-leg calculation continues in [B1 · #103](https://github.com/streydog-agent/modular-ups/issues/103).
 
 ## Start or resume
 

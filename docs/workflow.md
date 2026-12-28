@@ -6,7 +6,7 @@ Read the [current priority](../AGENTS.md#current-priority), [handoff](handoff.md
 
 ## Active branches and archived designs
 
-`main` is the only ongoing branch. Record its exact SHA with every assignment. The electrical reference is [69b63e5](https://github.com/streydog-agent/modular-ups/commit/69b63e56a6d6212de240b9b2148ab60a67953a89). Keep the [drawing index](../electronics/drawings/README.md) and KiCad source on the same revision. Follow the [workflow below](#one-checkout-one-design) for future major investigations.
+Use `design/distributed-450` for the offline A–C work and final cost review. Its base is `main` at `26fc20b35c18c2f14d08493c9752dbcb4cdce60b`. Record the tested SHA with every assignment. The electrical reference is [69b63e5](https://github.com/streydog-agent/modular-ups/commit/69b63e56a6d6212de240b9b2148ab60a67953a89). Keep the [drawing index](../electronics/drawings/README.md) and KiCad source on the same revision. Follow the [workflow below](#one-checkout-one-design) for future major investigations.
 
 | Preserved tip | Relation to main |
 |---|---|
