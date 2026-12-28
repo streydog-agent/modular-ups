@@ -1,0 +1,14 @@
+faults_after_inhibit,forward_main,reverse_main,brick_feed,raw_guard,separate_charge,clearance
+all requests lost,0,0,0,0,0,HOLD
+Q401,0,0,0,0,0,HOLD
+Q9674,0,0,0,0,0,HOLD
+K8101P+K8101N,0,0,0,0,0,HOLD
+S0P,0,0,0,0,0,HOLD
+S0N,0,0,0,0,0,HOLD
+S0P+S0N,0,0,0,1,0,HOLD
+S0P+earth,0,0,0,0,0,HOLD
+S0P+S0N+Q9674+eFuse,0,0,1,1,0,HOLD
+S0P+earth+Q9674+K8101P+Q401+K401,1,0,0,0,0,HOLD
+S0P+S0N+Q9674+K8101P+K8101N+Q401+K402,1,0,0,1,0,HOLD
+S0P+S0N+Q9673+K8101P+K8101N+Q402+K402,0,1,0,1,0,HOLD
+CHARGE,0,0,0,0,1,HOLD

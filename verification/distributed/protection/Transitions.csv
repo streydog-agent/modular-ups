@@ -1,0 +1,13 @@
+case,event,MCU_fresh,FPGA_fresh,local_OK,raw_OK,latch,Q401_conducts,Q9674_conducts,battery_forward,post_guard_requested,clearance
+R401 Kelvin open MCU stalled,cold acquisition,1,1,1,1,1,1,1,1,1,HOLD
+R401 Kelvin open MCU stalled,expiry or fault,0,1,1,1,0,1,0,0,0,HOLD
+R401 Kelvin open MCU stalled,inputs return START held,1,1,1,1,0,1,0,0,0,HOLD
+Q9674 short FPGA frozen,cold acquisition,1,1,1,1,1,1,1,1,1,HOLD
+Q9674 short FPGA frozen,expiry or fault,1,0,1,1,0,0,1,0,0,HOLD
+Q9674 short FPGA frozen,inputs return START held,1,1,1,1,0,0,1,0,0,HOLD
+R9670 false zero phase trip,cold acquisition,1,1,1,1,1,1,1,1,1,HOLD
+R9670 false zero phase trip,expiry or fault,1,1,0,1,0,1,0,0,0,HOLD
+R9670 false zero phase trip,inputs return START held,1,1,1,1,0,1,0,0,0,HOLD
+Q401 short raw only,cold acquisition,1,1,1,1,1,1,1,1,1,HOLD
+Q401 short raw only,expiry or fault,1,1,1,0,0,1,0,0,0,HOLD
+Q401 short raw only,inputs return START held,1,1,1,1,0,1,0,0,0,HOLD
