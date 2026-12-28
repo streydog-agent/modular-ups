@@ -1,7 +1,7 @@
 Effect,Requires,Observation,Owner
 raw,?manual ?release_start ?pack,Two upstream poles close by local action only with all raw burdens counted,A2 #100
 post,raw ?raw_guard ?impulse_open ?cold_timeout,Correct polarity and R9670 guard active before both takeoffs,B2 #104
-logic,post ?wake_gaps ?isolated_bias,Station 12 V then protected local 5 V and 3.3 V in window independently of logic,A2 #100
+logic,post ?wake_gaps ?isolated_bias,Raw gap contacts before logic power then protected local rails in window. No WAKE_PROVED feedback,A2 #100
 proof,logic ?actual_hold ?keepalive,ISO_POST_OK and WAKE_PROVED reflect hardware across isolation,C2 #112
 return,logic ?p2_continuity ?rail_windows,Inject independent segment test including cancellation before RET_OK,C3 #113
 power_ok,logic return ?fpga,Local reset and RET_OK gate POWER_OK in that order,C2 #112

@@ -1,0 +1,36 @@
+device,candidate,pin_order,trial_nets,default_or_constraint
+X1801,ASE-100.000MHZ-LC-T,1 2 3 4,V3V3 PGND XO_100M V3V3,OE high. Cold wait and live independent watchdog required
+U1802,LCMXO2-1200HC-6TG100I,3 7 8 9 10,XO_100M CLK_RX CLK_FB CLK_RST_N CK_WD_OK,Existing dedicated PCLK input and asynchronous witnesses
+U1802,LCMXO2-1200HC-6TG100I,17 45 47,RET_OK ISO_POST_OK WAKE_PROVED,Prearm separate from A2 raw hold path
+U1802,LCMXO2-1200HC-6TG100I,51 52 53 60,CLK_TX_S UVLO_D PWM_GATE CLK_OK,Retain local SYNCIN and post-enable feedback
+U1802,LCMXO2-1200HC-6TG100I,68 69,DE_REQ CLK_D,New outputs both externally pulled low
+U1802,LCMXO2-1200HC-6TG100I,70 71 74 75,K1_NC K1_NO K2_NC K2_NO,New 3V3 inputs. 0101 keyed. 1010 follower. Others trip
+U1802,LCMXO2-1200HC-6TG100I,78 83 84,DOCK_OK HEALTH_OK LINK_OK,New inputs active high and independently hardware vetoed
+U1802,LCMXO2-1200HC-6TG100I,96 97 98 99,CS_N_P SCLK_P DIN_P STATUS_P,Three SPI taps plus one reply only via UMUX
+U701,STM32G474RET6,19 20 21 24,SCLK_P DOUT_P DIN_P CS_N_P,SPI1 CS high for role and low for JawP
+U701,STM32G474RET6,45 46,FDCAN_RX FDCAN_TX,AF9. R725 TX pull to V3V3. No firmware writes here
+UMUX,SN74LVC2G157DCUR,1 2 3 4 5 6 7 8,JAW_DOUT_P STATUS_P NC PGND DOUT_P CS_N_P PGND V3V3,Control J7502.1 now JAW_DOUT_P. No parallel output drivers
+UK1,SN74LVC2G17DCKR,1 2 3 4 5 6,K1_NC5 PGND K1_NO5 K1_NO V3V3 K1_NC,One buffer for each throw
+UK2,SN74LVC2G17DCKR,1 2 3 4 5 6,K2_NC5 PGND K2_NO5 K2_NO V3V3 K2_NC,One buffer for each throw
+S9671,D2F-01F-D3,1 2 3,V5 K1_NC5 K1_NO5,Relocated COM NC NO after retiring raw starter. 3k9 to PGND on each throw
+S9673,D2F-01F-D3,1 2 3,V5 K2_NC5 K2_NO5,Separate guarded plunger. 3k9 to PGND on each throw
+UKEN,SN74LVC1G11DCKR,1 2 3 4 5 6,K1_NO PGND K2_NO KEY_HW V3V3 SOURCE_OK,Hard source permission from two positive throws and independent local rail and contact proof
+UDE,SN74LVC1G11DCKR,1 2 3 4 5 6,KEY_HW PGND DE_REQ CLK_DE V3V3 CHAIN_HW,Independent hard withdrawal plus 4k7 DE pulldown
+U1801,ISO1452DWR,1 2 3 4 5 6 7 8,V3V3 PGND CLK_RX PGND CLK_DE CLK_D NC PGND,RX always enabled. 4k7 D pulldown. RX high is never proof
+U1801,ISO1452DWR,9 10 11 12 13 14 15 16,CLK_R_ISO NC TX_Y TX_Z CLK_B CLK_A CLK_R_ISO ISO5,Full duplex. Never parallel Y/Z onto A/B at a station
+U707,ISO1042DWR,1 2 3 4 5 6 7 8,V3V3 PGND FDCAN_TX NC FDCAN_RX NC NC PGND,Replace old 8-pin TCAN. Rewire local bypasses
+U707,ISO1042DWR,9 10 11 12 13 14 15 16,CLK_R_ISO CLK_R_ISO ISO5 CANL CANH NC CLK_R_ISO ISO5,J7402.1 and J7403.1 remain CANL and CANH
+UISO,EC2SA-12S05N,1 2 3 6 7,PGND V12_LOCAL NC ISO5 CLK_R_ISO,Open control enabled from protected 12 V only. No shared positive
+UWIN,TLV6700DDCR,1 2 3 4 5 6,WINDOW_OK_ISO CLK_R_ISO ISO_UV ISO_OV ISO5 WINDOW_OK_ISO,Local ISO5 window open-drain outputs pulled high in valid range
+URET,TLV6700DDCR,1 2 3 4 5 6,WINDOW_OK_ISO CLK_R_ISO C1_UV C1_OV ISO5 WINDOW_OK_ISO,Optional C1 proof window shares inhibit. Floating side only
+J1801,station A,C1 C2 C3 C4,REF_TEST CLK_A CLK_B CLK_R_ISO,Pin 1 former shared supply now current-limited proof only
+J1802,station B,C1 C2 C3 C4,REF_TEST CLK_A CLK_B CLK_R_ISO,No C1 feed to either transceiver
+J9105A,43025-1200,S1 S2 S3 S4 S5 S6 S7 S8 S9 S10 S11 S12,CANH CANL RUN_A_P RUN_A_N RUN_B_P RUN_B_N HEALTH_F_A HEALTH_R DOCK_F_A DOCK_R NC NC,S11 and S12 insulating clearance to mating pins. No terminals
+J9105B,43020-1200,S1 S2 S3 S4 S5 S6 S7 S8 S9 S10 S11 S12,CANH CANL RUN_A_P RUN_A_N RUN_B_P RUN_B_N HEALTH_F_B HEALTH_R DOCK_F_B DOCK_R TX_Y TX_Z,Pass S7 and S9 through separate contacts. S11 and S12 local to B only
+J9107,cap 43025-1200,S1 S2 S3 S4 S5 S6 S7 S8 S9 S10 S11 S12,CANH CANL NC NC NC NC NC NC NC NC CLK_A CLK_B,120R CAN. Local S11 to C2 and S12 to C3 with 120R clock
+J1803,cap landing,C1 C2 C3 C4,NC CLK_A CLK_B NC,Flush dielectric over C1 and C4
+J9106,inverter 43020-1200,S1 S2 S3 S4 S5 S6 S7 S8 S9 S10 S11 S12,CANH CANL RUN_A_P RUN_A_N RUN_B_P RUN_B_N HEALTH_F_A HEALTH_R DOCK_F_A DOCK_R NC NC,120R CAN. S7 and S9 via stop contacts to 2k2 and 3k32. Isolated endpoint
+JINV,inverter spring,C1 C2 C3 C4,REF_TEST CLK_A CLK_B CLK_R_ISO,120R clock. 330R C1 to C4. C4 also isolated CAN return. No early data
+KREF,VO14642AABTR,1 2 3 4 5 6,REF_LED PGND NC REF_LIMIT NC ISO5,470R from KEY_HW to LED. Floating switch from ISO5 via 330R REF_LIMIT to C1
+QLED,BSS138,1 2 3,WINDOW_OK_ISO CLK_R_ISO LED_RETURN,47k from ISO5 to wired window. Verify all brownout states
+ULINK,VO617A-4,1 2 3 4,LED_ISO LED_RETURN LINK_OK V3V3,470R ISO5 feed to LED. 4k7 PGND at emitter. Verify CTR and withdrawal
