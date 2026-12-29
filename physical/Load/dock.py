@@ -4,8 +4,8 @@ from carrier import carrier
 from interlocks import guards
 from schurter import socket as fecsocket,hole as fechole
 
-FEC=V(-79,67,71)
-STOP=V(-79.,145.,44.5)
+FEC=V(-79.50,64.5,74)
+STOP=V(-78.35,100.75,39.)
 CANOPY='Control deck'
 SUPPORT='Dock hardware'
 
@@ -34,7 +34,7 @@ def stop():
               cyl(5,(0,d*11,-31),-3.*Z),BRASS,'alloy',PURCHASE,'Included with ZBE102')
     m.add('S9150','ZBE102 · one NC block',block1,BLACK,'contact block',PURCHASE,
           'ZBE102',origin='ZBE102 p5')
-    return Model('Operator').merge(m,v=STOP)
+    return Model('Operator').merge(m,basis=(STOP,X,Z,-Y))
 
 def fuse(draw=0.):
     return Model('Fuse').merge(fecsocket('2101',panel_t=1.5,draw=draw,
@@ -42,10 +42,10 @@ def fuse(draw=0.):
 
 def deck():
     m=Model('Dock fittings',CANOPY)
-    ringpanel=lever_plate(-96.5,118,43,35,54,1.5,3.)
-    ringpanel=bore(ringpanel,cyl(22.5,STOP-2.*Z,3.*Z))
+    ringpanel=lever_plate(-94.75,100.75,13.,32.,1.5,52.,3.,Y)
+    ringpanel=bore(ringpanel,cyl(22.5,STOP-Y,3.*Y))
     m.add('OperatorPanel','Recessed 22.5 punched deck',ringpanel,AL,CASE,LASER,'LD-11')
-    front=lever_plate(-96.5,67.,56.,34.,1.5,29.,2.,Y)
+    front=lever_plate(-96.,64.5,60.,33.,1.5,25.8,2.,Y)
     front=bore(front,shift(fechole(1.5),FEC))
     m.add('FusePanel','Service panel · FEC single flat',front,AL,CASE,LASER,'LD-12')
     return m

@@ -21,7 +21,7 @@ def slide(m,ref):
     # Bounding prism of the installed rear shoulder and tool zone outside
     # the head. Reject even if a check at the fully seated position passes.
     if ref=='S90007':
-        volume=block(-29.5,69.9,2.,.7,81.5,32.)
+        volume=block(b[0].x+32.25,69.9,2.,.7,81.5,32.)
     else:
         volume=block(-57.,69.9,67.6,-27.,76.,140.)
     for p in m.items.values():

@@ -56,13 +56,14 @@ def carrier():
     for p in WIRING[:11]:
         y,z=terminal(p)
         tray=bore(tray,cyl(1.75,(-9,y,z),3*X))
-        grip=bore(grip,cyl(1.12,(-7.2,y,z),2.4*X))
+        d=1.46 if p['Ref']=='W8' else 1.15
+        grip=bore(grip,cyl(d,(-7.2,y,z),2.4*X))
     # Two wraps at the RC lands, independent of the signal exit.
     tail=block(-7,176.4,15.8,-1.63,185.1,18.2)
     tray=union(tray,block(-8.5,176,15.8,-7,185.5,18.2))
     for p in WIRING[11:]:
         y,z=terminal(p)
-        tail=bore(tail,cyl(1.12,(-2.32,y,15.5),3.*Z))
+        tail=bore(tail,cyl(1.15,(-2.32,y,15.5),3.*Z))
     m.add('RearFrame','Dielectric perimeter capture',tray,BLUE,GF,CUT,'LD-08')
     m.add('SignalGrip','Eleven tails · isolated comb',grip,BLACK,'VMQ 60A',CUT,'LD-09')
     m.add('RemoteGrip','Independent RC clamp',tail,SKIRT,'VMQ 60A',CUT,'LD-10')

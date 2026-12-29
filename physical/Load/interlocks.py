@@ -8,7 +8,7 @@ from loadkit import *
 # Local U across face, V from head to gland, W outward. The seated front
 # slot centre is 7.5 from the top. Bodies mount on their rear surfaces W=0.
 FRAMES={
-    'S90007':(V(-61.75,67.5,17),-Z, Y,X),
+    'S90007':(V(-58.5,67.5,17),-Z, Y,X),
     'S90008':(V(-42,67.5,35.35), X,Y,Z)}
 NAMES={'S90007':SEAT,'S90008':LOCK}
 SWITCH_SOURCE='Omron D4NS/D4NS-SK pp7, 10, 12, 13'
@@ -17,8 +17,8 @@ INSERTION=45.25
 KEY_REAR=INSERTION+4.5
 KEY_FACE=KEY_REAR-17.5
 TIP=KEY_FACE-28.
-GLAND=23.
-STEM=8.
+GLAND=24.5
+STEM=9.
 
 def body():
     """One-conduit 1BF. Unused 21 and 22 remain internal."""
@@ -53,10 +53,11 @@ def body():
     body=union(cyl(20.4,(0,96-STEM,14.2),STEM*Y),
                regular(24,(0,96,14.2),5*Y),cyl(22,(0,101,14.2),(GLAND-5)*Y),
                regular(24,(0,96+GLAND-11,14.2),9*Y))
+    body=body.common(cyl(26.5,(0,85,14.2),40*Y))
     body=bore(body,cyl(6.3,(0,85,14.2),40*Y))
     m.add('Gland','Pg13.5 · non-metallic gland',body,SKIRT,NYLON,PURCHASE,
           '53015030',origin='LAPP SKINTOP ST PG 13.5',
-          note='SW24. Confirm 23 projection and 8 threaded on receipt')
+          note='SW24. C33.5 assembly gauge. D9 thread. Verify at installed torque')
     return m
 
 def key():
@@ -90,10 +91,10 @@ def actuators():
     m.add('LockBoss','Tapped lock-key block',rib,AL,SS,CUT,'LD-01',role='lift')
     # Offset to Y75, forward of the carrier, so the D4DS tail can travel. Split
     # datum at the two arms. The key and bolts remain on this plate.
-    arm=union(block(-2.5,138,3,1,157,32),block(-15.,153.5,3,1,157,32),
-              block(-16,76.,3,-11,157.,32),block(-25.,76.,3,-11,81.5,32))
+    arm=union(block(-2.5,138,3,1,157,32),block(-12.,153.5,3,1,157,32),
+              block(-12.75,76.,3,-7.75,157.,32),block(-21.75,76.,3,-7.75,81.5,32))
     for z in (9.5,24.5):
-        arm=bore(arm,cyl(4,(-16.5,75.9,z),7.*Y))
+        arm=bore(arm,cyl(4,(-13.25,75.9,z),7.*Y))
     for z in (11,27):
         p=V(-2.5,145,z)
         arm=bore(arm,cs(3.3,6.75,p-.05*X,4*X))
