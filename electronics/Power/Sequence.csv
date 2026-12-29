@@ -207,14 +207,14 @@ short Q90010,fault trial,OUT_F,HV_LOCAL,1,Conducting fault exposed. No clearing 
 open R414,hypothetical active,PORT_P,L_IN,0,With relay open no route may bypass the series resistor,HOLD
 open R503,hypothetical active,OUT_F,HV_LOCAL,0,With relay open no route may bypass the series resistor,HOLD
 open R504,hypothetical active,OUT_F,HV_LOCAL,0,With relay open no route may bypass the series resistor,HOLD
-TEST low / JP401 R90188 R90190 R90198 R97700 R97701 R97702,K402 closed,L_IN,PGND,0,Pulse branch only. Healthy high-side devices cannot drain storage backward,HOLD
-TEST low / JP401 R90188 R90190 R90198 R97700 R97701 R97702,K402 closed,PORT_P,PGND,0,Pulse branch only. Healthy high-side devices cannot drain storage backward,HOLD
-TEST low / JP401 R90188 R90190 R90198 R97700 R97701 R97702,K402 closed,HV_LOCAL,PGND,0,Pulse branch only. Healthy high-side devices cannot drain storage backward,HOLD
-TEST low / JP401 R90188 R90190 R90198 R97700 R97701 R97702,K402 closed,OUT_F,PGND,0,Pulse branch only. Healthy high-side devices cannot drain storage backward,HOLD
-TEST high / JP401 R90188 R90190 R90198 R97700 R97701 R97702,K402 closed,L_IN,PGND,0,Pulse branch only. Healthy high-side devices cannot drain storage backward,HOLD
-TEST high / JP401 R90188 R90190 R90198 R97700 R97701 R97702,K402 closed,PORT_P,PGND,0,Pulse branch only. Healthy high-side devices cannot drain storage backward,HOLD
-TEST high / JP401 R90188 R90190 R90198 R97700 R97701 R97702,K402 closed,HV_LOCAL,PGND,0,Pulse branch only. Healthy high-side devices cannot drain storage backward,HOLD
-TEST high / JP401 R90188 R90190 R90198 R97700 R97701 R97702,K402 closed,OUT_F,PGND,0,Pulse branch only. Healthy high-side devices cannot drain storage backward,HOLD
+TEST low / JP401 R90188 R90190 R90198 R91701 R97700 R97701 R97702,K402 closed,L_IN,PGND,0,Pulse branch only. Healthy high-side devices cannot drain storage backward,HOLD
+TEST low / JP401 R90188 R90190 R90198 R91701 R97700 R97701 R97702,K402 closed,PORT_P,PGND,0,Pulse branch only. Healthy high-side devices cannot drain storage backward,HOLD
+TEST low / JP401 R90188 R90190 R90198 R91701 R97700 R97701 R97702,K402 closed,HV_LOCAL,PGND,0,Pulse branch only. Healthy high-side devices cannot drain storage backward,HOLD
+TEST low / JP401 R90188 R90190 R90198 R91701 R97700 R97701 R97702,K402 closed,OUT_F,PGND,0,Pulse branch only. Healthy high-side devices cannot drain storage backward,HOLD
+TEST high / JP401 R90188 R90190 R90198 R91701 R97700 R97701 R97702,K402 closed,L_IN,PGND,0,Pulse branch only. Healthy high-side devices cannot drain storage backward,HOLD
+TEST high / JP401 R90188 R90190 R90198 R91701 R97700 R97701 R97702,K402 closed,PORT_P,PGND,0,Pulse branch only. Healthy high-side devices cannot drain storage backward,HOLD
+TEST high / JP401 R90188 R90190 R90198 R91701 R97700 R97701 R97702,K402 closed,HV_LOCAL,PGND,0,Pulse branch only. Healthy high-side devices cannot drain storage backward,HOLD
+TEST high / JP401 R90188 R90190 R90198 R91701 R97700 R97701 R97702,K402 closed,OUT_F,PGND,0,Pulse branch only. Healthy high-side devices cannot drain storage backward,HOLD
 TEST low / R97702,K402 closed,L_IN,PGND,0,Pulse branch only. Healthy high-side devices cannot drain storage backward,HOLD
 TEST low / R97702,K402 closed,PORT_P,PGND,0,Pulse branch only. Healthy high-side devices cannot drain storage backward,HOLD
 TEST low / R97702,K402 closed,HV_LOCAL,PGND,0,Pulse branch only. Healthy high-side devices cannot drain storage backward,HOLD

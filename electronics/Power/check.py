@@ -45,7 +45,7 @@ def record(name, header, rows, write):
 def capture(tmp):
     ids = []
     sheets = sorted(HERE.glob('*.kicad_sch'))
-    assert len(sheets) == 9
+    assert len(sheets) == 10
     boost = (HERE/"Boost.kicad_sch").read_text()
     assert "125 A × duty" in boost and "20 kHz   /   ISETD" in boost
     assert " = 25 A × duty" not in boost and "10.5 V nominal" not in boost
@@ -87,6 +87,7 @@ def contract(previous):
     expected = {ref: pins(row['pins']) for ref, row in previous.items()
                 if not re.match(r'^[A-Z]+78', ref) and ref not in excluded}
     additions = '''
+    J570 BIAS_OK
     J573 EN_REQ_IN
     J576 CMD_DIG
     R611 CMD_DIG ISETD
@@ -186,6 +187,17 @@ def verify_control(tmp):
     assert ctrl['U701','42']==ctrl['R8220','1']=='CMD_PWM'
     assert ctrl['J673','1']=='EN_PWM' and ctrl['J676','1']=='CMD_DIG'
     assert ctrl['U1802','67']=='CMD_DIG'
+    # U8200 is the only source. Permit FPGA pad reassignment but reject a return
+    # wire without an input, an active Control drive or a missing pull-down.
+    assert 'V10_AUX' not in ctrl.values() and not {'R91701', 'U8200', 'U8201'} & {r for r,p in ctrl}
+    assert ctrl['U1850','4']==ctrl['J683','1']=='MR_OK'
+    assert ctrl['J670','1']==ctrl['R8207','1']=='BIAS_OK' and 'R8207' not in locks
+    status = [(n.get('ref'), n.get('pintype')) for net in doc.findall('nets/net')
+              if normal(net.get('name'))=='BIAS_OK' for n in net.findall('node')]
+    assert status.count(('U1802','input'))==1 and all(t in ('passive', 'input') for r,t in status)
+    assert ctrl['J671','1']==ctrl['R8207','2']=='PGND'
+    assert doc.findtext("components/comp[@ref='R8207']/value")=='10K 1%'
+    assert doc.findtext("components/comp[@ref='U1850']/value")=='SN74AHCT1G126DBVR'
     # The load and acquisition calculations use these live C2 paths.
     assert ctrl['U530','7'] == ctrl['U531','3'] == ctrl['U8401','5'] == 'POST_I'
     assert ctrl['R1962','1']=='TEST_DRIVE'
@@ -218,8 +230,13 @@ def critical_values(catalog):
                     R415='RH0505R600FE02', U415='UCC27511ADBVR',
                     Q415='BSC035N10NS5ATMA1', D415='SMBJ48A-E3/52',
                     F9671='0451006.MRL', F9673='0451002.MRL', R502='WSK25125L000DEA', R9670='WSK25122L000DEA',
+                    U8200='TPS3700DDCR', U8201='TPS552892RYQR', L91701='XAL7070-472ME',
+                    R8206='RC0603FR-072K2L', R91702='RC0603FR-074K7L',
+                    R91705='PLT0603Z9421LST1', R91706='PLT0603Z1201LST1',
+                    R8203='PLT0603Z1622LST1', R8204='RT0603BRD0778R7L', R8205='RT0603BRD07590RL',
                     U5801='INA241A3IDDFR', U5802='INA241A3IDDFR', U5803='TLV9024PWR')
     for keys, sku in [
+        ('C91706 C91707 C91708 C91710 C91711 C91712 C91713', 'GRM32ER71E226KE15L'),
         ('R591 R592', 'CSS4J-4026R-1L00F'), ('R571 R572 R671 R672', 'RC0603FR-071RL'),
         ('R528 R628','RT0603BRD07976RL'), ('C516 C616','C1206C683K5RACTU'),
         ('C517 C520','C0603C201J5GACTU'), ('C521 C621','C0805C474K3RACTU'),
@@ -286,7 +303,7 @@ def main(write, peers):
     draw.write_or_check(draw.outputs(), True)
     with tempfile.TemporaryDirectory() as folder:
         doc, bom, gap = capture(Path(folder))
-    assert len(doc.findall("design/sheet")) == 9
+    assert len(doc.findall("design/sheet")) == 10
     old = {r['reference']:r for r in read(EL/'Parts.csv') if r['board']=='Power'}
     components = {c.get('ref'):c for c in doc.findall('components/comp')}
     actual, probes = cross_probe(doc, components)
@@ -299,6 +316,10 @@ def main(write, peers):
     assert not selected('exclude_from_board')
     omitted = selected('dnp')
     assert omitted==DNP
+    assert components['R91701'].findtext('value')=='4K7'
+    assert components['R91701'].findtext('fields/field[@name="MPN"]')=='RC0603FR-074K7L'
+    for pin in ('1', '6'):
+        assert doc.find(f"nets/net/node[@ref='U8200'][@pin='{pin}']").get("pintype")=='open_collector'
     catalog = {r["Reference"]: r for r in bom}
     assert len(catalog)==len(bom)
     assert set(catalog)==set(actual)-selected('exclude_from_bom')-omitted

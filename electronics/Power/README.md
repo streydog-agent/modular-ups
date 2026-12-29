@@ -1,14 +1,16 @@
 # C1 · battery station Power
 
-**Engineering schematic · inhibited · HOLD.** Follow the top row from the battery shunt through K402, the two boost phases and K501 to the shared bus. Either end can supply the 12 V converter. The [Control board](../Control/README.md) returns logic and gate power and commands the switches.
+**Engineering schematic · inhibited · HOLD.** Follow the top row from the battery shunt through K402, the two boost phases and K501 to the shared bus. Either end can supply the 12 V converter. Power derives the 10.62 V gate rail locally. The [Control board](../Control/README.md) returns logic power and commands the switches.
 
-**[Electrical block diagram and component index](Blocks.pdf)** · [Editable Inkscape drawing](Overview.svg) · [Power schematic](../drawings/Power-Schematic.pdf)
+**[Power schematic](../drawings/Power-Schematic.pdf)** · [Gate supply on sheet 10](GateBias.kicad_sch) · [Feedback and enable margins](Limits.md#local-gate-supply)
+
+**Earlier diagram at `469d96c`** · [Electrical block diagram and component index](Blocks.pdf) · [Editable Inkscape drawing](Overview.svg). These files still show gate power arriving on J570. The current [pair contract](../../docs/relay-pairs.csv) uses that land for low-voltage BIAS_OK in the opposite direction. Do not mix revisions.
 
 [![Power board battery and bus paths, supplies, drive commands, trips and measurements](Overview.svg)](Blocks.pdf)
 
 Select a colored block in the PDF to open its detail sheet. A covers supplies and returns, B relays and precharge, C conversion and storage, D commands and trips, and E measurements and the battery test. The last two pages link each reference group to its diagram. Page numbers beside block names refer to the [KiCad sheets](../drawings/Power-Schematic.pdf). Red dashes mark vetoes. Dots mark junctions. Signals grouped on an arrow have separate conductors.
 
-The [source](Overview.svg) has eight pages in Inkscape 1.4. Browsers show the overview. Self-review against the KiCad 9 export at `58b26a2` assigned all 280 [live references](Population.csv) once across 53 blocks. These include 220 board parts, four chassis resistors, 49 lands including probes and mounts, and seven open links. The [comparison](Netlist.csv) also lists 57 removed references. Keep those out of the index. When updating the map, check the [pin nets](Pins.csv), [39 terminals](Endpoints.csv) and [31 Control connections](../../docs/relay-pairs.csv).
+The eight-page [source](Overview.svg) indexed 280 references across 53 blocks at `58b26a2`. The [current schematic](Population.csv) has 312 references including 248 board parts, four chassis resistors, 52 lands including probes and mounts, and eight open links. The [comparison](Netlist.csv) also lists 57 removed references. Keep those out of the index. When updating the map, check the [pin nets](Pins.csv), [39 terminals](Endpoints.csv) and [31 Control connections](../../docs/relay-pairs.csv).
 
 ## Schematic sheets
 
@@ -24,8 +26,9 @@ See the [relay architecture](../../docs/relay-450.md) and open [Power.kicad_sch]
 | 7 IsolatedDrive | Two independent floating gate drives for the resistor paths only. |
 | 8 Coils | Default-off low-side drivers and coil returns for K402 and K501. |
 | 9 Voltage | Four matched-ratio channels to Control for battery, input, storage and P1. |
+| 10 GateBias | U8201 feeds U501 and the loss clamp. U8200 returns voltage status to Control via J570. |
 
-**Keep seven physical openings.** JP401 interrupts the converter feed after both input branches. R97700 inhibits remote ON. R97702 blocks the battery load pulse. R97701 and R90188 interrupt the two winding requests. R90190 and R90198 interrupt the two resistor-switch commands. Both field sources can still energize BRICK_IN and sense circuits. All existing Control inhibits remain in force. No link population, fabrication, powered test or firmware release.
+**Keep eight physical openings.** R91701 inhibits gate bias. JP401 interrupts the converter feed after both input branches. R97700 inhibits remote ON. R97702 blocks the battery load pulse. R97701 and R90188 interrupt the two winding requests. R90190 and R90198 interrupt the two resistor-switch commands. Both field sources can still energize BRICK_IN and sense circuits. All existing Control inhibits remain in force. No link population, fabrication, powered test or firmware release.
 
 ## Schematics and evidence
 

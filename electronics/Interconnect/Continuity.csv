@@ -62,8 +62,8 @@ S01,isolated tap K90070,separate,No bypass around open pole,HOLD
 S01,isolated tap K90071,separate,No bypass around open pole,HOLD
 S01,fold TX11,separate,Physical cap only,HOLD
 S01,fold TX12,separate,Physical cap only,HOLD
-S01,isolated Control.J1801.4,separate,C4 or CAN cannot substitute for P2,HOLD
-S01,isolated Control.J7402.1,separate,C4 or CAN cannot substitute for P2,HOLD
+S01,no copper bond Control.J1801.4,separate,No direct copper return. Bus pin clamps not modeled,HOLD
+S01,no copper bond Control.J7402.1,separate,No direct copper return. Bus pin clamps not modeled,HOLD
 S01,P R10106.2,joined,Insulated lead through its assigned contact,HOLD
 S01,P isolated R10106.2,separate,No direct post or force-to-sense copper,HOLD
 S01,open R10106.2,separate,No alternate lead around open contact,HOLD
@@ -87,11 +87,11 @@ S01,missing F1101,separate,No route around either FEC,HOLD
 S01,unlatch S90071,separate,Single series break upstream of the end code,HOLD
 S01,unlatch S90072,separate,Single series break upstream of the end code,HOLD
 S01,sever JA9105.P2,separate,Physical open even at zero instantaneous current,HOLD
-S01,line short with JA9105.P2,separate,"All S and C contacts cross-shorted, no PGND bypass",HOLD
+S01,line short with JA9105.P2,separate,No metallic bypass with line pins shorted. IC fault currents unmodeled,HOLD
 S01,sever W9602,separate,Physical open even at zero instantaneous current,HOLD
-S01,line short with W9602,separate,"All S and C contacts cross-shorted, no PGND bypass",HOLD
+S01,line short with W9602,separate,No metallic bypass with line pins shorted. IC fault currents unmodeled,HOLD
 S01,sever W9603,separate,Physical open even at zero instantaneous current,HOLD
-S01,line short with W9603,separate,"All S and C contacts cross-shorted, no PGND bypass",HOLD
+S01,line short with W9603,separate,No metallic bypass with line pins shorted. IC fault currents unmodeled,HOLD
 S01,sever J1801.C4,separate,Physical open even at zero instantaneous current,HOLD
 S02,positive,joined,BT101.1 to Power.J7840.1,HOLD
 S02,negative,joined,BT101.2 to Power.J7841.1,HOLD
@@ -123,8 +123,8 @@ S02,isolated tap K90070,separate,No bypass around open pole,HOLD
 S02,isolated tap K90071,separate,No bypass around open pole,HOLD
 S02,fold TX11,separate,Physical cap only,HOLD
 S02,fold TX12,separate,Physical cap only,HOLD
-S02,isolated Control.J1801.4,separate,C4 or CAN cannot substitute for P2,HOLD
-S02,isolated Control.J7402.1,separate,C4 or CAN cannot substitute for P2,HOLD
+S02,no copper bond Control.J1801.4,separate,No direct copper return. Bus pin clamps not modeled,HOLD
+S02,no copper bond Control.J7402.1,separate,No direct copper return. Bus pin clamps not modeled,HOLD
 S02,P R10106.2,joined,Insulated lead through its assigned contact,HOLD
 S02,P isolated R10106.2,separate,No direct post or force-to-sense copper,HOLD
 S02,open R10106.2,separate,No alternate lead around open contact,HOLD
@@ -148,11 +148,11 @@ S02,missing F1101,separate,No route around either FEC,HOLD
 S02,unlatch S90071,separate,Single series break upstream of the end code,HOLD
 S02,unlatch S90072,separate,Single series break upstream of the end code,HOLD
 S02,sever JA9105.P2,separate,Physical open even at zero instantaneous current,HOLD
-S02,line short with JA9105.P2,separate,"All S and C contacts cross-shorted, no PGND bypass",HOLD
+S02,line short with JA9105.P2,separate,No metallic bypass with line pins shorted. IC fault currents unmodeled,HOLD
 S02,sever W9602,separate,Physical open even at zero instantaneous current,HOLD
-S02,line short with W9602,separate,"All S and C contacts cross-shorted, no PGND bypass",HOLD
+S02,line short with W9602,separate,No metallic bypass with line pins shorted. IC fault currents unmodeled,HOLD
 S02,sever W9603,separate,Physical open even at zero instantaneous current,HOLD
-S02,line short with W9603,separate,"All S and C contacts cross-shorted, no PGND bypass",HOLD
+S02,line short with W9603,separate,No metallic bypass with line pins shorted. IC fault currents unmodeled,HOLD
 S02,sever J1801.C4,separate,Physical open even at zero instantaneous current,HOLD
 S03,positive,joined,BT101.1 to Power.J7840.1,HOLD
 S03,negative,joined,BT101.2 to Power.J7841.1,HOLD
@@ -184,8 +184,8 @@ S03,isolated tap K90070,separate,No bypass around open pole,HOLD
 S03,isolated tap K90071,separate,No bypass around open pole,HOLD
 S03,fold TX11,joined,Physical cap only,HOLD
 S03,fold TX12,joined,Physical cap only,HOLD
-S03,isolated Control.J1801.4,separate,C4 or CAN cannot substitute for P2,HOLD
-S03,isolated Control.J7402.1,separate,C4 or CAN cannot substitute for P2,HOLD
+S03,no copper bond Control.J1801.4,separate,No direct copper return. Bus pin clamps not modeled,HOLD
+S03,no copper bond Control.J7402.1,separate,No direct copper return. Bus pin clamps not modeled,HOLD
 S03,P R10106.2,joined,Insulated lead through its assigned contact,HOLD
 S03,P isolated R10106.2,separate,No direct post or force-to-sense copper,HOLD
 S03,open R10106.2,separate,No alternate lead around open contact,HOLD
@@ -209,11 +209,11 @@ S03,missing F1101,separate,No route around either FEC,HOLD
 S03,unlatch S90071,separate,Single series break upstream of the end code,HOLD
 S03,unlatch S90072,separate,Single series break upstream of the end code,HOLD
 S03,sever JA9105.P2,separate,Physical open even at zero instantaneous current,HOLD
-S03,line short with JA9105.P2,separate,"All S and C contacts cross-shorted, no PGND bypass",HOLD
+S03,line short with JA9105.P2,separate,No metallic bypass with line pins shorted. IC fault currents unmodeled,HOLD
 S03,sever W9602,separate,Physical open even at zero instantaneous current,HOLD
-S03,line short with W9602,separate,"All S and C contacts cross-shorted, no PGND bypass",HOLD
+S03,line short with W9602,separate,No metallic bypass with line pins shorted. IC fault currents unmodeled,HOLD
 S03,sever W9603,separate,Physical open even at zero instantaneous current,HOLD
-S03,line short with W9603,separate,"All S and C contacts cross-shorted, no PGND bypass",HOLD
+S03,line short with W9603,separate,No metallic bypass with line pins shorted. IC fault currents unmodeled,HOLD
 S03,sever J1801.C4,separate,Physical open even at zero instantaneous current,HOLD
 S01,live neighbor P1,joined,P1 is live up to K501 and branch fuse,HOLD
 S01,open output,separate,No permanent copper bypass around K501,HOLD
@@ -304,15 +304,15 @@ excluded,no outside bonds,separate,Separated P2 at site 2,HOLD
 excluded,two charger returns,joined,"Unsafe bypass, isolation is a mandatory premise",HOLD
 excluded,open JA9105.P2 and 0 C4 grounds,separate,No parallel copper with fewer than two bonds,HOLD
 excluded,open JA9105.P2 and 1 C4 grounds,separate,No parallel copper with fewer than two bonds,HOLD
-excluded,open JA9105.P2 and 2 C4 grounds,joined,Station return now runs through the signal reference,HOLD
+excluded,open JA9105.P2 and 2 C4 grounds,joined,Station return now runs through the C4 spare,HOLD
 excluded,clock conductors remain with open JA9105.P2,joined,Differential pair continuity cannot certify either return,HOLD
 excluded,open W9603 and 0 C4 grounds,separate,No parallel copper with fewer than two bonds,HOLD
 excluded,open W9603 and 1 C4 grounds,separate,No parallel copper with fewer than two bonds,HOLD
-excluded,open W9603 and 2 C4 grounds,joined,Station return now runs through the signal reference,HOLD
+excluded,open W9603 and 2 C4 grounds,joined,Station return now runs through the C4 spare,HOLD
 excluded,clock conductors remain with open W9603,joined,Differential pair continuity cannot certify either return,HOLD
 excluded,open J1801.C4 and 0 C4 grounds,separate,No parallel copper with fewer than two bonds,HOLD
 excluded,open J1801.C4 and 1 C4 grounds,separate,No parallel copper with fewer than two bonds,HOLD
-excluded,open J1801.C4 and 2 C4 grounds,joined,Broken clock reference now returns through P2,HOLD
+excluded,open J1801.C4 and 2 C4 grounds,joined,Broken spare C4 bypasses gap via two P2 faults,HOLD
 excluded,clock conductors remain with open J1801.C4,joined,Differential pair continuity cannot certify either return,HOLD
 legacy,JA_Key registered,separate,Registered stop trial only. Bare inserts remain hazardous,HOLD
 legacy,JA_Key rotated,separate,Registered stop trial only. Bare inserts remain hazardous,HOLD

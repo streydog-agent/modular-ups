@@ -79,17 +79,18 @@ def main(write):
             ("Inverter","J9106.S9","INTERLOCK"),("Inverter","R9115.2","P2"),
             ("Inverter","U9122.1","LOAD_RET"),("Inverter","U9122.3","P2"),
             ("Inverter","S90008.12","STOP"),("Inverter","R2207.2","P2"),
-            ("Control","U1881.5","V3V3_LOCAL"),("Control","U1881.3","RAILS_OK"),
+            ("Control","U1802.42","V3V3_LOCAL"),("Control","U1802.18","RAILS_OK"),
             ("Control","U1856.6","PGND"),("Control","F1401.2","V12_LOCAL"),
-            ("Control","R31319.2","CLIPS_SEATED"),("Control","U31003.5","N_T"),
+            ("Control","R31319.2","P_WINDOW_OK"),("Control","U31003.5","N_T"),
             ("Control","U31003.10","P_T"),("Control","R31115.1","P_COM"),
-            ("Control","U31210.6","V3V3_LOCAL"),("Control","J1401.1","PGND"),
+            ("Control","U1802.34","V3V3_LOCAL"),("Control","J1401.1","PGND"),
             ("Interconnect","B1401.3","TACH"),("Interconnect","B1401.4","MOTOR"),
             ("Interconnect","S9400.21","WET"),("Interconnect","W9603.1","P1"),
             ("Interconnect","W9602.1","LOAD_RET"),("Interconnect","J1801.C4","P2"),
             ("Interconnect","J110.1","CLIP_P_TH"),("Interconnect","R10106.1","POST_P"),
             ("Interconnect","R10117.2","TOOTH_N"),("Interconnect","J103.9","P_T"),
-            ("Control","R1813.1","ISO5"),("Control","U1815.2","PGND"),
+            ("Control","U707.7","CANL"),("Control","R90101.2","PGND"),
+            ("Control","J1801.1","V5_LOCAL"),("Control","J1802.4","PGND"),
             ("Interconnect","R1802.1","END_H"),("Inverter","R2205.1","CLK_A")]:
         trial={**native,unit:{**native[unit],pin:wrong}}
         try:

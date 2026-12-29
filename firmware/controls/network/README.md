@@ -1,10 +1,10 @@
 # CAN FD, cold commissioning and pilot transfer
 
-**Distributed station.** [Distributed.csv](Distributed.csv) checks 57 terminals including U701 PA11/PA12, U707 ISO1042DWR pins 5/3 and 13/12, the isolated reference and power supply, clock and enable gate. The current [Control](../../../electronics/Control/README.md) and [Interconnect](../../../electronics/Interconnect/README.md) schematics govern. Validate assembled cable propagation, bit timing, common-mode excursions, traffic under load, dark nodes and error handling before use.
+**Distributed station.** [Distributed.csv](Distributed.csv) checks 56 terminals including U701 PA11/PA12, U707 TCAN1042HGVDRQ1 pins 4/1 and 7/6, local 5 V supply, 3.3 V I/O, THVD1452 reference clock and U1802 enable. Both interfaces share P2. The current [Control](../../../electronics/Control/README.md) and [Interconnect](../../../electronics/Interconnect/README.md) schematics govern. Validate assembled cable propagation, bit timing, common-mode excursions, traffic under load, dark nodes and error handling before use.
 
 ## Historical central and shared-rail comparison
 
-The older Terminals.csv, TCAN and timing sections below replay their [pinned board tables](../../../verification/fixtures/central/Control/README.md). Their timing results do not qualify the current isolated chain.
+The older Terminals.csv, TCAN and timing sections below replay their [pinned board tables](../../../verification/fixtures/central/Control/README.md). Their timing results do not qualify the current chain.
 
 **Decision scope.** The [current evidence rule](../../../docs/requirements.md#evidence-for-decisions) applies. Earlier trial values and verdicts below describe the modeled population. Derive operating limits and circuit choices from current evidence.
 

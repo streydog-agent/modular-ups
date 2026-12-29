@@ -196,8 +196,8 @@ for entry in rows(ROOT/"docs"/"relay-pairs.csv"):
     direction = {"in":"out","out":"in","return":"return","both":"both"}[entry["At_Power"]]
     dtype, off = "3V3 / PGND", "low"
     if index in ("670","671","674","681","683","684","6801","6802","6815","6816"):
-        dtype = {"670":"10V62","671":"10V62","6815":"12V","6816":"12V"}.get(index,"5V")+" / PGND"
-    if index in ("6801","6809","6815","670"):
+        dtype = {"670":"3V3","671":"3V3","6815":"12V","6816":"12V"}.get(index,"5V")+" / PGND"
+    if index in ("6801","6809","6815"):
         off="absent"
     if key.startswith("TP") or index.startswith("752") or index=="677":
         dtype, off = "Kelvin / analog", "invalid"

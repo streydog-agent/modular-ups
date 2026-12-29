@@ -62,13 +62,13 @@ def previous(b,write):
         elif i==71:
             action="Replace common post permission with local AUX_HOLD"
         elif i==72:
-            action="Replace cold clear by fresh qualified capture at U1852"
+            action="Replace cold clear by fresh qualified capture in U1802"
         elif i==76:
             action="Retire TAP_OK, use local supply checks"
         elif key not in terminals:
             action="No current external connection at this pad"
         elif i in (25,26):
-            action="Move to isolated U707 field side"
+            action="Move to shared-return U707 field side"
         elif 55<=i<=70:
             action="Demand positive local physical evidence or the signed C1 link"
         else:

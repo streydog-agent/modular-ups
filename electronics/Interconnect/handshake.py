@@ -61,7 +61,7 @@ def evaluate(native, docs, out):
         series(c,r,a,b)
     assert [c[f"U530.{k}"] for k in (5,7,8,10)]==["BR_I","POST_I","BR_I","POST_I"]
     assert [c[f"U531.{k}"] for k in (1,3,4)]==["FAST_TRIP","POST_I","PACK_SET"]
-    assert c["U1802.62"]=="JOIN_CMD" and c["U1923.12"]=="JOIN_REQ"
+    assert c["U1802.62"]=="JOIN_CMD" and c["U711.14"]=="JOIN_REQ"
     # Hypothetical closure budget. No positive arm or release is issued.
     rows=[]
     for mode,delta,err,move,r in product(("local","join"),(0,.02,.164,.8),(.025,.213),(.0,.060),(.005,.020,.080)):

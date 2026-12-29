@@ -19,6 +19,7 @@ Station,ARF_METAL,C3-FLEX-24,AWG24 copper cable allowance,mm,60,180,HOLD
 Station,B1401,9GA0412P6G001,12 V fan,ea,1,3,HOLD
 Station,BR_AGND,C3-FLEX-26,AWG26 copper cable allowance,mm,80,240,HOLD
 Station,BR_AUX_HOLD,C3-FLEX-26,AWG26 copper cable allowance,mm,80,240,HOLD
+Station,BR_BIAS_OK,C3-FLEX-22,AWG22 copper cable allowance,mm,80,240,HOLD
 Station,BR_CLEAR,C3-FLEX-24,AWG24 copper cable allowance,mm,90,270,HOLD
 Station,BR_CMD_DIG,C3-FLEX-26,AWG26 copper cable allowance,mm,80,240,HOLD
 Station,BR_EN_REQ_IN,C3-FLEX-26,AWG26 copper cable allowance,mm,80,240,HOLD
@@ -42,7 +43,6 @@ Station,BR_SYNCOUT,C3-FLEX-26,AWG26 copper cable allowance,mm,80,240,HOLD
 Station,BR_SYS5,C3-FLEX-22,AWG22 copper cable allowance,mm,80,240,HOLD
 Station,BR_TEST_REQ,C3-FLEX-26,AWG26 copper cable allowance,mm,80,240,HOLD
 Station,BR_UVLO_D,C3-FLEX-26,AWG26 copper cable allowance,mm,80,240,HOLD
-Station,BR_V10_AUX,C3-FLEX-22,AWG22 copper cable allowance,mm,80,240,HOLD
 Station,BR_V12_LOCAL,C3-FLEX-18,AWG18 copper cable allowance,mm,80,240,HOLD
 Station,BR_V3V3,C3-FLEX-22,AWG22 copper cable allowance,mm,80,240,HOLD
 Station,BR_VBUS_A,C3-FLEX-26,AWG26 copper cable allowance,mm,80,240,HOLD
@@ -123,11 +123,11 @@ Station,JBAT2 contact,261G3-LPBK,"PP silver open barrel, class K 10 AWG",ea,2,6,
 Station,JBAT2 red,1327FP,PP finger-proof housing for red high side,ea,1,3,HOLD
 Station,JBAT_N,C3-K10,AWG10 copper cable allowance,mm,85,255,HOLD
 Station,JBAT_P,C3-K10,AWG10 copper cable allowance,mm,85,255,HOLD
-Station,K1_NC5,C3-FLEX-24,AWG24 copper cable allowance,mm,90,270,HOLD
-Station,K1_NO5,C3-FLEX-24,AWG24 copper cable allowance,mm,90,270,HOLD
+Station,K1_NC,C3-FLEX-24,AWG24 copper cable allowance,mm,90,270,HOLD
+Station,K1_NO,C3-FLEX-24,AWG24 copper cable allowance,mm,90,270,HOLD
 Station,K1_WET,C3-FLEX-24,AWG24 copper cable allowance,mm,90,270,HOLD
-Station,K2_NC5,C3-FLEX-24,AWG24 copper cable allowance,mm,90,270,HOLD
-Station,K2_NO5,C3-FLEX-24,AWG24 copper cable allowance,mm,90,270,HOLD
+Station,K2_NC,C3-FLEX-24,AWG24 copper cable allowance,mm,90,270,HOLD
+Station,K2_NO,C3-FLEX-24,AWG24 copper cable allowance,mm,90,270,HOLD
 Station,K2_WET,C3-FLEX-24,AWG24 copper cable allowance,mm,90,270,HOLD
 Station,LOAD_EN,C3-FLEX-24,AWG24 copper cable allowance,mm,145,435,HOLD
 Station,LOAD_RET,C3-FLEX-24,AWG24 copper cable allowance,mm,145,435,HOLD

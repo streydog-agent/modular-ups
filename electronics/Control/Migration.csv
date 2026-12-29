@@ -12,7 +12,7 @@ C11,J561.1,PGND,Front.J561.1,-,-,"Move all L_IN force parts to Power, no Control
 C12,J562.1,L_IN,Power.J589.1,-,-,"Move all L_IN force parts to Power, no Control terminal",HOLD
 C13,J563.1,PGND,Power.J552.1,-,-,"Move all L_IN force parts to Power, no Control terminal",HOLD
 C14,J568.1,L_IN,Front.J568.1,-,-,"Move all L_IN force parts to Power, no Control terminal",HOLD
-C15,J670.1,V10_AUX,Power.J570.1,V10_AUX,Power.J570.1,Bind again at station level,HOLD
+C15,J670.1,V10_AUX,Power.J570.1,BIAS_OK,Power.J570.1,Bind again at station level,HOLD
 C16,J671.1,PGND,Power.J571.1,PGND,Power.J571.1,Bind again at station level,HOLD
 C17,J672.1,UVLO_D,Power.J572.1,UVLO_D,Power.J572.1,Bind again at station level,HOLD
 C18,J673.1,EN_PWM,Power.J573.1,EN_PWM,Power.J573.1,Bind again at station level,HOLD
@@ -22,8 +22,8 @@ C21,J676.1,CMD_DIG,Power.J576.1,CMD_DIG,Power.J576.1,Bind again at station level
 C22,J677.1,AGND,Power.J577.1,AGND,Power.J577.1,Bind again at station level,HOLD
 C23,J681.1,SYNCOUT,Power.J581.1,SYNCOUT,Power.J581.1,Bind again at station level,HOLD
 C24,J682.1,FAST_TRIP,Power.J582.1,FAST_TRIP,Power.J582.1,Bind again at station level,HOLD
-C25,J7402.1,CANL,Tee.J7402.1,CANL,Tee.S2,Move to isolated U707 field side,HOLD
-C26,J7403.1,CANH,Tee.J7403.1,CANH,Tee.S1,Move to isolated U707 field side,HOLD
+C25,J7402.1,CANL,Tee.J7402.1,CANL,Tee.S2,Move to shared-return U707 field side,HOLD
+C26,J7403.1,CANH,Tee.J7403.1,CANH,Tee.S1,Move to shared-return U707 field side,HOLD
 C27,J7451.1,V5,SharedStation.X9604.3,-,-,"Retire common logic rails, replace by U740 and U750",HOLD
 C28,J7452.1,PGND,SharedStation.X9604.2,-,-,"Retire common logic rails, replace by U740 and U750",HOLD
 C29,J7453.1,V3V3,SharedStation.X9605.3,-,-,"Retire common logic rails, replace by U740 and U750",HOLD
@@ -69,7 +69,7 @@ C68,J7616.1,INPUT_LOSS,Station.J7616.1,INPUT_LOSS,Local.Loss,Demand positive loc
 C69,J7617.1,BR_CLEAR,Station.J7617.1,BR_CLEAR,Local.Reset,Demand positive local physical evidence or the signed C1 link,HOLD
 C70,J7618.1,PGND,Station.J7618.1,PGND,Local.Return,Demand positive local physical evidence or the signed C1 link,HOLD
 C71,J7620.1,POST_OK,SharedStation.U97320.14,-,-,Replace common post permission with local AUX_HOLD,HOLD
-C72,J7621.1,COLD_CLEAR,SharedStation.U97320.13,-,-,Replace cold clear by fresh qualified capture at U1852,HOLD
+C72,J7621.1,COLD_CLEAR,SharedStation.U97320.13,-,-,Replace cold clear by fresh qualified capture in U1802,HOLD
 C73,TP1202.1,OUT_KN,Front.TP1202.1,OUT_KN,Power.J7822.1,Bind again at station level,HOLD
 C74,TP1203.1,OUT_KP,Front.TP1203.1,OUT_KP,Power.J7821.1,Bind again at station level,HOLD
 C75,TP1207.1,POWER_OK,Station.TP1207.1,SLOT0,Local,No current external connection at this pad,HOLD

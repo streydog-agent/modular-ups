@@ -8,49 +8,51 @@ module c2_history #(
     parameter integer PROGRESS_TICKS=25_000_000, PILOT_DWELL_BIT=22,
     parameter integer TEST_UNIT=18, FB_TICKS=253, TX_WAIT=50000, SLOW_BITS=12, SUPERVISOR_BIT=22
 )(
-    input wire XO_100M, CLK_RST_N, CLK_RX, CLK_FB, CK_WD_OK,
+    input wire XO_100M, CLK_RST_N, CLK_RX, CLK_FB, OUTPUT_DISABLE,
     input wire K1_NC, K1_NO, K2_NC, K2_NO,
-    input wire RAILS_OK, EXT_OK, SUPPLY_OK, AUX_HOLD, LIVE,
-    input wire MAIN_PEAK, BR_PEAK, BR_REVERSE, FAST_TRIP, INPUT_LOSS,
+    input wire RAILS_OK, PORT_LOCKED, CLIP_OK, N_WINDOW_OK, CHECK_SEAT,
+    input wire FAULT_N, EXT_OK, AUX_HOLD, LEG_VALID, STOP_N, UVLO_D,
     input wire WD_KICK, AUX_ARM, ENROLLED, CLOCK_ARM, PWM_REQ,
-    input wire LINK_OK, INTERLOCK_OK, CMD_FRESH, BIAS_OK, DRIVE_OK,
+    input wire INTERLOCK_OK, CMD_FRESH, BIAS_OK, DRIVE_OK,
     input wire LV_MATCH, MAIN_VERIFIED, OUT_VERIFIED, CMD_PWM, CMD_DIG,
     input wire OUT_MATCH, PILOT_OK, MEMBER_OK, TEST_REQ, BR_CLEAR,
     input wire SLOT1, SLOT0, ADC_PROGRESS, RECOVERED, EN_PWM,
     input wire CS_N_P, SCLK_P, DIN_P,
     output wire PRE_CMD, MAIN_CMD, JOIN_CMD, K_OUT_CMD,
-    output wire TEST_MODE, TEST_FIRE, LEADER_CMD, CLK_TX_S, UVLO_CMD,
-    output wire PWM_GATE, DE_REQ, CLK_D, STATUS_P,
-    output wire CMD_OK, LOAD_REQUEST, SEQUENCE_OK, FPGA_SAFE_KICK
+    output wire KEY_HW, TEST_FIRE, SYNC_GATE, UVLO_CMD,
+    output wire PWM_GATE, PWM_AND, CLK_DE, CLK_D, STATUS_P,
+    output wire LIVE, LOAD_REQUEST, FPGA_SAFE_KICK
 );
-    // All decisions below use sampled observations. The independent
-    // asynchronous stop path is implemented outside U1802 in interlocks.py.
-    (* ASYNC_REG="TRUE" *) reg [42:0] meta, sample;
-    wire ckwd,clear,adc,restored,en,cs,sclk,mosi,request,out_match,pilot,follower;
-    wire rails,external_ok,hardware,hold12,live,peak,overload,reverse,fast,loss;
-    wire cpu,cold,roster,arm,pwm,link,interlock,fresh,bias,drive;
+    // The physical enable acts on U711 directly. The arm latch below
+    // also clears asynchronously. Sample other proofs before use. Raw
+    // PA8, EN_PWM and UVLO_D are used only on the final waveform masks.
+    (* ASYNC_REG="TRUE" *) reg [41:0] meta, sample;
+    wire disabled,clear,adc,restored,en,cs,sclk,mosi,request,out_match,pilot,follower;
+    wire rails,locked,clip_p,clip_n,seat,thermal,external_ok,hold12,leg,stop_n;
+    wire cpu,cold,roster,arm,pwm,interlock,fresh,bias,drive;
     wire match_in,main,out_made,pa8,stream;
     wire [1:0] slot;
     wire [3:0] contacts;
-    assign {ckwd,clear,slot,adc,restored,en,cs,sclk,mosi,
+    assign {disabled,clear,slot,adc,restored,en,cs,sclk,mosi,
             request,out_match,pilot,follower,contacts,
-            rails,external_ok,hardware,hold12,live,peak,overload,reverse,fast,loss,
-            cpu,cold,roster,arm,pwm,link,interlock,fresh,bias,drive,
+            rails,locked,clip_p,clip_n,seat,thermal,external_ok,hold12,leg,stop_n,
+            cpu,cold,roster,arm,pwm,interlock,fresh,bias,drive,
             match_in,main,out_made,pa8,stream}=sample;
     always @(posedge XO_100M or negedge CLK_RST_N)
         if(!CLK_RST_N) begin meta<=0; sample<=0; end
         else begin
-            meta<={CK_WD_OK,BR_CLEAR,SLOT1,SLOT0,ADC_PROGRESS,RECOVERED,EN_PWM,
+            meta<={OUTPUT_DISABLE,BR_CLEAR,SLOT1,SLOT0,ADC_PROGRESS,RECOVERED,EN_PWM,
                    CS_N_P,SCLK_P,DIN_P,TEST_REQ,OUT_MATCH,PILOT_OK,MEMBER_OK,
-                   K1_NC,K1_NO,K2_NC,K2_NO,RAILS_OK,EXT_OK,SUPPLY_OK,AUX_HOLD,LIVE,
-                   MAIN_PEAK,BR_PEAK,BR_REVERSE,FAST_TRIP,INPUT_LOSS,
+                   K1_NC,K1_NO,K2_NC,K2_NO,RAILS_OK,PORT_LOCKED,CLIP_OK,N_WINDOW_OK,
+                   CHECK_SEAT,FAULT_N,EXT_OK,AUX_HOLD,LEG_VALID,STOP_N,
                    WD_KICK,AUX_ARM,ENROLLED,CLOCK_ARM,PWM_REQ,
-                   LINK_OK,INTERLOCK_OK,CMD_FRESH,BIAS_OK,DRIVE_OK,
+                   INTERLOCK_OK,CMD_FRESH,BIAS_OK,DRIVE_OK,
                    LV_MATCH,MAIN_VERIFIED,OUT_VERIFIED,CMD_PWM,CMD_DIG};
             sample<=meta;
         end
 
-    reg accepted,leader,pilot_saved,halted,clear_low,old_cpu,old_clear;
+    reg accepted,leader,pilot_saved,halted,clear_low,old_cpu,old_clear,old_cold,armed;
+    wire SEQUENCE_OK,CMD_OK;
     reg [1:0] position;
     reg [13:0] retained;
     reg [3:0] kick;
@@ -68,14 +70,22 @@ module c2_history #(
     reg [30-SLOW_BITS:0] start_age;
     reg [22-SLOW_BITS:0] lock_age;
     wire key=contacts==4'b0101, member=contacts==4'b1010;
-    wire healthy=rails && external_ok && hardware && hold12 &&
-                 !(peak || overload || reverse || fast || loss);
+    wire healthy=rails && locked && clip_p && clip_n && seat && thermal &&
+                 external_ok && hold12 && leg && stop_n;
+    // U1880 holds the latch cleared during reset, configuration, direct
+    // veto or missing progress. A restored enable is never a new arm edge.
+    wire arm_edge=cold && !old_cold && clear && !disabled;
+    always @(posedge XO_100M or posedge OUTPUT_DISABLE)
+        if(OUTPUT_DISABLE) armed<=0;
+        else if(SEQUENCE_OK && healthy && arm_edge) armed<=1;
+    wire live=SEQUENCE_OK && healthy && armed && cold && !disabled;
+    assign LIVE=live;
     wire identity=(key || member) && (pilot ^ follower);
     wire changed=leader!=key || pilot_saved!=pilot || (retained[11] && (position!=slot));
     wire idle=!cold && !live && !arm && !roster && !pwm && !pa8 && !en &&
               !main && !out_made && !match_in && !out_match && !stream &&
               !request && !restored && !fresh && cs && !sclk;
-    wire session=live && link && roster && cold && (!key || interlock);
+    wire session=live && roster && (!key || interlock);
 
     // The keyed reference owns the only DE request. Every node, including
     // the key, must see the returning clock on the RX pair.
@@ -83,14 +93,14 @@ module c2_history #(
     reference #(.TRIAL(TRIAL),.DC_TICKS(TX_WAIT)) source (
         XO_100M,CLK_RST_N,healthy && accepted && !halted,session,arm,
         CLK_RX,contacts,driver,tx,rx_valid,rx_fault);
-    assign DE_REQ=SEQUENCE_OK && driver;
-    assign CLK_D=DE_REQ && tx;
-    assign LEADER_CMD=SEQUENCE_OK && leader && key;
+    assign KEY_HW=live && key && leader;
+    assign CLK_DE=KEY_HW && driver;
+    assign CLK_D=CLK_DE && tx;
     // U7803 holds NFAULT_D low while its reset delay elapses. Keep UVLO
     // inactive even if the link locks first. DRIVE_OK is a *later* proof.
     wire bias_settled;
     c2_settle #(.BITS(SUPERVISOR_BIT-SLOW_BITS)) settle (
-        XO_100M,CLK_RST_N,live && bias && rails,slow,bias_settled);
+        XO_100M,CLK_RST_N,live && bias,slow,bias_settled);
     assign UVLO_CMD=SEQUENCE_OK && session && bias && rx_valid && arm && bias_settled;
 
     // All modules run one image. Offset a validated input edge by 0, 333
@@ -115,8 +125,8 @@ module c2_history #(
     wire aligned,sync;
     station_timing #(.COUNT(3),.POS(1),.FB(FB_TICKS),.PROFILE(TRIAL)) phase (
         XO_100M,|high_left,CLK_FB,UVLO_CMD,CLK_RST_N,sync,aligned);
-    assign CLK_TX_S=UVLO_CMD && sync;
-    wire allowed=arm && session && rx_valid && aligned && ckwd && bias && drive;
+    assign SYNC_GATE=UVLO_CMD && UVLO_D && sync;
+    wire allowed=arm && session && rx_valid && aligned && bias && drive;
 
     // SPI1, MSB first. PB0 is active low. A PA10 rise marks one new grant.
     // A 16-bit status-only read cannot refresh the lease. A grant exchanges
@@ -137,7 +147,8 @@ module c2_history #(
     wire firing=testing && load;
     wire command=(|left) && allowed && !invalid;
     wire local_ready=main && (pilot ? out_made : !out_match);
-    wire exported=main && out_made && clean_pulse && pwm && en && !testing;
+    wire picked_up=main && out_made && !testing && !request;
+    wire exported=picked_up && clean_pulse && pwm && en;
     wire [15:0] status={accepted,leader,pilot_saved,live,rx_valid,aligned,
                         allowed,command,testing,seen_req,finished,main,out_made,
                         clean_pulse,LOAD_REQUEST,halted};
@@ -207,11 +218,19 @@ module c2_history #(
     // The two precharge stages use separate elapsed windows. A PB10 edge
     // counts only inside a requested stage. Timer expiry always withdraws.
     wire pilot_elapsed=|(transfer_age >> (PILOT_DWELL_BIT-SLOW_BITS));
-    wire pre=command && !main && (follower || (out_match && pilot_elapsed));
-    wire joining=command && follower && main && main_ready && !testing && !out_made;
+    // One stage at a time. Test preparation may use PRE but the pulse
+    // itself, a live PWM path or a nonzero PA8 return excludes both.
+    wire quiet=command && !(firing || request || pwm || pwm_active || pa8 || stream || en);
+    wire pre=quiet && !main && (follower || (out_match && pilot_elapsed));
+    wire joining=quiet && follower && main && main_ready && !testing && !out_made;
     wire [6:0] age=transfer_age[TEST_UNIT-SLOW_BITS+:7];
+    // One bounded D1 interval. Ordinal renewals do not reset transfer_age.
+    // Require the gate return to rise and fall. An interrupted attempt
+    // cannot resume, even if PA10 or the requested test level stays high.
+    localparam integer PULSE_UNITS=38;
+    wire window=firing && was_firing && !finished && age<PULSE_UNITS;
     wire pulse_bad=was_firing && ((!seen_req && (|age)) ||
-                    (seen_req && !request && age<36) ||
+                    (seen_req && !request && age<PULSE_UNITS) ||
                     (!finished && age>=42) || age[6]);
     wire stage_bad=(!firing && !was_firing && transfer_age>=STAGE_LIMIT) ||
                    stagnant>=STALL_LIMIT;
@@ -243,7 +262,7 @@ module c2_history #(
     // 20 kHz stream. All count windows here are timing-study inputs only.
     wire pulse_rise=pa8 && !previous_pa8;
     wire pwm_bad=(!pwm && (pa8 || stream || en)) ||
-        (pwm && (!main || !out_made || testing || !command)) ||
+        (pwm && (!picked_up || !command)) ||
         ((pa8 || stream) && (!pwm_active || !en)) ||
         (pwm_active && (!pwm || mismatch==15 || period>=10000 || width>=4998)) ||
         (pulse_rise && first_edge && (period<4994 || period>5004)) ||
@@ -254,7 +273,7 @@ module c2_history #(
             mismatch<=0; first_edge<=0; clean_pulse<=0;
         end else begin
             previous_pa8<=pa8;
-            if(pwm && main && out_made && !testing && command && !pa8) pwm_active<=1;
+            if(pwm && picked_up && command && !pa8) pwm_active<=1;
             if(pwm_active) begin
                 mismatch<=pa8!=stream ? mismatch+1'b1 : 0;
                 width<=pa8 ? width+1'b1 : 0;
@@ -267,7 +286,8 @@ module c2_history #(
     // Cold role, roster, timing, grant and transfers cannot roll back.
     wire [13:0] evidence={cold,live,roster,bias,arm,rx_valid,drive,aligned,
                           command,match_in,main,out_made,out_match,allowed};
-    wire bad_order=(live && !cold) || (roster && (!live || !link || slot==0 ||
+    wire bad_order=(cold && !armed && !arm_edge) || (armed && !live) ||
+                   (roster && (!live || slot==0 ||
                       (key && !interlock))) || (arm && !(live && roster && bias)) ||
                    (testing && (pwm || (follower && out_match))) ||
                    (request && (!firing || finished)) || (restored && !finished) ||
@@ -284,22 +304,23 @@ module c2_history #(
                |(retained & ~evidence) || bad_order || pwm_bad || timeout;
     assign SEQUENCE_OK=(TRIAL==1) && CLK_RST_N && accepted && !halted;
     assign CMD_OK=SEQUENCE_OK && command && !fault;
-    assign TEST_MODE=SEQUENCE_OK && testing;
-    assign TEST_FIRE=CMD_OK && firing;
+    assign TEST_FIRE=CMD_OK && window && local_ready;
     assign PRE_CMD=SEQUENCE_OK && pre && !fault;
     assign MAIN_CMD=CMD_OK && match_in && (progressed || main_issued) && (follower || out_made);
     assign JOIN_CMD=SEQUENCE_OK && joining && !fault;
     assign K_OUT_CMD=CMD_OK && out_match && (pilot || (!testing && main && main_ready && (progressed || out_issued)));
     assign LOAD_REQUEST=CMD_OK && !testing && leader && interlock && exported && load;
     assign FPGA_SAFE_KICK=SEQUENCE_OK && (|kick);
-    assign PWM_GATE=CMD_OK && pwm_active && !testing && pwm;
+    wire run_granted=CMD_OK && picked_up;
+    assign PWM_GATE=run_granted && pwm_active && pwm;
+    assign PWM_AND=PWM_GATE && EN_PWM && CMD_PWM;
     always @(posedge XO_100M or negedge CLK_RST_N)
         if(!CLK_RST_N) begin
-            retained<=0; accepted<=0; halted<=0; clear_low<=0; old_clear<=0;
+            retained<=0; accepted<=0; halted<=0; clear_low<=0; old_clear<=0; old_cold<=0;
             pilot_saved<=0; leader<=0; old_cpu<=0; kick<=0; start_age<=0;
             lock_age<=0; position<=0;
         end else begin
-            old_cpu<=cpu; old_clear<=clear; kick<={kick[2:0],1'b0};
+            old_cpu<=cpu; old_clear<=clear; old_cold<=cold; kick<={kick[2:0],1'b0};
             if(!accepted) begin
                 if(healthy && identity && !clear && idle) clear_low<=1;
                 if(clear_low && !old_clear && clear && healthy && identity && idle) begin

@@ -90,7 +90,7 @@ def measure():
         cap(n,"1n",name)
         tp(n,name)
     block("02    Ambient temperature","PC5 reads the local air thermistor.",
-          "Ambient temperature provides context only.", "Body switches can stop the station directly.")
+          "Ambient temperature provides context only.", "U1802 samples the body switch chain.")
     external(7527,"T_AMB","Air.NTC","in","Local insulated air thermistor","open invalid")
     external(7528,G,"Air.Return","return","Insulated thermistor only","open invalid")
     res(8608,"10K",V,"T_AMB",precision=True)

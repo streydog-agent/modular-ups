@@ -8,7 +8,18 @@ SS_to_PWM,609.840000,745.360000,us,"0.23 to 1 V with 25 µA, 22 nF ±10%, after 
 SENSE_fall,4.557000,4.743000,V,TPS3808G50 full-temperature threshold,HOLD
 5V_fall,5.276807,9.277340,us,Historical R7810 and C7807 only. C1 has other loads and caps,HOLD
 C1_5V_fall,79.152098,139.160100,us,"R7810 and 1.5 uF nominal direct. No load, tolerance, peer rail or backfeed",HOLD
-MR_open,0.000000,0.661985,V,"R5812 +1%, MR 70k typical, before leakage. No cable-break qualification",HOLD
+MR_open,0.000000,0.661985,V,"R5812 +1%, MR 70k minimum, R91701 absent. No cable-break qualification",HOLD
+EN_old_low,0.000000,0.400721,V,"Rejected 1k / 10k with U1850 VOL 0.44 V, 1% arms before leakage",HOLD
+EN_omitted,0.000000,0.026583,V,"R91701 absent, R91702 +1%, 5.6 µA source sensitivity",HOLD
+EN_low,0.000000,0.235359,V,"Hypothetical fitted divider, VOL 0.44 V, 5.6 µA source sensitivity",HOLD
+EN_high,1.881000,2.664409,V,"Hypothetical divider, MR_OK 3.8–5.25 V, opposing 1% arms",HOLD
+MR_load,0.000000,1.094455,mA,"R5812 and hypothetical EN divider, 5.25 V trial",HOLD
+EN_wire_open,0.000000,0.192071,V,"J583 open, 70k minimum MR pull, hypothetical divider, 5.6 µA source sensitivity",HOLD
+MR_high_Z,0.000000,0.684051,V,"U1850 disabled, +2.5 µA IOZ, R91701 absent, 5.25 V and 70k pull",HOLD
+EN_high_Z,0.000000,0.197818,V,Same disabled output with hypothetical divider and 5.6 µA source sensitivity,HOLD
+BIAS_OK_high,2.429040,3.600000,V,"3.0–3.6 V source, 11.6 µA sink trial, no wire drop or return shift",HOLD
+BIAS_OK_open,0.000000,0.111100,V,"J670 open, 10k +1%, 11 µA sourcing trial, no FPGA pull or keeper",HOLD
+BIAS_OK_open_at_2V,0.198020,0.202020,mA,Current to reach FPGA VIH through R8207 alone. Active pullup can exceed this,HOLD
 RESET_release,12.000000,28.000000,ms,"CT open, after SENSE and MR recover",HOLD
 PERMIT_gate,4.093207,4.739029,V,"Before falling trip to 5.25 V trial, 1% arms, 0.4 to 0 µA sink",HOLD
 reset_sink,0.000000,0.482094,mA,"Pullup contribution only, 5.25 V trial, RESET at ground",HOLD

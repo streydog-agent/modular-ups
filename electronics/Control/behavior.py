@@ -1,8 +1,7 @@
-"""Event tests on the flattened native gate and flip-flop pins. No target or hardware I/O."""
-from copy import deepcopy
-from collections import defaultdict
+"""Settled logic on exported enable, watchdog and buffer pins. No target I/O."""
 from dataclasses import dataclass
-from circuit import G, V, S, X
+import re
+from circuit import G, V, S, HERE
 
 
 def ohms(value):
@@ -13,18 +12,17 @@ def ohms(value):
     raise ValueError(token)
 
 
-@dataclass
+@dataclass(frozen=True)
 class Timer:
     ref:str
     trigger:str
     output:str
     us:float
     once:bool
-    last:bool=False
-    end:float=0
 
 
 def timers(board):
+    """Keep the external watchdog and counter in U1802 distinct."""
     items=[]
     for ref,mpn in board.models.items():
         if not mpn.startswith("LTC6993IS6-"):
@@ -41,300 +39,121 @@ def timers(board):
             assert abs(16*l/(l+u)-code-.5)<.35
         assert 0<code<8
         items.append(Timer(ref,p[1],p[6],r/50000*8**code,"IS6-1" in mpn))
+    rtl=(HERE/"history.v").read_text()
+    def parameter(name):
+        return int(re.search(r"\b"+name+r"\s*=\s*(\d+)",rtl)[1])
+    cycles=parameter("PULSE_UNITS") << parameter("TEST_UNIT")
+    assert board["U1802.83"]=="TEST_FIRE"
+    assert board.models["X1801"]=="ASE-100.000MHZ-LC-T"
+    items.append(Timer("U1802","D1","TEST_FIRE",cycles/100,True))
     return items
 
 
-def parse_logic(board, include_field=False):
-    # All retained field logic is included. R31319 is modeled separately.
-    gates,ff,stops=[],[],[]
-    def comb(kind,*nums):
-        a=[pins[i] for i in nums]
-        if a[-1]!=X:
-            gates.append((kind,tuple(a[:-1]),a[-1]))
-    for r,pins in board.wires.items():
-        x=board.models[r]
-        if x=="SN74HCS11PWR":
-            for group in ((1,2,13,12),(3,4,5,6),(9,10,11,8)):
-                comb("and",*group)
-        elif x=="SN74HCS30PWR":
-            comb("nand",1,2,3,4,5,6,11,12,8)
-        elif x in ("SN74LVC08APWR","SN74LVC32APWR"):
-            for group in ((1,2,3),(4,5,6),(9,10,8),(12,13,11)):
-                comb("or" if "32" in x else "and",*group)
-        elif x=="SN74LVC14APWR":
-            for group in ((1,2),(3,4),(5,6),(9,8),(11,10),(13,12)):
-                comb("not",*group)
-        elif x=="SN74LVC1G86DCKR":
-            comb("xor",1,2,4)
-        elif x=="SN74LVC1G11DCKR":
-            comb("and",1,3,6,4)
-        elif x=="SN74LVC2G17DCKR":
-            comb("and",1,6)
-            comb("and",3,4)
-        elif x=="SN74LVC1G17DCKR":
-            comb("and",2,4)
-        elif x=="SN74AHCT1G125DBVR":
-            assert pins[1]==G
-            comb("and",5,2,4)
-        elif x=="SN74AHCT125PWR":
-            for oe,i,o in ((1,2,3),(4,5,6),(10,9,8)):
-                assert pins[oe]==G
-                comb("and",14,i,o)
-        elif x=="SN74LVC3G06DCUR":
-            for i,o in ((1,7),(3,5),(6,2)):
-                assert pins[o]=="STOP_N"
-                stops.append(pins[i])
-        elif x=="SN74LVC74APWR":
-            for group in ((1,2,3,4,5,6),(13,12,11,10,9,8)):
-                ff.append(tuple(pins[i] for i in group))
-        elif x=="SN74LVC1G74DCUR":
-            ff.append(tuple(pins[i] for i in (6,2,1,7,5,3)))
-        elif r=="R8223":
-            comb("and",1,2)
-        elif r in ("R1801","R1962"):
-            comb("and",1,2)
-    gates.append(("nor",tuple(stops),"STOP_N"))
-    assert all(pre==V for _,_,_,pre,_,_ in ff)
-    assert len(stops)==6 and len(ff)==3
-    assert len({out for _,_,out in gates})==len(gates)
-    return gates,ff
+# Positive proofs on the physical NAND, and six open-drain assertions.
+proofs="CLK_RST_N NRST CK_PROGRAM_N CK_DONE CK_INIT_N COMP_OK".split()
+trips="MAIN_PEAK BR_PEAK BR_REVERSE MAIN_REVERSE FAST_TRIP INPUT_LOSS".split()
+commands="PRE_CMD MAIN_CMD JOIN_CMD K_OUT_CMD UVLO_CMD PWM_GATE LOAD_REQUEST TEST_FIRE".split()
+outputs="PRE_REQ MAIN_REQ JOIN_REQ K_OUT_REQ UVLO_D PWM_DRV LOAD_RAW TEST_DRIVE".split()
 
 
 class Trial:
-    """Boolean settled-state model. Integrated timers only. Analog and controller results are stimuli."""
-    def __init__(self,board,leader,*,bridge,field=True,proof=True,pilot=False,run=False):
-        self.pilot=pilot
-        self.stuck_en=False
-        self.gates,self.ff=parse_logic(board,include_field=field)
-        a=board.wires["R8619"]
-        self.gates.append(("and",(a[1],V if run else G),a[2]))
-        if field:
-            a=board.wires["R31319"]
-            assert board.assembly["R31319"]=="DNP"
-            self.gates.append(("and",(a[1],V if proof else G),a[2]))
-        self.inputs=defaultdict(bool)
-        self.timer=timers(board)
-        self.last=[False]*len(self.ff)
-        self.q=[False]*len(self.ff)
-        self.now=0
-        self.leader=leader
-        self.bridge=bridge
-        self.controls=board.wires["JP602"]
-        self.receipt=board.wires["U1803"][2]
-        self.inputs[V]=True
-        self.inputs[S]=True
-        self.inputs[G]=False
-        self.inputs["K1_NO5"]=self.inputs["K2_NO5"]=leader
-        self.inputs["K1_NC5"]=self.inputs["K2_NC5"]=not leader
+    """Frozen FPGA pins. Externally driven links can close in this fixture only."""
+    def __init__(self,board,dog,*,pwm=False,load=False):
+        self.board=board
+        self.dog=dog
+        self.now=self.end=0
+        self.pwm=pwm
+        self.load=load
+        self.level={V:True,S:True,G:False,dog.trigger:False}
+        self.level.update(dict.fromkeys(trips+proofs+commands+["LIVE"],False))
         self.step()
-        self.step(CLK_RST_N=True)
-
-    def __getitem__(self,k):
-        return self.inputs[k]
-
-    def check(self,high="",low=""):
-        bad={k:v for s,v in ((high,True),(low,False)) for k in s.split() if self[k]!=v}
-        assert not bad,(self.now,bad)
 
     def step(self,dt=0,**stim):
         assert dt>=0
+        n=self.level
+        b=self.board.wires
         self.now+=dt
-        n=self.inputs
+        old=n[self.dog.trigger]
         n.update(stim)
-        # The A3 RC width is an independent trial. Its precise minimum is unproved.
-        if self.receipt in stim:
-            n["CK_WD_OK"]=stim[self.receipt]
-        def logic(kind,ins):
-            if kind=="not":
-                return not n[ins[0]]
-            if kind=="and":
-                return all(n[i] for i in ins)
-            if kind=="xor":
-                return n[ins[0]]!=n[ins[1]]
-            if kind=="nand":
-                return not all(n[i] for i in ins)
-            if kind=="nor":
-                return not any(n[i] for i in ins)
-            assert kind=="or"
-            return any(n[i] for i in ins)
-        for _ in range(16):
-            for t in self.timer:
-                n[t.output]=self.now<t.end
-            for i,(_,_,_,_,q,qn) in enumerate(self.ff):
-                if q!=X:
-                    n[q]=self.q[i]
-                if qn!=X:
-                    n[qn]=not self.q[i]
-            for _ in range(30):
-                change=False
-                for kind,ins,out in self.gates:
-                    next_level=logic(kind,ins)
-                    if n[out]!=next_level:
-                        n[out]=next_level
-                        change=True
-                out=self.controls[2]
-                level=self.stuck_en or (self.bridge and n[self.controls[1]])
-                if n[out]!=level:
-                    n[out]=level
-                    change=True
-                if not change:
-                    break
-            else:
-                raise AssertionError("Combinational cycle")
-            change=False
-            for t in self.timer:
-                if n[t.trigger] and not t.last and (not t.once or self.now>=t.end):
-                    t.end=self.now+t.us
-                    change=True
-                t.last=n[t.trigger]
-            for i,(clr,d,clk,_,_,_) in enumerate(self.ff):
-                q=False if not n[clr] else n[d] if n[clk] and not self.last[i] else self.q[i]
-                if self.q[i]!=q:
-                    self.q[i]=q
-                    change=True
-                self.last[i]=n[clk]
-            if not change:
-                return self
-        raise AssertionError("No sequential settling")
-
-    def early(self):
-        signals="""NRST CK_PROGRAM_N CK_DONE CK_INIT_N RAILS_OK LEG_OK
-                   FAULT_N PORT_LOCKED EXT_OK CHECK_SEAT P_WINDOW_OK N_WINDOW_OK
-                   AUX_HOLD COMP_OK SEQUENCE_OK"""
-        self.step(**dict.fromkeys(signals.split(),True),
-                  LEADER_CMD=self.leader, PILOT_OK=self.pilot, MEMBER_OK=not self.pilot)
-        self.check(low="LIVE MR_OK TEST_REQ PRE_REQ JOIN_REQ KEY_HW")
-        self.step(BR_CLEAR=True,FPGA_SAFE_KICK=True)
-        self.step(AUX_ARM=True)
-        self.step(BR_CLEAR=False,FPGA_SAFE_KICK=False)
+        if not n[V]:
+            self.end=0
+        elif n[self.dog.trigger] and not old:
+            self.end=self.now+self.dog.us
+        n[self.dog.output]=self.now<self.end
+        n["STOP_N"]=not any(n[b[ref][i]] for ref in ("U1855","U1856") for i in (1,3,6))
+        p=b["U1880"]
+        n[p[8]]=not all(n[p[i]] for i in (1,2,3,4,5,6,11,12,14))
+        p=b["U711"]
+        # With OE high the following low levels depend on real pull-downs.
+        for oe,src,dst in ((1,2,18),(1,4,16),(1,6,14),(1,8,12),
+                           (19,11,9),(19,13,7),(19,15,5),(19,17,3)):
+            n[p[dst]]=n[p[20]] and not n[p[oe]] and n[p[src]]
+        for ref,closed in (("R1962",True),("JP602",self.pwm),("R8619",self.load)):
+            p=b[ref]
+            n[p[2]]=closed and n[p[1]]
+        p=b["U1850"]
+        n[p[4]]=n[p[5]] and n[p[1]] and n[p[2]]
         return self
 
-    def pair(self):
-        self.early()
-        self.check("ARMED LIVE MR_OK","UVLO_D PRE_REQ JOIN_REQ MAIN_REQ K_OUT_REQ")
-        assert self["KEY_HW"]==self.leader
-        self.step(BIAS_OK=True,LINK_OK=True,INTERLOCK_OK=self.leader,
-                  ENROLLED=True,DE_REQ=self.leader)
-        self.check("CHAIN_HW","TIMING_OK")
-        assert self["CLK_DE"]==self.leader
-        self.step(UVLO_CMD=True).check("UVLO_D","PERMIT")
-        self.step(NFAULT_D=True,CK_WD_OK=True).check("TIMING_OK","PERMIT")
-        self.step(CMD_OK=True)
-        self.check("PERMIT","PWM_DRV TEST_REQ")
-        return self
-
-    def local_pickup(self,test=False):
-        self.pair().step(TEST_MODE=test)
-        if self.pilot:
-            self.step(K_OUT_CMD=True).check(low="K_OUT_REQ")
-            self.step(OUT_MATCH=True).check("K_OUT_REQ","MAIN_REQ PRE_REQ JOIN_REQ")
-        self.step(PRE_CMD=True).check("PRE_REQ","JOIN_REQ")
-        if self.pilot:
-            self.check("K_OUT_REQ","MAIN_REQ OUT_VERIFIED")
-            self.step(OUT_VERIFIED=True)
-        self.step(MAIN_CMD=True).check(low="MAIN_REQ")
-        self.step(LV_MATCH=True).check("MAIN_REQ PRE_REQ","BOTH_READY")
-        self.step(MAIN_VERIFIED=True).step(PRE_CMD=False)
-        self.check("MAIN_READY","PRE_REQ")
-        assert self["K_OUT_REQ"]==self.pilot
-        return self
-
-    def finish(self):
-        if not self.pilot:
-            self.step(JOIN_CMD=True).check("JOIN_REQ","K_OUT_REQ")
-            self.step(K_OUT_CMD=True).check(low="K_OUT_REQ")
-            self.step(OUT_MATCH=True).check("K_OUT_REQ JOIN_REQ","RUN_RAW")
-            self.step(OUT_VERIFIED=True).check("BOTH_READY JOIN_REQ","RUN_RAW")
-            self.step(JOIN_CMD=False)
-        self.check("BOTH_READY RUN_RAW","PRE_REQ JOIN_REQ PWM_DRV EN_PWM CMD_DIG TEST_REQ")
-        return self
-
-    def ready(self):
-        self.local_pickup().finish().step(PWM_REQ=True).step(PWM_GATE=True)
-        assert self["PWM_DRV"]==self["FIRST_OK"]
-        assert self["EN_PWM"]==(self.bridge and self["FIRST_OK"])
-        return self
-
-
-off="LIVE MR_OK KEY_HW CLK_DE UVLO_D LOAD_DRIVE PERMIT " \
-    "PRE_REQ MAIN_REQ JOIN_REQ K_OUT_REQ PWM_DRV EN_PWM CMD_DIG TEST_REQ"
-
-# For these tests, only isolated Boolean fixtures override absent links and
-# grant stimuli. No path to change the actual schematic population exists.
-withdraw="""NRST CK_PROGRAM_N CK_DONE CK_INIT_N RAILS_OK LEG_OK COMP_OK
-            FAULT_N PORT_LOCKED EXT_OK CHECK_SEAT P_WINDOW_OK N_WINDOW_OK
-            AUX_HOLD SEQUENCE_OK CLK_RST_N""".split()
-trip="MAIN_PEAK BR_PEAK BR_REVERSE MAIN_REVERSE FAST_TRIP INPUT_LOSS".split()
+    def check(self,high=(),low=()):
+        bad=[net for net in high if not self.level[net]]+[net for net in low if self.level[net]]
+        assert not bad,(self.now,bad)
 
 
 def exercise(board):
-    assert {t.ref for t in timers(board)}=={"U1859","U1961"}
-    def station(**opts):
-        return Trial(board,key,pilot=pilot,**dict({"bridge":True,"run":True},**opts))
-    count=0
-    for key in (False,True):
-        for pilot in (False,True):
-            f=station(proof=False).early()
-            f.check(low=off)
-            f=station(bridge=False).ready().step(CMD_PWM=True)
-            f.check("PWM_DRV","EN_PWM CMD_DIG")
-            f=station(run=False).ready().step(LOAD_REQUEST=True)
-            f.check("RUN_RAW","LOAD_DRIVE PWM_DRV EN_PWM")
-            f=station().ready().step(CMD_PWM=True,LOAD_REQUEST=True)
-            f.check("CMD_DIG LIVE")
-            assert f["LOAD_DRIVE"]==key
-            count+=4
-            for net in withdraw+trip+["AUX_ARM"]:
-                bad=deepcopy(f)
-                bad.step(**{net:net in trip}).check(low=off)
-                # Restoring the fault alone must never clock the arm latch.
-                bad.step(**{net:net not in trip}).check(low=off)
-                count+=1
-            for net in ("BIAS_OK","CK_WD_OK","LINK_OK","NFAULT_D","ENROLLED","CMD_OK"):
-                deepcopy(f).step(**{net:False}).check(low="PERMIT PWM_DRV EN_PWM CMD_DIG LOAD_DRIVE MAIN_REQ K_OUT_REQ")
-                count+=1
-            if key:
-                for net in ("K1_NO5","K2_NO5","INTERLOCK_OK"):
-                    deepcopy(f).step(**{net:False}).check(low="LOAD_DRIVE")
-                    count+=1
-            f.step(FPGA_SAFE_KICK=True)
-            f.step(255).check("LIVE")
-            f.step(1).check(low=off)
-            f=station().pair().step(PRE_CMD=True,JOIN_CMD=True)
-            f.check(low="PRE_REQ JOIN_REQ")
-            f=station().pair().step(PRE_CMD=True,PWM_GATE=True)
-            f.check(low="PRE_REQ PWM_DRV")
-            count+=3
-    print(f"{count} hardware inhibition and loss cases passed on native gates")
+    dog,=[t for t in timers(board) if not t.once]
+    assert dog==Timer("U1859","FPGA_SAFE_KICK","PROGRESS_OK",256,False)
+    # R1962 and R1963 together pull down the disabled U711 test output.
+    pulls={"R1920":"PRE_REQ","R1921":"MAIN_REQ","R1922":"K_OUT_REQ","R1923":"JOIN_REQ",
+           "R8322":"UVLO_D","R8323":"PWM_DRV","R8620":"LOAD_RAW","R1963":"TEST_REQ",
+           "R8309":"EN_PWM","R2603":"LOAD_DRIVE","R8201":"LIVE","R1851":"PROGRESS_OK"}
+    for ref,net in pulls.items():
+        assert board.wires[ref]=={1:net,2:G} and board.assembly[ref]=="FIT"
+        assert 0<ohms(board.values[ref])<=10000
+    assert board.wires["R1881"]=={1:V,2:"OUTPUT_DISABLE"}
+    assert board.assembly["R1881"]=="FIT"
+    assert board.assembly["JP602"]==board.assembly["R8619"]=="DNP"
+    all_on=dict.fromkeys(proofs+commands+["LIVE"],True)
+    cut=outputs+["EN_PWM","LOAD_DRIVE","TEST_REQ"]
+    # Every combination exposes crossed, tied or missing buffer channels.
+    # A bad FPGA can assert conflicting channels during a valid heartbeat.
+    f=Trial(board,dog,pwm=True,load=True)
+    f.step(**all_on).check(["OUTPUT_DISABLE"],cut+["MR_OK"])
+    f.step(FPGA_SAFE_KICK=True)
+    for mask in range(256):
+        levels=[bool(mask & (1<<i)) for i in range(8)]
+        f.step(**dict(zip(commands,levels)))
+        assert [f.level[out] for out in outputs]==levels,mask
+    for net in proofs+trips:
+        f.step(**{net:net in trips}).check(["OUTPUT_DISABLE"],cut)
+        # This deliberately freezes even the arm pin. A transient restored
+        # before timeout needs the asynchronous FPGA latch in history.v.
+        f.step(**{net:net not in trips}).check(cut)
+    f.step(255).check(cut+["MR_OK"])
+    f.step(1).check(["OUTPUT_DISABLE"],cut+["MR_OK"])
+    # Collapse 3V3 from a live state with 5 V still present. At zero
+    # supply the model assumes the verified LIVE pull and high-Z outputs.
+    f.step(FPGA_SAFE_KICK=False).step(FPGA_SAFE_KICK=True).check(cut+["MR_OK"])
+    f.step(**{V:False,"LIVE":False}).check(low=cut+["MR_OK"])
+    for pwm in (False,True):
+        for load in (False,True):
+            f=Trial(board,dog,pwm=pwm,load=load)
+            f.step(**all_on,FPGA_SAFE_KICK=True).check(outputs)
+            assert f.level["EN_PWM"]==pwm and f.level["LOAD_DRIVE"]==load
+    print("256 buffer patterns, 12 direct vetoes, both open links, dark 3V3 and stalled outputs checked")
 
 
 def pulse_trials(board):
-    window=next(t for t in timers(board) if t.ref=="U1961")
-    assert window.once and window.trigger=="FIRED"
-    assert abs(window.us-100925.44)<.01
-    count=0
-    for pilot in (False,True):
-        for key in (False,True):
-            f=Trial(board,key,bridge=True,pilot=pilot,run=True).local_pickup(True)
-            f.check("MAIN_READY TEST_SAFE","TEST_REQ TEST_WINDOW")
-            f.step(TEST_FIRE=True).check("FIRED TEST_CAPTURE TEST_REQ","JOIN_REQ PRE_REQ PWM_DRV LOAD_DRIVE")
-            assert f["K_OUT_REQ"]==pilot
-            for net in withdraw+trip+"PRE_CMD JOIN_CMD PWM_GATE PWM_REQ CMD_PWM LOAD_REQUEST CK_WD_OK NFAULT_D TEST_MODE CMD_OK LV_MATCH MAIN_VERIFIED".split():
-                bad=deepcopy(f)
-                bad.step(**{net:not f[net]}).check(low="TEST_REQ")
-                bad.step(**{net:f[net]}).check(low="TEST_REQ")
-                count+=1
-            # Keep progress alive during a long pulse. Never replace a missing
-            # clock edge with a constant power-good signal.
-            def until(stop):
-                while f.now<stop:
-                    f.step(min(stop-f.now,200),FPGA_SAFE_KICK=True)
-                    f.step(FPGA_SAFE_KICK=False)
-            until(window.us-1)
-            f.check("TEST_REQ")
-            until(window.us)
-            f.check("FIRED TEST_CAPTURE","TEST_REQ TEST_WINDOW")
-            f.step(TEST_FIRE=False).step(TEST_FIRE=True).check(low="TEST_REQ TEST_WINDOW")
-            f.step(TEST_FIRE=False,TEST_MODE=False).finish()
-            count+=4
-    print(f"{count} enrollment, test exclusion and interrupted-pulse cases passed on native gates")
+    dog,pulse=timers(board)
+    assert pulse==Timer("U1802","D1","TEST_FIRE",99614.72,True)
+    f=Trial(board,dog)
+    f.step(**dict.fromkeys(proofs+["LIVE","TEST_FIRE","FPGA_SAFE_KICK"],True))
+    f.check(["TEST_REQ","MR_OK"])
+    # A healthy edge train can outlast the interval. This is a deliberate
+    # counterexample to treating U1859 as independent pulse supervision.
+    while f.now<=pulse.us:
+        f.step(200,FPGA_SAFE_KICK=False).check(["TEST_REQ"])
+        f.step(FPGA_SAFE_KICK=True)
+    f.step(255).check(["TEST_REQ"])
+    f.step(1).check(low=["TEST_REQ","MR_OK"])
+    print("Frozen test pin plus advancing kicks can exceed D1. Lost edges cut it in 256 us nominal.")

@@ -1,24 +1,24 @@
 Screen,Low,High,Unit,Assumption,State
-Pulse command,0.100925,0.100925,s,"C2 U1961 NDIV 32768, RSET 154 kΩ trial only, before delays",HOLD
+Pulse command,0.099615,0.099615,s,"C2 U1802 D1, 38 coarse ticks at nominal 100 MHz before phase and delays",HOLD
 12 V current,2.121641,2.164502,A,"At L_IN, R415 tolerance only. Excludes sag, source and switch impedance and auxiliary",HOLD
 12 V PC1 code,12.134268,12.379404,mΩ,One ideal 12-bit code divided by the step. Excludes baseline and dynamic errors,HOLD
 12 V continuous,25.459689,25.974026,W,Stuck Q415 or D415. Fuse clearing and thermal interruption unverified,HOLD
-12 V nominal energy,2.595226,2.595226,J,"R415 nameplate, nominal pulse only",HOLD
-12 V pulse energy,2.457649,2.857143,J,"96.531 ms to illustrative 110 ms, excludes contact delays or fault extension",HOLD
+12 V nominal energy,2.561521,2.561521,J,"R415 nameplate, nominal pulse only",HOLD
+12 V pulse energy,2.469419,2.857143,J,"37 full coarse ticks to illustrative 110 ms, excludes fault extension",HOLD
 12 V Q415 on,0.015755,0.032795,W,"3.5 and 7 mΩ sensitivity only, check hot, gate drive and transition SOA",HOLD
 12 V stuck precharge,2.415335,2.454151,V,"Stuck load during input precharge, no other load. K402 must stay open",HOLD
 24 V current,4.243281,4.329004,A,"At L_IN, R415 tolerance only. Excludes sag, source and switch impedance and auxiliary",HOLD
 24 V PC1 code,6.067134,6.189702,mΩ,One ideal 12-bit code divided by the step. Excludes baseline and dynamic errors,HOLD
 24 V continuous,101.838755,103.896104,W,Stuck Q415 or D415. Fuse clearing and thermal interruption unverified,HOLD
-24 V nominal energy,10.380902,10.380902,J,"R415 nameplate, nominal pulse only",HOLD
-24 V pulse energy,9.830597,11.428571,J,"96.531 ms to illustrative 110 ms, excludes contact delays or fault extension",HOLD
+24 V nominal energy,10.246085,10.246085,J,"R415 nameplate, nominal pulse only",HOLD
+24 V pulse energy,9.877675,11.428571,J,"37 full coarse ticks to illustrative 110 ms, excludes fault extension",HOLD
 24 V Q415 on,0.063019,0.131182,W,"3.5 and 7 mΩ sensitivity only, check hot, gate drive and transition SOA",HOLD
 24 V stuck precharge,4.830671,4.908302,V,"Stuck load during input precharge, no other load. K402 must stay open",HOLD
 26.8 V current,4.738331,4.834055,A,"At L_IN, R415 tolerance only. Excludes sag, source and switch impedance and auxiliary",HOLD
 26.8 V PC1 code,5.433254,5.543017,mΩ,One ideal 12-bit code divided by the step. Excludes baseline and dynamic errors,HOLD
 26.8 V continuous,126.987270,129.552670,W,Stuck Q415 or D415. Fuse clearing and thermal interruption unverified,HOLD
-26.8 V nominal energy,12.944409,12.944409,J,"R415 nameplate, nominal pulse only",HOLD
-26.8 V pulse energy,12.258208,14.250794,J,"96.531 ms to illustrative 110 ms, excludes contact delays or fault extension",HOLD
+26.8 V nominal energy,12.776299,12.776299,J,"R415 nameplate, nominal pulse only",HOLD
+26.8 V pulse energy,12.316912,14.250794,J,"37 full coarse ticks to illustrative 110 ms, excludes fault extension",HOLD
 26.8 V Q415 on,0.078581,0.163577,W,"3.5 and 7 mΩ sensitivity only, check hot, gate drive and transition SOA",HOLD
 26.8 V stuck precharge,5.394249,5.480937,V,"Stuck load during input precharge, no other load. K402 must stay open",HOLD
 TEST_IN divider,0.938086,0.938086,V/V,"R1962=330 ohms and R1963=10k on Control, R419 here. Ignore bias and harness",HOLD

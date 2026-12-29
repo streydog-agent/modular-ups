@@ -1,15 +1,15 @@
 device,pin,pad,net,allocation,passive,review,firmware_writes
 U701,1,VBAT,V3V3_LOCAL,power,-,supply,0
-U701,2,PC13,MON_FAULT_N,monitor,-,reset mux,0
-U701,3,PC14,MON_PORT_LOCKED,monitor,-,reset mux,0
-U701,4,PC15,MON_PILOT_OK,monitor,-,reset mux,0
+U701,2,PC13,MON_FAULT_N,monitor,47k series R712,reset mux,0
+U701,3,PC14,MON_PORT_LOCKED,monitor,47k series R713,reset mux,0
+U701,4,PC15,MON_PILOT_OK,monitor,47k series R714,reset mux,0
 U701,5,PF0,OSC_IN,HSE bypass,16MHz HSE bypass X701,reset mux,0
 U701,6,PF1,NC,NC,-,reset mux,0
 U701,7,NRST,NRST,NRST,10k up R702,hardware NRST,0
 U701,8,PC0,LV_MATCH,input voltage match,10k down R1926,reset mux,0
 U701,9,PC1,VRAW_A_IN,ADC1_IN7,-,reset mux,0
 U701,10,PC2,POST_ADC,"ADC12_IN8, R9670",-,reset mux,0
-U701,11,PC3,OUT_MATCH,output voltage match,10k down R1927,reset mux,0
+U701,11,PC3,END_ADC,ADC1_IN9 loop sense,-,reset mux,0
 U701,12,PA0,VLV_A,ADC12_IN1,-,reset mux,0
 U701,13,PA1,VHV_A,ADC12_IN2 + COMP1_INP,-,reset mux,0
 U701,14,PA2,VBUS_A,ADC1_IN3 pilot,-,reset mux,0
@@ -34,8 +34,8 @@ U701,32,VDD,V3V3_LOCAL,power,-,supply,0
 U701,33,PB11,RECOVERED,pulse recovery verdict,47k down R7521,reset mux,0
 U701,34,PB12,SLOT0,phase slot bit zero,47k down R7522,reset mux,0
 U701,35,PB13,SLOT1,phase slot bit one,47k down R7523,reset mux,0
-U701,36,PB14,NC,NC,-,reset mux,0
-U701,37,PB15,NC,NC,-,reset mux,0
+U701,36,PB14,OUT_MATCH,output voltage match,10k down R1927,reset mux,0
+U701,37,PB15,INTERLOCK_OK,keyed loop verdict,4k7 down R90104,reset mux,0
 U701,38,PC6,CLIP_P_OK,positive clip temperature,-,reset mux,0
 U701,39,PC7,CLIP_N_OK,negative clip temperature,-,reset mux,0
 U701,40,PC8,NC,NC,-,reset mux,0

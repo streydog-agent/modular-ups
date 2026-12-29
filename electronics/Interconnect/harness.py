@@ -155,7 +155,7 @@ def board_pairs():
         endpoint("Control",cp,net,"Power."+pad)
         n=int(pad[1:-2])
         gauge=18 if n in (7815,7816) else 22 if n in (570,571,7801,7802,7809) else 26
-        style={570:"gate",571:"gate",577:"PA8",576:"PA8",7801:"5 V",7802:"5 V",7815:"12 V",
+        style={570:"bias status",571:"bias status",577:"PA8",576:"PA8",7801:"5 V",7802:"5 V",7815:"12 V",
                7816:"12 V",7819:"R9670",7820:"R9670",7821:"R502",7822:"R502"}.get(n,"local")
         cable(net,gauge,80,style,note="Dedicated pair" if style!="local" else "Guarded board pair")
     for which,rows in tables.items():
@@ -381,12 +381,12 @@ def trunk():
 
 
 def clocks():
-    sheet("Clock","Floating clock and cap position",
-          "C1 continuity stimulus only    •    Through connection on Control J1801 ↔ J1802    •    C4 is isolated from CAN ground and from P2")
+    sheet("Clock","Differential clock and cap position",
+          "C1 and C4 passive only    •    C2 and C3 are the differential pair    •    PGND returns only on P2")
     for j,key in enumerate(["A","B"]):
         ref="J180"+str(j+1)
         block(ref+"   /   face "+key,"Four independent clock positions.",
-              "C4 runs directly to Control pin 4.", "No line shield or auxiliary current.")
+              "C4 is a spare. No ground bond.", "No line shield or auxiliary current.")
         ids=["C"+str(k) for k in range(1,5)]
         nets=["TEST_"+key,"CLK_P_"+key,"CLK_N_"+key,"CLK_R_B" if j else "ARF_METAL"]
         add(ref,"Plug","Clock   /   "+key,"C3-CUP-"+key,"REF A B ISO_R",nets,ids=ids)
@@ -397,7 +397,7 @@ def clocks():
     block("Dual cap position   /   local wetting","Positive NC and NO indications.",
           "No end-cap power or shared wetting.", "A single moving switch cannot appoint.")
     for j,n in enumerate([9671,9673]):
-        nets=[f"K{j+1}_"+s for s in ("WET","NC5","NO5")]
+        nets=[f"K{j+1}_"+s for s in ("WET","NC","NO")]
         add("S"+str(n),"Cam","Cap test "+str(j+1),D2B,"COM NC NO",nets)
         for k,net in enumerate(nets):
             c(1871+3*j+k,net,f"S{n}.{k+1}")

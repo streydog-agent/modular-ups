@@ -123,4 +123,16 @@ def drawings():
     products.append(package("GYC_10x12.5_W", "Nichicon MCW 10x12.5. Provisional aid electrodes. No mechanical release",
                             11, 10.3, [smd(1, -4.2, 0, 4.4, 2.5), smd(2, 4.2, 0, 4.4, 2.5)] +
                             [smd("", x, y, 1.8, 1.0) for x in (-4.2, 4.2) for y in (-3.6, 3.6)]))
+    # TI SLVSH28A RYQ0021A, transferred from Control. Pads 7–11 span the package.
+    ryq = []
+    for i in range(4):
+        y = -.75 + .5*i
+        ryq.extend([smd(i+1, -2.4, y, .6, .25), smd(17-i, 2.4, y, .6, .25)])
+    for i, x in enumerate([-2.04, -1.54, -1.04, -.54, 0, .54, 1.04, 1.54, 2.04]):
+        if i in (0, 1, 7, 8):
+            h = .65 if i in (0, 8) else .6
+            ryq.extend([smd(5+i, x, 1.7-h/2, .25, h), smd(21-(0, 1, 7, 8).index(i), x, -1.7+h/2, .25, h)])
+        else:
+            ryq.append(smd(5+i, x, 0, .25, 3.4))
+    products.append(package("RYQ0021A", "TI TPS552892 VQFN 21", 5, 3, ryq))
     return dict(products)

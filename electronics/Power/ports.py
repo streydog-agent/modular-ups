@@ -22,8 +22,8 @@ def control(n, net, to, direction, purpose, default="low", domain="3V3 / PGND", 
 
 
 for i, (net, direction, domain, default, purpose) in enumerate([
-    ("V10_AUX", "in", "10V62", "absent", "gate bias"),
-    ("PGND", "return", "10V62", "open inhibits", "bias pair"),
+    ("BIAS_OK", "out", "3V3 / PGND", "low", "U8200 voltage window, 10k down at Control"),
+    ("PGND", "return", "3V3 / PGND", "open inhibits", "voltage status return"),
     ("UVLO_D", "in", "logic", "low", "UVLO veto"),
     ("EN_REQ_IN", "in", "3V3", "low", "R7807 ahead of clamp"),
     ("NFAULT_D", "both", "open drain", "wired veto", "U501 and clamps"),
@@ -36,7 +36,7 @@ for i, (net, direction, domain, default, purpose) in enumerate([
     p = 570 + i if i < 8 else 573 + i
     control(p, net, p + 100, direction, purpose, default, domain, "EN_PWM" if i == 3 else net,
             f"B{i + (1 if i < 8 else 4):04}")
-control(583, "MR_OK", 683, "in", "U7803.3 hard reset", domain="5V / PGND")
+control(583, "MR_OK", 683, "in", "U7803.3 reset and gate request via open R91701", domain="5V / PGND")
 control(584, "LEG_OK", 684, "out", "window valid to 5 V tolerant input", "22k down at Control", "5V / PGND")
 control(7801, "SYS5", 6801, "in", "protected logic supply", "absent", "5V / PGND", "V5")
 control(7802, "PGND", 6802, "return", "logic reference", "open inhibits", "5V / PGND")

@@ -33,12 +33,13 @@ def check():
         assert nodes[a[0]] == set(a), (line,nodes[a[0]])
     for row in ("R2607.2 K2601.4","K2601.6 J2611.1","K2602.6 J2613.1",
                 "K90070.6 J90070.1","K90071.6 J90071.1",
-                "K90070.4 R90100.2 U9012.3 U9012.6 TP90101.1"):
+                "K90070.4 R90100.2 R90101.1 TP90101.1"):
         exact(c2,row)
     assert {"K90071.4","K2602.4"} <= c2["U701.15"]
-    assert {"U9012.8","C9012.1","R90100.1","R90101.1"} <= c2["R2607.1"]
-    assert "R90104.1" in c2["U701.1"] and "R90104.1" not in c2["U9012.8"]
-    assert ctrl["R2607"].startswith("510R") and ctrl["R90100"].startswith("2K2")
+    exact(c2,"C9012.1 R90101.2 U701.11")
+    assert "R90100.1" in c2["U701.1"] and "R90100.1" not in c2["R2607.1"]
+    assert "R90104.1" in c2["U701.37"] and "R90104.2" in c2["U701.15"]
+    assert ctrl["R2607"].startswith("510R") and ctrl["R90100"].startswith("806R")
     for k in (3,4,8):
         assert len(c3[f"JA9105.S{k}"]) == 3
         assert f"JB9105.S{k}" in c3[f"JA9105.S{k}"]

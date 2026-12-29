@@ -1,10 +1,10 @@
 # Modular UPS · Three-battery 450 W kit
 
-## Distributed design · simplified Control
+## Distributed design · Control watchdog study
 
-**[Control electrical block diagram](electronics/Control/Blocks.pdf)** · [What changed in C01–C93](electronics/Control/Review.md) · [Control drawing](electronics/drawings/Control-Schematic.pdf) · [Open questions on #143](https://github.com/streydog-agent/modular-ups/issues/143)
+**[What changed](electronics/Control/Review.md)** · [Control drawing](electronics/drawings/Control-Schematic.pdf) · [Power drawing](electronics/drawings/Power-Schematic.pdf) · [Open questions on #143](https://github.com/streydog-agent/modular-ups/issues/143)
 
-Both studies are merged into `design/distributed-450`. The owner accepted Power for this review round. The revised Control board has 374 fitted positions. Its 18-page schematic uses one MCU and one FPGA. Temperature switches replace the need for fan-speed and air-velocity checks. The schematics remain on engineering hold.
+This branch studies the next simplification after [the block diagram review](https://github.com/streydog-agent/modular-ups/tree/469d96c). Each station uses one MCU, one FPGA and one hardware watchdog. Control has 267 fitted positions. Power has 252 including the gate supply. Do not mix versions at J570/J670. The [previous electrical maps](electronics/drawings/README.md#drawing-status) stay fixed during review. The schematics remain on engineering hold.
 
 **[Automatic battery characterization](docs/characterization.md)** · **[Two-relay architecture](docs/relay-450.md)** · **[Signed current and ripple](firmware/controls/ripple/README.md)**. Each station has a switched load for one short step during enrollment. A successful step preserves capacitor charge. Actual board layout, ADC integration and the thermal and battery limits remain open. Pause at schematic review.
 
@@ -28,7 +28,7 @@ Three identical stations each contain Power and Control, one MCU and one FPGA. E
 
 [**Browse all 39 sheets**](electronics/drawings/README.md) · [Power](electronics/drawings/Power-Schematic.pdf) · [Control](electronics/drawings/Control-Schematic.pdf) · [Interconnect](electronics/drawings/Interconnect-Schematic.pdf) · [Inverter](electronics/drawings/Inverter-Schematic.pdf)
 
-Start on [Power page 3](electronics/drawings/Power-Schematic.pdf#page=3), follow [Control page 16](electronics/drawings/Control-Schematic.pdf#page=16) and [the thermal chain on page 6](electronics/drawings/Interconnect-Schematic.pdf#page=6). The [one-sheet inverter](electronics/drawings/Inverter-Schematic.pdf) stays frozen. Earlier harnesses, layouts and firmware are incompatible. Preserve the physical inhibits.
+Start on [Power page 3](electronics/drawings/Power-Schematic.pdf#page=3), follow [Control page 15](electronics/drawings/Control-Schematic.pdf#page=15) and [the thermal chain on page 6](electronics/drawings/Interconnect-Schematic.pdf#page=6). The [one-sheet inverter](electronics/drawings/Inverter-Schematic.pdf) stays frozen. Earlier harnesses, layouts and firmware are incompatible. Preserve the physical inhibits.
 
 <details>
 <summary>Earlier centralized power, startup and board references</summary>
