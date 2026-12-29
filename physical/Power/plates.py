@@ -231,7 +231,7 @@ def output(d):
     d.track('HV_LOCAL',I2,.35,(92.55,19.7),(92.55,24.))
     d.track('HV_LOCAL',F,.25,'U501.6',(66.25,49.75),(65.85,50.15))
     d.via('HV_LOCAL',65.85,50.15)
-    d.track('HV_LOCAL',F,.24,'C524.1',(65.85,50.85),(65.85,50.15))
+    d.track('HV_LOCAL',F,.24,(65.85,51.3),(65.85,50.15))
     d.track('HV_LOCAL',I3,.35,(65.85,50.15),(65.85,49.7),(66.45,49.1),(79.05,49.1),(79.5,49.55))
     # Shunt and harness. Paired K501 holes carry the switched rail into
     # both force layers. Keep the two independent Kelvin toes accessible.

@@ -6,12 +6,12 @@ from tempfile import TemporaryDirectory
 from board import *
 from assembly import csv_exports
 import packages
-import placement, sense, gate, plates, floating, drivers, analog, signals
+import placement, sense, gate, plates, floating, drivers, analog, signals, voltage
 from project import create_project
 from quality import measure
 
 
-MANUAL=(sense,gate,plates,floating,drivers,analog)
+MANUAL=(sense,gate,plates,floating,drivers,analog,voltage)
 PROJECT=('Power.kicad_pcb','Power.kicad_pro','fp-lib-table')
 RSLAYERS=(F,B,I2,I3)
 

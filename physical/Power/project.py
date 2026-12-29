@@ -7,8 +7,9 @@ def create_project(folder, *, artwork=False):
     project = json.loads((SCH/'Power.kicad_pro').read_text())
     design = project['board']['design_settings']
     assert not design['drc_exclusions']
-    design['rules'].update(min_clearance=.20, min_track_width=.20,
-                           min_copper_edge_clearance=.50, min_hole_clearance=.25,
+    design['rules'].update(min_clearance=.20, min_track_width=.20, min_connection=.15,
+                           solder_mask_to_copper_clearance=.09,
+                           min_copper_edge_clearance=.50, min_hole_clearance=.30,
                            min_hole_to_hole=.25, min_through_hole_diameter=.30,
                            min_via_annular_width=.15, min_via_diameter=.60,
                            min_silk_clearance=.15, min_text_height=1.,
