@@ -1,0 +1,35 @@
+Type,Part,Specification,Unit,PiecesKit,NetKit,ReserveKit,Schedule,Note,State
+Wire,Alpha 6719 Black,10 AWG MPPE,mm,6,728.219,801,Blanks.csv,Station cuts only,HOLD
+Wire,Alpha 6719 Red,10 AWG MPPE,mm,6,698.043,771,Blanks.csv,Station cuts only,HOLD
+Wire,Alpha 6717 Black,14 AWG MPPE,mm,3,299.086,336,Blanks.csv,Station cuts only,HOLD
+Wire,Alpha 6717 Red,14 AWG MPPE,mm,15,1343.659,1650,Blanks.csv,Station cuts only,HOLD
+Wire,Alpha 6715 Black,18 AWG MPPE,mm,3,205.316,243,Blanks.csv,Station cuts only,HOLD
+Wire,Alpha 6715 Blue,18 AWG MPPE,mm,3,215.367,252,Blanks.csv,Station cuts only,HOLD
+Wire,Alpha 6715 White,18 AWG MPPE,mm,6,384.082,459,Blanks.csv,Station cuts only,HOLD
+Wire,Alpha 6714 Blue,20 AWG MPPE,mm,9,701.714,813,Blanks.csv,Station cuts only,HOLD
+Wire,Alpha 6714 White,20 AWG MPPE,mm,9,610.342,723,Blanks.csv,Station cuts only,HOLD
+Wire,Alpha 6713 Black,22 AWG MPPE,mm,9,605.200,720,Blanks.csv,Station cuts only,HOLD
+Wire,Alpha 6713 White,22 AWG MPPE,mm,18,1277.587,1506,Blanks.csv,Station cuts only,HOLD
+Wire,Alpha 6712 Black,24 AWG MPPE,mm,24,1799.357,2100,Blanks.csv,Station cuts only,HOLD
+Wire,Alpha 6712 Blue,24 AWG MPPE,mm,15,941.221,1128,Blanks.csv,Station cuts only,HOLD
+Wire,Alpha 6712 Orange,24 AWG MPPE,mm,15,926.741,1125,Blanks.csv,Station cuts only,HOLD
+Wire,Alpha 6712 White,24 AWG MPPE,mm,90,6734.325,7869,Blanks.csv,Station cuts only,HOLD
+Wire,Alpha 6712 Yellow,24 AWG MPPE,mm,18,1587.998,1812,Blanks.csv,Station cuts only,HOLD
+Wire,Alpha 6711 Black,26 AWG MPPE,mm,3,201.224,240,Blanks.csv,Station cuts only,HOLD
+Wire,Alpha 6711 White,26 AWG MPPE,mm,69,4628.143,5520,Blanks.csv,Station cuts only,HOLD
+Detail,H-AIR-LEFT,PPS-GF40,ea,3,3,3,Details.csv,InletLeft,HOLD
+Detail,H-AIR-RIGHT,PPS-GF40,ea,3,3,3,Details.csv,InletRight,HOLD
+Detail,H-AIR-WEB,PPS-GF40,ea,3,3,3,Details.csv,InletWeb,HOLD
+Detail,H-FEED-BOTTOM,PPS-GF40,ea,3,3,3,Details.csv,FeedBottom,HOLD
+Detail,H-FEED-TOP,PPS-GF40,ea,3,3,3,Details.csv,FeedTop,HOLD
+Detail,H-POST,FR-4 bare,ea,3,3,3,Details.csv,PostBarrier,HOLD
+Detail,H-REAR,PPS-GF40,ea,3,3,3,Details.csv,RearCarrier,HOLD
+Detail,H-SIDE,PPS-GF40,ea,3,3,3,Details.csv,SideCarrier,HOLD
+Detail,H-TEE,"C110 half hard, post-tin",ea,6,6,6,Details.csv,BUS1_Saddle BUS2_Saddle,HOLD
+Detail,H-TEST,"C110 half hard, post-tin",ea,3,3,3,Details.csv,TestLink,HOLD
+Detail,H-WET,"C110 half hard, post-tin",ea,3,3,3,Details.csv,WetBar,HOLD
+Detail,H-WET-BRIDGE,PPS-GF40,ea,3,3,3,Details.csv,WetCarrier,HOLD
+Sleeve,Alpha FIT-221-3/32 Black,Crosslinked polyolefin,mm,27,378,351,Splices.csv,"14 maximum installed, trial 13 raw",HOLD
+Process,SAC305,Fillet,mL,597,0.466941,0.5,Deposits.csv,"Net only, before setup and yield",HOLD
+Process,SI 5145,Bed,mL,51,0.236093,0.3,Deposits.csv,"Net only, before setup and yield",HOLD
+Process,SI 5607,Mould,mL,60,11.660203,11.7,Deposits.csv,"Net only, before setup and yield",HOLD
