@@ -42,8 +42,14 @@ def gap(a,b):
     return max(l-i,x-r,u-j,y-v)
 
 
+def bores(d):
+    return sorted((*xy(t.GetPosition()),t.GetDrillValue()/2.e6)
+                  for t in d.board.GetTracks() if t.Type()==pcb.PCB_VIA_T)
+
+
 class Ink:
-    def __init__(self,d,layer):
+    def __init__(self,d,layer,holes):
+        self.holes=holes
         self.d=d
         self.layer=layer
         mask=pcb.F_Mask if layer==FRONT else pcb.B_Mask
@@ -80,9 +86,26 @@ class Ink:
             if gap(box,bb)<margin:
                 yield 'ink '+name
 
+    def clear(self,box,obj=None,dx=0.,dy=0.):
+        a,b,c,e=box
+        marks=None
+        for x,y,r in self.holes:
+            if min(x-a,c-x,y-b,e-y)<-r-.11:
+                continue
+            if obj is None:
+                return False
+            if marks is None:
+                marks=pcb.SHAPE_POLY_SET()
+                obj.TransformTextToPolySet(marks,0,1000,pcb.ERROR_OUTSIDE)
+            if marks.Distance(pt(x-dx,y-dy))/1.e6<r+.105:
+                return False
+        return True
+
     def text(self,msg,x,y,w=.85,h=1.,stroke=.16,angle=0,optional=False,omit='',margin=.19):
         obj,box=centered(self.d,self.layer,msg,x,y,w,h,stroke,angle)
         bad=list(self.collisions(box,omit,margin))
+        if not self.clear(box,obj):
+            bad.append('via')
         if bad:
             if not optional:
                 self.notes.append((msg,x,y,bad))
@@ -93,7 +116,7 @@ class Ink:
 
     def dot(self,x,y,r=.22):
         area=(x-r,y-r,x+r,y+r)
-        if next(self.collisions(area),None):
+        if next(self.collisions(area),None) or not self.clear(area):
             return False
         t=pcb.PCB_SHAPE(self.d.board)
         t.SetLayer(self.layer)
@@ -109,6 +132,8 @@ class Ink:
     def line(self,x,y,u,v,width=.18,optional=False,omit=''):
         bb=inset((min(x,u),min(y,v),max(x,u),max(y,v)),-width/2)
         bad=list(self.collisions(bb,omit))
+        if not self.clear(bb):
+            bad.append('via')
         if bad:
             if not optional:
                 self.notes.append(('line',x,y,bad))
@@ -125,10 +150,13 @@ def pairs(ink):
         assert abs(x-35.-(i-1)*2.8)<1e-6 and y==2.5
         assert ink.d.n(row['Power'])==row['Net_P']
         if front:
-            ink.text(pair_text(i),x,5.0 if i in (19,20) else 4.65,
+            row=7.25 if i in (19,20) else 5.30 if 22<=i<=25 else 4.85
+            if i==3:
+                x,row=41.30,5.15
+            ink.text(pair_text(i),x,row,
                      w=.75 if i in SIGN else .82,stroke=.15)
         else:
-            ink.text(row['Power'].split('.')[0],x,3.60,w=.82,stroke=.15,angle=90)
+            ink.text(row['Power'].split('.')[0],x,2.20,w=.82,stroke=.15,angle=90)
 
 
 def front(ink):
@@ -140,10 +168,15 @@ def front(ink):
     t('S',23.,4.65)
     t('G',25.8,4.65)
     ink.line(32.7,1.55,32.7,3.45,.3)
+    ink.line(84.05,4.55,84.05,6.20,.17)
+    ink.line(89.55,4.55,89.55,6.20,.17)
     ink.line(120.5,1.55,120.5,3.45,.3)
-    for x,label in [(15.,'BAT -'),(23.,'BAT +'),(96.,'FROM F'),(105.,'TO F'),
-                    (119.,'P1 +'),(128.,'P2 -')]:
-        t(label,x,99.)
+    t('BAT -',15.,99.)
+    t('BAT +',23.,99.)
+    for x,label in [(91.7,'FROM F'),(101.35,'TO F')]:
+        t(label,x,94.,angle=90)
+    t('P1 +',119.,87.65)
+    t('P2 -',128.,87.65)
     for x,y,n in [(5.5,29.,'R414'),(5.5,54.,'R415'),
                   (154.5,57.,'R503'),(154.5,79.,'R504')]:
         t(n,x,y,w=1.0,h=1.15,stroke=.18)
@@ -165,35 +198,35 @@ def front(ink):
     for ref,x,y,a in [
             ('C502',74.2,85.5,90),('C552',38.,18.5,0),('C553',53.5,87.25,0),
             ('C554',93.7,11.25,0),('C555',98.8,72.,90),
-            ('C9654',91.,51.25,0),('C9652',136.7,53.,90),('C9653',136.7,65.,90),
+            ('C9654',91.,51.80,0),('C9652',136.7,53.,90),('C9653',136.7,65.,90),
             ('K402',17.25,81.,0),('K501',133.45,65.,90),('U9652',126.,7.,0),
             ('L501',60.5,14.85,0),('L502',60.5,73.85,0),
-            ('Q502',75.65,36.5,90),('Q503',75.65,27.5,90),
-            ('Q602',75.65,61.5,90),('Q603',75.65,52.5,90),
+            ('Q502',75.4,36.5,90),('Q503',75.4,27.5,90),
+            ('Q602',75.4,61.5,90),('Q603',75.4,52.5,90),
             ('D501',17.6,16.,90),('D506',23.75,43.7,0),
-            ('R591',31.,24.,90),('R592',38.5,57.7,0),
+            ('R591',30.20,24.,90),('R592',38.5,57.7,0),
             ('R9670',19.7,84.6,90),('R502',112.,81.95,0),
-            ('F9671',31.85,85.5,90),('F9673',111.75,97.65,0)]:
+            ('F9671',31.85,85.5,90),('F9673',111.75,98.,0)]:
         t(ref,x,y,angle=a)
         ink.identifiers.add(ref)
     for i,name in enumerate(('RAW','LV','HV','BUS','NC','G'),1):
         x,y=ink.d.pin('TP302',i)
-        t(name,87.50 if i==6 else x,13.35,w=.78,omit='C554' if i>=5 else '')
-    t('TP302',72.,7.20,w=.82)
+        t(name,87.50 if i==6 else x,13.0 if i==6 else 13.35,w=.78,omit='C554' if i>=5 else '')
+    t('TP302',72.,6.95,w=.82)
     t('K',24.46,30.,w=.82)
-    t('K',33.45,36.5,w=.82)
+    t('K',33.60,36.5,w=.82)
     for ref in ('R591','R592','R9670','R502'):
         x,y=ink.d.point(ref+'.1')
         l,u,r,b=bounds(ink.d.pads[ref+'.1'][0].GetBoundingBox())
         if ref in ('R591','R592'):
-            assert ink.dot(l-.85,u+.5)
+            if not ink.dot(l-.85,u+.25): ink.notes.append((ref,'dot',l-.85,u+.25))
         elif ref=='R9670':
-            assert ink.dot(l-.95,b)
+            if not ink.dot(l-1.45,b): ink.notes.append((ref,'dot',l-1.45,b))
         else:
-            assert ink.dot(r+.85,u+.5)
-    for msg,x,y in [('L1',39.6,35.5),('L2',40.,54.5),('2V5',39.6,50.5),
-                    ('IO1',48.1,37.5),('IO2',49.3,41.7),('D',51.,48.7),
-                    ('A',53.5,48.7),('10V',83.,42.5)]:
+            if not ink.dot(r+.85,u+.5): ink.notes.append((ref,'dot',r+.85,u+.5))
+    for msg,x,y in [('L1',39.6,35.75),('L2',40.,54.5),('2V5',39.6,49.55),
+                    ('IO1',48.1,37.5),('IO2',49.7,41.7),('D',51.,48.7),
+                    ('A',53.5,48.7),('10V',82.75,42.5)]:
         t(msg,x,y,w=.82)
 
 
@@ -202,17 +235,17 @@ def rear(ink):
     t('POWER   P01    HOLD',135.,3.65,w=1.05,h=1.25,stroke=.2)
     t('X   OPEN',14.,3.65,w=1.,h=1.15,stroke=.18)
     for x,name in [(23.,'J7845'),(25.8,'J7846')]:
-        t(name,x,3.6,w=.82,stroke=.15,angle=90)
+        t(name,x,2.20,w=.82,stroke=.15,angle=90)
     for x,name in [(15.,'J7841'),(23.,'J7840'),(96.,'J7843'),(105.,'J7842'),
                    (119.,'J7844'),(128.,'J554')]:
-        t(name,x,98.9)
+        t(name,x,97.75)
     t('JP401   OPEN',41.,80.)
-    for ref,x,y in [('U310',26.,93.8),('U311',24.5,54.5),
-                    ('U312',86.,26.),('U313',125.5,85.5)]:
+    for ref,x,y in [('U310',25.55,93.8),('U311',24.5,54.5),
+                    ('U312',86.,26.5),('U313',125.5,85.5)]:
         t(ref,x,y,w=.82,angle=90)
         ink.identifiers.add(ref)
     t('K501',115.,58.85,w=1.,h=1.15,stroke=.18)
-    t('K402',20.,72.5,w=1.,h=1.15,stroke=.18)
+    t('K402',20.,72.9,w=1.,h=1.15,stroke=.18)
     for x,y,msg in [(4.75,66.25,'8-'),(4.75,78.75,'1+'),(104.5,58.85,'3+'),
                     (104.5,75.15,'4-'),(131.25,56.75,'1'),(125.55,77.25,'2')]:
         t(msg,x,y)
@@ -225,7 +258,7 @@ def rear(ink):
         x,y=ink.d.pin('U9652',n)
         t(str(n),x+(2.45 if x>120 else -2.45),y)
 
-    t('R414',4.,29.,angle=90)
+    t('R414',1.25,29.,angle=90)
     t('R415',4.,54.,angle=90)
     t('R503',156.,57.,angle=90)
     t('R504',156.,78.,angle=90)
@@ -245,7 +278,7 @@ def open_sites(ink):
         ink.text('OPEN',36.5,48.7,w=.82)
     for ref,x,y in [('R91701',87.475,38.65),('R97700',148.,25.90),
                     ('R97701',21.25,66.25),('R97702',35.15,51.),
-                    ('R90188',119.,72.60),('R90190',7.10,30.4),('R90198',152.1,75.6)]:
+                    ('R90188',119.,72.60),('R90190',6.85,30.4),('R90198',152.1,75.6)]:
         if ink.d.f[ref].IsFlipped()==(ink.layer==REAR):
             ink.text('X',x,y,w=.96,h=1.05,stroke=.19)
 
@@ -300,6 +333,14 @@ def orientation(ink):
 
 
 def identifiers(ink):
+    # Keep the controller, buck and small gate parts readable even where
+    # the nominally centred legend would cross a tented via row.
+    fixed=[('U501',60.615,40.9,90),('D602',79.65,72.335,0)] if ink.layer==FRONT else [
+           ('U7803',58.,13.185,0),('U8201',84.2,48.685,0),('Q7804',64.,18.635,0),
+           ('D512',64.,35.685,0),('D513',61.115,30.15,90)]
+    for ref,x,y,angle in fixed:
+        ink.text(ref,x,y,w=.76,stroke=.15,angle=angle)
+        ink.identifiers.add(ref)
     # Omit a local name if no adjacent uncluttered line can carry it.
     # The two assembly drawings always carry every identifier.
     for ref in sorted(ink.bodies,key=lambda s:(s[0]!='U',s)):
@@ -308,8 +349,11 @@ def identifiers(ink):
         l,t,r,b=ink.bodies[ref]
         x,y=(l+r)/2,(t+b)/2
         found=False
-        for gap in (1.10,1.45,1.80):
-            for u,v,a in [(x,t-gap,0),(x,b+gap,0),(l-gap,y,90),(r+gap,y,90)]:
+        options=[(0.,g) for g in (1.10,1.45,1.80)]
+        for delta in (.25,.50,.75,1.00,1.25):
+            options.extend((i,g) for i in (delta,-delta) for g in (.95,1.20,1.50))
+        for delta,gap in options:
+            for u,v,a in [(x+delta,t-gap,0),(x+delta,b+gap,0),(l-gap,y+delta,90),(r+gap,y+delta,90)]:
                 if ink.text(ref,u,v,w=.82,angle=a,optional=True):
                     ink.identifiers.add(ref)
                     found=True
@@ -318,10 +362,12 @@ def identifiers(ink):
                 break
 
 
-def install(d,*,trial=False):
+def install(d,*,trial=False,holes=None):
+    if holes is None:
+        holes=bores(d)
     out=[]
     for layer,base in [(FRONT,front),(REAR,rear)]:
-        ink=Ink(d,layer)
+        ink=Ink(d,layer,holes)
         pairs(ink)
         base(ink)
         open_sites(ink)
@@ -329,6 +375,7 @@ def install(d,*,trial=False):
         identifiers(ink)
         if trial:
             print('Face',d.board.GetLayerName(layer),len(ink.placed),'marks')
+            print('Omitted',[k for k in sorted(ink.bodies) if k[0] in 'UQDF' and k not in ink.identifiers])
             for report in ink.notes:
                 print(*report)
         else:
@@ -363,7 +410,7 @@ def index(d,work):
     import copy
     template=copy.copy(d)
     template.board=pcb.BOARD()
-    inks=install(template)
+    inks=install(template,holes=bores(d))
     got,want=signature(d),signature(template)
     assert got==want,(list((want-got).items())[:3],list((got-want).items())[:3])
     assert set(CANS)=={k for k,f in d.f.items() if f.GetFPIDAsString().split(':')[-1].startswith('CP_')}
