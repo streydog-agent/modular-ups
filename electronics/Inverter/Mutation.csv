@@ -13,6 +13,15 @@ S9150.12,STOP,LOCK,Stop bypass,Rejected
 R9115.1,STOP,INTERLOCK_R,End resistor bypass,Rejected
 J9106.S5,NC,LOAD_EN,Unwanted spare pin tap,Rejected
 J9106.S9,NC,SEAT,Second interlock path retained,Rejected
-QF90001.2,LOAD_L,OEM_L,Live pole bypass,Rejected
-J9302.2,LOAD_N,P2,AC load returned via DC wiring,Rejected
-W90001.2,PE_LOAD,NC,Protective conductor interrupted,Rejected
+INV90001.L,OEM_L,OEM_N,Factory outputs shorted,Rejected
+INV90001.N,OEM_N,P2,AC load returned via DC wiring,Rejected
+INV90001.N,OEM_N,PE_HEAD,Neutral bonded to frame,Rejected
+INV90001.L,OEM_L,NC,Factory output lost,Rejected
+INV90001.FG,PE_HEAD,NC,Factory frame terminal omitted,Rejected
+INV90001.PE,PE_HEAD,NC,Factory earth continuity missing,Rejected
+PE90001.1,PE_HEAD,NC,Protective bond interrupted,Rejected
+PE90001.1,PE_HEAD,P2,Frame bonded to power return,Rejected
+J9301.1,absent,OEM_L,Captive AC plug reinstated,Rejected
+J9302.2,absent,OEM_N,External receptacle reinstated,Rejected
+QF90001.1,absent,OEM_L,Branch breaker reinstated,Rejected
+W90001.1,absent,PE_HEAD,Cord earth reinstated,Rejected

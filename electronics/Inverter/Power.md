@@ -1,12 +1,12 @@
 # Direct feed and conditional electrical checks
 
-The [NTS-450 specification](https://www.meanwell.com/Upload/PDF/NTS-450/NTS-450-SPEC.PDF) lists 450 W continuous and 91% typical efficiency at a linear 450 W load and 50 V input. Use the 148GFCI candidate at 120 V, 60 Hz, saving disabled, DIP 1–4 ON ON OFF OFF. Confirm the exact variant, switch interpretation and regulated-source compatibility. Voltage, transient and thermal margins require measurement.
+The [NTS-450 specification](https://www.meanwell.com/Upload/PDF/NTS-450/NTS-450-SPEC.PDF) lists 450 W continuous and 91% typical efficiency at a linear 450 W load and 50 V input. The goal is 120 V, 60 Hz, saving disabled. The [148GFCI default is 110 V](../../physical/Load/Inspection.md#manufacturer-obligations). Verify the proposed front DIP 1–4 setting ON ON OFF OFF, exact suffix and regulated-source compatibility on the received unit. The main rocker is at the DC end. Voltage, transient and thermal margins require measurement. **[HOLD](../../docs/Signoff.csv)** applies throughout.
 
 ## Command and loop currents
 
 * On [Control](../Control/Netlist.csv), R2607 is 510 Ω ±1% per station. Only the keyed station closes K2601 and K2602. At 4.71 V, allowing 1.50 V LED drop and 0.30 V for both switches and the harness gives **5.65 mA**. At 5.29 V and minimum resistance a pair short draws **10.48 mA** and dissipates 55.4 mW in R2607. No second resistor belongs at the inverter. Check both source switches at actual drive and temperature, leakage from unpowered followers, and LED voltage versus current. The 1.50 V data point is at 50 mA and 25 °C.
 * With the source inactive, measure residual LED drive against the [PhotoMOS](https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/8522/semi_eng_ge1b_aqy41_e.pdf) return threshold. The listed 0.4 mA minimum at 25 °C does not cover the full assembly.
-* S7 uses master R90100 and end R9115, both 2.20 kΩ ±1%. A 4.71–5.29 V source with 0–100 Ω total series resistance gives **1.037–1.214 mA**. Nominal END_SENSE is half the master rail at zero extra resistance. The [master comparator check](../Control/screens.py) checks the 45–55% window. See the [contact evidence](../../verification/distributed/review/LoadEnable.md#switch-current-and-reference-clock). Qualify the low-level contacts and summation of leakage. A plausible resistor value alone gives no authority to export battery power.
+* S7 uses S03 master R90100 at 806 Ω and C4 end R9115 at 2.20 kΩ, each ±1%. At 3.3 V with no extra resistance the current is 1.098 mA. The [Control sweep](../Control/Interlock.csv) at 3.15–3.45 V and 0–100 Ω additional series resistance gives **1.00445–1.15930 mA** and 0.72793–0.74425 of the master rail at the sense tap. The D2F and D4NS 1 mA reference uses 5 V. This lower voltage, the ZBE102 contact and aggregate leakage require [qualification](../../verification/distributed/review/LoadEnable.md#switch-current-and-reference-clock). A local 2.20 kΩ substitute can pass the window with a missing chain. No authority to export follows from this test alone.
 
 ## Precharge without extra storage
 
@@ -26,10 +26,20 @@ At 114.03 ms, meeting the upper limit requires at least 18.38 mF at 8.49 Ω, 20.
 
 [Input cases](Input.csv) compare two limits of a unity-power-factor model. Average current is 450 / (efficiency × input voltage). With perfectly smooth DC the RMS current equals that average. Full transfer of sinusoidal AC power gives a 120 Hz current of the form Iavg × (1 − cos(2ωt)), RMS √1.5 × Iavg, peak 2 × Iavg. At 48 V and 91% this gives 10.30 A average and 12.62 A RMS. At 45 V and 85% it gives 11.76 A average and 14.41 A RMS. These are sensitivity cases. Switching, reactive or pulsed loads and startup can exceed them.
 
-**F2101 and its holder are unselected.** A [20 A Littelfuse 324](https://www.farnell.com/datasheets/4601088.pdf) at illustrative application and temperature factors of 0.75 and 0.90 gives 13.50 A. It misses the adverse case by 0.91 A. Select against measured RMS, pulse energy, enclosure temperature, actual wire and connector limits, maximum DC voltage, available fault current, upstream selectivity and interrupt rating. Upsizing without checking clearing duty would leave that decision unresolved.
+**F2101 and its holder remain electrically unselected.** The [fit inventory](../../physical/Load/BOM.csv) uses Littelfuse 0314020.MXP with a SCHURTER 0031.1631 holder and 0031.1613 cap as dimensional gauges. For the [314/324 20 A comparison](https://www.farnell.com/datasheets/4601088.pdf), illustrative factors of 0.75 and 0.90 give 13.50 A. This misses the 45 V, 85% case by 0.91 A. Measured RMS, pulse energy, temperature, conductor and connector limits, maximum DC voltage, prospective fault current, upstream selectivity and interrupt rating must all support the eventual selection. Increasing the fuse rating alone leaves the clearing duty unresolved.
+
+The three [10 AWG pieces](../../physical/Load/ControlStock.csv) total 962.3439 mm of fitted copper. At the [nominal 20 °C resistance](../../physical/Load/Wiring.md#wire-only-loss-screen) of 3.631 mΩ they dissipate about 0.754 W at 14.41 A RMS. This excludes contacts, F2101, joints and the upstream stations. Include these losses and the hot-wire correction when budgeting the source. No additional storage or output rating follows from the calculation.
 
 Low alarm is 44 ±1 V, low stop 40 ±1 V and restart 50 ±1 V. A 48 V bus may never reach automatic restart after a trip. Check startup, ripple at the actual inverter terminals, load removal, source dropout, source impedance, thermal rise and restart behavior before choosing any added capacitance. Do not infer a required storage value from alarm voltage alone.
 
-## Protected outlet
+## Factory output
 
-[Outlet cases](Outlet.csv) approximate the breaker as 4 W at 6 A, equivalent to 111 mΩ, plus 0–60 mΩ for both cord conductors and ends. At unity power factor, 116.4 V and 30 mΩ added cord resistance, 450 W at the appliance yields **447.89 W at the outlet**. A 450 W outlet would require 452.13 W from the appliance in this case. No sustained overload credit is assumed. Verify the delivered target with the actual branch, load waveform, cooling and appliance.
+[Outlet cases](Outlet.csv) use total real watts divided by aggregate power factor and factory voltage to obtain RMS current. The 116.4, 120 and 123.6 V comparison points represent a ±3% sensitivity. Both receptacles draw on the same output.
+
+| Load at 120 V | Apparent power | RMS current | Interpretation |
+|---|---:|---:|---|
+| 450 W on one, or 225 W on each, unity PF | 450 VA | 3.75 A | Zero continuous nameplate margin. Delivery unproved. |
+| 225 W on each, aggregate PF 0.8 | 562.5 VA | 4.6875 A | Same real load, 25% more current. Require measured peaks and thermal evidence. |
+| 450 W on each, unity PF | 900 VA | 7.50 A | Exceeds continuous nameplate by 450 W. Reject as a sustained load. |
+
+The [earlier cord and breaker loss case](https://github.com/streydog-agent/modular-ups/blob/7abdb79/electronics/Inverter/Outlet.csv) belongs to the removed output assembly. There is no downstream kit conductor to include. Measure delivered power at the factory face with the exact unit, waveform, source and cooling. Any site wiring and protection introduce separate losses. The [installation requirement](../../docs/User-Manual.md#before-installation) applies to both sockets.

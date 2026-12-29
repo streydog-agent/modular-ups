@@ -12,14 +12,14 @@ def build():
         "One P pair and one keyed signal insert. Omit all six spare contacts",
         ids=ids, left=ids[:2]+ids[2::2])
     add("JINV1", "Clock end", "4 x P70-1000045R", "", "ClockPort", "TEST A B RET",
-        "REF_TEST CLK_A CLK_B CLK_R_ISO", "Passive clock and return test only",
+        "REF_TEST CLK_A CLK_B CLK_R_ISO", "Clock termination and unused reference pair",
         ids=("C1", "C2", "C3", "C4"), left=("C1", "C2"))
     res(2205, "120R", "CANH", "CANL", "CAN end termination", size="2512")
     res(2206, "120R", "CLK_A", "CLK_B", "Clock end termination", size="2512")
-    res(2207, "330R", "REF_TEST", "CLK_R_ISO", "Passive clock reference test")
+    res(2207, "330R", "REF_TEST", "CLK_R_ISO", "Passive termination on the spare pair")
     for ref, net in [("J9191", "P2"), ("J9192", "CLK_R_ISO")]:
         add(ref, net, "Captive return target", "C4:ReturnProbe", "Wire", "P", net,
-            "Separate flush landing for the return test at C3", fit="LAND")
+            "Separate flush land facing a dielectric blank on S01", fit="LAND")
     add("U9122", "AQY412EHAX  Form B", "AQY412EHAX", "C4:AQY412EHAX",
         "AQY412EHAX", "LED+ LED- NC_B NC_A", "LOAD_EN LOAD_RET RC2 RC1",
         "Dark closes the isolated remote contact. Verify resistance and leakage")

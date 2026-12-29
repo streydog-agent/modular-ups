@@ -1,4 +1,4 @@
-"""Conditional input ripple and protected outlet loss, not measured device limits."""
+"""Sensitivity cases at the DC input and the two shared factory receptacles."""
 from math import sqrt
 from schedule import csvfile
 
@@ -10,14 +10,14 @@ def table(title,rows):
 def run():
     ac=[]
     for v in (116.4,120.,123.6):
-        for cord in (0.,.030,.060):
-            # ABB 4 W at 6 A as equivalent resistance plus both wire legs.
-            r=4/36+cord
-            current=450/v
-            protected=(v-current*r)*current
-            needed=v*(v-sqrt(v**2-4*r*450))/(2*r)
-            ac.append([v,cord,r,current,protected,needed,450-protected])
-    assert abs(ac[0][4]-448.339356)<.00001 and all(row[4]<450<row[5] for row in ac)
+        # AC boundary at the appliance. No downstream kit wiring. Test
+        # sharing, poor aggregate power factor and two full-nameplate loads.
+        for a,b,pf in ((450,0,1),(225,225,1),(225,225,.8),(450,450,1)):
+            watts=a+b
+            va=watts/pf
+            ac.append([v,a,b,pf,watts,va,va/v,450-watts])
+    assert ac[4][6]==ac[5][6]==3.75 and ac[6][5:7]==[562.5,4.6875]
+    assert ac[7][-1]==-450
     dc=[]
     for v in (45.,48.,50.):
         for efficiency in (.91,.85):
@@ -29,6 +29,6 @@ def run():
             dc.append([v,efficiency,mean,rms,peak,link_screen,link_screen-rms])
     assert dc[1][-1]<0 and dc[-2][-1]>0
     return {
-        "Outlet.csv":table("Source_V,Cord_ohm,Series_ohm,OEM_A,Outlet_from_450_W,OEM_for_450_W,Loss_W",ac),
+        "Outlet.csv":table("Factory_V,Socket_A_W,Socket_B_W,Combined_PF,Combined_W,Combined_VA,Combined_rms_A,Nameplate_minus_load_W",ac),
         "Input.csv":table("DC_V,Efficiency,Average_A,Full_2f_rms_A,Full_2f_peak_A,Trial_A,Trial_minus_rms_A",dc),
     }

@@ -1,14 +1,11 @@
 Ref,Candidate_MPN,Kit,Function,Class,State
 F2101,Unselected,1,Inline at bus entry. Select fuse and holder against conductor and DC fault duty,Wired,HOLD
-INV90001,NTS-450-148GFCI,1,Factory GFCI and local switch. No internal alterations. Confirm FG bond and suffix,Wired,HOLD
+INV90001,NTS-450-148GFCI,1,Both factory sockets accessible. No added AC wiring. Verify PE to FG and site protection,Wired,HOLD
 J402,XHP-2,1,Retained two-wire mating plug at appliance. Do not bridge to P2,Wired,HOLD
-J9301,HBL5266C,1,Captive mating plug. Verify complete output assembly before use,Wired,HOLD
-J9302,HBL5269C,1,Single protected cord outlet. No parallel sources. Verify cord OD and ratings,Wired,HOLD
-PE90001,Panduit LCA12-10-L,1,OEM case bond point. Confirm approved terminal and first-make last-break,Wired,HOLD
-QF90001,2CDS272337R0064,1,Branch-rated two-pole breaker in retained enclosure. Installation approval pending,Wired,HOLD
+PE90001,130191,1,TE SOLISTRAND ring on LD-135. One unswitched 12 AWG bond from FG. No neutral or P2 bond,Wired,HOLD
 R2205,RC2512FR-07120RL,1,CAN end termination,Passive,HOLD
 R2206,RC2512FR-07120RL,1,Clock end termination,Passive,HOLD
-R2207,RC0603FR-07330RL,1,Passive clock reference test,Passive,HOLD
+R2207,RC0603FR-07330RL,1,Passive termination on the spare pair,Passive,HOLD
 R9115,RC0603FR-072K2L,1,Single series end resistor,Passive,HOLD
 S90007,D4NS-1BF,1,"Seat contact, closed with key engaged",Wired,HOLD
 S90008,D4NS-1BF,1,"Lock contact, closed with key engaged",Wired,HOLD
@@ -24,11 +21,11 @@ J402,SXH-001T-P0.6,2,Two RC terminals. Verify crimp and wire gauge,Assembly,HOLD
 S90007 S90008,D4DS-K1,2,One key per switch. Check actuation and retention,Assembly,HOLD
 S9150,ZB4BS844,1,Red latching stop operator,Assembly,HOLD
 S9150,ZB4BZ009,1,Stop collar,Assembly,HOLD
-J9301 J9302 W90001,12 AWG three-conductor flexible cord,1,Field cord including W90001 earth,Assembly,HOLD
-QF90001,TH35-7.5 rail segment,1,Breaker retention and clearances,Assembly,HOLD
-F2101,Unselected,1,"Fuse holder, insulated DC pair, matched crimp ends and shrouds",Mechanical gap,HOLD
-J402 J9106,Unselected,1,Signal and retained remote harness with strain relief,Mechanical gap,HOLD
-INV90001,Unselected,1,"PE hardware, captive socket blank, GFCI access and ventilated restraint",Mechanical gap,HOLD
-S90008,Unselected,1,Mechanical lock and seat hardware,Mechanical gap,HOLD
-QF90001,Unselected,1,"Branch enclosure, cord grips and PE bonding",Mechanical gap,HOLD
-J9191 J9192,Unselected,1,"Low-energy carrier, two captive targets and wire transitions",Mechanical gap,HOLD
+S90007 S90008,N0.5-3.7,4,"Rings for contacts 11 and 12 only, 20 AWG",Assembly,HOLD
+S90007 S90008,53015030,2,Cable glands with split inserts,Assembly,HOLD
+INV90001.DCP INV90001.DCN,130191,2,TE SOLISTRAND 10 AWG rings on OEM DC posts,Assembly,HOLD
+INV90001.FG PE90001,Alpha 6718 GN/YL,1,One 12 AWG frame wire. See physical/Load/Bond.csv,Assembly,HOLD
+F2101,physical/Load/BOM.csv,1,FH2101 holder and cap. 0314020.MXP is only a fit gauge,Included assembly,HOLD
+J402 J9106 JINV1,physical/Load/ControlStock.csv,1,"Nineteen power and signal pieces, including two remote wires",Included assembly,HOLD
+INV90001 S90007 S90008,physical/Load/BOM.csv,1,"Ventilated restraint, dock lock and bed hardware",Included assembly,HOLD
+J9191 J9192,physical/Inverter/Assembly.csv,1,"Five fitted parts, two target lands and thirteen wire lands",Included assembly,HOLD

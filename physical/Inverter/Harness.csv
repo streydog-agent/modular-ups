@@ -1,33 +1,24 @@
-Net,From,To,AWG,Allowance_mm,Detail
-P1,J9106.P1,F2101.1,10,65,Shortest entry to covered fuse holder
-INV48_P,F2101.2,INV90001.DCP,10,260,Paired with DCN and strain relieved
-P2,J9106.P2,INV90001.DCN,10,325,Continuous unswitched return with separately rated tap
-P2,J9106.P2,W5.1,24,90,Captive flush-target spur only via insulated P2 tap
-CANH,J9106.S1,W6.1,24,70,CAN pair
-CANL,J9106.S2,W7.1,24,70,CAN pair
-LOAD_EN,J9106.S3,W11.1,24,80,LED anode pair
-LOAD_RET,J9106.S4,W10.1,24,80,Dedicated LED return
-INTERLOCK,J9106.S7,S90007.11,24,110,Seat contact
-SEAT,S90007.12,S90008.11,24,95,Lock contact
-LOCK,S90008.12,S9150.11,24,150,Latched stop
-STOP,S9150.12,W8.1,24,150,Stop to end resistor
-INTERLOCK_R,J9106.S8,W9.1,24,85,Independent return from end resistor
-REF_TEST,JINV1.C1,W4.1,24,40,Clock end test
-CLK_A,JINV1.C2,W3.1,24,40,Clock pair
-CLK_B,JINV1.C3,W2.1,24,40,Clock pair
-CLK_R_ISO,JINV1.C4,W1.1,24,40,No P2 bond
-RC1,J402.1,W12.1,24,250,NC contact A to retained dry plug
-RC2,J402.2,W13.1,24,250,NC contact B to retained dry plug
-RC1,J402.1,INV90001.R1,-,0,Factory mating connection
-RC2,J402.2,INV90001.R2,-,0,Factory mating connection
-OEM_L,INV90001.L,J9301.1,-,0,Captive OEM plug
-OEM_N,INV90001.N,J9301.2,-,0,Captive OEM plug
-PE_HEAD,INV90001.PE,J9301.3,-,0,Captive OEM plug earth
-PE_HEAD,INV90001.FG,PE90001.1,-,0,Case bond lug
-PE_HEAD,PE90001.1,W90001.1,12,250,Permanent bond tee to enclosure and OEM FG
-PE_HEAD,J9301.3,W90001.1,12,150,Continuous protective conductor through guarded breaker box
-OEM_L,J9301.1,QF90001.1,12,150,Protected input line
-OEM_N,J9301.2,QF90001.3,12,150,Protected input neutral
-LOAD_L,QF90001.2,J9302.1,12,350,Single captive cord line
-LOAD_N,QF90001.4,J9302.2,12,350,Single captive cord neutral
-PE_LOAD,W90001.2,J9302.3,12,350,Continuous protective conductor through cord to outlet
+Net,From,To,AWG,Fitted_mm,TrialBlank_mm,FrozenAWG,Allowance_mm,Piece,Detail,State
+P1,J9106.P1,F2101.1,10,73.1444,86,10,65,P1,Shortest entry to covered fuse holder,HOLD
+INTERLOCK,J9106.S7,S90007.11,20,176.2124,189,24,110,INTERLOCK,Seat contact,HOLD
+SEAT,S90007.12,S90008.11,20,159.1864,172,24,95,SEAT,Lock contact,HOLD
+LOCK,S90008.12,S9150.11,20,183.8968,196,24,150,LOCK,Latched stop,HOLD
+STOP,S9150.12,W8.1,20,159.0251,172,24,150,STOP,Stop to end resistor,HOLD
+P2,J9106.P2,W5.1,24,108.7431,121,24,90,P2,Insulated window tap on DCN. No second crimp lead,HOLD
+CLK_R_ISO,JINV1.C4,W1.1,24,70.6568,83,24,40,CLK_R_ISO,No P2 bond,HOLD
+CLK_B,JINV1.C3,W2.1,24,70.4699,83,24,40,CLK_B,Clock pair,HOLD
+CLK_A,JINV1.C2,W3.1,24,70.3894,83,24,40,CLK_A,Clock pair,HOLD
+REF_TEST,JINV1.C1,W4.1,24,70.4163,83,24,40,REF_TEST,Spare reference conductor to R2207,HOLD
+CANH,J9106.S1,W6.1,24,58.756,71,24,70,CANH,CAN pair,HOLD
+CANL,J9106.S2,W7.1,24,65.9851,78,24,70,CANL,CAN pair,HOLD
+INTERLOCK_R,J9106.S8,W9.1,24,58.1711,71,24,85,INTERLOCK_R,Independent return from end resistor,HOLD
+LOAD_RET,J9106.S4,W10.1,24,73.5096,86,24,80,LOAD_RET,Dedicated LED return,HOLD
+LOAD_EN,J9106.S3,W11.1,24,76.2677,89,24,80,LOAD_EN,LED anode pair,HOLD
+INV48_P,F2101.2,INV90001.DCP,10,397.771,410,10,260,INV48_P,Paired with DCN and strain relieved,HOLD
+P2,J9106.P2,INV90001.DCN,10,491.4285,504,10,325,DCN,Continuous unswitched return with separately rated tap,HOLD
+RC1,J402.1,W12.1,24,748.1851,761,24,250,RC1,NC contact A to retained dry plug,HOLD
+RC2,J402.2,W13.1,24,742.1851,755,24,250,RC2,NC contact B to retained dry plug,HOLD
+PE_HEAD,INV90001.FG,PE90001.1,12,150.0937,163,-,-,FG,Fixed green/yellow bond. FG clamp to TE 130191 on M5 bed seat LD-135,HOLD
+RC1,J402.1,INV90001.R1,-,0,0,-,0,-,Factory mating connection,HOLD
+RC2,J402.2,INV90001.R2,-,0,0,-,0,-,Factory mating connection,HOLD
+PE_HEAD,INV90001.PE,INV90001.FG,-,0,0,-,0,-,Factory continuity assumption. Verify both sockets to FG. No added wire,HOLD

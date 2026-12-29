@@ -62,7 +62,7 @@ def assembly(board):
         pins=" ".join(f"{n}={board.wires[ref][n]}" for n in p.pads)
         netlist.append([ref,p.fit,p.value,p.land,pins,"HOLD",p.page,p.duty,p.bypass])
         bom.append([ref,p.value,p.mpn,p.land,int(p.fit=="FIT"),p.fit,category(ref),p.page,"HOLD"])
-        if p.fit=="FIT" and ref not in ("J9106","JINV1","W90001"):
+        if p.fit=="FIT" and ref not in ("J9106","JINV1"):
             install.append([ref,p.mpn,1,p.duty,category(ref),"HOLD"])
     # Expand port aggregates once. Additional pieces do not alter the device count.
     hardware=[
@@ -76,19 +76,21 @@ def assembly(board):
         ("S90007 S90008","D4DS-K1",2,"One key per switch. Check actuation and retention"),
         ("S9150","ZB4BS844",1,"Red latching stop operator"),
         ("S9150","ZB4BZ009",1,"Stop collar"),
-        ("J9301 J9302 W90001","12 AWG three-conductor flexible cord",1,"Field cord including W90001 earth"),
-        ("QF90001","TH35-7.5 rail segment",1,"Breaker retention and clearances"),
+        ("S90007 S90008","N0.5-3.7",4,"Rings for contacts 11 and 12 only, 20 AWG"),
+        ("S90007 S90008","53015030",2,"Cable glands with split inserts"),
+        ("INV90001.DCP INV90001.DCN","130191",2,"TE SOLISTRAND 10 AWG rings on OEM DC posts"),
+        ("INV90001.FG PE90001","Alpha 6718 GN/YL",1,"One 12 AWG frame wire. See physical/Load/Bond.csv"),
     ]
     install.extend([ref,mpn,qty,duty,"Assembly","HOLD"] for ref,mpn,qty,duty in hardware)
-    for ref,duty in [
-        ("F2101","Fuse holder, insulated DC pair, matched crimp ends and shrouds"),
-        ("J402 J9106","Signal and retained remote harness with strain relief"),
-        ("INV90001","PE hardware, captive socket blank, GFCI access and ventilated restraint"),
-        ("S90008","Mechanical lock and seat hardware"),
-        ("QF90001","Branch enclosure, cord grips and PE bonding"),
-        ("J9191 J9192","Low-energy carrier, two captive targets and wire transitions"),
+    # Physical ledgers cover the fitted set once including trim stock.
+    # Retain the design hold on the fuse and on every indicated assembly.
+    for ref,source,duty in [
+        ("F2101","Load/BOM.csv","FH2101 holder and cap. 0314020.MXP is only a fit gauge"),
+        ("J402 J9106 JINV1","Load/ControlStock.csv","Nineteen power and signal pieces, including two remote wires"),
+        ("INV90001 S90007 S90008","Load/BOM.csv","Ventilated restraint, dock lock and bed hardware"),
+        ("J9191 J9192","Inverter/Assembly.csv","Five fitted parts, two target lands and thirteen wire lands"),
     ]:
-        install.append([ref,"Unselected",1,duty,"Mechanical gap","HOLD"])
+        install.append([ref,"physical/"+source,1,duty,"Included assembly","HOLD"])
     return {
         "BOM.csv":csvfile("Ref,Value,Candidate_MPN,Footprint,Kit,Population,Class,Sheet,State",bom),
         "Netlist.csv":csvfile("Ref,Population,Value,Footprint,Pin_nets,State,Sheet,Function,Bypass",netlist),

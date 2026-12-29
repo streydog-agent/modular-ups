@@ -83,7 +83,13 @@ def parse(xml):
         assert nc or name not in names,(label,names.get(name))
         names[name]=label
         nodes=net.findall("node")
-        assert len(nodes)==1 if nc else len(nodes)>=2,(name,len(nodes))
+        if name in ("OEM_L","OEM_N"):
+            # Only the two named external factory terminals are singleton
+            # nets. Marking their kit boundary must never hide other opens.
+            assert len(nodes)==1 and nodes[0].get("ref")=="INV90001"
+            assert name=="OEM_"+nodes[0].get("pin") and nodes[0].get("pintype")=="passive+no_connect"
+        else:
+            assert len(nodes)==1 if nc else len(nodes)>=2,(name,len(nodes))
         for node in nodes:
             r,i=node.get("ref"),node.get("pin")
             assert i not in board.wires[r],(r,i)

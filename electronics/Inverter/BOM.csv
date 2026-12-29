@@ -5,11 +5,8 @@ J402,RC harness,XHP-2,,1,FIT,Wired,Inverter,HOLD
 J9106,Chain end,1327FP + 1327G6FP + 43020-1200,,1,FIT,Wired,Inverter,HOLD
 J9191,P2,Captive return target,C4:ReturnProbe,0,LAND,Harness land,Inverter,HOLD
 J9192,CLK_R_ISO,Captive return target,C4:ReturnProbe,0,LAND,Harness land,Inverter,HOLD
-J9301,NEMA 5-15P,HBL5266C,,1,FIT,Wired,Inverter,HOLD
-J9302,NEMA 5-15R,HBL5269C,,1,FIT,Wired,Inverter,HOLD
 JINV1,Clock end,4 x P70-1000045R,,1,FIT,Wired,Inverter,HOLD
-PE90001,PE bonding point,Panduit LCA12-10-L,,1,FIT,Wired,Inverter,HOLD
-QF90001,SU202M-C6,2CDS272337R0064,,1,FIT,Wired,Inverter,HOLD
+PE90001,TE 130191   /   M5 bed,130191,,1,FIT,Wired,Inverter,HOLD
 R2205,120R 1%,RC2512FR-07120RL,Resistor_SMD:R_2512_6332Metric,1,FIT,Passive,Inverter,HOLD
 R2206,120R 1%,RC2512FR-07120RL,Resistor_SMD:R_2512_6332Metric,1,FIT,Passive,Inverter,HOLD
 R2207,330R 1%,RC0603FR-07330RL,Resistor_SMD:R_0603_1608Metric,1,FIT,Passive,Inverter,HOLD
@@ -18,4 +15,3 @@ S90007,D4NS-1BF   seat,D4NS-1BF,,1,FIT,Wired,Inverter,HOLD
 S90008,D4NS-1BF   lock,D4NS-1BF,,1,FIT,Wired,Inverter,HOLD
 S9150,ZBE102   stop,ZBE102,,1,FIT,Wired,Inverter,HOLD
 U9122,AQY412EHAX  Form B,AQY412EHAX,C4:AQY412EHAX,1,FIT,PhotoMOS,Inverter,HOLD
-W90001,Permanent PE,12 AWG cord earth,,1,FIT,Wired,Inverter,HOLD

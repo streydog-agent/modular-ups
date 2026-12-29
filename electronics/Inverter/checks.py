@@ -25,12 +25,9 @@ EXPECTED={
     "LOCK":"S90008.12 S9150.11",
     "STOP":"S9150.12 R9115.1",
     "INTERLOCK_R":"R9115.2 J9106.S8",
-    "OEM_L":"INV90001.L J9301.1 QF90001.1",
-    "OEM_N":"INV90001.N J9301.2 QF90001.3",
-    "LOAD_L":"QF90001.2 J9302.1",
-    "LOAD_N":"QF90001.4 J9302.2",
-    "PE_HEAD":"INV90001.PE INV90001.FG J9301.3 PE90001.1 W90001.1",
-    "PE_LOAD":"W90001.2 J9302.3",
+    "OEM_L":"INV90001.L",
+    "OEM_N":"INV90001.N",
+    "PE_HEAD":"INV90001.PE INV90001.FG PE90001.1",
     "NC":"J9106.S5 J9106.S6 J9106.S9 J9106.S10 J9106.S11 J9106.S12 "
          "S90007.21 S90007.22 S90008.21 S90008.22",
 }
@@ -45,12 +42,13 @@ def verify(board):
         "U9122","R2205","R2206","R2207","R9115","J9191","J9192"}
     assert all(v=="FIT" for r,v in board.assembly.items() if r not in ("J9191","J9192"))
     for ref,model in {"INV90001":"NTS-450-148GFCI","U9122":"AQY412EHAX",
-                      "QF90001":"2CDS272337R0064","J402":"XHP-2","F2101":"Unselected",
+                      "PE90001":"130191","J402":"XHP-2","F2101":"Unselected",
                       "S90007":"D4NS-1BF","S90008":"D4NS-1BF","S9150":"ZBE102"}.items():
         assert board.models[ref]==model,ref
     for ref,value in [("R2205","120R"),("R2206","120R"),("R2207","330R"),("R9115","2K2")]:
         assert board.values[ref]==value+" 1%",ref
     assert board.pin_names["U9122"]=={"1":"LED+","2":"LED-","3":"NC_B","4":"NC_A"}
+    assert board.footprints["U9122"]=="C4:AQY412EHAX"
 
 
 def mutation_test(board):
@@ -70,17 +68,28 @@ def mutation_test(board):
         ("R9115.1","INTERLOCK_R","End resistor bypass"),
         ("J9106.S5","LOAD_EN","Unwanted spare pin tap"),
         ("J9106.S9","SEAT","Second interlock path retained"),
-        ("QF90001.2","OEM_L","Live pole bypass"),
-        ("J9302.2","P2","AC load returned via DC wiring"),
-        ("W90001.2","NC","Protective conductor interrupted"),
+        ("INV90001.L","OEM_N","Factory outputs shorted"),
+        ("INV90001.N","P2","AC load returned via DC wiring"),
+        ("INV90001.N","PE_HEAD","Neutral bonded to frame"),
+        ("INV90001.L","NC","Factory output lost"),
+        ("INV90001.FG","NC","Factory frame terminal omitted"),
+        ("INV90001.PE","NC","Factory earth continuity missing"),
+        ("PE90001.1","NC","Protective bond interrupted"),
+        ("PE90001.1","P2","Frame bonded to power return"),
+        ("J9301.1","OEM_L","Captive AC plug reinstated"),
+        ("J9302.2","OEM_N","External receptacle reinstated"),
+        ("QF90001.1","OEM_L","Branch breaker reinstated"),
+        ("W90001.1","PE_HEAD","Cord earth reinstated"),
     ]:
         mutated=deepcopy(board)
         ref,n=pin.split(".")
+        original=mutated.wires.setdefault(ref,{}).get(n,"absent")
+        assert original!=target
         mutated.wires[ref][n]=target
         try:
             verify(mutated)
         except AssertionError:
-            rows.append([pin,board[pin],target,fault,"Rejected"])
+            rows.append([pin,original,target,fault,"Rejected"])
         else:
             raise AssertionError(f"Undetected rewire at {pin}")
     return csvfile("Pin,Native,Substituted,Fault,Result",rows)

@@ -8,7 +8,7 @@ STOCK_FIELDS=('Piece Net From To AWG Series Colour ODmax_mm StrandGauge_mm '
               'StartStrip_mm EndStrip_mm Centreline_mm TrialBlank_mm RminJacket_mm '
               'Nominal_mohm FrozenAWG Budget_mm Mark State')
 RUN_FIELDS='Group Piece Reach StartXYZ EndXYZ CentreXYZ R_mm Arc_deg UnitTangent Length_mm'
-LEDG={(p['From'],p['To']):p for p in LEDGER if p['AWG'] in ('24','10')}
+LEDG={(p['From'],p['To']):p for p in LEDGER if p['AWG'] in ('24','20','10')}
 
 def fixed_control():
     return Model('Controls').merge(fixed_feed()).merge(switches()).merge(data()).merge(joints())
@@ -36,7 +36,9 @@ def cuts(m):
             continue
         net,start,end,awg,colour,b,e,note=a.cut
         trial=residual.pop((start,end))
-        assert net==trial['Net']
+        assert (name,net,awg)==(trial['Piece'],trial['Net'],int(trial['AWG']))
+        assert abs(float(trial['Fitted_mm'])-a.length)<=.00005
+        assert int(trial['TrialBlank_mm'])==ceil(a.length+12.)
         series,d,metal=NOMINAL[awg]
         assert rmin(a)>=6.*d,(name,rmin(a),d)
         if name=='P2':
@@ -45,7 +47,7 @@ def cuts(m):
         lookup[name]=(ohms,a.length)
         yield (name,net,start,end,awg,series,colour,mm(d),mm(metal),mm(b),mm(e),
                mm(a.length),ceil(a.length+12.),mm(rmin(a)),mm(1000*ohms),
-               trial['AWG'],trial['Allowance_mm'],note,HOLD)
+               trial['FrozenAWG'],trial['Allowance_mm'],note,HOLD)
     assert not residual,residual
     for names in [('P1','INV48_P','DCN'),('INTERLOCK','SEAT','LOCK','STOP')]:
         ohms=sum(lookup[n][0] for n in names)

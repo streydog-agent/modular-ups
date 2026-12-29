@@ -1,6 +1,6 @@
 """Rebuild three routing reviews and compare C4 native XML, copper and CAM."""
 from argparse import ArgumentParser
-from collections import defaultdict
+from collections import Counter, defaultdict
 import csv
 import hashlib
 import io
@@ -24,6 +24,10 @@ MECHANICAL={"H1","H2","H3","H4"}
 WIRES={"W"+str(i) for i in range(1,14)}
 HIDDEN={"J9106.S"+str(i) for i in [5,6,9,10,11,12]}
 HIDDEN|={f"S9000{i}.{pin}" for i in (7,8) for pin in (21,22)}
+OUTPUTS={"OEM_L":"INV90001.L","OEM_N":"INV90001.N"}
+LOAD=HERE.parent/"Load"
+BASE="7abdb79ac80eb8f229a7bb1286c9587209930d1a"
+REMOVED={"J9301","J9302","W90001","QF90001"}
 
 
 def read_csv(f):
@@ -48,19 +52,36 @@ def cli(work,*args):
 
 
 def freeze():
-    # 7abdb79. Exactly one mechanical token may change. Empty cavities, MPN,
-    # nets, DNP, drawing primitives and the end connector register stay fixed.
-    hashes={
-        "Inverter.kicad_sch":"6313c0eb1bfd5ba5e24b8378020dd668296b230f6c3a97ae90c87b66a0eb244a",
-        "Netlist.csv":"0b3383f9e6b5ff6f86e65a8100a69d7581e618a50a8d6855ab56a71e83483502",
-        "BOM.csv":"c28783feb3a80674d6bf151c46d633290f0afb3f5389b699e29e91372932c1ce",
-        "Endpoints.csv":"c9d7daea61f06ecced440f4bbf085e0e5aeb11100ae679e05b6a86989112c1ab"}
-    for name,digest in hashes.items():
-        data=(SOURCE/name).read_bytes()
-        if name!="Endpoints.csv":
-            assert data.count(b"C4:AQY412EHAX")==1
-            data=data.replace(b"C4:AQY412EHAX",b"Package_DIP:SMDIP-4_W9.53mm")
-        assert hashlib.sha256(data).hexdigest()==digest,name
+    # Compare every surviving pin, population and MPN, including lands.
+    # Only the kit output assembly is deleted. No mating changes.
+    def original(name):
+        return subprocess.check_output(["git","show",BASE+":electronics/Inverter/"+name],cwd=HERE)
+    assert original("Endpoints.csv")==(SOURCE/"Endpoints.csv").read_bytes()
+    for name in ("Netlist.csv","BOM.csv"):
+        old=list(csv.DictReader(io.StringIO(original(name).decode())))
+        now=read_csv(SOURCE/name)
+        before={r["Ref"]:r for r in old}
+        after={r["Ref"]:r for r in now}
+        assert len(old)==len(before)==20 and len(now)==len(after)==16
+        assert before.keys()-after.keys()==REMOVED and not after.keys()-before.keys()
+        assert before["U9122"]["Footprint"]=="Package_DIP:SMDIP-4_W9.53mm"
+        before["U9122"]["Footprint"]="C4:AQY412EHAX"
+        before["PE90001"]["Value"]="TE 130191   /   M5 bed"
+        if name=="BOM.csv":
+            assert before["PE90001"]["Candidate_MPN"]=="Panduit LCA12-10-L"
+            before["PE90001"]["Candidate_MPN"]="130191"
+        else:
+            # Documentation of the existing spare pair, dielectric blanks
+            # and factory face changes no pin or termination.
+            for ref in ("JINV1","J9191","J9192","R2207","PE90001","INV90001"):
+                before[ref]["Function"]=after[ref]["Function"]
+        for ref,row in after.items():
+            assert before[ref]==row,(name,ref,before[ref],row)
+    # Lock the revised native sheet and the original routed board separately.
+    assert hashlib.sha256((SOURCE/"Inverter.kicad_sch").read_bytes()).hexdigest()==(
+        "b41862b433e152c5e10429fde64d3108d8dd2a0357b6a84dedc71c30c208a3c5")
+    assert hashlib.sha256(g.DRAWING.read_bytes()).hexdigest()==(
+        "c29abf7308830092c0992a7284a3e13a9e7b8e891d022172bb6d9c9305a106de")
     rules=json.loads((HERE/"Inverter.kicad_pro").read_text())["board"]["design_settings"]
     assert not rules["drc_exclusions"] and "ignore" not in rules.get("rule_severities",{}).values()
 
@@ -87,9 +108,9 @@ def setup(work):
             pin=node.get("ref")+"."+node.get("pin")
             assert pin not in pins
             pins[pin]="NC" if name.startswith("unconnected-") else name.removeprefix("/")
-    assert len(pins)==67 and HIDDEN=={p for p,n in pins.items() if n=="NC"}
+    assert len(pins)==55 and HIDDEN=={p for p,n in pins.items() if n=="NC"}
     assert {c.get("ref") for c in xml.findall("components/comp") if c.findtext("footprint")}==PARTS|TARGETS
-    assert len(xml.findall("components/comp"))==20
+    assert len(xml.findall("components/comp"))==16
     return d,pins
 
 
@@ -210,18 +231,72 @@ def inventory(pcb,pins,write):
     return got
 
 
-def wiring(pins,board,rows):
-    # The field wiring and same-net PCB copper must reconstruct each schematic
-    # node. Conductor W90001 and switches are components, never bypass them.
+def stock():
+    pieces=read_csv(LOAD/"ControlStock.csv")
+    bond,=read_csv(LOAD/"Bond.csv")
+    assert (bond["Piece"],bond["Net"],bond["From"],bond["To"],bond["AWG"],bond["Terminal"])==(
+        "FG","PE_HEAD","INV90001.FG","PE90001.1","12","TE 130191")
+    path=read_csv(LOAD/"BondPath.csv")
+    assert all(r["Piece"]=="FG" and r["Group"]=="Frame" for r in path)
+    assert all(a["EndXYZ"]==b["StartXYZ"] for a,b in zip(path,path[1:]))
+    length=float(bond["Centreline_mm"])
+    assert length==150.0937 and abs(sum(float(s["Length_mm"]) for s in path)-length)<.0004
+    assert (bond["Series"],bond["Colour"],bond["TrialBlank_mm"])==("Alpha 6718","Green/Yellow","163")
+    assert {r["Piece"] for r in pieces if r["AWG"]!=r["FrozenAWG"]}=={"INTERLOCK","SEAT","LOCK","STOP"}
+    assert all((r["FrozenAWG"],r["AWG"])==("24","20") for r in pieces if r["AWG"]!=r["FrozenAWG"])
+    book={r["Piece"]:r for r in pieces+[bond]}
+    assert len(pieces)==19 and len(book)==20 and all(r["State"]=="HOLD" for r in book.values())
+    bom=read_csv(LOAD/"BOM.csv")
+    rings,=[r for r in bom if r["Part"]=="130191"]
+    assert rings["Qty"]=="3" and set(rings["Instances"].split())=={"PE90001","DCP_Ring","DCN_Ring"}
+    # Every trial blank is charged once. The rolling leads are the same
+    # physical conductors in both poses.
+    counts=Counter()
+    series={"10":"6719","12":"6718","20":"6714","24":"6712"}
+    for r in bom:
+        if r["Detail"] in ("ControlStock.csv","Bond.csv"):
+            names=r["Instances"].split()
+            assert r["Unit"]=="mm" and sum(int(book[n]["TrialBlank_mm"]) for n in names)==int(r["Qty"])
+            for name in names:
+                piece=book[name]
+                gauge=piece["AWG"]
+                colour="GN/YL" if name=="FG" else piece["Colour"]
+                assert piece["Series"].removeprefix("Alpha ")==series[gauge]
+                assert r["Part"]==f"Alpha {series[gauge]} {colour}" and r["Material"]==gauge+" AWG MPPE"
+            counts.update(names)
+    assert counts==Counter(book.keys())
+    return book
+
+
+def wiring(pins,board,rows,book):
+    # Every single and every non-wire interface must occur exactly once.
+    # The factory PE path is a required verification on the eventual unit.
+    mates={("J402.1","INV90001.R1"),("J402.2","INV90001.R2"),("INV90001.PE","INV90001.FG")}
+    remaining=book.copy()
     segments=defaultdict(list)
     for r in rows:
         a,b,n=r["From"],r["To"],r["Net"]
+        assert r["State"]=="HOLD" and n not in OUTPUTS and a!=b
         assert pins.get(a,board.get(a))==n==pins.get(b,board.get(b)) and n!="NC"
-        assert (r["AWG"]=="-")==(int(r["Allowance_mm"])==0)
+        if r["AWG"]=="-":
+            assert (a,b) in mates and r["Piece"]=="-"
+            assert r["Fitted_mm"]==r["TrialBlank_mm"]==r["Allowance_mm"]=="0"
+            mates.remove((a,b))
+        else:
+            assert r["Piece"] in remaining
+            piece=remaining.pop(r["Piece"])
+            for field in ("From","To","Net","AWG","TrialBlank_mm"):
+                assert piece[field]==r[field],(r["Piece"],field)
+            assert (r["Fitted_mm"],r["FrozenAWG"],r["Allowance_mm"])==(
+                piece["Centreline_mm"],piece.get("FrozenAWG","-"),piece.get("Budget_mm","-"))
         segments[n].append({a,b})
+    assert not mates and not remaining
     for n in set(board.values()):
         segments[n].append({p for p,t in board.items() if t==n})
-    for n in set(pins.values())-{"NC"}:
+    for n,p in OUTPUTS.items():
+        assert {k for k,v in pins.items() if v==n}=={p} and n not in segments
+    assert set(segments)==set(pins.values())-{"NC",*OUTPUTS}
+    for n in segments:
         parts=list(segments[n])
         reached=parts.pop()
         while parts:
@@ -276,23 +351,30 @@ def run(write):
         schedule("Iterations.csv","Pass Copper_mm Vias CANH_mm CANL_mm CLK_A_mm CLK_B_mm RC1_mm RC2_mm DRC Open Parity SHA256",iterations,write)
         board=inventory(pcb,pins,write)
         wires=read_csv(HERE/"Harness.csv")
-        wiring(pins,board,wires)
+        book=stock()
+        wiring(pins,board,wires,book)
         failed=[w for w in wires if w["To"] not in ("W12.1","W13.1")]
-        mutations=[failed,[w for w in wires if w["From"]!="PE90001.1"]]
+        fg,=[w for w in wires if w["Piece"]=="FG"]
+        mutations=[failed,wires+[fg],wires+[dict(fg,Net="OEM_L",From="INV90001.L",To="J9301.1")]]
+        for terminal in ("INV90001.FG","INV90001.PE","J402.1","J402.2"):
+            mutations.append([w for w in wires if w["From"]!=terminal])
+        for change in ({"AWG":"24"},{"Fitted_mm":"250"},{"From":"INV90001.PE"},{"To":"J9106.P2"}):
+            mutations.append([dict(w,**change) if w is fg else w for w in wires])
         for key in ("W1.1","W10.1","W12.1","U9122.3","J9191.1"):
             try:
-                wiring(pins,board|{key:"P1"},wires)
+                wiring(pins,board|{key:"P1"},wires,book)
             except AssertionError:
                 continue
             raise AssertionError(key)
         for bad in mutations:
             try:
-                wiring(pins,board,bad)
+                wiring(pins,board,bad,book)
             except AssertionError:
                 continue
-            raise AssertionError("Lost earth or RC missed")
+            raise AssertionError("Undetected field harness fault")
         cam(work,d,pcb,board)
-    print(f"67 pins, 27 board pads, 13 pigtails, 32 harness edges, 7 adverse checks, CAM passed in {monotonic()-t0:.1f}s. HOLD")
+    print(f"{len(pins)} pins, {len(board)} board pads, 13 pigtails, {len(book)} wires, {len(wires)-len(book)} interfaces, "
+          f"{5+len(mutations)} adverse checks, CAM passed in {monotonic()-t0:.1f}s. HOLD")
 
 
 if __name__=="__main__":

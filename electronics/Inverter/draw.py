@@ -97,21 +97,19 @@ class Symbol:
                 offset=2 if side>0 and kind=="LoadPort" else 0
                 for i,k in enumerate(pins):
                     self.pin(k,side*(width+5.08),half-(i+offset)*5.08,5.08)
-            if kind in ("GuardNC","StopNC","SU202M"):
+            if kind in ("GuardNC","StopNC"):
                 for i,_ in enumerate(left):
                     y=half-i*5.08
                     put(segment((-4.7,y),(-2.1,y)))
                     put(segment((2.1,y),(4.7,y)))
                     for x in (-2.1,2.1):
                         put(f"(circle(center {point(x,y)})(radius .34){STROKE}{OUTLINE})")
-                    put(segment((-2.1,y),(2.1,y+(1.35 if kind=="SU202M" else 0))))
+                    put(segment((-2.1,y),(2.1,y)))
             if kind=="AQY412EHAX":
                 for x in (-0.6,0.6):
                     put(segment((x,self.box-1),(x,1-self.box)))
                 put(glyph("LED",-3.81,0,1.2))
                 put(glyph("NC",3.81,0,1.2))
-            if kind=="EarthWire":
-                put(segment((-4.7,0),(4.7,0)))
         assert self.posts.keys()==p.pads.keys(),p.ref
 
     def emit(self,lib=False):
@@ -189,6 +187,13 @@ class Sheet:
             if name==X:
                 self.new(f"(no_connect(at {point(xx,yy)}))")
                 continue
+            if name in ("OEM_L","OEM_N"):
+                # A named, single-pin output at the factory face. No wire
+                # leaves this pin in the kit. Preserve the output in XML.
+                assert ref=="INV90001" and name=="OEM_"+pin and dx>0
+                self.label(xx,yy,1,name)
+                self.new(f"(no_connect(at {point(xx,yy)}))")
+                continue
             self.pins[ref+"."+pin]=(xx,yy,1 if dx>0 else -1,name)
         self.contents.append(" ".join(pieces)+self.section(p.ref)+")")
 
@@ -216,7 +221,7 @@ class Sheet:
         header=(f'(kicad_sch(version 20250114)(generator "eeschema")(uuid "{ROOT_ID}")(paper "A3")\n'
                 '(title_block(title "Chain end and inverter harness")(rev "C4  /  HOLD")'
                 '(company "Modular UPS     /     distributed 450")'
-                '(comment 1 "Review only. No layout, assembly or power release."))')
+                '(comment 1 "Review only. No fabrication, assembly or power release."))')
         return "\n".join([header,"(lib_symbols",*self.libs.values(),")",*self.contents,
                          '(sheet_instances(path "/"(page "1")))(embedded_fonts no))',""])
 
@@ -245,13 +250,13 @@ def render():
     s.part("JINV1",80,108)
     s.line(18,125,137,125)
     caption(18,132,"02     Passive line ends",
-            "Terminate CAN and clock separately. C1 tests the clock return.")
+            "Separate CAN and clock ends. C1 and C4 are a spare pair.")
     s.part("R2205",80,151)
     s.part("R2206",80,167)
     s.part("R2207",80,183)
     s.line(18,195,137,195)
-    caption(18,202,"03     Captive return contacts",
-            "C3 tests each domain separately. Keep the two lands apart.")
+    caption(18,202,"03     Flush return lands",
+            "Both face S01 dielectric blanks. Keep the two domains apart.")
     s.part("J9191",80,220)
     s.part("J9192",80,233)
 
@@ -280,23 +285,29 @@ def render():
     s.part("INV90001",341,78)
     s.text(282,98,"MEAN WELL    /    120 V, 60 Hz    /    retain factory GFCI",1.57,True)
     s.line(282,104,402,104)
-    caption(282,111,"07     Field wiring",
-            "Protect the single outlet. Maintain earth through all switch states.")
-    s.part("J9301",341,131)
-    s.part("QF90001",341,156)
-    s.part("J9302",341,181)
-    s.part("W90001",341,205)
-    s.part("PE90001",341,227)
-    s.link("J9301.1","QF90001.1",12.7)
-    s.link("J9301.2","QF90001.3")
-    s.link("J9302.3","W90001.2")
-    s.link("W90001.1","PE90001.1")
+    caption(282,111,"07     AC output at the factory face",
+            "Both sockets share one output. Leave TEST and RESET accessible.",
+            "Crosses on OEM_L and OEM_N mean no kit wires attach here.",
+            "Both sockets can be live. Verify isolation independently.")
+    s.line(282,133,402,133)
+    caption(282,140,"08     Frame bond",
+            "One 12 AWG green/yellow conductor from FG to the bed.")
+    s.part("PE90001",341,161)
+    s.text(282,178,"Verify factory PE to FG on both sockets. Never bond N or P2.",1.55)
+    s.text(282,184,"Check grounding at the site. The bed bond alone cannot do this.",1.55)
+    s.line(282,191,402,191)
+    caption(282,198,"09     Installation hold",
+            "No AC branch device is included. See the user manual and",
+            "MEAN WELL NTS/NTU manual, section 1. The installer must",
+            "provide branch protection for the AC output at installation.",
+            "Confirm fault clearing and protection of both receptacles.")
+    s.text(282,232,"No approved operation or connection to premises wiring.",1.55,True)
 
     s.line(18,246,275,246)
     caption(18,254,"Verification before assembly",
             "Measure inverter input charge, ripple and load steps before deciding whether extra storage is required.",
             "Select F2101 with measured DC fault duty and conductor limits. Confirm RC thresholds, switch behavior and startup timing.",
-            "Check interruption and protective earth on the installed AC assembly. The 450 W rating applies at the inverter terminals.")
+            "Verify the exact GFCI option, rocker, grounding and cooling. The 450 W continuous goal applies at the factory receptacles in total.")
     files={"Inverter.kicad_sch":s.output()}
     files["Inverter.kicad_sym"]="\n".join(['(kicad_symbol_lib(version 20241209)(generator "kicad_symbol_editor")',
                                          *[sym.emit(True) for sym in ALL.values()],")",""])
