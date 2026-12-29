@@ -5,7 +5,7 @@ an actual contact can make or break, or that the pack accepts the charge.
 """
 from math import exp, log
 from itertools import product
-from harness import FIT, read
+from harness import FIT, ROOT, read
 
 HOLD="HOLD"
 
@@ -119,7 +119,7 @@ def clearing(out):
         amps=volts/ohm
         data.append([name,*map(fmt,(volts,ohm*1000,amps,melt,1000*melt/amps**2,duration,amps**2*duration)),where,HOLD])
     for r in (.035,.080,.200):
-        add("post to R9670",26.8,r,631,.020,"F101 jaw, constant-current illustration only")
+        add("post to R9670",26.8,r,631,.020,"Downstream of in-line F101, constant-current illustration only")
     for r in (.005,.020,.080,.110,.300,1.):
         add("backfeed OUT_F",48,r,206,.005,"F1101 plus F501 if path includes both")
     add("input precharge short",26.8,22,631,1,"F101 does not enforce a timer")
@@ -130,10 +130,31 @@ def clearing(out):
         if n["route"] not in ("pitch x3 load","export","approach"):
             continue
         rows.append([n["case"],n["route"],n["rms_A"],n["total_mohm"],n["air_nH"],n["heat_W"],n["room_mohm"],HOLD])
-    for name,mm,area,i in [("jaw pair",1300,5.26,17.5),("boot and land pair",300,5.26,17.5),
+    for name,mm,area,i in [("earlier 2 x 650 mm jaw allowance",1300,5.26,17.5),("boot and land pair",300,5.26,17.5),
                           ("branch wire",560,2.08,5.837033),("clock foreign return",120,.205,17.511)]:
         r=.017241*(1+.00393*65)*mm/1000/area
         rows.append(["85C copper only",name,fmt(i),fmt(1000*r),"-",fmt(i*i*r),"-",HOLD])
+    # Compare the two postures of the same single lead set. The force pair
+    # uses catalog resistance. The two exposed holder legs use ideal copper.
+    case=ROOT/"physical"/"Case"
+    cuts=read(case/"Cuts.csv")
+    fitted={r["Piece"]:r for r in cuts if r["State"]=="Packed"}
+    assert len(cuts)==12 and set(fitted)=={"W10"+a+"_"+b for a in "12" for b in "FAB"}
+    assert {r["Piece"] for r in cuts if r["State"]=="Deployed"}==set(fitted)
+    for r in cuts:
+        assert r["EachCut"]==fitted[r["Piece"]]["EachCut"]
+        assert r["Sets"]=="3" and r["Revision"]==HOLD
+        assert 0<float(r["EachCut"])<=float(r["BudgetEach"])==650
+        assert float(r["Rough"])+float(r["RoughPlusMinus"])<=650
+    wire,=[r for r in read(ROOT/"physical"/"Harness"/"Wire.csv") if r["SKU"]=="6719"]
+    main=sum(float(r["EachCut"]) for r in fitted.values() if r["Piece"].endswith("_F"))
+    legs=sum(float(r["CutFromOuterFace"]) for r in read(case/"TailCuts.csv"))
+    pair=float(wire["Ohm_kft_20C_typ"])*main/304800
+    tails=.01724*legs/1000/2.08
+    for temp in (20,85):
+        for name,r20 in [("Alpha 6719 force pair",pair),("FH101 external tails only",tails)]:
+            r=r20*(1+.00393*(temp-20))
+            rows.append([f"{temp}C fitted wire only",name,16,fmt(1000*r),"-",fmt(16**2*r),"-",HOLD])
     out("Copper","Case Path RMS_A R_mohm Air_nH W Room_mohm State",rows)
 
 

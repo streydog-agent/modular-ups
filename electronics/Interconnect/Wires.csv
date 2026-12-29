@@ -38,8 +38,8 @@ Station,BR_VRAW_A_IN,Control.J7522.1 / Power.J7817.1,local,26,80,1,80,C3-FLEX-26
 Station,BUS_TAP,J104.1 / W9515.2 / W9516.1,integral,-,0,1,0,integral,FEC engagement or captive tap,HOLD
 Station,BUS_TAP_1,FH501.2 / W9515.1,export,14,65,1,65,C3-FLEX-14,,HOLD
 Station,BUS_TAP_2,FH1101.1 / W9516.2,export,14,65,1,65,C3-FLEX-14,,HOLD
-Station,CABLE_N,JBAT1.2 / W102.2,jaw / adjacent,-,0,1,0,integral,Protected local contact or component lead,HOLD
-Station,CABLE_P,JBAT1.1 / W101.2,jaw / adjacent,-,0,1,0,integral,Protected local contact or component lead,HOLD
+Station,CABLE_N,JBAT1.2 / W102.2,jaw / adjacent,-,0,1,0,integral,Local contact or component lead,HOLD
+Station,CABLE_P,JBAT1.1 / W101.2,jaw / adjacent,-,0,1,0,integral,Local contact or component lead,HOLD
 Station,CANH,JA9105.S1 / JB9105.S1 / Control.J7403.1,trunk,24,145,1,145,C3-FLEX-24,,HOLD
 Station,CANL,JA9105.S2 / JB9105.S2 / Control.J7402.1,trunk,24,145,1,145,C3-FLEX-24,,HOLD
 Station,CAP1101,F1101.1 / FH1101.C,integral,-,0,1,0,integral,FEC engagement or captive tap,HOLD
@@ -65,7 +65,8 @@ Station,EXT_OK,S9408.3 / Control.J7613.1,local,24,90,1,90,C3-FLEX-24,"Insulated 
 Station,FAULT_N,TS9415.2 / Control.J7601.1,local,24,90,1,90,C3-FLEX-24,"Insulated branch points, no paired wires in a single crimp",HOLD
 Station,FIX_A,S9404.3 / S9405.1,local,24,90,1,90,C3-FLEX-24,"Insulated branch points, no paired wires in a single crimp",HOLD
 Station,FIX_AB,S9405.3 / S9406.1,local,24,90,1,90,C3-FLEX-24,"Insulated branch points, no paired wires in a single crimp",HOLD
-Station,FUSED_P,F101.2 / W101.1,jaw P,10,650,1,650,C3-K10,,HOLD
+Station,FUSED_P,F101.2 / 19164-0077.A,FH101 tail,14,71.84,1,71.84,01500603Z,"To SP101 striped side. Included in FH101, length from moulded face",HOLD
+Station,FUSED_P,W101.1 / 19164-0077.B,jaw P,10,650,1,650,C3-K10,,HOLD
 Station,INHIBIT,S9407.3 / S9408.1,local,24,90,1,90,C3-FLEX-24,"Insulated branch points, no paired wires in a single crimp",HOLD
 Station,INPUT_LOSS,S9400.22 / Control.J7616.1,local,24,90,1,90,C3-FLEX-24,"Insulated branch points, no paired wires in a single crimp",HOLD
 Station,INTERLOCK_A,JA9105.S7 / S90072.3,seam,24,60,1,60,C3-FLEX-24,,HOLD
@@ -97,14 +98,14 @@ Station,PILOT_OK,S9685.3 / Control.J7650.1,local,24,90,1,90,C3-FLEX-24,"Insulate
 Station,PORT_LOCKED,S9406.3 / Control.J7602.1,local,24,90,1,90,C3-FLEX-24,"Insulated branch points, no paired wires in a single crimp",HOLD
 Station,PORT_N,X1012.2 / Power.J7841.1,battery,10,65,1,65,C3-K10,,HOLD
 Station,PORT_P,X1011.2 / Power.J7840.1,battery,10,65,1,65,C3-K10,,HOLD
-Station,POST_N,BT101.2 / JAW2.1,jaw / adjacent,-,0,1,0,integral,Protected local contact or component lead,HOLD
-Station,POST_P,BT101.1 / JAW1.1,jaw / adjacent,-,0,1,0,integral,Protected local contact or component lead,HOLD
+Station,POST_N,BT101.2 / JAW2.1,jaw / adjacent,-,0,1,0,integral,Local contact or component lead,HOLD
+Station,POST_P,BT101.1 / JAW1.1,jaw / adjacent,-,0,1,0,integral,Local contact or component lead,HOLD
 Station,P_COM,J102.5 / Control.J31004.1,internal jaw P,24,115,1,115,C3-FLEX-24,,HOLD
 Station,P_T,J102.4 / Control.J31003.1,internal jaw P,24,115,1,115,C3-FLEX-24,,HOLD
-Station,RT_H_N,R10116.1 / RT102.1,jaw / adjacent,-,0,1,0,integral,Protected local contact or component lead,HOLD
-Station,RT_H_P,R10106.1 / RT101.1,jaw / adjacent,-,0,1,0,integral,Protected local contact or component lead,HOLD
-Station,RT_L_N,R10117.1 / RT102.2,jaw / adjacent,-,0,1,0,integral,Protected local contact or component lead,HOLD
-Station,RT_L_P,R10107.1 / RT101.2,jaw / adjacent,-,0,1,0,integral,Protected local contact or component lead,HOLD
+Station,RT_H_N,R10116.1 / RT102.1,jaw / adjacent,-,0,1,0,integral,Local contact or component lead,HOLD
+Station,RT_H_P,R10106.1 / RT101.1,jaw / adjacent,-,0,1,0,integral,Local contact or component lead,HOLD
+Station,RT_L_N,R10117.1 / RT102.2,jaw / adjacent,-,0,1,0,integral,Local contact or component lead,HOLD
+Station,RT_L_P,R10107.1 / RT101.2,jaw / adjacent,-,0,1,0,integral,Local contact or component lead,HOLD
 Station,SEAT,S9402.3 / S9403.1,local,24,90,1,90,C3-FLEX-24,"Insulated branch points, no paired wires in a single crimp",HOLD
 Station,START_N,S9672.1 / Power.J7845.1,local,24,90,1,90,C3-FLEX-24,"Insulated branch points, no paired wires in a single crimp",HOLD
 Station,START_RETURN,S9672.3 / Power.J7846.1,local,24,90,1,90,C3-FLEX-24,"Insulated branch points, no paired wires in a single crimp",HOLD
@@ -119,7 +120,7 @@ Station,TH5,TS9414.2 / TS9415.1,local,24,90,1,90,C3-FLEX-24,"Insulated branch po
 Station,TIP1101,F1101.2 / FH1101.D,integral,-,0,1,0,integral,FEC engagement or captive tap,HOLD
 Station,TIP501,F501.1 / FH501.D,integral,-,0,1,0,integral,FEC engagement or captive tap,HOLD
 Station,TOOTH_N,JAW2.2 / W102.1,jaw N,10,650,1,650,C3-K10,,HOLD
-Station,TOOTH_P,F101.1 / JAW1.2,jaw / adjacent,-,0,1,0,integral,Protected local contact or component lead,HOLD
+Station,TOOTH_P,F101.1 / JAW1.2,FH101 tail,14,40.264085,1,40.264085,01500603Z,"Unfused. Guard at JAW1. Included in FH101, length from moulded face",HOLD
 Station,TX_Y,JB9105.S11 / Control.J7411.1,trunk,24,110,1,110,C3-FLEX-24,,HOLD
 Station,TX_Z,JB9105.S12 / Control.J7412.1,trunk,24,110,1,110,C3-FLEX-24,,HOLD
 Station,WET,S9400.11 / S9401.1 / S9402.1 / S9404.1 / S9407.1 / S9685.1 / Control.J7642.1,local,24,90,6,540,C3-FLEX-24,"Insulated branch points, no paired wires in a single crimp",HOLD

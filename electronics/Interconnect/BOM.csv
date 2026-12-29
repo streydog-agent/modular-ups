@@ -53,7 +53,7 @@ Station,BUS_TAP_1,C3-FLEX-14,AWG14 copper cable allowance,mm,65,195,HOLD
 Station,BUS_TAP_2,C3-FLEX-14,AWG14 copper cable allowance,mm,65,195,HOLD
 Station,Bay 1101,C3-FEC-POD,"Insulating tab boots, finger guard, slot clearance and separate aperture",ea,1,3,HOLD
 Station,Bay 501,C3-FEC-POD,"Insulating tab boots, finger guard, slot clearance and separate aperture",ea,1,3,HOLD
-Station,Breakout,C3-CLIP-SLEEVE,"Insulated bead mount, sealed split and strain relief for one force lead and one sensor pair",ea,2,6,HOLD
+Station,Breakout,C3-CLIP-SLEEVE,"Insulated bead mount, jacket and split per pole. Include positive chafe tube and removable wrap per pair",ea,2,6,HOLD
 Station,CANH,C3-FLEX-24,AWG24 copper cable allowance,mm,145,435,HOLD
 Station,CANL,C3-FLEX-24,AWG24 copper cable allowance,mm,145,435,HOLD
 Station,CHECK_SEAT,C3-FLEX-24,AWG24 copper cable allowance,mm,90,270,HOLD
@@ -75,11 +75,11 @@ Station,Clip pins,43031-0002,"Moving boot, verify gauge and insulation",ea,4,12,
 Station,Clip sockets,43030-0002,"Fixed boot, verify gauge and insulation",ea,4,12,HOLD
 Station,EXT_OK,C3-FLEX-24,AWG24 copper cable allowance,mm,90,270,HOLD
 Station,End proof,C3-CAM-ADJ,Individual adjustable stop and switch keeper,ea,2,6,HOLD
-Station,F101,0314020.MXP,20 A   /   jaw,ea,1,3,HOLD
+Station,F101,0314020.MXP,20 A   /   in-line,ea,1,3,HOLD
 Station,F1101,0314010.MXP,10 A   /   125 VDC,ea,1,3,HOLD
 Station,F501,0314010.MXP,10 A   /   125 VDC,ea,1,3,HOLD
 Station,FAULT_N,C3-FLEX-24,AWG24 copper cable allowance,mm,90,270,HOLD
-Station,FH101,C3-SOURCE-314,"Touch-guarded 6.3 × 32 well, soldered copper clips and insulated shield",ea,1,3,HOLD
+Station,FH101,01500603Z,Littelfuse in-line 3AB holder including both 14 AWG tails from one loop,ea,1,3,HOLD
 Station,FH1101,0031.1631,FEC screw socket,ea,1,3,HOLD
 Station,FH501,0031.1631,FEC screw socket,ea,1,3,HOLD
 Station,FIX_A,C3-FLEX-24,AWG24 copper cable allowance,mm,90,270,HOLD
@@ -106,8 +106,8 @@ Station,JA9105 contact,261G3-LPBK,"PP silver open barrel, class K 10 AWG",ea,2,6
 Station,JA9105 guard,C3-RAIL-A,"PP floating carrier, keyed guide, stop, pre-entry shutter and captive fastening",ea,1,3,HOLD
 Station,JA9105 red,1327FP,PP finger-proof housing for red high side,ea,1,3,HOLD
 Station,JA9105 signals,43030-0002,Micro-Fit AWG24 single conductor crimp,ea,6,18,HOLD
-Station,JAW1,C3-CLIP-P,P clamp,ea,1,3,HOLD
-Station,JAW2,C3-CLIP-N,N clamp,ea,1,3,HOLD
+Station,JAW1,BU-111-2,BU-111-2   red,ea,1,3,HOLD
+Station,JAW2,BU-111-0,BU-111-0   black,ea,1,3,HOLD
 Station,JB9105,43020-1200,Station   /   B,ea,1,3,HOLD
 Station,JB9105 black,1327G6FP,PP finger-proof housing for return,ea,1,3,HOLD
 Station,JB9105 contact,261G3-LPBK,"PP silver open barrel, class K 10 AWG",ea,2,6,HOLD
@@ -176,6 +176,7 @@ Station,S9672,D2F-01,Momentary START,ea,1,3,HOLD
 Station,S9673,D2F-01F-D3,Cap test 2,ea,1,3,HOLD
 Station,S9685,D2F-01L-D3,Pilot appoint,ea,1,3,HOLD
 Station,SEAT,C3-FLEX-24,AWG24 copper cable allowance,mm,90,270,HOLD
+Station,SP101,19164-0077,"Molex sealed step-down splice on FUSED_P. A to holder, B to W101",ea,1,3,HOLD
 Station,START_N,C3-FLEX-24,AWG24 copper cable allowance,mm,90,270,HOLD
 Station,START_RETURN,C3-FLEX-24,AWG24 copper cable allowance,mm,90,270,HOLD
 Station,Start actuator,C3-START-PLUNGER,"Insulated return-spring operator, position and overtravel pending",ea,1,3,HOLD

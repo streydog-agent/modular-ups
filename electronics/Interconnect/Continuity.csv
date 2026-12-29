@@ -237,7 +237,9 @@ S01,open TS9415,separate,TS9415 interrupts FAULT_N even while the E-stop remains
 S01,start released,separate,Control power request released,HOLD
 S01,start pressed,joined,Momentary START to PGND,HOLD
 S01,wake alone,separate,Actuating START cannot directly close K402,HOLD
-S01,jaw fuse,separate,No direct takeoff around F101,HOLD
+S01,in-line fuse,separate,No direct takeoff around F101,HOLD
+S01,downstream cable,separate,Open F101 separates the positive plug from its post,HOLD
+S01,unfused tail,joined,JAW1 and its first 14 AWG leg remain connected to the post,HOLD
 S01,loss of R9670,separate,No parallel copper or sense bypass,HOLD
 S01,loss of R502,separate,No parallel copper or sense bypass,HOLD
 S01,negative cold,joined,Intentional common negative while attached,HOLD
@@ -264,7 +266,9 @@ S02,open TS9415,separate,TS9415 interrupts FAULT_N even while the E-stop remains
 S02,start released,separate,Control power request released,HOLD
 S02,start pressed,joined,Momentary START to PGND,HOLD
 S02,wake alone,separate,Actuating START cannot directly close K402,HOLD
-S02,jaw fuse,separate,No direct takeoff around F101,HOLD
+S02,in-line fuse,separate,No direct takeoff around F101,HOLD
+S02,downstream cable,separate,Open F101 separates the positive plug from its post,HOLD
+S02,unfused tail,joined,JAW1 and its first 14 AWG leg remain connected to the post,HOLD
 S02,loss of R9670,separate,No parallel copper or sense bypass,HOLD
 S02,loss of R502,separate,No parallel copper or sense bypass,HOLD
 S02,negative cold,joined,Intentional common negative while attached,HOLD
@@ -291,7 +295,9 @@ S03,open TS9415,separate,TS9415 interrupts FAULT_N even while the E-stop remains
 S03,start released,separate,Control power request released,HOLD
 S03,start pressed,joined,Momentary START to PGND,HOLD
 S03,wake alone,separate,Actuating START cannot directly close K402,HOLD
-S03,jaw fuse,separate,No direct takeoff around F101,HOLD
+S03,in-line fuse,separate,No direct takeoff around F101,HOLD
+S03,downstream cable,separate,Open F101 separates the positive plug from its post,HOLD
+S03,unfused tail,joined,JAW1 and its first 14 AWG leg remain connected to the post,HOLD
 S03,loss of R9670,separate,No parallel copper or sense bypass,HOLD
 S03,loss of R502,separate,No parallel copper or sense bypass,HOLD
 S03,negative cold,joined,Intentional common negative while attached,HOLD

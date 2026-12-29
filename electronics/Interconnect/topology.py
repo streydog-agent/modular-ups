@@ -141,6 +141,12 @@ def coverage(native):
     w("W9602",{1:"AP2_METAL",2:"P2"})
     w("W9603",{1:"J104_N",2:"P2"})
     w("J1801",dict(C1="TEST_A",C2="CLK_P_A",C3="CLK_N_A",C4="ARF_METAL"))
+    w("BT101",{1:"POST_P",2:"POST_N"})
+    w("F101",{1:"TOOTH_P",2:"FUSED_P"})
+    w("W101",{1:"FUSED_P",2:"CABLE_P"})
+    w("W102",{1:"TOOTH_N",2:"CABLE_N"})
+    w("JBAT1",{1:"CABLE_P",2:"CABLE_N"})
+    w("JBAT2",{1:"JBAT_P",2:"JBAT_N"})
     for pad,net in ((1401,"FAN12"),(1402,"PGND"),(7601,"FAULT_N"),(7616,"INPUT_LOSS"),
                     (7618,"PGND"),(7642,"WITNESS_V"),(7527,"T_AMB"),(7528,"PGND")):
         q(f"J{pad}",{1:net})
@@ -340,7 +346,9 @@ def audit(f,native,mat,out):
         test(s,"start pressed",wake.same(s+".Power.J7845.1",s+".Power.J7846.1"),True,"Momentary START to PGND")
         test(s,"wake alone",wake.same(s+".BT101.1",s+".Power.K402.4"),False,"Actuating START cannot directly close K402")
         cut=base(f,native,mat,missing=[s+".F101"])
-        test(s,"jaw fuse",cut.same(s+".BT101.1",s+".Power.F9671.1"),False,"No direct takeoff around F101")
+        test(s,"in-line fuse",cut.same(s+".BT101.1",s+".Power.F9671.1"),False,"No direct takeoff around F101")
+        test(s,"downstream cable",cut.same(s+".BT101.1",s+".JBAT1.1"),False,"Open F101 separates the positive plug from its post")
+        test(s,"unfused tail",cut.same(s+".BT101.1",s+".F101.1"),True,"JAW1 and its first 14 AWG leg remain connected to the post")
         for missing,pin,source in [("R9670","F9671.1",s+".BT101.1"),("R502","K501.1","INV.J9106.P1")]:
             broken=base(f,native,mat,missing=[s+".Power."+missing])
             test(s,"loss of "+missing,broken.same(source,s+".Power."+pin),False,"No parallel copper or sense bypass")

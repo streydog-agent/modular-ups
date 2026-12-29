@@ -146,7 +146,13 @@ def required():
 
 NETS = required()
 NET = {k: n for n, ends in NETS.items() for k in ends}
-OLDER = {r['Net']: r for r in read(C3/'Wires.csv') if r['Scope'] == 'Station'}
+RUNS = [r for r in read(C3/'Wires.csv') if r['Scope'] == 'Station']
+# SP101 joins two gauges on FUSED_P. Both 14 AWG tails come with FH101.
+TAILS = {r['Net']: r for r in RUNS if r['Group'] == 'FH101 tail'}
+OLDER = {r['Net']: r for r in RUNS if r['Group'] != 'FH101 tail'}
+assert set(TAILS) == {'TOOTH_P', 'FUSED_P'} and len(TAILS)+len(OLDER) == len(RUNS)
+assert OLDER['FUSED_P']['Material'] == 'C3-K10'
+assert all(r['Material'] == '01500603Z' and r['AWG'] == '14' for r in TAILS.values())
 
 
 if __name__ == '__main__':

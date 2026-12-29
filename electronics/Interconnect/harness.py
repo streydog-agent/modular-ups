@@ -25,6 +25,9 @@ REC="43025-1200"
 MALE="43031-0002"
 FEMALE="43030-0002"
 PLUG="C3-PP-2"
+CLAMPS=("BU-111-2","BU-111-0")
+HOLDER="01500603Z"
+SPLICE="19164-0077"
 parts={}
 pages={}
 board={}
@@ -166,23 +169,25 @@ def board_pairs():
 
 def battery():
     sheet("Battery","Guarded battery posts and common return",
-          "Battery is external    •    JBAT moving and fixed are captive    •    F101 precedes all draws    •    Battery negative is bonded to P2 inside Power")
-    block("Positive clamp","F101 protects the lead from its source.",
-          "The only sensor is an insulated thermistor.", "Its pair runs independently on page 5.")
+          "External battery    •    Keep the unused jaw insulated on each clip    •    Separate sensor pairs on page 5    •    Power bonds negative to P2")
+    block("Positive clamp","Guard the unfused 14 AWG tail from JAW1.",
+          "FH101   01500603Z   /   one 14 AWG loop.",
+          "FUSED_P   /   SP101   19164-0077   A14 to B10.")
     add("BT101","Battery","Qualified floating pack",LAND,"PLUS MINUS",["POST_P","POST_N"],
         "External, no pack entitlement",qty=0)
     for i,tag in enumerate("PN"):
         if i:
             block("Negative clamp","Shared power negative.",
                   "No electrical sensor tap on the post.", "Only floating, compatible packs.")
-        add("JAW"+str(i+1),"Jaw",tag+" clamp","C3-CLIP-"+tag,"POST FORCE",
-            ["POST_"+tag,"TOOTH_"+tag],"Full-current contact with insulated temperature sensor")
+        add("JAW"+str(i+1),"Jaw",CLAMPS[i]+("   black" if i else "   red"),CLAMPS[i],"POST FORCE",
+            ["POST_"+tag,"TOOTH_"+tag],"Single cabled arm. Insulate the opposite terminal and the separate temperature sensor")
         if not i:
-            pair("F101","TOOTH_P","FUSED_P","Fuse","20 A   /   jaw","0314020.MXP",
-                 "Source link inside guarded jaw before lead",1)
-            item("FH101","C3-SOURCE-314","Touch-guarded 6.3 × 32 well, soldered copper clips and insulated shield")
+            pair("F101","TOOTH_P","FUSED_P","Fuse","20 A   /   in-line","0314020.MXP",
+                 "In FH101 after the unfused 14 AWG tail. No clearing credit upstream",1)
+            item("FH101",HOLDER,"Littelfuse in-line 3AB holder including both 14 AWG tails from one loop")
+            item("SP101",SPLICE,"Molex sealed step-down splice on FUSED_P. A to holder, B to W101")
         wire="FUSED_P" if not i else "TOOTH_N"
-        pair("W"+str(101+i),wire,"CABLE_"+tag,value="10 AWG   /   650 mm")
+        pair("W"+str(101+i),wire,"CABLE_"+tag,value="10 AWG   /   650 mm stock")
         cable(wire,10,650,"jaw "+tag)
     block("Boot and guarded takeoff","Moving and fixed PP halves shown mated.",
           "Use the closed shutters and distinct shell key.", "No live separation or insertion.")
@@ -207,7 +212,7 @@ def clips():
     right=[NC]*10
     for j,tag in enumerate("PN"):
         block(("Positive" if not j else "Negative")+" clamp",
-              "Insulated 10 kΩ bead bonded at the jaw.",
+              "Insulate the 10 kΩ bead on the cable arm.",
               "One 4.99 kΩ resistor in each lead at the bead.",
               "Keep the sensor pair clear of the power contact.")
         pair("RT"+str(101+j),"RT_H_"+tag,"RT_L_"+tag,"NTC","10k   /   jaw "+tag,NTC,
@@ -234,7 +239,7 @@ def clips():
             cable(net,24,115,"internal jaw "+net[0])
     item("Clip pins",MALE,"Moving boot, verify gauge and insulation",4)
     item("Clip sockets",FEMALE,"Fixed boot, verify gauge and insulation",4)
-    item("Breakout","C3-CLIP-SLEEVE","Insulated bead mount, sealed split and strain relief for one force lead and one sensor pair",2)
+    item("Breakout","C3-CLIP-SLEEVE","Insulated bead mount, jacket and split per pole. Include positive chafe tube and removable wrap per pair",2)
 
 
 def start():

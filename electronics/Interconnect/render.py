@@ -228,7 +228,7 @@ def index():
             r.text(x+5,y+15+5.3*j,col,1.26)
     r.line(18,331,575,331)
     r.text(18,342,"Permanent wiring and installation interfaces",2.1,True,TEAL)
-    r.text(18,351,"BT101 → post fuse → JBAT → Power     •     Power → FH501 → J104 → FH1101 → Power → W9601     •     J554 → J104.2 → W9601.P2",1.65)
+    r.text(18,351,"BT101 → JAW1 → unfused tail → F101 → SP101 → W101 → JBAT → Power     •     Power → FH501 → J104 → FH1101 → Power → W9601     •     J554 → J104.2 → W9601.P2",1.65)
     r.text(18,360,"Mechanical contacts shown released. START affects bias only. X leads identify board pads. Use Links, Mates and Wires with both native board roots.",1.55)
     r.line(18,370,575,370)
     r.text(18,379,"HOLD     /     Wiring trial only. No ordering, construction, connection or operation.",1.8,True)

@@ -89,6 +89,9 @@ def main(write):
             ("Interconnect","W9602.1","LOAD_RET"),("Interconnect","J1801.C4","P2"),
             ("Interconnect","J110.1","CLIP_P_TH"),("Interconnect","R10106.1","POST_P"),
             ("Interconnect","R10117.2","TOOTH_N"),("Interconnect","J103.9","P_T"),
+            ("Interconnect","F101.1","FUSED_P"),("Interconnect","F101.2","TOOTH_P"),
+            ("Interconnect","W101.1","TOOTH_P"),("Interconnect","W102.1","FUSED_P"),
+            ("Interconnect","JBAT1.1","CABLE_N"),("Interconnect","JBAT2.2","JBAT_P"),
             ("Control","U707.7","CANL"),("Control","R90101.2","PGND"),
             ("Control","J1801.1","V5_LOCAL"),("Control","J1802.4","PGND"),
             ("Interconnect","R1802.1","END_H"),("Inverter","R2205.1","CLK_A")]:

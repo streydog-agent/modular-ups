@@ -1,6 +1,6 @@
 # Station wiring and passive end
 
-**C3 draft, [engineering HOLD](../../docs/Signoff.csv).** [Interconnect.kicad_sch](Interconnect.kicad_sch) is the KiCad 9 wiring hierarchy. Three identical station harnesses, one passive cap. It creates no PCB. The only station laminates are [Power](../Power/Power.kicad_sch) and [Control](../Control/Control.kicad_sch). Their new children contain all the active circuitry. The separate [inverter](../Inverter/Endpoints.csv) supplies the other end. R31319 remains open and holds CLIP_OK low pending clip and return qualification. Preserve every other physical omission and cold lockout. No layout, construction, programming or operation is authorized.
+**C3 draft, [engineering HOLD](../../docs/Signoff.csv).** [Interconnect.kicad_sch](Interconnect.kicad_sch) is the KiCad 9 wiring hierarchy. Three identical station harnesses, one passive cap. It creates no PCB. The only station laminates are [Power](../Power/Power.kicad_sch) and [Control](../Control/Control.kicad_sch). Their children contain all the active circuitry. The separate [inverter](../Inverter/Endpoints.csv) supplies the other end. R31319 remains open and holds CLIP_OK low pending clip and return qualification. Preserve every other physical omission and cold lockout. No procurement, construction, programming or operation is authorized.
 
 | Trace | Authoritative files |
 |---|---|
@@ -17,11 +17,28 @@ Each X board symbol represents a wire landing on Power or Control. A signal name
 | Page | Wiring |
 |---|---|
 | 2–3 | Thirty-one dedicated inter-board runs, including the Kelvin sensors, JOIN_REQ, TEST_REQ and AUX_HOLD. Do not carry power on sense wires. |
-| 4–5 | F101 inside the positive clamp. Each clamp has one insulated temperature sensor. The negative lead connects permanently to P2 through J7841 and J554 while seated. A disconnected module can still have a live 48 V feed. |
+| 4–5 | Stock clamps, in-line F101 in the positive lead and separate insulated temperature sensors. The negative lead connects permanently to P2 through J7841 and J554 while seated. Removing the battery still leaves the bus feed. |
 | 6 | S9672 requests control power only. The pilot selector and the resistor temperature chain are independent. The raw current-code key is retired. Require positive pack qualification and a fresh profile before any use. |
 | 7–8 | Panel, local stop and two-wire fan. F501 and F1101 sit in series between output shunt and bus. J7843 and J7844 join at P1. The P1 feed for control power has its own fuse on Power. |
 | 9–10 | Permanent trunk, S3/S4 load command, S7/S8 passive loop, clock and keyed role. |
 | 11 | Passive cap with fixed CAN and clock termination. |
+
+## Detachable leads
+
+The 29 December 2026 owner change replaces the proposed fused clamp with two stock Mueller clips and one in-line holder per station. The electrical nodes from `7abdb79` remain unchanged. The two jaws of each clip are isolated from each other at rest. Cable only one arm and insulate the spare terminal, which also becomes live on a post. Keep both temperature leads, both 4.99 kΩ series resistors and the insulated NTC on each cable arm. See [fit and fault checks](../../physical/Case/Clamps.md) and [supplier evidence](../../physical/Case/LeadSources.csv).
+
+| Path per station | Component | Nominal external length |
+|---|---|---:|
+| JAW1.2 to F101.1 on TOOTH_P | Red BU-111-2 to the 14 AWG input of Littelfuse FH101, 01500603Z | 40.264 mm **unfused** |
+| F101.2 to SP101.A on FUSED_P | 0314020.MXP in FH101, 14 AWG tail to the striped side of Molex 19164-0077 | 71.840 mm |
+| SP101.B to JBAT1.1 via W101 | 10 AWG on FUSED_P, CABLE_P at the plug | 364.317 mm |
+| JAW2.2 to JBAT1.2 via W102 | Black BU-111-0, 10 AWG on TOOTH_N, CABLE_N at the plug | 542.541 mm |
+
+SP101 is one permanent copper joint. [Wires](Wires.csv) therefore has **two FUSED_P rows**, distinguished by Group. Both `FH101 tail` rows are included in the one factory loop. Do not add them to bulk 14 AWG stock. [Tail cuts](../../physical/Case/TailCuts.csv) start at the moulded faces. The six 650 mm allocations for force and sensor leads are preliminary stock allowances. [Case cuts](../../physical/Case/Cuts.csv) give the fitted and rough lengths including ends. Packed and deployed rows describe the same six pieces per station. Count each once. [Station stock](../../physical/Harness/Stock.csv) covers the fixed loom and cap separately.
+
+**Why retain F101.** A pinched positive cable or a bridged plug can short the battery through W102 before any station relay, shunt or fuse. A loose lead attached only to the battery has the same exposure. A station trip or unplugging the station cannot interrupt that loop. A pack alone would suffice only with documented, coordinated source protection for the actual external wiring and connectors. No such coverage has been established. F101 is the candidate interruption point for a downstream short. It leaves the positive clip and short input tail exposed even when the link is open. Guard that leg against chafing and crushing. Require independent pack protection or exclusion of faults there. Never use the holder as a switch.
+
+**No continuous or fault rating is released.** The 20 A cartridge and holder markings give different 25 °C guidance of 15 A and 12 A respectively. The 16 A sensitivity case exceeds both, and a 240 W trial can exceed the holder guidance. The [wire screen](Copper.csv) uses Alpha 6719 typical resistance at 20 °C and ideal 2.08 mm² copper for the two exposed tails. At 16 A these contribute 0.876 W and 0.238 W. Add about 0.909 W for the nominal cold link and 0.256 W for every extra milliohm at a contact. The 85 °C wire trial uses 0.00393/K, with no claim about hot joints or vinyl temperature. Qualify the single power jaw, 14 AWG solder joint, splice, crimp, covered holder and actual RMS current together. A 26.8 V source through 2 mΩ gives 13.4 kA, above the cartridge's 10 kA at 125 VDC comparison. A weaker source can persist below fast clearing. Require total clearing energy and arc, holder withstand, BMS behavior and measured thermal margins for each pack.
 
 ## Cooling and clamp temperature
 
@@ -47,8 +64,8 @@ The [sensor calculation](Temperature.csv) reads the actual resistor values. Each
 * [Empty-bus trials](EmptyBus.csv) compare a sustained local source charging P1 through R503/R504 and the voltage from charge sharing alone. The final column before HOLD assumes isolated high-side storage, zero load and no help from the low side. A sink above initial available current prevents the assumed ramp. See [the conditions](../../docs/characterization.md#can-the-same-resistor-charge-an-empty-bus).
 * [Screens](Screens.csv) includes the one-count resolution, opposite divider errors, a stalled pilot, a stuck-on join switch and an auxiliary reverse-feed counterexample. At 1 mA load, the 164 Ω path leaves a 164 mV difference indefinitely. At 5 mA that rises to 820 mV. The branch shunt resolves approximately 8.06 mA per ADC count at nominal gain. Its near-zero reading cannot prove match. Both voltage and signed current need calibrated bounds.
 * [Pickup](Pickup.csv) tests indicated error plus sensing and motion allowances divided by minimum loop resistance. All rows are sensitivity cases. Actual qualification must include held match through pickup, contact bounce and failed switching. No arbitrary voltage threshold is imposed.
-* [Clearing](Clearing.csv) treats constant prospective current and nominal melting I²t as a comparison only. It excludes arc interruption, pack foldback, temperature, selectivity and BMS shutdown. Fuse DC ratings and installation remain open, including both small auxiliary fuses. [Copper](Copper.csv) includes earlier B7 sensitivities, superseded where the route changes. Determine fresh area and the installed volume under #145.
-* [The prior adapter study](https://github.com/streydog-agent/modular-ups/tree/b539b03/electronics/Interconnect) preserves the old K502 rise, two-stage starter and diagnostic load tests. Their assumptions cannot carry over. The [inverter](../Inverter/README.md#schematic-freeze) is unchanged.
+* [Clearing](Clearing.csv) treats constant prospective current and nominal melting I²t as a comparison only. It excludes arc interruption, pack foldback, temperature, selectivity and BMS shutdown. Fuse coordination and installation remain open, including both small auxiliary fuses. [Copper](Copper.csv) retains the earlier 2 × 650 mm allowance and B7 sensitivities separately from the fitted lead estimates.
+* [The prior adapter study](https://github.com/streydog-agent/modular-ups/tree/b539b03/electronics/Interconnect) preserves the old K502 rise, two-stage starter and diagnostic load tests. Their assumptions cannot carry over. The [current inverter](../Inverter/README.md#schematic-freeze) retains the C3 interface and ends at the unmodified GFCI face.
 
 ## Battery characterization wiring
 
@@ -60,7 +77,7 @@ Preserve [B7 guards and key exclusions](../../verification/distributed/fit/Joint
 
 [Continuity](Continuity.csv) checks the three-station chain and all nine thermal switch openings at every station. There is no extra P2 path from a single broken connection with the follower taps open. With a second ground on S4 or S8, a broken P2 can divert load current into a signal wire. Check a welded return contact, insulation faults, the low-current switch rating and shutdown before release. The interlock reports aggregate continuity only. Local battery trips and stale command expiry must work without an electronic series switch on S7.
 
-The station has no active return probes or pickup windings. Its two extra springs and targets at Y172 are retired. The [frozen inverter](../Inverter/Endpoints.csv) retains flush lands J9191/2 on P2 and the former clock return. The recorded J9193/4 mates on that frozen drawing are superseded by the **dielectric blanks** on S01 face A in [Mates](Mates.csv). Confirm spacing and insulation at Y172, Z24/36. AP2_METAL and ARF_METAL remain the inverter-facing pin labels. W9602 carries the A-side power return to the hard P2 tee. W9603 carries J104.2 to the same tee. C4 reaches Control directly and stays separate from P2.
+The station has no active return probes or pickup windings. Its two extra springs and targets at Y172 are retired. The [frozen inverter interface](../Inverter/Endpoints.csv) retains flush lands J9191/2 on P2 and the former clock return. The recorded J9193/4 mates and Z24/36 fixture are superseded by **dielectric blanks** on S01 face A in [Mates](Mates.csv). Confirm spacing and insulation on the [installed board](../../physical/Inverter/README.md#installation-handoff) at Y172, Z66/78. AP2_METAL and ARF_METAL remain the inverter-facing pin labels. W9602 carries the A-side power return to the hard P2 tee. W9603 carries J104.2 to the same tee. C4 reaches Control directly and stays separate from P2.
 
 ### Which faults remain invisible
 

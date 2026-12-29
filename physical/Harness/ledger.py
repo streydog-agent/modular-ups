@@ -3,7 +3,7 @@ from collections import defaultdict, Counter
 import csv
 import numpy as np
 from forming import length
-from terminals import HERE, ST, ROOT, C3, OLDER, NETS, PADS, ALIAS, F20, FAN, WIRE, read
+from terminals import HERE, ST, ROOT, C3, OLDER, TAILS, NETS, PADS, ALIAS, F20, FAN, WIRE, read
 from pieces import prepare
 
 ALIASES = {
@@ -16,7 +16,7 @@ ALIASES = {
     'TAP1': ('P1',),
 }
 OUTBOARD = set('CABLE_N CABLE_P CLIP_N_TH CLIP_N_TL CLIP_P_TH CLIP_P_TL FUSED_P POST_N '
-               'POST_P RT_H_N RT_H_P RT_L_N RT_L_P TOOTH_N TOOTH_P'.split())
+               'POST_P RT_H_N RT_H_P RT_L_N RT_L_P TOOTH_N'.split())
 LINKS = {'TIP501', 'TIP1101', 'CAP501', 'CAP1101'}
 KEY = {'END_H': 'Orange', 'END_L': 'Blue', 'END_Y': 'Orange', 'END_Z': 'Blue'}
 
@@ -106,6 +106,8 @@ def compare(items):
     for label, keys in [('Case', OUTBOARD), ('Cartridge', LINKS)]:
         for key in sorted(keys):
             yield [label, 'Wires', key, '', OLDER[key]['mm_total'], '', '', '', 3, 'Adjacent']
+    for key, r in sorted(TAILS.items()):
+        yield ['Case', r['Group'], key, '', r['mm_total'], '', '', r['mm_total'], 3, 'Adjacent']
     cap = {r['Net']: r for r in read(C3/'Wires.csv') if r['Scope'] == 'Cap'}
     assert cap.keys() == KEY.keys()
     for r in read(ST/'KeyHarness.csv'):

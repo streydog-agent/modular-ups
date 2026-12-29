@@ -183,6 +183,19 @@ def terminations(f):
         yield net,name
 
 
+def holder_tails():
+    """The A/B crimp is a permanent joint on FUSED_P, not a new electrical node."""
+    rows=read(ROOT/"physical"/"Case"/"TailCuts.csv")
+    tails={r["Net"]:r for r in rows}
+    assert len(rows)==2 and set(tails)=={"TOOTH_P","FUSED_P"}
+    for net,a,b in [("TOOTH_P","F101.1","JAW1.2"),("FUSED_P","F101.2",SPLICE+".A")]:
+        r=tails[net]
+        assert (r["Item"],r["Sets"],r["AWG"],r["From"],r["To"],r["Revision"])==(HOLDER,"3","14",a,b,HOLD)
+        assert 0<float(r["Strip"])<float(r["CutFromOuterFace"])
+    assert sum(float(r["CutFromOuterFace"]) for r in rows)<19*25.4
+    return tails
+
+
 def wiring(f,out):
     runs=defaultdict(list)
     points={a+".1":which+"."+pad for (which,pad),(a,_,_) in board.items()}
@@ -194,11 +207,23 @@ def wiring(f,out):
         wire="Station" if not net.startswith("END_") else "Cap"
         sku=("C3-K10" if gauge==10 else "C3-FLEX-"+str(gauge)) if length else "integral"
         cut.append([wire,net,path or " / ".join(runs[net]),group,gauge or "-",length,n,length*n,sku,desc,HOLD])
+    tails=holder_tails()
+    assert set(runs["TOOTH_P"])=={"JAW1.2","F101.1"}
+    assert set(runs["FUSED_P"])=={"F101.2","W101.1"}
     for net,ends in sorted(runs.items()):
+        if net in tails:
+            tail=tails[net]
+            length=tail["CutFromOuterFace"]
+            detail="Unfused. Guard at JAW1" if net=="TOOTH_P" else "To SP101 striped side"
+            cut.append(["Station",net,tail["From"]+" / "+tail["To"],"FH101 tail",14,length,1,
+                        length,HOLDER,detail+". Included in FH101, length from moulded face",HOLD])
+            if net=="FUSED_P":
+                run(net,*sizes[net],path="W101.1 / "+SPLICE+".B")
+            continue
         if net in sizes:
             run(net,*sizes[net])
         elif net.startswith(("POST_","TOOTH_","CABLE_","DEAD","RT_")):
-            run(net,0,0,"jaw / adjacent",desc="Protected local contact or component lead")
+            run(net,0,0,"jaw / adjacent",desc="Local contact or component lead")
         elif net in ("TIP501","CAP501","TIP1101","CAP1101","BUS_TAP"):
             run(net,0,0,"integral",desc="FEC engagement or captive tap")
         elif net in ("MOTOR","MOTOR_N"):
@@ -224,7 +249,7 @@ def inventory(f,out):
         if p.qty:
             rows.append([p.scope,p.ref,p.code,p.value,p.qty,"ea"])
     for el in cut:
-        if el[7]:
+        if el[7] and el[8]!=HOLDER:
             rows.append([el[0],el[1],el[8],"AWG"+str(el[4])+" copper cable allowance",el[7],"mm"])
     counts=Counter()
     refs=defaultdict(list)
@@ -239,14 +264,17 @@ def inventory(f,out):
     assert counts[FEMALE,"ea"]==34 and counts[MALE,"ea"]==36
     assert counts[SPRING,"ea"]==12 and counts[FLAT,"ea"]==14
     assert counts["0314010.MXP","ea"]==counts["0031.1631","ea"]==counts["0031.1613","ea"]==6
-    assert counts["0314020.MXP","ea"]==3
+    for key in ("0314020.MXP","01500603Z","19164-0077","BU-111-2","BU-111-0"):
+        assert counts[key,"ea"]==3 and (key,"mm") not in counts
+    assert counts["C3-CLIP-SLEEVE","ea"]==6
     assert counts[CUT,"ea"]==27
     assert counts["C3-RH050-PAIR","ea"]==3
     assert counts["D2F-01","ea"]==3
     assert counts["C3-THERM-FIX","ea"]==27 and counts[NTC,"ea"]==9
     assert counts["PTF564K9900BYEK","ea"]==12
     assert counts["C3-PWM-SLEEVE","ea"]==6
-    for retired in ("C3-AIR","C3-PULSE","D6F-W04A1","D6F-CABLE2","L-53GD"):
+    for retired in ("C3-AIR","C3-PULSE","D6F-W04A1","D6F-CABLE2","L-53GD",
+                    "C3-CLIP-P","C3-CLIP-N","C3-SOURCE-314"):
         assert all(sku!=retired for sku,_ in counts)
     for key in ("RH02522R00FE02","RH0505R600FE02","LTO100F3R900FTE3","G9EJH-1-P-E DC12","G2R-1A-E DC12"):
         assert counts[key,"ea"]==0,key

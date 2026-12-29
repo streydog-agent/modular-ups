@@ -63,14 +63,14 @@ Station,Bridge2,XPJ7836P1.1,L,BR_TEST_REQ,Boundary,TEST_REQ / Control.J7636.1,HO
 Station,Bridge2,XCJ7636P1.1,L,BR_TEST_REQ,Boundary,TEST_REQ / Power.J7836.1,HOLD
 Station,Battery,BT101.1,PLUS,POST_P,Boundary,"External, no pack entitlement",HOLD
 Station,Battery,BT101.2,MINUS,POST_N,Boundary,"External, no pack entitlement",HOLD
-Station,Battery,JAW1.1,POST,POST_P,C3-CLIP-P,Full-current contact with insulated temperature sensor,HOLD
-Station,Battery,JAW1.2,FORCE,TOOTH_P,C3-CLIP-P,Full-current contact with insulated temperature sensor,HOLD
-Station,Battery,F101.1,1,TOOTH_P,0314020.MXP,Source link inside guarded jaw before lead,HOLD
-Station,Battery,F101.2,2,FUSED_P,0314020.MXP,Source link inside guarded jaw before lead,HOLD
+Station,Battery,JAW1.1,POST,POST_P,BU-111-2,Single cabled arm. Insulate the opposite terminal and the separate temperature sensor,HOLD
+Station,Battery,JAW1.2,FORCE,TOOTH_P,BU-111-2,Single cabled arm. Insulate the opposite terminal and the separate temperature sensor,HOLD
+Station,Battery,F101.1,1,TOOTH_P,0314020.MXP,In FH101 after the unfused 14 AWG tail. No clearing credit upstream,HOLD
+Station,Battery,F101.2,2,FUSED_P,0314020.MXP,In FH101 after the unfused 14 AWG tail. No clearing credit upstream,HOLD
 Station,Battery,W101.1,1,FUSED_P,Boundary,Positive clamp,HOLD
 Station,Battery,W101.2,2,CABLE_P,Boundary,Positive clamp,HOLD
-Station,Battery,JAW2.1,POST,POST_N,C3-CLIP-N,Full-current contact with insulated temperature sensor,HOLD
-Station,Battery,JAW2.2,FORCE,TOOTH_N,C3-CLIP-N,Full-current contact with insulated temperature sensor,HOLD
+Station,Battery,JAW2.1,POST,POST_N,BU-111-0,Single cabled arm. Insulate the opposite terminal and the separate temperature sensor,HOLD
+Station,Battery,JAW2.2,FORCE,TOOTH_N,BU-111-0,Single cabled arm. Insulate the opposite terminal and the separate temperature sensor,HOLD
 Station,Battery,W102.1,1,TOOTH_N,Boundary,Negative clamp,HOLD
 Station,Battery,W102.2,2,CABLE_N,Boundary,Negative clamp,HOLD
 Station,Battery,JBAT1.1,RED,CABLE_P,C3-PP-2,Boot and guarded takeoff,HOLD

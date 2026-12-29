@@ -1,7 +1,7 @@
 Fault,V,Loop_mohm,Prospective_A,Nominal_melt_A2s,Constant_ratio_ms,Time_s,Applied_A2s,Barrier,State
-post to R9670,26.8,35,765.7143,631,1.076207,0.02,11726.37,"F101 jaw, constant-current illustration only",HOLD
-post to R9670,26.8,80,335,631,5.622633,0.02,2244.5,"F101 jaw, constant-current illustration only",HOLD
-post to R9670,26.8,200,134,631,35.14146,0.02,359.12,"F101 jaw, constant-current illustration only",HOLD
+post to R9670,26.8,35,765.7143,631,1.076207,0.02,11726.37,"Downstream of in-line F101, constant-current illustration only",HOLD
+post to R9670,26.8,80,335,631,5.622633,0.02,2244.5,"Downstream of in-line F101, constant-current illustration only",HOLD
+post to R9670,26.8,200,134,631,35.14146,0.02,359.12,"Downstream of in-line F101, constant-current illustration only",HOLD
 backfeed OUT_F,48,5,9600,206,0.002235243,0.005,460800,F1101 plus F501 if path includes both,HOLD
 backfeed OUT_F,48,20,2400,206,0.03576389,0.005,28800,F1101 plus F501 if path includes both,HOLD
 backfeed OUT_F,48,80,600,206,0.5722222,0.005,1800,F1101 plus F501 if path includes both,HOLD
