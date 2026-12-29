@@ -1,0 +1,20 @@
+Fixture,Check,Cases,Expect,Coverage,State
+Detached ends,Reference star,122,match,Includes two individual park witnesses,HOLD
+Detached ends,Single open,145,reject,Each cut window split and seven WET spokes,HOLD
+Detached ends,Unlike group short,5460,reject,Every pair of 105 conductor groups,HOLD
+Detached ends,Swap,1,reject,JBAT2.1 with JBAT2.2,HOLD
+Detached ends,Swap,1,reject,JA9105.S1 with JA9105.S2,HOLD
+Detached ends,Swap,1,reject,JB9105.S7 with JB9105.S8,HOLD
+Detached ends,Swap,1,reject,JB9105.S11 with JB9105.S12,HOLD
+Detached ends,Swap,1,reject,J1801.C2 with J1801.C3,HOLD
+Detached ends,Swap,1,reject,Power.J570.1 with Power.J571.1,HOLD
+Detached ends,Swap,1,reject,J102.4 with J103.9,HOLD
+Detached ends,Swap,1,reject,S9400.11 with S9400.21,HOLD
+Detached ends,Swap,1,reject,Power.J7836.1 with Power.J7835.1,HOLD
+Three stations,P2 common copper,3,match,No local C1 or C4 tie to P2,HOLD
+Three stations,Open P2,1,separate,INV/J9106.P2 to S01/JA9105.P2,HOLD
+Three stations,Open P2,1,separate,S01/JB9105.P2 to S02/JA9105.P2,HOLD
+Three stations,False P2 proof,1,reject,S01/JB9105.P2 to S02/JA9105.P2 via two C4 faults,HOLD
+Three stations,Open P2,1,separate,S02/JB9105.P2 to S03/JA9105.P2,HOLD
+Three stations,False P2 proof,1,reject,S02/JB9105.P2 to S03/JA9105.P2 via two C4 faults,HOLD
+Single key,Fitted endpoints,10,match,Keep R1801 and R1802 separate,HOLD
