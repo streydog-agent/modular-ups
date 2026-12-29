@@ -41,6 +41,15 @@ def read(work, name):
     return pads, parts
 
 
+def capture(work, project, name):
+    xml = work / (name + '.xml')
+    subprocess.run(['kicad-cli', 'sch', 'export', 'netlist', '--format', 'kicadxml',
+                    '-o', xml, project], check=True)
+    doc = ET.parse(xml)
+    return doc, {p.get('ref')+'.'+p.get('pin'):topology.norm(net.get('name'))
+                 for net in doc.findall('./nets/net') for p in net}
+
+
 def audit(work):
     sys.path.insert(0, str(PCB))
     import routed
@@ -54,39 +63,63 @@ def audit(work):
         assert [{k:str(v) for k,v in row.items()} for row in probes] == list(csv.DictReader(f))
     control = read(work, 'Control')
     check(work, control, read(work, 'Power'))
-    # Recheck the Power clock and enable pins against the same DP2 contract.
-    xml = work / 'Candidate.xml'
-    subprocess.run(['kicad-cli', 'sch', 'export', 'netlist', '--format', 'kicadxml',
-                    '-o', xml, PCB/'Power/Power.kicad_sch'], check=True)
-    live = {p.get('ref')+'.'+p.get('pin'):topology.norm(net.get('name'))
-            for net in ET.parse(xml).findall('./nets/net') for p in net}
-    interlock.validate(control[0], live)
-    assert live['J573.1'] == live['R7807.1'] == 'EN_REQ_IN'
-    assert live['R7807.2'] == live['Q7805.3'] == live['U501.43'] == 'EN_PWM'
+    # The DP2 receiver was paired with the flat Power candidate. Preserve that
+    # test independently of the current distributed, hierarchical sheets.
+    sys.path.insert(0, str(PCB/'distribution/Assembly'))
+    from native import central_project, SNAPSHOT
+    central_project('Power', work/'central')
+    _, central = capture(work, work/'central/Power.kicad_sch', 'CentralPower')
+    interlock.validate(control[0], central)
+    assert central['J573.1'] == central['R7807.1'] == 'EN_REQ_IN'
+    assert central['R7807.2'] == central['Q7805.3'] == central['U501.43'] == 'EN_PWM'
+    print('Central Power split enable at', SNAPSHOT[:7])
 
-    # The new TQFP100 pinout has no DP2 gate chain. Check actual endpoints
-    # between today's two sheets separately from the archived logic replay.
-    xml = work / 'CandidateControl.xml'
-    subprocess.run(['kicad-cli', 'sch', 'export', 'netlist', '--format', 'kicadxml',
-                    '-o', xml, PCB/'Control/Control.kicad_sch'], check=True)
-    doc = ET.parse(xml)
-    ctrl = {p.get('ref')+'.'+p.get('pin'):topology.norm(net.get('name'))
-            for net in doc.findall('./nets/net') for p in net}
+    _, live = capture(work, PCB/'Power/Power.kicad_sch', 'DistributedPower')
+    doc, ctrl = capture(work, PCB/'Control/Control.kicad_sch', 'DistributedControl')
     assert doc.find("components/comp[@ref='JP602']/property[@name='dnp']") is not None
-    assert ctrl['JP602.1'] == 'PWM_DRV'
-    assert ctrl['JP602.2'] == ctrl['J673.1'] == 'EN_PWM'
+    distributed(ctrl, live)
+
+
+def distributed(ctrl, live):
+    """Check full hierarchical names including each side of the actual loom."""
+    assert ctrl['JP602.1'] == ctrl['U711.7'] == 'PWM_DRV'
+    assert ctrl['JP602.2'] == ctrl['U1802.60'] == 'EN_PWM'
+    assert ctrl['U1802.39'] == ctrl['U1859.1'] == 'FPGA_SAFE_KICK'
+    assert ctrl['U1859.6'] == ctrl['U1880.11'] == 'PROGRESS_OK'
+    assert ctrl['U1880.8'] == ctrl['U711.1'] == ctrl['U711.19'] == ctrl['U1802.10'] == 'OUTPUT_DISABLE'
+    assert ctrl['U1801.4'] == ctrl['U1802.68'] == 'CLK_DE'
+    assert ctrl['U1801.5'] == ctrl['U1802.69'] == 'CLK_D'
     assert ctrl['U1801.2'] == ctrl['U1802.7'] == 'CLK_RX'
     assert ctrl['U1802.51'] == ctrl['R1801.1'] == 'SYNC_GATE'
-    assert ctrl['U711.9'] == ctrl['U1802.28'] == ctrl['J672.1'] == 'UVLO_D'
+    assert ctrl['U711.9'] == ctrl['U1802.28'] == 'UVLO_D'
     assert ctrl['U1802.84'] == ctrl['R8223.1'] == 'PWM_AND'
-    assert ctrl['U1802.67'] == ctrl['R8223.2'] == ctrl['J676.1'] == 'CMD_DIG'
-    assert ctrl['R1801.2'] == ctrl['J675.1'] == live['U501.40'] == 'SYNCIN'
-    assert ctrl['U1807.1'] == ctrl['J681.1'] == live['U501.41'] == 'SYNCOUT'
+    assert ctrl['U1802.67'] == ctrl['R8223.2'] == 'CMD_DIG'
+    assert ctrl['R1801.2'] == 'Drive/SYNCIN'
+    assert ctrl['U1807.1'] == 'Drive/SYNCOUT'
+    assert ctrl['U1807.3'] == 'Drive/NFAULT_D'
     assert ctrl['U1807.6'] == ctrl['U1802.8'] == 'CLK_FB'
-    for jack, net in [(672,'UVLO_D'), (674,'NFAULT_D'), (675,'SYNCIN'), (676,'CMD_DIG'),
-                      (677,'AGND'), (681,'SYNCOUT'), (682,'FAST_TRIP')]:
-        assert ctrl[f'J{jack}.1'] == live[f'J{jack-100}.1'] == net
-    print('Live schematic pair clock, command and open inhibit endpoints agree. HOLD.')
+    assert ctrl['U1802.36'] == live['R8206.2'] == 'BIAS_OK'
+    assert live['R7807.1'] == 'Boost/EN_REQ_IN'
+    assert live['R7807.2'] == live['Q7805.3'] == live['U501.43'] == live['U501.39'] == 'EN_PWM'
+    assert live['R607.1'] == 'EN_PWM' and live['R607.2'] == 'PGND'
+    assert live['U501.27'] == 'NFAULT_D'
+    assert live['U501.10'] == live['R526.1'] == 'Boost/UVLO_D'
+    assert live['U501.40'] == live['R1802.1'] == 'Boost/SYNCIN'
+    assert live['U501.41'] == live['R521.1'] == 'Boost/SYNCOUT'
+    assert live['R1802.2'] == live['R521.2'] == live['R526.2'] == 'Boost/AGND'
+    with (ROOT/'physical/Harness/Cuts.csv').open() as stream:
+        cuts = list(csv.DictReader(stream))
+    for jack, power, control in [
+            (570,'BIAS_OK','BIAS_OK'), (571,'PGND','PGND'),
+            (572,'Boost/UVLO_D','UVLO_D'), (573,'Boost/EN_REQ_IN','EN_PWM'),
+            (574,'NFAULT_D','Drive/NFAULT_D'), (575,'Boost/SYNCIN','Drive/SYNCIN'),
+            (576,'CMD_DIG','CMD_DIG'), (577,'Boost/AGND','Drive/AGND'),
+            (581,'Boost/SYNCOUT','Drive/SYNCOUT'), (582,'Boost/FAST_TRIP','FAST_TRIP')]:
+        p, c = f'J{jack}.1', f'J{jack+100}.1'
+        assert (live[p], ctrl[c]) == (power, control), (p, live[p], c, ctrl[c])
+        a, b = 'Power.'+p, 'Control.'+c
+        assert [(r['A'],r['B']) for r in cuts if a in (r['A'],r['B']) or b in (r['A'],r['B'])] == [(a,b)], (a,b)
+    print('Distributed clock, common watchdog disable, open PWM link and ten loom pairs agree. HOLD.')
 
 
 def exported(name):
