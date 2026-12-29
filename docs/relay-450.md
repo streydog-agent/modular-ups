@@ -1,6 +1,6 @@
 # Two-relay battery module · 450 W kit
 
-**Schematic study on `study/relay-450` from [b539b03](https://github.com/streydog-agent/modular-ups/tree/b539b03).** This is the new decision record for [#142](https://github.com/streydog-agent/modular-ups/issues/142) and [#111](https://github.com/streydog-agent/modular-ups/issues/111). The board and wiring drafts remain inhibited. Leave the [frozen inverter](../electronics/Inverter/README.md#schematic-freeze), two boards per station, single MCU and FPGA, keyed chain, phase slots, passive loop and load enable intact. Three eligible packs should supply 450 W AC. Actual battery and hardware limits govern each pack. No charging, hot plug, new layout, release or purchasing. [Stage holds](Signoff.csv) apply.
+**Merged into `design/distributed-450` at [07faf1f](https://github.com/streydog-agent/modular-ups/commit/07faf1f47461faa56acb3853ffb6bb9ecaae3f88).** This is the decision record for [#142](https://github.com/streydog-agent/modular-ups/issues/142) and [#111](https://github.com/streydog-agent/modular-ups/issues/111). The board and wiring drafts remain inhibited. Leave the [frozen inverter](../electronics/Inverter/README.md#schematic-freeze), two boards per station, single MCU and FPGA, keyed chain, phase slots, passive loop and load enable intact. Three eligible packs should supply 450 W AC. Actual battery and hardware limits govern each pack. No charging, hot plug, new layout, release or purchasing. [Stage holds](Signoff.csv) apply.
 
 ## What changes
 

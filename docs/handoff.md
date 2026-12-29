@@ -1,10 +1,18 @@
 # Handoff for the distributed UPS
 
+## Control review on the merged distributed branch
+
+**Paused for owner decisions on [Control features](../electronics/Control/Review.md) under [#143](https://github.com/streydog-agent/modular-ups/issues/143).** Power is acceptable to the owner for this review round. The next step, if authorized, is to scope changes by the agreed feature IDs. Preserve one MCU and one FPGA per station, U530 and the bounded characterization pulse. No circuit changes have been made from these recommendations.
+
+The coordinator merged `study/inverter-simplification` at `b539b03` and `study/relay-450` at `00b4397` into `design/distributed-450`, in that order. The merge commits are [c873d25](https://github.com/streydog-agent/modular-ups/commit/c873d25210f873af75eeafd0f43d4d55747ff48d) and [07faf1f](https://github.com/streydog-agent/modular-ups/commit/07faf1f47461faa56acb3853ffb6bb9ecaae3f88). The relay tip already contained the inverter history. The merged tree matched the relay tip exactly.
+
+The specialist reconciled C01–C93 against 736 fitted positions per station. First decision for the owner is whether C40–C42 can yield to fixed terminations and assembled-link checks. C49–C72 are the next sequencing review. The coordinator checked the merges and modeled a candidate [gate repack](../verification/distributed/review/control.py) in memory only. The four native checks (Power 11 s, Control 48 s, Interconnect 9 s and frozen Inverter), the three system cross-checks and all 52 plotted pages (29 s) passed with KiCad 9.0.2 on `07faf1f`. The repack retained 161 modeled gate expressions and 28 flip-flop connections, passed 81 sequence and 112 enrollment cases and detected three wiring errors. Common failures and timing are open. The full `make check` still stops on U707 as described below. No hardware or FPGA fit credit.
+
 ## Automatic load schematic checkpoint
 
-**Paused for design review on `study/relay-450`.** The owner requested automatic battery characterization in KiCad, keeping U530, reusing stored charge and deferring FPGA capacity work to Control simplification. See [#146](https://github.com/streydog-agent/modular-ups/issues/146), [operation and limits](characterization.md), the [52-sheet index](../electronics/drawings/README.md), [31 direct pairs](relay-pairs.csv), [sequence](../electronics/Control/Sequence.md) and [interfaces](interfaces.csv). No layout, purchase, build, programming, physical test, merge or release. Preserve all open links. No continuing assignment.
+**Included in the merged schematic.** The owner requested automatic battery characterization in KiCad, keeping U530, reusing stored charge and deferring FPGA capacity work to Control simplification. See [#146](https://github.com/streydog-agent/modular-ups/issues/146), [operation and limits](characterization.md), the [52-sheet index](../electronics/drawings/README.md), [31 direct pairs](relay-pairs.csv), [sequence](../electronics/Control/Sequence.md) and [interfaces](interfaces.csv). No layout, purchase, build, programming, physical test, merge or release. Preserve all open links. No continuing assignment.
 
-[6936055](https://github.com/streydog-agent/modular-ups/tree/6936055) is the pre-load checkpoint, including the [earlier handoff](https://github.com/streydog-agent/modular-ups/blob/6936055/docs/handoff.md) and rollback references. The [C4 schematic](../electronics/Inverter/README.md#schematic-freeze) remains frozen. The distributed parent and main are unchanged. Earlier PCB, harness, packaging and firmware evidence cannot qualify the new station.
+[6936055](https://github.com/streydog-agent/modular-ups/tree/6936055) is the pre-load checkpoint, including the [earlier handoff](https://github.com/streydog-agent/modular-ups/blob/6936055/docs/handoff.md) and rollback references. The [C4 schematic](../electronics/Inverter/README.md#schematic-freeze) remains frozen. The studies remain available and `main` is unchanged. Earlier PCB, harness, packaging and firmware evidence cannot qualify the new station.
 
 ## What changed
 
@@ -20,7 +28,7 @@
 
 ## Reproduction
 
-From the repository root run the four checks below, then the cross-checks. Python assertions, KiCad CLI 9 with footprint libraries, Icarus Verilog and Yosys with MachXO2 support are needed. The optional ARM check is in the [firmware notes](../firmware/controls/ripple/README.md).
+From the repository root run the four checks below, then the cross-checks and the optional Control repack experiment. Python assertions, KiCad CLI 9 with footprint libraries, Icarus Verilog and Yosys with MachXO2 support are needed. The optional ARM check is in the [firmware notes](../firmware/controls/ripple/README.md).
 
 ```sh
 python3 -B electronics/Power/check.py --check
@@ -28,6 +36,7 @@ python3 -B electronics/Control/check.py --check --full
 python3 -B electronics/Interconnect/check.py --check
 python3 -B electronics/Inverter/check.py --check
 python3 -B verification/distributed/review/power.py
+python3 -B verification/distributed/review/control.py
 python3 -B verification/distributed/review/characterization.py
 python3 -B verification/distributed/review/inverter.py
 sh firmware/controls/test.sh
@@ -37,4 +46,4 @@ make layout
 
 The repository-wide `make check` includes older hardware assumptions. Reconcile the network test with the actual CAN device before relying on it. Keep C5 and [signoff](Signoff.csv) open. [Roadmap](roadmap.md) and [engineering rules](../AGENTS.md) govern any new assignment.
 
-The specific `make check` failure is [hardware.py](../firmware/controls/network/hardware.py) at the U707 part comparison. It expects an eight-pin TCAN1042HGVDRQ1 where [Control](../electronics/Control/BOM.csv) uses a sixteen-pin ISO1042DWR. The same disagreement exists at b539b03. Rebuild the pin and timing check against the distributed chain, including isolation, supplies, terminations and propagation. Changing one part string would conceal a different network.
+The specific `make check` failure is [hardware.py](../firmware/controls/network/hardware.py) at the U707 part comparison. It expects an eight-pin TCAN1042HGVDRQ1 where [Control](../electronics/Control/BOM.csv) uses a sixteen-pin ISO1042DWR. The same disagreement exists at the pre-merge distributed tip `4054632` and at `b539b03`. Rebuild the pin and timing check against the distributed chain, including isolation, supplies, terminations and propagation. Changing one part string would conceal a different network.

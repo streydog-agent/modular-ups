@@ -1,6 +1,6 @@
 # Distributed 450 W roadmap
 
-**Station review on `study/relay-450`.** See the [handoff](handoff.md), [inhibited schematic package](../electronics/drawings/README.md) and [active architecture](relay-450.md). Both parent designs remain paused. Earlier milestones describe dependencies, with remaining scope tracked on the linked issues.
+**[Control feature review](../electronics/Control/Review.md) on `design/distributed-450` awaits owner decisions.** See the [handoff](handoff.md), [inhibited schematic package](../electronics/drawings/README.md) and [active architecture](relay-450.md). Power is accepted for this round. Layout and integration into `main` remain on hold. Earlier milestones describe dependencies, with remaining scope tracked on the linked issues.
 
 [Ready for offline work](https://github.com/streydog-agent/modular-ups/issues?q=is%3Aissue+is%3Aopen+label%3Aagent-ready) · [Open milestones](https://github.com/streydog-agent/modular-ups/milestones) · [Interfaces](interfaces.csv) · [Handoff](handoff.md) · [Release decisions](Signoff.csv)
 
@@ -40,7 +40,7 @@ Bound pack and converter stress. Demonstrate dead-bus startup, one regulator, lo
 
 ## [C · Finalize every schematic before layout](https://github.com/streydog-agent/modular-ups/milestone/11)
 
-[Review #137](https://github.com/streydog-agent/modular-ups/issues/137) coordinates the [Power redesign #142](https://github.com/streydog-agent/modular-ups/issues/142), Control and wiring. Before firmware binding or layout, show the two precharge transitions with error and leakage, account for reverse paths and verify the actual inverter load. Keep C4 frozen. The [prior feature list](../electronics/Power/Review.md) is historical.
+[Review #137](https://github.com/streydog-agent/modular-ups/issues/137) coordinates the [Power redesign #142](https://github.com/streydog-agent/modular-ups/issues/142), [Control review #143](https://github.com/streydog-agent/modular-ups/issues/143) and wiring. Before firmware binding or layout, show the two precharge transitions with error and leakage, account for reverse paths and verify the actual inverter load. Keep C4 frozen. The [prior feature list](../electronics/Power/Review.md) is historical.
 
 | Issue | Outcome | Requires |
 |---|---|---|

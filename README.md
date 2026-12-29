@@ -1,6 +1,10 @@
 # Modular UPS · Three-battery 450 W kit
 
-## Two-relay study
+## Distributed design · Control review
+
+**[Control board feature review](electronics/Control/Review.md)** · [Control drawing](electronics/drawings/Control-Schematic.pdf) · [Open questions on #143](https://github.com/streydog-agent/modular-ups/issues/143)
+
+Both studies are merged into `design/distributed-450`. The owner accepted Power for this review round. Control recommendations await owner decisions. The schematics remain on engineering hold.
 
 **[Automatic battery characterization](docs/characterization.md)** · **[Two-relay architecture](docs/relay-450.md)** · **[Signed current and ripple](firmware/controls/ripple/README.md)**. Each station has a switched load for one short step during enrollment. A successful step preserves capacitor charge. Actual board layout, ADC integration and the thermal and battery limits remain open. Pause at schematic review.
 

@@ -4,6 +4,8 @@
 
 The [netlist](Netlist.csv) contains 1,018 symbols, 3,220 pins, 736 fitted positions, 274 lands and eight deliberately open links per station. [LayoutGap.csv](LayoutGap.csv) shows why the previous PCB cannot implement this design. Candidate ordering strings still need supplier, package and footprint review.
 
+[Read the feature-by-feature review](Review.md) alongside the [28-page schematic](../drawings/Control-Schematic.pdf). The review describes the current circuits and suggests changes for owner consideration.
+
 | Review topic | Records |
 |---|---|
 | Operation, timeouts and pin reset | [Sequence](Sequence.md), [MCU](MCU.csv), [FPGA](FPGA.csv), [Startup](Startup.csv), [Timers](Timers.csv) |
