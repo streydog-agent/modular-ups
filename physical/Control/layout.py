@@ -46,7 +46,7 @@ def verify(folder,b,write,partial):
         assert not findings['violations'],findings['violations'][:3]
         assert not findings['unconnected_items'],findings['unconnected_items'][:3]
     gaps=geometry.mask_gaps(pcb)
-    assert gaps[0][0]>=.15,gaps[:3]
+    assert gaps[0][0]>=(.15 if partial else .20),gaps[:3]
     assembly.extract(pcb,write)
     print(len(pcb.GetFootprints()),'sites,',len(gaps),'vias, minimum mask opening to annulus',
           gaps[0][0],'mm, open items',len(findings['unconnected_items']))
@@ -73,11 +73,13 @@ def main():
         if not args.fixed:
             legend.apply(b)
         verify(folder,b,args.write,args.fixed)
-        if args.write and not args.fixed:
-            packages.prepare(HERE,write=True)
+        if not args.fixed and (args.write or not args.solve):
+            packages.prepare(HERE,write=args.write)
             for name in ('Control.kicad_pcb','Control.kicad_pro','fp-lib-table'):
-                shutil.copyfile(folder/name,HERE/name)
-            if args.solve:
+                if args.write:
+                    shutil.copyfile(folder/name,HERE/name)
+                assert (folder/name).read_bytes()==(HERE/name).read_bytes(),f'Stale {name}'
+            if args.solve and args.write:
                 shutil.copyfile(folder/'Tracks.csv',HERE/'Tracks.csv')
 
 

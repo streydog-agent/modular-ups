@@ -152,7 +152,7 @@ class Board:
         title=k.TITLE_BLOCK()
         title.SetTitle('Station Control')
         title.SetCompany('Modular UPS   /   Distributed 450')
-        title.SetRevision('C2 layout review 3   /   HOLD')
+        title.SetRevision('C2 rev 1   /   HOLD')
         board.SetTitleBlock(title)
         self.fp,self.pads,self.nets,self.pins={},{},{},defaultdict(set)
         self.placed={}

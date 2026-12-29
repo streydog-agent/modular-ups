@@ -34,8 +34,8 @@ def cpu(b):
         d('U701.'+str(i),(x,y),width=.27)
     # The two reference pins get separate local 100 nF capacitors fed from a
     # common post-bead bus, with the two larger capacitors upstream.
-    w('U701.28',(70.475,31.75),width=.27)
-    w('U701.29',(71.425,32.25),'C709.1',width=.27)
+    w('U701.28',(70.475,31.75),width=.24)
+    w('U701.29',(71.425,32.25),'C709.1',width=.24)
     w('C709.1','C707.1',width=.36)
     w('FB701.2',(63.4375,32.35),(70.475,32.35),width=.31)
     w('C708.1','C710.1',width=.40)

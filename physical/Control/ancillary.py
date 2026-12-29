@@ -65,7 +65,7 @@ def logic(b):
         d(c+'1',v,width=.33)
         d(c+'2',g,width=.33)
         if n==531:
-            d('U531.2',(88.70,21.70),(89,21.40),width=.28)
+            d('U531.2',(88.70,21.70),(89.05,21.35),width=.28)
         else:
             d(f'U{n}.{gnd}',r,width=.265 if slim else .32)
     w('J677.1',(54.6,4.6),(55,5.0),'TP8202.1',width=.28)
@@ -82,7 +82,7 @@ def logic(b):
 def handoff(b):
     """Keep the two tee pairs in order from the four contact sets."""
     w,d=b.wire,b.drop
-    d('R2607.1',(122.2625,29.20),width=.32)
+    d('R2607.1',(122.2625,29.00),width=.32)
     w('K2601.4',(119.06,30.2725),'R2607.2',width=.25)
     b.complete.add('LOAD_LIMIT')
     d('K2601.6',(124.14,28.85))

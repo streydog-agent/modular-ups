@@ -59,6 +59,8 @@ class Ink:
         self.marks={}
         self.bad=[]
         self.lands={}
+        self.bores=[(*point(v.GetPosition()),v.GetDrillValue()/2e6)
+                    for v in b.pcb.GetTracks() if isinstance(v,k.PCB_VIA)]
         self.bodies={}
         for name,(x,y) in MOUNTS.items():
             self.lands[name]=(x-3.6,y-3.6,x+3.6,y+3.6)
@@ -98,6 +100,8 @@ class Ink:
         bb=(x-r,y-r,x+r,y+r)
         if next(self.collisions(bb,margin),None) is not None:
             return False
+        if any(math.hypot(x-u,y-v)-rad-r<.11 for u,v,rad in self.bores):
+            return False
         solid_dot(self.board.pcb,self.layer,x,y,r)
         self.marks[name,x,y]=bb
         return True
@@ -112,18 +116,18 @@ def terminals(ink):
             label(f'{i:02}',x+1.4,2.5,.82,angle=90)
             ink.line((x-.40,3.98),(x+1.90,3.98))
         else:
-            label(f'{i:02}'+suffix,x,5.10 if i in (19,20) else 4.34,.75 if suffix else .82)
+            label(f'{i:02}'+suffix,x+(.40 if i==5 else 0),6.15 if i in (19,20) else 4.34,.75 if suffix else .82)
     label('12',88.,9.32,.78)
-    label('G',90.95,9.32,.80)
+    label('G',91.35,9.62,.80)
     for start,msgs in ((30,'PT PC NT NC'),(43,'WV FN LK EX IL BC G'),(65,'MO PO CS'),
                        (75,'TA G'),(110,'S3 S4 S8 S7'),(132,'1W 1NC 1NO 2W 2NC 2NO')):
         for i,msg in enumerate(msgs.split()):
-            label(msg,start+3*i,65.08,.77)
+            label(msg,start+3*i,63.98 if start==110 else 65.08,.77)
     label('L',124.6,65.08)
     label('H',127.4,65.08)
     for y,group in [(9.,'J1801'),(60.,'J1802')]:
         for j,msg in enumerate('TABR'):
-            label(msg,141.19+j*2.54,y-2.25)
+            label(msg,141.19+j*2.54,56.90 if y==60 else 6.75)
         label(group,145,y+2.60)
     label('Z',151.5,53.)
     label('Y',154.3,53.)
@@ -200,15 +204,16 @@ def face(ink):
     label('CLK',145.,3.3,1.,1.14,.18)
     label('U1801',145.,25.75)
     label('FLOAT T / R',145.,19.65)
-    for y,msg in [(37.,'RX'),(40.2,'EN'),(43.4,'D')]:
-        label(msg,139.25,y,.74)
+    for y,msg in [(37.,'RX'),(39.75,'EN'),(43.4,'D')]:
+        label(msg,139.45 if msg=='EN' else 139.25,y,.74)
     for x,y,msg in [(116.85,22.7,'K2601'),(126.6,22.7,'K2602'),
-                    (116.85,39.5,'K90071'),(126.6,39.5,'K90070')]:
+                    (116.85,45.05,'K90071'),(126.6,39.5,'K90070')]:
         label(msg,x,y,.83,angle=90)
     label('JTAG',92.4,67.,1.,1.10,.18)
-    label('TP8310',86.6,60.42,.77)
+    label('TP8310',86.475,60.595,.77)
     for i,name in enumerate(('MS','CK','DI','DO','G')):
-        label(name,86.6+3.05*i,57.,.74)
+        x,y=(98.925,56.625) if name=='G' else (86.6+3.05*i,57.)
+        label(name,x,y,.74)
     for i,name in enumerate(('P','D','I','R')):
         label(name,86.6+3.05*i,64.12,.76)
     label('SWD',70.2,48.65,.8,angle=90,margin=.145)
@@ -221,22 +226,23 @@ def identifiers(ink):
     """Local front labels for all active packages and service points."""
     horizontal=[
         ('Q2601',135.,8.2),('Q90059',138.2,26.),
-        ('L740',13.65,26.4),('L750',36.15,26.4),('TP7301',71.8,46.6),
-        ('U701',78.25,37.40),('U1802',101.8,32.60),
-        ('U530',98.8,28.),('U531',87.4,24.),('U1855',112.2,22.60),
-        ('U1856',110.8,26.60),('U1806',103.2,58.20),('U1807',47.4,10.80),
+        ('L740',13.65,26.4),('L750',36.15,26.4),('TP7301',72.55,45.575),
+        ('U1802',101.8,32.375),
+        ('U530',98.8,28.825),('U531',86.225,24.25),('U1855',112.2,19.05),
+        ('U1856',112.2,22.60),('U1806',103.2,58.20),('U1807',44.6,10.25),
         ('U1857',57.2,21.80),('U1859',55.2,37.60),('U1880',80.4,59.40),
-        ('U781',54.6,8.20),('U782',66.2,8.20),('F740',83.2,9.80),
-        ('BR',105.2,19.),('SET',91.6,30.),('FB',46.,17.40),('BR',62.4,27.40),
+        ('U781',55.475,8.20),('U782',66.975,8.20),('F740',82.7,10.375),
+        ('BR',105.2,19.),('SET',89.75,30.5),('FB',45.05,17.40),('BR',62.4,27.40),
         ('P',60.6,17.2),('SET',62.,22.),('END',131.8,48.60),('DIS',74.4,62.20),
         ('LIVE',77.6,62.20),('FAN',157.,38.40),('AUX',116.8,5.20),('PK',94.,30.20)]
     vertical=[
-        ('X701',78.2,17.),('X1801',100.,56.),('U505',98.6,10.40),('U8401',91.8,13.40),
-        ('U711',114.4,11.4),('U1850',47.,21.4),('F1401',89.8,11.),
-        ('POST',91.4,18.2),('PWM',113.,45.2)]
+        ('U701',80.6,39.10),('X701',78.075,16.925),('X1801',100.35,57.55),
+        ('U505',98.6,10.40),('U8401',91.8,12.175),
+        ('U711',114.4,11.4),('U1850',47.,21.4),('F1401',90.4,12.625),
+        ('POST',91.45,17.4),('PWM',113.,45.2)]
     for angle,sites in ((0,horizontal),(90,vertical)):
         for msg,x,y in sites:
-            ink.text(msg,x,y,.77,angle=angle)
+            ink.text(msg,x,y,.70 if msg=='U1807' else .77,angle=angle)
 
 
 def rear(ink):
@@ -260,7 +266,7 @@ def rear(ink):
         l,t,r,d=text_box(field)
         field.SetPosition(pt(2*x-(l+r)/2,2*y-(t+d)/2))
         bb=(x-(r-l)/2,y-(d-t)/2,x+(r-l)/2,y+(d-t)/2)
-        assert not list(ink.collisions(bb,margin=.17)),ref
+        assert not list(ink.collisions(bb,margin=.17)),(ref,bb,list(ink.collisions(bb,margin=.17)))
         ink.marks[ref]=bb
         seen[ref]=(x,y)
     assert seen.keys()==board.fp.keys()
