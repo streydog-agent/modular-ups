@@ -30,7 +30,7 @@ EXTERNAL = {'Boards/SHA256SUMS', VIEWER, BOOK}
 CURRENT = {
     'README.md', 'docs/User-Manual.md', 'docs/Signoff.csv', 'docs/requirements.md',
     'docs/interfaces.csv', 'docs/relay-pairs.csv', 'docs/characterization.md', 'docs/handoff.md',
-    'docs/relay-450.md', 'docs/roadmap.md', 'docs/fixture-permissions.md',
+    'docs/relay-450.md', 'docs/roadmap.md', 'docs/fixture-permissions.md', 'docs/implementation-plan.md',
     'electronics/Footprints-COPYRIGHT', 'electronics/Symbols-COPYRIGHT',
     'firmware/sync/station.v', 'verification/distributed/timing/reference.v',
     'verification/distributed/review/LoadEnable.md', 'verification/distributed/review/Master.md',
