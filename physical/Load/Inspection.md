@@ -1,0 +1,39 @@
+# LD-G · 148GFCI receiving and free-air review
+
+**Engineering hold.** Geometry for a future isolated optical check. No order, prototype, electrical trial, energized fit or service release. The [owner's safety requirements](../../docs/Signoff.csv) remain in force. Use the unmodified MEAN WELL NTS-450-148GFCI only. The [US STEP, suffix illustration and generic outline](Sources.csv) establish different levels of evidence.
+
+[Print the A4 overlay](Intake.pdf) at 100% landscape, with all scaling disabled. Check its 100 mm bar and both 130 × 55 dimensions. These graphics can expose the wrong housing, socket rotation or vent row. A print cannot resolve the critical margin. The measurements and the supplier's ventilation ruling control acceptance.
+
+## Three independent checks
+
+| Question | Evidence in mm | Result |
+|---|---|---|
+| Is the installed plug body physically inside the occupied slot faces? | In the transferred seat the distance from Leviton ORC8216-M01 to a 0.001-deep mouth of the US slots is 3.2332. For the continuous smooth plug gauge it is 3.0234. | Positive nominal spatial clearance at the face, subject to exact suffix and plug stack. |
+| Is the outlet in a straight line from any inlet opening? | Extrude the actual round-ended openings outward 151 along -X. The supplier barrel leaves 0.0309 at A2 and A8. The smooth R19.48 envelope leaves 0.0200. Shift it 0.030 toward +Z and the upper projection intersects. | The straight projection passes only nominally. Even a 0.050 measurement allowance would consume the margin. A 0.500 trial stack produces a 0.480 shortfall. |
+| Are the manufacturer's clearance and airflow instructions satisfied? | [NTS/NTU manual](Sources.csv) §3, Fig 3-1 recommends no barriers within 15 cm of the ventilating slits and illustrates >15 cm on both ends. The local hardware includes surfaces within that distance even though the straight slot extrusions are clear. | **Unresolved.** Reserve clear space beyond both ends. Obtain MEAN WELL disposition of the fitted elbow, transfer plate, covers, frame, mating harness and both side surroundings. A literal radial exclusion around each slit would reject this layout. |
+
+The near face and the projected silhouette have different controlling points. At the upper slit the supplier axial extrema controlling the projection are at X -338.5124 and -334.5500, Y 103.5000, Z 51.2691 in the packed appliance frame. The lower analogue is Z 12.3309. The aperture boundaries are 51.3000 and 12.3000. The US cover plane is X -306.7500. Translate all these X values by -196 for working row coordinates.
+
+## Receiving method for a future authorized fit trial
+
+1. **Identify the exact variant.** Record nameplate suffix, case drawing revision and serial, receptacle molding and production lot. Check both 5-15 faces, horizontal earth direction, access to TEST and RESET, RC pitch and polarity, DIP service window, indicators, rear strap and DC post clock. Compare [the port anchors](appliance.py). Reject a substituted US face. Do not enlarge a slit, force a jaw or modify the appliance.
+2. **Register external datums.** On an isolated, disconnected article, use the lower flange face A, the right flange edge B as seen into the AC end and the slot cover plane C. Use the common case axes. Gather a calibrated normal optical scan or a nonconducting fixture and non-contact profile measurements. Keep physical templates completely outside the receptacle. Y is positive toward the observer's left. In design coordinates A is Z 4.30 and B is Y 68.50. Confirm all four open mounting slots, two end faces and both side flanges independently. The 282A dimensional tolerance cannot locate a specific receptacle.
+3. **Survey the entire air path.** Register the observed slot contours to A/B/C. Record cap centres, widths, depth, burrs, protrusions and any grille, louver or fan changes. Replace every nominal contour in the check. The [nominal intake table](Intake.csv) lists Y/Z rather than edge-relative offsets. At the DC end the screening geometry includes a Ø34.60 disk at Y 124.60, Z 34.90 and three auxiliary openings to Y 185. Inspect both ends, including the 151 long prisms and all nearby hardware. Record actual spacings to the environment and the opening area in each view.
+4. **Resolve seating and variation.** Measure the clocked 5266-CA with the specified jacket, backplate, installed grips and tolerance corners. Include blade seating depth, face proud, yaw, axial rocking and jacket load at the clamp. Require factory engagement without a draw force from the transfer screws. The dry guard must mask the spare mouth, all permitted probe paths must close, both actuators must return and labels must match the actual front. The proposed button gap is 0.5684 before the pins take up. A 2.20 mechanical stop leaves at most 1.6316 of factory travel and the access check uses a Ø8.35 cylinder. Require positive reset margin under the whole stack without incidental press or preloading. Check touch access independently. These are placement gauges and confer no protection rating.
+5. **Evaluate both closest distances.** For two fitted projected profiles record the minimum signed gap throughout the 151 prism after applying all observed displacements. Subtract remaining positive registration, metrology, seat wander and environmental terms without double counting measured shifts. For a round profile and a horizontal slot the nominal residual is the distance from the plug axis to the segment between the two slot-cap centres, less 1.25, less the maximum projected radius, less the remaining stack. For noncircular features intersect the full swept envelopes. Also compute the actual three-dimensional closest separation at every mating step. A positive lower bound is necessary for this screening method. A nonpositive bound requires redesign or a different supplier-approved clearance method. Do not trim a guard, barrel or locking pad to gain a pass.
+6. **Close the airflow question separately.** Record the manufacturer's written interpretation for this geometry and rated operating conditions. A future permitted verification must cover pressure loss, recirculation, thermal soak, fan start and loss, obstruction, degraded contact heat, cable surface temperatures, accessible temperatures and continuous output at the declared ambient, altitude and mounting attitude. Require the resulting margins to the approved component and insulation limits. Keep the load unpowered and unreleased pending authorization and satisfactory evidence.
+
+The 0.50 screen combines 0.10 optical registration, 0.05 gauge uncertainty, 0.25 seated wander and 0.10 conditioning. These are proposed sensitivity values, without a vendor capability claim or a guaranteed bound. They exclude unknown 148GFCI geometry. Measure each term and document any unresolved tolerance or drift.
+
+## Index choice and repeatability
+
+[Clocking.csv](Clocking.csv) screens all eight supplier positions at both receptacle centres. Only Y 103.50 / Fig 5 leaves the slot projections, actuator corridors, indicators and RC access simultaneously open. Exiting along -Y also keeps the green grounding conductor on its intended contact. The other horizontal opening would gain only 0.0265 of nominal smooth radial margin. There the -Y exit obstructs both buttons and +Y obstructs lamps and RC. The diagonal and vertical indices overlap the intake prisms. No alternate index clears the trial stack. The selected connection is possible in the deployed posture only.
+
+The [check script](receipt.py) uses the selected supplier model **only** when passed explicitly. The drawing's dashed limit is illustrative. The disposition of the complete fitted assembly and the operating instructions take precedence over any diagram.
+
+```sh
+cd physical/Load
+/usr/bin/python3 -B receipt.py
+/usr/bin/python3 -B receipt.py --vendor /path/to/ORC8216-M01.STEP
+python3 -B gauge.py
+```
