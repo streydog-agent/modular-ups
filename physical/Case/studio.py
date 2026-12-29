@@ -35,6 +35,41 @@ bg.inputs['Color'].default_value=(.68,.81,1.,1.)
 bg.inputs['Strength'].default_value=.43
 
 
+# This Debian release lacks Open Image Denoise. The Blender compositor
+# uses material colour and geometric normals as an edge guide so it can
+# reduce path sampling noise without blurring the copper and plastic edges.
+def filter_samples():
+    layer=scene.view_layers[0]
+    layer.use_pass_normal=True
+    layer.use_pass_diffuse_color=True
+    layer.use_pass_glossy_color=True
+    scene.use_nodes=True
+    tree=scene.node_tree
+    tree.nodes.clear()
+    render=tree.nodes.new('CompositorNodeRLayers')
+    composite=tree.nodes.new('CompositorNodeComposite')
+    link=tree.links.new
+    def add(a,b,ratio):
+        node=tree.nodes.new('CompositorNodeMixRGB')
+        node.blend_type='ADD'
+        node.inputs[0].default_value=ratio
+        link(a,node.inputs[1])
+        link(b,node.inputs[2])
+        return node.outputs[0]
+    guide=add(render.outputs['DiffCol'],render.outputs['GlossCol'],.8)
+    guide=add(guide,render.outputs['Normal'],.3)
+    blur=tree.nodes.new('CompositorNodeBilateralblur')
+    blur.iterations=1
+    blur.sigma_space=2.35
+    blur.sigma_color=.1
+    link(render.outputs['Image'],blur.inputs[0])
+    link(guide,blur.inputs[1])
+    link(blur.outputs[0],composite.inputs[0])
+
+
+filter_samples()
+
+
 def linear(v):
     x=int(v,16)/255.
     return x/12.92 if x<=.04045 else ((x+.055)/1.055)**2.40
@@ -52,7 +87,9 @@ def material(code,description):
     m.diffuse_color=rgb(code)
     bs=m.node_tree.nodes.get('Principled BSDF')
     bs.inputs['Base Color'].default_value=m.diffuse_color
-    metal=any(c in s for c in ('ss','steel','aluminium','5052','brass','bronze','nickel','copper','spring','6061'))
+    metal=any(c in s for c in (' ss','steel','aluminium','5052','brass','bronze','nickel','copper','spring','6061','metal insert'))
+    if any(c in s for c in ('vinyl','mppe','jacket','insulated','insulation')):
+        metal=False
     coat=metal and code in ('102D43','345169','213A49','D0DAE0','3BA795')
     bs.inputs['Metallic'].default_value=.23 if coat else .73 if metal else .016
     bs.inputs['Roughness'].default_value=.34 if coat else .32 if metal else .43

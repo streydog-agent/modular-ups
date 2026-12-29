@@ -8,18 +8,18 @@ A short between the two cables or in an unplugged, damaged JBAT1 can draw direct
 
 The short wire **between positive jaw and holder is still unfused**. The drawing gives 40.264 mm from the outer face of the holder through the solder tip. Of this, 12 mm of jacket and the final 5 mm of solder allowance are in the cable entrance. Only **23.264 mm** remain between mouldings, with a 22.064 mm flexible silicone chafe sleeve over the factory vinyl and nominal 0.60 mm gaps. The captive conductor and contact inside the bought holder add an unspecified distance to the fuse. No splice, tap or removable metal connector is placed ahead of F101. Keep the source side in the deep barrel, with the removable knob toward the plug. Keep this assembly clear of the spring path, posts, adjacent clips, sheet edges and the hand pressure pads. Reject exposed strands, displaced sleeves or damaged insulation. A short upstream of the cartridge still bypasses it.
 
-## Electrical handoff to the C3 owner
+## C3 electrical interfaces
 
-The mechanical substitution changes the [BOM](../../electronics/Interconnect/BOM.csv) description, two physical conductor paths and old clamp illustration. C3 at `7abdb79` remains frozen. [Pin and kit checks](cuts.py) read it unchanged. These are proposed physical realizations for reconciliation. They confer no approval of the new wire class, loss or fault model.
+The active [interconnect bill](../../electronics/Interconnect/BOM.csv) and [wire schedule](../../electronics/Interconnect/Wires.csv) use the purchased clip, covered inline holder and sealed transition. This supersedes the integrated positive holder at `7abdb79`. The electrical endpoints survive. [Pin, cut and kit checks](cuts.py) distinguish the two FUSED_P wire gauges and verify each holder tail against the fitted model. The new wire class, thermal limits and fault response remain on hold.
 
-| Frozen item or boundary | Realization per station | Three-station kit |
+| Boundary and former article, where changed | Realization per station | Three-station kit |
 |---|---|---|
 | JAW1.1 POST_P and JAW1.2 TOOTH_P, C3-CLIP-P | Mueller BU-111-2 red. Use the terminal of the cabled arm only | 3 |
 | JAW2.1 POST_N and JAW2.2 TOOTH_N, C3-CLIP-N | Mueller BU-111-0 black, same arm selection | 3 |
 | TOOTH_P, JAW1.2 to F101.1, previously integral | Short 14 AWG red leg of the factory loop, 40.264 mm nominal outside the holder, including insertion | 3, included in FH101 |
 | FH101, C3-SOURCE-314 | Littelfuse 01500603Z / 150603, 3AB/AG, 19 in red stranded 14 AWG loop | 3 complete holders |
 | F101.1 to F101.2 | Littelfuse 0314020.MXP, fast ceramic 3AB, 6.35 × 31.75 mm, 20 A | 3 installed |
-| FUSED_P, F101.2 to W101.1, formerly one 10 AWG segment | 71.840 mm of factory 14 AWG to A of one 19164-0077, then B to 10 AWG W101. W101.2 to JBAT1.1 remains CABLE_P | 3 included legs and 3 Molex Perma-Seal step-down splices |
+| FUSED_P, F101.2 to W101.1, formerly one 10 AWG segment | 71.840 mm of factory 14 AWG to A of SP101, one 19164-0077. Side B goes to 10 AWG W101. W101.2 to JBAT1.1 remains CABLE_P | 3 included legs and 3 Molex Perma-Seal step-down splices |
 | TOOTH_N, JAW2.2 to W102.1 | Direct 10 AWG. W102.2 to JBAT1.2 remains CABLE_N | 3 |
 | RT101.1 and .2 | NTCLE100E3103JB0 to R10106.1 and R10107.1. Their .2 ends go separately to J110.4 and .5 on CLIP_P_TH and CLIP_P_TL | 3 insulated beads and 6 PTF564K9900BYEK |
 | RT102.1 and .2 | Same bead to R10116.1 and R10117.1. Their .2 ends go separately to J110.9 and .10 on CLIP_N_TH and CLIP_N_TL | 3 insulated beads and 6 more 4.99 kΩ parts |

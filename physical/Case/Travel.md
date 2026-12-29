@@ -38,6 +38,21 @@ Use joint coupons to choose the joining process, throat and sequence for the 505
 6. Withdraw the stations and load vertically, keeping the two groups independently supported. For the [dry deployed layout](Case.pdf) leave the dock at S01 and translate the appliance bed 196 along −X on the same surface. Keep the outlet, controls and [ventilation spaces](../Load/Reservations.csv) clear. The case has no operating function. Six smooth dummy posts demonstrate nominal reach only. Battery selection, protection and energized use remain outside this work.
 7. [Parking.csv](Parking.csv) maps 13 handled units in the empty lower well. Stow the two plug covers in the front pair of each station column and the two nose blinds in the rear pair. Group both end guards with retained plates and brackets at the amber footprint. The 57 loose-part solids clear the floor and the tray. Keep the two folded textiles in the remaining tool bay. These are stationary positions only. Before travel restore all guards to their interfaces, fit every blind, and restore the textiles and all harnesses to their assigned positions.
 
+## Front stop access
+
+The [deployed view](Views/Deployed.png) projects the S01 red cable across the dock. In three dimensions it clears the moving S9150 crown by at least **44.57 mm** with the illustrated Ø10 posts. The [approach check](access.py) uses a Ø40 swept flange, Ø36 front approach 75 deep and two Ø14 fingers on 15 pitch. Both fingers reach all four faces through the complete nominal press path. The trial stroke is 8.00 mm along +Y, as in [the load check](../Load/operation.py). X, Y and Z are the released front-face centres in the deployed row.
+
+| Stop | Centre, mm | Jacket to crown, mm | Jacket to approach, mm | End boxes to full approach, mm |
+|---|---|---:|---:|---:|
+| S9150 | −78.35, 61.25, 39.00 | 43.64 | 45.91 | 61.51 |
+| S01 S9400 | 104.30, 1.20, 59.80 | 32.64 | 34.64 | 34.08 |
+| S02 S9400 | 230.30, 1.20, 59.80 | 57.42 | 50.18 | 34.08 |
+| S03 S9400 | 356.30, 1.20, 59.80 | 94.87 | 102.03 | 126.52 |
+
+The lower bounds cover all six jackets and end assemblies, the tested Ø6…20 post diameters, and nominal and ±3 length variants. Each centreline is sampled at ≤0.50 pitch. Subtract 0.25 and the full 3.40 jacket radius. End checks enclose each complete clip, holder and split in rectangular volumes. The [registered contacts](access.py) check the owner STEP bodies at the recesses and include installed wiring. The closest tested fixed feature at the dock leaves 1.015 to the flange sweep and 3.015 to the press gauge. The station floor leaves 3.10 to the press gauge.
+
+**Station travel needs a physical check.** The [Schneider XB5AS8442 sheet](https://www.se.com/us/en/product/download-pdf/XB5AS8442) p2 gives 1.5 mm NC transfer and 4.3 mm total operating travel. The [additional block](../Station/Sources.csv) lists the same values. At 4.3 the crown has 1.10 to the floor. An 8.00 external movement leaves just **0.10** between the station flange and the side shield at Y17.50. Translating the modelled tapered crown 8.20 fouls that shield. Determine actual external travel, eccentricity, tilt, tolerances and positive opening before accepting the recess. Keep the area clear during use. The model does not verify gloved impact, twisting release, hand force or flexible cable drape.
+
 ## Lifting and closure checks
 
 The [formed web model](tapes.py) uses 0.20 coated insulating polyester with R0.25 inside folds. Two U runs pass below each of five payloads. Six station runs repeat at X56.30 and 93.80 on 126 pitch, using widths 10 and 4. Load runs use X116, 304, 355 and 377 at widths 10, 7, 8 and 8. Bond the end laps under two transverse handles per group. Neutral cuts include all four bend arcs and laps. Keep the finished lap within 0.40 total thickness. The highest handle is Z89.25 with 0.70 static shelf clearance. Formed solids clear both complete payload prisms, all contacts, the rack and shelf. The front load web passes 28.05 above the stop exclusion and 1.15 above the fuse exclusion before sag. The folded gauges are volume equivalents in X13…69 Y311…341 Z1.70…19.70.

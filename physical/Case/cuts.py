@@ -1,17 +1,36 @@
-"""Wire form cards, source-end paths and frozen electrical cross-checks."""
+"""Wire form cards, source-end paths and installed electrical cross-checks."""
 from tempfile import TemporaryDirectory
 from datum import *
 from loom import CORES,FREE,packed,deployed
 from breakout import STRIP,BARE,INS,PARTS,tag,breakout,mouth,flex
 from bead import NTC,PTF
-from lead import LINK,HOLDER,SPLICE,BODY_X,BODY_L,ENTRY
+from lead import CLIPS,LINK,HOLDER,SPLICE,BODY_X,BODY_L,ENTRY
 import holder
 
 
-def frozen():
-    wires={r['Net']:r for r in rows(EL/'Wires.csv') if r['Scope']=='Station'}
+def electrical(fused,hot):
+    # FUSED_P intentionally has two conductor classes joined at SP101.
+    # Keep the two factory ends separate from the rough stock allocations.
+    legs=[r for r in rows(EL/'Wires.csv') if r['Scope']=='Station']
+    ordinary=[r for r in legs if r['Group']!='FH101 tail']
+    wires={r['Net']:r for r in ordinary}
+    tails=[r for r in legs if r['Group']=='FH101 tail']
+    assert len(tails)==2 and 'TOOTH_P' not in wires
+    assert sum(r['Net']=='FUSED_P' for r in ordinary)==1
+    for net,a,b,length in (('TOOTH_P','JAW1.2','F101.1',hot),
+                           ('FUSED_P','F101.2',SPLICE+'.A',fused)):
+        leg,=[r for r in tails if r['Net']==net]
+        assert set(leg['Terminals'].split(' / '))=={a,b}
+        assert (leg['Material'],leg['AWG'],leg['Segments'],leg['State'])==(HOLDER,'14','1','HOLD')
+        assert abs(float(leg['mm_each'])-length)<.001
+        assert abs(float(leg['mm_total'])-length)<.001
     pins={r['Pad']:r for r in rows(EL/'Pins.csv') if r['Scope']=='Station'}
-    kit={r['Item']:int(r['Quantity']) for r in rows(EL/'Kit.csv')}
+    bill=rows(EL/'Kit.csv')
+    kit={r['Item']:int(r['Quantity']) for r in bill}
+    for ref,item in [('JAW1',CLIPS[0]),('JAW2',CLIPS[1]),('FH101',HOLDER),('SP101',SPLICE)]:
+        row,=[r for r in bill if r['Item']==item]
+        assert (row['Locations'],row['State'])==('Station/'+ref,'HOLD')
+    assert not any(k in kit for k in ('C3-SOURCE-314','C3-CLIP-P','C3-CLIP-N'))
     contacts={r['Instance']:r['Part'] for r in rows(STATION/'Exchange'/'StationParts.csv')
               if r['Assembly']=='Plug'}
     def pin(p,net,part):
@@ -23,7 +42,7 @@ def frozen():
         assert wire['Material']==part and wire['State']=='HOLD'
         return wire
     paths={}
-    assert kit['C3-SOURCE-314']==kit[LINK]==3 and contacts['J110_body']=='43020-1000'
+    assert kit[HOLDER]==kit[SPLICE]==kit[LINK]==3 and contacts['J110_body']=='43020-1000'
     assert kit['C3-CLIP-SLEEVE']==6
     for idx in (1,2,3,6,7,8):
         pin('J110.'+str(idx),'NC','43020-1000')
@@ -37,7 +56,7 @@ def frozen():
         post='POST_'+pole
         tooth='TOOTH_'+pole
         link='CABLE_'+pole
-        clamp='C3-CLIP-'+pole
+        clamp=CLIPS[i]
         assert kit[clamp]==3
         pin(end+'.1',post,clamp)
         pin(end+'.2',tooth,clamp)
@@ -45,9 +64,8 @@ def frozen():
         if i==0:
             pin('F101.1',tooth,LINK)
             pin('F101.2','FUSED_P',LINK)
-            direct(tooth,'F101.1',end+'.2','integral')
         hot='FUSED_P' if i==0 else tooth
-        crimp='F101.2' if i==0 else end+'.2'
+        crimp=SPLICE+'.B' if i==0 else end+'.2'
         pin(cable+'.1',hot,'Boundary')
         pin(cable+'.2',link,'Boundary')
         pin(connector,link,'C3-PP-2')
@@ -77,7 +95,8 @@ def frozen():
 
 
 def exported(directory):
-    paths=frozen()
+    fused,hot,_=holder.tails(Model('Loop'))
+    paths=electrical(fused,hot)
     cards=[]
     schedule=[]
     segments=['State','Frame','Instance','Feature','Operation','Radius','Angle_deg',
@@ -110,8 +129,7 @@ def exported(directory):
                 rough=target if k=='F' else round(full+7.)
                 cards.append([state,tag(i,k),3,'Alpha '+('6719' if k=='F' else '6712'),
                     PARTS[k],wire['AWG'],INS[k],BARE[k],start,contact,net1,STRIP[k],
-                    SPLICE+'.B' if i==0 and k=='F' else end,
-                    net2,(holder.WET if i else holder.STRIP) if k=='F' else 3.,link,*[round(a,6) for a in (
+                    end,net2,(holder.WET if i else holder.STRIP) if k=='F' else 3.,link,*[round(a,6) for a in (
                         plug[k],u.developed(k),tail[k],flex(i,state,k),full,3.*full)],wire['mm_each'],rough,1.5,target,1.5 if k=='F' else 1.,
                     'Fixed' if k=='F' else 'Add actual neutral minus %g and fit PTF'%FREE[i],
                     0.,'HOLD'])
@@ -133,8 +151,6 @@ def exported(directory):
         data.writerow(segments)
         data.writerows(schedule)
 
-
-    fused,hot,_=holder.tails(Model('Loop'))
     assert fused+hot<19*25.4
     assert abs(fused-(BODY_X-holder.A_END+holder.STRIP))<1.e-6
     assert hot>ENTRY[0]-BODY_X-BODY_L+17.
