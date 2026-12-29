@@ -1,15 +1,17 @@
 # Processor-free starter check
 
-**Offline schematic study.** The raw module tap is identical for each station. See [power paths](../../electronics/distribution/SharedStation/README.md) and [pin register](../../electronics/distribution/SharedStation/TapPins.csv). Use this check for the current branch. The earlier [S4 paper trials](../tap/README.md) describe the former ATtiny, active key test, sampled current challenge and framed diagnostics. Their timings, element counts, thresholds, bias and clearance findings cannot be transferred to this candidate.
+**Historical central station.** The raw module tap was identical for each station. See [power paths](../../electronics/distribution/SharedStation/README.md) and [pin register](../../electronics/distribution/SharedStation/TapPins.csv). The earlier [S4 paper trials](../tap/README.md) describe the former ATtiny, active key test, sampled current challenge and framed diagnostics. Their timings, element counts, thresholds, bias and clearance findings cannot be transferred to this candidate.
 
-Run from the checkout with KiCad 9 and Python 3.
+Run from a full Git checkout with KiCad 9 and Python 3.
 
 ```sh
 python3 -B verification/cold-tap/check.py
 python3 -B electronics/distribution/check.py --cad
 ```
 
-The first exports 550 native tap pins, checks parts, inhibits and physical net assignments through U97320, J7620/21 and U1808 to FPGA pins 45 and 47, then exercises the pre-link request logic. The second checks both distribution projects by ERC and XML, including deliberate pin, population and return-path mutations. R97700/01 and JP401 stay open. No output in the Boolean replay authorizes closing a link.
+The first exports 550 native tap pins and uses the [central Control replay](../../electronics/distribution/Assembly/native.py) at `69f3b0d` for the old U97320, J7620/21 and U1808 path to FPGA pins 45 and 47. It checks parts, inhibits, physical net assignments and the pre-link request logic. The second checks both distribution projects by ERC and XML, including deliberate pin, population and return-path mutations. R97700/01 and JP401 stay open. No output in the Boolean replay authorizes closing a link.
+
+On the current station, FPGA pins 45 and 47 carry AUX_HOLD and LIVE. The first command also independently exports the distributed Control and Interconnect sheets and matches both throws of S9685, S9671 and S9673 to the [installed loom](../../physical/Harness/Cuts.csv) and U1802. The central tap trials below give no evidence of distributed startup timing.
 
 ## What changed
 

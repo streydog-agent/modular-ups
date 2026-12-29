@@ -6,9 +6,12 @@ import csv
 import xml.etree.ElementTree as ET
 import os
 import subprocess
+import sys
 import tempfile
 
 TAP = Path(__file__).resolve().parents[2] / 'electronics/distribution/SharedStation'
+sys.path.insert(0, str(TAP.parent/'Assembly'))
+from native import SNAPSHOT, central_project
 
 
 def export(sheet):
@@ -27,7 +30,9 @@ def export(sheet):
 
 def verify_sheet():
     pins, parts = export(TAP / 'SharedStation.kicad_sch')
-    control, populated = export(TAP.parents[1] / 'Control/Control.kicad_sch')
+    with tempfile.TemporaryDirectory() as tmp:
+        central_project('Control', Path(tmp)/'Control')
+        control, populated = export(Path(tmp)/'Control/Control.kicad_sch')
     assert populated['U1808'].findtext('value') == 'SN74LVC2G17DCKR'
     assert control['U1808','2'] == 'PGND' and control['U1808','5'] == 'V3V3'
     for i, raw, logic, iso, inp, out, fpga in (
@@ -73,7 +78,29 @@ def verify_sheet():
         for idx, net in enumerate(nets.split(), 1):
             actual = pins[ref, str(idx)].split('/')[-1]
             assert actual == net or (net == 'NC' and actual.startswith('unconnected-')), (ref, idx)
-    print(f'KiCad exported {n} tap pins. Both driver links and all fixture loads DNP.')
+    print(f'Central Control at {SNAPSHOT[:7]}, {n} tap pins. Both driver links and all fixture loads DNP.')
+
+
+def distributed():
+    """The pilot and cap now act through six distinct station contacts."""
+    control, populated = export(TAP.parents[1]/'Control/Control.kicad_sch')
+    harness, _ = export(TAP.parents[1]/'Interconnect/Interconnect.kicad_sch')
+    assert 'U1808' not in populated
+    assert control['U1802','45']=='AUX_HOLD' and control['U1802','47']=='LIVE'
+    with (TAP.parents[2]/'physical/Harness/Cuts.csv').open() as f:
+        cuts = list(csv.DictReader(f))
+    for sheet, switch, contact, pad, fpga, signal in (
+            ('Start', 'S9685', '2', 'J31200', '63', 'MEMBER_OK'),
+            ('Start', 'S9685', '3', 'J7650', '66', 'PILOT_OK'),
+            ('Clock', 'S9671', '2', 'J1872', '70', 'K1_NC'),
+            ('Clock', 'S9671', '3', 'J1873', '71', 'K1_NO'),
+            ('Clock', 'S9673', '2', 'J1875', '74', 'K2_NC'),
+            ('Clock', 'S9673', '3', 'J1876', '75', 'K2_NO')):
+        assert harness[switch,contact]==harness['XC'+pad+'P1','1']==sheet+'/'+signal
+        assert [(r['A'],r['B']) for r in cuts if r['Group']==signal] == [
+            (switch+'.'+contact, 'Control.'+pad+'.1')]
+        assert control[pad,'1']==control['U1802',fpga]==signal
+    print('Distributed pilot and key contacts agree from C3 switches through the loom to U1802.')
 
 
 @dataclass(frozen=True)
@@ -184,5 +211,6 @@ if __name__ == '__main__':
     if not __debug__:
         raise SystemExit('Assertions required')
     verify_sheet()
+    distributed()
     replay()
     windows()

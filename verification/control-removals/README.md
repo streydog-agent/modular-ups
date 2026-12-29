@@ -1,8 +1,8 @@
 # Control consolidation · removal review
 
-**Schematic candidate only.** This study compares the Control changes after `d6ce2fb` against the routed DP2 pin register. Keep JP401, JP602, R535, R546 and the starter commissioning links open. No tested hardware, approved current, purchase or power release. [Cases.csv](Cases.csv) lists the analytical examples. A failing example disproves a coverage assumption without establishing a destruction threshold.
+**Historical central station.** The calculations below compare the Control changes after `d6ce2fb` against the routed DP2 pin register. Keep JP401, JP602, R535, R546 and the starter commissioning links open. No tested hardware, approved current, purchase or power release. [Cases.csv](Cases.csv) lists the analytical examples. A failing example disproves a coverage assumption without establishing a destruction threshold.
 
-Run from the repository root using Python 3 and KiCad 9.
+Run from a full Git checkout using Python 3 and KiCad 9.
 
 ~~~sh
 python3 -B electronics/Control/check.py --check
@@ -10,7 +10,9 @@ python3 -B electronics/Power/check.py --check
 python3 -B verification/control-removals/check.py --check
 ~~~
 
-The last command exports fresh Front and Control connectivity and checks the selected components against [Power](../../electronics/Power/Netlist.csv), archived [parts](../../electronics/Parts.csv) and the R401 interface bindings. It compares regenerated calculations with the table. Use `--write` only after reviewing changed inputs. The following current histories assume a future conducting path solely for analysis.
+The last command replays the [central assembly](../../electronics/distribution/Assembly/native.py) revision `69f3b0d` against Front XML, the [Power fixture](../fixtures/central/Power/Netlist.csv), archived [parts](../../electronics/Parts.csv) and R401 interface bindings. It compares regenerated calculations with the table. Use `--write` only after reviewing changed inputs.
+
+The same command independently exports the current Power and Control sheets. C551–553 and D501 have moved to Power. R9670 and R502 feed U8401 and U505 through [four Kelvin leads](../../physical/Harness/Cuts.csv) H025–H028. The check follows those leads and the comparator and stop connections. The historical R401 assumptions below do not qualify this circuit.
 
 ## C01 and C02 · one input node
 

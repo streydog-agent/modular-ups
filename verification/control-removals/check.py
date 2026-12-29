@@ -6,11 +6,14 @@ from math import atan, cos, exp, isclose, pi, sin, sqrt
 import os
 from pathlib import Path
 import subprocess
+import sys
 import tempfile
 from xml.etree import ElementTree as ET
 
 HERE = Path(__file__).resolve().parent
 EL = HERE.parents[1] / 'electronics'
+sys.path.insert(0, str(EL/'distribution/Assembly'))
+from native import CENTRAL, SNAPSHOT, central_file, central_project
 
 
 def rows(path):
@@ -18,17 +21,22 @@ def rows(path):
         return list(csv.DictReader(f))
 
 
-def live():
+def export(sheet, tmp):
+    dest = Path(tmp) / 'net.xml'
+    subprocess.run(['kicad-cli', 'sch', 'export', 'netlist', '--format', 'kicadxml',
+                    '-o', dest, sheet], env=dict(os.environ, HOME=tmp), check=True)
+    return ET.parse(dest)
+
+
+def central():
+    # These calculations used the central starter and R401. Keep their pin
+    # assertions on the same inputs as the central assembly replay.
     with tempfile.TemporaryDirectory() as tmp:
-        dest = Path(tmp) / 'ctrl.xml'
-        subprocess.run(['kicad-cli', 'sch', 'export', 'netlist', '--format', 'kicadxml',
-                        '-o', dest, EL/'Control/Control.kicad_sch'],
-                       env=dict(os.environ, HOME=tmp),check=True)
-        doc = ET.parse(dest)
-        subprocess.run(['kicad-cli', 'sch', 'export', 'netlist', '--format', 'kicadxml',
-                        '-o', dest, EL/'interfaces/Front/Front.kicad_sch'],
-                       env=dict(os.environ, HOME=tmp),check=True)
-        front = ET.parse(dest)
+        central_project('Control', Path(tmp)/'Control')
+        doc = export(Path(tmp)/'Control/Control.kicad_sch', tmp)
+        front = export(EL/'interfaces/Front/Front.kicad_sch', tmp)
+    for name in ('Control', 'Power'):
+        assert (CENTRAL/name/'Netlist.csv').read_bytes()==central_file(name,'Netlist.csv'), name
     values = {c.get('ref'):c.findtext('value') for c in doc.findall('components/comp')}
     nets = {n.get('name').lstrip('/'): {i.get('ref')+'.'+i.get('pin') for i in n}
             for n in doc.findall('nets/net')}
@@ -53,7 +61,7 @@ def live():
     locks = {c.get('ref') for c in doc.findall('components/comp')
              if c.find("property[@name='dnp']") is not None}
     assert {'R535','R546','JP602'} <= locks
-    power = {r['Ref']:r for r in rows(EL/'Power/Netlist.csv')}
+    power = {r['Ref']:r for r in rows(CENTRAL/'Power/Netlist.csv')}
     assert power['D504']['Pin_nets']=='1=HV_LOCAL 2=OUT_AN 3=HV_LOCAL'
     assert power['J589']['Pin_nets']=='1=L_IN'
     assert all(power['L'+k]['Value'].endswith('10uH') for k in ('501','502'))
@@ -62,7 +70,7 @@ def live():
     assert all(power[k]['Value'].endswith('5L00F') for k in ('R591','R592'))
     assert power['R518']['Value'].startswith('76k8')
     assert '42=ISETD' in power['U501']['Pin_nets']
-    assert all(r['Ref']!='R8400' for r in rows(EL/'Control/Netlist.csv'))
+    assert all(r['Ref']!='R8400' for r in rows(CENTRAL/'Control/Netlist.csv'))
     assert front.find("components/comp[@ref='R8400']") is None
     assert front.findtext("components/comp[@ref='R401']/fields/field[@name='MPN']")=='CSS4J-4026R-1L00F'
     fnet={n.get('name').lstrip('/'): {i.get('ref')+'.'+i.get('pin') for i in n}
@@ -81,6 +89,35 @@ def live():
     assert legacy['R8405']['dnp']==legacy['R8408']['dnp']=='1'
     assert legacy['U8401']['value'].startswith('INA241A3')
     assert legacy['R8212']['value'].startswith('11k') and legacy['R8213']['value'].startswith('10k')
+
+
+def distributed():
+    """Trace both live Kelvin pairs across the ordered station loom to the veto."""
+    def nets(board, tmp):
+        doc = export(EL/board/(board+'.kicad_sch'), tmp)
+        return {n.get('name').lstrip('/'): {p.get('ref')+'.'+p.get('pin') for p in n}
+                for n in doc.findall('nets/net')}
+    with tempfile.TemporaryDirectory() as tmp:
+        power, control = nets('Power', tmp), nets('Control', tmp)
+    cuts = rows(EL.parent/'physical/Harness/Cuts.csv')
+    for node, shunt, pad, test, resistor, after, amp in (
+            ('SNS_HI', 'R9670.2', 'J7819.1', 'TP8401.1', 'R8401', 'MAIN_P', 'U8401.8'),
+            ('SNS_LO', 'R9670.4', 'J7820.1', 'TP8402.1', 'R8402', 'MAIN_N', 'U8401.1'),
+            ('OUT_KP', 'R502.2', 'J7821.1', 'TP1203.1', 'R530', 'BR_IN_P', 'U505.8'),
+            ('OUT_KN', 'R502.4', 'J7822.1', 'TP1202.1', 'R531', 'BR_IN_N', 'U505.1')):
+        sheet = 'Auxiliary/' if shunt.startswith('R9670.') else 'Export/'
+        assert power[sheet+node] == {shunt,pad}
+        assert [(r['A'],r['B']) for r in cuts if r['Group']=='BR_'+node] == [
+            ('Power.'+pad, 'Control.'+test)]
+        assert control['Shunts/'+node] == {test,resistor+'.1'}
+        assert {resistor+'.2',amp} <= control['Shunts/'+after]
+    assert {'D501.2','C551.1','C552.1','C553.1'} <= power['L_IN']
+    assert {'D501.1','D501.3','C551.2','C552.2','C553.2'} <= power['PGND']
+    assert {'U8401.5','U530.7','U530.10','U531.3'} <= control['POST_I']
+    assert {'U505.5','U530.5','U530.8'} <= control['BR_I']
+    assert {'U531.1','U1856.3'} <= control['FAST_TRIP']
+    assert {'U1855.2','U1856.5','U1802.15','U1880.6'} <= control['STOP_N']
+    print('Distributed input bank, four Kelvin wires, shunt outputs and stop pins agree.')
 
 
 def tank(c, v, i, resistance, inductance=10e-6):
@@ -179,7 +216,8 @@ def main():
     mode.add_argument('--check',action='store_true')
     mode.add_argument('--write',action='store_true')
     args = parser.parse_args()
-    live()
+    central()
+    distributed()
     f=io.StringIO()
     out=csv.writer(f,lineterminator='\n')
     out.writerow(['Case','Value','Unit','Assumption','State'])
@@ -191,7 +229,7 @@ def main():
         path.write_text(f.getvalue())
     else:
         assert path.read_text()==f.getvalue()
-    print(f'Fresh Front and Control XML and Power contract, {len(tests)} comparative calculations. HOLD.')
+    print(f'Central Control and Power at {SNAPSHOT[:7]}, Front XML, {len(tests)} comparative calculations. HOLD.')
 
 
 if __name__ == '__main__':
