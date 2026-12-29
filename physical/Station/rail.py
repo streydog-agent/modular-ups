@@ -89,7 +89,10 @@ class Rail:
         s=self.s
         if not (self.guard or self.cap):
             for y in BOLTS:
-                p=V(s*4.8,y,59.5)
+                # A and B clear the inside radius and washer on a folded lip.
+                if self.main:
+                    self.blanks.append(self.box(4.05,y-2.65,59.5,8.93,y+2.65,64.8))
+                p=V(s*(6.35 if self.main else 4.8),y,59.5)
                 self.cuts.append(cyl(3.62,p-.1*Z,4.85*Z))
                 self.add('Boss'+str(y).replace('.','_'),'M2.5 • base bushing',
                          ring(3.6,2.5,p,4.65*Z),BRASS,'knurled brass',TURN,'Base-M25')
