@@ -27,7 +27,7 @@ The first four portrait pages show battery current, local supplies, the watchdog
 
 ## Drawing status
 
-The maps follow [the single-watchdog study](https://github.com/streydog-agent/modular-ups/tree/8a12dc6). J570 sends BIAS_OK to J670. Do not connect an older board to either end. The pre-change [Control](https://github.com/streydog-agent/modular-ups/blob/469d96c/electronics/Control/Blocks.pdf) and [Power](https://github.com/streydog-agent/modular-ups/blob/469d96c/electronics/Power/Blocks.pdf) maps remain in Git history.
+The maps follow [the 10 V LDO schematics](https://github.com/streydog-agent/modular-ups/tree/2f58982/electronics). See [Power F on page 7](../Power/Blocks.pdf#page=7) for the regulator and [Control A on page 2](../Control/Blocks.pdf#page=2) for the receiver. U8201 sends power good as BIAS_OK from J570 to J670. Do not connect an older board to either end. The pre-change [Control](https://github.com/streydog-agent/modular-ups/blob/469d96c/electronics/Control/Blocks.pdf) and [Power](https://github.com/streydog-agent/modular-ups/blob/469d96c/electronics/Power/Blocks.pdf) maps remain in Git history.
 
 Read the [sequence](../Control/Sequence.md), [limits](../Power/Limits.md), [wire map](../Interconnect/README.md) and [release holds](../../docs/Signoff.csv). These sheets supersede the station portion of the [former 72-page set](https://github.com/streydog-agent/modular-ups/tree/b539b03/electronics/drawings). The physical boards and [centralized archive](archive/README.md) cannot build this station. Keep all physical inhibits open.
 

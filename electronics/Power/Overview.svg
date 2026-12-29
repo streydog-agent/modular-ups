@@ -177,9 +177,9 @@
 <path d="M1779 638.5 l-7 -14 l14 0 Z" fill="#995008"/>
 <text x="1480" y="628" font-family="Liberation Mono, monospace" font-size="18" font-weight="700" fill="#995008" text-anchor="middle">V12_LOCAL</text>
 <rect x="1272" y="633.0" width="264" height="142" fill="#fff5e4" stroke="#d6913e" stroke-width="2" rx="8" />
-<text x="1404.0" y="664.5" font-family="Liberation Sans, sans-serif" font-size="17.5" font-weight="700" fill="#995008" text-anchor="middle">A.8–11, F.1–9   /   U8201</text>
+<text x="1404.0" y="664.5" font-family="Liberation Sans, sans-serif" font-size="17.5" font-weight="700" fill="#995008" text-anchor="middle">A.8–11, F.1–6   /   U8201</text>
 <text x="1404.0" y="696.5" font-family="Liberation Sans, sans-serif" font-size="25.5" font-weight="700" fill="#102e43" text-anchor="middle">Gate and logic rails</text>
-<text x="1404.0" y="728.5" font-family="Liberation Sans, sans-serif" font-size="19.5" font-weight="400" fill="#102e43" text-anchor="middle">Local 10.62 V • J570 status</text>
+<text x="1404.0" y="728.5" font-family="Liberation Sans, sans-serif" font-size="20" font-weight="400" fill="#102e43" text-anchor="middle">10 V LDO • J570 status</text>
 <text x="1404.0" y="755.5" font-family="Liberation Sans, sans-serif" font-size="19.5" font-weight="700" fill="#a02d2e" text-anchor="middle">R91701 open</text>
 <path d="M1370 610 L1370 633" fill="none" stroke="#995008" stroke-width="5" stroke-linejoin="round" />
 <path d="M1370 633 l-7 -14 l14 0 Z" fill="#995008"/>
@@ -451,7 +451,7 @@
 <text x="1254.0" y="899.0" font-family="Liberation Sans, sans-serif" font-size="25.5" font-weight="700" fill="#102e43" text-anchor="middle">Sensor and driver supply</text>
 <text x="1254.0" y="931.0" font-family="Liberation Sans, sans-serif" font-size="22" font-weight="400" fill="#102e43" text-anchor="middle">U310–313 voltage buffers</text>
 <text x="1254.0" y="958.0" font-family="Liberation Sans, sans-serif" font-size="22" font-weight="400" fill="#102e43" text-anchor="middle">U90137/38 floating drivers</text>
-<text x="1254.0" y="985.0" font-family="Liberation Sans, sans-serif" font-size="22" font-weight="400" fill="#102e43" text-anchor="middle">U8200 bias monitor • F.9</text>
+<text x="1254.0" y="985.0" font-family="Liberation Sans, sans-serif" font-size="22" font-weight="400" fill="#102e43" text-anchor="middle">Status pull-up • F.6</text>
 <rect x="1605" y="854.0" width="279" height="132" fill="#f1f5f8" stroke="#b3c4cf" stroke-width="2" rx="8" />
 <text x="1744.5" y="880.5" font-family="Liberation Sans, sans-serif" font-size="17.5" font-weight="700" fill="#425d72" text-anchor="middle">CONTROL PCB</text>
 <text x="1744.5" y="912.5" font-family="Liberation Sans, sans-serif" font-size="25.5" font-weight="700" fill="#102e43" text-anchor="middle">Protected 3.3 V</text>
@@ -477,7 +477,7 @@
 <text x="666.0" y="1119.0" font-family="Liberation Sans, sans-serif" font-size="25.5" font-weight="700" fill="#102e43" text-anchor="middle">Local bias and status</text>
 <text x="666.0" y="1151.0" font-family="Liberation Sans, sans-serif" font-size="22" font-weight="400" fill="#102e43" text-anchor="middle">F.2 supplies U501 and R7806</text>
 <text x="666.0" y="1178.0" font-family="Liberation Sans, sans-serif" font-size="22" font-weight="400" fill="#102e43" text-anchor="middle">R510 feeds VCCA_D and OPT</text>
-<text x="666.0" y="1205.0" font-family="Liberation Sans, sans-serif" font-size="22" font-weight="400" fill="#102e43" text-anchor="middle">F.9 drives J570 • 3.3 V logic</text>
+<text x="666.0" y="1205.0" font-family="Liberation Sans, sans-serif" font-size="22" font-weight="400" fill="#102e43" text-anchor="middle">J570 • U8201 power good</text>
 <path d="M494 1140 L315 1140" fill="none" stroke="#006c64" stroke-width="3.5" stroke-linejoin="round" />
 <path d="M315 1140 l14 -7 l0 14 Z" fill="#006c64"/>
 <text x="404.5" y="1130" font-family="Liberation Mono, monospace" font-size="18" font-weight="700" fill="#006c64" text-anchor="middle">BIAS_OK</text>
@@ -1429,8 +1429,8 @@
 <rect x="0" y="0" width="1920" height="1380" fill="#ffffff" stroke="none" stroke-width="1" rx="0" />
 <rect x="0" y="0" width="1920" height="8" fill="#102e43" stroke="none" stroke-width="1" rx="0" />
 <text x="36" y="42" font-family="Liberation Sans, sans-serif" font-size="18" font-weight="700" fill="#456075" text-anchor="start">MODULAR UPS    /    POWER PCB     •     ELECTRICAL BLOCK DIAGRAM</text>
-<text x="36" y="93" font-family="Liberation Sans, sans-serif" font-size="43" font-weight="700" fill="#102e43" text-anchor="start">F   /   Local gate supply and voltage monitor</text>
-<text x="36" y="132" font-family="Liberation Sans, sans-serif" font-size="22" font-weight="400" fill="#456075" text-anchor="start">Power converts 12 V to 10.62 V at the LM5170. Control requests the rail through J583 and reads its voltage status on J570. No gate current crosses J570.</text>
+<text x="36" y="93" font-family="Liberation Sans, sans-serif" font-size="43" font-weight="700" fill="#102e43" text-anchor="start">F   /   10 V gate supply and power good</text>
+<text x="36" y="132" font-family="Liberation Sans, sans-serif" font-size="22" font-weight="400" fill="#456075" text-anchor="start">U8201 powers the LM5170 locally. Control requests bias over J583 and checks the reply on J570. The LM5170 also checks its own supply.</text>
 <rect x="1100" y="32" width="63" height="44" fill="#eff4f7" stroke="none" stroke-width="1" rx="4" />
 <text x="1131.5" y="61" font-family="Liberation Sans, sans-serif" font-size="18" font-weight="700" fill="#456075" text-anchor="middle">Map</text>
 <rect x="1167" y="32" width="117" height="44" fill="#eff4f7" stroke="none" stroke-width="1" rx="4" />
@@ -1453,32 +1453,30 @@
 <text x="175.5" y="252.5" font-family="Liberation Sans, sans-serif" font-size="25.5" font-weight="700" fill="#102e43" text-anchor="middle">Local 12 V</text>
 <text x="175.5" y="284.5" font-family="Liberation Sans, sans-serif" font-size="21" font-weight="400" fill="#102e43" text-anchor="middle">From battery or bus</text>
 <text x="175.5" y="311.5" font-family="Liberation Sans, sans-serif" font-size="21" font-weight="400" fill="#102e43" text-anchor="middle">Also supplies Control</text>
-<rect x="494" y="173.5" width="344" height="173" fill="#fff5e4" stroke="#d6913e" stroke-width="2" rx="8" />
-<text x="666.0" y="207.0" font-family="Liberation Sans, sans-serif" font-size="17.5" font-weight="700" fill="#995008" text-anchor="middle">F.1   /   C8201 • C91706–08    ·    p. 10</text>
-<text x="666.0" y="239.0" font-family="Liberation Sans, sans-serif" font-size="25.5" font-weight="700" fill="#102e43" text-anchor="middle">12 V input bank</text>
-<text x="666.0" y="271.0" font-family="Liberation Sans, sans-serif" font-size="22" font-weight="400" fill="#102e43" text-anchor="middle">Three 22 µF ceramics</text>
-<text x="666.0" y="298.0" font-family="Liberation Sans, sans-serif" font-size="22" font-weight="400" fill="#102e43" text-anchor="middle">100 nF bypass at pin 7</text>
-<text x="666.0" y="325.0" font-family="Liberation Sans, sans-serif" font-size="22" font-weight="400" fill="#102e43" text-anchor="middle">All return to PGND</text>
+<rect x="494" y="171.0" width="344" height="178" fill="#fff5e4" stroke="#d6913e" stroke-width="2" rx="8" />
+<text x="666.0" y="207.0" font-family="Liberation Sans, sans-serif" font-size="17.5" font-weight="700" fill="#995008" text-anchor="middle">F.1   /   D8201 • C91706    ·    p. 10</text>
+<text x="666.0" y="239.0" font-family="Liberation Sans, sans-serif" font-size="25.5" font-weight="700" fill="#102e43" text-anchor="middle">Input isolation</text>
+<text x="666.0" y="271.0" font-family="Liberation Sans, sans-serif" font-size="22" font-weight="400" fill="#102e43" text-anchor="middle">Series Schottky to BG_IN</text>
+<text x="666.0" y="298.0" font-family="Liberation Sans, sans-serif" font-size="22" font-weight="400" fill="#102e43" text-anchor="middle">22 µF input reservoir</text>
+<text x="666.0" y="325.0" font-family="Liberation Sans, sans-serif" font-size="22" font-weight="400" fill="#102e43" text-anchor="middle">Check hot reverse leakage</text>
 <path d="M315 260 L494 260" fill="none" stroke="#995008" stroke-width="5" stroke-linejoin="round" />
 <path d="M494 260 l-14 7 l0 -14 Z" fill="#995008"/>
 <text x="404.5" y="250" font-family="Liberation Mono, monospace" font-size="18" font-weight="700" fill="#995008" text-anchor="middle">V12_LOCAL</text>
-<rect x="1082" y="165.0" width="344" height="190" fill="#fff5e4" stroke="#d6913e" stroke-width="2" rx="8" />
-<text x="1254.0" y="193.5" font-family="Liberation Sans, sans-serif" font-size="17.5" font-weight="700" fill="#995008" text-anchor="middle">F.2   /   U8201 • R91703    ·    p. 10</text>
-<text x="1254.0" y="225.5" font-family="Liberation Sans, sans-serif" font-size="25.5" font-weight="700" fill="#102e43" text-anchor="middle">Local buck-boost</text>
-<text x="1254.0" y="257.5" font-family="Liberation Sans, sans-serif" font-size="22" font-weight="400" fill="#102e43" text-anchor="middle">TPS552892 • pin 7 to pin 11</text>
-<text x="1254.0" y="284.5" font-family="Liberation Sans, sans-serif" font-size="22" font-weight="400" fill="#102e43" text-anchor="middle">Pins 12 and 13 tied to output</text>
-<text x="1254.0" y="311.5" font-family="Liberation Sans, sans-serif" font-size="22" font-weight="400" fill="#102e43" text-anchor="middle">49.9 kΩ sets switching rate</text>
-<text x="1254.0" y="338.5" font-family="Liberation Sans, sans-serif" font-size="22" font-weight="400" fill="#102e43" text-anchor="middle">Internal VCC • 10 µF</text>
-<path d="M838 250 L1082 250" fill="none" stroke="#995008" stroke-width="5" stroke-linejoin="round" />
-<path d="M1082 250 l-14 7 l0 -14 Z" fill="#995008"/>
-<text x="960.0" y="240" font-family="Liberation Mono, monospace" font-size="18" font-weight="700" fill="#995008" text-anchor="middle">V12_LOCAL</text>
-<rect x="1605" y="166.0" width="279" height="188" fill="#fff5e4" stroke="#d6913e" stroke-width="2" rx="8" />
-<text x="1744.5" y="193.5" font-family="Liberation Sans, sans-serif" font-size="16.5" font-weight="700" fill="#995008" text-anchor="middle">F.3   /   TP8209 • R8202    ·    p. 10</text>
-<text x="1744.5" y="225.5" font-family="Liberation Sans, sans-serif" font-size="25.5" font-weight="700" fill="#102e43" text-anchor="middle">Output bank</text>
-<text x="1744.5" y="257.5" font-family="Liberation Sans, sans-serif" font-size="22" font-weight="400" fill="#102e43" text-anchor="middle">Four 22 µF + 100 nF</text>
-<text x="1744.5" y="284.5" font-family="Liberation Sans, sans-serif" font-size="22" font-weight="400" fill="#102e43" text-anchor="middle">10 kΩ load to PGND</text>
-<text x="1744.5" y="311.5" font-family="Liberation Sans, sans-serif" font-size="22" font-weight="400" fill="#102e43" text-anchor="middle">93 µF total with A.10</text>
-<text x="1744.5" y="338.5" font-family="Liberation Sans, sans-serif" font-size="22" font-weight="400" fill="#102e43" text-anchor="middle">10.62 V nominal</text>
+<rect x="1082" y="171.0" width="344" height="178" fill="#fff5e4" stroke="#d6913e" stroke-width="2" rx="8" />
+<text x="1254.0" y="207.0" font-family="Liberation Sans, sans-serif" font-size="17.5" font-weight="700" fill="#995008" text-anchor="middle">F.2   /   U8201    ·    p. 10</text>
+<text x="1254.0" y="239.0" font-family="Liberation Sans, sans-serif" font-size="25.5" font-weight="700" fill="#102e43" text-anchor="middle">10 V linear regulator</text>
+<text x="1254.0" y="271.0" font-family="Liberation Sans, sans-serif" font-size="22" font-weight="400" fill="#102e43" text-anchor="middle">TPS7A2501 • 300 mA rating</text>
+<text x="1254.0" y="298.0" font-family="Liberation Sans, sans-serif" font-size="22" font-weight="400" fill="#102e43" text-anchor="middle">Pin 6 in • pin 1 out</text>
+<text x="1254.0" y="325.0" font-family="Liberation Sans, sans-serif" font-size="22" font-weight="400" fill="#102e43" text-anchor="middle">Pins 5 and 7 to PGND</text>
+<path d="M838 260 L1082 260" fill="none" stroke="#995008" stroke-width="5" stroke-linejoin="round" />
+<path d="M1082 260 l-14 7 l0 -14 Z" fill="#995008"/>
+<text x="960.0" y="250" font-family="Liberation Mono, monospace" font-size="18" font-weight="700" fill="#995008" text-anchor="middle">BG_IN</text>
+<rect x="1605" y="171.0" width="279" height="178" fill="#fff5e4" stroke="#d6913e" stroke-width="2" rx="8" />
+<text x="1744.5" y="207.0" font-family="Liberation Sans, sans-serif" font-size="16.0" font-weight="700" fill="#995008" text-anchor="middle">F.3   /   C91710 • TP8209    ·    p. 10</text>
+<text x="1744.5" y="239.0" font-family="Liberation Sans, sans-serif" font-size="25.5" font-weight="700" fill="#102e43" text-anchor="middle">Output bypass</text>
+<text x="1744.5" y="271.0" font-family="Liberation Sans, sans-serif" font-size="22" font-weight="400" fill="#102e43" text-anchor="middle">2.2 µF at the LDO</text>
+<text x="1744.5" y="298.0" font-family="Liberation Sans, sans-serif" font-size="22" font-weight="400" fill="#102e43" text-anchor="middle">7.1 µF with A.10</text>
+<text x="1744.5" y="325.0" font-family="Liberation Sans, sans-serif" font-size="22" font-weight="400" fill="#102e43" text-anchor="middle">Probe at TP8209</text>
 <path d="M1426 260 L1605 260" fill="none" stroke="#995008" stroke-width="5" stroke-linejoin="round" />
 <path d="M1605 260 l-14 7 l0 -14 Z" fill="#995008"/>
 <text x="1515.5" y="250" font-family="Liberation Mono, monospace" font-size="18" font-weight="700" fill="#995008" text-anchor="middle">V10_AUX</text>
@@ -1491,34 +1489,37 @@
 <rect x="494" y="392.0" width="344" height="176" fill="#edf5ff" stroke="#739ed1" stroke-width="2" rx="8" />
 <text x="666.0" y="427.0" font-family="Liberation Sans, sans-serif" font-size="17.5" font-weight="700" fill="#15589d" text-anchor="middle">F.4   /   R91701/02    ·    p. 10</text>
 <text x="666.0" y="459.0" font-family="Liberation Sans, sans-serif" font-size="25.5" font-weight="700" fill="#102e43" text-anchor="middle">Enable link</text>
-<text x="666.0" y="491.0" font-family="Liberation Sans, sans-serif" font-size="22" font-weight="400" fill="#102e43" text-anchor="middle">4.7 kΩ down holds pin 1 low</text>
+<text x="666.0" y="491.0" font-family="Liberation Sans, sans-serif" font-size="22" font-weight="400" fill="#102e43" text-anchor="middle">4.7 kΩ down holds pin 4 low</text>
 <text x="666.0" y="518.0" font-family="Liberation Sans, sans-serif" font-size="22" font-weight="400" fill="#102e43" text-anchor="middle">MR_OK cannot reach U8201</text>
 <text x="666.0" y="545.0" font-family="Liberation Sans, sans-serif" font-size="19.5" font-weight="700" fill="#a02d2e" text-anchor="middle">R91701 open</text>
 <path d="M315 480 L494 480" fill="none" stroke="#15589d" stroke-width="3.5" stroke-linejoin="round" />
 <path d="M494 480 l-14 7 l0 -14 Z" fill="#15589d"/>
 <text x="404.5" y="470" font-family="Liberation Mono, monospace" font-size="18" font-weight="700" fill="#15589d" text-anchor="middle">MR_OK</text>
-<path d="M838 480 L915 480 L915 300 L1082 300" fill="none" stroke="#15589d" stroke-width="3.5" stroke-linejoin="round" />
-<path d="M1082 300 l-14 7 l0 -14 Z" fill="#15589d"/>
-<text x="995" y="328" font-family="Liberation Mono, monospace" font-size="18" font-weight="700" fill="#15589d" text-anchor="middle">GATE_EN</text>
-<rect x="1082" y="393.0" width="344" height="174" fill="#fff5e4" stroke="#d6913e" stroke-width="2" rx="8" />
-<text x="1254.0" y="427.0" font-family="Liberation Sans, sans-serif" font-size="17.5" font-weight="700" fill="#995008" text-anchor="middle">F.5   /   L91701 • C91704/05    ·    p. 10</text>
-<text x="1254.0" y="459.0" font-family="Liberation Sans, sans-serif" font-size="25.5" font-weight="700" fill="#102e43" text-anchor="middle">Switching loop</text>
-<text x="1254.0" y="491.0" font-family="Liberation Sans, sans-serif" font-size="22" font-weight="400" fill="#102e43" text-anchor="middle">4.7 µH between SW1 and SW2</text>
-<text x="1254.0" y="518.0" font-family="Liberation Sans, sans-serif" font-size="22" font-weight="400" fill="#102e43" text-anchor="middle">100 nF per bootstrap</text>
-<text x="1254.0" y="545.0" font-family="Liberation Sans, sans-serif" font-size="21.5" font-weight="400" fill="#102e43" text-anchor="middle">BOOT1 to SW1 • BOOT2 to SW2</text>
-<path d="M1254 355 L1254 393" fill="none" stroke="#995008" stroke-width="5" stroke-linejoin="round" />
-<path d="M1254 393 l-7 -14 l14 0 Z" fill="#995008"/>
-<path d="M1254 355 l7 14 l-14 0 Z" fill="#995008"/>
-<text x="1321" y="379" font-family="Liberation Mono, monospace" font-size="18" font-weight="700" fill="#995008" text-anchor="middle">SW1 / SW2</text>
+<path d="M838 480 L916 480 L916 308 L1082 308" fill="none" stroke="#15589d" stroke-width="3.5" stroke-linejoin="round" />
+<path d="M1082 308 l-14 7 l0 -14 Z" fill="#15589d"/>
+<text x="995" y="336" font-family="Liberation Mono, monospace" font-size="18" font-weight="700" fill="#15589d" text-anchor="middle">GATE_EN</text>
+<rect x="1082" y="393.0" width="344" height="174" fill="#e8f8f4" stroke="#52a69c" stroke-width="2" rx="8" />
+<text x="1254.0" y="427.0" font-family="Liberation Sans, sans-serif" font-size="17.5" font-weight="700" fill="#006c64" text-anchor="middle">F.5   /   R91705/06    ·    p. 10</text>
+<text x="1254.0" y="459.0" font-family="Liberation Sans, sans-serif" font-size="25.5" font-weight="700" fill="#102e43" text-anchor="middle">Voltage feedback</text>
+<text x="1254.0" y="491.0" font-family="Liberation Sans, sans-serif" font-size="22" font-weight="400" fill="#102e43" text-anchor="middle">18 kΩ over 2.55 kΩ</text>
+<text x="1254.0" y="518.0" font-family="Liberation Sans, sans-serif" font-size="22" font-weight="400" fill="#102e43" text-anchor="middle">1.24 V at FB gives 9.993 V</text>
+<text x="1254.0" y="545.0" font-family="Liberation Sans, sans-serif" font-size="22" font-weight="400" fill="#102e43" text-anchor="middle">Divider returns to PGND</text>
+<path d="M1254 393 L1254 349" fill="none" stroke="#006c64" stroke-width="3.5" stroke-linejoin="round" />
+<path d="M1254 349 l7 14 l-14 0 Z" fill="#006c64"/>
+<text x="1266" y="377.0" font-family="Liberation Mono, monospace" font-size="18" font-weight="700" fill="#006c64" text-anchor="start">BG_FB • pin 2</text>
+<path d="M1516 260 L1516 480 L1426 480" fill="none" stroke="#006c64" stroke-width="3.5" stroke-linejoin="round" />
+<path d="M1426 480 l14 -7 l0 14 Z" fill="#006c64"/>
+<circle cx="1516" cy="260" r="6.4" fill="#995008"/>
+<text x="1472" y="465" font-family="Liberation Mono, monospace" font-size="18" font-weight="700" fill="#006c64" text-anchor="middle">Sense</text>
 <rect x="1605" y="393.5" width="279" height="173" fill="#f1f5f8" stroke="#b3c4cf" stroke-width="2" rx="8" />
 <text x="1744.5" y="427.0" font-family="Liberation Sans, sans-serif" font-size="17.5" font-weight="700" fill="#425d72" text-anchor="middle">A.10   /   C.8, D.6</text>
 <text x="1744.5" y="459.0" font-family="Liberation Sans, sans-serif" font-size="25.5" font-weight="700" fill="#102e43" text-anchor="middle">LM5170 drive</text>
 <text x="1744.5" y="491.0" font-family="Liberation Sans, sans-serif" font-size="21" font-weight="400" fill="#102e43" text-anchor="middle">U501.19 and bootstraps</text>
 <text x="1744.5" y="518.0" font-family="Liberation Sans, sans-serif" font-size="21" font-weight="400" fill="#102e43" text-anchor="middle">R510 feeds VCCA_D</text>
 <text x="1744.5" y="545.0" font-family="Liberation Sans, sans-serif" font-size="21" font-weight="400" fill="#102e43" text-anchor="middle">R7806 biases BLOCK</text>
-<path d="M1744 354 L1744 393.5" fill="none" stroke="#995008" stroke-width="5" stroke-linejoin="round" />
+<path d="M1744 349 L1744 393.5" fill="none" stroke="#995008" stroke-width="5" stroke-linejoin="round" />
 <path d="M1744 393.5 l-7 -14 l14 0 Z" fill="#995008"/>
-<text x="1756" y="379.75" font-family="Liberation Mono, monospace" font-size="18" font-weight="700" fill="#995008" text-anchor="start">V10_AUX</text>
+<text x="1756" y="377.25" font-family="Liberation Mono, monospace" font-size="18" font-weight="700" fill="#995008" text-anchor="start">V10_AUX</text>
 <rect x="36" y="613.5" width="279" height="173" fill="#f1f5f8" stroke="#b3c4cf" stroke-width="2" rx="8" />
 <text x="175.5" y="647.0" font-family="Liberation Sans, sans-serif" font-size="17.5" font-weight="700" fill="#425d72" text-anchor="middle">D.5   /   U7803</text>
 <text x="175.5" y="679.0" font-family="Liberation Sans, sans-serif" font-size="25.5" font-weight="700" fill="#102e43" text-anchor="middle">5 V supervisor</text>
@@ -1529,113 +1530,91 @@
 <path d="M315 700 l14 -7 l0 14 Z" fill="#15589d"/>
 <circle cx="413" cy="480" r="6.4" fill="#15589d"/>
 <text x="366" y="690" font-family="Liberation Mono, monospace" font-size="18" font-weight="700" fill="#15589d" text-anchor="middle">MR_OK</text>
-<rect x="494" y="610.5" width="344" height="179" fill="#edf5ff" stroke="#739ed1" stroke-width="2" rx="8" />
-<text x="666.0" y="647.0" font-family="Liberation Sans, sans-serif" font-size="17.5" font-weight="700" fill="#15589d" text-anchor="middle">F.7   /   R91707 • C91702/03    ·    p. 10</text>
-<text x="666.0" y="679.0" font-family="Liberation Sans, sans-serif" font-size="25.5" font-weight="700" fill="#102e43" text-anchor="middle">Compensation</text>
-<text x="666.0" y="711.0" font-family="Liberation Sans, sans-serif" font-size="22" font-weight="400" fill="#102e43" text-anchor="middle">10 kΩ and 10 nF in series</text>
-<text x="666.0" y="738.0" font-family="Liberation Sans, sans-serif" font-size="22" font-weight="400" fill="#102e43" text-anchor="middle">22 pF parallel branch</text>
-<text x="666.0" y="765.0" font-family="Liberation Sans, sans-serif" font-size="22" font-weight="400" fill="#102e43" text-anchor="middle">Both from COMP to PGND</text>
-<path d="M838 700 L970 700 L970 340 L1082 340" fill="none" stroke="#15589d" stroke-width="3.5" stroke-linejoin="round" />
-<path d="M1082 340 l-14 7 l0 -14 Z" fill="#15589d"/>
-<path d="M838 700 l14 -7 l0 14 Z" fill="#15589d"/>
-<text x="907" y="685" font-family="Liberation Mono, monospace" font-size="18" font-weight="700" fill="#15589d" text-anchor="middle">BG_COMP</text>
-<rect x="1082" y="612.0" width="344" height="176" fill="#e8f8f4" stroke="#52a69c" stroke-width="2" rx="8" />
-<text x="1254.0" y="647.0" font-family="Liberation Sans, sans-serif" font-size="17.5" font-weight="700" fill="#006c64" text-anchor="middle">F.6   /   R91705/06    ·    p. 10</text>
-<text x="1254.0" y="679.0" font-family="Liberation Sans, sans-serif" font-size="25.5" font-weight="700" fill="#102e43" text-anchor="middle">Voltage feedback</text>
-<text x="1254.0" y="711.0" font-family="Liberation Sans, sans-serif" font-size="22" font-weight="400" fill="#102e43" text-anchor="middle">9.42 kΩ over 1.20 kΩ</text>
-<text x="1254.0" y="738.0" font-family="Liberation Sans, sans-serif" font-size="22" font-weight="400" fill="#102e43" text-anchor="middle">1.2 V at FB gives 10.62 V</text>
-<text x="1254.0" y="765.0" font-family="Liberation Sans, sans-serif" font-size="22" font-weight="400" fill="#102e43" text-anchor="middle">Sense at pin 14</text>
-<path d="M1082 700 L1027 700 L1027 376 L1113 376 L1113 355" fill="none" stroke="#006c64" stroke-width="3.5" stroke-linejoin="round" />
-<path d="M1113 355 l7 14 l-14 0 Z" fill="#006c64"/>
-<text x="1057" y="404" font-family="Liberation Mono, monospace" font-size="18" font-weight="700" fill="#006c64" text-anchor="middle">FB</text>
-<path d="M1516 260 L1516 700 L1426 700" fill="none" stroke="#006c64" stroke-width="3.5" stroke-linejoin="round" />
-<path d="M1426 700 l14 -7 l0 14 Z" fill="#006c64"/>
-<circle cx="1516" cy="260" r="6.4" fill="#995008"/>
-<text x="1470" y="683" font-family="Liberation Mono, monospace" font-size="18" font-weight="700" fill="#006c64" text-anchor="middle">V10_AUX</text>
-<rect x="1605" y="612.0" width="279" height="176" fill="#f1f5f8" stroke="#b3c4cf" stroke-width="2" rx="8" />
-<text x="1744.5" y="647.0" font-family="Liberation Sans, sans-serif" font-size="17.5" font-weight="700" fill="#425d72" text-anchor="middle">A.10   /   V10_AUX</text>
-<text x="1744.5" y="679.0" font-family="Liberation Sans, sans-serif" font-size="25.5" font-weight="700" fill="#102e43" text-anchor="middle">Sense point</text>
-<text x="1744.5" y="711.0" font-family="Liberation Sans, sans-serif" font-size="21" font-weight="400" fill="#102e43" text-anchor="middle">At U501 pin 19</text>
-<text x="1744.5" y="738.0" font-family="Liberation Sans, sans-serif" font-size="21" font-weight="400" fill="#102e43" text-anchor="middle">Check the charged rail</text>
-<text x="1744.5" y="765.0" font-family="Liberation Sans, sans-serif" font-size="21" font-weight="400" fill="#102e43" text-anchor="middle">after outputs turn off</text>
-<path d="M1516 700 L1605 700" fill="none" stroke="#006c64" stroke-width="3.5" stroke-linejoin="round" />
-<path d="M1605 700 l-14 7 l0 -14 Z" fill="#006c64"/>
-<circle cx="1516" cy="700" r="6.4" fill="#006c64"/>
-<rect x="36" y="846.5" width="279" height="147" fill="#f1f5f8" stroke="#b3c4cf" stroke-width="2" rx="8" />
-<text x="175.5" y="880.5" font-family="Liberation Sans, sans-serif" font-size="17.5" font-weight="700" fill="#425d72" text-anchor="middle">CONTROL   /   U782</text>
-<text x="175.5" y="912.5" font-family="Liberation Sans, sans-serif" font-size="25.5" font-weight="700" fill="#102e43" text-anchor="middle">Protected 3.3 V</text>
-<text x="175.5" y="944.5" font-family="Liberation Sans, sans-serif" font-size="21" font-weight="400" fill="#102e43" text-anchor="middle">From U782 through J7809</text>
-<text x="175.5" y="971.5" font-family="Liberation Sans, sans-serif" font-size="21" font-weight="400" fill="#102e43" text-anchor="middle">P2 is the shared negative</text>
-<rect x="494" y="830.0" width="344" height="180" fill="#e8f8f4" stroke="#52a69c" stroke-width="2" rx="8" />
-<text x="666.0" y="867.0" font-family="Liberation Sans, sans-serif" font-size="17.5" font-weight="700" fill="#006c64" text-anchor="middle">F.9   /   U8200 • R8206    ·    p. 10</text>
-<text x="666.0" y="899.0" font-family="Liberation Sans, sans-serif" font-size="25.5" font-weight="700" fill="#102e43" text-anchor="middle">Voltage monitor</text>
-<text x="666.0" y="931.0" font-family="Liberation Sans, sans-serif" font-size="22" font-weight="400" fill="#102e43" text-anchor="middle">TPS3700 • 100 nF bypass</text>
-<text x="666.0" y="958.0" font-family="Liberation Sans, sans-serif" font-size="22" font-weight="400" fill="#102e43" text-anchor="middle">Either output pulls status low</text>
-<text x="666.0" y="985.0" font-family="Liberation Sans, sans-serif" font-size="22" font-weight="400" fill="#102e43" text-anchor="middle">2.2 kΩ pull-up to V3V3</text>
-<path d="M315 920 L494 920" fill="none" stroke="#995008" stroke-width="5" stroke-linejoin="round" />
-<path d="M494 920 l-14 7 l0 -14 Z" fill="#995008"/>
-<text x="404.5" y="910" font-family="Liberation Mono, monospace" font-size="18" font-weight="700" fill="#995008" text-anchor="middle">V3V3</text>
-<rect x="1082" y="833.0" width="344" height="174" fill="#e8f8f4" stroke="#52a69c" stroke-width="2" rx="8" />
-<text x="1254.0" y="867.0" font-family="Liberation Sans, sans-serif" font-size="17.0" font-weight="700" fill="#006c64" text-anchor="middle">F.8   /   R8203–05 • TP8205/06    ·    p. 10</text>
-<text x="1254.0" y="899.0" font-family="Liberation Sans, sans-serif" font-size="25.5" font-weight="700" fill="#102e43" text-anchor="middle">Window divider</text>
-<text x="1254.0" y="931.0" font-family="Liberation Sans, sans-serif" font-size="22" font-weight="400" fill="#102e43" text-anchor="middle">16.2 kΩ • 78.7 Ω • 590 Ω</text>
-<text x="1254.0" y="958.0" font-family="Liberation Sans, sans-serif" font-size="22" font-weight="400" fill="#102e43" text-anchor="middle">AUX_UV at upper tap</text>
-<text x="1254.0" y="985.0" font-family="Liberation Sans, sans-serif" font-size="22" font-weight="400" fill="#102e43" text-anchor="middle">AUX_OV at lower tap</text>
-<path d="M1082 891 L838 891" fill="none" stroke="#006c64" stroke-width="3.5" stroke-linejoin="round" />
-<path d="M838 891 l14 -7 l0 14 Z" fill="#006c64"/>
-<text x="960.0" y="881" font-family="Liberation Mono, monospace" font-size="18" font-weight="700" fill="#006c64" text-anchor="middle">AUX_UV</text>
-<path d="M1082 956 L838 956" fill="none" stroke="#006c64" stroke-width="3.5" stroke-linejoin="round" />
-<path d="M838 956 l14 -7 l0 14 Z" fill="#006c64"/>
-<text x="960.0" y="946" font-family="Liberation Mono, monospace" font-size="18" font-weight="700" fill="#006c64" text-anchor="middle">AUX_OV</text>
-<path d="M1516 700 L1516 920 L1426 920" fill="none" stroke="#006c64" stroke-width="3.5" stroke-linejoin="round" />
+<rect x="494" y="621.5" width="344" height="157" fill="#f1f5f8" stroke="#b3c4cf" stroke-width="2" rx="8" />
+<text x="666.0" y="660.5" font-family="Liberation Sans, sans-serif" font-size="17.5" font-weight="700" fill="#425d72" text-anchor="middle">A.9   /   V3V3</text>
+<text x="666.0" y="692.5" font-family="Liberation Sans, sans-serif" font-size="25.5" font-weight="700" fill="#102e43" text-anchor="middle">Protected 3.3 V</text>
+<text x="666.0" y="724.5" font-family="Liberation Sans, sans-serif" font-size="21" font-weight="400" fill="#102e43" text-anchor="middle">U782 on Control feeds J7809</text>
+<text x="666.0" y="751.5" font-family="Liberation Sans, sans-serif" font-size="21" font-weight="400" fill="#102e43" text-anchor="middle">P2 is the shared negative</text>
+<rect x="1082" y="614.0" width="344" height="172" fill="#e8f8f4" stroke="#52a69c" stroke-width="2" rx="8" />
+<text x="1254.0" y="647.0" font-family="Liberation Sans, sans-serif" font-size="17.5" font-weight="700" fill="#006c64" text-anchor="middle">F.6   /   R8206    ·    p. 10</text>
+<text x="1254.0" y="679.0" font-family="Liberation Sans, sans-serif" font-size="25.5" font-weight="700" fill="#102e43" text-anchor="middle">Status pull-up</text>
+<text x="1254.0" y="711.0" font-family="Liberation Sans, sans-serif" font-size="22" font-weight="400" fill="#102e43" text-anchor="middle">10 kΩ from V3V3 to BIAS_OK</text>
+<text x="1254.0" y="738.0" font-family="Liberation Sans, sans-serif" font-size="22" font-weight="400" fill="#102e43" text-anchor="middle">Pull-up stays on Power</text>
+<text x="1254.0" y="765.0" font-family="Liberation Sans, sans-serif" font-size="22" font-weight="400" fill="#102e43" text-anchor="middle">J570 carries logic only</text>
+<path d="M838 700 L1082 700" fill="none" stroke="#995008" stroke-width="5" stroke-linejoin="round" />
+<path d="M1082 700 l-14 7 l0 -14 Z" fill="#995008"/>
+<text x="960.0" y="690" font-family="Liberation Mono, monospace" font-size="18" font-weight="700" fill="#995008" text-anchor="middle">V3V3</text>
+<rect x="1605" y="613.5" width="279" height="173" fill="#f1f5f8" stroke="#b3c4cf" stroke-width="2" rx="8" />
+<text x="1744.5" y="647.0" font-family="Liberation Sans, sans-serif" font-size="17.5" font-weight="700" fill="#425d72" text-anchor="middle">F.2   /   U8201</text>
+<text x="1744.5" y="679.0" font-family="Liberation Sans, sans-serif" font-size="25.5" font-weight="700" fill="#102e43" text-anchor="middle">Power good</text>
+<text x="1744.5" y="711.0" font-family="Liberation Sans, sans-serif" font-size="21" font-weight="400" fill="#102e43" text-anchor="middle">Pin 3 • open drain</text>
+<text x="1744.5" y="738.0" font-family="Liberation Sans, sans-serif" font-size="21" font-weight="400" fill="#102e43" text-anchor="middle">Needs valid input</text>
+<text x="1744.5" y="765.0" font-family="Liberation Sans, sans-serif" font-size="21" font-weight="400" fill="#102e43" text-anchor="middle">No high voltage trip</text>
+<rect x="1082" y="833.5" width="344" height="173" fill="#f1f5f8" stroke="#b3c4cf" stroke-width="2" rx="8" />
+<text x="1254.0" y="867.0" font-family="Liberation Sans, sans-serif" font-size="17.5" font-weight="700" fill="#425d72" text-anchor="middle">A.10   /   J570 AND J571</text>
+<text x="1254.0" y="899.0" font-family="Liberation Sans, sans-serif" font-size="25.5" font-weight="700" fill="#102e43" text-anchor="middle">Bias status to Control</text>
+<text x="1254.0" y="931.0" font-family="Liberation Sans, sans-serif" font-size="21" font-weight="400" fill="#102e43" text-anchor="middle">J570 to J670 • logic only</text>
+<text x="1254.0" y="958.0" font-family="Liberation Sans, sans-serif" font-size="21" font-weight="400" fill="#102e43" text-anchor="middle">J571 to J671 • PGND return</text>
+<text x="1254.0" y="985.0" font-family="Liberation Sans, sans-serif" font-size="21" font-weight="400" fill="#102e43" text-anchor="middle">Check for mixed revisions</text>
+<path d="M1254 786 L1254 833.5" fill="none" stroke="#006c64" stroke-width="3.5" stroke-linejoin="round" />
+<path d="M1254 833.5 l-7 -14 l14 0 Z" fill="#006c64"/>
+<path d="M1744 786.5 L1744 920 L1426 920" fill="none" stroke="#006c64" stroke-width="3.5" stroke-linejoin="round" />
 <path d="M1426 920 l14 -7 l0 14 Z" fill="#006c64"/>
-<text x="1470" y="905" font-family="Liberation Mono, monospace" font-size="18" font-weight="700" fill="#006c64" text-anchor="middle">V10_AUX</text>
-<rect x="1605" y="833.5" width="279" height="173" fill="#f1f5f8" stroke="#b3c4cf" stroke-width="2" rx="8" />
-<text x="1744.5" y="867.0" font-family="Liberation Sans, sans-serif" font-size="17.5" font-weight="700" fill="#425d72" text-anchor="middle">F.8 AND F.9</text>
-<text x="1744.5" y="899.0" font-family="Liberation Sans, sans-serif" font-size="25.5" font-weight="700" fill="#102e43" text-anchor="middle">Voltage window</text>
-<text x="1744.5" y="931.0" font-family="Liberation Sans, sans-serif" font-size="21" font-weight="400" fill="#102e43" text-anchor="middle">10.09 to 11.44 V nominal</text>
-<text x="1744.5" y="958.0" font-family="Liberation Sans, sans-serif" font-size="21" font-weight="400" fill="#102e43" text-anchor="middle">A high status can persist</text>
-<text x="1744.5" y="985.0" font-family="Liberation Sans, sans-serif" font-size="21" font-weight="400" fill="#102e43" text-anchor="middle">while stored charge lasts</text>
-<path d="M1516 920 L1605 920" fill="none" stroke="#006c64" stroke-width="3.5" stroke-linejoin="round" />
-<path d="M1605 920 l-14 7 l0 -14 Z" fill="#006c64"/>
-<circle cx="1516" cy="920" r="6.4" fill="#006c64"/>
-<rect x="494" y="1053.5" width="344" height="173" fill="#f1f5f8" stroke="#b3c4cf" stroke-width="2" rx="8" />
-<text x="666.0" y="1087.0" font-family="Liberation Sans, sans-serif" font-size="17.5" font-weight="700" fill="#425d72" text-anchor="middle">A.10   /   J570 AND J571</text>
-<text x="666.0" y="1119.0" font-family="Liberation Sans, sans-serif" font-size="25.5" font-weight="700" fill="#102e43" text-anchor="middle">Bias status to Control</text>
-<text x="666.0" y="1151.0" font-family="Liberation Sans, sans-serif" font-size="21" font-weight="400" fill="#102e43" text-anchor="middle">J570 to J670 • logic only</text>
-<text x="666.0" y="1178.0" font-family="Liberation Sans, sans-serif" font-size="21" font-weight="400" fill="#102e43" text-anchor="middle">J571 to J671 • PGND return</text>
-<text x="666.0" y="1205.0" font-family="Liberation Sans, sans-serif" font-size="21" font-weight="400" fill="#102e43" text-anchor="middle">Check for mixed revisions</text>
-<path d="M666 1010 L666 1053.5" fill="none" stroke="#006c64" stroke-width="3.5" stroke-linejoin="round" />
-<path d="M666 1053.5 l-7 -14 l14 0 Z" fill="#006c64"/>
-<text x="678" y="1037.75" font-family="Liberation Mono, monospace" font-size="18" font-weight="700" fill="#006c64" text-anchor="start">BIAS_OK</text>
+<text x="1584" y="908" font-family="Liberation Mono, monospace" font-size="18" font-weight="700" fill="#006c64" text-anchor="middle">BIAS_OK</text>
+<rect x="494" y="832.5" width="344" height="175" fill="#f1f5f8" stroke="#b3c4cf" stroke-width="2" rx="8" />
+<text x="666.0" y="867.0" font-family="Liberation Sans, sans-serif" font-size="17.5" font-weight="700" fill="#425d72" text-anchor="middle">CONTROL   /   J670</text>
+<text x="666.0" y="899.0" font-family="Liberation Sans, sans-serif" font-size="25.5" font-weight="700" fill="#102e43" text-anchor="middle">Status receiver</text>
+<text x="666.0" y="931.0" font-family="Liberation Sans, sans-serif" font-size="21" font-weight="400" fill="#102e43" text-anchor="middle">R8207 • 47 kΩ to PGND</text>
+<text x="666.0" y="958.0" font-family="Liberation Sans, sans-serif" font-size="21" font-weight="400" fill="#102e43" text-anchor="middle">Open wire defaults low</text>
+<text x="666.0" y="985.0" font-family="Liberation Sans, sans-serif" font-size="21" font-weight="400" fill="#102e43" text-anchor="middle">Disable FPGA pulls first</text>
+<path d="M1082 920 L838 920" fill="none" stroke="#006c64" stroke-width="3.5" stroke-linejoin="round" />
+<path d="M838 920 l14 -7 l0 14 Z" fill="#006c64"/>
+<text x="960.0" y="910" font-family="Liberation Mono, monospace" font-size="18" font-weight="700" fill="#006c64" text-anchor="middle">BIAS_OK</text>
+<rect x="36" y="832.5" width="279" height="175" fill="#f1f5f8" stroke="#b3c4cf" stroke-width="2" rx="8" />
+<text x="175.5" y="867.0" font-family="Liberation Sans, sans-serif" font-size="17.5" font-weight="700" fill="#425d72" text-anchor="middle">CONTROL   /   U1802</text>
+<text x="175.5" y="899.0" font-family="Liberation Sans, sans-serif" font-size="25.5" font-weight="700" fill="#102e43" text-anchor="middle">FPGA input</text>
+<text x="175.5" y="931.0" font-family="Liberation Sans, sans-serif" font-size="21" font-weight="400" fill="#102e43" text-anchor="middle">U1802 pin 36</text>
+<text x="175.5" y="958.0" font-family="Liberation Sans, sans-serif" font-size="21" font-weight="400" fill="#102e43" text-anchor="middle">Sample after power</text>
+<text x="175.5" y="985.0" font-family="Liberation Sans, sans-serif" font-size="21" font-weight="400" fill="#102e43" text-anchor="middle">and reset settle</text>
+<path d="M494 920 L315 920" fill="none" stroke="#006c64" stroke-width="3.5" stroke-linejoin="round" />
+<path d="M315 920 l14 -7 l0 14 Z" fill="#006c64"/>
+<text x="404.5" y="910" font-family="Liberation Mono, monospace" font-size="18" font-weight="700" fill="#006c64" text-anchor="middle">BIAS_OK</text>
 <rect x="36" y="1052.5" width="279" height="175" fill="#f1f5f8" stroke="#b3c4cf" stroke-width="2" rx="8" />
-<text x="175.5" y="1087.0" font-family="Liberation Sans, sans-serif" font-size="17.5" font-weight="700" fill="#425d72" text-anchor="middle">CONTROL   /   J670</text>
-<text x="175.5" y="1119.0" font-family="Liberation Sans, sans-serif" font-size="25.5" font-weight="700" fill="#102e43" text-anchor="middle">FPGA input</text>
-<text x="175.5" y="1151.0" font-family="Liberation Sans, sans-serif" font-size="21" font-weight="400" fill="#102e43" text-anchor="middle">U1802 pin 36</text>
-<text x="175.5" y="1178.0" font-family="Liberation Sans, sans-serif" font-size="21" font-weight="400" fill="#102e43" text-anchor="middle">R8207 • 10 kΩ down</text>
-<text x="175.5" y="1205.0" font-family="Liberation Sans, sans-serif" font-size="21" font-weight="400" fill="#102e43" text-anchor="middle">Open wire reads low</text>
-<path d="M494 1140 L315 1140" fill="none" stroke="#006c64" stroke-width="3.5" stroke-linejoin="round" />
-<path d="M315 1140 l14 -7 l0 14 Z" fill="#006c64"/>
-<text x="404.5" y="1130" font-family="Liberation Mono, monospace" font-size="18" font-weight="700" fill="#006c64" text-anchor="middle">BIAS_OK</text>
+<text x="175.5" y="1087.0" font-family="Liberation Sans, sans-serif" font-size="17.5" font-weight="700" fill="#425d72" text-anchor="middle">CONTROL   /   U1802</text>
+<text x="175.5" y="1119.0" font-family="Liberation Sans, sans-serif" font-size="25.5" font-weight="700" fill="#102e43" text-anchor="middle">Start condition</text>
+<text x="175.5" y="1151.0" font-family="Liberation Sans, sans-serif" font-size="21" font-weight="400" fill="#102e43" text-anchor="middle">Check bias, rails</text>
+<text x="175.5" y="1178.0" font-family="Liberation Sans, sans-serif" font-size="21" font-weight="400" fill="#102e43" text-anchor="middle">and clock before</text>
+<text x="175.5" y="1205.0" font-family="Liberation Sans, sans-serif" font-size="21" font-weight="400" fill="#102e43" text-anchor="middle">releasing UVLO</text>
+<path d="M175 1007.5 L175 1052.5" fill="none" stroke="#15589d" stroke-width="3.5" stroke-linejoin="round" />
+<path d="M175 1052.5 l-7 -14 l14 0 Z" fill="#15589d"/>
+<rect x="494" y="1052.5" width="344" height="175" fill="#f1f5f8" stroke="#b3c4cf" stroke-width="2" rx="8" />
+<text x="666.0" y="1087.0" font-family="Liberation Sans, sans-serif" font-size="17.5" font-weight="700" fill="#425d72" text-anchor="middle">CONTROL   /   U711</text>
+<text x="666.0" y="1119.0" font-family="Liberation Sans, sans-serif" font-size="25.5" font-weight="700" fill="#102e43" text-anchor="middle">Command path</text>
+<text x="666.0" y="1151.0" font-family="Liberation Sans, sans-serif" font-size="21" font-weight="400" fill="#102e43" text-anchor="middle">U711 passes the request only</text>
+<text x="666.0" y="1178.0" font-family="Liberation Sans, sans-serif" font-size="21" font-weight="400" fill="#102e43" text-anchor="middle">with watchdog permission</text>
+<text x="666.0" y="1205.0" font-family="Liberation Sans, sans-serif" font-size="21" font-weight="400" fill="#102e43" text-anchor="middle">and no active veto</text>
+<path d="M315 1140 L494 1140" fill="none" stroke="#15589d" stroke-width="3.5" stroke-linejoin="round" />
+<path d="M494 1140 l-14 7 l0 -14 Z" fill="#15589d"/>
+<text x="404.5" y="1130" font-family="Liberation Mono, monospace" font-size="18" font-weight="700" fill="#15589d" text-anchor="middle">UVLO_CMD</text>
 <rect x="1082" y="1052.5" width="344" height="175" fill="#f1f5f8" stroke="#b3c4cf" stroke-width="2" rx="8" />
-<text x="1254.0" y="1087.0" font-family="Liberation Sans, sans-serif" font-size="17.5" font-weight="700" fill="#425d72" text-anchor="middle">CONTROL   /   U1802</text>
-<text x="1254.0" y="1119.0" font-family="Liberation Sans, sans-serif" font-size="25.5" font-weight="700" fill="#102e43" text-anchor="middle">Start condition</text>
-<text x="1254.0" y="1151.0" font-family="Liberation Sans, sans-serif" font-size="21" font-weight="400" fill="#102e43" text-anchor="middle">Wait for bias and a valid clock</text>
-<text x="1254.0" y="1178.0" font-family="Liberation Sans, sans-serif" font-size="21" font-weight="400" fill="#102e43" text-anchor="middle">before requesting UVLO release</text>
-<text x="1254.0" y="1205.0" font-family="Liberation Sans, sans-serif" font-size="21" font-weight="400" fill="#102e43" text-anchor="middle">U711 can interrupt the request</text>
-<path d="M150 1227.5 L150 1247 L1254 1247 L1254 1227.5" fill="none" stroke="#15589d" stroke-width="3.5" stroke-linejoin="round" />
-<path d="M1254 1227.5 l7 14 l-14 0 Z" fill="#15589d"/>
-<text x="945" y="1237" font-family="Liberation Mono, monospace" font-size="18" font-weight="700" fill="#15589d" text-anchor="middle">BIAS_OK</text>
+<text x="1254.0" y="1087.0" font-family="Liberation Sans, sans-serif" font-size="17.5" font-weight="700" fill="#425d72" text-anchor="middle">D.3   /   J572</text>
+<text x="1254.0" y="1119.0" font-family="Liberation Sans, sans-serif" font-size="25.5" font-weight="700" fill="#102e43" text-anchor="middle">Drive interface</text>
+<text x="1254.0" y="1151.0" font-family="Liberation Sans, sans-serif" font-size="21" font-weight="400" fill="#102e43" text-anchor="middle">J572 receives UVLO_D</text>
+<text x="1254.0" y="1178.0" font-family="Liberation Sans, sans-serif" font-size="21" font-weight="400" fill="#102e43" text-anchor="middle">Separate enable and fault</text>
+<text x="1254.0" y="1205.0" font-family="Liberation Sans, sans-serif" font-size="21" font-weight="400" fill="#102e43" text-anchor="middle">signals still apply</text>
+<path d="M838 1140 L1082 1140" fill="none" stroke="#15589d" stroke-width="3.5" stroke-linejoin="round" />
+<path d="M1082 1140 l-14 7 l0 -14 Z" fill="#15589d"/>
+<text x="960.0" y="1130" font-family="Liberation Mono, monospace" font-size="18" font-weight="700" fill="#15589d" text-anchor="middle">UVLO_D</text>
 <rect x="1605" y="1052.5" width="279" height="175" fill="#f1f5f8" stroke="#b3c4cf" stroke-width="2" rx="8" />
-<text x="1744.5" y="1087.0" font-family="Liberation Sans, sans-serif" font-size="17.5" font-weight="700" fill="#425d72" text-anchor="middle">D.3   /   J572</text>
-<text x="1744.5" y="1119.0" font-family="Liberation Sans, sans-serif" font-size="25.5" font-weight="700" fill="#102e43" text-anchor="middle">Drive interface</text>
-<text x="1744.5" y="1151.0" font-family="Liberation Sans, sans-serif" font-size="21" font-weight="400" fill="#102e43" text-anchor="middle">UVLO_D reaches pin 10</text>
-<text x="1744.5" y="1178.0" font-family="Liberation Sans, sans-serif" font-size="21" font-weight="400" fill="#102e43" text-anchor="middle">Separate enable and</text>
-<text x="1744.5" y="1205.0" font-family="Liberation Sans, sans-serif" font-size="21" font-weight="400" fill="#102e43" text-anchor="middle">fault signals still apply</text>
+<text x="1744.5" y="1087.0" font-family="Liberation Sans, sans-serif" font-size="17.5" font-weight="700" fill="#425d72" text-anchor="middle">C.8   /   U501</text>
+<text x="1744.5" y="1119.0" font-family="Liberation Sans, sans-serif" font-size="25.5" font-weight="700" fill="#102e43" text-anchor="middle">LM5170 • U501</text>
+<text x="1744.5" y="1151.0" font-family="Liberation Sans, sans-serif" font-size="21" font-weight="400" fill="#102e43" text-anchor="middle">Pin 10 requests run</text>
+<text x="1744.5" y="1178.0" font-family="Liberation Sans, sans-serif" font-size="21" font-weight="400" fill="#102e43" text-anchor="middle">VCC cuts off separately</text>
+<text x="1744.5" y="1205.0" font-family="Liberation Sans, sans-serif" font-size="21" font-weight="400" fill="#102e43" text-anchor="middle">at 7.6 to 8.3 V</text>
 <path d="M1426 1140 L1605 1140" fill="none" stroke="#15589d" stroke-width="3.5" stroke-linejoin="round" />
 <path d="M1605 1140 l-14 7 l0 -14 Z" fill="#15589d"/>
 <text x="1515.5" y="1130" font-family="Liberation Mono, monospace" font-size="18" font-weight="700" fill="#15589d" text-anchor="middle">UVLO_D</text>
-<text x="36" y="1279" font-family="Liberation Sans, sans-serif" font-size="21" font-weight="400" fill="#102e43" text-anchor="start">J570 now carries 3.3 V status from Power to Control. Never mix revisions. The window can withdraw permission while VCC stays charged. R91701 stays open.</text>
+<text x="36" y="1279" font-family="Liberation Sans, sans-serif" font-size="21" font-weight="400" fill="#102e43" text-anchor="start">Power good can remain high below 9 V. Check dropout and timing before enabling drive. Never mix J570 revisions. R91701 stays open.</text>
 <path d="M36 1302 L1884 1302" fill="none" stroke="#a9beca" stroke-width="1.6" stroke-linejoin="round" />
 <path d="M38 1341 L94 1341" fill="none" stroke="#995008" stroke-width="5" stroke-linejoin="round" />
 <path d="M94 1341 l-14 7 l0 -14 Z" fill="#995008"/>
@@ -1842,161 +1821,121 @@
 <text x="1176.4140625" y="225.0" font-family="Liberation Mono, monospace" font-size="18" font-weight="400" fill="#102e43" text-anchor="start">D501</text>
 <text x="1241.21875" y="225.0" font-family="Liberation Mono, monospace" font-size="18" font-weight="400" fill="#102e43" text-anchor="start">D506</text>
 <text x="1306.0234375" y="225.0" font-family="Liberation Mono, monospace" font-size="18" font-weight="700" fill="#a02d2e" text-anchor="start">JP401</text>
-<rect x="976" y="238.28125" width="908" height="31" fill="#edf3f7" stroke="none" stroke-width="1" rx="3" />
-<rect x="976" y="238.28125" width="77" height="31" fill="#102e43" stroke="none" stroke-width="1" rx="3" />
-<text x="1014" y="261.28125" font-family="Liberation Sans, sans-serif" font-size="20" font-weight="700" fill="#ffffff" text-anchor="middle">B.6</text>
-<text x="1066" y="261.28125" font-family="Liberation Sans, sans-serif" font-size="21" font-weight="700" fill="#102e43" text-anchor="start">Coil supply clamp</text>
-<text x="1403" y="260.28125" font-family="Liberation Sans, sans-serif" font-size="18" font-weight="400" fill="#456075" text-anchor="start">3 fit</text>
-<text x="1874" y="260.28125" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" fill="#15589d" text-anchor="end">Coils   ·   p. 8</text>
-<text x="982" y="290.28125" font-family="Liberation Mono, monospace" font-size="18" font-weight="400" fill="#102e43" text-anchor="start">C8101</text>
-<text x="1057.60546875" y="290.28125" font-family="Liberation Mono, monospace" font-size="18" font-weight="400" fill="#102e43" text-anchor="start">C8102</text>
-<text x="1133.2109375" y="290.28125" font-family="Liberation Mono, monospace" font-size="18" font-weight="400" fill="#102e43" text-anchor="start">D8103</text>
-<rect x="976" y="303.5625" width="908" height="31" fill="#edf3f7" stroke="none" stroke-width="1" rx="3" />
-<rect x="976" y="303.5625" width="77" height="31" fill="#102e43" stroke="none" stroke-width="1" rx="3" />
-<text x="1014" y="326.5625" font-family="Liberation Sans, sans-serif" font-size="20" font-weight="700" fill="#ffffff" text-anchor="middle">B.7</text>
-<text x="1066" y="326.5625" font-family="Liberation Sans, sans-serif" font-size="21" font-weight="700" fill="#102e43" text-anchor="start">Output coil driver</text>
-<text x="1403" y="325.5625" font-family="Liberation Sans, sans-serif" font-size="18" font-weight="400" fill="#456075" text-anchor="start">3 fit   /   1 land   /   1 open</text>
-<text x="1874" y="325.5625" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" fill="#15589d" text-anchor="end">Coils   ·   p. 8</text>
-<text x="982" y="355.5625" font-family="Liberation Mono, monospace" font-size="18" font-weight="400" fill="#102e43" text-anchor="start">D8102</text>
-<text x="1057.60546875" y="355.5625" font-family="Liberation Mono, monospace" font-size="18" font-weight="400" fill="#102e43" text-anchor="start">J7834</text>
-<text x="1133.2109375" y="355.5625" font-family="Liberation Mono, monospace" font-size="18" font-weight="400" fill="#102e43" text-anchor="start">Q8102</text>
-<text x="1208.81640625" y="355.5625" font-family="Liberation Mono, monospace" font-size="18" font-weight="400" fill="#102e43" text-anchor="start">R8111</text>
-<text x="1284.421875" y="355.5625" font-family="Liberation Mono, monospace" font-size="18" font-weight="700" fill="#a02d2e" text-anchor="start">R90188</text>
-<rect x="976" y="368.84375" width="908" height="31" fill="#edf3f7" stroke="none" stroke-width="1" rx="3" />
-<rect x="976" y="368.84375" width="77" height="31" fill="#102e43" stroke="none" stroke-width="1" rx="3" />
-<text x="1014" y="391.84375" font-family="Liberation Sans, sans-serif" font-size="20" font-weight="700" fill="#ffffff" text-anchor="middle">B.8</text>
-<text x="1066" y="391.84375" font-family="Liberation Sans, sans-serif" font-size="21" font-weight="700" fill="#102e43" text-anchor="start">Bus relay</text>
-<text x="1403" y="390.84375" font-family="Liberation Sans, sans-serif" font-size="18" font-weight="400" fill="#456075" text-anchor="start">1 fit</text>
-<text x="1874" y="390.84375" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" fill="#15589d" text-anchor="end">Export   ·   p. 6</text>
-<text x="982" y="420.84375" font-family="Liberation Mono, monospace" font-size="18" font-weight="400" fill="#102e43" text-anchor="start">K501</text>
-<rect x="976" y="434.125" width="908" height="31" fill="#edf3f7" stroke="none" stroke-width="1" rx="3" />
-<rect x="976" y="434.125" width="77" height="31" fill="#102e43" stroke="none" stroke-width="1" rx="3" />
-<text x="1014" y="457.125" font-family="Liberation Sans, sans-serif" font-size="20" font-weight="700" fill="#ffffff" text-anchor="middle">B.9</text>
-<text x="1066" y="457.125" font-family="Liberation Sans, sans-serif" font-size="21" font-weight="700" fill="#102e43" text-anchor="start">Floating join driver</text>
-<text x="1403" y="456.125" font-family="Liberation Sans, sans-serif" font-size="18" font-weight="400" fill="#456075" text-anchor="start">11 fit   /   1 land   /   1 open</text>
-<text x="1874" y="456.125" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" fill="#15589d" text-anchor="end">IsolatedDrive   ·   p. 7</text>
-<text x="982" y="486.125" font-family="Liberation Mono, monospace" font-size="18" font-weight="400" fill="#102e43" text-anchor="start">C90201</text>
-<text x="1068.40625" y="486.125" font-family="Liberation Mono, monospace" font-size="18" font-weight="400" fill="#102e43" text-anchor="start">C90202</text>
-<text x="1154.8125" y="486.125" font-family="Liberation Mono, monospace" font-size="18" font-weight="400" fill="#102e43" text-anchor="start">C90203</text>
-<text x="1241.21875" y="486.125" font-family="Liberation Mono, monospace" font-size="18" font-weight="400" fill="#102e43" text-anchor="start">C90204</text>
-<text x="1327.625" y="486.125" font-family="Liberation Mono, monospace" font-size="18" font-weight="400" fill="#102e43" text-anchor="start">J7831</text>
-<text x="1403.23046875" y="486.125" font-family="Liberation Mono, monospace" font-size="18" font-weight="700" fill="#a02d2e" text-anchor="start">R90198</text>
-<text x="1489.63671875" y="486.125" font-family="Liberation Mono, monospace" font-size="18" font-weight="400" fill="#102e43" text-anchor="start">R90210</text>
-<text x="1576.04296875" y="486.125" font-family="Liberation Mono, monospace" font-size="18" font-weight="400" fill="#102e43" text-anchor="start">R90211</text>
-<text x="1662.44921875" y="486.125" font-family="Liberation Mono, monospace" font-size="18" font-weight="400" fill="#102e43" text-anchor="start">R90212</text>
-<text x="1748.85546875" y="486.125" font-family="Liberation Mono, monospace" font-size="18" font-weight="400" fill="#102e43" text-anchor="start">R90213</text>
-<text x="982" y="510.625" font-family="Liberation Mono, monospace" font-size="18" font-weight="400" fill="#102e43" text-anchor="start">R90214</text>
-<text x="1068.40625" y="510.625" font-family="Liberation Mono, monospace" font-size="18" font-weight="400" fill="#102e43" text-anchor="start">R90215</text>
-<text x="1154.8125" y="510.625" font-family="Liberation Mono, monospace" font-size="18" font-weight="400" fill="#102e43" text-anchor="start">U90138</text>
-<rect x="976" y="523.90625" width="908" height="31" fill="#edf3f7" stroke="none" stroke-width="1" rx="3" />
-<rect x="976" y="523.90625" width="77" height="31" fill="#102e43" stroke="none" stroke-width="1" rx="3" />
-<text x="1014" y="546.90625" font-family="Liberation Sans, sans-serif" font-size="20" font-weight="700" fill="#ffffff" text-anchor="middle">B.10</text>
-<text x="1066" y="546.90625" font-family="Liberation Sans, sans-serif" font-size="21" font-weight="700" fill="#102e43" text-anchor="start">Bus precharge</text>
-<text x="1403" y="545.90625" font-family="Liberation Sans, sans-serif" font-size="18" font-weight="400" fill="#456075" text-anchor="start">2 fit   /   2 chassis</text>
-<text x="1874" y="545.90625" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" fill="#15589d" text-anchor="end">Export   ·   p. 6</text>
-<text x="982" y="575.90625" font-family="Liberation Mono, monospace" font-size="18" font-weight="400" fill="#102e43" text-anchor="start">Q90009</text>
-<text x="1068.40625" y="575.90625" font-family="Liberation Mono, monospace" font-size="18" font-weight="400" fill="#102e43" text-anchor="start">Q90010</text>
-<text x="1154.8125" y="575.90625" font-family="Liberation Mono, monospace" font-size="18" font-weight="400" fill="#102e43" text-anchor="start">R503</text>
-<text x="1219.6171875" y="575.90625" font-family="Liberation Mono, monospace" font-size="18" font-weight="400" fill="#102e43" text-anchor="start">R504</text>
-<rect x="976" y="589.1875" width="908" height="31" fill="#edf3f7" stroke="none" stroke-width="1" rx="3" />
-<rect x="976" y="589.1875" width="77" height="31" fill="#102e43" stroke="none" stroke-width="1" rx="3" />
-<text x="1014" y="612.1875" font-family="Liberation Sans, sans-serif" font-size="20" font-weight="700" fill="#ffffff" text-anchor="middle">B.11</text>
-<text x="1066" y="612.1875" font-family="Liberation Sans, sans-serif" font-size="21" font-weight="700" fill="#102e43" text-anchor="start">Branch shunt</text>
-<text x="1403" y="611.1875" font-family="Liberation Sans, sans-serif" font-size="18" font-weight="400" fill="#456075" text-anchor="start">1 fit   /   3 land</text>
-<text x="1874" y="611.1875" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" fill="#15589d" text-anchor="end">Export   ·   p. 6</text>
-<text x="982" y="641.1875" font-family="Liberation Mono, monospace" font-size="18" font-weight="400" fill="#102e43" text-anchor="start">J7821</text>
-<text x="1057.60546875" y="641.1875" font-family="Liberation Mono, monospace" font-size="18" font-weight="400" fill="#102e43" text-anchor="start">J7822</text>
-<text x="1133.2109375" y="641.1875" font-family="Liberation Mono, monospace" font-size="18" font-weight="400" fill="#102e43" text-anchor="start">J7842</text>
-<text x="1208.81640625" y="641.1875" font-family="Liberation Mono, monospace" font-size="18" font-weight="400" fill="#102e43" text-anchor="start">R502</text>
-<rect x="976" y="654.46875" width="908" height="31" fill="#edf3f7" stroke="none" stroke-width="1" rx="3" />
-<rect x="976" y="654.46875" width="77" height="31" fill="#102e43" stroke="none" stroke-width="1" rx="3" />
-<text x="1014" y="677.46875" font-family="Liberation Sans, sans-serif" font-size="20" font-weight="700" fill="#ffffff" text-anchor="middle">F.1</text>
-<text x="1066" y="677.46875" font-family="Liberation Sans, sans-serif" font-size="21" font-weight="700" fill="#102e43" text-anchor="start">12 V input bank</text>
-<text x="1403" y="676.46875" font-family="Liberation Sans, sans-serif" font-size="18" font-weight="400" fill="#456075" text-anchor="start">4 fit</text>
-<text x="1874" y="676.46875" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" fill="#15589d" text-anchor="end">GateBias   ·   p. 10</text>
-<text x="982" y="706.46875" font-family="Liberation Mono, monospace" font-size="18" font-weight="400" fill="#102e43" text-anchor="start">C8201</text>
-<text x="1057.60546875" y="706.46875" font-family="Liberation Mono, monospace" font-size="18" font-weight="400" fill="#102e43" text-anchor="start">C91706</text>
-<text x="1144.01171875" y="706.46875" font-family="Liberation Mono, monospace" font-size="18" font-weight="400" fill="#102e43" text-anchor="start">C91707</text>
-<text x="1230.41796875" y="706.46875" font-family="Liberation Mono, monospace" font-size="18" font-weight="400" fill="#102e43" text-anchor="start">C91708</text>
-<rect x="976" y="719.75" width="908" height="31" fill="#edf3f7" stroke="none" stroke-width="1" rx="3" />
-<rect x="976" y="719.75" width="77" height="31" fill="#102e43" stroke="none" stroke-width="1" rx="3" />
-<text x="1014" y="742.75" font-family="Liberation Sans, sans-serif" font-size="20" font-weight="700" fill="#ffffff" text-anchor="middle">F.2</text>
-<text x="1066" y="742.75" font-family="Liberation Sans, sans-serif" font-size="21" font-weight="700" fill="#102e43" text-anchor="start">Local buck-boost</text>
-<text x="1403" y="741.75" font-family="Liberation Sans, sans-serif" font-size="18" font-weight="400" fill="#456075" text-anchor="start">3 fit</text>
-<text x="1874" y="741.75" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" fill="#15589d" text-anchor="end">GateBias   ·   p. 10</text>
-<text x="982" y="771.75" font-family="Liberation Mono, monospace" font-size="18" font-weight="400" fill="#102e43" text-anchor="start">C91701</text>
-<text x="1068.40625" y="771.75" font-family="Liberation Mono, monospace" font-size="18" font-weight="400" fill="#102e43" text-anchor="start">R91703</text>
-<text x="1154.8125" y="771.75" font-family="Liberation Mono, monospace" font-size="18" font-weight="400" fill="#102e43" text-anchor="start">U8201</text>
-<rect x="976" y="785.03125" width="908" height="31" fill="#edf3f7" stroke="none" stroke-width="1" rx="3" />
-<rect x="976" y="785.03125" width="77" height="31" fill="#102e43" stroke="none" stroke-width="1" rx="3" />
-<text x="1014" y="808.03125" font-family="Liberation Sans, sans-serif" font-size="20" font-weight="700" fill="#ffffff" text-anchor="middle">F.3</text>
-<text x="1066" y="808.03125" font-family="Liberation Sans, sans-serif" font-size="21" font-weight="700" fill="#102e43" text-anchor="start">Output bank</text>
-<text x="1403" y="807.03125" font-family="Liberation Sans, sans-serif" font-size="18" font-weight="400" fill="#456075" text-anchor="start">6 fit   /   1 land</text>
-<text x="1874" y="807.03125" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" fill="#15589d" text-anchor="end">GateBias   ·   p. 10</text>
-<text x="982" y="837.03125" font-family="Liberation Mono, monospace" font-size="18" font-weight="400" fill="#102e43" text-anchor="start">C91710</text>
-<text x="1068.40625" y="837.03125" font-family="Liberation Mono, monospace" font-size="18" font-weight="400" fill="#102e43" text-anchor="start">C91711</text>
-<text x="1154.8125" y="837.03125" font-family="Liberation Mono, monospace" font-size="18" font-weight="400" fill="#102e43" text-anchor="start">C91712</text>
-<text x="1241.21875" y="837.03125" font-family="Liberation Mono, monospace" font-size="18" font-weight="400" fill="#102e43" text-anchor="start">C91713</text>
-<text x="1327.625" y="837.03125" font-family="Liberation Mono, monospace" font-size="18" font-weight="400" fill="#102e43" text-anchor="start">C91714</text>
-<text x="1414.03125" y="837.03125" font-family="Liberation Mono, monospace" font-size="18" font-weight="400" fill="#102e43" text-anchor="start">R8202</text>
-<text x="1489.63671875" y="837.03125" font-family="Liberation Mono, monospace" font-size="18" font-weight="400" fill="#102e43" text-anchor="start">TP8209</text>
-<rect x="976" y="850.3125" width="908" height="31" fill="#edf3f7" stroke="none" stroke-width="1" rx="3" />
-<rect x="976" y="850.3125" width="77" height="31" fill="#102e43" stroke="none" stroke-width="1" rx="3" />
-<text x="1014" y="873.3125" font-family="Liberation Sans, sans-serif" font-size="20" font-weight="700" fill="#ffffff" text-anchor="middle">F.4</text>
-<text x="1066" y="873.3125" font-family="Liberation Sans, sans-serif" font-size="21" font-weight="700" fill="#102e43" text-anchor="start">Enable link</text>
-<text x="1403" y="872.3125" font-family="Liberation Sans, sans-serif" font-size="18" font-weight="400" fill="#456075" text-anchor="start">1 fit   /   1 open</text>
-<text x="1874" y="872.3125" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" fill="#15589d" text-anchor="end">GateBias   ·   p. 10</text>
-<text x="982" y="902.3125" font-family="Liberation Mono, monospace" font-size="18" font-weight="700" fill="#a02d2e" text-anchor="start">R91701</text>
-<text x="1068.40625" y="902.3125" font-family="Liberation Mono, monospace" font-size="18" font-weight="400" fill="#102e43" text-anchor="start">R91702</text>
-<rect x="976" y="915.59375" width="908" height="31" fill="#edf3f7" stroke="none" stroke-width="1" rx="3" />
-<rect x="976" y="915.59375" width="77" height="31" fill="#102e43" stroke="none" stroke-width="1" rx="3" />
-<text x="1014" y="938.59375" font-family="Liberation Sans, sans-serif" font-size="20" font-weight="700" fill="#ffffff" text-anchor="middle">F.5</text>
-<text x="1066" y="938.59375" font-family="Liberation Sans, sans-serif" font-size="21" font-weight="700" fill="#102e43" text-anchor="start">Switching loop</text>
-<text x="1403" y="937.59375" font-family="Liberation Sans, sans-serif" font-size="18" font-weight="400" fill="#456075" text-anchor="start">3 fit</text>
-<text x="1874" y="937.59375" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" fill="#15589d" text-anchor="end">GateBias   ·   p. 10</text>
-<text x="982" y="967.59375" font-family="Liberation Mono, monospace" font-size="18" font-weight="400" fill="#102e43" text-anchor="start">C91704</text>
-<text x="1068.40625" y="967.59375" font-family="Liberation Mono, monospace" font-size="18" font-weight="400" fill="#102e43" text-anchor="start">C91705</text>
-<text x="1154.8125" y="967.59375" font-family="Liberation Mono, monospace" font-size="18" font-weight="400" fill="#102e43" text-anchor="start">L91701</text>
-<rect x="976" y="980.875" width="908" height="31" fill="#edf3f7" stroke="none" stroke-width="1" rx="3" />
-<rect x="976" y="980.875" width="77" height="31" fill="#102e43" stroke="none" stroke-width="1" rx="3" />
-<text x="1014" y="1003.875" font-family="Liberation Sans, sans-serif" font-size="20" font-weight="700" fill="#ffffff" text-anchor="middle">F.6</text>
-<text x="1066" y="1003.875" font-family="Liberation Sans, sans-serif" font-size="21" font-weight="700" fill="#102e43" text-anchor="start">Voltage feedback</text>
-<text x="1403" y="1002.875" font-family="Liberation Sans, sans-serif" font-size="18" font-weight="400" fill="#456075" text-anchor="start">2 fit</text>
-<text x="1874" y="1002.875" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" fill="#15589d" text-anchor="end">GateBias   ·   p. 10</text>
-<text x="982" y="1032.875" font-family="Liberation Mono, monospace" font-size="18" font-weight="400" fill="#102e43" text-anchor="start">R91705</text>
-<text x="1068.40625" y="1032.875" font-family="Liberation Mono, monospace" font-size="18" font-weight="400" fill="#102e43" text-anchor="start">R91706</text>
-<rect x="976" y="1046.15625" width="908" height="31" fill="#edf3f7" stroke="none" stroke-width="1" rx="3" />
-<rect x="976" y="1046.15625" width="77" height="31" fill="#102e43" stroke="none" stroke-width="1" rx="3" />
-<text x="1014" y="1069.15625" font-family="Liberation Sans, sans-serif" font-size="20" font-weight="700" fill="#ffffff" text-anchor="middle">F.7</text>
-<text x="1066" y="1069.15625" font-family="Liberation Sans, sans-serif" font-size="21" font-weight="700" fill="#102e43" text-anchor="start">Compensation</text>
-<text x="1403" y="1068.15625" font-family="Liberation Sans, sans-serif" font-size="18" font-weight="400" fill="#456075" text-anchor="start">3 fit</text>
-<text x="1874" y="1068.15625" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" fill="#15589d" text-anchor="end">GateBias   ·   p. 10</text>
-<text x="982" y="1098.15625" font-family="Liberation Mono, monospace" font-size="18" font-weight="400" fill="#102e43" text-anchor="start">C91702</text>
-<text x="1068.40625" y="1098.15625" font-family="Liberation Mono, monospace" font-size="18" font-weight="400" fill="#102e43" text-anchor="start">C91703</text>
-<text x="1154.8125" y="1098.15625" font-family="Liberation Mono, monospace" font-size="18" font-weight="400" fill="#102e43" text-anchor="start">R91707</text>
-<rect x="976" y="1111.4375" width="908" height="31" fill="#edf3f7" stroke="none" stroke-width="1" rx="3" />
-<rect x="976" y="1111.4375" width="77" height="31" fill="#102e43" stroke="none" stroke-width="1" rx="3" />
-<text x="1014" y="1134.4375" font-family="Liberation Sans, sans-serif" font-size="20" font-weight="700" fill="#ffffff" text-anchor="middle">F.8</text>
-<text x="1066" y="1134.4375" font-family="Liberation Sans, sans-serif" font-size="21" font-weight="700" fill="#102e43" text-anchor="start">Window divider</text>
-<text x="1403" y="1133.4375" font-family="Liberation Sans, sans-serif" font-size="18" font-weight="400" fill="#456075" text-anchor="start">3 fit   /   2 land</text>
-<text x="1874" y="1133.4375" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" fill="#15589d" text-anchor="end">GateBias   ·   p. 10</text>
-<text x="982" y="1163.4375" font-family="Liberation Mono, monospace" font-size="18" font-weight="400" fill="#102e43" text-anchor="start">R8203</text>
-<text x="1057.60546875" y="1163.4375" font-family="Liberation Mono, monospace" font-size="18" font-weight="400" fill="#102e43" text-anchor="start">R8204</text>
-<text x="1133.2109375" y="1163.4375" font-family="Liberation Mono, monospace" font-size="18" font-weight="400" fill="#102e43" text-anchor="start">R8205</text>
-<text x="1208.81640625" y="1163.4375" font-family="Liberation Mono, monospace" font-size="18" font-weight="400" fill="#102e43" text-anchor="start">TP8205</text>
-<text x="1295.22265625" y="1163.4375" font-family="Liberation Mono, monospace" font-size="18" font-weight="400" fill="#102e43" text-anchor="start">TP8206</text>
-<rect x="976" y="1176.71875" width="908" height="31" fill="#edf3f7" stroke="none" stroke-width="1" rx="3" />
-<rect x="976" y="1176.71875" width="77" height="31" fill="#102e43" stroke="none" stroke-width="1" rx="3" />
-<text x="1014" y="1199.71875" font-family="Liberation Sans, sans-serif" font-size="20" font-weight="700" fill="#ffffff" text-anchor="middle">F.9</text>
-<text x="1066" y="1199.71875" font-family="Liberation Sans, sans-serif" font-size="21" font-weight="700" fill="#102e43" text-anchor="start">Voltage monitor</text>
-<text x="1403" y="1198.71875" font-family="Liberation Sans, sans-serif" font-size="18" font-weight="400" fill="#456075" text-anchor="start">3 fit</text>
-<text x="1874" y="1198.71875" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" fill="#15589d" text-anchor="end">GateBias   ·   p. 10</text>
-<text x="982" y="1228.71875" font-family="Liberation Mono, monospace" font-size="18" font-weight="400" fill="#102e43" text-anchor="start">C8200</text>
-<text x="1057.60546875" y="1228.71875" font-family="Liberation Mono, monospace" font-size="18" font-weight="400" fill="#102e43" text-anchor="start">R8206</text>
-<text x="1133.2109375" y="1228.71875" font-family="Liberation Mono, monospace" font-size="18" font-weight="400" fill="#102e43" text-anchor="start">U8200</text>
+<rect x="976" y="253.34615384615384" width="908" height="31" fill="#edf3f7" stroke="none" stroke-width="1" rx="3" />
+<rect x="976" y="253.34615384615384" width="77" height="31" fill="#102e43" stroke="none" stroke-width="1" rx="3" />
+<text x="1014" y="276.3461538461538" font-family="Liberation Sans, sans-serif" font-size="20" font-weight="700" fill="#ffffff" text-anchor="middle">B.6</text>
+<text x="1066" y="276.3461538461538" font-family="Liberation Sans, sans-serif" font-size="21" font-weight="700" fill="#102e43" text-anchor="start">Coil supply clamp</text>
+<text x="1403" y="275.3461538461538" font-family="Liberation Sans, sans-serif" font-size="18" font-weight="400" fill="#456075" text-anchor="start">3 fit</text>
+<text x="1874" y="275.3461538461538" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" fill="#15589d" text-anchor="end">Coils   ·   p. 8</text>
+<text x="982" y="305.3461538461538" font-family="Liberation Mono, monospace" font-size="18" font-weight="400" fill="#102e43" text-anchor="start">C8101</text>
+<text x="1057.60546875" y="305.3461538461538" font-family="Liberation Mono, monospace" font-size="18" font-weight="400" fill="#102e43" text-anchor="start">C8102</text>
+<text x="1133.2109375" y="305.3461538461538" font-family="Liberation Mono, monospace" font-size="18" font-weight="400" fill="#102e43" text-anchor="start">D8103</text>
+<rect x="976" y="333.6923076923077" width="908" height="31" fill="#edf3f7" stroke="none" stroke-width="1" rx="3" />
+<rect x="976" y="333.6923076923077" width="77" height="31" fill="#102e43" stroke="none" stroke-width="1" rx="3" />
+<text x="1014" y="356.6923076923077" font-family="Liberation Sans, sans-serif" font-size="20" font-weight="700" fill="#ffffff" text-anchor="middle">B.7</text>
+<text x="1066" y="356.6923076923077" font-family="Liberation Sans, sans-serif" font-size="21" font-weight="700" fill="#102e43" text-anchor="start">Output coil driver</text>
+<text x="1403" y="355.6923076923077" font-family="Liberation Sans, sans-serif" font-size="18" font-weight="400" fill="#456075" text-anchor="start">3 fit   /   1 land   /   1 open</text>
+<text x="1874" y="355.6923076923077" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" fill="#15589d" text-anchor="end">Coils   ·   p. 8</text>
+<text x="982" y="385.6923076923077" font-family="Liberation Mono, monospace" font-size="18" font-weight="400" fill="#102e43" text-anchor="start">D8102</text>
+<text x="1057.60546875" y="385.6923076923077" font-family="Liberation Mono, monospace" font-size="18" font-weight="400" fill="#102e43" text-anchor="start">J7834</text>
+<text x="1133.2109375" y="385.6923076923077" font-family="Liberation Mono, monospace" font-size="18" font-weight="400" fill="#102e43" text-anchor="start">Q8102</text>
+<text x="1208.81640625" y="385.6923076923077" font-family="Liberation Mono, monospace" font-size="18" font-weight="400" fill="#102e43" text-anchor="start">R8111</text>
+<text x="1284.421875" y="385.6923076923077" font-family="Liberation Mono, monospace" font-size="18" font-weight="700" fill="#a02d2e" text-anchor="start">R90188</text>
+<rect x="976" y="414.03846153846155" width="908" height="31" fill="#edf3f7" stroke="none" stroke-width="1" rx="3" />
+<rect x="976" y="414.03846153846155" width="77" height="31" fill="#102e43" stroke="none" stroke-width="1" rx="3" />
+<text x="1014" y="437.03846153846155" font-family="Liberation Sans, sans-serif" font-size="20" font-weight="700" fill="#ffffff" text-anchor="middle">B.8</text>
+<text x="1066" y="437.03846153846155" font-family="Liberation Sans, sans-serif" font-size="21" font-weight="700" fill="#102e43" text-anchor="start">Bus relay</text>
+<text x="1403" y="436.03846153846155" font-family="Liberation Sans, sans-serif" font-size="18" font-weight="400" fill="#456075" text-anchor="start">1 fit</text>
+<text x="1874" y="436.03846153846155" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" fill="#15589d" text-anchor="end">Export   ·   p. 6</text>
+<text x="982" y="466.03846153846155" font-family="Liberation Mono, monospace" font-size="18" font-weight="400" fill="#102e43" text-anchor="start">K501</text>
+<rect x="976" y="494.38461538461536" width="908" height="31" fill="#edf3f7" stroke="none" stroke-width="1" rx="3" />
+<rect x="976" y="494.38461538461536" width="77" height="31" fill="#102e43" stroke="none" stroke-width="1" rx="3" />
+<text x="1014" y="517.3846153846154" font-family="Liberation Sans, sans-serif" font-size="20" font-weight="700" fill="#ffffff" text-anchor="middle">B.9</text>
+<text x="1066" y="517.3846153846154" font-family="Liberation Sans, sans-serif" font-size="21" font-weight="700" fill="#102e43" text-anchor="start">Floating join driver</text>
+<text x="1403" y="516.3846153846154" font-family="Liberation Sans, sans-serif" font-size="18" font-weight="400" fill="#456075" text-anchor="start">11 fit   /   1 land   /   1 open</text>
+<text x="1874" y="516.3846153846154" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" fill="#15589d" text-anchor="end">IsolatedDrive   ·   p. 7</text>
+<text x="982" y="546.3846153846154" font-family="Liberation Mono, monospace" font-size="18" font-weight="400" fill="#102e43" text-anchor="start">C90201</text>
+<text x="1068.40625" y="546.3846153846154" font-family="Liberation Mono, monospace" font-size="18" font-weight="400" fill="#102e43" text-anchor="start">C90202</text>
+<text x="1154.8125" y="546.3846153846154" font-family="Liberation Mono, monospace" font-size="18" font-weight="400" fill="#102e43" text-anchor="start">C90203</text>
+<text x="1241.21875" y="546.3846153846154" font-family="Liberation Mono, monospace" font-size="18" font-weight="400" fill="#102e43" text-anchor="start">C90204</text>
+<text x="1327.625" y="546.3846153846154" font-family="Liberation Mono, monospace" font-size="18" font-weight="400" fill="#102e43" text-anchor="start">J7831</text>
+<text x="1403.23046875" y="546.3846153846154" font-family="Liberation Mono, monospace" font-size="18" font-weight="700" fill="#a02d2e" text-anchor="start">R90198</text>
+<text x="1489.63671875" y="546.3846153846154" font-family="Liberation Mono, monospace" font-size="18" font-weight="400" fill="#102e43" text-anchor="start">R90210</text>
+<text x="1576.04296875" y="546.3846153846154" font-family="Liberation Mono, monospace" font-size="18" font-weight="400" fill="#102e43" text-anchor="start">R90211</text>
+<text x="1662.44921875" y="546.3846153846154" font-family="Liberation Mono, monospace" font-size="18" font-weight="400" fill="#102e43" text-anchor="start">R90212</text>
+<text x="1748.85546875" y="546.3846153846154" font-family="Liberation Mono, monospace" font-size="18" font-weight="400" fill="#102e43" text-anchor="start">R90213</text>
+<text x="982" y="570.8846153846154" font-family="Liberation Mono, monospace" font-size="18" font-weight="400" fill="#102e43" text-anchor="start">R90214</text>
+<text x="1068.40625" y="570.8846153846154" font-family="Liberation Mono, monospace" font-size="18" font-weight="400" fill="#102e43" text-anchor="start">R90215</text>
+<text x="1154.8125" y="570.8846153846154" font-family="Liberation Mono, monospace" font-size="18" font-weight="400" fill="#102e43" text-anchor="start">U90138</text>
+<rect x="976" y="599.2307692307692" width="908" height="31" fill="#edf3f7" stroke="none" stroke-width="1" rx="3" />
+<rect x="976" y="599.2307692307692" width="77" height="31" fill="#102e43" stroke="none" stroke-width="1" rx="3" />
+<text x="1014" y="622.2307692307692" font-family="Liberation Sans, sans-serif" font-size="20" font-weight="700" fill="#ffffff" text-anchor="middle">B.10</text>
+<text x="1066" y="622.2307692307692" font-family="Liberation Sans, sans-serif" font-size="21" font-weight="700" fill="#102e43" text-anchor="start">Bus precharge</text>
+<text x="1403" y="621.2307692307692" font-family="Liberation Sans, sans-serif" font-size="18" font-weight="400" fill="#456075" text-anchor="start">2 fit   /   2 chassis</text>
+<text x="1874" y="621.2307692307692" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" fill="#15589d" text-anchor="end">Export   ·   p. 6</text>
+<text x="982" y="651.2307692307692" font-family="Liberation Mono, monospace" font-size="18" font-weight="400" fill="#102e43" text-anchor="start">Q90009</text>
+<text x="1068.40625" y="651.2307692307692" font-family="Liberation Mono, monospace" font-size="18" font-weight="400" fill="#102e43" text-anchor="start">Q90010</text>
+<text x="1154.8125" y="651.2307692307692" font-family="Liberation Mono, monospace" font-size="18" font-weight="400" fill="#102e43" text-anchor="start">R503</text>
+<text x="1219.6171875" y="651.2307692307692" font-family="Liberation Mono, monospace" font-size="18" font-weight="400" fill="#102e43" text-anchor="start">R504</text>
+<rect x="976" y="679.576923076923" width="908" height="31" fill="#edf3f7" stroke="none" stroke-width="1" rx="3" />
+<rect x="976" y="679.576923076923" width="77" height="31" fill="#102e43" stroke="none" stroke-width="1" rx="3" />
+<text x="1014" y="702.576923076923" font-family="Liberation Sans, sans-serif" font-size="20" font-weight="700" fill="#ffffff" text-anchor="middle">B.11</text>
+<text x="1066" y="702.576923076923" font-family="Liberation Sans, sans-serif" font-size="21" font-weight="700" fill="#102e43" text-anchor="start">Branch shunt</text>
+<text x="1403" y="701.576923076923" font-family="Liberation Sans, sans-serif" font-size="18" font-weight="400" fill="#456075" text-anchor="start">1 fit   /   3 land</text>
+<text x="1874" y="701.576923076923" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" fill="#15589d" text-anchor="end">Export   ·   p. 6</text>
+<text x="982" y="731.576923076923" font-family="Liberation Mono, monospace" font-size="18" font-weight="400" fill="#102e43" text-anchor="start">J7821</text>
+<text x="1057.60546875" y="731.576923076923" font-family="Liberation Mono, monospace" font-size="18" font-weight="400" fill="#102e43" text-anchor="start">J7822</text>
+<text x="1133.2109375" y="731.576923076923" font-family="Liberation Mono, monospace" font-size="18" font-weight="400" fill="#102e43" text-anchor="start">J7842</text>
+<text x="1208.81640625" y="731.576923076923" font-family="Liberation Mono, monospace" font-size="18" font-weight="400" fill="#102e43" text-anchor="start">R502</text>
+<rect x="976" y="759.9230769230768" width="908" height="31" fill="#edf3f7" stroke="none" stroke-width="1" rx="3" />
+<rect x="976" y="759.9230769230768" width="77" height="31" fill="#102e43" stroke="none" stroke-width="1" rx="3" />
+<text x="1014" y="782.9230769230768" font-family="Liberation Sans, sans-serif" font-size="20" font-weight="700" fill="#ffffff" text-anchor="middle">F.1</text>
+<text x="1066" y="782.9230769230768" font-family="Liberation Sans, sans-serif" font-size="21" font-weight="700" fill="#102e43" text-anchor="start">Input isolation</text>
+<text x="1403" y="781.9230769230768" font-family="Liberation Sans, sans-serif" font-size="18" font-weight="400" fill="#456075" text-anchor="start">2 fit</text>
+<text x="1874" y="781.9230769230768" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" fill="#15589d" text-anchor="end">GateBias   ·   p. 10</text>
+<text x="982" y="811.9230769230768" font-family="Liberation Mono, monospace" font-size="18" font-weight="400" fill="#102e43" text-anchor="start">C91706</text>
+<text x="1068.40625" y="811.9230769230768" font-family="Liberation Mono, monospace" font-size="18" font-weight="400" fill="#102e43" text-anchor="start">D8201</text>
+<rect x="976" y="840.2692307692306" width="908" height="31" fill="#edf3f7" stroke="none" stroke-width="1" rx="3" />
+<rect x="976" y="840.2692307692306" width="77" height="31" fill="#102e43" stroke="none" stroke-width="1" rx="3" />
+<text x="1014" y="863.2692307692306" font-family="Liberation Sans, sans-serif" font-size="20" font-weight="700" fill="#ffffff" text-anchor="middle">F.2</text>
+<text x="1066" y="863.2692307692306" font-family="Liberation Sans, sans-serif" font-size="21" font-weight="700" fill="#102e43" text-anchor="start">10 V linear regulator</text>
+<text x="1403" y="862.2692307692306" font-family="Liberation Sans, sans-serif" font-size="18" font-weight="400" fill="#456075" text-anchor="start">1 fit</text>
+<text x="1874" y="862.2692307692306" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" fill="#15589d" text-anchor="end">GateBias   ·   p. 10</text>
+<text x="982" y="892.2692307692306" font-family="Liberation Mono, monospace" font-size="18" font-weight="400" fill="#102e43" text-anchor="start">U8201</text>
+<rect x="976" y="920.6153846153844" width="908" height="31" fill="#edf3f7" stroke="none" stroke-width="1" rx="3" />
+<rect x="976" y="920.6153846153844" width="77" height="31" fill="#102e43" stroke="none" stroke-width="1" rx="3" />
+<text x="1014" y="943.6153846153844" font-family="Liberation Sans, sans-serif" font-size="20" font-weight="700" fill="#ffffff" text-anchor="middle">F.3</text>
+<text x="1066" y="943.6153846153844" font-family="Liberation Sans, sans-serif" font-size="21" font-weight="700" fill="#102e43" text-anchor="start">Output bypass</text>
+<text x="1403" y="942.6153846153844" font-family="Liberation Sans, sans-serif" font-size="18" font-weight="400" fill="#456075" text-anchor="start">1 fit   /   1 land</text>
+<text x="1874" y="942.6153846153844" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" fill="#15589d" text-anchor="end">GateBias   ·   p. 10</text>
+<text x="982" y="972.6153846153844" font-family="Liberation Mono, monospace" font-size="18" font-weight="400" fill="#102e43" text-anchor="start">C91710</text>
+<text x="1068.40625" y="972.6153846153844" font-family="Liberation Mono, monospace" font-size="18" font-weight="400" fill="#102e43" text-anchor="start">TP8209</text>
+<rect x="976" y="1000.9615384615382" width="908" height="31" fill="#edf3f7" stroke="none" stroke-width="1" rx="3" />
+<rect x="976" y="1000.9615384615382" width="77" height="31" fill="#102e43" stroke="none" stroke-width="1" rx="3" />
+<text x="1014" y="1023.9615384615382" font-family="Liberation Sans, sans-serif" font-size="20" font-weight="700" fill="#ffffff" text-anchor="middle">F.4</text>
+<text x="1066" y="1023.9615384615382" font-family="Liberation Sans, sans-serif" font-size="21" font-weight="700" fill="#102e43" text-anchor="start">Enable link</text>
+<text x="1403" y="1022.9615384615382" font-family="Liberation Sans, sans-serif" font-size="18" font-weight="400" fill="#456075" text-anchor="start">1 fit   /   1 open</text>
+<text x="1874" y="1022.9615384615382" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" fill="#15589d" text-anchor="end">GateBias   ·   p. 10</text>
+<text x="982" y="1052.961538461538" font-family="Liberation Mono, monospace" font-size="18" font-weight="700" fill="#a02d2e" text-anchor="start">R91701</text>
+<text x="1068.40625" y="1052.961538461538" font-family="Liberation Mono, monospace" font-size="18" font-weight="400" fill="#102e43" text-anchor="start">R91702</text>
+<rect x="976" y="1081.3076923076922" width="908" height="31" fill="#edf3f7" stroke="none" stroke-width="1" rx="3" />
+<rect x="976" y="1081.3076923076922" width="77" height="31" fill="#102e43" stroke="none" stroke-width="1" rx="3" />
+<text x="1014" y="1104.3076923076922" font-family="Liberation Sans, sans-serif" font-size="20" font-weight="700" fill="#ffffff" text-anchor="middle">F.5</text>
+<text x="1066" y="1104.3076923076922" font-family="Liberation Sans, sans-serif" font-size="21" font-weight="700" fill="#102e43" text-anchor="start">Voltage feedback</text>
+<text x="1403" y="1103.3076923076922" font-family="Liberation Sans, sans-serif" font-size="18" font-weight="400" fill="#456075" text-anchor="start">2 fit</text>
+<text x="1874" y="1103.3076923076922" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" fill="#15589d" text-anchor="end">GateBias   ·   p. 10</text>
+<text x="982" y="1133.3076923076922" font-family="Liberation Mono, monospace" font-size="18" font-weight="400" fill="#102e43" text-anchor="start">R91705</text>
+<text x="1068.40625" y="1133.3076923076922" font-family="Liberation Mono, monospace" font-size="18" font-weight="400" fill="#102e43" text-anchor="start">R91706</text>
+<rect x="976" y="1161.653846153846" width="908" height="31" fill="#edf3f7" stroke="none" stroke-width="1" rx="3" />
+<rect x="976" y="1161.653846153846" width="77" height="31" fill="#102e43" stroke="none" stroke-width="1" rx="3" />
+<text x="1014" y="1184.653846153846" font-family="Liberation Sans, sans-serif" font-size="20" font-weight="700" fill="#ffffff" text-anchor="middle">F.6</text>
+<text x="1066" y="1184.653846153846" font-family="Liberation Sans, sans-serif" font-size="21" font-weight="700" fill="#102e43" text-anchor="start">Status pull-up</text>
+<text x="1403" y="1183.653846153846" font-family="Liberation Sans, sans-serif" font-size="18" font-weight="400" fill="#456075" text-anchor="start">1 fit</text>
+<text x="1874" y="1183.653846153846" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" fill="#15589d" text-anchor="end">GateBias   ·   p. 10</text>
+<text x="982" y="1213.653846153846" font-family="Liberation Mono, monospace" font-size="18" font-weight="400" fill="#102e43" text-anchor="start">R8206</text>
 <rect x="1480" y="1252" width="403" height="39" fill="#e4eff8" stroke="none" stroke-width="1" rx="5" />
 <text x="1681" y="1279" font-family="Liberation Sans, sans-serif" font-size="21" font-weight="700" fill="#15589d" text-anchor="middle">Next   /   C–E references   →</text>
-<text x="36" y="1279" font-family="Liberation Sans, sans-serif" font-size="21" font-weight="400" fill="#102e43" text-anchor="start">133 references here. One station has 312 across 62 blocks, including 248 board parts, 4 chassis resistors, 52 lands and 8 open links.</text>
+<text x="36" y="1279" font-family="Liberation Sans, sans-serif" font-size="21" font-weight="400" fill="#102e43" text-anchor="start">111 references here. One station has 290 across 59 blocks, including 228 board parts, 4 chassis resistors, 50 lands and 8 open links.</text>
 <path d="M36 1302 L1884 1302" fill="none" stroke="#a9beca" stroke-width="1.6" stroke-linejoin="round" />
 <text x="36" y="1348" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" fill="#456075" text-anchor="start">FIT = board part    /    CHASSIS = wired resistor    /    LAND = pad, probe or mount    /    OPEN = omitted</text>
 <text x="1884" y="1349" font-family="Liberation Sans, sans-serif" font-size="20" font-weight="700" fill="#102e43" text-anchor="end">REVIEW ONLY     •     08   /   09</text>
@@ -2391,7 +2330,7 @@
 <text x="982" y="1227.1875" font-family="Liberation Mono, monospace" font-size="18" font-weight="400" fill="#102e43" text-anchor="start">R415</text>
 <rect x="1480" y="1252" width="403" height="39" fill="#e4eff8" stroke="none" stroke-width="1" rx="5" />
 <text x="1681" y="1279" font-family="Liberation Sans, sans-serif" font-size="21" font-weight="700" fill="#15589d" text-anchor="middle">←   Previous   /   A, B and F</text>
-<text x="36" y="1279" font-family="Liberation Sans, sans-serif" font-size="21" font-weight="400" fill="#102e43" text-anchor="start">179 references here. One station has 312 across 62 blocks, including 248 board parts, 4 chassis resistors, 52 lands and 8 open links.</text>
+<text x="36" y="1279" font-family="Liberation Sans, sans-serif" font-size="21" font-weight="400" fill="#102e43" text-anchor="start">179 references here. One station has 290 across 59 blocks, including 228 board parts, 4 chassis resistors, 50 lands and 8 open links.</text>
 <path d="M36 1302 L1884 1302" fill="none" stroke="#a9beca" stroke-width="1.6" stroke-linejoin="round" />
 <text x="36" y="1348" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" fill="#456075" text-anchor="start">FIT = board part    /    CHASSIS = wired resistor    /    LAND = pad, probe or mount    /    OPEN = omitted</text>
 <text x="1884" y="1349" font-family="Liberation Sans, sans-serif" font-size="20" font-weight="700" fill="#102e43" text-anchor="end">REVIEW ONLY     •     09   /   09</text>

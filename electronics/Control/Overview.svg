@@ -81,7 +81,7 @@
 <text x="1779.0" y="246.5" font-family="Liberation Sans, sans-serif" font-size="17.5" font-weight="700" fill="#425d72" text-anchor="middle">POWER PCB</text>
 <text x="1779.0" y="278.5" font-family="Liberation Sans, sans-serif" font-size="25.5" font-weight="700" fill="#102e43" text-anchor="middle">Power circuits</text>
 <text x="1779.0" y="310.5" font-family="Liberation Sans, sans-serif" font-size="21" font-weight="400" fill="#102e43" text-anchor="middle">Sensors • drivers</text>
-<text x="1779.0" y="337.5" font-family="Liberation Sans, sans-serif" font-size="21" font-weight="400" fill="#102e43" text-anchor="middle">10.62 V made here</text>
+<text x="1779.0" y="337.5" font-family="Liberation Sans, sans-serif" font-size="21" font-weight="400" fill="#102e43" text-anchor="middle">10 V LDO here</text>
 <path d="M1536 254 L1674 254" fill="none" stroke="#995008" stroke-width="5" stroke-linejoin="round" />
 <path d="M1674 254 l-14 7 l0 -14 Z" fill="#995008"/>
 <text x="1605.0" y="244" font-family="Liberation Mono, monospace" font-size="18" font-weight="700" fill="#995008" text-anchor="middle">V5 → SYS5</text>
@@ -173,7 +173,7 @@
 <text x="1779.0" y="664.5" font-family="Liberation Sans, sans-serif" font-size="17.5" font-weight="700" fill="#425d72" text-anchor="middle">POWER PCB</text>
 <text x="1779.0" y="696.5" font-family="Liberation Sans, sans-serif" font-size="25.5" font-weight="700" fill="#102e43" text-anchor="middle">LM5170</text>
 <text x="1779.0" y="728.5" font-family="Liberation Sans, sans-serif" font-size="21" font-weight="400" fill="#102e43" text-anchor="middle">U501 • 2 phases</text>
-<text x="1779.0" y="755.5" font-family="Liberation Sans, sans-serif" font-size="21" font-weight="400" fill="#102e43" text-anchor="middle">U8200 bias check</text>
+<text x="1779.0" y="755.5" font-family="Liberation Sans, sans-serif" font-size="21" font-weight="400" fill="#102e43" text-anchor="middle">U8201 power good</text>
 <path d="M1092 675 L1272 675" fill="none" stroke="#15589d" stroke-width="3.5" stroke-linejoin="round" />
 <path d="M1272 675 l-14 7 l0 -14 Z" fill="#15589d"/>
 <text x="1182.0" y="665" font-family="Liberation Mono, monospace" font-size="18" font-weight="700" fill="#15589d" text-anchor="middle">Sync + duty</text>
@@ -444,14 +444,14 @@
 <text x="968" y="858" font-family="Liberation Mono, monospace" font-size="18" font-weight="700" fill="#995008" text-anchor="middle">V3V3_LOCAL</text>
 <rect x="1082" y="835.0" width="344" height="170" fill="#f1f5f8" stroke="#b3c4cf" stroke-width="2" rx="8" />
 <text x="1254.0" y="867.0" font-family="Liberation Sans, sans-serif" font-size="17.5" font-weight="700" fill="#425d72" text-anchor="middle">POWER   /   p. 10</text>
-<text x="1254.0" y="899.0" font-family="Liberation Sans, sans-serif" font-size="25.5" font-weight="700" fill="#102e43" text-anchor="middle">Local gate converter</text>
+<text x="1254.0" y="899.0" font-family="Liberation Sans, sans-serif" font-size="25.5" font-weight="700" fill="#102e43" text-anchor="middle">10 V gate supply</text>
 <text x="1254.0" y="931.0" font-family="Liberation Sans, sans-serif" font-size="22" font-weight="400" fill="#102e43" text-anchor="middle">U8201 feeds U501 on Power</text>
-<text x="1254.0" y="958.0" font-family="Liberation Sans, sans-serif" font-size="22" font-weight="400" fill="#102e43" text-anchor="middle">U8200 checks 10.62 V</text>
+<text x="1254.0" y="958.0" font-family="Liberation Sans, sans-serif" font-size="22" font-weight="400" fill="#102e43" text-anchor="middle">Pin 3 reports power good</text>
 <text x="1254.0" y="985.0" font-family="Liberation Sans, sans-serif" font-size="19.5" font-weight="700" fill="#a02d2e" text-anchor="middle">R91701 open on Power</text>
 <rect x="1605" y="841.5" width="279" height="157" fill="#f1f5f8" stroke="#b3c4cf" stroke-width="2" rx="8" />
 <text x="1744.5" y="880.5" font-family="Liberation Sans, sans-serif" font-size="17.5" font-weight="700" fill="#425d72" text-anchor="middle">POWER   /   U9652</text>
 <text x="1744.5" y="912.5" font-family="Liberation Sans, sans-serif" font-size="25.5" font-weight="700" fill="#102e43" text-anchor="middle">Gate supply input</text>
-<text x="1744.5" y="944.5" font-family="Liberation Sans, sans-serif" font-size="21" font-weight="400" fill="#102e43" text-anchor="middle">12 V direct on Power</text>
+<text x="1744.5" y="944.5" font-family="Liberation Sans, sans-serif" font-size="21" font-weight="400" fill="#102e43" text-anchor="middle">12 V through D8201</text>
 <text x="1744.5" y="971.5" font-family="Liberation Sans, sans-serif" font-size="21" font-weight="400" fill="#102e43" text-anchor="middle">Separate from F740</text>
 <path d="M1605 920 L1426 920" fill="none" stroke="#995008" stroke-width="5" stroke-linejoin="round" />
 <path d="M1426 920 l14 -7 l0 14 Z" fill="#995008"/>
@@ -459,7 +459,7 @@
 <rect x="1082" y="1052.5" width="344" height="175" fill="#e8f8f4" stroke="#52a69c" stroke-width="2" rx="8" />
 <text x="1254.0" y="1087.0" font-family="Liberation Sans, sans-serif" font-size="17.5" font-weight="700" fill="#006c64" text-anchor="middle">A.5   /   J670, J671, R8207    ·    p. 5</text>
 <text x="1254.0" y="1119.0" font-family="Liberation Sans, sans-serif" font-size="25.5" font-weight="700" fill="#102e43" text-anchor="middle">Gate status and LIVE bias</text>
-<text x="1254.0" y="1151.0" font-family="Liberation Sans, sans-serif" font-size="22" font-weight="400" fill="#102e43" text-anchor="middle">BIAS_OK with pull-down</text>
+<text x="1254.0" y="1151.0" font-family="Liberation Sans, sans-serif" font-size="22" font-weight="400" fill="#102e43" text-anchor="middle">BIAS_OK • 47 kΩ to PGND</text>
 <text x="1254.0" y="1178.0" font-family="Liberation Sans, sans-serif" font-size="22" font-weight="400" fill="#102e43" text-anchor="middle">J671 returns PGND</text>
 <text x="1254.0" y="1205.0" font-family="Liberation Sans, sans-serif" font-size="22" font-weight="400" fill="#102e43" text-anchor="middle">R8201 biases LIVE low</text>
 <path d="M1238 1005 L1238 1052.5" fill="none" stroke="#006c64" stroke-width="3.5" stroke-linejoin="round" />
@@ -1078,7 +1078,7 @@
 <rect x="36" y="615.0" width="279" height="172" fill="#f1f5f8" stroke="#b3c4cf" stroke-width="2" rx="8" />
 <text x="175.5" y="648.0" font-family="Liberation Sans, sans-serif" font-size="17.5" font-weight="700" fill="#425d72" text-anchor="middle">A.5 AND A.7</text>
 <text x="175.5" y="680.0" font-family="Liberation Sans, sans-serif" font-size="25.5" font-weight="700" fill="#102e43" text-anchor="middle">Bias and rails</text>
-<text x="175.5" y="712.0" font-family="Liberation Sans, sans-serif" font-size="21" font-weight="400" fill="#102e43" text-anchor="middle">U8200 checks gate bias</text>
+<text x="175.5" y="712.0" font-family="Liberation Sans, sans-serif" font-size="21" font-weight="400" fill="#102e43" text-anchor="middle">U8201 reports bias</text>
 <text x="175.5" y="739.0" font-family="Liberation Sans, sans-serif" font-size="21" font-weight="400" fill="#102e43" text-anchor="middle">U704 / 714 / 736 monitor</text>
 <text x="175.5" y="766.0" font-family="Liberation Sans, sans-serif" font-size="21" font-weight="400" fill="#102e43" text-anchor="middle">the three supply rails</text>
 <path d="M315 701 L494 701" fill="none" stroke="#006c64" stroke-width="3.5" stroke-linejoin="round" />

@@ -1,10 +1,10 @@
 # Modular UPS · Three-battery 450 W kit
 
-## Distributed design · Control watchdog study
+## Distributed design · 10 V gate supply and one watchdog
 
 **[Station block diagrams](electronics/drawings/Station-Blocks.pdf)** · [What changed](electronics/Control/Review.md) · [Control drawing](electronics/drawings/Control-Schematic.pdf) · [Power drawing](electronics/drawings/Power-Schematic.pdf) · [Open questions on #143](https://github.com/streydog-agent/modular-ups/issues/143)
 
-This branch studies the next simplification after [the block diagram review](https://github.com/streydog-agent/modular-ups/tree/469d96c). Each station uses one MCU, one FPGA and one hardware watchdog. Control has 267 fitted positions. Power has 252 including the gate supply. Do not mix versions at J570/J670. The [Control](electronics/Control/Blocks.pdf) and [Power](electronics/Power/Blocks.pdf) maps include the shared watchdog and the gate supply on Power. The schematics remain on engineering hold.
+Each station uses one MCU, one FPGA and one hardware watchdog. Control has 267 fitted positions. Power has 232 including eight for the [10 V linear supply](electronics/Power/Limits.md#local-gate-supply). J570/J670 carries the regulator’s power-good signal. Do not mix board revisions. The [Control](electronics/Control/Blocks.pdf) and [Power](electronics/Power/Blocks.pdf) maps include the shared watchdog and the gate supply on Power. The schematics remain on engineering hold.
 
 **[Automatic battery characterization](docs/characterization.md)** · **[Two-relay architecture](docs/relay-450.md)** · **[Signed current and ripple](firmware/controls/ripple/README.md)**. Each station has a switched load for one short step during enrollment. A successful step preserves capacitor charge. Actual board layout, ADC integration and the thermal and battery limits remain open. Pause at schematic review.
 
