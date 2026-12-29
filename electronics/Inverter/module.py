@@ -20,7 +20,7 @@ def build():
     for ref, net in [("J9191", "P2"), ("J9192", "CLK_R_ISO")]:
         add(ref, net, "Captive return target", "C4:ReturnProbe", "Wire", "P", net,
             "Separate flush landing for the return test at C3", fit="LAND")
-    add("U9122", "AQY412EHAX  Form B", "AQY412EHAX", "Package_DIP:SMDIP-4_W9.53mm",
+    add("U9122", "AQY412EHAX  Form B", "AQY412EHAX", "C4:AQY412EHAX",
         "AQY412EHAX", "LED+ LED- NC_B NC_A", "LOAD_EN LOAD_RET RC2 RC1",
         "Dark closes the isolated remote contact. Verify resistance and leakage")
     add("J402", "RC harness", "XHP-2", "", "RCPlug", "RC1 RC2", "RC1 RC2",

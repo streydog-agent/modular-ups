@@ -1,0 +1,25 @@
+Ref,Value,MPN,Footprint,Population,Side,X_mm,Y_mm,Rotation_deg,Left_mm,Top_mm,Right_mm,Bottom_mm,Height_mm,Underhang_mm,Height_basis
+H1,M2.5,,MountingHole:MountingHole_2.7mm_M2.5,HOLE,F,4.0,10.0,0.0,1.007496,7.002509,6.994999,12.997491,0,0,M2.5 NPTH. Reserve diameter 7 for supports
+H2,M2.5,,MountingHole:MountingHole_2.7mm_M2.5,HOLE,F,69.0,4.0,0.0,66.007496,1.002509,71.994999,6.997491,0,0,M2.5 NPTH. Reserve diameter 7 for supports
+H3,M2.5,,MountingHole:MountingHole_2.7mm_M2.5,HOLE,F,4.0,24.0,0.0,1.007496,21.002509,6.994999,26.997491,0,0,M2.5 NPTH. Reserve diameter 7 for supports
+H4,M2.5,,MountingHole:MountingHole_2.7mm_M2.5,HOLE,F,69.0,24.0,0.0,66.007496,21.002509,71.994999,26.997491,0,0,M2.5 NPTH. Reserve diameter 7 for supports
+J9191,P2,Captive return target,C4:ReturnProbe,LAND,B,18.0,3.0,0.0,16.205,1.205,19.795,4.795,0,0,Flush copper
+J9192,CLK_R_ISO,Captive return target,C4:ReturnProbe,LAND,B,6.0,3.0,0.0,4.205,1.205,7.795,4.795,0,0,Flush copper
+R2205,120R 1%,RC2512FR-07120RL,Resistor_SMD:R_2512_6332Metric,FIT,F,29.5,10.5,0.0,25.625,8.525,33.375,12.475,0.9,0,Nominal chip plus assembly reserve
+R2206,120R 1%,RC2512FR-07120RL,Resistor_SMD:R_2512_6332Metric,FIT,F,12.75,10.5,180.0,8.875,8.525,16.625,12.475,0.9,0,Nominal chip plus assembly reserve
+R2207,330R 1%,RC0603FR-07330RL,Resistor_SMD:R_0603_1608Metric,FIT,F,12.75,17.5,180.0,11.225,16.725,14.275,18.275,0.7,0,Nominal chip plus assembly reserve
+R9115,2K2 1%,RC0603FR-072K2L,Resistor_SMD:R_0603_1608Metric,FIT,F,38.5,10.5,0.0,36.975,9.725,40.025,11.275,0.7,0,Nominal chip plus assembly reserve
+U9122,AQY412EHAX  Form B,AQY412EHAX,C4:AQY412EHAX,FIT,F,54.5,11.75,0.0,48.855,8.655,60.145,14.845,3.5,0,ASCTB128E p5 upper 3.15 plus assembly reserve
+W1,JINV1.C4,,Adapter:Wire_24AWG,LAND,F,8.25,3.0,0.0,6.905,0.855,9.595,5.145,2.2,0,Solder termination only. Comb and bend external
+W10,J9106.S4,,Adapter:Wire_24AWG,LAND,F,45.0,3.0,0.0,43.655,0.855,46.345,5.145,2.2,0,Solder termination only. Comb and bend external
+W11,J9106.S3,,Adapter:Wire_24AWG,LAND,F,48.5,3.0,0.0,47.155,0.855,49.845,5.145,2.2,0,Solder termination only. Comb and bend external
+W12,J402.1,,Adapter:Wire_24AWG,LAND,F,63.75,10.0,90.0,61.605,8.655,65.895,11.345,2.2,0,Solder termination only. Comb and bend external
+W13,J402.2,,Adapter:Wire_24AWG,LAND,F,63.75,13.5,90.0,61.605,12.155,65.895,14.845,2.2,0,Solder termination only. Comb and bend external
+W2,JINV1.C3,,Adapter:Wire_24AWG,LAND,F,11.25,3.0,0.0,9.905,0.855,12.595,5.145,2.2,0,Solder termination only. Comb and bend external
+W3,JINV1.C2,,Adapter:Wire_24AWG,LAND,F,14.25,3.0,0.0,12.905,0.855,15.595,5.145,2.2,0,Solder termination only. Comb and bend external
+W4,JINV1.C1,,Adapter:Wire_24AWG,LAND,F,17.25,3.0,0.0,15.905,0.855,18.595,5.145,2.2,0,Solder termination only. Comb and bend external
+W5,J9106.P2,,Adapter:Wire_24AWG,LAND,F,22.25,3.0,0.0,20.905,0.855,23.595,5.145,2.2,0,Solder termination only. Comb and bend external
+W6,J9106.S1,,Adapter:Wire_24AWG,LAND,F,27.5,3.0,0.0,26.155,0.855,28.845,5.145,2.2,0,Solder termination only. Comb and bend external
+W7,J9106.S2,,Adapter:Wire_24AWG,LAND,F,31.5,3.0,0.0,30.155,0.855,32.845,5.145,2.2,0,Solder termination only. Comb and bend external
+W8,S9150.12,,Adapter:Wire_24AWG,LAND,F,36.75,3.0,0.0,35.405,0.855,38.095,5.145,2.2,0,Solder termination only. Comb and bend external
+W9,J9106.S8,,Adapter:Wire_24AWG,LAND,F,40.25,3.0,0.0,38.905,0.855,41.595,5.145,2.2,0,Solder termination only. Comb and bend external

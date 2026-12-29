@@ -17,5 +17,5 @@ R9115,FIT,2K2 1%,Resistor_SMD:R_0603_1608Metric,1=STOP 2=INTERLOCK_R,HOLD,Invert
 S90007,FIT,D4NS-1BF   seat,,11=INTERLOCK 12=SEAT 21=NC 22=NC,HOLD,Inverter,"Seat contact, closed with key engaged",
 S90008,FIT,D4NS-1BF   lock,,11=SEAT 12=LOCK 21=NC 22=NC,HOLD,Inverter,"Lock contact, closed with key engaged",
 S9150,FIT,ZBE102   stop,,11=LOCK 12=STOP,HOLD,Inverter,One normally closed stop contact,
-U9122,FIT,AQY412EHAX  Form B,Package_DIP:SMDIP-4_W9.53mm,1=LOAD_EN 2=LOAD_RET 3=RC2 4=RC1,HOLD,Inverter,Dark closes the isolated remote contact. Verify resistance and leakage,
+U9122,FIT,AQY412EHAX  Form B,C4:AQY412EHAX,1=LOAD_EN 2=LOAD_RET 3=RC2 4=RC1,HOLD,Inverter,Dark closes the isolated remote contact. Verify resistance and leakage,
 W90001,FIT,Permanent PE,,1=PE_HEAD 2=PE_LOAD,HOLD,Inverter,Continuous cord earth including breaker enclosure bonding,
