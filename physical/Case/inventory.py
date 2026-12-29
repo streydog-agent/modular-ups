@@ -39,7 +39,7 @@ ARTICLES={
  '01500603Z':('Cable','150603 covered inline holder and 14 AWG factory loop','Littelfuse',10),
  '0314020.MXP':('Cable','F101 ceramic 3AB 20 A','Littelfuse',3),
  '19164-0077':('Cable','Sealed step-down splice 12–10 to 16–14 AWG','Molex',3),
- 'NTCLE100E3103JB0':('Cable','RT101 and RT102 insulated thermistors','Vishay',1),
+ 'NTCLE100E3103JB0':('Cable','RT101 and RT102 non-insulated thermistors. Fit CK-NTC dielectric beds.','Vishay',1),
  'PTF564K9900BYEK':('Cable','Sensor lead series resistor 4.99 kΩ','Vishay',1)}
 WIRE={'6719','6712','C3-K10','C3-FLEX-24'}
 NOTES={
@@ -68,6 +68,8 @@ def row(group,ref,item,n,part,stock,process,evidence,note='',unit='each',price='
 
 def bill(root):
     ex=root/'Exchange'
+    station_tools={r['Part']:int(r['Tools']) for r in data(HERE.parent/'Station'/'BOM.csv')
+                   if int(r['Tools'])}
     refs=defaultdict(list)
     layers={}
     for r in data(ex/'Poses.csv'):
@@ -124,6 +126,7 @@ def bill(root):
             group='Tool' if tool else ' + '.join(m)
             evidence='Exchange/CaseParts.csv'
             title=first['Description']
+            process=first['Process']
             if k in profiles:
                 evidence=profiles[k]['Path']
                 assert qty==int(profiles[k]['Qty'])
@@ -131,8 +134,10 @@ def bill(root):
             if k.startswith('CK-Cushion'):
                 note='Installed size. Fit each free build to BearingFit.csv.'
             if k.startswith('ST-'):
-                evidence='../Station/Exchange/Tools.csv'
-                note='Shared release wedge.' if k=='ST-Release' else 'Component of one two-ended shared driver.'
+                assert station_tools.pop(k)==qty==1
+                process='installed reference'
+                evidence='../Station/Purchase.csv'
+                note='Counted in Station. '+('Shared release wedge.' if k=='ST-Release' else 'Component of one two-ended shared driver.')
             if k=='CK-Locator-1.45':
                 title='Dock and appliance locator'
             if k.startswith('CK-Mark'):
@@ -150,9 +155,10 @@ def bill(root):
                 title='Covered lap' if k=='CK-Lap' else 'Solder allowance'
             if k=='CK-NTC':
                 title='Exterior NTC bed'
-            yield row(group,' '.join(m),title,qty,k,first['Material'],first['Process'],evidence,note,
+            yield row(group,' '.join(m),title,qty,k,first['Material'],process,evidence,note,
                       'locations' if k in ('CK-Joint','CK-NTC') else 'each')
         counts[k]=qty
+    assert not station_tools,station_tools
     assert set(profiles)<=counts.keys()
     assert set(priced)==ARTICLES.keys()
     # The additional RT1401 ambient NTC is already in the station equipment.

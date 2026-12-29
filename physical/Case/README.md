@@ -13,7 +13,9 @@
 * Five service tools. The 1.5 and 3 AF keys ride inside the recessed grips. The 2 AF key, two-ended blade driver and release wedge share the fitted pocket at the left end of the load well.
 * The shell, lid, carrying tray, restraints, two loading slings and all covers. Only batteries lie outside the kit. The three paired post gauges shown in the dry fit are fixtures. No external AC cable or separate AC enclosure is included.
 
-The [working bill](BOM.csv) counts each of the 83 packed occurrences once. Its 173 lines include 27 assembly references. The source bills for [Station](../Station/BOM.csv) and [Load](../Load/BOM.csv) describe their constituent parts. The three pieces of the two-ended driver form one tool. An installed wire set, contact, end guard or alternate posture is never a second purchase. Seven priced cable article lines total **USD 154.89** at the [recorded quantity breaks](LeadQuotes.csv). Blank prices remain unknown. The [mass estimate](Mass.csv) is 13.212 kg with separate assumptions for incomplete supplier envelopes, joins and populated boards.
+The [working bill](BOM.csv) counts each of the 83 packed occurrences once. For case material use the 142 lines left after excluding `Process = installed reference`. Those 31 excluded lines cover 27 imported assemblies and the four tool pieces in [Station purchasing](../Station/Purchase.csv). The wedge and three pieces of the two-ended driver travel in the case. The three hex keys belong to Case. The source bills for [Station](../Station/BOM.csv) and [Load](../Load/BOM.csv) describe their constituent parts. An installed wire set, contact, end guard or alternate posture is never a second purchase.
+
+Seven priced cable article lines total **USD 154.89** at the [recorded quantity breaks](LeadQuotes.csv). Blank prices remain unknown. The [mass estimate](Mass.csv) is 13.212 kg with separate assumptions for incomplete supplier envelopes, joins and populated boards.
 
 ## Inspect the model
 

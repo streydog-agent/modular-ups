@@ -157,12 +157,12 @@ Tool,Base,"Common key • 2 AF, short",1,each,CK-Wrench-2,S2 steel,form,,Exchang
 Tool,Shelf,L wrench • 3.0 AF,1,each,CK-Wrench-3,S2 steel,form,,Exchange/CaseParts.csv,,HOLD
 Shelf,Shelf,Driver retainer,3,each,CK-Wrench-clip-1.5,FR polyurethane 80A,mould,,Exchange/CaseParts.csv,,HOLD
 Shelf,Shelf,Driver retainer,3,each,CK-Wrench-clip-3,FR polyurethane 80A,mould,,Exchange/CaseParts.csv,,HOLD
-Cable,RT101/102,RT101 and RT102 insulated thermistors,6,each,NTCLE100E3103JB0,Vishay,supplier,3.24,LeadQuotes.csv,Qualification open. See Clamps.md.,HOLD
+Cable,RT101/102,RT101 and RT102 non-insulated thermistors. Fit CK-NTC dielectric beds.,6,each,NTCLE100E3103JB0,Vishay,supplier,3.24,LeadQuotes.csv,Qualification open. See Clamps.md.,HOLD
 Cable,R10106/7/16/17,Sensor lead series resistor 4.99 kΩ,12,each,PTF564K9900BYEK,Vishay,supplier,68.04,LeadQuotes.csv,Qualification open. See Clamps.md.,HOLD
-Tool,Base,Slotted • Fine,1,each,ST-Blade-Fine,17-4 PH H1150,machine,,../Station/Exchange/Tools.csv,Component of one two-ended shared driver.,HOLD
-Tool,Base,Slotted • Wide,1,each,ST-Blade-Wide,17-4 PH H1150,machine,,../Station/Exchange/Tools.csv,Component of one two-ended shared driver.,HOLD
-Tool,Base,Driver • noncircular grip,1,each,ST-Handle,unfilled PEEK,machine,,../Station/Exchange/Tools.csv,Component of one two-ended shared driver.,HOLD
-Tool,Base,Seam latch and boot release,1,each,ST-Release,unfilled PEEK,machine,,../Station/Exchange/Tools.csv,Shared release wedge.,HOLD
+Tool,Base,Slotted • Fine,1,each,ST-Blade-Fine,17-4 PH H1150,installed reference,,../Station/Purchase.csv,Counted in Station. Component of one two-ended shared driver.,HOLD
+Tool,Base,Slotted • Wide,1,each,ST-Blade-Wide,17-4 PH H1150,installed reference,,../Station/Purchase.csv,Counted in Station. Component of one two-ended shared driver.,HOLD
+Tool,Base,Driver • noncircular grip,1,each,ST-Handle,unfilled PEEK,installed reference,,../Station/Purchase.csv,Counted in Station. Component of one two-ended shared driver.,HOLD
+Tool,Base,Seam latch and boot release,1,each,ST-Release,unfilled PEEK,installed reference,,../Station/Purchase.csv,Counted in Station. Shared release wedge.,HOLD
 Cable,W101_F,red • 10 AWG,3,cuts,Alpha 6719,C3-K10,cut and terminate,,Cuts.csv,Rough 364.3 ±1.5 mm. Nominal fitted 364.3 mm.,HOLD
 Cable,W101_A,P high • 24 AWG,3,cuts,Alpha 6712,C3-FLEX-24,cut and terminate,,Cuts.csv,Rough 612 ±1.5 mm. Nominal fitted 605.3 mm.,HOLD
 Cable,W101_B,P low • 24 AWG,3,cuts,Alpha 6712,C3-FLEX-24,cut and terminate,,Cuts.csv,Rough 614 ±1.5 mm. Nominal fitted 606.8 mm.,HOLD

@@ -21,7 +21,7 @@ The active [interconnect bill](../../electronics/Interconnect/BOM.csv) and [wire
 | F101.1 to F101.2 | Littelfuse 0314020.MXP, fast ceramic 3AB, 6.35 × 31.75 mm, 20 A | 3 installed |
 | FUSED_P, F101.2 to W101.1, formerly one 10 AWG segment | 71.840 mm of factory 14 AWG to A of SP101, one 19164-0077. Side B goes to 10 AWG W101. W101.2 to JBAT1.1 remains CABLE_P | 3 included legs and 3 Molex Perma-Seal step-down splices |
 | TOOTH_N, JAW2.2 to W102.1 | Direct 10 AWG. W102.2 to JBAT1.2 remains CABLE_N | 3 |
-| RT101.1 and .2 | NTCLE100E3103JB0 to R10106.1 and R10107.1. Their .2 ends go separately to J110.4 and .5 on CLIP_P_TH and CLIP_P_TL | 3 insulated beads and 6 PTF564K9900BYEK |
+| RT101.1 and .2 | NTCLE100E3103JB0 to R10106.1 and R10107.1. Their .2 ends go separately to J110.4 and .5 on CLIP_P_TH and CLIP_P_TL | 3 non-insulated beads in dielectric beds and 6 PTF564K9900BYEK |
 | RT102.1 and .2 | Same bead to R10116.1 and R10117.1. Their .2 ends go separately to J110.9 and .10 on CLIP_N_TH and CLIP_N_TL | 3 insulated beads and 6 more 4.99 kΩ parts |
 | C3-CLIP-SLEEVE, Breakout | One jacket, external dielectric sensor bed and insulated split per pole. One positive chafe tube and removable wrap per pair | 6 breakouts, 3 chafe sleeves, 3 wraps |
 | Moving contacts at the plug | Existing 261G3-LPBK at JBAT1.1/.2, 43031-0002 only at J110.4/.5/.9/.10. All other J110 cavities empty | 6 + 12 contacts in [Station](../Station/Exchange/StationParts.csv), counted once |
