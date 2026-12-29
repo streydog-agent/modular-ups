@@ -1,14 +1,14 @@
 # Synchronization and command review
 
-> Historical evidence where the circuit or pin allocation changed. Use the [Control consolidation](../consolidated/README.md) for this branch. No former capture or image qualifies the new design.
+**HOLD · 0 W authorized.** The [distributed station](../../electronics/Control/Sequence.md) uses a keyed reference at S03. Keep its [eight Power and seven Control opens](../../physical/Interface.md#ownership-and-milestones) unpopulated at each station, 45 sites across the kit. The default logic outputs are constant low. The C comparison has no pin, timer, bus, flash or actuator interface. No configuration image or power test is provided.
 
-**HOLD · 0 W authorized.** Each source still has one Control board, one Power board and one fixed slot on the isolated clock line. U501 now uses both channels. Keep JP602, R535, R546, R8405 and R8408 open. The default logic outputs are constant low. The C comparison has no pin, timer, bus, flash or actuator interface. No configuration image or power test is provided.
+> The phase drawing and clock-head trials below describe the earlier central architecture. Its five Control omissions were JP602, R535, R546, R8405 and R8408. The [native checker](boards.py) preserves that fixture and separately compares the current hierarchical timing nets and installed loom. No former capture qualifies the distributed wiring.
 
 ![The three sources and their nominal phase and clock-return positions](Timing.svg)
 
 ## Fixed positions through a vacancy
 
-[TI SNVSAQ6D](https://www.ti.com/lit/ds/symlink/lm5170-q1.pdf) §§7.5 and 8.4.1, Table 8-1 permit three 120° external clocks and three internal 180° partners. U501.29 connects to U501.31 VCCA_D. In boost, LO2 trails LO1 by 175–185°. The **SYNCOUT clock is nominally 90°**, a separate signal. Use the [P40 contract](../../verification/clock-interface/README.md) and keep the [front-entry master](../../electronics/ClockHead/ClockHead.kicad_pro) broadcasting 100 kHz through shutdown until current has ceased. Never cascade SYNCOUT to another source. Preserve the dedicated A/B pair and CLK_R_ISO with its sole bond at head NT91001, end termination and through-poles, including at a vacant battery.
+[TI SNVSAQ6D](https://www.ti.com/lit/ds/symlink/lm5170-q1.pdf) §§7.5 and 8.4.1, Table 8-1 permit three 120° external clocks and three internal 180° partners. U501.29 connects to U501.31 VCCA_D. In boost, LO2 trails LO1 by 175–185°. The **SYNCOUT clock is nominally 90°**, a separate signal. The older [P40 contract](../../verification/clock-interface/README.md) assumed a [front-entry master](../../electronics/ClockHead/ClockHead.kicad_pro) broadcasting 100 kHz through shutdown until current ceased. Never cascade SYNCOUT to another source. Preserve the dedicated A/B pair and CLK_R_ISO with its sole bond at head NT91001, end termination and through-poles, including at a vacant battery.
 
 | Physical source | SYNCIN / CH1 | CH2 modulo cycle | SYNCOUT nominal | What happens with source 2 isolated cold |
 |---|---:|---:|---:|---|
