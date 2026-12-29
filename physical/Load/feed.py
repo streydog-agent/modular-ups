@@ -9,7 +9,6 @@ from appliance import *
 from leads import *
 from math import tan
 import solistrand as te
-from cord import OEM_MOVE
 
 NOMINAL={10:(6719,3.455,2.794),20:(6714,1.448,.9144),24:(6712,1.144,.6096)}
 ENTRY={r['Terminal']:V(*[float(r[a+'_mm']) for a in 'XYZ'])
@@ -140,27 +139,3 @@ def fixed_feed():
     seat(m,'EntryLap',LAPTX,Z,True)
     seat(m,'ExitLap',LAPRX,TAG_N,False)
     return m
-
-if __name__=='__main__':
-    from cord import stowed,deployed
-    from dock import populated
-    from appliance_base import bed
-    a=populated().merge(station(True)).merge(fixed_feed())
-    for i in (1,2,3,4):
-        a.add('Dock'+str(i),'Case bearing',bearings.head(bearings.LOCS['Dock'+str(i)]))
-    b=bed().merge(oem()).merge(rings())
-    for t in (0.,196.):
-        d=pairs(t)
-        print('Wires',t,deep(d),flush=True)
-        m=Model('Check').merge(a).merge(b,v=-t*X).merge(deployed() if t else stowed())
-        print('Local',d.check(),list(d.collisions(m)))
-        for name,p in d.items.items():
-            u=p.shape
-            bb=u.BoundBox
-            bb.enlarge(1.25)
-            for label,q in m.items.items():
-                if bb.intersect(q.shape.BoundBox):
-                    dist=u.distToShape(q.shape)[0]
-                    if dist<1.25:print(name,label,mm(dist))
-    print('Fixed feed',list(fixed_feed().collisions(populated().merge(station(True)))))
-    print('Ring assembly',list(rings().collisions(oem())))

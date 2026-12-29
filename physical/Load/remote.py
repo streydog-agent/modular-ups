@@ -116,22 +116,3 @@ def guide():
               block(x-6.75,197.50,12.55,x+6.75,197.58,47.70),
               WHITE,'dielectric adhesive 0.08',LASER,'LD-67')
     return m
-
-if __name__=='__main__':
-    from dock import populated
-    from appliance_base import bed
-    from outlet import face
-    from cord import stowed,deployed
-    from plug_lock import parkwell,keeper
-    scene=populated().merge(station(True))
-    for i in (1,2,3,4):
-        scene.add('Dock'+str(i),'Case bearing',bearings.head(bearings.LOCS['Dock'+str(i)]))
-    for t in (0.,196.):
-        current=rc(t)
-        print('RC',t,[(mm(p.native.length),p.native.cut[6]) for p in current.items.values()])
-        print(deep(current),current.check())
-        m=Model('Fit').merge(scene).merge(pairs(t)).merge(keeper(t==0),v=O if not t else OEM_MOVE)
-        m.merge(oem(),v=-t*X).merge(bed(),v=-t*X).merge(face(t==0),v=-t*X)
-        m.merge(stowed() if not t else deployed())
-        if not t: m.merge(parkwell())
-        print('Collisions',list(current.collisions(m)))

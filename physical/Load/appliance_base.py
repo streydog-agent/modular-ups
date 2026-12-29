@@ -1,5 +1,6 @@
-"""Independent horizontal bed and rear service shield cheek."""
-from outlet import *
+"""Independent horizontal bed and J402 wire keeper support."""
+from appliance import *
+from metals import *
 
 MOUNT='Appliance mount'
 A30=Metal(CASE,3.,3.6,.4,24)
@@ -12,9 +13,9 @@ FRAME_Y=(67.,200.0)
 def pedestal(m,bed):
     # External to the common 110 wide case. The slot on the rear edge
     # keeps the retained low-energy pair below both M3 screw ends.
-    x0,x1=PAD,-296.0
+    x0,x1=ACF-.40,-296.0
     y0,y1=188.95,196.85
-    stock=block(x0,y0,OEMBASE,x1,y1,48.8)
+    stock=block(x0,y0,OEMBASE,x1,y1,27.0)
     clearance=prism([(-301.2,188.8,4.1),(-295.0,195.28,4.1),
                       (-294.5,195.28,4.1),(-294.5,188.8,4.1)],2.8*Z)
     stock=bore(stock,clearance)
@@ -22,8 +23,11 @@ def pedestal(m,bed):
     slotwall=slotwall.makeFillet(.95,[e for e in slotwall.Edges
               if e.CenterOfMass.y<191.5 and abs(e.tangentAt(0).x)>.99])
     stock=bore(stock,slotwall)
-    for p in ANCHORS:
-        stock=bore(stock,cyl(3.,p+5.3*X,8.4*X))
+    # Solid upper bridge taps serve the two M2 screws in the J402 grip.
+    stock=union(stock,block(-315.55,183.95,21.0,-309.25,194.6,27.0))
+    for y in (185.9,190.5):
+        q=V(-313.5,y,21.)
+        stock=bore(stock,cyl(2.,q-.1*Z,4.1*Z),cyl(1.6,q+4.*Z,1.*Z))
     for i,x in enumerate(ANCHOR_X,1):
         bed.drill('Rear support',x,ANCHOR_Y,3.4,6.8)
         p=V(x,ANCHOR_Y,BASE)
@@ -31,8 +35,8 @@ def pedestal(m,bed):
               screw(3.,p+.08*Z,8.*Z,flat=True,head=6.,hexsize=2.),STEEL,SS,
               PURCHASE,'DIN 7991 M3 x 8')
         stock=bore(stock,cyl(3.,p+2.8*Z,6.5*Z))
-    m.add('RearPost','Rear GFCI shield post',stock,AL,'6061-T6',CUT,'LD-58',
-          note='Bore after fixturing shield. RC side relief y191.45 z11.70…19.90')
+    m.add('RearPost','J402 backstop bridge',stock,AL,'6061-T6',CUT,'LD-58',
+          note='Fixture-bore the two M2 taps. RC side relief y191.45 z11.70…19.90')
 
 def bed():
     m=Model('Appliance bed',MOUNT)
@@ -76,13 +80,3 @@ def bed():
         skid=lever_plate(-285.,y,.5,166.,12.,BASE-.5,2.5)
         m.add('Foot'+str(i),'Insulated skid',skid,BLACK,'VMQ + adhesive .80',LASER,'LD-61')
     return m
-
-if __name__=='__main__':
-    from branch_fit import branch
-    from earth import earth
-    from collar import cradle
-    other=branch().merge(keeper()).merge(cradle()).merge(parkwell()).merge(face()).merge(oem())
-    other.merge(stowed()).merge(earth(True))
-    a=bed()
-    print(deep(a))
-    print(a.check(),list(a.collisions(other)))

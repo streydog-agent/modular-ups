@@ -37,20 +37,20 @@ def inspection(d):
         yield (k,len(pieces),len(a.Solids),round(a.Volume,4),*vec(bounds(a)),HOLD)
     cold=('LoadStored','Guard','LoadParking')
     active=('LoadExpanded','Mated')
-    visibility(d,(*cold,'Inverter'),(*active,'Braces'))
-    for k in ('LoadOEM','LoadBranch'):
+    visibility(d,(*cold,'Inverter'),active)
+    for k in ('LoadOEM',):
         assert getattr(d,'Group_'+k).Placement.isIdentity()
-    change(d,Active=1,Closed=0,PCB=0,ShowTools=1)
-    visibility(d,(*active,'Braces'),(*cold,'Inverter'))
+    change(d,Active=1,Closed=0,PCB=0)
+    visibility(d,active,(*cold,'Inverter'))
     for k,position in OFFSETS.items():
         assert (getattr(d,'Group_'+k).Placement.Base-position).Length<.00001
-    change(d,Closed=1,Lift='15 mm',Cords=0)
+    change(d,Closed=1,Withdraw='15 mm',Routes=0)
     visibility(d,('Mated',),('LoadStored','LoadExpanded'))
-    plate=records['LoadBranch']['QLid']
+    plate=records['LoadOEM']['PolePanel']
     base=plate.getGlobalPlacement().Base
-    assert (base-plate.Placement.Base-BRANCH_MOVE-15.*Z).Length<1.e-5
-    change(d,Active=0,PCB=1,Lift='0 mm',ShowTools=0,Cords=1)
-    visibility(d,(*cold,'Inverter'),(*active,'Braces'))
+    assert (base-plate.Placement.Base-OEM_MOVE-15.*X).Length<1.e-5
+    change(d,Active=0,PCB=1,Withdraw='0 mm',Routes=1)
+    visibility(d,(*cold,'Inverter'),active)
     assert (plate.getGlobalPlacement().Base-plate.Placement.Base).Length<1.e-5
     # Exercise a live gauge expression. Regenerate blanks externally after
     # a real stock change. This perturbation is discarded, never serialized.
@@ -78,7 +78,7 @@ def inspection(d):
                 v=[float(r[c+n+'_mm']) for n in '01' for c in 'XYZ']
                 assert max(abs(x-y) for x,y in zip(bounds(a),v))<.001,name
         assert not expected,tuple(expected)[:6]
-    print('Visibility, frame shifts, cover lift, gauge expression and PCB passed')
+    print('Visibility, frame shifts, pole cover withdrawal, gauge expression and PCB passed')
 
 if __name__=='__main__':
     with zipfile.ZipFile(TARGET) as z:

@@ -1,4 +1,4 @@
-"""Stranded copper terminals. Stock dimensions from TE 130191 A3 and 33457 G4.
+"""Stranded copper terminals. Stock dimensions from TE 130191 A3.
 The smooth barrel gauge does not model serrations, upset or tin displacement.
 Local X goes from the stud towards the jacket. Local Z is out of the pad.
 """
@@ -11,7 +11,7 @@ BORE=3.277
 STRIP=7.05
 RELIEF=.10
 CRIMP=6.76
-CODES={'M5':('130191',5.258,.990,'A3'),'No10':('33457',5.004,.991,'G4')}
+CODES={'M5':('130191',5.258,.990,'A3')}
 TOOL='TE 49935 · 12–10, one closure per barrel, 408-1542 U'
 
 def spun(ref):
@@ -35,10 +35,3 @@ def terminal(m,key,kind,point,tangent,normal):
           PURCHASE,code,origin='TE C-'+code+' rev '+rev,
           note=TOOL+'. Confirm actual strand, tool, grip and pull.')
     return V(point)+AXIS*normal+(END+RELIEF)*tangent
-
-if __name__=='__main__':
-    for k in CODES:
-        a=spun(k)
-        print(k,vec(bounds(a)),a.Volume)
-        assert len(a.Solids)==1
-        a.check(True)

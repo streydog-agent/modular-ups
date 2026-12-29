@@ -1,7 +1,39 @@
-# Superseded branch experiment · engineering hold
+# Load · replay and remaining decisions
 
-This checkpoint preserves the previous branch experiment immediately before the owner's 2026-12-29 directive to remove all external AC components. It is for regression history only. It has no build, sourcing, field or electrical authorization. The next mechanical package will use the factory GFCI as delivered by MEAN WELL. Keep the DC hardware, remote and interlock functions. Retain the frame and earth provisions. [Product safety holds](../../docs/Signoff.csv) continue throughout. The inverter's branch instruction must remain explicit in the operating manual.
+This is a local mechanical and wiring design on `design/distributed-450`. The [user manual](../../docs/User-Manual.md) and [receiving review](Inspection.md) reflect the owner's decision to end the kit at the unmodified factory AC outlets. Keep the remaining PCB logic, pin assignments, seat chain, OFF request and protective functions unchanged. Apply only the [physical part choices](Changes.csv) against the field ledger. **HOLD · zero units and zero joules.**
 
-On a8277f3 with working edits, the six STEP files were read back and each transferred solid checked. The integrated native assembly was reopened and exercised in both poses. Each analytical motion trial includes both elbow bodies, both jacketed loops, the moving branch PE, the appliance, upper fixtures, parked adapter and empty case. This geometry is conditional on surrogate parts. The 126.6 and both 123.6 support trials completed. At a 129.6 support height and a 254 offset, raising the box caused the inlet to interfere with the lifted stay. The computed mesh clearance screen reached -2.5812 mm at the end of the lift. Run `/usr/bin/python3 -B payfit.py` to reproduce that rejection. Do not proceed with that handling sequence. Nominal clean end poses, a passed lower-pad screen and a signed movement failure can coexist.
+## Reproduce from the checkout
 
-Only the reviewed model, developmental scripts and interim measurements belong at this checkpoint. The shop issue, operating instructions and acceptance were never released. The branch studies and intake overlay are superseded in full. Load writer on design/distributed-450. No release to main.
+Check the [input hashes](Basis.csv) and [supplier evidence](Sources.csv) first. Use stock Debian FreeCAD 1.0 with its system Python, NumPy, SciPy, ReportLab and Noto Sans / DejaVu Sans Mono. The `python3` on PATH must also provide ezdxf. The launcher isolates its FreeCAD profile, requires no saved user preference and runs offscreen. Headless OpenGL messages may appear. Check process exit, reported numbers and document readback.
+
+~~~sh
+cd physical/Load
+./run.sh check
+./run.sh verify
+./run.sh geometry
+./run.sh travel
+./run.sh service
+./run.sh shop
+/usr/bin/python3 -B balance_load.py
+~~~
+
+| Test | Expected nominal disposition |
+|---|---|
+| check | Reopen five gzipped STEP files, verify SHA-256, order, solid validity, volumes and extents. Then place 422 solids in Packed / Load. Deployed / Row contributes 360 from this table and its separated parking plate contributes three to UnusedCovers. Add the corresponding Station table per [Pack](Pack.md). |
+| verify | Reopen the self-contained document and compare to the exchange. Exercise deployment, cover visibility, service slide and a temporary stock edit, then revert. The display alternatives are mutually exclusive. |
+| geometry | Compare the regenerated adapter, appliance, PCB and mating parts. Reject any nominal positive interference above 0.00001 mm³. Verify both vent projections separately. Whole row, case and joint engagement remain integration tests. |
+| travel | Sweep the rigid bodies, compare 197 cable poses and repeat exact common volume at nine travel stations. See [scope and limitations](Pack.md#evidence-and-limits). |
+| service | Verify seat, actuator, board pilot rejection, both targets, rocker, fuse, pole cover and tool access, factory face gauges, control runs and FG jumper. Test the shifted keys, oversize support and other intentional failures. |
+| shop | Recalculate the development and machining tables. Parse all 28 production DXFs, check geometry and file hashes, and reproduce the BOM and weight model. |
+| balance | Recalculate trial centres, split-span sensitivity and the mass proxy. Use actual measured mass properties to qualify support. |
+
+Regenerate intentionally and together. `./run.sh update` rewrites the exchange. `./run.sh native` rebuilds the assembly and readback. STEP serializer differences can change hashes. For approved mechanical changes rerun `production.py --write`, `control.py --write`, `earth.py --write`, `receipt.py --write`, `motion.py --write` and `balance_load.py --write` with system Python as applicable. Rebuild `flats.py --write` and `bill.py --write` with PATH Python before recomputing mass. Re-run the read-only set after updating the associated drawings and downstream pose manifests.
+
+## Qualification before any build
+
+* Prove [exact appliance fit](Inspection.md), guarded handling and site protection. Obtain the manufacturer's approval of the proposed DC source, ventilation and grounding provisions.
+* Verify [joint registration and fasteners](README.md), full travel, cold key transfer, tool access, strain isolation and all interchanges with physical tolerances, repeated motion and shipping shock.
+* Confirm strand, terminal, tooling, solder, pull, protective continuity, touch barriers, insulation, fire properties, clearances and the actual fuse's safe interruption envelope. Resolve every installation and output hazard including the open-remote failure mode.
+* Validate occupied case, dynamic loads, wetting and fatigue, thermal margins and single faults. The local checks are the designer's review. Independent integration and a separate release decision remain mandatory.
+
+The superseded experiment at `b7fb0dd` retained a failed handling case and was withdrawn. Its former auxiliary path also intersected the DC wire at 122.5 of travel. The current assembly has no such accessory. The negative evidence remains in history. Replaying a prior native file or substituting US face geometry invalidates this review.

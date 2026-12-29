@@ -1,0 +1,56 @@
+Trial,Dock,Appliance,Sample_mm,SpanStart_mm,SpanEnd_mm,Bound_mm,State
+Wire pair,DCP,DCN,0,0,196,1.5191,HOLD
+Wire pair,DCP,RC1,196,0,196,34.401,HOLD
+Wire pair,DCP,RC2,57,0,196,34.7056,HOLD
+Wire pair,DCN,RC1,164,0,196,24.4082,HOLD
+Wire pair,DCN,RC2,0,0,196,23.9524,HOLD
+Wire pair,RC1,RC2,0,0,196,1.2222,HOLD
+Rigid,S9150_Barrel,SwitchWall,2.6625,0.0,5.325,0.904,HOLD
+Rigid,S9150_Collar,SwitchWall,8.9859,8.6531,9.3187,0.2972,HOLD
+Rigid,OperatorPanel,NTS_FG,2.0625,0.0,4.125,0.8939,HOLD
+Rigid,OperatorPanel,SwitchWall,0.6875,0.0,1.375,0.2,HOLD
+Rigid,OperatorPanel,SwitchDoor,0.12,0.0,0.24,0.26,HOLD
+Rigid,Plinth,NTS_Barriers,5.58,0.0,11.16,4.52,HOLD
+Rigid,Plinth,NTS_DCP,0.4564,0.0,0.9127,11.4937,HOLD
+Rigid,Plinth,NTS_DCP_Bolt,2.7764,0.0,5.5527,12.3736,HOLD
+Rigid,Plinth,NTS_DCN,0.4564,0.0,0.9127,11.4937,HOLD
+Rigid,Plinth,NTS_DCN_Bolt,2.7764,0.0,5.5527,12.3736,HOLD
+Rigid,Plinth,NTS_FG,3.775,0.0,7.55,1.225,HOLD
+Rigid,Plinth,NTS_FG_Screw,2.275,0.0,4.55,8.085,HOLD
+Rigid,Plinth,FG,23.9786,20.5531,27.4041,0.1941,HOLD
+Rigid,Plinth,PoleScrew1,2.325,0.0,4.65,0.755,HOLD
+Rigid,Plinth,PoleScrew2,2.325,0.0,4.65,0.755,HOLD
+Rigid,Plinth,PolePlinth,1.5625,0.0,3.125,1.4375,HOLD
+Rigid,Plinth,DCPSeal,3.3914,0.0,6.7827,23.9173,HOLD
+Rigid,Plinth,DCNSeal,3.3914,0.0,6.7827,23.9173,HOLD
+Rigid,Plinth,ShieldSet1,6.46,0.0,12.92,17.78,HOLD
+Rigid,Plinth,ShieldSet2,6.46,0.0,12.92,17.78,HOLD
+Rigid,Plinth,ShieldSet3,3.23,0.0,6.46,1.67,HOLD
+Rigid,Plinth,PoleFrame,2.9375,0.0,5.875,1.5625,HOLD
+Rigid,Plinth,PolePanel,3.25,0.0,6.5,1.25,HOLD
+Rigid,Plinth,RockerScrew1,1.925,0.0,3.85,1.155,HOLD
+Rigid,Plinth,RockerScrew2,1.925,0.0,3.85,1.155,HOLD
+Rigid,Plinth,RockerPlinth,2.75,0.0,5.5,0.25,HOLD
+Rigid,Plinth,SwitchWall,2.575,0.0,5.15,1.925,HOLD
+Rigid,Plinth,FrameGrip,3.975,0.0,7.95,1.455,HOLD
+Rigid,Plinth,DCP_Ring,3.3264,0.0,6.6527,11.9825,HOLD
+Rigid,Plinth,DCN_Ring,3.3264,0.0,6.6527,11.9825,HOLD
+Rigid,SideBand,NTS_Barriers,2.99,0.0,5.98,0.41,HOLD
+Rigid,SideBand,NTS_DCP,0.8563,0.0,1.7127,6.7937,HOLD
+Rigid,SideBand,NTS_DCP_Bolt,3.1763,0.0,6.3527,5.4236,HOLD
+Rigid,SideBand,NTS_DCN,0.8563,0.0,1.7127,22.7937,HOLD
+Rigid,SideBand,NTS_DCN_Bolt,3.1763,0.0,6.3527,21.4236,HOLD
+Rigid,SideBand,PoleScrew1,6.7,3.3,10.1,1.4,HOLD
+Rigid,SideBand,PoleScrew2,6.7,3.3,10.1,31.6,HOLD
+Rigid,SideBand,PolePlinth,0.8312,0.0,1.6625,0.1688,HOLD
+Rigid,SideBand,DCPSeal,3.7914,0.0,7.5827,8.6224,HOLD
+Rigid,SideBand,DCNSeal,3.7914,0.0,7.5827,21.1339,HOLD
+Rigid,SideBand,ShieldSet1,10.29,6.86,13.72,0.832,HOLD
+Rigid,SideBand,ShieldSet2,6.86,0.0,13.72,24.7478,HOLD
+Rigid,SideBand,ShieldSet3,9.82,5.92,13.72,15.7471,HOLD
+Rigid,SideBand,PoleFrame,0.7844,0.0,1.5687,0.7656,HOLD
+Rigid,SideBand,PolePanel,4.1599,2.7827,5.537,0.1728,HOLD
+Rigid,SideBand,DCP_Ring,3.7264,0.0,7.4527,5.0445,HOLD
+Rigid,SideBand,DCN_Ring,3.7264,0.0,7.4527,20.9582,HOLD
+Rigid,OutputGrip,SwitchWall,6.6,0.0,13.2,0.231,HOLD
+Rigid,Slip2,NTS_HandleEnds,10.4406,9.6375,11.2437,0.0759,HOLD

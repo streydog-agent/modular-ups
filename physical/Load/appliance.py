@@ -5,7 +5,15 @@ separate GFCI icon establishes a different pin clocking from the US drawing.
 The suffix-specific outlets and depths are receiving gauges, not vendor CAD.
 """
 from loadkit import *
-from cord import ACX,DCX,OEMY,GFCIZ,PLUG_P
+
+# Cold appliance datum. Deployed in the same axes, 196 farther from S01.
+DCX=-96.75
+ACX=DCX-210.
+OEMY=133.5
+GFCIZ=31.8
+FACE_Y=103.5
+ACF=ACX-2.4
+OEM_MOVE=-196.*X
 
 OEMBASE=GFCIZ-27.5
 OEMTOP=OEMBASE+55
@@ -19,7 +27,6 @@ SWITCH=V(DCX,95.15,42.65)
 RC_X=ACX-4.8
 RC_Y=180.3049
 RC_Z=15.6256
-ACF=PLUG_P.x
 SPARE=147.5
 BUTTON_Y=125.5
 BUTTON_Z=(37.8,25.8)
@@ -83,7 +90,7 @@ def case(m):
             body=bore(body,block(ACX+5,y-.82,OEMTOP-1.5,DCX-5,y+.82,OEMTOP+.2))
     faces=[run(ACX,6),run(DCX-6,6)]
     relief=[]
-    for y in [SPARE,PLUG_P.y]:
+    for y in [SPARE,FACE_Y]:
         for w,t in [(-6.35,8.1),(6.35,6.6)]:
             relief.append(block(ACF-.1,y+3.175-t/2,GFCIZ+w-1.2,
                                 ACF+18.,y+3.175+t/2,GFCIZ+w+1.2))
@@ -168,7 +175,7 @@ def dc(m):
     seat=bore(seat,*ports)
     add_oem(m,'FG','Chassis clamp · Ø8 inlet, vertical screw',seat,STEEL)
     add_oem(m,'FG_Screw','Factory clamp fastener · threaded reach gauge',
-            screw(6,FG-6*X+4.2*Z,-2.6*Z,head=6.,h=2.8,hexsize=3),TIN)
+            screw(6,FG-6*X+4.2*Z,-5.84*Z,head=6.,h=2.8,hexsize=3),TIN)
 
 def remote(m):
     """Retain the complete JST XH plug on the isolated two-pin input."""
@@ -201,11 +208,3 @@ def oem():
     dc(m)
     remote(m)
     return m
-
-if __name__=='__main__':
-    from cord import stowed
-    from dock import populated
-    unit=oem()
-    unit.check()
-    print('Dock overlap',list(unit.collisions(populated())))
-    print('Cord overlap',list(unit.collisions(stowed())))

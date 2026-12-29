@@ -4,7 +4,6 @@ from formed import Native,put
 from sheet import Plate,Channel
 from leads import Run
 import carrier
-import braces
 
 TARGET=HERE/'Load.FCStd'
 COLOURS=HERE/'InverterColours.csv'
@@ -14,23 +13,22 @@ FEATURES=(
     ('Deployment','Active',0,'0 packed    1 deployed'),
     ('Panel skins','Closed',1,'0 hide service covers'),
     ('Board','PCB',1,'0 hide the populated carrier'),
-    ('Display tools','ShowTools',0,'1 shows the two loose case hooks'),
-    ('Cord hardware','Cords',1,'0 hide the interchangeable snapshots'),
-    ('Service motion','Lift', '0 mm','0 to 50 mm for cover study only'),
+    ('Moving harness','Routes',1,'0 hide DC and remote wire groups'),
+    ('Pole face','Withdraw','0 mm','0 to 28 mm deployed service access'),
 )
 ROW={a:'B'+str(i) for i,(_,a,v,n) in enumerate(FEATURES,2)}
 CHARTS={'LoadAdapter':'01   Dock and control harness','LoadOEM':'02   Inverter and protective bed',
-        'LoadBranch':'03   Breaker and pressure grips','LoadStored':'04   Travel wiring and guards',
-        'LoadExpanded':'05   Deployed wiring and guards','LoadParking':'06   Parking plate',
-        'Inverter':'07   Populated carrier','Interface':'08   Station joint references',
-        'Guard':'09   Packed joint covers','Mated':'10   Mated bracket','Braces':'11   Case tools'}
-VISIBLE={'LoadStored':'Review.Active == 0 ? Review.Cords : 0',
-         'LoadExpanded':'Review.Active == 1 ? Review.Cords : 0',
+        'LoadStored':'03   Travel wiring and rocker flap',
+        'LoadExpanded':'04   Deployed wiring and rocker flap','LoadParking':'05   Parking plate',
+        'Inverter':'06   Populated carrier','Interface':'07   Station joint references',
+        'Guard':'08   Packed joint covers','Mated':'09   Mated bracket'}
+VISIBLE={'LoadStored':'Review.Active == 0 ? Review.Routes : 0',
+         'LoadExpanded':'Review.Active == 1 ? Review.Routes : 0',
          'LoadParking':'1 - Review.Active','Inverter':'Review.PCB',
-         'Guard':'1 - Review.Active','Mated':'Review.Active','Braces':'Review.ShowTools'}
-COVER=('QLid','QWell','GuardGuide','GuardStop','QShutter')
-PANELS=('FrontStop','SideBand','DockRoof','FrontBand','FuseBlank','PolePanel','SwitchDoor')
-OFFSETS={'LoadOEM':OEM_MOVE,'LoadBranch':BRANCH_MOVE}
+         'Guard':'1 - Review.Active','Mated':'Review.Active'}
+COVER=('ShieldSet','PolePanel')
+PANELS=('FrontStop','SideBand','DockRoof','FrontBand','FuseBlank')
+OFFSETS={'LoadOEM':OEM_MOVE}
 
 def tone(code):
     return tuple(int(code[i:i+2],16)/255. for i in (0,2,4))
@@ -78,7 +76,7 @@ def tab(doc,title,tag,data):
 
 def stockparts(items):
     return [p for unit in items.values() for p in unit.items.values()
-            if isinstance(p.native,(Plate,Channel)) and p.ref!='Transfer']
+            if isinstance(p.native,(Plate,Channel))]
 
 def aliases(p):
     a=p.native.m
@@ -137,10 +135,9 @@ def build():
           'Inverter PCB',origin='Inverter/Inverter.step')
     items['Inverter']=b
     items.update(interface())
-    items['Braces']=braces.packed()
     configure()
     d=App.newDocument('LoadEnd')
-    d.Label='Distributed 450   /   load and branch   /   HOLD'
+    d.Label='Distributed 450   /   inverter and dock   /   HOLD'
     tab(d,'00   •   Display and posture','Review',FEATURES)
     tab(d,'00   •   Nominal metalwork','Stock',sheetdata(items))
     d.recompute()
@@ -152,20 +149,19 @@ def build():
         if name in VISIBLE:pending.append((g,VISIBLE[name]))
         if name in OFFSETS:
             g.setExpression('Placement.Base.x',mm(OFFSETS[name].x)+' mm * Review.Active')
-        if name=='Braces':g.Placement=App.Placement(V(-355,234,0),App.Rotation())
         groups={}
         for p in unit.items.values():
             role=p.group
             if p.ref in PANELS:role='Service panels'
-            if p.ref.startswith(COVER):role='Branch cover'
+            if p.ref.startswith(COVER):role='Pole cover'
             if role not in groups:
                 groups[role]=part(d,g,'Assembly',role)
-                if role in ('Service panels','Branch cover'):
+                if role in ('Service panels','Pole cover'):
                     pending.append((groups[role],'Review.Closed'))
-                    if role=='Branch cover':
-                        groups[role].setExpression('Placement.Base.z','Review.Lift')
+                    if role=='Pole cover':
+                        groups[role].setExpression('Placement.Base.x','Review.Active * Review.Withdraw')
             h=groups[role]
-            if isinstance(p.native,(Channel,Plate)) and p.ref!='Transfer':
+            if isinstance(p.native,(Channel,Plate)):
                 maker=Native(d,h,p)
                 a,r=aliases(p)
                 maker.gauge='Stock.'+a

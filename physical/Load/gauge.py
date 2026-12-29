@@ -3,7 +3,7 @@ from drawing import *
 
 def sheet():
     b=Book('Intake.pdf','148GFCI receiving overlay',297.,210.,'LD-G','Receiving')
-    b.heading('148GFCI   /   intake and plug seat',
+    b.heading('148GFCI   /   factory receptacles',
               'Look into the AC end along +X. In this view +Y runs left and +Z runs up. Refer dimensions to the right flange edge B and lower flange face A.',
               '1 : 1   /   A4 LANDSCAPE')
     x0=26.
@@ -22,15 +22,9 @@ def sheet():
             b.cross(cx,cy,1.20,GREY)
     xg,yg=f(158.5,14.95)
     b.box(xg,yg,68.,33.70,None,LINE,.15,3.8)
-    for y,name in ((103.5,'J9301'),(147.5,'SPARE')):
+    for y,name in ((103.5,'R'),(147.5,'L')):
         x,z=f(y,center)
-        if y==103.5:
-            b.circle(x,z,19.48,None,PETROL,.20)
-            b.circle(x,z,19.98,None,RED,.12,[.6,.55])
-            b.line(x+13.,z,x+31.,z,PETROL,.34)
-            b.arrow(x+31.,z,180.,2.6)
-            b.text(x+25.,z+1.45,'EXIT',6.4,'Bold',PETROL,'center')
-        else:b.circle(x,z,19.48,None,GREY,.15,[1.,1.4])
+        b.circle(x,z,19.,None,PETROL,.15,[1.,1.4])
         b.text(x,z+11.,name,7.6,'Bold',INK,'center')
         for dz,w in [(-6.35,8.1),(6.35,6.6)]:
             b.box(x-3.175-w/2,z+dz-1.2,w,2.4,None,INK,.22)
@@ -48,7 +42,7 @@ def sheet():
         x,w=f(180.3049,z)
         b.circle(x,w,2.25,None,GREY,.12)
     for s in rows('Intake.csv'):
-        if s['Port']!='Transfer':continue
+        if s['Port']!='R':continue
         x,z=f(float(s['CapY2']),float(s['CapZ']))
         focus=s['Slit'] in ('A2','A8')
         b.box(x-1.25,z-1.25,10.50,2.50,None,RED if focus else INK,.18,1.25)
@@ -64,8 +58,8 @@ def sheet():
     for x,t in [(237.,'FROM B'),(263.,'ABOVE A'),(282.,'SIZE')]:
         b.text(x,156.,t,7.5,'Bold',GREY,'right')
     for i,(label,y,z,w) in enumerate([
-        ('Duplex transfer centre',35.,27.5,'Ø38.96'),
-        ('Spare centre',79.,27.5,'closed'),
+        ('Right access gauge',35.,27.5,'Ø38.00'),
+        ('Left access gauge',79.,27.5,'Ø38.00'),
         ('TEST / RESET axis',57.,'33.5 / 21.5','8 × 9'),
         ('A1   lower row first cap',21.95,6.75,'Ø2.50'),
         ('A7   upper row first cap',21.72,48.25,'Ø2.50'),
@@ -78,8 +72,8 @@ def sheet():
         for x,t in [(237.,y),(263.,z),(282.,w)]:b.text(x,py,t,7.8,'Mono',DEEP,'right')
     b.paragraph(174.,95.,108.,'Each row uses six slots at 12.00 pitch. Cap centres are 8.00 apart. The far row edge is not a tooling datum.',8.9,4.1,colour=GREY)
     b.box(14.,56.,269.,19.,NOTE)
-    b.text(18.,68.3,'PROJECTED MARGIN     +0.020 nominal     /     0.480 shortfall after a 0.50 trial stack',11.,'Bold',RED)
-    b.text(18.,61.,'Solid green shows the smooth barrel. Dashed red includes the trial stack. A2 and A8 control. The Leviton STEP clears the thin slot faces by 3.233 in 3D.',9.1,'Plain',INK,limit=259.)
+    b.text(18.,68.3,'FACTORY PROFILE     /     VERIFY THE EXACT SUFFIX BEFORE ACCEPTING THIS LAYOUT',11.,'Bold',RED)
+    b.text(18.,61.,'Dashed circles show clear approach gauges. A2 and A8 leave 0.50 in straight projection. An unobstructed approach does not establish ventilation compliance.',9.1,'Plain',INK,limit=259.)
     b.text(14.,48.,'Calibration at 100% actual size',10.4,'Bold',DEEP)
     b.line(17.,33.,117.,33.,INK,.25)
     for j in range(11):
@@ -88,8 +82,8 @@ def sheet():
     b.text(67.,25.,'100.00 mm',8.5,'Mono',INK,'center')
     b.text(14.,17.,'Check 130 horizontal and 55 vertical independently.',8.4,'Plain',GREY)
     b.text(137.,48.,'Unpowered optical comparison only',10.4,'Bold',DEEP)
-    y=b.paragraph(137.,41.,146.,'Register A and B to a calibrated scan of the unmodified 148GFCI. Confirm slot count, face projection, earth side, buttons and clocking with the received plug. Never insert a template. Use measured data for acceptance.',9.1,4.0)
-    b.paragraph(137.,y-1.,146.,'See Inspection.md and Intake.csv. Require actual mated geometry and manufacturer acceptance of both vent paths. Keep over 150 at each end.',9.1,4.,'Bold',PETROL)
+    y=b.paragraph(137.,41.,146.,'Register A and B to a calibrated scan of the unmodified 148GFCI. Confirm slot count, face projection, earth side, buttons and RC alignment. Never insert a template. Use measured data for acceptance.',9.1,4.0)
+    b.paragraph(137.,y-1.,146.,'See Inspection.md and Intake.csv. Require actual geometry and manufacturer acceptance of both vent paths. Keep over 150 at each end.',9.1,4.,'Bold',PETROL)
     b.end('Dimensions in mm   /   Compare on screen or a verified 1 : 1 print   /   No build authority')
     b.close()
 

@@ -93,7 +93,7 @@ BOARD=PHYSICAL/'Inverter'
 SEAT='Seat switch'
 LOCK='Lock switch'
 C4='Signal carrier'
-LIMITS=(-403.5,59.,0.,11.7,200.5,86.7)
+LIMITS=(-332.00,59.,0.,11.7,200.5,86.7)
 
 def station(packed):
     names=['INV','INVlock']
@@ -113,7 +113,7 @@ def station(packed):
             assert max(abs(a-b) for a,b in zip(bounds(piece),demand))<.002,(name,p['Instance'],bounds(piece),demand)
             result.add(name+'_'+p['Instance'],p['Description'],piece,p['RGB'],p['Material'],
                        'Station export',p['Part'],role=p['Motion'],origin='Station/Exchange/'+name+'.step',
-                       note='Count on Station only')
+                       note='Station register, charge INV set once to load')
         assert i==len(seq)
     return result
 

@@ -1,7 +1,6 @@
 """Physical singles. Reconcile each continuous piece with the C4 harness ledger."""
 from small import *
 from remote import rc,loop
-from cord import OEM_MOVE
 
 RESISTANCE={24:25.,20:10.6,12:1.75,10:1.15}  # nominal ohms / kft
 J_MM=304800.
@@ -78,10 +77,8 @@ if __name__=='__main__':
         from earth import earth
         from remote import guide,xh_lock
         from appliance_base import bed
-        from outlet import face
-        from cord import stowed
-        a=populated().merge(station(True)).merge(bed()).merge(face()).merge(oem())
-        a.merge(stowed()).merge(earth(True)).merge(guide()).merge(xh_lock()).merge(rings())
+        a=populated().merge(station(True)).merge(bed()).merge(oem())
+        a.merge(earth()).merge(guide()).merge(xh_lock()).merge(rings())
         assert c.check()==([],[]),c.name
         assert not deep(c)[1]
         bad=list(c.collisions(a))

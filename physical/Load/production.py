@@ -7,15 +7,12 @@ from load_exchange import *
 from sheet import Plate,Channel
 from math import degrees
 from collections import defaultdict
-from plug_lock import PARK_FRAME
-import braces
 
 BLANK='Part Instance Qty Material Profile Thickness_mm Width_mm Height_mm Area_mm2 Loops Origin_XYZ U V W Note State'
 BEND='Part Stroke Side Direction Angle_deg Thickness_mm Radius_mm Kfactor Vdie_mm BA_mm BD_mm X_mm Y0_mm Y1_mm FormedOD_mm State'
 PIERCE='Part Feature Location X_mm Y_mm Diameter_mm Stage Counter_mm Depth_mm Entry State'
 CUT='Part Loop Contour Kind X1 Y1 X2 Y2 Cx Cy Radius Start_deg Sweep_deg State'
 MID='Plate dimensions include finish. Cut outside nominal, dress to net in fixture.'
-TX='Transfer'
 BASE_CSV={'Stock.csv':BLANK,'Brake.csv':BEND,'Pierce.csv':PIERCE,'Profiles.csv':CUT}
 
 def xyz(shape,basis):
@@ -30,15 +27,7 @@ def profile(p):
     native=p.native
     if isinstance(native,(Plate,Channel)):
         basis=native.basis
-        if p.ref==TX:
-            q=transform_point(basis[0],PARK_FRAME)
-            basis=(q,*PARK_FRAME[1:])
         return native.blank,basis,native.t
-    if p.ref=='OutputPad':
-        f=max((f for f in p.shape.Faces if isinstance(f.Surface,Part.Plane)),key=lambda f:f.Area)
-        normal=-f.normalAt(0,0)
-        u=normal.cross(Y).normalize()
-        return cyl(28.,O,.24*Z),(f.CenterOfMass,u,normal.cross(u),normal),.24
     size=bounds(p.shape)
     d=[size[i+3]-size[i] for i in range(3)]
     n=d.index(min(d))
@@ -52,8 +41,7 @@ def face(shape,t,p):
     assert abs(b[2])<1e-5 and abs(b[5]-t)<1e-5,(p.ref,b,t)
     at=max((q for q in shape.Faces if isinstance(q.Surface,Part.Plane)
                and abs(q.CenterOfMass.z-t)<1.e-5),key=lambda f:f.Area)
-    if p.ref!=TX:
-        assert abs(shape.Volume-at.Area*t)<.0005,(p.ref,shape.Volume,at.Area*t)
+    assert abs(shape.Volume-at.Area*t)<.0005,(p.ref,shape.Volume,at.Area*t)
     return at
 
 def value(x):
@@ -84,18 +72,10 @@ def contour(part,f,o):
 
 def notes(p):
     by={'Bed':'4 recesses on W side. Countersinks in datum face before welding.',
-        'QGrip':'Fold DOWN. Drill after forming with both cross ties.',
-        'QLid':'Install two closed sockets and two backed eyes after piercing.',
-        'QSide2':'Round jacket relief and earth hole. Dress both perimeters.',
         'Plinth':'Drill two through bores in right wall after forming.',
-        'Bail':'Single brake. Weld pin eyes and tab in checker.',
         'DockRoof':'Machine 90 degree seats from W side in keyed backing jig.',
-        'StudShelf':'Weld studs before closing shell. Protect both seat faces.',
         'DockSole':'Clearance under Micro-Fit clip. Do not break left web.',
-        'Transfer':'Route flat. Pocket both returns from datum face.',
-        'AntiTip1':'Routed G10 service hook. Seal both faces and cut edges.',
-        'Mask':'Clear dielectric. No added copper, ink or metal.',
-        'PEInsert1':'Roll direction along length. Break edges flush before casting.'}
+        'Mask':'Clear dielectric. No added copper, ink or metal.'}
     if p.ref in by:return by[p.ref]
     if p.material in (SS,CASE):return MID
     return 'Include adhesive within fitted thickness. Check dielectric rating.'
@@ -107,8 +87,7 @@ def register(data,p,qty):
     x,y,_,x1,y1,_=bounds(f)
     o=V(x,y,0.)
     start=transform_point(o,basis)
-    kind=('Metal' if p.material in (SS,CASE,'301 1/2 hard') else
-          'Route' if p.ref in (TX,'AntiTip1') else 'Knife')
+    kind=('Metal' if p.material in (SS,CASE,'301 1/2 hard') else 'Knife')
     data['Stock.csv'].append((part,p.ref,qty,p.material,kind,mm(t),mm(x1-x),mm(y1-y),
                               value(f.Area),len(f.Wires),pstr(start),*(pstr(a) for a in basis[1:]),notes(p),HOLD))
     data['Profiles.csv']+=list(contour(part,f,o))
@@ -121,10 +100,7 @@ def register(data,p,qty):
                        mm(b.y1-y),mm(b.gauge),HOLD))
     for h in s.holes:
         stage={'post':'Drill after form','laser':'In CUT','sink':'In CUT'}[h.stage]
-        if p.ref==TX and h.function=='Return pin':
-            counter,depth=8.70,1.45
-        else:
-            counter,depth=h.countersink,0.
+        counter,depth=h.countersink,0.
         side='W side' if p.ref=='DockRoof' else ('Outside' if h.location=='wall' else 'Datum')
         data['Pierce.csv'].append((part,h.function,h.location,mm(h.a-x),mm(h.b-y),
                       mm(h.diameter),stage,mm(counter),mm(depth),side,HOLD))
@@ -137,10 +113,10 @@ def register(data,p,qty):
 def production(units,save=False):
     data={k:[] for k in BASE_CSV}
     jobs=defaultdict(list)
-    for m in (*units.values(),braces.packed()):
+    for m in units.values():
         if m.name=='LoadExpanded':continue
         for p in m.items.values():
-            if p.process.startswith('laser') or p.part in ('LD-41','LD-105'):
+            if p.process.startswith('laser'):
                 jobs[p.part].append(p)
     for part,group in sorted(jobs.items()):
         assert len(set(round(p.shape.Volume,4) for p in group))==1,part

@@ -4,13 +4,13 @@ Run with Debian FreeCAD 1.0. Temporary STEP expansion never writes into
 the PCB or Station tree. A fresh write refreshes only Load/Exchange.
 """
 from loadkit import *
-from cord import OEM_MOVE,BRANCH_MOVE
+from appliance import OEM_MOVE
 from tempfile import TemporaryDirectory
 import gzip
 import hashlib
 
 FOLDER=HERE/'Exchange'
-CORE_LIST=('LoadAdapter','LoadParking','LoadOEM','LoadBranch','LoadStored','LoadExpanded')
+CORE_LIST=('LoadAdapter','LoadParking','LoadOEM','LoadStored','LoadExpanded')
 POSE_COLS='Posture Frame Owner Instance Component Path X Y Z Ux Uy Uz Vx Vy Vz Wx Wy Wz Quantity Note State'
 PART_COLS='Assembly Group Instance Part Description Material Process Solids Volume_mm3 X0_mm Y0_mm Z0_mm X1_mm Y1_mm Z1_mm RGB Source Motion Note State'
 STATS='Component Path Entries Solids Volume_mm3 MinX MinY MinZ MaxX MaxY MaxZ Bytes SHA256 State'
@@ -21,12 +21,8 @@ def inventory():
     # Import the parametric builders only when checking the source design.
     from dock import populated
     from interlocks import parking
-    from branch_fit import branch
-    from cord import stowed,deployed
     from earth import earth
-    from outlet import gate,guard,PULL,oem
-    from plug_lock import keeper,parkwell
-    from collar import cradle
+    from appliance import oem
     from appliance_base import bed
     from dock_frame import body as plinth
     from protect import door,shields
@@ -34,25 +30,16 @@ def inventory():
     from remote import guide,xh_lock
     from feed import rings
     from suspend import retention
-    from foot import foot,ANGLE as TRAVEL
-    from bridle import retain,lower
     a=populated(False).merge(fixed_control()).merge(plinth())
     board=a.items.pop('Inverter')
     assert board.origin.startswith('Inverter/')
-    body=Model('Appliance').merge(oem()).merge(guard()).merge(bed())
+    body=Model('Appliance').merge(oem()).merge(bed()).merge(earth())
     body.merge(shields()).merge(rings()).merge(xh_lock()).merge(guide())
-    body.merge(retain()).merge(lower())
-    q=branch().merge(parkwell()).merge(cradle())
-    stored=stowed().merge(earth(True)).merge(keeper(True)).merge(gate())
-    opened=deployed().merge(earth(False)).merge(keeper(False),v=OEM_MOVE)
-    opened.merge(gate(PULL,180.),v=OEM_MOVE)
-    stored.merge(variable(0.)).merge(door())
-    opened.merge(variable(-OEM_MOVE.x)).merge(door(),v=OEM_MOVE)
-    stored.merge(foot())
-    opened.merge(foot(TRAVEL),v=BRANCH_MOVE)
+    stored=variable(0.).merge(door())
+    opened=variable(-OEM_MOVE.x).merge(door(),v=OEM_MOVE)
     a.merge(retention(Model('Passage').merge(a).merge(stored)))
     assert set(stored.items)==set(opened.items)
-    result=dict(zip(CORE_LIST,(a,parking(),body,q,stored,opened),strict=True))
+    result=dict(zip(CORE_LIST,(a,parking(),body,stored,opened),strict=True))
     for name,kit in result.items():
         kit.name=name
         count,issues=deep(kit)
@@ -74,10 +61,9 @@ def poses():
                     *[round(q,10)+0. for v in transform for q in v],1,note,HOLD)
         yield component('LoadAdapter',note='Interlocks and carrier support in S01 frame')
         yield component('Inverter',C4FRAME,note='Actual populated PCB. Include once.')
-        yield component('LoadOEM',(O if cold else OEM_MOVE,X,Y,Z),note='Intact appliance, base and fixed shield')
-        yield component('LoadBranch',(O if cold else BRANCH_MOVE,X,Y,Z),note='Breaker, grip, parking sleeves and shelf')
+        yield component('LoadOEM',(O if cold else OEM_MOVE,X,Y,Z),note='Intact appliance, frame bond, bed, DC guards and J402 keeper')
         yield component('LoadStored' if cold else 'LoadExpanded',
-                        note='One pose of same moving items. AC, PE, DC, RC, both shutters and retention.')
+                        note='One pose of the four rolling DC and RC leads and rocker flap.')
         yield component('LoadParking',position='Load' if cold else 'UnusedCovers',
                         note='Stowage bracket follows INVguard')
         if cold:
@@ -105,12 +91,11 @@ def scenecheck(parts):
         if cold:
             assert all(a>=f-.0001 and j<=g+.0001 for a,j,f,g in zip(b,b[3:],LIMITS,LIMITS[3:])),b
         else:
-            from clocking import slots,lamps,dcvent
-            from mouth_fit import touch
+            from inspection import slots,lamps,dcvent,touch,buttons,mouths
             other=Model('Air corridors')
             other.items={k:p for k,p in m.items.items()
                          if not k.startswith('NTS_') and k!='INV90001'}
-            for p in (slots(),lamps(),dcvent()):
+            for p in (slots(),lamps(),dcvent(),buttons(),mouths()):
                 hit=touch(other,shift(p,OEM_MOVE))
                 assert not hit,hit
 

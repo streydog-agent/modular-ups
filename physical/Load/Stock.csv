@@ -1,0 +1,29 @@
+Part,Instance,Qty,Material,Profile,Thickness_mm,Width_mm,Height_mm,Area_mm2,Loops,Origin_XYZ,U,V,W,Note,State
+LD-06,Mask,1,PC FR clear 0.24,Knife,0.24,30.2,76.6,2290.63770104,3,0.1 168.8 9,0 1 0,0 0 1,1 0 0,"Clear dielectric. No added copper, ink or metal.",HOLD
+LD-11,OperatorPanel,1,304 SS,Metal,1.5,52,30.9,1088.59793019,2,-93.2 100.75 13,0 0 1,1 0 0,0 1 0,"Plate dimensions include finish. Cut outside nominal, dress to net in fixture.",HOLD
+LD-12,FusePanel,1,304 SS,Metal,1.5,25.8,33.8,654.30662281,6,-96.3 64.5 60,0 0 1,1 0 0,0 1 0,"Plate dimensions include finish. Cut outside nominal, dress to net in fixture.",HOLD
+LD-13,DockSole,1,304 SS,Metal,2,11.3,89.5,958.75840946,5,-12 79 57.5,1 0 0,0 1 0,0 0 1,Clearance under Micro-Fit clip. Do not break left web.,HOLD
+LD-60,Bed,1,5052-H32,Metal,3,217.8,133,28867.42239591,5,-312 67 1.3,1 0 0,0 1 0,0 0 1,4 recesses on W side. Countersinks in datum face before welding.,HOLD
+LD-61,Foot1,2,VMQ + adhesive .80,Knife,0.8,166,12,1986.63495408,1,-285 99.5 0.5,1 0 0,0 1 0,0 0 1,Include adhesive within fitted thickness. Check dielectric rating.,HOLD
+LD-65,RCWall,2,FR PC 0.40,Knife,0.4,48.15,204,9822.6,1,-294 197.58 12.3,0 0 1,1 0 0,0 1 0,Include adhesive within fitted thickness. Check dielectric rating.,HOLD
+LD-66,RCWeb1,2,FR PC 0.88,Knife,0.88,204,1.88,383.52,1,-294 197.98 12.3,1 0 0,0 1 0,0 0 1,Include adhesive within fitted thickness. Check dielectric rating.,HOLD
+LD-67,RCTape1,2,dielectric adhesive 0.08,Knife,0.08,35.15,13.5,474.525,1,-268.5 197.5 12.55,0 0 1,1 0 0,0 1 0,Include adhesive within fitted thickness. Check dielectric rating.,HOLD
+LD-70,Plinth,1,304 SS,Metal,0.8,113.1659,124,12100.17518948,1,-92.5 61 0,1 0 0,0 1 0,0 0 1,Drill two through bores in right wall after forming.,HOLD
+LD-71,LowerDeck,1,304 SS,Metal,0.8,47.5,134,3988.75,2,-61.5 61 0.5,1 0 0,0 1 0,0 0 1,"Plate dimensions include finish. Cut outside nominal, dress to net in fixture.",HOLD
+LD-73,Web1,1,304 SS,Metal,1,16,78.7,1259.2,1,-89.8 126 1.3,0 1 0,0 0 1,1 0 0,"Plate dimensions include finish. Cut outside nominal, dress to net in fixture.",HOLD
+LD-74,Web2,1,304 SS,Metal,1,14,78.7,1101.8,1,-71 127 1.3,0 1 0,0 0 1,1 0 0,"Plate dimensions include finish. Cut outside nominal, dress to net in fixture.",HOLD
+LD-75,Web3,1,304 SS,Metal,1,11.2,78.7,881.44,1,-71 163 1.3,0 1 0,0 0 1,1 0 0,"Plate dimensions include finish. Cut outside nominal, dress to net in fixture.",HOLD
+LD-76,Beam1,1,304 SS,Metal,1,35,16,560,1,-89.8 142 64,0 1 0,0 0 1,1 0 0,"Plate dimensions include finish. Cut outside nominal, dress to net in fixture.",HOLD
+LD-77,Beam2,1,304 SS,Metal,1,22,16,352,1,-71 141 64,0 1 0,0 0 1,1 0 0,"Plate dimensions include finish. Cut outside nominal, dress to net in fixture.",HOLD
+LD-78,Beam3,1,304 SS,Metal,1,2.8,16,44.8,1,-71 174.2 64,0 1 0,0 0 1,1 0 0,"Plate dimensions include finish. Cut outside nominal, dress to net in fixture.",HOLD
+LD-79,RailStem,1,304 SS,Metal,2,52,56.2,2856.03385519,3,-17.75 85 1.3,0 1 0,0 0 1,1 0 0,"Plate dimensions include finish. Cut outside nominal, dress to net in fixture.",HOLD
+LD-80,RailWing,1,304 SS,Metal,2,5.75,52,299,1,-17.75 85 57.5,1 0 0,0 1 0,0 0 1,"Plate dimensions include finish. Cut outside nominal, dress to net in fixture.",HOLD
+LD-81,RailPost,1,304 SS,Metal,2,14,18.95,265.3,1,-17.75 99 59.5,0 1 0,0 0 1,1 0 0,"Plate dimensions include finish. Cut outside nominal, dress to net in fixture.",HOLD
+LD-83,DockRoof,1,304 SS,Metal,0.8,82.3,124,7941.64900723,8,-93.3 61 84.45,1 0 0,0 1 0,0 0 1,Machine 90 degree seats from W side in keyed backing jig.,HOLD
+LD-84,FrontStop,1,304 SS,Metal,0.8,83.15,35.85,2774.1275,1,-61.5 61 1.3,0 0 1,1 0 0,0 1 0,"Plate dimensions include finish. Cut outside nominal, dress to net in fixture.",HOLD
+LD-85,SideBand,1,304 SS,Metal,0.8,77.8,83.15,2787.8269276,2,-93.3 107.2 1.3,0 1 0,0 0 1,1 0 0,"Plate dimensions include finish. Cut outside nominal, dress to net in fixture.",HOLD
+LD-85F,FrontBand,1,304 SS,Metal,0.8,30.25,24.45,739.6125,1,-93.3 70.5 60,0 1 0,0 0 1,1 0 0,"Plate dimensions include finish. Cut outside nominal, dress to net in fixture.",HOLD
+LD-88,FuseBlank,1,304 SS,Metal,0.8,23.8,33.8,803.20389342,1,-96.3 59.3 61.6,0 0 1,1 0 0,0 1 0,"Plate dimensions include finish. Cut outside nominal, dress to net in fixture.",HOLD
+LD-95,PolePlinth,1,5052-H32,Metal,1.5,22.2,40.5,896.3187602,1,-102.7 145 4.3,1 0 0,0 1 0,0 0 1,"Plate dimensions include finish. Cut outside nominal, dress to net in fixture.",HOLD
+LD-99,RockerPlinth,1,5052-H32,Metal,1.5,20.7,24.25,499.1937602,1,-102.7 82 4.3,1 0 0,0 1 0,0 0 1,"Plate dimensions include finish. Cut outside nominal, dress to net in fixture.",HOLD
+PL-01,Bond1,4,Dielectric PSA film 0.14,Knife,0.14,4.4,4.4,9.04778684,2,-0.04 176.8 77.8,0 1 0,0 0 1,1 0 0,Include adhesive within fitted thickness. Check dielectric rating.,HOLD

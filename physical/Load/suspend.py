@@ -53,7 +53,7 @@ def glands(m,a):
         d=bore(d,*gauge(a,*vias))
         m.add(label,'Split strain relief · '+', '.join(vias),d,SKIRT,CAST,FR_POT,
               'LD-'+str(n),note='Fitted at 2–4% local jacket squeeze. Verify approved interface and holding force.')
-    # Pot the branch and FEC lap separately. Preserve the removable fuse
+    # Pot the tap and FEC lap separately. Preserve the removable fuse
     # path inside the socket with the full shank as a hard keepout.
     tee=block(-44.,130.85,68.65,-25.25,138.70,74.35)
     tee=bore(tee,*gauge(a,'P2','DCN','P2Lap'))
@@ -71,8 +71,7 @@ def glands(m,a):
 
 def sleeve(m):
     from feed import fixed
-    # Permanent lengths on the stationary pair where the AC cable passes
-    # overhead during packing. Keep the sleeves behind the outlet saddle.
+    # Fixed wear sleeves guard the two exit tangencies at the saddle.
     for i,name in enumerate(('DCP','DCN'),1):
         a=fixed(name)
         d=NOMINAL[10][1]

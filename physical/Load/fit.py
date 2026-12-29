@@ -1,8 +1,6 @@
-"""Fit and motion checks for the load-end purchased equipment and elbows."""
+"""Stop and optional vendor overlay. Common US body datums only."""
 from loadkit import *
 from appliance import oem,OEMBASE,OEMTOP,ACX,DCX,OEMY,VENT_X
-from cord import (stowed,deployed,service_end,OEM_MOVE,BRANCH_MOVE,JACKET,
-                  BEND,PARK_FRAME,SOCKET_FRAME)
 from dock import populated,STOP,FEC
 from hashlib import sha256
 
@@ -19,46 +17,10 @@ def swept_control(m):
     print('Stop swept crown to heads',mm(gap))
     assert gap>1.
 
-def apparatus():
-    body=oem()
-    packed=stowed()
-    open_cord=deployed()
-    cold=Model('Parked equipment').merge(body).merge(packed)
-    operating=Model('Open equipment').merge(body,v=OEM_MOVE).merge(open_cord)
-    for part in (body,packed,open_cord):
-        count,problems=deep(part)
-        assert not problems,problems
-        print(part.name,count,'deep checked')
-    assert cold.check()==([],[])
-    assert operating.check()==([],[])
-    dock=populated()
-    for g in (cold,operating):
-        bad=list(g.collisions(dock))
-        assert not bad,bad
-    swept_control(Model('Check').merge(cold).merge(dock))
-    for cable in ('Inlet','Outlet'):
-        parked=packed.items[cable].native
-        open_run=open_cord.items[cable].native
-        assert min(parked.minimum,open_run.minimum)>=BEND-1.e-5
-        assert abs(parked.length-open_run.length)<1.e-4
-        assert (parked.pos+BRANCH_MOVE-open_run.pos).Length<1.e-4
-        assert (open_run.tangent+X).Length<1.e-5
-        print(cable,'mm',mm(parked.length),'R',mm(parked.minimum),
-              'packed grip',pstr(parked.pos),'open grip',pstr(open_run.pos))
-    for p,q,min_d in [('Inlet','Outlet',.85),('NTS_AC','Outlet',.98),
-                      ('J9302','NTS_GFCI',1.),('NTS_HandleEnds','Outlet',2.70)]:
-        gap=cold.items[p].shape.distToShape(cold.items[q].shape)[0]
-        assert gap>min_d
-        print('Gap',p,q,mm(gap))
-    print('Positions',pstr(OEM_MOVE),pstr(BRANCH_MOVE),'outlet shell rear',pstr(service_end()[0]))
-    assert JACKET>=11.07 and JACKET<11.43
-    return cold,operating
-
 def supplied(folder):
     """Optional independent supplier STEP overlay. The US head is NOT a GFCI."""
     expect={'NTS-450US.stp':'546d0f04c02fc63a5e88f025c410d3c2f263139dc0852a22cdc55e41760f8fd6',
-            'ORC8216-M01.STEP':'35bbaa71956c1e32acbcfcae63b65c0e69697c818af4fc070b6e99e847e85d5f',
-            'CATSTD-05269-0CA-M01.STEP':'2e87e4599fe8b51cd9cc836c50eae19ba3b8e3b590248a29c2f0fab22ecc5584'}
+            }
     def read_vendor(name):
         file=folder/name
         assert sha256(file.read_bytes()).hexdigest()==expect[name]
@@ -82,24 +44,14 @@ def supplied(folder):
     actual=Model('Supplier checks')
     for k in [20,21,26,27,28,29,30,31,32,70,74,96,97,112,113,114,115,116,121]:
         actual.add('NTS'+str(k),'US body gauge',solids[k])
-    inlet=read_vendor('ORC8216-M01.STEP')
-    inlet=bore(inlet,block(-50,-50,32.9184,50,50,70))
-    outlet=read_vendor('CATSTD-05269-0CA-M01.STEP')
-    actual.add('J9301','Leviton clamp section',orient(inlet,*PARK_FRAME))
-    actual.add('J9302','Leviton socket section',orient(outlet,*SOCKET_FRAME))
     test=Model('Cabin').merge(populated())
-    cords=stowed()
-    for k in ('Inlet','Outlet'):
-        test.items[k]=cords.items[k]
     bad=list(actual.collisions(test))
     # The purchased parts are a source of external envelopes only. No
     # assertion on self-interference of the vendor's internal assembly.
     assert not bad,bad
-    for p,q in [('J9301','J9302'),('J9302','NTS20'),('J9301','NTS20')]:
-        assert intersection(actual.items[p].shape,actual.items[q].shape)<.001,(p,q)
     print('Supplier body overlay passes. Actual GFCI face, PE and all terminations still on HOLD.')
 
 if __name__=='__main__':
-    apparatus()
+    swept_control(populated())
     if len(sys.argv)==2:
         supplied(Path(sys.argv[1]))

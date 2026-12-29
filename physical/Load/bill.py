@@ -9,10 +9,9 @@ ROOT=Path(__file__).resolve().parent
 SIDES=('INV','INVguard','INVlock','INVrear')
 HOLD='HOLD'
 BASE='LoadAdapter'
-FULL='LoadBranch'
 OEM='LoadOEM'
 BOARD='Inverter/Inverter.step'
-OWNER={'LoadStored':FULL,'LoadParking':BASE,'Braces':'Case tools'}
+OWNER={'LoadStored':OEM,'LoadParking':BASE}
 BILL='Part Description Material Operation Qty Unit Instances Detail State'
 WEIGHT='Budget Assembly Instance Part Count Method Trial_g State'
 NOTE='Class Nominal_g Added_g UpperTrial_g CaseInput_g SpareToTrial_g State'
@@ -65,8 +64,6 @@ def sale(edit):
             cause='SAC305 occupied metal in 20 joint envelopes'
             source='Wiring.md'
             unit='mm3'
-        elif key in ('LD-32L','LD-32R','LD-42C','LD-126'):
-            unit='pair'
         if job=='supplier':
             source='Sources.csv, Hardware.md and Wiring.md'
         yield (key,cause,u['Material'],job,quantity,unit,known(items),source,HOLD)
@@ -83,19 +80,27 @@ def sale(edit):
                items[0]['AWG']+' AWG MPPE','cut and terminate',
                sum(int(r['TrialBlank_mm']) for r in items),'mm',
                wire([r['Piece'] for r in items]),'ControlStock.csv',HOLD)
-    yield ('Alpha 6718 GN/YL','Permanent PE jumper incl. 12 mm trial allowance',
-           '12 AWG MPPE','cut and terminate',706,'mm',wire(['FG']),'AcStock.csv',HOLD)
-    yield ('Southwire 550396','Continuous green with L and N cut only at QF',
-           '12/3 SJEOOW 65/30 class K','prepare after lay trial',1,'run',
-           wire(['OEM_L','OEM_N','LOAD_L','LOAD_N','W90001','Inlet','Outlet','Sleeve1','Sleeve2']),
-           'AcStock.csv, 1784.6879 mm at unity lay plus trim',HOLD)
+    [fg]=load('Bond.csv')
+    yield ('Alpha 6718 GN/YL','Protective frame bond incl. 12 mm trial allowance',
+           '12 AWG MPPE','cut and terminate',int(fg['TrialBlank_mm']),'mm',wire(['FG']),'Bond.csv',HOLD)
     expected={r['Instance'] for r in register
               if not r['Part'].startswith('Included with') or r['Process']=='cut and terminate'}
     assert seen==expected,(seen-expected,expected-seen)
-    yield ('LD-105','Anti-tip service hook','FR4 G10 1.80','route',2,'ea',
-           'AntiTip1 AntiTip2','Load/Flats/LD-105.dxf + Exchange/Braces.step',HOLD)
     yield ('C4','Populated 73 × 28 carrier','FR4','PCB',1,'asm','PCB',
            'Inverter/Assembly.csv and Inverter/README.md',HOLD)
+    # Each physical interface included once. Both station registers must
+    # agree on which mechanical subassemblies are charged to the load.
+    cover={}
+    for source in ('BOM','Takeoff'):
+        q=defaultdict(float)
+        for r in load('../Station/'+source+'.csv'):
+            if not float(r['QtyLoadDock']):continue
+            if source=='Takeoff':assert r['Assembly'] in SIDES,r
+            q[r['Part'],r['Unit']]+=float(r['QtyLoadDock'])
+        cover[source]=q
+    assert cover['BOM']==cover['Takeoff']
+    for unit,count in [('ea',51),('site',4)]:
+        assert sum(c for (_,u),c in q.items() if u==unit)==count
     for step in SIDES:
         yield (step,'Station-built joint, charged once to Load','mixed','subassembly',1,'asm',
                step,'Station/BOM.csv QtyLoadDock and Takeoff.csv',HOLD)
@@ -132,23 +137,17 @@ def weights():
         kind=u['Material']
         if name=='INV90001':
             yield row(1660.,'US packing entry, NTS-450-SPEC. Treat as estimate only.')
-        elif name=='QF90001':
-            yield row(244.,'ABB product record')
         elif item=='D4NS-1BF':
             yield row(106.,'Omron D4NS-1CF approx 96 + 10 g trial')
         elif item in ('ZB4BS844','ZB4BZ009','ZBE102'):
             yield row({'ZB4BS844':73.,'ZB4BZ009':6.,'ZBE102':11.}[item],'Schneider net entry')
-        elif item in ('Included with body','Included with INV90001','Included with QF90001',
+        elif item in ('Included with body','Included with INV90001',
                        'Included with D4NS-1BF','Included with ZBE102','Included with head'):
             yield row(0.,'Within supplier item')
-        elif name in ('Inlet','Outlet','Sleeve1','Sleeve2'):
-            yield row(183.*cc/(3.14159265359*5.60**2),'SJEOOW 183 kg/km, full jacket section only')
-        elif name in ('OEM_L','OEM_N','LOAD_L','LOAD_N','W90001'):
-            yield row(cc*3.55,'Insulated 12 AWG core, trial 3.55 g/cm3')
         elif name in from_wire or name=='FG':
             awg=int(from_wire[name]['AWG']) if name!='FG' else 12
             g={10:54.,12:35.,20:5.9,24:2.8}[awg]
-            length=float(from_wire[name]['Centreline_mm']) if name!='FG' else 693.0316
+            length=float(from_wire[name]['Centreline_mm']) if name!='FG' else float(load('Bond.csv')[0]['Centreline_mm'])
             yield row(length*.001*g,'MPPE/Cu trial '+str(g)+' g/m')
         else:
             d=density(kind)
@@ -161,12 +160,10 @@ def weights():
         assert p,step
         g=sum(density(r['Material'])*float(r['Volume_mm3'])/1000 for r in p)
         yield [BASE,step,step,step,1,'Station exported volumes, same trial densities',round(g,4),HOLD]
-    s=next(r for r in load('Stock.csv') if r['Part']=='LD-105')
-    yield ['Case tools','Braces','AntiTip1 AntiTip2','LD-105',2,'Both laminates, 1.85 g/cm3',
-           round(2.*1.85*1.8*float(s['Area_mm2'])*.001,4),HOLD]
+
 
 def summary(table):
-    for name,test,extra in [(BASE,1600.,40.),(OEM,2600.,45.),(FULL,1400.,45.),('Case tools',None,1.)]:
+    for name,test,extra in [(BASE,1600.,40.),(OEM,2650.,45.)]:
         g=sum(r[-2] for r in table if r[0]==name)
         trial=1.1*g+extra
         yield [name,round(g,1),extra,round(trial,1),test or '',round(test-trial,1) if test else '',HOLD]

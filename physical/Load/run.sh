@@ -19,10 +19,15 @@ case "${1:-check}" in
         /usr/bin/python3 -Bu load_exchange.py --check
         /usr/bin/python3 -Bu load_exchange.py --posed ;;
     geometry) /usr/bin/python3 -Bu load_exchange.py --geometry ;;
-    travel) /usr/bin/python3 -Bu payfit.py ;;
+    travel)
+        /usr/bin/python3 -Bu motion.py
+        /usr/bin/python3 -Bu release_fit.py ;;
     service)
-        /usr/bin/python3 -Bu release_fit.py
-        /usr/bin/python3 -Bu operation.py ;;
+        /usr/bin/python3 -Bu seat.py
+        /usr/bin/python3 -Bu operation.py
+        /usr/bin/python3 -Bu receipt.py
+        /usr/bin/python3 -Bu control.py --fit
+        /usr/bin/python3 -Bu earth.py ;;
     shop)
         /usr/bin/python3 -Bu production.py
         python3 -Bu flats.py

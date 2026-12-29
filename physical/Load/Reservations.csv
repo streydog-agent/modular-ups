@@ -1,20 +1,13 @@
 Posture,Frame,Region,X0_mm,Y0_mm,Z0_mm,X1_mm,Y1_mm,Z1_mm,Basis,Use,State
-Packed,Load,Case exclusion,-403.50,59.00,0.00,11.70,200.50,86.70,Maximum assigned,"Reserve the whole prism. No case, shelf or harness incursions. Include the four INV references only through Poses.",HOLD
-Packed,Load,QF base landing,-402.00,62.00,0.50,-366.40,197.80,0.50,Existing underside,"Flat unpierced steel base. Support the frame on the perimeter. No axial pressure on jack or lever.",HOLD
-Packed,Load,OEM front skid,-285.00,99.50,0.50,-119.00,111.50,0.50,Existing underside,"166 x 12 insulated skid R2.5. Allow corner radii and adhesive.",HOLD
-Packed,Load,OEM rear skid,-285.00,157.50,0.50,-119.00,169.50,0.50,Existing underside,"166 x 12 insulated skid R2.5. Allow corner radii and adhesive.",HOLD
-Packed,Load,Dock reserved landing,-91.00,110.00,0.50,-68.00,182.00,0.50,Pending underside,Keep flat support under this land. Do not pierce or clamp yet.,HOLD
-Packed,Load,Adapter body and folded metal,-98.50,59.20,0.50,-0.50,200.20,86.50,Pending metal maximum,"Substructure, anchor pads, cover and wire pockets. Except registered interface and controls.",HOLD
-Packed,Load,DC and fuse bay,-299.00,100.00,6.00,-14.00,189.00,86.30,Pending wires maximum,"Over OEM at 59.50 to 72.50 where a roof pass is needed. At seats observe exact exit and terminal coordinates.",HOLD
-Packed,Load,Remote channel,-339.00,152.00,5.00,-1.40,200.20,66.00,Pending wires maximum,"Two retained 24 AWG to OEM RC. Rear-post relief Y191.45 Z11.70 to 19.90 and protected edge return.",HOLD
-Packed,Load,Adapter logic and switches,-94.00,99.50,1.80,-1.35,200.20,85.95,Pending wires maximum,"Signal saddles, stop, keys and switch returns. No station-side conductors here.",HOLD
-Packed,Load,PE fold and AC retainers,-366.00,59.10,0.50,-64.00,200.30,86.40,Pending metal maximum,"Segmented insulated saddles, edge containment and retention. The actual equal-length cord and PE paths are in LoadStored.",HOLD
-Deployed,Row,Dock upper cover and adapter,-98.50,59.20,0.50,-0.50,200.20,86.50,Pending metal maximum,"Adapter stays registered. Use only Station deployed INV references. No duplicate rail.",HOLD
-Deployed,Row,DC and remote interconnect,-535.00,99.50,1.80,-1.35,207.00,90.00,Pending wires maximum,"Keep the OEM slot prisms below clear. Separate RC at the rear from P2 and the mains wiring.",HOLD
-Deployed,Row,AC intake lower row,-653.75,89.20,9.80,-502.75,159.70,12.30,Conditional review,"Six slot prisms from US geometry. Absolute minimum 150 plus 1 review allowance. Validate on GFCI suffix.",HOLD
-Deployed,Row,AC intake upper row,-653.75,88.97,51.30,-502.75,159.47,53.80,Conditional review,"Six slot prisms. Leviton husk leaves only 0.02 vertical projected clearance nominal.",HOLD
-Deployed,Row,DC vent,-292.75,107.30,17.60,-141.75,141.90,52.20,Conditional review,"Clear 151 along +X at the central fan. Verify actual inlet and exhaust and all auxiliary vents.",HOLD
-Deployed,Row,Output mating clearance,-820.00,627.00,0.00,-718.49,676.00,48.00,External service space,"Straight hand and cable approach along −X. User load and its cord are outside the kit.",HOLD
-Packed,Load,Stop no contact,-98.35,59.00,19.00,-58.35,101.00,59.00,Contact exclusion,"Crown starts at Y61.25. No strap or cushion across the mushroom.",HOLD
-Packed,Load,Fuse no contact,-92.00,59.00,60.00,-67.00,105.00,85.90,Contact exclusion,"FEC cap starts at Y60.50. Keep physical access inhibited.",HOLD
-Deployed,Row,Fuse withdrawal,-91.50,-37.50,62.00,-67.50,64.50,86.00,Tool exclusion,"24 diameter by 102 service gauge. No live fuse access or authorization.",HOLD
+Packed,Load,Case exclusion,-332.00,59.00,0.00,11.70,200.50,86.70,Maximum assigned,"Reserve full prism for bed, dock, PCB, bond, all four rolling wires, the parking bracket and four INV references in Poses.",HOLD
+Packed,Load,OEM front skid,-285.00,99.50,0.50,-119.00,111.50,0.50,Insulated skid,R2.5 corners and adhesive included. Use Skid1 contact only.,HOLD
+Packed,Load,OEM rear skid,-285.00,157.50,0.50,-119.00,169.50,0.50,Insulated skid,R2.5 corners and adhesive included. Use Skid2 contact only.,HOLD
+Packed,Load,Dock reserved landing,-91.00,110.00,0.50,-68.00,182.00,0.50,Plinth underside,"Case contacts limited to Base1 and Base2. Base3 and Base4 on posts per Lands.csv.",HOLD
+Packed,Load,Stop no contact,-98.35,59.00,19.00,-58.35,101.00,59.00,Contact exclusion,Crown starts at Y61.25. No strap or cushion across the mushroom.,HOLD
+Packed,Load,Fuse no contact,-92.00,59.00,60.00,-67.00,105.00,85.90,Contact exclusion,FEC shield starts at Y59.30. No contact.,HOLD
+Deployed,Row,AC intake lower row,-653.75,89.20,9.80,-502.75,159.70,12.30,Conditional review,Six US slot projections extend 151 beyond AC plane. Validate on GFCI suffix.,HOLD
+Deployed,Row,AC intake upper row,-653.75,88.97,51.30,-502.75,159.47,53.80,Conditional review,Six US slot projections. Confirm all actual apertures and manufacturer free-air limits.,HOLD
+Deployed,Row,DC vent,-292.75,107.30,17.60,-141.75,141.90,52.20,Conditional review,Clear 151 along +X at central fan. Verify exhaust and auxiliary slots.,HOLD
+Deployed,Row,DC auxiliary slots,-292.75,174.95,45.95,-141.75,186.05,56.05,Conditional review,Clear 151 along +X. Check all three auxiliary slots.,HOLD
+Deployed,Row,Factory face access,-657.35,84.50,12.80,-505.15,166.50,50.80,External service space,"Receptacles, TEST and RESET. Confirm actual ports and plug approach.",HOLD
+Deployed,Row,Fuse withdrawal,-91.50,-37.50,62.00,-67.50,64.50,86.00,Tool exclusion,24 diameter by 102 service gauge. Never service live.,HOLD

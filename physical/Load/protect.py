@@ -1,7 +1,7 @@
 """Independent terminal shields and OFF flap, fixed solely to the bed."""
 from feed import *
 from metals import *
-from clocking import dcvent
+from inspection import dcvent
 
 RAMP='DC guard'
 DECK='FG restraint'
@@ -94,8 +94,15 @@ def fingerpost():
               'LD-128',note='Sort for drag, verify open hold and ease of deliberate operation')
     # Slit on the outer radius after forming the curved channel. No tool
     # load on the jacket. Wrap onto an already seated conductor.
-    a=V(-84.70,FG.y,FG.z)
-    collar=union(cyl(5.28,a,2.05*X),cyl(7.50,a+2.00*X-.45*Y,5.60*X))
+    a=V(-84.70,FG.y,earth.INLET.z)
+    # Rotate the cylindrical seams away from the tangency of the curved
+    # bore so STEP can retain its surface curves on re-import.
+    rings=[]
+    for d,p,v in ((5.28,a,2.05*X),(7.50,a+2.00*X-.45*Y,5.60*X)):
+        q=cyl(d,p,v)
+        q.rotate(p,X,45.)
+        rings.append(q)
+    collar=union(*rings)
     collar=bore(collar,earth.start().solid(earth.FEED_OD))
     m.add('FrameGrip','FG slit support',collar,BLACK,'VMQ FR 60A',CUT,
           'LD-129',note='Slit along outside of bend and bond through slot. 2–3% local squeeze trial.')

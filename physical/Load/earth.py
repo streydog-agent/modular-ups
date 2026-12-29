@@ -1,112 +1,88 @@
-"""Permanent PE feeder. Breaker case lug to MEAN WELL frame clamp."""
-from bond import *
-from leads import transition
-from appliance import FG
-from cord import OEM_MOVE
+"""One stationary, unswitched frame bond on the appliance bed. Units mm."""
+from appliance import *
+from leads import *
+import solistrand as te
 
-FEED_Y=61.75
-FEED_Z=4.50
-FRAMESRC='Alpha 6718 MPPE · 12 AWG Cu PE'
-R_ENT=V(FG.x+1.50,FEED_Y,FEED_Z)
-R_ENTRY=hypot(FG.y-FEED_Y,FG.z-FEED_Z)*.5
-COLD_RETURN=16.85
-PE_Z2=FEED_Z+4*COLD_RETURN
-LEFT_END=-256.
-SLEEVE=9.00
-FINISHED=693.0316154599444
-RELATIVE=OEM_MOVE.x-BRANCH_MOVE.x
+FEED_Y=61.00
+FEED_Z=4.00
+FEED_OD=3.023
+CORE=2.36
+SLEEVE=9.
+INLET=FG-(4.-CORE*.5)*Z
+STRIP=SLEEVE+.25
+STUD=V(-176.,65.8,14.)
+TIP=STUD+(te.END+te.RELIEF)*X-te.AXIS*Y
+R_ENT=V(INLET.x+1.50,FEED_Y,FEED_Z)
+R_ENTRY=hypot(FG.y-FEED_Y,INLET.z-FEED_Z)*.5
+JOINT='Protective frame bond'
+FIELDS='Piece Net From To Series Colour AWG Strand ODmax_mm Core_mm StartStrip_mm EndStrip_mm Centreline_mm TrialBlank_mm InsideR_mm Nominal_mohm Terminal Tool State'
 
 def start():
-    # Through the axial Ø8 entrance. The wire is captured by the OEM
-    # vertical set screw only. The insulation stop is at the lip.
-    base=FG-SLEEVE*X
-    return Run(base,X).leg(SLEEVE+1.5).turn(-X,R_ENTRY,R_ENT-FG-1.5*X)
+    # Trial wire rests on the floor of the Ø8 horizontal bore. Its upper
+    # tangent is the face of the vertical screw. Measure actual compression.
+    base=INLET-SLEEVE*X
+    return Run(base,X).leg(SLEEVE+1.5).turn(-X,R_ENTRY,R_ENT-INLET-1.5*X)
 
-def tail(a,offset):
-    p=LUG_END+offset
-    delta=p-a.pos
-    transition(a,delta-delta.x*X,25.,42.)
-    return a.to(p-LUG_STRIP*X)
-
-def storage(span):
-    a=start().to(V(LEFT_END,FEED_Y,FEED_Z))
-    a.turn(X,COLD_RETURN,Z).leg(span).turn(-X,COLD_RETURN,Z)
-    a.to(V(-294.,FEED_Y,PE_Z2))
-    return tail(a,O)
-
-def folded():
-    # Each mm added to the middle leg adds two mm to the route.
-    span=60.+(FINISHED-storage(60.).length)/2
-    a=storage(span)
-    assert abs(a.length-FINISHED)<1.e-5
+def route():
+    a=start()
+    a.to(V(-115.,FEED_Y,FEED_Z))
+    v=TIP-a.pos
+    transition(a,v-v.x*X,24.,45.)
+    a.to(TIP-te.STRIP*X)
+    assert a.minimum-FEED_OD*.5>5.*FEED_OD
     return a
 
-EXCESS=2.*(folded().reaches[4].length+pi*COLD_RETURN)
+def hardware(m):
+    # Machine seat normal to Y after permanently welding the foot at
+    # the front edge. The upper step passes above the base flange.
+    x=STUD.x
+    shoe=union(block(x-9.,62.4,1.30,x+9.,67.,5.80),
+               block(x-9.,65.8,4.,x+9.,67.,21.),
+               block(x-9.,65.8,7.,x+9.,72.6,21.))
+    shoe=bore(shoe,cyl(5.,STUD-.1*Y,7.*Y))
+    m.add('BondEar','M5 frame earth lug mount',shoe,AL,CASE,CUT,'LD-135',
+          note='Full penetration seam to bed. Face and tap through after welding. Mask contact land.')
+    p=te.terminal(m,'PE90001','M5',STUD,X,-Y)
+    assert (p-TIP).Length<1.e-6
+    w=STUD-te.CODES['M5'][2]*Y
+    m.add('BondWasher','Serrated washer',ring(10.,5.3,w,-.60*Y),
+          TIN,'stainless steel',PURCHASE,'DIN 6798 A 5.3',
+          note='Installed stack gauge. Verify actual compressed height and retention.')
+    m.add('BondScrew','Sole frame fastener',screw(5.,w-.6*Y,8.*Y,h=2.75,
+          head=9.5,hexsize=3.),STEEL,SS,PURCHASE,'ISO 7380-1 M5 x 8',
+          note='A2-70 socket. Qualify locking and seat torque in finished tapped boss.')
 
-def shape(e,z):
-    """Two tangent bends with constant developed length and horizontal ends.
+def earth():
+    m=Model('Frame',JOINT)
+    hardware(m)
+    a=route()
+    wire(m,'FG','PE_HEAD',a,FEED_OD,'3B9A60','MPPE · 12 AWG Cu',
+         'INV90001.FG to PE90001.1','Alpha 6718 GN/YL',role='bond')
+    bare(m,'FG',a.start,X,STRIP,CORE,FEED_OD)
+    bare(m,'FG',a.pos,X,te.STRIP,CORE,FEED_OD)
+    return m
 
-    At pi the central straight advances toward +X. Once its length goes
-    to zero, reduce both angles and solve for the combined radius by
-    monotone bisection. E is the length above the horizontal projection.
-    """
-    assert 0.<=e<=RELATIVE+.00001 and 0<=z<=230.
-    h=4*COLD_RETURN+z
-    leftover=EXCESS-e
-    if leftover>=pi*h*.5:
-        return pi,(leftover-pi*h*.5)/2,COLD_RETURN,COLD_RETURN+z*.5
-    lo,hi=0.,pi
-    for _ in range(56):
-        a=.5*(hi+lo)
-        if h*(a-sin(a))/(1.-cos(a))<leftover:
-            lo=a
-        else:
-            hi=a
-    k=1./(1.-cos(a))
-    return a,0.,2.*COLD_RETURN*k,(h-2.*COLD_RETURN)*k
-
-def paying(t,e,z):
-    """t is OEM travel −X. Branch travels t+e along −X and z upward."""
-    assert 0.<=t<=-OEM_MOVE.x
-    a,l,r,s=shape(e,z)
-    dx=(r+s)*sin(a)+l*cos(a)
-    move=-(t+e)*X+z*Z
-    x=max(LEFT_END,-294.-e+dx+12.)-t
-    b=start().translated(-t*X)
-    b.to(V(x,FEED_Y,FEED_Z))
-    u=Z*sin(a)-X*cos(a)
-    b.turn(u,r,Z).leg(l).turn(-X,s,-X*sin(a)-Z*cos(a))
-    b.to(V(-294.,FEED_Y,PE_Z2)+move)
-    tail(b,move)
-    assert abs(b.length-FINISHED)<1e-6 and b.minimum>=R_ENTRY-1e-7
-    return b
-
-def free():
-    return paying(-OEM_MOVE.x,RELATIVE,0.)
-
-def earth(packed):
-    m=Model('OEM frame',EARTH)
-    arc=folded() if packed else free()
-    wire(m,'FG','PE_HEAD',arc,FEED_OD,'3B9A60',FRAMESRC,
-         'TE 33457 G4 + NTS chassis gauge',FRAME_WIRE,role='bond')
-    bare(m,'FG',arc.start,X,SLEEVE,LUG_CORE,FEED_OD)
-    bare(m,'FG',arc.pos,X,LUG_STRIP,LUG_CORE,FEED_OD)
+def register(write=False):
+    m=earth()
+    a=m.items['FG'].native
+    row=('FG','PE_HEAD','INV90001.FG','PE90001.1','Alpha 6718','Green/Yellow',12,'65/30',
+         mm(FEED_OD),mm(CORE),mm(STRIP),mm(te.STRIP),mm(a.length),ceil(a.length+12.),
+         mm(a.minimum-.5*FEED_OD),mm(a.length*1750./304800.),'TE 130191','TE 49935',HOLD)
+    print(*row,flush=True)
+    schedule(HERE/'Bond.csv',FIELDS,[row],write)
+    schedule(HERE/'BondPath.csv','Group Piece Reach StartXYZ EndXYZ CentreXYZ R_mm Arc_deg UnitTangent Length_mm',
+             line_table(m),write)
     return m
 
 if __name__=='__main__':
-    from cord import stowed,deployed
-    from appliance import oem
+    m=register('--write' in sys.argv)
+    assert m.check()==([],[])
+    assert not deep(m)[1]
+    from appliance_base import bed
+    from protect import shields,door
+    from dock_frame import body
     from dock import populated
-    from branch_fit import branch
-    for packed in [True,False]:
-        a=folded() if packed else free()
-        print('r',mm(a.minimum),'length',mm(a.length),'first',mm(R_ENTRY),flush=True)
-        print([vec(t.end) for t in a.reaches])
-        m=earth(packed)
-        assert m.check()==([],[])
-        scene=Model('Scene').merge(branch(),v=O if packed else BRANCH_MOVE)
-        scene.merge(oem(),v=O if packed else OEM_MOVE).merge(populated())
-        scene.merge(stowed() if packed else deployed())
-        bad=list(m.collisions(scene))
-        assert not bad,bad
-        print('Frame path clear',flush=True)
+    q=bed().merge(oem()).merge(shields()).merge(door()).merge(body()).merge(populated())
+    bad=list(m.collisions(q))
+    print(bad,flush=True)
+    assert not bad,bad
