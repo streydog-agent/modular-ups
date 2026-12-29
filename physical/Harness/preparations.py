@@ -131,7 +131,7 @@ def prepared(name, stock):
         return End(name, p, d, 6.30, 0., 'FAN', taper=6.65)
     if name.startswith('RT1401.'):
         # The bead tails enter a parallel sleeved splice. See sensor drawing.
-        return End(name, p+5.16*Y+6.4*Z, Z, 2., 4., 'NTC')
+        return End(name, p+7.65*Y+7.20*Z, Z, 2., 4., 'NTC')
     if name.startswith('S9400.'):
         assert awg == 22
         return End(name, p, d, .70, 6.50, 'STOP', taper=2.)

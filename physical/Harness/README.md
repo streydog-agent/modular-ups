@@ -1,6 +1,6 @@
 # Station wiring · mechanical fit record
 
-**Engineering study · HOLD.** Scope starts at the fixed JBAT2, J102 and J103 contacts. One copy per station. Preserve the circuit at `7abdb79`. No sourcing, fabrication, programming or live work is authorized. This route checkpoint includes all station wires, both original gland rejects and the provisional fixture request. The nominal cut list is for mechanical review only.
+**Engineering study · HOLD.** Scope starts at the fixed JBAT2, J102 and J103 contacts. One copy per station. Preserve the circuit at `7abdb79`. No sourcing, fabrication, programming or live work is authorized. The [assembly handoff](Handoff.md) covers the installed station loom, provisional joint geometry and stationary fixture changes. The nominal cut list is for mechanical review only.
 
 ## Station interface
 
@@ -14,9 +14,9 @@ Trial liners assume installed contact at published or proposed maximum jacket OD
 
 [The nominal cut register](Cuts.csv) has 129 pieces per station. From end A to B, add both strips, both jacket recesses and the routed length. [Windows](Windows.csv) gives mid-strip intervals from cut end A, including any strip and recess. Keep the through strands whole. The extra material over the direct chord serves the routed bends. It is not all available as service slack.
 
-[Stock](Stock.csv) counts Alpha bulk stock for three identical stations plus one set of four [cap wires](../Station/KeyHarness.csv) totaling 153.163 mm. It excludes attached supplier leads and setup consumption. Per station, 7,971.158 mm of Alpha and 1,508.515 mm retained from integral tails are modelled. Twenty-two attached leads cover the nine bimetal switches and four fan wires. The yellow tach and brown PWM ends are isolated separately. [Allowances](Allowances.csv) reconciles every Station entry from [C3](../../electronics/Interconnect/Wires.csv), separating case, cartridge, cap and resistor-pair ownership. [Continuity](Continuity.csv) uses the isolated harness graph, including each contact, branch and mid-strip. It keeps independent PGND terminals separate until the boards are attached.
+[Stock](Stock.csv) counts Alpha bulk stock for three identical stations plus one set of four [cap wires](../Station/KeyHarness.csv) totaling 153.163 mm. It excludes attached supplier leads and setup consumption. Per station, 7,962.541 mm of Alpha and 1,508.515 mm retained from integral tails are modelled. Twenty-two attached leads cover the nine bimetal switches and four fan wires. The yellow tach and brown PWM ends are isolated separately. [Allowances](Allowances.csv) reconciles every Station entry from [C3](../../electronics/Interconnect/Wires.csv), separating case, cartridge, cap and resistor-pair ownership. [Continuity](Continuity.csv) uses the isolated harness graph, including each contact, branch and mid-strip. It keeps independent PGND terminals separate until the boards are attached.
 
-[Pocket and return forms](preparations.py) include five 38° ramps toward −X to clear the first resistor bank on Control. These present a 1.65 mm toe on a 2.00 mm pad. Both battery feeds have R24 on leaving the boot and R23 below the grip, with a 2.170 mm flat on each transverse foot. BATN passes over the unused western portion of the positive copper. It requires a fixed dielectric separator and restraint. The lower fuse exits, pad forms, tooling, tolerances, heat, strain relief, all support hardware, motion, assembly and complete station interference checks remain in work.
+[Pocket and return forms](preparations.py) include five 38° ramps toward −X to clear the first resistor bank on Control. These present a 1.65 mm toe on a 2.00 mm pad. Both battery feeds have R24 on leaving the boot and R23 below the grip, with a 2.170 mm flat on each transverse foot. BATN passes over the unused western portion of the positive copper. A 0.40 dielectric barrier on a 0.10 bed and a twin saddle now occupy those positions. Lower fuse exits, pad forms, tooling, tolerances, heat, strain relief, attachment strength, motion and assembly remain open.
 
 ## Inputs and replay
 
@@ -36,4 +36,5 @@ export PYTHONPATH="$PWD:$PWD/../Station:/usr/lib/freecad/lib:/usr/share/freecad/
 /usr/bin/python3 -B review.py
 /usr/bin/python3 -B ledger.py
 /usr/bin/python3 -B paircheck.py
+/usr/bin/python3 -B kitstep.py
 ```
