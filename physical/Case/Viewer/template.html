@@ -20,6 +20,7 @@
     <div><h1>Modular UPS</h1><span>Assembly viewer</span></div>
   </div>
   <nav id="modes" aria-label="Assembly layout">
+    <button aria-pressed="false">Module</button>
     <button aria-pressed="true">Deployed</button>
     <button aria-pressed="false">Split</button>
     <button aria-pressed="false">Packed</button>
@@ -38,6 +39,7 @@
 <main>
   <section id="stage" aria-label="Interactive assembly" aria-busy="true">
     <canvas id="model" tabindex="0" aria-label="3D model. Drag or use the arrow keys to rotate. Hold Shift to pan. Plus and minus zoom. Home resets."></canvas>
+    <button id="empty" class="control" hidden>All layers hidden · Show inside</button>
     <div id="loading" role="status"><span></span>Loading 3D model…</div>
     <div id="fallback" hidden>
       <img alt="Deployed layout with the inverter and branch box on the left, three stations on the right and six clamps on gray test posts.">
@@ -58,6 +60,10 @@
         </select>
         <svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
       </label>
+      <button id="housing" class="control" aria-pressed="false" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12Q12 -4 22 12Q12 28 2 12Z"/><circle cx="12" cy="12" r="3.2"/><path class="slash" d="m3 3 18 18"/></svg>
+        <span>Show housing</span>
+      </button>
       <button id="reset" class="control" title="Reset view (Home)">
         <svg viewBox="0 0 24 24"><path d="M4 10a8.5 8.5 0 1 1 1.5 8M4 4v6h6"/></svg>Reset
       </button>
@@ -80,6 +86,38 @@
     <div id="scale" aria-hidden="true"></div>
   </section>
   <footer>
+    <div id="moduleTools" hidden>
+      <div id="inspect" role="group" aria-label="Inspection presets">
+        <button id="inside">Inside</button>
+        <button id="power" aria-label="Power PCB">Power<span> PCB</span></button>
+        <button id="control" aria-label="Control PCB">Control<span> PCB</span></button>
+        <label>
+          <select id="detail" aria-label="Inspect connectors and wiring">
+            <option disabled selected value="">Close-up</option>
+            <optgroup label="Connectors">
+              <option>Battery plug</option>
+              <option>Rail A</option>
+              <option>Rail B</option>
+              <option>Fuse holders</option>
+            </optgroup>
+            <optgroup label="Wiring">
+              <option>Full harness</option>
+              <option>Board links</option>
+              <option>Power leads</option>
+            </optgroup>
+            <option>Assembled</option>
+          </select>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </label>
+      </div>
+      <div id="layers" role="group" aria-label="Visible layers">
+        <button>Power</button>
+        <button>Control</button>
+        <button>Wiring</button>
+        <button>Connectors</button>
+        <button>Devices</button>
+      </div>
+    </div>
     <div id="focus" role="group" aria-label="Focus camera on assembly part"></div>
     <div class="hint">
       <span id="gesture">Drag to rotate · Scroll to zoom · Right-drag to pan</span>
@@ -94,13 +132,17 @@
   </button>
   <h2 id="heading">Model notes</h2>
   <div id="about">
-    <p>This preliminary FreeCAD model shows an unpowered layout. Housing details and lead routing are still changing. Some connections are omitted.</p>
+    <p><strong>Module</strong> shows battery station S01. Inside removes the chassis, covers and supports. Turn on Housing to see the enclosure, or choose Assembled to restore all layers.</p>
+    <p>The dark sloped battery plug is seated in the lid. The external leads, inverter dock and neighboring station are omitted. The left roof slots accept the dock bridges. The two right bridges reach toward the next station.</p>
+    <p>Power and Control are the lower and upper boards. Wiring includes the internal harness and terminations. Connectors includes both side rails’ contacts, the battery plug and sockets, and both fuse holders. Devices includes the fan, switches, sensors and chassis resistors.</p>
+    <p><strong>Previous kit design</strong> shows the earlier case, custom clamps and external branch box. The individual module uses newer CAD.</p>
     <p>The blue inverter and branch box appear at the left in the wide overview and toward the top in portrait. Six clamps sit on gray test posts opposite the silver stations. Batteries are external.</p>
     <p>Split shows the lower shell beside the removable lead tray. Packed seats the tray with the lid off. Closed adds the cover.</p>
-    <p class="source">Source · FreeCAD case study, revision <!-- REVISION --><br>Display meshes are simplified for browsing. This view cannot verify clearance, safe operation or readiness to build.</p>
+    <p class="source">S01 · Station <!-- Station --> · Harness <!-- Harness --><br>Kit · FreeCAD revision <!-- REVISION --><br>Display meshes are simplified for browsing. This view cannot verify clearance, safe operation or readiness to build.</p>
   </div>
   <div id="controls">
     <dl>
+      <dt>Inspect</dt><dd>In Module, select a board or choose a close-up. Toggle individual layers below the presets. Select Inside to return.</dd>
       <dt>Rotate</dt><dd>Drag with one finger or the left mouse button. Use the arrow keys on the model.</dd>
       <dt>Zoom</dt><dd>Pinch, scroll or press + and −.</dd>
       <dt>Pan</dt><dd>Slide two fingers, right-drag, or hold Shift while dragging. Press P to switch pan mode.</dd>

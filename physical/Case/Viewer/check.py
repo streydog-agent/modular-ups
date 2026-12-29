@@ -27,6 +27,9 @@ def check(browser, url, w, h, pictures=None):
         page.goto(url)
     page.wait_for_selector('#stage[aria-busy=false]')
     assert page.locator('#model').is_visible(), errors
+    if page.evaluate("mode!=='Deployed'"):
+        page.locator('#modes').get_by_text('Deployed').click()
+        page.wait_for_function("layouts.Deployed && stage.getAttribute('aria-busy')==='false'")
     assert page.evaluate('layouts.Deployed.length===48 && gl.getError()===0')
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
     original = page.evaluate('[yaw,pitch,zoom,center]')

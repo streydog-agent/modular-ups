@@ -111,6 +111,10 @@ def mesh(file):
             if key in ('Tray', 'Lid', 'Front', 'Rear'):
                 ratio = .26
             moving.append((*reduce_mesh(v, t, ratio, 16), colour))
+    return encode_shape(parts, moving)
+
+
+def encode_shape(parts, moving):
     vertices = np.vstack([v for v, _, _ in parts])
     minimum = np.floor(vertices.min(axis=0)) - 1
     if moving:

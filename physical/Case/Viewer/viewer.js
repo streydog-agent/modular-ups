@@ -19,6 +19,7 @@ const icons = {
   'Front edge': 'M2 7h20v10H2zM2 11h20M6 14h1m10 0h1'
 };
 const configs = {
+  Module: {eye:[1,-.52,.82], focus:[], note:'S01 · Control above Power'},
   Deployed: {eye:[-.5,-1,1.35], focus:['Full kit','Inverter','Stations','Clamps'],
              note:'Gray posts are test fixtures. Batteries are external.'},
   Split: {eye:[-.06,-.73,1.38], focus:['Full kit','Lower shell','Lead tray'],
@@ -28,19 +29,26 @@ const configs = {
   Closed: {eye:[.66,-1,.74], focus:['Full kit','Lid','Front edge'],
            note:'The lid covers the seated tray.'}
 };
-let mode='Deployed', focus='Full kit', yaw=0, pitch=0, zoom=1, panMode=false;
-let center=[0,0,0], width, height, right, up, eye, layouts, pending=false;
+const query = new URLSearchParams(location.search);
+const initial = Object.keys(configs).find(k=>k.toLowerCase()===query.get('view')) || '/* DEFAULT */';
+let mode=initial, focus='Full kit', yaw=0, pitch=0, zoom=1, panMode=false;
+let center=[0,0,0], width, height, right, up, eye, layouts={}, pending=false;
 let gl, uniforms, program, autoFit=true, settling=0;
 const pointers = new Map();
-const packedData = '/* DATA */';
-
-async function scene() {
-  const input = packedData
-    ? new Blob([Uint8Array.from(atob(packedData), c => c.charCodeAt(0))])
-    : await fetch('/* MODEL */').then(response => {
-        if (!response.ok) throw Error('Failed to load geometry');
-        return response.blob();
-      });
+const assets = {kit:'/* KIT */', module:'/* MODULE */'};
+const loading = {};
+async function scene(source) {
+  let input;
+  if (source.startsWith('data:')) {
+    const binary=atob(source.slice(source.indexOf(',')+1));
+    const data=new Uint8Array(binary.length);
+    for (let i=0; i<data.length; i++) data[i]=binary.charCodeAt(i);
+    input=new Blob([data]);
+  } else {
+    const response=await fetch(source);
+    if (!response.ok) throw Error('Failed to load geometry');
+    input=await response.blob();
+  }
   const stream = input.stream().pipeThrough(new DecompressionStream('gzip'));
   const buffer = await new Response(stream).arrayBuffer();
   const length = new DataView(buffer).getUint32(0,true);
@@ -138,7 +146,7 @@ function axes() {
 
 function paint() {
   pending=false;
-  if (!layouts) return;
+  if (!layouts[mode]) return;
   axes();
   gl.viewport(0,0,canvas.width,canvas.height);
   gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
@@ -147,6 +155,7 @@ function paint() {
   gl.uniform3fv(uniforms.center,center);
   gl.uniform3fv(uniforms.eye,eye);
   for (const item of layouts[mode]) {
+    if (!visible(item)) continue;
     const mesh=settling ? item.moving : item.still;
     if (!mesh) continue;
     gl.bindVertexArray(mesh.vao);
@@ -181,7 +190,74 @@ function moving() {
   },160);
 }
 
+const insideLayers = ['Power','Control','Wiring','Connectors','Devices'];
+const inspections = {
+  Inside: {layers:insideLayers, note:'Upper Control board · Lower Power board'},
+  Assembled: {layers:[...insideLayers,'Housing'], note:'Plug seated · Dock and leads omitted'},
+  'Power PCB': {layers:['Power'], eye:[.13,-.5,1.35], note:'Lower board · Power conversion'},
+  'Control PCB': {layers:['Control'], eye:[-.06,-.28,1.45], note:'Upper board · Control and timing'},
+  'Battery plug': {layers:['Connectors','Wiring'], target:['Battery','Plug'],
+    eye:[-.25,-1,.82], note:'JBAT1 and JBAT2 · Power and sense'},
+  'Rail A': {layers:['Connectors','Wiring'], target:['A rail'],
+    eye:[-1,-.4,.33], note:'Inverter side · JA9105 and J1801'},
+  'Rail B': {layers:['Connectors','Wiring'], target:['B rail'],
+    eye:[1,.4,.33], note:'Next station · JB9105 and J1802'},
+  'Fuse holders': {layers:['Connectors','Wiring'], target:['Fuses'],
+    eye:[-.72,-1,.74], note:'FH501 and FH1101 · Internal leads'},
+  'Full harness': {layers:['Wiring'], note:'Installed harness · 635 solids'},
+  'Board links': {layers:['Wiring','Power','Control'], target:['Board links'],
+    eye:[-1,-.22,.3], note:'31 links · Power to Control'},
+  'Power leads': {layers:['Wiring','Connectors'], target:['Power leads','A rail','B rail','Fuses','Battery','Plug'],
+    eye:[.3,-.64,1], note:'Battery leads, P1, P2 and fused branches'}
+};
+let layers=new Set(insideLayers), wireSelection=null;
+const layerButtons=Array.from(byId('layers').children);
+const detail=byId('detail');
+const primaryViews=[byId('inside'),byId('power'),byId('control')];
+
+function visible(item) {
+  if (mode!=='Module') return true;
+  if (!layers.has(item.layer)) return false;
+  if (item.layer==='Wiring' && wireSelection) return item.label===wireSelection;
+  return true;
+}
+
+function updateModule() {
+  const housed=layers.has('Housing');
+  byId('housing').setAttribute('aria-pressed',housed);
+  byId('housing').querySelector('span').textContent=housed ? 'Hide housing' : 'Show housing';
+  for (const button of layerButtons) button.setAttribute('aria-pressed',layers.has(button.textContent));
+  for (const button of primaryViews) button.setAttribute('aria-pressed',button.textContent===focus);
+  detail.value=focus;
+  if (!detail.value) detail.value='';
+  detail.parentNode.classList.toggle('selected',!!detail.value);
+  byId('description').textContent=inspections[focus]?.note || (wireSelection ? wireSelection+' only · Custom layers' : 'Custom layers');
+  byId('empty').hidden=layers.size>0;
+}
+
+function inspect(name) {
+  focus=name;
+  layers=new Set(inspections[name].layers);
+  wireSelection=['Board links','Power leads'].includes(name) ? name : null;
+  updateModule();
+  preset('iso');
+}
+
+function toggleLayer(name) {
+  if (layers.has(name)) layers.delete(name);
+  else layers.add(name);
+  if (name==='Wiring') wireSelection=null;
+  focus=!wireSelection && insideLayers.every(k=>layers.has(k)) ? (layers.has('Housing') ? 'Assembled' : 'Inside') : 'Custom';
+  updateModule();
+  if (autoFit && layers.size) frame();
+  else redraw();
+}
+
 function region(item) {
+  if (mode==='Module') {
+    const target=inspections[focus]?.target;
+    return visible(item) && (!target || target.includes(item.label));
+  }
   switch(focus) {
     case 'Stations': return item.layer==='Stations';
     case 'Clamps': return item.layer==='Fixture' || item.key.startsWith('Jaw');
@@ -195,11 +271,13 @@ function region(item) {
 }
 
 function frame() {
-  if (!layouts) return;
+  if (!layouts[mode]) return;
   autoFit=true;
   axes();
   let l=Infinity, r=-Infinity, t=-Infinity, b=Infinity, far=Infinity, near=-Infinity;
-  for (const item of layouts[mode].filter(region)) {
+  const items=layouts[mode].filter(region);
+  if (!items.length) return redraw();
+  for (const item of items) {
     for (const point of item.points) {
       const x=dot(right,point), y=dot(up,point), z=dot(eye,point);
       l=Math.min(l,x); r=Math.max(r,x);
@@ -210,7 +288,7 @@ function frame() {
   center=right.map((x,i)=>(x*(l+r)+up[i]*(t+b)+eye[i]*(far+near))/2);
   const vertical = byId('tools').offsetHeight > byId('tools').offsetWidth;
   const padX=vertical ? Math.min(174,width*.23) : 26;
-  const padY=vertical ? Math.min(94,height*.28) : Math.min(150,height*.35);
+  const padY=vertical ? Math.min(94,height*.28) : Math.min(150,height*(mode==='Module' ? .42 : .35));
   zoom = Math.min((width-padX)/(r-l),(height-padY)/(t-b));
   redraw();
 }
@@ -219,12 +297,17 @@ function preset(name) {
   const presets = {top:[0,PI/2],front:[0,0],under:[0,-PI/2],left:[-PI/2,0],
                    right:[PI/2,0],back:[PI,0]};
   if (name==='iso') {
-    const [x,y,z]=configs[mode].eye;
+    const [x,y,z]=inspections[focus]?.eye || configs[mode].eye;
     yaw=Math.atan2(x,-y);
     pitch=Math.atan2(z,hypot(x,y));
     if (height>width*1.13 && ['Deployed','Split'].includes(mode)) {
       yaw=mode==='Deployed' ? 1.12 : 1.5;
       pitch=1.12;
+    }
+    if (mode==='Module') {
+      const board=focus==='Power PCB' || focus==='Control PCB';
+      if (height>width*1.1 && !inspections[focus]?.target) yaw=board ? .025 : .24;
+      if (height<=width*1.1 && board) yaw=PI/2-.13;
     }
     if (focus==='Stations') { yaw=-.35; pitch=.58; }
     if (focus==='Inverter') { yaw=-.55; pitch=.7; }
@@ -244,8 +327,20 @@ function selectFocus(name,reset=true) {
   if (reset) preset('iso'); else frame();
 }
 
-function changeLayout(name) {
+async function changeLayout(name, first=false) {
   mode=name;
+  const single=mode==='Module';
+  document.body.classList.toggle('module',single);
+  byId('housing').hidden=byId('moduleTools').hidden=!single;
+  byId('focus').hidden=single;
+  byId('empty').hidden=true;
+  setPan(false);
+  if (!first && location.protocol.startsWith('http')) {
+    const url=new URL(location.href);
+    url.searchParams.set('view',mode.toLowerCase());
+    url.searchParams.delete('housing');
+    history.replaceState(null,'',url);
+  }
   for (const button of byId('modes').children)
     button.setAttribute('aria-pressed',button.textContent===mode);
   const group=byId('focus');
@@ -257,7 +352,24 @@ function changeLayout(name) {
     group.append(button);
   }
   byId('description').textContent=configs[mode].note;
-  selectFocus('Full kit');
+  if (single) inspect(first && query.get('housing')==='on' ? 'Assembled' : 'Inside');
+  else selectFocus('Full kit');
+  size();
+  if (!layouts[name]) {
+    const key=single ? 'module' : 'kit';
+    byId('loading').hidden=false;
+    stage.setAttribute('aria-busy','true');
+    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    loading[key] ||= scene(assets[key]);
+    Object.assign(layouts,await loading[key]);
+    if (mode!==name) return;
+    preset('iso');
+  }
+  await new Promise(requestAnimationFrame);
+  if (mode===name) {
+    byId('loading').hidden=true;
+    stage.setAttribute('aria-busy','false');
+  }
 }
 
 function size() {
@@ -290,7 +402,7 @@ function pan(dx,dy) {
 }
 
 function magnify(factor,x=width/2,y=height/2) {
-  if (!layouts) return;
+  if (!layouts[mode]) return;
   moving();
   autoFit=false;
   const next=clamp(zoom*factor,.042,55);
@@ -308,7 +420,13 @@ function setPan(active) {
 
 function reset() {
   setPan(false);
-  selectFocus('Full kit');
+  if (mode==='Module') inspect('Inside');
+  else selectFocus('Full kit');
+}
+
+function fit() {
+  if (mode==='Module') frame();
+  else selectFocus('Full kit',false);
 }
 
 function touch() {
@@ -319,18 +437,23 @@ function touch() {
 
 function controls() {
   byId('reset').onclick=reset;
-  byId('fit').onclick=()=>selectFocus('Full kit',false);
+  byId('fit').onclick=fit;
+  byId('housing').onclick=()=>toggleLayer('Housing');
+  byId('empty').onclick=()=>inspect('Inside');
+  for (const button of layerButtons) button.onclick=()=>toggleLayer(button.textContent);
+  for (const button of primaryViews) button.onclick=()=>inspect(button.textContent);
+  detail.onchange=()=>inspect(detail.value);
   byId('pan').onclick=()=>setPan(!panMode);
   byId('plus').onclick=()=>magnify(1.32);
   byId('minus').onclick=()=>magnify(1/1.32);
   angle.onchange=()=>preset(angle.value);
   for (const button of byId('modes').children)
-    button.onclick=()=>changeLayout(button.textContent);
+    button.onclick=()=>changeLayout(button.textContent).catch(failed);
   if (matchMedia('(pointer: coarse)').matches)
     byId('gesture').textContent='Drag to rotate · Pinch to zoom · Two fingers to pan';
   canvas.oncontextmenu=e=>e.preventDefault();
   canvas.onpointerdown=e=>{
-    if (!layouts) return;
+    if (!layouts[mode]) return;
     canvas.setPointerCapture(e.pointerId);
     pointers.set(e.pointerId,{x:e.offsetX,y:e.offsetY});
     canvas.classList.add('moving');
@@ -352,18 +475,18 @@ function controls() {
   };
   canvas.addEventListener('wheel',event=>{
     event.preventDefault();
-    if (!layouts) return;
+    if (!layouts[mode]) return;
     const amount=event.deltaY*(event.deltaMode ? 16 : 1);
     magnify(Math.exp(-clamp(amount,-180,180)*(event.ctrlKey ? .01 : .0018)),event.offsetX,event.offsetY);
   },{passive:false});
   window.addEventListener('keydown',e=>{
-    if (e.metaKey || e.ctrlKey || e.altKey || byId('info').open || e.target===angle || !layouts) return;
+    if (e.metaKey || e.ctrlKey || e.altKey || byId('info').open || e.target instanceof HTMLSelectElement || !layouts[mode]) return;
     const arrows={ArrowLeft:[-15,0],ArrowRight:[15,0],ArrowUp:[0,-15],ArrowDown:[0,15]};
     if (e.key in arrows) (e.shiftKey || panMode ? pan : orbit)(...arrows[e.key]);
     else if (e.key==='Home') reset();
     else if (e.key==='+' || e.key==='=') magnify(1.25);
     else if (e.key==='-') magnify(.8);
-    else if (e.key.toLowerCase()==='f') selectFocus('Full kit',false);
+    else if (e.key.toLowerCase()==='f') fit();
     else if (e.key.toLowerCase()==='p') setPan(!panMode);
     else return;
     e.preventDefault();
@@ -395,14 +518,18 @@ function failed(error) {
   document.body.classList.add('failed');
   byId('loading').hidden=true;
   byId('fallback').hidden=false;
-  byId('fallback').querySelector('img').src='/* FALLBACK */';
-  byId('description').textContent=configs.Deployed.note;
+  const image=byId('fallback').querySelector('img');
+  if (mode==='Module') {
+    image.src='/* MODULE_IMAGE */';
+    image.alt='Station S01 with housing hidden, exposing both boards, internal harness and connectors.';
+    byId('fallback').querySelector('p').textContent='Static module view. Enable WebGL 2 in a recent browser for interactive layers.';
+  } else image.src='/* KIT_IMAGE */';
+  byId('description').textContent=configs[mode==='Module' ? 'Module' : 'Deployed'].note;
   stage.setAttribute('aria-busy','false');
 }
 
 async function start() {
-  changeLayout('Deployed');
-  size();
+  document.body.classList.toggle('module',mode==='Module');
   setupGL();
   canvas.addEventListener('webglcontextlost',e=>{
     e.preventDefault();
@@ -410,12 +537,8 @@ async function start() {
   });
   canvas.addEventListener('webglcontextrestored',()=>location.reload());
   controls();
-  layouts=await scene();
-  preset('iso');
+  await changeLayout(initial,true);
   new ResizeObserver(size).observe(stage);
-  await new Promise(requestAnimationFrame);
-  byId('loading').hidden=true;
-  stage.setAttribute('aria-busy','false');
 }
 
 start().catch(failed);
