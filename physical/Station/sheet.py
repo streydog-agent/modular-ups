@@ -155,9 +155,13 @@ class Channel:
                 a=replace(c,y1=a.y1,gauge=max(c.gauge,a.gauge))
             result.append(a)
         return result
-    def finish(self,m,ref,label,color):
+    def finish(self,m,ref,label,color,basis=None):
+        self.basis=basis or (O,X,Y,Z)
         self.base=union(*self.formed)
         self.shape=bore(self.base,*self.tools)
+        if basis is not None:
+            self.shape=orient(self.shape,*basis)
+            self.formed=[orient(p,*basis) for p in self.formed]
         self.blank=bore(union(*self.flat),*self.punches)
         assert len(self.blank.Solids)==len(self.shape.Solids)==1
         return m.add(ref,label,self.shape,color,self.m.stock,FORM,native=self)

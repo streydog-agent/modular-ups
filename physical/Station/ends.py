@@ -28,10 +28,17 @@ class End(Plate):
         for j,x in enumerate((4.45,121.55)):
             key=self.key+('L' if j==0 else 'R')
             low=self.front and j==1
-            top=(37.2 if low else 56.8) if self.front else 85.08
+            top=(37.5 if low else 56.8) if self.front else 85.08
             s=self.s
             y=self.plane+s*3.6
             post=block(x-2.25,y-3.6,4.,x+2.25,y+3.6,top)
+            if not self.front:
+                # Keep the R1.50 hood bend free even with a little form error.
+                edge=2.20 if not j else 123.80
+                sign=1. if not j else -1.
+                relief=prism([(edge-.1*sign,y-3.7,83.15),(edge+2.05*sign,y-3.7,85.30),
+                              (edge-.1*sign,y-3.7,85.30)],7.4*Y)
+                post=bore(post,relief)
             rows=(9.,32.) if low else ((10.,51.) if self.front else (10.,49.,78.))
             for i,z in enumerate(rows):
                 p=V(x,self.y,z)
@@ -57,7 +64,7 @@ class End(Plate):
         # No side perforations into comb or battery wiring. All openings face
         # forward. Keep the pressure drop visible as a qualification item.
         for z in (37.,42.6,48.2,53.8):
-            self.slot(34.2,77.8,z,3.9)
+            self.slot(34.2,72.20,z,3.9)
         for z in (4.6,10.2,15.8,21.4,27.,32.6):
             self.slot(105.,118.,z,3.9)
         for z in (5.,10.6,16.2,21.8,27.,32.6):
@@ -132,3 +139,55 @@ def ends(m,tray,lid=None):
     front.inlet()
     rear.fan(m)
     return front,rear
+
+
+def probe(m):
+    # 3.8 x 6.0 x 3.0 maximum with the vendor tail pitch. The wire owner
+    # starts at the shoulder and accounts for retained length to a splice.
+    n=roundrect(61.37,5.,46.5,3.80,6.,3.,1.35)
+    m.add('RT1401','Inlet • insulated 10k NTC',n,BLACK,'epoxy',PURCHASE,
+          'NTCLE100E3103JB0',origin='Vishay 29049 p2')
+    fork=[]
+    for x in (59.32,66.02):
+        fork.append(block(x,2.20,41.75,x+1.20,10.80,54.8))
+        for sign,level in ((-1,42.60),(1,53.80)):
+            path=[(.40,level+sign*2.40),(.70,level+sign*2.40),
+                  (.70,level+sign*1.7),(2.4,level+sign*1.7),
+                  (2.40,level-sign*.75),(.35,level-sign*.75)]
+            fork.append(prism([(x,y,z) for y,z in path],1.2*X))
+    for z in (45.25,49.5):
+        fork.append(block(60.4,8.3,z,66.2,10.8,z+1.25))
+    for x in (60.52,65.17):
+        fork.append(block(x,8.65,46.,x+.85,10.8,50.))
+    # Axial lips retain the bead independently of wire stiffness.
+    fork.append(block(60.4,4.15,47.45,66.2,5.00,48.55))
+    for x in (60.52,65.17):
+        fork.append(block(x,10.80,45.90,x+.85,11.85,50.00))
+    fork.append(block(61.0,11.,47.10,65.80,11.85,48.90))
+    fork[-1]=bore(fork[-1],*[cyl(.95,(x,10.95,48.),1.*Y) for x in (62.,64.54)])
+    clip=union(*fork)
+    assert len(clip.Solids)==1
+    m.add('InletClip','Inlet • four-point insulated clip',clip,
+          ACCENT,'PA66 V-0','mould','ST-NTC-clip',
+          note='Retain behind front grille. Characterise clip bias and self-heating.')
+
+
+def fan_relief(m,plate):
+    core=block(85.,194.50,12.8,90.,201.80,27.65)
+    # A common flat pressure land avoids 0.10 webs between four grooves.
+    grooves=[block(84.8,197.35,17.55,90.2,198.65,23.05)]
+    split=block(84.5,194.4,12.5,90.5,198.,28.)
+    frame=bore(core,*grooves)
+    a=frame.common(split)
+    b=bore(frame,split)
+    for i,z in enumerate((15.25,25.20)):
+        p=V(87.5,203.3,z)
+        plate.punch('Fan exit M2',87.5,z,2.20,4.58)
+        a=bore(a,cyl(2.,p-5.2*Y,-3.8*Y))
+        b=bore(b,cyl(2.25,p-1.4*Y,-4.*Y))
+        m.add('FanClipBolt'+str(i),'Fan • relief M2',
+              screw(2.,p-.04*Y,-8.*Y,flat=True,head=4.,hexsize=1.25),
+              STEEL,SS,PURCHASE,'DIN 7991 M2 x 8')
+    m.add('FanClipA','Blower • compressible pressure jaw',a,SKIRT,GF,CUT,'ST-Fan-a')
+    m.add('FanClipB','Blower • lead support',b,ACCENT,'silicone V-0','mould','ST-Fan-b',
+          note='Match relief height to the four integral jackets after measurement.')

@@ -212,16 +212,16 @@ Trip,TS503.1,31.200,194.370,43.500,+Z,G410-ACFA integral tail OD1.57,trial
 Trip,TS503.2,31.200,191.230,43.500,+Z,G410-ACFA integral tail OD1.57,trial
 Trip,TS504.1,94.800,191.230,43.500,+Z,G410-ACFA integral tail OD1.57,trial
 Trip,TS504.2,94.800,194.370,43.500,+Z,G410-ACFA integral tail OD1.57,trial
-Trip,TS9410.1,12.700,43.000,73.070,+Y,G410-ACFA integral tail OD1.57,trial
-Trip,TS9410.2,12.700,43.000,69.930,+Y,G410-ACFA integral tail OD1.57,trial
-Trip,TS9411.1,63.300,43.000,69.930,+Y,G410-ACFA integral tail OD1.57,trial
-Trip,TS9411.2,63.300,43.000,73.070,+Y,G410-ACFA integral tail OD1.57,trial
+Trip,TS9410.1,15.200,43.000,73.070,+Y,G410-ACFA integral tail OD1.57,trial
+Trip,TS9410.2,15.200,43.000,69.930,+Y,G410-ACFA integral tail OD1.57,trial
+Trip,TS9411.1,62.800,43.000,69.930,+Y,G410-ACFA integral tail OD1.57,trial
+Trip,TS9411.2,62.800,43.000,73.070,+Y,G410-ACFA integral tail OD1.57,trial
 Trip,TS9413.1,119.250,124.000,41.070,+Y,G410-ACFA integral tail OD1.57,trial
 Trip,TS9413.2,119.250,124.000,37.930,+Y,G410-ACFA integral tail OD1.57,trial
 Trip,TS9414.1,105.070,107.800,41.000,-Z,G410-ACFA integral tail OD1.57,trial
 Trip,TS9414.2,101.930,107.800,41.000,-Z,G410-ACFA integral tail OD1.57,trial
-Trip,TS9415.1,26.000,132.430,78.900,+X,G410-ACFA integral tail OD1.57,trial
-Trip,TS9415.2,26.000,135.570,78.900,+X,G410-ACFA integral tail OD1.57,trial
+Trip,TS9415.1,26.000,132.080,78.900,+X,G410-ACFA integral tail OD1.57,trial
+Trip,TS9415.2,26.000,135.220,78.900,+X,G410-ACFA integral tail OD1.57,trial
 Resistor,R414.1,21.000,8.070,8.085,+Y,lug eye centre,trial
 Resistor,R414.2,21.000,8.070,53.915,+Y,lug eye centre,trial
 Resistor,R415.1,39.380,8.800,20.000,+Y,lug eye centre,trial
@@ -230,14 +230,14 @@ Resistor,R503.1,21.000,195.930,8.085,-Y,lug eye centre,trial
 Resistor,R503.2,21.000,195.930,53.915,-Y,lug eye centre,trial
 Resistor,R504.1,105.000,195.930,8.085,-Y,lug eye centre,trial
 Resistor,R504.2,105.000,195.930,53.915,-Y,lug eye centre,trial
-Fuse,FH501.1,24.000,59.500,67.000,+Y,insulated solder tab,trial
-Fuse,FH501.2,24.000,54.000,77.500,+Y,insulated solder tab,trial
-Fuse,FH1101.1,52.000,54.000,77.500,+Y,insulated solder tab,trial
-Fuse,FH1101.2,52.000,59.500,67.000,+Y,insulated solder tab,trial
-Stop,S9400.11,98.000,78.000,49.000,-Z,ZBE102 clamp entry,trial
-Stop,S9400.12,98.000,78.000,78.000,+Z,ZBE102 clamp entry,trial
-Stop,S9400.21,109.000,78.000,49.000,-Z,ZBE102 clamp entry,trial
-Stop,S9400.22,109.000,78.000,78.000,+Z,ZBE102 clamp entry,trial
+Fuse,FH501.1,26.500,59.500,67.000,+Y,insulated solder tab,trial
+Fuse,FH501.2,26.500,55.000,77.500,+Y,insulated solder tab,trial
+Fuse,FH1101.1,51.500,55.000,77.500,+Y,insulated solder tab,trial
+Fuse,FH1101.2,51.500,59.500,67.000,+Y,insulated solder tab,trial
+Stop,S9400.11,94.300,74.980,75.500,+Z,ZBE102 mouth. 10 deg towards +Y. See Stop.csv,trial
+Stop,S9400.12,94.300,74.980,43.500,-Z,ZBE102 mouth. 10 deg towards +Y. See Stop.csv,trial
+Stop,S9400.21,114.300,74.980,75.500,+Z,ZBE102 mouth. 10 deg towards +Y. See Stop.csv,trial
+Stop,S9400.22,114.300,74.980,43.500,-Z,ZBE102 mouth. 10 deg towards +Y. See Stop.csv,trial
 Fan,B1401.1,84.000,198.000,18.200,+X,AWG26 integral 320…350,trial
 Fan,B1401.2,84.000,198.000,19.600,+X,AWG26 integral 320…350,trial
 Fan,B1401.3,84.000,198.000,21.000,+X,AWG26 integral 320…350 isolate,trial

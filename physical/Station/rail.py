@@ -4,7 +4,7 @@ Each part is built at X0, positive X into A. The station constructor installs
 one copy of B and the cap at X126. Never mirror the contact numbering.
 """
 from functools import lru_cache
-from datums import (STOPS,INWARD,BASE_Z,BOLTS,LOCK_Y,GUIDES,SWITCHES,seats)
+from datums import (STOPS,INWARD,BASE_Z,BOLTS,RIGHT_BOLTS,LOCK_Y,GUIDES,SWITCHES,seats)
 from solid import *
 from connectors import power,micro,clock,d2f
 
@@ -88,7 +88,9 @@ class Rail:
     def mount(self):
         s=self.s
         if not (self.guard or self.cap):
-            for y in BOLTS:
+            if self.face=='B':
+                self.cuts.append(self.box(6.,79.90,59.,10.,84.25,76.60))
+            for y in (RIGHT_BOLTS if self.face=='B' else BOLTS):
                 # A and B clear the inside radius and washer on a folded lip.
                 if self.main:
                     self.blanks.append(self.box(4.05,y-2.65,59.5,8.93,y+2.65,64.8))
@@ -171,6 +173,8 @@ class Rail:
             self.cuts.append(gap)
             # 2.2 mm keeper passes down both sides of the P2 housing.
             self.cuts.append(self.box(10.3,127.40,64.,13.7,128.8,78.0))
+            # Keep the TS9415 radius off the return edge of the P2 cradle.
+            self.cuts.append(self.box(10.30,139.05,64.,13.70,139.74,78.20))
             back=bore(back,gap)
         self.add('Keeper','PP • jacket clearance and backstop',back,SKIRT,GF,CUT,
                  'Rail-A-back' if self.face=='A' else 'Rail-B-back')

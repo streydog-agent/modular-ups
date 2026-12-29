@@ -13,6 +13,10 @@ case "${1:-verify}" in
     verify|joint)
         /usr/bin/python3 -B datums.py
         /usr/bin/python3 -B joinery.py ;;
+    service)
+        /usr/bin/python3 -B servicecheck.py ;;
+    radius)
+        /usr/bin/python3 -B radii.py ;;
     wires)
         /usr/bin/python3 -B wirecheck.py ;;
     frame)
@@ -20,5 +24,5 @@ case "${1:-verify}" in
     exchange)
         /usr/bin/python3 -B joinery.py --write ;;
     *)
-        echo 'Use verify, joint, frame, wires or exchange.'; exit 2;;
+        echo 'Use verify, joint, frame, wires, radius, service or exchange.'; exit 2;;
 esac

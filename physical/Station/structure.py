@@ -1,5 +1,5 @@
 """Lower tray, positive location and force paths for both circuit boards."""
-from datums import BOLTS, PHYSICAL, INTERCONNECT, read
+from datums import BOLTS, RIGHT_BOLTS, PHYSICAL, INTERCONNECT, read
 from solid import *
 from sheet import Channel
 
@@ -16,7 +16,10 @@ def tray():
     c.span(2.4,41.3,1.,125.,56.2,36.9)
     c.span(41.3,77.,1.,125.,56.2,56.2)
     c.span(77.,78.5,1.,125.,54.7,54.7)
-    c.span(78.5,142.5,1.,125.,58.9,58.9,(8.2,8.2))
+    # Trim 3.20 from the B return locally for the second stop block.
+    # Cut the relief from the web edge, leaving the return bend continuous.
+    c.span(78.50,84.25,1.,125.,58.9,58.9,(8.2,5.0))
+    c.span(84.25,142.5,1.,125.,58.9,58.9,(8.2,8.2))
     # One interrupted return adjacent to the 43020 release window. The
     # opposite side stays interrupted so either fixture works with one blank.
     c.span(142.5,152.5,1.,125.,54.7,54.7)
@@ -39,7 +42,7 @@ def seat_threads(m,c):
 
 def rail_hardware(m,c):
     for x in (6.35,119.65):
-        for y in BOLTS:
+        for y in (BOLTS if x<63. else RIGHT_BOLTS):
             k='Clamp'+('L' if x<63 else 'R')+str(y).replace('.','_')
             c.drill(k,'flange',(x,y,59.5),-Z,2.8,post=True)
             # Long driver from below, before liner and card stack.
@@ -104,7 +107,7 @@ def thermal_stack(m):
               *[block(123.65,108.25,z-.8,123.9,111.75,z+.8) for z in (33.5,45.5)]),WHITE,'dielectric thermal film',LASER,'ST-Bond-side')
     openings=[cyl(7.,(x,y,1.7),.5*Z) for x,y in POSTS]
     openings.append(block(38.75,65.75,1.7,122.,125.25,2.2))
-    for y in (84.,98.,105.):
+    for y in RIGHT_BOLTS[:3]:
         c.drill('Hex access','web',(119.65,y,1.9),Z,3.5,post=True)
     for z in (33.5,45.5):
         c.strap_slot(123.7,110.,z)

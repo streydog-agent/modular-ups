@@ -7,6 +7,7 @@ from math import sin,cos,radians,degrees,acos,pi
 from datums import BOOT,BOOT_HEIGHT,PITCH_UP,BATTERY,MF_HEIGHT,THERMAL,boot_point
 from connectors import power,micro
 from solid import *
+from radii import Bend
 
 
 C=cos(radians(PITCH_UP))
@@ -15,51 +16,6 @@ U=V(C,0,-S)
 W=V(S,0,C)
 BASIS=(V(BOOT,0,BOOT_HEIGHT),U,Y,W)
 ACTIVE=(4,5,9,10)
-
-
-class Bend:
-    """C1 circular bends between true cylindrical tangents in 3D."""
-    def __init__(self,p,t,d,ref):
-        self.p=V(p)
-        self.t=V(t).normalize()
-        self.d=d
-        self.tag=ref
-        self.shapes=[]
-        self.length=0.
-        self.rows=[]
-        self.row('Start',0.,0.)
-    def row(self,op,r,a):
-        self.rows.append((self.tag,op,r,round(a,6),
-                          *[round(k,6) for k in (*self.p,*self.t)],round(self.length,5)))
-    def line(self,length):
-        assert length>1.e-6,length
-        self.shapes.append(cyl(self.d,self.p,self.t*length))
-        self.p=self.p+length*self.t
-        self.length+=length
-        self.row('Straight',0.,0.)
-    def toward(self,side,r,angle):
-        assert abs(self.t.dot(side))<1.e-5
-        n=self.t.cross(side).normalize()
-        axis=self.p+r*side
-        wire=Part.Face(Part.Wire(Part.makeCircle(self.d/2,self.p,self.t)))
-        self.shapes.append(wire.revolve(axis,n,angle))
-        rotation=App.Rotation(n,angle)
-        self.t=rotation.multVec(self.t)
-        self.p=axis+rotation.multVec(self.p-axis)
-        self.length+=r*radians(angle)
-        self.row('Bend',r,angle)
-    def shift(self,side,r,offset):
-        initial=self.t
-        a=degrees(acos(1.-offset/(2*r)))
-        self.toward(side,r,a)
-        self.toward((initial-self.t*cos(radians(a))).normalize(),r,a)
-        assert (initial-self.t).Length<1.e-5
-    def finish(self,m):
-        shape=union(*self.shapes)
-        assert len(shape.Solids)==1 and abs(shape.Volume-pi*(self.d/2)**2*self.length)<.001
-        m.add(self.tag,self.tag+' • Ø'+str(self.d)+' bend allowance',shape,AMBER,
-              'air','reservation',role='exclusion')
-        return self.rows
 
 
 def feeds():
@@ -206,6 +162,8 @@ def breakout():
 def feed_clamp(m,tray):
     """A split step holds uninterrupted conductors across X1011 and X1012."""
     stock=block(106.5,79.25,35.85,122.50,95.0,45.0)
+    stock=union(stock,block(106.5,79.25,35.45,122.50,84.,35.85))
+    stock=bore(stock,block(106.,79.20,43.10,122.55,84.10,45.2))
     step=union(block(105.,79.,35.,114.15,89.45,46.),
                block(105.,89.45,35.,109.8,95.1,46.))
     ports=[]
@@ -220,8 +178,8 @@ def feed_clamp(m,tray):
     a=stock.common(step)
     b=bore(stock,step)
     spreader=m.items['Spreader']
-    for i,z in enumerate((37.90,43.05)):
-        p=V(125.,81.75,z)
+    for i,(y,z) in enumerate(((82.70,37.20),(80.95,41.55))):
+        p=V(125.,y,z)
         tray.drill('Battery relief M2','wall',p,-X,2.20,4.58)
         spreader.native.drill('Battery relief M2','wall',p-1.30*X,-X,2.25)
         clearance=cyl(2.25,p+.1*X,-12.*X)

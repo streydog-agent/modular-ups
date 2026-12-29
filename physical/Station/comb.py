@@ -2,6 +2,7 @@
 from math import pi
 from datums import PHYSICAL, INTERCONNECT, read, HERE
 from solid import *
+from radii import Bend
 
 # Jacket limits drive matched half-round compliant inserts. Rework the die
 # after wire selection. The 18 AWG radius exceeds 6 times maximum OD.
@@ -29,18 +30,20 @@ def routes():
         x=GROOVE+RADIUS
         radius=od/2
         low,high=9.2+radius+.10,52.8+radius+.10
-        components=[cyl(od,(GROOVE,y,low+RADIUS),(high-low-2*RADIUS)*Z)]
-        for z,s in ((low,1),(high,-1)):
-            p0=V(x,y,z)
-            profile=Part.Face(Part.Wire(Part.makeCircle(radius,p0,X)))
-            turn=profile.revolve(V(x,y,z+s*RADIUS),s*Y,90)
-            components+=[cyl(od,p0,(20.5-x)*X),turn]
         ref='BR'+i
-        s=union(*components)
+        path=Bend((20.50,y,low),-X,od,ref)
+        path.line(20.50-x)
+        path.toward(Z,RADIUS,90.)
+        path.line(high-low-2*RADIUS)
+        path.toward(X,RADIUS,90.)
+        path.line(20.50-x)
+        path.finish(m)
         developed=(20.5-x)*2+high-low+(pi-2)*RADIUS
-        assert len(s.Solids)==1 and abs(s.Volume-pi*radius**2*developed)<.0001
-        m.add(ref,p+' to '+q,s,AMBER if awg==18 else BLUE,'air','reservation',
-              'side-wire-OD',role='exclusion')
+        assert abs(path.length-developed)<1.e-6
+        item=m.items[ref]
+        item.label=p+' to '+q
+        item.color=AMBER if awg==18 else BLUE
+        item.part='side-wire-OD'
         table.append([i,p,q,awg,od,y,round(low,3),round(high,3),x,GROOVE,
                       RADIUS,round(developed,3),round(80-developed,3),'HOLD'])
     return m,table

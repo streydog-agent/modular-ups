@@ -191,6 +191,17 @@ class Model:
                 v=p.shape.common(q.shape).Volume
                 if v>threshold:
                     yield p.ref,q.ref,round(v,6)
+    def strict(self):
+        """Detect BOP-only errors, even in shapes that pass isValid()."""
+        bad=[]
+        for p in self.items.values():
+            for number,solid in enumerate(p.shape.Solids):
+                try:
+                    solid.check(True)
+                except Exception as err:
+                    issues=sorted(set(str(err).splitlines()[1:]))
+                    bad.append((p.ref,number,issues))
+        return bad
     def check(self,*,verbose=True):
         invalid=[]
         for k,p in self.items.items():

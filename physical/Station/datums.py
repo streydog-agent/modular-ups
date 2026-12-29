@@ -15,6 +15,7 @@ STOPS = {'INV': 0., 'A': 0., 'B': PITCH, 'Cap': PITCH}
 INWARD = {'INV': -1, 'A': 1, 'B': -1, 'Cap': 1}
 BASE_Z = 59.5
 BOLTS = (84., 98., 105., 159.5)
+RIGHT_BOLTS = (86.60, *BOLTS[1:])
 LOCK_Y = (87.5, 159.5)
 GUIDES = ((108., 71.5, 5.5), (159.5, 71.5, 4.5))
 PP_DEPTH = 20.60
@@ -22,8 +23,10 @@ MF_PLUG = 13.80
 MF_SOCKET = 24.77 - MF_PLUG
 CUP_DEPTH = 7.50
 MATE_Z = 71.5
-FUSE_X = (24., 52.)
-STOP = (103.5, 41., 63.5)
+FUSE_X = (26.5, 51.5)
+STOP = (104.30, 40.70, 59.80)
+STOP_PORT = 34.28
+STOP_DEPTH = 43.0
 BOOT = 59.5
 PITCH_UP = 15.
 BOOT_HEIGHT = 79.
@@ -72,11 +75,11 @@ SENSORS = {
     'TS415': ((71.5,11.2,28.2), '+X', '+Z'),
     'TS503': ((28.2,192.8,29.5), '+Z', '+X'),
     'TS504': ((97.8,192.8,29.5), '+Z', '-X'),
-    'TS9410': ((15.7,29.,71.5), '+Y', '-X'),
-    'TS9411': ((60.3,29.,71.5), '+Y', '+X'),
+    'TS9410': ((18.2,29.,71.5), '+Y', '-X'),
+    'TS9411': ((59.8,29.,71.5), '+Y', '+X'),
     'TS9413': ((122.25,110.,39.5), '+Y', '-X'),
     'TS9414': ((103.5,104.8,55.), '-Z', '+Y'),
-    'TS9415': ((12.,134.,75.9), '+X', '+Z'),
+    'TS9415': ((12.,133.65,75.9), '+X', '+Z'),
 }
 
 
@@ -177,12 +180,13 @@ def anchors():
         # Slotted variant. 1 to deep on FH501 and near on FH1101.
         for i in (1,2):
             deep = (i == 1) == (ref == 'FH501')
-            p.append(Entry('Fuse',ref+'.'+str(i),(x,59.5 if deep else 54.,
+            p.append(Entry('Fuse',ref+'.'+str(i),(x,59.5 if deep else 55.,
                            MATE_Z+(-4.5 if deep else 6.)), '+Y','insulated solder tab'))
-    for i,x in enumerate((98.,109.),1):
-        for j,z in enumerate((49.,78.),1):
-            p.append(Entry('Stop','S9400.'+str(i)+str(j),(x,78.,z),
-                           '-Z' if j==1 else '+Z','ZBE102 clamp entry'))
+    for i,x in enumerate((STOP[0]-10.,STOP[0]+10.),1):
+        # White catch on the NC1 end. Confirm against molded numbering.
+        for j,dz in enumerate((15.70,-16.30),1):
+            p.append(Entry('Stop','S9400.'+str(i)+str(j),(x,STOP[1]+STOP_PORT,STOP[2]+dz),
+                           '+Z' if j==1 else '-Z','ZBE102 mouth. 10 deg towards +Y. See Stop.csv'))
     for i in range(4):
         p.append(Entry('Fan','B1401.'+str(i+1),(84.,198.,18.2+i*1.4),'+X',
                        'AWG26 integral 320…350'+(' isolate' if i>=2 else '')))

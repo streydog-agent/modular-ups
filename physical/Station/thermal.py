@@ -192,6 +192,8 @@ def monitor(m,ref,edge,depth,points,bed):
 def auxiliaries(m):
     monitor(m,'TS9413',6.,2.825,[(6.,1.35),(1.05,4.425)],.25)
     monitor(m,'TS9415',5.90,11.00,[(5.90,2.50),(1.05,4.425)],.20)
+    m.add('TS9415Strip','P2 • bearing pad',block(10.6,128.95,64.975,13.4,138.60,65.10),
+          ACCENT,SIL,LASER,'ST-P2-film',note='Match thickness to strap before setting tension.')
     # Avoid C502 relief path, accommodate the maximum body and wrap the bed
     # under a removable mid-height keeper. The cradle reacts lateral forces.
     monitor(m,'TS9414',13.30,9.94,[(13.30,.65),(7.,1.10),(1.05,4.425)],.125)
