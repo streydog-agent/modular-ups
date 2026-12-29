@@ -27,6 +27,8 @@ class Land:
         else:
             shape = "circle" if self.kind == "ball" else "rect"
             layers = '"F.Cu" "F.Mask"' + (' "F.Paste"' if self.paste else "")
+        if self.kind == "paste":
+            layers = '"F.Paste"'
         tech = "np_thru_hole" if self.drill and not self.number else ("thru_hole" if self.drill else "smd")
         drill = f"(drill {self.drill})" if self.drill else ""
         return (f'  (pad "{self.number}" {tech} {shape} (at {self.x:.4f} {self.y:.4f}) '
@@ -123,16 +125,9 @@ def drawings():
     products.append(package("GYC_10x12.5_W", "Nichicon MCW 10x12.5. Provisional aid electrodes. No mechanical release",
                             11, 10.3, [smd(1, -4.2, 0, 4.4, 2.5), smd(2, 4.2, 0, 4.4, 2.5)] +
                             [smd("", x, y, 1.8, 1.0) for x in (-4.2, 4.2) for y in (-3.6, 3.6)]))
-    # TI SLVSH28A RYQ0021A, transferred from Control. Pads 7–11 span the package.
-    ryq = []
-    for i in range(4):
-        y = -.75 + .5*i
-        ryq.extend([smd(i+1, -2.4, y, .6, .25), smd(17-i, 2.4, y, .6, .25)])
-    for i, x in enumerate([-2.04, -1.54, -1.04, -.54, 0, .54, 1.04, 1.54, 2.04]):
-        if i in (0, 1, 7, 8):
-            h = .65 if i in (0, 8) else .6
-            ryq.extend([smd(5+i, x, 1.7-h/2, .25, h), smd(21-(0, 1, 7, 8).index(i), x, -1.7+h/2, .25, h)])
-        else:
-            ryq.append(smd(5+i, x, 0, .25, 3.4))
-    products.append(package("RYQ0021A", "TI TPS552892 VQFN 21", 5, 3, ryq))
+    # TI SBVS372C DRV0006A, component side. Two stencil openings, 87.5% EP coverage.
+    drv = perimeter(3, 1.95, .65, .45, .30)
+    drv.append(smd(7, 0, 0, 1, 1.6, False))
+    drv.extend(Land("", 0, y, 1, .7, "paste") for y in (-.45, .45))
+    products.append(package("DRV0006A", "TI TPS7A2501 WSON 6 with grounded thermal pad", 2, 2, drv))
     return dict(products)

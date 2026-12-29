@@ -187,7 +187,7 @@ def verify_control(tmp):
     assert ctrl['U701','42']==ctrl['R8220','1']=='CMD_PWM'
     assert ctrl['J673','1']=='EN_PWM' and ctrl['J676','1']=='CMD_DIG'
     assert ctrl['U1802','67']=='CMD_DIG'
-    # U8200 is the only source. Permit FPGA pad reassignment but reject a return
+    # U8201 PG is the only source. Permit FPGA pad reassignment but reject a return
     # wire without an input, an active Control drive or a missing pull-down.
     assert 'V10_AUX' not in ctrl.values() and not {'R91701', 'U8200', 'U8201'} & {r for r,p in ctrl}
     assert ctrl['U1850','4']==ctrl['J683','1']=='MR_OK'
@@ -196,7 +196,7 @@ def verify_control(tmp):
               if normal(net.get('name'))=='BIAS_OK' for n in net.findall('node')]
     assert status.count(('U1802','input'))==1 and all(t in ('passive', 'input') for r,t in status)
     assert ctrl['J671','1']==ctrl['R8207','2']=='PGND'
-    assert doc.findtext("components/comp[@ref='R8207']/value")=='10K 1%'
+    assert doc.findtext("components/comp[@ref='R8207']/value")=='47K 1%'
     assert doc.findtext("components/comp[@ref='U1850']/value")=='SN74AHCT1G126DBVR'
     # The load and acquisition calculations use these live C2 paths.
     assert ctrl['U530','7'] == ctrl['U531','3'] == ctrl['U8401','5'] == 'POST_I'
@@ -230,13 +230,16 @@ def critical_values(catalog):
                     R415='RH0505R600FE02', U415='UCC27511ADBVR',
                     Q415='BSC035N10NS5ATMA1', D415='SMBJ48A-E3/52',
                     F9671='0451006.MRL', F9673='0451002.MRL', R502='WSK25125L000DEA', R9670='WSK25122L000DEA',
-                    U8200='TPS3700DDCR', U8201='TPS552892RYQR', L91701='XAL7070-472ME',
-                    R8206='RC0603FR-072K2L', R91702='RC0603FR-074K7L',
-                    R91705='PLT0603Z9421LST1', R91706='PLT0603Z1201LST1',
-                    R8203='PLT0603Z1622LST1', R8204='RT0603BRD0778R7L', R8205='RT0603BRD07590RL',
+                    U8201='TPS7A2501DRVR', D8201='STPS2L25U',
+                    R8206='RC0603FR-0710KL', R91702='RC0603FR-074K7L',
+                    R91705='RT0603BRD0718KL', R91706='RT0603BRD072K55L',
+                    C91706='GRM32ER71E226KE15L', C91710='C1210C225K5RACTU',
+                    C510='C1206C475K3RACTU', C511='C0805C225K3RACTU', R510='RC0603FR-0724R9L',
                     U5801='INA241A3IDDFR', U5802='INA241A3IDDFR', U5803='TLV9024PWR')
     for keys, sku in [
-        ('C91706 C91707 C91708 C91710 C91711 C91712 C91713', 'GRM32ER71E226KE15L'),
+        ('C512 C612', 'C0805C474K3RACTU'),
+        ('C518 C527', 'C0603C104K3RACTU'), ('Q502 Q503 Q602 Q603', 'BSC035N10NS5ATMA1'),
+        ('R514 R515 R614 R615','RC0805FR-0710KL'),
         ('R591 R592', 'CSS4J-4026R-1L00F'), ('R571 R572 R671 R672', 'RC0603FR-071RL'),
         ('R528 R628','RT0603BRD07976RL'), ('C516 C616','C1206C683K5RACTU'),
         ('C517 C520','C0603C201J5GACTU'), ('C521 C621','C0805C474K3RACTU'),
@@ -249,7 +252,9 @@ def critical_values(catalog):
     for ref,mpn in expected.items():
         assert catalog[ref]['MPN']==mpn, (ref, catalog[ref]['MPN'], mpn)
     for ref, value in dict(R518='15k', R519='68k1', C525='22p', C514='22n', R607='10k',
-                           R415='5R6', R416='47R', R417='10R', R418='10k', R419='10k', C415='100n', C416='1u',
+                           R91702='4K7', R91705='18K', R91706='2K55', R8206='10K',
+                           C91706='22u', C91710='2u2', R510='24R9', C510='4u7', C511='2u2',
+                           C512='470n', C612='470n', R415='5R6', R416='47R', R417='10R', R418='10k', R419='10k', C415='100n', C416='1u',
                            R610='10k', R611='100R', C601='9n1', R528='976R', R628='976R',
                            R7804='11k', R7805='100k', R7806='2k2', R7807='1k',
                            R7810='1k', C7807='100n', R5812='10k', R503='82R', R504='82R', R414='22R').items():
@@ -318,8 +323,7 @@ def main(write, peers):
     assert omitted==DNP
     assert components['R91701'].findtext('value')=='4K7'
     assert components['R91701'].findtext('fields/field[@name="MPN"]')=='RC0603FR-074K7L'
-    for pin in ('1', '6'):
-        assert doc.find(f"nets/net/node[@ref='U8200'][@pin='{pin}']").get("pintype")=='open_collector'
+    assert doc.find("nets/net/node[@ref='U8201'][@pin='3']").get("pintype")=='open_collector'
     catalog = {r["Reference"]: r for r in bom}
     assert len(catalog)==len(bom)
     assert set(catalog)==set(actual)-selected('exclude_from_bom')-omitted

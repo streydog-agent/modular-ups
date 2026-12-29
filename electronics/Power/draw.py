@@ -20,6 +20,7 @@ SUPPLIES = {
     "BRICK_IN": ("D9671", "passive OR supply entry, either diode"),
     "A_SRC": ("R90203", "input precharge common source"),
     "B_SRC": ("R90213", "output precharge common source"),
+    "BG_IN": ("D8201", "diode-fed local LDO input"),
 }
 SYMBOLS = {}
 STROKE = "(stroke (width 0.22) (type default))"

@@ -9,16 +9,16 @@
 | SN74 packages within that count | 29 | 7 |
 | Control lands | 199 | 181 |
 | Control open links | 8 | 7 |
-| Power fitted parts | 224 | 252 |
-| Combined fitted parts | 598 | 519 |
+| Power fitted parts | 224 | 232 |
+| Combined fitted parts | 598 | 499 |
 
-Counts use fitted rows in [Control](BOM.csv) and [Power](../Power/Population.csv) against [469d96c](https://github.com/streydog-agent/modular-ups/tree/469d96c/electronics). The gate supply accounts for the 28 positions transferred to Power. The net savings are 79 positions per station or 237 across three. Excludes harness, inverter and mechanical equipment.
+Counts use fitted rows in [Control](BOM.csv) and [Power](../Power/Population.csv) against [469d96c](https://github.com/streydog-agent/modular-ups/tree/469d96c/electronics). The 28 fitted positions moved to Power in the watchdog study became eight with the 10 V LDO. The net savings are 99 positions per station or 297 across three. Excludes harness, inverter and mechanical equipment.
 
 ## Where each function went
 
 | Function | Implementation | What to check |
 |---|---|---|
-| Gate drive power | [Power p. 10](../drawings/Power-Schematic.pdf#page=10) now makes and monitors 10.62 V beside the LM5170. J570 to J670 carries BIAS_OK only. | Never combine revisions. Check sequencing and backfeed through an unpowered interface. |
+| Gate drive power | [Power p. 10](../drawings/Power-Schematic.pdf#page=10) uses U8201 to make 10 V beside the LM5170. J570 to J670 carries the LDO power-good signal. U8200 is removed. | Never combine revisions. Check [dropout, loss of independent overvoltage indication and backfeed](Budget.md#gate-supply-margin). |
 | CAN and reference clock | [Control p. 10](../drawings/Control-Schematic.pdf#page=10) uses U740 for the station's single 5 V converter. TCAN1042HGVDRQ1 uses 5 V and 3.3 V logic. THVD1452DR runs on the existing 3.3 V rail. Both reference P2. | Loss of isolation exposes both transceivers to P2 displacement. Test broken P2, dark nodes and transients. The former C1/C4 reference pair floats at every station. |
 | Coded end loop | [Control p. 11](../drawings/Control-Schematic.pdf#page=11) feeds the passive loop from 3.3 V. MCU PC3 measures it and PB15 returns the decision. PB14 now reports OUT_MATCH. | The [C predicate](../../firmware/controls/interlock.h) is host-tested. Require fresh ADC results on target. A false high verdict can mask an opening. |
 | Role, contacts, sequencing and fault memory | U1802 samples contacts, checks roles, stores faults, decides when to operate precharge, relays and the remote, and checks feedback. | Sampled openings can be missed. Verify input levels, bounce, timing and behavior with no FPGA configuration. |

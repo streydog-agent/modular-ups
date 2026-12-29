@@ -1,5 +1,5 @@
 Source,Power,Net_P,C3_from,Conductor,C3_to,Control,Net_C,At_Power,Function,State
-Relay,J570.1,BIAS_OK,XPJ570P1.1,BR_BIAS_OK,XCJ670P1.1,J670.1,BIAS_OK,out,"U8200 voltage window, 10k down at Control",HOLD
+Relay,J570.1,BIAS_OK,XPJ570P1.1,BR_BIAS_OK,XCJ670P1.1,J670.1,BIAS_OK,out,"U8201 open drain PG, 47k down at Control",HOLD
 Relay,J571.1,PGND,XPJ571P1.1,BR_PGND_571,XCJ671P1.1,J671.1,PGND,return,voltage status return,HOLD
 Relay,J572.1,UVLO_D,XPJ572P1.1,BR_UVLO_D,XCJ672P1.1,J672.1,UVLO_D,in,UVLO veto,HOLD
 Relay,J573.1,EN_REQ_IN,XPJ573P1.1,BR_EN_REQ_IN,XCJ673P1.1,J673.1,EN_PWM,in,R7807 ahead of clamp,HOLD

@@ -268,7 +268,7 @@ R811,FIT,10K 0.1%,Resistor_SMD:R_0603_1608Metric,1=V12_UV 2=PGND,HOLD,Supervisio
 R812,FIT,324K 0.1%,Resistor_SMD:R_0603_1608Metric,1=V12_LOCAL 2=V12_OV,HOLD,Supervision,02    Incoming 12 V,
 R813,FIT,10K 0.1%,Resistor_SMD:R_0603_1608Metric,1=V12_OV 2=PGND,HOLD,Supervision,02    Incoming 12 V,
 R8201,FIT,10K 1%,Resistor_SMD:R_0603_1608Metric,1=LIVE 2=PGND,HOLD,GateSupply,01    Gate voltage status,
-R8207,FIT,10K 1%,Resistor_SMD:R_0603_1608Metric,1=BIAS_OK 2=PGND,HOLD,GateSupply,Default low on loss of J570 voltage status,
+R8207,FIT,47K 1%,Resistor_SMD:R_0603_1608Metric,1=BIAS_OK 2=PGND,HOLD,GateSupply,Default low on loss of J570 voltage status,
 R8220,FIT,10K 1%,Resistor_SMD:R_0603_1608Metric,1=CMD_PWM 2=PGND,HOLD,Drive,03    Pulse and readback,
 R8223,FIT,33R 1%,Resistor_SMD:R_0603_1608Metric,1=PWM_AND 2=CMD_DIG,HOLD,Drive,03    Pulse and readback,
 R8224,FIT,4K7 1%,Resistor_SMD:R_0603_1608Metric,1=PWM_AND 2=PGND,HOLD,Drive,03    Pulse and readback,

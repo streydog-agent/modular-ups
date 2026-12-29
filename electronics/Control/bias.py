@@ -54,13 +54,13 @@ def bias():
     tp(7404,W)
     tp(7405,G)
     sheet("GateSupply","Power board voltage feedback and fixed-speed cooling",
-          "J670 brings back the independent voltage window from Power    •    Keep R91701 open on Power    •    No gate drive rail on Control")
+          "J670 brings back U8201 power-good status from Power    •    Keep R91701 open on Power    •    No gate drive rail on Control")
     block("01    Gate voltage status", "U1850 gates MR_OK with LIVE and progress.",
-          "Power monitors the local 10.62 V rail at U8200.",
+          "U8201 reports 10 V status through its PG pin.",
           "An open J670 must inhibit UVLO_D. Disable FPGA pulls.")
     res(8201,"10K","LIVE",G)
     power(670,671)
-    res(8207,"10K","BIAS_OK",G,role="Default low on loss of J570 voltage status")
+    res(8207,"47K","BIAS_OK",G,role="Default low on loss of J570 voltage status")
     tp(8207,"BIAS_OK")
     block("02    Two-wire fan","F1401 protects the motor lead. Check stall and startup.",
           "The 12 V fan runs whenever station bias is up.", "Insulate PWM and tach separately. No run veto.")

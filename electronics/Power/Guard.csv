@@ -12,17 +12,38 @@ MR_open,0.000000,0.661985,V,"R5812 +1%, MR 70k minimum, R91701 absent. No cable-
 EN_old_low,0.000000,0.400721,V,"Rejected 1k / 10k with U1850 VOL 0.44 V, 1% arms before leakage",HOLD
 EN_omitted,0.000000,0.026583,V,"R91701 absent, R91702 +1%, 5.6 µA source sensitivity",HOLD
 EN_low,0.000000,0.235359,V,"Hypothetical fitted divider, VOL 0.44 V, 5.6 µA source sensitivity",HOLD
-EN_high,1.881000,2.664409,V,"Hypothetical divider, MR_OK 3.8–5.25 V, opposing 1% arms",HOLD
-MR_load,0.000000,1.094455,mA,"R5812 and hypothetical EN divider, 5.25 V trial",HOLD
+EN_high,1.867841,2.664409,V,"Hypothetical divider, MR_OK 3.8–5.25 V, opposing 1% arms",HOLD
+MR_load,0.000000,1.100055,mA,"R5812 and hypothetical EN divider, 5.25 V trial",HOLD
 EN_wire_open,0.000000,0.192071,V,"J583 open, 70k minimum MR pull, hypothetical divider, 5.6 µA source sensitivity",HOLD
 MR_high_Z,0.000000,0.684051,V,"U1850 disabled, +2.5 µA IOZ, R91701 absent, 5.25 V and 70k pull",HOLD
 EN_high_Z,0.000000,0.197818,V,Same disabled output with hypothetical divider and 5.6 µA source sensitivity,HOLD
-BIAS_OK_high,2.429040,3.600000,V,"3.0–3.6 V source, 11.6 µA sink trial, no wire drop or return shift",HOLD
-BIAS_OK_open,0.000000,0.111100,V,"J670 open, 10k +1%, 11 µA sourcing trial, no FPGA pull or keeper",HOLD
-BIAS_OK_open_at_2V,0.198020,0.202020,mA,Current to reach FPGA VIH through R8207 alone. Active pullup can exceed this,HOLD
+BIAS_OK_high,2.371173,3.600000,V,"3.0–3.6 V source, 11.3 µA sink trial, no wire drop or return shift",HOLD
+BIAS_OK_open,0.000000,0.522170,V,"J670 open, 47k +1%, 11 µA sourcing trial, no FPGA pull or keeper",HOLD
+BIAS_OK_sink,0.000000,0.374636,mA,3.6 V / 9.9k plus 11 µA. PG VOL 0.4 V at 500 µA in valid low state,HOLD
+BIAS_OK_open_at_2V,0.042132,0.042983,mA,Current to reach FPGA VIH through R8207 alone. Active pullup can exceed this,HOLD
+V10_regulated,9.775010,10.214495,V,"Ref over temperature, line, load, resistor and ±100 nA FB trials. Requires BG_IN >= nominal + 0.5 V and 1–300 mA",HOLD
+VCCA_DC,9.523520,10.214495,V,"0–10 mA through R510 +1%, no wire drop, ripple or AGND shift",HOLD
+V12_drop_budget,0.347059,1.507059,V,"Available for D8201, distribution and negative ripple at 10.84 and 12 V, preserving TI regulation conditions",HOLD
+BG_in_margin_0.25,0.097059,0.195505,V,10.84 V minus assumed drop. Margins vs nominal+0.5 V and high corner+180 mV (150 mA test),HOLD
+BG_in_margin_0.45,-0.102941,-0.004495,V,10.84 V minus assumed drop. Margins vs nominal+0.5 V and high corner+180 mV (150 mA test),HOLD
+PG_rise_typ,9.293435,9.293435,V,No specified minimum rising threshold. 96.5% maximum with 10k pull and valid VIN,HOLD
+PG_fall_trial,8.394071,8.993647,V,84% minimum to 90% typical at nominal. No specified maximum,HOLD
+U501_UVLO_fall,7.600000,8.300000,V,SNVSAQ6D §7.5. Both limits below the recommended 9 V minimum,HOLD
+U501_UVLO_rise,8.100000,8.900000,V,VCC rising. Check VCCA lag separately,HOLD
+Gate_charge,28.000000,34.800000,mA,"4 × 100 kHz × 70 or 87 nC at 50 V, 50 A, 0–10 V",HOLD
+Bias_DC,45.252187,52.052187,mA,"Gate charge, 5 mA logic per phase, divider, R7806 and one active gate pull per leg",HOLD
+Gate_edge,0.039545,0.174000,V,"1–2 gate charges on 2.2 to 1 µF local effective. Excludes ESR, ESL and driver dynamics",HOLD
+Boot_edge,0.185106,0.370213,V,"Single 87 nC step, C512 or C612 nominal to half, excludes rectifier, gate pull and switching loss",HOLD
+Bias_ramp,10.232772,102.327718,mA,"1–10 ms nominal linear charge of VCC, VCCA and both boot caps. Separate from 99 mA DC trial",HOLD
+Bias_ramp_min,0.341092,0.509093,ms,Charge / (300 mA less 0 or 99 mA) at nameplate. No inrush guarantee,HOLD
+BG_in_loss,1.813166,1.813166,mA,"Total input drain to reach OUT minus 0.3 V at 20 ms. EN low, 11 µF from 12 V, 9.3 µF discharging through divider only",HOLD
+LDO_loss_99,0.232274,0.283274,W,"12–12.51 V samples, no credit for D8201 drop, 1 mA ground assumption",HOLD
+LDO_rise_99,17.025684,20.763984,K,"TI 73.3 K/W reference only. Verify copper, nearby heat sources and transient junction",HOLD
+LDO_loss_300,0.679497,0.833007,W,"12–12.51 V samples, no credit for D8201 drop, 1 mA ground assumption",HOLD
+LDO_rise_300,49.807127,61.059410,K,"TI 73.3 K/W reference only. Verify copper, nearby heat sources and transient junction",HOLD
 RESET_release,12.000000,28.000000,ms,"CT open, after SENSE and MR recover",HOLD
 PERMIT_gate,4.093207,4.739029,V,"Before falling trip to 5.25 V trial, 1% arms, 0.4 to 0 µA sink",HOLD
 reset_sink,0.000000,0.482094,mA,"Pullup contribution only, 5.25 V trial, RESET at ground",HOLD
 enable,2.678571,2.946429,V,"At U501 for given J573 levels, two 100k sinks and R607",HOLD
-block_bias,51.265636,55.250284,mW,"R7806 enabled, neglect Q7803 voltage",HOLD
+block_bias,45.913682,66.115702,mW,"R7806 at −1% and 10 V or 12 V, neglect Q7803 voltage",HOLD
 bank_energy,1.088882,1.347038,J,"Nameplates at 48 V and nominal OVPA, linked C502",HOLD

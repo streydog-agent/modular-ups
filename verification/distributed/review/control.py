@@ -4,7 +4,6 @@ No hardware I/O. Measurement intervals are illustrative. Reject ambiguous pickup
 The retired OR packing experiment remains at 78e63e4.
 """
 from math import exp, log, isclose, isfinite
-from itertools import product
 from power import read
 from characterization import Window, resistance
 
@@ -68,44 +67,54 @@ def check():
         for pad in pads.split():
             assert pins[pad]==net,(pad,pins[pad],net)
     assert len({k for k in b if k.startswith("K")})==4
-    # Power monitors bias locally. Control receives a logic indication only.
-    assert "V10_AUX" not in pins.values() and "ISO5" not in pins.values()
-    for ref,terms in {"U8201":["3=NC","11=V10_AUX","12=V10_AUX"],"U8200":["1=BIAS_OK","6=BIAS_OK"],
-                      "J570":["1=BIAS_OK"], "R91701":["1=MR_OK","2=GATE_EN"]}.items():
-        assert set(terms).issubset(power[ref]["Pin_nets"].split())
-    assert power["R91701"]["Population"]=="DNP"
-    top,mid,bot=map(value,("R8203","R8204","R8205"))
-    target=1.2*(1+value("R91705")/value("R91706"))
-    lo=.4*(top+mid+bot)/(mid+bot)
-    hi=.4*(top+mid+bot)/bot
-    # TI TPS3700 positive and negative thresholds, TPS552892 VREF.
-    # Printed resistor tolerances only, unrelated worst-case corners.
-    def limits(middle, bottom):
-        def span(pick):
-            return min(pick), max(pick)
-        def trip(refs, upper):
-            v=[]
-            for a,b,c,ref in product((.999,1.001),(.999,1.001),(.999,1.001),refs):
-                t,m,l=top*a,middle*b,bottom*c
-                v.append(ref*(t+m+l)/(l if upper else m+l))
-            return span(v)
-        return [trip(edge, upper) for edge in ((.396,.404),(.387,.400)) for upper in (False,True)]
-    vmin,vmax=[v*(1+value("R91705")*a/value("R91706")/b)
-               for v,a,b in ((1.188,.999,1.001),(1.212,1.001,.999))]
-    former=limits(33.2,619)
-    assert former[3][0]<vmax and former[1][0]-vmax<.020
-    uv_on,ov_trip,uv_trip,ov_on=limits(mid,bot)
-    assert 9<uv_trip[0] and uv_on[1]<vmin<target<vmax<ov_on[0] and ov_trip[1]<12
-    print(f"DC low/high margins {1000*(vmin-uv_on[1]):.1f}, {1000*(ov_on[0]-vmax):.1f} mV")
-    print(f"Regulated {vmin:.4f} to {vmax:.4f} V, extreme UV/OV trips {uv_trip[0]:.4f}/{ov_trip[1]:.4f} V")
-    print(f"R7806 stress at upper trip {ov_trip[1]**2/(2.2*.99):.2f} mW before hot derating")
+    # Local TPS7A25. Verify the two native pin tables and the actual stuffing.
+    assert {"U8200","L91701"}.isdisjoint(power)
+    assert {"V10_AUX","ISO5","BG_IN"}.isdisjoint(pins.values())
+    assert power["U8201"]["Value"].startswith("TPS7A2501")
+    for ref,nets in {
+        "U8201":"V10_AUX BG_FB BIAS_OK GATE_EN PGND BG_IN PGND",
+        "D8201":"BG_IN V12_LOCAL","J570":"BIAS_OK",
+        "R91701":"MR_OK GATE_EN","R91702":"GATE_EN PGND",
+        "R91705":"V10_AUX BG_FB","R91706":"BG_FB PGND",
+        "R8206":"V3V3 BIAS_OK","C91706":"BG_IN PGND","C91710":"V10_AUX PGND",
+    }.items():
+        assert power[ref]["Pin_nets"].split()==[f"{i}={net}" for i,net in enumerate(nets.split(),1)],ref
+        assert power[ref]["Population"]==("DNP" if ref=="R91701" else "LAND" if ref=="J570" else "FIT"),ref
+    assert "19=V10_AUX" in power["U501"]["Pin_nets"].split()
+    assert b["R8207"]["Value"]=="47K 1%" and pins["R8207.2"]=="PGND"
+    # TI SBVS372C §6.5. Reference, ratio, 10 nA FB trial, line and load.
+    top,bot=map(value,("R91705","R91706"))
+    target=1.24*(1+top/bot)
+    vmin=(1.228*(1+top*.999/(bot*1.001))-10e-9*top*1.001)*.999*.995
+    vmax=(1.252*(1+top*1.001/(bot*.999))+10e-9*top*1.001)*1.001*1.005
+    assert 9 < vmin < target < vmax < 12 and abs(target-10)<.01
+    # Load and wiring sensitivities. Full regulation at the low input is unproven.
+    print(f"DC trial {vmin:.3f} to {vmax:.3f} V. At 10.84 V allow {10.84-target-.5:.3f} V for D8201 and wiring at TI test conditions.")
+    assert .84*target < 9 < .965*target
+    # U736 sees the incoming supply upstream of D8201, not actual VCC.
+    # TI SBVS187G §6.5, ±25 nA input sensitivity and 0.1% resistor arms.
+    assert b["U736"]["Value"].startswith("TPS3700")
+    for net,pads in {"V12_LOCAL":"R810.1", "V12_UV":"R810.2 R811.1 U736.3",
+                     "PGND":"R811.2", "RAILS_OK":"U736.1 U736.6"}.items():
+        assert all(pins[pad]==net for pad in pads.split())
+    assert [b[q]["Value"] for q in ("R810","R811")]==["261K 0.1%","10K 0.1%"]
+    uv_min=.387*(1+261e3*.999/(10e3*1.001))-25e-9*261e3*.999
+    uv_max=.400*(1+261e3*1.001/(10e3*.999))+25e-9*261e3*1.001
+    assert 9 < uv_min < uv_max
+    print(f"U736 falling {uv_min:.3f}–{uv_max:.3f} V at Control. Slow common sag allows {uv_min-9:.3f} V total drop to 9 V before delays.")
+    # PG sink and illustrative input leakage. Valid local supplies and no pulls.
+    up,down=value("R8206"),47000
+    sink=3.6/(up*.99)+11e-6
+    high=(3.0-11.3e-6*up*1.01)*down*.99/(down*.99+up*1.01)
+    broken=11e-6*down*1.01
+    assert sink<500e-6 and high>2.0 and max(broken,.4)<.85
+    # Old pull-up overloads PG. Old pull-down fails high with new pull-up.
+    assert (3.6-.4)/2200>500e-6 and 3*10000/(10000+up)<2
+    assert 309e-6*down>2
+    print(f"J670 trial PG sink {sink*1e6:.1f} uA, high {high:.3f} V, open {broken:.3f} V. Active pull-up defeats open default.")
     caps={r["Net"]:float(r["Combined_uF"]) for r in read(c+"DirectCaps.csv")}
-    cap=caps["V10_AUX"]*1e-6
-    pull=1/(1/value("R8202")+1/(top+mid+bot)+1/(value("R91705")+value("R91706")))
-    # No assumed active discharge. A disabled regulator can leave stored bias.
-    tail=cap*pull*log(target/lo)
-    assert tail>0 and isclose(cap,93e-6)
-    print(f"Gate {target:.3f} V, sense {lo:.3f} to {hi:.3f} V, {tail*1000:.2f} ms passive decay to UV (ideal).")
+    assert isclose(caps["V10_AUX"],7.1)
+    print(f"Direct bias charge {caps['V10_AUX']*target:.1f} uC, excluding switched loads.")
     # C1 power-on stress: 88.2 uF at 12 V alone requires ~1.06 A for a 1 ms ramp.
     assert 1 < caps["BUCK_12"]*.012 < 2
     # Pilot example from the C3 table. The stopped case may start already equal.

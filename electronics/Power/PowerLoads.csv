@@ -1,17 +1,20 @@
 Screen,Low,High,Unit,Assumption,State
 SYS5 direct capacitors,1.500000,1.500000,uF,"Nameplate only. Excludes boot, switched nodes and remote loads",HOLD
 SYS5 direct charge,0.750000,7.500000,mA,"Linear ramp in 10 ms vs 1 ms, excludes DC",HOLD
-V3V3 direct capacitors,6.100000,6.100000,uF,"Nameplate only. Excludes boot, switched nodes and remote loads",HOLD
-V3V3 direct charge,2.013000,20.130000,mA,"Linear ramp in 10 ms vs 1 ms, excludes DC",HOLD
-V10_AUX direct capacitors,93.000000,93.000000,uF,"Nameplate only. Excludes boot, switched nodes and remote loads",HOLD
-V10_AUX direct charge,98.766000,987.660000,mA,"Linear ramp in 10 ms vs 1 ms, excludes DC",HOLD
-V12_LOCAL direct capacitors,290.500000,290.500000,uF,"Nameplate only. Excludes boot, switched nodes and remote loads",HOLD
-V12_LOCAL direct charge,348.600000,3486.000000,mA,"Linear ramp in 10 ms vs 1 ms, excludes DC",HOLD
+V3V3 direct capacitors,6.000000,6.000000,uF,"Nameplate only. Excludes boot, switched nodes and remote loads",HOLD
+V3V3 direct charge,1.980000,19.800000,mA,"Linear ramp in 10 ms vs 1 ms, excludes DC",HOLD
+V10_AUX direct capacitors,7.100000,7.100000,uF,"Nameplate only. Excludes boot, switched nodes and remote loads",HOLD
+V10_AUX direct charge,7.094988,70.949882,mA,"Linear ramp in 10 ms vs 1 ms, excludes DC",HOLD
+BG_IN direct capacitors,22.000000,22.000000,uF,"Nameplate only. Excludes boot, switched nodes and remote loads",HOLD
+BG_IN direct charge,26.400000,264.000000,mA,"Linear ramp in 10 ms vs 1 ms, excludes DC",HOLD
+V12_LOCAL direct capacitors,224.400000,224.400000,uF,"Nameplate only. Excludes boot, switched nodes and remote loads",HOLD
+V12_LOCAL direct charge,269.280000,2692.800000,mA,"Linear ramp in 10 ms vs 1 ms, excludes DC",HOLD
 BRICK_IN direct capacitors,360.000000,360.000000,uF,"Nameplate only. Excludes boot, switched nodes and remote loads",HOLD
 BRICK_IN direct charge,1728.000000,17280.000000,mA,"Linear ramp in 10 ms vs 1 ms, excludes DC",HOLD
 J7801 SYS5 tally,15.425783,15.425783,mA,"Trial leg amps, reference, pulls, dividers and veto. Not a guarantee.",HOLD
-J7809 V3V3 tally,4.865893,56.865893,mA,"Four buffers, U8200 and BIAS_OK low at 3.6 V. High adds 2 x 26 mA driver fault overlap",HOLD
-V10_AUX local stimulus,99.000000,99.000000,mA,Historical gate bias stimulus only. Include in the combined 12 V demand once,HOLD
+J7809 V3V3 tally,3.563636,55.563636,mA,Four buffers and BIAS_OK low at 3.6 V. High adds 2 x 26 mA driver fault overlap,HOLD
+V10_AUX local stimulus,99.000000,99.000000,mA,"Trial including gates, R7806 and divider. Add to the 12 V demand once",HOLD
+V12_LOCAL LDO ground,0.000000,1.000000,mA,Trial only. TI lists 15 uA typical at 1 mA load. Verify at full bias,HOLD
 V12_LOCAL test driver,0.000000,5.000000,mA,C2 trial allowance including gate pull-down. Excludes switching transient,HOLD
 V12_LOCAL coils -25 C,2.565321,2.565321,W,"Both relays at 12.51 V, -10% resistance and linear copper adjustment. Excludes C2",HOLD
 V12_LOCAL coils 23 C,2.081399,2.081399,W,"Both relays at 12.51 V, -10% resistance and linear copper adjustment. Excludes C2",HOLD

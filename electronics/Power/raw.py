@@ -55,56 +55,40 @@ def auxiliary():
 
 
 def gate_bias():
-    sheet("GateBias", "Gate supply  /  10.62 V and independent voltage window",
-          "U9652 feeds U8201 locally. The early MR_OK request precedes BIAS_OK. The only return to Control on J570 is a 3.3 V status signal.",
+    sheet("GateBias", "Gate supply  /  10 V linear regulator",
+          "U9652 feeds U501 locally. Request bias before granting PWM. J570 reports 3.3 V status only. Never mix with the old supply wiring.",
           "V12_LOCAL  /  PGND")
-    group("01    Arm and convert", "J583 also drives U7803.3 on Boost.",
+    group("01    Local input",
+          "V12_LOCAL comes from U9652.",
+          "D8201 keeps the other loads from rapidly",
+          "draining C91706 during shutdown.",
+          "Check cold drop and hot reverse leakage.")
+    add("D8201", "STPS2L25U", "STPS2L25U", DIO+"D_SMB", "Diode",
+        "K A", ["BG_IN", "V12_LOCAL"], "Retain the LDO input during 12 V loss")
+    c(91706, "22u 25V", "BG_IN", G, "GRM32ER71E226KE15L", "1210")
+
+    group("02    Request and inhibit",
+          "J583 also drives U7803.3 on Boost.",
           "R91701 stays open. R91702 holds EN low.",
-          "EXTVCC floats for the internal LDO.",
-          "Leave PG open to avoid backfeeding VCC.")
-    ic(8201, "TPS552892RYQR", "C1:RYQ0021A",
-       "EN MODE =PG =CC DITH FSW *VIN %SW1 *PGND %SW2 !VOUT ISP ISN FB >COMP >CDC *AGND !VCC >BOOT2 >BOOT1 EXTVCC",
-       "GATE_EN BG_VCC NC NC PGND BG_FREQ V12_LOCAL BG_SW1 PGND BG_SW2 V10_AUX V10_AUX V10_AUX BG_FB "
-       "BG_COMP NC PGND BG_VCC BG_BOOT2 BG_BOOT1 NC")
+          "Removing the request turns off the LDO.",
+          "Charge can remain on V10_AUX.")
     r(91701, "4K7", "MR_OK", "GATE_EN", dnp=True, role="Physical gate supply inhibit")
     r(91702, "4K7", "GATE_EN", G)
-    r(91703, "49K9", "BG_FREQ", G, True)
-    c(91701, "10u 25V", "BG_VCC", G, "GRM31CR71E106KA12L", "1206")
-    bypass(8201, "V12_LOCAL")
 
-    group("02    Switches and feedback", "BG_SW1 and BG_SW2 belong to U8201 alone.",
-          "Short ISP to ISN and VOUT. No slow current servo.",
-          "Check hot saturation, compensation and ripple.")
-    add("L91701", "4u7", "XAL7070-472ME", "Inductor_SMD:L_Coilcraft_XAL7070-XXX",
-        "L", "1 2", ["BG_SW1", "BG_SW2"])
-    for i in (1, 2):
-        c(91703+i, "100n 50V", f"BG_BOOT{i}", f"BG_SW{i}", "C0603C104K5RACTU")
-    r(91705, "9K42", "V10_AUX", "BG_FB", True, mpn="PLT0603Z9421LST1")
-    r(91706, "1K2", "BG_FB", G, True, mpn="PLT0603Z1201LST1")
-    r(91707, "10K", "BG_COMP", "BG_COMP_C")
-    c(91702, "10n 25V C0G", "BG_COMP_C", G, "C0805C103J3GACTU", "0805")
-    c(91703, "22p 50V C0G", "BG_COMP", G, "C0603C220J5GACTU")
+    group("03    Driver supply",
+          "OUT feeds U501.19 and R510 to VCCA.",
+          "1.24 V x (1 + 18k / 2k55) = 9.993 V.",
+          "Sense at C91710. Bond pad 7 to PGND.",
+          "Place both ceramic caps by the LDO.")
+    ic(8201, "TPS7A2501DRVR", "C1:DRV0006A", "!OUT FB =PG EN *GND *IN *EP",
+       "V10_AUX BG_FB BIAS_OK GATE_EN PGND BG_IN PGND")
+    divider(91705, "18K", "2K55", "V10_AUX", "BG_FB")
+    c(91710, "2u2 50V", "V10_AUX", G, "C1210C225K5RACTU", "1210")
 
-    group("03    Input and output storage", "Trial effective minimum 20 µF in, 40 µF out.",
-          "V10_AUX feeds U501 and the loss clamp.",
-          "Test start, shutdown, short and reverse feed.",
-          "Voltage can persist after permission ends.")
-    for n in (91706, 91707, 91708, 91710, 91711, 91712, 91713):
-        c(n, "22u 25V", "V12_LOCAL" if n < 91710 else "V10_AUX", G, "GRM32ER71E226KE15L", "1210")
-    bypass(91714, "V10_AUX")
-    r(8202, "10K", "V10_AUX", G)
+    group("04    Status to Control",
+          "Open drain PG returns on J570 to J670.",
+          "R8207 pulls down at the FPGA input.",
+          "PG can be false with BG_IN absent.",
+          "U501 has its own VCC undervoltage stop.")
+    r(8206, "10K", V, "BIAS_OK")
     test(8209, "V10_AUX")
-
-    group("04    Voltage at the driver", "Sense at U501.19. Both trips sink BIAS_OK.",
-          "Pull up here. J670 on Control has 10 kΩ down.",
-          "J570 and J571 are on Boost. Check open wires.",
-          "This window cannot disconnect VCC.")
-    ic(8200, "TPS3700DDCR", SOT + "SOT-23-6", "=OUTA *GND INA+ INB- *VCC =OUTB",
-       ["BIAS_OK", G, "AUX_UV", "AUX_OV", V, "BIAS_OK"])
-    bypass(8200, V)
-    r(8203, "16K2", "V10_AUX", "AUX_UV", True, mpn="PLT0603Z1622LST1")
-    r(8204, "78R7", "AUX_UV", "AUX_OV", True)
-    r(8205, "590R", "AUX_OV", G, True)
-    r(8206, "2K2", V, "BIAS_OK")
-    test(8205, "AUX_UV")
-    test(8206, "AUX_OV")

@@ -22,7 +22,7 @@ def control(n, net, to, direction, purpose, default="low", domain="3V3 / PGND", 
 
 
 for i, (net, direction, domain, default, purpose) in enumerate([
-    ("BIAS_OK", "out", "3V3 / PGND", "low", "U8200 voltage window, 10k down at Control"),
+    ("BIAS_OK", "out", "3V3 / PGND", "low", "U8201 open drain PG, 47k down at Control"),
     ("PGND", "return", "3V3 / PGND", "open inhibits", "voltage status return"),
     ("UVLO_D", "in", "logic", "low", "UVLO veto"),
     ("EN_REQ_IN", "in", "3V3", "low", "R7807 ahead of clamp"),

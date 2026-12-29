@@ -54,7 +54,7 @@ def costed_rails(b):
     power_data={r["Screen"]:r for r in rows(HERE.parent/"Power"/"PowerLoads.csv")}
     def c1_draw(key,side="Low"):
         return float(power_data[key][side])
-    for key,limit in (("J7801 SYS5 tally",40),("J7809 V3V3 tally",110),("V10_AUX local stimulus",99)):
+    for key,limit in (("J7801 SYS5 tally",40),("J7809 V3V3 tally",110)):
         assert c1_draw(key,"High")<=limit
 
     items=[]
@@ -76,7 +76,11 @@ def costed_rails(b):
     add(V,"Former external gates allowance retained for sensitivity",175)
     add(V,"References and analog",55)
     add(V,"All wetting and pull loads",75)
-    add("V10_AUX","C1 A2 gate screen",99)
+    gate_mA=c1_draw("V10_AUX local stimulus","High")
+    ground_mA=c1_draw("V12_LOCAL LDO ground","High")
+    assert 0 <= ground_mA <= 1
+    assert 0 < gate_mA <= 300
+    add("V10_AUX","U8201 output current trial",gate_mA)
     # TCAN1042HGV-Q1, 5 V bus fault sensitivity. THVD1452 uses 3V3.
     add(S,"CAN dominant bus fault trial",110)
     add(V,"Clock TX stress sensitivity, RX on each station",162,4.5)
@@ -85,7 +89,7 @@ def costed_rails(b):
     add(W,"U415 bias and gate pull-down stress",driver_mA)
     budget=[[a,z,f"{i:.3f}",f"{j:.3f}","HOLD"] for a,z,i,j in items]
     ledger=[]
-    v={S:5.061708,V:3.380588,"V10_AUX":10.746}
+    v={S:5.061708,V:3.380588,"V10_AUX":10.0}
     for slot,role in ((2,"key"),(3,"member")):
         amps={k:sum(e[slot] for e in items if e[0]==k)/1000 for k in v}
         assert amps[S]<.686 and amps[V]<2
@@ -101,7 +105,9 @@ def costed_rails(b):
                 a[V]-=157.5e-3 if role=="key" else 0
             assert a[S]<2 and a[V]<2
             low=(v[S]*a[S]+v[V]*a[V])/0.80
-            gate=v["V10_AUX"]*a["V10_AUX"]/.80
+            # Linear regulator. Budget 1 mA for ground current while enabled.
+            # This is an allowance, not a data sheet maximum at this load.
+            gate=12.51*(a["V10_AUX"]+ground_mA/1000) if a["V10_AUX"] else 0
             fan=8.28 if stage in ("fan_start","overlap_fault") else 2.76
             # One K402 and one K501 on the same 12 V feed, no other C1 coils.
             power=0 if stage=="fan_start" else c1_draw(
@@ -113,7 +119,7 @@ def costed_rails(b):
             ledger.append([role,stage,*[f"{n:.4f}" for n in [*a.values(),low,gate,fan,power,
                                                                extra,total,total/12,total*.25]],"HOLD"])
     capitals=[]
-    for k in (W,"BUCK_12",V,"VDDA",S,"V3V3","V5","V10_AUX","FAN12"):
+    for k in (W,"BUCK_12",V,"VDDA",S,"V3V3","V5","BG_IN","V10_AUX","FAN12"):
         peer=("SYS5" if k=="V5" else k)+" direct capacitors"
         c1=c1_draw(peer) if peer in power_data else 0
         capitals.append([k,f"{cap[k]:.4f}",f"{c1:.4f}",f"{cap[k]+c1:.4f}","HOLD"])

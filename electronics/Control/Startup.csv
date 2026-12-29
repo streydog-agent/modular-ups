@@ -98,7 +98,7 @@ U1802,32,PB6D,NC,NC,no_connect,-,-,No connection,HOLD
 U1802,33,GND,PGND,PGND,power_in,-,-,Supply must be valid,HOLD
 U1802,34,PB9A,CHECK_SEAT,Local 3V3,input,R31206 10K to PGND,J31201.1,"High impedance with weak bias during blank, verify startup",HOLD
 U1802,35,PB9B,RECOVERED,Local 3V3,input,R7521 47K to PGND,U701.33,"High impedance with weak bias during blank, verify startup",HOLD
-U1802,36,PB11C,BIAS_OK,Local 3V3,input,R8207 10K to PGND,J670.1,"High impedance with weak bias during blank, verify startup",HOLD
+U1802,36,PB11C,BIAS_OK,Local 3V3,input,R8207 47K to PGND,J670.1,"High impedance with weak bias during blank, verify startup",HOLD
 U1802,37,PB11D,AUX_ARM,Local 3V3,input,R8307 10K to PGND,U701.52,"High impedance with weak bias during blank, verify startup",HOLD
 U1802,38,PB11A,ADC_PROGRESS,Local 3V3,input,R7520 47K to PGND,U701.30,"High impedance with weak bias during blank, verify startup",HOLD
 U1802,39,PB11B,FPGA_SAFE_KICK,Local 3V3,output,R1850 4K7 to PGND,-,"High impedance with weak bias during blank, verify startup",HOLD

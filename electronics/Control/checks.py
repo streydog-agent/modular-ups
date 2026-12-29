@@ -79,7 +79,7 @@ def guard(b):
         assert b[r+".2"]==G and b.assembly[r]=="FIT"
     for n,post,remote in ((2611,3,"LOAD_EN"),(2613,4,"LOAD_RET"),(90070,7,"INTERLOCK_B"),(90071,8,"INTERLOCK_R")):
         assert terminals[f"J{n}.1"][1:4]==[f"S{post}_T",f"Tee.S{post}",remote]
-    for r,n in {"R2607":510,"R90100":806,"R90101":1000,
+    for r,n in {"R8207":47000,"R2607":510,"R90100":806,"R90101":1000,
                 "R760":110000,"R761":1e4,"R762":120000,"R763":1e4,
                 "R2611":560,"R2612":560,"R90070":560,"R90071":560,
                 "R701":1e4,"R772":1e4,"R775":1e4,"R8223":33,"R8220":1e4,"R8309":1e4,

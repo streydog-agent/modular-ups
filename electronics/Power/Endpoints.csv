@@ -1,6 +1,6 @@
 Power,Net,Mate,Remote_net,Link,Change,State,Domain,Direction,Default,Owner
 J554.1,PGND,Disconnect.J104.2,PGND,C1-J554,permanent P2 via W9601,HOLD,force,return,open inhibits,C3
-J570.1,BIAS_OK,Control.J670.1,BIAS_OK,B0001,"U8200 voltage window, 10k down at Control",HOLD,3V3 / PGND,out,low,C2
+J570.1,BIAS_OK,Control.J670.1,BIAS_OK,B0001,"U8201 open drain PG, 47k down at Control",HOLD,3V3 / PGND,out,low,C2
 J571.1,PGND,Control.J671.1,PGND,B0002,voltage status return,HOLD,3V3 / PGND,return,open inhibits,C2
 J572.1,UVLO_D,Control.J672.1,UVLO_D,B0003,UVLO veto,HOLD,logic,in,low,C2
 J573.1,EN_REQ_IN,Control.J673.1,EN_PWM,B0004,R7807 ahead of clamp,HOLD,3V3,in,low,C2

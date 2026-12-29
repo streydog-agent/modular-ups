@@ -4,13 +4,13 @@ Each battery module has a Power board that delivers energy and a Control board t
 
 **[Current Control schematic](../drawings/Control-Schematic.pdf)** · [Changes from the review drawing](Review.md) · [KiCad project](Control.kicad_pro)
 
-This study uses 267 fitted parts, 181 lands and 7 intentionally open links. The 17 pages include an index. Start with the [watchdog on page 12](../drawings/Control-Schematic.pdf#page=12), [common cutoff on page 13](../drawings/Control-Schematic.pdf#page=13) and [eight outputs on page 14](../drawings/Control-Schematic.pdf#page=14). [LayoutGap.csv](LayoutGap.csv) records discrepancies with the previous PCB. Buying, layout, programming and energized work remain on hold.
+Control uses 267 fitted parts, 181 lands and 7 intentionally open links. The 17 pages include an index. Start with the [watchdog on page 12](../drawings/Control-Schematic.pdf#page=12), [common cutoff on page 13](../drawings/Control-Schematic.pdf#page=13) and [eight outputs on page 14](../drawings/Control-Schematic.pdf#page=14). [LayoutGap.csv](LayoutGap.csv) records discrepancies with the previous PCB. Buying, layout, programming and energized work remain on hold.
 
 **[Electrical block diagram and component index](Blocks.pdf)** · [Editable Inkscape drawing](Overview.svg) · [Station and wiring guide](../drawings/Station-Blocks.pdf)
 
 [![Power distribution, analog measurements, MCU and FPGA control, watchdog and eight outputs](Overview.svg)](Blocks.pdf)
 
-Follow A for supplies, B for sensing, C for the processors and chain, D for the watchdog and boost, and E for relays and test. Tap a block on the first page to reach its detail. The last two pages index all 455 [references](Netlist.csv) in 37 groups. The [terminal list](Endpoints.csv) covers all 71 board connections. **J670 now receives 3.3 V status. Never mate it to the earlier gate supply.** The [earlier map](https://github.com/streydog-agent/modular-ups/blob/469d96c/electronics/Control/Blocks.pdf) uses different block numbers.
+Follow A for supplies, B for sensing, C for the processors and chain, D for the watchdog and boost, and E for relays and test. Tap a block on the first page to reach its detail. The last two pages index all 455 [references](Netlist.csv) in 37 groups. The [terminal list](Endpoints.csv) covers all 71 board connections. **J670 receives 3.3 V power-good status from U8201 on Power. Never mate it to the earlier gate supply.** The [earlier map](https://github.com/streydog-agent/modular-ups/blob/469d96c/electronics/Control/Blocks.pdf) uses different block numbers.
 
 | Review topic | Records |
 |---|---|
