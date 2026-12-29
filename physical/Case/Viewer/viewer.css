@@ -137,7 +137,6 @@ dt{font-weight:700}dd{margin:0}
 nav button{padding-inline:14px}
 nav button:first-child{color:var(--teal)}
 nav button:first-child[aria-pressed=true]{background:var(--teal);color:white}
-#description:before{content:'Previous kit design'}
 .module #description:before{content:'S01 · Preliminary CAD'}
 #housing{color:var(--teal);background:#f4fffd;border-color:#8acbc3;padding-inline:16px}
 #housing[aria-pressed=true]{background:var(--teal);color:white;border-color:var(--teal)}

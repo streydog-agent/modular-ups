@@ -29,6 +29,13 @@ const configs = {
   Closed: {eye:[.66,-1,.74], focus:['Full kit','Lid','Front edge'],
            note:'The lid covers the seated tray.'}
 };
+const focusNotes = {
+  Inverter:'Factory GFCI outlets · face dimensions unverified',
+  Stations:'Three stations · select Module to see inside S01.',
+  Clamps:'Gray test posts · one inline fuse on each red lead.',
+  'Clamp pair':'S02 · protective covers and positive lead fuse',
+  'Lower shell':'Three stations, inverter and dock beneath the lifting tapes.'
+};
 const query = new URLSearchParams(location.search);
 const initial = Object.keys(configs).find(k=>k.toLowerCase()===query.get('view')) || '/* DEFAULT */';
 let mode=initial, focus='Full kit', yaw=0, pitch=0, zoom=1, panMode=false;
@@ -260,11 +267,11 @@ function region(item) {
   }
   switch(focus) {
     case 'Stations': return item.layer==='Stations';
-    case 'Clamps': return item.layer==='Fixture' || item.key.startsWith('Jaw');
+    case 'Clamps': return item.layer==='Fixture' || /^(Open|HeelDeployed)[PN]$/.test(item.key);
     case 'Inverter': return item.key==='LoadOEM';
     case 'Lead tray': return ['Leads','Tray'].includes(item.layer);
     case 'Lower shell': return item.layer==='Base';
-    case 'Clamp pair': return item.label.startsWith('S02_Jaw');
+    case 'Clamp pair': return /^S02_(Jaw|Heel)/.test(item.label);
     case 'Lid': return item.layer==='Lid';
     default: return true;
   }
@@ -310,9 +317,10 @@ function preset(name) {
       if (height<=width*1.1 && board) yaw=PI/2-.13;
     }
     if (focus==='Stations') { yaw=-.35; pitch=.58; }
-    if (focus==='Inverter') { yaw=-.55; pitch=.7; }
+    if (focus==='Inverter') { yaw=-1.08; pitch=.43; }
     if (focus==='Clamps') { yaw=-.24; pitch=.82; }
     if (focus==='Lead tray') { yaw=0; pitch=1.37; }
+    if (focus==='Clamp pair') { yaw=height>width ? 1.48 : .14; pitch=1.36; }
     if (focus==='Lid') { yaw=0; pitch=1.41; }
     if (focus==='Front edge') { yaw=0; pitch=.08; }
   } else [yaw,pitch]=presets[name];
@@ -322,6 +330,7 @@ function preset(name) {
 
 function selectFocus(name,reset=true) {
   focus=name;
+  byId('description').textContent=focusNotes[name] || configs[mode].note;
   for (const button of byId('focus').children)
     button.setAttribute('aria-pressed',button.textContent===focus);
   if (reset) preset('iso'); else frame();

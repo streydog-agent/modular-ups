@@ -1,10 +1,14 @@
 # Modular UPS assembly viewer
 
+**Deployed** opens the three stations with the MEAN WELL inverter, direct factory GFCI outlets and six Mueller clips on test posts. Choose **Inverter** for the outlet face or **Clamps** for the three pairs. Each positive lead has an inline F101. Batteries are external. The outlet face is provisional. See [receiving and installation](../../Load/Inspection.md) and [lead limitations](../Clamps.md).
+
+**Split** shows the lower shell and removable lead tray side by side. **Packed** seats the tray. Choose **Clamp pair** to inspect S02. **Closed** adds the lid. See [packing and access](../Travel.md) for the physical handling sequence.
+
 Open **Module** or use `?view=module` for the inside of battery station S01. **Show housing** restores the enclosure and **Hide housing** removes it again. Use `?view=module&housing=on` to start enclosed. **Inside** restores all internal parts. The two PCB buttons isolate each populated board. **Close-up** offers the battery plug, both side rails, fuse holders, full harness, board links, power leads and complete assembly. The checkboxes independently show each board, wiring, connectors and devices. Devices include the fan, chassis resistors, sensors and switches.
 
 Drag to orbit, pinch or scroll to zoom and use two fingers, Shift-drag or right-drag to pan. **Fit** reframes the current inspection. **Reset** restores the opening cutaway in Module or the full kit in a kit view.
 
-Both offline HTML files include both models, local scripts and static fallbacks. `Modular-UPS-Module.html` opens on S01. `Modular-UPS.html` opens on the [earlier whole kit](../Views/README.md). Deployed, Split, Packed and Closed retain revision `7a63728`, including the custom clamps and branch box. The six gray posts are test fixtures. The [packing study](../Travel.md) and [release holds](../../../docs/Signoff.csv) still apply. This display cannot establish fit, qualification or readiness to build.
+Both offline HTML files include both models, local scripts and static fallbacks. Open the file itself in a browser supporting WebGL 2 and gzip decompression streams. `Modular-UPS-Module.html` opens on S01 and `Modular-UPS.html` opens on Deployed. These inspection views cannot establish fit or qualification. [Release holds](../../../docs/Signoff.csv) remain in effect.
 
 ## Which parts are shown
 
@@ -12,42 +16,38 @@ Both offline HTML files include both models, local scripts and static fallbacks.
 
 The sloped dark plug occupies the battery inlet at Y71.4–106.8 mm. The external battery leads, adjacent station and inverter dock are omitted. The left cutouts in the [lid](../../Station/roof.py) are seats for the omitted dock bridges, including the rear recess at Y155.25–169.00. The right seam bridges belong to S01. In the cutaway, the plug carrier and lid go with the housing so the physical contacts remain visible.
 
-The first module used the wired Station working exchange on `design/distributed-450`, alongside base `b7fb0dd`. Its Station files were still awaiting their separate commit. Check the actual exchange hashes before rebuilding. The older 489-entry station in the base commit predates the harness integration and the exporter rejects that input.
+All five views use the [verified kit](../../Review/README.md) from `e17c9e5` on `design/distributed-450`. The nine components shared by the S01 and kit exports have byte-identical triangle files before display simplification. Check the [exchange digests](../Exchange/Sources.csv) and the [pose register](../Exchange/Poses.csv) when rebuilding.
 
 | Source | SHA-256 | Installed solids |
 |---|---|---:|
-| Station.step.gz | `8c41791eb2611b7233264098a027ce2259be2f8e689ba68baeb1a3d56d2a0c5c` | 597 in 567 entries |
+| Station.step.gz | `a2760cbe37d4811eea360da64ec0eeccc4b3357ccee2ac4a37e696f3deb2d8d5` | 597 in 567 entries |
 | Power.step | `f8c86bf36bce414918beb8f2114a0e4ed30f9f387030f35baa284c844e994c4a` | 1,866 |
 | Control.step | `9c8bca52687623f91f5bdce5f48100a490d1785039db176f61c62daf3d00cf8d` | 2,397 |
 | Harness.step.gz | `6dde5e96ec7990c95657ad8f32a0234b3bfdce5679bb4295300a37bd3dd7f567` | 635 |
 
-The five remaining S01 attachments contribute 45 solids, giving 5,540 in all. There are 31 board links. [Module mesh](module_mesh.py) retains native RGB colours, metallic terminations and the dense pad layer. It simplifies separate board mesh components independently. The current display has 550,919 resting triangles and 39,842 while moving with every layer enabled. The 3,306,226-byte gzip loads on demand over HTTP. The separate 1,622,766-byte kit mesh has 48 deployed placements, 490,144 resting and 43,153 moving triangles. Both use [the same encoder](mesh.py), 1/64 mm coordinate increments and projected convex hulls for framing. Simplification introduces additional error.
+The five remaining S01 attachments contribute 45 solids, giving 5,540 in all. There are 31 board links. [Module mesh](module_mesh.py) retains native RGB colours, metallic terminations and the dense pad layer. It simplifies separate board mesh components independently. With all layers on, Module has 550,919 triangles at rest and 39,842 while moving.
+
+The [kit encoder](mesh.py) reads 55 component definitions and checks 83 Packed and 86 Deployed placements. It omits parked items and the nine station board and loom placements hidden by the housings. Module retains these internals for S01. The cable fanouts, grips, live and isolated jaws, pivots, pins and fuse bodies remain visible during rotation. The lower well includes the lift tapes. Split moves the tray and leads together by +450 in X and −87.30 in Z for display.
+
+| View | Display placements | Triangles at rest | While moving |
+|---|---:|---:|---:|
+| Deployed | 53 | 683,807 | 53,721 |
+| Split | 73 | 713,875 | 59,852 |
+| Packed | 73 | 713,875 | 59,852 |
+| Closed | 74 | 715,917 | 60,171 |
+
+The server loads only the selected scene on demand. The kit gzip is 2,582,265 bytes and S01 is 3,306,214 bytes. Both use 1/64 mm coordinate increments and projected convex hulls for framing. Reduced triangles introduce additional error. Use the [registered geometry](../Exchange/Envelopes.csv) for dimensions.
 
 ## Build and refresh
 
-Run from the checkout root with FreeCAD 1.0, Python, NumPy, SciPy, VTK 9.3, Python Playwright and Chromium. Keep temporary outputs outside the checkout. The web build and both standalone HTML files share the same template. The web server needs only the files in the final `www` directory.
+Run from the checkout root in Bash with FreeCAD 1.0, Python with assertions enabled, NumPy, SciPy, VTK 9.3, Python Playwright and Chromium. Keep temporary outputs outside the checkout. The web build and both standalone HTML files share one template. Serve only the final `www` directory.
 
 ~~~sh
 set -eu
-work=$(mktemp -d)
+work=$(mktemp -d "$PWD/../ups-viewer.XXXXXX")
 viewer=physical/Case/Viewer
-mkdir -m 700 -p "$work/profile" "$work/module-cad"
-(
-  export HOME="$work/profile" TMPDIR="$work" XDG_RUNTIME_DIR="$work/profile"
-  export QT_QPA_PLATFORM=offscreen OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
-  export PYTHONPATH=/usr/lib/freecad/lib:/usr/share/freecad/Mod/Part:/usr/lib/freecad/Mod/Part
-  /usr/bin/python3 -B "$viewer/module_facets.py" "$work/module-cad"
-)
-/usr/bin/python3 -B "$viewer/module_mesh.py" "$work/module-cad" "$work/module.gz"
-~~~
-
-`module_facets.py` reads each STEP and checks indexed entries, validity, counts, volume, bounds and source hashes. Only for unchanged native boards, append `--board-cache /path/to/cad` to reuse [Case exporter](../facets.py) facets whose STEP and colour table hashes both match. Station and Harness always use current geometry. Keep `module.gz` and `module.sources.json` together. The packager checks their digest and writes the two exchange identifiers into Model notes.
-
-For a module-only update use the retained kit gzip, paired Deployed.png and matching revision. To refresh the four kit modes, generate a matched [kit scene](../studio.py) in the intended kit checkout, then run the following from that checkout with the matching fallback render. Confirm the current inventory, update the previous-design labels, placement counts and camera targets together when replacing the old study.
-
-~~~sh
 revision=$(git rev-parse --short HEAD)
-mkdir -p "$work/kit-cad"
+mkdir -m 700 -p "$work/profile" "$work/module-cad" "$work/kit-cad"
 (
   cd physical/Case
   export HOME="$work/profile" TMPDIR="$work" XDG_RUNTIME_DIR="$work/profile"
@@ -55,11 +55,15 @@ mkdir -p "$work/kit-cad"
   export PYTHONPATH=/usr/lib/freecad/lib:/usr/share/freecad/Mod/Part:/usr/lib/freecad/Mod/Part:.
   /usr/bin/python3 -B facets.py "$work/kit-cad"
   /usr/bin/python3 -B composition.py "$work/kit-cad"
+  /usr/bin/python3 -B Viewer/module_facets.py "$work/module-cad" --board-cache "$work/kit-cad"
 )
 /usr/bin/python3 -B "$viewer/mesh.py" "$work/kit-cad" "$work/scene.gz"
+/usr/bin/python3 -B "$viewer/module_mesh.py" "$work/module-cad" "$work/module.gz"
 ~~~
 
-To reproduce the existing kit with its cached facets, use the matching `scene.gz` and `revision=7a63728` in place of the preceding block. Its Views.json SHA-256 was `c3431fe019c29373ef7bd53cee6bf8b4f350fe6e054550107d54dd8d891c846b`. The staged first pass uses a temporary image while [capture.py](capture.py) renders the real module with an offline browser. Package the final copies with that image.
+The [case exporter](../facets.py) supplies board facets. The module exporter reuses them only when the STEP and colour table hashes match. It reopens the station and harness. Keep each gzip beside its `.sources.json` file. [Build](build.py) verifies both display digests and common exchange identifiers. The reviewed `Views.json` SHA-256 is `90c4d70d3bfa5bae2dd8e03cf31208b59135090ccec782dbe7754490f0f6aa86`.
+
+The first pass uses a placeholder image. [Capture](capture.py) then renders both actual meshes in an offline browser for the static fallbacks.
 
 ~~~sh
 package_viewer() {
@@ -67,14 +71,15 @@ package_viewer() {
     --revision "$revision" --module "$work/module.gz" --module-image "$3" "${@:4}"
 }
 package_viewer "$work/stage" "$work/stage.html" physical/Case/Views/Deployed.png
-python3 -B "$viewer/capture.py" "$work/stage" "$work/module.png"
-package_viewer "$work/www" "$work/Modular-UPS.html" "$work/module.png"
-package_viewer "$work/www" "$work/Modular-UPS-Module.html" "$work/module.png" --module-first
+python3 -B "$viewer/capture.py" "$work/stage" "$work/module.png" --kit-target "$work/deployed.png"
+package_viewer "$work/www" "$work/Modular-UPS.html" "$work/module.png" --kit-image "$work/deployed.png"
+package_viewer "$work/www" "$work/Modular-UPS-Module.html" "$work/module.png" --kit-image "$work/deployed.png" --module-first
 ~~~
 
 ## Checks
 
 ~~~sh
+python3 -B "$viewer/check.py" "$work/Modular-UPS.html" --staged "$work/www" --pictures "$work/screens"
 python3 -B "$viewer/module_check.py" "$work/www" --pictures "$work/screens"
 python3 -B "$viewer/module_check.py" "$work/Modular-UPS-Module.html"
 python3 -B "$viewer/check.py" "$work/Modular-UPS.html"

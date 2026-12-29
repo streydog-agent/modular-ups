@@ -4,6 +4,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 from playwright.sync_api import sync_playwright
+from capture import local_scene
 
 
 def touch(cdp, kind, *points):
@@ -13,6 +14,33 @@ def touch(cdp, kind, *points):
     })
 
 
+def inventory(page):
+    layouts = page.evaluate("""Object.fromEntries(['Deployed','Split','Packed','Closed'].map(
+      k => [k, layouts[k].map(o=>[o.label,o.key,o.layer,o.still.count,o.moving?.count || 0])]
+    ))""")
+    for mode, entries in layouts.items():
+        items = {label:(key,layer,still,moving) for label,key,layer,still,moving in entries}
+        installed = mode=='Deployed'
+        assert len(items)==len(entries)=={'Deployed':53,'Split':73,'Packed':73,'Closed':74}[mode]
+        if not installed:
+            assert items['Lift'][:2]==('Slings','Base')
+            assert ('Roof' in items)==(mode=='Closed')
+        for station in range(1,4):
+            prefix = f'S0{station}_'
+            if installed:
+                assert items[prefix+'Witness'][:2]==('Fixture','Fixture')
+            for pole in 'PN':
+                for label, expected in (
+                    ('Jaw','Open' if installed else 'Jaw'),
+                    ('Heel','HeelDeployed' if installed else 'HeelPacked'),
+                    ('Grip','Fanout'),
+                    ('Cable','Deployed' if installed else 'Packed')):
+                    key, layer, still, moving = items[prefix+label+pole]
+                    variant = str(station) if installed and label=='Cable' else ''
+                    assert key==expected+pole+variant and layer=='Leads' and min(still,moving)>0, key
+    assert page.evaluate('gl.getError()===0')
+
+
 def check(browser, url, w, h, pictures=None):
     mobile = w < 1000
     page = browser.new_page(viewport=dict(width=w, height=h), has_touch=mobile,
@@ -20,7 +48,9 @@ def check(browser, url, w, h, pictures=None):
     errors, requests = [], []
     page.on('pageerror', lambda exc: errors.append(str(exc)))
     page.on('request', lambda req: requests.append(req.url))
-    if isinstance(url, Path):
+    if isinstance(url, Path) and url.is_dir():
+        local_scene(page, url, 'Deployed')
+    elif isinstance(url, Path):
         page.context.set_offline(True)
         page.set_content(url.read_text())
     else:
@@ -30,7 +60,8 @@ def check(browser, url, w, h, pictures=None):
     if page.evaluate("mode!=='Deployed'"):
         page.locator('#modes').get_by_text('Deployed').click()
         page.wait_for_function("layouts.Deployed && stage.getAttribute('aria-busy')==='false'")
-    assert page.evaluate('layouts.Deployed.length===48 && gl.getError()===0')
+    inventory(page)
+    assert page.evaluate("getComputedStyle(byId('description'),'::before').content") == '"Preliminary CAD"'
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
     original = page.evaluate('[yaw,pitch,zoom,center]')
     if pictures:
@@ -77,14 +108,25 @@ def check(browser, url, w, h, pictures=None):
         for part in ('Inverter', 'Stations', 'Clamps'):
             page.locator('#focus').get_by_text(part, exact=True).click()
             assert page.evaluate('zoom') > original[2]
+            if part=='Clamps':
+                assert page.evaluate('layouts.Deployed.filter(region).length===15')
             if pictures:
                 page.screenshot(path=pictures/f'{part}.png')
-        for name, count in [('Split', 67), ('Packed', 67), ('Closed', 68)]:
+        for name in ('Split', 'Packed', 'Closed'):
             page.locator('#modes').get_by_text(name).click()
             assert page.evaluate('mode') == name
-            assert page.evaluate('layouts[mode].length') == count
             if pictures:
                 page.screenshot(path=pictures/f'{name}.png')
+            if name=='Packed':
+                page.locator('#focus').get_by_text('Clamp pair').click()
+                assert page.evaluate('layouts.Packed.filter(region).length===6')
+                if pictures:
+                    page.screenshot(path=pictures/'Clamp-pair.png')
+        page.locator('#modes').get_by_text('Module').click()
+        page.wait_for_function("layouts.Module && stage.getAttribute('aria-busy')==='false'")
+        assert page.evaluate("mode==='Module' && focus==='Inside' && gl.getError()===0")
+        page.locator('#modes').get_by_text('Deployed').click()
+        assert page.evaluate("mode==='Deployed' && focus==='Full kit' && gl.getError()===0")
     if not mobile:
         page.select_option('#angle', 'top')
         assert page.evaluate('pitch===Math.PI/2')
@@ -98,8 +140,10 @@ def check(browser, url, w, h, pictures=None):
     page.keyboard.press('Escape')
     assert not page.locator('#info').is_visible()
     assert not errors, errors
-    assert not requests if isinstance(url, Path) else all(
-        urlsplit(req).netloc == urlsplit(url).netloc for req in requests)
+    if isinstance(url, Path):
+        assert all(urlsplit(req).hostname=='127.0.0.1' for req in requests) if url.is_dir() else not requests
+    else:
+        assert all(urlsplit(req).netloc == urlsplit(url).netloc for req in requests)
     page.close()
 
 
@@ -107,6 +151,7 @@ def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument('offline', type=Path)
     parser.add_argument('--url')
+    parser.add_argument('--staged', type=Path)
     parser.add_argument('--pictures', type=Path)
     parser.add_argument('--chromium', default='/usr/bin/chromium')
     args = parser.parse_args()
@@ -116,7 +161,7 @@ def main():
         browser = p.chromium.launch(executable_path=args.chromium, headless=True,
                                     args=['--enable-unsafe-swiftshader'])
         for w, h in [(390, 844), (1365, 800), (768, 1024)]:
-            check(browser, args.url if w == 1365 and args.url else args.offline,
+            check(browser, args.url if w == 1365 and args.url else args.staged or args.offline,
                   w, h, args.pictures)
         page = browser.new_page()
         page.context.set_offline(True)

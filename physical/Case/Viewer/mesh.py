@@ -1,6 +1,8 @@
 """Build a mobile display mesh from the same FreeCAD facets as studio.py."""
 import argparse
+import csv
 import gzip
+from hashlib import sha256
 import json
 import struct
 from pathlib import Path
@@ -47,6 +49,10 @@ def reduce_mesh(v, t, fraction, minimum=48):
             vtk_to_numpy(out.GetPolys().GetConnectivityArray()).reshape(-1, 3).copy())
 
 
+CLIPS = ('JawP', 'JawN', 'OpenP', 'OpenN')
+CLIP_PARTS = {'CableArm', 'Grip', 'Jaw', 'Isolated', 'Pivot', 'Pin'}
+
+
 def moving_detail(group, key, v):
     """Small features and hidden parts disappear only during camera motion."""
     if group in ('Power', 'Control', 'Inverter'):
@@ -56,13 +62,10 @@ def moving_detail(group, key, v):
                        'S9400Mushroom', 'S9400Head', 'S9400Ring', 'S9400Legend',
                        'A_Body', 'B_Body', 'Controls', 'FEC_Plate', 'Door_Panel',
                        'Boot_Receiver', 'UpperFront', 'UpperRear', 'B1401')
-    if group in ('JawP', 'JawN'):
-        return key in ('Boot', 'Lower', 'Spindle', 'Wheel', 'Yoke', 'LinkMarker',
-                       'Lid', 'PostEnd', 'Body', 'Base')
+    if group in CLIPS:
+        return key in CLIP_PARTS
     if group == 'Cap':
         return key in ('Body', 'Cover')
-    if group == 'LoadBranch' and key.startswith(('OEM_', 'LOAD_', 'W90001')):
-        return False
     if group.startswith('Load') or group in ('INV', 'Base', 'Shelf', 'Seats'):
         return np.max(np.ptp(v, axis=0)) > 12
     return True
@@ -92,13 +95,14 @@ def encode(parts, origin):
 def mesh(file):
     parts = []
     moving = []
+    detail = set()
     for key, colour, v, t in read_mesh(file):
         # The boards behind the station lids include hundreds of thousands of
         # tiny solder pads. Retain the board bodies and tall components.
         if file.stem in ('Power', 'Control', 'Inverter') and colour == 'BCBCBC':
             continue
         fraction = .08
-        if key in ('Tray', 'Lid', 'Front', 'Rear', 'Body', 'Base', 'Wheel'):
+        if key in ('Tray', 'Lid', 'Front', 'Rear', 'Body', 'Base', 'CableArm', 'Grip', 'Jaw', 'Isolated'):
             fraction = .19
         if file.stem.startswith(('Deployed', 'Packed')) or key in ('FG', 'Inlet', 'Outlet'):
             fraction = .055
@@ -107,10 +111,15 @@ def mesh(file):
         v, t = reduce_mesh(v, t, fraction)
         parts.append((v, t, colour))
         if moving_detail(file.stem, key, v):
+            detail.add(key)
             ratio = .26 if file.stem.startswith(('Deployed', 'Packed', 'Fixture')) else .13
             if key in ('Tray', 'Lid', 'Front', 'Rear'):
                 ratio = .26
             moving.append((*reduce_mesh(v, t, ratio, 16), colour))
+    if file.stem in CLIPS:
+        assert detail == CLIP_PARTS, file
+    if file.stem.startswith('Heel') and file.stem.endswith('P'):
+        assert {'HVBody', 'HVKnob', 'F101', 'FusedLeg', 'SourceLeg'} <= detail, file
     return encode_shape(parts, moving)
 
 
@@ -126,12 +135,40 @@ def encode_shape(parts, moving):
     return [n, m, minimum.tolist(), hull.ravel().tolist(), n2, m2], payload+reduced
 
 
+def inventory(folder):
+    """Reject stale exchange facets and altered transforms before encoding."""
+    ex = Path(__file__).resolve().parents[1]/'Exchange'
+    with (ex/'Sources.csv').open(newline='') as f:
+        sources = {r['Component']:r['SHA256'] for r in csv.DictReader(f)}
+    with (ex/'Poses.csv').open(newline='') as f:
+        poses = list(csv.DictReader(f))
+    books = json.loads((folder/'Views.json').read_text())
+    keys = {r['Component'] for r in poses}
+    assert len(keys) == 55 and len(keys & sources.keys()) == 29
+    for key in keys & sources.keys():
+        stamp = (folder/(key+'.source')).read_text().split()
+        assert stamp[0] == sources[key] and set(stamp) <= set(sources.values()), key
+    for mode, count in (('Packed',83), ('Deployed',86)):
+        assert len(books[mode]) == count
+        expected = [row for row in poses if row['Posture']==mode]
+        for (label,key,pose,layer), row in zip(books[mode], expected, strict=True):
+            assert [label,key,layer] == [row[c] for c in ('Instance','Component','Layer')]
+            assert pose == [float(row[c]) for c in 'X Y Z Ux Uy Uz Vx Vy Vz Wx Wy Wz'.split()]
+    return books
+
+
 def placements(books):
     for name in ('Deployed', 'Split', 'Packed', 'Closed'):
         rows = []
         for label, key, pose, layer in books['Deployed' if name == 'Deployed' else 'Packed']:
-            if layer in ('Park', 'Internal') or (layer == 'Lid' and name != 'Closed'):
+            # S01 Module carries the full internal board and harness meshes.
+            if layer == 'Park' or key in ('Power', 'Control', 'Harness'):
                 continue
+            if layer == 'Lid' and name != 'Closed':
+                continue
+            if layer == 'Internal':
+                assert key in ('FanoutP', 'FanoutN')
+                layer = 'Leads'
             transform = pose.copy()
             if name == 'Split' and layer in ('Leads', 'Tray'):
                 transform[0] += 450
@@ -145,7 +182,7 @@ def main():
     parser.add_argument('facets', type=Path)
     parser.add_argument('target', type=Path)
     args = parser.parse_args()
-    layouts = dict(placements(json.loads((args.facets/'Views.json').read_text())))
+    layouts = dict(placements(inventory(args.facets)))
     shapes = {}
     data = bytearray()
     for key in sorted({row[1] for rows in layouts.values() for row in rows}):
@@ -158,6 +195,11 @@ def main():
     header = json.dumps([layouts, shapes], separators=(',', ':')).encode()
     packed = struct.pack('<I', len(header))+header+data
     args.target.write_bytes(gzip.compress(packed, compresslevel=7, mtime=0))
+    provenance = {'display': sha256(args.target.read_bytes()).hexdigest(),
+                  'views': sha256((args.facets/'Views.json').read_bytes()).hexdigest(),
+                  'Station': (args.facets/'Station.source').read_text().split()[0],
+                  'Harness': (args.facets/'Harness.source').read_text().split()[0]}
+    args.target.with_suffix('.sources.json').write_text(json.dumps(provenance, indent=2)+'\n')
     print(len(packed), 'bytes ->', args.target.stat().st_size, 'bytes')
 
 
