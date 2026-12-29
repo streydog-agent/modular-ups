@@ -55,7 +55,7 @@ def export_xml(target):
                    cwd=SCH, check=True)
 
 
-def fresh(xml, *, artwork=True):
+def fresh(xml, *, artwork=True, library=HERE):
     """Read every electrical instance, pad and native path directly from KiCad."""
     doc = ET.parse(xml)
     top = re.search(r'\(uuid "([^"]+)"\)', (SCH/'Power.kicad_sch').read_text())[1]
@@ -88,7 +88,7 @@ def fresh(xml, *, artwork=True):
         if not extra:
             assert fp == c.findtext('footprint')
         lib, name = fp.split(':')
-        folder = HERE/(lib+'.pretty') if artwork else source(fp).parent
+        folder = library/(lib+'.pretty') if artwork else source(fp).parent
         if fp not in cache:
             cache[fp] = pcb.FootprintLoad(str(folder), name)
         f = cache[fp].Duplicate()
