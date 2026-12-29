@@ -8,7 +8,7 @@ from time import monotonic
 import os,subprocess
 from render import render
 from assembly import *
-import topology,handshake,physics,pulse
+import topology,handshake,physics,thermal
 
 
 def main(write):
@@ -59,7 +59,7 @@ def main(write):
     links(f,native,report)
     mat=mates(f,native,report)
     counts=inventory(f,report)
-    print("31 board pairs, 71 field ends,",len(mat),"installed encounters,",len(counts),"kit lines.")
+    print("31 board pairs, 48 field ends,",len(mat),"installed encounters,",len(counts),"kit lines.")
     checks=topology.audit(f,native,mat,report)
     print(checks,"whole-chain assertions from native pins.")
     # Separate negative checks exercise field, board and inverter failures.
@@ -79,8 +79,18 @@ def main(write):
             ("Inverter","J9106.S9","INTERLOCK"),("Inverter","R9115.2","P2"),
             ("Inverter","U9122.1","LOAD_RET"),("Inverter","U9122.3","P2"),
             ("Inverter","S90008.12","STOP"),("Inverter","R2207.2","P2"),
-            ("Control","R31319.2","RAW_CHECK"),("Control","U31000.11","PGND"),
-            ("Control","U31100.11","P_COM")]:
+            ("Control","U1881.5","V3V3_LOCAL"),("Control","U1881.3","RAILS_OK"),
+            ("Control","U1856.6","PGND"),("Control","F1401.2","V12_LOCAL"),
+            ("Control","R31319.2","CLIPS_SEATED"),("Control","U31003.5","N_T"),
+            ("Control","U31003.10","P_T"),("Control","R31115.1","P_COM"),
+            ("Control","U31210.6","V3V3_LOCAL"),("Control","J1401.1","PGND"),
+            ("Interconnect","B1401.3","TACH"),("Interconnect","B1401.4","MOTOR"),
+            ("Interconnect","S9400.21","WET"),("Interconnect","W9603.1","P1"),
+            ("Interconnect","W9602.1","LOAD_RET"),("Interconnect","J1801.C4","P2"),
+            ("Interconnect","J110.1","CLIP_P_TH"),("Interconnect","R10106.1","POST_P"),
+            ("Interconnect","R10117.2","TOOTH_N"),("Interconnect","J103.9","P_T"),
+            ("Control","R1813.1","ISO5"),("Control","U1815.2","PGND"),
+            ("Interconnect","R1802.1","END_H"),("Inverter","R2205.1","CLK_A")]:
         trial={**native,unit:{**native[unit],pin:wrong}}
         try:
             topology.coverage(trial)
@@ -99,7 +109,8 @@ def main(write):
             raise AssertionError("Uncaught open interface "+pad)
     print(handshake.evaluate(native,docs,report),"conditional contact scenarios.")
     physics.evaluate(report,docs["Power"])
-    pulse.evaluate(report)
+    thermal.evaluate(docs,report)
+    physics.reference(docs,report)
     print(rejected,"wrong pins rejected. Numerical failures are preserved. HOLD.")
     print(f"Dry verification took {monotonic()-start:.1f} s.")
 

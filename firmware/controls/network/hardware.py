@@ -56,8 +56,11 @@ def bindings():
     assert (b['U2201'],b['R1201'],b['X2201'])==('ISO1042DWR','RC1206FR-07120RL','ASE-8.000MHZ-LC-T')
     assert (b['U2101'],b['U2103'])==('ISO7741DWR','MCP3204-BI/SL')
     assert (c['U707'],c['X701'])==('ISO1042DWVR','ASE-16.000MHZ-LC-T')
-    current = read(base+'Control/Netlist.csv')
-    bom = {r['Ref']:r for r in read(base+'Control/BOM.csv')}
+    # These assertions belong to the shared-supply TCAN harness only.
+    # The following 163-row replay remains byte-identical to the legacy case.
+    frozen = 'verification/fixtures/central/Control/'
+    current = read(frozen+'Netlist.csv')
+    bom = {r['Ref']:r for r in read(frozen+'BOM.csv')}
     devices = {r['Ref']:r for r in current}
     retired = {'J7401','J7404'}
     assert not retired.intersection(devices) and not retired.intersection(bom)
@@ -73,7 +76,7 @@ def bindings():
         'PGND':'U707.2 U707.8 C732.2 C733.2 J7452.1 J7454.1',
         'FDCAN_RX':'U701.45 U707.4','FDCAN_TX':'U701.46 U707.1 R725.1',
         'CANH':'U707.7 J7403.1','CANL':'U707.6 J7402.1'})
-    mates = read(base+'Control/Endpoints.csv')
+    mates = read(frozen+'Endpoints.csv')
     assert not retired.intersection(r['Control'].split('.')[0] for r in mates)
     for port,net,mate,remote in (
         ('J7403.1','CANH','Tee.J7403.1','CANH'),
@@ -192,3 +195,38 @@ def routes():
                        tail_mm=80,wire_pF_m=pf,launch_pF=launch_pf,wire_mm=total,
                        external_pF=round(external,3),headroom_to_fixture_pF=round(100-external,3),
                        authority_W=0,status='HOLD')
+
+
+def distributed():
+    """Today's C2 contacts, isolated CAN and both ends of the clock gate."""
+    nets = {(r['Ref'],r['Pin']):r['Net'] for r in read('electronics/Control/Pinout.csv')}
+    bom = {r['Ref']:r for r in read('electronics/Control/BOM.csv')}
+    rows = {r['Ref']:r for r in read('electronics/Control/Netlist.csv')}
+    for ref,mpn in (('U707','ISO1042DWR'), ('U1801','ISO1452DWR'), ('U1811','EC2SA-12S05N')):
+        assert rows[ref]['Population']=='FIT'
+        assert rows[ref]['Value']==bom[ref]['Candidate_MPN']==mpn
+        assert rows[ref]['Footprint']==bom[ref]['Footprint']
+    assert rows['U707']['Footprint']=='Package_SO:SOIC-16W_7.5x10.3mm_P1.27mm'
+    assert not {'J7451','J7452','J7453','J7454','K1840','K1841'} & rows.keys()
+    endpoints = {r['Control']:r for r in read('electronics/Control/Endpoints.csv')}
+    wires = {r['Pad']:r for r in read('electronics/Interconnect/Links.csv') if r['Board']=='C2'}
+    pairs = {
+        'V3V3_LOCAL':'U707.1 R725.2 C8707.1 U1801.1',
+        'PGND':'U707.2 U707.8 C8707.2 U1801.2 U1801.8 U1811.1',
+        'ISO5':'U707.11 U707.16 C718.1 C719.1 U1811.6 U1801.16',
+        'CLK_R_ISO':'U707.9 U707.10 U707.15 C718.2 C719.2 U1811.7 U1801.9 U1801.15',
+        'FDCAN_RX':'U701.45 U707.5', 'FDCAN_TX':'U701.46 U707.3 R725.1',
+        'CANH':'J7403.1 U707.13', 'CANL':'J7402.1 U707.12',
+        'CLK_DE':'U1874.4 U1801.5', 'CLK_RX':'U1801.3 U1802.7',
+        'CLK_D':'U1802.69 U1801.6', 'TX_Y':'U1801.11 J7411.1', 'TX_Z':'U1801.12 J7412.1',
+        'CLK_A':'U1801.14 J1801.2 J1802.2', 'CLK_B':'U1801.13 J1801.3 J1802.3',
+        'CLK_TX_S':'U1802.51 U1854.2', 'SYNC_GATE':'U1854.3 R1801.1',
+        'SYNCIN':'R1801.2 J675.1', 'CLK_FB':'U1807.6 U1802.8',
+    }
+    for net,group in pairs.items():
+        for name in group.split():
+            ref,pin=name.split('.')
+            assert nets[ref,pin]==net, name
+            if ref.startswith('J'):
+                assert endpoints[name]['Net']==wires[name]['Net']==net, name
+            yield dict(target='Distributed',terminal=name,net=net,status='HOLD')

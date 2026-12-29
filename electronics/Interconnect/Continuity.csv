@@ -1,4 +1,12 @@
 Site,Challenge,Copper,Observation,State
+chain,CAN end 1,joined,Permanent end resistors on one continuous pair,HOLD
+chain,CAN split 1,separate,No copper short across the pair,HOLD
+chain,CAN end 2,joined,Permanent end resistors on one continuous pair,HOLD
+chain,CAN split 2,separate,No copper short across the pair,HOLD
+chain,clock end 1,joined,Permanent end resistors on one continuous pair,HOLD
+chain,clock split 1,separate,No copper short across the pair,HOLD
+chain,clock end 2,joined,Permanent end resistors on one continuous pair,HOLD
+chain,clock split 2,separate,No copper short across the pair,HOLD
 chain,S3 complete,joined,From keyed S03 to physical load,HOLD
 chain,S3 separate S4,separate,No harness bridge,HOLD
 chain,S3 separate S7,separate,No harness bridge,HOLD
@@ -36,10 +44,10 @@ S01,TP8401.1,joined,"Remote Kelvin, never the power pad",HOLD
 S01,TP8402.1,joined,"Remote Kelvin, never the power pad",HOLD
 S01,passive CAN 1,joined,Even dark tap,HOLD
 S01,passive CAN 2,joined,Even dark tap,HOLD
-S01,clock 1,joined,Control copper or unsplit pickup,HOLD
-S01,clock 2,joined,Control copper or unsplit pickup,HOLD
-S01,clock 3,joined,Control copper or unsplit pickup,HOLD
-S01,clock 4,joined,Control copper or unsplit pickup,HOLD
+S01,clock 1,joined,Direct field leads and Control copper,HOLD
+S01,clock 2,joined,Direct field leads and Control copper,HOLD
+S01,clock 3,joined,Direct field leads and Control copper,HOLD
+S01,clock 4,joined,Direct field leads and Control copper,HOLD
 S01,passive S3,joined,Seated without station power,HOLD
 S01,sever S3,separate,No substitute conductor,HOLD
 S01,passive S4,joined,Seated without station power,HOLD
@@ -54,22 +62,37 @@ S01,isolated tap K90070,separate,No bypass around open pole,HOLD
 S01,isolated tap K90071,separate,No bypass around open pole,HOLD
 S01,fold TX11,separate,Physical cap only,HOLD
 S01,fold TX12,separate,Physical cap only,HOLD
-S01,isolated Control.J1801.4,separate,"C4, jaw or CAN does not use P2",HOLD
-S01,isolated Control.J31004.1,separate,"C4, jaw or CAN does not use P2",HOLD
-S01,isolated Control.J31104.1,separate,"C4, jaw or CAN does not use P2",HOLD
-S01,isolated Control.J7402.1,separate,"C4, jaw or CAN does not use P2",HOLD
+S01,isolated Control.J1801.4,separate,C4 or CAN cannot substitute for P2,HOLD
+S01,isolated Control.J7402.1,separate,C4 or CAN cannot substitute for P2,HOLD
+S01,P R10106.2,joined,Insulated lead through its assigned contact,HOLD
+S01,P isolated R10106.2,separate,No direct post or force-to-sense copper,HOLD
+S01,open R10106.2,separate,No alternate lead around open contact,HOLD
+S01,P R10107.2,joined,Insulated lead through its assigned contact,HOLD
+S01,P isolated R10107.2,separate,No direct post or force-to-sense copper,HOLD
+S01,open R10107.2,separate,No alternate lead around open contact,HOLD
+S01,N R10116.2,joined,Insulated lead through its assigned contact,HOLD
+S01,N isolated R10116.2,separate,No direct post or force-to-sense copper,HOLD
+S01,open R10116.2,separate,No alternate lead around open contact,HOLD
+S01,N R10117.2,joined,Insulated lead through its assigned contact,HOLD
+S01,N isolated R10117.2,separate,No direct post or force-to-sense copper,HOLD
+S01,open R10117.2,separate,No alternate lead around open contact,HOLD
+S01,fan power 1,joined,Two motor conductors only,HOLD
+S01,fan power 2,joined,Two motor conductors only,HOLD
+S01,stop return,joined,Second NC contact returns INPUT_LOSS to PGND,HOLD
+S01,thermal permission,joined,First NC contact feeds nine cutoffs,HOLD
+S01,stop thermal,separate,Independent stop pole opens,HOLD
+S01,stop direct,separate,Independent stop pole opens,HOLD
 S01,missing F501,separate,No route around either FEC,HOLD
 S01,missing F1101,separate,No route around either FEC,HOLD
 S01,unlatch S90071,separate,Single series break upstream of the end code,HOLD
 S01,unlatch S90072,separate,Single series break upstream of the end code,HOLD
 S01,sever JA9105.P2,separate,Physical open even at zero instantaneous current,HOLD
 S01,line short with JA9105.P2,separate,"All S and C contacts cross-shorted, no PGND bypass",HOLD
-S01,sever L32000,separate,Physical open even at zero instantaneous current,HOLD
-S01,line short with L32000,separate,"All S and C contacts cross-shorted, no PGND bypass",HOLD
-S01,sever L32010,separate,Physical open even at zero instantaneous current,HOLD
-S01,line short with L32010,separate,"All S and C contacts cross-shorted, no PGND bypass",HOLD
+S01,sever W9602,separate,Physical open even at zero instantaneous current,HOLD
+S01,line short with W9602,separate,"All S and C contacts cross-shorted, no PGND bypass",HOLD
+S01,sever W9603,separate,Physical open even at zero instantaneous current,HOLD
+S01,line short with W9603,separate,"All S and C contacts cross-shorted, no PGND bypass",HOLD
 S01,sever J1801.C4,separate,Physical open even at zero instantaneous current,HOLD
-S01,sever L32020,separate,Physical open even at zero instantaneous current,HOLD
 S02,positive,joined,BT101.1 to Power.J7840.1,HOLD
 S02,negative,joined,BT101.2 to Power.J7841.1,HOLD
 S02,PGND,joined,Power.J554.1 to JB9105.P2,HOLD
@@ -82,10 +105,10 @@ S02,TP8401.1,joined,"Remote Kelvin, never the power pad",HOLD
 S02,TP8402.1,joined,"Remote Kelvin, never the power pad",HOLD
 S02,passive CAN 1,joined,Even dark tap,HOLD
 S02,passive CAN 2,joined,Even dark tap,HOLD
-S02,clock 1,joined,Control copper or unsplit pickup,HOLD
-S02,clock 2,joined,Control copper or unsplit pickup,HOLD
-S02,clock 3,joined,Control copper or unsplit pickup,HOLD
-S02,clock 4,joined,Control copper or unsplit pickup,HOLD
+S02,clock 1,joined,Direct field leads and Control copper,HOLD
+S02,clock 2,joined,Direct field leads and Control copper,HOLD
+S02,clock 3,joined,Direct field leads and Control copper,HOLD
+S02,clock 4,joined,Direct field leads and Control copper,HOLD
 S02,passive S3,joined,Seated without station power,HOLD
 S02,sever S3,separate,No substitute conductor,HOLD
 S02,passive S4,joined,Seated without station power,HOLD
@@ -100,22 +123,37 @@ S02,isolated tap K90070,separate,No bypass around open pole,HOLD
 S02,isolated tap K90071,separate,No bypass around open pole,HOLD
 S02,fold TX11,separate,Physical cap only,HOLD
 S02,fold TX12,separate,Physical cap only,HOLD
-S02,isolated Control.J1801.4,separate,"C4, jaw or CAN does not use P2",HOLD
-S02,isolated Control.J31004.1,separate,"C4, jaw or CAN does not use P2",HOLD
-S02,isolated Control.J31104.1,separate,"C4, jaw or CAN does not use P2",HOLD
-S02,isolated Control.J7402.1,separate,"C4, jaw or CAN does not use P2",HOLD
+S02,isolated Control.J1801.4,separate,C4 or CAN cannot substitute for P2,HOLD
+S02,isolated Control.J7402.1,separate,C4 or CAN cannot substitute for P2,HOLD
+S02,P R10106.2,joined,Insulated lead through its assigned contact,HOLD
+S02,P isolated R10106.2,separate,No direct post or force-to-sense copper,HOLD
+S02,open R10106.2,separate,No alternate lead around open contact,HOLD
+S02,P R10107.2,joined,Insulated lead through its assigned contact,HOLD
+S02,P isolated R10107.2,separate,No direct post or force-to-sense copper,HOLD
+S02,open R10107.2,separate,No alternate lead around open contact,HOLD
+S02,N R10116.2,joined,Insulated lead through its assigned contact,HOLD
+S02,N isolated R10116.2,separate,No direct post or force-to-sense copper,HOLD
+S02,open R10116.2,separate,No alternate lead around open contact,HOLD
+S02,N R10117.2,joined,Insulated lead through its assigned contact,HOLD
+S02,N isolated R10117.2,separate,No direct post or force-to-sense copper,HOLD
+S02,open R10117.2,separate,No alternate lead around open contact,HOLD
+S02,fan power 1,joined,Two motor conductors only,HOLD
+S02,fan power 2,joined,Two motor conductors only,HOLD
+S02,stop return,joined,Second NC contact returns INPUT_LOSS to PGND,HOLD
+S02,thermal permission,joined,First NC contact feeds nine cutoffs,HOLD
+S02,stop thermal,separate,Independent stop pole opens,HOLD
+S02,stop direct,separate,Independent stop pole opens,HOLD
 S02,missing F501,separate,No route around either FEC,HOLD
 S02,missing F1101,separate,No route around either FEC,HOLD
 S02,unlatch S90071,separate,Single series break upstream of the end code,HOLD
 S02,unlatch S90072,separate,Single series break upstream of the end code,HOLD
 S02,sever JA9105.P2,separate,Physical open even at zero instantaneous current,HOLD
 S02,line short with JA9105.P2,separate,"All S and C contacts cross-shorted, no PGND bypass",HOLD
-S02,sever L32000,separate,Physical open even at zero instantaneous current,HOLD
-S02,line short with L32000,separate,"All S and C contacts cross-shorted, no PGND bypass",HOLD
-S02,sever L32010,separate,Physical open even at zero instantaneous current,HOLD
-S02,line short with L32010,separate,"All S and C contacts cross-shorted, no PGND bypass",HOLD
+S02,sever W9602,separate,Physical open even at zero instantaneous current,HOLD
+S02,line short with W9602,separate,"All S and C contacts cross-shorted, no PGND bypass",HOLD
+S02,sever W9603,separate,Physical open even at zero instantaneous current,HOLD
+S02,line short with W9603,separate,"All S and C contacts cross-shorted, no PGND bypass",HOLD
 S02,sever J1801.C4,separate,Physical open even at zero instantaneous current,HOLD
-S02,sever L32020,separate,Physical open even at zero instantaneous current,HOLD
 S03,positive,joined,BT101.1 to Power.J7840.1,HOLD
 S03,negative,joined,BT101.2 to Power.J7841.1,HOLD
 S03,PGND,joined,Power.J554.1 to JB9105.P2,HOLD
@@ -128,10 +166,10 @@ S03,TP8401.1,joined,"Remote Kelvin, never the power pad",HOLD
 S03,TP8402.1,joined,"Remote Kelvin, never the power pad",HOLD
 S03,passive CAN 1,joined,Even dark tap,HOLD
 S03,passive CAN 2,joined,Even dark tap,HOLD
-S03,clock 1,joined,Control copper or unsplit pickup,HOLD
-S03,clock 2,joined,Control copper or unsplit pickup,HOLD
-S03,clock 3,joined,Control copper or unsplit pickup,HOLD
-S03,clock 4,joined,Control copper or unsplit pickup,HOLD
+S03,clock 1,joined,Direct field leads and Control copper,HOLD
+S03,clock 2,joined,Direct field leads and Control copper,HOLD
+S03,clock 3,joined,Direct field leads and Control copper,HOLD
+S03,clock 4,joined,Direct field leads and Control copper,HOLD
 S03,passive S3,joined,Seated without station power,HOLD
 S03,sever S3,separate,No substitute conductor,HOLD
 S03,passive S4,joined,Seated without station power,HOLD
@@ -146,22 +184,37 @@ S03,isolated tap K90070,separate,No bypass around open pole,HOLD
 S03,isolated tap K90071,separate,No bypass around open pole,HOLD
 S03,fold TX11,joined,Physical cap only,HOLD
 S03,fold TX12,joined,Physical cap only,HOLD
-S03,isolated Control.J1801.4,separate,"C4, jaw or CAN does not use P2",HOLD
-S03,isolated Control.J31004.1,separate,"C4, jaw or CAN does not use P2",HOLD
-S03,isolated Control.J31104.1,separate,"C4, jaw or CAN does not use P2",HOLD
-S03,isolated Control.J7402.1,separate,"C4, jaw or CAN does not use P2",HOLD
+S03,isolated Control.J1801.4,separate,C4 or CAN cannot substitute for P2,HOLD
+S03,isolated Control.J7402.1,separate,C4 or CAN cannot substitute for P2,HOLD
+S03,P R10106.2,joined,Insulated lead through its assigned contact,HOLD
+S03,P isolated R10106.2,separate,No direct post or force-to-sense copper,HOLD
+S03,open R10106.2,separate,No alternate lead around open contact,HOLD
+S03,P R10107.2,joined,Insulated lead through its assigned contact,HOLD
+S03,P isolated R10107.2,separate,No direct post or force-to-sense copper,HOLD
+S03,open R10107.2,separate,No alternate lead around open contact,HOLD
+S03,N R10116.2,joined,Insulated lead through its assigned contact,HOLD
+S03,N isolated R10116.2,separate,No direct post or force-to-sense copper,HOLD
+S03,open R10116.2,separate,No alternate lead around open contact,HOLD
+S03,N R10117.2,joined,Insulated lead through its assigned contact,HOLD
+S03,N isolated R10117.2,separate,No direct post or force-to-sense copper,HOLD
+S03,open R10117.2,separate,No alternate lead around open contact,HOLD
+S03,fan power 1,joined,Two motor conductors only,HOLD
+S03,fan power 2,joined,Two motor conductors only,HOLD
+S03,stop return,joined,Second NC contact returns INPUT_LOSS to PGND,HOLD
+S03,thermal permission,joined,First NC contact feeds nine cutoffs,HOLD
+S03,stop thermal,separate,Independent stop pole opens,HOLD
+S03,stop direct,separate,Independent stop pole opens,HOLD
 S03,missing F501,separate,No route around either FEC,HOLD
 S03,missing F1101,separate,No route around either FEC,HOLD
 S03,unlatch S90071,separate,Single series break upstream of the end code,HOLD
 S03,unlatch S90072,separate,Single series break upstream of the end code,HOLD
 S03,sever JA9105.P2,separate,Physical open even at zero instantaneous current,HOLD
 S03,line short with JA9105.P2,separate,"All S and C contacts cross-shorted, no PGND bypass",HOLD
-S03,sever L32000,separate,Physical open even at zero instantaneous current,HOLD
-S03,line short with L32000,separate,"All S and C contacts cross-shorted, no PGND bypass",HOLD
-S03,sever L32010,separate,Physical open even at zero instantaneous current,HOLD
-S03,line short with L32010,separate,"All S and C contacts cross-shorted, no PGND bypass",HOLD
+S03,sever W9602,separate,Physical open even at zero instantaneous current,HOLD
+S03,line short with W9602,separate,"All S and C contacts cross-shorted, no PGND bypass",HOLD
+S03,sever W9603,separate,Physical open even at zero instantaneous current,HOLD
+S03,line short with W9603,separate,"All S and C contacts cross-shorted, no PGND bypass",HOLD
 S03,sever J1801.C4,separate,Physical open even at zero instantaneous current,HOLD
-S03,sever L32020,separate,Physical open even at zero instantaneous current,HOLD
 S01,live neighbor P1,joined,P1 is live up to K501 and branch fuse,HOLD
 S01,open output,separate,No permanent copper bypass around K501,HOLD
 S01,closed output,joined,K501 through R502 and both fuses,HOLD
@@ -172,7 +225,15 @@ S01,load behind JP401,separate,No bypass around physical cut,HOLD
 S01,pulse request,joined,Dedicated 3.3 V request,HOLD
 S01,pulse inhibit,separate,R97702 remains open,HOLD
 S01,thermal chain,joined,All nine thermal contacts closed,HOLD
-S01,load heat,separate,R415 thermal contact interrupts FAULT_N,HOLD
+S01,open TS9410,separate,TS9410 interrupts FAULT_N even while the E-stop remains closed,HOLD
+S01,open TS9411,separate,TS9411 interrupts FAULT_N even while the E-stop remains closed,HOLD
+S01,open TS414,separate,TS414 interrupts FAULT_N even while the E-stop remains closed,HOLD
+S01,load heat,separate,TS415 interrupts FAULT_N even while the E-stop remains closed,HOLD
+S01,open TS503,separate,TS503 interrupts FAULT_N even while the E-stop remains closed,HOLD
+S01,open TS504,separate,TS504 interrupts FAULT_N even while the E-stop remains closed,HOLD
+S01,open TS9413,separate,TS9413 interrupts FAULT_N even while the E-stop remains closed,HOLD
+S01,open TS9414,separate,TS9414 interrupts FAULT_N even while the E-stop remains closed,HOLD
+S01,open TS9415,separate,TS9415 interrupts FAULT_N even while the E-stop remains closed,HOLD
 S01,start released,separate,Control power request released,HOLD
 S01,start pressed,joined,Momentary START to PGND,HOLD
 S01,wake alone,separate,Actuating START cannot directly close K402,HOLD
@@ -191,7 +252,15 @@ S02,load behind JP401,separate,No bypass around physical cut,HOLD
 S02,pulse request,joined,Dedicated 3.3 V request,HOLD
 S02,pulse inhibit,separate,R97702 remains open,HOLD
 S02,thermal chain,joined,All nine thermal contacts closed,HOLD
-S02,load heat,separate,R415 thermal contact interrupts FAULT_N,HOLD
+S02,open TS9410,separate,TS9410 interrupts FAULT_N even while the E-stop remains closed,HOLD
+S02,open TS9411,separate,TS9411 interrupts FAULT_N even while the E-stop remains closed,HOLD
+S02,open TS414,separate,TS414 interrupts FAULT_N even while the E-stop remains closed,HOLD
+S02,load heat,separate,TS415 interrupts FAULT_N even while the E-stop remains closed,HOLD
+S02,open TS503,separate,TS503 interrupts FAULT_N even while the E-stop remains closed,HOLD
+S02,open TS504,separate,TS504 interrupts FAULT_N even while the E-stop remains closed,HOLD
+S02,open TS9413,separate,TS9413 interrupts FAULT_N even while the E-stop remains closed,HOLD
+S02,open TS9414,separate,TS9414 interrupts FAULT_N even while the E-stop remains closed,HOLD
+S02,open TS9415,separate,TS9415 interrupts FAULT_N even while the E-stop remains closed,HOLD
 S02,start released,separate,Control power request released,HOLD
 S02,start pressed,joined,Momentary START to PGND,HOLD
 S02,wake alone,separate,Actuating START cannot directly close K402,HOLD
@@ -210,7 +279,15 @@ S03,load behind JP401,separate,No bypass around physical cut,HOLD
 S03,pulse request,joined,Dedicated 3.3 V request,HOLD
 S03,pulse inhibit,separate,R97702 remains open,HOLD
 S03,thermal chain,joined,All nine thermal contacts closed,HOLD
-S03,load heat,separate,R415 thermal contact interrupts FAULT_N,HOLD
+S03,open TS9410,separate,TS9410 interrupts FAULT_N even while the E-stop remains closed,HOLD
+S03,open TS9411,separate,TS9411 interrupts FAULT_N even while the E-stop remains closed,HOLD
+S03,open TS414,separate,TS414 interrupts FAULT_N even while the E-stop remains closed,HOLD
+S03,load heat,separate,TS415 interrupts FAULT_N even while the E-stop remains closed,HOLD
+S03,open TS503,separate,TS503 interrupts FAULT_N even while the E-stop remains closed,HOLD
+S03,open TS504,separate,TS504 interrupts FAULT_N even while the E-stop remains closed,HOLD
+S03,open TS9413,separate,TS9413 interrupts FAULT_N even while the E-stop remains closed,HOLD
+S03,open TS9414,separate,TS9414 interrupts FAULT_N even while the E-stop remains closed,HOLD
+S03,open TS9415,separate,TS9415 interrupts FAULT_N even while the E-stop remains closed,HOLD
 S03,start released,separate,Control power request released,HOLD
 S03,start pressed,joined,Momentary START to PGND,HOLD
 S03,wake alone,separate,Actuating START cannot directly close K402,HOLD
@@ -220,13 +297,23 @@ S03,loss of R502,separate,No parallel copper or sense bypass,HOLD
 S03,negative cold,joined,Intentional common negative while attached,HOLD
 S03,cold loop,joined,Seated latches are passive,HOLD
 zero,boots absent,separate,Even with both relays modeled closed,HOLD
-zero,fused positive absent,separate,Physical absence of all twelve wires,HOLD
+zero,fused positive absent,separate,"Boot removed, both power contacts and all four sensor leads open",HOLD
 excluded,second S4 ground,joined,"Follower return contact welded or conductor grounded, bypasses broken P2",HOLD
 excluded,second S8 ground,joined,"Follower return contact welded or conductor grounded, bypasses broken P2",HOLD
 excluded,no outside bonds,separate,Separated P2 at site 2,HOLD
 excluded,two charger returns,joined,"Unsafe bypass, isolation is a mandatory premise",HOLD
-excluded,one probe reference,separate,One foreign ground alone,HOLD
-excluded,two probe references,joined,C4 becomes the unsafe return through two bonds,HOLD
+excluded,open JA9105.P2 and 0 C4 grounds,separate,No parallel copper with fewer than two bonds,HOLD
+excluded,open JA9105.P2 and 1 C4 grounds,separate,No parallel copper with fewer than two bonds,HOLD
+excluded,open JA9105.P2 and 2 C4 grounds,joined,Station return now runs through the signal reference,HOLD
+excluded,clock conductors remain with open JA9105.P2,joined,Differential pair continuity cannot certify either return,HOLD
+excluded,open W9603 and 0 C4 grounds,separate,No parallel copper with fewer than two bonds,HOLD
+excluded,open W9603 and 1 C4 grounds,separate,No parallel copper with fewer than two bonds,HOLD
+excluded,open W9603 and 2 C4 grounds,joined,Station return now runs through the signal reference,HOLD
+excluded,clock conductors remain with open W9603,joined,Differential pair continuity cannot certify either return,HOLD
+excluded,open J1801.C4 and 0 C4 grounds,separate,No parallel copper with fewer than two bonds,HOLD
+excluded,open J1801.C4 and 1 C4 grounds,separate,No parallel copper with fewer than two bonds,HOLD
+excluded,open J1801.C4 and 2 C4 grounds,joined,Broken clock reference now returns through P2,HOLD
+excluded,clock conductors remain with open J1801.C4,joined,Differential pair continuity cannot certify either return,HOLD
 legacy,JA_Key registered,separate,Registered stop trial only. Bare inserts remain hazardous,HOLD
 legacy,JA_Key rotated,separate,Registered stop trial only. Bare inserts remain hazardous,HOLD
 legacy,JB_Key registered,separate,Registered stop trial only. Bare inserts remain hazardous,HOLD

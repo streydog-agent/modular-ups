@@ -5,6 +5,9 @@ from collections import defaultdict
 from assembly import *
 
 
+THERMALS=("TS9410","TS9411","TS414","TS415","TS503","TS504","TS9413","TS9414","TS9415")
+
+
 class Graph:
     def __init__(self):
         self.leader={}
@@ -44,24 +47,19 @@ def base(f,boards,mat,*,missing=(),force=True,stops=True,boot=True,grounded=Fals
         def through(r,a=1,b=2):
             key=site+"."+r
             if key not in skip:
-                g.join(key+"."+str(a),key+"."+str(b))
-        for ref in ("W101","W102","W9515","W9516","X1011","X1012","F101","F501","F1101"):
+                pair=(key+"."+str(a),key+"."+str(b))
+                assert all(point in g.leader for point in pair),pair
+                g.join(*pair)
+        for ref in ("W101","W102","W9515","W9516","W9602","W9603","X1011","X1012","F101","F501","F1101"):
             through(ref)
         for j,r in enumerate(("FH501","FH1101")):
             through(r,1+j,"D")
             through(r,"C",2-j)
-        for ref in ("L32000","L32010","L32020"):
-            through(ref,5,6)
-            through(ref,3,4)
-            through(ref)
-        for ref in ("T32000","T32010","T32020"):
-            through(ref)
-            through(ref,3,4)
         for i in (1,2):
             through("JAW"+str(i))
-            for k in (3,4):
-                through("JAW"+str(i),1,k)
         if stops:
+            through("S9400",11,12)
+            through("S9400",21,22)
             for n in (90071,90072):
                 through("S"+str(n),1,3)
         # Explicitly select only the far end. These are ideal relay contact
@@ -83,7 +81,7 @@ def base(f,boards,mat,*,missing=(),force=True,stops=True,boot=True,grounded=Fals
         # The normally open switch can only request control power.
         if start:
             through("S9672",1,3)
-        for ref in ("TS9410","TS9411","TS414","TS415","TS503","TS504","TS9413","TS9414","TS9415"):
+        for ref in THERMALS:
             through(ref)
         if grounded:
             g.join(site+".BT101.2","external")
@@ -136,13 +134,49 @@ def coverage(native):
             assert native[which][pin]==pair[label],(which,pin,native[which][pin],pair[label])
     assert not any(pin.partition(".")[0] in {"D503","D504","D507","K401","K502","U9670","U401"}
                    for pin in native["Power"])
+    # The only electrical path out of each insulated bead is its sensor pair.
+    w=lambda r,e:require(native,"Interconnect",r,e)
+    w("B1401",{1:"MOTOR",2:"MOTOR_N",3:NC,4:NC})
+    w("S9400",{11:"WET",12:"LOCAL_NC",21:"PANEL_N",22:"INPUT_LOSS"})
+    w("W9602",{1:"AP2_METAL",2:"P2"})
+    w("W9603",{1:"J104_N",2:"P2"})
+    w("J1801",dict(C1="TEST_A",C2="CLK_P_A",C3="CLK_N_A",C4="ARF_METAL"))
+    for pad,net in ((1401,"FAN12"),(1402,"PGND"),(7601,"FAULT_N"),(7616,"INPUT_LOSS"),
+                    (7618,"PGND"),(7642,"WITNESS_V"),(7527,"T_AMB"),(7528,"PGND")):
+        q(f"J{pad}",{1:net})
+    for ref in ("B1402","XCJ1403P1","R9401","D9401","J9191","J9192","J9193","J9194",
+                "L32000","L32010","L32020","T32000","T32010","T32020"):
+        assert not any(pin.startswith(ref+".") for pin in native["Interconnect"]),ref
     for j,tag in enumerate("PN"):
         n=31000+j*100
-        q(f"U{n}",{1:"V3V3",6:"PGND",9:"V5",10:"PGND",11:tag+"_COM",13:tag+"_COM",15:tag+"_COM"})
-        q(f"U{n+2}",{6:tag+"_V",7:tag+"_T",10:tag+"_J",11:tag+"_K"})
+        w(f"JAW{j+1}",{1:"POST_"+tag,2:"TOOTH_"+tag})
+        w(f"RT{101+j}",{1:"RT_H_"+tag,2:"RT_L_"+tag})
+        for k,side in enumerate("HL"):
+            net="CLIP_"+tag+"_T"+side
+            contact=5*j+4+k
+            signal=tag+("_T" if k==0 else "_COM")
+            w(f"R{10106+10*j+k}",{1:"RT_"+side+"_"+tag,2:net})
+            w("J110",{contact:net})
+            w(f"J{102+j}",{contact:signal})
+            q(f"J{n+3+k}",{1:signal})
+        for contact in range(1+5*j,4+5*j):
+            w("J110",{contact:NC})
+            w(f"J{102+j}",{contact:NC})
+        q(f"R{n+14}",{1:"V3V3_LOCAL",2:tag+"_T"})
+        q(f"R{n+15}",{1:tag+"_COM",2:"PGND"})
+    q("U31003",{1:"P_WINDOW_OK",2:"P_WINDOW_OK",3:"V3V3_LOCAL",4:"T_MIN",5:"P_T",
+                6:"P_T",7:"T_MAX",8:"T_MIN",9:"N_T",10:"N_T",11:"T_MAX",12:"PGND",
+                13:"N_WINDOW_OK",14:"N_WINDOW_OK"})
+    q("F1401",{1:"V12_LOCAL",2:"FAN12"})
+    q("U1881",{3:"CLIP_OK",4:"CHECK_SEAT",5:"FAULT_N",8:"SUPPLY_N"})
     q("U530",{10:"POST_I",11:"MAIN_REV_REF",13:"MAIN_REVERSE"})
-    q("U1856",{1:"MAIN_REVERSE",7:"STOP_N"})
-    q("R31319",{1:"RAW_CHECK",2:"PROBE_OK"})
+    q("U1856",{1:"MAIN_REVERSE",6:"INPUT_LOSS",7:"STOP_N"})
+    for first,mid in ((31220,"T_MIN"),(31222,"T_MAX")):
+        q(f"R{first}",{1:"V3V3_LOCAL",2:mid})
+        q(f"R{first+1}",{1:mid,2:"PGND"})
+    q("U31210",{1:"P_WINDOW_OK",2:"PGND",3:"N_WINDOW_OK",4:"CLIPS_SEATED",5:"V3V3_LOCAL",6:"CHECK_SEAT"})
+    q("R31319",{1:"CLIPS_SEATED",2:"CLIP_OK"})
+    q("R31320",{1:"CLIP_OK",2:"PGND"})
     q("U1801",{2:"PGND",9:"CLK_R_ISO",11:"TX_Y",12:"TX_Z",13:"CLK_B",14:"CLK_A"})
     for n,k,contact,source in [(2611,3,2601,"LOAD_LIMIT"),(2613,4,2602,"PGND"),
                                (90070,7,90070,"END_SENSE"),(90071,8,90071,"PGND")]:
@@ -150,6 +184,12 @@ def coverage(native):
         q(f"K{contact}",{4:source,6:f"S{k}_T"})
     i("J9106",dict(P1="P1",P2="P2",S1="CANH",S2="CANL",S3="LOAD_EN",S4="LOAD_RET",
                     S5=NC,S6=NC,S7="INTERLOCK",S8="INTERLOCK_R",S9=NC,S10=NC,S11=NC,S12=NC))
+    q("K1812",{4:"REF_LIMIT",6:"ISO5"})
+    q("R1813",{1:"REF_LIMIT",2:"REF_TEST"})
+    q("U1815",{2:"CLK_R_ISO",3:"C1_UV",4:"C1_OV",5:"ISO5"})
+    for first,mid in ((1824,"C1_UV"),(1826,"C1_OV")):
+        q(f"R{first}",{1:"REF_TEST",2:mid})
+        q(f"R{first+1}",{1:mid,2:"CLK_R_ISO"})
     i("R2207",{1:"REF_TEST",2:"CLK_R_ISO"})
     i("U9122",{1:"LOAD_EN",2:"LOAD_RET",3:"RC2",4:"RC1"})
     i("J402",{1:"RC1",2:"RC2"})
@@ -159,10 +199,15 @@ def coverage(native):
     i("S90008",{11:"SEAT",12:"LOCK"})
     i("S9150",{11:"LOCK",12:"STOP"})
     i("R9115",{1:"STOP",2:"INTERLOCK_R"})
-    for j,(r,net) in enumerate([("AP2","P2"),("BOND","P2"),("ARF","CLK_R_A")]):
-        n=32000+10*j
-        q("U"+str(n),{1:"AC12",2:r+"_HI",3:r+"_LO",4:"PGND",5:"PGND",6:"STRIKE"})
-        q("U"+str(n+1),{1:r+"_UP",2:"PICK_HI",3:r+"_S",5:"PICK_LO",6:r+"_S",7:r+"_DN"})
+    # The only CAN and phase terminators are at the two physical ends.
+    w("R1801",{1:"END_H",2:"END_L"})
+    w("R1802",{1:"END_Y",2:"END_Z"})
+    i("R2205",{1:"CANH",2:"CANL"})
+    i("R2206",{1:"CLK_A",2:"CLK_B"})
+    for pair in ({"CANH","CANL"},{"CLK_A","CLK_B"}):
+        for pin,net in native["Control"].items():
+            if net in pair and pin.startswith("R") and pin.endswith(".1"):
+                assert native["Control"][pin[:-1]+"2"] not in pair-{net},pin
 
 
 def check_signals(g):
@@ -191,6 +236,12 @@ def audit(f,native,mat,out):
     # Open the driven contacts to check the two returns separately. When
     # enabled both returns meet only at S03 PGND, never on the harness.
     passive=base(f,native,mat,force=False)
+    for pair,local,remote in (("CAN","R1801","R2205"),("clock","R1802","R2206")):
+        for pin in (1,2):
+            src=f"Cap.{local}.{pin}"
+            dest=f"INV.{remote}.{pin}"
+            test("chain",f"{pair} end {pin}",passive.same(src,dest),True,"Permanent end resistors on one continuous pair")
+            test("chain",f"{pair} split {pin}",passive.same(src,f"INV.{remote}.{3-pin}"),False,"No copper short across the pair")
     for k,(src,end) in paths.items():
         test("chain",f"S{k} complete",g.same(src,end),True,"From keyed S03 to physical load")
         for j,(_,other) in paths.items():
@@ -217,7 +268,7 @@ def audit(f,native,mat,out):
         for k in (1,2):
             test(s,f"passive CAN {k}",g.same(s+f".JA9105.S{k}","Cap.J9107.S"+str(k)),True,"Even dark tap")
         for k in range(1,5):
-            test(s,f"clock {k}",g.same(s+f".J1802.C{k}","INV.JINV1.C"+str(k)),True,"Control copper or unsplit pickup")
+            test(s,f"clock {k}",g.same(s+f".J1802.C{k}","INV.JINV1.C"+str(k)),True,"Direct field leads and Control copper")
         for k,(src,end) in paths.items():
             test(s,f"passive S{k}",passive.same(s+f".JB9105.S{k}",end),True,"Seated without station power")
             bad=base(f,native,mat,missing=[s+f".JA9105.S{k}"])
@@ -232,23 +283,38 @@ def audit(f,native,mat,out):
             test(s,f"isolated tap K{n}",cold.same(s+f".Control.K{n}.4",s+f".Control.K{n}.6"),False,"No bypass around open pole")
         for k in (11,12):
             test(s,f"fold TX{k}",g.same(s+f".JB9105.S{k}","INV.JINV1.C"+str(k-9)),s=="S03","Physical cap only")
-        for node in ("Control.J1801.4","Control.J31004.1","Control.J31104.1","Control.J7402.1"):
-            test(s,"isolated "+node,same(node,"Power.J554.1"),False,"C4, jaw or CAN does not use P2")
+        for node in ("Control.J1801.4","Control.J7402.1"):
+            test(s,"isolated "+node,same(node,"Power.J554.1"),False,"C4 or CAN cannot substitute for P2")
+        for j,tag in enumerate("PN"):
+            for k in (0,1):
+                lead=f"R{10106+10*j+k}.2"
+                pad=f"Control.J{31003+100*j+k}.1"
+                test(s,tag+" "+lead,same(lead,pad),True,"Insulated lead through its assigned contact")
+                test(s,tag+" isolated "+lead,same(lead,f"JAW{j+1}.1"),False,"No direct post or force-to-sense copper")
+                lost=base(f,native,mat,missing=[s+f".J110.{4+5*j+k}"])
+                test(s,"open "+lead,lost.same(s+"."+lead,s+"."+pad),False,"No alternate lead around open contact")
+        for pin in (1,2):
+            test(s,f"fan power {pin}",same(f"B1401.{pin}",f"Control.J{1400+pin}.1"),True,"Two motor conductors only")
+        test(s,"stop return",same("Control.J7618.1","Control.J7616.1"),True,"Second NC contact returns INPUT_LOSS to PGND")
+        test(s,"thermal permission",same("Control.J7642.1","Control.J7601.1"),True,"First NC contact feeds nine cutoffs")
+        manual=base(f,native,mat,missing=[s+".S9400"])
+        for name,left,right in [("stop thermal",7642,7601),("stop direct",7618,7616)]:
+            test(s,name,manual.same(f"{s}.Control.J{left}.1",f"{s}.Control.J{right}.1"),False,"Independent stop pole opens")
         for lost in ("F501","F1101"):
             bad=base(f,native,mat,missing=[s+"."+lost])
             test(s,"missing "+lost,bad.same(s+".Power.J7842.1",s+".Power.J7843.1"),False,"No route around either FEC")
         for lost in ("S90071","S90072"):
             bad=base(f,native,mat,missing=[s+"."+lost])
             test(s,"unlatch "+lost,bad.same(*paths[7]),False,"Single series break upstream of the end code")
-        for lost in ("JA9105.P2","L32000","L32010","J1801.C4","L32020"):
+        for lost in ("JA9105.P2","W9602","W9603","J1801.C4"):
             bad=base(f,native,mat,missing=[s+"."+lost],force=False)
             lower=s+".Power.J554.1"
             far="INV.J9106.P2"
-            if lost in ("J1801.C4","L32020"):
+            if lost=="J1801.C4":
                 lower=s+".Control.J1801.4"
                 far="INV.JINV1.C4"
             test(s,"sever "+lost,bad.same(lower,far),False,"Physical open even at zero instantaneous current")
-            if "C4" not in lost and lost!="L32020":
+            if lost!="J1801.C4":
                 check_signals(bad)
                 test(s,"line short with "+lost,bad.same(lower,far),False,"All S and C contacts cross-shorted, no PGND bypass")
     dark=base(f,native,mat,force=False,stops=True)
@@ -264,8 +330,11 @@ def audit(f,native,mat,out):
         test(s,"pulse request",g.same(s+".Control.J7636.1",s+".Power.J7836.1"),True,"Dedicated 3.3 V request")
         test(s,"pulse inhibit",g.same(s+".Control.J7636.1",s+".Power.U415.6"),False,"R97702 remains open")
         test(s,"thermal chain",g.same(s+".S9400.12",s+".Control.J7601.1"),True,"All nine thermal contacts closed")
-        thermal=base(f,native,mat,missing=[s+".TS415"])
-        test(s,"load heat",thermal.same(s+".S9400.12",s+".Control.J7601.1"),False,"R415 thermal contact interrupts FAULT_N")
+        for ref in THERMALS:
+            thermal=base(f,native,mat,missing=[s+"."+ref])
+            test(s,"load heat" if ref=="TS415" else "open "+ref,
+                 thermal.same(s+".Control.J7642.1",s+".Control.J7601.1"),False,
+                 ref+" interrupts FAULT_N even while the E-stop remains closed")
         test(s,"start released",dark.same(s+".Power.J7845.1",s+".Power.J7846.1"),False,"Control power request released")
         test(s,"start pressed",wake.same(s+".Power.J7845.1",s+".Power.J7846.1"),True,"Momentary START to PGND")
         test(s,"wake alone",wake.same(s+".BT101.1",s+".Power.K402.4"),False,"Actuating START cannot directly close K402")
@@ -278,7 +347,7 @@ def audit(f,native,mat,out):
         test(s,"cold loop",dark.same(s+".JA9105.S7",s+".JB9105.S7"),True,"Seated latches are passive")
     off=base(f,native,mat,boot=False)
     test("zero","boots absent",off.same("S01.BT101.2","INV.J9106.P2"),False,"Even with both relays modeled closed")
-    test("zero","fused positive absent",off.same("S01.BT101.1","S01.Power.J7840.1"),False,"Physical absence of all twelve wires")
+    test("zero","fused positive absent",off.same("S01.BT101.1","S01.Power.J7840.1"),False,"Boot removed, both power contacts and all four sensor leads open")
     # A second unintended ground bond is consequential. Keep this adverse
     # result separate from the single-open checks with intact insulation.
     for k in (4,8):
@@ -291,11 +360,24 @@ def audit(f,native,mat,out):
     test("excluded","no outside bonds",bad.same("S01.Power.J554.1","S02.Power.J554.1"),False,"Separated P2 at site 2")
     bad.join("S01.BT101.2","S02.BT101.2")
     test("excluded","two charger returns",bad.same("S01.Power.J554.1","S02.Power.J554.1"),True,"Unsafe bypass, isolation is a mandatory premise")
-    bad=base(f,native,mat,missing=["S02.JA9105.P2"])
-    bad.join("S01.Power.J554.1","S01.J1801.C4")
-    test("excluded","one probe reference",bad.same("S01.Power.J554.1","S02.Power.J554.1"),False,"One foreign ground alone")
-    bad.join("S02.Power.J554.1","S02.J1801.C4")
-    test("excluded","two probe references",bad.same("S01.Power.J554.1","S02.Power.J554.1"),True,"C4 becomes the unsafe return through two bonds")
+    # Two accidental grounds exchange the roles of the power return and the
+    # isolated link reference. The same pair of bonds can mask either open.
+    for missing in ("JA9105.P2","W9603","J1801.C4"):
+        bad=base(f,native,mat,missing=["S02."+missing],force=False)
+        if missing=="J1801.C4":
+            pair=("S03.Control.U1815.2","INV.R2207.2")
+            detail="Broken clock reference now returns through P2"
+        else:
+            pair=("S02.Power.J554.1","INV.J9106.P2")
+            detail="Station return now runs through the signal reference"
+        for count in range(3):
+            if count:
+                bad.join(f"S0{count}.Power.J554.1",f"S0{count}.J1801.C4")
+            test("excluded",f"open {missing} and {count} C4 grounds",bad.same(*pair),count==2,
+                 detail if count==2 else "No parallel copper with fewer than two bonds")
+        test("excluded",f"clock conductors remain with open {missing}",
+             all(bad.same(f"S03.Control.J1802.{pin}",f"INV.JINV1.C{pin}") for pin in (2,3)),
+             True,"Differential pair continuity cannot certify either return")
     for row in read(FIT/"Keys.csv"):
         if row["pair"] in ("JA_Key","JB_Key"):
             test("legacy",row["pair"]+" "+row["entry"],float(row["stop_margin_mm"])<=0,False,

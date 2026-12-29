@@ -16,10 +16,14 @@ export PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1
 "$py" -B -c 'if not __debug__: raise SystemExit("Run with Python assertions enabled")'
 "$py" -B magnetics/check.py --check
 "$py" -B fuses/check.py --check
-echo 'Replaying superseded auxiliary inputs for comparison:'
+echo 'Checking distributed station exports and adverse cases'
+"$py" -B distributed/review/control.py
+"$py" -B distributed/review/power.py
+"$py" -B distributed/review/characterization.py
+echo 'Replaying superseded auxiliary inputs for comparison'
 "$py" -B domains/check.py --check
 "$py" -B domains/challenges.py
-echo 'Checking shared-rail design:'
+echo 'Checking historical shared-rail design'
 "$py" -B shared/check.py --check
 if [ "$mode" = full ]; then
     "$py" -B clock-interface/check.py --check

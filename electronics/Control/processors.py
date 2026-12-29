@@ -22,28 +22,28 @@ U701,16,VDD,V3V3_LOCAL,power,-,supply,0
 U701,17,PA3,SET_ADC,ADC1_IN4,-,reset mux,0
 U701,18,PA4,PACK_DAC,DAC1_OUT1 buffered,22k down R8403,off at reset / verify PA3 before arm,0
 U701,19,PA5,SCLK_P,AF5 SPI1 SCK,-,reset mux,0
-U701,20,PA6,DOUT_P,AF5 SPI1 MISO,-,reset mux,0
+U701,20,PA6,STATUS_P,AF5 SPI1 MISO,-,reset mux,0
 U701,21,PA7,DIN_P,AF5 SPI1 MOSI,-,reset mux,0
 U701,22,PC4,BR_ADC,ADC2_IN5,-,reset mux,0
 U701,23,PC5,T_AMB,ADC2_IN11,-,reset mux,0
-U701,24,PB0,CS_N_P,future request,10k up R782,reset mux,0
+U701,24,PB0,CS_N_P,SPI1 station select,10k up R782,reset mux,0
 U701,25,PB1,MAIN_VERIFIED,conditional after pickup,10k down R1928,reset mux,0
 U701,26,PB2,OUT_VERIFIED,conditional after pickup,10k down R1929,reset mux,0
 U701,27,VSSA,PGND,power,-,supply,0
 U701,28,VREF+,VDDA,power,-,supply,0
 U701,29,VDDA,VDDA,power,-,supply,0
-U701,30,PB10,DIAG_P,future request,47k down R708,reset mux,0
+U701,30,PB10,ADC_PROGRESS,measured progress toggle,47k down R7520,reset mux,0
 U701,31,VSS,PGND,power,-,supply,0
 U701,32,VDD,V3V3_LOCAL,power,-,supply,0
-U701,33,PB11,DIAG_N,future request,47k down R709,reset mux,0
-U701,34,PB12,CS_N_N,future request,10k up R783,reset mux,0
-U701,35,PB13,SCLK_N,AF5 SPI2 SCK,-,reset mux,0
-U701,36,PB14,DOUT_N,AF5 SPI2 MISO,-,reset mux,0
-U701,37,PB15,DIN_N,AF5 SPI2 MOSI,-,reset mux,0
-U701,38,PC6,DRDY_P,EXTI6 both edges,-,reset mux,0
-U701,39,PC7,DRDY_N,EXTI7 both edges,-,reset mux,0
-U701,40,PC8,PULSE_P,future request,47k down R780,reset mux,0
-U701,41,PC9,PULSE_N,future request,47k down R781,reset mux,0
+U701,33,PB11,RECOVERED,pulse recovery verdict,47k down R7521,reset mux,0
+U701,34,PB12,SLOT0,phase slot bit zero,47k down R7522,reset mux,0
+U701,35,PB13,SLOT1,phase slot bit one,47k down R7523,reset mux,0
+U701,36,PB14,NC,NC,-,reset mux,0
+U701,37,PB15,NC,NC,-,reset mux,0
+U701,38,PC6,CLIP_P_OK,positive clip temperature,-,reset mux,0
+U701,39,PC7,CLIP_N_OK,negative clip temperature,-,reset mux,0
+U701,40,PC8,NC,NC,-,reset mux,0
+U701,41,PC9,NC,NC,-,reset mux,0
 U701,42,PA8,CMD_PWM,AF6 TIM1_CH1 unblanked break,10k down PGND R8220,reset mux / zero duty before AF6,0
 U701,43,PA9,WD_KICK,CPU progress edge,10k down R772,reset mux / disable UCPD1 dead battery,0
 U701,44,PA10,CMD_FRESH,advance after validated CAN commit only,10k down R775,reset mux / disable UCPD1 dead battery,0
@@ -53,16 +53,16 @@ U701,47,VSS,PGND,power,-,supply,0
 U701,48,VDD,V3V3_LOCAL,power,-,supply,0
 U701,49,PA13,SWDIO,AF0 SWDIO,-,SWD only,0
 U701,50,PA14,SWCLK,AF0 SWCLK,-,SWD only,0
-U701,51,PA15,MON_K_OUT_REQ,monitor,-,SWD only / release JTAG,0
+U701,51,PA15,NC,NC,-,reset mux,0
 U701,52,PC10,AUX_ARM,fresh cold sample request,10k down R8307,reset mux,0
 U701,53,PC11,CLOCK_ARM,request new receiver lock,10k down R8308,reset mux,0
 U701,54,PC12,PWM_REQ,request with authorized nonzero CCR,10k down R704,reset mux,0
-U701,55,PD2,ENROLLED,cold roster and probes,10k down R706,reset mux,0
-U701,56,PB3,MON_JOIN_REQ,monitor,-,SWD only / release JTAG,0
-U701,57,PB4,MON_PROOF_OK,monitor,-,SWD only / release JTAG / disable PA10 Rd,0
-U701,58,PB5,MON_CMD_OK,monitor,-,reset mux,0
-U701,59,PB6,MON_PERMIT,monitor,-,disable PA9 Rd before heartbeat,0
-U701,60,PB7,MON_HARD_OK,monitor,-,reset mux,0
+U701,55,PD2,ENROLLED,roster and assigned slot,10k down R706,reset mux,0
+U701,56,PB3,NC,NC,-,reset mux,0
+U701,57,PB4,NC,NC,-,reset mux,0
+U701,58,PB5,NC,NC,-,reset mux,0
+U701,59,PB6,NC,NC,-,reset mux,0
+U701,60,PB7,NC,NC,-,reset mux,0
 U701,61,PB8_BOOT0,COMP_OK,AF8 COMP1_OUT inverted,"10k down R701, Flash option proof required","boot from flash independent of pin, low inhibits",0
 U701,62,PB9,AUX_HOLD,hold the 12 V converter,10k down R703,reset mux,0
 U701,63,VSS,PGND,power,-,supply,0
@@ -86,7 +86,7 @@ fpga = list(csv.DictReader(io.StringIO("""pin,name,bank,dual,net,direction
 14,PL5C,3,-,DRIVE_OK,input
 15,PL5D,3,-,FAST_TRIP,input
 16,PL8A,3,-,EXT_OK,input
-17,PL8B,3,-,RET_OK,input
+17,PL8B,3,-,SUPPLY_OK,input
 18,PL8C,3,-,INPUT_LOSS,input
 19,PL8D,3,-,BR_CLEAR,input
 20,PL9A,3,PCLKT3_0,LOAD_REQUEST,output
@@ -103,11 +103,11 @@ fpga = list(csv.DictReader(io.StringIO("""pin,name,bank,dual,net,direction
 31,PB6C,2,MCLK/CCLK,NC,no_connect
 32,PB6D,2,SO/SPISO,NC,no_connect
 33,GND,-,-,PGND,power_in
-34,PB9A,2,PCLKT2_0,PROBE_CAN,output
-35,PB9B,2,PCLKC2_0,PROBE_CLOCK,output
+34,PB9A,2,PCLKT2_0,LEADER_CMD,output
+35,PB9B,2,PCLKC2_0,RECOVERED,input
 36,PB11C,2,-,BIAS_OK,input
 37,PB11D,2,-,AUX_ARM,input
-38,PB11A,2,PCLKT2_1,PROBE_NOK,input
+38,PB11A,2,PCLKT2_1,ADC_PROGRESS,input
 39,PB11B,2,PCLKC2_1,FPGA_SAFE_KICK,output
 40,PB15A,2,-,CLOCK_ARM,input
 41,PB15B,2,-,MAIN_PEAK,input
@@ -126,15 +126,15 @@ fpga = list(csv.DictReader(io.StringIO("""pin,name,bank,dual,net,direction
 54,PR9C,1,-,SEQUENCE_OK,output
 55,VCCIO1,1,-,V3V3_LOCAL,power_in
 56,GND,-,-,PGND,power_in
-57,PR9B,1,-,HARD_OK,output
+57,PR9B,1,-,NC,no_connect
 58,PR9A,1,-,CMD_OK,output
 59,PR8D,1,-,LV_MATCH,input
-60,PR8C,1,-,CLK_OK,output
-61,PR8A,1,-,RX_VALID,output
+60,PR8C,1,-,EN_PWM,input
+61,PR8A,1,-,SLOT0,input
 62,PR5D,1,PCLKC1_0,JOIN_CMD,output
 63,PR5C,1,PCLKT1_0,MEMBER_OK,input
 64,PR5B,1,-,OUT_MATCH,input
-65,PR5A,1,-,POWER_OK,output
+65,PR5A,1,-,SLOT1,input
 66,PR4D,1,-,PILOT_OK,input
 67,PR4C,1,-,CMD_DIG,input
 68,PR4B,1,-,DE_REQ,output
@@ -184,8 +184,8 @@ def processors():
           "PC2 is total current, PC4 is export current.", "PC0 and PC3 are match authorizations.")
     chip(701, "STM32G474RET6", "Package_QFP:LQFP-64_10x10mm_P0.5mm",
          [x["pad"] for x in mcu], [x["net"] for x in mcu], bypass=False,
-         inputs=(2,3,4,5,9,10,12,13,14,17,20,22,23,36,38,39,45,50,51,56,57,58,59,60),
-         out=(8,11,18,19,21,24,25,26,30,33,34,35,37,40,41,42,43,44,46,52,53,54,55,61,62),
+         inputs=(2,3,4,5,9,10,12,13,14,17,20,22,23,38,39,45,50),
+         out=(8,11,18,19,21,24,25,26,30,33,34,35,42,43,44,46,52,53,54,55,61,62),
          io=(7,49), supplies=(1,15,16,27,28,29,31,32,47,48,63,64))
     osc(701,16,"OSC_IN")
     dec(717,V,G,"X701")
@@ -204,19 +204,19 @@ def processors():
     for n,wire in [(772,"WD_KICK"),(775,"CMD_FRESH"),(8307,"AUX_ARM"),(8308,"CLOCK_ARM"),
                    (704,"PWM_REQ"),(706,"ENROLLED"),(703,"AUX_HOLD")]:
         res(n,"10K",wire,G)
-    block("03    Logic observations", "Relay requests are not pickup feedback.",
-          "PB3 / PB4 / PA15 require release of debug muxes.", "SWD access only with a cold isolated fixture.")
-    for n,names in [(711,"FAULT_N PORT_LOCKED PILOT_OK K_OUT_REQ"),
-                    (712,"JOIN_REQ PROOF_OK CMD_OK PERMIT HARD_OK")]:
-        nets = [G]*20
-        nets[19] = V
-        data = names.split()
-        for j,(a,b) in enumerate([(2,18),(4,16),(6,14),(8,12),(11,9),(13,7),(15,5),(17,3)]):
-            nets[a-1],nets[b-1] = (data[j],"MON_"+data[j]) if j<len(data) else (G,X)
-        chip(n,"SN74LVC244APWR",SO+"TSSOP-20_4.4x6.5mm_P0.65mm",
-             "OE1_N A1 B4Y A2 B3Y A3 B2Y A4 B1Y GND B1 A4Y B2 A3Y B3 A2Y B4 A1Y OE2_N VCC",
-             nets,left=(1,2,4,6,8,19,11,13,15,17), inputs=(1,2,4,6,8,19,11,13,15,17),
-             out=(18,16,14,12,9,7,5,3),supplies=(10,20))
+    block("03    Physical status and SPI1", "U711 buffers three external contacts.",
+          "SPI1 now goes only to the FPGA.", "CS is active low. PA10 marks a fresh grant.")
+    chip(711,"SN74LVC244APWR",SO+"TSSOP-20_4.4x6.5mm_P0.65mm",
+         "OE1_N A1 B4Y A2 B3Y A3 B2Y A4 B1Y GND B1 A4Y B2 A3Y B3 A2Y B4 A1Y OE2_N VCC",
+         [G,"FAULT_N",X,"PORT_LOCKED",X,"PILOT_OK",X,G,X,G,G,X,G,"MON_PILOT_OK",
+          G,"MON_PORT_LOCKED",G,"MON_FAULT_N",G,V],
+         left=(1,2,4,6,8,19,11,13,15,17),inputs=(1,2,4,6,8,19,11,13,15,17),
+         out=(18,16,14,12,9,7,5,3),supplies=(10,20))
+    res(782,"10K",V,"CS_N_P")
+    for i,net in enumerate(("SCLK_P","DIN_P","STATUS_P"),742):
+        res(i,"47K",net,G)
+    for i,net in enumerate(("SCLK_P","CS_N_P","STATUS_P","DIN_P"),7541):
+        tp(i,net)
     for i,wire in enumerate("SWDIO SWCLK NRST V3V3_LOCAL PGND PWM_REQ WD_KICK COMP_OK".split(),7301):
         tp(i,wire)
     for n,sig in [(8314,"ENROLLED"),(8315,"AUX_ARM"),(8316,"CLOCK_ARM"),(1351,"PWM_REQ")]:
@@ -224,7 +224,7 @@ def processors():
     sheet("Sequencer", "MachXO2 sequencing and supervision",
           "U1802  /  100 MHz oscillator    •    100 kHz phase assignment    •    Configuration is never permission")
     block("01    Controller banks 3, 2, 1 and 0", "Check pin order and dual functions in FPGA.csv.",
-          "All banks at 3V3. Retain JTAG.", "Pins 27, 31, 32, 85, 86 are disconnected.")
+          "All banks at 3V3. Retain JTAG.", "No use of the dual SPI or I2C pins.")
     directions = {d:[int(a["pin"]) for a in fpga if a["direction"]==d] for d in
                   ("input","output","power_in","open_drain")}
     # DONE and INITN are configured as open drain. Dual-purpose SPI startup pads are unused.
@@ -250,40 +250,11 @@ def processors():
     power(7635)
     for n,sig in [(8310,"CK_TMS"),(8311,"CK_TCK"),(8312,"CK_TDI"),(8313,"CK_TDO"),
                   (8317,"CK_PROGRAM_N"),(8318,"CK_DONE"),(8319,"CK_INIT_N"),(1316,"CLK_RST_N"),
-                  (1317,G),(1207,"POWER_OK"),(1304,"HARD_OK"),(1305,"CLK_OK"),
-                  (1313,"RX_VALID"),(1314,"OUT_VERIFIED"),(1315,"MAIN_VERIFIED"),(1222,"AUX_HOLD")]:
+                  (1317,G),(1207,"SLOT0"),(1304,"SLOT1"),(1305,"RECOVERED"),
+                  (1313,"ADC_PROGRESS"),(1314,"OUT_VERIFIED"),(1315,"MAIN_VERIFIED"),(1222,"AUX_HOLD")]:
         tp(n,sig)
-    for n,sig in enumerate("SEQUENCE_OK CLK_OK RX_VALID HARD_OK POWER_OK CMD_OK".split(),1805):
+    for n,sig in enumerate("SEQUENCE_OK LEADER_CMD CMD_OK".split(),1805):
         res(n,"4K7",sig,G)
     tp(1204,"SEQUENCE_OK")
-
-    sheet("Jaws","Isolated battery probes and status multiplex",
-          "Jaw P returns through U708 only    •    Jaw N uses SPI2    •    Dedicated independent command and proof lines")
-    for i,letter in enumerate(("P","N")):
-        block(f"0{i+1}    Jaw {letter}   /   SPI{i+1}", "Local side only. Do not connect a raw return.",
-              "Require response, diagnostic pulse and age.", "Both unpowered and single-wire tests remain open.")
-        for j,sig in enumerate("SCLK DOUT DIN CS_N DRDY DIAG PULSE PGND".split()):
-            wire = G if sig=="PGND" else sig+"_"+letter
-            wire = "JAW_DOUT_P" if wire=="DOUT_P" else wire
-            n = 7501+i*10+j
-            external(n,wire,f"Jaw{letter}.J{n}.1", "return" if j==7 else "in" if j in (1,4) else "out",
-                     "Isolated jaw logic", "high" if j in (3,4) else "invalid" if j in (1,7) else "low")
-        res(782+i,"10K",V,"CS_N_"+letter)
-        res(708+i,"47K","DIAG_"+letter,G)
-        res(780+i,"47K","PULSE_"+letter,G)
-        for j,sig in enumerate(["SCLK_","DIN_","DRDY_"]):
-            res(7520+i*3+j,"47K",sig+letter,V if j==2 else G)
-        for j,rail in enumerate(["V3V3","V5"]):
-            n = 7541+i*2+j
-            external(n,rail,f"Jaw{letter}.J{n}.1","out","Protected logic or isolated power input",
-                     "absent",rail+" / PGND")
-    block("03    CS high selects station status", "Do not clock a jaw during a station reply.",
-          "U708.3 is an unused inverted output.", "An open reply or ambiguous selection aborts.")
-    chip(708,"SN74LVC2G157DCUR",DCU,"A B Y_N GND Y SEL G_N VCC",
-         "JAW_DOUT_P STATUS_P NC PGND DOUT_P CS_N_P PGND V3V3_LOCAL",
-         inputs=(1,2,6,7), out=(3,5),supplies=(4,8))
-    res(742,"47K","JAW_DOUT_P",G)
-    res(743,"47K","STATUS_P",G)
-    res(744,"47K","DOUT_N",G)
-    for j,sig in enumerate("SCLK_P CS_N_P JAW_DOUT_P STATUS_P DOUT_P CS_N_N DOUT_N".split(),7541):
-        tp(j,sig)
+    for n,sig in enumerate(("ADC_PROGRESS","RECOVERED","SLOT0","SLOT1"),7520):
+        res(n,"47K",sig,G)

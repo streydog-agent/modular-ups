@@ -54,7 +54,7 @@ def previous(b,write):
         elif 27<=i<=30:
             action="Retire common logic rails, replace by U740 and U750"
         elif i==32:
-            action="Replace direct reply by the input to U708"
+            action="Direct status reply from the sequencer on dedicated SPI"
         elif i==47:
             action="PC0 indicates LV_MATCH, PC2 monitors signed R9670"
         elif i==67:
@@ -66,7 +66,7 @@ def previous(b,write):
         elif i==76:
             action="Retire TAP_OK, use local supply checks"
         elif key not in terminals:
-            action="Local cold probe, no path to an obsolete interface"
+            action="No current external connection at this pad"
         elif i in (25,26):
             action="Move to isolated U707 field side"
         elif 55<=i<=70:

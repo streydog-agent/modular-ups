@@ -132,7 +132,7 @@ def check_source(board):
     for r,i in (("U701",9),("U1802",12),("U707",3),("U1801",2),("U9012",1)):
         assert len(bypass[r])==i,(r,bypass[r])
     for label in ("RAILS_OK","BIAS_OK","STOP_N","BR_PEAK","MAIN_PEAK","BR_REVERSE",
-                  "INTERLOCK_OK","MAIN_REVERSE","WINDOW_ISO","P_WINDOW"):
+                  "INTERLOCK_OK","MAIN_REVERSE","WINDOW_ISO","P_WINDOW_OK","N_WINDOW_OK"):
         outs={p for p in board.points(label) if p.startswith("U") and
               board.pin_types[p.split(".")[0]][int(p.split(".")[1])] not in ("input","passive")}
         assert outs and all(board.pin_types[p.split(".")[0]][int(p.split(".")[1])]=="open_collector"

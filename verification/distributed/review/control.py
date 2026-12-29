@@ -1,52 +1,131 @@
-"""Control review only. Exercise an in-memory placement of three existing OR functions."""
-from collections import Counter
-from copy import deepcopy
-from pathlib import Path
-import sys
-from tempfile import TemporaryDirectory
+"""Independent checks on the simplified station, downstream of the native C2/C3 checks.
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "electronics" / "Control"))
-import behavior
-import native
-from circuit import G, V, X
-from station import build
+No hardware I/O. Measurement intervals are illustrative. Reject ambiguous pickup.
+The retired OR packing experiment remains at 78e63e4.
+"""
+from math import exp, log, isclose, isfinite
+from itertools import product
+from power import read
+from characterization import Window, resistance
 
-def logic(board):
-    return [tuple(map(Counter, behavior.parse_logic(board, field))) for field in (False, True)]
 
-def pack(board, old, new, moves):
-    for ref in (old, new):
-        assert board.assembly[ref] == "FIT" and board.models[ref] == "SN74LVC32APWR"
-        assert board.wires[ref][7] == G and board.wires[ref][14] == V
-    for origin, destination in moves:
-        assert tuple(board.wires[new][i] for i in destination) == (G, G, X)
-        for src, dest in zip(origin, destination, strict=True):
-            board.wires[new][dest] = board.wires[old][src]
-    cap, = [k for k, v in board.bypass.items() if v == old]
-    assert set(board.wires[cap].values()) == {G, V}
-    for item in vars(board).values():
-        del item[old], item[cap]
-    print(f"Modeled {old} in {new}, omitting {cap}")
+def pickup(while_closing, bypass_ohms, gap_error, current_error, direction):
+    """Test if current is inconsistent with only the parallel resistor conducting.
 
-if __name__ == "__main__":
+    Model: bypass and one relay only, known direction, stable measured dwell.
+    No actuator command or operating threshold follows from this necessary test.
+    """
+    if not while_closing or direction not in (-1, 1):
+        return False
+    if not all(isfinite(x) and x > 0 for x in (bypass_ohms, gap_error, current_error)):
+        return False
+    for gap, amps in while_closing:
+        if not (isfinite(gap) and isfinite(amps)):
+            return False
+        if direction * amps - current_error <= (abs(gap) + gap_error) / bypass_ohms:
+            return False
+    return True
+
+
+def check():
     if not __debug__:
-        raise SystemExit("Run with assertions enabled")
-    build()
-    with TemporaryDirectory() as scratch:
-        baseline = native.parse(native.export(Path(scratch)))
-    native.check_source(baseline)
-    test = deepcopy(baseline)
-    pack(test, "U1933", "U1910", [((1,2,3), (9,10,8)), ((4,5,6), (12,13,11))])
-    pack(test, "U31209", "U1924", [((1,2,3), (12,13,11))])
-    assert logic(test) == logic(baseline)
-    for gs, fs in logic(test):
-        print(f"Matched {gs.total()} gate and {fs.total()} flip-flop connections")
-    print("Fitted positions", *(Counter(b.assembly.values())["FIT"] for b in (baseline, test)))
-    behavior.exercise(test)
-    behavior.pulse_trials(test)
-    print("Sequence and pulse replays passed")
-    for key, pin in (("U1910",9), ("U1910",12), ("U1924",12)):
-        bad = deepcopy(test)
-        bad.wires[key][pin] = G
-        assert logic(bad) != logic(baseline)
-    print("Detected three deliberately grounded inputs. Physical timing and common failures remain open.")
+        raise SystemExit("Enable assertions")
+    c="electronics/Control/"
+    w="electronics/Interconnect/"
+    b={r["Ref"]:r for r in read(c+"Netlist.csv")}
+    pins={f"{r['Ref']}.{r['Pin']}":r['Net'] for r in read(c+"Pinout.csv")}
+    kit={r["Reference"]:r for r in read(w+"BOM.csv") if r["Scope"]=="Station"}
+    def value(ref):
+        token=b[ref]["Value"].split()[0]
+        for u,scale in (("R",1),("K",1000),("M",1000000)):
+            if u in token:
+                return float(token.replace(u,"."))*scale
+        raise ValueError(token)
+    assert len(b)==len(read(c+"Netlist.csv"))
+    assert {k for k,v in b.items() if v['Population']=='FIT'}=={r['Ref'] for r in read(c+"BOM.csv")}
+    assert {k for k,v in b.items() if v['Population']=='DNP'}=={
+        'R91501','R91601','R91701','R535','R546','R31319','R8619','JP602'}
+    assert {k for k in kit if k.startswith("TS")}=={
+        "TS414","TS415","TS503","TS504","TS9410","TS9411","TS9413","TS9414","TS9415"}
+    assert {"B1401","RT101","RT102","RT1401"}<=kit.keys()
+    assert not {"B1402","D9401","R9401"}&kit.keys()
+    assert all(x not in pins.values() for x in
+               ("FAN_ALIVE","FAN_TACH","FLOW_OK","BR_REF","P_WINDOW","PROBE_CAN","PROBE_CLOCK","RET_OK"))
+    for net,pads in {
+        "FAN12":"F1401.2 J1401.1", "FAULT_N":"J7601.1 U1881.5",
+        "CLIP_OK":"R31319.2 U1881.3 R31320.1", "STOP_N":"U1855.7 U1856.7 U1880.6 U617.10",
+        "LIVE":"U1883.6 U1850.2 R91701.1", "V10_AUX":"U8201.11 J670.1 R8203.1",
+        "BIAS_OK":"U8200.1 U8200.6 U8201.3 U1886.4", "PRE_REQ":"U1921.6 J7632.1",
+        "MAIN_REQ":"U1922.3 J7633.1", "K_OUT_REQ":"U1923.6 J7634.1",
+        "JOIN_REQ":"U1923.12 J7612.1", "TEST_REQ":"R1962.2 U1802.88 J7636.1",
+        "TEST_WINDOW":"U1961.6 U1962.1", "LOAD_DRIVE":"U1890.8 Q2601.1",
+        "CLK_RX":"U1801.3 U1802.7", "SYNCIN":"R1801.2 J675.1",
+        "STATUS_P":"U1802.99 U701.20", "ADC_PROGRESS":"U701.30 U1802.38",
+        "RECOVERED":"U701.33 U1802.35"
+    }.items():
+        for pad in pads.split():
+            assert pins[pad]==net,(pad,pins[pad],net)
+    assert len({k for k in b if k.startswith("K")})==5
+    # Gate path. PG is local to U8201. U8200 observes the shared departure.
+    top,mid,bot=map(value,("R8203","R8204","R8205"))
+    target=1.2*(1+value("R91705")/value("R91706"))
+    lo=.4*(top+mid+bot)/(mid+bot)
+    hi=.4*(top+mid+bot)/bot
+    # TI TPS3700 positive and negative thresholds, TPS552892 VREF.
+    # Printed resistor tolerances only, unrelated worst-case corners.
+    def limits(middle, bottom):
+        def span(pick):
+            return min(pick), max(pick)
+        def trip(refs, upper):
+            v=[]
+            for a,b,c,ref in product((.999,1.001),(.999,1.001),(.999,1.001),refs):
+                t,m,l=top*a,middle*b,bottom*c
+                v.append(ref*(t+m+l)/(l if upper else m+l))
+            return span(v)
+        return [trip(edge, upper) for edge in ((.396,.404),(.387,.400)) for upper in (False,True)]
+    vmin,vmax=[v*(1+value("R91705")*a/value("R91706")/b)
+               for v,a,b in ((1.188,.999,1.001),(1.212,1.001,.999))]
+    former=limits(33.2,619)
+    assert former[3][0]<vmax and former[1][0]-vmax<.020
+    uv_on,ov_trip,uv_trip,ov_on=limits(mid,bot)
+    assert 9<uv_trip[0] and uv_on[1]<vmin<target<vmax<ov_on[0] and ov_trip[1]<12
+    print(f"DC low/high margins {1000*(vmin-uv_on[1]):.1f}, {1000*(ov_on[0]-vmax):.1f} mV")
+    print(f"Regulated {vmin:.4f} to {vmax:.4f} V, extreme UV/OV trips {uv_trip[0]:.4f}/{ov_trip[1]:.4f} V")
+    print(f"R7806 stress at upper trip {ov_trip[1]**2/(2.2*.99):.2f} mW before hot derating")
+    caps={r["Net"]:float(r["Combined_uF"]) for r in read(c+"DirectCaps.csv")}
+    cap=caps["V10_AUX"]*1e-6
+    pull=1/(1/value("R8202")+1/(top+mid+bot)+1/(value("R91705")+value("R91706")))
+    # No assumed active discharge. A disabled regulator can leave stored bias.
+    tail=cap*pull*log(target/lo)
+    assert tail>0 and isclose(cap,93e-6)
+    print(f"Gate {target:.3f} V, sense {lo:.3f} to {hi:.3f} V, {tail*1000:.2f} ms passive decay to UV (ideal).")
+    # C1 power-on stress: 88.2 uF at 12 V alone requires ~1.06 A for a 1 ms ramp.
+    assert 1 < caps["BUCK_12"]*.012 < 2
+    # Pilot example from the C3 table. The stopped case may start already equal.
+    row,=[r for r in read(w+"Charge.csv") if r["Mode"]=="pilot" and
+          float(r["Time_s"])==1 and float(r["Sink_mA"])==0 and float(r["Assumed_inverter_mF"])==20]
+    tau=float(row["Total_uF"])*1e-6*float(row["R_ohm"])
+    start=float(row["Initial_gap_V"])
+    assert isclose(start*exp(-1/tau),float(row['Gap_mV'])/1000,rel_tol=1e-5)
+    t=tau*log(start/.25)
+    assert 2.16<t<2.17
+    # Conservative illustration with an error bound on each signed observation.
+    for sign,ohms in ((1,22),(-1,164)):
+        def made(samples):
+            return pickup(samples,.95*ohms,.186,.01,sign)
+        good=(.15,.3*sign)
+        bypass=(.15,.15*sign/ohms)
+        assert made([good]*4)
+        assert not any(made(x) for x in ([],[(0,0)],[bypass]*4,
+                        [good,bypass,good],[good,(.15,-.3*sign)],[(0,float('nan'))]))
+    assert not pickup([(.15,.3)],22,0,.01,1)
+    base=Window(24, .12, .02, .01)
+    load=Window(23.8,4.37,.02,.01)
+    assert resistance(base,load,base)
+    assert not resistance(base,load,load)
+    print(f"Pilot example {t:.3f} s. Equal voltage, bounce, wrong sign, invalid samples and stuck load rejected.")
+    print("Direct stops, command links, 9 body switches, 2 jaw sensors and fan feed checked. HOLD.")
+
+
+if __name__=="__main__":
+    check()

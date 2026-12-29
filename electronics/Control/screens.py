@@ -62,9 +62,7 @@ def costed_rails(b):
     def add(net,description,leader,member=None):
         items.append([net,description,leader,leader if member is None else member])
     add(S,"C1 shared 5 V feed",40)
-    add(S,"ISOW7741 2 x 169 mA at 70 mA each",338)
-    add(S,"Panel excitation including J7643 short",40)
-    add(S,"Sensors and references",50)
+    add(S,"Sensors and analog headroom",50)
     add(S,"Key contacts",20)
     add(S,"Four 560 ohm keyed switch drives, even with LED short",39,0)
     add(S,"S3 short through R2607",11,0)
@@ -72,8 +70,7 @@ def costed_rails(b):
     add(V,"Interlock open drain pull",1)
     add(S,"AHCT and unassigned losses",40)
     add(V,"C1 shared 3V3 feed",110)
-    add(V,"Jaw logic and ISO channels 2 x 50 mA trial",100)
-    add(V,"C3 steps, timers, wetting loads and midpoint",75)
+    add(V,"Twin clamp windows, indicators and seat contacts",5)
     add(V,"CPU and 16 MHz",175)
     add(V,"MachXO2 and 100 MHz",500)
     add(V,"Local optics and serial interfaces",40)
@@ -85,43 +82,34 @@ def costed_rails(b):
     add(I,"CAN dominant trial",73.4)
     add(I,"Clock active trial",162,4.5)
     add(I,"C1 proof, voltage windows and optocoupler",30,13)
-    add(I,"Open probes",.5)
     driver_mA=c1_draw("V12_LOCAL test driver","High")
     assert 0<driver_mA<=5
     add(W,"U415 bias and gate pull-down stress",driver_mA)
     budget=[[a,z,f"{i:.3f}",f"{j:.3f}","HOLD"] for a,z,i,j in items]
     ledger=[]
-    v={S:5.061708,V:3.380588,"V10_AUX":10.739489,I:5.29}
+    v={S:5.061708,V:3.380588,"V10_AUX":10.746,I:5.29}
     for slot,role in ((2,"key"),(3,"member")):
         amps={k:sum(e[slot] for e in items if e[0]==k)/1000 for k in v}
         assert amps[S]<.686 and amps[V]<2 and amps[I]<.400
-        # Carry A2's logic stress where larger. No reclamation of legacy power.
-        amps[S]=max(amps[S],.686+.238)
-        amps[V]=max(amps[V],1.263473+.075)
-        for stage in ("probe","fan_start","run_trial","run","warm","cold","overlap_fault"):
+        # The parts ledger describes an engineering load case. Retain the old
+        # peak logic stress as a separate comparison only.
+        for stage in ("fan_start","run_trial","run","warm","cold","overlap_fault"):
             a=amps.copy()
             if stage=="run_trial":
-                # Sensitivity only. Conditions in Budget.md, not release limits.
-                a[S]=.686
-                a[V]=1.263473+.025
-            # AUX_EN has risen before either line challenge. Retain the
-            # full gate-rail allowance during both even with PWM denied.
+                a[S]=max(a[S],.686)
+                a[V]=max(a[V],1.263473+.025)
             if stage=="fan_start":
                 a["V10_AUX"]=0
-            if stage in ("probe","fan_start"):
                 a[I]-=157.5e-3 if role=="key" else 0
-            if stage=="probe" and role=="key":
-                a[S]+=.03
-                a[I]+=.03965
             assert a[I]<.4 and a[I]*v[I]<2
             # The 12 V converter debit includes 30 mA no-load as an upper screen
             # plus 70% incremental conversion.
             links=.36+v[I]*a[I]/.70
             low=(v[S]*a[S]+v[V]*a[V])/0.80
             gate=v["V10_AUX"]*a["V10_AUX"]/.80
-            fan=(8.28 if stage in ("fan_start","overlap_fault") else 2.76)+.06+12.51*(.015+(.012 if stage=="run_trial" else .060))
+            fan=8.28 if stage in ("fan_start","overlap_fault") else 2.76
             # One K402 and one K501 on the same 12 V feed, no other C1 coils.
-            power=0 if stage in ("probe","fan_start") else c1_draw(
+            power=0 if stage=="fan_start" else c1_draw(
                 "V12_LOCAL coils "+("-25" if stage in ("cold","overlap_fault") else "85" if stage=="warm" else "23")+" C","High")
             power+=12.51*driver_mA/1000
             extra=1.1
@@ -130,7 +118,7 @@ def costed_rails(b):
             ledger.append([role,stage,*[f"{n:.4f}" for n in [*a.values(),low,gate,links,fan,power,
                                                                extra,total,total/12,total*.25]],"HOLD"])
     capitals=[]
-    for k in (W,"BUCK_12","LINK12",V,"VDDA",S,"V3V3","V5","V10_STAGE","V10_AUX","FAN12","AC12",I):
+    for k in (W,"BUCK_12","LINK12",V,"VDDA",S,"V3V3","V5","V10_AUX","FAN12",I):
         peer=("SYS5" if k=="V5" else k)+" direct capacitors"
         c1=c1_draw(peer) if peer in power_data else 0
         capitals.append([k,f"{cap[k]:.4f}",f"{c1:.4f}",f"{cap[k]+c1:.4f}","HOLD"])
@@ -163,7 +151,7 @@ def line_trials(b):
     contact=(4.71-1.50-.20)/(ohms(b.values["R2611"])*1.01)
     assert low>.005 and short<.011 and contact>.005 and 5.29*short<.056
     assert all(b.models[k]=="VO14642AABTR" for k in ("K2601","K2602","K90070","K90071"))
-    # C3 topology.py tests alternate return paths across the complete chain.
+    # C3 carries both pairs through unkeyed stations.
     for pos,neg in (("K2601","K2602"),("K90070","K90071")):
         assert b[pos+".2"]==b[neg+".2"] and b[neg+".4"]==G
         assert b[pos+".4"]!=G and b[pos+".6"]!=b[neg+".6"]

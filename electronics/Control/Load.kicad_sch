@@ -95,7 +95,7 @@
 (pin passive line (at 7.62 0 180)(length 3.81)(name "2"(effects(font(size 1.22 1.22))))(number "2"(effects(font(size 1.02 1.02)))))
 ))
 )
-(text "14    /    Keyed load request and passive interlock"(exclude_from_sim no)(at 18 19 0)(effects(font(size 3.3 3.3)(bold yes)(color 19 55 80 1))(justify left))(uuid "92f74682-015a-5356-9043-f96a8571c2f6"))
+(text "12    /    Keyed load request and passive interlock"(exclude_from_sim no)(at 18 19 0)(effects(font(size 3.3 3.3)(bold yes)(color 19 55 80 1))(justify left))(uuid "92f74682-015a-5356-9043-f96a8571c2f6"))
 (text "Followers pass both pairs through C3    •    All four station taps float when unkeyed    •    Never hot-mate the chain"(exclude_from_sim no)(at 18 27 0)(effects(font(size 1.65 1.65)(color 19 55 80 1))(justify left))(uuid "1814e6ee-fb5e-5896-bc85-e0ad607f1578"))
 (text "CONTROL   /   C2      HOLD"(exclude_from_sim no)(at 482 19 0)(effects(font(size 1.8 1.8)(bold yes)(color 13 112 106 1))(justify left))(uuid "c1a787da-3ef7-57b4-bbed-cec6f1d76cac"))
 (polyline(pts(xy 18 33)(xy 575 33))(stroke(width 0.28)(type default)(color 77 143 156 1))(fill(type none))(uuid "0202765f-6300-59a5-bbf5-5725d9256c52"))

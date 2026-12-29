@@ -13,6 +13,9 @@ import native
 
 HERE = Path(__file__).resolve().parent
 BASE = native.BASE
+# This assembly replays the retired central architecture. The distributed
+# stations have their own live Control, Power and Interconnect checks.
+CENTRAL = native.CENTRAL
 
 
 def read(path):
@@ -57,8 +60,8 @@ def changes(parts):
 def board_population(parts):
     """Diff the inhibited native BOMs against the two archived layout seats."""
     for board in native.BOARDS:
-        drawing = {r['Ref']:r for r in read(BASE/board/'Netlist.csv') if r['Pin_nets']}
-        bom = {r['Ref']:r for r in read(BASE/board/'BOM.csv')}
+        drawing = {r['Ref']:r for r in read(CENTRAL/board/'Netlist.csv') if r['Pin_nets']}
+        bom = {r['Ref']:r for r in read(CENTRAL/board/'BOM.csv')}
         old = {ref:item for (p,ref),item in parts.items() if p==board and item[2]!='PCB'}
         assert all(r['Kit']=='3' and r['Per_station']=='1' and r['State']=='HOLD' and
                    r['Value']==drawing[k]['Value'] for k,r in bom.items())
@@ -167,14 +170,14 @@ def terminals():
                 continue
             idx['.'.join([r.get('board',name), r['reference'], r['pin']])] = r['net'].lstrip('/')
     for board in native.BOARDS:
-        for r in read(BASE/board/'Netlist.csv'):
+        for r in read(CENTRAL/board/'Netlist.csv'):
             for token in r['Pin_nets'].split():
                 pin,net=token.split('=',1)
                 idx[f"{board}.{r['Ref']}.{pin}"]=net
     for r in read(BASE / 'ClockHead/Leads.csv'):
         idx['ClockHead.'+r['lead']] = r['net']
     shared = {r['ref']+'.'+r['pin']: r['net'].split('/')[-1] for r in read(HERE.parent / 'Pins.csv')}
-    for r in read(BASE/'Power/Endpoints.csv'):
+    for r in read(CENTRAL/'Power/Endpoints.csv'):
         assert idx['Power.'+r['Power']]==r['Net'],r
         other=r['Mate']
         if other=='Disconnect.J104.2':

@@ -1,8 +1,6 @@
 Rail,Load,Key_mA,Member_mA,State
 V5_LOCAL,C1 shared 5 V feed,40.000,40.000,HOLD
-V5_LOCAL,ISOW7741 2 x 169 mA at 70 mA each,338.000,338.000,HOLD
-V5_LOCAL,Panel excitation including J7643 short,40.000,40.000,HOLD
-V5_LOCAL,Sensors and references,50.000,50.000,HOLD
+V5_LOCAL,Sensors and analog headroom,50.000,50.000,HOLD
 V5_LOCAL,Key contacts,20.000,20.000,HOLD
 V5_LOCAL,"Four 560 ohm keyed switch drives, even with LED short",39.000,0.000,HOLD
 V5_LOCAL,S3 short through R2607,11.000,0.000,HOLD
@@ -10,8 +8,7 @@ V5_LOCAL,"Interlock including shorted loop, divider and comparator",3.000,3.000,
 V3V3_LOCAL,Interlock open drain pull,1.000,1.000,HOLD
 V5_LOCAL,AHCT and unassigned losses,40.000,40.000,HOLD
 V3V3_LOCAL,C1 shared 3V3 feed,110.000,110.000,HOLD
-V3V3_LOCAL,Jaw logic and ISO channels 2 x 50 mA trial,100.000,100.000,HOLD
-V3V3_LOCAL,"C3 steps, timers, wetting loads and midpoint",75.000,75.000,HOLD
+V3V3_LOCAL,"Twin clamp windows, indicators and seat contacts",5.000,5.000,HOLD
 V3V3_LOCAL,CPU and 16 MHz,175.000,175.000,HOLD
 V3V3_LOCAL,MachXO2 and 100 MHz,500.000,500.000,HOLD
 V3V3_LOCAL,Local optics and serial interfaces,40.000,40.000,HOLD
@@ -23,5 +20,4 @@ ISO5,Preload sensitivity,48.577,48.577,HOLD
 ISO5,CAN dominant trial,73.400,73.400,HOLD
 ISO5,Clock active trial,162.000,4.500,HOLD
 ISO5,"C1 proof, voltage windows and optocoupler",30.000,13.000,HOLD
-ISO5,Open probes,0.500,0.500,HOLD
 V12_LOCAL,U415 bias and gate pull-down stress,5.000,5.000,HOLD

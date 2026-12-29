@@ -1,0 +1,17 @@
+Clamp,Case,NTC_low_ohm,NTC_high_ohm,Low_VdivVcc,High_VdivVcc,Input_VdivVcc,Window,State
+P,Nominal 10k,3253.333,49920.0,0.4,0.75,0.500998,inside,HOLD
+P,Open sensor or either lead,3253.333,49920.0,0.4,0.75,1.0,outside,HOLD
+P,Shorted sensor,3253.333,49920.0,0.4,0.75,0.335106,outside,HOLD
+P,Cable pair short ahead of bead protection,3253.333,49920.0,0.4,0.75,0.004975,outside,HOLD
+P,Example 2k hot,3253.333,49920.0,0.4,0.75,0.376559,outside,HOLD
+P,Example 60k cold,3253.333,49920.0,0.4,0.75,0.777975,outside,HOLD
+P,Detached bead still at 10k,3253.333,49920.0,0.4,0.75,0.500998,inside,HOLD
+P,One 4.99k bypassed at 10k,3253.333,49920.0,0.4,0.75,0.430037,inside,HOLD
+N,Nominal 10k,3253.333,49920.0,0.4,0.75,0.500998,inside,HOLD
+N,Open sensor or either lead,3253.333,49920.0,0.4,0.75,1.0,outside,HOLD
+N,Shorted sensor,3253.333,49920.0,0.4,0.75,0.335106,outside,HOLD
+N,Cable pair short ahead of bead protection,3253.333,49920.0,0.4,0.75,0.004975,outside,HOLD
+N,Example 2k hot,3253.333,49920.0,0.4,0.75,0.376559,outside,HOLD
+N,Example 60k cold,3253.333,49920.0,0.4,0.75,0.777975,outside,HOLD
+N,Detached bead still at 10k,3253.333,49920.0,0.4,0.75,0.500998,inside,HOLD
+N,One 4.99k bypassed at 10k,3253.333,49920.0,0.4,0.75,0.430037,inside,HOLD

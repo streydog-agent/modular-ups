@@ -10,6 +10,11 @@ def evaluate(native, docs, out):
     p, c, w = (native[b] for b in ("Power","Control","Interconnect"))
     def series(pins, ref, a, b):
         assert (pins[ref+".1"],pins[ref+".2"]) == (a,b), ref
+    # No station test injection. A cold resistance screen cannot demonstrate line timing.
+    for name,refs in (("Interconnect",("R1801","R1802")),("Inverter",("R2205","R2206"))):
+        for ref in refs:
+            load=docs[name].find(f"components/comp[@ref='{ref}']")
+            assert load.findtext("value").split()[0]=="120R" and load.find("property[@name='dnp']") is None
     # A stuck START may leave control power on. It cannot directly drive any coil.
     assert (w["S9672.1"],w["S9672.3"]) == ("START_N","START_RETURN")
     series(p,"R9655","AUX_HOLD","HOLD_G")

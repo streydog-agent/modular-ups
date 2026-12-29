@@ -135,3 +135,36 @@ def clearing(out):
         r=.017241*(1+.00393*65)*mm/1000/area
         rows.append(["85C copper only",name,fmt(i),fmt(1000*r),"-",fmt(i*i*r),"-",HOLD])
     out("Copper","Case Path RMS_A R_mohm Air_nH W Room_mohm State",rows)
+
+
+def reference(docs,out):
+    """Key at S03, C4 opened between S01 and S02, all other leads intact.
+
+    The remaining two stations on the source side retain their input dividers.
+    The load side has one pair of dividers and the inverter resistor. Assume
+    ideal switch, negligible input current, no traffic and nominal 5 V.
+    """
+    def resistance(board,ref):
+        word=docs[board].findtext(f"components/comp[@ref='{ref}']/value").split()[0].upper()
+        return float(word.replace("K","."))*1e3 if "K" in word else float(word.rstrip("R"))
+    src,a,b,c,d=(resistance("Control",f"R{i}") for i in (1813,1824,1825,1826,1827))
+    end=resistance("Inverter","R2207")
+    assert (src,end)==(330,330)
+    lo,hi=(.4*(a+b)/b,.4*(c+d)/d)
+    assert abs(lo-2.1)<1e-6 and abs(hi-2.9)<1e-6
+    input_g=1/(a+b)+1/(c+d)
+    load=1/(1/end+input_g)
+    rows=[]
+    for name,path,expect in (("All returns intact",0,True),
+                             ("Open C4",float("inf"),False),
+                             ("Open C4 with two accidental P2 bonds",.120,True),
+                             ("Open trunk P2 with two C4 bonds",0,True),
+                             ("Open local P2 tap with two C4 bonds",0,True)):
+        source_v=5/(1+src*(2*input_g+1/(load+path)))
+        far_v=source_v*load/(load+path)
+        inside=lo<source_v<hi and lo<far_v<hi
+        assert inside==expect,name
+        rows.append([name,"open" if path==float("inf") else path,fmt(lo),fmt(hi),
+                     fmt(source_v),fmt(far_v),fmt(far_v/load*1e3),
+                     "inside" if inside else "outside",HOLD])
+    out("Reference","Case Clock_return_ohm UV_V OV_V S03_C1_to_C4_V S01_C1_to_C4_V Return_mA Nominal_windows State",rows)

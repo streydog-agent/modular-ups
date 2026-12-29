@@ -8,8 +8,8 @@
 |---|---|---|
 | [Power p. 3](../electronics/drawings/Power-Schematic.pdf#page=3) | L_IN, R415, Q415, PGND | After F101, battery shunt R9670, K402 and JP401. A 5.6 Ω ±1% chassis resistor sets the load. A low-side switch connects it to the return for the pulse. |
 | [Power p. 3](../electronics/drawings/Power-Schematic.pdf#page=3) | U415, D415, R97702 | A 12 V split-output driver switches Q415. Local pull-downs default it off. D415 limits drain excursions from the wire loop. The input link is deliberately absent. Verify clamping with the installed lead inductance. |
-| [Control pp. 8–9](../electronics/drawings/Control-Schematic.pdf#page=8) | U8401, PC2, PC1, U530 | Measure signed current through R9670, including battery-supplied bias, and BAT_F voltage. U530 retains the independent current windows, including reverse current. A negative PC4 during a follower join has different meaning from a negative PC2. |
-| [Control p. 20](../electronics/drawings/Control-Schematic.pdf#page=20) | U1961 and TEST_REQ | Timed request under the existing MCU and FPGA. J7636.1 connects to J7836.1. No extra controller or chain contact. |
+| [Control pp. 7–9](../electronics/drawings/Control-Schematic.pdf#page=7) | U8401, PC2, PC1, U530 | Measure signed current through R9670, including battery-supplied bias, and BAT_F voltage. U530 retains the independent current windows, including reverse current. A negative PC4 during a follower join has different meaning from a negative PC2. |
+| [Control p. 16](../electronics/drawings/Control-Schematic.pdf#page=16) | U1961 and TEST_REQ | Timed request under the existing MCU and FPGA. J7636.1 connects to J7836.1. No extra controller or chain contact. |
 | [Interconnect pp. 3 and 6](../electronics/drawings/Interconnect-Schematic.pdf#page=6) | BR_TEST_REQ, TS415 | One new board connection and one normally closed temperature contact on R415 in each station. A mounting and fault test must establish actual trip time. |
 
 ## Keep the stored charge

@@ -1,6 +1,6 @@
 # Direct inverter chain
 
-**Offline study on `study/inverter-simplification`.** [Control p. 14](../../../electronics/drawings/Control-Schematic.pdf#page=14) → [station harness p. 10](../../../electronics/drawings/Interconnect-Schematic.pdf#page=10) → [inverter](../../../electronics/drawings/Inverter-Schematic.pdf). See [Seats](../../../electronics/Interconnect/Seats.csv) for the current population. B7 coordinates survive as a geometry fixture only. Old harnesses are electrically incompatible and need mechanical exclusion.
+**Distributed design, engineering hold.** [Control p. 12](../../../electronics/drawings/Control-Schematic.pdf#page=12) → [station harness p. 9](../../../electronics/drawings/Interconnect-Schematic.pdf#page=9) → [inverter](../../../electronics/drawings/Inverter-Schematic.pdf). See [Seats](../../../electronics/Interconnect/Seats.csv) for the current population. B7 coordinates survive as a geometry fixture only. Old harnesses are electrically incompatible and need mechanical exclusion.
 
 | Contact | Fitted function |
 |---|---|

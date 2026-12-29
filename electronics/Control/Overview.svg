@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="800" height="1290" viewBox="0 0 800 1290" role="img" aria-labelledby="title desc">
+<title id="title">How one battery module shares power</title>
+<desc id="desc">Battery energy goes through the Power board to a shared 48 volt bus feeding an inverter. The Control board measures current, voltage and temperature, coordinates with the other modules, and tells the Power board when and how much to deliver. A separate hardware stop can interrupt the commands.</desc>
+<defs>
+ <style>
+ text {font-family:'DejaVu Sans',sans-serif;fill:#153449}
+ .eyebrow {font-size:17px;font-weight:bold;letter-spacing:2px}
+ .title {font-size:35px;font-weight:bold;letter-spacing:-1px}
+ .head {font-size:26px;font-weight:bold;letter-spacing:-.6px}
+ .body {font-size:22px}
+ .note {font-size:19px;fill:#426071}
+ .center {text-anchor:middle}
+ .white {fill:#fff}
+ .teal {fill:#006758}
+ .red {fill:#9e371d}
+ .blue {fill:#125780}
+ .icon {fill:none;stroke:currentColor;stroke-width:3.4;stroke-linejoin:round;stroke-linecap:round}
+ .flow {fill:none;stroke:#196f9c;stroke-width:4;stroke-linejoin:round;marker-end:url(#arrow)}
+ .stop {fill:none;stroke:#b84924;stroke-width:4;marker-end:url(#halt)}
+ </style>
+ <marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto"><path d="M0 0 16 8 0 16Z" fill="#196f9c"/></marker>
+ <marker id="halt" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto"><path d="M0 0 16 8 0 16Z" fill="#b84924"/></marker>
+ <marker id="power" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto"><path d="M0 0 16 8 0 16Z" fill="#77e4c7"/></marker>
+ <g id="chip" class="icon"><rect x="6" y="6" width="34" height="34" rx="4"/><path d="M13 0v6m10-6v6m10-6v6m-20 34v6m10-6v6m10-6v6M0 13h6M0 23h6M0 33h6m34-20h6m-6 10h6m-6 10h6"/></g>
+ <g id="pulse" class="icon"><path d="M0 25h11V7h15v30h14V20h8"/></g>
+ <g id="wave" class="icon"><path d="M0 21Q12-11 24 21T48 21"/></g>
+</defs>
+<rect width="800" height="1290" fill="#fff"/>
+<rect width="800" height="304" fill="#102e41"/>
+<text x="34" y="40" class="eyebrow" style="fill:#92e8d4">MODULAR UPS   /   ONE CONTROL BOARD PER BATTERY</text>
+<text x="32" y="92" class="title white">How one module shares power</text>
+<text x="34" y="132" class="body white">The Power board delivers energy. Control tells it how much.</text>
+<g class="icon" color="#a2f0db">
+ <path d="M60 186h78v49H60zM70 186v-8h12v8m33 0v-8h12v8M73 209h13m25 0h13m-6-7v14"/>
+ <rect x="247" y="178" width="87" height="61" rx="7"/>
+ <path d="M257 210h9q5-23 11 0q6-23 12 0q6-23 12 0h21m-8-8 8 8-8 8"/>
+ <path d="M448 195h73M448 221h73M465 184v11m37 26v12M447 186v-12m-6 6h12M441 236h12"/>
+ <rect x="635" y="178" width="92" height="61" rx="7"/>
+ <use xlink:href="#wave" x="657" y="188"/>
+</g>
+<path d="M154 208H230 M350 208H422 M540 208H617" stroke="#77e4c7" stroke-width="5" fill="none" marker-end="url(#power)"/>
+<g class="center body">
+ <text x="99" y="278" class="white">Battery</text><text x="290" y="278" class="white">Power board</text>
+ <text x="485" y="278" class="white">48 V bus</text><text x="680" y="278" class="white">AC inverter</text>
+</g>
+<text x="34" y="348" class="eyebrow blue">HOW THE CONTROL BOARD MAKES DECISIONS</text>
+<rect x="32" y="375" width="356" height="141" rx="13" fill="#eef5fa" stroke="#bed5e6" stroke-width="2"/>
+<rect x="412" y="375" width="356" height="141" rx="13" fill="#eef5fa" stroke="#bed5e6" stroke-width="2"/>
+<g color="#14628c" class="icon">
+ <path d="M55 415a19 19 0 0 1 38 0v5H55ZM74 417l10-13"/>
+ <rect x="436" y="397" width="14" height="14" rx="2"/><rect x="466" y="397" width="14" height="14" rx="2"/>
+ <path d="M443 411v10h30v-10m-15 10v6"/>
+</g>
+<text x="107" y="420" class="head blue">Local sensors</text><text x="494" y="420" class="head blue">Other modules</text>
+<g class="body">
+ <text x="53" y="462">Read battery and bus</text><text x="53" y="491">voltage, current and heat.</text>
+ <text x="433" y="462">Share available power</text><text x="433" y="491">and a common clock.</text>
+</g>
+<path class="flow" d="M210 516V556"/><path class="flow" d="M590 516V534H402V556"/>
+<rect x="32" y="559" width="462" height="152" rx="13" fill="#e2f4ee" stroke="#91c6b8" stroke-width="2"/>
+<g color="#006758" transform="translate(55,578) scale(.83)"><use xlink:href="#chip"/><path class="icon" d="M15 24h5l3-9 4 15 3-7h3"/></g>
+<text x="108" y="606" class="head teal">1. Choose the current</text>
+<text x="54" y="646" class="body">The microcontroller tests the</text>
+<text x="54" y="676" class="body">battery and sets its share of the load.</text>
+<path class="flow" d="M262 711V751"/>
+<rect x="32" y="754" width="462" height="152" rx="13" fill="#e2f4ee" stroke="#91c6b8" stroke-width="2"/>
+<g color="#006758" transform="translate(55,771) scale(.82)"><use xlink:href="#pulse"/></g>
+<text x="108" y="800" class="head teal">2. Time the switches</text>
+<text x="54" y="832" class="body">A timing chip (FPGA) connects the</text>
+<text x="54" y="860" class="body">battery in steps and keeps the</text>
+<text x="54" y="888" class="body">converters in sync.</text>
+<path class="flow" d="M714 516V546H510V733H416V751"/>
+<text x="535" y="737" class="note blue">Shared clock</text>
+<rect x="526" y="559" width="224" height="129" rx="13" fill="#fff0e6" stroke="#ebc0a9" stroke-width="2"/>
+<text x="638" y="597" class="head red center">Stop signals</text>
+<text x="638" y="633" class="body center">Heat, excess</text>
+<text x="638" y="662" class="body center">current or fault</text>
+<path class="stop" d="M733 688V935H655V948"/>
+<text x="617" y="793" class="note red center">Direct path</text>
+<text x="617" y="822" class="note red center">even if the</text>
+<text x="617" y="851" class="note red center">processor</text>
+<text x="617" y="880" class="note red center">stalls</text>
+<path class="flow" d="M263 906V948"/>
+<rect x="32" y="951" width="736" height="103" rx="13" fill="#123d55"/>
+<text x="400" y="993" class="head white center">3. Hardware allows or blocks commands</text>
+<text x="400" y="1028" class="body white center">A trip stops the converter and tells the relays to open.</text>
+<path class="flow" d="M210 1054V1094"/><path class="flow" d="M590 1054V1094"/>
+<rect x="32" y="1097" width="356" height="125" rx="13" fill="#eef5fa" stroke="#bed5e6" stroke-width="2"/>
+<rect x="412" y="1097" width="356" height="125" rx="13" fill="#eef5fa" stroke="#bed5e6" stroke-width="2"/>
+<text x="53" y="1138" class="head blue">To the Power board</text><text x="433" y="1138" class="head blue">To the inverter</text>
+<text x="53" y="1174" class="body">Precharge, connect, test</text><text x="53" y="1203" class="body">and supply the 48 V bus.</text>
+<text x="433" y="1174" class="body">Only the lead module can</text><text x="433" y="1203" class="body">request AC output.</text>
+<text x="32" y="1263" class="note">Design under review · Hardware disabled · Control schematic, pages 2–18</text>
+</svg>

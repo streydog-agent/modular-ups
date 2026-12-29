@@ -1,6 +1,6 @@
 # Control terminals and measurements
 
-[Endpoints.csv](Endpoints.csv) lists 118 physical station endpoints. The [31 direct pairs](../../docs/relay-pairs.csv) include four Kelvin wire lands with TP references. Other records describe C3 field or local connections, including terminal custody, air flow, fan, key, pilot, return challenges and the panel. Local monitor lands are taps on the named net. The clock key and pilot switch are independent. Power carries the force paths and permanent P2 connection. The AGND departure, C4 reference and jaw signal domains have no intended force return duty.
+[Endpoints.csv](Endpoints.csv) lists the [31 direct pairs](../../docs/relay-pairs.csv), including four Kelvin wire lands with TP references, and 40 field terminals. The clock key and pilot switch are independent. P2 carries the high-current return. The two insulated jaw thermistors return to the station through separate sense conductors. They must have no electrical contact with either post. Keep the clock reference C4 isolated from P2.
 
 | Departure | Action or reading |
 |---|---|

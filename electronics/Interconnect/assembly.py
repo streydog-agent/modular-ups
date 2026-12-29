@@ -75,8 +75,8 @@ def links(f,native,out):
                             far,src["Default"],src["Domain"],HOLD])
     out("Links","Board Pad Net Direction Id Connection Local_or_field Conductor Destination Default Domain State",entries)
     counts=Counter(e[5] for e in entries)
-    assert counts["Pair"]==62 and counts["Wire"]==71,counts
-    assert len(tables["Control"])==94+counts["Copper"] and len(tables["Power"])==39
+    assert counts["Pair"]==62 and counts["Wire"]==48,counts
+    assert counts["Copper"]==0 and len(tables["Control"])==71 and len(tables["Power"])==39
     direct=[]
     for pad,src in tables["Power"].items():
         if not src["Mate"].startswith("Control."):
@@ -121,15 +121,17 @@ def mates(f,native,out):
                 pin=pin.replace("JINV.","JINV1.")
             assert inv[pin]["B7"]==e["connector"]+"."+e["pin"]
         seats[pin]=e
-    for pin,(mate,name) in {"J9191.1":("J9193.1","AC_P2"),"J9192.1":("J9194.1","AC_REF")}.items():
-        row=inv[pin]
-        assert (row["Mate"],row["Remote_net"])==(mate,name)
-        for target,side,nete,mpn in [(pin,"B",row["Net"],FLAT),(mate,"A",name,SPRING)]:
-            seats[target]=dict(side=side,net=nete,candidate=mpn,Y_mm="172",Z_mm=row["Z_mm"])
+    # Frozen inverter has two additional flush lands. The simplified
+    # station has a dielectric face here, no metal or wire to either land.
+    unused={"J9191.1":("J9193.1","AC_P2","P2"),"J9192.1":("J9194.1","AC_REF","CLK_R_ISO")}
     for pin,e in inv.items():
         assert native["Inverter"][pin]==e["Net"]
-        assert e["Mate"] in f
-        assert f[e["Mate"]]==e["Remote_net"],(pin,e["Mate"],e["Remote_net"],f[e["Mate"]])
+        if pin in unused:
+            assert (e["Mate"],e["Remote_net"],e["Net"])==unused[pin]
+            assert e["Mate"] not in f and pin not in f and e["Y_mm"]=="172"
+        else:
+            assert e["Mate"] in f
+            assert f[e["Mate"]]==e["Remote_net"],(pin,e["Mate"],e["Remote_net"],f[e["Mate"]])
     panels=[]
     for pin,e in seats.items():
         received=native["Inverter"][pin] if e["side"]=="INV" else f[pin]
@@ -139,10 +141,11 @@ def mates(f,native,out):
             if e["side"]=="INV":
                 assert inv[pin]["Contact"]==e["candidate"],pin
         panels.append([e["side"],pin,e["Y_mm"],e["Z_mm"],e["net"],received,e["candidate"],
-                       "C3" if pin.startswith("J919") or pin in changed else "B7",HOLD])
-    for pin in ("J9191.1","J9192.1"):
+                       "C3" if pin in changed else "B7",HOLD])
+    for pin in unused:
         e=inv[pin]
-        panels.append(["INV",pin,e["Y_mm"],e["Z_mm"],e["Net"],e["Net"],e["Contact"],"C3",HOLD])
+        panels.append(["INV",pin,e["Y_mm"],e["Z_mm"],e["Net"],e["Net"],e["Contact"],"frozen",HOLD])
+        panels.append(["A","blank",e["Y_mm"],e["Z_mm"],"blind",NC,"dielectric","C3",HOLD])
     out("Seats","Face Connector Y_mm Z_mm Signal Net Contact Origin State",panels)
     # One row per encounter including empty metal-to-blind passages.
     mat=[]
@@ -155,20 +158,20 @@ def mates(f,native,out):
         for a,b,k in joints:
             mate(site,a,site,b,k)
     for a,e in inv.items():
-        mate("INV",a,"S01",e["Mate"],"seam")
+        if a in unused:
+            mat.append(["seam","INV",a,e["Net"],"S01","dielectric",NC,"blind",HOLD])
+        else:
+            mate("INV",a,"S01",e["Mate"],"seam")
     for s1,s2 in [("S01","S02"),("S02","S03"),("S03","Cap")]:
         for a,e in seats.items():
             if e["side"]!="B":
                 continue
-            if s2=="Cap" and a.startswith("J919"):
-                mat.append(["cap",s1,a,f[a],s2,"dielectric",NC,"blind",HOLD])
-                continue
             b=(a.replace("JB9105","J9107").replace("J1802","J1803") if s2=="Cap" else
-               a.replace("JB9105","JA9105").replace("J1802","J1801").replace("J9191","J9193").replace("J9192","J9194"))
+               a.replace("JB9105","JA9105").replace("J1802","J1801"))
             assert e["Y_mm"]==seats[b]["Y_mm"] and e["Z_mm"]==seats[b]["Z_mm"]
             mate(s1,a,s2,b,"cap" if s2=="Cap" else "seam")
-    assert Counter(q[0] for q in mat)=={"boot":36,"cap":20,"seam":60}
-    assert Counter(q[0] for q in mat if q[7]=="contact")=={"boot":36,"cap":6,"seam":42}
+    assert Counter(q[0] for q in mat)=={"boot":36,"cap":18,"seam":56}
+    assert Counter(q[0] for q in mat if q[7]=="contact")=={"boot":18,"cap":6,"seam":36}
     out("Mates","Interface Left Pin_L Net_L Right Pin_R Net_R Status State",mat)
     return mat
 
@@ -194,23 +197,17 @@ def wiring(f,out):
     for net,ends in sorted(runs.items()):
         if net in sizes:
             run(net,*sizes[net])
-        elif net.startswith(("POST_","TOOTH_","CABLE_","DEAD","RT_")) or net.endswith("_M") and net.startswith("CLIP"):
+        elif net.startswith(("POST_","TOOTH_","CABLE_","DEAD","RT_")):
             run(net,0,0,"jaw / adjacent",desc="Protected local contact or component lead")
-        elif net in ("TIP501","CAP501","TIP1101","CAP1101","BUS_TAP","ARF_METAL"):
-            run(net,0,0,"integral",desc="FEC engagement, captive tap or through conductor already counted")
-        elif net.startswith(("AP2_","BOND_","ARF_")):
-            run(net,24,24,"probe",len(ends)-1,"Insulated point-to-point in pickup clamp")
-        elif net.startswith(("D6_","MOTOR","LOCAL_FLOW","TACH")):
-            run(net,0,0,"vendor lead",desc="Motor and D6F leads with component")
-        elif net in ("INTERLOCK_A","INTERLOCK_MID","AC_P2","AC_REF"):
+        elif net in ("TIP501","CAP501","TIP1101","CAP1101","BUS_TAP"):
+            run(net,0,0,"integral",desc="FEC engagement or captive tap")
+        elif net in ("MOTOR","MOTOR_N"):
+            run(net,0,0,"vendor lead",desc="Two connected motor leads, remaining ends insulated")
+        elif net in ("INTERLOCK_A","INTERLOCK_MID"):
             run(net,24,60,"seam")
         else:
             run(net,24,90,"local",len(ends)-1,"Insulated branch points, no paired wires in a single crimp")
     run("PITCH_P1",*sizes["PITCH_P1"],path="JA9105.P1 / W9601.P1 / JB9105.P1")
-    for net,source,tag in [("P2","C32002.1","return"),("P2","C32012.1","local"),
-                           ("P2","J9191.1","B target"),("CLK_R_B","J9192.1","B target"),
-                           ("CLK_R_A","C32022.1","A reference"),("J104_N","C32011.2","local injection")]:
-        run(net,24,65,"tap",desc=tag,path=source+" to "+net+" fixed node")
     for net,source in [("CANH","Control.J7403.1"),("CANL","Control.J7402.1"),
                        ("LOAD_EN","Control.J2611.1"),("LOAD_RET","Control.J2613.1"),
                        ("INTERLOCK_B","Control.J90070.1"),("INTERLOCK_R","Control.J90071.1")]:
@@ -239,14 +236,18 @@ def inventory(f,out):
         refs[code,unit].append(group+"/"+ref)
         bom.append([group,ref,code,name,unit,count,quantity,HOLD])
     assert counts[PPT,"ea"]==24 # 12 on station faces plus 12 at boot. C4 owns two more.
-    assert counts[FEMALE,"ea"]==52 and counts[MALE,"ea"]==54
-    assert counts[SPRING,"ea"]==18 and counts[FLAT,"ea"]==20
+    assert counts[FEMALE,"ea"]==34 and counts[MALE,"ea"]==36
+    assert counts[SPRING,"ea"]==12 and counts[FLAT,"ea"]==14
     assert counts["0314010.MXP","ea"]==counts["0031.1631","ea"]==counts["0031.1613","ea"]==6
     assert counts["0314020.MXP","ea"]==3
     assert counts[CUT,"ea"]==27
     assert counts["C3-RH050-PAIR","ea"]==3
     assert counts["D2F-01","ea"]==3
-    assert counts["C3-AIR","ea"]==counts["C3-PULSE","ea"]==9
+    assert counts["C3-THERM-FIX","ea"]==27 and counts[NTC,"ea"]==9
+    assert counts["PTF564K9900BYEK","ea"]==12
+    assert counts["C3-PWM-SLEEVE","ea"]==6
+    for retired in ("C3-AIR","C3-PULSE","D6F-W04A1","D6F-CABLE2","L-53GD"):
+        assert all(sku!=retired for sku,_ in counts)
     for key in ("RH02522R00FE02","RH0505R600FE02","LTO100F3R900FTE3","G9EJH-1-P-E DC12","G2R-1A-E DC12"):
         assert counts[key,"ea"]==0,key
     out("BOM","Scope Reference Item Function Unit Each Kit State",sorted(bom))

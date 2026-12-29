@@ -2,12 +2,6 @@
 from circuit import *
 
 
-def reference(n, vin, ground, output):
-    chip(n,"REF5025EID",S8,"EN VIN TEMP GND NR VOUT NC DNC",
-         [vin,vin,X,ground,X,output,X,X],inputs=(1,),supplies=(2,4),out=(6,),bypass=False)
-    cap(n,"1u",vin,ground,link=f"U{n}")
-
-
 def ina(n, model, rail, negative, positive, output):
     chip(n,"INA241A"+model+"IDDFR",DDF,"IN- GND REF2 GND_R OUT VS REF1 IN+",
          [negative,G,G,G,output,rail,rail,positive],supply=rail,
@@ -86,7 +80,7 @@ def measure():
         tp(i,net)
 
 
-    sheet("Voltage","Four rail measurements and thermal reference",
+    sheet("Voltage","Bus and battery voltages, ambient temperature",
           "Each C1 buffer scales by 32.6    •    PC1 battery    •    PA0 converter input    •    PA1 local output and COMP1    •    PA2 shared bus")
     block("01    ADC voltage channels","100 ohm source isolation belongs to C1.",
           "Check tracking and pickup mismatch.", "No inferred contact position at equal voltage.")
@@ -95,12 +89,8 @@ def measure():
         res(n+1000,"1M",name,G)
         cap(n,"1n",name)
         tp(n,name)
-    block("02    Ambient and reference","Independent duct velocity check on Challenge.",
-          "PC5 reads the local thermistor.", "Calibrate against the complete air path.")
-    reference(532,S,G,"BR_REF")
-    res(532,"1R1","BR_REF","BR_ESR")
-    cap(533,"4u7","BR_ESR")
-    tp(1215,"BR_REF")
+    block("02    Ambient temperature","PC5 reads the local air thermistor.",
+          "Ambient temperature provides context only.", "Body switches can stop the station directly.")
     external(7527,"T_AMB","Air.NTC","in","Local insulated air thermistor","open invalid")
     external(7528,G,"Air.Return","return","Insulated thermistor only","open invalid")
     res(8608,"10K",V,"T_AMB",precision=True)

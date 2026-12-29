@@ -28,25 +28,25 @@ C27,J7451.1,V5,SharedStation.X9604.3,-,-,"Retire common logic rails, replace by 
 C28,J7452.1,PGND,SharedStation.X9604.2,-,-,"Retire common logic rails, replace by U740 and U750",HOLD
 C29,J7453.1,V3V3,SharedStation.X9605.3,-,-,"Retire common logic rails, replace by U740 and U750",HOLD
 C30,J7454.1,PGND,SharedStation.X9605.2,-,-,"Retire common logic rails, replace by U740 and U750",HOLD
-C31,J7501.1,SCLK_P,JawP.J7501.1,SCLK_P,Control.U31000.3,Bind again at station level,HOLD
-C32,J7502.1,DOUT_P,JawP.J7502.1,JAW_DOUT_P,Control.U31000.5,Replace direct reply by the input to U708,HOLD
-C33,J7503.1,DIN_P,JawP.J7503.1,DIN_P,Control.U31000.4,Bind again at station level,HOLD
-C34,J7504.1,CS_N_P,JawP.J7504.1,CS_N_P,Control.U31000.2,Bind again at station level,HOLD
-C35,J7505.1,DRDY_P,JawP.J7505.1,DRDY_P,Control.U31001.5,Bind again at station level,HOLD
-C36,J7506.1,DIAG_P,JawP.J7506.1,DIAG_P,Control.U31001.3,Bind again at station level,HOLD
-C37,J7507.1,PULSE_P,JawP.J7507.1,PULSE_P,Control.U31001.4,Bind again at station level,HOLD
-C38,J7508.1,PGND,JawP.J7508.1,PGND,Control.U31000.6,Bind again at station level,HOLD
-C39,J7511.1,SCLK_N,JawN.J7511.1,SCLK_N,Control.U31100.3,Bind again at station level,HOLD
-C40,J7512.1,DOUT_N,JawN.J7512.1,DOUT_N,Control.U31100.5,Bind again at station level,HOLD
-C41,J7513.1,DIN_N,JawN.J7513.1,DIN_N,Control.U31100.4,Bind again at station level,HOLD
-C42,J7514.1,CS_N_N,JawN.J7514.1,CS_N_N,Control.U31100.2,Bind again at station level,HOLD
-C43,J7515.1,DRDY_N,JawN.J7515.1,DRDY_N,Control.U31101.5,Bind again at station level,HOLD
-C44,J7516.1,DIAG_N,JawN.J7516.1,DIAG_N,Control.U31101.3,Bind again at station level,HOLD
-C45,J7517.1,PULSE_N,JawN.J7517.1,PULSE_N,Control.U31101.4,Bind again at station level,HOLD
-C46,J7518.1,PGND,JawN.J7518.1,PGND,Control.U31100.6,Bind again at station level,HOLD
+C31,J7501.1,SCLK_P,JawP.J7501.1,-,-,No current external connection at this pad,HOLD
+C32,J7502.1,DOUT_P,JawP.J7502.1,-,-,Direct status reply from the sequencer on dedicated SPI,HOLD
+C33,J7503.1,DIN_P,JawP.J7503.1,-,-,No current external connection at this pad,HOLD
+C34,J7504.1,CS_N_P,JawP.J7504.1,-,-,No current external connection at this pad,HOLD
+C35,J7505.1,DRDY_P,JawP.J7505.1,-,-,No current external connection at this pad,HOLD
+C36,J7506.1,DIAG_P,JawP.J7506.1,-,-,No current external connection at this pad,HOLD
+C37,J7507.1,PULSE_P,JawP.J7507.1,-,-,No current external connection at this pad,HOLD
+C38,J7508.1,PGND,JawP.J7508.1,-,-,No current external connection at this pad,HOLD
+C39,J7511.1,SCLK_N,JawN.J7511.1,-,-,No current external connection at this pad,HOLD
+C40,J7512.1,DOUT_N,JawN.J7512.1,-,-,No current external connection at this pad,HOLD
+C41,J7513.1,DIN_N,JawN.J7513.1,-,-,No current external connection at this pad,HOLD
+C42,J7514.1,CS_N_N,JawN.J7514.1,-,-,No current external connection at this pad,HOLD
+C43,J7515.1,DRDY_N,JawN.J7515.1,-,-,No current external connection at this pad,HOLD
+C44,J7516.1,DIAG_N,JawN.J7516.1,-,-,No current external connection at this pad,HOLD
+C45,J7517.1,PULSE_N,JawN.J7517.1,-,-,No current external connection at this pad,HOLD
+C46,J7518.1,PGND,JawN.J7518.1,-,-,No current external connection at this pad,HOLD
 C47,J7521.1,VPOST_A_IN,Raw.J7521.1,-,-,"PC0 indicates LV_MATCH, PC2 monitors signed R9670",HOLD
 C48,J7522.1,VRAW_A_IN,Raw.J7522.1,VRAW_A_IN,Power.J7817.1,Bind again at station level,HOLD
-C49,J7523.1,VPROT_A,Raw.J7523.1,-,-,"Local cold probe, no path to an obsolete interface",HOLD
+C49,J7523.1,VPROT_A,Raw.J7523.1,-,-,No current external connection at this pad,HOLD
 C50,J7524.1,VLV_A,Raw.J7524.1,VLV_A,Power.J7807.1,Bind again at station level,HOLD
 C51,J7525.1,VHV_A,Raw.J7525.1,VHV_A,Power.J7808.1,Bind again at station level,HOLD
 C52,J7526.1,VBUS_A,Raw.J7526.1,VBUS_A,Power.J7810.1,Bind again at station level,HOLD
@@ -54,16 +54,16 @@ C53,J7527.1,T_AMB,Raw.J7527.1,T_AMB,Air.NTC,Bind again at station level,HOLD
 C54,J7528.1,PGND,Raw.J7528.1,PGND,Air.Return,Bind again at station level,HOLD
 C55,J7601.1,FAULT_N,Station.J7601.1,FAULT_N,Local.Healthy,Demand positive local physical evidence or the signed C1 link,HOLD
 C56,J7602.1,PORT_LOCKED,Station.J7602.1,PORT_LOCKED,Local.Lock,Demand positive local physical evidence or the signed C1 link,HOLD
-C57,J7603.1,SAFE_OFF,Station.J7603.1,-,-,"Local cold probe, no path to an obsolete interface",HOLD
-C58,J7604.1,MAIN_FB,Station.J7604.1,-,-,"Local cold probe, no path to an obsolete interface",HOLD
-C59,J7605.1,PRE_FB,Station.J7605.1,-,-,"Local cold probe, no path to an obsolete interface",HOLD
-C60,J7606.1,K_OUT_FB,Station.J7606.1,-,-,"Local cold probe, no path to an obsolete interface",HOLD
-C61,J7607.1,FRONT_OK,Station.J7607.1,-,-,"Local cold probe, no path to an obsolete interface",HOLD
-C62,J7608.1,PROOF_OK,Station.J7608.1,PROOF_OK,Control.U31211.12,Demand positive local physical evidence or the signed C1 link,HOLD
-C63,J7611.1,PERMIT,Station.J7611.1,-,-,"Local cold probe, no path to an obsolete interface",HOLD
+C57,J7603.1,SAFE_OFF,Station.J7603.1,-,-,No current external connection at this pad,HOLD
+C58,J7604.1,MAIN_FB,Station.J7604.1,-,-,No current external connection at this pad,HOLD
+C59,J7605.1,PRE_FB,Station.J7605.1,-,-,No current external connection at this pad,HOLD
+C60,J7606.1,K_OUT_FB,Station.J7606.1,-,-,No current external connection at this pad,HOLD
+C61,J7607.1,FRONT_OK,Station.J7607.1,-,-,No current external connection at this pad,HOLD
+C62,J7608.1,PROOF_OK,Station.J7608.1,-,-,No current external connection at this pad,HOLD
+C63,J7611.1,PERMIT,Station.J7611.1,-,-,No current external connection at this pad,HOLD
 C64,J7612.1,FRONT_REQ,Station.J7612.1,JOIN_REQ,Power.J7831.1,Demand positive local physical evidence or the signed C1 link,HOLD
 C65,J7613.1,EXT_OK,Station.J7613.1,EXT_OK,Local.External,Demand positive local physical evidence or the signed C1 link,HOLD
-C66,J7614.1,RET_OK,Station.J7614.1,RET_OK,Control.U31304.12,Demand positive local physical evidence or the signed C1 link,HOLD
+C66,J7614.1,RET_OK,Station.J7614.1,-,-,No current external connection at this pad,HOLD
 C67,J7615.1,BRANCH_TRIP,Station.J7615.1,-,-,"Retire external branch request, local U1855 and U1856 assert STOP_N",HOLD
 C68,J7616.1,INPUT_LOSS,Station.J7616.1,INPUT_LOSS,Local.Loss,Demand positive local physical evidence or the signed C1 link,HOLD
 C69,J7617.1,BR_CLEAR,Station.J7617.1,BR_CLEAR,Local.Reset,Demand positive local physical evidence or the signed C1 link,HOLD
@@ -72,15 +72,15 @@ C71,J7620.1,POST_OK,SharedStation.U97320.14,-,-,Replace common post permission w
 C72,J7621.1,COLD_CLEAR,SharedStation.U97320.13,-,-,Replace cold clear by fresh qualified capture at U1852,HOLD
 C73,TP1202.1,OUT_KN,Front.TP1202.1,OUT_KN,Power.J7822.1,Bind again at station level,HOLD
 C74,TP1203.1,OUT_KP,Front.TP1203.1,OUT_KP,Power.J7821.1,Bind again at station level,HOLD
-C75,TP1207.1,POWER_OK,Station.TP1207.1,POWER_OK,Local,"Local cold probe, no path to an obsolete interface",HOLD
+C75,TP1207.1,POWER_OK,Station.TP1207.1,SLOT0,Local,No current external connection at this pad,HOLD
 C76,TP1220.1,TAP_OK,Station.TP1220.1,-,-,"Retire TAP_OK, use local supply checks",HOLD
-C77,TP1304.1,HARD_OK,Station.TP1304.1,HARD_OK,Local,"Local cold probe, no path to an obsolete interface",HOLD
-C78,TP1305.1,CLK_OK,Station.TP1305.1,CLK_OK,Local,"Local cold probe, no path to an obsolete interface",HOLD
-C79,TP1309.1,FAST_TRIP,Station.TP1309.1,-,-,"Local cold probe, no path to an obsolete interface",HOLD
-C80,TP1351.1,PWM_REQ,Station.TP1351.1,PWM_REQ,Local,"Local cold probe, no path to an obsolete interface",HOLD
-C81,TP1805.1,CLK_RX,Station.TP1805.1,CLK_RX,Local,"Local cold probe, no path to an obsolete interface",HOLD
+C77,TP1304.1,HARD_OK,Station.TP1304.1,SLOT1,Local,No current external connection at this pad,HOLD
+C78,TP1305.1,CLK_OK,Station.TP1305.1,RECOVERED,Local,No current external connection at this pad,HOLD
+C79,TP1309.1,FAST_TRIP,Station.TP1309.1,-,-,No current external connection at this pad,HOLD
+C80,TP1351.1,PWM_REQ,Station.TP1351.1,PWM_REQ,Local,No current external connection at this pad,HOLD
+C81,TP1805.1,CLK_RX,Station.TP1805.1,CLK_RX,Local,No current external connection at this pad,HOLD
 C82,TP8401.1,SNS_HI,Front.TP8401.1,SNS_HI,Power.J7819.1,Bind again at station level,HOLD
 C83,TP8402.1,SNS_LO,Front.TP8402.1,SNS_LO,Power.J7820.1,Bind again at station level,HOLD
-C84,TP8403.1,PACK_DAC,Station.TP8403.1,PACK_DAC,Local,"Local cold probe, no path to an obsolete interface",HOLD
-C85,TP8404.1,POST_AVG,Station.TP8404.1,-,-,"Local cold probe, no path to an obsolete interface",HOLD
-C86,TP8405.1,PACK_SET,Station.TP8405.1,PACK_SET,Local,"Local cold probe, no path to an obsolete interface",HOLD
+C84,TP8403.1,PACK_DAC,Station.TP8403.1,PACK_DAC,Local,No current external connection at this pad,HOLD
+C85,TP8404.1,POST_AVG,Station.TP8404.1,-,-,No current external connection at this pad,HOLD
+C86,TP8405.1,PACK_SET,Station.TP8405.1,PACK_SET,Local,No current external connection at this pad,HOLD

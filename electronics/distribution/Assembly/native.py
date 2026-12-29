@@ -11,6 +11,28 @@ import xml.etree.ElementTree as ET
 import shunts
 
 BASE = Path(__file__).resolve().parents[2]
+CENTRAL = BASE.parent/'verification/fixtures/central'
+SNAPSHOT = '69f3b0ddb7f5568400ce386c3dcca020d89069a0'
+
+
+def central_file(name, path):
+    return subprocess.check_output(['git', 'show', f'{SNAPSHOT}:electronics/{name}/{path}'],
+                                   cwd=BASE.parent)
+
+
+def central_project(name, dest):
+    # These two historical boards no longer share any hierarchy with C1/C2.
+    # Materialize only the original schematic assets, outside the source tree.
+    revision = f'{SNAPSHOT}:electronics/{name}'
+    paths = subprocess.check_output(['git', 'ls-tree', '-r', '--name-only', revision],
+                                    cwd=BASE.parent, text=True).splitlines()
+    for path in paths:
+        if path.endswith(('.kicad_sch', '.kicad_sym', '.kicad_mod', '.kicad_pro', '-lib-table')):
+            out = dest / path
+            out.parent.mkdir(parents=True, exist_ok=True)
+            out.write_bytes(central_file(name, path))
+
+
 with Path(__file__).with_name('Notes.csv').open() as stream:
     NOTES = [(r['Superseded'],r['Shared']) for r in csv.DictReader(stream)]
 BOARDS = ('Control', 'Power')
@@ -142,15 +164,12 @@ def layout(source, name, omitted):
 
 def generate(name, omitted, out):
     src = BASE / name
-    if not src.exists():
+    if name == "Inverter" or not src.exists():
         src = BASE / 'interfaces' / name
     dest = out / name
     if name in BOARDS:
-        # Exact native copies. Their current schematics supersede both
-        # legacy layouts and any later substitutions in historical deltas.
         assert not omitted, (name,omitted)
-        shutil.copytree(src, dest, ignore=shutil.ignore_patterns(
-            '*.csv', '*.md', '*.py', '*.kicad_pcb', '*.kicad_prl', '*-backups'))
+        central_project(name, dest)
         return dest
     shutil.copytree(src, dest, ignore=shutil.ignore_patterns('*.csv', '*.kicad_prl', '*-backups'))
     found = set()
@@ -238,7 +257,7 @@ def verify(project, omitted, home):
     if name in BOARDS:
         assert not (project / (name + '.kicad_pcb')).exists()
         assert dnp == ({'JP602','R535','R546'} if name=='Control' else set())
-        assert (project/sch).read_bytes() == (BASE/name/sch).read_bytes()
+        assert (project/sch).read_bytes() == central_file(name, sch)
     if name == 'Power':
         # Former CLR_A_N pull-up reference now belongs to the local veto.
         assert not dnp and not (project / 'Power.kicad_pcb').exists()
@@ -257,10 +276,10 @@ def verify(project, omitted, home):
         bom = {r['Reference']: r for r in csv.DictReader(f)}
     assert not dnp.intersection(bom)
     if name in BOARDS:
-        with (BASE/name/'BOM.csv').open() as f:
+        with (CENTRAL/name/'BOM.csv').open() as f:
             fitted = {r['Ref']:r['Value'] for r in csv.DictReader(f)}
         assert {k:r['Value'] for k,r in bom.items()} == fitted
-        with (BASE/name/'Netlist.csv').open() as f:
+        with (CENTRAL/name/'Netlist.csv').open() as f:
             registers = {r['Ref']+'.'+k:v for r in csv.DictReader(f)
                          for k,v in (t.split('=',1) for t in r['Pin_nets'].split())}
         nets = {k:'NC' if name=='Power' and v.startswith('unconnected-') else v

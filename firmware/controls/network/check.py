@@ -33,6 +33,7 @@ def run(work,host,write):
         return data
 
     report('Terminals',hardware.bindings(),163)
+    report('Distributed',hardware.distributed(),57)
     report('Physical',hardware.physical(),24)
     report('Routes',hardware.routes(),9)
     report('Frames',wire.fixtures(),15)

@@ -1,0 +1,6 @@
+Case,Clock_return_ohm,UV_V,OV_V,S03_C1_to_C4_V,S01_C1_to_C4_V,Return_mA,Nominal_windows,State
+All returns intact,0,2.1,2.9,2.46001,2.46001,7.535363,inside,HOLD
+Open C4,open,2.1,2.9,4.893925,0,0,outside,HOLD
+Open C4 with two accidental P2 bonds,0.12,2.1,2.9,2.460459,2.459555,7.533971,inside,HOLD
+Open trunk P2 with two C4 bonds,0,2.1,2.9,2.46001,2.46001,7.535363,inside,HOLD
+Open local P2 tap with two C4 bonds,0,2.1,2.9,2.46001,2.46001,7.535363,inside,HOLD

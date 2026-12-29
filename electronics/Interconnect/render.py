@@ -27,7 +27,7 @@ class Shape:
         kind=p.kind
         self.names=False
         self.box=None
-        if kind in ("Jack","Board","Pilot"):
+        if kind in ("Jack","Board"):
             self.ports["1"]=(-5.08,0,3.81)
             self.height=7.62
             put(f"(circle(center 0 0)(radius 1.27){STROKE}{OUTLINE})")
@@ -74,10 +74,8 @@ class Shape:
                 left,right=["2","5"],["1","3","4","6"]
             elif kind in ("EStop","Breaker","Holder"):
                 left,right=list(p.pins)[::2],list(p.pins)[1::2]
-            elif kind in ("Pulse","Pickup"):
-                left,right=["1","2"],list(p.pins)[2:]
             elif kind=="Jaw":
-                left,right=["1"],["2","3","4"]
+                left,right=["1"],["2"]
             else:
                 left=list(p.pins)
             step=5.08
@@ -110,15 +108,6 @@ class Shape:
                     put(segment((-6,self.ports[a][1]),(1,self.ports[a][1])))
                 for a in right:
                     put(segment((3,self.ports[a][1]),(6,self.ports[a][1])))
-            if kind in ("Pulse","Pickup"):
-                for x in (-.4,.4):
-                    put(segment((x,self.box-.75),(x,.75-self.box)))
-                for s in (-1,1):
-                    for y in (-2.54,0,2.54):
-                        put(f"(arc(start {3*s} {y-1.27})(mid {1.73*s} {y})(end {3*s} {y+1.27}){STROKE}{OUTLINE})")
-                    put(f"(circle(center {4.2*s} 3.2)(radius 0.37){STROKE}{OUTLINE})")
-                if kind=="Pickup":
-                    put(glyph("5 → 6",4,-5.3,1.15))
             if kind=="Jaw":
                 for a in right:
                     put(segment((-5,0),(4,self.ports[a][1])))

@@ -1,6 +1,6 @@
 # Distributed 450 W roadmap
 
-**[Control feature review](../electronics/Control/Review.md) on `design/distributed-450` awaits owner decisions.** See the [handoff](handoff.md), [inhibited schematic package](../electronics/drawings/README.md) and [active architecture](relay-450.md). Power is accepted for this round. Layout and integration into `main` remain on hold. Earlier milestones describe dependencies, with remaining scope tracked on the linked issues.
+**[Simplified Control](../electronics/Control/README.md) on `design/distributed-450` is ready for schematic review.** See the [handoff](handoff.md), [inhibited schematic package](../electronics/drawings/README.md) and [active architecture](relay-450.md). Power is accepted for this round. Layout and integration into `main` remain on hold. Earlier milestones describe dependencies, with remaining scope tracked on the linked issues.
 
 [Ready for offline work](https://github.com/streydog-agent/modular-ups/issues?q=is%3Aissue+is%3Aopen+label%3Aagent-ready) · [Open milestones](https://github.com/streydog-agent/modular-ups/milestones) · [Interfaces](interfaces.csv) · [Handoff](handoff.md) · [Release decisions](Signoff.csv)
 

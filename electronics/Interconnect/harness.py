@@ -1,5 +1,5 @@
 """One station plus the separately identified passive key. Components outside both PCBs.
-Connector halves, pilot windings and the fitted wire must remain distinguishable.
+Separate detachable contacts from continuous conductors and stationary tees.
 """
 from collections import defaultdict
 from dataclasses import dataclass
@@ -114,10 +114,6 @@ def resist(n,v,a,b,code,note=""):
     return pair("R"+str(n),a,b,"R",v,code,note,1)
 
 
-def cap(n,v,a,b,code,note="",positive=False):
-    return pair("C"+str(n),a,b,"Polar" if positive else "C",v,code,note,1,pins="+ -" if positive else "1 2")
-
-
 def endpoint(which,pad,net,actual):
     if isinstance(pad,int):
         pad="J"+str(pad)+".1"
@@ -171,16 +167,16 @@ def board_pairs():
 def battery():
     sheet("Battery","Guarded battery posts and common return",
           "Battery is external    •    JBAT moving and fixed are captive    •    F101 precedes all draws    •    Battery negative is bonded to P2 inside Power")
-    block("Protected positive jaw","K and V are independent teeth.", "J is taken at the moving force tooth.", "Source cartridge ahead of the cable.")
+    block("Positive clamp","F101 protects the lead from its source.",
+          "The only sensor is an insulated thermistor.", "Its pair runs independently on page 5.")
     add("BT101","Battery","Qualified floating pack",LAND,"PLUS MINUS",["POST_P","POST_N"],
         "External, no pack entitlement",qty=0)
     for i,tag in enumerate("PN"):
         if i:
-            block("Negative jaw","Shared power negative.",
-                  "K and V must close on the post.", "Only floating, compatible packs.")
-        add("JAW"+str(i+1),"Jaw",tag+" split clamp","C3-CLIP-"+tag,"POST FORCE K V",
-            ["POST_"+tag,"TOOTH_"+tag,"TOOTH_K_"+tag,"TOOTH_V_"+tag],
-            "Three independent contacts on one physical post")
+            block("Negative clamp","Shared power negative.",
+                  "No electrical sensor tap on the post.", "Only floating, compatible packs.")
+        add("JAW"+str(i+1),"Jaw",tag+" clamp","C3-CLIP-"+tag,"POST FORCE",
+            ["POST_"+tag,"TOOTH_"+tag],"Full-current contact with insulated temperature sensor")
         if not i:
             pair("F101","TOOTH_P","FUSED_P","Fuse","20 A   /   jaw","0314020.MXP",
                  "Source link inside guarded jaw before lead",1)
@@ -201,49 +197,44 @@ def battery():
         p(7840+i,"PORT_"+tag,"J101."+str(i+1))
         cable("PORT_"+tag,10,65,"battery")
         cable("JBAT_"+tag,10,85,"boot",note="No takeoff before R9670")
-    item("JBAT lock","C3-BOOT-12","One shrouded slide, indexed post adapter, twelve-way withdrawal and interlock")
+    item("JBAT lock","C3-BOOT-6","Indexed shroud with two power contacts and four sensor contacts, prevent older boots mating")
 
 
 def clips():
-    sheet("Clips","Jaw force drops and independent temperature",
-          "Full separation at the single ten-way moving plug    •    Separate 3.3 V islands on Control    •    No spare PCB or permanent return through a post")
-    left=[]
-    right=[]
+    sheet("Clips","Temperature at each battery clamp",
+          "Insulate both beads and all four wires from the posts    •    Two dedicated wires per sensor    •    No voltage tap on either clamp")
+    left=[NC]*10
+    right=[NC]*10
     for j,tag in enumerate("PN"):
-        block(("Positive" if not j else "Negative")+"   /   at jaw","K / J observe the force tooth drop.",
-              "V checks an independent touch.", "Temperature bead is insulated from the metal.")
-        for k,(net,source) in enumerate(zip(["K","J","V"],["TOOTH_K_"+tag,"TOOTH_"+tag,"TOOTH_V_"+tag])):
-            name="CLIP_"+tag+"_"+net
-            val="4k99" if k<2 else "10k"
-            for m in range(2):
-                r=10100+10*j+2*k+m
-                resist(r,val+" 1%",[source,name+"_M"][m],[name+"_M",name][m],
-                       "MRS25000C"+("4991" if k<2 else "1002")+"FCT00","At tooth, independent series protection")
-            left.append(name)
+        block(("Positive" if not j else "Negative")+" clamp",
+              "Insulated 10 kΩ bead bonded at the jaw.",
+              "One 4.99 kΩ resistor in each lead at the bead.",
+              "Keep the sensor pair clear of the power contact.")
         pair("RT"+str(101+j),"RT_H_"+tag,"RT_L_"+tag,"NTC","10k   /   jaw "+tag,NTC,
              "Insulated independent sensor",1)
         for k,side in enumerate("HL"):
-            name="CLIP_"+tag+"_T"+side
+            idx=5*j+3+k
+            name=left[idx]="CLIP_"+tag+"_T"+side
+            right[idx]=tag+("_T" if k==0 else "_COM")
             resist(10106+10*j+k,"4k99 0.1%","RT_"+side+"_"+tag,name,"PTF564K9900BYEK",
                    "Thermal lead at jaw, series drift included")
-            left.append(name)
-        right += [tag+"_"+q for q in ("K","J","V","T","COM")]
-    block("J102 + J103   /   shared shell","Circuit 1 is the positive K mark.",
-          "Moving 43020 pins, fixed 43025 sockets.", "Fixed housing is counted only once.")
-    add("J110","Plug","Moving   /   ten-way","43020-1000","K+ J+ V+ TH+ TL+ K- J- V- TH- TL-",left)
-    add("J102","Plug","Fixed    /   P","43025-1000","K+ J+ V+ TH+ TL+",right[:5])
-    add("J103","Plug","Fixed    /   N",MATE,"K- J- V- TH- TL-",right[5:],ids=range(6,11),qty=0)
-    block("Dedicated Control inputs","V goes only to the local isolated ADC.",
-          "SPI and both digital crossings stay on Control.", "See ClipP and ClipN.")
+    block("J102 + J103   /   one shell","Fit only pins 4, 5, 9 and 10 on both halves.",
+          "J110 moving, J102 and J103 share one fixed shell.", "Keep empty cavities free of metal.")
+    add("J110","Plug","Moving   /   ten-way","43020-1000","- - - TH+ TL+ - - - TH- TL-",left)
+    add("J102","Plug","Fixed    /   P","43025-1000","- - - TH+ TL+",right[:5])
+    add("J103","Plug","Fixed    /   N",MATE,"- - - TH- TL-",right[5:],ids=range(6,11),qty=0)
+    block("Direct Control inputs","Both sense circuits reference Control ground.",
+          "No contact to the battery jaws or a shield.", "Check insulation and open or shorted leads.")
     for j,net in enumerate(right):
         r=("J102." if j<5 else "J103.")+str(j+1)
-        c(31000+100*(j//5)+j%5,net,r)
         joints.append(("J110."+str(j+1),r,"boot"))
-        cable(left[j],24,650,"jaw "+net[0])
-        cable(net,24,115,"internal jaw "+net[0])
-    item("Clip pins",MALE,"Moving boot, verify gauge and insulation",10)
-    item("Clip sockets",FEMALE,"Fixed boot, verify gauge and insulation",10)
-    item("Breakout","C3-CLIP-SLEEVE","Sleeve, sealed split and strain relief for one force plus five sense",2)
+        if net!=NC:
+            c(31000+100*(j//5)+j%5,net,r)
+            cable(left[j],24,650,"jaw "+net[0])
+            cable(net,24,115,"internal jaw "+net[0])
+    item("Clip pins",MALE,"Moving boot, verify gauge and insulation",4)
+    item("Clip sockets",FEMALE,"Fixed boot, verify gauge and insulation",4)
+    item("Breakout","C3-CLIP-SLEEVE","Insulated bead mount, sealed split and strain relief for one force lead and one sensor pair",2)
 
 
 def start():
@@ -272,33 +263,26 @@ def start():
 
 
 def controls():
-    sheet("Panel","Fan, local consent and service interlocks",
-          "Two switch channels withdraw on a stop    •    Independent pressure-path velocity and rotation    •    Release does not prove a dead fuse bay")
-    block("Motor and local air", "Fourth PWM lead insulated separately.",
-          "Require calibrated velocity at the duct exit.", "Prove stopped, blocked and tach-only faults.")
-    add("B1401","Plug","12 V fan","9GA0412P6G001","PLUS GND TACH PWM","MOTOR MOTOR_N TACH NC")
-    for i,n in enumerate(["MOTOR","MOTOR_N","TACH"]):
+    sheet("Panel","Fan power, stop and temperature cutoffs",
+          "Fan power only    •    The nine temperature switches share a normally closed stop loop    •    Release does not prove a dead fuse bay")
+    block("Fan and ambient sensor", "Insulate speed and PWM leads separately.",
+          "Only 12 V and ground reach the motor.", "Verify full speed with the PWM lead open.")
+    add("B1401","Plug","12 V fan","9GA0412P6G001","PLUS GND TACH PWM","MOTOR MOTOR_N NC NC")
+    for i,n in enumerate(["MOTOR","MOTOR_N"]):
         c(1401+i,n,"B1401."+str(i+1))
-    add("B1402","Plug","Branch velocity","D6F-W04A1","VCC OUT GND","D6_V LOCAL_FLOW D6_N")
-    for i,n in enumerate(["D6_V","LOCAL_FLOW","D6_N"]):
-        c(31300+i,n,"B1402."+str(i+1))
     pair("RT1401","AIR_T","AIR_N","NTC","Ambient   /   10k",NTC,"Insulated local air probe",1)
     c(7527,"AIR_T","RT1401.1")
     c(7528,"AIR_N","RT1401.2")
-    item("D6F tail","D6F-CABLE2","Three-way D6F lead, verify connector and length")
-    item("Motor cap","C3-PWM-SLEEVE","Independent insulation on unused PWM end")
+    item("Motor caps","C3-PWM-SLEEVE","Insulate each unused fan lead separately",2)
     block("Manual and independent stop","Local 3V3 wetting only.",
           "Opening the second NC asserts INPUT_LOSS.", "Test both halves and deliberate rearm.")
     c(7642,"WET","S9400.11")
-    c(7643,"PANEL_5","R9401.1")
     add("S9400","EStop","Latched stop","XB5AS8442","NC1 NC1 NC2 NC2","WET LOCAL_NC PANEL_N INPUT_LOSS",ids=[11,12,21,22])
     item("S9400 extra","ZBE102","Second NC contact block, verify stack and wetting")
     c(7616,"INPUT_LOSS","S9400.22")
     c(7618,"PANEL_N","S9400.21")
     button(9401,"WET","BR_CLEAR","Fresh reset")
     c(7617,"BR_CLEAR","S9401.3")
-    resist(9401,"2k2","PANEL_5","LAMP","MRS25000C2201FCT00")
-    pair("D9401","PANEL_N","LAMP","LED","Panel bias","L-53GD","Not a safe-to-open lamp",1,"K A")
     block("Retention before consent","Physical locks are separate from end codes.",
           "Closed cover and service lock must both return.", "A single permit contact cannot certify isolation.")
     for n,a,b,title in [
@@ -318,7 +302,7 @@ def controls():
             continue  # TH2 to TH3 is the four-resistor thermal chain.
         cutoff(9410+j,nodes[j],nodes[j+1],s+"   /   NC")
     c(7601,"FAULT_N","TS9415.2")
-    item("Thermal clips","C3-THERM-FIX","Independent dielectric case clamp, steel keeper and insulation",8)
+    item("Thermal clips","C3-THERM-FIX","Independent dielectric case clamp, steel keeper and insulation",9)
     item("Panel restraint","C3-PANEL-GUARD","Service-key capture, separate E-stop ring, hinge and captive screw")
 
 
@@ -337,17 +321,18 @@ def fuses():
         item("Bay "+str(n),"C3-FEC-POD","Insulating tab boots, finger guard, slot clearance and separate aperture")
         cable(wire,14,95,"export")
     block("Internal J104 and W9601","The two socket sides are separately observable.",
-          "J104.2 stays bonded to P2 through W9601.", "P2 sense winding is entirely non-contact.")
+          "J104.2 stays bonded to P2 through W9601.", "No test winding or switch in either P2 leg.")
     pair("W9515","BUS_TAP_1","BUS_TAP",value="T15   /   14 AWG")
     pair("W9516","BUS_TAP","BUS_TAP_2",value="T16   /   14 AWG")
     add("J104","Plug","Captive taps","C3-TAP-2","FUSED RETURN","BUS_TAP J104_N")
     p(554,"J104_N","J104.2")
+    pair("W9603","J104_N","P2",value="Permanent branch return")
     add("W9601","Tee","Permanent tap","C3-CU-TAP","P1 P2","P1 P2",ids=["P1","P2"])
     p(7844,"P1","W9601.P1")
     cable("BUS_TAP_1",14,65,"export")
     cable("BUS_TAP_2",14,65,"export")
     cable("P1",14,120,"export",1,"Branch to permanent hot tee")
-    cable("J104_N",14,120,"export",note="W9601 passes through L32010, no added contact")
+    cable("J104_N",14,120,"export",note="J104.2 to W9601.P2, continuous 14 AWG")
 
 
 def pp(name):
@@ -373,12 +358,10 @@ def trunk():
         pp(ref)
         item(ref+" signals",[FEMALE,MALE][j],"Micro-Fit AWG24 single conductor crimp",6+2*j)
         item(ref+" guard","C3-RAIL-"+side,"PP floating carrier, keyed guide, stop, pre-entry shutter and captive fastening")
-        for k in [0,1]:
-            r=f"J{9193+k-2*j}"
-            add(r,"Pilot","P2 challenge" if not k else "C4 challenge",FLAT if j else SPRING,"Q",
-                [(["AC_P2","AC_REF"],["P2","CLK_R_B"])[j][k]])
-    for net in ["AP2_METAL","P2"]:
-        cable(net,10,56,"pitch",note="Actual A conductor threads L32000")
+    pair("W9602","AP2_METAL","P2",value="Unswitched 10 AWG return")
+    # AP2_METAL is the existing inverter-facing pin name. W9602 represents one length of copper.
+    cable("AP2_METAL",10,56,"pitch",note="A contact to W9601.P2, unswitched")
+    cable("P2",10,56,"pitch",note="W9601.P2 to B contact, unswitched")
     # A and B use a continuous hot conductor with a protected tee.
     cable("PITCH_P1",10,112,"pitch",note="JA9105.P1 → W9601.P1 → JB9105.P1. Separate branch to Power")
     block("CAN and load enable","S1 through S4 pass straight through.",
@@ -398,19 +381,19 @@ def trunk():
 
 
 def clocks():
-    sheet("Clock","Floating clock, return winding and cap position",
+    sheet("Clock","Floating clock and cap position",
           "C1 continuity stimulus only    •    Through connection on Control J1801 ↔ J1802    •    C4 is isolated from CAN ground and from P2")
     for j,key in enumerate(["A","B"]):
         ref="J180"+str(j+1)
         block(ref+"   /   face "+key,"Four independent clock positions.",
-              "A-side C4 passes through L32020.", "No line shield or auxiliary current.")
+              "C4 runs directly to Control pin 4.", "No line shield or auxiliary current.")
         ids=["C"+str(k) for k in range(1,5)]
-        nets=["TEST_"+key,"CLK_P_"+key,"CLK_N_"+key,"CLK_R_"+key]
-        add(ref,"Plug","Clock   /   "+key,"C3-CUP-"+key,"REF A B ISO_R",nets[:3]+[nets[3] if j else "ARF_METAL"],ids=ids)
+        nets=["TEST_"+key,"CLK_P_"+key,"CLK_N_"+key,"CLK_R_B" if j else "ARF_METAL"]
+        add(ref,"Plug","Clock   /   "+key,"C3-CUP-"+key,"REF A B ISO_R",nets,ids=ids)
         item(ref+" contacts",SPRING if j else FLAT,"Clock spring" if j else "Clock flush target",4)
         for k,(net,pin) in enumerate(zip(nets,ids),1):
             c(ref+"."+str(k),net,ref+"."+pin)
-            cable(net,24,60,"clock",note="No new joint at pickup")
+            cable(net,24,60,"clock",note="Direct lead to Control")
     block("Dual cap position   /   local wetting","Positive NC and NO indications.",
           "No end-cap power or shared wetting.", "A single moving switch cannot appoint.")
     for j,n in enumerate([9671,9673]):
@@ -419,14 +402,14 @@ def clocks():
         for k,net in enumerate(nets):
             c(1871+3*j+k,net,f"S{n}.{k+1}")
     item("End proof","C3-CAM-ADJ","Individual adjustable stop and switch keeper",2)
-    item("C3 add","C3-AC-SEAT","Additional captive Y172 carriers, matched guides and insulating webs",2)
+    item("Face guard","C3-Y172-BLIND","Insulate inverter targets with a dielectric blank at Y172 on face A")
 
 
 def tail():
     sheet("Cap","Single passive cap   /   B at the last station",
           "Only S1, S2, S11, S12, C2 and C3 have metal    •    No P1 or return contacts    •    Two independent operating cams")
     block("J9107   /   keyed blind end","Two deep dielectric wells.",
-          "S3…10 have no crimps.", "Protect the unused B metal and pilot lands.")
+          "S3…10 have no crimps.", "Protect unused B contacts.")
     ids=["P1","P2"]+["S"+str(k) for k in range(1,13)]
     add("J9107","Plug","End   /   passive",REC,"BLIND BLIND CANH CANL - - - - - - - - Y Z",
         [NC,NC,"END_H","END_L"]+[NC]*8+["END_Y","END_Z"],ids=ids)
@@ -439,38 +422,8 @@ def tail():
         resist(1801+j,"120R   /   1%",a,b,"MRS25000C1200FCT00","0.5 W minimum differential termination")
         for n in (a,b):
             cable(n,24,42,"cap")
-    item("Cap shroud","C3-END-2","Wells, key, captive rail, insulating caps over C1/C4 and both extra targets")
+    item("Cap shroud","C3-END-2","Wells, key, captive rail, insulating caps over C1 and C4")
     item("Cap actuator","C3-CAM-K","Independent operating cam, captive adjuster and lock",2)
-
-
-def transfers():
-    for i,(tag,high,low,through) in enumerate([("AP2","AC_P2","P2","AP2_METAL"),
-                                            ("BOND","J104_N","P2","J104_N"),
-                                            ("ARF","AC_REF","CLK_R_A","ARF_METAL")]):
-        n=32000+10*i
-        sheet("Probe"+tag,"Direct continuity   /   "+["A to far P2","local bond to P2","A to far C4"][i],
-              "Coreless winding around one continuous conductor    •    Calibration threads the opposite way    •    Never bridge a DC return")
-        block("Local paired wires","Primary block belongs to the winding.",
-              "Use one isolated secondary per challenge.", "Sensor return to PICK_M, never to the seam.")
-        g=lambda name:tag+"_"+name
-        for j,net in enumerate(["TX","TN","RX","M"]):
-            c(n+j,g(net),("T" if j<2 else "L")+str(n)+"."+str(1+j%2) if j!=1 else f"C{n}.1")
-            cable(g(net),24,75,"T"+str(n)+(" primary" if j<2 else " receiver"))
-        cap(n,"1 µF   /   63 V",g("TN"),g("N"),"MKS2B041001K00KSSD","DC block on winding")
-        add("T"+str(n),"Pulse","1 : 1   /   "+tag,"C3-PULSE","P+ P- S+ S-",[g(x) for x in ["TX","N","H","L"]])
-        block("Secondary and burden","The high side reaches the far pickup.",
-              "The low side returns from the local tap.", "Both DC blocks must survive the fault.")
-        resist(n,"39R   /   1%",g("H"),g("SRC"),"MRS25000C3909FCT00","Source-limited continuity impulse")
-        for j,(a,b) in enumerate([(g("SRC"),high),(low,g("L"))]):
-            cap(n+1+j,"33 nF   /   250 V",a,b,"MKS2D023301A00KSSD","AC-only trial, verify repetitive dV/dt")
-        block("Threaded conductor and calibration","5 to 6 denotes the actual unsplit wire.",
-              "3 to 4 opposes that current exactly once.", "1 to 2 senses both with a coreless winding.")
-        resist(n+1,"75R   /   1%",g("H"),g("CAL"),"MRS25000C7509FCT00")
-        cap(n+3,"8n2   /   250 V",g("CAL"),g("CC"),"MKS2D028201A00KSSD")
-        add("L"+str(n),"Pickup","220 T   /   air","C3-AIR","RX MID CAL+ CAL- IN OUT",
-            [g("RX"),g("M"),g("CC"),g("L"),through,low])
-        item("Probe "+tag,"C3-AIR-MOUNT","Dielectric carrier, winding cover and separate one-turn calibration sleeve")
-    item("Pulse installation","C3-T-BOOT","Individual insulating compartment and pair restraint",3)
 
 
 def build():
@@ -482,7 +435,6 @@ def build():
     fuses()
     trunk()
     clocks()
-    transfers()
     tail()
     for which,rows in tables.items():
         missing={(which,pad) for pad in rows}-set(board)-set(locally)

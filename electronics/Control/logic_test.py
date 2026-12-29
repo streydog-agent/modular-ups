@@ -1,34 +1,41 @@
-"""Dry simulation and XO2 cell pressure. TRIAL=0 must be constant low."""
+"""Dry MCU/FPGA interface, synchronized clock, station sequence and package checks."""
 from collections import Counter
 import json
 import os
 import subprocess
-from circuit import HERE
+from circuit import HERE, ROOT
 
 
 def test_logic(work,board):
     def run(*args):
         subprocess.run(args,cwd=work,check=True)
     ivl=["-B"+os.environ["IVL_PATH"]] if "IVL_PATH" in os.environ else []
-    run("iverilog",*ivl,"-g2012","-s","c2_history_tb","-o","sim",HERE/"history.v",HERE/"history_tb.sv")
+    rtl=[HERE/"history.v",ROOT/"verification/distributed/timing/reference.v",
+         ROOT/"firmware/sync/station.v"]
+    run("iverilog",*ivl,"-g2012","-s","c2_history_tb","-o","sim",*rtl,HERE/"history_tb.sv")
     run("vvp","sim")
+    source=" ".join(f'"{path}"' for path in rtl)
+    chip=board.wires["U1802"]
+    # All ordinary IO, including fallback states, must have exact matching
+    # directions on both sides of the KiCad-to-RTL interface.
+    config={48,76,77,81,82,90,91,94,95}
+    package={v:board.pin_types["U1802"][i] for i,v in chip.items()
+             if i not in config and v not in ("V3V3_LOCAL","PGND","NC")}
     for trial in (0,1):
-        run("yosys","-qp",f'read_verilog "{HERE}/history.v"; chparam -set TRIAL {trial} c2_history; '
+        run("yosys","-qp",f'read_verilog {source}; chparam -set TRIAL {trial} c2_history; '
             'synth_lattice -family xo2 -top c2_history -json history.json; check -assert')
         module=json.loads((work/"history.json").read_text())["modules"]["c2_history"]
         ports=module["ports"]
-        for label,t in ports.items():
-            if label=="STEP_TOGGLE":
-                continue
-            pin=[k for k,v in board.wires["U1802"].items() if v==label]
-            assert len(pin)==1,label
-            direction="output" if label in ("POWER_OK","RX_VALID","CLK_OK","HARD_OK") else t["direction"]
-            assert board.pin_types["U1802"][pin[0]]==direction,label
+        for name,t in ports.items():
+            assert list(chip.values()).count(name)==1,name
+            assert package.get(name)==t["direction"],name
+        assert ports.keys()==package.keys(),set(ports)^set(package)
         if not trial:
-            assert all(ports[n]["bits"]==["0"] for n in ("SEQUENCE_OK","FPGA_SAFE_KICK","CMD_OK","LOAD_REQUEST","PRE_CMD","MAIN_CMD","JOIN_CMD","K_OUT_CMD","TEST_FIRE","TEST_MODE"))
+            assert all(t["bits"]==["0"] for t in ports.values() if t["direction"]=="output")
+            print(f"{len(package)} native IO matched. TRIAL=0 ties every FPGA user output low.")
         else:
             count=Counter(c["type"] for c in module["cells"].values())
-            print("Dry history",dict(count))
+            print("Integrated dry C2",dict(count))
             area=count["LUT4"]+2*count["CCU2D"]
             assert area>0
-            print(f"Preliminary LUT screen {925+area}/1280, integration, timing and fit deferred")
+            print(f"Mapped logic screen {area}/1280, installation, timing and fit unproved")

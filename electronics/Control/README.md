@@ -1,10 +1,12 @@
-# Distributed station Control
+# What one Control board does
 
-**Schematic review only. Hardware, programming, ordering and energized tests remain on hold.** The [two-relay architecture](../../docs/relay-450.md) uses the same [Control schematic](Control.kicad_sch) at each station. S03 holds the clock and inverter key. S02 is the cold pilot. Each station retains a single STM32G474RET6 and LCMXO2-1200HC. The native KiCad 9 index leads to 27 circuit sheets.
+Each battery module has a Power board that delivers energy and a Control board that decides when to connect and how much to draw. One station starts the empty bus. A separate key selects the station that sends the shared clock and inverter command. All three modules use identical electronics.
 
-The [netlist](Netlist.csv) contains 1,018 symbols, 3,220 pins, 736 fitted positions, 274 lands and eight deliberately open links per station. [LayoutGap.csv](LayoutGap.csv) shows why the previous PCB cannot implement this design. Candidate ordering strings still need supplier, package and footprint review.
+[![Control board block diagram](Overview.svg)](Overview.svg)
 
-[Read the feature-by-feature review](Review.md) alongside the [28-page schematic](../drawings/Control-Schematic.pdf). The review describes the current circuits and suggests changes for owner consideration.
+[Open the schematic](../drawings/Control-Schematic.pdf) · [What changed in C01–C93](Review.md) · [KiCad project](Control.kicad_pro)
+
+The 17 circuit sheets contain **374 fitted parts**, 199 lands and 8 intentionally open links. [LayoutGap.csv](LayoutGap.csv) records discrepancies with the previous PCB. Engineering hold applies to buying, layout, programming and energized work.
 
 | Review topic | Records |
 |---|---|
@@ -25,4 +27,4 @@ python3 -B electronics/Control/check.py --check
 python3 -B electronics/Control/check.py --check --full
 ```
 
-The last command also uses Icarus Verilog and Yosys with MachXO2 support. Native checks include ERC, pin and footprint numbers, exact cut nets, 79 pin perturbations, eight unauthorized link closures, both directions of all 31 Power pairs, 81 normal and adverse settled-state cases and 112 enrollment cases. The event replay forces analog results and treats field proofs as stimuli. The FPGA replay tests its dry contract separately. Neither models contact physics, sensor accuracy, asynchronous propagation, converter behavior or the assembled control loop. A board-level firmware image, mapped timing and hardware validation remain outstanding.
+The last command also needs Icarus Verilog and Yosys with MachXO2 support. Run the [system checks](../../docs/handoff.md#reproduction) after either board or the wiring changes. Default logic and the development links keep the outputs disabled. Wire-level simulation and synthesis leave thermal performance, firmware integration and physical timing open.
