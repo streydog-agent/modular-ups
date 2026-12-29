@@ -6,7 +6,7 @@
   <h1>Modular UPS</h1>
   <p class="lead">Three battery stations, a removable inverter and six leads in one travel case. The design goal is 450 W total across both factory sockets. Batteries travel separately.</p>
   <aside class="stop"><strong>Engineering hold &nbsp;·&nbsp; 0 units &nbsp;·&nbsp; 0 J</strong>
-    <p>No purchase, fabrication, assembly, programming, connection, service or operation is approved. Leave all deliberate opens unpopulated. <a href="docs/Signoff.csv">Release register</a></p>
+    <p>No purchase, fabrication, assembly, programming, connection, service or operation is approved. Leave all deliberate opens unpopulated. <a href="docs/Signoff.csv">Release register</a> · <a href="docs/fixture-permissions.html">Stage limits</a></p>
   </aside>
   <nav class="primary" aria-label="Open first">
     <a href="Modular-UPS.html">Inspect in 3D</a>
@@ -27,7 +27,7 @@
       <li><strong>Electrical limits.</strong> Three equal shares in the optimistic 12 V post example require 16.22 A each. That exceeds the 16 A relay carry point and the holder guidance of 12 A at 25 °C. The first 40.264 mm of positive tail remains unfused. Resolve source faults, current, cooling, reverse feed and interruption before selecting batteries. <a href="physical/Review/README.html">Check the assumptions</a></li>
       <li><strong>Installation.</strong> Both outlets belong to the unmodified NTS-450-148GFCI. There is no kit AC cord or breaker. A qualified installer must resolve branch protection for both outlets, protective earth and neutral behavior. A broken remote wire can permit startup. <a href="docs/User-Manual.html#before-installation">Read the installation obligations</a></li>
       <li><strong>Fit and handling.</strong> The assigned outside maximum of 427 × 358 × 129.6 mm gives 19.8114 L. At this footprint just 1.23 mm of additional height would consume the remaining margin. Confirm the actual appliance face, loaded shell, closure, joint motion and airflow. <a href="physical/Case/Travel.html">Review tolerances</a> · <a href="physical/Load/Inspection.html">Check receiving criteria</a></li>
-      <li><strong>Controls.</strong> S02 is the pilot. The key at S03 sets timing. J570 and J670 carry power-good status. Earlier boards are incompatible. Confirm actual execution timing, watchdog response, return continuity, stored energy and thermal performance. <a href="electronics/Control/Sequence.html">Read the inhibited sequence</a> · <a href="docs/requirements.html">Requirements</a></li>
+      <li><strong>Controls.</strong> S02 is the pilot. The key at S03 sets timing. J570 and J670 carry power-good status. Earlier boards are incompatible. Confirm actual execution timing, watchdog response, return continuity, stored energy and thermal performance. <a href="electronics/Control/Sequence.html">Inhibited sequence</a> · <a href="docs/relay-450.html">Two-relay design</a> · <a href="docs/requirements.html">Requirements</a></li>
     </ol>
   </section>
 
@@ -85,6 +85,6 @@
     <h2>Use the files offline</h2>
     <p>Extract the entire ZIP and open <strong>Start.html</strong> in a browser. The interactive viewer uses WebGL 2 and built-in gzip support. The illustrated guides and still views work without WebGL. Review changes in a copy before editing a model or recalculating the workbook.</p>
     <p>Supplier and issue links marked ↗ need internet access. Entries marked <em>Git source</em> refer to background evidence in the full checkout. Native files and original Markdown retain their repository paths. Replaying generation and historical tests requires full Git history and the listed tools.</p>
-    <p><a href="README.html">Project overview</a> · <a href="physical/Package/README.html">Verification and provenance</a> · <a href="index.html">All files</a> · <a href="SHA256SUMS">SHA-256 manifest</a> · <a href="#top">Back to top</a></p>
+    <p><a href="README.html">Project overview</a> · <a href="docs/roadmap.html">Review roadmap</a> · <a href="physical/Package/README.html">Verification and provenance</a> · <a href="index.html">All files</a> · <a href="SHA256SUMS">SHA-256 manifest</a> · <a href="#top">Back to top</a></p>
   </section>
 </main>
