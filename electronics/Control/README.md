@@ -2,7 +2,13 @@
 
 Each battery module has a Power board that delivers energy and a Control board that decides when to connect and how much to draw. One station starts the empty bus. A separate key selects the station that sends the shared clock and inverter command. All three modules use identical electronics.
 
-[![Control board block diagram](Overview.svg)](Overview.svg)
+**[Electrical block diagram and component index](Blocks.pdf)** · [Editable Inkscape drawing](Overview.svg)
+
+[![Control board power, measurement, timing and trip paths](Overview.svg)](Blocks.pdf)
+
+Follow a colored block on the map to its detail sheet. A covers supplies, B sensors, C the processors and chain, D permission and drive, and E relays and the test load. The last two pages list all 581 [Control references](Netlist.csv). The page numbers beside the block names refer to the original [Control schematic](../drawings/Control-Schematic.pdf). Dots mark electrical junctions. Red dashed lines show vetoes. Signals can share an arrow without sharing a conductor.
+
+The [source](Overview.svg) has eight editable pages in Inkscape 1.4. Browser previews show the first page. The map applies to the schematic at `b515b72`. Reconcile the reference index, net names and [terminal assignments](Endpoints.csv) when changing the electrical design.
 
 [Open the schematic](../drawings/Control-Schematic.pdf) · [What changed in C01–C93](Review.md) · [KiCad project](Control.kicad_pro)
 

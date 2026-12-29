@@ -5,7 +5,7 @@
 | Drawing | Pages | Inspect first | Native source |
 |---|---:|---|---|
 | [Power](Power-Schematic.pdf) | 9 | [Live-bus precharge and K501](Power-Schematic.pdf#page=6) | [KiCad](../Power/Power.kicad_sch) |
-| [Control](Control-Schematic.pdf) | 18 | [Block diagram](../Control/Overview.svg) · [Current sensors](Control-Schematic.pdf#page=7) | [KiCad](../Control/Control.kicad_sch) |
+| [Control](Control-Schematic.pdf) | 18 | [Electrical block diagram](../Control/Blocks.pdf) · [Current sensors](Control-Schematic.pdf#page=7) | [KiCad](../Control/Control.kicad_sch) |
 | [Interconnect](Interconnect-Schematic.pdf) | 11 | [START and pilot](Interconnect-Schematic.pdf#page=6) | [KiCad](../Interconnect/Interconnect.kicad_sch) |
 | [Inverter](Inverter-Schematic.pdf) | 1 | [Direct fused feed and remote](../Inverter/README.md#schematic-freeze) | [KiCad](../Inverter/Inverter.kicad_sch) |
 

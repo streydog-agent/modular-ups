@@ -2,7 +2,7 @@
 
 ## Distributed design · simplified Control
 
-**[Control block diagram](electronics/Control/Overview.svg)** · [What changed in C01–C93](electronics/Control/Review.md) · [Control drawing](electronics/drawings/Control-Schematic.pdf) · [Open questions on #143](https://github.com/streydog-agent/modular-ups/issues/143)
+**[Control electrical block diagram](electronics/Control/Blocks.pdf)** · [What changed in C01–C93](electronics/Control/Review.md) · [Control drawing](electronics/drawings/Control-Schematic.pdf) · [Open questions on #143](https://github.com/streydog-agent/modular-ups/issues/143)
 
 Both studies are merged into `design/distributed-450`. The owner accepted Power for this review round. The revised Control board has 374 fitted positions. Its 18-page schematic uses one MCU and one FPGA. Temperature switches replace the need for fan-speed and air-velocity checks. The schematics remain on engineering hold.
 

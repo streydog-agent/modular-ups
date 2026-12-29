@@ -1,6 +1,6 @@
 # What changed on Control
 
-[See the block diagram](Overview.svg) · [Open the 18-page schematic](../drawings/Control-Schematic.pdf) · [Original findings and C01–C93 numbering](https://github.com/streydog-agent/modular-ups/blob/78e63e4442185d608aebd06f2fd721e76d1c9de4/electronics/Control/Review.md)
+[See the electrical block diagram and index](Blocks.pdf) · [Open the 18-page schematic](../drawings/Control-Schematic.pdf) · [Original findings and C01–C93 numbering](https://github.com/streydog-agent/modular-ups/blob/78e63e4442185d608aebd06f2fd721e76d1c9de4/electronics/Control/Review.md)
 
 The station now uses the microcontroller to decide how much current to request, the timing chip to order the steps, and a short hardware path to stop them. A fan fault by itself no longer blocks the station. A hot clamp or an open thermal switch still does.
 
