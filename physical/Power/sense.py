@@ -11,30 +11,29 @@ def install(d):
         pin = f'U580{phase}'
         rc = f'58{phase}'
         phase_id = phase + 4
-        # Take an independent track from each small sense land to its
-        # own via. Each tap feeds both the INA241 and a protected controller
-        # input. Keep the two force lands distinct from both Kelvin paths.
+        # Separate departures at the narrow Kelvin lands. A via open in
+        # one measurement circuit must leave the other route intact.
+        # Both circuits still rely on the same shunt pads and joints.
         for side in (0, 1):
             net = f'{"BA"[side]}{phase}_K'
             pad = f'{shunt}.{2+side}'
             r = f'R{rc}{side}'
-            v = (36.3 + 4.4*side, 20.05 + .75*side + dy)
+            v = (36.3 + 4.4*side, 20.8 + dy)
             d.via(net, *v)
-            if side:
-                d.track(net, F, .24, pad, v)
-                d.track(net, B, .24, v, (39.8, 21.7+dy))
-            else:
-                d.track(net, F, .24, pad, (35.55, 20.8+dy), v)
-                d.track(net, B, .24, v, (37.2, 20.95+dy), r+'.1')
+            d.track(net,F,.24,pad,v)
+            d.track(net,B,.24,v,(37.2+2.6*side,21.7+dy))
             # A straight path intersects each filter capacitor pad.
             d.track(None, B, .24, r+'.2', f'{pin}.{1 if side else 8}')
             final = f'R{phase_id}7{2-side}'
+            v=((35.55,17.95+dy),(42.,18.70+dy))[side]
+            d.via(net,*v)
+            d.track(net,F,.24,(v[0],20.8+dy),v)
             if phase == 1:
-                lane = [[(44.35,20.05),(49.2,24.9),(62.8,24.9),(65,27.1)],
-                        [(44.25,20.8),(48.95,25.5),(61.4,25.5),(63,27.1)]]
+                lane = [[(42.45,17.95),(49.4,24.9),(62.8,24.9),(65,27.1)],
+                        [(48.8,25.5),(61.4,25.5),(63,27.1)]]
             else:
-                lane = [[(44.4,59.05),(48.25,55.2),(58.3,55.2),(65,61.9)],
-                        [(44.5,59.8),(48.5,55.8),(56.9,55.8),(63,61.9)]]
+                lane = [[(46.5,56.95),(48.25,55.2),(58.3,55.2),(65,61.9)],
+                        [(46.6,57.7),(48.5,55.8),(56.9,55.8),(63,61.9)]]
             # Keep on one inner layer shielded by PGND, including below
             # the inductor body. Neither trace passes through a switch pour.
             d.track(net, I3, .24, v, *lane[side])
