@@ -1,5 +1,7 @@
 # DP2 · Direct-mounted power assembly
 
+> **Earlier centralized design.** All assemblies, dimensions and recommendations below belong to that study. For the distributed stations, removable inverter, stock clip leads and case see the [current kit](../physical/Case/README.md), [physical interfaces](../physical/Interface.md) and [review](../physical/Review/README.md).
+
 **450 W enclosure and kit.** Start with the [material, process and transport study](materials/README.md), [closed section](materials/Closure.svg) and [occupied case](materials/Transport.FCStd). It replaces the travel restraints and skin dimensions for the current compact trial. The simultaneous adverse stack is 19.94870 L, conditional on the [loaded gauge and clearance assumptions](materials/Packing.md). The [interface study](materials/Options.md) checks the independent first-slot witness, two consent keys, keyed monitor and possible 80 V inserts. No handling or fabrication authorization follows.
 
 **450 W station layout.** Start with the [two-board station](Station.md), [FreeCAD cutaway](Station.FCStd), [STEP](Station.step), [outlines and placement](views/StationDecks.svg) and [installed sections](views/StationSections.svg). This study integrates the current joint, press circuit, controller and upright C502 with three identical sources, cables and packed hardware. It takes precedence over the older station, wiring, inverted reservoir and component count below. Package ceilings, unresolved interconnects, isolation and failed tolerance trials keep it on engineering hold.

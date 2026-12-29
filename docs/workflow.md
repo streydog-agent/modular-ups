@@ -2,11 +2,13 @@
 
 [Hardware](../README.md) · [Roadmap](roadmap.md) · [Requirements](requirements.md) · [GitHub issues](https://github.com/streydog-agent/modular-ups/issues) · [Milestones](https://github.com/streydog-agent/modular-ups/milestones)
 
-Read the [current priority](../AGENTS.md#current-priority), [handoff](handoff.md) and [plan](implementation-plan.md). Start with [A1 · #99](https://github.com/streydog-agent/modular-ups/issues/99) when assigned. Use [the roadmap](roadmap.md) for prerequisites, [B8 · #110](https://github.com/streydog-agent/modular-ups/issues/110) for the architecture decision and [C6 · #116](https://github.com/streydog-agent/modular-ups/issues/116) for schematic freeze.
+Read the [current priority](../AGENTS.md#current-priority), [handoff](handoff.md) and [plan](implementation-plan.md). Check the actual branch, `HEAD`, uncommitted files and worktrees before changing anything. Use the [roadmap](roadmap.md) for issue dependencies and [requirements](requirements.md#evidence-for-decisions) for evidence standards. For local use of the extracted review files follow the [package guide](../physical/Package/README.md).
 
 ## Active branches and archived designs
 
-Use `design/distributed-450` for the offline A–C work and final cost review. Its base is `main` at `26fc20b35c18c2f14d08493c9752dbcb4cdce60b`. Record the tested SHA with every assignment. The electrical reference is [69b63e5](https://github.com/streydog-agent/modular-ups/commit/69b63e56a6d6212de240b9b2148ab60a67953a89). Keep the [drawing index](../electronics/drawings/README.md) and KiCad source on the same revision. Follow the [workflow below](#one-checkout-one-design) for future major investigations.
+The active design is `design/distributed-450`, branched from `main` at `26fc20b35c18c2f14d08493c9752dbcb4cdce60b`. Record the tested commit. [Four schematic projects](../electronics/drawings/README.md) in `electronics/` and [three routed layouts](../physical/Fabrication/README.md) in `physical/` describe the distributed kit. The [freeze review](../physical/Fabrication/README.md#electrical-change-boundary) compares `7abdb79` with routed inputs at `32e7c83`. The [complete model](../physical/Case/Kit.FCStd) includes the travel and deployment positions.
+
+The studies in the next four sections are historical. Their centralized electronics, earlier assemblies under `mechanical/`, starter, shared rails and service fixtures use different wiring and populations. Reproduce them on the indicated revisions. Use the [current checks](#offline-checks) and [installation guidance](User-Manual.md#before-installation) for this kit.
 
 | Preserved tip | Relation to main |
 |---|---|
@@ -68,57 +70,39 @@ git diff --stat 8a58681 HEAD
 
 ## One checkout, one design
 
-`main` follows the accepted design. Use `archive/dp1` for the baseline with formed copper links and `archive/dp2` for the direct-mount change merged into `main`. Both use the same paths. Close the editors and commit local work before switching. To open the baseline and then return to `main`, run the following from a clone.
-
-~~~sh
-git fetch origin --tags
-git switch --detach archive/dp1
-git switch main
-~~~
-
-Compare the designs without changing your working tree. To inspect both at once, add a separate worktree outside this repository with `git worktree add --detach ../ups-baseline archive/dp1`.
+Keep the active checkout on its assigned branch. For a historical comparison, inspect a commit with `git show` or create a detached worktree outside the checkout. For example, these commands compare the earlier DP1 and DP2 revisions without changing current files.
 
 ~~~sh
 git diff --stat archive/dp1 archive/dp2 -- electronics/Power mechanical
 git log --oneline --follow -- electronics/Power/Power.kicad_pcb
+git worktree add --detach ../ups-baseline archive/dp1
 ~~~
 
-Start a branch for a major investigation that could be accepted or abandoned. Keep routine edits and intermediate revisions in commits on the relevant branch. Choose a descriptive name in place of the example.
+Keep routine edits and intermediate revisions on the relevant branch. Use separate authorized branches for competing designs. Give each source and its generated files a single writer. Stage only the intended files. Keep backups, generated ZIPs and alternate project copies outside the tracked tree. Record the scoped tests and exact revision at handoff.
 
-~~~sh
-git switch main
-git pull --ff-only
-git switch -c design/cooling-study
-~~~
-
-Edit the existing files in place. Commit changes and their evidence together. Keep backups, generated ZIPs and alternate copies of projects outside the tracked tree. Keep an investigation on its temporary branch during active evaluation. After a decision, preserve any unique work with a published tag before retiring the branch. For an accepted design, review differences and verification results, then integrate from a clean, up-to-date `main`.
-
-~~~sh
-git switch main
-git pull --ff-only
-git diff --stat main...design/cooling-study
-git merge --no-ff design/cooling-study
-make verify
-~~~
+`main` is the integration baseline. Review changes and verify a clean combined revision before an authorized integration. Preserve any unique investigation history before retiring it. No merge, order or hardware release is part of the present review.
 
 ## Offline checks
 
-Run `make check` from the repository root on Linux with GNU Make, Bash, Python 3.11+, GCC with UBSan and `diff`. It checks the links, project structure, local models, host firmware tests and a subset of the engineering evidence.
+Use Linux, Bash, GNU Make, Python 3.11+ with assertions enabled, GCC with UBSan, `diff` and a full Git checkout. Run from the repository root. Protect the files being compared by regenerating only in a separate worktree. Record versions, flags, exit status and the final working-tree status.
 
-Run `make verify` for the full suite or choose one area below. Leave Python assertions enabled. Regenerate records and save CAD files in a separate worktree to protect the evidence being checked.
-
-| Command | Scope and tools |
+| Command | Scope and additional tools |
 | --- | --- |
-| `make electronics` | [Two shared-rail projects and generated variants, plus six base routed boards and 20 input interface projects](../electronics/README.md) with KiCad CLI 9.0.2, matching pcbnew and stock libraries |
-| `make mechanical` | [Assembly and service pose checks](../mechanical/README.md) with FreeCAD 1.0 and its Python Part module |
-| `make firmware` | [Inhibited controls](../firmware/README.md) with KiCad 9.0.2, pcbnew, GCC, UBSan, ARM GNU, Icarus Verilog 12, Yosys 0.52 with ABC and Unicorn 2.1.4 |
-| `make engineering` | [Engineering evidence](../verification/) with Python 3.11+, NumPy, SciPy and native CAD tools |
+| `make layout` | Project structure, libraries, local models and links. This does no PCB routing or physical fit verification. |
+| `make check` | Layout checks, host firmware, station arithmetic and a subset of the historical regressions. |
+| `make electronics` | Power and Control schematic checks plus historical board, interface, shared-rail and assembly fixtures. KiCad CLI 9.0.2, matching pcbnew and stock libraries. |
+| `make mechanical` | [Earlier centralized assemblies](../mechanical/README.md) in FreeCAD 1.0 with Python Part. Use the [current model checks](../physical/Review/README.md#reproduce) separately. |
+| `make firmware` | [Inhibited code and timing trials](../firmware/README.md) with KiCad, pcbnew, Arm GNU, Icarus Verilog 12, Yosys 0.52 with ABC and Unicorn 2.1.4. |
+| `make engineering` | [Engineering evidence](../verification/README.md) including current connection checks alongside historical timing, thermal and mechanical cases. Uses system Python, NumPy, SciPy and native CAD tools. |
+| `make verify` | Layout, electronics, mechanical, firmware and engineering targets from the [Makefile](../Makefile). |
 
-A passing run checks the recorded digital evidence. Independent engineering review and separate [stage decisions](Signoff.csv) still apply.
+Also run the [distributed checks](handoff.md#reproduction), including the full Control tests, Interconnect, Inverter, drawings, separate K1 and M1 replays, and the [physical review](../physical/Review/README.md#reproduce). Check the [board package](../physical/Fabrication/README.md#reproduce-from-the-repository-root), [cost register](../physical/Purchasing/README.md#reproduce-and-check) and [delivery](../physical/Package/README.md#verify-the-delivery) against the exact input manifests. No one Make target covers the complete kit.
+
+Keep archived Power and Control boards for their specific historical checks. The [Power comparison](../electronics/Power/LayoutGap.csv) reports 479 differences when the old PCB is compared with the live schematic. Use only the [current parity results](../physical/Fabrication/README.md#electrical-change-boundary) for the distributed boards. A successful replay validates those records within scope. Independent review and [stage decisions](Signoff.csv) still apply.
 
 ## Earlier records
 
-Open the [last full tree](https://github.com/streydog-agent/modular-ups/tree/7fcb192cdc7b5420c7b140d3299a71171a463d19/) for paths cited in older issues and reports. For the current review use the [system requirements](requirements.md), [technical findings](design.md) and [engineering evidence](../verification/).
+Open the [last full tree](https://github.com/streydog-agent/modular-ups/tree/7fcb192cdc7b5420c7b140d3299a71171a463d19/) for paths cited in older issues and reports. For the current review use the [system requirements](requirements.md), [installed findings](../physical/Review/README.md) and [engineering evidence](../verification/README.md).
 
 | Find | Original Git record |
 | --- | --- |

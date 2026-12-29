@@ -1,4 +1,14 @@
-# DP2 engineering evidence
+# Engineering evidence
+
+**Distributed 450 W · HOLD.** Start with the [installed review](../physical/Review/README.md), [schematic and layout comparison](../physical/Fabrication/README.md#electrical-change-boundary), [reproduction commands](../docs/handoff.md#reproduction) and [release decisions](../docs/Signoff.csv). Keep all physical work at zero units and zero joules.
+
+* [Power](distributed/review/power.py), [Control](distributed/review/control.py) and [pulse measurement](distributed/review/characterization.py) check exported data and adverse cases. [Inverter](distributed/review/inverter.py) compares the current C3/C4 electrical changes with the original schematic baseline.
+* [Chain and load enable](distributed/review/LoadEnable.md) and [master](distributed/review/Master.md) place authority at the keyed end. The [Control sequence](../electronics/Control/Sequence.md) documents the actual trial pin assignments, default inhibits and remaining timing and pickup risks.
+* The [clock](clock-interface/README.md), [M1](metrology/README.md) and [K1](pack-limit/README.md) checks retain their historical source inputs. The additional distributed pin and path tests verify the specified connections only. Earlier numerical trials cannot qualify these boards.
+
+## DP2 engineering evidence
+
+**Historical centralized design.** The following analytical limits and cases belong to that configuration.
 
 **HOLD.** At the shared 450 W AC target and a 35 °C inlet, both clean-contact floor estimates exceed the 60 °C limit. Cooling, insulation, mounting and fault protection remain open. [Stage decisions](../docs/Signoff.csv) · [Design review](../docs/design.md)
 
@@ -14,12 +24,12 @@
 | Two-phase calculations | [Switching model](analysis/stage.py) · [Diode loss](analysis/power.py) · [Installed power balance](thermal/balance.py) |
 | Related checks | [Board readback](../electronics/Native.csv) · [Assembly records](../mechanical/reports/) · [Clock and inhibit logic](../firmware/sync/) |
 
-The older domain, thermal, fuse, assembly and firmware studies preserve baseline evidence. Recalculate installed losses, clearances and shutdown with [the new distribution](../electronics/distribution/README.md) before relying on them.
+The older domain, thermal, fuse, assembly and firmware studies preserve baseline evidence. Recalculate installed losses, clearances and shutdown with the [distributed system](../docs/implementation-plan.md) before relying on them.
 
 ## Run from the repository root
 
-`sh verification/verify.sh quick` uses Python 3.11+ and its standard library to compare the winding, bridge, shunt and fuse choices with the parts registers and repeat the price calculations. It checks the shared supply inventory, pin map, variant changes, signed feeder and fault cases, repeats the earlier auxiliary calculations, then repeats the insertion, pressure, stored energy and heat accounting checks against recorded assemblies and thermal tables.
+`sh verification/verify.sh quick` checks the distributed station calculations and replays archived winding, shunt, fuse, auxiliary, startup, insertion and cooling records. Use Python 3.11+ with assertions enabled.
 
-`sh verification/verify.sh` runs the full engineering checks with Debian `/usr/bin/python3`, NumPy, SciPy, KiCad 9.0.2 with pcbnew, FreeCAD 1.0 with Part and Bash. The checks compare the saved records to new calculations and native geometry. They require no network or previous checkout. Keep assertions enabled.
+`sh verification/verify.sh full` also runs [native clock checks](clock-interface/README.md), startup RTL and the analytical thermal and mechanical regressions. Use a full Git checkout with Debian `/usr/bin/python3`, NumPy, SciPy, KiCad 9.0.2 with pcbnew, Icarus Verilog, FreeCAD 1.0 with Part and Bash. No network is required once dependencies and history are present.
 
-Use [the full suite](../docs/workflow.md#offline-checks) to include all board, mechanical and firmware checks. Reproducing a recorded failure validates the calculation only. No operating limit follows from a passing comparison.
+Use the [broader Make targets](../docs/workflow.md#offline-checks) plus the [separate distributed checks](../docs/handoff.md#reproduction). Reproducing a failure validates the comparison. No operating limit follows from a passing replay.
