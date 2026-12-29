@@ -4,25 +4,18 @@ Apply to this checkout and all subdirectories. The user's current instructions c
 
 ## Current priority
 
-**PAUSED AFTER C1–C4 DRAFTS at the owner's request.** Preserve the [checkpoint](docs/handoff.md) and all inhibits. Resume only on explicit owner request. The assignments and sequence below are historical.
+**Distributed 450 W · offline design review on `design/distributed-450`.** The owner resumed the work after the schematic checkpoint. The current deliverable is the [review package](physical/Package/README.md), [whole-kit review](physical/Review/README.md) and [handoff](docs/handoff.md). Preserve `main`, the unmerged branch, all [open links](physical/Interface.md#ownership-and-milestones) and [release holds](docs/Signoff.csv). Inert fit is pending. Manufacture remains at zero units and electrical work at zero joules. No ordering, fabrication, assembly, programming, physical testing, service or power.
 
 **Every decision requires [current evidence](docs/requirements.md#evidence-for-decisions). The owner retired Rev D in full.** Never infer a requirement from an old target, issue, fixture, pass/fail label or as-drawn setting. Separate user goals from physical limits. Cite the source and conditions, quantify margin and uncertainty, and name the missing evidence. Before adding, retaining or removing complexity, trace the credible failure and consequence, check existing coverage and evaluate the simplest alternative. A numerical crossing alone cannot justify a protection circuit.
 
-**Offline phases A–C use `design/distributed-450` from `main` at `26fc20b`.** Begin with [A1 · #99](https://github.com/streydog-agent/modular-ups/issues/99). Map every central-controller function to an identical battery station, the keyed upstream leader, the removable inverter module, the end cap or a justified deletion. Draw the dependencies from an unpowered bus. Keep physical work, layout, release and merge to `main` on hold.
+Use the [implementation plan](docs/implementation-plan.md), [interface register](docs/interfaces.csv) and [roadmap](docs/roadmap.md) for the active design. The previous A1–A3 assignments are historical. Open issues describe remaining evidence. They do not by themselves start a work session, authorize hardware or authorize a merge. Follow the user's latest objective and stop condition.
 
-Read the [implementation plan](docs/implementation-plan.md) and [handoff](docs/handoff.md) first. Use the [roadmap](docs/roadmap.md) for dependencies and the individual issue for scope. Older issue numbers in engineering studies refer to prior evidence. The physical reference still uses central supplies and timing. The distributed system is a plan.
+### Design boundary
 
-### First batch
-
-A1–A3 share the same base SHA. Follow the [handoff](docs/handoff.md) for active assignments. Only the coordinator edits shared contracts. Each specialist returns a table or executable case to its issue. No schematic, layout or manufacturing edits in these assignments. Record quantities and missing functions for the later review. Defer all pricing, including A2 supply comparisons and the B8 independent assembly reprice, to A4.
-
-| Issue | Owner | First result |
-|---|---|---|
-| [A1 · #99](https://github.com/streydog-agent/modular-ups/issues/99) | Systems | Account for every head circuit and both ends of every interface. Draw wake, pilot, transfer and shutdown dependencies. |
-| [A2 · #100](https://github.com/streydog-agent/modular-ups/issues/100) | Bias and protection | Trace battery wake, independent off and local bias for each role. Challenge bypass current with a dark station and broken P2. |
-| [A3 · #101](https://github.com/streydog-agent/modular-ups/issues/101) | Timing | Show how the station farthest from the inverter alone drives the reference. Try a missing or duplicate key and a split chain. |
-
-Return a traceable result, one failed case, uncertainty and next owner. Review technical feasibility at [B8 · #110](https://github.com/streydog-agent/modular-ups/issues/110). Complete full schematic validation at [C6 · #116](https://github.com/streydog-agent/modular-ups/issues/116). Only then perform [A4 · #102](https://github.com/streydog-agent/modular-ups/issues/102), even if C6 records a hold or revision. The earlier hot-leg calculation continues in [B1 · #103](https://github.com/streydog-agent/modular-ups/issues/103).
+* Three interchangeable discharge-only stations, two PCBs per station, one MCU, one FPGA and one external progress watchdog each. The upstream key selects S03 as the only clock and bus controller. S02 starts a dead bus. The removable inverter and dock join S01. No live reconfiguration. The 450 W objective is shared by both factory outlets and requires three suitable batteries. Keep the complete case strictly below 20 L excluding batteries. Verify actual conditions before making a performance claim.
+* Keep the owner-selected baseline `7abdb79` and [electrical change record](physical/Fabrication/README.md#electrical-change-boundary). The layout work includes package corrections and two owner-directed changes. Use [stock Mueller clips with inline F101](electronics/Interconnect/README.md#detachable-leads) and the [intact factory GFCI outlets](electronics/Inverter/README.md#schematic-freeze). Preserve the attributed [installation warning](docs/User-Manual.md#before-installation). Do not infer authority for electrical redesign from a mechanical or documentation task.
+* Edit [schematics](electronics/drawings/README.md) through the four projects under `electronics/` only when authorized. The only current PCBs are `physical/Power`, `physical/Control` and `physical/Inverter`. Use [the kit assembly](physical/Case/README.md) and [installed wiring](physical/Harness/Handoff.md) for physical integration. Every board under `electronics/` and the earlier assemblies under `mechanical/` are historical comparison inputs. Keep those tests reproducible at their own revisions. Never fix a mismatch by replacing historical evidence with current output.
+* The owner accepts the residual risk of a wrong decision with valid heartbeats. Do not duplicate safety logic solely to detect that case. Loss of either processor's progress, physical interruption, safe service, actual thermal limits, supplier acceptance and complete cost still need evidence.
 
 ## Start or resume
 
@@ -55,7 +48,7 @@ Return a traceable result, one failed case, uncertainty and next owner. Review t
 | Integration | Changed producer plus all affected consumers and `make check`, aim under 5 min | Combined clean revision and unresolved differences |
 | Milestone or shared foundation change | Clean detached `make verify` plus missing issue-specific replays and independent review | Exact SHA, tool versions, command results and clean-tree check |
 
-Time targets guide test design. Never truncate a required check or convert a timeout to a pass. Run one broad job per revision. Do not invalidate unrelated work. Reuse results only when source, dependencies, contracts, tool versions and flags still match. Check the actual Makefile and scripts for coverage. For example K1 requires `python3 -B verification/pack-limit/check.py --check` separately on the reviewed baseline. Hardware and timing claims require the corresponding physical evidence.
+Time targets guide test design. Never truncate a required check or convert a timeout to a pass. Run one broad job per revision. Do not invalidate unrelated work. Reuse results only when source, dependencies, contracts, tool versions and flags still match. Check the actual Makefile and scripts for coverage. Use the [reproduction list](docs/handoff.md#reproduction) for checks outside `make verify`, including K1, C3/C4, Control timing and the installed kit. K1 requires `python3 -B verification/pack-limit/check.py --check` separately. Hardware and timing claims require the corresponding physical evidence.
 
 Stage only owned files. Check staged paths, whitespace and unexpected regeneration. Record the tested SHA and distinguish local, committed, published, independently reviewed and released. With issue-update authority, update the relevant issue at handoff with evidence, residual blockers, owner and next check. Close only demonstrated acceptance criteria. Leave physical tasks open.
 
