@@ -10,8 +10,10 @@ def install(d):
         d.via('PGND',33.225,y+1.2)
         d.track('PGND',B,.32,(39.80,y-.65),(39.80,y+.65))
         z=y-.65 if j==1 else y
-        d.track('PGND',B,.32,(39.80,z),(38.60,z))
-        d.via('PGND',38.60,z)
+        # Exit to the right on leg 2 to keep the main JP401 fan intact.
+        g=38.60 if j==1 else 40.95
+        d.track('PGND',B,.32,(39.80,z),(g,z))
+        d.via('PGND',g,z)
     channels(d)
     limits(d)
     bias(d)
