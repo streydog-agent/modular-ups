@@ -1,0 +1,21 @@
+#!/bin/bash
+# Cold geometry only. Debian FreeCAD 1.0 and the system Python.
+set -euo pipefail
+cd "$(dirname "$0")"
+profile=$(mktemp -d)
+trap 'rm -rf -- "$profile"' EXIT
+export HOME="$profile" XDG_RUNTIME_DIR="$profile" XDG_CONFIG_HOME="$profile"
+export XDG_DATA_HOME="$profile" XDG_CACHE_HOME="$profile" TMPDIR="$profile"
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
+export QT_QPA_PLATFORM=offscreen PYTHONPATH=/usr/lib/freecad/lib:/usr/share/freecad/Mod/Part:/usr/lib/freecad/Mod/Part:.
+action=${1:-gauge}
+case "$action" in
+    sources|loom|breakout|clamp|gauge) /usr/bin/python3 -Bu "$action.py" ;;
+    preview)
+        dest=$(realpath -m "${2:?Supply an output directory}")
+        /usr/bin/python3 -Bu facets.py "$profile"
+        /usr/bin/python3 -Bu composition.py "$profile"
+        mkdir -p "$dest"
+        blender -b --factory-startup -t 2 --python-exit-code 2 --python studio.py -- "$profile" Split 1600 24 "$dest/Split.png" ;;
+    *) echo "Checks: sources, loom, breakout, clamp, gauge. Images: preview output-folder."; exit 2 ;;
+esac
