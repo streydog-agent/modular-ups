@@ -1,0 +1,118 @@
+:root {
+  color-scheme: light;
+  --ink: #172e3e;
+  --muted: #4d6370;
+  --rule: #d6e1e4;
+  --teal: #006b6e;
+  --tint: #edf6f5;
+}
+* {box-sizing: border-box}
+html {scroll-padding-top: 1rem}
+body {
+  max-width: 57rem;
+  padding: 0 clamp(1rem,4vw,2.65rem) 3rem;
+  margin: auto;
+  color: var(--ink);
+  font: 1.05rem/1.58 system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+body.home {max-width: 68rem}
+a {color: var(--teal); text-underline-offset: .17em; text-decoration-thickness: .07em}
+a:hover {color: #124b81; background: var(--tint)}
+a:focus-visible {outline: 3px solid #147aa0; outline-offset: 2px}
+a.external::after {content: ' ↗'; font-size: .77em}
+small, figcaption, .reference {font-size: .88rem; color: var(--muted)}
+small {margin-left: .3rem}
+.mast, .jump, .return {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .6rem 1.1rem;
+  padding-block: 1.1rem;
+  border-bottom: 1px solid var(--rule);
+  font-size: .87rem;
+  font-weight: 650;
+}
+.mast {justify-content: space-between; color: var(--muted)}
+.mast span {font-size: .76rem; letter-spacing: .085em}
+.jump, .return {border-top: 1px solid var(--rule)}
+.jump {margin-top: 1.6rem}
+.return {margin-top: 3rem; border-bottom: 0}
+h1, h2, h3 {line-height: 1.16; letter-spacing: -.028em; text-wrap: balance}
+h1 {font-size: clamp(1.85rem,5vw,2.7rem); margin: 1.8rem 0 1rem}
+.home h1 {font-size: clamp(2.35rem,6vw,3.8rem); margin-bottom: .65rem}
+h2 {font-size: clamp(1.48rem,3.7vw,1.94rem); margin: 2.25rem 0 1rem}
+h3 {font-size: 1.24rem}
+.lead {max-width: 50rem; font-size: clamp(1.12rem,2.4vw,1.35rem); line-height: 1.44; margin-top: 0}
+p {margin: .9rem 0}
+ul, ol {padding-left: 1.45rem}
+li {padding-left: .2rem; margin-bottom: .68rem}
+.decisions li::marker {color: var(--teal); font-weight: 700}
+.stop, .note, blockquote {margin: 1.3rem 0; border-left: 4px solid; padding: .85rem 1rem; font-size: .95rem}
+.stop {color: #733115; background: #fff4e9; border-color: #af4d15}
+.stop p {margin: .15rem 0 0}
+.note, blockquote {background: var(--tint); border-color: var(--teal)}
+.primary, .catalog {display: grid; gap: .8rem; margin-block: 1.35rem}
+.primary {grid-template-columns: repeat(3,minmax(0,1fr))}
+.primary a {
+  background: var(--teal);
+  color: white;
+  border-radius: .44rem;
+  padding: .78rem .45rem;
+  font-weight: 650;
+  text-decoration: none;
+  text-align: center;
+}
+.primary a:hover {background: #124b81}
+figure {margin: 1.5rem 0 0}
+img {display: block; max-width: 100%; height: auto}
+figure img {width: 100%; border: 1px solid var(--rule); border-radius: .55rem}
+figcaption {margin: .52rem 0}
+.catalog {grid-template-columns: repeat(2,minmax(0,1fr))}
+article {
+  border: 1px solid var(--rule);
+  border-top: 3px solid var(--teal);
+  border-radius: .4rem;
+  padding: 1rem 1.2rem;
+}
+article h3 {margin: .15rem 0 .65rem}
+article p {font-size: .97rem; line-height: 1.7; margin: .5rem 0}
+article p:last-child {margin-bottom: 0}
+section + section {border-top: 1px solid var(--rule); margin-top: 2.6rem}
+code, pre {font: .9em/1.55 ui-monospace, monospace; background: #f0f5f6}
+pre {padding: .8rem; overflow: auto}
+.scroll {max-width: 100%; overflow: auto; margin: 1.35rem 0}
+table {width: 100%; border-spacing: 0; font-size: .94rem}
+td, th {padding: .55rem .68rem; vertical-align: top; border-bottom: 1px solid var(--rule)}
+td {min-width: 6.5rem}
+th {text-align: left; background: var(--ink); color: white}
+tr:nth-child(even) {background: #f4f7f8}
+.listing {columns: 2 20rem; column-gap: 2rem; list-style: none; padding-left: 0}
+.listing li {break-inside: avoid; border-bottom: 1px solid var(--rule); padding: .36rem 0; margin: 0}
+.listing a {display: inline-block; padding: .23rem 0}
+@media (max-width: 43rem) {
+  body {font-size: 1rem}
+  .primary, .catalog {grid-template-columns: 1fr; gap: .55rem}
+  .primary a {padding: .67rem}
+  .mast {font-size: .8rem; gap: .36rem .8rem}
+  .mast span {font-size: .68rem; letter-spacing: .055em}
+  .jump, .return {gap: .6rem 1rem}
+  article {padding: .86rem 1rem}
+  article a, .jump a {line-height: 1.95}
+}
+@media print {
+  body {padding: 0; max-width: none; font-size: 10pt; color: black}
+  .mast, .jump, .return, .primary {display: none}
+  h1 {margin: 0 0 12pt; font-size: 23pt}
+  h2 {margin: 15pt 0 7pt; font-size: 16pt}
+  h3 {margin: 12pt 0 5pt; font-size: 13pt}
+  h1, h2, h3 {break-after: avoid}
+  p, ul, ol, .stop {margin-block: 6pt}
+  li {margin-bottom: 4pt}
+  pre, .scroll {overflow: visible; white-space: normal}
+  .scroll {margin: 8pt 0}
+  table, td, th {font-size: 9pt; min-width: 0}
+  td, th {padding: 4pt}
+  tr, figure, .stop, img, article {break-inside: avoid}
+  a {color: inherit}
+}

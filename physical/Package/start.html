@@ -1,0 +1,90 @@
+<header id="top" class="mast">
+  <span>DESIGN REVIEW &nbsp; / &nbsp; DISTRIBUTED 450</span>
+  <a href="Revision.txt">@@SHA@@</a>
+</header>
+<main>
+  <h1>Modular UPS</h1>
+  <p class="lead">Three battery stations, a removable inverter and six leads in one travel case. The design goal is 450 W total across both factory sockets. Batteries travel separately.</p>
+  <aside class="stop"><strong>Engineering hold &nbsp;·&nbsp; 0 units &nbsp;·&nbsp; 0 J</strong>
+    <p>No purchase, fabrication, assembly, programming, connection, service or operation is approved. Leave all deliberate opens unpopulated. <a href="docs/Signoff.csv">Release register</a></p>
+  </aside>
+  <nav class="primary" aria-label="Open first">
+    <a href="Modular-UPS.html">Inspect in 3D</a>
+    <a href="docs/User-Manual.html">User manual</a>
+    <a href="Purchasing.xlsx">Purchasing.xlsx</a>
+  </nav>
+  <figure>
+    <a href="physical/Case/Views/README.html"><img src="physical/Case/Views/Split.png" width="2260" height="1008" alt="Lower case with three stations, dock and inverter on the left. Three pairs of covered clips and inline fuses in the removable tray on the right."></a>
+    <figcaption>Lower well and lifted lead tray. <a href="Modular-UPS.html?view=module">Look inside station S01</a> or <a href="physical/Case/Views/README.html">browse still views</a>.</figcaption>
+  </figure>
+  <nav class="jump" aria-label="Sections">
+    <a href="User-Manual.pdf">Print manual</a><a href="#review">Review</a><a href="#shop">Shop drawings</a><a href="#boards">Electronics</a><a href="#materials">Materials</a><a href="#files">Files</a>
+  </nav>
+
+  <section id="review">
+    <h2>What needs a decision</h2>
+    <ol class="decisions">
+      <li><strong>Electrical limits.</strong> Three equal shares in the optimistic 12 V post example require 16.22 A each. That exceeds the 16 A relay carry point and the holder guidance of 12 A at 25 °C. The first 40.264 mm of positive tail remains unfused. Resolve source faults, current, cooling, reverse feed and interruption before selecting batteries. <a href="physical/Review/README.html">Check the assumptions</a></li>
+      <li><strong>Installation.</strong> Both outlets belong to the unmodified NTS-450-148GFCI. There is no kit AC cord or breaker. A qualified installer must resolve branch protection for both outlets, protective earth and neutral behavior. A broken remote wire can permit startup. <a href="docs/User-Manual.html#before-installation">Read the installation obligations</a></li>
+      <li><strong>Fit and handling.</strong> The assigned outside maximum of 427 × 358 × 129.6 mm gives 19.8114 L. At this footprint just 1.23 mm of additional height would consume the remaining margin. Confirm the actual appliance face, loaded shell, closure, joint motion and airflow. <a href="physical/Case/Travel.html">Review tolerances</a> · <a href="physical/Load/Inspection.html">Check receiving criteria</a></li>
+      <li><strong>Controls.</strong> S02 is the pilot. The key at S03 sets timing. J570 and J670 carry power-good status. Earlier boards are incompatible. Confirm actual execution timing, watchdog response, return continuity, stored energy and thermal performance. <a href="electronics/Control/Sequence.html">Read the inhibited sequence</a> · <a href="docs/requirements.html">Requirements</a></li>
+    </ol>
+  </section>
+
+  <section id="shop">
+    <h2>Shop drawings and mechanical models</h2>
+    <p>Use the illustrated PDFs for orientation. The native models, stock records and dimensioned drawings govern the design review. Keep the complete directory structure when extracting files.</p>
+    <div class="catalog">
+      <article>
+        <h3><a href="physical/Case/README.html">Case and leads</a></h3>
+        <p><a href="physical/Case/Case.pdf">Case drawings</a> · <a href="physical/Case/Travel.html">Packing</a> · <a href="physical/Case/Clamps.html">Mueller clips and F101</a> · <a href="physical/Case/Cuts.csv">Lead cuts</a></p>
+        <p><a href="physical/Case/Kit.FCStd">Kit.FCStd</a> · <a href="physical/Case/Exchange/Packed.step.gz">Packed STEP</a> · <a href="physical/Case/Exchange/Deployed.step.gz">Deployed STEP</a> · <a href="physical/Case/Flats/index.html">76 DXFs</a></p>
+      </article>
+      <article>
+        <h3><a href="physical/Station/README.html">Station and end key</a></h3>
+        <p><a href="physical/Station/Assembly.pdf">Assembly</a> · <a href="physical/Station/Fabrication.pdf">Sheet metal</a> · <a href="physical/Station/Machining.pdf">Machining</a> · <a href="physical/Station/Manufacture.html">Shop notes</a></p>
+        <p><a href="physical/Station/Station.FCStd">Station.FCStd</a> · <a href="physical/Station/Exchange/Station.step.gz">Housing STEP</a> · <a href="physical/Station/Exchange/index.html">All joint files</a> · <a href="physical/Station/Profiles/index.html">42 DXFs</a></p>
+      </article>
+      <article>
+        <h3><a href="physical/Harness/README.html">Station loom</a></h3>
+        <p><a href="physical/Harness/Workshop.pdf">17 drawing sheets</a> · <a href="physical/Harness/Handoff.html">Assembly and inspection</a> · <a href="physical/Harness/Cuts.csv">129 cuts</a> · <a href="physical/Harness/Pinmap.csv">Pin map</a></p>
+        <p><a href="physical/Harness/Harness.FCStd">Harness.FCStd</a> · <a href="physical/Harness/Exchange/Harness.step.gz">Loom STEP</a> · <a href="physical/Harness/Former.step">Former STEP</a></p>
+      </article>
+      <article>
+        <h3><a href="physical/Load/README.html">Inverter and dock</a></h3>
+        <p><a href="physical/Load/Assembly.pdf">Assembly</a> · <a href="physical/Load/Fabrication.pdf">Sheet metal</a> · <a href="physical/Load/Machining.pdf">Machining</a> · <a href="physical/Load/Intake.pdf">Receiving gauge</a> · <a href="physical/Load/Wiring.html">Wiring</a></p>
+        <p><a href="physical/Load/Load.FCStd">Load.FCStd</a> · <a href="physical/Load/Exchange/index.html">STEP files</a> · <a href="physical/Load/Flats/index.html">28 DXFs</a> · <a href="physical/Load/Manufacture.html">Shop notes</a></p>
+      </article>
+    </div>
+    <p class="note">Open the four native assemblies in FreeCAD 1.0. In Kit, set B2 on the first sheet to 1 for packed or 5 for full deployment. Decompress each .step.gz before import. Always use the <a href="physical/Case/Exchange/Poses.csv">registered poses</a> for measurements.</p>
+  </section>
+
+  <section id="boards">
+    <h2>Seven boards and four schematic projects</h2>
+    <p><a href="electronics/drawings/Station-Blocks.pdf">Station circuit guide</a> · <a href="electronics/drawings/README.html">39 sheets</a> · <a href="docs/relay-pairs.csv">31 board pairs</a> · <a href="physical/Fabrication/README.html">Fabrication review</a> · <a href="Boards/Checks.csv">Board counts</a></p>
+    <p>Open layouts under <strong>physical</strong> and schematics under <strong>electronics</strong> in KiCad 9. The three board ZIPs include the JLCPCB order cards, nested bare CAM and stencil sets, through-hole and wire schedules, assembly exclusions, sources and inspection records. No upload or order is authorized.</p>
+    <div class="catalog">
+      @@BOARDS@@
+      <article>
+        <h3><a href="electronics/Interconnect/README.html">Interconnect</a></h3>
+        <p>The harness and passive key have no PCB. Match all station pairs before tracing the field wiring.</p>
+        <p><a href="electronics/drawings/Interconnect-Schematic.pdf">Schematic PDF</a> · <a href="electronics/Interconnect/Interconnect.kicad_pro">KiCad project</a> · <a href="electronics/Interconnect/Seats.csv">Contact seats</a> · <a href="electronics/Interconnect/Continuity.csv">Continuity</a></p>
+      </article>
+    </div>
+    <p class="note">Keep all 45 deliberate DNP sites open. Review <a href="physical/Power/Review/Power-review.pdf">Power copper</a>, <a href="physical/Control/Review/Final.html">Control layout</a>, <a href="physical/Inverter/README.html">Inverter carrier</a> and the <a href="Boards/Freeze/Changes.csv">electrical change register</a>.</p>
+  </section>
+
+  <section id="materials">
+    <h2>One-kit materials and open costs</h2>
+    <p>On 29 December 2026, listed stock covered <strong>200 of 261 articles</strong>. The fitted share was <strong>$2,721.69</strong> plus $15.43 in cutting allowance. The estimate for the listed pack sizes totals <strong>$5,791.04</strong>, including $3,053.92 of excess stock. The full cost remains unknown. Fitted materials already exceed the $2,000 goal. Review the 61 article gaps and the 38 unpriced work or delivery lots. The shop wire route is an alternative.</p>
+    <p><a href="Purchasing.xlsx">Editable workbook</a> · <a href="physical/Purchasing/README.html">Cost basis</a> · <a href="physical/Purchasing/Register.csv">Article register</a> · <a href="physical/Purchasing/Gaps.csv">Price and stock gaps</a> · <a href="physical/Purchasing/Scopes.csv">Shop scopes</a></p>
+    <p>Underlying bills overlap. Follow the <a href="physical/Review/README.html#one-kit-material-boundary">counting rules</a> before combining <a href="physical/Station/Purchase.csv">Station</a>, <a href="physical/Harness/Purchase.csv">Harness</a>, <a href="physical/Load/BOM.csv">Load</a>, <a href="physical/Case/BOM.csv">Case</a> and PCB populations.</p>
+  </section>
+
+  <section id="files">
+    <h2>Use the files offline</h2>
+    <p>Extract the entire ZIP and open <strong>Start.html</strong> in a browser. The interactive viewer uses WebGL 2 and built-in gzip support. The illustrated guides and still views work without WebGL. Review changes in a copy before editing a model or recalculating the workbook.</p>
+    <p>Supplier and issue links marked ↗ need internet access. Entries marked <em>Git source</em> refer to background evidence in the full checkout. Native files and original Markdown retain their repository paths. Replaying generation and historical tests requires full Git history and the listed tools.</p>
+    <p><a href="README.html">Project overview</a> · <a href="physical/Package/README.html">Verification and provenance</a> · <a href="index.html">All files</a> · <a href="SHA256SUMS">SHA-256 manifest</a> · <a href="#top">Back to top</a></p>
+  </section>
+</main>
