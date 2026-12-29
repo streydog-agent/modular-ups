@@ -384,7 +384,7 @@ title(Cuts,"Wire blanks for the shop quote",
 put(Cuts,"B5","Kits");
 formula(Cuts,"C5","=Parts!$C$5");meta.direct.push("Cuts!C5");
 num(Cuts,"C5",int);face(Cuts,"C5",{bold:true,color:green});
-note(Cuts,"D5","Quote trial blanks from continuous stock. Integral leads and alternate postures are excluded. All lengths are in millimeters.");
+note(Cuts,"D5","Quote continuous trial blanks. Exclude integral leads and alternate postures. Lengths are in mm.");
 section(Cuts,6,"One-kit cut schedule","B","I");
 section(Cuts,6,"This run","J","K",true);
 section(Cuts,6,"Connection and record","L","M");
