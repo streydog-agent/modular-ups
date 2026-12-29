@@ -4,7 +4,7 @@ from datum import *
 from sources import imported,targets
 from loom import packed,deployed,bundle
 from clamp import jaw,blind
-from pan import bowl,lid,shelf
+from pan import bowl,lid,shelf,ROOT
 
 
 def box(r):
@@ -92,8 +92,8 @@ def travel():
     assert not issues,issues
     assert pan.check()==([],[])
     print('Rigid body',dim(pan.shape))
-    assert dim(pan.shape)==(0.,0.,0.,L,D,H)
-    assert 430.*358.*128.<20.e6
+    assert dim(pan.shape)==(0.,0.,ROOT,L,D,H)
+    assert (L+3.)*(D+3.)*(H-ROOT+3.)<20.e6
     assert 427.*358.*131.>20.e6
     print('Historical rejected +1 Z',427.*358.*131./1.e6,'L')
 

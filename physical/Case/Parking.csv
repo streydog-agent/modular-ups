@@ -1,0 +1,14 @@
+HandledUnit,X0,Y0,X1,Y1,Z0,ReturnedTo,Components,Status
+S01_InletGuard,29.5,16.5,79.5,55.5,1.7,Station 1 · inlet,S01_InletGuard,HOLD
+S01_LeadGuard,83.5,18.0,110.5,48.0,1.7,Lead 1 · plug,S01_LeadGuard,HOLD
+S01_JawBlindP,33.0,164.5,61.0,198.5,1.7,Lead 1 · red jaw,S01_JawBlindP,HOLD
+S01_JawBlindN,71.0,164.5,99.0,198.5,1.7,Lead 1 · return jaw,S01_JawBlindN,HOLD
+S02_InletGuard,155.5,16.5,205.5,55.5,1.7,Station 2 · inlet,S02_InletGuard,HOLD
+S02_LeadGuard,209.5,18.0,236.5,48.0,1.7,Lead 2 · plug,S02_LeadGuard,HOLD
+S02_JawBlindP,159.0,164.5,187.0,198.5,1.7,Lead 2 · red jaw,S02_JawBlindP,HOLD
+S02_JawBlindN,197.0,164.5,225.0,198.5,1.7,Lead 2 · return jaw,S02_JawBlindN,HOLD
+S03_InletGuard,281.5,16.5,331.5,55.5,1.7,Station 3 · inlet,S03_InletGuard,HOLD
+S03_LeadGuard,335.5,18.0,362.5,48.0,1.7,Lead 3 · plug,S03_LeadGuard,HOLD
+S03_JawBlindP,285.0,164.5,313.0,198.5,1.7,Lead 3 · red jaw,S03_JawBlindP,HOLD
+S03_JawBlindN,323.0,164.5,351.0,198.5,1.7,Lead 3 · return jaw,S03_JawBlindN,HOLD
+Ends,30.0,66.5,116.0,158.0,1.7,Split pair · S01 A and load INV,L01_LoadParking Paired_Aguard Paired_Aguardlock Paired_INVguard Paired_INVrear,HOLD

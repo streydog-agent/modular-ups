@@ -113,11 +113,15 @@ def targets(state):
                 target=tr()
                 layer='Stations' if r['Instance'].startswith('S0') else 'Inverter'
             elif parent=='UnusedCovers':
-                target,layer=tr((45.,-45.,0.)),'Park'
+                target,layer=Frame(V(117.,-12.,13.4),Z,Y,-X),'Park'
             else:
                 assert '_OffRow_' in parent
                 i=int(parent[2])-1
-                target,layer=tr((70.*i+105.,10.,-60.)) if parent.endswith('InletGuard') else tr((70.*i+110.,62.,18.)),'Park'
+                if parent.endswith('InletGuard'):
+                    target=Frame(V(16.5+126.*i,124.85,87.85),X,-Y,-Z)
+                else:
+                    target=Frame(V(103.+126.*i,-56.,8.15),-Z,Y,X)
+                layer='Park'
         yield r['Instance'],r['Component'],target.at(local),layer
 
 

@@ -88,6 +88,7 @@ def meshes(key):
         g.loops.foreach_set('vertex_index',b.astype(np.int32).ravel())
         g.polygons.add(len(b))
         g.polygons.foreach_set('loop_start',np.arange(0,b.size,3,dtype=np.int32))
+        g.polygons.foreach_set('use_smooth',np.zeros(len(b),dtype=bool))
         g.update(calc_edges=True)
         g.materials.append(material(c,desc))
         result.append(g)
@@ -104,9 +105,9 @@ def pose(x):
 
 
 def offset(label,component,layer):
-    if layer=='Park':
+    if layer in ('Park','Internal'):
         return
-    if layer=='Lid' and VIEW!='Closed':
+    if layer=='Lid' and VIEW not in ('Closed','Exploded'):
         return
     if VIEW in ('Lower','Front') and layer in ('Leads','Tray'):
         return
@@ -114,17 +115,22 @@ def offset(label,component,layer):
         return
     if VIEW in ('Upper','Detail') and layer not in ('Leads','Tray'):
         return
-    if VIEW=='Closed' and layer not in ('Base','Lid'):
+    if VIEW=='Exploded':
+        if layer in ('Leads','Tray'):
+            return (0.,60.,270.)
+        if layer=='Lid':
+            return (0.,120.,590.)
+    if VIEW=='Reach' and layer=='Inverter':
         return
     if VIEW=='Split' and layer in ('Tray','Leads'):
-        return (450.,0.,-89.95)
+        return (450.,0.,-87.30)
     if VIEW in ('Upper','Detail'):
-        return (0.,0.,-89.95)
+        return (0.,0.,-85.70)
     return (0.,0.,0.)
 
 
 books=json.loads((FOLDER/'Views.json').read_text())
-state='Deployed' if VIEW in ('Deployed','Use') else 'Packed'
+state='Deployed' if VIEW in ('Deployed','Use','Reach') else 'Packed'
 bodies=[]
 for label,k,f,layer in books[state]:
     shift=offset(label,k,layer)
@@ -139,7 +145,8 @@ for label,k,f,layer in books[state]:
 
 # The view extents are measured from the transformed triangles.
 directions={
-    'Split':(-.06,-.73,1.38),'Deployed':(.16,-1.,1.80),
+    'Split':(-.06,-.73,1.38),'Deployed':(-.5,-1.,1.35),
+    'Reach':(.16,-1.,1.20),'Exploded':(.12,-1.,.80),'Packed':(.22,-.90,1.35),
     'Use':(.36,-1.,.76),'Front':(.3,-1.,.52),
     'Lower':(.09,-.6,1.42),'Upper':(.16,-.66,1.55),
     'Closed':(.66,-1.,.74),'Detail':(.47,-1.,.91)
@@ -171,7 +178,8 @@ scene.render.resolution_y=2*round(WIDTH*h/w/2)
 scene.render.resolution_percentage=100
 scene.render.filepath=str(OUT)
 
-bpy.ops.mesh.primitive_plane_add(size=30000.,location=(0.,0.,-.1))
+level=-1.7 if VIEW in ('Closed','Packed','Split','Lower','Exploded') else -.1
+bpy.ops.mesh.primitive_plane_add(size=30000.,location=(0.,0.,level))
 floor=bpy.context.object
 floor.data.materials.append(material('D8DEDF','studio base'))
 

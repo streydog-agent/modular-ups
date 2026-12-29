@@ -39,7 +39,7 @@ def future(land):
     if land.owner=='LoadAdapter':
         if delivered(land.owner):
             return posed(land.owner).shape
-        if land.upper:
+        if land.upper or int(land.name[-1]) in OUTER:
             return head(land)
         return None
     s=posed(land.owner).items[land.part].shape
@@ -113,7 +113,7 @@ def legs():
             print(item.name,'Upright',clearance(item.name,support,contexts,(item.part,)))
             print(item.name,'Cord',clearance(item.name,support,('LoadStored',),margin=25.))
             print(item.name,'Deployed',clearance(item.name,shift(support,-196.*X),('LoadExpanded',)))
-        elif item.pin:
+        elif item.pin or item.owner=='LoadAdapter':
             support=head(item)
             support.check(True)
             print(item.name,'head',clearance(item.name,support,contexts,('QLid',)),flush=True)

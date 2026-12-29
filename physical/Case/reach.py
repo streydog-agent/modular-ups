@@ -21,12 +21,21 @@ def bench(j):
 
 def fixture(d=10.):
     m=Model('Fixture','Reference only • no approved battery')
-    m.add('Stand','Dry mechanical witness • omitted from travel case',block(*STAND),
-          '9CAEB2','air','gauge','EXCLUDE',role='fixture')
+    def add(name,label,shape,color):
+        m.add(name,label,shape,color,'dry fixture','gauge','EXCLUDE',role='fixture')
+    add('Stand','Dry witness • excluded',roundrect(-58.,-85.,.50,116.,170.,6.,6.),SEAL)
+    add('Deck','Reference • seating face',roundrect(-58.,-32.,103.,116.,64.,11.,5.),'94B0B3')
     for i in (0,1):
-        m.add('Rod'+str(i),'Smooth round post gauge',
-              cyl(d,(-36. if i else 36.,0.,114.),16.*Z),TIN,'air','gauge',
-              'EXCLUDE',role='fixture')
+        x=-36. if i else 36.
+        add('Column'+str(i),'Insulating stem',cyl(25.,(x,0.,6.5),96.5*Z),'D8E3DC')
+        add('Seat'+str(i),'Gauge protector',cyl(35.,(x,0.,6.5),4.*Z).cut(cyl(25.,(x,0.,6.5),4.*Z)),SEAL)
+        add('Rod'+str(i),'Smooth round post gauge',cyl(d,(x,0.,114.),16.*Z),TIN)
+        add('Mark'+str(i),'Polarity witness',roundrect(x-10.,-68.,6.5,20.,20.,1.,2.),
+            RED if not i else BLACK)
+        glyph=block(x-6.,-59.,7.5,x+6.,-57.,8.)
+        if not i:
+            glyph=union(glyph,block(x-1.,-64.,7.5,x+1.,-52.,8.))
+        add('Sign'+str(i),'Polarity',glyph,WHITE)
     return m
 
 

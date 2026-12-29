@@ -4,27 +4,36 @@ from sources import targets
 from loom import packed,deployed,bundle
 from clamp import jaw,blind
 from pan import bowl,lid,shelf
+from reach import fixture as stand,bench
+from breakout import breakout,mouth
+from nests import cradles
 
 
 def tab(state):
     initial=state=='Packed'
     for item,k,f,layer in targets(state):
         if layer=='Park':
-            f=tr((620.,270.,0.)).at(f)
+            f=tr((620.,270.,2.1)).at(f)
         yield item,k,f,layer
-    hold=tr() if initial else tr((620.,270.,0.))
+    hold=tr() if initial else tr((620.,270.,2.1))
     for key,layer in (('Base','Base'),('Roof','Lid'),('Shelf','Tray')):
         yield key,key,hold,layer if initial else 'Park'
     for j in range(3):
         orig=lane(j) if initial else tr(126.*j*X)
         tag='S0'+str(j+1)+'_'
+        yield tag+'Retention','Seats',lane(j) if initial else hold.at(lane(j)),'Tray' if initial else 'Park'
+        if not initial:
+            yield tag+'Witness','Fixture',bench(j),'Fixture'
         for i,pole in enumerate('PN'):
             u=packed(i) if initial else deployed(i,j)
             f=orig.at(u.frame())
             name=state+pole+('' if initial else str(j+1))
             yield tag+'Cable'+pole,name,orig,'Leads'
             yield tag+'Jaw'+pole,'Jaw'+pole,f,'Leads'
-            g=f if initial else hold.at(tr((20.+60.*j+25.*i,70.,13.25)))
+            lead=orig.at(PACK_PLUG if initial else boot())
+            yield tag+'Grip'+pole,'Fanout'+pole,lead,'Internal'
+            yield tag+'Heel'+pole,'Heel'+state+pole,f,'Internal'
+            g=f if initial else hold.at(tr((-53.+38.*i+126.*j,171.,14.95)))
             yield tag+'JawBlind'+pole,'JawBlind',g,'Leads' if initial else 'Park'
 
 
@@ -33,10 +42,15 @@ def poses():
 
 
 def parts(cores=False):
-    for m in (bowl(),lid(),shelf(),jaw(0),jaw(1),blind()):
+    for m in (bowl(),lid(),shelf(),jaw(0),jaw(1),blind(),stand(),cradles()):
         yield m
+    if cores:
+        for i in (0,1):
+            yield breakout(i)[0]
     for state in ('Packed','Deployed'):
         for i in (0,1):
+            if cores:
+                yield mouth(i,state)[0]
             for j in ((1,) if state=='Packed' else range(3)):
                 yield bundle(state,i,cores=cores,j=j)[0]
 

@@ -46,6 +46,11 @@ def angle(dx,dy):
     return degrees(atan2(dy,dx))
 
 
+# Additional opposite edge bearing strips. A frame wall or section of
+# equivalent stiffness can occupy the stock. Protect the entire driver path.
+OUTER={3:(-21.90,65.20,7.50,9.),4:(-19.00,190.,10.,10.)}
+
+
 def lands():
     # OEM post, switchgear dead front and two adapter frame beams.
     q=angle(-25.5,91.)
@@ -57,7 +62,10 @@ def lands():
         yield add('OEM'+str(i),'LoadOEM','ShoeBar'+str(i),x,y,86.50,12.,6.,18.,26.,50.,kind,rot)
     for i,(y,seat) in enumerate(((125.,'Round'),(171.,'Slot')),1):
         yield add('Dock'+str(i),'LoadAdapter','Frame head '+str(i),-79.50,y,86.50,
-                  18.,9.,22.,30.,65.,seat,90. if i==2 else 0.)
+                  18.,9.,11.,15.,65.,seat,90. if i==2 else 0.)
+    for i,(x,y,w,h) in OUTER.items():
+        yield add('Dock'+str(i),'LoadAdapter','Frame head '+str(i),x,y,86.5,w-2.,h-2.,11.,15.,65.)
+        yield add('Base'+str(i),'LoadAdapter','Frame sole '+str(i),x,y,.5,w-2.,h-2.,11.,15.,100.)
     for i,(x,y,kind,rot) in enumerate(((-399.8,100.,'Flat',0.),(-371.50,90.,'Round',0.),
                                       (-397.,181.,'Slot',q),(-368.7,152.,'Flat',0.)),1):
         yield add('QF'+str(i),'LoadBranch','QLid',x,y,86.40,5.5 if kind=='Flat' else 8.,
@@ -69,7 +77,7 @@ def lands():
                   36.,52.,130.)
     for i,y in enumerate((125.,171.),1):
         yield add('Base'+str(i),'LoadAdapter','Dock reserved landing',-79.50,y,.5,
-                  19.,19.,22.,30.,100.)
+                  19.,19.,11.,15.,100.)
     for i,(x,y) in enumerate(((-398.7,89.),(-369.6,89.),(-398.7,165.),(-369.6,165.)),1):
         yield add('Rim'+str(i),'LoadBranch','QFloor',x,y,.50,5.5,42.,11.,17.,65.)
     for i,x in enumerate((8.15,117.85)):
@@ -118,7 +126,14 @@ def yoke(i):
     return bore(s,recess(item)) if item.pin else s
 
 
+def post(item):
+    x,y,w,d=OUTER[int(item.name[-1])]
+    return (x-w/2.,y-d/2.,.5,x+w/2.,y+d/2.,86.5)
+
+
 def head(item):
+    if item.owner=='LoadAdapter' and not item.pin:
+        return block(*post(item))
     assert item.owner in ('LoadAdapter','LoadBranch') and item.pin
     p=V(item.local)
     if item.owner=='LoadAdapter':
@@ -157,7 +172,10 @@ def table(directory):
                 p=V(item.local)
                 w.writerow([item.name,item.owner,'QLid',p.x-4.25,p.y-4.25,81.,p.x+4.25,p.y+4.25,86.4,
                      'Round OD8.50','Close boss flush into lid and subtract locator','HOLD'])
-            if item.owner=='LoadAdapter':
+            if item.owner=='LoadAdapter' and item.upper and not item.pin:
+                w.writerow([item.name,item.owner,item.part,*post(item),'Flat post',
+                            'Two flat lands linked by structural frame, preserve tool path','HOLD'])
+            if item.owner=='LoadAdapter' and item.pin:
                 w.writerow([item.name,item.owner,item.part,-90.,item.y-6.,80.,-69.,item.y+6.,86.5,
                      'Head','Integral with frame and subtract locator','HOLD'])
 
