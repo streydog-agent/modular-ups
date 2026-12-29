@@ -130,8 +130,9 @@ def faces(b,views):
         table(b,x+132,118,[('Centre',20),('X',21),('Z',17)],data,7.6,8.9)
         yy=b.wrap(x+132,81.,59.,note,10.,5.)
         assert yy>26.,yy
-    b.line(210,22,210,255,LINE,.20)
-    b.text(14,20,'Check the casing overhang, fastener projection, wire clearance and external recirculation. See Cooling.md for the installed apertures and test limits.',10.4,'Plain',DEEP)
+    b.line(210,30,210,255,LINE,.20)
+    b.text(14,24,'Before closing, hold each M3 nut with a flat toward the fan axis and turn only MP-121. No socket. See Manufacture.md for the counterhold.',10.4,'Plain',DEEP)
+    b.text(14,17.5,'Check the casing overhang, fastener projection, wire clearance and external recirculation. See Cooling.md for the installed apertures and test limits.',10.4,'Plain',DEEP)
     b.end('Datum views from the native panel solids   /   Check controlled ST-03, ST-04 and ST-07 stock drawings   /   Do not scale')
 
 
@@ -374,7 +375,7 @@ def mates(b):
     y=section(b,219,y,187,'B','Secure both bridges at each joint',
         'Bridge centres Y87.50 and 159.50. Both captive M3 screw axes lie 5.10 either side of the joint. Use 2 AF from above. Require full seating, free release and retention. The nominal check gives 2.88 engagement and 3.28 lift.',5.15,10.35)
     y=section(b,219,y,187,'C','Prove the assignments separately',
-        'NC in this table means no contact. S11 and S12 are blind on A. B sends Y and Z only to the matching cap. Keep C1 and C4 blind there. The A-side D1 and D2 blanks at Y172, Z66 and 78 isolate J9191 and J9192. Confirm latch, contact wipe and switch timing.',5.15,10.35)
+        'NC in this table means no contact. S11 and S12 are blind on A. B sends Y and Z only to the matching cap. Keep C1 and C4 blind there. Fit MP-064 at D1 and D2 on A. The blanks end at X0.80, Y172, Z66 and 78 facing J9191 and J9192. Confirm latch, contact wipe and switch timing.',5.15,10.35)
     assert y>10.,y
     b.end('Same coordinates on both sides of the interface   /   A technician facing the opposite side will see the order reversed')
 
@@ -400,7 +401,7 @@ def key(b):
     y=section(b,14,71,189,'1','Trap and protect the two resistors',
         'Use one wire per cup or crimp. Trial crimp strip is 2.70. Seal each 2.80 R1801 overlap individually. At each clock cup allow 6.40 exposed end for the separate R1802 branch and cup. Check strain, insulation, cure and keying. C1 and C4 stay dielectric.')
     assert y>24.,y
-    b.note(14,22,'Charge 207 rough total once   /   Orange and blue per Harness/Blanks.csv')
+    b.note(14,22,'207 rough, 211 upper once   /   Orange and blue per Harness/Blanks.csv')
     y=section(b,214,120,192,'2','Set the master and grade each receiver',
         'Keep both M3 × 0.50 cams at 1.02 inward from the mating plane. Check S9671 at Y179.05 Z66 and S9673 at Y179.05 Z78. Fit a separate captive Ø2.92 grade disc per switch. Check the 0.58 stroke against 0.73 available. Preserve interchangeability.')
     y=section(b,214,y,192,'3','Close B and witness both roles',

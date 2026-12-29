@@ -93,6 +93,8 @@ def order(write=False):
         for c in copies[code]:charge(c['Part'],*units(c))
         keys=r['DistinctNames']
         label,form,mult,unit,note=blanks(r)
+        if code=='MP-064':
+            note+='. Quote dielectric bond and primer separately per Manufacture.md'
         material=r['Material']
         raw.append([code,r['Process'],material,form,unit,mult,q,d,trim((q+d)*D(str(mult))),keys,note,HOLD])
         source=stock[material]['Specification']
@@ -153,12 +155,12 @@ def order(write=False):
                 wire=keywires.pop(a['Piece'])
                 assert a['Stock']=='6712' and a['Qty']=='1' and a['A']==wire['Crimp']
                 assert a['Installed_mm']==wire['NominalCut_mm'] and a['Color'] in ('Orange','Blue')
-                cuts[a['Color']].append(a['Rough_mm'])
+                cuts[a['Color']].append(D(a['Rough_mm'])+D(a['PlusMinus_mm']))
             assert not keywires and q==D('153.163') and d==0
-            length=sum(D(v) for sizes in cuts.values() for v in sizes)
-            form='Orange '+' + '.join(cuts['Orange'])+', blue '+' + '.join(cuts['Blue'])
+            length=sum(map(sum,cuts.values()))
+            form=f"Orange {trim(sum(cuts['Orange']))}, blue {trim(sum(cuts['Blue']))}"
             add('Wire','Alpha Wire 6712','24 AWG EcoWire',form,'mm',length,d,part,
-                f'Includes trim in Harness/Blanks.csv. Developed {q} per KeyHarness.csv. Count once')
+                f'Includes trim and upper cut tolerance in Harness/Blanks.csv. Developed {q} per KeyHarness.csv. Count once')
         else:
             assert code in ('By instance','Fittings.csv'),(part,code)
             continue

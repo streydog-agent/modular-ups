@@ -128,7 +128,7 @@ def count():
                 assert set(refs)=={'Cap/'+c['Net'] for c in cuts}
                 who='Station + Harness + Case'
                 length=sum(float(c['NominalCut_mm']) for c in cuts)
-                note=f'Cap includes {length:.3f} nominal of 168 scheduled. Rough stock 207 in Harness/Blanks.csv. Count once'
+                note=f'Cap includes {length:.3f} nominal of 168 scheduled. Rough 207 nominal, 211 upper in Purchase.csv. Count once'
             else:
                 assert not refs
         elif key in SPECIAL:

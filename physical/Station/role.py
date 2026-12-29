@@ -78,11 +78,13 @@ def watchers(m,lid=None):
     for i,z in enumerate((66.,78.)):
         if lid is not None:
             lid.drill('Target dielectric','wall',(1.,172.,z),X,4.55)
-        tip=union(cyl(4.50,(0.,172.,z),2.35*X),
+        # LD-06 reaches +0.34 beyond the two flush inverter lands.
+        # Stop 0.46 short of that bezel. Keep the full bore and flange.
+        tip=union(cyl(4.50,(.80,172.,z),1.55*X),
                   cyl(6.2,(2.2,172.,z),1.0*X))
         m.add('APlug'+str(i+1),'A • insulating witness '+str(i+1),tip,
               WHITE,'unfilled PEEK',TURN,'ST-Blank',
-              note='Bond back flange to wall. Flush at X0. No conductor.')
+              note='Bond back flange to wall. End at X0.80. No conductor.')
 
 
 def cams(m):

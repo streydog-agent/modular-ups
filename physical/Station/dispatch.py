@@ -102,7 +102,7 @@ def read_step(stp,shapes,*,report=False):
     return model
 
 
-def step_out(parts,save):
+def step_out(parts,save,renew=CORE_LIST):
     declared=FOLDER/'StationParts.csv'
     if save:
         declared.write_text(manifest(parts))
@@ -115,7 +115,7 @@ def step_out(parts,save):
         for name,m in parts.items():
             path=FOLDER/(name+'.step.gz')
             tmp=Path(d)/(name+'.step')
-            if save:
+            if save and name in renew:
                 m.export(tmp)
                 path.write_bytes(gzip.compress(tmp.read_bytes(),compresslevel=6,mtime=0))
             unzip(path,tmp)
@@ -153,4 +153,5 @@ if __name__=='__main__':
     if '--check' in sys.argv:
         verify()
     else:
-        step_out(inventory(),'--write' in sys.argv)
+        step_out(inventory(),'--write' in sys.argv,
+                 ('Station',) if '--station-only' in sys.argv else CORE_LIST)

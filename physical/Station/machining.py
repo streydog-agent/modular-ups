@@ -86,7 +86,7 @@ CHECKS={
     61:'AF5.40 × 35.75 high. M2.5 male at base, M2.5 tapped 6.20 envelope at top. Check thread lengths separately.',
     62:'Ø1.25 pin. Inspect after staking. Confirm free movement through the entire 162.5° swing and no loose pin end.',
     63:'M1.6 × 0.35. Trial fit with the split retainer. Gauge the slot using the 0.43 blade. Leave both blind wells intact.',
-    64:'Flush front blank at X0. Seat flange against the back wall and bond. The two positions carry no conductors.',
+    64:'Ø4.50 × 1.40 nose from X0.80. Ø6.20 × 1.00 flange. Bond inside ST-02. Keep LD-06 clear. No conductor.',
     65:'M2 × 0.40. Fit a captive stem and clip in each ear. Keep both installed axes vertical in station coordinates.',
     66:'Ø0.90 pilot into the Ø0.91 bore. Set the insulated tip against the measured lever. Verify release before bonding.',
     67:'Tapped lock-seat insert. M2 × 0.40. Check captive tip travel. Protect the two independent switch levers.',

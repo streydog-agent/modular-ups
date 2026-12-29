@@ -321,8 +321,8 @@ Station,Frame,RoleMount2,DIN 7991 M2 x 6,Position • cheek M2,304 SS,supplier,1
 Station,Frame,RoleMount3,DIN 7991 M2 x 6,Position • cheek M2,304 SS,supplier,1,23.8256,118.96,188.0,60.2,124.96,192.0,64.2,9CA9B1,,,,HOLD
 Station,Frame,RoleMount4,DIN 7991 M2 x 6,Position • cheek M2,304 SS,supplier,1,23.8256,118.96,188.0,78.8,124.96,192.0,82.8,9CA9B1,,,,HOLD
 Station,Frame,RoleStand,ST-Role-stand,B • channel for two role proofs,PPS-GF40,machine,1,3251.0586,114.5,169.6,59.45,123.8,192.25,83.0,345169,,,,HOLD
-Station,Frame,APlug1,ST-Blank,A • insulating witness 1,unfilled PEEK,turn,1,65.1802,0.0,168.9,62.9,3.2,175.1,69.1,E2E7DD,,,Bond back flange to wall. Flush at X0. No conductor.,HOLD
-Station,Frame,APlug2,ST-Blank,A • insulating witness 2,unfilled PEEK,turn,1,65.1802,0.0,168.9,74.9,3.2,175.1,81.1,E2E7DD,,,Bond back flange to wall. Flush at X0. No conductor.,HOLD
+Station,Frame,APlug1,ST-Blank,A • insulating witness 1,unfilled PEEK,turn,1,52.4567,0.8,168.9,62.9,3.2,175.1,69.1,E2E7DD,,,Bond back flange to wall. End at X0.80. No conductor.,HOLD
+Station,Frame,APlug2,ST-Blank,A • insulating witness 2,unfilled PEEK,turn,1,52.4567,0.8,168.9,74.9,3.2,175.1,81.1,E2E7DD,,,Bond back flange to wall. End at X0.80. No conductor.,HOLD
 Station,Frame,S96720FixWasher,DIN 433 M2,D2F • M2 plain washer,304 SS,supplier,1,3.6309,70.8,21.0,71.75,71.1,25.5,76.25,CBCFD3,,,,HOLD
 Station,Frame,S96720FixBolt,DIN 912 M2 x 8,D2F • socket M2 × 8.0,A2-70,supplier,1,45.1845,68.8,21.35,72.1,78.8,25.15,75.9,9CA9B1,,,Set to .08 to .10 Nm on washer after jigging. Check full usable engagement.,HOLD
 Station,Frame,S96720FixSeat,ST-D2F-insert-3.3,D2F • thread insert 3.3,17-4 PH H900,turn,1,21.7712,76.9,21.1,71.85,80.2,25.4,76.15,CBCFD3,,,"Captive press bush. Face toward switch. Qualify pull, spin and grip before fitting.",HOLD

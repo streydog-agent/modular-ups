@@ -77,7 +77,7 @@ def check_sweep(group,src,screen):
     return [group,'drop',total,solids,tests,0,'Continuous Z',HOLD]
 
 
-def tool_lines(body,screen):
+def tool_lines(body,variants):
     """All final screws approach in outside half spaces, normal to a skin.
 
     Include the entire swept buried shank and head near the driver end in
@@ -113,6 +113,8 @@ def tool_lines(body,screen):
     # The tool shoulder never enters the exterior skin. For the first
     # .04 mm the screw head already occupies the entire approach cylinder.
     masks=[(k,bounds(s.shape),s.shape) for k,s in body.items.items()]
+    for model in variants:
+        masks.extend((k,bounds(s.shape),s.shape) for k,s in model.items.items())
     for name,tool in outside.items.items():
         a=bounds(tool.shape)
         for key,box,part in masks:
@@ -145,7 +147,8 @@ def gaps(body):
             ('Comb to seat backer',rear,'End of drop')]
 
 
-def loading(body,loom,save=False,full=True):
+def loading(parts,loom,save=False,full=True):
+    body=parts['Station']
     table=[['Group','Stage','Entries','Solids','Tests','Positive_mm3','Scope','State']]
     fixed=Model('Fixed')
     sweep=Model('Cassette')
@@ -161,9 +164,18 @@ def loading(body,loom,save=False,full=True):
     budgets=Model('PCB maximum').merge(board_budget('Power')).merge(board_budget('Control')).merge(critical())
     for model in (sweep,loom,budgets):
         table.append(check_sweep(model.name,((k,p.shape) for k,p in model.items.items()),screen))
+    # The cassette row covers the common body only. Test both mutually
+    # exclusive positions of every selector separately against the same tray.
+    variants=[]
+    for name,n in (('Member',2),('Pilot',2),('VacantRole',6),('EndRole',6),
+                   ('Engaged',2),('Disengaged',2)):
+        model=parts[name]
+        assert len(model.items)==n
+        check_sweep(name,((k,p.shape) for k,p in model.items.items()),screen)
+        variants.append(model)
     for ref,gap,detail in gaps(body):
         print(ref,round(gap,4),detail,flush=True)
-    toolpaths=tool_lines(body,screen)
+    toolpaths=tool_lines(body,variants)
     if full:
         for board in ('Power','Control'):
             shape=native(board)
@@ -175,6 +187,6 @@ def loading(body,loom,save=False,full=True):
 
 
 if __name__=='__main__':
-    from station import body
+    from station import inventory
     from wired import installed
-    loading(body(),installed(),'--write' in sys.argv)
+    loading(inventory(),installed(),'--write' in sys.argv)

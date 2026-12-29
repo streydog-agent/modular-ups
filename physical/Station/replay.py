@@ -21,7 +21,7 @@ def replay():
     elapsed('Occupied boards')
     wired.check(parts)
     elapsed('Loom')
-    loading.loading(parts['Station'],wired.installed())
+    loading.loading(parts,wired.installed())
     elapsed('Insertion')
     supportcheck.loads(supportcheck.support(parts['Station'],native('Power')))
     elapsed('Supports')

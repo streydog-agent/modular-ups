@@ -9,7 +9,7 @@ from tubes import Part, V
 from solid import Y, bore, bounds, cyl, ring, union
 
 EX = ST / 'Exchange'
-STAMP = '8c41791eb2611b7233264098a027ce2259be2f8e689ba68baeb1a3d56d2a0c5c'
+STAMP = 'a2760cbe37d4811eea360da64ec0eeccc4b3357ccee2ac4a37e696f3deb2d8d5'
 BEFORE = '1bbeef44b924b7a98d8585ffcbf91018b3d0e07b6a0ab3a13d94754b19e8525e'
 
 
