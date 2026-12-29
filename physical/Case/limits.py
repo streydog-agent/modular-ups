@@ -85,7 +85,7 @@ def fasteners():
     # recovery increments. The pilot taper captures a positive offset.
     fit=rows(HERE/'BearingFit.csv')
     both=[max(float(r['ShimPlusRecovery_mm']) for r in fit
-              if (r['Ref'].startswith(('QF','OEM','Dock')) or '_Top' in r['Ref'])==upper)
+              if (r['Ref'].startswith(('OEM','Dock')) or '_Top' in r['Ref'])==upper)
           for upper in (False,True)]
     pilot=(WALL_BORE-MOUTH)/2.-(AXIS_Z-SEAT_Z)
     mismatch=sum(both)+2.*.04+.10-pilot

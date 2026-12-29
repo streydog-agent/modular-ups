@@ -1,11 +1,9 @@
-"""Check load-side features in the current source and any pending request.
+"""Check actual contact solids against the packed housings.
 
-Source geometry is never modified on disk. Empty reservations remain holds.
+Source geometry is never modified on disk.
 """
 from datum import *
 from sources import catalogue,targets,imported
-from supportfit import posed,delivered
-from bearings import yoke,head,recess,lands
 from pillows import support,edge_strips
 from transit import solids,check
 from gauge import frame_box,box,contained
@@ -42,8 +40,6 @@ def check_approach():
     # A top pilot withdraws from a constant-section bore in +Z.
     stock=list(catalogue())
     seen=set()
-    pending={key for key in ('LoadAdapter','LoadOEM','LoadBranch') if not delivered(key)}
-    pilots=[p for p in lands() if p.pin and p.owner in pending]
     guide_candidates=[]
     for label,kind,f,layer in targets('Packed'):
         if layer not in ('Stations','Inverter') or kind in ('Power','Control','Inverter'):
@@ -64,25 +60,10 @@ def check_approach():
             if not any(positive_overlap(cube,t) for t in b.values()):
                 continue
             a=f.apply(imported(kind).items[row['Instance']].shape)
-            if kind=='LoadBranch' and kind in pending and row['Instance']=='QLid':
-                for p in pilots:
-                    if p.owner==kind:
-                        a=bore(a,LOAD.apply(recess(p)))
             assert not check(tag,a,m,b),tag
             seen.add(tag)
     assert not guide_candidates,guide_candidates
-    for p in lands():
-        if p.owner not in pending or not p.upper:
-            continue
-        if p.owner=='LoadOEM':
-            s=yoke(int(p.name[-1]))
-        elif p.pin or p.owner=='LoadAdapter':
-            s=head(p)
-        else:
-            continue
-        assert not check(p.name,LOAD.apply(s),m,b)
     print('Broad-phase candidates against bearing solids',len(seen))
-    print('Load-side provisional geometry',sorted(pending))
     print('Station and Load vertical corridors after removing cassette verified')
 
 

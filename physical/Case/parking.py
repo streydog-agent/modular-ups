@@ -33,13 +33,13 @@ def mapping(directory):
     live={}
     count=0
     for ref,k,f,layer in tab('Deployed'):
-        if layer!='Park' or k in ('Base','Roof','Shelf','Seats'):
+        if layer!='Park' or k in ('Base','Roof','Shelf','Seats','Folded'):
             continue
         shape=blind().shape if k=='JawBlind' else imported(k).shape
         a=held.inverse().at(f).apply(shape)
         live[ref]=dim(a)
         count+=len(a.Solids)
-    assert count==53,count
+    assert count==57,count
     with (directory/'Parking.csv').open('w',newline='') as g:
         writer=csv.writer(g,lineterminator='\n')
         writer.writerow(['HandledUnit','X0','Y0','X1','Y1','Z0','ReturnedTo','Components','Status'])

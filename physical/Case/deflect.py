@@ -213,7 +213,7 @@ def check():
     for deck in (False,True):
         checks=list(centres(deck))
         assert abs(sum(mass for tag,t,x,y,mass in checks)+DESIGN['Deck']+DESIGN['Shell']-TOTAL)<1.e-6
-        assert abs(sum(t.press for tag,t,x,y,mass in checks)-400.)<1.e-6
+        assert abs(sum(t.press for tag,t,x,y,mass in checks)-372.)<1.e-6
         for step,eff in ((14.,.75),(8.,.75),(14.,0.)):
             model=Screen(deck,step,eff)
             for grav,press,scale in ((0.,'press',1.),(1.,'press',1.),(2.,'high',1.),

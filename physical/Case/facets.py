@@ -24,7 +24,7 @@ def register(path):
         if name in ('Power','Control') and (STATION/(name+'Colours.csv')).exists():
             src+=' '+digest(STATION/(name+'Colours.csv'))
         if p.suffix=='.gz':
-            src+=' '+digest(p.parent/(p.parent.parent.name+'Parts.csv'))
+            src+=' '+digest(p.parent/('Parts.csv' if name=='Harness' else p.parent.parent.name+'Parts.csv'))
         elif p.with_name('Parts.csv').is_file():
             src+=' '+digest(p.with_name('Parts.csv'))
         out=path/(name+'.tri')

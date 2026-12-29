@@ -10,6 +10,7 @@ def digest(path):
 
 
 def catalogue():
+    yield from rows(PHYSICAL/'Harness'/'Exchange'/'Parts.csv')
     for kind in ('Station','Load'):
         base=PHYSICAL/kind/'Exchange'
         yield from rows(base/(kind+'Parts.csv'))
@@ -27,6 +28,12 @@ def poses(state):
             if r['Posture']==state:
                 assert r['State']=='HOLD' and int(r['Quantity'])==1
                 out.append((r,(base/r['Path']).resolve()))
+                if r['Component']=='Station':
+                    # The Station exporter owns the wire exits. The external
+                    # harness register supplies the actual formed conductors.
+                    label=r['Instance'].split('_')[0]+'_Harness'
+                    h=dict(r,Instance=label,Component='Harness',Owner='Harness',Path='Harness.step.gz')
+                    out.append((h,PHYSICAL/'Harness'/'Exchange'/h['Path']))
     assert len(set(r['Instance'] for r,p in out))==len(out)
     return out
 
@@ -92,7 +99,7 @@ def imported(name):
         expected=[float(r[axis+k+'_mm']) for k in '01' for axis in 'XYZ']
         assert max(abs(t-u) for t,u in zip(expected,bounds(a)))<.001,(name,r['Instance'])
         m.add(r['Instance'],r['Description'],a,r['RGB'],r['Material'],r['Process'],r['Part'],
-              group=r['Group'],origin=r['Source'],role=r['Motion'],note=r['Note'])
+              group=r['Group'],origin=r.get('Source',''),role=r.get('Motion',''),note=r['Note'])
     return m
 
 
@@ -134,9 +141,10 @@ def check():
                 i=int(label[2])-1
                 expected=lane(i).at(PACK_PLUG) if state=='Packed' else boot(i)
                 assert max(abs(a-b) for a,b in zip(numbers(f),numbers(expected)))<1e-7
-        assert all(seen[k]==3 for k in ('Station','Power','Control','Plug','LeadGuard','InletGuard'))
+        assert all(seen[k]==3 for k in ('Station','Harness','Power','Control','Plug','LeadGuard','InletGuard'))
         assert all(seen[k]==1 for k in ('Cap','INV','Aguard','Aguardlock','INVlock','Aguardrear','INVrear','Pilot',
-                                             'LoadAdapter','LoadOEM','LoadBranch','LoadParking','Inverter','INVguard'))
+                                             'LoadAdapter','LoadOEM','LoadParking','Inverter','INVguard'))
+        assert seen['LoadStored' if state=='Packed' else 'LoadExpanded']==1
         assert seen['Member']==seen['stationlock']==2
         print(state,sum(seen.values()),'registered source components',flush=True)
     for name in files():

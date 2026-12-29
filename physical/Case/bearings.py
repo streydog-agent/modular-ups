@@ -1,6 +1,6 @@
 """Case restraint interface in millimetres. Split of ownership in Lands.csv.
 
-Load coordinates throughout proposed legs, bosses and lands. Do not add
+Load coordinates throughout OEM legs, dock pads and lands. Do not add
 alternative supports on the case side. One existing M5 thread per shoe.
 """
 from datum import *
@@ -46,40 +46,32 @@ def angle(dx,dy):
     return degrees(atan2(dy,dx))
 
 
-# Additional opposite edge bearing strips. A frame wall or section of
-# equivalent stiffness can occupy the stock. Protect the entire driver path.
+# Additional opposite edge bearing strips. Protect the entire driver path.
 OUTER={3:(-21.90,65.20,7.50,9.),4:(-19.00,190.,10.,10.)}
 
 
 def lands():
-    # OEM post, switchgear dead front and two adapter frame beams.
-    q=angle(-25.5,91.)
+    # OEM posts and two adapter frame beams.
     a=angle(147.75,81.70)
     def add(name,owner,part,x,y,z,w,d,lo,hi,test,seat='Flat',turn=0.):
         return Land(name,owner,part,x,y,z,w,d,(lo+hi)/2.,lo,hi,test,seat,turn)
     for i,(x,y,kind,rot) in enumerate(((-261.75,112.,'Round',0.),(-261.75,162.,'Flat',0.),
                                         (-114.,73.30,'Flat',0.),(-114.,193.70,'Slot',a)),1):
-        yield add('OEM'+str(i),'LoadOEM','ShoeBar'+str(i),x,y,86.50,12.,6.,18.,26.,50.,kind,rot)
+        yield add('OEM'+str(i),'LoadOEM','ShoeBar'+str(i),x,y,86.50,12.,6.,22.,26.,50.,kind,rot)
     for i,(y,seat) in enumerate(((125.,'Round'),(171.,'Slot')),1):
-        yield add('Dock'+str(i),'LoadAdapter','Frame head '+str(i),-79.50,y,86.50,
-                  18.,9.,11.,15.,65.,seat,90. if i==2 else 0.)
+        yield add('Dock'+str(i),'LoadAdapter','Dock'+str(i),-79.50,y,86.50,
+                  18.,9.,16.,20.,65.,seat,90. if i==2 else 0.)
     for i,(x,y,w,h) in OUTER.items():
-        yield add('Dock'+str(i),'LoadAdapter','Frame head '+str(i),x,y,86.5,w-2.,h-2.,11.,15.,65.)
-        yield add('Base'+str(i),'LoadAdapter','Frame sole '+str(i),x,y,.5,w-2.,h-2.,11.,15.,100.)
-    for i,(x,y,kind,rot) in enumerate(((-399.8,100.,'Flat',0.),(-371.50,90.,'Round',0.),
-                                      (-397.,181.,'Slot',q),(-368.7,152.,'Flat',0.)),1):
-        yield add('QF'+str(i),'LoadBranch','QLid',x,y,86.40,5.5 if kind=='Flat' else 8.,
-                  12.,11.,17.,35.,kind,rot)
+        yield add('Dock'+str(i),'LoadAdapter','Dock'+str(i),x,y,86.5,w-2.,h-2.,16.,20.,65.)
+        yield add('Base'+str(i),'LoadAdapter','Dock'+str(i),x,y,.5,w-2.,h-2.,16.,20.,100.)
     # Sole contact, including thickness of adhesive. Reactions include
     # distributed preload, excluding weight. Balance on the actual cold jig.
     for i,y in enumerate((105.5,163.5),1):
         yield add('Skid'+str(i),'LoadOEM','Foot'+str(i),-202.,y,.50,157.,9.50,
-                  36.,52.,130.)
+                  44.,52.,130.)
     for i,y in enumerate((125.,171.),1):
-        yield add('Base'+str(i),'LoadAdapter','Dock reserved landing',-79.50,y,.5,
-                  19.,19.,11.,15.,100.)
-    for i,(x,y) in enumerate(((-398.7,89.),(-369.6,89.),(-398.7,165.),(-369.6,165.)),1):
-        yield add('Rim'+str(i),'LoadBranch','QFloor',x,y,.50,5.5,42.,11.,17.,65.)
+        yield add('Base'+str(i),'LoadAdapter','Plinth',-79.50,y,.5,
+                  19.,19.,16.,20.,100.)
     for i,x in enumerate((8.15,117.85)):
         for j,y in enumerate((53.,187.)):
             n=str(2*i+j+1)
@@ -121,6 +113,7 @@ def yoke_stock(i):
 
 
 def yoke(i):
+    """Shared Load shoe geometry. Load owns the installed occurrences."""
     item=LOCS['OEM'+str(i)]
     s=union(*(block(*r) for r in yoke_stock(i)))
     return bore(s,recess(item)) if item.pin else s
@@ -132,14 +125,12 @@ def post(item):
 
 
 def head(item):
+    """Shared Load docking lands. Load owns the installed occurrences."""
     if item.owner=='LoadAdapter' and not item.pin:
         return block(*post(item))
-    assert item.owner in ('LoadAdapter','LoadBranch') and item.pin
+    assert item.owner=='LoadAdapter' and item.pin
     p=V(item.local)
-    if item.owner=='LoadAdapter':
-        stock=block(-90.,p.y-6.,80.,-69.,p.y+6.,86.50)
-    else:
-        stock=cyl(8.50,p,-5.40*Z)
+    stock=block(-90.,p.y-6.,80.,-69.,p.y+6.,86.50)
     return bore(stock,recess(item))
 
 
@@ -168,10 +159,6 @@ def table(directory):
                 w.writerow([key,'LoadOEM',LOCS[key].part,*[round(a,4) for a in r],
                          ['Leg','Arm','Head'][n],'Integral above LD-59 and subtract locator if marked','HOLD'])
         for item in lands():
-            if item.owner=='LoadBranch' and item.pin:
-                p=V(item.local)
-                w.writerow([item.name,item.owner,'QLid',p.x-4.25,p.y-4.25,81.,p.x+4.25,p.y+4.25,86.4,
-                     'Round OD8.50','Close boss flush into lid and subtract locator','HOLD'])
             if item.owner=='LoadAdapter' and item.upper and not item.pin:
                 w.writerow([item.name,item.owner,item.part,*post(item),'Flat post',
                             'Two flat lands linked by structural frame, preserve tool path','HOLD'])

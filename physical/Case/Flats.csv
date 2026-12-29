@@ -1,0 +1,77 @@
+Part,Qty,Material,Process,Width_mm,Height_mm,Gauge_mm,Area_mm2,Contours,Path,Note,State
+CK-Bed-0,1,PC V-0,die cut,419.0,205.6,0.5,86142.96637,1,Flats/CK-Bed-0.dxf,Face recesses 0.15 deep per Parking.csv before flush print.,HOLD
+CK-Bed-1,1,PC V-0,die cut,419.0,143.4,0.5,60081.16637,1,Flats/CK-Bed-1.dxf,Flat stock,HOLD
+CK-Bond,1,structural epoxy film,bond,418.0,349.0,0.1,145868.26548,1,Flats/CK-Bond.dxf,Cured thickness at assembly pressure.,HOLD
+CK-Boss,8,5052-H32,laser,13.0,13.0,1.2,88.55364,2,Flats/CK-Boss.dxf,D7.50 pilot. Match finish D8.50 in pan fixture.,HOLD
+CK-Cushion-12-6-1.45,2,FR dielectric VMQ,die cut,12.0,6.0,1.45,71.3798,1,Flats/CK-Cushion-12-6-1.45.dxf,Thickness shown compressed. Set free build individually per BearingFit.csv.,HOLD
+CK-Cushion-12-6-1.45-Hole,2,FR dielectric VMQ,die cut,12.0,6.0,1.45,58.49731,2,Flats/CK-Cushion-12-6-1.45-Hole.dxf,Thickness shown compressed. Set free build individually per BearingFit.csv.,HOLD
+CK-Cushion-157-9.5-0.8,2,FR dielectric VMQ,die cut,157.0,9.5,0.8,1490.8798,1,Flats/CK-Cushion-157-9.5-0.8.dxf,Thickness shown compressed. Set free build individually per BearingFit.csv.,HOLD
+CK-Cushion-18-9-1.45-Hole,2,FR dielectric VMQ,die cut,18.0,9.0,1.45,148.49731,2,Flats/CK-Cushion-18-9-1.45-Hole.dxf,Thickness shown compressed. Set free build individually per BearingFit.csv.,HOLD
+CK-Cushion-19-19-0.8,2,FR dielectric VMQ,die cut,19.0,19.0,0.8,360.3798,1,Flats/CK-Cushion-19-19-0.8.dxf,Thickness shown compressed. Set free build individually per BearingFit.csv.,HOLD
+CK-Cushion-5.5-7-0.8,1,FR dielectric VMQ,die cut,5.5,7.0,0.8,37.8798,1,Flats/CK-Cushion-5.5-7-0.8.dxf,Thickness shown compressed. Set free build individually per BearingFit.csv.,HOLD
+CK-Cushion-5.5-7-1.45,1,FR dielectric VMQ,die cut,5.5,7.0,1.45,37.8798,1,Flats/CK-Cushion-5.5-7-1.45.dxf,Thickness shown compressed. Set free build individually per BearingFit.csv.,HOLD
+CK-Cushion-7-12-0.8,12,FR dielectric VMQ,die cut,7.0,12.0,0.8,83.3798,1,Flats/CK-Cushion-7-12-0.8.dxf,Thickness shown compressed. Set free build individually per BearingFit.csv.,HOLD
+CK-Cushion-7-12-1.75,12,FR dielectric VMQ,die cut,7.0,12.0,1.75,83.3798,1,Flats/CK-Cushion-7-12-1.75.dxf,Thickness shown compressed. Set free build individually per BearingFit.csv.,HOLD
+CK-Cushion-8-8-0.8,1,FR dielectric VMQ,die cut,8.0,8.0,0.8,63.3798,1,Flats/CK-Cushion-8-8-0.8.dxf,Thickness shown compressed. Set free build individually per BearingFit.csv.,HOLD
+CK-Cushion-8-8-1.45,1,FR dielectric VMQ,die cut,8.0,8.0,1.45,63.3798,1,Flats/CK-Cushion-8-8-1.45.dxf,Thickness shown compressed. Set free build individually per BearingFit.csv.,HOLD
+CK-GripPad,2,PC V-0,laser,116.0,42.0,0.25,4868.56637,1,Flats/CK-GripPad.dxf,Flat stock,HOLD
+CK-Keeper-bed,6,FR VMQ,die cut,10.0,20.0,5.365,200.0,1,Flats/CK-Keeper-bed.dxf,Blind groove on underside. Use SeatJobs.csv to finish each variant.,HOLD
+CK-Liner-15-114,1,PC V-0,laser,15.0,114.0,0.25,1710.0,1,Flats/CK-Liner-15-114.dxf,Flat stock,HOLD
+CK-Liner-15-22,2,PC V-0,laser,15.0,22.0,0.25,330.0,1,Flats/CK-Liner-15-22.dxf,Flat stock,HOLD
+CK-Liner-15-44.5,2,PC V-0,laser,15.0,44.5,0.25,667.5,1,Flats/CK-Liner-15-44.5.dxf,Flat stock,HOLD
+CK-Liner-19.7-83.5,2,PC V-0,laser,19.7,83.5,0.25,1644.95,1,Flats/CK-Liner-19.7-83.5.dxf,Flat stock,HOLD
+CK-Liner-19.7-84,1,PC V-0,laser,19.7,84.0,0.25,1654.8,1,Flats/CK-Liner-19.7-84.dxf,Flat stock,HOLD
+CK-Liner-30-113.5,2,PC V-0,laser,30.0,113.5,0.25,3405.0,1,Flats/CK-Liner-30-113.5.dxf,Flat stock,HOLD
+CK-Liner-30-114,1,PC V-0,laser,30.0,114.0,0.25,3420.0,1,Flats/CK-Liner-30-114.dxf,Flat stock,HOLD
+CK-Liner-38-113.5,2,PC V-0,laser,38.0,113.5,0.25,4313.0,1,Flats/CK-Liner-38-113.5.dxf,Flat stock,HOLD
+CK-Liner-38-114,1,PC V-0,laser,38.0,114.0,0.25,4332.0,1,Flats/CK-Liner-38-114.dxf,Flat stock,HOLD
+CK-Liner-43-113.5,2,PC V-0,laser,43.0,113.5,0.25,4880.5,1,Flats/CK-Liner-43-113.5.dxf,Flat stock,HOLD
+CK-Liner-43-114,1,PC V-0,laser,43.0,114.0,0.25,4902.0,1,Flats/CK-Liner-43-114.dxf,Flat stock,HOLD
+CK-Liner-47-113.5,2,PC V-0,laser,47.0,113.5,0.25,5334.5,1,Flats/CK-Liner-47-113.5.dxf,Flat stock,HOLD
+CK-Liner-47-114,1,PC V-0,laser,47.0,114.0,0.25,5358.0,1,Flats/CK-Liner-47-114.dxf,Flat stock,HOLD
+CK-Liner-51.5-114,1,PC V-0,laser,51.5,114.0,0.25,5871.0,1,Flats/CK-Liner-51.5-114.dxf,Flat stock,HOLD
+CK-Liner-61-114,1,PC V-0,laser,61.0,114.0,0.25,6954.0,1,Flats/CK-Liner-61-114.dxf,Flat stock,HOLD
+CK-Liner-61-22,2,PC V-0,laser,61.0,22.0,0.25,1342.0,1,Flats/CK-Liner-61-22.dxf,Flat stock,HOLD
+CK-Liner-61-44.5,2,PC V-0,laser,61.0,44.5,0.25,2714.5,1,Flats/CK-Liner-61-44.5.dxf,Flat stock,HOLD
+CK-Liner-62-114,1,PC V-0,laser,62.0,114.0,0.25,7068.0,1,Flats/CK-Liner-62-114.dxf,Flat stock,HOLD
+CK-Liner-8-113.5,2,PC V-0,laser,8.0,113.5,0.25,908.0,1,Flats/CK-Liner-8-113.5.dxf,Flat stock,HOLD
+CK-Liner-8-114,1,PC V-0,laser,8.0,114.0,0.25,912.0,1,Flats/CK-Liner-8-114.dxf,Flat stock,HOLD
+CK-Liner-Cut10,1,PC V-0,laser,21.2,113.5,0.25,1800.2,1,Flats/CK-Liner-Cut10.dxf,Flat stock,HOLD
+CK-Liner-Cut2,1,PC V-0,laser,62.0,113.5,0.25,5680.86726,1,Flats/CK-Liner-Cut2.dxf,Flat stock,HOLD
+CK-Liner-Cut23,1,PC V-0,laser,21.2,114.0,0.25,1810.8,1,Flats/CK-Liner-Cut23.dxf,Flat stock,HOLD
+CK-Liner-Cut26,1,PC V-0,laser,21.2,113.5,0.25,1800.2,1,Flats/CK-Liner-Cut26.dxf,Flat stock,HOLD
+CK-Liner-Cut3,1,PC V-0,laser,51.5,113.5,0.25,5429.11726,1,Flats/CK-Liner-Cut3.dxf,Flat stock,HOLD
+CK-Liner-Cut33,1,PC V-0,laser,51.5,113.5,0.25,5429.11726,1,Flats/CK-Liner-Cut33.dxf,Flat stock,HOLD
+CK-Liner-Cut34,1,PC V-0,laser,62.0,113.5,0.25,5680.86726,1,Flats/CK-Liner-Cut34.dxf,Flat stock,HOLD
+CK-Pan,1,5052-H32,laser + form,667.20248,598.20248,1.2,338947.37311,9,Flats/CK-Pan.dxf,8 x D7.50 pilot. Final D8.50 matched after forming and collar weld. R0.80 root relief.,HOLD
+CK-Plug-crown,3,FR VMQ,die cut,9.0,19.0,5.785,171.0,1,Flats/CK-Plug-crown.dxf,Flat stock,HOLD
+CK-Plug-seat,3,FR VMQ,die cut,14.0,23.0,0.815,322.0,1,Flats/CK-Plug-seat.dxf,Flat stock,HOLD
+CK-Rail,2,5052-H32,laser,385.0,31.0,2.0,11935.0,1,Flats/CK-Rail.dxf,Flat stock,HOLD
+CK-Rib-113.5-11,2,5052-H32,laser,113.5,11.0,2.0,1248.5,1,Flats/CK-Rib-113.5-11.dxf,Flat stock,HOLD
+CK-Rib-113.5-3.9,4,5052-H32,laser,113.5,3.9,2.0,442.65,1,Flats/CK-Rib-113.5-3.9.dxf,Flat stock,HOLD
+CK-Rib-113.5-5.8,4,5052-H32,laser,113.5,5.8,2.0,658.3,1,Flats/CK-Rib-113.5-5.8.dxf,Flat stock,HOLD
+CK-Rib-113.5-8.8,4,5052-H32,laser,113.5,8.8,2.0,998.8,1,Flats/CK-Rib-113.5-8.8.dxf,Flat stock,HOLD
+CK-Rib-114-11,4,5052-H32,laser,114.0,11.0,2.0,1254.0,1,Flats/CK-Rib-114-11.dxf,Flat stock,HOLD
+CK-Rib-114-3.9,2,5052-H32,laser,114.0,3.9,2.0,444.6,1,Flats/CK-Rib-114-3.9.dxf,Flat stock,HOLD
+CK-Rib-114-5.8,2,5052-H32,laser,114.0,5.8,2.0,661.2,1,Flats/CK-Rib-114-5.8.dxf,Flat stock,HOLD
+CK-Rib-114-8.8,2,5052-H32,laser,114.0,8.8,2.0,1003.2,1,Flats/CK-Rib-114-8.8.dxf,Flat stock,HOLD
+CK-Rib-22-11,6,5052-H32,laser,22.0,11.0,2.0,242.0,1,Flats/CK-Rib-22-11.dxf,Flat stock,HOLD
+CK-Rib-44.5-11,6,5052-H32,laser,44.5,11.0,2.0,489.5,1,Flats/CK-Rib-44.5-11.dxf,Flat stock,HOLD
+CK-Rim,2,5052-H32,laser + form,405.6708,31.0,2.0,12575.79467,1,Flats/CK-Rim.dxf,Both returns 14 outside. R4.00 outer.,HOLD
+CK-Roof,1,5052-H32,laser,424.0,355.0,1.2,138808.17661,7,Flats/CK-Roof.dxf,4 x D2.90 pilot. 90 degree countersink to D5.76 finished outside.,HOLD
+CK-Runner,1,5052-H32,laser,418.0,349.0,1.5,145868.26548,1,Flats/CK-Runner.dxf,Flat stock,HOLD
+CK-Shelf,1,5052-H32,laser,417.0,349.5,1.0,145739.56858,1,Flats/CK-Shelf.dxf,Flat stock,HOLD
+CK-Split,1,5052-H32,laser,421.6,87.95,1.0,37077.76,1,Flats/CK-Split.dxf,Flat stock,HOLD
+CK-Stop-0,6,FR dielectric VMQ,die cut,4.0,9.0,3.2,36.0,1,Flats/CK-Stop-0.dxf,Flat stock,HOLD
+CK-Stop-1,6,FR dielectric VMQ,die cut,4.0,9.0,1.1,36.0,1,Flats/CK-Stop-1.dxf,Flat stock,HOLD
+CK-Tab-4.25,1,dielectric VMQ,die cut,4.25,7.0,0.9,29.75,1,Flats/CK-Tab-4.25.dxf,Flat stock,HOLD
+CK-Tab-4.65,1,dielectric VMQ,die cut,4.65,7.0,0.9,32.55,1,Flats/CK-Tab-4.65.dxf,Flat stock,HOLD
+CK-Tab-6.3,1,dielectric VMQ,die cut,6.3,7.0,0.9,44.1,1,Flats/CK-Tab-6.3.dxf,Flat stock,HOLD
+CK-Tab-6.6,1,dielectric VMQ,die cut,6.6,7.0,0.9,46.2,1,Flats/CK-Tab-6.6.dxf,Flat stock,HOLD
+CK-Web-10-369.90,1,coated insulating polyester web,cut + bond,369.89911,10.0,0.2,3698.99115,1,Flats/CK-Web-10-369.90.dxf,Flat textile. Neutral length includes bend arcs and lap.,HOLD
+CK-Web-10-448.10,3,coated insulating polyester web,cut + bond,448.09911,10.0,0.2,4480.99115,1,Flats/CK-Web-10-448.10.dxf,Flat textile. Neutral length includes bend arcs and lap.,HOLD
+CK-Web-12-296.50,2,coated insulating polyester web,cut + bond,296.5,12.0,0.2,3558.0,1,Flats/CK-Web-12-296.50.dxf,Flat textile. Neutral length includes bend arcs and lap.,HOLD
+CK-Web-4-448.10,3,coated insulating polyester web,cut + bond,448.09911,4.0,0.2,1792.39646,1,Flats/CK-Web-4-448.10.dxf,Flat textile. Neutral length includes bend arcs and lap.,HOLD
+CK-Web-7-369.90,1,coated insulating polyester web,cut + bond,369.89911,7.0,0.2,2589.2938,1,Flats/CK-Web-7-369.90.dxf,Flat textile. Neutral length includes bend arcs and lap.,HOLD
+CK-Web-8-270.00,2,coated insulating polyester web,cut + bond,270.0,8.0,0.2,2160.0,1,Flats/CK-Web-8-270.00.dxf,Flat textile. Neutral length includes bend arcs and lap.,HOLD
+CK-Web-8-369.90,2,coated insulating polyester web,cut + bond,369.89911,8.0,0.2,2959.19292,1,Flats/CK-Web-8-369.90.dxf,Flat textile. Neutral length includes bend arcs and lap.,HOLD

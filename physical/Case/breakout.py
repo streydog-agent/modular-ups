@@ -1,4 +1,4 @@
-"""JBAT1 and J110 to the external jaw seats, terminal revision 77bcf27."""
+"""JBAT1 and J110 to the external jaw seats, current station exchange."""
 from datum import *
 from loom import CORES,packed,deployed,trace
 from lead import stock,approach,plugged,R_GLAND,WING,YAW,LEADIN,SLEEVE,Z_POWER

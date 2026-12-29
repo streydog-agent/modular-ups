@@ -8,6 +8,7 @@ from pan import bowl,lid,shelf
 from reach import fixture as stand,bench
 from breakout import breakout,mouth
 from nests import cradles
+from tapes import slings,folded
 
 
 def tab(state):
@@ -17,6 +18,7 @@ def tab(state):
             f=tr((620.,270.,2.1)).at(f)
         yield item,k,f,layer
     hold=tr() if initial else tr((620.,270.,2.1))
+    yield 'Lift','Slings' if initial else 'Folded',hold,'Base' if initial else 'Park'
     for key,layer in (('Base','Base'),('Roof','Lid'),('Shelf','Tray')):
         yield key,key,hold,layer if initial else 'Park'
     for j in range(3):
@@ -43,7 +45,7 @@ def poses():
 
 
 def parts(cores=False):
-    for m in (bowl(),lid(),shelf(),jaw(0),jaw(1),jaw(0,10.),jaw(1,10.),blind(),stand(),cradles()):
+    for m in (bowl(),lid(),shelf(),slings(),folded(),jaw(0),jaw(1),jaw(0,10.),jaw(1,10.),blind(),stand(),cradles()):
         yield m
     if cores:
         for i in (0,1):
@@ -58,7 +60,7 @@ def parts(cores=False):
 if __name__=='__main__':
     from facets import fixture,shell
     folder=Path(sys.argv[1])
-    for m in parts():
+    for m in parts(cores=True):
         print(m.name,len(m.items),dim(m.shape),flush=True)
         shell(folder/(m.name+'.tri'),m)
     fixture(folder,poses())

@@ -1,6 +1,6 @@
 """Small-motion contact screen. N, kg, mm, static equivalent acceleration.
 
-Two uncoupled grillages exchange opposing normal loads through six rigid
+Two uncoupled grillages exchange opposing normal loads through five rigid
 payloads. Axial pads are independent linear springs, calibrated at zero
 axial gravity. Recovery, creep and pressure must be measured individually.
 """
@@ -12,13 +12,14 @@ from deflect import *
 from bearings import lands
 
 
-# Trial C.G. in housing coordinates. Height h is the signed lever between
-# lateral stops and assumed C.G., which is varied below by sensitivity.
-MIDDLE={'Station':(63.,104.,-35.),'LoadBranch':(-384.,130.,42.),
-        'LoadOEM':(-198.,135.,43.),'LoadAdapter':(-42.,133.,43.)}
-DEBIT={'Station':(5.,8.,6.),'LoadBranch':(3.,7.,6.),
-       'LoadOEM':(10.,8.,7.),'LoadAdapter':(6.,9.,6.)}
-BODIES=('S01','S02','S03','LoadBranch','LoadOEM','LoadAdapter')
+# Housing coordinates. h = lateral reaction height minus the C.G. height.
+# Station stops span z4…22.1, trial C.G. 45 ±7. Bed and dock locate at
+# the upper pins z85 ±1.5. The pin range is added to mass uncertainty.
+MIDDLE={'Station':(64.,96.,13.-45.),
+        'LoadOEM':(-199.43,133.92,85.-31.46),'LoadAdapter':(-40.97,124.,85.-43.09)}
+DEBIT={'Station':(9.,12.,17.),
+       'LoadOEM':(10.,8.,7.+1.5),'LoadAdapter':(6.,9.,6.+1.5)}
+BODIES=('S01','S02','S03','LoadOEM','LoadAdapter')
 
 
 def samples():
@@ -79,12 +80,17 @@ def matrices(step):
     return rows,count,C,f
 
 
-def study(step=8.,sole=.425,top=.750):
+def study(step=8.,sole=.425,top=.750,*,legacy=False,old_bias=False,extra=None):
     rows,count,C,f=matrices(step)
     # Below is positive in the support reaction sense. B maps body
     # translation and two slopes into the respective contact elevations.
-    B=np.zeros((count,18))
-    bias=np.array([t.press for _,_,t,_,_ in rows])
+    nq=3*len(BODIES)
+    B=np.zeros((count,nq))
+    bias=np.array([13. if legacy and t.owner=='LoadAdapter' else t.press for _,_,t,_,_ in rows])
+    if old_bias:
+        for i,(name,*_) in enumerate(rows):
+            if name.startswith(('OEM','Skid')):
+                bias[i]=22.
     sign=np.array([-1. if t.upper else 1. for _,_,t,_,_ in rows])
     for i,(_,unit,t,x,y) in enumerate(rows):
         col=3*BODIES.index(unit)
@@ -97,17 +103,22 @@ def study(step=8.,sole=.425,top=.750):
     bias[pick]-=q@np.linalg.solve(q.T@q,normals.T@bias)
     assert max(abs(normals.T@bias))<1.e-6
     assert min(bias)>0.
-    travel=np.where(sign>0.,sole,top)
+    # Tune only the upper bed pressure, within the installed pad heights.
+    upper=np.array([.600 if tag.startswith('OEM') and not old_bias else top
+                    for tag,*_ in rows])
+    travel=np.where(sign>0.,sole,upper)
     compliance=travel/bias
+    if extra:
+        compliance+=np.array([extra.get(name,0.) for name,*_ in rows])
     A=C*np.outer(sign,sign)+np.diag(compliance)
     e=A@bias
     # Axial displacements are unknown. Close all force/moment equations
     # simultaneously with deflection, then screen non-negative pressure.
-    M=np.block([[A,normals],[normals.T,np.zeros((18,18))]])
-    setup=np.linalg.solve(M,np.r_[e,np.zeros(18)])
+    M=np.block([[A,normals],[normals.T,np.zeros((nq,nq))]])
+    setup=np.linalg.solve(M,np.r_[e,np.zeros(nq)])
     assert max(abs(setup[:count]-bias))<1.e-5
     inv=np.linalg.inv(M)
-    force0=np.zeros((count+18,3))
+    force0=np.zeros((count+nq,3))
     force0[:count,2]=f*sign
     # Trial common offsets in x, y and h, with the independent deviations
     # below each body. A box support-function sum bounds independent signs.
@@ -129,20 +140,29 @@ def study(step=8.,sole=.425,top=.750):
                            for i,k in product((-1.,1.),repeat=2)])
             pinloads[owner]=np.max(pins,axis=0)
     nominal=inv@force0
-    # Exact bound over the trial box in C.G. coordinates and arbitrary
-    # acceleration direction for the linear (closed) solution. Independent
-    # X/Y offsets affect only column 3. Other offsets affect columns 1,2.
+    # Support-function bound for arbitrary acceleration in the linear
+    # solution. Allow different reaction heights on the two lateral axes.
     dz=np.abs(nominal[:,2])+sum(abs(m[:,2]) for m in deviations)
-    planar=np.zeros_like(dz)
-    for terms in product((-1.,1.),repeat=len(BODIES)):
-        du=sum(signum*d[:,:2] for d,signum in zip(deviations[2::3],terms))
-        planar=np.maximum(planar,np.linalg.norm(nominal[:,:2]+du,axis=1))
+    axes=abs(nominal[:,:2])+sum(abs(m[:,:2]) for m in deviations[2::3])
+    planar=np.linalg.norm(axes,axis=1)
     envelope=np.hypot(dz,planar)
     # Independent shim or compression error. Worst sign sum per contact.
     trim=np.sum(abs(inv[:count,:count]),axis=1)*.04
-    opening(rows,bias,compliance,inv,nominal,deviations)
+    opened=opening(rows,bias,compliance,inv,nominal,deviations)[0]
     assert min(bias-envelope[:count]-trim)>0.
-    assert min(bias-2.*envelope[:count]-trim)<0.
+    floor=min(bias-2.*envelope[:count]-trim)
+    if legacy:
+        assert floor<0. and opened>0.
+        print('Rejected obsolete 13 N dock trial',round(floor,4))
+    elif old_bias:
+        assert floor<0. and rows[np.argmin(bias-2.*envelope[:count]-trim)][0]=='Skid1L'
+        print('Rejected 22 N bed with 0.750 upper recovery',round(floor,4))
+    else:
+        assert floor>0. and opened<.0001
+        motion=(2*envelope[:count]+trim)*compliance
+        travel=max(motion[i] for i,(_,_,t,_,_) in enumerate(rows) if t.pin)
+        print('Pin travel envelope mm',round(travel,4))
+        assert travel<.60
     return rows,bias,e,compliance,nominal[:count,:],envelope[:count],trim,pinloads
 
 
@@ -192,11 +212,13 @@ def opening(rows,bias,D,system,nominal,deviations):
     print('Unilateral',len(rays)*16,'cases','opening sites',sorted(opens))
     print('Max gap, pin travel, overall motion, minimum pin force, peak proof ratio',
           *np.round((worst,travel,pinch,least,proof),4))
-    assert opens and least>0. and proof<1.
+    assert least>0. and proof<1.
     return worst,travel,pinch,least,proof
 
 
 def report(folder):
+    study(legacy=True)
+    study(old_bias=True)
     rows,bias,e,k,r,env,trim,pins=study()
     for owner,out in pins.items():
         print('2g peak pin forces',owner,*np.round(out,2))
@@ -215,8 +237,31 @@ def report(folder):
                  (x,y,bias[i],e[i],1./k[i],*r[i],env[i],trim[i],bias[i]-2*env[i]-trim[i],bias[i]+2*env[i]+trim[i])]])
 
 
+def local_sensitivity():
+    """Re-fit preload with the calculated mean dock compliance.
+
+    Work from a *separate* file after the nominal BearingFit.csv run.
+    Mean displacement per newton is a diagonal approximation only.
+    """
+    with (HERE.parent/'Load'/'Sole.csv').open() as f:
+        records=list(csv.DictReader(f))
+    for label in ('Base1','Base2'):
+        assert any(r['Sole']==label for r in records)
+    extra={name:max(float(r['MeanGrillage_mm'])/float(r['Applied_N'])
+                    for r in records if r['Sole']==name and r['Pitch_mm']=='1.0'
+                    and r['Scenario']=='Preliminary') for name in ('Base1','Base2')}
+    out,bias,e,k,r,env,trim,pins=study(extra=extra)
+    print('Mean series sensitivity 2g lower bound N',round(min(bias-2.*env-trim),4))
+    for i,(tag,*_) in enumerate(out):
+        if tag in extra:
+            print(tag,'effective rate, setup, low N, high N',*np.round(
+                (1./k[i],e[i],bias[i]-2.*env[i]-trim[i],bias[i]+2.*env[i]+trim[i]),5))
+
+
 if __name__=='__main__':
-    if '--write' in sys.argv:
+    if '--local' in sys.argv:
+        local_sensitivity()
+    elif '--write' in sys.argv:
         report(HERE)
     else:
         with TemporaryDirectory() as d:

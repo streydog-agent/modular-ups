@@ -1,6 +1,6 @@
 """Travel box, carrying shelf and closure. External doubler lies below Z zero."""
 from datum import *
-import locks,handwell,spines,pillows,parking
+import locks,handwell,spines,pillows,parking,fieldkit,tapes
 
 ROOT=-1.60
 
@@ -37,6 +37,7 @@ def bowl():
     m.add('Split','Central load web • welded to base',plate,INK,CASE,LASER,'CK-Split')
     pillows.support(m,False)
     pillows.edge_strips(m)
+    m.merge(fieldkit.field())
     return m
 
 

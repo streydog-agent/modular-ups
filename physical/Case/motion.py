@@ -72,7 +72,7 @@ def corridor(deck):
             barriers.append(k)
             assert k.startswith(('Button','Hold')),k
             assert b[4]<=208.1 or b[1]>=209.1
-    assert len(barriers)==30
+    assert len(barriers)==24
     assert contained(frame_box(LOAD,RESERVE),safe)
     print('Clear carrier and load withdrawal inside',safe[0],safe[1],safe[3],safe[4])
 
@@ -83,7 +83,7 @@ def parking(base):
     hold=tr((620.,270.,2.1))
     parked=Model('Parking')
     for ref,k,f,layer in tab('Deployed'):
-        if layer!='Park' or k in ('Base','Roof','Shelf','Seats'):
+        if layer!='Park' or k in ('Base','Roof','Shelf','Seats','Folded'):
             continue
         assert k in files() or k=='JawBlind',k
         origin=imported(k) if k!='JawBlind' else blind()
@@ -101,4 +101,4 @@ if __name__=='__main__':
     driver()
     release()
     corridor(pan.shelf())
-    parking(pan.bowl())
+    parking(pan.bowl().merge(pan.tapes.folded()))
