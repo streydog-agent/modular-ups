@@ -27,7 +27,7 @@ def audit():
     assert not parts.keys() & {"D503", "D504", "D507", "K502"}
     assert {k for k in parts if k.startswith("K")} == {"K402", "K501"}
     assert {r["Ref"] for r in read(power+"Population.csv") if r["Population"] == "DNP"} == {
-        "JP401", "R97700", "R97701", "R97702", "R90188", "R90190", "R90198"}
+        "JP401", "R91701", "R97700", "R97701", "R97702", "R90188", "R90190", "R90198"}
     # Follow both contact bypasses using the drain and source pins, not labels
     # on a symbol body. The second pair shares the export current shunt.
     for ref, terminals, nodes in (

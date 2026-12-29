@@ -168,28 +168,29 @@ def coverage(native):
                 6:"P_T",7:"T_MAX",8:"T_MIN",9:"N_T",10:"N_T",11:"T_MAX",12:"PGND",
                 13:"N_WINDOW_OK",14:"N_WINDOW_OK"})
     q("F1401",{1:"V12_LOCAL",2:"FAN12"})
-    q("U1881",{3:"CLIP_OK",4:"CHECK_SEAT",5:"FAULT_N",8:"SUPPLY_N"})
+    q("U1802",{18:"CLIP_OK",34:"CHECK_SEAT",42:"FAULT_N",58:"N_WINDOW_OK",16:"PORT_LOCKED",17:"RAILS_OK"})
     q("U530",{10:"POST_I",11:"MAIN_REV_REF",13:"MAIN_REVERSE"})
     q("U1856",{1:"MAIN_REVERSE",6:"INPUT_LOSS",7:"STOP_N"})
     for first,mid in ((31220,"T_MIN"),(31222,"T_MAX")):
         q(f"R{first}",{1:"V3V3_LOCAL",2:mid})
         q(f"R{first+1}",{1:mid,2:"PGND"})
-    q("U31210",{1:"P_WINDOW_OK",2:"PGND",3:"N_WINDOW_OK",4:"CLIPS_SEATED",5:"V3V3_LOCAL",6:"CHECK_SEAT"})
-    q("R31319",{1:"CLIPS_SEATED",2:"CLIP_OK"})
+    q("R31319",{1:"P_WINDOW_OK",2:"CLIP_OK"})
     q("R31320",{1:"CLIP_OK",2:"PGND"})
-    q("U1801",{2:"PGND",9:"CLK_R_ISO",11:"TX_Y",12:"TX_Z",13:"CLK_B",14:"CLK_A"})
+    q("U1801",{2:"CLK_RX",3:"PGND",4:"CLK_DE",5:"CLK_D",6:"PGND",7:"PGND",9:"TX_Y",
+                10:"TX_Z",11:"CLK_B",12:"CLK_A",13:"V3V3_LOCAL",14:"V3V3_LOCAL"})
+    q("U707",{1:"FDCAN_TX",2:"PGND",3:"V5_LOCAL",4:"FDCAN_RX",5:"V3V3_LOCAL",
+               6:"CANL",7:"CANH",8:"PGND"})
     for n,k,contact,source in [(2611,3,2601,"LOAD_LIMIT"),(2613,4,2602,"PGND"),
                                (90070,7,90070,"END_SENSE"),(90071,8,90071,"PGND")]:
         q(f"J{n}",{1:f"S{k}_T"})
         q(f"K{contact}",{4:source,6:f"S{k}_T"})
     i("J9106",dict(P1="P1",P2="P2",S1="CANH",S2="CANL",S3="LOAD_EN",S4="LOAD_RET",
                     S5=NC,S6=NC,S7="INTERLOCK",S8="INTERLOCK_R",S9=NC,S10=NC,S11=NC,S12=NC))
-    q("K1812",{4:"REF_LIMIT",6:"ISO5"})
-    q("R1813",{1:"REF_LIMIT",2:"REF_TEST"})
-    q("U1815",{2:"CLK_R_ISO",3:"C1_UV",4:"C1_OV",5:"ISO5"})
-    for first,mid in ((1824,"C1_UV"),(1826,"C1_OV")):
-        q(f"R{first}",{1:"REF_TEST",2:mid})
-        q(f"R{first+1}",{1:mid,2:"CLK_R_ISO"})
+    for j in (1801,1802):
+        q(f"J{j}",{1:"REF_TEST",2:"CLK_A",3:"CLK_B",4:"CLK_R_ISO"})
+    q("R90100",{1:"V3V3_LOCAL",2:"END_SENSE"})
+    q("R90101",{1:"END_SENSE",2:"END_ADC"})
+    q("U701",{11:"END_ADC",36:"OUT_MATCH",37:"INTERLOCK_OK"})
     i("R2207",{1:"REF_TEST",2:"CLK_R_ISO"})
     i("U9122",{1:"LOAD_EN",2:"LOAD_RET",3:"RC2",4:"RC1"})
     i("J402",{1:"RC1",2:"RC2"})
@@ -284,7 +285,7 @@ def audit(f,native,mat,out):
         for k in (11,12):
             test(s,f"fold TX{k}",g.same(s+f".JB9105.S{k}","INV.JINV1.C"+str(k-9)),s=="S03","Physical cap only")
         for node in ("Control.J1801.4","Control.J7402.1"):
-            test(s,"isolated "+node,same(node,"Power.J554.1"),False,"C4 or CAN cannot substitute for P2")
+            test(s,"no copper bond "+node,same(node,"Power.J554.1"),False,"No direct copper return. Bus pin clamps not modeled")
         for j,tag in enumerate("PN"):
             for k in (0,1):
                 lead=f"R{10106+10*j+k}.2"
@@ -316,7 +317,7 @@ def audit(f,native,mat,out):
             test(s,"sever "+lost,bad.same(lower,far),False,"Physical open even at zero instantaneous current")
             if lost!="J1801.C4":
                 check_signals(bad)
-                test(s,"line short with "+lost,bad.same(lower,far),False,"All S and C contacts cross-shorted, no PGND bypass")
+                test(s,"line short with "+lost,bad.same(lower,far),False,"No metallic bypass with line pins shorted. IC fault currents unmodeled")
     dark=base(f,native,mat,force=False,stops=True)
     wake=base(f,native,mat,force=False,start=True)
     for s in SITES:
@@ -365,11 +366,11 @@ def audit(f,native,mat,out):
     for missing in ("JA9105.P2","W9603","J1801.C4"):
         bad=base(f,native,mat,missing=["S02."+missing],force=False)
         if missing=="J1801.C4":
-            pair=("S03.Control.U1815.2","INV.R2207.2")
-            detail="Broken clock reference now returns through P2"
+            pair=("S03.Control.J1802.4","INV.R2207.2")
+            detail="Broken spare C4 bypasses gap via two P2 faults"
         else:
             pair=("S02.Power.J554.1","INV.J9106.P2")
-            detail="Station return now runs through the signal reference"
+            detail="Station return now runs through the C4 spare"
         for count in range(3):
             if count:
                 bad.join(f"S0{count}.Power.J554.1",f"S0{count}.J1801.C4")

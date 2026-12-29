@@ -1,23 +1,20 @@
 Rail,Load,Key_mA,Member_mA,State
 V5_LOCAL,C1 shared 5 V feed,40.000,40.000,HOLD
 V5_LOCAL,Sensors and analog headroom,50.000,50.000,HOLD
-V5_LOCAL,Key contacts,20.000,20.000,HOLD
+V3V3_LOCAL,Both key poles 220 ohm + 2.2k; both throws sensitivity,6.000,6.000,HOLD
 V5_LOCAL,"Four 560 ohm keyed switch drives, even with LED short",39.000,0.000,HOLD
 V5_LOCAL,S3 short through R2607,11.000,0.000,HOLD
-V5_LOCAL,"Interlock including shorted loop, divider and comparator",3.000,3.000,HOLD
-V3V3_LOCAL,Interlock open drain pull,1.000,1.000,HOLD
+V3V3_LOCAL,Interlock including 806 ohm loop short and ADC filter,5.000,5.000,HOLD
 V5_LOCAL,AHCT and unassigned losses,40.000,40.000,HOLD
 V3V3_LOCAL,C1 shared 3V3 feed,110.000,110.000,HOLD
 V3V3_LOCAL,"Twin clamp windows, indicators and seat contacts",5.000,5.000,HOLD
 V3V3_LOCAL,CPU and 16 MHz,175.000,175.000,HOLD
 V3V3_LOCAL,MachXO2 and 100 MHz,500.000,500.000,HOLD
-V3V3_LOCAL,Local optics and serial interfaces,40.000,40.000,HOLD
-V3V3_LOCAL,External gates and timers,175.000,175.000,HOLD
+V3V3_LOCAL,Serial logic and I/O,40.000,40.000,HOLD
+V3V3_LOCAL,Former external gates allowance retained for sensitivity,175.000,175.000,HOLD
 V3V3_LOCAL,References and analog,55.000,55.000,HOLD
 V3V3_LOCAL,All wetting and pull loads,75.000,75.000,HOLD
-V10_AUX,C1 A2 gate screen,99.000,99.000,HOLD
-ISO5,Preload sensitivity,48.577,48.577,HOLD
-ISO5,CAN dominant trial,73.400,73.400,HOLD
-ISO5,Clock active trial,162.000,4.500,HOLD
-ISO5,"C1 proof, voltage windows and optocoupler",30.000,13.000,HOLD
+V10_AUX,U8201 output current trial,99.000,99.000,HOLD
+V5_LOCAL,CAN dominant bus fault trial,110.000,110.000,HOLD
+V3V3_LOCAL,"Clock TX stress sensitivity, RX on each station",162.000,4.500,HOLD
 V12_LOCAL,U415 bias and gate pull-down stress,5.000,5.000,HOLD

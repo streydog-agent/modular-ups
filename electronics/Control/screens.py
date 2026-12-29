@@ -20,7 +20,7 @@ def direct_caps(b):
     for r,p in b.wires.items():
         if r.startswith("C") and p[2] in returns:
             uF[p[1]]+=capacitor_uF(b.values[r])
-    assert 300<uF[I]<400/1.2
+    assert not uF[I] and not uF["V10_AUX"]
     return uF
 
 
@@ -54,7 +54,7 @@ def costed_rails(b):
     power_data={r["Screen"]:r for r in rows(HERE.parent/"Power"/"PowerLoads.csv")}
     def c1_draw(key,side="Low"):
         return float(power_data[key][side])
-    for key,limit in (("J7801 SYS5 tally",40),("J7809 V3V3 tally",110),("J570 V10_AUX stimulus",99)):
+    for key,limit in (("J7801 SYS5 tally",40),("J7809 V3V3 tally",110)):
         assert c1_draw(key,"High")<=limit
 
     items=[]
@@ -63,62 +63,63 @@ def costed_rails(b):
         items.append([net,description,leader,leader if member is None else member])
     add(S,"C1 shared 5 V feed",40)
     add(S,"Sensors and analog headroom",50)
-    add(S,"Key contacts",20)
+    add(V,"Both key poles 220 ohm + 2.2k; both throws sensitivity",6)
     add(S,"Four 560 ohm keyed switch drives, even with LED short",39,0)
     add(S,"S3 short through R2607",11,0)
-    add(S,"Interlock including shorted loop, divider and comparator",3)
-    add(V,"Interlock open drain pull",1)
+    add(V,"Interlock including 806 ohm loop short and ADC filter",5)
     add(S,"AHCT and unassigned losses",40)
     add(V,"C1 shared 3V3 feed",110)
     add(V,"Twin clamp windows, indicators and seat contacts",5)
     add(V,"CPU and 16 MHz",175)
     add(V,"MachXO2 and 100 MHz",500)
-    add(V,"Local optics and serial interfaces",40)
-    add(V,"External gates and timers",175)
+    add(V,"Serial logic and I/O",40)
+    add(V,"Former external gates allowance retained for sensitivity",175)
     add(V,"References and analog",55)
     add(V,"All wetting and pull loads",75)
-    add("V10_AUX","C1 A2 gate screen",99)
-    add(I,"Preload sensitivity",5290/(110*.99))
-    add(I,"CAN dominant trial",73.4)
-    add(I,"Clock active trial",162,4.5)
-    add(I,"C1 proof, voltage windows and optocoupler",30,13)
+    gate_mA=c1_draw("V10_AUX local stimulus","High")
+    ground_mA=c1_draw("V12_LOCAL LDO ground","High")
+    assert 0 <= ground_mA <= 1
+    assert 0 < gate_mA <= 300
+    add("V10_AUX","U8201 output current trial",gate_mA)
+    # TCAN1042HGV-Q1, 5 V bus fault sensitivity. THVD1452 uses 3V3.
+    add(S,"CAN dominant bus fault trial",110)
+    add(V,"Clock TX stress sensitivity, RX on each station",162,4.5)
     driver_mA=c1_draw("V12_LOCAL test driver","High")
     assert 0<driver_mA<=5
     add(W,"U415 bias and gate pull-down stress",driver_mA)
     budget=[[a,z,f"{i:.3f}",f"{j:.3f}","HOLD"] for a,z,i,j in items]
     ledger=[]
-    v={S:5.061708,V:3.380588,"V10_AUX":10.746,I:5.29}
+    v={S:5.061708,V:3.380588,"V10_AUX":10.0}
     for slot,role in ((2,"key"),(3,"member")):
         amps={k:sum(e[slot] for e in items if e[0]==k)/1000 for k in v}
-        assert amps[S]<.686 and amps[V]<2 and amps[I]<.400
+        assert amps[S]<.686 and amps[V]<2
         # The parts ledger describes an engineering load case. Retain the old
         # peak logic stress as a separate comparison only.
         for stage in ("fan_start","run_trial","run","warm","cold","overlap_fault"):
             a=amps.copy()
             if stage=="run_trial":
-                a[S]=max(a[S],.686)
-                a[V]=max(a[V],1.263473+.025)
+                a[S]=max(a[S],.686+.110)
+                a[V]=max(a[V],1.263473+.025+(.162 if role=="key" else .0045))
             if stage=="fan_start":
                 a["V10_AUX"]=0
-                a[I]-=157.5e-3 if role=="key" else 0
-            assert a[I]<.4 and a[I]*v[I]<2
-            # The 12 V converter debit includes 30 mA no-load as an upper screen
-            # plus 70% incremental conversion.
-            links=.36+v[I]*a[I]/.70
+                a[V]-=157.5e-3 if role=="key" else 0
+            assert a[S]<2 and a[V]<2
             low=(v[S]*a[S]+v[V]*a[V])/0.80
-            gate=v["V10_AUX"]*a["V10_AUX"]/.80
+            # Linear regulator. Budget 1 mA for ground current while enabled.
+            # This is an allowance, not a data sheet maximum at this load.
+            gate=12.51*(a["V10_AUX"]+ground_mA/1000) if a["V10_AUX"] else 0
             fan=8.28 if stage in ("fan_start","overlap_fault") else 2.76
             # One K402 and one K501 on the same 12 V feed, no other C1 coils.
             power=0 if stage=="fan_start" else c1_draw(
                 "V12_LOCAL coils "+("-25" if stage in ("cold","overlap_fault") else "85" if stage=="warm" else "23")+" C","High")
             power+=12.51*driver_mA/1000
             extra=1.1
-            total=links+low+gate+fan+power+extra
-            assert low/10.84<2 and links/10.84<1
-            ledger.append([role,stage,*[f"{n:.4f}" for n in [*a.values(),low,gate,links,fan,power,
+            total=low+gate+fan+power+extra
+            assert low/10.84<2
+            ledger.append([role,stage,*[f"{n:.4f}" for n in [*a.values(),low,gate,fan,power,
                                                                extra,total,total/12,total*.25]],"HOLD"])
     capitals=[]
-    for k in (W,"BUCK_12","LINK12",V,"VDDA",S,"V3V3","V5","V10_AUX","FAN12",I):
+    for k in (W,"BUCK_12",V,"VDDA",S,"V3V3","V5","BG_IN","V10_AUX","FAN12"):
         peer=("SYS5" if k=="V5" else k)+" direct capacitors"
         c1=c1_draw(peer) if peer in power_data else 0
         capitals.append([k,f"{cap[k]:.4f}",f"{c1:.4f}",f"{cap[k]+c1:.4f}","HOLD"])
@@ -157,45 +158,35 @@ def line_trials(b):
         assert b[pos+".4"]!=G and b[pos+".6"]!=b[neg+".6"]
     print(f"S3 LED lower screen {low*1000:.3f} mA, short {short*1000:.3f} mA, "
           f"keyed switch LED lower screen {contact*1000:.3f} mA")
-    # TLV9022 SNOSDA3H sections 5.3 and 6.4.1.1. Only R90104 pulls to 3V3.
-    assert b.models["U9012"]=="TLV9022DGKR" and b.models["U704"]=="TPS3700DDCR"
+    # S7 now returns a ratio of the logic rail to the MCU on PC3.
+    assert "U9012" not in b.models and b.models["U704"]=="TPS3700DDCR"
     v5_min,v5_max=4.71,5.29
-    assert 1.65 < v5_min < v5_max < 5.5
-    pull=ohms(b.values["R90104"])
-    assert .0001 < (3.15-.175)/(pull*1.01) < 3.45/(pull*.99) < .001
-    # MachXO2 LVCMOS33 input, no internal pulls. 100 uA combined leakage
-    # is a sensitivity, pending the actual gates, board, bias and temperature.
-    assert .175<.85 and 3.15-.0001*pull*1.01>2 and 3.45<3.6
     # The 400 mV U704 window is a separate qualification, independent
     # of comparator behavior. Stress extremes are not authorized setpoints.
     uv,ov=[.4*(1+ohms(b.values[f"R{i}"])/ohms(b.values[f"R{i+1}"])) for i in (760,762)]
     assert v5_min < uv < 5 < ov < v5_max
-    # Derive the source and window from exported values. Include a +/-10 mV
-    # input error per comparator and full rail sensitivity. A series resistance
-    # below 100 ohms is a stress point, not a contact quality requirement.
-    values=[ohms(b.values[f"R{n}"]) for n in range(90100,90104)]
-    # Stress shorted end plus reference and 100 uA reserved for comparator.
-    assert 5.29/(.99*values[0])+5.29/(.99*sum(values[1:]))+.0001 < .003
+    feed0=ohms(b.values["R90100"])
+    assert feed0==806 and 3.45/(feed0*.99)<.005
+    # Ratio trial only. +/-0.01 FS includes a trial VDDA mismatch and ADC error.
+    assert b["R90100.1"]==V and b["U701.11"]=="END_ADC"
     result=[]
     for name,end,wire,expect in [("chain",2200,100,True),("open",None,0,False),
               ("short",0,100,False),("substituted code",2200,0,True),
               ("extra 3k",2200,3000,False),("old 3k32",3320,0,False)]:
         levels,currents,margins=[],[],[]
-        for corners in product((.99,1.01),repeat=5):
-            feed,hi,mid,lo=[a*z for a,z in zip(values,corners)]
-            for vcc,delta,line in product((v5_min,v5_max),(-.010,.010),(0 if wire==100 else wire,wire)):
-                r=None if end is None else end*corners[-1]+line
-                level=vcc if r is None else vcc*r/(feed+r)
-                bound=vcc*lo/(hi+mid+lo),vcc*(lo+mid)/(hi+mid+lo)
-                assert (bound[0]+delta<level<bound[1]-delta)==expect
-                levels.append(level/vcc)
-                currents.append(0 if r is None else 1000*vcc/(feed+r))
-                margins.append(min(level-bound[0]-delta,bound[1]-delta-level))
+        for q,z,vcc,extra in product((.99,1.01),(.99,1.01),(3.15,3.45),(0 if wire==100 else wire,wire)):
+            feed=q*feed0
+            r=None if end is None else end*z+extra
+            ratio=1.0 if r is None else r/(feed+r)
+            levels.append(ratio)
+            currents.append(0 if r is None else 1000*vcc/(feed+r))
+            for error in (-.01,.01):
+                adc=round(min(1,max(0,ratio+error))*4095)
+                assert (2867<=adc<=3112)==expect,(name,adc)
+                margins.append(min(adc-2867,3112-adc))
         if name=="chain":
-            assert abs(min(currents)-4710/4544)<1e-9 and abs(max(currents)-5290/4356)<1e-9
-            assert min(margins)>.12
-            print(f"S7 {min(currents):.4f} to {max(currents):.4f} mA, "
-                  f"minimum window margin {min(margins)*1000:.2f} mV")
+            assert min(currents)>1 and min(margins)>0
+            print(f"S7 {min(currents):.4f} to {max(currents):.4f} mA, minimum ADC margin {min(margins)} codes")
         result.append([name,end if end is not None else "open",wire,f"{min(levels):.5f}",
                        f"{max(levels):.5f}",f"{min(currents):.5f}",f"{max(currents):.5f}",int(expect),"HOLD"])
     return result
@@ -205,7 +196,7 @@ def tables(b,record,write):
     record("Startup","Ref Pin Pad Net Level Type Pull Other_drivers_or_ports Reset_or_blank State",defaults(b),write)
     budget,ledger,capacitors=costed_rails(b)
     record("Allowances","Rail Load Key_mA Member_mA State",budget,write)
-    record("Supply","Role Stage V5_A V3V3_A V10_A ISO5_A Bucks_W Gate_W ISO_W Fan_W Power_W "
+    record("Supply","Role Stage V5_A V3V3_A V10_A Bucks_W Gate_W Fan_W Power_W "
            "Reserve_W Brick_output_W At_12V_A Brick_loss_80pct_W State",ledger,write)
     # Compare station-only 12 V inputs, never the separate inverter overhead.
     deltas=[]
@@ -251,7 +242,7 @@ def defaults(b):
                 io="NC"
             elif mcu:
                 off="Reset mux, no authorization"
-                if pin in (9,10,12,13,14,17,18,22,23):
+                if pin in (9,10,11,12,13,14,17,18,22,23):
                     io="Analog within VDDA"
                     off="Invalid until challenged"
                 if pin in (49,50,51,56,57):

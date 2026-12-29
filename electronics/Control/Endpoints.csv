@@ -1,20 +1,20 @@
 Control,Net,Mate,Remote_net,Link,State,Domain,Direction,Default,Purpose,Owner
 J1401.1,FAN12,B1401.1,FAN12,C2-J1401,HOLD,12V / PGND,out,off,Fused motor lead,C3
 J1402.1,PGND,B1401.2,PGND,C2-J1402,HOLD,12V / PGND,return,open,Motor return,C3
-J1801.1,REF_TEST,Cup.J1801.C1,REF_TEST,C2-J1801.1,HOLD,ISO5 / C4,both,open invalid,Continuous C3 clock contact A,C3
-J1801.2,CLK_A,Cup.J1801.C2,CLK_A,C2-J1801.2,HOLD,ISO5 / C4,both,open invalid,Continuous C3 clock contact A,C3
-J1801.3,CLK_B,Cup.J1801.C3,CLK_B,C2-J1801.3,HOLD,ISO5 / C4,both,open invalid,Continuous C3 clock contact A,C3
-J1801.4,CLK_R_ISO,Cup.J1801.C4,CLK_R_ISO,C2-J1801.4,HOLD,ISO5 / C4,both,open invalid,Continuous C3 clock contact A,C3
-J1802.1,REF_TEST,Cup.J1802.C1,REF_TEST,C2-J1802.1,HOLD,ISO5 / C4,both,open invalid,Continuous C3 clock contact B,C3
-J1802.2,CLK_A,Cup.J1802.C2,CLK_A,C2-J1802.2,HOLD,ISO5 / C4,both,open invalid,Continuous C3 clock contact B,C3
-J1802.3,CLK_B,Cup.J1802.C3,CLK_B,C2-J1802.3,HOLD,ISO5 / C4,both,open invalid,Continuous C3 clock contact B,C3
-J1802.4,CLK_R_ISO,Cup.J1802.C4,CLK_R_ISO,C2-J1802.4,HOLD,ISO5 / C4,both,open invalid,Continuous C3 clock contact B,C3
-J1871.1,K1_WET,S9671.1,K1_WET,C2-J1871,HOLD,5V / PGND,out,absent,220Ω limited cap contact common,C3
-J1872.1,K1_NC5,S9671.2,K1_NC5,C2-J1872,HOLD,5V / PGND,in,low,Cap plunger NC,C3
-J1873.1,K1_NO5,S9671.3,K1_NO5,C2-J1873,HOLD,5V / PGND,in,low,Cap plunger NO,C3
-J1874.1,K2_WET,S9673.1,K2_WET,C2-J1874,HOLD,5V / PGND,out,absent,220Ω limited cap contact common,C3
-J1875.1,K2_NC5,S9673.2,K2_NC5,C2-J1875,HOLD,5V / PGND,in,low,Cap plunger NC,C3
-J1876.1,K2_NO5,S9673.3,K2_NO5,C2-J1876,HOLD,5V / PGND,in,low,Cap plunger NO,C3
+J1801.1,REF_TEST,Cup.J1801.C1,REF_TEST,C2-J1801.1,HOLD,Spare / floating,both,open invalid,Continuous C3 clock contact A,C3
+J1801.2,CLK_A,Cup.J1801.C2,CLK_A,C2-J1801.2,HOLD,Signal / PGND,both,open invalid,Continuous C3 clock contact A,C3
+J1801.3,CLK_B,Cup.J1801.C3,CLK_B,C2-J1801.3,HOLD,Signal / PGND,both,open invalid,Continuous C3 clock contact A,C3
+J1801.4,CLK_R_ISO,Cup.J1801.C4,CLK_R_ISO,C2-J1801.4,HOLD,Spare / floating,both,open invalid,Continuous C3 clock contact A,C3
+J1802.1,REF_TEST,Cup.J1802.C1,REF_TEST,C2-J1802.1,HOLD,Spare / floating,both,open invalid,Continuous C3 clock contact B,C3
+J1802.2,CLK_A,Cup.J1802.C2,CLK_A,C2-J1802.2,HOLD,Signal / PGND,both,open invalid,Continuous C3 clock contact B,C3
+J1802.3,CLK_B,Cup.J1802.C3,CLK_B,C2-J1802.3,HOLD,Signal / PGND,both,open invalid,Continuous C3 clock contact B,C3
+J1802.4,CLK_R_ISO,Cup.J1802.C4,CLK_R_ISO,C2-J1802.4,HOLD,Spare / floating,both,open invalid,Continuous C3 clock contact B,C3
+J1871.1,K1_WET,S9671.1,K1_WET,C2-J1871,HOLD,3V3 / PGND,out,absent,220Ω limited cap contact common,C3
+J1872.1,K1_NC,S9671.2,K1_NC,C2-J1872,HOLD,3V3 / PGND,in,low,Cap plunger NC,C3
+J1873.1,K1_NO,S9671.3,K1_NO,C2-J1873,HOLD,3V3 / PGND,in,low,Cap plunger NO,C3
+J1874.1,K2_WET,S9673.1,K2_WET,C2-J1874,HOLD,3V3 / PGND,out,absent,220Ω limited cap contact common,C3
+J1875.1,K2_NC,S9673.2,K2_NC,C2-J1875,HOLD,3V3 / PGND,in,low,Cap plunger NC,C3
+J1876.1,K2_NO,S9673.3,K2_NO,C2-J1876,HOLD,3V3 / PGND,in,low,Cap plunger NO,C3
 J2611.1,S3_T,Tee.S3,LOAD_EN,C2-J2611,HOLD,Keyed load,out,open invalid,Floating inverter LED pair,C3
 J2613.1,S4_T,Tee.S4,LOAD_RET,C2-J2613,HOLD,Keyed load,return,open invalid,Floating inverter LED pair,C3
 J31003.1,P_T,J102.4,P_T,C2-J31003,HOLD,3V3 / PGND,both,open invalid,Insulated bead sense,C3
@@ -23,8 +23,8 @@ J31103.1,N_T,J103.9,N_T,C2-J31103,HOLD,3V3 / PGND,both,open invalid,Insulated be
 J31104.1,N_COM,J103.10,N_COM,C2-J31104,HOLD,3V3 / PGND,both,open invalid,Dedicated bead return,C3
 J31200.1,MEMBER_OK,Pilot.NC,MEMBER_OK,C2-J31200,HOLD,3V3 / PGND,in,low,"Physical member code, pilot must be low",C3
 J31201.1,CHECK_SEAT,Seat.NO,CHECK_SEAT,C2-J31201,HOLD,3V3 / PGND,in,low,Both boot locks and source profile retention,C3
-J670.1,V10_AUX,Power.J570.1,V10_AUX,B0001,HOLD,10V62 / PGND,out,absent,V10_AUX,C1
-J671.1,PGND,Power.J571.1,PGND,B0002,HOLD,10V62 / PGND,return,open inhibits,PGND,C1
+J670.1,BIAS_OK,Power.J570.1,BIAS_OK,B0001,HOLD,3V3 / PGND,in,low,BIAS_OK,C1
+J671.1,PGND,Power.J571.1,PGND,B0002,HOLD,3V3 / PGND,return,open inhibits,PGND,C1
 J672.1,UVLO_D,Power.J572.1,UVLO_D,B0003,HOLD,3V3 / PGND,out,low,UVLO_D,C1
 J673.1,EN_PWM,Power.J573.1,EN_REQ_IN,B0004,HOLD,3V3 / PGND,out,low,EN_PWM,C1
 J674.1,NFAULT_D,Power.J574.1,NFAULT_D,B0005,HOLD,5V / PGND,both,wired veto,NFAULT_D,C1
@@ -40,10 +40,10 @@ J6816.1,PGND,Power.J7816.1,PGND,C1-J7816,HOLD,12V / PGND,return,open inhibits,PG
 J682.1,FAST_TRIP,Power.J582.1,FAST_TRIP,B0013,HOLD,3V3 / PGND,out,low,FAST_TRIP,C1
 J683.1,MR_OK,Power.J583.1,MR_OK,C1-J583,HOLD,5V / PGND,out,low,MR_OK,C1
 J684.1,LEG_OK,Power.J584.1,LEG_OK,C1-J584,HOLD,5V / PGND,in,low,LEG_OK,C1
-J7402.1,CANL,Tee.S2,CANL,C2-J7402,HOLD,ISO5 / C4,both,open invalid,Continuous CAN L trunk,C3
-J7403.1,CANH,Tee.S1,CANH,C2-J7403,HOLD,ISO5 / C4,both,open invalid,Continuous CAN H trunk,C3
-J7411.1,TX_Y,JB9105.S11,TX_Y,C2-J7411,HOLD,ISO5 / C4,out,open invalid,B only. No A-side mate,C3
-J7412.1,TX_Z,JB9105.S12,TX_Z,C2-J7412,HOLD,ISO5 / C4,out,open invalid,B only. No A-side mate,C3
+J7402.1,CANL,Tee.S2,CANL,C2-J7402,HOLD,Signal / PGND,both,open invalid,Continuous CAN L trunk,C3
+J7403.1,CANH,Tee.S1,CANH,C2-J7403,HOLD,Signal / PGND,both,open invalid,Continuous CAN H trunk,C3
+J7411.1,TX_Y,JB9105.S11,TX_Y,C2-J7411,HOLD,Signal / PGND,out,open invalid,B only. No A-side mate,C3
+J7412.1,TX_Z,JB9105.S12,TX_Z,C2-J7412,HOLD,Signal / PGND,out,open invalid,B only. No A-side mate,C3
 J7522.1,VRAW_A_IN,Power.J7817.1,VRAW_A_IN,C1-J7817,HOLD,Kelvin / analog,in,invalid,VRAW_A_IN,C1
 J7524.1,VLV_A,Power.J7807.1,VLV_A,C1-J7807,HOLD,Kelvin / analog,in,invalid,VLV_A,C1
 J7525.1,VHV_A,Power.J7808.1,VHV_A,C1-J7808,HOLD,Kelvin / analog,in,invalid,VHV_A,C1

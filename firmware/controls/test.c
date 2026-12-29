@@ -1,3 +1,4 @@
+#include "interlock.h"
 #include "replay_path.h"
 #include "monitor.h"
 #include <assert.h>
@@ -515,7 +516,33 @@ static void path_inputs(void) {
 }
 uint32_t diagnostics(void);
 
+static void end_loop(void) {
+    for (unsigned mask=0; mask<8; ++mask) {
+        for (uint16_t code=0; code<4096u; ++code) {
+            /* 70 to 76 percent of 12-bit full scale, inclusive. */
+            bool pass=mask==7 && 100u*code>=70u*4095u && 100u*code<=76u*4095u;
+            assert(end_loop_ok(mask&1u,mask&2u,mask&4u,code)==pass);
+        }
+    }
+    assert(!end_loop_ok(true,true,true,UINT16_MAX));
+}
+
+static void heartbeat(void) {
+    uint32_t last=UINT32_MAX;
+    assert(take_progress(&last,0,0,0)); /* wrap */
+    assert(!take_progress(&last,0,0,0)); /* same work twice */
+    assert(!take_progress(&last,1,0,0)); /* DMA still running, control stalled */
+    assert(!take_progress(&last,1,1,0)); /* output update missing */
+    assert(!take_progress(&last,2,2,2)); /* dropped epoch */
+    assert(last==0);
+    assert(take_progress(&last,1,1,1));
+    assert(!take_progress(&last,1,1,1));
+    assert(take_progress(&last,2,2,2));
+}
+
 int main(void) {
+    heartbeat();
+    end_loop();
     assert(diagnostics() == 0xffu && !authorized_w());
     path_inputs(); adc(); current(); pickup(); board_limits(); programmed_packs(); aggregate_overflow();
     changing_limits(); can(); return 0;

@@ -198,29 +198,33 @@ def routes():
 
 
 def distributed():
-    """Today's C2 contacts, isolated CAN and both ends of the clock gate."""
+    """Station contacts, shared-return CAN and keyed differential clock."""
     nets = {(r['Ref'],r['Pin']):r['Net'] for r in read('electronics/Control/Pinout.csv')}
     bom = {r['Ref']:r for r in read('electronics/Control/BOM.csv')}
     rows = {r['Ref']:r for r in read('electronics/Control/Netlist.csv')}
-    for ref,mpn in (('U707','ISO1042DWR'), ('U1801','ISO1452DWR'), ('U1811','EC2SA-12S05N')):
+    for ref,mpn in (('U707','TCAN1042HGVDRQ1'), ('U1801','THVD1452DR')):
         assert rows[ref]['Population']=='FIT'
         assert rows[ref]['Value']==bom[ref]['Candidate_MPN']==mpn
         assert rows[ref]['Footprint']==bom[ref]['Footprint']
-    assert rows['U707']['Footprint']=='Package_SO:SOIC-16W_7.5x10.3mm_P1.27mm'
+    assert rows['U707']['Footprint']=='Package_SO:SOIC-8_3.9x4.9mm_P1.27mm'
+    assert rows['U1801']['Footprint']=='Package_SO:SOIC-14_3.9x8.7mm_P1.27mm'
+    assert {'U1811','K1812','U1814','U1815','U1816'}.isdisjoint(rows)
+    assert all({f"{r}.{p}" for (r,p),n in nets.items() if n==sig}=={f"J180{i}.{pin}" for i in (1,2)}
+               for pin,sig in ((1,'REF_TEST'),(4,'CLK_R_ISO')))
     assert not {'J7451','J7452','J7453','J7454','K1840','K1841'} & rows.keys()
     endpoints = {r['Control']:r for r in read('electronics/Control/Endpoints.csv')}
     wires = {r['Pad']:r for r in read('electronics/Interconnect/Links.csv') if r['Board']=='C2'}
     pairs = {
-        'V3V3_LOCAL':'U707.1 R725.2 C8707.1 U1801.1',
-        'PGND':'U707.2 U707.8 C8707.2 U1801.2 U1801.8 U1811.1',
-        'ISO5':'U707.11 U707.16 C718.1 C719.1 U1811.6 U1801.16',
-        'CLK_R_ISO':'U707.9 U707.10 U707.15 C718.2 C719.2 U1811.7 U1801.9 U1801.15',
-        'FDCAN_RX':'U701.45 U707.5', 'FDCAN_TX':'U701.46 U707.3 R725.1',
-        'CANH':'J7403.1 U707.13', 'CANL':'J7402.1 U707.12',
-        'CLK_DE':'U1874.4 U1801.5', 'CLK_RX':'U1801.3 U1802.7',
-        'CLK_D':'U1802.69 U1801.6', 'TX_Y':'U1801.11 J7411.1', 'TX_Z':'U1801.12 J7412.1',
-        'CLK_A':'U1801.14 J1801.2 J1802.2', 'CLK_B':'U1801.13 J1801.3 J1802.3',
-        'CLK_TX_S':'U1802.51 U1854.2', 'SYNC_GATE':'U1854.3 R1801.1',
+        'V3V3_LOCAL':'U707.5 R725.2 C718.1 U1801.13 U1801.14 C1801.1',
+        'V5_LOCAL':'U707.3 C8707.1 U740.6',
+        'PGND':'U707.2 U707.8 C8707.2 C718.2 U1801.3 U1801.6 U1801.7 C1801.2',
+        'REF_TEST':'J1801.1 J1802.1','CLK_R_ISO':'J1801.4 J1802.4',
+        'FDCAN_RX':'U701.45 U707.4', 'FDCAN_TX':'U701.46 U707.1 R725.1',
+        'CANH':'J7403.1 U707.7', 'CANL':'J7402.1 U707.6',
+        'CLK_DE':'U1802.68 U1801.4 R1878.1', 'CLK_RX':'U1801.2 U1802.7',
+        'CLK_D':'U1802.69 U1801.5', 'TX_Y':'U1801.9 J7411.1', 'TX_Z':'U1801.10 J7412.1',
+        'CLK_A':'U1801.12 J1801.2 J1802.2', 'CLK_B':'U1801.11 J1801.3 J1802.3',
+        'UVLO_D':'U711.9 U1802.28 J672.1', 'SYNC_GATE':'U1802.51 R1801.1',
         'SYNCIN':'R1801.2 J675.1', 'CLK_FB':'U1807.6 U1802.8',
     }
     for net,group in pairs.items():

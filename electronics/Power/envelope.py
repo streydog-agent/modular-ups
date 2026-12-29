@@ -75,17 +75,20 @@ def power(bom, nets):
         uf = sum(magnitude(bom[r]["Value"]) for r in bypass)*1e6
         if rail == "SYS5":
             assert isclose(uf,1.5), "Update the direct SYS5 decay case in guard.py"
+        if rail in ("V10_AUX","BG_IN"):
+            assert isclose(uf, {"V10_AUX":7.1,"BG_IN":22}[rail]), "Update guard.py for new gate bypass"
         yield rail+" direct capacitors",uf,uf,"uF","Nameplate only. Excludes boot, switched nodes and remote loads"
         yield rail+" direct charge",uf*volts/10,uf*volts,"mA","Linear ramp in 10 ms vs 1 ms, excludes DC"
-    for rail,volts in [("SYS5",5.),("V3V3",3.3),("V10_AUX",10.62),("V12_LOCAL",12.),("BRICK_IN",48.)]:
+    for rail,volts in [("SYS5",5.),("V3V3",3.3),("V10_AUX",1.24*(1+18/2.55)),("BG_IN",12.),("V12_LOCAL",12.),("BRICK_IN",48.)]:
         yield from par(rail,volts)
     sys=(chips("INA241","SYS5",2,3.2)+chips("TLV9024","SYS5",1,.14)+chips("REF50","SYS5",1,1.2)
          + .05+5.25*(1+1/3.3+1/11)+2.5*(1/12.05+1/22.7))
     yield "J7801 SYS5 tally",sys,sys,"mA","Trial leg amps, reference, pulls, dividers and veto. Not a guarantee."
-    v3=chips("TLV9061","V3V3",4,.8)
+    v3=chips("TLV9061","V3V3",4,.8)+3.6/(10*.99)
     on=v3+chips("TPSI3052","V3V3",2,26.)
-    yield "J7809 V3V3 tally",v3,on,"mA","Four buffers with drivers omitted vs 2 x 26 mA fault overlap. Measure actual currents"
-    yield "J570 V10_AUX stimulus",99,99,"mA","Historical gate bias stimulus only"
+    yield "J7809 V3V3 tally",v3,on,"mA","Four buffers and BIAS_OK low at 3.6 V. High adds 2 x 26 mA driver fault overlap"
+    yield "V10_AUX local stimulus",99,99,"mA","Trial including gates, R7806 and divider. Add to the 12 V demand once"
+    yield "V12_LOCAL LDO ground",0,1,"mA","Trial only. TI lists 15 uA typical at 1 mA load. Verify at full bias"
     yield "V12_LOCAL test driver",0.,chips("UCC27511A","V12_LOCAL",1,5.),"mA","C2 trial allowance including gate pull-down. Excludes switching transient"
     for temp in (-25,23,85):
         total=12.51**2*(1/275+1/120)/.90/(1+.00393*(temp-23))
@@ -99,8 +102,8 @@ def pulse(bom):
     resistance=value("R415")
     assert resistance == 5.6 and "1%" in bom["R415"]["Value"]
     rmin,rmax=resistance*.99,resistance*1.01
-    duration=32768*154/50*1e-6
-    yield "Pulse command",duration,duration,"s","C2 U1961 NDIV 32768, RSET 154 kΩ trial only, before delays"
+    duration=38*2**18/100e6
+    yield "Pulse command",duration,duration,"s","C2 U1802 D1, 38 coarse ticks at nominal 100 MHz before phase and delays"
     for v in (12.,24.,26.8):
         desc=f"{v:g} V"
         lo,hi=v/rmax,v/rmin
@@ -109,7 +112,7 @@ def pulse(bom):
         yield desc+" PC1 code",1e3*step/hi,1e3*step/lo,"mΩ","One ideal 12-bit code divided by the step. Excludes baseline and dynamic errors"
         yield desc+" continuous",v*lo,v*hi,"W","Stuck Q415 or D415. Fuse clearing and thermal interruption unverified"
         yield desc+" nominal energy",v*v*duration/resistance,v*v*duration/resistance,"J","R415 nameplate, nominal pulse only"
-        yield desc+" pulse energy",v*lo*.096531,v*hi*.110,"J","96.531 ms to illustrative 110 ms, excludes contact delays or fault extension"
+        yield desc+" pulse energy",v*lo*37*2**18/100e6,v*hi*.110,"J","37 full coarse ticks to illustrative 110 ms, excludes fault extension"
         yield desc+" Q415 on",lo**2*.0035,hi**2*.007,"W","3.5 and 7 mΩ sensitivity only, check hot, gate drive and transition SOA"
         yield desc+" stuck precharge",v*rmin/(value("R414")+rmin),v*rmax/(value("R414")+rmax),"V","Stuck load during input precharge, no other load. K402 must stay open"
     # Theoretical signal at IN+ from C2, when the physical inhibit is removed.

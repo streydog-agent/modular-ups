@@ -41,10 +41,10 @@ def check():
     c2 = {r["Ref"]:r for r in read("electronics/Control/BOM.csv")}
     assert c1["R415"]["Candidate_MPN"] == "RH0505R600FE02"
     assert c2["U530"]["Candidate_MPN"] == "TLV9024PWR"
-    timer = next(r for r in read("electronics/Control/Timers.csv") if r["Ref"] == "U1961")
-    assert timer["Mode"] == "single" and timer["Evidence"] == "TEST_WINDOW"
+    timer = next(r for r in read("electronics/Control/Timers.csv") if r["Ref"] == "U1802")
+    assert timer["Mode"] == "single" and timer["Evidence"] == "TEST_FIRE"
     duration = float(timer["Nominal_us"])*1e-6
-    assert isclose(duration, 32768 * (154/50) * 1e-6)
+    assert isclose(duration, 38 * 2**18 / 100e6)
     pc = {r["Pin"]:float(r["Unit_per_LSB"]) for r in read("electronics/Control/Pickup.csv")}
     vstep, istep = pc["PC1"],pc["PC2"]
     assert .026 < vstep < .027 and .008 < istep < .009

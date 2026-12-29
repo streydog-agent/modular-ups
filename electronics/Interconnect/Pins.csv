@@ -1,6 +1,6 @@
 Scope,Sheet,Pad,Terminal,Net,Item,Function,State
-Station,Bridge1,XPJ570P1.1,L,BR_V10_AUX,Boundary,V10_AUX / Control.J670.1,HOLD
-Station,Bridge1,XCJ670P1.1,L,BR_V10_AUX,Boundary,V10_AUX / Power.J570.1,HOLD
+Station,Bridge1,XPJ570P1.1,L,BR_BIAS_OK,Boundary,BIAS_OK / Control.J670.1,HOLD
+Station,Bridge1,XCJ670P1.1,L,BR_BIAS_OK,Boundary,BIAS_OK / Power.J570.1,HOLD
 Station,Bridge1,XPJ571P1.1,L,BR_PGND_571,Boundary,PGND / Control.J671.1,HOLD
 Station,Bridge1,XCJ671P1.1,L,BR_PGND_571,Boundary,PGND / Power.J571.1,HOLD
 Station,Bridge1,XPJ572P1.1,L,BR_UVLO_D,Boundary,UVLO_D / Control.J672.1,HOLD
@@ -280,17 +280,17 @@ Station,Clock,XCJ1802P2.1,L,CLK_P_B,Boundary,CLK_A / J1802.C2,HOLD
 Station,Clock,XCJ1802P3.1,L,CLK_N_B,Boundary,CLK_B / J1802.C3,HOLD
 Station,Clock,XCJ1802P4.1,L,CLK_R_B,Boundary,CLK_R_ISO / J1802.C4,HOLD
 Station,Clock,S9671.1,COM,K1_WET,D2F-01F-D3,Dual cap position   /   local wetting,HOLD
-Station,Clock,S9671.2,NC,K1_NC5,D2F-01F-D3,Dual cap position   /   local wetting,HOLD
-Station,Clock,S9671.3,NO,K1_NO5,D2F-01F-D3,Dual cap position   /   local wetting,HOLD
+Station,Clock,S9671.2,NC,K1_NC,D2F-01F-D3,Dual cap position   /   local wetting,HOLD
+Station,Clock,S9671.3,NO,K1_NO,D2F-01F-D3,Dual cap position   /   local wetting,HOLD
 Station,Clock,XCJ1871P1.1,L,K1_WET,Boundary,K1_WET / S9671.1,HOLD
-Station,Clock,XCJ1872P1.1,L,K1_NC5,Boundary,K1_NC5 / S9671.2,HOLD
-Station,Clock,XCJ1873P1.1,L,K1_NO5,Boundary,K1_NO5 / S9671.3,HOLD
+Station,Clock,XCJ1872P1.1,L,K1_NC,Boundary,K1_NC / S9671.2,HOLD
+Station,Clock,XCJ1873P1.1,L,K1_NO,Boundary,K1_NO / S9671.3,HOLD
 Station,Clock,S9673.1,COM,K2_WET,D2F-01F-D3,Dual cap position   /   local wetting,HOLD
-Station,Clock,S9673.2,NC,K2_NC5,D2F-01F-D3,Dual cap position   /   local wetting,HOLD
-Station,Clock,S9673.3,NO,K2_NO5,D2F-01F-D3,Dual cap position   /   local wetting,HOLD
+Station,Clock,S9673.2,NC,K2_NC,D2F-01F-D3,Dual cap position   /   local wetting,HOLD
+Station,Clock,S9673.3,NO,K2_NO,D2F-01F-D3,Dual cap position   /   local wetting,HOLD
 Station,Clock,XCJ1874P1.1,L,K2_WET,Boundary,K2_WET / S9673.1,HOLD
-Station,Clock,XCJ1875P1.1,L,K2_NC5,Boundary,K2_NC5 / S9673.2,HOLD
-Station,Clock,XCJ1876P1.1,L,K2_NO5,Boundary,K2_NO5 / S9673.3,HOLD
+Station,Clock,XCJ1875P1.1,L,K2_NC,Boundary,K2_NC / S9673.2,HOLD
+Station,Clock,XCJ1876P1.1,L,K2_NO,Boundary,K2_NO / S9673.3,HOLD
 Cap,Cap,J9107.P1,BLIND,NC,43025-1200,J9107   /   keyed blind end,HOLD
 Cap,Cap,J9107.P2,BLIND,NC,43025-1200,J9107   /   keyed blind end,HOLD
 Cap,Cap,J9107.S1,CANH,END_H,43025-1200,J9107   /   keyed blind end,HOLD

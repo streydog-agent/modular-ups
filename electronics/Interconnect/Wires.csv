@@ -5,6 +5,7 @@ Station,AP2_METAL,JA9105.P2 / W9602.1,pitch,10,56,1,56,C3-K10,"A contact to W960
 Station,ARF_METAL,J1801.C4 / Control.J1801.4,clock,24,60,1,60,C3-FLEX-24,Direct lead to Control,HOLD
 Station,BR_AGND,Control.J677.1 / Power.J577.1,PA8,26,80,1,80,C3-FLEX-26,Dedicated pair,HOLD
 Station,BR_AUX_HOLD,Control.J7635.1 / Power.J7835.1,local,26,80,1,80,C3-FLEX-26,Guarded board pair,HOLD
+Station,BR_BIAS_OK,Control.J670.1 / Power.J570.1,bias status,22,80,1,80,C3-FLEX-22,Dedicated pair,HOLD
 Station,BR_CLEAR,S9401.3 / Control.J7617.1,local,24,90,1,90,C3-FLEX-24,"Insulated branch points, no paired wires in a single crimp",HOLD
 Station,BR_CMD_DIG,Control.J676.1 / Power.J576.1,PA8,26,80,1,80,C3-FLEX-26,Dedicated pair,HOLD
 Station,BR_EN_REQ_IN,Control.J673.1 / Power.J573.1,local,26,80,1,80,C3-FLEX-26,Guarded board pair,HOLD
@@ -17,7 +18,7 @@ Station,BR_MR_OK,Control.J683.1 / Power.J583.1,local,26,80,1,80,C3-FLEX-26,Guard
 Station,BR_NFAULT_D,Control.J674.1 / Power.J574.1,local,26,80,1,80,C3-FLEX-26,Guarded board pair,HOLD
 Station,BR_OUT_KN,Control.TP1202.1 / Power.J7822.1,R502,26,80,1,80,C3-FLEX-26,Dedicated pair,HOLD
 Station,BR_OUT_KP,Control.TP1203.1 / Power.J7821.1,R502,26,80,1,80,C3-FLEX-26,Dedicated pair,HOLD
-Station,BR_PGND_571,Control.J671.1 / Power.J571.1,gate,22,80,1,80,C3-FLEX-22,Dedicated pair,HOLD
+Station,BR_PGND_571,Control.J671.1 / Power.J571.1,bias status,22,80,1,80,C3-FLEX-22,Dedicated pair,HOLD
 Station,BR_PGND_7802,Control.J6802.1 / Power.J7802.1,5 V,22,80,1,80,C3-FLEX-22,Dedicated pair,HOLD
 Station,BR_PGND_7816,Control.J6816.1 / Power.J7816.1,12 V,18,80,1,80,C3-FLEX-18,Dedicated pair,HOLD
 Station,BR_PRE_REQ,Control.J7632.1 / Power.J7832.1,local,26,80,1,80,C3-FLEX-26,Guarded board pair,HOLD
@@ -28,7 +29,6 @@ Station,BR_SYNCOUT,Control.J681.1 / Power.J581.1,local,26,80,1,80,C3-FLEX-26,Gua
 Station,BR_SYS5,Control.J6801.1 / Power.J7801.1,5 V,22,80,1,80,C3-FLEX-22,Dedicated pair,HOLD
 Station,BR_TEST_REQ,Control.J7636.1 / Power.J7836.1,local,26,80,1,80,C3-FLEX-26,Guarded board pair,HOLD
 Station,BR_UVLO_D,Control.J672.1 / Power.J572.1,local,26,80,1,80,C3-FLEX-26,Guarded board pair,HOLD
-Station,BR_V10_AUX,Control.J670.1 / Power.J570.1,gate,22,80,1,80,C3-FLEX-22,Dedicated pair,HOLD
 Station,BR_V12_LOCAL,Control.J6815.1 / Power.J7815.1,12 V,18,80,1,80,C3-FLEX-18,Dedicated pair,HOLD
 Station,BR_V3V3,Control.J6809.1 / Power.J7809.1,local,22,80,1,80,C3-FLEX-22,Guarded board pair,HOLD
 Station,BR_VBUS_A,Control.J7526.1 / Power.J7810.1,local,26,80,1,80,C3-FLEX-26,Guarded board pair,HOLD
@@ -75,11 +75,11 @@ Station,INTERLOCK_R,JA9105.S8 / JB9105.S8 / Control.J90071.1,trunk,24,145,1,145,
 Station,J104_N,J104.2 / W9603.1 / Power.J554.1,export,14,120,1,120,C3-FLEX-14,"J104.2 to W9601.P2, continuous 14 AWG",HOLD
 Station,JBAT_N,JBAT2.2 / X1012.1,boot,10,85,1,85,C3-K10,No takeoff before R9670,HOLD
 Station,JBAT_P,JBAT2.1 / X1011.1,boot,10,85,1,85,C3-K10,No takeoff before R9670,HOLD
-Station,K1_NC5,S9671.2 / Control.J1872.1,local,24,90,1,90,C3-FLEX-24,"Insulated branch points, no paired wires in a single crimp",HOLD
-Station,K1_NO5,S9671.3 / Control.J1873.1,local,24,90,1,90,C3-FLEX-24,"Insulated branch points, no paired wires in a single crimp",HOLD
+Station,K1_NC,S9671.2 / Control.J1872.1,local,24,90,1,90,C3-FLEX-24,"Insulated branch points, no paired wires in a single crimp",HOLD
+Station,K1_NO,S9671.3 / Control.J1873.1,local,24,90,1,90,C3-FLEX-24,"Insulated branch points, no paired wires in a single crimp",HOLD
 Station,K1_WET,S9671.1 / Control.J1871.1,local,24,90,1,90,C3-FLEX-24,"Insulated branch points, no paired wires in a single crimp",HOLD
-Station,K2_NC5,S9673.2 / Control.J1875.1,local,24,90,1,90,C3-FLEX-24,"Insulated branch points, no paired wires in a single crimp",HOLD
-Station,K2_NO5,S9673.3 / Control.J1876.1,local,24,90,1,90,C3-FLEX-24,"Insulated branch points, no paired wires in a single crimp",HOLD
+Station,K2_NC,S9673.2 / Control.J1875.1,local,24,90,1,90,C3-FLEX-24,"Insulated branch points, no paired wires in a single crimp",HOLD
+Station,K2_NO,S9673.3 / Control.J1876.1,local,24,90,1,90,C3-FLEX-24,"Insulated branch points, no paired wires in a single crimp",HOLD
 Station,K2_WET,S9673.1 / Control.J1874.1,local,24,90,1,90,C3-FLEX-24,"Insulated branch points, no paired wires in a single crimp",HOLD
 Station,LOAD_EN,JA9105.S3 / JB9105.S3 / Control.J2611.1,trunk,24,145,1,145,C3-FLEX-24,,HOLD
 Station,LOAD_RET,JA9105.S4 / JB9105.S4 / Control.J2613.1,trunk,24,145,1,145,C3-FLEX-24,,HOLD

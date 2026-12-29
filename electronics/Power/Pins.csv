@@ -35,7 +35,7 @@ C508,1,,passive,HV_LOCAL,HV_LOCAL,Boost,HOLD
 C508,2,,passive,PGND,PGND,Boost,HOLD
 C509,1,,passive,HV_LOCAL,HV_LOCAL,Boost,HOLD
 C509,2,,passive,PGND,PGND,Boost,HOLD
-C510,1,,passive,/Boost/V10_AUX,V10_AUX,Boost,HOLD
+C510,1,,passive,V10_AUX,V10_AUX,Boost,HOLD
 C510,2,,passive,PGND,PGND,Boost,HOLD
 C511,1,,passive,/Boost/VCCA_D,VCCA_D,Boost,HOLD
 C511,2,,passive,/Boost/AGND,AGND,Boost,HOLD
@@ -51,7 +51,7 @@ C516,1,,passive,/Boost/COMP_X,COMP_X,Boost,HOLD
 C516,2,,passive,/Boost/AGND,AGND,Boost,HOLD
 C517,1,,passive,/Boost/COMP1,COMP1,Boost,HOLD
 C517,2,,passive,/Boost/AGND,AGND,Boost,HOLD
-C518,1,,passive,/Boost/V10_AUX,V10_AUX,Boost,HOLD
+C518,1,,passive,V10_AUX,V10_AUX,Boost,HOLD
 C518,2,,passive,PGND,PGND,Boost,HOLD
 C519,1,,passive,/Boost/RAMP2,RAMP2,Boost,HOLD
 C519,2,,passive,/Boost/AGND,AGND,Boost,HOLD
@@ -69,7 +69,7 @@ C525,1,,passive,/Boost/OVPA,OVPA,Boost,HOLD
 C525,2,,passive,/Boost/AGND,AGND,Boost,HOLD
 C526,1,,passive,/Boost/OVPB,OVPB,Boost,HOLD
 C526,2,,passive,/Boost/AGND,AGND,Boost,HOLD
-C527,1,,passive,/Boost/V10_AUX,V10_AUX,Boost,HOLD
+C527,1,,passive,V10_AUX,V10_AUX,Boost,HOLD
 C527,2,,passive,PGND,PGND,Boost,HOLD
 C551,1,,passive,L_IN,L_IN,Input,HOLD
 C551,2,,passive,PGND,PGND,Input,HOLD
@@ -133,6 +133,10 @@ C90203,1,,passive,/IsolatedDrive/B_HIGH,B_HIGH,IsolatedDrive,HOLD
 C90203,2,,passive,/IsolatedDrive/B_MID,B_MID,IsolatedDrive,HOLD
 C90204,1,,passive,/IsolatedDrive/B_MID,B_MID,IsolatedDrive,HOLD
 C90204,2,,passive,B_SRC,B_SRC,IsolatedDrive,HOLD
+C91706,1,,passive,/GateBias/BG_IN,BG_IN,GateBias,HOLD
+C91706,2,,passive,PGND,PGND,GateBias,HOLD
+C91710,1,,passive,V10_AUX,V10_AUX,GateBias,HOLD
+C91710,2,,passive,PGND,PGND,GateBias,HOLD
 C9652,1,,passive,/Auxiliary/BRICK_IN,BRICK_IN,Auxiliary,HOLD
 C9652,2,,passive,PGND,PGND,Auxiliary,HOLD
 C9653,1,,passive,/Auxiliary/BRICK_IN,BRICK_IN,Auxiliary,HOLD
@@ -171,6 +175,8 @@ D8102,1,,passive,V12_LOCAL,V12_LOCAL,Coils,HOLD
 D8102,2,,passive,OUT_K_LOW,OUT_K_LOW,Coils,HOLD
 D8103,1,,passive,V12_LOCAL,V12_LOCAL,Coils,HOLD
 D8103,2,,passive,PGND,PGND,Coils,HOLD
+D8201,1,,passive,/GateBias/BG_IN,BG_IN,GateBias,HOLD
+D8201,2,,passive,V12_LOCAL,V12_LOCAL,GateBias,HOLD
 D9671,1,,passive,/Auxiliary/BRICK_IN,BRICK_IN,Auxiliary,HOLD
 D9671,2,,passive,/Auxiliary/AUX_B,AUX_B,Auxiliary,HOLD
 D9673,1,,passive,/Auxiliary/BRICK_IN,BRICK_IN,Auxiliary,HOLD
@@ -180,7 +186,7 @@ F9671,2,,passive,/Auxiliary/AUX_B,AUX_B,Auxiliary,HOLD
 F9673,1,,passive,P1,P1,Auxiliary,HOLD
 F9673,2,,passive,/Auxiliary/AUX_P,AUX_P,Auxiliary,HOLD
 J554,1,Pin_1,passive,PGND,PGND,Boost,HOLD
-J570,1,Pin_1,passive,/Boost/V10_AUX,V10_AUX,Boost,HOLD
+J570,1,Pin_1,passive,BIAS_OK,BIAS_OK,Boost,HOLD
 J571,1,Pin_1,passive,PGND,PGND,Boost,HOLD
 J572,1,Pin_1,passive,/Boost/UVLO_D,UVLO_D,Boost,HOLD
 J573,1,Pin_1,passive,/Boost/EN_REQ_IN,EN_REQ_IN,Boost,HOLD
@@ -354,9 +360,9 @@ R503,1,,passive,/Export/RES_HI,RES_HI,Export,HOLD
 R503,2,,passive,/Export/RES_MID,RES_MID,Export,HOLD
 R504,1,,passive,/Export/RES_MID,RES_MID,Export,HOLD
 R504,2,,passive,/Export/OUT_AN,OUT_AN,Export,HOLD
-R510,1,,passive,/Boost/V10_AUX,V10_AUX,Boost,HOLD
+R510,1,,passive,V10_AUX,V10_AUX,Boost,HOLD
 R510,2,,passive,/Boost/VCCA_D,VCCA_D,Boost,HOLD
-R511,1,,passive,/Boost/V10_AUX,V10_AUX,Boost,HOLD
+R511,1,,passive,V10_AUX,V10_AUX,Boost,HOLD
 R511,2,,passive,/Boost/BOOT_R,BOOT_R,Boost,HOLD
 R512,1,,passive,/Boost/LO1,LO1,Boost,HOLD
 R512,2,,passive,/Boost/GL,GL,Boost,HOLD
@@ -450,7 +456,7 @@ R614,1,,passive,/Boost/GL2,GL2,Boost,HOLD
 R614,2,,passive,PGND,PGND,Boost,HOLD
 R615,1,,passive,/Boost/GH2,GH2,Boost,HOLD
 R615,2,,passive,/Boost/SW2,SW2,Boost,HOLD
-R621,1,,passive,/Boost/V10_AUX,V10_AUX,Boost,HOLD
+R621,1,,passive,V10_AUX,V10_AUX,Boost,HOLD
 R621,2,,passive,/Boost/BOOT_R2,BOOT_R2,Boost,HOLD
 R627,1,,passive,/Boost/IOUT2,IOUT2,Boost,HOLD
 R627,2,,passive,/Boost/AGND,AGND,Boost,HOLD
@@ -464,7 +470,7 @@ R7804,1,,passive,SYS5,SYS5,Boost,HOLD
 R7804,2,,passive,/Boost/PERMIT,PERMIT,Boost,HOLD
 R7805,1,,passive,/Boost/PERMIT,PERMIT,Boost,HOLD
 R7805,2,,passive,PGND,PGND,Boost,HOLD
-R7806,1,,passive,/Boost/V10_AUX,V10_AUX,Boost,HOLD
+R7806,1,,passive,V10_AUX,V10_AUX,Boost,HOLD
 R7806,2,,passive,/Boost/BLOCK,BLOCK,Boost,HOLD
 R7807,1,,passive,/Boost/EN_REQ_IN,EN_REQ_IN,Boost,HOLD
 R7807,2,,passive,EN_PWM,EN_PWM,Boost,HOLD
@@ -474,6 +480,8 @@ R8110,1,,passive,/Coils/COIL_G0,COIL_G0,Coils,HOLD
 R8110,2,,passive,PGND,PGND,Coils,HOLD
 R8111,1,,passive,/Coils/COIL_G1,COIL_G1,Coils,HOLD
 R8111,2,,passive,PGND,PGND,Coils,HOLD
+R8206,1,,passive,V3V3,V3V3,GateBias,HOLD
+R8206,2,,passive,BIAS_OK,BIAS_OK,GateBias,HOLD
 R8224,1,,passive,/Boost/IOUT1,IOUT1,Boost,HOLD
 R8224,2,,passive,/Boost/IOUT_PROBE,IOUT_PROBE,Boost,HOLD
 R90188,1,,passive,/Coils/K_OUT_REQ,K_OUT_REQ,Coils,HOLD
@@ -506,6 +514,14 @@ R90214,1,,passive,/IsolatedDrive/B_DRV,B_DRV,IsolatedDrive,HOLD
 R90214,2,,passive,B_G2,B_G2,IsolatedDrive,HOLD
 R90215,1,,passive,B_G2,B_G2,IsolatedDrive,HOLD
 R90215,2,,passive,B_SRC,B_SRC,IsolatedDrive,HOLD
+R91701,1,,passive,MR_OK,MR_OK,GateBias,HOLD
+R91701,2,,passive,/GateBias/GATE_EN,GATE_EN,GateBias,HOLD
+R91702,1,,passive,/GateBias/GATE_EN,GATE_EN,GateBias,HOLD
+R91702,2,,passive,PGND,PGND,GateBias,HOLD
+R91705,1,,passive,V10_AUX,V10_AUX,GateBias,HOLD
+R91705,2,,passive,/GateBias/BG_FB,BG_FB,GateBias,HOLD
+R91706,1,,passive,/GateBias/BG_FB,BG_FB,GateBias,HOLD
+R91706,2,,passive,PGND,PGND,GateBias,HOLD
 R9655,1,,passive,/Auxiliary/AUX_HOLD,AUX_HOLD,Auxiliary,HOLD
 R9655,2,,passive,/Auxiliary/HOLD_G,HOLD_G,Auxiliary,HOLD
 R9656,1,,passive,/Auxiliary/HOLD_G,HOLD_G,Auxiliary,HOLD
@@ -533,6 +549,7 @@ TP601,1,Pin_1,passive,/Boost/ISETD,ISETD,Boost,HOLD
 TP602,1,Pin_1,passive,/Boost/ISETA,ISETA,Boost,HOLD
 TP638,1,Pin_1,passive,/Boost/IOUT2,IOUT2,Boost,HOLD
 TP8201,1,Pin_1,passive,/Boost/IOUT_PROBE,IOUT_PROBE,Boost,HOLD
+TP8209,1,,passive,V10_AUX,V10_AUX,GateBias,HOLD
 U310,1,OUT,output,/Voltage/BUF_0,BUF_0,Voltage,HOLD
 U310,2,V-,power_in,PGND,PGND,Voltage,HOLD
 U310,3,IN+,input,/Voltage/DIV_0,DIV_0,Voltage,HOLD
@@ -569,7 +586,7 @@ U501,15,HO2,bidirectional,/Boost/HO2,HO2,Boost,HOLD
 U501,16,NC,no_connect,unconnected-(U501-NC-Pad16),NC,Boost,HOLD
 U501,17,LO2,bidirectional,/Boost/LO2,LO2,Boost,HOLD
 U501,18,PGND,power_in,PGND,PGND,Boost,HOLD
-U501,19,VCC,power_in,/Boost/V10_AUX,V10_AUX,Boost,HOLD
+U501,19,VCC,power_in,V10_AUX,V10_AUX,Boost,HOLD
 U501,2,CSB2,input,/Boost/CSB2_PROT,CSB2_PROT,Boost,HOLD
 U501,20,LO1,bidirectional,/Boost/LO1,LO1,Boost,HOLD
 U501,21,NC,no_connect,unconnected-(U501-NC-Pad21),NC,Boost,HOLD
@@ -657,6 +674,13 @@ U7803,3,~{MR},input,MR_OK,MR_OK,Boost,HOLD
 U7803,4,CT,input+no_connect,unconnected-(U7803-CT-Pad4),NC,Boost,HOLD
 U7803,5,SENSE,input,SYS5,SYS5,Boost,HOLD
 U7803,6,VDD,power_in,SYS5,SYS5,Boost,HOLD
+U8201,1,OUT,power_out,V10_AUX,V10_AUX,GateBias,HOLD
+U8201,2,FB,input,/GateBias/BG_FB,BG_FB,GateBias,HOLD
+U8201,3,PG,open_collector,BIAS_OK,BIAS_OK,GateBias,HOLD
+U8201,4,EN,input,/GateBias/GATE_EN,GATE_EN,GateBias,HOLD
+U8201,5,GND,power_in,PGND,PGND,GateBias,HOLD
+U8201,6,IN,power_in,/GateBias/BG_IN,BG_IN,GateBias,HOLD
+U8201,7,EP,power_in,PGND,PGND,GateBias,HOLD
 U90137,1,EN,input,/IsolatedDrive/A_EN,A_EN,IsolatedDrive,HOLD
 U90137,2,PXFR,input,/IsolatedDrive/PXA,PXA,IsolatedDrive,HOLD
 U90137,3,VDDP,power_in,V3V3,V3V3,IsolatedDrive,HOLD

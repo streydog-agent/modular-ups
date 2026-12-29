@@ -20,6 +20,7 @@ SUPPLIES = {
     "BRICK_IN": ("D9671", "passive OR supply entry, either diode"),
     "A_SRC": ("R90203", "input precharge common source"),
     "B_SRC": ("R90213", "output precharge common source"),
+    "BG_IN": ("D8201", "diode-fed local LDO input"),
 }
 SYMBOLS = {}
 STROKE = "(stroke (width 0.22) (type default))"
@@ -35,7 +36,8 @@ def populate():
     force.export()
     force.coils()
     measure.voltage()
-    assert len(pages) == 7
+    raw.gate_bias()
+    assert len(pages) == 8
     for net in ON_BOOST:
         crossings[net].add("Boost")
 
@@ -417,18 +419,18 @@ def index():
     p.text(18, 21, "Station Power     /     engineering schematic", 3.7, True)
     p.text(18, 30, "One repeated station   •   S01 through S03   •   Common battery negative and P2   •   Three identical two-board modules in the kit", 1.6)
     p.rule(18, 37, 575, 37)
-    p.text(18, 46, "HOLD    /    JP401, R97700, R97701, R97702, R90188, R90190 and R90198 stay open.  No automatic restart.", 2.0, True)
+    p.text(18, 46, "HOLD    /    JP401, R97700, R97701, R97702, R90188, R90190, R90198 and R91701 stay open.  No automatic restart.", 2.0, True)
     p.text(18, 54, "Only qualified floating packs. Battery and bus negatives bond at the station. The two power relays cannot open either auxiliary feed.", 1.5)
     p.text(18, 61, "Follow matching outlined labels between sheets.  Select a child below to navigate.  Terminal directions and field mating assignments are in Endpoints.csv.", 1.5)
     order = sheet_order()
     for i, (name, desc, domain) in enumerate(order):
-        row, col = divmod(i, 4)
-        x, y = 20 + col * 140, 76 + row * 44
+        row, col = divmod(i, 5)
+        x, y = 20 + col * 112, 76 + row * 44
         sheet_id = uid("sheet/" + name)
         page = str(i+2)
         top = prop("Sheetname", name, x, y-2.54, True, "left", True, 1.55)
         bottom = prop("Sheetfile", name + ".kicad_sch", x, y+32.54, True, "left", size=1.14)
-        p.body.append(f"(sheet {at(x,y).replace(' 0)',')')}(size 130 30)(exclude_from_sim no)(in_bom yes)(on_board yes)(dnp no)"
+        p.body.append(f"(sheet {at(x,y).replace(' 0)',')')}(size 104 30)(exclude_from_sim no)(in_bom yes)(on_board yes)(dnp no)"
                       f"{PANEL} (fill (color 0 0 0 0))(uuid {q(sheet_id)}) {top} {bottom}"
                       f'(instances(project "Power"(path "/{ROOT}"(page "{page}")))))')
         p.text(x+5, y+7, f"{i+2:02}    /    " + domain, 1.45, True)

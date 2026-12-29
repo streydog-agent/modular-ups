@@ -1,7 +1,7 @@
 Power,Net,Mate,Remote_net,Link,Change,State,Domain,Direction,Default,Owner
 J554.1,PGND,Disconnect.J104.2,PGND,C1-J554,permanent P2 via W9601,HOLD,force,return,open inhibits,C3
-J570.1,V10_AUX,Control.J670.1,V10_AUX,B0001,gate bias,HOLD,10V62,in,absent,C2
-J571.1,PGND,Control.J671.1,PGND,B0002,bias pair,HOLD,10V62,return,open inhibits,C2
+J570.1,BIAS_OK,Control.J670.1,BIAS_OK,B0001,"U8201 open drain PG, 47k down at Control",HOLD,3V3 / PGND,out,low,C2
+J571.1,PGND,Control.J671.1,PGND,B0002,voltage status return,HOLD,3V3 / PGND,return,open inhibits,C2
 J572.1,UVLO_D,Control.J672.1,UVLO_D,B0003,UVLO veto,HOLD,logic,in,low,C2
 J573.1,EN_REQ_IN,Control.J673.1,EN_PWM,B0004,R7807 ahead of clamp,HOLD,3V3,in,low,C2
 J574.1,NFAULT_D,Control.J674.1,NFAULT_D,B0005,U501 and clamps,HOLD,open drain,both,wired veto,C2
@@ -10,7 +10,7 @@ J576.1,CMD_DIG,Control.J676.1,CMD_DIG,B0007,gated PA8 to ISETD at 20 kHz,HOLD,3V
 J577.1,AGND,Control.J677.1,AGND,B0008,Kelvin only,HOLD,analog,return,open inhibits,C2
 J581.1,SYNCOUT,Control.J681.1,SYNCOUT,B0012,phase readback,HOLD,logic,out,monitor,C2
 J582.1,FAST_TRIP,Control.J682.1,FAST_TRIP,B0013,high trips Q570,HOLD,3V3,in,low,C2
-J583.1,MR_OK,Control.J683.1,MR_OK,C1-J583,U7803.3 hard reset,HOLD,5V / PGND,in,low,C2
+J583.1,MR_OK,Control.J683.1,MR_OK,C1-J583,U7803.3 reset and gate request via open R91701,HOLD,5V / PGND,in,low,C2
 J584.1,LEG_OK,Control.J684.1,LEG_OK,C1-J584,window valid to 5 V tolerant input,HOLD,5V / PGND,out,22k down at Control,C2
 J7801.1,SYS5,Control.J6801.1,V5,C1-J7801,protected logic supply,HOLD,5V / PGND,in,absent,C2
 J7802.1,PGND,Control.J6802.1,PGND,C1-J7802,logic reference,HOLD,5V / PGND,return,open inhibits,C2

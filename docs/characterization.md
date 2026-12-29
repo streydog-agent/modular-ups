@@ -9,7 +9,7 @@
 | [Power p. 3](../electronics/drawings/Power-Schematic.pdf#page=3) | L_IN, R415, Q415, PGND | After F101, battery shunt R9670, K402 and JP401. A 5.6 Ω ±1% chassis resistor sets the load. A low-side switch connects it to the return for the pulse. |
 | [Power p. 3](../electronics/drawings/Power-Schematic.pdf#page=3) | U415, D415, R97702 | A 12 V split-output driver switches Q415. Local pull-downs default it off. D415 limits drain excursions from the wire loop. The input link is deliberately absent. Verify clamping with the installed lead inductance. |
 | [Control pp. 7–9](../electronics/drawings/Control-Schematic.pdf#page=7) | U8401, PC2, PC1, U530 | Measure signed current through R9670, including battery-supplied bias, and BAT_F voltage. U530 retains the independent current windows, including reverse current. A negative PC4 during a follower join has different meaning from a negative PC2. |
-| [Control p. 16](../electronics/drawings/Control-Schematic.pdf#page=16) | U1961 and TEST_REQ | Timed request under the existing MCU and FPGA. J7636.1 connects to J7836.1. No extra controller or chain contact. |
+| [Control p. 15](../electronics/drawings/Control-Schematic.pdf#page=15) | U1802, U711 and TEST_REQ | Timed request under the existing MCU and FPGA. J7636.1 connects to J7836.1. No extra controller or chain contact. |
 | [Interconnect pp. 3 and 6](../electronics/drawings/Interconnect-Schematic.pdf#page=6) | BR_TEST_REQ, TS415 | One new board connection and one normally closed temperature contact on R415 in each station. A mounting and fault test must establish actual trip time. |
 
 ## Keep the stored charge
@@ -19,7 +19,7 @@ The pulse is part of startup. **A successful pulse leaves K402 closed.** The exi
 1. Identify the pack, chemistry, series count, temperature, protection, permitted pulse energy, duration and continuous limits. Include all loads and uncertainties. Reject an unknown pack or a step beyond any applicable limit before energizing the path. A fixed resistor cannot be made safe for an undersized pack by just shortening the command.
 2. **Pilot S02** verifies local storage and the bus are empty, closes K501 under the dead-bus rules, then uses R414 and the passive boost path to charge them together. Require correlated rise and measured input match before K402 pickup. During testing the inverter remote stays off, other station outputs remain isolated, and S02 holds K501. Check P1 and R502 for unwanted load movement, including auxiliary source transfer. Reject disturbed samples.
 3. **Followers S01 and S03** precharge locally through R414 with K501 open. Verify K402 conduction. Keep JOIN off through the pulse. Keep other stations quiet during the measurement. Schedule the load tests before the pilot starts PWM. Stagger steps or prove simultaneous isolation including any cross-supply changes. The keyed S03 remains clock master throughout.
-4. For each test, settle after PRE has cleared. Use the [Control sequence](../electronics/Control/Sequence.md) for preparation, firing and handover. Keep boost, JOIN and the load remote off during the pulse. Confirm actual current rise, no clipping or temperature loss, bounded duration, switch-off and recovery. Reject a hot or stale attempt. The hardware timer expiring cannot establish that the current stopped.
+4. For each test, settle after PRE has cleared. Use the [Control sequence](../electronics/Control/Sequence.md) for preparation, firing and handover. Keep boost, JOIN and the load remote off during the pulse. Confirm actual current rise, no clipping or temperature loss, bounded duration, switch-off and recovery. Reject a hot or stale attempt. The FPGA timer expiring cannot establish that the current stopped.
 5. After measurement and an explicit fresh run grant, S02 can raise the bus. Each follower then equalizes the remaining voltage through R503/R504 with boost off. Require maintained match and pickup evidence before releasing JOIN or enabling that converter. Only the master releases the remote after stable bus and sufficient aggregate capability. Test failure withdraws permission. Re-evaluate all residual voltages before any new cold start.
 
 ## Can the same resistor charge an empty bus?
@@ -37,13 +37,13 @@ If the only source is the isolated 945.21 µF high-side bank at 26.8 V, ideal ch
 
 ## What to measure
 
-The [nominal timer](../electronics/Control/Timers.csv) gives 100.92544 ms. Pulse current varies with voltage. The [electrical comparison](../electronics/Power/Pulse.csv) uses loaded voltage across the resistor, excluding switch drop and lead resistance.
+The [nominal timer](../electronics/Control/Timers.csv) gives 99.61472 ms for 38 complete FPGA intervals at 100 MHz. A partial first tick shortens the pulse. A stuck command with continuing progress can exceed the window. Leave R97702 open. Pulse current varies with voltage. The [electrical comparison](../electronics/Power/Pulse.csv) uses loaded voltage across the resistor, excluding switch drop and lead resistance.
 
 | Loaded voltage | Nominal step | During pulse | Nominal energy |
 |---|---:|---:|---:|
-| 12 V | 2.14 A | 25.7 W | 2.60 J |
-| 24 V | 4.29 A | 102.9 W | 10.38 J |
-| 26.8 V | 4.79 A | 128.3 W | 12.94 J |
+| 12 V | 2.14 A | 25.7 W | 2.56 J |
+| 24 V | 4.29 A | 102.9 W | 10.25 J |
+| 26.8 V | 4.79 A | 128.3 W | 12.78 J |
 
 Capture aligned PC1 and PC2 windows before, during and after the pulse at defined times. Divide the measured voltage drop by the measured current increase. PC1 includes the fuse, clips, shunt, leads and return drops. This is effective source resistance for the measurement interval. Establish usable energy, continuous current, BMS behavior and chemistry separately. Use only a credible upper resistance bound to **tighten** the [pack limit](../firmware/controls/README.md#evidence-and-expiry). Never extrapolate a short test into a higher rating.
 

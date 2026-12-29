@@ -6,11 +6,14 @@ import re
 
 from ports import HERE, ports
 
-DNP = {"JP401", "R97700", "R97701", "R97702", "R90188", "R90190", "R90198"}
+DNP = {"JP401", "R97700", "R97701", "R97702", "R90188", "R90190", "R90198", "R91701"}
 RETIRED = {"J552", "J553", "J589", "J578", "J579", "J580", "Q9671", "Q9672", "U9671", "J9671",
            "U307", "U308", "U409", "R501", "Q561", "Q562", "K90008", "U90095", "U90134"}
 
 RETIRED |= set("D503 D504 D507 K401 K502 K8101 K8102 U401 U9670 U9640 U9660 R401 U31706".split())
+
+RETIRED |= set(("U8200 C8200 C8201 R8202 R8203 R8204 R8205 TP8205 TP8206 L91701 R91703 R91707 "
+                "C91701 C91702 C91703 C91704 C91705 C91707 C91708 C91711 C91712 C91713 C91714").split())
 
 # Independent full pad order from the interface and component pinouts.
 CRITICAL = """
@@ -26,6 +29,16 @@ R97700 START_N REMOTE_N
 R9655 AUX_HOLD HOLD_G
 R9656 HOLD_G PGND
 Q9650 HOLD_G PGND START_N
+U8201 V10_AUX BG_FB BIAS_OK GATE_EN PGND BG_IN PGND
+D8201 BG_IN V12_LOCAL
+R91701 MR_OK GATE_EN
+R91702 GATE_EN PGND
+R91705 V10_AUX BG_FB
+R91706 BG_FB PGND
+C91706 BG_IN PGND
+C91710 V10_AUX PGND
+TP8209 V10_AUX
+R8206 V3V3 BIAS_OK
 K501 HV_LOCAL OUT_AN V12_LOCAL OUT_K_LOW
 R502 OUT_AN OUT_KP OUT_F OUT_KN
 R97701 MAIN_REQ COIL_G0
@@ -106,6 +119,11 @@ def critical(pins):
         assert pins[f"R{n}"] == {"1": stem+"_DRV", "2": node}
         assert pins[f"R{n+1}"] == {"1": node, "2": stem+"_SRC"}
     for terminal, expected in (
+            ("MR_OK", {"J583","U7803","R5812","R91701"}), ("GATE_EN", {"U8201","R91701","R91702"}),
+            ("BIAS_OK", {"U8201","R8206","J570"}),
+            ("BG_IN", {"D8201","C91706","U8201"}), ("BG_FB", {"R91705","R91706","U8201"}),
+            ("V10_AUX", {"U8201","R91705","C91710","TP8209","C510","C518","C527",
+                         "R510","R511","R621","R7806","U501"}),
             ("TEST_REQ", {"J7836","R97702"}), ("TEST_IN", {"R97702","R419","U415"}),
             ("TEST_D", {"R415","Q415","D415"}), ("TEST_G", {"Q415","R416","R417","R418"}),
             ("PORT_P",{"R9670","J7840"}), ("OUT_F",{"R502","J7842"})):
@@ -130,6 +148,8 @@ def mutations(pins):
             adverse.append((ref, pin, "PGND" if net != "PGND" else "V3V3"))
     adverse.extend((r,"1","BROKEN") for r in sorted(ports))
     adverse += [
+        ("J570","1","V10_AUX"), ("R91701","1","BIAS_OK"), ("U8201","3","V10_AUX"),
+        ("U8201","6","V12_LOCAL"), ("U8201","1","BG_IN"), ("R8206","1","SYS5"),
         ("R415","1","BAT_F"), ("R415","1","LV_IN"), ("Q415","5","L_IN"),
         ("D415","1","L_IN"), ("U415","6","TEST_REQ"), ("R97702","1","MAIN_REQ"),
         ("K402","3","LV_IN"),("K501","2","HV_LOCAL"),("Q90008","5","LV_IN"),
@@ -166,6 +186,15 @@ def package_checks(actual, components):
             checked[fp] = (Counter(ids), body)
         ids, text = checked[fp]
         assert set(ids) == set(actual[ref]), (ref, ids, actual[ref])
+        if ref == "U8201":
+            assert fp == "C1:DRV0006A" and ids == Counter("1234567")
+            lands = {p: tuple(map(float, (x,y,w,h))) for p,x,y,w,h in re.findall(
+                r'\(pad "(\d)" smd rect \(at ([-.\d]+) ([-.\d]+)\) \(size ([.\d]+) ([.\d]+)\)', text)}
+            for i, y in enumerate((-.65, 0, .65)):
+                assert lands[str(1+i)] == (-.975, y, .45, .3)
+                assert lands[str(6-i)] == (.975, y, .45, .3)
+            assert lands["7"] == (0, 0, 1, 1.6)
+            assert text.count('(layers "F.Paste")') == 2
         if ref in {"F9671","F9673"}:
             assert fp == "Fuse:Fuse_Littelfuse-NANO2-451_453" and sum(ids.values()) == 2
         if ref in {"R9670", "R502", "R401", "R591", "R592"}:
