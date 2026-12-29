@@ -1,0 +1,10 @@
+Owner,Instance,Feature,Basis,Old_mm,Trial_mm,Reason,Resolution
+Station,501Pod 1101Pod,Deep gland Z axis,77bcf27,67.000,65.550,AWG14 lap must run under lug through Y62.00 before sleeve at Y62.20,open
+Station,501Sleeve0 1101Sleeve0,Deep sleeve Z axis,77bcf27,67.000,65.550,Track lowered port in ST-FEC-pod without moving either socket,open
+Station,Force0Bush0 Force0Bush1 Force1Bush0 Force1Bush1,Installed maximum bore,77bcf27,4.0000,3.4544,Matched split compression tooling for 6719 10 AWG. Qualify free bore and pull,open
+Station,CombL CombR,Installed maximum bore lanes 19 20,77bcf27,2.0800,1.7526,6715 18 AWG. Match free bore to measured stock,open
+Station,CombL CombR,Installed maximum bore lanes 01 02 13 14 17,77bcf27,1.5300,1.2954,6713 22 AWG. Match free bore to measured stock,open
+Station,CombL CombR,Installed maximum bore remaining 24 lanes,77bcf27,1.3000,1.0160,6711 26 AWG. Match free bore to measured stock,open
+Station,501Sleeve0 501Sleeve1 1101Sleeve0 1101Sleeve1,Installed maximum bore,77bcf27,3.1000,2.4892,6717 14 AWG. Match free bore to measured stock,open
+Station,FanClipB,Flat load face Y at groove,77bcf27,198.650,198.620,Check four outlet wires and pull at 1.24 max supplier OD trial. Match both faces at Y198,open
+Station,FanClipA,Flat load face Y at groove,77bcf27,197.350,197.380,Pair with FanClipB. Match installed stock before tooling,open
