@@ -108,7 +108,7 @@
 (pin passive line (at -5.08 0 0)(length 3.81)(name "P"(effects(font(size 1.22 1.22))))(number "1"(effects(font(size 1.02 1.02)))))
 ))
 )
-(text "24    /    Physical PA8 gate and feedback"(exclude_from_sim no)(at 18 19 0)(effects(font(size 3.3 3.3)(bold yes)(color 19 55 80 1))(justify left))(uuid "0c5fc5b6-8a07-5d08-9eb0-ce37cd05d1fd"))
+(text "21    /    Physical PA8 gate and feedback"(exclude_from_sim no)(at 18 19 0)(effects(font(size 3.3 3.3)(bold yes)(color 19 55 80 1))(justify left))(uuid "0c5fc5b6-8a07-5d08-9eb0-ce37cd05d1fd"))
 (text "U1854 first gate clears ARMED    •    Second gate follows the open JP602    •    Neither timing nor software can bridge the open"(exclude_from_sim no)(at 18 27 0)(effects(font(size 1.65 1.65)(color 19 55 80 1))(justify left))(uuid "f0ffc880-4cee-515a-b590-3bf2ded03018"))
 (text "CONTROL   /   C2      HOLD"(exclude_from_sim no)(at 482 19 0)(effects(font(size 1.8 1.8)(bold yes)(color 13 112 106 1))(justify left))(uuid "ee7e48e9-1871-52a8-8428-9c877d3bb206"))
 (polyline(pts(xy 18 33)(xy 575 33))(stroke(width 0.28)(type default)(color 77 143 156 1))(fill(type none))(uuid "eae78ab4-e43f-50c0-9691-e0f2710f4cc8"))

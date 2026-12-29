@@ -1,6 +1,6 @@
 # Distributed 450 W roadmap
 
-**Offline engineering through phase C uses `design/distributed-450`.** The [implementation plan](implementation-plan.md) describes the goal. The [schematic index](../electronics/drawings/README.md) links the paused C1–C4 drafts and the centralized archive. See the [handoff](handoff.md) for status. Layout and physical work remain on hold.
+**Inverter study on `study/inverter-simplification`.** See the [handoff](handoff.md) and [drawing index](../electronics/drawings/README.md). The parent `design/distributed-450` remains paused. Layout and physical work remain on hold.
 
 [Ready for offline work](https://github.com/streydog-agent/modular-ups/issues?q=is%3Aissue+is%3Aopen+label%3Aagent-ready) · [Open milestones](https://github.com/streydog-agent/modular-ups/milestones) · [Interfaces](interfaces.csv) · [Handoff](handoff.md) · [Release decisions](Signoff.csv)
 
@@ -40,15 +40,15 @@ Bound pack and converter stress. Demonstrate dead-bus startup, one regulator, lo
 
 ## [C · Finalize every schematic before layout](https://github.com/streydog-agent/modular-ups/milestone/11)
 
-Consolidate Power, Control, distributed auxiliary circuits, trunk and inverter electronics. Publish the populated kit, endpoint contracts and independent schematic review.
+The [simplification review #137](https://github.com/streydog-agent/modular-ups/issues/137) precedes firmware binding and layout. The [Power recommendations](../electronics/Power/Review.md) await owner decisions in [#142](https://github.com/streydog-agent/modular-ups/issues/142). Keep the [direct adapter](../electronics/Inverter/README.md#schematic-freeze) fixed while validating the [new chain](../verification/distributed/review/LoadEnable.md). Resolve the pilot timing, return faults, load transients and contact ratings. Reconcile area, complete inventory and fit in #145 before #116.
 
 | Issue | Outcome | Requires |
 |---|---|---|
 | [C1 · #111](https://github.com/streydog-agent/modular-ups/issues/111) | Finalize the Power schematic and phase protection | B8 |
 | [C2 · #112](https://github.com/streydog-agent/modular-ups/issues/112) | Finalize Control and local bias with one STM32 and one FPGA | B8 |
 | [C3 · #113](https://github.com/streydog-agent/modular-ups/issues/113) | Finalize identical station wiring, clock seam, end key and return proof | B8 |
-| [C4 · #114](https://github.com/streydog-agent/modular-ups/issues/114) | Consolidate the inverter module and retire obsolete central circuits | B8 |
-| [C5 · #115](https://github.com/streydog-agent/modular-ups/issues/115) | Bind MCU, FPGA and inverter firmware contracts to the new pins | C1, C2, C3, C4 |
+| [C4 · #114](https://github.com/streydog-agent/modular-ups/issues/114) | [One-sheet inverter frozen at 7079565](../electronics/Inverter/README.md#schematic-freeze). Track verification in #138–141, #144 and #145 | B8 |
+| [C5 · #115](https://github.com/streydog-agent/modular-ups/issues/115) | Bind station CAN, SPI grants and FPGA expiry to the new pins | C1, C2, C3, C4 |
 | [C6 · #116](https://github.com/streydog-agent/modular-ups/issues/116) | Freeze the reviewed schematic set and release a single layout input | C5 |
 
 ## [D · Route and fit the complete kit](https://github.com/streydog-agent/modular-ups/milestone/12)
@@ -59,8 +59,8 @@ Route the approved hardware. Integrate controls, housings, harnesses, cooling an
 |---|---|---|
 | [D1 · #117](https://github.com/streydog-agent/modular-ups/issues/117) | Route Power and verify both high-current phase paths | C6 |
 | [D2 · #118](https://github.com/streydog-agent/modular-ups/issues/118) | Route Control, local power, metrology and the clock driver | C6 |
-| [D3 · #119](https://github.com/streydog-agent/modular-ups/issues/119) | Route the inverter endpoint and any required end hardware | C6 |
-| [D4 · #120](https://github.com/streydog-agent/modular-ups/issues/120) | Implement leader, follower and inverter controls and test fault recovery | C6 |
+| [D3 · #119](https://github.com/streydog-agent/modular-ups/issues/119) | Detail the direct adapter and any required end hardware | C6 |
+| [D4 · #120](https://github.com/streydog-agent/modular-ups/issues/120) | Implement station firmware, load command and fault recovery | C6 |
 | [D5 · #121](https://github.com/streydog-agent/modular-ups/issues/121) | Finish both housings, end cap, complete harness and both FreeCAD poses | D1, D2, D3 |
 | [D6 · #122](https://github.com/streydog-agent/modular-ups/issues/122) | Independently reconcile routed hardware, installed limits, fit and price | D4, D5 |
 

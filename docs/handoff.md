@@ -1,6 +1,33 @@
 # Handoff for the distributed UPS
 
-## PAUSED AFTER C1–C4 DRAFTS · 2026-12-28
+## C4 schematic frozen · Power recommendations await owner review
+
+The owner accepted the [one-sheet inverter](../electronics/Inverter/README.md#schematic-freeze) at `7079565bcc480f53f5778c374be95e0b4432938f` on `study/inverter-simplification`. The tag `freeze/c4-direct-schematic` identifies the schematic baseline. [#114](https://github.com/streydog-agent/modular-ups/issues/114) is complete for schematic scope. Verification continues in #138–141, #144 and #145 before #116. Preserve all [release holds](Signoff.csv). The coordinator reran KiCad 9.0.2 C4 generation, ERC, 17 wrong wires, 32 command cases, 16 loop states and the independent native cross-board check successfully.
+
+The Power specialist reviewed [every feature](../electronics/Power/Review.md) at `c6fc462` for [#142](https://github.com/streydog-agent/modular-ups/issues/142) and #111. The coordinator independently compared the 23 populated sheets against the KiCad XML and BOM, checked two alternative spare gates and challenged the pilot timing. Stop at recommendations. Record owner decisions before implementing any cut. The Power, Control, Interconnect and Inverter electrical sources remain identical to the freeze revision.
+
+Reproduce the native export with `python3 -B electronics/Power/check.py --check` and run the [review replay](../verification/distributed/review/power.py) with `python3 -B verification/distributed/review/power.py`. KiCad 9.0.2 ERC, 71 rewiring checks and 48 nominal logic cases passed. Both candidate gate assignments preserved those cases. Removing the slope input let an early, falsely matched request through in the model. The separate [pilot sensitivity sweep](../electronics/Interconnect/Pilot.csv) includes 21 cases that fail the fixed upper sample yet meet the final gap. Retain no-rise and premature closure tests. These are offline results only. Old Power copper has 496 reported parity differences. The repository-wide host test still stops at the inherited U707 mismatch recorded below.
+
+## Direct inverter and common station interface · implementation evidence
+
+The owner resumed the identical station interface, passive stop loop, inverter replacement and issue update on `study/inverter-simplification` from `9cc5985`. The parent `design/distributed-450` at `4054632` and all other work stay paused. Do not mate the earlier wiring, program, order, lay out or energize this candidate. Earlier C1–C4 descriptions below are historical.
+
+[Drawing index](../electronics/drawings/README.md) · [Chain and contact evidence](../verification/distributed/review/LoadEnable.md) · [Master timing](../verification/distributed/review/Master.md) · [Issue #137](https://github.com/streydog-agent/modular-ups/issues/137)
+
+* The Control specialist implemented the master-only driver and window, station SPI grant witness and independent local expiry. The inverter specialist replaced the endpoint with a single sheet and checked Control wiring and pilot assumptions. Control reviewed the remote, failure cases and host model. The coordinator changed the harness, verified cross-board pin sets separately from the generators and preserved the prior startup failures as regression cases. The existing 5 V rail now feeds the interlock. No extra regulator or switch for that change.
+* S3/S4 connect one load LED, S7/S8 connect the passive series interlock. Leave S5/S6/S9/S10 empty. Use the [live seats](../electronics/Interconnect/Seats.csv), never the older B7 electrical labels. Each battery station retains one MCU, one FPGA, two boards and local trips. S03 supplies the reference, S02 precharges, S01 is adjacent to the appliance. The load has no processor. The CAN and register contract remains an offline witness. No final firmware or hardware enable.
+* Fitted reference count excluding field harness and grouped accessories falls from 5,953 to 4,683. Three times (677 Power + 878 Control) plus 18 inverter. This does not set cost, area or power. See [Installation](../electronics/Inverter/Installation.csv) and [Kit](../electronics/Interconnect/Kit.csv). No new verified pack volume or PCB layout.
+* KiCad 9.0.2 ERC and four direct schematic checks passed. The 72 PDF pages match the exports. C2 passed 87 state cases, 52 pin mutations and eight physical inhibit checks. C3 passed 187 continuity checks, 284 states and 20 wrong pins. C4 rejected 17 wrong connections and exercised 32 command and 16 loop cases. The [host replay](../verification/distributed/review/master.py) tested 37 withdrawals and five startup denials. See [reproduction commands](../verification/distributed/review/Master.md). The historical host fixture in `make check` still fails at firmware/controls/network/hardware.py line 66. Its U707 assumption TCAN1042HGVDRQ1 conflicts with ISO1042DWR at both the base and current revision. Track separately in #115.
+
+### Decisions and missing proof
+
+1. Review #140, #141 and #142 together. No additional bank is fitted. The existing K502 timer can reject a healthy low-capacitance appliance at startup. Characterize the NTS input, assess the discriminator, select F2101 and holder and re-evaluate loss with no load ADC. The protected output estimate is 447.89 W for one 450 W input-to-cord example.
+2. Review #138, #139 and #144. A broken RC harness can permit operation. S7 cannot distinguish a substituted 2.20 kΩ load or welded contact. Verify the actual switches at low load. The continuity check demonstrates a return bypass if P2 opens with a second S4 or S8 ground. No fuse credit for this case.
+3. Review #107, #108, #143 and #115 before considering timing or firmware accepted. The nominal 1.6 ms expiry is provisional. Require actual jitter, oscillator, reset, bus regulation and current extinction evidence. Follow #145 for both poses and quantities, #116 for review, then #102 for costing. Keep [all physical decisions](Signoff.csv) open.
+
+For the former intermediary inverter, inspect [9cc5985](https://github.com/streydog-agent/modular-ups/tree/9cc5985cafb07150ff6b8fa252ce415a9ddac00e). Revert the chain and both endpoints together if reverting.
+
+## Parent checkpoint · PAUSED AFTER C1–C4 DRAFTS · 2026-12-28
 
 **The owner requested this pause. Resume only on explicit owner request.** Preserve `design/distributed-450` and all physical inhibits. No positive grant, AC operation, programming, purchasing, construction, layout, release or merge to `main`. C5 [#115](https://github.com/streydog-agent/modular-ups/issues/115), C6 [#116](https://github.com/streydog-agent/modular-ups/issues/116) and pricing [#102](https://github.com/streydog-agent/modular-ups/issues/102) have not started. Pricing stays last.
 

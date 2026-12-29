@@ -1,48 +1,51 @@
-# Inverter module · C4 / #114
+# Direct inverter harness
 
-**HOLD. Offline native schematic only.** This single load-end replaces the central head in the [distributed trial](../../verification/distributed/review/Contracts.md). Keep every physical inhibit. An occupied station, energized BUS48, valid RUN pulses and a valid telemetry stream still cannot start the outlet. The nine real open positions also prevent ordinary bias start. No physical work, automatic restart, layout, selection for procurement, pricing or operating authority follows.
+[Open the one-sheet KiCad drawing](Inverter.kicad_sch) or [the project](Inverter.kicad_pro). **[Schematic frozen at 7079565](#schematic-freeze).** The [release record](../../docs/Signoff.csv) remains on hold.
 
-[Open Inverter.kicad_pro](Inverter.kicad_pro) in KiCad 9. The [root](Inverter.kicad_sch) indexes 43 functional sheets. [Safety](Safety.md) follows the controls and adverse cases. [Power](Power.md) follows energy, accuracy, timing, heat and dependencies. All three must be read together. B4's smaller bank and auxiliary estimate are superseded here.
+The MEAN WELL NTS-450-148GFCI plugs into the chain at the load end. The keyed battery station controls the factory remote. Five small electronic parts remain at the inverter end, one normally closed PhotoMOS and four resistors. The DC pair and AC assembly stay in field wiring. No inverter processor, firmware, high-current board or added capacitor bank is specified.
 
-## Review and regeneration
+## Schematic freeze
 
-From the project root, with KiCad CLI 9 and its footprint collection, Python 3 with the repository's scientific dependencies, GCC, G++ and Git history through 26fc20b available, run
+The owner accepted the one-sheet circuit at [7079565](https://github.com/streydog-agent/modular-ups/tree/7079565bcc480f53f5778c374be95e0b4432938f/electronics/Inverter) for [C4 · #114](https://github.com/streydog-agent/modular-ups/issues/114). The Git tag `freeze/c4-direct-schematic` identifies that revision. The freeze covers the inverter schematic and its mating contract only. Keep the current [drawing](../drawings/Inverter-Schematic.pdf), [native pin map](Netlist.csv) and [20 mating positions](Endpoints.csv) together. A comparison against the baseline can be run from the repository root.
 
-```sh
+~~~sh
+git diff --exit-code 7079565bcc480f53f5778c374be95e0b4432938f -- electronics/Inverter/{Inverter.kicad_sch,Netlist.csv,Endpoints.csv}
 python3 -B electronics/Inverter/check.py --check
-```
+python3 -B verification/distributed/review/inverter.py
+~~~
 
-Use `--write` only to refresh this hierarchy and its own tables after reviewing inputs. The checker exports a real KiCad XML netlist and all-severity ERC in a temporary directory. It compares the native fields, net names, pin functions, numbers, population and exact available footprint pad sets. It also checks physical cut paths separately, mutates 17 points, replays the native logic, recalculates measurements and repeats B6 source and load trials. The [mutation register](Mutation.csv) includes unauthorized return ties, an AC bypass, wrong COM and scrambled acquisition. Identical generator and drawing errors, nominal sensor truth, forced zero-delay logic or a library pad set can still miss a wrong part, orientation, timing race or unsafe assembly.
+Keep the fused DC pair, factory RC dry contact, S3/S4 enable, S7/S8 single passive loop, end terminations and protected OEM outlet. The appliance input is connected during precharge. No external capacitor bank or programmable load node is assumed. Preserve the empty signal cavities and end geometry in [Seats](../Interconnect/Seats.csv).
 
-| Read or edit | Scope |
+Reopen #114 for a circuit or interface change only with evidence identifying the failure, its consequence and the smallest correction. A healthy ramp missing the existing pilot timer goes to Power first. Selecting a compatible fuse and holder and detailing the harness remain installation work. A change to connectivity requires a new reviewed baseline.
+
+| Still open | Owner |
 |---|---|
-| [module.py](module.py) with [circuit.py](circuit.py), [front.py](front.py), [meter.py](meter.py), [safety.py](safety.py), [dock.py](dock.py) and [outlet.py](outlet.py) | Physical devices, power domains, terminal identity, functions, omissions and defaults |
-| [draw.py](draw.py) and [lands.py](lands.py) | Native hierarchy, symbol cache, library tables and local land candidates. C1 and C2 package libraries are also required. |
-| [native.py](native.py), [checks.py](checks.py), [schedule.py](schedule.py) | Independent KiCad extraction, selected explicit endpoint checks, complete BOM and terminal schedules |
-| [behavior.py](behavior.py), [screens.py](screens.py), [kit.py](kit.py), [transient.py](transient.py) | Conditional logic, measurement, timing, static balance and time-domain replay |
-| [migration.py](migration.py) | Baseline functional coverage and generator consumers for C6. Does not run a pricing model. |
+| RC resistance, leakage, release and broken lead that can permit operation | [#138](https://github.com/streydog-agent/modular-ups/issues/138) |
+| OEM switch, GFCI, breaker, PE, cooling, accessible output and delivered power | [#139](https://github.com/streydog-agent/modular-ups/issues/139) |
+| F2101, holder, cable duty and real first-flow timing | [#140](https://github.com/streydog-agent/modular-ups/issues/140) |
+| Input charge, ripple, source withdrawal, energy deficit and stability | [#141](https://github.com/streydog-agent/modular-ups/issues/141) and [#108](https://github.com/streydog-agent/modular-ups/issues/108) |
+| Mating, complete installation inventory and fit before the system review | [#144](https://github.com/streydog-agent/modular-ups/issues/144), [#145](https://github.com/streydog-agent/modular-ups/issues/145) and [#116](https://github.com/streydog-agent/modular-ups/issues/116) |
 
-## Installation and simplification
+## Source and checks
 
-The [installed register](Installation.csv) is the sole C4 **quantity** input to C6 and later A4. Sum `Kit` per candidate and class except `Mechanical gap`, which identifies required unselected work separately. The register expands the two multi-contact interface symbols and adds housings, crimp terminals, control operators, lugs and mounting items. It records 1,536 units before unselected mechanical gaps for one module. Some entries are material specifications or sets and still require exact terminations and lengths. [BOM](BOM.csv) is an overlapping symbol inventory. Never add it again. [Netlist](Netlist.csv) includes the 5,550 terminal assignments, fields and named bypass targets.
+| Find | Source |
+|---|---|
+| Every contact and chain mate | [Endpoints](Endpoints.csv), [station mating table](../Interconnect/Seats.csv) |
+| All 20 symbols, 18 fitted and two copper lands | [BOM](BOM.csv), [pin nets](Netlist.csv) |
+| Connector contacts, actuators and unresolved harness pieces | [Installation](Installation.csv) |
+| Changes and rationale | [Simplification](Simplification.md) |
+| Command behavior, interlock and wiring hazards | [Safety](Safety.md), [command cases](Command.csv) |
+| Input current, startup and delivered power | [Power](Power.md), [input cases](Input.csv), [outlet cases](Outlet.csv) |
+| Deliberate miswires rejected by the schematic tests | [Mutations](Mutation.csv) |
 
-| Native population | Count | Included |
-|---|---:|---|
-| Active | 362 | U, Q, D and X board parts including modules and discrete protection |
-| Passive | 1,082 | Resistors, capacitors, inductors, ferrite and thermistors |
-| Relays and links | 28 | Board-mounted K and F |
-| Wired | 24 | External equipment, relay, connectors and field contacts represented by native symbols |
-| Fitted total | 1,496 | One load-end only |
-| Land only | 264 | 200 cold test pads, 61 wire terminations, two C3 challenge targets and one net tie |
-| DNP | 9 | Physical commissioning holds, zero kit quantity |
+## Regenerate and check
 
-The 43,820.5 mm² sum of [library rectangles](Size.csv) includes cold probes and omissions, with pad extents where courtyard data are missing. This is an occupancy warning, not a fit result. No routing, live spacing, thermal gaps, vent clearance, joinery, service reach, harness bends, switch travel or enclosure depth has been certified. Keep [B7's unresolved fit](../../verification/distributed/fit/README.md), add the actual field parts and segregate clean electronics, DC force conductors, appliance and mains compartments.
+From the repository root with KiCad 9, its standard footprint libraries and Python 3, run
 
-The earlier working draft had 1,443 fitted symbols and depended on 19 assumed challenge responses. Replacing those assumptions increased the physical count. There is no external challenge connector or invisible safety input. The remaining uncertainties are named in [Safety](Safety.md). Reuse U2202 for control, dual output ADC and serial measurement, remove the old shared converters, head clock, display, expanders, duplicate isolated ADC bus and active brake. Replace eight low-current driver chains with U2450 and U2451, keeping the higher-current dedicated interrupt driver. One velocity probe plus tach tests blocked flow and rotation. The meter, hard thresholds and physical contacts have distinct jobs. Potential reductions need the open-lead, stuck-on and missing-rail regressions before credit.
+~~~sh
+python3 -B electronics/Inverter/check.py --check
+~~~
 
-## Integration handoff
+Edit [module.py](module.py) and [outlet.py](outlet.py) for the circuit, [draw.py](draw.py) for presentation, or [schedule.py](schedule.py) for the harness. Regenerate with `--write` and rerun `--check`. The check compares the generated files, runs all-severity ERC, exports native XML, checks pins and footprint pad numbers, verifies the exact net contract in [checks.py](checks.py) and exercises open contacts and miswires. It never controls hardware.
 
-* **C3** owns the station A endpoints, harness and passive cap. [Endpoints](Endpoints.csv) gives 20 indexed positions on the inverter, including two empty cavities and two added isolated return challenges. [WireEnds](WireEnds.csv) identifies all board-to-field departures. Field-to-field joins including fixed PE are on Appliance. The clock cup C4 reference remains floating. P2 and the secondary join once at NT91001. Never join either to PE or a grounded instrument.
-* **C5** uses [MCU](MCU.csv), [Aperture](Aperture.csv), [Timers](Timers.csv), [Sequence](Sequence.csv) and the limits in [Power](Power.md). No previous firmware pin map or trust in unchanged consent codes. Positive grants remain inhibited.
-* **C6** reviews [Migration](Migration.csv) covering all 917 H rows by old project and reference group, [ProjectMap](ProjectMap.csv) covering 1,579 hosted references and 580 head-interface reference groups, plus all 224 Supervisor, seven Carrier and 15 ClockHead references. Supervisor detail rows explain the 40 additional positions. These inventories overlap and contain aliases. Repeated labels are scoped to their original project. H entries use the A1 assignment, T4 covers CarrierFeed and ColdSwitch, OV1 covers HeadOV and IO1 covers HeadIO. Review deletions, including the former brake, against actual B8/C drawings.
-* [Consumers](Consumers.csv) is a literal-name search of baseline build and checking scripts. Trace their indirect callers, generated paths, documentation and Makefile targets before retiring old projects. Freeze historical consumers on the historical source only. Register the active Power, Control, Interconnect and Inverter native checks and the new C5 bindings together. No old board should be counted in the current kit. This slice deletes no shared files and changes no common contract.
+[Installation](Installation.csv) expands the two connector aggregates and includes the earth conductor in the cord. Do not sum it with the schematic BOM. The fuse, conductor sizes, mechanical retention, footprints and mounting are still under review. There is no layout or order package here.

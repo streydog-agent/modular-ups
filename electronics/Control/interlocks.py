@@ -118,13 +118,13 @@ def acquisition():
           "Sample PA8 low, WAKE low, role, dead and gaps.", "A prior post receipt cannot manufacture WAKE.")
     invert(1860,("WAKE_EDGE","WAKE_LOW"),("CMD_PWM","PA8_LOW"),("EN_PWM","EN_LOW"),
            ("PWM_GATE","NO_GATE"),("PWM_REQ","NO_REQUEST"),("BANK_PRE_CMD","NO_BANK"))
-    veto(1861,"FRONT_OPEN MAIN_OPEN PRE_OPEN BANK_OPEN K_OUT_OPEN SAFE_OFF BR_CLEAR XFER_IDLE","COLD_N")
+    veto(1861,"FRONT_OPEN MAIN_OPEN PRE_OPEN BANK_OPEN K_OUT_OPEN SAFE_OFF BR_CLEAR LOAD_IDLE","COLD_N")
     triples(1862,("WAKE_LOW","PA8_LOW","NO_GATE","LOW_SAMPLE"),
             ("COLD_PROOF","LOW_SAMPLE","NO_REQUEST","COLD_D"),
             ("PRIMED","LOCAL_ARM","CONTINUE","LOCAL_GO"))
     dual(1852,("EARLY_PB8","COLD_D","AUX_ARM","PRIMED",X),
          ("CLK_RST_N","K1_NO","AUX_ARM","WAS_KEY","WAS_MEMBER"))
-    dual(1853,stage("ARMED","UNUSED_STROKE"),stage("PAIR_GOOD","BEFORE_PAIR"))
+    dual(1853,stage("ARMED","UNUSED_STROKE"),stage("COMMAND_GOOD","BEFORE_CMD"))
     block("03    Direct and stored veto", "U1851.1 sees only the positive WAKE receiver.",
           "U1854.3 is asynchronous. PB8 low dominates.", "After ARMED rises, no fall returns to cold mode.")
     chip(1851,"SN74LVC1G74DCUR",DCU,"CLK D Q_N GND Q CLR_N PRE_N VCC",
@@ -136,7 +136,7 @@ def acquisition():
             ("POST_VALID","ROLE_HELD","AUX_ARM","LOCAL_ARM"),
             ("LIVE","WAKE_EDGE","AUX_ARM","AUX_EN"))
     two(1864,("UNUSED_STROKE","ARMED","CONTINUE"),("UNUSED_STROKE","WAKE_EDGE","WAKE_HELD"),
-        ("START_TIME","PAIR_GOOD","IN_TIME"),("BEFORE_PAIR","PAIR_GOOD","PAIR_HELD"),op="32")
+        ("START_TIME","COMMAND_GOOD","IN_TIME"),("BEFORE_CMD","COMMAND_GOOD","CMD_HELD"),op="32")
     timer(1865,"AUX_ARM","START_TIME",7,"499K",once=True)
     tp(1220,"POST_VALID")
     tp(1221,"WAKE_EDGE")
@@ -152,8 +152,8 @@ def acquisition():
     invert(1882,("CONFIG_N","CONFIG_OK"),("SUPPLY_N","SUPPLY_OK"),("COLD_N","COLD_PROOF"),
            ("ORDER_N","ORDER_OK"),("PRE_CMD","NO_PRE"),("PILOT_OK","NOT_PILOT"))
     triples(1883,("CONFIG_OK","SUPPLY_OK","LEG_VALID","EARLY_HW"),
-            ("LIVE","STOP_N","STOP_A_ENABLE","HEALTH_A"),
-            ("ARMED","CLR_OK","STOP_B_ENABLE","HEALTH_B"))
+            ("PERMIT","INTERLOCK_OK","EXPORT_MADE","LOAD_SAFE"),
+            ("LOAD_SAFE","KEY_HW","LOAD_REQUEST","LOAD_DRIVE"))
     tp(1883,"EARLY_HW")
     block("02    Role cannot change live", "Retain the role sampled at the cold edge.",
           "U1802 separately checks both complements.", "No live election on a failed chain.")
@@ -163,22 +163,22 @@ def acquisition():
     two(1887,("LEADER","FOLLOWER","ROLE_HELD"),("FOLLOWER","END_CODE","ENDS_VALID"),
         ("BEFORE_COMM","FRAMES_OK","COMM_HELD"),("BEFORE_LOCK","CLOCK_LOCK","LOCK_HELD"),op="32")
     dual(1888,stage("CHAIN_HW","BEFORE_COMM"),stage("CLOCK_LOCK","BEFORE_LOCK"))
-    block("03    One-way late checks", "Require a pair before start timer expiry.",
+    block("03    One-way late checks", "Acquire command before start timeout.",
           "Role, WAKE, clock and receipts remain required.", "A restored wire cannot re-clock U1851.")
-    veto(1889,"ROLE_HELD WAKE_HELD IN_TIME PAIR_HELD COMM_HELD LOCK_HELD NO_STALE LOCK_DUE_OK","ORDER_N")
-    triples(1890,("RECENT_A","RECENT_B","RUN_OK","PAIR_GOOD"),
+    veto(1889,"ROLE_HELD WAKE_HELD IN_TIME CMD_HELD COMM_HELD LOCK_HELD NO_STALE LOCK_DUE_OK","ORDER_N")
+    triples(1890,("CMD_OK","ENROLLED","CLOCK_LOCK","COMMAND_GOOD"),
             ("ORDER_OK","AUX_ARM","PRIMED","STATE_OK"),
             ("FEEDBACK_OK","BIAS_OK","PHASE_VALID","CLOCK_LOCK"))
     tp(1888,"PROGRESS_OK")
-    tp(1889,"PAIR_GOOD")
+    tp(1889,"COMMAND_GOOD")
     tp(1890,"STATE_OK")
     tp(1891,"LIVE")
     tp(1892,"START_TIME")
 
 
 def timing():
-    sheet("Stages","From cold probes to live pair receipt",
-          "Quiet line before tests    •    Acquire clock before UVLO    •    Require actual feedback and pair receipt before contact permission")
+    sheet("Stages","From cold probes to command validity",
+          "Quiet line before tests    •    Acquire clock before UVLO    •    Require feedback and a valid CAN command before contact permission")
     block("01    Probe exclusion and TX", "Force recessive before and during either test.",
           "POWER_OK is a separate post-test release.", "Require both probes off before enumeration.")
     invert(1900,("PROBE_CAN","NO_CAN_TEST"),("PROBE_CLOCK","NO_CLOCK_TEST"),
@@ -191,35 +191,22 @@ def timing():
     triples(1903,("LINK_OK","ENDS_VALID","PROBES_IDLE","LINES_OK"),
             ("LINES_OK","POWER_OK","ROLE_HELD","FRAMES_OK"),
             ("CHAIN_HW","RX_AUTH","RX_VALID","RX_STAGE"))
-    block("02    Bounded S7 transfer", "XFER_ARM is a single advance after the dark test.",
-          "The broad span masks only the transition.",
-          "First powered receipt permanently retires dark.")
-    invert(1905,("DARK_N","HEALTH_OK"),("POWERED_N","ACTIVE_RAW"),("SEAT_N","DOCK_OK"),
-           ("SPAN_N","SPAN_OK"),("XFER_ARM","XFER_IDLE"))
-    res(1905,"4K7","XFER_ARM",G)
-    triples(1906,("HEALTH_OK","PAIR_GOOD","BEFORE_XFER","XFER_READY"),
-            ("XFER_READY","XFER_ARM","LEADER","XFER_TRIGGER"),
-            ("XFER_TIME","ACTIVE_RAW","SPAN_OK","ENTER_ACTIVE"))
-    timer(1907,"XFER_TRIGGER","XFER_TIME",3,"200K",once=True)
-    dual(1908,stage("XFER_TIME","BEFORE_XFER"),stage("ENTER_ACTIVE","BEFORE_ACTIVE","POWERED_ON"))
-    block("03    One-way hold", "Take the powered code only in the timed window.", "A second pulse may never renew it.")
-    two(1909,("BEFORE_XFER","HEALTH_OK","DARK_GOOD"),("BEFORE_ACTIVE","SPAN_OK","SPAN_TEST"),
-        ("SPAN_TEST","XFER_TIME","IN_FLIGHT"),("ACTIVE_RAW","POWERED_ON","END_POWERED"))
-    two(1910,("IN_FLIGHT","END_POWERED","LATE_S7"),("DARK_GOOD","LATE_S7","S7_OK"),
-        ("CAN_BLOCK","FDCAN_TX","TX_SAFE"),("RX_TIME","CLOCK_LOCK","LOCK_DELAY"),op="32")
-    triples(1911,("S7_OK","DOCK_OK","LEADER","END_CODE"),
-            ("RX_VALID","RUN_ARM","ENROLLED","PHASE_VALID"),
+    block("02    Keyed passive end code", "The leader requires a valid window throughout.",
+          "Followers use local command expiry.", "Loss on the leader also vetoes load directly.")
+    two(1910,("CAN_BLOCK","FDCAN_TX","TX_SAFE"),("RX_TIME","CLOCK_LOCK","LOCK_DELAY"),op="32")
+    triples(1911,("INTERLOCK_OK","KEY_HW","LEADER","END_CODE"),
+            ("RX_VALID","CLOCK_ARM","ENROLLED","PHASE_VALID"),
             ("CK_WD_OK","DRIVE_OK","CLK_OK","FEEDBACK_OK"))
-    block("04    Local clock and receive", "RUN_CHAIN exists before RUN_OK.", "Retain all late proofs through extinction.")
+    block("03    Local clock and receive", "CLOCK_READY exists before CMD_OK.", "Retain all late proofs through extinction.")
     triples(1914,("RX_STAGE","BIAS_OK","UVLO_CMD","UVLO_D"),
-            ("CLOCK_LOCK","CHAIN_HW","UVLO_D","RUN_CHAIN"),
-            ("LOCK_DELAY","RUN_ARM","ENROLLED","RX_AUTH"))
+            ("CLOCK_LOCK","CHAIN_HW","UVLO_D","CLOCK_READY"),
+            ("LOCK_DELAY","CLOCK_ARM","ENROLLED","RX_AUTH"))
     triples(1916,("PERMIT","FRONT_CMD","FRONT_MADE","FRONT_GO"),
-            ("PAIR_GOOD","RUN_CHAIN","HARD_OK","OPERATING"),
+            ("COMMAND_GOOD","CLOCK_READY","HARD_OK","OPERATING"),
             ("STOP_N","LIVE","OPERATING","PERMIT"))
     tp(1911,"CHAIN_HW")
     tp(1912,"CLOCK_LOCK")
-    tp(1913,"RUN_CHAIN")
+    tp(1913,"CLOCK_READY")
 
 
 def interlocks():
@@ -277,18 +264,17 @@ def actuator():
 
 def final_stage():
     sheet("Lock","Retained contact and clock evidence",
-          "Start window begins at cold authorization    •    A distinct, shorter receive deadline starts on RUN_ARM    •    No autonomous re-entry")
+          "Start window begins at cold authorization    •    A distinct, shorter receive deadline starts on CLOCK_ARM    •    No autonomous re-entry")
     block("01    Retained feedback", "U1802 captures the three actual make proofs.",
           "Dropping one cancels SEQUENCE_OK and progress.", "The physical proofs also gate downstream.")
     dual(1932,stage("RX_TIME","NO_CLOCK_TRY"),stage("DRIVE_OK","BEFORE_DRIVE"))
-    two(1933,("NO_CLOCK_TRY","LOCK_DELAY","RX_DUE"),("BEFORE_DRIVE","DRIVE_OK","DRIVE_HELD"),
-        ("NO_PRE","ENROLLED","STOP_A_ENABLE"),("NO_BANK","ENROLLED","STOP_B_ENABLE"),op="32")
+    two(1933,("NO_CLOCK_TRY","LOCK_DELAY","RX_DUE"),("BEFORE_DRIVE","DRIVE_OK","DRIVE_HELD"),op="32")
     tp(1932,"FRONT_MADE")
     tp(1933,"MAIN_FB")
     tp(1934,"K_OUT_FB")
-    block("02    Missing initial lock", "RUN_ARM follows the 12 to 28 ms MR delay.",
+    block("02    Missing initial lock", "CLOCK_ARM follows the 12 to 28 ms MR delay.",
           "SET 604 kΩ gives a 49.48 ms window.", "The initial cold window is 20.93 s nominal.")
-    timer(1935,"RUN_ARM","RX_TIME",4,"604K",once=True)
+    timer(1935,"CLOCK_ARM","RX_TIME",4,"604K",once=True)
     tp(1938,"RX_TIME")
     res(1801,"33R","SYNC_GATE","SYNCIN")
     power(675,672,677)

@@ -75,8 +75,8 @@ def links(f,native,out):
                             far,src["Default"],src["Domain"],HOLD])
     out("Links","Board Pad Net Direction Id Connection Local_or_field Conductor Destination Default Domain State",entries)
     counts=Counter(e[5] for e in entries)
-    assert counts=={"B8":88,"C3":22,"Wire":110,"Copper":36},counts
-    assert len(tables["Control"])==162 and len(tables["Power"])==94
+    assert counts=={"B8":88,"C3":22,"Wire":102,"Copper":36},counts
+    assert len(tables["Control"])==154 and len(tables["Power"])==94
     direct=[]
     for pad,src in tables["Power"].items():
         if not src["Mate"].startswith("Control."):
@@ -100,7 +100,19 @@ def mates(f,native,out):
     inv={e["Inverter"]:e for e in read(EL/"Inverter"/"Endpoints.csv")}
     assert len(inv)==20
     seats={}
+    # Keep B7 contact geometry frozen. Apply the new population to all three mating faces.
+    changed=set()
     for e in original:
+        side=e["side"]
+        # KiCad annotations require numeric suffixes. B7 labels used A/B suffixes.
+        if side in ("A","B") and e["connector"]=="J9105"+side:
+            e["connector"]="J"+side+"9105"
+        if side!="Cap" and e["pin"] in {f"S{j}" for j in range(3,11)}:
+            interlock="INTERLOCK" if side=="INV" else "INTERLOCK_"+side
+            e["net"]={"S3":"LOAD_EN","S4":"LOAD_RET","S7":interlock,"S8":"INTERLOCK_R"}.get(e["pin"],NC)
+            if e["net"]==NC:
+                e["candidate"]=e["candidate"].split(" / ")[0]+" / empty cavity"
+            changed.add(e["connector"]+"."+e["pin"])
         pin=e["connector"]+"."+e["pin"]
         if e["side"]=="INV":
             if pin.startswith("JINV."):
@@ -115,12 +127,17 @@ def mates(f,native,out):
     for pin,e in inv.items():
         assert native["Inverter"][pin]==e["Net"]
         assert e["Mate"] in f
+        assert f[e["Mate"]]==e["Remote_net"],(pin,e["Mate"],e["Remote_net"],f[e["Mate"]])
     panels=[]
     for pin,e in seats.items():
         received=native["Inverter"][pin] if e["side"]=="INV" else f[pin]
         assert (e["net"] in ("blind",NC))==(received==NC),(pin,e["net"],received)
+        if pin in changed:
+            assert received==e["net"],(pin,e["net"],received)
+            if e["side"]=="INV":
+                assert inv[pin]["Contact"]==e["candidate"],pin
         panels.append([e["side"],pin,e["Y_mm"],e["Z_mm"],e["net"],received,e["candidate"],
-                       "C3" if pin.startswith("J919") else "B7",HOLD])
+                       "C3" if pin.startswith("J919") or pin in changed else "B7",HOLD])
     for pin in ("J9191.1","J9192.1"):
         e=inv[pin]
         panels.append(["INV",pin,e["Y_mm"],e["Z_mm"],e["Net"],e["Net"],e["Contact"],"C3",HOLD])
@@ -144,12 +161,12 @@ def mates(f,native,out):
             if s2=="Cap" and a.startswith("J919"):
                 mat.append(["cap",s1,a,f[a],s2,"dielectric",NC,"blind",HOLD])
                 continue
-            b=(a.replace("J9105B","J9107").replace("J1802","J1803") if s2=="Cap" else
-               a.replace("J9105B","J9105A").replace("J1802","J1801").replace("J9191","J9193").replace("J9192","J9194"))
+            b=(a.replace("JB9105","J9107").replace("J1802","J1803") if s2=="Cap" else
+               a.replace("JB9105","JA9105").replace("J1802","J1801").replace("J9191","J9193").replace("J9192","J9194"))
             assert e["Y_mm"]==seats[b]["Y_mm"] and e["Z_mm"]==seats[b]["Z_mm"]
             mate(s1,a,s2,b,"cap" if s2=="Cap" else "seam")
     assert Counter(q[0] for q in mat)=={"boot":36,"profile":15,"cap":20,"seam":60}
-    assert Counter(q[0] for q in mat if q[7]=="contact")=={"boot":36,"profile":15,"cap":6,"seam":54}
+    assert Counter(q[0] for q in mat if q[7]=="contact")=={"boot":36,"profile":15,"cap":6,"seam":42}
     out("Mates","Interface Left Pin_L Net_L Right Pin_R Net_R Status State",mat)
     return mat
 
@@ -187,19 +204,19 @@ def wiring(f,out):
             run(net,20,80,"bank",desc="One common per side with sealed solder lugs")
         elif net.startswith(("RELEASE_","CHG_","CHARGE_")):
             run(net,22,90,"start")
-        elif net in ("HEALTH_A","DOCK_A","HEALTH_OUT","HEALTH_IN","DOCK_L","AC_P2","AC_REF"):
+        elif net in ("INTERLOCK_A","INTERLOCK_MID","AC_P2","AC_REF"):
             run(net,24,60,"seam")
         else:
             run(net,24,90,"local",len(ends)-1,"Insulated branch points, no paired wires in a single crimp")
-    run("PITCH_P1",*sizes["PITCH_P1"],path="J9105A.P1 / W9601.P1 / J9105B.P1")
+    run("PITCH_P1",*sizes["PITCH_P1"],path="JA9105.P1 / W9601.P1 / JB9105.P1")
     for net,source,tag in [("P2","C32002.1","return"),("P2","C32012.1","local"),
                            ("P2","J9191.1","B target"),("CLK_R_B","J9192.1","B target"),
                            ("CLK_R_A","C32022.1","A reference"),("J104_N","C32011.2","local injection"),
                            ("JBAT_N","R9672.1","launch minus")]:
         run(net,22 if net=="JBAT_N" else 24,65,"tap",desc=tag,path=source+" to "+net+" fixed node")
     for net,source in [("CANH","Control.J7403.1"),("CANL","Control.J7402.1"),
-                       ("RUN_A_N","Control.J2613.1"),("RUN_B_N","Control.J2713.1"),
-                       ("HEALTH_R","Control.J90071.1"),("DOCK_R","Control.J90073.1")]:
+                       ("LOAD_EN","Control.J2611.1"),("LOAD_RET","Control.J2613.1"),
+                       ("INTERLOCK_B","Control.J90070.1"),("INTERLOCK_R","Control.J90071.1")]:
         assert source in runs[net]
     assert set(runs)=={r[1] for r in cut}-{"PITCH_P1"}
     out("Wires","Scope Net Terminals Group AWG mm_each Segments mm_total Material Note State",cut)
@@ -225,7 +242,7 @@ def inventory(f,out):
         refs[code,unit].append(group+"/"+ref)
         bom.append([group,ref,code,name,unit,count,quantity,HOLD])
     assert counts[PPT,"ea"]==24 # 12 on station faces plus 12 at boot. C4 owns two more.
-    assert counts[FEMALE,"ea"]==64 and counts[MALE,"ea"]==66
+    assert counts[FEMALE,"ea"]==52 and counts[MALE,"ea"]==54
     assert counts[SPRING,"ea"]==18 and counts[FLAT,"ea"]==20
     assert counts["0314010.MXP","ea"]==counts["0031.1631","ea"]==counts["0031.1613","ea"]==6
     assert counts["0314020.MXP","ea"]==3

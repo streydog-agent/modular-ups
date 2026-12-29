@@ -422,16 +422,16 @@ def trunk():
     sheet("Trunk","Permanent power and floating signal trunk",
           "A faces the inverter    •    B faces the passive key    •    Hard through P1 and P2    •    Dark tap is never a cable break")
     for j,side in enumerate("AB"):
-        ref="J9105"+side
+        ref="J"+side+"9105"
         block(ref+"   /   face "+side, "Power and signal inserts in one keyed guard.",
-              "Both PP positions populated.", "Empty cavities at S11 and S12." if not j else "S11 and S12 are local TX only.")
-        nets=["P1","AP2_METAL" if not j else "P2","CANH","CANL","RUN_A_"+side,"RUN_A_N",
-              "RUN_B_"+side,"RUN_B_N","HEALTH_"+side,"HEALTH_R","DOCK_"+side,"DOCK_R"]
+              "PP pair fitted. S5/6 and S9/10 empty.", "Empty cavities at S11 and S12." if not j else "S11 and S12 are local TX only.")
+        nets=["P1","AP2_METAL" if not j else "P2","CANH","CANL","LOAD_EN","LOAD_RET",
+              NC,NC,"INTERLOCK_"+side,"INTERLOCK_R",NC,NC]
         nets+=["TX_Y","TX_Z"] if j else [NC,NC]
         ids=["P1","P2"]+["S"+str(k) for k in range(1,13)]
-        add(ref,"Plug","Station   /   "+side,[REC,HDR][j],"BUS48 P2 CANH CANL RUN1 RET1 RUN2 RET2 HEALTH RET3 DOCK RET4 Y Z",nets,ids=ids)
+        add(ref,"Plug","Station   /   "+side,[REC,HDR][j],"BUS48 P2 CANH CANL ENABLE RETURN - - LOOP RET - - Y Z",nets,ids=ids)
         pp(ref)
-        item(ref+" signals",[FEMALE,MALE][j],"Micro-Fit AWG24 single conductor crimp",10+2*j)
+        item(ref+" signals",[FEMALE,MALE][j],"Micro-Fit AWG24 single conductor crimp",6+2*j)
         item(ref+" guard","C3-RAIL-"+side,"PP floating carrier, keyed guide, stop, pre-entry shutter and captive fastening")
         for k in [0,1]:
             r=f"J{9193+k-2*j}"
@@ -440,25 +440,21 @@ def trunk():
     for net in ["AP2_METAL","P2"]:
         cable(net,10,56,"pitch",note="Actual A conductor threads L32000")
     # A and B use a continuous hot conductor with a protected tee.
-    cable("PITCH_P1",10,112,"pitch",note="J9105A.P1 → W9601.P1 → J9105B.P1. Separate branch to Power")
-    block("Bus and two loops","Straight CAN and negative returns.",
-          "Positive halves run through separate LEDs.", "No ground or screen attachment.")
+    cable("PITCH_P1",10,112,"pitch",note="JA9105.P1 → W9601.P1 → JB9105.P1. Separate branch to Power")
+    block("CAN and load enable","S1 through S4 pass straight through.",
+          "Only the keyed master drives S3/S4.", "Leave the return free of any harness bond.")
     for n,sig,dest in [(7403,"CANH","S1"),(7402,"CANL","S2"),
-                       (2611,"RUN_A_B","B.S3"),(2612,"RUN_A_A","A.S3"),(2613,"RUN_A_N","S4"),
-                       (2711,"RUN_B_B","B.S5"),(2712,"RUN_B_A","A.S5"),(2713,"RUN_B_N","S6"),
+                       (2611,"LOAD_EN","S3"),(2613,"LOAD_RET","S4"),
                        (7411,"TX_Y","B.S11"),(7412,"TX_Z","B.S12")]:
-        c(n,sig,"J9105"+dest if "." in dest else "Tee."+dest)
-        cable(sig,24,110 if n in (7411,7412) else 145 if dest.startswith("S") else 60,"trunk")
-    block("Health and dock   /   withdrawal","B side taps before either latch.",
-          "C2 stop relays must also close in S7.", "S9 is position evidence only.")
-    for i,net in enumerate(["HEALTH_B","HEALTH_R","DOCK_B","DOCK_R"]):
+        c(n,sig,"J"+dest[0]+"9105"+dest[1:] if "." in dest else "Tee."+dest)
+        cable(sig,24,110 if n in (7411,7412) else 145,"trunk")
+    block("Passive interlock","Master taps S7 before both latches.",
+          "Seat, lock, stop and 2k20 at inverter.", "S8 returns directly to the master.")
+    for i,net in enumerate(["INTERLOCK_B","INTERLOCK_R"]):
         c(90070+i,net,"Tee.S"+str(7+i))
-        cable(net,24,145 if i%2 else 65,"trunk")
-    for i,(start,end,name) in enumerate([("HEALTH_B","HEALTH_OUT","B health"),("HEALTH_IN","HEALTH_A","A health"),
-                                     ("DOCK_B","DOCK_L","B dock"),("DOCK_L","DOCK_A","A dock")]):
-        button(90071+i,start,end,name)
-    c(90062,"HEALTH_OUT","S90071.3")
-    c(90061,"HEALTH_IN","S90072.1")
+        cable(net,24,145 if i else 65,"trunk")
+    button(90071,"INTERLOCK_B","INTERLOCK_MID","B latch")
+    button(90072,"INTERLOCK_MID","INTERLOCK_A","A latch")
 
 
 def clocks():

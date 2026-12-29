@@ -1,4 +1,4 @@
-"""Regenerate or compare the inhibited C4 inverter and check KiCad's native output."""
+"""Regenerate or compare the direct C4 inverter and check KiCad's native output."""
 import os
 from argparse import ArgumentParser
 from pathlib import Path
@@ -6,10 +6,8 @@ from subprocess import check_output
 from tempfile import TemporaryDirectory
 from time import monotonic
 
-import behavior
 import checks
 import draw
-import migration
 import native
 import schedule
 import screens
@@ -31,8 +29,8 @@ def run(write):
         board=native.parse(native.export(Path(d)))
     native.check_source(board)
     checks.verify(board)
-    data={"Mutation.csv":checks.mutation_test(board)}
-    for result in (schedule.assembly(board),screens.run(board),behavior.replay(board),migration.run()):
+    data={"Mutation.csv":checks.mutation_test(board), "Command.csv":checks.paths(board)}
+    for result in (schedule.assembly(board),screens.run()):
         assert not data.keys() & result.keys()
         data.update(result)
     for filename,content in data.items():
@@ -42,7 +40,7 @@ def run(write):
         assert target.read_bytes()==content.encode("utf-8"),filename
     assert set(data)=={p.name for p in HERE.glob("*.csv")}
     print(f"KiCad {version} ERC clean, {len(board.wires)} devices, {sum(map(len,board.wires.values()))} pins, {len(data)} schedules")
-    print(f"{len(data['Mutation.csv'].splitlines())-1} rewires rejected, {len(data['Adverse.csv'].splitlines())-1} adverse cases, {monotonic()-start:.1f} s, HOLD")
+    print(f"{len(data['Mutation.csv'].splitlines())-1} rewires rejected, {len(data['Command.csv'].splitlines())-1} command cases, 16 loop states, {monotonic()-start:.1f} s, HOLD")
 
 
 if __name__=="__main__":

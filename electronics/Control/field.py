@@ -350,7 +350,7 @@ def gaps():
     two(31717,("B_PILOT","B_FOLLOW","B_HOLD"),op="32")
     block("03    Measured make","Falling timer edge clocks the live sign.",
           "Agreement required throughout the dwell.", "C5 must hard-stop on lost retained evidence.")
-    invert(31713,("L_HOLD","L_EDGE"),("B_HOLD","B_EDGE"))
+    invert(31713,("L_HOLD","L_EDGE"),("B_HOLD","B_EDGE"),("LOAD_REQUEST","LOAD_IDLE"))
     dual(31714,("L_KEEP","L_CHECK","L_EDGE","MAIN_FB","L_WAIT"),
          ("B_KEEP","B_CHECK","B_EDGE","K_OUT_FB","B_WAIT"))
     local(7604,"U31714.5","Actual local match retained through K401 negative arm-load dwell")

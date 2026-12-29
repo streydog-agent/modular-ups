@@ -71,7 +71,10 @@ def projects(files):
             required.add(base/'fp-lib-table')
         if root in files:
             children = re.findall(r'\(property\s+"Sheetfile"\s+"([\w-]+\.kicad_sch)"', root.read_text())
-            if not children or len(children) != len(set(children)):
+            if name == 'Inverter':
+                if children or not all(f'"{ref}"' in root.read_text() for ref in ('J9106', 'INV90001', 'U9122')):
+                    raise SystemExit(f'Expected one complete direct inverter sheet at {root}')
+            elif not children or len(children) != len(set(children)):
                 raise SystemExit(f'Check missing or duplicate child references in {root}')
             required.update(base/child for child in children)
     # The shared-rail study replaces auxiliary power distribution. Keep the

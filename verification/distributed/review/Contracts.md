@@ -1,5 +1,7 @@
 # Inhibited input to Phase C
 
+**Historical B8 study.** The [current contact map](LoadEnable.md), [master contract](Master.md) and [register](../../../docs/interfaces.csv) supersede the RUN channels, separate dock check, powered load code, MCU, ADC feedback, capacitor bank and external AC controls below. [Independent native check](inverter.py) · [Direct adapter](../../../electronics/Inverter/Simplification.md). Recheck timing, regulator, returns, physical fit and outlet before claiming any margin.
+
 [B8 decision and adverse cases](README.md) · [Interface register](../../../docs/interfaces.csv) · [Package and signal routes](Routes.csv) · [Power to Control reservations](Pairs.csv)
 
 One engineering trial for three **identical** stations. S01 nearest the inverter, S02 fixed pilot, S03 farthest with the sole physical key, clock and outer loop. Keep the full [A1 allocation](../systems/Allocation.csv) and [dependencies](../systems/Dependencies.csv) as the retirement checklist. No central starter, new station MCU, auxiliary backplane rails, shared 12 V, extra return card or second regulator. No hot re-election or fourth participant. A different roster, mixed packs or one weak source needs new evidence before use. No decision to drop modular expansion from the goal.

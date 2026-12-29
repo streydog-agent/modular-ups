@@ -127,7 +127,7 @@ class Wired(Trial):
 
 def exercise(doc,out):
     b=parse(doc)
-    assert len(parse_logic(b,True)[1])==39
+    assert len(parse_logic(b,True)[1])==37
     for pilot,leader in [(True,False),(False,False),(False,True)]:
         Wired(b,pilot,leader).release()
     t=Wired(b,proof=False,case="as drawn").diagnostic().impulse()

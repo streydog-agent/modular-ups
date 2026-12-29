@@ -1,18 +1,18 @@
 Pin,Native,Substituted,Fault,Result
-U2201.10,CLK_R_ISO,P2,CAN return bridge,Rejected
-U2744.4,INV48_N,P2,Negative challenge bypass,Rejected
-R21303.1,SUM_TH_HI,SUM_HI,Comparator reference shorted to collector,Rejected
-R30010.2,VS_A_SUM_M,VS_A_M,Differential summing junction alias,Rejected
-J9106.S11,NC,CLK_A,Clock injection,Rejected
-U9121.4,END_SHUNT,HC_IN,Active code bypass,Rejected
-K90005.8,LB,L_OUT,Bypassed second line cut,Rejected
-K90006.9,NB,NA,Cut neutral bypass,Rejected
-W90001.2,PE,P2,Earth tied to P2,Rejected
-K2403.2,INV48_P,FEED_P,Direct uncontrolled bypass,Rejected
-U2202.40,TRANSFER_D,LOCK_OK,Stale precharge map,Rejected
-U2707.3,DWELL_A,V3V3,False dwell,Rejected
-U2451.9,COM_B,ACT12,Reduced release clamp,Rejected
-Q98711.1,B_G2,A_G1,Shared driver,Rejected
-U2775.7,INV48_N,P2,Meter bridges return,Rejected
-F2111.2,CAN_1,BUS48,Fuse bypass,Rejected
-U2103.3,I_LOAD,I_AUX,Meter sign and order,Rejected
+F2101.2,INV48_P,P1,Fuse bypass,Rejected
+INV90001.DCN,P2,PE_HEAD,DC return on earth,Rejected
+J9192.1,CLK_R_ISO,P2,Clock target on power return,Rejected
+R2205.2,CANL,CLK_B,CAN and clock joined,Rejected
+U9122.1,LOAD_EN,LOAD_RET,LED inputs tied,Rejected
+U9122.2,LOAD_RET,P2,Enable return bypass,Rejected
+J402.1,RC1,NC,Remote lead lost,Rejected
+J402.2,RC2,LOAD_RET,Dry contact driven from source,Rejected
+S90007.12,SEAT,INTERLOCK,Seat bypass,Rejected
+S90008.12,LOCK,SEAT,Lock bypass,Rejected
+S9150.12,STOP,LOCK,Stop bypass,Rejected
+R9115.1,STOP,INTERLOCK_R,End resistor bypass,Rejected
+J9106.S5,NC,LOAD_EN,Unwanted spare pin tap,Rejected
+J9106.S9,NC,SEAT,Second interlock path retained,Rejected
+QF90001.2,LOAD_L,OEM_L,Live pole bypass,Rejected
+J9302.2,LOAD_N,P2,AC load returned via DC wiring,Rejected
+W90001.2,PE_LOAD,NC,Protective conductor interrupted,Rejected

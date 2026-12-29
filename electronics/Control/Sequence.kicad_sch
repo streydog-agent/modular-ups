@@ -144,7 +144,7 @@
 (pin passive line (at -5.08 0 0)(length 3.81)(name "P"(effects(font(size 1.22 1.22))))(number "1"(effects(font(size 1.02 1.02)))))
 ))
 )
-(text "22    /    Front and export sequence"(exclude_from_sim no)(at 18 19 0)(effects(font(size 3.3 3.3)(bold yes)(color 19 55 80 1))(justify left))(uuid "1cb75bdd-1166-5b06-90f5-4c6bab5783a2"))
+(text "19    /    Front and export sequence"(exclude_from_sim no)(at 18 19 0)(effects(font(size 3.3 3.3)(bold yes)(color 19 55 80 1))(justify left))(uuid "1cb75bdd-1166-5b06-90f5-4c6bab5783a2"))
 (text "Contact requests are 3V3 active high    •    Every external witness fails low    •    A live gap window cannot replace physical challenge"(exclude_from_sim no)(at 18 27 0)(effects(font(size 1.65 1.65)(color 19 55 80 1))(justify left))(uuid "ecee3881-ccef-5969-8c51-6289e5a10240"))
 (text "CONTROL   /   C2      HOLD"(exclude_from_sim no)(at 482 19 0)(effects(font(size 1.8 1.8)(bold yes)(color 13 112 106 1))(justify left))(uuid "d7cc179e-ddaa-5a71-98c4-3a2b0ad1dcba"))
 (polyline(pts(xy 18 33)(xy 575 33))(stroke(width 0.28)(type default)(color 77 143 156 1))(fill(type none))(uuid "fa6b090e-6165-546d-8be7-14ffd4d5a0fc"))

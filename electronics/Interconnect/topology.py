@@ -61,13 +61,17 @@ def base(f,boards,mat,*,missing=(),force=True,stops=True,boot=True,grounded=Fals
             through("JAW"+str(i))
             for k in (3,4):
                 through("JAW"+str(i),1,k)
-        # Panel contacts and unpowered optocoupler LED directions are
-        # separately tested below. Passive dark CAN and clock remain copper.
         if stops:
-            for n in range(90071,90075):
+            for n in (90071,90072):
                 through("S"+str(n),1,3)
-            for n in (90013,90014):
+        # Explicitly select only the far end. These are ideal relay contact
+        # states for tracing, not evidence that the master can actually arm.
+        if site=="S03":
+            for n in (90070,90071):
                 through("Control.K"+str(n),4,6)
+            if force:
+                for n in (2601,2602):
+                    through("Control.K"+str(n),4,6)
         if force:
             for leg in (11,21):
                 through("S0",leg,leg+1)
@@ -76,6 +80,10 @@ def base(f,boards,mat,*,missing=(),force=True,stops=True,boot=True,grounded=Fals
             through("Power.R9670",1,4)
         if grounded:
             g.join(site+".BT101.2","external")
+    if stops:
+        for r in ("INV.S90007","INV.S90008","INV.S9150"):
+            if r not in skip:
+                g.join(r+".11",r+".12")
     add("Cap",{i:n for i,n in f.items() if parts[i.split(".")[0]].scope=="Cap"})
     for kind,left,a,x,right,b,y,active,_ in mat:
         if kind=="boot" and not boot:
@@ -123,12 +131,21 @@ def coverage(native):
     q("U31200",{1:"PRE_TRIP",2:"PGND",3:"PRE_SENSE",4:"PRE_REF",5:"V5_LOCAL"})
     q("U31205",{2:"DIAG_N",3:"PRE_TRIP",5:"TEST_START",9:"PRE_LIMIT",11:"BR_CLEAR",12:"TEST_VALID"})
     q("U1801",{2:"PGND",9:"CLK_R_ISO",11:"TX_Y",12:"TX_Z",13:"CLK_B",14:"CLK_A"})
-    q("U90112",{1:"S3_B",3:"S3_A",4:"PGND"})
-    q("U90118",{1:"S5_B",3:"S5_A",4:"PGND"})
-    i("U2201",{2:"P2",9:"CLK_R_ISO",13:"CANH",12:"CANL"})
+    for n,k,contact,source in [(2611,3,2601,"LOAD_LIMIT"),(2613,4,2602,"PGND"),
+                               (90070,7,90070,"END_SENSE"),(90071,8,90071,"PGND")]:
+        q(f"J{n}",{1:f"S{k}_T"})
+        q(f"K{contact}",{4:source,6:f"S{k}_T"})
+    i("J9106",dict(P1="P1",P2="P2",S1="CANH",S2="CANL",S3="LOAD_EN",S4="LOAD_RET",
+                    S5=NC,S6=NC,S7="INTERLOCK",S8="INTERLOCK_R",S9=NC,S10=NC,S11=NC,S12=NC))
     i("R2207",{1:"REF_TEST",2:"CLK_R_ISO"})
-    for j,letter in enumerate("AB"):
-        i(f"U{9122+j}",{1:"RUN_"+letter+"_P",3:"RUN_"+letter+"_N",4:"P2"})
+    i("U9122",{1:"LOAD_EN",2:"LOAD_RET",3:"RC2",4:"RC1"})
+    i("J402",{1:"RC1",2:"RC2"})
+    i("INV90001",{"R1":"RC1","R2":"RC2","DCP":"INV48_P","DCN":"P2"})
+    i("F2101",{1:"P1",2:"INV48_P"})
+    i("S90007",{11:"INTERLOCK",12:"SEAT"})
+    i("S90008",{11:"SEAT",12:"LOCK"})
+    i("S9150",{11:"LOCK",12:"STOP"})
+    i("R9115",{1:"STOP",2:"INTERLOCK_R"})
     for j,(r,net) in enumerate([("AP2","P2"),("BOND","P2"),("ARF","CLK_R_A")]):
         n=32000+10*j
         q("U"+str(n),{1:"AC12",2:r+"_HI",3:r+"_LO",4:"PGND",5:"PGND",6:"STRIKE"})
@@ -136,19 +153,17 @@ def coverage(native):
 
 
 def check_signals(g):
-    # Short only the low-side line transceiver and TVS pins together.
-    # Crucially, no isolation barriers or station ground cross that short.
+    master_return=g.same("S03.Power.J554.1","INV.J9106.P2")
+    # Deliberately short the populated line contacts. Only the selected
+    # master can reference the returned pairs to its own PGND.
     for h in SITES:
-        pins=[f"{h}.J9105A.S{i}" for i in range(1,11)]+[f"{h}.J1801.C{i}" for i in range(1,5)]
-        pins+=[f"{h}.J9105B.S{i}" for i in range(1,13)]
-        pins.extend([h+".J9193.1",h+".J9194.1"])
-        # The two pilot tips are not part of the low-side line fault. Test
-        # single pilot-barrier losses independently below.
-        g.join(*pins[:-2])
+        pins=[f"{h}.JA9105.S{i}" for i in (1,2,3,4,7,8)]+[f"{h}.J1801.C{i}" for i in range(1,5)]
+        pins+=[f"{h}.JB9105.S{i}" for i in (1,2,3,4,7,8,11,12)]
+        g.join(*pins)
     for h in SITES:
-        assert not g.same(h+".J9105A.S1",h+".Power.J554.1")
-        assert not g.same(h+".J9105A.S1","INV.J9106.P2")
-        assert not g.same(h+".J9105A.S1",h+".J9105A.P1")
+        assert g.same(h+".JA9105.S1","S03.Power.J554.1")
+        assert g.same(h+".JA9105.S1","INV.J9106.P2")==master_return
+        assert not g.same(h+".JA9105.S1",h+".JA9105.P1")
 
 
 def audit(f,native,mat,out):
@@ -158,37 +173,61 @@ def audit(f,native,mat,out):
         assert bool(actual)==expected,(group,name,actual,expected)
         rows.append([group,name,"joined" if actual else "separate",detail,HOLD])
     g=base(f,native,mat)
+    paths={3:("S03.Control.K2601.4","INV.U9122.1"),4:("S03.Control.J2613.1","INV.U9122.2"),
+           7:("S03.Control.K90070.4","INV.R9115.1"),8:("S03.Control.J90071.1","INV.R9115.2")}
+    # Open the driven contacts to check the two returns separately. When
+    # enabled both returns meet only at S03 PGND, never on the harness.
+    passive=base(f,native,mat,force=False)
+    for k,(src,end) in paths.items():
+        test("chain",f"S{k} complete",g.same(src,end),True,"From keyed S03 to physical load")
+        for j,(_,other) in paths.items():
+            if j>k:
+                test("chain",f"S{k} separate S{j}",passive.same(end,other),False,"No harness bridge")
+        for rc in ("INV.J402.1","INV.J402.2"):
+            test("chain",f"S{k} isolated {rc}",g.same(end,rc),False,"PhotoMOS barrier")
+    for lost in ("INV.S90007","INV.S90008","INV.S9150"):
+        bad=base(f,native,mat,missing=[lost])
+        test("chain",lost,bad.same(*paths[7]),False,"One open inverter contact breaks S7")
+    for n in (2601,2602,90070,90071):
+        bad=base(f,native,mat,missing=[f"S03.Control.K{n}"])
+        k={2601:3,2602:4,90070:7,90071:8}[n]
+        test("chain",f"K{n} open",bad.same(f"S03.Control.K{n}.4",paths[k][1]),False,"Master contact opens")
+    cold=base(f,native,mat,missing=[f"S03.Control.K{j}" for j in (2601,2602,90070,90071)])
     for s in SITES:
         same=lambda a,b:g.same(s+"."+a,s+"."+b)
         for arm,a,b in [("positive","BT101.1","Power.J7840.1"),("negative","BT101.2","Power.J7841.1"),
-                        ("PGND","Power.J554.1","J9105B.P2"),("return","Power.J554.1","J9105A.P2"),
-                        ("P1","Power.J7844.1","J9105B.P1"),("fuses","Power.J7842.1","Power.J7843.1")]:
+                        ("PGND","Power.J554.1","JB9105.P2"),("return","Power.J554.1","JA9105.P2"),
+                        ("P1","Power.J7844.1","JB9105.P1"),("fuses","Power.J7842.1","Power.J7843.1")]:
             test(s,arm,same(a,b),True,a+" to "+b)
         for a,b in [("TP1202.1","J7822.1"),("TP1203.1","J7821.1"),("TP8401.1","J7819.1"),("TP8402.1","J7820.1")]:
             test(s,a,same("Control."+a,"Power."+b),True,"Remote Kelvin, never the power pad")
         for k in (1,2):
-            test(s,f"passive CAN {k}",g.same(s+f".J9105A.S{k}","Cap.J9107.S"+str(k)),True,"Even dark tap")
+            test(s,f"passive CAN {k}",g.same(s+f".JA9105.S{k}","Cap.J9107.S"+str(k)),True,"Even dark tap")
         for k in range(1,5):
             test(s,f"clock {k}",g.same(s+f".J1802.C{k}","INV.JINV1.C"+str(k)),True,"Control copper or unsplit pickup")
-        for k in (3,5):
-            test(s,f"no RUN bypass {k}",same(f"J9105A.S{k}",f"J9105B.S{k}"),False,"One real series LED per station")
-            test(s,f"straight return {k+1}",same(f"J9105A.S{k+1}",f"J9105B.S{k+1}"),True,"No case tie")
-        for k in (7,8,9,10):
-            test(s,f"health and dock {k}",g.same(s+f".J9105B.S{k}","INV.J9106.S"+str(k)),True,"Both latches seated")
+        for k,(src,end) in paths.items():
+            test(s,f"passive S{k}",passive.same(s+f".JB9105.S{k}",end),True,"Seated without station power")
+            bad=base(f,native,mat,missing=[s+f".JA9105.S{k}"])
+            test(s,f"sever S{k}",bad.same(src,end),False,"No substitute conductor")
+        for k in (5,6,9,10):
+            for face in "AB":
+                assert f[f"J{face}9105.S{k}"]==NC
+        for n in (2601,2602,90070,90071):
+            # The contacts are modeled open on followers. A harness bypass
+            # could still reach the master through common PGND. Check in
+            # isolation before closing any master contact.
+            test(s,f"isolated tap K{n}",cold.same(s+f".Control.K{n}.4",s+f".Control.K{n}.6"),False,"No bypass around open pole")
         for k in (11,12):
-            test(s,f"fold TX{k}",g.same(s+f".J9105B.S{k}","INV.JINV1.C"+str(k-9)),s=="S03","Physical cap only")
+            test(s,f"fold TX{k}",g.same(s+f".JB9105.S{k}","INV.JINV1.C"+str(k-9)),s=="S03","Physical cap only")
         for node in ("Control.J1801.4","Control.J31004.1","Control.J31104.1","Control.J7402.1"):
             test(s,"isolated "+node,same(node,"Power.J554.1"),False,"C4, jaw or CAN does not use P2")
         for lost in ("F501","F1101"):
             bad=base(f,native,mat,missing=[s+"."+lost])
             test(s,"missing "+lost,bad.same(s+".Power.J7842.1",s+".Power.J7843.1"),False,"No route around either FEC")
-        for lost in ("Control.K90013","Control.K90014","S90071","S90072"):
+        for lost in ("S90071","S90072"):
             bad=base(f,native,mat,missing=[s+"."+lost])
-            test(s,"stop "+lost,bad.same("S03.J9105B.S7","INV.J9106.S7"),False,"S7 drops even when keyed")
-        for lost in ("S90073","S90074"):
-            bad=base(f,native,mat,missing=[s+"."+lost])
-            test(s,"dock "+lost,bad.same("S03.J9105B.S9","INV.J9106.S9"),False,"S9 drops separately")
-        for lost in ("J9105A.P2","L32000","L32010","J1801.C4","L32020"):
+            test(s,"unlatch "+lost,bad.same(*paths[7]),False,"Single series break upstream of the end code")
+        for lost in ("JA9105.P2","L32000","L32010","J1801.C4","L32020"):
             bad=base(f,native,mat,missing=[s+"."+lost],force=False)
             lower=s+".Power.J554.1"
             far="INV.J9106.P2"
@@ -199,21 +238,28 @@ def audit(f,native,mat,out):
             if "C4" not in lost and lost!="L32020":
                 check_signals(bad)
                 test(s,"line short with "+lost,bad.same(lower,far),False,"All S and C contacts cross-shorted, no PGND bypass")
-    dark=base(f,native,mat,force=False,stops=False)
+    dark=base(f,native,mat,force=False,stops=True)
     for s in SITES:
         test(s,"live neighbor P1",dark.same("INV.J9106.P1",s+".Power.J7844.1"),True,"Dark tap remains hot up to pair B")
         test(s,"dark cell",dark.same("INV.J9106.P1",s+".Power.J7843.1"),False,"No permanent P1 tie around opposed B")
         test(s,"negative cold",dark.same("INV.J9106.P2",s+".BT101.2"),False,"Raw side isolated at both cuts")
-        test(s,"cold optics",dark.same(s+".J9105A.S7",s+".J9105B.S7"),False,"Health stops open")
+        test(s,"cold loop",dark.same(s+".JA9105.S7",s+".JB9105.S7"),True,"Seated latches are passive")
     off=base(f,native,mat,boot=False)
     test("zero","boots absent",off.same("S01.BT101.2","INV.J9106.P2"),False,"Even if S0 and both mains remain closed")
     test("zero","fused positive absent",off.same("S01.BT101.1","S01.Power.J7840.1"),False,"Physical absence of all twelve wires")
+    # A second unintended ground bond is consequential. Keep this adverse
+    # result separate from the single-open checks with intact insulation.
+    for k in (4,8):
+        bad=base(f,native,mat,missing=["S02.JA9105.P2"])
+        bad.join("S01.Power.J554.1",f"S01.JB9105.S{k}")
+        test("excluded",f"second S{k} ground",bad.same("S01.Power.J554.1","S02.Power.J554.1"),True,
+             "Follower return contact welded or conductor grounded, bypasses broken P2")
     # Negative control: two unauthorized outside bonds CAN carry return.
-    bad=base(f,native,mat,missing=["S02.J9105A.P2"])
+    bad=base(f,native,mat,missing=["S02.JA9105.P2"])
     test("excluded","no outside bonds",bad.same("S01.Power.J554.1","S02.Power.J554.1"),False,"Separated P2 at site 2")
     bad.join("S01.BT101.2","S02.BT101.2")
     test("excluded","two charger returns",bad.same("S01.Power.J554.1","S02.Power.J554.1"),True,"Unsafe bypass, isolation is a mandatory premise")
-    bad=base(f,native,mat,missing=["S02.J9105A.P2"])
+    bad=base(f,native,mat,missing=["S02.JA9105.P2"])
     bad.join("S01.Power.J554.1","S01.J1801.C4")
     test("excluded","one probe reference",bad.same("S01.Power.J554.1","S02.Power.J554.1"),False,"One foreign ground alone")
     bad.join("S02.Power.J554.1","S02.J1801.C4")

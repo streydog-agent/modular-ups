@@ -22,10 +22,10 @@ def test_logic(work,board):
                 continue
             pin=[k for k,v in board.wires["U1802"].items() if v==label]
             assert len(pin)==1,label
-            direction="output" if label in ("POWER_OK","RX_VALID","CLK_OK","RUN_OK","HARD_OK") else t["direction"]
+            direction="output" if label in ("POWER_OK","RX_VALID","CLK_OK","HARD_OK") else t["direction"]
             assert board.pin_types["U1802"][pin[0]]==direction,label
         if not trial:
-            assert all(ports[n]["bits"]==["0"] for n in ("SEQUENCE_OK","FPGA_SAFE_KICK"))
+            assert all(ports[n]["bits"]==["0"] for n in ("SEQUENCE_OK","FPGA_SAFE_KICK","CMD_OK","LOAD_REQUEST"))
         else:
             count=Counter(c["type"] for c in module["cells"].values())
             print("Dry history",dict(count))

@@ -172,10 +172,6 @@ Station,Clip pins,43031-0002,"Moving boot, verify gauge and insulation",ea,10,30
 Station,Clip sockets,43030-0002,"Fixed boot, verify gauge and insulation",ea,10,30,HOLD
 Station,D6F tail,D6F-CABLE2,"Three-way D6F lead, verify connector and length",ea,1,3,HOLD
 Station,D9401,L-53GD,Panel bias,ea,1,3,HOLD
-Station,DOCK_A,C3-FLEX-24,AWG24 copper cable allowance,mm,60,180,HOLD
-Station,DOCK_B,C3-FLEX-24,AWG24 copper cable allowance,mm,65,195,HOLD
-Station,DOCK_L,C3-FLEX-24,AWG24 copper cable allowance,mm,60,180,HOLD
-Station,DOCK_R,C3-FLEX-24,AWG24 copper cable allowance,mm,145,435,HOLD
 Station,DUMP,C3-FLEX-24,AWG24 copper cable allowance,mm,90,270,HOLD
 Station,D_REVERSE,C3-FLEX-26,AWG26 copper cable allowance,mm,80,240,HOLD
 Station,EQ_REQ,C3-FLEX-26,AWG26 copper cable allowance,mm,80,240,HOLD
@@ -194,13 +190,12 @@ Station,FIRE_P,C3-FLEX-20,AWG20 copper cable allowance,mm,90,270,HOLD
 Station,FIX_A,C3-FLEX-24,AWG24 copper cable allowance,mm,90,270,HOLD
 Station,FIX_AB,C3-FLEX-24,AWG24 copper cable allowance,mm,90,270,HOLD
 Station,FUSED_P,C3-K10,AWG10 copper cable allowance,mm,650,1950,HOLD
-Station,HEALTH_A,C3-FLEX-24,AWG24 copper cable allowance,mm,60,180,HOLD
-Station,HEALTH_B,C3-FLEX-24,AWG24 copper cable allowance,mm,65,195,HOLD
-Station,HEALTH_IN,C3-FLEX-24,AWG24 copper cable allowance,mm,60,180,HOLD
-Station,HEALTH_OUT,C3-FLEX-24,AWG24 copper cable allowance,mm,60,180,HOLD
-Station,HEALTH_R,C3-FLEX-24,AWG24 copper cable allowance,mm,145,435,HOLD
 Station,INHIBIT,C3-FLEX-24,AWG24 copper cable allowance,mm,90,270,HOLD
 Station,INPUT_LOSS,C3-FLEX-24,AWG24 copper cable allowance,mm,90,270,HOLD
+Station,INTERLOCK_A,C3-FLEX-24,AWG24 copper cable allowance,mm,60,180,HOLD
+Station,INTERLOCK_B,C3-FLEX-24,AWG24 copper cable allowance,mm,65,195,HOLD
+Station,INTERLOCK_MID,C3-FLEX-24,AWG24 copper cable allowance,mm,60,180,HOLD
+Station,INTERLOCK_R,C3-FLEX-24,AWG24 copper cable allowance,mm,145,435,HOLD
 Station,J102,43025-1000,Fixed    /   P,ea,1,3,HOLD
 Station,J104,C3-TAP-2,Captive taps,ea,1,3,HOLD
 Station,J104_N,C3-FLEX-14,AWG14 copper cable allowance,mm,120,360,HOLD
@@ -232,26 +227,26 @@ Station,J31868,C3-CHECK-2,TAB4,ea,1,3,HOLD
 Station,J31869,C3-CHECK-2,TAB5,ea,1,3,HOLD
 Station,J31870,C3-CHECK-2,TAB6,ea,1,3,HOLD
 Station,J31871,C3-CHECK-2,TAB7,ea,1,3,HOLD
-Station,J9105A,43025-1200,Station   /   A,ea,1,3,HOLD
-Station,J9105A black,1327G6FP,PP finger-proof housing for return,ea,1,3,HOLD
-Station,J9105A contact,261G3-LPBK,"PP silver open barrel, class K 10 AWG",ea,2,6,HOLD
-Station,J9105A guard,C3-RAIL-A,"PP floating carrier, keyed guide, stop, pre-entry shutter and captive fastening",ea,1,3,HOLD
-Station,J9105A red,1327FP,PP finger-proof housing for red high side,ea,1,3,HOLD
-Station,J9105A signals,43030-0002,Micro-Fit AWG24 single conductor crimp,ea,10,30,HOLD
-Station,J9105B,43020-1200,Station   /   B,ea,1,3,HOLD
-Station,J9105B black,1327G6FP,PP finger-proof housing for return,ea,1,3,HOLD
-Station,J9105B contact,261G3-LPBK,"PP silver open barrel, class K 10 AWG",ea,2,6,HOLD
-Station,J9105B guard,C3-RAIL-B,"PP floating carrier, keyed guide, stop, pre-entry shutter and captive fastening",ea,1,3,HOLD
-Station,J9105B red,1327FP,PP finger-proof housing for red high side,ea,1,3,HOLD
-Station,J9105B signals,43031-0002,Micro-Fit AWG24 single conductor crimp,ea,12,36,HOLD
 Station,J9191,C3-LAND23,P2 challenge,ea,1,3,HOLD
 Station,J9192,C3-LAND23,C4 challenge,ea,1,3,HOLD
 Station,J9193,P70-1000045R,P2 challenge,ea,1,3,HOLD
 Station,J9194,P70-1000045R,C4 challenge,ea,1,3,HOLD
 Station,J9680,SMR-06V-B,Profile   /   fixed,ea,1,3,HOLD
 Station,J9681,SMP-06V-BC,Profile   /   key,ea,1,3,HOLD
+Station,JA9105,43025-1200,Station   /   A,ea,1,3,HOLD
+Station,JA9105 black,1327G6FP,PP finger-proof housing for return,ea,1,3,HOLD
+Station,JA9105 contact,261G3-LPBK,"PP silver open barrel, class K 10 AWG",ea,2,6,HOLD
+Station,JA9105 guard,C3-RAIL-A,"PP floating carrier, keyed guide, stop, pre-entry shutter and captive fastening",ea,1,3,HOLD
+Station,JA9105 red,1327FP,PP finger-proof housing for red high side,ea,1,3,HOLD
+Station,JA9105 signals,43030-0002,Micro-Fit AWG24 single conductor crimp,ea,6,18,HOLD
 Station,JAW1,C3-CLIP-P,P split clamp,ea,1,3,HOLD
 Station,JAW2,C3-CLIP-N,N split clamp,ea,1,3,HOLD
+Station,JB9105,43020-1200,Station   /   B,ea,1,3,HOLD
+Station,JB9105 black,1327G6FP,PP finger-proof housing for return,ea,1,3,HOLD
+Station,JB9105 contact,261G3-LPBK,"PP silver open barrel, class K 10 AWG",ea,2,6,HOLD
+Station,JB9105 guard,C3-RAIL-B,"PP floating carrier, keyed guide, stop, pre-entry shutter and captive fastening",ea,1,3,HOLD
+Station,JB9105 red,1327FP,PP finger-proof housing for red high side,ea,1,3,HOLD
+Station,JB9105 signals,43031-0002,Micro-Fit AWG24 single conductor crimp,ea,8,24,HOLD
 Station,JBAT lock,C3-BOOT-12,"One shrouded slide, indexed post adapter, twelve-way withdrawal and interlock",ea,1,3,HOLD
 Station,JBAT1 black,1327G6FP,PP finger-proof housing for return,ea,1,3,HOLD
 Station,JBAT1 contact,261G3-LPBK,"PP silver open barrel, class K 10 AWG",ea,2,6,HOLD
@@ -281,6 +276,8 @@ Station,L32020,C3-AIR,220 T   /   air,ea,1,3,HOLD
 Station,LAMP,C3-FLEX-24,AWG24 copper cable allowance,mm,90,270,HOLD
 Station,LEVER_OFF,C3-FLEX-24,AWG24 copper cable allowance,mm,90,270,HOLD
 Station,LEVER_ON,C3-FLEX-24,AWG24 copper cable allowance,mm,90,270,HOLD
+Station,LOAD_EN,C3-FLEX-24,AWG24 copper cable allowance,mm,145,435,HOLD
+Station,LOAD_RET,C3-FLEX-24,AWG24 copper cable allowance,mm,145,435,HOLD
 Station,LOCAL_NC,C3-FLEX-24,AWG24 copper cable allowance,mm,90,270,HOLD
 Station,L_BIAS,C3-FLEX-26,AWG26 copper cable allowance,mm,80,240,HOLD
 Station,L_LOAD,C3-FLEX-26,AWG26 copper cable allowance,mm,80,240,HOLD
@@ -377,20 +374,12 @@ Station,RELEASE_K,C3-FLEX-22,AWG22 copper cable allowance,mm,90,270,HOLD
 Station,RT101,NTCLE100E3103JB0,10k   /   jaw P,ea,1,3,HOLD
 Station,RT102,NTCLE100E3103JB0,10k   /   jaw N,ea,1,3,HOLD
 Station,RT1401,NTCLE100E3103JB0,Ambient   /   10k,ea,1,3,HOLD
-Station,RUN_A_A,C3-FLEX-24,AWG24 copper cable allowance,mm,60,180,HOLD
-Station,RUN_A_B,C3-FLEX-24,AWG24 copper cable allowance,mm,60,180,HOLD
-Station,RUN_A_N,C3-FLEX-24,AWG24 copper cable allowance,mm,145,435,HOLD
-Station,RUN_B_A,C3-FLEX-24,AWG24 copper cable allowance,mm,60,180,HOLD
-Station,RUN_B_B,C3-FLEX-24,AWG24 copper cable allowance,mm,60,180,HOLD
-Station,RUN_B_N,C3-FLEX-24,AWG24 copper cable allowance,mm,145,435,HOLD
 Station,S0,3120-N524-H7T1-W01D-20A,3120   /   20 A DP,ea,1,3,HOLD
 Station,S0 terminals,C3-3120-TABS,Four insulated power and two release terminations for exact T1 variant,ea,1,3,HOLD
 Station,S0_N,C3-K10,AWG10 copper cable allowance,mm,35,105,HOLD
 Station,S0_P,C3-K10,AWG10 copper cable allowance,mm,35,105,HOLD
-Station,S90071,D2F-01L-D3,B health,ea,1,3,HOLD
-Station,S90072,D2F-01L-D3,A health,ea,1,3,HOLD
-Station,S90073,D2F-01L-D3,B dock,ea,1,3,HOLD
-Station,S90074,D2F-01L-D3,A dock,ea,1,3,HOLD
+Station,S90071,D2F-01L-D3,B latch,ea,1,3,HOLD
+Station,S90072,D2F-01L-D3,A latch,ea,1,3,HOLD
 Station,S9400,XB5AS8442,Latched stop,ea,1,3,HOLD
 Station,S9400 extra,ZBE102,"Second NC contact block, verify stack and wetting",ea,1,3,HOLD
 Station,S9401,D2F-01L-D3,Fresh reset,ea,1,3,HOLD

@@ -54,6 +54,10 @@ def parse_logic(board, include_field=False):
             gates.append((kind,tuple(a[:-1]),a[-1]))
     for r,pins in board.wires.items():
         if not include_field and board.sheets[r] in ("ClipP","ClipN","Limit","Consent","Challenge","TestWinding","TestExport","Reference","Return","Source"):
+            # One spare inverter on the field challenge package also guards cold load idle.
+            if r=="U31713":
+                assert board.models[r]=="SN74LVC14APWR"
+                comb("not",5,6)
             continue
         x=board.models[r]
         if x=="SN74HCS11PWR":
@@ -95,7 +99,7 @@ def parse_logic(board, include_field=False):
             comb("and",1,2)
     gates.append(("nor",tuple(stops),"STOP_N"))
     assert all(pre==V for _,_,_,pre,_,_ in ff)
-    assert len(stops)==6 and len(ff)==(39 if include_field else 15)
+    assert len(stops)==6 and len(ff)==(37 if include_field else 13)
     assert len({out for _,_,out in gates})==len(gates)
     return gates,ff
 
@@ -207,15 +211,12 @@ class Trial:
         self.early().step(AUX_ARM=True)
         self.check("FRESH_D LOCAL_PERMIT CLR_OK EDGE_KEEP","ARMED MR_OK PWM_DRV UVLO_D PERMIT")
         self.step(WAKE_PROVED=True)
-        self.check("ARMED LIVE HEALTH_A HEALTH_B MR_OK LOCAL_PERMIT", "PERMIT PWM_DRV FRESH_D")
-        self.step(BIAS_OK=True,BR_CLEAR=False,LINK_OK=True,DARK_N=False,POWERED_N=True,SPAN_N=False,
-                  SEAT_N=False,SAFE_OFF=False)
-        self.step(PRE_CMD=True)
-        self.check("HEALTH_B","HEALTH_A PRE_REQ")
-        self.step(PRE_CMD=False,BANK_PRE_CMD=True)
-        self.check("HEALTH_A","HEALTH_B BANK_PRE_REQ")
-        self.step(BANK_PRE_CMD=False)
+        self.check("ARMED LIVE MR_OK LOCAL_PERMIT", "PERMIT PWM_DRV FRESH_D LOAD_DRIVE")
+        self.step(BIAS_OK=True,BR_CLEAR=False,LINK_OK=True,SAFE_OFF=False)
         if self.leader:
+            self.check("KEY_HW","INTERLOCK_OK ENDS_VALID")
+            self.step(INTERLOCK_OK=True)
+            self.check("END_CODE ENDS_VALID")
             self.step(PROBE_CAN=True)
             self.check("KEY_HW TEST0 TX_SAFE","CLK_DE TEST1")
             self.step(PROBE_CLOCK=True)
@@ -229,20 +230,18 @@ class Trial:
         return self
 
     def phase(self):
-        self.cold().step(RUN_ARM=True,RX_VALID=True,UVLO_CMD=True,CLK_TX_S=True)
-        self.check("RX_TIME RX_STAGE UVLO_D SYNCIN","RUN_CHAIN PERMIT")
+        self.cold().step(CLOCK_ARM=True,RX_VALID=True,UVLO_CMD=True,CLK_TX_S=True)
+        self.check("RX_TIME RX_STAGE UVLO_D SYNCIN","CLOCK_READY PERMIT")
         self.step(NFAULT_D=True,SYNCOUT=True,CLK_FB=True,CLK_OK=True)
-        self.check("CLOCK_LOCK RUN_CHAIN DRIVE_OK","PERMIT")
+        self.check("CLOCK_LOCK CLOCK_READY DRIVE_OK","PERMIT")
         return self
 
     def pair(self):
-        self.phase().step(REQUEST_A=True,RUN_A_NRX=True)
-        self.check("RECENT_A","PAIR_GOOD RECENT_B")
-        assert self["PA_FIRE"]==self.leader
-        self.step(REQUEST_A=False,REQUEST_B=True,RUN_B_NRX=True)
-        assert self["PB_FIRE"]==self.leader
-        self.step(REQUEST_B=False,RUN_OK=True,HARD_OK=True)
-        self.check("PERMIT PAIR_GOOD","FRONT_REQ PRE_REQ MAIN_REQ BANK_PRE_REQ K_OUT_REQ")
+        # CMD_OK is produced by the FPGA timed contract, exercised in history_tb.
+        self.phase().step(CMD_FRESH=True,HARD_OK=True)
+        self.check("CLOCK_READY","COMMAND_GOOD PERMIT LOAD_DRIVE")
+        self.step(CMD_FRESH=False,CMD_OK=True)
+        self.check("PERMIT COMMAND_GOOD","FRONT_REQ PRE_REQ MAIN_REQ BANK_PRE_REQ K_OUT_REQ LOAD_DRIVE")
         return self
 
     def contact(self,pilot,*,failed=None):
@@ -290,7 +289,7 @@ class Trial:
         return self
 
 
-off="LOCAL_PERMIT ARMED LIVE MR_OK KEY_HW CLK_DE UVLO_D PA_FIRE PB_FIRE PERMIT HEALTH_A HEALTH_B " \
+off="LOCAL_PERMIT ARMED LIVE MR_OK KEY_HW CLK_DE UVLO_D LOAD_DRIVE PERMIT " \
     "PRE_REQ MAIN_REQ FRONT_REQ K_OUT_REQ BANK_PRE_REQ ALLOW_A ALLOW_B PWM_DRV EN_PWM CMD_DIG"
 
 
@@ -310,7 +309,7 @@ def exercise(board):
     s.step(CMD_PWM=True)
     s.check(low=off)
     count+=1
-    for attr in ("WAKE_PROVED","CMD_PWM","PWM_GATE","XFER_ARM"):
+    for attr in ("WAKE_PROVED","CMD_PWM","PWM_GATE","LOAD_REQUEST"):
         s=dry().early().step(**{attr:True})
         s.step(AUX_ARM=True).step(WAKE_PROVED=True)
         s.check(low=off)
@@ -319,13 +318,13 @@ def exercise(board):
         s=dry().early().step(**{attr:False}).step(AUX_ARM=True).step(WAKE_PROVED=True)
         s.check(low=off)
         count+=1
-    active=dry().ready().step(CMD_PWM=True,REQUEST_A=True,DE_REQ=True)
-    active.check("PA_FIRE CLK_DE CMD_DIG")
+    active=dry().ready().step(CMD_PWM=True,LOAD_REQUEST=True,DE_REQ=True)
+    active.check("LOAD_DRIVE CLK_DE CMD_DIG")
     adverse="""COMP_OK RAILS_OK BIAS_OK LEG_OK FAULT_N PORT_LOCKED FLOW_OK PROOF_OK EXT_OK RET_OK
                CK_DONE CK_INIT_N CK_PROGRAM_N CLK_RST_N NRST SEQUENCE_OK AUX_ARM WAKE_PROVED
-               ISO_POST_OK LINK_OK RUN_OK NFAULT_D CLK_OK RUN_ARM RX_VALID ENROLLED K1_NO5 K2_NO5
-               POWER_OK""".split()
-    trips="FAST_TRIP BR_REVERSE BR_PEAK BR_HOT MAIN_REVERSE INPUT_LOSS SEAT_N DARK_N".split()
+               ISO_POST_OK LINK_OK CMD_OK NFAULT_D CLK_OK CLOCK_ARM RX_VALID ENROLLED K1_NO5 K2_NO5
+               POWER_OK INTERLOCK_OK""".split()
+    trips="FAST_TRIP BR_REVERSE BR_PEAK BR_HOT MAIN_REVERSE INPUT_LOSS".split()
     for signal in adverse+trips:
         f=deepcopy(active)
         f.step(**{signal:signal in trips})
@@ -335,17 +334,25 @@ def exercise(board):
         f.step(WAKE_PROVED=False).step(WAKE_PROVED=True)
         f.check(low=off)
         count+=1
-    f=deepcopy(active).step(V5_LOCAL=False,RAILS_OK=False)
-    f.check("BIAS_OK",off)
+    # No comparator state is credited with 5 V missing. U704 runs on 3V3.
+    # Exercise both false-high and low, in operation and before cold capture.
+    for code in (True,False):
+        f=deepcopy(active).step(V5_LOCAL=False,RAILS_OK=False,INTERLOCK_OK=code)
+        f.check("BIAS_OK",off)
+        f.step(V5_LOCAL=True,RAILS_OK=True,INTERLOCK_OK=True).check(low=off)
+        f=dry().early().step(V5_LOCAL=False,RAILS_OK=False,INTERLOCK_OK=code)
+        f.step(AUX_ARM=True).step(WAKE_PROVED=True).check(low=off)
+        count+=2
     f=deepcopy(active).step(CLK_FB=False,SYNCOUT=False)
     f.check(low=off)
     f=deepcopy(active).step(257)
     f.check(low=off)
     f=deepcopy(active)
+    f.step(CMD_OK=False)
     for i in range(9):
         f.step(100,FPGA_SAFE_KICK=False).step(100,FPGA_SAFE_KICK=True)
     f.check("PROGRESS_OK",off)
-    count+=4
+    count+=3
     for sig in ("MAIN_FB","FRONT_FB","K_OUT_FB","FRONT_OK","FIRST_OK","PWM_REQ"):
         f=deepcopy(active).step(**{sig:False})
         f.check(low="PWM_DRV CMD_DIG EN_PWM")
@@ -378,29 +385,24 @@ def exercise(board):
     f.step(PRE_CMD=False,BANK_PRE_CMD=False,MAIN_CMD=True,ALLOW_A_CMD=True,ALLOW_B_CMD=True)
     f.check(low="MAIN_REQ K_OUT_REQ ALLOW_A ALLOW_B")
     count+=2
-    transfer=deepcopy(active).step(XFER_ARM=True)
-    transfer.check("XFER_TIME LIVE")
-    transfer.step(DARK_N=True)
-    transfer.check("LIVE")
-    transfer.step(POWERED_N=False)
-    transfer.check("POWERED_ON LIVE")
-    transfer.step(POWERED_N=True,DARK_N=False)
-    transfer.check(low=off)
-    f=deepcopy(active).step(XFER_ARM=True).step(SPAN_N=True,DARK_N=True)
-    f.check(low=off)
-    count+=2
-    # Keep the other measured leases alive across a stuck S7 span or absent tach.
-    for mode,steps in (("S7",11),("rpm",64)):
-        f=deepcopy(active)
-        if mode=="S7":
-            f.step(XFER_ARM=True).step(DARK_N=True)
-        for j in range(steps):
-            pulse=(j%7)==0
-            f.step(100,FPGA_SAFE_KICK=False,RUN_A_NRX=not pulse,RUN_B_NRX=not pulse)
-            f.step(100,FPGA_SAFE_KICK=True,RUN_A_NRX=True,RUN_B_NRX=True)
-        f.check("PROGRESS_OK RECENT_A RECENT_B",off)
+    # A request cannot energize either pole on a follower, before K501 or
+    # without local authority. Local trips still remove export on every role.
+    f=dry(False).ready().step(LOAD_REQUEST=True,INTERLOCK_OK=True)
+    f.check("PERMIT EXPORT_MADE","KEY_HW LOAD_DRIVE")
+    for loss in ("CMD_OK","COMP_OK","CLOCK_ARM","ENROLLED"):
+        deepcopy(f).step(**{loss:False}).check(low=off)
         count+=1
-    f=dry().cold().step(RUN_ARM=True)
+    dry().pair().step(LOAD_REQUEST=True).check("KEY_HW PERMIT","LOAD_DRIVE")
+    deepcopy(active).step(K_OUT_FB=False).check(low="LOAD_DRIVE")
+    deepcopy(active).step(LOAD_REQUEST=False).check("PERMIT EXPORT_MADE","LOAD_DRIVE")
+    count+=3
+    # Hold the command grant and progress high to isolate tach expiry.
+    f=deepcopy(active)
+    for j in range(64):
+        f.step(100,FPGA_SAFE_KICK=False).step(100,FPGA_SAFE_KICK=True)
+    f.check("PROGRESS_OK CMD_OK",off)
+    count+=1
+    f=dry().cold().step(CLOCK_ARM=True)
     for j in range(249):
         f.step(100,FPGA_SAFE_KICK=False,FAN_TACH=False)
         f.step(100,FPGA_SAFE_KICK=True,FAN_TACH=True)
