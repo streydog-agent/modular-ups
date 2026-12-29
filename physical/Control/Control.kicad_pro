@@ -1,0 +1,84 @@
+{
+  "meta": {
+    "filename": "Control.kicad_pro",
+    "version": 1
+  },
+  "board": {
+    "design_settings": {
+      "rules": {
+        "min_clearance": 0.15,
+        "min_track_width": 0.15,
+        "min_hole_clearance": 0.2,
+        "min_hole_to_hole": 0.25,
+        "min_via_annular_width": 0.125,
+        "min_via_diameter": 0.5,
+        "min_through_hole_diameter": 0.25,
+        "min_copper_edge_clearance": 0.5,
+        "min_silk_clearance": 0.15,
+        "min_text_height": 1.0,
+        "min_text_thickness": 0.15
+      },
+      "defaults": {
+        "silk_line_width": 0.15,
+        "silk_text_size_h": 1.0,
+        "silk_text_size_v": 1.0,
+        "silk_text_thickness": 0.16
+      },
+      "drc_exclusions": [],
+      "meta": {
+        "version": 2
+      },
+      "track_widths": [
+        0,
+        0.15,
+        0.18,
+        0.2,
+        0.25,
+        0.3,
+        0.35,
+        0.5,
+        0.6,
+        0.8,
+        1.0,
+        1.5,
+        2.0
+      ],
+      "via_dimensions": [
+        {
+          "diameter": 0,
+          "drill": 0
+        },
+        {
+          "diameter": 0.55,
+          "drill": 0.25
+        },
+        {
+          "diameter": 0.65,
+          "drill": 0.3
+        },
+        {
+          "diameter": 0.8,
+          "drill": 0.4
+        }
+      ]
+    }
+  },
+  "net_settings": {
+    "classes": [
+      {
+        "name": "Default",
+        "clearance": 0.15,
+        "track_width": 0.18,
+        "via_diameter": 0.55,
+        "via_drill": 0.25,
+        "diff_pair_gap": 0.25,
+        "diff_pair_width": 0.2,
+        "diff_pair_via_gap": 0.25,
+        "priority": 2147483647
+      }
+    ],
+    "meta": {
+      "version": 3
+    }
+  }
+}
