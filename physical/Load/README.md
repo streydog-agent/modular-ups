@@ -9,6 +9,7 @@
 | Review wiring | [Wiring](Wiring.md) · [field deltas](Changes.csv) · [power and signals](ControlStock.csv) · [protective bond](Bond.csv) · [source records](Sources.csv) |
 | Inspect the article | [Receiving and installation review](Inspection.md) · [A4 gauge](Intake.pdf) · [clearance results](Intake.csv) |
 | Estimate stock | [BOM](BOM.csv) · [mass](Budget.csv) · [centres](Centres.csv) · [sheet profiles](Stock.csv) · [DXF](Flats) · [forming](Brake.csv) |
+| Review the shop set | [Manufacture](Manufacture.md) · [flat drawings](Fabrication.pdf) · [detail drawings](Machining.pdf) · [hardware](Hardware.md) · [cone seating](Heads.csv) · [local support screen](Sole.csv) |
 | Rebuild and challenge | [Replay](Resume.md) · [inputs](Basis.csv) · [native readback](Reopen.csv) |
 
 ## Review controls

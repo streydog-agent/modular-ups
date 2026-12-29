@@ -6,7 +6,7 @@ from inspection import dcvent
 RAMP='DC guard'
 DECK='FG restraint'
 SSHOE=Metal(CASE,1.5,1.8,.4,12.)
-GROUND=((82.,106.25,-82.),-87.80,(84.65,103.65))
+GROUND=((81.30,106.80,-82.),-87.80,(84.65,103.65))
 SHROUD=((145.,185.50,-80.50),-86.2,(151.30,181.50))
 SPLIT=POLES['DCP'].x+te.AXIS
 CEIL=43.20

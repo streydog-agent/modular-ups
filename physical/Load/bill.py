@@ -14,7 +14,7 @@ BOARD='Inverter/Inverter.step'
 OWNER={'LoadStored':OEM,'LoadParking':BASE}
 BILL='Part Description Material Operation Qty Unit Instances Detail State'
 WEIGHT='Budget Assembly Instance Part Count Method Trial_g State'
-NOTE='Class Nominal_g Added_g UpperTrial_g CaseInput_g SpareToTrial_g State'
+NOTE='Class Booked_g FullSpans_g Added_g UpperTrial_g CaseInput_g SpareToTrial_g State'
 DIRECT='Load/Exchange/LoadParts.csv'
 
 def load(name):
@@ -163,10 +163,12 @@ def weights():
 
 
 def summary(table):
+    span=sum(r[-2] for r in table if r[1]=='LoadStored' and r[2]!='SwitchDoor')
     for name,test,extra in [(BASE,1600.,40.),(OEM,2650.,45.)]:
         g=sum(r[-2] for r in table if r[0]==name)
-        trial=1.1*g+extra
-        yield [name,round(g,1),extra,round(trial,1),test or '',round(test-trial,1) if test else '',HOLD]
+        full=g+(span if name==BASE else 0.)
+        trial=1.1*full+extra
+        yield [name,round(g,1),round(full,1),extra,round(trial,1),test,round(test-trial,1),HOLD]
 
 if __name__=='__main__':
     save='--write' in sys.argv

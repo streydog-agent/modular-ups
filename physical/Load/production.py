@@ -66,7 +66,8 @@ def contour(part,f,o):
                 sign=(1 if c.Axis.z>0 else -1)*(-1 if e.Orientation=='Reversed' else 1)
                 sweep=degrees(e.Length/c.Radius)
                 kind='CIRCLE' if sweep>359.99999 else 'ARC'
-                angle=degrees(atan2(a.y-centre.y,a.x-centre.x))%360
+                # Stable branch cut for horizontal radii after BREP import.
+                angle=round(degrees(atan2(a.y-centre.y,a.x-centre.x)),8)%360
                 d=[value(k) for k in [centre.x,centre.y,c.Radius,angle,sign*sweep]]
             yield (part,i,n,kind,value(a.x),value(a.y),value(b.x),value(b.y),*d,HOLD)
 
