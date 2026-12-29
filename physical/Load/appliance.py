@@ -123,6 +123,8 @@ def case(m):
         spokes.append(spoke)
     add_oem(m,'FanGuard','Fixed fan screen',union(*(rings+spokes)),STEEL)
     outlet=lever_plate(ACF,90.5,14.95,2.4,68.,33.7,3.8,X)
+    for z in BUTTON_Z:
+        outlet=bore(outlet,lever_plate(ACF-.1,BUTTON_Y-4.2,z-4.7,1.98,8.4,9.4,.90,X))
     add_oem(m,'GFCI','Duplex GFCI · suffix gauge',bore(outlet,*relief),WHITE)
     for key,z,color in [('Test',BUTTON_Z[0],RED),('Reset',BUTTON_Z[1],BLACK)]:
         push=lever_plate(ACF-1.2,BUTTON_Y-4,z-4.5,1.2,8,9,.9,X)
