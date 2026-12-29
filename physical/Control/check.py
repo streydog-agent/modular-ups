@@ -76,7 +76,9 @@ def adverse(work):
     board=k.LoadBoard(str(path))
     track=max((t for t in board.GetTracks() if t.GetNetname().rsplit('/',1)[-1]=='CLK_A'),
               key=lambda t:t.GetLength())
-    board.Remove(track)
+    # Delete this disposable segment while KiCad owns it. Remove transfers
+    # ownership to Python and can crash pcbnew 9.0.2 during garbage collection.
+    board.Delete(track)
     board.FindFootprintByReference('TP7301').SetValue('DELIBERATE_TEST_MISMATCH')
     assert k.SaveBoard(str(path),board,True)
     found=drc(work)
