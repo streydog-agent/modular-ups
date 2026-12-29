@@ -202,7 +202,7 @@ Even making the listed controller and bank free leaves $2,250.34. Removing all $
 
 At the original review the working baseline differed from the then-current main by 42 commits and 958 paths including 608 CSVs, 23 schematics and only one directly changed PCB, ClockHead. Generated variants are additional evidence. Counts cannot measure labor. They show that the path from a proposed schematic to a physically integrated station needs an explicit owner. The earlier broad run took about 41 minutes while a scoped integration run took about three. They covered different revisions and workloads. Never infer coverage from duration.
 
-See [AGENTS.md](../AGENTS.md#first-batch) for the current assignments. The following evidence is needed later. It is grouped by dependency and carries no current assignment.
+For current work see the [handoff](handoff.md). The evidence below records the earlier dependencies and carries no current assignment.
 
 <a id="proposed-next-slices-in-dependency-order"></a>
 
