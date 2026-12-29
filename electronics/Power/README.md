@@ -2,7 +2,7 @@
 
 **Engineering schematic · inhibited · HOLD.** Follow the top row from the battery shunt through K402, the two boost phases and K501 to the shared bus. Either end can supply the 12 V converter. Power derives the 10 V gate rail locally. The [Control board](../Control/README.md) returns logic power and commands the switches.
 
-**[Power schematic](../drawings/Power-Schematic.pdf)** · [Gate supply on sheet 10](GateBias.kicad_sch) · [Feedback and enable margins](Limits.md#local-gate-supply)
+**[Power schematic](../drawings/Power-Schematic.pdf)** · [Gate supply on sheet 10](GateBias.kicad_sch) · [Feedback and enable margins](Limits.md#local-gate-supply) · [Current layout](../../physical/Power/Power.kicad_pcb)
 
 **[Electrical block diagram and component index](Blocks.pdf)** · [Editable Inkscape drawing](Overview.svg) · [Control board](../Control/README.md)
 
@@ -35,7 +35,7 @@ See the [relay architecture](../../docs/relay-450.md) and open [Power.kicad_sch]
 ## Schematics and evidence
 
 * [Interface ownership](Boundary.md), [direct and field endpoints](Endpoints.csv), [pin-level export](Pins.csv), [component accounting](Population.csv) and [candidate BOM](BOM.csv).
-* [Physical candidates](Packages.md), [pad checks](Pads.csv), [old-board comparison](Netlist.csv) and [reported layout discrepancies](LayoutGap.csv). The PCB is a historical reference. Its tracks do not implement these sheets.
+* [Physical candidates](Packages.md), [pad checks](Pads.csv), [old-board comparison](Netlist.csv) and [reported layout discrepancies](LayoutGap.csv). The PCB beside these sheets is a retired comparison fixture. Use [physical/Power](../../physical/Power/README.md) for routing, placement and occupied STEP.
 * [Engineering screens and open risks](Limits.md) cover the [load pulse](Pulse.csv), precharge, fault and bias examples.
 
 Run from this directory with KiCad 9, its footprint libraries and Python 3 available.

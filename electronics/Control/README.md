@@ -2,7 +2,9 @@
 
 Each battery module has a Power board that delivers energy and a Control board that decides when to connect and how much to draw. One station starts the empty bus. A separate key selects the station that sends the shared clock and inverter command. All three modules use identical electronics.
 
-**[Current Control schematic](../drawings/Control-Schematic.pdf)** · [Changes from the review drawing](Review.md) · [KiCad project](Control.kicad_pro)
+**[Current Control schematic](../drawings/Control-Schematic.pdf)** · [Changes from the review drawing](Review.md) · [KiCad schematic project](Control.kicad_pro) · [Current layout](../../physical/Control/Control.kicad_pcb)
+
+The PCB in this schematic folder belongs to the retired central design. Use [physical/Control](../../physical/Control/README.md) for routing, placement and occupied STEP.
 
 Control uses 267 fitted parts, 181 lands and 7 intentionally open links. The 17 pages include an index. Start with the [watchdog on page 12](../drawings/Control-Schematic.pdf#page=12), [common cutoff on page 13](../drawings/Control-Schematic.pdf#page=13) and [eight outputs on page 14](../drawings/Control-Schematic.pdf#page=14). [LayoutGap.csv](LayoutGap.csv) records discrepancies with the previous PCB. Buying, layout, programming and energized work remain on hold.
 

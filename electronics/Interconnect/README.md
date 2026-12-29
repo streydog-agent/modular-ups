@@ -1,5 +1,7 @@
 # Station wiring and passive end
 
+For formed lengths, gauges and terminations use the [installed station loom](../../physical/Harness/Handoff.md), [Mueller clip leads and inline F101](../../physical/Case/Clamps.md) and [dock wiring](../../physical/Load/Wiring.md). The [length reconciliation](../../physical/Harness/Allowances.csv) separates the schematic allowances from the formed wires.
+
 **C3 draft, [engineering HOLD](../../docs/Signoff.csv).** [Interconnect.kicad_sch](Interconnect.kicad_sch) is the KiCad 9 wiring hierarchy. Three identical station harnesses, one passive cap. It creates no PCB. The only station laminates are [Power](../Power/Power.kicad_sch) and [Control](../Control/Control.kicad_sch). Their children contain all the active circuitry. The separate [inverter](../Inverter/Endpoints.csv) supplies the other end. R31319 remains open and holds CLIP_OK low pending clip and return qualification. Preserve every other physical omission and cold lockout. No procurement, construction, programming or operation is authorized.
 
 | Trace | Authoritative files |

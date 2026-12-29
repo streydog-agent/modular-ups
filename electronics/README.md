@@ -2,7 +2,16 @@
 
 **[Schematic index and page guide](drawings/README.md)** · [Power](drawings/Power-Schematic.pdf) · [Control](drawings/Control-Schematic.pdf) · [Interconnect](drawings/Interconnect-Schematic.pdf) · [Inverter](drawings/Inverter-Schematic.pdf)
 
-The [C1–C4 review drafts](../docs/handoff.md) cover the two station boards, their wiring and the removable inverter module. See the project notes for [Power](Power/README.md), [Control](Control/README.md), [Interconnect](Interconnect/README.md) and [Inverter](Inverter/README.md). Layout, fabrication and operation remain on hold.
+Use these four projects for the [39 active schematic sheets](drawings/README.md). The distributed station repeats three times and the inverter adapter appears once. **Open the routed boards in [physical/](../physical/Interface.md)**. All PCB files in `electronics/` belong to earlier designs, including the old Power and Control boards beside the new schematic files.
+
+| Function | Circuit and pin register | Installed design |
+|---|---|---|
+| C1 · Battery input, boost, local bias and branch | [Power](Power/README.md) | [Power board](../physical/Power/README.md) |
+| C2 · Sensing, watchdog, MCU and FPGA | [Control](Control/README.md) | [Control board](../physical/Control/README.md) |
+| C3 · Repeated field wiring and passive key | [Interconnect](Interconnect/README.md) | [Loom](../physical/Harness/README.md) and [battery leads](../physical/Case/Clamps.md) |
+| C4 · Remote, terminations and factory outputs | [Inverter](Inverter/README.md) | [Carrier](../physical/Inverter/README.md) and [dock](../physical/Load/README.md) |
+
+[Change comparison](../physical/Fabrication/README.md#electrical-change-boundary) · [Installed review](../physical/Review/README.md) · [Reproduction](../docs/handoff.md#reproduction) · **[Engineering HOLD · 0 units and 0 J](../docs/Signoff.csv)**
 
 ## Historical DP2 reference
 
