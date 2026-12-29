@@ -1,6 +1,18 @@
 # C1 · battery station Power
 
-**Engineering schematic · inhibited · HOLD.** Start with the [relay architecture](../../docs/relay-450.md) and open [Power.kicad_sch](Power.kicad_sch) as the root in KiCad 9. The first sheet maps both precharge branches, the test load, the auxiliary taps and the main current path. [Review.md](Review.md) describes the retired baseline.
+**Engineering schematic · inhibited · HOLD.** Follow the top row from the battery shunt through K402, the two boost phases and K501 to the shared bus. Either end can supply the 12 V converter. The [Control board](../Control/README.md) returns logic and gate power and commands the switches.
+
+**[Electrical block diagram and component index](Blocks.pdf)** · [Editable Inkscape drawing](Overview.svg) · [Power schematic](../drawings/Power-Schematic.pdf)
+
+[![Power board battery and bus paths, supplies, drive commands, trips and measurements](Overview.svg)](Blocks.pdf)
+
+Select a colored block in the PDF to open its detail sheet. A covers supplies and returns, B relays and precharge, C conversion and storage, D commands and trips, and E measurements and the battery test. The last two pages link each reference group to its diagram. Page numbers beside block names refer to the [KiCad sheets](../drawings/Power-Schematic.pdf). Red dashes mark vetoes. Dots mark junctions. Signals grouped on an arrow have separate conductors.
+
+The [source](Overview.svg) has eight pages in Inkscape 1.4. Browsers show the overview. Self-review against the KiCad 9 export at `58b26a2` assigned all 280 [live references](Population.csv) once across 53 blocks. These include 220 board parts, four chassis resistors, 49 lands including probes and mounts, and seven open links. The [comparison](Netlist.csv) also lists 57 removed references. Keep those out of the index. When updating the map, check the [pin nets](Pins.csv), [39 terminals](Endpoints.csv) and [31 Control connections](../../docs/relay-pairs.csv).
+
+## Schematic sheets
+
+See the [relay architecture](../../docs/relay-450.md) and open [Power.kicad_sch](Power.kicad_sch) as the root in KiCad 9. [Review.md](Review.md) describes the retired baseline.
 
 | Sheet | Function |
 |---|---|
