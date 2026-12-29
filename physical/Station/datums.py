@@ -4,6 +4,7 @@ from dataclasses import dataclass
 from pathlib import Path
 import csv
 import io
+from math import cos, sin, radians
 import sys
 
 HERE = Path(__file__).resolve().parent
@@ -23,17 +24,27 @@ CUP_DEPTH = 7.50
 MATE_Z = 71.5
 FUSE_X = (24., 52.)
 STOP = (103.5, 41., 63.5)
-BOOT = 63.50
-BATTERY = ((87., 80.), (96., 80.))
-THERMAL = (97.5, 94.5, 91.5, 88.5, 85.5)
+BOOT = 59.5
+PITCH_UP = 15.
+BOOT_HEIGHT = 79.
+BATTERY = ((84.6, 0.), (93.6, 0.))
+THERMAL = (95.1, 92.1, 89.1, 86.1, 83.1)
+MF_HEIGHT = -12.5
+
+
+def boot_point(u,y,w):
+    angle=radians(PITCH_UP)
+    c,s=cos(angle),sin(angle)
+    return (BOOT+c*u+s*w,y,BOOT_HEIGHT-s*u+c*w)
+
 # mid-point between the two cross pin centres, COM to NC axis, actuator axis
 SWITCHES = {
     'S90071': ((121.4,96.8,76.45), '+Y', '+Z'),
     'S90072': ((4.6,96.8,76.45), '+Y', '+Z'),
     'S9404': ((18.,157.,76.45), '+Y', '+Z'),
     'S9405': ((108.,157.,76.45), '+Y', '+Z'),
-    'S9671': ((119.,181.,66.), '+Y', '+X'),
-    'S9673': ((119.,181.,78.), '+Y', '+X'),
+    'S9671': ((118.5,181.,66.), '+Y', '+X'),
+    'S9673': ((118.5,181.,78.), '+Y', '+X'),
     'S9672': ((74.,31.95,74.), '+Y', '+Z'),
     'S9401': ((74.,48.,74.), '+Y', '+Z'),
     'S9685': ((74.,64.,74.), '+Y', '+Z'),
@@ -57,13 +68,13 @@ RH = {
 }
 # Cantherm F series p3 G410-ACFA. Hole centre at base, tail direction, normal.
 SENSORS = {
-    'TS414': ((28.2,11.2,26.), '+Z', '+X'),
-    'TS415': ((70.,11.2,28.2), '+X', '+Z'),
-    'TS503': ((28.2,192.8,26.), '+Z', '+X'),
-    'TS504': ((97.8,192.8,26.), '+Z', '-X'),
+    'TS414': ((28.2,11.2,29.5), '+Z', '+X'),
+    'TS415': ((71.5,11.2,28.2), '+X', '+Z'),
+    'TS503': ((28.2,192.8,29.5), '+Z', '+X'),
+    'TS504': ((97.8,192.8,29.5), '+Z', '-X'),
     'TS9410': ((15.7,29.,71.5), '+Y', '-X'),
     'TS9411': ((60.3,29.,71.5), '+Y', '+X'),
-    'TS9413': ((122.25,110.,40.), '+Y', '-X'),
+    'TS9413': ((122.25,110.,39.5), '+Y', '-X'),
     'TS9414': ((103.5,104.8,55.), '-Z', '+Y'),
     'TS9415': ((12.,134.,75.9), '+X', '+Z'),
 }
@@ -139,13 +150,13 @@ def anchors():
     for i,(y,z) in enumerate(BATTERY,1):
         for fix in (False,True):
             p.append(Entry('Boot' if fix else 'Plug','JBAT'+('2.' if fix else '1.')+str(i),
-                           (BOOT+(1 if fix else -1)*PP_DEPTH,y,z),'+X' if fix else '-X',
+                           boot_point((1 if fix else -1)*PP_DEPTH,y,z),'+U' if fix else '-U',
                            'PP rear exit'))
     for i in (4,5,9,10):
-        y,z = THERMAL[(i-1)%5], (66.0 if i<=5 else 69.0)
-        p.append(Entry('Plug','J110.'+str(i),(BOOT-MF_PLUG,y,z),'-X','43020-1000 rear exit'))
+        y,z = THERMAL[(i-1)%5], MF_HEIGHT+(-1.5 if i<=5 else 1.5)
+        p.append(Entry('Plug','J110.'+str(i),boot_point(-MF_PLUG,y,z),'-U','43020-1000 rear exit'))
         p.append(Entry('Boot',('J102.' if i<=5 else 'J103.')+str(i),
-                       (BOOT+MF_SOCKET,y,z),'+X','43025-1000 rear exit'))
+                       boot_point(MF_SOCKET,y,z),'+U','43025-1000 rear exit'))
     for ref,(origin,u,w) in SWITCHES.items():
         for i,dist in ((1,-5.08),(3,0),(2,5.08)):
             if i == 2 and ref not in ('S9671','S9673','S9685'):

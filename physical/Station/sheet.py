@@ -135,6 +135,13 @@ class Channel:
         if not post:
             self.punches.append(cyl(dia,(a,yy,-.1),(self.t+.2)*Z))
         self.holes.append(Hole(location,feature,a,yy,dia,head,'post' if post else 'laser'))
+    def strap_slot(self,edge,y,z,g=1):
+        """Pierce width 3.40 along Y and height 1.55 on a side wall."""
+        h,b=self.m.outside,self.m.allowance
+        a=edge+g*((z-self.z0)*self.up+b-2*h)
+        self.punches.append(roundrect(a-.775,y-1.70,-.1,1.55,3.4,self.t+.2,.5))
+        self.tools.append(orient(roundrect(-1.70,-.775,-.1,3.4,1.55,self.t+.2,.5),
+                                 V(edge,y,z),Y,-g*Z,-g*X))
     def window(self,cut):
         """Window on a flat web. Input tool must span the entire stock."""
         self.tools.append(cut)

@@ -167,8 +167,10 @@ class Rail:
                      screw(2.5,p-s*.12*X,-s*8*X,flat=True,head=5.),
                      STEEL,SS,PURCHASE,'DIN 7991 M2.5 x 8')
         if self.face=='A':
-            gap=self.box(7.75,129.,75.87,23.,139.,79.)
+            gap=self.box(7.75,129.,75.69,23.,139.,79.)
             self.cuts.append(gap)
+            # 2.2 mm keeper passes down both sides of the P2 housing.
+            self.cuts.append(self.box(10.3,127.40,64.,13.7,128.8,78.0))
             back=bore(back,gap)
         self.add('Keeper','PP • jacket clearance and backstop',back,SKIRT,GF,CUT,
                  'Rail-A-back' if self.face=='A' else 'Rail-B-back')
@@ -216,6 +218,28 @@ class Rail:
         else:
             cut.extend([self.box(-.15,143.0,61.55,8.,151.60,81.45),
                         self.box(-.15,151.3,68.6,8.,154.8,74.4)])
+            self.socket_keeper()
+    def socket_keeper(self):
+        # Axial restraint on both sides of the moulded rear rib. The one-sided
+        # heel stays clear of the lever release window and both signal columns.
+        self.blanks.extend([self.box(7.45,139.85,61.65,10.26,143.94,81.35),
+                            self.box(7.45,151.12,61.65,10.26,153.0,68.2)])
+        self.cuts.append(self.box(7.40,143.46,62.25,10.4,144.3,64.25))
+        heel=union(self.box(11.02,139.95,61.7,12.50,151.78,81.3),
+                   self.box(10.26,139.95,61.7,11.05,143.22,81.3))
+        holes=[]
+        for y in (146.,149.):
+            for z in (64.,67.,70.,73.,76.,79.):
+                holes.append(self.pin(11.0,y,z,2.24,1.65))
+        for i,z in enumerate((65.0,78.0)):
+            p=V(12.5,141.82,z)
+            holes.append(cs(1.84,3.78,p+.01*X,-2.45*X))
+            self.cuts.append(self.pin(8.15,141.82,z,1.60,2.3))
+            self.add('SignalScrew'+str(i),'Signal • rib keeper screw',
+                     screw(1.60,p-.035*X,-4.*X,flat=True,head=3.2,hexsize=1.),
+                     STEEL,SS,PURCHASE,'DIN 7991 M1.6 x 4')
+        self.add('SignalKeeper','Signal • rib keeper',bore(heel,*holes),
+                 SKIRT,GF,CUT,'ST-MF-heel')
     def reference(self):
         s=self.s
         for i,z in enumerate((66.,70.,74.,78.)):
@@ -257,7 +281,8 @@ class Rail:
                              self.box(21.05,150.6,74.4,21.9,163.4,82.2))
                 saddle=bore(saddle,self.box(7.50,150.0,74.2,14.32,152.25,83.3),
                             self.box(14.85,150.0,74.2,21.,166.9,75.2),
-                            self.box(7.45,163.,76.,14.5,168.5,80.3))
+                            self.box(7.45,163.,76.,14.5,168.5,80.3),
+                            self.box(7.40,152.20,74.1,12.08,155.65,83.2))
                 # A mechanical tail joins the two cheeks behind the lever
                 # without obstructing the wires at the terminal side.
                 saddle=union(saddle,self.box(13.9,163.4,75.4,21.90,164.22,82.15))
@@ -266,7 +291,7 @@ class Rail:
                     through=self.pin(8.,cy,z,1.96,14.5)
                     saddle=bore(saddle,through)
                     self.add(key+'Pin'+str(i),'Rear • upset rivet',
-                             union(self.pin(8.2,cy,z,1.92,13.8),
+                             union(self.pin(12.2 if not i else 8.2,cy,z,1.92,9.8 if not i else 13.8),
                                    self.pin(21.90,cy,z,2.65,.34)),
-                             TIN,'316 SS',TURN,'Rivet-R')
+                             TIN,'316 SS',TURN,'Rivet-R'+str(i))
                 self.blanks.append(saddle)

@@ -96,15 +96,18 @@ def thermal_stack(m):
     # Insulation above both metal surfaces. No protective earth, negative
     # terminal or control wire is connected to this metalwork.
     c=Channel(1.9)
-    c.span(66.,121.,39.,123.7,right=46.)
+    c.span(66.,125.,39.,123.7,right=46.)
     m.add('FloorBond','Spreader • thermal transfer adhesive',
-          block(39.,66.,1.8,121.,121.,1.9),WHITE,'dielectric thermal film',LASER,'ST-Bond')
+          block(39.,66.,1.8,121.,125.,1.9),WHITE,'dielectric thermal film',LASER,'ST-Bond')
     m.add('WallBond','Spreader • side transfer adhesive',
-          block(123.7,66.,4.6,123.8,121.,47.9),WHITE,'dielectric thermal film',LASER,'ST-Bond-side')
+          bore(block(123.7,66.,4.6,123.8,125.,47.9),
+              *[block(123.65,108.25,z-.8,123.9,111.75,z+.8) for z in (33.5,45.5)]),WHITE,'dielectric thermal film',LASER,'ST-Bond-side')
     openings=[cyl(7.,(x,y,1.7),.5*Z) for x,y in POSTS]
-    openings.append(block(38.75,65.75,1.7,122.,121.25,2.2))
+    openings.append(block(38.75,65.75,1.7,122.,125.25,2.2))
     for y in (84.,98.,105.):
         c.drill('Hex access','web',(119.65,y,1.9),Z,3.5,post=True)
+    for z in (33.5,45.5):
+        c.strap_slot(123.7,110.,z)
     c.finish(m,'Spreader','Upright spreader • TS9413',AL)
     upper=[]
     for i,x in enumerate((50.,75.)):
@@ -118,13 +121,15 @@ def thermal_stack(m):
               note='1.8 free, 1.43 installed trial. Check board load and isolation.')
     film=bore(roundrect(12.,16.,1.8,109.,172.,.25,3.),*openings)
     m.add('FloorFilm','Power • abrasion and insulation liner',film,SKIRT,SEAT,LASER,'ST-Liner')
-    film=bore(block(39.,66.,3.1,121.,121.,3.35),*upper)
+    film=bore(block(39.,66.,3.1,121.,125.,3.35),*upper)
     m.add('HotFilm','Spreader • insulation liner',film,SKIRT,SEAT,LASER,'ST-Liner-trunk')
 
 
 def base():
     c=tray()
     m=Model('Station','Frame')
+    for z in (33.5,45.5):
+        c.strap_slot(125.,110.,z)
     seat_threads(m,c)
     rail_hardware(m,c)
     board_supports(m,c)

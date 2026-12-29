@@ -161,18 +161,18 @@ Cap,J9107.S11,136.970,149.000,76.000,+X,rear exit 43025-1200 / 43030-0002,seat
 Cap,J9107.S12,136.970,149.000,79.000,+X,rear exit 43025-1200 / 43030-0002,seat
 Cap,J1803.C2,133.500,165.500,70.000,+X,rear exit 2.30 mm land,seat
 Cap,J1803.C3,133.500,165.500,74.000,+X,rear exit 2.30 mm land,seat
-Plug,JBAT1.1,42.900,87.000,80.000,-X,PP rear exit,trial
-Boot,JBAT2.1,84.100,87.000,80.000,+X,PP rear exit,trial
-Plug,JBAT1.2,42.900,96.000,80.000,-X,PP rear exit,trial
-Boot,JBAT2.2,84.100,96.000,80.000,+X,PP rear exit,trial
-Plug,J110.4,49.700,88.500,66.000,-X,43020-1000 rear exit,trial
-Boot,J102.4,74.470,88.500,66.000,+X,43025-1000 rear exit,trial
-Plug,J110.5,49.700,85.500,66.000,-X,43020-1000 rear exit,trial
-Boot,J102.5,74.470,85.500,66.000,+X,43025-1000 rear exit,trial
-Plug,J110.9,49.700,88.500,69.000,-X,43020-1000 rear exit,trial
-Boot,J103.9,74.470,88.500,69.000,+X,43025-1000 rear exit,trial
-Plug,J110.10,49.700,85.500,69.000,-X,43020-1000 rear exit,trial
-Boot,J103.10,74.470,85.500,69.000,+X,43025-1000 rear exit,trial
+Plug,JBAT1.1,39.602,84.600,84.332,-U,PP rear exit,trial
+Boot,JBAT2.1,79.398,84.600,73.668,+U,PP rear exit,trial
+Plug,JBAT1.2,39.602,93.600,84.332,-U,PP rear exit,trial
+Boot,JBAT2.2,79.398,93.600,73.668,+U,PP rear exit,trial
+Plug,J110.4,42.547,86.100,69.049,-U,43020-1000 rear exit,trial
+Boot,J102.4,66.473,86.100,62.638,+U,43025-1000 rear exit,trial
+Plug,J110.5,42.547,83.100,69.049,-U,43020-1000 rear exit,trial
+Boot,J102.5,66.473,83.100,62.638,+U,43025-1000 rear exit,trial
+Plug,J110.9,43.323,86.100,71.947,-U,43020-1000 rear exit,trial
+Boot,J103.9,67.249,86.100,65.536,+U,43025-1000 rear exit,trial
+Plug,J110.10,43.323,83.100,71.947,-U,43020-1000 rear exit,trial
+Boot,J103.10,67.249,83.100,65.536,+U,43025-1000 rear exit,trial
 Operator,S90071.1,121.400,91.720,71.450,-Z,D2F-D3 lug tip,trial
 Operator,S90071.3,121.400,96.800,71.450,-Z,D2F-D3 lug tip,trial
 Operator,S90072.1,4.600,91.720,71.450,-Z,D2F-D3 lug tip,trial
@@ -181,12 +181,12 @@ Operator,S9404.1,18.000,151.920,71.450,-Z,D2F-D3 lug tip,trial
 Operator,S9404.3,18.000,157.000,71.450,-Z,D2F-D3 lug tip,trial
 Operator,S9405.1,108.000,151.920,71.450,-Z,D2F-D3 lug tip,trial
 Operator,S9405.3,108.000,157.000,71.450,-Z,D2F-D3 lug tip,trial
-Operator,S9671.1,114.000,175.920,66.000,-X,D2F-D3 lug tip,trial
-Operator,S9671.3,114.000,181.000,66.000,-X,D2F-D3 lug tip,trial
-Operator,S9671.2,114.000,186.080,66.000,-X,D2F-D3 lug tip,trial
-Operator,S9673.1,114.000,175.920,78.000,-X,D2F-D3 lug tip,trial
-Operator,S9673.3,114.000,181.000,78.000,-X,D2F-D3 lug tip,trial
-Operator,S9673.2,114.000,186.080,78.000,-X,D2F-D3 lug tip,trial
+Operator,S9671.1,113.500,175.920,66.000,-X,D2F-D3 lug tip,trial
+Operator,S9671.3,113.500,181.000,66.000,-X,D2F-D3 lug tip,trial
+Operator,S9671.2,113.500,186.080,66.000,-X,D2F-D3 lug tip,trial
+Operator,S9673.1,113.500,175.920,78.000,-X,D2F-D3 lug tip,trial
+Operator,S9673.3,113.500,181.000,78.000,-X,D2F-D3 lug tip,trial
+Operator,S9673.2,113.500,186.080,78.000,-X,D2F-D3 lug tip,trial
 Operator,S9672.1,74.000,26.870,69.000,-Z,D2F-01 straight tail,trial
 Operator,S9672.3,74.000,31.950,69.000,-Z,D2F-01 straight tail,trial
 Operator,S9401.1,74.000,42.920,69.000,-Z,D2F-D3 lug tip,trial
@@ -204,20 +204,20 @@ Operator,S9407.1,14.920,69.000,68.500,-Z,D2F-D3 lug tip,trial
 Operator,S9407.3,20.000,69.000,68.500,-Z,D2F-D3 lug tip,trial
 Operator,S9408.1,14.920,106.500,68.500,-Z,D2F-D3 lug tip,trial
 Operator,S9408.3,20.000,106.500,68.500,-Z,D2F-D3 lug tip,trial
-Trip,TS414.1,31.200,12.770,40.000,+Z,G410-ACFA integral tail OD1.57,trial
-Trip,TS414.2,31.200,9.630,40.000,+Z,G410-ACFA integral tail OD1.57,trial
-Trip,TS415.1,84.000,9.630,31.200,+X,G410-ACFA integral tail OD1.57,trial
-Trip,TS415.2,84.000,12.770,31.200,+X,G410-ACFA integral tail OD1.57,trial
-Trip,TS503.1,31.200,194.370,40.000,+Z,G410-ACFA integral tail OD1.57,trial
-Trip,TS503.2,31.200,191.230,40.000,+Z,G410-ACFA integral tail OD1.57,trial
-Trip,TS504.1,94.800,191.230,40.000,+Z,G410-ACFA integral tail OD1.57,trial
-Trip,TS504.2,94.800,194.370,40.000,+Z,G410-ACFA integral tail OD1.57,trial
+Trip,TS414.1,31.200,12.770,43.500,+Z,G410-ACFA integral tail OD1.57,trial
+Trip,TS414.2,31.200,9.630,43.500,+Z,G410-ACFA integral tail OD1.57,trial
+Trip,TS415.1,85.500,9.630,31.200,+X,G410-ACFA integral tail OD1.57,trial
+Trip,TS415.2,85.500,12.770,31.200,+X,G410-ACFA integral tail OD1.57,trial
+Trip,TS503.1,31.200,194.370,43.500,+Z,G410-ACFA integral tail OD1.57,trial
+Trip,TS503.2,31.200,191.230,43.500,+Z,G410-ACFA integral tail OD1.57,trial
+Trip,TS504.1,94.800,191.230,43.500,+Z,G410-ACFA integral tail OD1.57,trial
+Trip,TS504.2,94.800,194.370,43.500,+Z,G410-ACFA integral tail OD1.57,trial
 Trip,TS9410.1,12.700,43.000,73.070,+Y,G410-ACFA integral tail OD1.57,trial
 Trip,TS9410.2,12.700,43.000,69.930,+Y,G410-ACFA integral tail OD1.57,trial
 Trip,TS9411.1,63.300,43.000,69.930,+Y,G410-ACFA integral tail OD1.57,trial
 Trip,TS9411.2,63.300,43.000,73.070,+Y,G410-ACFA integral tail OD1.57,trial
-Trip,TS9413.1,119.250,124.000,41.570,+Y,G410-ACFA integral tail OD1.57,trial
-Trip,TS9413.2,119.250,124.000,38.430,+Y,G410-ACFA integral tail OD1.57,trial
+Trip,TS9413.1,119.250,124.000,41.070,+Y,G410-ACFA integral tail OD1.57,trial
+Trip,TS9413.2,119.250,124.000,37.930,+Y,G410-ACFA integral tail OD1.57,trial
 Trip,TS9414.1,105.070,107.800,41.000,-Z,G410-ACFA integral tail OD1.57,trial
 Trip,TS9414.2,101.930,107.800,41.000,-Z,G410-ACFA integral tail OD1.57,trial
 Trip,TS9415.1,26.000,132.430,78.900,+X,G410-ACFA integral tail OD1.57,trial
