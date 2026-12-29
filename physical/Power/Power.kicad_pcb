@@ -43,6 +43,93 @@
 		(45 "User.4" user)
 	)
 	(setup
+		(stackup
+			(layer "F.SilkS"
+				(type "Top Silk Screen")
+				(color "White")
+			)
+			(layer "F.Paste"
+				(type "Top Solder Paste")
+			)
+			(layer "F.Mask"
+				(type "Top Solder Mask")
+				(color "Green")
+				(thickness 0.015)
+			)
+			(layer "F.Cu"
+				(type "copper")
+				(thickness 0.035)
+			)
+			(layer "dielectric 1"
+				(type "prepreg")
+				(thickness 0.15)
+				(material "FR4")
+				(epsilon_r 4.1)
+				(loss_tangent 0.02)
+			)
+			(layer "In1.Cu"
+				(type "copper")
+				(thickness 0.0175)
+			)
+			(layer "dielectric 2"
+				(type "core")
+				(thickness 0.46)
+				(material "FR4")
+				(epsilon_r 4.4)
+				(loss_tangent 0.02)
+			)
+			(layer "In2.Cu"
+				(type "copper")
+				(thickness 0.0175)
+			)
+			(layer "dielectric 3"
+				(type "prepreg")
+				(thickness 0.21)
+				(material "FR4")
+				(epsilon_r 4.1)
+				(loss_tangent 0.02)
+			)
+			(layer "In3.Cu"
+				(type "copper")
+				(thickness 0.0175)
+			)
+			(layer "dielectric 4"
+				(type "core")
+				(thickness 0.46)
+				(material "FR4")
+				(epsilon_r 4.4)
+				(loss_tangent 0.02)
+			)
+			(layer "In4.Cu"
+				(type "copper")
+				(thickness 0.0175)
+			)
+			(layer "dielectric 5"
+				(type "prepreg")
+				(thickness 0.15)
+				(material "FR4")
+				(epsilon_r 4.1)
+				(loss_tangent 0.02)
+			)
+			(layer "B.Cu"
+				(type "copper")
+				(thickness 0.035)
+			)
+			(layer "B.Mask"
+				(type "Bottom Solder Mask")
+				(color "Green")
+				(thickness 0.015)
+			)
+			(layer "B.Paste"
+				(type "Bottom Solder Paste")
+			)
+			(layer "B.SilkS"
+				(type "Bottom Silk Screen")
+				(color "White")
+			)
+			(copper_finish "ENIG")
+			(dielectric_constraints no)
+		)
 		(pad_to_mask_clearance 0)
 		(allow_soldermask_bridges_in_footprints no)
 		(tenting front back)
@@ -88228,7 +88315,7 @@
 				(xy 22.192929 31.356347) (xy 22.11923 31.24605) (xy 22.082054 31.156295) (xy 22.082053 31.05914)
 				(xy 22.098794 31.006444) (xy 22.121721 30.95495) (xy 22.141683 30.88045) (xy 22.1555 30.7755) (xy 22.1555 29.576963)
 				(xy 22.174454 29.481675) (xy 22.22843 29.400893) (xy 22.309212 29.346917) (xy 22.327537 29.340156)
-				(xy 22.457606 29.297895) (xy 22.538889 29.256479) (xy 22.654013 29.19782) (xy 22.654015 29.197818)
+				(xy 22.457606 29.297895) (xy 22.553567 29.249) (xy 22.654013 29.19782) (xy 22.654015 29.197818)
 				(xy 22.654022 29.197815) (xy 22.832365 29.068242) (xy 22.988242 28.912365) (xy 23.117815 28.734022)
 				(xy 23.217895 28.537606) (xy 23.286015 28.327951) (xy 23.3205 28.110222) (xy 23.3205 27.889778)
 				(xy 23.286015 27.672049) (xy 23.217895 27.462394) (xy 23.217891 27.462386) (xy 23.21789 27.462383)

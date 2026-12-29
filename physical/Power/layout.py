@@ -5,7 +5,7 @@ from tempfile import TemporaryDirectory
 
 from board import *
 from assembly import csv_exports
-import packages
+import packages, stack
 import placement, sense, gate, plates, floating, drivers, analog, signals, voltage, legs, supplies
 from project import create_project
 from quality import measure
@@ -123,6 +123,7 @@ def refill(d,target):
     rules=settings.read_bytes()
     assert pcb.SaveBoard(str(target),d.board,True)
     assert settings.read_bytes()==rules
+    stack.inject(target)
     board=pcb.LoadBoard(str(target))
     board.BuildConnectivity()
     filler=pcb.ZONE_FILLER(board)
@@ -165,6 +166,9 @@ def process(work,args):
     for key in ('violations','unconnected_items','schematic_parity'):
         assert issues[key]==[],key
     b=pcb.LoadBoard(str(target))
+    stack.verify(target)
+    assert b.GetDesignSettings().m_HasStackup
+    assert b.GetDesignSettings().GetBoardThickness()==1600000
     d=verify(b,xml)
     metrics=measure(b)
     print(metrics['overall'])
