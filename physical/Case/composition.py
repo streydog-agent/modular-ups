@@ -3,6 +3,7 @@ from datum import *
 from sources import targets
 from loom import packed,deployed,bundle
 from clamp import jaw,blind
+from lead import stock
 from pan import bowl,lid,shelf
 from reach import fixture as stand,bench
 from breakout import breakout,mouth
@@ -29,11 +30,11 @@ def tab(state):
             f=orig.at(u.frame())
             name=state+pole+('' if initial else str(j+1))
             yield tag+'Cable'+pole,name,orig,'Leads'
-            yield tag+'Jaw'+pole,'Jaw'+pole,f,'Leads'
+            yield tag+'Jaw'+pole,('Jaw' if initial else 'Open')+pole,f,'Leads'
             lead=orig.at(PACK_PLUG if initial else boot())
             yield tag+'Grip'+pole,'Fanout'+pole,lead,'Internal'
-            yield tag+'Heel'+pole,'Heel'+state+pole,f,'Internal'
-            g=f if initial else hold.at(tr((-53.+38.*i+126.*j,171.,14.95)))
+            yield tag+'Heel'+pole,'Heel'+state+pole,f,'Leads'
+            g=f.at(stock(i)) if initial else hold.at(tr((-50.+38.*i+126.*j,181.50,15.05)))
             yield tag+'JawBlind'+pole,'JawBlind',g,'Leads' if initial else 'Park'
 
 
@@ -42,15 +43,14 @@ def poses():
 
 
 def parts(cores=False):
-    for m in (bowl(),lid(),shelf(),jaw(0),jaw(1),blind(),stand(),cradles()):
+    for m in (bowl(),lid(),shelf(),jaw(0),jaw(1),jaw(0,10.),jaw(1,10.),blind(),stand(),cradles()):
         yield m
     if cores:
         for i in (0,1):
             yield breakout(i)[0]
     for state in ('Packed','Deployed'):
         for i in (0,1):
-            if cores:
-                yield mouth(i,state)[0]
+            yield mouth(i,state)[0]
             for j in ((1,) if state=='Packed' else range(3)):
                 yield bundle(state,i,cores=cores,j=j)[0]
 

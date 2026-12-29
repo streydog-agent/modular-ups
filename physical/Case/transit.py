@@ -2,10 +2,12 @@
 from datum import *
 from gauge import box,frame_box,join
 from loom import packed,bundle
-from clamp import jaw,blind
+from clamp import stored
+from breakout import mouth
 from pan import bowl,lid,shelf
 from sources import targets,imported,catalogue
-from strain import FLOAT
+from lead import FLOAT
+from loom import FREE
 import handwell
 
 
@@ -43,9 +45,34 @@ def sweep_x(s,d=FLOAT):
 
 @lru_cache(None)
 def loose(i):
-    body=jaw(i).merge(blind())
+    body=stored(i).merge(mouth(i,'Packed')[0])
     tight=packed(i).frame()
     return [tight.apply(item.shape) for item in body.items.values()]
+
+
+def path_clear(s,t,axis,start=-FLOAT,end=FLOAT):
+    # Validate candidate surfaces too close for a rigid span box. The
+    # distance between bodies translated on one axis can fall by at most
+    # the travel. Recursively certify the interval about the midpoint.
+    mid=(start+end)*.5
+    q=shift(s,mid*axis)
+    if intersection(q,t)>1.e-5:
+        return False
+    d=q.distToShape(t)[0]
+    if d>(end-start)*.5+.0001:
+        return True
+    if d<.0001 or end-start<.0005:
+        return False
+    return path_clear(s,t,axis,start,mid) and path_clear(s,t,axis,mid,end)
+
+
+def travel_check(tag,f,s,m,idx):
+    b=bounds(f.apply(sweep_x(s)))
+    for k,t in idx.items():
+        if positive_overlap(b,t) and not path_clear(f.apply(s),m.items[k].shape,f.u):
+            print(tag,'slide blocked',k,flush=True)
+            return 1
+    return 0
 
 
 def trial(m):
@@ -64,7 +91,7 @@ def trial(m):
         for i in range(3):
             n+=check('Cable '+str(p)+str(i),lane(i).apply(k.shape),m,idx)
             for j,s in enumerate(loose(p)):
-                n+=check('Jaw '+str(p)+str(i)+'-'+str(j),lane(i).apply(sweep_x(s)),m,idx)
+                n+=travel_check('Jaw '+str(p)+str(i)+'-'+str(j),lane(i),s,m,idx)
     assert not n,n
     print('Tops clear, positive and return ±3 mm, with cover and carry',flush=True)
 

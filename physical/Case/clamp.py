@@ -1,114 +1,115 @@
-"""C3-CLIP-P and C3-CLIP-N, local X from the cable toward the socket.
+"""BU-111 stock keep-outs. Never use these profiles to make a clip.
 
-The only current-carrying tooth is stationary. A retained, insulated screw
-shoe seats the termination against a V instead of carrying the current.
+X points from the cable to the teeth. The cabled arm supplies one pole.
+Closed reference is the measured artwork rescaled to Mueller's nominal
+spans. Internal paths, tooth height and the pivot require incoming samples.
 """
-from datum import *
-import bead,well,gallery
+from lead import *
+import bead
 
-import adjust
-from adjust import AXIS,HEIGHT,post_y,drive_y
-
-COPPER='silver on C110'
-
-
-def plug_stop(d=10.,gauge=False):
-    y=post_y(d)
-    if gauge:
-        return cyl(d,(AXIS,y,-13.5),17.5*Z)
-    flange=roundrect(87.5,-5.0,-13.25,25.,31.,2.25,1.5)
-    return union(cyl(d,(AXIS,y,-11.),15.*Z),flange)
+PAD_Y=26.67
+HUB=20.8
+PIV_X=PIVOT.x
 
 
-def grip(shell,pole):
-    a=roundrect(8.,-10.5,-11.,106.,21.,22.,4.50)
-    b=roundrect(85.5,1.,-11.,28.5,32.5,22.,1.50)
-    a=union(a,b)
-    horizontal=[e for e in a.Edges if e.BoundBox.ZLength<.001]
-    a=a.makeFillet(1.5,horizontal)
-    a=bore(a,block(89.,-3.50,-11.5,111.,24.5,5.0),
-           cyl(8.,(AXIS,24.25,HEIGHT),10.*Y),cyl(10.4,(0.,0.,0.),12.*X))
-    # Cover pocket, drilled and tapped before installing the sealed witness.
-    a=bore(a,roundrect(34.8,-7.7,8.6,54.4,15.4,3.,1.7),
-           cyl(11.8,(9.3,0,0),1.5*X))
-    for x in (38.,86.):
-        for y in (-4.5,4.5):
-            a=bore(a,cyl(2.,(x,y,4.15),5.0*Z),cyl(2.25,(x,y,7.00),2.00*Z))
-    # Lead gland and jaw bridge extend to the body. Far side remains sealed.
-    for x in (15.,18.3,21.6,24.9,28.2):
-        ledge=roundrect(x,-7.,10.5,1.6,14.,1.25,.75)
-        a=union(a,ledge)
-    # Markings are raised, permanent features. Colour is redundant.
-    mark=roundrect(95.,6.,11.,10.,2.,.4,.9)
-    if pole=='P':
-        mark=union(mark,roundrect(99.,2.,11.,2.,10.,.4,.9))
-    shell.add('Polarity','Permanent polarity marker',mark,WHITE if pole=='P' else ACCENT,
-              'wear pad','overmould','CK-Sign-'+pole)
-    return gallery.recess(shell,a,pole)
+def slab(coords,z,h):
+    return prism([(x,y,z) for x,y in coords],h*Z)
 
 
-def access(m,pole):
-    cover=roundrect(35.,-7.5,8.60,54.,15.,2.40,1.6)
-    hits=[]
-    for i,x in enumerate((38.,86.)):
-        for j,y in enumerate((-4.5,4.5)):
-            p=V(x,y,11.)
-            hits.append(cs(2.30,4.65,p+.025*Z,-2.50*Z))
-            hits.append(cyl(3.35,(x,y,8.55),.85*Z))
-            shank=screw(2.,p-.04*Z,-6.*Z,flat=True,head=4.,hexsize=1.25)
-            shank=bore(shank,ring(2.10,1.55,V(x,y,6.96),2.66*Z))
-            clip=ring(3.35,1.72,V(x,y,9.20),.20*Z)
-            ref=str(i)+str(j)
-            m.add('Cap'+ref,'Fuse well • captive M2',shank,STEEL,SS,TURN,'CK-M2-service',
-                  role='cover',note='2.00 thread. 2.15 withdrawal to release.')
-            m.add('Catch'+ref,'Service • staked capture washer',clip,STEEL,'301 spring',LASER,
-                  'CK-Lock',role='cover')
-    cover=bore(cover,*hits)
-    if pole=='P':
-        glyph=roundrect(50.,-4.0,11.,24.,8.,.2,1.20)
-        glyph=bore(glyph,roundrect(53.,-2.2,10.9,18.,4.4,.50,.65))
-        m.add('LinkMarker','F101 • guarded source fuse',glyph,AMBER,'high adhesion PET','print','CK-Warn')
-    m.add('Lid','Guarded link • lid' if pole=='P' else 'Return • service blind',cover,
-          INK if pole=='P' else SEAL,GF,CUT,'CK-Cover',role='cover')
+def profile(points,h):
+    s=slab(points,-h/2.,h)
+    # Small radii protect the hand. Do not alter the two datum faces.
+    edges=[e for e in s.Edges if e.BoundBox.ZLength<.001]
+    return s.makeFillet(.45,edges)
 
 
-def neck(m,pole):
-    g=ring(10.4,6.80,V(8.,0.,0.),4.*X)
-    ribs=[g,ring(8.4,6.80,O,8.*X),ring(11.8,10.4,V(9.30,0,0),1.5*X)]
-    for x in (0.,2.5,5.,7.):
-        ribs.append(ring(9.5,8.40,V(x,0,0),1.*X))
-    m.add('Boot','Jacket • exit relief',union(*ribs),SKIRT,
-          'dielectric silicone','mould','C3-CLIP-SLEEVE')
+@lru_cache(None)
+def halves():
+    # Rotating halves are *one* purchased clip. Projected silhouettes
+    # digitized from the vendor photograph. Angles are not toleranced.
+    hub=cyl(HUB,(PIV_X,0.,-13.),26.*Z)
+    outer=[(10.5,25.48),(12.,PAD_Y),(15.,PAD_Y),(20.,25.40),(34.,20.50),
+           (38.,18.45),(47.,15.10),(53.,13.10),(58.,12.1),(64.,12.1),
+           (72.,13.4),(80.,13.75),(87.,13.38),(93.,12.20),(100.,10.0),
+           (105.2,7.1),(106.68,5.55),(106.68,1.40),(105.9,.0),(105.,.0),
+           (105.,5.50),(90.,5.50),(78.,5.0),(73.,4.60),(69.,3.10),
+           (63.,.4),(58.,.4),(46.,4.20),(33.,9.),(21.,13.),(12.,16.)]
+    # Socket is coaxial with the ribbed cable entry. Back of the other
+    # handle is closed. Both seat outside the factory pivot.
+    fixed=profile(outer,15.4)
+    finger=profile(outer,15.4)
+    axis=rotate(-WING,EXIT)
+    big=2.*EXIT.x/sin(radians(WING))
+    ribs=[cyl(big,EXIT,11.75*axis.u)]
+    for x in (1.,2.35,3.70,5.05,6.40,7.75,9.10):
+        ribs.append(cyl(8.42,EXIT+x*axis.u,.66*axis.u))
+    fixed=union(fixed,*ribs)
+    # Shoulder hole for a sleeved, single insulated stock wire only.
+    fixed=bore(fixed,hub,cyl(4.9,EXIT-.1*axis.u,12.10*axis.u),
+               cyl(4.20,EXIT+11.99*axis.u,5.01*axis.u))
+    finger=bore(finger,hub)
+    # Brass insert with isolated serrations. Front and deep contact
+    # witnesses. The polylines are contact gauges, not factory tooling.
+    rake=[(90.,5.50),(105.,5.50),(105.,GAP),(102.9,2.90),(101.6,.60),
+          (99.8,2.90),(98.8,.50),(97.,2.9),(96.,GAP),
+          (94.4,2.90),(93.,.60),(91.5,2.90),(90.,.68)]
+    tooth=slab(rake,-6.1,12.2)
+    pin=cyl(5.4,(PIV_X,0.,-11.175),22.35*Z)
+    pivot=ring(HUB,5.4,V(PIV_X,0.,-10.45),20.9*Z)
+    pivot=pivot.makeFillet(.8,[e for e in pivot.Edges if e.Length>40.])
+    pin=bore(pin,cyl(3.2,(PIV_X,0.,10.6),1.0*Z),cyl(3.2,(PIV_X,0.,-11.6),1.0*Z))
+    return fixed,finger,tooth,pivot,pin
 
 
-def tooth(m):
-    r=7./sqrt(3.)
-    tooth=prism([(x,y,-8.) for x,y in [(93.,-3.5),(107.,-3.5),(107.,r),(100.,0.),(93.,r)]],13.*Z)
-    m.add('Tooth','Sole post contact • stationary 120° V',tooth,BRASS,COPPER,CUT,'CK-V')
-
-
-def jaw(i,d=10.):
-    pole='PN'[i]
-    m=Model('Jaw'+pole,'JAW'+str(i+1)+' • insulated clamp')
-    a=grip(m,pole)
-    a=adjust.apply(m,a,d)
-    access(m,pole)
-    neck(m,pole)
-    tooth(m)
-    well.install(m,i)
-    bead.install(m,i)
-    gallery.split(m,a,pole)
+def clip(i,opening=0.):
+    """Local stock model. Body includes the concealed spring allocation."""
+    name=CLIPS[i]
+    colour=('D72832','25252C')[i]
+    m=Model('Stock'+'PN'[i],name+' • '+NAMES[i])
+    fixed,finger,tooth,pivot,pin=halves()
+    moving=arm(opening).at(Frame(O,X,-Y,-Z))
+    for k,title,shape,c,s in (
+        ('CableArm','Nylon • solder side',fixed,colour,'nylon'),
+        ('Grip','Nylon • squeeze arm',moving.apply(finger),colour,'nylon'),
+        ('Jaw','Brass • post path',tooth,BRASS,'brass'),
+        ('Isolated','Brass • floating jaw',moving.apply(tooth),GOLD,'brass'),
+        ('Pivot','Insulated pivot and return spring space',pivot,colour,'nylon'),
+        ('Pin','Pivot heads',pin,STEEL,'steel')):
+        m.add(k,name+' • '+title,shape,c,s,PURCHASE,name,origin='Mueller BU-111-@',
+              note='Included with one stock clip. Envelope only. No published internal build.')
     return m
+
+
+def jaw(i,d=None):
+    """Installed posture in the shoulder basis. d=None is stored."""
+    stored=d is None
+    m=Model(('Jaw' if stored else 'Open')+'PN'[i],NAMES[i]+' • '+CLIPS[i])
+    s=clip(i,0. if stored else angle(d))
+    bead.install(s,i)
+    return m.merge(s,basis=stock(i).basis())
 
 
 def blind():
-    m=Model('JawBlind','Travel • protected jaw')
-    m.add('Keeper','Insulating plug • close under shoe',plug_stop(),ACCENT,GF,'mould','CK-Blind')
+    """One slip-over dielectric travel cap, common to red and black clips."""
+    m=Model('JawBlind','Travel • tooth cover')
+    shell=roundrect(85.,-15.5,-13.35,24.,31.,23.15,1.5)
+    pocket=roundrect(83.,-14.4,-12.45,25.,28.8,21.15,1.)
+    m.add('Keeper','Pull-off insulating cap',bore(shell,pocket),ACCENT,
+          'dielectric elastomer','dip mould','CK-Cap',note='Slide over closed jaw in storage.')
     return m
+
+
+def stored(i):
+    return jaw(i).merge(blind(),basis=stock(i).basis())
 
 
 if __name__=='__main__':
     for i in (0,1):
-        m=jaw(i).merge(blind())
+        m=clip(i)
         assert not m.strict()
         assert m.check()==([],[])
+        b=dim(m.shape)
+        assert all(abs(h-l-n)<1.e-4 for l,h,n in zip(b,b[3:],SIZE)),b
+        full=stored(i)
+        assert full.check()==([],[])
+        assert clip(i,angle(20.)).check()==([],[])

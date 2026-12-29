@@ -83,9 +83,31 @@ def hardware():
     return m
 
 
+def keeper(m):
+    """Removable, nonstructural loom wrap on the fixed barrel only."""
+    # The strip loops around the insulated bypass and barrel, aft of
+    # the twist knob and clear of the moulded travel seat and end lands.
+    start=BODY_X+36.
+    p=ax(start)
+    q=V(start,-9.55,-5.35)
+    n=(q-p).normalize()
+    a=(5.90-1.50)/(q-p).Length
+    side=sqrt(1.-a*a)*X.cross(n)
+    u,v=a*n+side,a*n-side
+    def envelope(thickness,width):
+        r,s=5.90+thickness,1.50+thickness
+        link=prism([p+r*u,q+s*u,q+s*v,p+r*v],width*X)
+        return union(cyl(2.*r,p,width*X),link,cyl(2.*s,q,width*X))
+    strip=bore(envelope(.35,8.),shift(envelope(0.,8.2),-.10*X))
+    m.add('Dress','Lift-off jacket wrap • fixed barrel',strip,'585B64',
+          'woven loom tape','wrap','CK-Dress',
+          note='Installed envelope. Do not bridge the bayonet. Remove for cold separation.')
+
+
 def inline(m):
     m.merge(hardware(),v=BODY_X*X)
     splice(m)
+    keeper(m)
 
 
 def supplied(m,f,piece,bare=False):

@@ -10,7 +10,7 @@ export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
 export QT_QPA_PLATFORM=offscreen PYTHONPATH=/usr/lib/freecad/lib:/usr/share/freecad/Mod/Part:/usr/lib/freecad/Mod/Part:.
 action=${1:-gauge}
 case "$action" in
-    sources|loom|breakout|clamp|operate|sequence|forces|reach|cuts|strain|supportfit|gauge|nests|transit|pan|seating|handwell|locks|motion|deflect|mass|limits|registration|balance|parking|tapes) /usr/bin/python3 -Bu "$action.py" ;;
+    sources|loom|breakout|holder|bead|clamp|operate|sequence|forces|reach|cuts|strain|supportfit|gauge|nests|transit|pan|seating|handwell|locks|motion|deflect|mass|limits|registration|balance|parking|tapes) /usr/bin/python3 -Bu "$action.py" ;;
     underside) /usr/bin/python3 -Bu transit.py --lower ;;
     preview)
         dest=$(realpath -m "${2:?Supply an output directory}")
@@ -18,5 +18,5 @@ case "$action" in
         /usr/bin/python3 -Bu composition.py "$profile"
         mkdir -p "$dest"
         blender -b --factory-startup -t 2 --python-exit-code 2 --python studio.py -- "$profile" Split 1600 24 "$dest/Split.png" ;;
-    *) echo "Checks: sources, loom, breakout, clamp, operate, sequence, forces, reach, cuts, strain, supportfit, gauge, nests, transit, pan, seating, handwell, locks, motion, deflect, mass, limits, registration, balance, parking, tapes, underside. Images: preview output-folder."; exit 2 ;;
+    *) echo "Checks: sources, loom, breakout, holder, bead, clamp, operate, sequence, forces, reach, cuts, strain, supportfit, gauge, nests, transit, pan, seating, handwell, locks, motion, deflect, mass, limits, registration, balance, parking, tapes, underside. Images: preview output-folder."; exit 2 ;;
 esac

@@ -1,14 +1,14 @@
 """Local lane retention. Repeated three times. All dimensions installed."""
 from datum import *
 from loom import packed
-from strain import FLOAT
+from lead import FLOAT,stock,PIVOT,YAW,BODY_X,Z_POWER
+from clamp import halves,blind
+import spines
 
 BAND='FR polyurethane 80A'
 PAD='FR polyurethane 95A'
 ELAST='FR VMQ'
-RIBS=((24.5,10.75),(78.,10.75),(141.,10.75),(158.,10.75),(222.,10.75),
-      (267.,10.75),(307.,5.55),(356.,5.55),(388.,3.65),(398.,3.65))
-
+RIBS=tuple((x,h+spines.POST_LO-TRAY) for x,_,_,h in spines.local_ribs(1))
 
 def relieve(s):
     x,y,z,a,b,c=bounds(s)
@@ -17,27 +17,35 @@ def relieve(s):
     return bore(s,*cuts)
 
 
-def snap(count=2):
-    # A short 4.8 chord permits a true R43 through either end. The mouth
-    # is narrower than a free sleeve. Insert each captured core separately.
-    m=4.50 if count==2 else 0.
-    s=block(-2.4,-4.35-m,0.,2.4,4.35+m,ZLOOM)
-    for y in ((-m,m) if count==2 else (0.,)):
-        s=union(s,cyl(8.70,(-2.4,y,ZLOOM),4.8*X))
-        s=bore(s,cyl(7.20,(-2.5,y,ZLOOM),5.*X),
+def snap(spacing):
+    # Adjacent tangents share a moulded web and independent push throats.
+    radius=4.20
+    m=.5*spacing
+    s=block(-2.4,-radius-m,0.,2.4,radius+m,ZLOOM)
+    for y in (-m,m):
+        s=union(s,cyl(2.*radius,(-2.4,y,ZLOOM),4.8*X))
+    for y in (-m,m):
+        s=bore(s,cyl(7.10,(-2.5,y,ZLOOM),5.*X),
                block(-2.5,y-2.80,ZLOOM,2.5,y+2.80,ZLOOM+5.))
     return s
 
 
 def clips(m):
-    coords=((60.,10.,X,Y),(60.,105.,X,Y),(12.50,57.50,Y,-X),
-            (132.,25.50,X,Y),(132.,105.,X,Y),(267.0,14.,X,Y),(269.5,70.5,X,Y))
+    coords=((60.,9.20,X,Y),(60.,101.05,X,Y),(14.075,55.,Y,-X),(132.,25.50,X,Y))
     for i,(x,y,u,v) in enumerate(coords):
-        shape=orient(snap(2 if i<5 else 1),V(x,y,0.),u,v,Z)
-        a=relieve(shape)
-        m.add('Snap'+str(i),'Lead • push seat',a,SEAL,ELAST,'mould',
-              'CK-Twin' if i<5 else 'CK-One',
-              note='7.20 bore on 4.8 chord. Press separately through 5.60 throat.')
+        spacing=(7.60,8.10,7.85,9.)[i]
+        a=relieve(orient(snap(spacing),V(x,y,0.),u,v,Z))
+        m.add('Snap'+str(i),'Lead • push seat',a,SEAL,ELAST,'mould','CK-Twin-%g'%spacing,
+              note='7.10 bore on 4.8 chord. Press separately through 5.60 throat.')
+    # Only the moulded barrel rests in the centre seat. The OEM knob,
+    # wires and thermal pair never bear the payload or the cover.
+    x=packed(0).p.x+BODY_X+26.
+    y=packed(0).p.y
+    z=ZLOOM+Z_POWER
+    stock=union(block(x-3.,y-7.30,0.,x+3.,y+7.30,z),cyl(14.6,(x-3.,y,z),6.*X))
+    s=bore(stock,cyl(12.10,(x-4.,y,z),8.*X),block(x-4.,y-5.,z,x+4.,y+5.,z+8.))
+    m.add('FuseSeat','Holder • snap below fixed barrel',relieve(s),SEAL,ELAST,'mould',
+          'CK-BodySeat',note='Verify actual barrel section and strain. Do not load the lock.')
 
 
 def arc(cx,cy,cz,d1,d2,width,y,z):
@@ -79,7 +87,7 @@ def button(centre):
 def fasten(m,name,f,centre,height):
     s=strap(centre,height)
     m.add(name+'Band','Grip • transverse keeper',f.apply(s),ACCENT,BAND,'mould',
-          'CK-Band-'+('Wide' if centre>10. else 'Jaw'),
+          'CK-Band-'+('Wide' if centre>16. else 'Jaw'),
           note='Shift eye sideways to release. Capture 3.9 stem in round end.')
     d=centre+5.60
     seat=roundrect(-5.50,d+.50,0.,18.,11.50,13.60,1.40)
@@ -89,37 +97,44 @@ def fasten(m,name,f,centre,height):
 
 
 def anchor(m,i):
+    """Support the hub and covered nose. No part inside either stock arm."""
     n='PN'[i]
     sign=1. if i else -1.
-    y=14.0 if i else 70.5
-    f=Frame(V(299.,y,0.),sign*X,sign*Y,Z)
-    fasten(m,n,f,8.85,29.75)
-    # Overmould the fixed side into the heel support. The strap is
-    # replaceable with its foot. No rivet enters the lower bay.
-    block0=block(-5.5,-12.85,0.,5.5,4.75,5.50)
-    root=block(-5.5,-12.85,5.5,5.5,-10.95,14.)
-    flange=block(-5.5,-12.85,14.,5.5,-12.05,22.)
-    seat=block(-5.5,-4.75,5.5,5.5,4.75,7.0)
-    m.add(n+'Anchor','Insulated heel support',relieve(f.apply(union(block0,root,flange,seat))),SEAL,
-          PAD,'overmould','CK-Shoe')
-    # Crosswise drift is opposed at the heel and mid-body, independent
-    # of friction in the two load pads. Do not touch the fuse cover.
-    for j,x in enumerate((319.,344.)):
-        pad=block(x-4.,y-4.50,0.,x+4.,y+4.50,7.0)
-        root=block(x-4.,y-12.8,0.,x+4.,y+12.8,3.)
-        for side in (-1.,1.):
-            cheek=block(x-4.,y+side*10.95,3.,x+4.,y+side*12.8,17.0)
-            root=union(root,cheek)
-        m.add(n+'Brace'+str(j),'Grip • side shoulders',relieve(union(root,pad)),SEAL,
-              PAD,'mould','CK-Cradle')
-    p=packed(i).p.x
-    m.add(n+'Rest','Blind • sole bearing',block(374.,y-2.,0.,381.,y+18.,4.75),
-          SKIRT,ELAST,'die cut','CK-Keeper-bed')
-    front=p+8.-FLOAT-.70
-    rear=p+114.+FLOAT+.70
-    s1=block(front-3.50,y-4.,0.,front,y+4.,11.5)
-    s2=block(rear,y+3.,0.,rear+3.60,y+10.,23.0)
-    for label,s in [('Near',s1),('Far',s2)]:
+    local=packed(i).frame().at(stock(i))
+    mid=local.move(PIVOT)
+    x,y=mid.x,mid.y
+    f=Frame(V(x,y,0.),sign*X,sign*Y,Z)
+    fasten(m,n,f,15.20,29.95)
+    root=union(block(-5.5,-19.0,0.,5.5,-14.,4.0),
+               block(-5.5,-19.0,4.,5.5,-17.2,14.),
+               block(-5.5,-19.0,14.,5.5,-18.4,22.))
+    m.add(n+'Anchor','Clip • outboard strap anchorage',relieve(f.apply(root)),SEAL,
+          PAD,'overmould','CK-HubFoot')
+    # Contact is on the moulded boss, away from both the protruding
+    # rivet and the temperature wire. No stock hinge is clamped shut.
+    pad=block(x-3.,y-7.0,0.,x+3.,y-3.8,mid.z-10.45)
+    m.add(n+'Rest','Clip • hub bearing',relieve(pad),SKIRT,ELAST,'mould','CK-Hub')
+    # A travelling cap has one pocket in either orientation. Side rails
+    # index its edges. The two stops act on nylon or insulated cap only.
+    b=bounds(local.apply(blind().shape))
+    x0,y0,z0,x1,y1,z1=b
+    mx,my=(x1+x0)*.50,(y1+y0)*.50
+    s=block(mx-5.,my-10.,0.,mx+5.,my+10.,z0)
+    m.add(n+'Pad','Cover • sole',relieve(s),SKIRT,ELAST,'die cut','CK-Keeper-bed')
+    for j,v in enumerate((-1.,1.)):
+        yy=my+v*15.5/cos(radians(YAW[i]))
+        # Translation ±3 in X and the cap's nine degree lead angle
+        # consume clearance before the travel shoe reaches the guide.
+        side=block(mx-2.,yy+v*1.,0.,mx+2.,yy+v*1.85,14.)
+        m.add(n+'Side'+str(j),'Cover • lateral guide',relieve(side),SEAL,PAD,'mould','CK-Fence')
+    rear=x1+FLOAT+.30
+    far=block(rear,y0+1.,0.,rear+1.60,y0+11.,20.)
+    # Compute the rear nylon face, never react against an insulated wire.
+    face=local.at(Frame(O,X,-Y,-Z))
+    b=bounds(face.apply(halves()[1]))
+    front=b[0]-FLOAT-.30
+    near=block(front-2.,b[1]+1.,0.,front,b[1]+9.,19.)
+    for label,s in [('Near',near),('Far',far)]:
         m.add(n+label,label+' • axial float stop',relieve(s),SKIRT,PAD,'mould','CK-'+label+'-'+n)
 
 

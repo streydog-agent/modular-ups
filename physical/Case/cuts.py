@@ -1,10 +1,11 @@
 """Wire form cards, source-end paths and frozen electrical cross-checks."""
 from tempfile import TemporaryDirectory
 from datum import *
-from loom import CORES,packed,deployed
+from loom import CORES,FREE,packed,deployed
 from breakout import STRIP,BARE,INS,PARTS,tag,breakout,mouth,flex
 from bead import NTC,PTF
-from well import LINK
+from lead import LINK,HOLDER,SPLICE,BODY_X,BODY_L,ENTRY
+import holder
 
 
 def frozen():
@@ -22,7 +23,7 @@ def frozen():
         assert wire['Material']==part and wire['State']=='HOLD'
         return wire
     paths={}
-    assert kit[LINK]==3 and contacts['J110_body']=='43020-1000'
+    assert kit['C3-SOURCE-314']==kit[LINK]==3 and contacts['J110_body']=='43020-1000'
     assert kit['C3-CLIP-SLEEVE']==6
     for idx in (1,2,3,6,7,8):
         pin('J110.'+str(idx),'NC','43020-1000')
@@ -94,7 +95,7 @@ def exported(directory):
                 for k,(v,w,od) in {'Sleeve':(0.,0.,6.80),**CORES}.items():
                     bend=path.path(tag(i,k),od,v,w)
                     if k=='Sleeve':
-                        assert abs(bend.length-500.)<1.e-7
+                        assert abs(bend.length-FREE[i])<1.e-7
                     else:
                         assert abs(bend.length-u.developed(k))<1.e-7
                     schedule.extend([[state,label,pole,*r,'HOLD'] for r in bend.rows])
@@ -105,18 +106,19 @@ def exported(directory):
                 assert base[k]==full
                 start,contact,end,link,net1,net2,wire=paths[i,k]
                 assert full<float(wire['mm_each']) and wire['Material']==PARTS[k]
-                target=576. if k=='F' else round(full,1)
+                target=round(full,1)
                 rough=target if k=='F' else round(full+7.)
                 cards.append([state,tag(i,k),3,'Alpha '+('6719' if k=='F' else '6712'),
-                    PARTS[k],wire['AWG'],INS[k],BARE[k],start,contact,net1,STRIP[k],end,
-                    net2,7.50 if k=='F' else 3.,link,*[round(a,6) for a in (
+                    PARTS[k],wire['AWG'],INS[k],BARE[k],start,contact,net1,STRIP[k],
+                    SPLICE+'.B' if i==0 and k=='F' else end,
+                    net2,(holder.WET if i else holder.STRIP) if k=='F' else 3.,link,*[round(a,6) for a in (
                         plug[k],u.developed(k),tail[k],flex(i,state,k),full,3.*full)],wire['mm_each'],rough,1.5,target,1.5 if k=='F' else 1.,
-                    'Fixed' if k=='F' else 'Add actual neutral minus 500 and fit PTF',
+                    'Fixed' if k=='F' else 'Add actual neutral minus %g and fit PTF'%FREE[i],
                     0.,'HOLD'])
         print(pole,base,flush=True)
     for r in schedule:
         if r[4]=='Bend':
-            low=42. if r[3].endswith('Sleeve') else (19.1 if '_F_' in r[3] else 8.)
+            low=42. if r[3].endswith('Sleeve') else (19.1 if '_F_' in r[3] or r[3].startswith('Source') else 8.)
             assert r[5]>=low-1.e-6,r
         if isinstance(r[5],float):
             r[5]=round(r[5],7)+0.
@@ -132,6 +134,19 @@ def exported(directory):
         data.writerows(schedule)
 
 
+    fused,hot,_=holder.tails(Model('Loop'))
+    assert fused+hot<19*25.4
+    assert abs(fused-(BODY_X-holder.A_END+holder.STRIP))<1.e-6
+    assert hot>ENTRY[0]-BODY_X-BODY_L+17.
+    with (directory/'TailCuts.csv').open('w',newline='') as f:
+        data=csv.writer(f,lineterminator='\n')
+        data.writerow(['Item','Sets','Net','AWG','From','To','CutFromOuterFace','Strip','Fit','Revision'])
+        for net,u,v,n,d in [('FUSED_P','F101.2',SPLICE+'.A',fused,holder.STRIP),
+                            ('TOOTH_P','F101.1','JAW1.2',hot,holder.WET)]:
+            data.writerow([HOLDER,3,net,14,u,v,round(n,6),d,
+                           'One loop per lead. Trim from actual fit with seated fuse. Keep factory ends.','HOLD'])
+
+
 if __name__=='__main__':
     if '--write' in sys.argv:
         exported(HERE)
@@ -139,5 +154,5 @@ if __name__=='__main__':
         with TemporaryDirectory() as d:
             target=Path(d)
             exported(target)
-            for k in ('Cuts.csv','Lays.csv'):
+            for k in ('Cuts.csv','Lays.csv','TailCuts.csv'):
                 assert (target/k).read_bytes()==(HERE/k).read_bytes(),k

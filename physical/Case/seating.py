@@ -1,9 +1,11 @@
 """Transport restraint interference and controlled slide checks."""
 from datum import *
 from loom import packed
-from clamp import jaw,blind
+from clamp import stored
+from breakout import mouth
 from nests import cradles
-from strain import FLOAT
+from lead import FLOAT
+from loom import FREE
 from pan import shelf,lid,bowl
 from sources import imported
 from transit import check,solids
@@ -21,11 +23,11 @@ def verify():
     boxes=solids(m)
     fail=[]
     for i in (0,1):
-        u=packed(i,free=NEUTRAL+FLOAT)
+        u=packed(i,free=FREE[i]+FLOAT)
         a=Model('Arc')
         u.path('Run',6.8).finish(a)
         if check('Jacket'+str(i),a.shape,m,boxes): fail.append('Jacket')
-        plug=jaw(i).merge(blind())
+        plug=stored(i).merge(mouth(i,'Packed')[0])
         base=packed(i).frame()
         for k,p in plug.items.items():
             s=base.apply(p.shape)

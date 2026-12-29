@@ -3,7 +3,8 @@ from itertools import product
 from datum import *
 from sources import imported,targets
 from loom import packed,deployed,bundle
-from clamp import jaw,blind
+from clamp import stored
+from breakout import mouth
 from pan import bowl,lid,shelf,ROOT
 
 
@@ -39,7 +40,8 @@ def case_limits():
 
 
 def stations():
-    records=rows(STATION/'Exchange'/'StationParts.csv')+rows(STATION/'Exchange'/'Parts.csv')
+    from sources import catalogue
+    records=list(catalogue())
     boxes=[]
     for it,k,f,layer in targets('Packed'):
         if layer!='Stations':
@@ -70,7 +72,7 @@ def lanecheck(room):
         u=packed(i)
         assert min(r for _,_,r,s,_,_ in u.segments if s is not None)>=42.
         lead=bundle('Packed',i,cores=False)[0]
-        clip=jaw(i).merge(blind())
+        clip=stored(i).merge(mouth(i,'Packed')[0])
         m.add('L'+pole,pole,lead.shape)
         m.add('J'+pole,pole,u.frame().apply(clip.shape))
     assert m.check()==([],[])

@@ -1,6 +1,8 @@
 """JBAT1 and J110 to the external jaw seats, terminal revision 77bcf27."""
 from datum import *
 from loom import CORES,packed,deployed,trace
+from lead import stock,approach,plugged,R_GLAND,WING,YAW,LEADIN,SLEEVE,Z_POWER
+import holder
 
 STRIP={'F':5.5,'A':2.70,'B':2.70}
 BARE={'F':2.794,'A':.62,'B':.62}
@@ -8,9 +10,10 @@ INS={'F':3.46,'A':1.30,'B':1.30}
 PARTS={'F':'C3-K10','A':'C3-FLEX-24','B':'C3-FLEX-24'}
 ELASTOMER='braided silicone'
 POT='dielectric epoxy'
-THERM_Z=-6.50
-RT_Y=-5.90
-LANE=2.45
+THERM_Z=-11.35
+RT_Y=9.15
+LANE=1.85
+LAP_START=68.250
 
 
 def tag(i,key):
@@ -96,33 +99,71 @@ def flex(i,state,k):
     return max(values)-value+(.09 if k=='F' else .45)
 
 
+def force(m,i,state):
+    """W101 ends at the B barrel. W102 goes to the insulated grip."""
+    name=tag(i,'F')
+    f=Bend((0.,0.,Z_POWER),X,INS['F'],name+'_Heel')
+    f.line(SLEEVE)
+    target=approach(i) if i else holder.B_END
+    span=min(24.,target-SLEEVE)
+    bow(f,-Y,span,flex(i,state,'F'))
+    if i:
+        f.toward(-Y,R_GLAND,WING-YAW[i])
+        f.line(LEADIN+12.)
+        assert (f.p-plugged(i).p).Length<1.e-6
+        strip=holder.WET
+    else:
+        f.line(target-f.p.x)
+        strip=holder.STRIP
+    t=Bend(f.p,f.t,BARE['F'],name+'_Joint')
+    t.line(strip)
+    data=wire(m,f,'F',i)+wire(m,t,'F',i,bare=True)
+    if not i:
+        holder.inline(m)
+        data+=holder.tails(m)[2]
+    return f.length+t.length,data
+
+
+def therm(i,state,k,drift,lap):
+    """A and B form a sliding service bypass, never a jaw conductor."""
+    vf,wf,od=CORES[k]
+    sign=1. if vf<0. else -1.
+    name=tag(i,k)
+    f=Bend((0.,-vf,wf),X,od,name+'_Heel')
+    f.line(SLEEVE)
+    c=stock(i)
+    p=c.move((LAP_START,sign*LANE+RT_Y,THERM_Z))-3.*c.u
+    # N goes straight under the stock arm. P passes below the splice,
+    # beside the holder flange, then drops to the insulated sensing bed.
+    f.shift(-Z,8.,wf-(-5.35 if not i else p.z))
+    bow(f,sign*Y,27.,flex(i,state,k)+drift)
+    if not i:
+        f.shift(-Y,36.,9.55)
+        f.line(holder.BODY_X+holder.BODY_L+2.-f.p.x)
+        f.shift(-Z,8.,f.p.z-p.z)
+    # Approach the cabled side only. The other side can turn unimpeded.
+    r=12.
+    a=radians(YAW[i])
+    dy=p.y-r*(1.-cos(a))-f.p.y
+    f.shift(Y if dy>0 else -Y,26.,abs(dy))
+    f.line(p.x-f.p.x-r*sin(a))
+    f.toward(Y,r,YAW[i])
+    assert (f.p-p).Length<1.e-6 and (f.t-c.u).Length<1.e-6
+    f.line(3.+lap)
+    t=Bend(f.p,c.u,BARE[k],name+'_Joint')
+    t.line(3.)
+    return f,t
+
+
 def mouth(i,state,drift=0.,lap=0.):
-    """Insulated jaw wiring in local jaw frame. One slider per wire."""
+    """Final jacket tangent to stock solder and insulated sense terminations."""
     pole='PN'[i]
-    m=Model('Heel'+state+pole,'Clamp • captured breakouts')
-    data=[]
-    cuts={}
-    grip(m,12.,O,'Sleeve',i)
-    for k,(vf,wf,od) in CORES.items():
-        name=tag(i,k)
-        f=Bend((0.,-vf,wf),X,od,name+'_Heel')
-        f.line(12.)
-        excess=flex(i,state,k)
-        if k=='F':
-            bow(f,-Y,24.,excess)
-            strip=7.50
-            goal=(36.,0.,.715)
-        else:
-            sign=1. if vf<0. else -1.
-            f.shift(-Z,8.,wf-THERM_Z)
-            bow(f,sign*Y,27.,excess+drift)
-            f.shift(sign*Y,8.,LANE-abs(vf))
-            f.line(59.50+lap-f.p.x)
-            strip=3.
-            goal=(59.50+lap,sign*LANE,THERM_Z)
-        assert (f.p-V(goal)).Length<1.e-6
-        t=Bend(f.p,X,BARE[k],name+'_Joint')
-        t.line(strip)
+    m=Model('Heel'+state+pole,'Clip • breakout and positive inline protection')
+    grip(m,SLEEVE,O,'Sleeve',i)
+    n,data=force(m,i,state)
+    cuts={'F':n}
+    for k in 'AB':
+        f,t=therm(i,state,k,drift,lap)
         data+=wire(m,f,k,i)
         data+=wire(m,t,k,i,bare=True)
         cuts[k]=f.length+t.length
@@ -131,6 +172,7 @@ def mouth(i,state,drift=0.,lap=0.):
 
 def catalogue_test():
     from sources import imported
+    from clamp import stored,jaw
     plug=imported('Plug')
     for i in (0,1):
         m,cuts,rows=breakout(i)
@@ -143,6 +185,7 @@ def catalogue_test():
             n,tail,table=mouth(i,state)
             full={k:round(cuts[k]+tail[k]+builder(i).developed(k),8) for k in CORES}
             print('Clamp',i,state,full,flush=True)
+            n.merge(stored(i) if state=='Packed' else jaw(i,10.))
             assert not n.strict()
             assert n.check()==([],[])
             if state=='Packed':

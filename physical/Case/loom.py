@@ -4,17 +4,21 @@ Free state from the registered rear tangent of JBAT1 to the jaw grip. MM.
 Bends are circular, transported V/W sections do not twist about the tangent.
 """
 from datum import *
+from lead import post,GAUGES,Z_POWER,FLOAT
 
 # Distances from axis toward local V and W. Positive V in the plug frame
 # becomes negative transverse at the jaw because tangent there is positive U.
 CORES={'F':(0.,.715,3.46),'A':(.8,-1.60,1.30),'B':(-.8,-1.60,1.30)}
 JAW_Z=126.
-TAIL_Y=-295.
-POST_Y=TAIL_Y-100.
-POST_PITCH=72.
-CENTRE=-78.50
-TANGENT=14.
+POST_Y=-380.
+POST_PITCH=70.
+CENTRE=-104.5
 TURN_X=60.
+# Jacket develops to the start of the separate formed ends. The purchased
+# holder, tails and stepped splice consume part of the former 500 free.
+FREE=(280.,461.)
+END_Y=(105.10,49.80)
+FINAL=(18.,14.)
 
 
 def parallel(a,b):
@@ -77,72 +81,73 @@ class Lay:
         return Frame(self.p,self.t,-self.v,self.w)
 
 
-def packed(i,free=NEUTRAL):
-    """Local lane. The two loops turn at X60 and are concentric at Y57.5."""
+def packed(i,free=None):
+    """Two horizontal return arcs share one centre with separate radii."""
+    total=FREE[i] if free is None else free
     y0=BOOT_Y+9*i
     u=Lay((BOOT_X,y0,ZLOOM),-X)
-    R=66.
-    d=BOOT_Y-5.5
-    u.line(BOOT_X-TURN_X-sqrt(4*R*d-d*d))
-    u.offset(-Y,R,d)
+    r=(49.85,42.)[i]
+    d=y0-((55.25,55.)[i]-r)
+    form=(80.,58.)[i]
+    u.line(BOOT_X-TURN_X-sqrt(4*form*d-d*d))
+    u.offset(-Y,form,d)
     assert abs(u.p.x-TURN_X)<1.e-5
-    u.turn(Y,52.-9*i,180.)
-    final=70.5-56.5*i
-    d=u.p.y-final
-    R=45.
-    u.line(NEUTRAL-u.length-2*R*acos(1-d/(2*R))-TANGENT)
-    u.offset(-Y,R,d)
-    u.line(TANGENT+free-NEUTRAL)
-    assert abs(u.p.y-final)<1.e-5
+    u.turn(Y,r,180.)
+    if i:
+        d=u.p.y-END_Y[i]
+        r=42.5
+        u.line(FREE[i]-u.length-2*r*acos(1-d/(2*r))-FINAL[i])
+        u.offset(-Y,r,d)
+    u.line(total-u.length)
+    assert abs(u.p.y-END_Y[i])<1.e-5
     assert parallel(u.t,X) and parallel(u.v,-Y) and parallel(u.w,Z)
-    assert abs(u.length-free)<1.e-7
+    assert abs(u.length-total)<1.e-7
     return u
 
 
 def terminal(i,j):
     """Post axis in S01 from the three identical fixture spans."""
     assert i in (0,1) and 0<=j<3
-    return CENTRE+126.*j+18.*(j-1)+(.5-i)*POST_PITCH
+    return CENTRE+126.*j+(.5-i)*POST_PITCH
 
 
-def deployed(i,j=1,diameter=10.,first=68.,free=NEUTRAL,travel=0.):
-    """Station coordinates. Solve the slack in the vertical S without stretch."""
-    from adjust import post_y
+def deployed(i,j=1,diameter=10.,free=None,travel=0.,*,radii=(45.,56.),turn=43.,aim=None):
+    """Station basis. A single two-arc offset in a tilted plane raises the
+    clip to the post while keeping the core section free of added twist."""
+    span=FREE[i] if free is None else free
+    dest=post(i,diameter)
+    goal=V(terminal(i,j)-126.*j,POST_Y-travel,JAW_Z) if aim is None else V(aim)
+    target=goal-V(dest.y,-dest.x,dest.z)
     plug=boot()
-    u=Lay(plug.move((-43.60,84.6+9*i,-.715)),-plug.u,plug.v,plug.w)
-    u.line(36.)
+    root=plug.move((-43.60,84.6+9*i,-.715))
+    r=radii[i]
+    def arc(first):
+        x=root.x-first*cos(radians(15))-55.*sin(radians(15))-r
+        z=root.z+first*sin(radians(15))+55.*(1.-cos(radians(15)))
+        delta=V(target.x-x,0.,target.z-z)
+        dist=delta.Length
+        a=acos(1.-dist/(2.*turn))
+        loss=2.*turn*(a-sin(a))
+        length=first+55.*radians(15.)+r*pi/2.+root.y-r-target.y+loss
+        return length,delta,a
+    lo,hi=13.,82.
+    assert arc(lo)[0]<span<arc(hi)[0],(i,j,diameter,arc(lo)[0],span,arc(hi)[0])
+    for _ in range(50):
+        mid=.5*(lo+hi)
+        if arc(mid)[0]<span: lo=mid
+        else: hi=mid
+    _,delta,a=arc(mid)
+    u=Lay(root,-plug.u,plug.v,plug.w)
+    u.line(mid)
     u.turn(-u.w,55.,15.)
-    u.turn(-Y,47.+11.*i,90.)
-    u.line(first)
-    delta=terminal(i,j)-126.*j-u.p.x-post_y(diameter)
-    u.offset(X if delta>0. else -X,55.,abs(delta))
-    # An up or down translation formed out of two R arcs consumes the
-    # excess 2R(a−sin a) compared with its straight projected length.
-    radius=50.
-    def loss(z):
-        amount=0.
-        for h in (u.p.z,JAW_Z):
-            a=acos(1.-(h-z)/(2*radius))
-            amount+=2*radius*(a-sin(a))
-        return amount
-    low=JAW_Z-2*radius
-    high=u.p.z
-    need=free-u.length-(u.p.y-TAIL_Y+travel)
-    assert loss(high)<need<loss(low),(i,j,diameter,need)
-    for _ in range(55):
-        z=.5*(low+high)
-        if loss(z)>need:
-            low=z
-        else:
-            high=z
-    u.offset(-Z,radius,u.p.z-z)
-    u.offset(Z,radius,JAW_Z-z)
-    assert free-u.length>10.
-    u.line(free-u.length)
-    goal=V(terminal(i,j)-126.*j,POST_Y-travel,JAW_Z)
-    assert parallel(u.frame().move((100.,post_y(diameter),0.)),goal)
+    u.turn(-Y,r,90.)
+    tail=14. if not i else 20.
+    u.line(u.p.y-target.y-2.*turn*sin(a)-tail)
+    u.offset(delta/delta.Length,turn,delta.Length)
+    u.line(tail)
+    assert parallel(u.frame().move(dest),goal)
     assert parallel(u.t,-Y) and parallel(u.v,-X) and parallel(u.w,Z)
-    assert abs(u.length-free)<1.e-7
+    assert abs(u.length-span)<1.e-7
     return u
 
 
@@ -158,7 +163,7 @@ def sheath(u,name):
     shape=bore(a,b)
     shape.check(True)
     assert len(shape.Solids)==1
-    assert abs(shape.Volume-NEUTRAL*pi*(3.4**2-2.7**2))<1.e-4
+    assert abs(shape.Volume-u.length*pi*(3.4**2-2.7**2))<1.e-4
     return shape,data
 
 
