@@ -10,6 +10,7 @@ from math import isfinite
 HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(HERE.parent/'metrology'))
 import write
+import materials
 import station, limits as m, timing
 
 COST=(31,49,996)
@@ -99,6 +100,7 @@ def main():
     if not __debug__: raise SystemExit('Assertions required')
     write.run(False)
     station.pins()
+    materials.distributed()
     tables={}
     artifacts={'Host':build(args.avr)}
     for name,header,rows in reports():

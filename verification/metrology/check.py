@@ -24,7 +24,7 @@ def pins():
     def compare(actual):
         assert actual==expected
     observed={}
-    for r in peer.data('../electronics/distribution/Pins.csv'):
+    for r in peer.original_rows('distribution/Pins.csv'):
         if r['project']=='SharedStation' and r['sheet'] in ('SensePeak.kicad_sch','SenseHalt.kicad_sch'):
             key=r['ref']+'.'+r['pin']
             assert key not in observed
@@ -143,6 +143,7 @@ def run(write_files):
         assert row['URL'].startswith('https://') and len(row['SHA256'])==64
     write.run(False)
     pins()
+    materials.distributed()
     result={}
     for title,cols,rows in reports():
         entries=result[title]=list(rows)

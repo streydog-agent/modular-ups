@@ -67,15 +67,22 @@ Read [SensePeak](https://github.com/streydog-agent/modular-ups/blob/d6ce2fb36223
 * **#50 accepted for offline plant comparison.** A 40 mA command is only 100 µV per phase, below characterized 10 mV gain. No light-load diode-emulation, hold or bootstrap proof. The two IO1 channels have low-frequency ages of 174.576 and 149.576 µs including aperture before a held frame. A coherent 500 Hz perturbation gives 6.393× predictor error and 1 kHz gives 0.987×. Require timebase-qualified measured decay and alias rejection.
 * **#51 accepted as a loss sensitivity.** 0324010.MXP at the selected hot factors gives 15.731 mΩ and 242.32 A²s into one adjacent short at 24 V. One branch into a bus fault at 52.5 V gives only 98.02 A²s against nominal 206. Check actual clearing with the newer **0314010.MXP and clips** in [#59](../../electronics/head/Allocation.md), including contacts, steelwork and DC interruption. At 48.81 V plus overdrive and 35 µs at 21.9 A into 39 mF, the head reaches 48.8541 V before ESR. The 35 µs starts at the detector. Silent loss and unload reversal have separate epochs. The idealized sudden-unload rows omit commutation and cannot extend [#51's stricter 6/8 µs bounds](../loss-timing/README.md).
 
-Use Python 3.11+ with NumPy and KiCad 9. Run from the repository root. No network, issued fixture request or hardware is involved.
+Run from a full Git checkout with Python 3.11+ and NumPy. The [fixture reader](peer.py) retrieves the removed sheets and their earlier pin and interface registers from `d6ce2fb`. The replay regenerates those sheets in a temporary directory, compares the retained data, and tests each of the 317 M1 terminals with two substitutions. [Polarity](Polarity.md) explains the separate physical pad checks. [Sources](Sources.csv) records source revisions by their PDF hashes.
 
 ```sh
 python3 -B verification/metrology/check.py --check
 python3 -B verification/metrology/lands.py --check
+```
+
+The first command also checks [current distributed pickups](materials.py) against the two netlists and the [station loom](../../physical/Harness/Cuts.csv). It distinguishes the present 1 mΩ phase, 2 mΩ battery and 5 mΩ branch shunts. The old 5 mΩ phase calculations have no standing on these boards. See the [current Power review](../../physical/Power/Review.md).
+
+For the following original bridge and storage checks use the [historical checkout](https://github.com/streydog-agent/modular-ups/tree/d6ce2fb3622350455bbe7709ee9eb83b5bb525a4) with KiCad 9.
+
+```sh
 python3 -B electronics/bridge/check.py
 python3 -B electronics/distribution/check.py --cad
 python3 -B verification/storage/check.py --check --native --grid
 kicad-cli fp export svg -o "$(mktemp -d)/lands" electronics/distribution/SharedStation/Metrology.pretty
 ```
 
-The first replay checks the native source and every M1 pin against the saved export, breaks each in two ways and recalculates the tables. [Sources](Sources.csv) records source revisions by their PDF hashes. Use [Polarity](Polarity.md) to regenerate and inspect the separate board review copies. After intentional edits only, run `verification/metrology/write.py --write` with Python, then the distribution and storage replays in write mode, then the metrology calculation with `--write`. Re-export the SharedStation PDF. Review the diffs, then repeat every check. The KiCad root numbers and plot order can differ. Locate the two sheets by name.
+On the distributed branch `verification/metrology/write.py --write` writes only retained registers and footprints. It always compares the retired pages against Git without adding them to SharedStation.

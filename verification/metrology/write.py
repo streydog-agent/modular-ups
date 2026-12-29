@@ -2,10 +2,13 @@
 import argparse
 from collections import Counter
 import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
 from materials import WSK, footprint
 from circuit import EXTERNAL, LOCAL, KELVIN, PROJ, EL, ROOT, pages, path
 from pack import BASE, REMOVED, COMMON, PAGES
 from capture import eff, label, read, rows, segment, sync, uid, xy
+from peer import M1, original, original_rows
 
 ASSEMBLY=PROJ.parent/'Assembly'
 BEGIN='(text "11     /     M1'
@@ -84,24 +87,29 @@ def panel(all_pages):
     return '\n'.join(out)+'\n'
 
 
-def native(all_pages,write):
+def native(all_pages,project):
+    # The four retired children and their parents only exist together in Git.
+    # Rebuild against that source even in write mode. Never add old pages back.
+    for file in ['SharedStation.kicad_pro','SharedStation.kicad_sch','SharedStation.kicad_sym',
+                 *(s.name+'.kicad_sch' for s in all_pages)]:
+        (project/file).write_bytes(original('distribution/SharedStation/'+file))
     for s in all_pages:
-        sync(PROJ/(s.name+'.kicad_sch'),s.schematic().replace('IO1_','M1_'),write)
-    pro=PROJ/'SharedStation.kicad_pro'
+        sync(project/(s.name+'.kicad_sch'),s.schematic().replace('IO1_','M1_'),False)
+    pro=project/'SharedStation.kicad_pro'
     obj=json.loads(pro.read_text())
     fixed=[row for row in obj['sheets'] if not row[1].startswith('Sense')]
     assert len(fixed)==9 and fixed[0][0]==ROOT
     obj['sheets']=fixed+[[path(s.name),s.name] for s in all_pages]
-    sync(pro,json.dumps(obj,indent=2)+'\n',write)
-    root=PROJ/'SharedStation.kicad_sch'
+    sync(pro,json.dumps(obj,indent=2)+'\n',False)
+    root=project/'SharedStation.kicad_sch'
     prior=terminals(root.read_text(),True).replace('(rev "S4 / B1")','(rev "S4 / B1 / M1")')
     assert prior.count(END)==1
-    sync(root,prior.split(END)[0].split(BEGIN)[0]+panel(all_pages)+prior[prior.index(END):],write)
-    library=PROJ/'SharedStation.kicad_sym'
+    sync(root,prior.split(END)[0].split(BEGIN)[0]+panel(all_pages)+prior[prior.index(END):],False)
+    library=project/'SharedStation.kicad_sym'
     old=terminals(library.read_text(),False)
     b=old.index('(symbol "BR1_')
     before=old[:b].split('(symbol "M1_')[0]
-    sync(library,before+''.join(s.library().replace('IO1_','M1_') for s in all_pages)+old[b:],write)
+    sync(library,before+''.join(s.library().replace('IO1_','M1_') for s in all_pages)+old[b:],False)
 
 
 def ordered(s,item):
@@ -120,7 +128,7 @@ def registers(all_pages,write):
     parts,pins,delta=[],[],[]
     old={r['reference']:(r['board'],r['value']) for r in read(EL/'Parts.csv')}
     old.update({r['Ref']:('B1',r['Value']) for r in read(PROJ/'BridgeParts.csv')})
-    old.update({r['Ref']:(r['Assembly'],r['MPN']) for r in read(EL/'interfaces/Parts.csv')
+    old.update({r['Ref']:(r['Assembly'],r['MPN']) for r in original_rows('interfaces/Parts.csv')
                 if r['Ref'] in ('R401','U307',*REMOVED)})
     cross=Counter()
     for s in all_pages:
@@ -152,7 +160,9 @@ def run(write=False):
         sync(PROJ/'Metrology.pretty'/(name+'.kicad_mod'),footprint(m),write)
     items=pages()
     registers(items,write)
-    native(items,write)
+    with TemporaryDirectory() as tmp:
+        native(items,Path(tmp))
+    print('Historical M1/K1 pages and interface register at', M1[:7])
 
 
 if __name__=='__main__':

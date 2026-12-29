@@ -2,7 +2,7 @@
 from itertools import product
 from math import sqrt
 from collections import defaultdict
-from peer import data
+from peer import data, original_rows
 
 # ref, shunt mΩ, force high, force low, sense high, sense low,
 # receiver high and low pads, independent hardware or readback branch.
@@ -49,8 +49,51 @@ def footprint(ohms):
 
 
 def station():
-    return {r['ref']+'.'+r['pin']:r['net'].split('/')[-1] for r in data('../electronics/distribution/Pins.csv')
+    return {r['ref']+'.'+r['pin']:r['net'].split('/')[-1] for r in original_rows('distribution/Pins.csv')
             if r['project']=='SharedStation'}
+
+
+def distributed():
+    """Check the current measurement and veto paths separately from M1/K1."""
+    def pins(board, opened):
+        rows = data('../electronics/'+board+'/Netlist.csv')
+        assert {r['Ref'] for r in rows if r['Population']=='DNP'} == set(opened.split())
+        return {r['Ref']+'.'+pin: net for r in rows for pin,net in
+                (p.split('=',1) for p in r['Pin_nets'].split())}, {r['Ref']:r['Value'] for r in rows}
+    power, pv = pins('Power','JP401 R90188 R90190 R90198 R91701 R97700 R97701 R97702')
+    ctrl, cv = pins('Control','JP602 R31319 R535 R546 R8619 R91501 R91601')
+    assert pv['R9670']=='WSK25122L000DEA' and pv['R502']=='WSK25125L000DEA'
+    assert pv['R591']==pv['R592']=='CSS4J-4026R-1L00F'
+    assert cv['U8401']=='INA241A3IDDFR' and cv['U505']=='INA241A2IDDFR'
+    assert {'U90108','U98300','U8402'}.isdisjoint(cv)
+    for net, terms in (
+            ('PORT_P','J7840.1 R9670.1'), ('BAT_F','R9670.3 K402.3 K402.6 F9671.1'),
+            ('P1','F9673.1'), ('OUT_AN','K501.2 R502.1'), ('OUT_F','R502.3 J7842.1'),
+            ('B1_K','R591.2 R572.1'), ('A1_K','R591.3 R571.1'),
+            ('B2_K','R592.2 R672.1'), ('A2_K','R592.3 R671.1'),
+            ('CSB_PROT','R572.2 U501.35'), ('CSA_PROT','R571.2 U501.36'),
+            ('CSB2_PROT','R672.2 U501.2'), ('CSA2_PROT','R671.2 U501.1')):
+        assert all(power[pin]==net for pin in terms.split()), (net,terms)
+    cuts=data('../physical/Harness/Cuts.csv')
+    for net, sense, pad, test, resistor, input_net, amp in (
+            ('SNS_HI','R9670.2','J7819','TP8401','R8401','MAIN_P','U8401.8'),
+            ('SNS_LO','R9670.4','J7820','TP8402','R8402','MAIN_N','U8401.1'),
+            ('OUT_KP','R502.2','J7821','TP1203','R530','BR_IN_P','U505.8'),
+            ('OUT_KN','R502.4','J7822','TP1202','R531','BR_IN_N','U505.1')):
+        assert power[sense]==power[pad+'.1']==ctrl[test+'.1']==ctrl[resistor+'.1']==net
+        assert ctrl[resistor+'.2']==ctrl[amp]==input_net
+        assert [(r['A'],r['B']) for r in cuts if r['Group']=='BR_'+net] == [
+            ('Power.'+pad+'.1','Control.'+test+'.1')]
+    for net, terms in (
+            ('POST_I','U8401.5 U530.7 U530.10 U531.3 R721.1'),
+            ('BR_I','U505.5 U530.5 U530.8'), ('POST_ADC','R721.2 C721.1 U701.10'),
+            ('PACK_DAC','U701.18 R8403.1 R541.1'), ('PACK_SET','R541.2 C537.1 R722.1 U531.4'),
+            ('SET_ADC','R722.2 C722.1 U701.17'), ('WD_KICK','U701.43 U1802.29'),
+            ('MAIN_PEAK','U530.1 U1855.3'), ('MAIN_REVERSE','U530.13 U1856.1'),
+            ('FAST_TRIP','U531.1 U1856.3'), ('STOP_N','U1855.5 U1856.2 U1856.5 U1802.15 U1880.6'),
+            ('OUTPUT_DISABLE','U1880.8 U711.1 U711.19')):
+        assert all(ctrl[pin]==net for pin in terms.split()), (net,terms)
+    print('Distributed shunts, Kelvin pairs, DAC, readbacks and direct stops agree. HOLD.')
 
 
 def paths():
@@ -60,7 +103,7 @@ def paths():
     control={r['reference']+'.'+r['pin']:r['net'] for r in data('../electronics/Pins.csv') if r['board']=='Control'}
     assert control['R8210.1']=='LV_FAST' and control['R8211.1']=='L_IN'
     control.update({'R8210.1':'CSB1','R8211.1':'CSA1'})
-    front={r['Ref']+'.'+r['Pin']:r['Net'] for r in data('../electronics/interfaces/Pins.csv')
+    front={r['Ref']+'.'+r['Pin']:r['Net'] for r in original_rows('interfaces/Pins.csv')
            if r['Ref'] in ('R8400','R502')}
     for key,n in front.items():
         assert pins[key]==n

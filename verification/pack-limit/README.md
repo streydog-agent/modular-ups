@@ -71,13 +71,14 @@ At the primary extreme, add 11.093074 A plus 135 mA starter bias plus 75 mA raw 
 
 ## Reproduction
 
-From the checkout with Python 3, NumPy and a C11 compiler. The last two checks additionally need AVR GCC 14.2 with avr-libc 2.2.1 and KiCad 9 respectively. A different compiler requires review of the instruction graph and bounds. [Datasheet record](Sources.csv) and offers are frozen for offline use.
+Use a full Git checkout with Python 3, NumPy and a C11 compiler. The [historical reader](../metrology/peer.py) obtains the removed pages, pre-consolidation interface register (including U90108) and pin exports from `d6ce2fb`. The last command additionally needs AVR GCC 14.2 with avr-libc 2.2.1. A different compiler requires review of the instruction graph and bounds. [Datasheet record](Sources.csv) and offers are frozen for offline use.
 
 ~~~sh
 python3 -B verification/pack-limit/check.py --check
 python3 -B verification/metrology/check.py --check
 python3 -B verification/pack-limit/check.py --check --avr
-python3 -B electronics/distribution/check.py --cad
 ~~~
 
-Only after reviewing source changes, regenerate the native subset with `python3 -B verification/metrology/write.py --write`, refresh `electronics/distribution/check.py --write`, re-export both the station PDF and storage inventory, then regenerate the K1 tables with `python3 -B verification/pack-limit/check.py --write --avr`. The replay checks 280 native terminals and rejects 560 corruptions. It compares physical quantities, 58 host traces and adverse electrical sweeps. All reports remain inhibited.
+K1 checks 280 native terminals and rejects 560 corruptions. It compares physical quantities, 58 host traces and adverse electrical sweeps. Use the [original snapshot](https://github.com/streydog-agent/modular-ups/tree/d6ce2fb3622350455bbe7709ee9eb83b5bb525a4) for the full K1-era `python3 -B electronics/distribution/check.py --cad` replay. The current SharedStation project no longer contains these pages.
+
+Both checkers separately trace [the present distributed circuit](../metrology/materials.py) through R9670, the two Kelvin leads, U8401, the MCU DAC and readback pins, U530 and U531 to the stop and disable inputs. U701.43 now carries WD_KICK. The ATtiny and old PACK_PWM limits do not apply to this design. Keep [all inhibits](../../physical/Interface.md) open.

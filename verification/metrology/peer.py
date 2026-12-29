@@ -4,11 +4,25 @@ Use explicit current ramps, nodal response and stored-energy identities.
 This module deliberately imports none of the compared models.
 """
 import csv
+from functools import cache
+from io import StringIO
 from itertools import product
 from math import atan, cos, pi, sqrt
 from pathlib import Path
+import subprocess
 
 VERIFY=Path(__file__).resolve().parent.parent
+M1='d6ce2fb3622350455bbe7709ee9eb83b5bb525a4'
+
+
+@cache
+def original(path):
+    """Read a retired input, before the consolidation removed the M1/K1 pages."""
+    return subprocess.check_output(['git', 'show', f'{M1}:electronics/{path}'], cwd=VERIFY.parent)
+
+
+def original_rows(path):
+    return list(csv.DictReader(StringIO(original(path).decode('utf-8'), newline='')))
 
 
 def data(name):

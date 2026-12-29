@@ -8,6 +8,7 @@ import re
 import sys
 import shutil
 import tempfile
+from peer import original
 
 HERE = Path(__file__).resolve().parent
 EL = HERE.parents[1]/'electronics'
@@ -129,6 +130,37 @@ def diagram():
     return '\n'.join(out+['</g>','</svg>',''])
 
 
+def control_pickup(source):
+    # Only the old R501 departures are needed here. The central assembly
+    # generator now deliberately emits schematic-only Control and Power.
+    ids = {net:int(code) for code,net in re.findall(r'^\t\(net (\d+) "(.*?)"\)$',source,re.M)}
+    def change(match):
+        block = match.group()
+        ref = native.REF.search(block)[1] if match[1]=='footprint' else ''
+        return native.shunts.modify(block,match[1],ids,ref)
+    modified = native.FEATURE.sub(change,source).rstrip()[:-1]
+    return modified+''.join(native.shunts.routes(ids,native.segment))+')\n'
+
+
+def distributed():
+    """The new 1 mΩ devices keep Q01 polarity but have different locations."""
+    path = EL.parent/'physical/Power/Power.kicad_pcb'
+    blocks = {native.REF.search(m[0])[1]:m[0] for m in native.FEATURE.finditer(path.read_text())
+              if m[1]=='footprint'}
+    def net(ref, number):
+        pad = blocks[ref].split(f'(pad "{number}" ',1)[1].split('\n\t\t)',1)[0]
+        return re.search(r'\(net \d+ "([^"]+)"\)',pad)[1]
+    for i, tag, ch, a, b in ((1,570,'',36,35),(2,670,'2',1,2)):
+        ref = 'R'+str(590+i)
+        assert geometry(blocks[ref])==GEOM and '"CSS4J-4026R-1L00F"' in blocks[ref]
+        assert net(ref,1)=='L_IN' and net(ref,4)==f'/Boost/L{i}_IN'
+        assert net(ref,2)==net(f'R{tag+2}',1)==f'B{i}_K'
+        assert net(ref,3)==net(f'R{tag+1}',1)==f'A{i}_K'
+        assert net(f'R{tag+2}',2)==net('U501',b)==f'/Boost/CSB{ch}_PROT'
+        assert net(f'R{tag+1}',2)==net('U501',a)==f'/Boost/CSA{ch}_PROT'
+    print('Distributed Power Q01 pickup polarity agrees at both LM5170 channels.')
+
+
 def replay(write=False):
     check_head()
     raw={(r['reference'],int(r['pin'])):(r['net'].lstrip('/'),float(r['u_mm']),float(r['v_mm']))
@@ -138,18 +170,17 @@ def replay(write=False):
     omitted=build.changes({(a,b):(c,d,e) for a,b,c,d,e in build.inventory()})
     with tempfile.TemporaryDirectory() as tmp:
         for name in ('Power','Control'):
-            if name == 'Power':
-                # Recreate just the old M1 copper for the pad regression.
-                # The new schematic-only project must never include this PCB.
-                dest = Path(tmp)/name
-                shutil.copytree(EL/name/'WireHands.pretty', dest/'WireHands.pretty')
-                old = (EL/name/'Power.kicad_pcb').read_text()
-                (dest/'Power.kicad_pcb').write_text(native.layout(old, name, set(omitted[name])))
-            else:
-                dest = native.generate(name, set(omitted[name]), Path(tmp))
+            dest = Path(tmp)/name
+            shutil.copytree(EL/name/'WireHands.pretty', dest/'WireHands.pretty')
+            file = name+'.kicad_pcb'
+            old = (EL/name/file).read_text()
+            assert old == original(name+'/'+file).decode('utf-8')
+            trial = control_pickup(old) if name=='Control' else native.layout(old,name,set(omitted[name]))
+            (dest/file).write_text(trial)
             for proj,status in ((EL/name,'input'),(dest,'M1')):
                 for title,row in board(proj,name,status,raw):
                     reports[title].append(row)
+    distributed()
     files={'Polarity.svg':diagram()}
     for name,data in reports.items():
         stream=io.StringIO()

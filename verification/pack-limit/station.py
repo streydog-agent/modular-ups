@@ -1,7 +1,7 @@
 """Power and station population reconciliation. No occupancy or supply credit."""
 from collections import Counter
 from math import ceil, sqrt
-from peer import data
+from peer import data, original_rows
 import burden, space
 from circuit import G
 from pack import PAGES
@@ -19,7 +19,7 @@ def pins():
                 pin,n=q.split('=')
                 expected[r['Ref']+'.'+pin]=(r['Sheet']+'.kicad_sch',n,'0')
     actual={}
-    for r in data('../electronics/distribution/Pins.csv'):
+    for r in original_rows('distribution/Pins.csv'):
         if r['project']=='SharedStation' and r['sheet'].split('.')[0] in PAGES:
             k=r['ref']+'.'+r['pin']
             assert k not in actual
@@ -41,8 +41,8 @@ def pins():
 
 def connections():
     archive={r['reference']+'.'+r['pin']:r['net'] for r in data('../electronics/Pins.csv') if r['board']=='Control'}
-    i1={r['Ref']+'.'+r['Pin']:r['Net'] for r in data('../electronics/interfaces/Pins.csv')}
-    new={r['ref']+'.'+r['pin']:r['net'].split('/')[-1] for r in data('../electronics/distribution/Pins.csv')
+    i1={r['Ref']+'.'+r['Pin']:r['Net'] for r in original_rows('interfaces/Pins.csv')}
+    new={r['ref']+'.'+r['pin']:r['net'].split('/')[-1] for r in original_rows('distribution/Pins.csv')
          if r['project']=='SharedStation'}
     for name,items,paths in (
         ('Control',archive,{

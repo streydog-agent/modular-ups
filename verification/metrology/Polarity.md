@@ -1,5 +1,7 @@
 # M1 · Signed current at the installed pads
 
+> Historical 5 mΩ review. The [distributed Power board](../../physical/Power/README.md) uses 1 mΩ R591 and R592. The check also follows those eight pads independently to U501. There is no distributed R501 pickup.
+
 **Preserve Q01 on Power. Reject the old Control force pickup.** The station uses one physical Kelvin convention throughout. Positive boost current flows from pad 1 to 4. Its voltage is V(2) − V(3). The M1 review changes only the R501 pickup wiring, preserving all three shunt footprints and both LM5170 channels. HOLD, 0 units, 0 J. No assembly, measurement, wiring, test or service authority.
 
 ![Comparison of rejected swap and required Q01 pad assignments](Polarity.svg)
@@ -39,7 +41,7 @@ For #20 the 5 mΩ station source of truth is [Power WireHands](../../electronics
 
 ## Replay and open
 
-From a clean checkout with Python 3.11 or later and KiCad 9 on PATH, generate review copies in an unused directory. No existing board is changed.
+Run `python3 -B verification/metrology/lands.py --check` from a full checkout. It compares the retired board files to `d6ce2fb`, replays the M1 R501 Kelvin changes in a temporary directory, and checks the present Power board separately. The two old boards in `electronics/` are fixtures. For the original complete M1 review project, run the following only at [d6ce2fb](https://github.com/streydog-agent/modular-ups/tree/d6ce2fb3622350455bbe7709ee9eb83b5bb525a4) with KiCad 9.
 
 ```sh
 python3 -B verification/metrology/lands.py --check
