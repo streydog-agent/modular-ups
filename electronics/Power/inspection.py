@@ -186,6 +186,19 @@ def package_checks(actual, components):
             checked[fp] = (Counter(ids), body)
         ids, text = checked[fp]
         assert set(ids) == set(actual[ref]), (ref, ids, actual[ref])
+        if ref == "K501":
+            assert fp == "C1:G9EJH_1_P_E" and ids == Counter("112234")
+            assert text.count('(size 3.0000 3.0000) (drill 1.75)') == 6
+            assert '(pad "1" thru_hole rect (at -12.4000 10.2500)' in text
+            assert '(pad "1" thru_hole circle (at -12.4000 5.1500)' in text
+        if ref == "U9652":
+            assert fp == "C1:CQB50W8" and ids == Counter("12345678")
+            assert text.count('np_thru_hole circle') == 2
+            assert text.count('(size 4.2000 4.2000) (drill 4.2)') == 2
+            for pin in '12345678':
+                row = next(line for line in text.splitlines() if f'(pad "{pin}" ' in line)
+                expected = '(size 2.8000 2.8000) (drill 2.1)' if pin in '48' else '(size 2.5000 2.5000) (drill 1.6)'
+                assert expected in row
         if ref in {"J7815", "J7816"}:
             assert fp == "C1:Wire18" and ids == Counter("1")
             assert '(at 0.0000 0.0000) (size 1.8000 3.4000)' in text

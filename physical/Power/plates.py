@@ -11,7 +11,7 @@ def reserve(d, x, y, radius, name):
     keepout(d,points,name)
 
 
-def keepout(d,points,name):
+def keepout(d,points,name,*,pads=False):
     area = pcb.ZONE(d.board)
     area.SetIsRuleArea(True)
     area.SetZoneName(name)
@@ -21,7 +21,7 @@ def keepout(d,points,name):
     area.SetLayerSet(layers)
     area.SetDoNotAllowTracks(True)
     area.SetDoNotAllowVias(True)
-    area.SetDoNotAllowPads(False)
+    area.SetDoNotAllowPads(pads)
     area.SetDoNotAllowFootprints(False)
     area.SetDoNotAllowCopperPour(True)
     outline = area.Outline()
@@ -49,6 +49,18 @@ def base(d):
         reserve(d,x,y,3.65,ref+' washer')
     reserve(d,102.9,14.4,3.80,'U9652 post')
     reserve(d,150.1,40.6,3.80,'U9652 post')
+    # Omron G9EJH-1-P-E, p4. The 3 × 6 underside metal is 9 mm toward
+    # the contact end. Blank all six layers with an extra 1 mm, including
+    # chamfers tangent to the 1 mm corner arcs. The two 3 mm contact
+    # lands flank the keepout, so a square-cornered rectangle would clip.
+    k=d.f['K501']
+    assert abs(k.GetOrientationDegrees())==180 and not k.IsFlipped()
+    x,y=xy(k.GetPosition())
+    gap=2**.5-1
+    keepout(d,[(x+9+a,y+b) for a,b in [
+        (-1.5-gap,-4.),(1.5+gap,-4.),(2.5,-3.-gap),(2.5,3.+gap),
+        (1.5+gap,4.),(-1.5-gap,4.),(-2.5,3.+gap),(-2.5,-3.-gap)]],
+        'K501 charged metal / Omron G9EJH p4',pads=True)
     full = rect(.5,.5,159.5,99.5)
     plate(d, 'PGND', [I1,I4], full, priority=1, gap=.30, neck=.30,
           protect=False, label='PGND return')

@@ -22,7 +22,7 @@ class Land:
     def kicad(self):
         shape = "rect"
         if self.drill:
-            shape = "circle" if self.number != "1" else "rect"
+            shape = "circle" if self.number != "1" or self.kind == "round" else "rect"
             layers = '"*.Cu" "*.Mask"'
         else:
             shape = "circle" if self.kind == "ball" else "rect"
@@ -118,16 +118,18 @@ def drawings():
             (1, -12.5, 3.75), (3, 7.5, 3.75), (4, 12.5, 3.75),
             (8, -12.5, -3.75), (6, 7.5, -3.75), (5, 12.5, -3.75)]]))
     # Omron G9EJH p3 *top* view, rotate terminal diagram clockwise 90 degrees.
+    # Six controlled finished holes. Round the inner duplicate of pin 1
+    # for the p4 charged metal exclusion. Keep the square outer positive.
     products.append(package("G9EJH_1_P_E", "Omron G9EJH-1-P-E, positive terminal 1. Four contact pins", 31, 27, [
-        thru(1, -12.4, 10.25, 3, 1.7), thru(1, -12.4, 5.15, 3, 1.7),
-        thru(2, -12.4, -10.25, 3, 1.7), thru(2, -12.4, -5.15, 3, 1.7),
-        thru(3, 8.5, 8.15, 3, 1.7), thru(4, 8.5, -8.15, 3, 1.7)]))
+        thru(1, -12.4, 10.25, 3, 1.75), Land("1", -12.4, 5.15, 3, 3, "round", drill=1.75),
+        thru(2, -12.4, -10.25, 3, 1.75), thru(2, -12.4, -5.15, 3, 1.75),
+        thru(3, 8.5, 8.15, 3, 1.75), thru(4, 8.5, -8.15, 3, 1.75)]))
     # Cincon standard version p7 bottom view. Remote is an input. Sense pins are 5 and 7.
     products.append(package("CQB50W8", "Cincon CQB50W8 standard. Hole fit pending stack and bushing check", 57.9, 36.8,
-                            [thru(i, -25.4, (i-2)*7.62, 2.5, 1.3) for i in (1, 2, 3)] +
+                            [thru(i, -25.4, (i-2)*7.62, 2.5, 1.6) for i in (1, 2, 3)] +
                             [thru(i, 25.4, (6-i)*3.81, 2.8 if i in (4, 8) else 2.5,
-                                  1.8 if i in (4, 8) else 1.3) for i in range(4, 9)] +
-                            [thru("", -23.6, -13.1, 3.4, 3.4), thru("", 23.6, 13.1, 3.4, 3.4)]))
+                                  2.1 if i in (4, 8) else 1.6) for i in range(4, 9)] +
+                            [thru("", -23.6, -13.1, 4.2, 4.2), thru("", 23.6, 13.1, 4.2, 4.2)]))
     products.append(package("RH025_Wire", "Chassis connection only, two wire ends. No paste", 18, 8, [
         smd(1, -6, 0, 5, 8, False), smd(2, 6, 0, 5, 8, False)]))
     products.append(package("OpenCut", "Inhibited. No strap, no copper bridge, no paste", 22, 8, [
