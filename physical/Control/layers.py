@@ -49,18 +49,24 @@ def font(size,bold=False):
 def render(pcb,layer,scale=24,area=None,highlight=(),guide=False):
     """Copper and holes, optionally with a selected signal emphasized."""
     q=scale*2
-    out=Image.new('RGB',(round(WIDTH*q),round(HEIGHT*q)),DARK)
+    # Crop in local coordinates for high-magnification B.Cu comparisons.
+    # There is no rear fill to rasterize outside these windows.
+    clip=bool(area and layer==B)
+    x0,y0,x1,y1=(tuple(round(z*q) for z in area) if clip else
+                 (0,0,round(WIDTH*q),round(HEIGHT*q)))
+    out=Image.new('RGB',(x1-x0,y1-y0),DARK)
     g=ImageDraw.Draw(out)
     def xy(x,y):
-        return round(x*q),round(y*q)
+        return round(x*q)-x0,round(y*q)-y0
     def ext(x,y,r,h=None):
         h=h or r
         return (*xy(x-r,y-h),*xy(x+r,y+h))
-    g.rounded_rectangle((0,0,out.width-1,out.height-1),radius=round(1.5*q),
+    g.rounded_rectangle((-x0,-y0,round(WIDTH*q)-x0-1,round(HEIGHT*q)-y0-1),radius=round(1.5*q),
                         fill=BASE,outline='#577084',width=max(1,round(q*.055)))
     for z in pcb.Zones():
         if z.GetIsRuleArea() or z.GetLayer()!=layer:
             continue
+        assert not clip
         color=POUR[layer]
         if z.GetNetname().endswith('BUCK_12'):
             color='#be7754'
@@ -114,7 +120,7 @@ def render(pcb,layer,scale=24,area=None,highlight=(),guide=False):
             x,y=point(f.GetPosition())
             g.text(xy(x,y),f.GetReference(),fill=CUE,font=ft,anchor='mm',
                    stroke_width=round(.08*q),stroke_fill=DARK)
-    if area:
+    if area and not clip:
         x,y,r,d=area
         out=out.crop((*xy(x,y),*xy(r,d)))
     return out.resize((out.width//2,out.height//2),Image.Resampling.LANCZOS)

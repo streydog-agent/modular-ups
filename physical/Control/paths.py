@@ -141,8 +141,12 @@ class Geometry:
                 vertices[l].add(hit)
         for name,pad in self.pads[n].items():
             a=point(pad.GetPosition())
-            contacts[name]=(F,*a)
-            vertices[F].add(a)
+            # Control is single sided. On Power, two tap resistors are on B.Cu.
+            assert pad.GetAttribute()==k.PAD_ATTRIB_SMD
+            side=pad.GetParentFootprint().GetLayer()
+            assert side in (F,B)
+            contacts[name]=(side,*a)
+            vertices[side].add(a)
         for l,a,b,w in traces:
             sites={a,b}
             for v in vertices[l]:
@@ -155,8 +159,9 @@ class Geometry:
                     sites.add(q)
                     layers[v].add(l)
                     join((l,*q),(l,*v),'Offset',d,delay_factor(l,w))
-            if l==F:
+            if l in (F,B):
                 for name,pad in self.pads[n].items():
+                    if contacts[name][0]!=l:continue
                     c=contacts[name][1:]
                     q=nearest(c,a,b)
                     if pad.HitTest(pt(*q)):

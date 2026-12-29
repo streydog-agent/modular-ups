@@ -41,10 +41,23 @@ def main():
     ap.add_argument('first',type=Path)
     ap.add_argument('revision',type=Path)
     ap.add_argument('destination',type=Path)
-    ap.add_argument('--third',action='store_true',help='Second refinement, SPI and WD_KICK')
+    mode=ap.add_mutually_exclusive_group()
+    mode.add_argument('--third',action='store_true',help='Second refinement, SPI and WD_KICK')
+    mode.add_argument('--final',action='store_true',help='Last pass, CMD_FRESH and EN_PWM')
     a=ap.parse_args()
+    a.destination.mkdir(parents=True,exist_ok=True)
     first=k.LoadBoard(str(a.first.resolve()))
     revision=k.LoadBoard(str(a.revision.resolve()))
+    if a.final:
+        figure=compare(first,revision,(82,44,112,55),44,'CMD_FRESH,WD_KICK',
+                       'Grant and watchdog inputs at U1802',
+                       '03   Routed','04   After review',(B,))
+        figure.save(a.destination/'Grant-detail.png')
+        enable=compare(first,revision,(38,2,53,14),78,'EN_PWM,SYNCOUT,NFAULT_D',
+                       'Enable   /   rear escape below J674',
+                       '03   Routed','04   Straight approach',(B,))
+        enable.save(a.destination/'Enable-detail.png')
+        return
     if a.third:
         spi=compare(first,revision,(66,24,99,52),30,'SCLK_P,STATUS_P,DIN_P,CS_N_P',
                     'Processor to FPGA   /   four SPI paths',
