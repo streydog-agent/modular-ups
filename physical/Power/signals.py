@@ -49,7 +49,7 @@ def configure(d, pitch=.1):
     r.connect(net('SYNCIN'),['J575.1',(59.9,42.475,r.layers)])
     r.connect(net('SYNCOUT'),['J581.1',(58.85,43.1,r.layers)])
     r.connect(net('UVLO_D'),['J572.1',(69.20,56.,r.layers)])
-    r.connect(net('V10_AUX'),[(83.9,43.025,r.layers),(65.65,32.75,r.layers),'R7806.1'],width=.25,priority=8)
+    r.connect(net('V10_AUX'),[(83.9,43.025,r.layers),(65.775,32.60,r.layers),'R7806.1'],width=.25,priority=8)
     r.connect(net('SYS5'),['C5801.1','C7807.1','U7803.5','U7803.6',
                            'J7801.1','R7804.1','R7810.1'],
               width=.25, priority=10, turn_cost=1.75)

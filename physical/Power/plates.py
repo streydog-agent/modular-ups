@@ -292,8 +292,9 @@ def output(d):
         matrix(d,'P1',[x-1.95,x-.65] if x==119. else [x-1.95,x-.65,x+.65,x+1.95],[89.15])
     plate(d,'P1',[F],rect(108.2,91.,111.7,98.),priority=28)
     matrix(d,'P1',[109.,110.4],[92.,97.])
-    d.track('P1',B,.24,(120.2,93.6125),(121.25,93.6125),(122.3,92.5625))
-    d.via('P1',122.3,92.5625)
+    # A failed force bank must not divert export through a solitary
+    # divider via. Take R321 from the connector's own outer via row.
+    d.track('P1',B,.24,'R321.1',(121.25,93.6125),(122.3,92.5625),(122.3,91.3))
     matrix(d,'PGND',[124.6],[90.,91.3])
     matrix(d,'PGND',[124.6,131.4],[97.,98.3])
     matrix(d,'PGND',[126.,127.3],[89.])
