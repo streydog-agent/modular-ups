@@ -1,5 +1,9 @@
 # Distributed 450 W schematics
 
+**[Start with one station](Station-Blocks.pdf)** · [Control map](../Control/Blocks.pdf) · [Power map](../Power/Blocks.pdf)
+
+The first four portrait pages show battery current, local supplies, the watchdog and chain signaling. Pages 5 and 6 trace all [31 board pairs](../../docs/relay-pairs.csv). Tap either terminal to jump to that board's detail. The Control and Power maps follow with searchable component indexes. Use the Station / Home link above a map to return. Each board has its own block numbers. References to schematic pages use the original KiCad numbering below.
+
 **39 searchable sheets in four KiCad PDFs.** Open the PDFs in a viewer with bookmarks to move between sheets. The page 1 indexes have links. Each of the three stations repeats Power and Control. Interconnect is the harness and mechanical contact drawing. Only the inverter schematic is frozen.
 
 | Drawing | Pages | Inspect first | Native source |
@@ -23,7 +27,7 @@
 
 ## Drawing status
 
-These PDFs follow the watchdog study. The [Control](../Control/Blocks.pdf) and [Power](../Power/Blocks.pdf) block diagrams remain at [469d96c](https://github.com/streydog-agent/modular-ups/tree/469d96c). Use the schematics above for actual pinouts. J570/J670 changed voltage and direction.
+The maps follow [the single-watchdog study](https://github.com/streydog-agent/modular-ups/tree/8a12dc6). J570 sends BIAS_OK to J670. Do not connect an older board to either end. The pre-change [Control](https://github.com/streydog-agent/modular-ups/blob/469d96c/electronics/Control/Blocks.pdf) and [Power](https://github.com/streydog-agent/modular-ups/blob/469d96c/electronics/Power/Blocks.pdf) maps remain in Git history.
 
 Read the [sequence](../Control/Sequence.md), [limits](../Power/Limits.md), [wire map](../Interconnect/README.md) and [release holds](../../docs/Signoff.csv). These sheets supersede the station portion of the [former 72-page set](https://github.com/streydog-agent/modular-ups/tree/b539b03/electronics/drawings). The physical boards and [centralized archive](archive/README.md) cannot build this station. Keep all physical inhibits open.
 

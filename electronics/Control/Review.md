@@ -1,6 +1,6 @@
-# Control simplification since the electrical map
+# Control simplification after the first block diagram review
 
-[Current KiCad drawing](../drawings/Control-Schematic.pdf) · [Before this study, including C01–C93](https://github.com/streydog-agent/modular-ups/blob/469d96c/electronics/Control/Review.md) · [Original block map](Blocks.pdf) · [Logic and test conditions](Sequence.md)
+[Current KiCad drawing](../drawings/Control-Schematic.pdf) · [Before this study, including C01–C93](https://github.com/streydog-agent/modular-ups/blob/469d96c/electronics/Control/Review.md) · [Current map](Blocks.pdf) · [Original map](https://github.com/streydog-agent/modular-ups/blob/469d96c/electronics/Control/Blocks.pdf) · [Logic and test conditions](Sequence.md)
 
 | Per station | Review drawing | This study |
 |---|---:|---:|

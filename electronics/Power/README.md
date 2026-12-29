@@ -4,13 +4,15 @@
 
 **[Power schematic](../drawings/Power-Schematic.pdf)** · [Gate supply on sheet 10](GateBias.kicad_sch) · [Feedback and enable margins](Limits.md#local-gate-supply)
 
-**Earlier diagram at `469d96c`** · [Electrical block diagram and component index](Blocks.pdf) · [Editable Inkscape drawing](Overview.svg). These files still show gate power arriving on J570. The current [pair contract](../../docs/relay-pairs.csv) uses that land for low-voltage BIAS_OK in the opposite direction. Do not mix revisions.
+**[Electrical block diagram and component index](Blocks.pdf)** · [Editable Inkscape drawing](Overview.svg) · [Control board](../Control/README.md)
 
 [![Power board battery and bus paths, supplies, drive commands, trips and measurements](Overview.svg)](Blocks.pdf)
 
-Select a colored block in the PDF to open its detail sheet. A covers supplies and returns, B relays and precharge, C conversion and storage, D commands and trips, and E measurements and the battery test. The last two pages link each reference group to its diagram. Page numbers beside block names refer to the [KiCad sheets](../drawings/Power-Schematic.pdf). Red dashes mark vetoes. Dots mark junctions. Signals grouped on an arrow have separate conductors.
+Start with the battery at the upper left. Follow the brown arrows through both relays to the 48 V bus. Tap any colored block in the PDF to see its connections. The tabs lead to A for supply taps and returns, B for relays and precharge, C for conversion and storage, D for commands and trips, E for measurements and the battery test, and **F for gate power and its voltage monitor**. Red dashes mark inhibits. A dot marks a junction. Grouped signals use separate conductors.
 
-The eight-page [source](Overview.svg) indexed 280 references across 53 blocks at `58b26a2`. The [current schematic](Population.csv) has 312 references including 248 board parts, four chassis resistors, 52 lands including probes and mounts, and eight open links. The [comparison](Netlist.csv) also lists 57 removed references. Keep those out of the index. When updating the map, check the [pin nets](Pins.csv), [39 terminals](Endpoints.csv) and [31 Control connections](../../docs/relay-pairs.csv).
+**Do not mix revisions.** J583 receives the early MR_OK request from Control J683. R91701 stays open. U8201 derives the 10.62 V gate supply from local 12 V. U8200 returns 3.3 V BIAS_OK through J570 to Control J670. The earlier connection used that same wire for gate voltage in the opposite direction.
+
+The nine-page [drawing](Overview.svg) follows the [KiCad source at 8a12dc6](https://github.com/streydog-agent/modular-ups/tree/8a12dc6/electronics/Power). The last two pages assign every [active reference](Population.csv) to one of 62 blocks. There are 248 board parts, four chassis resistors, 52 lands including probes and mounts, and eight open links. The [historical comparison](Netlist.csv) also lists 57 retired references excluded from this map. The page numbers beside block names identify the [schematic sheets](../drawings/Power-Schematic.pdf). Check the [766 pin assignments](Pins.csv), [39 terminals](Endpoints.csv) and [31 Control connections](../../docs/relay-pairs.csv) against any future revision.
 
 ## Schematic sheets
 
