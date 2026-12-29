@@ -98,6 +98,8 @@ PEEK='unfilled PEEK'
 
 def lane(i):
     assert 0<=i<=2
+    if i==2:
+        return Frame(V(L-4.,D-4.,TRAY),-X,-Y,Z)
     return tr((4.,4.+i*SLOT,TRAY))
 
 

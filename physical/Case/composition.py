@@ -19,9 +19,9 @@ def tab(state):
         orig=lane(j) if initial else tr(126.*j*X)
         tag='S0'+str(j+1)+'_'
         for i,pole in enumerate('PN'):
-            u=(packed if initial else deployed)(i)
+            u=packed(i) if initial else deployed(i,j)
             f=orig.at(u.frame())
-            name=state+pole
+            name=state+pole+('' if initial else str(j+1))
             yield tag+'Cable'+pole,name,orig,'Leads'
             yield tag+'Jaw'+pole,'Jaw'+pole,f,'Leads'
             g=f if initial else hold.at(tr((20.+60.*j+25.*i,70.,13.25)))
@@ -37,7 +37,8 @@ def parts(cores=False):
         yield m
     for state in ('Packed','Deployed'):
         for i in (0,1):
-            yield bundle(state,i,cores=cores)[0]
+            for j in ((1,) if state=='Packed' else range(3)):
+                yield bundle(state,i,cores=cores,j=j)[0]
 
 
 if __name__=='__main__':

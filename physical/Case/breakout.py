@@ -9,7 +9,7 @@ PARTS={'F':'C3-K10','A':'C3-FLEX-24','B':'C3-FLEX-24'}
 ELASTOMER='braided silicone'
 POT='dielectric epoxy'
 THERM_Z=-6.50
-RT_Y=1.60
+RT_Y=-5.90
 LANE=2.45
 
 
@@ -80,7 +80,7 @@ def bow(path,side,span,extra):
         else:
             low=a
     radius=span/(4.*sin(a))
-    assert radius>=(8. if path.d<2. else 18.),radius
+    assert radius>=(8. if path.d<2. else 19.1),radius
     before=path.p
     initial=path.length
     path.shift(side,radius,2.*radius*(1.-cos(a)))

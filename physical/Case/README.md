@@ -10,9 +10,11 @@ All dimensions are millimetres. Case X runs along the station row, Y from its co
 
 ## Placement trial
 
-[The dimensional screen](gauge.py) fits a guarded jaw pair and one guarded moving plug per lane. It includes the full [28.868 screw travel envelope](../Station/Throat.csv) of the loose plug. Three 416 × 115 lanes start at X4, Y4, 120 and 236, at the upper liner. A row occupies X5.60…396.09, Y2.10…113.00 and Z1.315…30.25 in the lane frame. The working rigid shell is 424 × 355 × 125. The outside gauge remains open until the supports, handle projections, retention, tolerance, bulge, conditioning and measurement stack are complete. The former 427 × 358 × 130 allocation reaches 20.025446 L with one more millimetre of height and fails.
+[The dimensional screen](gauge.py) fits a guarded jaw pair and one guarded moving plug per lane. It includes the full [28.868 screw travel envelope](../Station/Throat.csv) of the loose plug. Three 416 × 115 lanes sit at X4, Y4, 120 and 236, at the upper liner. Rotate the last by 180° about its centre. A row occupies X5.60…397.60, Y2.10…113.58 and Z1.315…30.30 in the lane frame. The working rigid shell is 424 × 355 × 125. The outside gauge remains open until the supports, handle projections, retention, tolerance, bulge, conditioning and measurement stack are complete. The former 427 × 358 × 130 allocation reaches 20.025446 L with one more millimetre of height and fails.
 
 The [cable curves](loom.py) have 500.00 free between two rear tangents in either posture. The 6.8 OD jacket and 5.4 bore enclose one maximum 3.46 OD force lead and two 1.30 OD thermal leads. The lay parallel-transports the triangle from [Boot](../Station/Boot.csv) without imposed twist. Minimum packed neutral radius is 43, against 42 assigned. The minimum jacket-to-jacket distance in the pair is 1.207 packed and 2.200 in the separated end fixture. Every bend uses the [torus check](../Station/radii.py). Diameter, torsion, rubbing, flex life and allowable bend still require a real composite.
+
+The [jaw design and working limits](Clamps.md) include all six bare and insulated wire forms in [Cuts.csv](Cuts.csv) and [Lays.csv](Lays.csv). [Support locations](Supports.md) identify the custom frame features requested on the load side.
 
 The [grip paths](breakout.py) preserve the individual cuts by allowing each core to slide within the sleeve. The B lead needs 4.189 of differential movement between postures. Clamp pockets use opposed circular bends with a small residual bow. The developed 10 AWG trial cut is 575.977. The two 24 AWG cuts are 606.806 and 608.482 for JAW1, 607.042 and 609.525 for JAW2. All fall within the [650 allowances](../../electronics/Interconnect/Wires.csv). Validate the actual lay and unsupported length, strand extension, both pressure grips, temperatures and trim before accepting cuts.
 
@@ -30,7 +32,13 @@ physical/Case/run.sh gauge
 physical/Case/run.sh loom
 physical/Case/run.sh breakout
 physical/Case/run.sh clamp
+physical/Case/run.sh operate
+physical/Case/run.sh sequence
+physical/Case/run.sh reach
+physical/Case/run.sh forces
+physical/Case/run.sh cuts
+physical/Case/run.sh supportfit
 physical/Case/run.sh preview /tmp/case-view
 ~~~
 
-At this checkpoint the unrestrained tray, box and external guarded screw jaws are a nominal fit fixture. The first [composition](composition.py) places the moving leads in their two end positions and omits the interior conductors from the lighting mesh. The contact blocks, thermal seats, F101 metal, pressure mechanism retention, case carry, pads and detailed metalwork remain under design. The off-row positions are for bookkeeping. Do not infer a post qualification, storage restraint, deployable route or transport pass from the first picture. The Case writer owns this directory and all jaw-side hardware after JBAT1 and J110. Station and internal Harness supply the other sides. After adding the missing fit details, compare pack and use geometry against both owner tables and test all motions and tolerance limits before the independent review.
+The guarded, indexed jaws and the six harnesses now include their interior conductor and holder geometry. The early [composition](composition.py) omits the interiors of opaque shells for lighting. The box, shelf and off-row parking remain preliminary until the integrated load restraint and maximum stack pass. The Case writer owns all jaw-side hardware after JBAT1 and J110. Station and internal Harness supply the other sides. Recheck both owner tables before the independent review.

@@ -8,7 +8,11 @@ from datum import *
 # Distances from axis toward local V and W. Positive V in the plug frame
 # becomes negative transverse at the jaw because tangent there is positive U.
 CORES={'F':(0.,.715,3.46),'A':(.8,-1.60,1.30),'B':(-.8,-1.60,1.30)}
-JAW_Z=14.0
+JAW_Z=126.
+TAIL_Y=-295.
+POST_Y=TAIL_Y-100.
+POST_PITCH=72.
+CENTRE=-78.50
 TANGENT=14.
 
 
@@ -94,17 +98,48 @@ def packed(i):
     return u
 
 
-def deployed(i):
-    """S01 coordinates. Keep the exit tangent and the mushroom accesses clear."""
+def terminal(i,j):
+    """Post axis in S01 from the three identical fixture spans."""
+    assert i in (0,1) and 0<=j<3
+    return CENTRE+126.*j+18.*(j-1)+(.5-i)*POST_PITCH
+
+
+def deployed(i,j=1,diameter=10.,first=68.):
+    """Station coordinates. Solve the slack in the vertical S without stretch."""
+    from adjust import post_y
     plug=boot()
     u=Lay(plug.move((-43.60,84.6+9*i,-.715)),-plug.u,plug.v,plug.w)
     u.line(36.)
     u.turn(-u.w,55.,15.)
     u.turn(-Y,47.+11.*i,90.)
-    u.line(70.)
-    u.offset(-X if i else X,65.,25.)
-    u.offset(-Z,58.,u.p.z-JAW_Z)
+    u.line(first)
+    delta=terminal(i,j)-126.*j-u.p.x-post_y(diameter)
+    u.offset(X if delta>0. else -X,55.,abs(delta))
+    # An up or down translation formed out of two R arcs consumes the
+    # excess 2R(a−sin a) compared with its straight projected length.
+    radius=50.
+    def loss(z):
+        amount=0.
+        for h in (u.p.z,JAW_Z):
+            a=acos(1.-(h-z)/(2*radius))
+            amount+=2*radius*(a-sin(a))
+        return amount
+    low=JAW_Z-2*radius
+    high=u.p.z
+    need=NEUTRAL-u.length-(u.p.y-TAIL_Y)
+    assert loss(high)<need<loss(low),(i,j,diameter,need)
+    for _ in range(55):
+        z=.5*(low+high)
+        if loss(z)>need:
+            low=z
+        else:
+            high=z
+    u.offset(-Z,radius,u.p.z-z)
+    u.offset(Z,radius,JAW_Z-z)
+    assert NEUTRAL-u.length>14.
     u.line(NEUTRAL-u.length)
+    goal=V(terminal(i,j)-126.*j,POST_Y,JAW_Z)
+    assert parallel(u.frame().move((100.,post_y(diameter),0.)),goal)
     assert parallel(u.t,-Y) and parallel(u.v,-X) and parallel(u.w,Z)
     assert abs(u.length-NEUTRAL)<1.e-7
     return u
@@ -126,11 +161,11 @@ def sheath(u,name):
     return shape,data
 
 
-def bundle(mode,i,*,cores=True):
-    u=(packed if mode=='Packed' else deployed)(i)
+def bundle(mode,i,*,cores=True,j=1):
+    u=packed(i) if mode=='Packed' else deployed(i,j)
     pole='PN'[i]
     ref='W10'+str(i+1)
-    m=Model(mode+pole,'W10'+str(i+1)+' • battery harness')
+    m=Model(mode+pole+(str(j+1) if mode=='Deployed' else ''),'W10'+str(i+1)+' • battery harness')
     swatch=RED if i==0 else BLACK
     if cores:
         shape,table=sheath(u,ref)
