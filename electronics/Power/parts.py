@@ -145,7 +145,7 @@ def bypass(n, v=S, g=G):
 
 
 def cp(n, a, b=G):
-    add(f"C{n}", "56u 80V W", "GYC1K560MCW1GS", "C1:GYC_10x12.5_W", "CP", "+ -", [a, b])
+    add(f"C{n}", "56u 80V W", "GYC1K560MCW1GS", "C1:CP_GYC_10x12.5_W", "CP", "+ -", [a, b])
 
 
 def gate_diode(n, cathode, anode, role=""):

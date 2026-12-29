@@ -126,9 +126,11 @@ def drawings():
         smd(1, -8, 0, 5, 8, False), smd(2, 8, 0, 5, 8, False)]))
     products.append(package("Probe6", "Isolated instrument only, pad 5 unused", 23, 3, [
         smd(i, 3.81*(i-3.5), 0, 1.5, 1.5, False) for i in range(1, 7)]))
-    products.append(package("GYC_10x12.5_W", "Nichicon MCW 10x12.5. Provisional aid electrodes. No mechanical release",
-                            11, 10.3, [smd(1, -4.2, 0, 4.4, 2.5), smd(2, 4.2, 0, 4.4, 2.5)] +
-                            [smd("", x, y, 1.8, 1.0) for x in (-4.2, 4.2) for y in (-3.6, 3.6)]))
+    # Nichicon CAT.1000N PDF p14 hybrid, vibration-resistant, diameter 10.
+    # X=4.3 across, Y=5.6 along each termination, a=3.3 clear between
+    # inner edges. The two aid electrodes share each end's rectangle.
+    products.append(package("CP_GYC_10x12.5_W", "Nichicon CAT.1000N p14 hybrid W diameter 10",
+                            11, 10.3, [smd(1, -4.45, 0, 5.6, 4.3), smd(2, 4.45, 0, 5.6, 4.3)]))
     # TI SBVS372C DRV0006A, component side. Two stencil openings, 87.5% EP coverage.
     drv = perimeter(3, 1.95, .65, .45, .30)
     drv.append(smd(7, 0, 0, 1, 1.6, False))

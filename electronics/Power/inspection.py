@@ -190,6 +190,12 @@ def package_checks(actual, components):
             assert fp == "C1:Wire18" and ids == Counter("1")
             assert '(at 0.0000 0.0000) (size 1.8000 3.4000)' in text
             assert '(layers "F.Cu" "F.Mask")' in text and '"F.Paste"' not in text
+        if ref in {"C552", "C553", "C554", "C555"}:
+            assert fp == "C1:CP_GYC_10x12.5_W" and ids == Counter("12")
+            assert actual[ref] == {"1": "L_IN" if ref in {"C552", "C553"} else "HV_LOCAL", "2": "PGND"}
+            assert '(pad ""' not in text and text.count('(layers "F.Cu" "F.Mask" "F.Paste")') == 2
+            for pin, sign in (("1", "-"), ("2", "")):
+                assert f'(pad "{pin}" smd rect (at {sign}4.4500 0.0000) (size 5.6000 4.3000)' in text
         if ref == "U8201":
             assert fp == "C1:DRV0006A" and ids == Counter("1234567")
             lands = {p: tuple(map(float, (x,y,w,h))) for p,x,y,w,h in re.findall(
