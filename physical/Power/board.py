@@ -25,7 +25,10 @@ PAIRING = list(csv.DictReader((ROOT/'docs/relay-pairs.csv').read_text().splitlin
 POP = {r['Ref']: r for r in csv.DictReader((SCH/'Population.csv').read_text().splitlines())}
 PADS = {r['Ref']: r['Footprint'] for r in csv.DictReader((SCH/'Pads.csv').read_text().splitlines())}
 SHIFT = {'H553', 'H554'}
-pt = pcb.VECTOR2I_MM
+def pt(x, y):
+    return pcb.VECTOR2I(round(x*1e6), round(y*1e6))
+
+
 mm = pcb.FromMM
 F, I1, I2, I3, I4, B = (pcb.F_Cu, pcb.In1_Cu, pcb.In2_Cu,
                           pcb.In3_Cu, pcb.In4_Cu, pcb.B_Cu)
