@@ -34,6 +34,7 @@ def inventory():
     from remote import guide,xh_lock
     from feed import rings
     from suspend import retention
+    from foot import foot,ANGLE as TRAVEL
     a=populated(False).merge(fixed_control()).merge(plinth())
     board=a.items.pop('Inverter')
     assert board.origin.startswith('Inverter/')
@@ -45,6 +46,8 @@ def inventory():
     opened.merge(gate(PULL,180.),v=OEM_MOVE)
     stored.merge(variable(0.)).merge(door())
     opened.merge(variable(-OEM_MOVE.x)).merge(door(),v=OEM_MOVE)
+    stored.merge(foot())
+    opened.merge(foot(TRAVEL),v=BRANCH_MOVE)
     a.merge(retention(Model('Passage').merge(a).merge(stored)))
     assert set(stored.items)==set(opened.items)
     result=dict(zip(CORE_LIST,(a,parking(),body,q,stored,opened),strict=True))

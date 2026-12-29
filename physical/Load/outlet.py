@@ -46,18 +46,18 @@ def guard():
     index=V(PIN_X,PIVOT.y,PIVOT.z)
     # Hold the dog by a pressed and staked insulating washer. Upper
     # boss clearance fails against the packed right angle cap.
-    tube=union(tube,cyl(4.60,index-2.70*Z,-6.80*Z))
+    tube=union(tube,cyl(4.60,index-2.70*Z,-5.85*Z))
     tube=bore(tube,cyl(3.2,PIVOT+(SHELL_CAP-.1)*X,18.*X),
               cyl(5.15,PIVOT-326.4*X,12.*X),cyl(2.5,index,-9.60*Z),
-              cyl(3.55,index-5.25*Z,-4.40*Z))
+              cyl(3.55,index-4.80*Z,-4.40*Z))
     m.add('SlideGuide','Shouldered pivot tube',tube,SKIRT,BUSH,CUT,'LD-48',
           note='Fixed to guard after inserting captive stem')
-    pin=union(cyl(3.30,index-7.*Z,1.75*Z),cyl(2.5,index-5.25*Z,3.5*Z),
+    pin=union(cyl(3.30,index-6.*Z,1.20*Z),cyl(2.5,index-4.80*Z,3.05*Z),
               cyl(1.5,index-1.75*Z,1.30*Z))
-    pin=bore(pin,regular(1.50,index-7.01*Z,1.22*Z))
+    pin=bore(pin,regular(1.50,index-6.01*Z,.96*Z))
     m.add('GatePin','Retained 1.5 dog point',pin,TIN,SS,TURN,'LD-49',
           role='index',note='M2.5 x .45. Retract four turns 1.80 toward negative Z to unlock.')
-    m.add('GateEye','Staked collar',ring(3.55,2.05,index-8.88*Z,-.62*Z),SKIRT,BUSH,
+    m.add('GateEye','Staked collar',ring(3.55,2.05,index-7.93*Z,-.62*Z),SKIRT,BUSH,
           TURN,'LD-49R',note='Retainer shoulder. Install after the screw.')
     return m
 

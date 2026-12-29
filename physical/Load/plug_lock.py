@@ -10,6 +10,9 @@ PLATE_T=2.50
 PLATE_TOP=-.95
 PLATE_BOTTOM=PLATE_TOP-PLATE_T
 POST=26.65
+SHOULDER=26.28
+SLEEVE_END=20.60
+WITHDRAW=SHOULDER-SLEEVE_END
 KEY_Y=21.65
 KEY_X=6.
 BUTTONS=[('Test',-KEY_X,RED),('Reset',KEY_X,SKIRT)]
@@ -23,12 +26,13 @@ FACER='FR-4 G10'
 M25=Metal(FACER,PLATE_T,0.,.5,0.)
 HOLDING='Leviton 5266-CA ORC8216 + PK-A3159. Sample inspection required'
 
-def rear(m):
+def rear(m,loose=0.):
     # The pressure gasket touches the rear circular rib. Both clamp
     # screws and the cord exit remain completely clear during service.
     pad=lever_plate(-11.,-7.,PLATE_TOP,22.,17.,-.51-PLATE_TOP,2.5)
-    m.add('GripPad','Compression pad · fitted thickness .44',pad,BLACK,
-          'VMQ FR 50A',CUT,'LD-40')
+    m.add('GripPad','Retaining pad · fitted thickness .44',pad,BLACK,
+          'VMQ FR 50A + PSA',CUT,'LD-40',
+          note='Temporary shear retention, no cord load. Qualify adhesive and approval.')
     # Counterbored control edges admit fingertip travel. The shank guide
     # bears on the flat front, independent of residual pocket thickness.
     profile=lever_plate(-18.1,-8.,0.,36.2,33.25,PLATE_T,2.8)
@@ -46,16 +50,21 @@ def rear(m):
     a.note='After contour mill Ø8.7 × 1.45 deep on two button axes from rear'
     for name,x in LOCKS:
         p=V(x,TIE_Y,PLATE_BOTTOM+.08)
+        bolt=screw(3.,p,35*Z,flat=True,head=6.,hexsize=2.)
+        relief=V(x,TIE_Y,-1.35)
+        bolt=bore(bolt,ring(3.50,2.15,relief,(SHOULDER-relief.z)*Z))
         m.add('KeeperBolt'+name,'Transfer screw · M3 × 35',
-              screw(3.,p,35*Z,flat=True,head=6.,hexsize=2.),
-              STEEL,SS,PURCHASE,'M3 x 35 captive flat 90 deg',
-              note='Retaining shoulder · confirm tool and capture geometry')
+              shift(bolt,-loose*WITHDRAW*Z),STEEL,'17-4 PH H1150',TURN,'LD-41B',
+              note='AF2. Turn relieved stem before thread. Radius root 0.10 maximum.')
         a=V(x,TIE_Y,PLATE_TOP)
         boss=ring(7.0,3.4,a,(POST-PLATE_TOP)*Z)
-        boss=bore(boss,cyl(5.9,a-.02*Z,.52*Z))
+        boss=bore(boss,cyl(5.3,a-.02*Z,(SLEEVE_END-PLATE_TOP+.02)*Z))
         m.add('KeeperPost'+name,'Hard stop column',boss,SKIRT,BUSH,CUT,'LD-42')
-        m.add('KeeperClip'+name,'Captive washer pocket',ring(5.8,3.,a,.42*Z),
-              BLACK,'polyamide',PURCHASE,'M3 insulating captive washer')
+        sleeve=ring(5.3,2.35,a,(SLEEVE_END-PLATE_TOP)*Z)
+        halves=combine(*[bore(sleeve,block(x-3.,a.y,PLATE_TOP-.01,x+3.,
+              a.y+sign*3.,SLEEVE_END+.01)) for sign in (-1.,1.)])
+        m.add('KeeperClip'+name,'Split captive bearing',halves,BLACK,BUSH,CUT,'LD-42C',
+              note='Matched halves. Slide post over sleeve, bond to rear lock.')
 
 def actuators(m,key=None,travel=0.):
     assert key in (None,'Test','Reset') and 0.<=travel<=MAX_TRAVEL
@@ -79,9 +88,10 @@ def actuators(m,key=None,travel=0.):
               PURCHASE,'Ø4.15 × .35 × 7.5 compression spring',
               note='Envelope only. Qualify minimum return and no coil bind at 4.4 loaded')
 
-def keeper(packed=True,key=None,travel=0.):
+def keeper(packed=True,key=None,travel=0.,loose=0.):
     m=Model('Transfer',LOCKSET)
-    rear(m)
+    assert 0.<=loose<=1.
+    rear(m,loose)
     actuators(m,key,travel)
     return Model('Transfer').merge(m,basis=PARK_FRAME if packed else PLUG_FRAME)
 

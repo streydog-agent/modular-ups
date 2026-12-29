@@ -17,6 +17,8 @@ NECK_FLOOR=67.00
 NECK_TOP=86.30
 CLAMP_XS=(-354.25,-348.25)
 CLAMP_Z=71.15
+BRACES=(76.,171.70)
+HOOK_X=-401.35
 
 def rim():
     a=block(X0,Y0,0,X1,Y1,T)
@@ -58,6 +60,13 @@ def faces(m):
         lid.drill('Flush socket QF'+str(i),socket.x,-socket.y,8.5)
         m.add('QLidSocket'+str(i),'Closed button boss',bearings.head(socket),
               STEEL,SS,CUT,'LD-62-'+str(i),note='Continuous sealed joint, dress flush')
+    for i,y in enumerate(BRACES,1):
+        hole=lever_plate(HOOK_X,-y-1.30,-.2,4.00,2.60,1.50,.40)
+        lid.window(hole)
+        eye=lever_plate(HOOK_X-.75,y-2.05,83.20,5.50,4.10,2.40,.65)
+        eye=bore(eye,lever_plate(HOOK_X,y-1.30,83.95,4.00,2.60,2.,.40))
+        m.add('QLidEye'+str(i),'Blind brace pocket',eye,STEEL,SS,CUT,'LD-63',
+              note='Laser seam to cover, leak and proof test, passivate')
     ready(m,'QLid',lid,'LD-21','Captive dead front',SHELL)
 
 def lining(m):
@@ -124,7 +133,8 @@ def shield(m,travel=0.):
         a=CX+sign*11.28
         run=[]
         for y0,y1 in [(111.5,160.4),(168.8,176.)]:
-            wing=block(a,y0,83.91,a+sign*2.1,y1,TOP)
+            outer=1.00 if sign<0 and y0>168. else 2.1
+            wing=block(a,y0,83.91,a+sign*outer,y1,TOP)
             lip=block(a-sign*1.3,y0,83.91,a+sign*.5,y1,84.46)
             run.append(union(wing,lip))
         m.add('GuardGuide'+side,'Thumb shutter runner',combine(*run),

@@ -67,8 +67,16 @@ def collar(m,opening):
     m.add('CollarPin','Headed hinge pin',pin,TIN,SS,TURN,'LD-54',
           note='Stake fixed ends flush after fitting the leaf')
     d=plug+(4.40*X if opening else O)
-    m.add('CollarScrew','Captive shoulder screw',screw(2.5,d,-8*X,head=4.5,h=2.5,hexsize=2.),
-          TIN,SS,PURCHASE,'M2.5 x 8 captive socket cap',role=SWING)
+    bolt=screw(2.5,d,-8*X,head=4.5,h=2.5,hexsize=2.)
+    bolt=bore(bolt,ring(3.1,1.80,d,-5.*X))
+    m.add('CollarScrew','Captive shoulder screw',bolt,
+          TIN,'17-4 PH H1150',TURN,'LD-54B',role=SWING,note='M2.5 × 8 AF2')
+    sleeve=ring(2.85,2.0,plug,-.60*X)
+    c=V(0,LATCH_Y,Z0)
+    halves=combine(*[bore(sleeve,block(3.,c.y-2.,Z0,4.1,c.y+2.,Z0+s*2.))
+                       for s in (-1.,1.)])
+    m.add('CollarSleeve','Split thread stop',halves,STEEL,SS,CUT,'LD-54C',role=SWING,
+          note='Matched pair, stake flush around relieved shank')
 
 def cap(m):
     # Disc never contacts the apertures. The seated connector withdraws
