@@ -6,8 +6,8 @@ from board import *
 SMALL = """
 AUX_HOLD BLOCK CMD_DIG
 EN_REQ_IN FAST_TRIP HOLD_G IOUT_PROBE JOIN_REQ
-K_OUT_REQ LEG1_I LEG2_I LEG_2V5 LEG_2V5_ESR LEG_HI LEG_LO LEG_OK MAIN_REQ
-MR_OK PERMIT PRE_REQ REMOTE_N START_N SYS5 TEST_REQ
+K_OUT_REQ MAIN_REQ
+MR_OK PERMIT PRE_REQ REMOTE_N START_N TEST_REQ
 TRIP_G VBUS_A VHV_A VLV_A VRAW_A_IN
 """.split()
 DONE_GND = set("""
@@ -17,6 +17,7 @@ C415 C416 U415 R418 R419 C90191 C90192 C90201 C90202 U90137 U90138
 C9652 C9653 C9654 C9655 U9652 D8103 J554 J7841 J7816
 U8201 C91706 C91710 R91706 R607
 U310 U311 U312 U313 C310 C311 C312 C313 C320 C321 C322 C323 R314 R317 R320 R323
+U5801 U5802 U5803 U5804 U5805 C5801 C5802 C5803 C5804 C5805 C5806 R5831 R5833
 """.split())
 DONE_AGND = set("""
 U501 R529 C522 C523 C622 C623 C511 C513 C514 C515 C516 C517 C519 C520
@@ -49,13 +50,13 @@ def configure(d, pitch=.1):
     r.connect(net('SYNCOUT'),['J581.1',(58.85,43.1,r.layers)])
     r.connect(net('UVLO_D'),['J572.1',(69.20,56.,r.layers)])
     r.connect(net('V10_AUX'),[(83.9,43.025,r.layers),(65.65,32.75,r.layers),'R7806.1'],width=.25,priority=8)
-    r.connect(net('V3V3'),[p+'.1' for p in [
-        'C305','C310','C311','C312','C313','C90191','C90201','R8206']],
-        width=.30, priority=8, via_cost=8., turn_cost=2.)
+    r.connect(net('SYS5'),['C5801.1','C7807.1','U7803.5','U7803.6',
+                           'J7801.1','R7804.1','R7810.1'],
+              width=.25, priority=10, turn_cost=1.75)
+    r.connect(net('LEG_OK'),['J584.1','R5803.2'])
     for name in SMALL:
         pins = sorted({label for label in d.pads if d.n(label)==name and label!='J583.1'})
         assert len(pins)>=2, (name,pins)
-        r.rule(net(name),width=.25 if name=='SYS5' else .20,
-               via_cost=7., turn_cost=2.,priority=8 if name=='SYS5' else 0)
+        r.rule(net(name),via_cost=7., turn_cost=2.)
         r.connect(net(name),pins)
     return r

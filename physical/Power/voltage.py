@@ -28,7 +28,8 @@ def install(d):
         if k==1:
             # Keep clear of the directly opposing U415 output and sense vias.
             via(-6.,-2.15)
-            line('PGND',.28,(-4.8,-2.8),(-4.8,-.95),(-6.,-2.15))
+            line('PGND',.28,(-4.8,-2.8),(-4.8,-.95))
+            line('PGND',.28,(-4.8,-2.15),(-6.,-2.15))
             line('PGND',.28,(-1.1375,0),(-3.85,0),(-4.8,-.95))
         else:
             via(-4.8,.2)
