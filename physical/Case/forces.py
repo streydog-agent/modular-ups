@@ -34,20 +34,31 @@ def duty():
     print('Duty A, conductor W, tails W, link W, known drop V, W per added milliohm')
     for i in (h25,f25,16.,20.,27.,40.):
         print(i,*[round(i*i*v,4) for v in resist],round(i*sum(resist),4),round(.001*i*i,4))
-    # Reuse illustrative loaded low post, run-bias, and efficiency trials
-    # only. Nothing in these equations programs the inverter or controller.
-    p=25.9
-    bias=14.62/.80
-    def current(watts,eta):
-        need=watts/eta+bias
+    # Loaded battery post to external leads and cold F101 only. In run the
+    # P1 auxiliary takeoff is already included in gross branch watts.
+    run,=[r for r in rows(EL.parent/'Control/Reconcile.csv') if r['Stage']=='run']
+    equal=(450./.91+float(run['Three_stations_W'])/.80)/3.
+    key=float(run['Key_W'])/.80
+    def current(watts,eta,p=25.9,pack_bias=0.):
+        need=watts/eta+pack_bias
         r=sum(resist)
         return 2.*need/(p+sqrt(p*p-4.*r*need))
+    for post,share,eta in ((25.9,equal,.80),(25.9,240.,.80),(25.9,240.,.85),
+                           (25.9,240.+key,.80),(24.,240.,.80)):
+        print('Post V, gross branch W, boost efficiency, A',
+              post,round(share,3),eta,round(current(share,eta,post),3))
+    assert current(240.,.80,24.)>h25>current(240.,.80)
+    assert current(240.+key,.80)>h25
+    # Preserve the previous alternate supply case separately. Its auxiliary
+    # load was charged to the battery directly, outside boost conversion.
+    bias=14.62/.80
     for share,eta in ((450./(3.*.91),.80),(240.,.80),(240.,.85)):
-        print('Example station W, assumed stage efficiency, A',round(share,3),eta,round(current(share,eta),3))
-    assert current(240.,.80)>h25>current(240.,.85)
+        print('Pack-fed bias only, branch W, boost efficiency, A',
+              round(share,3),eta,round(current(share,eta,pack_bias=bias),3))
+    assert current(240.,.80,pack_bias=bias)>h25>current(240.,.85,pack_bias=bias)
     assert 16.>f25>h25
-    print('240 W at holder recommendation needs efficiency ≥',
-          round(240./((p-h25*sum(resist))*h25-bias),5),'before further contact losses')
+    print('240 W gross at 25.9 V and 12 A, minimum boost efficiency with P1 / pack bias',
+          *[round(240./((25.9-h25*sum(resist))*h25-b),5) for b in (0.,bias)])
 
 
 def faults():

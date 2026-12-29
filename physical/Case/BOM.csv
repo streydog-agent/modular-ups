@@ -164,11 +164,11 @@ Tool,Base,Slotted • Wide,1,each,ST-Blade-Wide,17-4 PH H1150,installed referenc
 Tool,Base,Driver • noncircular grip,1,each,ST-Handle,unfilled PEEK,installed reference,,../Station/Purchase.csv,Counted in Station. Component of one two-ended shared driver.,HOLD
 Tool,Base,Seam latch and boot release,1,each,ST-Release,unfilled PEEK,installed reference,,../Station/Purchase.csv,Counted in Station. Shared release wedge.,HOLD
 Cable,W101_F,red • 10 AWG,3,cuts,Alpha 6719,C3-K10,cut and terminate,,Cuts.csv,Rough 364.3 ±1.5 mm. Nominal fitted 364.3 mm.,HOLD
-Cable,W101_A,P high • 24 AWG,3,cuts,Alpha 6712,C3-FLEX-24,cut and terminate,,Cuts.csv,Rough 612 ±1.5 mm. Nominal fitted 605.3 mm.,HOLD
-Cable,W101_B,P low • 24 AWG,3,cuts,Alpha 6712,C3-FLEX-24,cut and terminate,,Cuts.csv,Rough 614 ±1.5 mm. Nominal fitted 606.8 mm.,HOLD
+Cable,W101_A,blue P high • 24 AWG,3,cuts,Alpha 6712,C3-FLEX-24,cut and terminate,,Cuts.csv,Rough 612 ±1.5 mm. Nominal fitted 605.3 mm.,HOLD
+Cable,W101_B,orange P low • 24 AWG,3,cuts,Alpha 6712,C3-FLEX-24,cut and terminate,,Cuts.csv,Rough 614 ±1.5 mm. Nominal fitted 606.8 mm.,HOLD
 Cable,W102_F,black • 10 AWG,3,cuts,Alpha 6719,C3-K10,cut and terminate,,Cuts.csv,Rough 542.5 ±1.5 mm. Nominal fitted 542.5 mm.,HOLD
-Cable,W102_A,N high • 24 AWG,3,cuts,Alpha 6712,C3-FLEX-24,cut and terminate,,Cuts.csv,Rough 619 ±1.5 mm. Nominal fitted 612.3 mm.,HOLD
-Cable,W102_B,N low • 24 AWG,3,cuts,Alpha 6712,C3-FLEX-24,cut and terminate,,Cuts.csv,Rough 621 ±1.5 mm. Nominal fitted 613.8 mm.,HOLD
+Cable,W102_A,blue N high • 24 AWG,3,cuts,Alpha 6712,C3-FLEX-24,cut and terminate,,Cuts.csv,Rough 619 ±1.5 mm. Nominal fitted 612.3 mm.,HOLD
+Cable,W102_B,orange N low • 24 AWG,3,cuts,Alpha 6712,C3-FLEX-24,cut and terminate,,Cuts.csv,Rough 621 ±1.5 mm. Nominal fitted 613.8 mm.,HOLD
 Process,Assembly,Metal joining and finishing,1,lot,Process allowance,qualified system TBD,apply,,Travel.md,"Weld consumables, pretreatment, isolating finish, anti-gall system and lock witness marks.",HOLD
 Process,Assembly,Secondary bonds,1,lot,Process allowance,qualified system TBD,apply,,Travel.md,"Insulating pads, liners, retainers, textile laps, captive washer seats and keys.",HOLD
 Process,Cable,Termination consumables,1,lot,Process allowance,qualified system TBD,apply,,Travel.md,"Solder, flux removal, seal and label materials. Joints and sensor beds counted by location.",HOLD

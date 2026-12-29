@@ -53,7 +53,8 @@ NOTES={
  'CK-NTC':'One external cast dielectric bed, 31.5 × 6.9 × 4.65 exclusion.',
  'CK-Bond':'0.10 after consolidation. Trial assembly.',
  'CK-Locator-1.45':'Four resilient locators, one round and slot pair per lower group.'}
-COLOURS={'W101_F':'red','W102_F':'black','W101_A':'P high','W101_B':'P low','W102_A':'N high','W102_B':'N low'}
+COLOURS={'W101_F':'red','W102_F':'black','W101_A':'blue P high','W101_B':'orange P low',
+         'W102_A':'blue N high','W102_B':'orange N low'}
 
 
 def data(file):
