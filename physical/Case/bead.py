@@ -35,7 +35,7 @@ def joint(m,k,slug):
           note='Envelope only. Validate wetted overlap, sleeve and cleaning.')
 
 
-def install(m,i):
+def install(m,i,lap=0.):
     # PTF lead reaches its cable at X59.5. NTC mounted longitudinally beside
     # the fixed contact with a 0.50 thermal and dielectric bed to the copper.
     origin='Vishay NTCLE100E3 29049 p2'
@@ -49,7 +49,7 @@ def install(m,i):
         y=RT_Y+1.27*s
         bed=bore(bed,cyl(.6,(92.,y,THERM_Z),1.2*X))
         k='R'+str(10106+10*i+j)
-        lead1=cyl(.60,(59.5,s*LANE,RZ),6.3*X)
+        lead1=cyl(.60,(59.5+lap,s*LANE,RZ),(6.3-lap)*X)
         body=cyl(2.8,(65.80,s*LANE,RZ),8.*X)
         tail=Bend((73.80,s*LANE,RZ),X,.60,k+'_wire')
         tail.line(1.50)
@@ -64,7 +64,7 @@ def install(m,i):
         rtlead=cyl(.6,(83.50,y,THERM_Z),9.50*X)
         m.add(ntc+'_'+str(j+1),ntc+' • '+str(j+1),rtlead,TIN,'tinned leads',
               PURCHASE,'Included with '+NTC)
-        for ref,a,py,dia in (('Outer',59.60,s*LANE,2.28),('Inner',83.60,y,2.28)):
+        for ref,a,py,dia in (('Outer',59.60+lap,s*LANE,2.28),('Inner',83.60,y,2.28)):
             pair=k+ref
             slug=wrap(m,pair,a,a+2.8,py,THERM_Z+.305,1.64,dia)
             joint(m,pair,slug)

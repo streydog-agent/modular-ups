@@ -13,7 +13,7 @@ def recess(m,a,pole):
                block(81.,-8.20,-2.2,102.,-3.5,-1.))
     # Side stops at X12..22 and X52..92 leave posts clear for the cover.
     groove=union(block(12.,-4.65,-9.,87.5,4.65,-3.60),
-                 block(21.,-8.75,-9.,54.,8.75,-3.60),
+                 block(21.,-9.05,-9.,54.,9.05,-3.60),
                  block(76.,-8.65,-9.,89.,-.50,-3.60),
                  block(84.,-8.65,-9.,101.,-3.5,-3.60))
     blank=union(block(12.,-9.4,-11.4,88.5,9.4,-8.75),

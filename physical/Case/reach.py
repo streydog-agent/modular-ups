@@ -51,7 +51,7 @@ def points(u,j=0):
     seq=np.concatenate([p[:-1] for p in out]+[out[-1][-1:]])
     lengths=np.linalg.norm(np.diff(seq,axis=0),axis=1)
     assert np.max(lengths)<=STEP+1.e-6
-    assert abs(np.sum(lengths)-NEUTRAL)<.01
+    assert abs(np.sum(lengths)-u.length)<.01
     return seq
 
 

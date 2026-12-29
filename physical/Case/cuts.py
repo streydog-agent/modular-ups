@@ -105,10 +105,14 @@ def exported(directory):
                 assert base[k]==full
                 start,contact,end,link,net1,net2,wire=paths[i,k]
                 assert full<float(wire['mm_each']) and wire['Material']==PARTS[k]
+                target=576. if k=='F' else round(full,1)
+                rough=target if k=='F' else round(full+7.)
                 cards.append([state,tag(i,k),3,'Alpha '+('6719' if k=='F' else '6712'),
                     PARTS[k],wire['AWG'],INS[k],BARE[k],start,contact,net1,STRIP[k],end,
                     net2,7.50 if k=='F' else 3.,link,*[round(a,6) for a in (
-                        plug[k],u.developed(k),tail[k],flex(i,state,k),full,3.*full)],wire['mm_each'],'HOLD'])
+                        plug[k],u.developed(k),tail[k],flex(i,state,k),full,3.*full)],wire['mm_each'],rough,1.5,target,1.5 if k=='F' else 1.,
+                    'Fixed' if k=='F' else 'Add actual neutral minus 500 and fit PTF',
+                    0.,'HOLD'])
         print(pole,base,flush=True)
     for r in schedule:
         if r[4]=='Bend':
@@ -120,7 +124,7 @@ def exported(directory):
         data=csv.writer(f,lineterminator='\n')
         data.writerow(['State','Piece','Sets','Candidate','Allocation','AWG','MaxOD','BareGauge',
             'MovingPad','Contact','PlugNet','PlugStrip','JawPad','JawNet','JawStrip','Boundary_or_RT',
-            'Plug','Free','Heel','IncludedBow','EachCut','ThreeCuts','BudgetEach','Revision'])
+            'Plug','Free','Heel','IncludedBow','EachCut','ThreeCuts','BudgetEach','Rough','RoughPlusMinus','Fitted','FittedPlusMinus','Adjustment','FinalEndSlip','Revision'])
         data.writerows(cards)
     with (directory/'Lays.csv').open('w',newline='') as f:
         data=csv.writer(f,lineterminator='\n')

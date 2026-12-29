@@ -10,12 +10,12 @@ export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
 export QT_QPA_PLATFORM=offscreen PYTHONPATH=/usr/lib/freecad/lib:/usr/share/freecad/Mod/Part:/usr/lib/freecad/Mod/Part:.
 action=${1:-gauge}
 case "$action" in
-    sources|loom|breakout|clamp|operate|sequence|forces|reach|cuts|supportfit|gauge) /usr/bin/python3 -Bu "$action.py" ;;
+    sources|loom|breakout|clamp|operate|sequence|forces|reach|cuts|strain|supportfit|gauge) /usr/bin/python3 -Bu "$action.py" ;;
     preview)
         dest=$(realpath -m "${2:?Supply an output directory}")
         /usr/bin/python3 -Bu facets.py "$profile"
         /usr/bin/python3 -Bu composition.py "$profile"
         mkdir -p "$dest"
         blender -b --factory-startup -t 2 --python-exit-code 2 --python studio.py -- "$profile" Split 1600 24 "$dest/Split.png" ;;
-    *) echo "Checks: sources, loom, breakout, clamp, operate, sequence, forces, reach, cuts, supportfit, gauge. Images: preview output-folder."; exit 2 ;;
+    *) echo "Checks: sources, loom, breakout, clamp, operate, sequence, forces, reach, cuts, strain, supportfit, gauge. Images: preview output-folder."; exit 2 ;;
 esac

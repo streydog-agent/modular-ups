@@ -14,6 +14,7 @@ POST_Y=TAIL_Y-100.
 POST_PITCH=72.
 CENTRE=-78.50
 TANGENT=14.
+TURN_X=60.
 
 
 def parallel(a,b):
@@ -76,25 +77,25 @@ class Lay:
         return Frame(self.p,self.t,-self.v,self.w)
 
 
-def packed(i):
-    """Local lane. The two loops turn at X61 and are concentric at Y57.5."""
+def packed(i,free=NEUTRAL):
+    """Local lane. The two loops turn at X60 and are concentric at Y57.5."""
     y0=BOOT_Y+9*i
     u=Lay((BOOT_X,y0,ZLOOM),-X)
     R=66.
     d=BOOT_Y-5.5
-    u.line(BOOT_X-61.-sqrt(4*R*d-d*d))
+    u.line(BOOT_X-TURN_X-sqrt(4*R*d-d*d))
     u.offset(-Y,R,d)
-    assert abs(u.p.x-61.)<1.e-5
+    assert abs(u.p.x-TURN_X)<1.e-5
     u.turn(Y,52.-9*i,180.)
     final=70.5-56.5*i
     d=u.p.y-final
     R=45.
     u.line(NEUTRAL-u.length-2*R*acos(1-d/(2*R))-TANGENT)
     u.offset(-Y,R,d)
-    u.line(TANGENT)
+    u.line(TANGENT+free-NEUTRAL)
     assert abs(u.p.y-final)<1.e-5
     assert parallel(u.t,X) and parallel(u.v,-Y) and parallel(u.w,Z)
-    assert abs(u.length-NEUTRAL)<1.e-7
+    assert abs(u.length-free)<1.e-7
     return u
 
 
@@ -104,7 +105,7 @@ def terminal(i,j):
     return CENTRE+126.*j+18.*(j-1)+(.5-i)*POST_PITCH
 
 
-def deployed(i,j=1,diameter=10.,first=68.):
+def deployed(i,j=1,diameter=10.,first=68.,free=NEUTRAL,travel=0.):
     """Station coordinates. Solve the slack in the vertical S without stretch."""
     from adjust import post_y
     plug=boot()
@@ -126,7 +127,7 @@ def deployed(i,j=1,diameter=10.,first=68.):
         return amount
     low=JAW_Z-2*radius
     high=u.p.z
-    need=NEUTRAL-u.length-(u.p.y-TAIL_Y)
+    need=free-u.length-(u.p.y-TAIL_Y+travel)
     assert loss(high)<need<loss(low),(i,j,diameter,need)
     for _ in range(55):
         z=.5*(low+high)
@@ -136,12 +137,12 @@ def deployed(i,j=1,diameter=10.,first=68.):
             high=z
     u.offset(-Z,radius,u.p.z-z)
     u.offset(Z,radius,JAW_Z-z)
-    assert NEUTRAL-u.length>14.
-    u.line(NEUTRAL-u.length)
-    goal=V(terminal(i,j)-126.*j,POST_Y,JAW_Z)
+    assert free-u.length>10.
+    u.line(free-u.length)
+    goal=V(terminal(i,j)-126.*j,POST_Y-travel,JAW_Z)
     assert parallel(u.frame().move((100.,post_y(diameter),0.)),goal)
     assert parallel(u.t,-Y) and parallel(u.v,-X) and parallel(u.w,Z)
-    assert abs(u.length-NEUTRAL)<1.e-7
+    assert abs(u.length-free)<1.e-7
     return u
 
 

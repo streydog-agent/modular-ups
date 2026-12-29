@@ -93,10 +93,10 @@ def flex(i,state,k):
     """Sliding core requirement between grips, including a residual bow."""
     values=[builder(i).developed(k) for builder in (packed,deployed)]
     value=values[0 if state=='Packed' else 1]
-    return max(values)-value+(.09 if k=='F' else .20)
+    return max(values)-value+(.09 if k=='F' else .45)
 
 
-def mouth(i,state):
+def mouth(i,state,drift=0.,lap=0.):
     """Insulated jaw wiring in local jaw frame. One slider per wire."""
     pole='PN'[i]
     m=Model('Heel'+state+pole,'Clamp • captured breakouts')
@@ -115,11 +115,11 @@ def mouth(i,state):
         else:
             sign=1. if vf<0. else -1.
             f.shift(-Z,8.,wf-THERM_Z)
-            bow(f,sign*Y,27.,excess)
+            bow(f,sign*Y,27.,excess+drift)
             f.shift(sign*Y,8.,LANE-abs(vf))
-            f.line(59.50-f.p.x)
+            f.line(59.50+lap-f.p.x)
             strip=3.
-            goal=(59.50,sign*LANE,THERM_Z)
+            goal=(59.50+lap,sign*LANE,THERM_Z)
         assert (f.p-V(goal)).Length<1.e-6
         t=Bend(f.p,X,BARE[k],name+'_Joint')
         t.line(strip)

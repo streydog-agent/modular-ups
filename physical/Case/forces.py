@@ -72,7 +72,7 @@ def design():
     rim=test/(pi*(11.8**2-10.4**2)/4.)
     neck=test/(pi*10.40*1.50)
     print('Pull',test,'N bond, flange, root',*[round(x,3) for x in (adhesion,rim,neck)],'MPa')
-    for span,r,min_excess,max_excess in [(24.,19.1,.09,.2771865623),(27.,8.,.20,4.388790205)]:
+    for span,r,min_excess,max_excess in [(24.,19.1,.09,.2771865623),(27.,8.,.45,4.638790205)]:
         a=asin(span/(4.*r))
         limit=span*(a/sin(a)-1.)
         assert limit>max_excess
