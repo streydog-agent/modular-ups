@@ -75,12 +75,12 @@ C8101,added,1u 50V,Capacitor_SMD:C_1206_3216Metric,1=V12_LOCAL 2=PGND,,HOLD,Coil
 C8102,added,100n 50V,Capacitor_SMD:C_0603_1608Metric,1=V12_LOCAL 2=PGND,,HOLD,Coils,FIT
 C90191,added,2u2 25V,Capacitor_SMD:C_0805_2012Metric,1=V3V3 2=PGND,,HOLD,IsolatedDrive,FIT
 C90192,added,100n 50V,Capacitor_SMD:C_0603_1608Metric,1=V3V3 2=PGND,,HOLD,IsolatedDrive,FIT
-C90193,added,2u2 100V,Capacitor_SMD:C_2220_5750Metric,1=A_HIGH 2=A_MID,,HOLD,IsolatedDrive,FIT
-C90194,added,15u 16V,Capacitor_SMD:C_2220_5750Metric,1=A_MID 2=A_SRC,,HOLD,IsolatedDrive,FIT
+C90193,added,2u2 100V,C1:C_CKG57K_6x5,1=A_HIGH 2=A_MID,,HOLD,IsolatedDrive,FIT
+C90194,added,15u 16V,C1:C_CKG57K_6x5,1=A_MID 2=A_SRC,,HOLD,IsolatedDrive,FIT
 C90201,added,2u2 25V,Capacitor_SMD:C_0805_2012Metric,1=V3V3 2=PGND,,HOLD,IsolatedDrive,FIT
 C90202,added,100n 50V,Capacitor_SMD:C_0603_1608Metric,1=V3V3 2=PGND,,HOLD,IsolatedDrive,FIT
-C90203,added,2u2 100V,Capacitor_SMD:C_2220_5750Metric,1=B_HIGH 2=B_MID,,HOLD,IsolatedDrive,FIT
-C90204,added,15u 16V,Capacitor_SMD:C_2220_5750Metric,1=B_MID 2=B_SRC,,HOLD,IsolatedDrive,FIT
+C90203,added,2u2 100V,C1:C_CKG57K_6x5,1=B_HIGH 2=B_MID,,HOLD,IsolatedDrive,FIT
+C90204,added,15u 16V,C1:C_CKG57K_6x5,1=B_MID 2=B_SRC,,HOLD,IsolatedDrive,FIT
 C91706,added,22u 25V,Capacitor_SMD:C_1210_3225Metric,1=BG_IN 2=PGND,,HOLD,GateBias,FIT
 C91710,added,2u2 50V,Capacitor_SMD:C_1210_3225Metric,1=V10_AUX 2=PGND,,HOLD,GateBias,FIT
 C9652,added,180u 80V,Capacitor_THT:CP_Radial_D10.0mm_P5.00mm,1=BRICK_IN 2=PGND,,HOLD,Auxiliary,FIT

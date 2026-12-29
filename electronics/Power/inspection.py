@@ -196,6 +196,10 @@ def package_checks(actual, components):
             assert '(pad ""' not in text and text.count('(layers "F.Cu" "F.Mask" "F.Paste")') == 2
             for pin, sign in (("1", "-"), ("2", "")):
                 assert f'(pad "{pin}" smd rect (at {sign}4.4500 0.0000) (size 5.6000 4.3000)' in text
+        if ref in {"C90193", "C90194", "C90203", "C90204"}:
+            assert fp == "C1:C_CKG57K_6x5" and ids == Counter("12")
+            for pin, sign in (("1", "-"), ("2", "")):
+                assert f'(pad "{pin}" smd rect (at {sign}2.9250 0.0000) (size 1.7500 4.7500)' in text
         if ref == "U8201":
             assert fp == "C1:DRV0006A" and ids == Counter("1234567")
             lands = {p: tuple(map(float, (x,y,w,h))) for p,x,y,w,h in re.findall(

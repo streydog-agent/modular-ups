@@ -123,8 +123,8 @@ def export():
            [en, f"PX{ab}", V, G, src, mid, hi, drv])
         group(f"0{2+2*j}    Gate {ab}  /  two switches", "Keep effective capacitance ratio ≥3.",
               "Check charged gate decay after supply loss.", "Separate each gate resistor and bleed.")
-        c(k+2, "2u2 100V", hi, mid, "CKG57KX7R2A225M335JH", "2220")
-        c(k+3, "15u 16V", mid, src, "CKG57KX7R1C156M335JH", "2220")
+        c(k+2, "2u2 100V", hi, mid, "CKG57KX7R2A225M335JH", "CKG57K")
+        c(k+3, "15u 16V", mid, src, "CKG57KX7R1C156M335JH", "CKG57K")
         for a in (1, 2):
             r(m + 2 * a, "2R2", drv, f"{ab}_G{a}")
             r(m + 2 * a + 1, "200k", f"{ab}_G{a}", src)

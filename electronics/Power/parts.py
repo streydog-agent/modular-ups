@@ -136,7 +136,7 @@ def block(n, a, b, role):
 
 
 def c(n, val, a, b, mpn, size="0603", role=""):
-    fp = CAP + f"C_{size}_{metric[size]}Metric"
+    fp = "C1:C_CKG57K_6x5" if size == "CKG57K" else CAP + f"C_{size}_{metric[size]}Metric"
     return add(f"C{n}", val, mpn, fp, "C", "+ -", [a, b], role)
 
 
