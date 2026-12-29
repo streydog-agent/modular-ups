@@ -44,7 +44,7 @@ Request a six-layer 160 × 100 × 1.6 mm FR-4 board, ENIG, green mask, white leg
 
 ## Power demand and losses for D5
 
-[Demand.csv](Demand.csv) uses 450 W **at the NTS itself**. Cord loss remains a separate check. E uses 91% NTS, 95% boost, `run` auxiliary, equal gross shares and 48 V. The NTS typical figure applies at 50 V with a linear load. Its use at 48 V is an extrapolation. T uses 80%, 90%, `run_trial`, equal shares and 48 V. B stresses one branch at 240 W and 46 V with T efficiencies. The role-dependent [Control budget](../../electronics/Control/Reconcile.csv) enters once through P1 at 80% brick efficiency. S01 is near, S02 middle pilot and S03 far key. Each fixture specifies the **loaded voltage at the PCB**. No harness drop, guaranteed efficiency or 240 W rating is implied.
+[Demand.csv](Demand.csv) uses 450 W **at the NTS factory outlets**. The [direct-output revision](../../electronics/Inverter/README.md#schematic-freeze) has no kit AC cord or downstream breaker. E uses 91% NTS, 95% boost, `run` auxiliary, equal gross shares and 48 V. The NTS typical figure applies at 50 V with a linear load. Its use at 48 V is an extrapolation. T uses 80%, 90%, `run_trial`, equal shares and 48 V. B stresses one branch at 240 W and 46 V with T efficiencies. The role-dependent [Control budget](../../electronics/Control/Reconcile.csv) enters once through P1 at 80% brick efficiency. S01 is near, S02 middle pilot and S03 far key. Each fixture specifies the **loaded voltage at the PCB**. No harness drop, guaranteed efficiency or 240 W rating is implied.
 
 | Case | Gross W | Battery A | Phase crest A | Sheet W near | Sheet W far |
 |---|---:|---:|---:|---:|---:|
