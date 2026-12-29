@@ -216,6 +216,17 @@ def package_checks(actual, components):
                 r'\(pad "(\d+)" smd rect \(at [^)]+\) \(size ([.\d]+) ([.\d]+)\)', text)}
             assert len(areas) == 4
             assert {k for k,v in areas.items() if v > 3} == ({"1","3"} if ref in {"R502","R9670"} else {"1","4"})
+        if ref in {"R591", "R592"}:
+            # Same numbered Bourns force and Kelvin lands in both local files.
+            assert fp == "WireHands:CSS4J_4026_K_Q01"
+            assert component.findtext("value") == "CSS4J-4026R-1L00F"
+            def contacts(body):
+                pads = re.findall(
+                    r'\(pad "(\d)" smd rect \(at ([-.\d]+) ([-.\d]+)(?: 0)?\) '
+                    r'\(size ([.\d]+) ([.\d]+)\) +\(layers "F.Cu" "F.Mask" "F.Paste"\)', body)
+                assert len(pads) == 4
+                return {pin: tuple(map(float, geometry)) for pin, *geometry in pads}
+            assert contacts(text) == contacts((HERE/"C1.pretty/CSS4J_4026R.kicad_mod").read_text())
         if ref in {"K501", "K502"}:
             assert ids == Counter(["1", "1", "2", "2", "3", "4"])
         if ref in {"K401", "K402", "K8101", "K8102"}:
