@@ -28,14 +28,24 @@ def inventory():
     from plug_lock import keeper,parkwell
     from collar import cradle
     from appliance_base import bed
-    a=populated(False)
+    from dock_frame import body as plinth
+    from protect import door,shields
+    from control import fixed_control,variable
+    from remote import guide,xh_lock
+    from feed import rings
+    from suspend import retention
+    a=populated(False).merge(fixed_control()).merge(plinth())
     board=a.items.pop('Inverter')
     assert board.origin.startswith('Inverter/')
     body=Model('Appliance').merge(oem()).merge(guard()).merge(bed())
+    body.merge(shields()).merge(rings()).merge(xh_lock()).merge(guide())
     q=branch().merge(parkwell()).merge(cradle())
     stored=stowed().merge(earth(True)).merge(keeper(True)).merge(gate())
     opened=deployed().merge(earth(False)).merge(keeper(False),v=OEM_MOVE)
     opened.merge(gate(PULL,180.),v=OEM_MOVE)
+    stored.merge(variable(0.)).merge(door())
+    opened.merge(variable(-OEM_MOVE.x)).merge(door(),v=OEM_MOVE)
+    a.merge(retention(Model('Passage').merge(a).merge(stored)))
     assert set(stored.items)==set(opened.items)
     result=dict(zip(CORE_LIST,(a,parking(),body,q,stored,opened),strict=True))
     for name,kit in result.items():
@@ -62,7 +72,7 @@ def poses():
         yield component('LoadOEM',(O if cold else OEM_MOVE,X,Y,Z),note='Intact appliance, base and fixed shield')
         yield component('LoadBranch',(O if cold else BRANCH_MOVE,X,Y,Z),note='Breaker, grip, parking sleeves and shelf')
         yield component('LoadStored' if cold else 'LoadExpanded',
-                        note='One pose of same moving items. Includes AC jackets and PE frame lead.')
+                        note='One pose of same moving items. AC, PE, DC, RC, both shutters and retention.')
         yield component('LoadParking',position='Load' if cold else 'UnusedCovers',
                         note='Stowage bracket follows INVguard')
         if cold:

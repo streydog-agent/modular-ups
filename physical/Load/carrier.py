@@ -66,6 +66,15 @@ def carrier():
     for p in WIRING[11:]:
         y,z=terminal(p)
         tail=bore(tail,cyl(1.15,(-2.32,y,15.5),3.*Z))
+    tongue=block(-14.,185.,19.,-8.5,198.,76.)
+    for i,z in enumerate((24.,71.),1):
+        p=V(-18.,198.,z)
+        tongue=union(tongue,block(-22.,195.,z-4.,-13.,198.,z+4.))
+        tongue=bore(tongue,cs(2.90,5.60,p+.01*Y,-3.20*Y))
+        m.add('CarrierBolt'+str(i),'Board seat to rear post',
+              screw(2.5,p-.08*Y,-8.*Y,flat=True,head=5.,hexsize=1.50),
+              STEEL,SS,PURCHASE,'DIN 7991 M2.5 x 8')
+    tray=union(tray,tongue)
     m.add('RearFrame','Dielectric perimeter capture',tray,BLUE,GF,CUT,'LD-08')
     m.add('SignalGrip','Eleven tails · isolated comb',grip,BLACK,'VMQ 60A',CUT,'LD-09')
     m.add('RemoteGrip','Independent RC clamp',tail,SKIRT,'VMQ 60A',CUT,'LD-10')

@@ -135,12 +135,19 @@ def supports():
         # Tap at the 20 pitch. Anti-rotation location on paired shouldered
         # pins, 3.9 diameter and 4.2 high inside 4 +0.15 recesses.
         t=2.0 if ref=='S90008' else 3.
-        plate=block(-15,34,-t,15,94,0)
+        plate=block(-19.50 if ref=='S90008' else -15,34,-t,15,94,0)
         for s in (-1,1):
             plate=bore(plate,cyl(4,(10*s,41,-t-.1),(t+.2)*Z))
             plate=union(plate,cyl(3.9,(11*s,88,0),4.2*Z))
         m.add(ref+'_Plate','D4NS locating backer',orient(plate,*xyz),AL,SS,CUT,
               'LD-04' if ref=='S90007' else 'LD-05',origin=SWITCH_SOURCE)
+    edge=block(-61.5,101.5,35.35,-58.20,161.50,48.)
+    for i,y in enumerate((117.,152.),1):
+        p=V(-62.30,y,44.)
+        edge=bore(edge,cyl(2.5,p,4.35*X))
+        m.add('BackerBolt'+str(i),'Lock shelf attachment',screw(2.5,p,4.*X,
+              head=4.50,h=2.5,hexsize=2.),STEEL,SS,PURCHASE,'ISO 4762 M2.5 x 4')
+    m.add('BackerTab','Weld to lock shelf',edge,STEEL,SS,CUT,'LD-05T')
     return m
 
 def guards(packed=True):

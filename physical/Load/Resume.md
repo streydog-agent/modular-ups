@@ -1,6 +1,6 @@
 # Load-end checkpoint
 
-**Wiring checkpoint.** The [19 physical singles](Wiring.md), revised lug and captive lower dog are now modelled. Replay `/usr/bin/python3 -B physical/Load/control.py --fit` and `/usr/bin/python3 -B physical/Load/mouth_fit.py`. The case-facing exchange remains at 6cf9337 pending the shell, isolation and complete fit revision. Preserve its prism and bearing locations. Integration and qualification remain on HOLD.
+**Dock checkpoint.** The [wire set](Wiring.md), [weldment](dock_frame.py), [wire support](suspend.py), [shields](protect.py) and two bearing pairs plus two piloted pairs now compose in [the source exchange](load_exchange.py). Replay `/usr/bin/python3 -B physical/Load/load_exchange.py --geometry`. Both postures clear at nominal in isolation. The deployed socket faces +X to reduce conductor twist. The case-facing STEP files remain at 6cf9337 pending the operating fixtures and final integrated review. Preserve the prism and bearing locations. All qualification remains on HOLD.
 
 [Occupied case handoff](Pack.md) · [Checked source snapshot](Basis.csv) · [Dimensional sources](Sources.csv) · [Connector order holds](Changes.csv) · [Circuit and safety holds](../../docs/Signoff.csv)
 

@@ -3,11 +3,14 @@ from loadkit import *
 from carrier import carrier
 from interlocks import guards
 from schurter import socket as fecsocket,hole as fechole
+from metals import plane,S08,ready
 
 FEC=V(-79.50,64.5,74)
 STOP=V(-78.35,100.75,39.)
 CANOPY='Control deck'
 SUPPORT='Dock hardware'
+FUSE_POSTS=(-93.90,-64.90)
+COVER_Y=59.30
 REAR=STOP.y+36.50
 MOUTH=REAR-8.72
 
@@ -60,12 +63,43 @@ def fuse(draw=0.):
 
 def deck():
     m=Model('Dock fittings',CANOPY)
-    ringpanel=lever_plate(-93.2,100.75,13.,30.45,1.5,52.,3.,Y)
-    ringpanel=bore(ringpanel,cyl(22.5,STOP-Y,3.*Y))
-    m.add('OperatorPanel','Recessed 22.5 punched deck',ringpanel,AL,CASE,LASER,'LD-11')
-    front=lever_plate(-96.,64.5,60.,33.,1.5,25.8,2.,Y)
+    ringpanel=lever_plate(-93.2,100.75,13.,30.90,1.5,52.,3.,Y)
+    ringpanel=bore(ringpanel,cyl(22.5,STOP-Y,3.*Y),
+                   block(-94.,100.,12.,-82.,103.,23.25))
+    m.add('OperatorPanel','Recessed 22.5 punched deck',ringpanel,AL,SS,LASER,'LD-11')
+    front=lever_plate(-96.30,64.5,60.,33.80,1.5,25.8,1.50,Y)
     front=bore(front,orient(fechole(1.5),FEC,-X,Y,-Z))
-    m.add('FusePanel','Service panel · FEC single flat',front,AL,CASE,LASER,'LD-12')
+    for x in FUSE_POSTS:
+        for z in (65.,81.):
+            front=bore(front,cyl(2.40,(x,64.49,z),1.56*Y))
+    m.add('FusePanel','Service panel · FEC single flat',front,AL,SS,LASER,'LD-12')
+    return m
+
+def deadfront():
+    """Replaceable fuse cassette. Cover closes the carrier slot for transport."""
+    m=Model('FEC control',CANOPY)
+    lid=plane(S08,COVER_Y*Y,Z,X,61.6,-96.3,85.4,-62.5,1.2)
+    for i,x in enumerate(FUSE_POSTS,1):
+        a,b=((-96.3,-91.55) if i==1 else (-67.20,-62.30))
+        ear=block(a,66.,62.,b,70.50,83.80)
+        for j,z in enumerate((65.,81.),1):
+            p=V(x,64.5,z)
+            ear=bore(ear,cyl(2.,p,5.4*Y))
+            m.add('FaceSet'+str(i)+str(j),'FEC cassette screw',
+                  screw(2.,p,5.*Y,head=3.80,h=2.,hexsize=1.50),
+                  STEEL,SS,PURCHASE,'ISO 4762 M2 x 5')
+        m.add('FuseEar'+str(i),'Weld-in threaded rail',ear,TIN,SS,CUT,'LD-86-'+str(i))
+        p=V(x,COVER_Y,73.)
+        collar=ring(4.0,2.,p+.80*Y,(64.50-COVER_Y-.80)*Y)
+        collar=bore(collar,cs(2.,4.3,p-.01*Y,4.*Y))
+        m.add('FuseShoulder'+str(i),'Cover stud · tapped',collar,STEEL,SS,TURN,
+              'LD-87',note='Join to panel before mounting socket')
+        lid.drill('Cold cover fastener',73.,x,2.4,4.30)
+        m.add('FuseBlankBolt'+str(i),'Cover screw',
+              screw(2.,p+.06*Y,4.*Y,head=3.60,hexsize=1.30,flat=True),
+              STEEL,SS,TURN,'LD-88S',role='bench cover')
+    a=ready(m,'FuseBlank',lid,'LD-88','Service-only fuse shield',ACCENT)
+    a.role='bench cover'
     return m
 
 def rail_seat():

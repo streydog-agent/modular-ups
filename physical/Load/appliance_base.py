@@ -6,7 +6,7 @@ A30=Metal(CASE,3.,3.6,.4,24)
 BASE=OEMBASE-A30.thickness
 ANCHOR_X=(-307.10,-300.1)
 ANCHOR_Y=193.55
-FRAME_X=(-312.,-99.5)
+FRAME_X=(-312.,-94.2)
 FRAME_Y=(67.,200.0)
 
 def pedestal(m,bed):

@@ -8,7 +8,9 @@ def slots(reach=151.):
                      for y,z in VENTS))
 
 def dcvent(reach=151.):
-    return cyl(34.6,VENT_X,reach*X)
+    return combine(cyl(34.6,VENT_X,reach*X),
+                   *(slot(V(DCX,176.,z),V(DCX,185.,z),2.1,reach*X)
+                     for z in (47.,51.,55.)))
 
 def rc_gauge():
     return combine(*(cyl(1.55,(RC_X,RC_Y,RC_Z+s*1.25),-10.*X) for s in (-1,1)))

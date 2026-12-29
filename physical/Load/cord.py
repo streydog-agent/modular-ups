@@ -163,8 +163,8 @@ def service_outlet():
     return p.leg(a.length-p.length)
 
 def service_end():
-    p=service_outlet().pos+14.4*X+34.16*Y
-    return (p,Z,Y,-X)
+    p=service_outlet().pos-14.4*X+34.16*Y
+    return (p,-Z,Y,X)
 
 def routes(packed=True):
     return [inlet_home(),outlet_home()] if packed else [service_inlet(),service_outlet().reverse()]
