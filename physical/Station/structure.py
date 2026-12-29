@@ -19,11 +19,11 @@ def tray():
     # Trim 3.20 from the B return locally for the second stop block.
     # Cut the relief from the web edge, leaving the return bend continuous.
     c.span(78.50,84.25,1.,125.,58.9,58.9,(8.2,5.0))
-    c.span(84.25,142.5,1.,125.,58.9,58.9,(8.2,8.2))
+    c.span(84.25,142.5,1.,125.,58.9,58.9,(8.2,7.8))
     # One interrupted return adjacent to the 43020 release window. The
     # opposite side stays interrupted so either fixture works with one blank.
     c.span(142.5,152.5,1.,125.,54.7,54.7)
-    c.span(152.5,168.5,1.,125.,58.9,58.9,(8.2,8.2))
+    c.span(152.5,168.5,1.,125.,58.9,58.9,(8.2,7.8))
     c.span(168.5,170.,1.,125.,54.7,54.7)
     c.span(170.,201.6,1.,125.,56.2,56.2)
     return c

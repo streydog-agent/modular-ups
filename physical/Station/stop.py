@@ -63,7 +63,7 @@ def switch(m):
           ring(29.,22.4,p-1.8*Y,1.8*Y),SKIRT,'elastomer',PURCHASE,
           'Included with XB5AS8442')
     m.add('S9400Legend','STOP • identification ring',
-          ring(33.50,29.30,p-.20*Y,.20*Y),'F6C443','PET V-0 with PSA',LASER,
+          bore(ring(33.50,29.30,p-.20*Y,.20*Y),block(87.,40.,40.,89.35,41.,80.)),'F6C443','PET V-0 with PSA',LASER,
           'ST-Stop-ring',note='Separate operator legend. Verify adhesion and legibility.')
     # Anti-rotation profile, drawn as a seat for ZB5AZ902. Verify orientation
     # and gasket compression with the real plate before ordering this fitting.

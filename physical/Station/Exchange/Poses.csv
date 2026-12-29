@@ -1,0 +1,73 @@
+Posture,Frame,Owner,Instance,Component,Path,X,Y,Z,Ux,Uy,Uz,Vx,Vy,Vz,Wx,Wy,Wz,Quantity,Note,State
+Packed,Row,Station,S01_Station,Station,Station.step.gz,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,1,,HOLD
+Packed,Row,Station,S01_Member,Member,Member.step.gz,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,1,,HOLD
+Packed,Row,Station,S01_VacantRole,VacantRole,VacantRole.step.gz,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,1,,HOLD
+Packed,Row,Station,S01_Disengaged,Disengaged,Disengaged.step.gz,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,1,,HOLD
+Packed,Row,Station,S01_Power,Power,../../Power/Power.step,18.0,20.0,7.615,0.0,1.0,0.0,-1.0,0.0,0.0,0.0,0.0,1.0,1,Board native STEP. Install once per station.,HOLD
+Packed,Row,Station,S01_Control,Control,../../Control/Control.step,18.0,20.0,51.215,0.0,1.0,0.0,-1.0,0.0,0.0,0.0,0.0,1.0,1,Board native STEP. Install once per station.,HOLD
+Packed,Row,Station,S01_InletGuard,InletGuard,InletGuard.step.gz,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,1,,HOLD
+Packed,Lead1,Station,S01_Plug,Plug,Plug.step.gz,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,1,Local plug frame. Apply tray location.,HOLD
+Packed,Lead1,Station,S01_LeadGuard,LeadGuard,LeadGuard.step.gz,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,1,Local plug frame. Apply tray location.,HOLD
+Packed,Row,Station,S01_Bridge,stationlock,stationlock.step.gz,126.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,1,,HOLD
+Packed,Row,Station,S02_Station,Station,Station.step.gz,126.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,1,,HOLD
+Packed,Row,Station,S02_Pilot,Pilot,Pilot.step.gz,126.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,1,,HOLD
+Packed,Row,Station,S02_VacantRole,VacantRole,VacantRole.step.gz,126.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,1,,HOLD
+Packed,Row,Station,S02_Disengaged,Disengaged,Disengaged.step.gz,126.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,1,,HOLD
+Packed,Row,Station,S02_Power,Power,../../Power/Power.step,144.0,20.0,7.615,0.0,1.0,0.0,-1.0,0.0,0.0,0.0,0.0,1.0,1,Board native STEP. Install once per station.,HOLD
+Packed,Row,Station,S02_Control,Control,../../Control/Control.step,144.0,20.0,51.215,0.0,1.0,0.0,-1.0,0.0,0.0,0.0,0.0,1.0,1,Board native STEP. Install once per station.,HOLD
+Packed,Row,Station,S02_InletGuard,InletGuard,InletGuard.step.gz,126.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,1,,HOLD
+Packed,Lead2,Station,S02_Plug,Plug,Plug.step.gz,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,1,Local plug frame. Apply tray location.,HOLD
+Packed,Lead2,Station,S02_LeadGuard,LeadGuard,LeadGuard.step.gz,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,1,Local plug frame. Apply tray location.,HOLD
+Packed,Row,Station,S02_Bridge,stationlock,stationlock.step.gz,252.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,1,,HOLD
+Packed,Row,Station,S03_Station,Station,Station.step.gz,252.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,1,,HOLD
+Packed,Row,Station,S03_Member,Member,Member.step.gz,252.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,1,,HOLD
+Packed,Row,Station,S03_EndRole,EndRole,EndRole.step.gz,252.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,1,,HOLD
+Packed,Row,Station,S03_Disengaged,Disengaged,Disengaged.step.gz,252.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,1,,HOLD
+Packed,Row,Station,S03_Power,Power,../../Power/Power.step,270.0,20.0,7.615,0.0,1.0,0.0,-1.0,0.0,0.0,0.0,0.0,1.0,1,Board native STEP. Install once per station.,HOLD
+Packed,Row,Station,S03_Control,Control,../../Control/Control.step,270.0,20.0,51.215,0.0,1.0,0.0,-1.0,0.0,0.0,0.0,0.0,1.0,1,Board native STEP. Install once per station.,HOLD
+Packed,Row,Station,S03_InletGuard,InletGuard,InletGuard.step.gz,252.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,1,,HOLD
+Packed,Lead3,Station,S03_Plug,Plug,Plug.step.gz,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,1,Local plug frame. Apply tray location.,HOLD
+Packed,Lead3,Station,S03_LeadGuard,LeadGuard,LeadGuard.step.gz,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,1,Local plug frame. Apply tray location.,HOLD
+Packed,Row,Station,S03_Bridge,Keylock,Keylock.step.gz,378.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,1,,HOLD
+Packed,Row,Station,S03_Cap,Cap,Cap.step.gz,378.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,1,,HOLD
+Packed,Row,Station,First_Aguard,Aguard,Aguard.step,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,1,,HOLD
+Packed,Row,Station,First_Aguardlock,Aguardlock,Aguardlock.step,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,1,,HOLD
+Packed,Row,Station,First_Aguardrear,Aguardrear,Aguardrear.step,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,1,,HOLD
+Deployed,Row,Station,S01_Station,Station,Station.step.gz,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,1,,HOLD
+Deployed,Row,Station,S01_Member,Member,Member.step.gz,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,1,,HOLD
+Deployed,Row,Station,S01_VacantRole,VacantRole,VacantRole.step.gz,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,1,,HOLD
+Deployed,Row,Station,S01_Engaged,Engaged,Engaged.step.gz,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,1,,HOLD
+Deployed,Row,Station,S01_Power,Power,../../Power/Power.step,18.0,20.0,7.615,0.0,1.0,0.0,-1.0,0.0,0.0,0.0,0.0,1.0,1,Board native STEP. Install once per station.,HOLD
+Deployed,Row,Station,S01_Control,Control,../../Control/Control.step,18.0,20.0,51.215,0.0,1.0,0.0,-1.0,0.0,0.0,0.0,0.0,1.0,1,Board native STEP. Install once per station.,HOLD
+Deployed,Row,Station,S01_Plug,Plug,Plug.step.gz,59.5,0.0,79.0,0.9659258263,0.0,-0.2588190451,0.0,1.0,0.0,0.2588190451,0.0,0.9659258263,1,,HOLD
+Deployed,S01_OffRow_InletGuard,Station,S01_InletGuard,InletGuard,InletGuard.step.gz,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,1,"Off the row, disabled. Keep with empty travel kit. Local frame only.",HOLD
+Deployed,S01_OffRow_LeadGuard,Station,S01_LeadGuard,LeadGuard,LeadGuard.step.gz,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,1,"Off the row, disabled. Keep with empty travel kit. Local frame only.",HOLD
+Deployed,Row,Station,S01_Bridge,stationlock,stationlock.step.gz,126.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,1,,HOLD
+Deployed,Row,Station,S02_Station,Station,Station.step.gz,126.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,1,,HOLD
+Deployed,Row,Station,S02_Pilot,Pilot,Pilot.step.gz,126.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,1,,HOLD
+Deployed,Row,Station,S02_VacantRole,VacantRole,VacantRole.step.gz,126.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,1,,HOLD
+Deployed,Row,Station,S02_Engaged,Engaged,Engaged.step.gz,126.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,1,,HOLD
+Deployed,Row,Station,S02_Power,Power,../../Power/Power.step,144.0,20.0,7.615,0.0,1.0,0.0,-1.0,0.0,0.0,0.0,0.0,1.0,1,Board native STEP. Install once per station.,HOLD
+Deployed,Row,Station,S02_Control,Control,../../Control/Control.step,144.0,20.0,51.215,0.0,1.0,0.0,-1.0,0.0,0.0,0.0,0.0,1.0,1,Board native STEP. Install once per station.,HOLD
+Deployed,Row,Station,S02_Plug,Plug,Plug.step.gz,185.5,0.0,79.0,0.9659258263,0.0,-0.2588190451,0.0,1.0,0.0,0.2588190451,0.0,0.9659258263,1,,HOLD
+Deployed,S02_OffRow_InletGuard,Station,S02_InletGuard,InletGuard,InletGuard.step.gz,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,1,"Off the row, disabled. Keep with empty travel kit. Local frame only.",HOLD
+Deployed,S02_OffRow_LeadGuard,Station,S02_LeadGuard,LeadGuard,LeadGuard.step.gz,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,1,"Off the row, disabled. Keep with empty travel kit. Local frame only.",HOLD
+Deployed,Row,Station,S02_Bridge,stationlock,stationlock.step.gz,252.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,1,,HOLD
+Deployed,Row,Station,S03_Station,Station,Station.step.gz,252.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,1,,HOLD
+Deployed,Row,Station,S03_Member,Member,Member.step.gz,252.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,1,,HOLD
+Deployed,Row,Station,S03_EndRole,EndRole,EndRole.step.gz,252.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,1,,HOLD
+Deployed,Row,Station,S03_Engaged,Engaged,Engaged.step.gz,252.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,1,,HOLD
+Deployed,Row,Station,S03_Power,Power,../../Power/Power.step,270.0,20.0,7.615,0.0,1.0,0.0,-1.0,0.0,0.0,0.0,0.0,1.0,1,Board native STEP. Install once per station.,HOLD
+Deployed,Row,Station,S03_Control,Control,../../Control/Control.step,270.0,20.0,51.215,0.0,1.0,0.0,-1.0,0.0,0.0,0.0,0.0,1.0,1,Board native STEP. Install once per station.,HOLD
+Deployed,Row,Station,S03_Plug,Plug,Plug.step.gz,311.5,0.0,79.0,0.9659258263,0.0,-0.2588190451,0.0,1.0,0.0,0.2588190451,0.0,0.9659258263,1,,HOLD
+Deployed,S03_OffRow_InletGuard,Station,S03_InletGuard,InletGuard,InletGuard.step.gz,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,1,"Off the row, disabled. Keep with empty travel kit. Local frame only.",HOLD
+Deployed,S03_OffRow_LeadGuard,Station,S03_LeadGuard,LeadGuard,LeadGuard.step.gz,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,1,"Off the row, disabled. Keep with empty travel kit. Local frame only.",HOLD
+Deployed,Row,Station,S03_Bridge,Keylock,Keylock.step.gz,378.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,1,,HOLD
+Deployed,Row,Station,S03_Cap,Cap,Cap.step.gz,378.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,1,,HOLD
+Deployed,Row,Station,Dock_INV,INV,INV.step,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,1,Included in this table for deployment. Do not add separately.,HOLD
+Deployed,Row,Station,Dock_INVlock,INVlock,INVlock.step,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,1,Included in this table for deployment. Do not add separately.,HOLD
+Deployed,Row,Station,Dock_Aguardrear,Aguardrear,Aguardrear.step,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,1,Included in this table for deployment. Do not add separately.,HOLD
+Deployed,UnusedCovers,Joint,Paired_Aguard,Aguard,Aguard.step,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,1,Pair away from the row. Load guard carries the detached D4DS screw plate.,HOLD
+Deployed,UnusedCovers,Joint,Paired_Aguardlock,Aguardlock,Aguardlock.step,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,1,Pair away from the row. Load guard carries the detached D4DS screw plate.,HOLD
+Deployed,UnusedCovers,Joint,Paired_INVguard,INVguard,INVguard.step,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,1,Pair away from the row. Load guard carries the detached D4DS screw plate.,HOLD
+Deployed,UnusedCovers,Joint,Paired_INVrear,INVrear,INVrear.step,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,1,Pair away from the row. Load guard carries the detached D4DS screw plate.,HOLD

@@ -52,7 +52,7 @@ def cell(x,x1,y,z,r,bevel):
 
 
 @lru_cache(None)
-def microfit(n,plug):
+def microfit(n,plug,release=0.):
     """X+ view with latch at +Y, 43025 circuit 1 at low Y and Z."""
     w=1.925+1.5*(n-1)
     pitch=[(1.5*(2*j-1),3*i-1.5*(n-1)) for j in (0,1) for i in range(n)]
@@ -84,6 +84,8 @@ def microfit(n,plug):
         hook=prism([(-.33,4.20,-1.7),(-.33,5.00,-1.7),(10.26,5.0,-1.7),
                     (10.96,5.78,-1.7),(10.96,6.42,-1.7),(9.74,6.42,-1.7),
                     (9.,5.68,-1.7),(-1.22,5.68,-1.7),(-1.22,4.20,-1.7)],3.4*Z)
+        if release:
+            hook.rotate(V(4.20,5.,0.),Z,-release)
         post=block(3.9,3.3,-1.7,4.53,5.09,1.7)
         body=union(half,rib,rear,hook,post,*pins)
         cuts=[block(-3.35,y-.92,z-.92,11.2,y+.92,z+.92) for y,z in pitch]
@@ -106,9 +108,9 @@ def microcontact(plug):
                 block(-2.35,-.12,.30,1.6,.12,.9))
 
 
-def micro(model,ref,p,plug,n,used,rotation=None):
+def micro(model,ref,p,plug,n,used,rotation=None,release=0.):
     basis=(V(p),*(rotation or (X,Y,Z)))
-    housing=microfit(n,plug)
+    housing=microfit(n,plug,release)
     mpn=('43020' if plug else '43025')+'-'+str(n*2)+'00'
     model.add(ref+'_body',ref+' • '+str(n*2)+' way',
               orient(housing,*basis),BLACK,'Molex moulding',PURCHASE,mpn,

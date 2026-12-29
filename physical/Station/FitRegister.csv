@@ -1,0 +1,56 @@
+Item,Unit,Scheduled,Mechanical_basis,Matched,Owners,Instances,Note,State
+0031.1613,ea,6,geometry,6,Station,Station/FH501_carrier | Station/FH1101_carrier,,HOLD
+0031.1631,ea,6,geometry,6,Station,Station/FH501_socket | Station/FH1101_socket,,HOLD
+0314010.MXP,ea,6,geometry,6,Station,Station/FH501_link | Station/FH1101_link,,HOLD
+0314020.MXP,ea,3,assigned,0,Harness,,"Positive fuse F101 before the lead, one per positive jaw",HOLD
+1327FP,ea,12,geometry,12,Station,Station/Boot_JBAT2_1_shell | Station/A_JA9105_P1_shell | Station/B_JB9105_P1_shell | Plug/JBAT1_1_shell,,HOLD
+1327G6FP,ea,12,geometry,12,Station,Station/Boot_JBAT2_2_shell | Station/A_JA9105_P2_shell | Station/B_JB9105_P2_shell | Plug/JBAT1_2_shell,,HOLD
+261G3-LPBK,ea,24,geometry,24,Station,Station/Boot_JBAT2_1_contact | Station/Boot_JBAT2_2_contact | Station/A_JA9105_P1_contact | Station/A_JA9105_P2_contact | Station/B_JB9105_P1_contact | Station/B_JB9105_P2_contact | Plug/JBAT1_1_contact | Plug/JBAT1_2_contact,,HOLD
+43020-1000,ea,3,geometry,3,Station,Plug/J110_body,,HOLD
+43020-1200,ea,3,geometry,3,Station,Station/B_JB9105_body,,HOLD
+43025-1000,ea,3,geometry,3,Station,Station/Boot_J102_103_body,,HOLD
+43025-1200,ea,4,geometry,4,Station,Station/A_JA9105_body | Cap/J9107_body,,HOLD
+43030-0002,ea,34,geometry,34,Station,Station/Boot_J102_103_C4 | Station/Boot_J102_103_C5 | Station/Boot_J102_103_C9 | Station/Boot_J102_103_C10 | Station/A_JA9105_C1 | Station/A_JA9105_C2 | Station/A_JA9105_C3 | Station/A_JA9105_C4 | Station/A_JA9105_C7 | Station/A_JA9105_C8 | Cap/J9107_C1 | Cap/J9107_C2 | Cap/J9107_C11 | Cap/J9107_C12,,HOLD
+43031-0002,ea,36,geometry,36,Station,Station/B_JB9105_C1 | Station/B_JB9105_C2 | Station/B_JB9105_C3 | Station/B_JB9105_C4 | Station/B_JB9105_C7 | Station/B_JB9105_C8 | Station/B_JB9105_C11 | Station/B_JB9105_C12 | Plug/J110_C4 | Plug/J110_C5 | Plug/J110_C9 | Plug/J110_C10,,HOLD
+9GA0412P6G001,ea,3,geometry,3,Station,Station/B1401,,HOLD
+C3-BOOT-6,ea,3,assembly,3,Station,Plug/Shell,Count a matched inlet and removable boot per station,HOLD
+C3-CAM-ADJ,ea,6,open,0,Station,,RoleStand with fixed switch pins only. Add two independent stop settings per station,HOLD
+C3-CAM-K,ea,2,assembly,2,Station,Cap/Cam1Stud | Cap/Cam2Stud,"Cams include bushing, tip and locknut",HOLD
+C3-CLIP-N,ea,3,assigned,0,Harness,,Return jaw and grip,HOLD
+C3-CLIP-P,ea,3,assigned,0,Harness,,Fused positive jaw and grip,HOLD
+C3-CLIP-SLEEVE,ea,6,assigned,0,Harness,,Breakout and bead mount at each jaw,HOLD
+C3-CU-TAP,ea,3,assigned,0,Harness,,W9601 permanent branch with support,HOLD
+C3-CUP-A,ea,3,assembly,3,Station,Station/A_J1801_C1_cup,One four-place holder. Targets separate in LAND23,HOLD
+C3-CUP-B,ea,3,assembly,3,Station,Station/B_J1802_C1_cup,"One four-place holder, four seats. P70 separate",HOLD
+C3-CUP-K,ea,1,assembly,1,Station,Cap/J1803_C2_cup,One holder. Only C2 and C3 occupied,HOLD
+C3-END-2,ea,1,assembly,1,Station,Cap/Cover,"Insulating shroud, coded blank and formed lid",HOLD
+C3-FEC-POD,ea,6,assembly,6,Station,Station/501Pod | Station/1101Pod,Two insulating glands and separate aperture per holder,HOLD
+C3-FLEX-14,mm,1680,allowance,0,Harness,,"Replace earlier allowance with supported length, termination and slack",HOLD
+C3-FLEX-18,mm,480,allowance,0,Harness,,"Replace earlier allowance with supported length, termination and slack",HOLD
+C3-FLEX-22,mm,1200,allowance,0,Harness,,"Replace earlier allowance with supported length, termination and slack",HOLD
+C3-FLEX-24,mm,24438,allowance,153.163,Harness + Station,Cap/END_H | Cap/END_L | Cap/END_Y | Cap/END_Z,Cap includes 153.163 nominal for four leads in 168 allowance. Do not count twice,HOLD
+C3-FLEX-26,mm,5760,allowance,0,Harness,,"Replace earlier allowance with supported length, termination and slack",HOLD
+C3-K10,mm,5472,allowance,0,Harness,,"Replace earlier allowance with supported length, termination and slack",HOLD
+C3-LAND23,ea,14,assembly,14,Station,Station/A_J1801_C1_cup | Station/A_J1801_C2_cup | Station/A_J1801_C3_cup | Station/A_J1801_C4_cup | Cap/J1803_C2_cup | Cap/J1803_C3_cup,"Individual turned target, physical profile C3-CUP-A",HOLD
+C3-PANEL-GUARD,ea,3,partial,3,Station,Station/Door_Panel,"Cover, captive screw, key, hinge and STOP. Check retaining ring detail",HOLD
+C3-PILOT,ea,1,geometry,1,Station,Pilot/PilotToken,,HOLD
+C3-PWM-SLEEVE,ea,6,assigned,0,Harness,,"Two unused fan wire ends per station, separate sleeves",HOLD
+C3-RAIL-A,ea,3,partial,3,Station,Station/A_Body,Keeper and opposed shutters. Characterize float and captive bridge retention,HOLD
+C3-RAIL-B,ea,3,partial,3,Station,Station/B_Body,Guides and opposed shutters. Characterize float and captive bridge retention,HOLD
+C3-RH025-PAIR,ea,9,assigned,0,Harness,,Off-board resistor pairs to R414 R503 R504,HOLD
+C3-RH050-PAIR,ea,3,assigned,0,Harness,,Off-board resistor pair to R415,HOLD
+C3-SOURCE-314,ea,3,assigned,0,Harness,,Local F101 well and insulating cover at positive jaw,HOLD
+C3-START-PLUNGER,ea,3,partial,3,Station,Station/StartStem,Verify switch return force or add spring in guide,HOLD
+C3-TAP-2,ea,3,assigned,0,Harness,,J104 two captive branch points per station assembly,HOLD
+C3-THERM-FIX,ea,27,assembly,27,Station,Station/TS414Shoe | Station/TS415Shoe | Station/TS503Shoe | Station/TS504Shoe | Station/TS9410Shoe | Station/TS9411Shoe | Station/TS9413Shoe | Station/TS9414Shoe | Station/TS9415Shoe,"Keeper plus dielectric interface, preload pending",HOLD
+C3-Y172-BLIND,ea,3,assembly,3,Station,Station/APlug1,One pair of insulating blanks at Z66 and Z78,HOLD
+D2F-01,ea,3,geometry,3,Station,Station/S9672,,HOLD
+D2F-01F-D3,ea,6,geometry,6,Station,Station/S9671 | Station/S9673,,HOLD
+D2F-01L-D3,ea,33,geometry,33,Station,Station/S9401 | Station/S9685 | Station/S9407 | Station/S9402 | Station/S9408 | Station/S9403 | Station/S9406 | Station/A_S90072 | Station/A_S9404 | Station/B_S90071 | Station/B_S9405,,HOLD
+F20A08005ACFA06E,ea,27,geometry,27,Station,Station/TS414 | Station/TS415 | Station/TS503 | Station/TS504 | Station/TS9413 | Station/TS9415 | Station/TS9414 | Station/TS9410 | Station/TS9411,,HOLD
+MRS25000C1200FCT00,ea,2,geometry,2,Station,Cap/R1801 | Cap/R1802,,HOLD
+NTCLE100E3103JB0,ea,9,split,3,Harness + Station,Station/RT1401,One RT1401 inlet probe per station. Harness adds RT101 and RT102 at the jaws,HOLD
+P70-1000045R,ea,12,geometry,12,Station,Station/B_J1802_C1_sleeve | Station/B_J1802_C2_sleeve | Station/B_J1802_C3_sleeve | Station/B_J1802_C4_sleeve,,HOLD
+PTF564K9900BYEK,ea,12,assigned,0,Harness,,Two resistors per jaw,HOLD
+XB5AS8442,ea,3,geometry,3,Station,Station/S9400Mushroom,,HOLD
+ZBE102,ea,3,geometry,3,Station,Station/S9400NC2,,HOLD

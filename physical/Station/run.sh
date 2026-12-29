@@ -7,22 +7,47 @@ profile=$(mktemp -d)
 trap 'rm -rf -- "$profile"' EXIT
 export HOME="$profile" XDG_RUNTIME_DIR="$profile" XDG_CONFIG_HOME="$profile"
 export XDG_DATA_HOME="$profile" XDG_CACHE_HOME="$profile" TMPDIR="$profile"
-export QT_QPA_PLATFORM=offscreen OPENBLAS_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
+export PYTHONUTF8=1 QT_QPA_PLATFORM=offscreen OPENBLAS_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
 export PYTHONPATH="/usr/lib/freecad/lib:/usr/share/freecad/Mod/Part:/usr/lib/freecad/Mod/Part"
 case "${1:-verify}" in
     verify|joint)
-        /usr/bin/python3 -B datums.py
-        /usr/bin/python3 -B joinery.py ;;
+        /usr/bin/python3 -Bu datums.py
+        /usr/bin/python3 -Bu joinery.py ;;
     service)
-        /usr/bin/python3 -B servicecheck.py ;;
+        /usr/bin/python3 -Bu servicecheck.py ;;
     radius)
-        /usr/bin/python3 -B radii.py ;;
+        /usr/bin/python3 -Bu radii.py ;;
     wires)
-        /usr/bin/python3 -B wirecheck.py ;;
+        /usr/bin/python3 -Bu wirecheck.py ;;
     frame)
-        /usr/bin/python3 -B framecheck.py ;;
+        /usr/bin/python3 -Bu framecheck.py ;;
     exchange)
-        /usr/bin/python3 -B joinery.py --write ;;
+        /usr/bin/python3 -Bu joinery.py --write ;;
+    station)
+        /usr/bin/python3 -Bu assemblycheck.py ;;
+    travel)
+        /usr/bin/python3 -Bu motions.py ;;
+    basis)
+        /usr/bin/python3 -Bu basis.py ;;
+    accounts)
+        /usr/bin/python3 -Bu datums.py
+        /usr/bin/python3 -Bu account.py ;;
+    loading)
+        /usr/bin/python3 -Bu loading.py ;;
+    light)
+        /usr/bin/python3 -Bu dispatch.py --check
+        /usr/bin/python3 -Bu throat.py ;;
+    publish-light)
+        /usr/bin/python3 -Bu dispatch.py --write
+        /usr/bin/python3 -Bu throat.py --write
+        /usr/bin/python3 -Bu account.py --write ;;
+    colours)
+        /usr/bin/python3 -Bu pcbview.py Power Control ;;
+    native)
+        /usr/bin/python3 -Bu native.py
+        /usr/bin/python3 -Bu reopen.py --write ;;
+    reopen)
+        /usr/bin/python3 -Bu reopen.py ;;
     *)
-        echo 'Use verify, joint, frame, wires, radius, service or exchange.'; exit 2;;
+        echo 'Checks: verify, joint, frame, wires, radius, service, station, travel, basis, accounts, loading, light or reopen. Write: exchange, publish-light, colours or native.'; exit 2;;
 esac

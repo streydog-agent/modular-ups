@@ -87,6 +87,8 @@ class Rail:
         return self.m
     def mount(self):
         s=self.s
+        if self.main:
+            self.cuts.append(cyl(2.,(s*4.60,108.50,83.1),-6.80*Z))
         if not (self.guard or self.cap):
             if self.face=='B':
                 self.cuts.append(self.box(6.,79.90,59.,10.,84.25,76.60))

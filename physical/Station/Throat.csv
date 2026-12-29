@@ -1,0 +1,20 @@
+Frame,Name,Use,X0,Y0,Z0,X1,Y1,Z1,TX,TY,TZ,Stroke,Note,State
+Plug,Plug,solid,-43.6,71.4,-17.9,4.0,106.8,5.45,0.0,0.0,0.0,0.0,"As supplied in Plug.step.gz, both screw heads at bearing",HOLD
+Plug,LeadGuard,solid,-3.55,75.4,-17.9,6.45,102.8,5.45,0.0,0.0,0.0,0.0,Fit in transit. Same axes as Plug.,HOLD
+Plug,Pouch,reserve,-43.6,71.4,-17.9,6.45,106.8,10.9678177,0.0,0.0,0.0,0.0,Both screw travel extremes and guard. Add cable and handling clearance.,HOLD
+Plug,BootLock1,motion,-24.1005908,71.7,-7.4781944,-16.9940397,75.1,10.9678177,-0.258819,0.0,0.9659258,6.1,Tip and screw move together. Captive ring is fixed. Add handling clearance.,HOLD
+Station,Seat1,motion,38.8,71.7,76.55,42.2,75.1,88.9,0.0,0.0,1.0,6.1,"M2 captive seated, then unseat along +Z at X40.5 Y73.4",HOLD
+Plug,BootLock2,motion,-24.1005908,103.1,-7.4781944,-16.9940397,106.5,10.9678177,-0.258819,0.0,0.9659258,6.1,Tip and screw move together. Captive ring is fixed. Add handling clearance.,HOLD
+Station,Seat2,motion,38.8,103.1,76.55,42.2,106.5,88.9,0.0,0.0,1.0,6.1,"M2 captive seated, then unseat along +Z at X40.5 Y104.8",HOLD
+Plug,JBAT1.1,tangent,-78.6,81.2,-4.115,-43.6,88.0,2.685,-1.0,0.0,0.0,35.0,Diameter 6.80. Trial straight length for lift check. R42 minimum external bend.,HOLD
+Station,JBAT1.1,tangent,-17.4868103,81.2,86.3097256,18.0805631,88.0,101.9366878,-0.9659258,0.0,0.258819,35.0,Trial installed clearance for external composite cable. See Boot.csv for centre and twist.,HOLD
+Plug,JBAT1.2,tangent,-78.6,90.2,-4.115,-43.6,97.0,2.685,-1.0,0.0,0.0,35.0,Diameter 6.80. Trial straight length for lift check. R42 minimum external bend.,HOLD
+Station,JBAT1.2,tangent,-17.4868103,90.2,86.3097256,18.0805631,97.0,101.9366878,-0.9659258,0.0,0.258819,35.0,Trial installed clearance for external composite cable. See Boot.csv for centre and twist.,HOLD
+Station,Crown,solid,16.0009521,71.4,61.7487506,63.3378214,106.8,95.5488061,0.0,0.0,0.0,0.0,"Mated, locks down. External wires excluded.",HOLD
+Station,Unseat,motion,3.4439163,71.4,61.7487506,63.3378214,106.8,98.9134537,-0.9659258,0.0,0.258819,13.0,After both lock screws released and pawl depressed. Excludes leads.,HOLD
+Station,Lift,motion,3.4439163,71.4,65.1133982,50.7807857,106.8,123.9134537,0.0,0.0,1.0,25.0,After full unseat stroke. Excludes leads.,HOLD
+Station,InletGuard,solid,14.5,71.33,61.8159937,61.7,106.85,86.15,0.0,0.0,0.0,0.0,Stowed. Release both short screws 2.65 before guard withdrawal.,HOLD
+Station,Throat,cut,8.75,75.0,85.1,62.5,103.2,86.3,0.0,0.0,0.0,0.0,"Enclosing main hood cut, inside corner R0.70. Verify local return edges on Station.step.gz.",HOLD
+Station,Lock ears,cut,24.4,70.95,85.1,43.85,107.25,86.3,0.0,0.0,0.0,0.0,"Overlapping hand slot, inside corner R0.62.",HOLD
+Station,Release,cut,67.6,85.8,85.1,76.4,92.4,86.3,0.0,0.0,0.0,0.0,"Insulated release access, inside corner R1.25.",HOLD
+Station,Release tool,motion,69.6270929,87.85,80.9880776,80.3241169,90.35,112.5447516,-0.258819,0.0,-0.9659258,0.98358,"Diameter 2.50 access shaft, lever travel to 10 degrees. Trial allowance.",HOLD

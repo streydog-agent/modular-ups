@@ -8,6 +8,7 @@ from datums import BOOT,BOOT_HEIGHT,PITCH_UP,BATTERY,MF_HEIGHT,THERMAL,boot_poin
 from connectors import power,micro
 from solid import *
 from radii import Bend
+from keeper import captive
 
 
 C=cos(radians(PITCH_UP))
@@ -36,21 +37,21 @@ def feeds():
     return m,table
 
 
-def moving():
+def moving(release=0.):
     m=Model('Plug','Moving boot')
     contacts(m,True)
     body=block(-22.15,75.4,-17.9,-.15,102.8,5.45)
     tools=[]
     for y,z in BATTERY:
         tools.extend((block(-20.65,y-4.08,-4.45,.1,y+4.08,4.45),
-                      cyl(4.55,(-22.35,y,0.),2.1*X)))
+                      cyl(5.55,(-22.35,y,0.),2.1*X)))
     tools.extend([block(-22.35,78.0,-16.9,-5.42,100.2,-8.12),
                   block(-22.35,80.0,-10.,-13.95,98.2,-5.4),
                   block(-5.45,81.045,-16.055,-3.4,97.155,-8.945),
                   block(-5.45,79.155,-14.53,-3.4,99.045,-10.47),
                   block(-3.42,78.0,-16.90,.12,100.2,-7.45),
                   block(-3.0,86.9,-8.90,.20,91.3,-6.50),
-                  block(-1.45,87.0,-8.0,.30,91.2,-6.05),
+                  block(-1.60,87.0,-8.0,.30,91.2,-5.60),
                   cyl(2.84,(-11.55,77.80,1.2),11.8*X),
                   block(-11.65,99.40,-5.6,.1,102.05,1.85)])
     # Bottom access to thermal break-outs. Side runners hold the removable grip.
@@ -80,10 +81,11 @@ def moving():
           ACCENT,PBT,CUT,'ST-Plug-clamp')
     m.add('Shell','Battery plug • indexed carrier',bore(top,lower),SKIRT,PBT,CUT,
           'ST-Plug-case')
+    captive(m,BASIS,release)
     return m
 
 
-def contacts(m,plug):
+def contacts(m,plug,angle=0.):
     key='JBAT1' if plug else 'JBAT2'
     for i,(y,z) in enumerate(BATTERY):
         power(m,key+'.'+str(i+1),(0.,y,z),-1 if plug else 1,i==0)
@@ -93,18 +95,18 @@ def contacts(m,plug):
             m.add(key+'K'+str(i)+str(j),'PP • keyway retention',nib,ACCENT,
                   'retention compound',FORM,'Boot-nib')
     micro(m,'J110' if plug else 'J102_103',(0.,THERMAL[2],MF_HEIGHT),plug,5,
-          ACTIVE,(X,Z,-Y))
+          ACTIVE,(X,Z,-Y),angle)
 
 
-def fixed():
+def fixed(angle=0.):
     m=Model('Boot','Boot socket')
-    contacts(m,False)
+    contacts(m,False,angle)
     upper=block(.15,75.4,-7.45,22.15,102.8,5.45)
     lower=block(.15,75.4,-17.75,12.65,102.8,-7.40)
     tools=[]
     for y,z in BATTERY:
         tools.extend((block(-.10,y-4.08,-4.45,20.65,y+4.08,4.45),
-                      cyl(4.70,(20.6,y,0.),2.*X)))
+                      cyl(5.55,(20.6,y,0.),2.*X)))
     # Relief around the panel clip ends and rear harness. Housing is caught
     # on both sides of its moulded back rib. Release plunger crosses the gap
     # between the force shells rather than reaching through a jack opening.
@@ -124,7 +126,8 @@ def fixed():
           SHELL,GF,CUT,'ST-Boot-body')
     stem=block(9.56,88.78,-6.08,11.15,89.42,5.65)
     pad=block(7.15,87.35,5.65,13.55,90.85,6.15)
-    m.add('Release','Micro-Fit • insulated lift release',union(stem,pad),
+    drop=1.42*(1.-cos(radians(angle)))+5.54*sin(radians(angle))
+    m.add('Release','Micro-Fit • insulated lift release',shift(union(stem,pad),-drop*Z),
           AMBER,PEEK_BOOT,CUT,'ST-Boot-release',note='Relief between PP housings. Confirm travel.')
     return m
 
