@@ -1,4 +1,8 @@
-# P40 · clock from head to tail
+# P40 · historical clock from head to tail
+
+The calculations and CSV files below cover the central ISO1450 receiver. The full check pairs its retired PCB with [Control from Git at `69f3b0d`](../../electronics/distribution/Assembly/native.py). Run `--check` from a full checkout. The faster `--host` replay uses only stored captures.
+
+**Distributed clock.** The full check also exports fresh Control, Interconnect and Inverter schematics and checks the [Control](../../physical/Control/) and [Inverter](../../physical/Inverter/) boards, [station wires](../../physical/Harness/Cuts.csv), [mates](../../electronics/Interconnect/Mates.csv) and [carrier leads](../../physical/Inverter/Harness.csv). Only the S03 cap connects U1801.9/.10 through S11/S12 to C2/C3 and R1802. Every station receives at THVD1452 U1801.12/.11. R2206 terminates the pair at the inverter. C1 and C4 pass through without a station supply or ground connection. R2207 joins the spare pair at the load end. This checks connectivity only. The following central timing, pin assignments and geometry do not qualify this circuit.
 
 **Study scope.** Apply the [current evidence rule](../../docs/requirements.md#evidence-for-decisions). Historical thresholds, recommendations and pass/fail columns below reproduce the stated trials only. Re-establish limits for the actual parts and operating conditions before making a design decision.
 
