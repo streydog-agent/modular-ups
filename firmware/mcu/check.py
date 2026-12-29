@@ -1,11 +1,12 @@
 """Deterministic offline products only. No flash commands or probe libraries."""
 from pathlib import Path
 from hashlib import sha256
-import csv,io,argparse,tempfile,subprocess
+import csv,io,argparse,tempfile,subprocess,sys
 from struct import pack
 from readback import D, SIZE, HSE, check_image, compare, crc32c
 
-CONTROLS=D.parent/'controls'
+sys.path.insert(0, str(D.parent))
+from arm_fixture import historical
 PREFIX='arm-none-eabi-'
 SOURCE=D.parents[1]/'electronics'
 HEAD=SOURCE/'Supervisor'
@@ -53,16 +54,18 @@ def pins():
         assert parts[r]['Qty']=='0' and all(parts[r][k]=='DNP' for k in ('Instrument','Compact','Expansion'))
     return tables
 
-def compile_image(role,tag):
+def compile_image(role,tag,firmware):
+    source=firmware/'mcu'
+    controls=firmware/'controls'
     with tempfile.TemporaryDirectory() as td:
         t=Path(td)
         (t/'pin_contract.h').write_text(f'#define ROLE {role}\n#define PIN_TAG 0x{tag:08x}u\n'
                                           f'#define HSE_HZ {HSE[role]}u\n')
         cmd=[PREFIX+'gcc','-mcpu=cortex-m4','-mthumb','-mfloat-abi=soft','-std=gnu11','-Os',
              '-Wall','-Wextra','-Werror','-ffreestanding','-fno-builtin','-fno-common','-fno-ident',
-             '-fdata-sections','-ffunction-sections','-nostdlib','-T',D/'memory.ld',
-             '-Wl,--gc-sections,--build-id=none','-I',CONTROLS,'-I',t,D/'boot.c',D/'checks.c',
-             *(CONTROLS/f for f in ('monitor.c','current.c','receive.c')),'-lgcc','-o','review.elf']
+             '-fdata-sections','-ffunction-sections','-nostdlib','-T',source/'memory.ld',
+             '-Wl,--gc-sections,--build-id=none','-I',controls,'-I',t,source/'boot.c',source/'checks.c',
+             *(controls/f for f in ('monitor.c','current.c','receive.c')),'-lgcc','-o','review.elf']
         subprocess.run(cmd,cwd=t,check=True)
         subprocess.run([PREFIX+'objcopy','--gap-fill','0xff','-O','binary','review.elf','candidate'],cwd=t,check=True)
         # The temporary ELF contains a zero placeholder, never distribute it.
@@ -98,6 +101,22 @@ def negative(images,records):
                 results.append(dict(device=r['device'],test=name,result=str(e),authorized_W=0))
     return results
 
+def verify(tables, firmware, expected):
+    from emulate import campaign
+    images, records, traces = [], [], []
+    for role, table in tables.items():
+        tag = crc32c(csvbytes(table))
+        data = compile_image(role, tag, firmware)
+        assert compile_image(role, tag, firmware) == data, f'non-reproducible build for U{role}'
+        images.append(data)
+        records.append(dict(device=f'U{role}', pin_tag=f'{tag:08x}',
+                            bytes=len(data), sha256=sha256(data).hexdigest()))
+        traces.extend(campaign(role, data))
+    assert (D/'Readback.csv').read_bytes() == csvbytes(negative(images,records)), 'readback mismatch'
+    assert (D/expected).read_bytes() == csvbytes(traces), f'{expected} mismatch'
+    print(f'{expected}: two builds per MCU, 26 synthetic readbacks and 36 emulation tests. HOLD.')
+
+
 def main():
     if not __debug__:
         raise SystemExit('assertions required')
@@ -109,19 +128,11 @@ def main():
     if args.host:
         return
 
-    from emulate import campaign
-    images, records, traces = [], [], []
-    for role, table in tables.items():
-        tag = crc32c(csvbytes(table))
-        data = compile_image(role, tag)
-        assert compile_image(role, tag) == data, f'non-reproducible build for U{role}'
-        images.append(data)
-        records.append(dict(device=f'U{role}', pin_tag=f'{tag:08x}',
-                            bytes=len(data), sha256=sha256(data).hexdigest()))
-        traces.extend(campaign(role, data))
-    assert (D/'Readback.csv').read_bytes() == csvbytes(negative(images,records)), 'readback mismatch'
-    assert (D/'Emulation.csv').read_bytes() == csvbytes(traces), 'emulation mismatch'
-    print('PASS two builds per MCU, 26 synthetic readbacks and 36 emulation tests. HOLD.')
+    with tempfile.TemporaryDirectory() as td:
+        archive = historical(Path(td), ['mcu/boot.c', 'mcu/checks.c', 'mcu/memory.ld'],
+                             ['mcu/Pins.csv', 'mcu/Readback.csv', 'mcu/Emulation.csv'])
+        verify(tables, archive, 'Emulation.csv')
+    verify(tables, D.parent, 'PathEmulation.csv')
 
 
 if __name__ == '__main__':

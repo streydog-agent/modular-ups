@@ -1,0 +1,37 @@
+device,case,state,selftest_mask,instructions,low_water_bytes_below_SP,SRAM_writes,peripheral_writes,authorized_W
+U701,reset,HOLD,0xff,417135,2992,14130,0,0
+U701,wrong die,1,0x0,275,8,70,0,0
+U701,wrong flash,1,0x0,278,8,70,0,0
+U701,wrong package,1,0x0,280,8,70,0,0
+U701,no UID,2,0x0,287,8,70,0,0
+U701,alternate boot,3,0x0,300,8,70,0,0
+U701,PG10 becomes GPIO,3,0x0,300,8,70,0,0
+U701,PB8 bypassed,3,0x0,300,8,70,0,0
+U701,hardware IWDG,3,0x0,300,8,70,0,0
+U701,BOR mismatch,3,0x0,300,8,70,0,0
+U701,IWDG,4,0x0,303,8,70,0,0
+U701,WWDG,4,0x0,303,8,70,0,0
+U701,nonreset clock,5,0x0,307,8,70,0,0
+U701,wrong role,6,0x0,319,8,70,0,0
+U701,stale pin contract,6,0x0,323,8,70,0,0
+U701,nonzero profile,6,0x0,332,8,70,0,0
+U701,bad CRC,7,0x0,336414,20,74,0,0
+U701,exception,10,unread,8,8,4,0,0
+U2202,reset,HOLD,0xff,417912,2992,14130,0,0
+U2202,wrong die,1,0x0,275,8,70,0,0
+U2202,wrong flash,1,0x0,278,8,70,0,0
+U2202,wrong package,1,0x0,280,8,70,0,0
+U2202,no UID,2,0x0,287,8,70,0,0
+U2202,alternate boot,3,0x0,300,8,70,0,0
+U2202,PG10 becomes GPIO,3,0x0,300,8,70,0,0
+U2202,PB8 bypassed,3,0x0,300,8,70,0,0
+U2202,hardware IWDG,3,0x0,300,8,70,0,0
+U2202,BOR mismatch,3,0x0,300,8,70,0,0
+U2202,IWDG,4,0x0,303,8,70,0,0
+U2202,WWDG,4,0x0,303,8,70,0,0
+U2202,nonreset clock,5,0x0,307,8,70,0,0
+U2202,wrong role,6,0x0,319,8,70,0,0
+U2202,stale pin contract,6,0x0,323,8,70,0,0
+U2202,nonzero profile,6,0x0,333,8,70,0,0
+U2202,bad CRC,7,0x0,337191,20,74,0,0
+U2202,exception,10,unread,8,8,4,0,0

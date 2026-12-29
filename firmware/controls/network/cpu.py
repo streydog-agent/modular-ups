@@ -45,10 +45,11 @@ def headers(work):
             out.write('};\n')
 
 
-def campaign(work, host):
+def campaign(work, host, network=HERE):
     headers(work)
-    opts = ['-std=c11','-Wall','-Wextra','-Werror','-O2','-I',HERE.parent,'-I',work,
-            HERE/'receipt.c',HERE/'exercise.c',HERE.parent/'current.c',HERE.parent/'receive.c',HERE.parent/'monitor.c']
+    source = network.parent
+    opts = ['-std=c11','-Wall','-Wextra','-Werror','-O2','-I',source,'-I',work,
+            network/'receipt.c',network/'exercise.c',source/'current.c',source/'receive.c',source/'monitor.c']
     subprocess.run(['gcc','-DHOST','-fsanitize=undefined','-fno-sanitize-recover',*opts,'-o',work/'review'],check=True,cwd=work)
     subprocess.run([work/'review'],check=True,cwd=work)
     if host:

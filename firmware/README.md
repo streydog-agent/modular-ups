@@ -27,7 +27,7 @@ sh firmware/verify.sh
 
 The full replay also reads the native Control, Power, Supervisor, SharedStation and ClockHead projects, checks the [probe coordinates](mcu/Access.csv), generates a discrete model from the actual pads, simulates launches, 18 fault incidents and a separate two-leg observer, and checks logic size and inhibited defaults. It runs Cortex-M4 network fixtures and 324 transfer cases with the [plant model](../verification/outer-loop/README.md). To isolate either area, use `python3 -B firmware/sync/check.py --check` or `python3 -B firmware/controls/network/check.py --check`.
 
-Use the versions in [Tools.csv](Tools.csv) for reproducible comparisons.
+Use the versions in [Tools.csv](Tools.csv) and a full Git checkout for the native replay. The [Arm fixture](arm_fixture.py) retrieves only the historical C, headers and linker script needed for each test at `ed542db` and verifies the original records byte for byte. It then tests the working sources under the same flags. The portable check needs no Git history.
 
 * Install KiCad CLI and matching `pcbnew` 9.0.2. The default interpreter for KiCad is `/usr/bin/python3`. Set `KICAD_PYTHON` to use an alternative interpreter with matching bindings.
 * Put `arm-none-eabi-gcc`, `arm-none-eabi-objcopy`, `iverilog`, `vvp`, Yosys and ABC on `PATH`. Use Icarus 12 and Yosys 0.52 with its data files. Set `IVL_PATH` only for an unpacked Icarus installation that needs an explicit module path.
@@ -35,7 +35,9 @@ Use the versions in [Tools.csv](Tools.csv) for reproducible comparisons.
 
 ## MCU boundary
 
-The [MCU check](mcu/check.py) builds each inhibited diagnostic twice in separate temporary directories and compares the bytes. It checks the descriptor, vectors, CRC and synthetic readbacks, then runs 36 instruction-level tests. No programming image is stored in the tree. There is no probe interface or hardware readback.
+The [MCU check](mcu/check.py) builds each inhibited diagnostic twice in separate temporary directories and compares the bytes. Each revision must match all 26 synthetic readbacks and 36 instruction-level tests. No programming image is stored in the tree. There is no probe interface or hardware readback.
+
+The [historical traces](mcu/Emulation.csv) reproduce on `ed542db`. The [PathSpec traces](mcu/PathEmulation.csv) include the configurable path checks introduced in `1b61712`. On reset, U701 increases from 391,815 to 417,135 instructions and U2202 from 392,125 to 417,912. Each diagnostic grows by 120 bytes. The stack low-water mark moves from 2,384 to 2,992 bytes below SP. The bad CRC runs also take longer. All other recorded fault traces and all exit states agree. See the separate [network preparation comparison](controls/network/README.md#pathspec-comparison). Neither fixture runs the distributed watchdog service loop or demonstrates real-time operation.
 
 Control U701 and Supervisor U2202 use the same diagnostics with separate 64-pin contracts. Each test uses the internal 16 MHz clock assumption, checks the simulated identity and reset registers, and writes only to a mailbox and the stack. Each exit records zero permitted watts. The emulator checks for unexpected writes. A passing result cannot establish silicon timing, isolation, independent shutdown or calibration.
 

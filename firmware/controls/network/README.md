@@ -95,6 +95,20 @@ Use unit prescalers. Entries count actual quanta, before register encoding. Chec
 
 [Processor](Processor.csv) counts instructions and RAM writes in isolated successful C paths. The Arm GNU build totals 10,440 bytes of text and constants including fixtures and 4 KiB CRC tables. The six-station preparatory path includes constructing evidence, cold enrollment and the upper-vector check. It executes 26,885 instructions and reaches 2,968 stack bytes. A 350 µs window at 160 MHz permits 2.083 cycles per instruction on average. Head encoding takes 906 instructions, 188 stack bytes, permitting 2.649 cycles per instruction within 20 µs at 120 MHz. Edge verification takes 888 instructions, 132 stack bytes, permitting 4.324 within 24 µs at 160 MHz. There are no peripheral writes. These counts exclude ISR entry, bus loading, register ownership, actual data acquisition and the estimator. The latter has only 4,560 head cycles in 38 µs. Port and measure bounded arithmetic in #17, including all interrupts, flash stalls, DMA competition, cache state, invalid inputs and fail paths. Time out asynchronously on any overrun. No worst-case execution guarantee follows.
 
+### PathSpec comparison
+
+Use a full Git checkout for the Arm run. The [replay helper](../../arm_fixture.py) reads the original inputs at `ed542db`. The check rejects any change to [Processor](Processor.csv) and requires its nine rows to reproduce. The current receiver also checks path limits in [current.c](../current.c) and agreement across the roster in [receive.c](../receive.c). These changes from `1b61712` explain why the old preparation counts fail against today's source even with the recorded tools.
+
+The [PathSpec run](PathProcessor.csv) must match all nine measured rows using the same compiler, emulated core and vectors. Text and constants increase to 10,620 bytes. Preparation reaches 3,688 stack bytes, up 720. Head and edge trials are identical. The last column divides the historical 56,000-cycle allowance by the new instruction count.
+
+| Stations | Old preparation | New preparation | Maximum mean cycles per instruction |
+|---:|---:|---:|---:|
+| 3 | 16,912 | 23,731 | 2.360 |
+| 4 | 20,226 | 28,816 | 1.943 |
+| 6 | 26,885 | 39,017 | 1.435 |
+
+For example, at an assumed two cycles per instruction and 160 MHz, three take 296.6 µs and four take 360.2 µs. Four already exceed the 350 µs trial window before interrupts. The emulator does not measure cycles. None of these fixtures services the distributed progress watchdog, and four or six stations remain disabled. Require timing, stack and loss-of-progress evidence on the actual target before any operating decision.
+
 ## Transfer, loss and AC
 
 [Age](Age.csv) separates sample age at compare from the next PWM update. CH0 and CH2 maximum digital ages through the next PWM are 593.051 and 568.051 µs. Adding nominal low-frequency input lag gives **699.627 and 674.627 µs**. An asynchronous event can also wait nearly another millisecond for a control calculation. The 600 µs assignment bounds only aligned acquisition through the digital update. [#50](../../../verification/outer-loop/README.md) charges the analog lag, lookback, RC and winding dynamics separately. No 600 µs physical reaction guarantee follows.
