@@ -2,6 +2,10 @@
 
 **Engineering study · HOLD.** Scope starts at the fixed JBAT2, J102 and J103 contacts. One copy per station. Preserve the circuit at `7abdb79`. No sourcing, fabrication, programming or live work is authorized. The [assembly handoff](Handoff.md) covers the installed station loom, provisional joint geometry and stationary fixture changes. The nominal cut list is for mechanical review only.
 
+| Assembly | Electrical boundary | Fit evidence |
+| --- | --- | --- |
+| [Station loom STEP](Exchange/Harness.step.gz) • [635 items](Exchange/Parts.csv) | [129 cuts](Cuts.csv) • [105 isolated groups](Continuity.csv) | [Attachment faces](Transfer.csv) • [Clearance pairs](Static.csv) |
+
 ## Station interface
 
 [The change table](StationChanges.csv) identifies all 14 trial solids in the [Station exchange](../Station/Exchange/StationParts.csv) at `77bcf27`. [Trial](Trial.csv) records STEP SHA256, exact body keys, volumes and outer limits. No electronics, contact positions or housing files change here. The coordinates use the Station frame, in mm.
@@ -37,4 +41,6 @@ export PYTHONPATH="$PWD:$PWD/../Station:/usr/lib/freecad/lib:/usr/share/freecad/
 /usr/bin/python3 -B ledger.py
 /usr/bin/python3 -B paircheck.py
 /usr/bin/python3 -B kitstep.py
+/usr/bin/python3 -B interfacefit.py
+/usr/bin/python3 -B contacts.py
 ```
