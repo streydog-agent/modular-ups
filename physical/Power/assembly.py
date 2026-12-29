@@ -78,5 +78,17 @@ def csv_exports(d, directory):
                                    *xy(p.GetPosition()), round(c-a,6), round(e-b,6)])
 
 
+    from legend import pair_text
+    with (directory/'Pairs.csv').open('w') as stream:
+        w=csv.writer(stream,lineterminator='\n')
+        w.writerow(['Index','Front_mark',*PAIRING[0].keys(),'X_mm','Y_mm','Width_mm','Height_mm'])
+        for i,row in enumerate(PAIRING,1):
+            label=row['Power']
+            p=d.pads[label][0]
+            assert d.n(label)==row['Net_P']
+            l,t,r,b=bounds(p.GetBoundingBox())
+            w.writerow([f'{i:02}',pair_text(i),*row.values(),*d.point(label),round(r-l,4),round(b-t,4)])
+
+
 if __name__ == '__main__':
     csv_exports(Layout(pcb.LoadBoard(str(HERE / 'Power.kicad_pcb'))), HERE)

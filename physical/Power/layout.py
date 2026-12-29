@@ -5,7 +5,7 @@ from tempfile import TemporaryDirectory
 
 from board import *
 from assembly import csv_exports
-import packages, stack
+import packages, stack, legend
 import placement, sense, gate, plates, floating, drivers, analog, signals, voltage, legs, supplies
 from project import create_project
 from quality import measure
@@ -152,6 +152,7 @@ def process(work,args):
         else:
             shutil.copyfile(HERE/'Tracks.csv',work/'Tracks.csv')
         install_signals(d,work/'Tracks.csv')
+        legend.install(d)
         refill(d,target)
     design=json.loads((folder/PROJECT[1]).read_text())['board']['design_settings']
     assert not design['drc_exclusions'] and 'ignore' not in design['rule_severities'].values()
@@ -175,7 +176,8 @@ def process(work,args):
     assert metrics['overall']['ring_to_mask_below_020']==0
     (work/'quality.json').write_text(json.dumps(metrics,indent=2)+'\n')
     csv_exports(d,work)
-    schedules=('Assembly.csv','Terminals.csv')
+    legend.index(d,work)
+    schedules=('Assembly.csv','Terminals.csv','Pairs.csv','Polarity.csv')
     if args.check:
         for name in schedules:
             assert (work/name).read_bytes()==(HERE/name).read_bytes(),name
