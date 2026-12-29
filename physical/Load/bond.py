@@ -1,6 +1,7 @@
 """Guarded breaker PE shelf. One uncut conductor, two dedicated studs."""
 from branch_leads import *
 from sheet import Plate,Metal
+import solistrand as te
 
 SHELF_Z=64.18
 SHELF_T=1.0
@@ -10,15 +11,11 @@ STUD2=V(-380.7,PEY,LEVEL)
 TAP_X=EARTH_X[0]
 TAP_START=TAP_X-4.70
 TAP_Z=PE_UPPER
-LUG_T=.06*25.4
-LUG_B=.38*25.4
-LUG_W=.38*25.4
-LUG_L=1.07*25.4
-LUG_PAD=LUG_W/2
-LUG_END=STUD1+V(LUG_L-LUG_PAD,0,2.9)
-LUG_STRIP=25.4*7/16
+LUG_T=te.CODES['No10'][2]
+LUG_END=STUD1+(te.END+te.RELIEF)*X+te.AXIS*Z
+LUG_STRIP=te.STRIP
 LUG_CORE=2.36
-FEED_OD=3.50
+FEED_OD=3.023
 EARS=[V(x,64.45,SHELF_Z) for x in (-391.35,-377.6)]
 
 def shelf(m):
@@ -78,21 +75,8 @@ def groundtee(m):
     stud(m,'PEClamp',STUD2,5.,3.)
 
 def terminal(m):
-    # The original order code cannot be substantiated. The code lug here
-    # is a physical candidate pending confirmation of the strand class.
-    axis=LUG_END
-    tab=union(cyl(LUG_W,STUD1,LUG_T*Z),
-              xy(*STUD1,10.3,LUG_W/2,LUG_T),
-              xy(*STUD1,10.3,-LUG_W/2,LUG_T))
-    tab=bore(tab,cyl(5.4,STUD1-.1*Z,(LUG_T+.2)*Z))
-    barrel=ring(5.8,2.56,axis,-LUG_STRIP*X)
-    bridge=block(STUD1.x+8.4,STUD1.y-2.65,STUD1.z,
-                 axis.x-LUG_STRIP+.01,STUD1.y+2.65,axis.z+1.45)
-    barrel=bore(barrel,cyl(2.,axis-8.6*X+Z,2.4*Z))
-    lug=bore(union(tab,bridge,barrel),cyl(2.56,axis+.1*X,-(LUG_STRIP+.1)*X))
-    m.add('PE90001','No.10 · 12 AWG chassis lead',lug,TIN,
-          'tin-plated Cu',PURCHASE,'LCA10-10-L',origin=SADDLE,
-          note='Class B/C chart only. Do not order pending approved flexible termination.')
+    axis=te.terminal(m,'PE90001','No10',STUD1,X,Z)
+    assert (axis-LUG_END).Length<1e-6
     stud(m,'PERing',STUD1,4.83,LUG_T)
 
 def bond():

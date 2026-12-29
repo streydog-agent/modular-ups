@@ -15,13 +15,13 @@ def touch(m,shape,eps=.00001):
 def unlocked():
     f=guard()
     p=f.items['GatePin']
-    p.shape=shift(p.shape,1.7*Z)
+    p.shape=shift(p.shape,-1.8*Z)
     return f
 
 def gatecheck():
     f=unlocked()
     assert not deep(f)[1]
-    shank=cyl(4.5,(PIN_X,PIVOT.y,PIVOT.z+5.4),75*Z)
+    shank=cyl(1.80,(PIN_X,PIVOT.y,PIVOT.z-8.81),-32*Z)
     assert not touch(f,shank)
     for d in (0.,1.,4.,7.,8.5):
         a=gate(d)

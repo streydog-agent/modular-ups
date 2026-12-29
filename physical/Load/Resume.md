@@ -1,5 +1,7 @@
 # Load-end checkpoint
 
+**Wiring checkpoint.** The [19 physical singles](Wiring.md), revised lug and captive lower dog are now modelled. Replay `/usr/bin/python3 -B physical/Load/control.py --fit` and `/usr/bin/python3 -B physical/Load/mouth_fit.py`. The case-facing exchange remains at 6cf9337 pending the shell, isolation and complete fit revision. Preserve its prism and bearing locations. Integration and qualification remain on HOLD.
+
 [Occupied case handoff](Pack.md) · [Checked source snapshot](Basis.csv) · [Dimensional sources](Sources.csv) · [Connector order holds](Changes.csv) · [Circuit and safety holds](../../docs/Signoff.csv)
 
 **Objective.** Complete the removable load design for [119](https://github.com/streydog-agent/modular-ups/issues/119), [121](https://github.com/streydog-agent/modular-ups/issues/121) and [125](https://github.com/streydog-agent/modular-ups/issues/125). Offline physical work resumed from d31ae1f. All zero-unit, zero-joule and no-external-action limits continue.

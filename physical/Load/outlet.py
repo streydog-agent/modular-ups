@@ -35,19 +35,30 @@ def guard():
         panel=bore(panel,cs(3.4,6.8,p-.01*X,7.*X))
         m.add('FaceBolt'+str(i),'Guard anchor M3',screw(3.,p+.08*X,12.*X,
               flat=True,head=6.,hexsize=2.),STEEL,SS,PURCHASE,'DIN 7991 M3 x 12')
+    # Bottom-attached wire retainer. Both thread seats end below the
+    # face bolts. Tap in one jig with the backstop, before final insertion.
+    for y in (185.9,190.5):
+        panel=bore(panel,cyl(2.,(-313.5,y,20.94),3.75*Z))
     m.add('ACShield','Unused port closure and press guide',panel,SKIRT,GF,CUT,'LD-47')
     # The slider cannot come off the front. The rear is closed by the
     # fixed insulating face after the retained stem has been inserted.
     tube=cyl(7.30,PIVOT+SHELL_CAP*X,(LIP-SHELL_CAP)*X)
-    index=V(PIN_X,PIVOT.y,PIVOT.z+3.65)
+    index=V(PIN_X,PIVOT.y,PIVOT.z)
+    # Hold the dog by a pressed and staked insulating washer. Upper
+    # boss clearance fails against the packed right angle cap.
+    tube=union(tube,cyl(4.60,index-2.70*Z,-6.80*Z))
     tube=bore(tube,cyl(3.2,PIVOT+(SHELL_CAP-.1)*X,18.*X),
-              cyl(5.15,PIVOT-326.4*X,12.*X),cyl(2.5,index+.2*Z,-3.25*Z))
+              cyl(5.15,PIVOT-326.4*X,12.*X),cyl(2.5,index,-9.60*Z),
+              cyl(3.55,index-5.25*Z,-4.40*Z))
     m.add('SlideGuide','Shouldered pivot tube',tube,SKIRT,BUSH,CUT,'LD-48',
           note='Fixed to guard after inserting captive stem')
-    pin=union(cyl(2.5,index,-1.95*Z),cyl(1.5,index-1.90*Z,-1.30*Z))
-    pin=bore(pin,regular(1.30,index+.01*Z,-1.22*Z))
+    pin=union(cyl(3.30,index-7.*Z,1.75*Z),cyl(2.5,index-5.25*Z,3.5*Z),
+              cyl(1.5,index-1.75*Z,1.30*Z))
+    pin=bore(pin,regular(1.50,index-7.01*Z,1.22*Z))
     m.add('GatePin','Retained 1.5 dog point',pin,TIN,SS,TURN,'LD-49',
-          role='index',note='M2.5 captive set screw. Withdraw 1.70 toward positive Z to unlock')
+          role='index',note='M2.5 x .45. Retract four turns 1.80 toward negative Z to unlock.')
+    m.add('GateEye','Staked collar',ring(3.55,2.05,index-8.88*Z,-.62*Z),SKIRT,BUSH,
+          TURN,'LD-49R',note='Retainer shoulder. Install after the screw.')
     return m
 
 def pivot():

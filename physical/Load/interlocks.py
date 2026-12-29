@@ -22,6 +22,7 @@ STEM=9.
 
 def body():
     """One-conduit 1BF. Unused 21 and 22 remain internal."""
+    from keyswitch import hatch,lugs
     m=Model('Switch')
     # 31.5 depth near cover. Lower pad positions are optional locating studs.
     shell=union(lever_plate(-15.5,32.,0.,31.,64.,30.,1.1),
@@ -37,7 +38,11 @@ def body():
     head=lever_plate(-15.1,0,0,30.2,32,30.6,.8)
     head=bore(head,block(-10.1,5.3,2.5,10.1,9.7,31.5),
               block(-9.8,15.5,30.0,9.8,25.5,31.))
+    shell,lid=hatch(shell)
     m.add('Shell','D4NS-1BF · 2 NC body',shell,BLACK,'Omron resin',PURCHASE,'D4NS-1BF',origin=SWITCH_SOURCE)
+    m.add('Lid','D4NS-1BF · access lid',lid,BLACK,'Omron resin',PURCHASE,
+          'Included with D4NS-1BF',origin=SWITCH_SOURCE)
+    lugs(m)
     m.add('Head','Front keyway · blind upper entry',head,RED,'Omron resin',PURCHASE,'Included with body',origin=SWITCH_SOURCE)
     m.add('Code','Contact schedule · 11/12 used',lever_plate(-9.8,51,31.50,19.6,33,.10,.7),
           WHITE,'marking',PURCHASE,'Included with body',origin=SWITCH_SOURCE)
@@ -97,7 +102,12 @@ def actuators():
         arm=bore(arm,cyl(4,(-13.25,75.9,z),7.*Y))
     for z in (11,27):
         p=V(-2.5,145,z)
-        arm=bore(arm,cs(3.3,6.75,p-.05*X,4*X))
+        eye=V(-12.75,145,z)
+        # Insert both screws from outside. Stake the two keepers
+        # into the far wall after checking for a full free stroke.
+        arm=bore(arm,cs(3.3,6.75,p-.05*X,4*X),cyl(6.50,eye-.1*X,5.2*X))
+        m.add('SeatEye'+str(z),'Hex access and captive keeper',ring(6.5,3.80,eye,7.15*X),
+              STEEL,SS,TURN,'LD-02R',role='transfer')
         m.add('SeatBolt'+str(z),'Transfer bolt for S01 A',
               screw(3,p+.07*X,6*X,flat=True,head=6,hexsize=2),STEEL,
               SS,PURCHASE,'DIN 7991 M3 x 6',role='transfer')

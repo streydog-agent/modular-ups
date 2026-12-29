@@ -83,7 +83,7 @@ def marks():
     push('PE90001','Separate 12 AWG green/yellow',a.length,'mm','finished arc',
          'Frame clamp tip through ring barrel','Grade and dynamic acceptance open')
     push('PE90001','Ring end strip',LUG_STRIP,'mm','conditional manufacturer',
-         'LCA10-10-L','CT-1570 12–10 ×1 only for approved stranding')
+         'TE 33457','49935 12–10 once. 6.35–7.14 per 408-1542 U. Gauge 65/30')
     push('INV90001.FG','Frame clamp strip',SLEEVE,'mm','trial',
          'OEM side','Confirm direct Cu clamping and torque at actual FG')
     return out

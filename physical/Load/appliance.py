@@ -154,9 +154,9 @@ def dc(m):
     for name,p in POLES.items():
         add_oem(m,name,'DC '+name+' captive pad',
                 block(DCX+2.,p.y-5.75,p.z-8.,p.x,p.y+5.75,p.z+8.),TIN)
-        q=p+1.1*X
+        q=p+.99*X
         add_oem(m,name+'_Bolt','Factory fastener · gauge M5',
-                screw(5.,q,-1.1*X,head=9.6,h=3.65,hexsize=3.),STEEL)
+                screw(5.,q,-.99*X,head=9.6,h=3.65,hexsize=3.),STEEL)
     seat=block(DCX,FG.y-6.5,6.3,FG.x,FG.y+6.5,20.3)
     # Re-index the periodic B-rep seams only. Default seam at the meeting
     # of both perpendicular bores fails the OCCT STEP argument check.
@@ -174,18 +174,25 @@ def remote(m):
     """Retain the complete JST XH plug on the isolated two-pin input."""
     # XHP-2 nominal outline and terminal pitch. The mating header can be
     # an equivalent per MEAN WELL. Keep a separate retention arm.
-    area=block(RC_X,RC_Y-2.75,RC_Z-3.75,ACX+4.7,RC_Y+2.75,RC_Z+3.75)
+    # XHP-2: 7.75 long, B5.7, C7.3. Leave the installation reach
+    # unmodified. Full C width reserved even between the two lock ears.
+    area=block(RC_X,RC_Y-2.85,RC_Z-3.65,RC_X+7.75,RC_Y+2.85,RC_Z+3.65)
     for z in (RC_Z-1.25,RC_Z+1.25):
-        area=bore(area,cyl(1.62,(RC_X-.2,RC_Y,z),4*X))
+        area=bore(area,block(RC_X-.2,RC_Y-1.22,z-1.,RC_X+8.,RC_Y+1.22,z+1.))
     add_oem(m,'RC','RC header · floating dry input',
-            bore(block(ACX+3.9,RC_Y-2.925,RC_Z-3.8,ACX+10.9,RC_Y+2.925,RC_Z+3.8),
-                 block(ACX+3.7,RC_Y-3.4,RC_Z-3.85,ACX+4.7,RC_Y+3.4,RC_Z+3.85)),WHITE)
+            block(RC_X+7.75,RC_Y-2.925,RC_Z-3.8,ACX+10.9,RC_Y+2.925,RC_Z+3.8),WHITE)
     m.add('J402','RC mating plug · inspect lock',area,WHITE,NYLON,PURCHASE,
           'XHP-2',origin='NTS-450-SPEC p6')
     for k,sign in enumerate((1,-1),1):
-        m.add('J402_'+str(k),'J402.'+str(k),ring(1.6,1.16,
-              (RC_X+.1,RC_Y,RC_Z+sign*1.25),3.55*X),
+        z=RC_Z+sign*1.25
+        pin=V(RC_X+.12,RC_Y,z)
+        crimp=bore(block(pin.x,RC_Y-1.20,z-.975,pin.x+6.5,RC_Y+1.20,z+.975),
+                   cyl(1.2,pin-.2*X,.88*X),cyl(.69,pin+.61*X,2.31*X),
+                   block(pin.x+3.17,RC_Y-.335,z-.335,pin.x+6.6,RC_Y+.335,z+.335))
+        m.add('J402_'+str(k),'J402.'+str(k),crimp,
               TIN,'tin plated',PURCHASE,'SXH-001T-P0.6')
+        add_oem(m,'RemotePin'+str(k),'RC contact '+str(k),
+                block(pin.x+3.32,RC_Y-.32,z-.32,RC_X+7.75,RC_Y+.32,z+.32),TIN)
 
 @lru_cache(None)
 def oem():

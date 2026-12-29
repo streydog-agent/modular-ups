@@ -8,6 +8,18 @@ FEC=V(-79.50,64.5,74)
 STOP=V(-78.35,100.75,39.)
 CANOPY='Control deck'
 SUPPORT='Dock hardware'
+REAR=STOP.y+36.50
+MOUTH=REAR-8.72
+
+def ports():
+    """ZBE102. Same exit trial as ST stop. One NC only behind the metal collar."""
+    co=cos(radians(10))
+    si=sin(radians(10))
+    for pin,h,sign in ((11,15.70,1.),(12,-16.30,-1.)):
+        p=V(STOP.x,MOUTH,STOP.z+h)
+        t=si*Y+sign*co*Z
+        normal=co*Y-sign*si*Z
+        yield pin,p,t,p-t*6.05+normal*3.50,normal
 
 def stop():
     """Metal XB4 collar with the single ZBE102 in the centre seat."""
@@ -27,18 +39,24 @@ def stop():
                  cyl(27,(0,0,-18.),8.1*Z))
     m.add('S9150_Collar','Metal fixing collar',bore(collar,cyl(22.2,(0,0,-18.1),17.*Z)),
           TIN,'die casting',PURCHASE,'ZB4BZ009',origin='ZBE102 p5')
-    block1=lever_plate(-5,-16,-36.5,10,32,18.5,1.)
-    for d in (-1,1):
-        block1=bore(block1,cyl(2.6,(0,17*d,-28.5),-9*d*Y),cyl(5.2,(0,d*11,-37),6*Z))
-        m.add('S9150_T'+str(11 if d>0 else 12),'Operator clamp screw',
-              cyl(5,(0,d*11,-31),-3.*Z),BRASS,'alloy',PURCHASE,'Included with ZBE102')
-    m.add('S9150','ZBE102 · one NC block',block1,BLACK,'contact block',PURCHASE,
-          'ZBE102',origin='ZBE102 p5')
-    return Model('Operator').merge(m,basis=(STOP,X,Z,-Y))
+    a=Model('Operator').merge(m,basis=(STOP,X,Z,-Y))
+    base=prism([(STOP.x-4.90,REAR+d,STOP.z+h) for d,h in (
+        (0.,-14.8),(0.,14.2),(-4.12,15.7),(-14.,15.7),(-18.50,13.8),
+        (-18.50,-12.8),(-9.987,-16.30),(-4.12,-16.30))],9.80*X)
+    for n,p,t,q,w in ports():
+        base=bore(base,cyl(3.75,p+.25*t,-8.70*t),cyl(6.10,q-.02*w,6.8*w))
+        slot=bore(cyl(5.52,q,1.1*w),
+                  orient(block(-3.,-.45,0.,3.,.45,1.),q+.45*w,X,w.cross(X),w))
+        a.add('S9150_T'+str(n),'NC clamp · PZ1 or blade 4',slot,
+              TIN,SS,PURCHASE,'Included with ZBE102')
+    a.add('S9150','ZBE102 · one NC block',base,BLACK,'contact block',PURCHASE,
+          'ZBE102',origin='ZBE102 p5',note='Confirm actual port pitch and orientation installed.')
+    return a
 
 def fuse(draw=0.):
     return Model('Fuse').merge(fecsocket('2101',panel_t=1.5,draw=draw,
-                          fuse='0314020.MXP'),v=FEC,note='F2101 gauge sample. Selection on HOLD')
+                          fuse='0314020.MXP'),basis=(FEC,-X,Y,-Z),
+                          note='F2101 gauge sample, keyed flat to +X. Selection on HOLD')
 
 def deck():
     m=Model('Dock fittings',CANOPY)
@@ -46,7 +64,7 @@ def deck():
     ringpanel=bore(ringpanel,cyl(22.5,STOP-Y,3.*Y))
     m.add('OperatorPanel','Recessed 22.5 punched deck',ringpanel,AL,CASE,LASER,'LD-11')
     front=lever_plate(-96.,64.5,60.,33.,1.5,25.8,2.,Y)
-    front=bore(front,shift(fechole(1.5),FEC))
+    front=bore(front,orient(fechole(1.5),FEC,-X,Y,-Z))
     m.add('FusePanel','Service panel · FEC single flat',front,AL,CASE,LASER,'LD-12')
     return m
 

@@ -6,7 +6,7 @@ from cord import OEM_MOVE
 
 FEED_Y=61.75
 FEED_Z=4.50
-FRAMESRC='12 AWG Cu PE · Class C or approved flex crimp required'
+FRAMESRC='Alpha 6718 MPPE · 12 AWG Cu PE'
 R_ENT=V(FG.x+1.50,FEED_Y,FEED_Z)
 R_ENTRY=hypot(FG.y-FEED_Y,FG.z-FEED_Z)*.5
 COLD_RETURN=16.85
@@ -51,7 +51,7 @@ def earth(packed):
     m=Model('OEM frame',EARTH)
     arc=folded() if packed else free()
     wire(m,'FG','PE_HEAD',arc,FEED_OD,'3B9A60',FRAMESRC,
-         'Panduit GRCB15 p68 + NTS chassis gauge',FRAME_WIRE,role='bond')
+         'TE 33457 G4 + NTS chassis gauge',FRAME_WIRE,role='bond')
     bare(m,'FG',arc.start,X,SLEEVE,LUG_CORE,FEED_OD)
     bare(m,'FG',arc.pos,X,LUG_STRIP,LUG_CORE,FEED_OD)
     return m
