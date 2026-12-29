@@ -14,7 +14,7 @@
 
 ## Restart inputs after the OVPA change
 
-[Updated pin checks](sensing.py) cover both versions of Control and the current Power sheet. Only U501 and C514 touch SS_D. A low at J574 can clear U612B through J674, U1807 and U617. Native overvoltage does not guarantee that low. The [restart cases](../../../electronics/Power/README.md#restart-behavior) reproduce an unobserved retry and a stale PWM request after re-arming. R502 measures export after D504. Loss of measured current can be useful under established load, but it does not identify OVPA uniquely.
+[Updated pin checks](sensing.py) cover both versions of Control and the current Power sheet. Only U501 and C514 touch SS_D. A low at J574 can clear U612B through J674, U1807 and U617. Native overvoltage does not guarantee that low. The [restart cases](https://github.com/streydog-agent/modular-ups/blob/b539b03/electronics/Power/README.md#restart-behavior) reproduce an unobserved retry and a stale PWM request after re-arming. R502 measures export after D504. Loss of measured current can be useful under established load, but it does not identify OVPA uniquely.
 
 ## Observations and omissions
 

@@ -18,7 +18,7 @@ def screen():
     # injection, phase current, ESR jump or sudden reconnection in this trial.
     for name, cap in [('intact', 626.32), ('C502_open', 68.72)]:
         charge = cap * .1 * typ  # µC
-        yield 'decay_' + name, charge / 100, charge / 1, 'ms', '100 to 1 mA net drain, typical hysteresis only'
+        yield 'decay_' + name, charge / 100, charge / 1, 'ms', 'Legacy reduced-cap trial, 100 to 1 mA, typical hysteresis'
     # C514 initial tolerance, ISS and SS thresholds typical only.
     ss = 22 * (1 - .23) / .025
     yield 'SS_to_PWM', .9 * ss, 1.1 * ss, 'us', '0.23 to 1 V with 25 µA, 22 nF ±10%, after release'
@@ -26,7 +26,7 @@ def screen():
     sense = (4.65 * .98, 4.65 * 1.02)
     yield 'SENSE_fall', *sense, 'V', 'TPS3808G50 full-temperature threshold'
     yield '5V_fall', *(100 * log(5/v) for v in reversed(sense)), 'us', 'Historical R7810 and C7807 only. C1 has other loads and caps'
-    yield 'C1_5V_fall', *(1800 * log(5/v) for v in reversed(sense)), 'us', 'R7810 and 1.8 uF nominal direct. No load, tolerance, peer rail or backfeed'
+    yield 'C1_5V_fall', *(1500 * log(5/v) for v in reversed(sense)), 'us', 'R7810 and 1.5 uF nominal direct. No load, tolerance, peer rail or backfeed'
     yield 'MR_open', 0, 5.25*10.1/(70+10.1), 'V', 'R5812 +1%, MR 70k typical, before leakage. No cable-break qualification'
     yield 'RESET_release', 12, 28, 'ms', 'CT open, after SENSE and MR recover'
     assert 11 * .99 > 10  # Minimum pullup in §7.3.4

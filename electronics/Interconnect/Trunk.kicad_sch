@@ -208,7 +208,7 @@
 (pin passive line (at 21.59 -2.54 180)(length 5.08)(name "NO"(effects(font(size 1.16 1.16))))(number "3"(effects(font(size 1.04 1.04)))))
 ))
 )
-(text "10    /    Permanent power and floating signal trunk"(exclude_from_sim no)(at 18 19 0)(effects(font(size 3.3 3.3)(bold yes)(color 19 55 80 1))(justify left))(uuid "e8ca8825-ca4c-573f-b4db-03276c0985f6"))
+(text "09    /    Permanent power and floating signal trunk"(exclude_from_sim no)(at 18 19 0)(effects(font(size 3.3 3.3)(bold yes)(color 19 55 80 1))(justify left))(uuid "e8ca8825-ca4c-573f-b4db-03276c0985f6"))
 (text "A faces the inverter    •    B faces the passive key    •    Hard through P1 and P2    •    Dark tap is never a cable break"(exclude_from_sim no)(at 18 27 0)(effects(font(size 1.65 1.65)(color 19 55 80 1))(justify left))(uuid "f1f3f8a3-6146-5acd-b698-1b576297908b"))
 (text "FIELD   /   C3      HOLD"(exclude_from_sim no)(at 480 19 0)(effects(font(size 1.8 1.8)(bold yes)(color 13 112 106 1))(justify left))(uuid "14412100-2b9a-526c-b679-62519093ee76"))
 (polyline(pts(xy 18 33)(xy 575 33))(stroke(width 0.28)(type default)(color 77 143 156 1))(fill(type none))(uuid "a010f2bd-7bdf-5957-9e81-45fdc66214f7"))

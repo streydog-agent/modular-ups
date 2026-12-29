@@ -8,7 +8,6 @@ import uuid
 
 import force
 import raw
-import timing
 import measure
 import lands
 from parts import parts, pages, crossings, G, N, NC, V, B, S
@@ -18,16 +17,9 @@ ROOT = "f94c99f7-a645-51fc-9a5c-8ed241dedb61"
 ON_BOOST = set(re.findall(r'^\(global_label "([^"]+)"', (HERE / "Boost.kicad_sch").read_text(), re.M))
 SUPPLIES = {
     "V3V3": ("J7809", "protected external feed"),
-    "PORT_N": ("J7841", "battery return downstream of S0"),
-    "DIR_P": ("R9670", "from Q9673"),
-    "BIAS_IN": ("D9683", "steered guard supply"),
-    "VS": ("D401", "steered front VS"),
-    "COIL12": ("F8101", "fused V12"),
-    "COM_CLAMP": ("D8102", "forward charged before turn-off"),
-    "EF_IN": ("Q9661", "reverse-blocked eFuse input"),
-    "TAP_F": ("F9671", "fused primary"),
-    "A_SRC": ("Q90007", "local floating driver return"),
-    "B_SRC": ("Q90009", "trunk floating driver return"),
+    "BRICK_IN": ("D9671", "passive OR supply entry, either diode"),
+    "A_SRC": ("R90203", "input precharge common source"),
+    "B_SRC": ("R90213", "output precharge common source"),
 }
 SYMBOLS = {}
 STROKE = "(stroke (width 0.22) (type default))"
@@ -37,25 +29,13 @@ INK = "(color 24 56 81 1)"
 
 
 def populate():
-    raw.primary()
-    raw.start()
-    raw.supply()
-    raw.rawguard()
-    raw.handover()
-    raw.telemetry()
-    raw.brick()
-    force.main()
+    raw.auxiliary()
     force.local()
     measure.legs()
     force.export()
     force.coils()
     measure.voltage()
-    measure.gaps()
-    timing.permission()
-    timing.timed()
-    timing.slope()
-    force.pickups()
-    assert len(pages) == 22
+    assert len(pages) == 7
     for net in ON_BOOST:
         crossings[net].add("Boost")
 
@@ -435,14 +415,14 @@ class Page:
 def index():
     p = Page("Root")
     p.text(18, 21, "Station Power     /     engineering schematic", 3.7, True)
-    p.text(18, 30, "One repeated station   •   S01 through S03   •   Two electrical domains   •   Three independent battery sources in the complete kit", 1.6)
+    p.text(18, 30, "One repeated station   •   S01 through S03   •   Common battery negative and P2   •   Three identical two-board modules in the kit", 1.6)
     p.rule(18, 37, 575, 37)
-    p.text(18, 46, "HOLD    /    JP401, R97700, R97701, R90188, R90190 and R90198 stay open.  No automatic restart.", 2.0, True)
-    p.text(18, 54, "Never connect PORT_N to PGND outside K8102.  The control and pilot returns stay on PGND.  The charge island only touches the external selector.", 1.5)
+    p.text(18, 46, "HOLD    /    JP401, R97700, R97701, R97702, R90188, R90190 and R90198 stay open.  No automatic restart.", 2.0, True)
+    p.text(18, 54, "Only qualified floating packs. Battery and bus negatives bond at the station. The two power relays cannot open either auxiliary feed.", 1.5)
     p.text(18, 61, "Follow matching outlined labels between sheets.  Select a child below to navigate.  Terminal directions and field mating assignments are in Endpoints.csv.", 1.5)
     order = sheet_order()
     for i, (name, desc, domain) in enumerate(order):
-        col, row = divmod(i, 6)
+        row, col = divmod(i, 4)
         x, y = 20 + col * 140, 76 + row * 44
         sheet_id = uid("sheet/" + name)
         page = str(i+2)
@@ -455,19 +435,63 @@ def index():
         a, _, b = desc.partition("  /  ")
         p.text(x+5, y+15, a, 1.65, True)
         p.text(x+5, y+22, b or "Controller, magnetics and reset", 1.3)
-    p.text(18, 346, "Energy path", 1.9, True)
-    p.text(18, 354, "J7840  →  R9670  →  K8101  →  R401  →  K401 or K402  →  JP401  →  two boost phases  →  D504  →  R502  →  pair A  →  K501 or K502", 1.55)
-    p.text(18, 362, "J7842  →  F501  →  J104.1  →  F1101  →  J7843  →  pair B  →  J7844 P1.   J554 remains bonded to J104.2 and P2.", 1.55)
+    p.rule(18, 165, 575, 165)
+    p.text(18, 177, "Connection map     /     positive power paths with the commissioning links omitted for clarity", 2.3, True)
+    p.text(18, 187, "A  =  local or pilot precharge.     B  =  live-bus equalization for a follower.      Both are normally off.     Current signs are positive from the battery to P1.", 1.62)
+    def box(x, y, w, label, detail):
+        p.insert(line((x,y), (x+w,y), (x+w,y+20), (x,y+20), (x,y), stroke=PANEL))
+        p.text(x+3, y+6, label, 1.85, True)
+        p.text(x+3, y+14, detail, 1.48)
+    def arrow(x,y):
+        p.insert(line((x-3,y-1.7),(x,y),(x-3,y+1.7),stroke=PANEL))
+    for x, w, name, note in [
+        (18,52,"F101   /   jaw","J7840 positive"),
+        (82,50,"R9670","2 mΩ signed"),
+        (172,66,"K402   /   input","MAIN_REQ"),
+        (254,68,"Two phases","LM5170  /  HV_LOCAL"),
+        (343,73,"K501   /   bus","K_OUT_REQ"),
+        (433,50,"R502","5 mΩ signed"),
+        (499,76,"F501 and F1101","To the permanent P1 tee"),
+    ]:
+        box(x,237,w,name,note)
+    for a, b in [(70,82),(132,172),(238,254),(322,343),(416,433),(483,499)]:
+        p.rule(a,247,b,247)
+        arrow(b,247)
+    for a,b,x,name,signal in [(162,246,172,"A   /   two FETs and R414","PRE_REQ   /   22 Ω"),
+                              (333,424,343,"B   /   two FETs and R503–504","JOIN_REQ   /   164 Ω")]:
+        p.rule(a,247,a,212)
+        p.rule(b,247,b,212)
+        p.rule(a,212,x,212)
+        p.rule(b-8,212,b,212)
+        box(x,202,b-8-x,name,signal)
+    p.rule(246,247,246,262)
+    box(200,262,97,"R415 and Q415   /   5.6 Ω to PGND","TEST_REQ   /   after K402, behind open JP401")
+    p.rule(149,247,149,300)
+    p.rule(149,300,172,300)
+    box(172,290,66,"F9671 and D9671","From BAT_F")
+    p.rule(238,300,254,300)
+    arrow(254,300)
+    box(254,290,68,"U9652   /   12 V","START or AUX_HOLD")
+    p.rule(322,300,343,300)
+    p.insert(line((325,298.3),(322,300),(325,301.7),stroke=PANEL))
+    box(343,290,73,"F9673 and D9673","From P1 after both holders")
+    p.rule(416,300,557,300)
+    p.rule(557,257,557,300)
+    p.text(18,324,"A failed steering diode can couple the bus to a pack below fuse pickup. No charge command, reverse interruption or permissible fault current is established.",1.65,True)
+    p.rule(18,334,575,334)
+    p.text(18, 346, "Field terminations", 1.9, True)
+    p.text(18, 354, "J7840  →  R9670  →  input relay or precharge A  →  JP401 open  →  boost and storage  →  bus relay or precharge B  →  R502  →  J7842. J7841 is the permanent pack return.", 1.55)
+    p.text(18, 362, "J7842  →  F501  →  J104.1  →  F1101  →  J7843  →  J7844 P1.   J554 remains bonded to J104.2 and P2.", 1.55)
     p.rule(18, 371, 575, 371)
     p.text(18, 380, "Cold permissives require physical evidence.  Voltage equality and coil current do not prove the state of a contact.", 1.42, True)
-    p.text(18, 388, "Control owns processor, gate rail, dual watchdog veto and PA8.  Field wiring owns the key, S0, switch, detachable bank and two series holders.", 1.35)
+    p.text(18, 388, "Control owns shutdown, grants and the relay sequence. Field wiring owns the starter contact, thermal stops, battery fuse and both series holders.", 1.35)
     p.body.append('(sheet_instances(path "/"(page "1")))')
     return p.contents(title("Root", "Power  /  offline design review", "", "Distributed 450  /  C1"))
 
 
 def sheet_order():
     entries = [(k, v.title, v.domain) for k, v in pages.items()]
-    entries.insert(9, ("Boost", "Dual synchronous boost  /  LM5170-Q1 and reset", "100 kHz  /  ISETD 20 kHz"))
+    entries.insert(2, ("Boost", "Dual synchronous boost  /  LM5170-Q1 and reset", "100 kHz  /  ISETD 20 kHz"))
     return entries
 
 

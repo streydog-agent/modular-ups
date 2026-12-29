@@ -1,6 +1,6 @@
 # Is the LM5170-Q1's own overvoltage protection enough?
 
-**[#46 decision implemented in KiCad](../../electronics/Power/README.md)** — U501 now provides the only local overvoltage detector. The switched study found no single capacitor loss requiring a second voltage detector. The shared 5 V supervisor and local enable and nFAULT clamps remain. [Restart checks](../../electronics/Power/README.md#restart-behavior) show an uncovered retry when OVPA acts alone. The design remains inhibited.
+**[#46 decision implemented in KiCad](../../electronics/Power/README.md)** — U501 now provides the only local overvoltage detector. The switched study found no single capacitor loss requiring a second voltage detector. The shared 5 V supervisor and local enable and nFAULT clamps remain. [Restart checks](https://github.com/streydog-agent/modular-ups/blob/b539b03/electronics/Power/README.md#restart-behavior) show an uncovered retry when OVPA acts alone. The design remains inhibited.
 
 The study began at [27efa3a](https://github.com/streydog-agent/modular-ups/tree/27efa3a158aa91659ea12885886023a0c54851e9). The replay uses the same native network and storage on the revised drawing. The external comparator column is retained for comparison only. The routed PCB differs. See [pin connections](../../electronics/Power/Netlist.csv), [part numbers](../../electronics/Power/BOM.csv), [storage data](../ripple/README.md) and [the evidence rule](../../docs/requirements.md#evidence-for-decisions).
 

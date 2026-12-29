@@ -68,15 +68,15 @@ def links(f,native,out):
                     assert tables[m][dest]["Link"]==claim
                     assert native[m][dest]==src["Remote_net"]
                     assert board[m,dest][1:]==(run,which+"."+pad)
-                    conn="B8" if src["Owner"]!="C3" else "C3"
+                    conn="Pair"
                 else:
                     assert far in f or far.startswith(("J101.","Tee.")),far
             entries.append([ELSEWHERE[which],pad,net,src["Direction"],claim,conn,ref,run,
                             far,src["Default"],src["Domain"],HOLD])
     out("Links","Board Pad Net Direction Id Connection Local_or_field Conductor Destination Default Domain State",entries)
     counts=Counter(e[5] for e in entries)
-    assert counts=={"B8":88,"C3":22,"Wire":102,"Copper":36},counts
-    assert len(tables["Control"])==154 and len(tables["Power"])==94
+    assert counts["Pair"]==62 and counts["Wire"]==71,counts
+    assert len(tables["Control"])==94+counts["Copper"] and len(tables["Power"])==39
     direct=[]
     for pad,src in tables["Power"].items():
         if not src["Mate"].startswith("Control."):
@@ -86,11 +86,13 @@ def links(f,native,out):
         b,run2,_=board["Control",other]
         assert run==run2 and f[a+".1"]==f[b+".1"]
         pair=tables["Control"][other]
-        direct.append(["B8" if src["Owner"]=="C2" else "C3",pad,src["Net"],a+".1",run,b+".1",other,
+        direct.append(["Relay",pad,src["Net"],a+".1",run,b+".1",other,
                        pair["Net"],src["Direction"],src["Change"],HOLD])
-    b8=read(FIT.parent/"review"/"Pairs.csv")
-    assert {(d[1],d[6]) for d in direct if d[0]=="B8"}=={(x["power"]+".1",x["control"]+".1") for x in b8}
-    assert len(direct)==55
+    contract=read(ROOT/"docs"/"relay-pairs.csv")
+    assert len(direct)==len(contract)==31
+    assert {(r["Power"],r["Net_P"],r["Control"],r["Net_C"],r["At_Power"]) for r in contract}=={
+        (d[1],d[2],d[6],d[7],d[8]) for d in direct}
+    assert len({d[4] for d in direct})==31
     out("Pairs","Source Power Net_P C3_from Conductor C3_to Control Net_C At_Power Function State",direct)
 
 
@@ -165,8 +167,8 @@ def mates(f,native,out):
                a.replace("JB9105","JA9105").replace("J1802","J1801").replace("J9191","J9193").replace("J9192","J9194"))
             assert e["Y_mm"]==seats[b]["Y_mm"] and e["Z_mm"]==seats[b]["Z_mm"]
             mate(s1,a,s2,b,"cap" if s2=="Cap" else "seam")
-    assert Counter(q[0] for q in mat)=={"boot":36,"profile":15,"cap":20,"seam":60}
-    assert Counter(q[0] for q in mat if q[7]=="contact")=={"boot":36,"profile":15,"cap":6,"seam":42}
+    assert Counter(q[0] for q in mat)=={"boot":36,"cap":20,"seam":60}
+    assert Counter(q[0] for q in mat if q[7]=="contact")=={"boot":36,"cap":6,"seam":42}
     out("Mates","Interface Left Pin_L Net_L Right Pin_R Net_R Status State",mat)
     return mat
 
@@ -200,10 +202,6 @@ def wiring(f,out):
             run(net,24,24,"probe",len(ends)-1,"Insulated point-to-point in pickup clamp")
         elif net.startswith(("D6_","MOTOR","LOCAL_FLOW","TACH")):
             run(net,0,0,"vendor lead",desc="Motor and D6F leads with component")
-        elif net in ("STORE_P","STORE_N"):
-            run(net,20,80,"bank",desc="One common per side with sealed solder lugs")
-        elif net.startswith(("RELEASE_","CHG_","CHARGE_")):
-            run(net,22,90,"start")
         elif net in ("INTERLOCK_A","INTERLOCK_MID","AC_P2","AC_REF"):
             run(net,24,60,"seam")
         else:
@@ -211,9 +209,8 @@ def wiring(f,out):
     run("PITCH_P1",*sizes["PITCH_P1"],path="JA9105.P1 / W9601.P1 / JB9105.P1")
     for net,source,tag in [("P2","C32002.1","return"),("P2","C32012.1","local"),
                            ("P2","J9191.1","B target"),("CLK_R_B","J9192.1","B target"),
-                           ("CLK_R_A","C32022.1","A reference"),("J104_N","C32011.2","local injection"),
-                           ("JBAT_N","R9672.1","launch minus")]:
-        run(net,22 if net=="JBAT_N" else 24,65,"tap",desc=tag,path=source+" to "+net+" fixed node")
+                           ("CLK_R_A","C32022.1","A reference"),("J104_N","C32011.2","local injection")]:
+        run(net,24,65,"tap",desc=tag,path=source+" to "+net+" fixed node")
     for net,source in [("CANH","Control.J7403.1"),("CANL","Control.J7402.1"),
                        ("LOAD_EN","Control.J2611.1"),("LOAD_RET","Control.J2613.1"),
                        ("INTERLOCK_B","Control.J90070.1"),("INTERLOCK_R","Control.J90071.1")]:
@@ -246,8 +243,11 @@ def inventory(f,out):
     assert counts[SPRING,"ea"]==18 and counts[FLAT,"ea"]==20
     assert counts["0314010.MXP","ea"]==counts["0031.1631","ea"]==counts["0031.1613","ea"]==6
     assert counts["0314020.MXP","ea"]==3
+    assert counts[CUT,"ea"]==27
+    assert counts["C3-RH050-PAIR","ea"]==3
+    assert counts["D2F-01","ea"]==3
     assert counts["C3-AIR","ea"]==counts["C3-PULSE","ea"]==9
-    for key in ("RH02522R00FE02","LTO100F3R900FTE3","G9EJH-1-P-E DC12","G2R-1A-E DC12"):
+    for key in ("RH02522R00FE02","RH0505R600FE02","LTO100F3R900FTE3","G9EJH-1-P-E DC12","G2R-1A-E DC12"):
         assert counts[key,"ea"]==0,key
     out("BOM","Scope Reference Item Function Unit Each Kit State",sorted(bom))
     out("Kit","Item Unit Quantity Locations State",

@@ -13,7 +13,7 @@ from station import build, mcu, fpga
 import draw
 import native
 from checks import guard, domains, mutations, peers
-from behavior import exercise, timers
+from behavior import exercise, pulse_trials, timers
 
 
 def record(name,head,lines,write):
@@ -56,15 +56,15 @@ def previous(b,write):
         elif i==32:
             action="Replace direct reply by the input to U708"
         elif i==47:
-            action="Reassign PC0 to K501 independent pickup, PC2 monitors signed R401"
+            action="PC0 indicates LV_MATCH, PC2 monitors signed R9670"
         elif i==67:
             action="Retire external branch request, local U1855 and U1856 assert STOP_N"
         elif i==71:
-            action="Replace former common post permission by isolated pre-arm power proof"
+            action="Replace common post permission with local AUX_HOLD"
         elif i==72:
-            action="Replace cold clear by fresh qualified capture at U1851"
+            action="Replace cold clear by fresh qualified capture at U1852"
         elif i==76:
-            action="Retire TAP_OK, keep observation of POST_VALID only"
+            action="Retire TAP_OK, use local supply checks"
         elif key not in terminals:
             action="Local cold probe, no path to an obsolete interface"
         elif i in (25,26):
@@ -148,6 +148,7 @@ def main():
         guard(board)
         mutations(board)
         exercise(board)
+        pulse_trials(board)
         peers(board,work)
         publish(board,mode.write)
         if mode.full:

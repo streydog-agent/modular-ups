@@ -27,7 +27,7 @@ def fuse(n, value, mpn, a, b):
 
 def bias():
     sheet("Secondary","Local conversion and protected board feeds",
-          "J6815 / J6816 from C1 isolated secondary    •    Both bucks forced PWM at 1.25 MHz    •    No P3 to P6")
+          "J6815 / J6816 from C1 local 12 V supply    •    Both bucks forced PWM at 1.25 MHz    •    No P3 to P6")
     for j,(rail,output,label,upper) in enumerate([(S,"V5","5","43K"),(V,"V3V3","33","26K4")]):
         n = 740+10*j
         sw,fb,pg,en,ss = [f"B{label}_"+s for s in ("SW","FB","PG","EN","SS")]
@@ -138,7 +138,7 @@ def bias():
             div(810,W,"V12_UV","261K","10K")
             div(812,W,"V12_OV","324K","10K")
     block("03    Gate and bias reference", "Target only. 0.05% installed outer arms.",
-          "Verify gate-feed drop and ripple.", "Check both BR_REF and BR_BIAS.")
+          "Verify gate-feed drop and ripple.", "BR_REF supplies the airflow threshold.")
     power_window(8200,V,G,"AUX_UV","AUX_OV","BIAS_OK")
     res(8203,"16K2","V10_AUX","AUX_UV",precision=True,mpn="PLT0603Z1622LST1")
     res(8204,"33R2","AUX_UV","AUX_OV",precision=True,mpn="TNPW060333R2BEEA")
@@ -147,9 +147,5 @@ def bias():
     power_window(8290,V,G,"BR_UV","BR_OV","RAILS_OK")
     div(8211,"BR_REF","BR_UV","49K9","10K")
     div(8213,"BR_REF","BR_OV","55K","10K")
-    # This plausibility check uses V3V3, independently of the local 2.5 V reference.
-    div(8215,V,"BIAS_LO","137K","10K")
-    div(8217,V,"BIAS_HI","110K","10K")
-    cmp2(8291,V,G,"BIAS_LO","BR_BIAS","BR_BIAS","BIAS_HI","RAILS_OK","RAILS_OK")
     for i,x in enumerate(["AUX_UV","AUX_OV","BIAS_OK","RAILS_OK","V10_AUX"],8205):
         tp(i,x)

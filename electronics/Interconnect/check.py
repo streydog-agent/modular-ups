@@ -59,16 +59,22 @@ def main(write):
     links(f,native,report)
     mat=mates(f,native,report)
     counts=inventory(f,report)
-    print("55 board pairs, 36 local, 102 other wire ends,",len(mat),"installed encounters,",len(counts),"kit lines.")
+    print("31 board pairs, 71 field ends,",len(mat),"installed encounters,",len(counts),"kit lines.")
     checks=topology.audit(f,native,mat,report)
-    tests=handshake.exercise(docs["Control"],report)
-    print(checks,"whole-chain assertions and",tests,"Control states on actual pins.")
+    print(checks,"whole-chain assertions from native pins.")
     # Separate negative checks exercise field, board and inverter failures.
     rejected=0
     for unit,pin,wrong in [
-            ("Power","U8101.9","COIL12"),("Power","D504.2","HV_LOCAL"),("Power","U31706.4","P1"),
-            ("Power","R31753.1","TEE_F"),("Power","J554.1","PORT_N"),("Power","R502.4","OUT_KP"),
-            ("Control","U31200.4","BR_I"),("Control","U31205.3","BR_CLEAR"),("Control","U1801.9","PGND"),
+            ("Power","J7846.1","P1"),("Power","J7845.1","PGND"),("Power","F9671.1","PORT_P"),
+            ("Power","D9673.2","BRICK_IN"),("Power","D9671.1","AUX_B"),("Power","JP401.1","L_IN"),
+            ("Power","R415.1","BAT_F"),("Power","R415.2","PGND"),("Power","Q415.5","L_IN"),
+            ("Power","R97702.2","TEST_REQ"),("Power","U415.6","MAIN_REQ"),("Power","D415.1","L_IN"),
+            ("Control","J7636.1","PRE_REQ"),("Control","U530.10","BR_I"),("Control","U1856.1","BR_REVERSE"),
+            ("Power","R414.2","BAT_F"),("Power","Q90009.5","OUT_AN"),("Power","Q90010.5","HV_LOCAL"),
+            ("Power","R504.2","OUT_F"),("Power","K501.2","OUT_F"),("Power","J554.1","PORT_N"),
+            ("Power","R9670.3","PORT_P"),("Power","R502.4","OUT_KP"),
+            ("Control","J7612.1","PRE_REQ"),("Control","J7635.1","JOIN_REQ"),
+            ("Control","U1801.9","PGND"),
             ("Control","J2611.1","S4_T"),("Control","J90071.1","PGND"),
             ("Inverter","J9106.S9","INTERLOCK"),("Inverter","R9115.2","P2"),
             ("Inverter","U9122.1","LOAD_RET"),("Inverter","U9122.3","P2"),
@@ -82,7 +88,17 @@ def main(write):
             rejected+=1
         else:
             raise AssertionError("Uncaught wrong pin "+unit+"."+pin)
-    physics.evaluate(report)
+    for pair in read(ROOT/"docs"/"relay-pairs.csv"):
+        pad=pair["Control"]
+        bad={**native,"Control":{**native["Control"],pad:"OPEN"}}
+        try:
+            topology.coverage(bad)
+        except AssertionError:
+            rejected+=1
+        else:
+            raise AssertionError("Uncaught open interface "+pad)
+    print(handshake.evaluate(native,docs,report),"conditional contact scenarios.")
+    physics.evaluate(report,docs["Power"])
     pulse.evaluate(report)
     print(rejected,"wrong pins rejected. Numerical failures are preserved. HOLD.")
     print(f"Dry verification took {monotonic()-start:.1f} s.")

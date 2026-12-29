@@ -23,14 +23,6 @@ Station,Bridge1,XPJ583P1.1,L,BR_MR_OK,Boundary,MR_OK / Control.J683.1,HOLD
 Station,Bridge1,XCJ683P1.1,L,BR_MR_OK,Boundary,MR_OK / Power.J583.1,HOLD
 Station,Bridge1,XPJ584P1.1,L,BR_LEG_OK,Boundary,LEG_OK / Control.J684.1,HOLD
 Station,Bridge1,XCJ684P1.1,L,BR_LEG_OK,Boundary,LEG_OK / Power.J584.1,HOLD
-Station,Bridge1,XPJ585P1.1,L,BR_RAW_SDA,Boundary,RAW_SDA / Control.J685.1,HOLD
-Station,Bridge1,XCJ685P1.1,L,BR_RAW_SDA,Boundary,RAW_SDA / Power.J585.1,HOLD
-Station,Bridge1,XPJ586P1.1,L,BR_RAW_SCL,Boundary,RAW_SCL / Control.J686.1,HOLD
-Station,Bridge1,XCJ686P1.1,L,BR_RAW_SCL,Boundary,RAW_SCL / Power.J586.1,HOLD
-Station,Bridge1,XPJ587P1.1,L,BR_BANK_PRE_REQ,Boundary,BANK_PRE_REQ / Control.J687.1,HOLD
-Station,Bridge1,XCJ687P1.1,L,BR_BANK_PRE_REQ,Boundary,BANK_PRE_REQ / Power.J587.1,HOLD
-Station,Bridge1,XPJ588P1.1,L,BR_BANK_PRE_OK,Boundary,BANK_PRE_OK / Control.J688.1,HOLD
-Station,Bridge1,XCJ688P1.1,L,BR_BANK_PRE_OK,Boundary,BANK_PRE_OK / Power.J588.1,HOLD
 Station,Bridge1,XPJ7801P1.1,L,BR_SYS5,Boundary,SYS5 / Control.J6801.1,HOLD
 Station,Bridge1,XCJ6801P1.1,L,BR_SYS5,Boundary,V5 / Power.J7801.1,HOLD
 Station,Bridge1,XPJ7802P1.1,L,BR_PGND_7802,Boundary,PGND / Control.J6802.1,HOLD
@@ -43,50 +35,32 @@ Station,Bridge1,XPJ7809P1.1,L,BR_V3V3,Boundary,V3V3 / Control.J6809.1,HOLD
 Station,Bridge1,XCJ6809P1.1,L,BR_V3V3,Boundary,V3V3 / Power.J7809.1,HOLD
 Station,Bridge1,XPJ7810P1.1,L,BR_VBUS_A,Boundary,VBUS_A / Control.J7526.1,HOLD
 Station,Bridge1,XCJ7526P1.1,L,BR_VBUS_A,Boundary,VBUS_A / Power.J7810.1,HOLD
-Station,Bridge1,XPJ7811P1.1,L,BR_ISO_POST_OK,Boundary,ISO_POST_OK / Control.J7620.1,HOLD
-Station,Bridge1,XCJ7620P1.1,L,BR_ISO_POST_OK,Boundary,ISO_POST_OK / Power.J7811.1,HOLD
-Station,Bridge1,XPJ7812P1.1,L,BR_WAKE_PROVED,Boundary,WAKE_PROVED / Control.J7621.1,HOLD
-Station,Bridge1,XCJ7621P1.1,L,BR_WAKE_PROVED,Boundary,WAKE_PROVED / Power.J7812.1,HOLD
-Station,Bridge2,XPJ7813P1.1,L,BR_EDGE_KEEP,Boundary,EDGE_KEEP / Control.J7622.1,HOLD
-Station,Bridge2,XCJ7622P1.1,L,BR_EDGE_KEEP,Boundary,EDGE_KEEP / Power.J7813.1,HOLD
-Station,Bridge2,XPJ7814P1.1,L,BR_LOCAL_PERMIT,Boundary,LOCAL_PERMIT / Control.J7623.1,HOLD
-Station,Bridge2,XCJ7623P1.1,L,BR_LOCAL_PERMIT,Boundary,LOCAL_PERMIT / Power.J7814.1,HOLD
-Station,Bridge2,XPJ7815P1.1,L,BR_V12_LOCAL,Boundary,V12_LOCAL / Control.J6815.1,HOLD
-Station,Bridge2,XCJ6815P1.1,L,BR_V12_LOCAL,Boundary,V12_LOCAL / Power.J7815.1,HOLD
-Station,Bridge2,XPJ7816P1.1,L,BR_PGND_7816,Boundary,PGND / Control.J6816.1,HOLD
-Station,Bridge2,XCJ6816P1.1,L,BR_PGND_7816,Boundary,PGND / Power.J7816.1,HOLD
-Station,Bridge2,XPJ7817P1.1,L,BR_VRAW_A_IN,Boundary,VRAW_A_IN / Control.J7522.1,HOLD
-Station,Bridge2,XCJ7522P1.1,L,BR_VRAW_A_IN,Boundary,VRAW_A_IN / Power.J7817.1,HOLD
-Station,Bridge2,XPJ7818P1.1,L,BR_VPROT_A,Boundary,VPROT_A / Control.J7523.1,HOLD
-Station,Bridge2,XCJ7523P1.1,L,BR_VPROT_A,Boundary,VPROT_A / Power.J7818.1,HOLD
-Station,Bridge2,XPJ7819P1.1,L,BR_SNS_HI,Boundary,SNS_HI / Control.TP8401.1,HOLD
-Station,Bridge2,XCTP8401P1.1,L,BR_SNS_HI,Boundary,SNS_HI / Power.J7819.1,HOLD
-Station,Bridge2,XPJ7820P1.1,L,BR_SNS_LO,Boundary,SNS_LO / Control.TP8402.1,HOLD
-Station,Bridge2,XCTP8402P1.1,L,BR_SNS_LO,Boundary,SNS_LO / Power.J7820.1,HOLD
-Station,Bridge2,XPJ7821P1.1,L,BR_OUT_KP,Boundary,OUT_KP / Control.TP1203.1,HOLD
-Station,Bridge2,XCTP1203P1.1,L,BR_OUT_KP,Boundary,OUT_KP / Power.J7821.1,HOLD
+Station,Bridge1,XPJ7815P1.1,L,BR_V12_LOCAL,Boundary,V12_LOCAL / Control.J6815.1,HOLD
+Station,Bridge1,XCJ6815P1.1,L,BR_V12_LOCAL,Boundary,V12_LOCAL / Power.J7815.1,HOLD
+Station,Bridge1,XPJ7816P1.1,L,BR_PGND_7816,Boundary,PGND / Control.J6816.1,HOLD
+Station,Bridge1,XCJ6816P1.1,L,BR_PGND_7816,Boundary,PGND / Power.J7816.1,HOLD
+Station,Bridge1,XPJ7817P1.1,L,BR_VRAW_A_IN,Boundary,VRAW_A_IN / Control.J7522.1,HOLD
+Station,Bridge1,XCJ7522P1.1,L,BR_VRAW_A_IN,Boundary,VRAW_A_IN / Power.J7817.1,HOLD
+Station,Bridge1,XPJ7819P1.1,L,BR_SNS_HI,Boundary,SNS_HI / Control.TP8401.1,HOLD
+Station,Bridge1,XCTP8401P1.1,L,BR_SNS_HI,Boundary,SNS_HI / Power.J7819.1,HOLD
+Station,Bridge1,XPJ7820P1.1,L,BR_SNS_LO,Boundary,SNS_LO / Control.TP8402.1,HOLD
+Station,Bridge1,XCTP8402P1.1,L,BR_SNS_LO,Boundary,SNS_LO / Power.J7820.1,HOLD
+Station,Bridge1,XPJ7821P1.1,L,BR_OUT_KP,Boundary,OUT_KP / Control.TP1203.1,HOLD
+Station,Bridge1,XCTP1203P1.1,L,BR_OUT_KP,Boundary,OUT_KP / Power.J7821.1,HOLD
 Station,Bridge2,XPJ7822P1.1,L,BR_OUT_KN,Boundary,OUT_KN / Control.TP1202.1,HOLD
 Station,Bridge2,XCTP1202P1.1,L,BR_OUT_KN,Boundary,OUT_KN / Power.J7822.1,HOLD
-Station,Bridge2,XPJ7830P1.1,L,BR_CONTACT_ARM,Boundary,CONTACT_ARM / Control.J7611.1,HOLD
-Station,Bridge2,XCJ7611P1.1,L,BR_CONTACT_ARM,Boundary,PERMIT / Power.J7830.1,HOLD
-Station,Bridge2,XPJ7831P1.1,L,BR_FRONT_REQ,Boundary,FRONT_REQ / Control.J7612.1,HOLD
-Station,Bridge2,XCJ7612P1.1,L,BR_FRONT_REQ,Boundary,FRONT_REQ / Power.J7831.1,HOLD
+Station,Bridge2,XPJ7831P1.1,L,BR_JOIN_REQ,Boundary,JOIN_REQ / Control.J7612.1,HOLD
+Station,Bridge2,XCJ7612P1.1,L,BR_JOIN_REQ,Boundary,JOIN_REQ / Power.J7831.1,HOLD
 Station,Bridge2,XPJ7832P1.1,L,BR_PRE_REQ,Boundary,PRE_REQ / Control.J7632.1,HOLD
 Station,Bridge2,XCJ7632P1.1,L,BR_PRE_REQ,Boundary,PRE_REQ / Power.J7832.1,HOLD
 Station,Bridge2,XPJ7833P1.1,L,BR_MAIN_REQ,Boundary,MAIN_REQ / Control.J7633.1,HOLD
 Station,Bridge2,XCJ7633P1.1,L,BR_MAIN_REQ,Boundary,MAIN_REQ / Power.J7833.1,HOLD
 Station,Bridge2,XPJ7834P1.1,L,BR_K_OUT_REQ,Boundary,K_OUT_REQ / Control.J7634.1,HOLD
 Station,Bridge2,XCJ7634P1.1,L,BR_K_OUT_REQ,Boundary,K_OUT_REQ / Power.J7834.1,HOLD
-Station,Bridge2,XPJ7835P1.1,L,BR_ALLOW_A,Boundary,ALLOW_A / Control.J7635.1,HOLD
-Station,Bridge2,XCJ7635P1.1,L,BR_ALLOW_A,Boundary,ALLOW_A / Power.J7835.1,HOLD
-Station,Bridge2,XPJ7836P1.1,L,BR_ALLOW_B,Boundary,ALLOW_B / Control.J7636.1,HOLD
-Station,Bridge2,XCJ7636P1.1,L,BR_ALLOW_B,Boundary,ALLOW_B / Power.J7836.1,HOLD
-Station,Bridge2,XPJ7837P1.1,L,BR_FRONT_OK,Boundary,FRONT_OK / Control.J7607.1,HOLD
-Station,Bridge2,XCJ7607P1.1,L,BR_FRONT_OK,Boundary,FRONT_OK / Power.J7837.1,HOLD
-Station,Bridge2,XPJ7838P1.1,L,BR_LOCAL_PRE_OK,Boundary,LOCAL_PRE_OK / Control.J7638.1,HOLD
-Station,Bridge2,XCJ7638P1.1,L,BR_LOCAL_PRE_OK,Boundary,LOCAL_PRE_OK / Power.J7838.1,HOLD
-Station,Bridge2,XPJ7839P1.1,L,BR_BANK_GAP_A,Boundary,BANK_GAP_A / Control.J7521.1,HOLD
-Station,Bridge2,XCJ7521P1.1,L,BR_BANK_GAP_A,Boundary,BANK_GAP_A / Power.J7839.1,HOLD
+Station,Bridge2,XPJ7835P1.1,L,BR_AUX_HOLD,Boundary,AUX_HOLD / Control.J7635.1,HOLD
+Station,Bridge2,XCJ7635P1.1,L,BR_AUX_HOLD,Boundary,AUX_HOLD / Power.J7835.1,HOLD
+Station,Bridge2,XPJ7836P1.1,L,BR_TEST_REQ,Boundary,TEST_REQ / Control.J7636.1,HOLD
+Station,Bridge2,XCJ7636P1.1,L,BR_TEST_REQ,Boundary,TEST_REQ / Power.J7836.1,HOLD
 Station,Battery,BT101.1,PLUS,POST_P,Boundary,"External, no pack entitlement",HOLD
 Station,Battery,BT101.2,MINUS,POST_N,Boundary,"External, no pack entitlement",HOLD
 Station,Battery,JAW1.1,POST,POST_P,C3-CLIP-P,Three independent contacts on one physical post,HOLD
@@ -107,24 +81,12 @@ Station,Battery,JBAT1.1,RED,CABLE_P,C3-PP-2,Boot and guarded takeoff,HOLD
 Station,Battery,JBAT1.2,BLACK,CABLE_N,C3-PP-2,Boot and guarded takeoff,HOLD
 Station,Battery,JBAT2.1,RED,JBAT_P,C3-PP-2,Boot and guarded takeoff,HOLD
 Station,Battery,JBAT2.2,BLACK,JBAT_N,C3-PP-2,Boot and guarded takeoff,HOLD
-Station,Battery,F9672.1,1,JBAT_P,0324.500MXP,Axial cartridge in insulated sleeve before D9667,HOLD
-Station,Battery,F9672.2,2,CHARGE_F,0324.500MXP,Axial cartridge in insulated sleeve before D9667,HOLD
-Station,Battery,XPJ7861P1.1,L,CHARGE_F,Boundary,CHARGE_F / F9672.2,HOLD
-Station,Battery,XPJ7862P1.1,L,CHARGE_D,Boundary,CHARGE_D / R9671.1,HOLD
-Station,Battery,S0.11,LINE+,JBAT_P,3120-N524-H7T1-W01D-20A,S0 and release,HOLD
-Station,Battery,S0.12,SW+,S0_P,3120-N524-H7T1-W01D-20A,S0 and release,HOLD
-Station,Battery,S0.21,LINE-,JBAT_N,3120-N524-H7T1-W01D-20A,S0 and release,HOLD
-Station,Battery,S0.22,SW-,S0_N,3120-N524-H7T1-W01D-20A,S0 and release,HOLD
-Station,Battery,X3120.A1,COIL+,RELEASE_24,X3120-U0203M,S0 and release,HOLD
-Station,Battery,X3120.A2,COIL-,RELEASE_K,X3120-U0203M,S0 and release,HOLD
-Station,Battery,X1011.1,1,S0_P,Boundary,S0 and release,HOLD
-Station,Battery,X1011.2,2,PORT_P,Boundary,S0 and release,HOLD
+Station,Battery,X1011.1,1,JBAT_P,Boundary,Board feed,HOLD
+Station,Battery,X1011.2,2,PORT_P,Boundary,Board feed,HOLD
 Station,Battery,XPJ7840P1.1,L,PORT_P,Boundary,PORT_P / J101.1,HOLD
-Station,Battery,X1012.1,1,S0_N,Boundary,S0 and release,HOLD
-Station,Battery,X1012.2,2,PORT_N,Boundary,S0 and release,HOLD
-Station,Battery,XPJ7841P1.1,L,PORT_N,Boundary,PORT_N / J101.2,HOLD
-Station,Battery,XPJ7847P1.1,L,RELEASE_24,Boundary,RELEASE_24 / X3120.A1,HOLD
-Station,Battery,XPJ7848P1.1,L,RELEASE_K,Boundary,RELEASE_K / X3120.A2,HOLD
+Station,Battery,X1012.1,1,JBAT_N,Boundary,Board feed,HOLD
+Station,Battery,X1012.2,2,PORT_N,Boundary,Board feed,HOLD
+Station,Battery,XPJ7841P1.1,L,PORT_N,Boundary,PGND / J101.2,HOLD
 Station,Clips,R10100.1,1,TOOTH_K_P,MRS25000C4991FCT00,"At tooth, independent series protection",HOLD
 Station,Clips,R10100.2,2,CLIP_P_K_M,MRS25000C4991FCT00,"At tooth, independent series protection",HOLD
 Station,Clips,R10101.1,1,CLIP_P_K_M,MRS25000C4991FCT00,"At tooth, independent series protection",HOLD
@@ -191,87 +153,24 @@ Station,Clips,XCJ31101P1.1,L,N_J,Boundary,N_J / J103.7,HOLD
 Station,Clips,XCJ31102P1.1,L,N_V,Boundary,N_V / J103.8,HOLD
 Station,Clips,XCJ31103P1.1,L,N_T,Boundary,N_T / J103.9,HOLD
 Station,Clips,XCJ31104P1.1,L,N_COM,Boundary,N_COM / J103.10,HOLD
-Station,Launch,R9671.1,1,CHARGE_D,RH02568R00FE02,Chassis charge limit,HOLD
-Station,Launch,R9671.2,2,CHG_TP,RH02568R00FE02,Chassis charge limit,HOLD
-Station,Launch,TS9671.1,1,CHG_TP,F20A08005ACFA06E,"Independent NC body trip, provisional temperature",HOLD
-Station,Launch,TS9671.2,2,CHG_P,F20A08005ACFA06E,"Independent NC body trip, provisional temperature",HOLD
-Station,Launch,R9672.1,1,JBAT_N,RH02568R00FE02,Chassis charge limit,HOLD
-Station,Launch,R9672.2,2,CHG_TN,RH02568R00FE02,Chassis charge limit,HOLD
-Station,Launch,TS9672.1,1,CHG_TN,F20A08005ACFA06E,"Independent NC body trip, provisional temperature",HOLD
-Station,Launch,TS9672.2,2,CHG_N,F20A08005ACFA06E,"Independent NC body trip, provisional temperature",HOLD
-Station,Launch,S9672.1,FIRE+,FIRE_P,7205SYZQE,Fused charge   /   maximum 28 V switch,HOLD
-Station,Launch,S9672.2,COM+,STORE_P,7205SYZQE,Fused charge   /   maximum 28 V switch,HOLD
-Station,Launch,S9672.3,CHG+,CHG_P,7205SYZQE,Fused charge   /   maximum 28 V switch,HOLD
-Station,Launch,S9672.4,FIRE-,FIRE_N,7205SYZQE,Fused charge   /   maximum 28 V switch,HOLD
-Station,Launch,S9672.5,COM-,STORE_N,7205SYZQE,Fused charge   /   maximum 28 V switch,HOLD
-Station,Launch,S9672.6,CHG-,CHG_N,7205SYZQE,Fused charge   /   maximum 28 V switch,HOLD
-Station,Launch,XPJ7845P1.1,L,FIRE_P,Boundary,FIRE_P / S9672.1,HOLD
-Station,Launch,XPJ7846P1.1,L,FIRE_N,Boundary,PORT_N / S9672.4,HOLD
-Station,Launch,C9671.1,+,STORE_P,EEU-FS1V272,Independent floating bank,HOLD
-Station,Launch,C9671.2,-,STORE_N,EEU-FS1V272,Independent floating bank,HOLD
-Station,Launch,C9672.1,+,STORE_P,EEU-FS1V272,Independent floating bank,HOLD
-Station,Launch,C9672.2,-,STORE_N,EEU-FS1V272,Independent floating bank,HOLD
-Station,Launch,R9673.1,1,STORE_P,MRS25000C2202FCT00,Independent floating bank,HOLD
-Station,Launch,R9673.2,2,STORE_N,MRS25000C2202FCT00,Independent floating bank,HOLD
-Station,Launch,S9674.1,COM,STORE_P,D2F-01L-D3,Independent floating bank,HOLD
-Station,Launch,S9674.2,NC,DUMP,D2F-01L-D3,Independent floating bank,HOLD
-Station,Launch,S9674.3,NO,NC,D2F-01L-D3,Independent floating bank,HOLD
-Station,Launch,R9674.1,1,DUMP,AC05000003300JAC00,Independent floating bank,HOLD
-Station,Launch,R9674.2,2,STORE_N,AC05000003300JAC00,Independent floating bank,HOLD
-Station,Launch,S9681.1,COM,ARM_FEED,D2F-01L-D3,Four actuators on the raw reference,HOLD
-Station,Launch,S9681.2,NC,NC,D2F-01L-D3,Four actuators on the raw reference,HOLD
-Station,Launch,S9681.3,NO,KEYED,D2F-01L-D3,Four actuators on the raw reference,HOLD
-Station,Launch,S9682.1,COM,ARM_FEED,D2F-01L-D3,Four actuators on the raw reference,HOLD
-Station,Launch,S9682.2,NC,LEVER_OFF,D2F-01L-D3,Four actuators on the raw reference,HOLD
-Station,Launch,S9682.3,NO,LEVER_ON,D2F-01L-D3,Four actuators on the raw reference,HOLD
-Station,Launch,S9683.1,COM,ARM_FEED,D2F-01L-D3,Four actuators on the raw reference,HOLD
-Station,Launch,S9683.2,NC,NC,D2F-01L-D3,Four actuators on the raw reference,HOLD
-Station,Launch,S9683.3,NO,CENTER,D2F-01L-D3,Four actuators on the raw reference,HOLD
-Station,Launch,S9684.1,COM,ARM_FEED,D2F-01L-D3,Four actuators on the raw reference,HOLD
-Station,Launch,S9684.2,NC,NC,D2F-01L-D3,Four actuators on the raw reference,HOLD
-Station,Launch,S9684.3,NO,STROKE,D2F-01L-D3,Four actuators on the raw reference,HOLD
-Station,Launch,XPJ7849P1.1,L,ARM_FEED,Boundary,ARM_FEED / S9681.1,HOLD
-Station,Launch,XPJ7850P1.1,L,KEYED,Boundary,KEYED / S9681.3,HOLD
-Station,Launch,XPJ7851P1.1,L,LEVER_OFF,Boundary,LEVER_OFF / S9682.2,HOLD
-Station,Launch,XPJ7852P1.1,L,LEVER_ON,Boundary,LEVER_ON / S9682.3,HOLD
-Station,Launch,XPJ7853P1.1,L,CENTER,Boundary,CENTER / S9683.3,HOLD
-Station,Launch,XPJ7854P1.1,L,STROKE,Boundary,STROKE / S9684.3,HOLD
-Station,Profile,XPJ7856P1.1,L,REF3,Boundary,REF3 / J9680.1,HOLD
-Station,Profile,XPJ7857P1.1,L,KEY_RETURN,Boundary,PORT_N / J9680.2,HOLD
-Station,Profile,XPJ7858P1.1,L,OC_K,Boundary,OC_K / J9680.3,HOLD
-Station,Profile,XPJ7859P1.1,L,RAW_UV,Boundary,RAW_UV / J9680.4,HOLD
-Station,Profile,XPJ7860P1.1,L,RAW_OV,Boundary,RAW_OV / J9680.5,HOLD
-Station,Profile,J9680.1,REF3,REF3,SMR-06V-B,B7 key   /   raw side,HOLD
-Station,Profile,J9680.2,N,KEY_RETURN,SMR-06V-B,B7 key   /   raw side,HOLD
-Station,Profile,J9680.3,OC,OC_K,SMR-06V-B,B7 key   /   raw side,HOLD
-Station,Profile,J9680.4,UV,RAW_UV,SMR-06V-B,B7 key   /   raw side,HOLD
-Station,Profile,J9680.5,OV,RAW_OV,SMR-06V-B,B7 key   /   raw side,HOLD
-Station,Profile,J9680.6,BLOCK,NC,SMR-06V-B,B7 key   /   raw side,HOLD
-Station,Profile,J9681.1,REF3,KEY_REF,SMP-06V-BC,B7 key   /   raw side,HOLD
-Station,Profile,J9681.2,N,KEY_N,SMP-06V-BC,B7 key   /   raw side,HOLD
-Station,Profile,J9681.3,OC,KEY_OC,SMP-06V-BC,B7 key   /   raw side,HOLD
-Station,Profile,J9681.4,UV,KEY_UV,SMP-06V-BC,B7 key   /   raw side,HOLD
-Station,Profile,J9681.5,OV,KEY_OV,SMP-06V-BC,B7 key   /   raw side,HOLD
-Station,Profile,J9681.6,BLOCK,NC,SMP-06V-BC,B7 key   /   raw side,HOLD
-Station,Profile,W9680.1,1,KEY_REF,Boundary,High trial code,HOLD
-Station,Profile,W9680.2,2,KEY_OC,Boundary,High trial code,HOLD
-Station,Profile,R9681.1,1,KEY_UV,PTF5621K500BYEK,High trial code,HOLD
-Station,Profile,R9681.2,2,KEY_N,PTF5621K500BYEK,High trial code,HOLD
-Station,Profile,R9682.1,1,KEY_OV,PTF562K0000BYEK,High trial code,HOLD
-Station,Profile,R9682.2,2,KEY_REF,PTF562K0000BYEK,High trial code,HOLD
-Station,Profile,S9685.1,COM,WET,D2F-01L-D3,High trial code,HOLD
-Station,Profile,S9685.2,NC,MEMBER_OK,D2F-01L-D3,High trial code,HOLD
-Station,Profile,S9685.3,NO,PILOT_OK,D2F-01L-D3,High trial code,HOLD
-Station,Profile,XCJ31200P1.1,L,MEMBER_OK,Boundary,MEMBER_OK / S9685.2,HOLD
-Station,Profile,XCJ7650P1.1,L,PILOT_OK,Boundary,PILOT_OK / S9685.3,HOLD
-Station,Profile,XPJ7863P1.1,L,THERM_FEED,Boundary,THERM_FEED / TS414.1,HOLD
-Station,Profile,TS414.1,1,THERM_FEED,F20A08005ACFA06E,"Independent NC body trip, provisional temperature",HOLD
-Station,Profile,TS414.2,2,COOL_A,F20A08005ACFA06E,"Independent NC body trip, provisional temperature",HOLD
-Station,Profile,TS503.1,1,COOL_A,F20A08005ACFA06E,"Independent NC body trip, provisional temperature",HOLD
-Station,Profile,TS503.2,2,COOL_B,F20A08005ACFA06E,"Independent NC body trip, provisional temperature",HOLD
-Station,Profile,TS504.1,1,COOL_B,F20A08005ACFA06E,"Independent NC body trip, provisional temperature",HOLD
-Station,Profile,TS504.2,2,PRE_COOL,F20A08005ACFA06E,"Independent NC body trip, provisional temperature",HOLD
-Station,Profile,XPJ7864P1.1,L,PRE_COOL,Boundary,PRE_COOL / TS504.2,HOLD
+Station,Start,S9672.1,COM,START_N,D2F-01,Local START,HOLD
+Station,Start,S9672.2,NC,NC,D2F-01,Local START,HOLD
+Station,Start,S9672.3,NO,START_RETURN,D2F-01,Local START,HOLD
+Station,Start,XPJ7845P1.1,L,START_N,Boundary,START_N / S9672.1,HOLD
+Station,Start,XPJ7846P1.1,L,START_RETURN,Boundary,PGND / S9672.3,HOLD
+Station,Start,S9685.1,COM,WET,D2F-01L-D3,Pilot appointment,HOLD
+Station,Start,S9685.2,NC,MEMBER_OK,D2F-01L-D3,Pilot appointment,HOLD
+Station,Start,S9685.3,NO,PILOT_OK,D2F-01L-D3,Pilot appointment,HOLD
+Station,Start,XCJ31200P1.1,L,MEMBER_OK,Boundary,MEMBER_OK / S9685.2,HOLD
+Station,Start,XCJ7650P1.1,L,PILOT_OK,Boundary,PILOT_OK / S9685.3,HOLD
+Station,Start,TS414.1,1,TH2,F20A08005ACFA06E,"Independent NC body trip, provisional temperature",HOLD
+Station,Start,TS414.2,2,COOL_TEST,F20A08005ACFA06E,"Independent NC body trip, provisional temperature",HOLD
+Station,Start,TS415.1,1,COOL_TEST,F20A08005ACFA06E,"Independent NC body trip, provisional temperature",HOLD
+Station,Start,TS415.2,2,COOL_A,F20A08005ACFA06E,"Independent NC body trip, provisional temperature",HOLD
+Station,Start,TS503.1,1,COOL_A,F20A08005ACFA06E,"Independent NC body trip, provisional temperature",HOLD
+Station,Start,TS503.2,2,COOL_B,F20A08005ACFA06E,"Independent NC body trip, provisional temperature",HOLD
+Station,Start,TS504.1,1,COOL_B,F20A08005ACFA06E,"Independent NC body trip, provisional temperature",HOLD
+Station,Start,TS504.2,2,TH3,F20A08005ACFA06E,"Independent NC body trip, provisional temperature",HOLD
 Station,Panel,B1401.1,PLUS,MOTOR,9GA0412P6G001,Motor and local air,HOLD
 Station,Panel,B1401.2,GND,MOTOR_N,9GA0412P6G001,Motor and local air,HOLD
 Station,Panel,B1401.3,TACH,TACH,9GA0412P6G001,Motor and local air,HOLD
@@ -333,8 +232,6 @@ Station,Panel,TS9410.1,1,LOCAL_NC,F20A08005ACFA06E,"Independent NC body trip, pr
 Station,Panel,TS9410.2,2,TH1,F20A08005ACFA06E,"Independent NC body trip, provisional temperature",HOLD
 Station,Panel,TS9411.1,1,TH1,F20A08005ACFA06E,"Independent NC body trip, provisional temperature",HOLD
 Station,Panel,TS9411.2,2,TH2,F20A08005ACFA06E,"Independent NC body trip, provisional temperature",HOLD
-Station,Panel,TS9412.1,1,TH2,F20A08005ACFA06E,"Independent NC body trip, provisional temperature",HOLD
-Station,Panel,TS9412.2,2,TH3,F20A08005ACFA06E,"Independent NC body trip, provisional temperature",HOLD
 Station,Panel,TS9413.1,1,TH3,F20A08005ACFA06E,"Independent NC body trip, provisional temperature",HOLD
 Station,Panel,TS9413.2,2,TH4,F20A08005ACFA06E,"Independent NC body trip, provisional temperature",HOLD
 Station,Panel,TS9414.1,1,TH4,F20A08005ACFA06E,"Independent NC body trip, provisional temperature",HOLD
@@ -349,7 +246,7 @@ Station,Branches,FH501.C,CAP,CAP501,0031.1631,FH501   /   external bay,HOLD
 Station,Branches,FH501.2,SIDE,BUS_TAP_1,0031.1631,FH501   /   external bay,HOLD
 Station,Branches,F501.1,1,TIP501,0314010.MXP,One 314 6.3 × 32 link,HOLD
 Station,Branches,F501.2,2,CAP501,0314010.MXP,One 314 6.3 × 32 link,HOLD
-Station,Branches,XPJ7843P1.1,L,TEE_F,Boundary,TEE_F / FH1101.2,HOLD
+Station,Branches,XPJ7843P1.1,L,TEE_F,Boundary,P1 / FH1101.2,HOLD
 Station,Branches,FH1101.2,DEEP,TEE_F,0031.1631,FH1101   /   external bay,HOLD
 Station,Branches,FH1101.D,TIP,TIP1101,0031.1631,FH1101   /   external bay,HOLD
 Station,Branches,FH1101.C,CAP,CAP1101,0031.1631,FH1101   /   external bay,HOLD
@@ -366,38 +263,6 @@ Station,Branches,XPJ554P1.1,L,J104_N,Boundary,PGND / J104.2,HOLD
 Station,Branches,W9601.P1,P1,P1,C3-CU-TAP,Internal J104 and W9601,HOLD
 Station,Branches,W9601.P2,P2,P2,C3-CU-TAP,Internal J104 and W9601,HOLD
 Station,Branches,XPJ7844P1.1,L,P1,Boundary,P1 / W9601.P1,HOLD
-Station,Branches,R9500.1,1,OUT_F,MRS25000C3303FCT00,"At terminal, two series protected service resistors",HOLD
-Station,Branches,R9500.2,2,DEAD0,MRS25000C3303FCT00,"At terminal, two series protected service resistors",HOLD
-Station,Branches,R9501.1,1,DEAD0,MRS25000C3303FCT00,"At terminal, two series protected service resistors",HOLD
-Station,Branches,R9501.2,2,TAB0,MRS25000C3303FCT00,"At terminal, two series protected service resistors",HOLD
-Station,Branches,R9502.1,1,BUS_TAP_1,MRS25000C3303FCT00,"At terminal, two series protected service resistors",HOLD
-Station,Branches,R9502.2,2,DEAD1,MRS25000C3303FCT00,"At terminal, two series protected service resistors",HOLD
-Station,Branches,R9503.1,1,DEAD1,MRS25000C3303FCT00,"At terminal, two series protected service resistors",HOLD
-Station,Branches,R9503.2,2,TAB1,MRS25000C3303FCT00,"At terminal, two series protected service resistors",HOLD
-Station,Branches,R9504.1,1,BUS_TAP_2,MRS25000C3303FCT00,"At terminal, two series protected service resistors",HOLD
-Station,Branches,R9504.2,2,DEAD2,MRS25000C3303FCT00,"At terminal, two series protected service resistors",HOLD
-Station,Branches,R9505.1,1,DEAD2,MRS25000C3303FCT00,"At terminal, two series protected service resistors",HOLD
-Station,Branches,R9505.2,2,TAB2,MRS25000C3303FCT00,"At terminal, two series protected service resistors",HOLD
-Station,Branches,R9506.1,1,TEE_F,MRS25000C3303FCT00,"At terminal, two series protected service resistors",HOLD
-Station,Branches,R9506.2,2,DEAD3,MRS25000C3303FCT00,"At terminal, two series protected service resistors",HOLD
-Station,Branches,R9507.1,1,DEAD3,MRS25000C3303FCT00,"At terminal, two series protected service resistors",HOLD
-Station,Branches,R9507.2,2,TAB3,MRS25000C3303FCT00,"At terminal, two series protected service resistors",HOLD
-Station,Branches,R9508.1,1,STORE_P,MRS25000C3303FCT00,"At terminal, two series protected service resistors",HOLD
-Station,Branches,R9508.2,2,DEAD4,MRS25000C3303FCT00,"At terminal, two series protected service resistors",HOLD
-Station,Branches,R9509.1,1,DEAD4,MRS25000C3303FCT00,"At terminal, two series protected service resistors",HOLD
-Station,Branches,R9509.2,2,TAB4,MRS25000C3303FCT00,"At terminal, two series protected service resistors",HOLD
-Station,Branches,R9510.1,1,STORE_N,MRS25000C3303FCT00,"At terminal, two series protected service resistors",HOLD
-Station,Branches,R9510.2,2,DEAD5,MRS25000C3303FCT00,"At terminal, two series protected service resistors",HOLD
-Station,Branches,R9511.1,1,DEAD5,MRS25000C3303FCT00,"At terminal, two series protected service resistors",HOLD
-Station,Branches,R9511.2,2,TAB5,MRS25000C3303FCT00,"At terminal, two series protected service resistors",HOLD
-Station,Branches,R9512.1,1,JBAT_N,MRS25000C3303FCT00,"At terminal, two series protected service resistors",HOLD
-Station,Branches,R9512.2,2,DEAD6,MRS25000C3303FCT00,"At terminal, two series protected service resistors",HOLD
-Station,Branches,R9513.1,1,DEAD6,MRS25000C3303FCT00,"At terminal, two series protected service resistors",HOLD
-Station,Branches,R9513.2,2,TAB6,MRS25000C3303FCT00,"At terminal, two series protected service resistors",HOLD
-Station,Branches,R9514.1,1,CHG_TN,MRS25000C3303FCT00,"At terminal, two series protected service resistors",HOLD
-Station,Branches,R9514.2,2,DEAD7,MRS25000C3303FCT00,"At terminal, two series protected service resistors",HOLD
-Station,Branches,R9515.1,1,DEAD7,MRS25000C3303FCT00,"At terminal, two series protected service resistors",HOLD
-Station,Branches,R9515.2,2,TAB7,MRS25000C3303FCT00,"At terminal, two series protected service resistors",HOLD
 Station,Trunk,JA9105.P1,BUS48,P1,43025-1200,JA9105   /   face A,HOLD
 Station,Trunk,JA9105.P2,P2,AP2_METAL,43025-1200,JA9105   /   face A,HOLD
 Station,Trunk,JA9105.S1,CANH,CANH,43025-1200,JA9105   /   face A,HOLD
@@ -472,28 +337,6 @@ Station,Clock,S9673.3,NO,K2_NO5,D2F-01F-D3,Dual cap position   /   local wetting
 Station,Clock,XCJ1874P1.1,L,K2_WET,Boundary,K2_WET / S9673.1,HOLD
 Station,Clock,XCJ1875P1.1,L,K2_NC5,Boundary,K2_NC5 / S9673.2,HOLD
 Station,Clock,XCJ1876P1.1,L,K2_NO5,Boundary,K2_NO5 / S9673.3,HOLD
-Station,Evidence,XPJ31700P1.1,L,L_BIAS,Boundary,L_BIAS / Control.J31700.1,HOLD
-Station,Evidence,XCJ31700P1.1,L,L_BIAS,Boundary,L_BIAS / Power.J31700.1,HOLD
-Station,Evidence,XPJ31701P1.1,L,B_BIAS,Boundary,B_BIAS / Control.J31701.1,HOLD
-Station,Evidence,XCJ31701P1.1,L,B_BIAS,Boundary,B_BIAS / Power.J31701.1,HOLD
-Station,Evidence,XPJ31702P1.1,L,L_PLUS,Boundary,L_PLUS / Control.J31702.1,HOLD
-Station,Evidence,XCJ31702P1.1,L,L_PLUS,Boundary,L_PLUS / Power.J31702.1,HOLD
-Station,Evidence,XPJ31703P1.1,L,B_PLUS,Boundary,B_PLUS / Control.J31703.1,HOLD
-Station,Evidence,XCJ31703P1.1,L,B_PLUS,Boundary,B_PLUS / Power.J31703.1,HOLD
-Station,Evidence,XPJ31704P1.1,L,L_MINUS,Boundary,L_MINUS / Control.J31704.1,HOLD
-Station,Evidence,XCJ31704P1.1,L,L_MINUS,Boundary,L_MINUS / Power.J31704.1,HOLD
-Station,Evidence,XPJ31705P1.1,L,B_MINUS,Boundary,B_MINUS / Control.J31705.1,HOLD
-Station,Evidence,XCJ31705P1.1,L,B_MINUS,Boundary,B_MINUS / Power.J31705.1,HOLD
-Station,Evidence,XPJ31706P1.1,L,D_REVERSE,Boundary,D_REVERSE / Control.J31706.1,HOLD
-Station,Evidence,XCJ31706P1.1,L,D_REVERSE,Boundary,D_REVERSE / Power.J31706.1,HOLD
-Station,Evidence,XPJ31707P1.1,L,B_REVERSE,Boundary,B_REVERSE / Control.J31707.1,HOLD
-Station,Evidence,XCJ31707P1.1,L,B_REVERSE,Boundary,B_REVERSE / Power.J31707.1,HOLD
-Station,Evidence,XPJ31708P1.1,L,L_LOAD,Boundary,L_LOAD / Control.J31708.1,HOLD
-Station,Evidence,XCJ31708P1.1,L,L_LOAD,Boundary,L_LOAD / Power.J31708.1,HOLD
-Station,Evidence,XPJ31709P1.1,L,B_LOAD,Boundary,B_LOAD / Control.J31709.1,HOLD
-Station,Evidence,XCJ31709P1.1,L,B_LOAD,Boundary,B_LOAD / Power.J31709.1,HOLD
-Station,Evidence,XPJ31710P1.1,L,EQ_REQ,Boundary,EQ_REQ / Control.J31710.1,HOLD
-Station,Evidence,XCJ31710P1.1,L,EQ_REQ,Boundary,EQ_REQ / Power.J31710.1,HOLD
 Station,ProbeAP2,XCJ32000P1.1,L,AP2_TX,Boundary,AP2_TX / T32000.1,HOLD
 Station,ProbeAP2,XCJ32001P1.1,L,AP2_TN,Boundary,PGND / C32000.1,HOLD
 Station,ProbeAP2,XCJ32002P1.1,L,AP2_RX,Boundary,AP2_RX / L32000.1,HOLD
@@ -572,42 +415,6 @@ Station,ProbeARF,L32020.3,CAL+,ARF_CC,C3-AIR,Threaded conductor and calibration,
 Station,ProbeARF,L32020.4,CAL-,ARF_L,C3-AIR,Threaded conductor and calibration,HOLD
 Station,ProbeARF,L32020.5,IN,ARF_METAL,C3-AIR,Threaded conductor and calibration,HOLD
 Station,ProbeARF,L32020.6,OUT,CLK_R_A,C3-AIR,Threaded conductor and calibration,HOLD
-Station,Checks,XPJ31800P1.1,L,CHECK_CAP_P,Boundary,CHECK_CAP_P / J31850.1,HOLD
-Station,Checks,J31850.1,TEST,CHECK_CAP_P,C3-CHECK-2,Single insulated 2 mm test well with recessed contact,HOLD
-Station,Checks,XPJ31801P1.1,L,CHECK_HV_LOCAL,Boundary,CHECK_HV_LOCAL / J31851.1,HOLD
-Station,Checks,J31851.1,TEST,CHECK_HV_LOCAL,C3-CHECK-2,Single insulated 2 mm test well with recessed contact,HOLD
-Station,Checks,XPJ31802P1.1,L,CHECK_L_IN,Boundary,CHECK_L_IN / J31852.1,HOLD
-Station,Checks,J31852.1,TEST,CHECK_L_IN,C3-CHECK-2,Single insulated 2 mm test well with recessed contact,HOLD
-Station,Checks,XPJ31803P1.1,L,CHECK_LV_IN,Boundary,CHECK_LV_IN / J31853.1,HOLD
-Station,Checks,J31853.1,TEST,CHECK_LV_IN,C3-CHECK-2,Single insulated 2 mm test well with recessed contact,HOLD
-Station,Checks,XPJ31804P1.1,L,CHECK_BAT_RAW,Boundary,CHECK_BAT_RAW / J31854.1,HOLD
-Station,Checks,J31854.1,TEST,CHECK_BAT_RAW,C3-CHECK-2,Single insulated 2 mm test well with recessed contact,HOLD
-Station,Checks,XPJ31805P1.1,L,CHECK_PROT,Boundary,CHECK_PROT / J31855.1,HOLD
-Station,Checks,J31855.1,TEST,CHECK_PROT,C3-CHECK-2,Single insulated 2 mm test well with recessed contact,HOLD
-Station,Checks,XPJ31806P1.1,L,CHECK_PGND,Boundary,CHECK_PGND / J31856.1,HOLD
-Station,Checks,J31856.1,TEST,CHECK_PGND,C3-CHECK-2,Single insulated 2 mm test well with recessed contact,HOLD
-Station,Checks,XPJ31807P1.1,L,CHECK_PORT_N,Boundary,CHECK_PORT_N / J31857.1,HOLD
-Station,Checks,J31857.1,TEST,CHECK_PORT_N,C3-CHECK-2,Single insulated 2 mm test well with recessed contact,HOLD
-Station,Checks,XPJ31808P1.1,L,CHECK_RAW_POST_PWR,Boundary,CHECK_RAW_POST_PWR / J31858.1,HOLD
-Station,Checks,J31858.1,TEST,CHECK_RAW_POST_PWR,C3-CHECK-2,Single insulated 2 mm test well with recessed contact,HOLD
-Station,Checks,XPJ31809P1.1,L,CHECK_LOCAL_SW,Boundary,CHECK_LOCAL_SW / J31859.1,HOLD
-Station,Checks,J31859.1,TEST,CHECK_LOCAL_SW,C3-CHECK-2,Single insulated 2 mm test well with recessed contact,HOLD
-Station,Checks,XPJ31810P1.1,L,CHECK_P1,Boundary,CHECK_P1 / J31860.1,HOLD
-Station,Checks,J31860.1,TEST,CHECK_P1,C3-CHECK-2,Single insulated 2 mm test well with recessed contact,HOLD
-Station,Checks,XPJ31811P1.1,L,CHECK_RES_HI,Boundary,CHECK_RES_HI / J31861.1,HOLD
-Station,Checks,J31861.1,TEST,CHECK_RES_HI,C3-CHECK-2,Single insulated 2 mm test well with recessed contact,HOLD
-Station,Checks,XPJ31812P1.1,L,CHECK_RES_MID,Boundary,CHECK_RES_MID / J31862.1,HOLD
-Station,Checks,J31862.1,TEST,CHECK_RES_MID,C3-CHECK-2,Single insulated 2 mm test well with recessed contact,HOLD
-Station,Checks,XPJ31813P1.1,L,CHECK_RELEASE_24,Boundary,CHECK_RELEASE_24 / J31863.1,HOLD
-Station,Checks,J31863.1,TEST,CHECK_RELEASE_24,C3-CHECK-2,Single insulated 2 mm test well with recessed contact,HOLD
-Station,Checks,J31864.1,TEST,TAB0,C3-CHECK-2,Single insulated 2 mm test well with recessed contact,HOLD
-Station,Checks,J31865.1,TEST,TAB1,C3-CHECK-2,Single insulated 2 mm test well with recessed contact,HOLD
-Station,Checks,J31866.1,TEST,TAB2,C3-CHECK-2,Single insulated 2 mm test well with recessed contact,HOLD
-Station,Checks,J31867.1,TEST,TAB3,C3-CHECK-2,Single insulated 2 mm test well with recessed contact,HOLD
-Station,Checks,J31868.1,TEST,TAB4,C3-CHECK-2,Single insulated 2 mm test well with recessed contact,HOLD
-Station,Checks,J31869.1,TEST,TAB5,C3-CHECK-2,Single insulated 2 mm test well with recessed contact,HOLD
-Station,Checks,J31870.1,TEST,TAB6,C3-CHECK-2,Single insulated 2 mm test well with recessed contact,HOLD
-Station,Checks,J31871.1,TEST,TAB7,C3-CHECK-2,Single insulated 2 mm test well with recessed contact,HOLD
 Cap,Cap,J9107.P1,BLIND,NC,43025-1200,J9107   /   keyed blind end,HOLD
 Cap,Cap,J9107.P2,BLIND,NC,43025-1200,J9107   /   keyed blind end,HOLD
 Cap,Cap,J9107.S1,CANH,END_H,43025-1200,J9107   /   keyed blind end,HOLD

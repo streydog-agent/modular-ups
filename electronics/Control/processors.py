@@ -6,14 +6,14 @@ mcu = list(csv.DictReader(io.StringIO("""device,pin,pad,net,allocation,passive,r
 U701,1,VBAT,V3V3_LOCAL,power,-,supply,0
 U701,2,PC13,MON_FAULT_N,monitor,-,reset mux,0
 U701,3,PC14,MON_PORT_LOCKED,monitor,-,reset mux,0
-U701,4,PC15,MON_SAFE_OFF,monitor,-,reset mux,0
+U701,4,PC15,MON_PILOT_OK,monitor,-,reset mux,0
 U701,5,PF0,OSC_IN,HSE bypass,16MHz HSE bypass X701,reset mux,0
 U701,6,PF1,NC,NC,-,reset mux,0
 U701,7,NRST,NRST,NRST,10k up R702,hardware NRST,0
-U701,8,PC0,BANK_GAP_A,ADC1_IN6,-,reset mux,0
+U701,8,PC0,LV_MATCH,input voltage match,10k down R1926,reset mux,0
 U701,9,PC1,VRAW_A_IN,ADC1_IN7,-,reset mux,0
-U701,10,PC2,POST_ADC,"ADC12_IN8, R401",-,reset mux,0
-U701,11,PC3,VPROT_A,ADC1_IN9,-,reset mux,0
+U701,10,PC2,POST_ADC,"ADC12_IN8, R9670",-,reset mux,0
+U701,11,PC3,OUT_MATCH,output voltage match,10k down R1927,reset mux,0
 U701,12,PA0,VLV_A,ADC12_IN1,-,reset mux,0
 U701,13,PA1,VHV_A,ADC12_IN2 + COMP1_INP,-,reset mux,0
 U701,14,PA2,VBUS_A,ADC1_IN3 pilot,-,reset mux,0
@@ -27,8 +27,8 @@ U701,21,PA7,DIN_P,AF5 SPI1 MOSI,-,reset mux,0
 U701,22,PC4,BR_ADC,ADC2_IN5,-,reset mux,0
 U701,23,PC5,T_AMB,ADC2_IN11,-,reset mux,0
 U701,24,PB0,CS_N_P,future request,10k up R782,reset mux,0
-U701,25,PB1,MON_MAIN_FB,monitor,-,reset mux,0
-U701,26,PB2,MON_PRE_FB,monitor,-,reset mux,0
+U701,25,PB1,MAIN_VERIFIED,conditional after pickup,10k down R1928,reset mux,0
+U701,26,PB2,OUT_VERIFIED,conditional after pickup,10k down R1929,reset mux,0
 U701,27,VSSA,PGND,power,-,supply,0
 U701,28,VREF+,VDDA,power,-,supply,0
 U701,29,VDDA,VDDA,power,-,supply,0
@@ -53,18 +53,18 @@ U701,47,VSS,PGND,power,-,supply,0
 U701,48,VDD,V3V3_LOCAL,power,-,supply,0
 U701,49,PA13,SWDIO,AF0 SWDIO,-,SWD only,0
 U701,50,PA14,SWCLK,AF0 SWCLK,-,SWD only,0
-U701,51,PA15,MON_K_OUT_FB,monitor,-,SWD only / release JTAG,0
+U701,51,PA15,MON_K_OUT_REQ,monitor,-,SWD only / release JTAG,0
 U701,52,PC10,AUX_ARM,fresh cold sample request,10k down R8307,reset mux,0
 U701,53,PC11,CLOCK_ARM,request new receiver lock,10k down R8308,reset mux,0
 U701,54,PC12,PWM_REQ,request with authorized nonzero CCR,10k down R704,reset mux,0
 U701,55,PD2,ENROLLED,cold roster and probes,10k down R706,reset mux,0
-U701,56,PB3,MON_FRONT_OK,monitor,-,SWD only / release JTAG,0
+U701,56,PB3,MON_JOIN_REQ,monitor,-,SWD only / release JTAG,0
 U701,57,PB4,MON_PROOF_OK,monitor,-,SWD only / release JTAG / disable PA10 Rd,0
 U701,58,PB5,MON_CMD_OK,monitor,-,reset mux,0
 U701,59,PB6,MON_PERMIT,monitor,-,disable PA9 Rd before heartbeat,0
 U701,60,PB7,MON_HARD_OK,monitor,-,reset mux,0
 U701,61,PB8_BOOT0,COMP_OK,AF8 COMP1_OUT inverted,"10k down R701, Flash option proof required","boot from flash independent of pin, low inhibits",0
-U701,62,PB9,FRONT_CMD,K8101 P+N request,10k down R703,reset mux,0
+U701,62,PB9,AUX_HOLD,hold the 12 V converter,10k down R703,reset mux,0
 U701,63,VSS,PGND,power,-,supply,0
 U701,64,VDD,V3V3_LOCAL,power,-,supply,0
 """)))
@@ -82,7 +82,7 @@ fpga = list(csv.DictReader(io.StringIO("""pin,name,bank,dual,net,direction
 10,PL4B,3,-,CK_WD_OK,input
 11,VCCIO3,3,-,V3V3_LOCAL,power_in
 12,PL5A,3,PCLKT3_1,INTERLOCK_OK,input
-13,PL5B,3,PCLKC3_1,NC,no_connect
+13,PL5B,3,PCLKC3_1,MAIN_VERIFIED,input
 14,PL5C,3,-,DRIVE_OK,input
 15,PL5D,3,-,FAST_TRIP,input
 16,PL8A,3,-,EXT_OK,input
@@ -90,18 +90,18 @@ fpga = list(csv.DictReader(io.StringIO("""pin,name,bank,dual,net,direction
 18,PL8C,3,-,INPUT_LOSS,input
 19,PL8D,3,-,BR_CLEAR,input
 20,PL9A,3,PCLKT3_0,LOAD_REQUEST,output
-21,PL9B,3,PCLKC3_0,NC,no_connect
+21,PL9B,3,PCLKC3_0,OUT_VERIFIED,input
 22,GND,-,-,PGND,power_in
 23,VCCIO3,3,-,V3V3_LOCAL,power_in
 24,PL10C,3,-,PWM_REQ,input
 25,PL10D,3,-,ENROLLED,input
 26,VCCIO2,2,-,V3V3_LOCAL,power_in
-27,PB4C,2,CSSPIN,BANK_PRE_CMD,output
+27,PB4C,2,CSSPIN,NC,no_connect
 28,PB4D,2,-,RAILS_OK,input
 29,PB6A,2,-,WD_KICK,input
 30,PB6B,2,-,CMD_FRESH,input
-31,PB6C,2,MCLK/CCLK,BANK_VALID,input
-32,PB6D,2,SO/SPISO,ALLOW_A_CMD,output
+31,PB6C,2,MCLK/CCLK,NC,no_connect
+32,PB6D,2,SO/SPISO,NC,no_connect
 33,GND,-,-,PGND,power_in
 34,PB9A,2,PCLKT2_0,PROBE_CAN,output
 35,PB9B,2,PCLKC2_0,PROBE_CLOCK,output
@@ -110,13 +110,13 @@ fpga = list(csv.DictReader(io.StringIO("""pin,name,bank,dual,net,direction
 38,PB11A,2,PCLKT2_1,PROBE_NOK,input
 39,PB11B,2,PCLKC2_1,FPGA_SAFE_KICK,output
 40,PB15A,2,-,CLOCK_ARM,input
-41,PB15B,2,-,BR_HOT,input
+41,PB15B,2,-,MAIN_PEAK,input
 42,PB18A,2,-,BR_PEAK,input
 43,PB18B,2,-,BR_REVERSE,input
 44,GND,-,-,PGND,power_in
-45,PB18C,2,-,POST_VALID,input
+45,PB18C,2,-,AUX_HOLD,input
 46,VCCIO2,2,-,V3V3_LOCAL,power_in
-47,PB18D,2,-,WAKE_EDGE,input
+47,PB18D,2,-,LIVE,input
 48,PB20C,2,SN,CK_SN_N,input
 49,PB20D,2,SI/SISPI,NC,no_connect
 50,VCC,-,-,V3V3_LOCAL,power_in
@@ -128,14 +128,14 @@ fpga = list(csv.DictReader(io.StringIO("""pin,name,bank,dual,net,direction
 56,GND,-,-,PGND,power_in
 57,PR9B,1,-,HARD_OK,output
 58,PR9A,1,-,CMD_OK,output
-59,PR8D,1,-,MAIN_FB,input
+59,PR8D,1,-,LV_MATCH,input
 60,PR8C,1,-,CLK_OK,output
 61,PR8A,1,-,RX_VALID,output
-62,PR5D,1,PCLKC1_0,ALLOW_B_CMD,output
-63,PR5C,1,PCLKT1_0,LOCAL_PRE_OK,input
-64,PR5B,1,-,K_OUT_FB,input
+62,PR5D,1,PCLKC1_0,JOIN_CMD,output
+63,PR5C,1,PCLKT1_0,MEMBER_OK,input
+64,PR5B,1,-,OUT_MATCH,input
 65,PR5A,1,-,POWER_OK,output
-66,PR4D,1,-,FRONT_MADE,input
+66,PR4D,1,-,PILOT_OK,input
 67,PR4C,1,-,CMD_DIG,input
 68,PR4B,1,-,DE_REQ,output
 69,PR4A,1,-,CLK_D,output
@@ -147,17 +147,17 @@ fpga = list(csv.DictReader(io.StringIO("""pin,name,bank,dual,net,direction
 75,PR2A,1,-,K2_NO,input
 76,PT17D,0,DONE,CK_DONE,output
 77,PT17C,0,INITN,CK_INIT_N,output
-78,PT16C,0,-,NC,no_connect
+78,PT16C,0,-,TEST_MODE,output
 79,GND,-,-,PGND,power_in
 80,VCCIO0,0,-,V3V3_LOCAL,power_in
 81,PT15D,0,PROGRAMN,CK_PROGRAM_N,input
 82,PT15C,0,JTAGENB,CK_JTAGEN,input
-83,PT15B,0,-,NC,no_connect
+83,PT15B,0,-,TEST_FIRE,output
 84,PT15A,0,-,LINK_OK,input
-85,PT12D,0,SDA/PCLKC0_0,RAW_SDA,open_drain
-86,PT12C,0,SCL/PCLKT0_0,RAW_SCL,open_drain
+85,PT12D,0,SDA/PCLKC0_0,NC,no_connect
+86,PT12C,0,SCL/PCLKT0_0,NC,no_connect
 87,PT12B,0,PCLKC0_1,CMD_PWM,input
-88,PT12A,0,PCLKT0_1,NC,no_connect
+88,PT12A,0,PCLKT0_1,TEST_REQ,input
 89,NC,-,-,NC,no_connect
 90,PT11D,0,TMS,CK_TMS,input
 91,PT11C,0,TCK,CK_TCK,input
@@ -181,11 +181,11 @@ def osc(n, frequency, pin):
 def processors():
     sheet("Processor", "Station controller", "U701  /  16 MHz HSE bypass    •    PA8 TIM1 at 20 kHz    •    PB8 is a hard veto, never a boot selector")
     block("01    STM32G474RET6", "PA0 / PA1 / PA2 are separate analog channels.",
-          "PC2 reads R401. Raw total is over isolated I²C.", "PC0 is the independent K501 residual.")
+          "PC2 is total current, PC4 is export current.", "PC0 and PC3 are match authorizations.")
     chip(701, "STM32G474RET6", "Package_QFP:LQFP-64_10x10mm_P0.5mm",
          [x["pad"] for x in mcu], [x["net"] for x in mcu], bypass=False,
-         inputs=(2,3,4,5,8,9,10,11,12,13,14,17,20,22,23,25,26,36,38,39,45,50,51,56,57,58,59,60),
-         out=(18,19,21,24,30,33,34,35,37,40,41,42,43,44,46,52,53,54,55,61,62),
+         inputs=(2,3,4,5,9,10,12,13,14,17,20,22,23,36,38,39,45,50,51,56,57,58,59,60),
+         out=(8,11,18,19,21,24,25,26,30,33,34,35,37,40,41,42,43,44,46,52,53,54,55,61,62),
          io=(7,49), supplies=(1,15,16,27,28,29,31,32,47,48,63,64))
     osc(701,16,"OSC_IN")
     dec(717,V,G,"X701")
@@ -202,12 +202,12 @@ def processors():
         cap(n,value,"VDDA",link="U701")
     dec(713,V,G,"U701")  # VBAT
     for n,wire in [(772,"WD_KICK"),(775,"CMD_FRESH"),(8307,"AUX_ARM"),(8308,"CLOCK_ARM"),
-                   (704,"PWM_REQ"),(706,"ENROLLED"),(703,"FRONT_CMD")]:
+                   (704,"PWM_REQ"),(706,"ENROLLED"),(703,"AUX_HOLD")]:
         res(n,"10K",wire,G)
-    block("03    Logic observations", "Positive contact proofs remain low on an open wire.",
+    block("03    Logic observations", "Relay requests are not pickup feedback.",
           "PB3 / PB4 / PA15 require release of debug muxes.", "SWD access only with a cold isolated fixture.")
-    for n,names in [(711,"FAULT_N PORT_LOCKED SAFE_OFF MAIN_FB PRE_FB K_OUT_FB"),
-                    (712,"FRONT_OK PROOF_OK CMD_OK PERMIT HARD_OK")]:
+    for n,names in [(711,"FAULT_N PORT_LOCKED PILOT_OK K_OUT_REQ"),
+                    (712,"JOIN_REQ PROOF_OK CMD_OK PERMIT HARD_OK")]:
         nets = [G]*20
         nets[19] = V
         data = names.split()
@@ -224,10 +224,10 @@ def processors():
     sheet("Sequencer", "MachXO2 sequencing and supervision",
           "U1802  /  100 MHz oscillator    •    100 kHz phase assignment    •    Configuration is never permission")
     block("01    Controller banks 3, 2, 1 and 0", "Check pin order and dual functions in FPGA.csv.",
-          "All banks at 3V3. Retain JTAG.", "Pads 85 / 86 require open drain only.")
+          "All banks at 3V3. Retain JTAG.", "Pins 27, 31, 32, 85, 86 are disconnected.")
     directions = {d:[int(a["pin"]) for a in fpga if a["direction"]==d] for d in
                   ("input","output","power_in","open_drain")}
-    # DONE and INITN are configured as open drain. No push-pull drive on the raw ADC pair.
+    # DONE and INITN are configured as open drain. Dual-purpose SPI startup pads are unused.
     chip(1802,"LCMXO2-1200HC-6TG100I","Package_QFP:TQFP-100_14x14mm_P0.5mm",
          [x["name"] for x in fpga],[x["net"] for x in fpga],bypass=False,
          inputs=directions["input"], out=[n for n in directions["output"] if n not in (76,77)],
@@ -245,13 +245,13 @@ def processors():
                   (8304,"CK_SN_N"),(8326,"CK_INIT_N"),(8327,"CK_TMS"),(8328,"CK_TDI")]:
         res(n,"1K" if n==8301 else "4K7",sig,V)
     res(8300,"4K7","CK_TCK",G)
-    block("03    Configuration and raw telemetry", "Mask all commands on either configuration fault.",
-          "Check MCLK / SPISO during startup and recovery.", "Raw SCL / SDA pulled up only on Power.")
-    power(685,686)
+    block("03    Configuration and sequence observation", "Mask all commands on either configuration fault.",
+          "Confirm relay and test outputs start low.", "PC0 and PC3 consent must expire on any loss.")
+    power(7635)
     for n,sig in [(8310,"CK_TMS"),(8311,"CK_TCK"),(8312,"CK_TDI"),(8313,"CK_TDO"),
                   (8317,"CK_PROGRAM_N"),(8318,"CK_DONE"),(8319,"CK_INIT_N"),(1316,"CLK_RST_N"),
                   (1317,G),(1207,"POWER_OK"),(1304,"HARD_OK"),(1305,"CLK_OK"),
-                  (1313,"RX_VALID"),(1314,"K_OUT_FB"),(1315,"MAIN_FB"),(1222,"FRONT_MADE")]:
+                  (1313,"RX_VALID"),(1314,"OUT_VERIFIED"),(1315,"MAIN_VERIFIED"),(1222,"AUX_HOLD")]:
         tp(n,sig)
     for n,sig in enumerate("SEQUENCE_OK CLK_OK RX_VALID HARD_OK POWER_OK CMD_OK".split(),1805):
         res(n,"4K7",sig,G)

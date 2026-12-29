@@ -44,9 +44,9 @@ C43,J7515.1,DRDY_N,JawN.J7515.1,DRDY_N,Control.U31101.5,Bind again at station le
 C44,J7516.1,DIAG_N,JawN.J7516.1,DIAG_N,Control.U31101.3,Bind again at station level,HOLD
 C45,J7517.1,PULSE_N,JawN.J7517.1,PULSE_N,Control.U31101.4,Bind again at station level,HOLD
 C46,J7518.1,PGND,JawN.J7518.1,PGND,Control.U31100.6,Bind again at station level,HOLD
-C47,J7521.1,VPOST_A_IN,Raw.J7521.1,BANK_GAP_A,Power.J7839.1,"Reassign PC0 to K501 independent pickup, PC2 monitors signed R401",HOLD
+C47,J7521.1,VPOST_A_IN,Raw.J7521.1,-,-,"PC0 indicates LV_MATCH, PC2 monitors signed R9670",HOLD
 C48,J7522.1,VRAW_A_IN,Raw.J7522.1,VRAW_A_IN,Power.J7817.1,Bind again at station level,HOLD
-C49,J7523.1,VPROT_A,Raw.J7523.1,VPROT_A,Power.J7818.1,Bind again at station level,HOLD
+C49,J7523.1,VPROT_A,Raw.J7523.1,-,-,"Local cold probe, no path to an obsolete interface",HOLD
 C50,J7524.1,VLV_A,Raw.J7524.1,VLV_A,Power.J7807.1,Bind again at station level,HOLD
 C51,J7525.1,VHV_A,Raw.J7525.1,VHV_A,Power.J7808.1,Bind again at station level,HOLD
 C52,J7526.1,VBUS_A,Raw.J7526.1,VBUS_A,Power.J7810.1,Bind again at station level,HOLD
@@ -54,33 +54,33 @@ C53,J7527.1,T_AMB,Raw.J7527.1,T_AMB,Air.NTC,Bind again at station level,HOLD
 C54,J7528.1,PGND,Raw.J7528.1,PGND,Air.Return,Bind again at station level,HOLD
 C55,J7601.1,FAULT_N,Station.J7601.1,FAULT_N,Local.Healthy,Demand positive local physical evidence or the signed C1 link,HOLD
 C56,J7602.1,PORT_LOCKED,Station.J7602.1,PORT_LOCKED,Local.Lock,Demand positive local physical evidence or the signed C1 link,HOLD
-C57,J7603.1,SAFE_OFF,Station.J7603.1,SAFE_OFF,Control.U31211.6,Demand positive local physical evidence or the signed C1 link,HOLD
-C58,J7604.1,MAIN_FB,Station.J7604.1,MAIN_FB,Control.U31714.5,Demand positive local physical evidence or the signed C1 link,HOLD
-C59,J7605.1,PRE_FB,Station.J7605.1,PRE_FB,Control.U31700.5,Demand positive local physical evidence or the signed C1 link,HOLD
-C60,J7606.1,K_OUT_FB,Station.J7606.1,K_OUT_FB,Control.U31714.9,Demand positive local physical evidence or the signed C1 link,HOLD
-C61,J7607.1,FRONT_OK,Station.J7607.1,FRONT_OK,Power.J7837.1,Demand positive local physical evidence or the signed C1 link,HOLD
+C57,J7603.1,SAFE_OFF,Station.J7603.1,-,-,"Local cold probe, no path to an obsolete interface",HOLD
+C58,J7604.1,MAIN_FB,Station.J7604.1,-,-,"Local cold probe, no path to an obsolete interface",HOLD
+C59,J7605.1,PRE_FB,Station.J7605.1,-,-,"Local cold probe, no path to an obsolete interface",HOLD
+C60,J7606.1,K_OUT_FB,Station.J7606.1,-,-,"Local cold probe, no path to an obsolete interface",HOLD
+C61,J7607.1,FRONT_OK,Station.J7607.1,-,-,"Local cold probe, no path to an obsolete interface",HOLD
 C62,J7608.1,PROOF_OK,Station.J7608.1,PROOF_OK,Control.U31211.12,Demand positive local physical evidence or the signed C1 link,HOLD
-C63,J7611.1,PERMIT,Station.J7611.1,PERMIT,Power.J7830.1,Demand positive local physical evidence or the signed C1 link,HOLD
-C64,J7612.1,FRONT_REQ,Station.J7612.1,FRONT_REQ,Power.J7831.1,Demand positive local physical evidence or the signed C1 link,HOLD
+C63,J7611.1,PERMIT,Station.J7611.1,-,-,"Local cold probe, no path to an obsolete interface",HOLD
+C64,J7612.1,FRONT_REQ,Station.J7612.1,JOIN_REQ,Power.J7831.1,Demand positive local physical evidence or the signed C1 link,HOLD
 C65,J7613.1,EXT_OK,Station.J7613.1,EXT_OK,Local.External,Demand positive local physical evidence or the signed C1 link,HOLD
 C66,J7614.1,RET_OK,Station.J7614.1,RET_OK,Control.U31304.12,Demand positive local physical evidence or the signed C1 link,HOLD
 C67,J7615.1,BRANCH_TRIP,Station.J7615.1,-,-,"Retire external branch request, local U1855 and U1856 assert STOP_N",HOLD
 C68,J7616.1,INPUT_LOSS,Station.J7616.1,INPUT_LOSS,Local.Loss,Demand positive local physical evidence or the signed C1 link,HOLD
 C69,J7617.1,BR_CLEAR,Station.J7617.1,BR_CLEAR,Local.Reset,Demand positive local physical evidence or the signed C1 link,HOLD
 C70,J7618.1,PGND,Station.J7618.1,PGND,Local.Return,Demand positive local physical evidence or the signed C1 link,HOLD
-C71,J7620.1,POST_OK,SharedStation.U97320.14,ISO_POST_OK,Power.J7811.1,Replace former common post permission by isolated pre-arm power proof,HOLD
-C72,J7621.1,COLD_CLEAR,SharedStation.U97320.13,WAKE_PROVED,Power.J7812.1,Replace cold clear by fresh qualified capture at U1851,HOLD
+C71,J7620.1,POST_OK,SharedStation.U97320.14,-,-,Replace common post permission with local AUX_HOLD,HOLD
+C72,J7621.1,COLD_CLEAR,SharedStation.U97320.13,-,-,Replace cold clear by fresh qualified capture at U1852,HOLD
 C73,TP1202.1,OUT_KN,Front.TP1202.1,OUT_KN,Power.J7822.1,Bind again at station level,HOLD
 C74,TP1203.1,OUT_KP,Front.TP1203.1,OUT_KP,Power.J7821.1,Bind again at station level,HOLD
 C75,TP1207.1,POWER_OK,Station.TP1207.1,POWER_OK,Local,"Local cold probe, no path to an obsolete interface",HOLD
-C76,TP1220.1,TAP_OK,Station.TP1220.1,POST_VALID,Local,"Retire TAP_OK, keep observation of POST_VALID only",HOLD
+C76,TP1220.1,TAP_OK,Station.TP1220.1,-,-,"Retire TAP_OK, use local supply checks",HOLD
 C77,TP1304.1,HARD_OK,Station.TP1304.1,HARD_OK,Local,"Local cold probe, no path to an obsolete interface",HOLD
 C78,TP1305.1,CLK_OK,Station.TP1305.1,CLK_OK,Local,"Local cold probe, no path to an obsolete interface",HOLD
-C79,TP1309.1,FAST_TRIP,Station.TP1309.1,FAST_TRIP,Local,"Local cold probe, no path to an obsolete interface",HOLD
+C79,TP1309.1,FAST_TRIP,Station.TP1309.1,-,-,"Local cold probe, no path to an obsolete interface",HOLD
 C80,TP1351.1,PWM_REQ,Station.TP1351.1,PWM_REQ,Local,"Local cold probe, no path to an obsolete interface",HOLD
 C81,TP1805.1,CLK_RX,Station.TP1805.1,CLK_RX,Local,"Local cold probe, no path to an obsolete interface",HOLD
 C82,TP8401.1,SNS_HI,Front.TP8401.1,SNS_HI,Power.J7819.1,Bind again at station level,HOLD
 C83,TP8402.1,SNS_LO,Front.TP8402.1,SNS_LO,Power.J7820.1,Bind again at station level,HOLD
 C84,TP8403.1,PACK_DAC,Station.TP8403.1,PACK_DAC,Local,"Local cold probe, no path to an obsolete interface",HOLD
-C85,TP8404.1,POST_AVG,Station.TP8404.1,POST_AVG,Local,"Local cold probe, no path to an obsolete interface",HOLD
+C85,TP8404.1,POST_AVG,Station.TP8404.1,-,-,"Local cold probe, no path to an obsolete interface",HOLD
 C86,TP8405.1,PACK_SET,Station.TP8405.1,PACK_SET,Local,"Local cold probe, no path to an obsolete interface",HOLD

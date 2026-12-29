@@ -1,38 +1,18 @@
 Screen,Low,High,Unit,Assumption,State
-SYS5 direct capacitors,1.800000,1.800000,uF,"Nameplate only. Excludes boot, switched nodes and remote loads",HOLD
-SYS5 direct charge,0.900000,9.000000,mA,"Linear ramp in 10 ms vs 1 ms, excludes DC",HOLD
-V3V3 direct capacitors,9.100000,9.100000,uF,"Nameplate only. Excludes boot, switched nodes and remote loads",HOLD
-V3V3 direct charge,3.003000,30.030000,mA,"Linear ramp in 10 ms vs 1 ms, excludes DC",HOLD
+SYS5 direct capacitors,1.500000,1.500000,uF,"Nameplate only. Excludes boot, switched nodes and remote loads",HOLD
+SYS5 direct charge,0.750000,7.500000,mA,"Linear ramp in 10 ms vs 1 ms, excludes DC",HOLD
+V3V3 direct capacitors,6.000000,6.000000,uF,"Nameplate only. Excludes boot, switched nodes and remote loads",HOLD
+V3V3 direct charge,1.980000,19.800000,mA,"Linear ramp in 10 ms vs 1 ms, excludes DC",HOLD
 V10_AUX direct capacitors,4.900000,4.900000,uF,"Nameplate only. Excludes boot, switched nodes and remote loads",HOLD
 V10_AUX direct charge,5.203800,52.038000,mA,"Linear ramp in 10 ms vs 1 ms, excludes DC",HOLD
-V12_LOCAL direct capacitors,225.300000,225.300000,uF,"Nameplate only. Excludes boot, switched nodes and remote loads",HOLD
-V12_LOCAL direct charge,270.360000,2703.600000,mA,"Linear ramp in 10 ms vs 1 ms, excludes DC",HOLD
-COIL12 direct capacitors,1.100000,1.100000,uF,"Nameplate only. Excludes boot, switched nodes and remote loads",HOLD
-COIL12 direct charge,1.320000,13.200000,mA,"Linear ramp in 10 ms vs 1 ms, excludes DC",HOLD
-COM_CLAMP direct capacitors,4.500000,4.500000,uF,"Nameplate only. Excludes boot, switched nodes and remote loads",HOLD
-COM_CLAMP direct charge,15.795000,157.950000,mA,"Linear ramp in 10 ms vs 1 ms, excludes DC",HOLD
-BREF direct capacitors,45.340000,45.340000,uF,"Nameplate only. Excludes boot, switched nodes and remote loads",HOLD
-BREF direct charge,22.670000,226.700000,mA,"Linear ramp in 10 ms vs 1 ms, excludes DC",HOLD
-J7801 SYS5 tally,33.221649,33.221649,mA,"High pull loads, 10 comparator channels, 2 legs, references, ISO, 50 uA logic and shorted equaliser LED",HOLD
-J7809 V3V3 tally,41.916688,93.916688,mA,Omit both drivers vs 2 x 26 mA example. Not a startup or guaranteed max,HOLD
-J570 V10_AUX stimulus,99.000000,99.000000,mA,Retain A2 gate-bias stimulus incl bleeds. Gate charge and peak demand need test,HOLD
-V12_LOCAL added analog,19.048674,19.048674,mA,"Residual references, amplifiers, dividers and 0.5 mA output-load trial",HOLD
-COIL12 23 C,4.795121,5.427445,W,"Three small plus two G9EJH at transfer, then force K401 overlap",HOLD
-C1 direct 12V 23 C,5.033420,5.665743,W,"Before TPL, external loads, fans and any Control draw",HOLD
-COIL12 -25 C,5.909979,6.689317,W,"Three small plus two G9EJH at transfer, then force K401 overlap",HOLD
-C1 direct 12V -25 C,6.148278,6.927616,W,"Before TPL, external loads, fans and any Control draw",HOLD
-COIL12 85 C,3.855653,4.364090,W,"Three small plus two G9EJH at transfer, then force K401 overlap",HOLD
-C1 direct 12V 85 C,4.093952,4.602389,W,"Before TPL, external loads, fans and any Control draw",HOLD
-Three healthy cam closures,1.162616,1.262626,mA,Per contact with common 220 ohm feed. Compare 1 mA at 5 V Omron reference.,HOLD
-Cam short,124.043654,126.549587,mW,Common 1206 feed at 5.25 V and +/-1 percent,HOLD
-U9672 subtotal,38.349253,38.349253,mA,"Stacked raw loads before boost, including four simultaneous cam contacts",HOLD
-U9672 with release,56.046223,73.189080,mA,"X3120 2.5 mA and 5 mA stresses, 24 V, 70% assumed boost, before inrush",HOLD
-U9672 at 26.8 V,1.221808,1.595522,W,Ignore feed drops. No thermal credit for diode or chassis,HOLD
-U9672 Tj at 26.8 V,99.370440,116.000726,C,45 C ambient and 44.5 K/W data-sheet DRB board only,HOLD
-U9672 at 29.2 V,1.356319,1.771176,W,Ignore feed drops. No thermal credit for diode or chassis,HOLD
-U9672 Tj at 29.2 V,105.356177,123.817320,C,45 C ambient and 44.5 K/W data-sheet DRB board only,HOLD
-FIRE 11.0 V 1.89 mA,104.248985,144.778178,ms,"B4 charge, 3240 uF available. No PG delay, charging losses or transients deducted",HOLD
-FIRE 11.0 V 20.00 mA,0.000000,0.968540,ms,"B4 charge, 3240 uF available. No PG delay, charging losses or transients deducted",HOLD
-FIRE 25.6 V 1.89 mA,729.436323,954.953365,ms,"B4 charge, 3240 uF available. No PG delay, charging losses or transients deducted",HOLD
-FIRE 25.6 V 20.00 mA,498.461419,618.204853,ms,"B4 charge, 3240 uF available. No PG delay, charging losses or transients deducted",HOLD
-Q booster initial energy,633.600000,905.142857,uJ,"C9661 nominal output, then 70% input. Add real release and ramp loads",HOLD
+V12_LOCAL direct capacitors,224.400000,224.400000,uF,"Nameplate only. Excludes boot, switched nodes and remote loads",HOLD
+V12_LOCAL direct charge,269.280000,2692.800000,mA,"Linear ramp in 10 ms vs 1 ms, excludes DC",HOLD
+BRICK_IN direct capacitors,360.000000,360.000000,uF,"Nameplate only. Excludes boot, switched nodes and remote loads",HOLD
+BRICK_IN direct charge,1728.000000,17280.000000,mA,"Linear ramp in 10 ms vs 1 ms, excludes DC",HOLD
+J7801 SYS5 tally,15.425783,15.425783,mA,"Trial leg amps, reference, pulls, dividers and veto. Not a guarantee.",HOLD
+J7809 V3V3 tally,3.200000,55.200000,mA,Four buffers with drivers omitted vs 2 x 26 mA fault overlap. Measure actual currents,HOLD
+J570 V10_AUX stimulus,99.000000,99.000000,mA,Historical gate bias stimulus only,HOLD
+V12_LOCAL test driver,0.000000,5.000000,mA,C2 trial allowance including gate pull-down. Excludes switching transient,HOLD
+V12_LOCAL coils -25 C,2.565321,2.565321,W,"Both relays at 12.51 V, -10% resistance and linear copper adjustment. Excludes C2",HOLD
+V12_LOCAL coils 23 C,2.081399,2.081399,W,"Both relays at 12.51 V, -10% resistance and linear copper adjustment. Excludes C2",HOLD
+V12_LOCAL coils 85 C,1.673607,1.673607,W,"Both relays at 12.51 V, -10% resistance and linear copper adjustment. Excludes C2",HOLD

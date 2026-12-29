@@ -210,7 +210,7 @@
 (pin passive line (at -5.08 0 0)(length 3.81)(name "L"(effects(font(size 1.16 1.16))))(number "1"(effects(font(size 1.04 1.04)))))
 ))
 )
-(text "11    /    Floating clock, return winding and cap position"(exclude_from_sim no)(at 18 19 0)(effects(font(size 3.3 3.3)(bold yes)(color 19 55 80 1))(justify left))(uuid "2f3a600c-be79-5881-949e-e651723d670d"))
+(text "10    /    Floating clock, return winding and cap position"(exclude_from_sim no)(at 18 19 0)(effects(font(size 3.3 3.3)(bold yes)(color 19 55 80 1))(justify left))(uuid "2f3a600c-be79-5881-949e-e651723d670d"))
 (text "C1 continuity stimulus only    •    Through connection on Control J1801 ↔ J1802    •    C4 is isolated from CAN ground and from P2"(exclude_from_sim no)(at 18 27 0)(effects(font(size 1.65 1.65)(color 19 55 80 1))(justify left))(uuid "53ed94e1-8ae9-534a-847c-9c78dbbaa93c"))
 (text "FIELD   /   C3      HOLD"(exclude_from_sim no)(at 480 19 0)(effects(font(size 1.8 1.8)(bold yes)(color 13 112 106 1))(justify left))(uuid "44d13efd-9927-59bf-bfc7-a67f859eb948"))
 (polyline(pts(xy 18 33)(xy 575 33))(stroke(width 0.28)(type default)(color 77 143 156 1))(fill(type none))(uuid "b92c17bd-468e-5b51-94b7-d03b4a2876c3"))

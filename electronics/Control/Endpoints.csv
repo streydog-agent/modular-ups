@@ -35,17 +35,6 @@ J31201.1,CHECK_SEAT,Seat.NO,CHECK_SEAT,C2-J31201,HOLD,3V3 / PGND,in,low,Both boo
 J31300.1,FAN12,B1402.1,FAN12,C2-J31300,HOLD,12V / PGND,out,off,W04 sensor after fan eFuse,C3
 J31301.1,LOCAL_FLOW,B1402.2,LOCAL_FLOW,C2-J31301,HOLD,5V / PGND,in,open invalid,D6F velocity output,C3
 J31302.1,PGND,B1402.3,PGND,C2-J31302,HOLD,12V / PGND,return,open,Sensor return on motor domain,C3
-J31700.1,L_BIAS,Power.J31700.1,L_BIAS,C1-J31700,HOLD,3V3 / PGND,in,low,C3 measured L_BIAS,C3
-J31701.1,B_BIAS,Power.J31701.1,B_BIAS,C1-J31701,HOLD,3V3 / PGND,in,low,C3 measured B_BIAS,C3
-J31702.1,L_PLUS,Power.J31702.1,L_PLUS,C1-J31702,HOLD,3V3 / PGND,in,low,C3 measured L_PLUS,C3
-J31703.1,B_PLUS,Power.J31703.1,B_PLUS,C1-J31703,HOLD,3V3 / PGND,in,low,C3 measured B_PLUS,C3
-J31704.1,L_MINUS,Power.J31704.1,L_MINUS,C1-J31704,HOLD,3V3 / PGND,in,low,C3 measured L_MINUS,C3
-J31705.1,B_MINUS,Power.J31705.1,B_MINUS,C1-J31705,HOLD,3V3 / PGND,in,low,C3 measured B_MINUS,C3
-J31706.1,D_REVERSE,Power.J31706.1,D_REVERSE,C1-J31706,HOLD,3V3 / PGND,in,low,C3 measured D_REVERSE,C3
-J31707.1,B_REVERSE,Power.J31707.1,B_REVERSE,C1-J31707,HOLD,3V3 / PGND,in,low,C3 measured B_REVERSE,C3
-J31708.1,L_LOAD,Power.J31708.1,L_LOAD,C1-J31708,HOLD,3V3 / PGND,out,low,C3 limited L_LOAD,C3
-J31709.1,B_LOAD,Power.J31709.1,B_LOAD,C1-J31709,HOLD,3V3 / PGND,out,low,C3 limited B_LOAD,C3
-J31710.1,EQ_REQ,Power.J31710.1,EQ_REQ,C1-J31710,HOLD,3V3 / PGND,out,low,C3 limited EQ_REQ,C3
 J32000.1,AP2_TX,T32000.1,AP2_TX,C2-J32000,HOLD,Isolated primary,out,loss invalid,P2 A / Primary high,C3
 J32001.1,PGND,C32000.1,PGND,C2-J32001,HOLD,Isolated primary,return,loss invalid,P2 A / Primary block return,C3
 J32002.1,AP2_RX,L32000.1,AP2_RX,C2-J32002,HOLD,3V3 / PGND,in,loss invalid,P2 A / Air core high,C3
@@ -58,27 +47,23 @@ J32020.1,ARF_TX,T32020.1,ARF_TX,C2-J32020,HOLD,Isolated primary,out,loss invalid
 J32021.1,PGND,C32020.1,PGND,C2-J32021,HOLD,Isolated primary,return,loss invalid,C4 A / Primary block return,C3
 J32022.1,ARF_RX,L32020.1,ARF_RX,C2-J32022,HOLD,3V3 / PGND,in,loss invalid,C4 A / Air core high,C3
 J32023.1,PICK_M,L32020.2,PICK_M,C2-J32023,HOLD,3V3 / PGND,return,loss invalid,C4 A / Air core reference,C3
-J670.1,V10_AUX,Power.J570.1,V10_AUX,B0001,HOLD,10V62 / PGND,out,absent,U501.19,C1
-J671.1,PGND,Power.J571.1,PGND,B0002,HOLD,10V62 / PGND,return,open inhibits,paired gate supply,C1
-J672.1,UVLO_D,Power.J572.1,UVLO_D,B0003,HOLD,3V3 / PGND,out,low,U501.10,C1
-J673.1,EN_PWM,Power.J573.1,EN_REQ_IN,B0004,HOLD,3V3 / PGND,out,low,R7807 to U501.39/43,C1
-J674.1,NFAULT_D,Power.J574.1,NFAULT_D,B0005,HOLD,5V / PGND,both,wired veto,U1807.3,C1
-J675.1,SYNCIN,Power.J575.1,SYNCIN,B0006,HOLD,3V3 / PGND,out,no edges,U501.40,C1
-J676.1,CMD_DIG,Power.J576.1,CMD_DIG,B0007,HOLD,3V3 / PGND,out,low,R611 to U501.42,C1
-J677.1,AGND,Power.J577.1,AGND,B0008,HOLD,Kelvin / analog,return,invalid,analog reference,C1
-J6801.1,V5,Power.J7801.1,SYS5,C1-J7801,HOLD,5V / PGND,out,absent,Power supervised V5,C1
-J6802.1,PGND,Power.J7802.1,PGND,C1-J7802,HOLD,5V / PGND,return,open inhibits,paired SYS5,C1
-J6809.1,V3V3,Power.J7809.1,V3V3,C1-J7809,HOLD,3V3 / PGND,out,absent,guarded ADC and isolator,C1
-J681.1,SYNCOUT,Power.J581.1,SYNCOUT,B0012,HOLD,5V / PGND,in,no edges,U1807.1,C1
-J6815.1,V12_LOCAL,Power.J7815.1,V12_LOCAL,C1-J7815,HOLD,12V / PGND,in,absent,Control local rails,C1
-J6816.1,PGND,Power.J7816.1,PGND,C1-J7816,HOLD,12V / PGND,return,open inhibits,paired secondary,C1
-J682.1,FAST_TRIP,Power.J582.1,FAST_TRIP,B0013,HOLD,3V3 / PGND,out,low,R573 to Q570,C1
-J683.1,MR_OK,Power.J583.1,MR_OK,C1-J583,HOLD,5V / PGND,out,low,U7803.3,C1
-J684.1,LEG_OK,Power.J584.1,LEG_OK,C1-J584,HOLD,5V / PGND,in,low,5V tolerant receiver,C1
-J685.1,RAW_SDA,Power.J585.1,RAW_SDA,C1-J585,HOLD,3V3 / PGND,both,open drain 3k9 on C1,U1802.85 and ISO1540.7,C1
-J686.1,RAW_SCL,Power.J586.1,RAW_SCL,C1-J586,HOLD,3V3 / PGND,out,open drain 3k9 on C1,U1802.86 and ISO1540.6,C1
-J687.1,BANK_PRE_REQ,Power.J587.1,BANK_PRE_REQ,C1-J587,HOLD,3V3 / PGND,out,low,qualified TPL7407.6,C1
-J688.1,BANK_PRE_OK,Power.J588.1,BANK_PRE_OK,C1-J588,HOLD,3V3 / PGND,in,low,U1802.31,C1
+J670.1,V10_AUX,Power.J570.1,V10_AUX,B0001,HOLD,10V62 / PGND,out,absent,V10_AUX,C1
+J671.1,PGND,Power.J571.1,PGND,B0002,HOLD,10V62 / PGND,return,open inhibits,PGND,C1
+J672.1,UVLO_D,Power.J572.1,UVLO_D,B0003,HOLD,3V3 / PGND,out,low,UVLO_D,C1
+J673.1,EN_PWM,Power.J573.1,EN_REQ_IN,B0004,HOLD,3V3 / PGND,out,low,EN_PWM,C1
+J674.1,NFAULT_D,Power.J574.1,NFAULT_D,B0005,HOLD,5V / PGND,both,wired veto,NFAULT_D,C1
+J675.1,SYNCIN,Power.J575.1,SYNCIN,B0006,HOLD,3V3 / PGND,out,no edges,SYNCIN,C1
+J676.1,CMD_DIG,Power.J576.1,CMD_DIG,B0007,HOLD,3V3 / PGND,out,low,CMD_DIG,C1
+J677.1,AGND,Power.J577.1,AGND,B0008,HOLD,Kelvin / analog,return,invalid,AGND,C1
+J6801.1,V5,Power.J7801.1,SYS5,C1-J7801,HOLD,5V / PGND,out,absent,V5,C1
+J6802.1,PGND,Power.J7802.1,PGND,C1-J7802,HOLD,5V / PGND,return,open inhibits,PGND,C1
+J6809.1,V3V3,Power.J7809.1,V3V3,C1-J7809,HOLD,3V3 / PGND,out,absent,V3V3,C1
+J681.1,SYNCOUT,Power.J581.1,SYNCOUT,B0012,HOLD,5V / PGND,in,no edges,SYNCOUT,C1
+J6815.1,V12_LOCAL,Power.J7815.1,V12_LOCAL,C1-J7815,HOLD,12V / PGND,in,absent,V12_LOCAL,C1
+J6816.1,PGND,Power.J7816.1,PGND,C1-J7816,HOLD,12V / PGND,return,open inhibits,PGND,C1
+J682.1,FAST_TRIP,Power.J582.1,FAST_TRIP,B0013,HOLD,3V3 / PGND,out,low,FAST_TRIP,C1
+J683.1,MR_OK,Power.J583.1,MR_OK,C1-J583,HOLD,5V / PGND,out,low,MR_OK,C1
+J684.1,LEG_OK,Power.J584.1,LEG_OK,C1-J584,HOLD,5V / PGND,in,low,LEG_OK,C1
 J7402.1,CANL,Tee.S2,CANL,C2-J7402,HOLD,ISO5 / C4,both,open invalid,Continuous CAN L trunk,C3
 J7403.1,CANH,Tee.S1,CANH,C2-J7403,HOLD,ISO5 / C4,both,open invalid,Continuous CAN H trunk,C3
 J7411.1,TX_Y,JB9105.S11,TX_Y,C2-J7411,HOLD,ISO5 / C4,out,open invalid,B only. No A-side mate,C3
@@ -99,12 +84,10 @@ J7515.1,DRDY_N,Control.U31101.5,DRDY_N,Copper-J7515,HOLD,3V3 / PGND,in,high,Loca
 J7516.1,DIAG_N,Control.U31101.3,DIAG_N,Copper-J7516,HOLD,3V3 / PGND,out,low,Local jaw SPI and challenge observation,C3
 J7517.1,PULSE_N,Control.U31101.4,PULSE_N,Copper-J7517,HOLD,3V3 / PGND,out,low,Local jaw SPI and challenge observation,C3
 J7518.1,PGND,Control.U31100.6,PGND,Copper-J7518,HOLD,3V3 / PGND,return,invalid,Local jaw SPI and challenge observation,C3
-J7521.1,BANK_GAP_A,Power.J7839.1,BANK_GAP_A,C1-J7839,HOLD,Kelvin / analog,in,invalid,U701.8 second channel,C1
-J7522.1,VRAW_A_IN,Power.J7817.1,VRAW_A_IN,C1-J7817,HOLD,Kelvin / analog,in,invalid,U701.9 only downstream of K8101,C1
-J7523.1,VPROT_A,Power.J7818.1,VPROT_A,C1-J7818,HOLD,Kelvin / analog,in,invalid,U701.11,C1
-J7524.1,VLV_A,Power.J7807.1,VLV_A,C1-J7807,HOLD,Kelvin / analog,in,invalid,U701.12,C1
-J7525.1,VHV_A,Power.J7808.1,VHV_A,C1-J7808,HOLD,Kelvin / analog,in,invalid,U701.13,C1
-J7526.1,VBUS_A,Power.J7810.1,VBUS_A,C1-J7810,HOLD,Kelvin / analog,in,invalid,U701.14,C1
+J7522.1,VRAW_A_IN,Power.J7817.1,VRAW_A_IN,C1-J7817,HOLD,Kelvin / analog,in,invalid,VRAW_A_IN,C1
+J7524.1,VLV_A,Power.J7807.1,VLV_A,C1-J7807,HOLD,Kelvin / analog,in,invalid,VLV_A,C1
+J7525.1,VHV_A,Power.J7808.1,VHV_A,C1-J7808,HOLD,Kelvin / analog,in,invalid,VHV_A,C1
+J7526.1,VBUS_A,Power.J7810.1,VBUS_A,C1-J7810,HOLD,Kelvin / analog,in,invalid,VBUS_A,C1
 J7527.1,T_AMB,Air.NTC,T_AMB,C2-J7527,HOLD,3V3 / PGND,in,open invalid,Local insulated air thermistor,C3
 J7528.1,PGND,Air.Return,PGND,C2-J7528,HOLD,3V3 / PGND,return,open invalid,Insulated thermistor only,C3
 J7541.1,V3V3,Control.U31000.1,V3V3,Copper-J7541,HOLD,V3V3 / PGND,out,absent,Local jaw protected supply observation,C3
@@ -113,43 +96,24 @@ J7543.1,V3V3,Control.U31100.1,V3V3,Copper-J7543,HOLD,V3V3 / PGND,out,absent,Loca
 J7544.1,V5,Control.U31100.9,V5,Copper-J7544,HOLD,V5 / PGND,out,absent,Local jaw protected supply observation,C3
 J7601.1,FAULT_N,Local.Healthy,FAULT_N,C2-J7601,HOLD,3V3 / PGND,in,low,Local E-stop and thermal chain healthy,C3
 J7602.1,PORT_LOCKED,Local.Lock,PORT_LOCKED,C2-J7602,HOLD,3V3 / PGND,in,low,"Key, cover and seam mechanically retained",C3
-J7603.1,SAFE_OFF,Control.U31211.6,SAFE_OFF,Copper-J7603,HOLD,3V3 / PGND,in,low,Cold analog veto only. Service requires separate dead tests,C3
-J7604.1,MAIN_FB,Control.U31714.5,MAIN_FB,Copper-J7604,HOLD,3V3 / PGND,in,low,Actual local match retained through K401 negative arm-load dwell,C3
-J7605.1,PRE_FB,Control.U31700.5,PRE_FB,Copper-J7605,HOLD,3V3 / PGND,in,low,Actual K401 arm current retained until PRE_REQ drops,C3
-J7606.1,K_OUT_FB,Control.U31714.9,K_OUT_FB,Copper-J7606,HOLD,3V3 / PGND,in,low,Both bank matches retained through K502 negative arm-load dwell,C3
-J7607.1,FRONT_OK,Power.J7837.1,FRONT_OK,C1-J7837,HOLD,3V3 / PGND,in,low,U701.56 plus direct interlock,C1
-J7608.1,PROOF_OK,Control.U31211.12,PROOF_OK,Copper-J7608,HOLD,3V3 / PGND,in,low,"Both jaws, profile, return, precharge and challenge proof",C3
-J7611.1,PERMIT,Power.J7830.1,CONTACT_ARM,C1-J7830,HOLD,3V3 / PGND,out,low,contact authorization,C1
-J7612.1,FRONT_REQ,Power.J7831.1,FRONT_REQ,C1-J7831,HOLD,3V3 / PGND,out,low,K8101P and K8101N,C1
+J7608.1,PROOF_OK,Control.U31211.12,PROOF_OK,Copper-J7608,HOLD,3V3 / PGND,in,low,"Both jaws, retained role, return and challenge",C3
+J7612.1,JOIN_REQ,Power.J7831.1,JOIN_REQ,C1-J7831,HOLD,3V3 / PGND,out,low,Output resistor switch,C1
 J7613.1,EXT_OK,Local.External,EXT_OK,C2-J7613,HOLD,3V3 / PGND,in,low,Independent external safety interlock,C3
 J7614.1,RET_OK,Control.U31304.12,RET_OK,Copper-J7614,HOLD,3V3 / PGND,in,low,"Independent A seam, local bond and reference",C3
 J7616.1,INPUT_LOSS,Local.Loss,INPUT_LOSS,C2-J7616,HOLD,3V3 / PGND,in,high trips,Independent normally grounded loss contact,C3
 J7617.1,BR_CLEAR,Local.Reset,BR_CLEAR,C2-J7617,HOLD,3V3 / PGND,in,low,New manual cold reset only,C3
 J7618.1,PGND,Local.Return,PGND,C2-J7618,HOLD,3V3 / PGND,return,open inhibits,Local panel only,C3
-J7620.1,ISO_POST_OK,Power.J7811.1,ISO_POST_OK,C1-J7811,HOLD,5V / PGND,in,low,U1808.1,C1
-J7621.1,WAKE_PROVED,Power.J7812.1,WAKE_PROVED,C1-J7812,HOLD,5V / PGND,in,low,U1808.3,C1
-J7622.1,EDGE_KEEP,Power.J7813.1,EDGE_KEEP,C1-J7813,HOLD,5V / PGND,out,low,U97320.12,C1
-J7623.1,LOCAL_PERMIT,Power.J7814.1,LOCAL_PERMIT,C1-J7814,HOLD,5V / PGND,out,low,U97320.11,C1
-J7632.1,PRE_REQ,Power.J7832.1,PRE_REQ,C1-J7832,HOLD,3V3 / PGND,out,low,K401,C1
-J7633.1,MAIN_REQ,Power.J7833.1,MAIN_REQ,C1-J7833,HOLD,3V3 / PGND,out,low,K402,C1
-J7634.1,K_OUT_REQ,Power.J7834.1,K_OUT_REQ,C1-J7834,HOLD,3V3 / PGND,out,low,K501,C1
-J7635.1,ALLOW_A,Power.J7835.1,ALLOW_A,C1-J7835,HOLD,3V3 / PGND,out,low,first opposing export pair,C1
-J7636.1,ALLOW_B,Power.J7836.1,ALLOW_B,C1-J7836,HOLD,3V3 / PGND,out,low,second opposing export pair,C1
-J7638.1,LOCAL_PRE_OK,Power.J7838.1,LOCAL_PRE_OK,C1-J7838,HOLD,3V3 / PGND,in,low,U1802.63 plus direct interlock,C1
-J7640.1,FRONT_FB,Control.U31401.6,FRONT_FB,Copper-J7640,HOLD,3V3 / PGND,in,low,Positive BAT_RAW and PROT under load,C3
-J7641.1,BANK_FB,Control.U31700.9,BANK_FB,Copper-J7641,HOLD,3V3 / PGND,in,low,Actual K502 arm current retained until BANK_PRE_REQ drops,C3
+J7632.1,PRE_REQ,Power.J7832.1,PRE_REQ,C1-J7832,HOLD,3V3 / PGND,out,low,Local resistor switch,C1
+J7633.1,MAIN_REQ,Power.J7833.1,MAIN_REQ,C1-J7833,HOLD,3V3 / PGND,out,low,Input relay,C1
+J7634.1,K_OUT_REQ,Power.J7834.1,K_OUT_REQ,C1-J7834,HOLD,3V3 / PGND,out,low,Output relay,C1
+J7635.1,AUX_HOLD,Power.J7835.1,AUX_HOLD,C1-J7835,HOLD,3V3 / PGND,out,low,MCU auxiliary hold only,C1
+J7636.1,TEST_REQ,Power.J7836.1,TEST_REQ,C1-J7836,HOLD,3V3 / PGND,out,low,"Enrollment pulse only, R97702 open",C1
 J7642.1,WITNESS_V,Local.Wet,WITNESS_V,C2-J7642,HOLD,3V3 / PGND,out,low,Limited wetting for positive contacts,C3
 J7643.1,WITNESS_5,Local.Power,WITNESS_5,C2-J7643,HOLD,5V / PGND,out,absent,"Panel excitation only, limited to 150Ω",C3
-J7644.1,FRONT_OPEN,Control.U31401.12,FRONT_OPEN,Copper-J7644,HOLD,3V3 / PGND,in,low,"Cold switched BAT_RAW within window and PROT low, pair only",C3
-J7645.1,MAIN_OPEN,Control.U31701.3,MAIN_OPEN,Copper-J7645,HOLD,3V3 / PGND,in,low,K402 cold gap or prior positive K401 current,C3
-J7646.1,PRE_OPEN,Control.U31702.3,PRE_OPEN,Copper-J7646,HOLD,3V3 / PGND,in,low,K401 cold gap or loaded release and retained match,C3
-J7647.1,K_OUT_OPEN,Control.U31701.8,K_OUT_OPEN,Copper-J7647,HOLD,3V3 / PGND,in,low,K501 cold gap or tested pilot / follower handover,C3
-J7648.1,BANK_OPEN,Control.U31702.6,BANK_OPEN,Copper-J7648,HOLD,3V3 / PGND,in,low,K502 cold or follower qualification or loaded release,C3
-J7649.1,D504_OK,Control.U31706.12,D504_OK,Copper-J7649,HOLD,3V3 / PGND,in,low,Direct D504 reverse under actual limited follower equalisation,C3
-J7650.1,PILOT_OK,Local.Pilot,PILOT_OK,C2-J7650,HOLD,3V3 / PGND,in,low,"Independent physical proof, unavailable means low",C3
+J7650.1,PILOT_OK,Local.Pilot,PILOT_OK,C2-J7650,HOLD,3V3 / PGND,in,low,"Pilot pole, other pole is MEMBER_OK",C3
 J90070.1,S7_T,Tee.S7,INTERLOCK_B,C2-J90070,HOLD,Keyed interlock,out,open invalid,Before passive latch contacts,C3
 J90071.1,S8_T,Tee.S8,INTERLOCK_R,C2-J90071,HOLD,Keyed interlock,return,open invalid,Before passive latch contacts,C3
-TP1202.1,OUT_KN,Power.J7822.1,OUT_KN,C1-J7822,HOLD,Kelvin / analog,in,invalid,U505.1,C1
-TP1203.1,OUT_KP,Power.J7821.1,OUT_KP,C1-J7821,HOLD,Kelvin / analog,in,invalid,U505.8,C1
-TP8401.1,SNS_HI,Power.J7819.1,SNS_HI,C1-J7819,HOLD,Kelvin / analog,in,invalid,U8401.8,C1
-TP8402.1,SNS_LO,Power.J7820.1,SNS_LO,C1-J7820,HOLD,Kelvin / analog,in,invalid,U8401.1,C1
+TP1202.1,OUT_KN,Power.J7822.1,OUT_KN,C1-J7822,HOLD,Kelvin / analog,in,invalid,R502 Kelvin negative,C1
+TP1203.1,OUT_KP,Power.J7821.1,OUT_KP,C1-J7821,HOLD,Kelvin / analog,in,invalid,R502 Kelvin positive,C1
+TP8401.1,SNS_HI,Power.J7819.1,SNS_HI,C1-J7819,HOLD,Kelvin / analog,in,invalid,R9670 Kelvin positive,C1
+TP8402.1,SNS_LO,Power.J7820.1,SNS_LO,C1-J7820,HOLD,Kelvin / analog,in,invalid,R9670 Kelvin negative,C1

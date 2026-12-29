@@ -1,10 +1,14 @@
 # Modular UPS · Three-battery 450 W kit
 
+## Two-relay study
+
+**[Automatic battery characterization](docs/characterization.md)** · **[Two-relay architecture](docs/relay-450.md)** · **[Signed current and ripple](firmware/controls/ripple/README.md)**. Each station has a switched load for one short step during enrollment. A successful step preserves capacitor charge. Actual board layout, ADC integration and the thermal and battery limits remain open. Pause at schematic review.
+
 **[Inverter simplification](electronics/Inverter/Simplification.md) · [Schematics](electronics/drawings/README.md) · [Review #137](https://github.com/streydog-agent/modular-ups/issues/137) · [Roadmap](docs/roadmap.md) · [Handoff](docs/handoff.md) · [Engineering rules](AGENTS.md#current-priority)**
 
-**[Inverter schematic frozen](electronics/Inverter/README.md#schematic-freeze) at `7079565`.** [Power feature review](electronics/Power/Review.md) awaits owner decisions on [#142](https://github.com/streydog-agent/modular-ups/issues/142). System validation and PCB layout remain open.
+**[Inverter schematic frozen](electronics/Inverter/README.md#schematic-freeze) at `7079565`.** [Power feature review](electronics/Power/Review.md) is superseded by the relay study on [#142](https://github.com/streydog-agent/modular-ups/issues/142). System validation and PCB layout remain open.
 
-The [direct inverter](electronics/Inverter/README.md) takes fused DC from the chain. The farthest station drives the factory remote over S3/S4. S7/S8 carry one passive loop through every latch, the inverter seat, lock and stop. [Trace the circuit](verification/distributed/review/LoadEnable.md) or [review startup](verification/distributed/review/Master.md). The [firmware](https://github.com/streydog-agent/modular-ups/issues/115), pilot timing, contact behavior, fuse selection and load response need verification. [Cost review](https://github.com/streydog-agent/modular-ups/issues/102) follows [full schematic validation](https://github.com/streydog-agent/modular-ups/issues/116).
+The [direct inverter](electronics/Inverter/README.md) takes fused DC from the chain. The farthest station drives the factory remote over S3/S4. S7/S8 carry one passive loop through every latch, the inverter seat, lock and stop. [Trace the circuit](verification/distributed/review/LoadEnable.md) or [review startup](electronics/Control/Sequence.md). The [firmware](https://github.com/streydog-agent/modular-ups/issues/115), pilot timing, contact behavior, fuse selection and load response need verification. [Cost review](https://github.com/streydog-agent/modular-ups/issues/102) follows [full schematic validation](https://github.com/streydog-agent/modular-ups/issues/116).
 
 Three identical stations each contain Power and Control, one MCU and one FPGA. Each station makes its own auxiliary power. A keyed cap selects the clock source and coordinator. The load end provides passive CAN and clock terminations. Add stations only while shut down and with a qualified roster.
 
@@ -18,9 +22,9 @@ Three identical stations each contain Power and Control, one MCU and one FPGA. E
 
 ## Distributed schematics
 
-[**Browse all 72 sheets**](electronics/drawings/README.md) · [Power](electronics/drawings/Power-Schematic.pdf) · [Control](electronics/drawings/Control-Schematic.pdf) · [Interconnect](electronics/drawings/Interconnect-Schematic.pdf) · [Inverter](electronics/drawings/Inverter-Schematic.pdf)
+[**Browse all 52 sheets**](electronics/drawings/README.md) · [Power](electronics/drawings/Power-Schematic.pdf) · [Control](electronics/drawings/Control-Schematic.pdf) · [Interconnect](electronics/drawings/Interconnect-Schematic.pdf) · [Inverter](electronics/drawings/Inverter-Schematic.pdf)
 
-Start on [Control page 14](electronics/drawings/Control-Schematic.pdf#page=14), follow [the trunk on page 10](electronics/drawings/Interconnect-Schematic.pdf#page=10) and open [the one-sheet inverter](electronics/drawings/Inverter-Schematic.pdf). Earlier harnesses, layouts and firmware are incompatible. Preserve the physical inhibits.
+Start on [Power page 3](electronics/drawings/Power-Schematic.pdf#page=3), follow [Control page 20](electronics/drawings/Control-Schematic.pdf#page=20) and [the thermal chain on page 6](electronics/drawings/Interconnect-Schematic.pdf#page=6). The [one-sheet inverter](electronics/drawings/Inverter-Schematic.pdf) stays frozen. Earlier harnesses, layouts and firmware are incompatible. Preserve the physical inhibits.
 
 <details>
 <summary>Earlier centralized power, startup and board references</summary>

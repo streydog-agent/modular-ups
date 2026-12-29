@@ -187,32 +187,32 @@ def cur(num):
 
 # Independent of the live C1 generator. Check reciprocal links against both exports.
 pairs = {}
-for entry in rows(REVIEW/"Pairs.csv"):
-    key = entry["control"]
+for entry in rows(ROOT/"docs"/"relay-pairs.csv"):
+    key = entry["Control"].split(".")[0]
     index = key.lstrip("JTP")
-    signal, producer = entry["signal"], entry["source"]
-    remote = {"EN_PWM":"EN_REQ_IN","PERMIT":"CONTACT_ARM","V5":"SYS5"}.get(signal,signal)
+    signal, remote = entry["Net_C"], entry["Net_P"]
+    site = entry["Power"].split(".")[0]
     route = {**{str(n):f"B{n-669:04d}" for n in range(670,678)},"681":"B0012","682":"B0013"}
-    directions = {"C2":"out","C1":"in","return":"return","both":"both"}
-    dtype = "3V3 / PGND"
-    off = "low"
-    if index in ("670","671","674","681","683","684","6801","6802","6815","6816","7620","7621","7622","7623"):
-        dtype = { "670":"10V62","671":"10V62","6815":"12V","6816":"12V" }.get(index,"5V")+" / PGND"
+    direction = {"in":"out","out":"in","return":"return","both":"both"}[entry["At_Power"]]
+    dtype, off = "3V3 / PGND", "low"
+    if index in ("670","671","674","681","683","684","6801","6802","6815","6816"):
+        dtype = {"670":"10V62","671":"10V62","6815":"12V","6816":"12V"}.get(index,"5V")+" / PGND"
     if index in ("6801","6809","6815","670"):
-        off = "absent"
+        off="absent"
     if key.startswith("TP") or index.startswith("752") or index=="677":
         dtype, off = "Kelvin / analog", "invalid"
-    if index in ("685","686"):
-        off = "open drain 3k9 on C1"
     if index in ("671","6802","6816"):
         off = "open inhibits"
     if index == "674":
         off = "wired veto"
     if index in ("675","681"):
         off = "no edges"
-    pairs[index] = (key,signal,entry["power"],remote,route.get(index,"C1-"+entry["power"]),
-                    directions[producer],dtype,off,entry["consumer"])
-
+    note={"TEST_REQ":"Enrollment pulse only, R97702 open","AUX_HOLD":"MCU auxiliary hold only","JOIN_REQ":"Output resistor switch",
+          "PRE_REQ":"Local resistor switch","K_OUT_REQ":"Output relay",
+          "MAIN_REQ":"Input relay","SNS_HI":"R9670 Kelvin positive",
+          "SNS_LO":"R9670 Kelvin negative","OUT_KP":"R502 Kelvin positive",
+          "OUT_KN":"R502 Kelvin negative"}.get(signal,signal)
+    pairs[index]=(key,signal,site,remote,route.get(index,"C1-"+site),direction,dtype,off,note)
 
 def timer(n, signal, result, code, setting, *, once=False):
     """LTC6993 Table 1. No shared capacitor, reset or supply-dependent timing input."""

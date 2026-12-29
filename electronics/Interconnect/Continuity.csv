@@ -162,19 +162,64 @@ S03,sever L32010,separate,Physical open even at zero instantaneous current,HOLD
 S03,line short with L32010,separate,"All S and C contacts cross-shorted, no PGND bypass",HOLD
 S03,sever J1801.C4,separate,Physical open even at zero instantaneous current,HOLD
 S03,sever L32020,separate,Physical open even at zero instantaneous current,HOLD
-S01,live neighbor P1,joined,Dark tap remains hot up to pair B,HOLD
-S01,dark cell,separate,No permanent P1 tie around opposed B,HOLD
-S01,negative cold,separate,Raw side isolated at both cuts,HOLD
+S01,live neighbor P1,joined,P1 is live up to K501 and branch fuse,HOLD
+S01,open output,separate,No permanent copper bypass around K501,HOLD
+S01,closed output,joined,K501 through R502 and both fuses,HOLD
+S01,open input,separate,No permanent copper bypass around K402,HOLD
+S01,closed input,joined,K402 downstream of battery shunt,HOLD
+S01,DNP block,separate,Physical inhibit stays open,HOLD
+S01,load behind JP401,separate,No bypass around physical cut,HOLD
+S01,pulse request,joined,Dedicated 3.3 V request,HOLD
+S01,pulse inhibit,separate,R97702 remains open,HOLD
+S01,thermal chain,joined,All nine thermal contacts closed,HOLD
+S01,load heat,separate,R415 thermal contact interrupts FAULT_N,HOLD
+S01,start released,separate,Control power request released,HOLD
+S01,start pressed,joined,Momentary START to PGND,HOLD
+S01,wake alone,separate,Actuating START cannot directly close K402,HOLD
+S01,jaw fuse,separate,No direct takeoff around F101,HOLD
+S01,loss of R9670,separate,No parallel copper or sense bypass,HOLD
+S01,loss of R502,separate,No parallel copper or sense bypass,HOLD
+S01,negative cold,joined,Intentional common negative while attached,HOLD
 S01,cold loop,joined,Seated latches are passive,HOLD
-S02,live neighbor P1,joined,Dark tap remains hot up to pair B,HOLD
-S02,dark cell,separate,No permanent P1 tie around opposed B,HOLD
-S02,negative cold,separate,Raw side isolated at both cuts,HOLD
+S02,live neighbor P1,joined,P1 is live up to K501 and branch fuse,HOLD
+S02,open output,separate,No permanent copper bypass around K501,HOLD
+S02,closed output,joined,K501 through R502 and both fuses,HOLD
+S02,open input,separate,No permanent copper bypass around K402,HOLD
+S02,closed input,joined,K402 downstream of battery shunt,HOLD
+S02,DNP block,separate,Physical inhibit stays open,HOLD
+S02,load behind JP401,separate,No bypass around physical cut,HOLD
+S02,pulse request,joined,Dedicated 3.3 V request,HOLD
+S02,pulse inhibit,separate,R97702 remains open,HOLD
+S02,thermal chain,joined,All nine thermal contacts closed,HOLD
+S02,load heat,separate,R415 thermal contact interrupts FAULT_N,HOLD
+S02,start released,separate,Control power request released,HOLD
+S02,start pressed,joined,Momentary START to PGND,HOLD
+S02,wake alone,separate,Actuating START cannot directly close K402,HOLD
+S02,jaw fuse,separate,No direct takeoff around F101,HOLD
+S02,loss of R9670,separate,No parallel copper or sense bypass,HOLD
+S02,loss of R502,separate,No parallel copper or sense bypass,HOLD
+S02,negative cold,joined,Intentional common negative while attached,HOLD
 S02,cold loop,joined,Seated latches are passive,HOLD
-S03,live neighbor P1,joined,Dark tap remains hot up to pair B,HOLD
-S03,dark cell,separate,No permanent P1 tie around opposed B,HOLD
-S03,negative cold,separate,Raw side isolated at both cuts,HOLD
+S03,live neighbor P1,joined,P1 is live up to K501 and branch fuse,HOLD
+S03,open output,separate,No permanent copper bypass around K501,HOLD
+S03,closed output,joined,K501 through R502 and both fuses,HOLD
+S03,open input,separate,No permanent copper bypass around K402,HOLD
+S03,closed input,joined,K402 downstream of battery shunt,HOLD
+S03,DNP block,separate,Physical inhibit stays open,HOLD
+S03,load behind JP401,separate,No bypass around physical cut,HOLD
+S03,pulse request,joined,Dedicated 3.3 V request,HOLD
+S03,pulse inhibit,separate,R97702 remains open,HOLD
+S03,thermal chain,joined,All nine thermal contacts closed,HOLD
+S03,load heat,separate,R415 thermal contact interrupts FAULT_N,HOLD
+S03,start released,separate,Control power request released,HOLD
+S03,start pressed,joined,Momentary START to PGND,HOLD
+S03,wake alone,separate,Actuating START cannot directly close K402,HOLD
+S03,jaw fuse,separate,No direct takeoff around F101,HOLD
+S03,loss of R9670,separate,No parallel copper or sense bypass,HOLD
+S03,loss of R502,separate,No parallel copper or sense bypass,HOLD
+S03,negative cold,joined,Intentional common negative while attached,HOLD
 S03,cold loop,joined,Seated latches are passive,HOLD
-zero,boots absent,separate,Even if S0 and both mains remain closed,HOLD
+zero,boots absent,separate,Even with both relays modeled closed,HOLD
 zero,fused positive absent,separate,Physical absence of all twelve wires,HOLD
 excluded,second S4 ground,joined,"Follower return contact welded or conductor grounded, bypasses broken P2",HOLD
 excluded,second S8 ground,joined,"Follower return contact welded or conductor grounded, bypasses broken P2",HOLD

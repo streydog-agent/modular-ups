@@ -1,49 +1,299 @@
-Case,Mode,Time_us,Expect_high,Expect_low,Assumption,State
-unpowered requests,released inputs,0,,REL_EN REL_HARD POST_EN BRICK_GO ISO_POST_OK WAKE_PROVED P_DRIVE N_DRIVE PRE_DRIVE MAIN_DRIVE K_OUT_DRV BANK_DRV A_EN B_EN EN_FRONT,,HOLD
-installed inhibits,as drawn,0,LAUNCH,REL_EN REL_HARD POST_EN EF_DRIVE BRICK_GO A_EN B_EN,DNP links remain open even with imposed analog proofs,HOLD
-PG with held FIRE,hypothetical logic,0,,LAUNCH REL_EN POST_EN,,HOLD
-start missing KEYED,hypothetical logic,0,,LAUNCH REL_EN POST_EN,,HOLD
-start missing LEVER_OFF,hypothetical logic,0,,LAUNCH REL_EN POST_EN,,HOLD
-start missing POST_DARK,hypothetical logic,0,,LAUNCH REL_EN POST_EN,,HOLD
-stroke,hypothetical logic,0,LAUNCH REL_HARD FIRE_WIN,POST_EN BRICK_GO P_DRIVE N_DRIVE PRE_DRIVE MAIN_DRIVE K_OUT_DRV BANK_DRV A_EN B_EN EN_FRONT,,HOLD
-late S0,hypothetical logic,1100000,,REL_EN POST_EN ACQ_WIN P_DRIVE N_DRIVE PRE_DRIVE MAIN_DRIVE K_OUT_DRV BANK_DRV A_EN B_EN EN_FRONT,,HOLD
-boot exception,hypothetical logic,0,S0_SEEN BRICK_GO ISO_POST_OK,WAKE_PROVED P_DRIVE N_DRIVE PRE_DRIVE MAIN_DRIVE K_OUT_DRV BANK_DRV A_EN B_EN EN_FRONT,,HOLD
-acquisition timeout,hypothetical logic,1100000,,REL_EN REL_HARD POST_EN BRICK_GO ISO_POST_OK WAKE_PROVED P_DRIVE N_DRIVE PRE_DRIVE MAIN_DRIVE K_OUT_DRV BANK_DRV A_EN B_EN EN_FRONT,,HOLD
-first rising edge,hypothetical logic,0,ACQUIRED WAKE_PROVED EDGE_OK REL_HARD,P_DRIVE N_DRIVE PRE_DRIVE MAIN_DRIVE K_OUT_DRV BANK_DRV A_EN B_EN EN_FRONT,,HOLD
-held high expires,hypothetical logic,257,,REL_EN REL_HARD POST_EN BRICK_GO ISO_POST_OK WAKE_PROVED P_DRIVE N_DRIVE PRE_DRIVE MAIN_DRIVE K_OUT_DRV BANK_DRV A_EN B_EN EN_FRONT,,HOLD
-new edge without cold cycle,hypothetical logic,257,,REL_EN REL_HARD POST_EN BRICK_GO ISO_POST_OK WAKE_PROVED P_DRIVE N_DRIVE PRE_DRIVE MAIN_DRIVE K_OUT_DRV BANK_DRV A_EN B_EN EN_FRONT,,HOLD
-recover EF_PG,hypothetical logic,0,,REL_EN REL_HARD POST_EN BRICK_GO ISO_POST_OK WAKE_PROVED P_DRIVE N_DRIVE PRE_DRIVE MAIN_DRIVE K_OUT_DRV BANK_DRV A_EN B_EN EN_FRONT,clear alone must not rearm,HOLD
-recover EF_FLT_N,hypothetical logic,0,,REL_EN REL_HARD POST_EN BRICK_GO ISO_POST_OK WAKE_PROVED P_DRIVE N_DRIVE PRE_DRIVE MAIN_DRIVE K_OUT_DRV BANK_DRV A_EN B_EN EN_FRONT,clear alone must not rearm,HOLD
-recover POST_LIVE,hypothetical logic,0,,REL_EN REL_HARD POST_EN BRICK_GO ISO_POST_OK WAKE_PROVED P_DRIVE N_DRIVE PRE_DRIVE MAIN_DRIVE K_OUT_DRV BANK_DRV A_EN B_EN EN_FRONT,clear alone must not rearm,HOLD
-recover BGOOD,hypothetical logic,0,,REL_EN REL_HARD POST_EN BRICK_GO ISO_POST_OK WAKE_PROVED P_DRIVE N_DRIVE PRE_DRIVE MAIN_DRIVE K_OUT_DRV BANK_DRV A_EN B_EN EN_FRONT,clear alone must not rearm,HOLD
-recover REF_OK,hypothetical logic,0,,REL_EN REL_HARD POST_EN BRICK_GO ISO_POST_OK WAKE_PROVED P_DRIVE N_DRIVE PRE_DRIVE MAIN_DRIVE K_OUT_DRV BANK_DRV A_EN B_EN EN_FRONT,clear alone must not rearm,HOLD
-recover HEALTH,hypothetical logic,0,,REL_EN REL_HARD POST_EN BRICK_GO ISO_POST_OK WAKE_PROVED P_DRIVE N_DRIVE PRE_DRIVE MAIN_DRIVE K_OUT_DRV BANK_DRV A_EN B_EN EN_FRONT,clear alone must not rearm,HOLD
-recover PRIMARY_HIGH,hypothetical logic,0,,REL_EN REL_HARD POST_EN BRICK_GO ISO_POST_OK WAKE_PROVED P_DRIVE N_DRIVE PRE_DRIVE MAIN_DRIVE K_OUT_DRV BANK_DRV A_EN B_EN EN_FRONT,clear alone must not rearm,HOLD
-recover KEYED,hypothetical logic,0,,REL_EN REL_HARD POST_EN BRICK_GO ISO_POST_OK WAKE_PROVED P_DRIVE N_DRIVE PRE_DRIVE MAIN_DRIVE K_OUT_DRV BANK_DRV A_EN B_EN EN_FRONT,clear alone must not rearm,HOLD
-recover LEVER_ON,hypothetical logic,0,,REL_EN REL_HARD POST_EN BRICK_GO ISO_POST_OK WAKE_PROVED P_DRIVE N_DRIVE PRE_DRIVE MAIN_DRIVE K_OUT_DRV BANK_DRV A_EN B_EN EN_FRONT,clear alone must not rearm,HOLD
-recover CENTER,hypothetical logic,0,,REL_EN REL_HARD POST_EN BRICK_GO ISO_POST_OK WAKE_PROVED P_DRIVE N_DRIVE PRE_DRIVE MAIN_DRIVE K_OUT_DRV BANK_DRV A_EN B_EN EN_FRONT,clear alone must not rearm,HOLD
-recover LOCAL_PERMIT,hypothetical logic,0,,REL_EN REL_HARD POST_EN BRICK_GO ISO_POST_OK WAKE_PROVED P_DRIVE N_DRIVE PRE_DRIVE MAIN_DRIVE K_OUT_DRV BANK_DRV A_EN B_EN EN_FRONT,clear alone must not rearm,HOLD
-early contacts,hypothetical logic,0,FRONT_CMD EN_FRONT P_DRIVE N_DRIVE,K_OUT_DRV BANK_DRV,,HOLD
-prior high CMD_DIG,hypothetical logic,0,,PRE_DRIVE MAIN_DRIVE BANK_DRV K_OUT_DRV,U8151 and U8150 reject precharge even with hypothetical drive links,HOLD
-prior high EN_PWM,hypothetical logic,0,,PRE_DRIVE MAIN_DRIVE BANK_DRV K_OUT_DRV,U8151 and U8150 reject precharge even with hypothetical drive links,HOLD
-K401 timeout,hypothetical logic,264000,,P_DRIVE N_DRIVE PRE_DRIVE MAIN_DRIVE K_OUT_DRV BANK_DRV A_EN B_EN EN_FRONT TIMERS_OK,,HOLD
-open local residual,hypothetical logic,0,PRE_DRIVE,MAIN_DRIVE,,HOLD
-K401 request bounce,hypothetical logic,0,,PRE_DRIVE MAIN_DRIVE,,HOLD
-K402 transfer,hypothetical logic,230000,MAIN_DRIVE,PRE_DRIVE,,HOLD
-active loss CONTACT_ARM,hypothetical logic,230000,,P_DRIVE N_DRIVE PRE_DRIVE MAIN_DRIVE K_OUT_DRV BANK_DRV A_EN B_EN EN_FRONT,,HOLD
-active loss FRONT_REQ,hypothetical logic,230000,,P_DRIVE N_DRIVE PRE_DRIVE MAIN_DRIVE K_OUT_DRV BANK_DRV A_EN B_EN EN_FRONT,,HOLD
-active loss LEG_OK,hypothetical logic,230000,,P_DRIVE N_DRIVE PRE_DRIVE MAIN_DRIVE K_OUT_DRV BANK_DRV A_EN B_EN EN_FRONT,,HOLD
-active loss PRE_COOL,hypothetical logic,230000,,P_DRIVE N_DRIVE PRE_DRIVE MAIN_DRIVE K_OUT_DRV BANK_DRV A_EN B_EN EN_FRONT,,HOLD
-active loss FRONT_ANALOG_OK,hypothetical logic,230000,,MAIN_DRIVE,Front analog failure requires direct Control withdrawal for upstream poles,HOLD
-K502 alone,hypothetical logic,230000,A_EN B_EN BANK_DRV MAIN_DRIVE,K_OUT_DRV PRE_DRIVE,,HOLD
-stale CMD_DIG,hypothetical logic,230000,,P_DRIVE N_DRIVE PRE_DRIVE MAIN_DRIVE K_OUT_DRV BANK_DRV A_EN B_EN EN_FRONT TIMERS_OK,,HOLD
-stale EN_PWM,hypothetical logic,230000,,P_DRIVE N_DRIVE PRE_DRIVE MAIN_DRIVE K_OUT_DRV BANK_DRV A_EN B_EN EN_FRONT TIMERS_OK,,HOLD
-stale PRE_REQ,hypothetical logic,230000,,P_DRIVE N_DRIVE PRE_DRIVE MAIN_DRIVE K_OUT_DRV BANK_DRV A_EN B_EN EN_FRONT TIMERS_OK,,HOLD
-K502 missing make,hypothetical logic,325000,,P_DRIVE N_DRIVE PRE_DRIVE MAIN_DRIVE K_OUT_DRV BANK_DRV A_EN B_EN EN_FRONT TIMERS_OK,,HOLD
-K502 missed slope,hypothetical logic,365000,,P_DRIVE N_DRIVE PRE_DRIVE MAIN_DRIVE K_OUT_DRV BANK_DRV A_EN B_EN EN_FRONT TIMERS_OK,,HOLD
-positive rise,hypothetical logic,375000,SLOPE_PASS BANK_DRV,K_OUT_DRV,,HOLD
-unmatched bank,hypothetical logic,375000,,K_OUT_DRV,,HOLD
-K502 total expiry,hypothetical logic,6575000,,P_DRIVE N_DRIVE PRE_DRIVE MAIN_DRIVE K_OUT_DRV BANK_DRV A_EN B_EN EN_FRONT TIMERS_OK,,HOLD
-K501 transfer,hypothetical logic,5980000,K_OUT_DRV BANK_DRV MAIN_DRIVE,PRE_DRIVE,,HOLD
-bank branch released,hypothetical logic,6080000,K_OUT_DRV A_EN B_EN,BANK_DRV,,HOLD
-hot lost permission,hypothetical logic,6080000,,REL_EN REL_HARD POST_EN BRICK_GO ISO_POST_OK WAKE_PROVED P_DRIVE N_DRIVE PRE_DRIVE MAIN_DRIVE K_OUT_DRV BANK_DRV A_EN B_EN EN_FRONT,,HOLD
+Case,Mode,From,To,Conducts,Assumption,State
+idle,as drawn,PORT_P,L_IN,0,"Topology only, includes illegal simultaneous requests",HOLD
+idle,as drawn,PORT_P,HV_LOCAL,0,"Topology only, includes illegal simultaneous requests",HOLD
+idle,as drawn,PORT_P,OUT_F,0,"Topology only, includes illegal simultaneous requests",HOLD
+idle,as drawn,OUT_F,HV_LOCAL,0,"Topology only, includes illegal simultaneous requests",HOLD
+idle,as drawn,HV_LOCAL,OUT_F,0,"Topology only, includes illegal simultaneous requests",HOLD
+idle,as drawn,HV_LOCAL,PORT_P,0,"Topology only, includes illegal simultaneous requests",HOLD
+K501,as drawn,PORT_P,L_IN,0,"Topology only, includes illegal simultaneous requests",HOLD
+K501,as drawn,PORT_P,HV_LOCAL,0,"Topology only, includes illegal simultaneous requests",HOLD
+K501,as drawn,PORT_P,OUT_F,0,"Topology only, includes illegal simultaneous requests",HOLD
+K501,as drawn,OUT_F,HV_LOCAL,0,"Topology only, includes illegal simultaneous requests",HOLD
+K501,as drawn,HV_LOCAL,OUT_F,0,"Topology only, includes illegal simultaneous requests",HOLD
+K501,as drawn,HV_LOCAL,PORT_P,0,"Topology only, includes illegal simultaneous requests",HOLD
+K402,as drawn,PORT_P,L_IN,0,"Topology only, includes illegal simultaneous requests",HOLD
+K402,as drawn,PORT_P,HV_LOCAL,0,"Topology only, includes illegal simultaneous requests",HOLD
+K402,as drawn,PORT_P,OUT_F,0,"Topology only, includes illegal simultaneous requests",HOLD
+K402,as drawn,OUT_F,HV_LOCAL,0,"Topology only, includes illegal simultaneous requests",HOLD
+K402,as drawn,HV_LOCAL,OUT_F,0,"Topology only, includes illegal simultaneous requests",HOLD
+K402,as drawn,HV_LOCAL,PORT_P,0,"Topology only, includes illegal simultaneous requests",HOLD
+K402 K501,as drawn,PORT_P,L_IN,0,"Topology only, includes illegal simultaneous requests",HOLD
+K402 K501,as drawn,PORT_P,HV_LOCAL,0,"Topology only, includes illegal simultaneous requests",HOLD
+K402 K501,as drawn,PORT_P,OUT_F,0,"Topology only, includes illegal simultaneous requests",HOLD
+K402 K501,as drawn,OUT_F,HV_LOCAL,0,"Topology only, includes illegal simultaneous requests",HOLD
+K402 K501,as drawn,HV_LOCAL,OUT_F,0,"Topology only, includes illegal simultaneous requests",HOLD
+K402 K501,as drawn,HV_LOCAL,PORT_P,0,"Topology only, includes illegal simultaneous requests",HOLD
+B,as drawn,PORT_P,L_IN,0,"Topology only, includes illegal simultaneous requests",HOLD
+B,as drawn,PORT_P,HV_LOCAL,0,"Topology only, includes illegal simultaneous requests",HOLD
+B,as drawn,PORT_P,OUT_F,0,"Topology only, includes illegal simultaneous requests",HOLD
+B,as drawn,OUT_F,HV_LOCAL,0,"Topology only, includes illegal simultaneous requests",HOLD
+B,as drawn,HV_LOCAL,OUT_F,0,"Topology only, includes illegal simultaneous requests",HOLD
+B,as drawn,HV_LOCAL,PORT_P,0,"Topology only, includes illegal simultaneous requests",HOLD
+B K501,as drawn,PORT_P,L_IN,0,"Topology only, includes illegal simultaneous requests",HOLD
+B K501,as drawn,PORT_P,HV_LOCAL,0,"Topology only, includes illegal simultaneous requests",HOLD
+B K501,as drawn,PORT_P,OUT_F,0,"Topology only, includes illegal simultaneous requests",HOLD
+B K501,as drawn,OUT_F,HV_LOCAL,0,"Topology only, includes illegal simultaneous requests",HOLD
+B K501,as drawn,HV_LOCAL,OUT_F,0,"Topology only, includes illegal simultaneous requests",HOLD
+B K501,as drawn,HV_LOCAL,PORT_P,0,"Topology only, includes illegal simultaneous requests",HOLD
+B K402,as drawn,PORT_P,L_IN,0,"Topology only, includes illegal simultaneous requests",HOLD
+B K402,as drawn,PORT_P,HV_LOCAL,0,"Topology only, includes illegal simultaneous requests",HOLD
+B K402,as drawn,PORT_P,OUT_F,0,"Topology only, includes illegal simultaneous requests",HOLD
+B K402,as drawn,OUT_F,HV_LOCAL,0,"Topology only, includes illegal simultaneous requests",HOLD
+B K402,as drawn,HV_LOCAL,OUT_F,0,"Topology only, includes illegal simultaneous requests",HOLD
+B K402,as drawn,HV_LOCAL,PORT_P,0,"Topology only, includes illegal simultaneous requests",HOLD
+B K402 K501,as drawn,PORT_P,L_IN,0,"Topology only, includes illegal simultaneous requests",HOLD
+B K402 K501,as drawn,PORT_P,HV_LOCAL,0,"Topology only, includes illegal simultaneous requests",HOLD
+B K402 K501,as drawn,PORT_P,OUT_F,0,"Topology only, includes illegal simultaneous requests",HOLD
+B K402 K501,as drawn,OUT_F,HV_LOCAL,0,"Topology only, includes illegal simultaneous requests",HOLD
+B K402 K501,as drawn,HV_LOCAL,OUT_F,0,"Topology only, includes illegal simultaneous requests",HOLD
+B K402 K501,as drawn,HV_LOCAL,PORT_P,0,"Topology only, includes illegal simultaneous requests",HOLD
+A,as drawn,PORT_P,L_IN,0,"Topology only, includes illegal simultaneous requests",HOLD
+A,as drawn,PORT_P,HV_LOCAL,0,"Topology only, includes illegal simultaneous requests",HOLD
+A,as drawn,PORT_P,OUT_F,0,"Topology only, includes illegal simultaneous requests",HOLD
+A,as drawn,OUT_F,HV_LOCAL,0,"Topology only, includes illegal simultaneous requests",HOLD
+A,as drawn,HV_LOCAL,OUT_F,0,"Topology only, includes illegal simultaneous requests",HOLD
+A,as drawn,HV_LOCAL,PORT_P,0,"Topology only, includes illegal simultaneous requests",HOLD
+A K501,as drawn,PORT_P,L_IN,0,"Topology only, includes illegal simultaneous requests",HOLD
+A K501,as drawn,PORT_P,HV_LOCAL,0,"Topology only, includes illegal simultaneous requests",HOLD
+A K501,as drawn,PORT_P,OUT_F,0,"Topology only, includes illegal simultaneous requests",HOLD
+A K501,as drawn,OUT_F,HV_LOCAL,0,"Topology only, includes illegal simultaneous requests",HOLD
+A K501,as drawn,HV_LOCAL,OUT_F,0,"Topology only, includes illegal simultaneous requests",HOLD
+A K501,as drawn,HV_LOCAL,PORT_P,0,"Topology only, includes illegal simultaneous requests",HOLD
+A K402,as drawn,PORT_P,L_IN,0,"Topology only, includes illegal simultaneous requests",HOLD
+A K402,as drawn,PORT_P,HV_LOCAL,0,"Topology only, includes illegal simultaneous requests",HOLD
+A K402,as drawn,PORT_P,OUT_F,0,"Topology only, includes illegal simultaneous requests",HOLD
+A K402,as drawn,OUT_F,HV_LOCAL,0,"Topology only, includes illegal simultaneous requests",HOLD
+A K402,as drawn,HV_LOCAL,OUT_F,0,"Topology only, includes illegal simultaneous requests",HOLD
+A K402,as drawn,HV_LOCAL,PORT_P,0,"Topology only, includes illegal simultaneous requests",HOLD
+A K402 K501,as drawn,PORT_P,L_IN,0,"Topology only, includes illegal simultaneous requests",HOLD
+A K402 K501,as drawn,PORT_P,HV_LOCAL,0,"Topology only, includes illegal simultaneous requests",HOLD
+A K402 K501,as drawn,PORT_P,OUT_F,0,"Topology only, includes illegal simultaneous requests",HOLD
+A K402 K501,as drawn,OUT_F,HV_LOCAL,0,"Topology only, includes illegal simultaneous requests",HOLD
+A K402 K501,as drawn,HV_LOCAL,OUT_F,0,"Topology only, includes illegal simultaneous requests",HOLD
+A K402 K501,as drawn,HV_LOCAL,PORT_P,0,"Topology only, includes illegal simultaneous requests",HOLD
+A B,as drawn,PORT_P,L_IN,0,"Topology only, includes illegal simultaneous requests",HOLD
+A B,as drawn,PORT_P,HV_LOCAL,0,"Topology only, includes illegal simultaneous requests",HOLD
+A B,as drawn,PORT_P,OUT_F,0,"Topology only, includes illegal simultaneous requests",HOLD
+A B,as drawn,OUT_F,HV_LOCAL,0,"Topology only, includes illegal simultaneous requests",HOLD
+A B,as drawn,HV_LOCAL,OUT_F,0,"Topology only, includes illegal simultaneous requests",HOLD
+A B,as drawn,HV_LOCAL,PORT_P,0,"Topology only, includes illegal simultaneous requests",HOLD
+A B K501,as drawn,PORT_P,L_IN,0,"Topology only, includes illegal simultaneous requests",HOLD
+A B K501,as drawn,PORT_P,HV_LOCAL,0,"Topology only, includes illegal simultaneous requests",HOLD
+A B K501,as drawn,PORT_P,OUT_F,0,"Topology only, includes illegal simultaneous requests",HOLD
+A B K501,as drawn,OUT_F,HV_LOCAL,0,"Topology only, includes illegal simultaneous requests",HOLD
+A B K501,as drawn,HV_LOCAL,OUT_F,0,"Topology only, includes illegal simultaneous requests",HOLD
+A B K501,as drawn,HV_LOCAL,PORT_P,0,"Topology only, includes illegal simultaneous requests",HOLD
+A B K402,as drawn,PORT_P,L_IN,0,"Topology only, includes illegal simultaneous requests",HOLD
+A B K402,as drawn,PORT_P,HV_LOCAL,0,"Topology only, includes illegal simultaneous requests",HOLD
+A B K402,as drawn,PORT_P,OUT_F,0,"Topology only, includes illegal simultaneous requests",HOLD
+A B K402,as drawn,OUT_F,HV_LOCAL,0,"Topology only, includes illegal simultaneous requests",HOLD
+A B K402,as drawn,HV_LOCAL,OUT_F,0,"Topology only, includes illegal simultaneous requests",HOLD
+A B K402,as drawn,HV_LOCAL,PORT_P,0,"Topology only, includes illegal simultaneous requests",HOLD
+A B K402 K501,as drawn,PORT_P,L_IN,0,"Topology only, includes illegal simultaneous requests",HOLD
+A B K402 K501,as drawn,PORT_P,HV_LOCAL,0,"Topology only, includes illegal simultaneous requests",HOLD
+A B K402 K501,as drawn,PORT_P,OUT_F,0,"Topology only, includes illegal simultaneous requests",HOLD
+A B K402 K501,as drawn,OUT_F,HV_LOCAL,0,"Topology only, includes illegal simultaneous requests",HOLD
+A B K402 K501,as drawn,HV_LOCAL,OUT_F,0,"Topology only, includes illegal simultaneous requests",HOLD
+A B K402 K501,as drawn,HV_LOCAL,PORT_P,0,"Topology only, includes illegal simultaneous requests",HOLD
+idle,hypothetical active,PORT_P,L_IN,0,"Topology only, includes illegal simultaneous requests",HOLD
+idle,hypothetical active,PORT_P,HV_LOCAL,0,"Topology only, includes illegal simultaneous requests",HOLD
+idle,hypothetical active,PORT_P,OUT_F,0,"Topology only, includes illegal simultaneous requests",HOLD
+idle,hypothetical active,OUT_F,HV_LOCAL,0,"Topology only, includes illegal simultaneous requests",HOLD
+idle,hypothetical active,HV_LOCAL,OUT_F,0,"Topology only, includes illegal simultaneous requests",HOLD
+idle,hypothetical active,HV_LOCAL,PORT_P,0,"Topology only, includes illegal simultaneous requests",HOLD
+K501,hypothetical active,PORT_P,L_IN,0,"Topology only, includes illegal simultaneous requests",HOLD
+K501,hypothetical active,PORT_P,HV_LOCAL,0,"Topology only, includes illegal simultaneous requests",HOLD
+K501,hypothetical active,PORT_P,OUT_F,0,"Topology only, includes illegal simultaneous requests",HOLD
+K501,hypothetical active,OUT_F,HV_LOCAL,1,"Topology only, includes illegal simultaneous requests",HOLD
+K501,hypothetical active,HV_LOCAL,OUT_F,1,"Topology only, includes illegal simultaneous requests",HOLD
+K501,hypothetical active,HV_LOCAL,PORT_P,0,"Topology only, includes illegal simultaneous requests",HOLD
+K402,hypothetical active,PORT_P,L_IN,1,"Topology only, includes illegal simultaneous requests",HOLD
+K402,hypothetical active,PORT_P,HV_LOCAL,1,"Topology only, includes illegal simultaneous requests",HOLD
+K402,hypothetical active,PORT_P,OUT_F,0,"Topology only, includes illegal simultaneous requests",HOLD
+K402,hypothetical active,OUT_F,HV_LOCAL,0,"Topology only, includes illegal simultaneous requests",HOLD
+K402,hypothetical active,HV_LOCAL,OUT_F,0,"Topology only, includes illegal simultaneous requests",HOLD
+K402,hypothetical active,HV_LOCAL,PORT_P,0,"Topology only, includes illegal simultaneous requests",HOLD
+K402 K501,hypothetical active,PORT_P,L_IN,1,"Topology only, includes illegal simultaneous requests",HOLD
+K402 K501,hypothetical active,PORT_P,HV_LOCAL,1,"Topology only, includes illegal simultaneous requests",HOLD
+K402 K501,hypothetical active,PORT_P,OUT_F,1,"Topology only, includes illegal simultaneous requests",HOLD
+K402 K501,hypothetical active,OUT_F,HV_LOCAL,1,"Topology only, includes illegal simultaneous requests",HOLD
+K402 K501,hypothetical active,HV_LOCAL,OUT_F,1,"Topology only, includes illegal simultaneous requests",HOLD
+K402 K501,hypothetical active,HV_LOCAL,PORT_P,0,"Topology only, includes illegal simultaneous requests",HOLD
+B,hypothetical active,PORT_P,L_IN,0,"Topology only, includes illegal simultaneous requests",HOLD
+B,hypothetical active,PORT_P,HV_LOCAL,0,"Topology only, includes illegal simultaneous requests",HOLD
+B,hypothetical active,PORT_P,OUT_F,0,"Topology only, includes illegal simultaneous requests",HOLD
+B,hypothetical active,OUT_F,HV_LOCAL,1,"Topology only, includes illegal simultaneous requests",HOLD
+B,hypothetical active,HV_LOCAL,OUT_F,1,"Topology only, includes illegal simultaneous requests",HOLD
+B,hypothetical active,HV_LOCAL,PORT_P,0,"Topology only, includes illegal simultaneous requests",HOLD
+B K501,hypothetical active,PORT_P,L_IN,0,"Topology only, includes illegal simultaneous requests",HOLD
+B K501,hypothetical active,PORT_P,HV_LOCAL,0,"Topology only, includes illegal simultaneous requests",HOLD
+B K501,hypothetical active,PORT_P,OUT_F,0,"Topology only, includes illegal simultaneous requests",HOLD
+B K501,hypothetical active,OUT_F,HV_LOCAL,1,"Topology only, includes illegal simultaneous requests",HOLD
+B K501,hypothetical active,HV_LOCAL,OUT_F,1,"Topology only, includes illegal simultaneous requests",HOLD
+B K501,hypothetical active,HV_LOCAL,PORT_P,0,"Topology only, includes illegal simultaneous requests",HOLD
+B K402,hypothetical active,PORT_P,L_IN,1,"Topology only, includes illegal simultaneous requests",HOLD
+B K402,hypothetical active,PORT_P,HV_LOCAL,1,"Topology only, includes illegal simultaneous requests",HOLD
+B K402,hypothetical active,PORT_P,OUT_F,1,"Topology only, includes illegal simultaneous requests",HOLD
+B K402,hypothetical active,OUT_F,HV_LOCAL,1,"Topology only, includes illegal simultaneous requests",HOLD
+B K402,hypothetical active,HV_LOCAL,OUT_F,1,"Topology only, includes illegal simultaneous requests",HOLD
+B K402,hypothetical active,HV_LOCAL,PORT_P,0,"Topology only, includes illegal simultaneous requests",HOLD
+B K402 K501,hypothetical active,PORT_P,L_IN,1,"Topology only, includes illegal simultaneous requests",HOLD
+B K402 K501,hypothetical active,PORT_P,HV_LOCAL,1,"Topology only, includes illegal simultaneous requests",HOLD
+B K402 K501,hypothetical active,PORT_P,OUT_F,1,"Topology only, includes illegal simultaneous requests",HOLD
+B K402 K501,hypothetical active,OUT_F,HV_LOCAL,1,"Topology only, includes illegal simultaneous requests",HOLD
+B K402 K501,hypothetical active,HV_LOCAL,OUT_F,1,"Topology only, includes illegal simultaneous requests",HOLD
+B K402 K501,hypothetical active,HV_LOCAL,PORT_P,0,"Topology only, includes illegal simultaneous requests",HOLD
+A,hypothetical active,PORT_P,L_IN,1,"Topology only, includes illegal simultaneous requests",HOLD
+A,hypothetical active,PORT_P,HV_LOCAL,1,"Topology only, includes illegal simultaneous requests",HOLD
+A,hypothetical active,PORT_P,OUT_F,0,"Topology only, includes illegal simultaneous requests",HOLD
+A,hypothetical active,OUT_F,HV_LOCAL,0,"Topology only, includes illegal simultaneous requests",HOLD
+A,hypothetical active,HV_LOCAL,OUT_F,0,"Topology only, includes illegal simultaneous requests",HOLD
+A,hypothetical active,HV_LOCAL,PORT_P,0,"Topology only, includes illegal simultaneous requests",HOLD
+A K501,hypothetical active,PORT_P,L_IN,1,"Topology only, includes illegal simultaneous requests",HOLD
+A K501,hypothetical active,PORT_P,HV_LOCAL,1,"Topology only, includes illegal simultaneous requests",HOLD
+A K501,hypothetical active,PORT_P,OUT_F,1,"Topology only, includes illegal simultaneous requests",HOLD
+A K501,hypothetical active,OUT_F,HV_LOCAL,1,"Topology only, includes illegal simultaneous requests",HOLD
+A K501,hypothetical active,HV_LOCAL,OUT_F,1,"Topology only, includes illegal simultaneous requests",HOLD
+A K501,hypothetical active,HV_LOCAL,PORT_P,0,"Topology only, includes illegal simultaneous requests",HOLD
+A K402,hypothetical active,PORT_P,L_IN,1,"Topology only, includes illegal simultaneous requests",HOLD
+A K402,hypothetical active,PORT_P,HV_LOCAL,1,"Topology only, includes illegal simultaneous requests",HOLD
+A K402,hypothetical active,PORT_P,OUT_F,0,"Topology only, includes illegal simultaneous requests",HOLD
+A K402,hypothetical active,OUT_F,HV_LOCAL,0,"Topology only, includes illegal simultaneous requests",HOLD
+A K402,hypothetical active,HV_LOCAL,OUT_F,0,"Topology only, includes illegal simultaneous requests",HOLD
+A K402,hypothetical active,HV_LOCAL,PORT_P,0,"Topology only, includes illegal simultaneous requests",HOLD
+A K402 K501,hypothetical active,PORT_P,L_IN,1,"Topology only, includes illegal simultaneous requests",HOLD
+A K402 K501,hypothetical active,PORT_P,HV_LOCAL,1,"Topology only, includes illegal simultaneous requests",HOLD
+A K402 K501,hypothetical active,PORT_P,OUT_F,1,"Topology only, includes illegal simultaneous requests",HOLD
+A K402 K501,hypothetical active,OUT_F,HV_LOCAL,1,"Topology only, includes illegal simultaneous requests",HOLD
+A K402 K501,hypothetical active,HV_LOCAL,OUT_F,1,"Topology only, includes illegal simultaneous requests",HOLD
+A K402 K501,hypothetical active,HV_LOCAL,PORT_P,0,"Topology only, includes illegal simultaneous requests",HOLD
+A B,hypothetical active,PORT_P,L_IN,1,"Topology only, includes illegal simultaneous requests",HOLD
+A B,hypothetical active,PORT_P,HV_LOCAL,1,"Topology only, includes illegal simultaneous requests",HOLD
+A B,hypothetical active,PORT_P,OUT_F,1,"Topology only, includes illegal simultaneous requests",HOLD
+A B,hypothetical active,OUT_F,HV_LOCAL,1,"Topology only, includes illegal simultaneous requests",HOLD
+A B,hypothetical active,HV_LOCAL,OUT_F,1,"Topology only, includes illegal simultaneous requests",HOLD
+A B,hypothetical active,HV_LOCAL,PORT_P,0,"Topology only, includes illegal simultaneous requests",HOLD
+A B K501,hypothetical active,PORT_P,L_IN,1,"Topology only, includes illegal simultaneous requests",HOLD
+A B K501,hypothetical active,PORT_P,HV_LOCAL,1,"Topology only, includes illegal simultaneous requests",HOLD
+A B K501,hypothetical active,PORT_P,OUT_F,1,"Topology only, includes illegal simultaneous requests",HOLD
+A B K501,hypothetical active,OUT_F,HV_LOCAL,1,"Topology only, includes illegal simultaneous requests",HOLD
+A B K501,hypothetical active,HV_LOCAL,OUT_F,1,"Topology only, includes illegal simultaneous requests",HOLD
+A B K501,hypothetical active,HV_LOCAL,PORT_P,0,"Topology only, includes illegal simultaneous requests",HOLD
+A B K402,hypothetical active,PORT_P,L_IN,1,"Topology only, includes illegal simultaneous requests",HOLD
+A B K402,hypothetical active,PORT_P,HV_LOCAL,1,"Topology only, includes illegal simultaneous requests",HOLD
+A B K402,hypothetical active,PORT_P,OUT_F,1,"Topology only, includes illegal simultaneous requests",HOLD
+A B K402,hypothetical active,OUT_F,HV_LOCAL,1,"Topology only, includes illegal simultaneous requests",HOLD
+A B K402,hypothetical active,HV_LOCAL,OUT_F,1,"Topology only, includes illegal simultaneous requests",HOLD
+A B K402,hypothetical active,HV_LOCAL,PORT_P,0,"Topology only, includes illegal simultaneous requests",HOLD
+A B K402 K501,hypothetical active,PORT_P,L_IN,1,"Topology only, includes illegal simultaneous requests",HOLD
+A B K402 K501,hypothetical active,PORT_P,HV_LOCAL,1,"Topology only, includes illegal simultaneous requests",HOLD
+A B K402 K501,hypothetical active,PORT_P,OUT_F,1,"Topology only, includes illegal simultaneous requests",HOLD
+A B K402 K501,hypothetical active,OUT_F,HV_LOCAL,1,"Topology only, includes illegal simultaneous requests",HOLD
+A B K402 K501,hypothetical active,HV_LOCAL,OUT_F,1,"Topology only, includes illegal simultaneous requests",HOLD
+A B K402 K501,hypothetical active,HV_LOCAL,PORT_P,0,"Topology only, includes illegal simultaneous requests",HOLD
+normal,as drawn,PORT_P,BRICK_IN,1,Fuses assumed intact,HOLD
+normal,as drawn,P1,BRICK_IN,1,Fuses assumed intact,HOLD
+normal,as drawn,P1,PORT_P,0,Fuses assumed intact,HOLD
+normal,as drawn,PORT_P,P1,0,Fuses assumed intact,HOLD
+normal,as drawn,HV_LOCAL,OUT_F,0,Fuses assumed intact,HOLD
+short D9671,fault trial,P1,PORT_P,1,Conducting fault exposed. No clearing credit.,HOLD
+short D9673,fault trial,PORT_P,P1,1,Conducting fault exposed. No clearing credit.,HOLD
+short Q503,fault trial,OUT_F,PORT_P,1,Conducting fault exposed. No clearing credit.,HOLD
+short Q603,fault trial,OUT_F,PORT_P,1,Conducting fault exposed. No clearing credit.,HOLD
+short Q90007,fault trial,PORT_P,L_IN,1,Conducting fault exposed. No clearing credit.,HOLD
+short Q90008,fault trial,L_IN,PORT_P,1,Conducting fault exposed. No clearing credit.,HOLD
+short Q90009,fault trial,HV_LOCAL,OUT_F,1,Conducting fault exposed. No clearing credit.,HOLD
+short Q90010,fault trial,OUT_F,HV_LOCAL,1,Conducting fault exposed. No clearing credit.,HOLD
+open R414,hypothetical active,PORT_P,L_IN,0,With relay open no route may bypass the series resistor,HOLD
+open R503,hypothetical active,OUT_F,HV_LOCAL,0,With relay open no route may bypass the series resistor,HOLD
+open R504,hypothetical active,OUT_F,HV_LOCAL,0,With relay open no route may bypass the series resistor,HOLD
+TEST low / JP401 R90188 R90190 R90198 R97700 R97701 R97702,K402 closed,L_IN,PGND,0,Pulse branch only. Healthy high-side devices cannot drain storage backward,HOLD
+TEST low / JP401 R90188 R90190 R90198 R97700 R97701 R97702,K402 closed,PORT_P,PGND,0,Pulse branch only. Healthy high-side devices cannot drain storage backward,HOLD
+TEST low / JP401 R90188 R90190 R90198 R97700 R97701 R97702,K402 closed,HV_LOCAL,PGND,0,Pulse branch only. Healthy high-side devices cannot drain storage backward,HOLD
+TEST low / JP401 R90188 R90190 R90198 R97700 R97701 R97702,K402 closed,OUT_F,PGND,0,Pulse branch only. Healthy high-side devices cannot drain storage backward,HOLD
+TEST high / JP401 R90188 R90190 R90198 R97700 R97701 R97702,K402 closed,L_IN,PGND,0,Pulse branch only. Healthy high-side devices cannot drain storage backward,HOLD
+TEST high / JP401 R90188 R90190 R90198 R97700 R97701 R97702,K402 closed,PORT_P,PGND,0,Pulse branch only. Healthy high-side devices cannot drain storage backward,HOLD
+TEST high / JP401 R90188 R90190 R90198 R97700 R97701 R97702,K402 closed,HV_LOCAL,PGND,0,Pulse branch only. Healthy high-side devices cannot drain storage backward,HOLD
+TEST high / JP401 R90188 R90190 R90198 R97700 R97701 R97702,K402 closed,OUT_F,PGND,0,Pulse branch only. Healthy high-side devices cannot drain storage backward,HOLD
+TEST low / R97702,K402 closed,L_IN,PGND,0,Pulse branch only. Healthy high-side devices cannot drain storage backward,HOLD
+TEST low / R97702,K402 closed,PORT_P,PGND,0,Pulse branch only. Healthy high-side devices cannot drain storage backward,HOLD
+TEST low / R97702,K402 closed,HV_LOCAL,PGND,0,Pulse branch only. Healthy high-side devices cannot drain storage backward,HOLD
+TEST low / R97702,K402 closed,OUT_F,PGND,0,Pulse branch only. Healthy high-side devices cannot drain storage backward,HOLD
+TEST high / R97702,K402 closed,L_IN,PGND,0,Pulse branch only. Healthy high-side devices cannot drain storage backward,HOLD
+TEST high / R97702,K402 closed,PORT_P,PGND,0,Pulse branch only. Healthy high-side devices cannot drain storage backward,HOLD
+TEST high / R97702,K402 closed,HV_LOCAL,PGND,0,Pulse branch only. Healthy high-side devices cannot drain storage backward,HOLD
+TEST high / R97702,K402 closed,OUT_F,PGND,0,Pulse branch only. Healthy high-side devices cannot drain storage backward,HOLD
+TEST low / JP401,K402 closed,L_IN,PGND,0,Pulse branch only. Healthy high-side devices cannot drain storage backward,HOLD
+TEST low / JP401,K402 closed,PORT_P,PGND,0,Pulse branch only. Healthy high-side devices cannot drain storage backward,HOLD
+TEST low / JP401,K402 closed,HV_LOCAL,PGND,0,Pulse branch only. Healthy high-side devices cannot drain storage backward,HOLD
+TEST low / JP401,K402 closed,OUT_F,PGND,0,Pulse branch only. Healthy high-side devices cannot drain storage backward,HOLD
+TEST high / JP401,K402 closed,L_IN,PGND,1,Pulse branch only. Healthy high-side devices cannot drain storage backward,HOLD
+TEST high / JP401,K402 closed,PORT_P,PGND,0,Pulse branch only. Healthy high-side devices cannot drain storage backward,HOLD
+TEST high / JP401,K402 closed,HV_LOCAL,PGND,0,Pulse branch only. Healthy high-side devices cannot drain storage backward,HOLD
+TEST high / JP401,K402 closed,OUT_F,PGND,0,Pulse branch only. Healthy high-side devices cannot drain storage backward,HOLD
+TEST low / no cuts,K402 closed,L_IN,PGND,0,Pulse branch only. Healthy high-side devices cannot drain storage backward,HOLD
+TEST low / no cuts,K402 closed,PORT_P,PGND,0,Pulse branch only. Healthy high-side devices cannot drain storage backward,HOLD
+TEST low / no cuts,K402 closed,HV_LOCAL,PGND,0,Pulse branch only. Healthy high-side devices cannot drain storage backward,HOLD
+TEST low / no cuts,K402 closed,OUT_F,PGND,0,Pulse branch only. Healthy high-side devices cannot drain storage backward,HOLD
+TEST high / no cuts,K402 closed,L_IN,PGND,1,Pulse branch only. Healthy high-side devices cannot drain storage backward,HOLD
+TEST high / no cuts,K402 closed,PORT_P,PGND,1,Pulse branch only. Healthy high-side devices cannot drain storage backward,HOLD
+TEST high / no cuts,K402 closed,HV_LOCAL,PGND,0,Pulse branch only. Healthy high-side devices cannot drain storage backward,HOLD
+TEST high / no cuts,K402 closed,OUT_F,PGND,0,Pulse branch only. Healthy high-side devices cannot drain storage backward,HOLD
+short Q415,both input paths open,PORT_P,PGND,0,A stuck load can defeat input precharge or overheat below fuse pickup,HOLD
+short Q415,K402,PORT_P,PGND,1,A stuck load can defeat input precharge or overheat below fuse pickup,HOLD
+short Q415,A,PORT_P,PGND,1,A stuck load can defeat input precharge or overheat below fuse pickup,HOLD
+short D415,both input paths open,PORT_P,PGND,0,A stuck load can defeat input precharge or overheat below fuse pickup,HOLD
+short D415,K402,PORT_P,PGND,1,A stuck load can defeat input precharge or overheat below fuse pickup,HOLD
+short D415,A,PORT_P,PGND,1,A stuck load can defeat input precharge or overheat below fuse pickup,HOLD
+open Q415,test active,PORT_P,PGND,0,Missing measured step must reject result,HOLD
+open R415,test active,PORT_P,PGND,0,Missing measured step must reject result,HOLD
+test during PRE,illegal overlap,PORT_P,PGND,1,"R414 and R415 in series, C2 must exclude",HOLD
+dead decision,pilot,PORT_P,PGND,0,Bridge and inverter off. Keep charge. Pilot K501 held from dead closure only,HOLD
+dead decision,pilot,PORT_P,OUT_F,0,Bridge and inverter off. Keep charge. Pilot K501 held from dead closure only,HOLD
+dead decision,pilot,HV_LOCAL,OUT_F,1,Bridge and inverter off. Keep charge. Pilot K501 held from dead closure only,HOLD
+dead decision,pilot,OUT_F,PGND,0,Bridge and inverter off. Keep charge. Pilot K501 held from dead closure only,HOLD
+precharge,pilot,PORT_P,PGND,0,Bridge and inverter off. Keep charge. Pilot K501 held from dead closure only,HOLD
+precharge,pilot,PORT_P,OUT_F,1,Bridge and inverter off. Keep charge. Pilot K501 held from dead closure only,HOLD
+precharge,pilot,HV_LOCAL,OUT_F,1,Bridge and inverter off. Keep charge. Pilot K501 held from dead closure only,HOLD
+precharge,pilot,OUT_F,PGND,0,Bridge and inverter off. Keep charge. Pilot K501 held from dead closure only,HOLD
+transfer,pilot,PORT_P,PGND,0,Bridge and inverter off. Keep charge. Pilot K501 held from dead closure only,HOLD
+transfer,pilot,PORT_P,OUT_F,1,Bridge and inverter off. Keep charge. Pilot K501 held from dead closure only,HOLD
+transfer,pilot,HV_LOCAL,OUT_F,1,Bridge and inverter off. Keep charge. Pilot K501 held from dead closure only,HOLD
+transfer,pilot,OUT_F,PGND,0,Bridge and inverter off. Keep charge. Pilot K501 held from dead closure only,HOLD
+before,pilot,PORT_P,PGND,0,Bridge and inverter off. Keep charge. Pilot K501 held from dead closure only,HOLD
+before,pilot,PORT_P,OUT_F,1,Bridge and inverter off. Keep charge. Pilot K501 held from dead closure only,HOLD
+before,pilot,HV_LOCAL,OUT_F,1,Bridge and inverter off. Keep charge. Pilot K501 held from dead closure only,HOLD
+before,pilot,OUT_F,PGND,0,Bridge and inverter off. Keep charge. Pilot K501 held from dead closure only,HOLD
+pulse,pilot,PORT_P,PGND,1,Bridge and inverter off. Keep charge. Pilot K501 held from dead closure only,HOLD
+pulse,pilot,PORT_P,OUT_F,1,Bridge and inverter off. Keep charge. Pilot K501 held from dead closure only,HOLD
+pulse,pilot,HV_LOCAL,OUT_F,1,Bridge and inverter off. Keep charge. Pilot K501 held from dead closure only,HOLD
+pulse,pilot,OUT_F,PGND,0,Bridge and inverter off. Keep charge. Pilot K501 held from dead closure only,HOLD
+recover,pilot,PORT_P,PGND,0,Bridge and inverter off. Keep charge. Pilot K501 held from dead closure only,HOLD
+recover,pilot,PORT_P,OUT_F,1,Bridge and inverter off. Keep charge. Pilot K501 held from dead closure only,HOLD
+recover,pilot,HV_LOCAL,OUT_F,1,Bridge and inverter off. Keep charge. Pilot K501 held from dead closure only,HOLD
+recover,pilot,OUT_F,PGND,0,Bridge and inverter off. Keep charge. Pilot K501 held from dead closure only,HOLD
+dead decision,follower,PORT_P,PGND,0,Bridge and inverter off. Keep charge. Pilot K501 held from dead closure only,HOLD
+dead decision,follower,PORT_P,OUT_F,0,Bridge and inverter off. Keep charge. Pilot K501 held from dead closure only,HOLD
+dead decision,follower,HV_LOCAL,OUT_F,0,Bridge and inverter off. Keep charge. Pilot K501 held from dead closure only,HOLD
+dead decision,follower,OUT_F,PGND,0,Bridge and inverter off. Keep charge. Pilot K501 held from dead closure only,HOLD
+precharge,follower,PORT_P,PGND,0,Bridge and inverter off. Keep charge. Pilot K501 held from dead closure only,HOLD
+precharge,follower,PORT_P,OUT_F,0,Bridge and inverter off. Keep charge. Pilot K501 held from dead closure only,HOLD
+precharge,follower,HV_LOCAL,OUT_F,0,Bridge and inverter off. Keep charge. Pilot K501 held from dead closure only,HOLD
+precharge,follower,OUT_F,PGND,0,Bridge and inverter off. Keep charge. Pilot K501 held from dead closure only,HOLD
+transfer,follower,PORT_P,PGND,0,Bridge and inverter off. Keep charge. Pilot K501 held from dead closure only,HOLD
+transfer,follower,PORT_P,OUT_F,0,Bridge and inverter off. Keep charge. Pilot K501 held from dead closure only,HOLD
+transfer,follower,HV_LOCAL,OUT_F,0,Bridge and inverter off. Keep charge. Pilot K501 held from dead closure only,HOLD
+transfer,follower,OUT_F,PGND,0,Bridge and inverter off. Keep charge. Pilot K501 held from dead closure only,HOLD
+before,follower,PORT_P,PGND,0,Bridge and inverter off. Keep charge. Pilot K501 held from dead closure only,HOLD
+before,follower,PORT_P,OUT_F,0,Bridge and inverter off. Keep charge. Pilot K501 held from dead closure only,HOLD
+before,follower,HV_LOCAL,OUT_F,0,Bridge and inverter off. Keep charge. Pilot K501 held from dead closure only,HOLD
+before,follower,OUT_F,PGND,0,Bridge and inverter off. Keep charge. Pilot K501 held from dead closure only,HOLD
+pulse,follower,PORT_P,PGND,1,Bridge and inverter off. Keep charge. Pilot K501 held from dead closure only,HOLD
+pulse,follower,PORT_P,OUT_F,0,Bridge and inverter off. Keep charge. Pilot K501 held from dead closure only,HOLD
+pulse,follower,HV_LOCAL,OUT_F,0,Bridge and inverter off. Keep charge. Pilot K501 held from dead closure only,HOLD
+pulse,follower,OUT_F,PGND,0,Bridge and inverter off. Keep charge. Pilot K501 held from dead closure only,HOLD
+recover,follower,PORT_P,PGND,0,Bridge and inverter off. Keep charge. Pilot K501 held from dead closure only,HOLD
+recover,follower,PORT_P,OUT_F,0,Bridge and inverter off. Keep charge. Pilot K501 held from dead closure only,HOLD
+recover,follower,HV_LOCAL,OUT_F,0,Bridge and inverter off. Keep charge. Pilot K501 held from dead closure only,HOLD
+recover,follower,OUT_F,PGND,0,Bridge and inverter off. Keep charge. Pilot K501 held from dead closure only,HOLD
+pulse with shorted high FET,fault trial,OUT_F,PGND,1,An unintended bus feed can corrupt the step. No reverse interruption credit,HOLD

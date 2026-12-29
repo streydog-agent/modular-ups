@@ -1,27 +1,27 @@
 # Distributed 450 W schematics
 
-**72 sheets in four searchable KiCad PDFs.** The three multi-page drawings have clickable maps on page 1. Download the file to use the sheet links and component bookmarks if the GitHub preview does not support them.
+**52 searchable sheets in four KiCad PDFs.** Open the PDFs in a viewer with bookmarks to move between sheets. The page 1 indexes have links. Each of the three stations repeats Power and Control. Interconnect is the harness and mechanical contact drawing. Only the inverter schematic is frozen.
 
-| Review set | Sheets | Inside | KiCad source |
+| Drawing | Pages | Inspect first | Native source |
 |---|---:|---|---|
-| [C1 · Power](Power-Schematic.pdf) | 24 | Battery input, startup, dual-phase boost, disconnects and bus export | [Power](../Power/Power.kicad_sch) |
-| [C2 · Control](Control-Schematic.pdf) | 30 | MCU, FPGA, local supplies, current sensing and shutdown | [Control](../Control/Control.kicad_sch) |
-| [C3 · Interconnect](Interconnect-Schematic.pdf) | 17 | Board wiring, battery clamps, fuses, station chain and passive key | [Interconnect](../Interconnect/Interconnect.kicad_sch) |
-| [C4 · Inverter](Inverter-Schematic.pdf) · [Frozen](../Inverter/README.md#schematic-freeze) | 1 | Fused DC feed, factory remote, end resistors, interlock and protected cord | [Inverter](../Inverter/Inverter.kicad_sch) |
-
-Power and Control repeat in each of the three stations. Interconnect describes wiring and the end cap. The inverter module serves the chain. The [centralized drawings and previous PCB plots](archive/README.md) are historical references.
+| [Power](Power-Schematic.pdf) | 9 | [Live-bus precharge and K501](Power-Schematic.pdf#page=6) | [KiCad](../Power/Power.kicad_sch) |
+| [Control](Control-Schematic.pdf) | 28 | [Signed shunt amplifiers](Control-Schematic.pdf#page=8) | [KiCad](../Control/Control.kicad_sch) |
+| [Interconnect](Interconnect-Schematic.pdf) | 14 | [START and pilot](Interconnect-Schematic.pdf#page=6) | [KiCad](../Interconnect/Interconnect.kicad_sch) |
+| [Inverter](Inverter-Schematic.pdf) | 1 | [Direct fused feed and remote](../Inverter/README.md#schematic-freeze) | [KiCad](../Inverter/Inverter.kicad_sch) |
 
 ## Follow a circuit
 
-| Question | Pages to open in order |
+| Function | Drawing and page |
 |---|---|
-| How does power reach the bus? | [Battery leads · C3 p. 4](Interconnect-Schematic.pdf#page=4) → [disconnects · C1 p. 10](Power-Schematic.pdf#page=10) → [LM5170-Q1 · C1 p. 11](Power-Schematic.pdf#page=11) → [export · C1 p. 14](Power-Schematic.pdf#page=14) → [bus trunk · C3 p. 10](Interconnect-Schematic.pdf#page=10) |
-| How does a station start? | [Wake circuit · C1 p. 3](Power-Schematic.pdf#page=3) → [auxiliary input · C1 p. 9](Power-Schematic.pdf#page=9) → [local conversion · C2 p. 5](Control-Schematic.pdf#page=5) → [start sequence · C2 p. 19](Control-Schematic.pdf#page=19) |
-| Who generates and distributes the clock? | [MCU · C2 p. 2](Control-Schematic.pdf#page=2) → [FPGA · C2 p. 3](Control-Schematic.pdf#page=3) → [role detection · C2 p. 11](Control-Schematic.pdf#page=11) → [clock wiring · C3 p. 11](Interconnect-Schematic.pdf#page=11) → [passive key · C3 p. 17](Interconnect-Schematic.pdf#page=17) |
-| Where are the current limits and fuses? | [Battery sensing · C1 p. 5](Power-Schematic.pdf#page=5) → [current shunts · C2 p. 8](Control-Schematic.pdf#page=8) → [trip circuit · C2 p. 9](Control-Schematic.pdf#page=9) → [external fuses · C3 p. 9](Interconnect-Schematic.pdf#page=9) |
-| How does the master allow AC? | [Master criteria](../../verification/distributed/review/Master.md) → [load drive and interlock · C2 p. 14](Control-Schematic.pdf#page=14) → [trunk · C3 p. 10](Interconnect-Schematic.pdf#page=10) → [U9122 and J402 · C4 p. 1](Inverter-Schematic.pdf) |
-| Where are the latch and stop contacts? | [JA9105 and JB9105 · C3 p. 10](Interconnect-Schematic.pdf#page=10) → [seat, lock, stop and R9115 · C4 p. 1](Inverter-Schematic.pdf) → [U9012 · C2 p. 14](Control-Schematic.pdf#page=14) |
+| F101, battery current and local power | Interconnect 4–6, Power 2, Control 2 and 8. Check PB9 hold and the two independently fused taps. |
+| [Automatic characterization](../../docs/characterization.md) | [Power 3](Power-Schematic.pdf#page=3), [Control 20](Control-Schematic.pdf#page=20) and Interconnect 3 and 6. R415 and Q415 load the battery. TS415 opens the thermal loop. |
+| Battery-side precharge | Power 3 and 7–8, Control 17–22. Q90007/8 and R414 span K402. |
+| Dual-phase conversion and storage | Power 4–5, Control 3, 6–10 and 28. |
+| Joining a live bus | Power 6–9, Control 8–10 and 17–22, Interconnect 2–3 and 8. Trace R502 through the contact and resistor paths. |
+| Master and load end | Control 11–16 and 23–28, Interconnect 7 and 9–14, Inverter 1. |
 
 ## Drawing status
 
-**Offline review on `study/inverter-simplification`.** The [contact table](../Interconnect/Seats.csv) supersedes the old RUN and separate dock assignments. [Power](../Power/README.md) retains the existing pilot timer. The [charging cases](../Interconnect/Pilot.csv) show why it needs review with this load. Older layouts, session formats and mating assemblies are incompatible. [Engineering hold](../../docs/Signoff.csv) remains in effect.
+Read the [sequence](../Control/Sequence.md), [limits](../Power/Limits.md), [wire map](../Interconnect/README.md) and [release holds](../../docs/Signoff.csv). These sheets supersede the station portion of the [former 72-page set](https://github.com/streydog-agent/modular-ups/tree/b539b03/electronics/drawings). The physical boards and [centralized archive](archive/README.md) cannot build this station. Keep all physical inhibits open.
+
+Use `python3 -B tools/schematics.py --check` from the repository root to compare exported text, bookmarks, rendered pages, links and sheet identity against the native sources.

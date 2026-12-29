@@ -86,6 +86,9 @@ def costed_rails(b):
     add(I,"Clock active trial",162,4.5)
     add(I,"C1 proof, voltage windows and optocoupler",30,13)
     add(I,"Open probes",.5)
+    driver_mA=c1_draw("V12_LOCAL test driver","High")
+    assert 0<driver_mA<=5
+    add(W,"U415 bias and gate pull-down stress",driver_mA)
     budget=[[a,z,f"{i:.3f}",f"{j:.3f}","HOLD"] for a,z,i,j in items]
     ledger=[]
     v={S:5.061708,V:3.380588,"V10_AUX":10.739489,I:5.29}
@@ -117,19 +120,17 @@ def costed_rails(b):
             low=(v[S]*a[S]+v[V]*a[V])/0.80
             gate=v["V10_AUX"]*a["V10_AUX"]/.80
             fan=(8.28 if stage in ("fan_start","overlap_fault") else 2.76)+.06+12.51*(.015+(.012 if stage=="run_trial" else .060))
-            # The loaded release test must precede entry to run. K502 must
-            # be off. All diagnostic rail allowances otherwise remain.
-            main_only=c1_draw("C1 direct 12V 23 C")-12.51**2/(120*.9)
-            power={"run":main_only,"run_trial":main_only,"fan_start":.24,"probe":.24,"warm":c1_draw("C1 direct 12V 23 C"),
-                   "cold":c1_draw("C1 direct 12V -25 C"),
-                   "overlap_fault":c1_draw("C1 direct 12V -25 C","High")}[stage]
+            # One K402 and one K501 on the same 12 V feed, no other C1 coils.
+            power=0 if stage in ("probe","fan_start") else c1_draw(
+                "V12_LOCAL coils "+("-25" if stage in ("cold","overlap_fault") else "85" if stage=="warm" else "23")+" C","High")
+            power+=12.51*driver_mA/1000
             extra=1.1
             total=links+low+gate+fan+power+extra
             assert low/10.84<2 and links/10.84<1
             ledger.append([role,stage,*[f"{n:.4f}" for n in [*a.values(),low,gate,links,fan,power,
                                                                extra,total,total/12,total*.25]],"HOLD"])
     capitals=[]
-    for k in (W,"BUCK_12","LINK12",V,"VDDA",S,"V3V3","V5","V10_STAGE","V10_AUX","FAN12","AC12","COM_CLAMP","COIL12",I):
+    for k in (W,"BUCK_12","LINK12",V,"VDDA",S,"V3V3","V5","V10_STAGE","V10_AUX","FAN12","AC12",I):
         peer=("SYS5" if k=="V5" else k)+" direct capacitors"
         c1=c1_draw(peer) if peer in power_data else 0
         capitals.append([k,f"{cap[k]:.4f}",f"{c1:.4f}",f"{cap[k]+c1:.4f}","HOLD"])
@@ -137,29 +138,20 @@ def costed_rails(b):
 
 
 def pickup(b):
-    for n,value in enumerate(("16K2","1K15","10K2","5K11"),8600):
-        assert b.models["R"+str(n)]=="TNPU0603"+value+"HWEA00"
+    from math import pi
+    # The RC poles are ideal and exclude the amplifier, wiring and ADC.
     result=[]
-    for n,wire in [(8600,"GAP_LO"),(8602,"GAP_HI")]:
-        top,bot=[ohms(b.values["R"+str(n+i)]) for i in (0,1)]
-        assert b.wires[f"R{n}"]=={1:"BR_REF",2:wire}
-        assert b.wires[f"R{n+1}"]=={1:wire,2:G}
-        nominal=2.5*bot/(top+bot)
-        apparent=(nominal*1.0001-.500)/1.198
-        assert .279<=abs(apparent)<.280
-        # Stress: 100 K TCR, reference envelope, 5 V CMRR extrapolation,
-        # ±2 mV offset and 75 dB PSRR. Repeat at 50 dB to expose uncertainty.
-        for cmrr in (60,50):
-            tapped=[]
-            for t,bm,ref,pol in product((-1,1),repeat=4):
-                u=top*(1+t*.0004)
-                l=bot*(1+bm*.0004)
-                x=2.5*(1+ref*.0005)*l/(l+u)
-                error=.002+nominal*10**(-cmrr/20)+1.71*10**(-75/20)
-                tapped.append(((x+pol*error)*1.0001-.5)/1.198)
-            e=max(abs(i-apparent) for i in tapped)
-            result.append([wire,cmrr,f"{nominal:.8f}",f"{apparent*1000:.5f}",
-                           f"{e*1000:.5f}",f"{10-e*1000:.5f}","HOLD"])
+    for amp,pad,shunt,gain,r,c,pull in [
+            ("U8401","PC2",.002,50,"R721","C721",None),
+            ("U505","PC4",.005,20,"R723","C723",None),
+            *[(f"Power.U{310+i}",pad,1,1/32.6,None,f"C{j}",f"R{1000+j}")
+              for i,(pad,j) in enumerate(zip(("PC1","PA0","PA1","PA2"),(7522,7524,7525,7526)))]]:
+        series=ohms(b.values[r]) if r else 100
+        ratio=1 if not pull else 1/(1+series/ohms(b.values[pull]))
+        pole=1/(2*pi*series*ratio*capacitor_uF(b.values[c])*1e-6)
+        slope=gain*shunt*ratio
+        result.append([amp,pad,"A" if r else "V",1.65 if r else 0,
+                       f"{slope:.9f}",f"{3.3/4096/slope:.8f}",f"{pole:.1f}","HOLD"])
     return result
 
 
@@ -224,22 +216,18 @@ def line_trials(b):
 def tables(b,record,write):
     record("Startup","Ref Pin Pad Net Level Type Pull Other_drivers_or_ports Reset_or_blank State",defaults(b),write)
     budget,ledger,capacitors=costed_rails(b)
-    raw=next(float(r["High"]) for r in rows(HERE.parent/"Power/PowerLoads.csv") if r["Screen"]=="U9672 with release")
     record("Allowances","Rail Load Key_mA Member_mA State",budget,write)
     record("Supply","Role Stage V5_A V3V3_A V10_A ISO5_A Bucks_W Gate_W ISO_W Fan_W Power_W "
            "Reserve_W Brick_output_W At_12V_A Brick_loss_80pct_W State",ledger,write)
     # Compare station-only 12 V inputs, never the separate inverter overhead.
     deltas=[]
-    for case,k,m,p0 in [("B6",23.716795,19.503974,.065),("B8",23.800795,19.503974,.062)]:
-        for stage in ("run_trial","run","warm","cold","overlap_fault"):
-            key,member=[float(r[-4]) for r in ledger if r[1]==stage]
-            gain=(key-k)+2*(member-m)
-            deltas.append([case,stage,*[f"{x:.6f}" for x in
-                        (k,m,key,member,key-k,member-m,gain,gain/.8,p0*1000,raw-p0*1000)],"HOLD"])
-    record("Reconcile","Prior Stage Prior_key_W Prior_member_W Key_W Member_W Added_key_W Added_member_W "
-           "Added_kit_W Added_before_80pct_brick_W Prior_raw_mA Extra_raw_per_station_mA State",deltas,write)
+    for stage in ("run_trial","run","warm","cold","overlap_fault"):
+        key,member=[float(r[-4]) for r in ledger if r[1]==stage]
+        deltas.append([stage,*[f"{x:.4f}" for x in
+                      (key,member,key+2*member,(key+2*member)/.8)],"HOLD"])
+    record("Reconcile","Stage Key_W Member_W Three_stations_W Before_80pct_brick_W State",deltas,write)
     record("DirectCaps","Net Control_uF Power_uF Combined_uF State",capacitors,write)
-    record("Pickup","Channel CMRR_dB Nominal_V Differential_mV C2_stress_mV Left_for_C1_and_wire_mV State",
+    record("Pickup","Receiver Pin Unit Zero_V Slope_V_per_unit Unit_per_LSB ADC_RC_Hz State",
            pickup(b),write)
     record("Interlock","Trial End_ohm Wire_ohm_max Min_fraction Max_fraction Min_mA Max_mA Accepted State",
            line_trials(b),write)
@@ -275,7 +263,7 @@ def defaults(b):
                 io="NC"
             elif mcu:
                 off="Reset mux, no authorization"
-                if (8<=pin<=14) or pin in (17,18,22,23):
+                if pin in (9,10,12,13,14,17,18,22,23):
                     io="Analog within VDDA"
                     off="Invalid until challenged"
                 if pin in (49,50,51,56,57):
@@ -284,7 +272,7 @@ def defaults(b):
                     off="Disable UCPD dead-battery paths before use"
                 if pin==61:
                     off="Low inhibits, independent flash selection required"
-                if pin in (40,41,42,52,53,54,55,62):
+                if pin in (8,11,25,26,40,41,42,52,53,54,55,62):
                     off="Low request, no autonomous restart"
             else:
                 off="High impedance with weak bias during blank, verify startup"
@@ -294,9 +282,6 @@ def defaults(b):
                     off="Dedicated open drain, require both plus progress"
                 if pin in (81,82,90,91,94,95):
                     off="Configuration or JTAG only, isolated cold fixture"
-                if pin in (85,86):
-                    off="Release line, soft open drain after configuration"
-                    strap.append("3K9 on Power to protected V3V3")
             if kind=="output" and pin!=95 and net not in ("CK_INIT_N","CK_DONE"):
                 assert strap,(ref,pin)
             rows_out.append([ref,pin,pad,net,io,kind," / ".join(strap) or "-",
