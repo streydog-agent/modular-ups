@@ -97,6 +97,8 @@ def parse(xml):
 def library_file(name):
     lib,footprint=name.split(":")
     base=HERE if lib in ("C2","WireHands") else Path(os.getenv("KICAD9_FOOTPRINT_DIR","/usr/share/kicad/footprints"))
+    if lib=="C1":
+        base=HERE.parent/"Power"
     p=base/(lib+".pretty")/(footprint+".kicad_mod")
     assert p.is_file(),p
     return p

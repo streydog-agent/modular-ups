@@ -3,7 +3,7 @@ from circuit import *
 
 
 def relay(n, drive, sink, a, b):
-    add("K"+str(n),"VO14642AABTR","VO14642AABTR","Package_DIP:SMDIP-6_W7.62mm",
+    add("K"+str(n),"VO14642AABTR","VO14642AABTR","C2:VO14642AABTR",
         "VO14642","LED+ LED- NC S1 NC S2",[drive,sink,X,a,X,b])
 
 

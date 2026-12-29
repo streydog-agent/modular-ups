@@ -410,6 +410,8 @@ def render():
     lines=["(fp_lib_table (version 7)"]
     for k in libs:
         base="${KIPRJMOD}" if k in ("C2","WireHands") else "${KICAD9_FOOTPRINT_DIR}"
+        if k=="C1":
+            base="${KIPRJMOD}/../Power"
         lines.append(f'  (lib (name "{k}")(type "KiCad")(uri "{base}/{k}.pretty")(options "")(descr ""))')
     files["fp-lib-table"]="\n".join(lines+[")",""])
     return files

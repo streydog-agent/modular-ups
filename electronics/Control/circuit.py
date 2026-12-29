@@ -178,7 +178,8 @@ def external(n, net, dest, direction, purpose, default="low", domain="3V3 / PGND
 def power(*numbers):
     for n in numbers:
         k, net, c1, remote, route, direction, domain, default, purpose = pairs[str(n)]
-        endpoint(k,net,"Power."+c1+".1",direction,domain,default,purpose,remote,route,"C1")
+        land = "C1:Wire18" if n in (6815,6816) else WIRE
+        endpoint(k,net,"Power."+c1+".1",direction,domain,default,purpose,remote,route,"C1",land)
 
 
 def cur(num):
