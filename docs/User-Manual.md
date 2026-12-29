@@ -25,10 +25,12 @@ Face the station fronts so that the battery ports are toward you. From left to r
 | Part | What to check |
 |---|---|
 | Three stations | Battery inlets guarded for transport. All covers, front fuse holders, rear heat-transfer surfaces and station locks intact. |
-| Three paired lead sets | Each has one keyed plug, one protected positive clamp and one return clamp. Match by station and polarity markings. Keep individual jaw covers in place and inspect cable jackets and strain reliefs. |
+| Three paired lead sets | Each has a keyed plug, a red Mueller BU-111-2 positive clip and a black BU-111-0 return clip. Match by station and polarity markings. Keep individual jaw covers in place. Inspect the jackets, strain reliefs and covered inline fuse holder beside the red grip. |
 | Inverter on its bed | Factory GFCI face, TEST and RESET, LEDs and remote connector at the left end. Power rocker, DC terminals under a cover, fan and frame bond at the other end. |
 | Dock | Red stop on its front, DC fuse behind the service cover and a keyed interface for S01. Four permanently connected wires roll between the dock and inverter. Never use these as a handle. |
 | Case and accessories | Retained tray, protective covers, bridge fasteners and service keys. Retain every transport cover. [Case handling](../physical/Case/Travel.md) identifies the tool positions. |
+
+**The short red lead between the clip and the inline holder is unfused.** A short there bypasses F101. Keep the sleeve intact and away from the spring, other clips and metal edges. A loose holder, damaged sleeve or exposed strand takes the lead set out of service. The 20 A marking on the cartridge does not state a safe continuous load. See the [lead drawing and protection limits](../physical/Case/Clamps.md).
 
 ## Cold setup after approval
 
@@ -51,6 +53,17 @@ The stop interrupts the permission chain. The factory rocker and ground-fault co
 | Smoke, arcing, venting, swelling, leakage or severe overheating | Move away and warn others. Do not touch, lift or move the equipment. Call emergency services and identify any batteries involved. |
 
 Battery removal, fuse replacement, grounding work, GFCI verification and internal repairs require an approved isolation and service procedure. Never remove the inverter covers. Preserve the model suffix, serial number, station order, lead identities and incident details for service.
+
+## Cold plug removal
+
+**Only after separate approval.** This motion applies to the [battery lead plug](../physical/Station/Views/Boot.jpg) on each station. A qualified technician must first isolate and remove all external sources and loads, secure the covered clips separately, prevent restart and verify discharge of every isolated section. If any proof is missing, leave the plug in place.
+
+1. Support both cables with enough slack for them to rise. Grip the plug housing. Retract both captive locks with the slotted driver.
+2. Use the insulating nib on the supplied release wedge to hold the latch pawl down. Keep it released while drawing the plug gently along the rising guides with a light upward bias.
+3. **As soon as the guides clear, lift the plug straight up.** Stop pulling toward the side rail. Stop if the plug binds. Never rock it, lever against the rail or pull by the wires.
+4. Protect the disconnected inlet and plug with their matching guards. The inlet guard has its own shorter screws and a different removal motion.
+
+A straight 13 mm pull hits the two rail screws in the model. The [11.45 ± 0.15 mm inspection gauge](../physical/Station/README.md#battery-plug-clearance) is for a bench fixture only. Use guide release as the cue to lift. For the separate dock joint at S01, follow [guard transfer](../physical/Load/Pack.md#guard-transfer) in reverse. The dock separates horizontally after its bridges are removed.
 
 ## Repacking
 
