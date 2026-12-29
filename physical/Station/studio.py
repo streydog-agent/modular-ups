@@ -17,12 +17,12 @@ VIEWS={
  'Inside':((-.86,-1.04,1.42),(60,100,43),268,1760,1470),
  'Insertion':((.83,-1.25,.52),(64,101,11),240,1440,1650),
  'Service':((.79,-1.36,.68),(50,4,49),164,1620,1150),
- 'Cap':((1.,-.38,.72),(154,135,75),156,1660,1040),
+ 'Cap':((1.,-.38,.72),(149.27,136.04,82.11),158,1660,1040),
  'Front':((.4,-1.,.22),(63,16,45),154,1460,1060),
  'Rear':((-.3,1.,.32),(63,188,43),171,1460,1060),
  'Carrier':((.65,-.72,.91),(61,102,30),254,1580,1300),
- 'Pressure':((.9,-.32,.64),(103,101,46),99,1540,1200),
- 'Key':((.95,.60,.92),(14,146,69),118,1460,1120),
+ 'Pressure':((-.52,1.,.42),(106,106,39),94,1540,1200),
+ 'Key':((.95,.60,.92),(11.39,146.47,71.39),65,1460,1120),
  'Boot':((-.48,-.69,.90),(43,89,87),117,1450,1030),
 }
 STILL={'Tray','Spreader','WallBond','FloorBond','HotFilm','FloorFilm','Pad1Seat',
@@ -51,8 +51,8 @@ def position(view,unit,key,parent,role):
         if unit=='Station' and (parent=='Dock' or key=='Lid'):return I
         return
     if view=='Pressure':
-        if unit=='Power':return I
-        if unit=='Station' and key.startswith(('C502','TS9413','Spreader','Pad1','Pad2')):return I
+        if unit=='Power' and key=='C502':return I
+        if unit=='Station' and key.startswith(('C502','TS9413','TS9414','SenseBolt','CanSide')):return I
         return
     if view=='Carrier':
         if unit=='Power':return I
@@ -100,6 +100,7 @@ def meshes():
     # Combine PCB children that move together and share a material. All
     # remaining mechanical children retain their original instance names.
     shapes={}
+    cap_count=0
     with gzip.open(STAGE/'meshes.gz','rb') as f:
         assert f.readline().decode().strip()==hashlib.sha256((HOME/'Station.FCStd').read_bytes()).hexdigest()
         while line:=f.readline():
@@ -107,11 +108,21 @@ def meshes():
             points=np.frombuffer(f.read(n*12),'<f4').reshape((n,3))
             tris=np.frombuffer(f.read(m*12),'<i4').reshape((m,3))
             if unit=='Budget':continue
-            if unit in ('Power','Control','Harness'):key=group=unit
+            # Jacket cues in the cap view follow Harness/Blanks.csv.
+            if unit=='Cap' and key in ('END_H','END_L','END_Y','END_Z'):
+                rgb='E47715' if key in ('END_H','END_Y') else '2268AF'
+            # Isolate the seven C502 bodies for the reaction-path detail.
+            if (unit=='Power' and rgb=='CCCCE6' and points[:,0].min()>91 and points[:,0].max()<116
+                    and points[:,1].min()>95 and points[:,1].max()<105):
+                key='C502'
+                cap_count+=1
+            elif unit in ('Power','Control','Harness'):
+                key=group=unit
             slot=shapes.setdefault((unit,key,group,role,rgb,stock),[0,[],[]])
             slot[1].append(points)
             slot[2].append(tris+slot[0])
             slot[0]+=n
+    assert cap_count==7,cap_count
     result=[]
     for tag,(n,ps,ts) in shapes.items():
         name=tag[0]+' / '+tag[1]

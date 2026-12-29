@@ -75,6 +75,27 @@ def surfaces(ref,s):
         yield [ref,i,t,side,*[number(v) for v in (*a,*b,d,h,degrees(v-u))],HOLD]
 
 
+def fan_head(native):
+    """MP-121 drawing only. Apply the shop drive to the same turned profile."""
+    from solid import block,cone,cyl,union
+    spec,=[q for q in read(HERE/'Fittings.csv') if q['Part']=='M3 x 8 90° d5.5']
+    assert spec['Drive']=='Slot .80' and spec['Instruction'].startswith('Slot depth .70.')
+    p=V(2.75,8.,2.75)
+    turned=union(cyl(5.5,p,-.2*Y),cone(5.5,3.,p-.2*Y,-1.25*Y),cyl(3.,p,-8.*Y))
+    # The native envelope has a 1.80 AF × 0.99 recess for the dry fit.
+    # Check that all remaining stock and the gauge length are unchanged.
+    assert abs(native.cut(turned).Volume)<.00001
+    assert abs(turned.Volume-native.Volume-(3**.5/2)*1.8**2*.99)<.00001
+    slot=block(-.1,7.30,2.35,5.6,8.1,3.15)
+    # Clock the diametric slot away from both OD inspection axes.
+    slot.rotate(p,Y,45.)
+    slotted=turned.cut(slot)
+    assert slotted.isValid() and len(slotted.Solids)==1
+    assert max(abs(a-b) for a,b in zip(bounds(slotted),bounds(native)))<.00001
+    print('Fan head CAD / slotted mm3',number(native.Volume),number(slotted.Volume),flush=True)
+    return slotted
+
+
 def review(path=None,write=False):
     doc=App.openDocument(str(TARGET))
     doc.recompute()
@@ -95,6 +116,7 @@ def review(path=None,write=False):
             assert max(abs(v-d) for v,d in zip(bounds(a)[3:],ext))<.0001
             assert abs(s.Volume-float(r['Volume_mm3']))<.001
             table.extend(surfaces(key,a))
+        if key=='MP-121':a=fan_head(a)
         if path:cache[key]=project(a)
     checkfile('Surfaces.csv',table,write)
     if path:

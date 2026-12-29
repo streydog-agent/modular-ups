@@ -25,6 +25,14 @@ case "${1:-verify}" in
         /usr/bin/python3 -Bu access.py ;;
     controls)
         /usr/bin/python3 -Bu controlcheck.py ;;
+    details)
+        if [[ $# -eq 2 ]]; then
+            /usr/bin/python3 -Bu details.py --views "$2"
+        else
+            /usr/bin/python3 -Bu details.py
+        fi ;;
+    mesh)
+        /usr/bin/python3 -Bu views.py "${2:?Give the full path to a disposable mesh export}" ;;
     shop)
         /usr/bin/python3 -Bu procurement.py
         /usr/bin/python3 -Bu orders.py
@@ -65,5 +73,5 @@ case "${1:-verify}" in
     reopen)
         /usr/bin/python3 -Bu reopen.py ;;
     *)
-        echo 'Checks: replay, verify, joint, frame, wires, harness, access, controls, support, shop, retention, radius, service, station, travel, basis, accounts, loading, light or reopen. Write: exchange, publish-light, colours or native.'; exit 2;;
+        echo 'Checks: replay, verify, joint, frame, wires, harness, access, controls, support, shop, details, retention, radius, service, station, travel, basis, accounts, loading, light or reopen. Write: mesh, exchange, publish-light, colours or native.'; exit 2;;
 esac

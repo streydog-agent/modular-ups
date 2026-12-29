@@ -21,6 +21,7 @@ def sources():
     yield 'Shared drawing primitives',PHYSICAL/'Load/drawing.py'
     yield 'Candidate wire data',PHYSICAL/'Load'/'Sources.csv'
     for name in ('Wire.csv','Trial.csv','Shoulders.csv','Transfer.csv',
+                 'Blanks.csv','Parking.csv','Static.csv',
                  'Exchange/Parts.csv','Exchange/Envelopes.csv','Exchange/Harness.step.gz'):
         yield 'Installed harness',PHYSICAL/'Harness'/name
     yield 'Support contact',PHYSICAL/'Case'/'Lands.csv'
@@ -36,6 +37,12 @@ def sources():
     for f in sorted((HERE/'Profiles').glob('*.dxf')):
         yield 'Flat pattern',f
     yield 'Native detail',HERE/'Station.FCStd'
+    for f in sorted((HERE/'Views').glob('*.jpg')):
+        yield 'Native illustration',f
+    for f in ('Assembly','Fabrication','Machining'):
+        yield 'Review drawing',HERE/(f+'.pdf')
+    for f in sorted(HERE.glob('*.md')):
+        yield 'Review notes',f
 
 
 def basis():

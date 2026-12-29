@@ -4,6 +4,10 @@
 
 ## Inspection package
 
+[![One station in the inspection configuration with the A guard and passive cap together](Views/Assembly.jpg)](Assembly.pdf)
+
+The illustrated [assembly book](Assembly.pdf) follows the board carriers, 31 cross-card links, thermal seats, vertical insertion, contact positions, cap, cold service fixture and row assignments. See the [manufacturing review](Manufacture.md) for [flat patterns and formed dimensions](Fabrication.pdf), [machined parts](Machining.pdf), actual stock choices and hold points. This picture combines both closures on one inspection module. The packed row carries them on opposite ends.
+
 | Question | Use |
 |---|---|
 | Which parts belong at each end? | [Exchange and installation](Routing.md), [poses](Exchange/Poses.csv) and [control verification](Controls.md). The only pilot is S02. |
@@ -40,11 +44,40 @@ Use Debian FreeCAD 1.0, OCCT 7.8 and system Python with assertions enabled. The 
 | `access`, `retention` | Check the actual [hand tools](Access.csv), the [24 bridge positions](Retention.csv) and the [six shutter paths](Shutters.csv) with the independent stop and interference challenges. |
 | `replay` | Rebuild a fresh assembly once. Compare its STEP inventory, switch witnesses, tool access, PCB, loom, insertion and supports. Recompute developed geometry and shop families. |
 | `controls`, `support`, `shop` | Run the individual switch or pressure checks, or reconcile the manufacturing quantities against the installed children. |
+| `details` | Reopen the indexed solids and verify 810 round surfaces on 124 MP jobs. The optional absolute output path also writes four TechDraw projections per job and primary sheet for all three books. |
 | `reopen` | Check [the saved document](reopen.py) in a new process against the indexes and both source STEP files. Exercise visibility, the seated plug axis, service motion, overview and an unsaved bend radius change. |
 
 Regeneration commands write files. `exchange` writes the shared joint. `publish-light` writes the [compressed sets and placement tables](dispatch.py), [throat data](throat.py) and [stock allocation](account.py). Use `colours` after an authorized update to either source board STEP. `native` builds the [FreeCAD assembly](native.py), reopens it and writes [the report](Reopen.csv). STEP timestamps and FreeCAD archives can differ bytewise after regeneration. The review tests geometric correspondence and uses the supplied SHA-256 values to detect changed inputs. After review, `python3 -B physical/Station/basis.py --write` records the accepted files together.
 
 The [occupied replay](assemblycheck.py) tests 567 common entries, 597 common solids and each selectable part. The [wire fit replay](wired.py) uses actual loom solids and expects exactly 163 contacts with Station and 132 with PCB budgets. Reject an incursion over 0.00001 mm³. The separate gauge replay challenges proposed clearances with 41 first-turn volumes. The two card checks independently cover 4,263 STEP solids and 497 budget entries, including the substrates. None of these limits include manufacturing variation.
+
+### Reproduce the drawing set
+
+Use the supplied images for a drawing-only rebuild. Commands below run from `physical/Station` and overwrite the three PDFs. Use absolute paths outside the checkout for both disposable exports. FreeCAD uses system Python 3.13.5 with TechDraw and MeshPart. The drafting tools used Python 3.12.14 with ReportLab 4.4.9, Pillow 13.0.0, ezdxf 1.4.5 and the system Noto Sans and DejaVu Sans Mono fonts. The ventilation test adds NumPy 2.3.5, SciPy 1.17.0 and VTK 9.3.1.
+
+```sh
+cache=$(mktemp -d)
+bash run.sh details "$cache/lines.gz"
+python3 -B machining.py "$cache/lines.gz"
+python3 -B fabrication.py "$cache/lines.gz"
+python3 -B assembly.py "$cache/lines.gz"
+bash run.sh mesh "$cache/meshes.gz"
+python3 -B airflow.py --mesh "$cache/meshes.gz"
+```
+
+[Details](details.py) extracts native projections. [Machining](machining.py) pairs them with the instance and stock schedules. [Fabrication](fabrication.py) reads and audits all 42 DXFs before drawing the cut geometry and secondary operations. [Assembly](assembly.py) matches the 31 links to both cards and the rough cuts, maps the contact faces from the C3 mating table and uses the indexed [illustrations](Views/). Panels and maps are dimensioned in mm. Rendered arrangements and lifted parts are illustrations.
+
+To refresh those illustrations after an authorized geometry change, use the mesh export above with Blender 4.3.2 and ImageMagick. [The scene](studio.py) uses the recorded native instance IDs, board colours and specified cap jacket cues. Pass one or more view names after the directory to render a subset. Check the centring and callouts before replacing any illustration, then rebuild the assembly book. Rerendering can change bytes between hardware and engine versions.
+
+```sh
+blender --background --factory-startup -t 2 --python-exit-code 1 --python studio.py -- "$cache"
+for view in Assembly Inside Insertion Service Cap Front Rear Carrier Pressure Key Boot
+do
+    convert "$cache/$view.png" -strip -sampling-factor 4:4:4 -quality 92 "Views/$view.jpg"
+done
+```
+
+The stock writers [manufacture](manufacture.py), [smallcuts](smallcuts.py), [procurement](procurement.py), [jobs](jobs.py), [orders](orders.py), [details](details.py) and [taps](taps.py) compare registered output by default. For intentional revision run them with `--write` in that order in the same environment as the runner. The `details` program also accepts `--views` followed by an absolute path. Recheck the registration after each source change. Retain the installed station and loom references when testing a drawing change.
 
 ### Battery plug clearance
 
@@ -79,7 +112,7 @@ The [interface exchange](Exchange/Parts.csv) uses the station origin. The invert
 | Load to first A, deployed | INV | A | INVlock | Aguardrear |
 | Detached guards, deployed | Aguard | INVguard | Aguardlock | INVrear |
 
-The longer rear bridge reaches S9404 on A. The short rear bridge ends at X9, misses the switch, and would prevent permission. Keep the load's detachable key plate under the inverter guard. The two otherwise loose guards lock together when off the row. Never load the electrical contacts with travel restraint forces.
+The longer rear bridge reaches S9404 on A. The short rear bridge ends at X9, misses the switch, and would prevent permission. Park LD-02 on INVguard in travel and move it with its key to S01 A for deployment. Leave LD-03 on INVguard. Follow the [transfer drawing](../Load/Pack.md#guard-transfer). The two otherwise loose guards lock together when off the row. Never load the electrical contacts with travel restraint forces.
 
 Two shutters on each occupied power face retract by 5.30 along Z before seating. The opposite web then captures them. The clips, cams, screw torques, detents, position-sensor timing, fingersafe barrier engagement and contact wiping all need instrumented confirmation. The 43020 panel clip now uses sections taken from the four [manufacturer STEP files](Sources.csv). At the outer edge of a 2.00 landing, compress the 11.9338 free half-span to 11.445. This is a calculated .4888 elastic displacement on each side. The installed lower INV wing reaches Z58.977. Retain the local pocket in the load sole. The rear flange of the 43025 starts at 9.95. The mating surface model opens the filled cavities in the supplier STEP to admit the conductors and gives each clip a load shape. Characterize insertion strain, snap return and the actual contact wipe on both sizes. A nominal section cannot establish retention or user accessibility.
 
@@ -112,12 +145,12 @@ The closed station panel carries the specified XB5AS8442 with the specified **ad
 
 | Item | Engineering limit and action |
 |---|---|
-| ZBE102 and XB5AS8442 screw terminals | [Schneider](Sources.csv) specifies at least 0.22 mm² without cable end, at most two 1.5 mm² with cable end and 0.8…1.2 N m. The latter upper bound does not establish a lower rating for a ferrule. Use only the scheduled [6713 22 AWG](../Harness/Cuts.csv) at all four entries. Typical bare 24 AWG at 0.205 mm² falls below 0.22. Verify the actual conductor, preparation and retention. No multiple tails per crimp. |
+| ZBE102 and XB5AS8442 screw terminals | [Schneider](Sources.csv) specifies at least 0.22 mm² without cable end, at most two 1.5 mm² with cable end and 0.8…1.2 N m. The latter upper bound does not establish a lower rating for a ferrule. All four entries use the [6713 22 AWG shop proposal](../Harness/Cuts.csv) against the [24 AWG C3 allowance](../../electronics/Interconnect/Wires.csv). **HOLD** pending electrical review. Typical bare 24 AWG at 0.205 mm² falls below 0.22. Verify the actual conductor, preparation and retention. No multiple tails per crimp. |
 | S9400.11, .12, .21, .22 | Reserve 6.50 insertion, OD2.00 at the mouth through a further 1.70, jacket OD1.40 max and static centre radius 7.00. Check entry angle and actual strip against the terminal and ferrule drawing. The upper sweep reaches Z84.768, only 0.332 below the lid. Verify stack before use and prefer a smaller qualified jacket or lower-profile termination. A larger ferrule collar or 10D cable invalidates this reservation. Use the [links](../../electronics/Interconnect/Links.csv) and [wires](../../electronics/Interconnect/Wires.csv) for endpoints and [Anchors](Anchors.csv) for placement. |
 | FH501 and FH1101 | The near tab eye is at Y55.0 Z77.5 and the far at Y59.5 Z67.0. Exit both in +Y through matched silicone glands at Y62.2…63.7, with Ø2.4892 installed openings. The lower two glands drop to Z65.55 beyond the tabs. Use the scheduled 14 AWG, verify solder fillet, tab clocking, sleeve and bend beyond the bell. The FH501.1 to J7842.1 chord alone exceeds the earlier cut allocation. Use actual supported developed length, strip and trim throughout. |
 | B1401, RT1401, TS series | Integral fan leads exit at X84. Restrain all four even though only the first two are connected. Cut and individually insulate the two unused ends. Treat the dipped RT1401 body as non-insulated despite the legacy exchange label. No potting. Keep the NTC and switch leads free of bend loads at the moulded shoulders. The fan length is the vendor stock length before trim. |
 
-The right block struck the original Y84 rail fastener and inward lip. The [current tray](structure.py) removes both returns, moves the A and B fasteners to the side walls and locates the first pair at Y88.50. Keep the B carrier relief to X120.00 at Y84.25. INV and both contact maps remain on their original axes. The [actual STOP cuts](../Harness/Exchange/Parts.csv) use 22 AWG with separate terminals. Recheck bend stiffness and strain at each screw before approval.
+The right block struck the original Y84 rail fastener and inward lip. The [current tray](structure.py) removes both returns, moves the A and B fasteners to the side walls and locates the first pair at Y88.50. Keep the B carrier relief to X120.00 at Y84.25. INV and both contact maps remain on their original axes. The [STOP fit models](../Harness/Exchange/Parts.csv) reserve the proposed 22 AWG with separate terminals. Recheck bend stiffness and strain at each screw before approval.
 
 Run `physical/Station/run.sh service` to test independent cover, screwdriver, tilt and two carrier access conditions. The fixture checks a trapped screw and spring washer, opposing panel shoulders and sampled door positions. A continuous axial cylinder encloses the carrier through full rotation and 102 withdrawal. The 6.65 maximum ferrule diameter uses a separately bounded tail. The check also rejects extraction through the closed panel. Confirm real thread lead, cartridge length extremes, actual retention, tool reach, isolation, seal loading and obstruction by wiring. Neither the captive screw nor S9406 provides a fuse interlock. **No live access.** The [fuse-service holds](../../docs/requirements.md#fuse-service) remain active even with the unit dark.
 

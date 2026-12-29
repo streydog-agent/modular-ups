@@ -8,7 +8,7 @@ from collections import Counter,defaultdict
 from math import hypot,ceil,pi
 from decimal import Decimal as D
 import sys
-from datums import HERE,read
+from datums import HERE,PHYSICAL,read
 from procurement import keyed,save,HOLD,MEASURE
 
 
@@ -145,9 +145,20 @@ def order(write=False):
             add('Sleeve',part,'Custom lined thin wall','5.60 long recovered','ea',q,d,part,
                 'Sort on Ø2.00 to OD 2.45 maximum. See Materials.csv')
         elif part=='C3-FLEX-24':
-            assert q==D('153.163') and d==0
-            add('Wire','Alpha Wire 6712','24 AWG EcoWire','Orange 50 + 54, blue 50 + 53','mm',D('207'),d,part,
-                'Includes trim in Harness/Blanks.csv. Developed 153.163 per KeyHarness.csv. Count once')
+            # Reserve process trim once for the same four jackets listed by Harness.
+            keywires=keyed('KeyHarness','Net')
+            cuts=defaultdict(list)
+            for a in read(PHYSICAL/'Harness'/'Blanks.csv'):
+                if a['Source']!='Station key':continue
+                wire=keywires.pop(a['Piece'])
+                assert a['Stock']=='6712' and a['Qty']=='1' and a['A']==wire['Crimp']
+                assert a['Installed_mm']==wire['NominalCut_mm'] and a['Color'] in ('Orange','Blue')
+                cuts[a['Color']].append(a['Rough_mm'])
+            assert not keywires and q==D('153.163') and d==0
+            length=sum(D(v) for sizes in cuts.values() for v in sizes)
+            form='Orange '+' + '.join(cuts['Orange'])+', blue '+' + '.join(cuts['Blue'])
+            add('Wire','Alpha Wire 6712','24 AWG EcoWire',form,'mm',length,d,part,
+                f'Includes trim in Harness/Blanks.csv. Developed {q} per KeyHarness.csv. Count once')
         else:
             assert code in ('By instance','Fittings.csv'),(part,code)
             continue
