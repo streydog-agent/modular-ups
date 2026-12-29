@@ -75,8 +75,8 @@ def links(f,native,out):
                             far,src["Default"],src["Domain"],HOLD])
     out("Links","Board Pad Net Direction Id Connection Local_or_field Conductor Destination Default Domain State",entries)
     counts=Counter(e[5] for e in entries)
-    assert counts["Pair"]==60 and counts["Wire"]==71,counts
-    assert len(tables["Control"])==93+counts["Copper"] and len(tables["Power"])==38
+    assert counts["Pair"]==62 and counts["Wire"]==71,counts
+    assert len(tables["Control"])==94+counts["Copper"] and len(tables["Power"])==39
     direct=[]
     for pad,src in tables["Power"].items():
         if not src["Mate"].startswith("Control."):
@@ -89,10 +89,10 @@ def links(f,native,out):
         direct.append(["Relay",pad,src["Net"],a+".1",run,b+".1",other,
                        pair["Net"],src["Direction"],src["Change"],HOLD])
     contract=read(ROOT/"docs"/"relay-pairs.csv")
-    assert len(direct)==len(contract)==30
+    assert len(direct)==len(contract)==31
     assert {(r["Power"],r["Net_P"],r["Control"],r["Net_C"],r["At_Power"]) for r in contract}=={
         (d[1],d[2],d[6],d[7],d[8]) for d in direct}
-    assert len({d[4] for d in direct})==30
+    assert len({d[4] for d in direct})==31
     out("Pairs","Source Power Net_P C3_from Conductor C3_to Control Net_C At_Power Function State",direct)
 
 
@@ -243,10 +243,11 @@ def inventory(f,out):
     assert counts[SPRING,"ea"]==18 and counts[FLAT,"ea"]==20
     assert counts["0314010.MXP","ea"]==counts["0031.1631","ea"]==counts["0031.1613","ea"]==6
     assert counts["0314020.MXP","ea"]==3
-    assert counts[CUT,"ea"]==24
+    assert counts[CUT,"ea"]==27
+    assert counts["C3-RH050-PAIR","ea"]==3
     assert counts["D2F-01","ea"]==3
     assert counts["C3-AIR","ea"]==counts["C3-PULSE","ea"]==9
-    for key in ("RH02522R00FE02","LTO100F3R900FTE3","G9EJH-1-P-E DC12","G2R-1A-E DC12"):
+    for key in ("RH02522R00FE02","RH0505R600FE02","LTO100F3R900FTE3","G9EJH-1-P-E DC12","G2R-1A-E DC12"):
         assert counts[key,"ea"]==0,key
     out("BOM","Scope Reference Item Function Unit Each Kit State",sorted(bom))
     out("Kit","Item Unit Quantity Locations State",

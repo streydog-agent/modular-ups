@@ -16,11 +16,12 @@ def evaluate(native, docs, out):
     series(p,"R9656","HOLD_G","PGND")
     assert [p["Q9650."+str(i)] for i in (1,2,3)]==["HOLD_G","PGND","START_N"]
     assert c["U701.62"]=="AUX_HOLD" and p["U9652.2"]=="REMOTE_N"
-    for i,ref in enumerate(("TS9410","TS9411","TS414","TS503","TS504","TS9413","TS9414","TS9415")):
-        nodes=("LOCAL_NC","TH1","TH2","COOL_A","COOL_B","TH3","TH4","TH5","FAULT_N")
+    for i,ref in enumerate(("TS9410","TS9411","TS414","TS415","TS503","TS504","TS9413","TS9414","TS9415")):
+        nodes=("LOCAL_NC","TH1","TH2","COOL_TEST","COOL_A","COOL_B","TH3","TH4","TH5","FAULT_N")
         series(w,ref,nodes[i],nodes[i+1])
     for ref,a,b in (("R97700","START_N","REMOTE_N"),("R97701","MAIN_REQ","COIL_G0"),
                     ("R90188","K_OUT_REQ","COIL_G1"),("R90190","PRE_REQ","A_EN"),
+                    ("R97702","TEST_REQ","TEST_IN"),
                     ("R90198","JOIN_REQ","B_EN"),("JP401","LV_IN","L_IN")):
         series(p,ref,a,b)
         assert docs["Power"].find(f"components/comp[@ref='{ref}']/property[@name='dnp']") is not None

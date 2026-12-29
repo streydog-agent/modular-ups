@@ -3,7 +3,7 @@
 These are analytical sensitivities. Matching an ideal RC curve cannot prove that
 an actual contact can make or break, or that the pack accepts the charge.
 """
-from math import exp
+from math import exp, log
 from itertools import product
 from harness import FIT, read
 
@@ -90,6 +90,26 @@ def evaluate(out, power):
     assert simulate(24,join,high,.001,5)[0]>.163
     assert simulate(26.8,pre,high+local+.080,.100,5)[0]>2.2
     assert simulate(24,join,high,0,0)==(24.0,0.0)
+    # Opposite direction to a follower join. Here an already charged pilot
+    # supplies empty P1 through R503/504 with K402 held. With K402 open
+    # the two banks instead share a finite charge. Never assume a stiff source.
+    target=.25  # sensitivity only, not an authorization threshold
+    v=26.8
+    forward=[]
+    for mf,ma in product((1,10,20,40,80),(0,1,1.5,2,5,200)):
+        far=mf*.001
+        floor=ma*.001*join
+        if floor < target:
+            t=join*far*log((v-floor)/(target-floor))
+            dv,j=simulate(v,join,far,ma*.001,t)
+            assert abs(dv-target)<1e-10
+            result=[fmt(t),fmt(j)]
+        else:
+            result=["no crossing","-"]
+        forward.append([fmt(v),mf,ma,fmt(join),fmt(target),fmt(v/join),fmt(join*far),fmt(floor),
+                        *result,fmt(v*high/(high+far)),HOLD])
+    assert abs(float(forward[12][8])-15.33)<.02 and forward[15][8]=="no crossing"
+    out("EmptyBus","Source_V Bus_mF Assumed_mA Series_ohm Example_gap_V Initial_A Tau_s Floor_V Crossing_s Resistor_J Isolated_charge_share_V State",forward)
     clearing(out)
 
 

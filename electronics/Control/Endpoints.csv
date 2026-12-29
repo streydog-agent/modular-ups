@@ -107,6 +107,7 @@ J7632.1,PRE_REQ,Power.J7832.1,PRE_REQ,C1-J7832,HOLD,3V3 / PGND,out,low,Local res
 J7633.1,MAIN_REQ,Power.J7833.1,MAIN_REQ,C1-J7833,HOLD,3V3 / PGND,out,low,Input relay,C1
 J7634.1,K_OUT_REQ,Power.J7834.1,K_OUT_REQ,C1-J7834,HOLD,3V3 / PGND,out,low,Output relay,C1
 J7635.1,AUX_HOLD,Power.J7835.1,AUX_HOLD,C1-J7835,HOLD,3V3 / PGND,out,low,MCU auxiliary hold only,C1
+J7636.1,TEST_REQ,Power.J7836.1,TEST_REQ,C1-J7836,HOLD,3V3 / PGND,out,low,"Enrollment pulse only, R97702 open",C1
 J7642.1,WITNESS_V,Local.Wet,WITNESS_V,C2-J7642,HOLD,3V3 / PGND,out,low,Limited wetting for positive contacts,C3
 J7643.1,WITNESS_5,Local.Power,WITNESS_5,C2-J7643,HOLD,5V / PGND,out,absent,"Panel excitation only, limited to 150Ω",C3
 J7650.1,PILOT_OK,Local.Pilot,PILOT_OK,C2-J7650,HOLD,3V3 / PGND,in,low,"Pilot pole, other pole is MEMBER_OK",C3

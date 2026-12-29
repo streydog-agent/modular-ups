@@ -5,13 +5,14 @@ V3V3 direct capacitors,6.000000,6.000000,uF,"Nameplate only. Excludes boot, swit
 V3V3 direct charge,1.980000,19.800000,mA,"Linear ramp in 10 ms vs 1 ms, excludes DC",HOLD
 V10_AUX direct capacitors,4.900000,4.900000,uF,"Nameplate only. Excludes boot, switched nodes and remote loads",HOLD
 V10_AUX direct charge,5.203800,52.038000,mA,"Linear ramp in 10 ms vs 1 ms, excludes DC",HOLD
-V12_LOCAL direct capacitors,223.300000,223.300000,uF,"Nameplate only. Excludes boot, switched nodes and remote loads",HOLD
-V12_LOCAL direct charge,267.960000,2679.600000,mA,"Linear ramp in 10 ms vs 1 ms, excludes DC",HOLD
+V12_LOCAL direct capacitors,224.400000,224.400000,uF,"Nameplate only. Excludes boot, switched nodes and remote loads",HOLD
+V12_LOCAL direct charge,269.280000,2692.800000,mA,"Linear ramp in 10 ms vs 1 ms, excludes DC",HOLD
 BRICK_IN direct capacitors,360.000000,360.000000,uF,"Nameplate only. Excludes boot, switched nodes and remote loads",HOLD
 BRICK_IN direct charge,1728.000000,17280.000000,mA,"Linear ramp in 10 ms vs 1 ms, excludes DC",HOLD
 J7801 SYS5 tally,15.425783,15.425783,mA,"Trial leg amps, reference, pulls, dividers and veto. Not a guarantee.",HOLD
 J7809 V3V3 tally,3.200000,55.200000,mA,Four buffers with drivers omitted vs 2 x 26 mA fault overlap. Measure actual currents,HOLD
 J570 V10_AUX stimulus,99.000000,99.000000,mA,Historical gate bias stimulus only,HOLD
+V12_LOCAL test driver,0.000000,5.000000,mA,C2 trial allowance including gate pull-down. Excludes switching transient,HOLD
 V12_LOCAL coils -25 C,2.565321,2.565321,W,"Both relays at 12.51 V, -10% resistance and linear copper adjustment. Excludes C2",HOLD
 V12_LOCAL coils 23 C,2.081399,2.081399,W,"Both relays at 12.51 V, -10% resistance and linear copper adjustment. Excludes C2",HOLD
 V12_LOCAL coils 85 C,1.673607,1.673607,W,"Both relays at 12.51 V, -10% resistance and linear copper adjustment. Excludes C2",HOLD

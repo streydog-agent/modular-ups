@@ -72,6 +72,7 @@ Station,BR_SNS_LO,C3-FLEX-26,AWG26 copper cable allowance,mm,80,240,HOLD
 Station,BR_SYNCIN,C3-FLEX-26,AWG26 copper cable allowance,mm,80,240,HOLD
 Station,BR_SYNCOUT,C3-FLEX-26,AWG26 copper cable allowance,mm,80,240,HOLD
 Station,BR_SYS5,C3-FLEX-22,AWG22 copper cable allowance,mm,80,240,HOLD
+Station,BR_TEST_REQ,C3-FLEX-26,AWG26 copper cable allowance,mm,80,240,HOLD
 Station,BR_UVLO_D,C3-FLEX-26,AWG26 copper cable allowance,mm,80,240,HOLD
 Station,BR_V10_AUX,C3-FLEX-22,AWG22 copper cable allowance,mm,80,240,HOLD
 Station,BR_V12_LOCAL,C3-FLEX-18,AWG18 copper cable allowance,mm,80,240,HOLD
@@ -121,6 +122,7 @@ Station,CLK_R_B,C3-FLEX-24,AWG24 copper cable allowance,mm,60,180,HOLD
 Station,CLK_R_B,C3-FLEX-24,AWG24 copper cable allowance,mm,65,195,HOLD
 Station,COOL_A,C3-FLEX-24,AWG24 copper cable allowance,mm,90,270,HOLD
 Station,COOL_B,C3-FLEX-24,AWG24 copper cable allowance,mm,90,270,HOLD
+Station,COOL_TEST,C3-FLEX-24,AWG24 copper cable allowance,mm,90,270,HOLD
 Station,Carrier 1101,0031.1613,"Slotted 6.3 × 32 FEC carrier, cold extraction only",ea,1,3,HOLD
 Station,Carrier 501,0031.1613,"Slotted 6.3 × 32 FEC carrier, cold extraction only",ea,1,3,HOLD
 Station,Clip pins,43031-0002,"Moving boot, verify gauge and insulation",ea,10,30,HOLD
@@ -220,6 +222,7 @@ Station,P_K,C3-FLEX-24,AWG24 copper cable allowance,mm,115,345,HOLD
 Station,P_T,C3-FLEX-24,AWG24 copper cable allowance,mm,115,345,HOLD
 Station,P_V,C3-FLEX-24,AWG24 copper cable allowance,mm,115,345,HOLD
 Station,Pair R414,C3-RH025-PAIR,"Chassis resistor lead pair to Power, two 20 AWG leads, 90 mm each",ea,1,3,HOLD
+Station,Pair R415,C3-RH050-PAIR,"Pulse load to Power, short paired 18 AWG leads, 90 mm each, verify heat and inductance",ea,1,3,HOLD
 Station,Pair R503,C3-RH025-PAIR,"Chassis resistor lead pair to Power, two 20 AWG leads, 90 mm each",ea,1,3,HOLD
 Station,Pair R504,C3-RH025-PAIR,"Chassis resistor lead pair to Power, two 20 AWG leads, 90 mm each",ea,1,3,HOLD
 Station,Panel restraint,C3-PANEL-GUARD,"Service-key capture, separate E-stop ring, hinge and captive screw",ea,1,3,HOLD
@@ -286,6 +289,7 @@ Station,TH4,C3-FLEX-24,AWG24 copper cable allowance,mm,90,270,HOLD
 Station,TH5,C3-FLEX-24,AWG24 copper cable allowance,mm,90,270,HOLD
 Station,TOOTH_N,C3-K10,AWG10 copper cable allowance,mm,650,1950,HOLD
 Station,TS414,F20A08005ACFA06E,R414   /   NC,ea,1,3,HOLD
+Station,TS415,F20A08005ACFA06E,R415   /   NC,ea,1,3,HOLD
 Station,TS503,F20A08005ACFA06E,R503   /   NC,ea,1,3,HOLD
 Station,TS504,F20A08005ACFA06E,R504   /   NC,ea,1,3,HOLD
 Station,TS9410,F20A08005ACFA06E,F501   /   NC,ea,1,3,HOLD

@@ -59,7 +59,7 @@ def main(write):
     links(f,native,report)
     mat=mates(f,native,report)
     counts=inventory(f,report)
-    print("30 board pairs, 71 field ends,",len(mat),"installed encounters,",len(counts),"kit lines.")
+    print("31 board pairs, 71 field ends,",len(mat),"installed encounters,",len(counts),"kit lines.")
     checks=topology.audit(f,native,mat,report)
     print(checks,"whole-chain assertions from native pins.")
     # Separate negative checks exercise field, board and inverter failures.
@@ -67,6 +67,9 @@ def main(write):
     for unit,pin,wrong in [
             ("Power","J7846.1","P1"),("Power","J7845.1","PGND"),("Power","F9671.1","PORT_P"),
             ("Power","D9673.2","BRICK_IN"),("Power","D9671.1","AUX_B"),("Power","JP401.1","L_IN"),
+            ("Power","R415.1","BAT_F"),("Power","R415.2","PGND"),("Power","Q415.5","L_IN"),
+            ("Power","R97702.2","TEST_REQ"),("Power","U415.6","MAIN_REQ"),("Power","D415.1","L_IN"),
+            ("Control","J7636.1","PRE_REQ"),("Control","U530.10","BR_I"),("Control","U1856.1","BR_REVERSE"),
             ("Power","R414.2","BAT_F"),("Power","Q90009.5","OUT_AN"),("Power","Q90010.5","HV_LOCAL"),
             ("Power","R504.2","OUT_F"),("Power","K501.2","OUT_F"),("Power","J554.1","PORT_N"),
             ("Power","R9670.3","PORT_P"),("Power","R502.4","OUT_KP"),

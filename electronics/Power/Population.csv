@@ -8,6 +8,8 @@ C320,22p C0G,C0603C220J5GACTU,Voltage,FIT,1,3,01    Battery after R9670  /  PC1,
 C321,22p C0G,C0603C220J5GACTU,Voltage,FIT,1,3,02    After the open JP401  /  PA0,HOLD
 C322,22p C0G,C0603C220J5GACTU,Voltage,FIT,1,3,03    Local output and COMP1  /  PA1,HOLD
 C323,22p C0G,C0603C220J5GACTU,Voltage,FIT,1,3,04    Shared bus  /  PA2,HOLD
+C415,100n 50V,C0603C104K5RACTU,Input,FIT,1,3,Local supply bypass,HOLD
+C416,1u 50V,C1206C105K5RACTU,Input,FIT,1,3,04    Timed test command,HOLD
 C502,820u 80V,APL90A821LH080,Boost,FIT,1,3,Native boost / see Boost sheet,HOLD
 C504,2u2 100V,C1210C225K1RACTU,Boost,FIT,1,3,Native boost / see Boost sheet,HOLD
 C505,2u2 100V,C1210C225K1RACTU,Boost,FIT,1,3,Native boost / see Boost sheet,HOLD
@@ -33,9 +35,9 @@ C524,10n X7R 100V,C0603C103K1RACTU,Boost,FIT,1,3,Native boost / see Boost sheet,
 C525,22p C0G,C0603C220J5GACTU,Boost,FIT,1,3,Native boost / see Boost sheet,HOLD
 C526,22p C0G,C0603C220J5GACTU,Boost,FIT,1,3,Native boost / see Boost sheet,HOLD
 C527,100n X7R 25V,C0603C104K3RACTU,Boost,FIT,1,3,Native boost / see Boost sheet,HOLD
-C551,2u2 100V,C1210C225K1RACTU,Input,FIT,1,3,03    Winding reservoir,HOLD
-C552,56u 80V W,GYC1K560MCW1GS,Input,FIT,1,3,03    Winding reservoir,HOLD
-C553,56u 80V W,GYC1K560MCW1GS,Input,FIT,1,3,03    Winding reservoir,HOLD
+C551,2u2 100V,C1210C225K1RACTU,Input,FIT,1,3,03    Bypass and clamps,HOLD
+C552,56u 80V W,GYC1K560MCW1GS,Input,FIT,1,3,03    Bypass and clamps,HOLD
+C553,56u 80V W,GYC1K560MCW1GS,Input,FIT,1,3,03    Bypass and clamps,HOLD
 C554,56u 80V,GYC1K560MCW1GS,Boost,FIT,1,3,Native boost / see Boost sheet,HOLD
 C555,56u 80V,GYC1K560MCW1GS,Boost,FIT,1,3,Native boost / see Boost sheet,HOLD
 C5801,100n 50V,C0603C104K5RACTU,Legs,FIT,1,3,Local supply bypass,HOLD
@@ -68,9 +70,10 @@ C9652,180u 80V,EEU-FS1K181,Auxiliary,FIT,1,3,02    Fused diode OR,HOLD
 C9653,180u 80V,EEU-FS1K181,Auxiliary,FIT,1,3,02    Fused diode OR,HOLD
 C9654,220u 25V,25SEPF220M,Auxiliary,FIT,1,3,04    Local supply and sense,HOLD
 C9655,2u2 50V,C1210C225K5RACTU,Auxiliary,FIT,1,3,04    Local supply and sense,HOLD
-D501,STPS30100ST,STPS30100ST,Input,FIT,1,3,04    Bidirectional stress,HOLD
+D415,SMBJ48A,SMBJ48A-E3/52,Input,FIT,1,3,05    Pack pulse load,HOLD
+D501,STPS30100ST,STPS30100ST,Input,FIT,1,3,03    Bypass and clamps,HOLD
 D502,SMCJ54A,SMCJ54A-E3/57T,Boost,FIT,1,3,Native boost / see Boost sheet,HOLD
-D506,LDP01-35AY,LDP01-35AY,Input,FIT,1,3,04    Bidirectional stress,HOLD
+D506,LDP01-35AY,LDP01-35AY,Input,FIT,1,3,03    Bypass and clamps,HOLD
 D511,DFLS1100Q-7,DFLS1100Q-7,Boost,FIT,1,3,Native boost / see Boost sheet,HOLD
 D512,BAT54HT1G,BAT54HT1G,Boost,FIT,1,3,Native boost / see Boost sheet,HOLD
 D513,BAT54HT1G,BAT54HT1G,Boost,FIT,1,3,Native boost / see Boost sheet,HOLD
@@ -118,18 +121,20 @@ J7832,Control.J7632.1,wire termination,IsolatedDrive,LAND,0,0,Input precharge ac
 J7833,Control.J7633.1,wire termination,Coils,LAND,0,0,K402 input relay,HOLD
 J7834,Control.J7634.1,wire termination,Coils,LAND,0,0,K501 output relay,HOLD
 J7835,Control.J7635.1,wire termination,Auxiliary,LAND,0,0,MCU holds active-low START through Q9650,HOLD
+J7836,Control.J7636.1,wire termination,Input,LAND,0,0,"Timed test, K402 closed, K501 held only for cold pilot",HOLD
 J7840,Jaw.J101.1,wire termination,Auxiliary,LAND,0,0,Fused positive from jaw,HOLD
 J7841,Jaw.J101.2,wire termination,Auxiliary,LAND,0,0,Jaw return permanently at P2,HOLD
 J7842,F501.1,wire termination,Export,LAND,0,0,F501 then J104.1 then F1101,HOLD
 J7843,F1101.2,wire termination,Export,LAND,0,0,Copper tee after both holders,HOLD
 J7844,W9601.P1,wire termination,Export,LAND,0,0,Trunk and fused auxiliary input,HOLD
 J7845,S9672.1,wire termination,Auxiliary,LAND,0,0,Start while pressed,HOLD
-J7846,S9672.2,wire termination,Auxiliary,LAND,0,0,Dedicated START return,HOLD
+J7846,S9672.3,wire termination,Auxiliary,LAND,0,0,Dedicated START return,HOLD
 JP401,OPEN,no link fitted,Input,DNP,0,0,Prohibited force link. Never populate. Separate lands only.,HOLD
 K402,G2R-1A-E DC12,G2R-1A-E DC12,Input,FIT,1,3,01    Input relay,HOLD
 K501,G9EJH-1-P-E DC12,G9EJH-1-P-E DC12,Export,FIT,1,3,01    Output relay,HOLD
 L501,AGP2923-103KL 10uH,AGP2923-103KL,Boost,FIT,1,3,Native boost / see Boost sheet,HOLD
 L502,AGP2923-103KL 10uH,AGP2923-103KL,Boost,FIT,1,3,Native boost / see Boost sheet,HOLD
+Q415,BSC035N10NS5,BSC035N10NS5ATMA1,Input,FIT,1,3,05    Pack pulse load,HOLD
 Q502,BSC035N10NS5ATMA1,BSC035N10NS5ATMA1,Boost,FIT,1,3,Native boost / see Boost sheet,HOLD
 Q503,BSC035N10NS5ATMA1,BSC035N10NS5ATMA1,Boost,FIT,1,3,Native boost / see Boost sheet,HOLD
 Q570,BSS138W-7-F,BSS138W-7-F,Boost,FIT,1,3,Native boost / see Boost sheet,HOLD
@@ -163,6 +168,11 @@ R341,100R,RC0603FR-07100RL,Voltage,FIT,1,3,02    After the open JP401  /  PA0,HO
 R342,100R,RC0603FR-07100RL,Voltage,FIT,1,3,03    Local output and COMP1  /  PA1,HOLD
 R343,100R,RC0603FR-07100RL,Voltage,FIT,1,3,04    Shared bus  /  PA2,HOLD
 R414,22R 25W,RH02522R00FE02,Input,CHASSIS,1,3,"Chassis resistor, captive leads. Check pulse, case and thermal stop.",HOLD
+R415,5R6 50W 1%,RH0505R600FE02,Input,CHASSIS,1,3,Chassis pulse load. Lead pads only. TS415 on resistor body. Verify mounting and pulse curve.,HOLD
+R416,47R,RC0603FR-0747RL,Input,FIT,1,3,04    Timed test command,HOLD
+R417,10R,RC0603FR-0710RL,Input,FIT,1,3,04    Timed test command,HOLD
+R418,10k,RC0603FR-0710KL,Input,FIT,1,3,04    Timed test command,HOLD
+R419,10k,RC0603FR-0710KL,Input,FIT,1,3,04    Timed test command,HOLD
 R502,WSK25125L000DEA,WSK25125L000DEA,Export,FIT,1,3,03    Signed bus current,HOLD
 R503,82R 25W,RH02582R00FE02,Export,CHASSIS,1,3,"Chassis resistor, captive leads. Check pulse, case and thermal stop.",HOLD
 R504,82R 25W,RH02582R00FE02,Export,CHASSIS,1,3,"Chassis resistor, captive leads. Check pulse, case and thermal stop.",HOLD
@@ -245,6 +255,7 @@ R9656,10k,RC0603FR-0710KL,Auxiliary,FIT,1,3,03    START and MCU hold,HOLD
 R9670,WSK25122L000DEA,WSK25122L000DEA,Auxiliary,FIT,1,3,01    Fused pack and signed current,HOLD
 R97700,0R,RC0603JR-070RL,Auxiliary,DNP,0,0,Physical auxiliary ON inhibit,HOLD
 R97701,0R,RC0603JR-070RL,Coils,DNP,0,0,Physical K402 command inhibit,HOLD
+R97702,0R,RC0603JR-070RL,Input,DNP,0,0,Physical inhibit for battery test pulse,HOLD
 TP302,Analog probes,probe land,Voltage,LAND,0,0,Isolated instrumentation only,HOLD
 TP5801,LEG1_I,probe land,Legs,LAND,0,0,Isolated probe access only,HOLD
 TP5802,LEG2_I,probe land,Legs,LAND,0,0,Isolated probe access only,HOLD
@@ -257,6 +268,7 @@ U310,TLV9061IDBVR,TLV9061IDBVR,Voltage,FIT,1,3,01    Battery after R9670  /  PC1
 U311,TLV9061IDBVR,TLV9061IDBVR,Voltage,FIT,1,3,02    After the open JP401  /  PA0,HOLD
 U312,TLV9061IDBVR,TLV9061IDBVR,Voltage,FIT,1,3,03    Local output and COMP1  /  PA1,HOLD
 U313,TLV9061IDBVR,TLV9061IDBVR,Voltage,FIT,1,3,04    Shared bus  /  PA2,HOLD
+U415,UCC27511ADBVR,UCC27511ADBVR,Input,FIT,1,3,04    Timed test command,HOLD
 U501,LM5170QPHPRQ1,LM5170QPHPRQ1,Boost,FIT,1,3,Native boost / see Boost sheet,HOLD
 U5801,INA241A3IDDFR,INA241A3IDDFR,Legs,FIT,1,3,01    Leg 1  /  ± current,HOLD
 U5802,INA241A3IDDFR,INA241A3IDDFR,Legs,FIT,1,3,02    Leg 2  /  ± current,HOLD

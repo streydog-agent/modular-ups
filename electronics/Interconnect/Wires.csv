@@ -58,6 +58,7 @@ Station,BR_SNS_LO,Control.TP8402.1 / Power.J7820.1,R9670,26,80,1,80,C3-FLEX-26,D
 Station,BR_SYNCIN,Control.J675.1 / Power.J575.1,local,26,80,1,80,C3-FLEX-26,Guarded board pair,HOLD
 Station,BR_SYNCOUT,Control.J681.1 / Power.J581.1,local,26,80,1,80,C3-FLEX-26,Guarded board pair,HOLD
 Station,BR_SYS5,Control.J6801.1 / Power.J7801.1,5 V,22,80,1,80,C3-FLEX-22,Dedicated pair,HOLD
+Station,BR_TEST_REQ,Control.J7636.1 / Power.J7836.1,local,26,80,1,80,C3-FLEX-26,Guarded board pair,HOLD
 Station,BR_UVLO_D,Control.J672.1 / Power.J572.1,local,26,80,1,80,C3-FLEX-26,Guarded board pair,HOLD
 Station,BR_V10_AUX,Control.J670.1 / Power.J570.1,gate,22,80,1,80,C3-FLEX-22,Dedicated pair,HOLD
 Station,BR_V12_LOCAL,Control.J6815.1 / Power.J7815.1,12 V,18,80,1,80,C3-FLEX-18,Dedicated pair,HOLD
@@ -98,8 +99,9 @@ Station,CLK_P_A,J1801.C2 / Control.J1801.2,clock,24,60,1,60,C3-FLEX-24,No new jo
 Station,CLK_P_B,J1802.C2 / Control.J1802.2,clock,24,60,1,60,C3-FLEX-24,No new joint at pickup,HOLD
 Station,CLK_R_A,C32022.1 / L32020.6 / Control.J1801.4,clock,24,60,1,60,C3-FLEX-24,No new joint at pickup,HOLD
 Station,CLK_R_B,J1802.C4 / J9192.1 / Control.J1802.4,clock,24,60,1,60,C3-FLEX-24,No new joint at pickup,HOLD
-Station,COOL_A,TS414.2 / TS503.1,local,24,90,1,90,C3-FLEX-24,"Insulated branch points, no paired wires in a single crimp",HOLD
+Station,COOL_A,TS415.2 / TS503.1,local,24,90,1,90,C3-FLEX-24,"Insulated branch points, no paired wires in a single crimp",HOLD
 Station,COOL_B,TS503.2 / TS504.1,local,24,90,1,90,C3-FLEX-24,"Insulated branch points, no paired wires in a single crimp",HOLD
+Station,COOL_TEST,TS414.2 / TS415.1,local,24,90,1,90,C3-FLEX-24,"Insulated branch points, no paired wires in a single crimp",HOLD
 Station,D6_N,B1402.3 / Control.J31302.1,vendor lead,-,0,1,0,integral,Motor and D6F leads with component,HOLD
 Station,D6_V,B1402.1 / Control.J31300.1,vendor lead,-,0,1,0,integral,Motor and D6F leads with component,HOLD
 Cap,END_H,J9107.S1 / R1801.1,cap,24,42,1,42,C3-FLEX-24,,HOLD

@@ -1,11 +1,12 @@
 # Control terminals and measurements
 
-[Endpoints.csv](Endpoints.csv) lists 117 physical station endpoints. The [30 direct pairs](../../docs/relay-pairs.csv) include four Kelvin wire lands with TP references. Other records describe C3 field or local connections, including terminal custody, air flow, fan, key, pilot, return challenges and the panel. Local monitor lands are taps on the named net. The clock key and pilot switch are independent. Power carries the force paths and permanent P2 connection. The AGND departure, C4 reference and jaw signal domains have no intended force return duty.
+[Endpoints.csv](Endpoints.csv) lists 118 physical station endpoints. The [31 direct pairs](../../docs/relay-pairs.csv) include four Kelvin wire lands with TP references. Other records describe C3 field or local connections, including terminal custody, air flow, fan, key, pilot, return challenges and the panel. Local monitor lands are taps on the named net. The clock key and pilot switch are independent. Power carries the force paths and permanent P2 connection. The AGND departure, C4 reference and jaw signal domains have no intended force return duty.
 
 | Departure | Action or reading |
 |---|---|
 | J7635 | PB9 AUX_HOLD sustains Power's 12 V converter after manual START. It cannot authorize contacts or switching. |
 | J7632 and J7633 | PRE_REQ enables the input resistor path and MAIN_REQ drives K402. |
+| J7636 | TEST_REQ to Power J7836. One bounded enrollment pulse via R1962, with local pull-down R1963. Keep Power R97702 open. |
 | J7612 and J7634 | JOIN_REQ enables the follower resistor across K501 and K_OUT_REQ drives K501. |
 | J683 and J684 | U1850.4 supplies 5 V MR_OK. U1857 accepts LEG_OK through a 5 V tolerant LVC input with a 22 kΩ local pull-down. Verify actual high level and loss of either supply. |
 | J675 and J681 | 100 kHz SYNCIN and returned SYNCOUT. The phase watchdog needs real edges. |
@@ -19,3 +20,8 @@
 PC0 LV_MATCH and PC3 OUT_MATCH are positive MCU decisions. PB1 MAIN_VERIFIED and PB2 OUT_VERIFIED are separately maintained decisions. All four default low. A request, elapsed delay or two equal voltages cannot prove a contact closed. On a dead pilot, observe the correlated rise under input precharge. On a follower, distinguish current through the resistor from actual transfer through K501. Check the voltage error budget, direction, bounce, current decay, open sense leads and stale telemetry. The design cannot identify every welded or unmade contact from these signals alone. Any unresolved state inhibits operation. The final decision algorithm and its operating envelope remain open.
 
 The C4 connection keeps the existing differential clock, CAN, keyed load optocouplers and passive end loop. [Interlock.csv](Interlock.csv) contains conditional DC windows. Validate minimum wetting, end-of-line resistance, voltage drop, delayed feedback and floating returns with the actual connector and harness. The two precharge switches do not use any chain conductor.
+
+
+## Battery characterization
+
+The MCU uses its existing framed SPI grant. PF1 remains disconnected. U1802.78 and .83 command TEST_MODE and TEST_FIRE with 4.7 kΩ pull-downs. U1802.88 reads the outgoing TEST_REQ wire after the series resistor. A high wire does not prove a load current. Require actual PC2 response, stable PC4 export current and fresh voltage and thermal evidence before issuing recovery. Test the positive and negative current bounds with U530 unchanged and U531 set to a characterized safe instantaneous battery limit. A pack with unknown pulse acceptance cannot be qualified by attempting the pulse.

@@ -83,6 +83,8 @@ def base(f,boards,mat,*,missing=(),force=True,stops=True,boot=True,grounded=Fals
         # The normally open switch can only request control power.
         if start:
             through("S9672",1,3)
+        for ref in ("TS9410","TS9411","TS414","TS415","TS503","TS504","TS9413","TS9414","TS9415"):
+            through(ref)
         if grounded:
             g.join(site+".BT101.2","external")
     if stops:
@@ -115,6 +117,10 @@ def coverage(native):
         "R9670":{1:"PORT_P",2:"SNS_HI",3:"BAT_F",4:"SNS_LO"},
         "R502":{1:"OUT_AN",2:"OUT_KP",3:"OUT_F",4:"OUT_KN"},
         "K402":{3:"BAT_F",6:"BAT_F",4:"LV_IN",5:"LV_IN"},
+        "R415":{1:"L_IN",2:"TEST_D"}, "R97702":{1:"TEST_REQ",2:"TEST_IN"},
+        "Q415":{1:"PGND",2:"PGND",3:"PGND",4:"TEST_G",5:"TEST_D"},
+        "U415":{1:"V12_LOCAL",4:"PGND",5:"PGND",6:"TEST_IN"},
+        "D415":{1:"TEST_D",2:"PGND"},
         "JP401":{1:"LV_IN",2:"L_IN"}, "K501":{1:"HV_LOCAL",2:"OUT_AN"},
         "Q90007":{1:"A_SRC",5:"BAT_F"}, "Q90008":{1:"A_SRC",5:"PRE_R"},
         "Q90009":{1:"B_SRC",5:"HV_LOCAL"}, "Q90010":{1:"B_SRC",5:"RES_HI"},
@@ -134,6 +140,8 @@ def coverage(native):
         n=31000+j*100
         q(f"U{n}",{1:"V3V3",6:"PGND",9:"V5",10:"PGND",11:tag+"_COM",13:tag+"_COM",15:tag+"_COM"})
         q(f"U{n+2}",{6:tag+"_V",7:tag+"_T",10:tag+"_J",11:tag+"_K"})
+    q("U530",{10:"POST_I",11:"MAIN_REV_REF",13:"MAIN_REVERSE"})
+    q("U1856",{1:"MAIN_REVERSE",7:"STOP_N"})
     q("R31319",{1:"RAW_CHECK",2:"PROBE_OK"})
     q("U1801",{2:"PGND",9:"CLK_R_ISO",11:"TX_Y",12:"TX_Z",13:"CLK_B",14:"CLK_A"})
     for n,k,contact,source in [(2611,3,2601,"LOAD_LIMIT"),(2613,4,2602,"PGND"),
@@ -252,6 +260,12 @@ def audit(f,native,mat,out):
         test(s,"open input",dark.same(s+".BT101.1",s+".Power.K402.4"),False,"No permanent copper bypass around K402")
         test(s,"closed input",g.same(s+".BT101.1",s+".Power.K402.4"),True,"K402 downstream of battery shunt")
         test(s,"DNP block",g.same(s+".BT101.1",s+".Power.JP401.2"),False,"Physical inhibit stays open")
+        test(s,"load behind JP401",g.same(s+".BT101.1",s+".Power.R415.1"),False,"No bypass around physical cut")
+        test(s,"pulse request",g.same(s+".Control.J7636.1",s+".Power.J7836.1"),True,"Dedicated 3.3 V request")
+        test(s,"pulse inhibit",g.same(s+".Control.J7636.1",s+".Power.U415.6"),False,"R97702 remains open")
+        test(s,"thermal chain",g.same(s+".S9400.12",s+".Control.J7601.1"),True,"All nine thermal contacts closed")
+        thermal=base(f,native,mat,missing=[s+".TS415"])
+        test(s,"load heat",thermal.same(s+".S9400.12",s+".Control.J7601.1"),False,"R415 thermal contact interrupts FAULT_N")
         test(s,"start released",dark.same(s+".Power.J7845.1",s+".Power.J7846.1"),False,"Control power request released")
         test(s,"start pressed",wake.same(s+".Power.J7845.1",s+".Power.J7846.1"),True,"Momentary START to PGND")
         test(s,"wake alone",wake.same(s+".BT101.1",s+".Power.K402.4"),False,"Actuating START cannot directly close K402")

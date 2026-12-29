@@ -1,4 +1,4 @@
-"""Live C1 Power lands.  C2 owns 30 matching board pads, C3 owns field wiring."""
+"""Live C1 Power lands.  C2 owns 31 matching board pads, C3 owns field wiring."""
 import csv
 from pathlib import Path
 
@@ -58,6 +58,7 @@ for n, net, to, purpose in [
     (7833, "MAIN_REQ", 7633, "K402 input relay"),
     (7834, "K_OUT_REQ", 7634, "K501 output relay"),
     (7835, "AUX_HOLD", 7635, "MCU holds active-low START through Q9650"),
+    (7836, "TEST_REQ", 7636, "Timed test, K402 closed, K501 held only for cold pilot"),
 ]:
     control(n,net,to,"in",purpose)
 
@@ -73,4 +74,4 @@ external(7842, "OUT_F", "F501.1", "out", "force", "F501 then J104.1 then F1101")
 external(7843, "P1", "F1101.2", "in", "force", "Copper tee after both holders")
 external(7844, "P1", "W9601.P1", "both", "force", "Trunk and fused auxiliary input")
 external(7845, "START_N", "S9672.1", "in", "U9652 remote", "Start while pressed")
-external(7846, "PGND", "S9672.2", "return", "U9652 remote", "Dedicated START return")
+external(7846, "PGND", "S9672.3", "return", "U9652 remote", "Dedicated START return")

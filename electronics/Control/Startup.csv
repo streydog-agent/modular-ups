@@ -140,17 +140,17 @@ U1802,74,PR2B,K2_NC,Local 3V3,input,-,U1872.6,"High impedance with weak bias dur
 U1802,75,PR2A,K2_NO,Local 3V3,input,-,U1872.4,"High impedance with weak bias during blank, verify startup",HOLD
 U1802,76,PT17D,CK_DONE,Local 3V3,open_collector,R8303 4K7 to V3V3_LOCAL,-,"Dedicated open drain, require both plus progress",HOLD
 U1802,77,PT17C,CK_INIT_N,Local 3V3,open_collector,R8326 4K7 to V3V3_LOCAL,-,"Dedicated open drain, require both plus progress",HOLD
-U1802,78,PT16C,NC,NC,no_connect,-,-,No connection,HOLD
+U1802,78,PT16C,TEST_MODE,Local 3V3,output,R1960 4K7 to PGND,-,"High impedance with weak bias during blank, verify startup",HOLD
 U1802,79,GND,PGND,PGND,power_in,-,-,Supply must be valid,HOLD
 U1802,80,VCCIO0,V3V3_LOCAL,V3V3_LOCAL,power_in,-,-,Supply must be valid,HOLD
 U1802,81,PT15D,CK_PROGRAM_N,Local 3V3,input,R8302 4K7 to V3V3_LOCAL,-,"Configuration or JTAG only, isolated cold fixture",HOLD
 U1802,82,PT15C,CK_JTAGEN,Local 3V3,input,R8301 1K to V3V3_LOCAL,-,"Configuration or JTAG only, isolated cold fixture",HOLD
-U1802,83,PT15B,NC,NC,no_connect,-,-,No connection,HOLD
+U1802,83,PT15B,TEST_FIRE,Local 3V3,output,R1961 4K7 to PGND,-,"High impedance with weak bias during blank, verify startup",HOLD
 U1802,84,PT15A,LINK_OK,Local 3V3,input,R1830 4K7 to PGND,-,"High impedance with weak bias during blank, verify startup",HOLD
 U1802,85,PT12D,NC,NC,no_connect,-,-,No connection,HOLD
 U1802,86,PT12C,NC,NC,no_connect,-,-,No connection,HOLD
 U1802,87,PT12B,CMD_PWM,Local 3V3,input,R8220 10K to PGND,U701.42,"High impedance with weak bias during blank, verify startup",HOLD
-U1802,88,PT12A,NC,NC,no_connect,-,-,No connection,HOLD
+U1802,88,PT12A,TEST_REQ,Local 3V3,input,R1963 10K to PGND,J7636.1,"High impedance with weak bias during blank, verify startup",HOLD
 U1802,89,NC,NC,NC,no_connect,-,-,No connection,HOLD
 U1802,90,PT11D,CK_TMS,Local 3V3,input,R8327 4K7 to V3V3_LOCAL,-,"Configuration or JTAG only, isolated cold fixture",HOLD
 U1802,91,PT11C,CK_TCK,Local 3V3,input,R8300 4K7 to PGND,-,"Configuration or JTAG only, isolated cold fixture",HOLD

@@ -86,6 +86,35 @@ def power(bom, nets):
     on=v3+chips("TPSI3052","V3V3",2,26.)
     yield "J7809 V3V3 tally",v3,on,"mA","Four buffers with drivers omitted vs 2 x 26 mA fault overlap. Measure actual currents"
     yield "J570 V10_AUX stimulus",99,99,"mA","Historical gate bias stimulus only"
+    yield "V12_LOCAL test driver",0.,chips("UCC27511A","V12_LOCAL",1,5.),"mA","C2 trial allowance including gate pull-down. Excludes switching transient"
     for temp in (-25,23,85):
         total=12.51**2*(1/275+1/120)/.90/(1+.00393*(temp-23))
         yield f"V12_LOCAL coils {temp} C",total,total,"W","Both relays at 12.51 V, -10% resistance and linear copper adjustment. Excludes C2"
+
+
+def pulse(bom):
+    """R415 perturbation. Examples, no operating grant."""
+    def value(ref):
+        return magnitude(bom[ref]["Value"])
+    resistance=value("R415")
+    assert resistance == 5.6 and "1%" in bom["R415"]["Value"]
+    rmin,rmax=resistance*.99,resistance*1.01
+    duration=32768*154/50*1e-6
+    yield "Pulse command",duration,duration,"s","C2 U1961 NDIV 32768, RSET 154 kΩ trial only, before delays"
+    for v in (12.,24.,26.8):
+        desc=f"{v:g} V"
+        lo,hi=v/rmax,v/rmin
+        yield desc+" current",lo,hi,"A","At L_IN, R415 tolerance only. Excludes sag, source and switch impedance and auxiliary"
+        step=3.3*32.6/4096
+        yield desc+" PC1 code",1e3*step/hi,1e3*step/lo,"mΩ","One ideal 12-bit code divided by the step. Excludes baseline and dynamic errors"
+        yield desc+" continuous",v*lo,v*hi,"W","Stuck Q415 or D415. Fuse clearing and thermal interruption unverified"
+        yield desc+" nominal energy",v*v*duration/resistance,v*v*duration/resistance,"J","R415 nameplate, nominal pulse only"
+        yield desc+" pulse energy",v*lo*.096531,v*hi*.110,"J","96.531 ms to illustrative 110 ms, excludes contact delays or fault extension"
+        yield desc+" Q415 on",lo**2*.0035,hi**2*.007,"W","3.5 and 7 mΩ sensitivity only, check hot, gate drive and transition SOA"
+        yield desc+" stuck precharge",v*rmin/(value("R414")+rmin),v*rmax/(value("R414")+rmax),"V","Stuck load during input precharge, no other load. K402 must stay open"
+    # Theoretical signal at IN+ from C2, when the physical inhibit is removed.
+    # This is a sensitivity, not a measured high/low threshold margin.
+    pull=1/(1/10000+1/value("R419"))
+    ratio=pull/(330+pull)
+    yield "TEST_IN divider",ratio,ratio,"V/V","R1962=330 ohms and R1963=10k on Control, R419 here. Ignore bias and harness"
+    yield "TEST_IN high",3.*ratio,3.3*ratio,"V","Driver output 3.0 and 3.3 V examples. Check VOH, VIH, leakage and ground bounce"

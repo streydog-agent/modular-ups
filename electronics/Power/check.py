@@ -186,6 +186,14 @@ def verify_control(tmp):
     assert ctrl['U701','42']==ctrl['R8220','1']=='CMD_PWM'
     assert ctrl['J673','1']=='EN_PWM' and ctrl['J676','1']=='CMD_DIG'
     assert ctrl['U1802','67']=='CMD_DIG'
+    # The load and acquisition calculations use these live C2 paths.
+    assert ctrl['U530','7'] == ctrl['U531','3'] == ctrl['U8401','5'] == 'POST_I'
+    assert ctrl['R1962','1']=='TEST_DRIVE'
+    assert ctrl['R1962','2']==ctrl['R1963','1']==ctrl['J7636','1']=='TEST_REQ'
+    assert ctrl['R1963','2']=='PGND'
+    for ref,val in [('R1962','330R'),('R1963','10K')]:
+        assert doc.findtext(f"components/comp[@ref='{ref}']/value").split()[0].upper()==val
+
     assert ctrl['U701','43']=='WD_KICK' and ctrl['U701','44']=='CMD_FRESH'
     for pair in read(HERE.parents[1]/'docs/relay-pairs.csv'):
         assert ctrl[tuple(pair['Control'].split('.'))] == pair['Net_C'], pair
@@ -207,6 +215,8 @@ def critical_values(catalog):
                     U501='LM5170QPHPRQ1', R519='RT0603BRD0768K1L', C525='C0603C220J5GACTU',
                     C514='C0603C223K5RACTU', U7803='TPS3808G50DBVR', R7804='RC0603FR-0711KL',
                     R518='RT0603BRD0715KL', D501='STPS30100ST', D506='LDP01-35AY',
+                    R415='RH0505R600FE02', U415='UCC27511ADBVR',
+                    Q415='BSC035N10NS5ATMA1', D415='SMBJ48A-E3/52',
                     F9671='0451006.MRL', F9673='0451002.MRL', R502='WSK25125L000DEA', R9670='WSK25122L000DEA',
                     U5801='INA241A3IDDFR', U5802='INA241A3IDDFR', U5803='TLV9024PWR')
     for keys, sku in [
@@ -222,6 +232,7 @@ def critical_values(catalog):
     for ref,mpn in expected.items():
         assert catalog[ref]['MPN']==mpn, (ref, catalog[ref]['MPN'], mpn)
     for ref, value in dict(R518='15k', R519='68k1', C525='22p', C514='22n', R607='10k',
+                           R415='5R6', R416='47R', R417='10R', R418='10k', R419='10k', C415='100n', C416='1u',
                            R610='10k', R611='100R', C601='9n1', R528='976R', R628='976R',
                            R7804='11k', R7805='100k', R7806='2k2', R7807='1k',
                            R7810='1k', C7807='100n', R5812='10k', R503='82R', R504='82R', R414='22R').items():
@@ -232,8 +243,8 @@ def critical_values(catalog):
 def endpoints(actual, write):
     pairs = read(HERE.parents[1]/"docs/relay-pairs.csv")
     ctrl = {x["Power"]: x for x in interfaces.ports.values() if x["Owner"]=="C2"}
-    assert len(pairs)==len(ctrl)==30 and {p['Power'] for p in pairs} == set(ctrl)
-    assert len(interfaces.ports)==38
+    assert len(pairs)==len(ctrl)==31 and {p['Power'] for p in pairs} == set(ctrl)
+    assert len(interfaces.ports)==39
     for r in pairs:
         p = ctrl[r['Power']]
         assert p['Mate'] == "Control." + r["Control"]
@@ -321,7 +332,8 @@ def main(write, peers):
         record(name, 'Screen Low High Unit Assumption State',
                [(label, f'{lo:.6f}', f'{hi:.6f}', unit, note, 'HOLD')
                 for label, lo, hi, unit, note in study()], write)
-    for name,rows in [("Residual", envelope.residual(catalog)), ("PowerLoads", envelope.power(catalog, actual))]:
+    for name,rows in [("Residual", envelope.residual(catalog)), ("Pulse", envelope.pulse(catalog)),
+                      ("PowerLoads", envelope.power(catalog, actual))]:
         record(name, 'Screen Low High Unit Assumption State',
                [(label, f'{lo:.6f}', f'{hi:.6f}', unit, note, 'HOLD')
                 for label, lo, hi, unit, note in rows], write)

@@ -30,10 +30,11 @@ J7832.1,PRE_REQ,Control.J7632.1,PRE_REQ,C1-J7832,Input precharge across K402,HOL
 J7833.1,MAIN_REQ,Control.J7633.1,MAIN_REQ,C1-J7833,K402 input relay,HOLD,3V3 / PGND,in,low,C2
 J7834.1,K_OUT_REQ,Control.J7634.1,K_OUT_REQ,C1-J7834,K501 output relay,HOLD,3V3 / PGND,in,low,C2
 J7835.1,AUX_HOLD,Control.J7635.1,AUX_HOLD,C1-J7835,MCU holds active-low START through Q9650,HOLD,3V3 / PGND,in,low,C2
+J7836.1,TEST_REQ,Control.J7636.1,TEST_REQ,C1-J7836,"Timed test, K402 closed, K501 held only for cold pilot",HOLD,3V3 / PGND,in,low,C2
 J7840.1,PORT_P,Jaw.J101.1,PORT_P,C1-J7840,Fused positive from jaw,HOLD,force,in,open inhibits,C3
 J7841.1,PGND,Jaw.J101.2,PGND,C1-J7841,Jaw return permanently at P2,HOLD,force,return,open inhibits,C3
 J7842.1,OUT_F,F501.1,OUT_F,C1-J7842,F501 then J104.1 then F1101,HOLD,force,out,open inhibits,C3
 J7843.1,P1,F1101.2,P1,C1-J7843,Copper tee after both holders,HOLD,force,in,open inhibits,C3
 J7844.1,P1,W9601.P1,P1,C1-J7844,Trunk and fused auxiliary input,HOLD,force,both,open inhibits,C3
 J7845.1,START_N,S9672.1,START_N,C1-J7845,Start while pressed,HOLD,U9652 remote,in,open inhibits,C3
-J7846.1,PGND,S9672.2,PGND,C1-J7846,Dedicated START return,HOLD,U9652 remote,return,open inhibits,C3
+J7846.1,PGND,S9672.3,PGND,C1-J7846,Dedicated START return,HOLD,U9652 remote,return,open inhibits,C3

@@ -5,7 +5,7 @@
 | Trace | Authoritative files |
 |---|---|
 | Native pin, location, population | [Pins](Pins.csv), [BOM](BOM.csv), [kit totals](Kit.csv) |
-| Actual board termination, copper and mate | [Links](Links.csv), [30 direct pairs](Pairs.csv), [wire allowances](Wires.csv) |
+| Actual board termination, copper and mate | [Links](Links.csv), [31 direct pairs](Pairs.csv), [wire allowances](Wires.csv) |
 | Entire assembled chain including empty positions | [Seats](Seats.csv), [Mates](Mates.csv), [Continuity](Continuity.csv) |
 | Battery connection, pilot and follower | [Architecture](../../docs/relay-450.md), [charge trials](Charge.csv), [contact sensitivity](Pickup.csv), [Control sequence](../Control/Sequence.md) |
 | Unqualified limits | [Screens](Screens.csv), [Impulse](Impulse.csv), [Clearing](Clearing.csv), [Copper](Copper.csv) |
@@ -16,7 +16,7 @@ Each X board symbol represents a wire landing on Power or Control. A signal name
 
 | Page | Wiring |
 |---|---|
-| 2–3 | Thirty dedicated inter-board runs, including the Kelvin sensors, JOIN_REQ and AUX_HOLD. Do not carry power on sense wires. |
+| 2–3 | Thirty-one dedicated inter-board runs, including the Kelvin sensors, JOIN_REQ, TEST_REQ and AUX_HOLD. Do not carry power on sense wires. |
 | 4–5 | F101 at the positive battery tooth, boot and separate clamp measurements. The negative lead connects permanently to P2 through J7841 and J554 while seated. A disconnected module can still have a live 48 V feed. |
 | 6 | S9672 requests control power only. The pilot selector and the resistor temperature chain are independent. The raw current-code key is retired. Require positive pack qualification and a fresh profile before any use. |
 | 7–8 | Panel, local stop, monitored fan, F501 and F1101 in series between output shunt and bus. J7843 and J7844 join at P1. The P1 feed for control power has its own fuse on Power. |
@@ -26,10 +26,15 @@ Each X board symbol represents a wire landing on Power or Control. A signal name
 ## What the numerical checks cover
 
 * [Charge](Charge.csv) uses nominal capacitor values and resistor values read from the Power XML. The pilot models a 26.8 V source charging a discharged local and illustrative remote capacitance through 22 Ω. A follower first precharges locally, then a separate 164 Ω branch across K501 charges its local 945.21 µF nominal storage from the live bus. Nominal differential is 24 V. Negative export during this transfer must not be confused with current entering the battery. The capacitor bank, initial conditions, pilot current, auxiliary draw and leakage need measurement. Body diode drops, inductance, contact motion and converter control are excluded from the ideal RC trials.
+* [Empty-bus trials](EmptyBus.csv) compare a sustained local source charging P1 through R503/R504 and the voltage from charge sharing alone. The final column before HOLD assumes isolated high-side storage, zero load and no help from the low side. A sink above initial available current prevents the assumed ramp. See [the conditions](../../docs/characterization.md#can-the-same-resistor-charge-an-empty-bus).
 * [Screens](Screens.csv) includes the one-count resolution, opposite divider errors, a stalled pilot, a stuck-on join switch and an auxiliary reverse-feed counterexample. At 1 mA load, the 164 Ω path leaves a 164 mV difference indefinitely. At 5 mA that rises to 820 mV. The branch shunt resolves approximately 8.06 mA per ADC count at nominal gain. Its near-zero reading cannot prove match. Both voltage and signed current need calibrated bounds.
 * [Pickup](Pickup.csv) tests indicated error plus sensing and motion allowances divided by minimum loop resistance. All rows are sensitivity cases. Actual qualification must include held match through pickup, contact bounce and failed switching. No arbitrary voltage threshold is imposed.
 * [Clearing](Clearing.csv) treats constant prospective current and nominal melting I²t as a comparison only. It excludes arc interruption, pack foldback, temperature, selectivity and BMS shutdown. Fuse DC ratings and installation remain open, including both small auxiliary fuses. [Copper](Copper.csv) includes earlier B7 sensitivities, superseded where the route changes. Determine fresh area and the installed volume under #145.
 * [The prior adapter study](https://github.com/streydog-agent/modular-ups/tree/b539b03/electronics/Interconnect) preserves the old K502 rise, two-stage starter and diagnostic load tests. Their assumptions cannot carry over. The [inverter](../Inverter/README.md#schematic-freeze) is unchanged.
+
+## Battery characterization wiring
+
+J7636.1 on Control reaches J7836.1 on Power over BR_TEST_REQ. It requests only the [local pulse load](../../docs/characterization.md). Its return uses the station ground. Keep the paired R415 force leads away from R9670 Kelvin wiring. The [kit list](Kit.csv) counts one lead pair and one normally closed TS415 contact per station. Power owns R415. Fit TS415 against the load body and interrupt the existing thermal chain between TS414 and TS503. Check the temperature, insulation, clearance, DC current, lead inductance and the response time of the mounted assembly. An open loop withdraws permission. Only verified interruption can clear a stuck power switch.
 
 ## Chain, cap and return faults
 

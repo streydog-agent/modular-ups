@@ -207,7 +207,7 @@ for entry in rows(ROOT/"docs"/"relay-pairs.csv"):
         off = "wired veto"
     if index in ("675","681"):
         off = "no edges"
-    note={"AUX_HOLD":"MCU auxiliary hold only","JOIN_REQ":"Output resistor switch",
+    note={"TEST_REQ":"Enrollment pulse only, R97702 open","AUX_HOLD":"MCU auxiliary hold only","JOIN_REQ":"Output resistor switch",
           "PRE_REQ":"Local resistor switch","K_OUT_REQ":"Output relay",
           "MAIN_REQ":"Input relay","SNS_HI":"R9670 Kelvin positive",
           "SNS_LO":"R9670 Kelvin negative","OUT_KP":"R502 Kelvin positive",

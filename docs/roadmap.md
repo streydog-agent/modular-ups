@@ -47,6 +47,7 @@ Bound pack and converter stress. Demonstrate dead-bus startup, one regulator, lo
 | [C1 · #111](https://github.com/streydog-agent/modular-ups/issues/111) | Finalize the Power schematic and phase protection | B8 |
 | [C2 · #112](https://github.com/streydog-agent/modular-ups/issues/112) | Finalize Control and local bias with one STM32 and one FPGA | B8 |
 | [C3 · #113](https://github.com/streydog-agent/modular-ups/issues/113) | Finalize identical station wiring, clock seam, end key and return proof | B8 |
+| [C1–C3 · #146](https://github.com/streydog-agent/modular-ups/issues/146) | [Qualify one load step](characterization.md), retained charge, ADC uncertainty and failed-on withdrawal | C1, C2, C3 |
 | [C4 · #114](https://github.com/streydog-agent/modular-ups/issues/114) | [One-sheet inverter frozen at 7079565](../electronics/Inverter/README.md#schematic-freeze). Track verification in #138–141, #144 and #145 | B8 |
 | [C5 · #115](https://github.com/streydog-agent/modular-ups/issues/115) | Bind station CAN, SPI grants and FPGA expiry to the new pins | C1, C2, C3, C4 |
 | [C6 · #116](https://github.com/streydog-agent/modular-ups/issues/116) | Freeze the reviewed schematic set and release a single layout input | C5 |

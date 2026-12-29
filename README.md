@@ -2,7 +2,7 @@
 
 ## Two-relay study
 
-**[Architecture and startup](docs/relay-450.md)** · **[Inspect the two resistor paths](electronics/Power/Limits.md)** · **[Signed current and ripple](firmware/controls/ripple/README.md)**. On `study/relay-450` a pair of relays carries the battery and output currents. The second resistor path lets each follower equalize with a running bus before its output contact closes. Both boards are schematic drafts. Review is paused before layout.
+**[Automatic battery characterization](docs/characterization.md)** · **[Two-relay architecture](docs/relay-450.md)** · **[Signed current and ripple](firmware/controls/ripple/README.md)**. Each station has a switched load for one short step during enrollment. A successful step preserves capacitor charge. Actual board layout, ADC integration and the thermal and battery limits remain open. Pause at schematic review.
 
 **[Inverter simplification](electronics/Inverter/Simplification.md) · [Schematics](electronics/drawings/README.md) · [Review #137](https://github.com/streydog-agent/modular-ups/issues/137) · [Roadmap](docs/roadmap.md) · [Handoff](docs/handoff.md) · [Engineering rules](AGENTS.md#current-priority)**
 
@@ -22,9 +22,9 @@ Three identical stations each contain Power and Control, one MCU and one FPGA. E
 
 ## Distributed schematics
 
-[**Browse all 51 sheets**](electronics/drawings/README.md) · [Power](electronics/drawings/Power-Schematic.pdf) · [Control](electronics/drawings/Control-Schematic.pdf) · [Interconnect](electronics/drawings/Interconnect-Schematic.pdf) · [Inverter](electronics/drawings/Inverter-Schematic.pdf)
+[**Browse all 52 sheets**](electronics/drawings/README.md) · [Power](electronics/drawings/Power-Schematic.pdf) · [Control](electronics/drawings/Control-Schematic.pdf) · [Interconnect](electronics/drawings/Interconnect-Schematic.pdf) · [Inverter](electronics/drawings/Inverter-Schematic.pdf)
 
-Start with [Power page 6](electronics/drawings/Power-Schematic.pdf#page=6) and [Control page 14](electronics/drawings/Control-Schematic.pdf#page=14), follow [the trunk on page 9](electronics/drawings/Interconnect-Schematic.pdf#page=9) and open [the one-sheet inverter](electronics/drawings/Inverter-Schematic.pdf). Earlier harnesses, layouts and firmware are incompatible. Preserve the physical inhibits.
+Start on [Power page 3](electronics/drawings/Power-Schematic.pdf#page=3), follow [Control page 20](electronics/drawings/Control-Schematic.pdf#page=20) and [the thermal chain on page 6](electronics/drawings/Interconnect-Schematic.pdf#page=6). The [one-sheet inverter](electronics/drawings/Inverter-Schematic.pdf) stays frozen. Earlier harnesses, layouts and firmware are incompatible. Preserve the physical inhibits.
 
 <details>
 <summary>Earlier centralized power, startup and board references</summary>

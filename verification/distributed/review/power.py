@@ -27,11 +27,15 @@ def audit():
     assert not parts.keys() & {"D503", "D504", "D507", "K502"}
     assert {k for k in parts if k.startswith("K")} == {"K402", "K501"}
     assert {r["Ref"] for r in read(power+"Population.csv") if r["Population"] == "DNP"} == {
-        "JP401", "R97700", "R97701", "R90188", "R90190", "R90198"}
+        "JP401", "R97700", "R97701", "R97702", "R90188", "R90190", "R90198"}
     # Follow both contact bypasses using the drain and source pins, not labels
     # on a symbol body. The second pair shares the export current shunt.
     for ref, terminals, nodes in (
         ("R9670", (1,3), ("PORT_P","BAT_F")),
+        ("R415", (1,2), ("L_IN","TEST_D")),
+        ("Q415", (5,4,1), ("TEST_D","TEST_G","PGND")),
+        ("R97702", (1,2), ("TEST_REQ","TEST_IN")),
+        ("U415", (1,4,5,6), ("V12_LOCAL","PGND","PGND","TEST_IN")),
         ("K402", (3,4), ("BAT_F","LV_IN")),
         ("Q90007", (5,1), ("BAT_F","A_SRC")),
         ("Q90008", (1,5), ("A_SRC","PRE_R")),
@@ -50,7 +54,7 @@ def audit():
         assert tuple(pins[ref,p] for p in terminals) == nodes, ref
     expected = read("docs/relay-pairs.csv")
     actual = read(wires+"Pairs.csv")
-    assert len(expected) == len(actual) == 30
+    assert len(expected) == len(actual) == 31
     assert [{k:r[k] for k in expected[0]} for r in actual] == expected
     c = {r["pad"]:r["net"] for r in read(control+"MCU.csv")}
     for pad, name in dict(PA0="VLV_A", PA1="VHV_A", PA2="VBUS_A", PC1="VRAW_A_IN",
@@ -74,7 +78,7 @@ def audit():
     lsb = 3.3/4096/(20*0.005)
     counts = 0.250/res/lsb
     assert 0 < counts < 0.2 and 0.005*res > 0.250
-    print(f"Contact bypasses, supply legs, 30 pairs and {len(trials)} RC cases agree.")
+    print(f"Contact bypasses, pulse load, supply legs, 31 pairs and {len(trials)} RC cases agree.")
     print(f"250 mV across {res:g} ohms gives {counts:.3f} ideal ADC count. "
           "Current alone cannot demonstrate match. HOLD.")
 

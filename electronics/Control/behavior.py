@@ -98,11 +98,11 @@ def parse_logic(board, include_field=False):
             ff.append(tuple(pins[i] for i in (6,2,1,7,5,3)))
         elif r=="R8223":
             comb("and",1,2)
-        elif r in ("R1801","R1405"):
+        elif r in ("R1801","R1405","R1962"):
             comb("and",1,2)
     gates.append(("nor",tuple(stops),"STOP_N"))
     assert all(pre==V for _,_,_,pre,_,_ in ff)
-    assert len(stops)==6 and len(ff)==(24 if include_field else 12)
+    assert len(stops)==6 and len(ff)==(28 if include_field else 16)
     assert len({out for _,_,out in gates})==len(gates)
     return gates,ff
 
@@ -249,8 +249,8 @@ class Trial:
         self.check("PERMIT COMMAND_GOOD","PRE_REQ MAIN_REQ JOIN_REQ K_OUT_REQ LOAD_DRIVE")
         return self
 
-    def contact(self):
-        self.pair()
+    def local_pickup(self,test=False):
+        self.pair().step(TEST_MODE=test)
         if self.pilot:
             self.step(K_OUT_CMD=True).check(low="K_OUT_REQ")
             self.step(OUT_MATCH=True).check("K_OUT_REQ","MAIN_REQ PRE_REQ JOIN_REQ")
@@ -262,6 +262,13 @@ class Trial:
         self.step(LV_MATCH=True).check("MAIN_REQ PRE_REQ","BOTH_READY")
         self.step(MAIN_VERIFIED=True).step(PRE_CMD=False)
         self.check("MAIN_READY","PRE_REQ")
+        assert self["K_OUT_REQ"]==self.pilot
+        return self
+
+    def contact(self):
+        return self.local_pickup().finish()
+
+    def finish(self):
         if not self.pilot:
             self.step(JOIN_CMD=True).check("JOIN_REQ","K_OUT_REQ")
             self.step(K_OUT_CMD=True).check(low="K_OUT_REQ")
@@ -279,7 +286,7 @@ class Trial:
 
 
 off="ARMED LIVE MR_OK KEY_HW CLK_DE UVLO_D LOAD_DRIVE PERMIT " \
-    "PRE_REQ MAIN_REQ JOIN_REQ K_OUT_REQ PWM_DRV EN_PWM CMD_DIG"
+    "PRE_REQ MAIN_REQ JOIN_REQ K_OUT_REQ PWM_DRV EN_PWM CMD_DIG TEST_REQ"
 
 
 def exercise(board):
@@ -378,3 +385,74 @@ def exercise(board):
     f.check("PROGRESS_OK FAN_ALIVE",off)
     count+=1
     print(f"{count} settled-state and expiry cases passed on native logic")
+
+
+def pulse_trials(board):
+    count=0
+    timer=next(t for t in timers(board) if t.output=="TEST_WINDOW")
+    assert timer.ref=="U1961" and timer.once and abs(timer.us-100925.44)<.001
+    def trial(pilot=False,key=False):
+        return Trial(board,key,bridge=True,run=True,pilot=pilot)
+    def progress(f,dt):
+        # Positive witnesses only, no asserted permission is injected here.
+        f.step(dt,FPGA_SAFE_KICK=False,FAN_TACH=False)
+        f.step(FPGA_SAFE_KICK=True,FAN_TACH=True)
+    def until(f,end):
+        while end>f.now:
+            progress(f,min(200,end-f.now))
+            f.check("MAIN_REQ MR_OK","JOIN_REQ PRE_REQ PWM_DRV EN_PWM LOAD_DRIVE")
+            assert f["K_OUT_REQ"]==f.pilot
+    for key,pilot in ((True,False),(False,True),(False,False),(True,True)):
+        f=trial(pilot,key).local_pickup(True)
+        f.check("MAIN_READY TEST_STROKE TEST_SAFE","NORMAL_PERMIT TEST_REQ")
+        f.step(TEST_FIRE=True)
+        f.check("FIRED TEST_CAPTURE TEST_REQ","JOIN_REQ PRE_REQ EN_PWM PULSE_DONE")
+        until(f,timer.us-1)
+        f.check("TEST_REQ MAIN_REQ","PULSE_DONE")
+        until(f,timer.us+1)
+        f.check("MAIN_READY PULSE_DONE","TEST_REQ NORMAL_PERMIT TEST_WINDOW")
+        # Physical expiry keeps K402 and pilot K501 closed. Even a request
+        # during recovery cannot start the inverter or either ramp.
+        deepcopy(f).step(PWM_REQ=True,PWM_GATE=True,LOAD_REQUEST=True,JOIN_CMD=True,PRE_CMD=True).check(
+            "MAIN_READY","LOAD_DRIVE EN_PWM PRE_REQ JOIN_REQ TEST_REQ")
+        deepcopy(f).step(TEST_FIRE=False).step(TEST_FIRE=True).check(low="TEST_REQ TEST_WINDOW")
+        f.step(TEST_FIRE=False,TEST_MODE=False).check("NORMAL_PERMIT","TEST_REQ")
+        f.finish().step(PWM_REQ=True).step(PWM_GATE=True).step(CMD_PWM=True)
+        f.check("MAIN_REQ K_OUT_REQ EN_PWM CMD_DIG","TEST_REQ PRE_REQ JOIN_REQ")
+        count+=1
+
+    for key in ("TEST_FIRE","TEST_MODE"):
+        trial().early().step(**{key:True}).step(AUX_ARM=True).check(low=off)
+        count+=1
+    for pilot in (True,False):
+        base=trial(pilot).local_pickup(True)
+        if not pilot:
+            deepcopy(base).step(JOIN_CMD=True,OUT_MATCH=True,K_OUT_CMD=True).check(low="JOIN_REQ K_OUT_REQ")
+        bad_high="PRE_CMD JOIN_CMD PWM_GATE PWM_REQ LOAD_REQUEST FAST_TRIP BR_PEAK MAIN_PEAK INPUT_LOSS BR_REVERSE MAIN_REVERSE"
+        bad_low="TEST_MODE LV_MATCH MAIN_VERIFIED COMP_OK RET_OK SEQUENCE_OK NRST EXT_OK RAILS_OK CK_DONE CMD_OK LEG_OK"
+        if pilot:
+            bad_low+=" OUT_MATCH OUT_VERIFIED K_OUT_CMD PILOT_OK"
+        else:
+            bad_low+=" MEMBER_OK"
+        for name in (bad_low+" "+bad_high).split():
+            bad=name in bad_high.split()
+            for started in (False,True):
+                f=deepcopy(base)
+                if started:
+                    f.step(TEST_FIRE=True).check("TEST_REQ")
+                f.step(**{name:bad}).step(TEST_FIRE=True)
+                f.check(low="TEST_REQ JOIN_REQ PRE_REQ PWM_DRV LOAD_DRIVE")
+                f.step(**{name:not bad}).step(TEST_FIRE=False).step(TEST_FIRE=True)
+                f.check(low="PULSE_DONE TEST_REQ NORMAL_PERMIT")
+                count+=1
+        f=deepcopy(base).step(TEST_FIRE=True)
+        f.stuck_en=True
+        f.step().check("EN_PWM","TEST_REQ")
+        f.stuck_en=False
+        f.step().check(low="TEST_REQ")
+        f=deepcopy(base).step(TEST_FIRE=True)
+        f.step(TEST_FIRE=False).step(TEST_FIRE=True).check(low="TEST_REQ")
+        until(f,timer.us+1)
+        f.step(TEST_FIRE=False,TEST_MODE=False).check(low="TEST_REQ NORMAL_PERMIT PULSE_DONE")
+        count+=2
+    print(f"{count} enrollment cases passed on native logic")

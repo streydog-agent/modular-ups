@@ -99,7 +99,7 @@ def acquisition():
           "The FPGA separately checks both role wires.", "Role changes require a new cold start.")
     invert(1860,("JOIN_CMD","NO_JOIN"),("CMD_PWM","PA8_LOW"),("EN_PWM","EN_LOW"),
            ("PWM_GATE","NO_GATE"),("PWM_REQ","NO_REQUEST"),("PRE_CMD","NO_PRE"))
-    veto(1861,"NO_JOIN NO_PRE PA8_LOW NO_GATE EN_LOW NO_REQUEST BR_CLEAR LOAD_IDLE","COLD_N")
+    veto(1861,"NO_JOIN NO_PRE PA8_LOW NO_GATE EN_LOW NO_REQUEST BR_CLEAR COLD_IDLE","COLD_N")
     two(1862,("COLD_PROOF","UNUSED_STROKE","COLD_D"),("LIVE","AUX_ARM","AUX_EN"),
         ("RX_DUE","DRIVE_HELD","LOCK_DUE_OK"),("CLK_TX_S","UVLO_D","SYNC_GATE"))
     dual(1852,("CLR_OK","COLD_D","AUX_ARM","ARMED",X),
@@ -124,7 +124,7 @@ def acquisition():
     veto(1880,"CLK_RST_N NRST CK_PROGRAM_N CK_DONE CK_INIT_N STOP_N PROGRESS_OK SEQUENCE_OK","CONFIG_N")
     veto(1881,"RAILS_OK PORT_LOCKED PROOF_OK FLOW_OK FAN_ALIVE FAULT_N EXT_OK RET_OK","SUPPLY_N")
     invert(1882,("CONFIG_N","CONFIG_OK"),("SUPPLY_N","SUPPLY_OK"),("COLD_N","COLD_PROOF"),
-           ("ORDER_N","ORDER_OK"))
+           ("ORDER_N","ORDER_OK"),("TEST_SAFE_N","TEST_SAFE"))
     triples(1883,("CONFIG_OK","SUPPLY_OK","LEG_VALID","EARLY_HW"),
             ("PERMIT","INTERLOCK_OK","FIRST_OK","LOAD_SAFE"),
             ("LOAD_SAFE","KEY_HW","LOAD_REQUEST","LOAD_DRIVE"))
@@ -174,7 +174,7 @@ def timing():
     triples(1914,("RX_STAGE","BIAS_OK","UVLO_CMD","UVLO_D"),
             ("CLOCK_LOCK","CHAIN_HW","UVLO_D","CLOCK_READY"),
             ("LOCK_DELAY","CLOCK_ARM","ENROLLED","RX_AUTH"))
-    triples(1916,("PERMIT","NO_PRE","NO_JOIN","NO_RAMP"),
+    triples(1916,("NORMAL_PERMIT","NO_PRE","NO_JOIN","NO_RAMP"),
             ("COMMAND_GOOD","CLOCK_READY","HARD_OK","OPERATING"),
             ("STOP_N","LIVE","OPERATING","PERMIT"))
     tp(1911,"CHAIN_HW")
@@ -187,6 +187,7 @@ def interlocks():
     acquisition()
     timing()
     actuator()
+    enrollment()
     final_stage()
 
 
@@ -200,10 +201,10 @@ def actuator():
         res(j,"4K7",sig,G)
     triples(1921,("NO_GATE","NO_REQUEST","PA8_LOW","IDLE_LOW"),
             ("IDLE_LOW","NO_JOIN","PRE_CMD","PRE_ONLY"),
-            ("PRE_ONLY","EN_LOW","PERMIT","PRE_REQ"))
+            ("PRE_ONLY","EN_LOW","PRE_PERMIT","PRE_REQ"))
     triples(1922,("MAIN_CMD","LV_MATCH","MAIN_SAFE","MAIN_REQ"),
             ("MAIN_REQ","MAIN_VERIFIED","PERMIT","MAIN_READY"),
-            ("MEMBER_HELD","MAIN_READY","NO_PRE","JOIN_ARM"))
+            ("MEMBER_HELD","MAIN_READY","JOIN_PERMIT","JOIN_ARM"))
     triples(1923,("JOIN_ARM","JOIN_CMD","IDLE_OK","JOIN_REQ"),
             ("K_OUT_CMD","OUT_MATCH","OUT_SAFE","K_OUT_REQ"),
             ("K_OUT_REQ","OUT_VERIFIED","MAIN_READY","BOTH_READY"))
@@ -221,6 +222,50 @@ def actuator():
     res(8620,"10K","FIRST_OK",G)
     for n,sig in enumerate(("PERMIT","PRE_REQ","MAIN_REQ","JOIN_REQ","K_OUT_REQ","FIRST_OK"),1952):
         tp(n,sig)
+
+def enrollment():
+    sheet("Pulse","Battery enrollment   /   one local load pulse",
+          "D0 prepare, D1 fire, D2 release after measured recovery    •    Keep K402 and cold pilot K501 up    •    Block JOIN, PWM and load until release")
+    block("01    One test per cold reset", "D0 blocks run until a qualified trailing edge.",
+          "The first fire edge consumes the only attempt.", "U1961 rising, single pulse. Check SET faults.")
+    for i,sig in enumerate(("TEST_MODE","TEST_FIRE")):
+        res(1960+i,"4K7",sig,G)
+    dual(1960,stage("TEST_MODE","NOT_TEST","TEST_STROKE"),
+         stage("TEST_FIRE","NOT_FIRED","FIRED"))
+    timer(1961,"FIRED","TEST_WINDOW",5,"154K",once=True)
+    tp(1960,"TEST_MODE")
+    tp(1961,"TEST_FIRE")
+    tp(1962,"TEST_WINDOW")
+    block("02    Local mains, pilot held", "Pilot requires K501 and OUT_VERIFIED.",
+          "Followers leave K501 open until release.", "U1882 inverts the eight-input veto.")
+    invert(1963,("TEST_MODE","NO_MODE"),("TEST_FIRE","NO_FIRE"),
+           ("TEST_WINDOW","WINDOW_N"),("K_OUT_REQ","NO_OUT_PIN"),
+           ("PRE_REQ","NO_PRE_PIN"),("JOIN_REQ","NO_JOIN_PIN"))
+    triples(1964,("NORMAL_UNLOCK","NO_MODE","PERMIT","NORMAL_READY"),
+            ("NORMAL_READY","NO_FIRE","WINDOW_N","NORMAL_PERMIT"),
+            ("PILOT_HELD","K_OUT_REQ","OUT_VERIFIED","PILOT_LOCAL"))
+    veto(1965,"OUTPUT_OK MAIN_READY PINS_IDLE NO_PRE NO_JOIN IDLE_OK TEST_MODE LOAD_IDLE","TEST_SAFE_N")
+    two(1966,("PERMIT","NOT_FIRED","PRE_PERMIT"),("NORMAL_PERMIT","NO_PRE","JOIN_PERMIT"),
+        ("TEST_SAFE","TEST_FIRE","PULSE_ENABLE"),("MEMBER_HELD","NO_OUT_PIN","FOLLOW_LOCAL"))
+    block("03    Asynchronous withdrawal", "An interrupted pulse cannot resume.",
+          "No release on elapsed time alone.", "Power R97702 must remain open.")
+    # The accepted pulse is asynchronously cleared if interrupted. Its
+    # surviving state is sampled only at the physical timer falling edge.
+    dual(1962,("PULSE_ENABLE","FIRED","TEST_WINDOW","TEST_CAPTURE",X),
+         ("CLK_RST_N","TEST_CAPTURE","WINDOW_N","PULSE_DONE",X))
+    and3(1967,"PULSE_ENABLE","TEST_WINDOW","TEST_CAPTURE","TEST_DRIVE")
+    two(1968,("ORDINARY","PULSE_DONE","NORMAL_UNLOCK"),
+        ("PILOT_LOCAL","FOLLOW_LOCAL","OUTPUT_OK"),op="32")
+    triples(1969,("NO_PRE_PIN","NO_JOIN_PIN","TEST_STROKE","PINS_IDLE"),
+            ("NOT_TEST","NOT_FIRED","PERMIT","ORDINARY"),
+            ("NO_FIRE","NO_MODE","LOAD_IDLE","COLD_IDLE"))
+    res(1962,"330R","TEST_DRIVE","TEST_REQ")
+    res(1963,"10K","TEST_REQ",G)
+    power(7636)
+    tp(1963,"TEST_DRIVE")
+    tp(1964,"TEST_REQ")
+    tp(1965,"PULSE_DONE")
+
 
 def final_stage():
     sheet("Lock","Clock capture and deadline",

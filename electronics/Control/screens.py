@@ -86,6 +86,9 @@ def costed_rails(b):
     add(I,"Clock active trial",162,4.5)
     add(I,"C1 proof, voltage windows and optocoupler",30,13)
     add(I,"Open probes",.5)
+    driver_mA=c1_draw("V12_LOCAL test driver","High")
+    assert 0<driver_mA<=5
+    add(W,"U415 bias and gate pull-down stress",driver_mA)
     budget=[[a,z,f"{i:.3f}",f"{j:.3f}","HOLD"] for a,z,i,j in items]
     ledger=[]
     v={S:5.061708,V:3.380588,"V10_AUX":10.739489,I:5.29}
@@ -120,6 +123,7 @@ def costed_rails(b):
             # One K402 and one K501 on the same 12 V feed, no other C1 coils.
             power=0 if stage in ("probe","fan_start") else c1_draw(
                 "V12_LOCAL coils "+("-25" if stage in ("cold","overlap_fault") else "85" if stage=="warm" else "23")+" C","High")
+            power+=12.51*driver_mA/1000
             extra=1.1
             total=links+low+gate+fan+power+extra
             assert low/10.84<2 and links/10.84<1

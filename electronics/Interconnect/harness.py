@@ -145,7 +145,7 @@ def cable(net,gauge,mm,group="paired",count=1,note=""):
 
 def board_pairs():
     pairs=[(pad,t) for pad,t in tables["Power"].items() if t["Owner"]=="C2"]
-    assert len(pairs)==30
+    assert len(pairs)==31
     for i,(pad,t) in enumerate(pairs):
         if not i%24:
             sheet("Bridge"+str(i//24+1),"Power and Control   /   dedicated wire pairs",
@@ -263,8 +263,10 @@ def start():
     item("Pilot token","C3-PILOT","One physical S02 token in the assembled kit",group="Kit")
     block("Resistor thermal loop","Normally closed switches in series.",
           "Loss of the loop drops FAULT_N.", "A slow case switch cannot clear a short.")
-    for n,a,b in [(414,"TH2","COOL_A"),(503,"COOL_A","COOL_B"),(504,"COOL_B","TH3")]:
+    for n,a,b in [(414,"TH2","COOL_TEST"),(415,"COOL_TEST","COOL_A"),
+                  (503,"COOL_A","COOL_B"),(504,"COOL_B","TH3")]:
         cutoff(n,a,b,"R"+str(n)+"   /   NC")
+    item("Pair R415","C3-RH050-PAIR","Pulse load to Power, short paired 18 AWG leads, 90 mm each, verify heat and inductance")
     for n in (414,503,504):
         item(f"Pair R{n}","C3-RH025-PAIR","Chassis resistor lead pair to Power, two 20 AWG leads, 90 mm each")
 
@@ -313,7 +315,7 @@ def controls():
     nodes=["LOCAL_NC","TH1","TH2","TH3","TH4","TH5","FAULT_N"]
     for j,s in enumerate(["F501","F1101",None,"Spreader","C502","P2 socket"]):
         if s is None:
-            continue  # TH2 to TH3 is the three-resistor thermal chain.
+            continue  # TH2 to TH3 is the four-resistor thermal chain.
         cutoff(9410+j,nodes[j],nodes[j+1],s+"   /   NC")
     c(7601,"FAULT_N","TS9415.2")
     item("Thermal clips","C3-THERM-FIX","Independent dielectric case clamp, steel keeper and insulation",8)

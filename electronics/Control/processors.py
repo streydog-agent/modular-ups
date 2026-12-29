@@ -147,17 +147,17 @@ fpga = list(csv.DictReader(io.StringIO("""pin,name,bank,dual,net,direction
 75,PR2A,1,-,K2_NO,input
 76,PT17D,0,DONE,CK_DONE,output
 77,PT17C,0,INITN,CK_INIT_N,output
-78,PT16C,0,-,NC,no_connect
+78,PT16C,0,-,TEST_MODE,output
 79,GND,-,-,PGND,power_in
 80,VCCIO0,0,-,V3V3_LOCAL,power_in
 81,PT15D,0,PROGRAMN,CK_PROGRAM_N,input
 82,PT15C,0,JTAGENB,CK_JTAGEN,input
-83,PT15B,0,-,NC,no_connect
+83,PT15B,0,-,TEST_FIRE,output
 84,PT15A,0,-,LINK_OK,input
 85,PT12D,0,SDA/PCLKC0_0,NC,no_connect
 86,PT12C,0,SCL/PCLKT0_0,NC,no_connect
 87,PT12B,0,PCLKC0_1,CMD_PWM,input
-88,PT12A,0,PCLKT0_1,NC,no_connect
+88,PT12A,0,PCLKT0_1,TEST_REQ,input
 89,NC,-,-,NC,no_connect
 90,PT11D,0,TMS,CK_TMS,input
 91,PT11C,0,TCK,CK_TCK,input
@@ -246,7 +246,7 @@ def processors():
         res(n,"1K" if n==8301 else "4K7",sig,V)
     res(8300,"4K7","CK_TCK",G)
     block("03    Configuration and sequence observation", "Mask all commands on either configuration fault.",
-          "Confirm all four power outputs start low.", "PC0 and PC3 consent must expire on any loss.")
+          "Confirm relay and test outputs start low.", "PC0 and PC3 consent must expire on any loss.")
     power(7635)
     for n,sig in [(8310,"CK_TMS"),(8311,"CK_TCK"),(8312,"CK_TDI"),(8313,"CK_TDO"),
                   (8317,"CK_PROGRAM_N"),(8318,"CK_DONE"),(8319,"CK_INIT_N"),(1316,"CLK_RST_N"),

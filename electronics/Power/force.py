@@ -18,8 +18,8 @@ def g9(n, a, b, sink):
 
 
 def local():
-    sheet("Input", "Battery connection  /  limited first charge",
-          "Keep PWM off. Bring up only local storage for followers. The pilot may include a verified cold bus through K501. JP401 stays open.",
+    sheet("Input", "Battery connection  /  precharge and pulse load",
+          "Test after K402 pickup. Both precharges, inverter and bridge off. Only the pilot holds K501 from dead closure. JP401 and R97702 stay open.",
           "BAT_F    →    L_IN")
     group("01    Input relay", "K402 bypasses the resistor path.",
           "Renew the voltage match through pickup.", "Paired pins are one blade per side.",
@@ -33,17 +33,40 @@ def local():
     bsc(90007, "A_SRC", "BAT_F", "A_G1")
     bsc(90008, "A_SRC", "PRE_R", "A_G2")
     chassis(414, 22, "PRE_R", "LV_IN")
-    group("03    Winding reservoir", "Local bypass serves both phases.",
-          "Prove hot ESR, ripple and seat dimensions.", "No force lead to Control.")
+    group("03    Bypass and clamps", "Local bypass serves both phases.",
+          "D501 catches negative winding swing.",
+          "D506 is the separate positive TVS trial.",
+          "Check both anodes, surge and recovery.")
     c(551, "2u2 100V", "L_IN", G, "C1210C225K1RACTU", "1210")
     cp(552, "L_IN")
     cp(553, "L_IN")
-    group("04    Bidirectional stress", "D501 catches negative winding swing.",
-          "D506 is the separate positive TVS trial.", "Connect both anodes. Prove surge and recovery.")
     add("D501", "STPS30100ST", "STPS30100ST", "PowerCard:TO-220-3_Horizontal_Bonded",
         "DualAnode", "A K A", [G, "L_IN", G])
     add("D506", "LDP01-35AY", "LDP01-35AY", SOT + "TO-263-2",
         "DualTVS", "A K A", [G, "L_IN", G])
+
+    group("04    Timed test command", "Control times one pulse. No hot K501 close.",
+          "R97702 breaks the request at the receiver.",
+          "R419 pulls IN+ low. IN− stays at PGND.",
+          "Check 12 V ramp and unpowered pin states.")
+    port(7836)
+    block(97702, "TEST_REQ", "TEST_IN", "Physical inhibit for battery test pulse")
+    r(419, "10k", "TEST_IN", G)
+    ic(415, "UCC27511ADBVR", SOT + "SOT-23-6", "*VDD >OUTH >OUTL *GND IN- IN+",
+       ["V12_LOCAL", "TEST_RISE", "TEST_FALL", G, G, "TEST_IN"])
+    bypass(415, "V12_LOCAL")
+    c(416, "1u 50V", "V12_LOCAL", G, "C1206C105K5RACTU", "1206")
+    r(416, "47R", "TEST_RISE", "TEST_G")
+    r(417, "10R", "TEST_FALL", "TEST_G")
+    r(418, "10k", "TEST_G", G)
+    group("05    Pack pulse load", "R415 is chassis mounted with TS415.",
+          "D415 limits drain transients at Q415.",
+          "Measure the step at R9670 and BAT_F.",
+          "A stuck switch needs physical interruption.")
+    add("R415", "5R6 50W 1%", "RH0505R600FE02", "C1:RH025_Wire", "R", "1 2", ["L_IN", "TEST_D"],
+        "Chassis pulse load. Lead pads only. TS415 on resistor body. Verify mounting and pulse curve.", "CHASSIS")
+    bsc(415, G, "TEST_D", "TEST_G")
+    add("D415", "SMBJ48A", "SMBJ48A-E3/52", DIO + "D_SMB", "TVS", "K A", ["TEST_D", G])
 
 
 def export():

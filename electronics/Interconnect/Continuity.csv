@@ -168,6 +168,11 @@ S01,closed output,joined,K501 through R502 and both fuses,HOLD
 S01,open input,separate,No permanent copper bypass around K402,HOLD
 S01,closed input,joined,K402 downstream of battery shunt,HOLD
 S01,DNP block,separate,Physical inhibit stays open,HOLD
+S01,load behind JP401,separate,No bypass around physical cut,HOLD
+S01,pulse request,joined,Dedicated 3.3 V request,HOLD
+S01,pulse inhibit,separate,R97702 remains open,HOLD
+S01,thermal chain,joined,All nine thermal contacts closed,HOLD
+S01,load heat,separate,R415 thermal contact interrupts FAULT_N,HOLD
 S01,start released,separate,Control power request released,HOLD
 S01,start pressed,joined,Momentary START to PGND,HOLD
 S01,wake alone,separate,Actuating START cannot directly close K402,HOLD
@@ -182,6 +187,11 @@ S02,closed output,joined,K501 through R502 and both fuses,HOLD
 S02,open input,separate,No permanent copper bypass around K402,HOLD
 S02,closed input,joined,K402 downstream of battery shunt,HOLD
 S02,DNP block,separate,Physical inhibit stays open,HOLD
+S02,load behind JP401,separate,No bypass around physical cut,HOLD
+S02,pulse request,joined,Dedicated 3.3 V request,HOLD
+S02,pulse inhibit,separate,R97702 remains open,HOLD
+S02,thermal chain,joined,All nine thermal contacts closed,HOLD
+S02,load heat,separate,R415 thermal contact interrupts FAULT_N,HOLD
 S02,start released,separate,Control power request released,HOLD
 S02,start pressed,joined,Momentary START to PGND,HOLD
 S02,wake alone,separate,Actuating START cannot directly close K402,HOLD
@@ -196,6 +206,11 @@ S03,closed output,joined,K501 through R502 and both fuses,HOLD
 S03,open input,separate,No permanent copper bypass around K402,HOLD
 S03,closed input,joined,K402 downstream of battery shunt,HOLD
 S03,DNP block,separate,Physical inhibit stays open,HOLD
+S03,load behind JP401,separate,No bypass around physical cut,HOLD
+S03,pulse request,joined,Dedicated 3.3 V request,HOLD
+S03,pulse inhibit,separate,R97702 remains open,HOLD
+S03,thermal chain,joined,All nine thermal contacts closed,HOLD
+S03,load heat,separate,R415 thermal contact interrupts FAULT_N,HOLD
 S03,start released,separate,Control power request released,HOLD
 S03,start pressed,joined,Momentary START to PGND,HOLD
 S03,wake alone,separate,Actuating START cannot directly close K402,HOLD

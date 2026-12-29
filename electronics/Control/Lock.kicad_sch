@@ -146,7 +146,7 @@
 (pin output line (at 19.05 -6.35 180)(length 5.08)(name "Q"(effects(font(size 1.22 1.22))))(number "5"(effects(font(size 1.02 1.02)))))
 ))
 )
-(text "20    /    Clock capture and deadline"(exclude_from_sim no)(at 18 19 0)(effects(font(size 3.3 3.3)(bold yes)(color 19 55 80 1))(justify left))(uuid "33cc6b86-02fc-59ad-9456-73f9ea06527f"))
+(text "21    /    Clock capture and deadline"(exclude_from_sim no)(at 18 19 0)(effects(font(size 3.3 3.3)(bold yes)(color 19 55 80 1))(justify left))(uuid "33cc6b86-02fc-59ad-9456-73f9ea06527f"))
 (text "Start window begins at BR_CLEAR    •    A distinct, shorter receive deadline starts on CLOCK_ARM    •    No autonomous re-entry"(exclude_from_sim no)(at 18 27 0)(effects(font(size 1.65 1.65)(color 19 55 80 1))(justify left))(uuid "ef6a9050-6946-5316-b226-d5719048fcd9"))
 (text "CONTROL   /   C2      HOLD"(exclude_from_sim no)(at 482 19 0)(effects(font(size 1.8 1.8)(bold yes)(color 13 112 106 1))(justify left))(uuid "80036b24-830b-5eaa-b638-0d7f7a463265"))
 (polyline(pts(xy 18 33)(xy 575 33))(stroke(width 0.28)(type default)(color 77 143 156 1))(fill(type none))(uuid "9f825f0a-4d63-55ce-bff8-b99bbe388205"))

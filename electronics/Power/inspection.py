@@ -6,7 +6,7 @@ import re
 
 from ports import HERE, ports
 
-DNP = {"JP401", "R97700", "R97701", "R90188", "R90190", "R90198"}
+DNP = {"JP401", "R97700", "R97701", "R97702", "R90188", "R90190", "R90198"}
 RETIRED = {"J552", "J553", "J589", "J578", "J579", "J580", "Q9671", "Q9672", "U9671", "J9671",
            "U307", "U308", "U409", "R501", "Q561", "Q562", "K90008", "U90095", "U90134"}
 
@@ -38,6 +38,17 @@ D8101 V12_LOCAL BYP_K
 D8102 V12_LOCAL OUT_K_LOW
 JP401 LV_IN L_IN
 R414 PRE_R LV_IN
+R97702 TEST_REQ TEST_IN
+R419 TEST_IN PGND
+U415 V12_LOCAL TEST_RISE TEST_FALL PGND PGND TEST_IN
+C415 V12_LOCAL PGND
+C416 V12_LOCAL PGND
+R416 TEST_RISE TEST_G
+R417 TEST_FALL TEST_G
+R418 TEST_G PGND
+R415 L_IN TEST_D
+Q415 PGND PGND PGND TEST_G TEST_D
+D415 TEST_D PGND
 R503 RES_HI RES_MID
 R504 RES_MID OUT_AN
 R90190 PRE_REQ A_EN
@@ -94,12 +105,17 @@ def critical(pins):
         n = 90202 + (10 if i >= 2 else 0) + 2*(i%2)
         assert pins[f"R{n}"] == {"1": stem+"_DRV", "2": node}
         assert pins[f"R{n+1}"] == {"1": node, "2": stem+"_SRC"}
-    for terminal, expected in (("PORT_P",{"R9670","J7840"}), ("OUT_F",{"R502","J7842"})):
+    for terminal, expected in (
+            ("TEST_REQ", {"J7836","R97702"}), ("TEST_IN", {"R97702","R419","U415"}),
+            ("TEST_D", {"R415","Q415","D415"}), ("TEST_G", {"Q415","R416","R417","R418"}),
+            ("PORT_P",{"R9670","J7840"}), ("OUT_F",{"R502","J7842"})):
         assert {ref for ref,p in pins.items() if terminal in p.values()} == expected
     for ref in ["C551", "C552", "C553"]:
         assert pins[ref] == {"1":"L_IN", "2":"PGND"}
     for pin, net in [("1", "CSA2_PROT"), ("2", "CSB2_PROT"), ("35", "CSB_PROT"), ("36", "CSA_PROT")]:
         assert pins["U501"][pin] == net
+    assert ports["J7846"]["Mate"] == "S9672.3"
+    assert ports["J7836"]["Mate"] == "Control.J7636.1"
     for ref, row in ports.items():
         assert pins[ref] == {"1": row["Net"]}, ref
     assert set(ports) == {k for k in pins if re.fullmatch(r"J\d+", k)}
@@ -114,6 +130,8 @@ def mutations(pins):
             adverse.append((ref, pin, "PGND" if net != "PGND" else "V3V3"))
     adverse.extend((r,"1","BROKEN") for r in sorted(ports))
     adverse += [
+        ("R415","1","BAT_F"), ("R415","1","LV_IN"), ("Q415","5","L_IN"),
+        ("D415","1","L_IN"), ("U415","6","TEST_REQ"), ("R97702","1","MAIN_REQ"),
         ("K402","3","LV_IN"),("K501","2","HV_LOCAL"),("Q90008","5","LV_IN"),
         ("Q90010","5","OUT_AN"),("R502","2","OUT_KN"),("R9670","4","SNS_HI"),
         ("R90190","1","JOIN_REQ"),("R90198","1","PRE_REQ"),("U312","3","DIV_3"),

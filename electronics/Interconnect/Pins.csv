@@ -59,6 +59,8 @@ Station,Bridge2,XPJ7834P1.1,L,BR_K_OUT_REQ,Boundary,K_OUT_REQ / Control.J7634.1,
 Station,Bridge2,XCJ7634P1.1,L,BR_K_OUT_REQ,Boundary,K_OUT_REQ / Power.J7834.1,HOLD
 Station,Bridge2,XPJ7835P1.1,L,BR_AUX_HOLD,Boundary,AUX_HOLD / Control.J7635.1,HOLD
 Station,Bridge2,XCJ7635P1.1,L,BR_AUX_HOLD,Boundary,AUX_HOLD / Power.J7835.1,HOLD
+Station,Bridge2,XPJ7836P1.1,L,BR_TEST_REQ,Boundary,TEST_REQ / Control.J7636.1,HOLD
+Station,Bridge2,XCJ7636P1.1,L,BR_TEST_REQ,Boundary,TEST_REQ / Power.J7836.1,HOLD
 Station,Battery,BT101.1,PLUS,POST_P,Boundary,"External, no pack entitlement",HOLD
 Station,Battery,BT101.2,MINUS,POST_N,Boundary,"External, no pack entitlement",HOLD
 Station,Battery,JAW1.1,POST,POST_P,C3-CLIP-P,Three independent contacts on one physical post,HOLD
@@ -162,7 +164,9 @@ Station,Start,S9685.3,NO,PILOT_OK,D2F-01L-D3,Pilot appointment,HOLD
 Station,Start,XCJ31200P1.1,L,MEMBER_OK,Boundary,MEMBER_OK / S9685.2,HOLD
 Station,Start,XCJ7650P1.1,L,PILOT_OK,Boundary,PILOT_OK / S9685.3,HOLD
 Station,Start,TS414.1,1,TH2,F20A08005ACFA06E,"Independent NC body trip, provisional temperature",HOLD
-Station,Start,TS414.2,2,COOL_A,F20A08005ACFA06E,"Independent NC body trip, provisional temperature",HOLD
+Station,Start,TS414.2,2,COOL_TEST,F20A08005ACFA06E,"Independent NC body trip, provisional temperature",HOLD
+Station,Start,TS415.1,1,COOL_TEST,F20A08005ACFA06E,"Independent NC body trip, provisional temperature",HOLD
+Station,Start,TS415.2,2,COOL_A,F20A08005ACFA06E,"Independent NC body trip, provisional temperature",HOLD
 Station,Start,TS503.1,1,COOL_A,F20A08005ACFA06E,"Independent NC body trip, provisional temperature",HOLD
 Station,Start,TS503.2,2,COOL_B,F20A08005ACFA06E,"Independent NC body trip, provisional temperature",HOLD
 Station,Start,TS504.1,1,COOL_B,F20A08005ACFA06E,"Independent NC body trip, provisional temperature",HOLD

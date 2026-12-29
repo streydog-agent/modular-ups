@@ -13,7 +13,7 @@ from station import build, mcu, fpga
 import draw
 import native
 from checks import guard, domains, mutations, peers
-from behavior import exercise, timers
+from behavior import exercise, pulse_trials, timers
 
 
 def record(name,head,lines,write):
@@ -148,6 +148,7 @@ def main():
         guard(board)
         mutations(board)
         exercise(board)
+        pulse_trials(board)
         peers(board,work)
         publish(board,mode.write)
         if mode.full:

@@ -493,7 +493,7 @@
 (wire(pts(xy 278.13 280.67)(xy 256.54 280.67))(stroke(width 0)(type default))(uuid "d666a228-8ca1-546b-a338-59979adb8856"))
 (global_label "BR_CLEAR"(shape bidirectional)(at 256.54 280.67 180)(effects(font(size 1.32 1.32))(justify right))(uuid "c574cff2-6a6a-5d14-91f5-ecbd696c8aa0"))
 (wire(pts(xy 278.13 165.1)(xy 264.16 165.1))(stroke(width 0)(type default))(uuid "cc432f4e-2f32-55f0-8883-55508f660594"))
-(global_label "LOAD_IDLE"(shape bidirectional)(at 264.16 165.1 180)(effects(font(size 1.32 1.32))(justify right))(uuid "c44ba355-33f5-532b-8817-4d98ddd9e7a2"))
+(global_label "COLD_IDLE"(shape bidirectional)(at 264.16 165.1 180)(effects(font(size 1.32 1.32))(justify right))(uuid "c44ba355-33f5-532b-8817-4d98ddd9e7a2"))
 (wire(pts(xy 278.13 195.58)(xy 264.16 195.58))(stroke(width 0)(type default))(uuid "b31396bc-6818-5fc5-8f7c-367adf3855ec"))
 (global_label "COLD_PROOF"(shape bidirectional)(at 264.16 195.58 180)(effects(font(size 1.32 1.32))(justify right))(uuid "12e54a42-7235-55ed-be33-7c2b59ef094a"))
 (wire(pts(xy 278.13 199.39)(xy 264.16 199.39))(stroke(width 0)(type default))(uuid "6acef1e0-34fb-5b50-b5d5-e2437a49bb89"))
