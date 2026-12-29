@@ -172,7 +172,7 @@ def battery():
           "External battery    •    Keep the unused jaw insulated on each clip    •    Separate sensor pairs on page 5    •    Power bonds negative to P2")
     block("Positive clamp","Guard the unfused 14 AWG tail from JAW1.",
           "FH101   01500603Z   /   one 14 AWG loop.",
-          "FUSED_P   /   SP101   19164-0077   A14 to B10.")
+          "FUSED_P   /   SP101   19164-0077   /   A 14 AWG to B 10 AWG.")
     add("BT101","Battery","Qualified floating pack",LAND,"PLUS MINUS",["POST_P","POST_N"],
         "External, no pack entitlement",qty=0)
     for i,tag in enumerate("PN"):
