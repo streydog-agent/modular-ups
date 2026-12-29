@@ -42,7 +42,7 @@ def fuse(draw=0.):
 
 def deck():
     m=Model('Dock fittings',CANOPY)
-    ringpanel=lever_plate(-94.75,100.75,13.,32.,1.5,52.,3.,Y)
+    ringpanel=lever_plate(-93.2,100.75,13.,30.45,1.5,52.,3.,Y)
     ringpanel=bore(ringpanel,cyl(22.5,STOP-Y,3.*Y))
     m.add('OperatorPanel','Recessed 22.5 punched deck',ringpanel,AL,CASE,LASER,'LD-11')
     front=lever_plate(-96.,64.5,60.,33.,1.5,25.8,2.,Y)

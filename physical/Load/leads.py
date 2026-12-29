@@ -85,6 +85,7 @@ class Run:
         shell=self.line().makePipeShell([section],True,False)
         assert shell.isValid() and abs(shell.Volume-.25*pi*d*d*self.length)<.003*max(1,shell.Volume),(
            vec(self.start),vec(self.pos),shell.Volume,self.length)
+        shell.check(True)
         return shell
     def append(self,other):
         assert (self.pos-other.start).Length<.00001
@@ -139,3 +140,28 @@ def line_table(m):
                 yield (m.name,name,i,pstr(r.start),pstr(r.end),
                        pstr(r.centre) if r.rad else '',mm(r.rad),mm(degrees(r.angle)),
                        pstr(r.tangent),mm(r.length))
+
+def bare(m,label,p,axis,length,core,d):
+    """Strip a straight window and keep the conductor continuous."""
+    assert length>0. and 0.<core<d
+    k=m.items[label]
+    a=k.shape
+    # The copper envelope is intentionally a single smooth cylinder.
+    shell=ring(d+.2,core,p,length*unit(axis))
+    cut=bore(a,shell)
+    target=length*pi*.25*(d*d-core*core)
+    assert abs(a.Volume-cut.Volume-target)<.005*target,(label,a.Volume-cut.Volume,target)
+    assert len(cut.Solids)==1
+    cut.check(True)
+    k.shape=cut
+
+def transition(run,delta,r,degrees=45.):
+    """Monotone S in a normal plane, preserving the initial tangent."""
+    a=run.tangent
+    n=V(delta)
+    assert abs(n.dot(a))<1.e-6
+    if n.Length<1.e-5:
+        return run
+    b=min(radians(degrees),acos(1-min(1.,n.Length/(2*r))))
+    span=(n.Length-2*r*(1.-cos(b)))/sin(b)
+    return run.turn(a*cos(b)+unit(n)*sin(b),r).leg(span).turn(a,r)

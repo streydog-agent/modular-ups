@@ -107,3 +107,16 @@ def station_body(name):
     part=Part.read(str(STATION/'Exchange'/(name+'.step')))
     assert part.isValid()
     return part
+
+def deep(m):
+    """OCC BOP argument analysis per physical solid, including sweeps."""
+    failures=[]
+    count=0
+    for key,p in m.items.items():
+        for index,s in enumerate(p.shape.Solids,1):
+            count+=1
+            try:
+                s.check(True)
+            except Exception as ex:
+                failures.append((key,index,str(ex)[:200]))
+    return count,failures

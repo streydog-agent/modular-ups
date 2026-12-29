@@ -11,16 +11,19 @@ OEMBASE=GFCIZ-27.5
 OEMTOP=OEMBASE+55
 APPLIANCE='NTS-450'
 APPLIANCE_SRC='NTS-450US vendor STEP + SPEC pp3, 6. Gauge GFCI suffix'
-FG=V(DCX+11.30,93.056,13.3)
-POLES={'DCP':V(DCX+4.6627,156.4,21.25),'DCN':V(DCX+4.6627,172.4,21.25)}
-VENT_X=V(DCX,123.6,34.9)
+FG=V(DCX+11.30,94.056,13.3)
+POLES={'DCP':V(DCX+4.6627,157.4,21.25),'DCN':V(DCX+4.6627,173.4,21.25)}
+VENT_X=V(DCX,124.6,34.9)
 SLOTS=[(x,y) for x in (DCX-165.,DCX-45.) for y in (OEMY-59.5,OEMY+59.5)]
-SWITCH=V(DCX,94.15,42.65)
+SWITCH=V(DCX,95.15,42.65)
 RC_X=ACX-4.8
-RC_Y=179.3049
+RC_Y=180.3049
 RC_Z=15.6256
 ACF=PLUG_P.x
-SPARE=OEMY-24.5
+SPARE=147.5
+BUTTON_Y=125.5
+BUTTON_Z=(37.8,25.8)
+VENTS=[(first+i*12,z) for first,z in [(90.45,11.05),(90.22,52.55)] for i in range(6)]
 
 def add_oem(m,ref,caption,shape,color=BLACK):
     m.add('NTS_'+ref,caption,shape,color,'OEM',PURCHASE,
@@ -81,30 +84,28 @@ def case(m):
     faces=[run(ACX,6),run(DCX-6,6)]
     relief=[]
     for y in [SPARE,PLUG_P.y]:
-        for w,t in [(-6.35,6.6),(6.35,8.1)]:
-            relief.append(block(ACF-.1,y+w-1.2,GFCIZ+3.175-t/2,
-                                ACF+18.,y+w+1.2,GFCIZ+3.175+t/2))
-        relief.append(cyl(5.8,(ACF-.1,y,GFCIZ-8.7122),22*X))
+        for w,t in [(-6.35,8.1),(6.35,6.6)]:
+            relief.append(block(ACF-.1,y+3.175-t/2,GFCIZ+w-1.2,
+                                ACF+18.,y+3.175+t/2,GFCIZ+w+1.2))
+        relief.append(block(ACF-.1,y+2.,GFCIZ-12.,ACF+18.,y+4.35,GFCIZ-6.3))
+        relief.append(cyl(5.8,(ACF-.1,y-8.7122,GFCIZ),22*X))
     body=bore(body,*relief)
     add_oem(m,'Housing','Case 282A · horizontal',body,'417997')
     # The AC end carries intake slots above and below its output panel.
-    openings=[]
-    for z in (OEMBASE+6.85,OEMBASE+48.55):
-        for y in range(93,166,12):
-            openings.append(slot(V(ACX-.1,y,z),V(ACX-.1,y+7,z),2.15,3*X))
-    cut=block(ACX-.1,163.7,8.7,ACX+6.5,183.2,20.4)
+    openings=[slot(V(ACX-.1,y,z),V(ACX-.1,y+8,z),2.5,6.2*X) for y,z in VENTS]
+    cut=block(ACX-.1,164.7,8.7,ACX+6.5,184.2,20.4)
     faces[0]=bore(faces[0],cut,*(openings+relief))
-    body_cut=block(ACX+5.8,163.7,8.7,ACX+13,183.2,20.4)
+    body_cut=block(ACX+5.8,164.7,8.7,ACX+13,184.2,20.4)
     m.items['NTS_Housing'].shape=bore(body,body_cut)
     fanhole=cyl(34.5,VENT_X-3.1*X,3.3*X)
     faces[1]=bore(faces[1],fanhole)
-    for y in (107.9,139.9):
+    for y in (108.9,140.9):
         for z in (18.8,50.8):
             faces[1]=bore(faces[1],cyl(4.8,(DCX+.1,y,z),-2.4*X))
     for z in (47.,51.,55.):
-        faces[1]=bore(faces[1],slot(V(DCX+.1,175,z),V(DCX+.1,184,z),2.1,-2.4*X))
+        faces[1]=bore(faces[1],slot(V(DCX+.1,176,z),V(DCX+.1,185,z),2.1,-2.4*X))
     for i,(x,d) in enumerate([(ACX,1),(DCX,-1)]):
-        for y in (82.7,182.3):
+        for y in (83.7,183.3):
             for z in (8.1,52.8):
                 p=V(x,y,z)
                 faces[i]=bore(faces[i],cyl(3.35,p-.1*d*X,2*d*X))
@@ -121,18 +122,17 @@ def case(m):
         spoke.rotate(VENT_X,X,90*i+45)
         spokes.append(spoke)
     add_oem(m,'FanGuard','Fixed fan screen',union(*(rings+spokes)),STEEL)
-    outlet=lever_plate(ACF,94.5,13.95,2.4,74.,35.7,3.8,X)
-    outlet=bore(outlet,block(ACF-.5,163.1,13.,ACX+.1,170,20.8))
+    outlet=lever_plate(ACF,90.5,14.95,2.4,68.,33.7,3.8,X)
     add_oem(m,'GFCI','Duplex GFCI · suffix gauge',bore(outlet,*relief),WHITE)
-    for key,z,color in [('Test',39.,RED),('Reset',24.6,BLACK)]:
-        push=lever_plate(ACF-1.2,129.,z-4,1.2,7,8,.9,X)
+    for key,z,color in [('Test',BUTTON_Z[0],RED),('Reset',BUTTON_Z[1],BLACK)]:
+        push=lever_plate(ACF-1.2,BUTTON_Y-4,z-4.5,1.2,8,9,.9,X)
         add_oem(m,key,'GFCI '+key,push,color)
     for k,z in enumerate((28.,35.,42.)):
         add_oem(m,'Lamp'+str(k+1),['Load','DC input','Status'][k],
                 cyl(3.45,(ACX,RC_Y,z),-1.*X),[GOLD,BLUE,GREEN][k])
-    add_oem(m,'DIP','DIP 1–4 · check 120 V 60 Hz',block(ACX+5.05,164.45,9.3756,ACX+12.9,175.95,19.3756),RED)
+    add_oem(m,'DIP','DIP 1–4 · check 120 V 60 Hz',block(ACX+5.05,165.45,9.3756,ACX+12.9,176.95,19.3756),RED)
     for k in range(4):
-        y=174.3-2.5*k
+        y=175.3-2.5*k
         z=16. if k<2 else 12.
         add_oem(m,'Setting'+str(k+1),'Gauge index '+('ON' if k<2 else 'OFF'),
                 xy(ACX+4.,y-.72,z,1.05,1.44,2.75),WHITE)
@@ -145,9 +145,9 @@ def dc(m):
     rocker=prism([(DCX+.8,y-6,z-8.5),(DCX+1.,y-6,z-8.5),
                   (DCX+2.2,y-6,z+8.5),(DCX+.8,y-6,z+8.5)],12*Y)
     add_oem(m,'Off','Factory OFF position',rocker,SKIRT)
-    shell=union(block(DCX,146.4,11.4,DCX+2.,182.4,31.1),
+    shell=union(block(DCX,147.4,11.4,DCX+2.,183.4,31.1),
                 *[lever_plate(DCX+1.9,y-2.,11.4,13.01,4.,19.7,2.,Y)
-                  for y in (148.4,164.4,180.4)])
+                  for y in (149.4,165.4,181.4)])
     add_oem(m,'Barriers','DC terminal block · pitch 16',shell,BLACK)
     for name,p in POLES.items():
         add_oem(m,name,'DC '+name+' captive pad',

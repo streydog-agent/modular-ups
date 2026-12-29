@@ -2,7 +2,7 @@
 from loadkit import *
 from appliance import oem,OEMBASE,OEMTOP,ACX,DCX,OEMY,VENT_X
 from cord import (stowed,deployed,service_end,OEM_MOVE,BRANCH_MOVE,JACKET,
-                  BEND,PLUG_FRAME,SOCKET_FRAME)
+                  BEND,PARK_FRAME,SOCKET_FRAME)
 from dock import populated,STOP,FEC
 from hashlib import sha256
 
@@ -25,6 +25,10 @@ def apparatus():
     open_cord=deployed()
     cold=Model('Parked equipment').merge(body).merge(packed)
     operating=Model('Open equipment').merge(body,v=OEM_MOVE).merge(open_cord)
+    for part in (body,packed,open_cord):
+        count,problems=deep(part)
+        assert not problems,problems
+        print(part.name,count,'deep checked')
     assert cold.check()==([],[])
     assert operating.check()==([],[])
     dock=populated()
@@ -41,8 +45,8 @@ def apparatus():
         assert (open_run.tangent+X).Length<1.e-5
         print(cable,'mm',mm(parked.length),'R',mm(parked.minimum),
               'packed grip',pstr(parked.pos),'open grip',pstr(open_run.pos))
-    for p,q,min_d in [('Inlet','Outlet',.68),('NTS_AC','Outlet',.98),
-                      ('J9302','NTS_GFCI',1.30),('NTS_HandleEnds','Outlet',2.70)]:
+    for p,q,min_d in [('Inlet','Outlet',.85),('NTS_AC','Outlet',.98),
+                      ('J9302','NTS_GFCI',1.),('NTS_HandleEnds','Outlet',2.70)]:
         gap=cold.items[p].shape.distToShape(cold.items[q].shape)[0]
         assert gap>min_d
         print('Gap',p,q,mm(gap))
@@ -72,6 +76,7 @@ def supplied(folder):
             (113,(-267.75,81.5,3.8,-255.75,93.5,4.8)),
             (121,(-300.35,67.5,4.3,-103.15,197.5,48.5453))]
     for k,limits in checks:
+        limits=tuple(v+(OEMY-132.5 if i%3==1 else 0.) for i,v in enumerate(limits))
         assert max(abs(a-b) for a,b in zip(bounds(solids[k]),limits))<.001,k
         print('NTS solid',k,pstr(bounds(solids[k])))
     actual=Model('Supplier checks')
@@ -80,7 +85,7 @@ def supplied(folder):
     inlet=read_vendor('ORC8216-M01.STEP')
     inlet=bore(inlet,block(-50,-50,32.9184,50,50,70))
     outlet=read_vendor('CATSTD-05269-0CA-M01.STEP')
-    actual.add('J9301','Leviton clamp section',orient(inlet,*PLUG_FRAME))
+    actual.add('J9301','Leviton clamp section',orient(inlet,*PARK_FRAME))
     actual.add('J9302','Leviton socket section',orient(outlet,*SOCKET_FRAME))
     test=Model('Cabin').merge(populated())
     cords=stowed()

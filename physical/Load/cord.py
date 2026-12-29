@@ -16,13 +16,24 @@ RUNS='Mains cord'
 DROP=2**-.5
 DCX=-96.75
 ACX=DCX-210.
-OEMY=132.5
+OEMY=133.5
 GFCIZ=31.8
-PLUG_P=V(ACX-2.4,OEMY+24.5,GFCIZ)
-PLUG_E=V(0,-DROP,DROP)
+# Operating. In the GFCI front view, +Y reads left and +Z reads up.
+# With the sideways earth contact to the right, aim the elbow outboard.
+FACE_Y=103.5
+ACF=ACX-2.4
+PLUG_P=V(ACF,FACE_Y,GFCIZ)
+PLUG_E=-Y
 PLUG_U=(-PLUG_E).cross(X)
 PLUG_FRAME=(PLUG_P-32.9184*X,PLUG_U,-PLUG_E,X)
 PLUG_W=PLUG_P-17.9*X+34.2*PLUG_E
+# Stored. The elbow, backstop and bolts together index into a blind
+# three-well cradle. No OEM port occupied. Both mouths are covered.
+PARK_E=V(0,-DROP,DROP)
+PARK_A=V(0,DROP,DROP)
+PARK_W=V(-336.50,158.,GFCIZ)+34.2*PARK_E
+PARK_P=PARK_W+17.9*PARK_A-34.2*PARK_E
+PARK_FRAME=(PARK_P-32.9184*PARK_A,X,-PARK_E,PARK_A)
 def polar(yaw,pitch):
     return V(sin(yaw)*cos(pitch),-cos(yaw)*cos(pitch),sin(pitch))
 
@@ -33,7 +44,7 @@ SOCKET_E=aim(V(cos(.91858234),0,sin(.91858234)))
 SOCKET_P=V(-342.30753,65.30308,28.22903)
 SOCKET_FRAME=(SOCKET_P,aim(Y).cross(SOCKET_E),-SOCKET_E,aim(Y))
 SOCKET_W=SOCKET_P+14.4*aim(Y)+34.16*SOCKET_E
-CLAMP_X=-347.
+CLAMP_X=-345.
 INNER_X=-228.0
 OUTER_X=-158.5
 OEM_MOVE=-196.*X
@@ -50,7 +61,7 @@ def plug_profile(output=False):
                 (16.1,-projection,0),(17.88,-32.3,0),(17.88,-7.56,0)],26.58*Z)
     # The two fastener wells bridge the spine behind the end. Count the
     # entire backrib and both metal heads. A recess is no clearance.
-    back=union(block(-16.41,-28.29,-1.905,16.41,-22.44,0),
+    back=union(block(-16.50,-28.4,-1.905,16.50,-22.20,0),
                cyl(37.1,(0,0,-.51),.51*Z))
     for x in (-13.48,13.48):
         back=bore(back,cyl(5.84,(x,-25.36,-2),2.2*Z))
@@ -62,16 +73,16 @@ def plug_profile(output=False):
                     cyl(4.9,(0,8.7122,face+.1),-21.6*Z))
     return barrel
 
-def prongs():
-    # NTS GFCI icon is horizontal with both earth wells down. Convention
-    # is viewed from -X, left = +Y, up = +Z. Blade clock independent
-    # of the 45° husk. Confirm this orientation before ordering a suffix.
+def prongs(frame):
+    # Leviton Fig 5. PE follows the grip. Rotate husk and blades together.
+    # Placeholder rectangular tab and cylindrical earth gauges use the
+    # maximum protrusions measured in ORC8216-M01.
     tabs=[]
-    for name,y in [('L',-6.35),('N',6.35)]:
-        blade=block(0,y-.775,0,17.0434,y+.775,6.35)
-        blade=bore(blade,cyl(3.15,(13,y-1,3.175),2*Y))
-        tabs.append((name,shift(blade,PLUG_P)))
-    tabs.append(('PE',cyl(4.75,PLUG_P-8.7122*Z,21.0058*X)))
+    for name,x in [('L',-6.35),('N',6.35)]:
+        blade=block(x-.775,0,32.9184,x+.775,6.35,32.9184+17.0434)
+        blade=bore(blade,cyl(3.15,(x-1.,3.175,32.9184+13),2*X))
+        tabs.append((name,orient(blade,*frame)))
+    tabs.append(('PE',orient(cyl(4.75,(0,-8.7122,32.9184),21.0058*Z),*frame)))
     return tabs
 
 def elbow(label,model,frame,*,output=False):
@@ -87,7 +98,7 @@ def elbow(label,model,frame,*,output=False):
         g.add(label+'_Clamp'+str(idx+1),'Grip screw',orient(cap,*frame),STEEL,
               'plated steel',PURCHASE,'Included with '+model)
     if not output:
-        for name,tab in prongs():
+        for name,tab in prongs(frame):
             g.add(label+'_'+name,'Factory '+name+' contact',tab,BRASS,'plated brass',
                   PURCHASE,'Included with '+model)
     return g
@@ -95,9 +106,9 @@ def elbow(label,model,frame,*,output=False):
 def inward():
     # Starting at 45 degrees keeps the strain grip off the lower RC cable.
     # A three-arc corner reaches the inner bight with a true +X tangent.
-    t=polar(.29028731,.45915697)
-    u=polar(.86632791,-.0128307)
-    return Run(PLUG_W,PLUG_E).leg(1.).turn(t,BEND+.7).turn(u,BEND+.3).turn(X,BEND)
+    t=polar(.2531853377,.4270827629)
+    u=polar(.8648999059,.0050064023)
+    return Run(PARK_W,PARK_E).leg(1.).turn(t,BEND+.09484447).turn(u,BEND+.11837854).turn(X,BEND+.03657276)
 
 def outward():
     t=polar(1.84475377,.188692)
@@ -111,7 +122,7 @@ def stow(path,x,dz):
     return path.leg(x-path.pos.x).turn(-X,BEND,n).leg(x-CLAMP_X)
 
 def elbows():
-    return Model('Cord ends').merge(elbow('J9301',INPUT,PLUG_FRAME)).merge(
+    return Model('Cord ends').merge(elbow('J9301',INPUT,PARK_FRAME)).merge(
           elbow('J9302',OUTPUT,SOCKET_FRAME,output=True))
 
 def inlet_home():
@@ -121,15 +132,14 @@ def outlet_home():
     return stow(outward(),OUTER_X,12.50)
 
 def service_inlet():
-    # Keep the first supported bend in the appliance-mounted saddle. A
-    # reverse curve then clears the intake, with no movement at the clamp.
-    t=polar(.29028731,.45915697)
-    arm=Run(PLUG_W,PLUG_E).leg(1.).turn(t,BEND+.7).turn(-X,66.)
+    # Outboard elbow points away from TEST/RESET and the remote. Keep
+    # a straight length to the clamp and both appliance vent paths clear.
+    arm=Run(PLUG_W,PLUG_E).leg(17.).turn(-X,60.)
     ref=inlet_home()
     d=ref.pos-arm.pos
     transverse=d-X*d.x
-    a=radians(55.)
-    r=80.
+    a=radians(60.)
+    r=60.
     reach=(transverse.Length-2*r*(1-cos(a)))/sin(a)
     slope=unit(transverse)*sin(a)-X*cos(a)
     arm=arm.turn(slope,r).leg(reach).turn(-X,r)
