@@ -77,13 +77,20 @@ def freeze():
                 before[ref]["Function"]=after[ref]["Function"]
         for ref,row in after.items():
             assert before[ref]==row,(name,ref,before[ref],row)
-    # Lock the revised native sheet and the original routed board separately.
+    # Lock the revised native sheet and compare every physical item to the routed board.
     assert hashlib.sha256((SOURCE/"Inverter.kicad_sch").read_bytes()).hexdigest()==(
         "b41862b433e152c5e10429fde64d3108d8dd2a0357b6a84dedc71c30c208a3c5")
-    assert hashlib.sha256(g.DRAWING.read_bytes()).hexdigest()==(
-        "c29abf7308830092c0992a7284a3e13a9e7b8e891d022172bb6d9c9305a106de")
+    routed=subprocess.check_output(["git","show","87eea9f752b79d4d5ef74eed9911b17f5dd4a1f9:physical/Inverter/Inverter.kicad_pcb"],cwd=HERE)
+    # 22 legend labels and 5 visible references only. No change to pads, drills,
+    # contact geometry, placement, vias, tracks, masks, text strings or positions.
+    label=rb'(\(layer "[FB]\.SilkS"\)\s+\(uuid "[^"]+"\)\s+\(effects\s+\(font\s+)'
+    small=rb'\(size (0\.84|0\.88|0\.9|0\.92|0\.94) \2\)(\s+)\(thickness 0\.15\)'
+    resized,count=re.subn(label+small,rb'\1(size 1 1)\3(thickness 0.16)',routed)
+    assert count==27 and resized==g.DRAWING.read_bytes()
     rules=json.loads((HERE/"Inverter.kicad_pro").read_text())["board"]["design_settings"]
-    assert not rules["drc_exclusions"] and "ignore" not in rules.get("rule_severities",{}).values()
+    assert not rules["drc_exclusions"] and len(rules["rule_severities"])==57
+    assert set(rules["rule_severities"].values())=={"error","warning"}
+    assert rules["rules"]["min_text_height"]==1 and rules["rules"]["min_text_thickness"]==.15
 
 
 def setup(work):
@@ -118,6 +125,7 @@ def route(work,d,iteration,write):
     p=d/"Inverter.kicad_pcb"
     carrier=g.Carrier().draw(iteration)
     carrier.save(p)
+    assert p.with_suffix(".kicad_pro").read_bytes()==(HERE/"Inverter.kicad_pro").read_bytes()
     result=work/"review.json"
     cli(work,"pcb","drc","--all-track-errors","--severity-all","--schematic-parity",
         "--exit-code-violations","--format","json","-o",result,p)

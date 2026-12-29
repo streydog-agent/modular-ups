@@ -74,7 +74,7 @@ class Carrier:
         mark.SetWidth(mm(width))
         self.pcb.Add(mark)
 
-    def text(self,content,x,y,size=.9,width=.15,angle=0,layer=k.F_SilkS):
+    def text(self,content,x,y,size=1.,width=.16,angle=0,layer=k.F_SilkS):
         t=k.PCB_TEXT(self.pcb)
         t.SetLayer(layer)
         t.SetText(content)
@@ -116,8 +116,8 @@ class Carrier:
         item.Value().SetVisible(False)
         if refxy:
             field=item.Reference()
-            field.SetTextSize(k.VECTOR2I(mm(.9),mm(.9)))
-            field.SetTextThickness(mm(.15))
+            field.SetTextSize(k.VECTOR2I(mm(1.),mm(1.)))
+            field.SetTextThickness(mm(.16))
             field.SetTextAngleDegrees(0)
             field.SetPosition(point(*refxy))
         for i in range(len(item.Models())):
@@ -244,20 +244,20 @@ class Carrier:
         self.line(20.5,18.5,47,18.5)
         self.line(20.5,18.5,20.5,25.85)
         self.text("INVERTER   /   SIGNALS",33.8,21.1,1.2,.19)
-        self.text("DISTRIBUTED  450     REV  1",33.8,24.3,.92)
-        self.text("CLOCK",12.75,23,.94)
-        self.text("CAN",29.5,16.5,.94)
-        self.text("LOOP",38.5,16.5,.94)
+        self.text("DISTRIBUTED  450     REV  1",33.8,24.3)
+        self.text("CLOCK",12.75,23)
+        self.text("CAN",29.5,16.5)
+        self.text("LOOP",38.5,16.5)
         self.text("DRY CONTACT",58,21,1.15,.18)
-        self.text("J402   /   NO POWER",58,24.2,.84)
-        self.text("LED",53.7,6.1,.9)
+        self.text("J402   /   NO POWER",58,24.2)
+        self.text("LED",53.7,6.1)
         for x in (19.6,24.7,34.25,42.5):
             self.line(x,1.4,x,6.6)
         self.line(54.5,1.35,54.5,4.2,k.F_SilkS,.28)
         self.line(54.5,17.7,54.5,19.15,k.F_SilkS,.28)
         self.line(54.5,25.65,54.5,26.6,k.F_SilkS,.28)
         self.text("B / RETURN TARGETS",37,18,1,.16,layer=k.B_SilkS)
-        self.text("P2 AND C4 MUST REMAIN SEPARATE",37,21.5,.88,.15,layer=k.B_SilkS)
+        self.text("P2 AND C4 MUST REMAIN SEPARATE",37,21.5,layer=k.B_SilkS)
 
     def save(self,target):
         assert k.SaveBoard(str(target),self.pcb,True)
