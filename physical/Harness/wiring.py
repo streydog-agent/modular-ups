@@ -74,3 +74,55 @@ def all_wires():
     yield from branch()
     yield from panel()
     yield from direct()
+    yield from signals()
+    yield from key_sensor()
+    yield from park()
+
+
+def trunk(a, b):
+    """Seam conductors. S bends leave the through strands intact at the tap."""
+    from stations import shift
+    axis = shift(Axis(a.p, X).line(5.), Z, 8., 2.50)
+    axis.line(b.p[0]+a.p[0]-2.*axis.p[0])
+    return shift(axis, -Z, 8., 2.50).line(5.)
+
+
+def signal_lap(point, d, toward):
+    """The free jacket centres are 1.80 apart. The parallel solder lap is 4.0."""
+    from stations import shift
+    return shift(Axis(point, d).line(.60), toward, 1.32, 1.11).line(4.)
+
+
+def signals():
+    for i, group, land in ((1, 'CANH', 'J7403'), (2, 'CANL', 'J7402'),
+                           (3, 'LOAD_EN', 'J2611'), (4, 'LOAD_RET', 'J2613'),
+                           (8, 'INTERLOCK_R', 'J90071')):
+        n = 'S'+str(i)
+        spine = run(n, group, 24, 'JA9105.'+n, 'JB9105.'+n, trunk)
+        yield spine
+        z = spine.a.p[2]+2.50
+        p = np.array([69., 150.80 if i == 8 else 144.20, z])
+        core = signal_lap(p, -X, -Y if i == 8 else Y)
+        yield run(n+'T', group, 24, terminal(n+'.Tap', p, X, 'SPLIT', core.l, 2.),
+                  'Control.'+land+'.1')
+
+
+def key_sensor():
+    group = 'INTERLOCK_B'
+    # Two virtual tangent stations on one unbroken S7 insulated core.
+    # Cut once through S7A, the straight window and S7B.
+    mid0 = terminal('S7.WinA', (88.90, 107., 64.80), -Y, 'THROUGH', 0., .8)
+    mid1 = terminal('S7.WinB', (88.90, 119., 64.80), Y, 'THROUGH', 0., .8)
+    yield run('S7A', group, 24, 'S90071.1', mid0)
+    yield run('S7B', group, 24, mid1, 'JB9105.S7')
+    p = np.array([87.10, 118.55, 64.80])
+    core = signal_lap(p, -Y, X)
+    yield run('S7T', group, 24, terminal('S7.Tap', p, Y, 'SPLIT', core.l, 2.),
+              'Control.J90070.1')
+
+
+def park():
+    for i, z in ((3, 21.), (4, 22.40)):
+        name = 'PARK_'+str(i)
+        stop = terminal('FanSeal.'+str(i), (93., 198., z), -X, 'PARK', 0.)
+        yield run(name, name, FAN, 'B1401.'+str(i), stop, straight)

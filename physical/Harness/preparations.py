@@ -27,6 +27,17 @@ class End:
         return self.strip + self.inside
 
 
+RAMPS = {'Control.'+j+'.1' for j in ('J7617', 'J31200', 'J7650', 'J7527', 'J7528')}
+
+
+def ramp(name, stock):
+    """Exposed solder toe. Lift the jacket over the first resistor bank."""
+    pos = ANCHOR[name][0]
+    assert stock.awg == 24
+    return (Axis(pos+.85*X+(stock.metal/2+.08)*Z, -X)
+            .line(1.65).arc(Z, 1.45, np.deg2rad(38.)).line(.90))
+
+
 def rise(name, stock):
     """Preform before tinning, with an axial jacket grip above the copper foot."""
     pos, d = ANCHOR[name]
@@ -65,18 +76,43 @@ def lug(name):
     return Axis(eye-.85*side, side).line(1.35).arc(d, .9, pi/2).line(1.05)
 
 
+def lap(name, stock):
+    """Tin after forming. Offset the bare toe down to a thin solder bond."""
+    p, d = ANCHOR[name]
+    # The two high-current feeds have transverse feet. The other laps
+    # lie along X, with a short lead-in above the board edge.
+    if name in ('Power.J7840.1', 'Power.J7841.1'):
+        x = 114.15 if '7840' in name else 109.80
+        d = Y
+        tip = np.array([x, p[1]-2.25, p[2]])
+        height, land, radius = 2.44, 6.10, 4.25
+    else:
+        tail = 1.55 if stock.awg == 18 else .85
+        tip = p-tail*d
+        height, land = .10+stock.od/2, 2.10+tail
+        radius = {18: 2.25, 22: 1.45, 24: 1.20, 26: 1.00}[stock.awg]
+    z0 = stock.metal*.5+.08
+    angle = np.arccos(1.-(height-z0)/(2.*radius))
+    flat = land - 2.*radius*np.sin(angle)
+    assert flat >= (2.1 if stock.awg == 10 else 1.60)
+    a = Axis(tip+z0*Z, d).line(flat).arc(Z, radius, angle)
+    a.arc(d*np.sin(angle)-Z*np.cos(angle), radius, angle)
+    assert abs(a.p[2]-p[2]-height) < .000001
+    return a
+
+
 def prepared(name, stock):
     p, d = ANCHOR[name]
     awg = stock.awg
     if name in PADS:
-        if name in ('Power.J7840.1', 'Power.J7841.1'):
-            # The longitudinal 8 x 5 pad accepts a transverse lead, with
-            # separate tracks past the closer positive pad. No off-board tap.
-            x = 114.15 if '7840' in name else 109.80
-            return End(name, np.array([x, p[1]+3.10, 11.04]), Y, 4., 5., 'POST')
-        if p[0] == 20.50:
-            reach, strip = (2.10, 3.60) if awg == 18 else (1.35, 2.20)
-            return End(name, p+reach*d+(.10+stock.od/2)*Z, d, 1.45, strip, 'LAP', taper=3.)
+        if name in ('Power.J7840.1', 'Power.J7841.1') or p[0] == 20.50:
+            a = lap(name, stock)
+            post = awg == 10
+            return End(name, a.p, a.t, 4. if post else 1.45, a.l,
+                       'POST' if post else 'LAP', taper=0. if post else 3.)
+        if name in RAMPS:
+            a = ramp(name, stock)
+            return End(name, a.p, a.t, 1.70, a.l, 'RAMP')
         a = rise(name, stock)
         return End(name, a.p, a.t, 3.5 if name.startswith('Control.') else 4.5, a.l, 'RISE')
     if name.startswith('JBAT2') or name.endswith(('.P1', '.P2')):
@@ -89,10 +125,10 @@ def prepared(name, stock):
         return End(name, p+.5*d, d, 2.5, 2.70, 'CUP')
     if name.startswith('TS'):
         assert stock is F20
-        return End(name, p, d, 5., 0., 'F20', taper=3.)
+        return End(name, p, d, 2. if name == 'TS414.2' else 5., 0., 'F20', taper=3.)
     if name.startswith('B1401.'):
         assert stock is FAN
-        return End(name, p, d, 7., 0., 'FAN', taper=8.)
+        return End(name, p, d, 6.30, 0., 'FAN', taper=6.65)
     if name.startswith('RT1401.'):
         # The bead tails enter a parallel sleeved splice. See sensor drawing.
         return End(name, p+5.16*Y+6.4*Z, Z, 2., 4., 'NTC')
@@ -105,7 +141,7 @@ def prepared(name, stock):
         a = lug(name)
         return End(name, a.p, a.t, 1.80, a.l, 'EYE', taper=1.)
     if name.startswith('R'):
-        return End(name, p+2.55*d, d, 1.65, 3.45, 'RH')
+        return End(name, p+2.55*d, d, .82, 2.55, 'RH', 1.30)
     if name.startswith('FH'):
         # The deeper solder lug is FH501.1 but FH1101.2. Use the lower gland
         # correction registered with Station. The side tab is at 10 degrees.

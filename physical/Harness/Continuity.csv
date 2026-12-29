@@ -1,0 +1,123 @@
+Group,From,Probe,Pieces,Internal,Isolation,State
+AIR_N,Control.J7528.1,RT1401.2,AIR_N,,Bare harness,HOLD
+AIR_T,Control.J7527.1,RT1401.1,AIR_T,,Bare harness,HOLD
+ARF_METAL,Control.J1801.4,J1801.C4,ARF_METAL,,Bare harness,HOLD
+BR_AGND,Control.J677.1,Power.J577.1,B08,,Bare harness,HOLD
+BR_AUX_HOLD,Control.J7635.1,Power.J7835.1,B30,,Bare harness,HOLD
+BR_BIAS_OK,Control.J670.1,Power.J570.1,B01,,Bare harness,HOLD
+BR_CLEAR,Control.J7617.1,S9401.3,BR_CLEAR,,Bare harness,HOLD
+BR_CMD_DIG,Control.J676.1,Power.J576.1,B07,,Bare harness,HOLD
+BR_EN_REQ_IN,Control.J673.1,Power.J573.1,B04,,Bare harness,HOLD
+BR_FAST_TRIP,Control.J682.1,Power.J582.1,B10,,Bare harness,HOLD
+BR_JOIN_REQ,Control.J7612.1,Power.J7831.1,B26,,Bare harness,HOLD
+BR_K_OUT_REQ,Control.J7634.1,Power.J7834.1,B29,,Bare harness,HOLD
+BR_LEG_OK,Control.J684.1,Power.J584.1,B12,,Bare harness,HOLD
+BR_MAIN_REQ,Control.J7633.1,Power.J7833.1,B28,,Bare harness,HOLD
+BR_MR_OK,Control.J683.1,Power.J583.1,B11,,Bare harness,HOLD
+BR_NFAULT_D,Control.J674.1,Power.J574.1,B05,,Bare harness,HOLD
+BR_OUT_KN,Control.TP1202.1,Power.J7822.1,B25,,Bare harness,HOLD
+BR_OUT_KP,Control.TP1203.1,Power.J7821.1,B24,,Bare harness,HOLD
+BR_PGND_571,Control.J671.1,Power.J571.1,B02,,Bare harness,HOLD
+BR_PGND_7802,Control.J6802.1,Power.J7802.1,B14,,Bare harness,HOLD
+BR_PGND_7816,Control.J6816.1,Power.J7816.1,B20,,Bare harness,HOLD
+BR_PRE_REQ,Control.J7632.1,Power.J7832.1,B27,,Bare harness,HOLD
+BR_SNS_HI,Control.TP8401.1,Power.J7819.1,B22,,Bare harness,HOLD
+BR_SNS_LO,Control.TP8402.1,Power.J7820.1,B23,,Bare harness,HOLD
+BR_SYNCIN,Control.J675.1,Power.J575.1,B06,,Bare harness,HOLD
+BR_SYNCOUT,Control.J681.1,Power.J581.1,B09,,Bare harness,HOLD
+BR_SYS5,Control.J6801.1,Power.J7801.1,B13,,Bare harness,HOLD
+BR_TEST_REQ,Control.J7636.1,Power.J7836.1,B31,,Bare harness,HOLD
+BR_UVLO_D,Control.J672.1,Power.J572.1,B03,,Bare harness,HOLD
+BR_V12_LOCAL,Control.J6815.1,Power.J7815.1,B19,,Bare harness,HOLD
+BR_V3V3,Control.J6809.1,Power.J7809.1,B17,,Bare harness,HOLD
+BR_VBUS_A,Control.J7526.1,Power.J7810.1,B18,,Bare harness,HOLD
+BR_VHV_A,Control.J7525.1,Power.J7808.1,B16,,Bare harness,HOLD
+BR_VLV_A,Control.J7524.1,Power.J7807.1,B15,,Bare harness,HOLD
+BR_VRAW_A_IN,Control.J7522.1,Power.J7817.1,B21,,Bare harness,HOLD
+BUS_TAP,FH1101.1,FH501.2,W9515 W9516,,Bare harness,HOLD
+BUS_TAP,FH1101.1,J104.1,W9515 W9516,,Bare harness,HOLD
+CANH,Control.J7403.1,JA9105.S1,S1 S1T,S1.Tap,Bare harness,HOLD
+CANH,Control.J7403.1,JB9105.S1,S1 S1T,S1.Tap,Bare harness,HOLD
+CANL,Control.J7402.1,JA9105.S2,S2 S2T,S2.Tap,Bare harness,HOLD
+CANL,Control.J7402.1,JB9105.S2,S2 S2T,S2.Tap,Bare harness,HOLD
+CHECK_SEAT,Control.J31201.1,S9403.3,CHECK_SEAT,,Bare harness,HOLD
+CLK_N_A,Control.J1801.3,J1801.C3,CLK_N_A,,Bare harness,HOLD
+CLK_N_B,Control.J1802.3,J1802.C3,CLK_N_B,,Bare harness,HOLD
+CLK_P_A,Control.J1801.2,J1801.C2,CLK_P_A,,Bare harness,HOLD
+CLK_P_B,Control.J1802.2,J1802.C2,CLK_P_B,,Bare harness,HOLD
+CLK_R_B,Control.J1802.4,J1802.C4,CLK_R_B,,Bare harness,HOLD
+COOL_A,TS415.2,TS503.1,COOL_Aa COOL_Ab,Lap.COOL_A,Bare harness,HOLD
+COOL_B,TS503.2,TS504.1,COOL_Ba COOL_Bb,Lap.COOL_B,Bare harness,HOLD
+COOL_TEST,TS414.2,TS415.1,COOL_TESTa COOL_TESTb,Lap.COOL_TEST,Bare harness,HOLD
+EXT_OK,Control.J7613.1,S9408.3,EXT_OK,,Bare harness,HOLD
+FAULT_N,Control.J7601.1,TS9415.2,FAULT_N,,Bare harness,HOLD
+FIX_A,S9404.3,S9405.1,FIX_A,,Bare harness,HOLD
+FIX_AB,S9405.3,S9406.1,FIX_AB,,Bare harness,HOLD
+INHIBIT,S9407.3,S9408.1,INHIBIT,,Bare harness,HOLD
+INPUT_LOSS,Control.J7616.1,S9400.22,INPUT_LOSS,,Bare harness,HOLD
+INTERLOCK_A,JA9105.S7,S90072.3,INTERLOCK_A,,Bare harness,HOLD
+INTERLOCK_B,Control.J90070.1,JB9105.S7,S7 S7T,S7.Tap,Bare harness,HOLD
+INTERLOCK_B,Control.J90070.1,S90071.1,S7 S7T,S7.Tap,Bare harness,HOLD
+INTERLOCK_MID,S90071.3,S90072.1,INTERLOCK_MID,,Bare harness,HOLD
+INTERLOCK_R,Control.J90071.1,JA9105.S8,S8 S8T,S8.Tap,Bare harness,HOLD
+INTERLOCK_R,Control.J90071.1,JB9105.S8,S8 S8T,S8.Tap,Bare harness,HOLD
+JBAT_N,JBAT2.2,Power.J7841.1,BATN,,Bare harness,HOLD
+JBAT_P,JBAT2.1,Power.J7840.1,BATP,,Bare harness,HOLD
+K1_NC,Control.J1872.1,S9671.2,K1_NC,,Bare harness,HOLD
+K1_NO,Control.J1873.1,S9671.3,K1_NO,,Bare harness,HOLD
+K1_WET,Control.J1871.1,S9671.1,K1_WET,,Bare harness,HOLD
+K2_NC,Control.J1875.1,S9673.2,K2_NC,,Bare harness,HOLD
+K2_NO,Control.J1876.1,S9673.3,K2_NO,,Bare harness,HOLD
+K2_WET,Control.J1874.1,S9673.1,K2_WET,,Bare harness,HOLD
+LOAD_EN,Control.J2611.1,JA9105.S3,S3 S3T,S3.Tap,Bare harness,HOLD
+LOAD_EN,Control.J2611.1,JB9105.S3,S3 S3T,S3.Tap,Bare harness,HOLD
+LOAD_RET,Control.J2613.1,JA9105.S4,S4 S4T,S4.Tap,Bare harness,HOLD
+LOAD_RET,Control.J2613.1,JB9105.S4,S4 S4T,S4.Tap,Bare harness,HOLD
+LOCAL_NC,S9400.12,TS9410.1,LOCAL_NCa LOCAL_NCb,Lap.LOCAL_NC,Bare harness,HOLD
+MEMBER_OK,Control.J31200.1,S9685.2,MEMBER_OK,,Bare harness,HOLD
+MOTOR,B1401.1,Control.J1401.1,MOTOR,,Bare harness,HOLD
+MOTOR_N,B1401.2,Control.J1402.1,MOTOR_N,,Bare harness,HOLD
+N_COM,Control.J31104.1,J103.10,N_COM,,Bare harness,HOLD
+N_T,Control.J31103.1,J103.9,N_T,,Bare harness,HOLD
+OUT_F,FH501.1,Power.J7842.1,OUT_F,,Bare harness,HOLD
+P1,JA9105.P1,JB9105.P1,BUS1 TAP1,,Bare harness,HOLD
+P1,JA9105.P1,Power.J7844.1,BUS1 TAP1,,Bare harness,HOLD
+P1,JA9105.P1,W9601.P1,BUS1 TAP1,,Bare harness,HOLD
+P2,J104.2,JA9105.P2,BUS2 W9603,,Bare harness,HOLD
+P2,J104.2,JB9105.P2,BUS2 W9603,,Bare harness,HOLD
+P2,J104.2,Power.J554.1,BUS2 W9603,,Bare harness,HOLD
+P2,J104.2,W9601.P2,BUS2 W9603,,Bare harness,HOLD
+PANEL_N,Control.J7618.1,S9400.21,PANEL_N,,Bare harness,HOLD
+PARK_3,B1401.3,ISOLATE,PARK_3,FanSeal.3,Bare harness,HOLD
+PARK_4,B1401.4,ISOLATE,PARK_4,FanSeal.4,Bare harness,HOLD
+PILOT_OK,Control.J7650.1,S9685.3,PILOT_OK,,Bare harness,HOLD
+PORT_LOCKED,Control.J7602.1,S9406.3,PORT_LOCKED,,Bare harness,HOLD
+P_COM,Control.J31004.1,J102.5,P_COM,,Bare harness,HOLD
+P_T,Control.J31003.1,J102.4,P_T,,Bare harness,HOLD
+RH_R414_1,Power.R414.1,R414.1,RH_R414_1,,Bare harness,HOLD
+RH_R414_2,Power.R414.2,R414.2,RH_R414_2,,Bare harness,HOLD
+RH_R415_1,Power.R415.1,R415.1,RH_R415_1,,Bare harness,HOLD
+RH_R415_2,Power.R415.2,R415.2,RH_R415_2,,Bare harness,HOLD
+RH_R503_1,Power.R503.1,R503.1,RH_R503_1,,Bare harness,HOLD
+RH_R503_2,Power.R503.2,R503.2,RH_R503_2,,Bare harness,HOLD
+RH_R504_1,Power.R504.1,R504.1,RH_R504_1,,Bare harness,HOLD
+RH_R504_2,Power.R504.2,R504.2,RH_R504_2,,Bare harness,HOLD
+SEAT,S9402.3,S9403.1,SEAT,,Bare harness,HOLD
+START_N,Power.J7845.1,S9672.1,START_N,,Bare harness,HOLD
+START_RETURN,Power.J7846.1,S9672.3,START_RETURN,,Bare harness,HOLD
+TEE_F,FH1101.2,Power.J7843.1,TEE_F,,Bare harness,HOLD
+TEST_A,Control.J1801.1,J1801.C1,TEST_A,,Bare harness,HOLD
+TEST_B,Control.J1802.1,J1802.C1,TEST_B,,Bare harness,HOLD
+TH1,TS9410.2,TS9411.1,TH1a TH1b,Lap.TH1,Bare harness,HOLD
+TH2,TS414.1,TS9411.2,TH2a TH2b,Lap.TH2,Bare harness,HOLD
+TH3,TS504.2,TS9413.1,TH3a TH3b,Lap.TH3,Bare harness,HOLD
+TH4,TS9413.2,TS9414.1,TH4a TH4b,Lap.TH4,Bare harness,HOLD
+TH5,TS9414.2,TS9415.1,TH5a TH5b,Lap.TH5,Bare harness,HOLD
+TX_Y,Control.J7411.1,JB9105.S11,TX_Y,,Bare harness,HOLD
+TX_Z,Control.J7412.1,JB9105.S12,TX_Z,,Bare harness,HOLD
+WET,Control.J7642.1,S9400.11,WET1 WET2 WET3 WET4 WET5 WET6 WET7,Wet.1 Wet.2 Wet.3 Wet.4 Wet.5 Wet.6 Wet.7,Bare harness,HOLD
+WET,Control.J7642.1,S9401.1,WET1 WET2 WET3 WET4 WET5 WET6 WET7,Wet.1 Wet.2 Wet.3 Wet.4 Wet.5 Wet.6 Wet.7,Bare harness,HOLD
+WET,Control.J7642.1,S9402.1,WET1 WET2 WET3 WET4 WET5 WET6 WET7,Wet.1 Wet.2 Wet.3 Wet.4 Wet.5 Wet.6 Wet.7,Bare harness,HOLD
+WET,Control.J7642.1,S9404.1,WET1 WET2 WET3 WET4 WET5 WET6 WET7,Wet.1 Wet.2 Wet.3 Wet.4 Wet.5 Wet.6 Wet.7,Bare harness,HOLD
+WET,Control.J7642.1,S9407.1,WET1 WET2 WET3 WET4 WET5 WET6 WET7,Wet.1 Wet.2 Wet.3 Wet.4 Wet.5 Wet.6 Wet.7,Bare harness,HOLD
+WET,Control.J7642.1,S9685.1,WET1 WET2 WET3 WET4 WET5 WET6 WET7,Wet.1 Wet.2 Wet.3 Wet.4 Wet.5 Wet.6 Wet.7,Bare harness,HOLD

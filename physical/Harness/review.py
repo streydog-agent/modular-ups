@@ -1,21 +1,7 @@
 """Audit each fitted conductor against its prescribed end positions and diameters."""
-import json
-from terminals import HERE, NET, NETS
-from wiring import all_wires
+from pieces import plans
 from tubes import sweep
 from fixtures import write
-
-
-def plans():
-    routes = json.loads((HERE/'Routes.json').read_text())
-    runs = {k.mark: k for k in all_wires()}
-    assert not (set(routes)-runs.keys())
-    for k, f in runs.items():
-        if f.fixed or k in routes:
-            assert bool(f.fixed) != (k in routes)
-            path = f.shape(routes)
-            f.check(path)
-            yield f, path
 
 
 def screen():

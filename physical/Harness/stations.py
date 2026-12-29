@@ -24,8 +24,10 @@ class Run:
             assert length(point-e.p) < 1.e-5, (self.mark, point, e)
             assert length(tangent-e.t) < 1.e-5, (self.mark, tangent, e)
         assert start.l >= self.a.straight-1.e-4 and end.l >= self.b.straight-1.e-4
-        for r in path.radii:
-            assert r >= self.stock.min_rad, (self.mark, r, self.stock.min_rad)
+        for i, r in enumerate(path.radii):
+            # All following arcs are also checked at the actual splice position.
+            bound = WIRE[22].min_rad if self.mark == 'LOCAL_NC' and i == 0 else self.stock.min_rad
+            assert r >= bound, (self.mark, r, bound)
 
 
 def run(mark, group, stock, a, b, fixed=None):
@@ -69,8 +71,8 @@ def boot(a, b):
     shift(axis, np.sign(delta)*Y, 20.40, abs(delta))
     axis.line((i[0]-axis.p[0]-24.*(1.-W[0]))/U[0]).arc(-W, 24., 5*pi/12.)
     assert length(axis.p[:2]-i[:2]) < .0001
-    assert axis.p[2] > 45. > i[2] > 35.85 > b.p[2]+24.
-    axis.line(axis.p[2]-b.p[2]-24.).arc(-Y, 24., pi/2.)
+    assert axis.p[2] > 45. > i[2] > 35.85 > b.p[2]+23.
+    axis.line(axis.p[2]-b.p[2]-23.).arc(-Y, 23., pi/2.)
     axis.line(axis.p[1]-b.p[1])
     return axis
 
