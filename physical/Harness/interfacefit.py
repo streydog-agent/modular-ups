@@ -6,8 +6,8 @@ from occupation import Obstacle, Search, objects
 from wireforms import forms
 from pieces import prepare
 from kitstep import LIST, STEP, loaded, digest, BOX
-from fixtures import BEFORE, write
-from solid import block, bounds, positive_overlap, union, cyl, Y
+from fixtures import STAMP, write
+from solid import block, bounds, positive_overlap, roundrect, cyl, Y
 import numpy as np
 from paircheck import review, controls
 
@@ -94,46 +94,29 @@ def transfer(assembly, environment):
         assert min(coverage, actual) > target*.99999, row['Anchor']
 
 
-def shoulders(assembly, environment, save=False):
-    """Retain the first result and test the two proposed integral resin shoulders."""
-    old, = [o for o in environment if o.key == 'Station/RT1401']
-    shape = union(old.body, *[cyl(.82, (x, 9.90, 48.), 1.10*Y) for x in (62., 64.54)])
-    shape.check(True)
-    assert len(shape.Solids) == 1 and shape.Volume > old.body.Volume
-    new = Obstacle('Trial', 'RT1401', shape)
-    # The ordered STEP replay already checks each extent to 0.0001 mm.
-    nearby = [r['Instance'] for r in read(LIST)
-              if positive_overlap(new.extent, tuple(float(r[c]) for c in BOX), -.301)]
-    near = Search([o for o in environment if o is not old] +
-                  [Obstacle('Harness', k, assembly[k]) for k in nearby])
-    hits = set()
-    for obj in near.near(shape, .30):
-        gap, volume = compare(new, obj)
-        assert volume <= .00001, obj.key
-        if gap < .00001:
-            hits.add(obj.key)
-    assert hits == {'Station/InletClip', 'Harness/AIR_T_Tail', 'Harness/AIR_N_Tail'}, hits
-    table = []
-    for key, x in (('AIR_T_Tail', 62.), ('AIR_N_Tail', 64.54)):
-        before = old.body.distToShape(assembly[key])[0]
-        after = shape.distToShape(assembly[key])[0]
-        assert .06382 < before < .06383 and after < .00001
-        table.append(['77bcf27', 'RT1401', key, x, 9.90, 48., '+Y', .82, 1.10,
-                      round(old.body.Volume, 6), round(shape.Volume, 6),
-                      round(before, 6), round(after, 6), 'OPEN'])
-    if save:
-        write('Shoulders.csv', ['Station', 'Host', 'Lead', 'X', 'Y', 'Z', 'Axis', 'OD_mm',
-              'Length_mm', 'Old_mm3', 'Trial_mm3', 'OldGap_mm', 'TrialGap_mm', 'State'], table)
-    else:
-        assert [list(r.values()) for r in read(HERE/'Shoulders.csv')] == [
-            list(map(str, row)) for row in table]
-    print('Two RT1401 shoulder gaps retained and trial exits verified.')
+def shoulders(assembly, environment):
+    """Direct shoulder-to-lead contacts and the historic bare bead counterexample."""
+    new, = [o for o in environment if o.key == 'Station/RT1401']
+    old = roundrect(61.37, 5., 46.5, 3.80, 6., 3., 1.35)
+    data = read(HERE/'Shoulders.csv')
+    assert {r['Lead'] for r in data} == {'AIR_T_Tail', 'AIR_N_Tail'}
+    for r in data:
+        wire = assembly[r['Lead']]
+        assert abs(old.Volume-float(r['Old_mm3'])) < .00001
+        assert abs(new.body.Volume-float(r['Trial_mm3'])) < .0002
+        assert abs(old.distToShape(wire)[0]-float(r['OldGap_mm'])) < .00001
+        assert .06382 < float(r['OldGap_mm']) < .06383
+        assert new.body.distToShape(wire)[0] < .00001
+        assert abs(new.body.common(wire).Volume) < .00001
+        pin = cyl(float(r['OD_mm']), tuple(float(r[c]) for c in 'XYZ'), float(r['Length_mm'])*Y)
+        assert abs(pin.cut(new.body).Volume) < .00001
+    print('Both RT1401 exits contact. Historic gaps reproduced separately.')
 
 
 def static(assembly, environment, margin=.30, save=False):
     adverse()
     transfer(assembly, environment)
-    shoulders(assembly, environment, save)
+    shoulders(assembly, environment)
     terms = {r['Instance']: r for r in read(LIST)}
     assert terms.keys() == assembly.keys()
     inventory = sorted(pairs(assembly, environment, margin), key=lambda p: (p[0].key, p[1].key))
@@ -160,14 +143,14 @@ def static(assembly, environment, margin=.30, save=False):
     if save:
         write('Static.csv', ['Loom', 'Owner', 'Target', 'SurfaceGap_mm', 'Common_mm3'], near)
         write('StaticInputs.csv',
-              ['InstalledStation', 'LoomStepSHA256', 'StationStepSHA256BeforeOverlay',
+              ['InstalledStation', 'LoomStepSHA256', 'StationStepSHA256',
                'Entries', 'Solids', 'Margin_mm', 'Candidates', 'Reported', 'State'],
-              [['1', digest(STEP.read_bytes()), BEFORE, len(environment), len(assembly),
+              [['1', digest(STEP.read_bytes()), STAMP, len(environment), len(assembly),
                 margin, len(inventory), len(near), 'HOLD']])
     else:
         receipt, = read(HERE/'StaticInputs.csv')
         assert receipt['LoomStepSHA256'] == digest(STEP.read_bytes())
-        assert receipt['StationStepSHA256BeforeOverlay'] == BEFORE
+        assert receipt['StationStepSHA256'] == STAMP
         assert float(receipt['Margin_mm']) == margin
         assert [int(receipt[k]) for k in ('Entries', 'Solids', 'Candidates', 'Reported')] == [
             len(environment), len(assembly), len(inventory), len(near)]

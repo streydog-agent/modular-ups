@@ -2,7 +2,7 @@
 from dataclasses import dataclass
 import numpy as np
 from terminals import read
-from fixtures import BEFORE, EX, load, revised
+from fixtures import EX, load, station
 from tubes import Part, V
 from solid import X, bounds, shift, orient
 import boards
@@ -20,12 +20,6 @@ class Obstacle:
     @property
     def key(self):
         return self.scope+'/'+self.name
-
-
-def station():
-    stamp, stock = load('Station')
-    assert stamp == BEFORE, 'Reconcile mechanical changes with the latest native build'
-    return stock | revised(stock)
 
 
 def mates():

@@ -71,16 +71,8 @@ def check():
             actual.add((a, row['Owner']+'/'+b))
     expected = set(boundary(material))
     print('Expected interfaces', len(expected), 'actual', len(actual), 'internal contacts', contacts)
-    # The published station leaves two NTC arm gaps. Keep both visible.
-    trial = set()
-    for r in read(HERE/'Shoulders.csv'):
-        assert r['State'] == 'OPEN' and r['Host'] == 'RT1401' and float(r['TrialGap_mm']) == 0.
-        item, = [q for q in source if q['Loom'] == r['Lead'] and q['Owner'] == 'Station'
-                 and q['Target'] == r['Host']]
-        assert .06382 < float(item['SurfaceGap_mm']) == float(r['OldGap_mm']) < .06383
-        trial.add((r['Lead'], 'Station/'+r['Host']))
-    assert len(trial) == 2 and trial <= expected
-    if actual != expected-trial:
+    assert len(expected) == 295 and contacts > 0
+    if actual != expected:
         print('Unexpected', sorted(actual-expected))
         print('Missing', sorted(expected-actual))
         raise ValueError('Revise geometry or intended attachment definition')
@@ -101,7 +93,7 @@ def check():
             assert any(index[q]['Family'] == 'Fillet' for q in internal[k]), k
         if row['Family'] == 'Fillet':
             assert any(index[q]['Family'] == 'Metal' for q in internal[k]), k
-    print('Two unresolved RT1401 interfaces. No unexpected or cross-group contacts.')
+    print('Both RT1401 exits present. No unexpected or cross-group contacts.')
 
 
 if __name__ == '__main__':

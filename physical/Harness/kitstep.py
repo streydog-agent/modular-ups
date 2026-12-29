@@ -11,7 +11,7 @@ import FreeCAD as App
 _pref = App.ParamGet('User parameter:BaseApp/Preferences/Mod/Part/General')
 _curve = _pref.GetInt('WriteSurfaceCurveMode', -1)
 _pref.SetInt('WriteSurfaceCurveMode', 1)
-from tubes import Part
+from tubes import Part, s
 if _curve == -1:
     _pref.RemInt('WriteSurfaceCurveMode')
 else:
@@ -110,8 +110,17 @@ def save(model):
 
 
 if __name__ == '__main__':
-    assert sys.argv[1:] in ([], ['--write'])
-    if sys.argv[1:]:
+    assert sys.argv[1:] in ([], ['--write'], ['--source'])
+    if sys.argv[1:] == ['--write']:
         save(generate())
+    if sys.argv[1:] == ['--source']:
+        source = generate()
+        for current, prior in zip(rows(source), read(LIST), strict=True):
+            for col, value in zip(TITLE, current, strict=True):
+                if col in BOX+['Volume_mm3']:
+                    assert abs(value-float(prior[col])) < .00001, (current[2], col, value, prior[col])
+                else:
+                    assert str(value)==prior[col], (current[2], col, value, prior[col])
+        print('All solids rebuilt from source and matched to exchange index.', flush=True)
     bodies = loaded(deep=True)
     print(len(bodies), 'ordered station wire, termination and support solids')

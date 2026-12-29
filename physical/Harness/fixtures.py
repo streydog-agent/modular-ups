@@ -1,18 +1,15 @@
-"""Identify, overlay and cross-check the provisional mechanical changes.
-
-The station STEP remains owned by Station. All substitutions here are local
-to the fit model. Dimensions in mm in the station frame.
-"""
+"""Read Station directly. Retain the failed 77bcf27 fuse-port tests in isolation."""
 import csv
 import hashlib
 import gzip
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from terminals import HERE, ST, WIRE, FAN, read
-from tubes import s, Part, V, vector, sweep
-from solid import X, Y, Z, block, bore, bounds, cyl, ring, union
+from terminals import HERE, ST, WIRE, read
+from tubes import Part, V
+from solid import Y, bore, bounds, cyl, ring, union
 
 EX = ST / 'Exchange'
+STAMP = '8c41791eb2611b7233264098a027ce2259be2f8e689ba68baeb1a3d56d2a0c5c'
 BEFORE = '1bbeef44b924b7a98d8585ffcbf91018b3d0e07b6a0ab3a13d94754b19e8525e'
 
 
@@ -41,38 +38,15 @@ def load(name):
     return row['SHA256'], result
 
 
-def overlay(st):
-    """Installed maximum jacket. No inference of pressure, pull or free ID."""
-    for ref, x in zip(('501', '1101'), (26.50, 51.50)):
-        pod = st[ref+'Pod']
-        # Fill only the aft wall and then move one 3.90 port down 1.45.
-        plug = cyl(3.90, (x, 62.30, 67.), 1.40*Y)
-        fix = bore(union(pod, plug), cyl(3.90, (x, 62.1, 65.55), 2.1*Y))
-        assert abs(fix.Volume - pod.Volume) < .001
-        yield ref+'Pod', fix
-        for i, z in enumerate((65.55, 77.50)):
-            yield ref+'Sleeve'+str(i), ring(3.90, WIRE[14].od, V(x, 62.2, z), 1.5*Y)
-    for i, (x, y) in enumerate(((114.15, 86.70), (109.80, 92.20))):
-        tube = ring(4.90, WIRE[10].od, V(x, y, 35.85), 9.15*Z)
-        for j, sign in enumerate((-1, 1)):
-            half = block(x, y-3., 35.6, x+3.*sign, y+3., 45.2)
-            yield 'Force'+str(i)+'Bush'+str(j), tube.common(half).removeSplitter()
-    cuts = [cyl(WIRE[int(r['AWG'])].od, (4.30, float(r['Y']), 25.8), 12.4*Z)
-            for r in read(ST/'Comb.csv')]
-    for k, a, b in (('L', 2.2, 4.3), ('R', 4.3, 6.4)):
-        yield 'Comb'+k, bore(block(a, 53.15, 26., b, 140.85, 38.), *cuts)
-    for key, sign in (('FanClipA', -1.), ('FanClipB', 1.)):
-        pad = block(85., 198.+sign*.65, 17.55, 90., 198.+sign*.5*FAN.od, 23.05)
-        yield key, union(st[key], pad)
-
-
-def revised(st):
-    items = dict(overlay(st))
-    assert set(items) == {k for r in read(HERE/'StationChanges.csv') for k in r['Instance'].split()}
-    for k, q in items.items():
-        assert len(q.Solids) == 1 and q.Volume > 0., k
-        q.check(True)
-    return items
+def previous(st):
+    # The old lower-port wall was 1.40 thick at Z67. Reconstruct that port
+    # for the two adverse tests only. It is never merged into the fit model.
+    old = dict(st)
+    for ref, x in (('501', 26.50), ('1101', 51.50)):
+        fill = cyl(3.90, (x, 62.30, 65.55), 1.40*Y)
+        old[ref+'Pod'] = bore(union(st[ref+'Pod'], fill), cyl(3.90, (x, 62.1, 67.), 2.1*Y))
+        old[ref+'Sleeve0'] = ring(3.90, 3.10, V(x, 62.2, 67.), 1.5*Y)
+    return old
 
 
 def adverse(st, alt):
@@ -106,17 +80,33 @@ def write(output, header, rows):
         out.writerows(rows)
 
 
-def check():
+def station():
     digest, st = load('Station')
-    assert digest == BEFORE, 'Reconcile StationChanges.csv with the new publication'
-    alt = revised(st)
-    write('Adverse.csv', ['Terminal', 'Test', 'Gap_mm', 'Intersection_mm3', 'Disposition'],
-          adverse(st, alt))
-    write('Trial.csv', ['StationStepSHA256', 'Instance', 'Before_mm3', 'After_mm3',
-                        'X0_mm', 'Y0_mm', 'Z0_mm', 'X1_mm', 'Y1_mm', 'Z1_mm'],
-          [[digest, k, round(st[k].Volume, 5), round(v.Volume, 5),
-            *[round(f, 5) for f in bounds(v)]] for k, v in alt.items()])
-    print('Identified', len(st), 'station entries. Trial overlay', len(alt), 'entries.')
+    assert digest == STAMP, 'Reconcile Station changes against the installed loom'
+    requested = {k for r in read(HERE/'StationChanges.csv') for k in r['Instance'].split()}
+    trial = read(HERE/'Trial.csv')
+    assert len(trial) == len(requested) == 14
+    assert {r['Instance'] for r in trial} == requested
+    for row in trial:
+        key = row['Instance']
+        item = st[key]
+        assert row['StationStepSHA256'] == BEFORE
+        corners = tuple(float(row[c+i+'_mm']) for i in ('0', '1') for c in 'XYZ')
+        assert max(abs(x-y) for x, y in zip(bounds(item), corners)) < .0001, key
+        assert len(item.Solids) == 1 and abs(item.Volume-float(row['After_mm3'])) < .0001, key
+    return st
+
+
+def check():
+    st = station()
+    old = previous(st)
+    for row in read(HERE/'Trial.csv'):
+        key = row['Instance']
+        if key.endswith(('Pod', 'Sleeve0')):
+            assert abs(old[key].Volume-float(row['Before_mm3'])) < .0001, key
+    assert [list(r.values()) for r in read(HERE/'Adverse.csv')] == [
+        list(map(str, row)) for row in adverse(old, st)]
+    print(len(st), 'direct station entries, 14 revised fixtures, 12 fuse-port controls.')
 
 
 if __name__ == '__main__':

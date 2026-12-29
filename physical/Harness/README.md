@@ -8,7 +8,7 @@
 
 ## Station interface
 
-[The change table](StationChanges.csv) identifies all 14 trial solids in the [Station exchange](../Station/Exchange/StationParts.csv) at `77bcf27`. [Trial](Trial.csv) records STEP SHA256, exact body keys, volumes and outer limits. No electronics, contact positions or housing files change here. The coordinates use the Station frame, in mm.
+[The change table](StationChanges.csv) identifies all 14 historical overlays against `77bcf27`. The [Station exchange](../Station/Exchange/StationParts.csv) incorporates them and both RT1401 shoulders. [Trial](Trial.csv) records STEP SHA256, exact body keys, volumes and outer limits. No electronics, contact positions or housing files change here. The coordinates use the Station frame, in mm.
 
 The FH501.1 and FH1101.2 straight tail solution at the existing gland axis Z67 intersects each deep tab by 5.728 mm³. A centre at Z65.55 permits an underside lap with a nominal 0.110 mm solder gap, but cuts both the old sleeve and rear wall. Moving the lower Ø3.90 hole and sleeve down 1.45 mm clears the jacket by 0.705 mm to the pod wall. The stationary tab and socket stay put. [Adverse](Adverse.csv) includes both rejected paths. Verify bought tag position, eye, terminal orientation, insulation recession, fillet, resulting radial wall and pull before accepting this change.
 
