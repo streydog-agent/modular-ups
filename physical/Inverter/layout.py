@@ -94,6 +94,12 @@ class Carrier:
         folder={"Adapter":HERE,"C4":SOURCE}.get(lib,STOCK)/(lib+".pretty")
         item=k.FootprintLoad(str(folder),name)
         assert item is not None, (lib,name)
+        # Keep the stock UUID sequence. Repeat the local library's only edit.
+        if lib=="Resistor_SMD":
+            ink=[p for p in item.GraphicalItems() if p.GetLayer()==k.F_SilkS]
+            assert len(ink)==2 and all(p.GetWidth()==mm(.12) for p in ink)
+            for p in ink:
+                p.SetWidth(mm(.15))
         item.SetFPID(k.LIB_ID(lib,name))
         item.SetReference(ref)
         value=TERMS[ref] if wire else "M2.5" if hole else CIRCUIT[ref]["Value"]

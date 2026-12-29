@@ -81,12 +81,19 @@ def freeze():
     assert hashlib.sha256((SOURCE/"Inverter.kicad_sch").read_bytes()).hexdigest()==(
         "b41862b433e152c5e10429fde64d3108d8dd2a0357b6a84dedc71c30c208a3c5")
     routed=subprocess.check_output(["git","show","87eea9f752b79d4d5ef74eed9911b17f5dd4a1f9:physical/Inverter/Inverter.kicad_pcb"],cwd=HERE)
-    # 22 legend labels and 5 visible references only. No change to pads, drills,
+    # 22 legend labels, 5 references and 8 resistor silk strokes. No change to pads, drills,
     # contact geometry, placement, vias, tracks, masks, text strings or positions.
     label=rb'(\(layer "[FB]\.SilkS"\)\s+\(uuid "[^"]+"\)\s+\(effects\s+\(font\s+)'
     small=rb'\(size (0\.84|0\.88|0\.9|0\.92|0\.94) \2\)(\s+)\(thickness 0\.15\)'
     resized,count=re.subn(label+small,rb'\1(size 1 1)\3(thickness 0.16)',routed)
-    assert count==27 and resized==g.DRAWING.read_bytes()
+    stroke=rb'\(width 0\.12\)(?=\s+\(type solid\)\s+\)\s+\(layer "F\.SilkS"\))'
+    resized,marks=re.subn(stroke,rb'(width 0.15)',resized)
+    assert (count,marks)==(27,8) and resized==g.DRAWING.read_bytes()
+    for name in ("R_0603_1608Metric","R_2512_6332Metric"):
+        rel=Path("Resistor_SMD.pretty")/(name+".kicad_mod")
+        old=(g.STOCK/rel).read_bytes()
+        assert old.count(b"(width 0.12)")==2
+        assert old.replace(b"(width 0.12)",b"(width 0.15)")==(HERE/rel).read_bytes()
     rules=json.loads((HERE/"Inverter.kicad_pro").read_text())["board"]["design_settings"]
     assert not rules["drc_exclusions"] and len(rules["rule_severities"])==57
     assert set(rules["rule_severities"].values())=={"error","warning"}
@@ -99,7 +106,7 @@ def setup(work):
     # temporary board so KiCad itself compares all components marked on-board.
     d=work/"physical/Inverter"
     d.mkdir(parents=True)
-    for f in ["Adapter.pretty","Shapes"]:
+    for f in ["Adapter.pretty","Resistor_SMD.pretty","Shapes"]:
         shutil.copytree(HERE/f,d/f)
     for f in ["fp-lib-table","Inverter.kicad_pro"]:
         shutil.copyfile(HERE/f,d/f)
