@@ -1,0 +1,482 @@
+Assembly,Group,Instance,Part,Description,Material,Process,Solids,Volume_mm3,X0_mm,Y0_mm,Z0_mm,X1_mm,Y1_mm,Z1_mm,RGB,Source,Motion,Note,State
+Base,Lower tray,Ring00,CK-Boss,Sidewall • thrust collar,5052-H32,laser,1,91.1847,1.2,5.5,103.75,2.4,18.5,116.75,B3C4CC,,,,HOLD
+Base,Lower tray,Ring01,CK-Boss,Sidewall • thrust collar,5052-H32,laser,1,91.1847,1.2,113.0,103.75,2.4,126.0,116.75,B3C4CC,,,,HOLD
+Base,Lower tray,Ring02,CK-Boss,Sidewall • thrust collar,5052-H32,laser,1,91.1847,1.2,229.0,103.75,2.4,242.0,116.75,B3C4CC,,,,HOLD
+Base,Lower tray,Ring03,CK-Boss,Sidewall • thrust collar,5052-H32,laser,1,91.1847,1.2,336.5,103.75,2.4,349.5,116.75,B3C4CC,,,,HOLD
+Base,Lower tray,Ring10,CK-Boss,Sidewall • thrust collar,5052-H32,laser,1,91.1847,421.6,5.5,103.75,422.8,18.5,116.75,B3C4CC,,,,HOLD
+Base,Lower tray,Ring11,CK-Boss,Sidewall • thrust collar,5052-H32,laser,1,91.1847,421.6,113.0,103.75,422.8,126.0,116.75,B3C4CC,,,,HOLD
+Base,Lower tray,Ring12,CK-Boss,Sidewall • thrust collar,5052-H32,laser,1,91.1847,421.6,229.0,103.75,422.8,242.0,116.75,B3C4CC,,,,HOLD
+Base,Lower tray,Ring13,CK-Boss,Sidewall • thrust collar,5052-H32,laser,1,91.1847,421.6,336.5,103.75,422.8,349.5,116.75,B3C4CC,,,,HOLD
+Base,Lower tray,Pan,CK-Pan,Lower well • 1.2 folded 5052,5052-H32,laser + form,1,407143.3132,0.0,0.0,0.0,424.0,355.0,123.8,102D43,,,,HOLD
+Base,Lower tray,Stiffener,CK-Runner,Belly • external load plate,5052-H32,laser,1,218802.3982,3.0,3.0,-1.6,421.0,352.0,-0.1,213A49,,,,HOLD
+Base,Lower tray,Bond,CK-Bond,Belly • structural bond,structural epoxy film,bond,1,14586.8265,3.0,3.0,-0.1,421.0,352.0,0.0,426174,,,,HOLD
+Base,Lower tray,MarkS01_InletGuard,CK-Mark-50-39,Park • Station 1 · inlet,VMQ print,flush coat,1,291.985,29.5,16.5,1.55,79.5,55.5,1.7,426174,,,Return to Station 1 · inlet. Empty case stationary only.,HOLD
+Base,Lower tray,MarkS01_LeadGuard,CK-Mark-27-30,Park • Lead 1 · plug,VMQ print,flush coat,1,120.985,83.5,18.0,1.55,110.5,48.0,1.7,3BA795,,,Return to Lead 1 · plug. Empty case stationary only.,HOLD
+Base,Lower tray,MarkS01_JawBlindP,CK-Mark-28-34,Park • Lead 1 · red jaw,VMQ print,flush coat,1,142.285,33.0,164.5,1.55,61.0,198.5,1.7,CC422B,,,Return to Lead 1 · red jaw. Empty case stationary only.,HOLD
+Base,Lower tray,MarkS01_JawBlindN,CK-Mark-28-34,Park • Lead 1 · return jaw,VMQ print,flush coat,1,142.285,71.0,164.5,1.55,99.0,198.5,1.7,213A49,,,Return to Lead 1 · return jaw. Empty case stationary only.,HOLD
+Base,Lower tray,MarkS02_InletGuard,CK-Mark-50-39,Park • Station 2 · inlet,VMQ print,flush coat,1,291.985,155.5,16.5,1.55,205.5,55.5,1.7,426174,,,Return to Station 2 · inlet. Empty case stationary only.,HOLD
+Base,Lower tray,MarkS02_LeadGuard,CK-Mark-27-30,Park • Lead 2 · plug,VMQ print,flush coat,1,120.985,209.5,18.0,1.55,236.5,48.0,1.7,3BA795,,,Return to Lead 2 · plug. Empty case stationary only.,HOLD
+Base,Lower tray,MarkS02_JawBlindP,CK-Mark-28-34,Park • Lead 2 · red jaw,VMQ print,flush coat,1,142.285,159.0,164.5,1.55,187.0,198.5,1.7,CC422B,,,Return to Lead 2 · red jaw. Empty case stationary only.,HOLD
+Base,Lower tray,MarkS02_JawBlindN,CK-Mark-28-34,Park • Lead 2 · return jaw,VMQ print,flush coat,1,142.285,197.0,164.5,1.55,225.0,198.5,1.7,213A49,,,Return to Lead 2 · return jaw. Empty case stationary only.,HOLD
+Base,Lower tray,MarkS03_InletGuard,CK-Mark-50-39,Park • Station 3 · inlet,VMQ print,flush coat,1,291.985,281.5,16.5,1.55,331.5,55.5,1.7,426174,,,Return to Station 3 · inlet. Empty case stationary only.,HOLD
+Base,Lower tray,MarkS03_LeadGuard,CK-Mark-27-30,Park • Lead 3 · plug,VMQ print,flush coat,1,120.985,335.5,18.0,1.55,362.5,48.0,1.7,3BA795,,,Return to Lead 3 · plug. Empty case stationary only.,HOLD
+Base,Lower tray,MarkS03_JawBlindP,CK-Mark-28-34,Park • Lead 3 · red jaw,VMQ print,flush coat,1,142.285,285.0,164.5,1.55,313.0,198.5,1.7,CC422B,,,Return to Lead 3 · red jaw. Empty case stationary only.,HOLD
+Base,Lower tray,MarkS03_JawBlindN,CK-Mark-28-34,Park • Lead 3 · return jaw,VMQ print,flush coat,1,142.285,323.0,164.5,1.55,351.0,198.5,1.7,213A49,,,Return to Lead 3 · return jaw. Empty case stationary only.,HOLD
+Base,Lower tray,MarkEnds,CK-Mark-86-91.5,Park • Split pair · S01 A and load INV,VMQ print,flush coat,1,1179.835,30.0,66.5,1.55,116.0,158.0,1.7,E19B3C,,,Return to Split pair · S01 A and load INV. Empty case stationary only.,HOLD
+Base,Lower tray,Foot0,CK-Bed-0,Floor • dielectric abrasion liner,PC V-0,die cut,1,39799.0288,2.5,2.5,1.2,421.5,208.1,1.7,94B0B3,,,,HOLD
+Base,Lower tray,Foot1,CK-Bed-1,Floor • dielectric abrasion liner,PC V-0,die cut,1,30040.5832,2.5,209.1,1.2,421.5,352.5,1.7,94B0B3,,,,HOLD
+Base,Lower tray,Split,CK-Split,Central load web • welded to base,5052-H32,laser,1,37077.76,1.2,208.1,1.2,422.8,209.1,89.15,102D43,,,,HOLD
+Base,Lower tray,HoldBase3,CK-Cushion-5.5-7-0.8,Bearing • Base3,FR dielectric VMQ,die cut,1,30.3038,383.25,212.7,1.7,388.75,219.7,2.5,426174,,,"Installed thickness. Match free stack at preload, Lands.csv.",HOLD
+Base,Lower tray,HoldBase4,CK-Cushion-8-8-0.8,Bearing • Base4,FR dielectric VMQ,die cut,1,50.7038,384.9,337.0,1.7,392.9,345.0,2.5,426174,,,"Installed thickness. Match free stack at preload, Lands.csv.",HOLD
+Base,Lower tray,HoldSkid1,CK-Cushion-157-9.5-0.8,Bearing • Skid1,FR dielectric VMQ,die cut,1,1192.7038,127.4,251.75,1.7,284.4,261.25,2.5,426174,,,"Installed thickness. Match free stack at preload, Lands.csv.",HOLD
+Base,Lower tray,HoldSkid2,CK-Cushion-157-9.5-0.8,Bearing • Skid2,FR dielectric VMQ,die cut,1,1192.7038,127.4,309.75,1.7,284.4,319.25,2.5,426174,,,"Installed thickness. Match free stack at preload, Lands.csv.",HOLD
+Base,Lower tray,HoldBase1,CK-Cushion-19-19-0.8,Bearing • Base1,FR dielectric VMQ,die cut,1,288.3038,318.9,266.5,1.7,337.9,285.5,2.5,426174,,,"Installed thickness. Match free stack at preload, Lands.csv.",HOLD
+Base,Lower tray,HoldBase2,CK-Cushion-19-19-0.8,Bearing • Base2,FR dielectric VMQ,die cut,1,288.3038,318.9,312.5,1.7,337.9,331.5,2.5,426174,,,"Installed thickness. Match free stack at preload, Lands.csv.",HOLD
+Base,Lower tray,HoldS01_Foot1,CK-Cushion-7-12-0.8,Bearing • S01_Foot1,FR dielectric VMQ,die cut,1,66.7038,20.95,50.7,1.7,27.95,62.7,2.5,426174,,,"Installed thickness. Match free stack at preload, Lands.csv.",HOLD
+Base,Lower tray,HoldS02_Foot1,CK-Cushion-7-12-0.8,Bearing • S02_Foot1,FR dielectric VMQ,die cut,1,66.7038,146.95,50.7,1.7,153.95,62.7,2.5,426174,,,"Installed thickness. Match free stack at preload, Lands.csv.",HOLD
+Base,Lower tray,HoldS03_Foot1,CK-Cushion-7-12-0.8,Bearing • S03_Foot1,FR dielectric VMQ,die cut,1,66.7038,272.95,50.7,1.7,279.95,62.7,2.5,426174,,,"Installed thickness. Match free stack at preload, Lands.csv.",HOLD
+Base,Lower tray,HoldS01_Foot2,CK-Cushion-7-12-0.8,Bearing • S01_Foot2,FR dielectric VMQ,die cut,1,66.7038,20.95,184.7,1.7,27.95,196.7,2.5,426174,,,"Installed thickness. Match free stack at preload, Lands.csv.",HOLD
+Base,Lower tray,HoldS02_Foot2,CK-Cushion-7-12-0.8,Bearing • S02_Foot2,FR dielectric VMQ,die cut,1,66.7038,146.95,184.7,1.7,153.95,196.7,2.5,426174,,,"Installed thickness. Match free stack at preload, Lands.csv.",HOLD
+Base,Lower tray,HoldS03_Foot2,CK-Cushion-7-12-0.8,Bearing • S03_Foot2,FR dielectric VMQ,die cut,1,66.7038,272.95,184.7,1.7,279.95,196.7,2.5,426174,,,"Installed thickness. Match free stack at preload, Lands.csv.",HOLD
+Base,Lower tray,HoldS01_Foot3,CK-Cushion-7-12-0.8,Bearing • S01_Foot3,FR dielectric VMQ,die cut,1,66.7038,130.65,50.7,1.7,137.65,62.7,2.5,426174,,,"Installed thickness. Match free stack at preload, Lands.csv.",HOLD
+Base,Lower tray,HoldS02_Foot3,CK-Cushion-7-12-0.8,Bearing • S02_Foot3,FR dielectric VMQ,die cut,1,66.7038,256.65,50.7,1.7,263.65,62.7,2.5,426174,,,"Installed thickness. Match free stack at preload, Lands.csv.",HOLD
+Base,Lower tray,HoldS03_Foot3,CK-Cushion-7-12-0.8,Bearing • S03_Foot3,FR dielectric VMQ,die cut,1,66.7038,382.65,50.7,1.7,389.65,62.7,2.5,426174,,,"Installed thickness. Match free stack at preload, Lands.csv.",HOLD
+Base,Lower tray,HoldS01_Foot4,CK-Cushion-7-12-0.8,Bearing • S01_Foot4,FR dielectric VMQ,die cut,1,66.7038,130.65,184.7,1.7,137.65,196.7,2.5,426174,,,"Installed thickness. Match free stack at preload, Lands.csv.",HOLD
+Base,Lower tray,HoldS02_Foot4,CK-Cushion-7-12-0.8,Bearing • S02_Foot4,FR dielectric VMQ,die cut,1,66.7038,256.65,184.7,1.7,263.65,196.7,2.5,426174,,,"Installed thickness. Match free stack at preload, Lands.csv.",HOLD
+Base,Lower tray,HoldS03_Foot4,CK-Cushion-7-12-0.8,Bearing • S03_Foot4,FR dielectric VMQ,die cut,1,66.7038,382.65,184.7,1.7,389.65,196.7,2.5,426174,,,"Installed thickness. Match free stack at preload, Lands.csv.",HOLD
+Base,Lower tray,End000,CK-Stop-0,Frame arrest • Y,FR dielectric VMQ,die cut,1,115.2,18.45,1.2,15.0,22.45,4.4,24.0,426174,,,,HOLD
+Base,Lower tray,End001,CK-Stop-1,Frame arrest • Y,FR dielectric VMQ,die cut,1,39.6,18.45,207.0,15.0,22.45,208.1,24.0,426174,,,,HOLD
+Base,Lower tray,End010,CK-Stop-0,Frame arrest • Y,FR dielectric VMQ,die cut,1,115.2,136.15,1.2,15.0,140.15,4.4,24.0,426174,,,,HOLD
+Base,Lower tray,End011,CK-Stop-1,Frame arrest • Y,FR dielectric VMQ,die cut,1,39.6,136.15,207.0,15.0,140.15,208.1,24.0,426174,,,,HOLD
+Base,Lower tray,End100,CK-Stop-0,Frame arrest • Y,FR dielectric VMQ,die cut,1,115.2,144.45,1.2,15.0,148.45,4.4,24.0,426174,,,,HOLD
+Base,Lower tray,End101,CK-Stop-1,Frame arrest • Y,FR dielectric VMQ,die cut,1,39.6,144.45,207.0,15.0,148.45,208.1,24.0,426174,,,,HOLD
+Base,Lower tray,End110,CK-Stop-0,Frame arrest • Y,FR dielectric VMQ,die cut,1,115.2,262.15,1.2,15.0,266.15,4.4,24.0,426174,,,,HOLD
+Base,Lower tray,End111,CK-Stop-1,Frame arrest • Y,FR dielectric VMQ,die cut,1,39.6,262.15,207.0,15.0,266.15,208.1,24.0,426174,,,,HOLD
+Base,Lower tray,End200,CK-Stop-0,Frame arrest • Y,FR dielectric VMQ,die cut,1,115.2,270.45,1.2,15.0,274.45,4.4,24.0,426174,,,,HOLD
+Base,Lower tray,End201,CK-Stop-1,Frame arrest • Y,FR dielectric VMQ,die cut,1,39.6,270.45,207.0,15.0,274.45,208.1,24.0,426174,,,,HOLD
+Base,Lower tray,End210,CK-Stop-0,Frame arrest • Y,FR dielectric VMQ,die cut,1,115.2,388.15,1.2,15.0,392.15,4.4,24.0,426174,,,,HOLD
+Base,Lower tray,End211,CK-Stop-1,Frame arrest • Y,FR dielectric VMQ,die cut,1,39.6,388.15,207.0,15.0,392.15,208.1,24.0,426174,,,,HOLD
+Base,Lower tray,Side00,CK-Mouth-Outer,Frame arrest • X,dielectric 95A polyurethane,mould,1,1506.0,11.3,30.0,1.7,17.3,50.0,14.25,213A49,,,Flexible entrance with bonded foot. Keep seam ends below rail contacts.,HOLD
+Base,Lower tray,Side01,CK-Mouth-Key,Frame arrest • X,dielectric 95A polyurethane,mould,1,451.8,141.4,30.0,1.7,143.2,50.0,14.25,213A49,,,Flexible entrance with bonded foot. Keep seam ends below rail contacts.,HOLD
+Base,Lower tray,Side02,CK-Mouth-Key,Frame arrest • X,dielectric 95A polyurethane,mould,1,451.8,267.4,30.0,1.7,269.2,50.0,14.25,213A49,,,Flexible entrance with bonded foot. Keep seam ends below rail contacts.,HOLD
+Base,Lower tray,Side03,CK-Mouth-Outer,Frame arrest • X,dielectric 95A polyurethane,mould,1,1506.0,393.3,30.0,1.7,399.3,50.0,14.25,213A49,,,Flexible entrance with bonded foot. Keep seam ends below rail contacts.,HOLD
+Base,Lower tray,Side10,CK-Mouth-Outer,Frame arrest • X,dielectric 95A polyurethane,mould,1,1506.0,11.3,167.0,1.7,17.3,187.0,14.25,213A49,,,Flexible entrance with bonded foot. Keep seam ends below rail contacts.,HOLD
+Base,Lower tray,Side11,CK-Mouth-Key,Frame arrest • X,dielectric 95A polyurethane,mould,1,451.8,141.4,167.0,1.7,143.2,187.0,14.25,213A49,,,Flexible entrance with bonded foot. Keep seam ends below rail contacts.,HOLD
+Base,Lower tray,Side12,CK-Mouth-Key,Frame arrest • X,dielectric 95A polyurethane,mould,1,451.8,267.4,167.0,1.7,269.2,187.0,14.25,213A49,,,Flexible entrance with bonded foot. Keep seam ends below rail contacts.,HOLD
+Base,Lower tray,Side13,CK-Mouth-Outer,Frame arrest • X,dielectric 95A polyurethane,mould,1,1506.0,393.3,167.0,1.7,399.3,187.0,14.25,213A49,,,Flexible entrance with bonded foot. Keep seam ends below rail contacts.,HOLD
+Base,Field kit • bonded tool rack,ToolTray,CK-ToolTray,Tool rack • compliant fitted block,dielectric VMQ,mould,1,39776.0249,12.0,232.0,1.7,71.0,300.0,14.4,426174,,,Nominal compressed block from Z1.70 to 14.40. Bond only to insulating floor liner.,HOLD
+Base,Field kit • bonded tool rack,ToolTab0,CK-Tab-4.65,Pliable retainer • 1,dielectric VMQ,die cut,1,29.295,12.0,257.0,14.4,16.65,264.0,15.3,3BA795,,,Bond on lands only. Finger deflection and tear-life proof open.,HOLD
+Base,Field kit • bonded tool rack,ToolTab1,CK-Tab-6.3,Pliable retainer • 2,dielectric VMQ,die cut,1,39.69,24.35,257.0,14.4,30.65,264.0,15.3,3BA795,,,Bond on lands only. Finger deflection and tear-life proof open.,HOLD
+Base,Field kit • bonded tool rack,ToolTab2,CK-Tab-6.6,Pliable retainer • 3,dielectric VMQ,die cut,1,41.58,38.65,257.0,14.4,45.25,264.0,15.3,3BA795,,,Bond on lands only. Finger deflection and tear-life proof open.,HOLD
+Base,Field kit • bonded tool rack,ToolTab3,CK-Tab-4.25,Pliable retainer • 4,dielectric VMQ,die cut,1,26.775,46.75,257.0,14.4,51.0,264.0,15.3,3BA795,,,Bond on lands only. Finger deflection and tear-life proof open.,HOLD
+Base,Field kit • Station,FieldWedge,ST-Release,Seam latch and boot release,unfilled PEEK,machine,1,1640.2564,16.0,236.0,4.7,25.0,275.9,14.1,3BA795,Station/Exchange/Tools.step,,,HOLD
+Base,Field kit • Station,FieldFine,ST-Blade-Fine,Slotted • Fine,17-4 PH H1150,machine,1,152.1932,32.9179,236.0,7.85,36.3821,258.0,11.05,9CA9B1,Station/Exchange/Tools.step,,,HOLD
+Base,Field kit • Station,FieldWide,ST-Blade-Wide,Slotted • Wide,17-4 PH H1150,machine,1,445.6488,31.375,272.0,6.175,37.925,294.0,12.725,9CA9B1,Station/Exchange/Tools.step,,,HOLD
+Base,Field kit • Station,FieldHandle,ST-Handle,Driver • noncircular grip,unfilled PEEK,machine,1,2418.1105,30.0,250.0,4.8,39.3,280.0,14.1,213A49,Station/Exchange/Tools.step,,,HOLD
+Base,Field kit • three service tools,FieldHex,CK-Wrench-2,"Common key • 2 AF, short",S2 steel,form,1,177.6502,45.0,241.0,11.8453,67.5,273.5,14.1547,9CA9B1,,,Shared M3 service key. Same R4 and 17.5 / 27.5 straights.,HOLD
+Roof,Closure,Inhibit00,CK-Interlock,Carry lock • positive inhibit rod,5052,turn,1,76.9062,14.76,10.8,106.8,17.16,13.2,123.8,B3C4CC,,,Inside weld before finish. Blocks tray screw withdrawal.,HOLD
+Roof,Closure,LidBolt00,CK-Roof-screw,Top cover • captive M2.5,304 SS,turn,1,44.1972,4.0,6.3,115.95,9.0,11.3,124.95,9CA9B1,,cover bolt,Release 3.60. Hex 1.50.,HOLD
+Roof,Closure,Trap00,CK-Roof-clip,Top cover • swaged keeper,301 spring,turn,1,7.4332,3.9,6.2,123.0,9.1,11.4,123.8,9CA9B1,,,,HOLD
+Roof,Closure,Inhibit01,CK-Interlock,Carry lock • positive inhibit rod,5052,turn,1,76.9062,14.76,118.3,106.8,17.16,120.7,123.8,B3C4CC,,,Inside weld before finish. Blocks tray screw withdrawal.,HOLD
+Roof,Closure,Inhibit02,CK-Interlock,Carry lock • positive inhibit rod,5052,turn,1,76.9062,14.76,234.3,106.8,17.16,236.7,123.8,B3C4CC,,,Inside weld before finish. Blocks tray screw withdrawal.,HOLD
+Roof,Closure,Inhibit03,CK-Interlock,Carry lock • positive inhibit rod,5052,turn,1,76.9062,14.76,341.8,106.8,17.16,344.2,123.8,B3C4CC,,,Inside weld before finish. Blocks tray screw withdrawal.,HOLD
+Roof,Closure,LidBolt03,CK-Roof-screw,Top cover • captive M2.5,304 SS,turn,1,44.1972,4.0,337.3,115.95,9.0,342.3,124.95,9CA9B1,,cover bolt,Release 3.60. Hex 1.50.,HOLD
+Roof,Closure,Trap03,CK-Roof-clip,Top cover • swaged keeper,301 spring,turn,1,7.4332,3.9,337.2,123.0,9.1,342.4,123.8,9CA9B1,,,,HOLD
+Roof,Closure,Inhibit10,CK-Interlock,Carry lock • positive inhibit rod,5052,turn,1,76.9062,406.84,10.8,106.8,409.24,13.2,123.8,B3C4CC,,,Inside weld before finish. Blocks tray screw withdrawal.,HOLD
+Roof,Closure,LidBolt10,CK-Roof-screw,Top cover • captive M2.5,304 SS,turn,1,44.1972,415.0,12.7,115.95,420.0,17.7,124.95,9CA9B1,,cover bolt,Release 3.60. Hex 1.50.,HOLD
+Roof,Closure,Trap10,CK-Roof-clip,Top cover • swaged keeper,301 spring,turn,1,7.4332,414.9,12.6,123.0,420.1,17.8,123.8,9CA9B1,,,,HOLD
+Roof,Closure,Inhibit11,CK-Interlock,Carry lock • positive inhibit rod,5052,turn,1,76.9062,406.84,118.3,106.8,409.24,120.7,123.8,B3C4CC,,,Inside weld before finish. Blocks tray screw withdrawal.,HOLD
+Roof,Closure,Inhibit12,CK-Interlock,Carry lock • positive inhibit rod,5052,turn,1,76.9062,406.84,234.3,106.8,409.24,236.7,123.8,B3C4CC,,,Inside weld before finish. Blocks tray screw withdrawal.,HOLD
+Roof,Closure,Inhibit13,CK-Interlock,Carry lock • positive inhibit rod,5052,turn,1,76.9062,406.84,341.8,106.8,409.24,344.2,123.8,B3C4CC,,,Inside weld before finish. Blocks tray screw withdrawal.,HOLD
+Roof,Closure,LidBolt13,CK-Roof-screw,Top cover • captive M2.5,304 SS,turn,1,44.1972,415.0,343.7,115.95,420.0,348.7,124.95,9CA9B1,,cover bolt,Release 3.60. Hex 1.50.,HOLD
+Roof,Closure,Trap13,CK-Roof-clip,Top cover • swaged keeper,301 spring,turn,1,7.4332,414.9,343.6,123.0,420.1,348.8,123.8,9CA9B1,,,,HOLD
+Roof,Closure,Skin,CK-Roof,Lift-off closure • two grip windows,5052-H32,laser,1,166521.3173,0.0,0.0,123.8,424.0,355.0,125.0,D0DAE0,,,,HOLD
+Shelf,Carrying cassette,Sheet,CK-Shelf,Shelf • structural diaphragm,5052-H32,laser,1,145739.5686,3.5,2.75,89.95,420.5,352.25,90.95,B3C4CC,,,,HOLD
+Shelf,Carrying cassette,Rim0,CK-Rim,Carry • edge rail,5052-H32,laser + form,1,25198.3362,19.5,3.0,90.95,404.5,17.0,121.95,102D43,,,,HOLD
+Shelf,Carrying cassette,Beam0,CK-Rail,Carry • diaphragm rail,5052-H32,laser,1,23870.0,19.5,118.5,90.95,404.5,120.5,121.95,426174,,,,HOLD
+Shelf,Carrying cassette,Rim1,CK-Rim,Carry • edge rail,5052-H32,laser + form,1,25198.3362,19.5,338.0,90.95,404.5,352.0,121.95,102D43,,,,HOLD
+Shelf,Carrying cassette,Beam1,CK-Rail,Carry • diaphragm rail,5052-H32,laser,1,23870.0,19.5,234.5,90.95,404.5,236.5,121.95,426174,,,,HOLD
+Shelf,Carrying cassette,Rib1,CK-Rib-113.5-11,Transfer rib • 113.5 x 11.0,5052-H32,laser,1,2497.0,23.5,5.0,90.95,25.5,118.5,101.95,426174,,,,HOLD
+Shelf,Carrying cassette,Rib2,CK-Rib-44.5-11,Transfer rib • 44.5 x 11.0,5052-H32,laser,1,979.0,77.0,5.0,90.95,79.0,49.5,101.95,426174,,,,HOLD
+Shelf,Carrying cassette,Rib3,CK-Rib-22-11,Transfer rib • 22.0 x 11.0,5052-H32,laser,1,484.0,77.0,96.5,90.95,79.0,118.5,101.95,426174,,,,HOLD
+Shelf,Carrying cassette,Rib4,CK-Rib-44.5-11,Transfer rib • 44.5 x 11.0,5052-H32,laser,1,979.0,140.0,5.0,90.95,142.0,49.5,101.95,426174,,,,HOLD
+Shelf,Carrying cassette,Rib5,CK-Rib-22-11,Transfer rib • 22.0 x 11.0,5052-H32,laser,1,484.0,140.0,96.5,90.95,142.0,118.5,101.95,426174,,,,HOLD
+Shelf,Carrying cassette,Rib6,CK-Rib-44.5-11,Transfer rib • 44.5 x 11.0,5052-H32,laser,1,979.0,157.0,5.0,90.95,159.0,49.5,101.95,426174,,,,HOLD
+Shelf,Carrying cassette,Rib7,CK-Rib-22-11,Transfer rib • 22.0 x 11.0,5052-H32,laser,1,484.0,157.0,96.5,90.95,159.0,118.5,101.95,426174,,,,HOLD
+Shelf,Carrying cassette,Rib8,CK-Rib-113.5-8.8,Transfer rib • 113.5 x 8.8,5052-H32,laser,1,1997.6,221.0,5.0,90.95,223.0,118.5,99.75,426174,,,,HOLD
+Shelf,Carrying cassette,Rib9,CK-Rib-113.5-8.8,Transfer rib • 113.5 x 8.8,5052-H32,laser,1,1997.6,266.0,5.0,90.95,268.0,118.5,99.75,426174,,,,HOLD
+Shelf,Carrying cassette,Rib10,CK-Rib-113.5-5.8,Transfer rib • 113.5 x 5.8,5052-H32,laser,1,1316.6,306.0,5.0,90.95,308.0,118.5,96.75,426174,,,,HOLD
+Shelf,Carrying cassette,Rib11,CK-Rib-113.5-5.8,Transfer rib • 113.5 x 5.8,5052-H32,laser,1,1316.6,355.0,5.0,90.95,357.0,118.5,96.75,426174,,,,HOLD
+Shelf,Carrying cassette,Rib12,CK-Rib-113.5-3.9,Transfer rib • 113.5 x 3.9,5052-H32,laser,1,885.3,387.0,5.0,90.95,389.0,118.5,94.85,426174,,,,HOLD
+Shelf,Carrying cassette,Rib13,CK-Rib-113.5-3.9,Transfer rib • 113.5 x 3.9,5052-H32,laser,1,885.3,397.0,5.0,90.95,399.0,118.5,94.85,426174,,,,HOLD
+Shelf,Carrying cassette,Rib14,CK-Rib-114-11,Transfer rib • 114.0 x 11.0,5052-H32,laser,1,2508.0,23.5,120.5,90.95,25.5,234.5,101.95,426174,,,,HOLD
+Shelf,Carrying cassette,Rib15,CK-Rib-114-11,Transfer rib • 114.0 x 11.0,5052-H32,laser,1,2508.0,77.0,120.5,90.95,79.0,234.5,101.95,426174,,,,HOLD
+Shelf,Carrying cassette,Rib16,CK-Rib-114-11,Transfer rib • 114.0 x 11.0,5052-H32,laser,1,2508.0,140.0,120.5,90.95,142.0,234.5,101.95,426174,,,,HOLD
+Shelf,Carrying cassette,Rib17,CK-Rib-114-11,Transfer rib • 114.0 x 11.0,5052-H32,laser,1,2508.0,157.0,120.5,90.95,159.0,234.5,101.95,426174,,,,HOLD
+Shelf,Carrying cassette,Rib18,CK-Rib-114-8.8,Transfer rib • 114.0 x 8.8,5052-H32,laser,1,2006.4,221.0,120.5,90.95,223.0,234.5,99.75,426174,,,,HOLD
+Shelf,Carrying cassette,Rib19,CK-Rib-114-8.8,Transfer rib • 114.0 x 8.8,5052-H32,laser,1,2006.4,266.0,120.5,90.95,268.0,234.5,99.75,426174,,,,HOLD
+Shelf,Carrying cassette,Rib20,CK-Rib-114-5.8,Transfer rib • 114.0 x 5.8,5052-H32,laser,1,1322.4,306.0,120.5,90.95,308.0,234.5,96.75,426174,,,,HOLD
+Shelf,Carrying cassette,Rib21,CK-Rib-114-5.8,Transfer rib • 114.0 x 5.8,5052-H32,laser,1,1322.4,355.0,120.5,90.95,357.0,234.5,96.75,426174,,,,HOLD
+Shelf,Carrying cassette,Rib22,CK-Rib-114-3.9,Transfer rib • 114.0 x 3.9,5052-H32,laser,1,889.2,387.0,120.5,90.95,389.0,234.5,94.85,426174,,,,HOLD
+Shelf,Carrying cassette,Rib23,CK-Rib-114-3.9,Transfer rib • 114.0 x 3.9,5052-H32,laser,1,889.2,397.0,120.5,90.95,399.0,234.5,94.85,426174,,,,HOLD
+Shelf,Carrying cassette,Rib24,CK-Rib-113.5-11,Transfer rib • 113.5 x 11.0,5052-H32,laser,1,2497.0,398.5,236.5,90.95,400.5,350.0,101.95,426174,,,,HOLD
+Shelf,Carrying cassette,Rib25,CK-Rib-44.5-11,Transfer rib • 44.5 x 11.0,5052-H32,laser,1,979.0,345.0,305.5,90.95,347.0,350.0,101.95,426174,,,,HOLD
+Shelf,Carrying cassette,Rib26,CK-Rib-22-11,Transfer rib • 22.0 x 11.0,5052-H32,laser,1,484.0,345.0,236.5,90.95,347.0,258.5,101.95,426174,,,,HOLD
+Shelf,Carrying cassette,Rib27,CK-Rib-44.5-11,Transfer rib • 44.5 x 11.0,5052-H32,laser,1,979.0,282.0,305.5,90.95,284.0,350.0,101.95,426174,,,,HOLD
+Shelf,Carrying cassette,Rib28,CK-Rib-22-11,Transfer rib • 22.0 x 11.0,5052-H32,laser,1,484.0,282.0,236.5,90.95,284.0,258.5,101.95,426174,,,,HOLD
+Shelf,Carrying cassette,Rib29,CK-Rib-44.5-11,Transfer rib • 44.5 x 11.0,5052-H32,laser,1,979.0,265.0,305.5,90.95,267.0,350.0,101.95,426174,,,,HOLD
+Shelf,Carrying cassette,Rib30,CK-Rib-22-11,Transfer rib • 22.0 x 11.0,5052-H32,laser,1,484.0,265.0,236.5,90.95,267.0,258.5,101.95,426174,,,,HOLD
+Shelf,Carrying cassette,Rib31,CK-Rib-113.5-8.8,Transfer rib • 113.5 x 8.8,5052-H32,laser,1,1997.6,201.0,236.5,90.95,203.0,350.0,99.75,426174,,,,HOLD
+Shelf,Carrying cassette,Rib32,CK-Rib-113.5-8.8,Transfer rib • 113.5 x 8.8,5052-H32,laser,1,1997.6,156.0,236.5,90.95,158.0,350.0,99.75,426174,,,,HOLD
+Shelf,Carrying cassette,Rib33,CK-Rib-113.5-5.8,Transfer rib • 113.5 x 5.8,5052-H32,laser,1,1316.6,116.0,236.5,90.95,118.0,350.0,96.75,426174,,,,HOLD
+Shelf,Carrying cassette,Rib34,CK-Rib-113.5-5.8,Transfer rib • 113.5 x 5.8,5052-H32,laser,1,1316.6,67.0,236.5,90.95,69.0,350.0,96.75,426174,,,,HOLD
+Shelf,Carrying cassette,Rib35,CK-Rib-113.5-3.9,Transfer rib • 113.5 x 3.9,5052-H32,laser,1,885.3,35.0,236.5,90.95,37.0,350.0,94.85,426174,,,,HOLD
+Shelf,Carrying cassette,Rib36,CK-Rib-113.5-3.9,Transfer rib • 113.5 x 3.9,5052-H32,laser,1,885.3,25.0,236.5,90.95,27.0,350.0,94.85,426174,,,,HOLD
+Shelf,Carrying cassette,Dock00,CK-Corner,Carry lock • transfer block,6061-T6,machine,1,7165.7919,3.5,4.5,90.95,19.5,19.5,123.75,102D43,,,,HOLD
+Shelf,Carrying cassette,Barrel00,CK-Lock-M5,Carry lock • retract inward,17-4 H1150,turn,1,318.286,0.1,7.0,105.5,14.5,17.0,115.5,9CA9B1,,carry screw,M5 × 0.50. Hex 3. Inward to retract. Outward to secure.,HOLD
+Shelf,Carrying cassette,Pin00,CK-Stop-dowel,Carry lock • travel stop,17-4 H1150,turn,1,31.2494,7.8,13.78,102.5,9.2,15.18,122.8,9CA9B1,,,,HOLD
+Shelf,Carrying cassette,Dock01,CK-Spine,Carry lock • transfer block,6061-T6,machine,1,7233.6552,3.5,112.0,90.95,19.5,127.0,123.75,102D43,,,,HOLD
+Shelf,Carrying cassette,Barrel01,CK-Lock-M5,Carry lock • retract inward,17-4 H1150,turn,1,318.286,0.1,114.5,105.5,14.5,124.5,115.5,9CA9B1,,carry screw,M5 × 0.50. Hex 3. Inward to retract. Outward to secure.,HOLD
+Shelf,Carrying cassette,Pin01,CK-Stop-dowel,Carry lock • travel stop,17-4 H1150,turn,1,31.2494,7.8,121.28,102.5,9.2,122.68,122.8,9CA9B1,,,,HOLD
+Shelf,Carrying cassette,Dock02,CK-Spine,Carry lock • transfer block,6061-T6,machine,1,7233.6552,3.5,228.0,90.95,19.5,243.0,123.75,102D43,,,,HOLD
+Shelf,Carrying cassette,Barrel02,CK-Lock-M5,Carry lock • retract inward,17-4 H1150,turn,1,318.286,0.1,230.5,105.5,14.5,240.5,115.5,9CA9B1,,carry screw,M5 × 0.50. Hex 3. Inward to retract. Outward to secure.,HOLD
+Shelf,Carrying cassette,Pin02,CK-Stop-dowel,Carry lock • travel stop,17-4 H1150,turn,1,31.2494,7.8,237.28,102.5,9.2,238.68,122.8,9CA9B1,,,,HOLD
+Shelf,Carrying cassette,Dock03,CK-Corner,Carry lock • transfer block,6061-T6,machine,1,7165.7919,3.5,335.5,90.95,19.5,350.5,123.75,102D43,,,,HOLD
+Shelf,Carrying cassette,Barrel03,CK-Lock-M5,Carry lock • retract inward,17-4 H1150,turn,1,318.286,0.1,338.0,105.5,14.5,348.0,115.5,9CA9B1,,carry screw,M5 × 0.50. Hex 3. Inward to retract. Outward to secure.,HOLD
+Shelf,Carrying cassette,Pin03,CK-Stop-dowel,Carry lock • travel stop,17-4 H1150,turn,1,31.2494,7.8,344.78,102.5,9.2,346.18,122.8,9CA9B1,,,,HOLD
+Shelf,Carrying cassette,Dock10,CK-Corner,Carry lock • transfer block,6061-T6,machine,1,7165.7919,404.5,4.5,90.95,420.5,19.5,123.75,102D43,,,,HOLD
+Shelf,Carrying cassette,Barrel10,CK-Lock-M5,Carry lock • retract inward,17-4 H1150,turn,1,318.286,409.5,7.0,105.5,423.9,17.0,115.5,9CA9B1,,carry screw,M5 × 0.50. Hex 3. Inward to retract. Outward to secure.,HOLD
+Shelf,Carrying cassette,Pin10,CK-Stop-dowel,Carry lock • travel stop,17-4 H1150,turn,1,31.2494,414.8,8.82,102.5,416.2,10.22,122.8,9CA9B1,,,,HOLD
+Shelf,Carrying cassette,Dock11,CK-Spine,Carry lock • transfer block,6061-T6,machine,1,7233.6552,404.5,112.0,90.95,420.5,127.0,123.75,102D43,,,,HOLD
+Shelf,Carrying cassette,Barrel11,CK-Lock-M5,Carry lock • retract inward,17-4 H1150,turn,1,318.286,409.5,114.5,105.5,423.9,124.5,115.5,9CA9B1,,carry screw,M5 × 0.50. Hex 3. Inward to retract. Outward to secure.,HOLD
+Shelf,Carrying cassette,Pin11,CK-Stop-dowel,Carry lock • travel stop,17-4 H1150,turn,1,31.2494,414.8,116.32,102.5,416.2,117.72,122.8,9CA9B1,,,,HOLD
+Shelf,Carrying cassette,Dock12,CK-Spine,Carry lock • transfer block,6061-T6,machine,1,7233.6552,404.5,228.0,90.95,420.5,243.0,123.75,102D43,,,,HOLD
+Shelf,Carrying cassette,Barrel12,CK-Lock-M5,Carry lock • retract inward,17-4 H1150,turn,1,318.286,409.5,230.5,105.5,423.9,240.5,115.5,9CA9B1,,carry screw,M5 × 0.50. Hex 3. Inward to retract. Outward to secure.,HOLD
+Shelf,Carrying cassette,Pin12,CK-Stop-dowel,Carry lock • travel stop,17-4 H1150,turn,1,31.2494,414.8,232.32,102.5,416.2,233.72,122.8,9CA9B1,,,,HOLD
+Shelf,Carrying cassette,Dock13,CK-Corner,Carry lock • transfer block,6061-T6,machine,1,7165.7919,404.5,335.5,90.95,420.5,350.5,123.75,102D43,,,,HOLD
+Shelf,Carrying cassette,Barrel13,CK-Lock-M5,Carry lock • retract inward,17-4 H1150,turn,1,318.286,409.5,338.0,105.5,423.9,348.0,115.5,9CA9B1,,carry screw,M5 × 0.50. Hex 3. Inward to retract. Outward to secure.,HOLD
+Shelf,Carrying cassette,Pin13,CK-Stop-dowel,Carry lock • travel stop,17-4 H1150,turn,1,31.2494,414.8,339.82,102.5,416.2,341.22,122.8,9CA9B1,,,,HOLD
+Shelf,Carrying cassette,Key0,CK-Wrench-3,L wrench • 3.0 AF,S2 steel,form,1,399.7129,70.9679,56.0,96.0,74.4321,89.0,119.0,9CA9B1,,,Remove with lid shut through carrying opening.,HOLD
+Shelf,Carrying cassette,KeyClip00,CK-Wrench-clip-3,Driver retainer,FR polyurethane 80A,mould,1,121.0657,70.0,60.0,94.0,75.3,65.0,101.0,426174,,,,HOLD
+Shelf,Carrying cassette,KeyClip01,CK-Wrench-clip-3,Driver retainer,FR polyurethane 80A,mould,1,121.0657,70.0,75.0,94.0,75.3,80.0,101.0,426174,,,,HOLD
+Shelf,Carrying cassette,KeyClip02,CK-Wrench-clip-3,Driver retainer,FR polyurethane 80A,mould,1,121.0657,70.0,84.0,110.0,75.3,91.0,115.0,426174,,,,HOLD
+Shelf,Carrying cassette,Well0,CK-Grip,Handwell • continuous root,6061-T6,machine,1,37252.8072,68.0,49.5,90.95,188.0,96.5,122.75,102D43,,,Machine inverted. Secure perimeter to carry ribs.,HOLD
+Shelf,Carrying cassette,BaseFilm0,CK-GripPad,Handwell • finger land,PC V-0,laser,1,1217.1416,70.0,52.5,90.95,186.0,94.5,91.2,213A49,,,,HOLD
+Shelf,Carrying cassette,Key1,CK-Wrench-1.5,L wrench • 1.5 AF,S2 steel,form,1,99.9282,350.434,266.75,96.75,352.166,299.0,119.0,9CA9B1,,,Remove with lid shut through carrying opening.,HOLD
+Shelf,Carrying cassette,KeyClip10,CK-Wrench-clip-1.5,Driver retainer,FR polyurethane 80A,mould,1,157.6417,348.7,290.0,94.0,354.0,295.0,101.0,426174,,,,HOLD
+Shelf,Carrying cassette,KeyClip11,CK-Wrench-clip-1.5,Driver retainer,FR polyurethane 80A,mould,1,157.6417,348.7,275.0,94.0,354.0,280.0,101.0,426174,,,,HOLD
+Shelf,Carrying cassette,KeyClip12,CK-Wrench-clip-1.5,Driver retainer,FR polyurethane 80A,mould,1,157.6417,348.7,264.0,110.0,354.0,271.0,115.0,426174,,,,HOLD
+Shelf,Carrying cassette,Well1,CK-Grip,Handwell • continuous root,6061-T6,machine,1,37252.8072,236.0,258.5,90.95,356.0,305.5,122.75,102D43,,,Machine inverted. Secure perimeter to carry ribs.,HOLD
+Shelf,Carrying cassette,BaseFilm1,CK-GripPad,Handwell • finger land,PC V-0,laser,1,1217.1416,238.0,260.5,90.95,354.0,302.5,91.2,213A49,,,,HOLD
+Shelf,Carrying cassette,Liner0,CK-Liner-61-44.5,Lead pocket • dielectric liner,PC V-0,laser,1,678.625,79.0,5.0,90.95,140.0,49.5,91.2,94B0B3,,,,HOLD
+Shelf,Carrying cassette,Liner1,CK-Liner-15-44.5,Lead pocket • dielectric liner,PC V-0,laser,1,166.875,142.0,5.0,90.95,157.0,49.5,91.2,94B0B3,,,,HOLD
+Shelf,Carrying cassette,Liner2,CK-Liner-Cut2,Lead pocket • dielectric liner,PC V-0,laser,1,1420.2168,159.0,5.0,90.95,221.0,118.5,91.2,94B0B3,,,,HOLD
+Shelf,Carrying cassette,Liner3,CK-Liner-Cut3,Lead pocket • dielectric liner,PC V-0,laser,1,1357.2793,25.5,5.0,90.95,77.0,118.5,91.2,94B0B3,,,,HOLD
+Shelf,Carrying cassette,Liner4,CK-Liner-19.7-83.5,Lead pocket • dielectric liner,PC V-0,laser,1,411.2375,3.8,20.0,90.95,23.5,103.5,91.2,94B0B3,,,,HOLD
+Shelf,Carrying cassette,Liner5,CK-Liner-43-113.5,Lead pocket • dielectric liner,PC V-0,laser,1,1220.125,223.0,5.0,90.95,266.0,118.5,91.2,94B0B3,,,,HOLD
+Shelf,Carrying cassette,Liner6,CK-Liner-38-113.5,Lead pocket • dielectric liner,PC V-0,laser,1,1078.25,268.0,5.0,90.95,306.0,118.5,91.2,94B0B3,,,,HOLD
+Shelf,Carrying cassette,Liner7,CK-Liner-47-113.5,Lead pocket • dielectric liner,PC V-0,laser,1,1333.625,308.0,5.0,90.95,355.0,118.5,91.2,94B0B3,,,,HOLD
+Shelf,Carrying cassette,Liner8,CK-Liner-30-113.5,Lead pocket • dielectric liner,PC V-0,laser,1,851.25,357.0,5.0,90.95,387.0,118.5,91.2,94B0B3,,,,HOLD
+Shelf,Carrying cassette,Liner9,CK-Liner-8-113.5,Lead pocket • dielectric liner,PC V-0,laser,1,227.0,389.0,5.0,90.95,397.0,118.5,91.2,94B0B3,,,,HOLD
+Shelf,Carrying cassette,Liner10,CK-Liner-Cut10,Lead pocket • dielectric liner,PC V-0,laser,1,450.05,399.0,5.0,90.95,420.2,118.5,91.2,94B0B3,,,,HOLD
+Shelf,Carrying cassette,Liner11,CK-Liner-61-22,Lead pocket • dielectric liner,PC V-0,laser,1,335.5,79.0,96.5,90.95,140.0,118.5,91.2,94B0B3,,,,HOLD
+Shelf,Carrying cassette,Liner12,CK-Liner-15-22,Lead pocket • dielectric liner,PC V-0,laser,1,82.5,142.0,96.5,90.95,157.0,118.5,91.2,94B0B3,,,,HOLD
+Shelf,Carrying cassette,Liner13,CK-Liner-19.7-84,Lead pocket • dielectric liner,PC V-0,laser,1,413.7,3.8,135.5,90.95,23.5,219.5,91.2,94B0B3,,,,HOLD
+Shelf,Carrying cassette,Liner14,CK-Liner-51.5-114,Lead pocket • dielectric liner,PC V-0,laser,1,1467.75,25.5,120.5,90.95,77.0,234.5,91.2,94B0B3,,,,HOLD
+Shelf,Carrying cassette,Liner15,CK-Liner-61-114,Lead pocket • dielectric liner,PC V-0,laser,1,1738.5,79.0,120.5,90.95,140.0,234.5,91.2,94B0B3,,,,HOLD
+Shelf,Carrying cassette,Liner16,CK-Liner-15-114,Lead pocket • dielectric liner,PC V-0,laser,1,427.5,142.0,120.5,90.95,157.0,234.5,91.2,94B0B3,,,,HOLD
+Shelf,Carrying cassette,Liner17,CK-Liner-62-114,Lead pocket • dielectric liner,PC V-0,laser,1,1767.0,159.0,120.5,90.95,221.0,234.5,91.2,94B0B3,,,,HOLD
+Shelf,Carrying cassette,Liner18,CK-Liner-43-114,Lead pocket • dielectric liner,PC V-0,laser,1,1225.5,223.0,120.5,90.95,266.0,234.5,91.2,94B0B3,,,,HOLD
+Shelf,Carrying cassette,Liner19,CK-Liner-38-114,Lead pocket • dielectric liner,PC V-0,laser,1,1083.0,268.0,120.5,90.95,306.0,234.5,91.2,94B0B3,,,,HOLD
+Shelf,Carrying cassette,Liner20,CK-Liner-47-114,Lead pocket • dielectric liner,PC V-0,laser,1,1339.5,308.0,120.5,90.95,355.0,234.5,91.2,94B0B3,,,,HOLD
+Shelf,Carrying cassette,Liner21,CK-Liner-30-114,Lead pocket • dielectric liner,PC V-0,laser,1,855.0,357.0,120.5,90.95,387.0,234.5,91.2,94B0B3,,,,HOLD
+Shelf,Carrying cassette,Liner22,CK-Liner-8-114,Lead pocket • dielectric liner,PC V-0,laser,1,228.0,389.0,120.5,90.95,397.0,234.5,91.2,94B0B3,,,,HOLD
+Shelf,Carrying cassette,Liner23,CK-Liner-Cut23,Lead pocket • dielectric liner,PC V-0,laser,1,452.7,399.0,120.5,90.95,420.2,234.5,91.2,94B0B3,,,,HOLD
+Shelf,Carrying cassette,Liner24,CK-Liner-15-22,Lead pocket • dielectric liner,PC V-0,laser,1,82.5,267.0,236.5,90.95,282.0,258.5,91.2,94B0B3,,,,HOLD
+Shelf,Carrying cassette,Liner25,CK-Liner-61-22,Lead pocket • dielectric liner,PC V-0,laser,1,335.5,284.0,236.5,90.95,345.0,258.5,91.2,94B0B3,,,,HOLD
+Shelf,Carrying cassette,Liner26,CK-Liner-Cut26,Lead pocket • dielectric liner,PC V-0,laser,1,450.05,3.8,236.5,90.95,25.0,350.0,91.2,94B0B3,,,,HOLD
+Shelf,Carrying cassette,Liner27,CK-Liner-8-113.5,Lead pocket • dielectric liner,PC V-0,laser,1,227.0,27.0,236.5,90.95,35.0,350.0,91.2,94B0B3,,,,HOLD
+Shelf,Carrying cassette,Liner28,CK-Liner-30-113.5,Lead pocket • dielectric liner,PC V-0,laser,1,851.25,37.0,236.5,90.95,67.0,350.0,91.2,94B0B3,,,,HOLD
+Shelf,Carrying cassette,Liner29,CK-Liner-47-113.5,Lead pocket • dielectric liner,PC V-0,laser,1,1333.625,69.0,236.5,90.95,116.0,350.0,91.2,94B0B3,,,,HOLD
+Shelf,Carrying cassette,Liner30,CK-Liner-38-113.5,Lead pocket • dielectric liner,PC V-0,laser,1,1078.25,118.0,236.5,90.95,156.0,350.0,91.2,94B0B3,,,,HOLD
+Shelf,Carrying cassette,Liner31,CK-Liner-43-113.5,Lead pocket • dielectric liner,PC V-0,laser,1,1220.125,158.0,236.5,90.95,201.0,350.0,91.2,94B0B3,,,,HOLD
+Shelf,Carrying cassette,Liner32,CK-Liner-19.7-83.5,Lead pocket • dielectric liner,PC V-0,laser,1,411.2375,400.5,251.5,90.95,420.2,335.0,91.2,94B0B3,,,,HOLD
+Shelf,Carrying cassette,Liner33,CK-Liner-Cut33,Lead pocket • dielectric liner,PC V-0,laser,1,1357.2793,347.0,236.5,90.95,398.5,350.0,91.2,94B0B3,,,,HOLD
+Shelf,Carrying cassette,Liner34,CK-Liner-Cut34,Lead pocket • dielectric liner,PC V-0,laser,1,1420.2168,203.0,236.5,90.95,265.0,350.0,91.2,94B0B3,,,,HOLD
+Shelf,Carrying cassette,Liner35,CK-Liner-15-44.5,Lead pocket • dielectric liner,PC V-0,laser,1,166.875,267.0,305.5,90.95,282.0,350.0,91.2,94B0B3,,,,HOLD
+Shelf,Carrying cassette,Liner36,CK-Liner-61-44.5,Lead pocket • dielectric liner,PC V-0,laser,1,678.625,284.0,305.5,90.95,345.0,350.0,91.2,94B0B3,,,,HOLD
+Shelf,Carrying cassette,ButtonOEM1,CK-Locator-1.45,Locator • OEM1,dielectric 95A polyurethane,mould,1,41.003,144.25,261.1,86.3,148.05,264.9,89.95,E19B3C,,,Co-mould to pad. Tool and substrate proof open.,HOLD
+Shelf,Carrying cassette,HoldOEM1,CK-Cushion-12-6-1.45-Hole,Bearing • OEM1,FR dielectric VMQ,die cut,1,84.8211,140.15,260.0,88.5,152.15,266.0,89.95,213A49,,,"Installed thickness. Match free stack at preload, Lands.csv.",HOLD
+Shelf,Carrying cassette,HoldOEM2,CK-Cushion-12-6-1.45,Bearing • OEM2,FR dielectric VMQ,die cut,1,103.5007,140.15,310.0,88.5,152.15,316.0,89.95,213A49,,,"Installed thickness. Match free stack at preload, Lands.csv.",HOLD
+Shelf,Carrying cassette,HoldOEM3,CK-Cushion-12-6-1.45,Bearing • OEM3,FR dielectric VMQ,die cut,1,103.5007,287.9,221.3,88.5,299.9,227.3,89.95,213A49,,,"Installed thickness. Match free stack at preload, Lands.csv.",HOLD
+Shelf,Carrying cassette,ButtonOEM4,CK-Locator-1.45,Locator • OEM4,dielectric 95A polyurethane,mould,1,41.003,292.0,342.8,86.3,295.8,346.6,89.95,E19B3C,,,Co-mould to pad. Tool and substrate proof open.,HOLD
+Shelf,Carrying cassette,HoldOEM4,CK-Cushion-12-6-1.45-Hole,Bearing • OEM4,FR dielectric VMQ,die cut,1,84.8211,287.9,341.7,88.5,299.9,347.7,89.95,213A49,,,"Installed thickness. Match free stack at preload, Lands.csv.",HOLD
+Shelf,Carrying cassette,ButtonDock1,CK-Locator-1.45,Locator • Dock1,dielectric 95A polyurethane,mould,1,41.003,326.5,274.1,86.3,330.3,277.9,89.95,E19B3C,,,Co-mould to pad. Tool and substrate proof open.,HOLD
+Shelf,Carrying cassette,HoldDock1,CK-Cushion-18-9-1.45-Hole,Bearing • Dock1,FR dielectric VMQ,die cut,1,215.3211,319.4,271.5,88.5,337.4,280.5,89.95,213A49,,,"Installed thickness. Match free stack at preload, Lands.csv.",HOLD
+Shelf,Carrying cassette,ButtonDock2,CK-Locator-1.45,Locator • Dock2,dielectric 95A polyurethane,mould,1,41.003,326.5,320.1,86.3,330.3,323.9,89.95,E19B3C,,,Co-mould to pad. Tool and substrate proof open.,HOLD
+Shelf,Carrying cassette,HoldDock2,CK-Cushion-18-9-1.45-Hole,Bearing • Dock2,FR dielectric VMQ,die cut,1,215.3211,319.4,317.5,88.5,337.4,326.5,89.95,213A49,,,"Installed thickness. Match free stack at preload, Lands.csv.",HOLD
+Shelf,Carrying cassette,HoldDock3,CK-Cushion-5.5-7-1.45,Bearing • Dock3,FR dielectric VMQ,die cut,1,54.9257,383.25,212.7,88.5,388.75,219.7,89.95,213A49,,,"Installed thickness. Match free stack at preload, Lands.csv.",HOLD
+Shelf,Carrying cassette,HoldDock4,CK-Cushion-8-8-1.45,Bearing • Dock4,FR dielectric VMQ,die cut,1,91.9007,384.9,337.0,88.5,392.9,345.0,89.95,213A49,,,"Installed thickness. Match free stack at preload, Lands.csv.",HOLD
+Shelf,Carrying cassette,HoldS01_Top1,CK-Cushion-7-12-1.75,Bearing • S01_Top1,FR dielectric VMQ,die cut,1,145.9147,20.95,50.7,88.2,27.95,62.7,89.95,213A49,,,"Installed thickness. Match free stack at preload, Lands.csv.",HOLD
+Shelf,Carrying cassette,HoldS02_Top1,CK-Cushion-7-12-1.75,Bearing • S02_Top1,FR dielectric VMQ,die cut,1,145.9147,146.95,50.7,88.2,153.95,62.7,89.95,213A49,,,"Installed thickness. Match free stack at preload, Lands.csv.",HOLD
+Shelf,Carrying cassette,HoldS03_Top1,CK-Cushion-7-12-1.75,Bearing • S03_Top1,FR dielectric VMQ,die cut,1,145.9147,272.95,50.7,88.2,279.95,62.7,89.95,213A49,,,"Installed thickness. Match free stack at preload, Lands.csv.",HOLD
+Shelf,Carrying cassette,HoldS01_Top2,CK-Cushion-7-12-1.75,Bearing • S01_Top2,FR dielectric VMQ,die cut,1,145.9147,20.95,184.7,88.2,27.95,196.7,89.95,213A49,,,"Installed thickness. Match free stack at preload, Lands.csv.",HOLD
+Shelf,Carrying cassette,HoldS02_Top2,CK-Cushion-7-12-1.75,Bearing • S02_Top2,FR dielectric VMQ,die cut,1,145.9147,146.95,184.7,88.2,153.95,196.7,89.95,213A49,,,"Installed thickness. Match free stack at preload, Lands.csv.",HOLD
+Shelf,Carrying cassette,HoldS03_Top2,CK-Cushion-7-12-1.75,Bearing • S03_Top2,FR dielectric VMQ,die cut,1,145.9147,272.95,184.7,88.2,279.95,196.7,89.95,213A49,,,"Installed thickness. Match free stack at preload, Lands.csv.",HOLD
+Shelf,Carrying cassette,HoldS01_Top3,CK-Cushion-7-12-1.75,Bearing • S01_Top3,FR dielectric VMQ,die cut,1,145.9147,130.65,50.7,88.2,137.65,62.7,89.95,213A49,,,"Installed thickness. Match free stack at preload, Lands.csv.",HOLD
+Shelf,Carrying cassette,HoldS02_Top3,CK-Cushion-7-12-1.75,Bearing • S02_Top3,FR dielectric VMQ,die cut,1,145.9147,256.65,50.7,88.2,263.65,62.7,89.95,213A49,,,"Installed thickness. Match free stack at preload, Lands.csv.",HOLD
+Shelf,Carrying cassette,HoldS03_Top3,CK-Cushion-7-12-1.75,Bearing • S03_Top3,FR dielectric VMQ,die cut,1,145.9147,382.65,50.7,88.2,389.65,62.7,89.95,213A49,,,"Installed thickness. Match free stack at preload, Lands.csv.",HOLD
+Shelf,Carrying cassette,HoldS01_Top4,CK-Cushion-7-12-1.75,Bearing • S01_Top4,FR dielectric VMQ,die cut,1,145.9147,130.65,184.7,88.2,137.65,196.7,89.95,213A49,,,"Installed thickness. Match free stack at preload, Lands.csv.",HOLD
+Shelf,Carrying cassette,HoldS02_Top4,CK-Cushion-7-12-1.75,Bearing • S02_Top4,FR dielectric VMQ,die cut,1,145.9147,256.65,184.7,88.2,263.65,196.7,89.95,213A49,,,"Installed thickness. Match free stack at preload, Lands.csv.",HOLD
+Shelf,Carrying cassette,HoldS03_Top4,CK-Cushion-7-12-1.75,Bearing • S03_Top4,FR dielectric VMQ,die cut,1,145.9147,382.65,184.7,88.2,389.65,196.7,89.95,213A49,,,"Installed thickness. Match free stack at preload, Lands.csv.",HOLD
+Slings,Loading • removable webbing,LiftStations1,CK-Web-10-448.10,Stations • loading web 1,coated insulating polyester web,cut + bond,1,896.1982,51.3,2.6,1.7,61.3,207.8,88.75,538A94,,,Gauge only. Flat lap bond to handles. No rated lift.,HOLD
+Slings,Loading • removable webbing,LiftStations2,CK-Web-4-448.10,Stations • loading web 2,coated insulating polyester web,cut + bond,1,358.4793,91.8,2.6,1.7,95.8,207.8,88.75,538A94,,,Gauge only. Flat lap bond to handles. No rated lift.,HOLD
+Slings,Loading • removable webbing,LiftStations3,CK-Web-10-448.10,Stations • loading web 3,coated insulating polyester web,cut + bond,1,896.1982,177.3,2.6,1.7,187.3,207.8,88.75,538A94,,,Gauge only. Flat lap bond to handles. No rated lift.,HOLD
+Slings,Loading • removable webbing,LiftStations4,CK-Web-4-448.10,Stations • loading web 4,coated insulating polyester web,cut + bond,1,358.4793,217.8,2.6,1.7,221.8,207.8,88.75,538A94,,,Gauge only. Flat lap bond to handles. No rated lift.,HOLD
+Slings,Loading • removable webbing,LiftStations5,CK-Web-10-448.10,Stations • loading web 5,coated insulating polyester web,cut + bond,1,896.1982,303.3,2.6,1.7,313.3,207.8,88.75,538A94,,,Gauge only. Flat lap bond to handles. No rated lift.,HOLD
+Slings,Loading • removable webbing,LiftStations6,CK-Web-4-448.10,Stations • loading web 6,coated insulating polyester web,cut + bond,1,358.4793,343.8,2.6,1.7,347.8,207.8,88.75,538A94,,,Gauge only. Flat lap bond to handles. No rated lift.,HOLD
+Slings,Loading • removable webbing,LiftStationsFront,CK-Web-12-296.50,Stations • loading web Front,coated insulating polyester web,cut + bond,1,711.6,51.3,20.0,88.75,347.8,32.0,88.95,538A94,,,Gauge only. Flat lap bond to handles. No rated lift.,HOLD
+Slings,Loading • removable webbing,LiftStationsRear,CK-Web-12-296.50,Stations • loading web Rear,coated insulating polyester web,cut + bond,1,711.6,51.3,167.0,88.75,347.8,179.0,88.95,538A94,,,Gauge only. Flat lap bond to handles. No rated lift.,HOLD
+Slings,Loading • removable webbing,LiftLoad1,CK-Web-10-369.90,Load • loading web 1,coated insulating polyester web,cut + bond,1,739.7982,111.0,209.4,1.7,121.0,352.2,89.05,538A94,,,Gauge only. Flat lap bond to handles. No rated lift.,HOLD
+Slings,Loading • removable webbing,LiftLoad2,CK-Web-7-369.90,Load • loading web 2,coated insulating polyester web,cut + bond,1,517.8588,300.5,209.4,1.7,307.5,352.2,89.05,538A94,,,Gauge only. Flat lap bond to handles. No rated lift.,HOLD
+Slings,Loading • removable webbing,LiftLoad3,CK-Web-8-369.90,Load • loading web 3,coated insulating polyester web,cut + bond,1,591.8386,351.0,209.4,1.7,359.0,352.2,89.05,538A94,,,Gauge only. Flat lap bond to handles. No rated lift.,HOLD
+Slings,Loading • removable webbing,LiftLoad4,CK-Web-8-369.90,Load • loading web 4,coated insulating polyester web,cut + bond,1,591.8386,373.0,209.4,1.7,381.0,352.2,89.05,538A94,,,Gauge only. Flat lap bond to handles. No rated lift.,HOLD
+Slings,Loading • removable webbing,LiftLoadFront,CK-Web-8-270.00,Load • loading web Front,coated insulating polyester web,cut + bond,1,432.0,111.0,235.0,89.05,381.0,243.0,89.25,538A94,,,Gauge only. Flat lap bond to handles. No rated lift.,HOLD
+Slings,Loading • removable webbing,LiftLoadRear,CK-Web-8-270.00,Load • loading web Rear,coated insulating polyester web,cut + bond,1,432.0,111.0,332.0,89.05,381.0,340.0,89.25,538A94,,,Gauge only. Flat lap bond to handles. No rated lift.,HOLD
+Folded,Return • folded lift textiles,FoldedStations,INCLUDED,Empty • Stations webbing,coated insulating polyester web,stow,1,5187.2326,13.0,311.0,1.7,69.0,323.0,19.7,538A94,,,Volume equivalent. Part of Slings. Do not order twice.,HOLD
+Folded,Return • folded lift textiles,FoldedLoad,INCLUDED,Empty • Load webbing,coated insulating polyester web,stow,1,3305.3342,13.0,329.0,1.7,69.0,341.0,19.7,538A94,,,Volume equivalent. Part of Slings. Do not order twice.,HOLD
+JawP,BU-111-2 • JAW1,CableArm,BU-111-2,BU-111-2 • Nylon • solder side,nylon,supplier,1,12390.3411,205.3925,-12.7154,-6.985,313.5447,4.9735,8.415,D72832,Mueller BU-111-@,,Included with one stock clip. Envelope only. No published internal build.,HOLD
+JawP,BU-111-2 • JAW1,Grip,BU-111-2,BU-111-2 • Nylon • squeeze arm,nylon,supplier,1,12142.903,222.7523,-48.1791,-6.985,314.6319,-7.1483,8.415,D72832,Mueller BU-111-@,,Included with one stock clip. Envelope only. No published internal build.,HOLD
+JawP,BU-111-2 • JAW1,Jaw,BU-111-2,BU-111-2 • Brass • post path,brass,supplier,1,695.827,296.4287,-8.964,-5.385,312.0575,-1.8568,6.815,CD8F45,Mueller BU-111-@,,Included with one stock clip. Envelope only. No published internal build.,HOLD
+JawP,BU-111-2 • JAW1,Isolated,BU-111-2,BU-111-2 • Brass • floating jaw,brass,supplier,1,695.827,297.3954,-15.0679,-5.385,312.9648,-7.5854,6.815,E5AC49,Mueller BU-111-@,,Included with one stock clip. Envelope only. No published internal build.,HOLD
+JawP,BU-111-2 • JAW1,Pivot,BU-111-2,BU-111-2 • Insulated pivot and return spring space,nylon,supplier,1,6605.411,255.283,-25.0415,-9.735,276.083,-4.2415,11.165,D72832,Mueller BU-111-@,,Included with one stock clip. Envelope only. No published internal build.,HOLD
+JawP,BU-111-2 • JAW1,Pin,BU-111-2,BU-111-2 • Pivot heads,steel,supplier,1,502.6156,262.983,-17.3415,-10.46,268.383,-11.9415,11.89,9CA9B1,Mueller BU-111-@,,Included with one stock clip. Envelope only. No published internal build.,HOLD
+JawP,Temperature • red,RT101,NTCLE100E3103JB0,Post temperature • RT101,NTC ceramic,supplier,1,66.7519,297.6511,-2.0467,-10.885,303.9411,2.4145,-7.885,B86F4E,Vishay NTCLE100E3 29049 p2,,"Width 3.8, pitch 2.54, length 6.",HOLD
+JawP,Temperature • red,R10106,PTF564K9900BYEK,R10106 • 4.99 kΩ,metal film,supplier,1,42.859,274.6148,-6.3392,-11.275,295.1187,-1.693,-8.735,2886AC,,,Ø2.54 × 7.62 maximum body exclusion. Leads Ø0.64.,HOLD
+JawP,Temperature • red,RT101_1,Included with NTCLE100E3103JB0,RT101 • 1,tinned leads,supplier,1,1.6965,292.0587,-2.7746,-9.685,298.0787,-1.2434,-9.085,CBCFD3,,,,HOLD
+JawP,Temperature • red,R10106Outer_seal,CK-Lap,Lap • local insulation,insulating sleeve,recover,1,5.0668,274.4928,-6.9144,-11.42,277.8,-4.2722,-9.22,426174,,,,HOLD
+JawP,Temperature • red,R10106Outer_lap,CK-Joint,Lap • retained round tails and solder,lap joint envelope,qualify,1,4.4646,274.5366,-6.6378,-11.14,277.7562,-4.5487,-9.5,CBCFD3,,,"Gauge only. Verify wetting, ionics and insulation after curing.",HOLD
+JawP,Temperature • red,R10106Inner_seal,CK-Lap,Lap • local insulation,insulating sleeve,recover,1,5.0668,291.9335,-3.5648,-10.795,295.2408,-0.9226,-8.595,426174,,,,HOLD
+JawP,Temperature • red,R10106Inner_lap,CK-Joint,Lap • retained round tails and solder,lap joint envelope,qualify,1,4.5221,291.9773,-3.2882,-10.515,295.197,-1.1991,-8.875,CBCFD3,,,"Gauge only. Verify wetting, ionics and insulation after curing.",HOLD
+JawP,Temperature • red,R10107,PTF564K9900BYEK,R10107 • 4.99 kΩ,metal film,supplier,1,42.859,274.036,-2.6848,-11.275,294.7214,1.016,-8.735,2886AC,,,Ø2.54 × 7.62 maximum body exclusion. Leads Ø0.64.,HOLD
+JawP,Temperature • red,RT101_2,Included with NTCLE100E3103JB0,RT101 • 2,tinned leads,supplier,1,1.6965,291.6613,-0.2659,-9.685,297.6813,1.2653,-9.085,CBCFD3,,,,HOLD
+JawP,Temperature • red,R10107Outer_seal,CK-Lap,Lap • local insulation,insulating sleeve,recover,1,5.0668,273.914,-3.2599,-11.42,277.2212,-0.6177,-9.22,426174,,,,HOLD
+JawP,Temperature • red,R10107Outer_lap,CK-Joint,Lap • retained round tails and solder,lap joint envelope,qualify,1,4.4646,273.9578,-2.9834,-11.14,277.1774,-0.8943,-9.5,CBCFD3,,,"Gauge only. Verify wetting, ionics and insulation after curing.",HOLD
+JawP,Temperature • red,R10107Inner_seal,CK-Lap,Lap • local insulation,insulating sleeve,recover,1,5.0668,291.5362,-1.0561,-10.795,294.8434,1.5861,-8.595,426174,,,,HOLD
+JawP,Temperature • red,R10107Inner_lap,CK-Joint,Lap • retained round tails and solder,lap joint envelope,qualify,1,4.5221,291.58,-0.7795,-10.515,294.7996,1.3096,-8.875,CBCFD3,,,"Gauge only. Verify wetting, ionics and insulation after curing.",HOLD
+JawP,Temperature • red,Seat,CK-NTC,NTC • fixed dielectric bond,thermally conductive dielectric,encapsulate,1,806.2174,273.1887,-7.4319,-11.635,305.1929,4.1235,-6.985,3BA795,,,"Exterior only. Verify adhesion to nylon, dielectric strength and response.",HOLD
+JawN,BU-111-0 • JAW2,CableArm,BU-111-0,BU-111-0 • Nylon • solder side,nylon,supplier,1,12390.3411,31.3925,-12.7154,-6.985,139.5447,4.9735,8.415,25252C,Mueller BU-111-@,,Included with one stock clip. Envelope only. No published internal build.,HOLD
+JawN,BU-111-0 • JAW2,Grip,BU-111-0,BU-111-0 • Nylon • squeeze arm,nylon,supplier,1,12142.903,48.7523,-48.1791,-6.985,140.6319,-7.1483,8.415,25252C,Mueller BU-111-@,,Included with one stock clip. Envelope only. No published internal build.,HOLD
+JawN,BU-111-0 • JAW2,Jaw,BU-111-0,BU-111-0 • Brass • post path,brass,supplier,1,695.827,122.4287,-8.964,-5.385,138.0575,-1.8568,6.815,CD8F45,Mueller BU-111-@,,Included with one stock clip. Envelope only. No published internal build.,HOLD
+JawN,BU-111-0 • JAW2,Isolated,BU-111-0,BU-111-0 • Brass • floating jaw,brass,supplier,1,695.827,123.3954,-15.0679,-5.385,138.9648,-7.5854,6.815,E5AC49,Mueller BU-111-@,,Included with one stock clip. Envelope only. No published internal build.,HOLD
+JawN,BU-111-0 • JAW2,Pivot,BU-111-0,BU-111-0 • Insulated pivot and return spring space,nylon,supplier,1,6605.411,81.283,-25.0415,-9.735,102.083,-4.2415,11.165,25252C,Mueller BU-111-@,,Included with one stock clip. Envelope only. No published internal build.,HOLD
+JawN,BU-111-0 • JAW2,Pin,BU-111-0,BU-111-0 • Pivot heads,steel,supplier,1,502.6156,88.983,-17.3415,-10.46,94.383,-11.9415,11.89,9CA9B1,Mueller BU-111-@,,Included with one stock clip. Envelope only. No published internal build.,HOLD
+JawN,Temperature • black,RT102,NTCLE100E3103JB0,Post temperature • RT102,NTC ceramic,supplier,1,66.7519,123.6511,-2.0467,-10.885,129.9411,2.4145,-7.885,B86F4E,Vishay NTCLE100E3 29049 p2,,"Width 3.8, pitch 2.54, length 6.",HOLD
+JawN,Temperature • black,R10116,PTF564K9900BYEK,R10116 • 4.99 kΩ,metal film,supplier,1,42.859,100.6148,-6.3392,-11.275,121.1187,-1.693,-8.735,2886AC,,,Ø2.54 × 7.62 maximum body exclusion. Leads Ø0.64.,HOLD
+JawN,Temperature • black,RT102_1,Included with NTCLE100E3103JB0,RT102 • 1,tinned leads,supplier,1,1.6965,118.0587,-2.7746,-9.685,124.0787,-1.2434,-9.085,CBCFD3,,,,HOLD
+JawN,Temperature • black,R10116Outer_seal,CK-Lap,Lap • local insulation,insulating sleeve,recover,1,5.0668,100.4928,-6.9144,-11.42,103.8,-4.2722,-9.22,426174,,,,HOLD
+JawN,Temperature • black,R10116Outer_lap,CK-Joint,Lap • retained round tails and solder,lap joint envelope,qualify,1,4.4646,100.5366,-6.6378,-11.14,103.7562,-4.5487,-9.5,CBCFD3,,,"Gauge only. Verify wetting, ionics and insulation after curing.",HOLD
+JawN,Temperature • black,R10116Inner_seal,CK-Lap,Lap • local insulation,insulating sleeve,recover,1,5.0668,117.9335,-3.5648,-10.795,121.2408,-0.9226,-8.595,426174,,,,HOLD
+JawN,Temperature • black,R10116Inner_lap,CK-Joint,Lap • retained round tails and solder,lap joint envelope,qualify,1,4.5221,117.9773,-3.2882,-10.515,121.197,-1.1991,-8.875,CBCFD3,,,"Gauge only. Verify wetting, ionics and insulation after curing.",HOLD
+JawN,Temperature • black,R10117,PTF564K9900BYEK,R10117 • 4.99 kΩ,metal film,supplier,1,42.859,100.036,-2.6848,-11.275,120.7214,1.016,-8.735,2886AC,,,Ø2.54 × 7.62 maximum body exclusion. Leads Ø0.64.,HOLD
+JawN,Temperature • black,RT102_2,Included with NTCLE100E3103JB0,RT102 • 2,tinned leads,supplier,1,1.6965,117.6613,-0.2659,-9.685,123.6813,1.2653,-9.085,CBCFD3,,,,HOLD
+JawN,Temperature • black,R10117Outer_seal,CK-Lap,Lap • local insulation,insulating sleeve,recover,1,5.0668,99.914,-3.2599,-11.42,103.2212,-0.6177,-9.22,426174,,,,HOLD
+JawN,Temperature • black,R10117Outer_lap,CK-Joint,Lap • retained round tails and solder,lap joint envelope,qualify,1,4.4646,99.9578,-2.9834,-11.14,103.1774,-0.8943,-9.5,CBCFD3,,,"Gauge only. Verify wetting, ionics and insulation after curing.",HOLD
+JawN,Temperature • black,R10117Inner_seal,CK-Lap,Lap • local insulation,insulating sleeve,recover,1,5.0668,117.5362,-1.0561,-10.795,120.8434,1.5861,-8.595,426174,,,,HOLD
+JawN,Temperature • black,R10117Inner_lap,CK-Joint,Lap • retained round tails and solder,lap joint envelope,qualify,1,4.5221,117.58,-0.7795,-10.515,120.7996,1.3096,-8.875,CBCFD3,,,"Gauge only. Verify wetting, ionics and insulation after curing.",HOLD
+JawN,Temperature • black,Seat,CK-NTC,NTC • fixed dielectric bond,thermally conductive dielectric,encapsulate,1,806.2174,99.1887,-7.4319,-11.635,131.1929,4.1235,-6.985,3BA795,,,"Exterior only. Verify adhesion to nylon, dielectric strength and response.",HOLD
+OpenP,BU-111-2 • JAW1,CableArm,BU-111-2,BU-111-2 • Nylon • solder side,nylon,supplier,1,12390.3411,205.3925,-12.7154,-6.985,313.5447,4.9735,8.415,D72832,Mueller BU-111-@,,Included with one stock clip. Envelope only. No published internal build.,HOLD
+OpenP,BU-111-2 • JAW1,Grip,BU-111-2,BU-111-2 • Nylon • squeeze arm,nylon,supplier,1,12142.903,216.1055,-37.3822,-6.985,314.0457,-17.2579,8.415,D72832,Mueller BU-111-@,,Included with one stock clip. Envelope only. No published internal build.,HOLD
+OpenP,BU-111-2 • JAW1,Jaw,BU-111-2,BU-111-2 • Brass • post path,brass,supplier,1,695.827,296.4287,-8.964,-5.385,312.0575,-1.8568,6.815,CD8F45,Mueller BU-111-@,,Included with one stock clip. Envelope only. No published internal build.,HOLD
+OpenP,BU-111-2 • JAW1,Isolated,BU-111-2,BU-111-2 • Brass • floating jaw,brass,supplier,1,695.827,297.0672,-24.299,-5.385,312.4702,-18.1643,6.815,E5AC49,Mueller BU-111-@,,Included with one stock clip. Envelope only. No published internal build.,HOLD
+OpenP,BU-111-2 • JAW1,Pivot,BU-111-2,BU-111-2 • Insulated pivot and return spring space,nylon,supplier,1,6605.411,255.283,-25.0415,-9.735,276.083,-4.2415,11.165,D72832,Mueller BU-111-@,,Included with one stock clip. Envelope only. No published internal build.,HOLD
+OpenP,BU-111-2 • JAW1,Pin,BU-111-2,BU-111-2 • Pivot heads,steel,supplier,1,502.6156,262.983,-17.3415,-10.46,268.383,-11.9415,11.89,9CA9B1,Mueller BU-111-@,,Included with one stock clip. Envelope only. No published internal build.,HOLD
+OpenP,Temperature • red,RT101,NTCLE100E3103JB0,Post temperature • RT101,NTC ceramic,supplier,1,66.7519,297.6511,-2.0467,-10.885,303.9411,2.4145,-7.885,B86F4E,Vishay NTCLE100E3 29049 p2,,"Width 3.8, pitch 2.54, length 6.",HOLD
+OpenP,Temperature • red,R10106,PTF564K9900BYEK,R10106 • 4.99 kΩ,metal film,supplier,1,42.859,274.6148,-6.3392,-11.275,295.1187,-1.693,-8.735,2886AC,,,Ø2.54 × 7.62 maximum body exclusion. Leads Ø0.64.,HOLD
+OpenP,Temperature • red,RT101_1,Included with NTCLE100E3103JB0,RT101 • 1,tinned leads,supplier,1,1.6965,292.0587,-2.7746,-9.685,298.0787,-1.2434,-9.085,CBCFD3,,,,HOLD
+OpenP,Temperature • red,R10106Outer_seal,CK-Lap,Lap • local insulation,insulating sleeve,recover,1,5.0668,274.4928,-6.9144,-11.42,277.8,-4.2722,-9.22,426174,,,,HOLD
+OpenP,Temperature • red,R10106Outer_lap,CK-Joint,Lap • retained round tails and solder,lap joint envelope,qualify,1,4.4646,274.5366,-6.6378,-11.14,277.7562,-4.5487,-9.5,CBCFD3,,,"Gauge only. Verify wetting, ionics and insulation after curing.",HOLD
+OpenP,Temperature • red,R10106Inner_seal,CK-Lap,Lap • local insulation,insulating sleeve,recover,1,5.0668,291.9335,-3.5648,-10.795,295.2408,-0.9226,-8.595,426174,,,,HOLD
+OpenP,Temperature • red,R10106Inner_lap,CK-Joint,Lap • retained round tails and solder,lap joint envelope,qualify,1,4.5221,291.9773,-3.2882,-10.515,295.197,-1.1991,-8.875,CBCFD3,,,"Gauge only. Verify wetting, ionics and insulation after curing.",HOLD
+OpenP,Temperature • red,R10107,PTF564K9900BYEK,R10107 • 4.99 kΩ,metal film,supplier,1,42.859,274.036,-2.6848,-11.275,294.7214,1.016,-8.735,2886AC,,,Ø2.54 × 7.62 maximum body exclusion. Leads Ø0.64.,HOLD
+OpenP,Temperature • red,RT101_2,Included with NTCLE100E3103JB0,RT101 • 2,tinned leads,supplier,1,1.6965,291.6613,-0.2659,-9.685,297.6813,1.2653,-9.085,CBCFD3,,,,HOLD
+OpenP,Temperature • red,R10107Outer_seal,CK-Lap,Lap • local insulation,insulating sleeve,recover,1,5.0668,273.914,-3.2599,-11.42,277.2212,-0.6177,-9.22,426174,,,,HOLD
+OpenP,Temperature • red,R10107Outer_lap,CK-Joint,Lap • retained round tails and solder,lap joint envelope,qualify,1,4.4646,273.9578,-2.9834,-11.14,277.1774,-0.8943,-9.5,CBCFD3,,,"Gauge only. Verify wetting, ionics and insulation after curing.",HOLD
+OpenP,Temperature • red,R10107Inner_seal,CK-Lap,Lap • local insulation,insulating sleeve,recover,1,5.0668,291.5362,-1.0561,-10.795,294.8434,1.5861,-8.595,426174,,,,HOLD
+OpenP,Temperature • red,R10107Inner_lap,CK-Joint,Lap • retained round tails and solder,lap joint envelope,qualify,1,4.5221,291.58,-0.7795,-10.515,294.7996,1.3096,-8.875,CBCFD3,,,"Gauge only. Verify wetting, ionics and insulation after curing.",HOLD
+OpenP,Temperature • red,Seat,CK-NTC,NTC • fixed dielectric bond,thermally conductive dielectric,encapsulate,1,806.2174,273.1887,-7.4319,-11.635,305.1929,4.1235,-6.985,3BA795,,,"Exterior only. Verify adhesion to nylon, dielectric strength and response.",HOLD
+OpenN,BU-111-0 • JAW2,CableArm,BU-111-0,BU-111-0 • Nylon • solder side,nylon,supplier,1,12390.3411,31.3925,-12.7154,-6.985,139.5447,4.9735,8.415,25252C,Mueller BU-111-@,,Included with one stock clip. Envelope only. No published internal build.,HOLD
+OpenN,BU-111-0 • JAW2,Grip,BU-111-0,BU-111-0 • Nylon • squeeze arm,nylon,supplier,1,12142.903,42.1055,-37.3822,-6.985,140.0457,-17.2579,8.415,25252C,Mueller BU-111-@,,Included with one stock clip. Envelope only. No published internal build.,HOLD
+OpenN,BU-111-0 • JAW2,Jaw,BU-111-0,BU-111-0 • Brass • post path,brass,supplier,1,695.827,122.4287,-8.964,-5.385,138.0575,-1.8568,6.815,CD8F45,Mueller BU-111-@,,Included with one stock clip. Envelope only. No published internal build.,HOLD
+OpenN,BU-111-0 • JAW2,Isolated,BU-111-0,BU-111-0 • Brass • floating jaw,brass,supplier,1,695.827,123.0672,-24.299,-5.385,138.4702,-18.1643,6.815,E5AC49,Mueller BU-111-@,,Included with one stock clip. Envelope only. No published internal build.,HOLD
+OpenN,BU-111-0 • JAW2,Pivot,BU-111-0,BU-111-0 • Insulated pivot and return spring space,nylon,supplier,1,6605.411,81.283,-25.0415,-9.735,102.083,-4.2415,11.165,25252C,Mueller BU-111-@,,Included with one stock clip. Envelope only. No published internal build.,HOLD
+OpenN,BU-111-0 • JAW2,Pin,BU-111-0,BU-111-0 • Pivot heads,steel,supplier,1,502.6156,88.983,-17.3415,-10.46,94.383,-11.9415,11.89,9CA9B1,Mueller BU-111-@,,Included with one stock clip. Envelope only. No published internal build.,HOLD
+OpenN,Temperature • black,RT102,NTCLE100E3103JB0,Post temperature • RT102,NTC ceramic,supplier,1,66.7519,123.6511,-2.0467,-10.885,129.9411,2.4145,-7.885,B86F4E,Vishay NTCLE100E3 29049 p2,,"Width 3.8, pitch 2.54, length 6.",HOLD
+OpenN,Temperature • black,R10116,PTF564K9900BYEK,R10116 • 4.99 kΩ,metal film,supplier,1,42.859,100.6148,-6.3392,-11.275,121.1187,-1.693,-8.735,2886AC,,,Ø2.54 × 7.62 maximum body exclusion. Leads Ø0.64.,HOLD
+OpenN,Temperature • black,RT102_1,Included with NTCLE100E3103JB0,RT102 • 1,tinned leads,supplier,1,1.6965,118.0587,-2.7746,-9.685,124.0787,-1.2434,-9.085,CBCFD3,,,,HOLD
+OpenN,Temperature • black,R10116Outer_seal,CK-Lap,Lap • local insulation,insulating sleeve,recover,1,5.0668,100.4928,-6.9144,-11.42,103.8,-4.2722,-9.22,426174,,,,HOLD
+OpenN,Temperature • black,R10116Outer_lap,CK-Joint,Lap • retained round tails and solder,lap joint envelope,qualify,1,4.4646,100.5366,-6.6378,-11.14,103.7562,-4.5487,-9.5,CBCFD3,,,"Gauge only. Verify wetting, ionics and insulation after curing.",HOLD
+OpenN,Temperature • black,R10116Inner_seal,CK-Lap,Lap • local insulation,insulating sleeve,recover,1,5.0668,117.9335,-3.5648,-10.795,121.2408,-0.9226,-8.595,426174,,,,HOLD
+OpenN,Temperature • black,R10116Inner_lap,CK-Joint,Lap • retained round tails and solder,lap joint envelope,qualify,1,4.5221,117.9773,-3.2882,-10.515,121.197,-1.1991,-8.875,CBCFD3,,,"Gauge only. Verify wetting, ionics and insulation after curing.",HOLD
+OpenN,Temperature • black,R10117,PTF564K9900BYEK,R10117 • 4.99 kΩ,metal film,supplier,1,42.859,100.036,-2.6848,-11.275,120.7214,1.016,-8.735,2886AC,,,Ø2.54 × 7.62 maximum body exclusion. Leads Ø0.64.,HOLD
+OpenN,Temperature • black,RT102_2,Included with NTCLE100E3103JB0,RT102 • 2,tinned leads,supplier,1,1.6965,117.6613,-0.2659,-9.685,123.6813,1.2653,-9.085,CBCFD3,,,,HOLD
+OpenN,Temperature • black,R10117Outer_seal,CK-Lap,Lap • local insulation,insulating sleeve,recover,1,5.0668,99.914,-3.2599,-11.42,103.2212,-0.6177,-9.22,426174,,,,HOLD
+OpenN,Temperature • black,R10117Outer_lap,CK-Joint,Lap • retained round tails and solder,lap joint envelope,qualify,1,4.4646,99.9578,-2.9834,-11.14,103.1774,-0.8943,-9.5,CBCFD3,,,"Gauge only. Verify wetting, ionics and insulation after curing.",HOLD
+OpenN,Temperature • black,R10117Inner_seal,CK-Lap,Lap • local insulation,insulating sleeve,recover,1,5.0668,117.5362,-1.0561,-10.795,120.8434,1.5861,-8.595,426174,,,,HOLD
+OpenN,Temperature • black,R10117Inner_lap,CK-Joint,Lap • retained round tails and solder,lap joint envelope,qualify,1,4.5221,117.58,-0.7795,-10.515,120.7996,1.3096,-8.875,CBCFD3,,,"Gauge only. Verify wetting, ionics and insulation after curing.",HOLD
+OpenN,Temperature • black,Seat,CK-NTC,NTC • fixed dielectric bond,thermally conductive dielectric,encapsulate,1,806.2174,99.1887,-7.4319,-11.635,131.1929,4.1235,-6.985,3BA795,,,"Exterior only. Verify adhesion to nylon, dielectric strength and response.",HOLD
+JawBlind,Travel • tooth cover,Keeper,CK-Cap,Pull-off insulating cap,dielectric elastomer,dip mould,1,3178.5095,85.0,-15.5,-13.35,109.0,15.5,9.8,3BA795,,,Slide over closed jaw in storage.,HOLD
+Fixture,Reference only • no approved battery,Stand,EXCLUDE,Dry witness • excluded,dry fixture,gauge,1,118134.584,-58.0,-85.0,0.5,58.0,85.0,6.5,426174,,fixture,,HOLD
+Fixture,Reference only • no approved battery,Deck,EXCLUDE,Reference • seating face,dry fixture,gauge,1,66622.8583,-58.0,-32.0,103.0,58.0,32.0,112.0,94B0B3,,fixture,,HOLD
+Fixture,Reference only • no approved battery,Column0,EXCLUDE,Insulating stem,dry fixture,gauge,1,47369.3267,22.5,-12.5,6.5,47.5,12.5,103.0,D8E3DC,,fixture,,HOLD
+Fixture,Reference only • no approved battery,Seat0,EXCLUDE,Gauge protector,dry fixture,gauge,1,1884.9556,17.5,-17.5,6.5,52.5,17.5,10.5,426174,,fixture,,HOLD
+Fixture,Reference only • no approved battery,Rod0,EXCLUDE,Smooth round post gauge,dry fixture,gauge,1,1649.3361,30.0,-5.0,112.0,40.0,5.0,133.0,CBCFD3,,fixture,,HOLD
+Fixture,Reference only • no approved battery,Mark0,EXCLUDE,Polarity witness,dry fixture,gauge,1,396.5664,25.0,-68.0,6.5,45.0,-48.0,7.5,CC422B,,fixture,,HOLD
+Fixture,Reference only • no approved battery,Sign0,EXCLUDE,Polarity,dry fixture,gauge,1,22.0,29.0,-64.0,7.5,41.0,-52.0,8.0,E2E7DD,,fixture,,HOLD
+Fixture,Reference only • no approved battery,Column1,EXCLUDE,Insulating stem,dry fixture,gauge,1,47369.3267,-47.5,-12.5,6.5,-22.5,12.5,103.0,D8E3DC,,fixture,,HOLD
+Fixture,Reference only • no approved battery,Seat1,EXCLUDE,Gauge protector,dry fixture,gauge,1,1884.9556,-52.5,-17.5,6.5,-17.5,17.5,10.5,426174,,fixture,,HOLD
+Fixture,Reference only • no approved battery,Rod1,EXCLUDE,Smooth round post gauge,dry fixture,gauge,1,1649.3361,-40.0,-5.0,112.0,-30.0,5.0,133.0,CBCFD3,,fixture,,HOLD
+Fixture,Reference only • no approved battery,Mark1,EXCLUDE,Polarity witness,dry fixture,gauge,1,396.5664,-45.0,-68.0,6.5,-25.0,-48.0,7.5,282D35,,fixture,,HOLD
+Fixture,Reference only • no approved battery,Sign1,EXCLUDE,Polarity,dry fixture,gauge,1,12.0,-41.0,-59.0,7.5,-29.0,-57.0,8.0,E2E7DD,,fixture,,HOLD
+Seats,Cord retention,Snap0,CK-Twin-7.6,Lead • push seat,FR VMQ,mould,1,1224.579,57.6,1.2,0.0,62.4,17.2,21.1305,426174,,,7.10 bore on 4.8 chord. Press separately through 5.60 throat.,HOLD
+Seats,Cord retention,Snap1,CK-Twin-8.1,Lead • push seat,FR VMQ,mould,1,1271.3321,57.6,92.8,0.0,62.4,109.3,21.1305,426174,,,7.10 bore on 4.8 chord. Press separately through 5.60 throat.,HOLD
+Seats,Cord retention,Snap2,CK-Twin-7.85,Lead • push seat,FR VMQ,mould,1,1144.9554,5.95,52.6,0.0,22.2,57.4,21.1305,426174,,,7.10 bore on 4.8 chord. Press separately through 5.60 throat.,HOLD
+Seats,Cord retention,Snap3,CK-Twin-9,Lead • push seat,FR VMQ,mould,1,1350.1639,129.6,16.8,0.0,134.4,34.2,21.1305,426174,,,7.10 bore on 4.8 chord. Press separately through 5.60 throat.,HOLD
+Seats,Cord retention,FuseSeat,CK-BodySeat,Holder • snap below fixed barrel,FR VMQ,mould,1,1366.749,233.0609,97.8,0.0,239.0609,112.4,24.0338,426174,,,Verify actual barrel section and strain. Do not load the lock.,HOLD
+Seats,Cord retention,PBand,CK-Band-Jaw,Grip • transverse keeper,FR polyurethane 80A,mould,1,725.3637,333.2439,57.6585,13.6,351.2439,108.8585,30.75,3BA795,,,Shift eye sideways to release. Capture 3.9 stem in round end.,HOLD
+Seats,Cord retention,PSeat,CK-Seat-P,Grip • keyhole button,FR polyurethane 95A,mould,1,2851.7191,333.2439,57.6585,0.0,351.2439,69.1585,17.2,426174,,,,HOLD
+Seats,Cord retention,PAnchor,CK-HubFoot,Clip • outboard strap anchorage,FR polyurethane 95A,overmould,1,465.2414,340.2439,104.4585,0.0,351.2439,109.4585,22.0,426174,,,,HOLD
+Seats,Cord retention,PRest,CK-Hub,Clip • hub bearing,FR VMQ,mould,1,158.688,342.7439,83.4585,0.0,348.7439,86.6585,8.265,213A49,,,,HOLD
+Seats,Cord retention,PPad,CK-Keeper-bed,Cover • sole,FR VMQ,die cut,1,927.0,379.2638,86.5595,0.0,389.2638,106.5595,5.365,213A49,,,,HOLD
+Seats,Cord retention,PSide0,CK-Fence,Cover • lateral guide,FR polyurethane 95A,mould,1,41.395,382.2638,79.0162,0.0,386.2638,79.8662,14.0,426174,,,,HOLD
+Seats,Cord retention,PSide1,CK-Fence,Cover • lateral guide,FR polyurethane 95A,mould,1,41.395,382.2638,113.2527,0.0,386.2638,114.1027,14.0,426174,,,,HOLD
+Seats,Cord retention,PNear,CK-Near-P,Near • axial float stop,FR polyurethane 95A,mould,1,304.0,297.5132,57.9209,0.0,299.5132,65.9209,19.0,213A49,,,,HOLD
+Seats,Cord retention,PFar,CK-Far-P,Far • axial float stop,FR polyurethane 95A,mould,1,320.0,401.6246,80.5893,0.0,403.2246,90.5893,20.0,213A49,,,,HOLD
+Seats,Cord retention,NBand,CK-Band-Jaw,Grip • transverse keeper,FR polyurethane 80A,mould,1,725.3637,352.8848,16.7585,13.6,370.8848,67.9585,30.75,3BA795,,,Shift eye sideways to release. Capture 3.9 stem in round end.,HOLD
+Seats,Cord retention,NSeat,CK-Seat-N,Grip • keyhole button,FR polyurethane 95A,mould,1,2858.9066,352.8848,56.4585,0.0,370.8848,67.9585,17.2,426174,,,,HOLD
+Seats,Cord retention,NAnchor,CK-HubFoot,Clip • outboard strap anchorage,FR polyurethane 95A,overmould,1,468.1742,352.8848,16.1585,0.0,363.8848,21.1585,22.0,426174,,,,HOLD
+Seats,Cord retention,NRest,CK-Hub,Clip • hub bearing,FR VMQ,mould,1,158.688,355.3848,28.1585,0.0,361.3848,31.3585,8.265,213A49,,,,HOLD
+Seats,Cord retention,NPad,CK-Keeper-bed,Cover • sole,FR VMQ,die cut,1,927.0,391.9046,31.2595,0.0,401.9046,51.2595,5.365,213A49,,,,HOLD
+Seats,Cord retention,NSide0,CK-Fence,Cover • lateral guide,FR polyurethane 95A,mould,1,47.3041,394.9046,23.7162,0.0,398.9046,24.5662,14.0,426174,,,,HOLD
+Seats,Cord retention,NSide1,CK-Fence,Cover • lateral guide,FR polyurethane 95A,mould,1,47.3041,394.9046,57.9527,0.0,398.9046,58.8027,14.0,426174,,,,HOLD
+Seats,Cord retention,NNear,CK-Near-N,Near • axial float stop,FR polyurethane 95A,mould,1,304.0,310.1541,2.6209,0.0,312.1541,10.6209,19.0,213A49,,,,HOLD
+Seats,Cord retention,NFar,CK-Far-N,Far • axial float stop,FR polyurethane 95A,mould,1,320.0,414.2654,25.2893,0.0,415.8654,35.2893,20.0,213A49,,,,HOLD
+Seats,Cord retention,InletBand,CK-Band-Wide,Grip • transverse keeper,FR polyurethane 80A,mould,1,751.2837,190.5,5.3,13.6,208.5,60.1,30.75,3BA795,,,Shift eye sideways to release. Capture 3.9 stem in round end.,HOLD
+Seats,Cord retention,InletSeat,CK-Seat-Inlet,Grip • keyhole button,FR polyurethane 95A,mould,1,2864.9481,190.5,48.6,0.0,208.5,60.1,17.2,426174,,,,HOLD
+Seats,Cord retention,Stem,CK-Plug-foot,Plug • fixed strap anchor,FR polyurethane 95A,overmould,1,642.4,190.5,3.6,0.0,201.5,6.8,22.0,426174,,,,HOLD
+Seats,Cord retention,PlugBed,CK-Plug-seat,Plug • underside bearing,FR VMQ,die cut,1,262.43,186.0,14.0,0.0,200.0,37.0,0.815,213A49,,,,HOLD
+Seats,Cord retention,Cap,CK-Plug-crown,Plug • protected upper shoulder,FR VMQ,die cut,1,989.235,191.5,16.0,24.165,200.5,35.0,29.95,426174,,,,HOLD
+Seats,Cord retention,PlugSide0,CK-Plug-Side,Plug • fixed casing cheeks,FR polyurethane 95A,mould,1,456.0,191.0,7.5,0.0,201.0,11.3,12.0,426174,,,,HOLD
+Seats,Cord retention,PlugSide1,CK-Plug-Side,Plug • fixed casing cheeks,FR polyurethane 95A,mould,1,456.0,191.0,39.7,0.0,201.0,43.5,12.0,426174,,,,HOLD
+Seats,Cord retention,PlugA,CK-Plug-tail,Plug • rear abutment,FR polyurethane 95A,mould,1,590.4,166.0,17.5,0.0,170.1,33.5,9.0,426174,,,,HOLD
+Seats,Cord retention,PlugB,CK-Plug-nose,Plug • front abutment,FR polyurethane 95A,mould,1,920.0,211.6,13.5,0.0,215.6,36.5,10.0,426174,,,,HOLD
+FanoutP,Moving boot • insulated fanout,Exit1,CK-Sleeve-P,Sleeve • installed tail,braided silicone,sleeve,1,83.1705,-43.6,81.2,-4.115,-37.4,88.0,2.685,CC422B,,internal,,HOLD
+FanoutP,Moving boot • insulated fanout,W101_F_Crimp,C3-K10,W101_F • strip,tinned copper,machine,1,33.7214,-16.9,83.203,-1.397,-11.4,85.997,1.397,CD8F45,,internal,,HOLD
+FanoutP,Moving boot • insulated fanout,W101_F_Plug,C3-K10,W101_F • jacket,tinned copper + MPPE,machine,1,251.046,-43.6,82.87,-1.73,-16.9,86.33,1.73,CC422B,,internal,,HOLD
+FanoutP,Moving boot • insulated fanout,W101_A_Crimp,C3-FLEX-24,W101_A • strip,tinned copper,machine,1,0.8151,-10.0,85.79,-14.31,-7.3,86.41,-13.69,CD8F45,,internal,,HOLD
+FanoutP,Moving boot • insulated fanout,W101_A_Plug,C3-FLEX-24,W101_A • jacket,tinned copper + MPPE,machine,1,51.7289,-43.6,84.75,-14.65,-10.0,86.75,-1.665,2886AC,,internal,,HOLD
+FanoutP,Moving boot • insulated fanout,W101_B_Crimp,C3-FLEX-24,W101_B • strip,tinned copper,machine,1,0.8151,-10.0,82.79,-14.31,-7.3,83.41,-13.69,CD8F45,,internal,,HOLD
+FanoutP,Moving boot • insulated fanout,W101_B_Plug,C3-FLEX-24,W101_B • jacket,tinned copper + MPPE,machine,1,51.7289,-43.6,82.45,-14.65,-10.0,84.45,-1.665,E19B3C,,internal,,HOLD
+FanoutN,Moving boot • insulated fanout,Exit2,CK-Sleeve-N,Sleeve • installed tail,braided silicone,sleeve,1,83.1705,-43.6,90.2,-4.115,-37.4,97.0,2.685,282D35,,internal,,HOLD
+FanoutN,Moving boot • insulated fanout,W102_F_Crimp,C3-K10,W102_F • strip,tinned copper,machine,1,33.7214,-16.9,92.203,-1.397,-11.4,94.997,1.397,CD8F45,,internal,,HOLD
+FanoutN,Moving boot • insulated fanout,W102_F_Plug,C3-K10,W102_F • jacket,tinned copper + MPPE,machine,1,251.046,-43.6,91.87,-1.73,-16.9,95.33,1.73,282D35,,internal,,HOLD
+FanoutN,Moving boot • insulated fanout,W102_A_Crimp,C3-FLEX-24,W102_A • strip,tinned copper,machine,1,0.8151,-10.0,85.79,-11.31,-7.3,86.41,-10.69,CD8F45,,internal,,HOLD
+FanoutN,Moving boot • insulated fanout,W102_A_Plug,C3-FLEX-24,W102_A • jacket,tinned copper + MPPE,machine,1,52.042,-43.6,85.45,-11.65,-10.0,95.05,-1.665,2886AC,,internal,,HOLD
+FanoutN,Moving boot • insulated fanout,W102_B_Crimp,C3-FLEX-24,W102_B • strip,tinned copper,machine,1,0.8151,-10.0,82.79,-11.31,-7.3,83.41,-10.69,CD8F45,,internal,,HOLD
+FanoutN,Moving boot • insulated fanout,W102_B_Plug,C3-FLEX-24,W102_B • jacket,tinned copper + MPPE,machine,1,53.113,-43.6,82.45,-11.65,-10.0,93.45,-1.665,E19B3C,,internal,,HOLD
+HeelPackedP,Clip • breakout and positive inline protection,Sleeve,CK-Sleeve-P,Sleeve • installed tail,braided silicone,sleeve,1,26.8292,0.0,-3.4,-3.4,2.0,3.4,3.4,CC422B,,internal,,HOLD
+HeelPackedP,Clip • breakout and positive inline protection,W101_F_Heel,C3-K10,W101_F • jacket,tinned copper + MPPE,machine,1,422.8968,0.0,-3.3122,-1.015,44.7,1.73,2.445,CC422B,,internal,,HOLD
+HeelPackedP,Clip • breakout and positive inline protection,W101_F_Joint,C3-K10,W101_F • strip,tinned copper,machine,1,43.7765,44.7,-1.397,-0.682,51.84,1.397,2.112,CD8F45,,internal,,HOLD
+HeelPackedP,F101 • 150603 • covered bayonet,HVKnob,01500603Z,150603 • Knob,thermoset,supplier,1,1450.768,130.0,-8.655,-7.94,138.2,8.655,9.37,2C3038,,,Included in 01500603Z. Layout based on drawing and photo. Verify on stock.,HOLD
+HeelPackedP,F101 • 150603 • covered bayonet,HVBayonet,01500603Z,150603 • Bayonet,metal insert,supplier,1,428.6283,135.0,-4.75,-4.035,143.4,4.75,5.465,CBCFD3,,,Included in 01500603Z. Layout based on drawing and photo. Verify on stock.,HOLD
+HeelPackedP,F101 • 150603 • covered bayonet,HVBody,01500603Z,150603 • Body,thermoset,supplier,1,3816.5047,138.2,-8.75,-8.035,182.8,8.75,9.465,171D25,,,Included in 01500603Z. Layout based on drawing and photo. Verify on stock.,HOLD
+HeelPackedP,F101 • 150603 • covered bayonet,HVSpringSeat,01500603Z,150603 • SpringSeat,tin plated brass,supplier,1,36.0906,177.8,-3.2,-2.485,179.0,3.2,3.915,CBCFD3,,,Included in 01500603Z. Layout based on drawing and photo. Verify on stock.,HOLD
+HeelPackedP,F101 • 150603 • covered bayonet,HVSpringSpace,01500603Z,150603 • SpringSpace,spring space,supplier,1,62.0268,173.3,-3.3,-2.585,177.8,3.3,4.015,9CA9B1,,,Included in 01500603Z. Layout based on drawing and photo. Verify on stock.,HOLD
+HeelPackedP,F101 • 150603 • covered bayonet,HVContact,01500603Z,150603 • Contact,tin plated brass,supplier,1,29.0534,172.5,-3.4,-2.685,173.3,3.4,4.115,CBCFD3,,,Included in 01500603Z. Layout based on drawing and photo. Verify on stock.,HOLD
+HeelPackedP,F101 • 150603 • covered bayonet,F101_2,0314020.MXP,F101 • 314 20 A 3AB,nickel plated brass,supplier,1,180.5145,140.75,-3.175,-2.46,146.45,3.175,3.89,CBCFD3,,,One removable fuse. Ferrule length schematic.,HOLD
+HeelPackedP,F101 • 150603 • covered bayonet,F101,0314020.MXP,F101 • 314 20 A 3AB,ceramic,supplier,1,644.4686,146.45,-3.175,-2.46,166.8,3.175,3.89,E2E7DD,,,One removable fuse. Ferrule length schematic.,HOLD
+HeelPackedP,F101 • 150603 • covered bayonet,F101_1,0314020.MXP,F101 • 314 20 A 3AB,nickel plated brass,supplier,1,180.5145,166.8,-3.175,-2.46,172.5,3.175,3.89,CBCFD3,,,One removable fuse. Ferrule length schematic.,HOLD
+HeelPackedP,Clip • breakout and positive inline protection,StepBarrel,19164-0077,B 12–10 • A 16–14 • tinned copper,tinned copper,supplier,1,633.9254,44.7,-3.48,-2.765,65.3,3.48,4.195,CBCFD3,,,OD allocation. Model is before forming. No crimp die geometry.,HOLD
+HeelPackedP,Clip • breakout and positive inline protection,StepSeal,19164-0077,Perma-Seal • Seal,lined polyolefin,supplier,1,899.7281,32.14,-4.2926,-3.5776,77.86,4.2926,5.0076,E19B3C,,,Same article as StepBarrel. Unrecovered extents from supplier STEP.,HOLD
+HeelPackedP,Clip • breakout and positive inline protection,StepAEnd,19164-0077,Perma-Seal • AEnd,lined polyolefin,supplier,1,7.464,71.36,-4.2926,-3.5776,74.16,4.2926,5.0076,2886AC,,,Same article as StepBarrel. Unrecovered extents from supplier STEP.,HOLD
+HeelPackedP,Clip • breakout and positive inline protection,Dress,CK-Dress,Lift-off jacket wrap • fixed barrel,woven loom tape,wrap,1,136.381,166.0,-11.4,-7.2,174.0,6.25,6.965,585B64,,,Installed envelope. Do not bridge the bayonet. Remove for cold separation.,HOLD
+HeelPackedP,Clip • breakout and positive inline protection,FusedStrip,01500603Z,FUSED_P • factory loop,stranded copper,supplier,1,22.431,58.16,-1.0,-0.285,65.3,1.0,1.715,CD8F45,,,Included in one holder. Trim in fixture. No secondary upstream splice.,HOLD
+HeelPackedP,Clip • breakout and positive inline protection,FusedLeg,01500603Z,FUSED_P • factory loop,copper + vinyl,supplier,1,733.7724,65.3,-1.9,-1.185,130.0,1.9,2.615,CC422B,,,Included in one holder. Trim in fixture. No secondary upstream splice.,HOLD
+HeelPackedP,Clip • breakout and positive inline protection,SourceLeg,01500603Z,TOOTH_P • factory loop,copper + vinyl,supplier,1,399.9353,182.8,-4.6627,-1.185,218.1495,1.9,2.615,CC422B,,,Included in one holder. Trim in fixture. No secondary upstream splice.,HOLD
+HeelPackedP,Clip • breakout and positive inline protection,SourceStrip,01500603Z,TOOTH_P • factory loop,stranded copper,supplier,1,15.708,217.6958,-4.556,-0.285,222.9471,-1.7984,1.715,CD8F45,,,Included in one holder. Trim in fixture. No secondary upstream splice.,HOLD
+HeelPackedP,Clip • breakout and positive inline protection,SourceGuard,CK-Guard,Positive • flexible chafe tube,silicone tubing,sleeve,1,273.9729,183.4,-3.5312,-2.035,205.8376,2.75,3.465,B9242E,,,Use flexible dielectric secondary covering. Keep off the grip hinge.,HOLD
+HeelPackedP,Clip • breakout and positive inline protection,W101_A_Heel,C3-FLEX-24,W101_A • jacket,tinned copper + MPPE,machine,1,375.7546,0.0,-11.0,-11.285,274.7666,-0.15,-0.95,2886AC,,internal,,HOLD
+HeelPackedP,Clip • breakout and positive inline protection,W101_A_Joint,C3-FLEX-24,W101_A • strip,tinned copper,machine,1,0.9057,274.6164,-6.1341,-10.945,277.6764,-5.0524,-10.325,CD8F45,,internal,,HOLD
+HeelPackedP,Clip • breakout and positive inline protection,W101_B_Heel,C3-FLEX-24,W101_B • jacket,tinned copper + MPPE,machine,1,371.1459,0.0,-9.4,-11.285,274.1878,3.5899,-0.95,E19B3C,,internal,,HOLD
+HeelPackedP,Clip • breakout and positive inline protection,W101_B_Joint,C3-FLEX-24,W101_B • strip,tinned copper,machine,1,0.9057,274.0376,-2.4796,-10.945,277.0976,-1.398,-10.325,CD8F45,,internal,,HOLD
+PackedP,W101 • battery harness,W101_F,6719,W101 • F,tinned copper + MPPE,machine,1,2632.6923,8.42,3.67,16.985,161.0,106.83,20.445,CC422B,,inside,Sliding core. Check lay and extension in both end fixtures.,HOLD
+PackedP,W101 • battery harness,W101_A,6712,W101 • A,tinned copper + MPPE,machine,1,368.3145,10.3,5.55,15.75,161.0,104.95,17.05,2886AC,,inside,Sliding core. Check lay and extension in both end fixtures.,HOLD
+PackedP,W101 • battery harness,W101_B,6712,W101 • B,tinned copper + MPPE,machine,1,374.9863,8.7,3.95,15.75,161.0,106.55,17.05,E19B3C,,inside,Sliding core. Check lay and extension in both end fixtures.,HOLD
+PackedP,W101 • battery harness,W101_cover,CK-Sleeve-P,W101 • jacket,braided silicone,sleeve,1,3756.0882,6.75,2.0,14.6,161.0,108.5,21.4,CC422B,,,6.8 gauge. ID5.40 free until both breakout necks.,HOLD
+HeelPackedN,Clip • breakout and positive inline protection,Sleeve,CK-Sleeve-N,Sleeve • installed tail,braided silicone,sleeve,1,26.8292,0.0,-3.4,-3.4,2.0,3.4,3.4,282D35,,internal,,HOLD
+HeelPackedN,Clip • breakout and positive inline protection,W102_F_Heel,C3-K10,W102_F • jacket,tinned copper + MPPE,machine,1,416.9176,0.0,-4.4948,-1.015,44.1229,1.73,2.445,282D35,,internal,,HOLD
+HeelPackedN,Clip • breakout and positive inline protection,W102_F_Joint,C3-K10,W102_F • strip,tinned copper,machine,1,30.6558,43.6337,-4.9481,-0.682,49.0092,-1.4063,2.112,CD8F45,,internal,,HOLD
+HeelPackedN,Clip • breakout and positive inline protection,W102_A_Heel,C3-FLEX-24,W102_A • jacket,tinned copper + MPPE,machine,1,144.5775,0.0,-7.7826,-11.285,100.7666,-0.15,-0.95,2886AC,,internal,,HOLD
+HeelPackedN,Clip • breakout and positive inline protection,W102_A_Joint,C3-FLEX-24,W102_A • strip,tinned copper,machine,1,0.9057,100.6164,-6.1341,-10.945,103.6764,-5.0524,-10.325,CD8F45,,internal,,HOLD
+HeelPackedN,Clip • breakout and positive inline protection,W102_B_Heel,C3-FLEX-24,W102_B • jacket,tinned copper + MPPE,machine,1,138.7747,0.0,-3.4405,-11.285,100.1878,3.5899,-0.95,E19B3C,,internal,,HOLD
+HeelPackedN,Clip • breakout and positive inline protection,W102_B_Joint,C3-FLEX-24,W102_B • strip,tinned copper,machine,1,0.9057,100.0376,-2.4796,-10.945,103.0976,-1.398,-10.325,CD8F45,,internal,,HOLD
+PackedN,W102 • battery harness,W102_F,6719,W102 • F,tinned copper + MPPE,machine,1,4334.5399,16.27,11.27,16.985,266.7017,98.73,20.445,282D35,,inside,Sliding core. Check lay and extension in both end fixtures.,HOLD
+PackedN,W102 • battery harness,W102_A,6712,W102 • A,tinned copper + MPPE,machine,1,608.5599,18.15,13.15,15.75,266.7017,96.85,17.05,2886AC,,inside,Sliding core. Check lay and extension in both end fixtures.,HOLD
+PackedN,W102 • battery harness,W102_B,6712,W102 • B,tinned copper + MPPE,machine,1,615.2318,16.55,11.55,15.75,266.7017,98.45,17.05,E19B3C,,inside,Sliding core. Check lay and extension in both end fixtures.,HOLD
+PackedN,W102 • battery harness,W102_cover,CK-Sleeve-N,W102 • jacket,braided silicone,sleeve,1,6184.1309,14.6,9.6,14.6,266.7017,100.4,21.4,282D35,,,6.8 gauge. ID5.40 free until both breakout necks.,HOLD
+HeelDeployedP,Clip • breakout and positive inline protection,Sleeve,CK-Sleeve-P,Sleeve • installed tail,braided silicone,sleeve,1,26.8292,0.0,-3.4,-3.4,2.0,3.4,3.4,CC422B,,internal,,HOLD
+HeelDeployedP,Clip • breakout and positive inline protection,W101_F_Heel,C3-K10,W101_F • jacket,tinned copper + MPPE,machine,1,421.1368,0.0,-2.6305,-1.015,44.7,1.73,2.445,CC422B,,internal,,HOLD
+HeelDeployedP,Clip • breakout and positive inline protection,W101_F_Joint,C3-K10,W101_F • strip,tinned copper,machine,1,43.7765,44.7,-1.397,-0.682,51.84,1.397,2.112,CD8F45,,internal,,HOLD
+HeelDeployedP,F101 • 150603 • covered bayonet,HVKnob,01500603Z,150603 • Knob,thermoset,supplier,1,1450.768,130.0,-8.655,-7.94,138.2,8.655,9.37,2C3038,,,Included in 01500603Z. Layout based on drawing and photo. Verify on stock.,HOLD
+HeelDeployedP,F101 • 150603 • covered bayonet,HVBayonet,01500603Z,150603 • Bayonet,metal insert,supplier,1,428.6283,135.0,-4.75,-4.035,143.4,4.75,5.465,CBCFD3,,,Included in 01500603Z. Layout based on drawing and photo. Verify on stock.,HOLD
+HeelDeployedP,F101 • 150603 • covered bayonet,HVBody,01500603Z,150603 • Body,thermoset,supplier,1,3816.5047,138.2,-8.75,-8.035,182.8,8.75,9.465,171D25,,,Included in 01500603Z. Layout based on drawing and photo. Verify on stock.,HOLD
+HeelDeployedP,F101 • 150603 • covered bayonet,HVSpringSeat,01500603Z,150603 • SpringSeat,tin plated brass,supplier,1,36.0906,177.8,-3.2,-2.485,179.0,3.2,3.915,CBCFD3,,,Included in 01500603Z. Layout based on drawing and photo. Verify on stock.,HOLD
+HeelDeployedP,F101 • 150603 • covered bayonet,HVSpringSpace,01500603Z,150603 • SpringSpace,spring space,supplier,1,62.0268,173.3,-3.3,-2.585,177.8,3.3,4.015,9CA9B1,,,Included in 01500603Z. Layout based on drawing and photo. Verify on stock.,HOLD
+HeelDeployedP,F101 • 150603 • covered bayonet,HVContact,01500603Z,150603 • Contact,tin plated brass,supplier,1,29.0534,172.5,-3.4,-2.685,173.3,3.4,4.115,CBCFD3,,,Included in 01500603Z. Layout based on drawing and photo. Verify on stock.,HOLD
+HeelDeployedP,F101 • 150603 • covered bayonet,F101_2,0314020.MXP,F101 • 314 20 A 3AB,nickel plated brass,supplier,1,180.5145,140.75,-3.175,-2.46,146.45,3.175,3.89,CBCFD3,,,One removable fuse. Ferrule length schematic.,HOLD
+HeelDeployedP,F101 • 150603 • covered bayonet,F101,0314020.MXP,F101 • 314 20 A 3AB,ceramic,supplier,1,644.4686,146.45,-3.175,-2.46,166.8,3.175,3.89,E2E7DD,,,One removable fuse. Ferrule length schematic.,HOLD
+HeelDeployedP,F101 • 150603 • covered bayonet,F101_1,0314020.MXP,F101 • 314 20 A 3AB,nickel plated brass,supplier,1,180.5145,166.8,-3.175,-2.46,172.5,3.175,3.89,CBCFD3,,,One removable fuse. Ferrule length schematic.,HOLD
+HeelDeployedP,Clip • breakout and positive inline protection,StepBarrel,19164-0077,B 12–10 • A 16–14 • tinned copper,tinned copper,supplier,1,633.9254,44.7,-3.48,-2.765,65.3,3.48,4.195,CBCFD3,,,OD allocation. Model is before forming. No crimp die geometry.,HOLD
+HeelDeployedP,Clip • breakout and positive inline protection,StepSeal,19164-0077,Perma-Seal • Seal,lined polyolefin,supplier,1,899.7281,32.14,-4.2926,-3.5776,77.86,4.2926,5.0076,E19B3C,,,Same article as StepBarrel. Unrecovered extents from supplier STEP.,HOLD
+HeelDeployedP,Clip • breakout and positive inline protection,StepAEnd,19164-0077,Perma-Seal • AEnd,lined polyolefin,supplier,1,7.464,71.36,-4.2926,-3.5776,74.16,4.2926,5.0076,2886AC,,,Same article as StepBarrel. Unrecovered extents from supplier STEP.,HOLD
+HeelDeployedP,Clip • breakout and positive inline protection,Dress,CK-Dress,Lift-off jacket wrap • fixed barrel,woven loom tape,wrap,1,136.381,166.0,-11.4,-7.2,174.0,6.25,6.965,585B64,,,Installed envelope. Do not bridge the bayonet. Remove for cold separation.,HOLD
+HeelDeployedP,Clip • breakout and positive inline protection,FusedStrip,01500603Z,FUSED_P • factory loop,stranded copper,supplier,1,22.431,58.16,-1.0,-0.285,65.3,1.0,1.715,CD8F45,,,Included in one holder. Trim in fixture. No secondary upstream splice.,HOLD
+HeelDeployedP,Clip • breakout and positive inline protection,FusedLeg,01500603Z,FUSED_P • factory loop,copper + vinyl,supplier,1,733.7724,65.3,-1.9,-1.185,130.0,1.9,2.615,CC422B,,,Included in one holder. Trim in fixture. No secondary upstream splice.,HOLD
+HeelDeployedP,Clip • breakout and positive inline protection,SourceLeg,01500603Z,TOOTH_P • factory loop,copper + vinyl,supplier,1,399.9353,182.8,-4.6627,-1.185,218.1495,1.9,2.615,CC422B,,,Included in one holder. Trim in fixture. No secondary upstream splice.,HOLD
+HeelDeployedP,Clip • breakout and positive inline protection,SourceStrip,01500603Z,TOOTH_P • factory loop,stranded copper,supplier,1,15.708,217.6958,-4.556,-0.285,222.9471,-1.7984,1.715,CD8F45,,,Included in one holder. Trim in fixture. No secondary upstream splice.,HOLD
+HeelDeployedP,Clip • breakout and positive inline protection,SourceGuard,CK-Guard,Positive • flexible chafe tube,silicone tubing,sleeve,1,273.9729,183.4,-3.5312,-2.035,205.8376,2.75,3.465,B9242E,,,Use flexible dielectric secondary covering. Keep off the grip hinge.,HOLD
+HeelDeployedP,Clip • breakout and positive inline protection,W101_A_Heel,C3-FLEX-24,W101_A • jacket,tinned copper + MPPE,machine,1,371.3067,0.0,-11.0,-11.285,274.7666,-0.15,-0.95,2886AC,,internal,,HOLD
+HeelDeployedP,Clip • breakout and positive inline protection,W101_A_Joint,C3-FLEX-24,W101_A • strip,tinned copper,machine,1,0.9057,274.6164,-6.1341,-10.945,277.6764,-5.0524,-10.325,CD8F45,,internal,,HOLD
+HeelDeployedP,Clip • breakout and positive inline protection,W101_B_Heel,C3-FLEX-24,W101_B • jacket,tinned copper + MPPE,machine,1,376.7058,0.0,-9.4,-11.285,274.1878,8.4765,-0.95,E19B3C,,internal,,HOLD
+HeelDeployedP,Clip • breakout and positive inline protection,W101_B_Joint,C3-FLEX-24,W101_B • strip,tinned copper,machine,1,0.9057,274.0376,-2.4796,-10.945,277.0976,-1.398,-10.325,CD8F45,,internal,,HOLD
+DeployedP1,W101 • battery harness,W101_F,6719,W101 • F,tinned copper + MPPE,machine,1,2634.4524,-102.3681,-76.0496,88.6135,17.8334,86.33,127.73,CC422B,,inside,Sliding core. Check lay and extension in both end fixtures.,HOLD
+DeployedP1,W101 • battery harness,W101_A,6712,W101 • A,tinned copper + MPPE,machine,1,372.7624,-102.0881,-76.0496,87.4205,16.9547,86.05,124.335,2886AC,,inside,Sliding core. Check lay and extension in both end fixtures.,HOLD
+DeployedP1,W101 • battery harness,W101_B,6712,W101 • B,tinned copper + MPPE,machine,1,369.4265,-100.4881,-76.0496,87.4205,16.9547,84.45,124.335,E19B3C,,inside,Sliding core. Check lay and extension in both end fixtures.,HOLD
+DeployedP1,W101 • battery harness,W101_cover,CK-Sleeve-P,W101 • jacket,braided silicone,sleeve,1,3756.0882,-104.0381,-76.0496,86.3097,18.0806,88.0,128.685,CC422B,,,6.8 gauge. ID5.40 free until both breakout necks.,HOLD
+DeployedP2,W101 • battery harness,W101_F,6719,W101 • F,tinned copper + MPPE,machine,1,2634.4524,-102.3681,-76.0496,88.6135,17.8334,86.33,127.73,CC422B,,inside,Sliding core. Check lay and extension in both end fixtures.,HOLD
+DeployedP2,W101 • battery harness,W101_A,6712,W101 • A,tinned copper + MPPE,machine,1,372.7624,-102.0881,-76.0496,87.4205,16.9547,86.05,124.335,2886AC,,inside,Sliding core. Check lay and extension in both end fixtures.,HOLD
+DeployedP2,W101 • battery harness,W101_B,6712,W101 • B,tinned copper + MPPE,machine,1,369.4265,-100.4881,-76.0496,87.4205,16.9547,84.45,124.335,E19B3C,,inside,Sliding core. Check lay and extension in both end fixtures.,HOLD
+DeployedP2,W101 • battery harness,W101_cover,CK-Sleeve-P,W101 • jacket,braided silicone,sleeve,1,3756.0882,-104.0381,-76.0496,86.3097,18.0806,88.0,128.685,CC422B,,,6.8 gauge. ID5.40 free until both breakout necks.,HOLD
+DeployedP3,W101 • battery harness,W101_F,6719,W101 • F,tinned copper + MPPE,machine,1,2634.4524,-102.3681,-76.0496,88.6135,17.8334,86.33,127.73,CC422B,,inside,Sliding core. Check lay and extension in both end fixtures.,HOLD
+DeployedP3,W101 • battery harness,W101_A,6712,W101 • A,tinned copper + MPPE,machine,1,372.7624,-102.0881,-76.0496,87.4205,16.9547,86.05,124.335,2886AC,,inside,Sliding core. Check lay and extension in both end fixtures.,HOLD
+DeployedP3,W101 • battery harness,W101_B,6712,W101 • B,tinned copper + MPPE,machine,1,369.4265,-100.4881,-76.0496,87.4205,16.9547,84.45,124.335,E19B3C,,inside,Sliding core. Check lay and extension in both end fixtures.,HOLD
+DeployedP3,W101 • battery harness,W101_cover,CK-Sleeve-P,W101 • jacket,braided silicone,sleeve,1,3756.0882,-104.0381,-76.0496,86.3097,18.0806,88.0,128.685,CC422B,,,6.8 gauge. ID5.40 free until both breakout necks.,HOLD
+HeelDeployedN,Clip • breakout and positive inline protection,Sleeve,CK-Sleeve-N,Sleeve • installed tail,braided silicone,sleeve,1,26.8292,0.0,-3.4,-3.4,2.0,3.4,3.4,282D35,,internal,,HOLD
+HeelDeployedN,Clip • breakout and positive inline protection,W102_F_Heel,C3-K10,W102_F • jacket,tinned copper + MPPE,machine,1,415.1576,0.0,-4.4948,-1.015,44.1229,1.73,2.445,282D35,,internal,,HOLD
+HeelDeployedN,Clip • breakout and positive inline protection,W102_F_Joint,C3-K10,W102_F • strip,tinned copper,machine,1,30.6558,43.6337,-4.9481,-0.682,49.0092,-1.4063,2.112,CD8F45,,internal,,HOLD
+HeelDeployedN,Clip • breakout and positive inline protection,W102_A_Heel,C3-FLEX-24,W102_A • jacket,tinned copper + MPPE,machine,1,140.1296,0.0,-7.095,-11.285,100.7666,-0.15,-0.95,2886AC,,internal,,HOLD
+HeelDeployedN,Clip • breakout and positive inline protection,W102_A_Joint,C3-FLEX-24,W102_A • strip,tinned copper,machine,1,0.9057,100.6164,-6.1341,-10.945,103.6764,-5.0524,-10.325,CD8F45,,internal,,HOLD
+HeelDeployedN,Clip • breakout and positive inline protection,W102_B_Heel,C3-FLEX-24,W102_B • jacket,tinned copper + MPPE,machine,1,144.3346,0.0,-3.4405,-11.285,100.1878,8.4765,-0.95,E19B3C,,internal,,HOLD
+HeelDeployedN,Clip • breakout and positive inline protection,W102_B_Joint,C3-FLEX-24,W102_B • strip,tinned copper,machine,1,0.9057,100.0376,-2.4796,-10.945,103.0976,-1.398,-10.325,CD8F45,,internal,,HOLD
+DeployedN1,W102 • battery harness,W102_F,6719,W102 • F,tinned copper + MPPE,machine,1,4336.2999,-127.8909,-250.0496,88.6135,17.8334,95.33,127.73,282D35,,inside,Sliding core. Check lay and extension in both end fixtures.,HOLD
+DeployedN1,W102 • battery harness,W102_A,6712,W102 • A,tinned copper + MPPE,machine,1,613.0078,-127.6109,-250.0496,87.4205,16.9547,95.05,124.335,2886AC,,inside,Sliding core. Check lay and extension in both end fixtures.,HOLD
+DeployedN1,W102 • battery harness,W102_B,6712,W102 • B,tinned copper + MPPE,machine,1,609.6719,-126.0109,-250.0496,87.4205,16.9547,93.45,124.335,E19B3C,,inside,Sliding core. Check lay and extension in both end fixtures.,HOLD
+DeployedN1,W102 • battery harness,W102_cover,CK-Sleeve-N,W102 • jacket,braided silicone,sleeve,1,6184.1309,-129.5609,-250.0496,86.3097,18.0806,97.0,128.685,282D35,,,6.8 gauge. ID5.40 free until both breakout necks.,HOLD
+DeployedN2,W102 • battery harness,W102_F,6719,W102 • F,tinned copper + MPPE,machine,1,4336.2999,-127.8909,-250.0496,88.6135,17.8334,95.33,127.73,282D35,,inside,Sliding core. Check lay and extension in both end fixtures.,HOLD
+DeployedN2,W102 • battery harness,W102_A,6712,W102 • A,tinned copper + MPPE,machine,1,613.0078,-127.6109,-250.0496,87.4205,16.9547,95.05,124.335,2886AC,,inside,Sliding core. Check lay and extension in both end fixtures.,HOLD
+DeployedN2,W102 • battery harness,W102_B,6712,W102 • B,tinned copper + MPPE,machine,1,609.6719,-126.0109,-250.0496,87.4205,16.9547,93.45,124.335,E19B3C,,inside,Sliding core. Check lay and extension in both end fixtures.,HOLD
+DeployedN2,W102 • battery harness,W102_cover,CK-Sleeve-N,W102 • jacket,braided silicone,sleeve,1,6184.1309,-129.5609,-250.0496,86.3097,18.0806,97.0,128.685,282D35,,,6.8 gauge. ID5.40 free until both breakout necks.,HOLD
+DeployedN3,W102 • battery harness,W102_F,6719,W102 • F,tinned copper + MPPE,machine,1,4336.2999,-127.8909,-250.0496,88.6135,17.8334,95.33,127.73,282D35,,inside,Sliding core. Check lay and extension in both end fixtures.,HOLD
+DeployedN3,W102 • battery harness,W102_A,6712,W102 • A,tinned copper + MPPE,machine,1,613.0078,-127.6109,-250.0496,87.4205,16.9547,95.05,124.335,2886AC,,inside,Sliding core. Check lay and extension in both end fixtures.,HOLD
+DeployedN3,W102 • battery harness,W102_B,6712,W102 • B,tinned copper + MPPE,machine,1,609.6719,-126.0109,-250.0496,87.4205,16.9547,93.45,124.335,E19B3C,,inside,Sliding core. Check lay and extension in both end fixtures.,HOLD
+DeployedN3,W102 • battery harness,W102_cover,CK-Sleeve-N,W102 • jacket,braided silicone,sleeve,1,6184.1309,-129.5609,-250.0496,86.3097,18.0806,97.0,128.685,282D35,,,6.8 gauge. ID5.40 free until both breakout necks.,HOLD

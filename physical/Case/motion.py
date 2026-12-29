@@ -35,6 +35,26 @@ def driver():
     print('Drivers: pull inboard, turn under hook, lift. Direct lift blocked.')
 
 
+def takeup():
+    # Wall and collar have a common Ø8.50 bore ending at X2.40.
+    # The cone bears there first. The maximum lift drops linearly until
+    # the cylindrical shoulder enters. The drive follows the rising axis.
+    wall=bore(block(0.,-10.,98.,METAL,10.,H-METAL),locks.panel_bore())
+    fixed=combine(wall,locks.bush())
+    lift=(locks.WALL_BORE-locks.MOUTH)/2.-(locks.AXIS_Z-locks.SEAT_Z)
+    throat=locks.WALL_BORE/2.-(locks.AXIS_Z-locks.SEAT_Z)-lift-3./sqrt(3.)
+    assert throat>.56
+    for d in (0.,.60,1.20,1.475,1.75,2.025,2.30,2.50,locks.RELEASE):
+        h=lift*min(1.,max(0.,(d-1.20)/1.10))
+        shoulder=shift(locks.reverse(d),h*Z)
+        driver=cyl(6./sqrt(3.),V(-20.,0.,locks.AXIS_Z+h),(22.60+d)*X)
+        assert intersection(fixed,driver)<1.e-6
+        assert intersection(fixed,shoulder)<1.e-6
+        if d<2.30:
+            assert intersection(fixed,shift(shoulder,.10*Z))>1.e-4
+    print('Pilot capture and rotating drive clearance mm',round(lift,3),round(throat,4))
+
+
 def release():
     for end in (False,True):
         locks.trial(end)
@@ -99,6 +119,7 @@ def parking(base):
 
 if __name__=='__main__':
     driver()
+    takeup()
     release()
     corridor(pan.shelf())
     parking(pan.bowl().merge(pan.tapes.folded()))

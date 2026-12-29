@@ -1,0 +1,174 @@
+Group,Ref,Item,Qty,Unit,Part,Stock,Process,KitUSD,Evidence,Note,State
+Owner exchange,S01_Station S02_Station S03_Station,Enclosure with installed hardware and battery receptacle,3,assembly,Station,Station,installed reference,,../Station/Exchange/Station.step.gz,Included once under its source bill. Packed Stations.,HOLD
+Owner exchange,S01_Harness S02_Harness S03_Harness,Formed internal wire harness,3,assembly,Harness,Harness,installed reference,,../Harness/Exchange/Harness.step.gz,Included once under its source bill. Packed Stations.,HOLD
+Owner exchange,S01_Member S03_Member,S9685 contact and blank,2,assembly,Member,Station,installed reference,,../Station/Exchange/Member.step.gz,Included once under its source bill. Packed Stations.,HOLD
+Owner exchange,S01_VacantRole S02_VacantRole,S9671 and S9673 without passive end key,2,assembly,VacantRole,Station,installed reference,,../Station/Exchange/VacantRole.step.gz,Included once under its source bill. Packed Stations.,HOLD
+Owner exchange,S01_Disengaged S02_Disengaged S03_Disengaged,S9402 and S9403 with battery plug detached,3,assembly,Disengaged,Station,installed reference,,../Station/Exchange/Disengaged.step.gz,Included once under its source bill. Packed Stations.,HOLD
+Owner exchange,S01_Power S02_Power S03_Power,Populated Power board,3,assembly,Power,Power,installed reference,,../Power/Power.step,Included once under its source bill. Packed Stations.,HOLD
+Owner exchange,S01_Control S02_Control S03_Control,Populated Control board,3,assembly,Control,Control,installed reference,,../Control/Control.step,Included once under its source bill. Packed Stations.,HOLD
+Owner exchange,S01_InletGuard S02_InletGuard S03_InletGuard,Station inlet blind,3,assembly,InletGuard,Station,installed reference,,../Station/Exchange/InletGuard.step.gz,Included once under its source bill. Packed Stations.,HOLD
+Owner exchange,S01_Plug S02_Plug S03_Plug,JBAT1 and J110 battery plug,3,assembly,Plug,Station,installed reference,,../Station/Exchange/Plug.step.gz,Included once under its source bill. Packed Leads.,HOLD
+Owner exchange,S01_LeadGuard S02_LeadGuard S03_LeadGuard,Battery plug blind,3,assembly,LeadGuard,Station,installed reference,,../Station/Exchange/LeadGuard.step.gz,Included once under its source bill. Packed Leads.,HOLD
+Owner exchange,S01_Bridge S02_Bridge,Interstation bridge pair,2,assembly,stationlock,Station,installed reference,,../Station/Exchange/stationlock.step.gz,Included once under its source bill. Packed Stations.,HOLD
+Owner exchange,S02_Pilot,S9685 contact and pilot key on S02,1,assembly,Pilot,Station,installed reference,,../Station/Exchange/Pilot.step.gz,Included once under its source bill. Packed Stations.,HOLD
+Owner exchange,S03_EndRole,S9671 and S9673 at keyed end,1,assembly,EndRole,Station,installed reference,,../Station/Exchange/EndRole.step.gz,Included once under its source bill. Packed Stations.,HOLD
+Owner exchange,S03_Bridge,End key bridge pair,1,assembly,Keylock,Station,installed reference,,../Station/Exchange/Keylock.step.gz,Included once under its source bill. Packed Stations.,HOLD
+Owner exchange,S03_Cap,S03 passive end key and two cams,1,assembly,Cap,Station,installed reference,,../Station/Exchange/Cap.step.gz,Included once under its source bill. Packed Stations.,HOLD
+Owner exchange,First_Aguard,First station A-face guard,1,assembly,Aguard,Station,installed reference,,../Station/Exchange/Aguard.step,Included once under its source bill. Packed Stations.,HOLD
+Owner exchange,First_Aguardlock,A-face front bridge,1,assembly,Aguardlock,Station,installed reference,,../Station/Exchange/Aguardlock.step,Included once under its source bill. Packed Stations.,HOLD
+Owner exchange,First_Aguardrear,A-face rear bridge,1,assembly,Aguardrear,Station,installed reference,,../Station/Exchange/Aguardrear.step,Included once under its source bill. Packed Stations.,HOLD
+Owner exchange,L01_LoadAdapter,"Inverter dock, interlocks and carrier support",1,assembly,LoadAdapter,Load,installed reference,,../Load/Exchange/LoadAdapter.step.gz,Included once under its source bill. Packed Inverter.,HOLD
+Owner exchange,L01_Inverter,Populated Inverter board,1,assembly,Inverter,Inverter,installed reference,,../Inverter/Inverter.step,Included once under its source bill. Packed Inverter.,HOLD
+Owner exchange,L01_LoadOEM,"NTS-450-148GFCI, bed, ground bond and guards",1,assembly,LoadOEM,Load,installed reference,,../Load/Exchange/LoadOEM.step.gz,Included once under its source bill. Packed Inverter.,HOLD
+Owner exchange,L01_LoadStored,Two DC and two RC wires and rocker guard,1,assembly,LoadStored,Load,installed reference,,../Load/Exchange/LoadStored.step.gz,Included once under its source bill. Packed Inverter.,HOLD
+Owner exchange,L01_LoadParking,Stowage bracket for inverter guard,1,assembly,LoadParking,Load,installed reference,,../Load/Exchange/LoadParking.step.gz,Included once under its source bill. Packed Inverter.,HOLD
+Owner exchange,L01_INV,Inverter mating carrier,1,assembly,INV,Station,installed reference,,../Station/Exchange/INV.step,Included once under its source bill. Packed Inverter.,HOLD
+Owner exchange,L01_INVguard,Inverter transport guard,1,assembly,INVguard,Station,installed reference,,../Station/Exchange/INVguard.step,Included once under its source bill. Packed Inverter.,HOLD
+Owner exchange,L01_INVlock,Inverter front bridge,1,assembly,INVlock,Station,installed reference,,../Station/Exchange/INVlock.step,Included once under its source bill. Packed Inverter.,HOLD
+Owner exchange,L01_INVrear,Inverter rear bridge,1,assembly,INVrear,Station,installed reference,,../Station/Exchange/INVrear.step,Included once under its source bill. Packed Inverter.,HOLD
+Cable,FH101,150603 covered inline holder and 14 AWG factory loop,3,each,01500603Z,Littelfuse,supplier,40.41,LeadQuotes.csv,Qualification open. See Clamps.md.,HOLD
+Cable,F101,F101 ceramic 3AB 20 A,3,each,0314020.MXP,Littelfuse,supplier,5.76,LeadQuotes.csv,Qualification open. See Clamps.md.,HOLD
+Cable,SP101,Sealed step-down splice 12–10 to 16–14 AWG,3,each,19164-0077,Molex,supplier,7.80,LeadQuotes.csv,Qualification open. See Clamps.md.,HOLD
+Cable,JAW2,Black spring clip,3,each,BU-111-0,Mueller,supplier,14.82,LeadQuotes.csv,Qualification open. See Clamps.md.,HOLD
+Cable,JAW1,Red spring clip,3,each,BU-111-2,Mueller,supplier,14.82,LeadQuotes.csv,Qualification open. See Clamps.md.,HOLD
+Seats,Seats,Grip • transverse keeper,6,each,CK-Band-Jaw,FR polyurethane 80A,mould,,Exchange/CaseParts.csv,,HOLD
+Seats,Seats,Grip • transverse keeper,3,each,CK-Band-Wide,FR polyurethane 80A,mould,,Exchange/CaseParts.csv,,HOLD
+Base,Base,Floor • dielectric abrasion liner,1,each,CK-Bed-0,PC V-0,die cut,,Flats/CK-Bed-0.dxf,,HOLD
+Base,Base,Floor • dielectric abrasion liner,1,each,CK-Bed-1,PC V-0,die cut,,Flats/CK-Bed-1.dxf,,HOLD
+Seats,Seats,Holder • snap below fixed barrel,3,each,CK-BodySeat,FR VMQ,mould,,Exchange/CaseParts.csv,,HOLD
+Base,Base,Belly • structural bond,1,each,CK-Bond,structural epoxy film,bond,,Flats/CK-Bond.dxf,0.10 after consolidation. Trial assembly.,HOLD
+Base,Base,Sidewall • thrust collar,8,each,CK-Boss,5052-H32,laser,,Flats/CK-Boss.dxf,,HOLD
+JawBlind,JawBlind,Pull-off insulating cap,6,each,CK-Cap,dielectric elastomer,dip mould,,Exchange/CaseParts.csv,,HOLD
+Shelf,Shelf,Carry lock • transfer block,4,each,CK-Corner,6061-T6,machine,,Exchange/CaseParts.csv,,HOLD
+Shelf,Shelf,Bearing cushion,2,each,CK-Cushion-12-6-1.45,FR dielectric VMQ,die cut,,Flats/CK-Cushion-12-6-1.45.dxf,Installed size. Fit each free build to BearingFit.csv.,HOLD
+Shelf,Shelf,Bearing cushion,2,each,CK-Cushion-12-6-1.45-Hole,FR dielectric VMQ,die cut,,Flats/CK-Cushion-12-6-1.45-Hole.dxf,Installed size. Fit each free build to BearingFit.csv.,HOLD
+Base,Base,Bearing cushion,2,each,CK-Cushion-157-9.5-0.8,FR dielectric VMQ,die cut,,Flats/CK-Cushion-157-9.5-0.8.dxf,Installed size. Fit each free build to BearingFit.csv.,HOLD
+Shelf,Shelf,Bearing cushion,2,each,CK-Cushion-18-9-1.45-Hole,FR dielectric VMQ,die cut,,Flats/CK-Cushion-18-9-1.45-Hole.dxf,Installed size. Fit each free build to BearingFit.csv.,HOLD
+Base,Base,Bearing cushion,2,each,CK-Cushion-19-19-0.8,FR dielectric VMQ,die cut,,Flats/CK-Cushion-19-19-0.8.dxf,Installed size. Fit each free build to BearingFit.csv.,HOLD
+Base,Base,Bearing cushion,1,each,CK-Cushion-5.5-7-0.8,FR dielectric VMQ,die cut,,Flats/CK-Cushion-5.5-7-0.8.dxf,Installed size. Fit each free build to BearingFit.csv.,HOLD
+Shelf,Shelf,Bearing cushion,1,each,CK-Cushion-5.5-7-1.45,FR dielectric VMQ,die cut,,Flats/CK-Cushion-5.5-7-1.45.dxf,Installed size. Fit each free build to BearingFit.csv.,HOLD
+Base,Base,Bearing cushion,12,each,CK-Cushion-7-12-0.8,FR dielectric VMQ,die cut,,Flats/CK-Cushion-7-12-0.8.dxf,Installed size. Fit each free build to BearingFit.csv.,HOLD
+Shelf,Shelf,Bearing cushion,12,each,CK-Cushion-7-12-1.75,FR dielectric VMQ,die cut,,Flats/CK-Cushion-7-12-1.75.dxf,Installed size. Fit each free build to BearingFit.csv.,HOLD
+Base,Base,Bearing cushion,1,each,CK-Cushion-8-8-0.8,FR dielectric VMQ,die cut,,Flats/CK-Cushion-8-8-0.8.dxf,Installed size. Fit each free build to BearingFit.csv.,HOLD
+Shelf,Shelf,Bearing cushion,1,each,CK-Cushion-8-8-1.45,FR dielectric VMQ,die cut,,Flats/CK-Cushion-8-8-1.45.dxf,Installed size. Fit each free build to BearingFit.csv.,HOLD
+HeelPackedP,HeelPackedP,Lift-off jacket wrap • fixed barrel,3,each,CK-Dress,woven loom tape,wrap,,Exchange/CaseParts.csv,"8 wide by 0.35 installed. Fit to barrel bypass, removable.",HOLD
+Seats,Seats,Far • axial float stop,3,each,CK-Far-N,FR polyurethane 95A,mould,,Exchange/CaseParts.csv,,HOLD
+Seats,Seats,Far • axial float stop,3,each,CK-Far-P,FR polyurethane 95A,mould,,Exchange/CaseParts.csv,,HOLD
+Seats,Seats,Cover • lateral guide,12,each,CK-Fence,FR polyurethane 95A,mould,,Exchange/CaseParts.csv,Secondary relief differs on P and N. See SeatJobs.csv.,HOLD
+Shelf,Shelf,Handwell • continuous root,2,each,CK-Grip,6061-T6,machine,,Exchange/CaseParts.csv,,HOLD
+Shelf,Shelf,Handwell • finger land,2,each,CK-GripPad,PC V-0,laser,,Flats/CK-GripPad.dxf,,HOLD
+HeelPackedP,HeelPackedP,Positive • flexible chafe tube,3,each,CK-Guard,silicone tubing,sleeve,,Exchange/CaseParts.csv,Ø5.50 / 3.80 trial. 22.064 long per positive.,HOLD
+Seats,Seats,Clip • hub bearing,6,each,CK-Hub,FR VMQ,mould,,Exchange/CaseParts.csv,,HOLD
+Seats,Seats,Clip • outboard strap anchorage,6,each,CK-HubFoot,FR polyurethane 95A,overmould,,Exchange/CaseParts.csv,Overmould on jaw keeper. Secondary slots by instance per SeatJobs.csv.,HOLD
+Roof,Roof,Carry lock • positive inhibit rod,8,each,CK-Interlock,5052,turn,,Exchange/CaseParts.csv,,HOLD
+JawN + JawP,JawN JawP,Solder allowance,24,locations,CK-Joint,lap joint envelope,qualify,,Exchange/CaseParts.csv,"3 mm soldered laps. Process consumption, no additional crimp.",HOLD
+Seats,Seats,Cover • sole,6,each,CK-Keeper-bed,FR VMQ,die cut,,Flats/CK-Keeper-bed.dxf,Groove 2.00 wide by 3.65 deep. Locate by instance per SeatJobs.csv.,HOLD
+JawN + JawP,JawN JawP,Covered lap,24,each,CK-Lap,insulating sleeve,recover,,Exchange/CaseParts.csv,3.00 long by Ø2.20 / 1.64 installed. Fit and dielectric check.,HOLD
+Shelf,Shelf,Lead pocket • dielectric liner,1,each,CK-Liner-15-114,PC V-0,laser,,Flats/CK-Liner-15-114.dxf,,HOLD
+Shelf,Shelf,Lead pocket • dielectric liner,2,each,CK-Liner-15-22,PC V-0,laser,,Flats/CK-Liner-15-22.dxf,,HOLD
+Shelf,Shelf,Lead pocket • dielectric liner,2,each,CK-Liner-15-44.5,PC V-0,laser,,Flats/CK-Liner-15-44.5.dxf,,HOLD
+Shelf,Shelf,Lead pocket • dielectric liner,2,each,CK-Liner-19.7-83.5,PC V-0,laser,,Flats/CK-Liner-19.7-83.5.dxf,,HOLD
+Shelf,Shelf,Lead pocket • dielectric liner,1,each,CK-Liner-19.7-84,PC V-0,laser,,Flats/CK-Liner-19.7-84.dxf,,HOLD
+Shelf,Shelf,Lead pocket • dielectric liner,2,each,CK-Liner-30-113.5,PC V-0,laser,,Flats/CK-Liner-30-113.5.dxf,,HOLD
+Shelf,Shelf,Lead pocket • dielectric liner,1,each,CK-Liner-30-114,PC V-0,laser,,Flats/CK-Liner-30-114.dxf,,HOLD
+Shelf,Shelf,Lead pocket • dielectric liner,2,each,CK-Liner-38-113.5,PC V-0,laser,,Flats/CK-Liner-38-113.5.dxf,,HOLD
+Shelf,Shelf,Lead pocket • dielectric liner,1,each,CK-Liner-38-114,PC V-0,laser,,Flats/CK-Liner-38-114.dxf,,HOLD
+Shelf,Shelf,Lead pocket • dielectric liner,2,each,CK-Liner-43-113.5,PC V-0,laser,,Flats/CK-Liner-43-113.5.dxf,,HOLD
+Shelf,Shelf,Lead pocket • dielectric liner,1,each,CK-Liner-43-114,PC V-0,laser,,Flats/CK-Liner-43-114.dxf,,HOLD
+Shelf,Shelf,Lead pocket • dielectric liner,2,each,CK-Liner-47-113.5,PC V-0,laser,,Flats/CK-Liner-47-113.5.dxf,,HOLD
+Shelf,Shelf,Lead pocket • dielectric liner,1,each,CK-Liner-47-114,PC V-0,laser,,Flats/CK-Liner-47-114.dxf,,HOLD
+Shelf,Shelf,Lead pocket • dielectric liner,1,each,CK-Liner-51.5-114,PC V-0,laser,,Flats/CK-Liner-51.5-114.dxf,,HOLD
+Shelf,Shelf,Lead pocket • dielectric liner,1,each,CK-Liner-61-114,PC V-0,laser,,Flats/CK-Liner-61-114.dxf,,HOLD
+Shelf,Shelf,Lead pocket • dielectric liner,2,each,CK-Liner-61-22,PC V-0,laser,,Flats/CK-Liner-61-22.dxf,,HOLD
+Shelf,Shelf,Lead pocket • dielectric liner,2,each,CK-Liner-61-44.5,PC V-0,laser,,Flats/CK-Liner-61-44.5.dxf,,HOLD
+Shelf,Shelf,Lead pocket • dielectric liner,1,each,CK-Liner-62-114,PC V-0,laser,,Flats/CK-Liner-62-114.dxf,,HOLD
+Shelf,Shelf,Lead pocket • dielectric liner,2,each,CK-Liner-8-113.5,PC V-0,laser,,Flats/CK-Liner-8-113.5.dxf,,HOLD
+Shelf,Shelf,Lead pocket • dielectric liner,1,each,CK-Liner-8-114,PC V-0,laser,,Flats/CK-Liner-8-114.dxf,,HOLD
+Shelf,Shelf,Lead pocket • dielectric liner,1,each,CK-Liner-Cut10,PC V-0,laser,,Flats/CK-Liner-Cut10.dxf,,HOLD
+Shelf,Shelf,Lead pocket • dielectric liner,1,each,CK-Liner-Cut2,PC V-0,laser,,Flats/CK-Liner-Cut2.dxf,,HOLD
+Shelf,Shelf,Lead pocket • dielectric liner,1,each,CK-Liner-Cut23,PC V-0,laser,,Flats/CK-Liner-Cut23.dxf,,HOLD
+Shelf,Shelf,Lead pocket • dielectric liner,1,each,CK-Liner-Cut26,PC V-0,laser,,Flats/CK-Liner-Cut26.dxf,,HOLD
+Shelf,Shelf,Lead pocket • dielectric liner,1,each,CK-Liner-Cut3,PC V-0,laser,,Flats/CK-Liner-Cut3.dxf,,HOLD
+Shelf,Shelf,Lead pocket • dielectric liner,1,each,CK-Liner-Cut33,PC V-0,laser,,Flats/CK-Liner-Cut33.dxf,,HOLD
+Shelf,Shelf,Lead pocket • dielectric liner,1,each,CK-Liner-Cut34,PC V-0,laser,,Flats/CK-Liner-Cut34.dxf,,HOLD
+Shelf,Shelf,Dock and appliance locator,4,each,CK-Locator-1.45,dielectric 95A polyurethane,mould,,Exchange/CaseParts.csv,"Four resilient locators, one round and slot pair per lower group.",HOLD
+Shelf,Shelf,Carry lock • retract inward,8,each,CK-Lock-M5,17-4 H1150,turn,,Exchange/CaseParts.csv,,HOLD
+Base,Base,Flush coloured marking,3,each,CK-Mark-27-30,VMQ print,flush coat,,Exchange/CaseParts.csv,Return locations in Parking.csv.,HOLD
+Base,Base,Flush coloured marking,6,each,CK-Mark-28-34,VMQ print,flush coat,,Exchange/CaseParts.csv,Return locations in Parking.csv.,HOLD
+Base,Base,Flush coloured marking,3,each,CK-Mark-50-39,VMQ print,flush coat,,Exchange/CaseParts.csv,Return locations in Parking.csv.,HOLD
+Base,Base,Flush coloured marking,1,each,CK-Mark-86-91.5,VMQ print,flush coat,,Exchange/CaseParts.csv,Return locations in Parking.csv.,HOLD
+Base,Base,Frame arrest • X,4,each,CK-Mouth-Key,dielectric 95A polyurethane,mould,,Exchange/CaseParts.csv,,HOLD
+Base,Base,Frame arrest • X,4,each,CK-Mouth-Outer,dielectric 95A polyurethane,mould,,Exchange/CaseParts.csv,,HOLD
+JawN + JawP,JawN JawP,Exterior NTC bed,6,locations,CK-NTC,thermally conductive dielectric,encapsulate,,Exchange/CaseParts.csv,"One external cast dielectric bed, 31.5 × 6.9 × 4.65 exclusion.",HOLD
+Seats,Seats,Near • axial float stop,3,each,CK-Near-N,FR polyurethane 95A,mould,,Exchange/CaseParts.csv,,HOLD
+Seats,Seats,Near • axial float stop,3,each,CK-Near-P,FR polyurethane 95A,mould,,Exchange/CaseParts.csv,,HOLD
+Base,Base,Lower well • 1.2 folded 5052,1,each,CK-Pan,5052-H32,laser + form,,Flats/CK-Pan.dxf,,HOLD
+Seats,Seats,Plug • fixed casing cheeks,6,each,CK-Plug-Side,FR polyurethane 95A,mould,,Exchange/CaseParts.csv,,HOLD
+Seats,Seats,Plug • protected upper shoulder,3,each,CK-Plug-crown,FR VMQ,die cut,,Flats/CK-Plug-crown.dxf,,HOLD
+Seats,Seats,Plug • fixed strap anchor,3,each,CK-Plug-foot,FR polyurethane 95A,overmould,,Exchange/CaseParts.csv,,HOLD
+Seats,Seats,Plug • front abutment,3,each,CK-Plug-nose,FR polyurethane 95A,mould,,Exchange/CaseParts.csv,,HOLD
+Seats,Seats,Plug • underside bearing,3,each,CK-Plug-seat,FR VMQ,die cut,,Flats/CK-Plug-seat.dxf,,HOLD
+Seats,Seats,Plug • rear abutment,3,each,CK-Plug-tail,FR polyurethane 95A,mould,,Exchange/CaseParts.csv,,HOLD
+Shelf,Shelf,Carry • diaphragm rail,2,each,CK-Rail,5052-H32,laser,,Flats/CK-Rail.dxf,,HOLD
+Shelf,Shelf,Transfer rib • 113.5 x 11.0,2,each,CK-Rib-113.5-11,5052-H32,laser,,Flats/CK-Rib-113.5-11.dxf,,HOLD
+Shelf,Shelf,Transfer rib • 113.5 x 3.9,4,each,CK-Rib-113.5-3.9,5052-H32,laser,,Flats/CK-Rib-113.5-3.9.dxf,,HOLD
+Shelf,Shelf,Transfer rib • 113.5 x 5.8,4,each,CK-Rib-113.5-5.8,5052-H32,laser,,Flats/CK-Rib-113.5-5.8.dxf,,HOLD
+Shelf,Shelf,Transfer rib • 113.5 x 8.8,4,each,CK-Rib-113.5-8.8,5052-H32,laser,,Flats/CK-Rib-113.5-8.8.dxf,,HOLD
+Shelf,Shelf,Transfer rib • 114.0 x 11.0,4,each,CK-Rib-114-11,5052-H32,laser,,Flats/CK-Rib-114-11.dxf,,HOLD
+Shelf,Shelf,Transfer rib • 114.0 x 3.9,2,each,CK-Rib-114-3.9,5052-H32,laser,,Flats/CK-Rib-114-3.9.dxf,,HOLD
+Shelf,Shelf,Transfer rib • 114.0 x 5.8,2,each,CK-Rib-114-5.8,5052-H32,laser,,Flats/CK-Rib-114-5.8.dxf,,HOLD
+Shelf,Shelf,Transfer rib • 114.0 x 8.8,2,each,CK-Rib-114-8.8,5052-H32,laser,,Flats/CK-Rib-114-8.8.dxf,,HOLD
+Shelf,Shelf,Transfer rib • 22.0 x 11.0,6,each,CK-Rib-22-11,5052-H32,laser,,Flats/CK-Rib-22-11.dxf,,HOLD
+Shelf,Shelf,Transfer rib • 44.5 x 11.0,6,each,CK-Rib-44.5-11,5052-H32,laser,,Flats/CK-Rib-44.5-11.dxf,,HOLD
+Shelf,Shelf,Carry • edge rail,2,each,CK-Rim,5052-H32,laser + form,,Flats/CK-Rim.dxf,,HOLD
+Roof,Roof,Lift-off closure • two grip windows,1,each,CK-Roof,5052-H32,laser,,Flats/CK-Roof.dxf,,HOLD
+Roof,Roof,Top cover • swaged keeper,4,each,CK-Roof-clip,301 spring,turn,,Exchange/CaseParts.csv,,HOLD
+Roof,Roof,Top cover • captive M2.5,4,each,CK-Roof-screw,304 SS,turn,,Exchange/CaseParts.csv,,HOLD
+Base,Base,Belly • external load plate,1,each,CK-Runner,5052-H32,laser,,Flats/CK-Runner.dxf,,HOLD
+Seats,Seats,Keyhole seat Inlet,3,each,CK-Seat-Inlet,FR polyurethane 95A,mould,,Exchange/CaseParts.csv,,HOLD
+Seats,Seats,Keyhole seat N,3,each,CK-Seat-N,FR polyurethane 95A,mould,,Exchange/CaseParts.csv,,HOLD
+Seats,Seats,Keyhole seat P,3,each,CK-Seat-P,FR polyurethane 95A,mould,,Exchange/CaseParts.csv,,HOLD
+Shelf,Shelf,Shelf • structural diaphragm,1,each,CK-Shelf,5052-H32,laser,,Flats/CK-Shelf.dxf,,HOLD
+Cable,CK-Sleeve-N,Ø6.8 / 5.4 jacket,3,each,CK-Sleeve-N,braided silicone,sleeve,,Clamps.md,Start at 469.2 ±1.5 mm including two end portions.,HOLD
+Cable,CK-Sleeve-P,Ø6.8 / 5.4 jacket,3,each,CK-Sleeve-P,braided silicone,sleeve,,Clamps.md,Start at 288.2 ±1.5 mm including two end portions.,HOLD
+Shelf,Shelf,Carry lock • transfer block,4,each,CK-Spine,6061-T6,machine,,Exchange/CaseParts.csv,,HOLD
+Base,Base,Central load web • welded to base,1,each,CK-Split,5052-H32,laser,,Flats/CK-Split.dxf,,HOLD
+Base,Base,End reaction strip,6,each,CK-Stop-0,FR dielectric VMQ,die cut,,Flats/CK-Stop-0.dxf,,HOLD
+Base,Base,End reaction strip,6,each,CK-Stop-1,FR dielectric VMQ,die cut,,Flats/CK-Stop-1.dxf,,HOLD
+Shelf,Shelf,Carry lock • travel stop,8,each,CK-Stop-dowel,17-4 H1150,turn,,Exchange/CaseParts.csv,,HOLD
+Base,Base,Pliable retainer • 4,1,each,CK-Tab-4.25,dielectric VMQ,die cut,,Flats/CK-Tab-4.25.dxf,,HOLD
+Base,Base,Pliable retainer • 1,1,each,CK-Tab-4.65,dielectric VMQ,die cut,,Flats/CK-Tab-4.65.dxf,,HOLD
+Base,Base,Pliable retainer • 2,1,each,CK-Tab-6.3,dielectric VMQ,die cut,,Flats/CK-Tab-6.3.dxf,,HOLD
+Base,Base,Pliable retainer • 3,1,each,CK-Tab-6.6,dielectric VMQ,die cut,,Flats/CK-Tab-6.6.dxf,,HOLD
+Base,Base,Tool rack • compliant fitted block,1,each,CK-ToolTray,dielectric VMQ,mould,,Exchange/CaseParts.csv,,HOLD
+Seats,Seats,Lead • push seat,3,each,CK-Twin-7.6,FR VMQ,mould,,Exchange/CaseParts.csv,,HOLD
+Seats,Seats,Lead • push seat,3,each,CK-Twin-7.85,FR VMQ,mould,,Exchange/CaseParts.csv,,HOLD
+Seats,Seats,Lead • push seat,3,each,CK-Twin-8.1,FR VMQ,mould,,Exchange/CaseParts.csv,,HOLD
+Seats,Seats,Lead • push seat,3,each,CK-Twin-9,FR VMQ,mould,,Exchange/CaseParts.csv,,HOLD
+Slings,Slings,Insulated lift textile,1,each,CK-Web-10-369.90,coated insulating polyester web,cut + bond,,Flats/CK-Web-10-369.90.dxf,,HOLD
+Slings,Slings,Insulated lift textile,3,each,CK-Web-10-448.10,coated insulating polyester web,cut + bond,,Flats/CK-Web-10-448.10.dxf,,HOLD
+Slings,Slings,Insulated lift textile,2,each,CK-Web-12-296.50,coated insulating polyester web,cut + bond,,Flats/CK-Web-12-296.50.dxf,,HOLD
+Slings,Slings,Insulated lift textile,3,each,CK-Web-4-448.10,coated insulating polyester web,cut + bond,,Flats/CK-Web-4-448.10.dxf,,HOLD
+Slings,Slings,Insulated lift textile,1,each,CK-Web-7-369.90,coated insulating polyester web,cut + bond,,Flats/CK-Web-7-369.90.dxf,,HOLD
+Slings,Slings,Insulated lift textile,2,each,CK-Web-8-270.00,coated insulating polyester web,cut + bond,,Flats/CK-Web-8-270.00.dxf,,HOLD
+Slings,Slings,Insulated lift textile,2,each,CK-Web-8-369.90,coated insulating polyester web,cut + bond,,Flats/CK-Web-8-369.90.dxf,,HOLD
+Tool,Shelf,L wrench • 1.5 AF,1,each,CK-Wrench-1.5,S2 steel,form,,Exchange/CaseParts.csv,,HOLD
+Tool,Base,"Common key • 2 AF, short",1,each,CK-Wrench-2,S2 steel,form,,Exchange/CaseParts.csv,,HOLD
+Tool,Shelf,L wrench • 3.0 AF,1,each,CK-Wrench-3,S2 steel,form,,Exchange/CaseParts.csv,,HOLD
+Shelf,Shelf,Driver retainer,3,each,CK-Wrench-clip-1.5,FR polyurethane 80A,mould,,Exchange/CaseParts.csv,,HOLD
+Shelf,Shelf,Driver retainer,3,each,CK-Wrench-clip-3,FR polyurethane 80A,mould,,Exchange/CaseParts.csv,,HOLD
+Cable,RT101/102,RT101 and RT102 insulated thermistors,6,each,NTCLE100E3103JB0,Vishay,supplier,3.24,LeadQuotes.csv,Qualification open. See Clamps.md.,HOLD
+Cable,R10106/7/16/17,Sensor lead series resistor 4.99 kΩ,12,each,PTF564K9900BYEK,Vishay,supplier,68.04,LeadQuotes.csv,Qualification open. See Clamps.md.,HOLD
+Tool,Base,Slotted • Fine,1,each,ST-Blade-Fine,17-4 PH H1150,machine,,../Station/Exchange/Tools.csv,Component of one two-ended shared driver.,HOLD
+Tool,Base,Slotted • Wide,1,each,ST-Blade-Wide,17-4 PH H1150,machine,,../Station/Exchange/Tools.csv,Component of one two-ended shared driver.,HOLD
+Tool,Base,Driver • noncircular grip,1,each,ST-Handle,unfilled PEEK,machine,,../Station/Exchange/Tools.csv,Component of one two-ended shared driver.,HOLD
+Tool,Base,Seam latch and boot release,1,each,ST-Release,unfilled PEEK,machine,,../Station/Exchange/Tools.csv,Shared release wedge.,HOLD
+Cable,W101_F,red • 10 AWG,3,cuts,Alpha 6719,C3-K10,cut and terminate,,Cuts.csv,Rough 364.3 ±1.5 mm. Nominal fitted 364.3 mm.,HOLD
+Cable,W101_A,P high • 24 AWG,3,cuts,Alpha 6712,C3-FLEX-24,cut and terminate,,Cuts.csv,Rough 612 ±1.5 mm. Nominal fitted 605.3 mm.,HOLD
+Cable,W101_B,P low • 24 AWG,3,cuts,Alpha 6712,C3-FLEX-24,cut and terminate,,Cuts.csv,Rough 614 ±1.5 mm. Nominal fitted 606.8 mm.,HOLD
+Cable,W102_F,black • 10 AWG,3,cuts,Alpha 6719,C3-K10,cut and terminate,,Cuts.csv,Rough 542.5 ±1.5 mm. Nominal fitted 542.5 mm.,HOLD
+Cable,W102_A,N high • 24 AWG,3,cuts,Alpha 6712,C3-FLEX-24,cut and terminate,,Cuts.csv,Rough 619 ±1.5 mm. Nominal fitted 612.3 mm.,HOLD
+Cable,W102_B,N low • 24 AWG,3,cuts,Alpha 6712,C3-FLEX-24,cut and terminate,,Cuts.csv,Rough 621 ±1.5 mm. Nominal fitted 613.8 mm.,HOLD
+Process,Assembly,Metal joining and finishing,1,lot,Process allowance,qualified system TBD,apply,,Travel.md,"Weld consumables, pretreatment, isolating finish, anti-gall system and lock witness marks.",HOLD
+Process,Assembly,Secondary bonds,1,lot,Process allowance,qualified system TBD,apply,,Travel.md,"Insulating pads, liners, retainers, textile laps, captive washer seats and keys.",HOLD
+Process,Cable,Termination consumables,1,lot,Process allowance,qualified system TBD,apply,,Travel.md,"Solder, flux removal, seal and label materials. Joints and sensor beds counted by location.",HOLD

@@ -21,7 +21,7 @@ case_render() {
     blender -b --factory-startup -t 2 --python-exit-code 2 --python studio.py -- "$profile" "$1" "$2" "$3" "$destination/$1.png"
 }
 case "$action" in
-    sources|loom|breakout|holder|bead|clamp|operate|sequence|forces|reach|cuts|strain|supportfit|gauge|nests|transit|pan|seating|handwell|locks|motion|deflect|mass|limits|registration|balance|parking|tapes|fieldkit|profiles|bearings|access) /usr/bin/python3 -Bu "$action.py" ;;
+    sources|loom|breakout|holder|bead|clamp|operate|sequence|forces|reach|cuts|strain|supportfit|gauge|nests|transit|pan|seating|handwell|locks|motion|deflect|mass|limits|registration|balance|parking|tapes|fieldkit|profiles|bearings|access|inventory) /usr/bin/python3 -Bu "$action.py" ;;
     underside) /usr/bin/python3 -Bu transit.py --lower ;;
     softbase) /usr/bin/python3 -Bu balance.py --local ;;
     drawings)
@@ -33,6 +33,11 @@ case "$action" in
         else
             cmp -- "$profile/Case.pdf" Case.pdf
         fi ;;
+    package) /usr/bin/python3 -Bu package.py check ;;
+    export)
+        : "${destination:?Supply an output directory}"
+        /usr/bin/python3 -Bu package.py build "$destination"
+        /usr/bin/python3 -Bu package.py verify "$destination" ;;
     meshes)
         case_meshes "${destination:?Supply an output directory}" ;;
     preview|views)

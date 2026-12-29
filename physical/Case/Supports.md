@@ -20,6 +20,8 @@ The sole seats at Z2.50. The upper load and station lands are 86.00 and 85.70 ab
 * **Dock**. Two 21 × 12 heads transfer force into the plinth above Base1 and Base2. Two opposed posts at local (−21.90, 65.20) and (−19.00, 190.00) carry the other two pairs. Centre the small 5.50 × 7.00 pad on Dock3. Avoid the nearby switch, blade path, conductors and controls. Both plinth seats require distributed pressure.
 * **Stations**. Load the sheet beside the folds, keeping force off connectors, guards, covers and switches. The frame witnesses on X1 and X125 span Y26.30…46.30 and Y163.30…183.30 over Z4.00…12.35. Front and rear guides bear on Y0.70 and Y203.30 over X2.15…6.15 and X119.85…123.85, Z13.10…22.10. Each internal side strip occupies 1.80 in the 2.00 seam, with 0.10 each side. Verify seam clearance with actual finish and conditioned material. Keep the electrical bridges unloaded.
 
+The [clearance check](registration.py) also loads the three populated board STEP files. Each Power board spans packed Z5.630…72.000 and each Control spans Z53.115…58.962. The dock board spans Z13.000…86.000. All seven transformed boundaries lie inside their payload gauges and clear the bearing solids and vertical edge guides.
+
 ## Blind seats
 
 Each independent load section receives one round locator and one obround. The long axis follows the line joining the pair. Angles in [Lands.csv](Lands.csv) are counterclockwise looking down from +Z. Seat width Ø4.20 +0.05/−0, full slot length 5.60 ±0.05, finished depth 3.50 ±0.05 and maximum edge break 0.15. Use a flat bottom. Check at least 1.15 sidewall and 1.60 solid bottom on the finished frame. Verify the paired pitch, floor thickness and profiles after finishing.

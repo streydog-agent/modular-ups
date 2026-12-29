@@ -90,7 +90,7 @@ def fasteners():
     pilot=(WALL_BORE-MOUTH)/2.-(AXIS_Z-SEAT_Z)
     mismatch=sum(both)+2.*.04+.10-pilot
     travel=RELEASE/.50
-    print('Pilot lift, initial extra press mm, turns',pilot,round(mismatch,3),travel)
+    print('Pilot lift, initial extra press mm, turns',round(pilot,3),round(mismatch,4),travel)
     assert mismatch<.11
     load=TOTAL*9.81
     for force,width in ((load,50.),(2.*load,25.)):

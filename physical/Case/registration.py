@@ -3,7 +3,8 @@
 Source geometry is never modified on disk.
 """
 from datum import *
-from sources import catalogue,targets,imported
+from sources import catalogue,targets,imported,files
+from tapes import ROW_GAUGE
 from pillows import support,edge_strips
 from transit import solids,check
 from gauge import frame_box,box,contained
@@ -41,8 +42,21 @@ def check_approach():
     stock=list(catalogue())
     seen=set()
     guide_candidates=[]
+    cards={}
     for label,kind,f,layer in targets('Packed'):
-        if layer not in ('Stations','Inverter') or kind in ('Power','Control','Inverter'):
+        if layer not in ('Stations','Inverter'):
+            continue
+        if kind in ('Power','Control','Inverter'):
+            # The KiCad files have no case-side piece rows. Check each
+            # occupied STEP boundary against the same supports and slings.
+            if kind not in cards:
+                cards[kind]=dim(Part.read(str(files()[kind])))
+            cube=frame_box(f,cards[kind])
+            limit=ROW_GAUGE if layer=='Stations' else frame_box(LOAD,RESERVE)
+            assert contained(cube,limit),label
+            assert not any(positive_overlap(cube,t) for t in b.values()),label
+            assert not any(positive_overlap((*cube[:5],200.),t) for t in walls.values()),label
+            print(label,'full occupied board',tuple(round(n,4) for n in cube),flush=True)
             continue
         for row in stock:
             if row['Assembly']!=kind:
@@ -63,6 +77,7 @@ def check_approach():
             assert not check(tag,a,m,b),tag
             seen.add(tag)
     assert not guide_candidates,guide_candidates
+    assert set(cards)=={'Power','Control','Inverter'}
     print('Broad-phase candidates against bearing solids',len(seen))
     print('Station and Load vertical corridors after removing cassette verified')
 

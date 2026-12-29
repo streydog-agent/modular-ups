@@ -80,7 +80,8 @@ def guards():
     yield from [(80.+126*j,-60.,35.,125.+126*j,44.,135.) for j in range(3)]
     yield (-98.35,-10.,19.,-58.35,100.,70.)
     for r in rows(PHYSICAL/'Load'/'Reservations.csv'):
-        if r['Region'] in ('AC intake lower row','AC intake upper row','DC vent','Fuse withdrawal'):
+        if r['Posture']=='Deployed':
+            assert r['Frame']=='Row'
             yield tuple(float(r[a+t+'_mm']) for t in '01' for a in 'XYZ')
 
 
