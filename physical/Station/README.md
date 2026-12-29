@@ -13,3 +13,20 @@
 * **Coexistence.** A guide at Y190, as in the older trial, would strike the [actual inverter board](../Inverter/README.md) occupying Y169…197. Guide pilots now lie at Y108 and 159.5, with separate coding and adjustable role cams on the key. A remains blank on both Y172 probes. Old harnesses, reversed keys, missing or substituted termination, partially seated contacts and open retention all require rejection.
 
 Run `python3 -B physical/Station/datums.py` to replay the handoff, or add `--write` only when intentionally changing it. This first slice checks sources and anchor registration. Retain all dimensional reservations and the strict kit limit until mechanical fit and worst-case dimensional checks are complete.
+
+## Contact joint
+
+The [interface exchange](Exchange/Parts.csv) uses the station origin. The inverter receives [the left carrier](Exchange/INV.step) complete with two 1327 FP power shells, the 43020 shell, six fitted terminals and four P70 springs. Its mounting screws enter from below. The load assembly supplies a backing plate under Z59.5 with clearance under the lower panel lug. A separate [front lock](Exchange/INVlock.step) has two Ø4.5 holes countersunk 90° to Ø9.2 at X−34.5 and −49.5, Y87.5, for the load key. Keep the complete M3 and M4 fastening paths clear. The two station faces present the same pilots, powers and signal numbering. **Z increases from S1 to S6, Y from row 1 to row 2**, as viewed along the installed axis. The battery plug turns 90° about X so its column order runs from high Y to low Y. Inspect both moulded first-cavity marks before any terminal fit.
+
+| Joint | Left carrier | Right carrier | Front bridge | Rear bridge |
+|---|---|---|---|---|
+| Inverter, travel | INV | [INVguard](Exchange/INVguard.step) | INVlock | [INVrear](Exchange/INVrear.step) |
+| First station, travel | [Aguard](Exchange/Aguard.step) | A | [Aguardlock](Exchange/Aguardlock.step) | [Aguardrear](Exchange/Aguardrear.step) |
+| Load to first A, deployed | INV | A | INVlock | Aguardrear |
+| Detached guards, deployed | Aguard | INVguard | Aguardlock | INVrear |
+
+The longer rear bridge reaches S9404 on A. The short rear bridge ends at X9, misses the switch, and would prevent permission. Keep the load's detachable key plate under the inverter guard. The two otherwise loose guards lock together when off the row. Never load the electrical contacts with travel restraint forces.
+
+Two shutters on each occupied power face retract by 5.30 along Z before seating. The opposite web then captures them. The clips, cams, screw torques, detents, position-sensor timing, fingersafe barrier engagement and contact wiping all need instrumented confirmation. For the nominal 43020 clip fit, the panel spring is shown displaced inward by 0.14 near the shoulder. The free-shank estimate crossed the rigid opening by 0.044. The clip tip also crossed the opposite panel at both ends. Both receiver ends retain local relief. Confirm the 2.00 thick landing and snap travel on the real moulding. Nominal assembled CAD does not establish the capture tolerance or extraction force.
+
+Run `physical/Station/run.sh joint` for the dry check. It reopens all seven exchange files, compares the solids and volume to the source, checks terminations, tests six seated combinations for intersection and challenges a reversed receiver and closed barriers. `physical/Station/run.sh exchange` intentionally rewrites the exchange package. All contacts are sectional fit models based on the [cited dimensions](Sources.csv). They represent a wire exit and a proposed internal engagement, with no vendor guarantee on the interface or shutter load.

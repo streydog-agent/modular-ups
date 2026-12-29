@@ -1,0 +1,63 @@
+Assembly,Group,Instance,Part,Description,Material,Process,Solids,Volume_mm3,X0_mm,Y0_mm,Z0_mm,X1_mm,Y1_mm,Z1_mm,RGB,Source,Motion,Note,State
+INV,INV rail,Boss84_0,Base-M25,M2.5 • base bushing,knurled brass,turn,1,24.5056,-6.6,82.2,59.5,-3.0,85.8,64.15,CD8F45,,,,HOLD
+INV,INV rail,Boss98_0,Base-M25,M2.5 • base bushing,knurled brass,turn,1,24.5056,-6.6,96.2,59.5,-3.0,99.8,64.15,CD8F45,,,,HOLD
+INV,INV rail,Boss105_0,Base-M25,M2.5 • base bushing,knurled brass,turn,1,24.5056,-6.6,103.2,59.5,-3.0,106.8,64.15,CD8F45,,,,HOLD
+INV,INV rail,Boss159_5,Base-M25,M2.5 • base bushing,knurled brass,turn,1,24.5056,-6.6,157.7,59.5,-3.0,161.3,64.15,CD8F45,,,,HOLD
+INV,INV rail,Nut87,Bridge-M3,M3 • bridge bushing,knurled brass,turn,1,33.8114,-7.1,85.5,76.85,-3.1,89.5,83.0,CD8F45,,,,HOLD
+INV,INV rail,Nut159,Bridge-M3,M3 • bridge bushing,knurled brass,turn,1,33.8114,-7.1,157.5,76.85,-3.1,161.5,83.0,CD8F45,,,,HOLD
+INV,INV rail,Guide_1,Index-1,Guide_1 • pressed alignment pilot,17-4 PH H900,turn,1,376.8275,-5.8,105.25,68.75,10.7,110.75,74.25,9CA9B1,,,,HOLD
+INV,INV rail,Guide_2,Index-2,Guide_2 • pressed alignment pilot,17-4 PH H900,turn,1,250.3784,-5.8,157.25,69.25,10.7,161.75,73.75,9CA9B1,,,,HOLD
+INV,INV rail,J9106_P1_shell,1327FP,J9106.P1 • finger-proof shell,Anderson resin,supplier,1,682.4516,-20.6,115.05,67.3,4.0,122.95,75.7,CC422B,DS-PP1545 p30,,,HOLD
+INV,INV rail,J9106_P1_contact,261G3-LPBK,J9106.P1 • low-force 10 AWG,silver plated Cu,supplier,1,130.5643,-18.8,116.46,68.96,2.2,121.54,74.04,CBCFD3,DS-PP1545 p31,,,HOLD
+INV,INV rail,Nib00,Keyway-nib,PP • opposed keyway seat,retention compound,laser + form,1,1.6314,-18.68,114.49,70.42,-17.85,115.4,72.58,3BA795,,,Post-fill at lock groove. Verify housing resin and pull.,HOLD
+INV,INV rail,Nib01,Keyway-nib,PP • opposed keyway seat,retention compound,laser + form,1,1.6314,-18.68,122.6,70.42,-17.85,123.51,72.58,3BA795,,,Post-fill at lock groove. Verify housing resin and pull.,HOLD
+INV,INV rail,J9106_P2_shell,1327G6FP,J9106.P2 • finger-proof shell,Anderson resin,supplier,1,682.4516,-20.6,130.05,67.3,4.0,137.95,75.7,282D35,DS-PP1545 p30,,,HOLD
+INV,INV rail,J9106_P2_contact,261G3-LPBK,J9106.P2 • low-force 10 AWG,silver plated Cu,supplier,1,130.5643,-18.8,131.46,68.96,2.2,136.54,74.04,CBCFD3,DS-PP1545 p31,,,HOLD
+INV,INV rail,Nib10,Keyway-nib,PP • opposed keyway seat,retention compound,laser + form,1,1.6314,-18.68,129.49,70.42,-17.85,130.4,72.58,3BA795,,,Post-fill at lock groove. Verify housing resin and pull.,HOLD
+INV,INV rail,Nib11,Keyway-nib,PP • opposed keyway seat,retention compound,laser + form,1,1.6314,-18.68,137.6,70.42,-17.85,138.51,72.58,3BA795,,,Post-fill at lock groove. Verify housing resin and pull.,HOLD
+INV,INV rail,HeelScrew0,DIN 7991 M2.5 x 8,PP • rear keeper screw,304 SS,supplier,1,48.4673,-22.7,124.0,65.9,-14.7,129.0,70.9,9CA9B1,,,,HOLD
+INV,INV rail,HeelScrew1,DIN 7991 M2.5 x 8,PP • rear keeper screw,304 SS,supplier,1,48.4673,-22.7,124.0,72.1,-14.7,129.0,77.1,9CA9B1,,,,HOLD
+INV,INV rail,Keeper,Rail-B-back,PP • jacket clearance and backstop,PPS-GF40,machine,1,570.0317,-22.82,113.55,65.1,-20.62,139.45,77.9,213A49,,,,HOLD
+INV,INV rail,ShutterPin,Slide-pin,Barrier • fixed guide,304 SS,turn,1,26.1255,-3.08,111.725,59.7,-1.88,112.925,82.8,CBCFD3,,,,HOLD
+INV,INV rail,SlideUpper,Rail-L-slide,Upper • manual barrier,PPS-GF40,machine,1,219.7841,-4.05,111.15,76.8,5.48,139.1,81.9,E19B3C,,shutter1,,HOLD
+INV,INV rail,SlideLower,Rail-L-slide,Lower • manual barrier,PPS-GF40,machine,1,219.7841,-4.05,111.15,61.1,5.48,139.1,66.2,E19B3C,,shutter-1,,HOLD
+INV,INV rail,J9106_body,43020-1200,J9106 • 12 way,Molex moulding,supplier,1,1300.8664,-13.8,143.36,59.025,3.09,152.31,83.975,282D35,43020 family drawing,,,HOLD
+INV,INV rail,J9106_C1,43031-0002,J9106 • cavity 1,plated copper,supplier,1,19.9891,-11.31,145.01,63.01,1.09,146.99,64.99,E5AC49,Molex 43020/25,,,HOLD
+INV,INV rail,J9106_C2,43031-0002,J9106 • cavity 2,plated copper,supplier,1,19.9891,-11.31,145.01,66.01,1.09,146.99,67.99,E5AC49,Molex 43020/25,,,HOLD
+INV,INV rail,J9106_C3,43031-0002,J9106 • cavity 3,plated copper,supplier,1,19.9891,-11.31,145.01,69.01,1.09,146.99,70.99,E5AC49,Molex 43020/25,,,HOLD
+INV,INV rail,J9106_C4,43031-0002,J9106 • cavity 4,plated copper,supplier,1,19.9891,-11.31,145.01,72.01,1.09,146.99,73.99,E5AC49,Molex 43020/25,,,HOLD
+INV,INV rail,J9106_C7,43031-0002,J9106 • cavity 7,plated copper,supplier,1,19.9891,-11.31,148.01,63.01,1.09,149.99,64.99,E5AC49,Molex 43020/25,,,HOLD
+INV,INV rail,J9106_C8,43031-0002,J9106 • cavity 8,plated copper,supplier,1,19.9891,-11.31,148.01,66.01,1.09,149.99,67.99,E5AC49,Molex 43020/25,,,HOLD
+INV,INV rail,JINV1_C1_cup,C3-CUP-B,JINV1_C1 • spring seat,Au/Ni brass,turn,1,10.2555,-7.5,164.35,64.85,-2.9,166.65,67.15,E5AC49,proposed solder adapter,,,HOLD
+INV,INV rail,JINV1_C1_sleeve,P70-1000045R,JINV1_C1 • barrel,Au/Ni brass,supplier,1,4.0182,-2.9,164.5,65.0,-0.4,166.5,67.0,E5AC49,Harwin DRG-02618,,,HOLD
+INV,INV rail,JINV1_C1_tip,Included with barrel,JINV1_C1 • sprung plunger,Au/Ni brass,supplier,1,1.1133,-1.9,165.05,65.55,0.0,165.95,66.45,E5AC49,,plunger,,HOLD
+INV,INV rail,JINV1_C2_cup,C3-CUP-B,JINV1_C2 • spring seat,Au/Ni brass,turn,1,10.2555,-7.5,164.35,68.85,-2.9,166.65,71.15,E5AC49,proposed solder adapter,,,HOLD
+INV,INV rail,JINV1_C2_sleeve,P70-1000045R,JINV1_C2 • barrel,Au/Ni brass,supplier,1,4.0182,-2.9,164.5,69.0,-0.4,166.5,71.0,E5AC49,Harwin DRG-02618,,,HOLD
+INV,INV rail,JINV1_C2_tip,Included with barrel,JINV1_C2 • sprung plunger,Au/Ni brass,supplier,1,1.1133,-1.9,165.05,69.55,0.0,165.95,70.45,E5AC49,,plunger,,HOLD
+INV,INV rail,JINV1_C3_cup,C3-CUP-B,JINV1_C3 • spring seat,Au/Ni brass,turn,1,10.2555,-7.5,164.35,72.85,-2.9,166.65,75.15,E5AC49,proposed solder adapter,,,HOLD
+INV,INV rail,JINV1_C3_sleeve,P70-1000045R,JINV1_C3 • barrel,Au/Ni brass,supplier,1,4.0182,-2.9,164.5,73.0,-0.4,166.5,75.0,E5AC49,Harwin DRG-02618,,,HOLD
+INV,INV rail,JINV1_C3_tip,Included with barrel,JINV1_C3 • sprung plunger,Au/Ni brass,supplier,1,1.1133,-1.9,165.05,73.55,0.0,165.95,74.45,E5AC49,,plunger,,HOLD
+INV,INV rail,JINV1_C4_cup,C3-CUP-B,JINV1_C4 • spring seat,Au/Ni brass,turn,1,10.2555,-7.5,164.35,76.85,-2.9,166.65,79.15,E5AC49,proposed solder adapter,,,HOLD
+INV,INV rail,JINV1_C4_sleeve,P70-1000045R,JINV1_C4 • barrel,Au/Ni brass,supplier,1,4.0182,-2.9,164.5,77.0,-0.4,166.5,79.0,E5AC49,Harwin DRG-02618,,,HOLD
+INV,INV rail,JINV1_C4_tip,Included with barrel,JINV1_C4 • sprung plunger,Au/Ni brass,supplier,1,1.1133,-1.9,165.05,77.55,0.0,165.95,78.45,E5AC49,,plunger,,HOLD
+INV,INV rail,Body,Rail-INV,INV • indexed carrier,PPS-GF40,machine,1,11595.7622,-20.62,80.0,59.5,0.0,168.5,83.0,345169,,,,HOLD
+INVguard,INVguard rail,Carry136,Base-M25,M2.5 • stowed seat bracket,knurled brass,turn,1,24.5056,7.15,134.2,59.5,10.75,137.8,64.15,CD8F45,,,,HOLD
+INVguard,INVguard rail,Carry154,Base-M25,M2.5 • stowed seat bracket,knurled brass,turn,1,24.5056,7.15,152.2,59.5,10.75,155.8,64.15,CD8F45,,,,HOLD
+INVguard,INVguard rail,Nut87,Bridge-M3,M3 • bridge bushing,knurled brass,turn,1,33.8114,3.1,85.5,76.85,7.1,89.5,83.0,CD8F45,,,,HOLD
+INVguard,INVguard rail,Nut159,Bridge-M3,M3 • bridge bushing,knurled brass,turn,1,33.8114,3.1,157.5,76.85,7.1,161.5,83.0,CD8F45,,,,HOLD
+INVguard,INVguard rail,Body,Rail-INVguard,INVguard • indexed carrier,PPS-GF40,machine,1,17104.7163,0.0,80.0,59.5,11.7,168.5,83.0,213A49,,,,HOLD
+INVlock,Joint locks,FrontB,DIN 7991 M3 x 8,Front • bridge screw,304 SS,supplier,1,70.8047,-8.1,84.5,77.4,-2.1,90.5,85.4,9CA9B1,,lock,,HOLD
+INVlock,Joint locks,FrontA,DIN 7991 M3 x 8,Front • bridge screw,304 SS,supplier,1,70.8047,2.1,84.5,77.4,8.1,90.5,85.4,9CA9B1,,lock,,HOLD
+INVlock,Joint locks,Front,B-INV-Front,Front • joint bridge,304 SS,machine,1,2643.9591,-62.0,76.2,83.0,9.0,104.25,85.5,B3C4CC,,lock,,HOLD
+INVrear,Joint locks,RearB,DIN 7991 M3 x 8,Rear • bridge screw,304 SS,supplier,1,70.8047,-8.1,156.5,77.4,-2.1,162.5,85.4,9CA9B1,,lock,,HOLD
+INVrear,Joint locks,RearA,DIN 7991 M3 x 8,Rear • bridge screw,304 SS,supplier,1,70.8047,2.1,156.5,77.4,8.1,162.5,85.4,9CA9B1,,lock,,HOLD
+INVrear,Joint locks,Rear,B-INVguard-Rear,Rear • joint bridge,304 SS,machine,1,254.4839,-9.0,155.75,83.0,9.0,163.25,85.5,B3C4CC,,lock,,HOLD
+Aguard,Aguard rail,Nut87,Bridge-M3,M3 • bridge bushing,knurled brass,turn,1,33.8114,-7.1,85.5,76.85,-3.1,89.5,83.0,CD8F45,,,,HOLD
+Aguard,Aguard rail,Nut159,Bridge-M3,M3 • bridge bushing,knurled brass,turn,1,33.8114,-7.1,157.5,76.85,-3.1,161.5,83.0,CD8F45,,,,HOLD
+Aguard,Aguard rail,Body,Rail-Aguard,Aguard • indexed carrier,PPS-GF40,machine,1,17415.2217,-11.7,80.0,59.5,0.0,168.5,83.0,345169,,,,HOLD
+Aguardlock,Joint locks,FrontB,DIN 7991 M3 x 8,Front • bridge screw,304 SS,supplier,1,70.8047,-8.1,84.5,77.4,-2.1,90.5,85.4,9CA9B1,,lock,,HOLD
+Aguardlock,Joint locks,FrontA,DIN 7991 M3 x 8,Front • bridge screw,304 SS,supplier,1,70.8047,2.1,84.5,77.4,8.1,90.5,85.4,9CA9B1,,lock,,HOLD
+Aguardlock,Joint locks,Front,B-Aguard-Front,Front • joint bridge,304 SS,machine,1,403.9839,-9.0,83.75,83.0,9.0,104.25,85.5,B3C4CC,,lock,,HOLD
+Aguardrear,Joint locks,RearB,DIN 7991 M3 x 8,Rear • bridge screw,304 SS,supplier,1,70.8047,-8.1,156.5,77.4,-2.1,162.5,85.4,9CA9B1,,lock,,HOLD
+Aguardrear,Joint locks,RearA,DIN 7991 M3 x 8,Rear • bridge screw,304 SS,supplier,1,70.8047,2.1,156.5,77.4,8.1,162.5,85.4,9CA9B1,,lock,,HOLD
+Aguardrear,Joint locks,Rear,B-Aguard-Rear,Rear • joint bridge,304 SS,machine,1,645.2339,-9.0,155.75,83.0,22.0,167.45,85.5,B3C4CC,,lock,,HOLD
