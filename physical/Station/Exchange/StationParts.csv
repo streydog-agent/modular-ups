@@ -48,13 +48,15 @@ Station,Frame,U9652_1Washer,ST-PEEK-M3,CQB • slip washer,PEEK,turn,1,10.5764,2
 Station,Frame,U9652_1Bolt,DIN 7984 M3 x 6,CQB • M3 x 6,304 SS,supplier,1,85.2516,29.65,120.15,5.1,35.15,125.65,13.1,9CA9B1,,,,HOLD
 Station,Frame,U9652_2Washer,ST-PEEK-M3,CQB • slip washer,PEEK,turn,1,10.5764,55.525,167.025,7.1,61.675,173.175,7.6,E2E7DD,,,,HOLD
 Station,Frame,U9652_2Bolt,DIN 7984 M3 x 6,CQB • M3 x 6,304 SS,supplier,1,85.2516,55.85,167.35,5.1,61.35,172.85,13.1,9CA9B1,,,,HOLD
-Station,Frame,FloorBond,ST-Bond,Spreader • thermal transfer adhesive,dielectric thermal film,laser,1,483.8,39.0,66.0,1.8,121.0,125.0,1.9,E2E7DD,,,,HOLD
-Station,Frame,WallBond,ST-Bond-side,Spreader • side transfer adhesive,dielectric thermal film,laser,1,274.42,123.7,66.0,4.6,123.8,125.0,51.4,E2E7DD,,,,HOLD
-Station,Frame,Spreader,Spreader,Upright spreader • TS9413,5052-H32,laser + form,1,9332.1861,39.0,66.0,1.9,123.7,125.0,51.4,B3C4CC,,,,HOLD
-Station,Frame,Pad1Bar,ST-Shoe,Switch bridge • thermal shoe,6061-T6,machine,1,169.83,42.35,98.6,3.1,57.65,102.3,6.1,B3C4CC,,,Bond thinly against chassis. No copper contact.,HOLD
-Station,Frame,Pad1Film,ST-TIM,Switch bridge • compliant dielectric,silicone thermal dielectric,laser,1,70.785,42.5,98.8,6.1,57.5,102.1,7.53,3BA795,,,"1.8 free, 1.43 installed trial. Check board load and isolation.",HOLD
-Station,Frame,Pad2Bar,ST-Shoe,Switch bridge • thermal shoe,6061-T6,machine,1,169.83,67.35,98.6,3.1,82.65,102.3,6.1,B3C4CC,,,Bond thinly against chassis. No copper contact.,HOLD
-Station,Frame,Pad2Film,ST-TIM,Switch bridge • compliant dielectric,silicone thermal dielectric,laser,1,70.785,67.5,98.8,6.1,82.5,102.1,7.53,3BA795,,,"1.8 free, 1.43 installed trial. Check board load and isolation.",HOLD
+Station,Frame,FloorBond,ST-Bond,Spreader • thermal transfer adhesive,LOCTITE EA 9497,meter,1,483.8,39.0,66.0,1.8,121.0,125.0,1.9,E2E7DD,,,,HOLD
+Station,Frame,WallBond,ST-Bond-side,Spreader • side transfer adhesive,LOCTITE EA 9497,meter,1,273.5152,123.7,66.0,4.6,123.8,125.0,51.4,E2E7DD,,,,HOLD
+Station,Frame,Spreader,Spreader,Upright spreader • TS9413,5052-H32,laser + form,1,9321.3287,39.0,66.0,1.9,123.7,125.0,51.4,B3C4CC,,,,HOLD
+Station,Frame,Pad1Seat,ST-Bond-bar,Switch bridge • metered bed,LOCTITE EA 9497,meter,1,5.661,42.35,98.6,3.1,57.65,102.3,3.2,E2E7DD,,,,HOLD
+Station,Frame,Pad1Bar,ST-Shoe,Switch bridge • thermal shoe,6061-T6,machine,1,164.169,42.35,98.6,3.2,57.65,102.3,6.1,B3C4CC,,,Seat with 0.10 bond at spreader. No copper contact.,HOLD
+Station,Frame,Pad1Film,ST-TIM,Switch bridge • compliant dielectric,BERGQUIST GAP PAD TGP 6000ULM,die cut,1,74.25,42.5,98.8,6.1,57.5,102.1,7.6,3BA795,,,"2.032 free, 1.50 nominal at finished board. Verify actual compression and isolation.",HOLD
+Station,Frame,Pad2Seat,ST-Bond-bar,Switch bridge • metered bed,LOCTITE EA 9497,meter,1,5.661,67.35,98.6,3.1,82.65,102.3,3.2,E2E7DD,,,,HOLD
+Station,Frame,Pad2Bar,ST-Shoe,Switch bridge • thermal shoe,6061-T6,machine,1,164.169,67.35,98.6,3.2,82.65,102.3,6.1,B3C4CC,,,Seat with 0.10 bond at spreader. No copper contact.,HOLD
+Station,Frame,Pad2Film,ST-TIM,Switch bridge • compliant dielectric,BERGQUIST GAP PAD TGP 6000ULM,die cut,1,74.25,67.5,98.8,6.1,82.5,102.1,7.6,3BA795,,,"2.032 free, 1.50 nominal at finished board. Verify actual compression and isolation.",HOLD
 Station,Frame,FloorFilm,ST-Liner,Power • abrasion and insulation liner,polyimide laminate,laser,1,3423.1153,12.0,16.0,1.8,121.0,188.0,2.05,213A49,,,,HOLD
 Station,Frame,HotFilm,ST-Liner-trunk,Spreader • insulation liner,polyimide laminate,laser,1,1178.7,39.0,66.0,3.1,121.0,125.0,3.35,213A49,,,,HOLD
 Station,Frame,CombBolt0,DIN 7991 M2 x 6,Comb • M2 x 6,304 SS,supplier,1,23.8256,1.04,47.8,30.0,7.04,51.8,34.0,9CA9B1,,,,HOLD
@@ -70,6 +72,27 @@ Station,Frame,BootStrap0,DIN 7991 M2 x 16,Board feed • clamp screw,304 SS,supp
 Station,Frame,BootStrap1,DIN 7991 M2 x 16,Board feed • clamp screw,304 SS,supplier,1,55.2415,108.96,78.95,39.55,124.96,82.95,43.55,9CA9B1,,,,HOLD
 Station,Frame,StrainPressure,ST-Pressure,X1011 / X1012 • Pressure,PPS-GF40,machine,1,613.7818,106.5,79.25,35.45,114.15,95.0,45.0,213A49,,,,HOLD
 Station,Frame,StrainSaddle,ST-Saddle,X1011 / X1012 • Saddle,PPS-GF40,machine,1,1124.2172,109.8,79.25,35.45,122.5,95.0,45.0,213A49,,,,HOLD
+Station,Frame,L501Mount1,ST-Winding-key,L501 • insulated post cast,LOCTITE EA E-60HP,meter,1,3.6588,36.19,71.43,7.74,38.43,73.67,9.06,E19B3C,,,"Keep within NPTH. Unsoldered pin, no flash on copper or mask.",HOLD
+Station,Frame,L501Mount2,ST-Winding-key,L501 • insulated post cast,LOCTITE EA E-60HP,meter,1,3.6588,47.57,71.43,7.74,49.81,73.67,9.06,E19B3C,,,"Keep within NPTH. Unsoldered pin, no flash on copper or mask.",HOLD
+Station,Frame,L501Mount3,ST-Winding-key,L501 • insulated post cast,LOCTITE EA E-60HP,meter,1,3.6588,36.19,87.33,7.74,38.43,89.57,9.06,E19B3C,,,"Keep within NPTH. Unsoldered pin, no flash on copper or mask.",HOLD
+Station,Frame,L501Mount4,ST-Winding-key,L501 • insulated post cast,LOCTITE EA E-60HP,meter,1,3.6588,47.57,87.33,7.74,49.81,89.57,9.06,E19B3C,,,"Keep within NPTH. Unsoldered pin, no flash on copper or mask.",HOLD
+Station,Frame,L502Mount1,ST-Winding-key,L502 • insulated post cast,LOCTITE EA E-60HP,meter,1,3.6588,75.19,71.43,7.74,77.43,73.67,9.06,E19B3C,,,"Keep within NPTH. Unsoldered pin, no flash on copper or mask.",HOLD
+Station,Frame,L502Mount2,ST-Winding-key,L502 • insulated post cast,LOCTITE EA E-60HP,meter,1,3.6588,86.57,71.43,7.74,88.81,73.67,9.06,E19B3C,,,"Keep within NPTH. Unsoldered pin, no flash on copper or mask.",HOLD
+Station,Frame,L502Mount3,ST-Winding-key,L502 • insulated post cast,LOCTITE EA E-60HP,meter,1,3.6588,75.19,87.33,7.74,77.43,89.57,9.06,E19B3C,,,"Keep within NPTH. Unsoldered pin, no flash on copper or mask.",HOLD
+Station,Frame,L502Mount4,ST-Winding-key,L502 • insulated post cast,LOCTITE EA E-60HP,meter,1,3.6588,86.57,87.33,7.74,88.81,89.57,9.06,E19B3C,,,"Keep within NPTH. Unsoldered pin, no flash on copper or mask.",HOLD
+Station,Frame,C502Band,C502Band,C502 • insulated spring restraint,301 stainless quarter hard,laser + form,1,221.4093,90.05,94.85,22.6,121.6,105.15,34.1,9CA9B1,,,,HOLD
+Station,Frame,C502Socket,ST-Can-buckle,C502 • return seat,PEEK-GF30,machine,1,649.8322,116.65,95.1,22.0,122.5,104.9,34.5,345169,,,M2 × 0.4. Two isolated hooks. Load tongues from top before can.,HOLD
+Station,Frame,C502Stake0,ST-Can-bond,C502 • axial bead,LOCTITE EA E-60HP,meter,1,3.893,121.6,96.05,22.65,121.8,97.75,34.1,E19B3C,,,,HOLD
+Station,Frame,C502Stake1,ST-Can-bond,C502 • axial bead,LOCTITE EA E-60HP,meter,1,3.893,121.6,102.25,22.65,121.8,103.95,34.1,E19B3C,,,,HOLD
+Station,Frame,C502Barrier,ST-Can-film,C502 • full dielectric strip,polyimide laminate,die cut,1,72.1377,90.3,95.1,22.5,116.65,104.9,34.2,E19B3C,,,100 µm total installed. Keep .10 edge overhang top and bottom.,HOLD
+Station,Frame,C502Pad0,ST-Can-end-L,C502 • graded pressure pad,silicone foam,die cut,1,19.125,90.4,98.75,23.8,91.25,101.25,32.8,3BA795,,,"Dry gauge at measured case dimensions. Test squeeze, movement and dielectric.",HOLD
+Station,Frame,C502Pad1,ST-Can-end-R,C502 • graded pressure pad,silicone foam,die cut,1,20.25,115.75,98.75,23.8,116.65,101.25,32.8,3BA795,,,"Dry gauge at measured case dimensions. Test squeeze, movement and dielectric.",HOLD
+Station,Frame,C502Pad2,ST-Can-side,C502 • graded pressure pad,silicone foam,die cut,1,7.425,92.25,95.2,23.8,93.75,95.75,32.8,3BA795,,,"Dry gauge at measured case dimensions. Test squeeze, movement and dielectric.",HOLD
+Station,Frame,C502Pad4,ST-Can-side,C502 • graded pressure pad,silicone foam,die cut,1,7.425,92.25,104.25,23.8,93.75,104.8,32.8,3BA795,,,"Dry gauge at measured case dimensions. Test squeeze, movement and dielectric.",HOLD
+Station,Frame,C502Pad3,ST-Can-side,C502 • graded pressure pad,silicone foam,die cut,1,7.425,113.25,95.2,23.8,114.75,95.75,32.8,3BA795,,,"Dry gauge at measured case dimensions. Test squeeze, movement and dielectric.",HOLD
+Station,Frame,C502Pad5,ST-Can-side,C502 • graded pressure pad,silicone foam,die cut,1,7.425,113.25,104.25,23.8,114.75,104.8,32.8,3BA795,,,"Dry gauge at measured case dimensions. Test squeeze, movement and dielectric.",HOLD
+Station,Frame,CanSide0,DIN 7991 M2 x 6,C502 • side clamp M2,304 SS,supplier,1,23.8256,118.96,98.0,23.1,124.96,102.0,27.1,9CA9B1,,,,HOLD
+Station,Frame,CanSide1,DIN 7991 M2 x 6,C502 • side clamp M2,304 SS,supplier,1,23.8256,118.96,98.0,29.8,124.96,102.0,33.8,9CA9B1,,,,HOLD
 Station,Frame,FrontLFace0,DIN 7991 M2 x 6,FrontL • face M2,304 SS,supplier,1,23.8256,2.45,0.74,8.0,6.45,6.74,12.0,9CA9B1,,,,HOLD
 Station,Frame,FrontLFace1,DIN 7991 M2 x 6,FrontL • face M2,304 SS,supplier,1,23.8256,2.45,0.74,49.0,6.45,6.74,53.0,9CA9B1,,,,HOLD
 Station,Frame,FrontLSide0,DIN 7991 M2 x 5,FrontL • side M2,304 SS,supplier,1,20.684,1.04,3.8,17.0,6.04,7.8,21.0,9CA9B1,,,,HOLD
@@ -115,9 +138,9 @@ Station,Frame,R414Hood2,ST-Flex-Eye,R414 • eye boot 2,dielectric silicone,moul
 Station,Frame,R414Bolt2,M2 x 5.1 trim,R414 • shortened M2 screw,304 SS,supplier,1,20.9982,28.92,0.74,38.13,32.92,5.84,42.13,9CA9B1,,,,HOLD
 Station,Frame,R414Nut2,M2 square 4 x 4 x 1.5,R414 • square M2 nut,304 SS,supplier,1,19.2876,28.92,4.11,38.13,32.92,5.61,42.13,CBCFD3,,,,HOLD
 Station,Frame,TS414,F20A08005ACFA06E,TS414 • NC case switch,PPS + insert,supplier,1,640.88,28.2,6.6,25.5,34.1,15.8,43.5,282D35,Cantherm G410 ACFA,,,HOLD
-Station,Frame,TS414Shoe,ST-TS-shoe2.45,TS414 • captive insulating shoe,unfilled PEEK,machine,1,56.187,28.2,8.5,26.8,32.89,13.9,32.2,E2E7DD,,,,HOLD
+Station,Frame,TS414Shoe,ST-TS-shoe2.45,TS414 • captive insulating shoe,unfilled PEEK,machine,1,53.0994,28.5,8.5,26.8,32.89,13.9,32.2,E2E7DD,,,,HOLD
 Station,Frame,TS414Film,ST-TS-foil0.215,TS414 • electrically isolating foil,dielectric silicone,laser,1,34.6102,27.985,6.6,25.5,28.2,15.8,43.5,3BA795,,,,HOLD
-Station,Frame,R414Band,ST-Band-25,R414 • closed retainer,301 stainless half hard,laser + form,1,23.8839,12.59,0.4,28.4,32.7,18.705,30.6,9CA9B1,,,2.20 wide by .15 strip. Lap 4. Tension and weld qualification open.,HOLD
+Station,Frame,R414Band,ST-Band-25,R414 • closed retainer,301 stainless quarter hard,laser + form,1,23.8839,12.59,0.4,28.4,32.7,18.705,30.6,9CA9B1,,,2.20 wide by .15 strip. Lap 4. Tension and weld qualification open.,HOLD
 Station,Frame,R415,RH0505R600FE02,R415 • 5R6 50W 1%,anodised aluminium,supplier,1,11873.6862,48.005,2.2,5.52,97.995,19.93,34.48,C58438,Vishay RH/NH 30201 p2,,,HOLD
 Station,Frame,R415Fill,Included with R415,R415 • insulation,potting,supplier,1,1628.3387,48.005,5.58,16.78,97.995,12.02,23.22,282D35,,,,HOLD
 Station,Frame,R415Lug1,Included with R415,R415 • solder eye 1,tinned copper,supplier,1,20.4703,37.68,7.98,18.3,48.005,9.62,21.7,CBCFD3,,,,HOLD
@@ -129,9 +152,9 @@ Station,Frame,R415Hood2,ST-Flex-Eye,R415 • eye boot 2,dielectric silicone,moul
 Station,Frame,R415Bolt2,M2 x 5.45 trim,R415 • shortened M2 screw,304 SS,supplier,1,22.0977,90.835,0.74,7.28,94.835,6.19,11.28,9CA9B1,,,,HOLD
 Station,Frame,R415Nut2,M2 square 4 x 4 x 1.5,R415 • square M2 nut,304 SS,supplier,1,19.2876,90.835,4.44,7.28,94.835,5.94,11.28,CBCFD3,,,,HOLD
 Station,Frame,TS415,F20A08005ACFA06E,TS415 • NC case switch,PPS + insert,supplier,1,640.88,67.5,6.6,28.2,85.5,15.8,34.1,282D35,Cantherm G410 ACFA,,,HOLD
-Station,Frame,TS415Shoe,ST-TS-shoe2.45,TS415 • captive insulating shoe,unfilled PEEK,machine,1,56.187,68.8,8.5,28.2,74.2,13.9,32.89,E2E7DD,,,,HOLD
+Station,Frame,TS415Shoe,ST-TS-shoe2.45,TS415 • captive insulating shoe,unfilled PEEK,machine,1,53.0994,68.8,8.5,28.5,74.2,13.9,32.89,E2E7DD,,,,HOLD
 Station,Frame,TS415Film,ST-TS-foil0.2,TS415 • electrically isolating foil,dielectric silicone,laser,1,32.1955,67.5,6.6,28.0,85.5,15.8,28.2,3BA795,,,,HOLD
-Station,Frame,R415Band,ST-Band-50,R415 • closed retainer,301 stainless half hard,laser + form,1,26.2278,70.4,0.4,10.575,72.6,20.655,32.7,9CA9B1,,,2.20 wide by .15 strip. Lap 4. Tension and weld qualification open.,HOLD
+Station,Frame,R415Band,ST-Band-50,R415 • closed retainer,301 stainless quarter hard,laser + form,1,26.2278,70.4,0.4,10.575,72.6,20.655,32.7,9CA9B1,,,2.20 wide by .15 strip. Lap 4. Tension and weld qualification open.,HOLD
 Station,Frame,R503,RH02582R00FE02,R503 • 82R 25W,anodised aluminium,supplier,1,4800.553,7.285,186.02,17.515,34.715,201.8,44.485,C58438,Vishay RH/NH 30201 p2,,,HOLD
 Station,Frame,R503Fill,Included with R503,R503 • insulation,potting,supplier,1,878.5016,17.78,192.71,17.515,24.22,199.15,44.485,282D35,,,,HOLD
 Station,Frame,R503Lug1,Included with R503,R503 • solder eye 1,tinned copper,supplier,1,22.1707,19.3,195.11,6.385,22.7,196.75,17.515,CBCFD3,,,,HOLD
@@ -143,9 +166,9 @@ Station,Frame,R503Hood2,ST-Flex-Eye,R503 • eye boot 2,dielectric silicone,moul
 Station,Frame,R503Bolt2,M2 x 5.1 trim,R503 • shortened M2 screw,304 SS,supplier,1,20.9982,9.08,198.16,38.13,13.08,203.26,42.13,9CA9B1,,,,HOLD
 Station,Frame,R503Nut2,M2 square 4 x 4 x 1.5,R503 • square M2 nut,304 SS,supplier,1,19.2876,9.08,198.39,38.13,13.08,199.89,42.13,CBCFD3,,,,HOLD
 Station,Frame,TS503,F20A08005ACFA06E,TS503 • NC case switch,PPS + insert,supplier,1,640.88,28.2,188.2,25.5,34.1,197.4,43.5,282D35,Cantherm G410 ACFA,,,HOLD
-Station,Frame,TS503Shoe,ST-TS-shoe2.45,TS503 • captive insulating shoe,unfilled PEEK,machine,1,56.187,28.2,190.1,26.8,32.89,195.5,32.2,E2E7DD,,,,HOLD
+Station,Frame,TS503Shoe,ST-TS-shoe2.45,TS503 • captive insulating shoe,unfilled PEEK,machine,1,53.0994,28.5,190.1,26.8,32.89,195.5,32.2,E2E7DD,,,,HOLD
 Station,Frame,TS503Film,ST-TS-foil0.215,TS503 • electrically isolating foil,dielectric silicone,laser,1,34.6102,27.985,188.2,25.5,28.2,197.4,43.5,3BA795,,,,HOLD
-Station,Frame,R503Band,ST-Band-25,R503 • closed retainer,301 stainless half hard,laser + form,1,23.8839,12.59,185.295,28.4,32.7,203.6,30.6,9CA9B1,,,2.20 wide by .15 strip. Lap 4. Tension and weld qualification open.,HOLD
+Station,Frame,R503Band,ST-Band-25,R503 • closed retainer,301 stainless quarter hard,laser + form,1,23.8839,12.59,185.295,28.4,32.7,203.6,30.6,9CA9B1,,,2.20 wide by .15 strip. Lap 4. Tension and weld qualification open.,HOLD
 Station,Frame,R504,RH02582R00FE02,R504 • 82R 25W,anodised aluminium,supplier,1,4800.553,91.285,186.02,17.515,118.715,201.8,44.485,C58438,Vishay RH/NH 30201 p2,,,HOLD
 Station,Frame,R504Fill,Included with R504,R504 • insulation,potting,supplier,1,878.5016,101.78,192.71,17.515,108.22,199.15,44.485,282D35,,,,HOLD
 Station,Frame,R504Lug1,Included with R504,R504 • solder eye 1,tinned copper,supplier,1,22.1707,103.3,195.11,6.385,106.7,196.75,17.515,CBCFD3,,,,HOLD
@@ -157,24 +180,25 @@ Station,Frame,R504Hood2,ST-Flex-Eye,R504 • eye boot 2,dielectric silicone,moul
 Station,Frame,R504Bolt2,M2 x 5.1 trim,R504 • shortened M2 screw,304 SS,supplier,1,20.9982,93.08,198.16,38.13,97.08,203.26,42.13,9CA9B1,,,,HOLD
 Station,Frame,R504Nut2,M2 square 4 x 4 x 1.5,R504 • square M2 nut,304 SS,supplier,1,19.2876,93.08,198.39,38.13,97.08,199.89,42.13,CBCFD3,,,,HOLD
 Station,Frame,TS504,F20A08005ACFA06E,TS504 • NC case switch,PPS + insert,supplier,1,640.88,91.9,188.2,25.5,97.8,197.4,43.5,282D35,Cantherm G410 ACFA,,,HOLD
-Station,Frame,TS504Shoe,ST-TS-shoe2.45,TS504 • captive insulating shoe,unfilled PEEK,machine,1,56.187,93.11,190.1,26.8,97.8,195.5,32.2,E2E7DD,,,,HOLD
+Station,Frame,TS504Shoe,ST-TS-shoe2.45,TS504 • captive insulating shoe,unfilled PEEK,machine,1,53.0994,93.11,190.1,26.8,97.5,195.5,32.2,E2E7DD,,,,HOLD
 Station,Frame,TS504Film,ST-TS-foil0.215,TS504 • electrically isolating foil,dielectric silicone,laser,1,34.6102,97.8,188.2,25.5,98.015,197.4,43.5,3BA795,,,,HOLD
-Station,Frame,R504Band,ST-Band-25,R504 • closed retainer,301 stainless half hard,laser + form,1,23.8839,93.3,185.295,28.4,113.41,203.6,30.6,9CA9B1,,,2.20 wide by .15 strip. Lap 4. Tension and weld qualification open.,HOLD
+Station,Frame,R504Band,ST-Band-25,R504 • closed retainer,301 stainless quarter hard,laser + form,1,23.8839,93.3,185.295,28.4,113.41,203.6,30.6,9CA9B1,,,2.20 wide by .15 strip. Lap 4. Tension and weld qualification open.,HOLD
 Station,Frame,TS9413,F20A08005ACFA06E,TS9413 • NC case switch,PPS + insert,supplier,1,640.88,116.35,106.0,34.9,122.25,124.0,44.1,282D35,Cantherm G410 ACFA,,,HOLD
-Station,Frame,TS9413Shoe,ST-TS-shoe2.45,TS9413 • captive insulating shoe,unfilled PEEK,machine,1,56.187,117.56,107.3,36.8,122.25,112.7,42.2,E2E7DD,,,,HOLD
+Station,Frame,TS9413Shoe,ST-TS-shoe2.45,TS9413 • captive insulating shoe,unfilled PEEK,machine,1,53.0994,117.56,107.3,36.8,121.95,112.7,42.2,E2E7DD,,,,HOLD
 Station,Frame,TS9413Film,ST-TS-foil0.25,TS9413 • electrically isolating foil,dielectric silicone,laser,1,40.2444,122.25,106.0,34.9,122.5,124.0,44.1,3BA795,,,,HOLD
 Station,Frame,TS9413Yoke,ST-Edge-Yoke,TS9413 • twin foot pressure bridge,PEEK-GF30,machine,1,314.3393,116.0,107.4,29.5,122.5,112.6,49.5,213A49,,,,HOLD
 Station,Frame,TS9413Spring,ST-Edge-Shim,TS9413 • selected pressure shim,dielectric silicone,laser,1,1.001,117.55,108.9,38.85,117.9,111.1,40.15,3BA795,,,0.35 installed. Grade under instrumented load.,HOLD
 Station,Frame,TS9415,F20A08005ACFA06E,TS9415 • NC case switch,PPS + insert,supplier,1,640.88,8.0,129.05,75.9,26.0,138.25,81.8,282D35,Cantherm G410 ACFA,,,HOLD
-Station,Frame,TS9415Shoe,ST-TS-shoe2.45,TS9415 • captive insulating shoe,unfilled PEEK,machine,1,56.187,9.3,130.95,75.9,14.7,136.35,80.59,E2E7DD,,,,HOLD
+Station,Frame,TS9415Shoe,ST-TS-shoe2.45,TS9415 • captive insulating shoe,unfilled PEEK,machine,1,53.0994,9.3,130.95,76.2,14.7,136.35,80.59,E2E7DD,,,,HOLD
 Station,Frame,TS9415Film,ST-TS-foil0.2,TS9415 • electrically isolating foil,dielectric silicone,laser,1,32.1955,8.0,129.05,75.7,26.0,138.25,75.9,3BA795,,,,HOLD
-Station,Frame,TS9415Band,ST-Band-TS9415,TS9415 • steel keeper,301 stainless half hard,laser + form,1,17.9762,10.9,127.675,64.675,13.1,139.625,80.4,9CA9B1,,,2.20 x .15 formed. Verify clamp force and lap seam heat.,HOLD
+Station,Frame,TS9415Band,ST-Band-TS9415,TS9415 • steel keeper,301 stainless quarter hard,laser + form,1,17.9762,10.9,127.675,64.675,13.1,139.625,80.4,9CA9B1,,,2.20 x .15 formed. Verify clamp force and lap seam heat.,HOLD
+Station,Frame,TS9415Back,ST-P2-bed,P2 • keyway support,dielectric silicone,mould,1,18.36,8.6,132.65,66.62,18.6,135.35,67.3,E2E7DD,,,Grade to installed bottom rib. Bond to cradle before closing rear keeper.,HOLD
 Station,Frame,TS9415Strip,ST-P2-film,P2 • bearing pad,dielectric silicone,laser,1,3.3775,10.6,128.95,64.975,13.4,138.6,65.1,3BA795,,,Match thickness to strap before setting tension.,HOLD
 Station,Frame,TS9414,F20A08005ACFA06E,TS9414 • NC case switch,PPS + insert,supplier,1,640.88,98.9,104.8,41.0,108.1,110.7,59.0,282D35,Cantherm G410 ACFA,,,HOLD
-Station,Frame,TS9414Shoe,ST-TS-shoe2.45,TS9414 • captive insulating shoe,unfilled PEEK,machine,1,56.187,100.8,104.8,52.3,106.2,109.49,57.7,E2E7DD,,,,HOLD
-Station,Frame,TS9414Film,ST-TS-foil0.125,TS9414 • electrically isolating foil,dielectric silicone,laser,1,20.1222,98.9,104.675,41.0,108.1,104.8,59.0,3BA795,,,,HOLD
-Station,Frame,TS9414Band,ST-Band-TS9414,TS9414 • steel keeper,301 stainless half hard,laser + form,1,26.0972,90.125,94.635,53.9,116.875,109.3,56.1,9CA9B1,,,2.20 x .15 formed. Verify clamp force and lap seam heat.,HOLD
-Station,Frame,C502Sleeve,ST-C502-sleeve,C502 • insulation and strap guide,dielectric silicone,mould,1,154.6408,90.325,94.95,52.0,116.675,105.075,58.0,3BA795,,,Match to measured package. No vent coverage.,HOLD
+Station,Frame,TS9414Shoe,ST-TS-shoe2.45,TS9414 • captive insulating shoe,unfilled PEEK,machine,1,53.0994,100.8,105.1,52.3,106.2,109.49,57.7,E2E7DD,,,,HOLD
+Station,Frame,TS9414Film,ST-TS-foil0.55,TS9414 • electrically isolating foil,dielectric silicone,laser,1,88.5376,98.9,104.25,41.0,108.1,104.8,59.0,3BA795,,,,HOLD
+Station,Frame,TS9414Band,ST-Band-TS9414,TS9414 • steel keeper,301 stainless quarter hard,laser + form,1,26.0972,90.125,94.635,53.9,116.875,109.3,56.1,9CA9B1,,,2.20 x .15 formed. Verify clamp force and lap seam heat.,HOLD
+Station,Frame,C502Sleeve,ST-C502-sleeve,C502 • insulation and strap guide,dielectric silicone,mould,1,305.4223,90.325,94.935,52.0,116.675,105.075,58.0,3BA795,,,Match to measured package. No vent coverage.,HOLD
 Station,Frame,RT1401,NTCLE100E3103JB0,Inlet • insulated 10k NTC,epoxy,supplier,1,63.9551,61.37,5.0,46.5,65.17,11.0,49.5,282D35,Vishay 29049 p2,,,HOLD
 Station,Frame,InletClip,ST-NTC-clip,Inlet • four-point insulated clip,PA66 V-0,mould,1,355.06,59.32,0.35,40.2,67.22,11.85,56.2,3BA795,,,Retain behind front grille. Characterise clip bias and self-heating.,HOLD
 Station,Frame,FanClipBolt0,DIN 7991 M2 x 8,Fan • relief M2,304 SS,supplier,1,30.1088,85.5,195.26,13.25,89.5,203.26,17.25,9CA9B1,,,,HOLD
@@ -224,9 +248,10 @@ Station,Fuse holders,FH501_spring,Included with carrier,Carrier spring allowance
 Station,Fuse holders,FH501_link,0314010.MXP,F501 • cartridge,ceramic,supplier,1,577.1871,23.45,22.0,68.45,29.55,41.75,74.55,E2E7DD,Littelfuse 314,pull501,,HOLD
 Station,Fuse holders,FH501_ferrules,Included with link,F501 • ferrules,plated alloy,supplier,2,380.0306,23.325,16.0,68.325,29.675,47.75,74.675,CBCFD3,SCHURTER FEC,pull501,,HOLD
 Station,Service,TS9410,F20A08005ACFA06E,TS9410 • NC case switch,PPS + insert,supplier,1,640.88,12.3,25.0,66.9,18.2,43.0,76.1,282D35,Cantherm G410 ACFA,,,HOLD
-Station,Service,TS9410Shoe,ST-TS-shoe2.45,TS9410 • captive insulating shoe,unfilled PEEK,machine,1,56.187,13.51,26.3,68.8,18.2,31.7,74.2,E2E7DD,,,,HOLD
+Station,Service,TS9410Shoe,ST-TS-shoe2.45,TS9410 • captive insulating shoe,unfilled PEEK,machine,1,53.0994,13.51,26.3,68.8,17.9,31.7,74.2,E2E7DD,,,,HOLD
 Station,Service,TS9410Saddle,ST-TS-radius,Socket • radiused interface,silicone thermal dielectric,mould,1,251.2133,18.2,25.0,66.9,20.8317,43.0,76.1,3BA795,,,,HOLD
-Station,Service,TS9410Band,ST-Band-FEC,FEC • keeper,301 stainless half hard,laser + form,1,20.2215,13.7,27.9,63.275,34.275,30.1,79.725,CBCFD3,,,"2.20 x .15 closed loop, insulated bearing foot.",HOLD
+Station,Service,TS9410Heel,ST-FEC-seat,FEC • arc support,dielectric silicone,mould,1,10.1287,33.3942,26.7,69.1,34.125,31.3,73.9,3BA795,,,Grade to measured insulated barrel. Loaded thickness .325 at centre.,HOLD
+Station,Service,TS9410Band,ST-Band-FEC,FEC • keeper,301 stainless quarter hard,laser + form,1,21.4425,13.7,27.9,63.275,34.425,30.1,79.725,CBCFD3,,,"2.20 x .15 closed loop, insulated bearing foot.",HOLD
 Station,Service,501Sleeve0,ST-FEC-grommet,Tag • split silicone gland,silicone V-0,mould,1,10.6192,24.55,62.2,63.6,28.45,63.7,67.5,3BA795,,,,HOLD
 Station,Service,501Sleeve1,ST-FEC-grommet,Tag • split silicone gland,silicone V-0,mould,1,10.6192,24.55,62.2,75.55,28.45,63.7,79.45,3BA795,,,,HOLD
 Station,Service,501Post0,ST-Pod-insert,Bay • insert moulded tie,304 SS,machine,1,82.2516,23.75,11.5,59.07,29.25,20.3,61.43,9CA9B1,,,,HOLD
@@ -243,9 +268,10 @@ Station,Fuse holders,FH1101_spring,Included with carrier,Carrier spring allowanc
 Station,Fuse holders,FH1101_link,0314010.MXP,F1101 • cartridge,ceramic,supplier,1,577.1871,48.45,22.0,68.45,54.55,41.75,74.55,E2E7DD,Littelfuse 314,pull1101,,HOLD
 Station,Fuse holders,FH1101_ferrules,Included with link,F1101 • ferrules,plated alloy,supplier,2,380.0306,48.325,16.0,68.325,54.675,47.75,74.675,CBCFD3,SCHURTER FEC,pull1101,,HOLD
 Station,Service,TS9411,F20A08005ACFA06E,TS9411 • NC case switch,PPS + insert,supplier,1,640.88,59.8,25.0,66.9,65.7,43.0,76.1,282D35,Cantherm G410 ACFA,,,HOLD
-Station,Service,TS9411Shoe,ST-TS-shoe2.45,TS9411 • captive insulating shoe,unfilled PEEK,machine,1,56.187,59.8,26.3,68.8,64.49,31.7,74.2,E2E7DD,,,,HOLD
+Station,Service,TS9411Shoe,ST-TS-shoe2.45,TS9411 • captive insulating shoe,unfilled PEEK,machine,1,53.0994,60.1,26.3,68.8,64.49,31.7,74.2,E2E7DD,,,,HOLD
 Station,Service,TS9411Saddle,ST-TS-radius,Socket • radiused interface,silicone thermal dielectric,mould,1,251.2133,57.1683,25.0,66.9,59.8,43.0,76.1,3BA795,,,,HOLD
-Station,Service,TS9411Band,ST-Band-FEC,FEC • keeper,301 stainless half hard,laser + form,1,20.2215,43.725,27.9,63.275,64.3,30.1,79.725,CBCFD3,,,"2.20 x .15 closed loop, insulated bearing foot.",HOLD
+Station,Service,TS9411Heel,ST-FEC-seat,FEC • arc support,dielectric silicone,mould,1,10.1287,43.875,26.7,69.1,44.6058,31.3,73.9,3BA795,,,Grade to measured insulated barrel. Loaded thickness .325 at centre.,HOLD
+Station,Service,TS9411Band,ST-Band-FEC,FEC • keeper,301 stainless quarter hard,laser + form,1,21.4425,43.575,27.9,63.275,64.3,30.1,79.725,CBCFD3,,,"2.20 x .15 closed loop, insulated bearing foot.",HOLD
 Station,Service,1101Sleeve0,ST-FEC-grommet,Tag • split silicone gland,silicone V-0,mould,1,10.6192,49.55,62.2,63.6,53.45,63.7,67.5,3BA795,,,,HOLD
 Station,Service,1101Sleeve1,ST-FEC-grommet,Tag • split silicone gland,silicone V-0,mould,1,10.6192,49.55,62.2,75.55,53.45,63.7,79.45,3BA795,,,,HOLD
 Station,Service,1101Post0,ST-Pod-insert,Bay • insert moulded tie,304 SS,machine,1,82.2516,48.75,11.5,59.07,54.25,20.3,61.43,9CA9B1,,,,HOLD
@@ -284,21 +310,37 @@ Station,Frame,S9671,D2F-01F-D3,S9671 • plunger,Omron resin,supplier,1,442.3822
 Station,Frame,S9671_tail,Included with S9671,S9671 • 1 COM / 3 NO / 2 NC,plated alloy,supplier,3,7.8828,113.5,174.82,65.8,117.0,187.18,66.2,CBCFD3,,,,HOLD
 Station,Frame,S9673,D2F-01F-D3,S9673 • plunger,Omron resin,supplier,1,442.3822,117.0,174.6,75.1,123.5,187.4,80.9,282D35,Omron D2F p3–4,,,HOLD
 Station,Frame,S9673_tail,Included with S9673,S9673 • 1 COM / 3 NO / 2 NC,plated alloy,supplier,3,7.8828,113.5,174.82,77.8,117.0,187.18,78.2,CBCFD3,,,,HOLD
-Station,Frame,RolePin1,ST-Role-post,Position • M1.6 shoulder keeper,304 SS,turn,1,71.898,117.025,176.275,59.65,119.975,179.225,84.0,9CA9B1,,,,HOLD
-Station,Frame,RolePin2,ST-Role-post,Position • M1.6 shoulder keeper,304 SS,turn,1,71.898,117.025,182.775,59.65,119.975,185.725,84.0,9CA9B1,,,,HOLD
+Station,Frame,Role0FixWasher,DIN 433 M2,D2F • M2 plain washer,304 SS,supplier,1,3.6309,116.25,175.5,82.3,120.75,180.0,82.6,CBCFD3,,,,HOLD
+Station,Frame,Role0FixBolt,ST-D2F-M2-22.0,D2F • socket M2 × 22.0,A2-70,trim,1,89.1668,116.6,175.85,60.6,120.4,179.65,84.6,9CA9B1,,,Set to .08 to .10 Nm on washer after jigging. Check full usable engagement.,HOLD
+Station,Frame,Role0FixSeat,ST-D2F-insert-3.6,D2F • thread insert 3.6,17-4 PH H900,turn,1,23.5525,116.35,175.6,59.5,120.65,179.9,63.1,CBCFD3,,,"Captive press bush. Face toward switch. Qualify pull, spin and grip before fitting.",HOLD
+Station,Frame,Role1FixWasher,DIN 433 M2,D2F • M2 plain washer,304 SS,supplier,1,3.6309,116.25,182.0,82.3,120.75,186.5,82.6,CBCFD3,,,,HOLD
+Station,Frame,Role1FixBolt,ST-D2F-M2-22.0,D2F • socket M2 × 22.0,A2-70,trim,1,89.1668,116.6,182.35,60.6,120.4,186.15,84.6,9CA9B1,,,Set to .08 to .10 Nm on washer after jigging. Check full usable engagement.,HOLD
+Station,Frame,Role1FixSeat,ST-D2F-insert-3.6,D2F • thread insert 3.6,17-4 PH H900,turn,1,23.5525,116.35,182.1,59.5,120.65,186.4,63.1,CBCFD3,,,"Captive press bush. Face toward switch. Qualify pull, spin and grip before fitting.",HOLD
 Station,Frame,RoleMount1,DIN 7991 M2 x 6,Position • cheek M2,304 SS,supplier,1,23.8256,118.96,170.2,62.2,124.96,174.2,66.2,9CA9B1,,,,HOLD
 Station,Frame,RoleMount2,DIN 7991 M2 x 6,Position • cheek M2,304 SS,supplier,1,23.8256,118.96,170.2,77.6,124.96,174.2,81.6,9CA9B1,,,,HOLD
 Station,Frame,RoleMount3,DIN 7991 M2 x 6,Position • cheek M2,304 SS,supplier,1,23.8256,118.96,188.0,60.2,124.96,192.0,64.2,9CA9B1,,,,HOLD
 Station,Frame,RoleMount4,DIN 7991 M2 x 6,Position • cheek M2,304 SS,supplier,1,23.8256,118.96,188.0,78.8,124.96,192.0,82.8,9CA9B1,,,,HOLD
-Station,Frame,RoleStand,ST-Role-stand,B • channel for two role proofs,PPS-GF40,machine,1,3327.4809,114.5,169.6,59.45,123.8,192.25,83.0,345169,,,,HOLD
+Station,Frame,RoleStand,ST-Role-stand,B • channel for two role proofs,PPS-GF40,machine,1,3251.0586,114.5,169.6,59.45,123.8,192.25,83.0,345169,,,,HOLD
 Station,Frame,APlug1,ST-Blank,A • insulating witness 1,unfilled PEEK,turn,1,65.1802,0.0,168.9,62.9,3.2,175.1,69.1,E2E7DD,,,Bond back flange to wall. Flush at X0. No conductor.,HOLD
 Station,Frame,APlug2,ST-Blank,A • insulating witness 2,unfilled PEEK,turn,1,65.1802,0.0,168.9,74.9,3.2,175.1,81.1,E2E7DD,,,Bond back flange to wall. Flush at X0. No conductor.,HOLD
-Station,Frame,CtrlPin00,ST-control-pin,Control operator • Ø1.94 pin,304 SS,turn,1,40.342,67.27,21.75,72.5,80.25,24.75,75.5,CBCFD3,,,Stake both end lands. Check switch mounting fit.,HOLD
-Station,Frame,CtrlPin01,ST-control-pin,Control operator • Ø1.94 pin,304 SS,turn,1,40.342,67.27,28.25,72.5,80.25,31.25,75.5,CBCFD3,,,Stake both end lands. Check switch mounting fit.,HOLD
-Station,Frame,CtrlPin10,ST-control-pin,Control operator • Ø1.94 pin,304 SS,turn,1,40.342,67.27,36.85,69.5,80.25,39.85,72.5,CBCFD3,,,Stake both end lands. Check switch mounting fit.,HOLD
-Station,Frame,CtrlPin11,ST-control-pin,Control operator • Ø1.94 pin,304 SS,turn,1,40.342,67.27,43.35,69.5,80.25,46.35,72.5,CBCFD3,,,Stake both end lands. Check switch mounting fit.,HOLD
-Station,Frame,CtrlPin20,ST-control-pin,Control operator • Ø1.94 pin,304 SS,turn,1,40.342,67.27,51.85,69.5,80.25,54.85,72.5,CBCFD3,,,Stake both end lands. Check switch mounting fit.,HOLD
-Station,Frame,CtrlPin21,ST-control-pin,Control operator • Ø1.94 pin,304 SS,turn,1,40.342,67.27,58.35,69.5,80.25,61.35,72.5,CBCFD3,,,Stake both end lands. Check switch mounting fit.,HOLD
+Station,Frame,S96720FixWasher,DIN 433 M2,D2F • M2 plain washer,304 SS,supplier,1,3.6309,70.8,21.0,71.75,71.1,25.5,76.25,CBCFD3,,,,HOLD
+Station,Frame,S96720FixBolt,DIN 912 M2 x 8,D2F • socket M2 × 8.0,A2-70,supplier,1,45.1845,68.8,21.35,72.1,78.8,25.15,75.9,9CA9B1,,,Set to .08 to .10 Nm on washer after jigging. Check full usable engagement.,HOLD
+Station,Frame,S96720FixSeat,ST-D2F-insert-3.3,D2F • thread insert 3.3,17-4 PH H900,turn,1,21.7712,76.9,21.1,71.85,80.2,25.4,76.15,CBCFD3,,,"Captive press bush. Face toward switch. Qualify pull, spin and grip before fitting.",HOLD
+Station,Frame,S96721FixWasher,DIN 433 M2,D2F • M2 plain washer,304 SS,supplier,1,3.6309,70.8,27.5,71.75,71.1,32.0,76.25,CBCFD3,,,,HOLD
+Station,Frame,S96721FixBolt,DIN 912 M2 x 8,D2F • socket M2 × 8.0,A2-70,supplier,1,45.1845,68.8,27.85,72.1,78.8,31.65,75.9,9CA9B1,,,Set to .08 to .10 Nm on washer after jigging. Check full usable engagement.,HOLD
+Station,Frame,S96721FixSeat,ST-D2F-insert-3.3,D2F • thread insert 3.3,17-4 PH H900,turn,1,21.7712,76.9,27.6,71.85,80.2,31.9,76.15,CBCFD3,,,"Captive press bush. Face toward switch. Qualify pull, spin and grip before fitting.",HOLD
+Station,Frame,S94010FixWasher,DIN 433 M2,D2F • M2 plain washer,304 SS,supplier,1,3.6309,70.8,36.1,68.75,71.1,40.6,73.25,CBCFD3,,,,HOLD
+Station,Frame,S94010FixBolt,DIN 912 M2 x 8,D2F • socket M2 × 8.0,A2-70,supplier,1,45.1845,68.8,36.45,69.1,78.8,40.25,72.9,9CA9B1,,,Set to .08 to .10 Nm on washer after jigging. Check full usable engagement.,HOLD
+Station,Frame,S94010FixSeat,ST-D2F-insert-3.3,D2F • thread insert 3.3,17-4 PH H900,turn,1,21.7712,76.9,36.2,68.85,80.2,40.5,73.15,CBCFD3,,,"Captive press bush. Face toward switch. Qualify pull, spin and grip before fitting.",HOLD
+Station,Frame,S94011FixWasher,DIN 433 M2,D2F • M2 plain washer,304 SS,supplier,1,3.6309,70.8,42.6,68.75,71.1,47.1,73.25,CBCFD3,,,,HOLD
+Station,Frame,S94011FixBolt,DIN 912 M2 x 8,D2F • socket M2 × 8.0,A2-70,supplier,1,45.1845,68.8,42.95,69.1,78.8,46.75,72.9,9CA9B1,,,Set to .08 to .10 Nm on washer after jigging. Check full usable engagement.,HOLD
+Station,Frame,S94011FixSeat,ST-D2F-insert-3.3,D2F • thread insert 3.3,17-4 PH H900,turn,1,21.7712,76.9,42.7,68.85,80.2,47.0,73.15,CBCFD3,,,"Captive press bush. Face toward switch. Qualify pull, spin and grip before fitting.",HOLD
+Station,Frame,S96850FixWasher,DIN 433 M2,D2F • M2 plain washer,304 SS,supplier,1,3.6309,70.8,51.1,68.75,71.1,55.6,73.25,CBCFD3,,,,HOLD
+Station,Frame,S96850FixBolt,DIN 912 M2 x 8,D2F • socket M2 × 8.0,A2-70,supplier,1,45.1845,68.8,51.45,69.1,78.8,55.25,72.9,9CA9B1,,,Set to .08 to .10 Nm on washer after jigging. Check full usable engagement.,HOLD
+Station,Frame,S96850FixSeat,ST-D2F-insert-3.3,D2F • thread insert 3.3,17-4 PH H900,turn,1,21.7712,76.9,51.2,68.85,80.2,55.5,73.15,CBCFD3,,,"Captive press bush. Face toward switch. Qualify pull, spin and grip before fitting.",HOLD
+Station,Frame,S96851FixWasher,DIN 433 M2,D2F • M2 plain washer,304 SS,supplier,1,3.6309,70.8,57.6,68.75,71.1,62.1,73.25,CBCFD3,,,,HOLD
+Station,Frame,S96851FixBolt,DIN 912 M2 x 8,D2F • socket M2 × 8.0,A2-70,supplier,1,45.1845,68.8,57.95,69.1,78.8,61.75,72.9,9CA9B1,,,Set to .08 to .10 Nm on washer after jigging. Check full usable engagement.,HOLD
+Station,Frame,S96851FixSeat,ST-D2F-insert-3.3,D2F • thread insert 3.3,17-4 PH H900,turn,1,21.7712,76.9,57.7,68.85,80.2,62.0,73.15,CBCFD3,,,"Captive press bush. Face toward switch. Qualify pull, spin and grip before fitting.",HOLD
 Station,Frame,S9672,D2F-01,S9672 • plunger,Omron resin,supplier,1,442.3822,71.1,20.1,72.5,76.9,32.9,79.0,282D35,Omron D2F p3–4,,,HOLD
 Station,Frame,S9672_act,Included with S9672,S9672 • moving contact,PBT,supplier,1,2.7026,72.88,23.93,79.0,75.12,25.2,79.95,9CA9B1,,,,HOLD
 Station,Frame,S9672_tail,Included with S9672,S9672 • 1 COM / 3 NO / 2 NC,plated alloy,supplier,3,3.78,73.8,20.97,69.0,74.2,32.03,72.5,CBCFD3,,,,HOLD
@@ -314,52 +356,72 @@ Station,Frame,ResetSpring,ST-Reset-spring,Reset • return assist,302 spring,win
 Station,Frame,S9685,D2F-01L-D3,S9685 • hinge,Omron resin,supplier,1,442.3822,71.1,50.2,69.5,76.9,63.0,76.0,282D35,Omron D2F p3–4,,,HOLD
 Station,Frame,S9685_tail,Included with S9685,S9685 • 1 COM / 3 NO / 2 NC,plated alloy,supplier,3,7.8828,73.8,50.42,66.0,74.2,62.78,69.5,CBCFD3,,,,HOLD
 Station,Frame,PilotNut,ST-Pilot-bush,Pilot • M6 x 0.75 insert,knurled brass,turn,1,50.1408,70.26,59.26,81.45,77.74,66.74,84.65,CD8F45,,,,HOLD
-Station,Frame,CtrlCap0,DIN 7991 M2 x 5,Upper controls • M2 flush,304 SS,supplier,1,20.684,67.1,27.8,81.26,71.1,31.8,86.26,9CA9B1,,,,HOLD
-Station,Frame,CtrlCap1,DIN 7991 M2 x 5,Upper controls • M2 flush,304 SS,supplier,1,20.684,76.9,37.5,81.26,80.9,41.5,86.26,9CA9B1,,,,HOLD
-Station,Frame,CtrlCap2,DIN 7991 M2 x 5,Upper controls • M2 flush,304 SS,supplier,1,20.684,67.1,55.0,81.26,71.1,59.0,86.26,9CA9B1,,,,HOLD
-Station,Frame,CtrlCap3,DIN 7991 M2 x 5,Upper controls • M2 flush,304 SS,supplier,1,20.684,76.9,55.0,81.26,80.9,59.0,86.26,9CA9B1,,,,HOLD
-Station,Frame,Controls,ST-Controls,"START, RESET and S02 pilot • carrier",PPS-GF40,machine,1,5822.4891,67.75,19.5,69.55,80.25,67.95,85.1,345169,,,,HOLD
+Station,Frame,CtrlCap0,DIN 7991 M2 x 5,Upper controls • M2 flush,304 SS,supplier,1,20.684,67.35,27.8,81.26,71.35,31.8,86.26,9CA9B1,,,,HOLD
+Station,Frame,CtrlCap1,DIN 7991 M2 x 5,Upper controls • M2 flush,304 SS,supplier,1,20.684,76.65,37.5,81.26,80.65,41.5,86.26,9CA9B1,,,,HOLD
+Station,Frame,CtrlCap2,DIN 7991 M2 x 5,Upper controls • M2 flush,304 SS,supplier,1,20.684,67.35,55.0,81.26,71.35,59.0,86.26,9CA9B1,,,,HOLD
+Station,Frame,CtrlCap3,DIN 7991 M2 x 5,Upper controls • M2 flush,304 SS,supplier,1,20.684,76.65,55.0,81.26,80.65,59.0,86.26,9CA9B1,,,,HOLD
+Station,Frame,Controls,ST-Controls,"START, RESET and S02 pilot • carrier",PPS-GF40,machine,1,5402.6799,67.75,19.2,69.55,80.25,67.95,85.1,345169,,,,HOLD
 Station,Boot cradle,S9407,D2F-01L-D3,S9407 • hinge,Omron resin,supplier,1,442.3822,8.15,67.0,68.5,20.95,72.8,75.0,282D35,Omron D2F p3–4,,,HOLD
 Station,Boot cradle,S9407_act,Included with S9407,S9407 • moving contact,stainless,supplier,1,12.5892,8.6,68.4,75.0,21.4,71.4,76.55,9CA9B1,,,,HOLD
 Station,Boot cradle,S9407_tail,Included with S9407,S9407 • 1 COM / 3 NO / 2 NC,plated alloy,supplier,3,7.8828,8.37,69.7,65.0,20.73,70.1,68.5,CBCFD3,,,,HOLD
-Station,Boot cradle,S9407Pin0,ST-Guard-pin,Guard • Ø1.94 pin,304 SS,turn,1,29.2637,10.33,65.5,69.03,12.27,75.4,70.97,9CA9B1,,,,HOLD
-Station,Boot cradle,S9407Pin1,ST-Guard-pin,Guard • Ø1.94 pin,304 SS,turn,1,29.2637,16.83,65.5,69.03,18.77,75.4,70.97,9CA9B1,,,,HOLD
+Station,Boot cradle,S94070FixWasher,DIN 433 M2,D2F • M2 plain washer,304 SS,supplier,1,3.6309,9.05,66.7,67.75,13.55,67.0,72.25,CBCFD3,,,,HOLD
+Station,Boot cradle,S94070FixBolt,DIN 912 M2 x 8,D2F • socket M2 × 8.0,A2-70,supplier,1,45.1845,9.4,64.7,68.1,13.2,74.7,71.9,9CA9B1,,,Set to .08 to .10 Nm on washer after jigging. Check full usable engagement.,HOLD
+Station,Boot cradle,S94070FixSeat,ST-D2F-insert-2.55,D2F • thread insert 2.55,17-4 PH H900,turn,1,17.318,9.15,72.8,67.85,13.45,75.35,72.15,CBCFD3,,,"Captive press bush. Face toward switch. Qualify pull, spin and grip before fitting.",HOLD
+Station,Boot cradle,S94071FixWasher,DIN 433 M2,D2F • M2 plain washer,304 SS,supplier,1,3.6309,15.55,66.7,67.75,20.05,67.0,72.25,CBCFD3,,,,HOLD
+Station,Boot cradle,S94071FixBolt,DIN 912 M2 x 8,D2F • socket M2 × 8.0,A2-70,supplier,1,45.1845,15.9,64.7,68.1,19.7,74.7,71.9,9CA9B1,,,Set to .08 to .10 Nm on washer after jigging. Check full usable engagement.,HOLD
+Station,Boot cradle,S94071FixSeat,ST-D2F-insert-2.55,D2F • thread insert 2.55,17-4 PH H900,turn,1,17.318,15.65,72.8,67.85,19.95,75.35,72.15,CBCFD3,,,"Captive press bush. Face toward switch. Qualify pull, spin and grip before fitting.",HOLD
 Station,Boot cradle,S9402,D2F-01L-D3,S9402 • hinge,Omron resin,supplier,1,442.3822,27.25,69.1,68.5,40.05,74.9,75.0,282D35,Omron D2F p3–4,,,HOLD
 Station,Boot cradle,S9402_tail,Included with S9402,S9402 • 1 COM / 3 NO / 2 NC,plated alloy,supplier,3,7.8828,27.47,71.8,65.0,39.83,72.2,68.5,CBCFD3,,,,HOLD
-Station,Boot cradle,S9402Pin0,ST-Keeper-pin,Keeper • headed dowel,304 SS,turn,1,29.7169,28.95,65.5,68.55,31.85,75.22,71.45,CBCFD3,,,Stake shank into bearing shoulder. Check axle pullout.,HOLD
-Station,Boot cradle,S9402Pin1,ST-Keeper-pin,Keeper • headed dowel,304 SS,turn,1,29.7169,35.45,65.5,68.55,38.35,75.22,71.45,CBCFD3,,,Stake shank into bearing shoulder. Check axle pullout.,HOLD
+Station,Boot cradle,S94020FixBolt,ST-D2F-stud-10.7,"D2F • M2 thin head, hold flats",17-4 PH H900,turn,1,36.4207,29.0,64.2,68.375,31.8,75.26,71.625,9CA9B1,,,,HOLD
+Station,Boot cradle,S94020FixWasher,DIN 433 M2,D2F • M2 plain washer,304 SS,supplier,1,3.6309,28.15,66.1,67.75,32.65,66.4,72.25,CBCFD3,,,,HOLD
+Station,Boot cradle,S94020FixNut,DIN 934 M2,D2F • M2 nut,304 SS,supplier,1,17.1437,28.0906,64.5,68.0,32.7094,66.1,72.0,9CA9B1,,,,HOLD
+Station,Boot cradle,S94021FixBolt,ST-D2F-stud-10.7,"D2F • M2 thin head, hold flats",17-4 PH H900,turn,1,36.4207,35.5,64.2,68.375,38.3,75.26,71.625,9CA9B1,,,,HOLD
+Station,Boot cradle,S94021FixWasher,DIN 433 M2,D2F • M2 plain washer,304 SS,supplier,1,3.6309,34.65,66.1,67.75,39.15,66.4,72.25,CBCFD3,,,,HOLD
+Station,Boot cradle,S94021FixNut,DIN 934 M2,D2F • M2 nut,304 SS,supplier,1,17.1437,34.5906,64.5,68.0,39.2094,66.1,72.0,9CA9B1,,,,HOLD
 Station,Boot cradle,S9402Sleeve,ST-Boot-sleeve,M2 • threaded steel bush,304 SS,turn,1,10.5839,38.94,71.84,79.85,42.06,74.96,82.2,9CA9B1,,,,HOLD
 Station,Boot cradle,SupportFront0,DIN 7991 M2 x 4,Inlet • left return M2,304 SS,supplier,1,17.5424,1.04,66.0,50.6,5.04,70.0,54.6,9CA9B1,,,,HOLD
 Station,Boot cradle,SupportFront1,DIN 7991 M2 x 4,Inlet • left return M2,304 SS,supplier,1,17.5424,1.04,71.0,50.6,5.04,75.0,54.6,9CA9B1,,,,HOLD
 Station,Boot cradle,FrontRail0,DIN 7991 M2 x 5,Intake rail • M2 flush,304 SS,supplier,1,20.684,8.5,67.9,81.26,12.5,71.9,86.26,9CA9B1,,,,HOLD
 Station,Boot cradle,FrontRail1,DIN 7991 M2 x 5,Intake rail • M2 flush,304 SS,supplier,1,20.684,47.0,67.9,81.26,51.0,71.9,86.26,9CA9B1,,,,HOLD
 Station,Boot cradle,FrontRail2,DIN 7991 M2 x 5,Intake rail • M2 flush,304 SS,supplier,1,20.684,74.25,69.85,81.26,78.25,73.85,86.26,9CA9B1,,,,HOLD
-Station,Boot cradle,UpperFront,ST-Front-bridge,Front rail • battery and key,PPS-GF40,machine,1,6395.2844,2.2,65.5,49.1,80.0,75.4,85.1,345169,,,,HOLD
+Station,Boot cradle,UpperFront,ST-Front-bridge,Front rail • battery and key,PPS-GF40,machine,1,6306.8988,2.2,65.5,49.1,80.0,75.4,85.1,345169,,,,HOLD
 Station,Boot cradle,S9408,D2F-01L-D3,S9408 • hinge,Omron resin,supplier,1,442.3822,11.6,106.15,68.5,24.4,111.95,75.0,282D35,Omron D2F p3–4,,,HOLD
 Station,Boot cradle,S9408_act,Included with S9408,S9408 • moving contact,stainless,supplier,1,12.5892,12.05,107.55,75.0,24.85,110.55,76.55,9CA9B1,,,,HOLD
 Station,Boot cradle,S9408_tail,Included with S9408,S9408 • 1 COM / 3 NO / 2 NC,plated alloy,supplier,3,7.8828,11.82,108.85,65.0,24.18,109.25,68.5,CBCFD3,,,,HOLD
-Station,Boot cradle,S9408Pin0,ST-Guard-pin,Guard • Ø1.94 pin,304 SS,turn,1,30.7416,13.78,102.8,69.03,15.72,113.2,70.97,9CA9B1,,,,HOLD
-Station,Boot cradle,S9408Pin1,ST-Guard-pin,Guard • Ø1.94 pin,304 SS,turn,1,30.7416,20.28,102.8,69.03,22.22,113.2,70.97,9CA9B1,,,,HOLD
+Station,Boot cradle,S94080FixWasher,DIN 433 M2,D2F • M2 plain washer,304 SS,supplier,1,3.6309,12.5,105.85,67.75,17.0,106.15,72.25,CBCFD3,,,,HOLD
+Station,Boot cradle,S94080FixBolt,ST-D2F-M2-7.25,D2F • socket M2 × 7.25,A2-70,trim,1,42.8283,12.85,103.85,68.1,16.65,113.1,71.9,9CA9B1,,,Set to .08 to .10 Nm on washer after jigging. Check full usable engagement.,HOLD
+Station,Boot cradle,S94080FixSeat,ST-D2F-insert-1.25,D2F • thread insert 1.25,17-4 PH H900,turn,1,9.5991,12.6,111.95,67.85,16.9,113.2,72.15,CBCFD3,,,"Captive press bush. Face toward switch. Qualify pull, spin and grip before fitting.",HOLD
+Station,Boot cradle,S94081FixWasher,DIN 433 M2,D2F • M2 plain washer,304 SS,supplier,1,3.6309,19.0,105.85,67.75,23.5,106.15,72.25,CBCFD3,,,,HOLD
+Station,Boot cradle,S94081FixBolt,ST-D2F-M2-7.25,D2F • socket M2 × 7.25,A2-70,trim,1,42.8283,19.35,103.85,68.1,23.15,113.1,71.9,9CA9B1,,,Set to .08 to .10 Nm on washer after jigging. Check full usable engagement.,HOLD
+Station,Boot cradle,S94081FixSeat,ST-D2F-insert-1.25,D2F • thread insert 1.25,17-4 PH H900,turn,1,9.5991,19.1,111.95,67.85,23.4,113.2,72.15,CBCFD3,,,"Captive press bush. Face toward switch. Qualify pull, spin and grip before fitting.",HOLD
 Station,Boot cradle,S9403,D2F-01L-D3,S9403 • hinge,Omron resin,supplier,1,442.3822,27.25,103.3,68.5,40.05,109.1,75.0,282D35,Omron D2F p3–4,,,HOLD
 Station,Boot cradle,S9403_tail,Included with S9403,S9403 • 1 COM / 3 NO / 2 NC,plated alloy,supplier,3,7.8828,27.47,106.0,65.0,39.83,106.4,68.5,CBCFD3,,,,HOLD
-Station,Boot cradle,S9403Pin0,ST-Keeper-pin,Keeper • headed dowel,304 SS,turn,1,28.2389,28.95,102.98,68.55,31.85,112.2,71.45,CBCFD3,,,Stake shank into bearing shoulder. Check axle pullout.,HOLD
-Station,Boot cradle,S9403Pin1,ST-Keeper-pin,Keeper • headed dowel,304 SS,turn,1,28.2389,35.45,102.98,68.55,38.35,112.2,71.45,CBCFD3,,,Stake shank into bearing shoulder. Check axle pullout.,HOLD
+Station,Boot cradle,S94030FixBolt,ST-D2F-stud-10.7,"D2F • M2 thin head, hold flats",17-4 PH H900,turn,1,36.4207,29.0,102.94,68.375,31.8,114.0,71.625,9CA9B1,,,,HOLD
+Station,Boot cradle,S94030FixWasher,DIN 433 M2,D2F • M2 plain washer,304 SS,supplier,1,3.6309,28.15,111.8,67.75,32.65,112.1,72.25,CBCFD3,,,,HOLD
+Station,Boot cradle,S94030FixNut,DIN 934 M2,D2F • M2 nut,304 SS,supplier,1,17.1437,28.0906,112.1,68.0,32.7094,113.7,72.0,9CA9B1,,,,HOLD
+Station,Boot cradle,S94031FixBolt,ST-D2F-stud-10.7,"D2F • M2 thin head, hold flats",17-4 PH H900,turn,1,36.4207,35.5,102.94,68.375,38.3,114.0,71.625,9CA9B1,,,,HOLD
+Station,Boot cradle,S94031FixWasher,DIN 433 M2,D2F • M2 plain washer,304 SS,supplier,1,3.6309,34.65,111.8,67.75,39.15,112.1,72.25,CBCFD3,,,,HOLD
+Station,Boot cradle,S94031FixNut,DIN 934 M2,D2F • M2 nut,304 SS,supplier,1,17.1437,34.5906,112.1,68.0,39.2094,113.7,72.0,9CA9B1,,,,HOLD
 Station,Boot cradle,S9403Sleeve,ST-Boot-sleeve,M2 • threaded steel bush,304 SS,turn,1,10.5839,38.94,103.24,79.85,42.06,106.36,82.2,9CA9B1,,,,HOLD
 Station,Boot cradle,S9406,D2F-01L-D3,S9406 • hinge,Omron resin,supplier,1,442.3822,47.95,104.8,68.5,60.75,110.6,75.0,282D35,Omron D2F p3–4,,,HOLD
 Station,Boot cradle,S9406_act,Included with S9406,S9406 • moving contact,stainless,supplier,1,12.5892,48.4,106.2,75.0,61.2,109.2,76.55,9CA9B1,,,,HOLD
 Station,Boot cradle,S9406_tail,Included with S9406,S9406 • 1 COM / 3 NO / 2 NC,plated alloy,supplier,3,7.8828,48.17,107.5,65.0,60.53,107.9,68.5,CBCFD3,,,,HOLD
-Station,Boot cradle,S9406Pin0,ST-Guard-pin,Guard • Ø1.94 pin,304 SS,turn,1,27.7857,50.13,102.8,69.03,52.07,112.2,70.97,9CA9B1,,,,HOLD
-Station,Boot cradle,S9406Pin1,ST-Guard-pin,Guard • Ø1.94 pin,304 SS,turn,1,27.7857,56.63,102.8,69.03,58.57,112.2,70.97,9CA9B1,,,,HOLD
+Station,Boot cradle,S94060FixWasher,DIN 433 M2,D2F • M2 plain washer,304 SS,supplier,1,3.6309,48.85,110.6,67.75,53.35,110.9,72.25,CBCFD3,,,,HOLD
+Station,Boot cradle,S94060FixBolt,DIN 912 M2 x 8,D2F • socket M2 × 8.0,A2-70,supplier,1,45.1845,49.2,102.9,68.1,53.0,112.9,71.9,9CA9B1,,,Set to .08 to .10 Nm on washer after jigging. Check full usable engagement.,HOLD
+Station,Boot cradle,S94060FixSeat,ST-D2F-insert-1.98,D2F • thread insert 1.98,17-4 PH H900,turn,1,13.9336,48.95,102.82,67.85,53.25,104.8,72.15,CBCFD3,,,"Captive press bush. Face toward switch. Qualify pull, spin and grip before fitting.",HOLD
+Station,Boot cradle,S94061FixWasher,DIN 433 M2,D2F • M2 plain washer,304 SS,supplier,1,3.6309,55.35,110.6,67.75,59.85,110.9,72.25,CBCFD3,,,,HOLD
+Station,Boot cradle,S94061FixBolt,DIN 912 M2 x 8,D2F • socket M2 × 8.0,A2-70,supplier,1,45.1845,55.7,102.9,68.1,59.5,112.9,71.9,9CA9B1,,,Set to .08 to .10 Nm on washer after jigging. Check full usable engagement.,HOLD
+Station,Boot cradle,S94061FixSeat,ST-D2F-insert-1.98,D2F • thread insert 1.98,17-4 PH H900,turn,1,13.9336,55.45,102.82,67.85,59.75,104.8,72.15,CBCFD3,,,"Captive press bush. Face toward switch. Qualify pull, spin and grip before fitting.",HOLD
 Station,Boot cradle,TieRail0,DIN 7991 M2 x 8,Inlet • carrier M2,304 SS,supplier,1,30.1088,2.6,106.5,77.06,6.6,110.5,85.06,9CA9B1,,,,HOLD
 Station,Boot cradle,TieRail1,DIN 7991 M2 x 8,Inlet • carrier M2,304 SS,supplier,1,30.1088,119.4,106.5,77.06,123.4,110.5,85.06,9CA9B1,,,,HOLD
 Station,Boot cradle,AftRail0,DIN 7991 M2 x 5,Outlet rail • M2 flush,304 SS,supplier,1,20.684,10.5,106.35,81.26,14.5,110.35,86.26,9CA9B1,,,,HOLD
 Station,Boot cradle,AftRail1,DIN 7991 M2 x 5,Outlet rail • M2 flush,304 SS,supplier,1,20.684,68.6,106.35,81.26,72.6,110.35,86.26,9CA9B1,,,,HOLD
-Station,Boot cradle,UpperRear,ST-Back-bridge,Rear rail • battery and lid,PPS-GF40,machine,1,7126.5337,2.15,102.8,68.15,123.85,113.2,85.1,345169,,,,HOLD
-Station,Boot cradle,KeyPin,ST-Service-pin,Inhibit • through retainer,302 spring,machine,1,1.9439,19.45,65.5,79.7,19.95,75.4,80.2,CBCFD3,,,,HOLD
-Station,Boot cradle,ServiceKey,ST-Service-key,Inhibit • captured service key,unfilled PEEK,turn,1,120.1946,18.175,67.025,76.55,23.925,72.775,86.2,E19B3C,,servicekey,,HOLD
-Station,Boot cradle,S9408Foot,ST-Guard-pin-insert,Hood • insulated proof pin,unfilled PEEK,turn,1,32.4436,23.025,107.575,76.55,25.975,110.525,86.3,E2E7DD,,roof,,HOLD
-Station,Boot cradle,S9406Stud,ST-Hood-M3,Cover latched • shoulder M3,304 SS,turn,1,55.2538,57.85,104.7,80.4,63.85,110.7,86.2,CBCFD3,,roof,,HOLD
-Station,Boot cradle,S9406Foot,ST-Hood-pin,Cover latched • insulating nose,unfilled PEEK,turn,1,10.9159,59.9,106.75,76.55,61.8,108.65,80.4,E2E7DD,,roof,,HOLD
+Station,Boot cradle,UpperRear,ST-Back-bridge,Rear rail • battery and lid,PPS-GF40,machine,1,6957.2767,2.15,102.8,67.55,123.85,113.2,85.1,345169,,,,HOLD
+Station,Boot cradle,KeyPin,ST-Service-pin,Inhibit • through retainer,302 spring,machine,1,3.81,19.28,65.5,79.7,19.98,75.4,80.4,CBCFD3,,,,HOLD
+Station,Boot cradle,ServiceKey,ST-Service-key,Inhibit • captured service key,unfilled PEEK,turn,1,111.9965,18.175,67.025,76.55,23.925,72.775,86.2,E19B3C,,servicekey,"M4 x 0.50, 2.30 active. Fit cross pin only after screw installation.",HOLD
+Station,Boot cradle,S9408Foot,ST-Guard-pin-insert,Hood • insulated proof pin,unfilled PEEK,turn,1,32.2901,22.9,107.85,76.55,26.1,111.05,86.21,E2E7DD,,roof,Axially stake a 2.20 spigot into the 90 degree countersink. Test pull.,HOLD
+Station,Boot cradle,S9406Stud,ST-Hood-M3,Cover latched • shoulder M3,304 SS,turn,1,54.6318,57.85,104.7,80.2,63.85,110.7,86.2,CBCFD3,,roof,DIN 7991 M3 x 6 with blind pilot for retained tip.,HOLD
+Station,Boot cradle,S9406Foot,ST-Hood-pin,Cover latched • insulating nose,unfilled PEEK,turn,1,12.328,59.9,106.75,76.55,61.8,108.65,81.95,E2E7DD,,roof,,HOLD
 Station,Boot cradle,InletBolt00,M2 x 10 d4.0,Inlet carrier • M2 edge screw,304 SS,supplier,1,36.392,60.5096,68.345,72.7772,64.5096,78.345,76.7772,9CA9B1,,,,HOLD
 Station,Boot cradle,InletBolt01,M2 x 10 d4.0,Inlet carrier • M2 edge screw,304 SS,supplier,1,36.392,74.2916,68.345,73.0183,78.2916,78.345,77.0183,9CA9B1,,,,HOLD
 Station,Boot cradle,InletBolt10,M2 x 13 d4.0,Inlet carrier • M2 edge screw,304 SS,supplier,1,45.8168,60.5096,99.155,72.7772,64.5096,112.155,76.7772,9CA9B1,,,,HOLD
@@ -381,8 +443,8 @@ Station,Boot socket,Boot_Receiver,ST-Boot-body,Battery • guarded inlet,PPS-GF4
 Station,Boot socket,Boot_Release,ST-Boot-release,Micro-Fit • insulated lift release,unfilled PEEK,machine,1,27.4424,65.9194,87.35,70.693,74.18,90.85,83.0899,E19B3C,,,Relief between PP housings. Confirm travel.,HOLD
 Station,Frame,Front,Front,Intake • plate,5052-H32,laser,1,7470.0106,1.0,0.7,0.6,125.0,2.2,56.8,D0DAE0,,,,HOLD
 Station,Frame,Rear,Rear,Exhaust • plate,5052-H32,laser,1,14182.6385,1.0,201.8,0.6,125.0,203.3,85.1,345169,,,,HOLD
-Station,Frame,Tray,Tray,Folded lower chassis,5052-H32,laser + form,1,54590.6372,1.0,2.4,0.6,125.0,201.6,58.8,345169,,,,HOLD
-Station,Frame,Lid,Lid,Shroud • folded lid,5052-H32,laser + form,1,29611.5976,1.0,2.4,57.0,125.0,201.6,86.3,D0DAE0,,,,HOLD
+Station,Frame,Tray,Tray,Folded lower chassis,5052-H32,laser + form,1,54567.6629,1.0,2.4,0.6,125.0,201.6,58.8,345169,,,,HOLD
+Station,Frame,Lid,Lid,Shroud • folded lid,5052-H32,laser + form,1,29617.516,1.0,2.4,57.0,125.0,201.6,86.3,D0DAE0,,,,HOLD
 Station,A rail,A_Boss88_5,ST-Barrel,Side mount • captive M2 nut,CW614N,turn + mill,1,44.3167,2.2,86.25,53.4,7.45,90.75,57.9,CD8F45,,,"Register flange against lug. Maximum .04 compression, grade by neck length.",HOLD
 Station,A rail,A_Boss98_0,ST-Barrel,Side mount • captive M2 nut,CW614N,turn + mill,1,44.3167,2.2,95.75,53.4,7.45,100.25,57.9,CD8F45,,,"Register flange against lug. Maximum .04 compression, grade by neck length.",HOLD
 Station,A rail,A_Boss105_0,ST-Barrel,Side mount • captive M2 nut,CW614N,turn + mill,1,44.3167,2.2,102.75,53.4,7.45,107.25,57.9,CD8F45,,,"Register flange against lug. Maximum .04 compression, grade by neck length.",HOLD
@@ -397,9 +459,9 @@ Station,A rail,A_JA9105_P2_shell,1327G6FP,JA9105.P2 • finger-proof shell,Ander
 Station,A rail,A_JA9105_P2_contact,261G3-LPBK,JA9105.P2 • low-force 10 AWG,silver plated Cu,supplier,1,130.5643,-2.2,131.46,68.96,18.8,136.54,74.04,CBCFD3,DS-PP1545 p31,,,HOLD
 Station,A rail,A_Nib10,Keyway-nib,PP • opposed keyway seat,retention compound,laser + form,1,1.6314,17.85,129.49,70.42,18.68,130.4,72.58,3BA795,,,Post-fill at lock groove. Verify housing resin and pull.,HOLD
 Station,A rail,A_Nib11,Keyway-nib,PP • opposed keyway seat,retention compound,laser + form,1,1.6314,17.85,137.6,70.42,18.68,138.51,72.58,3BA795,,,Post-fill at lock groove. Verify housing resin and pull.,HOLD
-Station,A rail,A_HeelScrew0,DIN 7991 M2.5 x 8,PP • rear keeper screw,304 SS,supplier,1,48.8375,14.7,124.0,65.9,22.7,129.0,70.9,9CA9B1,,,,HOLD
-Station,A rail,A_HeelScrew1,DIN 7991 M2.5 x 8,PP • rear keeper screw,304 SS,supplier,1,48.8375,14.7,124.0,72.1,22.7,129.0,77.1,9CA9B1,,,,HOLD
-Station,A rail,A_Keeper,Rail-A-back,PP • jacket clearance and backstop,PPS-GF40,machine,1,521.7938,20.62,113.55,65.1,22.82,139.45,77.9,213A49,,,,HOLD
+Station,A rail,A_HeelScrew0,DIN 7991 M2.5 x 8,PP • rear keeper screw,304 SS,supplier,1,48.8375,14.7,123.2,65.9,22.7,128.2,70.9,9CA9B1,,,,HOLD
+Station,A rail,A_HeelScrew1,DIN 7991 M2.5 x 8,PP • rear keeper screw,304 SS,supplier,1,48.8375,14.7,123.2,72.1,22.7,128.2,77.1,9CA9B1,,,,HOLD
+Station,A rail,A_Keeper,Rail-A-back,PP • jacket clearance and backstop,PPS-GF40,machine,1,510.106,20.62,113.55,65.1,22.82,139.45,77.9,213A49,,,,HOLD
 Station,A rail,A_ShutterPin,Slide-pin,Barrier • headed guide,304 SS,turn,1,27.7509,1.48,139.675,59.55,3.48,141.675,82.94,CBCFD3,,,Upset the top after inserting both blades.,HOLD
 Station,A rail,A_SlideUpper,Rail-R-slide,Upper • manual barrier,PPS-GF40,machine,1,216.7322,-5.48,114.25,76.8,4.05,141.85,81.9,E19B3C,,shutter1,,HOLD
 Station,A rail,A_BrakeUpper,ST-Drag,Upper • slide drag pad,silicone V-0 50A,die cut,1,2.3327,3.65,140.075,77.75,4.28,141.275,80.95,3BA795,,shutter1,Bond in fin pocket. 0.75 free and 0.63 installed. Grade pull force individually.,HOLD
@@ -422,15 +484,23 @@ Station,A rail,A_J1801_C4_cup,C3-CUP-A,J1801_C4 • gold target,Au/Ni brass,turn
 Station,A rail,A_S90072,D2F-01L-D3,S90072 • hinge,Omron resin,supplier,1,442.3822,1.7,90.4,74.95,7.5,103.2,81.45,282D35,Omron D2F p3–4,,,HOLD
 Station,A rail,A_S90072_act,Included with S90072,S90072 • moving contact,stainless,supplier,1,12.5892,3.1,90.85,81.45,6.1,103.65,83.0,9CA9B1,,,,HOLD
 Station,A rail,A_S90072_tail,Included with S90072,S90072 • 1 COM / 3 NO / 2 NC,plated alloy,supplier,3,7.8828,4.4,90.62,71.45,4.8,102.98,74.95,CBCFD3,,,,HOLD
-Station,A rail,A_S90072Pin0,Rivet-L,Latch • upset rivet,316 SS,turn,1,25.4719,0.27,92.225,75.125,8.76,94.875,77.775,CBCFD3,,,,HOLD
-Station,A rail,A_S90072Pin1,Rivet-L,Latch • upset rivet,316 SS,turn,1,25.4719,0.27,98.725,75.125,8.76,101.375,77.775,CBCFD3,,,,HOLD
-Station,A rail,A_S90072Cheek,Latch-1,Latch • back cheek,304 SS,laser,1,75.5259,7.65,90.2,74.6,8.42,103.9,82.2,B3C4CC,,,,HOLD
+Station,A rail,A_S900720FixWasher,DIN 433 M2,D2F • M2 plain washer,304 SS,supplier,1,3.6309,8.1,91.3,74.2,8.4,95.8,78.7,CBCFD3,,,,HOLD
+Station,A rail,A_S900720FixBolt,DIN 912 M2 x 8,D2F • socket M2 × 8.0,A2-70,supplier,1,45.1845,0.4,91.65,74.55,10.4,95.45,78.35,9CA9B1,,,Set to .08 to .10 Nm on washer after jigging. Check full usable engagement.,HOLD
+Station,A rail,A_S900720FixSeat,ST-D2F-insert-1.4,D2F • thread insert 1.4,17-4 PH H900,turn,1,10.4898,0.3,91.4,74.3,1.7,95.7,78.6,CBCFD3,,,"Captive press bush. Face toward switch. Qualify pull, spin and grip before fitting.",HOLD
+Station,A rail,A_S900721FixWasher,DIN 433 M2,D2F • M2 plain washer,304 SS,supplier,1,3.6309,8.1,97.8,74.2,8.4,102.3,78.7,CBCFD3,,,,HOLD
+Station,A rail,A_S900721FixBolt,DIN 912 M2 x 8,D2F • socket M2 × 8.0,A2-70,supplier,1,45.1845,0.4,98.15,74.55,10.4,101.95,78.35,9CA9B1,,,Set to .08 to .10 Nm on washer after jigging. Check full usable engagement.,HOLD
+Station,A rail,A_S900721FixSeat,ST-D2F-insert-1.4,D2F • thread insert 1.4,17-4 PH H900,turn,1,10.4898,0.3,97.9,74.3,1.7,102.2,78.6,CBCFD3,,,"Captive press bush. Face toward switch. Qualify pull, spin and grip before fitting.",HOLD
+Station,A rail,A_S90072Cheek,Latch-1,Latch • back cheek,304 SS,laser,1,57.9104,7.5,90.2,74.6,8.1,103.9,82.2,B3C4CC,,,,HOLD
 Station,A rail,A_S9404,D2F-01L-D3,S9404 • hinge,Omron resin,supplier,1,442.3822,15.1,150.6,74.95,20.9,163.4,81.45,282D35,Omron D2F p3–4,,,HOLD
 Station,A rail,A_S9404_act,Included with S9404,S9404 • moving contact,stainless,supplier,1,12.5892,16.5,151.05,81.45,19.5,163.85,83.0,9CA9B1,,,,HOLD
 Station,A rail,A_S9404_tail,Included with S9404,S9404 • 1 COM / 3 NO / 2 NC,plated alloy,supplier,3,7.8828,17.8,150.82,71.45,18.2,163.18,74.95,CBCFD3,,,,HOLD
-Station,A rail,A_S9404Pin0,Rivet-R0,Rear • upset rivet,316 SS,turn,1,29.9596,12.2,152.425,75.125,22.24,155.075,77.775,CBCFD3,,,,HOLD
-Station,A rail,A_S9404Pin1,Rivet-R1,Rear • upset rivet,316 SS,turn,1,41.5408,8.2,158.925,75.125,22.24,161.575,77.775,CBCFD3,,,,HOLD
-Station,A rail,A_Body,Rail-A,A • indexed carrier,PPS-GF40,machine,1,12032.2763,-10.1,80.0,52.55,21.9,168.5,83.0,213A49,,,,HOLD
+Station,A rail,A_S94040FixWasher,DIN 433 M2,D2F • M2 plain washer,304 SS,supplier,1,3.6309,21.9,151.5,74.2,22.2,156.0,78.7,CBCFD3,,,,HOLD
+Station,A rail,A_S94040FixBolt,DIN 912 M2 x 10,D2F • socket M2 × 10.0,A2-70,supplier,1,51.4677,12.2,151.85,74.55,24.2,155.65,78.35,9CA9B1,,,Set to .08 to .10 Nm on washer after jigging. Check full usable engagement.,HOLD
+Station,A rail,A_S94040FixSeat,ST-D2F-insert-3.0,D2F • thread insert 3.0,17-4 PH H900,turn,1,12.4175,12.1,151.95,74.65,15.1,155.55,78.25,CBCFD3,,,"Captive press bush. Face toward switch. Qualify pull, spin and grip before fitting.",HOLD
+Station,A rail,A_S94041FixWasher,DIN 433 M2,D2F • M2 plain washer,304 SS,supplier,1,3.6309,21.9,158.0,74.2,22.2,162.5,78.7,CBCFD3,,,,HOLD
+Station,A rail,A_S94041FixBolt,DIN 912 M2 x 10,D2F • socket M2 × 10.0,A2-70,supplier,1,51.4677,12.2,158.35,74.55,24.2,162.15,78.35,9CA9B1,,,Set to .08 to .10 Nm on washer after jigging. Check full usable engagement.,HOLD
+Station,A rail,A_S94041FixSeat,ST-D2F-insert-3.0,D2F • thread insert 3.0,17-4 PH H900,turn,1,12.4175,12.1,158.45,74.65,15.1,162.05,78.25,CBCFD3,,,"Captive press bush. Face toward switch. Qualify pull, spin and grip before fitting.",HOLD
+Station,A rail,A_Body,Rail-A,A • indexed carrier,PPS-GF40,machine,1,11827.7478,-10.1,80.0,52.55,21.9,168.5,83.0,213A49,,,,HOLD
 Station,B rail,B_Boss88_5,ST-Barrel,Side mount • captive M2 nut,CW614N,turn + mill,1,44.3167,118.55,86.25,53.4,123.8,90.75,57.9,CD8F45,,,"Register flange against lug. Maximum .04 compression, grade by neck length.",HOLD
 Station,B rail,B_Boss98_0,ST-Barrel,Side mount • captive M2 nut,CW614N,turn + mill,1,44.3167,118.55,95.75,53.4,123.8,100.25,57.9,CD8F45,,,"Register flange against lug. Maximum .04 compression, grade by neck length.",HOLD
 Station,B rail,B_Boss105_0,ST-Barrel,Side mount • captive M2 nut,CW614N,turn + mill,1,44.3167,118.55,102.75,53.4,123.8,107.25,57.9,CD8F45,,,"Register flange against lug. Maximum .04 compression, grade by neck length.",HOLD
@@ -479,31 +549,39 @@ Station,B rail,B_J1802_C4_tip,Included with barrel,J1802_C4 • sprung plunger,A
 Station,B rail,B_S90071,D2F-01L-D3,S90071 • hinge,Omron resin,supplier,1,442.3822,118.5,90.4,74.95,124.3,103.2,81.45,282D35,Omron D2F p3–4,,,HOLD
 Station,B rail,B_S90071_act,Included with S90071,S90071 • moving contact,stainless,supplier,1,12.5892,119.9,90.85,81.45,122.9,103.65,83.0,9CA9B1,,,,HOLD
 Station,B rail,B_S90071_tail,Included with S90071,S90071 • 1 COM / 3 NO / 2 NC,plated alloy,supplier,3,7.8828,121.2,90.62,71.45,121.6,102.98,74.95,CBCFD3,,,,HOLD
-Station,B rail,B_S90071Pin0,Rivet-L,Latch • upset rivet,316 SS,turn,1,25.4719,117.24,92.225,75.125,125.73,94.875,77.775,CBCFD3,,,,HOLD
-Station,B rail,B_S90071Pin1,Rivet-L,Latch • upset rivet,316 SS,turn,1,25.4719,117.24,98.725,75.125,125.73,101.375,77.775,CBCFD3,,,,HOLD
-Station,B rail,B_S90071Cheek,Latch-1,Latch • back cheek,304 SS,laser,1,75.5259,117.58,90.2,74.6,118.35,103.9,82.2,B3C4CC,,,,HOLD
+Station,B rail,B_S900710FixWasher,DIN 433 M2,D2F • M2 plain washer,304 SS,supplier,1,3.6309,117.8,91.3,74.2,118.1,95.8,78.7,CBCFD3,,,,HOLD
+Station,B rail,B_S900710FixBolt,SFE-M2-8-A2,C502 vent • slotted M2 × 8,304 SS,supplier,1,38.7395,116.5,91.65,74.55,125.8,95.45,78.35,9CA9B1,Accu 6470 DIN 84,,Use standard unmodified A2 part. Gauge X116.375 lower and X125.90 upper.,HOLD
+Station,B rail,B_S900710FixSeat,ST-D2F-insert-1.4,D2F • thread insert 1.4,17-4 PH H900,turn,1,10.4898,124.3,91.4,74.3,125.7,95.7,78.6,CBCFD3,,,"Captive press bush. Face toward switch. Qualify pull, spin and grip before fitting.",HOLD
+Station,B rail,B_S900711FixWasher,DIN 433 M2,D2F • M2 plain washer,304 SS,supplier,1,3.6309,117.8,97.8,74.2,118.1,102.3,78.7,CBCFD3,,,,HOLD
+Station,B rail,B_S900711FixBolt,SFE-M2-8-A2,C502 vent • slotted M2 × 8,304 SS,supplier,1,38.7395,116.5,98.15,74.55,125.8,101.95,78.35,9CA9B1,Accu 6470 DIN 84,,Use standard unmodified A2 part. Gauge X116.375 lower and X125.90 upper.,HOLD
+Station,B rail,B_S900711FixSeat,ST-D2F-insert-1.4,D2F • thread insert 1.4,17-4 PH H900,turn,1,10.4898,124.3,97.9,74.3,125.7,102.2,78.6,CBCFD3,,,"Captive press bush. Face toward switch. Qualify pull, spin and grip before fitting.",HOLD
+Station,B rail,B_S90071Cheek,Latch-2,Latch • back cheek,301 stainless quarter hard,laser,1,38.6069,118.1,90.2,74.6,118.5,103.9,82.2,B3C4CC,,,,HOLD
 Station,B rail,B_S9405,D2F-01L-D3,S9405 • hinge,Omron resin,supplier,1,442.3822,105.1,150.6,74.95,110.9,163.4,81.45,282D35,Omron D2F p3–4,,,HOLD
 Station,B rail,B_S9405_act,Included with S9405,S9405 • moving contact,stainless,supplier,1,12.5892,106.5,151.05,81.45,109.5,163.85,83.0,9CA9B1,,,,HOLD
 Station,B rail,B_S9405_tail,Included with S9405,S9405 • 1 COM / 3 NO / 2 NC,plated alloy,supplier,3,7.8828,107.8,150.82,71.45,108.2,163.18,74.95,CBCFD3,,,,HOLD
-Station,B rail,B_S9405Pin0,Rivet-R0,Rear • upset rivet,316 SS,turn,1,29.9596,103.76,152.425,75.125,113.8,155.075,77.775,CBCFD3,,,,HOLD
-Station,B rail,B_S9405Pin1,Rivet-R1,Rear • upset rivet,316 SS,turn,1,41.5408,103.76,158.925,75.125,117.8,161.575,77.775,CBCFD3,,,,HOLD
-Station,B rail,B_Body,Rail-B,B • indexed carrier,PPS-GF40,machine,1,11663.4062,104.1,80.0,52.55,126.0,168.5,83.0,345169,,,,HOLD
+Station,B rail,B_S94050FixWasher,DIN 433 M2,D2F • M2 plain washer,304 SS,supplier,1,3.6309,103.8,151.5,74.2,104.1,156.0,78.7,CBCFD3,,,,HOLD
+Station,B rail,B_S94050FixBolt,DIN 912 M2 x 10,D2F • socket M2 × 10.0,A2-70,supplier,1,51.4677,101.8,151.85,74.55,113.8,155.65,78.35,9CA9B1,,,Set to .08 to .10 Nm on washer after jigging. Check full usable engagement.,HOLD
+Station,B rail,B_S94050FixSeat,ST-D2F-insert-3.0,D2F • thread insert 3.0,17-4 PH H900,turn,1,12.4175,110.9,151.95,74.65,113.9,155.55,78.25,CBCFD3,,,"Captive press bush. Face toward switch. Qualify pull, spin and grip before fitting.",HOLD
+Station,B rail,B_S94051FixWasher,DIN 433 M2,D2F • M2 plain washer,304 SS,supplier,1,3.6309,103.8,158.0,74.2,104.1,162.5,78.7,CBCFD3,,,,HOLD
+Station,B rail,B_S94051FixBolt,DIN 912 M2 x 10,D2F • socket M2 × 10.0,A2-70,supplier,1,51.4677,101.8,158.35,74.55,113.8,162.15,78.35,9CA9B1,,,Set to .08 to .10 Nm on washer after jigging. Check full usable engagement.,HOLD
+Station,B rail,B_S94051FixSeat,ST-D2F-insert-3.0,D2F • thread insert 3.0,17-4 PH H900,turn,1,12.4175,110.9,158.45,74.65,113.9,162.05,78.25,CBCFD3,,,"Captive press bush. Face toward switch. Qualify pull, spin and grip before fitting.",HOLD
+Station,B rail,B_Body,Rail-B,B • indexed carrier,PPS-GF40,machine,1,11488.3066,104.1,80.0,52.55,126.0,168.5,83.0,345169,,,,HOLD
 Member,Frame,S9685_act,Included with S9685,S9685 • moving contact,stainless,supplier,1,14.9415,72.5,50.65,76.0,75.5,63.45,80.3,9CA9B1,,,,HOLD
-Member,Frame,Blank,ST-Pilot-blank,No pilot • blank,PEEK,turn,1,164.4027,69.75,58.75,81.65,78.25,67.25,86.1,213A49,,blank,"Two-pin drive. Calibrate to installed travel, retain thread mechanically.",HOLD
+Member,Frame,Blank,ST-Pilot-blank,No pilot • blank,PEEK,turn,1,162.5582,69.75,58.75,81.65,78.25,67.25,86.1,213A49,,blank,Pin fixture or shared slotted driver. Check installed travel. Lock after assignment.,HOLD
 Pilot,Pilot,S9685_act,Included with S9685,S9685 • moving contact,stainless,supplier,1,12.5892,72.5,50.65,76.0,75.5,63.45,77.55,9CA9B1,,,,HOLD
-Pilot,Pilot,PilotToken,C3-PILOT,S02 • unique appointment,PEEK,turn,1,173.7089,69.75,58.75,77.55,78.25,67.25,86.1,F1AD2C,,pilot,"Two-pin drive. Calibrate to installed travel, retain thread mechanically.",HOLD
+Pilot,Pilot,PilotToken,C3-PILOT,S02 • unique appointment,PEEK,turn,1,171.8644,69.75,58.75,77.55,78.25,67.25,86.1,F1AD2C,,pilot,Pin fixture or shared slotted driver. Check installed travel. Lock after assignment.,HOLD
 EndRole,Frame,S9671_act,Included with S9671,S9671 • moving contact,PBT,supplier,1,1.0526,123.5,178.43,64.88,123.87,179.7,67.12,9CA9B1,,,,HOLD
-EndRole,Frame,S9671Stop,ST-Role-stop,S9671 • calibrated travel limiter,unfilled PEEK,turn,1,10.7583,123.54,176.775,63.725,124.98,181.325,68.275,E2E7DD,,,,HOLD
-EndRole,Frame,S9671Grade,C3-CAM-ADJ,S9671 • matched depth disc,unfilled PEEK,turn,1,2.6786,123.87,177.59,64.54,124.27,180.51,67.46,E19B3C,,,"One retained disc, select or lap to measured operation. Never stack.",HOLD
+EndRole,Frame,S9671Stop,ST-Role-stop,S9671 • calibrated travel limiter,unfilled PEEK,turn,1,9.1525,123.7,176.775,63.725,124.98,181.325,68.275,E2E7DD,,,,HOLD
+EndRole,Frame,S9671Grade,C3-CAM-ADJ,S9671 • matched depth disc,unfilled PEEK,turn,1,3.7501,123.87,177.59,64.54,124.43,180.51,67.46,E19B3C,,,"One retained disc, select or lap to measured operation. Never stack.",HOLD
 EndRole,Frame,S9673_act,Included with S9673,S9673 • moving contact,PBT,supplier,1,1.0526,123.5,178.43,76.88,123.87,179.7,79.12,9CA9B1,,,,HOLD
-EndRole,Frame,S9673Stop,ST-Role-stop,S9673 • calibrated travel limiter,unfilled PEEK,turn,1,10.7583,123.54,176.775,75.725,124.98,181.325,80.275,E2E7DD,,,,HOLD
-EndRole,Frame,S9673Grade,C3-CAM-ADJ,S9673 • matched depth disc,unfilled PEEK,turn,1,2.6786,123.87,177.59,76.54,124.27,180.51,79.46,E19B3C,,,"One retained disc, select or lap to measured operation. Never stack.",HOLD
+EndRole,Frame,S9673Stop,ST-Role-stop,S9673 • calibrated travel limiter,unfilled PEEK,turn,1,9.1525,123.7,176.775,75.725,124.98,181.325,80.275,E2E7DD,,,,HOLD
+EndRole,Frame,S9673Grade,C3-CAM-ADJ,S9673 • matched depth disc,unfilled PEEK,turn,1,3.7501,123.87,177.59,76.54,124.43,180.51,79.46,E19B3C,,,"One retained disc, select or lap to measured operation. Never stack.",HOLD
 VacantRole,Switch positions,S9671_act,Included with S9671,S9671 • moving contact,PBT,supplier,1,2.7026,123.5,178.43,64.88,124.45,179.7,67.12,9CA9B1,,,,HOLD
 VacantRole,Switch positions,S9673_act,Included with S9673,S9673 • moving contact,PBT,supplier,1,2.7026,123.5,178.43,76.88,124.45,179.7,79.12,9CA9B1,,,,HOLD
-VacantRole,VacantRole,S9671Stop,ST-Role-stop,S9671 • calibrated travel limiter,unfilled PEEK,turn,1,10.7583,124.12,176.775,63.725,125.56,181.325,68.275,E2E7DD,,,,HOLD
-VacantRole,VacantRole,S9671Grade,C3-CAM-ADJ,S9671 • matched depth disc,unfilled PEEK,turn,1,2.6786,124.45,177.59,64.54,124.85,180.51,67.46,E19B3C,,,"One retained disc, select or lap to measured operation. Never stack.",HOLD
-VacantRole,VacantRole,S9673Stop,ST-Role-stop,S9673 • calibrated travel limiter,unfilled PEEK,turn,1,10.7583,124.12,176.775,75.725,125.56,181.325,80.275,E2E7DD,,,,HOLD
-VacantRole,VacantRole,S9673Grade,C3-CAM-ADJ,S9673 • matched depth disc,unfilled PEEK,turn,1,2.6786,124.45,177.59,76.54,124.85,180.51,79.46,E19B3C,,,"One retained disc, select or lap to measured operation. Never stack.",HOLD
+VacantRole,VacantRole,S9671Stop,ST-Role-stop,S9671 • calibrated travel limiter,unfilled PEEK,turn,1,9.1525,124.28,176.775,63.725,125.56,181.325,68.275,E2E7DD,,,,HOLD
+VacantRole,VacantRole,S9671Grade,C3-CAM-ADJ,S9671 • matched depth disc,unfilled PEEK,turn,1,3.7501,124.45,177.59,64.54,125.01,180.51,67.46,E19B3C,,,"One retained disc, select or lap to measured operation. Never stack.",HOLD
+VacantRole,VacantRole,S9673Stop,ST-Role-stop,S9673 • calibrated travel limiter,unfilled PEEK,turn,1,9.1525,124.28,176.775,75.725,125.56,181.325,80.275,E2E7DD,,,,HOLD
+VacantRole,VacantRole,S9673Grade,C3-CAM-ADJ,S9673 • matched depth disc,unfilled PEEK,turn,1,3.7501,124.45,177.59,76.54,125.01,180.51,79.46,E19B3C,,,"One retained disc, select or lap to measured operation. Never stack.",HOLD
 Engaged,Boot cradle,S9402_act,Included with S9402,S9402 • moving contact,stainless,supplier,1,12.5892,27.7,70.5,75.0,40.5,73.5,76.55,9CA9B1,,,,HOLD
 Engaged,Boot cradle,S9403_act,Included with S9403,S9403 • moving contact,stainless,supplier,1,12.5892,27.7,104.7,75.0,40.5,107.7,76.55,9CA9B1,,,,HOLD
 Disengaged,Switch positions,S9402_act,Included with S9402,S9402 • moving contact,stainless,supplier,1,14.9415,27.7,70.5,75.0,40.5,73.5,79.3,9CA9B1,,,,HOLD

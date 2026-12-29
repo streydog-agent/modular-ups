@@ -76,6 +76,12 @@ def latch():
     return plug
 
 
+def guide(live,deployed):
+    # Lift at natural guide release under an upward hand bias. No dwell on a
+    # screw head. Check the whole moving fixture along the nominal hand path.
+    slide(live,deployed,[10.85],[.25,.50,1.,2.,3.,4.,5.,6.,7.,8.6,10.,12.,15.,25.])
+
+
 def travel():
     lock_lift()
     plug=latch()
@@ -93,8 +99,12 @@ def travel():
     lever.add('Tip','Insulated release • Ø2.50',orient(rod,*boot.BASIS))
     clear(lever,live)
     clear(lever,deployed)
-    slide(live,deployed,[0.,.5,1.,1.5,2.,2.5,3.,3.5,4.,5.,6.,7.,8.,9.,10.,11.,12.,13.],
+    # Leave room between the relieved grip and the S90072 fasteners.
+    # Wirecheck exercises the original 13 mm clash and both stroke limits.
+    slide(live,deployed,[0.,.5,1.,1.5,2.,2.5,3.,3.5,4.,5.,6.,7.,8.,9.,10.,11.,
+                         boot.DRAW-boot.DRAW_TOL,boot.DRAW],
           [1.,3.,5.,7.,9.,10.,11.,12.,15.,20.,25.])
+    guide(live,deployed)
     cold=fixture(0.,keeper.RETRACTION)
     guard=shields.station_cap()
     clear(cold,guard)

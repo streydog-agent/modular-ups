@@ -1,0 +1,167 @@
+Job,Process,Stock,Form,Unit,PerPiece,QtyStationKit,QtyLoadDock,Required,PartIDs,Note,State
+MP-001,machine,304 SS,19 × 21.5 × 3.5,ea,1,1,0,1,B-Aguard-Front,Envelope plus 0.50 per face. Excludes grip and parting,HOLD
+MP-002,machine,304 SS,32 × 13 × 3.5,ea,1,1,0,1,B-Aguard-Rear,Envelope plus 0.50 per face. Excludes grip and parting,HOLD
+MP-003,machine,304 SS,72 × 29.5 × 3.5,ea,1,0,1,1,B-INV-Front,Envelope plus 0.50 per face. Excludes grip and parting,HOLD
+MP-004,machine,304 SS,19 × 8.5 × 3.5,ea,1,0,1,1,B-INVguard-Rear,Envelope plus 0.50 per face. Excludes grip and parting,HOLD
+MP-005,machine,304 SS,19 × 21.5 × 3.5,ea,1,1,0,1,B-Key-Front,Envelope plus 0.50 per face. Excludes grip and parting,HOLD
+MP-006,machine,304 SS,32 × 13 × 3.5,ea,1,1,0,1,B-Key-Rear,Envelope plus 0.50 per face. Excludes grip and parting,HOLD
+MP-007,machine,304 SS,19 × 21.5 × 3.5,ea,1,2,0,2,B-station-Front,Envelope plus 0.50 per face. Excludes grip and parting,HOLD
+MP-008,machine,304 SS,45 × 13 × 3.5,ea,1,2,0,2,B-station-Rear,Envelope plus 0.50 per face. Excludes grip and parting,HOLD
+MP-009,machine,PPS-GF40,33 × 89.5 × 31.5,ea,1,3,0,3,Rail-A,Envelope plus 0.50 per face. Excludes grip and parting,HOLD
+MP-010,machine,PPS-GF40,3.5 × 27 × 14,ea,1,3,0,3,Rail-A-back,Envelope plus 0.50 per face. Excludes grip and parting,HOLD
+MP-011,machine,PPS-GF40,13 × 89.5 × 24.5,ea,1,1,0,1,Rail-Aguard,Envelope plus 0.50 per face. Excludes grip and parting,HOLD
+MP-012,machine,PPS-GF40,23 × 89.5 × 31.5,ea,1,3,0,3,Rail-B,Envelope plus 0.50 per face. Excludes grip and parting,HOLD
+MP-013,machine,PPS-GF40,3.5 × 27 × 14,ea,1,3,1,4,Rail-B-back,Envelope plus 0.50 per face. Excludes grip and parting,HOLD
+MP-014,machine,PPS-GF40,35 × 113.5 × 24.5,ea,1,1,0,1,Rail-Cap,Envelope plus 0.50 per face. Excludes grip and parting,HOLD
+MP-015,machine,PPS-GF40,22 × 89.5 × 24.5,ea,1,0,1,1,Rail-INV,Envelope plus 0.50 per face. Excludes grip and parting,HOLD
+MP-016,machine,PPS-GF40,13 × 89.5 × 24.5,ea,1,0,1,1,Rail-INVguard,Envelope plus 0.50 per face. Excludes grip and parting,HOLD
+MP-017,machine,PPS-GF40,11 × 29 × 6.5,ea,1,6,2,8,Rail-L-slide,Envelope plus 0.50 per face. Excludes grip and parting,HOLD
+MP-018,machine,PPS-GF40,11 × 29 × 6.5,ea,1,6,0,6,Rail-R-slide,Envelope plus 0.50 per face. Excludes grip and parting,HOLD
+MP-019,machine,PPS-GF40,123 × 11.5 × 19,ea,1,3,0,3,ST-Back-bridge,Envelope plus 0.50 per face. Excludes grip and parting,HOLD
+MP-020,machine,6061-T6,5.5 × 8.5 × 82.5,ea,1,3,0,3,ST-BackLPost,Envelope plus 0.50 per face. Excludes grip and parting,HOLD
+MP-021,machine,6061-T6,5.5 × 8.5 × 82.5,ea,1,3,0,3,ST-BackRPost,Envelope plus 0.50 per face. Excludes grip and parting,HOLD
+MP-022,machine,6061-T6,69.5 × 7.5 × 5,ea,1,6,0,6,ST-Beam,Envelope plus 0.50 per face. Excludes grip and parting,HOLD
+MP-023,machine,17-4 PH H1150,4.5 × 4.5 × 23,ea,1,1,0,1,ST-Blade-Fine,Envelope plus 0.50 per face. Excludes grip and parting,HOLD
+MP-024,machine,17-4 PH H1150,8 × 8 × 23,ea,1,1,0,1,ST-Blade-Wide,Envelope plus 0.50 per face. Excludes grip and parting,HOLD
+MP-025,machine,PPS-GF40,36 × 28.5 × 27,ea,1,3,0,3,ST-Boot-body,Envelope plus 0.50 per face. Excludes grip and parting,HOLD
+MP-026,machine,unfilled PEEK,9.5 × 4.5 × 13.5,ea,1,3,0,3,ST-Boot-release,Envelope plus 0.50 per face. Excludes grip and parting,HOLD
+MP-027,machine,PEEK-GF30,7 × 11 × 13.5,ea,1,3,0,3,ST-Can-buckle,Envelope plus 0.50 per face. Excludes grip and parting,HOLD
+MP-028,machine,6061-T6,8.5 × 102 × 13,ea,1,3,0,3,ST-Comb,Envelope plus 0.50 per face. Excludes grip and parting,HOLD
+MP-029,machine,PPS-GF40,13.5 × 50 × 17,ea,1,3,0,3,ST-Controls,Envelope plus 0.50 per face. Excludes grip and parting,HOLD
+MP-030,machine,304 SS,5.5 × 4 × 9.5,ea,1,6,0,6,ST-Ear,Envelope plus 0.50 per face. Excludes grip and parting,HOLD
+MP-031,machine,PEEK-GF30,7.5 × 6.5 × 21,ea,1,3,0,3,ST-Edge-Yoke,Envelope plus 0.50 per face. Excludes grip and parting,HOLD
+MP-032,machine,6061-T6,7.5 × 8.5 × 29,ea,1,3,0,3,ST-FEC-brace,Envelope plus 0.50 per face. Excludes grip and parting,HOLD
+MP-033,machine,6061-T6,7.5 × 17.5 × 46.5,ea,1,3,0,3,ST-FEC-brace,Envelope plus 0.50 per face. Excludes grip and parting,HOLD
+MP-034,machine,PPS-GF40,6 × 4.5 × 16,ea,1,3,0,3,ST-Fan-a,Envelope plus 0.50 per face. Excludes grip and parting,HOLD
+MP-035,machine,PPS-GF40,79 × 11 × 37,ea,1,3,0,3,ST-Front-bridge,Envelope plus 0.50 per face. Excludes grip and parting,HOLD
+MP-036,machine,6061-T6,5.5 × 8.5 × 54,ea,1,3,0,3,ST-FrontLPost,Envelope plus 0.50 per face. Excludes grip and parting,HOLD
+MP-037,machine,6061-T6,5.5 × 8.5 × 34.5,ea,1,3,0,3,ST-FrontRPost,Envelope plus 0.50 per face. Excludes grip and parting,HOLD
+MP-038,machine,unfilled PEEK,10.5 × 10.5 × 31,ea,1,1,0,1,ST-Handle,Envelope plus 0.50 per face. Excludes grip and parting,HOLD
+MP-039,machine,6061-T6,3.5 × 10.5 × 4,ea,1,12,0,12,ST-Lug,Envelope plus 0.50 per face. Excludes grip and parting,HOLD
+MP-040,machine,PPS-GF40,4 × 13 × 21,ea,1,4,0,4,ST-MF-heel,Envelope plus 0.50 per face. Excludes grip and parting,HOLD
+MP-041,machine,PBT-GF30 V-0,44.5 × 36.5 × 24.5,ea,1,3,0,3,ST-Plug-case,Envelope plus 0.50 per face. Excludes grip and parting,HOLD
+MP-042,machine,PBT-GF30 V-0,22.5 × 28.5 × 19,ea,1,3,0,3,ST-Plug-clamp,Envelope plus 0.50 per face. Excludes grip and parting,HOLD
+MP-043,machine,304 SS,6.5 × 10 × 3.5,ea,1,12,0,12,ST-Pod-insert,Envelope plus 0.50 per face. Excludes grip and parting,HOLD
+MP-044,machine,PPS-GF40,9 × 17 × 11,ea,1,3,0,3,ST-Pressure,Envelope plus 0.50 per face. Excludes grip and parting,HOLD
+MP-045,machine,unfilled PEEK,10 × 10.5 × 41,ea,1,1,0,1,ST-Release,Envelope plus 0.50 per face. Excludes grip and parting,HOLD
+MP-046,machine,PPS-GF40,10.5 × 24 × 25,ea,1,3,0,3,ST-Role-stand,Envelope plus 0.50 per face. Excludes grip and parting,HOLD
+MP-047,machine,PPS-GF40,14 × 17 × 11,ea,1,3,0,3,ST-Saddle,Envelope plus 0.50 per face. Excludes grip and parting,HOLD
+MP-048,machine,302 spring,2 × 11 × 2,ea,1,3,0,3,ST-Service-pin,Envelope plus 0.50 per face. Excludes grip and parting,HOLD
+MP-049,machine,6061-T6,16.5 × 5 × 4,ea,1,6,0,6,ST-Shoe,Envelope plus 0.50 per face. Excludes grip and parting,HOLD
+MP-050,machine,6061-T6,5.5 × 9 × 41.5,ea,1,3,0,3,ST-Stop-post-0,Envelope plus 0.50 per face. Excludes grip and parting,HOLD
+MP-051,machine,6061-T6,12 × 6.5 × 10,ea,1,3,0,3,ST-Stop-post-1,Envelope plus 0.50 per face. Excludes grip and parting,HOLD
+MP-052,machine,unfilled PEEK,5.5 × 6.5 × 6.5,ea,1,27,0,27,ST-TS-shoe2.45,Envelope plus 0.50 per face. Excludes grip and parting,HOLD
+MP-053,turn,knurled brass,5 × 5 × 6,ea,1,0,6,6,Base-M25,Envelope plus 0.50 per face. Excludes grip and parting,HOLD
+MP-054,turn,17-4 PH H1150,5 × 5 × 9.5,ea,1,16,4,20,Bridge-M3,Envelope plus 0.50 per face. Excludes grip and parting,HOLD
+MP-055,turn,unfilled PEEK,2 × 4 × 4,ea,1,6,0,6,C3-CAM-ADJ,Envelope plus 0.50 per face. Excludes grip and parting,HOLD
+MP-056,turn,Au/Ni brass,8.5 × 3.5 × 3.5,ea,1,14,0,14,C3-CUP-A,Envelope plus 0.50 per face. Excludes grip and parting,HOLD
+MP-057,turn,Au/Ni brass,6 × 3.5 × 3.5,ea,1,12,4,16,C3-CUP-B,Envelope plus 0.50 per face. Excludes grip and parting,HOLD
+MP-058,turn,PEEK,9.5 × 9.5 × 10,ea,1,1,0,1,C3-PILOT,Envelope plus 0.50 per face. Excludes grip and parting,HOLD
+MP-059,turn,17-4 PH H900,17.5 × 6.5 × 6.5,ea,1,3,1,4,Index-1,Envelope plus 0.50 per face. Excludes grip and parting,HOLD
+MP-060,turn,17-4 PH H900,17.5 × 5.5 × 5.5,ea,1,3,1,4,Index-2,Envelope plus 0.50 per face. Excludes grip and parting,HOLD
+MP-061,turn,6061-T6,7.5 × 6.5 × 41,ea,1,6,0,6,ST-36,Envelope plus 0.50 per face. Excludes grip and parting,HOLD
+MP-062,turn,304 SS,9.5 × 2.5 × 2.5,ea,1,6,0,6,ST-Axle,Envelope plus 0.50 per face. Excludes grip and parting,HOLD
+MP-063,turn,304 SS,11 × 4 × 4,ea,1,6,0,6,ST-Battery-blind,Envelope plus 0.50 per face. Excludes grip and parting,HOLD
+MP-064,turn,unfilled PEEK,4.5 × 7.5 × 7.5,ea,1,6,0,6,ST-Blank,Envelope plus 0.50 per face. Excludes grip and parting,HOLD
+MP-065,turn,304 SS,6 × 4.5 × 11,ea,1,6,0,6,ST-Boot-lock,Envelope plus 0.50 per face. Excludes grip and parting,HOLD
+MP-066,turn,unfilled PEEK,3.5 × 2.5 × 5.5,ea,1,6,0,6,ST-Boot-pin,Envelope plus 0.50 per face. Excludes grip and parting,HOLD
+MP-067,turn,304 SS,4.5 × 4.5 × 3.5,ea,1,6,0,6,ST-Boot-sleeve,Envelope plus 0.50 per face. Excludes grip and parting,HOLD
+MP-068,turn,brass,7 × 6 × 6,ea,1,2,0,2,ST-Cam-bush,Envelope plus 0.50 per face. Excludes grip and parting,HOLD
+MP-069,turn,304 SS,13 × 4 × 4,ea,1,2,0,2,ST-Cam-stud,Envelope plus 0.50 per face. Excludes grip and parting,HOLD
+MP-070,turn,unfilled PEEK,4 × 4 × 4,ea,1,2,0,2,ST-Cam-tip,Envelope plus 0.50 per face. Excludes grip and parting,HOLD
+MP-071,turn,304 SS,6.5 × 12.5 × 6.5,ea,1,3,0,3,ST-Captive-M3,Envelope plus 0.50 per face. Excludes grip and parting,HOLD
+MP-072,turn,17-4 PH H900,5.5 × 2.5 × 5.5,ea,1,6,0,6,ST-D2F-insert-1.25,Envelope plus 0.50 per face. Excludes grip and parting,HOLD
+MP-073,turn,17-4 PH H900,2.5 × 5.5 × 5.5,ea,1,12,0,12,ST-D2F-insert-1.4,Envelope plus 0.50 per face. Excludes grip and parting,HOLD
+MP-074,turn,17-4 PH H900,5.5 × 3 × 5.5,ea,1,6,0,6,ST-D2F-insert-1.98,Envelope plus 0.50 per face. Excludes grip and parting,HOLD
+MP-075,turn,17-4 PH H900,5.5 × 4 × 5.5,ea,1,6,0,6,ST-D2F-insert-2.55,Envelope plus 0.50 per face. Excludes grip and parting,HOLD
+MP-076,turn,17-4 PH H900,4 × 5 × 5,ea,1,12,0,12,ST-D2F-insert-3.0,Envelope plus 0.50 per face. Excludes grip and parting,HOLD
+MP-077,turn,17-4 PH H900,4.5 × 5.5 × 5.5,ea,1,18,0,18,ST-D2F-insert-3.3,Envelope plus 0.50 per face. Excludes grip and parting,HOLD
+MP-078,turn,17-4 PH H900,5.5 × 5.5 × 5,ea,1,6,0,6,ST-D2F-insert-3.6,Envelope plus 0.50 per face. Excludes grip and parting,HOLD
+MP-079,turn,304 SS,4 × 4 × 4,ea,1,6,0,6,ST-Ear-pin,Envelope plus 0.50 per face. Excludes grip and parting,HOLD
+MP-080,turn,PPS-GF40,7 × 6.5 × 7,ea,1,3,0,3,ST-FEC-collar,Envelope plus 0.50 per face. Excludes grip and parting,HOLD
+MP-081,turn,PPS-GF40,25 × 5 × 25,ea,1,6,0,6,ST-FEC-rim,Envelope plus 0.50 per face. Excludes grip and parting,HOLD
+MP-082,turn,unfilled PEEK,4.5 × 4.5 × 11,ea,1,3,0,3,ST-Guard-pin-insert,Envelope plus 0.50 per face. Excludes grip and parting,HOLD
+MP-083,turn,304 SS,7 × 7 × 7,ea,1,3,0,3,ST-Hood-M3,Envelope plus 0.50 per face. Excludes grip and parting,HOLD
+MP-084,turn,unfilled PEEK,3 × 3 × 6.5,ea,1,3,0,3,ST-Hood-pin,Envelope plus 0.50 per face. Excludes grip and parting,HOLD
+MP-085,turn,304 SS,4.5 × 4.5 × 7,ea,1,6,0,6,ST-Inlet-lock,Envelope plus 0.50 per face. Excludes grip and parting,HOLD
+MP-086,turn,PPS-GF40,7 × 7 × 3,ea,1,12,0,12,ST-Isolate,Envelope plus 0.50 per face. Excludes grip and parting,HOLD
+MP-087,turn,PEEK,7.5 × 7.5 × 1.5,ea,1,36,0,36,ST-M25-film,Envelope plus 0.50 per face. Excludes grip and parting,HOLD
+MP-088,turn,PEEK,7.5 × 7.5 × 1.5,ea,1,6,0,6,ST-PEEK-M3,Envelope plus 0.50 per face. Excludes grip and parting,HOLD
+MP-089,turn,PEEK,9.5 × 9.5 × 5.5,ea,1,2,0,2,ST-Pilot-blank,Envelope plus 0.50 per face. Excludes grip and parting,HOLD
+MP-090,turn,knurled brass,8.5 × 8.5 × 4.5,ea,1,3,0,3,ST-Pilot-bush,Envelope plus 0.50 per face. Excludes grip and parting,HOLD
+MP-091,turn,PEEK,6.5 × 6.5 × 6.5,ea,1,3,0,3,ST-Reset-piston,Envelope plus 0.50 per face. Excludes grip and parting,HOLD
+MP-092,turn,unfilled PEEK,2.5 × 6 × 6,ea,1,6,0,6,ST-Role-stop,Envelope plus 0.50 per face. Excludes grip and parting,HOLD
+MP-093,turn,knurled brass,6.5 × 5.5 × 6.5,ea,1,3,0,3,ST-Service-insert,Envelope plus 0.50 per face. Excludes grip and parting,HOLD
+MP-094,turn,unfilled PEEK,7 × 7 × 11,ea,1,3,0,3,ST-Service-key,Envelope plus 0.50 per face. Excludes grip and parting,HOLD
+MP-095,turn,PEEK,9.5 × 9.5 × 2.5,ea,1,6,0,6,ST-Reset-cap | ST-Start-cap,Envelope plus 0.50 per face. Excludes grip and parting,HOLD
+MP-096,turn,PEEK,6.5 × 6.5 × 7,ea,1,3,0,3,ST-Start-piston,Envelope plus 0.50 per face. Excludes grip and parting,HOLD
+MP-097,turn,6061-T6,7 × 7 × 7,ea,1,12,0,12,ST-Step,Envelope plus 0.50 per face. Excludes grip and parting,HOLD
+MP-098,turn,304 SS,3 × 3 × 24.5,ea,1,6,1,7,Slide-pin,Envelope plus 0.50 per face. Excludes grip and parting,HOLD
+MP-099,turn + mill,CW614N,6.5 × 5.5 × 5.5,ea,1,24,0,24,ST-Barrel,Envelope plus 0.50 per face. Excludes grip and parting,HOLD
+MP-100,wind,302 spring,Ø0.15,mm,65.5,3,0,196.5,ST-Reset-spring,Estimated centreline plus 10 at each end,HOLD
+MP-101,wind,302 spring,Ø0.24,mm,102.5,3,0,307.5,ST-Start-spring,Estimated centreline plus 10 at each end,HOLD
+MP-102,mould,PBT V-0,To MP-102,ea,1,3,0,3,ST-Battery-shield,Installed envelope. Quote conditioned parts to drawing,HOLD
+MP-103,mould,silicone V-0 50A,To MP-103,ea,1,6,0,6,ST-Bush,Installed envelope. Quote conditioned parts to drawing,HOLD
+MP-104,mould,silicone V-0 50A,To MP-104,ea,1,6,0,6,ST-Bush,Installed envelope. Quote conditioned parts to drawing,HOLD
+MP-105,mould,dielectric silicone,To MP-105,ea,1,3,0,3,ST-C502-sleeve,Installed envelope. Quote conditioned parts to drawing,HOLD
+MP-106,mould,PPS-GF40,To MP-106,ea,1,3,0,3,ST-Cold-shield,Installed envelope. Quote conditioned parts to drawing,HOLD
+MP-107,mould,silicone V-0 50A,To MP-107,ea,1,3,0,3,ST-Comb-L,Installed envelope. Quote conditioned parts to drawing,HOLD
+MP-108,mould,silicone V-0 50A,To MP-108,ea,1,3,0,3,ST-Comb-R,Installed envelope. Quote conditioned parts to drawing,HOLD
+MP-109,mould,silicone V-0,To MP-109,ea,1,12,0,12,ST-FEC-grommet,Installed envelope. Quote conditioned parts to drawing,HOLD
+MP-110,mould,PPS-GF40,To MP-110,ea,1,3,0,3,ST-FEC-pod,Installed envelope. Quote conditioned parts to drawing,HOLD
+MP-111,mould,PPS-GF40,To MP-111,ea,1,3,0,3,ST-FEC-pod,Installed envelope. Quote conditioned parts to drawing,HOLD
+MP-112,mould,dielectric silicone,To MP-112,ea,1,6,0,6,ST-FEC-seat,Installed envelope. Quote conditioned parts to drawing,HOLD
+MP-113,mould,silicone V-0,To MP-113,ea,1,3,0,3,ST-Fan-b,Installed envelope. Quote conditioned parts to drawing,HOLD
+MP-114,mould,dielectric silicone,To MP-114,ea,1,12,0,12,ST-Flex-Eye,Installed envelope. Quote conditioned parts to drawing,HOLD
+MP-115,mould,dielectric silicone,To MP-115,ea,1,12,0,12,ST-Flex-Eye,Installed envelope. Quote conditioned parts to drawing,HOLD
+MP-116,mould,PA66 V-0,To MP-116,ea,1,3,0,3,ST-NTC-clip,Installed envelope. Quote conditioned parts to drawing,HOLD
+MP-117,mould,dielectric silicone,To MP-117,ea,1,3,0,3,ST-P2-bed,Installed envelope. Quote conditioned parts to drawing,HOLD
+MP-118,mould,PPS-GF40,To MP-118,ea,1,3,0,3,ST-Stop-guard,Installed envelope. Quote conditioned parts to drawing,HOLD
+MP-119,mould,silicone thermal dielectric,To MP-119,ea,1,6,0,6,ST-TS-radius,Installed envelope. Quote conditioned parts to drawing,HOLD
+MP-120,Make,304 SS,5 × 2.5 × 5,ea,1,24,0,24,M2 square 4 x 4 x 1.5,Envelope plus 0.50 per face. Excludes grip and parting,HOLD
+MP-121,Make,304 SS,6.5 × 9 × 6.5,ea,1,12,0,12,M3 x 8 90° d5.5,Envelope plus 0.50 per face. Excludes grip and parting,HOLD
+MP-122,Make,17-4 PH H900,4 × 12.5 × 4.5,ea,1,12,0,12,ST-D2F-stud-10.7,Envelope plus 0.50 per face. Excludes grip and parting,HOLD
+MP-123,Select,304 SS,5 × 4.5 × 4.5,ea,1,8,0,8,DIN 7991 M1.6 x 4,Envelope plus 0.50 per face. Excludes grip and parting,HOLD
+MP-124,Select,304 SS,4 × 6 × 4,ea,1,12,0,12,M1.6 x 5 d3.0,Envelope plus 0.50 per face. Excludes grip and parting,HOLD
+ST-10,laser + form,301 stainless quarter hard,76.88628 × 11.5 × 0.25,mm2,884.19222,3,0,2652.57666,C502Band,"Sum of bounding rectangles before nesting, gauge in mm",HOLD
+ST-09,laser + form,5052-H32,36.92035 × 112.5 × 1.2,mm2,4153.53938,1,0,4153.53938,Cover,"Sum of bounding rectangles before nesting, gauge in mm",HOLD
+ST-03,laser,5052-H32,124.0 × 56.2 × 1.5,mm2,6968.8,3,0,20906.4,Front,"Sum of bounding rectangles before nesting, gauge in mm",HOLD
+SB-01,Slit,301 stainless quarter hard,3.7 × 2.2 × 0.15,mm2,8.14,12,0,97.68,Lap-3.7,"Sum of bounding rectangles before nesting, gauge in mm",HOLD
+SB-02,Slit,301 stainless quarter hard,4.0 × 2.2 × 0.15,mm2,8.8,12,0,105.6,Lap-4.0,"Sum of bounding rectangles before nesting, gauge in mm",HOLD
+SF-01,Fine blank,304 SS,13.7 × 7.6 × 0.6,mm2,104.12,3,0,312.36,Latch-1,"Sum of bounding rectangles before nesting, gauge in mm",HOLD
+SF-02,Fine blank,301 stainless quarter hard,13.7 × 7.6 × 0.4,mm2,104.12,3,0,312.36,Latch-2,"Sum of bounding rectangles before nesting, gauge in mm",HOLD
+ST-02,laser + form,5052-H32,178.02035 × 199.2 × 1.2,mm2,35461.65372,3,0,106384.96116,Lid,"Sum of bounding rectangles before nesting, gauge in mm",HOLD
+ST-08,laser,5052-H32,72.2 × 25.45 × 1.2,mm2,1837.49,3,0,5512.47,Panel,"Sum of bounding rectangles before nesting, gauge in mm",HOLD
+ST-07,laser,5052-H32,77.4 × 27.8 × 2.0,mm2,2151.72,3,0,6455.16,Plate,"Sum of bounding rectangles before nesting, gauge in mm",HOLD
+ST-04,laser,5052-H32,124.0 × 84.5 × 1.5,mm2,10478,3,0,31434,Rear,"Sum of bounding rectangles before nesting, gauge in mm",HOLD
+SF-25,Slit and form,301 stainless quarter hard,68.28982 × 2.2 × 0.15,mm2,150.2376,9,0,1352.13844,ST-Band-25,"Sum of bounding rectangles before nesting, gauge in mm",HOLD
+SF-26,Slit and form,301 stainless quarter hard,75.39243 × 2.2 × 0.15,mm2,165.86335,3,0,497.59004,ST-Band-50,"Sum of bounding rectangles before nesting, gauge in mm",HOLD
+SF-27,Slit and form,301 stainless quarter hard,61.20176 × 2.2 × 0.15,mm2,134.64387,6,0,807.86323,ST-Band-FEC,"Sum of bounding rectangles before nesting, gauge in mm",HOLD
+SF-28,Slit and form,301 stainless quarter hard,75.2859 × 2.2 × 0.15,mm2,165.62898,3,0,496.88694,ST-Band-TS9414,"Sum of bounding rectangles before nesting, gauge in mm",HOLD
+SF-29,Slit and form,301 stainless quarter hard,50.69788 × 2.2 × 0.15,mm2,111.53534,3,0,334.60601,ST-Band-TS9415,"Sum of bounding rectangles before nesting, gauge in mm",HOLD
+SF-06,Fine blank,301 spring,2.83477 × 2.9 × 0.24,mm2,8.22083,6,0,49.325,ST-Blind-ring,"Sum of bounding rectangles before nesting, gauge in mm",HOLD
+SF-04,Fine blank,301 spring,3.25 × 3.14297 × 0.26,mm2,10.21465,6,0,61.28791,ST-Bootee-clip,"Sum of bounding rectangles before nesting, gauge in mm",HOLD
+SF-14,Knife,silicone foam,2.5 × 9.0 × 1.1,mm2,22.5,3,0,67.5,ST-Can-end-L,"Sum of bounding rectangles before nesting, gauge in mm",HOLD
+SF-15,Knife,silicone foam,2.5 × 9.0 × 1.15,mm2,22.5,3,0,67.5,ST-Can-end-R,"Sum of bounding rectangles before nesting, gauge in mm",HOLD
+SF-13,Knife,polyimide laminate,61.65619 × 11.7 × 0.1,mm2,721.37742,3,0,2164.13227,ST-Can-film,"Sum of bounding rectangles before nesting, gauge in mm",HOLD
+SF-16,Knife,silicone foam,1.5 × 9.0 × 0.75,mm2,13.5,12,0,162,ST-Can-side,"Sum of bounding rectangles before nesting, gauge in mm",HOLD
+SF-05,Fine blank,301 spring,5.25 × 5.07974 × 0.45,mm2,26.66863,3,0,80.0059,ST-Captive-washer,"Sum of bounding rectangles before nesting, gauge in mm",HOLD
+SF-17,Knife,silicone V-0 50A,1.2 × 3.2 × 0.75,mm2,3.84,12,2,53.76,ST-Drag,"Sum of bounding rectangles before nesting, gauge in mm",HOLD
+SF-19,Knife,dielectric silicone,2.2 × 1.3 × 0.5,mm2,2.86,3,0,8.58,ST-Edge-Shim,"Sum of bounding rectangles before nesting, gauge in mm",HOLD
+SF-11,Knife,PC V-0,19.0 × 19.0 × 0.3,mm2,361,6,0,2166,ST-FEC-liner,"Sum of bounding rectangles before nesting, gauge in mm",HOLD
+SF-12,Knife,silicone foam,23.4 × 23.4 × 1.6,mm2,547.56,6,0,3285.36,ST-FEC-seal,"Sum of bounding rectangles before nesting, gauge in mm",HOLD
+SF-07,Fine blank,301 spring,3.04324 × 3.15 × 0.2,mm2,9.58621,6,0,57.51724,ST-Inlet-ring,"Sum of bounding rectangles before nesting, gauge in mm",HOLD
+SF-08,Knife,polyimide laminate,109.0 × 172.0 × 0.25,mm2,18748,3,0,56244,ST-Liner,"Sum of bounding rectangles before nesting, gauge in mm",HOLD
+SF-09,Knife,polyimide laminate,82.0 × 59.0 × 0.25,mm2,4838,3,0,14514,ST-Liner-trunk,"Sum of bounding rectangles before nesting, gauge in mm",HOLD
+SF-20,Knife,dielectric silicone,2.8 × 9.65 × 0.14,mm2,27.02,3,0,81.06,ST-P2-film,"Sum of bounding rectangles before nesting, gauge in mm",HOLD
+ST-11,laser,5052-H32,7.2 × 25.0 × 1.6,mm2,180,3,0,540,ST-Seat,"Sum of bounding rectangles before nesting, gauge in mm",HOLD
+SF-10,Knife,PET V-0 with PSA,31.7 × 33.5 × 0.2,mm2,1061.95,3,0,3185.85,ST-Stop-ring,"Sum of bounding rectangles before nesting, gauge in mm",HOLD
+SF-18,Knife,BERGQUIST GAP PAD TGP 6000ULM,15.0 × 3.3 × 2.032,mm2,49.5,6,0,297,ST-TIM,"Sum of bounding rectangles before nesting, gauge in mm",HOLD
+SF-21,Knife,dielectric silicone,18.0 × 9.2 × 0.215,mm2,165.6,6,0,993.6,ST-TS-foil0.2,"Sum of bounding rectangles before nesting, gauge in mm",HOLD
+SF-22,Knife,dielectric silicone,9.2 × 18.0 × 0.23,mm2,165.6,9,0,1490.4,ST-TS-foil0.215,"Sum of bounding rectangles before nesting, gauge in mm",HOLD
+SF-23,Knife,dielectric silicone,18.0 × 9.2 × 0.254,mm2,165.6,3,0,496.8,ST-TS-foil0.25,"Sum of bounding rectangles before nesting, gauge in mm",HOLD
+SF-24,Knife,dielectric silicone,9.2 × 18.0 × 0.6,mm2,165.6,3,0,496.8,ST-TS-foil0.55,"Sum of bounding rectangles before nesting, gauge in mm",HOLD
+SF-03,Fine blank,304 SS,4.9 × 4.63918 × 0.4,mm2,22.73198,16,4,454.63964,ST-U3,"Sum of bounding rectangles before nesting, gauge in mm",HOLD
+ST-05,laser + form,5052-H32,131.91018 × 59.0 × 1.2,mm2,7782.70062,3,0,23348.10186,Spreader,"Sum of bounding rectangles before nesting, gauge in mm",HOLD
+ST-06,laser + form,5052-H32,86.41018 × 44.9 × 1.2,mm2,3879.81708,3,0,11639.45125,StopPan,"Sum of bounding rectangles before nesting, gauge in mm",HOLD
+ST-01,laser + form,5052-H32,235.82035 × 199.2 × 1.2,mm2,46975.41372,3,0,140926.24116,Tray,"Sum of bounding rectangles before nesting, gauge in mm",HOLD

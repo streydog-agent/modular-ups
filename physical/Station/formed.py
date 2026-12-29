@@ -44,7 +44,7 @@ def setprop(obj,k,v):
 
 
 def runout(t):
-    return 'Stock.Gauge'+str(int(round(t*10)))
+    return 'Stock.Gauge025' if t==.25 else 'Stock.Gauge'+str(int(round(t*10)))
 
 
 def feeddoc(doc):
@@ -53,13 +53,15 @@ def feeddoc(doc):
     for i,(name,value,key) in enumerate((('5052 frame','1.20 mm','Gauge12'),
                                         ('Spreaders','1.50 mm','Gauge15'),
                                         ('Holder plate','2.00 mm','Gauge20'),
-                                        ('Inner radius','1.50 mm','Radius')),2):
+                                        ('Inner radius','1.50 mm','Radius'),
+                                        ('301 band','0.25 mm','Gauge025'),
+                                        ('Wrap radius','0.80 mm','SpringRadius')),2):
         stock.set('A'+str(i),name)
         stock.set('B'+str(i),value)
         stock.setAlias('B'+str(i),key)
     stock.set('A1','METALWORK')
     stock.set('B1','HOLD')
-    stock.set('A7','Nominal only')
+    stock.set('A11','Nominal only')
     stock.set('A8','Apertures follow')
     stock.set('B8','fixed datums')
     stock.set('A9','Recheck blanks')
@@ -69,7 +71,7 @@ def feeddoc(doc):
     stock.setStyle('A1:B1','bold','add')
     stock.setBackground('A1:B1',(.12,.27,.34))
     stock.setForeground('A1:B1',(1.,1.,1.))
-    stock.setBackground('B2:B5',(.83,.94,.91))
+    stock.setBackground('B2:B7',(.83,.94,.91))
     return stock
 
 
@@ -81,6 +83,7 @@ class Native:
         self.label=item.label
         self.sheet=item.native
         self.gauge=runout(self.sheet.t)
+        self.radius='Stock.SpringRadius' if self.sheet.t==.25 else 'Stock.Radius'
         self.basis=self.sheet.basis
         self.parts=[]
         self.owned=[]
@@ -114,7 +117,7 @@ class Native:
         if axis.y<0:
             y+=run
         bits=[]
-        for label,rad in (('Outside',add('Stock.Radius',t)),('Inside','Stock.Radius')):
+        for label,rad in (('Outside',add(self.radius,t)),('Inside',self.radius)):
             obj=self.new('Part::Cylinder','Bend',label+' • '+name)
             self.position(obj,(x,y,z),(first,last,axis))
             obj.Height=run
@@ -126,7 +129,7 @@ class Native:
         self.parts.append(bend)
     def channels(self):
         t=self.gauge
-        outer=add('Stock.Radius',t)
+        outer=add(self.radius,t)
         z=self.sheet.z0
         s=self.sheet.up
         def dz(a):

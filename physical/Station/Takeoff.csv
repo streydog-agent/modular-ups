@@ -1,0 +1,778 @@
+Assembly,Instance,Part,QtyStationKit,QtyLoadDock,Unit,Source,Placed,Process,Stock,Volume_mm3,OrderKey,Note,State
+Station,SenseBolt0,DIN 7991 M2 x 6,3,0,ea,DIN 7991 A2,3,Buy,304 SS,23.8256,DIN 7991 M2 x 6,,HOLD
+Station,SenseBolt1,DIN 7991 M2 x 6,3,0,ea,DIN 7991 A2,3,Buy,304 SS,23.8256,DIN 7991 M2 x 6,,HOLD
+Station,Doubler,ST-Seat,3,0,ea,Frame,3,laser,5052-H32,265.3805,ST-Seat,"Spot weld, drill and thread with tray.",HOLD
+Station,ClampL88_5,DIN 7991 M2 x 5,3,0,ea,DIN 7991 A2,3,Buy,304 SS,20.684,DIN 7991 M2 x 5,,HOLD
+Station,ClampL98_0,DIN 7991 M2 x 5,3,0,ea,DIN 7991 A2,3,Buy,304 SS,20.684,DIN 7991 M2 x 5,,HOLD
+Station,ClampL105_0,DIN 7991 M2 x 5,3,0,ea,DIN 7991 A2,3,Buy,304 SS,20.684,DIN 7991 M2 x 5,,HOLD
+Station,ClampL159_5,DIN 7991 M2 x 5,3,0,ea,DIN 7991 A2,3,Buy,304 SS,20.684,DIN 7991 M2 x 5,,HOLD
+Station,ClampR88_5,DIN 7991 M2 x 5,3,0,ea,DIN 7991 A2,3,Buy,304 SS,20.684,DIN 7991 M2 x 5,,HOLD
+Station,ClampR98_0,DIN 7991 M2 x 5,3,0,ea,DIN 7991 A2,3,Buy,304 SS,20.684,DIN 7991 M2 x 5,,HOLD
+Station,ClampR105_0,DIN 7991 M2 x 5,3,0,ea,DIN 7991 A2,3,Buy,304 SS,20.684,DIN 7991 M2 x 5,,HOLD
+Station,ClampR159_5,DIN 7991 M2 x 5,3,0,ea,DIN 7991 A2,3,Buy,304 SS,20.684,DIN 7991 M2 x 5,,HOLD
+Station,AFrFloorBolt,DIN 7991 M2 x 4,3,0,ea,DIN 7991 A2,3,Buy,304 SS,17.5424,DIN 7991 M2 x 4,,HOLD
+Station,AFrSupport,ST-Step,3,0,ea,Frame,3,turn,6061-T6,134.7497,ST-Step,,HOLD
+Station,AFrFilmB,ST-M25-film,3,0,ea,Frame,3,turn,PEEK,6.4038,ST-M25-film,,HOLD
+Station,AFrFilmF,ST-M25-film,3,0,ea,Frame,3,turn,PEEK,6.4038,ST-M25-film,,HOLD
+Station,AFrPillar,ST-36,3,0,ea,Frame,3,turn,6061-T6,892.0063,ST-36,,HOLD
+Station,AFrNearShim,ST-Isolate,3,0,ea,Frame,3,turn,PPS-GF40,44.6695,ST-Isolate,,HOLD
+Station,AFrNearFilm,ST-M25-film,3,0,ea,Frame,3,turn,PEEK,6.4038,ST-M25-film,,HOLD
+Station,AFrNearScrew,M2.5 x 12,3,0,ea,Accu 6487 SFE-M2-5-12-A2,3,Buy,304 SS,83.1577,M2.5 x 12,,HOLD
+Station,AFrFarShim,ST-Isolate,3,0,ea,Frame,3,turn,PPS-GF40,44.6695,ST-Isolate,,HOLD
+Station,AFrFarFilm,ST-M25-film,3,0,ea,Frame,3,turn,PEEK,6.4038,ST-M25-film,,HOLD
+Station,AFrFarScrew,M2.5 x 6,3,0,ea,Accu 6484 SFE-M2-5-6-A2,3,Buy,304 SS,53.7053,M2.5 x 6,,HOLD
+Station,AFrBeam,ST-Beam,3,0,ea,Frame,3,machine,6061-T6,1680.2868,ST-Beam,,HOLD
+Station,AReFloorBolt,DIN 7991 M2 x 4,3,0,ea,DIN 7991 A2,3,Buy,304 SS,17.5424,DIN 7991 M2 x 4,,HOLD
+Station,AReSupport,ST-Step,3,0,ea,Frame,3,turn,6061-T6,134.7497,ST-Step,,HOLD
+Station,AReFilmB,ST-M25-film,3,0,ea,Frame,3,turn,PEEK,6.4038,ST-M25-film,,HOLD
+Station,AReFilmF,ST-M25-film,3,0,ea,Frame,3,turn,PEEK,6.4038,ST-M25-film,,HOLD
+Station,ARePillar,ST-36,3,0,ea,Frame,3,turn,6061-T6,892.0063,ST-36,,HOLD
+Station,AReNearShim,ST-Isolate,3,0,ea,Frame,3,turn,PPS-GF40,44.6695,ST-Isolate,,HOLD
+Station,AReNearFilm,ST-M25-film,3,0,ea,Frame,3,turn,PEEK,6.4038,ST-M25-film,,HOLD
+Station,AReNearScrew,M2.5 x 12,3,0,ea,Accu 6487 SFE-M2-5-12-A2,3,Buy,304 SS,83.1577,M2.5 x 12,,HOLD
+Station,AReFarShim,ST-Isolate,3,0,ea,Frame,3,turn,PPS-GF40,44.6695,ST-Isolate,,HOLD
+Station,AReFarFilm,ST-M25-film,3,0,ea,Frame,3,turn,PEEK,6.4038,ST-M25-film,,HOLD
+Station,AReFarScrew,M2.5 x 6,3,0,ea,Accu 6484 SFE-M2-5-6-A2,3,Buy,304 SS,53.7053,M2.5 x 6,,HOLD
+Station,AReBeam,ST-Beam,3,0,ea,Frame,3,machine,6061-T6,1680.2868,ST-Beam,,HOLD
+Station,BFrFloorBolt,DIN 7991 M2 x 4,3,0,ea,DIN 7991 A2,3,Buy,304 SS,17.5424,DIN 7991 M2 x 4,,HOLD
+Station,BFrSupport,ST-Step,3,0,ea,Frame,3,turn,6061-T6,134.7497,ST-Step,,HOLD
+Station,BFrFilmB,ST-M25-film,3,0,ea,Frame,3,turn,PEEK,6.4038,ST-M25-film,,HOLD
+Station,BFrFilmF,ST-M25-film,3,0,ea,Frame,3,turn,PEEK,6.4038,ST-M25-film,,HOLD
+Station,BFrCap,M2.5 x 4,3,0,ea,Accu 6482 SFE-M2-5-4-A2,3,Buy,304 SS,43.8878,M2.5 x 4,,HOLD
+Station,BReFloorBolt,DIN 7991 M2 x 4,3,0,ea,DIN 7991 A2,3,Buy,304 SS,17.5424,DIN 7991 M2 x 4,,HOLD
+Station,BReSupport,ST-Step,3,0,ea,Frame,3,turn,6061-T6,134.7497,ST-Step,,HOLD
+Station,BReFilmB,ST-M25-film,3,0,ea,Frame,3,turn,PEEK,6.4038,ST-M25-film,,HOLD
+Station,BReFilmF,ST-M25-film,3,0,ea,Frame,3,turn,PEEK,6.4038,ST-M25-film,,HOLD
+Station,BReCap,M2.5 x 4,3,0,ea,Accu 6482 SFE-M2-5-4-A2,3,Buy,304 SS,43.8878,M2.5 x 4,,HOLD
+Station,U9652_1Washer,ST-PEEK-M3,3,0,ea,Frame,3,turn,PEEK,10.5764,ST-PEEK-M3,,HOLD
+Station,U9652_1Bolt,DIN 7984 M3 x 6,3,0,ea,DIN 7984 A2,3,Buy,304 SS,85.2516,DIN 7984 M3 x 6,,HOLD
+Station,U9652_2Washer,ST-PEEK-M3,3,0,ea,Frame,3,turn,PEEK,10.5764,ST-PEEK-M3,,HOLD
+Station,U9652_2Bolt,DIN 7984 M3 x 6,3,0,ea,DIN 7984 A2,3,Buy,304 SS,85.2516,DIN 7984 M3 x 6,,HOLD
+Station,FloorBond,ST-Bond,3,0,site,Frame,3,meter,LOCTITE EA 9497,483.8,ST-Bond,,HOLD
+Station,WallBond,ST-Bond-side,3,0,site,Frame,3,meter,LOCTITE EA 9497,273.5152,ST-Bond-side,,HOLD
+Station,Spreader,Spreader,3,0,ea,Frame,3,laser + form,5052-H32,9321.3287,Spreader,,HOLD
+Station,Pad1Seat,ST-Bond-bar,3,0,site,Frame,3,meter,LOCTITE EA 9497,5.661,ST-Bond-bar,,HOLD
+Station,Pad1Bar,ST-Shoe,3,0,ea,Frame,3,machine,6061-T6,164.169,ST-Shoe,Seat with 0.10 bond at spreader. No copper contact.,HOLD
+Station,Pad1Film,ST-TIM,3,0,ea,Frame,3,Knife,BERGQUIST GAP PAD TGP 6000ULM,74.25,ST-TIM,"2.032 free, 1.50 nominal at finished board. Verify actual compression and isolation.",HOLD
+Station,Pad2Seat,ST-Bond-bar,3,0,site,Frame,3,meter,LOCTITE EA 9497,5.661,ST-Bond-bar,,HOLD
+Station,Pad2Bar,ST-Shoe,3,0,ea,Frame,3,machine,6061-T6,164.169,ST-Shoe,Seat with 0.10 bond at spreader. No copper contact.,HOLD
+Station,Pad2Film,ST-TIM,3,0,ea,Frame,3,Knife,BERGQUIST GAP PAD TGP 6000ULM,74.25,ST-TIM,"2.032 free, 1.50 nominal at finished board. Verify actual compression and isolation.",HOLD
+Station,FloorFilm,ST-Liner,3,0,ea,Frame,3,Knife,polyimide laminate,3423.1153,ST-Liner,,HOLD
+Station,HotFilm,ST-Liner-trunk,3,0,ea,Frame,3,Knife,polyimide laminate,1178.7,ST-Liner-trunk,,HOLD
+Station,CombBolt0,DIN 7991 M2 x 6,3,0,ea,DIN 7991 A2,3,Buy,304 SS,23.8256,DIN 7991 M2 x 6,,HOLD
+Station,CombBolt1,DIN 7991 M2 x 6,3,0,ea,DIN 7991 A2,3,Buy,304 SS,23.8256,DIN 7991 M2 x 6,,HOLD
+Station,CombRail,ST-Comb,3,0,ea,Frame,3,machine,6061-T6,4325.5315,ST-Comb,,HOLD
+Station,CombL,ST-Comb-L,3,0,ea,Frame,3,mould,silicone V-0 50A,2024.807,ST-Comb-L,Zero inferred clamp force. Match insert to measured harness.,HOLD
+Station,CombR,ST-Comb-R,3,0,ea,Frame,3,mould,silicone V-0 50A,2024.807,ST-Comb-R,Zero inferred clamp force. Match insert to measured harness.,HOLD
+Station,Force0Bush0,ST-Bush,3,0,ea,Frame,3,mould,silicone V-0 50A,43.3955,ST-Bush,Installed Ø3.4544. Select free bore to wire lot.,HOLD
+Station,Force0Bush1,ST-Bush,3,0,ea,Frame,3,mould,silicone V-0 50A,43.3955,ST-Bush,Installed Ø3.4544. Select free bore to wire lot.,HOLD
+Station,Force1Bush0,ST-Bush,3,0,ea,Frame,3,mould,silicone V-0 50A,43.3955,ST-Bush,Installed Ø3.4544. Select free bore to wire lot.,HOLD
+Station,Force1Bush1,ST-Bush,3,0,ea,Frame,3,mould,silicone V-0 50A,43.3955,ST-Bush,Installed Ø3.4544. Select free bore to wire lot.,HOLD
+Station,BootStrap0,DIN 7991 M2 x 16,3,0,ea,DIN 7991 A2,3,Buy,304 SS,55.2415,DIN 7991 M2 x 16,,HOLD
+Station,BootStrap1,DIN 7991 M2 x 16,3,0,ea,DIN 7991 A2,3,Buy,304 SS,55.2415,DIN 7991 M2 x 16,,HOLD
+Station,StrainPressure,ST-Pressure,3,0,ea,Frame,3,machine,PPS-GF40,613.7818,ST-Pressure,,HOLD
+Station,StrainSaddle,ST-Saddle,3,0,ea,Frame,3,machine,PPS-GF40,1124.2172,ST-Saddle,,HOLD
+Station,L501Mount1,ST-Winding-key,3,0,site,Frame,3,meter,LOCTITE EA E-60HP,3.6588,ST-Winding-key,"Keep within NPTH. Unsoldered pin, no flash on copper or mask.",HOLD
+Station,L501Mount2,ST-Winding-key,3,0,site,Frame,3,meter,LOCTITE EA E-60HP,3.6588,ST-Winding-key,"Keep within NPTH. Unsoldered pin, no flash on copper or mask.",HOLD
+Station,L501Mount3,ST-Winding-key,3,0,site,Frame,3,meter,LOCTITE EA E-60HP,3.6588,ST-Winding-key,"Keep within NPTH. Unsoldered pin, no flash on copper or mask.",HOLD
+Station,L501Mount4,ST-Winding-key,3,0,site,Frame,3,meter,LOCTITE EA E-60HP,3.6588,ST-Winding-key,"Keep within NPTH. Unsoldered pin, no flash on copper or mask.",HOLD
+Station,L502Mount1,ST-Winding-key,3,0,site,Frame,3,meter,LOCTITE EA E-60HP,3.6588,ST-Winding-key,"Keep within NPTH. Unsoldered pin, no flash on copper or mask.",HOLD
+Station,L502Mount2,ST-Winding-key,3,0,site,Frame,3,meter,LOCTITE EA E-60HP,3.6588,ST-Winding-key,"Keep within NPTH. Unsoldered pin, no flash on copper or mask.",HOLD
+Station,L502Mount3,ST-Winding-key,3,0,site,Frame,3,meter,LOCTITE EA E-60HP,3.6588,ST-Winding-key,"Keep within NPTH. Unsoldered pin, no flash on copper or mask.",HOLD
+Station,L502Mount4,ST-Winding-key,3,0,site,Frame,3,meter,LOCTITE EA E-60HP,3.6588,ST-Winding-key,"Keep within NPTH. Unsoldered pin, no flash on copper or mask.",HOLD
+Station,C502Band,C502Band,3,0,ea,Frame,3,laser + form,301 stainless quarter hard,221.4093,C502Band,,HOLD
+Station,C502Socket,ST-Can-buckle,3,0,ea,Frame,3,machine,PEEK-GF30,649.8322,ST-Can-buckle,M2 × 0.4. Two isolated hooks. Load tongues from top before can.,HOLD
+Station,C502Stake0,ST-Can-bond,3,0,site,Frame,3,meter,LOCTITE EA E-60HP,3.893,ST-Can-bond,,HOLD
+Station,C502Stake1,ST-Can-bond,3,0,site,Frame,3,meter,LOCTITE EA E-60HP,3.893,ST-Can-bond,,HOLD
+Station,C502Barrier,ST-Can-film,3,0,ea,Frame,3,Knife,polyimide laminate,72.1377,ST-Can-film,100 µm total installed. Keep .10 edge overhang top and bottom.,HOLD
+Station,C502Pad0,ST-Can-end-L,3,0,ea,Frame,3,Knife,silicone foam,19.125,ST-Can-end-L,"Dry gauge at measured case dimensions. Test squeeze, movement and dielectric.",HOLD
+Station,C502Pad1,ST-Can-end-R,3,0,ea,Frame,3,Knife,silicone foam,20.25,ST-Can-end-R,"Dry gauge at measured case dimensions. Test squeeze, movement and dielectric.",HOLD
+Station,C502Pad2,ST-Can-side,3,0,ea,Frame,3,Knife,silicone foam,7.425,ST-Can-side,"Dry gauge at measured case dimensions. Test squeeze, movement and dielectric.",HOLD
+Station,C502Pad4,ST-Can-side,3,0,ea,Frame,3,Knife,silicone foam,7.425,ST-Can-side,"Dry gauge at measured case dimensions. Test squeeze, movement and dielectric.",HOLD
+Station,C502Pad3,ST-Can-side,3,0,ea,Frame,3,Knife,silicone foam,7.425,ST-Can-side,"Dry gauge at measured case dimensions. Test squeeze, movement and dielectric.",HOLD
+Station,C502Pad5,ST-Can-side,3,0,ea,Frame,3,Knife,silicone foam,7.425,ST-Can-side,"Dry gauge at measured case dimensions. Test squeeze, movement and dielectric.",HOLD
+Station,CanSide0,DIN 7991 M2 x 6,3,0,ea,DIN 7991 A2,3,Buy,304 SS,23.8256,DIN 7991 M2 x 6,,HOLD
+Station,CanSide1,DIN 7991 M2 x 6,3,0,ea,DIN 7991 A2,3,Buy,304 SS,23.8256,DIN 7991 M2 x 6,,HOLD
+Station,FrontLFace0,DIN 7991 M2 x 6,3,0,ea,DIN 7991 A2,3,Buy,304 SS,23.8256,DIN 7991 M2 x 6,,HOLD
+Station,FrontLFace1,DIN 7991 M2 x 6,3,0,ea,DIN 7991 A2,3,Buy,304 SS,23.8256,DIN 7991 M2 x 6,,HOLD
+Station,FrontLSide0,DIN 7991 M2 x 5,3,0,ea,DIN 7991 A2,3,Buy,304 SS,20.684,DIN 7991 M2 x 5,,HOLD
+Station,FrontLSide1,DIN 7991 M2 x 5,3,0,ea,DIN 7991 A2,3,Buy,304 SS,20.684,DIN 7991 M2 x 5,,HOLD
+Station,FrontLPost,ST-FrontLPost,3,0,ea,Frame,3,machine,6061-T6,1648.6832,ST-FrontLPost,,HOLD
+Station,FrontRFace0,DIN 7991 M2 x 6,3,0,ea,DIN 7991 A2,3,Buy,304 SS,23.8256,DIN 7991 M2 x 6,,HOLD
+Station,FrontRFace1,DIN 7991 M2 x 6,3,0,ea,DIN 7991 A2,3,Buy,304 SS,23.8256,DIN 7991 M2 x 6,,HOLD
+Station,FrontRSide0,DIN 7991 M2 x 5,3,0,ea,DIN 7991 A2,3,Buy,304 SS,20.684,DIN 7991 M2 x 5,,HOLD
+Station,FrontRSide1,DIN 7991 M2 x 5,3,0,ea,DIN 7991 A2,3,Buy,304 SS,20.684,DIN 7991 M2 x 5,,HOLD
+Station,FrontRPost,ST-FrontRPost,3,0,ea,Frame,3,machine,6061-T6,1012.1683,ST-FrontRPost,,HOLD
+Station,BackLFace0,DIN 7991 M2 x 6,3,0,ea,DIN 7991 A2,3,Buy,304 SS,23.8256,DIN 7991 M2 x 6,,HOLD
+Station,BackLFace1,DIN 7991 M2 x 6,3,0,ea,DIN 7991 A2,3,Buy,304 SS,23.8256,DIN 7991 M2 x 6,,HOLD
+Station,BackLFace2,DIN 7991 M2 x 6,3,0,ea,DIN 7991 A2,3,Buy,304 SS,23.8256,DIN 7991 M2 x 6,,HOLD
+Station,BackLSide0,DIN 7991 M2 x 5,3,0,ea,DIN 7991 A2,3,Buy,304 SS,20.684,DIN 7991 M2 x 5,,HOLD
+Station,BackLSide1,DIN 7991 M2 x 5,3,0,ea,DIN 7991 A2,3,Buy,304 SS,20.684,DIN 7991 M2 x 5,,HOLD
+Station,BackLSide2,DIN 7991 M2 x 5,3,0,ea,DIN 7991 A2,3,Buy,304 SS,20.684,DIN 7991 M2 x 5,,HOLD
+Station,BackLPost,ST-BackLPost,3,0,ea,Frame,3,machine,6061-T6,2521.8808,ST-BackLPost,,HOLD
+Station,BackRFace0,DIN 7991 M2 x 6,3,0,ea,DIN 7991 A2,3,Buy,304 SS,23.8256,DIN 7991 M2 x 6,,HOLD
+Station,BackRFace1,DIN 7991 M2 x 6,3,0,ea,DIN 7991 A2,3,Buy,304 SS,23.8256,DIN 7991 M2 x 6,,HOLD
+Station,BackRFace2,DIN 7991 M2 x 6,3,0,ea,DIN 7991 A2,3,Buy,304 SS,23.8256,DIN 7991 M2 x 6,,HOLD
+Station,BackRSide0,DIN 7991 M2 x 5,3,0,ea,DIN 7991 A2,3,Buy,304 SS,20.684,DIN 7991 M2 x 5,,HOLD
+Station,BackRSide1,DIN 7991 M2 x 5,3,0,ea,DIN 7991 A2,3,Buy,304 SS,20.684,DIN 7991 M2 x 5,,HOLD
+Station,BackRSide2,DIN 7991 M2 x 5,3,0,ea,DIN 7991 A2,3,Buy,304 SS,20.684,DIN 7991 M2 x 5,,HOLD
+Station,BackRPost,ST-BackRPost,3,0,ea,Frame,3,machine,6061-T6,2521.8808,ST-BackRPost,,HOLD
+Station,FanBolt0,M3 x 8 90° d5.5,3,0,ea,Reduced head 304 precision screw,3,Make,304 SS,66.5172,M3 x 8 90° d5.5,,HOLD
+Station,FanNut0,DIN 934 M3,3,0,ea,DIN 934 A2,3,Buy,304 SS,45.9088,DIN 934 M3,,HOLD
+Station,FanBolt1,M3 x 8 90° d5.5,3,0,ea,Reduced head 304 precision screw,3,Make,304 SS,66.5172,M3 x 8 90° d5.5,,HOLD
+Station,FanNut1,DIN 934 M3,3,0,ea,DIN 934 A2,3,Buy,304 SS,45.9088,DIN 934 M3,,HOLD
+Station,FanBolt2,M3 x 8 90° d5.5,3,0,ea,Reduced head 304 precision screw,3,Make,304 SS,66.5172,M3 x 8 90° d5.5,,HOLD
+Station,FanNut2,DIN 934 M3,3,0,ea,DIN 934 A2,3,Buy,304 SS,45.9088,DIN 934 M3,,HOLD
+Station,FanBolt3,M3 x 8 90° d5.5,3,0,ea,Reduced head 304 precision screw,3,Make,304 SS,66.5172,M3 x 8 90° d5.5,,HOLD
+Station,FanNut3,DIN 934 M3,3,0,ea,DIN 934 A2,3,Buy,304 SS,45.9088,DIN 934 M3,,HOLD
+Station,B1401,9GA0412P6G001,3,0,ea,San Ace 40GA p29,3,supplier,UL fan resin,5558.0802,9GA0412P6G001,,HOLD
+Station,B1401Impeller,Included with B1401,0,0,ea,Cooling,3,Included,UL fan resin,4812.2196,,Rotor and vanes are clearance geometry. Do not infer flow from CAD.,HOLD
+Station,R414,RH02522R00FE02,3,0,ea,Vishay RH/NH 30201 p2,3,supplier,anodised aluminium,4800.553,RH02522R00FE02,,HOLD
+Station,R414Fill,Included with R414,0,0,ea,Frame,3,Included,potting,878.5016,,,HOLD
+Station,R414Lug1,Included with R414,0,0,ea,Frame,3,Included,tinned copper,22.1707,,,HOLD
+Station,R414Hood1,ST-Flex-Eye,3,0,ea,Frame,3,mould,dielectric silicone,56.955,ST-Flex-Eye,,HOLD
+Station,R414Bolt1,M2 x 5.1 trim,3,0,ea,DIN 7991 A2 x6,3,Shorten,304 SS,20.9982,M2 x 5.1 trim,,HOLD
+Station,R414Nut1,M2 square 4 x 4 x 1.5,3,0,ea,304 square bar,3,Make,304 SS,19.2876,M2 square 4 x 4 x 1.5,,HOLD
+Station,R414Lug2,Included with R414,0,0,ea,Frame,3,Included,tinned copper,22.1707,,,HOLD
+Station,R414Hood2,ST-Flex-Eye,3,0,ea,Frame,3,mould,dielectric silicone,56.9552,ST-Flex-Eye,,HOLD
+Station,R414Bolt2,M2 x 5.1 trim,3,0,ea,DIN 7991 A2 x6,3,Shorten,304 SS,20.9982,M2 x 5.1 trim,,HOLD
+Station,R414Nut2,M2 square 4 x 4 x 1.5,3,0,ea,304 square bar,3,Make,304 SS,19.2876,M2 square 4 x 4 x 1.5,,HOLD
+Station,TS414,F20A08005ACFA06E,3,0,ea,Cantherm G410 ACFA,3,supplier,PPS + insert,640.88,F20A08005ACFA06E,,HOLD
+Station,TS414Shoe,ST-TS-shoe2.45,3,0,ea,Frame,3,machine,unfilled PEEK,53.0994,ST-TS-shoe2.45,,HOLD
+Station,TS414Film,ST-TS-foil0.215,3,0,ea,Frame,3,Knife,dielectric silicone,34.6102,ST-TS-foil0.215,,HOLD
+Station,R414Band,ST-Band-25,3,0,ea,Frame,3,Slit and form,301 stainless quarter hard,23.8839,ST-Band-25,2.20 wide by .15 strip. Lap 4. Tension and weld qualification open.,HOLD
+Station,R415,RH0505R600FE02,3,0,ea,Vishay RH/NH 30201 p2,3,supplier,anodised aluminium,11873.6862,RH0505R600FE02,,HOLD
+Station,R415Fill,Included with R415,0,0,ea,Frame,3,Included,potting,1628.3387,,,HOLD
+Station,R415Lug1,Included with R415,0,0,ea,Frame,3,Included,tinned copper,20.4703,,,HOLD
+Station,R415Hood1,ST-Flex-Eye,3,0,ea,Frame,3,mould,dielectric silicone,56.955,ST-Flex-Eye,,HOLD
+Station,R415Bolt1,M2 x 5.45 trim,3,0,ea,DIN 7991 A2 x6,3,Shorten,304 SS,22.0977,M2 x 5.45 trim,,HOLD
+Station,R415Nut1,M2 square 4 x 4 x 1.5,3,0,ea,304 square bar,3,Make,304 SS,19.2876,M2 square 4 x 4 x 1.5,,HOLD
+Station,R415Lug2,Included with R415,0,0,ea,Frame,3,Included,tinned copper,20.4703,,,HOLD
+Station,R415Hood2,ST-Flex-Eye,3,0,ea,Frame,3,mould,dielectric silicone,56.9552,ST-Flex-Eye,,HOLD
+Station,R415Bolt2,M2 x 5.45 trim,3,0,ea,DIN 7991 A2 x6,3,Shorten,304 SS,22.0977,M2 x 5.45 trim,,HOLD
+Station,R415Nut2,M2 square 4 x 4 x 1.5,3,0,ea,304 square bar,3,Make,304 SS,19.2876,M2 square 4 x 4 x 1.5,,HOLD
+Station,TS415,F20A08005ACFA06E,3,0,ea,Cantherm G410 ACFA,3,supplier,PPS + insert,640.88,F20A08005ACFA06E,,HOLD
+Station,TS415Shoe,ST-TS-shoe2.45,3,0,ea,Frame,3,machine,unfilled PEEK,53.0994,ST-TS-shoe2.45,,HOLD
+Station,TS415Film,ST-TS-foil0.2,3,0,ea,Frame,3,Knife,dielectric silicone,32.1955,ST-TS-foil0.2,,HOLD
+Station,R415Band,ST-Band-50,3,0,ea,Frame,3,Slit and form,301 stainless quarter hard,26.2278,ST-Band-50,2.20 wide by .15 strip. Lap 4. Tension and weld qualification open.,HOLD
+Station,R503,RH02582R00FE02,3,0,ea,Vishay RH/NH 30201 p2,3,supplier,anodised aluminium,4800.553,RH02582R00FE02,,HOLD
+Station,R503Fill,Included with R503,0,0,ea,Frame,3,Included,potting,878.5016,,,HOLD
+Station,R503Lug1,Included with R503,0,0,ea,Frame,3,Included,tinned copper,22.1707,,,HOLD
+Station,R503Hood1,ST-Flex-Eye,3,0,ea,Frame,3,mould,dielectric silicone,56.955,ST-Flex-Eye,,HOLD
+Station,R503Bolt1,M2 x 5.1 trim,3,0,ea,DIN 7991 A2 x6,3,Shorten,304 SS,20.9982,M2 x 5.1 trim,,HOLD
+Station,R503Nut1,M2 square 4 x 4 x 1.5,3,0,ea,304 square bar,3,Make,304 SS,19.2876,M2 square 4 x 4 x 1.5,,HOLD
+Station,R503Lug2,Included with R503,0,0,ea,Frame,3,Included,tinned copper,22.1707,,,HOLD
+Station,R503Hood2,ST-Flex-Eye,3,0,ea,Frame,3,mould,dielectric silicone,56.9552,ST-Flex-Eye,,HOLD
+Station,R503Bolt2,M2 x 5.1 trim,3,0,ea,DIN 7991 A2 x6,3,Shorten,304 SS,20.9982,M2 x 5.1 trim,,HOLD
+Station,R503Nut2,M2 square 4 x 4 x 1.5,3,0,ea,304 square bar,3,Make,304 SS,19.2876,M2 square 4 x 4 x 1.5,,HOLD
+Station,TS503,F20A08005ACFA06E,3,0,ea,Cantherm G410 ACFA,3,supplier,PPS + insert,640.88,F20A08005ACFA06E,,HOLD
+Station,TS503Shoe,ST-TS-shoe2.45,3,0,ea,Frame,3,machine,unfilled PEEK,53.0994,ST-TS-shoe2.45,,HOLD
+Station,TS503Film,ST-TS-foil0.215,3,0,ea,Frame,3,Knife,dielectric silicone,34.6102,ST-TS-foil0.215,,HOLD
+Station,R503Band,ST-Band-25,3,0,ea,Frame,3,Slit and form,301 stainless quarter hard,23.8839,ST-Band-25,2.20 wide by .15 strip. Lap 4. Tension and weld qualification open.,HOLD
+Station,R504,RH02582R00FE02,3,0,ea,Vishay RH/NH 30201 p2,3,supplier,anodised aluminium,4800.553,RH02582R00FE02,,HOLD
+Station,R504Fill,Included with R504,0,0,ea,Frame,3,Included,potting,878.5016,,,HOLD
+Station,R504Lug1,Included with R504,0,0,ea,Frame,3,Included,tinned copper,22.1707,,,HOLD
+Station,R504Hood1,ST-Flex-Eye,3,0,ea,Frame,3,mould,dielectric silicone,56.955,ST-Flex-Eye,,HOLD
+Station,R504Bolt1,M2 x 5.1 trim,3,0,ea,DIN 7991 A2 x6,3,Shorten,304 SS,20.9982,M2 x 5.1 trim,,HOLD
+Station,R504Nut1,M2 square 4 x 4 x 1.5,3,0,ea,304 square bar,3,Make,304 SS,19.2876,M2 square 4 x 4 x 1.5,,HOLD
+Station,R504Lug2,Included with R504,0,0,ea,Frame,3,Included,tinned copper,22.1707,,,HOLD
+Station,R504Hood2,ST-Flex-Eye,3,0,ea,Frame,3,mould,dielectric silicone,56.9552,ST-Flex-Eye,,HOLD
+Station,R504Bolt2,M2 x 5.1 trim,3,0,ea,DIN 7991 A2 x6,3,Shorten,304 SS,20.9982,M2 x 5.1 trim,,HOLD
+Station,R504Nut2,M2 square 4 x 4 x 1.5,3,0,ea,304 square bar,3,Make,304 SS,19.2876,M2 square 4 x 4 x 1.5,,HOLD
+Station,TS504,F20A08005ACFA06E,3,0,ea,Cantherm G410 ACFA,3,supplier,PPS + insert,640.88,F20A08005ACFA06E,,HOLD
+Station,TS504Shoe,ST-TS-shoe2.45,3,0,ea,Frame,3,machine,unfilled PEEK,53.0994,ST-TS-shoe2.45,,HOLD
+Station,TS504Film,ST-TS-foil0.215,3,0,ea,Frame,3,Knife,dielectric silicone,34.6102,ST-TS-foil0.215,,HOLD
+Station,R504Band,ST-Band-25,3,0,ea,Frame,3,Slit and form,301 stainless quarter hard,23.8839,ST-Band-25,2.20 wide by .15 strip. Lap 4. Tension and weld qualification open.,HOLD
+Station,TS9413,F20A08005ACFA06E,3,0,ea,Cantherm G410 ACFA,3,supplier,PPS + insert,640.88,F20A08005ACFA06E,,HOLD
+Station,TS9413Shoe,ST-TS-shoe2.45,3,0,ea,Frame,3,machine,unfilled PEEK,53.0994,ST-TS-shoe2.45,,HOLD
+Station,TS9413Film,ST-TS-foil0.25,3,0,ea,Frame,3,Knife,dielectric silicone,40.2444,ST-TS-foil0.25,,HOLD
+Station,TS9413Yoke,ST-Edge-Yoke,3,0,ea,Frame,3,machine,PEEK-GF30,314.3393,ST-Edge-Yoke,,HOLD
+Station,TS9413Spring,ST-Edge-Shim,3,0,ea,Frame,3,Knife,dielectric silicone,1.001,ST-Edge-Shim,0.35 installed. Grade under instrumented load.,HOLD
+Station,TS9415,F20A08005ACFA06E,3,0,ea,Cantherm G410 ACFA,3,supplier,PPS + insert,640.88,F20A08005ACFA06E,,HOLD
+Station,TS9415Shoe,ST-TS-shoe2.45,3,0,ea,Frame,3,machine,unfilled PEEK,53.0994,ST-TS-shoe2.45,,HOLD
+Station,TS9415Film,ST-TS-foil0.2,3,0,ea,Frame,3,Knife,dielectric silicone,32.1955,ST-TS-foil0.2,,HOLD
+Station,TS9415Band,ST-Band-TS9415,3,0,ea,Frame,3,Slit and form,301 stainless quarter hard,17.9762,ST-Band-TS9415,2.20 x .15 formed. Verify clamp force and lap seam heat.,HOLD
+Station,TS9415Back,ST-P2-bed,3,0,ea,Frame,3,mould,dielectric silicone,18.36,ST-P2-bed,Grade to installed bottom rib. Bond to cradle before closing rear keeper.,HOLD
+Station,TS9415Strip,ST-P2-film,3,0,ea,Frame,3,Knife,dielectric silicone,3.3775,ST-P2-film,Match thickness to strap before setting tension.,HOLD
+Station,TS9414,F20A08005ACFA06E,3,0,ea,Cantherm G410 ACFA,3,supplier,PPS + insert,640.88,F20A08005ACFA06E,,HOLD
+Station,TS9414Shoe,ST-TS-shoe2.45,3,0,ea,Frame,3,machine,unfilled PEEK,53.0994,ST-TS-shoe2.45,,HOLD
+Station,TS9414Film,ST-TS-foil0.55,3,0,ea,Frame,3,Knife,dielectric silicone,88.5376,ST-TS-foil0.55,,HOLD
+Station,TS9414Band,ST-Band-TS9414,3,0,ea,Frame,3,Slit and form,301 stainless quarter hard,26.0972,ST-Band-TS9414,2.20 x .15 formed. Verify clamp force and lap seam heat.,HOLD
+Station,C502Sleeve,ST-C502-sleeve,3,0,ea,Frame,3,mould,dielectric silicone,305.4223,ST-C502-sleeve,Match to measured package. No vent coverage.,HOLD
+Station,RT1401,NTCLE100E3103JB0,3,0,ea,Vishay 29049 p2,3,supplier,epoxy,63.9551,NTCLE100E3103JB0,,HOLD
+Station,InletClip,ST-NTC-clip,3,0,ea,Frame,3,mould,PA66 V-0,355.06,ST-NTC-clip,Retain behind front grille. Characterise clip bias and self-heating.,HOLD
+Station,FanClipBolt0,DIN 7991 M2 x 8,3,0,ea,DIN 7991 A2,3,Buy,304 SS,30.1088,DIN 7991 M2 x 8,,HOLD
+Station,FanClipBolt1,DIN 7991 M2 x 8,3,0,ea,DIN 7991 A2,3,Buy,304 SS,30.1088,DIN 7991 M2 x 8,,HOLD
+Station,FanClipA,ST-Fan-a,3,0,ea,Frame,3,machine,PPS-GF40,220.8339,ST-Fan-a,,HOLD
+Station,FanClipB,ST-Fan-b,3,0,ea,Frame,3,mould,silicone V-0,234.8818,ST-Fan-b,Match relief height to the four integral jackets after measurement.,HOLD
+Station,FEC_HingePin0,ST-Axle,3,0,ea,Cold service • fixed face,3,turn,304 SS,10.4311,ST-Axle,,HOLD
+Station,FEC_Hinge00,ST-Lug,3,0,ea,Cold service • fixed face,3,machine,6061-T6,45.43,ST-Lug,Fixture weld to machined face before finishing.,HOLD
+Station,FEC_Hinge01,ST-Lug,3,0,ea,Cold service • fixed face,3,machine,6061-T6,45.43,ST-Lug,Fixture weld to machined face before finishing.,HOLD
+Station,FEC_HingePin1,ST-Axle,3,0,ea,Cold service • fixed face,3,turn,304 SS,10.4311,ST-Axle,,HOLD
+Station,FEC_Hinge10,ST-Lug,3,0,ea,Cold service • fixed face,3,machine,6061-T6,45.43,ST-Lug,Fixture weld to machined face before finishing.,HOLD
+Station,FEC_Hinge11,ST-Lug,3,0,ea,Cold service • fixed face,3,machine,6061-T6,45.43,ST-Lug,Fixture weld to machined face before finishing.,HOLD
+Station,FEC_Receiver,ST-Service-insert,3,0,ea,Cold service • fixed face,3,turn,knurled brass,61.9296,ST-Service-insert,,HOLD
+Station,FEC_PodBolt00,M1.6 x 5 d3.0,3,0,ea,Small metric turned screw A2,3,Select,304 SS,12.2345,M1.6 x 5 d3.0,,HOLD
+Station,FEC_PodBolt02,M1.6 x 5 d3.0,3,0,ea,Small metric turned screw A2,3,Select,304 SS,12.2345,M1.6 x 5 d3.0,,HOLD
+Station,FEC_Bezel0,ST-FEC-rim,3,0,ea,Cold service • fixed face,3,turn,PPS-GF40,556.6509,ST-FEC-rim,Retain insulating rim with panel bond.,HOLD
+Station,FEC_PodBolt10,M1.6 x 5 d3.0,3,0,ea,Small metric turned screw A2,3,Select,304 SS,12.2345,M1.6 x 5 d3.0,,HOLD
+Station,FEC_PodBolt12,M1.6 x 5 d3.0,3,0,ea,Small metric turned screw A2,3,Select,304 SS,12.2345,M1.6 x 5 d3.0,,HOLD
+Station,FEC_Bezel1,ST-FEC-rim,3,0,ea,Cold service • fixed face,3,turn,PPS-GF40,556.6509,ST-FEC-rim,Retain insulating rim with panel bond.,HOLD
+Station,FEC_FaceBolt00,DIN 7991 M2.5 x 6,3,0,ea,DIN 7991 A2,3,Buy,304 SS,39.0201,DIN 7991 M2.5 x 6,,HOLD
+Station,FEC_FaceBolt01,DIN 7991 M2.5 x 6,3,0,ea,DIN 7991 A2,3,Buy,304 SS,39.0201,DIN 7991 M2.5 x 6,,HOLD
+Station,FEC_Post0,ST-FEC-brace,3,0,ea,Cold service • fixed face,3,machine,6061-T6,1166.1633,ST-FEC-brace,,HOLD
+Station,FEC_FaceBolt10,DIN 7991 M2.5 x 6,3,0,ea,DIN 7991 A2,3,Buy,304 SS,39.0201,DIN 7991 M2.5 x 6,,HOLD
+Station,FEC_FaceBolt11,DIN 7991 M2.5 x 6,3,0,ea,DIN 7991 A2,3,Buy,304 SS,39.0201,DIN 7991 M2.5 x 6,,HOLD
+Station,FEC_Post1,ST-FEC-brace,3,0,ea,Cold service • fixed face,3,machine,6061-T6,2975.8127,ST-FEC-brace,,HOLD
+Station,FEC_Plate,Plate,3,0,ea,Cold service • fixed face,3,laser,5052-H32,3344.7972,Plate,,HOLD
+Station,Door_Knuckle0,ST-Ear,3,0,ea,Cold service • cover,3,machine,304 SS,30.1233,ST-Ear,,HOLD
+Station,Door_Rivet0,ST-Ear-pin,3,0,ea,Cold service • cover,3,turn,304 SS,9.0014,ST-Ear-pin,,HOLD
+Station,Door_Knuckle1,ST-Ear,3,0,ea,Cold service • cover,3,machine,304 SS,30.1233,ST-Ear,,HOLD
+Station,Door_Rivet1,ST-Ear-pin,3,0,ea,Cold service • cover,3,turn,304 SS,9.0014,ST-Ear-pin,,HOLD
+Station,Door_Panel,Panel,3,0,ea,Cold service • cover,3,laser,5052-H32,2154.1822,Panel,,HOLD
+Station,Door_Liner0,ST-FEC-liner,3,0,ea,Cold service • cover,3,Knife,PC V-0,85.0586,ST-FEC-liner,,HOLD
+Station,Door_Seal0,ST-FEC-seal,3,0,ea,Cold service • cover,3,Knife,silicone foam,117.0377,ST-FEC-seal,1.6 free. Contact and sealing verification open.,HOLD
+Station,Door_Liner1,ST-FEC-liner,3,0,ea,Cold service • cover,3,Knife,PC V-0,85.0586,ST-FEC-liner,,HOLD
+Station,Door_Seal1,ST-FEC-seal,3,0,ea,Cold service • cover,3,Knife,silicone foam,117.0377,ST-FEC-seal,1.6 free. Contact and sealing verification open.,HOLD
+Station,Door_Screw,ST-Captive-M3,3,0,ea,Cold service • cover,3,turn,304 SS,81.7688,ST-Captive-M3,,HOLD
+Station,Door_Retainer,ST-Captive-washer,3,0,ea,Cold service • cover,3,Fine blank,301 spring,6.3729,ST-Captive-washer,,HOLD
+Station,Door_Collar,ST-FEC-collar,3,0,ea,Cold service • cover,3,turn,PPS-GF40,84.1259,ST-FEC-collar,Stake at leaf stop. Capture spring washer.,HOLD
+Station,FH501_socket,0031.1631,3,0,ea,SCHURTER FEC,3,supplier,insulated body,3601.5762,0031.1631,,HOLD
+Station,FH501_nut,Included with holder,0,0,ea,SCHURTER FEC,3,Included,plated alloy,223.1465,,,HOLD
+Station,FH501_term1,Included with holder,0,0,ea,SCHURTER FEC,3,Included,plated copper,61.4947,,,HOLD
+Station,FH501_term2,Included with holder,0,0,ea,SCHURTER FEC,3,Included,plated copper,62.3011,,,HOLD
+Station,FH501_seat,Included with holder,0,0,ea,SCHURTER FEC,3,Included,alloy,35.0413,,,HOLD
+Station,FH501_carrier,0031.1613,3,0,ea,SCHURTER FEC,3,supplier,insulating cap,2235.0551,0031.1613,,HOLD
+Station,FH501_lip,Included with carrier,0,0,ea,SCHURTER FEC,3,Included,plated alloy,160.0168,,,HOLD
+Station,FH501_spring,Included with carrier,0,0,ea,SCHURTER FEC,3,Included,alloy,53.0929,,,HOLD
+Station,FH501_link,0314010.MXP,3,0,ea,Littelfuse 314,3,supplier,ceramic,577.1871,0314010.MXP,,HOLD
+Station,FH501_ferrules,Included with link,0,0,ea,SCHURTER FEC,3,Included,plated alloy,380.0306,,,HOLD
+Station,TS9410,F20A08005ACFA06E,3,0,ea,Cantherm G410 ACFA,3,supplier,PPS + insert,640.88,F20A08005ACFA06E,,HOLD
+Station,TS9410Shoe,ST-TS-shoe2.45,3,0,ea,Service,3,machine,unfilled PEEK,53.0994,ST-TS-shoe2.45,,HOLD
+Station,TS9410Saddle,ST-TS-radius,3,0,ea,Service,3,mould,silicone thermal dielectric,251.2133,ST-TS-radius,,HOLD
+Station,TS9410Heel,ST-FEC-seat,3,0,ea,Service,3,mould,dielectric silicone,10.1287,ST-FEC-seat,Grade to measured insulated barrel. Loaded thickness .325 at centre.,HOLD
+Station,TS9410Band,ST-Band-FEC,3,0,ea,Service,3,Slit and form,301 stainless quarter hard,21.4425,ST-Band-FEC,"2.20 x .15 closed loop, insulated bearing foot.",HOLD
+Station,501Sleeve0,ST-FEC-grommet,3,0,ea,Service,3,mould,silicone V-0,10.6192,ST-FEC-grommet,,HOLD
+Station,501Sleeve1,ST-FEC-grommet,3,0,ea,Service,3,mould,silicone V-0,10.6192,ST-FEC-grommet,,HOLD
+Station,501Post0,ST-Pod-insert,3,0,ea,Service,3,machine,304 SS,82.2516,ST-Pod-insert,,HOLD
+Station,501Post1,ST-Pod-insert,3,0,ea,Service,3,machine,304 SS,82.2516,ST-Pod-insert,,HOLD
+Station,501Pod,ST-FEC-pod,3,0,ea,Service,3,mould,PPS-GF40,4612.0668,ST-FEC-pod,Two positively anchored tie bars. Nut clock and strain relief pending.,HOLD
+Station,FH1101_socket,0031.1631,3,0,ea,SCHURTER FEC,3,supplier,insulated body,3601.5762,0031.1631,,HOLD
+Station,FH1101_nut,Included with holder,0,0,ea,SCHURTER FEC,3,Included,plated alloy,223.1465,,,HOLD
+Station,FH1101_term2,Included with holder,0,0,ea,SCHURTER FEC,3,Included,plated copper,61.4947,,,HOLD
+Station,FH1101_term1,Included with holder,0,0,ea,SCHURTER FEC,3,Included,plated copper,62.3011,,,HOLD
+Station,FH1101_seat,Included with holder,0,0,ea,SCHURTER FEC,3,Included,alloy,35.0413,,,HOLD
+Station,FH1101_carrier,0031.1613,3,0,ea,SCHURTER FEC,3,supplier,insulating cap,2235.0551,0031.1613,,HOLD
+Station,FH1101_lip,Included with carrier,0,0,ea,SCHURTER FEC,3,Included,plated alloy,160.0168,,,HOLD
+Station,FH1101_spring,Included with carrier,0,0,ea,SCHURTER FEC,3,Included,alloy,53.0929,,,HOLD
+Station,FH1101_link,0314010.MXP,3,0,ea,Littelfuse 314,3,supplier,ceramic,577.1871,0314010.MXP,,HOLD
+Station,FH1101_ferrules,Included with link,0,0,ea,SCHURTER FEC,3,Included,plated alloy,380.0306,,,HOLD
+Station,TS9411,F20A08005ACFA06E,3,0,ea,Cantherm G410 ACFA,3,supplier,PPS + insert,640.88,F20A08005ACFA06E,,HOLD
+Station,TS9411Shoe,ST-TS-shoe2.45,3,0,ea,Service,3,machine,unfilled PEEK,53.0994,ST-TS-shoe2.45,,HOLD
+Station,TS9411Saddle,ST-TS-radius,3,0,ea,Service,3,mould,silicone thermal dielectric,251.2133,ST-TS-radius,,HOLD
+Station,TS9411Heel,ST-FEC-seat,3,0,ea,Service,3,mould,dielectric silicone,10.1287,ST-FEC-seat,Grade to measured insulated barrel. Loaded thickness .325 at centre.,HOLD
+Station,TS9411Band,ST-Band-FEC,3,0,ea,Service,3,Slit and form,301 stainless quarter hard,21.4425,ST-Band-FEC,"2.20 x .15 closed loop, insulated bearing foot.",HOLD
+Station,1101Sleeve0,ST-FEC-grommet,3,0,ea,Service,3,mould,silicone V-0,10.6192,ST-FEC-grommet,,HOLD
+Station,1101Sleeve1,ST-FEC-grommet,3,0,ea,Service,3,mould,silicone V-0,10.6192,ST-FEC-grommet,,HOLD
+Station,1101Post0,ST-Pod-insert,3,0,ea,Service,3,machine,304 SS,82.2516,ST-Pod-insert,,HOLD
+Station,1101Post1,ST-Pod-insert,3,0,ea,Service,3,machine,304 SS,82.2516,ST-Pod-insert,,HOLD
+Station,1101Pod,ST-FEC-pod,3,0,ea,Service,3,mould,PPS-GF40,4612.0668,ST-FEC-pod,Two positively anchored tie bars. Nut clock and strain relief pending.,HOLD
+Station,FaceStair0,DIN 7991 M2 x 6,3,0,ea,DIN 7991 A2,3,Buy,304 SS,23.8256,DIN 7991 M2 x 6,,HOLD
+Station,FaceStair1,DIN 7991 M2 x 6,3,0,ea,DIN 7991 A2,3,Buy,304 SS,23.8256,DIN 7991 M2 x 6,,HOLD
+Station,PanelMount0,DIN 7991 M2 x 6,3,0,ea,DIN 7991 A2,3,Buy,304 SS,23.8256,DIN 7991 M2 x 6,,HOLD
+Station,PanelMount1,DIN 7991 M2 x 6,3,0,ea,DIN 7991 A2,3,Buy,304 SS,23.8256,DIN 7991 M2 x 6,,HOLD
+Station,PanelRoof,DIN 7991 M2 x 5,3,0,ea,DIN 7991 A2,3,Buy,304 SS,20.684,DIN 7991 M2 x 5,,HOLD
+Station,StopSeat00,DIN 7991 M2 x 6,3,0,ea,DIN 7991 A2,3,Buy,304 SS,23.8256,DIN 7991 M2 x 6,,HOLD
+Station,StopSeat01,DIN 7991 M2 x 6,3,0,ea,DIN 7991 A2,3,Buy,304 SS,23.8256,DIN 7991 M2 x 6,,HOLD
+Station,StopSide0,DIN 7991 M2 x 5,3,0,ea,DIN 7991 A2,3,Buy,304 SS,20.684,DIN 7991 M2 x 5,,HOLD
+Station,StopSide1,DIN 7991 M2 x 5,3,0,ea,DIN 7991 A2,3,Buy,304 SS,20.684,DIN 7991 M2 x 5,,HOLD
+Station,StopPost0,ST-Stop-post-0,3,0,ea,Frame,3,machine,6061-T6,1249.4156,ST-Stop-post-0,,HOLD
+Station,StopSeat10,DIN 7991 M2 x 6,3,0,ea,DIN 7991 A2,3,Buy,304 SS,23.8256,DIN 7991 M2 x 6,,HOLD
+Station,StopTop,DIN 7991 M2 x 5,3,0,ea,DIN 7991 A2,3,Buy,304 SS,20.684,DIN 7991 M2 x 5,,HOLD
+Station,StopPost1,ST-Stop-post-1,3,0,ea,Frame,3,machine,6061-T6,500.1381,ST-Stop-post-1,,HOLD
+Station,StopFloor,DIN 7991 M2 x 4,3,0,ea,DIN 7991 A2,3,Buy,304 SS,17.5424,DIN 7991 M2 x 4,,HOLD
+Station,StopPan,StopPan,3,0,ea,Frame,3,laser + form,5052-H32,3520.4174,StopPan,,HOLD
+Station,StopGuard,ST-Stop-guard,3,0,ea,Frame,3,mould,PPS-GF40,2621.127,ST-Stop-guard,Seat to floor on dielectric bond. Maintain 0.35 to Control edge.,HOLD
+Station,S9400Mushroom,XB5AS8442,3,0,ea,Schneider XB5AS8442,3,supplier,red polymer,24388.7566,XB5AS8442,NC1 and panel fixing included. Front projection 39.5.,HOLD
+Station,S9400Head,Included with XB5AS8442,0,0,ea,STOP,3,Included,polymer,4345.7003,,,HOLD
+Station,S9400Ring,Included with XB5AS8442,0,0,ea,STOP,3,Included,elastomer,479.5893,,,HOLD
+Station,S9400Legend,ST-Stop-ring,3,0,ea,STOP,3,Knife,PET V-0 with PSA,37.7646,ST-Stop-ring,Separate operator legend. Verify adhesion and legibility.,HOLD
+Station,S9400Index,ZB5AZ902,3,0,ea,STOP,3,supplier,304 SS,176.5373,ZB5AZ902,"Nominal 29.6 × 29.6 × 0.35, verify plate and tongue.",HOLD
+Station,S9400Carrier,Included with XB5AS8442,0,0,ea,STOP,3,Included,reinforced resin,16109.5641,,,HOLD
+Station,S9400Seat,Included with XB5AS8442,0,0,ea,STOP,3,Included,304 SS,109.373,,,HOLD
+Station,ScrewS9400.11,Included with XB5AS8442,0,0,ea,STOP,3,Included,304 SS,23.1097,,,HOLD
+Station,ScrewS9400.12,Included with XB5AS8442,0,0,ea,STOP,3,Included,304 SS,23.1097,,,HOLD
+Station,S9400NC1,Included with XB5AS8442,0,0,ea,Schneider ZBE102,3,Included,reinforced resin,6236.9878,,Pitch 10. Verify code and terminal orientation on production collar.,HOLD
+Station,ScrewS9400.21,Included with ZBE102,0,0,ea,STOP,3,Included,304 SS,23.1097,,,HOLD
+Station,ScrewS9400.22,Included with ZBE102,0,0,ea,STOP,3,Included,304 SS,23.1097,,,HOLD
+Station,S9400NC2,ZBE102,3,0,ea,Schneider ZBE102,3,supplier,reinforced resin,6236.9878,ZBE102,Pitch 10. Verify code and terminal orientation on production collar.,HOLD
+Station,S9671,D2F-01F-D3,3,0,ea,Omron D2F p3–4,3,supplier,Omron resin,442.3822,D2F-01F-D3,,HOLD
+Station,S9671_tail,Included with S9671,0,0,ea,Frame,3,Included,plated alloy,7.8828,,,HOLD
+Station,S9673,D2F-01F-D3,3,0,ea,Omron D2F p3–4,3,supplier,Omron resin,442.3822,D2F-01F-D3,,HOLD
+Station,S9673_tail,Included with S9673,0,0,ea,Frame,3,Included,plated alloy,7.8828,,,HOLD
+Station,Role0FixWasher,DIN 433 M2,3,0,ea,DIN 433 A2,3,Buy,304 SS,3.6309,DIN 433 M2,,HOLD
+Station,Role0FixBolt,ST-D2F-M2-22.0,3,0,ea,DIN 912 A2-70 x25,3,Shorten,A2-70,89.1668,ST-D2F-M2-22.0,Set to .08 to .10 Nm on washer after jigging. Check full usable engagement.,HOLD
+Station,Role0FixSeat,ST-D2F-insert-3.6,3,0,ea,Frame,3,turn,17-4 PH H900,23.5525,ST-D2F-insert-3.6,"Captive press bush. Face toward switch. Qualify pull, spin and grip before fitting.",HOLD
+Station,Role1FixWasher,DIN 433 M2,3,0,ea,DIN 433 A2,3,Buy,304 SS,3.6309,DIN 433 M2,,HOLD
+Station,Role1FixBolt,ST-D2F-M2-22.0,3,0,ea,DIN 912 A2-70 x25,3,Shorten,A2-70,89.1668,ST-D2F-M2-22.0,Set to .08 to .10 Nm on washer after jigging. Check full usable engagement.,HOLD
+Station,Role1FixSeat,ST-D2F-insert-3.6,3,0,ea,Frame,3,turn,17-4 PH H900,23.5525,ST-D2F-insert-3.6,"Captive press bush. Face toward switch. Qualify pull, spin and grip before fitting.",HOLD
+Station,RoleMount1,DIN 7991 M2 x 6,3,0,ea,DIN 7991 A2,3,Buy,304 SS,23.8256,DIN 7991 M2 x 6,,HOLD
+Station,RoleMount2,DIN 7991 M2 x 6,3,0,ea,DIN 7991 A2,3,Buy,304 SS,23.8256,DIN 7991 M2 x 6,,HOLD
+Station,RoleMount3,DIN 7991 M2 x 6,3,0,ea,DIN 7991 A2,3,Buy,304 SS,23.8256,DIN 7991 M2 x 6,,HOLD
+Station,RoleMount4,DIN 7991 M2 x 6,3,0,ea,DIN 7991 A2,3,Buy,304 SS,23.8256,DIN 7991 M2 x 6,,HOLD
+Station,RoleStand,ST-Role-stand,3,0,ea,Frame,3,machine,PPS-GF40,3251.0586,ST-Role-stand,,HOLD
+Station,APlug1,ST-Blank,3,0,ea,Frame,3,turn,unfilled PEEK,65.1802,ST-Blank,Bond back flange to wall. Flush at X0. No conductor.,HOLD
+Station,APlug2,ST-Blank,3,0,ea,Frame,3,turn,unfilled PEEK,65.1802,ST-Blank,Bond back flange to wall. Flush at X0. No conductor.,HOLD
+Station,S96720FixWasher,DIN 433 M2,3,0,ea,DIN 433 A2,3,Buy,304 SS,3.6309,DIN 433 M2,,HOLD
+Station,S96720FixBolt,DIN 912 M2 x 8,3,0,ea,DIN 912 A2-70,3,Buy,A2-70,45.1845,DIN 912 M2 x 8,Set to .08 to .10 Nm on washer after jigging. Check full usable engagement.,HOLD
+Station,S96720FixSeat,ST-D2F-insert-3.3,3,0,ea,Frame,3,turn,17-4 PH H900,21.7712,ST-D2F-insert-3.3,"Captive press bush. Face toward switch. Qualify pull, spin and grip before fitting.",HOLD
+Station,S96721FixWasher,DIN 433 M2,3,0,ea,DIN 433 A2,3,Buy,304 SS,3.6309,DIN 433 M2,,HOLD
+Station,S96721FixBolt,DIN 912 M2 x 8,3,0,ea,DIN 912 A2-70,3,Buy,A2-70,45.1845,DIN 912 M2 x 8,Set to .08 to .10 Nm on washer after jigging. Check full usable engagement.,HOLD
+Station,S96721FixSeat,ST-D2F-insert-3.3,3,0,ea,Frame,3,turn,17-4 PH H900,21.7712,ST-D2F-insert-3.3,"Captive press bush. Face toward switch. Qualify pull, spin and grip before fitting.",HOLD
+Station,S94010FixWasher,DIN 433 M2,3,0,ea,DIN 433 A2,3,Buy,304 SS,3.6309,DIN 433 M2,,HOLD
+Station,S94010FixBolt,DIN 912 M2 x 8,3,0,ea,DIN 912 A2-70,3,Buy,A2-70,45.1845,DIN 912 M2 x 8,Set to .08 to .10 Nm on washer after jigging. Check full usable engagement.,HOLD
+Station,S94010FixSeat,ST-D2F-insert-3.3,3,0,ea,Frame,3,turn,17-4 PH H900,21.7712,ST-D2F-insert-3.3,"Captive press bush. Face toward switch. Qualify pull, spin and grip before fitting.",HOLD
+Station,S94011FixWasher,DIN 433 M2,3,0,ea,DIN 433 A2,3,Buy,304 SS,3.6309,DIN 433 M2,,HOLD
+Station,S94011FixBolt,DIN 912 M2 x 8,3,0,ea,DIN 912 A2-70,3,Buy,A2-70,45.1845,DIN 912 M2 x 8,Set to .08 to .10 Nm on washer after jigging. Check full usable engagement.,HOLD
+Station,S94011FixSeat,ST-D2F-insert-3.3,3,0,ea,Frame,3,turn,17-4 PH H900,21.7712,ST-D2F-insert-3.3,"Captive press bush. Face toward switch. Qualify pull, spin and grip before fitting.",HOLD
+Station,S96850FixWasher,DIN 433 M2,3,0,ea,DIN 433 A2,3,Buy,304 SS,3.6309,DIN 433 M2,,HOLD
+Station,S96850FixBolt,DIN 912 M2 x 8,3,0,ea,DIN 912 A2-70,3,Buy,A2-70,45.1845,DIN 912 M2 x 8,Set to .08 to .10 Nm on washer after jigging. Check full usable engagement.,HOLD
+Station,S96850FixSeat,ST-D2F-insert-3.3,3,0,ea,Frame,3,turn,17-4 PH H900,21.7712,ST-D2F-insert-3.3,"Captive press bush. Face toward switch. Qualify pull, spin and grip before fitting.",HOLD
+Station,S96851FixWasher,DIN 433 M2,3,0,ea,DIN 433 A2,3,Buy,304 SS,3.6309,DIN 433 M2,,HOLD
+Station,S96851FixBolt,DIN 912 M2 x 8,3,0,ea,DIN 912 A2-70,3,Buy,A2-70,45.1845,DIN 912 M2 x 8,Set to .08 to .10 Nm on washer after jigging. Check full usable engagement.,HOLD
+Station,S96851FixSeat,ST-D2F-insert-3.3,3,0,ea,Frame,3,turn,17-4 PH H900,21.7712,ST-D2F-insert-3.3,"Captive press bush. Face toward switch. Qualify pull, spin and grip before fitting.",HOLD
+Station,S9672,D2F-01,3,0,ea,Omron D2F p3–4,3,supplier,Omron resin,442.3822,D2F-01,,HOLD
+Station,S9672_act,Included with S9672,0,0,ea,Frame,3,Included,PBT,2.7026,,,HOLD
+Station,S9672_tail,Included with S9672,0,0,ea,Frame,3,Included,plated alloy,3.78,,,HOLD
+Station,StartStem,ST-Start-piston,3,0,ea,Frame,3,turn,PEEK,63.1347,ST-Start-piston,Set after measuring operating height. Lock cap on stem.,HOLD
+Station,StartHat,ST-Start-cap,3,0,ea,Frame,3,turn,PEEK,50.5827,ST-Start-cap,,HOLD
+Station,StartSpring,ST-Start-spring,3,0,ea,Frame,3,wind,302 spring,3.7114,ST-Start-spring,,HOLD
+Station,S9401,D2F-01L-D3,3,0,ea,Omron D2F p3–4,3,supplier,Omron resin,442.3822,D2F-01L-D3,,HOLD
+Station,S9401_act,Included with S9401,0,0,ea,Frame,3,Included,stainless,14.9415,,,HOLD
+Station,S9401_tail,Included with S9401,0,0,ea,Frame,3,Included,plated alloy,7.8828,,,HOLD
+Station,ResetStem,ST-Reset-piston,3,0,ea,Frame,3,turn,PEEK,57.3798,ST-Reset-piston,Set after measuring operating height. Lock cap on stem.,HOLD
+Station,ResetHat,ST-Reset-cap,3,0,ea,Frame,3,turn,PEEK,50.5827,ST-Reset-cap,,HOLD
+Station,ResetSpring,ST-Reset-spring,3,0,ea,Frame,3,wind,302 spring,0.7935,ST-Reset-spring,,HOLD
+Station,S9685,D2F-01L-D3,3,0,ea,Omron D2F p3–4,3,supplier,Omron resin,442.3822,D2F-01L-D3,,HOLD
+Station,S9685_tail,Included with S9685,0,0,ea,Frame,3,Included,plated alloy,7.8828,,,HOLD
+Station,PilotNut,ST-Pilot-bush,3,0,ea,Frame,3,turn,knurled brass,50.1408,ST-Pilot-bush,,HOLD
+Station,CtrlCap0,DIN 7991 M2 x 5,3,0,ea,DIN 7991 A2,3,Buy,304 SS,20.684,DIN 7991 M2 x 5,,HOLD
+Station,CtrlCap1,DIN 7991 M2 x 5,3,0,ea,DIN 7991 A2,3,Buy,304 SS,20.684,DIN 7991 M2 x 5,,HOLD
+Station,CtrlCap2,DIN 7991 M2 x 5,3,0,ea,DIN 7991 A2,3,Buy,304 SS,20.684,DIN 7991 M2 x 5,,HOLD
+Station,CtrlCap3,DIN 7991 M2 x 5,3,0,ea,DIN 7991 A2,3,Buy,304 SS,20.684,DIN 7991 M2 x 5,,HOLD
+Station,Controls,ST-Controls,3,0,ea,Frame,3,machine,PPS-GF40,5402.6799,ST-Controls,,HOLD
+Station,S9407,D2F-01L-D3,3,0,ea,Omron D2F p3–4,3,supplier,Omron resin,442.3822,D2F-01L-D3,,HOLD
+Station,S9407_act,Included with S9407,0,0,ea,Boot cradle,3,Included,stainless,12.5892,,,HOLD
+Station,S9407_tail,Included with S9407,0,0,ea,Boot cradle,3,Included,plated alloy,7.8828,,,HOLD
+Station,S94070FixWasher,DIN 433 M2,3,0,ea,DIN 433 A2,3,Buy,304 SS,3.6309,DIN 433 M2,,HOLD
+Station,S94070FixBolt,DIN 912 M2 x 8,3,0,ea,DIN 912 A2-70,3,Buy,A2-70,45.1845,DIN 912 M2 x 8,Set to .08 to .10 Nm on washer after jigging. Check full usable engagement.,HOLD
+Station,S94070FixSeat,ST-D2F-insert-2.55,3,0,ea,Boot cradle,3,turn,17-4 PH H900,17.318,ST-D2F-insert-2.55,"Captive press bush. Face toward switch. Qualify pull, spin and grip before fitting.",HOLD
+Station,S94071FixWasher,DIN 433 M2,3,0,ea,DIN 433 A2,3,Buy,304 SS,3.6309,DIN 433 M2,,HOLD
+Station,S94071FixBolt,DIN 912 M2 x 8,3,0,ea,DIN 912 A2-70,3,Buy,A2-70,45.1845,DIN 912 M2 x 8,Set to .08 to .10 Nm on washer after jigging. Check full usable engagement.,HOLD
+Station,S94071FixSeat,ST-D2F-insert-2.55,3,0,ea,Boot cradle,3,turn,17-4 PH H900,17.318,ST-D2F-insert-2.55,"Captive press bush. Face toward switch. Qualify pull, spin and grip before fitting.",HOLD
+Station,S9402,D2F-01L-D3,3,0,ea,Omron D2F p3–4,3,supplier,Omron resin,442.3822,D2F-01L-D3,,HOLD
+Station,S9402_tail,Included with S9402,0,0,ea,Boot cradle,3,Included,plated alloy,7.8828,,,HOLD
+Station,S94020FixBolt,ST-D2F-stud-10.7,3,0,ea,S17400 H900,3,Make,17-4 PH H900,36.4207,ST-D2F-stud-10.7,,HOLD
+Station,S94020FixWasher,DIN 433 M2,3,0,ea,DIN 433 A2,3,Buy,304 SS,3.6309,DIN 433 M2,,HOLD
+Station,S94020FixNut,DIN 934 M2,3,0,ea,DIN 934 A2,3,Buy,304 SS,17.1437,DIN 934 M2,,HOLD
+Station,S94021FixBolt,ST-D2F-stud-10.7,3,0,ea,S17400 H900,3,Make,17-4 PH H900,36.4207,ST-D2F-stud-10.7,,HOLD
+Station,S94021FixWasher,DIN 433 M2,3,0,ea,DIN 433 A2,3,Buy,304 SS,3.6309,DIN 433 M2,,HOLD
+Station,S94021FixNut,DIN 934 M2,3,0,ea,DIN 934 A2,3,Buy,304 SS,17.1437,DIN 934 M2,,HOLD
+Station,S9402Sleeve,ST-Boot-sleeve,3,0,ea,Boot cradle,3,turn,304 SS,10.5839,ST-Boot-sleeve,,HOLD
+Station,SupportFront0,DIN 7991 M2 x 4,3,0,ea,DIN 7991 A2,3,Buy,304 SS,17.5424,DIN 7991 M2 x 4,,HOLD
+Station,SupportFront1,DIN 7991 M2 x 4,3,0,ea,DIN 7991 A2,3,Buy,304 SS,17.5424,DIN 7991 M2 x 4,,HOLD
+Station,FrontRail0,DIN 7991 M2 x 5,3,0,ea,DIN 7991 A2,3,Buy,304 SS,20.684,DIN 7991 M2 x 5,,HOLD
+Station,FrontRail1,DIN 7991 M2 x 5,3,0,ea,DIN 7991 A2,3,Buy,304 SS,20.684,DIN 7991 M2 x 5,,HOLD
+Station,FrontRail2,DIN 7991 M2 x 5,3,0,ea,DIN 7991 A2,3,Buy,304 SS,20.684,DIN 7991 M2 x 5,,HOLD
+Station,UpperFront,ST-Front-bridge,3,0,ea,Boot cradle,3,machine,PPS-GF40,6306.8988,ST-Front-bridge,,HOLD
+Station,S9408,D2F-01L-D3,3,0,ea,Omron D2F p3–4,3,supplier,Omron resin,442.3822,D2F-01L-D3,,HOLD
+Station,S9408_act,Included with S9408,0,0,ea,Boot cradle,3,Included,stainless,12.5892,,,HOLD
+Station,S9408_tail,Included with S9408,0,0,ea,Boot cradle,3,Included,plated alloy,7.8828,,,HOLD
+Station,S94080FixWasher,DIN 433 M2,3,0,ea,DIN 433 A2,3,Buy,304 SS,3.6309,DIN 433 M2,,HOLD
+Station,S94080FixBolt,ST-D2F-M2-7.25,3,0,ea,DIN 912 A2-70 x8,3,Shorten,A2-70,42.8283,ST-D2F-M2-7.25,Set to .08 to .10 Nm on washer after jigging. Check full usable engagement.,HOLD
+Station,S94080FixSeat,ST-D2F-insert-1.25,3,0,ea,Boot cradle,3,turn,17-4 PH H900,9.5991,ST-D2F-insert-1.25,"Captive press bush. Face toward switch. Qualify pull, spin and grip before fitting.",HOLD
+Station,S94081FixWasher,DIN 433 M2,3,0,ea,DIN 433 A2,3,Buy,304 SS,3.6309,DIN 433 M2,,HOLD
+Station,S94081FixBolt,ST-D2F-M2-7.25,3,0,ea,DIN 912 A2-70 x8,3,Shorten,A2-70,42.8283,ST-D2F-M2-7.25,Set to .08 to .10 Nm on washer after jigging. Check full usable engagement.,HOLD
+Station,S94081FixSeat,ST-D2F-insert-1.25,3,0,ea,Boot cradle,3,turn,17-4 PH H900,9.5991,ST-D2F-insert-1.25,"Captive press bush. Face toward switch. Qualify pull, spin and grip before fitting.",HOLD
+Station,S9403,D2F-01L-D3,3,0,ea,Omron D2F p3–4,3,supplier,Omron resin,442.3822,D2F-01L-D3,,HOLD
+Station,S9403_tail,Included with S9403,0,0,ea,Boot cradle,3,Included,plated alloy,7.8828,,,HOLD
+Station,S94030FixBolt,ST-D2F-stud-10.7,3,0,ea,S17400 H900,3,Make,17-4 PH H900,36.4207,ST-D2F-stud-10.7,,HOLD
+Station,S94030FixWasher,DIN 433 M2,3,0,ea,DIN 433 A2,3,Buy,304 SS,3.6309,DIN 433 M2,,HOLD
+Station,S94030FixNut,DIN 934 M2,3,0,ea,DIN 934 A2,3,Buy,304 SS,17.1437,DIN 934 M2,,HOLD
+Station,S94031FixBolt,ST-D2F-stud-10.7,3,0,ea,S17400 H900,3,Make,17-4 PH H900,36.4207,ST-D2F-stud-10.7,,HOLD
+Station,S94031FixWasher,DIN 433 M2,3,0,ea,DIN 433 A2,3,Buy,304 SS,3.6309,DIN 433 M2,,HOLD
+Station,S94031FixNut,DIN 934 M2,3,0,ea,DIN 934 A2,3,Buy,304 SS,17.1437,DIN 934 M2,,HOLD
+Station,S9403Sleeve,ST-Boot-sleeve,3,0,ea,Boot cradle,3,turn,304 SS,10.5839,ST-Boot-sleeve,,HOLD
+Station,S9406,D2F-01L-D3,3,0,ea,Omron D2F p3–4,3,supplier,Omron resin,442.3822,D2F-01L-D3,,HOLD
+Station,S9406_act,Included with S9406,0,0,ea,Boot cradle,3,Included,stainless,12.5892,,,HOLD
+Station,S9406_tail,Included with S9406,0,0,ea,Boot cradle,3,Included,plated alloy,7.8828,,,HOLD
+Station,S94060FixWasher,DIN 433 M2,3,0,ea,DIN 433 A2,3,Buy,304 SS,3.6309,DIN 433 M2,,HOLD
+Station,S94060FixBolt,DIN 912 M2 x 8,3,0,ea,DIN 912 A2-70,3,Buy,A2-70,45.1845,DIN 912 M2 x 8,Set to .08 to .10 Nm on washer after jigging. Check full usable engagement.,HOLD
+Station,S94060FixSeat,ST-D2F-insert-1.98,3,0,ea,Boot cradle,3,turn,17-4 PH H900,13.9336,ST-D2F-insert-1.98,"Captive press bush. Face toward switch. Qualify pull, spin and grip before fitting.",HOLD
+Station,S94061FixWasher,DIN 433 M2,3,0,ea,DIN 433 A2,3,Buy,304 SS,3.6309,DIN 433 M2,,HOLD
+Station,S94061FixBolt,DIN 912 M2 x 8,3,0,ea,DIN 912 A2-70,3,Buy,A2-70,45.1845,DIN 912 M2 x 8,Set to .08 to .10 Nm on washer after jigging. Check full usable engagement.,HOLD
+Station,S94061FixSeat,ST-D2F-insert-1.98,3,0,ea,Boot cradle,3,turn,17-4 PH H900,13.9336,ST-D2F-insert-1.98,"Captive press bush. Face toward switch. Qualify pull, spin and grip before fitting.",HOLD
+Station,TieRail0,DIN 7991 M2 x 8,3,0,ea,DIN 7991 A2,3,Buy,304 SS,30.1088,DIN 7991 M2 x 8,,HOLD
+Station,TieRail1,DIN 7991 M2 x 8,3,0,ea,DIN 7991 A2,3,Buy,304 SS,30.1088,DIN 7991 M2 x 8,,HOLD
+Station,AftRail0,DIN 7991 M2 x 5,3,0,ea,DIN 7991 A2,3,Buy,304 SS,20.684,DIN 7991 M2 x 5,,HOLD
+Station,AftRail1,DIN 7991 M2 x 5,3,0,ea,DIN 7991 A2,3,Buy,304 SS,20.684,DIN 7991 M2 x 5,,HOLD
+Station,UpperRear,ST-Back-bridge,3,0,ea,Boot cradle,3,machine,PPS-GF40,6957.2767,ST-Back-bridge,,HOLD
+Station,KeyPin,ST-Service-pin,3,0,ea,Boot cradle,3,machine,302 spring,3.81,ST-Service-pin,,HOLD
+Station,ServiceKey,ST-Service-key,3,0,ea,Boot cradle,3,turn,unfilled PEEK,111.9965,ST-Service-key,"M4 x 0.50, 2.30 active. Fit cross pin only after screw installation.",HOLD
+Station,S9408Foot,ST-Guard-pin-insert,3,0,ea,Boot cradle,3,turn,unfilled PEEK,32.2901,ST-Guard-pin-insert,Axially stake a 2.20 spigot into the 90 degree countersink. Test pull.,HOLD
+Station,S9406Stud,ST-Hood-M3,3,0,ea,Boot cradle,3,turn,304 SS,54.6318,ST-Hood-M3,DIN 7991 M3 x 6 with blind pilot for retained tip.,HOLD
+Station,S9406Foot,ST-Hood-pin,3,0,ea,Boot cradle,3,turn,unfilled PEEK,12.328,ST-Hood-pin,,HOLD
+Station,InletBolt00,M2 x 10 d4.0,3,0,ea,DIN 7991 A2 x10,3,Buy,304 SS,36.392,M2 x 10 d4.0,,HOLD
+Station,InletBolt01,M2 x 10 d4.0,3,0,ea,DIN 7991 A2 x10,3,Buy,304 SS,36.392,M2 x 10 d4.0,,HOLD
+Station,InletBolt10,M2 x 13 d4.0,3,0,ea,DIN 7991 A2 x16,3,Shorten,304 SS,45.8168,M2 x 13 d4.0,,HOLD
+Station,InletBolt11,M2 x 13 d4.0,3,0,ea,DIN 7991 A2 x16,3,Shorten,304 SS,45.8168,M2 x 13 d4.0,,HOLD
+Station,Boot_JBAT2_1_shell,1327FP,3,0,ea,DS-PP1545 p30,3,supplier,Anderson resin,682.4516,1327FP,,HOLD
+Station,Boot_JBAT2_1_contact,261G3-LPBK,3,0,ea,DS-PP1545 p31,3,supplier,silver plated Cu,130.5643,261G3-LPBK,,HOLD
+Station,Boot_JBAT2K00,Boot-nib,3,0,site,Boot socket,3,meter,retention compound,0.8605,Boot-nib,,HOLD
+Station,Boot_JBAT2K01,Boot-nib,3,0,site,Boot socket,3,meter,retention compound,0.8605,Boot-nib,,HOLD
+Station,Boot_JBAT2_2_shell,1327G6FP,3,0,ea,DS-PP1545 p30,3,supplier,Anderson resin,682.4516,1327G6FP,,HOLD
+Station,Boot_JBAT2_2_contact,261G3-LPBK,3,0,ea,DS-PP1545 p31,3,supplier,silver plated Cu,130.5643,261G3-LPBK,,HOLD
+Station,Boot_JBAT2K10,Boot-nib,3,0,site,Boot socket,3,meter,retention compound,0.8605,Boot-nib,,HOLD
+Station,Boot_JBAT2K11,Boot-nib,3,0,site,Boot socket,3,meter,retention compound,0.8605,Boot-nib,,HOLD
+Station,Boot_J102_103_body,43025-1000,3,0,ea,43025 family drawing,3,supplier,Molex moulding,791.3158,43025-1000,,HOLD
+Station,Boot_J102_103_C4,43030-0002,3,0,ea,Molex 43020/25,3,supplier,plated copper,16.4255,43030-0002,,HOLD
+Station,Boot_J102_103_C5,43030-0002,3,0,ea,Molex 43020/25,3,supplier,plated copper,16.4255,43030-0002,,HOLD
+Station,Boot_J102_103_C9,43030-0002,3,0,ea,Molex 43020/25,3,supplier,plated copper,16.4255,43030-0002,,HOLD
+Station,Boot_J102_103_C10,43030-0002,3,0,ea,Molex 43020/25,3,supplier,plated copper,16.4255,43030-0002,,HOLD
+Station,Boot_Receiver,ST-Boot-body,3,0,ea,Boot socket,3,machine,PPS-GF40,6757.9984,ST-Boot-body,,HOLD
+Station,Boot_Release,ST-Boot-release,3,0,ea,Boot socket,3,machine,unfilled PEEK,27.4424,ST-Boot-release,Relief between PP housings. Confirm travel.,HOLD
+Station,Front,Front,3,0,ea,Frame,3,laser,5052-H32,7470.0106,Front,,HOLD
+Station,Rear,Rear,3,0,ea,Frame,3,laser,5052-H32,14182.6385,Rear,,HOLD
+Station,Tray,Tray,3,0,ea,Frame,3,laser + form,5052-H32,54567.6629,Tray,,HOLD
+Station,Lid,Lid,3,0,ea,Frame,3,laser + form,5052-H32,29617.516,Lid,,HOLD
+Station,A_Boss88_5,ST-Barrel,3,0,ea,A rail,3,turn + mill,CW614N,44.3167,ST-Barrel,"Register flange against lug. Maximum .04 compression, grade by neck length.",HOLD
+Station,A_Boss98_0,ST-Barrel,3,0,ea,A rail,3,turn + mill,CW614N,44.3167,ST-Barrel,"Register flange against lug. Maximum .04 compression, grade by neck length.",HOLD
+Station,A_Boss105_0,ST-Barrel,3,0,ea,A rail,3,turn + mill,CW614N,44.3167,ST-Barrel,"Register flange against lug. Maximum .04 compression, grade by neck length.",HOLD
+Station,A_Boss159_5,ST-Barrel,3,0,ea,A rail,3,turn + mill,CW614N,44.3167,ST-Barrel,"Register flange against lug. Maximum .04 compression, grade by neck length.",HOLD
+Station,A_Nut87,Bridge-M3,3,0,ea,A rail,3,turn,17-4 PH H1150,32.6003,Bridge-M3,"Face flush. Ø3.55 counterbore, 4.80 deep.",HOLD
+Station,A_Nut159,Bridge-M3,3,0,ea,A rail,3,turn,17-4 PH H1150,32.6003,Bridge-M3,"Face flush. Ø3.55 counterbore, 4.80 deep.",HOLD
+Station,A_JA9105_P1_shell,1327FP,3,0,ea,DS-PP1545 p30,3,supplier,Anderson resin,682.4516,1327FP,,HOLD
+Station,A_JA9105_P1_contact,261G3-LPBK,3,0,ea,DS-PP1545 p31,3,supplier,silver plated Cu,130.5643,261G3-LPBK,,HOLD
+Station,A_Nib00,Keyway-nib,3,0,site,A rail,3,meter,retention compound,1.6314,Keyway-nib,Post-fill at lock groove. Verify housing resin and pull.,HOLD
+Station,A_Nib01,Keyway-nib,3,0,site,A rail,3,meter,retention compound,1.6314,Keyway-nib,Post-fill at lock groove. Verify housing resin and pull.,HOLD
+Station,A_JA9105_P2_shell,1327G6FP,3,0,ea,DS-PP1545 p30,3,supplier,Anderson resin,682.4516,1327G6FP,,HOLD
+Station,A_JA9105_P2_contact,261G3-LPBK,3,0,ea,DS-PP1545 p31,3,supplier,silver plated Cu,130.5643,261G3-LPBK,,HOLD
+Station,A_Nib10,Keyway-nib,3,0,site,A rail,3,meter,retention compound,1.6314,Keyway-nib,Post-fill at lock groove. Verify housing resin and pull.,HOLD
+Station,A_Nib11,Keyway-nib,3,0,site,A rail,3,meter,retention compound,1.6314,Keyway-nib,Post-fill at lock groove. Verify housing resin and pull.,HOLD
+Station,A_HeelScrew0,DIN 7991 M2.5 x 8,3,0,ea,DIN 7991 A2,3,Buy,304 SS,48.8375,DIN 7991 M2.5 x 8,,HOLD
+Station,A_HeelScrew1,DIN 7991 M2.5 x 8,3,0,ea,DIN 7991 A2,3,Buy,304 SS,48.8375,DIN 7991 M2.5 x 8,,HOLD
+Station,A_Keeper,Rail-A-back,3,0,ea,A rail,3,machine,PPS-GF40,510.106,Rail-A-back,,HOLD
+Station,A_ShutterPin,Slide-pin,3,0,ea,A rail,3,turn,304 SS,27.7509,Slide-pin,Upset the top after inserting both blades.,HOLD
+Station,A_SlideUpper,Rail-R-slide,3,0,ea,A rail,3,machine,PPS-GF40,216.7322,Rail-R-slide,,HOLD
+Station,A_BrakeUpper,ST-Drag,3,0,ea,A rail,3,Knife,silicone V-0 50A,2.3327,ST-Drag,Bond in fin pocket. 0.75 free and 0.63 installed. Grade pull force individually.,HOLD
+Station,A_SlideLower,Rail-R-slide,3,0,ea,A rail,3,machine,PPS-GF40,216.7322,Rail-R-slide,,HOLD
+Station,A_BrakeLower,ST-Drag,3,0,ea,A rail,3,Knife,silicone V-0 50A,2.3327,ST-Drag,Bond in fin pocket. 0.75 free and 0.63 installed. Grade pull force individually.,HOLD
+Station,A_JA9105_body,43025-1200,3,0,ea,43025 family drawing,3,supplier,Molex moulding,928.0181,43025-1200,,HOLD
+Station,A_JA9105_C1,43030-0002,3,0,ea,Molex 43020/25,3,supplier,plated copper,16.4255,43030-0002,,HOLD
+Station,A_JA9105_C2,43030-0002,3,0,ea,Molex 43020/25,3,supplier,plated copper,16.4255,43030-0002,,HOLD
+Station,A_JA9105_C3,43030-0002,3,0,ea,Molex 43020/25,3,supplier,plated copper,16.4255,43030-0002,,HOLD
+Station,A_JA9105_C4,43030-0002,3,0,ea,Molex 43020/25,3,supplier,plated copper,16.4255,43030-0002,,HOLD
+Station,A_JA9105_C7,43030-0002,3,0,ea,Molex 43020/25,3,supplier,plated copper,16.4255,43030-0002,,HOLD
+Station,A_JA9105_C8,43030-0002,3,0,ea,Molex 43020/25,3,supplier,plated copper,16.4255,43030-0002,,HOLD
+Station,A_SignalScrew0,DIN 7991 M1.6 x 4,3,0,ea,Small metric turned screw A2,3,Select,304 SS,10.9726,DIN 7991 M1.6 x 4,,HOLD
+Station,A_SignalScrew1,DIN 7991 M1.6 x 4,3,0,ea,Small metric turned screw A2,3,Select,304 SS,10.9726,DIN 7991 M1.6 x 4,,HOLD
+Station,A_SignalKeeper,ST-MF-heel,3,0,ea,A rail,3,machine,PPS-GF40,331.7406,ST-MF-heel,,HOLD
+Station,A_J1801_C1_cup,C3-CUP-A,3,0,ea,proposed solder adapter,3,turn,Au/Ni brass,18.4779,C3-CUP-A,,HOLD
+Station,A_J1801_C2_cup,C3-CUP-A,3,0,ea,proposed solder adapter,3,turn,Au/Ni brass,18.4779,C3-CUP-A,,HOLD
+Station,A_J1801_C3_cup,C3-CUP-A,3,0,ea,proposed solder adapter,3,turn,Au/Ni brass,18.4779,C3-CUP-A,,HOLD
+Station,A_J1801_C4_cup,C3-CUP-A,3,0,ea,proposed solder adapter,3,turn,Au/Ni brass,18.4779,C3-CUP-A,,HOLD
+Station,A_S90072,D2F-01L-D3,3,0,ea,Omron D2F p3–4,3,supplier,Omron resin,442.3822,D2F-01L-D3,,HOLD
+Station,A_S90072_act,Included with S90072,0,0,ea,A rail,3,Included,stainless,12.5892,,,HOLD
+Station,A_S90072_tail,Included with S90072,0,0,ea,A rail,3,Included,plated alloy,7.8828,,,HOLD
+Station,A_S900720FixWasher,DIN 433 M2,3,0,ea,DIN 433 A2,3,Buy,304 SS,3.6309,DIN 433 M2,,HOLD
+Station,A_S900720FixBolt,DIN 912 M2 x 8,3,0,ea,DIN 912 A2-70,3,Buy,A2-70,45.1845,DIN 912 M2 x 8,Set to .08 to .10 Nm on washer after jigging. Check full usable engagement.,HOLD
+Station,A_S900720FixSeat,ST-D2F-insert-1.4,3,0,ea,A rail,3,turn,17-4 PH H900,10.4898,ST-D2F-insert-1.4,"Captive press bush. Face toward switch. Qualify pull, spin and grip before fitting.",HOLD
+Station,A_S900721FixWasher,DIN 433 M2,3,0,ea,DIN 433 A2,3,Buy,304 SS,3.6309,DIN 433 M2,,HOLD
+Station,A_S900721FixBolt,DIN 912 M2 x 8,3,0,ea,DIN 912 A2-70,3,Buy,A2-70,45.1845,DIN 912 M2 x 8,Set to .08 to .10 Nm on washer after jigging. Check full usable engagement.,HOLD
+Station,A_S900721FixSeat,ST-D2F-insert-1.4,3,0,ea,A rail,3,turn,17-4 PH H900,10.4898,ST-D2F-insert-1.4,"Captive press bush. Face toward switch. Qualify pull, spin and grip before fitting.",HOLD
+Station,A_S90072Cheek,Latch-1,3,0,ea,A rail,3,Fine blank,304 SS,57.9104,Latch-1,,HOLD
+Station,A_S9404,D2F-01L-D3,3,0,ea,Omron D2F p3–4,3,supplier,Omron resin,442.3822,D2F-01L-D3,,HOLD
+Station,A_S9404_act,Included with S9404,0,0,ea,A rail,3,Included,stainless,12.5892,,,HOLD
+Station,A_S9404_tail,Included with S9404,0,0,ea,A rail,3,Included,plated alloy,7.8828,,,HOLD
+Station,A_S94040FixWasher,DIN 433 M2,3,0,ea,DIN 433 A2,3,Buy,304 SS,3.6309,DIN 433 M2,,HOLD
+Station,A_S94040FixBolt,DIN 912 M2 x 10,3,0,ea,DIN 912 A2-70,3,Buy,A2-70,51.4677,DIN 912 M2 x 10,Set to .08 to .10 Nm on washer after jigging. Check full usable engagement.,HOLD
+Station,A_S94040FixSeat,ST-D2F-insert-3.0,3,0,ea,A rail,3,turn,17-4 PH H900,12.4175,ST-D2F-insert-3.0,"Captive press bush. Face toward switch. Qualify pull, spin and grip before fitting.",HOLD
+Station,A_S94041FixWasher,DIN 433 M2,3,0,ea,DIN 433 A2,3,Buy,304 SS,3.6309,DIN 433 M2,,HOLD
+Station,A_S94041FixBolt,DIN 912 M2 x 10,3,0,ea,DIN 912 A2-70,3,Buy,A2-70,51.4677,DIN 912 M2 x 10,Set to .08 to .10 Nm on washer after jigging. Check full usable engagement.,HOLD
+Station,A_S94041FixSeat,ST-D2F-insert-3.0,3,0,ea,A rail,3,turn,17-4 PH H900,12.4175,ST-D2F-insert-3.0,"Captive press bush. Face toward switch. Qualify pull, spin and grip before fitting.",HOLD
+Station,A_Body,Rail-A,3,0,ea,A rail,3,machine,PPS-GF40,11827.7478,Rail-A,,HOLD
+Station,B_Boss88_5,ST-Barrel,3,0,ea,B rail,3,turn + mill,CW614N,44.3167,ST-Barrel,"Register flange against lug. Maximum .04 compression, grade by neck length.",HOLD
+Station,B_Boss98_0,ST-Barrel,3,0,ea,B rail,3,turn + mill,CW614N,44.3167,ST-Barrel,"Register flange against lug. Maximum .04 compression, grade by neck length.",HOLD
+Station,B_Boss105_0,ST-Barrel,3,0,ea,B rail,3,turn + mill,CW614N,44.3167,ST-Barrel,"Register flange against lug. Maximum .04 compression, grade by neck length.",HOLD
+Station,B_Boss159_5,ST-Barrel,3,0,ea,B rail,3,turn + mill,CW614N,44.3167,ST-Barrel,"Register flange against lug. Maximum .04 compression, grade by neck length.",HOLD
+Station,B_Nut87,Bridge-M3,3,0,ea,B rail,3,turn,17-4 PH H1150,32.6003,Bridge-M3,"Face flush. Ø3.55 counterbore, 4.80 deep.",HOLD
+Station,B_Nut159,Bridge-M3,3,0,ea,B rail,3,turn,17-4 PH H1150,32.6003,Bridge-M3,"Face flush. Ø3.55 counterbore, 4.80 deep.",HOLD
+Station,B_Guide_1,Index-1,3,0,ea,B rail,3,turn,17-4 PH H900,376.8275,Index-1,,HOLD
+Station,B_Guide_2,Index-2,3,0,ea,B rail,3,turn,17-4 PH H900,250.3784,Index-2,,HOLD
+Station,B_JB9105_P1_shell,1327FP,3,0,ea,DS-PP1545 p30,3,supplier,Anderson resin,682.4516,1327FP,,HOLD
+Station,B_JB9105_P1_contact,261G3-LPBK,3,0,ea,DS-PP1545 p31,3,supplier,silver plated Cu,130.5643,261G3-LPBK,,HOLD
+Station,B_Nib00,Keyway-nib,3,0,site,B rail,3,meter,retention compound,1.6314,Keyway-nib,Post-fill at lock groove. Verify housing resin and pull.,HOLD
+Station,B_Nib01,Keyway-nib,3,0,site,B rail,3,meter,retention compound,1.6314,Keyway-nib,Post-fill at lock groove. Verify housing resin and pull.,HOLD
+Station,B_JB9105_P2_shell,1327G6FP,3,0,ea,DS-PP1545 p30,3,supplier,Anderson resin,682.4516,1327G6FP,,HOLD
+Station,B_JB9105_P2_contact,261G3-LPBK,3,0,ea,DS-PP1545 p31,3,supplier,silver plated Cu,130.5643,261G3-LPBK,,HOLD
+Station,B_Nib10,Keyway-nib,3,0,site,B rail,3,meter,retention compound,1.6314,Keyway-nib,Post-fill at lock groove. Verify housing resin and pull.,HOLD
+Station,B_Nib11,Keyway-nib,3,0,site,B rail,3,meter,retention compound,1.6314,Keyway-nib,Post-fill at lock groove. Verify housing resin and pull.,HOLD
+Station,B_HeelScrew0,DIN 7991 M2.5 x 8,3,0,ea,DIN 7991 A2,3,Buy,304 SS,48.8375,DIN 7991 M2.5 x 8,,HOLD
+Station,B_HeelScrew1,DIN 7991 M2.5 x 8,3,0,ea,DIN 7991 A2,3,Buy,304 SS,48.8375,DIN 7991 M2.5 x 8,,HOLD
+Station,B_Keeper,Rail-B-back,3,0,ea,B rail,3,machine,PPS-GF40,570.4135,Rail-B-back,,HOLD
+Station,B_ShutterPin,Slide-pin,3,0,ea,B rail,3,turn,304 SS,27.7509,Slide-pin,Upset the top after inserting both blades.,HOLD
+Station,B_SlideUpper,Rail-L-slide,3,0,ea,B rail,3,machine,PPS-GF40,216.7322,Rail-L-slide,,HOLD
+Station,B_BrakeUpper,ST-Drag,3,0,ea,B rail,3,Knife,silicone V-0 50A,2.3327,ST-Drag,Bond in fin pocket. 0.75 free and 0.63 installed. Grade pull force individually.,HOLD
+Station,B_SlideLower,Rail-L-slide,3,0,ea,B rail,3,machine,PPS-GF40,216.7322,Rail-L-slide,,HOLD
+Station,B_BrakeLower,ST-Drag,3,0,ea,B rail,3,Knife,silicone V-0 50A,2.3327,ST-Drag,Bond in fin pocket. 0.75 free and 0.63 installed. Grade pull force individually.,HOLD
+Station,B_JB9105_body,43020-1200,3,0,ea,43020 family drawing,3,supplier,Molex moulding,1560.0807,43020-1200,,HOLD
+Station,B_JB9105_C1,43031-0002,3,0,ea,Molex 43020/25,3,supplier,plated copper,15.8632,43031-0002,,HOLD
+Station,B_JB9105_C2,43031-0002,3,0,ea,Molex 43020/25,3,supplier,plated copper,15.8632,43031-0002,,HOLD
+Station,B_JB9105_C3,43031-0002,3,0,ea,Molex 43020/25,3,supplier,plated copper,15.8632,43031-0002,,HOLD
+Station,B_JB9105_C4,43031-0002,3,0,ea,Molex 43020/25,3,supplier,plated copper,15.8632,43031-0002,,HOLD
+Station,B_JB9105_C7,43031-0002,3,0,ea,Molex 43020/25,3,supplier,plated copper,15.8632,43031-0002,,HOLD
+Station,B_JB9105_C8,43031-0002,3,0,ea,Molex 43020/25,3,supplier,plated copper,15.8632,43031-0002,,HOLD
+Station,B_JB9105_C11,43031-0002,3,0,ea,Molex 43020/25,3,supplier,plated copper,15.8632,43031-0002,,HOLD
+Station,B_JB9105_C12,43031-0002,3,0,ea,Molex 43020/25,3,supplier,plated copper,15.8632,43031-0002,,HOLD
+Station,B_J1802_C1_cup,C3-CUP-B,3,0,ea,proposed solder adapter,3,turn,Au/Ni brass,10.2555,C3-CUP-B,,HOLD
+Station,B_J1802_C1_sleeve,P70-1000045R,3,0,ea,Harwin DRG-02618,3,supplier,Au/Ni brass,4.0182,P70-1000045R,,HOLD
+Station,B_J1802_C1_tip,Included with barrel,0,0,ea,B rail,3,Included,Au/Ni brass,1.1133,,,HOLD
+Station,B_J1802_C2_cup,C3-CUP-B,3,0,ea,proposed solder adapter,3,turn,Au/Ni brass,10.2555,C3-CUP-B,,HOLD
+Station,B_J1802_C2_sleeve,P70-1000045R,3,0,ea,Harwin DRG-02618,3,supplier,Au/Ni brass,4.0182,P70-1000045R,,HOLD
+Station,B_J1802_C2_tip,Included with barrel,0,0,ea,B rail,3,Included,Au/Ni brass,1.1133,,,HOLD
+Station,B_J1802_C3_cup,C3-CUP-B,3,0,ea,proposed solder adapter,3,turn,Au/Ni brass,10.2555,C3-CUP-B,,HOLD
+Station,B_J1802_C3_sleeve,P70-1000045R,3,0,ea,Harwin DRG-02618,3,supplier,Au/Ni brass,4.0182,P70-1000045R,,HOLD
+Station,B_J1802_C3_tip,Included with barrel,0,0,ea,B rail,3,Included,Au/Ni brass,1.1133,,,HOLD
+Station,B_J1802_C4_cup,C3-CUP-B,3,0,ea,proposed solder adapter,3,turn,Au/Ni brass,10.2555,C3-CUP-B,,HOLD
+Station,B_J1802_C4_sleeve,P70-1000045R,3,0,ea,Harwin DRG-02618,3,supplier,Au/Ni brass,4.0182,P70-1000045R,,HOLD
+Station,B_J1802_C4_tip,Included with barrel,0,0,ea,B rail,3,Included,Au/Ni brass,1.1133,,,HOLD
+Station,B_S90071,D2F-01L-D3,3,0,ea,Omron D2F p3–4,3,supplier,Omron resin,442.3822,D2F-01L-D3,,HOLD
+Station,B_S90071_act,Included with S90071,0,0,ea,B rail,3,Included,stainless,12.5892,,,HOLD
+Station,B_S90071_tail,Included with S90071,0,0,ea,B rail,3,Included,plated alloy,7.8828,,,HOLD
+Station,B_S900710FixWasher,DIN 433 M2,3,0,ea,DIN 433 A2,3,Buy,304 SS,3.6309,DIN 433 M2,,HOLD
+Station,B_S900710FixBolt,SFE-M2-8-A2,3,0,ea,Accu 6470 SFE-M2-8-A2,3,Buy,304 SS,38.7395,SFE-M2-8-A2,Use standard unmodified A2 part. Gauge X116.375 lower and X125.90 upper.,HOLD
+Station,B_S900710FixSeat,ST-D2F-insert-1.4,3,0,ea,B rail,3,turn,17-4 PH H900,10.4898,ST-D2F-insert-1.4,"Captive press bush. Face toward switch. Qualify pull, spin and grip before fitting.",HOLD
+Station,B_S900711FixWasher,DIN 433 M2,3,0,ea,DIN 433 A2,3,Buy,304 SS,3.6309,DIN 433 M2,,HOLD
+Station,B_S900711FixBolt,SFE-M2-8-A2,3,0,ea,Accu 6470 SFE-M2-8-A2,3,Buy,304 SS,38.7395,SFE-M2-8-A2,Use standard unmodified A2 part. Gauge X116.375 lower and X125.90 upper.,HOLD
+Station,B_S900711FixSeat,ST-D2F-insert-1.4,3,0,ea,B rail,3,turn,17-4 PH H900,10.4898,ST-D2F-insert-1.4,"Captive press bush. Face toward switch. Qualify pull, spin and grip before fitting.",HOLD
+Station,B_S90071Cheek,Latch-2,3,0,ea,B rail,3,Fine blank,301 stainless quarter hard,38.6069,Latch-2,,HOLD
+Station,B_S9405,D2F-01L-D3,3,0,ea,Omron D2F p3–4,3,supplier,Omron resin,442.3822,D2F-01L-D3,,HOLD
+Station,B_S9405_act,Included with S9405,0,0,ea,B rail,3,Included,stainless,12.5892,,,HOLD
+Station,B_S9405_tail,Included with S9405,0,0,ea,B rail,3,Included,plated alloy,7.8828,,,HOLD
+Station,B_S94050FixWasher,DIN 433 M2,3,0,ea,DIN 433 A2,3,Buy,304 SS,3.6309,DIN 433 M2,,HOLD
+Station,B_S94050FixBolt,DIN 912 M2 x 10,3,0,ea,DIN 912 A2-70,3,Buy,A2-70,51.4677,DIN 912 M2 x 10,Set to .08 to .10 Nm on washer after jigging. Check full usable engagement.,HOLD
+Station,B_S94050FixSeat,ST-D2F-insert-3.0,3,0,ea,B rail,3,turn,17-4 PH H900,12.4175,ST-D2F-insert-3.0,"Captive press bush. Face toward switch. Qualify pull, spin and grip before fitting.",HOLD
+Station,B_S94051FixWasher,DIN 433 M2,3,0,ea,DIN 433 A2,3,Buy,304 SS,3.6309,DIN 433 M2,,HOLD
+Station,B_S94051FixBolt,DIN 912 M2 x 10,3,0,ea,DIN 912 A2-70,3,Buy,A2-70,51.4677,DIN 912 M2 x 10,Set to .08 to .10 Nm on washer after jigging. Check full usable engagement.,HOLD
+Station,B_S94051FixSeat,ST-D2F-insert-3.0,3,0,ea,B rail,3,turn,17-4 PH H900,12.4175,ST-D2F-insert-3.0,"Captive press bush. Face toward switch. Qualify pull, spin and grip before fitting.",HOLD
+Station,B_Body,Rail-B,3,0,ea,B rail,3,machine,PPS-GF40,11488.3066,Rail-B,,HOLD
+Member,S9685_act,Included with S9685,0,0,ea,Frame,2,Included,stainless,14.9415,,,HOLD
+Member,Blank,ST-Pilot-blank,2,0,ea,Frame,2,turn,PEEK,162.5582,ST-Pilot-blank,Pin fixture or shared slotted driver. Check installed travel. Lock after assignment.,HOLD
+Pilot,S9685_act,Included with S9685,0,0,ea,Pilot,1,Included,stainless,12.5892,,,HOLD
+Pilot,PilotToken,C3-PILOT,1,0,ea,Pilot,1,turn,PEEK,171.8644,C3-PILOT,Pin fixture or shared slotted driver. Check installed travel. Lock after assignment.,HOLD
+EndRole,S9671_act,Included with S9671,0,0,ea,Frame,1,Included,PBT,1.0526,,,HOLD
+EndRole,S9671Stop,ST-Role-stop,1,0,ea,Frame,1,turn,unfilled PEEK,9.1525,ST-Role-stop,,HOLD
+EndRole,S9671Grade,C3-CAM-ADJ,1,0,ea,Frame,1,turn,unfilled PEEK,3.7501,C3-CAM-ADJ,"One retained disc, select or lap to measured operation. Never stack.",HOLD
+EndRole,S9673_act,Included with S9673,0,0,ea,Frame,1,Included,PBT,1.0526,,,HOLD
+EndRole,S9673Stop,ST-Role-stop,1,0,ea,Frame,1,turn,unfilled PEEK,9.1525,ST-Role-stop,,HOLD
+EndRole,S9673Grade,C3-CAM-ADJ,1,0,ea,Frame,1,turn,unfilled PEEK,3.7501,C3-CAM-ADJ,"One retained disc, select or lap to measured operation. Never stack.",HOLD
+VacantRole,S9671_act,Included with S9671,0,0,ea,Switch positions,2,Included,PBT,2.7026,,,HOLD
+VacantRole,S9673_act,Included with S9673,0,0,ea,Switch positions,2,Included,PBT,2.7026,,,HOLD
+VacantRole,S9671Stop,ST-Role-stop,2,0,ea,VacantRole,2,turn,unfilled PEEK,9.1525,ST-Role-stop,,HOLD
+VacantRole,S9671Grade,C3-CAM-ADJ,2,0,ea,VacantRole,2,turn,unfilled PEEK,3.7501,C3-CAM-ADJ,"One retained disc, select or lap to measured operation. Never stack.",HOLD
+VacantRole,S9673Stop,ST-Role-stop,2,0,ea,VacantRole,2,turn,unfilled PEEK,9.1525,ST-Role-stop,,HOLD
+VacantRole,S9673Grade,C3-CAM-ADJ,2,0,ea,VacantRole,2,turn,unfilled PEEK,3.7501,C3-CAM-ADJ,"One retained disc, select or lap to measured operation. Never stack.",HOLD
+Engaged,S9402_act,Included with S9402,0,0,ea,Boot cradle,0,Alternate pose,stainless,12.5892,,,HOLD
+Engaged,S9403_act,Included with S9403,0,0,ea,Boot cradle,0,Alternate pose,stainless,12.5892,,,HOLD
+Disengaged,S9402_act,Included with S9402,0,0,ea,Switch positions,3,Included,stainless,14.9415,,,HOLD
+Disengaged,S9403_act,Included with S9403,0,0,ea,Switch positions,3,Included,stainless,14.9415,,,HOLD
+InletGuard,Seat0,ST-Inlet-lock,3,0,ea,Station • closed inlet,3,turn,304 SS,18.0456,ST-Inlet-lock,Tip at Z80.05. Keep proof open.,HOLD
+InletGuard,SeatRing0,ST-Inlet-ring,3,0,ea,Station • closed inlet,3,Fine blank,301 spring,1.0267,ST-Inlet-ring,Stake after insertion.,HOLD
+InletGuard,Seat1,ST-Inlet-lock,3,0,ea,Station • closed inlet,3,turn,304 SS,18.0456,ST-Inlet-lock,Tip at Z80.05. Keep proof open.,HOLD
+InletGuard,SeatRing1,ST-Inlet-ring,3,0,ea,Station • closed inlet,3,Fine blank,301 spring,1.0267,ST-Inlet-ring,Stake after insertion.,HOLD
+InletGuard,ColdShield,ST-Cold-shield,3,0,ea,Station • closed inlet,3,mould,PPS-GF40,4799.2863,ST-Cold-shield,Gauged contacts. No boot proof.,HOLD
+Plug,JBAT1_1_shell,1327FP,3,0,ea,DS-PP1545 p30,3,supplier,Anderson resin,682.4516,1327FP,,HOLD
+Plug,JBAT1_1_contact,261G3-LPBK,3,0,ea,DS-PP1545 p31,3,supplier,silver plated Cu,130.5643,261G3-LPBK,,HOLD
+Plug,JBAT1K00,Boot-nib,3,0,site,Moving boot,3,meter,retention compound,0.8605,Boot-nib,,HOLD
+Plug,JBAT1K01,Boot-nib,3,0,site,Moving boot,3,meter,retention compound,0.8605,Boot-nib,,HOLD
+Plug,JBAT1_2_shell,1327G6FP,3,0,ea,DS-PP1545 p30,3,supplier,Anderson resin,682.4516,1327G6FP,,HOLD
+Plug,JBAT1_2_contact,261G3-LPBK,3,0,ea,DS-PP1545 p31,3,supplier,silver plated Cu,130.5643,261G3-LPBK,,HOLD
+Plug,JBAT1K10,Boot-nib,3,0,site,Moving boot,3,meter,retention compound,0.8605,Boot-nib,,HOLD
+Plug,JBAT1K11,Boot-nib,3,0,site,Moving boot,3,meter,retention compound,0.8605,Boot-nib,,HOLD
+Plug,J110_body,43020-1000,3,0,ea,43020 family drawing,3,supplier,Molex moulding,1345.1511,43020-1000,,HOLD
+Plug,J110_C4,43031-0002,3,0,ea,Molex 43020/25,3,supplier,plated copper,15.8632,43031-0002,,HOLD
+Plug,J110_C5,43031-0002,3,0,ea,Molex 43020/25,3,supplier,plated copper,15.8632,43031-0002,,HOLD
+Plug,J110_C9,43031-0002,3,0,ea,Molex 43020/25,3,supplier,plated copper,15.8632,43031-0002,,HOLD
+Plug,J110_C10,43031-0002,3,0,ea,Molex 43020/25,3,supplier,plated copper,15.8632,43031-0002,,HOLD
+Plug,Screw0,DIN 7991 M2 x 10,3,0,ea,DIN 7991 A2,3,Buy,304 SS,36.392,DIN 7991 M2 x 10,,HOLD
+Plug,Screw1,DIN 7991 M2 x 10,3,0,ea,DIN 7991 A2,3,Buy,304 SS,36.392,DIN 7991 M2 x 10,,HOLD
+Plug,CableScrew0,DIN 7991 M2 x 22,3,0,ea,DIN 7991 A2 x25,3,Shorten,304 SS,74.0911,DIN 7991 M2 x 22,,HOLD
+Plug,CableScrew1,DIN 7991 M2 x 22,3,0,ea,DIN 7991 A2 x25,3,Shorten,304 SS,74.0911,DIN 7991 M2 x 22,,HOLD
+Plug,Cap,ST-Plug-clamp,3,0,ea,Moving boot,3,machine,PBT-GF30 V-0,2804.2214,ST-Plug-clamp,,HOLD
+Plug,Shell,ST-Plug-case,3,0,ea,Moving boot,3,machine,PBT-GF30 V-0,7902.3814,ST-Plug-case,,HOLD
+Plug,BootLock1Clip,ST-Bootee-clip,3,0,ea,Moving boot,3,Fine blank,301 spring,1.4362,ST-Bootee-clip,Install through side relief and stake. Verify captive travel.,HOLD
+Plug,BootLock1Screw,ST-Boot-lock,3,0,ea,Moving boot,3,turn,304 SS,21.1237,ST-Boot-lock,Calibrate after measuring the individual operating height.,HOLD
+Plug,BootLock1Tip,ST-Boot-pin,3,0,ea,Moving boot,3,turn,unfilled PEEK,6.2854,ST-Boot-pin,Calibrate after measuring the individual operating height.,HOLD
+Plug,BootLock2Clip,ST-Bootee-clip,3,0,ea,Moving boot,3,Fine blank,301 spring,1.4362,ST-Bootee-clip,Install through side relief and stake. Verify captive travel.,HOLD
+Plug,BootLock2Screw,ST-Boot-lock,3,0,ea,Moving boot,3,turn,304 SS,21.1237,ST-Boot-lock,Calibrate after measuring the individual operating height.,HOLD
+Plug,BootLock2Tip,ST-Boot-pin,3,0,ea,Moving boot,3,turn,unfilled PEEK,6.2854,ST-Boot-pin,Calibrate after measuring the individual operating height.,HOLD
+LeadGuard,CapScrew0,ST-Battery-blind,3,0,ea,Detached lead • guard,3,turn,304 SS,19.3236,ST-Battery-blind,,HOLD
+LeadGuard,CapRing0,ST-Blind-ring,3,0,ea,Detached lead • guard,3,Fine blank,301 spring,1.0955,ST-Blind-ring,Stake outer edge after seating.,HOLD
+LeadGuard,CapScrew1,ST-Battery-blind,3,0,ea,Detached lead • guard,3,turn,304 SS,19.3236,ST-Battery-blind,,HOLD
+LeadGuard,CapRing1,ST-Blind-ring,3,0,ea,Detached lead • guard,3,Fine blank,301 spring,1.0955,ST-Blind-ring,Stake outer edge after seating.,HOLD
+LeadGuard,PlugCover,ST-Battery-shield,3,0,ea,Detached lead • guard,3,mould,PBT V-0,2403.7486,ST-Battery-shield,,HOLD
+Cap,Nut87,Bridge-M3,1,0,ea,Cap rail,1,turn,17-4 PH H1150,32.6003,Bridge-M3,"Face flush. Ø3.55 counterbore, 4.80 deep.",HOLD
+Cap,Nut159,Bridge-M3,1,0,ea,Cap rail,1,turn,17-4 PH H1150,32.6003,Bridge-M3,"Face flush. Ø3.55 counterbore, 4.80 deep.",HOLD
+Cap,J9107_body,43025-1200,1,0,ea,43025 family drawing,1,supplier,Molex moulding,928.0181,43025-1200,,HOLD
+Cap,J9107_C1,43030-0002,1,0,ea,Molex 43020/25,1,supplier,plated copper,16.4255,43030-0002,,HOLD
+Cap,J9107_C2,43030-0002,1,0,ea,Molex 43020/25,1,supplier,plated copper,16.4255,43030-0002,,HOLD
+Cap,J9107_C11,43030-0002,1,0,ea,Molex 43020/25,1,supplier,plated copper,16.4255,43030-0002,,HOLD
+Cap,J9107_C12,43030-0002,1,0,ea,Molex 43020/25,1,supplier,plated copper,16.4255,43030-0002,,HOLD
+Cap,SignalScrew0,DIN 7991 M1.6 x 4,1,0,ea,Small metric turned screw A2,1,Select,304 SS,10.9726,DIN 7991 M1.6 x 4,,HOLD
+Cap,SignalScrew1,DIN 7991 M1.6 x 4,1,0,ea,Small metric turned screw A2,1,Select,304 SS,10.9726,DIN 7991 M1.6 x 4,,HOLD
+Cap,SignalKeeper,ST-MF-heel,1,0,ea,Cap rail,1,machine,PPS-GF40,331.7406,ST-MF-heel,,HOLD
+Cap,J1803_C2_cup,C3-CUP-A,1,0,ea,proposed solder adapter,1,turn,Au/Ni brass,18.4779,C3-CUP-A,,HOLD
+Cap,J1803_C3_cup,C3-CUP-A,1,0,ea,proposed solder adapter,1,turn,Au/Ni brass,18.4779,C3-CUP-A,,HOLD
+Cap,Body,Rail-Cap,1,0,ea,Cap rail,1,machine,PPS-GF40,21292.6227,Rail-Cap,,HOLD
+Cap,Cam1Seat,ST-Cam-bush,1,0,ea,Cap rail,1,turn,brass,53.6727,ST-Cam-bush,,HOLD
+Cap,Cam1Tip,ST-Cam-tip,1,0,ea,Cap rail,1,turn,unfilled PEEK,11.8604,ST-Cam-tip,,HOLD
+Cap,Cam1Stud,ST-Cam-stud,1,0,ea,Cap rail,1,turn,304 SS,77.6959,ST-Cam-stud,,HOLD
+Cap,Cam1Lock,DIN 934 M3,1,0,ea,DIN 934 A2,1,Buy,304 SS,45.9088,DIN 934 M3,,HOLD
+Cap,Cam2Seat,ST-Cam-bush,1,0,ea,Cap rail,1,turn,brass,53.6727,ST-Cam-bush,,HOLD
+Cap,Cam2Tip,ST-Cam-tip,1,0,ea,Cap rail,1,turn,unfilled PEEK,11.8604,ST-Cam-tip,,HOLD
+Cap,Cam2Stud,ST-Cam-stud,1,0,ea,Cap rail,1,turn,304 SS,77.6959,ST-Cam-stud,,HOLD
+Cap,Cam2Lock,DIN 934 M3,1,0,ea,DIN 934 A2,1,Buy,304 SS,45.9088,DIN 934 M3,,HOLD
+Cap,SkinBolt00,DIN 7991 M2 x 6,1,0,ea,DIN 7991 A2,1,Buy,304 SS,23.8256,DIN 7991 M2 x 6,,HOLD
+Cap,SkinBolt01,DIN 7991 M2 x 6,1,0,ea,DIN 7991 A2,1,Buy,304 SS,23.8256,DIN 7991 M2 x 6,,HOLD
+Cap,SkinBolt10,DIN 7991 M2 x 6,1,0,ea,DIN 7991 A2,1,Buy,304 SS,23.8256,DIN 7991 M2 x 6,,HOLD
+Cap,SkinBolt20,DIN 7991 M2 x 6,1,0,ea,DIN 7991 A2,1,Buy,304 SS,23.8256,DIN 7991 M2 x 6,,HOLD
+Cap,SkinBolt21,DIN 7991 M2 x 6,1,0,ea,DIN 7991 A2,1,Buy,304 SS,23.8256,DIN 7991 M2 x 6,,HOLD
+Cap,Cover,Cover,1,0,ea,Cap rail,1,laser + form,5052-H32,4977.7057,Cover,,HOLD
+Cap,R1801,MRS25000C1200FCT00,1,0,ea,Vishay 28724 p3,1,supplier,coated film,31.9068,MRS25000C1200FCT00,,HOLD
+Cap,R1801.1,Included with R1801,0,0,ea,Passive terminations,1,Included,tinned copper,1.9285,,,HOLD
+Cap,END_HCore,Included with END_H,0,0,ea,Passive terminations,1,Included,tinned copper,0.7634,,,HOLD
+Cap,END_H,C3-FLEX-24,34.016,0.0,mm,KeyHarness.csv,1,wire,"stranded Cu, insulated",37.8504,C3-FLEX-24,J9107.S1 to R1801.1,HOLD
+Cap,END_HTip,Included with END_H,0,0,ea,Passive terminations,1,Included,tinned copper,0.7917,,,HOLD
+Cap,END_HFill,ST-Lap,1,0,site,Passive terminations,1,join,SAC305,0.0932,ST-Lap,,HOLD
+Cap,END_HSleeve,ST-Lap-sleeve,1,0,ea,Passive terminations,1,shrink,polyolefin lined,8.8075,ST-Lap-sleeve,,HOLD
+Cap,R1801.2,Included with R1801,0,0,ea,Passive terminations,1,Included,tinned copper,1.9285,,,HOLD
+Cap,END_LCore,Included with END_L,0,0,ea,Passive terminations,1,Included,tinned copper,0.7634,,,HOLD
+Cap,END_L,C3-FLEX-24,36.986,0.0,mm,KeyHarness.csv,1,wire,"stranded Cu, insulated",41.7919,C3-FLEX-24,J9107.S2 to R1801.2,HOLD
+Cap,END_LTip,Included with END_L,0,0,ea,Passive terminations,1,Included,tinned copper,0.7917,,,HOLD
+Cap,END_LFill,ST-Lap,1,0,site,Passive terminations,1,join,SAC305,0.0932,ST-Lap,,HOLD
+Cap,END_LSleeve,ST-Lap-sleeve,1,0,ea,Passive terminations,1,shrink,polyolefin lined,8.8075,ST-Lap-sleeve,,HOLD
+Cap,R1802,MRS25000C1200FCT00,1,0,ea,Vishay 28724 p3,1,supplier,coated film,31.9068,MRS25000C1200FCT00,,HOLD
+Cap,R1802.1,Included with R1802,0,0,ea,Passive terminations,1,Included,tinned copper,5.0645,,,HOLD
+Cap,END_YCore,Included with END_Y,0,0,ea,Passive terminations,1,Included,tinned copper,0.7634,,,HOLD
+Cap,END_Y,C3-FLEX-24,41.329,0.0,mm,KeyHarness.csv,1,wire,"stranded Cu, insulated",42.7777,C3-FLEX-24,J9107.S11 to J1803.C2,HOLD
+Cap,END_YTip,Included with END_Y,0,0,ea,Passive terminations,1,Included,tinned copper,1.8096,,,HOLD
+Cap,END_YFill,ST-Tee,1,0,site,Passive terminations,1,join,SAC305,0.0663,ST-Tee,,HOLD
+Cap,END_YCupFill,ST-Cup-solder,1,0,site,Passive terminations,1,join,SAC305,2.4122,ST-Cup-solder,,HOLD
+Cap,R1802.2,Included with R1802,0,0,ea,Passive terminations,1,Included,tinned copper,5.0645,,,HOLD
+Cap,END_ZCore,Included with END_Z,0,0,ea,Passive terminations,1,Included,tinned copper,0.7634,,,HOLD
+Cap,END_Z,C3-FLEX-24,40.832,0.0,mm,KeyHarness.csv,1,wire,"stranded Cu, insulated",42.1186,C3-FLEX-24,J9107.S12 to J1803.C3,HOLD
+Cap,END_ZTip,Included with END_Z,0,0,ea,Passive terminations,1,Included,tinned copper,1.8096,,,HOLD
+Cap,END_ZFill,ST-Tee,1,0,site,Passive terminations,1,join,SAC305,0.0663,ST-Tee,,HOLD
+Cap,END_ZCupFill,ST-Cup-solder,1,0,site,Passive terminations,1,join,SAC305,2.4122,ST-Cup-solder,,HOLD
+Cap,AnchorCAN,ST-Anchor-CAN,1,0,site,Cap rail,1,pot,silicone V-0,330.3063,ST-Anchor-CAN,Meter and mask. No compound in terminals or latch.,HOLD
+Cap,AnchorCLK,ST-Anchor-CLK,1,0,site,Cap rail,1,pot,silicone V-0,116.5107,ST-Anchor-CLK,Meter and mask. No compound in terminals or latch.,HOLD
+Cap,AnchorC2,ST-Anchor-C2,1,0,site,Cap rail,1,pot,silicone V-0,35.4005,ST-Anchor-C2,Meter and mask. No compound in terminals or latch.,HOLD
+Cap,AnchorC3,ST-Anchor-C3,1,0,site,Cap rail,1,pot,silicone V-0,35.4005,ST-Anchor-C3,Meter and mask. No compound in terminals or latch.,HOLD
+stationlock,FrontB,20180812,2,0,ea,Essentra 20180812,2,Buy,303 SS,61.6965,20180812,"Check actual hex and socket depth. 90 degree head, 4.50 threaded length.",HOLD
+stationlock,FrontBRing,ST-U3,2,0,ea,Joint locks,2,Fine blank,304 SS,4.5685,ST-U3,Slide over plain neck. Three pulsed welds inside recess.,HOLD
+stationlock,FrontA,20180812,2,0,ea,Essentra 20180812,2,Buy,303 SS,61.6965,20180812,"Check actual hex and socket depth. 90 degree head, 4.50 threaded length.",HOLD
+stationlock,FrontARing,ST-U3,2,0,ea,Joint locks,2,Fine blank,304 SS,4.5685,ST-U3,Slide over plain neck. Three pulsed welds inside recess.,HOLD
+stationlock,Front,B-station-Front,2,0,ea,Joint locks,2,machine,304 SS,556.9612,B-station-Front,,HOLD
+stationlock,RearB,20180812,2,0,ea,Essentra 20180812,2,Buy,303 SS,61.6965,20180812,"Check actual hex and socket depth. 90 degree head, 4.50 threaded length.",HOLD
+stationlock,RearBRing,ST-U3,2,0,ea,Joint locks,2,Fine blank,304 SS,4.5685,ST-U3,Slide over plain neck. Three pulsed welds inside recess.,HOLD
+stationlock,RearA,20180812,2,0,ea,Essentra 20180812,2,Buy,303 SS,61.6965,20180812,"Check actual hex and socket depth. 90 degree head, 4.50 threaded length.",HOLD
+stationlock,RearARing,ST-U3,2,0,ea,Joint locks,2,Fine blank,304 SS,4.5685,ST-U3,Slide over plain neck. Three pulsed welds inside recess.,HOLD
+stationlock,Rear,B-station-Rear,2,0,ea,Joint locks,2,machine,304 SS,1039.4612,B-station-Rear,,HOLD
+Keylock,FrontB,20180812,1,0,ea,Essentra 20180812,1,Buy,303 SS,61.6965,20180812,"Check actual hex and socket depth. 90 degree head, 4.50 threaded length.",HOLD
+Keylock,FrontBRing,ST-U3,1,0,ea,Joint locks,1,Fine blank,304 SS,4.5685,ST-U3,Slide over plain neck. Three pulsed welds inside recess.,HOLD
+Keylock,FrontA,20180812,1,0,ea,Essentra 20180812,1,Buy,303 SS,61.6965,20180812,"Check actual hex and socket depth. 90 degree head, 4.50 threaded length.",HOLD
+Keylock,FrontARing,ST-U3,1,0,ea,Joint locks,1,Fine blank,304 SS,4.5685,ST-U3,Slide over plain neck. Three pulsed welds inside recess.,HOLD
+Keylock,Front,B-Key-Front,1,0,ea,Joint locks,1,machine,304 SS,407.4612,B-Key-Front,,HOLD
+Keylock,RearB,20180812,1,0,ea,Essentra 20180812,1,Buy,303 SS,61.6965,20180812,"Check actual hex and socket depth. 90 degree head, 4.50 threaded length.",HOLD
+Keylock,RearBRing,ST-U3,1,0,ea,Joint locks,1,Fine blank,304 SS,4.5685,ST-U3,Slide over plain neck. Three pulsed welds inside recess.,HOLD
+Keylock,RearA,20180812,1,0,ea,Essentra 20180812,1,Buy,303 SS,61.6965,20180812,"Check actual hex and socket depth. 90 degree head, 4.50 threaded length.",HOLD
+Keylock,RearARing,ST-U3,1,0,ea,Joint locks,1,Fine blank,304 SS,4.5685,ST-U3,Slide over plain neck. Three pulsed welds inside recess.,HOLD
+Keylock,Rear,B-Key-Rear,1,0,ea,Joint locks,1,machine,304 SS,648.7112,B-Key-Rear,,HOLD
+INV,Boss84_0,Base-M25,0,1,ea,INV rail,1,turn,knurled brass,24.5056,Base-M25,,HOLD
+INV,Boss98_0,Base-M25,0,1,ea,INV rail,1,turn,knurled brass,24.5056,Base-M25,,HOLD
+INV,Boss105_0,Base-M25,0,1,ea,INV rail,1,turn,knurled brass,24.5056,Base-M25,,HOLD
+INV,Boss159_5,Base-M25,0,1,ea,INV rail,1,turn,knurled brass,24.5056,Base-M25,,HOLD
+INV,Nut87,Bridge-M3,0,1,ea,INV rail,1,turn,17-4 PH H1150,32.6003,Bridge-M3,"Face flush. Ø3.55 counterbore, 4.80 deep.",HOLD
+INV,Nut159,Bridge-M3,0,1,ea,INV rail,1,turn,17-4 PH H1150,32.6003,Bridge-M3,"Face flush. Ø3.55 counterbore, 4.80 deep.",HOLD
+INV,Guide_1,Index-1,0,1,ea,INV rail,1,turn,17-4 PH H900,376.8275,Index-1,,HOLD
+INV,Guide_2,Index-2,0,1,ea,INV rail,1,turn,17-4 PH H900,250.3784,Index-2,,HOLD
+INV,J9106_P1_shell,1327FP,0,1,ea,DS-PP1545 p30,1,supplier,Anderson resin,682.4516,1327FP,,HOLD
+INV,J9106_P1_contact,261G3-LPBK,0,1,ea,DS-PP1545 p31,1,supplier,silver plated Cu,130.5643,261G3-LPBK,,HOLD
+INV,Nib00,Keyway-nib,0,1,site,INV rail,1,meter,retention compound,1.6314,Keyway-nib,Post-fill at lock groove. Verify housing resin and pull.,HOLD
+INV,Nib01,Keyway-nib,0,1,site,INV rail,1,meter,retention compound,1.6314,Keyway-nib,Post-fill at lock groove. Verify housing resin and pull.,HOLD
+INV,J9106_P2_shell,1327G6FP,0,1,ea,DS-PP1545 p30,1,supplier,Anderson resin,682.4516,1327G6FP,,HOLD
+INV,J9106_P2_contact,261G3-LPBK,0,1,ea,DS-PP1545 p31,1,supplier,silver plated Cu,130.5643,261G3-LPBK,,HOLD
+INV,Nib10,Keyway-nib,0,1,site,INV rail,1,meter,retention compound,1.6314,Keyway-nib,Post-fill at lock groove. Verify housing resin and pull.,HOLD
+INV,Nib11,Keyway-nib,0,1,site,INV rail,1,meter,retention compound,1.6314,Keyway-nib,Post-fill at lock groove. Verify housing resin and pull.,HOLD
+INV,HeelScrew0,DIN 7991 M2.5 x 8,0,1,ea,DIN 7991 A2,1,Buy,304 SS,48.8375,DIN 7991 M2.5 x 8,,HOLD
+INV,HeelScrew1,DIN 7991 M2.5 x 8,0,1,ea,DIN 7991 A2,1,Buy,304 SS,48.8375,DIN 7991 M2.5 x 8,,HOLD
+INV,Keeper,Rail-B-back,0,1,ea,INV rail,1,machine,PPS-GF40,570.4135,Rail-B-back,,HOLD
+INV,ShutterPin,Slide-pin,0,1,ea,INV rail,1,turn,304 SS,27.7509,Slide-pin,Upset the top after inserting both blades.,HOLD
+INV,SlideUpper,Rail-L-slide,0,1,ea,INV rail,1,machine,PPS-GF40,216.7322,Rail-L-slide,,HOLD
+INV,BrakeUpper,ST-Drag,0,1,ea,INV rail,1,Knife,silicone V-0 50A,2.3327,ST-Drag,Bond in fin pocket. 0.75 free and 0.63 installed. Grade pull force individually.,HOLD
+INV,SlideLower,Rail-L-slide,0,1,ea,INV rail,1,machine,PPS-GF40,216.7322,Rail-L-slide,,HOLD
+INV,BrakeLower,ST-Drag,0,1,ea,INV rail,1,Knife,silicone V-0 50A,2.3327,ST-Drag,Bond in fin pocket. 0.75 free and 0.63 installed. Grade pull force individually.,HOLD
+INV,J9106_body,43020-1200,0,1,ea,43020 family drawing,1,supplier,Molex moulding,1560.0807,43020-1200,,HOLD
+INV,J9106_C1,43031-0002,0,1,ea,Molex 43020/25,1,supplier,plated copper,15.8632,43031-0002,,HOLD
+INV,J9106_C2,43031-0002,0,1,ea,Molex 43020/25,1,supplier,plated copper,15.8632,43031-0002,,HOLD
+INV,J9106_C3,43031-0002,0,1,ea,Molex 43020/25,1,supplier,plated copper,15.8632,43031-0002,,HOLD
+INV,J9106_C4,43031-0002,0,1,ea,Molex 43020/25,1,supplier,plated copper,15.8632,43031-0002,,HOLD
+INV,J9106_C7,43031-0002,0,1,ea,Molex 43020/25,1,supplier,plated copper,15.8632,43031-0002,,HOLD
+INV,J9106_C8,43031-0002,0,1,ea,Molex 43020/25,1,supplier,plated copper,15.8632,43031-0002,,HOLD
+INV,JINV1_C1_cup,C3-CUP-B,0,1,ea,proposed solder adapter,1,turn,Au/Ni brass,10.2555,C3-CUP-B,,HOLD
+INV,JINV1_C1_sleeve,P70-1000045R,0,1,ea,Harwin DRG-02618,1,supplier,Au/Ni brass,4.0182,P70-1000045R,,HOLD
+INV,JINV1_C1_tip,Included with barrel,0,0,ea,INV rail,1,Included,Au/Ni brass,1.1133,,,HOLD
+INV,JINV1_C2_cup,C3-CUP-B,0,1,ea,proposed solder adapter,1,turn,Au/Ni brass,10.2555,C3-CUP-B,,HOLD
+INV,JINV1_C2_sleeve,P70-1000045R,0,1,ea,Harwin DRG-02618,1,supplier,Au/Ni brass,4.0182,P70-1000045R,,HOLD
+INV,JINV1_C2_tip,Included with barrel,0,0,ea,INV rail,1,Included,Au/Ni brass,1.1133,,,HOLD
+INV,JINV1_C3_cup,C3-CUP-B,0,1,ea,proposed solder adapter,1,turn,Au/Ni brass,10.2555,C3-CUP-B,,HOLD
+INV,JINV1_C3_sleeve,P70-1000045R,0,1,ea,Harwin DRG-02618,1,supplier,Au/Ni brass,4.0182,P70-1000045R,,HOLD
+INV,JINV1_C3_tip,Included with barrel,0,0,ea,INV rail,1,Included,Au/Ni brass,1.1133,,,HOLD
+INV,JINV1_C4_cup,C3-CUP-B,0,1,ea,proposed solder adapter,1,turn,Au/Ni brass,10.2555,C3-CUP-B,,HOLD
+INV,JINV1_C4_sleeve,P70-1000045R,0,1,ea,Harwin DRG-02618,1,supplier,Au/Ni brass,4.0182,P70-1000045R,,HOLD
+INV,JINV1_C4_tip,Included with barrel,0,0,ea,INV rail,1,Included,Au/Ni brass,1.1133,,,HOLD
+INV,Body,Rail-INV,0,1,ea,INV rail,1,machine,PPS-GF40,11540.841,Rail-INV,,HOLD
+INVguard,Carry136,Base-M25,0,1,ea,INVguard rail,1,turn,knurled brass,24.5056,Base-M25,,HOLD
+INVguard,Carry154,Base-M25,0,1,ea,INVguard rail,1,turn,knurled brass,24.5056,Base-M25,,HOLD
+INVguard,Nut87,Bridge-M3,0,1,ea,INVguard rail,1,turn,17-4 PH H1150,32.6003,Bridge-M3,"Face flush. Ø3.55 counterbore, 4.80 deep.",HOLD
+INVguard,Nut159,Bridge-M3,0,1,ea,INVguard rail,1,turn,17-4 PH H1150,32.6003,Bridge-M3,"Face flush. Ø3.55 counterbore, 4.80 deep.",HOLD
+INVguard,Body,Rail-INVguard,0,1,ea,INVguard rail,1,machine,PPS-GF40,17048.4979,Rail-INVguard,,HOLD
+INVlock,FrontB,20180812,0,1,ea,Essentra 20180812,1,Buy,303 SS,61.6965,20180812,"Check actual hex and socket depth. 90 degree head, 4.50 threaded length.",HOLD
+INVlock,FrontBRing,ST-U3,0,1,ea,Joint locks,1,Fine blank,304 SS,4.5685,ST-U3,Slide over plain neck. Three pulsed welds inside recess.,HOLD
+INVlock,FrontA,20180812,0,1,ea,Essentra 20180812,1,Buy,303 SS,61.6965,20180812,"Check actual hex and socket depth. 90 degree head, 4.50 threaded length.",HOLD
+INVlock,FrontARing,ST-U3,0,1,ea,Joint locks,1,Fine blank,304 SS,4.5685,ST-U3,Slide over plain neck. Three pulsed welds inside recess.,HOLD
+INVlock,Front,B-INV-Front,0,1,ea,Joint locks,1,machine,304 SS,2647.4363,B-INV-Front,,HOLD
+INVrear,RearB,20180812,0,1,ea,Essentra 20180812,1,Buy,303 SS,61.6965,20180812,"Check actual hex and socket depth. 90 degree head, 4.50 threaded length.",HOLD
+INVrear,RearBRing,ST-U3,0,1,ea,Joint locks,1,Fine blank,304 SS,4.5685,ST-U3,Slide over plain neck. Three pulsed welds inside recess.,HOLD
+INVrear,RearA,20180812,0,1,ea,Essentra 20180812,1,Buy,303 SS,61.6965,20180812,"Check actual hex and socket depth. 90 degree head, 4.50 threaded length.",HOLD
+INVrear,RearARing,ST-U3,0,1,ea,Joint locks,1,Fine blank,304 SS,4.5685,ST-U3,Slide over plain neck. Three pulsed welds inside recess.,HOLD
+INVrear,Rear,B-INVguard-Rear,0,1,ea,Joint locks,1,machine,304 SS,257.9612,B-INVguard-Rear,,HOLD
+Aguard,Nut87,Bridge-M3,1,0,ea,Aguard rail,1,turn,17-4 PH H1150,32.6003,Bridge-M3,"Face flush. Ø3.55 counterbore, 4.80 deep.",HOLD
+Aguard,Nut159,Bridge-M3,1,0,ea,Aguard rail,1,turn,17-4 PH H1150,32.6003,Bridge-M3,"Face flush. Ø3.55 counterbore, 4.80 deep.",HOLD
+Aguard,Body,Rail-Aguard,1,0,ea,Aguard rail,1,machine,PPS-GF40,17359.0033,Rail-Aguard,,HOLD
+Aguardlock,FrontB,20180812,1,0,ea,Essentra 20180812,1,Buy,303 SS,61.6965,20180812,"Check actual hex and socket depth. 90 degree head, 4.50 threaded length.",HOLD
+Aguardlock,FrontBRing,ST-U3,1,0,ea,Joint locks,1,Fine blank,304 SS,4.5685,ST-U3,Slide over plain neck. Three pulsed welds inside recess.,HOLD
+Aguardlock,FrontA,20180812,1,0,ea,Essentra 20180812,1,Buy,303 SS,61.6965,20180812,"Check actual hex and socket depth. 90 degree head, 4.50 threaded length.",HOLD
+Aguardlock,FrontARing,ST-U3,1,0,ea,Joint locks,1,Fine blank,304 SS,4.5685,ST-U3,Slide over plain neck. Three pulsed welds inside recess.,HOLD
+Aguardlock,Front,B-Aguard-Front,1,0,ea,Joint locks,1,machine,304 SS,407.4612,B-Aguard-Front,,HOLD
+Aguardrear,RearB,20180812,1,0,ea,Essentra 20180812,1,Buy,303 SS,61.6965,20180812,"Check actual hex and socket depth. 90 degree head, 4.50 threaded length.",HOLD
+Aguardrear,RearBRing,ST-U3,1,0,ea,Joint locks,1,Fine blank,304 SS,4.5685,ST-U3,Slide over plain neck. Three pulsed welds inside recess.,HOLD
+Aguardrear,RearA,20180812,1,0,ea,Essentra 20180812,1,Buy,303 SS,61.6965,20180812,"Check actual hex and socket depth. 90 degree head, 4.50 threaded length.",HOLD
+Aguardrear,RearARing,ST-U3,1,0,ea,Joint locks,1,Fine blank,304 SS,4.5685,ST-U3,Slide over plain neck. Three pulsed welds inside recess.,HOLD
+Aguardrear,Rear,B-Aguard-Rear,1,0,ea,Joint locks,1,machine,304 SS,648.7112,B-Aguard-Rear,,HOLD
+Tools,Wedge,ST-Release,1,0,ea,Service tools,1,machine,unfilled PEEK,1640.2564,ST-Release,,HOLD
+Tools,Fine,ST-Blade-Fine,1,0,ea,Service driver,1,machine,17-4 PH H1150,152.1932,ST-Blade-Fine,,HOLD
+Tools,Wide,ST-Blade-Wide,1,0,ea,Service driver,1,machine,17-4 PH H1150,445.6488,ST-Blade-Wide,,HOLD
+Tools,Handle,ST-Handle,1,0,ea,Service driver,1,machine,unfilled PEEK,2418.1105,ST-Handle,,HOLD
+Station,Related item,Lap-3.7,12,0,ea,SmallStock.csv,12,Slit,301 stainless quarter hard,0,Lap-3.7,Volume contained in closed band model,HOLD
+Station,Related item,Lap-4.0,12,0,ea,SmallStock.csv,12,Slit,301 stainless quarter hard,0,Lap-4.0,Volume contained in closed band model,HOLD

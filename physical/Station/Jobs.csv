@@ -1,0 +1,125 @@
+Job,Part,Process,Material,QtyStationKit,QtyLoadDock,Assembly,Instance,X0,Y0,Z0,DX,DY,DZ,Volume_mm3,Solids,DistinctNames,State
+MP-001,B-Aguard-Front,machine,304 SS,1,0,Aguardlock,Front,-9.0,83.75,83.0,18.0,20.5,2.5,407.4612,1,B-Aguard-Front,HOLD
+MP-002,B-Aguard-Rear,machine,304 SS,1,0,Aguardrear,Rear,-9.0,155.75,83.0,31.0,11.7,2.5,648.7112,1,B-Aguard-Rear,HOLD
+MP-003,B-INV-Front,machine,304 SS,0,1,INVlock,Front,-62.0,76.2,83.0,71.0,28.05,2.5,2647.4363,1,B-INV-Front,HOLD
+MP-004,B-INVguard-Rear,machine,304 SS,0,1,INVrear,Rear,-9.0,155.75,83.0,18.0,7.5,2.5,257.9612,1,B-INVguard-Rear,HOLD
+MP-005,B-Key-Front,machine,304 SS,1,0,Keylock,Front,-9.0,83.75,83.0,18.0,20.5,2.5,407.4612,1,B-Key-Front,HOLD
+MP-006,B-Key-Rear,machine,304 SS,1,0,Keylock,Rear,-22.0,155.75,83.0,31.0,11.7,2.5,648.7112,1,B-Key-Rear,HOLD
+MP-007,B-station-Front,machine,304 SS,2,0,stationlock,Front,-9.0,83.75,83.0,18.0,20.5,2.5,556.9612,1,B-station-Front,HOLD
+MP-008,B-station-Rear,machine,304 SS,2,0,stationlock,Rear,-22.0,155.75,83.0,44.0,11.7,2.5,1039.4612,1,B-station-Rear,HOLD
+MP-009,Rail-A,machine,PPS-GF40,3,0,Station,A_Body,-10.1,80.0,52.55,32.0,88.5,30.45,11827.7478,1,Rail-A,HOLD
+MP-010,Rail-A-back,machine,PPS-GF40,3,0,Station,A_Keeper,20.62,113.55,65.1,2.2,25.9,12.8,510.106,1,Rail-A-back,HOLD
+MP-011,Rail-Aguard,machine,PPS-GF40,1,0,Aguard,Body,-11.7,80.0,59.5,11.7,88.5,23.5,17359.0033,1,Rail-Aguard,HOLD
+MP-012,Rail-B,machine,PPS-GF40,3,0,Station,B_Body,104.1,80.0,52.55,21.9,88.5,30.45,11488.3066,1,Rail-B,HOLD
+MP-013,Rail-B-back,machine,PPS-GF40,3,1,Station,B_Keeper,103.18,113.55,65.1,2.2,25.9,12.8,570.4135,1,Rail-B-back,HOLD
+MP-014,Rail-Cap,machine,PPS-GF40,1,0,Cap,Body,-10.1,80.0,59.5,34.0,112.5,23.5,21292.6227,1,Rail-Cap,HOLD
+MP-015,Rail-INV,machine,PPS-GF40,0,1,INV,Body,-20.62,80.0,59.5,20.62,88.5,23.5,11540.841,1,Rail-INV,HOLD
+MP-016,Rail-INVguard,machine,PPS-GF40,0,1,INVguard,Body,0.0,80.0,59.5,11.7,88.5,23.5,17048.4979,1,Rail-INVguard,HOLD
+MP-017,Rail-L-slide,machine,PPS-GF40,6,2,Station,B_SlideUpper,121.95,111.5,76.8,9.53,27.6,5.1,216.7322,1,Rail-L-slide,HOLD
+MP-018,Rail-R-slide,machine,PPS-GF40,6,0,Station,A_SlideUpper,-5.48,114.25,76.8,9.53,27.6,5.1,216.7322,1,Rail-R-slide,HOLD
+MP-019,ST-Back-bridge,machine,PPS-GF40,3,0,Station,UpperRear,2.15,102.8,67.55,121.7,10.4,17.55,6957.2767,1,ST-Back-bridge,HOLD
+MP-020,ST-BackLPost,machine,6061-T6,3,0,Station,BackLPost,2.2,194.6,4.0,4.5,7.2,81.08,2521.8808,1,ST-BackLPost,HOLD
+MP-021,ST-BackRPost,machine,6061-T6,3,0,Station,BackRPost,119.3,194.6,4.0,4.5,7.2,81.08,2521.8808,1,ST-BackRPost,HOLD
+MP-022,ST-Beam,machine,6061-T6,6,0,Station,AFrBeam,18.8,20.85,45.2,68.4,6.3,4.0,1680.2868,1,ST-Beam,HOLD
+MP-023,ST-Blade-Fine,machine,17-4 PH H1150,1,0,Tools,Fine,16.9179,3.05,0.0,3.4641,3.2,22.0,152.1932,1,ST-Blade-Fine,HOLD
+MP-024,ST-Blade-Wide,machine,17-4 PH H1150,1,0,Tools,Wide,15.375,1.375,36.0,6.55,6.55,22.0,445.6488,1,ST-Blade-Wide,HOLD
+MP-025,ST-Boot-body,machine,PPS-GF40,3,0,Station,Boot_Receiver,47.4772,75.4,58.5808,34.8286,27.4,25.6447,6757.9984,1,ST-Boot-body,HOLD
+MP-026,ST-Boot-release,machine,unfilled PEEK,3,0,Station,Boot_Release,65.9194,87.35,70.693,8.2606,3.5,12.3969,27.4424,1,ST-Boot-release,HOLD
+MP-027,ST-Can-buckle,machine,PEEK-GF30,3,0,Station,C502Socket,116.65,95.1,22.0,5.85,9.8,12.5,649.8322,1,ST-Can-buckle,HOLD
+MP-028,ST-Comb,machine,6061-T6,3,0,Station,CombRail,2.2,46.5,26.0,7.4,101.0,12.0,4325.5315,1,ST-Comb,HOLD
+MP-029,ST-Controls,machine,PPS-GF40,3,0,Station,Controls,67.75,19.2,69.55,12.5,48.75,15.55,5402.6799,1,ST-Controls,HOLD
+MP-030,ST-Ear,machine,304 SS,6,0,Station,Door_Knuckle0,6.3,0.4,57.3,4.1,2.8,8.15,30.1233,1,ST-Ear,HOLD
+MP-031,ST-Edge-Yoke,machine,PEEK-GF30,3,0,Station,TS9413Yoke,116.0,107.4,29.5,6.5,5.2,20.0,314.3393,1,ST-Edge-Yoke,HOLD
+MP-032,ST-FEC-brace,machine,6061-T6,3,0,Station,FEC_Post0,2.2,11.5,57.2,6.4,7.1,27.9,1166.1633,1,ST-FEC-brace,HOLD
+MP-033,ST-FEC-brace,machine,6061-T6,3,0,Station,FEC_Post1,73.0,2.2,40.0,6.4,16.4,45.1,2975.8127,1,ST-FEC-brace,HOLD
+MP-034,ST-Fan-a,machine,PPS-GF40,3,0,Station,FanClipA,85.0,194.5,12.8,5.0,3.5,14.85,220.8339,1,ST-Fan-a,HOLD
+MP-035,ST-Front-bridge,machine,PPS-GF40,3,0,Station,UpperFront,2.2,65.5,49.1,77.8,9.9,36.0,6306.8988,1,ST-Front-bridge,HOLD
+MP-036,ST-FrontLPost,machine,6061-T6,3,0,Station,FrontLPost,2.2,2.2,4.0,4.5,7.2,52.8,1648.6832,1,ST-FrontLPost,HOLD
+MP-037,ST-FrontRPost,machine,6061-T6,3,0,Station,FrontRPost,119.3,2.2,4.0,4.5,7.2,33.5,1012.1683,1,ST-FrontRPost,HOLD
+MP-038,ST-Handle,machine,unfilled PEEK,1,0,Tools,Handle,14.0,0.0,14.0,9.3,9.3,30.0,2418.1105,1,ST-Handle,HOLD
+MP-039,ST-Lug,machine,6061-T6,12,0,Station,FEC_Hinge00,4.1,0.375,57.275,2.05,9.125,2.65,45.43,1,ST-Lug,HOLD
+MP-040,ST-MF-heel,machine,PPS-GF40,4,0,Station,A_SignalKeeper,9.78,139.95,61.7,2.72,11.83,19.6,331.7406,1,ST-MF-heel,HOLD
+MP-041,ST-Plug-case,machine,PBT-GF30 V-0,3,0,Plug,Shell,-43.6,71.4,-17.9,43.45,35.4,23.35,7902.3814,1,ST-Plug-case,HOLD
+MP-042,ST-Plug-clamp,machine,PBT-GF30 V-0,3,0,Plug,Cap,-43.6,75.4,-17.9,21.1,27.4,17.899,2804.2214,1,ST-Plug-clamp,HOLD
+MP-043,ST-Pod-insert,machine,304 SS,12,0,Station,501Post0,23.75,11.5,59.07,5.5,8.8,2.36,82.2516,1,ST-Pod-insert,HOLD
+MP-044,ST-Pressure,machine,PPS-GF40,3,0,Station,StrainPressure,106.5,79.25,35.45,7.65,15.75,9.55,613.7818,1,ST-Pressure,HOLD
+MP-045,ST-Release,machine,unfilled PEEK,1,0,Tools,Wedge,0.0,0.0,0.0,9.0,9.4,39.9,1640.2564,1,ST-Release,HOLD
+MP-046,ST-Role-stand,machine,PPS-GF40,3,0,Station,RoleStand,114.5,169.6,59.45,9.3,22.65,23.55,3251.0586,1,ST-Role-stand,HOLD
+MP-047,ST-Saddle,machine,PPS-GF40,3,0,Station,StrainSaddle,109.8,79.25,35.45,12.7,15.75,9.55,1124.2172,1,ST-Saddle,HOLD
+MP-048,ST-Service-pin,machine,302 spring,3,0,Station,KeyPin,19.28,65.5,79.7,0.7,9.9,0.7,3.81,1,ST-Service-pin,HOLD
+MP-049,ST-Shoe,machine,6061-T6,6,0,Station,Pad1Bar,42.35,98.6,3.2,15.3,3.7,2.9,164.169,1,ST-Shoe,HOLD
+MP-050,ST-Stop-post-0,machine,6061-T6,3,0,Station,StopPost0,119.5,41.9,42.0,4.3,7.6,40.2,1249.4156,1,ST-Stop-post-0,HOLD
+MP-051,ST-Stop-post-1,machine,6061-T6,3,0,Station,StopPost1,84.2,41.9,76.2,10.9,5.5,8.9,500.1381,1,ST-Stop-post-1,HOLD
+MP-052,ST-TS-shoe2.45,machine,unfilled PEEK,27,0,Station,TS414Shoe,28.5,8.5,26.8,4.39,5.4,5.4,53.0994,1,ST-TS-shoe2.45,HOLD
+MP-053,Base-M25,turn,knurled brass,0,6,INV,Boss84_0,-6.6,82.2,59.5,3.6,3.6,4.65,24.5056,1,Base-M25,HOLD
+MP-054,Bridge-M3,turn,17-4 PH H1150,16,4,Station,A_Nut87,3.1,85.5,74.6,4.0,4.0,8.4,32.6003,1,Bridge-M3,HOLD
+MP-055,C3-CAM-ADJ,turn,unfilled PEEK,6,0,EndRole,S9671Grade,123.87,177.59,64.54,0.56,2.92,2.92,3.7501,1,C3-CAM-ADJ,HOLD
+MP-056,C3-CUP-A,turn,Au/Ni brass,14,0,Station,A_J1801_C1_cup,0.0,164.35,64.85,7.5,2.3,2.3,18.4779,1,C3-CUP-A,HOLD
+MP-057,C3-CUP-B,turn,Au/Ni brass,12,4,Station,B_J1802_C1_cup,118.5,164.35,64.85,4.6,2.3,2.3,10.2555,1,C3-CUP-B,HOLD
+MP-058,C3-PILOT,turn,PEEK,1,0,Pilot,PilotToken,69.75,58.75,77.55,8.5,8.5,8.55,171.8644,1,C3-PILOT,HOLD
+MP-059,Index-1,turn,17-4 PH H900,3,1,Station,B_Guide_1,120.2,105.25,68.75,16.5,5.5,5.5,376.8275,1,Index-1,HOLD
+MP-060,Index-2,turn,17-4 PH H900,3,1,Station,B_Guide_2,120.2,157.25,69.25,16.5,4.5,4.5,250.3784,1,Index-2,HOLD
+MP-061,ST-36,turn,6061-T6,6,0,Station,AFrPillar,18.8823,21.3,5.45,6.2354,5.4,39.75,892.0063,1,ST-36,HOLD
+MP-062,ST-Axle,turn,304 SS,6,0,Station,FEC_HingePin0,4.1,1.075,57.975,8.5,1.25,1.25,10.4311,1,ST-Axle,HOLD
+MP-063,ST-Battery-blind,turn,304 SS,6,0,LeadGuard,CapScrew0,-3.55,76.3,-4.95,9.85,3.0,3.0,19.3236,1,ST-Battery-blind,HOLD
+MP-064,ST-Blank,turn,unfilled PEEK,6,0,Station,APlug1,0.0,168.9,62.9,3.2,6.2,6.2,65.1802,1,ST-Blank,HOLD
+MP-065,ST-Boot-lock,turn,304 SS,6,0,Plug,BootLock1Screw,-22.5218,71.7,-4.5002,4.954,3.4,9.5759,21.1237,1,ST-Boot-lock,HOLD
+MP-066,ST-Boot-pin,turn,unfilled PEEK,6,0,Plug,BootLock1Tip,-19.2609,72.65,-7.4782,2.2669,1.5,4.4447,6.2854,1,ST-Boot-pin,HOLD
+MP-067,ST-Boot-sleeve,turn,304 SS,6,0,Station,S9402Sleeve,38.94,71.84,79.85,3.12,3.12,2.35,10.5839,1,ST-Boot-sleeve,HOLD
+MP-068,ST-Cam-bush,turn,brass,2,0,Cap,Cam1Seat,1.9,176.765,63.715,5.75,4.57,4.57,53.6727,1,ST-Cam-bush,HOLD
+MP-069,ST-Cam-stud,turn,304 SS,2,0,Cap,Cam1Stud,0.58,177.55,64.5,12.0,3.0,3.0,77.6959,1,ST-Cam-stud,HOLD
+MP-070,ST-Cam-tip,turn,unfilled PEEK,2,0,Cap,Cam1Tip,-1.02,177.71,64.66,2.82,2.68,2.68,11.8604,1,ST-Cam-tip,HOLD
+MP-071,ST-Captive-M3,turn,304 SS,3,0,Station,Door_Screw,36.25,1.75,77.5,5.5,11.3,5.5,81.7688,1,ST-Captive-M3,HOLD
+MP-072,ST-D2F-insert-1.25,turn,17-4 PH H900,6,0,Station,S94080FixSeat,12.6,111.95,67.85,4.3,1.25,4.3,9.5991,1,ST-D2F-insert-1.25,HOLD
+MP-073,ST-D2F-insert-1.4,turn,17-4 PH H900,12,0,Station,A_S900720FixSeat,0.3,91.4,74.3,1.4,4.3,4.3,10.4898,1,ST-D2F-insert-1.4,HOLD
+MP-074,ST-D2F-insert-1.98,turn,17-4 PH H900,6,0,Station,S94060FixSeat,48.95,102.82,67.85,4.3,1.98,4.3,13.9336,1,ST-D2F-insert-1.98,HOLD
+MP-075,ST-D2F-insert-2.55,turn,17-4 PH H900,6,0,Station,S94070FixSeat,9.15,72.8,67.85,4.3,2.55,4.3,17.318,1,ST-D2F-insert-2.55,HOLD
+MP-076,ST-D2F-insert-3.0,turn,17-4 PH H900,12,0,Station,A_S94040FixSeat,12.1,151.95,74.65,3.0,3.6,3.6,12.4175,1,ST-D2F-insert-3.0,HOLD
+MP-077,ST-D2F-insert-3.3,turn,17-4 PH H900,18,0,Station,S96720FixSeat,76.9,21.1,71.85,3.3,4.3,4.3,21.7712,1,ST-D2F-insert-3.3,HOLD
+MP-078,ST-D2F-insert-3.6,turn,17-4 PH H900,6,0,Station,Role0FixSeat,116.35,175.6,59.5,4.3,4.3,3.6,23.5525,1,ST-D2F-insert-3.6,HOLD
+MP-079,ST-Ear-pin,turn,304 SS,6,0,Station,Door_Rivet0,6.925,2.12,62.075,2.85,2.63,2.85,9.0014,1,ST-Ear-pin,HOLD
+MP-080,ST-FEC-collar,turn,PPS-GF40,3,0,Station,Door_Collar,36.075,4.4,77.325,5.85,5.1,5.85,84.1259,1,ST-FEC-collar,HOLD
+MP-081,ST-FEC-rim,turn,PPS-GF40,6,0,Station,FEC_Bezel0,14.55,5.5,59.55,23.9,4.0,23.9,556.6509,1,ST-FEC-rim,HOLD
+MP-082,ST-Guard-pin-insert,turn,unfilled PEEK,3,0,Station,S9408Foot,22.9,107.85,76.55,3.2,3.2,9.66,32.2901,1,ST-Guard-pin-insert,HOLD
+MP-083,ST-Hood-M3,turn,304 SS,3,0,Station,S9406Stud,57.85,104.7,80.2,6.0,6.0,6.0,54.6318,1,ST-Hood-M3,HOLD
+MP-084,ST-Hood-pin,turn,unfilled PEEK,3,0,Station,S9406Foot,59.9,106.75,76.55,1.9,1.9,5.4,12.328,1,ST-Hood-pin,HOLD
+MP-085,ST-Inlet-lock,turn,304 SS,6,0,InletGuard,Seat0,38.825,71.725,80.05,3.35,3.35,5.95,18.0456,1,ST-Inlet-lock,HOLD
+MP-086,ST-Isolate,turn,PPS-GF40,12,0,Station,AFrNearShim,19.0,21.0,49.2,6.0,6.0,2.0,44.6695,1,ST-Isolate,HOLD
+MP-087,ST-M25-film,turn,PEEK,36,0,Station,AFrFilmB,18.85,20.85,7.35,6.3,6.3,0.25,6.4038,1,ST-M25-film,HOLD
+MP-088,ST-PEEK-M3,turn,PEEK,6,0,Station,U9652_1Washer,29.325,119.825,7.1,6.15,6.15,0.5,10.5764,1,ST-PEEK-M3,HOLD
+MP-089,ST-Pilot-blank,turn,PEEK,2,0,Member,Blank,69.75,58.75,81.65,8.5,8.5,4.45,162.5582,1,ST-Pilot-blank,HOLD
+MP-090,ST-Pilot-bush,turn,knurled brass,3,0,Station,PilotNut,70.26,59.26,81.45,7.48,7.48,3.2,50.1408,1,ST-Pilot-bush,HOLD
+MP-091,ST-Reset-piston,turn,PEEK,3,0,Station,ResetStem,71.25,45.25,80.3,5.5,5.5,5.16,57.3798,1,ST-Reset-piston,HOLD
+MP-092,ST-Role-stop,turn,unfilled PEEK,6,0,EndRole,S9671Stop,123.7,176.775,63.725,1.28,4.55,4.55,9.1525,1,ST-Role-stop,HOLD
+MP-093,ST-Service-insert,turn,knurled brass,3,0,Station,FEC_Receiver,36.425,9.5,77.675,5.15,4.5,5.15,61.9296,1,ST-Service-insert,HOLD
+MP-094,ST-Service-key,turn,unfilled PEEK,3,0,Station,ServiceKey,18.175,67.025,76.55,5.75,5.75,9.65,111.9965,1,ST-Service-key,HOLD
+MP-095,ST-Start-cap,turn,PEEK,6,0,Station,StartHat,69.95,20.5,84.9,8.1,8.1,1.14,50.5827,1,ST-Reset-cap | ST-Start-cap,HOLD
+MP-096,ST-Start-piston,turn,PEEK,3,0,Station,StartStem,71.25,21.8,79.95,5.5,5.5,5.71,63.1347,1,ST-Start-piston,HOLD
+MP-097,ST-Step,turn,6061-T6,12,0,Station,AFrSupport,19.0,21.0,1.8,6.0,6.0,5.55,134.7497,1,ST-Step,HOLD
+MP-098,Slide-pin,turn,304 SS,6,1,Station,A_ShutterPin,1.48,139.675,59.55,2.0,2.0,23.39,27.7509,1,Slide-pin,HOLD
+MP-099,ST-Barrel,turn + mill,CW614N,24,0,Station,A_Boss88_5,2.2,86.25,53.4,5.25,4.5,4.5,44.3167,1,ST-Barrel,HOLD
+MP-100,ST-Reset-spring,wind,302 spring,3,0,Station,ResetSpring,71.0747,45.0747,81.25,5.8507,5.8507,3.45,0.7935,1,ST-Reset-spring,HOLD
+MP-101,ST-Start-spring,wind,302 spring,3,0,Station,StartSpring,70.9799,21.5299,82.25,6.0402,6.0402,2.65,3.7114,1,ST-Start-spring,HOLD
+MP-102,ST-Battery-shield,mould,PBT V-0,3,0,LeadGuard,PlugCover,-0.15,75.4,-17.9,6.6,27.4,23.35,2403.7486,1,ST-Battery-shield,HOLD
+MP-103,ST-Bush,mould,silicone V-0 50A,6,0,Station,Force0Bush0,111.7,84.25,35.85,2.45,4.9,9.15,43.3955,1,ST-Bush,HOLD
+MP-104,ST-Bush,mould,silicone V-0 50A,6,0,Station,Force0Bush1,114.15,84.25,35.85,2.45,4.9,9.15,43.3955,1,ST-Bush,HOLD
+MP-105,ST-C502-sleeve,mould,dielectric silicone,3,0,Station,C502Sleeve,90.325,94.935,52.0,26.35,10.14,6.0,305.4223,1,ST-C502-sleeve,HOLD
+MP-106,ST-Cold-shield,mould,PPS-GF40,3,0,InletGuard,ColdShield,14.5,71.33,61.816,47.2,35.52,24.334,4799.2863,1,ST-Cold-shield,HOLD
+MP-107,ST-Comb-L,mould,silicone V-0 50A,3,0,Station,CombL,2.2,53.15,26.0,2.1,87.7,12.0,2024.807,1,ST-Comb-L,HOLD
+MP-108,ST-Comb-R,mould,silicone V-0 50A,3,0,Station,CombR,4.3,53.15,26.0,2.1,87.7,12.0,2024.807,1,ST-Comb-R,HOLD
+MP-109,ST-FEC-grommet,mould,silicone V-0,12,0,Station,501Sleeve0,24.55,62.2,63.6,3.9,1.5,3.9,10.6192,1,ST-FEC-grommet,HOLD
+MP-110,ST-FEC-pod,mould,PPS-GF40,3,0,Station,1101Pod,41.0,17.5,59.05,21.0,46.2,24.9,4612.0668,1,ST-FEC-pod,HOLD
+MP-111,ST-FEC-pod,mould,PPS-GF40,3,0,Station,501Pod,16.0,17.5,59.05,21.0,46.2,24.9,4612.0668,1,ST-FEC-pod,HOLD
+MP-112,ST-FEC-seat,mould,dielectric silicone,6,0,Station,TS9410Heel,33.3942,26.7,69.1,0.7308,4.6,4.8,10.1287,1,ST-FEC-seat,HOLD
+MP-113,ST-Fan-b,mould,silicone V-0,3,0,Station,FanClipB,85.0,198.0,12.8,5.0,3.8,14.85,234.8818,1,ST-Fan-b,HOLD
+MP-114,ST-Flex-Eye,mould,dielectric silicone,12,0,Station,R414Hood1,18.05,5.87,5.135,5.9,4.75,5.9,56.955,1,ST-Flex-Eye,HOLD
+MP-115,ST-Flex-Eye,mould,dielectric silicone,12,0,Station,R414Hood2,18.05,5.87,50.965,5.9,4.75,5.9,56.9552,1,ST-Flex-Eye,HOLD
+MP-116,ST-NTC-clip,mould,PA66 V-0,3,0,Station,InletClip,59.32,0.35,40.2,7.9,11.5,16.0,355.06,1,ST-NTC-clip,HOLD
+MP-117,ST-P2-bed,mould,dielectric silicone,3,0,Station,TS9415Back,8.6,132.65,66.62,10.0,2.7,0.68,18.36,1,ST-P2-bed,HOLD
+MP-118,ST-Stop-guard,mould,PPS-GF40,3,0,Station,StopGuard,80.0,0.7,38.7,9.1,40.0,46.4,2621.127,1,ST-Stop-guard,HOLD
+MP-119,ST-TS-radius,mould,silicone thermal dielectric,6,0,Station,TS9410Saddle,18.2,25.0,66.9,2.6317,18.0,9.2,251.2133,1,ST-TS-radius,HOLD
+MP-120,M2 square 4 x 4 x 1.5,Make,304 SS,24,0,Station,R414Nut1,9.08,4.11,19.87,4.0,1.5,4.0,19.2876,1,M2 square 4 x 4 x 1.5,HOLD
+MP-121,M3 x 8 90° d5.5,Make,304 SS,12,0,Station,FanBolt0,45.25,195.26,8.25,5.5,8.0,5.5,66.5172,1,M3 x 8 90° d5.5,HOLD
+MP-122,ST-D2F-stud-10.7,Make,17-4 PH H900,12,0,Station,S94020FixBolt,29.0,64.2,68.375,2.8,11.06,3.25,36.4207,1,ST-D2F-stud-10.7,HOLD
+MP-123,DIN 7991 M1.6 x 4,Select,304 SS,8,0,Station,A_SignalScrew0,8.465,140.22,63.4,4.0,3.2,3.2,10.9726,1,DIN 7991 M1.6 x 4,HOLD
+MP-124,M1.6 x 5 d3.0,Select,304 SS,12,0,Station,FEC_PodBolt00,25.0,9.54,58.75,3.0,5.0,3.0,12.2345,1,M1.6 x 5 d3.0,HOLD

@@ -1,5 +1,6 @@
 """One mechanical station, its selectable parts and unpopulated wire spaces."""
 from solid import *
+import supports
 import boot,comb,deck,ends,key,keeper,rail,role,roof,service,shields,stop,structure,thermal
 from connectors import d2f
 from datums import HERE,SWITCHES
@@ -9,6 +10,7 @@ def body():
     m,c=structure.base()
     comb.saddle(m,c)
     boot.feed_clamp(m,c)
+    supports.mount(m,c)
     l=roof.hood()
     front,rear=ends.ends(m,c,l)
     thermal.resistors(m,front,rear)

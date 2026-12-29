@@ -13,13 +13,13 @@ from solid import *
 from structure import tray
 
 STATIONARY=('Tray','Spreader','WallBond','FloorBond','HotFilm','FloorFilm',
-            'Pad1Bar','Pad2Bar','Pad1Film','Pad2Film','Doubler')
+            'Pad1Seat','Pad2Seat','Pad1Bar','Pad2Bar','Pad1Film','Pad2Film','Doubler')
 LAST=tuple('Clamp'+s+str(y).replace('.','_') for s in 'LR' for y in STUDS)+(
       'AFrFloorBolt','AReFloorBolt','BFrFloorBolt','BReFloorBolt',
       'FrontLSide0','FrontLSide1','FrontRSide0','FrontRSide1',
       'BackLSide0','BackLSide1','BackRSide0','BackRSide1',
       'StopSide0','SupportFront0','SupportFront1','BootStrap0','BootStrap1',
-      'CombBolt0','CombBolt1','SenseBolt0','SenseBolt1')
+      'CombBolt0','CombBolt1','SenseBolt0','SenseBolt1','CanSide0','CanSide1')
 
 
 def covers(fixed):
@@ -109,7 +109,7 @@ def tool_lines(body,screen):
         outside.add(key,key,witness)
         k=('-Z' if axis.z else '+X' if axis.x>0 else '-X')
         out.append([key,k,*[round(n,4) for n in p],round(length,3),1.3,4,18,HOLD])
-    assert len(LAST)==29 and len(outside.items)==29
+    assert len(LAST)==31 and len(outside.items)==31
     # The tool shoulder never enters the exterior skin. For the first
     # .04 mm the screw head already occupies the entire approach cylinder.
     masks=[(k,bounds(s.shape),s.shape) for k,s in body.items.items()]

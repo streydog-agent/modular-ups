@@ -12,13 +12,17 @@ import csv,io,sys
 
 OUTPUT=HERE/'FitRegister.csv'
 PACK=HERE/'Exchange'
-OUTSIDE={
-    '0314020.MXP':'Positive fuse F101 before the lead, one per positive jaw',
-    'C3-SOURCE-314':'Local F101 well and insulating cover at positive jaw',
-    'C3-CLIP-P':'Fused positive jaw and grip',
-    'C3-CLIP-N':'Return jaw and grip',
+LEADS={
+    '0314020.MXP':'One inline F101 per positive lead, inside FH101',
+    '01500603Z':'Covered FH101 with 14 AWG loop. Short unfused tail to BU-111-2',
+    '19164-0077':'SP101 sealed 14 to 10 AWG step-down on the fused side only',
+    'BU-111-2':'Red Mueller clip, cable arm only',
+    'BU-111-0':'Black Mueller clip, cable arm only',
     'C3-CLIP-SLEEVE':'Breakout and bead mount at each jaw',
     'PTF564K9900BYEK':'Two resistors per jaw',
+}
+OUTSIDE={
+    **LEADS,
     'C3-PWM-SLEEVE':'Two unused fan wire ends per station, separate sleeves',
     'C3-TAP-2':'J104 two captive branch points per station assembly',
     'C3-CU-TAP':'W9601 permanent branch with support',
@@ -40,7 +44,7 @@ SPECIAL={
     'C3-PANEL-GUARD':('partial','Station/Door_Panel','Cover, captive screw, key, hinge and STOP. Check retaining ring detail'),
     'C3-RAIL-A':('partial','Station/A_Body','Keeper and opposed shutters. Characterize float and captive bridge retention'),
     'C3-RAIL-B':('partial','Station/B_Body','Guides and opposed shutters. Characterize float and captive bridge retention'),
-    'C3-START-PLUNGER':('partial','Station/StartStem','Verify switch return force or add spring in guide'),
+    'C3-START-PLUNGER':('partial','Station/StartStem','Captive return spring and stop. Measure force and release in guide'),
     'C3-THERM-FIX':('assembly',' '.join('Station/TS'+s+'Shoe' for s in
                     '414 415 503 504 9410 9411 9413 9414 9415'.split()),'Keeper plus dielectric interface, preload pending'),
     'C3-Y172-BLIND':('assembly','Station/APlug1','One pair of insulating blanks at Z66 and Z78'),
@@ -103,6 +107,7 @@ def count():
     w=csv.writer(table,lineterminator='\n')
     w.writerow(('Item','Unit','Scheduled','Mechanical_basis','Matched','Owners','Instances','Note','State'))
     totals=Counter()
+    assert set(OUTSIDE)<={r['Item'] for r in offerings}
     for r in offerings:
         key=r['Item']
         qty=int(r['Quantity'])
@@ -114,25 +119,25 @@ def count():
         length=0.
         if key in OUTSIDE:
             assert not refs,key
-            who,basis,note='Harness','assigned',OUTSIDE[key]
+            who,basis,note=('Case' if key in LEADS else 'Harness'),'assigned',OUTSIDE[key]
         elif r['Unit']=='mm':
             basis='allowance'
-            who='Harness'
-            note='Replace earlier allowance with supported length, termination and slack'
+            who='Harness + Case' if key=='C3-K10' else 'Harness'
+            note='Use route cut records by owner, including termination and slack'
             if key=='C3-FLEX-24':
                 assert set(refs)=={'Cap/'+c['Net'] for c in cuts}
-                who='Harness + Station'
+                who='Station + Harness + Case'
                 length=sum(float(c['NominalCut_mm']) for c in cuts)
-                note=f'Cap includes {length:.3f} nominal for four leads in 168 allowance. Do not count twice'
+                note=f'Cap includes {length:.3f} nominal of 168 scheduled. Rough stock 207 in Harness/Blanks.csv. Count once'
             else:
                 assert not refs
         elif key in SPECIAL:
             basis,codes,note=SPECIAL[key]
             refs=codes.split()
         elif key=='NTCLE100E3103JB0':
-            who='Harness + Station'
+            who='Station + Case'
             basis='split'
-            note='One RT1401 inlet probe per station. Harness adds RT101 and RT102 at the jaws'
+            note='One RT1401 inlet probe per station. Case adds RT101 and RT102 at the jaws'
             assert subtotal(refs)==3 and qty==9
         total=subtotal(refs)
         if basis in ('geometry','assembly','partial'):

@@ -1,0 +1,32 @@
+ID,Part,Source,SourceInstance,Profile,NormalX,NormalY,NormalZ,CutGauge_mm,Installed_mm,QtyStationKit,QtyLoadDock,Method,State
+SF-01,Latch-1,Station,A_S90072Cheek,SF-01_Latch-1.dxf,1.0,0.0,0.0,0.6,0.6,3,0,Fine blank,HOLD
+SF-02,Latch-2,Station,B_S90071Cheek,SF-02_Latch-2.dxf,1.0,0.0,0.0,0.4,0.4,3,0,Fine blank,HOLD
+SF-03,ST-U3,stationlock,FrontBRing,SF-03_ST-U3.dxf,0.0,0.0,1.0,0.4,0.4,16,4,Fine blank,HOLD
+SF-04,ST-Bootee-clip,Plug,BootLock1Clip,SF-04_ST-Bootee-clip.dxf,0.25882,0.0,-0.96593,0.26,0.26,6,0,Fine blank,HOLD
+SF-05,ST-Captive-washer,Station,Door_Retainer,SF-05_ST-Captive-washer.dxf,0.0,1.0,0.0,0.45,0.45,3,0,Fine blank,HOLD
+SF-06,ST-Blind-ring,LeadGuard,CapRing0,SF-06_ST-Blind-ring.dxf,1.0,0.0,0.0,0.24,0.24,6,0,Fine blank,HOLD
+SF-07,ST-Inlet-ring,InletGuard,SeatRing0,SF-07_ST-Inlet-ring.dxf,0.0,0.0,1.0,0.2,0.2,6,0,Fine blank,HOLD
+SF-08,ST-Liner,Station,FloorFilm,SF-08_ST-Liner.dxf,0.0,0.0,1.0,0.25,0.25,3,0,Knife,HOLD
+SF-09,ST-Liner-trunk,Station,HotFilm,SF-09_ST-Liner-trunk.dxf,0.0,0.0,1.0,0.25,0.25,3,0,Knife,HOLD
+SF-10,ST-Stop-ring,Station,S9400Legend,SF-10_ST-Stop-ring.dxf,0.0,1.0,0.0,0.2,0.2,3,0,Knife,HOLD
+SF-11,ST-FEC-liner,Station,Door_Liner0,SF-11_ST-FEC-liner.dxf,0.0,1.0,0.0,0.3,0.3,6,0,Knife,HOLD
+SF-12,ST-FEC-seal,Station,Door_Seal0,SF-12_ST-FEC-seal.dxf,0.0,1.0,0.0,1.6,1.1,6,0,Knife,HOLD
+SF-13,ST-Can-film,Station,C502Barrier,SF-13_ST-Can-film.dxf,0.0,0.0,1.0,0.1,0.1,3,0,Knife,HOLD
+SF-14,ST-Can-end-L,Station,C502Pad0,SF-14_ST-Can-end-L.dxf,1.0,0.0,0.0,1.1,0.85,3,0,Knife,HOLD
+SF-15,ST-Can-end-R,Station,C502Pad1,SF-15_ST-Can-end-R.dxf,1.0,0.0,0.0,1.15,0.9,3,0,Knife,HOLD
+SF-16,ST-Can-side,Station,C502Pad2,SF-16_ST-Can-side.dxf,0.0,1.0,0.0,0.75,0.55,12,0,Knife,HOLD
+SF-17,ST-Drag,Station,A_BrakeUpper,SF-17_ST-Drag.dxf,1.0,0.0,0.0,0.75,0.63,12,2,Knife,HOLD
+SF-18,ST-TIM,Station,Pad1Film,SF-18_ST-TIM.dxf,0.0,0.0,1.0,2.032,1.5,6,0,Knife,HOLD
+SF-19,ST-Edge-Shim,Station,TS9413Spring,SF-19_ST-Edge-Shim.dxf,1.0,0.0,0.0,0.5,0.35,3,0,Knife,HOLD
+SF-20,ST-P2-film,Station,TS9415Strip,SF-20_ST-P2-film.dxf,0.0,0.0,1.0,0.14,0.125,3,0,Knife,HOLD
+SF-21,ST-TS-foil0.2,Station,TS415Film,SF-21_ST-TS-foil0.2.dxf,0.0,0.0,1.0,0.215,0.2,6,0,Knife,HOLD
+SF-22,ST-TS-foil0.215,Station,TS414Film,SF-22_ST-TS-foil0.215.dxf,1.0,0.0,0.0,0.23,0.215,9,0,Knife,HOLD
+SF-23,ST-TS-foil0.25,Station,TS9413Film,SF-23_ST-TS-foil0.25.dxf,1.0,0.0,0.0,0.254,0.25,3,0,Knife,HOLD
+SF-24,ST-TS-foil0.55,Station,TS9414Film,SF-24_ST-TS-foil0.55.dxf,0.0,1.0,0.0,0.6,0.55,3,0,Knife,HOLD
+SF-25,ST-Band-25,Station,R414Band,SF-25_ST-Band-25.dxf,0.0,0.0,1.0,0.15,0.15,9,0,Slit and form,HOLD
+SF-26,ST-Band-50,Station,R415Band,SF-26_ST-Band-50.dxf,-1.0,0.0,0.0,0.15,0.15,3,0,Slit and form,HOLD
+SF-27,ST-Band-FEC,Station,TS9410Band,SF-27_ST-Band-FEC.dxf,0.0,1.0,0.0,0.15,0.15,6,0,Slit and form,HOLD
+SF-28,ST-Band-TS9414,Station,TS9414Band,SF-28_ST-Band-TS9414.dxf,0.0,0.0,-1.0,0.15,0.15,3,0,Slit and form,HOLD
+SF-29,ST-Band-TS9415,Station,TS9415Band,SF-29_ST-Band-TS9415.dxf,1.0,0.0,0.0,0.15,0.15,3,0,Slit and form,HOLD
+SB-01,Lap-3.7,Station,See thermal bands,SB-01_Lap-3.7.dxf,0.0,0.0,1.0,0.15,0.15,12,0,Slit,HOLD
+SB-02,Lap-4.0,Station,See thermal bands,SB-02_Lap-4.0.dxf,0.0,0.0,1.0,0.15,0.15,12,0,Slit,HOLD

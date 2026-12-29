@@ -3,6 +3,7 @@ from datums import SWITCHES
 from connectors import d2f
 from sheet import Channel
 from solid import *
+import mounting
 
 
 TOP=86.30
@@ -102,7 +103,7 @@ def push(m,lid,ref,cuts,engaged):
     low=SPRINGS[ref][0]
     cuts.append(ring(6.85,4.65,V(x,y,low),(stop-low+.01)*Z))
     cuts.extend([cyl(4.00,(x,y,guide-.2),(BELOW-guide+.40)*Z),
-                 cyl(5.85,(x,y,74.),(lower-74.)*Z),
+                 cyl(5.85,(x,y,69.30),(lower-69.30)*Z),
                  cyl(8.50,(x,y,stop),(BELOW-stop+.3)*Z)])
     lid.drill(key,'web',(x,y,TOP),-Z,8.80)
 
@@ -122,32 +123,33 @@ def token(m,lid,cuts,pilot):
     head=union(cyl(6.,p,-3.*Z),cyl(8.5,p,1.45*Z))
     for sign in (-1,1):
         head=bore(head,cyl(1.15,p+2.75*sign*X+1.6*Z,-1.45*Z))
+    # The same tool fits the unique token and its two blanks. This does
+    # not change the physical pilot coding or authorize transfer in use.
+    head=bore(head,block(x-1.55,y-.35,p.z+.60,x+1.55,y+.35,p.z+1.60))
     if pilot:
         # Cross-pin drive. Stem ends 0.25 beyond the adjusted operating point.
         head=union(head,cyl(1.70,(x,y,z+OP[PILOT]),4.22*Z))
     m.add('PilotToken' if pilot else 'Blank','S02 • unique appointment' if pilot else 'No pilot • blank',
           head,PILOT_HEAD if pilot else SKIRT,POM,TURN,'C3-PILOT' if pilot else 'ST-Pilot-blank',
           role='pilot' if pilot else 'blank',
-          note='Two-pin drive. Calibrate to installed travel, retain thread mechanically.')
+          note='Pin fixture or shared slotted driver. Check installed travel. Lock after assignment.')
 
 
 def mount(m,lid,pilot=False,pressed=()):
     # Replaceable carrier for all three local upper controls.
-    body=block(67.75,19.50,69.55,80.25,67.95,BELOW)
+    body=block(67.75,19.20,69.55,80.25,67.95,BELOW)
     cuts=[]
-    for i,(ref,hi) in enumerate(((PRESS,80.40),(RESET,80.95),(PILOT,81.40))):
+    # Mill through from below. Both neighbouring pockets must stop at
+    # the unloaded RESET shoulder. A deeper pilot pocket also eats its seat.
+    for i,(ref,hi) in enumerate(((PRESS,80.40),(RESET,80.75),(PILOT,80.75))):
         x,y,z=SWITCHES[ref][0]
-        cuts.append(block(x-3.0,y-6.70,69.25,x+3.,y+7.18,hi))
+        cuts.append(roundrect(x-3.15,y-6.82,69.25,6.30,14.,hi-69.25,.80))
         for j,yy in enumerate((y-3.25,y+3.25)):
-            p=V(67.75,yy,z)
-            cuts.append(cyl(1.98,p-.1*X,12.75*X))
-            post=union(cyl(1.94,p,12.50*X),cyl(3.0,p,-.48*X))
-            m.add('CtrlPin'+str(i)+str(j),'Control operator • Ø1.94 pin',post,TIN,
-                  SS,TURN,'ST-control-pin',note='Stake both end lands. Check switch mounting fit.')
+            cuts.extend(mounting.bolt(m,ref+str(j),V(71.10,yy,z),X,8.,3.30))
     for ref in (PRESS,RESET):
         push(m,lid,ref,cuts,ref in pressed)
     token(m,lid,cuts,pilot)
-    for i,(x,y) in enumerate(((69.10,29.80),(78.90,39.5),(69.10,57.0),(78.90,57.0))):
+    for i,(x,y) in enumerate(((69.35,29.80),(78.65,39.5),(69.35,57.0),(78.65,57.0))):
         p=V(x,y,TOP)
         lid.drill('Control cassette','web',p,-Z,3.0,4.484)
         cuts.append(cs(2.,2.54,p-1.19*Z,-5.*Z))

@@ -18,6 +18,8 @@ U=V(C,0,-S)
 W=V(S,0,C)
 BASIS=(V(BOOT,0,BOOT_HEIGHT),U,Y,W)
 ACTIVE=(4,5,9,10)
+DRAW=11.45
+DRAW_TOL=.15
 
 
 def feeds():

@@ -2,18 +2,21 @@
 from connectors import d2f
 from datums import SWITCHES
 from solid import *
+import mounting
 
 
 PRESS=179.05
 NOSE=-1.02
 SEATED=126.+NOSE
 FREE=.58
-RING=123.54
-BUMPER=124.27
-SHIM=.40
-FLANGE=.27
+RING=123.70
+BUMPER=124.43
+SHIM=.56
+FLANGE=.26
 TIP=3.5
-RELIEF=124.63
+RELIEF=124.69
+GUIDE=3.64
+SHOULDER=4.74
 PILOT=(188.5,72.)
 MOUNTS=((172.2,64.2),(172.2,79.6),(190.,62.2),(190.,80.8))
 
@@ -45,19 +48,13 @@ def watchers(m,lid=None):
         d2f(m,ref)
         tools.append(block(114.,174.45,z-3.02,124.,187.55,z+3.02))
         if lid is not None:
-            lid.drill(ref+' cam','wall',(125.,PRESS,z),-X,3.75)
+            lid.drill(ref+' cam','wall',(125.,PRESS,z),-X,GUIDE,post=True)
             # Back-counterbore in the formed wall. Stop flange cannot pass.
-            lid.tools.append(cyl(5.,(123.70,PRESS,z),(RELIEF-123.70)*X))
+            lid.tools.append(cyl(SHOULDER,(123.70,PRESS,z),(RELIEF-123.70)*X))
     buttons(m)
     for i,y in enumerate((177.75,184.25)):
-        tools.extend((cyl(2.,(118.5,y,62.),21.15*Z),
-                      cyl(1.6,(118.5,y,59.3),3.0*Z)))
-        pin=union(cyl(1.6,(118.5,y,59.65),2.35*Z),
-                  cyl(1.92,(118.5,y,62.),21.*Z),
-                  cyl(2.95,(118.5,y,83.),1.*Z))
-        pin=bore(pin,regular(.9,V(118.5,y,84.01),-.67*Z))
-        m.add('RolePin'+str(i+1),'Position • M1.6 shoulder keeper',
-              pin,STEEL,SS,TURN,'ST-Role-post')
+        tools.extend(mounting.bolt(m,'Role'+str(i),V(118.5,y,80.90),
+                                   -Z,22.,3.60,bridge=1.40,grip=17.80))
     y,z=PILOT
     tools.append(cyl(3.25,(124.,y,z),-3.4*X))
     if lid is not None:
@@ -70,7 +67,12 @@ def watchers(m,lid=None):
         m.add('RoleMount'+str(i+1),'Position • cheek M2',
               screw(2.,p-.04*X,-6.*X,flat=True,head=4.,hexsize=1.30),
               STEEL,SS,PURCHASE,'DIN 7991 M2 x 6')
-    m.add('RoleStand','B • channel for two role proofs',bore(body,*tools),SHELL,
+    support=bore(body,*tools)
+    for y in (177.75,184.25):
+        for z in (68.90,80.90):
+            support=union(support,ring(4.3,2.20,V(118.5,y,z),.15*Z))
+        support=union(support,ring(4.3,2.20,V(118.5,y,74.95),.15*Z))
+    m.add('RoleStand','B • channel for two role proofs',support,SHELL,
           GF,CUT,'ST-Role-stand')
     # The retired A locations must never carry copper or a through plunger.
     for i,z in enumerate((66.,78.)):

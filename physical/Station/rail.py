@@ -7,6 +7,7 @@ from functools import lru_cache
 from datums import (STOPS,INWARD,BASE_Z,BOLTS,STUDS,STUD_Z,LOCK_Y,GUIDES,SWITCHES,seats)
 from solid import *
 from connectors import power,micro,clock,d2f
+import mounting
 
 
 def capture(m,tag,p,holes):
@@ -199,15 +200,18 @@ class Rail:
         # Rear stop is removable on the strain relief side.
         back=self.box(20.62,113.55,65.1,22.82,139.45,77.9)
         back=bore(back,*[self.pin(20.58,y,71.5,5.6,2.4) for y in (119.,134.)])
+        lock_y=125.70 if self.face=='A' else 126.50
         for i,z in enumerate((68.4,74.6)):
-            p=V(s*22.82,126.5,z)
+            p=V(s*22.82,lock_y,z)
             back=bore(back,cs(2.76,5.68,p+s*.02*X,-s*2.34*X))
-            self.cuts.append(self.pin(14.4,126.5,z,2.5,6.6))
+            self.cuts.append(self.pin(14.4,lock_y,z,2.5,6.6))
             self.add('HeelScrew'+str(i),'PP • rear keeper screw',
                      screw(2.5,p-s*.12*X,-s*8*X,flat=True,head=5.),
                      STEEL,SS,PURCHASE,'DIN 7991 M2.5 x 8')
         if self.face=='A':
-            gap=self.box(7.75,129.,75.69,23.,139.,79.)
+            # Keep the loaded sensing film on the PP rib clear of the
+            # tolerance stack on the moulded carrier and rear keeper.
+            gap=self.box(7.55,128.70,75.35,23.,139.60,79.)
             self.cuts.append(gap)
             # 2.2 mm keeper passes down both sides of the P2 housing.
             self.cuts.append(self.box(10.3,127.40,64.,13.7,128.8,78.0))
@@ -315,36 +319,35 @@ class Rail:
                 self.cuts.extend([self.box(1.50,90.17,74.6,8.,103.90,83.6),
                                   self.box(3.15,90.17,65.4,8.,103.78,75.)])
             if n==0:
-                # Back entry, direct dowel rivets through front datum cheek.
-                cap=self.box(7.65,90.20,74.6,8.42,103.90,82.2)
+                # Register the rear plate at the switch face. A plain washer
+                # bears here while the pressed insert closes from the front.
+                gauge=.40 if self.left else .60
+                cap=self.box(7.50,90.20,74.6,7.50+gauge,103.90,82.2)
                 for i,cy in enumerate((y-3.25,y+3.25)):
-                    shaft=self.pin(-.1,cy,z,1.96,9.)
-                    self.cuts.append(shaft)
+                    shaft=self.pin(7.45,cy,z,2.2,.70)
                     cap=bore(cap,shaft)
-                    self.add(key+'Pin'+str(i),'Latch • upset rivet',
-                             union(self.pin(.27,cy,z,1.92,8.23),
-                                   self.pin(8.42,cy,z,2.65,.34)),
-                             TIN,'316 SS',TURN,'Rivet-L')
-                self.add(key+'Cheek','Latch • back cheek',cap,AL,SS,LASER,'Latch-1')
+                    self.cuts.extend(mounting.bolt(self.m,key+str(i),
+                        V(self.s*7.50,cy,z),-self.s*X,8.,1.40,bridge=gauge,
+                        headroom=False,vent=self.left))
+                stock,code=('301 stainless quarter hard','Latch-2') if self.left else (SS,'Latch-1')
+                self.add(key+'Cheek','Latch • back cheek',cap,AL,stock,LASER,code)
             else:
-                # One-sided pilot bracket, 6 mm insertion from above BEFORE
-                # fitting the rear jaw. Seat dowels align the switch body.
+                # One-sided bracket. Slide from above before fitting jaw.
                 saddle=union(self.box(7.65,150.6,74.4,14.95,163.4,82.90),
                              self.box(14.95,150.6,74.4,21.9,163.4,75),
-                             self.box(21.05,150.6,74.4,21.9,163.4,82.2))
+                             self.box(20.90,150.6,74.4,21.9,163.4,82.2))
                 saddle=bore(saddle,self.box(7.50,150.0,74.2,14.32,152.25,83.3),
                             self.box(14.85,150.0,74.2,21.,166.9,75.2),
                             self.box(7.45,163.,76.,14.5,168.5,80.3),
-                            self.box(7.40,152.20,74.1,12.08,155.65,83.2))
+                            self.box(7.40,152.20,74.1,12.08,155.75,83.2),
+                            self.box(7.40,158.25,74.1,12.08,162.25,83.2))
                 # A mechanical tail joins the two cheeks behind the lever
                 # without obstructing the wires at the terminal side.
                 saddle=union(saddle,self.box(13.9,163.4,75.4,21.90,164.22,82.15))
                 for i,cy in enumerate((y-3.25,y+3.25)):
-                    # Levers and pins share a 6.50 datum on each face.
-                    through=self.pin(8.,cy,z,1.96,14.5)
-                    saddle=bore(saddle,through)
-                    self.add(key+'Pin'+str(i),'Rear • upset rivet',
-                             union(self.pin(12.2 if not i else 8.2,cy,z,1.92,9.8 if not i else 13.8),
-                                   self.pin(21.90,cy,z,2.65,.34)),
-                             TIN,'316 SS',TURN,'Rivet-R'+str(i))
+                    cuts=mounting.bolt(self.m,key+str(i),V(self.s*20.90,cy,z),
+                                       -self.s*X,10.,3.00,bridge=1.,headroom=False,thin=True)
+                    # The captive shoulder is installed from the outboard side.
+                    cuts.append(self.pin(7.,cy,z,3.70,5.10))
+                    saddle=bore(saddle,*cuts)
                 self.blanks.append(saddle)

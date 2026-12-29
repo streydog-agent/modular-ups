@@ -46,9 +46,9 @@ def record():
     row('Station','Crown','solid',orient(lead.shape,*boot.BASIS),
         note='Mated, locks down. External wires excluded.')
     pull=orient(loose.shape,*boot.BASIS)
-    out=shift(pull,-13.*boot.U)
-    row('Station','Unseat','motion',combine(pull,out),-boot.U,13.,
-        'After both lock screws released and pawl depressed. Excludes leads.')
+    out=shift(pull,-boot.DRAW*boot.U)
+    row('Station','Unseat','motion',combine(pull,out),-boot.U,boot.DRAW,
+        'Fixture draw 11.45 ±0.15 with locks and pawl clear. Lift at guide release for handling. Leads excluded.')
     row('Station','Lift','motion',combine(out,shift(out,25.*Z)),Z,25.,
         'After full unseat stroke. Excludes leads.')
     row('Station','InletGuard','solid',shields.station_cap().shape,

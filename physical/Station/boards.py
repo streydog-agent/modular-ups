@@ -1,6 +1,7 @@
 """Independent installed PCB checks using native STEP and maximum CSV budgets."""
 from datums import PHYSICAL, read
 from solid import *
+import supports
 
 
 DEFAULT={
@@ -15,6 +16,7 @@ def board_budget(board):
     m=Model(board,'PCB allowance')
     holes=[cyl(2.7,(x,y,top-2.),3.*Z) for x in (22.,edge-4.) for y in (24.,176.)]
     if board=='Power':
+        holes+=supports.pinholes()
         holes+=[cyl(4.2,(x,y,top-2.),3.*Z) for x,y in PPBORES]
     m.add(board+'Substrate',board+' • 1.60 nominal',
           bore(block(18.,20.,top-1.6,edge,180.,top),*holes),GREEN,
@@ -97,9 +99,10 @@ def intersects(model,objects):
 
 def installed(model,native_steps=False):
     failures=[]
+    maximum=supports.conservative(model)
     for name in ('Power','Control','Clearance'):
         board=board_budget(name) if name!='Clearance' else critical()
-        tests,errors=intersects(model,((p.ref,p.shape) for p in board.items.values()))
+        tests,errors=intersects(maximum,((p.ref,p.shape) for p in board.items.values()))
         print('Budget',name,len(board.items),tests,errors,flush=True)
         failures.extend(errors)
     if native_steps:

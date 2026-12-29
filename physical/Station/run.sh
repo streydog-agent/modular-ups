@@ -23,12 +23,22 @@ case "${1:-verify}" in
         /usr/bin/python3 -Bu wired.py ;;
     access)
         /usr/bin/python3 -Bu access.py ;;
+    controls)
+        /usr/bin/python3 -Bu controlcheck.py ;;
+    shop)
+        /usr/bin/python3 -Bu procurement.py
+        /usr/bin/python3 -Bu orders.py
+        /usr/bin/python3 -Bu taps.py ;;
+    support)
+        /usr/bin/python3 -Bu supportcheck.py ;;
     retention)
         /usr/bin/python3 -Bu retention.py ;;
     frame)
         /usr/bin/python3 -Bu framecheck.py ;;
     exchange)
         /usr/bin/python3 -Bu joinery.py --write ;;
+    replay)
+        /usr/bin/python3 -Bu replay.py ;;
     station)
         /usr/bin/python3 -Bu assemblycheck.py ;;
     travel)
@@ -55,5 +65,5 @@ case "${1:-verify}" in
     reopen)
         /usr/bin/python3 -Bu reopen.py ;;
     *)
-        echo 'Checks: verify, joint, frame, wires, harness, access, retention, radius, service, station, travel, basis, accounts, loading, light or reopen. Write: exchange, publish-light, colours or native.'; exit 2;;
+        echo 'Checks: replay, verify, joint, frame, wires, harness, access, controls, support, shop, retention, radius, service, station, travel, basis, accounts, loading, light or reopen. Write: exchange, publish-light, colours or native.'; exit 2;;
 esac

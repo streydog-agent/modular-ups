@@ -14,6 +14,8 @@ FASTENER=V(39.,3.20,80.25)
 OPEN_ANGLE=162.50
 FREE=3.85
 PANEL=2.
+KEEPER=[(-5.,-16.),(5.,-16.),(8.15,-11.5),(8.15,-4.),(6.,1.52),
+         (1.05,4.425),(-1.05,4.425),(-6.,1.52),(-8.15,-4.),(-8.15,-11.5)]
 
 
 def actuator(m,pivot,angle,withdraw=None):
@@ -142,10 +144,15 @@ def bay(m,ref,x):
     bed=bore(bed,cyl(14.6,(-4.1,0.,-8.3),18.2*X))
     m.add(k+'Saddle','Socket • radiused interface',orient(bed,p,u,v,w),
           ACCENT,'silicone thermal dielectric','mould','ST-TS-radius')
-    pts=[(-5.,-16.),(5.,-16.),(8.15,-11.5),(8.15,-4.),(6.,1.52),
-         (1.05,4.425),(-1.05,4.425),(-6.,1.52),(-8.15,-4.),(-8.15,-11.5)]
-    strap=band(pts)
-    m.add(k+'Band','FEC • keeper',orient(strap,p,v,w,u),TIN,'301 stainless half hard',
+    # The return also bears on the socket. The underside of the barrel is
+    # curved. Fit the concave surface before the lower keeper lap is closed.
+    rest=bore(block(-2.3,-2.4,-15.925,2.3,2.4,-14.9),
+              cyl(14.6,(-2.40,0.,-8.3),4.80*X))
+    m.add(k+'Heel','FEC • arc support',orient(rest,p,u,v,w),ACCENT,
+          'dielectric silicone','mould','ST-FEC-seat',
+          note='Grade to measured insulated barrel. Loaded thickness .325 at centre.')
+    strap=union(band(KEEPER),block(-1.85,-16.225,-1.10,1.85,-16.075,1.10))
+    m.add(k+'Band','FEC • keeper',orient(strap,p,v,w,u),TIN,'301 stainless quarter hard',
           FORM,'ST-Band-FEC',note='2.20 x .15 closed loop, insulated bearing foot.')
     # Separate insulated glands around each pair of terminals. Full-arc
     # rear path and heat rise with the actual conductor and sleeve remain open.

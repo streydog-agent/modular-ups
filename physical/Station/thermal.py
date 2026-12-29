@@ -10,7 +10,7 @@ from solid import *
 
 PEEK='unfilled PEEK'
 SIL='dielectric silicone'
-BAND='301 stainless half hard'
+BAND='301 stainless quarter hard'
 
 
 def frame(entry):
@@ -56,7 +56,9 @@ def thermal_sensor(m,ref,bed,*,boss=2.45):
     m.add(ref,ref+' • NC case switch',orient(body,*basis),BLACK,'PPS + insert',
           PURCHASE,'F20A08005ACFA06E',origin='Cantherm G410 ACFA')
     profile_head=[(-2.45,2.15),(2.45,2.15),(.65,1.9+boss),(-.65,1.9+boss)]
-    shoe=union(cyl(3.62,(0,0,0),1.95*Z),cyl(5.4,(0,0,1.9),.45*Z),
+    # Keep the spigot short. All pressure must pass through the tab land,
+    # never directly from the end of the spigot to the thermal interface.
+    shoe=union(cyl(3.62,(0,0,.30),1.65*Z),cyl(5.4,(0,0,1.9),.45*Z),
                prism([(-2.15,v,w) for v,w in profile_head],4.30*X))
     # Crown fenced with two lips so the steel band cannot walk off the button.
     outer=boss+1.90
@@ -104,8 +106,8 @@ def rh_body(dims):
     return shell,core,*contacts
 
 
-def keeper(m,ref,plate,dims):
-    """Separate metal strap through paired panel slots, weld lap externally."""
+def heater_profile(ref,dims):
+    """Installed neutral-geometry trace and lap orientation for the brake fixture."""
     p,u,v,w=frame(HEAT[ref])
     q,t,a,n=frame(SENSORS['TS'+ref[1:]])
     outer=dims[4]/2
@@ -113,7 +115,6 @@ def keeper(m,ref,plate,dims):
     assert abs((q-p).dot(u)+1.5)<1.e-6
     depth=(q-p).dot(n)-outer
     radial=(q-p).dot(w)
-    thermal_sensor(m,'TS'+ref[1:],depth)
     # n faces the sensor. Use the true transverse axis n x w for both variants.
     origin=p-1.5*u
     edge=outer+1.35
@@ -121,10 +122,18 @@ def keeper(m,ref,plate,dims):
     profile=[(-edge,-1.575),(edge,-1.575),(edge,.80),
              (face,radial-1.05),(face,radial+1.05),(outer+2.58,14.70),
              (outer-1.15,d+.65),(-outer+.18,d+.65),(-edge,4.5)]
+    return origin,n,w,n.cross(w),profile,edge,depth
+
+
+def keeper(m,ref,plate,dims):
+    """Separate metal strap through paired panel slots, weld lap externally."""
+    origin,n,w,axis,profile,edge,depth=heater_profile(ref,dims)
+    _,u,_,_=frame(HEAT[ref])
+    thermal_sensor(m,'TS'+ref[1:],depth)
     keeper=band(profile)
     # Actual heat-shielded overlap joint has a doubler under the outer latch.
     tail=block(-2.,-1.8,-1.1,2.,-1.65,1.1)
-    strap=orient(union(keeper,tail),origin,n,w,n.cross(w))
+    strap=orient(union(keeper,tail),origin,n,w,axis)
     m.add(ref+'Band',ref+' • closed retainer',strap,STEEL,BAND,FORM,
           'ST-Band-'+('50' if ref=='R415' else '25'),
           note='2.20 wide by .15 strip. Lap 4. Tension and weld qualification open.')
@@ -179,9 +188,17 @@ def resistors(m,front,rear):
         resistor(m,front if ref in ('R414','R415') else rear,ref)
 
 
+AUX={'TS9415':(5.90,11.00,[(5.90,2.50),(1.05,4.425)],.20),
+     'TS9414':(13.30,9.94,[(13.30,.65),(7.,1.10),(1.05,4.425)],.55)}
+
+
+def trace(edge,depth,points,bed):
+    return [(-edge,-depth),(edge,-depth)]+points+[(-x,y) for x,y in reversed(points)]
+
+
 def monitor(m,ref,edge,depth,points,bed):
     p,u,v,w=thermal_sensor(m,ref,bed)
-    contour=[(-edge,-depth),(edge,-depth)]+points+[(-x,y) for x,y in reversed(points)]
+    contour=trace(edge,depth,points,bed)
     shape=band(contour)
     tail=block(-1.85,-depth-.225,-1.10,1.85,-depth-.075,1.10)
     strap=orient(union(shape,tail),p,v,w,u)
@@ -209,14 +226,14 @@ def wall_bridge(m):
 
 def auxiliaries(m):
     wall_bridge(m)
-    monitor(m,'TS9415',5.90,11.00,[(5.90,2.50),(1.05,4.425)],.20)
+    monitor(m,'TS9415',*AUX['TS9415'])
+    m.add('TS9415Back','P2 • keyway support',block(8.60,132.65,66.62,18.60,135.35,67.30),
+          WHITE,'dielectric silicone','mould','ST-P2-bed',
+          note='Grade to installed bottom rib. Bond to cradle before closing rear keeper.')
     m.add('TS9415Strip','P2 • bearing pad',block(10.6,128.95,64.975,13.4,138.60,65.10),
           ACCENT,SIL,LASER,'ST-P2-film',note='Match thickness to strap before setting tension.')
     # Avoid C502 relief path, accommodate the maximum body and wrap the bed
     # under a removable mid-height keeper. The cradle reacts lateral forces.
-    monitor(m,'TS9414',13.30,9.94,[(13.30,.65),(7.,1.10),(1.05,4.425)],.125)
-    sleeve=bore(roundrect(90.325,94.95,52.,26.35,10.125,6.,.48),
-                block(90.825,95.325,51.9,116.175,104.675,58.1),
-                block(98.75,104.6,51.9,108.25,105.3,58.1))
-    m.add('C502Sleeve','C502 • insulation and strap guide',sleeve,ACCENT,SIL,
-          'mould','ST-C502-sleeve',note='Match to measured package. No vent coverage.')
+    monitor(m,'TS9414',*AUX['TS9414'])
+    from supports import thermal_pad
+    thermal_pad(m)

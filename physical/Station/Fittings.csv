@@ -1,0 +1,32 @@
+Part,BuyOrMake,OriginalStock,ISOThread,Drive,Profile,Instruction,State
+DIN 433 M2,Buy,DIN 433 A2,M2,None,OD4.50 ID2.20 t0.30,Sort thickness and burr. Use flat under deck switch nuts and switch heads.,HOLD
+DIN 7984 M3 x 6,Buy,DIN 7984 A2,M3 x .50,AF2.0,OD5.50 h2.00,Limit CQB projection including washer to 3.0 below B. Check thread depth before seating.,HOLD
+DIN 7991 M1.6 x 4,Select,Small metric turned screw A2,M1.6 x .35,AF0.90,CS90 OD3.20 h1.00 max,Use exact head gauge in signal rib. Confirm stock or turn to gauge. DIN reference here denotes shape.,HOLD
+DIN 7991 M2 x 4,Buy,DIN 7991 A2,M2 x .40,AF1.30,CS90 OD4.00 h1.20,Use seated gauge after countersinking. Check against opposite pilot.,HOLD
+DIN 7991 M2 x 5,Buy,DIN 7991 A2,M2 x .40,AF1.30,CS90 OD4.00 h1.20,Sort actual head profile. ISO 10642 maximum will not fit.,HOLD
+DIN 7991 M2 x 6,Buy,DIN 7991 A2,M2 x .40,AF1.30,CS90 OD4.00 h1.20,Sort actual head profile. ISO 10642 maximum will not fit.,HOLD
+DIN 7991 M2 x 8,Buy,DIN 7991 A2,M2 x .40,AF1.30,CS90 OD4.00 h1.20,Sort actual head profile. No head projection beyond skin.,HOLD
+DIN 7991 M2 x 10,Buy,DIN 7991 A2,M2 x .40,AF1.30,CS90 OD4.00 h1.20,Check free opposite end and insulation clearance.,HOLD
+DIN 7991 M2 x 16,Buy,DIN 7991 A2,M2 x .40,AF1.30,CS90 OD4.00 h1.20,Seat on relief bracket. Check even compression both sides.,HOLD
+DIN 7991 M2 x 22,Shorten,DIN 7991 A2 x25,M2 x .40,AF1.30,CS90 OD4.00 h1.20,Finish 22.00 overall. Check full thread before shortening.,HOLD
+DIN 7991 M2.5 x 6,Buy,DIN 7991 A2,M2.5 x .45,AF1.50,CS90 OD5.00 h1.45,Select for seated profile. ISO 10642 maximum will not fit.,HOLD
+DIN 7991 M2.5 x 8,Buy,DIN 7991 A2,M2.5 x .45,AF1.50,CS90 OD5.00 h1.45,Select for seated profile. Check PP release.,HOLD
+DIN 912 M2 x 8,Buy,DIN 912 A2-70,M2 x .40,AF1.50,OD3.80 h2.00,0.08 to 0.10 Nm after measuring clamp stack.,HOLD
+DIN 912 M2 x 10,Buy,DIN 912 A2-70,M2 x .40,AF1.50,OD3.80 h2.00,0.08 to 0.10 Nm after measuring clamp stack.,HOLD
+DIN 934 M2,Buy,DIN 934 A2,M2 x .40,AF4.0,Hex t1.60,Use under washer on two battery switches. Hold stud flats in fixture.,HOLD
+DIN 934 M3,Buy,DIN 934 A2,M3 x .50,AF5.50,Hex t2.40,Hold captive in fan seat without crushing plastic.,HOLD
+M1.6 x 5 d3.0,Select,Small metric turned screw A2,M1.6 x .35,AF0.90,CS90 OD3.00 h0.90 max,Turn to gauge if standard unavailable. Fit before bonding FEC bezel.,HOLD
+M2 square 4 x 4 x 1.5,Make,304 square bar,M2 x .40,None,Square 4.00 t1.50,Prepare flat captive nut for resistor ears. Break edge .05.,HOLD
+M2 x 10 d4.0,Buy,DIN 7991 A2 x10,M2 x .40,AF1.30,CS90 OD4.00 h1.20,Combine purchase with corresponding DIN 7991 line.,HOLD
+M2 x 13 d4.0,Shorten,DIN 7991 A2 x16,M2 x .40,AF1.30,CS90 OD4.00 h1.20,Finish 13.00 overall in V block. Check blind engagement.,HOLD
+M2 x 5.1 trim,Shorten,DIN 7991 A2 x6,M2 x .40,AF1.30,CS90 OD4.00 h1.20,Finish 5.10 overall. Check resistor ear and square nut grip.,HOLD
+M2 x 5.45 trim,Shorten,DIN 7991 A2 x6,M2 x .40,AF1.30,CS90 OD4.00 h1.20,Finish 5.45 overall. Check large resistor ear and nut grip.,HOLD
+M2.5 x 12,Buy,Accu 6487 SFE-M2-5-12-A2,M2.5 x .45,Slot .60,OD4.50 h1.60 DIN 84,Use .50 x 4.0 blade under calibrated driver. Conservative CAD envelope h1.70.,HOLD
+M2.5 x 4,Buy,Accu 6482 SFE-M2-5-4-A2,M2.5 x .45,Slot .60,OD4.50 h1.60 DIN 84,Check for bottoming in Power turned spacer. CAD h1.70.,HOLD
+M2.5 x 6,Buy,Accu 6484 SFE-M2-5-6-A2,M2.5 x .45,Slot .60,OD4.50 h1.60 DIN 84,Check clamping at far Control support. CAD h1.70.,HOLD
+M3 x 8 90° d5.5,Make,Reduced head 304 precision screw,M3 x .50,Slot .80,CS90 OD5.50 h1.45,Slot depth .70. Gauge from face to tip 8.00. Do not substitute DIN 963 h1.65 without rework.,HOLD
+SFE-M2-8-A2,Buy,Accu 6470 SFE-M2-8-A2,M2 x .40,Slot .50,OD3.80 h1.30 DIN 84,Use .40 x 3.0 blade. Install on B cheek before dressing. Verify X116.375 to 125.90.,HOLD
+20180812,Buy,Essentra 20180812,M3 x .50,AF2.0,CS90 OD5.60 h1.65,303. Neck d2.00 and threaded tail 4.50. Measure before retaining in bridge.,HOLD
+ST-D2F-M2-7.25,Shorten,DIN 912 A2-70 x8,M2 x .40,AF1.50,OD3.80 h2.00,Finish shank 7.25. Keep at least 0.90 usable full thread engagement.,HOLD
+ST-D2F-M2-22.0,Shorten,DIN 912 A2-70 x25,M2 x .40,AF1.50,OD3.80 h2.00,Finish shank 22.00. Verify both role bodies clamped independently.,HOLD
+ST-D2F-stud-10.7,Make,S17400 H900,M2 x .40,AF2.80 opposed flats,OD3.25 h.36,Underside to tip 10.70. Drive opposite M2 nut. Hold reaction only here.,HOLD

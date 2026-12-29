@@ -4,6 +4,7 @@ from connectors import d2f
 from roof import BELOW,TOP
 import boot
 import keeper
+import mounting
 from solid import *
 
 
@@ -12,6 +13,14 @@ HELD=6.55
 YAW=(108.50,108.50)
 LEFT_PAD=(4.60,108.50)
 RIGHT_PAD=(121.40,108.50)
+KEY_TRAVEL=2.75
+KEY_THREAD=2.30
+KEY_PITCH=.50
+KEY_DIA=4.
+KEY_TIP=3.00
+KEY_STOP=.70
+KEY_OFFSET=1.42
+KEY_HEIGHT=80.05
 
 
 def post_screw(m,frame,ref,p,length,entered,source):
@@ -42,19 +51,17 @@ def seats(m,front,withdraw,released,opened):
         else:
             travel=FREE if (released if ref=='S9407' else opened) else HELD
         d2f(m,ref,travel=travel)
-        # The lock switches use single side bearing shoulders. Pin heads
-        # remain between the body and the running clearance for the boot.
+        # Thin heads clear the sliding battery boot. The opposite nuts
+        # tighten on plain washers before installation of either bridge.
         if latch:
             d=1. if front else -1.
-            land=low if front else high
-            end=y+2.95*d
+            end=y+2.90*d
+            land=end-8.50*d
             for i,xx in enumerate((x-3.25,x+3.25)):
                 a=V(xx,end,z)
-                bars.append(block(xx-1.65,land,68.15,xx+1.65,y-3.*d,80.75))
-                cuts.append(cyl(1.98,a+.12*d*Y,-10.*d*Y))
-                pin=union(cyl(1.94,a,(land-end)*Y),cyl(2.9,a,.27*d*Y))
-                m.add(ref+'Pin'+str(i),'Keeper • headed dowel',pin,TIN,SS,TURN,'ST-Keeper-pin',
-                      note='Stake shank into bearing shoulder. Check axle pullout.')
+                bars.extend((block(xx-2.40,land,67.55,xx+2.40,y-2.90*d,72.65),
+                             block(xx-1.65,land,72.50,xx+1.65,y-3.10*d,80.75)))
+                cuts.extend(mounting.thin(m,ref+str(i),a,-d*Y,8.50))
             # A separate steel wear insert avoids loaded polymer threads.
             yy=keeper.EDGE[0 if front else 1]
             p=V(keeper.AXIS,yy,keeper.SUPPORT)
@@ -65,11 +72,10 @@ def seats(m,front,withdraw,released,opened):
             bars.append(block(x-6.60,low,68.25,x+6.60,high,81.30))
             cuts.append(block(x-6.72,y-3.,68.,x+7.05,y+3.,80.30))
             for i,xx in enumerate((x-3.25,x+3.25)):
-                a=V(xx,low,z)
-                # Flush double-shear dowel, staked inside each end cheek.
-                cuts.append(cyl(1.98,a-.1*Y,(high-low+.2)*Y))
-                m.add(ref+'Pin'+str(i),'Guard • Ø1.94 pin',
-                      cyl(1.94,a,(high-low)*Y),STEEL,SS,TURN,'ST-Guard-pin')
+                d=-1. if ref=='S9406' else 1.
+                nut={'S9406':1.98,'S9407':2.55,'S9408':1.25}[ref]
+                cuts.extend(mounting.bolt(m,ref+str(i),V(xx,y-2.90*d,z),
+                                          d*Y,7.25 if ref=='S9408' else 8.,nut))
     return bars,cuts
 
 
@@ -81,8 +87,9 @@ def forward(m,tray,lid,withdraw=0.,released=False):
                block(2.20,65.50,49.10,5.0,75.40,80.30),
                block(26.50,69.,79.85,43.95,75.40,82.20),*added)
     cuts.append(prism([(2.1,65.3,83.1),(4.4,65.3,85.40),(2.1,65.3,85.40)],10.3*Y))
-    cuts.extend((block(24.40,70.95,keeper.SUPPORT,43.95,75.70,86.4),
-                 block(24.4,65.25,80.15,43.95,69.2,80.35)))
+    # The real J104.1 cover stops at Y65.29 except for its two round ends
+    # below Z79.34. Keep both ribs continuous to the web at Z80.30.
+    cuts.append(block(24.40,70.95,keeper.SUPPORT,43.95,75.70,86.4))
     # Sleeves and shoulders bring this witness load to the tray.
     for i,yy in enumerate((68.,73.)):
         p=V(1.,yy,52.60)
@@ -93,7 +100,9 @@ def forward(m,tray,lid,withdraw=0.,released=False):
               STEEL,SS,PURCHASE,'DIN 7991 M2 x 4')
     for i,(x,y) in enumerate(((10.5,69.90),(49.,69.90),(76.25,71.85))):
         cuts.append(post_screw(m,lid,'FrontRail'+str(i),V(x,y,TOP),5.,4.50,'Intake rail'))
-    return m.add('UpperFront','Front rail • battery and key',bore(rail,*cuts),
+    shape=bore(rail,*cuts)
+    assert len(shape.Solids)==1
+    return m.add('UpperFront','Front rail • battery and key',shape,
                  SHELL,GF,CUT,'ST-Front-bridge')
 
 
@@ -114,7 +123,9 @@ def aft(m,lid,withdraw=0.,opened=False):
               STEEL,SS,PURCHASE,'DIN 7991 M2 x 8')
     for i,(x,y) in enumerate(((12.5,108.35),(70.60,108.35))):
         cuts.append(post_screw(m,lid,'AftRail'+str(i),V(x,y,TOP),5.,4.45,'Outlet rail'))
-    return m.add('UpperRear','Rear rail • battery and lid',bore(rail,*cuts),
+    shape=bore(rail,*cuts)
+    assert len(shape.Solids)==1
+    return m.add('UpperRear','Rear rail • battery and lid',shape,
                  SHELL,GF,CUT,'ST-Back-bridge')
 
 
@@ -125,43 +136,56 @@ def action(m,front,rear,lid,key_up=False,opened=False):
         a=front if ref=='S9407' else rear
         ox,y,oz=SWITCHES[ref][0]
         x=ox+6.50
+        if ref=='S9408':
+            y+=.40   # Keep upset rim off the battery shoulder opening.
         pin=V(x,y,oz+HELD)
         roof=V(x,y,BELOW)
         cut=[cyl(2.50,pin,8.70*Z)]
         if ref=='S9408':
             # Interlocking insulated rivet. The moving lid supplies the pin.
-            lid.drill('Guard witness','web',(x,y,TOP),-Z,3.0)
-            part=union(cyl(1.90,pin,(BELOW-pin.z)*Z),cyl(2.95,roof,1.20*Z))
+            lid.drill('Guard witness','web',(x,y,TOP),-Z,2.25,3.254,post=True)
+            part=union(cyl(1.90,pin,(BELOW-pin.z)*Z),
+                       cyl(3.20,roof,-.60*Z),cyl(2.20,roof,1.11*Z),
+                       cone(2.20,3.05,roof+.675*Z,.425*Z))
             m.add(ref+'Foot','Hood • insulated proof pin',part,WHITE,'unfilled PEEK',
-                  TURN,'ST-Guard-pin-insert',role='roof')
+                  TURN,'ST-Guard-pin-insert',role='roof',
+                  note='Axially stake a 2.20 spigot into the 90 degree countersink. Test pull.')
+            cut.append(cyl(3.80,roof+.01*Z,-.96*Z))
             a.shape=bore(a.shape,*cut)
             continue
         if ref=='S9406':
             p=V(x,y,TOP)
-            lid.drill('Proof fastener','web',p,-Z,3.30,6.75)
-            cut.append(cs(3.,4.40,roof+.01*Z,-4.80*Z))
-            body=screw(3.,p-.10*Z,-5.80*Z,flat=True,head=6.,hexsize=2.)
-            nose=cyl(1.90,pin,(TOP-5.90-pin.z)*Z)
+            # Deliberately oversized pilot. The head bears on a 0.5 wide
+            # annulus, leaving 0.40 of full thickness before the lower face.
+            lid.drill('Proof fastener','web',p,-Z,5.00,6.604,post=True)
+            cut.append(cs(3.,4.40,roof+.01*Z,-5.20*Z))
+            tip=p-6.10*Z
+            body=bore(screw(3.,p-.10*Z,-6.*Z,flat=True,head=6.,hexsize=2.),
+                      cyl(1.20,tip-.01*Z,1.81*Z))
+            nose=union(cyl(1.90,pin,(tip.z-pin.z)*Z),cyl(1.20,tip,1.75*Z))
             m.add(ref+'Stud','Cover latched • shoulder M3',body,TIN,SS,TURN,
-                  'ST-Hood-M3',role='roof')
+                  'ST-Hood-M3',role='roof',note='DIN 7991 M3 x 6 with blind pilot for retained tip.')
             m.add(ref+'Foot','Cover latched • insulating nose',nose,WHITE,
                   'unfilled PEEK',TURN,'ST-Hood-pin',role='roof')
         else:
             lid.drill('Service key','web',(x,y,TOP),-Z,6.45)
             cut.extend([cyl(6.1,roof+.1*Z,-1.90*Z),cyl(4.,roof-1.7*Z,-3.20*Z)])
-            h=2.75 if key_up else 0.
-            head=union(cyl(5.75,roof-1.80*Z,2.90*Z),cyl(4.,roof-4.70*Z,2.90*Z),
-                       cyl(1.84,pin,(BELOW-4.70-pin.z)*Z))
+            h=KEY_TRAVEL if key_up else 0.
+            seat=roof-1.80*Z
+            thread=seat-KEY_THREAD*Z
+            head=union(cyl(5.75,seat,2.90*Z),cyl(KEY_DIA,thread,KEY_THREAD*Z),
+                       cyl(1.70,pin,(thread.z-pin.z)*Z))
             # A staked through wire limits unscrewing to the inhibited height.
-            head=union(head,cyl(3.34,pin,.4*Z))
+            head=union(head,cyl(KEY_TIP,pin,.4*Z))
             head=bore(head,block(x-2.05,y-.43,85.,x+2.05,y+.43,86.50))
-            stop=V(x-1.35,65.50,79.95)
+            stop=V(x-KEY_OFFSET,65.50,KEY_HEIGHT)
             cut.extend([cyl(3.50,pin-.1*Z,3.70*Z),
-                        cyl(.54,stop-.1*Y,10.10*Y)])
-            m.add('KeyPin','Inhibit • through retainer',cyl(.50,stop,9.90*Y),
+                        cyl(KEY_STOP+.04,stop-.1*Y,10.10*Y)])
+            m.add('KeyPin','Inhibit • through retainer',cyl(KEY_STOP,stop,9.90*Y),
                   TIN,'302 spring',CUT,'ST-Service-pin')
             m.add('ServiceKey','Inhibit • captured service key',shift(head,h*Z),AMBER,
-                  'unfilled PEEK',TURN,'ST-Service-key',role='servicekey')
+                  'unfilled PEEK',TURN,'ST-Service-key',role='servicekey',
+                  note='M4 x 0.50, 2.30 active. Fit cross pin only after screw installation.')
         a.shape=bore(a.shape,*cut)
 
 

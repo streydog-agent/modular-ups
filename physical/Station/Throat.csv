@@ -11,8 +11,8 @@ Station,JBAT1.1,tangent,-17.4868103,81.2,86.3097256,18.0805631,88.0,101.9366878,
 Plug,JBAT1.2,tangent,-78.6,90.2,-4.115,-43.6,97.0,2.685,-1.0,0.0,0.0,35.0,Diameter 6.80. Trial straight length for lift check. R42 minimum external bend.,HOLD
 Station,JBAT1.2,tangent,-17.4868103,90.2,86.3097256,18.0805631,97.0,101.9366878,-0.9659258,0.0,0.258819,35.0,Trial installed clearance for external composite cable. See Boot.csv for centre and twist.,HOLD
 Station,Crown,solid,16.0009521,71.4,61.7487506,63.3378214,106.8,95.5488061,0.0,0.0,0.0,0.0,"Mated, locks down. External wires excluded.",HOLD
-Station,Unseat,motion,3.4439163,71.4,61.7487506,63.3378214,106.8,98.9134537,-0.9659258,0.0,0.258819,13.0,After both lock screws released and pawl depressed. Excludes leads.,HOLD
-Station,Lift,motion,3.4439163,71.4,65.1133982,50.7807857,106.8,123.9134537,0.0,0.0,1.0,25.0,After full unseat stroke. Excludes leads.,HOLD
+Station,Unseat,motion,4.9411014,71.4,61.7487506,63.3378214,106.8,98.5122842,-0.9659258,0.0,0.258819,11.45,Fixture draw 11.45 ±0.15 with locks and pawl clear. Lift at guide release for handling. Leads excluded.,HOLD
+Station,Lift,motion,4.9411014,71.4,64.7122286,52.2779707,106.8,123.5122842,0.0,0.0,1.0,25.0,After full unseat stroke. Excludes leads.,HOLD
 Station,InletGuard,solid,14.5,71.33,61.8159937,61.7,106.85,86.15,0.0,0.0,0.0,0.0,Stowed. Release both short screws 2.65 before guard withdrawal.,HOLD
 Station,Throat,cut,8.75,75.0,85.1,62.5,103.2,86.3,0.0,0.0,0.0,0.0,"Enclosing main hood cut, inside corner R0.70. Verify local return edges on Station.step.gz.",HOLD
 Station,Lock ears,cut,24.4,70.95,85.1,43.85,107.25,86.3,0.0,0.0,0.0,0.0,"Overlapping hand slot, inside corner R0.62.",HOLD

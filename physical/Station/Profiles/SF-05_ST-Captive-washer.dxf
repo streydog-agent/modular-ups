@@ -1,0 +1,168 @@
+  0
+SECTION
+  2
+HEADER
+  9
+$ACADVER
+  1
+AC1015
+  9
+$INSUNITS
+ 70
+4
+  9
+$MEASUREMENT
+ 70
+1
+  9
+$EXTMIN
+ 10
+0
+ 20
+0
+ 30
+0
+  9
+$EXTMAX
+ 10
+5.25
+ 20
+5.07973522
+ 30
+0
+  0
+ENDSEC
+  0
+SECTION
+  2
+TABLES
+  0
+TABLE
+  2
+LAYER
+  5
+2
+100
+AcDbSymbolTable
+ 70
+1
+  0
+LAYER
+  5
+3
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+CUT
+ 70
+0
+ 62
+7
+  6
+CONTINUOUS
+  0
+ENDTAB
+  0
+ENDSEC
+  0
+SECTION
+  2
+ENTITIES
+  0
+ARC
+  5
+100
+100
+AcDbEntity
+  8
+CUT
+100
+AcDbCircle
+ 10
+2.625
+ 20
+2.45473522
+ 30
+0
+ 40
+1.23
+100
+AcDbArc
+ 50
+319.12136485
+ 51
+220.87863515
+  0
+ARC
+  5
+101
+100
+AcDbEntity
+  8
+CUT
+100
+AcDbCircle
+ 10
+2.625
+ 20
+2.45473522
+ 30
+0
+ 40
+2.625
+100
+AcDbArc
+ 50
+290.74967382
+ 51
+249.25032618
+  0
+LINE
+  5
+102
+100
+AcDbEntity
+  8
+CUT
+100
+AcDbLine
+ 10
+1.695
+ 20
+0
+ 30
+0
+ 11
+1.695
+ 21
+1.64975075
+ 31
+0
+  0
+LINE
+  5
+103
+100
+AcDbEntity
+  8
+CUT
+100
+AcDbLine
+ 10
+3.555
+ 20
+0
+ 30
+0
+ 11
+3.555
+ 21
+1.64975075
+ 31
+0
+  0
+ENDSEC
+  0
+EOF

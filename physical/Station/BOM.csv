@@ -1,0 +1,232 @@
+Part,Description,Material,Process,QtyStationKit,QtyLoadDock,Unit,Routing,Source,Specification,Stations,Plugs,End,Bridges,Guards,Tools,VolumeStation_mm3,VolumeLoad_mm3,Instances,State
+0031.1613,removable slotted cap,insulating cap,supplier,6,0,ea,Purchased,SCHURTER FEC,0031.1613,6,0,0,0,0,0,13410.3306,0.0,Station/FH501_carrier | Station/FH1101_carrier,HOLD
+0031.1631,solder holder,insulated body,supplier,6,0,ea,Purchased,SCHURTER FEC,0031.1631,6,0,0,0,0,0,21609.4572,0.0,Station/FH501_socket | Station/FH1101_socket,HOLD
+0314010.MXP,cartridge,ceramic,supplier,6,0,ea,Purchased,Littelfuse 314,0314010.MXP,6,0,0,0,0,0,3463.1226,0.0,Station/FH501_link | Station/FH1101_link,HOLD
+1327FP,finger-proof shell,Anderson resin,supplier,12,1,ea,Purchased,DS-PP1545 p30,1327FP,9,3,0,0,0,0,8189.4192,682.4516,Station/Boot_JBAT2_1_shell | Station/A_JA9105_P1_shell | Station/B_JB9105_P1_shell | Plug/JBAT1_1_shell | INV/J9106_P1_shell,HOLD
+1327G6FP,finger-proof shell,Anderson resin,supplier,12,1,ea,Purchased,DS-PP1545 p30,1327G6FP,9,3,0,0,0,0,8189.4192,682.4516,Station/Boot_JBAT2_2_shell | Station/A_JA9105_P2_shell | Station/B_JB9105_P2_shell | Plug/JBAT1_2_shell | INV/J9106_P2_shell,HOLD
+20180812,captive M3 x 10,303 SS,Buy,16,4,ea,Fittings.csv,Essentra 20180812,CS90 OD5.60 h1.65,0,0,4,8,4,0,987.144,246.786,stationlock/FrontB | stationlock/FrontA | stationlock/RearB | stationlock/RearA | Keylock/FrontB | Keylock/FrontA | Keylock/RearB | Keylock/RearA | INVlock/FrontB | INVlock/FrontA | INVrear/RearB | INVrear/RearA | Aguardlock/FrontB | Aguardlock/FrontA | Aguardrear/RearB | Aguardrear/RearA,HOLD
+261G3-LPBK,low-force 10 AWG,silver plated Cu,supplier,24,2,ea,Purchased,DS-PP1545 p31,261G3-LPBK,18,6,0,0,0,0,3133.5432,261.1286,Station/Boot_JBAT2_1_contact | Station/Boot_JBAT2_2_contact | Station/A_JA9105_P1_contact | Station/A_JA9105_P2_contact | Station/B_JB9105_P1_contact | Station/B_JB9105_P2_contact | Plug/JBAT1_1_contact | Plug/JBAT1_2_contact | INV/J9106_P1_contact | INV/J9106_P2_contact,HOLD
+43020-1000,10 way,Molex moulding,supplier,3,0,ea,Purchased,43020 family drawing,43020-1000,0,3,0,0,0,0,4035.4533,0.0,Plug/J110_body,HOLD
+43020-1200,12 way,Molex moulding,supplier,3,1,ea,Purchased,43020 family drawing,43020-1200,3,0,0,0,0,0,4680.2421,1560.0807,Station/B_JB9105_body | INV/J9106_body,HOLD
+43025-1000,10 way,Molex moulding,supplier,3,0,ea,Purchased,43025 family drawing,43025-1000,3,0,0,0,0,0,2373.9474,0.0,Station/Boot_J102_103_body,HOLD
+43025-1200,12 way,Molex moulding,supplier,4,0,ea,Purchased,43025 family drawing,43025-1200,3,0,1,0,0,0,3712.0724,0.0,Station/A_JA9105_body | Cap/J9107_body,HOLD
+43030-0002,cavity 4 and variants,plated copper,supplier,34,0,ea,Purchased,Molex 43020/25,43030-0002,30,0,4,0,0,0,558.467,0.0,Station/Boot_J102_103_C4 | Station/Boot_J102_103_C5 | Station/Boot_J102_103_C9 | Station/Boot_J102_103_C10 | Station/A_JA9105_C1 | Station/A_JA9105_C2 | Station/A_JA9105_C3 | Station/A_JA9105_C4 | Station/A_JA9105_C7 | Station/A_JA9105_C8 | Cap/J9107_C1 | Cap/J9107_C2 | Cap/J9107_C11 | Cap/J9107_C12,HOLD
+43031-0002,cavity 1 and variants,plated copper,supplier,36,6,ea,Purchased,Molex 43020/25,43031-0002,24,12,0,0,0,0,571.0752,95.1792,Station/B_JB9105_C1 | Station/B_JB9105_C2 | Station/B_JB9105_C3 | Station/B_JB9105_C4 | Station/B_JB9105_C7 | Station/B_JB9105_C8 | Station/B_JB9105_C11 | Station/B_JB9105_C12 | Plug/J110_C4 | Plug/J110_C5 | Plug/J110_C9 | Plug/J110_C10 | INV/J9106_C1 | INV/J9106_C2 | INV/J9106_C3 | INV/J9106_C4 | INV/J9106_C7 | INV/J9106_C8,HOLD
+9GA0412P6G001,40 x 40 x 20 axial,UL fan resin,supplier,3,0,ea,Purchased,San Ace 40GA p29,9GA0412P6G001,3,0,0,0,0,0,16674.2406,0.0,Station/B1401,HOLD
+B-Aguard-Front,joint bridge,304 SS,machine,1,0,ea,By instance,Joint locks,UNS S30400 plate ASTM A240 or bar ASTM A276,0,0,0,0,1,0,407.4612,0.0,Aguardlock/Front,HOLD
+B-Aguard-Rear,joint bridge,304 SS,machine,1,0,ea,By instance,Joint locks,UNS S30400 plate ASTM A240 or bar ASTM A276,0,0,0,0,1,0,648.7112,0.0,Aguardrear/Rear,HOLD
+B-INV-Front,joint bridge,304 SS,machine,0,1,ea,By instance,Joint locks,UNS S30400 plate ASTM A240 or bar ASTM A276,0,0,0,0,0,0,0.0,2647.4363,INVlock/Front,HOLD
+B-INVguard-Rear,joint bridge,304 SS,machine,0,1,ea,By instance,Joint locks,UNS S30400 plate ASTM A240 or bar ASTM A276,0,0,0,0,0,0,0.0,257.9612,INVrear/Rear,HOLD
+B-Key-Front,joint bridge,304 SS,machine,1,0,ea,By instance,Joint locks,UNS S30400 plate ASTM A240 or bar ASTM A276,0,0,1,0,0,0,407.4612,0.0,Keylock/Front,HOLD
+B-Key-Rear,joint bridge,304 SS,machine,1,0,ea,By instance,Joint locks,UNS S30400 plate ASTM A240 or bar ASTM A276,0,0,1,0,0,0,648.7112,0.0,Keylock/Rear,HOLD
+B-station-Front,joint bridge,304 SS,machine,2,0,ea,By instance,Joint locks,UNS S30400 plate ASTM A240 or bar ASTM A276,0,0,0,2,0,0,1113.9224,0.0,stationlock/Front,HOLD
+B-station-Rear,joint bridge,304 SS,machine,2,0,ea,By instance,Joint locks,UNS S30400 plate ASTM A240 or bar ASTM A276,0,0,0,2,0,0,2078.9224,0.0,stationlock/Rear,HOLD
+Base-M25,base bushing and variants,knurled brass,turn,0,6,ea,By instance,INV rail,UNS C36000,0,0,0,0,0,0,0.0,147.0336,INV/Boss84_0 | INV/Boss98_0 | INV/Boss105_0 | INV/Boss159_5 | INVguard/Carry136 | INVguard/Carry154,HOLD
+Boot-nib,keyway retention,retention compound,meter,24,0,site,Dispense,Boot socket,Henkel EA E-60HP,12,12,0,0,0,0,20.652,0.0,Station/Boot_JBAT2K00 | Station/Boot_JBAT2K01 | Station/Boot_JBAT2K10 | Station/Boot_JBAT2K11 | Plug/JBAT1K00 | Plug/JBAT1K01 | Plug/JBAT1K10 | Plug/JBAT1K11,HOLD
+Bridge-M3,bridge bushing,17-4 PH H1150,turn,16,4,ea,By instance,A rail,ASTM A564 type 630 / UNS S17400,12,0,2,0,2,0,521.6048,130.4012,Station/A_Nut87 | Station/A_Nut159 | Station/B_Nut87 | Station/B_Nut159 | Cap/Nut87 | Cap/Nut159 | INV/Nut87 | INV/Nut159 | INVguard/Nut87 | INVguard/Nut159 | Aguard/Nut87 | Aguard/Nut159,HOLD
+C3-CAM-ADJ,matched depth disc,unfilled PEEK,turn,6,0,ea,By instance,Frame,VICTREX PEEK 450G,6,0,0,0,0,0,22.5006,0.0,EndRole/S9671Grade | EndRole/S9673Grade | VacantRole/S9671Grade | VacantRole/S9673Grade,HOLD
+C3-CUP-A,gold target,Au/Ni brass,turn,14,0,ea,By instance,proposed solder adapter,Turned adapters only. C36000 H02,12,0,2,0,0,0,258.6906,0.0,Station/A_J1801_C1_cup | Station/A_J1801_C2_cup | Station/A_J1801_C3_cup | Station/A_J1801_C4_cup | Cap/J1803_C2_cup | Cap/J1803_C3_cup,HOLD
+C3-CUP-B,spring seat,Au/Ni brass,turn,12,4,ea,By instance,proposed solder adapter,Turned adapters only. C36000 H02,12,0,0,0,0,0,123.066,41.022,Station/B_J1802_C1_cup | Station/B_J1802_C2_cup | Station/B_J1802_C3_cup | Station/B_J1802_C4_cup | INV/JINV1_C1_cup | INV/JINV1_C2_cup | INV/JINV1_C3_cup | INV/JINV1_C4_cup,HOLD
+C3-FLEX-24,J9107.S1 to R1801.1 and variants,"stranded Cu, insulated",wire,153.163,0.0,mm,KeyHarness.csv,KeyHarness.csv,Alpha Wire EcoWire 6712,0,0,153.163,0,0,0,164.5386,0.0,Cap/END_H | Cap/END_L | Cap/END_Y | Cap/END_Z,HOLD
+C3-PILOT,unique appointment,PEEK,turn,1,0,ea,By instance,Pilot,VICTREX PEEK 450G,1,0,0,0,0,0,171.8644,0.0,Pilot/PilotToken,HOLD
+C502Band,insulated spring restraint,301 stainless quarter hard,laser + form,3,0,ea,ST-10,Frame,ASTM A666 / UNS S30100,3,0,0,0,0,0,664.2279,0.0,Station/C502Band,HOLD
+Cover,folded spine,5052-H32,laser + form,1,0,ea,ST-09,Cap rail,ASTM B209 / UNS A95052,0,0,1,0,0,0,4977.7057,0.0,Cap/Cover,HOLD
+D2F-01,plunger,Omron resin,supplier,3,0,ea,Purchased,Omron D2F p3–4,D2F-01,3,0,0,0,0,0,1327.1466,0.0,Station/S9672,HOLD
+D2F-01F-D3,plunger,Omron resin,supplier,6,0,ea,Purchased,Omron D2F p3–4,D2F-01F-D3,6,0,0,0,0,0,2654.2932,0.0,Station/S9671 | Station/S9673,HOLD
+D2F-01L-D3,hinge,Omron resin,supplier,33,0,ea,Purchased,Omron D2F p3–4,D2F-01L-D3,33,0,0,0,0,0,14598.6126,0.0,Station/S9401 | Station/S9685 | Station/S9407 | Station/S9402 | Station/S9408 | Station/S9403 | Station/S9406 | Station/A_S90072 | Station/A_S9404 | Station/B_S90071 | Station/B_S9405,HOLD
+DIN 433 M2,M2 plain washer,304 SS,Buy,78,0,ea,Fittings.csv,DIN 433 A2,OD4.50 ID2.20 t0.30,78,0,0,0,0,0,283.2102,0.0,Station/Role0FixWasher | Station/Role1FixWasher | Station/S96720FixWasher | Station/S96721FixWasher | Station/S94010FixWasher | Station/S94011FixWasher | Station/S96850FixWasher | Station/S96851FixWasher | Station/S94070FixWasher | Station/S94071FixWasher | Station/S94020FixWasher | Station/S94021FixWasher | Station/S94080FixWasher | Station/S94081FixWasher | Station/S94030FixWasher | Station/S94031FixWasher | Station/S94060FixWasher | Station/S94061FixWasher | Station/A_S900720FixWasher | Station/A_S900721FixWasher | Station/A_S94040FixWasher | Station/A_S94041FixWasher | Station/B_S900710FixWasher | Station/B_S900711FixWasher | Station/B_S94050FixWasher | Station/B_S94051FixWasher,HOLD
+DIN 7984 M3 x 6,M3 x 6,304 SS,Buy,6,0,ea,Fittings.csv,DIN 7984 A2,OD5.50 h2.00,6,0,0,0,0,0,511.5096,0.0,Station/U9652_1Bolt | Station/U9652_2Bolt,HOLD
+DIN 7991 M1.6 x 4,rib keeper screw,304 SS,Select,8,0,ea,Fittings.csv,Small metric turned screw A2,CS90 OD3.20 h1.00 max,6,0,2,0,0,0,87.7808,0.0,Station/A_SignalScrew0 | Station/A_SignalScrew1 | Cap/SignalScrew0 | Cap/SignalScrew1,HOLD
+DIN 7991 M2 x 10,grip screw,304 SS,Buy,6,0,ea,Fittings.csv,DIN 7991 A2,CS90 OD4.00 h1.20,0,6,0,0,0,0,218.352,0.0,Plug/Screw0 | Plug/Screw1,HOLD
+DIN 7991 M2 x 16,clamp screw,304 SS,Buy,6,0,ea,Fittings.csv,DIN 7991 A2,CS90 OD4.00 h1.20,6,0,0,0,0,0,331.449,0.0,Station/BootStrap0 | Station/BootStrap1,HOLD
+DIN 7991 M2 x 22,grip screw,304 SS,Shorten,6,0,ea,Fittings.csv,DIN 7991 A2 x25,CS90 OD4.00 h1.20,0,6,0,0,0,0,444.5466,0.0,Plug/CableScrew0 | Plug/CableScrew1,HOLD
+DIN 7991 M2 x 4,M2 flush and variants,304 SS,Buy,21,0,ea,Fittings.csv,DIN 7991 A2,CS90 OD4.00 h1.20,21,0,0,0,0,0,368.3904,0.0,Station/AFrFloorBolt | Station/AReFloorBolt | Station/BFrFloorBolt | Station/BReFloorBolt | Station/StopFloor | Station/SupportFront0 | Station/SupportFront1,HOLD
+DIN 7991 M2 x 5,side mounting M2 and variants,304 SS,Buy,93,0,ea,Fittings.csv,DIN 7991 A2,CS90 OD4.00 h1.20,93,0,0,0,0,0,1923.612,0.0,Station/ClampL88_5 | Station/ClampL98_0 | Station/ClampL105_0 | Station/ClampL159_5 | Station/ClampR88_5 | Station/ClampR98_0 | Station/ClampR105_0 | Station/ClampR159_5 | Station/FrontLSide0 | Station/FrontLSide1 | Station/FrontRSide0 | Station/FrontRSide1 | Station/BackLSide0 | Station/BackLSide1 | Station/BackLSide2 | Station/BackRSide0 | Station/BackRSide1 | Station/BackRSide2 | Station/PanelRoof | Station/StopSide0 | Station/StopSide1 | Station/StopTop | Station/CtrlCap0 | Station/CtrlCap1 | Station/CtrlCap2 | Station/CtrlCap3 | Station/FrontRail0 | Station/FrontRail1 | Station/FrontRail2 | Station/AftRail0 | Station/AftRail1,HOLD
+DIN 7991 M2 x 6,M2 flush and variants,304 SS,Buy,86,0,ea,Fittings.csv,DIN 7991 A2,CS90 OD4.00 h1.20,81,0,5,0,0,0,2049.0016,0.0,Station/SenseBolt0 | Station/SenseBolt1 | Station/CombBolt0 | Station/CombBolt1 | Station/CanSide0 | Station/CanSide1 | Station/FrontLFace0 | Station/FrontLFace1 | Station/FrontRFace0 | Station/FrontRFace1 | Station/BackLFace0 | Station/BackLFace1 | Station/BackLFace2 | Station/BackRFace0 | Station/BackRFace1 | Station/BackRFace2 | Station/FaceStair0 | Station/FaceStair1 | Station/PanelMount0 | Station/PanelMount1 | Station/StopSeat00 | Station/StopSeat01 | Station/StopSeat10 | Station/RoleMount1 | Station/RoleMount2 | Station/RoleMount3 | Station/RoleMount4 | Cap/SkinBolt00 | Cap/SkinBolt01 | Cap/SkinBolt10 | Cap/SkinBolt20 | Cap/SkinBolt21,HOLD
+DIN 7991 M2 x 8,relief M2 and variants,304 SS,Buy,12,0,ea,Fittings.csv,DIN 7991 A2,CS90 OD4.00 h1.20,12,0,0,0,0,0,361.3056,0.0,Station/FanClipBolt0 | Station/FanClipBolt1 | Station/TieRail0 | Station/TieRail1,HOLD
+DIN 7991 M2.5 x 6,M2.5 flush,304 SS,Buy,12,0,ea,Fittings.csv,DIN 7991 A2,CS90 OD5.00 h1.45,12,0,0,0,0,0,468.2412,0.0,Station/FEC_FaceBolt00 | Station/FEC_FaceBolt01 | Station/FEC_FaceBolt10 | Station/FEC_FaceBolt11,HOLD
+DIN 7991 M2.5 x 8,rear keeper screw,304 SS,Buy,12,2,ea,Fittings.csv,DIN 7991 A2,CS90 OD5.00 h1.45,12,0,0,0,0,0,586.05,97.675,Station/A_HeelScrew0 | Station/A_HeelScrew1 | Station/B_HeelScrew0 | Station/B_HeelScrew1 | INV/HeelScrew0 | INV/HeelScrew1,HOLD
+DIN 912 M2 x 10,socket M2 × 10.0,A2-70,Buy,12,0,ea,Fittings.csv,DIN 912 A2-70,OD3.80 h2.00,12,0,0,0,0,0,617.6124,0.0,Station/A_S94040FixBolt | Station/A_S94041FixBolt | Station/B_S94050FixBolt | Station/B_S94051FixBolt,HOLD
+DIN 912 M2 x 8,socket M2 × 8.0,A2-70,Buy,36,0,ea,Fittings.csv,DIN 912 A2-70,OD3.80 h2.00,36,0,0,0,0,0,1626.642,0.0,Station/S96720FixBolt | Station/S96721FixBolt | Station/S94010FixBolt | Station/S94011FixBolt | Station/S96850FixBolt | Station/S96851FixBolt | Station/S94070FixBolt | Station/S94071FixBolt | Station/S94060FixBolt | Station/S94061FixBolt | Station/A_S900720FixBolt | Station/A_S900721FixBolt,HOLD
+DIN 934 M2,M2 nut,304 SS,Buy,12,0,ea,Fittings.csv,DIN 934 A2,Hex t1.60,12,0,0,0,0,0,205.7244,0.0,Station/S94020FixNut | Station/S94021FixNut | Station/S94030FixNut | Station/S94031FixNut,HOLD
+DIN 934 M3,M3 nut and variants,304 SS,Buy,14,0,ea,Fittings.csv,DIN 934 A2,Hex t2.40,12,0,2,0,0,0,642.7232,0.0,Station/FanNut0 | Station/FanNut1 | Station/FanNut2 | Station/FanNut3 | Cap/Cam1Lock | Cap/Cam2Lock,HOLD
+F20A08005ACFA06E,NC case switch,PPS + insert,supplier,27,0,ea,Purchased,Cantherm G410 ACFA,F20A08005ACFA06E,27,0,0,0,0,0,17303.76,0.0,Station/TS414 | Station/TS415 | Station/TS503 | Station/TS504 | Station/TS9413 | Station/TS9415 | Station/TS9414 | Station/TS9410 | Station/TS9411,HOLD
+Front,plate,5052-H32,laser,3,0,ea,ST-03,Frame,ASTM B209 / UNS A95052,3,0,0,0,0,0,22410.0318,0.0,Station/Front,HOLD
+Index-1,pressed alignment pilot,17-4 PH H900,turn,3,1,ea,By instance,B rail,ASTM A564 type 630 / UNS S17400,3,0,0,0,0,0,1130.4825,376.8275,Station/B_Guide_1 | INV/Guide_1,HOLD
+Index-2,pressed alignment pilot,17-4 PH H900,turn,3,1,ea,By instance,B rail,ASTM A564 type 630 / UNS S17400,3,0,0,0,0,0,751.1352,250.3784,Station/B_Guide_2 | INV/Guide_2,HOLD
+Keyway-nib,opposed keyway seat,retention compound,meter,24,4,site,Dispense,A rail,Henkel EA E-60HP,24,0,0,0,0,0,39.1536,6.5256,Station/A_Nib00 | Station/A_Nib01 | Station/A_Nib10 | Station/A_Nib11 | Station/B_Nib00 | Station/B_Nib01 | Station/B_Nib10 | Station/B_Nib11 | INV/Nib00 | INV/Nib01 | INV/Nib10 | INV/Nib11,HOLD
+Lap-3.7,Strap bridge 3.7,301 stainless quarter hard,Slit,12,0,ea,SB-01,SmallStock.csv,ASTM A666 / UNS S30100,12,0,0,0,0,0,0.0,0.0,Station/See SmallStock.csv,HOLD
+Lap-4.0,Strap bridge 4.0,301 stainless quarter hard,Slit,12,0,ea,SB-02,SmallStock.csv,ASTM A666 / UNS S30100,12,0,0,0,0,0,0.0,0.0,Station/See SmallStock.csv,HOLD
+Latch-1,back cheek,304 SS,Fine blank,3,0,ea,SF-01,A rail,UNS S30400 plate ASTM A240 or bar ASTM A276,3,0,0,0,0,0,173.7312,0.0,Station/A_S90072Cheek,HOLD
+Latch-2,back cheek,301 stainless quarter hard,Fine blank,3,0,ea,SF-02,B rail,ASTM A666 / UNS S30100,3,0,0,0,0,0,115.8207,0.0,Station/B_S90071Cheek,HOLD
+Lid,folded lid,5052-H32,laser + form,3,0,ea,ST-02,Frame,ASTM B209 / UNS A95052,3,0,0,0,0,0,88852.548,0.0,Station/Lid,HOLD
+M1.6 x 5 d3.0,M1.6,304 SS,Select,12,0,ea,Fittings.csv,Small metric turned screw A2,CS90 OD3.00 h0.90 max,12,0,0,0,0,0,146.814,0.0,Station/FEC_PodBolt00 | Station/FEC_PodBolt02 | Station/FEC_PodBolt10 | Station/FEC_PodBolt12,HOLD
+M2 square 4 x 4 x 1.5,square M2 nut,304 SS,Make,24,0,ea,Fittings.csv,304 square bar,Square 4.00 t1.50,24,0,0,0,0,0,462.9024,0.0,Station/R414Nut1 | Station/R414Nut2 | Station/R415Nut1 | Station/R415Nut2 | Station/R503Nut1 | Station/R503Nut2 | Station/R504Nut1 | Station/R504Nut2,HOLD
+M2 x 10 d4.0,M2 edge screw,304 SS,Buy,6,0,ea,Fittings.csv,DIN 7991 A2 x10,CS90 OD4.00 h1.20,6,0,0,0,0,0,218.352,0.0,Station/InletBolt00 | Station/InletBolt01,HOLD
+M2 x 13 d4.0,M2 edge screw,304 SS,Shorten,6,0,ea,Fittings.csv,DIN 7991 A2 x16,CS90 OD4.00 h1.20,6,0,0,0,0,0,274.9008,0.0,Station/InletBolt10 | Station/InletBolt11,HOLD
+M2 x 5.1 trim,shortened M2 screw,304 SS,Shorten,18,0,ea,Fittings.csv,DIN 7991 A2 x6,CS90 OD4.00 h1.20,18,0,0,0,0,0,377.9676,0.0,Station/R414Bolt1 | Station/R414Bolt2 | Station/R503Bolt1 | Station/R503Bolt2 | Station/R504Bolt1 | Station/R504Bolt2,HOLD
+M2 x 5.45 trim,shortened M2 screw,304 SS,Shorten,6,0,ea,Fittings.csv,DIN 7991 A2 x6,CS90 OD4.00 h1.20,6,0,0,0,0,0,132.5862,0.0,Station/R415Bolt1 | Station/R415Bolt2,HOLD
+M2.5 x 12,M2.5 x 12,304 SS,Buy,6,0,ea,Fittings.csv,Accu 6487 SFE-M2-5-12-A2,OD4.50 h1.60 DIN 84,6,0,0,0,0,0,498.9462,0.0,Station/AFrNearScrew | Station/AReNearScrew,HOLD
+M2.5 x 4,M2.5 x 4,304 SS,Buy,6,0,ea,Fittings.csv,Accu 6482 SFE-M2-5-4-A2,OD4.50 h1.60 DIN 84,6,0,0,0,0,0,263.3268,0.0,Station/BFrCap | Station/BReCap,HOLD
+M2.5 x 6,M2.5 x 6,304 SS,Buy,6,0,ea,Fittings.csv,Accu 6484 SFE-M2-5-6-A2,OD4.50 h1.60 DIN 84,6,0,0,0,0,0,322.2318,0.0,Station/AFrFarScrew | Station/AReFarScrew,HOLD
+M3 x 8 90° d5.5,M3 short flush,304 SS,Make,12,0,ea,Fittings.csv,Reduced head 304 precision screw,CS90 OD5.50 h1.45,12,0,0,0,0,0,798.2064,0.0,Station/FanBolt0 | Station/FanBolt1 | Station/FanBolt2 | Station/FanBolt3,HOLD
+MRS25000C1200FCT00,120 Ω ±1%,coated film,supplier,2,0,ea,Purchased,Vishay 28724 p3,MRS25000C1200FCT00,0,0,2,0,0,0,63.8136,0.0,Cap/R1801 | Cap/R1802,HOLD
+NTCLE100E3103JB0,10 kΩ dipped NTC · non-insulated,epoxy,supplier,3,0,ea,Purchased,Vishay 29049 p2,NTCLE100E3103JB0,3,0,0,0,0,0,191.8653,0.0,Station/RT1401,HOLD
+P70-1000045R,barrel,Au/Ni brass,supplier,12,4,ea,Purchased,Harwin DRG-02618,P70-1000045R,12,0,0,0,0,0,48.2184,16.0728,Station/B_J1802_C1_sleeve | Station/B_J1802_C2_sleeve | Station/B_J1802_C3_sleeve | Station/B_J1802_C4_sleeve | INV/JINV1_C1_sleeve | INV/JINV1_C2_sleeve | INV/JINV1_C3_sleeve | INV/JINV1_C4_sleeve,HOLD
+Panel,embossed label field,5052-H32,laser,3,0,ea,ST-08,Cold service • cover,ASTM B209 / UNS A95052,3,0,0,0,0,0,6462.5466,0.0,Station/Door_Panel,HOLD
+Plate,Dual slot service face,5052-H32,laser,3,0,ea,ST-07,Cold service • fixed face,ASTM B209 / UNS A95052,3,0,0,0,0,0,10034.3916,0.0,Station/FEC_Plate,HOLD
+RH02522R00FE02,22R 25W,anodised aluminium,supplier,3,0,ea,Purchased,Vishay RH/NH 30201 p2,RH02522R00FE02,3,0,0,0,0,0,14401.659,0.0,Station/R414,HOLD
+RH02582R00FE02,82R 25W,anodised aluminium,supplier,6,0,ea,Purchased,Vishay RH/NH 30201 p2,RH02582R00FE02,6,0,0,0,0,0,28803.318,0.0,Station/R503 | Station/R504,HOLD
+RH0505R600FE02,5R6 50W 1%,anodised aluminium,supplier,3,0,ea,Purchased,Vishay RH/NH 30201 p2,RH0505R600FE02,3,0,0,0,0,0,35621.0586,0.0,Station/R415,HOLD
+Rail-A,indexed carrier,PPS-GF40,machine,3,0,ea,By instance,A rail,Celanese Fortron 1140L4,3,0,0,0,0,0,35483.2434,0.0,Station/A_Body,HOLD
+Rail-A-back,jacket clearance and backstop,PPS-GF40,machine,3,0,ea,By instance,A rail,Celanese Fortron 1140L4,3,0,0,0,0,0,1530.318,0.0,Station/A_Keeper,HOLD
+Rail-Aguard,indexed carrier,PPS-GF40,machine,1,0,ea,By instance,Aguard rail,Celanese Fortron 1140L4,0,0,0,0,1,0,17359.0033,0.0,Aguard/Body,HOLD
+Rail-B,indexed carrier,PPS-GF40,machine,3,0,ea,By instance,B rail,Celanese Fortron 1140L4,3,0,0,0,0,0,34464.9198,0.0,Station/B_Body,HOLD
+Rail-B-back,jacket clearance and backstop,PPS-GF40,machine,3,1,ea,By instance,B rail,Celanese Fortron 1140L4,3,0,0,0,0,0,1711.2405,570.4135,Station/B_Keeper | INV/Keeper,HOLD
+Rail-Cap,cam and shroud frame,PPS-GF40,machine,1,0,ea,By instance,Cap rail,Celanese Fortron 1140L4,0,0,1,0,0,0,21292.6227,0.0,Cap/Body,HOLD
+Rail-INV,indexed carrier,PPS-GF40,machine,0,1,ea,By instance,INV rail,Celanese Fortron 1140L4,0,0,0,0,0,0,0.0,11540.841,INV/Body,HOLD
+Rail-INVguard,indexed carrier,PPS-GF40,machine,0,1,ea,By instance,INVguard rail,Celanese Fortron 1140L4,0,0,0,0,0,0,0.0,17048.4979,INVguard/Body,HOLD
+Rail-L-slide,manual barrier,PPS-GF40,machine,6,2,ea,By instance,B rail,Celanese Fortron 1140L4,6,0,0,0,0,0,1300.3932,433.4644,Station/B_SlideUpper | Station/B_SlideLower | INV/SlideUpper | INV/SlideLower,HOLD
+Rail-R-slide,manual barrier,PPS-GF40,machine,6,0,ea,By instance,A rail,Celanese Fortron 1140L4,6,0,0,0,0,0,1300.3932,0.0,Station/A_SlideUpper | Station/A_SlideLower,HOLD
+Rear,plate,5052-H32,laser,3,0,ea,ST-04,Frame,ASTM B209 / UNS A95052,3,0,0,0,0,0,42547.9155,0.0,Station/Rear,HOLD
+SFE-M2-8-A2,slotted M2 × 8,304 SS,Buy,6,0,ea,Fittings.csv,Accu 6470 SFE-M2-8-A2,OD3.80 h1.30 DIN 84,6,0,0,0,0,0,232.437,0.0,Station/B_S900710FixBolt | Station/B_S900711FixBolt,HOLD
+ST-36,"36 step, M2.5 both ends",6061-T6,turn,6,0,ea,By instance,Frame,ASTM B221 / UNS A96061,6,0,0,0,0,0,5352.0378,0.0,Station/AFrPillar | Station/ARePillar,HOLD
+ST-Anchor-C2,compliant C2 carrier,silicone V-0,pot,1,0,site,Dispense,Cap rail,DOWSIL 3145 RTV grey for local potting only,0,0,1,0,0,0,35.4005,0.0,Cap/AnchorC2,HOLD
+ST-Anchor-C3,compliant C3 carrier,silicone V-0,pot,1,0,site,Dispense,Cap rail,DOWSIL 3145 RTV grey for local potting only,0,0,1,0,0,0,35.4005,0.0,Cap/AnchorC3,HOLD
+ST-Anchor-CAN,compliant CAN carrier,silicone V-0,pot,1,0,site,Dispense,Cap rail,DOWSIL 3145 RTV grey for local potting only,0,0,1,0,0,0,330.3063,0.0,Cap/AnchorCAN,HOLD
+ST-Anchor-CLK,compliant CLK carrier,silicone V-0,pot,1,0,site,Dispense,Cap rail,DOWSIL 3145 RTV grey for local potting only,0,0,1,0,0,0,116.5107,0.0,Cap/AnchorCLK,HOLD
+ST-Axle,captive hinge axle,304 SS,turn,6,0,ea,By instance,Cold service • fixed face,UNS S30400 plate ASTM A240 or bar ASTM A276,6,0,0,0,0,0,62.5866,0.0,Station/FEC_HingePin0 | Station/FEC_HingePin1,HOLD
+ST-Back-bridge,battery and lid,PPS-GF40,machine,3,0,ea,By instance,Boot cradle,Celanese Fortron 1140L4,3,0,0,0,0,0,20871.8301,0.0,Station/UpperRear,HOLD
+ST-BackLPost,edge rail,6061-T6,machine,3,0,ea,By instance,Frame,ASTM B221 / UNS A96061,3,0,0,0,0,0,7565.6424,0.0,Station/BackLPost,HOLD
+ST-BackRPost,edge rail,6061-T6,machine,3,0,ea,By instance,Frame,ASTM B221 / UNS A96061,3,0,0,0,0,0,7565.6424,0.0,Station/BackRPost,HOLD
+ST-Band-25,closed retainer,301 stainless quarter hard,Slit and form,9,0,ea,SF-25,Frame,ASTM A666 / UNS S30100,9,0,0,0,0,0,214.9551,0.0,Station/R414Band | Station/R503Band | Station/R504Band,HOLD
+ST-Band-50,closed retainer,301 stainless quarter hard,Slit and form,3,0,ea,SF-26,Frame,ASTM A666 / UNS S30100,3,0,0,0,0,0,78.6834,0.0,Station/R415Band,HOLD
+ST-Band-FEC,keeper,301 stainless quarter hard,Slit and form,6,0,ea,SF-27,Service,ASTM A666 / UNS S30100,6,0,0,0,0,0,128.655,0.0,Station/TS9410Band | Station/TS9411Band,HOLD
+ST-Band-TS9414,steel keeper,301 stainless quarter hard,Slit and form,3,0,ea,SF-28,Frame,ASTM A666 / UNS S30100,3,0,0,0,0,0,78.2916,0.0,Station/TS9414Band,HOLD
+ST-Band-TS9415,steel keeper,301 stainless quarter hard,Slit and form,3,0,ea,SF-29,Frame,ASTM A666 / UNS S30100,3,0,0,0,0,0,53.9286,0.0,Station/TS9415Band,HOLD
+ST-Barrel,captive M2 nut,CW614N,turn + mill,24,0,ea,By instance,A rail,EN 12164 CuZn39Pb3,24,0,0,0,0,0,1063.6008,0.0,Station/A_Boss88_5 | Station/A_Boss98_0 | Station/A_Boss105_0 | Station/A_Boss159_5 | Station/B_Boss88_5 | Station/B_Boss98_0 | Station/B_Boss105_0 | Station/B_Boss159_5,HOLD
+ST-Battery-blind,captive M1.6 screw,304 SS,turn,6,0,ea,By instance,Detached lead • guard,UNS S30400 plate ASTM A240 or bar ASTM A276,0,0,0,0,6,0,115.9416,0.0,LeadGuard/CapScrew0 | LeadGuard/CapScrew1,HOLD
+ST-Battery-shield,insulating blind cap,PBT V-0,mould,3,0,ea,By instance,Detached lead • guard,BASF Ultradur B 4406,0,0,0,0,3,0,7211.2458,0.0,LeadGuard/PlugCover,HOLD
+ST-Beam,66 mm cantilever,6061-T6,machine,6,0,ea,By instance,Frame,ASTM B221 / UNS A96061,6,0,0,0,0,0,10081.7208,0.0,Station/AFrBeam | Station/AReBeam,HOLD
+ST-Blade-Fine,Fine,17-4 PH H1150,machine,1,0,ea,By instance,Service driver,ASTM A564 type 630 / UNS S17400,0,0,0,0,0,1,152.1932,0.0,Tools/Fine,HOLD
+ST-Blade-Wide,Wide,17-4 PH H1150,machine,1,0,ea,By instance,Service driver,ASTM A564 type 630 / UNS S17400,0,0,0,0,0,1,445.6488,0.0,Tools/Wide,HOLD
+ST-Blank,insulating witness 1 and variants,unfilled PEEK,turn,6,0,ea,By instance,Frame,VICTREX PEEK 450G,6,0,0,0,0,0,391.0812,0.0,Station/APlug1 | Station/APlug2,HOLD
+ST-Blind-ring,captive ring,301 spring,Fine blank,6,0,ea,SF-06,Detached lead • guard,ASTM A666 / UNS S30100,0,0,0,0,6,0,6.573,0.0,LeadGuard/CapRing0 | LeadGuard/CapRing1,HOLD
+ST-Bond,thermal transfer adhesive,LOCTITE EA 9497,meter,3,0,site,Dispense,Frame,Henkel EA 9497,3,0,0,0,0,0,1451.4,0.0,Station/FloorBond,HOLD
+ST-Bond-bar,metered bed,LOCTITE EA 9497,meter,6,0,site,Dispense,Frame,Henkel EA 9497,6,0,0,0,0,0,33.966,0.0,Station/Pad1Seat | Station/Pad2Seat,HOLD
+ST-Bond-side,side transfer adhesive,LOCTITE EA 9497,meter,3,0,site,Dispense,Frame,Henkel EA 9497,3,0,0,0,0,0,820.5456,0.0,Station/WallBond,HOLD
+ST-Boot-body,guarded inlet,PPS-GF40,machine,3,0,ea,By instance,Boot socket,Celanese Fortron 1140L4,3,0,0,0,0,0,20273.9952,0.0,Station/Boot_Receiver,HOLD
+ST-Boot-lock,M2 captive lock 1 and variants,304 SS,turn,6,0,ea,By instance,Moving boot,UNS S30400 plate ASTM A240 or bar ASTM A276,0,6,0,0,0,0,126.7422,0.0,Plug/BootLock1Screw | Plug/BootLock2Screw,HOLD
+ST-Boot-pin,adjustable insulating tip 1 and variants,unfilled PEEK,turn,6,0,ea,By instance,Moving boot,VICTREX PEEK 450G,0,6,0,0,0,0,37.7124,0.0,Plug/BootLock1Tip | Plug/BootLock2Tip,HOLD
+ST-Boot-release,insulated lift release,unfilled PEEK,machine,3,0,ea,By instance,Boot socket,VICTREX PEEK 450G,3,0,0,0,0,0,82.3272,0.0,Station/Boot_Release,HOLD
+ST-Boot-sleeve,threaded steel bush,304 SS,turn,6,0,ea,By instance,Boot cradle,UNS S30400 plate ASTM A240 or bar ASTM A276,6,0,0,0,0,0,63.5034,0.0,Station/S9402Sleeve | Station/S9403Sleeve,HOLD
+ST-Bootee-clip,captive ring,301 spring,Fine blank,6,0,ea,SF-04,Moving boot,ASTM A666 / UNS S30100,0,6,0,0,0,0,8.6172,0.0,Plug/BootLock1Clip | Plug/BootLock2Clip,HOLD
+ST-Bush,matched half liner,silicone V-0 50A,mould,12,0,ea,By instance,Frame,VMQ per ASTM D2000 nominal 50 Shore A,12,0,0,0,0,0,520.746,0.0,Station/Force0Bush0 | Station/Force0Bush1 | Station/Force1Bush0 | Station/Force1Bush1,HOLD
+ST-C502-sleeve,insulation and strap guide,dielectric silicone,mould,3,0,ea,By instance,Frame,VMQ electrically insulating,3,0,0,0,0,0,916.2669,0.0,Station/C502Sleeve,HOLD
+ST-Cam-bush,knurled thread sleeve,brass,turn,2,0,ea,By instance,Cap rail,UNS C36000,0,0,2,0,0,0,107.3454,0.0,Cap/Cam1Seat | Cap/Cam2Seat,HOLD
+ST-Cam-stud,M3 x 0.5,304 SS,turn,2,0,ea,By instance,Cap rail,UNS S30400 plate ASTM A240 or bar ASTM A276,0,0,2,0,0,0,155.3918,0.0,Cap/Cam1Stud | Cap/Cam2Stud,HOLD
+ST-Cam-tip,replaceable insulated tip,unfilled PEEK,turn,2,0,ea,By instance,Cap rail,VICTREX PEEK 450G,0,0,2,0,0,0,23.7208,0.0,Cap/Cam1Tip | Cap/Cam2Tip,HOLD
+ST-Can-bond,axial bead,LOCTITE EA E-60HP,meter,6,0,site,Dispense,Frame,Henkel EA E-60HP,6,0,0,0,0,0,23.358,0.0,Station/C502Stake0 | Station/C502Stake1,HOLD
+ST-Can-buckle,return seat,PEEK-GF30,machine,3,0,ea,By instance,Frame,VICTREX PEEK 450GL30,3,0,0,0,0,0,1949.4966,0.0,Station/C502Socket,HOLD
+ST-Can-end-L,graded pressure pad,silicone foam,Knife,3,0,ea,SF-14,Frame,Rogers BISCO HT-800,3,0,0,0,0,0,57.375,0.0,Station/C502Pad0,HOLD
+ST-Can-end-R,graded pressure pad,silicone foam,Knife,3,0,ea,SF-15,Frame,Rogers BISCO HT-800,3,0,0,0,0,0,60.75,0.0,Station/C502Pad1,HOLD
+ST-Can-film,full dielectric strip,polyimide laminate,Knife,3,0,ea,SF-13,Frame,DuPont Kapton HN,3,0,0,0,0,0,216.4131,0.0,Station/C502Barrier,HOLD
+ST-Can-side,graded pressure pad,silicone foam,Knife,12,0,ea,SF-16,Frame,Rogers BISCO HT-800,12,0,0,0,0,0,89.1,0.0,Station/C502Pad2 | Station/C502Pad4 | Station/C502Pad3 | Station/C502Pad5,HOLD
+ST-Captive-M3,slotted M3 x 0.5,304 SS,turn,3,0,ea,By instance,Cold service • cover,UNS S30400 plate ASTM A240 or bar ASTM A276,3,0,0,0,0,0,245.3064,0.0,Station/Door_Screw,HOLD
+ST-Captive-washer,spring washer,301 spring,Fine blank,3,0,ea,SF-05,Cold service • cover,ASTM A666 / UNS S30100,3,0,0,0,0,0,19.1187,0.0,Station/Door_Retainer,HOLD
+ST-Cold-shield,disconnected guard,PPS-GF40,mould,3,0,ea,By instance,Station • closed inlet,Celanese Fortron 1140L4,0,0,0,0,3,0,14397.8589,0.0,InletGuard/ColdShield,HOLD
+ST-Comb,pressure bar,6061-T6,machine,3,0,ea,By instance,Frame,ASTM B221 / UNS A96061,3,0,0,0,0,0,12976.5945,0.0,Station/CombRail,HOLD
+ST-Comb-L,half insert L,silicone V-0 50A,mould,3,0,ea,By instance,Frame,VMQ per ASTM D2000 nominal 50 Shore A,3,0,0,0,0,0,6074.421,0.0,Station/CombL,HOLD
+ST-Comb-R,half insert R,silicone V-0 50A,mould,3,0,ea,By instance,Frame,VMQ per ASTM D2000 nominal 50 Shore A,3,0,0,0,0,0,6074.421,0.0,Station/CombR,HOLD
+ST-Controls,carrier,PPS-GF40,machine,3,0,ea,By instance,Frame,Celanese Fortron 1140L4,3,0,0,0,0,0,16208.0397,0.0,Station/Controls,HOLD
+ST-Cup-solder,cup fillet,SAC305,join,2,0,site,Dispense,Passive terminations,Sn96.5 Ag3 Cu0.5,0,0,2,0,0,0,4.8244,0.0,Cap/END_YCupFill | Cap/END_ZCupFill,HOLD
+ST-D2F-M2-22.0,socket M2 × 22.0,A2-70,Shorten,6,0,ea,Fittings.csv,DIN 912 A2-70 x25,OD3.80 h2.00,6,0,0,0,0,0,535.0008,0.0,Station/Role0FixBolt | Station/Role1FixBolt,HOLD
+ST-D2F-M2-7.25,socket M2 × 7.25,A2-70,Shorten,6,0,ea,Fittings.csv,DIN 912 A2-70 x8,OD3.80 h2.00,6,0,0,0,0,0,256.9698,0.0,Station/S94080FixBolt | Station/S94081FixBolt,HOLD
+ST-D2F-insert-1.25,thread insert 1.25,17-4 PH H900,turn,6,0,ea,By instance,Boot cradle,ASTM A564 type 630 / UNS S17400,6,0,0,0,0,0,57.5946,0.0,Station/S94080FixSeat | Station/S94081FixSeat,HOLD
+ST-D2F-insert-1.4,thread insert 1.4,17-4 PH H900,turn,12,0,ea,By instance,A rail,ASTM A564 type 630 / UNS S17400,12,0,0,0,0,0,125.8776,0.0,Station/A_S900720FixSeat | Station/A_S900721FixSeat | Station/B_S900710FixSeat | Station/B_S900711FixSeat,HOLD
+ST-D2F-insert-1.98,thread insert 1.98,17-4 PH H900,turn,6,0,ea,By instance,Boot cradle,ASTM A564 type 630 / UNS S17400,6,0,0,0,0,0,83.6016,0.0,Station/S94060FixSeat | Station/S94061FixSeat,HOLD
+ST-D2F-insert-2.55,thread insert 2.55,17-4 PH H900,turn,6,0,ea,By instance,Boot cradle,ASTM A564 type 630 / UNS S17400,6,0,0,0,0,0,103.908,0.0,Station/S94070FixSeat | Station/S94071FixSeat,HOLD
+ST-D2F-insert-3.0,thread insert 3.0,17-4 PH H900,turn,12,0,ea,By instance,A rail,ASTM A564 type 630 / UNS S17400,12,0,0,0,0,0,149.01,0.0,Station/A_S94040FixSeat | Station/A_S94041FixSeat | Station/B_S94050FixSeat | Station/B_S94051FixSeat,HOLD
+ST-D2F-insert-3.3,thread insert 3.3,17-4 PH H900,turn,18,0,ea,By instance,Frame,ASTM A564 type 630 / UNS S17400,18,0,0,0,0,0,391.8816,0.0,Station/S96720FixSeat | Station/S96721FixSeat | Station/S94010FixSeat | Station/S94011FixSeat | Station/S96850FixSeat | Station/S96851FixSeat,HOLD
+ST-D2F-insert-3.6,thread insert 3.6,17-4 PH H900,turn,6,0,ea,By instance,Frame,ASTM A564 type 630 / UNS S17400,6,0,0,0,0,0,141.315,0.0,Station/Role0FixSeat | Station/Role1FixSeat,HOLD
+ST-D2F-stud-10.7,"M2 thin head, hold flats",17-4 PH H900,Make,12,0,ea,Fittings.csv,S17400 H900,OD3.25 h.36,12,0,0,0,0,0,437.0484,0.0,Station/S94020FixBolt | Station/S94021FixBolt | Station/S94030FixBolt | Station/S94031FixBolt,HOLD
+ST-Drag,slide drag pad,silicone V-0 50A,Knife,12,2,ea,SF-17,A rail,VMQ per ASTM D2000 nominal 50 Shore A,12,0,0,0,0,0,27.9924,4.6654,Station/A_BrakeUpper | Station/A_BrakeLower | Station/B_BrakeUpper | Station/B_BrakeLower | INV/BrakeUpper | INV/BrakeLower,HOLD
+ST-Ear,rotating ear,304 SS,machine,6,0,ea,By instance,Cold service • cover,UNS S30400 plate ASTM A240 or bar ASTM A276,6,0,0,0,0,0,180.7398,0.0,Station/Door_Knuckle0 | Station/Door_Knuckle1,HOLD
+ST-Ear-pin,hinge pin stake,304 SS,turn,6,0,ea,By instance,Cold service • cover,UNS S30400 plate ASTM A240 or bar ASTM A276,6,0,0,0,0,0,54.0084,0.0,Station/Door_Rivet0 | Station/Door_Rivet1,HOLD
+ST-Edge-Shim,selected pressure shim,dielectric silicone,Knife,3,0,ea,SF-19,Frame,VMQ electrically insulating,3,0,0,0,0,0,3.003,0.0,Station/TS9413Spring,HOLD
+ST-Edge-Yoke,twin foot pressure bridge,PEEK-GF30,machine,3,0,ea,By instance,Frame,VICTREX PEEK 450GL30,3,0,0,0,0,0,943.0179,0.0,Station/TS9413Yoke,HOLD
+ST-FEC-brace,stanchion,6061-T6,machine,6,0,ea,By instance,Cold service • fixed face,ASTM B221 / UNS A96061,6,0,0,0,0,0,12425.928,0.0,Station/FEC_Post0 | Station/FEC_Post1,HOLD
+ST-FEC-collar,capture collar,PPS-GF40,turn,3,0,ea,By instance,Cold service • cover,Celanese Fortron 1140L4,3,0,0,0,0,0,252.3777,0.0,Station/Door_Collar,HOLD
+ST-FEC-grommet,split silicone gland,silicone V-0,mould,12,0,ea,By instance,Service,VMQ per ASTM D2000 nominal 50 Shore A,12,0,0,0,0,0,127.4304,0.0,Station/501Sleeve0 | Station/501Sleeve1 | Station/1101Sleeve0 | Station/1101Sleeve1,HOLD
+ST-FEC-liner,insulating pad,PC V-0,Knife,6,0,ea,SF-11,Cold service • cover,SABIC LEXAN FR700,6,0,0,0,0,0,510.3516,0.0,Station/Door_Liner0 | Station/Door_Liner1,HOLD
+ST-FEC-pod,insulating end bell,PPS-GF40,mould,6,0,ea,By instance,Service,Celanese Fortron 1140L4,6,0,0,0,0,0,27672.4008,0.0,Station/501Pod | Station/1101Pod,HOLD
+ST-FEC-rim,insulating ferrule,PPS-GF40,turn,6,0,ea,By instance,Cold service • fixed face,Celanese Fortron 1140L4,6,0,0,0,0,0,3339.9054,0.0,Station/FEC_Bezel0 | Station/FEC_Bezel1,HOLD
+ST-FEC-seal,compressed ring,silicone foam,Knife,6,0,ea,SF-12,Cold service • cover,Rogers BISCO HT-800,6,0,0,0,0,0,702.2262,0.0,Station/Door_Seal0 | Station/Door_Seal1,HOLD
+ST-FEC-seat,arc support,dielectric silicone,mould,6,0,ea,By instance,Service,VMQ electrically insulating,6,0,0,0,0,0,60.7722,0.0,Station/TS9410Heel | Station/TS9411Heel,HOLD
+ST-Fan-a,compressible pressure jaw,PPS-GF40,machine,3,0,ea,By instance,Frame,Celanese Fortron 1140L4,3,0,0,0,0,0,662.5017,0.0,Station/FanClipA,HOLD
+ST-Fan-b,lead support,silicone V-0,mould,3,0,ea,By instance,Frame,VMQ per ASTM D2000 nominal 50 Shore A,3,0,0,0,0,0,704.6454,0.0,Station/FanClipB,HOLD
+ST-Flex-Eye,eye boot 1 and variants,dielectric silicone,mould,24,0,ea,By instance,Frame,VMQ electrically insulating,24,0,0,0,0,0,1366.9224,0.0,Station/R414Hood1 | Station/R414Hood2 | Station/R415Hood1 | Station/R415Hood2 | Station/R503Hood1 | Station/R503Hood2 | Station/R504Hood1 | Station/R504Hood2,HOLD
+ST-Front-bridge,battery and key,PPS-GF40,machine,3,0,ea,By instance,Boot cradle,Celanese Fortron 1140L4,3,0,0,0,0,0,18920.6964,0.0,Station/UpperFront,HOLD
+ST-FrontLPost,edge rail,6061-T6,machine,3,0,ea,By instance,Frame,ASTM B221 / UNS A96061,3,0,0,0,0,0,4946.0496,0.0,Station/FrontLPost,HOLD
+ST-FrontRPost,edge rail,6061-T6,machine,3,0,ea,By instance,Frame,ASTM B221 / UNS A96061,3,0,0,0,0,0,3036.5049,0.0,Station/FrontRPost,HOLD
+ST-Guard-pin-insert,insulated proof pin,unfilled PEEK,turn,3,0,ea,By instance,Boot cradle,VICTREX PEEK 450G,3,0,0,0,0,0,96.8703,0.0,Station/S9408Foot,HOLD
+ST-Handle,noncircular grip,unfilled PEEK,machine,1,0,ea,By instance,Service driver,VICTREX PEEK 450G,0,0,0,0,0,1,2418.1105,0.0,Tools/Handle,HOLD
+ST-Hood-M3,shoulder M3,304 SS,turn,3,0,ea,By instance,Boot cradle,UNS S30400 plate ASTM A240 or bar ASTM A276,3,0,0,0,0,0,163.8954,0.0,Station/S9406Stud,HOLD
+ST-Hood-pin,insulating nose,unfilled PEEK,turn,3,0,ea,By instance,Boot cradle,VICTREX PEEK 450G,3,0,0,0,0,0,36.984,0.0,Station/S9406Foot,HOLD
+ST-Inlet-lock,M2 short captive,304 SS,turn,6,0,ea,By instance,Station • closed inlet,UNS S30400 plate ASTM A240 or bar ASTM A276,0,0,0,0,6,0,108.2736,0.0,InletGuard/Seat0 | InletGuard/Seat1,HOLD
+ST-Inlet-ring,retainer,301 spring,Fine blank,6,0,ea,SF-07,Station • closed inlet,ASTM A666 / UNS S30100,0,0,0,0,6,0,6.1602,0.0,InletGuard/SeatRing0 | InletGuard/SeatRing1,HOLD
+ST-Isolate,insulating collar,PPS-GF40,turn,12,0,ea,By instance,Frame,Celanese Fortron 1140L4,12,0,0,0,0,0,536.034,0.0,Station/AFrNearShim | Station/AFrFarShim | Station/AReNearShim | Station/AReFarShim,HOLD
+ST-Lap,solder allowance,SAC305,join,2,0,site,Dispense,Passive terminations,Sn96.5 Ag3 Cu0.5,0,0,2,0,0,0,0.1864,0.0,Cap/END_HFill | Cap/END_LFill,HOLD
+ST-Lap-sleeve,adhesive sleeve,polyolefin lined,shrink,2,0,ea,By instance,Passive terminations,Custom thin-wall crosslinked polyolefin and compatible hot melt,0,0,2,0,0,0,17.615,0.0,Cap/END_HSleeve | Cap/END_LSleeve,HOLD
+ST-Liner,abrasion and insulation liner,polyimide laminate,Knife,3,0,ea,SF-08,Frame,DuPont Kapton HN,3,0,0,0,0,0,10269.3459,0.0,Station/FloorFilm,HOLD
+ST-Liner-trunk,insulation liner,polyimide laminate,Knife,3,0,ea,SF-09,Frame,DuPont Kapton HN,3,0,0,0,0,0,3536.1,0.0,Station/HotFilm,HOLD
+ST-Lug,staked fork lug,6061-T6,machine,12,0,ea,By instance,Cold service • fixed face,ASTM B221 / UNS A96061,12,0,0,0,0,0,545.16,0.0,Station/FEC_Hinge00 | Station/FEC_Hinge01 | Station/FEC_Hinge10 | Station/FEC_Hinge11,HOLD
+ST-M25-film,insulating seat,PEEK,turn,36,0,ea,By instance,Frame,VICTREX PEEK 450G,36,0,0,0,0,0,230.5368,0.0,Station/AFrFilmB | Station/AFrFilmF | Station/AFrNearFilm | Station/AFrFarFilm | Station/AReFilmB | Station/AReFilmF | Station/AReNearFilm | Station/AReFarFilm | Station/BFrFilmB | Station/BFrFilmF | Station/BReFilmB | Station/BReFilmF,HOLD
+ST-MF-heel,rib keeper,PPS-GF40,machine,4,0,ea,By instance,A rail,Celanese Fortron 1140L4,3,0,1,0,0,0,1326.9624,0.0,Station/A_SignalKeeper | Cap/SignalKeeper,HOLD
+ST-NTC-clip,four-point insulated clip,PA66 V-0,mould,3,0,ea,By instance,Frame,BASF Ultramid A3X2G5 or qualified compliant grade,3,0,0,0,0,0,1065.18,0.0,Station/InletClip,HOLD
+ST-P2-bed,keyway support,dielectric silicone,mould,3,0,ea,By instance,Frame,VMQ electrically insulating,3,0,0,0,0,0,55.08,0.0,Station/TS9415Back,HOLD
+ST-P2-film,bearing pad,dielectric silicone,Knife,3,0,ea,SF-20,Frame,VMQ electrically insulating,3,0,0,0,0,0,10.1325,0.0,Station/TS9415Strip,HOLD
+ST-PEEK-M3,slip washer,PEEK,turn,6,0,ea,By instance,Frame,VICTREX PEEK 450G,6,0,0,0,0,0,63.4584,0.0,Station/U9652_1Washer | Station/U9652_2Washer,HOLD
+ST-Pilot-blank,blank,PEEK,turn,2,0,ea,By instance,Frame,VICTREX PEEK 450G,2,0,0,0,0,0,325.1164,0.0,Member/Blank,HOLD
+ST-Pilot-bush,M6 x 0.75 insert,knurled brass,turn,3,0,ea,By instance,Frame,UNS C36000,3,0,0,0,0,0,150.4224,0.0,Station/PilotNut,HOLD
+ST-Plug-case,indexed carrier,PBT-GF30 V-0,machine,3,0,ea,By instance,Moving boot,BASF Ultradur B 4406 G6,0,3,0,0,0,0,23707.1442,0.0,Plug/Shell,HOLD
+ST-Plug-clamp,removable clamp,PBT-GF30 V-0,machine,3,0,ea,By instance,Moving boot,BASF Ultradur B 4406 G6,0,3,0,0,0,0,8412.6642,0.0,Plug/Cap,HOLD
+ST-Pod-insert,insert moulded tie,304 SS,machine,12,0,ea,By instance,Service,UNS S30400 plate ASTM A240 or bar ASTM A276,12,0,0,0,0,0,987.0192,0.0,Station/501Post0 | Station/501Post1 | Station/1101Post0 | Station/1101Post1,HOLD
+ST-Pressure,Pressure,PPS-GF40,machine,3,0,ea,By instance,Frame,Celanese Fortron 1140L4,3,0,0,0,0,0,1841.3454,0.0,Station/StrainPressure,HOLD
+ST-Release,Seam latch and boot release,unfilled PEEK,machine,1,0,ea,By instance,Service tools,VICTREX PEEK 450G,0,0,0,0,0,1,1640.2564,0.0,Tools/Wedge,HOLD
+ST-Reset-cap,push cap,PEEK,turn,3,0,ea,By instance,Frame,VICTREX PEEK 450G,3,0,0,0,0,0,151.7481,0.0,Station/ResetHat,HOLD
+ST-Reset-piston,shouldered guide,PEEK,turn,3,0,ea,By instance,Frame,VICTREX PEEK 450G,3,0,0,0,0,0,172.1394,0.0,Station/ResetStem,HOLD
+ST-Reset-spring,return assist,302 spring,wind,3,0,ea,By instance,Frame,ASTM A313 type 302,3,0,0,0,0,0,2.3805,0.0,Station/ResetSpring,HOLD
+ST-Role-stand,channel for two role proofs,PPS-GF40,machine,3,0,ea,By instance,Frame,Celanese Fortron 1140L4,3,0,0,0,0,0,9753.1758,0.0,Station/RoleStand,HOLD
+ST-Role-stop,calibrated travel limiter,unfilled PEEK,turn,6,0,ea,By instance,Frame,VICTREX PEEK 450G,6,0,0,0,0,0,54.915,0.0,EndRole/S9671Stop | EndRole/S9673Stop | VacantRole/S9671Stop | VacantRole/S9673Stop,HOLD
+ST-Saddle,Saddle,PPS-GF40,machine,3,0,ea,By instance,Frame,Celanese Fortron 1140L4,3,0,0,0,0,0,3372.6516,0.0,Station/StrainSaddle,HOLD
+ST-Seat,2x M3 through after joining,5052-H32,laser,3,0,ea,ST-11,Frame,ASTM B209 / UNS A95052,3,0,0,0,0,0,796.1415,0.0,Station/Doubler,HOLD
+ST-Service-insert,M3 x 0.5,knurled brass,turn,3,0,ea,By instance,Cold service • fixed face,UNS C36000,3,0,0,0,0,0,185.7888,0.0,Station/FEC_Receiver,HOLD
+ST-Service-key,captured service key,unfilled PEEK,turn,3,0,ea,By instance,Boot cradle,VICTREX PEEK 450G,3,0,0,0,0,0,335.9895,0.0,Station/ServiceKey,HOLD
+ST-Service-pin,through retainer,302 spring,machine,3,0,ea,By instance,Boot cradle,ASTM A313 type 302,3,0,0,0,0,0,11.43,0.0,Station/KeyPin,HOLD
+ST-Shoe,thermal shoe,6061-T6,machine,6,0,ea,By instance,Frame,ASTM B221 / UNS A96061,6,0,0,0,0,0,985.014,0.0,Station/Pad1Bar | Station/Pad2Bar,HOLD
+ST-Start-cap,push cap,PEEK,turn,3,0,ea,By instance,Frame,VICTREX PEEK 450G,3,0,0,0,0,0,151.7481,0.0,Station/StartHat,HOLD
+ST-Start-piston,shouldered guide,PEEK,turn,3,0,ea,By instance,Frame,VICTREX PEEK 450G,3,0,0,0,0,0,189.4041,0.0,Station/StartStem,HOLD
+ST-Start-spring,return assist,302 spring,wind,3,0,ea,By instance,Frame,ASTM A313 type 302,3,0,0,0,0,0,11.1342,0.0,Station/StartSpring,HOLD
+ST-Step,5.55 step spacer,6061-T6,turn,12,0,ea,By instance,Frame,ASTM B221 / UNS A96061,12,0,0,0,0,0,1616.9964,0.0,Station/AFrSupport | Station/AReSupport | Station/BFrSupport | Station/BReSupport,HOLD
+ST-Stop-guard,side shield,PPS-GF40,mould,3,0,ea,By instance,Frame,Celanese Fortron 1140L4,3,0,0,0,0,0,7863.381,0.0,Station/StopGuard,HOLD
+ST-Stop-post-0,adjustable backer,6061-T6,machine,3,0,ea,By instance,Frame,ASTM B221 / UNS A96061,3,0,0,0,0,0,3748.2468,0.0,Station/StopPost0,HOLD
+ST-Stop-post-1,adjustable backer,6061-T6,machine,3,0,ea,By instance,Frame,ASTM B221 / UNS A96061,3,0,0,0,0,0,1500.4143,0.0,Station/StopPost1,HOLD
+ST-Stop-ring,identification ring,PET V-0 with PSA,Knife,3,0,ea,SF-10,STOP,Yellow FR polyester label film,3,0,0,0,0,0,113.2938,0.0,Station/S9400Legend,HOLD
+ST-TIM,compliant dielectric,BERGQUIST GAP PAD TGP 6000ULM,Knife,6,0,ea,SF-18,Frame,Henkel TGP 6000ULM,6,0,0,0,0,0,445.5,0.0,Station/Pad1Film | Station/Pad2Film,HOLD
+ST-TS-foil0.2,electrically isolating foil,dielectric silicone,Knife,6,0,ea,SF-21,Frame,VMQ electrically insulating,6,0,0,0,0,0,193.173,0.0,Station/TS415Film | Station/TS9415Film,HOLD
+ST-TS-foil0.215,electrically isolating foil,dielectric silicone,Knife,9,0,ea,SF-22,Frame,VMQ electrically insulating,9,0,0,0,0,0,311.4918,0.0,Station/TS414Film | Station/TS503Film | Station/TS504Film,HOLD
+ST-TS-foil0.25,electrically isolating foil,dielectric silicone,Knife,3,0,ea,SF-23,Frame,VMQ electrically insulating,3,0,0,0,0,0,120.7332,0.0,Station/TS9413Film,HOLD
+ST-TS-foil0.55,electrically isolating foil,dielectric silicone,Knife,3,0,ea,SF-24,Frame,VMQ electrically insulating,3,0,0,0,0,0,265.6128,0.0,Station/TS9414Film,HOLD
+ST-TS-radius,radiused interface,silicone thermal dielectric,mould,6,0,ea,By instance,Service,BERGQUIST GAP FILLER TGF 10000,6,0,0,0,0,0,1507.2798,0.0,Station/TS9410Saddle | Station/TS9411Saddle,HOLD
+ST-TS-shoe2.45,captive insulating shoe,unfilled PEEK,machine,27,0,ea,By instance,Frame,VICTREX PEEK 450G,27,0,0,0,0,0,1433.6838,0.0,Station/TS414Shoe | Station/TS415Shoe | Station/TS503Shoe | Station/TS504Shoe | Station/TS9413Shoe | Station/TS9415Shoe | Station/TS9414Shoe | Station/TS9410Shoe | Station/TS9411Shoe,HOLD
+ST-Tee,lap solder allowance,SAC305,join,2,0,site,Dispense,Passive terminations,Sn96.5 Ag3 Cu0.5,0,0,2,0,0,0,0.1326,0.0,Cap/END_YFill | Cap/END_ZFill,HOLD
+ST-U3,bridge keeper,304 SS,Fine blank,16,4,ea,SF-03,Joint locks,UNS S30400 plate ASTM A240 or bar ASTM A276,0,0,4,8,4,0,73.096,18.274,stationlock/FrontBRing | stationlock/FrontARing | stationlock/RearBRing | stationlock/RearARing | Keylock/FrontBRing | Keylock/FrontARing | Keylock/RearBRing | Keylock/RearARing | INVlock/FrontBRing | INVlock/FrontARing | INVrear/RearBRing | INVrear/RearARing | Aguardlock/FrontBRing | Aguardlock/FrontARing | Aguardrear/RearBRing | Aguardrear/RearARing,HOLD
+ST-Winding-key,insulated post cast,LOCTITE EA E-60HP,meter,24,0,site,Dispense,Frame,Henkel EA E-60HP,24,0,0,0,0,0,87.8112,0.0,Station/L501Mount1 | Station/L501Mount2 | Station/L501Mount3 | Station/L501Mount4 | Station/L502Mount1 | Station/L502Mount2 | Station/L502Mount3 | Station/L502Mount4,HOLD
+Slide-pin,headed guide,304 SS,turn,6,1,ea,By instance,A rail,UNS S30400 plate ASTM A240 or bar ASTM A276,6,0,0,0,0,0,166.5054,27.7509,Station/A_ShutterPin | Station/B_ShutterPin | INV/ShutterPin,HOLD
+Spreader,TS9413,5052-H32,laser + form,3,0,ea,ST-05,Frame,ASTM B209 / UNS A95052,3,0,0,0,0,0,27963.9861,0.0,Station/Spreader,HOLD
+StopPan,folded recess,5052-H32,laser + form,3,0,ea,ST-06,Frame,ASTM B209 / UNS A95052,3,0,0,0,0,0,10561.2522,0.0,Station/StopPan,HOLD
+Tray,Folded lower chassis,5052-H32,laser + form,3,0,ea,ST-01,Frame,ASTM B209 / UNS A95052,3,0,0,0,0,0,163702.9887,0.0,Station/Tray,HOLD
+XB5AS8442,Ø40 maintained operator,red polymer,supplier,3,0,ea,Purchased,Schneider XB5AS8442,XB5AS8442,3,0,0,0,0,0,73166.2698,0.0,Station/S9400Mushroom,HOLD
+ZB5AZ902,locating plate,304 SS,supplier,3,0,ea,Purchased,STOP,ZB5AZ902,3,0,0,0,0,0,529.6119,0.0,Station/S9400Index,HOLD
+ZBE102,independent NC 2,reinforced resin,supplier,3,0,ea,Purchased,Schneider ZBE102,ZBE102,3,0,0,0,0,0,18710.9634,0.0,Station/S9400NC2,HOLD

@@ -83,6 +83,11 @@ def drivers(parts,body,table):
         rotate_screw(table,cold,Use('Door_Screw',V(39.,2.60,80.25),-Y,X,.95,.85),step)
     for step in (0.,2.75):
         rotate_screw(table,cold,Use('ServiceKey',V(21.05,69.90,85.05),Z,X,.86,1.15),step)
+    for group,target in (('Member','Blank'),('Pilot','PilotToken')):
+        pilot=Fixture().add(body).add(parts[group])
+        for step in (0.,4.50):
+            rotate_screw(table,pilot,Use(target,V(74.,63.,85.30),Z,X,.70,.80),step)
+        pilot.clear(target,cyl(8.55,V(74.,63.,84.65),21.*Z),(target,))
     for i,y in enumerate(keeper.EDGE):
         for step in (0.,2.65):
             rotate_screw(table,cold,Use('Cold_Seat'+str(i),V(40.5,y,85.40),Z,X,.64,.60),step)

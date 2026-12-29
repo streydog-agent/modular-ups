@@ -78,7 +78,7 @@ def table(save=False):
     header=['Instance','Owner','Qty','Use','MaxX','MaxY','MaxZ','Unit','State']
     rows=[header,['Wedge','Station',1,'Bridge latch pull and insulated boot release',
                   9.2,9.6,40.1,'mm',HOLD],
-          ['Driver','Station',1,'Slotted boot locks, fuse cover and carrier',
+          ['Driver','Station',1,'Slotted boot locks, fuse cover, carrier, service and pilot',
            9.5,9.5,58.2,'mm',HOLD],
           ['Common 2 AF','Case',1,'M3 seam bolts, shared with Load','','','','By Case',HOLD]]
     tool=stock()

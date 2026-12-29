@@ -119,14 +119,15 @@ def review(doc,items):
     change(Expand='0 mm')
     # A small change to bend radius must rebuild both skins in this document.
     # Perturbation is an editability test only. It is never written to disk.
-    panels=[items['Station',k] for k in ('Tray','Lid')]
+    panels=[items['Station',k] for k in ('Tray','Lid','C502Band')]
     before=[o.Shape.Volume for o in panels]
     doc.Stock.set('B5','1.55 mm')
+    doc.Stock.set('B7','0.85 mm')
     doc.recompute()
     validate(doc)
     for o,initial in zip(panels,before):
         assert o.Shape.isValid() and abs(o.Shape.Volume-initial)>.01,(o.Name,initial,o.Shape.Volume)
-    print('Both folded skins recomputed from changed radius',flush=True)
+    print('Both folded skins and the capacitor clip recomputed from changed radii',flush=True)
 
 
 def run(save=False):

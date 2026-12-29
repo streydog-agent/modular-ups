@@ -97,11 +97,12 @@ def thermal_stack(m):
     # terminal or control wire is connected to this metalwork.
     c=Channel(1.9)
     c.span(66.,125.,39.,123.7,right=49.50)
+    epoxy='LOCTITE EA 9497'
     m.add('FloorBond','Spreader • thermal transfer adhesive',
-          block(39.,66.,1.8,121.,125.,1.9),WHITE,'dielectric thermal film',LASER,'ST-Bond')
+          block(39.,66.,1.8,121.,125.,1.9),WHITE,epoxy,'meter','ST-Bond')
     m.add('WallBond','Spreader • side transfer adhesive',
           bore(block(123.7,66.,4.6,123.8,125.,51.4),
-              *[cyl(2.40,(123.6,110.,z),.35*X) for z in YOKE]),WHITE,'dielectric thermal film',LASER,'ST-Bond-side')
+              *[cyl(2.40,(123.6,110.,z),.35*X) for z in YOKE]),WHITE,epoxy,'meter','ST-Bond-side')
     openings=[cyl(7.,(x,y,1.7),.5*Z) for x,y in POSTS]
     openings.append(block(38.75,65.75,1.7,122.,125.25,2.2))
     for z in YOKE:
@@ -111,12 +112,14 @@ def thermal_stack(m):
     for i,x in enumerate((50.,75.)):
         k='Pad'+str(i+1)
         upper.append(block(x-8.,98.5,3.,x+8.,102.35,3.55))
-        m.add(k+'Bar','Switch bridge • thermal shoe',block(x-7.65,98.6,3.1,x+7.65,102.3,6.10),
-              AL,AL6,CUT,'ST-Shoe',note='Bond thinly against chassis. No copper contact.')
+        m.add(k+'Seat','Switch bridge • metered bed',block(x-7.65,98.6,3.10,x+7.65,102.3,3.20),
+              WHITE,epoxy,'meter','ST-Bond-bar')
+        m.add(k+'Bar','Switch bridge • thermal shoe',block(x-7.65,98.6,3.20,x+7.65,102.3,6.10),
+              AL,AL6,CUT,'ST-Shoe',note='Seat with 0.10 bond at spreader. No copper contact.')
         m.add(k+'Film','Switch bridge • compliant dielectric',
-              block(x-7.5,98.8,6.10,x+7.5,102.1,7.53),
-              ACCENT,'silicone thermal dielectric',LASER,'ST-TIM',
-              note='1.8 free, 1.43 installed trial. Check board load and isolation.')
+              block(x-7.5,98.8,6.10,x+7.5,102.1,7.60),
+              ACCENT,'BERGQUIST GAP PAD TGP 6000ULM','die cut','ST-TIM',
+              note='2.032 free, 1.50 nominal at finished board. Verify actual compression and isolation.')
     film=bore(roundrect(12.,16.,1.8,109.,172.,.25,3.),*openings)
     m.add('FloorFilm','Power • abrasion and insulation liner',film,SKIRT,SEAT,LASER,'ST-Liner')
     film=bore(block(39.,66.,3.1,121.,125.,3.35),*upper)

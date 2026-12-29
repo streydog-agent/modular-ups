@@ -15,10 +15,13 @@ def sources():
     yield 'Electronics fit',PHYSICAL/'Power'/'Pairs.csv'
     for k in ('Kit','BOM','Seats','Mates','Wires','Pins','Links'):
         yield 'Frozen field circuit',INTERCONNECT/(k+'.csv')
+    yield 'Dissipation probe',PHYSICAL/'Power/Evidence/Heat.csv'
+    yield 'Dissipation probe',PHYSICAL.parent/'electronics/Control/Supply.csv'
     yield 'Dock registration',PHYSICAL/'Load'/'Exchange'/'Poses.csv'
+    yield 'Shared drawing primitives',PHYSICAL/'Load/drawing.py'
     yield 'Candidate wire data',PHYSICAL/'Load'/'Sources.csv'
     for name in ('Wire.csv','Trial.csv','Shoulders.csv','Transfer.csv',
-                 'Exchange/Parts.csv','Exchange/Envelopes.csv'):
+                 'Exchange/Parts.csv','Exchange/Envelopes.csv','Exchange/Harness.step.gz'):
         yield 'Installed harness',PHYSICAL/'Harness'/name
     yield 'Support contact',PHYSICAL/'Case'/'Lands.csv'
     for f in sorted(HERE.glob('*.py')):
@@ -30,6 +33,8 @@ def sources():
     for f in sorted((HERE/'Exchange').glob('*')):
         if f.suffix in ('.step','.csv'):
             yield 'Exchange',f
+    for f in sorted((HERE/'Profiles').glob('*.dxf')):
+        yield 'Flat pattern',f
     yield 'Native detail',HERE/'Station.FCStd'
 
 

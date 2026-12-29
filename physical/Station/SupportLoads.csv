@@ -1,0 +1,35 @@
+Member,Probe,Value,Unit,Interpretation,State
+AGP2923,Cast volume,3.658812,uL/post,Nominal zero flash,HOLD
+AGP2923,Dispense pressure,0.41253,MPa,"Newtonian tube check, unmixed A viscosity",HOLD
+AGP2923,Differential strain,3.400498,%,8 ppm/K probe across 150 K,HOLD
+AGP2923 2g,Total inertia,0.784532,N,40 g design check,HOLD
+AGP2923 2g,Resultant,1.173648,N/post,Equal stiffness and no solder credit,HOLD
+AGP2923 2g,Mean load,0.293145,MPa,"1.18 diameter by 1.20 long, 90% coverage",HOLD
+AGP2923 2g,Coupon target,4.0,N/post,After environmental exposure,HOLD
+AGP2923 30g,Total inertia,11.76798,N,40 g design check,HOLD
+AGP2923 30g,Resultant,17.604718,N/post,Equal stiffness and no solder credit,HOLD
+AGP2923 30g,Mean load,4.397172,MPa,"1.18 diameter by 1.20 long, 90% coverage",HOLD
+AGP2923 30g,Beyond coupon,4.401179,x,Legacy challenge only,HOLD
+C502,Mass allowance,0.313813,N,2g and 16 g,HOLD
+C502,Total squeeze,4.95,N,50 kPa on 99 square mm at load,HOLD
+C502,Axial friction,1.485,N,Trial dry coefficient 0.30,HOLD
+C502,Residual test,0.85,N,Proof on isolated clamp,HOLD
+C502,Band to L502,0.332624,mm,Rigid nominal to placement allowance,HOLD
+C502,Allowance net,0.162919,mm,X and Y errors each limited to 0.12,HOLD
+C502,20g challenge,3.138128,N,"Above proposed axial proof, no vibration claim",HOLD
+TS9413,Yoke compliance,0.018575,mm/N,Beam screen with E 6 GPa,HOLD
+TS9413,Yoke bending,8.740895,MPa,2 N crown load,HOLD
+TS9413,Shim 0.48,27.083333,%,Trial loaded gap 0.35,HOLD
+TS9413,Shim 0.5,30.0,%,Trial loaded gap 0.35,HOLD
+TS9413,Shim 0.52,32.692308,%,Trial loaded gap 0.35,HOLD
+TS9413,Aged shim,20.833333,%,0.03 opening or equivalent set at low gauge,HOLD
+TS9413,Pressure target,0.524476,MPa,Pressure shim at 1.5 N,HOLD
+TGP 6000ULM,Gap 1.43,29.625984,%,Nominal 0.080 inch stock,HOLD
+TGP 6000ULM,Load 1.43,0.605659,N/shoe,Linear estimate only,HOLD
+TGP 6000ULM,Thermal 1.43,4.814815,K/W per shoe,Bulk only,HOLD
+TGP 6000ULM,Gap 1.5,26.181102,%,Nominal 0.080 inch stock,HOLD
+TGP 6000ULM,Load 1.5,0.535233,N/shoe,Linear estimate only,HOLD
+TGP 6000ULM,Thermal 1.5,5.050505,K/W per shoe,Bulk only,HOLD
+TGP 6000ULM,Gap 1.515,25.442913,%,Nominal 0.080 inch stock,HOLD
+TGP 6000ULM,Load 1.515,0.520142,N/shoe,Linear estimate only,HOLD
+TGP 6000ULM,Thermal 1.515,5.10101,K/W per shoe,Bulk only,HOLD

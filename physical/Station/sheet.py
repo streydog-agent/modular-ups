@@ -119,6 +119,9 @@ class Channel:
     def drill(self,feature,location,p,axis,dia,head=0.,*,post=False):
         """Hole from outer face of plain or folded metal, also develop laser circle."""
         p=V(p)
+        # Pick up the actual folds before the structural and witness drills.
+        # This also avoids deforming the end-cover holes on a V10 lower die.
+        post=post or dia<=5.10
         h,b=self.m.outside,self.m.allowance
         tool=cs(dia,head,p-.002*axis,(self.t+.02)*axis) if head else cyl(
             dia,p-.002*axis,(self.t+.02)*axis)
@@ -180,6 +183,9 @@ class Plate:
     def t(self):
         return self.m.thickness
     def drill(self,feature,x,y,dia,head=0.,post=False):
+        # Clamp the finished profile on a backing plate for small bores.
+        # This includes both service lugs and the bonded barrel seat.
+        post=post or dia<=5.20
         p=V(x,y,-.002)
         a=cyl(dia,p,(self.t+.02)*Z)
         if not post:
