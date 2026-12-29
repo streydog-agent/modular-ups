@@ -6,7 +6,7 @@ Each battery module has a Power board that delivers energy and a Control board t
 
 The PCB in this schematic folder belongs to the retired central design. Use [physical/Control](../../physical/Control/README.md) for routing, placement and occupied STEP.
 
-Control uses 267 fitted parts, 181 lands and 7 intentionally open links. The 17 pages include an index. Start with the [watchdog on page 12](../drawings/Control-Schematic.pdf#page=12), [common cutoff on page 13](../drawings/Control-Schematic.pdf#page=13) and [eight outputs on page 14](../drawings/Control-Schematic.pdf#page=14). [LayoutGap.csv](LayoutGap.csv) records discrepancies with the previous PCB. Buying, layout, programming and energized work remain on hold.
+Control uses 267 fitted parts, 181 lands and 7 intentionally open links. The 17 pages include an index. Start with the [watchdog on page 12](../drawings/Control-Schematic.pdf#page=12), [common cutoff on page 13](../drawings/Control-Schematic.pdf#page=13) and [eight outputs on page 14](../drawings/Control-Schematic.pdf#page=14). [LayoutGap.csv](LayoutGap.csv) records discrepancies with the previous PCB. Purchasing, fabrication, programming and powered work remain on hold.
 
 **[Electrical block diagram and component index](Blocks.pdf)** · [Editable Inkscape drawing](Overview.svg) · [Station and wiring guide](../drawings/Station-Blocks.pdf)
 
