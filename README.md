@@ -4,7 +4,7 @@
 
 Three interchangeable battery stations feed one removable MEAN WELL inverter. The design aims to supply **450 W total at 120 V, 60 Hz** from three suitable batteries. Each station has a Power board, a Control board and a fused positive lead. Only batteries travel separately.
 
-**[Engineering HOLD](docs/Signoff.csv) · 0 units and 0 J.** The design is for offline review. No purchase, fabrication, assembly, programming, service or energized operation is authorized. The open links prevent the stations from supplying the inverter.
+**[Engineering HOLD](docs/Signoff.csv) · 0 units and 0 J.** The design is for offline review. No purchase, fabrication, assembly, programming, service or energized operation is authorized. Keep all [inhibit links](physical/Interface.md#ownership-and-milestones) open. They cannot establish electrical isolation.
 
 [![CAD view with the three stations, inverter and dock at left and the removable tray of six covered Mueller clips at right](physical/Case/Views/Split.png)](physical/Case/Views/README.md)
 
@@ -12,7 +12,9 @@ Three interchangeable battery stations feed one removable MEAN WELL inverter. Th
 
 ## Open the offline review
 
-Extract the entire `Modular-UPS-450.zip` and open `Modular-UPS-450/Start.html`. For the interactive model, open `Modular-UPS.html` in a browser. Select **Module** to see inside S01, or **Split** for the two levels of the case. Drag to rotate and pinch to zoom. The [still views](physical/Case/Views/README.md) work without 3D graphics.
+Extract the entire `Modular-UPS-450.zip` and open `Modular-UPS-450/Start.html`. The [package guide](physical/Package/README.md) covers the printable manual, checksums, `Boards` and `Drawings`.
+
+For the interactive model, open `Modular-UPS.html` in a browser. Select **Module** to see inside S01, or **Split** for the two levels of the case. Drag to rotate and pinch to zoom. The [still views](physical/Case/Views/README.md) work without 3D graphics.
 
 * [**Complete CAD**](physical/Case/Kit.FCStd) in FreeCAD 1.0. In the first spreadsheet, set B2 to 1 for packed or 5 for deployed with case. [All six settings](physical/Case/README.md#inspect-the-model) · [Packed STEP](physical/Case/Exchange/Packed.step.gz) · [Deployed STEP](physical/Case/Exchange/Deployed.step.gz). Decompress STEP files first.
 * **Assembly drawings** · [Station](physical/Station/Assembly.pdf) · [Wiring](physical/Harness/Workshop.pdf) · [Dock and inverter](physical/Load/Assembly.pdf) · [Case](physical/Case/Case.pdf)
