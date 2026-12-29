@@ -1,0 +1,246 @@
+Group,Terminal,X_mm,Y_mm,Z_mm,Exit,Reference,Datum
+Power,Power.J554.1,112.000,148.000,9.200,+X,F.Cu land centre PGND,board
+Power,Power.J570.1,20.500,55.000,9.200,-X,F.Cu land centre BIAS_OK,board
+Power,Power.J571.1,20.500,57.800,9.200,-X,F.Cu land centre PGND,board
+Power,Power.J572.1,20.500,60.600,9.200,-X,F.Cu land centre /Boost/UVLO_D,board
+Power,Power.J573.1,20.500,63.400,9.200,-X,F.Cu land centre /Boost/EN_REQ_IN,board
+Power,Power.J574.1,20.500,66.200,9.200,-X,F.Cu land centre NFAULT_D,board
+Power,Power.J575.1,20.500,69.000,9.200,-X,F.Cu land centre /Boost/SYNCIN,board
+Power,Power.J576.1,20.500,71.800,9.200,-X,F.Cu land centre CMD_DIG,board
+Power,Power.J577.1,20.500,74.600,9.200,-X,F.Cu land centre /Boost/AGND,board
+Power,Power.J581.1,20.500,77.400,9.200,-X,F.Cu land centre /Boost/SYNCOUT,board
+Power,Power.J582.1,20.500,80.200,9.200,-X,F.Cu land centre /Boost/FAST_TRIP,board
+Power,Power.J583.1,20.500,83.000,9.200,-X,F.Cu land centre MR_OK,board
+Power,Power.J584.1,20.500,85.800,9.200,-X,F.Cu land centre /Legs/LEG_OK,board
+Power,Power.J7801.1,20.500,88.600,9.200,-X,F.Cu land centre SYS5,board
+Power,Power.J7802.1,20.500,91.400,9.200,-X,F.Cu land centre PGND,board
+Power,Power.J7807.1,20.500,94.200,9.200,-X,F.Cu land centre /Voltage/VLV_A,board
+Power,Power.J7808.1,20.500,97.000,9.200,-X,F.Cu land centre /Voltage/VHV_A,board
+Power,Power.J7809.1,20.500,99.800,9.200,-X,F.Cu land centre V3V3,board
+Power,Power.J7810.1,20.500,102.600,9.200,-X,F.Cu land centre /Voltage/VBUS_A,board
+Power,Power.J7815.1,20.500,105.400,9.200,-X,F.Cu land centre V12_LOCAL,board
+Power,Power.J7816.1,20.500,108.200,9.200,-X,F.Cu land centre PGND,board
+Power,Power.J7817.1,20.500,111.000,9.200,-X,F.Cu land centre /Voltage/VRAW_A_IN,board
+Power,Power.J7819.1,20.500,113.800,9.200,-X,F.Cu land centre /Auxiliary/SNS_HI,board
+Power,Power.J7820.1,20.500,116.600,9.200,-X,F.Cu land centre /Auxiliary/SNS_LO,board
+Power,Power.J7821.1,20.500,119.400,9.200,-X,F.Cu land centre /Export/OUT_KP,board
+Power,Power.J7822.1,20.500,122.200,9.200,-X,F.Cu land centre /Export/OUT_KN,board
+Power,Power.J7831.1,20.500,125.000,9.200,-X,F.Cu land centre /IsolatedDrive/JOIN_REQ,board
+Power,Power.J7832.1,20.500,127.800,9.200,-X,F.Cu land centre /IsolatedDrive/PRE_REQ,board
+Power,Power.J7833.1,20.500,130.600,9.200,-X,F.Cu land centre /Coils/MAIN_REQ,board
+Power,Power.J7834.1,20.500,133.400,9.200,-X,F.Cu land centre /Coils/K_OUT_REQ,board
+Power,Power.J7835.1,20.500,136.200,9.200,-X,F.Cu land centre /Auxiliary/AUX_HOLD,board
+Power,Power.J7836.1,20.500,139.000,9.200,-X,F.Cu land centre /Input/TEST_REQ,board
+Power,Power.J7840.1,112.000,43.000,9.200,+X,F.Cu land centre /Auxiliary/PORT_P,board
+Power,Power.J7841.1,112.000,35.000,9.200,+X,F.Cu land centre PGND,board
+Power,Power.J7842.1,112.000,125.000,9.200,+X,F.Cu land centre /Export/OUT_F,board
+Power,Power.J7843.1,112.000,116.000,9.200,+X,F.Cu land centre P1,board
+Power,Power.J7844.1,112.000,139.000,9.200,+X,F.Cu land centre P1,board
+Power,Power.J7845.1,20.500,43.000,9.200,-X,F.Cu land centre /Auxiliary/START_N,board
+Power,Power.J7846.1,20.500,45.800,9.200,-X,F.Cu land centre PGND,board
+Power,Power.R414.1,41.000,25.500,9.200,-Y,F.Cu land centre /Input/PRE_R,board
+Power,Power.R414.2,53.000,25.500,9.200,-Y,F.Cu land centre /Input/LV_IN,board
+Power,Power.R415.1,66.000,25.500,9.200,-Y,F.Cu land centre L_IN,board
+Power,Power.R415.2,78.000,25.500,9.200,-Y,F.Cu land centre /Input/TEST_D,board
+Power,Power.R503.1,69.000,174.500,9.200,+Y,F.Cu land centre /Export/RES_HI,board
+Power,Power.R503.2,81.000,174.500,9.200,+Y,F.Cu land centre /Export/RES_MID,board
+Power,Power.R504.1,91.000,174.500,9.200,+Y,F.Cu land centre /Export/RES_MID,board
+Power,Power.R504.2,103.000,174.500,9.200,+Y,F.Cu land centre /Export/OUT_AN,board
+Control,Control.J1401.1,62.000,177.000,52.800,+Y,F.Cu land centre FAN12,board
+Control,Control.J1402.1,65.000,177.000,52.800,+Y,F.Cu land centre PGND,board
+Control,Control.J1801.1,27.000,161.190,52.800,-X,F.Cu land centre REF_TEST,board
+Control,Control.J1801.2,27.000,163.730,52.800,-X,F.Cu land centre CLK_A,board
+Control,Control.J1801.3,27.000,166.270,52.800,-X,F.Cu land centre CLK_B,board
+Control,Control.J1801.4,27.000,168.810,52.800,-X,F.Cu land centre CLK_R_ISO,board
+Control,Control.J1802.1,78.000,161.190,52.800,+X,F.Cu land centre REF_TEST,board
+Control,Control.J1802.2,78.000,163.730,52.800,+X,F.Cu land centre CLK_A,board
+Control,Control.J1802.3,78.000,166.270,52.800,+X,F.Cu land centre CLK_B,board
+Control,Control.J1802.4,78.000,168.810,52.800,+X,F.Cu land centre CLK_R_ISO,board
+Control,Control.J1871.1,85.000,152.000,52.800,+X,F.Cu land centre K1_WET,board
+Control,Control.J1872.1,85.000,155.000,52.800,+X,F.Cu land centre K1_NC,board
+Control,Control.J1873.1,85.000,158.000,52.800,+X,F.Cu land centre K1_NO,board
+Control,Control.J1874.1,85.000,161.000,52.800,+X,F.Cu land centre K2_WET,board
+Control,Control.J1875.1,85.000,164.000,52.800,+X,F.Cu land centre K2_NC,board
+Control,Control.J1876.1,85.000,167.000,52.800,+X,F.Cu land centre K2_NO,board
+Control,Control.J2611.1,85.000,130.000,52.800,+X,F.Cu land centre S3_T,board
+Control,Control.J2613.1,85.000,133.000,52.800,+X,F.Cu land centre S4_T,board
+Control,Control.J31003.1,85.000,50.000,52.800,+X,F.Cu land centre P_T,board
+Control,Control.J31004.1,85.000,53.000,52.800,+X,F.Cu land centre P_COM,board
+Control,Control.J31103.1,85.000,56.000,52.800,+X,F.Cu land centre N_T,board
+Control,Control.J31104.1,85.000,59.000,52.800,+X,F.Cu land centre N_COM,board
+Control,Control.J31200.1,85.000,85.000,52.800,+X,F.Cu land centre MEMBER_OK,board
+Control,Control.J31201.1,85.000,91.000,52.800,+X,F.Cu land centre CHECK_SEAT,board
+Control,Control.J670.1,20.500,55.000,52.800,-X,F.Cu land centre BIAS_OK,board
+Control,Control.J671.1,20.500,57.800,52.800,-X,F.Cu land centre PGND,board
+Control,Control.J672.1,20.500,60.600,52.800,-X,F.Cu land centre UVLO_D,board
+Control,Control.J673.1,20.500,63.400,52.800,-X,F.Cu land centre EN_PWM,board
+Control,Control.J674.1,20.500,66.200,52.800,-X,F.Cu land centre NFAULT_D,board
+Control,Control.J675.1,20.500,69.000,52.800,-X,F.Cu land centre SYNCIN,board
+Control,Control.J676.1,20.500,71.800,52.800,-X,F.Cu land centre CMD_DIG,board
+Control,Control.J677.1,20.500,74.600,52.800,-X,F.Cu land centre AGND,board
+Control,Control.J6801.1,20.500,88.600,52.800,-X,F.Cu land centre V5,board
+Control,Control.J6802.1,20.500,91.400,52.800,-X,F.Cu land centre PGND,board
+Control,Control.J6809.1,20.500,99.800,52.800,-X,F.Cu land centre V3V3,board
+Control,Control.J681.1,20.500,77.400,52.800,-X,F.Cu land centre SYNCOUT,board
+Control,Control.J6815.1,20.500,105.400,52.800,-X,F.Cu land centre V12_LOCAL,board
+Control,Control.J6816.1,20.500,108.200,52.800,-X,F.Cu land centre PGND,board
+Control,Control.J682.1,20.500,80.200,52.800,-X,F.Cu land centre FAST_TRIP,board
+Control,Control.J683.1,20.500,83.000,52.800,-X,F.Cu land centre MR_OK,board
+Control,Control.J684.1,20.500,85.800,52.800,-X,F.Cu land centre LEG_OK,board
+Control,Control.J7402.1,85.000,144.600,52.800,+X,F.Cu land centre CANL,board
+Control,Control.J7403.1,85.000,147.400,52.800,+X,F.Cu land centre CANH,board
+Control,Control.J7411.1,73.500,174.300,52.800,+Y,F.Cu land centre TX_Y,board
+Control,Control.J7412.1,73.500,171.500,52.800,+Y,F.Cu land centre TX_Z,board
+Control,Control.J7522.1,20.500,111.000,52.800,-X,F.Cu land centre VRAW_A_IN,board
+Control,Control.J7524.1,20.500,94.200,52.800,-X,F.Cu land centre VLV_A,board
+Control,Control.J7525.1,20.500,97.000,52.800,-X,F.Cu land centre VHV_A,board
+Control,Control.J7526.1,20.500,102.600,52.800,-X,F.Cu land centre VBUS_A,board
+Control,Control.J7527.1,85.000,95.000,52.800,+X,F.Cu land centre T_AMB,board
+Control,Control.J7528.1,85.000,98.000,52.800,+X,F.Cu land centre PGND,board
+Control,Control.J7601.1,85.000,66.000,52.800,+X,F.Cu land centre FAULT_N,board
+Control,Control.J7602.1,85.000,69.000,52.800,+X,F.Cu land centre PORT_LOCKED,board
+Control,Control.J7612.1,20.500,125.000,52.800,-X,F.Cu land centre JOIN_REQ,board
+Control,Control.J7613.1,85.000,72.000,52.800,+X,F.Cu land centre EXT_OK,board
+Control,Control.J7616.1,85.000,75.000,52.800,+X,F.Cu land centre INPUT_LOSS,board
+Control,Control.J7617.1,85.000,78.000,52.800,+X,F.Cu land centre BR_CLEAR,board
+Control,Control.J7618.1,85.000,81.000,52.800,+X,F.Cu land centre PGND,board
+Control,Control.J7632.1,20.500,127.800,52.800,-X,F.Cu land centre PRE_REQ,board
+Control,Control.J7633.1,20.500,130.600,52.800,-X,F.Cu land centre MAIN_REQ,board
+Control,Control.J7634.1,20.500,133.400,52.800,-X,F.Cu land centre K_OUT_REQ,board
+Control,Control.J7635.1,20.500,136.200,52.800,-X,F.Cu land centre AUX_HOLD,board
+Control,Control.J7636.1,20.500,139.000,52.800,-X,F.Cu land centre TEST_REQ,board
+Control,Control.J7642.1,85.000,63.000,52.800,+X,F.Cu land centre WITNESS_V,board
+Control,Control.J7650.1,85.000,88.000,52.800,+X,F.Cu land centre PILOT_OK,board
+Control,Control.J90070.1,85.000,139.000,52.800,+X,F.Cu land centre S7_T,board
+Control,Control.J90071.1,85.000,136.000,52.800,+X,F.Cu land centre S8_T,board
+Control,Control.TP1202.1,20.500,122.200,52.800,-X,F.Cu land centre OUT_KN,board
+Control,Control.TP1203.1,20.500,119.400,52.800,-X,F.Cu land centre OUT_KP,board
+Control,Control.TP8401.1,20.500,113.800,52.800,-X,F.Cu land centre SNS_HI,board
+Control,Control.TP8402.1,20.500,116.600,52.800,-X,F.Cu land centre SNS_LO,board
+A,JA9105.P1,20.600,119.000,71.500,+X,rear exit 1327FP / 261G3-LPBK,seat
+A,JA9105.P2,20.600,134.000,71.500,+X,rear exit 1327G6FP / 261G3-LPBK,seat
+A,JA9105.S1,10.970,146.000,64.000,+X,rear exit 43025-1200 / 43030-0002,seat
+A,JA9105.S2,10.970,146.000,67.000,+X,rear exit 43025-1200 / 43030-0002,seat
+A,JA9105.S3,10.970,146.000,70.000,+X,rear exit 43025-1200 / 43030-0002,seat
+A,JA9105.S4,10.970,146.000,73.000,+X,rear exit 43025-1200 / 43030-0002,seat
+A,JA9105.S7,10.970,149.000,64.000,+X,rear exit 43025-1200 / 43030-0002,seat
+A,JA9105.S8,10.970,149.000,67.000,+X,rear exit 43025-1200 / 43030-0002,seat
+A,J1801.C1,7.500,165.500,66.000,+X,rear exit 2.30 mm land,seat
+A,J1801.C2,7.500,165.500,70.000,+X,rear exit 2.30 mm land,seat
+A,J1801.C3,7.500,165.500,74.000,+X,rear exit 2.30 mm land,seat
+A,J1801.C4,7.500,165.500,78.000,+X,rear exit 2.30 mm land,seat
+B,JB9105.P1,105.400,119.000,71.500,-X,rear exit 1327FP / 261G3-LPBK,seat
+B,JB9105.P2,105.400,134.000,71.500,-X,rear exit 1327G6FP / 261G3-LPBK,seat
+B,JB9105.S1,112.200,146.000,64.000,-X,rear exit 43020-1200 / 43031-0002,seat
+B,JB9105.S2,112.200,146.000,67.000,-X,rear exit 43020-1200 / 43031-0002,seat
+B,JB9105.S3,112.200,146.000,70.000,-X,rear exit 43020-1200 / 43031-0002,seat
+B,JB9105.S4,112.200,146.000,73.000,-X,rear exit 43020-1200 / 43031-0002,seat
+B,JB9105.S7,112.200,149.000,64.000,-X,rear exit 43020-1200 / 43031-0002,seat
+B,JB9105.S8,112.200,149.000,67.000,-X,rear exit 43020-1200 / 43031-0002,seat
+B,JB9105.S11,112.200,149.000,76.000,-X,rear exit 43020-1200 / 43031-0002,seat
+B,JB9105.S12,112.200,149.000,79.000,-X,rear exit 43020-1200 / 43031-0002,seat
+B,J1802.C1,118.500,165.500,66.000,-X,rear exit P70-1000045R,seat
+B,J1802.C2,118.500,165.500,70.000,-X,rear exit P70-1000045R,seat
+B,J1802.C3,118.500,165.500,74.000,-X,rear exit P70-1000045R,seat
+B,J1802.C4,118.500,165.500,78.000,-X,rear exit P70-1000045R,seat
+INV,J9106.P1,-20.600,119.000,71.500,-X,rear exit 1327FP / 261G3-LPBK,seat
+INV,J9106.P2,-20.600,134.000,71.500,-X,rear exit 1327G6FP / 261G3-LPBK,seat
+INV,J9106.S1,-13.800,146.000,64.000,-X,rear exit 43020-1200 / 43031-0002,seat
+INV,J9106.S2,-13.800,146.000,67.000,-X,rear exit 43020-1200 / 43031-0002,seat
+INV,J9106.S3,-13.800,146.000,70.000,-X,rear exit 43020-1200 / 43031-0002,seat
+INV,J9106.S4,-13.800,146.000,73.000,-X,rear exit 43020-1200 / 43031-0002,seat
+INV,J9106.S7,-13.800,149.000,64.000,-X,rear exit 43020-1200 / 43031-0002,seat
+INV,J9106.S8,-13.800,149.000,67.000,-X,rear exit 43020-1200 / 43031-0002,seat
+INV,JINV1.C1,-7.500,165.500,66.000,-X,rear exit P70-1000045R,seat
+INV,JINV1.C2,-7.500,165.500,70.000,-X,rear exit P70-1000045R,seat
+INV,JINV1.C3,-7.500,165.500,74.000,-X,rear exit P70-1000045R,seat
+INV,JINV1.C4,-7.500,165.500,78.000,-X,rear exit P70-1000045R,seat
+Cap,J9107.S1,136.970,146.000,64.000,+X,rear exit 43025-1200 / 43030-0002,seat
+Cap,J9107.S2,136.970,146.000,67.000,+X,rear exit 43025-1200 / 43030-0002,seat
+Cap,J9107.S11,136.970,149.000,76.000,+X,rear exit 43025-1200 / 43030-0002,seat
+Cap,J9107.S12,136.970,149.000,79.000,+X,rear exit 43025-1200 / 43030-0002,seat
+Cap,J1803.C2,133.500,165.500,70.000,+X,rear exit 2.30 mm land,seat
+Cap,J1803.C3,133.500,165.500,74.000,+X,rear exit 2.30 mm land,seat
+Plug,JBAT1.1,42.900,87.000,80.000,-X,PP rear exit,trial
+Boot,JBAT2.1,84.100,87.000,80.000,+X,PP rear exit,trial
+Plug,JBAT1.2,42.900,96.000,80.000,-X,PP rear exit,trial
+Boot,JBAT2.2,84.100,96.000,80.000,+X,PP rear exit,trial
+Plug,J110.4,49.700,94.500,66.000,-X,43020-1000 rear exit,trial
+Boot,J102.4,74.470,94.500,66.000,+X,43025-1000 rear exit,trial
+Plug,J110.5,49.700,97.500,66.000,-X,43020-1000 rear exit,trial
+Boot,J102.5,74.470,97.500,66.000,+X,43025-1000 rear exit,trial
+Plug,J110.9,49.700,94.500,69.000,-X,43020-1000 rear exit,trial
+Boot,J103.9,74.470,94.500,69.000,+X,43025-1000 rear exit,trial
+Plug,J110.10,49.700,97.500,69.000,-X,43020-1000 rear exit,trial
+Boot,J103.10,74.470,97.500,69.000,+X,43025-1000 rear exit,trial
+Operator,S90071.1,121.400,91.720,71.450,-Z,D2F-D3 lug tip,trial
+Operator,S90071.3,121.400,96.800,71.450,-Z,D2F-D3 lug tip,trial
+Operator,S90072.1,4.600,91.720,71.450,-Z,D2F-D3 lug tip,trial
+Operator,S90072.3,4.600,96.800,71.450,-Z,D2F-D3 lug tip,trial
+Operator,S9404.1,18.000,149.920,71.450,-Z,D2F-D3 lug tip,trial
+Operator,S9404.3,18.000,155.000,71.450,-Z,D2F-D3 lug tip,trial
+Operator,S9405.1,108.000,149.920,71.450,-Z,D2F-D3 lug tip,trial
+Operator,S9405.3,108.000,155.000,71.450,-Z,D2F-D3 lug tip,trial
+Operator,S9671.1,114.000,175.920,66.000,-X,D2F-D3 lug tip,trial
+Operator,S9671.3,114.000,181.000,66.000,-X,D2F-D3 lug tip,trial
+Operator,S9671.2,114.000,186.080,66.000,-X,D2F-D3 lug tip,trial
+Operator,S9673.1,114.000,175.920,78.000,-X,D2F-D3 lug tip,trial
+Operator,S9673.3,114.000,181.000,78.000,-X,D2F-D3 lug tip,trial
+Operator,S9673.2,114.000,186.080,78.000,-X,D2F-D3 lug tip,trial
+Operator,S9672.1,74.000,26.870,69.000,-Z,D2F-01 straight tail,trial
+Operator,S9672.3,74.000,31.950,69.000,-Z,D2F-01 straight tail,trial
+Operator,S9401.1,74.000,42.920,69.000,-Z,D2F-D3 lug tip,trial
+Operator,S9401.3,74.000,48.000,69.000,-Z,D2F-D3 lug tip,trial
+Operator,S9685.1,74.000,58.920,69.000,-Z,D2F-D3 lug tip,trial
+Operator,S9685.3,74.000,64.000,69.000,-Z,D2F-D3 lug tip,trial
+Operator,S9685.2,74.000,69.080,69.000,-Z,D2F-D3 lug tip,trial
+Operator,S9402.1,50.920,75.500,68.500,-Z,D2F-D3 lug tip,trial
+Operator,S9402.3,56.000,75.500,68.500,-Z,D2F-D3 lug tip,trial
+Operator,S9403.1,50.920,106.500,68.500,-Z,D2F-D3 lug tip,trial
+Operator,S9403.3,56.000,106.500,68.500,-Z,D2F-D3 lug tip,trial
+Operator,S9406.1,31.920,106.500,68.500,-Z,D2F-D3 lug tip,trial
+Operator,S9406.3,37.000,106.500,68.500,-Z,D2F-D3 lug tip,trial
+Operator,S9407.1,14.920,69.000,68.500,-Z,D2F-D3 lug tip,trial
+Operator,S9407.3,20.000,69.000,68.500,-Z,D2F-D3 lug tip,trial
+Operator,S9408.1,14.920,106.500,68.500,-Z,D2F-D3 lug tip,trial
+Operator,S9408.3,20.000,106.500,68.500,-Z,D2F-D3 lug tip,trial
+Trip,TS414.1,29.200,12.770,40.000,+Z,G410-ACFA integral tail OD1.57,trial
+Trip,TS414.2,29.200,9.630,40.000,+Z,G410-ACFA integral tail OD1.57,trial
+Trip,TS415.1,84.000,9.630,31.200,+X,G410-ACFA integral tail OD1.57,trial
+Trip,TS415.2,84.000,12.770,31.200,+X,G410-ACFA integral tail OD1.57,trial
+Trip,TS503.1,31.200,194.370,40.000,+Z,G410-ACFA integral tail OD1.57,trial
+Trip,TS503.2,31.200,191.230,40.000,+Z,G410-ACFA integral tail OD1.57,trial
+Trip,TS504.1,94.800,191.230,40.000,+Z,G410-ACFA integral tail OD1.57,trial
+Trip,TS504.2,94.800,194.370,40.000,+Z,G410-ACFA integral tail OD1.57,trial
+Trip,TS9410.1,12.700,43.000,73.070,+Y,G410-ACFA integral tail OD1.57,trial
+Trip,TS9410.2,12.700,43.000,69.930,+Y,G410-ACFA integral tail OD1.57,trial
+Trip,TS9411.1,63.300,43.000,69.930,+Y,G410-ACFA integral tail OD1.57,trial
+Trip,TS9411.2,63.300,43.000,73.070,+Y,G410-ACFA integral tail OD1.57,trial
+Trip,TS9413.1,11.000,113.000,9.430,+Y,G410-ACFA integral tail OD1.57,trial
+Trip,TS9413.2,11.000,113.000,12.570,+Y,G410-ACFA integral tail OD1.57,trial
+Trip,TS9414.1,105.070,107.800,41.000,-Z,G410-ACFA integral tail OD1.57,trial
+Trip,TS9414.2,101.930,107.800,41.000,-Z,G410-ACFA integral tail OD1.57,trial
+Trip,TS9415.1,26.000,132.430,78.900,+X,G410-ACFA integral tail OD1.57,trial
+Trip,TS9415.2,26.000,135.570,78.900,+X,G410-ACFA integral tail OD1.57,trial
+Resistor,R414.1,19.000,8.070,8.085,+Y,lug eye centre,trial
+Resistor,R414.2,19.000,8.070,53.915,+Y,lug eye centre,trial
+Resistor,R415.1,39.380,8.800,20.000,+Y,lug eye centre,trial
+Resistor,R415.2,106.620,8.800,20.000,+Y,lug eye centre,trial
+Resistor,R503.1,21.000,195.930,8.085,-Y,lug eye centre,trial
+Resistor,R503.2,21.000,195.930,53.915,-Y,lug eye centre,trial
+Resistor,R504.1,105.000,195.930,8.085,-Y,lug eye centre,trial
+Resistor,R504.2,105.000,195.930,53.915,-Y,lug eye centre,trial
+Fuse,FH501.1,24.000,59.500,67.000,+Y,insulated solder tab,trial
+Fuse,FH501.2,24.000,54.000,77.500,+Y,insulated solder tab,trial
+Fuse,FH1101.1,52.000,54.000,77.500,+Y,insulated solder tab,trial
+Fuse,FH1101.2,52.000,59.500,67.000,+Y,insulated solder tab,trial
+Stop,S9400.11,98.000,78.000,49.000,-Z,ZBE102 clamp entry,trial
+Stop,S9400.12,98.000,78.000,78.000,+Z,ZBE102 clamp entry,trial
+Stop,S9400.21,109.000,78.000,49.000,-Z,ZBE102 clamp entry,trial
+Stop,S9400.22,109.000,78.000,78.000,+Z,ZBE102 clamp entry,trial
+Fan,B1401.1,84.000,198.000,18.200,+X,AWG26 integral 320…350,trial
+Fan,B1401.2,84.000,198.000,19.600,+X,AWG26 integral 320…350,trial
+Fan,B1401.3,84.000,198.000,21.000,+X,AWG26 integral 320…350 isolate,trial
+Fan,B1401.4,84.000,198.000,22.400,+X,AWG26 integral 320…350 isolate,trial
+Inlet,RT1401.1,62.000,11.000,48.000,+Y,NTC integral lead,trial
+Inlet,RT1401.2,64.540,11.000,48.000,+Y,NTC integral lead,trial
