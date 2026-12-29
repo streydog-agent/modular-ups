@@ -5,7 +5,7 @@ from board import *
 # Height budgets in mm above the mounting surface including solder allowance.
 # 'Budget' means an envelope to verify at first article, not an MPN tolerance.
 DIMENSIONS = {
-    'C502': (58.8, 'APL90 A4121 p2. L max 54.3 plus 4.0 stand and 0.5 allowance'),
+    'C502': (61.4, 'APL90 A4121 p2. L2 max 56.9 plus 4.0 stand and 0.5 allowance'),
     'K501': (34., 'Omron G9EJH-1-P-E p3. Mounting budget'),
     'K402': (27., 'Omron G2R-1A-E. Mounting budget'),
     'U9652': (16., 'Cincon CQB50W8 p7. Standard case mounting budget'),
@@ -31,7 +31,7 @@ def allowance(ref, fp):
         return 1.4, 'TI 4222047/E. Height max 1.1 plus 0.3 allowance'
     budget = {
         'PHP0048C': 1.8, 'SOD-323_477L': 1.5, 'SOT-323_DS30206': 1.5,
-        'DRV0006A': 1.4, 'DWZ0008A': 3., 'CSS4J_4026_K_Q01': 2.5,
+        'DRV0006A': 1.4, 'DWZ0008A': 3., 'CSS4J_4026_K_Q01': 3.0,
         'WSK2512_T119': 1.5, 'WSK2512_T221': 1.5,
         'C_0603_1608Metric': 1.3, 'C_0805_2012Metric': 1.7,
         'C_1206_3216Metric': 2.2, 'C_1210_3225Metric': 3.1,

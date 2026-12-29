@@ -4,6 +4,7 @@ from board import *
 
 def install(d):
     harness(d)
+    pin_escape(d)
     for phase in (1, 2):
         dy = 39.*(phase-1)
         shunt = 'R59' + str(phase)
@@ -50,16 +51,23 @@ def install(d):
             name = f'R{phase_id}7{1+side}'
             n = d.n(name+'.2')
             x = 63 + 2*side
-            z = 63.4 + 1.2*side
-            v = point(z,38.70)
+            z = (62.75+1.05*side) if phase==1 else 63+side
+            v = point(z,38.6)
             d.via(n,*v)
-            d.track(n, B, .24, name+'.2', point(x,38.3), v)
-            lead = 63.75+.5*side
-            d.track(n, F, .24, v, point(lead,39.05), point(lead,40.25))
             if side:
-                d.track(n, F, .24, point(z,37.275), v)
+                d.track(n,B,.24,name+'.2',point(65,38.6-65+z),v)
+                d.track(n,F,.24,point(64.5,37.275),point(z,37.275+64.5-z),v)
             else:
-                d.track(n, F, .24, point(62.75,37.275), point(z,37.925), v)
+                if phase==1:
+                    d.track(n,B,.24,name+'.2',point(63.,37.7),point(z,37.95),v)
+                else:
+                    d.track(n,B,.24,name+'.2',v)
+                d.track(n,F,.24,point(z,37.275),v)
+            lead = 63.75+.5*side
+            if side and phase==1:
+                d.track(n,F,.24,v,point(z,38.85),point(lead,39.3),point(lead,40.25))
+            else:
+                d.track(n,F,.24,v,point(lead,38.6+lead-z),point(lead,40.25))
         # Two common-mode capacitor returns join on AGND only.
         d.track('AGND', F, .36, f'C{phase_id}22.2', f'C{phase_id}23.2')
         # The space between the pads is intentionally too small for a via.
@@ -90,3 +98,16 @@ def harness(d):
         d.track(n,F,.24,shunt,pts[0])
         d.track(n,I3,.24,*pts)
         d.track(n,F,.24,pts[-1],wire)
+
+
+def pin_escape(d):
+    d.via('BRKG',64.65,38.7)
+    d.via('BRKS',65.5,38.7)
+    d.via('VINX',64.925,50.15)
+    d.track('BRKG',F,.2,'U501.34',(64.75,38.8),(64.65,38.7))
+    d.track('BRKS',F,.2,'U501.33',(65.25,38.95),(65.5,38.7))
+    d.track('BRKG',B,.2,(64.65,38.7),(63.7,39.65),(62.325,39.65),'R524.1')
+    d.track('BRKS',B,.2,(65.5,38.7),(65.5,39.2),(64.5,40.2),(60.,40.2),(59.3,39.5),
+            (59.3,37.375),'R524.2','R522.1')
+    d.track('VINX',F,.22,'U501.4',(65.25,49.825),(64.925,50.15))
+    d.track('VINX',B,.22,(64.925,50.15),(65.425,49.65),'R570.1')

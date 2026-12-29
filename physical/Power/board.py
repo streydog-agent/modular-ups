@@ -88,13 +88,16 @@ def fresh(xml, *, artwork=True):
         if not extra:
             assert fp == c.findtext('footprint')
         lib, name = fp.split(':')
-        folder = HERE/'lands'/(lib+'.pretty') if artwork else source(fp).parent
+        folder = HERE/(lib+'.pretty') if artwork else source(fp).parent
         if fp not in cache:
             cache[fp] = pcb.FootprintLoad(str(folder), name)
         f = cache[fp].Duplicate()
         assert f, fp
         f.SetFPID(pcb.LIB_ID(lib, name))
         f.SetReference(ref)
+        if artwork and ref == 'C9654':
+            # Identical P5 radial land. Lower profile 25SEPF220M assembly.
+            f.Models()[0].m_Filename = '${KIPRJMOD}/Shapes/25SEPF220M.step'
         f.SetValue('M2.5 insulated' if extra else c.findtext('value'))
         f.SetPosition(pt(0, 0))
         f.Reference().SetVisible(False)
@@ -111,6 +114,9 @@ def fresh(xml, *, artwork=True):
             assert ('dnp' in props) == (ref in DNP), ref
             if 'dnp' in props:
                 flags |= pcb.FP_DNP | pcb.FP_EXCLUDE_FROM_POS_FILES
+                # Keep the exact library apertures and copper. The installed
+                # assembly omits paste as well as components on open links.
+                f.SetLocalSolderPasteMarginRatio(-.5)
             if 'exclude_from_bom' in props:
                 flags |= pcb.FP_EXCLUDE_FROM_BOM | pcb.FP_EXCLUDE_FROM_POS_FILES
             if POP[ref]['Population'] != 'FIT':
@@ -178,7 +184,12 @@ class Layout:
                  if g.GetLayer() in (pcb.F_CrtYd, pcb.B_CrtYd)]
         if not items:
             return bounds(f.GetBoundingBox(False, False))
-        return tuple((min if i<2 else max)(a[i] for a in items) for i in range(4))
+        if ref == 'D501':
+            assert f.GetOrientationDegrees()==180 and not f.IsFlipped()
+            x,y = xy(f.GetPosition())
+            # The formed horizontal tab extends beyond the stock courtyard.
+            items.append((x-7.74,y-22.05,x+2.66,y+.35))
+        return tuple(round((min if i<2 else max)(a[i] for a in items),6) for i in range(4))
 
     def track(self, net, layer, width, *pts):
         """Run an explicit trace. String endpoints identify physical pads."""
