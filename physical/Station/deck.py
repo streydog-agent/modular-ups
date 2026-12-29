@@ -16,9 +16,9 @@ RIGHT_PAD=(121.40,108.50)
 
 def post_screw(m,frame,ref,p,length,entered,source):
     """Recessed M2 screw from roof. Post is pierced on station Z."""
-    frame.drill(ref,'web',p,-Z,2.20,4.58)
+    frame.drill(ref,'web',p,-Z,3.0,4.484)
     m.add(ref,source+' • M2 flush',screw(2.,p-.04*Z,-length*Z,
-          flat=True,head=4.,hexsize=1.25),STEEL,SS,PURCHASE,
+          flat=True,head=4.,hexsize=1.30),STEEL,SS,PURCHASE,
           'DIN 7991 M2 x '+str(int(length)))
     return cs(2.,2.54,p-1.19*Z,-(entered+.01)*Z)
 
@@ -86,10 +86,10 @@ def forward(m,tray,lid,withdraw=0.,released=False):
     # Sleeves and shoulders bring this witness load to the tray.
     for i,yy in enumerate((68.,73.)):
         p=V(1.,yy,52.60)
-        tray.drill('Upper deck','wall',p,X,2.20,4.58)
+        tray.drill('Upper deck','wall',p,X,3.0,4.484)
         cuts.append(cs(2.,2.54,p+1.19*X,3.10*X))
         m.add('SupportFront'+str(i),'Inlet • left return M2',
-              screw(2.,p+.04*X,4.*X,flat=True,head=4.,hexsize=1.25),
+              screw(2.,p+.04*X,4.*X,flat=True,head=4.,hexsize=1.30),
               STEEL,SS,PURCHASE,'DIN 7991 M2 x 4')
     for i,(x,y) in enumerate(((10.5,69.90),(49.,69.90),(76.25,71.85))):
         cuts.append(post_screw(m,lid,'FrontRail'+str(i),V(x,y,TOP),5.,4.50,'Intake rail'))
@@ -108,9 +108,9 @@ def aft(m,lid,withdraw=0.,opened=False):
     for i,(x,y) in enumerate((LEFT_PAD,RIGHT_PAD)):
         # A permanently assembled support. The lid bears on a separate seat.
         p=V(x,y,85.10)
-        cuts.append(cs(2.2,4.58,p+.002*Z,-2.5*Z))
+        cuts.append(cs(2.2,4.484,p+.002*Z,-2.5*Z))
         m.add('TieRail'+str(i),'Inlet • carrier M2',
-              screw(2.,p-.04*Z,-8.*Z,flat=True,head=4.,hexsize=1.25),
+              screw(2.,p-.04*Z,-8.*Z,flat=True,head=4.,hexsize=1.30),
               STEEL,SS,PURCHASE,'DIN 7991 M2 x 8')
     for i,(x,y) in enumerate(((12.5,108.35),(70.60,108.35))):
         cuts.append(post_screw(m,lid,'AftRail'+str(i),V(x,y,TOP),5.,4.45,'Outlet rail'))

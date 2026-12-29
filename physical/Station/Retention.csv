@@ -1,0 +1,25 @@
+Seam,Bridge,Position,Socket,Tests,Engaged_mm,Captive_lift_mm,Worst_capture_margin_mm,Rejection_mm3,State
+INV to A,INVlock,FrontA,A,37,2.88,3.28,0.09,0.223383,HOLD
+INV to A,INVlock,FrontB,INV,37,2.88,3.28,0.09,0.223383,HOLD
+INV to A,Aguardrear,RearA,A,30,2.88,3.28,0.09,0.223383,HOLD
+INV to A,Aguardrear,RearB,INV,37,2.88,3.28,0.09,0.223383,HOLD
+B to A,stationlock,FrontA,A,37,2.88,3.28,0.09,0.223383,HOLD
+B to A,stationlock,FrontB,B,44,2.88,3.28,0.09,0.223383,HOLD
+B to A,stationlock,RearA,A,30,2.88,3.28,0.09,0.223383,HOLD
+B to A,stationlock,RearB,B,37,2.88,3.28,0.09,0.223383,HOLD
+B to Cap,Keylock,FrontA,Cap,30,2.88,3.28,0.09,0.223383,HOLD
+B to Cap,Keylock,FrontB,B,44,2.88,3.28,0.09,0.223383,HOLD
+B to Cap,Keylock,RearA,Cap,30,2.88,3.28,0.09,0.223383,HOLD
+B to Cap,Keylock,RearB,B,37,2.88,3.28,0.09,0.223383,HOLD
+Aguard to A,Aguardlock,FrontA,A,37,2.88,3.28,0.09,0.223383,HOLD
+Aguard to A,Aguardlock,FrontB,Aguard,37,2.88,3.28,0.09,0.223383,HOLD
+Aguard to A,Aguardrear,RearA,A,30,2.88,3.28,0.09,0.223383,HOLD
+Aguard to A,Aguardrear,RearB,Aguard,37,2.88,3.28,0.09,0.223383,HOLD
+INV to INVguard,INVlock,FrontA,INVguard,30,2.88,3.28,0.09,0.223383,HOLD
+INV to INVguard,INVlock,FrontB,INV,30,2.88,3.28,0.09,0.223383,HOLD
+INV to INVguard,INVrear,RearA,INVguard,30,2.88,3.28,0.09,0.223383,HOLD
+INV to INVguard,INVrear,RearB,INV,30,2.88,3.28,0.09,0.223383,HOLD
+Aguard to INVguard,Aguardlock,FrontA,INVguard,30,2.88,3.28,0.09,0.223383,HOLD
+Aguard to INVguard,Aguardlock,FrontB,Aguard,30,2.88,3.28,0.09,0.223383,HOLD
+Aguard to INVguard,INVrear,RearA,INVguard,30,2.88,3.28,0.09,0.223383,HOLD
+Aguard to INVguard,INVrear,RearB,Aguard,30,2.88,3.28,0.09,0.223383,HOLD

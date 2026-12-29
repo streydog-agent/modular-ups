@@ -51,43 +51,71 @@ def cell(x,x1,y,z,r,bevel):
     return prism([(x,y+a,z+c) for a,c in corners],X*(x1-x))
 
 
+PIVOT=V(5.60,5.0,0.)
+LAND=11.445
+PRELOAD=11.9338-LAND
+
+
+def clips(w,compression):
+    """OEM free profiles sampled in the wing mid-plane.
+
+    The loaded profile uses cantilever displacement at the edge of a
+    2.00 panel. Free length, insertion strain and seating need coupon data.
+    """
+    def arm(x):
+        u=max(0.,(x+11.21)/(11.21-3.42))
+        return compression*(u*u*(3.-u)/2. if u<1. else 1.+1.5*(u-1.))
+    def upper(x):
+        return 2.5088+(x+3.42)*.10510
+    control=(-9.50,-7.9644,-7.,-6.,-5.42,-5.,-4.50,-4.,-3.42)
+    profile=[(-11.59,-.02),(-11.21,.38),(-11.21,1.3478),(-10.8697,1.7258)]
+    profile.extend((x,upper(x)) for x in control)
+    profile.extend(((-2.9753,2.5555),(-2.806,2.8162),(-3.0671,3.620),
+                    (-2.3633,3.620),(.624,2.4074),(.5697,2.0231)))
+    profile.extend((x,upper(x)-.905) for x in reversed(control[1:]))
+    profile.append((-7.9054,-.02))
+    return [prism([(x,-1.78,s*(w+h-arm(x))) for x,h in profile],3.56*Y)
+            for s in (-1.,1.)]
+
+
+def catch(release=0.):
+    """Registered 43025 paddle and hook. Deflection by effective hinge."""
+    profile=[(-2.14,4.98),(-1.14,3.98),(.12,3.98),(.12,5.08),
+             (9.42,5.08),(9.42,6.70),(8.42,6.70),(7.40,5.68),(-2.14,5.68)]
+    hook=prism([(x,y,-1.93) for x,y in profile],3.86*Z)
+    side=[(.08,3.98),(5.15,3.98),(5.35,4.18),(9.42,4.18),(9.42,5.20),(.08,5.20)]
+    hook=union(hook,*[prism([(x,y,k) for x,y in side],1.105*Z) for k in (-1.93,.825)])
+    if release:
+        hook.rotate(PIVOT,Z,-release)
+    return hook
+
+
 @lru_cache(None)
-def microfit(n,plug,release=0.):
+def microfit(n,plug,release=0.,compression=PRELOAD):
     """X+ view with latch at +Y, 43025 circuit 1 at low Y and Z."""
     w=1.925+1.5*(n-1)
     pitch=[(1.5*(2*j-1),3*i-1.5*(n-1)) for j in (0,1) for i in range(n)]
     if plug:
-        # Shoulders at -5.42, snap lugs outside the panel. 22.89 x 4.06 throat.
         half=block(-MF_PLUG,-3.425,-w,3.09,3.425,w)
-        ledges=[block(-MF_PLUG,-4.14,s*(w-1),-5.42,4.14,s*(w+.64))
-                for s in (-1,1)]
-        clips=[]
-        for s in (-1,1):
-            # Slender resilient panel catch, cantilevered from the plug back.
-            shape=[(-11.35,w-.05),(-11.35,w+1.36),(-3.02,w+1.96),(-3.28,w+3.05),
-                   (-2.75,w+3.05),(.72,w+1.78),(.73,w+1.52),
-                   (-10.38,w+.57),(-10.38,w-.05)]
-            clips.append(prism([(x,-1.78,s*z) for x,z in shape],3.56*Y))
-        detent=prism([(.14,3.4,-.7),(.14,4.81,-.7),(.83,4.81,-.7),
-                      (3.09,3.425,-.7),(3.09,3.4,-.7)],1.4*Z)
-        body=union(half,*ledges,*clips,detent)
+        ledges=[block(-MF_PLUG,k*1.90,-w-.70,-5.42,k*4.125,w+.70) for k in (1,-1)]
+        detent=prism([(-.36,3.40,-.70),(.14,3.925,-.70),(.14,4.825,-.70),
+                      (.89,4.825,-.70),(2.56,3.40,-.70)],1.40*Z)
+        body=union(half,*ledges,*clips(w,compression),detent)
         cuts=[]
         for y,z in pitch:
-            cuts.extend((cell(-3.14,3.2,y,z,1.36,.54),
-                         block(-13.95,y-1.03,z-1.03,-3.12,y+1.03,z+1.03)))
+            cuts.extend((cell(-3.14,3.2,y,z,1.255,.50),
+                         block(-13.95,y-1.16,z-1.16,-7.37,y+1.16,z+1.16),
+                         block(-7.40,y-.82,z-.82,-3.12,y+.82,z+.82)))
     else:
-        half=block(3.17,-3.425,-w,MF_SOCKET,3.425,w)
-        rib=block(3.25,-3.86,-w+.65,9.72,-3.35,-w+1.95)
-        rear=block(10.3,-4.14,-w,MF_SOCKET,4.14,w)
-        pins=[cell(MF_SOCKET-14.,3.27,y,z,1.215,.50) for y,z in pitch]
-        # Free tab bent back from its fulcrum, release ramps against its rear.
-        hook=prism([(-.33,4.20,-1.7),(-.33,5.00,-1.7),(10.26,5.0,-1.7),
-                    (10.96,5.78,-1.7),(10.96,6.42,-1.7),(9.74,6.42,-1.7),
-                    (9.,5.68,-1.7),(-1.22,5.68,-1.7),(-1.22,4.20,-1.7)],3.4*Z)
-        if release:
-            hook.rotate(V(4.20,5.,0.),Z,-release)
-        post=block(3.9,3.3,-1.7,4.53,5.09,1.7)
-        body=union(half,rib,rear,hook,post,*pins)
+        half=block(3.32,-3.43,-w,MF_SOCKET,3.42,w)
+        rib=block(3.32,-3.86,-w+.65,9.95,-3.35,-w+1.95)
+        rear=bore(block(9.95,-4.13,-w,MF_SOCKET,4.13,w),
+                  block(9.90,3.42,-2.64,11.,4.20,2.64))
+        pins=[cell(MF_SOCKET-14.,3.40,y,z,1.20,.50) for y,z in pitch]
+        post=union(*[block(4.42,3.35,k,5.30,5.05,k+1.0) for k in (-1.90,.90)])
+        body=union(half,rib,rear,catch(release),post,*pins)
+        # The supplier STEP fills each socket from X-2.03 through 9.97.
+        # Expose the receiving box, using the purchased contact drawing.
         cuts=[block(-3.35,y-.92,z-.92,11.2,y+.92,z+.92) for y,z in pitch]
     return bore(body,*cuts)
 
@@ -98,7 +126,8 @@ def microcontact(plug):
     # leave the pin end 2 mm and socket end 0.76 mm behind their moulded faces.
     if plug:
         blade=block(-5.1,-.345,-.345,1.09,.345,.345)
-        crimp=block(-11.31,-.99,-.99,-5.,.99,.99)
+        crimp=union(block(-11.31,-.99,-.99,-7.47,.99,.99),
+                    block(-7.48,-.75,-.75,-5.,.75,.75))
         return bore(union(crimp,blade),cyl(1.86,(-11.4,0,0),1.58*X),
                     cyl(1.03,(-10.,0,0),4.5*X))
     tube=block(-2.27,-.56,-.675,4.55,.56,.675)

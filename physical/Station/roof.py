@@ -14,6 +14,37 @@ PRESS='S9672'
 RESET='S9401'
 POM='PEEK'
 PILOT_HEAD='F1AD2C'
+# Spring seat Z, mean diameter, wire diameter, active turns, uninstalled length.
+# Plain ends in captive machined grooves. No conductive path to switch terminals.
+SPRINGS={PRESS:(82.25,5.80,.24,4.50,4.00),RESET:(81.25,5.70,.15,2.50,5.40)}
+
+
+def assist(ref,x,y,plane):
+    low,d,wire,n,free=SPRINGS[ref]
+    rise=plane-low-wire
+    assert free>plane-low and rise/n>wire
+    # Break at quadrants. Long single-patch coils are exceptionally slow in
+    # OCCT self-interference analysis and are less stable after STEP exchange.
+    count=int(n*4)
+    base=Part.makeHelix(rise/n,rise/count,d/2).Edges[0]
+    axis=[]
+    for i in range(count):
+        e=base.copy()
+        e.rotate(O,Z,90.*i)
+        e.translate(i*rise/count*Z)
+        axis.append(e)
+    path=Part.Wire(axis)
+    start=path.Edges[0]
+    section=Part.Wire([Part.makeCircle(wire/2,start.valueAt(start.FirstParameter),
+                                      start.tangentAt(start.FirstParameter))])
+    spring=path.makePipeShell([section],True,True)
+    # Ends finish on the nominal contact planes. Adjust only the sub-micron
+    # cylinder-tangent correction for the pitch of the first and last turns.
+    lo,hi=bounds(spring)[2::3]
+    scale=(plane-low)/(hi-lo)
+    assert .9995<scale<1.0005
+    spring.scale(scale)
+    return shift(spring,V(x,y,low-lo*scale))
 
 
 def hood():
@@ -31,6 +62,8 @@ def hood():
     l.window(roundrect(24.40,70.95,84.9,19.45,36.30,1.65,.62))
     # Insulated tool approaches the release pad along -W.
     l.window(roundrect(67.60,85.8,84.9,8.80,6.60,1.65,1.25))
+    # Tool enters only after the long seam lock has been removed.
+    l.window(roundrect(7.90,153.05,84.9,2.35,2.80,1.65,.25))
     return l
 
 
@@ -46,8 +79,8 @@ def push(m,lid,ref,cuts,engaged):
     stroke=FREE[ref]-OP[ref]
     shoulder=84.9 if start else 84.7
     key='Start' if start else 'Reset'
-    # No retained spring inferred. The switch must return this low-mass piston.
-    # The lower flange is swaged at a measured free setting.
+    # An independent spring under each hat assists the switch return. The
+    # stop is the outer land. Set the piston against the measured switch.
     stop=shoulder-stroke
     guide=80.4 if start else 80.95
     lower=free_z+.45
@@ -64,6 +97,10 @@ def push(m,lid,ref,cuts,engaged):
           role='momentary',note='Set after measuring operating height. Lock cap on stem.')
     m.add(key+'Hat',key+' • push cap',button,GREEN if start else ACCENT,POM,TURN,
           'ST-'+key+'-cap',role='momentary')
+    m.add(key+'Spring',key+' • return assist',assist(ref,x,y,face.z),STEEL,
+          '302 spring','wind','ST-'+key+'-spring',role='momentary')
+    low=SPRINGS[ref][0]
+    cuts.append(ring(6.85,4.65,V(x,y,low),(stop-low+.01)*Z))
     cuts.extend([cyl(4.00,(x,y,guide-.2),(BELOW-guide+.40)*Z),
                  cyl(5.85,(x,y,74.),(lower-74.)*Z),
                  cyl(8.50,(x,y,stop),(BELOW-stop+.3)*Z)])
@@ -112,10 +149,10 @@ def mount(m,lid,pilot=False,pressed=()):
     token(m,lid,cuts,pilot)
     for i,(x,y) in enumerate(((69.10,29.80),(78.90,39.5),(69.10,57.0),(78.90,57.0))):
         p=V(x,y,TOP)
-        lid.drill('Control cassette','web',p,-Z,2.20,4.58)
+        lid.drill('Control cassette','web',p,-Z,3.0,4.484)
         cuts.append(cs(2.,2.54,p-1.19*Z,-5.*Z))
         m.add('CtrlCap'+str(i),'Upper controls • M2 flush',
-              screw(2.,p-.04*Z,-5.*Z,flat=True,head=4.,hexsize=1.25),
+              screw(2.,p-.04*Z,-5.*Z,flat=True,head=4.,hexsize=1.30),
               STEEL,SS,PURCHASE,'DIN 7991 M2 x 5')
     housing=bore(body,*cuts)
     m.add('Controls','START, RESET and S02 pilot • carrier',housing,SHELL,GF,CUT,'ST-Controls')

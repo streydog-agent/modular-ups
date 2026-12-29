@@ -5,6 +5,7 @@ from thermal import thermal_sensor,band
 from sheet import Plate,Metal
 from solid import *
 from structure import AL6
+from jackets import WIRE
 import schurter
 
 
@@ -108,9 +109,9 @@ def face():
         for sign in (-1,1):
             # Front access with the annular dielectric ferrule still off.
             pt=V(x,9.5,MATE_Z+11.25*sign)
-            plate.drill('Insulating standoff',-x,pt.z,1.84,3.62)
+            plate.drill('Insulating standoff',-x,pt.z,1.84,3.484)
             m.add('PodBolt'+str(i)+str(sign+1),'Bell support • M1.6',
-                  screw(1.6,pt+.04*Y,5.*Y,flat=True,head=3.0,hexsize=1.),
+                  screw(1.6,pt+.04*Y,5.*Y,flat=True,head=3.0,hexsize=.9),
                   TIN,SS,PURCHASE,'M1.6 x 5 d3.0')
         m.add('Bezel'+str(i),'Bay '+str(i+1)+' • insulating ferrule',surround,
               SKIRT,GF,TURN,'ST-FEC-rim',note='Retain insulating rim with panel bond.')
@@ -121,7 +122,7 @@ def face():
                                   (2.10,11.40,85.30)],7.4*Y))
         for j,z in enumerate((65.5,80.)):
             p=V(x,9.5,z)
-            plate.drill('Bridge M2.5',-x,z,2.75,5.60)
+            plate.drill('Bridge M2.5',-x,z,2.75,5.504)
             post=bore(post,cyl(2.5,p+1.96*Y,5.40*Y))
             m.add('FaceBolt'+str(i)+str(j),'Panel • M2.5 flush',
                   screw(2.5,p+.05*Y,6.*Y,flat=True,head=5.,hexsize=1.50),
@@ -153,10 +154,11 @@ def bay(m,ref,x):
     ports=[cyl(14.85,(x,43.95,MATE_Z),1.80*Y),
            block(x-7.3,45.6,62.85,x+7.3,62.3,80.9),
            block(x-4.1,44.,76.,x+4.1,45.85,79.8)]
-    for i,z in enumerate((67.,77.5)):
+    # Lower jacket clears the underside lap. Both metal tag axes stay fixed.
+    for i,z in enumerate((65.55,77.5)):
         ports.append(cyl(3.90,(x,62.1,z),2.1*Y))
         m.add(ref+'Sleeve'+str(i),'Tag • split silicone gland',
-              ring(3.90,3.1,V(x,62.2,z),1.50*Y),ACCENT,'silicone V-0',
+              ring(3.90,WIRE[14],V(x,62.2,z),1.50*Y),ACCENT,'silicone V-0',
               'mould','ST-FEC-grommet')
     # Running relief for the two case-switch wires leaving along Y.
     for z in (MATE_Z-1.57,MATE_Z+1.57):
@@ -194,23 +196,23 @@ def support(m,front,lid=None):
     # the high side return wires exposed to the removable top only.
     post.shape=union(post.shape,block(73.,2.2,40.,79.40,18.6,57.20))
     for i,z in enumerate((43.5,52.5)):
-        front.punch('Face M2',76.2,z,2.2,4.58)
+        front.punch('Face M2',76.2,z,2.25,4.484)
         post.shape=bore(post.shape,cyl(2.,(76.2,2.19,z),5.10*Y))
         m.add('FaceStair'+str(i),'Front • stanchion M2',
-              screw(2.,V(76.2,.74,z),6.*Y,flat=True,head=4.,hexsize=1.25),
+              screw(2.,V(76.2,.74,z),6.*Y,flat=True,head=4.,hexsize=1.30),
               STEEL,SS,PURCHASE,'DIN 7991 M2 x 6')
     if lid is not None:
         for i,z in enumerate((60.5,73.)):
             p=V(1.,15.,z)
-            lid.drill('Panel side','wall',p,X,2.2,4.58)
+            lid.drill('Panel side','wall',p,X,3.0,4.484)
             post=m.items['FEC_Post0']
             post.shape=bore(post.shape,cs(2.,2.54,p+1.19*X,5.80*X))
             m.add('PanelMount'+str(i),'Left • stanchion M2',
-                  screw(2.,p+.04*X,6.*X,flat=True,head=4.,hexsize=1.25),
+                  screw(2.,p+.04*X,6.*X,flat=True,head=4.,hexsize=1.30),
                   STEEL,SS,PURCHASE,'DIN 7991 M2 x 6')
-        lid.drill('Panel roof','web',(76.2,15.,86.3),-Z,2.2,4.58)
+        lid.drill('Panel roof','web',(76.2,15.,86.3),-Z,3.0,4.484)
         post=m.items['FEC_Post1']
         post.shape=bore(post.shape,cs(2.,2.54,(76.2,15.,85.11),-4.95*Z))
         m.add('PanelRoof','Top • stanchion M2',
-              screw(2.,V(76.2,15.,86.26),-5.*Z,flat=True,head=4.,hexsize=1.25),
+              screw(2.,V(76.2,15.,86.26),-5.*Z,flat=True,head=4.,hexsize=1.30),
               STEEL,SS,PURCHASE,'DIN 7991 M2 x 5')

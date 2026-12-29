@@ -17,6 +17,10 @@ def sources():
         yield 'Frozen field circuit',INTERCONNECT/(k+'.csv')
     yield 'Dock registration',PHYSICAL/'Load'/'Exchange'/'Poses.csv'
     yield 'Candidate wire data',PHYSICAL/'Load'/'Sources.csv'
+    for name in ('Wire.csv','Trial.csv','Shoulders.csv','Transfer.csv',
+                 'Exchange/Parts.csv','Exchange/Envelopes.csv'):
+        yield 'Installed harness',PHYSICAL/'Harness'/name
+    yield 'Support contact',PHYSICAL/'Case'/'Lands.csv'
     for f in sorted(HERE.glob('*.py')):
         yield 'Station source',f
     yield 'Station source',HERE/'run.sh'

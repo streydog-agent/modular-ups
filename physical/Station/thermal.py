@@ -162,9 +162,9 @@ def resistor(m,plate,ref):
         m.add(ref+'Hood'+str(i+1),ref+' • eye boot '+str(i+1),orient(cap,*basis),
               SKIRT,SIL,'mould','ST-Flex-Eye')
         point=p+u*(s*a/2)+v*(s*b/2)
-        plate.punch(ref,point.x,point.z,2.25,4.6)
+        plate.punch(ref,point.x,point.z,2.25,4.484)
         length=5.45 if ref=='R415' else 5.10
-        bolt=screw(2.,point-1.46*w,length*w,flat=True,head=4.,hexsize=1.25)
+        bolt=screw(2.,point-1.46*w,length*w,flat=True,head=4.,hexsize=1.30)
         m.add(ref+'Bolt'+str(i+1),ref+' • shortened M2 screw',bolt,
               STEEL,SS,PURCHASE,'M2 x '+str(length)+' trim')
         nut=block(s*a/2-2.,s*b/2-2.,h,s*a/2+2.,s*b/2+2.,h+1.50)
@@ -189,8 +189,26 @@ def monitor(m,ref,edge,depth,points,bed):
           note='2.20 x .15 formed. Verify clamp force and lap seam heat.')
 
 
+def wall_bridge(m):
+    """Internal U shoe. Remove two flush screws to lift the wired cassette."""
+    from structure import YOKE
+    thermal_sensor(m,'TS9413',.25)
+    # 2.20 blade captive between the shoe fences. The relief under the crown
+    # permits a metered compliant shim. Symmetric outer lands sit on the skin.
+    profile=[(116.,33.9),(119.65,33.9),(119.65,34.1),(117.55,35.7),
+             (117.55,43.3),(119.65,44.9),(119.65,45.1),(116.,45.1)]
+    blade=prism([(x,108.90,z) for x,z in profile],2.20*Y)
+    ends=[block(116.,107.40,z-2.30,122.5,112.60,z+2.30) for z in YOKE]
+    yoke=bore(union(blade,*ends),*[cyl(2.,(115.9,110.,z),6.7*X) for z in YOKE])
+    m.add('TS9413Yoke','TS9413 • twin foot pressure bridge',yoke,SKIRT,
+          'PEEK-GF30',CUT,'ST-Edge-Yoke')
+    m.add('TS9413Spring','TS9413 • selected pressure shim',
+          block(117.55,108.9,38.85,117.90,111.1,40.15),ACCENT,
+          SIL,LASER,'ST-Edge-Shim',note='0.35 installed. Grade under instrumented load.')
+
+
 def auxiliaries(m):
-    monitor(m,'TS9413',6.,2.825,[(6.,1.35),(1.05,4.425)],.25)
+    wall_bridge(m)
     monitor(m,'TS9415',5.90,11.00,[(5.90,2.50),(1.05,4.425)],.20)
     m.add('TS9415Strip','P2 • bearing pad',block(10.6,128.95,64.975,13.4,138.60,65.10),
           ACCENT,SIL,LASER,'ST-P2-film',note='Match thickness to strap before setting tension.')

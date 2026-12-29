@@ -3,6 +3,7 @@ from math import sin,cos,radians
 from sheet import Plate,Metal
 from solid import *
 from structure import AL6
+from jackets import FAN
 
 
 class End(Plate):
@@ -42,10 +43,10 @@ class End(Plate):
             rows=(9.,32.) if low else ((10.,51.) if self.front else (10.,49.,78.))
             for i,z in enumerate(rows):
                 p=V(x,self.y,z)
-                self.punch(key+' Post',x,z,2.2,4.58)
+                self.punch(key+' Post',x,z,2.25,4.484)
                 post=bore(post,cyl(2.,p+1.4*s*Y,5.4*s*Y))
                 m.add(key+'Face'+str(i),key+' • face M2',
-                      screw(2.,p+.04*s*Y,6.*s*Y,flat=True,head=4.,hexsize=1.25),
+                      screw(2.,p+.04*s*Y,6.*s*Y,flat=True,head=4.,hexsize=1.30),
                       STEEL,SS,PURCHASE,'DIN 7991 M2 x 6')
             rows=(16.,25.) if low else ((19.,42.) if self.front else (19.,42.,68.))
             side=1 if j==0 else -1
@@ -54,10 +55,10 @@ class End(Plate):
                 frame=tray if z<56.8 else lid
                 if frame is None:
                     continue
-                frame.drill(key+' side','wall',p,side*X,2.2,4.58)
+                frame.drill(key+' side','wall',p,side*X,3.,4.484)
                 post=bore(post,cs(2.,2.54,p+1.19*side*X,4.7*side*X))
                 m.add(key+'Side'+str(i),key+' • side M2',
-                      screw(2.,p+.04*side*X,5.*side*X,flat=True,head=4.,hexsize=1.25),
+                      screw(2.,p+.04*side*X,5.*side*X,flat=True,head=4.,hexsize=1.30),
                       STEEL,SS,PURCHASE,'DIN 7991 M2 x 5')
             m.add(key+'Post',key+' • edge rail',post,AL,AL6,CUT,'ST-'+key+'Post')
     def inlet(self):
@@ -78,7 +79,7 @@ class End(Plate):
             self.slot(64.-span,64.+span,27.+z,3.90)
         m.merge(blower(),basis=(V(64.,201.8,27.),X,Z,-Y))
         for i,(a,b) in enumerate(((-16.,-16.),(16.,16.),(16.,-16.),(-16.,16.))):
-            self.punch('Fan',64.+a,27.+b,3.5,6.10)
+            self.punch('Fan',64.+a,27.+b,3.5,5.984)
 
 
 def vane():
@@ -145,6 +146,8 @@ def probe(m):
     # 3.8 x 6.0 x 3.0 maximum with the vendor tail pitch. The wire owner
     # starts at the shoulder and accounts for retained length to a splice.
     n=roundrect(61.37,5.,46.5,3.80,6.,3.,1.35)
+    # At both off-centre exits the corner radius alone would leave .063825.
+    n=union(n,*[cyl(.82,(x,9.9,48.),1.1*Y) for x in (62.,64.54)])
     m.add('RT1401','Inlet • insulated 10k NTC',n,BLACK,'epoxy',PURCHASE,
           'NTCLE100E3103JB0',origin='Vishay 29049 p2')
     fork=[]
@@ -175,18 +178,18 @@ def probe(m):
 def fan_relief(m,plate):
     core=block(85.,194.50,12.8,90.,201.80,27.65)
     # A common flat pressure land avoids 0.10 webs between four grooves.
-    grooves=[block(84.8,197.35,17.55,90.2,198.65,23.05)]
+    grooves=[block(84.8,198.-FAN/2,17.55,90.2,198.+FAN/2,23.05)]
     split=block(84.5,194.4,12.5,90.5,198.,28.)
     frame=bore(core,*grooves)
     a=frame.common(split)
     b=bore(frame,split)
     for i,z in enumerate((15.25,25.20)):
         p=V(87.5,203.3,z)
-        plate.punch('Fan exit M2',87.5,z,2.20,4.58)
+        plate.punch('Fan exit M2',87.5,z,2.25,4.484)
         a=bore(a,cyl(2.,p-5.2*Y,-3.8*Y))
         b=bore(b,cyl(2.25,p-1.4*Y,-4.*Y))
         m.add('FanClipBolt'+str(i),'Fan • relief M2',
-              screw(2.,p-.04*Y,-8.*Y,flat=True,head=4.,hexsize=1.25),
+              screw(2.,p-.04*Y,-8.*Y,flat=True,head=4.,hexsize=1.30),
               STEEL,SS,PURCHASE,'DIN 7991 M2 x 8')
     m.add('FanClipA','Blower • compressible pressure jaw',a,SKIRT,GF,CUT,'ST-Fan-a')
     m.add('FanClipB','Blower • lead support',b,ACCENT,'silicone V-0','mould','ST-Fan-b',

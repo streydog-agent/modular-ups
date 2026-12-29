@@ -14,7 +14,7 @@ Item,Unit,Scheduled,Mechanical_basis,Matched,Owners,Instances,Note,State
 43031-0002,ea,36,geometry,36,Station,Station/B_JB9105_C1 | Station/B_JB9105_C2 | Station/B_JB9105_C3 | Station/B_JB9105_C4 | Station/B_JB9105_C7 | Station/B_JB9105_C8 | Station/B_JB9105_C11 | Station/B_JB9105_C12 | Plug/J110_C4 | Plug/J110_C5 | Plug/J110_C9 | Plug/J110_C10,,HOLD
 9GA0412P6G001,ea,3,geometry,3,Station,Station/B1401,,HOLD
 C3-BOOT-6,ea,3,assembly,3,Station,Plug/Shell,Count a matched inlet and removable boot per station,HOLD
-C3-CAM-ADJ,ea,6,open,0,Station,,RoleStand with fixed switch pins only. Add two independent stop settings per station,HOLD
+C3-CAM-ADJ,ea,6,assembly,6,Station,EndRole/S9671Grade | EndRole/S9673Grade | VacantRole/S9671Grade | VacantRole/S9673Grade,Captive stop and matched disc by installed switch. Keep both calibrated positions independent,HOLD
 C3-CAM-K,ea,2,assembly,2,Station,Cap/Cam1Stud | Cap/Cam2Stud,"Cams include bushing, tip and locknut",HOLD
 C3-CLIP-N,ea,3,assigned,0,Harness,,Return jaw and grip,HOLD
 C3-CLIP-P,ea,3,assigned,0,Harness,,Fused positive jaw and grip,HOLD

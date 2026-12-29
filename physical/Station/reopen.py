@@ -20,8 +20,11 @@ def metric(row,s):
 
 def compare(doc):
     ledger={}
-    for file in ('StationParts.csv','Parts.csv'):
-        for r in read(HERE/'Exchange'/file):
+    harness=PHYSICAL/'Harness'/'Exchange'
+    assert doc.Part_Harness.SourceSHA256==hashlib.sha256((harness/'Harness.step.gz').read_bytes()).hexdigest()
+    assert doc.Part_Harness.getGlobalPlacement().isIdentity()
+    for file in (HERE/'Exchange'/'StationParts.csv',HERE/'Exchange'/'Parts.csv',harness/'Parts.csv'):
+        for r in read(file):
             k=r['Assembly'],r['Instance']
             assert k not in ledger
             ledger[k]=r
@@ -39,14 +42,12 @@ def compare(doc):
         assert k not in locations,k
         locations[k]=o
         s=o.Shape
-        if k[0]!='Space':
-            row=ledger.pop(k)
-            metric(row,s)
-            assert o.StockCode==row['Part'] and o.MotionRole==row['Motion']
-        else:
-            assert o.MotionRole=='exclusion' and s.isValid(),k
+        row=ledger.pop(k)
+        metric(row,s)
+        assert o.StockCode==row['Part'] and o.MotionRole==row.get('Motion','')
         stats[k[0]].append(s)
     assert not ledger,list(ledger)[:10]
+    assert len(stats['Harness'])==635
     assert set(cards)==set(DEFAULT)
     for name,feature in cards.items():
         print('Readback',name,flush=True)
@@ -64,7 +65,7 @@ def compare(doc):
     w.writerow(('Assembly','Objects','Solids','Volume_mm3','X0','Y0','Z0','X1','Y1','Z1','Kind','State'))
     for name,shapes in sorted(stats.items()):
         shape=combine(*shapes)
-        kind='exclusion' if name=='Space' else 'PCB' if name in cards else 'solid'
+        kind='installed loom' if name=='Harness' else 'PCB' if name in cards else 'solid'
         w.writerow((name,len(shapes),len(shape.Solids),round(shape.Volume,3),
                     *[round(x,4)+0. for x in bounds(shape)],kind,HOLD))
     return locations,result.getvalue()
@@ -84,10 +85,10 @@ def review(doc,items):
             assert o is not None,group
             assert o.Visibility==state,(group,o.Visibility,state)
     # Serialized, cold, guarded single station. Switch in both directions.
-    cold=('Part_InletGuard','Part_Aguard','Part_Member','Part_Keylock','Part_Cap','Part_Disengaged','Boards','Roof')
-    warm=('BatteryLead','Part_INV','Part_Pilot','Part_stationlock','Part_Engaged','Part_Space')
+    cold=('Part_InletGuard','Part_Aguard','Part_Member','Part_Keylock','Part_Cap','Part_Disengaged','Boards','Roof','Part_Harness')
+    warm=('BatteryLead','Part_INV','Part_Pilot','Part_stationlock','Part_Engaged')
     visible(cold,warm)
-    change(BootSeated=1,Docked=1,PilotFitted=1,KeyFitted=0,ShowWires=1,ShowHood=0,ShowPCB=0)
+    change(BootSeated=1,Docked=1,PilotFitted=1,KeyFitted=0,ShowWires=0,ShowHood=0,ShowPCB=0)
     visible(warm,cold)
     home=doc.BatteryLead.Placement
     same(home.Base,boot.BASIS[0])
@@ -96,7 +97,7 @@ def review(doc,items):
     change(BootSeated=0,ShowParked=1)
     visible(('BatteryLead','Part_LeadGuard','Part_InletGuard'),('Part_Engaged',))
     same(doc.BatteryLead.Placement.Base,V(206.,0.,27.))
-    change(BootSeated=0,Docked=0,PilotFitted=0,KeyFitted=1,ShowParked=0,ShowWires=0,
+    change(BootSeated=0,Docked=0,PilotFitted=0,KeyFitted=1,ShowParked=0,ShowWires=1,
            ShowHood=1,ShowPCB=1,DoorAngle='162.50 deg',LeftDraw='102 mm',RightDraw='37 mm')
     visible(cold,warm)
     p=service.HINGE
@@ -141,7 +142,7 @@ def run(save=False):
     if save:
         READBACK.write_text(table)
     assert READBACK.read_text()==table
-    print('Confirmed',len(items),'indexed mechanical objects and gauges, plus both exact PCBs',flush=True)
+    print('Confirmed',len(items),'indexed mechanical and loom objects, plus both exact PCBs',flush=True)
 
 
 if __name__=='__main__':

@@ -26,7 +26,9 @@ def verify_key():
     for i,ref in enumerate(('S9671','S9673')):
         tip=station.items['Cam'+str(i+1)+'Tip'].shape
         button=r.items[ref+'_act'].shape
-        assert abs(tip.distToShape(button)[0])<1.e-5
+        for left,right in ((tip,r.items[ref+'Stop'].shape),
+                           (button,r.items[ref+'Grade'].shape)):
+            assert abs(left.distToShape(right)[0])<1.e-5
     # The resistor terminations are contained by the separate metal spine.
     assert all(p.shape.isValid() for p in k.items.values())
     print('Four leads, four crimps, two independent role plungers. HOLD',flush=True)

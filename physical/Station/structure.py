@@ -1,5 +1,5 @@
 """Lower tray, positive location and force paths for both circuit boards."""
-from datums import BOLTS, RIGHT_BOLTS, PHYSICAL, INTERCONNECT, read
+from datums import STUDS, STUD_Z, PHYSICAL, INTERCONNECT, read
 from solid import *
 from sheet import Channel
 
@@ -8,6 +8,7 @@ POSTS=((22.,24.),(22.,176.),(114.,24.),(114.,176.))
 SEAT='polyimide laminate'
 AL6='6061-T6'
 PPS='PPS-GF40'
+YOKE=(31.80,47.20)
 
 
 def tray():
@@ -16,14 +17,11 @@ def tray():
     c.span(2.4,41.3,1.,125.,56.2,36.9)
     c.span(41.3,77.,1.,125.,56.2,56.2)
     c.span(77.,78.5,1.,125.,54.7,54.7)
-    # Trim 3.20 from the B return locally for the second stop block.
-    # Cut the relief from the web edge, leaving the return bend continuous.
-    c.span(78.50,84.25,1.,125.,58.9,58.9,(8.2,5.0))
-    c.span(84.25,142.5,1.,125.,58.9,58.9,(8.2,7.8))
-    # One interrupted return adjacent to the 43020 release window. The
-    # opposite side stays interrupted so either fixture works with one blank.
+    # The open U allows the board cassette to enter vertically. Rail feet
+    # mount through these walls. Keep the 43020 release window on both sides.
+    c.span(78.50,142.5,1.,125.,58.2,58.2)
     c.span(142.5,152.5,1.,125.,54.7,54.7)
-    c.span(152.5,168.5,1.,125.,58.9,58.9,(8.2,7.8))
+    c.span(152.5,168.5,1.,125.,58.2,58.2)
     c.span(168.5,170.,1.,125.,54.7,54.7)
     c.span(170.,201.6,1.,125.,56.2,56.2)
     return c
@@ -41,15 +39,14 @@ def seat_threads(m,c):
 
 
 def rail_hardware(m,c):
-    for x in (6.35,119.65):
-        for y in (BOLTS if x<63. else RIGHT_BOLTS):
+    for x,axis in ((1.,X),(125.,-X)):
+        for y in STUDS:
             k='Clamp'+('L' if x<63 else 'R')+str(y).replace('.','_')
-            c.drill(k,'flange',(x,y,59.5),-Z,2.8,post=True)
-            # Long driver from below, before liner and card stack.
-            c.drill(k+' hex access','web',(x,y,.6),Z,3.5,post=True)
-            m.add(k,'Carrier • low head M2.5',
-                  screw(2.5,V(x,y,58.3),5.*Z,head=4.5,h=1.55,hexsize=1.5),
-                  STEEL,SS,PURCHASE,'Low head M2.5 x 5')
+            p=V(x,y,STUD_Z)
+            c.drill(k,'wall',p,axis,3.,4.484,post=True)
+            m.add(k,'Carrier • side mounting M2',
+                  screw(2.,p+.04*axis,5.*axis,flat=True,head=4.,hexsize=1.30),
+                  STEEL,SS,PURCHASE,'DIN 7991 M2 x 5')
 
 
 def board_supports(m,c):
@@ -57,9 +54,9 @@ def board_supports(m,c):
     for x,y in POSTS:
         k=('A' if x==22 else 'B')+('Fr' if y==24 else 'Re')
         p=V(x,y,.6)
-        c.drill(k,'web',p,Z,2.2,4.58)
+        c.drill(k,'web',p,Z,3.0,4.484)
         m.add(k+'FloorBolt','Floor • M2 flush',
-              screw(2.,p+.04*Z,4.*Z,flat=True,head=4.,hexsize=1.25),
+              screw(2.,p+.04*Z,4.*Z,flat=True,head=4.,hexsize=1.30),
               STEEL,SS,PURCHASE,'DIN 7991 M2 x 4')
         stand=bore(cyl(6.,(x,y,1.8),5.55*Z),
                    cs(2.,2.54,(x,y,1.79),3.01*Z),cyl(2.5,(x,y,4.80),2.85*Z))
@@ -99,18 +96,16 @@ def thermal_stack(m):
     # Insulation above both metal surfaces. No protective earth, negative
     # terminal or control wire is connected to this metalwork.
     c=Channel(1.9)
-    c.span(66.,125.,39.,123.7,right=46.)
+    c.span(66.,125.,39.,123.7,right=49.50)
     m.add('FloorBond','Spreader • thermal transfer adhesive',
           block(39.,66.,1.8,121.,125.,1.9),WHITE,'dielectric thermal film',LASER,'ST-Bond')
     m.add('WallBond','Spreader • side transfer adhesive',
-          bore(block(123.7,66.,4.6,123.8,125.,47.9),
-              *[block(123.65,108.25,z-.8,123.9,111.75,z+.8) for z in (33.5,45.5)]),WHITE,'dielectric thermal film',LASER,'ST-Bond-side')
+          bore(block(123.7,66.,4.6,123.8,125.,51.4),
+              *[cyl(2.40,(123.6,110.,z),.35*X) for z in YOKE]),WHITE,'dielectric thermal film',LASER,'ST-Bond-side')
     openings=[cyl(7.,(x,y,1.7),.5*Z) for x,y in POSTS]
     openings.append(block(38.75,65.75,1.7,122.,125.25,2.2))
-    for y in RIGHT_BOLTS[:3]:
-        c.drill('Hex access','web',(119.65,y,1.9),Z,3.5,post=True)
-    for z in (33.5,45.5):
-        c.strap_slot(123.7,110.,z)
+    for z in YOKE:
+        c.drill('TS9413 bridge M2','wall',(123.7,110.,z),-X,2.40,post=True)
     c.finish(m,'Spreader','Upright spreader • TS9413',AL)
     upper=[]
     for i,x in enumerate((50.,75.)):
@@ -131,8 +126,12 @@ def thermal_stack(m):
 def base():
     c=tray()
     m=Model('Station','Frame')
-    for z in (33.5,45.5):
-        c.strap_slot(125.,110.,z)
+    for i,z in enumerate(YOKE):
+        p=V(125.,110.,z)
+        c.drill('TS9413 bridge M2','wall',p,-X,3.0,4.484,post=True)
+        m.add('SenseBolt'+str(i),'TS9413 • M2 flush',
+              screw(2.,p-.04*X,-6.*X,flat=True,head=4.,hexsize=1.30),
+              STEEL,SS,PURCHASE,'DIN 7991 M2 x 6')
     seat_threads(m,c)
     rail_hardware(m,c)
     board_supports(m,c)

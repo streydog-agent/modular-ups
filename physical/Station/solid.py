@@ -91,7 +91,8 @@ def screw(d,p,v,*,flat=False,hexsize=None,head=None,h=None):
                     cone(head,d,V(p)+v*(h0/v.Length),v*(h/v.Length)),
                     cyl(d,p,v))
         hexsize=hexsize or .6*d
-        key=regular(hexsize,V(p)-v*(.01/v.Length),v*(.8*h/v.Length))
+        depth={1.6:.60,2.:.75,2.5:.80}.get(d,.8*h-.01)
+        key=regular(hexsize,V(p)-v*(.01/v.Length),v*((depth+.01)/v.Length))
     else:
         head=head or 1.8*d
         h=h or .68*d

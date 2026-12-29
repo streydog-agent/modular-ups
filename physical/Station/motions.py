@@ -88,7 +88,7 @@ def travel():
     deployed=Model('Plug')
     boot.deploy(deployed,plug)
     contact=V(10.35,89.1,6.15)
-    rod=cyl(2.50,contact-.98358*Z,32.*Z)
+    rod=cyl(2.50,contact-boot.release_travel(10.)*Z,32.*Z)
     lever=Model('Tool')
     lever.add('Tip','Insulated release • Ø2.50',orient(rod,*boot.BASIS))
     clear(lever,live)

@@ -15,7 +15,9 @@ STOPS = {'INV': 0., 'A': 0., 'B': PITCH, 'Cap': PITCH}
 INWARD = {'INV': -1, 'A': 1, 'B': -1, 'Cap': 1}
 BASE_Z = 59.5
 BOLTS = (84., 98., 105., 159.5)
-RIGHT_BOLTS = (86.60, *BOLTS[1:])
+# Station side bearing axes. BOLTS are the separate INV underside pattern.
+STUDS = (88.5, 98., 105., 159.5)
+STUD_Z = 55.65
 LOCK_Y = (87.5, 159.5)
 GUIDES = ((108., 71.5, 5.5), (159.5, 71.5, 4.5))
 PP_DEPTH = 20.60

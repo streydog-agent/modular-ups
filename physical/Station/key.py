@@ -138,17 +138,18 @@ def enclosure(m):
     c.span(80.,192.50,59.5,83.,9.0,9.0)
     frame=[block(7.5,80.,59.5,16.,192.5,61.0),
            block(7.5,80.,81.87,16.,192.5,83.),
+           block(7.55,155.65,74.4,10.55,157.55,82.40),
            block(7.5,80.,60.5,16.,82.,82.15),
            block(7.5,190.5,60.5,16.,192.5,82.15)]
-    tool=[block(8.45,152.4,81.50,12.15,155.7,83.30)]
+    tool=[block(7.95,152.4,81.50,12.15,155.7,83.30)]
     for j,(y,positions) in enumerate(((85.,(66.,77.)),(114.,(71.5,)),(187.5,(66.,77.)))):
         frame.append(block(7.5,y-2.85,62.60,23.90,y+2.85,79.90))
         for i,z in enumerate(positions):
             p=V(25.10,y,z)
-            c.drill('Cap M2','web',(z,y,-25.1),Z,2.2,4.58)
+            c.drill('Cap M2','web',(z,y,-25.1),Z,3.0,4.484)
             tool.append(cs(2.,2.54,p-1.19*X,-5.80*X))
             m.add('SkinBolt'+str(j)+str(i),'End • recessed spine M2',
-                  screw(2.,p-.04*X,-6.*X,flat=True,head=4.,hexsize=1.25),
+                  screw(2.,p-.04*X,-6.*X,flat=True,head=4.,hexsize=1.30),
                   STEEL,SS,PURCHASE,'DIN 7991 M2 x 6')
     # Moulded cap incorporates guides and cam bosses in one registration.
     body=m.items['Body']

@@ -28,6 +28,8 @@ OUTSIDE={
 SPECIAL={
     'C3-BOOT-6':('assembly','Plug/Shell','Count a matched inlet and removable boot per station'),
     'C3-CAM-K':('assembly','Cap/Cam1Stud Cap/Cam2Stud','Cams include bushing, tip and locknut'),
+    'C3-CAM-ADJ':('assembly','EndRole/S9671Grade EndRole/S9673Grade VacantRole/S9671Grade VacantRole/S9673Grade',
+                  'Captive stop and matched disc by installed switch. Keep both calibrated positions independent'),
     'C3-CUP-A':('assembly','Station/A_J1801_C1_cup','One four-place holder. Targets separate in LAND23'),
     'C3-CUP-B':('assembly','Station/B_J1802_C1_cup','One four-place holder, four seats. P70 separate'),
     'C3-CUP-K':('assembly','Cap/J1803_C2_cup','One holder. Only C2 and C3 occupied'),
@@ -127,10 +129,6 @@ def count():
         elif key in SPECIAL:
             basis,codes,note=SPECIAL[key]
             refs=codes.split()
-        elif key=='C3-CAM-ADJ':
-            basis='open'
-            note='RoleStand with fixed switch pins only. Add two independent stop settings per station'
-            assert not refs and 'Station/RoleStand' in active
         elif key=='NTCLE100E3103JB0':
             who='Harness + Station'
             basis='split'

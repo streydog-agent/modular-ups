@@ -4,9 +4,30 @@ Each part is built at X0, positive X into A. The station constructor installs
 one copy of B and the cap at X126. Never mirror the contact numbering.
 """
 from functools import lru_cache
-from datums import (STOPS,INWARD,BASE_Z,BOLTS,RIGHT_BOLTS,LOCK_Y,GUIDES,SWITCHES,seats)
+from datums import (STOPS,INWARD,BASE_Z,BOLTS,STUDS,STUD_Z,LOCK_Y,GUIDES,SWITCHES,seats)
 from solid import *
 from connectors import power,micro,clock,d2f
+
+
+def capture(m,tag,p,holes):
+    """Essentra 20180812. Recess and slotted washer stay inside the plate.
+
+    The 4.90 clear span from retainer underside to tapping exceeds the
+    nominal 4.50 thread. Both screws must release before lifting the bridge.
+    """
+    holes.extend((cs(3.60,6.01,p+.025*Z,-2.58*Z),cyl(5.,p-2.55*Z,.55*Z)))
+    face=p-.18*Z
+    shank=union(cone(5.60,2.30,face,-1.65*Z),
+                cyl(2.,face-1.60*Z,-3.95*Z),cyl(3.,face-5.50*Z,-4.50*Z))
+    shank=bore(shank,regular(2.,face+.01*Z,-1.05*Z))
+    m.add(tag,tag[: -1]+' • captive M3 x 10',shank,STEEL,'303 SS',PURCHASE,
+          '20180812',role='lock',origin='Essentra 2642834, 2642835',
+          note='Check actual hex and socket depth. 90 degree head, 4.50 threaded length.')
+    foot=p-2.40*Z
+    retainer=bore(ring(4.90,2.36,foot,.40*Z),
+                  block(foot.x-1.10,foot.y-2.50,foot.z-.1,foot.x+1.10,foot.y,foot.z+.5))
+    m.add(tag+'Ring','M3 • bridge keeper',retainer,TIN,SS,LASER,
+          'ST-U3',role='lock',note='Slide over plain neck. Three pulsed welds inside recess.')
 
 
 def locks(kind='station',only=''):
@@ -29,12 +50,7 @@ def locks(kind='station',only=''):
                     plates.append(block(side*2.3,90.2,83.,side*6.9,104.25,85.5))
                 else:
                     plates.append(block(side*8.,155.75,83.,side*22.,167.45,85.5))
-            # Captive split sleeve at underside, countersunk clearance.
-            p=V(side*5.1,y,85.5)
-            holes.append(cs(3.30,6.75,p+.025*Z,-2.58*Z))
-            m.add(tag+('A' if side>0 else 'B'),tag+' • bridge screw',
-                  screw(3.,p-.10*Z,-8.*Z,flat=True,head=6.,hexsize=2.),
-                  STEEL,SS,PURCHASE,'DIN 7991 M3 x 8',role='lock')
+            capture(m,tag+('A' if side>0 else 'B'),V(side*5.1,y,85.5),holes)
         if kind in ('INV','INVguard') and idx==0:
             plates.append(block(-62,76.2,83,-9.,94.5,85.5))
             for x in (-34.5,-49.5):
@@ -92,11 +108,11 @@ class Rail:
         if not (self.guard or self.cap):
             if self.face=='B':
                 self.cuts.append(self.box(6.,79.90,59.,10.,84.25,76.60))
-            for y in (RIGHT_BOLTS if self.face=='B' else BOLTS):
-                # A and B clear the inside radius and washer on a folded lip.
-                if self.main:
-                    self.blanks.append(self.box(4.05,y-2.65,59.5,8.93,y+2.65,64.8))
-                p=V(s*(6.35 if self.main else 4.8),y,59.5)
+            if self.main:
+                self.feet()
+            # The separate inverter rail retains its own underside pattern.
+            for y in (() if self.main else BOLTS):
+                p=V(s*4.8,y,59.5)
                 self.cuts.append(cyl(3.62,p-.1*Z,4.85*Z))
                 self.add('Boss'+str(y).replace('.','_'),'M2.5 • base bushing',
                          ring(3.6,2.5,p,4.65*Z),BRASS,'knurled brass',TURN,'Base-M25')
@@ -108,9 +124,29 @@ class Rail:
                          ring(3.6,2.5,p,4.65*Z),BRASS,'knurled brass',TURN,'Base-M25')
         for y in LOCK_Y:
             p=V(s*5.1,y,83.)
-            self.cuts.append(cyl(4.08,p+.1*Z,-6.5*Z))
-            self.add('Nut'+str(int(y)),'M3 • bridge bushing',
-                     ring(4.,3.,p,-6.15*Z),BRASS,'knurled brass',TURN,'Bridge-M3')
+            self.cuts.append(cyl(4.08,p+.1*Z,-8.65*Z))
+            bush=bore(ring(4.,3.,p,-8.40*Z),cyl(3.55,p+.1*Z,-4.90*Z))
+            self.add('Nut'+str(int(y)),'M3 • bridge bushing',bush,STEEL,
+                     '17-4 PH H1150',TURN,'Bridge-M3',note='Face flush. Ø3.55 counterbore, 4.80 deep.')
+    def feet(self):
+        """Integral hanging lugs, replaceable captive flanged barrel nuts.
+
+        The short sides of the square pocket prevent spin. The flush end of
+        the neck limits compression. All eight heads remain accessible from
+        outside the open row, clear of the comb and of the rear stop block.
+        """
+        s=self.s
+        for y in STUDS:
+            self.blanks.append(self.box(2.2,y-3.05,52.55,7.45,y+3.05,59.6))
+            def pad(af,r,t):
+                return orient(roundrect(-af/2,-af/2,0.,af,af,t,r),
+                              V(s*6.45,y,STUD_Z),Y,s*Z,s*X)
+            self.cuts.extend((self.pin(2.1,y,STUD_Z,3.44,4.50),pad(4.60,.55,1.30)))
+            nut=union(self.pin(2.2,y,STUD_Z,3.4,4.25),pad(4.50,.60,1.00))
+            nut=bore(nut,cs(2.,2.54,V(s*2.19,y,STUD_Z),s*4.46*X))
+            self.add('Boss'+str(y).replace('.','_'),'Side mount • captive M2 nut',
+                     nut,BRASS,'CW614N','turn + mill','ST-Barrel',
+                     note='Register flange against lug. Maximum .04 compression, grade by neck length.')
     def index(self):
         s=self.s
         # B and inverter project the round and diamond pilots.
@@ -165,7 +201,7 @@ class Rail:
         back=bore(back,*[self.pin(20.58,y,71.5,5.6,2.4) for y in (119.,134.)])
         for i,z in enumerate((68.4,74.6)):
             p=V(s*22.82,126.5,z)
-            back=bore(back,cs(2.76,5.7,p+s*.02*X,-s*2.34*X))
+            back=bore(back,cs(2.76,5.68,p+s*.02*X,-s*2.34*X))
             self.cuts.append(self.pin(14.4,126.5,z,2.5,6.6))
             self.add('HeelScrew'+str(i),'PP • rear keeper screw',
                      screw(2.5,p-s*.12*X,-s*8*X,flat=True,head=5.),
@@ -184,29 +220,39 @@ class Rail:
     def shutters(self):
         """Two captive horizontal insulating slides with independent pins."""
         s=self.s
-        a,b=(111.15,113.50) if self.left else (139.50,141.85)
+        a,b=(111.50,113.85) if self.left else (139.50,141.85)
         y=(a+b)/2
-        lo,hi=(a,139.10) if self.left else (113.90,b)
+        lo,hi=(a,139.10) if self.left else (114.25,b)
         # Opposite shutter, open position. Leave a solid mid-web between
         # the two slots. Closed sliders strike that web before the contacts.
-        p,q=(113.65,142.07) if self.left else (110.93,139.35)
+        # Run the two pockets together at the ends. A separated lip there
+        # would leave a 0.03 web. The central lockout web is uninterrupted.
+        p,q=(113.87,142.07) if self.left else (111.28,139.45)
         self.cuts.extend([self.box(-.3,p,60.7,5.85,q,66.42),
                           self.box(-.3,p,76.58,5.85,q,82.30),
                           self.box(-.2,a-.12,60.84,4.28,b+.12,82.16)])
         m=V(s*2.48,y,59.7)
-        self.cuts.append(cyl(1.24,m-.4*Z,23.8*Z))
-        self.add('ShutterPin','Barrier • fixed guide',cyl(1.2,m,23.1*Z),
-                 TIN,SS,TURN,'Slide-pin')
+        self.cuts.extend([cyl(1.24,m-.4*Z,23.8*Z),cyl(2.10,m-.3*Z,.50*Z),
+                          cyl(2.10,m+22.92*Z,.5*Z)])
+        pin=union(cyl(1.2,m,23.1*Z),cyl(2.,m-.15*Z,.35*Z),cyl(1.95,m+22.92*Z,.32*Z))
+        self.add('ShutterPin','Barrier • headed guide',pin,
+                 TIN,SS,TURN,'Slide-pin',note='Upset the top after inserting both blades.')
         for d,name in ((1,'Upper'),(-1,'Lower')):
             z=71.5+d*(5.30 if self.opened else 0.)
             z1=z+d*5.10
             a1=self.box(-5.48,lo,z,-4.60,hi,z1)
             a2=self.box(-4.65,a,z,4.05,b,z1)
+            mid=(z+z1)/2
+            pad=orient(roundrect(-.60,-1.6,0.,1.2,3.2,.63,.4),
+                       V(s*3.65,y,mid),Y,s*Z,s*X)
             fin=bore(union(a1,a2),cyl(1.31,m-.4*Z,23.8*Z),
-                     self.pin(-5.6,y,(z+z1)/2,1.1,2.7))
+                     self.pin(-5.6,y,mid,1.1,2.7),pad)
             self.add('Slide'+name,name+' • manual barrier',fin,AMBER,GF,CUT,
                      'Rail-'+('L' if self.left else 'R')+'-slide',
                      role='shutter'+str(d))
+            self.add('Brake'+name,name+' • slide drag pad',pad,ACCENT,
+                     'silicone V-0 50A','die cut','ST-Drag',role='shutter'+str(d),
+                     note='Bond in fin pocket. 0.75 free and 0.63 installed. Grade pull force individually.')
     def signals(self):
         s=self.s
         ref={'A':'JA9105','B':'JB9105','INV':'J9106','Cap':'J9107'}[self.face]
@@ -220,29 +266,30 @@ class Rail:
                         self.box(5.42,143.,58.8,8.,152.1,84.5),
                         self.box(3.40,143.945,61.895,5.45,151.055,81.105),
                         self.box(3.40,145.47,60.055,5.45,149.53,82.945),
-                        self.box(-.1,151.0,68.5,2.,154.6,74.5)])
+                        self.box(-.1,151.0,68.5,2.65,155.00,74.5)])
         else:
-            cut.extend([self.box(-.15,143.0,61.55,8.,151.60,81.45),
+            cut.extend([self.box(-.15,143.0,61.55,8.,151.85,81.45),
+                        self.box(-.15,145.25,58.40,1.30,149.75,84.65),
                         self.box(-.15,151.3,68.6,8.,154.8,74.4)])
             self.socket_keeper()
     def socket_keeper(self):
         # Axial restraint on both sides of the moulded rear rib. The one-sided
         # heel stays clear of the lever release window and both signal columns.
-        self.blanks.extend([self.box(7.45,139.85,61.65,10.26,143.94,81.35),
-                            self.box(7.45,151.12,61.65,10.26,153.0,68.2)])
+        self.blanks.extend([self.box(7.45,139.85,61.65,9.78,143.94,81.35),
+                            self.box(7.45,151.12,61.65,9.78,153.0,68.2)])
         self.cuts.append(self.box(7.40,143.46,62.25,10.4,144.3,64.25))
         heel=union(self.box(11.02,139.95,61.7,12.50,151.78,81.3),
-                   self.box(10.26,139.95,61.7,11.05,143.22,81.3))
+                   self.box(9.78,139.95,61.7,11.05,143.22,81.3))
         holes=[]
         for y in (146.,149.):
             for z in (64.,67.,70.,73.,76.,79.):
                 holes.append(self.pin(11.0,y,z,2.24,1.65))
         for i,z in enumerate((65.0,78.0)):
             p=V(12.5,141.82,z)
-            holes.append(cs(1.84,3.78,p+.01*X,-2.45*X))
+            holes.append(cs(1.84,3.69,p+.01*X,-2.90*X))
             self.cuts.append(self.pin(8.15,141.82,z,1.60,2.3))
             self.add('SignalScrew'+str(i),'Signal • rib keeper screw',
-                     screw(1.60,p-.035*X,-4.*X,flat=True,head=3.2,hexsize=1.),
+                     screw(1.60,p-.035*X,-4.*X,flat=True,head=3.2,hexsize=.90),
                      STEEL,SS,PURCHASE,'DIN 7991 M1.6 x 4')
         self.add('SignalKeeper','Signal • rib keeper',bore(heel,*holes),
                  SKIRT,GF,CUT,'ST-MF-heel')

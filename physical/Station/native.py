@@ -9,6 +9,7 @@ from formed import Native,put,feeddoc
 from shared import exchanges
 from boards import native as boardshape
 from pcbview import palette
+from wired import installed as loom,EX as LOOM_FILES
 import hashlib
 
 
@@ -21,7 +22,7 @@ POSES=(
     ('Load dock',0,'Docked','0 A guard    1 INV joint'),
     ('Hood visible',1,'ShowHood','0 open for review    1 closed'),
     ('Parking detail',0,'ShowParked','0 hide    1 show detached lead'),
-    ('Harness spaces',0,'ShowWires','0 hide    1 display gauges'),
+    ('Installed harness',1,'ShowWires','0 hide    1 show complete loom'),
     ('Card assemblies',1,'ShowPCB','0 hidden    1 installed'),
     ('Overview separation','0 mm','Expand','0 to 20 mm    diagram only'),
     ('Hinge','0 deg','DoorAngle','0 to 162.5 deg    only when cold'),
@@ -153,6 +154,17 @@ class Scene:
             textprops(body,'01 • Board',dict(CardRef=board,ReleaseState=HOLD,
                       SourcePath='../'+board+'/'+board+'.step',
                       SourceSHA256=hashlib.sha256((PHYSICAL/board/(board+'.step')).read_bytes()).hexdigest()))
+    def harness(self):
+        occupied=loom()
+        root=self.group('Part_Harness','90   •   Installed harness',visible='Review.ShowWires')
+        textprops(root,'01 • Source',dict(SourcePath='../Harness/Exchange/Harness.step.gz',
+                  SourceSHA256=hashlib.sha256((LOOM_FILES/'Harness.step.gz').read_bytes()).hexdigest()))
+        groups={}
+        for p in occupied.items.values():
+            if p.group not in groups:
+                groups[p.group]=self.group('Circuit'+str(len(groups)+1),p.group,root)
+            self.details(groups[p.group],p,occupied.name)
+        print('Harness',len(occupied.items),'solids in',len(groups),'groups',flush=True)
     def fixed(self,m):
         frame=self.group('Frame','10   •   Chassis and heat transfer')
         carriers=self.group('Supports','11   •   Card attachments',frame,explode=-Z)
@@ -223,7 +235,7 @@ class Scene:
             placement(pivot,axis,f'Review.BootSeated == 1 ? {home} mm + Review.Expand * ({extra}) : {park} mm')
         self.sub(parts['Plug'],'Battery boot',parent=pivot)
         self.sub(parts['LeadGuard'],'Cold lead guard',parent=pivot,visible='1 - Review.BootSeated')
-        path=self.sub(reserves(),'90   •   Wire and entry gauges',visible='Review.ShowWires')
+        self.harness()
         for u in exchanges().values():
             # The front INV bridge includes the load wing only. D4NS switches
             # and mounting hardware are carried by the separate load model.

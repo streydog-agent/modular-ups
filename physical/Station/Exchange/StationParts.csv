@@ -1,14 +1,16 @@
 Assembly,Group,Instance,Part,Description,Material,Process,Solids,Volume_mm3,X0_mm,Y0_mm,Z0_mm,X1_mm,Y1_mm,Z1_mm,RGB,Source,Motion,Note,State
+Station,Frame,SenseBolt0,DIN 7991 M2 x 6,TS9413 • M2 flush,304 SS,supplier,1,23.8256,118.96,108.0,29.8,124.96,112.0,33.8,9CA9B1,,,,HOLD
+Station,Frame,SenseBolt1,DIN 7991 M2 x 6,TS9413 • M2 flush,304 SS,supplier,1,23.8256,118.96,108.0,45.2,124.96,112.0,49.2,9CA9B1,,,,HOLD
 Station,Frame,Doubler,ST-Seat,Detachable key • 2x M3 through after joining,5052-H32,laser,1,265.3805,2.2,141.4,6.5,3.8,148.6,31.5,B3C4CC,,,"Spot weld, drill and thread with tray.",HOLD
-Station,Frame,ClampL84_0,Low head M2.5 x 5,Carrier • low head M2.5,304 SS,supplier,1,47.1611,4.1,81.75,56.75,8.6,86.25,63.3,9CA9B1,,,,HOLD
-Station,Frame,ClampL98_0,Low head M2.5 x 5,Carrier • low head M2.5,304 SS,supplier,1,47.1611,4.1,95.75,56.75,8.6,100.25,63.3,9CA9B1,,,,HOLD
-Station,Frame,ClampL105_0,Low head M2.5 x 5,Carrier • low head M2.5,304 SS,supplier,1,47.1611,4.1,102.75,56.75,8.6,107.25,63.3,9CA9B1,,,,HOLD
-Station,Frame,ClampL159_5,Low head M2.5 x 5,Carrier • low head M2.5,304 SS,supplier,1,47.1611,4.1,157.25,56.75,8.6,161.75,63.3,9CA9B1,,,,HOLD
-Station,Frame,ClampR86_6,Low head M2.5 x 5,Carrier • low head M2.5,304 SS,supplier,1,47.1611,117.4,84.35,56.75,121.9,88.85,63.3,9CA9B1,,,,HOLD
-Station,Frame,ClampR98_0,Low head M2.5 x 5,Carrier • low head M2.5,304 SS,supplier,1,47.1611,117.4,95.75,56.75,121.9,100.25,63.3,9CA9B1,,,,HOLD
-Station,Frame,ClampR105_0,Low head M2.5 x 5,Carrier • low head M2.5,304 SS,supplier,1,47.1611,117.4,102.75,56.75,121.9,107.25,63.3,9CA9B1,,,,HOLD
-Station,Frame,ClampR159_5,Low head M2.5 x 5,Carrier • low head M2.5,304 SS,supplier,1,47.1611,117.4,157.25,56.75,121.9,161.75,63.3,9CA9B1,,,,HOLD
-Station,Frame,AFrFloorBolt,DIN 7991 M2 x 4,Floor • M2 flush,304 SS,supplier,1,17.5711,20.0,22.0,0.64,24.0,26.0,4.64,9CA9B1,,,,HOLD
+Station,Frame,ClampL88_5,DIN 7991 M2 x 5,Carrier • side mounting M2,304 SS,supplier,1,20.684,1.04,86.5,53.65,6.04,90.5,57.65,9CA9B1,,,,HOLD
+Station,Frame,ClampL98_0,DIN 7991 M2 x 5,Carrier • side mounting M2,304 SS,supplier,1,20.684,1.04,96.0,53.65,6.04,100.0,57.65,9CA9B1,,,,HOLD
+Station,Frame,ClampL105_0,DIN 7991 M2 x 5,Carrier • side mounting M2,304 SS,supplier,1,20.684,1.04,103.0,53.65,6.04,107.0,57.65,9CA9B1,,,,HOLD
+Station,Frame,ClampL159_5,DIN 7991 M2 x 5,Carrier • side mounting M2,304 SS,supplier,1,20.684,1.04,157.5,53.65,6.04,161.5,57.65,9CA9B1,,,,HOLD
+Station,Frame,ClampR88_5,DIN 7991 M2 x 5,Carrier • side mounting M2,304 SS,supplier,1,20.684,119.96,86.5,53.65,124.96,90.5,57.65,9CA9B1,,,,HOLD
+Station,Frame,ClampR98_0,DIN 7991 M2 x 5,Carrier • side mounting M2,304 SS,supplier,1,20.684,119.96,96.0,53.65,124.96,100.0,57.65,9CA9B1,,,,HOLD
+Station,Frame,ClampR105_0,DIN 7991 M2 x 5,Carrier • side mounting M2,304 SS,supplier,1,20.684,119.96,103.0,53.65,124.96,107.0,57.65,9CA9B1,,,,HOLD
+Station,Frame,ClampR159_5,DIN 7991 M2 x 5,Carrier • side mounting M2,304 SS,supplier,1,20.684,119.96,157.5,53.65,124.96,161.5,57.65,9CA9B1,,,,HOLD
+Station,Frame,AFrFloorBolt,DIN 7991 M2 x 4,Floor • M2 flush,304 SS,supplier,1,17.5424,20.0,22.0,0.64,24.0,26.0,4.64,9CA9B1,,,,HOLD
 Station,Frame,AFrSupport,ST-Step,Power • 5.55 step spacer,6061-T6,turn,1,134.7497,19.0,21.0,1.8,25.0,27.0,7.35,B3C4CC,,,,HOLD
 Station,Frame,AFrFilmB,ST-M25-film,Power • insulating seat,PEEK,turn,1,6.4038,18.85,20.85,7.35,25.15,27.15,7.6,E2E7DD,,,,HOLD
 Station,Frame,AFrFilmF,ST-M25-film,Power • insulating seat,PEEK,turn,1,6.4038,18.85,20.85,9.2,25.15,27.15,9.45,E2E7DD,,,,HOLD
@@ -20,7 +22,7 @@ Station,Frame,AFrFarShim,ST-Isolate,Control • insulating collar,PPS-GF40,turn,
 Station,Frame,AFrFarFilm,ST-M25-film,Control • insulating seat,PEEK,turn,1,6.4038,80.85,20.85,52.8,87.15,27.15,53.05,E2E7DD,,,,HOLD
 Station,Frame,AFrFarScrew,M2.5 x 6,Control • M2.5 x 6,304 SS,supplier,1,53.7053,81.75,21.75,47.05,86.25,26.25,54.75,9CA9B1,,,,HOLD
 Station,Frame,AFrBeam,ST-Beam,Control • 66 mm cantilever,6061-T6,machine,1,1680.2868,18.8,20.85,45.2,87.2,27.15,49.2,B3C4CC,,,,HOLD
-Station,Frame,AReFloorBolt,DIN 7991 M2 x 4,Floor • M2 flush,304 SS,supplier,1,17.5711,20.0,174.0,0.64,24.0,178.0,4.64,9CA9B1,,,,HOLD
+Station,Frame,AReFloorBolt,DIN 7991 M2 x 4,Floor • M2 flush,304 SS,supplier,1,17.5424,20.0,174.0,0.64,24.0,178.0,4.64,9CA9B1,,,,HOLD
 Station,Frame,AReSupport,ST-Step,Power • 5.55 step spacer,6061-T6,turn,1,134.7497,19.0,173.0,1.8,25.0,179.0,7.35,B3C4CC,,,,HOLD
 Station,Frame,AReFilmB,ST-M25-film,Power • insulating seat,PEEK,turn,1,6.4038,18.85,172.85,7.35,25.15,179.15,7.6,E2E7DD,,,,HOLD
 Station,Frame,AReFilmF,ST-M25-film,Power • insulating seat,PEEK,turn,1,6.4038,18.85,172.85,9.2,25.15,179.15,9.45,E2E7DD,,,,HOLD
@@ -32,12 +34,12 @@ Station,Frame,AReFarShim,ST-Isolate,Control • insulating collar,PPS-GF40,turn,
 Station,Frame,AReFarFilm,ST-M25-film,Control • insulating seat,PEEK,turn,1,6.4038,80.85,172.85,52.8,87.15,179.15,53.05,E2E7DD,,,,HOLD
 Station,Frame,AReFarScrew,M2.5 x 6,Control • M2.5 x 6,304 SS,supplier,1,53.7053,81.75,173.75,47.05,86.25,178.25,54.75,9CA9B1,,,,HOLD
 Station,Frame,AReBeam,ST-Beam,Control • 66 mm cantilever,6061-T6,machine,1,1680.2868,18.8,172.85,45.2,87.2,179.15,49.2,B3C4CC,,,,HOLD
-Station,Frame,BFrFloorBolt,DIN 7991 M2 x 4,Floor • M2 flush,304 SS,supplier,1,17.5711,112.0,22.0,0.64,116.0,26.0,4.64,9CA9B1,,,,HOLD
+Station,Frame,BFrFloorBolt,DIN 7991 M2 x 4,Floor • M2 flush,304 SS,supplier,1,17.5424,112.0,22.0,0.64,116.0,26.0,4.64,9CA9B1,,,,HOLD
 Station,Frame,BFrSupport,ST-Step,Power • 5.55 step spacer,6061-T6,turn,1,134.7497,111.0,21.0,1.8,117.0,27.0,7.35,B3C4CC,,,,HOLD
 Station,Frame,BFrFilmB,ST-M25-film,Power • insulating seat,PEEK,turn,1,6.4038,110.85,20.85,7.35,117.15,27.15,7.6,E2E7DD,,,,HOLD
 Station,Frame,BFrFilmF,ST-M25-film,Power • insulating seat,PEEK,turn,1,6.4038,110.85,20.85,9.2,117.15,27.15,9.45,E2E7DD,,,,HOLD
 Station,Frame,BFrCap,M2.5 x 4,Power • M2.5 x 4,304 SS,supplier,1,43.8878,111.75,21.75,5.45,116.25,26.25,11.15,9CA9B1,,,,HOLD
-Station,Frame,BReFloorBolt,DIN 7991 M2 x 4,Floor • M2 flush,304 SS,supplier,1,17.5711,112.0,174.0,0.64,116.0,178.0,4.64,9CA9B1,,,,HOLD
+Station,Frame,BReFloorBolt,DIN 7991 M2 x 4,Floor • M2 flush,304 SS,supplier,1,17.5424,112.0,174.0,0.64,116.0,178.0,4.64,9CA9B1,,,,HOLD
 Station,Frame,BReSupport,ST-Step,Power • 5.55 step spacer,6061-T6,turn,1,134.7497,111.0,173.0,1.8,117.0,179.0,7.35,B3C4CC,,,,HOLD
 Station,Frame,BReFilmB,ST-M25-film,Power • insulating seat,PEEK,turn,1,6.4038,110.85,172.85,7.35,117.15,179.15,7.6,E2E7DD,,,,HOLD
 Station,Frame,BReFilmF,ST-M25-film,Power • insulating seat,PEEK,turn,1,6.4038,110.85,172.85,9.2,117.15,179.15,9.45,E2E7DD,,,,HOLD
@@ -47,50 +49,50 @@ Station,Frame,U9652_1Bolt,DIN 7984 M3 x 6,CQB • M3 x 6,304 SS,supplier,1,85.25
 Station,Frame,U9652_2Washer,ST-PEEK-M3,CQB • slip washer,PEEK,turn,1,10.5764,55.525,167.025,7.1,61.675,173.175,7.6,E2E7DD,,,,HOLD
 Station,Frame,U9652_2Bolt,DIN 7984 M3 x 6,CQB • M3 x 6,304 SS,supplier,1,85.2516,55.85,167.35,5.1,61.35,172.85,13.1,9CA9B1,,,,HOLD
 Station,Frame,FloorBond,ST-Bond,Spreader • thermal transfer adhesive,dielectric thermal film,laser,1,483.8,39.0,66.0,1.8,121.0,125.0,1.9,E2E7DD,,,,HOLD
-Station,Frame,WallBond,ST-Bond-side,Spreader • side transfer adhesive,dielectric thermal film,laser,1,253.5548,123.7,66.0,4.6,123.8,125.0,47.9,E2E7DD,,,,HOLD
-Station,Frame,Spreader,Spreader,Upright spreader • TS9413,5052-H32,laser + form,1,9048.4707,39.0,66.0,1.9,123.7,125.0,47.9,B3C4CC,,,,HOLD
+Station,Frame,WallBond,ST-Bond-side,Spreader • side transfer adhesive,dielectric thermal film,laser,1,274.42,123.7,66.0,4.6,123.8,125.0,51.4,E2E7DD,,,,HOLD
+Station,Frame,Spreader,Spreader,Upright spreader • TS9413,5052-H32,laser + form,1,9332.1861,39.0,66.0,1.9,123.7,125.0,51.4,B3C4CC,,,,HOLD
 Station,Frame,Pad1Bar,ST-Shoe,Switch bridge • thermal shoe,6061-T6,machine,1,169.83,42.35,98.6,3.1,57.65,102.3,6.1,B3C4CC,,,Bond thinly against chassis. No copper contact.,HOLD
 Station,Frame,Pad1Film,ST-TIM,Switch bridge • compliant dielectric,silicone thermal dielectric,laser,1,70.785,42.5,98.8,6.1,57.5,102.1,7.53,3BA795,,,"1.8 free, 1.43 installed trial. Check board load and isolation.",HOLD
 Station,Frame,Pad2Bar,ST-Shoe,Switch bridge • thermal shoe,6061-T6,machine,1,169.83,67.35,98.6,3.1,82.65,102.3,6.1,B3C4CC,,,Bond thinly against chassis. No copper contact.,HOLD
 Station,Frame,Pad2Film,ST-TIM,Switch bridge • compliant dielectric,silicone thermal dielectric,laser,1,70.785,67.5,98.8,6.1,82.5,102.1,7.53,3BA795,,,"1.8 free, 1.43 installed trial. Check board load and isolation.",HOLD
 Station,Frame,FloorFilm,ST-Liner,Power • abrasion and insulation liner,polyimide laminate,laser,1,3423.1153,12.0,16.0,1.8,121.0,188.0,2.05,213A49,,,,HOLD
 Station,Frame,HotFilm,ST-Liner-trunk,Spreader • insulation liner,polyimide laminate,laser,1,1178.7,39.0,66.0,3.1,121.0,125.0,3.35,213A49,,,,HOLD
-Station,Frame,CombBolt0,DIN 7991 M2 x 6,Comb • M2 x 6,304 SS,supplier,1,23.8543,1.04,47.8,30.0,7.04,51.8,34.0,9CA9B1,,,,HOLD
-Station,Frame,CombBolt1,DIN 7991 M2 x 6,Comb • M2 x 6,304 SS,supplier,1,23.8543,1.04,142.2,32.9,7.04,146.2,36.9,9CA9B1,,,,HOLD
-Station,Frame,CombRail,ST-Comb,Removable handoff • pressure bar,6061-T6,machine,1,4343.5495,2.2,46.5,26.0,9.6,147.5,38.0,B3C4CC,,,,HOLD
-Station,Frame,CombL,ST-Comb-L,Wire comb • half insert L,silicone V-0 50A,mould,1,1922.974,2.2,53.15,26.0,4.3,140.85,38.0,3BA795,,,Zero inferred clamp force. Match insert to measured harness.,HOLD
-Station,Frame,CombR,ST-Comb-R,Wire comb • half insert R,silicone V-0 50A,mould,1,1922.974,4.3,53.15,26.0,6.4,140.85,38.0,3BA795,,,Zero inferred clamp force. Match insert to measured harness.,HOLD
-Station,Frame,Force0Bush0,ST-Bush,Battery • matched half liner,silicone V-0 50A,mould,1,28.7815,111.7,84.25,35.85,114.15,89.15,45.0,3BA795,,,Gauge 4.00. Match to selected jacket.,HOLD
-Station,Frame,Force0Bush1,ST-Bush,Battery • matched half liner,silicone V-0 50A,mould,1,28.7815,114.15,84.25,35.85,116.6,89.15,45.0,3BA795,,,Gauge 4.00. Match to selected jacket.,HOLD
-Station,Frame,Force1Bush0,ST-Bush,Battery • matched half liner,silicone V-0 50A,mould,1,28.7815,107.35,89.75,35.85,109.8,94.65,45.0,3BA795,,,Gauge 4.00. Match to selected jacket.,HOLD
-Station,Frame,Force1Bush1,ST-Bush,Battery • matched half liner,silicone V-0 50A,mould,1,28.7815,109.8,89.75,35.85,112.25,94.65,45.0,3BA795,,,Gauge 4.00. Match to selected jacket.,HOLD
-Station,Frame,BootStrap0,DIN 7991 M2 x 16,Board feed • clamp screw,304 SS,supplier,1,55.2702,108.96,80.7,35.2,124.96,84.7,39.2,9CA9B1,,,,HOLD
-Station,Frame,BootStrap1,DIN 7991 M2 x 16,Board feed • clamp screw,304 SS,supplier,1,55.2702,108.96,78.95,39.55,124.96,82.95,43.55,9CA9B1,,,,HOLD
+Station,Frame,CombBolt0,DIN 7991 M2 x 6,Comb • M2 x 6,304 SS,supplier,1,23.8256,1.04,47.8,30.0,7.04,51.8,34.0,9CA9B1,,,,HOLD
+Station,Frame,CombBolt1,DIN 7991 M2 x 6,Comb • M2 x 6,304 SS,supplier,1,23.8256,1.04,142.2,32.9,7.04,146.2,36.9,9CA9B1,,,,HOLD
+Station,Frame,CombRail,ST-Comb,Removable handoff • pressure bar,6061-T6,machine,1,4325.5315,2.2,46.5,26.0,9.6,147.5,38.0,B3C4CC,,,,HOLD
+Station,Frame,CombL,ST-Comb-L,Wire comb • half insert L,silicone V-0 50A,mould,1,2024.807,2.2,53.15,26.0,4.3,140.85,38.0,3BA795,,,Zero inferred clamp force. Match insert to measured harness.,HOLD
+Station,Frame,CombR,ST-Comb-R,Wire comb • half insert R,silicone V-0 50A,mould,1,2024.807,4.3,53.15,26.0,6.4,140.85,38.0,3BA795,,,Zero inferred clamp force. Match insert to measured harness.,HOLD
+Station,Frame,Force0Bush0,ST-Bush,Battery • matched half liner,silicone V-0 50A,mould,1,43.3955,111.7,84.25,35.85,114.15,89.15,45.0,3BA795,,,Installed Ø3.4544. Select free bore to wire lot.,HOLD
+Station,Frame,Force0Bush1,ST-Bush,Battery • matched half liner,silicone V-0 50A,mould,1,43.3955,114.15,84.25,35.85,116.6,89.15,45.0,3BA795,,,Installed Ø3.4544. Select free bore to wire lot.,HOLD
+Station,Frame,Force1Bush0,ST-Bush,Battery • matched half liner,silicone V-0 50A,mould,1,43.3955,107.35,89.75,35.85,109.8,94.65,45.0,3BA795,,,Installed Ø3.4544. Select free bore to wire lot.,HOLD
+Station,Frame,Force1Bush1,ST-Bush,Battery • matched half liner,silicone V-0 50A,mould,1,43.3955,109.8,89.75,35.85,112.25,94.65,45.0,3BA795,,,Installed Ø3.4544. Select free bore to wire lot.,HOLD
+Station,Frame,BootStrap0,DIN 7991 M2 x 16,Board feed • clamp screw,304 SS,supplier,1,55.2415,108.96,80.7,35.2,124.96,84.7,39.2,9CA9B1,,,,HOLD
+Station,Frame,BootStrap1,DIN 7991 M2 x 16,Board feed • clamp screw,304 SS,supplier,1,55.2415,108.96,78.95,39.55,124.96,82.95,43.55,9CA9B1,,,,HOLD
 Station,Frame,StrainPressure,ST-Pressure,X1011 / X1012 • Pressure,PPS-GF40,machine,1,613.7818,106.5,79.25,35.45,114.15,95.0,45.0,213A49,,,,HOLD
 Station,Frame,StrainSaddle,ST-Saddle,X1011 / X1012 • Saddle,PPS-GF40,machine,1,1124.2172,109.8,79.25,35.45,122.5,95.0,45.0,213A49,,,,HOLD
-Station,Frame,FrontLFace0,DIN 7991 M2 x 6,FrontL • face M2,304 SS,supplier,1,23.8543,2.45,0.74,8.0,6.45,6.74,12.0,9CA9B1,,,,HOLD
-Station,Frame,FrontLFace1,DIN 7991 M2 x 6,FrontL • face M2,304 SS,supplier,1,23.8543,2.45,0.74,49.0,6.45,6.74,53.0,9CA9B1,,,,HOLD
-Station,Frame,FrontLSide0,DIN 7991 M2 x 5,FrontL • side M2,304 SS,supplier,1,20.7127,1.04,3.8,17.0,6.04,7.8,21.0,9CA9B1,,,,HOLD
-Station,Frame,FrontLSide1,DIN 7991 M2 x 5,FrontL • side M2,304 SS,supplier,1,20.7127,1.04,3.8,40.0,6.04,7.8,44.0,9CA9B1,,,,HOLD
+Station,Frame,FrontLFace0,DIN 7991 M2 x 6,FrontL • face M2,304 SS,supplier,1,23.8256,2.45,0.74,8.0,6.45,6.74,12.0,9CA9B1,,,,HOLD
+Station,Frame,FrontLFace1,DIN 7991 M2 x 6,FrontL • face M2,304 SS,supplier,1,23.8256,2.45,0.74,49.0,6.45,6.74,53.0,9CA9B1,,,,HOLD
+Station,Frame,FrontLSide0,DIN 7991 M2 x 5,FrontL • side M2,304 SS,supplier,1,20.684,1.04,3.8,17.0,6.04,7.8,21.0,9CA9B1,,,,HOLD
+Station,Frame,FrontLSide1,DIN 7991 M2 x 5,FrontL • side M2,304 SS,supplier,1,20.684,1.04,3.8,40.0,6.04,7.8,44.0,9CA9B1,,,,HOLD
 Station,Frame,FrontLPost,ST-FrontLPost,FrontL • edge rail,6061-T6,machine,1,1648.6832,2.2,2.2,4.0,6.7,9.4,56.8,B3C4CC,,,,HOLD
-Station,Frame,FrontRFace0,DIN 7991 M2 x 6,FrontR • face M2,304 SS,supplier,1,23.8543,119.55,0.74,7.0,123.55,6.74,11.0,9CA9B1,,,,HOLD
-Station,Frame,FrontRFace1,DIN 7991 M2 x 6,FrontR • face M2,304 SS,supplier,1,23.8543,119.55,0.74,30.0,123.55,6.74,34.0,9CA9B1,,,,HOLD
-Station,Frame,FrontRSide0,DIN 7991 M2 x 5,FrontR • side M2,304 SS,supplier,1,20.7127,119.96,3.8,14.0,124.96,7.8,18.0,9CA9B1,,,,HOLD
-Station,Frame,FrontRSide1,DIN 7991 M2 x 5,FrontR • side M2,304 SS,supplier,1,20.7127,119.96,3.8,23.0,124.96,7.8,27.0,9CA9B1,,,,HOLD
+Station,Frame,FrontRFace0,DIN 7991 M2 x 6,FrontR • face M2,304 SS,supplier,1,23.8256,119.55,0.74,7.0,123.55,6.74,11.0,9CA9B1,,,,HOLD
+Station,Frame,FrontRFace1,DIN 7991 M2 x 6,FrontR • face M2,304 SS,supplier,1,23.8256,119.55,0.74,30.0,123.55,6.74,34.0,9CA9B1,,,,HOLD
+Station,Frame,FrontRSide0,DIN 7991 M2 x 5,FrontR • side M2,304 SS,supplier,1,20.684,119.96,3.8,14.0,124.96,7.8,18.0,9CA9B1,,,,HOLD
+Station,Frame,FrontRSide1,DIN 7991 M2 x 5,FrontR • side M2,304 SS,supplier,1,20.684,119.96,3.8,23.0,124.96,7.8,27.0,9CA9B1,,,,HOLD
 Station,Frame,FrontRPost,ST-FrontRPost,FrontR • edge rail,6061-T6,machine,1,1012.1683,119.3,2.2,4.0,123.8,9.4,37.5,B3C4CC,,,,HOLD
-Station,Frame,BackLFace0,DIN 7991 M2 x 6,BackL • face M2,304 SS,supplier,1,23.8543,2.45,197.26,8.0,6.45,203.26,12.0,9CA9B1,,,,HOLD
-Station,Frame,BackLFace1,DIN 7991 M2 x 6,BackL • face M2,304 SS,supplier,1,23.8543,2.45,197.26,47.0,6.45,203.26,51.0,9CA9B1,,,,HOLD
-Station,Frame,BackLFace2,DIN 7991 M2 x 6,BackL • face M2,304 SS,supplier,1,23.8543,2.45,197.26,76.0,6.45,203.26,80.0,9CA9B1,,,,HOLD
-Station,Frame,BackLSide0,DIN 7991 M2 x 5,BackL • side M2,304 SS,supplier,1,20.7127,1.04,196.2,17.0,6.04,200.2,21.0,9CA9B1,,,,HOLD
-Station,Frame,BackLSide1,DIN 7991 M2 x 5,BackL • side M2,304 SS,supplier,1,20.7127,1.04,196.2,40.0,6.04,200.2,44.0,9CA9B1,,,,HOLD
-Station,Frame,BackLSide2,DIN 7991 M2 x 5,BackL • side M2,304 SS,supplier,1,20.7127,1.04,196.2,66.0,6.04,200.2,70.0,9CA9B1,,,,HOLD
+Station,Frame,BackLFace0,DIN 7991 M2 x 6,BackL • face M2,304 SS,supplier,1,23.8256,2.45,197.26,8.0,6.45,203.26,12.0,9CA9B1,,,,HOLD
+Station,Frame,BackLFace1,DIN 7991 M2 x 6,BackL • face M2,304 SS,supplier,1,23.8256,2.45,197.26,47.0,6.45,203.26,51.0,9CA9B1,,,,HOLD
+Station,Frame,BackLFace2,DIN 7991 M2 x 6,BackL • face M2,304 SS,supplier,1,23.8256,2.45,197.26,76.0,6.45,203.26,80.0,9CA9B1,,,,HOLD
+Station,Frame,BackLSide0,DIN 7991 M2 x 5,BackL • side M2,304 SS,supplier,1,20.684,1.04,196.2,17.0,6.04,200.2,21.0,9CA9B1,,,,HOLD
+Station,Frame,BackLSide1,DIN 7991 M2 x 5,BackL • side M2,304 SS,supplier,1,20.684,1.04,196.2,40.0,6.04,200.2,44.0,9CA9B1,,,,HOLD
+Station,Frame,BackLSide2,DIN 7991 M2 x 5,BackL • side M2,304 SS,supplier,1,20.684,1.04,196.2,66.0,6.04,200.2,70.0,9CA9B1,,,,HOLD
 Station,Frame,BackLPost,ST-BackLPost,BackL • edge rail,6061-T6,machine,1,2521.8808,2.2,194.6,4.0,6.7,201.8,85.08,B3C4CC,,,,HOLD
-Station,Frame,BackRFace0,DIN 7991 M2 x 6,BackR • face M2,304 SS,supplier,1,23.8543,119.55,197.26,8.0,123.55,203.26,12.0,9CA9B1,,,,HOLD
-Station,Frame,BackRFace1,DIN 7991 M2 x 6,BackR • face M2,304 SS,supplier,1,23.8543,119.55,197.26,47.0,123.55,203.26,51.0,9CA9B1,,,,HOLD
-Station,Frame,BackRFace2,DIN 7991 M2 x 6,BackR • face M2,304 SS,supplier,1,23.8543,119.55,197.26,76.0,123.55,203.26,80.0,9CA9B1,,,,HOLD
-Station,Frame,BackRSide0,DIN 7991 M2 x 5,BackR • side M2,304 SS,supplier,1,20.7127,119.96,196.2,17.0,124.96,200.2,21.0,9CA9B1,,,,HOLD
-Station,Frame,BackRSide1,DIN 7991 M2 x 5,BackR • side M2,304 SS,supplier,1,20.7127,119.96,196.2,40.0,124.96,200.2,44.0,9CA9B1,,,,HOLD
-Station,Frame,BackRSide2,DIN 7991 M2 x 5,BackR • side M2,304 SS,supplier,1,20.7127,119.96,196.2,66.0,124.96,200.2,70.0,9CA9B1,,,,HOLD
+Station,Frame,BackRFace0,DIN 7991 M2 x 6,BackR • face M2,304 SS,supplier,1,23.8256,119.55,197.26,8.0,123.55,203.26,12.0,9CA9B1,,,,HOLD
+Station,Frame,BackRFace1,DIN 7991 M2 x 6,BackR • face M2,304 SS,supplier,1,23.8256,119.55,197.26,47.0,123.55,203.26,51.0,9CA9B1,,,,HOLD
+Station,Frame,BackRFace2,DIN 7991 M2 x 6,BackR • face M2,304 SS,supplier,1,23.8256,119.55,197.26,76.0,123.55,203.26,80.0,9CA9B1,,,,HOLD
+Station,Frame,BackRSide0,DIN 7991 M2 x 5,BackR • side M2,304 SS,supplier,1,20.684,119.96,196.2,17.0,124.96,200.2,21.0,9CA9B1,,,,HOLD
+Station,Frame,BackRSide1,DIN 7991 M2 x 5,BackR • side M2,304 SS,supplier,1,20.684,119.96,196.2,40.0,124.96,200.2,44.0,9CA9B1,,,,HOLD
+Station,Frame,BackRSide2,DIN 7991 M2 x 5,BackR • side M2,304 SS,supplier,1,20.684,119.96,196.2,66.0,124.96,200.2,70.0,9CA9B1,,,,HOLD
 Station,Frame,BackRPost,ST-BackRPost,BackR • edge rail,6061-T6,machine,1,2521.8808,119.3,194.6,4.0,123.8,201.8,85.08,B3C4CC,,,,HOLD
 Station,Cooling,FanBolt0,M3 x 8 90° d5.5,Exhaust • M3 short flush,304 SS,supplier,1,66.5172,45.25,195.26,8.25,50.75,203.26,13.75,9CA9B1,,,,HOLD
 Station,Cooling,FanNut0,DIN 934 M3,Exhaust • M3 nut,304 SS,supplier,1,45.9088,44.9328,195.4,7.9328,51.0672,197.8,14.0672,9CA9B1,,,,HOLD
@@ -106,11 +108,11 @@ Station,Frame,R414,RH02522R00FE02,R414 • 22R 25W,anodised aluminium,supplier,1
 Station,Frame,R414Fill,Included with R414,R414 • insulation,potting,supplier,1,878.5016,17.78,4.85,17.515,24.22,11.29,44.485,282D35,,,,HOLD
 Station,Frame,R414Lug1,Included with R414,R414 • solder eye 1,tinned copper,supplier,1,22.1707,19.3,7.25,6.385,22.7,8.89,17.515,CBCFD3,,,,HOLD
 Station,Frame,R414Hood1,ST-Flex-Eye,R414 • eye boot 1,dielectric silicone,mould,1,56.955,18.05,5.87,5.135,23.95,10.62,11.035,213A49,,,,HOLD
-Station,Frame,R414Bolt1,M2 x 5.1 trim,R414 • shortened M2 screw,304 SS,supplier,1,21.0269,9.08,0.74,19.87,13.08,5.84,23.87,9CA9B1,,,,HOLD
+Station,Frame,R414Bolt1,M2 x 5.1 trim,R414 • shortened M2 screw,304 SS,supplier,1,20.9982,9.08,0.74,19.87,13.08,5.84,23.87,9CA9B1,,,,HOLD
 Station,Frame,R414Nut1,M2 square 4 x 4 x 1.5,R414 • square M2 nut,304 SS,supplier,1,19.2876,9.08,4.11,19.87,13.08,5.61,23.87,CBCFD3,,,,HOLD
 Station,Frame,R414Lug2,Included with R414,R414 • solder eye 2,tinned copper,supplier,1,22.1707,19.3,7.25,44.485,22.7,8.89,55.615,CBCFD3,,,,HOLD
 Station,Frame,R414Hood2,ST-Flex-Eye,R414 • eye boot 2,dielectric silicone,mould,1,56.9552,18.05,5.87,50.965,23.95,10.62,56.865,213A49,,,,HOLD
-Station,Frame,R414Bolt2,M2 x 5.1 trim,R414 • shortened M2 screw,304 SS,supplier,1,21.0269,28.92,0.74,38.13,32.92,5.84,42.13,9CA9B1,,,,HOLD
+Station,Frame,R414Bolt2,M2 x 5.1 trim,R414 • shortened M2 screw,304 SS,supplier,1,20.9982,28.92,0.74,38.13,32.92,5.84,42.13,9CA9B1,,,,HOLD
 Station,Frame,R414Nut2,M2 square 4 x 4 x 1.5,R414 • square M2 nut,304 SS,supplier,1,19.2876,28.92,4.11,38.13,32.92,5.61,42.13,CBCFD3,,,,HOLD
 Station,Frame,TS414,F20A08005ACFA06E,TS414 • NC case switch,PPS + insert,supplier,1,640.88,28.2,6.6,25.5,34.1,15.8,43.5,282D35,Cantherm G410 ACFA,,,HOLD
 Station,Frame,TS414Shoe,ST-TS-shoe2.45,TS414 • captive insulating shoe,unfilled PEEK,machine,1,56.187,28.2,8.5,26.8,32.89,13.9,32.2,E2E7DD,,,,HOLD
@@ -120,11 +122,11 @@ Station,Frame,R415,RH0505R600FE02,R415 • 5R6 50W 1%,anodised aluminium,supplie
 Station,Frame,R415Fill,Included with R415,R415 • insulation,potting,supplier,1,1628.3387,48.005,5.58,16.78,97.995,12.02,23.22,282D35,,,,HOLD
 Station,Frame,R415Lug1,Included with R415,R415 • solder eye 1,tinned copper,supplier,1,20.4703,37.68,7.98,18.3,48.005,9.62,21.7,CBCFD3,,,,HOLD
 Station,Frame,R415Hood1,ST-Flex-Eye,R415 • eye boot 1,dielectric silicone,mould,1,56.955,36.43,6.6,17.05,42.33,11.35,22.95,213A49,,,,HOLD
-Station,Frame,R415Bolt1,M2 x 5.45 trim,R415 • shortened M2 screw,304 SS,supplier,1,22.1264,51.165,0.74,28.72,55.165,6.19,32.72,9CA9B1,,,,HOLD
+Station,Frame,R415Bolt1,M2 x 5.45 trim,R415 • shortened M2 screw,304 SS,supplier,1,22.0977,51.165,0.74,28.72,55.165,6.19,32.72,9CA9B1,,,,HOLD
 Station,Frame,R415Nut1,M2 square 4 x 4 x 1.5,R415 • square M2 nut,304 SS,supplier,1,19.2876,51.165,4.44,28.72,55.165,5.94,32.72,CBCFD3,,,,HOLD
 Station,Frame,R415Lug2,Included with R415,R415 • solder eye 2,tinned copper,supplier,1,20.4703,97.995,7.98,18.3,108.32,9.62,21.7,CBCFD3,,,,HOLD
 Station,Frame,R415Hood2,ST-Flex-Eye,R415 • eye boot 2,dielectric silicone,mould,1,56.9552,103.67,6.6,17.05,109.57,11.35,22.95,213A49,,,,HOLD
-Station,Frame,R415Bolt2,M2 x 5.45 trim,R415 • shortened M2 screw,304 SS,supplier,1,22.1264,90.835,0.74,7.28,94.835,6.19,11.28,9CA9B1,,,,HOLD
+Station,Frame,R415Bolt2,M2 x 5.45 trim,R415 • shortened M2 screw,304 SS,supplier,1,22.0977,90.835,0.74,7.28,94.835,6.19,11.28,9CA9B1,,,,HOLD
 Station,Frame,R415Nut2,M2 square 4 x 4 x 1.5,R415 • square M2 nut,304 SS,supplier,1,19.2876,90.835,4.44,7.28,94.835,5.94,11.28,CBCFD3,,,,HOLD
 Station,Frame,TS415,F20A08005ACFA06E,TS415 • NC case switch,PPS + insert,supplier,1,640.88,67.5,6.6,28.2,85.5,15.8,34.1,282D35,Cantherm G410 ACFA,,,HOLD
 Station,Frame,TS415Shoe,ST-TS-shoe2.45,TS415 • captive insulating shoe,unfilled PEEK,machine,1,56.187,68.8,8.5,28.2,74.2,13.9,32.89,E2E7DD,,,,HOLD
@@ -134,11 +136,11 @@ Station,Frame,R503,RH02582R00FE02,R503 • 82R 25W,anodised aluminium,supplier,1
 Station,Frame,R503Fill,Included with R503,R503 • insulation,potting,supplier,1,878.5016,17.78,192.71,17.515,24.22,199.15,44.485,282D35,,,,HOLD
 Station,Frame,R503Lug1,Included with R503,R503 • solder eye 1,tinned copper,supplier,1,22.1707,19.3,195.11,6.385,22.7,196.75,17.515,CBCFD3,,,,HOLD
 Station,Frame,R503Hood1,ST-Flex-Eye,R503 • eye boot 1,dielectric silicone,mould,1,56.955,18.05,193.38,5.135,23.95,198.13,11.035,213A49,,,,HOLD
-Station,Frame,R503Bolt1,M2 x 5.1 trim,R503 • shortened M2 screw,304 SS,supplier,1,21.0269,28.92,198.16,19.87,32.92,203.26,23.87,9CA9B1,,,,HOLD
+Station,Frame,R503Bolt1,M2 x 5.1 trim,R503 • shortened M2 screw,304 SS,supplier,1,20.9982,28.92,198.16,19.87,32.92,203.26,23.87,9CA9B1,,,,HOLD
 Station,Frame,R503Nut1,M2 square 4 x 4 x 1.5,R503 • square M2 nut,304 SS,supplier,1,19.2876,28.92,198.39,19.87,32.92,199.89,23.87,CBCFD3,,,,HOLD
 Station,Frame,R503Lug2,Included with R503,R503 • solder eye 2,tinned copper,supplier,1,22.1707,19.3,195.11,44.485,22.7,196.75,55.615,CBCFD3,,,,HOLD
 Station,Frame,R503Hood2,ST-Flex-Eye,R503 • eye boot 2,dielectric silicone,mould,1,56.9552,18.05,193.38,50.965,23.95,198.13,56.865,213A49,,,,HOLD
-Station,Frame,R503Bolt2,M2 x 5.1 trim,R503 • shortened M2 screw,304 SS,supplier,1,21.0269,9.08,198.16,38.13,13.08,203.26,42.13,9CA9B1,,,,HOLD
+Station,Frame,R503Bolt2,M2 x 5.1 trim,R503 • shortened M2 screw,304 SS,supplier,1,20.9982,9.08,198.16,38.13,13.08,203.26,42.13,9CA9B1,,,,HOLD
 Station,Frame,R503Nut2,M2 square 4 x 4 x 1.5,R503 • square M2 nut,304 SS,supplier,1,19.2876,9.08,198.39,38.13,13.08,199.89,42.13,CBCFD3,,,,HOLD
 Station,Frame,TS503,F20A08005ACFA06E,TS503 • NC case switch,PPS + insert,supplier,1,640.88,28.2,188.2,25.5,34.1,197.4,43.5,282D35,Cantherm G410 ACFA,,,HOLD
 Station,Frame,TS503Shoe,ST-TS-shoe2.45,TS503 • captive insulating shoe,unfilled PEEK,machine,1,56.187,28.2,190.1,26.8,32.89,195.5,32.2,E2E7DD,,,,HOLD
@@ -148,11 +150,11 @@ Station,Frame,R504,RH02582R00FE02,R504 • 82R 25W,anodised aluminium,supplier,1
 Station,Frame,R504Fill,Included with R504,R504 • insulation,potting,supplier,1,878.5016,101.78,192.71,17.515,108.22,199.15,44.485,282D35,,,,HOLD
 Station,Frame,R504Lug1,Included with R504,R504 • solder eye 1,tinned copper,supplier,1,22.1707,103.3,195.11,6.385,106.7,196.75,17.515,CBCFD3,,,,HOLD
 Station,Frame,R504Hood1,ST-Flex-Eye,R504 • eye boot 1,dielectric silicone,mould,1,56.955,102.05,193.38,5.135,107.95,198.13,11.035,213A49,,,,HOLD
-Station,Frame,R504Bolt1,M2 x 5.1 trim,R504 • shortened M2 screw,304 SS,supplier,1,21.0269,112.92,198.16,19.87,116.92,203.26,23.87,9CA9B1,,,,HOLD
+Station,Frame,R504Bolt1,M2 x 5.1 trim,R504 • shortened M2 screw,304 SS,supplier,1,20.9982,112.92,198.16,19.87,116.92,203.26,23.87,9CA9B1,,,,HOLD
 Station,Frame,R504Nut1,M2 square 4 x 4 x 1.5,R504 • square M2 nut,304 SS,supplier,1,19.2876,112.92,198.39,19.87,116.92,199.89,23.87,CBCFD3,,,,HOLD
 Station,Frame,R504Lug2,Included with R504,R504 • solder eye 2,tinned copper,supplier,1,22.1707,103.3,195.11,44.485,106.7,196.75,55.615,CBCFD3,,,,HOLD
 Station,Frame,R504Hood2,ST-Flex-Eye,R504 • eye boot 2,dielectric silicone,mould,1,56.9552,102.05,193.38,50.965,107.95,198.13,56.865,213A49,,,,HOLD
-Station,Frame,R504Bolt2,M2 x 5.1 trim,R504 • shortened M2 screw,304 SS,supplier,1,21.0269,93.08,198.16,38.13,97.08,203.26,42.13,9CA9B1,,,,HOLD
+Station,Frame,R504Bolt2,M2 x 5.1 trim,R504 • shortened M2 screw,304 SS,supplier,1,20.9982,93.08,198.16,38.13,97.08,203.26,42.13,9CA9B1,,,,HOLD
 Station,Frame,R504Nut2,M2 square 4 x 4 x 1.5,R504 • square M2 nut,304 SS,supplier,1,19.2876,93.08,198.39,38.13,97.08,199.89,42.13,CBCFD3,,,,HOLD
 Station,Frame,TS504,F20A08005ACFA06E,TS504 • NC case switch,PPS + insert,supplier,1,640.88,91.9,188.2,25.5,97.8,197.4,43.5,282D35,Cantherm G410 ACFA,,,HOLD
 Station,Frame,TS504Shoe,ST-TS-shoe2.45,TS504 • captive insulating shoe,unfilled PEEK,machine,1,56.187,93.11,190.1,26.8,97.8,195.5,32.2,E2E7DD,,,,HOLD
@@ -161,7 +163,8 @@ Station,Frame,R504Band,ST-Band-25,R504 • closed retainer,301 stainless half ha
 Station,Frame,TS9413,F20A08005ACFA06E,TS9413 • NC case switch,PPS + insert,supplier,1,640.88,116.35,106.0,34.9,122.25,124.0,44.1,282D35,Cantherm G410 ACFA,,,HOLD
 Station,Frame,TS9413Shoe,ST-TS-shoe2.45,TS9413 • captive insulating shoe,unfilled PEEK,machine,1,56.187,117.56,107.3,36.8,122.25,112.7,42.2,E2E7DD,,,,HOLD
 Station,Frame,TS9413Film,ST-TS-foil0.25,TS9413 • electrically isolating foil,dielectric silicone,laser,1,40.2444,122.25,106.0,34.9,122.5,124.0,44.1,3BA795,,,,HOLD
-Station,Frame,TS9413Band,ST-Band-TS9413,TS9413 • steel keeper,301 stainless half hard,laser + form,1,12.3077,117.75,108.9,33.425,125.3,111.1,45.575,9CA9B1,,,2.20 x .15 formed. Verify clamp force and lap seam heat.,HOLD
+Station,Frame,TS9413Yoke,ST-Edge-Yoke,TS9413 • twin foot pressure bridge,PEEK-GF30,machine,1,314.3393,116.0,107.4,29.5,122.5,112.6,49.5,213A49,,,,HOLD
+Station,Frame,TS9413Spring,ST-Edge-Shim,TS9413 • selected pressure shim,dielectric silicone,laser,1,1.001,117.55,108.9,38.85,117.9,111.1,40.15,3BA795,,,0.35 installed. Grade under instrumented load.,HOLD
 Station,Frame,TS9415,F20A08005ACFA06E,TS9415 • NC case switch,PPS + insert,supplier,1,640.88,8.0,129.05,75.9,26.0,138.25,81.8,282D35,Cantherm G410 ACFA,,,HOLD
 Station,Frame,TS9415Shoe,ST-TS-shoe2.45,TS9415 • captive insulating shoe,unfilled PEEK,machine,1,56.187,9.3,130.95,75.9,14.7,136.35,80.59,E2E7DD,,,,HOLD
 Station,Frame,TS9415Film,ST-TS-foil0.2,TS9415 • electrically isolating foil,dielectric silicone,laser,1,32.1955,8.0,129.05,75.7,26.0,138.25,75.9,3BA795,,,,HOLD
@@ -172,12 +175,12 @@ Station,Frame,TS9414Shoe,ST-TS-shoe2.45,TS9414 • captive insulating shoe,unfil
 Station,Frame,TS9414Film,ST-TS-foil0.125,TS9414 • electrically isolating foil,dielectric silicone,laser,1,20.1222,98.9,104.675,41.0,108.1,104.8,59.0,3BA795,,,,HOLD
 Station,Frame,TS9414Band,ST-Band-TS9414,TS9414 • steel keeper,301 stainless half hard,laser + form,1,26.0972,90.125,94.635,53.9,116.875,109.3,56.1,9CA9B1,,,2.20 x .15 formed. Verify clamp force and lap seam heat.,HOLD
 Station,Frame,C502Sleeve,ST-C502-sleeve,C502 • insulation and strap guide,dielectric silicone,mould,1,154.6408,90.325,94.95,52.0,116.675,105.075,58.0,3BA795,,,Match to measured package. No vent coverage.,HOLD
-Station,Frame,RT1401,NTCLE100E3103JB0,Inlet • insulated 10k NTC,epoxy,supplier,1,63.7067,61.37,5.0,46.5,65.17,11.0,49.5,282D35,Vishay 29049 p2,,,HOLD
+Station,Frame,RT1401,NTCLE100E3103JB0,Inlet • insulated 10k NTC,epoxy,supplier,1,63.9551,61.37,5.0,46.5,65.17,11.0,49.5,282D35,Vishay 29049 p2,,,HOLD
 Station,Frame,InletClip,ST-NTC-clip,Inlet • four-point insulated clip,PA66 V-0,mould,1,355.06,59.32,0.35,40.2,67.22,11.85,56.2,3BA795,,,Retain behind front grille. Characterise clip bias and self-heating.,HOLD
-Station,Frame,FanClipBolt0,DIN 7991 M2 x 8,Fan • relief M2,304 SS,supplier,1,30.1375,85.5,195.26,13.25,89.5,203.26,17.25,9CA9B1,,,,HOLD
-Station,Frame,FanClipBolt1,DIN 7991 M2 x 8,Fan • relief M2,304 SS,supplier,1,30.1375,85.5,195.26,23.2,89.5,203.26,27.2,9CA9B1,,,,HOLD
-Station,Frame,FanClipA,ST-Fan-a,Blower • compressible pressure jaw,PPS-GF40,machine,1,220.0089,85.0,194.5,12.8,90.0,198.0,27.65,213A49,,,,HOLD
-Station,Frame,FanClipB,ST-Fan-b,Blower • lead support,silicone V-0,mould,1,234.0568,85.0,198.0,12.8,90.0,201.8,27.65,3BA795,,,Match relief height to the four integral jackets after measurement.,HOLD
+Station,Frame,FanClipBolt0,DIN 7991 M2 x 8,Fan • relief M2,304 SS,supplier,1,30.1088,85.5,195.26,13.25,89.5,203.26,17.25,9CA9B1,,,,HOLD
+Station,Frame,FanClipBolt1,DIN 7991 M2 x 8,Fan • relief M2,304 SS,supplier,1,30.1088,85.5,195.26,23.2,89.5,203.26,27.2,9CA9B1,,,,HOLD
+Station,Frame,FanClipA,ST-Fan-a,Blower • compressible pressure jaw,PPS-GF40,machine,1,220.8339,85.0,194.5,12.8,90.0,198.0,27.65,213A49,,,,HOLD
+Station,Frame,FanClipB,ST-Fan-b,Blower • lead support,silicone V-0,mould,1,234.8818,85.0,198.0,12.8,90.0,201.8,27.65,3BA795,,,Match relief height to the four integral jackets after measurement.,HOLD
 Station,Cold service • fixed face,FEC_HingePin0,ST-Axle,Cover • captive hinge axle,304 SS,turn,1,10.4311,4.1,1.075,57.975,12.6,2.325,59.225,CBCFD3,,,,HOLD
 Station,Cold service • fixed face,FEC_Hinge00,ST-Lug,Cover • staked fork lug,6061-T6,machine,1,45.43,4.1,0.375,57.275,6.15,9.5,59.925,B3C4CC,,,Fixture weld to machined face before finishing.,HOLD
 Station,Cold service • fixed face,FEC_Hinge01,ST-Lug,Cover • staked fork lug,6061-T6,machine,1,45.43,10.55,0.375,57.275,12.6,9.5,59.925,B3C4CC,,,Fixture weld to machined face before finishing.,HOLD
@@ -185,19 +188,19 @@ Station,Cold service • fixed face,FEC_HingePin1,ST-Axle,Cover • captive hing
 Station,Cold service • fixed face,FEC_Hinge10,ST-Lug,Cover • staked fork lug,6061-T6,machine,1,45.43,66.5,0.375,57.275,68.55,9.5,59.925,B3C4CC,,,Fixture weld to machined face before finishing.,HOLD
 Station,Cold service • fixed face,FEC_Hinge11,ST-Lug,Cover • staked fork lug,6061-T6,machine,1,45.43,72.95,0.375,57.275,75.0,9.5,59.925,B3C4CC,,,Fixture weld to machined face before finishing.,HOLD
 Station,Cold service • fixed face,FEC_Receiver,ST-Service-insert,Captive nut • M3 x 0.5,knurled brass,turn,1,61.9296,36.425,9.5,77.675,41.575,14.0,82.825,CD8F45,,,,HOLD
-Station,Cold service • fixed face,FEC_PodBolt00,M1.6 x 5 d3.0,Bell support • M1.6,304 SS,supplier,1,12.1791,25.0,9.54,58.75,28.0,14.54,61.75,CBCFD3,,,,HOLD
-Station,Cold service • fixed face,FEC_PodBolt02,M1.6 x 5 d3.0,Bell support • M1.6,304 SS,supplier,1,12.1791,25.0,9.54,81.25,28.0,14.54,84.25,CBCFD3,,,,HOLD
+Station,Cold service • fixed face,FEC_PodBolt00,M1.6 x 5 d3.0,Bell support • M1.6,304 SS,supplier,1,12.2345,25.0,9.54,58.75,28.0,14.54,61.75,CBCFD3,,,,HOLD
+Station,Cold service • fixed face,FEC_PodBolt02,M1.6 x 5 d3.0,Bell support • M1.6,304 SS,supplier,1,12.2345,25.0,9.54,81.25,28.0,14.54,84.25,CBCFD3,,,,HOLD
 Station,Cold service • fixed face,FEC_Bezel0,ST-FEC-rim,Bay 1 • insulating ferrule,PPS-GF40,turn,1,556.6509,14.55,5.5,59.55,38.45,9.5,83.45,213A49,,,Retain insulating rim with panel bond.,HOLD
-Station,Cold service • fixed face,FEC_PodBolt10,M1.6 x 5 d3.0,Bell support • M1.6,304 SS,supplier,1,12.1791,50.0,9.54,58.75,53.0,14.54,61.75,CBCFD3,,,,HOLD
-Station,Cold service • fixed face,FEC_PodBolt12,M1.6 x 5 d3.0,Bell support • M1.6,304 SS,supplier,1,12.1791,50.0,9.54,81.25,53.0,14.54,84.25,CBCFD3,,,,HOLD
+Station,Cold service • fixed face,FEC_PodBolt10,M1.6 x 5 d3.0,Bell support • M1.6,304 SS,supplier,1,12.2345,50.0,9.54,58.75,53.0,14.54,61.75,CBCFD3,,,,HOLD
+Station,Cold service • fixed face,FEC_PodBolt12,M1.6 x 5 d3.0,Bell support • M1.6,304 SS,supplier,1,12.2345,50.0,9.54,81.25,53.0,14.54,84.25,CBCFD3,,,,HOLD
 Station,Cold service • fixed face,FEC_Bezel1,ST-FEC-rim,Bay 2 • insulating ferrule,PPS-GF40,turn,1,556.6509,39.55,5.5,59.55,63.45,9.5,83.45,213A49,,,Retain insulating rim with panel bond.,HOLD
-Station,Cold service • fixed face,FEC_FaceBolt00,DIN 7991 M2.5 x 6,Panel • M2.5 flush,304 SS,supplier,1,38.6498,2.9,9.55,63.0,7.9,15.55,68.0,9CA9B1,,,,HOLD
-Station,Cold service • fixed face,FEC_FaceBolt01,DIN 7991 M2.5 x 6,Panel • M2.5 flush,304 SS,supplier,1,38.6498,2.9,9.55,77.5,7.9,15.55,82.5,9CA9B1,,,,HOLD
+Station,Cold service • fixed face,FEC_FaceBolt00,DIN 7991 M2.5 x 6,Panel • M2.5 flush,304 SS,supplier,1,39.0201,2.9,9.55,63.0,7.9,15.55,68.0,9CA9B1,,,,HOLD
+Station,Cold service • fixed face,FEC_FaceBolt01,DIN 7991 M2.5 x 6,Panel • M2.5 flush,304 SS,supplier,1,39.0201,2.9,9.55,77.5,7.9,15.55,82.5,9CA9B1,,,,HOLD
 Station,Cold service • fixed face,FEC_Post0,ST-FEC-brace,Fuse • stanchion,6061-T6,machine,1,1166.1633,2.2,11.5,57.2,8.6,18.6,85.1,B3C4CC,,,,HOLD
-Station,Cold service • fixed face,FEC_FaceBolt10,DIN 7991 M2.5 x 6,Panel • M2.5 flush,304 SS,supplier,1,38.6498,73.7,9.55,63.0,78.7,15.55,68.0,9CA9B1,,,,HOLD
-Station,Cold service • fixed face,FEC_FaceBolt11,DIN 7991 M2.5 x 6,Panel • M2.5 flush,304 SS,supplier,1,38.6498,73.7,9.55,77.5,78.7,15.55,82.5,9CA9B1,,,,HOLD
+Station,Cold service • fixed face,FEC_FaceBolt10,DIN 7991 M2.5 x 6,Panel • M2.5 flush,304 SS,supplier,1,39.0201,73.7,9.55,63.0,78.7,15.55,68.0,9CA9B1,,,,HOLD
+Station,Cold service • fixed face,FEC_FaceBolt11,DIN 7991 M2.5 x 6,Panel • M2.5 flush,304 SS,supplier,1,39.0201,73.7,9.55,77.5,78.7,15.55,82.5,9CA9B1,,,,HOLD
 Station,Cold service • fixed face,FEC_Post1,ST-FEC-brace,Fuse • stanchion,6061-T6,machine,1,2975.8127,73.0,2.2,40.0,79.4,18.6,85.1,B3C4CC,,,,HOLD
-Station,Cold service • fixed face,FEC_Plate,Plate,Dual slot service face,5052-H32,laser,1,3339.3296,2.2,9.5,57.2,79.6,11.5,85.0,345169,,,,HOLD
+Station,Cold service • fixed face,FEC_Plate,Plate,Dual slot service face,5052-H32,laser,1,3344.7972,2.2,9.5,57.2,79.6,11.5,85.0,345169,,,,HOLD
 Station,Cold service • cover,Door_Knuckle0,ST-Ear,Service • rotating ear,304 SS,machine,1,30.1233,6.3,0.4,57.3,10.4,3.2,65.45,B3C4CC,,door,,HOLD
 Station,Cold service • cover,Door_Rivet0,ST-Ear-pin,Door • hinge pin stake,304 SS,turn,1,9.0014,6.925,2.12,62.075,9.775,4.75,64.925,CBCFD3,,door,,HOLD
 Station,Cold service • cover,Door_Knuckle1,ST-Ear,Service • rotating ear,304 SS,machine,1,30.1233,68.7,0.4,57.3,72.8,3.2,65.45,B3C4CC,,door,,HOLD
@@ -224,8 +227,8 @@ Station,Service,TS9410,F20A08005ACFA06E,TS9410 • NC case switch,PPS + insert,s
 Station,Service,TS9410Shoe,ST-TS-shoe2.45,TS9410 • captive insulating shoe,unfilled PEEK,machine,1,56.187,13.51,26.3,68.8,18.2,31.7,74.2,E2E7DD,,,,HOLD
 Station,Service,TS9410Saddle,ST-TS-radius,Socket • radiused interface,silicone thermal dielectric,mould,1,251.2133,18.2,25.0,66.9,20.8317,43.0,76.1,3BA795,,,,HOLD
 Station,Service,TS9410Band,ST-Band-FEC,FEC • keeper,301 stainless half hard,laser + form,1,20.2215,13.7,27.9,63.275,34.275,30.1,79.725,CBCFD3,,,"2.20 x .15 closed loop, insulated bearing foot.",HOLD
-Station,Service,501Sleeve0,ST-FEC-grommet,Tag • split silicone gland,silicone V-0,mould,1,6.5973,24.55,62.2,65.05,28.45,63.7,68.95,3BA795,,,,HOLD
-Station,Service,501Sleeve1,ST-FEC-grommet,Tag • split silicone gland,silicone V-0,mould,1,6.5973,24.55,62.2,75.55,28.45,63.7,79.45,3BA795,,,,HOLD
+Station,Service,501Sleeve0,ST-FEC-grommet,Tag • split silicone gland,silicone V-0,mould,1,10.6192,24.55,62.2,63.6,28.45,63.7,67.5,3BA795,,,,HOLD
+Station,Service,501Sleeve1,ST-FEC-grommet,Tag • split silicone gland,silicone V-0,mould,1,10.6192,24.55,62.2,75.55,28.45,63.7,79.45,3BA795,,,,HOLD
 Station,Service,501Post0,ST-Pod-insert,Bay • insert moulded tie,304 SS,machine,1,82.2516,23.75,11.5,59.07,29.25,20.3,61.43,9CA9B1,,,,HOLD
 Station,Service,501Post1,ST-Pod-insert,Bay • insert moulded tie,304 SS,machine,1,82.2516,23.75,11.5,81.57,29.25,20.3,83.93,9CA9B1,,,,HOLD
 Station,Service,501Pod,ST-FEC-pod,F501 • insulating end bell,PPS-GF40,mould,1,4612.0668,16.0,17.5,59.05,37.0,63.7,83.95,213A49,,,Two positively anchored tie bars. Nut clock and strain relief pending.,HOLD
@@ -243,26 +246,26 @@ Station,Service,TS9411,F20A08005ACFA06E,TS9411 • NC case switch,PPS + insert,s
 Station,Service,TS9411Shoe,ST-TS-shoe2.45,TS9411 • captive insulating shoe,unfilled PEEK,machine,1,56.187,59.8,26.3,68.8,64.49,31.7,74.2,E2E7DD,,,,HOLD
 Station,Service,TS9411Saddle,ST-TS-radius,Socket • radiused interface,silicone thermal dielectric,mould,1,251.2133,57.1683,25.0,66.9,59.8,43.0,76.1,3BA795,,,,HOLD
 Station,Service,TS9411Band,ST-Band-FEC,FEC • keeper,301 stainless half hard,laser + form,1,20.2215,43.725,27.9,63.275,64.3,30.1,79.725,CBCFD3,,,"2.20 x .15 closed loop, insulated bearing foot.",HOLD
-Station,Service,1101Sleeve0,ST-FEC-grommet,Tag • split silicone gland,silicone V-0,mould,1,6.5973,49.55,62.2,65.05,53.45,63.7,68.95,3BA795,,,,HOLD
-Station,Service,1101Sleeve1,ST-FEC-grommet,Tag • split silicone gland,silicone V-0,mould,1,6.5973,49.55,62.2,75.55,53.45,63.7,79.45,3BA795,,,,HOLD
+Station,Service,1101Sleeve0,ST-FEC-grommet,Tag • split silicone gland,silicone V-0,mould,1,10.6192,49.55,62.2,63.6,53.45,63.7,67.5,3BA795,,,,HOLD
+Station,Service,1101Sleeve1,ST-FEC-grommet,Tag • split silicone gland,silicone V-0,mould,1,10.6192,49.55,62.2,75.55,53.45,63.7,79.45,3BA795,,,,HOLD
 Station,Service,1101Post0,ST-Pod-insert,Bay • insert moulded tie,304 SS,machine,1,82.2516,48.75,11.5,59.07,54.25,20.3,61.43,9CA9B1,,,,HOLD
 Station,Service,1101Post1,ST-Pod-insert,Bay • insert moulded tie,304 SS,machine,1,82.2516,48.75,11.5,81.57,54.25,20.3,83.93,9CA9B1,,,,HOLD
 Station,Service,1101Pod,ST-FEC-pod,F1101 • insulating end bell,PPS-GF40,mould,1,4612.0668,41.0,17.5,59.05,62.0,63.7,83.95,213A49,,,Two positively anchored tie bars. Nut clock and strain relief pending.,HOLD
-Station,Service,FaceStair0,DIN 7991 M2 x 6,Front • stanchion M2,304 SS,supplier,1,23.8543,74.2,0.74,41.5,78.2,6.74,45.5,9CA9B1,,,,HOLD
-Station,Service,FaceStair1,DIN 7991 M2 x 6,Front • stanchion M2,304 SS,supplier,1,23.8543,74.2,0.74,50.5,78.2,6.74,54.5,9CA9B1,,,,HOLD
-Station,Service,PanelMount0,DIN 7991 M2 x 6,Left • stanchion M2,304 SS,supplier,1,23.8543,1.04,13.0,58.5,7.04,17.0,62.5,9CA9B1,,,,HOLD
-Station,Service,PanelMount1,DIN 7991 M2 x 6,Left • stanchion M2,304 SS,supplier,1,23.8543,1.04,13.0,71.0,7.04,17.0,75.0,9CA9B1,,,,HOLD
-Station,Service,PanelRoof,DIN 7991 M2 x 5,Top • stanchion M2,304 SS,supplier,1,20.7127,74.2,13.0,81.26,78.2,17.0,86.26,9CA9B1,,,,HOLD
-Station,Frame,StopSeat00,DIN 7991 M2 x 6,STOP • panel M2,304 SS,supplier,1,23.8543,119.1,40.74,45.0,123.1,46.74,49.0,9CA9B1,,,,HOLD
-Station,Frame,StopSeat01,DIN 7991 M2 x 6,STOP • panel M2,304 SS,supplier,1,23.8543,119.1,40.74,74.5,123.1,46.74,78.5,9CA9B1,,,,HOLD
-Station,Frame,StopSide0,DIN 7991 M2 x 5,STOP • cheek M2,304 SS,supplier,1,20.7127,119.96,44.0,50.0,124.96,48.0,54.0,9CA9B1,,,,HOLD
-Station,Frame,StopSide1,DIN 7991 M2 x 5,STOP • cheek M2,304 SS,supplier,1,20.7127,119.96,44.0,66.0,124.96,48.0,70.0,9CA9B1,,,,HOLD
+Station,Service,FaceStair0,DIN 7991 M2 x 6,Front • stanchion M2,304 SS,supplier,1,23.8256,74.2,0.74,41.5,78.2,6.74,45.5,9CA9B1,,,,HOLD
+Station,Service,FaceStair1,DIN 7991 M2 x 6,Front • stanchion M2,304 SS,supplier,1,23.8256,74.2,0.74,50.5,78.2,6.74,54.5,9CA9B1,,,,HOLD
+Station,Service,PanelMount0,DIN 7991 M2 x 6,Left • stanchion M2,304 SS,supplier,1,23.8256,1.04,13.0,58.5,7.04,17.0,62.5,9CA9B1,,,,HOLD
+Station,Service,PanelMount1,DIN 7991 M2 x 6,Left • stanchion M2,304 SS,supplier,1,23.8256,1.04,13.0,71.0,7.04,17.0,75.0,9CA9B1,,,,HOLD
+Station,Service,PanelRoof,DIN 7991 M2 x 5,Top • stanchion M2,304 SS,supplier,1,20.684,74.2,13.0,81.26,78.2,17.0,86.26,9CA9B1,,,,HOLD
+Station,Frame,StopSeat00,DIN 7991 M2 x 6,STOP • panel M2,304 SS,supplier,1,23.8256,119.1,40.74,45.0,123.1,46.74,49.0,9CA9B1,,,,HOLD
+Station,Frame,StopSeat01,DIN 7991 M2 x 6,STOP • panel M2,304 SS,supplier,1,23.8256,119.1,40.74,74.5,123.1,46.74,78.5,9CA9B1,,,,HOLD
+Station,Frame,StopSide0,DIN 7991 M2 x 5,STOP • cheek M2,304 SS,supplier,1,20.684,119.96,44.0,50.0,124.96,48.0,54.0,9CA9B1,,,,HOLD
+Station,Frame,StopSide1,DIN 7991 M2 x 5,STOP • cheek M2,304 SS,supplier,1,20.684,119.96,44.0,66.0,124.96,48.0,70.0,9CA9B1,,,,HOLD
 Station,Frame,StopPost0,ST-Stop-post-0,STOP • adjustable backer,6061-T6,machine,1,1249.4156,119.5,41.9,42.0,123.8,49.5,82.2,B3C4CC,,,,HOLD
-Station,Frame,StopSeat10,DIN 7991 M2 x 6,STOP • panel M2,304 SS,supplier,1,23.8543,90.35,40.74,79.5,94.35,46.74,83.5,9CA9B1,,,,HOLD
-Station,Frame,StopTop,DIN 7991 M2 x 5,STOP • top M2,304 SS,supplier,1,20.7127,85.6,42.8,81.26,89.6,46.8,86.26,9CA9B1,,,,HOLD
+Station,Frame,StopSeat10,DIN 7991 M2 x 6,STOP • panel M2,304 SS,supplier,1,23.8256,90.35,40.74,79.5,94.35,46.74,83.5,9CA9B1,,,,HOLD
+Station,Frame,StopTop,DIN 7991 M2 x 5,STOP • top M2,304 SS,supplier,1,20.684,85.6,42.8,81.26,89.6,46.8,86.26,9CA9B1,,,,HOLD
 Station,Frame,StopPost1,ST-Stop-post-1,STOP • adjustable backer,6061-T6,machine,1,500.1381,84.2,41.9,76.2,95.1,47.4,85.1,B3C4CC,,,,HOLD
-Station,Frame,StopFloor,DIN 7991 M2 x 4,STOP • seat M2,304 SS,supplier,1,17.5711,119.55,3.8,34.66,123.55,7.8,38.66,9CA9B1,,,,HOLD
-Station,Frame,StopPan,StopPan,STOP • folded recess,5052-H32,laser + form,1,3521.5874,80.0,0.7,37.5,124.9,41.9,85.0,E19B3C,,,,HOLD
+Station,Frame,StopFloor,DIN 7991 M2 x 4,STOP • seat M2,304 SS,supplier,1,17.5424,119.55,3.8,34.66,123.55,7.8,38.66,9CA9B1,,,,HOLD
+Station,Frame,StopPan,StopPan,STOP • folded recess,5052-H32,laser + form,1,3520.4174,80.0,0.7,37.5,124.9,41.9,85.0,E19B3C,,,,HOLD
 Station,Frame,StopGuard,ST-Stop-guard,STOP • side shield,PPS-GF40,mould,1,2621.127,80.0,0.7,38.7,89.1,40.7,85.1,E19B3C,,,Seat to floor on dielectric bond. Maintain 0.35 to Control edge.,HOLD
 Station,STOP,S9400Mushroom,XB5AS8442,STOP • Ø40 maintained operator,red polymer,supplier,1,24388.7566,84.3,1.2,39.8,124.3,33.9,79.8,CC422B,Schneider XB5AS8442,,NC1 and panel fixing included. Front projection 39.5.,HOLD
 Station,STOP,S9400Head,Included with XB5AS8442,STOP • sealed collar,polymer,supplier,1,4345.7003,90.05,33.9,45.55,118.55,41.9,74.05,282D35,,,,HOLD
@@ -281,13 +284,13 @@ Station,Frame,S9671,D2F-01F-D3,S9671 • plunger,Omron resin,supplier,1,442.3822
 Station,Frame,S9671_tail,Included with S9671,S9671 • 1 COM / 3 NO / 2 NC,plated alloy,supplier,3,7.8828,113.5,174.82,65.8,117.0,187.18,66.2,CBCFD3,,,,HOLD
 Station,Frame,S9673,D2F-01F-D3,S9673 • plunger,Omron resin,supplier,1,442.3822,117.0,174.6,75.1,123.5,187.4,80.9,282D35,Omron D2F p3–4,,,HOLD
 Station,Frame,S9673_tail,Included with S9673,S9673 • 1 COM / 3 NO / 2 NC,plated alloy,supplier,3,7.8828,113.5,174.82,77.8,117.0,187.18,78.2,CBCFD3,,,,HOLD
-Station,Frame,RolePin1,ST-Role-post,Position • double shear post,304 SS,turn,1,71.5708,117.1,176.35,59.45,119.9,179.15,83.55,9CA9B1,,,,HOLD
-Station,Frame,RolePin2,ST-Role-post,Position • double shear post,304 SS,turn,1,71.5708,117.1,182.85,59.45,119.9,185.65,83.55,9CA9B1,,,,HOLD
-Station,Frame,RoleMount1,DIN 7991 M2 x 6,Position • cheek M2,304 SS,supplier,1,23.8543,118.96,170.2,62.2,124.96,174.2,66.2,9CA9B1,,,,HOLD
-Station,Frame,RoleMount2,DIN 7991 M2 x 6,Position • cheek M2,304 SS,supplier,1,23.8543,118.96,170.2,77.6,124.96,174.2,81.6,9CA9B1,,,,HOLD
-Station,Frame,RoleMount3,DIN 7991 M2 x 6,Position • cheek M2,304 SS,supplier,1,23.8543,118.96,188.0,60.2,124.96,192.0,64.2,9CA9B1,,,,HOLD
-Station,Frame,RoleMount4,DIN 7991 M2 x 6,Position • cheek M2,304 SS,supplier,1,23.8543,118.96,188.0,78.8,124.96,192.0,82.8,9CA9B1,,,,HOLD
-Station,Frame,RoleStand,ST-Role-stand,B • channel for two role proofs,PPS-GF40,machine,1,3324.5668,114.5,169.6,59.45,123.8,192.25,83.0,345169,,,,HOLD
+Station,Frame,RolePin1,ST-Role-post,Position • M1.6 shoulder keeper,304 SS,turn,1,71.898,117.025,176.275,59.65,119.975,179.225,84.0,9CA9B1,,,,HOLD
+Station,Frame,RolePin2,ST-Role-post,Position • M1.6 shoulder keeper,304 SS,turn,1,71.898,117.025,182.775,59.65,119.975,185.725,84.0,9CA9B1,,,,HOLD
+Station,Frame,RoleMount1,DIN 7991 M2 x 6,Position • cheek M2,304 SS,supplier,1,23.8256,118.96,170.2,62.2,124.96,174.2,66.2,9CA9B1,,,,HOLD
+Station,Frame,RoleMount2,DIN 7991 M2 x 6,Position • cheek M2,304 SS,supplier,1,23.8256,118.96,170.2,77.6,124.96,174.2,81.6,9CA9B1,,,,HOLD
+Station,Frame,RoleMount3,DIN 7991 M2 x 6,Position • cheek M2,304 SS,supplier,1,23.8256,118.96,188.0,60.2,124.96,192.0,64.2,9CA9B1,,,,HOLD
+Station,Frame,RoleMount4,DIN 7991 M2 x 6,Position • cheek M2,304 SS,supplier,1,23.8256,118.96,188.0,78.8,124.96,192.0,82.8,9CA9B1,,,,HOLD
+Station,Frame,RoleStand,ST-Role-stand,B • channel for two role proofs,PPS-GF40,machine,1,3327.4809,114.5,169.6,59.45,123.8,192.25,83.0,345169,,,,HOLD
 Station,Frame,APlug1,ST-Blank,A • insulating witness 1,unfilled PEEK,turn,1,65.1802,0.0,168.9,62.9,3.2,175.1,69.1,E2E7DD,,,Bond back flange to wall. Flush at X0. No conductor.,HOLD
 Station,Frame,APlug2,ST-Blank,A • insulating witness 2,unfilled PEEK,turn,1,65.1802,0.0,168.9,74.9,3.2,175.1,81.1,E2E7DD,,,Bond back flange to wall. Flush at X0. No conductor.,HOLD
 Station,Frame,CtrlPin00,ST-control-pin,Control operator • Ø1.94 pin,304 SS,turn,1,40.342,67.27,21.75,72.5,80.25,24.75,75.5,CBCFD3,,,Stake both end lands. Check switch mounting fit.,HOLD
@@ -301,19 +304,21 @@ Station,Frame,S9672_act,Included with S9672,S9672 • moving contact,PBT,supplie
 Station,Frame,S9672_tail,Included with S9672,S9672 • 1 COM / 3 NO / 2 NC,plated alloy,supplier,3,3.78,73.8,20.97,69.0,74.2,32.03,72.5,CBCFD3,,,,HOLD
 Station,Frame,StartStem,ST-Start-piston,Start • shouldered guide,PEEK,turn,1,63.1347,71.25,21.8,79.95,76.75,27.3,85.66,E2E7DD,,momentary,Set after measuring operating height. Lock cap on stem.,HOLD
 Station,Frame,StartHat,ST-Start-cap,Start • push cap,PEEK,turn,1,50.5827,69.95,20.5,84.9,78.05,28.6,86.04,408D78,,momentary,,HOLD
+Station,Frame,StartSpring,ST-Start-spring,Start • return assist,302 spring,wind,1,3.7114,70.9799,21.5299,82.25,77.0201,27.5701,84.9,9CA9B1,,momentary,,HOLD
 Station,Frame,S9401,D2F-01L-D3,S9401 • hinge,Omron resin,supplier,1,442.3822,71.1,35.2,69.5,76.9,48.0,76.0,282D35,Omron D2F p3–4,,,HOLD
 Station,Frame,S9401_act,Included with S9401,S9401 • moving contact,stainless,supplier,1,14.9415,72.5,35.65,76.0,75.5,48.45,80.3,9CA9B1,,,,HOLD
 Station,Frame,S9401_tail,Included with S9401,S9401 • 1 COM / 3 NO / 2 NC,plated alloy,supplier,3,7.8828,73.8,35.42,66.0,74.2,47.78,69.5,CBCFD3,,,,HOLD
 Station,Frame,ResetStem,ST-Reset-piston,Reset • shouldered guide,PEEK,turn,1,57.3798,71.25,45.25,80.3,76.75,50.75,85.46,E2E7DD,,momentary,Set after measuring operating height. Lock cap on stem.,HOLD
 Station,Frame,ResetHat,ST-Reset-cap,Reset • push cap,PEEK,turn,1,50.5827,69.95,43.95,84.7,78.05,52.05,85.84,3BA795,,momentary,,HOLD
+Station,Frame,ResetSpring,ST-Reset-spring,Reset • return assist,302 spring,wind,1,0.7935,71.0747,45.0747,81.25,76.9253,50.9253,84.7,9CA9B1,,momentary,,HOLD
 Station,Frame,S9685,D2F-01L-D3,S9685 • hinge,Omron resin,supplier,1,442.3822,71.1,50.2,69.5,76.9,63.0,76.0,282D35,Omron D2F p3–4,,,HOLD
 Station,Frame,S9685_tail,Included with S9685,S9685 • 1 COM / 3 NO / 2 NC,plated alloy,supplier,3,7.8828,73.8,50.42,66.0,74.2,62.78,69.5,CBCFD3,,,,HOLD
 Station,Frame,PilotNut,ST-Pilot-bush,Pilot • M6 x 0.75 insert,knurled brass,turn,1,50.1408,70.26,59.26,81.45,77.74,66.74,84.65,CD8F45,,,,HOLD
-Station,Frame,CtrlCap0,DIN 7991 M2 x 5,Upper controls • M2 flush,304 SS,supplier,1,20.7127,67.1,27.8,81.26,71.1,31.8,86.26,9CA9B1,,,,HOLD
-Station,Frame,CtrlCap1,DIN 7991 M2 x 5,Upper controls • M2 flush,304 SS,supplier,1,20.7127,76.9,37.5,81.26,80.9,41.5,86.26,9CA9B1,,,,HOLD
-Station,Frame,CtrlCap2,DIN 7991 M2 x 5,Upper controls • M2 flush,304 SS,supplier,1,20.7127,67.1,55.0,81.26,71.1,59.0,86.26,9CA9B1,,,,HOLD
-Station,Frame,CtrlCap3,DIN 7991 M2 x 5,Upper controls • M2 flush,304 SS,supplier,1,20.7127,76.9,55.0,81.26,80.9,59.0,86.26,9CA9B1,,,,HOLD
-Station,Frame,Controls,ST-Controls,"START, RESET and S02 pilot • carrier",PPS-GF40,machine,1,5876.7297,67.75,19.5,69.55,80.25,67.95,85.1,345169,,,,HOLD
+Station,Frame,CtrlCap0,DIN 7991 M2 x 5,Upper controls • M2 flush,304 SS,supplier,1,20.684,67.1,27.8,81.26,71.1,31.8,86.26,9CA9B1,,,,HOLD
+Station,Frame,CtrlCap1,DIN 7991 M2 x 5,Upper controls • M2 flush,304 SS,supplier,1,20.684,76.9,37.5,81.26,80.9,41.5,86.26,9CA9B1,,,,HOLD
+Station,Frame,CtrlCap2,DIN 7991 M2 x 5,Upper controls • M2 flush,304 SS,supplier,1,20.684,67.1,55.0,81.26,71.1,59.0,86.26,9CA9B1,,,,HOLD
+Station,Frame,CtrlCap3,DIN 7991 M2 x 5,Upper controls • M2 flush,304 SS,supplier,1,20.684,76.9,55.0,81.26,80.9,59.0,86.26,9CA9B1,,,,HOLD
+Station,Frame,Controls,ST-Controls,"START, RESET and S02 pilot • carrier",PPS-GF40,machine,1,5822.4891,67.75,19.5,69.55,80.25,67.95,85.1,345169,,,,HOLD
 Station,Boot cradle,S9407,D2F-01L-D3,S9407 • hinge,Omron resin,supplier,1,442.3822,8.15,67.0,68.5,20.95,72.8,75.0,282D35,Omron D2F p3–4,,,HOLD
 Station,Boot cradle,S9407_act,Included with S9407,S9407 • moving contact,stainless,supplier,1,12.5892,8.6,68.4,75.0,21.4,71.4,76.55,9CA9B1,,,,HOLD
 Station,Boot cradle,S9407_tail,Included with S9407,S9407 • 1 COM / 3 NO / 2 NC,plated alloy,supplier,3,7.8828,8.37,69.7,65.0,20.73,70.1,68.5,CBCFD3,,,,HOLD
@@ -324,12 +329,12 @@ Station,Boot cradle,S9402_tail,Included with S9402,S9402 • 1 COM / 3 NO / 2 NC
 Station,Boot cradle,S9402Pin0,ST-Keeper-pin,Keeper • headed dowel,304 SS,turn,1,29.7169,28.95,65.5,68.55,31.85,75.22,71.45,CBCFD3,,,Stake shank into bearing shoulder. Check axle pullout.,HOLD
 Station,Boot cradle,S9402Pin1,ST-Keeper-pin,Keeper • headed dowel,304 SS,turn,1,29.7169,35.45,65.5,68.55,38.35,75.22,71.45,CBCFD3,,,Stake shank into bearing shoulder. Check axle pullout.,HOLD
 Station,Boot cradle,S9402Sleeve,ST-Boot-sleeve,M2 • threaded steel bush,304 SS,turn,1,10.5839,38.94,71.84,79.85,42.06,74.96,82.2,9CA9B1,,,,HOLD
-Station,Boot cradle,SupportFront0,DIN 7991 M2 x 4,Inlet • left return M2,304 SS,supplier,1,17.5711,1.04,66.0,50.6,5.04,70.0,54.6,9CA9B1,,,,HOLD
-Station,Boot cradle,SupportFront1,DIN 7991 M2 x 4,Inlet • left return M2,304 SS,supplier,1,17.5711,1.04,71.0,50.6,5.04,75.0,54.6,9CA9B1,,,,HOLD
-Station,Boot cradle,FrontRail0,DIN 7991 M2 x 5,Intake rail • M2 flush,304 SS,supplier,1,20.7127,8.5,67.9,81.26,12.5,71.9,86.26,9CA9B1,,,,HOLD
-Station,Boot cradle,FrontRail1,DIN 7991 M2 x 5,Intake rail • M2 flush,304 SS,supplier,1,20.7127,47.0,67.9,81.26,51.0,71.9,86.26,9CA9B1,,,,HOLD
-Station,Boot cradle,FrontRail2,DIN 7991 M2 x 5,Intake rail • M2 flush,304 SS,supplier,1,20.7127,74.25,69.85,81.26,78.25,73.85,86.26,9CA9B1,,,,HOLD
-Station,Boot cradle,UpperFront,ST-Front-bridge,Front rail • battery and key,PPS-GF40,machine,1,6394.4248,2.2,65.5,49.1,80.0,75.4,85.1,345169,,,,HOLD
+Station,Boot cradle,SupportFront0,DIN 7991 M2 x 4,Inlet • left return M2,304 SS,supplier,1,17.5424,1.04,66.0,50.6,5.04,70.0,54.6,9CA9B1,,,,HOLD
+Station,Boot cradle,SupportFront1,DIN 7991 M2 x 4,Inlet • left return M2,304 SS,supplier,1,17.5424,1.04,71.0,50.6,5.04,75.0,54.6,9CA9B1,,,,HOLD
+Station,Boot cradle,FrontRail0,DIN 7991 M2 x 5,Intake rail • M2 flush,304 SS,supplier,1,20.684,8.5,67.9,81.26,12.5,71.9,86.26,9CA9B1,,,,HOLD
+Station,Boot cradle,FrontRail1,DIN 7991 M2 x 5,Intake rail • M2 flush,304 SS,supplier,1,20.684,47.0,67.9,81.26,51.0,71.9,86.26,9CA9B1,,,,HOLD
+Station,Boot cradle,FrontRail2,DIN 7991 M2 x 5,Intake rail • M2 flush,304 SS,supplier,1,20.684,74.25,69.85,81.26,78.25,73.85,86.26,9CA9B1,,,,HOLD
+Station,Boot cradle,UpperFront,ST-Front-bridge,Front rail • battery and key,PPS-GF40,machine,1,6395.2844,2.2,65.5,49.1,80.0,75.4,85.1,345169,,,,HOLD
 Station,Boot cradle,S9408,D2F-01L-D3,S9408 • hinge,Omron resin,supplier,1,442.3822,11.6,106.15,68.5,24.4,111.95,75.0,282D35,Omron D2F p3–4,,,HOLD
 Station,Boot cradle,S9408_act,Included with S9408,S9408 • moving contact,stainless,supplier,1,12.5892,12.05,107.55,75.0,24.85,110.55,76.55,9CA9B1,,,,HOLD
 Station,Boot cradle,S9408_tail,Included with S9408,S9408 • 1 COM / 3 NO / 2 NC,plated alloy,supplier,3,7.8828,11.82,108.85,65.0,24.18,109.25,68.5,CBCFD3,,,,HOLD
@@ -345,20 +350,20 @@ Station,Boot cradle,S9406_act,Included with S9406,S9406 • moving contact,stain
 Station,Boot cradle,S9406_tail,Included with S9406,S9406 • 1 COM / 3 NO / 2 NC,plated alloy,supplier,3,7.8828,48.17,107.5,65.0,60.53,107.9,68.5,CBCFD3,,,,HOLD
 Station,Boot cradle,S9406Pin0,ST-Guard-pin,Guard • Ø1.94 pin,304 SS,turn,1,27.7857,50.13,102.8,69.03,52.07,112.2,70.97,9CA9B1,,,,HOLD
 Station,Boot cradle,S9406Pin1,ST-Guard-pin,Guard • Ø1.94 pin,304 SS,turn,1,27.7857,56.63,102.8,69.03,58.57,112.2,70.97,9CA9B1,,,,HOLD
-Station,Boot cradle,TieRail0,DIN 7991 M2 x 8,Inlet • carrier M2,304 SS,supplier,1,30.1375,2.6,106.5,77.06,6.6,110.5,85.06,9CA9B1,,,,HOLD
-Station,Boot cradle,TieRail1,DIN 7991 M2 x 8,Inlet • carrier M2,304 SS,supplier,1,30.1375,119.4,106.5,77.06,123.4,110.5,85.06,9CA9B1,,,,HOLD
-Station,Boot cradle,AftRail0,DIN 7991 M2 x 5,Outlet rail • M2 flush,304 SS,supplier,1,20.7127,10.5,106.35,81.26,14.5,110.35,86.26,9CA9B1,,,,HOLD
-Station,Boot cradle,AftRail1,DIN 7991 M2 x 5,Outlet rail • M2 flush,304 SS,supplier,1,20.7127,68.6,106.35,81.26,72.6,110.35,86.26,9CA9B1,,,,HOLD
-Station,Boot cradle,UpperRear,ST-Back-bridge,Rear rail • battery and lid,PPS-GF40,machine,1,7124.4989,2.15,102.8,68.15,123.85,113.2,85.1,345169,,,,HOLD
+Station,Boot cradle,TieRail0,DIN 7991 M2 x 8,Inlet • carrier M2,304 SS,supplier,1,30.1088,2.6,106.5,77.06,6.6,110.5,85.06,9CA9B1,,,,HOLD
+Station,Boot cradle,TieRail1,DIN 7991 M2 x 8,Inlet • carrier M2,304 SS,supplier,1,30.1088,119.4,106.5,77.06,123.4,110.5,85.06,9CA9B1,,,,HOLD
+Station,Boot cradle,AftRail0,DIN 7991 M2 x 5,Outlet rail • M2 flush,304 SS,supplier,1,20.684,10.5,106.35,81.26,14.5,110.35,86.26,9CA9B1,,,,HOLD
+Station,Boot cradle,AftRail1,DIN 7991 M2 x 5,Outlet rail • M2 flush,304 SS,supplier,1,20.684,68.6,106.35,81.26,72.6,110.35,86.26,9CA9B1,,,,HOLD
+Station,Boot cradle,UpperRear,ST-Back-bridge,Rear rail • battery and lid,PPS-GF40,machine,1,7126.5337,2.15,102.8,68.15,123.85,113.2,85.1,345169,,,,HOLD
 Station,Boot cradle,KeyPin,ST-Service-pin,Inhibit • through retainer,302 spring,machine,1,1.9439,19.45,65.5,79.7,19.95,75.4,80.2,CBCFD3,,,,HOLD
 Station,Boot cradle,ServiceKey,ST-Service-key,Inhibit • captured service key,unfilled PEEK,turn,1,120.1946,18.175,67.025,76.55,23.925,72.775,86.2,E19B3C,,servicekey,,HOLD
 Station,Boot cradle,S9408Foot,ST-Guard-pin-insert,Hood • insulated proof pin,unfilled PEEK,turn,1,32.4436,23.025,107.575,76.55,25.975,110.525,86.3,E2E7DD,,roof,,HOLD
 Station,Boot cradle,S9406Stud,ST-Hood-M3,Cover latched • shoulder M3,304 SS,turn,1,55.2538,57.85,104.7,80.4,63.85,110.7,86.2,CBCFD3,,roof,,HOLD
 Station,Boot cradle,S9406Foot,ST-Hood-pin,Cover latched • insulating nose,unfilled PEEK,turn,1,10.9159,59.9,106.75,76.55,61.8,108.65,80.4,E2E7DD,,roof,,HOLD
-Station,Boot cradle,InletBolt00,M2 x 10 d4.0,Inlet carrier • M2 edge screw,304 SS,supplier,1,36.4207,60.5096,68.345,72.7772,64.5096,78.345,76.7772,9CA9B1,,,,HOLD
-Station,Boot cradle,InletBolt01,M2 x 10 d4.0,Inlet carrier • M2 edge screw,304 SS,supplier,1,36.4207,74.2916,68.345,73.0183,78.2916,78.345,77.0183,9CA9B1,,,,HOLD
-Station,Boot cradle,InletBolt10,M2 x 13 d4.0,Inlet carrier • M2 edge screw,304 SS,supplier,1,45.8455,60.5096,99.155,72.7772,64.5096,112.155,76.7772,9CA9B1,,,,HOLD
-Station,Boot cradle,InletBolt11,M2 x 13 d4.0,Inlet carrier • M2 edge screw,304 SS,supplier,1,45.8455,74.2916,99.155,73.0183,78.2916,112.155,77.0183,9CA9B1,,,,HOLD
+Station,Boot cradle,InletBolt00,M2 x 10 d4.0,Inlet carrier • M2 edge screw,304 SS,supplier,1,36.392,60.5096,68.345,72.7772,64.5096,78.345,76.7772,9CA9B1,,,,HOLD
+Station,Boot cradle,InletBolt01,M2 x 10 d4.0,Inlet carrier • M2 edge screw,304 SS,supplier,1,36.392,74.2916,68.345,73.0183,78.2916,78.345,77.0183,9CA9B1,,,,HOLD
+Station,Boot cradle,InletBolt10,M2 x 13 d4.0,Inlet carrier • M2 edge screw,304 SS,supplier,1,45.8168,60.5096,99.155,72.7772,64.5096,112.155,76.7772,9CA9B1,,,,HOLD
+Station,Boot cradle,InletBolt11,M2 x 13 d4.0,Inlet carrier • M2 edge screw,304 SS,supplier,1,45.8168,74.2916,99.155,73.0183,78.2916,112.155,77.0183,9CA9B1,,,,HOLD
 Station,Boot socket,Boot_JBAT2_1_shell,1327FP,JBAT2.1 • finger-proof shell,Anderson resin,supplier,1,682.4516,55.6622,80.65,69.7926,80.4204,88.55,83.8507,CC422B,DS-PP1545 p30,,,HOLD
 Station,Boot socket,Boot_JBAT2_1_contact,261G3-LPBK,JBAT2.1 • low-force 10 AWG,silver plated Cu,supplier,1,130.5643,57.5561,82.06,71.6808,78.3164,87.14,80.8251,CBCFD3,DS-PP1545 p31,,,HOLD
 Station,Boot socket,Boot_JBAT2K00,Boot-nib,PP • keyway retention,retention compound,laser + form,1,0.8605,76.4623,80.52,73.1221,77.823,81.0,75.4233,3BA795,,,,HOLD
@@ -367,23 +372,23 @@ Station,Boot socket,Boot_JBAT2_2_shell,1327G6FP,JBAT2.2 • finger-proof shell,A
 Station,Boot socket,Boot_JBAT2_2_contact,261G3-LPBK,JBAT2.2 • low-force 10 AWG,silver plated Cu,supplier,1,130.5643,57.5561,91.06,71.6808,78.3164,96.14,80.8251,CBCFD3,DS-PP1545 p31,,,HOLD
 Station,Boot socket,Boot_JBAT2K10,Boot-nib,PP • keyway retention,retention compound,laser + form,1,0.8605,76.4623,89.52,73.1221,77.823,90.0,75.4233,3BA795,,,,HOLD
 Station,Boot socket,Boot_JBAT2K11,Boot-nib,PP • keyway retention,retention compound,laser + form,1,0.8605,76.4623,97.2,73.1221,77.823,97.68,75.4233,3BA795,,,,HOLD
-Station,Boot socket,Boot_J102_103_body,43025-1000,J102_103 • 10 way,Molex moulding,supplier,1,779.3568,52.6353,81.175,60.0877,68.5129,97.025,72.7281,282D35,43025 family drawing,,,HOLD
+Station,Boot socket,Boot_J102_103_body,43025-1000,J102_103 • 10 way,Molex moulding,supplier,1,791.3158,52.6392,81.175,60.0974,67.9299,97.025,72.9663,282D35,43025 family drawing,,,HOLD
 Station,Boot socket,Boot_J102_103_C4,43030-0002,J102_103 • cavity 4,plated copper,supplier,1,16.4255,53.5389,85.19,62.3386,64.5446,87.01,66.6055,E5AC49,Molex 43020/25,,,HOLD
 Station,Boot socket,Boot_J102_103_C5,43030-0002,J102_103 • cavity 5,plated copper,supplier,1,16.4255,53.5389,82.19,62.3386,64.5446,84.01,66.6055,E5AC49,Molex 43020/25,,,HOLD
 Station,Boot socket,Boot_J102_103_C9,43030-0002,J102_103 • cavity 9,plated copper,supplier,1,16.4255,54.3154,85.19,65.2363,65.321,87.01,69.5033,E5AC49,Molex 43020/25,,,HOLD
 Station,Boot socket,Boot_J102_103_C10,43030-0002,J102_103 • cavity 10,plated copper,supplier,1,16.4255,54.3154,82.19,65.2363,65.321,84.01,69.5033,E5AC49,Molex 43020/25,,,HOLD
-Station,Boot socket,Boot_Receiver,ST-Boot-body,Battery • guarded inlet,PPS-GF40,machine,1,6766.2995,47.4772,75.4,58.5808,82.3058,102.8,84.2255,345169,,,,HOLD
-Station,Boot socket,Boot_Release,ST-Boot-release,Micro-Fit • insulated lift release,unfilled PEEK,machine,1,23.1364,67.1606,87.35,70.2413,74.18,90.85,83.0899,E19B3C,,,Relief between PP housings. Confirm travel.,HOLD
-Station,Frame,Front,Front,Intake • plate,5052-H32,laser,1,7464.0281,1.0,0.7,0.6,125.0,2.2,56.8,D0DAE0,,,,HOLD
-Station,Frame,Rear,Rear,Exhaust • plate,5052-H32,laser,1,14171.194,1.0,201.8,0.6,125.0,203.3,85.1,345169,,,,HOLD
-Station,Frame,Tray,Tray,Folded lower chassis,5052-H32,laser + form,1,55795.0832,1.0,2.4,0.6,125.0,201.6,59.5,345169,,,,HOLD
-Station,Frame,Lid,Lid,Shroud • folded lid,5052-H32,laser + form,1,29637.8792,1.0,2.4,57.0,125.0,201.6,86.3,D0DAE0,,,,HOLD
-Station,A rail,A_Boss84_0,Base-M25,M2.5 • base bushing,knurled brass,turn,1,24.5056,4.55,82.2,59.5,8.15,85.8,64.15,CD8F45,,,,HOLD
-Station,A rail,A_Boss98_0,Base-M25,M2.5 • base bushing,knurled brass,turn,1,24.5056,4.55,96.2,59.5,8.15,99.8,64.15,CD8F45,,,,HOLD
-Station,A rail,A_Boss105_0,Base-M25,M2.5 • base bushing,knurled brass,turn,1,24.5056,4.55,103.2,59.5,8.15,106.8,64.15,CD8F45,,,,HOLD
-Station,A rail,A_Boss159_5,Base-M25,M2.5 • base bushing,knurled brass,turn,1,24.5056,4.55,157.7,59.5,8.15,161.3,64.15,CD8F45,,,,HOLD
-Station,A rail,A_Nut87,Bridge-M3,M3 • bridge bushing,knurled brass,turn,1,33.8114,3.1,85.5,76.85,7.1,89.5,83.0,CD8F45,,,,HOLD
-Station,A rail,A_Nut159,Bridge-M3,M3 • bridge bushing,knurled brass,turn,1,33.8114,3.1,157.5,76.85,7.1,161.5,83.0,CD8F45,,,,HOLD
+Station,Boot socket,Boot_Receiver,ST-Boot-body,Battery • guarded inlet,PPS-GF40,machine,1,6757.9984,47.4772,75.4,58.5808,82.3058,102.8,84.2255,345169,,,,HOLD
+Station,Boot socket,Boot_Release,ST-Boot-release,Micro-Fit • insulated lift release,unfilled PEEK,machine,1,27.4424,65.9194,87.35,70.693,74.18,90.85,83.0899,E19B3C,,,Relief between PP housings. Confirm travel.,HOLD
+Station,Frame,Front,Front,Intake • plate,5052-H32,laser,1,7470.0106,1.0,0.7,0.6,125.0,2.2,56.8,D0DAE0,,,,HOLD
+Station,Frame,Rear,Rear,Exhaust • plate,5052-H32,laser,1,14182.6385,1.0,201.8,0.6,125.0,203.3,85.1,345169,,,,HOLD
+Station,Frame,Tray,Tray,Folded lower chassis,5052-H32,laser + form,1,54590.6372,1.0,2.4,0.6,125.0,201.6,58.8,345169,,,,HOLD
+Station,Frame,Lid,Lid,Shroud • folded lid,5052-H32,laser + form,1,29611.5976,1.0,2.4,57.0,125.0,201.6,86.3,D0DAE0,,,,HOLD
+Station,A rail,A_Boss88_5,ST-Barrel,Side mount • captive M2 nut,CW614N,turn + mill,1,44.3167,2.2,86.25,53.4,7.45,90.75,57.9,CD8F45,,,"Register flange against lug. Maximum .04 compression, grade by neck length.",HOLD
+Station,A rail,A_Boss98_0,ST-Barrel,Side mount • captive M2 nut,CW614N,turn + mill,1,44.3167,2.2,95.75,53.4,7.45,100.25,57.9,CD8F45,,,"Register flange against lug. Maximum .04 compression, grade by neck length.",HOLD
+Station,A rail,A_Boss105_0,ST-Barrel,Side mount • captive M2 nut,CW614N,turn + mill,1,44.3167,2.2,102.75,53.4,7.45,107.25,57.9,CD8F45,,,"Register flange against lug. Maximum .04 compression, grade by neck length.",HOLD
+Station,A rail,A_Boss159_5,ST-Barrel,Side mount • captive M2 nut,CW614N,turn + mill,1,44.3167,2.2,157.25,53.4,7.45,161.75,57.9,CD8F45,,,"Register flange against lug. Maximum .04 compression, grade by neck length.",HOLD
+Station,A rail,A_Nut87,Bridge-M3,M3 • bridge bushing,17-4 PH H1150,turn,1,32.6003,3.1,85.5,74.6,7.1,89.5,83.0,9CA9B1,,,"Face flush. Ø3.55 counterbore, 4.80 deep.",HOLD
+Station,A rail,A_Nut159,Bridge-M3,M3 • bridge bushing,17-4 PH H1150,turn,1,32.6003,3.1,157.5,74.6,7.1,161.5,83.0,9CA9B1,,,"Face flush. Ø3.55 counterbore, 4.80 deep.",HOLD
 Station,A rail,A_JA9105_P1_shell,1327FP,JA9105.P1 • finger-proof shell,Anderson resin,supplier,1,682.4516,-4.0,115.05,67.3,20.6,122.95,75.7,CC422B,DS-PP1545 p30,,,HOLD
 Station,A rail,A_JA9105_P1_contact,261G3-LPBK,JA9105.P1 • low-force 10 AWG,silver plated Cu,supplier,1,130.5643,-2.2,116.46,68.96,18.8,121.54,74.04,CBCFD3,DS-PP1545 p31,,,HOLD
 Station,A rail,A_Nib00,Keyway-nib,PP • opposed keyway seat,retention compound,laser + form,1,1.6314,17.85,114.49,70.42,18.68,115.4,72.58,3BA795,,,Post-fill at lock groove. Verify housing resin and pull.,HOLD
@@ -392,22 +397,24 @@ Station,A rail,A_JA9105_P2_shell,1327G6FP,JA9105.P2 • finger-proof shell,Ander
 Station,A rail,A_JA9105_P2_contact,261G3-LPBK,JA9105.P2 • low-force 10 AWG,silver plated Cu,supplier,1,130.5643,-2.2,131.46,68.96,18.8,136.54,74.04,CBCFD3,DS-PP1545 p31,,,HOLD
 Station,A rail,A_Nib10,Keyway-nib,PP • opposed keyway seat,retention compound,laser + form,1,1.6314,17.85,129.49,70.42,18.68,130.4,72.58,3BA795,,,Post-fill at lock groove. Verify housing resin and pull.,HOLD
 Station,A rail,A_Nib11,Keyway-nib,PP • opposed keyway seat,retention compound,laser + form,1,1.6314,17.85,137.6,70.42,18.68,138.51,72.58,3BA795,,,Post-fill at lock groove. Verify housing resin and pull.,HOLD
-Station,A rail,A_HeelScrew0,DIN 7991 M2.5 x 8,PP • rear keeper screw,304 SS,supplier,1,48.4673,14.7,124.0,65.9,22.7,129.0,70.9,9CA9B1,,,,HOLD
-Station,A rail,A_HeelScrew1,DIN 7991 M2.5 x 8,PP • rear keeper screw,304 SS,supplier,1,48.4673,14.7,124.0,72.1,22.7,129.0,77.1,9CA9B1,,,,HOLD
-Station,A rail,A_Keeper,Rail-A-back,PP • jacket clearance and backstop,PPS-GF40,machine,1,521.4122,20.62,113.55,65.1,22.82,139.45,77.9,213A49,,,,HOLD
-Station,A rail,A_ShutterPin,Slide-pin,Barrier • fixed guide,304 SS,turn,1,26.1255,1.88,140.075,59.7,3.08,141.275,82.8,CBCFD3,,,,HOLD
-Station,A rail,A_SlideUpper,Rail-R-slide,Upper • manual barrier,PPS-GF40,machine,1,219.7841,-5.48,113.9,76.8,4.05,141.85,81.9,E19B3C,,shutter1,,HOLD
-Station,A rail,A_SlideLower,Rail-R-slide,Lower • manual barrier,PPS-GF40,machine,1,219.7841,-5.48,113.9,61.1,4.05,141.85,66.2,E19B3C,,shutter-1,,HOLD
-Station,A rail,A_JA9105_body,43025-1200,JA9105 • 12 way,Molex moulding,supplier,1,917.8451,-3.03,143.36,62.075,10.97,153.92,80.925,282D35,43025 family drawing,,,HOLD
+Station,A rail,A_HeelScrew0,DIN 7991 M2.5 x 8,PP • rear keeper screw,304 SS,supplier,1,48.8375,14.7,124.0,65.9,22.7,129.0,70.9,9CA9B1,,,,HOLD
+Station,A rail,A_HeelScrew1,DIN 7991 M2.5 x 8,PP • rear keeper screw,304 SS,supplier,1,48.8375,14.7,124.0,72.1,22.7,129.0,77.1,9CA9B1,,,,HOLD
+Station,A rail,A_Keeper,Rail-A-back,PP • jacket clearance and backstop,PPS-GF40,machine,1,521.7938,20.62,113.55,65.1,22.82,139.45,77.9,213A49,,,,HOLD
+Station,A rail,A_ShutterPin,Slide-pin,Barrier • headed guide,304 SS,turn,1,27.7509,1.48,139.675,59.55,3.48,141.675,82.94,CBCFD3,,,Upset the top after inserting both blades.,HOLD
+Station,A rail,A_SlideUpper,Rail-R-slide,Upper • manual barrier,PPS-GF40,machine,1,216.7322,-5.48,114.25,76.8,4.05,141.85,81.9,E19B3C,,shutter1,,HOLD
+Station,A rail,A_BrakeUpper,ST-Drag,Upper • slide drag pad,silicone V-0 50A,die cut,1,2.3327,3.65,140.075,77.75,4.28,141.275,80.95,3BA795,,shutter1,Bond in fin pocket. 0.75 free and 0.63 installed. Grade pull force individually.,HOLD
+Station,A rail,A_SlideLower,Rail-R-slide,Lower • manual barrier,PPS-GF40,machine,1,216.7322,-5.48,114.25,61.1,4.05,141.85,66.2,E19B3C,,shutter-1,,HOLD
+Station,A rail,A_BrakeLower,ST-Drag,Lower • slide drag pad,silicone V-0 50A,die cut,1,2.3327,3.65,140.075,62.05,4.28,141.275,65.25,3BA795,,shutter-1,Bond in fin pocket. 0.75 free and 0.63 installed. Grade pull force individually.,HOLD
+Station,A rail,A_JA9105_body,43025-1200,JA9105 • 12 way,Molex moulding,supplier,1,928.0181,-3.03,143.37,62.075,10.97,154.2,80.925,282D35,43025 family drawing,,,HOLD
 Station,A rail,A_JA9105_C1,43030-0002,JA9105 • cavity 1,plated copper,supplier,1,16.4255,-2.27,145.09,63.09,8.73,146.91,64.91,E5AC49,Molex 43020/25,,,HOLD
 Station,A rail,A_JA9105_C2,43030-0002,JA9105 • cavity 2,plated copper,supplier,1,16.4255,-2.27,145.09,66.09,8.73,146.91,67.91,E5AC49,Molex 43020/25,,,HOLD
 Station,A rail,A_JA9105_C3,43030-0002,JA9105 • cavity 3,plated copper,supplier,1,16.4255,-2.27,145.09,69.09,8.73,146.91,70.91,E5AC49,Molex 43020/25,,,HOLD
 Station,A rail,A_JA9105_C4,43030-0002,JA9105 • cavity 4,plated copper,supplier,1,16.4255,-2.27,145.09,72.09,8.73,146.91,73.91,E5AC49,Molex 43020/25,,,HOLD
 Station,A rail,A_JA9105_C7,43030-0002,JA9105 • cavity 7,plated copper,supplier,1,16.4255,-2.27,148.09,63.09,8.73,149.91,64.91,E5AC49,Molex 43020/25,,,HOLD
 Station,A rail,A_JA9105_C8,43030-0002,JA9105 • cavity 8,plated copper,supplier,1,16.4255,-2.27,148.09,66.09,8.73,149.91,67.91,E5AC49,Molex 43020/25,,,HOLD
-Station,A rail,A_SignalScrew0,DIN 7991 M1.6 x 4,Signal • rib keeper screw,304 SS,supplier,1,10.8479,8.465,140.22,63.4,12.465,143.42,66.6,9CA9B1,,,,HOLD
-Station,A rail,A_SignalScrew1,DIN 7991 M1.6 x 4,Signal • rib keeper screw,304 SS,supplier,1,10.8479,8.465,140.22,76.4,12.465,143.42,79.6,9CA9B1,,,,HOLD
-Station,A rail,A_SignalKeeper,ST-MF-heel,Signal • rib keeper,PPS-GF40,machine,1,302.7929,10.26,139.95,61.7,12.5,151.78,81.3,213A49,,,,HOLD
+Station,A rail,A_SignalScrew0,DIN 7991 M1.6 x 4,Signal • rib keeper screw,304 SS,supplier,1,10.9726,8.465,140.22,63.4,12.465,143.42,66.6,9CA9B1,,,,HOLD
+Station,A rail,A_SignalScrew1,DIN 7991 M1.6 x 4,Signal • rib keeper screw,304 SS,supplier,1,10.9726,8.465,140.22,76.4,12.465,143.42,79.6,9CA9B1,,,,HOLD
+Station,A rail,A_SignalKeeper,ST-MF-heel,Signal • rib keeper,PPS-GF40,machine,1,331.7406,9.78,139.95,61.7,12.5,151.78,81.3,213A49,,,,HOLD
 Station,A rail,A_J1801_C1_cup,C3-CUP-A,J1801_C1 • gold target,Au/Ni brass,turn,1,18.4779,0.0,164.35,64.85,7.5,166.65,67.15,E5AC49,proposed solder adapter,,,HOLD
 Station,A rail,A_J1801_C2_cup,C3-CUP-A,J1801_C2 • gold target,Au/Ni brass,turn,1,18.4779,0.0,164.35,68.85,7.5,166.65,71.15,E5AC49,proposed solder adapter,,,HOLD
 Station,A rail,A_J1801_C3_cup,C3-CUP-A,J1801_C3 • gold target,Au/Ni brass,turn,1,18.4779,0.0,164.35,72.85,7.5,166.65,75.15,E5AC49,proposed solder adapter,,,HOLD
@@ -423,13 +430,13 @@ Station,A rail,A_S9404_act,Included with S9404,S9404 • moving contact,stainles
 Station,A rail,A_S9404_tail,Included with S9404,S9404 • 1 COM / 3 NO / 2 NC,plated alloy,supplier,3,7.8828,17.8,150.82,71.45,18.2,163.18,74.95,CBCFD3,,,,HOLD
 Station,A rail,A_S9404Pin0,Rivet-R0,Rear • upset rivet,316 SS,turn,1,29.9596,12.2,152.425,75.125,22.24,155.075,77.775,CBCFD3,,,,HOLD
 Station,A rail,A_S9404Pin1,Rivet-R1,Rear • upset rivet,316 SS,turn,1,41.5408,8.2,158.925,75.125,22.24,161.575,77.775,CBCFD3,,,,HOLD
-Station,A rail,A_Body,Rail-A,A • indexed carrier,PPS-GF40,machine,1,11441.1481,-10.1,80.0,59.5,21.9,168.5,83.0,213A49,,,,HOLD
-Station,B rail,B_Boss86_6,Base-M25,M2.5 • base bushing,knurled brass,turn,1,24.5056,117.85,84.8,59.5,121.45,88.4,64.15,CD8F45,,,,HOLD
-Station,B rail,B_Boss98_0,Base-M25,M2.5 • base bushing,knurled brass,turn,1,24.5056,117.85,96.2,59.5,121.45,99.8,64.15,CD8F45,,,,HOLD
-Station,B rail,B_Boss105_0,Base-M25,M2.5 • base bushing,knurled brass,turn,1,24.5056,117.85,103.2,59.5,121.45,106.8,64.15,CD8F45,,,,HOLD
-Station,B rail,B_Boss159_5,Base-M25,M2.5 • base bushing,knurled brass,turn,1,24.5056,117.85,157.7,59.5,121.45,161.3,64.15,CD8F45,,,,HOLD
-Station,B rail,B_Nut87,Bridge-M3,M3 • bridge bushing,knurled brass,turn,1,33.8114,118.9,85.5,76.85,122.9,89.5,83.0,CD8F45,,,,HOLD
-Station,B rail,B_Nut159,Bridge-M3,M3 • bridge bushing,knurled brass,turn,1,33.8114,118.9,157.5,76.85,122.9,161.5,83.0,CD8F45,,,,HOLD
+Station,A rail,A_Body,Rail-A,A • indexed carrier,PPS-GF40,machine,1,12032.2763,-10.1,80.0,52.55,21.9,168.5,83.0,213A49,,,,HOLD
+Station,B rail,B_Boss88_5,ST-Barrel,Side mount • captive M2 nut,CW614N,turn + mill,1,44.3167,118.55,86.25,53.4,123.8,90.75,57.9,CD8F45,,,"Register flange against lug. Maximum .04 compression, grade by neck length.",HOLD
+Station,B rail,B_Boss98_0,ST-Barrel,Side mount • captive M2 nut,CW614N,turn + mill,1,44.3167,118.55,95.75,53.4,123.8,100.25,57.9,CD8F45,,,"Register flange against lug. Maximum .04 compression, grade by neck length.",HOLD
+Station,B rail,B_Boss105_0,ST-Barrel,Side mount • captive M2 nut,CW614N,turn + mill,1,44.3167,118.55,102.75,53.4,123.8,107.25,57.9,CD8F45,,,"Register flange against lug. Maximum .04 compression, grade by neck length.",HOLD
+Station,B rail,B_Boss159_5,ST-Barrel,Side mount • captive M2 nut,CW614N,turn + mill,1,44.3167,118.55,157.25,53.4,123.8,161.75,57.9,CD8F45,,,"Register flange against lug. Maximum .04 compression, grade by neck length.",HOLD
+Station,B rail,B_Nut87,Bridge-M3,M3 • bridge bushing,17-4 PH H1150,turn,1,32.6003,118.9,85.5,74.6,122.9,89.5,83.0,9CA9B1,,,"Face flush. Ø3.55 counterbore, 4.80 deep.",HOLD
+Station,B rail,B_Nut159,Bridge-M3,M3 • bridge bushing,17-4 PH H1150,turn,1,32.6003,118.9,157.5,74.6,122.9,161.5,83.0,9CA9B1,,,"Face flush. Ø3.55 counterbore, 4.80 deep.",HOLD
 Station,B rail,B_Guide_1,Index-1,Guide_1 • pressed alignment pilot,17-4 PH H900,turn,1,376.8275,120.2,105.25,68.75,136.7,110.75,74.25,9CA9B1,,,,HOLD
 Station,B rail,B_Guide_2,Index-2,Guide_2 • pressed alignment pilot,17-4 PH H900,turn,1,250.3784,120.2,157.25,69.25,136.7,161.75,73.75,9CA9B1,,,,HOLD
 Station,B rail,B_JB9105_P1_shell,1327FP,JB9105.P1 • finger-proof shell,Anderson resin,supplier,1,682.4516,105.4,115.05,67.3,130.0,122.95,75.7,CC422B,DS-PP1545 p30,,,HOLD
@@ -440,21 +447,23 @@ Station,B rail,B_JB9105_P2_shell,1327G6FP,JB9105.P2 • finger-proof shell,Ander
 Station,B rail,B_JB9105_P2_contact,261G3-LPBK,JB9105.P2 • low-force 10 AWG,silver plated Cu,supplier,1,130.5643,107.2,131.46,68.96,128.2,136.54,74.04,CBCFD3,DS-PP1545 p31,,,HOLD
 Station,B rail,B_Nib10,Keyway-nib,PP • opposed keyway seat,retention compound,laser + form,1,1.6314,107.32,129.49,70.42,108.15,130.4,72.58,3BA795,,,Post-fill at lock groove. Verify housing resin and pull.,HOLD
 Station,B rail,B_Nib11,Keyway-nib,PP • opposed keyway seat,retention compound,laser + form,1,1.6314,107.32,137.6,70.42,108.15,138.51,72.58,3BA795,,,Post-fill at lock groove. Verify housing resin and pull.,HOLD
-Station,B rail,B_HeelScrew0,DIN 7991 M2.5 x 8,PP • rear keeper screw,304 SS,supplier,1,48.4673,103.3,124.0,65.9,111.3,129.0,70.9,9CA9B1,,,,HOLD
-Station,B rail,B_HeelScrew1,DIN 7991 M2.5 x 8,PP • rear keeper screw,304 SS,supplier,1,48.4673,103.3,124.0,72.1,111.3,129.0,77.1,9CA9B1,,,,HOLD
-Station,B rail,B_Keeper,Rail-B-back,PP • jacket clearance and backstop,PPS-GF40,machine,1,570.0317,103.18,113.55,65.1,105.38,139.45,77.9,213A49,,,,HOLD
-Station,B rail,B_ShutterPin,Slide-pin,Barrier • fixed guide,304 SS,turn,1,26.1255,122.92,111.725,59.7,124.12,112.925,82.8,CBCFD3,,,,HOLD
-Station,B rail,B_SlideUpper,Rail-L-slide,Upper • manual barrier,PPS-GF40,machine,1,219.7841,121.95,111.15,76.8,131.48,139.1,81.9,E19B3C,,shutter1,,HOLD
-Station,B rail,B_SlideLower,Rail-L-slide,Lower • manual barrier,PPS-GF40,machine,1,219.7841,121.95,111.15,61.1,131.48,139.1,66.2,E19B3C,,shutter-1,,HOLD
-Station,B rail,B_JB9105_body,43020-1200,JB9105 • 12 way,Molex moulding,supplier,1,1300.8664,112.2,143.36,59.025,129.09,152.31,83.975,282D35,43020 family drawing,,,HOLD
-Station,B rail,B_JB9105_C1,43031-0002,JB9105 • cavity 1,plated copper,supplier,1,19.9891,114.69,145.01,63.01,127.09,146.99,64.99,E5AC49,Molex 43020/25,,,HOLD
-Station,B rail,B_JB9105_C2,43031-0002,JB9105 • cavity 2,plated copper,supplier,1,19.9891,114.69,145.01,66.01,127.09,146.99,67.99,E5AC49,Molex 43020/25,,,HOLD
-Station,B rail,B_JB9105_C3,43031-0002,JB9105 • cavity 3,plated copper,supplier,1,19.9891,114.69,145.01,69.01,127.09,146.99,70.99,E5AC49,Molex 43020/25,,,HOLD
-Station,B rail,B_JB9105_C4,43031-0002,JB9105 • cavity 4,plated copper,supplier,1,19.9891,114.69,145.01,72.01,127.09,146.99,73.99,E5AC49,Molex 43020/25,,,HOLD
-Station,B rail,B_JB9105_C7,43031-0002,JB9105 • cavity 7,plated copper,supplier,1,19.9891,114.69,148.01,63.01,127.09,149.99,64.99,E5AC49,Molex 43020/25,,,HOLD
-Station,B rail,B_JB9105_C8,43031-0002,JB9105 • cavity 8,plated copper,supplier,1,19.9891,114.69,148.01,66.01,127.09,149.99,67.99,E5AC49,Molex 43020/25,,,HOLD
-Station,B rail,B_JB9105_C11,43031-0002,JB9105 • cavity 11,plated copper,supplier,1,19.9891,114.69,148.01,75.01,127.09,149.99,76.99,E5AC49,Molex 43020/25,,,HOLD
-Station,B rail,B_JB9105_C12,43031-0002,JB9105 • cavity 12,plated copper,supplier,1,19.9891,114.69,148.01,78.01,127.09,149.99,79.99,E5AC49,Molex 43020/25,,,HOLD
+Station,B rail,B_HeelScrew0,DIN 7991 M2.5 x 8,PP • rear keeper screw,304 SS,supplier,1,48.8375,103.3,124.0,65.9,111.3,129.0,70.9,9CA9B1,,,,HOLD
+Station,B rail,B_HeelScrew1,DIN 7991 M2.5 x 8,PP • rear keeper screw,304 SS,supplier,1,48.8375,103.3,124.0,72.1,111.3,129.0,77.1,9CA9B1,,,,HOLD
+Station,B rail,B_Keeper,Rail-B-back,PP • jacket clearance and backstop,PPS-GF40,machine,1,570.4135,103.18,113.55,65.1,105.38,139.45,77.9,213A49,,,,HOLD
+Station,B rail,B_ShutterPin,Slide-pin,Barrier • headed guide,304 SS,turn,1,27.7509,122.52,111.675,59.55,124.52,113.675,82.94,CBCFD3,,,Upset the top after inserting both blades.,HOLD
+Station,B rail,B_SlideUpper,Rail-L-slide,Upper • manual barrier,PPS-GF40,machine,1,216.7322,121.95,111.5,76.8,131.48,139.1,81.9,E19B3C,,shutter1,,HOLD
+Station,B rail,B_BrakeUpper,ST-Drag,Upper • slide drag pad,silicone V-0 50A,die cut,1,2.3327,121.72,112.075,77.75,122.35,113.275,80.95,3BA795,,shutter1,Bond in fin pocket. 0.75 free and 0.63 installed. Grade pull force individually.,HOLD
+Station,B rail,B_SlideLower,Rail-L-slide,Lower • manual barrier,PPS-GF40,machine,1,216.7322,121.95,111.5,61.1,131.48,139.1,66.2,E19B3C,,shutter-1,,HOLD
+Station,B rail,B_BrakeLower,ST-Drag,Lower • slide drag pad,silicone V-0 50A,die cut,1,2.3327,121.72,112.075,62.05,122.35,113.275,65.25,3BA795,,shutter-1,Bond in fin pocket. 0.75 free and 0.63 installed. Grade pull force individually.,HOLD
+Station,B rail,B_JB9105_body,43020-1200,JB9105 • 12 way,Molex moulding,supplier,1,1560.0807,112.2,143.375,58.977,129.09,152.325,84.023,282D35,43020 family drawing,,,HOLD
+Station,B rail,B_JB9105_C1,43031-0002,JB9105 • cavity 1,plated copper,supplier,1,15.8632,114.69,145.01,63.01,127.09,146.99,64.99,E5AC49,Molex 43020/25,,,HOLD
+Station,B rail,B_JB9105_C2,43031-0002,JB9105 • cavity 2,plated copper,supplier,1,15.8632,114.69,145.01,66.01,127.09,146.99,67.99,E5AC49,Molex 43020/25,,,HOLD
+Station,B rail,B_JB9105_C3,43031-0002,JB9105 • cavity 3,plated copper,supplier,1,15.8632,114.69,145.01,69.01,127.09,146.99,70.99,E5AC49,Molex 43020/25,,,HOLD
+Station,B rail,B_JB9105_C4,43031-0002,JB9105 • cavity 4,plated copper,supplier,1,15.8632,114.69,145.01,72.01,127.09,146.99,73.99,E5AC49,Molex 43020/25,,,HOLD
+Station,B rail,B_JB9105_C7,43031-0002,JB9105 • cavity 7,plated copper,supplier,1,15.8632,114.69,148.01,63.01,127.09,149.99,64.99,E5AC49,Molex 43020/25,,,HOLD
+Station,B rail,B_JB9105_C8,43031-0002,JB9105 • cavity 8,plated copper,supplier,1,15.8632,114.69,148.01,66.01,127.09,149.99,67.99,E5AC49,Molex 43020/25,,,HOLD
+Station,B rail,B_JB9105_C11,43031-0002,JB9105 • cavity 11,plated copper,supplier,1,15.8632,114.69,148.01,75.01,127.09,149.99,76.99,E5AC49,Molex 43020/25,,,HOLD
+Station,B rail,B_JB9105_C12,43031-0002,JB9105 • cavity 12,plated copper,supplier,1,15.8632,114.69,148.01,78.01,127.09,149.99,79.99,E5AC49,Molex 43020/25,,,HOLD
 Station,B rail,B_J1802_C1_cup,C3-CUP-B,J1802_C1 • spring seat,Au/Ni brass,turn,1,10.2555,118.5,164.35,64.85,123.1,166.65,67.15,E5AC49,proposed solder adapter,,,HOLD
 Station,B rail,B_J1802_C1_sleeve,P70-1000045R,J1802_C1 • barrel,Au/Ni brass,supplier,1,4.0182,123.1,164.5,65.0,125.6,166.5,67.0,E5AC49,Harwin DRG-02618,,,HOLD
 Station,B rail,B_J1802_C1_tip,Included with barrel,J1802_C1 • sprung plunger,Au/Ni brass,supplier,1,1.1133,124.1,165.05,65.55,126.0,165.95,66.45,E5AC49,,plunger,,HOLD
@@ -478,15 +487,23 @@ Station,B rail,B_S9405_act,Included with S9405,S9405 • moving contact,stainles
 Station,B rail,B_S9405_tail,Included with S9405,S9405 • 1 COM / 3 NO / 2 NC,plated alloy,supplier,3,7.8828,107.8,150.82,71.45,108.2,163.18,74.95,CBCFD3,,,,HOLD
 Station,B rail,B_S9405Pin0,Rivet-R0,Rear • upset rivet,316 SS,turn,1,29.9596,103.76,152.425,75.125,113.8,155.075,77.775,CBCFD3,,,,HOLD
 Station,B rail,B_S9405Pin1,Rivet-R1,Rear • upset rivet,316 SS,turn,1,41.5408,103.76,158.925,75.125,117.8,161.575,77.775,CBCFD3,,,,HOLD
-Station,B rail,B_Body,Rail-B,B • indexed carrier,PPS-GF40,machine,1,11014.3354,104.1,80.0,59.5,126.0,168.5,83.0,345169,,,,HOLD
+Station,B rail,B_Body,Rail-B,B • indexed carrier,PPS-GF40,machine,1,11663.4062,104.1,80.0,52.55,126.0,168.5,83.0,345169,,,,HOLD
 Member,Frame,S9685_act,Included with S9685,S9685 • moving contact,stainless,supplier,1,14.9415,72.5,50.65,76.0,75.5,63.45,80.3,9CA9B1,,,,HOLD
 Member,Frame,Blank,ST-Pilot-blank,No pilot • blank,PEEK,turn,1,164.4027,69.75,58.75,81.65,78.25,67.25,86.1,213A49,,blank,"Two-pin drive. Calibrate to installed travel, retain thread mechanically.",HOLD
 Pilot,Pilot,S9685_act,Included with S9685,S9685 • moving contact,stainless,supplier,1,12.5892,72.5,50.65,76.0,75.5,63.45,77.55,9CA9B1,,,,HOLD
 Pilot,Pilot,PilotToken,C3-PILOT,S02 • unique appointment,PEEK,turn,1,173.7089,69.75,58.75,77.55,78.25,67.25,86.1,F1AD2C,,pilot,"Two-pin drive. Calibrate to installed travel, retain thread mechanically.",HOLD
 EndRole,Frame,S9671_act,Included with S9671,S9671 • moving contact,PBT,supplier,1,1.0526,123.5,178.43,64.88,123.87,179.7,67.12,9CA9B1,,,,HOLD
+EndRole,Frame,S9671Stop,ST-Role-stop,S9671 • calibrated travel limiter,unfilled PEEK,turn,1,10.7583,123.54,176.775,63.725,124.98,181.325,68.275,E2E7DD,,,,HOLD
+EndRole,Frame,S9671Grade,C3-CAM-ADJ,S9671 • matched depth disc,unfilled PEEK,turn,1,2.6786,123.87,177.59,64.54,124.27,180.51,67.46,E19B3C,,,"One retained disc, select or lap to measured operation. Never stack.",HOLD
 EndRole,Frame,S9673_act,Included with S9673,S9673 • moving contact,PBT,supplier,1,1.0526,123.5,178.43,76.88,123.87,179.7,79.12,9CA9B1,,,,HOLD
+EndRole,Frame,S9673Stop,ST-Role-stop,S9673 • calibrated travel limiter,unfilled PEEK,turn,1,10.7583,123.54,176.775,75.725,124.98,181.325,80.275,E2E7DD,,,,HOLD
+EndRole,Frame,S9673Grade,C3-CAM-ADJ,S9673 • matched depth disc,unfilled PEEK,turn,1,2.6786,123.87,177.59,76.54,124.27,180.51,79.46,E19B3C,,,"One retained disc, select or lap to measured operation. Never stack.",HOLD
 VacantRole,Switch positions,S9671_act,Included with S9671,S9671 • moving contact,PBT,supplier,1,2.7026,123.5,178.43,64.88,124.45,179.7,67.12,9CA9B1,,,,HOLD
 VacantRole,Switch positions,S9673_act,Included with S9673,S9673 • moving contact,PBT,supplier,1,2.7026,123.5,178.43,76.88,124.45,179.7,79.12,9CA9B1,,,,HOLD
+VacantRole,VacantRole,S9671Stop,ST-Role-stop,S9671 • calibrated travel limiter,unfilled PEEK,turn,1,10.7583,124.12,176.775,63.725,125.56,181.325,68.275,E2E7DD,,,,HOLD
+VacantRole,VacantRole,S9671Grade,C3-CAM-ADJ,S9671 • matched depth disc,unfilled PEEK,turn,1,2.6786,124.45,177.59,64.54,124.85,180.51,67.46,E19B3C,,,"One retained disc, select or lap to measured operation. Never stack.",HOLD
+VacantRole,VacantRole,S9673Stop,ST-Role-stop,S9673 • calibrated travel limiter,unfilled PEEK,turn,1,10.7583,124.12,176.775,75.725,125.56,181.325,80.275,E2E7DD,,,,HOLD
+VacantRole,VacantRole,S9673Grade,C3-CAM-ADJ,S9673 • matched depth disc,unfilled PEEK,turn,1,2.6786,124.45,177.59,76.54,124.85,180.51,79.46,E19B3C,,,"One retained disc, select or lap to measured operation. Never stack.",HOLD
 Engaged,Boot cradle,S9402_act,Included with S9402,S9402 • moving contact,stainless,supplier,1,12.5892,27.7,70.5,75.0,40.5,73.5,76.55,9CA9B1,,,,HOLD
 Engaged,Boot cradle,S9403_act,Included with S9403,S9403 • moving contact,stainless,supplier,1,12.5892,27.7,104.7,75.0,40.5,107.7,76.55,9CA9B1,,,,HOLD
 Disengaged,Switch positions,S9402_act,Included with S9402,S9402 • moving contact,stainless,supplier,1,14.9415,27.7,70.5,75.0,40.5,73.5,79.3,9CA9B1,,,,HOLD
@@ -504,17 +521,17 @@ Plug,Moving boot,JBAT1_2_shell,1327G6FP,JBAT1.2 • finger-proof shell,Anderson 
 Plug,Moving boot,JBAT1_2_contact,261G3-LPBK,JBAT1.2 • low-force 10 AWG,silver plated Cu,supplier,1,130.5643,-18.8,91.06,-2.54,2.2,96.14,2.54,CBCFD3,DS-PP1545 p31,,,HOLD
 Plug,Moving boot,JBAT1K10,Boot-nib,PP • keyway retention,retention compound,laser + form,1,0.8605,-18.68,89.52,-1.08,-17.85,90.0,1.08,3BA795,,,,HOLD
 Plug,Moving boot,JBAT1K11,Boot-nib,PP • keyway retention,retention compound,laser + form,1,0.8605,-18.68,97.2,-1.08,-17.85,97.68,1.08,3BA795,,,,HOLD
-Plug,Moving boot,J110_body,43020-1000,J110 • 10 way,Molex moulding,supplier,1,1132.8012,-13.8,78.125,-16.64,3.09,100.075,-7.69,282D35,43020 family drawing,,,HOLD
-Plug,Moving boot,J110_C4,43031-0002,J110 • cavity 4,plated copper,supplier,1,19.9891,-11.31,85.11,-14.99,1.09,87.09,-13.01,E5AC49,Molex 43020/25,,,HOLD
-Plug,Moving boot,J110_C5,43031-0002,J110 • cavity 5,plated copper,supplier,1,19.9891,-11.31,82.11,-14.99,1.09,84.09,-13.01,E5AC49,Molex 43020/25,,,HOLD
-Plug,Moving boot,J110_C9,43031-0002,J110 • cavity 9,plated copper,supplier,1,19.9891,-11.31,85.11,-11.99,1.09,87.09,-10.01,E5AC49,Molex 43020/25,,,HOLD
-Plug,Moving boot,J110_C10,43031-0002,J110 • cavity 10,plated copper,supplier,1,19.9891,-11.31,82.11,-11.99,1.09,84.09,-10.01,E5AC49,Molex 43020/25,,,HOLD
-Plug,Moving boot,Screw0,DIN 7991 M2 x 10,Rear • grip screw,304 SS,supplier,1,36.4207,-42.65,76.45,-4.59,-38.65,80.45,5.41,9CA9B1,,,,HOLD
-Plug,Moving boot,Screw1,DIN 7991 M2 x 10,Rear • grip screw,304 SS,supplier,1,36.4207,-42.65,97.75,-4.59,-38.65,101.75,5.41,9CA9B1,,,,HOLD
-Plug,Moving boot,CableScrew0,DIN 7991 M2 x 22,Front • grip screw,304 SS,supplier,1,74.1198,-27.0,76.25,-17.86,-23.0,80.25,4.14,9CA9B1,,,,HOLD
-Plug,Moving boot,CableScrew1,DIN 7991 M2 x 22,Front • grip screw,304 SS,supplier,1,74.1198,-27.0,97.95,-17.86,-23.0,101.95,4.14,9CA9B1,,,,HOLD
-Plug,Moving boot,Cap,ST-Plug-clamp,Jaw lead breakout • removable clamp,PBT-GF30 V-0,machine,1,2803.2558,-43.6,75.4,-17.9,-22.5,102.8,-0.001,3BA795,,,,HOLD
-Plug,Moving boot,Shell,ST-Plug-case,Battery plug • indexed carrier,PBT-GF30 V-0,machine,1,8030.0502,-43.6,71.4,-17.9,-0.15,106.8,5.45,213A49,,,,HOLD
+Plug,Moving boot,J110_body,43020-1000,J110 • 10 way,Molex moulding,supplier,1,1345.1511,-13.8,78.077,-16.625,3.09,100.123,-7.675,282D35,43020 family drawing,,,HOLD
+Plug,Moving boot,J110_C4,43031-0002,J110 • cavity 4,plated copper,supplier,1,15.8632,-11.31,85.11,-14.99,1.09,87.09,-13.01,E5AC49,Molex 43020/25,,,HOLD
+Plug,Moving boot,J110_C5,43031-0002,J110 • cavity 5,plated copper,supplier,1,15.8632,-11.31,82.11,-14.99,1.09,84.09,-13.01,E5AC49,Molex 43020/25,,,HOLD
+Plug,Moving boot,J110_C9,43031-0002,J110 • cavity 9,plated copper,supplier,1,15.8632,-11.31,85.11,-11.99,1.09,87.09,-10.01,E5AC49,Molex 43020/25,,,HOLD
+Plug,Moving boot,J110_C10,43031-0002,J110 • cavity 10,plated copper,supplier,1,15.8632,-11.31,82.11,-11.99,1.09,84.09,-10.01,E5AC49,Molex 43020/25,,,HOLD
+Plug,Moving boot,Screw0,DIN 7991 M2 x 10,Rear • grip screw,304 SS,supplier,1,36.392,-42.65,76.45,-4.59,-38.65,80.45,5.41,9CA9B1,,,,HOLD
+Plug,Moving boot,Screw1,DIN 7991 M2 x 10,Rear • grip screw,304 SS,supplier,1,36.392,-42.65,97.75,-4.59,-38.65,101.75,5.41,9CA9B1,,,,HOLD
+Plug,Moving boot,CableScrew0,DIN 7991 M2 x 22,Front • grip screw,304 SS,supplier,1,74.0911,-27.0,76.25,-17.86,-23.0,80.25,4.14,9CA9B1,,,,HOLD
+Plug,Moving boot,CableScrew1,DIN 7991 M2 x 22,Front • grip screw,304 SS,supplier,1,74.0911,-27.0,97.95,-17.86,-23.0,101.95,4.14,9CA9B1,,,,HOLD
+Plug,Moving boot,Cap,ST-Plug-clamp,Jaw lead breakout • removable clamp,PBT-GF30 V-0,machine,1,2804.2214,-43.6,75.4,-17.9,-22.5,102.8,-0.001,3BA795,,,,HOLD
+Plug,Moving boot,Shell,ST-Plug-case,Battery plug • indexed carrier,PBT-GF30 V-0,machine,1,7902.3814,-43.6,71.4,-17.9,-0.15,106.8,5.45,213A49,,,,HOLD
 Plug,Moving boot,BootLock1Clip,ST-Bootee-clip,Battery • captive ring,301 spring,laser,1,1.4362,-22.099,71.775,2.9482,-18.9959,75.025,4.0128,9CA9B1,,,Install through side relief and stake. Verify captive travel.,HOLD
 Plug,Moving boot,BootLock1Screw,ST-Boot-lock,M2 captive lock 1,304 SS,turn,1,21.1237,-22.5218,71.7,-4.5002,-17.5678,75.1,5.0757,CBCFD3,,bootlock,Calibrate after measuring the individual operating height.,HOLD
 Plug,Moving boot,BootLock1Tip,ST-Boot-pin,adjustable insulating tip 1,unfilled PEEK,turn,1,6.2854,-19.2609,72.65,-7.4782,-16.994,74.15,-3.0334,E2E7DD,,bootlock,Calibrate after measuring the individual operating height.,HOLD
@@ -526,33 +543,33 @@ LeadGuard,Detached lead • guard,CapRing0,ST-Blind-ring,Blind • captive ring,
 LeadGuard,Detached lead • guard,CapScrew1,ST-Battery-blind,Blind • captive M1.6 screw,304 SS,turn,1,19.3236,-3.55,98.9,1.9,6.3,101.9,4.9,CBCFD3,,retained,,HOLD
 LeadGuard,Detached lead • guard,CapRing1,ST-Blind-ring,Blind • captive ring,301 spring,laser,1,1.0955,3.66,98.95,1.95,3.9,101.7848,4.85,9CA9B1,,,Stake outer edge after seating.,HOLD
 LeadGuard,Detached lead • guard,PlugCover,ST-Battery-shield,Jaw lead • insulating blind cap,PBT V-0,mould,1,2403.7486,-0.15,75.4,-17.9,6.45,102.8,5.45,E19B3C,,,,HOLD
-Cap,Cap rail,Nut87,Bridge-M3,M3 • bridge bushing,knurled brass,turn,1,33.8114,3.1,85.5,76.85,7.1,89.5,83.0,CD8F45,,,,HOLD
-Cap,Cap rail,Nut159,Bridge-M3,M3 • bridge bushing,knurled brass,turn,1,33.8114,3.1,157.5,76.85,7.1,161.5,83.0,CD8F45,,,,HOLD
-Cap,Cap rail,J9107_body,43025-1200,J9107 • 12 way,Molex moulding,supplier,1,917.8451,-3.03,143.36,62.075,10.97,153.92,80.925,282D35,43025 family drawing,,,HOLD
+Cap,Cap rail,Nut87,Bridge-M3,M3 • bridge bushing,17-4 PH H1150,turn,1,32.6003,3.1,85.5,74.6,7.1,89.5,83.0,9CA9B1,,,"Face flush. Ø3.55 counterbore, 4.80 deep.",HOLD
+Cap,Cap rail,Nut159,Bridge-M3,M3 • bridge bushing,17-4 PH H1150,turn,1,32.6003,3.1,157.5,74.6,7.1,161.5,83.0,9CA9B1,,,"Face flush. Ø3.55 counterbore, 4.80 deep.",HOLD
+Cap,Cap rail,J9107_body,43025-1200,J9107 • 12 way,Molex moulding,supplier,1,928.0181,-3.03,143.37,62.075,10.97,154.2,80.925,282D35,43025 family drawing,,,HOLD
 Cap,Cap rail,J9107_C1,43030-0002,J9107 • cavity 1,plated copper,supplier,1,16.4255,-2.27,145.09,63.09,8.73,146.91,64.91,E5AC49,Molex 43020/25,,,HOLD
 Cap,Cap rail,J9107_C2,43030-0002,J9107 • cavity 2,plated copper,supplier,1,16.4255,-2.27,145.09,66.09,8.73,146.91,67.91,E5AC49,Molex 43020/25,,,HOLD
 Cap,Cap rail,J9107_C11,43030-0002,J9107 • cavity 11,plated copper,supplier,1,16.4255,-2.27,148.09,75.09,8.73,149.91,76.91,E5AC49,Molex 43020/25,,,HOLD
 Cap,Cap rail,J9107_C12,43030-0002,J9107 • cavity 12,plated copper,supplier,1,16.4255,-2.27,148.09,78.09,8.73,149.91,79.91,E5AC49,Molex 43020/25,,,HOLD
-Cap,Cap rail,SignalScrew0,DIN 7991 M1.6 x 4,Signal • rib keeper screw,304 SS,supplier,1,10.8479,8.465,140.22,63.4,12.465,143.42,66.6,9CA9B1,,,,HOLD
-Cap,Cap rail,SignalScrew1,DIN 7991 M1.6 x 4,Signal • rib keeper screw,304 SS,supplier,1,10.8479,8.465,140.22,76.4,12.465,143.42,79.6,9CA9B1,,,,HOLD
-Cap,Cap rail,SignalKeeper,ST-MF-heel,Signal • rib keeper,PPS-GF40,machine,1,302.7929,10.26,139.95,61.7,12.5,151.78,81.3,213A49,,,,HOLD
+Cap,Cap rail,SignalScrew0,DIN 7991 M1.6 x 4,Signal • rib keeper screw,304 SS,supplier,1,10.9726,8.465,140.22,63.4,12.465,143.42,66.6,9CA9B1,,,,HOLD
+Cap,Cap rail,SignalScrew1,DIN 7991 M1.6 x 4,Signal • rib keeper screw,304 SS,supplier,1,10.9726,8.465,140.22,76.4,12.465,143.42,79.6,9CA9B1,,,,HOLD
+Cap,Cap rail,SignalKeeper,ST-MF-heel,Signal • rib keeper,PPS-GF40,machine,1,331.7406,9.78,139.95,61.7,12.5,151.78,81.3,213A49,,,,HOLD
 Cap,Cap rail,J1803_C2_cup,C3-CUP-A,J1803_C2 • gold target,Au/Ni brass,turn,1,18.4779,0.0,164.35,68.85,7.5,166.65,71.15,E5AC49,proposed solder adapter,,,HOLD
 Cap,Cap rail,J1803_C3_cup,C3-CUP-A,J1803_C3 • gold target,Au/Ni brass,turn,1,18.4779,0.0,164.35,72.85,7.5,166.65,75.15,E5AC49,proposed solder adapter,,,HOLD
-Cap,Cap rail,Body,Rail-Cap,Passive end • cam and shroud frame,PPS-GF40,machine,1,21380.0038,-10.1,80.0,59.5,23.9,192.5,83.0,213A49,,,,HOLD
+Cap,Cap rail,Body,Rail-Cap,Passive end • cam and shroud frame,PPS-GF40,machine,1,21292.6227,-10.1,80.0,59.5,23.9,192.5,83.0,213A49,,,,HOLD
 Cap,Cap rail,Cam1Seat,ST-Cam-bush,Cam1 • knurled thread sleeve,brass,turn,1,53.6727,1.9,176.765,63.715,7.65,181.335,68.285,CD8F45,,,,HOLD
-Cap,Cap rail,Cam1Tip,ST-Cam-tip,Cam1 • replaceable insulated tip,unfilled PEEK,turn,1,11.8604,-2.13,177.71,64.66,0.69,180.39,67.34,E2E7DD,,,,HOLD
-Cap,Cap rail,Cam1Stud,ST-Cam-stud,Cam1 • M3 x 0.5,304 SS,turn,1,77.6959,-0.53,177.55,64.5,11.47,180.55,67.5,9CA9B1,,,,HOLD
+Cap,Cap rail,Cam1Tip,ST-Cam-tip,Cam1 • replaceable insulated tip,unfilled PEEK,turn,1,11.8604,-1.02,177.71,64.66,1.8,180.39,67.34,E2E7DD,,,,HOLD
+Cap,Cap rail,Cam1Stud,ST-Cam-stud,Cam1 • M3 x 0.5,304 SS,turn,1,77.6959,0.58,177.55,64.5,12.58,180.55,67.5,9CA9B1,,,,HOLD
 Cap,Cap rail,Cam1Lock,DIN 934 M3,Cam1 • M3 locknut,304 SS,supplier,1,45.9088,7.65,176.3,62.8246,10.05,181.8,69.1754,9CA9B1,,,,HOLD
 Cap,Cap rail,Cam2Seat,ST-Cam-bush,Cam2 • knurled thread sleeve,brass,turn,1,53.6727,1.9,176.765,75.715,7.65,181.335,80.285,CD8F45,,,,HOLD
-Cap,Cap rail,Cam2Tip,ST-Cam-tip,Cam2 • replaceable insulated tip,unfilled PEEK,turn,1,11.8604,-2.13,177.71,76.66,0.69,180.39,79.34,E2E7DD,,,,HOLD
-Cap,Cap rail,Cam2Stud,ST-Cam-stud,Cam2 • M3 x 0.5,304 SS,turn,1,77.6959,-0.53,177.55,76.5,11.47,180.55,79.5,9CA9B1,,,,HOLD
+Cap,Cap rail,Cam2Tip,ST-Cam-tip,Cam2 • replaceable insulated tip,unfilled PEEK,turn,1,11.8604,-1.02,177.71,76.66,1.8,180.39,79.34,E2E7DD,,,,HOLD
+Cap,Cap rail,Cam2Stud,ST-Cam-stud,Cam2 • M3 x 0.5,304 SS,turn,1,77.6959,0.58,177.55,76.5,12.58,180.55,79.5,9CA9B1,,,,HOLD
 Cap,Cap rail,Cam2Lock,DIN 934 M3,Cam2 • M3 locknut,304 SS,supplier,1,45.9088,7.65,176.3,74.8246,10.05,181.8,81.1754,9CA9B1,,,,HOLD
-Cap,Cap rail,SkinBolt00,DIN 7991 M2 x 6,End • recessed spine M2,304 SS,supplier,1,23.8543,19.06,83.0,64.0,25.06,87.0,68.0,9CA9B1,,,,HOLD
-Cap,Cap rail,SkinBolt01,DIN 7991 M2 x 6,End • recessed spine M2,304 SS,supplier,1,23.8543,19.06,83.0,75.0,25.06,87.0,79.0,9CA9B1,,,,HOLD
-Cap,Cap rail,SkinBolt10,DIN 7991 M2 x 6,End • recessed spine M2,304 SS,supplier,1,23.8543,19.06,112.0,69.5,25.06,116.0,73.5,9CA9B1,,,,HOLD
-Cap,Cap rail,SkinBolt20,DIN 7991 M2 x 6,End • recessed spine M2,304 SS,supplier,1,23.8543,19.06,185.5,64.0,25.06,189.5,68.0,9CA9B1,,,,HOLD
-Cap,Cap rail,SkinBolt21,DIN 7991 M2 x 6,End • recessed spine M2,304 SS,supplier,1,23.8543,19.06,185.5,75.0,25.06,189.5,79.0,9CA9B1,,,,HOLD
-Cap,Cap rail,Cover,Cover,End • folded spine,5052-H32,laser + form,1,4979.1682,16.1,80.0,59.5,25.1,192.5,83.0,D0DAE0,,,,HOLD
+Cap,Cap rail,SkinBolt00,DIN 7991 M2 x 6,End • recessed spine M2,304 SS,supplier,1,23.8256,19.06,83.0,64.0,25.06,87.0,68.0,9CA9B1,,,,HOLD
+Cap,Cap rail,SkinBolt01,DIN 7991 M2 x 6,End • recessed spine M2,304 SS,supplier,1,23.8256,19.06,83.0,75.0,25.06,87.0,79.0,9CA9B1,,,,HOLD
+Cap,Cap rail,SkinBolt10,DIN 7991 M2 x 6,End • recessed spine M2,304 SS,supplier,1,23.8256,19.06,112.0,69.5,25.06,116.0,73.5,9CA9B1,,,,HOLD
+Cap,Cap rail,SkinBolt20,DIN 7991 M2 x 6,End • recessed spine M2,304 SS,supplier,1,23.8256,19.06,185.5,64.0,25.06,189.5,68.0,9CA9B1,,,,HOLD
+Cap,Cap rail,SkinBolt21,DIN 7991 M2 x 6,End • recessed spine M2,304 SS,supplier,1,23.8256,19.06,185.5,75.0,25.06,189.5,79.0,9CA9B1,,,,HOLD
+Cap,Cap rail,Cover,Cover,End • folded spine,5052-H32,laser + form,1,4977.7057,16.1,80.0,59.5,25.1,192.5,83.0,D0DAE0,,,,HOLD
 Cap,Passive terminations,R1801,MRS25000C1200FCT00,R1801 • 120 Ω ±1%,coated film,supplier,1,31.9068,19.85,120.75,66.25,22.35,123.25,72.75,5990B8,Vishay 28724 p3,,,HOLD
 Cap,Passive terminations,R1801.1,Included with R1801,R1801 • trimmed lead,tinned copper,supplier,1,1.9285,20.8,121.7,63.7,21.4,127.0,66.25,CBCFD3,,,,HOLD
 Cap,Passive terminations,END_HCore,Included with END_H,43030-0002 • stripped end,tinned copper,wire,1,0.7634,4.55,145.7,63.7,7.25,146.3,64.3,CBCFD3,,,,HOLD
@@ -583,15 +600,23 @@ Cap,Cap rail,AnchorCAN,ST-Anchor-CAN,End • compliant CAN carrier,silicone V-0,
 Cap,Cap rail,AnchorCLK,ST-Anchor-CLK,End • compliant CLK carrier,silicone V-0,pot,1,116.5107,7.65,173.85,69.75,14.65,178.25,74.25,3BA795,,,Meter and mask. No compound in terminals or latch.,HOLD
 Cap,Cap rail,AnchorC2,ST-Anchor-C2,End • compliant C2 carrier,silicone V-0,pot,1,35.4005,7.65,163.8,68.65,13.85,168.05,71.35,3BA795,,,Meter and mask. No compound in terminals or latch.,HOLD
 Cap,Cap rail,AnchorC3,ST-Anchor-C3,End • compliant C3 carrier,silicone V-0,pot,1,35.4005,7.65,163.8,72.65,13.85,168.05,75.35,3BA795,,,Meter and mask. No compound in terminals or latch.,HOLD
-stationlock,Joint locks,FrontB,DIN 7991 M3 x 8,Front • bridge screw,304 SS,supplier,1,70.8047,-8.1,84.5,77.4,-2.1,90.5,85.4,9CA9B1,,lock,,HOLD
-stationlock,Joint locks,FrontA,DIN 7991 M3 x 8,Front • bridge screw,304 SS,supplier,1,70.8047,2.1,84.5,77.4,8.1,90.5,85.4,9CA9B1,,lock,,HOLD
-stationlock,Joint locks,Front,B-station-Front,Front • joint bridge,304 SS,machine,1,553.4839,-9.0,83.75,83.0,9.0,104.25,85.5,B3C4CC,,lock,,HOLD
-stationlock,Joint locks,RearB,DIN 7991 M3 x 8,Rear • bridge screw,304 SS,supplier,1,70.8047,-8.1,156.5,77.4,-2.1,162.5,85.4,9CA9B1,,lock,,HOLD
-stationlock,Joint locks,RearA,DIN 7991 M3 x 8,Rear • bridge screw,304 SS,supplier,1,70.8047,2.1,156.5,77.4,8.1,162.5,85.4,9CA9B1,,lock,,HOLD
-stationlock,Joint locks,Rear,B-station-Rear,Rear • joint bridge,304 SS,machine,1,1035.9839,-22.0,155.75,83.0,22.0,167.45,85.5,B3C4CC,,lock,,HOLD
-Keylock,Joint locks,FrontB,DIN 7991 M3 x 8,Front • bridge screw,304 SS,supplier,1,70.8047,-8.1,84.5,77.4,-2.1,90.5,85.4,9CA9B1,,lock,,HOLD
-Keylock,Joint locks,FrontA,DIN 7991 M3 x 8,Front • bridge screw,304 SS,supplier,1,70.8047,2.1,84.5,77.4,8.1,90.5,85.4,9CA9B1,,lock,,HOLD
-Keylock,Joint locks,Front,B-Key-Front,Front • joint bridge,304 SS,machine,1,403.9839,-9.0,83.75,83.0,9.0,104.25,85.5,B3C4CC,,lock,,HOLD
-Keylock,Joint locks,RearB,DIN 7991 M3 x 8,Rear • bridge screw,304 SS,supplier,1,70.8047,-8.1,156.5,77.4,-2.1,162.5,85.4,9CA9B1,,lock,,HOLD
-Keylock,Joint locks,RearA,DIN 7991 M3 x 8,Rear • bridge screw,304 SS,supplier,1,70.8047,2.1,156.5,77.4,8.1,162.5,85.4,9CA9B1,,lock,,HOLD
-Keylock,Joint locks,Rear,B-Key-Rear,Rear • joint bridge,304 SS,machine,1,645.2339,-22.0,155.75,83.0,9.0,167.45,85.5,B3C4CC,,lock,,HOLD
+stationlock,Joint locks,FrontB,20180812,Front • captive M3 x 10,303 SS,supplier,1,61.6965,-7.9,84.7,75.32,-2.3,90.3,85.32,9CA9B1,"Essentra 2642834, 2642835",lock,"Check actual hex and socket depth. 90 degree head, 4.50 threaded length.",HOLD
+stationlock,Joint locks,FrontBRing,ST-U3,M3 • bridge keeper,304 SS,laser,1,4.5685,-7.55,85.3108,83.1,-2.65,89.95,83.5,CBCFD3,,lock,Slide over plain neck. Three pulsed welds inside recess.,HOLD
+stationlock,Joint locks,FrontA,20180812,Front • captive M3 x 10,303 SS,supplier,1,61.6965,2.3,84.7,75.32,7.9,90.3,85.32,9CA9B1,"Essentra 2642834, 2642835",lock,"Check actual hex and socket depth. 90 degree head, 4.50 threaded length.",HOLD
+stationlock,Joint locks,FrontARing,ST-U3,M3 • bridge keeper,304 SS,laser,1,4.5685,2.65,85.3108,83.1,7.55,89.95,83.5,CBCFD3,,lock,Slide over plain neck. Three pulsed welds inside recess.,HOLD
+stationlock,Joint locks,Front,B-station-Front,Front • joint bridge,304 SS,machine,1,556.9612,-9.0,83.75,83.0,9.0,104.25,85.5,B3C4CC,,lock,,HOLD
+stationlock,Joint locks,RearB,20180812,Rear • captive M3 x 10,303 SS,supplier,1,61.6965,-7.9,156.7,75.32,-2.3,162.3,85.32,9CA9B1,"Essentra 2642834, 2642835",lock,"Check actual hex and socket depth. 90 degree head, 4.50 threaded length.",HOLD
+stationlock,Joint locks,RearBRing,ST-U3,M3 • bridge keeper,304 SS,laser,1,4.5685,-7.55,157.3108,83.1,-2.65,161.95,83.5,CBCFD3,,lock,Slide over plain neck. Three pulsed welds inside recess.,HOLD
+stationlock,Joint locks,RearA,20180812,Rear • captive M3 x 10,303 SS,supplier,1,61.6965,2.3,156.7,75.32,7.9,162.3,85.32,9CA9B1,"Essentra 2642834, 2642835",lock,"Check actual hex and socket depth. 90 degree head, 4.50 threaded length.",HOLD
+stationlock,Joint locks,RearARing,ST-U3,M3 • bridge keeper,304 SS,laser,1,4.5685,2.65,157.3108,83.1,7.55,161.95,83.5,CBCFD3,,lock,Slide over plain neck. Three pulsed welds inside recess.,HOLD
+stationlock,Joint locks,Rear,B-station-Rear,Rear • joint bridge,304 SS,machine,1,1039.4612,-22.0,155.75,83.0,22.0,167.45,85.5,B3C4CC,,lock,,HOLD
+Keylock,Joint locks,FrontB,20180812,Front • captive M3 x 10,303 SS,supplier,1,61.6965,-7.9,84.7,75.32,-2.3,90.3,85.32,9CA9B1,"Essentra 2642834, 2642835",lock,"Check actual hex and socket depth. 90 degree head, 4.50 threaded length.",HOLD
+Keylock,Joint locks,FrontBRing,ST-U3,M3 • bridge keeper,304 SS,laser,1,4.5685,-7.55,85.3108,83.1,-2.65,89.95,83.5,CBCFD3,,lock,Slide over plain neck. Three pulsed welds inside recess.,HOLD
+Keylock,Joint locks,FrontA,20180812,Front • captive M3 x 10,303 SS,supplier,1,61.6965,2.3,84.7,75.32,7.9,90.3,85.32,9CA9B1,"Essentra 2642834, 2642835",lock,"Check actual hex and socket depth. 90 degree head, 4.50 threaded length.",HOLD
+Keylock,Joint locks,FrontARing,ST-U3,M3 • bridge keeper,304 SS,laser,1,4.5685,2.65,85.3108,83.1,7.55,89.95,83.5,CBCFD3,,lock,Slide over plain neck. Three pulsed welds inside recess.,HOLD
+Keylock,Joint locks,Front,B-Key-Front,Front • joint bridge,304 SS,machine,1,407.4612,-9.0,83.75,83.0,9.0,104.25,85.5,B3C4CC,,lock,,HOLD
+Keylock,Joint locks,RearB,20180812,Rear • captive M3 x 10,303 SS,supplier,1,61.6965,-7.9,156.7,75.32,-2.3,162.3,85.32,9CA9B1,"Essentra 2642834, 2642835",lock,"Check actual hex and socket depth. 90 degree head, 4.50 threaded length.",HOLD
+Keylock,Joint locks,RearBRing,ST-U3,M3 • bridge keeper,304 SS,laser,1,4.5685,-7.55,157.3108,83.1,-2.65,161.95,83.5,CBCFD3,,lock,Slide over plain neck. Three pulsed welds inside recess.,HOLD
+Keylock,Joint locks,RearA,20180812,Rear • captive M3 x 10,303 SS,supplier,1,61.6965,2.3,156.7,75.32,7.9,162.3,85.32,9CA9B1,"Essentra 2642834, 2642835",lock,"Check actual hex and socket depth. 90 degree head, 4.50 threaded length.",HOLD
+Keylock,Joint locks,RearARing,ST-U3,M3 • bridge keeper,304 SS,laser,1,4.5685,2.65,157.3108,83.1,7.55,161.95,83.5,CBCFD3,,lock,Slide over plain neck. Three pulsed welds inside recess.,HOLD
+Keylock,Joint locks,Rear,B-Key-Rear,Rear • joint bridge,304 SS,machine,1,648.7112,-22.0,155.75,83.0,9.0,167.45,85.5,B3C4CC,,lock,,HOLD

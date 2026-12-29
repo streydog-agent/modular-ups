@@ -76,10 +76,10 @@ def pressure(m,case,basis,refs):
             # Countersunk through a 7.1 or 9.4 landing. The edge of the
             # receiver gives 5.12 or more of material outside each PP slot.
             reach=10. if not i else 13.
-            screw0=screw(2.,mouth+.045*side*Y,reach*side*Y,flat=True,head=4.,hexsize=1.25)
+            screw0=screw(2.,mouth+.045*side*Y,reach*side*Y,flat=True,head=4.,hexsize=1.30)
             m.add('InletBolt'+str(i)+str(j),'Inlet carrier • M2 edge screw',
                   screw0,STEEL,SS,PURCHASE,'M2 x '+str(int(reach))+' d4.0')
-            through=cs(2.20,4.58,mouth-.01*side*Y,10.*side*Y)
+            through=cs(2.20,4.51,mouth-.01*side*Y,10.*side*Y)
             bracket.shape=bore(bracket.shape,through)
             hole=cyl(2.,center-.05*side*Y,4.20*side*Y)
             shell.shape=bore(shell.shape,installed_to_local(hole,*basis))

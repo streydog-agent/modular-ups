@@ -156,41 +156,41 @@ def panel(m,tray,lid=None):
             post=bore(post,block(CX-15.25,FACE,CZ-15.25,CX+15.25,43.,CZ+15.25))
         for j,z in enumerate((47.,76.50) if i==0 else (81.5,)):
             # CSK approached from the inside of the formed channel.
-            c.drill('Cheek M2','wall',(FACE+THICK,-x,z),-X,2.2)
-            c.tools.append(cs(2.2,4.58,(FACE-.002,-x,z),1.22*X))
-            c.holes[-1]=replace(c.holes[-1],countersink=-4.58)
+            c.drill('Cheek M2','wall',(FACE+THICK,-x,z),-X,3.0)
+            c.tools.append(cs(3.0,4.484,(FACE-.002,-x,z),1.22*X))
+            c.holes[-1]=replace(c.holes[-1],countersink=-4.484)
             post=bore(post,cs(2.,2.54,(x,FACE+THICK-.01,z),5.80*Y))
             m.add('StopSeat'+str(i)+str(j),'STOP • panel M2',
-                  screw(2.,V(x,FACE+.04,z),6.*Y,flat=True,head=4.,hexsize=1.25),
+                  screw(2.,V(x,FACE+.04,z),6.*Y,flat=True,head=4.,hexsize=1.30),
                   STEEL,SS,PURCHASE,'DIN 7991 M2 x 6')
         if i==0:
             for j,(frame,z) in enumerate(((tray,52.),(lid,68.))):
                 if frame is None:
                     continue
                 p=V(125.,46.,z)
-                frame.drill('Stop post','wall',p,-X,2.2,4.58)
+                frame.drill('Stop post','wall',p,-X,3.0,4.484)
                 post=bore(post,cs(2.,2.54,p-1.19*X,-4.70*X))
                 m.add('StopSide'+str(j),'STOP • cheek M2',
-                      screw(2.,p-.04*X,-5.*X,flat=True,head=4.,hexsize=1.25),
+                      screw(2.,p-.04*X,-5.*X,flat=True,head=4.,hexsize=1.30),
                       STEEL,SS,PURCHASE,'DIN 7991 M2 x 5')
         elif lid is not None:
             p=V(87.60,44.8,86.30)
-            lid.drill('Stop post','web',p,-Z,2.2,4.58)
+            lid.drill('Stop post','web',p,-Z,3.0,4.484)
             post=bore(post,cs(2.,2.54,p-1.19*Z,-5.*Z))
             m.add('StopTop','STOP • top M2',
-                  screw(2.,p-.04*Z,-5.*Z,flat=True,head=4.,hexsize=1.25),
+                  screw(2.,p-.04*Z,-5.*Z,flat=True,head=4.,hexsize=1.30),
                   STEEL,SS,PURCHASE,'DIN 7991 M2 x 5')
         m.add('StopPost'+str(i),'STOP • adjustable backer',post,AL,AL6,CUT,
               'ST-Stop-post-'+str(i))
     # One floor screw into the corner post. Fit before the operator.
     p=V(121.55,5.8,FLOOR+THICK)
-    c.drill('Recess base M2','web',(p.y,-p.x,FLOOR),Z,2.20)
-    c.tools.append(cs(2.20,4.58,(p.y,-p.x,p.z+.002),-1.22*Z))
-    c.holes[-1]=replace(c.holes[-1],countersink=-4.58)
+    c.drill('Recess base M2','web',(p.y,-p.x,FLOOR),Z,3.0)
+    c.tools.append(cs(3.0,4.484,(p.y,-p.x,p.z+.002),-1.22*Z))
+    c.holes[-1]=replace(c.holes[-1],countersink=-4.484)
     post=m.items['FrontRPost']
     post.shape=bore(post.shape,cs(2.,2.54,p-1.19*Z,-3.50*Z))
     m.add('StopFloor','STOP • seat M2',
-          screw(2.,p-.04*Z,-4.*Z,flat=True,head=4.,hexsize=1.25),
+          screw(2.,p-.04*Z,-4.*Z,flat=True,head=4.,hexsize=1.30),
           STEEL,SS,PURCHASE,'DIN 7991 M2 x 4')
     c.finish(m,'StopPan','STOP • folded recess',AMBER,basis=BASIS)
 

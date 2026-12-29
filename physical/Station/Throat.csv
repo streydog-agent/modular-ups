@@ -17,4 +17,4 @@ Station,InletGuard,solid,14.5,71.33,61.8159937,61.7,106.85,86.15,0.0,0.0,0.0,0.0
 Station,Throat,cut,8.75,75.0,85.1,62.5,103.2,86.3,0.0,0.0,0.0,0.0,"Enclosing main hood cut, inside corner R0.70. Verify local return edges on Station.step.gz.",HOLD
 Station,Lock ears,cut,24.4,70.95,85.1,43.85,107.25,86.3,0.0,0.0,0.0,0.0,"Overlapping hand slot, inside corner R0.62.",HOLD
 Station,Release,cut,67.6,85.8,85.1,76.4,92.4,86.3,0.0,0.0,0.0,0.0,"Insulated release access, inside corner R1.25.",HOLD
-Station,Release tool,motion,69.6270929,87.85,80.9880776,80.3241169,90.35,112.5447516,-0.258819,0.0,-0.9659258,0.98358,"Diameter 2.50 access shaft, lever travel to 10 degrees. Trial allowance.",HOLD
+Station,Release tool,motion,69.7482371,87.85,81.440194,74.0006669,90.35,88.9453149,-0.258819,0.0,-0.9659258,0.5155147,"Diameter 2.50 release-tool tip, lever travel to 10 degrees. Check actual loaded latch.",HOLD

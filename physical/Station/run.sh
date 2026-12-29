@@ -19,6 +19,12 @@ case "${1:-verify}" in
         /usr/bin/python3 -Bu radii.py ;;
     wires)
         /usr/bin/python3 -Bu wirecheck.py ;;
+    harness)
+        /usr/bin/python3 -Bu wired.py ;;
+    access)
+        /usr/bin/python3 -Bu access.py ;;
+    retention)
+        /usr/bin/python3 -Bu retention.py ;;
     frame)
         /usr/bin/python3 -Bu framecheck.py ;;
     exchange)
@@ -49,5 +55,5 @@ case "${1:-verify}" in
     reopen)
         /usr/bin/python3 -Bu reopen.py ;;
     *)
-        echo 'Checks: verify, joint, frame, wires, radius, service, station, travel, basis, accounts, loading, light or reopen. Write: exchange, publish-light, colours or native.'; exit 2;;
+        echo 'Checks: verify, joint, frame, wires, harness, access, retention, radius, service, station, travel, basis, accounts, loading, light or reopen. Write: exchange, publish-light, colours or native.'; exit 2;;
 esac

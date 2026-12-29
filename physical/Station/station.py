@@ -51,8 +51,10 @@ def inventory():
     p=Model('Pilot')
     roof.token(p,roof.hood(),[],True)
     pilot=extract(p,'Pilot',('S9685_act','PilotToken'))
-    present=extract(core,'EndRole',('S9671_act','S9673_act'))
+    present=extract(core,'EndRole',tuple(k+suffix for k in ('S9671','S9673')
+                                        for suffix in ('_act','Stop','Grade')))
     free=levers('VacantRole',('S9671','S9673'),5.95)
+    role.buttons(free,role.FREE)
     locked=extract(core,'Engaged',('S9402_act','S9403_act'))
     absent=levers('Disengaged',('S9402','S9403'),deck.FREE)
     pieces=[core,member,pilot,present,free,locked,absent,

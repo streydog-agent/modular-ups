@@ -9,6 +9,7 @@ from connectors import power,micro
 from solid import *
 from radii import Bend
 from keeper import captive
+from jackets import WIRE
 
 
 C=cos(radians(PITCH_UP))
@@ -20,12 +21,12 @@ ACTIVE=(4,5,9,10)
 
 
 def feeds():
-    """Max 4 mm jacket sweep to landing. Harness owns the end preparation."""
+    """Legacy R24 fixture with the selected maximum jacket at the grip."""
     m=Model('Internal','Boot force lead access')
     table=[]
     for i,((y,z),dy,xc,yt) in enumerate(zip(BATTERY,(2.10,-1.40),(114.15,109.80),(43.,35.))):
         r=24.
-        f=Bend(boot_point(20.60,y,z),U,4.,'JBAT2.'+str(i+1))
+        f=Bend(boot_point(20.60,y,z),U,WIRE[10],'JBAT2.'+str(i+1))
         f.line(1.40)
         f.shift(Y if dy>0 else -Y,r,abs(dy))
         f.line((xc-f.p.x-r*(1.-S))/C)
@@ -45,12 +46,12 @@ def moving(release=0.):
     for y,z in BATTERY:
         tools.extend((block(-20.65,y-4.08,-4.45,.1,y+4.08,4.45),
                       cyl(5.55,(-22.35,y,0.),2.1*X)))
-    tools.extend([block(-22.35,78.0,-16.9,-5.42,100.2,-8.12),
+    tools.extend([block(-22.35,77.70,-16.9,-5.42,100.5,-8.12),
                   block(-22.35,80.0,-10.,-13.95,98.2,-5.4),
                   block(-5.45,81.045,-16.055,-3.4,97.155,-8.945),
                   block(-5.45,79.155,-14.53,-3.4,99.045,-10.47),
-                  block(-3.42,78.0,-16.90,.12,100.2,-7.45),
-                  block(-3.0,86.9,-8.90,.20,91.3,-6.50),
+                  block(-3.42,77.60,-16.90,.12,100.6,-7.45),
+                  block(-3.,86.70,-9.10,.30,91.5,-5.12),
                   block(-1.60,87.0,-8.0,.30,91.2,-5.60),
                   cyl(2.84,(-11.55,77.80,1.2),11.8*X),
                   block(-11.65,99.40,-5.6,.1,102.05,1.85)])
@@ -66,15 +67,15 @@ def moving(release=0.):
     lower=block(-44.,75.1,-18.2,-22.50,103.,-.001)
     for i,y in enumerate((78.45,99.75)):
         p=V(-40.65,y,5.45)
-        tools.extend([cs(2.25,4.58,p+.02*Z,-5.48*Z),cyl(2.,p-5.40*Z,-4.95*Z)])
+        tools.extend([cs(2.25,4.52,p+.02*Z,-5.48*Z),cyl(2.,p-5.40*Z,-4.95*Z)])
         m.add('Screw'+str(i),'Rear • grip screw',screw(2.,p-.04*Z,-10.*Z,
-              flat=True,head=4.,hexsize=1.25),STEEL,SS,PURCHASE,'DIN 7991 M2 x 10')
+              flat=True,head=4.,hexsize=1.30),STEEL,SS,PURCHASE,'DIN 7991 M2 x 10')
     for i,y in enumerate((78.25,99.95)):
         p=V(-25.,y,-17.9)
-        tools.append(cs(2.25,4.58,p-.01*Z,17.98*Z))
+        tools.append(cs(2.25,4.50,p-.01*Z,17.98*Z))
         tools.append(cyl(2.,p+17.90*Z,4.8*Z))
         m.add('CableScrew'+str(i),'Front • grip screw',
-              screw(2.,p+.04*Z,22.*Z,flat=True,head=4.,hexsize=1.25),
+              screw(2.,p+.04*Z,22.*Z,flat=True,head=4.,hexsize=1.30),
               STEEL,SS,PURCHASE,'DIN 7991 M2 x 22')
     top=bore(top,*tools)
     m.add('Cap','Jaw lead breakout • removable clamp',top.common(lower),
@@ -110,11 +111,11 @@ def fixed(angle=0.):
     # Relief around the panel clip ends and rear harness. Housing is caught
     # on both sides of its moulded back rib. Release plunger crosses the gap
     # between the force shells rather than reaching through a jack opening.
-    tools.extend((block(-.1,80.98,-16.42,10.30,97.22,-8.50),
+    tools.extend((block(-.1,80.98,-16.42,9.90,97.22,-8.50),
                   block(-.1,78.0,-14.60,1.36,100.2,-10.40),
-                  block(10.29,80.98,-16.90,11.05,97.22,-8.10),
+                  block(9.80,80.98,-16.90,11.05,97.22,-8.10),
                   block(-.1,87.0,-9.40,11.4,91.2,-5.15),
-                  block(9.4,88.67,-6.60,11.45,89.53,6.),
+                  block(8.15,88.67,-6.60,10.5,89.53,6.),
                   block(7.0,87.20,3.50,13.7,91.00,6.)))
     for i in ACTIVE:
         row,col=divmod(i-1,5)
@@ -124,12 +125,17 @@ def fixed(angle=0.):
                block(-11.,99.6,-5.40,.40,101.85,1.65))
     m.add('Receiver','Battery • guarded inlet',bore(base,*tools),
           SHELL,GF,CUT,'ST-Boot-body')
-    stem=block(9.56,88.78,-6.08,11.15,89.42,5.65)
+    stem=block(8.36,88.78,-5.60,10.25,89.42,5.65)
+    stem=union(stem,block(8.20,87.70,-5.80,10.45,90.50,-5.33))
     pad=block(7.15,87.35,5.65,13.55,90.85,6.15)
-    drop=1.42*(1.-cos(radians(angle)))+5.54*sin(radians(angle))
+    drop=release_travel(angle)
     m.add('Release','Micro-Fit • insulated lift release',shift(union(stem,pad),-drop*Z),
           AMBER,PEEK_BOOT,CUT,'ST-Boot-release',note='Relief between PP housings. Confirm travel.')
     return m
+
+
+def release_travel(angle):
+    return 1.70*(1.-cos(radians(angle)))+2.82*sin(radians(angle))
 
 
 PEEK_BOOT='unfilled PEEK'
@@ -173,17 +179,17 @@ def feed_clamp(m,tray):
     for i,(x,y) in enumerate(((114.15,86.70),(109.80,92.20))):
         ports.append(cyl(4.90,(x,y,35.75),9.45*Z))
         for j,sgn in enumerate((-1,1)):
-            bush=ring(4.90,4.,V(x,y,35.85),9.15*Z).common(
+            bush=ring(4.90,WIRE[10],V(x,y,35.85),9.15*Z).common(
                 block(x,y-3.,35.6,x+3.*sgn,y+3.,45.2))
             m.add('Force'+str(i)+'Bush'+str(j),'Battery • matched half liner',bush,
-                  ACCENT,'silicone V-0 50A','mould','ST-Bush',note='Gauge 4.00. Match to selected jacket.')
+                  ACCENT,'silicone V-0 50A','mould','ST-Bush',note='Installed Ø3.4544. Select free bore to wire lot.')
     stock=bore(stock,*ports)
     a=stock.common(step)
     b=bore(stock,step)
     spreader=m.items['Spreader']
     for i,(y,z) in enumerate(((82.70,37.20),(80.95,41.55))):
         p=V(125.,y,z)
-        tray.drill('Battery relief M2','wall',p,-X,2.20,4.58)
+        tray.drill('Battery relief M2','wall',p,-X,3.0,4.484)
         spreader.native.drill('Battery relief M2','wall',p-1.30*X,-X,2.25)
         clearance=cyl(2.25,p+.1*X,-12.*X)
         spreader.shape=bore(spreader.shape,clearance)
@@ -191,7 +197,7 @@ def feed_clamp(m,tray):
         b=bore(b,clearance)
         a=bore(a,cyl(2.,p-10.80*X,-6.3*X))
         m.add('BootStrap'+str(i),'Board feed • clamp screw',
-              screw(2.,p-.04*X,-16.*X,flat=True,head=4.,hexsize=1.25),
+              screw(2.,p-.04*X,-16.*X,flat=True,head=4.,hexsize=1.30),
               STEEL,SS,PURCHASE,'DIN 7991 M2 x 16')
     spreader.native.shape=spreader.shape
     spreader.native.blank=bore(spreader.native.blank,*spreader.native.punches[-2:])

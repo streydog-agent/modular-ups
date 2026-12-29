@@ -59,9 +59,10 @@ def record():
         note='Overlapping hand slot, inside corner R0.62.')
     row('Station','Release','cut',(67.60,85.8,85.10,76.40,92.4,86.30),
         note='Insulated release access, inside corner R1.25.')
-    tool=cyl(2.50,(10.35,89.1,6.15-.98358),32.*Z)
-    row('Station','Release tool','motion',orient(tool,*boot.BASIS),-boot.W,.98358,
-        'Diameter 2.50 access shaft, lever travel to 10 degrees. Trial allowance.')
+    drop=boot.release_travel(10.)
+    tool=cyl(2.50,(10.35,89.1,6.15-drop),7.10*Z)
+    row('Station','Release tool','motion',orient(tool,*boot.BASIS),-boot.W,drop,
+        'Diameter 2.50 release-tool tip, lever travel to 10 degrees. Check actual loaded latch.')
     return f.getvalue()
 
 
