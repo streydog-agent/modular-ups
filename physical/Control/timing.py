@@ -60,3 +60,31 @@ def can(b):
     b.drop('C718.2',(120.725,60.2),width=.36)
     b.complete.update(('CANH','CANL'))
     b.block(rect(124.1,62.65,127.9,66.2),(F,),vias=True)
+
+
+def turnaround(b):
+    """Route driven clocks by hand over the two solid returns."""
+    w,d=b.wire,b.drop
+    # The control lines break out in order. Reverse order between the two
+    # interleaved banks by crossing only on opposite sides of both planes.
+    d('U1802.69',(100,35.75),(99.75,36.0),(99.75,37.65),width=.19)
+    d('U1802.68',(100.5,36.85),width=.19)
+    d('U1802.7',(100,47.15),width=.16)
+    for net,start,end,elbow,tp in (
+        ('CLK_D',(99.75,37.65),(115.95,37.65),[(119.55,41.25),(135.35,41.25)],1807),
+        ('CLK_DE',(100.5,36.85),(116.15,36.85),[(118.50,39.20),(136.50,39.20)],1806),
+        ('CLK_RX',(100,47.15),(118.60,36.75),[(136.50,36.75),(136.75,37)],1805)):
+        rear=[(102.05,47.15),(110.80,38.40),(116.95,38.40)] if net=='CLK_RX' else []
+        w(start,*rear,end,net=net,layer=B,width=.19)
+        b.via(net,*end)
+        w(end,*elbow,f'TP{tp}.1',width=.19)
+        b.complete.add(net)
+    w('TP1806.1',(138.3,40.2),(138.95,39.55),(141.675,39.55),'R1878.1',width=.19)
+    w('TP1807.1',(138.30,43.4),(138.45,43.55),(141.575,43.55),'R1877.1',width=.19)
+    b.via(GND,117.45,35.75)
+    b.via(GND,116.35,39.35)
+    d('U1807.6',(47.05,10.90),width=.21)
+    d('TP1941.1',(47.05,16.75),width=.21)
+    d('U1802.8',(100.5,48.40),width=.19,d=.50)
+    w((47.05,10.90),(47.05,16.75),(47.05,27.00),(68.45,48.40),(100.5,48.40),layer=B,net='CLK_FB',width=.20)
+    b.complete.add('CLK_FB')

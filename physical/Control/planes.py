@@ -166,4 +166,4 @@ if __name__=='__main__':
         print('  ',data['loads'])
         print('  ',sorted((w,k) for k,w in data['widths'].items())[:4])
         for grid,(drops,watts) in data['sheets'].items():
-            print('  ',1/grid,'mm,',round(watts*1000,2),'mW', {r:round(v*1e3,2) for r,v in drops.items()},'mV')
+            print('  ',1/grid,'mm,',round(watts*1000,2),'mW', {r:round(float(v)*1e3,2) for r,v in drops.items()},'mV')

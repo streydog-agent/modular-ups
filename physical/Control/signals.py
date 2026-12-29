@@ -28,8 +28,8 @@ def tasks(b,pitch=.1):
         if short in (GND,V3,V5):
             route.rule(net,width=.24,turn_cost=.75,priority=3)
         elif short in CRITICAL|QUIET:
-            route.rule(net,layers=('F.Cu','B.Cu'),via_cost=7,turn_cost=1.1,priority=4)
+            route.rule(net,layers=('F.Cu','B.Cu'),via_cost=9,turn_cost=1.4,priority=4)
         else:
-            route.rule(net,via_cost=6,turn_cost=1.)
+            route.rule(net,via_cost=7.75,turn_cost=1.35)
         route.connect(net,todo)
     return route

@@ -38,10 +38,20 @@ def planes(b):
     for net in (GND,V3,V5):
         b.planes.append((net,plane,False))
     b.planes.append((V5,feed,True))
+    # Preserve a clear 5 V path through the mixed layer. Each branch is
+    # measured again in the final fill, including actual via clearances.
+    for area in [(14,13.4,22,24),(16,18.50,55.3,23.20),
+                 (49.5,11.55,59.8,21.7),(19,22,24,66),
+                 (20,63.35,131.5,69.4),(121.2,51,131.5,67),
+                 (119,11,137,52),(55.25,59,57.65,66)]:
+        b.block(rect(*area),(I,),net=V5,gap=.22,vias=False)
 
 
 def supplies(b):
     w=b.wire
+    b.drop('TP760.1',(58.4,15.10))
+    b.drop('TP7643.1',(56.45,60.30))
+    b.drop('TP1210.1',(27.10,32.2))
     w('J6815.1','F740.1','F1401.1',width=1.15)
     w('F740.1',(86.7,8),(87,7.7),'TP7404.1',width=.35)
     for x in (87.65,88.75):

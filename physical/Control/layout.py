@@ -60,7 +60,7 @@ def main():
         assert not folder.is_relative_to(HERE.parents[1])
         b=stage(folder,models=not args.fixed)
         if args.solve:
-            signals.tasks(b).run(folder/'solver',rounds=70,polish=1)
+            signals.tasks(b).run(folder/'solver',rounds=90,polish=3)
             wiring.persist(folder/'solver',folder/'Tracks.csv')
         elif not args.fixed:
             wiring.install(b,wiring.load(HERE/'Tracks.csv'))

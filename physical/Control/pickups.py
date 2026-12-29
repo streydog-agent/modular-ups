@@ -21,8 +21,8 @@ def shunts(b):
                supply+'1',width=.32)
         b.drop(supply+'1',(x+3.2,16.25),width=.34)
         b.drop(supply+'2',(x-.6,16.25),width=.34)
-        b.wire(u+'.5',(x+1.30,17.3),width=.18)
-        b.branch[b.net(u+'.5')].append((x+1.3,17.3,'F.Cu'))
+        offset=.90 if u=='U8401' else 1.70
+        b.wire(u+'.5',(x+1.30,16.9),(x+offset,17.3),width=.18)
 
 
 def limits(b):
@@ -48,7 +48,7 @@ def limits(b):
 def measured(b):
     """Route low-impedance analog lines on L6 over dedicated L5 reference."""
     w,d=b.wire,b.drop
-    for x,tp,via in ((96.5,8407,94.45),(102.1,1211,103.95)):
+    for x,tp,via in ((96.1,8407,94.45),(102.5,1211,103.95)):
         d(f'TP{tp}.1',(via,17.30),width=.21)
         w((via,17.30),(x,17.30),width=.21,net=b.net(f'TP{tp}.1'))
     for pin,x,y in ((7,99.95,22.2),(5,101.25,22.2),(8,99.95,24.65),(10,101.25,24.65)):
