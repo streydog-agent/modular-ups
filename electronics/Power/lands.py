@@ -77,6 +77,11 @@ def drawings():
     # TDK CKG57K PA=3.9..4.3, PB=1.5..2.0, PC=4.5..5.0.
     products.append(package("C_CKG57K_6x5", "TDK MEGACAP CKG57K. PA 4.1 PB 1.75 PC 4.75",
                             6, 5, [smd(1, -2.925, 0, 1.75, 4.75), smd(2, 2.925, 0, 1.75, 4.75)]))
+    # TI INA241A SBOSA30D, DDF0008A drawing 4222047/E. Radius 0.05 mm.
+    name, ddf = package("DDF0008A", "TI SOT-23 THIN DDF0008A 4222047/E", 1.6, 2.9,
+                        perimeter(4, 2.6, .65, 1.05, .45))
+    ddf = ddf.replace(" smd rect ", " smd roundrect ")
+    products.append((name, ddf.replace('(layers "F.Cu"', '(roundrect_rratio 0.111111) (layers "F.Cu"')))
     # Littelfuse 314/324 p3, 324 <=15 A leads 0.81 ±0.05. Body envelope at maxima.
     products.append(package("Littelfuse_324_Axial", "0324 axial. Trial 42.5 pitch, <=15 A only", 33.84, 7.285,
                             [thru(1,-21.25,0,2.4,1.1), thru(2,21.25,0,2.4,1.1)]))

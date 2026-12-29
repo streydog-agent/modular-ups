@@ -178,7 +178,7 @@ def shunt(n, mpn, a, p, m, b):
 
 
 def ina(n, supply, gnd, positive, negative, bias, out):
-    ic(n, "INA241A3IDDFR", DDF, "IN- GND REF1 GND >OUT *VS REF2 IN+",
+    ic(n, "INA241A3IDDFR", "C1:DDF0008A", "IN- GND REF1 GND >OUT *VS REF2 IN+",
        [negative, gnd, gnd, gnd, out, supply, bias, positive])
     bypass(n, supply, gnd)
 

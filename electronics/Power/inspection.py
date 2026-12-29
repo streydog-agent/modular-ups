@@ -200,6 +200,14 @@ def package_checks(actual, components):
             assert fp == "C1:C_CKG57K_6x5" and ids == Counter("12")
             for pin, sign in (("1", "-"), ("2", "")):
                 assert f'(pad "{pin}" smd rect (at {sign}2.9250 0.0000) (size 1.7500 4.7500)' in text
+        if ref in {"U5801", "U5802"}:
+            assert fp == "C1:DDF0008A" and ids == Counter("12345678")
+            assert component.findtext("value") == "INA241A3IDDFR"
+            assert text.count('(roundrect_rratio 0.111111) (layers "F.Cu" "F.Mask" "F.Paste")') == 8
+            for i in range(1, 9):
+                x = -1.30 if i <= 4 else 1.30
+                y = (min(i, 9-i) - 2.5)*.65
+                assert f'(pad "{i}" smd roundrect (at {x:.4f} {y:.4f}) (size 1.0500 0.4500)' in text
         if ref == "U8201":
             assert fp == "C1:DRV0006A" and ids == Counter("1234567")
             lands = {p: tuple(map(float, (x,y,w,h))) for p,x,y,w,h in re.findall(
