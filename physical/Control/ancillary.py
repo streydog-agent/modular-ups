@@ -1,5 +1,5 @@
 """Explicit local logic, analog and trip-supervisor connections."""
-from substrate import F,B,GND,V3,V5,rect
+from substrate import F,B,I,GND,V3,V5,VIN,rect
 
 
 def supervisors(b):
@@ -21,8 +21,26 @@ def supervisors(b):
             d(lo+'2',(b.pos(lo+'2')[0],y+6.35),width=.31)
             b.complete.add(b.net(p))
         first,last=f'R{r}.1',f'R{r+2}.1'
-        w(first,(x-2.5875,y+4.3),(x+.3125,y+4.3),last,width=.19)
-        b.branch[b.net(first)].append((*b.pos(first),'F.Cu'))
+        tee={704:46.8375,714:56.40,736:24.8375}[n]
+        w(first,(x-2.5875,y+4.3),(tee,y+4.3),width=.19)
+        if n==714:
+            w((tee,32.1),(57.225,32.925),last,width=.19)
+        else:
+            w((tee,y+4.3),last,width=.19)
+
+    # Each sense divider tees off the protected output or the raw input.
+    # Keep these deliberate low-current paths separate from the load leads.
+    w((46.8375,32.1),(49.5,32.1),(51.7,29.9),net='V5',width=.21)
+    for net,a,c,corners in (
+        ('V5',(51.7,29.9),(61.7,2.5),((52.8,28.8),(52.8,12.7),(61.7,3.8))),
+        ('V3V3',(56.4,32.1),(73.4,2.5),((56.4,21.5),(73.4,4.5)))):
+        b.via(net,*a)
+        w(a,*corners,c,net=net,width=.21,layer=B)
+    w((24.8375,41.7),(28.2,41.7),net=VIN,width=.36)
+    b.via(VIN,28.2,41.7,.65,.30)
+    d('F1401.1',(84.1,11.1),width=.36)
+    w((28.2,41.7),(41.4,28.5),(56,28.5),(73.4,11.1),(84.1,11.1),net=VIN,width=.36,layer=I)
+    b.complete.update(('V5','V3V3',VIN))
 
 
 def logic(b):
@@ -65,7 +83,7 @@ def handoff(b):
     """Keep the two tee pairs in order from the four contact sets."""
     w,d=b.wire,b.drop
     d('R2607.1',(122.2625,29.20),width=.32)
-    w('K2601.4',(119.06,28.925),(119.3375,29.2025),'R2607.2',width=.25)
+    w('K2601.4',(119.06,30.2725),'R2607.2',width=.25)
     b.complete.add('LOAD_LIMIT')
     d('K2601.6',(124.14,28.85))
     d('J2611.1',(110,65))
@@ -77,3 +95,16 @@ def handoff(b):
     w('K90071.6',(124.14,45.75),(116,53.89),'J90071.1',width=.24)
     w('K90070.6',(134.14,47.1),(133.0,48.24),(124.01,48.24),(119,53.25),'J90070.1',width=.24)
     b.complete.update(('S3_T','S4_T','S7_T','S8_T'))
+
+
+def test_group(b):
+    """Straight taps between pulse-test probe points and their bias parts."""
+    w=b.wire
+    w('TP1961.1',(123.175,4.425),'R1961.1')
+    b.drop('R1961.1',(122.10,7.30),width=.20)
+    b.branch['TEST_FIRE'].append((122.10,7.30,'B.Cu'))
+    w('TP1963.1',(126.975,4.075),'R1962.1')
+    b.branch['TEST_DRIVE'].append((126.975,7.30,'F.Cu'))
+    w('R1962.2','R1963.1')
+    w('TP1964.1',(129.70,4.10),(129.70,7.30))
+    b.branch['TEST_REQ'].append((129.70,7.30,'F.Cu'))

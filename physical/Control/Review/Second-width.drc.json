@@ -1,0 +1,87 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-29T06:17:40+0000",
+    "kicad_version": "9.0.2",
+    "schematic_parity": [],
+    "source": "Control.kicad_pcb",
+    "unconnected_items": [],
+    "violations": [
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1500 mm; actual 0.1114 mm) (F.Cu)",
+            "items": [
+                {
+                    "description": "Pad 1 [TEST_FIRE] of R1961 on F.Cu",
+                    "pos": {
+                        "x": 178.175,
+                        "y": 77.3
+                    },
+                    "uuid": "6a0fc0a8-78b5-4455-869a-72e8caff392b"
+                },
+                {
+                    "description": "Track [TEST_FIRE] on F.Cu, length 1.4142 mm",
+                    "pos": {
+                        "x": 177.2,
+                        "y": 77.4
+                    },
+                    "uuid": "e585de65-b6b0-48e2-8ce4-f859ef723272"
+                }
+            ],
+            "severity": "warning",
+            "type": "connection_width"
+        },
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1500 mm; actual 0.1215 mm) (F.Cu)",
+            "items": [
+                {
+                    "description": "Track [FPGA_SAFE_KICK] on F.Cu, length 0.7071 mm",
+                    "pos": {
+                        "x": 112.6,
+                        "y": 108.5
+                    },
+                    "uuid": "84562a17-cb30-448d-b6f4-77869dba340a"
+                },
+                {
+                    "description": "Track [FPGA_SAFE_KICK] on F.Cu, length 1.7000 mm",
+                    "pos": {
+                        "x": 112.6,
+                        "y": 106.8
+                    },
+                    "uuid": "3bdfd2a9-16fa-4ec2-9a60-e562eca11f31"
+                }
+            ],
+            "severity": "warning",
+            "type": "connection_width"
+        },
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1500 mm; actual 0.0969 mm) (In1.Cu)",
+            "items": [
+                {
+                    "description": "Zone [PGND] on In1.Cu",
+                    "pos": {
+                        "x": 55.55,
+                        "y": 70.55
+                    },
+                    "uuid": "b84794e0-46d7-4f9c-99bb-dcf9caa52a74"
+                }
+            ],
+            "severity": "warning",
+            "type": "connection_width"
+        },
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1500 mm; actual 0.0969 mm) (In4.Cu)",
+            "items": [
+                {
+                    "description": "Zone [PGND] on In4.Cu",
+                    "pos": {
+                        "x": 55.55,
+                        "y": 70.55
+                    },
+                    "uuid": "0f47dbf8-307f-4be9-954a-f349dc92387f"
+                }
+            ],
+            "severity": "warning",
+            "type": "connection_width"
+        }
+    ]
+}

@@ -21,4 +21,6 @@ def all_routes(b):
     pickups.measured(b)
     pickups.filters(b)
     timing.turnaround(b)
+    timing.spi(b)
     ancillary.handoff(b)
+    ancillary.test_group(b)

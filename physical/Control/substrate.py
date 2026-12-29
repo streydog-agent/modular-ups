@@ -14,6 +14,8 @@ import sys
 import xml.etree.ElementTree as ET
 
 import pcbnew as k
+import rules
+import stack
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
@@ -75,10 +77,8 @@ def stock_file(lid):
 def project(folder, local_lands=None):
     folder.mkdir(exist_ok=True,parents=True)
     design = {
-        'rules': {'min_clearance':.15, 'min_track_width':.15, 'min_hole_clearance':.20,
-                  'min_hole_to_hole':.25, 'min_via_annular_width':.125, 'min_via_diameter':.50,
-                  'min_through_hole_diameter':.25, 'min_copper_edge_clearance':.5,
-                  'min_silk_clearance':.15, 'min_text_height':1., 'min_text_thickness':.15},
+        'rules': rules.DIMENSIONS,
+        'rule_severities':rules.SEVERITY,
         'defaults': {'silk_line_width':.15, 'silk_text_size_h':1.,
                      'silk_text_size_v':1., 'silk_text_thickness':.16},
         'drc_exclusions': [], 'meta': {'version':2},
@@ -124,6 +124,7 @@ def hierarchy(folder):
 
 
 def drc(folder):
+    rules.roundtrip(folder/'Control.kicad_pcb')
     dest=folder/'drc.json'
     cli('pcb','drc','--all-track-errors','--severity-all','--schematic-parity',
         '--format','json','-o',dest,folder/'Control.kicad_pcb')
@@ -151,7 +152,7 @@ class Board:
         title=k.TITLE_BLOCK()
         title.SetTitle('Station Control')
         title.SetCompany('Modular UPS   /   Distributed 450')
-        title.SetRevision('C2 layout review 1   /   HOLD')
+        title.SetRevision('C2 layout review 3   /   HOLD')
         board.SetTitleBlock(title)
         self.fp,self.pads,self.nets,self.pins={},{},{},defaultdict(set)
         self.placed={}
@@ -211,6 +212,8 @@ class Board:
                 assert ('exclude_from_bom' in props)==(x['Population']=='LAND')
                 if ref in DNP:
                     f.SetDNP()
+                    # KiCad 9 CLI render otherwise shows a loaded part on an open link.
+                    f.Models().clear()
                     f.SetLocalSolderPasteMarginRatio(-.5)
                 if x['Population']=='LAND':
                     f.SetExcludedFromBOM()
@@ -369,11 +372,18 @@ class Board:
         else:
             assert self.fp.keys()==self.placed.keys(),sorted(self.fp.keys()-self.placed.keys())
         assert k.SaveBoard(str(path),self.pcb,True)
+        stack.inject(path)
+        stack.verify(path)
+        rules.persisted(path.with_suffix('.kicad_pro'))
 
 
 def fill(path):
+    rules.persisted(path.with_suffix('.kicad_pro'))
     board=k.LoadBoard(str(path))
+    rules.effective(board)
     board.BuildConnectivity()
     k.ZONE_FILLER(board).Fill(board.Zones())
     assert k.SaveBoard(str(path),board,True)
+    stack.verify(path)
+    rules.persisted(path.with_suffix('.kicad_pro'))
     return board

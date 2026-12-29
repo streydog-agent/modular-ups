@@ -34,7 +34,7 @@ def cpu(b):
         d('U701.'+str(i),(x,y),width=.27)
     # The two reference pins get separate local 100 nF capacitors fed from a
     # common post-bead bus, with the two larger capacitors upstream.
-    w('U701.28',(71.24,31.75),(70.99,31.5),'C707.1',width=.27)
+    w('U701.28',(70.475,31.75),width=.27)
     w('U701.29',(71.425,32.25),'C709.1',width=.27)
     w('C709.1','C707.1',width=.36)
     w('FB701.2',(63.4375,32.35),(70.475,32.35),width=.31)
@@ -110,5 +110,8 @@ def fpga(b):
             x,y=b.pos(name)
             d(name,(x+dx,y+dy),width=.35)
     for pin,x,y in ((6,99.5,47.75),(22,107.5,47.9),(33,109,44.5),(44,109,39),
-                    (56,106.5,36.1),(72,98.5,36.1),(79,97,37.5),(92,97,44)):
+                    (56,106.5,36.1),(79,97,37.5),(92,97,44)):
         d(f'U1802.{pin}',(x,y),width=.27,d=.50 if pin==6 else .55)
+    # Offset the last 0.1 mm beneath the PGND annulus at pin 72. Leave a
+    # straight F.Cu exit for K1_NO without narrowing the return to pin 73.
+    d('U1802.72',(98.5,36.12),(98.4,36.22),width=.27)

@@ -41,9 +41,20 @@ def main():
     ap.add_argument('first',type=Path)
     ap.add_argument('revision',type=Path)
     ap.add_argument('destination',type=Path)
+    ap.add_argument('--third',action='store_true',help='Second refinement, SPI and WD_KICK')
     a=ap.parse_args()
     first=k.LoadBoard(str(a.first.resolve()))
     revision=k.LoadBoard(str(a.revision.resolve()))
+    if a.third:
+        spi=compare(first,revision,(66,24,99,52),30,'SCLK_P,STATUS_P,DIN_P,CS_N_P',
+                    'Processor to FPGA   /   four SPI paths',
+                    '01   First connected','03   Dedicated fanout and taps')
+        spi.save(a.destination/'SPI-detail.png')
+        watchdog=compare(first,revision,(91,43,115,57),50,'WD_KICK',
+                         'Watchdog   /   approach to U1802',
+                         '01   First connected','03   Continuous diagonal',(B,))
+        watchdog.save(a.destination/'Watchdog-detail.png')
+        return
     figure=compare(first,revision,(44,8,69,29),32,'CLK_FB',
                    'Clock feedback   /   TP1941 to U1807',
                    '01   First connected','02   Changed TP1941 approach')

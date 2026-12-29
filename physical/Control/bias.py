@@ -27,7 +27,7 @@ def planes(b):
     for layer,name,net in [(G1,'Front continuous return',GND),
                            (G2,'Rear continuous return',GND),
                            (P,'3V3 station plane',V3),(I,'5V distribution',V5)]:
-        b.zone(name,layer,plane,net,gap=.19,neck=.20)
+        b.zone(name,layer,plane,net,gap=.19,neck=.24)
     feed=[(1.3,9.0),(6.9,9.0),(9.5,6.4),(45,6.4),(47,4.4),
           (80.1,4.4),(84.1,5.9),(84.1,10.5),(81.0,10.5),
           (79.2,8.7),(48.2,8.7),(46.7,10.2),(34.7,10.2),
@@ -73,7 +73,6 @@ def supplies(b):
       (151.25,12.25),(155,16),(155,44.5),net='FAN12',width=.95,layer=B)
     w('TP1401.1','J1401.1',width=.38)
     b.complete.update(('FAN12','BUCK_12'))
-    b.branch[VIN].append((*b.pos('F740.1'),'F.Cu'))
 
 
 def regulator(b,n,x,y):
@@ -97,8 +96,8 @@ def regulator(b,n,x,y):
     net=b.net(l[2])
     w=b.wire
     # One straight departure per central terminal, copper widens outside the package.
-    w(u[1],q(-.5,-1.45),q(-.775,-1.725),c[1],width=.32)
-    w(u[3],q(.5,-1.45),q(.775,-1.725),c[2],width=.32)
+    w(u[1],q(-.5,-2.425),q(-.775,-2.7),c[1],width=.32)
+    w(u[3],q(.5,-2.425),q(.775,-2.7),c[2],width=.32)
     w(u[2],q(0,2.12),width=.32)
     w(q(0,2.12),l[1],width=.94)
     zone('switch',u[2],[(-.16,1.4),(.16,1.4),(.9,2.14),(.9,7.9),
@@ -192,6 +191,5 @@ def protected_outputs(b):
         far=b.pos(end)[0]-1.35
         b.drop(end,(far,2.50),width=.58,d=.65,h=.30)
         b.wire((x-.95,7.85),(x+4.40,2.50),(far,2.50),net=out,layer=B,width=.72)
-        b.branch[out].append((far,2.5,'B.Cu'))
     b.drop('J6802.1',(71.4,.95),width=.58,d=.65,h=.30)
     b.drop('J671.1',(37.8,.95),width=.50,d=.65,h=.30)
