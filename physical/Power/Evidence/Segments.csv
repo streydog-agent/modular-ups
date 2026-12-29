@@ -1,0 +1,499 @@
+Route,Step,Start_layer,X0_mm,Y0_mm,End_layer,X1_mm,Y1_mm,Mode,Width_mm,Length_mm,State
+clock in,0,F.Cu,49,2.5,F.Cu,56.2,9.7,line,0.2,10.18234,HOLD
+clock in,1,F.Cu,56.2,9.7,F.Cu,56.2,15.4,line,0.2,5.7,HOLD
+clock in,2,F.Cu,56.2,15.4,F.Cu,58,17.2,line,0.2,2.545584,HOLD
+clock in,3,F.Cu,58,17.2,B.Cu,58,17.2,barrel,,1.535,HOLD
+clock in,4,B.Cu,58,17.2,B.Cu,58,38.8,line,0.2,21.6,HOLD
+clock in,5,B.Cu,58,38.8,B.Cu,59.9,40.7,line,0.2,2.687006,HOLD
+clock in,6,B.Cu,59.9,40.7,B.Cu,59.9,42.475,line,0.2,1.775,HOLD
+clock in,7,B.Cu,59.9,42.475,F.Cu,59.9,42.475,barrel,,1.535,HOLD
+clock in,8,F.Cu,59.9,42.475,F.Cu,60.225,42.475,line,0.2,0.325,HOLD
+clock in,9,F.Cu,60.225,42.475,F.Cu,61,43.25,line,0.2,1.096016,HOLD
+clock in,10,F.Cu,61,43.25,F.Cu,62.25,43.25,line,0.2,1.25,HOLD
+clock out,0,F.Cu,62.25,43.75,F.Cu,60.9,43.75,line,0.2,1.35,HOLD
+clock out,1,F.Cu,60.9,43.75,F.Cu,60.25,43.1,line,0.2,0.9192388,HOLD
+clock out,2,F.Cu,60.25,43.1,F.Cu,58.85,43.1,line,0.2,1.4,HOLD
+clock out,3,F.Cu,58.85,43.1,B.Cu,58.85,43.1,barrel,,1.535,HOLD
+clock out,4,B.Cu,58.85,43.1,B.Cu,57.575,44.375,line,0.2,1.803122,HOLD
+clock out,5,B.Cu,57.575,44.375,B.Cu,56.8,43.6,line,0.2,1.096016,HOLD
+clock out,6,B.Cu,56.8,43.6,B.Cu,56.8,38.7,line,0.2,4.9,HOLD
+clock out,7,B.Cu,56.8,38.7,B.Cu,57.3,38.2,line,0.2,0.7071068,HOLD
+clock out,8,B.Cu,57.3,38.2,B.Cu,57.3,19.2,line,0.2,19,HOLD
+clock out,9,B.Cu,57.3,19.2,F.Cu,57.3,19.2,barrel,,1.535,HOLD
+clock out,10,F.Cu,57.3,19.2,F.Cu,58.7,17.8,line,0.2,1.979899,HOLD
+clock out,11,F.Cu,58.7,17.8,F.Cu,58.7,12.2,line,0.2,5.6,HOLD
+clock out,12,F.Cu,58.7,12.2,F.Cu,57.4,10.9,line,0.2,1.838478,HOLD
+clock out,13,F.Cu,57.4,10.9,F.Cu,57.4,2.5,line,0.2,8.4,HOLD
+demand,0,F.Cu,51.8,2.5,F.Cu,52.6,3.3,line,0.2,1.131371,HOLD
+demand,1,F.Cu,52.6,3.3,F.Cu,52.6,4,line,0.2,0.7,HOLD
+demand,2,F.Cu,52.6,4,In3.Cu,52.6,4,barrel,,0.88125,HOLD
+demand,3,In3.Cu,52.6,4,In3.Cu,52.6,15.4,line,0.2,11.4,HOLD
+demand,4,In3.Cu,52.6,15.4,In3.Cu,55.6,18.4,line,0.2,4.242641,HOLD
+demand,5,In3.Cu,55.6,18.4,B.Cu,55.6,18.4,barrel,,0.65375,HOLD
+demand,6,B.Cu,55.6,18.4,B.Cu,55.6,30.1,line,0.2,11.7,HOLD
+demand,7,B.Cu,55.6,30.1,B.Cu,51.4,34.3,line,0.2,5.939697,HOLD
+demand,8,B.Cu,51.4,34.3,B.Cu,51.4,46.2,line,0.2,11.9,HOLD
+demand,9,B.Cu,51.4,46.2,B.Cu,52.1875,46.9875,line,0.2,1.113693,HOLD
+demand,10,B.Cu,52.1875,46.9875,B.Cu,52.175,47,pad,,0.01767767,HOLD
+demand filtered,0,B.Cu,53.825,47,B.Cu,54.775,47.95,line,0.2,1.343503,HOLD
+demand filtered,1,B.Cu,54.775,47.95,B.Cu,56.625,47.95,line,0.2,1.85,HOLD
+demand filtered,2,B.Cu,56.625,47.95,B.Cu,57.575,47,line,0.2,1.343503,HOLD
+demand filtered,3,B.Cu,57.575,47,B.Cu,57.575,46.375,line,0.2,0.625,HOLD
+demand filtered,4,B.Cu,57.575,46.375,B.Cu,59.9,44.05,line,0.2,3.288047,HOLD
+demand filtered,5,B.Cu,59.9,44.05,B.Cu,59.9,43.725,line,0.2,0.325,HOLD
+demand filtered,6,B.Cu,59.9,43.725,F.Cu,59.9,43.725,barrel,,1.535,HOLD
+demand filtered,7,F.Cu,59.9,43.725,F.Cu,60.275,43.725,line,0.2,0.375,HOLD
+demand filtered,8,F.Cu,60.275,43.725,F.Cu,60.8,44.25,line,0.2,0.7424621,HOLD
+demand filtered,9,F.Cu,60.8,44.25,F.Cu,62.25,44.25,line,0.2,1.45,HOLD
+demand tap,0,B.Cu,53.825,47,B.Cu,52.1,45.275,line,0.2,2.439518,HOLD
+demand tap,1,B.Cu,52.1,45.275,F.Cu,52.1,45.275,barrel,,1.535,HOLD
+demand tap,2,F.Cu,52.1,45.275,F.Cu,51.1,46.275,line,0.22,1.414214,HOLD
+demand tap,3,F.Cu,51.1,46.275,F.Cu,51,46.5,pad,,0.2462214,HOLD
+average,0,F.Cu,62.25,45.75,F.Cu,58.775,45.75,line,0.24,3.475,HOLD
+average,1,F.Cu,58.775,45.75,F.Cu,58.775,46.55,pad,,0.8,HOLD
+trip,0,F.Cu,60.2,2.5,F.Cu,60.2,6,line,0.2,3.5,HOLD
+trip,1,F.Cu,60.2,6,F.Cu,58.2,8,line,0.2,2.828427,HOLD
+trip,2,F.Cu,58.2,8,B.Cu,58.2,8,barrel,,1.535,HOLD
+trip,3,B.Cu,58.2,8,B.Cu,52.825,8,line,0.2,5.375,HOLD
+trip gate,0,B.Cu,51.175,8,B.Cu,49,8,line,0.2,2.175,HOLD
+trip gate,1,B.Cu,49,8,B.Cu,49,11.3,line,0.2,3.3,HOLD
+trip gate,2,B.Cu,49,11.3,B.Cu,48.95,11.35,pad,,0.07071068,HOLD
+trip clamp,0,B.Cu,47.05,12,B.Cu,49.3,12,line,0.2,2.25,HOLD
+trip clamp,1,B.Cu,49.3,12,B.Cu,51.1,10.2,line,0.2,2.545584,HOLD
+trip clamp,2,B.Cu,51.1,10.2,B.Cu,55.5,10.2,line,0.2,4.4,HOLD
+trip clamp,3,B.Cu,55.5,10.2,In3.Cu,55.5,10.2,barrel,,0.65375,HOLD
+trip clamp,4,In3.Cu,55.5,10.2,In3.Cu,61.1,15.8,line,0.2,7.919596,HOLD
+trip clamp,5,In3.Cu,61.1,15.8,In3.Cu,64.15,15.8,line,0.2,3.05,HOLD
+trip clamp,6,In3.Cu,64.15,15.8,F.Cu,64.15,15.8,barrel,,0.88125,HOLD
+trip clamp,7,F.Cu,64.15,15.8,F.Cu,64.15,17.2,line,0.2,1.4,HOLD
+trip clamp,8,F.Cu,64.15,17.2,B.Cu,64.15,17.2,barrel,,1.535,HOLD
+trip clamp,9,B.Cu,64.15,17.2,B.Cu,64.15,33.3,line,0.2,16.1,HOLD
+trip clamp,10,B.Cu,64.15,33.3,In3.Cu,64.15,33.3,barrel,,0.65375,HOLD
+trip clamp,11,In3.Cu,64.15,33.3,In3.Cu,68.65,37.8,line,0.2,6.363961,HOLD
+trip clamp,12,In3.Cu,68.65,37.8,F.Cu,68.65,37.8,barrel,,0.88125,HOLD
+trip clamp,13,F.Cu,68.65,37.8,F.Cu,68.65,38.85,line,0.2,1.05,HOLD
+trip clamp,14,F.Cu,68.65,38.85,F.Cu,68.25,39.25,line,0.2,0.5656854,HOLD
+trip clamp,15,F.Cu,68.25,39.25,F.Cu,68.25,40.25,line,0.2,1,HOLD
+limit clamp,0,B.Cu,44.05,37.15,B.Cu,44.8,37.9,line,0.2,1.06066,HOLD
+limit clamp,1,B.Cu,44.8,37.9,F.Cu,44.8,37.9,barrel,,1.535,HOLD
+limit clamp,2,F.Cu,44.8,37.9,F.Cu,49.4,33.3,line,0.2,6.505382,HOLD
+limit clamp,3,F.Cu,49.4,33.3,F.Cu,64.15,33.3,line,0.2,14.75,HOLD
+limit clamp,4,F.Cu,64.15,33.3,In3.Cu,64.15,33.3,barrel,,0.88125,HOLD
+limit clamp,5,In3.Cu,64.15,33.3,In3.Cu,68.65,37.8,line,0.2,6.363961,HOLD
+limit clamp,6,In3.Cu,68.65,37.8,F.Cu,68.65,37.8,barrel,,0.88125,HOLD
+limit clamp,7,F.Cu,68.65,37.8,F.Cu,68.65,38.85,line,0.2,1.05,HOLD
+limit clamp,8,F.Cu,68.65,38.85,F.Cu,68.25,39.25,line,0.2,0.5656854,HOLD
+limit clamp,9,F.Cu,68.25,39.25,F.Cu,68.25,40.25,line,0.2,1,HOLD
+fault to Control,0,F.Cu,68.25,40.25,F.Cu,68.25,39.25,line,0.2,1,HOLD
+fault to Control,1,F.Cu,68.25,39.25,F.Cu,68.65,38.85,line,0.2,0.5656854,HOLD
+fault to Control,2,F.Cu,68.65,38.85,F.Cu,68.65,37.8,line,0.2,1.05,HOLD
+fault to Control,3,F.Cu,68.65,37.8,In3.Cu,68.65,37.8,barrel,,0.88125,HOLD
+fault to Control,4,In3.Cu,68.65,37.8,In3.Cu,64.15,33.3,line,0.2,6.363961,HOLD
+fault to Control,5,In3.Cu,64.15,33.3,B.Cu,64.15,33.3,barrel,,0.65375,HOLD
+fault to Control,6,B.Cu,64.15,33.3,B.Cu,64.15,17.2,line,0.2,16.1,HOLD
+fault to Control,7,B.Cu,64.15,17.2,F.Cu,64.15,17.2,barrel,,1.535,HOLD
+fault to Control,8,F.Cu,64.15,17.2,F.Cu,64.15,15.8,line,0.2,1.4,HOLD
+fault to Control,9,F.Cu,64.15,15.8,In3.Cu,64.15,15.8,barrel,,0.88125,HOLD
+fault to Control,10,In3.Cu,64.15,15.8,In3.Cu,61.1,15.8,line,0.2,3.05,HOLD
+fault to Control,11,In3.Cu,61.1,15.8,In3.Cu,55.5,10.2,line,0.2,7.919596,HOLD
+fault to Control,12,In3.Cu,55.5,10.2,B.Cu,55.5,10.2,barrel,,0.65375,HOLD
+fault to Control,13,B.Cu,55.5,10.2,B.Cu,51.1,10.2,line,0.2,4.4,HOLD
+fault to Control,14,B.Cu,51.1,10.2,B.Cu,49.3,12,line,0.2,2.545584,HOLD
+fault to Control,15,B.Cu,49.3,12,B.Cu,47.05,12,line,0.2,2.25,HOLD
+fault to Control,16,B.Cu,47.05,12,B.Cu,47,12,line,0.2,0.05,HOLD
+fault to Control,17,B.Cu,47,12,B.Cu,47,9.2,line,0.2,2.8,HOLD
+fault to Control,18,B.Cu,47,9.2,F.Cu,47,9.2,barrel,,1.535,HOLD
+fault to Control,19,F.Cu,47,9.2,F.Cu,46.2,8.4,line,0.2,1.131371,HOLD
+fault to Control,20,F.Cu,46.2,8.4,F.Cu,46.2,2.5,line,0.2,5.9,HOLD
+permit,0,B.Cu,59.1375,10.05,B.Cu,59.1375,10.2,pad,,0.15,HOLD
+permit,1,B.Cu,59.1375,10.2,B.Cu,62,10.2,line,0.2,2.8625,HOLD
+permit,2,B.Cu,62,10.2,B.Cu,62.8,10.2,line,0.2,0.8,HOLD
+permit,3,B.Cu,62.8,10.2,B.Cu,62.8,12.125,line,0.2,1.925,HOLD
+permit,4,B.Cu,62.8,12.125,B.Cu,59.175,15.75,line,0.2,5.126524,HOLD
+permit,5,B.Cu,59.175,15.75,B.Cu,59.05,15.65,pad,,0.1600781,HOLD
+reset,0,F.Cu,63,2.5,F.Cu,63,7,line,0.24,4.5,HOLD
+reset,1,F.Cu,63,7,F.Cu,63,9.5,line,0.2,2.5,HOLD
+reset,2,F.Cu,63,9.5,F.Cu,60.6,11.9,line,0.2,3.394113,HOLD
+reset,3,F.Cu,60.6,11.9,B.Cu,60.6,11.9,barrel,,1.535,HOLD
+reset,4,B.Cu,60.6,11.9,B.Cu,59.1375,11.9,line,0.2,1.4625,HOLD
+reset,5,B.Cu,59.1375,11.9,B.Cu,59.1375,11.95,pad,,0.05,HOLD
+permit block,0,B.Cu,60.95,15,B.Cu,61,15,pad,,0.05,HOLD
+permit block,1,B.Cu,61,15,B.Cu,61.7,15.7,line,0.2,0.9899495,HOLD
+permit block,2,B.Cu,61.7,15.7,B.Cu,63,15.7,line,0.2,1.3,HOLD
+permit block,3,B.Cu,63,15.7,B.Cu,63.05,15.65,line,0.2,0.07071068,HOLD
+permit disable,0,B.Cu,60.95,15,B.Cu,61,15,pad,,0.05,HOLD
+permit disable,1,B.Cu,61,15,B.Cu,61.7,15.7,line,0.2,0.9899495,HOLD
+permit disable,2,B.Cu,61.7,15.7,B.Cu,63,15.7,line,0.2,1.3,HOLD
+permit disable,3,B.Cu,63,15.7,B.Cu,63.05,15.65,line,0.2,0.07071068,HOLD
+permit disable,4,B.Cu,63.05,15.65,B.Cu,64.3,14.4,line,0.2,1.767767,HOLD
+permit disable,5,B.Cu,64.3,14.4,B.Cu,65.2,14.4,line,0.2,0.9,HOLD
+permit disable,6,B.Cu,65.2,14.4,B.Cu,65.7,14.4,line,0.2,0.5,HOLD
+permit disable,7,B.Cu,65.7,14.4,B.Cu,67,15.7,line,0.2,1.838478,HOLD
+permit disable,8,B.Cu,67,15.7,B.Cu,67.05,15.65,pad,,0.07071068,HOLD
+permit fault,0,B.Cu,64.95,15,B.Cu,64.15,15.8,line,0.2,1.131371,HOLD
+permit fault,1,B.Cu,64.15,15.8,F.Cu,64.15,15.8,barrel,,1.535,HOLD
+permit fault,2,F.Cu,64.15,15.8,F.Cu,64.15,17.2,line,0.2,1.4,HOLD
+permit fault,3,F.Cu,64.15,17.2,B.Cu,64.15,17.2,barrel,,1.535,HOLD
+permit fault,4,B.Cu,64.15,17.2,B.Cu,64.15,33.3,line,0.2,16.1,HOLD
+permit fault,5,B.Cu,64.15,33.3,In3.Cu,64.15,33.3,barrel,,0.65375,HOLD
+permit fault,6,In3.Cu,64.15,33.3,In3.Cu,68.65,37.8,line,0.2,6.363961,HOLD
+permit fault,7,In3.Cu,68.65,37.8,F.Cu,68.65,37.8,barrel,,0.88125,HOLD
+permit fault,8,F.Cu,68.65,37.8,F.Cu,68.65,38.85,line,0.2,1.05,HOLD
+permit fault,9,F.Cu,68.65,38.85,F.Cu,68.25,39.25,line,0.2,0.5656854,HOLD
+permit fault,10,F.Cu,68.25,39.25,F.Cu,68.25,40.25,line,0.2,1,HOLD
+request,0,F.Cu,43.4,2.5,F.Cu,43.4,6.5,line,0.2,4,HOLD
+request,1,F.Cu,43.4,6.5,F.Cu,50.7,13.8,line,0.2,10.32376,HOLD
+request,2,F.Cu,50.7,13.8,F.Cu,54.6,13.8,line,0.2,3.9,HOLD
+request,3,F.Cu,54.6,13.8,B.Cu,54.6,13.8,barrel,,1.535,HOLD
+request,4,B.Cu,54.6,13.8,B.Cu,55.8,15,line,0.2,1.697056,HOLD
+request,5,B.Cu,55.8,15,B.Cu,55.825,15,pad,,0.025,HOLD
+enable,0,B.Cu,54.175,15,B.Cu,54.2,15,pad,,0.025,HOLD
+enable,1,B.Cu,54.2,15,B.Cu,55.7,16.5,line,0.2,2.12132,HOLD
+enable,2,B.Cu,55.7,16.5,B.Cu,58.85,16.5,line,0.2,3.15,HOLD
+enable,3,B.Cu,58.85,16.5,B.Cu,58.85,26.2,line,0.2,9.7,HOLD
+enable,4,B.Cu,58.85,26.2,In3.Cu,58.85,26.2,barrel,,0.65375,HOLD
+enable,5,In3.Cu,58.85,26.2,In3.Cu,58.85,41.85,line,0.2,15.65,HOLD
+enable,6,In3.Cu,58.85,41.85,F.Cu,58.85,41.85,barrel,,0.88125,HOLD
+enable,7,F.Cu,58.85,41.85,F.Cu,60.2,41.85,line,0.2,1.35,HOLD
+enable,8,F.Cu,60.2,41.85,F.Cu,61.1,42.75,line,0.2,1.272792,HOLD
+enable,9,F.Cu,61.1,42.75,F.Cu,62.25,42.75,line,0.2,1.15,HOLD
+enable pull,0,B.Cu,68.95,15,B.Cu,68.975,15.025,pad,,0.03535534,HOLD
+enable pull,1,B.Cu,68.975,15.025,B.Cu,67.5,16.5,line,0.2,2.085965,HOLD
+enable pull,2,B.Cu,67.5,16.5,B.Cu,58.85,16.5,line,0.2,8.65,HOLD
+enable pull,3,B.Cu,58.85,16.5,B.Cu,58.85,26.2,line,0.2,9.7,HOLD
+enable pull,4,B.Cu,58.85,26.2,In3.Cu,58.85,26.2,barrel,,0.65375,HOLD
+enable pull,5,In3.Cu,58.85,26.2,In3.Cu,58.85,41.85,line,0.2,15.65,HOLD
+enable pull,6,In3.Cu,58.85,41.85,In3.Cu,58.05,42.65,line,0.25,1.131371,HOLD
+enable pull,7,In3.Cu,58.05,42.65,In3.Cu,58.05,43.8,line,0.25,1.15,HOLD
+enable pull,8,In3.Cu,58.05,43.8,In3.Cu,58.6,44.35,line,0.25,0.7778175,HOLD
+enable pull,9,In3.Cu,58.6,44.35,F.Cu,58.6,44.35,barrel,,0.88125,HOLD
+enable pull,10,F.Cu,58.6,44.35,F.Cu,60.3,44.35,line,0.2,1.7,HOLD
+enable pull,11,F.Cu,60.3,44.35,F.Cu,60.7,44.75,line,0.2,0.5656854,HOLD
+enable pull,12,F.Cu,60.7,44.75,F.Cu,62.25,44.75,line,0.2,1.55,HOLD
+UVLO,0,F.Cu,40.6,2.5,F.Cu,40.6,4.4,line,0.2,1.9,HOLD
+UVLO,1,F.Cu,40.6,4.4,In2.Cu,40.6,4.4,barrel,,0.65375,HOLD
+UVLO,2,In2.Cu,40.6,4.4,In2.Cu,46.4,10.2,line,0.2,8.202439,HOLD
+UVLO,3,In2.Cu,46.4,10.2,In2.Cu,46.4,20.6,line,0.2,10.4,HOLD
+UVLO,4,In2.Cu,46.4,20.6,B.Cu,46.4,20.6,barrel,,0.88125,HOLD
+UVLO,5,B.Cu,46.4,20.6,B.Cu,54.8,29,line,0.2,11.87939,HOLD
+UVLO,6,B.Cu,54.8,29,In3.Cu,54.8,29,barrel,,0.65375,HOLD
+UVLO,7,In3.Cu,54.8,29,In3.Cu,57.6,31.8,line,0.2,3.959798,HOLD
+UVLO,8,In3.Cu,57.6,31.8,In3.Cu,57.6,46.5,line,0.2,14.7,HOLD
+UVLO,9,In3.Cu,57.6,46.5,In3.Cu,67.1,56,line,0.2,13.43503,HOLD
+UVLO,10,In3.Cu,67.1,56,In3.Cu,69.2,56,line,0.2,2.1,HOLD
+UVLO,11,In3.Cu,69.2,56,In3.Cu,69.2,51,line,0.22,5,HOLD
+UVLO,12,In3.Cu,69.2,51,In3.Cu,68.95,50.75,line,0.22,0.3535534,HOLD
+UVLO,13,In3.Cu,68.95,50.75,F.Cu,68.95,50.75,barrel,,0.88125,HOLD
+UVLO,14,F.Cu,68.95,50.75,F.Cu,68.95,50.5,line,0.2,0.25,HOLD
+UVLO,15,F.Cu,68.95,50.5,F.Cu,68.25,49.8,line,0.2,0.9899495,HOLD
+UVLO,16,F.Cu,68.25,49.8,F.Cu,68.25,48.75,line,0.2,1.05,HOLD
+bias,0,B.Cu,85.525,44.35,B.Cu,85,43.825,line,0.24,0.7424621,HOLD
+bias,1,B.Cu,85,43.825,B.Cu,85,41.825,line,0.24,2,HOLD
+bias,2,B.Cu,85,41.825,B.Cu,85.1,41.9,pad,,0.125,HOLD
+bias,3,B.Cu,85.1,41.9,B.Cu,86.2,41.9,line,0.2,1.1,HOLD
+bias,4,B.Cu,86.2,41.9,In3.Cu,86.2,41.9,barrel,,0.65375,HOLD
+bias,5,In3.Cu,86.2,41.9,In3.Cu,72.1,27.8,line,0.2,19.94041,HOLD
+bias,6,In3.Cu,72.1,27.8,In3.Cu,72.1,26.9,line,0.2,0.9,HOLD
+bias,7,In3.Cu,72.1,26.9,In3.Cu,69.6,24.4,line,0.2,3.535534,HOLD
+bias,8,In3.Cu,69.6,24.4,In3.Cu,60.7,24.4,line,0.2,8.9,HOLD
+bias,9,In3.Cu,60.7,24.4,In3.Cu,52.3,16,line,0.2,11.87939,HOLD
+bias,10,In3.Cu,52.3,16,In3.Cu,48.5,16,line,0.2,3.8,HOLD
+bias,11,In3.Cu,48.5,16,B.Cu,48.5,16,barrel,,0.65375,HOLD
+bias,12,B.Cu,48.5,16,B.Cu,41.1,8.6,line,0.2,10.46518,HOLD
+bias,13,B.Cu,41.1,8.6,F.Cu,41.1,8.6,barrel,,1.535,HOLD
+bias,14,F.Cu,41.1,8.6,F.Cu,35,2.5,line,0.2,8.626703,HOLD
+limit to Control,0,B.Cu,45.95,36.5,B.Cu,47.95,36.5,line,0.22,2,HOLD
+limit to Control,1,B.Cu,47.95,36.5,B.Cu,48.1,36.5,pad,,0.15,HOLD
+limit to Control,2,B.Cu,48.1,36.5,B.Cu,52,32.6,line,0.2,5.515433,HOLD
+limit to Control,3,B.Cu,52,32.6,F.Cu,52,32.6,barrel,,1.535,HOLD
+limit to Control,4,F.Cu,52,32.6,F.Cu,53.4,32.6,line,0.2,1.4,HOLD
+limit to Control,5,F.Cu,53.4,32.6,F.Cu,59.6,26.4,line,0.2,8.768124,HOLD
+limit to Control,6,F.Cu,59.6,26.4,F.Cu,59.6,15.9,line,0.2,10.5,HOLD
+limit to Control,7,F.Cu,59.6,15.9,F.Cu,63.8,11.7,line,0.2,5.939697,HOLD
+limit to Control,8,F.Cu,63.8,11.7,F.Cu,63.8,4.5,line,0.2,7.2,HOLD
+limit to Control,9,F.Cu,63.8,4.5,F.Cu,65.8,2.5,line,0.2,2.828427,HOLD
+peak setting,0,B.Cu,66.6,33.425,B.Cu,67.35,34.175,line,0.2,1.06066,HOLD
+peak setting,1,B.Cu,67.35,34.175,B.Cu,67.35,37.5,line,0.2,3.325,HOLD
+peak setting,2,B.Cu,67.35,37.5,B.Cu,66.75,38.1,line,0.2,0.8485281,HOLD
+peak setting,3,B.Cu,66.75,38.1,B.Cu,66.75,38.6,line,0.2,0.5,HOLD
+peak setting,4,B.Cu,66.75,38.6,F.Cu,66.75,38.6,barrel,,1.535,HOLD
+peak setting,5,F.Cu,66.75,38.6,F.Cu,66.75,40.25,line,0.2,1.65,HOLD
+battery +,0,F.Cu,24.905,87.875,F.Cu,26.15,87.875,line,0.24,1.245,HOLD
+battery +,1,F.Cu,26.15,87.875,In3.Cu,26.15,87.875,barrel,,0.88125,HOLD
+battery +,2,In3.Cu,26.15,87.875,In3.Cu,27.8,86.225,line,0.24,2.333452,HOLD
+battery +,3,In3.Cu,27.8,86.225,In3.Cu,27.8,37.75,line,0.24,48.475,HOLD
+battery +,4,In3.Cu,27.8,37.75,In3.Cu,29.9,35.65,line,0.24,2.969848,HOLD
+battery +,5,In3.Cu,29.9,35.65,In3.Cu,29.9,22.65,line,0.24,13,HOLD
+battery +,6,In3.Cu,29.9,22.65,In3.Cu,50.7,1.85,line,0.24,29.41564,HOLD
+battery +,7,In3.Cu,50.7,1.85,In3.Cu,91.3,1.85,line,0.24,40.6,HOLD
+battery +,8,In3.Cu,91.3,1.85,In3.Cu,93.8,4.35,line,0.24,3.535534,HOLD
+battery +,9,In3.Cu,93.8,4.35,F.Cu,93.8,4.35,barrel,,0.88125,HOLD
+battery +,10,F.Cu,93.8,4.35,F.Cu,93.8,2.5,line,0.24,1.85,HOLD
+battery -,0,F.Cu,22.365,81.325,F.Cu,22.365,83.05,line,0.24,1.725,HOLD
+battery -,1,F.Cu,22.365,83.05,In3.Cu,22.365,83.05,barrel,,0.88125,HOLD
+battery -,2,In3.Cu,22.365,83.05,In3.Cu,23.765,84.45,line,0.24,1.979899,HOLD
+battery -,3,In3.Cu,23.765,84.45,In3.Cu,26.35,84.45,line,0.24,2.585,HOLD
+battery -,4,In3.Cu,26.35,84.45,In3.Cu,27.2,83.6,line,0.24,1.202082,HOLD
+battery -,5,In3.Cu,27.2,83.6,In3.Cu,27.2,37.5,line,0.24,46.1,HOLD
+battery -,6,In3.Cu,27.2,37.5,In3.Cu,29.3,35.4,line,0.24,2.969848,HOLD
+battery -,7,In3.Cu,29.3,35.4,In3.Cu,29.3,22.4,line,0.24,13,HOLD
+battery -,8,In3.Cu,29.3,22.4,In3.Cu,50.45,1.25,line,0.24,29.91062,HOLD
+battery -,9,In3.Cu,50.45,1.25,In3.Cu,93.5,1.25,line,0.24,43.05,HOLD
+battery -,10,In3.Cu,93.5,1.25,In3.Cu,96.6,4.35,line,0.24,4.384062,HOLD
+battery -,11,In3.Cu,96.6,4.35,F.Cu,96.6,4.35,barrel,,0.88125,HOLD
+battery -,12,F.Cu,96.6,4.35,F.Cu,96.6,2.5,line,0.24,1.85,HOLD
+export +,0,F.Cu,115.28,83.73,F.Cu,110.95,83.73,line,0.24,4.33,HOLD
+export +,1,F.Cu,110.95,83.73,In3.Cu,110.95,83.73,barrel,,0.88125,HOLD
+export +,2,In3.Cu,110.95,83.73,In3.Cu,110.4,83.18,line,0.24,0.7778175,HOLD
+export +,3,In3.Cu,110.4,83.18,In3.Cu,110.4,15.35,line,0.24,67.83,HOLD
+export +,4,In3.Cu,110.4,15.35,In3.Cu,99.4,4.35,line,0.24,15.55635,HOLD
+export +,5,In3.Cu,99.4,4.35,F.Cu,99.4,4.35,barrel,,0.88125,HOLD
+export +,6,F.Cu,99.4,4.35,F.Cu,99.4,2.5,line,0.24,1.85,HOLD
+export -,0,F.Cu,108.72,86.27,F.Cu,112.25,86.27,line,0.24,3.53,HOLD
+export -,1,F.Cu,112.25,86.27,In3.Cu,112.25,86.27,barrel,,0.88125,HOLD
+export -,2,In3.Cu,112.25,86.27,In3.Cu,112.25,82,line,0.24,4.27,HOLD
+export -,3,In3.Cu,112.25,82,In3.Cu,111,80.75,line,0.24,1.767767,HOLD
+export -,4,In3.Cu,111,80.75,In3.Cu,111,15.1,line,0.24,65.65,HOLD
+export -,5,In3.Cu,111,15.1,In3.Cu,102.2,6.3,line,0.24,12.44508,HOLD
+export -,6,In3.Cu,102.2,6.3,In3.Cu,102.2,4.35,line,0.24,1.95,HOLD
+export -,7,In3.Cu,102.2,4.35,F.Cu,102.2,4.35,barrel,,0.88125,HOLD
+export -,8,F.Cu,102.2,4.35,F.Cu,102.2,2.5,line,0.24,1.85,HOLD
+high command 1,0,F.Cu,70.75,42.75,F.Cu,72.15,42.75,line,0.27,1.4,HOLD
+high command 1,1,F.Cu,72.15,42.75,In2.Cu,72.15,42.75,barrel,,0.65375,HOLD
+high command 1,2,In2.Cu,72.15,42.75,In2.Cu,77.1,37.8,line,0.4,7.000357,HOLD
+high command 1,3,In2.Cu,77.1,37.8,In2.Cu,77.1,35.65,line,0.4,2.15,HOLD
+high command 1,4,In2.Cu,77.1,35.65,In2.Cu,79.4,33.35,line,0.4,3.252691,HOLD
+high command 1,5,In2.Cu,79.4,33.35,F.Cu,79.4,33.35,barrel,,0.65375,HOLD
+high command 1,6,F.Cu,79.4,33.35,F.Cu,79.4,32,line,0.46,1.35,HOLD
+high command 1,7,F.Cu,79.4,32,F.Cu,79.4125,32,pad,,0.0125,HOLD
+high gate 1,0,F.Cu,77.5875,32,F.Cu,77.675,32,pad,,0.0875,HOLD
+high gate 1,1,F.Cu,77.675,32,F.Cu,77.675,30.5,line,0.46,1.5,HOLD
+high gate 1,2,F.Cu,77.675,30.5,F.Cu,77.675,29.405,line,0.46,1.095,HOLD
+low command 1,0,F.Cu,70.75,43.75,F.Cu,72.45,43.75,line,0.27,1.7,HOLD
+low command 1,1,F.Cu,72.45,43.75,F.Cu,72.7,43.5,line,0.27,0.3535534,HOLD
+low command 1,2,F.Cu,72.7,43.5,In2.Cu,72.7,43.5,barrel,,0.65375,HOLD
+low command 1,3,In2.Cu,72.7,43.5,In2.Cu,81.6,34.6,line,0.4,12.5865,HOLD
+low command 1,4,In2.Cu,81.6,34.6,In2.Cu,81.6,33.35,line,0.4,1.25,HOLD
+low command 1,5,In2.Cu,81.6,33.35,F.Cu,81.6,33.35,barrel,,0.65375,HOLD
+low command 1,6,F.Cu,81.6,33.35,F.Cu,81.6,32,line,0.46,1.35,HOLD
+low command 1,7,F.Cu,81.6,32,F.Cu,81.5875,32,pad,,0.0125,HOLD
+low gate 1,0,F.Cu,83.4125,32,F.Cu,83.325,32,pad,,0.0875,HOLD
+low gate 1,1,F.Cu,83.325,32,F.Cu,83.325,33.5,line,0.46,1.5,HOLD
+low gate 1,2,F.Cu,83.325,33.5,F.Cu,83.325,34.595,line,0.46,1.095,HOLD
+switch return 1,0,F.Cu,77.675,28.135,F.Cu,77.675,28,pad,,0.135,HOLD
+switch return 1,1,F.Cu,77.675,28,F.Cu,76.25,28,line,0.5,1.425,HOLD
+switch return 1,2,F.Cu,76.25,28,In2.Cu,76.25,28,barrel,,0.65375,HOLD
+switch return 1,3,In2.Cu,76.25,28,In2.Cu,76.25,37.05,line,0.4,9.05,HOLD
+switch return 1,4,In2.Cu,76.25,37.05,In2.Cu,72.25,41.05,line,0.4,5.656854,HOLD
+switch return 1,5,In2.Cu,72.25,41.05,F.Cu,72.25,41.05,barrel,,0.65375,HOLD
+switch return 1,6,F.Cu,72.25,41.05,F.Cu,71.55,41.75,line,0.24,0.9899495,HOLD
+switch return 1,7,F.Cu,71.55,41.75,F.Cu,70.75,41.75,line,0.24,0.8,HOLD
+bootstrap 1,0,F.Cu,73.75,41.95,F.Cu,72,41.95,line,0.24,1.75,HOLD
+bootstrap 1,1,F.Cu,72,41.95,F.Cu,71.7,42.25,line,0.24,0.4242641,HOLD
+bootstrap 1,2,F.Cu,71.7,42.25,F.Cu,70.75,42.25,line,0.24,0.95,HOLD
+LM input + 1,0,F.Cu,34.475,20.8,F.Cu,35.55,20.8,line,0.24,1.075,HOLD
+LM input + 1,1,F.Cu,35.55,20.8,F.Cu,35.55,17.95,line,0.24,2.85,HOLD
+LM input + 1,2,F.Cu,35.55,17.95,In3.Cu,35.55,17.95,barrel,,0.88125,HOLD
+LM input + 1,3,In3.Cu,35.55,17.95,In3.Cu,42.45,17.95,line,0.24,6.9,HOLD
+LM input + 1,4,In3.Cu,42.45,17.95,In3.Cu,49.4,24.9,line,0.24,9.828784,HOLD
+LM input + 1,5,In3.Cu,49.4,24.9,In3.Cu,62.8,24.9,line,0.24,13.4,HOLD
+LM input + 1,6,In3.Cu,62.8,24.9,In3.Cu,65,27.1,line,0.24,3.11127,HOLD
+LM input + 1,7,In3.Cu,65,27.1,B.Cu,65,27.1,barrel,,0.65375,HOLD
+LM input + 1,8,B.Cu,65,27.1,B.Cu,65,28.175,line,0.24,1.075,HOLD
+LM output + 1,0,B.Cu,65,29.825,B.Cu,65,31.75,line,0.24,1.925,HOLD
+LM output + 1,1,B.Cu,65,31.75,B.Cu,65,34.25,line,0.24,2.5,HOLD
+LM output + 1,2,B.Cu,65,34.25,B.Cu,65,37.25,line,0.24,3,HOLD
+LM output + 1,3,B.Cu,65,37.25,B.Cu,65,37.4,line,0.24,0.15,HOLD
+LM output + 1,4,B.Cu,65,37.4,B.Cu,63.8,38.6,line,0.24,1.697056,HOLD
+LM output + 1,5,B.Cu,63.8,38.6,F.Cu,63.8,38.6,barrel,,1.535,HOLD
+LM output + 1,6,F.Cu,63.8,38.6,F.Cu,63.8,38.85,line,0.24,0.25,HOLD
+LM output + 1,7,F.Cu,63.8,38.85,F.Cu,64.25,39.3,line,0.24,0.6363961,HOLD
+LM output + 1,8,F.Cu,64.25,39.3,F.Cu,64.25,40.25,line,0.24,0.95,HOLD
+INA input + 1,0,F.Cu,34.475,20.8,F.Cu,35.55,20.8,line,0.24,1.075,HOLD
+INA input + 1,1,F.Cu,35.55,20.8,F.Cu,36.3,20.8,line,0.24,0.75,HOLD
+INA input + 1,2,F.Cu,36.3,20.8,B.Cu,36.3,20.8,barrel,,1.535,HOLD
+INA input + 1,3,B.Cu,36.3,20.8,B.Cu,37.2,21.7,line,0.24,1.272792,HOLD
+INA input + 1,4,B.Cu,37.2,21.7,B.Cu,37.2,21.775,pad,,0.075,HOLD
+INA output + 1,0,B.Cu,37.2,23.425,B.Cu,37.2,25.25,line,0.24,1.825,HOLD
+INA output + 1,1,B.Cu,37.2,25.25,B.Cu,37.2,27.525,line,0.24,2.275,HOLD
+LM input - 1,0,F.Cu,42.525,20.8,F.Cu,42,20.8,line,0.24,0.525,HOLD
+LM input - 1,1,F.Cu,42,20.8,F.Cu,42,18.7,line,0.24,2.1,HOLD
+LM input - 1,2,F.Cu,42,18.7,In3.Cu,42,18.7,barrel,,0.88125,HOLD
+LM input - 1,3,In3.Cu,42,18.7,In3.Cu,48.8,25.5,line,0.24,9.616652,HOLD
+LM input - 1,4,In3.Cu,48.8,25.5,In3.Cu,61.4,25.5,line,0.24,12.6,HOLD
+LM input - 1,5,In3.Cu,61.4,25.5,In3.Cu,63,27.1,line,0.24,2.262742,HOLD
+LM input - 1,6,In3.Cu,63,27.1,B.Cu,63,27.1,barrel,,0.65375,HOLD
+LM input - 1,7,B.Cu,63,27.1,B.Cu,63,28.175,line,0.24,1.075,HOLD
+LM output - 1,0,B.Cu,63,29.825,B.Cu,63,31.75,line,0.24,1.925,HOLD
+LM output - 1,1,B.Cu,63,31.75,B.Cu,63,34.25,line,0.24,2.5,HOLD
+LM output - 1,2,B.Cu,63,34.25,B.Cu,63,37.25,line,0.24,3,HOLD
+LM output - 1,3,B.Cu,63,37.25,B.Cu,63,37.7,line,0.24,0.45,HOLD
+LM output - 1,4,B.Cu,63,37.7,B.Cu,62.75,37.95,line,0.24,0.3535534,HOLD
+LM output - 1,5,B.Cu,62.75,37.95,B.Cu,62.75,38.6,line,0.24,0.65,HOLD
+LM output - 1,6,B.Cu,62.75,38.6,F.Cu,62.75,38.6,barrel,,1.535,HOLD
+LM output - 1,7,F.Cu,62.75,38.6,F.Cu,63.75,39.6,line,0.24,1.414214,HOLD
+LM output - 1,8,F.Cu,63.75,39.6,F.Cu,63.75,40.25,line,0.24,0.65,HOLD
+INA input - 1,0,F.Cu,42.525,20.8,F.Cu,42,20.8,line,0.24,0.525,HOLD
+INA input - 1,1,F.Cu,42,20.8,F.Cu,40.7,20.8,line,0.24,1.3,HOLD
+INA input - 1,2,F.Cu,40.7,20.8,B.Cu,40.7,20.8,barrel,,1.535,HOLD
+INA input - 1,3,B.Cu,40.7,20.8,B.Cu,39.8,21.7,line,0.24,1.272792,HOLD
+INA input - 1,4,B.Cu,39.8,21.7,B.Cu,39.8,21.775,pad,,0.075,HOLD
+INA output - 1,0,B.Cu,39.8,23.425,B.Cu,39.8,25.25,line,0.24,1.825,HOLD
+INA output - 1,1,B.Cu,39.8,25.25,B.Cu,39.8,27.525,line,0.24,2.275,HOLD
+monitor hi 1,0,B.Cu,37.2,29.475,B.Cu,41.6,33.875,line,0.22,6.22254,HOLD
+monitor hi 1,1,B.Cu,41.6,33.875,F.Cu,41.6,33.875,barrel,,1.535,HOLD
+monitor hi 1,2,F.Cu,41.6,33.875,F.Cu,42.35,34.625,line,0.22,1.06066,HOLD
+monitor hi 1,3,F.Cu,42.35,34.625,F.Cu,42.35,35.5,line,0.22,0.875,HOLD
+monitor hi 1,4,F.Cu,42.35,35.5,F.Cu,42.35,39.5,line,0.22,4,HOLD
+monitor hi 1,5,F.Cu,42.35,39.5,F.Cu,41.6,40.25,line,0.22,1.06066,HOLD
+monitor hi 1,6,F.Cu,41.6,40.25,B.Cu,41.6,40.25,barrel,,1.535,HOLD
+monitor hi 1,7,B.Cu,41.6,40.25,B.Cu,41.6,40.7,line,0.2,0.45,HOLD
+monitor hi 1,8,B.Cu,41.6,40.7,B.Cu,41.81479,40.91479,line,0.2,0.3037575,HOLD
+monitor hi 1,9,B.Cu,41.81479,40.91479,B.Cu,42.35,41.45,line,0.2,0.7569027,HOLD
+monitor hi 1,10,B.Cu,42.35,41.45,B.Cu,42.35,42.6,line,0.2,1.15,HOLD
+monitor hi 1,11,B.Cu,42.35,42.6,B.Cu,41.95,43,line,0.2,0.5656854,HOLD
+monitor hi 1,12,B.Cu,41.95,43,B.Cu,41.1375,43,line,0.2,0.8125,HOLD
+limit hi 1,0,B.Cu,41.1375,44.3,B.Cu,41.1375,44.95,line,0.24,0.65,HOLD
+limit hi 1,1,B.Cu,41.1375,44.95,B.Cu,46.8625,44.95,line,0.24,5.725,HOLD
+limit hi 1,2,B.Cu,46.8625,44.95,B.Cu,47.6,44.95,line,0.22,0.7375,HOLD
+limit hi 1,3,B.Cu,47.6,44.95,B.Cu,49.4,43.15,line,0.22,2.545584,HOLD
+limit hi 1,4,B.Cu,49.4,43.15,B.Cu,49.4,37.95,line,0.22,5.2,HOLD
+limit hi 1,5,B.Cu,49.4,37.95,B.Cu,47.95,36.5,line,0.22,2.05061,HOLD
+limit hi 1,6,B.Cu,47.95,36.5,B.Cu,45.95,36.5,line,0.22,2,HOLD
+monitor lo 1,0,B.Cu,37.2,29.475,B.Cu,41.6,33.875,line,0.22,6.22254,HOLD
+monitor lo 1,1,B.Cu,41.6,33.875,F.Cu,41.6,33.875,barrel,,1.535,HOLD
+monitor lo 1,2,F.Cu,41.6,33.875,F.Cu,42.35,34.625,line,0.22,1.06066,HOLD
+monitor lo 1,3,F.Cu,42.35,34.625,F.Cu,42.35,35.5,line,0.22,0.875,HOLD
+monitor lo 1,4,F.Cu,42.35,35.5,F.Cu,42.35,39.5,line,0.22,4,HOLD
+monitor lo 1,5,F.Cu,42.35,39.5,F.Cu,41.6,40.25,line,0.22,1.06066,HOLD
+monitor lo 1,6,F.Cu,41.6,40.25,B.Cu,41.6,40.25,barrel,,1.535,HOLD
+monitor lo 1,7,B.Cu,41.6,40.25,B.Cu,41.6,40.7,line,0.2,0.45,HOLD
+monitor lo 1,8,B.Cu,41.6,40.7,B.Cu,41.81479,40.91479,line,0.2,0.3037575,HOLD
+monitor lo 1,9,B.Cu,41.81479,40.91479,B.Cu,41.1375,41.05,pad,,0.6906536,HOLD
+limit lo 1,0,B.Cu,41.1375,44.95,B.Cu,46.8625,44.95,line,0.24,5.725,HOLD
+limit lo 1,1,B.Cu,46.8625,44.95,B.Cu,47.6,44.95,line,0.22,0.7375,HOLD
+limit lo 1,2,B.Cu,47.6,44.95,B.Cu,49.4,43.15,line,0.22,2.545584,HOLD
+limit lo 1,3,B.Cu,49.4,43.15,B.Cu,49.4,37.95,line,0.22,5.2,HOLD
+limit lo 1,4,B.Cu,49.4,37.95,B.Cu,47.95,36.5,line,0.22,2.05061,HOLD
+limit lo 1,5,B.Cu,47.95,36.5,B.Cu,45.95,36.5,line,0.22,2,HOLD
+high command 2,0,F.Cu,70.75,46.25,F.Cu,72.15,46.25,line,0.27,1.4,HOLD
+high command 2,1,F.Cu,72.15,46.25,In2.Cu,72.15,46.25,barrel,,0.65375,HOLD
+high command 2,2,In2.Cu,72.15,46.25,In2.Cu,77.1,51.2,line,0.4,7.000357,HOLD
+high command 2,3,In2.Cu,77.1,51.2,In2.Cu,77.1,53.35,line,0.4,2.15,HOLD
+high command 2,4,In2.Cu,77.1,53.35,In2.Cu,79.4,55.65,line,0.4,3.252691,HOLD
+high command 2,5,In2.Cu,79.4,55.65,F.Cu,79.4,55.65,barrel,,0.65375,HOLD
+high command 2,6,F.Cu,79.4,55.65,F.Cu,79.4,57,line,0.46,1.35,HOLD
+high command 2,7,F.Cu,79.4,57,F.Cu,79.4125,57,pad,,0.0125,HOLD
+high gate 2,0,F.Cu,77.5875,57,F.Cu,77.675,57,pad,,0.0875,HOLD
+high gate 2,1,F.Cu,77.675,57,F.Cu,77.675,55.5,line,0.46,1.5,HOLD
+high gate 2,2,F.Cu,77.675,55.5,F.Cu,77.675,54.405,line,0.46,1.095,HOLD
+low command 2,0,F.Cu,70.75,45.25,F.Cu,72.45,45.25,line,0.27,1.7,HOLD
+low command 2,1,F.Cu,72.45,45.25,F.Cu,72.7,45.5,line,0.27,0.3535534,HOLD
+low command 2,2,F.Cu,72.7,45.5,In2.Cu,72.7,45.5,barrel,,0.65375,HOLD
+low command 2,3,In2.Cu,72.7,45.5,In2.Cu,81.6,54.4,line,0.4,12.5865,HOLD
+low command 2,4,In2.Cu,81.6,54.4,In2.Cu,81.6,55.65,line,0.4,1.25,HOLD
+low command 2,5,In2.Cu,81.6,55.65,F.Cu,81.6,55.65,barrel,,0.65375,HOLD
+low command 2,6,F.Cu,81.6,55.65,F.Cu,81.6,57,line,0.46,1.35,HOLD
+low command 2,7,F.Cu,81.6,57,F.Cu,81.5875,57,pad,,0.0125,HOLD
+low gate 2,0,F.Cu,83.4125,57,F.Cu,83.325,57,pad,,0.0875,HOLD
+low gate 2,1,F.Cu,83.325,57,F.Cu,83.325,58.5,line,0.46,1.5,HOLD
+low gate 2,2,F.Cu,83.325,58.5,F.Cu,83.325,59.595,line,0.46,1.095,HOLD
+switch return 2,0,F.Cu,77.675,53.135,F.Cu,77.675,53,pad,,0.135,HOLD
+switch return 2,1,F.Cu,77.675,53,F.Cu,76.25,53,line,0.5,1.425,HOLD
+switch return 2,2,F.Cu,76.25,53,In2.Cu,76.25,53,barrel,,0.65375,HOLD
+switch return 2,3,In2.Cu,76.25,53,In2.Cu,76.25,51.95,line,0.4,1.05,HOLD
+switch return 2,4,In2.Cu,76.25,51.95,In2.Cu,72.25,47.95,line,0.4,5.656854,HOLD
+switch return 2,5,In2.Cu,72.25,47.95,F.Cu,72.25,47.95,barrel,,0.65375,HOLD
+switch return 2,6,F.Cu,72.25,47.95,F.Cu,71.55,47.25,line,0.24,0.9899495,HOLD
+switch return 2,7,F.Cu,71.55,47.25,F.Cu,70.75,47.25,line,0.24,0.8,HOLD
+bootstrap 2,0,F.Cu,73.75,47.05,F.Cu,72,47.05,line,0.24,1.75,HOLD
+bootstrap 2,1,F.Cu,72,47.05,F.Cu,71.7,46.75,line,0.24,0.4242641,HOLD
+bootstrap 2,2,F.Cu,71.7,46.75,F.Cu,70.75,46.75,line,0.24,0.95,HOLD
+LM input + 2,0,F.Cu,34.475,59.8,F.Cu,35.55,59.8,line,0.24,1.075,HOLD
+LM input + 2,1,F.Cu,35.55,59.8,F.Cu,35.55,56.95,line,0.24,2.85,HOLD
+LM input + 2,2,F.Cu,35.55,56.95,In3.Cu,35.55,56.95,barrel,,0.88125,HOLD
+LM input + 2,3,In3.Cu,35.55,56.95,In3.Cu,46.5,56.95,line,0.24,10.95,HOLD
+LM input + 2,4,In3.Cu,46.5,56.95,In3.Cu,48.25,55.2,line,0.24,2.474874,HOLD
+LM input + 2,5,In3.Cu,48.25,55.2,In3.Cu,58.3,55.2,line,0.24,10.05,HOLD
+LM input + 2,6,In3.Cu,58.3,55.2,In3.Cu,65,61.9,line,0.24,9.475231,HOLD
+LM input + 2,7,In3.Cu,65,61.9,B.Cu,65,61.9,barrel,,0.65375,HOLD
+LM input + 2,8,B.Cu,65,61.9,B.Cu,65,60.825,line,0.24,1.075,HOLD
+LM output + 2,0,B.Cu,65,59.175,B.Cu,65,57.25,line,0.24,1.925,HOLD
+LM output + 2,1,B.Cu,65,57.25,B.Cu,65,54.75,line,0.24,2.5,HOLD
+LM output + 2,2,B.Cu,65,54.75,B.Cu,65,51.75,line,0.24,3,HOLD
+LM output + 2,3,B.Cu,65,51.75,B.Cu,65,51.4,line,0.24,0.35,HOLD
+LM output + 2,4,B.Cu,65,51.4,B.Cu,64,50.4,line,0.24,1.414214,HOLD
+LM output + 2,5,B.Cu,64,50.4,F.Cu,64,50.4,barrel,,1.535,HOLD
+LM output + 2,6,F.Cu,64,50.4,F.Cu,64.25,50.15,line,0.24,0.3535534,HOLD
+LM output + 2,7,F.Cu,64.25,50.15,F.Cu,64.25,48.75,line,0.24,1.4,HOLD
+INA input + 2,0,F.Cu,34.475,59.8,F.Cu,35.55,59.8,line,0.24,1.075,HOLD
+INA input + 2,1,F.Cu,35.55,59.8,F.Cu,36.3,59.8,line,0.24,0.75,HOLD
+INA input + 2,2,F.Cu,36.3,59.8,B.Cu,36.3,59.8,barrel,,1.535,HOLD
+INA input + 2,3,B.Cu,36.3,59.8,B.Cu,37.2,60.7,line,0.24,1.272792,HOLD
+INA input + 2,4,B.Cu,37.2,60.7,B.Cu,37.2,60.775,pad,,0.075,HOLD
+INA output + 2,0,B.Cu,37.2,62.425,B.Cu,37.2,64.25,line,0.24,1.825,HOLD
+INA output + 2,1,B.Cu,37.2,64.25,B.Cu,37.2,66.525,line,0.24,2.275,HOLD
+LM input - 2,0,F.Cu,42.525,59.8,F.Cu,42,59.8,line,0.24,0.525,HOLD
+LM input - 2,1,F.Cu,42,59.8,F.Cu,42,57.7,line,0.24,2.1,HOLD
+LM input - 2,2,F.Cu,42,57.7,In3.Cu,42,57.7,barrel,,0.88125,HOLD
+LM input - 2,3,In3.Cu,42,57.7,In3.Cu,46.6,57.7,line,0.24,4.6,HOLD
+LM input - 2,4,In3.Cu,46.6,57.7,In3.Cu,48.5,55.8,line,0.24,2.687006,HOLD
+LM input - 2,5,In3.Cu,48.5,55.8,In3.Cu,56.9,55.8,line,0.24,8.4,HOLD
+LM input - 2,6,In3.Cu,56.9,55.8,In3.Cu,63,61.9,line,0.24,8.626703,HOLD
+LM input - 2,7,In3.Cu,63,61.9,B.Cu,63,61.9,barrel,,0.65375,HOLD
+LM input - 2,8,B.Cu,63,61.9,B.Cu,63,60.825,line,0.24,1.075,HOLD
+LM output - 2,0,B.Cu,63,59.175,B.Cu,63,57.25,line,0.24,1.925,HOLD
+LM output - 2,1,B.Cu,63,57.25,B.Cu,63,54.75,line,0.24,2.5,HOLD
+LM output - 2,2,B.Cu,63,54.75,B.Cu,63,51.75,line,0.24,3,HOLD
+LM output - 2,3,B.Cu,63,51.75,B.Cu,63,50.4,line,0.24,1.35,HOLD
+LM output - 2,4,B.Cu,63,50.4,F.Cu,63,50.4,barrel,,1.535,HOLD
+LM output - 2,5,F.Cu,63,50.4,F.Cu,63.75,49.65,line,0.24,1.06066,HOLD
+LM output - 2,6,F.Cu,63.75,49.65,F.Cu,63.75,48.75,line,0.24,0.9,HOLD
+INA input - 2,0,F.Cu,42.525,59.8,F.Cu,42,59.8,line,0.24,0.525,HOLD
+INA input - 2,1,F.Cu,42,59.8,F.Cu,40.7,59.8,line,0.24,1.3,HOLD
+INA input - 2,2,F.Cu,40.7,59.8,B.Cu,40.7,59.8,barrel,,1.535,HOLD
+INA input - 2,3,B.Cu,40.7,59.8,B.Cu,39.8,60.7,line,0.24,1.272792,HOLD
+INA input - 2,4,B.Cu,39.8,60.7,B.Cu,39.8,60.775,pad,,0.075,HOLD
+INA output - 2,0,B.Cu,39.8,62.425,B.Cu,39.8,64.25,line,0.24,1.825,HOLD
+INA output - 2,1,B.Cu,39.8,64.25,B.Cu,39.8,66.525,line,0.24,2.275,HOLD
+monitor hi 2,0,B.Cu,37.2,68.475,B.Cu,38.35,68.475,line,0.22,1.15,HOLD
+monitor hi 2,1,B.Cu,38.35,68.475,B.Cu,39.425,69.55,line,0.22,1.52028,HOLD
+monitor hi 2,2,B.Cu,39.425,69.55,B.Cu,44.1,69.55,line,0.22,4.675,HOLD
+monitor hi 2,3,B.Cu,44.1,69.55,B.Cu,44.6,69.05,line,0.22,0.7071068,HOLD
+monitor hi 2,4,B.Cu,44.6,69.05,B.Cu,44.6,66.85,line,0.22,2.2,HOLD
+monitor hi 2,5,B.Cu,44.6,66.85,B.Cu,43,65.25,line,0.22,2.262742,HOLD
+monitor hi 2,6,B.Cu,43,65.25,B.Cu,43,56,line,0.22,9.25,HOLD
+monitor hi 2,7,B.Cu,43,56,F.Cu,43,56,barrel,,1.535,HOLD
+monitor hi 2,8,F.Cu,43,56,F.Cu,43,54.5,line,0.22,1.5,HOLD
+monitor hi 2,9,F.Cu,43,54.5,F.Cu,48.35,49.15,line,0.22,7.566043,HOLD
+monitor hi 2,10,F.Cu,48.35,49.15,F.Cu,48.35,42,line,0.22,7.15,HOLD
+monitor hi 2,11,F.Cu,48.35,42,B.Cu,48.35,42,barrel,,1.535,HOLD
+monitor hi 2,12,B.Cu,48.35,42,B.Cu,48.35,41.45,line,0.2,0.55,HOLD
+monitor hi 2,13,B.Cu,48.35,41.45,B.Cu,47.95,41.05,line,0.2,0.5656854,HOLD
+monitor hi 2,14,B.Cu,47.95,41.05,B.Cu,46.8625,41.05,line,0.2,1.0875,HOLD
+limit hi 2,0,B.Cu,46.8625,44.95,B.Cu,47.6,44.95,line,0.22,0.7375,HOLD
+limit hi 2,1,B.Cu,47.6,44.95,B.Cu,49.4,43.15,line,0.22,2.545584,HOLD
+limit hi 2,2,B.Cu,49.4,43.15,B.Cu,49.4,37.95,line,0.22,5.2,HOLD
+limit hi 2,3,B.Cu,49.4,37.95,B.Cu,47.95,36.5,line,0.22,2.05061,HOLD
+limit hi 2,4,B.Cu,47.95,36.5,B.Cu,45.95,36.5,line,0.22,2,HOLD
+monitor lo 2,0,B.Cu,37.2,68.475,B.Cu,38.35,68.475,line,0.22,1.15,HOLD
+monitor lo 2,1,B.Cu,38.35,68.475,B.Cu,39.425,69.55,line,0.22,1.52028,HOLD
+monitor lo 2,2,B.Cu,39.425,69.55,B.Cu,44.1,69.55,line,0.22,4.675,HOLD
+monitor lo 2,3,B.Cu,44.1,69.55,B.Cu,44.6,69.05,line,0.22,0.7071068,HOLD
+monitor lo 2,4,B.Cu,44.6,69.05,B.Cu,44.6,66.85,line,0.22,2.2,HOLD
+monitor lo 2,5,B.Cu,44.6,66.85,B.Cu,43,65.25,line,0.22,2.262742,HOLD
+monitor lo 2,6,B.Cu,43,65.25,B.Cu,43,56,line,0.22,9.25,HOLD
+monitor lo 2,7,B.Cu,43,56,F.Cu,43,56,barrel,,1.535,HOLD
+monitor lo 2,8,F.Cu,43,56,F.Cu,43,54.5,line,0.22,1.5,HOLD
+monitor lo 2,9,F.Cu,43,54.5,F.Cu,48.35,49.15,line,0.22,7.566043,HOLD
+monitor lo 2,10,F.Cu,48.35,49.15,F.Cu,48.35,42,line,0.22,7.15,HOLD
+monitor lo 2,11,F.Cu,48.35,42,B.Cu,48.35,42,barrel,,1.535,HOLD
+monitor lo 2,12,B.Cu,48.35,42,B.Cu,48.35,42.6,line,0.2,0.6,HOLD
+monitor lo 2,13,B.Cu,48.35,42.6,B.Cu,47.95,43,line,0.2,0.5656854,HOLD
+monitor lo 2,14,B.Cu,47.95,43,B.Cu,46.8625,43,line,0.2,1.0875,HOLD
+limit lo 2,0,B.Cu,46.8625,44.3,B.Cu,46.8625,44.95,line,0.24,0.65,HOLD
+limit lo 2,1,B.Cu,46.8625,44.95,B.Cu,47.6,44.95,line,0.22,0.7375,HOLD
+limit lo 2,2,B.Cu,47.6,44.95,B.Cu,49.4,43.15,line,0.22,2.545584,HOLD
+limit lo 2,3,B.Cu,49.4,43.15,B.Cu,49.4,37.95,line,0.22,5.2,HOLD
+limit lo 2,4,B.Cu,49.4,37.95,B.Cu,47.95,36.5,line,0.22,2.05061,HOLD
+limit lo 2,5,B.Cu,47.95,36.5,B.Cu,45.95,36.5,line,0.22,2,HOLD
