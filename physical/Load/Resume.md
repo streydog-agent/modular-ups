@@ -14,6 +14,7 @@ cd physical/Load
 ./run.sh travel
 ./run.sh service
 ./run.sh shop
+./run.sh handling
 /usr/bin/python3 -B balance_load.py
 ~~~
 
@@ -24,10 +25,13 @@ cd physical/Load
 | geometry | Compare the regenerated adapter, appliance, PCB and mating parts. Reject any nominal positive interference above 0.00001 mm³. Verify both vent projections separately. Whole row, case and joint engagement remain integration tests. |
 | travel | Sweep the rigid bodies, compare 197 cable poses and repeat exact common volume at nine travel stations. See [scope and limitations](Pack.md#evidence-and-limits). |
 | service | Verify seat, actuator, board pilot rejection, both targets, rocker, fuse, pole cover and tool access, factory face gauges, control runs and FG jumper. Test the shifted keys, oversize support and other intentional failures. |
-| shop | Recalculate the development and machining tables. Parse all 28 production DXFs, check geometry and file hashes, and reproduce the BOM and weight model. |
+| shop | Recalculate the development and machining tables. Parse all 28 production DXFs, check geometry and file hashes, reproduce the BOM and weight model and read back 45 detailed parts. |
+| handling | Exercise shop and field sequences, tool approaches, all 26 countersunk seats and the local sole calculation. The independent 100 N sensitivity case on Base2 exceeds the elastic screen and remains recorded. |
 | balance | Recalculate trial centres, split-span sensitivity and the mass proxy. Use actual measured mass properties to qualify support. |
 
 Regenerate intentionally and together. `./run.sh update` rewrites the exchange. `./run.sh native` rebuilds the assembly and readback. STEP serializer differences can change hashes. For approved mechanical changes rerun `production.py --write`, `control.py --write`, `earth.py --write`, `receipt.py --write`, `motion.py --write` and `balance_load.py --write` with system Python as applicable. Rebuild `flats.py --write` and `bill.py --write` with PATH Python before recomputing mass. Re-run the read-only set after updating the associated drawings and downstream pose manifests.
+
+For drawing regeneration, `./run.sh details` extracts the projected edges in a temporary profile, verifies detail tables and writes Fabrication.pdf, Machining.pdf and Intake.pdf. Regenerate the geometric ledgers separately with `project.py --write`, `tighten.py --write` and `sole.py --write` after an approved design change. With Debian Blender 4.3, ImageMagick and a compatible CPU, `./run.sh views` makes the supporting review illustrations. Append one or more view names, for example `./run.sh views Latch Board`, for a selective update. `./run.sh guide` rebuilds Assembly.pdf once those images exist. The renders provide orientation only. Camera, masking, explode vectors and materials are in [render.py](render.py). Lighting noise can vary between renders. The extended, factory and latch illustrations precede a small edge adjustment on the underside of the LD-99 rocker plinth. Refer to the final STEP, DXF and shop set for that joint.
 
 ## Qualification before any build
 

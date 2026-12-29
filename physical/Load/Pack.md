@@ -30,16 +30,20 @@ One component occupies each row, quantity one. All paths are relative to the CSV
 
 ## Setting out on a bench
 
+[Extended position](Views/Extended.jpg) · [Assembly and handling sheets](Assembly.pdf) · The artwork shows the two load frames and omits S01 for visibility.
+
 Keep the dock, bed and row resting on one flat surface. Leave the loaded dock and station row separated along X enough to take the guards straight off and work from outside their ends. Keep both battery and AC ports empty. Close the factory rocker flap over OFF and latch the front stop. Free the wires from the case. With one hand on the dock frame, slide the bed **196 mm straight left** without turning or lifting. Measure between the initial and final positions of the same edge on the bench. Keep the four wire bends in their existing lanes. Stop at any snag, bending out of plane, jacket scuff or terminal movement. No lead or bond is disconnected.
 
 With the joint seated, the main DC end plane of the appliance is X−292.75 and the AC plane X−502.75. The furthest rolling wire reaches X−527.4296. Reserve additional working room for handling, the [ventilation projections and service approaches](Reservations.csv), and the actual manufacturer's clearance. No floor standoff, dangling part or separate cord support is required by this layout. One operator can set the pieces down before using both hands for each transfer. Validate actual mass, grip, slide force, stability, pinch avoidance and repeatability before relying on single-person handling. Use assistance for lifting whenever needed.
 
 ## Guard transfer
 
+See the [exploded guard view](Views/Latch.jpg) and sheet LA-03. The upper plates lift separately before the guard moves out. The picture shows all three displacements together for identification.
+
 Use the common 2 mm AF short hex key for the transfer bracket and captive bridge screws. The dielectric wedge from [Station](../Station/Tools.csv) operates the indicated latch release. Use the release only where a latch is fitted. Do not pry the connector bodies, defeat shutters or turn the permanent security fasteners.
 
 1. Back off both captive M3 screws on each bridge. Lift each bridge straight up. Keep the front **INVlock** and its downward key as a unit. The second front piece is **Aguardlock**. Identify **Aguardrear** by its longer reach toward the rear switch. Keep the two rear bridges distinct.
-2. With the dock supported, remove **INVguard** and its seat-key arm together toward +X. Allow at least 35 of straight travel before turning the guard, to clear the 28 blade. Remove **Aguard** from S01 toward −X. Keep hands away from the shutter and guide paths.
+2. With the dock supported, remove **INVguard** and its seat-key arm together toward +X. Allow at least 35 mm of straight travel before turning the guard, to clear the 28 mm blade. Remove **Aguard** from S01 toward −X. Keep hands away from the shutter and guide paths.
 3. Work on the exposed −X side of INVguard. Through the two Ø3.80 keeper openings release the two captive M3 at Y145, Z11 and Z27. Move the complete offset arm LD-02 and its attached key to the corresponding threaded pair on S01 A. Keep LD-03 on INVguard. Confirm both heads seated on LD-02 and full key alignment before presenting the dock.
 4. Hold the frames by their structural edges. Align the pilots and seat the straight joint by hand along X. Check shutter action, latch seating and parallel faces. Never use the bridge screws to draw in a contact. Lower **INVlock** vertically, aligning its attached key. Fit **Aguardrear**. Secure the captive screw pairs under the approved seating procedure. Check every joint independently. A closed switch cannot certify mechanical restraint.
 5. Pair **Aguard** and **INVguard** separately. Fit **Aguardlock** and **INVrear**. Put that closed pair safely aside. Reverse the sequence to pack. Restore LD-02 to its parking plate before bringing INVguard to the dock. Verify the rocker is OFF under its flap and all spans remain free as the bed slides right. A missing screw, retainer, guard, guide, key or clear seating indication stops the sequence.

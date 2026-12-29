@@ -31,6 +31,26 @@ case "${1:-check}" in
     shop)
         /usr/bin/python3 -Bu production.py
         python3 -Bu flats.py
-        python3 -Bu bill.py ;;
-    *) echo 'Select colour, native, verify, update, check, geometry, travel, service or shop' >&2; exit 2 ;;
+        python3 -Bu bill.py
+        /usr/bin/python3 -Bu project.py ;;
+    handling)
+        /usr/bin/python3 -Bu handling.py
+        /usr/bin/python3 -Bu tighten.py
+        /usr/bin/python3 -Bu sole.py ;;
+    details)
+        /usr/bin/python3 -Bu project.py --json "$profile/tiles.json"
+        /usr/bin/python3 -Bu machined.py "$profile/tiles.json"
+        /usr/bin/python3 -Bu plates.py
+        /usr/bin/python3 -Bu gauge.py ;;
+    views)
+        /usr/bin/python3 -Bu photo.py "$profile"
+        OMP_NUM_THREADS=2 blender -b --factory-startup -t 2 --python-exit-code 2 \
+            --python render.py -- "$profile" "${@:2}"
+        mkdir -p Views
+        for picture in "$profile"/*.png; do
+            base=$(basename "$picture" .png)
+            convert "$picture" -strip -sampling-factor 4:4:4 -quality 91 "Views/$base.jpg"
+        done ;;
+    guide) /usr/bin/python3 -Bu guide.py ;;
+    *) echo 'Select colour, native, verify, update, check, geometry, travel, service, shop, handling, details, views or guide' >&2; exit 2 ;;
 esac

@@ -2,6 +2,10 @@
 
 **Design review · HOLD.** No purchase, physical assembly or energization. [Signoff](../../docs/Signoff.csv) controls. No battery eligibility, complete-product approval or 450 W operating claim follows from a geometric fit. The module ends at the factory face of an intact **MEAN WELL NTS-450-148GFCI**. The [user manual](../../docs/User-Manual.md) identifies the installation and branch-protection decision. Confirm the exact GFCI suffix, earthing, ventilation, protection and fault performance before any operation.
 
+![Packed load module with the GFCI at the left, the reset controls facing forward and the protected docking joint at the right](Views/Packed.jpg)
+
+[**Assembly and handling guide**](Assembly.pdf) · Eight A3 sheets cover both positions, the case seats, transfer keys, PCB carrier, weld details, protected terminals and all twenty conductors. Use the [drawings](Manufacture.md) and actual part records for dimensions. The appliance illustration uses the manufacturer's US enclosure with a provisional face for the GFCI option.
+
 | Review | Start here |
 |---|---|
 | Open the design | [Load.FCStd](Load.FCStd) in FreeCAD 1.0. One 73 × 28 [populated PCB](../Inverter/README.md), [joint](../Station/README.md#contact-joint), dock, intact inverter envelope, bed, interlocks and 20 conductors. |
@@ -11,6 +15,8 @@
 | Estimate stock | [BOM](BOM.csv) · [mass](Budget.csv) · [centres](Centres.csv) · [sheet profiles](Stock.csv) · [DXF](Flats) · [forming](Brake.csv) |
 | Review the shop set | [Manufacture](Manufacture.md) · [flat drawings](Fabrication.pdf) · [detail drawings](Machining.pdf) · [hardware](Hardware.md) · [cone seating](Heads.csv) · [local support screen](Sole.csv) |
 | Rebuild and challenge | [Replay](Resume.md) · [inputs](Basis.csv) · [native readback](Reopen.csv) |
+
+The [factory face](Views/Factory.jpg) and [rear guards](Views/Rear.jpg) show the service points. The [sectioned dock](Views/Wiring.jpg) and [exploded carrier](Views/Board.jpg) omit neighbouring parts to show the switch bodies, wire entries and target openings.
 
 ## Review controls
 
