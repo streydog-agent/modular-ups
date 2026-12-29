@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f6f8fa">
+<title>Modular UPS · Assembly viewer</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23172d41' rx='7'/%3E%3Cpath fill='%233ed6c5' d='M5 10 16 4 27 10 16 16ZM5 13 15 19V29L5 23ZM17 19 27 13V23L17 29Z'/%3E%3C/svg%3E">
+<style>/* STYLES */</style>
+</head>
+<body>
+<header>
+  <div class="identity">
+    <svg class="mark" viewBox="0 0 36 36" aria-hidden="true">
+      <rect width="36" height="36" rx="9" fill="#152e43"/>
+      <path fill="#5fe0cc" d="M5 12 18 5 31 12 18 19Z"/>
+      <path fill="#d7f8f8" d="M5 15 17 21V31L5 25Z"/>
+      <path fill="#41b5bb" d="M19 21 31 15V25L19 31Z"/>
+    </svg>
+    <div><h1>Modular UPS</h1><span>Assembly viewer</span></div>
+  </div>
+  <nav id="modes" aria-label="Assembly layout">
+    <button aria-pressed="true">Deployed</button>
+    <button aria-pressed="false">Split</button>
+    <button aria-pressed="false">Packed</button>
+    <button aria-pressed="false">Closed</button>
+  </nav>
+  <div class="actions">
+    <button id="notes" aria-label="Model notes" title="Model notes">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.5"/></svg>
+      <span>Model notes</span>
+    </button>
+    <button id="screen" aria-label="Full screen" title="Full screen" hidden>
+      <svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5"/></svg>
+    </button>
+  </div>
+</header>
+<main>
+  <section id="stage" aria-label="Interactive assembly" aria-busy="true">
+    <canvas id="model" tabindex="0" aria-label="3D model. Drag or use the arrow keys to rotate. Hold Shift to pan. Plus and minus zoom. Home resets."></canvas>
+    <div id="loading" role="status"><span></span>Loading 3D model…</div>
+    <div id="fallback" hidden>
+      <img alt="Deployed layout with the inverter and branch box on the left, three stations on the right and six clamps on gray test posts.">
+      <p>Static deployed view. Open in a recent browser with WebGL enabled to rotate the assembly.</p>
+    </div>
+    <div class="upper">
+      <label class="control" title="Camera angle">
+        <svg viewBox="0 0 24 24"><path d="m3.5 7.3 8.5-5 8.5 5v9.4l-8.5 5-8.5-5zM3.5 7.3l8.5 5 8.5-5M12 12.3v9.4"/></svg>
+        <select id="angle" aria-label="Camera angle">
+          <option value="iso">Overview</option>
+          <option value="top">Top</option>
+          <option value="front">Front</option>
+          <option value="back">Rear</option>
+          <option value="left">Left</option>
+          <option value="right">Right</option>
+          <option value="under">Bottom</option>
+          <option value="free" disabled>Free orbit</option>
+        </select>
+        <svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+      </label>
+      <button id="reset" class="control" title="Reset view (Home)">
+        <svg viewBox="0 0 24 24"><path d="M4 10a8.5 8.5 0 1 1 1.5 8M4 4v6h6"/></svg>Reset
+      </button>
+    </div>
+    <div id="tools" class="control" role="group" aria-label="Zoom and pan">
+      <button id="plus" aria-label="Zoom in" title="Zoom in (+)">
+        <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+      </button>
+      <button id="minus" aria-label="Zoom out" title="Zoom out (−)">
+        <svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg>
+      </button>
+      <button id="fit" aria-label="Fit entire model" title="Fit entire model (F)">
+        <svg viewBox="0 0 24 24"><path d="M7 3H3v4m14-4h4v4M3 17v4h4m10 0h4v-4M7 8h10v8H7z"/></svg>
+      </button>
+      <button id="pan" aria-label="Pan mode" title="Pan mode (P)" aria-pressed="false">
+        <svg viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M9 5l3-3 3 3M5 9l-3 3 3 3m10 7-3 3-3-3m10-4 3-3-3-3"/></svg>
+      </button>
+    </div>
+    <svg id="compass" viewBox="-43 -43 86 86" aria-hidden="true"></svg>
+    <div id="scale" aria-hidden="true"></div>
+  </section>
+  <footer>
+    <div id="focus" role="group" aria-label="Focus camera on assembly part"></div>
+    <div class="hint">
+      <span id="gesture">Drag to rotate · Scroll to zoom · Right-drag to pan</span>
+      <button id="help" aria-label="View controls" title="View controls">?</button>
+    </div>
+    <div id="description" aria-live="polite"></div>
+  </footer>
+</main>
+<dialog id="info" aria-labelledby="heading">
+  <button id="close" aria-label="Close">
+    <svg viewBox="0 0 24 24"><path d="m6 6 12 12m0-12L6 18"/></svg>
+  </button>
+  <h2 id="heading">Model notes</h2>
+  <div id="about">
+    <p>This preliminary FreeCAD model shows an unpowered layout. Housing details and lead routing are still changing. Some connections are omitted.</p>
+    <p>The blue inverter and branch box appear at the left in the wide overview and toward the top in portrait. Six clamps sit on gray test posts opposite the silver stations. Batteries are external.</p>
+    <p>Split shows the lower shell beside the removable lead tray. Packed seats the tray with the lid off. Closed adds the cover.</p>
+    <p class="source">Source · FreeCAD case study, revision <!-- REVISION --><br>Display meshes are simplified for browsing. This view cannot verify clearance, safe operation or readiness to build.</p>
+  </div>
+  <div id="controls">
+    <dl>
+      <dt>Rotate</dt><dd>Drag with one finger or the left mouse button. Use the arrow keys on the model.</dd>
+      <dt>Zoom</dt><dd>Pinch, scroll or press + and −.</dd>
+      <dt>Pan</dt><dd>Slide two fingers, right-drag, or hold Shift while dragging. Press P to switch pan mode.</dd>
+      <dt>Fit</dt><dd>Press F to center the whole model at the current angle.</dd>
+      <dt>Reset</dt><dd>Press Home to restore the opening view.</dd>
+    </dl>
+  </div>
+</dialog>
+<script>/* SCRIPT */</script>
+</body>
+</html>
