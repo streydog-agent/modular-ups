@@ -102,7 +102,10 @@ def ic(ref, mpn, fp, pinout, nets, role="", ids=None):
 def port(n):
     ref = "J" + str(n)
     row = ports[ref]
-    return add(ref, row["Mate"], "wire termination", FORCE if row["Domain"] == "force" else WIRE,
+    fp = FORCE if row["Domain"] == "force" else WIRE
+    if ref in {"J7815", "J7816"}:
+        fp = "C1:Wire18"
+    return add(ref, row["Mate"], "wire termination", fp,
                "Wire", "P", [row["Net"]], row["Change"], "LAND")
 
 

@@ -70,6 +70,10 @@ def perimeter(count, spacing, pitch, length, width):
 
 def drawings():
     products = []
+    # 2.8 mm pitch to Control. Hand solder the insulated 18 AWG pair.
+    name, wire = package("Wire18", "18 AWG wire end. External clamp required. No paste",
+                         1.8, 3.4, [smd(1, 0, 0, 1.8, 3.4, False)])
+    products.append((name, wire.replace("(attr smd)", "(attr smd exclude_from_bom exclude_from_pos_files)")))
     # Littelfuse 314/324 p3, 324 <=15 A leads 0.81 ±0.05. Body envelope at maxima.
     products.append(package("Littelfuse_324_Axial", "0324 axial. Trial 42.5 pitch, <=15 A only", 33.84, 7.285,
                             [thru(1,-21.25,0,2.4,1.1), thru(2,21.25,0,2.4,1.1)]))

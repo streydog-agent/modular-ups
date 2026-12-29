@@ -186,6 +186,10 @@ def package_checks(actual, components):
             checked[fp] = (Counter(ids), body)
         ids, text = checked[fp]
         assert set(ids) == set(actual[ref]), (ref, ids, actual[ref])
+        if ref in {"J7815", "J7816"}:
+            assert fp == "C1:Wire18" and ids == Counter("1")
+            assert '(at 0.0000 0.0000) (size 1.8000 3.4000)' in text
+            assert '(layers "F.Cu" "F.Mask")' in text and '"F.Paste"' not in text
         if ref == "U8201":
             assert fp == "C1:DRV0006A" and ids == Counter("1234567")
             lands = {p: tuple(map(float, (x,y,w,h))) for p,x,y,w,h in re.findall(
