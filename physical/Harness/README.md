@@ -1,48 +1,56 @@
-# Station wiring · mechanical fit record
+# Station loom
 
-**Engineering study · HOLD.** Scope starts at the fixed JBAT2, J102 and J103 contacts. One copy per station. Preserve the circuit at `7abdb79`. No sourcing, fabrication, programming or live work is authorized. The [assembly handoff](Handoff.md) covers the installed station loom, provisional joint geometry and stationary fixture changes. The nominal cut list is for mechanical review only.
+**Engineering HOLD · 0 units, 0 J.** [Workshop.pdf](Workshop.pdf) contains the 17 A3 sheets. Read the [assembly and inspection instructions](Handoff.md) with them. All dimensions are nominal millimetres unless marked otherwise. No procurement, fabrication, assembly, programming, service or energized work is authorized. The [stage register](../../docs/Signoff.csv) and all open inhibits remain in force.
 
-| Assembly | Electrical boundary | Fit evidence |
-| --- | --- | --- |
-| [Station loom STEP](Exchange/Harness.step.gz) • [635 items](Exchange/Parts.csv) | [129 cuts](Cuts.csv) • [105 isolated groups](Continuity.csv) | [Attachment faces](Transfer.csv) • [Clearance pairs](Static.csv) |
+One identical loom goes inside each of S01, S02 and S03. The station circuit at `7abdb79` is unchanged. The [C3 schedules](../../electronics/Interconnect/README.md) include the approved stock-clip, holder and splice update. AC ends at the intact [factory GFCI](../../electronics/Inverter/README.md). There is no external AC wiring in this package.
 
-## Station interface
+| Find | Drawing | Controlling files |
+|---|---|---|
+| Assembly and board plans | HL01–03 | [Fitted model](Harness.FCStd), [STEP](Exchange/Harness.step.gz), [index](Exchange/Parts.csv), [landing targets](Seats.csv) |
+| Removable tooling and parts | HL04–07 | [Former](Former.step), [bands](Former.csv), [blanks and origins](Details.csv), [features](Features.csv), [dispenses](Deposits.csv), [support faces](Transfer.csv) |
+| Mating views, sensor, thermostats, fan | HL08–09 | [Cavity register](Pinmap.csv), [thermal laps](Splices.csv), [station anchors](../Station/Anchors.csv), [contact tooling](../Station/Sources.csv) |
+| Cut, strip and bend | HL10–13 | [Cuts](Cuts.csv), [rough lengths](Blanks.csv), [mid-strips](Windows.csv), [3D form schedule](Forms.csv), [C3 reconciliation](Allowances.csv) |
+| Tool sequence | HL14–15 | [Wire parking](Parking.csv), [crown probes](Irons.csv), [drivers](Drivers.csv), [actual copper checks](Landings.csv) |
+| Bench records and detachable work tags | HL16–17 | [Isolated probes](Continuity.csv), [fault controls](Inspection.csv), [inspection sequence](Handoff.md#inspection-and-service) |
+| Parts and loss review | All | [Net material](BOM.csv), [one-kit requirements](Purchase.csv), [source register](Sources.csv), [wire stock](Wire.csv), [current and heat](Handoff.md#operating-sensitivities) |
 
-[The change table](StationChanges.csv) identifies all 14 historical overlays against `77bcf27`. The [Station exchange](../Station/Exchange/StationParts.csv) incorporates them and both RT1401 shoulders. [Trial](Trial.csv) records STEP SHA256, exact body keys, volumes and outer limits. No electronics, contact positions or housing files change here. The coordinates use the Station frame, in mm.
+Print HL02 and HL03 at 100% with scaling disabled. Check the 100 mm bar and the 20 mm grid on both axes before using a print to locate anything. Fit to the actual measured faces. The temporary labels stay with the tray, away from the product.
 
-The FH501.1 and FH1101.2 straight tail solution at the existing gland axis Z67 intersects each deep tab by 5.728 mm³. A centre at Z65.55 permits an underside lap with a nominal 0.110 mm solder gap, but cuts both the old sleeve and rear wall. Moving the lower Ø3.90 hole and sleeve down 1.45 mm clears the jacket by 0.705 mm to the pod wall. The stationary tab and socket stay put. [Adverse](Adverse.csv) includes both rejected paths. Verify bought tag position, eye, terminal orientation, insulation recession, fillet, resulting radial wall and pull before accepting this change.
+## Inspecting the model
 
-Trial liners assume installed contact at published or proposed maximum jacket OD. The OD of a real crimp lot, elastic recovery, heat ageing, diameter of free tooling and load transfer all need verification. A zero radial gap in CAD says nothing about retention. Keep pressure off board pads.
+Open [Harness.FCStd](Harness.FCStd) in FreeCAD 1.0. Edit the green cells on **01 / Inspection settings**, recompute and press V then F to fit. B2 selects installed shapes (0), true cut axes (1), prewire before Control (2), or dry parts with flush rebate fills (3). B3 selects H001…H129 by number in modes 0 and 1. Restore 0 to see all. In mode 0 with all cuts, set B4 to 0 to hide covers and supports. In mode 3, set B5 to 0 for the machined surfaces. These are alternatives. The Python sources own the profiles. [Station.FCStd](../Station/Station.FCStd) already has the complete installed set.
 
-## Material and trace
+For integration from STEP alone, use [one 635-solid publication](Exchange/Envelopes.csv) at each local Station origin, no rotation, X offsets 0, 126 and 252 in the row. Apply the enclosing assembly transform once. The passive key is already in Station's Cap. Never add the native inspection variants or the former to the product. [Station routing](../Station/Routing.md) controls the loaded cassette, joint poses and screw closure.
 
-[The nominal cut register](Cuts.csv) has 129 pieces per station. From end A to B, add both strips, both jacket recesses and the routed length. [Windows](Windows.csv) gives mid-strip intervals from cut end A, including any strip and recess. Keep the through strands whole. The extra material over the direct chord serves the routed bends. It is not all available as service slack.
+## Count once per kit
 
-[Stock](Stock.csv) counts Alpha bulk stock for three identical stations plus one set of four [cap wires](../Station/KeyHarness.csv) totaling 153.163 mm. It excludes attached supplier leads and setup consumption. Per station, 7,962.541 mm of Alpha and 1,508.515 mm retained from integral tails are modelled. Twenty-two attached leads cover the nine bimetal switches and four fan wires. The yellow tach and brown PWM ends are isolated separately. [Allowances](Allowances.csv) reconciles every Station entry from [C3](../../electronics/Interconnect/Wires.csv), separating case, cartridge, cap and resistor-pair ownership. [Continuity](Continuity.csv) uses the isolated harness graph, including each contact, branch and mid-strip. It keeps independent PGND terminals separate until the boards are attached.
-
-**Detachable leads belong to [Case](../Case/Clamps.md).** The positive cable has two entries on FUSED_P. A sealed step-down splice connects the 14 AWG holder tail to 10 AWG stock. The 650 mm C3 allowances are superseded by [fitted cuts](../Case/Cuts.csv). Both [holder tails](../Case/TailCuts.csv) come from a single supplied loop per set. Neither the bulk lead cable nor the holder tails enter this station stock tally.
-
-[Pocket and return forms](preparations.py) include five 38° ramps toward −X to clear the first resistor bank on Control. These present a 1.65 mm toe on a 2.00 mm pad. Both battery feeds have R24 on leaving the boot and R23 below the grip, with a 2.170 mm flat on each transverse foot. BATN passes over the unused western portion of the positive copper. A 0.40 dielectric barrier on a 0.10 bed and a twin saddle now occupy those positions. Lower fuse exits, pad forms, tooling, tolerances, heat, strain relief, attachment strength, motion and assembly remain open.
+* The [129-piece list](Cuts.csv) repeats three times. Each set has 107 bulk cuts totalling 7,962.541 mm, 18 retained F20 tails and four fan leads. The integral leads total 1,508.515 mm per station and arrive with their devices. [Stock](Stock.csv) also shows **one** four-wire cap, 153.163 mm fitted. Its rough 104 mm orange and 103 mm blue are already in [Station purchasing](../Station/Purchase.csv). Keep that one job at the listed rough lengths or allow cutter overrun separately.
+* [Harness purchase](Purchase.csv) covers only the three fixed looms. Reserve 28,068 mm rough plus up to 321 mm cutting tolerance by colour. The 354 mm black sleeve reserve covers 27 trial cuts. The 39 made pieces include all tees, links, supports and barriers. The process rows round up net volumes only. Add setup, offcuts, yield, tool stock, test coupons, flux, cleaning, dispensing losses and real pack sizes before quoting. The 100 ft colour and 4 ft sleeve options do not establish availability, price or minimum order.
+* [Station](../Station/BOM.csv) owns connectors, contact hardware, boots, fan, nine switches per station in the thermal chain, RT1401, holder hardware and the key. Its fixed contacts include 18 Anderson 261G3-LPBK, 30 Molex 43030-0002 sockets and 24 Molex 43031-0002 pins for the three looms. The additional four sockets for Cap, six Anderson and twelve Molex pins on the moving plugs and the inverter dock are separate Station entries. The C3 allowances, resistance tables and cut lists are trace records. Avoid charging them again.
+* [Case](../Case/Clamps.md) owns three sets of six detachable cuts, both tails from each factory loop, the Mueller clips, inline FH101, F101 and SP101. [Load](../Load/Wiring.md) owns inverter wiring beyond the dock.
 
 ## Inputs and replay
 
-- [Wire](Wire.csv) retains supplier identifiers, URLs and SHA256 of retrieved Alpha EcoWire pages. Radius is at least 5 diameters to the inside for these stationary insulated runs. Trial integral moulded tails use 6 diameters to the inside. Contact and termination allowances require process approval. For Micro-Fit contacts the trial selects 6712 lots measuring 1.10 through 1.143 mm for the 63901-8800 applicator. PP 261G3-LPBK on 6719 needs Anderson confirmation of the tool and strip. S9400 uses larger 22 AWG leads at its four screws for metal area.
-- [terminals.py](terminals.py) reconciles the two PCB pad tables and all C3 side pairs, board links and station pins against the installed anchors. The isolated bare loom has 105 groups covering 225 terminal names, including two parked fan wires. X1011 and X1012 each lie on continuous copper inside a grip.
-- [Paths](Paths.csv) covers 121 free-jacket envelopes. [Routes](Routes.json) gives virtual bend vertices and centreline radii for the variable routes. The two end vertices are scalar distances along outward tangents. Interior vertices use XYZ. See [stations.py](stations.py) for comb, boot and trunk forms. Debits count copper beyond each free jacket end. S7A and S7B lie on one conductor with a 12 mm central section. Each of nine thermostat links in [Splices](Splices.csv) uses a centre-referenced lap with two bare offsets and 4.00 mm overlap. The catalogue or buyer must confirm supplier length, strip, actual strand size and exit geometry.
-- [tubes.py](tubes.py) constructs each solid from exact cylinders and trimmed tori. Check end tangency, minimum bend radius, straight lead-in, single-solid volume and OCCT deep validity. TEE_F on OCCT 7.8.1 fails its first Boolean self-intersection test with the default cylinder seam. A 65° rotation of the artificial cylinder seams preserves every centreline and OD while passing the same deep check. Reseams counts failed attempts.
-
-[Wireforms](wireforms.py) splits recesses, windows, insulated runs and exposed ends into 381 exact curves with radii. [Paircheck](paircheck.py) independently checks different pieces with inflated chord capsules. The closest cross-group bound is 0.1559 mm on the active fan pair. Its validity is limited to the assumed Ø1.24 mm maximum jacket. This check includes same-net pieces. It excludes self-overlap and surrounding hardware. It does not certify final insulation or assembly.
-
-Run from this directory with the Station FreeCAD 1.0 and Debian NumPy environment. These commands regenerate the review tables locally.
+Use Linux system Python 3.13, NumPy, Debian FreeCAD 1.0.0, OCCT 7.8.1, KiCad 9 pcbnew, ReportLab 4.3.1, Noto Sans and DejaVu Sans Mono. Keep assertions enabled. [run.sh](run.sh) creates a disposable profile. Run in this directory. The first group reads the published package with no regeneration.
 
 ```sh
-export PYTHONPATH="$PWD:$PWD/../Station:/usr/lib/freecad/lib:/usr/share/freecad/Mod/Part:/usr/lib/freecad/Mod/Part"
-/usr/bin/python3 -B terminals.py
-/usr/bin/python3 -B fixtures.py
-/usr/bin/python3 -B review.py
-/usr/bin/python3 -B ledger.py
-/usr/bin/python3 -B paircheck.py
-/usr/bin/python3 -B kitstep.py
-/usr/bin/python3 -B interfacefit.py
-/usr/bin/python3 -B contacts.py
+set -e
+for job in terminals fixtures paircheck contacts shop masks inspection delivery transport workshop
+do
+    ./run.sh "$job.py"
+done
+./run.sh kitstep.py --source
+./run.sh machining.py
+./run.sh interfacefit.py
+./run.sh dressing.py
+./run.sh former.py
+./run.sh workbench.py
 ```
+
+For a focused check of the H122 changeover against the published order, run `./run.sh dressing.py --stage`. It retains both rejected late crossings and verifies the newly exposed tool paths. The full dressing run rebuilds the candidate order before applying this change.
+
+For a deliberate change, adjust [route vertices](Routes.json), [fixed curves](stations.py), [end preparation](preparations.py), [cuts](pieces.py), [joints](joining.py) or [restraints](retention.py) at source. `./run.sh review.py` and `./run.sh ledger.py` rewrite the route and cut tables. Only for a new coordinated publication, `./run.sh kitstep.py --write` changes STEP and both exchange indexes. STEP headers can change on export. Re-verify every consumer after a geometry change. Run `interfacefit.py --write`, then the contact check. Regenerate machining, shop, dressing, masks, inspection, delivery, transport, former, workbench and workshop in that order with `--write` via the runner. Repeat readback and inspect the rendered PDF. Recheck the [electrical hierarchy](../../electronics/Interconnect/README.md#reproduction) separately.
+
+[Paths](Paths.csv) covers 121 free-jacket routes. [Wire forms](wireforms.py) splits the 129 cuts into 381 curves. [Tube construction](tubes.py) uses exact lines and circular arcs, including a 65° cylinder seam rotation for TEE_F. A neutral-format export without surface curves failed deep validity on twelve boots and one oblique eye. [STEP export](kitstep.py) sets surface-curve mode before importing Part and [the eye](joining.py) rotates only the bore's mathematical seam. Re-imported solid identity, extent, volume and deep validity control.
+
+[Static inputs](StaticInputs.csv) bind the exact installed Station and Harness digests. [Direct checks](interfacefit.py) include the native boards, maximum component budgets, adjacent and alternative hardware, keepouts and all loom bodies. Entries within 0.30 mm appear in [Static](Static.csv). Positive common volumes above 0.00001 mm³ stop the check. [Contact replay](contacts.py) requires 295 named external and 634 internal contacts. The historical [14 changes](StationChanges.csv), [trial](Trial.csv), [adverse ports](Adverse.csv) and [shoulder record](Shoulders.csv) refer to `77bcf27`. The current Station already includes the revisions. Never duplicate them by overlay. The prior 293-contact record remains at `61cb74b`.

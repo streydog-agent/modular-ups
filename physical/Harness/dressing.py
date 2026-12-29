@@ -277,6 +277,61 @@ def replay_irons(placed, native, items):
         assert n==sum(p.startswith(board+'.') for p in PADS)
 
 
+def changeover(rows):
+    """Delay TX_Y until S8T, S7T and S4T are made and H122 is down."""
+    assert len(rows)==118
+    i=47+44
+    assert [r[2] for r in rows[i:i+4]]==['TX_Y','S8T','S7T','S4T']
+    group=rows[i:i+4]
+    rows[i:i+4]=[[n,*r[1:]] for n,r in enumerate(group[1:]+group[:1],45)]
+    return rows
+
+
+def stage(loom,parked,items,rows):
+    """Check the additional wire states and driver paths introduced by changeover."""
+    power_rows=[r for r in rows if r[3].startswith('Power.')]
+    rows=[r for r in rows if r[3].startswith('Control.')]
+    assert [int(r[0]) for r in rows]==list(range(1,72))
+    assert [r[2] for r in rows[44:48]]==['S8T','S7T','S4T','TX_Y']
+    outer={k:v for k,v in parked.items() if k.endswith('_Upright')
+           and k[:-8] not in {r[2] for r in rows}}
+    assert len(outer)==8
+    def hits(a,b):
+        for k,u in a.items():
+            for j,v in b.items():
+                if cuts(u,v):
+                    yield (k,j)
+    early={k:v for k,v in loom.items() if k in
+           ('PostBarrier','PostBond','FeedBottom','FeedTop','SaddleBed') or k.endswith('_Foot')}
+    assert len(early)==17 and not list(hits(early,parked))
+    pin='W9603_Upright'
+    active={k:v for k,v in loom.items() if k.startswith(tuple(r[2]+'_' for r in rows))}
+    bad=sorted(hits(outer,active))
+    assert bad==[(pin,'TX_Y_Jacket'),(pin,'TX_Z_Jacket')],bad
+    for a,b in bad:
+        print('Late H122',b,round(abs(outer[a].common(active[b]).Volume),5),'mm3',flush=True)
+    # W9603 reaches its installed position between steps 47 and 48.
+    # The preceding seven extended wires remain up through the last step.
+    final={k:v for k,v in loom.items() if k.startswith('W9603_')}
+    del outer[pin]
+    assert not list(hits(final,outer))
+    s=Screen(final)
+    moves=list(directions())
+    def probe(r,screen):
+        return test_iron(V([float(v) for v in r[4:7]]),moves[int(r[13])],
+                         items[r[2]].stock.awg,screen,())[0]
+    battery=Screen({k:v for k,v in early.items() if not k.endswith('_Foot')})
+    boots=Screen(early)
+    assert len(power_rows)==47 and not any(probe(r,battery) for r in power_rows)
+    assert not any(probe(r,boots) for r in rows)
+    assert probe(rows[44],s) and probe(rows[46],s)
+    for r in rows[47:]:
+        assert not probe(r,s),r[2]
+    additions={k:v for k,v in loom.items() if k.startswith(('S8T_','S7T_','S4T_'))}
+    assert not probe(rows[47],Screen(additions))
+    print('H122 changeover after Control step 47. Additional static and iron checks passed.',flush=True)
+
+
 def check(loom, plant, native, save=False):
     plans, items, _ = prepare()
     ids = index(items)
@@ -291,12 +346,20 @@ def check(loom, plant, native, save=False):
     parked,arms=power(items,loom)
     record('Parking','Piece End X0 Y0 Z0 UprightX UprightY UprightZ TailX TailY TailZ '
            'Developed_mm Trim_mm Masks Clashes State',placement(parked,arms,loom),save)
-    placed=list(access(loom,parked,landings,items))
+    placed=changeover(list(access(loom,parked,landings,items)))
+    stage(loom,parked,items,placed)
     replay_irons(placed,native,items)
     record('Irons','Step ID Piece Pin X Y Z DX DY DZ Nose_D Shank_D Barrel_D DirectionIndex '
            'VerticalConflict Clashes State',placed,save)
 
 
 if __name__=='__main__':
-    assert sys.argv[1:] in ([], ['--write'])
-    check(loaded(),station(),step('Power')|step('Control'),bool(sys.argv[1:]))
+    if sys.argv[1:]==['--stage']:
+        from parking import power
+        loom=loaded()
+        _,items,_=prepare()
+        parked,_=power(items,loom)
+        stage(loom,parked,items,[list(r.values()) for r in read(HERE/'Irons.csv')])
+    else:
+        assert sys.argv[1:] in ([], ['--write'])
+        check(loaded(),station(),step('Power')|step('Control'),bool(sys.argv[1:]))
