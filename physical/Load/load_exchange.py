@@ -111,6 +111,11 @@ def read_step(path,records):
         assert max(abs(x-y) for x,y in zip(b,expected))<.001,(key,b,expected)
         assert len(child.Solids)==int(row['Solids']),key
         assert abs(child.Volume-float(row['Volume_mm3']))<max(.001,.00001*child.Volume),key
+        for i,s in enumerate(child.Solids):
+            try:
+                s.check(True)
+            except Exception as error:
+                raise ValueError(key,i,str(error)[:180]) from error
     return shape
 
 def stream(path,tmp):
@@ -134,7 +139,9 @@ def exchange(parts=None,save=False):
             target=Path(d)/(key+'.step')
             if save:
                 parts[key].export(target)
-                file.write_bytes(gzip.compress(target.read_bytes(),compresslevel=6,mtime=0))
+                raw=target.read_bytes()
+                assert b'PCURVE(' in raw,'Use fresh FreeCAD process before importing Part'
+                file.write_bytes(gzip.compress(raw,compresslevel=6,mtime=0))
             stream(file,target)
             rows=[r for r in data if r['Assembly']==key]
             checked=read_step(target,rows)

@@ -47,9 +47,23 @@ def bed():
               screw(5.,p,10*Z,flat=True,head=10.,hexsize=3.),STEEL,SS,
               PURCHASE,'DIN 7991 M5 x 10')
         pad=lever_plate(x-9.,sy-3.9,OEMBASE+2.,18.,7.8,5.5,1.0)
-        pad=bore(pad,cyl(5.,p+4.8*Z,5.9*Z))
-        m.add('ShoeBar'+str(i),'Tapped M5 cross shoe',pad,STEEL,SS,CUT,'LD-59',
-              note='Tap through and gauge thread fit. Lock after measured torque proof')
+        pad=union(pad,bearings.yoke(i))
+        # Wire-EDM the integral two-plane profile, radius the inside elbows
+        # before finishing the seat and locator. The old through-tap is now
+        # a blind M5, with drill relief beyond the thread.
+        # Keep only concave edges. Convex corners stay at the stock datum.
+        tr=bearings.yoke_stock(i)
+        f=1 if i<3 else 0
+        edge_axis=1 if tr[0][f]<tr[2][f] else -1
+        joins=(tr[0][f+(3 if edge_axis==1 else 0)],tr[2][f+(0 if edge_axis==1 else 3)])
+        edges=[e for e in pad.Edges if abs(e.Length-(14. if i<3 else 7.6))<1e-5 and
+               any(abs(e.CenterOfMass.z-h)<1e-5 and abs(e.CenterOfMass[f]-w)<1e-5
+                   for w,h in zip(joins,(tr[1][2],tr[1][5])))]
+        assert len(edges)==2
+        pad=pad.makeFillet(1.,edges)
+        pad=bore(pad,cyl(5.,p+4.8*Z,8.*Z),cyl(4.2,p+12.*Z,3.*Z))
+        m.add('ShoeBar'+str(i),'M5 cross shoe and restraint',pad,STEEL,SS,CUT,'LD-59-'+str(i),
+              note='M5x0.8 blind from bottom. Gauge 7 deep. Do not modify appliance.')
     pedestal(m,stock)
     item=ready(m,'Bed',stock,'LD-60','Horizontal bearing plate',AL,
         note='From top recess four Ø13.6 × .80 at X−261.75/−141.75 Y88.50/178.50')

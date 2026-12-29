@@ -158,7 +158,14 @@ def dc(m):
         add_oem(m,name+'_Bolt','Factory fastener · gauge M5',
                 screw(5.,q,-1.1*X,head=9.6,h=3.65,hexsize=3.),STEEL)
     seat=block(DCX,FG.y-6.5,6.3,FG.x,FG.y+6.5,20.3)
-    seat=bore(seat,cyl(8,FG+.1*X,-11.5*X),cyl(6,FG-6*X,7.1*Z))
+    # Re-index the periodic B-rep seams only. Default seam at the meeting
+    # of both perpendicular bores fails the OCCT STEP argument check.
+    ports=[]
+    for d,p,v in ((8,FG+.1*X,-11.5*X),(6,FG-6*X,7.1*Z)):
+        tool=cyl(d,p,v)
+        tool.rotate(p,v,150.)
+        ports.append(tool)
+    seat=bore(seat,*ports)
     add_oem(m,'FG','Chassis clamp · Ø8 inlet, vertical screw',seat,STEEL)
     add_oem(m,'FG_Screw','Factory clamp fastener · threaded reach gauge',
             screw(6,FG-6*X+4.2*Z,-2.6*Z,head=6.,h=2.8,hexsize=3),TIN)

@@ -13,12 +13,27 @@ ELECTRICAL=ROOT/'electronics'/'Inverter'
 sys.path.insert(0,os.getenv('FREECAD_LIB','/usr/lib/freecad/lib'))
 sys.path.extend(['/usr/share/freecad/Mod/Part','/usr/lib/freecad/Mod/Part',str(STATION)])
 import FreeCAD as App
+# OCCT otherwise reconstructs pcurves on reading STEP, invalidating e.g.
+# the intersection of the tilted FEC tag with the socket body. Preserve
+# local user preferences. Start the generator in a fresh interpreter.
+_general=App.ParamGet('User parameter:BaseApp/Preferences/Mod/Part/General')
+_old=_general.GetInt('WriteSurfaceCurveMode',-1)
+_general.SetInt('WriteSurfaceCurveMode',1)
 import Part
+if _old==-1:
+    _general.RemInt('WriteSurfaceCurveMode')
+else:
+    _general.SetInt('WriteSurfaceCurveMode',_old)
 import FreeCADGui  # compound serializers in stand-alone version
 from solid import *
 from datums import BOLTS
 from math import hypot,atan2,pi,acos,ceil,sqrt
 from functools import lru_cache
+
+# Consume case coordinates directly. Do not synthesize a second set of
+# load-bearing lands in this exchange or on the case side.
+sys.path.append(str(PHYSICAL/'Case'))
+import bearings
 
 def schedule(path,columns,rows,write):
     data=io.StringIO()

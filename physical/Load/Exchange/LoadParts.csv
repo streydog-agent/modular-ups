@@ -111,7 +111,7 @@ LoadOEM,NTS-450,NTS_DCP,Included with INV90001,DC DCP captive pad,OEM,supplier,1
 LoadOEM,NTS-450,NTS_DCP_Bolt,Included with INV90001,Factory fastener · gauge M5,OEM,supplier,1,266.5265,-92.0873,152.6,16.45,-87.3373,162.2,26.05,9CA9B1,"NTS-450US vendor STEP + SPEC pp3, 6. Gauge GFCI suffix",,,HOLD
 LoadOEM,NTS-450,NTS_DCN,Included with INV90001,DC DCN captive pad,OEM,supplier,1,489.9368,-94.75,167.65,13.25,-92.0873,179.15,29.25,CBCFD3,"NTS-450US vendor STEP + SPEC pp3, 6. Gauge GFCI suffix",,,HOLD
 LoadOEM,NTS-450,NTS_DCN_Bolt,Included with INV90001,Factory fastener · gauge M5,OEM,supplier,1,266.5265,-92.0873,168.6,16.45,-87.3373,178.2,26.05,9CA9B1,"NTS-450US vendor STEP + SPEC pp3, 6. Gauge GFCI suffix",,,HOLD
-LoadOEM,NTS-450,NTS_FG,Included with INV90001,"Chassis clamp · Ø8 inlet, vertical screw",OEM,supplier,1,1395.1389,-96.75,87.556,6.3,-85.45,100.556,20.3,9CA9B1,"NTS-450US vendor STEP + SPEC pp3, 6. Gauge GFCI suffix",,,HOLD
+LoadOEM,NTS-450,NTS_FG,Included with INV90001,"Chassis clamp · Ø8 inlet, vertical screw",OEM,supplier,1,1395.1306,-96.75,87.556,6.3,-85.45,100.556,20.3,9CA9B1,"NTS-450US vendor STEP + SPEC pp3, 6. Gauge GFCI suffix",,,HOLD
 LoadOEM,NTS-450,NTS_FG_Screw,Included with INV90001,Factory clamp fastener · threaded reach gauge,OEM,supplier,1,137.9191,-94.45,91.056,14.9,-88.45,97.056,20.3,CBCFD3,"NTS-450US vendor STEP + SPEC pp3, 6. Gauge GFCI suffix",,,HOLD
 LoadOEM,NTS-450,NTS_RC,Included with INV90001,RC header · floating dry input,OEM,supplier,1,275.652,-302.05,177.3799,11.8256,-295.85,183.2299,19.4256,E2E7DD,"NTS-450US vendor STEP + SPEC pp3, 6. Gauge GFCI suffix",,,HOLD
 LoadOEM,NTS-450,J402,XHP-2,RC mating plug · inspect lock,PA66 V-0,supplier,1,376.2099,-311.55,177.5549,11.8756,-302.05,183.0549,19.3756,E2E7DD,NTS-450-SPEC p6,,,HOLD
@@ -125,13 +125,13 @@ LoadOEM,AC guard,ACShield,LD-47,Unused port closure and press guide,PPS-GF40,mac
 LoadOEM,AC guard,SlideGuide,LD-48,Shouldered pivot tube,Glass-filled PEEK,machine,1,362.4212,-330.6,126.35,28.15,-315.4184,133.65,35.45,213A49,,,Fixed to guard after inserting captive stem,HOLD
 LoadOEM,AC guard,GatePin,LD-49,Retained 1.5 dog point,304 SS,turn,1,10.01,-329.45,128.75,32.25,-326.95,131.25,35.45,CBCFD3,,index,M2.5 captive set screw. Withdraw 1.70 toward positive Z to unlock,HOLD
 LoadOEM,Appliance mount,ShoeScrew1,DIN 7991 M5 x 10,Appliance hold-down,304 SS,supplier,1,258.0698,-266.75,68.3,1.4,-256.75,78.3,11.4,9CA9B1,,,,HOLD
-LoadOEM,Appliance mount,ShoeBar1,LD-59,Tapped M5 cross shoe,304 SS,machine,1,659.4865,-270.75,69.4,6.3,-252.75,77.2,11.8,9CA9B1,,,Tap through and gauge thread fit. Lock after measured torque proof,HOLD
+LoadOEM,Appliance mount,ShoeBar1,LD-59-1,M5 cross shoe and restraint,304 SS,machine,1,10925.5813,-270.75,69.4,6.3,-252.75,115.8,86.5,9CA9B1,,,M5x0.8 blind from bottom. Gauge 7 deep. Do not modify appliance.,HOLD
 LoadOEM,Appliance mount,ShoeScrew2,DIN 7991 M5 x 10,Appliance hold-down,304 SS,supplier,1,258.0698,-266.75,188.7,1.4,-256.75,198.7,11.4,9CA9B1,,,,HOLD
-LoadOEM,Appliance mount,ShoeBar2,LD-59,Tapped M5 cross shoe,304 SS,machine,1,659.4865,-270.75,189.8,6.3,-252.75,197.6,11.8,9CA9B1,,,Tap through and gauge thread fit. Lock after measured torque proof,HOLD
+LoadOEM,Appliance mount,ShoeBar2,LD-59-2,M5 cross shoe and restraint,304 SS,machine,1,10533.0717,-270.75,158.2,6.3,-252.75,197.6,86.5,9CA9B1,,,M5x0.8 blind from bottom. Gauge 7 deep. Do not modify appliance.,HOLD
 LoadOEM,Appliance mount,ShoeScrew3,DIN 7991 M5 x 10,Appliance hold-down,304 SS,supplier,1,258.0698,-146.75,68.3,1.4,-136.75,78.3,11.4,9CA9B1,,,,HOLD
-LoadOEM,Appliance mount,ShoeBar3,LD-59,Tapped M5 cross shoe,304 SS,machine,1,659.4865,-150.75,69.4,6.3,-132.75,77.2,11.8,9CA9B1,,,Tap through and gauge thread fit. Lock after measured torque proof,HOLD
+LoadOEM,Appliance mount,ShoeBar3,LD-59-3,M5 cross shoe and restraint,304 SS,machine,1,10220.4248,-150.75,69.4,6.3,-107.0,77.2,86.5,9CA9B1,,,M5x0.8 blind from bottom. Gauge 7 deep. Do not modify appliance.,HOLD
 LoadOEM,Appliance mount,ShoeScrew4,DIN 7991 M5 x 10,Appliance hold-down,304 SS,supplier,1,258.0698,-146.75,188.7,1.4,-136.75,198.7,11.4,9CA9B1,,,,HOLD
-LoadOEM,Appliance mount,ShoeBar4,LD-59,Tapped M5 cross shoe,304 SS,machine,1,659.4865,-150.75,189.8,6.3,-132.75,197.6,11.8,9CA9B1,,,Tap through and gauge thread fit. Lock after measured torque proof,HOLD
+LoadOEM,Appliance mount,ShoeBar4,LD-59-4,M5 cross shoe and restraint,304 SS,machine,1,10151.3544,-150.75,189.8,6.3,-107.0,197.6,86.5,9CA9B1,,,M5x0.8 blind from bottom. Gauge 7 deep. Do not modify appliance.,HOLD
 LoadOEM,Appliance mount,BedBolt1,DIN 7991 M3 x 8,Flush M3 to rear post,304 SS,supplier,1,70.8047,-310.1,190.55,1.38,-304.1,196.55,9.38,9CA9B1,,,,HOLD
 LoadOEM,Appliance mount,BedBolt2,DIN 7991 M3 x 8,Flush M3 to rear post,304 SS,supplier,1,70.8047,-303.1,190.55,1.38,-297.1,196.55,9.38,9CA9B1,,,,HOLD
 LoadOEM,Appliance mount,RearPost,LD-58,Rear GFCI shield post,6061-T6,machine,1,3934.2369,-309.55,188.95,4.3,-296.0,196.85,48.8,B3C4CC,,,Bore after fixturing shield. RC side relief y191.45 z11.70…19.90,HOLD
@@ -185,7 +185,9 @@ LoadBranch,Breaker enclosure,QLidBolt3,DIN 7991 M2 x 6,Flush head M2,304 SS,supp
 LoadBranch,Breaker enclosure,QLug3,LD-20,Corner return tapped M2,304 SS,machine,1,331.9586,-402.65,161.0,77.6,-396.25,168.0,85.6,9CA9B1,,,,HOLD
 LoadBranch,Breaker enclosure,QLidBolt4,DIN 7991 M2 x 6,Flush head M2,304 SS,supplier,1,22.7584,-370.75,162.6,80.325,-366.95,166.4,86.325,9CA9B1,,,,HOLD
 LoadBranch,Breaker enclosure,QLug4,LD-20,Corner return tapped M2,304 SS,machine,1,331.9586,-372.05,161.0,77.6,-365.65,168.0,85.6,9CA9B1,,,,HOLD
-LoadBranch,Breaker enclosure,QLid,LD-21,Captive dead front,304 SS,laser,1,3817.1657,-403.45,59.55,85.6,-364.85,200.3,86.4,345169,,,,HOLD
+LoadBranch,Breaker enclosure,QLidSocket2,LD-62-2,Closed button boss,304 SS,machine,1,257.9326,-375.75,85.75,81.0,-367.25,94.25,86.4,9CA9B1,,,"Continuous sealed joint, dress flush",HOLD
+LoadBranch,Breaker enclosure,QLidSocket3,LD-62-3,Closed button boss,304 SS,machine,1,237.3526,-401.25,176.75,81.0,-392.75,185.25,86.4,9CA9B1,,,"Continuous sealed joint, dress flush",HOLD
+LoadBranch,Breaker enclosure,QLid,LD-21,Captive dead front,304 SS,laser,1,3726.3737,-403.45,59.55,85.6,-364.85,200.3,86.4,345169,,,,HOLD
 LoadBranch,Breaker enclosure,DINMat,LD-22,Rail wiring liner,FR polycarbonate 0.35,laser,1,1743.0376,-402.5,60.5,1.3,-365.8,199.35,1.65,C3C8BF,,,,HOLD
 LoadBranch,Breaker enclosure,DINSide1,LD-23,Side insulation,FR polycarbonate 0.35,laser,1,3846.7161,-402.65,62.1,1.65,-402.3,197.75,85.4,C3C8BF,,,,HOLD
 LoadBranch,Breaker enclosure,DINSide2,LD-24,Side insulation,FR polycarbonate 0.35,laser,1,3826.4616,-366.0,62.1,1.65,-365.65,197.75,85.4,C3C8BF,,,,HOLD

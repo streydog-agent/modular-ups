@@ -9,12 +9,12 @@
 | Condition | X | Y | Z |
 |---|---:|---:|---:|
 | Reserved cold prism in S01, mm | −403.50…11.70 | 59.00…200.50 | 0.00…86.70 |
-| Nominal current contents, mm | −403.45…11.70 | 59.55…200.30 | 0.50…86.40 |
+| Nominal current contents, mm | −403.45…11.70 | 59.55…200.30 | 0.50…86.50 |
 | Reserved maximum spans, mm | 415.20 | 141.50 | 86.70 |
-| Current spans, mm | 415.15 | 140.75 | 85.90 |
-| Deployed contents with the joint, mm | −878.6884…22.00 | −13.30…670.4052 | 0.50…86.40 |
+| Current spans, mm | 415.15 | 140.75 | 86.00 |
+| Deployed contents with the joint, mm | −878.6884…22.00 | −13.30…670.4052 | 0.50…86.50 |
 
-Keep the entire cold prism free for this module. Its size is an interface reservation. The +X side is occupied all the way to the boundary. The 0.05 remaining at −X, 0.20 at +Y and 0.30 above the highest lid do **not** pay for manufacturing, foam, deformation, vibration or insertion tolerances. The case needs its own clearance around this prism. An +X-shifted stop, a bulging cord or an oversize appliance can require a new allocation. Do not route shelf hardware or another assembly through an unfilled region of this study. The [reservations](Reservations.csv) are overlapping design limits. They are excluded from the solid count, material estimate and pairwise common-volume results.
+Keep the entire cold prism free for this module. Its size is an interface reservation. The +X side is occupied all the way to the boundary. The 0.05 remaining at −X, 0.20 at +Y and 0.20 above the highest shoe do **not** pay for manufacturing, foam, deformation, vibration or insertion tolerances. The case needs its own clearance around this prism. An +X-shifted stop, a bulging cord or an oversize appliance can require a new allocation. Do not route shelf hardware or another assembly through an unfilled region of this study. The [reservations](Reservations.csv) are overlapping design limits. They are excluded from the solid count, material estimate and pairwise common-volume results.
 
 **Placement rule.** Apply one rigid transform to all rows with Posture **Packed** and Frame **Load**. To place the reserved left/front/bottom corner at (a, b, c) without rotation, translate by (a + 403.50, b − 59.00, c). No re-registration to the station row during storage. Use the native **Row** frame for operation. If rotation is needed in the case, rotate the entire transform about Z. Keep the appliance horizontal. Stabilize and validate the proposed arrangement against transport loads.
 

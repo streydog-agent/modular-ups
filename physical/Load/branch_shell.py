@@ -53,6 +53,11 @@ def faces(m):
         boss=bore(boss,cs(2.,3.2,p-.79*Z,-8.5*Z))
         m.add('QLug'+str(i),'Corner return tapped M2',boss,STEEL,SS,CUT,'LD-20')
     lid.window(lever_plate(CX-9.7,-CY-16.,-.2,19.4,32.,1.4,2.5))
+    for i in (2,3):
+        socket=bearings.LOCS['QF'+str(i)]
+        lid.drill('Flush socket QF'+str(i),socket.x,-socket.y,8.5)
+        m.add('QLidSocket'+str(i),'Closed button boss',bearings.head(socket),
+              STEEL,SS,CUT,'LD-62-'+str(i),note='Continuous sealed joint, dress flush')
     ready(m,'QLid',lid,'LD-21','Captive dead front',SHELL)
 
 def lining(m):
