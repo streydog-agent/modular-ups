@@ -2,7 +2,10 @@
 from dataclasses import dataclass, replace
 from math import isfinite
 from pathlib import Path
+import argparse
 import csv
+import re
+import subprocess
 
 ROOT = Path(__file__).resolve().parents[3]
 C2 = ROOT / "electronics" / "Control"
@@ -10,6 +13,7 @@ ROSTER = ("S01", "S02", "S03")
 MASTER = ROSTER[-1]
 LEASE = 160_000  # local 100 MHz counter in the inhibited C2 witness
 SPAN = 8         # trial only, from the earlier N3 timing study
+DIRECT = "7079565bcc480f53f5778c374be95e0b4432938f"  # before the pulse modes
 
 
 @dataclass(frozen=True)
@@ -68,13 +72,50 @@ class Session:
         return {s: grant(n, self.active and s == MASTER) for s in ROSTER}
 
 
-def replay():
-    with (C2 / "MCU.csv").open() as f:
-        ports = list(csv.reader(f))
-    for pin, port, net in [(14,"PA2","VBUS_A"),(22,"PC4","BR_ADC"),(44,"PA10","CMD_FRESH")]:
-        assert ["U701",str(pin),port,net] in [row[:4] for row in ports]
-    rtl = (C2 / "history.v").read_text()
-    assert "18'd160000" in rtl and "7'h69" in rtl and "TRIAL=0" in rtl
+def check_contract(mcu, rtl, *, original=False):
+    """Check the host grant against its C2 source. The C2 bench exercises timing."""
+    ports = [row[:4] for row in csv.reader(mcu.splitlines())]
+    expected = [(14,"PA2","VBUS_A"), (22,"PC4","BR_ADC"), (44,"PA10","CMD_FRESH"),
+                (19,"PA5","SCLK_P"), (20,"PA6","DOUT_P" if original else "STATUS_P"),
+                (21,"PA7","DIN_P"), (24,"PB0","CS_N_P")]
+    for pin, port, net in expected:
+        assert ports.count(["U701",str(pin),port,net]) == 1, (pin, port, net)
+    code = re.sub(r"/\*.*?\*/|//[^\n]*|\s+", "", rtl, flags=re.S)
+    assert re.search(r"parameter(?:integer)?TRIAL=0[,)]", code)
+    assert "bits!=80" in code and "load<=!shift[32];" in code
+    # After 80 clocks shift holds the inverse of {mode, ordinal}. The old
+    # prefix covered D2/D3 only. Bit 33 now distinguishes test from run.
+    prefix = re.findall(r"\(~shift\[39:(\d+)\]\)!=(\d+)'h([0-9a-f]+)", code)
+    if original:
+        assert f"LEASE=18'd{LEASE};" in code and "left<=LEASE;" in code
+        assert prefix == [("33","7","69")]
+        assert "(~shift[31:0])!=expected||expected==0" in code
+    else:
+        assert f"left<=18'd{LEASE};" in code and "elseif(left==1)invalid<=1;" in code
+        assert prefix == [("34","6","34")] and "6'h34||!advanced" in code
+        assert "testing<=shift[33];" in code and "(!shift[32]&&!(key&&exported))" in code
+        assert "if(bits>=40&&mosi==shift[39])invalid<=1;" in code
+        assert "if(!grant)beginif(bits!=16)invalid<=1;endelse" in code
+        assert "assignLOAD_REQUEST=CMD_OK&&!testing&&leader&&interlock&&exported&&load;" in code
+    low, _, value = prefix[0]
+    modes = {m for m in range(256) if m >> (int(low) - 32) == int(value,16)}
+    assert modes == ({0xd2, 0xd3} if original else {0xd0, 0xd1, 0xd2, 0xd3})
+    for load in (False, True):
+        packet = grant(0x01020304, load)
+        mode = packet[0]
+        assert mode in modes and mode == 0xd2 + load
+        assert packet[1:5] == b"\x01\x02\x03\x04" and len(packet) == 10
+        assert all(a ^ b == 255 for a, b in zip(packet[:5], packet[5:]))
+
+
+def replay(history=False):
+    if history:
+        def historical(name):
+            return subprocess.check_output(
+                ["git", "show", f"{DIRECT}:electronics/Control/{name}"], cwd=ROOT, text=True)
+        check_contract(historical("MCU.csv"), historical("history.v"), original=True)
+        print("Original C4 D2/D3 prefix, pins and lease match 7079565.")
+    check_contract((C2 / "MCU.csv").read_text(), (C2 / "history.v").read_text())
     def send(state, change=None, *, omit=(), duplicate=False, delay=150000, target=48., **kwargs):
         n = state.ordinal + 1
         rows = [Reply(s,42,n,48.,.01) for s in ROSTER if s not in omit]
@@ -120,4 +161,6 @@ def replay():
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Assertions required")
-    replay()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--history", action="store_true", help="also check the original direct inverter commit")
+    replay(parser.parse_args().history)

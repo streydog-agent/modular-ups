@@ -13,10 +13,13 @@
 
 The [host replay](master.py) uses synthetic values including 48 V, 0.1 V error, 30 mV spread, 50 mA summed idle current and eight samples. These test ordering only. Capacity and live regulation are inputs. The old load ADC, separate RUN timing tests and inverter bank qualification no longer apply. Re-run mixed-source stability, load rejection, reverse flow and battery loss on the revised plant. The physical inhibits remain open.
 
+The host models the D2/D3 path for a previously qualified source. It checks the SPI pin assignments, mode bits, lease and load guards in [Control](../../../electronics/Control/history.v). At `7079565` the seven-bit prefix `0x69` admitted D2 and D3. The [characterization modes](../../../docs/characterization.md) now share a six-bit prefix `0x34` with those two. Bit 33 of the stored inverse distinguishes test from run. D1 must never enable the inverter. The [Control bench](../../../electronics/Control/history_tb.sv) checks D0 through D3, pulse recovery, a follower receiving D3, stale grants and expiry in simulation. The extra `--history` check needs the original Git commit.
+
 ~~~sh
 python3 -B electronics/Control/check.py --check --full
 python3 -B electronics/Interconnect/check.py --check
 python3 -B electronics/Inverter/check.py --check
 python3 -B verification/distributed/review/master.py
+python3 -B verification/distributed/review/master.py --history
 python3 -B verification/distributed/review/inverter.py
 ~~~
