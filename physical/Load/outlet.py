@@ -46,7 +46,10 @@ def guard():
     index=V(PIN_X,PIVOT.y,PIVOT.z)
     # Hold the dog by a pressed and staked insulating washer. Upper
     # boss clearance fails against the packed right angle cap.
-    tube=union(tube,cyl(4.60,index-2.70*Z,-5.85*Z))
+    # Mill the retaining boss as a rectangular pad on the tube. It
+    # stays within the seated nut land and presents a flat staking face.
+    tube=union(tube,block(index.x-2.18,index.y-2.18,index.z-8.55,
+                          index.x+2.18,index.y+2.18,index.z-2.40))
     tube=bore(tube,cyl(3.2,PIVOT+(SHELL_CAP-.1)*X,18.*X),
               cyl(5.15,PIVOT-326.4*X,12.*X),cyl(2.5,index,-9.60*Z),
               cyl(3.55,index-4.80*Z,-4.40*Z))

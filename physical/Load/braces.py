@@ -30,7 +30,7 @@ def fitted():
     a=shape()
     for n,y in enumerate(BRACES,1):
         m.add('AntiTip'+str(n),'Handwell to QF stabilizer',shift(a,y*Y),ACCENT,
-              'FR4 G10 1.80',CUT,'LD-64',role='brace',
+              'FR4 G10 1.80',CUT,'LD-105',role='brace',
               note='Seal cut edges, dull corners. Stow in the case.')
     return m
 

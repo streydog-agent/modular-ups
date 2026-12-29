@@ -171,7 +171,7 @@ def joints():
     # Unbroken return strands. Tapered offset clears both insulation
     # shoulders. Fully potted collar carries any load on the spur.
     a=spur()
-    pool=block(-38.,135.1,71.,-30.9,136.83,72.)
+    pool=block(-37.95,135.1,71.,-30.95,136.83,72.)
     pool=bore(pool,cyl(NOMINAL[10][2],SPLICE,-SPLICE_LEN*X),
               cyl(NOMINAL[24][2],a.start,10.*a.reaches[0].tangent))
     m.add('P2Lap','Window on unswitched DCN',pool,TIN,'SAC305','solder','LD-SOL')

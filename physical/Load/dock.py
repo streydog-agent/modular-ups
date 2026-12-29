@@ -47,7 +47,9 @@ def stop():
         (0.,-14.8),(0.,14.2),(-4.12,15.7),(-14.,15.7),(-18.50,13.8),
         (-18.50,-12.8),(-9.987,-16.30),(-4.12,-16.30))],9.80*X)
     for n,p,t,q,w in ports():
-        base=bore(base,cyl(3.75,p+.25*t,-8.70*t),cyl(6.10,q-.02*w,6.8*w))
+        # Trial wire clearance, deliberately smaller than ST. The 3.75
+        # envelope makes a degenerate trim on exchange. No OEM machining.
+        base=bore(base,cyl(3.60,p+.25*t,-8.70*t),cyl(6.10,q-.02*w,6.8*w))
         slot=bore(cyl(5.52,q,1.1*w),
                   orient(block(-3.,-.45,0.,3.,.45,1.),q+.45*w,X,w.cross(X),w))
         a.add('S9150_T'+str(n),'NC clamp · PZ1 or blade 4',slot,
@@ -106,8 +108,9 @@ def rail_seat():
     m=Model('Carrier seat',SUPPORT)
     seat=block(-12.,79.,57.5,-.7,168.5,59.5)
     # Independent anchors to the four threaded bushes. Bottom assembly
-    # access. The snap beam's lower tip reaches Z59.025 below the rail.
-    seat=bore(seat,block(-11.8,143,56,0,152,61))
+    # access. Only the lower wing reaches Z58.977. Keep a 7.50 web
+    # across its relief and mill round internal transitions.
+    seat=bore(seat,lever_plate(-4.5,144.,56.,5.8,7.,5.,1.))
     for i,y in enumerate(BOLTS):
         p=V(-4.8,y,57.5)
         seat=bore(seat,cyl(2.9,p-.2*Z,2.4*Z))

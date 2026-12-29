@@ -3,7 +3,7 @@ Packed,Load,Load,L01_LoadAdapter,LoadAdapter,LoadAdapter.step.gz,0.0,0.0,0.0,1.0
 Packed,Load,Load,L01_Inverter,Inverter,../../Inverter/Inverter.step,-0.04,169.0,84.0,0.0,0.0,-1.0,0.0,-1.0,0.0,-1.0,0.0,0.0,1,Actual populated PCB. Include once.,HOLD
 Packed,Load,Load,L01_LoadOEM,LoadOEM,LoadOEM.step.gz,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,1,"Intact appliance, base and fixed shield",HOLD
 Packed,Load,Load,L01_LoadBranch,LoadBranch,LoadBranch.step.gz,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,1,"Breaker, grip, parking sleeves and shelf",HOLD
-Packed,Load,Load,L01_LoadStored,LoadStored,LoadStored.step.gz,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,1,One pose of same moving items. Includes AC jackets and PE frame lead.,HOLD
+Packed,Load,Load,L01_LoadStored,LoadStored,LoadStored.step.gz,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,1,"One pose of same moving items. AC, PE, DC, RC, both shutters and retention.",HOLD
 Packed,Load,Load,L01_LoadParking,LoadParking,LoadParking.step.gz,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,1,Stowage bracket follows INVguard,HOLD
 Packed,Load,Station,L01_INV,INV,../../Station/Exchange/INV.step,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,1,Station geometry. Included here only for travel.,HOLD
 Packed,Load,Station,L01_INVguard,INVguard,../../Station/Exchange/INVguard.step,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,1,Station geometry. Included here only for travel.,HOLD
@@ -13,5 +13,5 @@ Deployed,Row,Load,L01_LoadAdapter,LoadAdapter,LoadAdapter.step.gz,0.0,0.0,0.0,1.
 Deployed,Row,Load,L01_Inverter,Inverter,../../Inverter/Inverter.step,-0.04,169.0,84.0,0.0,0.0,-1.0,0.0,-1.0,0.0,-1.0,0.0,0.0,1,Actual populated PCB. Include once.,HOLD
 Deployed,Row,Load,L01_LoadOEM,LoadOEM,LoadOEM.step.gz,-196.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,1,"Intact appliance, base and fixed shield",HOLD
 Deployed,Row,Load,L01_LoadBranch,LoadBranch,LoadBranch.step.gz,-475.2383903529,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,1,"Breaker, grip, parking sleeves and shelf",HOLD
-Deployed,Row,Load,L01_LoadExpanded,LoadExpanded,LoadExpanded.step.gz,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,1,One pose of same moving items. Includes AC jackets and PE frame lead.,HOLD
+Deployed,Row,Load,L01_LoadExpanded,LoadExpanded,LoadExpanded.step.gz,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,1,"One pose of same moving items. AC, PE, DC, RC, both shutters and retention.",HOLD
 Deployed,UnusedCovers,Load,L01_LoadParking,LoadParking,LoadParking.step.gz,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,1,Stowage bracket follows INVguard,HOLD

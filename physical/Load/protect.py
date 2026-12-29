@@ -45,10 +45,12 @@ def dc_shell():
         p,t=axis(k,0.)
         tube=cyl(6.0,p,28.*t)
         core,face=bore(core,tube),bore(face,tube)
-        sleeve=ring(6.,NOMINAL[10][1],p,28.*t)
-        sleeve=sleeve.common(block(-94.,152.,ROOT,-85.,180.,CEIL))
+        # Ends are square to the conductor with >.22 relief at each
+        # face of the split gland. A stock annulus can be slit and seated.
+        mid=p+t*(.5*(ROOT+CEIL)-p.z)/t.z
+        sleeve=ring(6.,NOMINAL[10][1],mid-2.5*t,5.*t)
         m.add(k+'Seal','Split pole grommet',sleeve,RED if k=='DCP' else BLACK,
-              'FR VMQ 60A',CUT,'LD-96-'+str(i),note='Pre-slit, lip flush, squeezed OD.')
+              'FR VMQ 60A',CUT,'LD-96',note='Pre-slit, centred in split capture, squeezed OD.')
     for i,(y,z,l) in enumerate(((149.7,39.95,12.),(181.,39.95,12.),(165.4,8.10,6.)),1):
         p=V(-80.,y,z)
         core=bore(core,cyl(2.,p+.02*X,-(l+.85)*X))
@@ -66,6 +68,7 @@ PIVOT_LOW=29.6
 SWING=108.
 
 def fingerpost():
+    import earth
     m=Model('PE and rocker',DECK)
     mount(m,'Rocker',GROUND,'LD-99')
     # The combined sleeve and cheeks lower over an already seated FG.
@@ -77,6 +80,7 @@ def fingerpost():
     body=union(body,
          block(-96.20,83.,22.35,-93.40,87.05,PIVOT_LOW),
          block(-96.20,103.25,22.35,-93.40,105.8,58.),
+         block(-95.70,102.40,34.50,-94.12,103.55,51.50),
          block(-96.20,83.,PIVOT_TOP,-93.40,103.35,58.),
          block(-96.20,83.,27.,-93.40,103.35,PIVOT_LOW))
     p=AX+27.*Z
@@ -84,6 +88,17 @@ def fingerpost():
     m.add('SwitchWall','Rocker and ground shield',body,SKIRT,GF,CUT,'LD-100')
     m.add('SwitchPin','Head flush both ends',cyl(1.60,p,31.*Z),STEEL,SS,TURN,'LD-101',
           note='Stake in fixed ears. Verify friction after cycling.')
+    for i,z in enumerate((PIVOT_LOW,PIVOT_TOP-.20),1):
+        m.add('HingeDisc'+str(i),'Friction disc at fitted height',
+              ring(2.80,1.66,AX+z*Z,.20*Z),SKIRT,'FR friction laminate',CUT,
+              'LD-128',note='Sort for drag, verify open hold and ease of deliberate operation')
+    # Slit on the outer radius after forming the curved channel. No tool
+    # load on the jacket. Wrap onto an already seated conductor.
+    a=V(-84.70,FG.y,FG.z)
+    collar=union(cyl(5.28,a,2.05*X),cyl(7.50,a+2.00*X-.45*Y,5.60*X))
+    collar=bore(collar,earth.start().solid(earth.FEED_OD))
+    m.add('FrameGrip','FG slit support',collar,BLACK,'VMQ FR 60A',CUT,
+          'LD-129',note='Slit along outside of bend and bond through slot. 2–3% local squeeze trial.')
     return m
 
 def door(angle=0.):

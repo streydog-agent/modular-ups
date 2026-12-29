@@ -35,11 +35,13 @@ def inventory():
     from feed import rings
     from suspend import retention
     from foot import foot,ANGLE as TRAVEL
+    from bridle import retain,lower
     a=populated(False).merge(fixed_control()).merge(plinth())
     board=a.items.pop('Inverter')
     assert board.origin.startswith('Inverter/')
     body=Model('Appliance').merge(oem()).merge(guard()).merge(bed())
     body.merge(shields()).merge(rings()).merge(xh_lock()).merge(guide())
+    body.merge(retain()).merge(lower())
     q=branch().merge(parkwell()).merge(cradle())
     stored=stowed().merge(earth(True)).merge(keeper(True)).merge(gate())
     opened=deployed().merge(earth(False)).merge(keeper(False),v=OEM_MOVE)
@@ -138,7 +140,7 @@ def stream(path,tmp):
 def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
-def exchange(parts=None,save=False):
+def exchange(parts=None,save=False,renew=CORE_LIST):
     if parts is not None:
         schedule(FOLDER/'LoadParts.csv',PART_COLS,(row for m in parts.values() for row in m.rows()),save)
     data=read(FOLDER/'LoadParts.csv')
@@ -150,7 +152,7 @@ def exchange(parts=None,save=False):
         for key in CORE_LIST:
             file=FOLDER/(key+'.step.gz')
             target=Path(d)/(key+'.step')
-            if save:
+            if save and key in renew:
                 parts[key].export(target)
                 raw=target.read_bytes()
                 assert b'PCURVE(' in raw,'Use fresh FreeCAD process before importing Part'

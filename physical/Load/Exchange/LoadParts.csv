@@ -1,5 +1,19 @@
 Assembly,Group,Instance,Part,Description,Material,Process,Solids,Volume_mm3,X0_mm,Y0_mm,Z0_mm,X1_mm,Y1_mm,Z1_mm,RGB,Source,Motion,Note,State
-LoadAdapter,Seat switch,S90007_Shell,D4NS-1BF,D4NS-1BF · 2 NC body,Omron resin,supplier,1,56098.5105,-58.5,99.5,1.5,-27.0,163.5,32.5,282D35,"Omron D4NS/D4NS-SK pp7, 10, 12, 13",,,HOLD
+LoadAdapter,Seat switch,S90007_Shell,D4NS-1BF,D4NS-1BF · 2 NC body,Omron resin,supplier,1,32712.8163,-58.5,99.5,1.5,-27.0,163.5,32.5,282D35,"Omron D4NS/D4NS-SK pp7, 10, 12, 13",,,HOLD
+LoadAdapter,Seat switch,S90007_Lid,Included with D4NS-1BF,D4NS-1BF · access lid,Omron resin,supplier,1,2816.37,-31.5,115.7,3.0,-27.0,154.0,31.0,282D35,"Omron D4NS/D4NS-SK pp7, 10, 12, 13",,,HOLD
+LoadAdapter,Seat switch,S90007_Pad11,Included with D4NS-1BF,Clamp seat 11,alloy,supplier,1,188.6952,-50.0,118.05,4.4,-45.75,125.35,11.8,CBCFD3,"Omron D4NS/D4NS-SK pp7, 10, 12, 13",,,HOLD
+LoadAdapter,Seat switch,S90007_Clamp11,Included with D4NS-1BF,Screw M3.5 11,304 SS,supplier,1,125.3268,-49.25,118.5,4.9,-42.25,124.9,11.3,9CA9B1,"Omron D4NS/D4NS-SK pp7, 10, 12, 13",,,HOLD
+LoadAdapter,Seat switch,S90007_Lug11,N0.5-3.7,M3.5 ring · 11,tin-plated Cu,supplier,1,57.0421,-45.75,118.4,4.8,-42.85,136.5877,15.9301,CBCFD3,Omron D4NS p13,,,HOLD
+LoadAdapter,Seat switch,S90007_LugBoot11,LD-68,Insulated barrel,heat shrink 0.40,machine,1,32.5117,-46.15,128.0851,9.6761,-42.45,136.7536,16.2941,282D35,,,,HOLD
+LoadAdapter,Seat switch,S90007_Pad12,Included with D4NS-1BF,Clamp seat 12,alloy,supplier,1,188.6952,-50.0,118.05,22.2,-45.75,125.35,29.6,CBCFD3,"Omron D4NS/D4NS-SK pp7, 10, 12, 13",,,HOLD
+LoadAdapter,Seat switch,S90007_Clamp12,Included with D4NS-1BF,Screw M3.5 12,304 SS,supplier,1,125.3268,-49.25,118.5,22.7,-42.25,124.9,29.1,9CA9B1,"Omron D4NS/D4NS-SK pp7, 10, 12, 13",,,HOLD
+LoadAdapter,Seat switch,S90007_Lug12,N0.5-3.7,M3.5 ring · 12,tin-plated Cu,supplier,1,57.0421,-45.75,118.4,18.0699,-42.85,136.5877,29.2,CBCFD3,Omron D4NS p13,,,HOLD
+LoadAdapter,Seat switch,S90007_LugBoot12,LD-68,Insulated barrel,heat shrink 0.40,machine,1,32.5117,-46.15,128.0851,17.7059,-42.45,136.7536,24.3239,282D35,,,,HOLD
+LoadAdapter,Seat switch,S90007_Pad21,Included with D4NS-1BF,Clamp seat 21,alloy,supplier,1,188.6952,-50.0,133.05,4.4,-45.75,140.35,11.8,CBCFD3,"Omron D4NS/D4NS-SK pp7, 10, 12, 13",,,HOLD
+LoadAdapter,Seat switch,S90007_Clamp21,Included with D4NS-1BF,Screw M3.5 21,304 SS,supplier,1,125.3268,-49.75,133.5,4.9,-42.75,139.9,11.3,9CA9B1,"Omron D4NS/D4NS-SK pp7, 10, 12, 13",,,HOLD
+LoadAdapter,Seat switch,S90007_Pad22,Included with D4NS-1BF,Clamp seat 22,alloy,supplier,1,188.6952,-50.0,133.05,22.2,-45.75,140.35,29.6,CBCFD3,"Omron D4NS/D4NS-SK pp7, 10, 12, 13",,,HOLD
+LoadAdapter,Seat switch,S90007_Clamp22,Included with D4NS-1BF,Screw M3.5 22,304 SS,supplier,1,125.3268,-49.75,133.5,22.7,-42.75,139.9,29.1,9CA9B1,"Omron D4NS/D4NS-SK pp7, 10, 12, 13",,,HOLD
+LoadAdapter,Seat switch,S90007_Reducer,LD-69,Split gland insert · fitted OD6.30,VMQ 65A,machine,1,315.0322,-47.45,176.7,13.85,-41.15,188.0,20.15,213A49,,,"Use only with approved gland insert, cable and pull proof.",HOLD
 LoadAdapter,Seat switch,S90007_Head,Included with body,Front keyway · blind upper entry,Omron resin,supplier,1,26939.901,-58.5,67.5,1.9,-27.9,99.5,32.1,CC422B,"Omron D4NS/D4NS-SK pp7, 10, 12, 13",,,HOLD
 LoadAdapter,Seat switch,S90007_Code,Included with body,Contact schedule · 11/12 used,marking,supplier,1,64.6379,-27.0,118.5,7.2,-26.9,151.5,26.8,E2E7DD,"Omron D4NS/D4NS-SK pp7, 10, 12, 13",,,HOLD
 LoadAdapter,Seat switch,S90007_Washer-10,ISO 7089 M4,Bearing washer,304 SS,supplier,1,39.2762,-36.5,104.0,22.5,-35.7,113.0,31.5,CBCFD3,,,,HOLD
@@ -12,7 +26,21 @@ LoadAdapter,Seat switch,S90007_KeyWasher0,ISO 7089 M4,Bearing washer,304 SS,supp
 LoadAdapter,Seat switch,S90007_KeyBolt0,ISO 7380-1 M4 x 8 security drive,Tamper-resistant M4,304 SS,supplier,1,192.2899,-17.05,71.0,20.7,-9.45,81.2,28.3,9CA9B1,"Omron D4NS/D4NS-SK pp8, 10, 12",transfer,,HOLD
 LoadAdapter,Seat switch,S90007_KeyWasher1,ISO 7089 M4,Bearing washer,304 SS,supplier,1,39.2762,-17.75,73.2,5.0,-8.75,74.0,14.0,CBCFD3,,transfer,,HOLD
 LoadAdapter,Seat switch,S90007_KeyBolt1,ISO 7380-1 M4 x 8 security drive,Tamper-resistant M4,304 SS,supplier,1,192.2899,-17.05,71.0,5.7,-9.45,81.2,13.3,9CA9B1,"Omron D4NS/D4NS-SK pp8, 10, 12",transfer,,HOLD
-LoadAdapter,Lock switch,S90008_Shell,D4NS-1BF,D4NS-1BF · 2 NC body,Omron resin,supplier,1,56098.5105,-57.5,99.5,35.35,-26.5,163.5,66.85,282D35,"Omron D4NS/D4NS-SK pp7, 10, 12, 13",,,HOLD
+LoadAdapter,Lock switch,S90008_Shell,D4NS-1BF,D4NS-1BF · 2 NC body,Omron resin,supplier,1,32712.8163,-57.5,99.5,35.35,-26.5,163.5,66.85,282D35,"Omron D4NS/D4NS-SK pp7, 10, 12, 13",,,HOLD
+LoadAdapter,Lock switch,S90008_Lid,Included with D4NS-1BF,D4NS-1BF · access lid,Omron resin,supplier,1,2816.37,-56.0,115.7,62.35,-28.0,154.0,66.85,282D35,"Omron D4NS/D4NS-SK pp7, 10, 12, 13",,,HOLD
+LoadAdapter,Lock switch,S90008_Pad11,Included with D4NS-1BF,Clamp seat 11,alloy,supplier,1,188.6952,-36.8,118.05,43.85,-29.4,125.35,48.1,CBCFD3,"Omron D4NS/D4NS-SK pp7, 10, 12, 13",,,HOLD
+LoadAdapter,Lock switch,S90008_Clamp11,Included with D4NS-1BF,Screw M3.5 11,304 SS,supplier,1,125.3268,-36.3,118.5,44.6,-29.9,124.9,51.6,9CA9B1,"Omron D4NS/D4NS-SK pp7, 10, 12, 13",,,HOLD
+LoadAdapter,Lock switch,S90008_Lug11,N0.5-3.7,M3.5 ring · 11,tin-plated Cu,supplier,1,57.0421,-40.9301,118.4,48.1,-29.8,136.5877,51.0,CBCFD3,Omron D4NS p13,,,HOLD
+LoadAdapter,Lock switch,S90008_LugBoot11,LD-68,Insulated barrel,heat shrink 0.40,machine,1,32.5117,-41.2941,128.0851,47.7,-34.6761,136.7536,51.4,282D35,,,,HOLD
+LoadAdapter,Lock switch,S90008_Pad12,Included with D4NS-1BF,Clamp seat 12,alloy,supplier,1,188.6952,-54.6,118.05,43.85,-47.2,125.35,48.1,CBCFD3,"Omron D4NS/D4NS-SK pp7, 10, 12, 13",,,HOLD
+LoadAdapter,Lock switch,S90008_Clamp12,Included with D4NS-1BF,Screw M3.5 12,304 SS,supplier,1,125.3268,-54.1,118.5,44.6,-47.7,124.9,51.6,9CA9B1,"Omron D4NS/D4NS-SK pp7, 10, 12, 13",,,HOLD
+LoadAdapter,Lock switch,S90008_Lug12,N0.5-3.7,M3.5 ring · 12,tin-plated Cu,supplier,1,57.0421,-54.2,118.4,48.1,-43.0699,136.5877,51.0,CBCFD3,Omron D4NS p13,,,HOLD
+LoadAdapter,Lock switch,S90008_LugBoot12,LD-68,Insulated barrel,heat shrink 0.40,machine,1,32.5117,-49.3239,128.0851,47.7,-42.7059,136.7536,51.4,282D35,,,,HOLD
+LoadAdapter,Lock switch,S90008_Pad21,Included with D4NS-1BF,Clamp seat 21,alloy,supplier,1,188.6952,-36.8,133.05,43.85,-29.4,140.35,48.1,CBCFD3,"Omron D4NS/D4NS-SK pp7, 10, 12, 13",,,HOLD
+LoadAdapter,Lock switch,S90008_Clamp21,Included with D4NS-1BF,Screw M3.5 21,304 SS,supplier,1,125.3268,-36.3,133.5,44.1,-29.9,139.9,51.1,9CA9B1,"Omron D4NS/D4NS-SK pp7, 10, 12, 13",,,HOLD
+LoadAdapter,Lock switch,S90008_Pad22,Included with D4NS-1BF,Clamp seat 22,alloy,supplier,1,188.6952,-54.6,133.05,43.85,-47.2,140.35,48.1,CBCFD3,"Omron D4NS/D4NS-SK pp7, 10, 12, 13",,,HOLD
+LoadAdapter,Lock switch,S90008_Clamp22,Included with D4NS-1BF,Screw M3.5 22,304 SS,supplier,1,125.3268,-54.1,133.5,44.1,-47.7,139.9,51.1,9CA9B1,"Omron D4NS/D4NS-SK pp7, 10, 12, 13",,,HOLD
+LoadAdapter,Lock switch,S90008_Reducer,LD-69,Split gland insert · fitted OD6.30,VMQ 65A,machine,1,315.0322,-45.15,176.7,46.4,-38.85,188.0,52.7,213A49,,,"Use only with approved gland insert, cable and pull proof.",HOLD
 LoadAdapter,Lock switch,S90008_Head,Included with body,Front keyway · blind upper entry,Omron resin,supplier,1,26939.901,-57.1,67.5,35.35,-26.9,99.5,65.95,CC422B,"Omron D4NS/D4NS-SK pp7, 10, 12, 13",,,HOLD
 LoadAdapter,Lock switch,S90008_Code,Included with body,Contact schedule · 11/12 used,marking,supplier,1,64.6379,-51.8,118.5,66.85,-32.2,151.5,66.95,E2E7DD,"Omron D4NS/D4NS-SK pp7, 10, 12, 13",,,HOLD
 LoadAdapter,Lock switch,S90008_Washer-10,ISO 7089 M4,Bearing washer,304 SS,supplier,1,39.2762,-56.5,104.0,57.35,-47.5,113.0,58.15,CBCFD3,,,,HOLD
@@ -28,16 +56,21 @@ LoadAdapter,Lock switch,S90008_KeyBolt1,ISO 7380-1 M4 x 8 security drive,Tamper-
 LoadAdapter,Dock hardware,Bridge49_5,DIN 7991 M4 x 8,Wing countersunk fastener,304 SS,supplier,1,132.975,-53.5,83.5,77.38,-45.5,91.5,85.38,9CA9B1,,lift,,HOLD
 LoadAdapter,Dock hardware,Bridge34_5,DIN 7991 M4 x 8,Wing countersunk fastener,304 SS,supplier,1,132.975,-38.5,83.5,77.38,-30.5,91.5,85.38,9CA9B1,,lift,,HOLD
 LoadAdapter,Dock hardware,LockBoss,LD-01,Tapped lock-key block,304 SS,machine,1,5131.7876,-57.5,76.0,72.0,-26.5,92.0,83.0,B3C4CC,,lift,,HOLD
+LoadAdapter,Dock hardware,SeatEye11,LD-02R,Hex access and captive keeper,304 SS,turn,1,156.1697,-12.75,141.75,7.75,-5.6,148.25,14.25,9CA9B1,,transfer,,HOLD
 LoadAdapter,Dock hardware,SeatBolt11,DIN 7991 M3 x 6,Transfer bolt for S01 A,304 SS,supplier,1,56.6675,-2.43,142.0,8.0,3.57,148.0,14.0,9CA9B1,,transfer,,HOLD
+LoadAdapter,Dock hardware,SeatEye27,LD-02R,Hex access and captive keeper,304 SS,turn,1,156.1697,-12.75,141.75,23.75,-5.6,148.25,30.25,9CA9B1,,transfer,,HOLD
 LoadAdapter,Dock hardware,SeatBolt27,DIN 7991 M3 x 6,Transfer bolt for S01 A,304 SS,supplier,1,56.6675,-2.43,142.0,24.0,3.57,148.0,30.0,9CA9B1,,transfer,,HOLD
-LoadAdapter,Dock hardware,SeatTongue,LD-02,Offset cheek · transfer as a unit,304 SS,machine,1,15392.7931,-21.75,76.0,3.0,1.0,157.0,32.0,B3C4CC,,transfer,,HOLD
+LoadAdapter,Dock hardware,SeatTongue,LD-02,Offset cheek · transfer as a unit,304 SS,machine,1,15060.9624,-21.75,76.0,3.0,1.0,157.0,32.0,B3C4CC,,transfer,,HOLD
 LoadAdapter,Dock hardware,S90007_Plate,LD-04,D4NS locating backer,304 SS,machine,1,5424.9474,-61.5,101.5,2.0,-54.3,161.5,32.0,B3C4CC,"Omron D4NS/D4NS-SK pp7, 10, 12, 13",,,HOLD
-LoadAdapter,Dock hardware,S90008_Plate,LD-05,D4NS locating backer,304 SS,machine,1,3650.0801,-57.0,101.5,33.35,-27.0,161.5,39.55,B3C4CC,"Omron D4NS/D4NS-SK pp7, 10, 12, 13",,,HOLD
+LoadAdapter,Dock hardware,S90008_Plate,LD-05,D4NS locating backer,304 SS,machine,1,4190.0801,-61.5,101.5,33.35,-27.0,161.5,39.55,B3C4CC,"Omron D4NS/D4NS-SK pp7, 10, 12, 13",,,HOLD
+LoadAdapter,Dock hardware,BackerBolt1,ISO 4762 M2.5 x 4,Lock shelf attachment,304 SS,supplier,1,53.5414,-64.8,114.75,41.75,-58.3,119.25,46.25,9CA9B1,,,,HOLD
+LoadAdapter,Dock hardware,BackerBolt2,ISO 4762 M2.5 x 4,Lock shelf attachment,304 SS,supplier,1,53.5414,-64.8,149.75,41.75,-58.3,154.25,46.25,9CA9B1,,,,HOLD
+LoadAdapter,Dock hardware,BackerTab,LD-05T,Weld to lock shelf,304 SS,machine,1,2472.3023,-61.5,101.5,35.35,-58.2,161.5,48.0,9CA9B1,,,,HOLD
 LoadAdapter,Dock hardware,RailBolt1,ISO 4762 M2.5 x 6,M2.5 · four turns above rail base,304 SS,supplier,1,63.3589,-7.05,81.75,55.0,-2.55,86.25,63.5,9CA9B1,,,,HOLD
 LoadAdapter,Dock hardware,RailBolt2,ISO 4762 M2.5 x 6,M2.5 · four turns above rail base,304 SS,supplier,1,63.3589,-7.05,95.75,55.0,-2.55,100.25,63.5,9CA9B1,,,,HOLD
 LoadAdapter,Dock hardware,RailBolt3,ISO 4762 M2.5 x 6,M2.5 · four turns above rail base,304 SS,supplier,1,63.3589,-7.05,102.75,55.0,-2.55,107.25,63.5,9CA9B1,,,,HOLD
 LoadAdapter,Dock hardware,RailBolt4,ISO 4762 M2.5 x 6,M2.5 · four turns above rail base,304 SS,supplier,1,63.3589,-7.05,157.25,55.0,-2.55,161.75,63.5,9CA9B1,,,,HOLD
-LoadAdapter,Dock hardware,DockSole,LD-13,Relieved INV shoulder,304 SS,laser,1,1770.0584,-12.0,79.0,57.5,-0.7,168.5,59.5,B3C4CC,,,,HOLD
+LoadAdapter,Dock hardware,DockSole,LD-13,Relieved INV shoulder,304 SS,laser,1,1917.5168,-12.0,79.0,57.5,-0.7,168.5,59.5,B3C4CC,,,,HOLD
 LoadAdapter,Signal carrier,Mask,LD-06,T172 mask · aperture-free except J9191 and J9192,PC FR clear 0.24,laser,1,549.753,0.1,168.8,9.0,0.34,199.0,85.6,BCDADA,,,,HOLD
 LoadAdapter,Signal carrier,Post1,LD-07,Keyed shoulder · Ø2.24 pilot,PPS-GF40,turn,1,65.9117,-7.0,176.8,77.8,-0.31,181.2,82.2,282D35,,,,HOLD
 LoadAdapter,Signal carrier,C4Bolt1,ISO 7380-1 M2.5 x 5,Recessed carrier screw,304 SS,supplier,1,44.9742,-9.9,176.75,77.75,-3.5,181.25,82.25,9CA9B1,,,,HOLD
@@ -51,27 +84,111 @@ LoadAdapter,Signal carrier,Bond3,PL-01,Rear retaining dot,Dielectric PSA film 0.
 LoadAdapter,Signal carrier,Post4,LD-07,Keyed shoulder · Ø2.24 pilot,PPS-GF40,turn,1,65.9117,-7.0,190.8,12.8,-0.31,195.2,17.2,282D35,,,,HOLD
 LoadAdapter,Signal carrier,C4Bolt4,ISO 7380-1 M2.5 x 5,Recessed carrier screw,304 SS,supplier,1,44.9742,-9.9,190.75,12.75,-3.5,195.25,17.25,9CA9B1,,,,HOLD
 LoadAdapter,Signal carrier,Bond4,PL-01,Rear retaining dot,Dielectric PSA film 0.14,laser,1,1.2667,-0.04,190.8,12.8,0.1,195.2,17.2,E2E7DD,,,,HOLD
-LoadAdapter,Signal carrier,RearFrame,LD-08,Dielectric perimeter capture,PPS-GF40,machine,1,4572.5357,-8.5,169.2,8.8,0.1,199.0,85.6,2886AC,,,,HOLD
+LoadAdapter,Signal carrier,CarrierBolt1,DIN 7991 M2.5 x 8,Board seat to rear post,304 SS,supplier,1,48.8375,-20.5,189.92,21.5,-15.5,197.92,26.5,9CA9B1,,,,HOLD
+LoadAdapter,Signal carrier,CarrierBolt2,DIN 7991 M2.5 x 8,Board seat to rear post,304 SS,supplier,1,48.8375,-20.5,189.92,68.5,-15.5,197.92,73.5,9CA9B1,,,,HOLD
+LoadAdapter,Signal carrier,RearFrame,LD-08,Dielectric perimeter capture,PPS-GF40,machine,1,8971.0061,-22.0,169.2,8.8,0.1,199.0,85.6,2886AC,,,,HOLD
 LoadAdapter,Signal carrier,SignalGrip,LD-09,Eleven tails · isolated comb,VMQ 60A,machine,1,394.4779,-7.0,169.6,32.0,-5.0,174.2,77.5,282D35,,,,HOLD
 LoadAdapter,Signal carrier,RemoteGrip,LD-10,Independent RC clamp,VMQ 60A,machine,1,107.1399,-7.0,176.4,15.8,-1.63,185.1,18.2,213A49,,,,HOLD
 LoadAdapter,Control deck,S9150_Barrel,ZB4BS844,ZB4BS844 · turn to release,chrome-plated metal,supplier,1,20176.2898,-92.85,75.1,24.5,-63.85,118.25,53.5,9CA9B1,ZB4BS844 p5,,,HOLD
 LoadAdapter,Control deck,S9150_Red,Included with head,Ø40 stop mushroom,actuator,supplier,1,12462.0305,-98.35,61.25,19.0,-58.35,75.1,59.0,CC422B,ZB4BS844 p5,stop,,HOLD
 LoadAdapter,Control deck,S9150_Collar,ZB4BZ009,Metal fixing collar,die casting,supplier,1,9610.3413,-92.85,102.25,15.75,-63.85,118.75,62.25,CBCFD3,ZBE102 p5,,,HOLD
-LoadAdapter,Control deck,S9150_T12,Included with ZBE102,Operator clamp screw,alloy,supplier,1,58.9049,-80.85,131.75,25.5,-75.85,134.75,30.5,CD8F45,,,,HOLD
-LoadAdapter,Control deck,S9150_T11,Included with ZBE102,Operator clamp screw,alloy,supplier,1,58.9049,-80.85,131.75,47.5,-75.85,134.75,52.5,CD8F45,,,,HOLD
-LoadAdapter,Control deck,S9150,ZBE102,ZBE102 · one NC block,contact block,supplier,1,5585.562,-83.35,118.75,23.0,-73.35,137.25,55.0,282D35,ZBE102 p5,,,HOLD
-LoadAdapter,Fuse holders,FH2101_socket,0031.1631,FEC • solder holder,insulated body,supplier,1,3601.5762,-89.0,60.5,64.5,-70.0,109.5,83.5,282D35,SCHURTER FEC,,F2101 gauge sample. Selection on HOLD,HOLD
-LoadAdapter,Fuse holders,FH2101_nut,Included with holder,SW19 nut,plated alloy,supplier,1,223.1465,-90.4697,66.0,64.5,-68.5303,68.0,83.5,B3C4CC,SCHURTER FEC,,F2101 gauge sample. Selection on HOLD,HOLD
-LoadAdapter,Fuse holders,FH2101_term1,Included with holder,FH2101.1 • deep tag,plated copper,supplier,1,61.4947,-82.65,104.3,69.1,-76.35,117.0,69.9,CBCFD3,SCHURTER FEC,,F2101 gauge sample. Selection on HOLD,HOLD
-LoadAdapter,Fuse holders,FH2101_term2,Included with holder,FH2101.2 • carrier tag,plated copper,supplier,1,62.3011,-82.65,98.6053,77.6091,-76.35,111.4088,80.6301,CBCFD3,SCHURTER FEC,,F2101 gauge sample. Selection on HOLD,HOLD
-LoadAdapter,Fuse holders,FH2101_seat,Included with holder,Deep spring seat,alloy,supplier,1,35.0413,-82.1,102.75,71.4,-76.9,104.4,76.6,CD8F45,SCHURTER FEC,,F2101 gauge sample. Selection on HOLD,HOLD
-LoadAdapter,Fuse holders,FH2101_carrier,0031.1613,FC2101 • removable slotted cap,insulating cap,supplier,1,2235.0551,-85.425,60.5,68.075,-73.575,92.7,79.925,213A49,SCHURTER FEC,pull2101,F2101 gauge sample. Selection on HOLD,HOLD
-LoadAdapter,Fuse holders,FH2101_lip,Included with carrier,Carrier ring,plated alloy,supplier,1,160.0168,-85.425,92.7,68.075,-73.575,95.0,79.925,CBCFD3,SCHURTER FEC,pull2101,F2101 gauge sample. Selection on HOLD,HOLD
-LoadAdapter,Fuse holders,FH2101_spring,Included with carrier,Carrier spring allowance,alloy,supplier,1,53.0929,-82.1,68.5,71.4,-76.9,71.0,76.6,CD8F45,SCHURTER FEC,pull2101,F2101 gauge sample. Selection on HOLD,HOLD
-LoadAdapter,Fuse holders,FH2101_link,0314020.MXP,F2101 • cartridge,ceramic,supplier,1,577.1871,-82.55,77.0,70.95,-76.45,96.75,77.05,E2E7DD,Littelfuse 314,pull2101,F2101 gauge sample. Selection on HOLD,HOLD
-LoadAdapter,Fuse holders,FH2101_ferrules,Included with link,F2101 • ferrules,plated alloy,supplier,2,380.0306,-82.675,71.0,70.825,-76.325,102.75,77.175,CBCFD3,SCHURTER FEC,pull2101,F2101 gauge sample. Selection on HOLD,HOLD
-LoadAdapter,Control deck,OperatorPanel,LD-11,Recessed 22.5 punched deck,5052-H32,laser,1,1767.0998,-93.2,100.75,13.0,-62.75,102.25,65.0,B3C4CC,,,,HOLD
-LoadAdapter,Control deck,FusePanel,LD-12,Service panel · FEC single flat,5052-H32,laser,1,975.39,-96.0,64.5,60.0,-63.0,66.0,85.8,B3C4CC,,,,HOLD
+LoadAdapter,Operator,S9150_T11,Included with ZBE102,NC clamp · PZ1 or blade 4,304 SS,supplier,1,23.1097,-81.11,130.447,45.2251,-75.59,132.4888,50.8522,CBCFD3,,,,HOLD
+LoadAdapter,Operator,S9150_T12,Included with ZBE102,NC clamp · PZ1 or blade 4,304 SS,supplier,1,23.1097,-81.11,130.447,26.5478,-75.59,132.4888,32.1749,CBCFD3,,,,HOLD
+LoadAdapter,Operator,S9150,ZBE102,ZBE102 · one NC block,contact block,supplier,1,5005.2305,-83.25,118.75,22.7,-73.45,137.25,54.7,282D35,ZBE102 p5,,Confirm actual port pitch and orientation installed.,HOLD
+LoadAdapter,Fuse holders,FH2101_socket,0031.1631,FEC • solder holder,insulated body,supplier,1,3601.5762,-89.0,60.5,64.5,-70.0,109.5,83.5,282D35,SCHURTER FEC,,"F2101 gauge sample, keyed flat to +X. Selection on HOLD",HOLD
+LoadAdapter,Fuse holders,FH2101_nut,Included with holder,SW19 nut,plated alloy,supplier,1,223.1465,-90.4697,66.0,64.5,-68.5303,68.0,83.5,B3C4CC,SCHURTER FEC,,"F2101 gauge sample, keyed flat to +X. Selection on HOLD",HOLD
+LoadAdapter,Fuse holders,FH2101_term1,Included with holder,FH2101.1 • deep tag,plated copper,supplier,1,61.4947,-82.65,104.3,78.1,-76.35,117.0,78.9,CBCFD3,SCHURTER FEC,,"F2101 gauge sample, keyed flat to +X. Selection on HOLD",HOLD
+LoadAdapter,Fuse holders,FH2101_term2,Included with holder,FH2101.2 • carrier tag,plated copper,supplier,1,62.3011,-82.65,98.6053,67.3699,-76.35,111.4088,70.3909,CBCFD3,SCHURTER FEC,,"F2101 gauge sample, keyed flat to +X. Selection on HOLD",HOLD
+LoadAdapter,Fuse holders,FH2101_seat,Included with holder,Deep spring seat,alloy,supplier,1,35.0413,-82.1,102.75,71.4,-76.9,104.4,76.6,CD8F45,SCHURTER FEC,,"F2101 gauge sample, keyed flat to +X. Selection on HOLD",HOLD
+LoadAdapter,Fuse holders,FH2101_carrier,0031.1613,FC2101 • removable slotted cap,insulating cap,supplier,1,2235.0551,-85.425,60.5,68.075,-73.575,92.7,79.925,213A49,SCHURTER FEC,pull2101,"F2101 gauge sample, keyed flat to +X. Selection on HOLD",HOLD
+LoadAdapter,Fuse holders,FH2101_lip,Included with carrier,Carrier ring,plated alloy,supplier,1,160.0168,-85.425,92.7,68.075,-73.575,95.0,79.925,CBCFD3,SCHURTER FEC,pull2101,"F2101 gauge sample, keyed flat to +X. Selection on HOLD",HOLD
+LoadAdapter,Fuse holders,FH2101_spring,Included with carrier,Carrier spring allowance,alloy,supplier,1,53.0929,-82.1,68.5,71.4,-76.9,71.0,76.6,CD8F45,SCHURTER FEC,pull2101,"F2101 gauge sample, keyed flat to +X. Selection on HOLD",HOLD
+LoadAdapter,Fuse holders,FH2101_link,0314020.MXP,F2101 • cartridge,ceramic,supplier,1,577.1871,-82.55,77.0,70.95,-76.45,96.75,77.05,E2E7DD,Littelfuse 314,pull2101,"F2101 gauge sample, keyed flat to +X. Selection on HOLD",HOLD
+LoadAdapter,Fuse holders,FH2101_ferrules,Included with link,F2101 • ferrules,plated alloy,supplier,2,380.0306,-82.675,71.0,70.825,-76.325,102.75,77.175,CBCFD3,SCHURTER FEC,pull2101,"F2101 gauge sample, keyed flat to +X. Selection on HOLD",HOLD
+LoadAdapter,Control deck,OperatorPanel,LD-11,Recessed 22.5 punched deck,304 SS,laser,1,1632.8969,-93.2,100.75,13.0,-62.3,102.25,65.0,B3C4CC,,,,HOLD
+LoadAdapter,Control deck,FusePanel,LD-12,Service panel · FEC single flat,304 SS,laser,1,981.4599,-96.3,64.5,60.0,-62.5,66.0,85.8,B3C4CC,,,,HOLD
+LoadAdapter,DC feed,P1,Alpha 6719 Red,P1,MPPE · 10 AWG Cu,cut and terminate,1,645.6864,-82.25,112.2725,69.7725,-11.4,120.7275,82.1275,CC422B,261G3-LPBK + FEC tag,loom,73.1444 routed mm,HOLD
+LoadAdapter,DC feed,EntryLap,LD-SOL,FEC lap · gauge SAC,SAC305,solder,1,1.5462,-81.85,113.15,78.9,-77.18,114.85,79.2913,CBCFD3,,,Cross-section after wetting. Reject wicking into bend.,HOLD
+LoadAdapter,DC feed,ExitLap,LD-SOL,FEC lap · gauge SAC,SAC305,solder,1,1.5621,-81.82,108.4054,67.1804,-77.15,110.1479,67.863,CBCFD3,,,Cross-section after wetting. Reject wicking into bend.,HOLD
+LoadAdapter,Stop chain,INTERLOCK,Alpha 6714 Black,INTERLOCK,MPPE · 20 AWG Cu,cut and terminate,1,281.0688,-45.024,129.973,11.5406,-7.3,197.724,64.724,282D35,MICRO-FIT to ring lug,loom,176.2124 routed mm,HOLD
+LoadAdapter,Stop chain,SEAT,Alpha 6714 Slate,SEAT,MPPE · 20 AWG Cu,cut and terminate,1,249.269,-45.024,129.973,17.4998,-36.5406,197.724,50.274,939493,Ring pair,loom,159.1864 routed mm,HOLD
+LoadAdapter,Stop chain,LOCK,Alpha 6714 Orange,LOCK,MPPE · 20 AWG Cu,cut and terminate,1,289.9609,-79.074,126.951,48.2194,-42.4998,197.724,66.4382,D55525,Ring lug to ZBE102,loom,183.8968 routed mm,HOLD
+LoadAdapter,Stop chain,STOP,Alpha 6714 Yellow,STOP,MPPE · 20 AWG Cu,cut and terminate,1,251.9956,-79.074,126.951,10.9618,-1.68,179.124,47.974,ECD04B,Window or stop to C4,loom,159.0251 mm finished. Insulate and grip behind first bend.,HOLD
+LoadAdapter,Stop chain,P2,Alpha 6712 Black,P2,MPPE · 24 AWG Cu,cut and terminate,1,103.4161,-54.172,135.4966,61.178,-1.68,173.38,72.072,282D35,Window or stop to C4,loom,108.7431 mm finished. Insulate and grip behind first bend.,HOLD
+LoadAdapter,INV to carrier,CLK_R_ISO,Alpha 6712 Black,CLK_R_ISO,MPPE · 24 AWG Cu,cut and terminate,1,68.316,-32.9582,160.228,75.178,-1.68,175.972,78.572,282D35,INV contact to C4,loom,70.6568 mm finished. Insulate and grip behind first bend.,HOLD
+LoadAdapter,INV to carrier,CLK_B,Alpha 6712 White,CLK_B,MPPE · 24 AWG Cu,cut and terminate,1,68.124,-32.8987,160.228,72.178,-1.68,175.972,74.572,E2E7DD,INV contact to C4,loom,70.4699 mm finished. Insulate and grip behind first bend.,HOLD
+LoadAdapter,INV to carrier,CLK_A,Alpha 6712 Blue,CLK_A,MPPE · 24 AWG Cu,cut and terminate,1,68.0412,-32.8731,160.228,69.178,-1.68,175.972,70.572,2886AC,INV contact to C4,loom,70.3894 mm finished. Insulate and grip behind first bend.,HOLD
+LoadAdapter,INV to carrier,REF_TEST,Alpha 6712 Orange,REF_TEST,MPPE · 24 AWG Cu,cut and terminate,1,68.0688,-32.8816,160.228,65.428,-1.68,175.972,67.322,D55525,INV contact to C4,loom,70.4163 mm finished. Insulate and grip behind first bend.,HOLD
+LoadAdapter,INV to carrier,CANH,Alpha 6712 Blue,CANH,MPPE · 24 AWG Cu,cut and terminate,1,56.0834,-24.8105,145.428,55.928,-1.68,173.38,64.572,2886AC,INV contact to C4,loom,58.756 mm finished. Insulate and grip behind first bend.,HOLD
+LoadAdapter,INV to carrier,CANL,Alpha 6712 White,CANL,MPPE · 24 AWG Cu,cut and terminate,1,63.5141,-25.972,145.428,51.928,-1.68,173.38,67.572,E2E7DD,INV contact to C4,loom,65.9851 mm finished. Insulate and grip behind first bend.,HOLD
+LoadAdapter,INV to carrier,INTERLOCK_R,Alpha 6712 Black,INTERLOCK_R,MPPE · 24 AWG Cu,cut and terminate,1,55.4823,-21.8065,148.428,43.178,-1.68,173.38,67.572,282D35,INV contact to C4,loom,58.1711 mm finished. Insulate and grip behind first bend.,HOLD
+LoadAdapter,INV to carrier,LOAD_RET,Alpha 6712 Black,LOAD_RET,MPPE · 24 AWG Cu,cut and terminate,1,71.2484,-23.5558,145.428,38.428,-1.68,173.38,73.572,282D35,INV contact to C4,loom,73.5096 mm finished. Insulate and grip behind first bend.,HOLD
+LoadAdapter,INV to carrier,LOAD_EN,Alpha 6712 Red,LOAD_EN,MPPE · 24 AWG Cu,cut and terminate,1,74.0834,-25.4108,145.428,34.928,-1.68,173.38,70.572,CC422B,INV contact to C4,loom,76.2677 mm finished. Insulate and grip behind first bend.,HOLD
+LoadAdapter,Control wiring,Solder1,LD-SOL,W1 wet land,SAC305,solder,1,0.395,-1.9,171.76,75.175,-1.59,173.27,76.325,CBCFD3,,,,HOLD
+LoadAdapter,Control wiring,Solder2,LD-SOL,W2 wet land,SAC305,solder,1,0.395,-1.9,171.76,72.175,-1.59,173.27,73.325,CBCFD3,,,,HOLD
+LoadAdapter,Control wiring,Solder3,LD-SOL,W3 wet land,SAC305,solder,1,0.395,-1.9,171.76,69.175,-1.59,173.27,70.325,CBCFD3,,,,HOLD
+LoadAdapter,Control wiring,Solder4,LD-SOL,W4 wet land,SAC305,solder,1,0.395,-1.9,171.76,66.175,-1.59,173.27,67.325,CBCFD3,,,,HOLD
+LoadAdapter,Control wiring,Solder5,LD-SOL,W5 wet land,SAC305,solder,1,0.395,-1.9,171.76,61.175,-1.59,173.27,62.325,CBCFD3,,,,HOLD
+LoadAdapter,Control wiring,Solder6,LD-SOL,W6 wet land,SAC305,solder,1,0.395,-1.9,171.76,55.925,-1.59,173.27,57.075,CBCFD3,,,,HOLD
+LoadAdapter,Control wiring,Solder7,LD-SOL,W7 wet land,SAC305,solder,1,0.395,-1.9,171.76,51.925,-1.59,173.27,53.075,CBCFD3,,,,HOLD
+LoadAdapter,Control wiring,Solder8,LD-SOL,W8 wet land,SAC305,solder,1,0.6352,-1.9,171.5,46.475,-1.59,173.27,48.025,CBCFD3,,,,HOLD
+LoadAdapter,Control wiring,Solder9,LD-SOL,W9 wet land,SAC305,solder,1,0.395,-1.9,171.76,43.175,-1.59,173.27,44.325,CBCFD3,,,,HOLD
+LoadAdapter,Control wiring,Solder10,LD-SOL,W10 wet land,SAC305,solder,1,0.395,-1.9,171.76,38.425,-1.59,173.27,39.575,CBCFD3,,,,HOLD
+LoadAdapter,Control wiring,Solder11,LD-SOL,W11 wet land,SAC305,solder,1,0.395,-1.9,171.76,34.925,-1.59,173.27,36.075,CBCFD3,,,,HOLD
+LoadAdapter,Control wiring,Solder12,LD-SOL,W12 wet land,SAC305,solder,1,0.3898,-1.9,178.425,20.06,-1.59,179.575,21.55,CBCFD3,,,,HOLD
+LoadAdapter,Control wiring,Solder13,LD-SOL,W13 wet land,SAC305,solder,1,0.3898,-1.9,181.925,20.06,-1.59,183.075,21.55,CBCFD3,,,,HOLD
+LoadAdapter,Control wiring,Cup1,LD-SOL,Clock solder cup,SAC305,solder,1,2.507,-7.5,164.825,65.325,-5.3,166.175,66.675,CBCFD3,,,,HOLD
+LoadAdapter,Control wiring,Cup2,LD-SOL,Clock solder cup,SAC305,solder,1,2.507,-7.5,164.825,69.325,-5.3,166.175,70.675,CBCFD3,,,,HOLD
+LoadAdapter,Control wiring,Cup3,LD-SOL,Clock solder cup,SAC305,solder,1,2.507,-7.5,164.825,73.325,-5.3,166.175,74.675,CBCFD3,,,,HOLD
+LoadAdapter,Control wiring,Cup4,LD-SOL,Clock solder cup,SAC305,solder,1,2.507,-7.5,164.825,77.325,-5.3,166.175,78.675,CBCFD3,,,,HOLD
+LoadAdapter,Control wiring,P2Lap,LD-SOL,Window on unswitched DCN,SAC305,solder,1,8.1914,-37.95,135.3045,71.0,-30.95,136.83,72.0,CBCFD3,,,,HOLD
+LoadAdapter,Dock hardware,Plinth,LD-70,Dock sole and partition,304 SS,laser + form,1,9682.0377,-92.5,61.0,0.5,-61.5,185.0,84.45,345169,,,Single brake. Keep lower case lands dead flat after welding.,HOLD
+LoadAdapter,Dock hardware,LowerDeck,LD-71,Relieved right sole,304 SS,laser,1,3191.0,-61.5,61.0,0.5,-14.0,195.0,1.3,345169,,,,HOLD
+LoadAdapter,Dock hardware,Dock1,LD-72-1,Case head · Round,304 SS,machine,1,1589.5095,-90.0,119.0,80.0,-69.0,131.0,86.5,CBCFD3,,,Preserve full bearing. Finish after welding to the case datum.,HOLD
+LoadAdapter,Dock hardware,Dock2,LD-72-2,Case head · Slot,304 SS,machine,1,1568.9295,-90.0,165.0,80.0,-69.0,177.0,86.5,CBCFD3,,,Preserve full bearing. Finish after welding to the case datum.,HOLD
+LoadAdapter,Dock hardware,Dock3,LD-72-3,Case head · Flat,304 SS,machine,1,5219.5223,-25.65,60.7,0.5,-18.15,69.7,86.5,CBCFD3,,,Preserve full bearing. Finish after welding to the case datum.,HOLD
+LoadAdapter,Dock hardware,Dock4,LD-72-4,Case head · Flat,304 SS,machine,1,8529.3142,-24.0,185.0,0.5,-14.0,195.0,86.5,CBCFD3,,,Preserve full bearing. Finish after welding to the case datum.,HOLD
+LoadAdapter,Dock hardware,Web1,LD-73,Dock beam · Web1,304 SS,laser,1,1259.2,-89.8,126.0,1.3,-88.8,142.0,80.0,345169,,,,HOLD
+LoadAdapter,Dock hardware,Web2,LD-74,Dock beam · Web2,304 SS,laser,1,1101.8,-71.0,127.0,1.3,-70.0,141.0,80.0,345169,,,,HOLD
+LoadAdapter,Dock hardware,Web3,LD-75,Dock beam · Web3,304 SS,laser,1,881.44,-71.0,163.0,1.3,-70.0,174.2,80.0,345169,,,,HOLD
+LoadAdapter,Dock hardware,Beam1,LD-76,Dock beam · Beam1,304 SS,laser,1,560.0,-89.8,142.0,64.0,-88.8,177.0,80.0,345169,,,,HOLD
+LoadAdapter,Dock hardware,Beam2,LD-77,Dock beam · Beam2,304 SS,laser,1,352.0,-71.0,141.0,64.0,-70.0,163.0,80.0,345169,,,,HOLD
+LoadAdapter,Dock hardware,Beam3,LD-78,Dock beam · Beam3,304 SS,laser,1,44.8,-71.0,174.2,64.0,-70.0,177.0,80.0,345169,,,,HOLD
+LoadAdapter,Dock hardware,RailStem,LD-79,Upright to lower sole,304 SS,laser,1,5712.0677,-17.75,85.0,1.3,-15.75,137.0,57.5,345169,,,,HOLD
+LoadAdapter,Dock hardware,RailWing,LD-80,Support for INV shoe,304 SS,laser,1,598.0,-17.75,85.0,57.5,-12.0,137.0,59.5,9CA9B1,,,,HOLD
+LoadAdapter,Dock hardware,RailPost,LD-81,Right roof support,304 SS,laser,1,530.6,-17.75,99.0,59.5,-15.75,113.0,78.45,9CA9B1,,,,HOLD
+LoadAdapter,Control deck,LidBoss1,LD-82,Tapped cover seat,304 SS,machine,1,239.5328,-69.6,74.9,78.45,-62.3,81.1,84.45,CBCFD3,,,,HOLD
+LoadAdapter,Control deck,LidBolt1,DIN 7991 M2.5 x 6,M2.5 top access,304 SS,supplier,1,39.0201,-68.45,75.5,79.17,-63.45,80.5,85.17,9CA9B1,,,,HOLD
+LoadAdapter,Control deck,LidBoss2,LD-82,Tapped cover seat,304 SS,machine,1,239.5328,-69.6,143.9,78.45,-62.3,150.1,84.45,CBCFD3,,,,HOLD
+LoadAdapter,Control deck,LidBolt2,DIN 7991 M2.5 x 6,M2.5 top access,304 SS,supplier,1,39.0201,-68.45,144.5,79.17,-63.45,149.5,85.17,9CA9B1,,,,HOLD
+LoadAdapter,Control deck,LidBoss3,LD-82,Tapped cover seat,304 SS,machine,1,239.5328,-69.6,177.9,78.45,-62.3,184.1,84.45,CBCFD3,,,,HOLD
+LoadAdapter,Control deck,LidBolt3,DIN 7991 M2.5 x 6,M2.5 top access,304 SS,supplier,1,39.0201,-68.45,178.5,79.17,-63.45,183.5,85.17,9CA9B1,,,,HOLD
+LoadAdapter,Control deck,LidBoss4,LD-82,Tapped cover seat,304 SS,machine,1,239.5328,-21.65,106.9,78.45,-14.35,113.1,84.45,CBCFD3,,,,HOLD
+LoadAdapter,Control deck,LidBolt4,DIN 7991 M2.5 x 6,M2.5 top access,304 SS,supplier,1,39.0201,-20.5,107.5,79.17,-15.5,112.5,85.17,9CA9B1,,,,HOLD
+LoadAdapter,Control deck,LidBoss5,LD-82,Tapped cover seat,304 SS,machine,1,239.5328,-22.8,178.8,78.45,-15.5,185.0,84.45,CBCFD3,,,,HOLD
+LoadAdapter,Control deck,LidBolt5,DIN 7991 M2.5 x 6,M2.5 top access,304 SS,supplier,1,39.0201,-21.65,179.4,79.17,-16.65,184.4,85.17,9CA9B1,,,,HOLD
+LoadAdapter,Control deck,DockRoof,LD-83,Insulated lead access,304 SS,laser,1,6307.2894,-93.3,61.0,84.45,-11.0,185.0,85.25,345169,,,,HOLD
+LoadAdapter,Control deck,FrontStop,LD-84,Blind switch heads,304 SS,laser,1,2219.302,-61.5,61.0,1.3,-25.65,61.8,84.45,345169,,,,HOLD
+LoadAdapter,Control deck,SideBand,LD-85,Power bay wall,304 SS,laser,1,2230.2615,-93.3,107.2,1.3,-92.5,185.0,84.45,345169,,,,HOLD
+LoadAdapter,Control deck,FrontBand,LD-85F,Operator fascia,304 SS,laser,1,591.69,-93.3,70.5,60.0,-92.5,100.75,84.45,345169,,,,HOLD
+LoadAdapter,Control deck,FaceSet11,ISO 4762 M2 x 5,FEC cassette screw,304 SS,supplier,1,35.7597,-95.8,62.5,63.1,-92.0,69.5,66.9,9CA9B1,,,,HOLD
+LoadAdapter,Control deck,FaceSet12,ISO 4762 M2 x 5,FEC cassette screw,304 SS,supplier,1,35.7597,-95.8,62.5,79.1,-92.0,69.5,82.9,9CA9B1,,,,HOLD
+LoadAdapter,Control deck,FuseEar1,LD-86-1,Weld-in threaded rail,304 SS,machine,1,441.4706,-96.3,66.0,62.0,-91.55,70.5,83.8,CBCFD3,,,,HOLD
+LoadAdapter,Control deck,FuseShoulder1,LD-87,Cover stud · tapped,304 SS,turn,1,41.0647,-95.9,60.1,71.0,-91.9,64.5,75.0,9CA9B1,,,Join to panel before mounting socket,HOLD
+LoadAdapter,Control deck,FuseBlankBolt1,LD-88S,Cover screw,304 SS,turn,1,15.4229,-95.7,59.36,71.2,-92.1,63.36,74.8,9CA9B1,,bench cover,,HOLD
+LoadAdapter,Control deck,FaceSet21,ISO 4762 M2 x 5,FEC cassette screw,304 SS,supplier,1,35.7597,-66.8,62.5,63.1,-63.0,69.5,66.9,9CA9B1,,,,HOLD
+LoadAdapter,Control deck,FaceSet22,ISO 4762 M2 x 5,FEC cassette screw,304 SS,supplier,1,35.7597,-66.8,62.5,79.1,-63.0,69.5,82.9,9CA9B1,,,,HOLD
+LoadAdapter,Control deck,FuseEar2,LD-86-2,Weld-in threaded rail,304 SS,machine,1,456.1856,-67.2,66.0,62.0,-62.3,70.5,83.8,CBCFD3,,,,HOLD
+LoadAdapter,Control deck,FuseShoulder2,LD-87,Cover stud · tapped,304 SS,turn,1,41.0647,-66.9,60.1,71.0,-62.9,64.5,75.0,9CA9B1,,,Join to panel before mounting socket,HOLD
+LoadAdapter,Control deck,FuseBlankBolt2,LD-88S,Cover screw,304 SS,turn,1,15.4229,-66.7,59.36,71.2,-63.1,63.36,74.8,9CA9B1,,bench cover,,HOLD
+LoadAdapter,Control deck,FuseBlank,LD-88,Service-only fuse shield,304 SS,laser,1,626.9364,-96.3,59.3,61.6,-62.5,60.1,85.4,3BA795,,bench cover,,HOLD
+LoadAdapter,Pressure restraints,FECGrip,LD-89,"Split strain relief · P1, DCN",addition-cure FR VMQ 45A,cast in fixture,1,3981.7815,-64.4,103.0,57.8,-59.75,140.0,84.45,213A49,,,Fitted at 2–4% local jacket squeeze. Verify approved interface and holding force.,HOLD
+LoadAdapter,Pressure restraints,OutputGrip,LD-90,"Split strain relief · DCN, INV48_P",addition-cure FR VMQ 45A,cast in fixture,1,2338.9959,-95.4,104.0,53.8,-90.75,124.0,84.45,213A49,,,Fitted at 2–4% local jacket squeeze. Verify approved interface and holding force.,HOLD
+LoadAdapter,Pressure restraints,StopGrip,LD-91,Split strain relief · STOP,addition-cure FR VMQ 45A,cast in fixture,1,706.9526,-64.4,171.0,25.8,-59.75,184.0,38.0,213A49,,,Fitted at 2–4% local jacket squeeze. Verify approved interface and holding force.,HOLD
+LoadAdapter,Pressure restraints,P2Boot,LD-92,Insulated P2 tap,FR urethane,cast in fixture,1,684.4078,-44.0,130.85,68.65,-25.25,138.7,74.35,282D35,,,"Match mould in fixture, lap and peel inspection first.",HOLD
+LoadAdapter,Pressure restraints,FuseBoot,LD-93,Insulated FEC solder terminals,FR urethane,cast in fixture,1,4946.6025,-87.5,100.5,63.3,-70.8,118.05,83.6,282D35,,,"Cast to protected body. Inspect fill, lamination and process heat.",HOLD
+LoadAdapter,Pressure restraints,Slip1,LD-94-1,Abrasion sleeve · DCP,FEP 0.30,preform,1,97.7044,-124.9886,109.4471,60.1225,-96.4526,114.5275,65.3768,E2E7DD,,,27.6079 mm. Preform on mandrel. Slip on loose wire. No heating of installed assembly.,HOLD
+LoadAdapter,Pressure restraints,Slip2,LD-94-2,Abrasion sleeve · DCN,FEP 0.30,preform,1,97.108,-124.6,115.4725,60.2225,-96.6858,119.9836,65.0377,E2E7DD,,,27.4393 mm. Preform on mandrel. Slip on loose wire. No heating of installed assembly.,HOLD
 LoadParking,Dock hardware,GuardBolt136,ISO 4762 M2.5 x 6,M2.5 to transit guard,304 SS,supplier,1,63.3589,6.7,133.75,55.0,11.2,138.25,63.5,9CA9B1,,park,,HOLD
 LoadParking,Dock hardware,GuardBolt154,ISO 4762 M2.5 x 6,M2.5 to transit guard,304 SS,supplier,1,63.3589,6.7,151.75,55.0,11.2,156.25,63.5,9CA9B1,,park,,HOLD
 LoadParking,Dock hardware,ParkPlate,LD-03,Seat stowage · guard only,304 SS,machine,1,3740.8305,1.0,132.0,3.0,11.65,158.0,59.5,B3C4CC,,park,,HOLD
@@ -108,22 +225,25 @@ LoadOEM,NTS-450,NTS_Rocker,Included with INV90001,Factory switch · protective f
 LoadOEM,NTS-450,NTS_Off,Included with INV90001,Factory OFF position,OEM,supplier,1,163.2,-95.95,89.15,34.15,-94.55,101.15,51.15,213A49,"NTS-450US vendor STEP + SPEC pp3, 6. Gauge GFCI suffix",,,HOLD
 LoadOEM,NTS-450,NTS_Barriers,Included with INV90001,DC terminal block · pitch 16,OEM,supplier,1,4432.9161,-96.75,147.4,11.4,-81.84,183.4,31.1,282D35,"NTS-450US vendor STEP + SPEC pp3, 6. Gauge GFCI suffix",,,HOLD
 LoadOEM,NTS-450,NTS_DCP,Included with INV90001,DC DCP captive pad,OEM,supplier,1,489.9368,-94.75,151.65,13.25,-92.0873,163.15,29.25,CBCFD3,"NTS-450US vendor STEP + SPEC pp3, 6. Gauge GFCI suffix",,,HOLD
-LoadOEM,NTS-450,NTS_DCP_Bolt,Included with INV90001,Factory fastener · gauge M5,OEM,supplier,1,266.5265,-92.0873,152.6,16.45,-87.3373,162.2,26.05,9CA9B1,"NTS-450US vendor STEP + SPEC pp3, 6. Gauge GFCI suffix",,,HOLD
+LoadOEM,NTS-450,NTS_DCP_Bolt,Included with INV90001,Factory fastener · gauge M5,OEM,supplier,1,264.3666,-92.0873,152.6,16.45,-87.4473,162.2,26.05,9CA9B1,"NTS-450US vendor STEP + SPEC pp3, 6. Gauge GFCI suffix",,,HOLD
 LoadOEM,NTS-450,NTS_DCN,Included with INV90001,DC DCN captive pad,OEM,supplier,1,489.9368,-94.75,167.65,13.25,-92.0873,179.15,29.25,CBCFD3,"NTS-450US vendor STEP + SPEC pp3, 6. Gauge GFCI suffix",,,HOLD
-LoadOEM,NTS-450,NTS_DCN_Bolt,Included with INV90001,Factory fastener · gauge M5,OEM,supplier,1,266.5265,-92.0873,168.6,16.45,-87.3373,178.2,26.05,9CA9B1,"NTS-450US vendor STEP + SPEC pp3, 6. Gauge GFCI suffix",,,HOLD
+LoadOEM,NTS-450,NTS_DCN_Bolt,Included with INV90001,Factory fastener · gauge M5,OEM,supplier,1,264.3666,-92.0873,168.6,16.45,-87.4473,178.2,26.05,9CA9B1,"NTS-450US vendor STEP + SPEC pp3, 6. Gauge GFCI suffix",,,HOLD
 LoadOEM,NTS-450,NTS_FG,Included with INV90001,"Chassis clamp · Ø8 inlet, vertical screw",OEM,supplier,1,1395.1306,-96.75,87.556,6.3,-85.45,100.556,20.3,9CA9B1,"NTS-450US vendor STEP + SPEC pp3, 6. Gauge GFCI suffix",,,HOLD
 LoadOEM,NTS-450,NTS_FG_Screw,Included with INV90001,Factory clamp fastener · threaded reach gauge,OEM,supplier,1,137.9191,-94.45,91.056,14.9,-88.45,97.056,20.3,CBCFD3,"NTS-450US vendor STEP + SPEC pp3, 6. Gauge GFCI suffix",,,HOLD
-LoadOEM,NTS-450,NTS_RC,Included with INV90001,RC header · floating dry input,OEM,supplier,1,275.652,-302.05,177.3799,11.8256,-295.85,183.2299,19.4256,E2E7DD,"NTS-450US vendor STEP + SPEC pp3, 6. Gauge GFCI suffix",,,HOLD
-LoadOEM,NTS-450,J402,XHP-2,RC mating plug · inspect lock,PA66 V-0,supplier,1,376.2099,-311.55,177.5549,11.8756,-302.05,183.0549,19.3756,E2E7DD,NTS-450-SPEC p6,,,HOLD
-LoadOEM,NTS-450,J402_1,SXH-001T-P0.6,J402.1,tin plated,supplier,1,3.3859,-311.45,179.5049,16.0756,-307.9,181.1049,17.6756,CBCFD3,,,,HOLD
-LoadOEM,NTS-450,J402_2,SXH-001T-P0.6,J402.2,tin plated,supplier,1,3.3859,-311.45,179.5049,13.5756,-307.9,181.1049,15.1756,CBCFD3,,,,HOLD
+LoadOEM,NTS-450,NTS_RC,Included with INV90001,RC header · floating dry input,OEM,supplier,1,353.457,-303.8,177.3799,11.8256,-295.85,183.2299,19.4256,E2E7DD,"NTS-450US vendor STEP + SPEC pp3, 6. Gauge GFCI suffix",,,HOLD
+LoadOEM,NTS-450,J402,XHP-2,RC mating plug · inspect lock,PA66 V-0,supplier,1,246.8375,-311.55,177.4549,11.9756,-303.8,183.1549,19.2756,E2E7DD,NTS-450-SPEC p6,,,HOLD
+LoadOEM,NTS-450,J402_1,SXH-001T-P0.6,J402.1,tin plated,supplier,1,27.3185,-311.43,179.1049,15.9006,-304.93,181.5049,17.8506,CBCFD3,,,,HOLD
+LoadOEM,NTS-450,NTS_RemotePin1,Included with INV90001,RC contact 1,OEM,supplier,1,1.7654,-308.11,179.9849,16.5556,-303.8,180.6249,17.1956,CBCFD3,"NTS-450US vendor STEP + SPEC pp3, 6. Gauge GFCI suffix",,,HOLD
+LoadOEM,NTS-450,J402_2,SXH-001T-P0.6,J402.2,tin plated,supplier,1,27.3185,-311.43,179.1049,13.4006,-304.93,181.5049,15.3506,CBCFD3,,,,HOLD
+LoadOEM,NTS-450,NTS_RemotePin2,Included with INV90001,RC contact 2,OEM,supplier,1,1.7654,-308.11,179.9849,14.0556,-303.8,180.6249,14.6956,CBCFD3,"NTS-450US vendor STEP + SPEC pp3, 6. Gauge GFCI suffix",,,HOLD
 LoadOEM,AC guard,UseInsertT,M3 OD5.1 × 5.4 locking insert,Retained M3 insert,brass,supplier,1,72.142,-315.4184,121.95,43.05,-310.0184,127.05,48.15,CD8F45,,,No locking compound near the mating face. Confirm minimum thread depth,HOLD
 LoadOEM,AC guard,UseInsertB,M3 OD5.1 × 5.4 locking insert,Retained M3 insert,brass,supplier,1,72.142,-315.4184,121.95,15.45,-310.0184,127.05,20.55,CD8F45,,,No locking compound near the mating face. Confirm minimum thread depth,HOLD
 LoadOEM,AC guard,FaceBolt1,DIN 7991 M3 x 12,Guard anchor M3,304 SS,supplier,1,99.079,-315.3384,189.1,24.0,-303.3384,195.1,30.0,9CA9B1,,,,HOLD
 LoadOEM,AC guard,FaceBolt2,DIN 7991 M3 x 12,Guard anchor M3,304 SS,supplier,1,99.079,-315.3384,189.1,40.0,-303.3384,195.1,46.0,9CA9B1,,,,HOLD
-LoadOEM,AC guard,ACShield,LD-47,Unused port closure and press guide,PPS-GF40,machine,1,12622.5396,-315.4184,120.7,14.2,-309.55,196.6,49.4,213A49,,,,HOLD
-LoadOEM,AC guard,SlideGuide,LD-48,Shouldered pivot tube,Glass-filled PEEK,machine,1,362.4212,-330.6,126.35,28.15,-315.4184,133.65,35.45,213A49,,,Fixed to guard after inserting captive stem,HOLD
-LoadOEM,AC guard,GatePin,LD-49,Retained 1.5 dog point,304 SS,turn,1,10.01,-329.45,128.75,32.25,-326.95,131.25,35.45,CBCFD3,,index,M2.5 captive set screw. Withdraw 1.70 toward positive Z to unlock,HOLD
+LoadOEM,AC guard,ACShield,LD-47,Unused port closure and press guide,PPS-GF40,machine,1,12599.3547,-315.4184,120.7,14.2,-309.55,196.6,49.4,213A49,,,,HOLD
+LoadOEM,AC guard,SlideGuide,LD-48,Shouldered pivot tube,Glass-filled PEEK,machine,1,416.9207,-330.6,126.35,23.25,-315.4184,133.65,35.45,213A49,,,Fixed to guard after inserting captive stem,HOLD
+LoadOEM,AC guard,GatePin,LD-49,Retained 1.5 dog point,304 SS,turn,1,25.6814,-329.85,128.35,25.8,-326.55,131.65,31.35,CBCFD3,,index,M2.5 x .45. Retract four turns 1.80 toward negative Z to unlock.,HOLD
+LoadOEM,AC guard,GateEye,LD-49R,Staked collar,Glass-filled PEEK,turn,1,4.0904,-329.975,128.225,23.25,-326.425,131.775,23.87,213A49,,,Retainer shoulder. Install after the screw.,HOLD
 LoadOEM,Appliance mount,ShoeScrew1,DIN 7991 M5 x 10,Appliance hold-down,304 SS,supplier,1,258.0698,-266.75,68.3,1.4,-256.75,78.3,11.4,9CA9B1,,,,HOLD
 LoadOEM,Appliance mount,ShoeBar1,LD-59-1,M5 cross shoe and restraint,304 SS,machine,1,10925.5813,-270.75,69.4,6.3,-252.75,115.8,86.5,9CA9B1,,,M5x0.8 blind from bottom. Gauge 7 deep. Do not modify appliance.,HOLD
 LoadOEM,Appliance mount,ShoeScrew2,DIN 7991 M5 x 10,Appliance hold-down,304 SS,supplier,1,258.0698,-266.75,188.7,1.4,-256.75,198.7,11.4,9CA9B1,,,,HOLD
@@ -135,9 +255,70 @@ LoadOEM,Appliance mount,ShoeBar4,LD-59-4,M5 cross shoe and restraint,304 SS,mach
 LoadOEM,Appliance mount,BedBolt1,DIN 7991 M3 x 8,Flush M3 to rear post,304 SS,supplier,1,70.8047,-310.1,190.55,1.38,-304.1,196.55,9.38,9CA9B1,,,,HOLD
 LoadOEM,Appliance mount,BedBolt2,DIN 7991 M3 x 8,Flush M3 to rear post,304 SS,supplier,1,70.8047,-303.1,190.55,1.38,-297.1,196.55,9.38,9CA9B1,,,,HOLD
 LoadOEM,Appliance mount,RearPost,LD-58,Rear GFCI shield post,6061-T6,machine,1,3934.2369,-309.55,188.95,4.3,-296.0,196.85,48.8,B3C4CC,,,Bore after fixturing shield. RC side relief y191.45 z11.70…19.90,HOLD
-LoadOEM,Appliance mount,Bed,LD-60,Horizontal bearing plate,5052-H32,laser + spotface,1,83593.3705,-312.0,67.0,1.3,-99.5,200.0,4.3,B3C4CC,,,From top recess four Ø13.6 × .80 at X−261.75/−141.75 Y88.50/178.50,HOLD
+LoadOEM,Appliance mount,Bed,LD-60,Horizontal bearing plate,5052-H32,laser + spotface,1,85708.0705,-312.0,67.0,1.3,-94.2,200.0,4.3,B3C4CC,,,From top recess four Ø13.6 × .80 at X−261.75/−141.75 Y88.50/178.50,HOLD
 LoadOEM,Appliance mount,Foot1,LD-61,Insulated skid,VMQ + adhesive .80,laser,1,1589.308,-285.0,99.5,0.5,-119.0,111.5,1.3,282D35,,,,HOLD
 LoadOEM,Appliance mount,Foot2,LD-61,Insulated skid,VMQ + adhesive .80,laser,1,1589.308,-285.0,157.5,0.5,-119.0,169.5,1.3,282D35,,,,HOLD
+LoadOEM,DC guard,PoleScrew1,DIN 7991 M2.5 x 5,Bottom mount,304 SS,supplier,1,34.1113,-88.7,148.8,4.38,-83.7,153.8,9.38,9CA9B1,,,,HOLD
+LoadOEM,DC guard,PoleScrew2,DIN 7991 M2.5 x 5,Bottom mount,304 SS,supplier,1,34.1113,-88.7,179.0,4.38,-83.7,184.0,9.38,9CA9B1,,,,HOLD
+LoadOEM,DC guard,PolePlinth,LD-95,Bed extension · Pole,5052-H32,laser,1,1302.9775,-102.7,145.0,4.3,-80.5,185.5,5.8,B3C4CC,,,Weld with bed before machining clamps. No contact with case.,HOLD
+LoadOEM,DC guard,DCPSeal,LD-96,Split pole grommet,FR VMQ 60A,machine,1,94.4951,-92.2173,156.4138,37.103,-86.2173,162.9784,42.797,CC422B,,,"Pre-slit, centred in split capture, squeezed OD.",HOLD
+LoadOEM,DC guard,DCNSeal,LD-96,Split pole grommet,FR VMQ 60A,machine,1,94.4951,-92.2173,168.9253,37.2468,-86.2173,175.2595,42.6532,282D35,,,"Pre-slit, centred in split capture, squeezed OD.",HOLD
+LoadOEM,DC guard,ShieldSet1,DIN 7991 M2 x 12,Terminal guard bolt,304 SS,supplier,1,41.5494,-92.08,147.8,38.05,-80.08,151.6,41.85,9CA9B1,,,,HOLD
+LoadOEM,DC guard,ShieldSet2,DIN 7991 M2 x 12,Terminal guard bolt,304 SS,supplier,1,41.5494,-92.08,179.1,38.05,-80.08,182.9,41.85,9CA9B1,,,,HOLD
+LoadOEM,DC guard,ShieldSet3,DIN 7991 M2 x 6,Terminal guard bolt,304 SS,supplier,1,22.6999,-86.08,163.5,6.2,-80.08,167.3,10.0,9CA9B1,,,,HOLD
+LoadOEM,DC guard,PoleFrame,LD-97,Unpierced sidewalls,PPS-GF40,machine,1,5143.3583,-96.15,145.55,5.8,-81.25,185.25,43.2,213A49,,,,HOLD
+LoadOEM,DC guard,PolePanel,LD-98,Polarity face,PPS-GF40,machine,1,3629.3662,-89.2173,145.55,5.8,-80.0,185.25,43.2,2886AC,,,,HOLD
+LoadOEM,FG restraint,RockerScrew1,DIN 7991 M2.5 x 5,Bottom mount,304 SS,supplier,1,34.1113,-90.3,82.15,4.38,-85.3,87.15,9.38,9CA9B1,,,,HOLD
+LoadOEM,FG restraint,RockerScrew2,DIN 7991 M2.5 x 5,Bottom mount,304 SS,supplier,1,34.1113,-90.3,101.15,4.38,-85.3,106.15,9.38,9CA9B1,,,,HOLD
+LoadOEM,FG restraint,RockerPlinth,LD-99,Bed extension · Rocker,5052-H32,laser,1,707.3221,-102.7,82.0,4.3,-82.0,106.25,5.8,B3C4CC,,,Weld with bed before machining clamps. No contact with case.,HOLD
+LoadOEM,FG restraint,SwitchWall,LD-100,Rocker and ground shield,PPS-GF40,machine,1,2689.9638,-96.2,82.5,5.8,-82.7,105.8,58.0,213A49,,,,HOLD
+LoadOEM,FG restraint,SwitchPin,LD-101,Head flush both ends,304 SS,turn,1,62.3292,-95.81,84.46,27.0,-94.21,86.06,58.0,9CA9B1,,,Stake in fixed ears. Verify friction after cycling.,HOLD
+LoadOEM,FG restraint,HingeDisc1,LD-128,Friction disc at fitted height,FR friction laminate,machine,1,0.7987,-96.41,83.86,29.6,-93.61,86.66,29.8,213A49,,,"Sort for drag, verify open hold and ease of deliberate operation",HOLD
+LoadOEM,FG restraint,HingeDisc2,LD-128,Friction disc at fitted height,FR friction laminate,machine,1,0.7987,-96.41,83.86,55.2,-93.61,86.66,55.4,213A49,,,"Sort for drag, verify open hold and ease of deliberate operation",HOLD
+LoadOEM,FG restraint,FrameGrip,LD-129,FG slit support,VMQ FR 60A,machine,1,235.1456,-84.7,89.856,9.55,-77.1,97.356,17.05,282D35,,,Slit along outside of bend and bond through slot. 2–3% local squeeze trial.,HOLD
+LoadOEM,DC feed,DCP_Ring,130191,M5 closed ring · 12–10 AWG stranded,tin-plated Cu,supplier,1,185.1053,-92.0873,152.6375,16.4875,-86.3473,162.1625,36.0959,CBCFD3,TE C-130191 rev A3,,"TE 49935 · 12–10, one closure per barrel, 408-1542 U. Confirm actual strand, tool, grip and pull.",HOLD
+LoadOEM,DC feed,DCN_Ring,130191,M5 closed ring · 12–10 AWG stranded,tin-plated Cu,supplier,1,185.1053,-92.0873,168.6375,16.4875,-86.3473,178.1625,36.0196,CBCFD3,TE C-130191 rev A3,,"TE 49935 · 12–10, one closure per barrel, 408-1542 U. Confirm actual strand, tool, grip and pull.",HOLD
+LoadOEM,Isolated remote,RCLockBolt1,ISO 4762 M2 x 12,M2 to lower cheek,304 SS,supplier,1,57.7509,-315.4,184.0,10.0,-311.6,187.8,24.0,9CA9B1,,,,HOLD
+LoadOEM,Isolated remote,RCLockBolt2,ISO 4762 M2 x 12,M2 to lower cheek,304 SS,supplier,1,57.7509,-315.4,188.6,10.0,-311.6,192.4,24.0,9CA9B1,,,,HOLD
+LoadOEM,Isolated remote,RCLock,LD-63,J402 blind backstop,PPS-GF40,machine,1,400.9295,-315.35,176.5,12.0,-311.65,193.0,21.0,213A49,,,,HOLD
+LoadOEM,Isolated remote,RCGrommet,LD-64,Twin prethreaded jacket grip,VMQ 60A,machine,1,60.2941,-315.25,178.5549,12.9056,-311.7,182.0549,18.3456,282D35,,,Overmould into backstop. Verify relaxed diameter and trial pull.,HOLD
+LoadOEM,Isolated remote,RCWall,LD-65,Remote liner,FR PC 0.40,laser,1,3929.04,-294.0,197.58,12.3,-90.0,197.98,60.45,213A49,,,,HOLD
+LoadOEM,Isolated remote,RCStrip,LD-65,Remote cover,FR PC 0.40,laser,1,3929.04,-294.0,199.86,12.3,-90.0,200.26,60.45,213A49,,,,HOLD
+LoadOEM,Isolated remote,RCWeb1,LD-66,Insulated edge spacer,FR PC 0.88,laser,1,337.4976,-294.0,197.98,12.3,-90.0,199.86,13.18,282D35,,,Edge-weld continuous. Radius entrances. Inspect seam.,HOLD
+LoadOEM,Isolated remote,RCWeb2,LD-66,Insulated edge spacer,FR PC 0.88,laser,1,337.4976,-294.0,197.98,59.57,-90.0,199.86,60.45,282D35,,,Edge-weld continuous. Radius entrances. Inspect seam.,HOLD
+LoadOEM,Isolated remote,RCTape1,LD-67,Anchor film to outer shoe,dielectric adhesive 0.08,laser,1,37.962,-268.5,197.5,12.55,-255.0,197.58,47.7,E2E7DD,,,,HOLD
+LoadOEM,Isolated remote,RCTape2,LD-67,Anchor film to outer shoe,dielectric adhesive 0.08,laser,1,37.962,-148.5,197.5,12.55,-135.0,197.58,47.7,E2E7DD,,,,HOLD
+LoadOEM,Feed clips,PEAxle1,LD-112,Fold-forward pin,304 SS,turn,1,13.3046,-194.5,59.75,1.17,-180.5,60.85,2.27,9CA9B1,,,,HOLD
+LoadOEM,Feed clips,PEInsert1,LD-124,Stiffening insert,301 1/2 hard,laser,1,263.5776,-191.1,59.2,4.0,-183.9,59.72,74.4,9CA9B1,,PE clip,"Bond broad face into PPS comb, insulate edges",HOLD
+LoadOEM,Feed clips,PEBolt1,LD-125,M2 captive pull tab,17-4 PH H1150,turn,1,26.7442,-189.375,59.45,75.125,-185.625,66.5,78.875,9CA9B1,,PE clip,,HOLD
+LoadOEM,Feed clips,PEStops1,LD-126,Retaining bush,Glass-filled PEEK,machine,2,0.5285,-188.57,60.95,75.93,-186.43,61.3,78.07,213A49,,PE clip,Matched halves. Stake face into boss groove.,HOLD
+LoadOEM,Feed clips,PEComb1,LD-113,Swinging PE comb,PPS-GF40,machine,1,343.2621,-191.5,59.31,0.73,-183.5,63.3,79.1,3BA795,,PE clip,,HOLD
+LoadOEM,Feed clips,PERail1,LD-114,Integral bed ear,6061-T6,machine,1,2812.0301,-194.5,59.15,0.62,-180.5,70.45,84.85,B3C4CC,,,"Full edge weld to plate, jig before finishing, fixture bore",HOLD
+LoadOEM,Feed clips,PEAxle2,LD-112,Fold-forward pin,304 SS,turn,1,13.3046,-164.5,59.75,1.17,-150.5,60.85,2.27,9CA9B1,,,,HOLD
+LoadOEM,Feed clips,PEInsert2,LD-124,Stiffening insert,301 1/2 hard,laser,1,263.5776,-161.1,59.2,4.0,-153.9,59.72,74.4,9CA9B1,,PE clip,"Bond broad face into PPS comb, insulate edges",HOLD
+LoadOEM,Feed clips,PEBolt2,LD-125,M2 captive pull tab,17-4 PH H1150,turn,1,26.7442,-159.375,59.45,75.125,-155.625,66.5,78.875,9CA9B1,,PE clip,,HOLD
+LoadOEM,Feed clips,PEStops2,LD-126,Retaining bush,Glass-filled PEEK,machine,2,0.5285,-158.57,60.95,75.93,-156.43,61.3,78.07,213A49,,PE clip,Matched halves. Stake face into boss groove.,HOLD
+LoadOEM,Feed clips,PEComb2,LD-113,Swinging PE comb,PPS-GF40,machine,1,343.2621,-161.5,59.31,0.73,-153.5,63.3,79.1,3BA795,,PE clip,,HOLD
+LoadOEM,Feed clips,PERail2,LD-115,Integral bed ear,6061-T6,machine,1,2685.1159,-164.5,59.15,0.62,-150.5,67.0,79.4,B3C4CC,,,"Full edge weld to plate, jig before finishing, fixture bore",HOLD
+LoadOEM,Carriage,BailEye1,LD-116,Moving pin eye,304 SS,machine,1,30.4281,-193.5,66.3,79.9,-191.6,71.1,85.45,9CA9B1,,Travel stay,"Pair, laser seam to strap underside",HOLD
+LoadOEM,Carriage,BailEye2,LD-116,Moving pin eye,304 SS,machine,1,30.4281,-183.4,66.3,79.9,-181.5,71.1,85.45,9CA9B1,,Travel stay,"Pair, laser seam to strap underside",HOLD
+LoadOEM,Carriage,BailPin,LD-117,Stake ends flush,304 SS,turn,1,37.6991,-193.5,67.7,81.3,-181.5,69.7,83.3,CBCFD3,,,,HOLD
+LoadOEM,Carriage,BailPost,LD-118,Welded rear catch,304 SS,machine,1,1190.0312,-193.3,190.5,54.0,-181.7,198.12,69.5,9CA9B1,,,"Join to bridge beside second yoke, skim in jig",HOLD
+LoadOEM,Carriage,BailBeam,LD-127,Edge beam from second shoe,304 SS,machine,1,1150.344,-254.75,192.4,54.0,-193.3,195.0,61.2,9CA9B1,,,Seam weld each end to fixed supports. Keep out of RC race.,HOLD
+LoadOEM,Carriage,BailTurn,LD-119,AF1.5 quarter-turn lock,304 SS,machine,1,55.6947,-190.95,192.72,63.13,-184.05,200.25,66.57,9CA9B1,,Thumb lock,,HOLD
+LoadOEM,Carriage,BailTail,LD-120,Staked friction head,304 SS,turn,1,22.6195,-189.5,190.92,62.85,-185.5,192.72,66.85,CBCFD3,,,Swage after insertion. Torque controlled by calibrated face preload.,HOLD
+LoadOEM,Carriage,Bail,LD-121,Lift-off cord keeper,304 SS,laser + form,1,1409.6793,-193.5,68.7,68.9,-181.5,199.85,86.25,9CA9B1,,Travel stay,,HOLD
+LoadOEM,Carriage,BailTab,LD-122,Welded latch extension,304 SS,machine,1,56.0225,-193.3,198.2,61.9,-181.7,199.85,69.6,9CA9B1,,Travel stay,,HOLD
+LoadOEM,Carriage,BailPad1,LD-123-1,Cord wear face,FR silicone + PSA,laser,1,64.192,-193.4,71.5,85.11,-181.6,87.5,85.45,282D35,,Travel stay,0.34 fitted maximum,HOLD
+LoadOEM,Carriage,BailPad2,LD-123-2,Cord wear face,FR silicone + PSA,laser,1,92.276,-193.4,155.0,85.11,-181.6,178.0,85.45,282D35,,Travel stay,0.34 fitted maximum,HOLD
+LoadOEM,Carriage,BailPad3,LD-123-3,Cord wear face,FR silicone + PSA,laser,1,44.132,-193.4,186.0,85.11,-181.6,197.0,85.45,282D35,,Travel stay,0.34 fitted maximum,HOLD
+LoadOEM,Travel support,RestA,LD-130,Inlet front support,VMQ FR 60A,machine,1,865.0195,-267.25,65.0,66.0,-256.25,76.0,73.2,282D35,,,Bonded to ShoeBar1. Finished height includes the bond.,HOLD
+LoadOEM,Travel support,RestToe,LD-131,Front carrier pad,6061-T6,machine,1,158.0,-161.5,67.0,59.65,-153.5,86.75,60.65,B3C4CC,,,Mill integral with PERail2 before bore finishing.,HOLD
+LoadOEM,Travel support,RestPost,LD-132,Pad root on catch,304 SS,laser,1,99.0,-192.5,191.0,69.5,-182.5,196.5,71.3,9CA9B1,,,"Laser seam at both ends, power and RC leads installed later",HOLD
+LoadOEM,Travel support,RestSpan,LD-133,Rear double pad shelf,304 SS,laser,1,733.7124,-192.5,148.0,71.3,-182.5,197.0,72.8,9CA9B1,,,Full-length roots on RestPost. Round and polish edges.,HOLD
+LoadOEM,Travel support,RestB,LD-134B,Inlet rear wear face,FR silicone + PSA,laser,1,105.6933,-192.35,150.0,72.8,-182.65,176.0,73.22,282D35,,,Installed including adhesive,HOLD
+LoadOEM,Travel support,RestC,LD-134C,Outlet rear wear face,FR silicone + PSA,laser,1,54.3816,-192.35,186.5,72.8,-182.65,196.75,73.35,282D35,,,Installed including adhesive,HOLD
+LoadOEM,Travel support,RestD,LD-134D,Outlet front wear face,FR silicone + PSA,laser,1,24.5918,-161.35,74.7,60.65,-153.65,86.6,60.92,282D35,,,Installed including adhesive,HOLD
 LoadBranch,Branch breaker,QF90001_T1,Included with QF90001,Pole 1 · PZ2,ABB terminal,supplier,1,271.8369,-396.95,159.4,56.1,-388.85,167.5,61.7,CBCFD3,ABB SU200 M p7 2CDC022007F0014,,,HOLD
 LoadBranch,Branch breaker,QF90001_Shield1,Included with QF90001,Insulating terminal shield,ABB body,supplier,1,3641.0485,-401.25,171.75,15.9,-384.55,184.75,62.1,E2E7DD,ABB SU200 M p7 2CDC022007F0014,,,HOLD
 LoadBranch,Branch breaker,QF90001_T2,Included with QF90001,Pole 2 · PZ2,ABB terminal,supplier,1,271.8369,-396.95,91.0,56.1,-388.85,99.1,61.7,CBCFD3,ABB SU200 M p7 2CDC022007F0014,,,HOLD
@@ -170,41 +351,43 @@ LoadBranch,Permanent PE,PESetScrew,Included with LIAC4-22-C,Lay-in pressure scre
 LoadBranch,Permanent PE,PEClampStud,M5 x 9.5 weld stud,Weld stud · bare projection,304 SS,supplier,1,186.5321,-383.2,82.4,65.18,-378.2,87.4,74.68,9CA9B1,,,Keep weld bead and heat tint clear of contact annulus,HOLD
 LoadBranch,Permanent PE,PEClampWasher,Serrated washer M5,Serrated contact washer,304 SS,supplier,1,35.8629,-385.3,80.3,68.18,-376.1,89.5,68.98,CBCFD3,,,,HOLD
 LoadBranch,Permanent PE,PEClampNut,M5 all-metal locknut,Bond locknut,304 SS,supplier,1,157.479,-385.3188,80.9,68.98,-376.0812,88.9,73.38,9CA9B1,,,,HOLD
-LoadBranch,Permanent PE,PE90001,LCA10-10-L,No.10 · 12 AWG chassis lead,tin-plated Cu,supplier,1,453.6437,-394.176,68.774,65.18,-366.998,78.426,70.98,CBCFD3,"Panduit GRCB15 pp5, 40, 68",,Class B/C chart only. Do not order pending approved flexible termination.,HOLD
+LoadBranch,Permanent PE,PE90001,33457,No10 closed ring · 12–10 AWG stranded,tin-plated Cu,supplier,1,187.1991,-394.1125,68.8375,65.18,-374.745,78.3625,70.92,CBCFD3,TE C-33457 rev G4,,"TE 49935 · 12–10, one closure per barrel, 408-1542 U. Confirm actual strand, tool, grip and pull.",HOLD
 LoadBranch,Permanent PE,PERingStud,No.10-32 × 3/8 weld stud,Weld stud · bare projection,304 SS,supplier,1,174.0635,-391.765,71.185,65.18,-386.935,76.015,74.68,9CA9B1,,,Keep weld bead and heat tint clear of contact annulus,HOLD
-LoadBranch,Permanent PE,PERingWasher,Serrated washer No.10,Serrated contact washer,304 SS,supplier,1,36.9662,-393.95,69.0,66.704,-384.75,78.2,67.504,CBCFD3,,,,HOLD
-LoadBranch,Permanent PE,PERingNut,No.10-32 all-metal locknut,Bond locknut,304 SS,supplier,1,163.2539,-393.9688,69.6,67.504,-384.7312,77.6,71.904,9CA9B1,,,,HOLD
+LoadBranch,Permanent PE,PERingWasher,Serrated washer No.10,Serrated contact washer,304 SS,supplier,1,36.9662,-393.95,69.0,66.171,-384.75,78.2,66.971,CBCFD3,,,,HOLD
+LoadBranch,Permanent PE,PERingNut,No.10-32 all-metal locknut,Bond locknut,304 SS,supplier,1,163.2539,-393.9688,69.6,66.971,-384.7312,77.6,71.371,9CA9B1,,,,HOLD
 LoadBranch,Breaker enclosure,QFloor,LD-17,Welded base,304 SS,laser,1,4344.3822,-403.45,59.55,0.5,-364.85,200.3,1.3,345169,,,,HOLD
 LoadBranch,Breaker enclosure,QSide1,LD-18,DIN side,304 SS,laser + form,1,11929.569,-403.45,60.35,1.3,-364.85,200.3,85.6,345169,,,,HOLD
 LoadBranch,Breaker enclosure,QSide2,LD-19,Jacket feed side,304 SS,laser + form,1,11693.8072,-403.45,59.55,1.3,-364.85,199.5,85.6,345169,,,,HOLD
-LoadBranch,Breaker enclosure,QLidBolt1,DIN 7991 M2 x 6,Flush head M2,304 SS,supplier,1,22.7584,-401.35,63.6,80.325,-397.55,67.4,86.325,9CA9B1,,,,HOLD
+LoadBranch,Breaker enclosure,QLidBolt1,DIN 7991 M2 x 6,Flush head M2,304 SS,supplier,1,22.6999,-401.35,63.6,80.325,-397.55,67.4,86.325,9CA9B1,,,,HOLD
 LoadBranch,Breaker enclosure,QLug1,LD-20,Corner return tapped M2,304 SS,machine,1,331.9586,-402.65,62.0,77.6,-396.25,69.0,85.6,9CA9B1,,,,HOLD
-LoadBranch,Breaker enclosure,QLidBolt2,DIN 7991 M2 x 6,Flush head M2,304 SS,supplier,1,22.7584,-370.75,63.6,80.325,-366.95,67.4,86.325,9CA9B1,,,,HOLD
+LoadBranch,Breaker enclosure,QLidBolt2,DIN 7991 M2 x 6,Flush head M2,304 SS,supplier,1,22.6999,-370.75,63.6,80.325,-366.95,67.4,86.325,9CA9B1,,,,HOLD
 LoadBranch,Breaker enclosure,QLug2,LD-20,Corner return tapped M2,304 SS,machine,1,331.9586,-372.05,62.0,77.6,-365.65,69.0,85.6,9CA9B1,,,,HOLD
-LoadBranch,Breaker enclosure,QLidBolt3,DIN 7991 M2 x 6,Flush head M2,304 SS,supplier,1,22.7584,-401.35,162.6,80.325,-397.55,166.4,86.325,9CA9B1,,,,HOLD
+LoadBranch,Breaker enclosure,QLidBolt3,DIN 7991 M2 x 6,Flush head M2,304 SS,supplier,1,22.6999,-401.35,162.6,80.325,-397.55,166.4,86.325,9CA9B1,,,,HOLD
 LoadBranch,Breaker enclosure,QLug3,LD-20,Corner return tapped M2,304 SS,machine,1,331.9586,-402.65,161.0,77.6,-396.25,168.0,85.6,9CA9B1,,,,HOLD
-LoadBranch,Breaker enclosure,QLidBolt4,DIN 7991 M2 x 6,Flush head M2,304 SS,supplier,1,22.7584,-370.75,162.6,80.325,-366.95,166.4,86.325,9CA9B1,,,,HOLD
+LoadBranch,Breaker enclosure,QLidBolt4,DIN 7991 M2 x 6,Flush head M2,304 SS,supplier,1,22.6999,-370.75,162.6,80.325,-366.95,166.4,86.325,9CA9B1,,,,HOLD
 LoadBranch,Breaker enclosure,QLug4,LD-20,Corner return tapped M2,304 SS,machine,1,331.9586,-372.05,161.0,77.6,-365.65,168.0,85.6,9CA9B1,,,,HOLD
 LoadBranch,Breaker enclosure,QLidSocket2,LD-62-2,Closed button boss,304 SS,machine,1,257.9326,-375.75,85.75,81.0,-367.25,94.25,86.4,9CA9B1,,,"Continuous sealed joint, dress flush",HOLD
 LoadBranch,Breaker enclosure,QLidSocket3,LD-62-3,Closed button boss,304 SS,machine,1,237.3526,-401.25,176.75,81.0,-392.75,185.25,86.4,9CA9B1,,,"Continuous sealed joint, dress flush",HOLD
-LoadBranch,Breaker enclosure,QLid,LD-21,Captive dead front,304 SS,laser,1,3726.3737,-403.45,59.55,85.6,-364.85,200.3,86.4,345169,,,,HOLD
+LoadBranch,Breaker enclosure,QLidEye1,LD-104,Blind brace pocket,304 SS,machine,1,36.3162,-402.1,73.95,83.2,-396.6,78.05,85.6,9CA9B1,,,"Laser seam to cover, leak and proof test, passivate",HOLD
+LoadBranch,Breaker enclosure,QLidEye2,LD-104,Blind brace pocket,304 SS,machine,1,36.3162,-402.1,169.65,83.2,-396.6,173.75,85.6,9CA9B1,,,"Laser seam to cover, leak and proof test, passivate",HOLD
+LoadBranch,Breaker enclosure,QLid,LD-21,Captive dead front,304 SS,laser,1,3709.9535,-403.45,59.55,85.6,-364.85,200.3,86.4,345169,,,,HOLD
 LoadBranch,Breaker enclosure,DINMat,LD-22,Rail wiring liner,FR polycarbonate 0.35,laser,1,1743.0376,-402.5,60.5,1.3,-365.8,199.35,1.65,C3C8BF,,,,HOLD
 LoadBranch,Breaker enclosure,DINSide1,LD-23,Side insulation,FR polycarbonate 0.35,laser,1,3846.7161,-402.65,62.1,1.65,-402.3,197.75,85.4,C3C8BF,,,,HOLD
 LoadBranch,Breaker enclosure,DINSide2,LD-24,Side insulation,FR polycarbonate 0.35,laser,1,3826.4616,-366.0,62.1,1.65,-365.65,197.75,85.4,C3C8BF,,,,HOLD
 LoadBranch,Breaker enclosure,DINEnd1,LD-25,End insulation,FR polycarbonate 0.35,laser,1,948.0888,-400.9,60.35,1.65,-367.4,60.7,85.4,C3C8BF,,,,HOLD
 LoadBranch,Breaker enclosure,DINEnd2,LD-26,End insulation,FR polycarbonate 0.35,laser,1,981.9687,-400.9,199.15,1.65,-367.4,199.5,85.4,C3C8BF,,,,HOLD
 LoadBranch,Breaker enclosure,QNeckBase,LD-27,Grip shelf · welded to apron,304 SS,laser,1,605.822,-364.85,161.35,67.0,-345.0,199.5,67.8,9CA9B1,,,,HOLD
-LoadBranch,Breaker enclosure,QGripBolt1F,DIN 7991 M2 x 6,Flush head M2,304 SS,supplier,1,22.7584,-356.15,160.625,69.25,-352.35,166.625,73.05,9CA9B1,,,,HOLD
-LoadBranch,Breaker enclosure,QGripBolt1R,DIN 7991 M2 x 6,Flush head M2,304 SS,supplier,1,22.7584,-356.15,194.225,69.25,-352.35,200.225,73.05,9CA9B1,,,,HOLD
+LoadBranch,Breaker enclosure,QGripBolt1F,DIN 7991 M2 x 6,Flush head M2,304 SS,supplier,1,22.6999,-356.15,160.625,69.25,-352.35,166.625,73.05,9CA9B1,,,,HOLD
+LoadBranch,Breaker enclosure,QGripBolt1R,DIN 7991 M2 x 6,Flush head M2,304 SS,supplier,1,22.6999,-356.15,194.225,69.25,-352.35,200.225,73.05,9CA9B1,,,,HOLD
 LoadBranch,Breaker enclosure,QBrace1,LD-28,Welded M2 cross beam,304 SS,machine,1,656.0926,-356.25,161.35,67.8,-352.25,199.5,73.15,9CA9B1,,,,HOLD
-LoadBranch,Breaker enclosure,QGripBolt2F,DIN 7991 M2 x 6,Flush head M2,304 SS,supplier,1,22.7584,-350.15,160.625,69.25,-346.35,166.625,73.05,9CA9B1,,,,HOLD
-LoadBranch,Breaker enclosure,QGripBolt2R,DIN 7991 M2 x 6,Flush head M2,304 SS,supplier,1,22.7584,-350.15,194.225,69.25,-346.35,200.225,73.05,9CA9B1,,,,HOLD
+LoadBranch,Breaker enclosure,QGripBolt2F,DIN 7991 M2 x 6,Flush head M2,304 SS,supplier,1,22.6999,-350.15,160.625,69.25,-346.35,166.625,73.05,9CA9B1,,,,HOLD
+LoadBranch,Breaker enclosure,QGripBolt2R,DIN 7991 M2 x 6,Flush head M2,304 SS,supplier,1,22.6999,-350.15,194.225,69.25,-346.35,200.225,73.05,9CA9B1,,,,HOLD
 LoadBranch,Breaker enclosure,QBrace2,LD-28,Welded M2 cross beam,304 SS,machine,1,656.0926,-350.25,161.35,67.8,-346.25,199.5,73.15,9CA9B1,,,,HOLD
 LoadBranch,Breaker enclosure,QSaddle,LD-29,Twin pressure shoe,VMQ 65A,machine,1,2511.6948,-356.8,161.35,67.8,-345.0,199.5,79.18,282D35,,,,HOLD
 LoadBranch,Breaker enclosure,QAnvil,LD-30,Twin crown insert,VMQ 65A,machine,1,1668.3177,-356.8,161.35,79.18,-345.0,199.5,85.5,282D35,,,,HOLD
 LoadBranch,Breaker enclosure,QGrip,LD-31,Thermally isolated gland cap,304 SS,laser + form,1,1156.6584,-364.85,160.55,67.0,-345.0,200.3,86.3,9CA9B1,,,,HOLD
-LoadBranch,Breaker enclosure,GuardGuideL,LD-32,Thumb shutter runner,PPS-GF40,machine,2,239.2104,-397.53,111.5,83.91,-394.13,176.0,85.6,213A49,,,Two matched lengths. Bond into lid fixture,HOLD
-LoadBranch,Breaker enclosure,GuardGuideR,LD-32,Thumb shutter runner,PPS-GF40,machine,2,239.2104,-374.17,111.5,83.91,-370.77,176.0,85.6,213A49,,,Two matched lengths. Bond into lid fixture,HOLD
+LoadBranch,Breaker enclosure,GuardGuideL,LD-32L,Thumb shutter runner,PPS-GF40,machine,2,225.8256,-397.53,111.5,83.91,-394.13,176.0,85.6,213A49,,,Two matched lengths. Bond into lid fixture,HOLD
+LoadBranch,Breaker enclosure,GuardGuideR,LD-32R,Thumb shutter runner,PPS-GF40,machine,2,239.2104,-374.17,111.5,83.91,-370.77,176.0,85.6,213A49,,,Two matched lengths. Bond into lid fixture,HOLD
 LoadBranch,Breaker enclosure,GuardStop0,LD-39,Stroke stop,PPS-GF40,machine,1,19.62,-393.15,111.25,84.51,-375.15,112.25,85.6,213A49,,,Bond after slider insertion,HOLD
 LoadBranch,Breaker enclosure,GuardStop1,LD-39,Stroke stop,PPS-GF40,machine,1,19.62,-393.15,174.25,84.51,-375.15,175.25,85.6,213A49,,,Bond after slider insertion,HOLD
 LoadBranch,Breaker enclosure,QWell0,LD-33,Closed end of operator well,PC V-0,machine,1,4741.55,-401.45,107.25,71.75,-366.85,118.25,85.6,282D35,,,,HOLD
@@ -215,7 +398,7 @@ LoadBranch,Breaker enclosure,QComb1Cap,LD-36,Four-core saddle cap,VMQ 60A,machin
 LoadBranch,Breaker enclosure,QComb2Seat,LD-35,Four-core saddle seat,VMQ 60A,machine,1,535.1055,-401.95,154.0,1.65,-366.35,162.0,4.2,282D35,,,"Matched split shoe, bonded to liner",HOLD
 LoadBranch,Breaker enclosure,QComb2Cap,LD-36,Four-core saddle cap,VMQ 60A,machine,1,506.6255,-401.95,154.0,4.2,-366.35,162.0,6.65,282D35,,,"Matched split shoe, bonded to liner",HOLD
 LoadBranch,Breaker enclosure,QCuff,LD-37,Dielectric window lip,FR polycarbonate,machine,1,28.3388,-366.0,176.0,72.2,-364.85,198.3,84.1,282D35,,,,HOLD
-LoadBranch,Breaker enclosure,QEye,LD-38,PE pass-through bush,VMQ 70A,machine,1,292.7577,-366.65,69.65,64.13,-356.85,77.55,72.03,282D35,,,Overmould and pull proof,HOLD
+LoadBranch,Breaker enclosure,QEye,LD-38,PE pass-through bush,VMQ 70A,machine,1,316.7063,-366.65,69.65,64.1,-356.85,77.55,72.0,282D35,,,Overmould and pull proof,HOLD
 LoadBranch,AC conductors,Sleeve1,12/3 SJEOOW,OEM L/N/PE,12/3 SJEOOW · black/white/green,cut and terminate,1,1162.5401,-356.8,175.2264,73.5132,-345.0,186.4264,84.7132,282D35,Leviton PK-A3159 + Southwire 550396 OD gauge,tail,11.8 routed mm,HOLD
 LoadBranch,AC conductors,OEM_L,Included with 12/3 SJEOOW,OEM_L,insulated Cu,cut and terminate,1,1172.1832,-394.85,159.25,32.45,-356.8,193.6,83.0724,282D35,Southwire 550396 12/3 SJEOOW,core,106.047 routed mm,HOLD
 LoadBranch,AC conductors,OEM_N,Included with 12/3 SJEOOW,OEM_N,insulated Cu,cut and terminate,1,918.9001,-377.35,159.25,32.45,-356.8,193.6,79.0541,E2E7DD,Southwire 550396 12/3 SJEOOW,core,84.8445 routed mm,HOLD
@@ -234,7 +417,8 @@ LoadBranch,Socket parking,CollarFixedLiner,LD-53,Elastomer saddle,VMQ FR 55A,mac
 LoadBranch,Socket parking,CollarLeaf,LD-52L,Rolled collar with hinge and latch,304 SS,machine,1,456.8796,-346.1447,88.5418,0.981,-324.6327,103.2098,48.7254,9CA9B1,,collar,"1.0 band, R18.6 inner, trim and jig-weld lugs",HOLD
 LoadBranch,Socket parking,CollarLeafLiner,LD-53,Elastomer saddle,VMQ FR 55A,machine,1,241.9244,-344.5317,88.6299,4.0157,-325.6373,100.4882,41.4795,282D35,,collar,,HOLD
 LoadBranch,Socket parking,CollarPin,LD-54,Headed hinge pin,304 SS,turn,1,8.4534,-345.2723,88.0619,1.6716,-343.4161,92.7595,4.0217,CBCFD3,,,Stake fixed ends flush after fitting the leaf,HOLD
-LoadBranch,Socket parking,CollarScrew,M2.5 x 8 captive socket cap,Captive shoulder screw,304 SS,supplier,1,73.1764,-348.4875,97.3885,42.8893,-337.7705,102.0481,47.4209,CBCFD3,,collar,,HOLD
+LoadBranch,Socket parking,CollarScrew,LD-54B,Captive shoulder screw,17-4 PH H1150,turn,1,61.3561,-348.4875,97.3885,42.8893,-337.7705,102.0481,47.4209,CBCFD3,,collar,M2.5 × 8 AF2,HOLD
+LoadBranch,Socket parking,CollarSleeve,LD-54C,Split thread stop,304 SS,machine,2,1.9427,-341.1174,98.1708,43.7462,-340.3216,101.055,46.6037,9CA9B1,,collar,"Matched pair, stake flush around relieved shank",HOLD
 LoadBranch,Socket parking,OutputBlank,LD-55,Protected 5-15R face,304 SS,machine,1,1259.5598,-360.2715,95.4233,4.142,-325.1851,121.9249,32.3311,9CA9B1,,collar,Two flush-welded ribs retained at the moving band,HOLD
 LoadBranch,Socket parking,OutputPad,LD-57,Insulating face pad,FR polycarbonate,laser,1,147.7805,-359.9682,114.6615,4.6154,-332.0187,120.4149,32.1788,282D35,,collar,Bond on inner face of metal disk,HOLD
 LoadBranch,Socket park,OutletLand,LD-56,Collar welding saddle,304 SS,machine,1,67.1513,-364.85,90.0026,15.9905,-362.5946,96.3299,29.9785,9CA9B1,,,,HOLD
@@ -249,15 +433,15 @@ LoadStored,Cord ends,J9301_PE,Included with 5266-CA,Factory PE contact,plated br
 LoadStored,Cord ends,J9302,5269-CA,NEMA 5-15R · 90° cord,industrial nylon,supplier,1,74079.8928,-363.5797,61.1473,1.1559,-308.7695,120.405,64.5152,213A49,Leviton 5269-CA supplier drawing + STEP,,,HOLD
 LoadStored,Cord ends,J9302_Clamp1,Included with 5269-CA,Grip screw,plated steel,supplier,1,47.5624,-340.9112,68.4073,53.2187,-334.9733,71.422,59.2903,9CA9B1,,,,HOLD
 LoadStored,Cord ends,J9302_Clamp2,Included with 5269-CA,Grip screw,plated steel,supplier,1,47.5624,-319.3255,66.9034,37.1364,-313.3877,69.918,43.208,9CA9B1,,,,HOLD
-LoadStored,Permanent PE,FG,12 AWG Cu green/yellow · unselected Class C,PE_HEAD,12 AWG Cu PE · Class C or approved flex crimp required,cut and terminate,1,6527.8117,-378.1105,60.0,2.75,-65.4585,95.806,73.65,3B9A60,Panduit GRCB15 p68 + NTS chassis gauge,bond,689.4553 routed mm,HOLD
-LoadStored,Captive plug,GripPad,LD-40,Compression pad · fitted thickness .44,VMQ FR 50A,machine,1,162.1994,-347.5,141.7589,13.4376,-325.5,154.0908,25.7695,282D35,,,,HOLD
+LoadStored,Permanent PE,FG,Alpha 6718 · 12 AWG Cu green/yellow,PE_HEAD,Alpha 6718 MPPE · 12 AWG Cu PE,cut and terminate,1,4929.1653,-381.695,60.2385,2.9885,-65.697,95.5675,73.4115,3B9A60,TE 33457 G4 + NTS chassis gauge,bond,693.0316 routed mm,HOLD
+LoadStored,Captive plug,GripPad,LD-40,Retaining pad · fitted thickness .44,VMQ FR 50A + PSA,machine,1,162.1994,-347.5,141.7589,13.4376,-325.5,154.0908,25.7695,282D35,,,"Temporary shear retention, no cord load. Qualify adhesive and approval.",HOLD
 LoadStored,Captive plug,Transfer,LD-41,Insulating rear lock,FR-4 G10,machine,1,2685.1878,-354.6,139.284,0.8864,-318.4,164.5631,26.1655,213A49,,,After contour mill Ø8.7 × 1.45 deep on two button axes from rear,HOLD
-LoadStored,Captive plug,KeeperBoltT,M3 x 35 captive flat 90 deg,Transfer screw · M3 × 35,304 SS,supplier,1,261.6565,-353.3,157.7254,1.8269,-347.3,185.6561,29.7576,9CA9B1,,,Retaining shoulder · confirm tool and capture geometry,HOLD
-LoadStored,Captive plug,KeeperPostT,LD-42,Hard stop column,Glass-filled PEEK,machine,1,802.4562,-353.8,159.083,3.1845,-346.8,183.5489,27.6504,213A49,,,,HOLD
-LoadStored,Captive plug,KeeperClipT,M3 insulating captive washer,Captive washer pocket,polyamide,supplier,1,8.1279,-353.2,159.5073,3.6088,-347.4,163.9055,8.007,282D35,,,,HOLD
-LoadStored,Captive plug,KeeperBoltB,M3 x 35 captive flat 90 deg,Transfer screw · M3 × 35,304 SS,supplier,1,261.6565,-325.7,157.7254,1.8269,-319.7,185.6561,29.7576,9CA9B1,,,Retaining shoulder · confirm tool and capture geometry,HOLD
-LoadStored,Captive plug,KeeperPostB,LD-42,Hard stop column,Glass-filled PEEK,machine,1,802.4562,-326.2,159.083,3.1845,-319.2,183.5489,27.6504,213A49,,,,HOLD
-LoadStored,Captive plug,KeeperClipB,M3 insulating captive washer,Captive washer pocket,polyamide,supplier,1,8.1279,-325.6,159.5073,3.6088,-319.8,163.9055,8.007,282D35,,,,HOLD
+LoadStored,Captive plug,KeeperBoltT,LD-41B,Transfer screw · M3 × 35,17-4 PH H1150,turn,1,166.6623,-353.3,157.7254,1.8269,-347.3,185.6561,29.7576,9CA9B1,,,AF2. Turn relieved stem before thread. Radius root 0.10 maximum.,HOLD
+LoadStored,Captive plug,KeeperPostT,LD-42,Hard stop column,Glass-filled PEEK,machine,1,531.8108,-353.8,159.083,3.1845,-346.8,183.5489,27.6504,213A49,,,,HOLD
+LoadStored,Captive plug,KeeperClipT,LD-42C,Split captive bearing,Glass-filled PEEK,machine,2,381.9624,-352.95,159.684,3.7856,-347.65,178.6699,22.7714,282D35,,,"Matched halves. Slide post over sleeve, bond to rear lock.",HOLD
+LoadStored,Captive plug,KeeperBoltB,LD-41B,Transfer screw · M3 × 35,17-4 PH H1150,turn,1,166.6623,-325.7,157.7254,1.8269,-319.7,185.6561,29.7576,9CA9B1,,,AF2. Turn relieved stem before thread. Radius root 0.10 maximum.,HOLD
+LoadStored,Captive plug,KeeperPostB,LD-42,Hard stop column,Glass-filled PEEK,machine,1,531.8108,-326.2,159.083,3.1845,-319.2,183.5489,27.6504,213A49,,,,HOLD
+LoadStored,Captive plug,KeeperClipB,LD-42C,Split captive bearing,Glass-filled PEEK,machine,2,381.9624,-325.35,159.684,3.7856,-320.05,178.6699,22.7714,282D35,,,"Matched halves. Slide post over sleeve, bond to rear lock.",HOLD
 LoadStored,Captive plug,GuideTest,LD-43,Captive return guide,Glass-filled PEEK,machine,1,92.6215,-345.725,159.7371,2.9194,-339.275,169.8134,12.9956,282D35,,,,HOLD
 LoadStored,Captive plug,KeyTest,LD-44T,GFCI Test · insulating push pin,PEI V-0,machine,1,184.3582,-345.2,157.7395,0.9218,-339.8,185.5642,28.7464,CC422B,,probe,,HOLD
 LoadStored,Captive plug,SpringTest,Ø4.15 × .35 × 7.5 compression spring,Return spring loaded envelope,302 spring,supplier,1,27.5769,-344.575,158.8886,2.0708,-340.425,166.4899,9.6722,9CA9B1,,,Envelope only. Qualify minimum return and no coil bind at 4.4 loaded,HOLD
@@ -266,6 +450,18 @@ LoadStored,Captive plug,KeyReset,LD-44R,GFCI Reset · insulating push pin,PEI V-
 LoadStored,Captive plug,SpringReset,Ø4.15 × .35 × 7.5 compression spring,Return spring loaded envelope,302 spring,supplier,1,27.5769,-332.575,158.8886,2.0708,-328.425,166.4899,9.6722,9CA9B1,,,Envelope only. Qualify minimum return and no coil bind at 4.4 loaded,HOLD
 LoadStored,AC guard,GateStem,LD-50,Two-position captive stem,Glass-filled PEEK,machine,1,120.7618,-332.7,127.5,29.3,-316.45,132.5,34.3,CBCFD3,,gate,,HOLD
 LoadStored,AC guard,Gate,LD-51,Transferred safety blank,PPS-GF40,machine,1,1620.7213,-332.74,89.0,16.9,-309.38,133.6,44.2,3BA795,,gate,Permanent join to stem after passing through tube,HOLD
+LoadStored,DC feed,INV48_P,Alpha 6719 Red,INV48_P,MPPE · 10 AWG Cu,cut and terminate,1,3684.1356,-250.6759,107.3225,28.6777,-76.75,164.8063,80.7275,CC422B,FEC tag + TE 130191,loom,397.771 routed mm,HOLD
+LoadStored,DC feed,DCN,Alpha 6719 Black,P2,MPPE · 10 AWG Cu,cut and terminate,1,4529.2761,-257.2991,101.2725,28.7889,-11.4,174.2596,80.7275,282D35,261G3-LPBK + TE 130191,loom,491.4285 routed mm,HOLD
+LoadStored,Isolated remote,RC1,Alpha 6712 Violet,RC1,MPPE · 24 AWG Cu,cut and terminate,1,765.4942,-331.4296,178.428,5.828,-1.68,199.492,58.4476,8451A2,JST XH pp1–2 and W12–13,loom,748.1851 routed mm. Keep separate from clock and P2.,HOLD
+LoadStored,Isolated remote,RC2,Alpha 6712 White,RC2,MPPE · 24 AWG Cu,cut and terminate,1,759.3269,-331.4296,179.7329,5.828,-1.68,199.492,55.9476,E2E7DD,JST XH pp1–2 and W12–13,loom,742.1851 routed mm. Keep separate from clock and P2.,HOLD
+LoadStored,FG restraint,SwitchDoor,LD-102,Swing guard · OFF position only,PEI V-0,machine,1,421.234,-96.46,83.81,29.8,-93.46,103.05,55.2,3BA795,,shutter,,HOLD
+LoadStored,Shoe arm,FootEar,LD-106,"Weld-on knuckle, M3 tapped",304 SS,machine,1,181.3143,-364.85,125.5,6.35,-357.4,132.5,10.45,9CA9B1,,,,HOLD
+LoadStored,Shoe arm,FootPin,LD-107,M3 fine shoulder spindle,304 SS,turn,1,77.6236,-363.9,126.1,1.5,-358.1,131.9,10.25,CBCFD3,,,"M3x.35 after 3.90 shoulder. Install from below, stake",HOLD
+LoadStored,Shoe arm,Support,LD-108,Swinging stabilizer foot,6061-T6,machine,1,1741.0812,-364.3,125.7,1.35,-357.7,196.3,6.25,B3C4CC,,swing,Hard anodized. Field assembly occurs while both tools hold QF.,HOLD
+LoadStored,Shoe arm,SupportPad,LD-109,High friction heel,VMQ FR 65A,machine,1,25.6621,-364.1,189.9,0.5,-357.9,196.1,1.35,282D35,,swing,,HOLD
+LoadStored,Shoe arm,DragDisc,LD-110,Fitted thrust friction disc,Friction laminate,machine,1,2.0968,-364.0,126.0,6.25,-358.0,132.0,6.35,213A49,,,,HOLD
+LoadStored,Shoe arm,StopFolded,LD-111F,Rotation stop,304 SS,machine,1,7.48,-364.85,155.0,2.7,-364.3,159.0,6.1,9CA9B1,,,"Weld to apron, dress in final jig",HOLD
+LoadStored,Shoe arm,StopOpen,LD-111O,Rotation stop,304 SS,machine,1,76.5339,-364.85,122.6,2.65,-356.9882,126.479,5.95,9CA9B1,,,"Weld to apron, dress in final jig",HOLD
 LoadExpanded,Mains cord,Inlet,12/3 SJEOOW,OEM L/N/PE,12/3 SJEOOW · black/white/green,cut and terminate,1,44113.1689,-820.2384,-13.3,26.2,-517.45,186.4264,84.7132,282D35,Leviton PK-A3159 + Southwire 550396 OD gauge,cord,447.7569 routed mm,HOLD
 LoadExpanded,Mains cord,Outlet,12/3 SJEOOW,Load L/N/PE,12/3 SJEOOW · black/white/green,cut and terminate,1,53322.8139,-820.2384,187.3065,17.4,-674.6384,616.7652,84.85,213A49,Leviton PK-A3159 + Southwire 550396 OD gauge,cord,541.2366 routed mm,HOLD
 LoadExpanded,Cord ends,J9301,5266-CA,NEMA 5-15P · 90° cord,industrial nylon,supplier,1,55752.2403,-539.9734,69.3,12.32,-505.15,122.98,51.28,282D35,Leviton 5266-CA supplier drawing + STEP,,,HOLD
@@ -274,18 +470,18 @@ LoadExpanded,Cord ends,J9301_Clamp2,Included with 5266-CA,Grip screw,plated stee
 LoadExpanded,Cord ends,J9301_L,Included with 5266-CA,Factory L contact,plated brass,supplier,1,155.6703,-505.15,103.5,37.375,-488.1066,109.85,38.925,CD8F45,,,,HOLD
 LoadExpanded,Cord ends,J9301_N,Included with 5266-CA,Factory N contact,plated brass,supplier,1,155.6703,-505.15,103.5,24.675,-488.1066,109.85,26.225,CD8F45,,,,HOLD
 LoadExpanded,Cord ends,J9301_PE,Included with 5266-CA,Factory PE contact,plated brass,supplier,1,372.2342,-505.15,92.4128,29.425,-484.1442,97.1628,34.175,CD8F45,,,,HOLD
-LoadExpanded,Cord ends,J9302,5269-CA,NEMA 5-15R · 90° cord,industrial nylon,supplier,1,74079.8928,-718.4926,616.7652,3.52,-663.9334,670.4052,42.48,213A49,Leviton 5269-CA supplier drawing + STEP,,,HOLD
-LoadExpanded,Cord ends,J9302_Clamp1,Included with 5269-CA,Grip screw,plated steel,supplier,1,47.5624,-665.8384,622.6552,6.61,-663.9334,628.4752,12.43,9CA9B1,,,,HOLD
-LoadExpanded,Cord ends,J9302_Clamp2,Included with 5269-CA,Grip screw,plated steel,supplier,1,47.5624,-665.8384,622.6552,33.57,-663.9334,628.4752,39.39,9CA9B1,,,,HOLD
-LoadExpanded,Permanent PE,FG,12 AWG Cu green/yellow · unselected Class C,PE_HEAD,12 AWG Cu PE · Class C or approved flex crimp required,cut and terminate,1,6527.8117,-853.3489,9.0,2.75,-261.4585,95.806,69.83,3B9A60,Panduit GRCB15 p68 + NTS chassis gauge,bond,689.4553 routed mm,HOLD
-LoadExpanded,Captive plug,GripPad,LD-40,Compression pad · fitted thickness .44,VMQ FR 50A,machine,1,162.1994,-539.0184,96.5,20.8,-538.5784,113.5,42.8,282D35,,,,HOLD
+LoadExpanded,Cord ends,J9302,5269-CA,NEMA 5-15R · 90° cord,industrial nylon,supplier,1,74079.8928,-696.5434,616.7652,3.52,-641.9842,670.4052,42.48,213A49,Leviton 5269-CA supplier drawing + STEP,,,HOLD
+LoadExpanded,Cord ends,J9302_Clamp1,Included with 5269-CA,Grip screw,plated steel,supplier,1,47.5624,-696.5434,622.6552,33.57,-694.6384,628.4752,39.39,9CA9B1,,,,HOLD
+LoadExpanded,Cord ends,J9302_Clamp2,Included with 5269-CA,Grip screw,plated steel,supplier,1,47.5624,-696.5434,622.6552,6.61,-694.6384,628.4752,12.43,9CA9B1,,,,HOLD
+LoadExpanded,Permanent PE,FG,Alpha 6718 · 12 AWG Cu green/yellow,PE_HEAD,Alpha 6718 MPPE · 12 AWG Cu PE,cut and terminate,1,4929.1653,-856.9334,60.2385,2.9885,-261.697,95.5675,73.4115,3B9A60,TE 33457 G4 + NTS chassis gauge,bond,693.0316 routed mm,HOLD
+LoadExpanded,Captive plug,GripPad,LD-40,Retaining pad · fitted thickness .44,VMQ FR 50A + PSA,machine,1,162.1994,-539.0184,96.5,20.8,-538.5784,113.5,42.8,282D35,,,"Temporary shear retention, no cord load. Qualify adhesive and approval.",HOLD
 LoadExpanded,Captive plug,Transfer,LD-41,Insulating rear lock,FR-4 G10,machine,1,2685.1878,-541.5184,95.5,13.7,-539.0184,128.75,49.9,213A49,,,After contour mill Ø8.7 × 1.45 deep on two button axes from rear,HOLD
-LoadExpanded,Captive plug,KeeperBoltT,M3 x 35 captive flat 90 deg,Transfer screw · M3 × 35,304 SS,supplier,1,261.6565,-541.4384,121.5,42.6,-506.4384,127.5,48.6,9CA9B1,,,Retaining shoulder · confirm tool and capture geometry,HOLD
-LoadExpanded,Captive plug,KeeperPostT,LD-42,Hard stop column,Glass-filled PEEK,machine,1,802.4562,-539.0184,121.0,42.1,-511.4184,128.0,49.1,213A49,,,,HOLD
-LoadExpanded,Captive plug,KeeperClipT,M3 insulating captive washer,Captive washer pocket,polyamide,supplier,1,8.1279,-539.0184,121.6,42.7,-538.5984,127.4,48.5,282D35,,,,HOLD
-LoadExpanded,Captive plug,KeeperBoltB,M3 x 35 captive flat 90 deg,Transfer screw · M3 × 35,304 SS,supplier,1,261.6565,-541.4384,121.5,15.0,-506.4384,127.5,21.0,9CA9B1,,,Retaining shoulder · confirm tool and capture geometry,HOLD
-LoadExpanded,Captive plug,KeeperPostB,LD-42,Hard stop column,Glass-filled PEEK,machine,1,802.4562,-539.0184,121.0,14.5,-511.4184,128.0,21.5,213A49,,,,HOLD
-LoadExpanded,Captive plug,KeeperClipB,M3 insulating captive washer,Captive washer pocket,polyamide,supplier,1,8.1279,-539.0184,121.6,15.1,-538.5984,127.4,20.9,282D35,,,,HOLD
+LoadExpanded,Captive plug,KeeperBoltT,LD-41B,Transfer screw · M3 × 35,17-4 PH H1150,turn,1,166.6623,-541.4384,121.5,42.6,-506.4384,127.5,48.6,9CA9B1,,,AF2. Turn relieved stem before thread. Radius root 0.10 maximum.,HOLD
+LoadExpanded,Captive plug,KeeperPostT,LD-42,Hard stop column,Glass-filled PEEK,machine,1,531.8108,-539.0184,121.0,42.1,-511.4184,128.0,49.1,213A49,,,,HOLD
+LoadExpanded,Captive plug,KeeperClipT,LD-42C,Split captive bearing,Glass-filled PEEK,machine,2,381.9624,-539.0184,121.85,42.95,-517.4684,127.15,48.25,282D35,,,"Matched halves. Slide post over sleeve, bond to rear lock.",HOLD
+LoadExpanded,Captive plug,KeeperBoltB,LD-41B,Transfer screw · M3 × 35,17-4 PH H1150,turn,1,166.6623,-541.4384,121.5,15.0,-506.4384,127.5,21.0,9CA9B1,,,AF2. Turn relieved stem before thread. Radius root 0.10 maximum.,HOLD
+LoadExpanded,Captive plug,KeeperPostB,LD-42,Hard stop column,Glass-filled PEEK,machine,1,531.8108,-539.0184,121.0,14.5,-511.4184,128.0,21.5,213A49,,,,HOLD
+LoadExpanded,Captive plug,KeeperClipB,LD-42C,Split captive bearing,Glass-filled PEEK,machine,2,381.9624,-539.0184,121.85,15.35,-517.4684,127.15,20.65,282D35,,,"Matched halves. Slide post over sleeve, bond to rear lock.",HOLD
 LoadExpanded,Captive plug,GuideTest,LD-43,Captive return guide,Glass-filled PEEK,machine,1,92.6215,-539.1684,121.925,34.575,-530.5684,128.375,41.025,282D35,,,,HOLD
 LoadExpanded,Captive plug,KeyTest,LD-44T,GFCI Test · insulating push pin,PEI V-0,machine,1,184.3582,-542.3684,122.45,35.1,-506.9184,127.85,40.5,CC422B,,probe,,HOLD
 LoadExpanded,Captive plug,SpringTest,Ø4.15 × .35 × 7.5 compression spring,Return spring loaded envelope,302 spring,supplier,1,27.5769,-541.3684,123.075,35.725,-534.7684,127.225,39.875,9CA9B1,,,Envelope only. Qualify minimum return and no coil bind at 4.4 loaded,HOLD
@@ -294,3 +490,15 @@ LoadExpanded,Captive plug,KeyReset,LD-44R,GFCI Reset · insulating push pin,PEI 
 LoadExpanded,Captive plug,SpringReset,Ø4.15 × .35 × 7.5 compression spring,Return spring loaded envelope,302 spring,supplier,1,27.5769,-541.3684,123.075,23.725,-534.7684,127.225,27.875,9CA9B1,,,Envelope only. Qualify minimum return and no coil bind at 4.4 loaded,HOLD
 LoadExpanded,AC guard,GateStem,LD-50,Two-position captive stem,Glass-filled PEEK,machine,1,120.7618,-537.2,127.5,29.3,-520.95,132.5,34.3,CBCFD3,,gate,,HOLD
 LoadExpanded,AC guard,Gate,LD-51,Transferred safety blank,PPS-GF40,machine,1,1620.7213,-537.24,126.4,19.4,-513.88,171.0,46.7,3BA795,,gate,Permanent join to stem after passing through tube,HOLD
+LoadExpanded,DC feed,INV48_P,Alpha 6719 Red,INV48_P,MPPE · 10 AWG Cu,cut and terminate,1,3684.1356,-348.6759,107.3225,28.6777,-76.75,164.8063,80.7275,CC422B,FEC tag + TE 130191,loom,397.771 routed mm,HOLD
+LoadExpanded,DC feed,DCN,Alpha 6719 Black,P2,MPPE · 10 AWG Cu,cut and terminate,1,4529.2761,-355.2991,101.2725,28.7889,-11.4,174.2596,80.7275,282D35,261G3-LPBK + TE 130191,loom,491.4285 routed mm,HOLD
+LoadExpanded,Isolated remote,RC1,Alpha 6712 Violet,RC1,MPPE · 24 AWG Cu,cut and terminate,1,765.4942,-527.4296,178.428,5.828,-1.68,199.492,58.4476,8451A2,JST XH pp1–2 and W12–13,loom,748.1851 routed mm. Keep separate from clock and P2.,HOLD
+LoadExpanded,Isolated remote,RC2,Alpha 6712 White,RC2,MPPE · 24 AWG Cu,cut and terminate,1,759.3269,-527.4296,179.7329,5.828,-1.68,199.492,55.9476,E2E7DD,JST XH pp1–2 and W12–13,loom,742.1851 routed mm. Keep separate from clock and P2.,HOLD
+LoadExpanded,FG restraint,SwitchDoor,LD-102,Swing guard · OFF position only,PEI V-0,machine,1,421.234,-292.46,83.81,29.8,-289.46,103.05,55.2,3BA795,,shutter,,HOLD
+LoadExpanded,Shoe arm,FootEar,LD-106,"Weld-on knuckle, M3 tapped",304 SS,machine,1,181.3143,-840.0884,125.5,6.35,-832.6384,132.5,10.45,9CA9B1,,,,HOLD
+LoadExpanded,Shoe arm,FootPin,LD-107,M3 fine shoulder spindle,304 SS,turn,1,77.6236,-839.1384,126.1,1.5,-833.3384,131.9,10.25,CBCFD3,,,"M3x.35 after 3.90 shoulder. Install from below, stake",HOLD
+LoadExpanded,Shoe arm,Support,LD-108,Swinging stabilizer foot,6061-T6,machine,1,1741.0812,-839.5496,125.6888,1.35,-770.3258,145.6175,6.25,B3C4CC,,swing,Hard anodized. Field assembly occurs while both tools hold QF.,HOLD
+LoadExpanded,Shoe arm,SupportPad,LD-109,High friction heel,VMQ FR 65A,machine,1,25.6621,-776.7369,139.2063,0.5,-770.5369,145.4063,1.35,282D35,,swing,,HOLD
+LoadExpanded,Shoe arm,DragDisc,LD-110,Fitted thrust friction disc,Friction laminate,machine,1,2.0968,-839.2384,126.0,6.25,-833.2384,132.0,6.35,213A49,,,,HOLD
+LoadExpanded,Shoe arm,StopFolded,LD-111F,Rotation stop,304 SS,machine,1,7.48,-840.0884,155.0,2.7,-839.5384,159.0,6.1,9CA9B1,,,"Weld to apron, dress in final jig",HOLD
+LoadExpanded,Shoe arm,StopOpen,LD-111O,Rotation stop,304 SS,machine,1,76.5339,-840.0884,122.6,2.65,-832.2266,126.479,5.95,9CA9B1,,,"Weld to apron, dress in final jig",HOLD

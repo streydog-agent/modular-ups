@@ -91,7 +91,7 @@ def rest_in(h,f=0.,angle=PARKING):
     drop=b.pos.z+h-FLOOR-19.48+111.2*sin(phi)-(GFCIZ-19.48-FLOOR)*f
     # Increase cross-axis span a little at the highest positions to
     # allow for the entire case-height tolerance.
-    d=hypot(b.pos.y+7.70,b.pos.z-GFCIZ)+max(h-80.,0.)*.11
+    d=max(hypot(b.pos.y+7.70,b.pos.z-GFCIZ)-.045*h*f,drop+5.)
     v=V(0.,sqrt(d*d-drop*drop),drop)
     m=(d-120.*(1.-cos(a)))/sin(a)
     start=b.length-17.-pi*30.-120.*a-m
@@ -239,7 +239,10 @@ def sequence(stage=STAGE,height=HEIGHT,n=20):
         yield pose('Plug Draw',r,release_in(24.*r),v,swing=TRAVEL,retract=True,loose=1.,roof=0.)
     for r in steps(n):
         yield pose('Plug Slide',r,release_in(24.+68.*r),v,swing=TRAVEL,retract=True,loose=1.,roof=0.)
-    yield from end(False,'Plug',release_in(92.),rest_in(height),TWIST_IN,ARC_BACK)
+    yield from end(False,'Plug',release_in(92.),rest_in(height,1.),TWIST_IN,ARC_BACK)
+    for r in steps(n):
+        yield pose('Plug Rest',r,rest_in(height,1.-r),v,
+                   swing=TRAVEL,retract=True,loose=1.,roof=0.)
     u=rest_in(height)
     for r in steps(n):
         yield pose('Close',r,u,v,swing=TRAVEL*(1.-r),retract=True,loose=1.,roof=0.)

@@ -65,7 +65,7 @@ def faces(m):
         lid.window(hole)
         eye=lever_plate(HOOK_X-.75,y-2.05,83.20,5.50,4.10,2.40,.65)
         eye=bore(eye,lever_plate(HOOK_X,y-1.30,83.95,4.00,2.60,2.,.40))
-        m.add('QLidEye'+str(i),'Blind brace pocket',eye,STEEL,SS,CUT,'LD-63',
+        m.add('QLidEye'+str(i),'Blind brace pocket',eye,STEEL,SS,CUT,'LD-104',
               note='Laser seam to cover, leak and proof test, passivate')
     ready(m,'QLid',lid,'LD-21','Captive dead front',SHELL)
 
@@ -138,7 +138,7 @@ def shield(m,travel=0.):
             lip=block(a-sign*1.3,y0,83.91,a+sign*.5,y1,84.46)
             run.append(union(wing,lip))
         m.add('GuardGuide'+side,'Thumb shutter runner',combine(*run),
-              SKIRT,GF,CUT,'LD-32',note='Two matched lengths. Bond into lid fixture')
+              SKIRT,GF,CUT,'LD-32'+side,note='Two matched lengths. Bond into lid fixture')
     for i,y in enumerate((111.25,174.25)):
         # Side runners limit lift. These two end stops trap the shutter
         # even with the cabinet open and the module inverted.
