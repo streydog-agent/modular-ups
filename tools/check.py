@@ -15,6 +15,7 @@ DISTRIBUTION = ELECTRONICS / 'distribution'
 # Distributed review roots live directly under electronics. The old
 # interfaces/Inverter project has the same basename as the load-end project.
 DISTRIBUTED = ('Power', 'Control', 'Interconnect', 'Inverter')
+PHYSICAL = ('Power', 'Control', 'Inverter')
 
 
 def inventory():
@@ -77,6 +78,16 @@ def projects(files):
             elif not children or len(children) != len(set(children)):
                 raise SystemExit(f'Check missing or duplicate child references in {root}')
             required.update(base/child for child in children)
+    # Historical board projects remain immutable replay inputs. Each distributed
+    # physical project is separate from its frozen schematic project. Register
+    # only these exact board names, with no extra schematic or symbol library.
+    physical_count = 0
+    for name in PHYSICAL:
+        base = Path('physical') / name
+        project = {base/f'{name}.kicad_pcb', base/f'{name}.kicad_pro', base/'fp-lib-table'}
+        if files & project:
+            required.update(project)
+            physical_count += 1
     # The shared-rail study replaces auxiliary power distribution. Keep the
     # original projects registered as inputs to the population and fit checks.
     distribution = {'SharedHead': ('ColdSwitch', 'CarrierFeed', 'Rail5', 'Rail3V3', 'Rail10V5', 'TapWitness', 'HeadIO', 'HeadOV'),
@@ -117,6 +128,7 @@ def projects(files):
                 raise SystemExit(f'{path} duplicates {seen[digest]}. Use Git for design history.')
             seen[digest] = path
     print(f'Checked {len(DISTRIBUTED)} distributed schematic hierarchies, '
+          f'{physical_count} distributed physical projects, '
           f'{len(boards)} routed board references, {len(sheets)} interface projects, '
           f'{len(distribution)} shared-rail projects and {len(models)} FreeCAD models.')
 
