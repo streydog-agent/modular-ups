@@ -1,0 +1,40 @@
+Code,Group,Scope,Quantity,Unit,Scale,Basis,Reference
+PCB-P,Bare PCBs,Power boards,3,board,Kit,"JLCPCB. 160 × 100 mm, 6 layers. Quote precision relay bores, plated slots, panel and minimum lot.",Power fabrication card
+PCB-C,Bare PCBs,Control boards,3,board,Kit,"JLCPCB. 160 × 70 mm, 6 layers. Review 0.25 mm lands, through vias and quoted panel minimum.",Control fabrication card
+PCB-I,Bare PCBs,Inverter board,1,board,Kit,"JLCPCB. 73 × 28 mm, 2 layers. Keep both flush test targets bare. Confirm panel and lot minimum.",Inverter fabrication card
+FOIL-P,Stencils,Power stencil set,2,foil,Run,One front and one rear pattern. Quote a single set for the run. Deduct any stencils included in assembly.,Power stencil ZIPs
+FOIL-C,Stencils,Control stencil,1,foil,Run,"Front only. Check 0.10 mm minimum web, registration and paste volume.",Control stencil ZIP
+FOIL-I,Stencils,Inverter stencil,1,foil,Run,"Front only. Confirm foil, tooling and release with the assembler.",Inverter stencil ZIP
+SMT-P,PCB assembly,Power placement,3,board,Kit,"72 front and 146 rear per board. Labor, paste, reflow and inspection. Exclude 8 DNP and 4 chassis positions.",Power SMT BOM and CPL
+SMT-C,PCB assembly,Control placement,3,board,Kit,"267 front per board. Labor, paste, reflow and inspection. Exclude 7 DNP positions. Verify U701 supply.",Control SMT BOM and CPL
+SMT-I,PCB assembly,Inverter placement,1,board,Kit,"5 front placements. Labor, paste, reflow and inspection. Exclude hand wiring.",Inverter SMT BOM and CPL
+THT-P,PCB assembly,Power through-hole fit,30,part,Kit,10 through-hole parts per board. Labor and solder only. Inspect K501 fit and the U9652 converter.,Power Hand-fit
+SET-PCB,PCB assembly,Setup and component loss,1,lot,Run,"Confirm JLCPCB consignment, minimums, feeder setup, attrition, extra parts, import handling and first-article checks. Omit included fees.",PCB order cards
+ST-CNC,Fabrication,Station machined stock,1,set,Kit,"Supply stock and finished MP parts for all three stations, shared tools and dock. Include grip, parting, inserts, threads and finish.",Station jobs and blanks
+ST-FLAT,Fabrication,Station flat stock,1,set,Kit,"Quote material, nesting, cutting, forming, holes, masking, films and pads. Rectangles omit margins and kerf.",Station sheets and small stock
+ST-MOLD,Fabrication,Station molded items,1,set,Kit,"Quote finished insulating pieces to each MP job. Include conditioned stock, shrinkage and lot losses. Price initial dies separately.",Station manufacture
+ST-SPR,Fabrication,Station spring sets,1,set,Kit,"Wire, winding and end treatment for reset and start springs. Check free length, set and fatigue.",Station returns
+ST-LAP,Fabrication,Key lap sleeves,2,sleeve,Kit,"Quote custom lined dielectric sleeves to the recovered profile, including dimensional sorting and insulation checks.",Station manufacture
+ST-BOND,Fabrication,MP-064 bond and primer,6,seat,Kit,"Price dielectric adhesive, primer, treatment and witness coupons separately from the six PEEK blanks. Allow about 4.15 mm³ at 0.05 mm film plus processing loss.",Station manufacture
+HA-INS,Fabrication,Loom support inserts,1,set,Kit,Supply finished PPS and unclad FR-4 supports to net geometry. Include blank preparation and inspection.,Harness details
+HA-CU,Fabrication,Loom copper details,1,set,Kit,Supply finished C11000-H02 details with tin finish. Preserve conductor seats and the H-WET gauge.,Harness details
+LD-CNC,Fabrication,Inverter machined stock,1,set,Kit,Supply machined and turned pieces including post operations and finishing. Station quotes cover the four dock groups.,Load manufacture
+LD-MET,Fabrication,Inverter metal profiles,1,set,Kit,"Stock, laser cutting, spot facing, bending and finishing. Use brake records and verify mounting slots.",Load stock and brake
+LD-INS,Fabrication,Inverter insulation,1,set,Kit,Knife or route the nonmetal profiles. Include boot casting and preforms. Keep LD-06 clear of conductive coatings.,Load stock and manufacture
+LD-CONS,Fabrication,Inverter process supplies,1,set,Kit,"Price LD-ADH primer, seal, weld filler, marking and adhesives beyond fitted pads. Exclude separately listed solder.",Load manufacture
+CK-MET,Fabrication,Case sheet metal,1,set,Kit,"Quote stock, laser cutting, forming and finishing to the case profiles and forming drawings.",Case flats and bends
+CK-CNC,Fabrication,Case machined items,1,set,Kit,Machine or turn blocks and form the three S2 hex keys. The driver and wedge are in ST-CNC.,Case parts and travel
+CK-MOLD,Fabrication,Case and clamp moldings,1,set,Kit,"Mold covers, seats, pads, restraints and overmolded features to the material specification. Mueller clips stay intact.",Case parts and travel
+CK-CUT,Fabrication,Case cut profiles,1,set,Kit,Supply die-cut insulation and textile slings. Secondary bond materials belong to CK-FIN.,Case flats
+CK-LEAD,Fabrication,Battery lead protection,1,set,Kit,"Price flexible guards, jacket sleeves, wraps, laps, thermal beds and termination consumables. Include losses at 24 joints and 6 beds.",Case clamp drawings
+CK-FIN,Fabrication,Case finish supplies,1,set,Kit,"Quote joining consumables, isolating finish, printed marks and secondary bonds. Exclude cable process materials.",Case travel
+HA-ASM,Assembly,Station looms and key,3,loom,Kit,"Make three looms and one key per kit. Include 354 board wire joints, chassis leads, dressing and inspection. Use purchased materials.",Harness handoff
+LE-ASM,Assembly,Clip lead pairs,3,pair,Kit,"Assemble two leads per pair. Include termination, sealing, crimp tests and jacket dressing. Verify holder tails and unfused length.",Case clamps
+ST-ASM,Assembly,Station integration,3,station,Kit,"Fit enclosures, cards, cooling and protection. Include trimming, bonding losses, cleaning, masking, marking and inspection. Quote qualified thread locking only if needed.",Station routing
+LD-ASM,Assembly,Inverter integration,1,module,Kit,"Fit intact GFCI appliance, dock, 19 conductors plus protective bond and 13 board joints. Factory receptacles end the kit.",Load wiring
+CK-ASM,Assembly,Case and kit integration,1,kit,Kit,"Join and fit case, slings, seats, labels, guards and travel tools. Check packed dimensions and access on inert articles.",Case travel
+FIX-MECH,Tooling,Mechanical setup,1,lot,Run,"Quote mold tooling, bending coupons, workholding, MP-121 counterhold, fixtures, cutter setup and trial pieces outside part prices.",Station and case manufacture
+FIX-ELEC,Tooling,Harness tooling setup,1,lot,Run,"Quote calibrated applicators, formers, gauges, press access, pulls and coupons. Confirm JST AP-K2N with MK/SXH-001-06 and ring tooling. Exclude costs in labor.",Harness handoff and Load wiring
+SHIP,Delivery,Freight and fees,1,lot,Run,"Consolidate inbound freight, handling, import charges and delivery by supplier. TRC lists its import tariff in the unit price.",Supplier terms
+TAX,Delivery,Sales and use tax,1,lot,Run,Enter destination tax on the final taxable base. Record a documented exemption as zero.,Destination tax basis
+WIRE-KIT,Alternative,Shop supply of wire,1,set,Kit,"Supply every wire blank in Cuts using traceable Alpha stock. Include stock losses. Replace the wire purchases in Parts. Keep loom, lead and load labor separate.",Cuts and wire specifications
